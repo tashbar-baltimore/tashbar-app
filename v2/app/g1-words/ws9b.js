@@ -15,7 +15,7 @@ SENT: {
 },
 pat: { test: /^[^aeiou]*(ai[^aeiouy]+|ay)$/,
  sort: [['long a at the end: ay', ['hay', 'tray', 'clay']], ['long a in the middle: ai', ['train', 'nail', 'snail']]],
- findSay: 'Tap the pictures with long a at the end.', sortSay: 'Sort: is long a at the end, or in the middle?',
+ findSay: 'Tap the pictures that end with long a.', sortSay: 'Where is long a? Sort.',
  near: ['a', 'ai', 'ay', 'e', 'i', 'o', 'ee', 'oa'],
  at: function (u) { for (var k = 0; k < u.length; k++) if (u[k] === 'ai' || u[k] === 'ay') return k; return 0; },
  other: ['cap', 'ran', 'man', 'pan', 'hat', 'tap', 'cat', 'map'],
@@ -41,6 +41,6 @@ oops: { say: 'Shmuli wrote this. Tap where it went wrong.', pic: '/pics/core-f-c
  why: 'Long a is at the end of <b>day</b>. At the end, it is most often <b>ay</b>: <b>day</b>.', pay: 'You know ay at the end!', w: 'day' },
 review: [['gate', 'Shut the gate, Eli.'], ['king', 'The king has a big hat.']],
 heart: [['again', 'We play again.'], ['many', 'Many trains go by.']],
-done: { say: 'I can spell long a with ai and ay!', pic: '/pics/g1-sukkah-p8.webp', alt: 'Eli laughs with his hands out as a drop of rain splashes on his kippah in the sukkah, while Abba, Shmuli and Zeidy laugh',
+done: { say: 'I can spell ai and ay!', pic: '/pics/g1-sukkah-p8.webp', alt: 'Eli laughs with his hands out as a drop of rain splashes on his kippah in the sukkah, while Abba, Shmuli and Zeidy laugh',
  home: 'Say rain and play. Is long a in the middle or at the end?' }
 });

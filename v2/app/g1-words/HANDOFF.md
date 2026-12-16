@@ -56,7 +56,7 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
    NEXT: full play ws1-16 + 5b 8b (log scratch wsall.log), audit + mk, LANES row WS-G1-SPK-FIX (RE-REVIEW, also covers 5b and 8b, which 3L did not review).
 5i. While WS-G1-SPK-FIX waits (not queued yet; one batch waiting): batch WS-G1-F = her packet's "first vowel teams": Unit 9b ai/ay (`ws9b`, after Unit 9) and Unit 16b oo (`ws16b`, after Unit 16).
    Maker: TWIN ai/ay; pictures train nail snail hay tray clay moon spoon tooth broom book (boy reading; the old-book photo looked like a box, rain photo looked like clouds: left out).
-   check-read: U9b ai ay, U16b oo. check-keys 0, check-read 0. NEXT: play ws9b ws16b ws9 ws16 (scratch wsf.log), audit, look at 1366; queue WS-G1-F ONLY after WS-G1-SPK-FIX passes.
+   check-read: U9b ai ay, U16b oo. check-keys 0, check-read 0. DONE: ws9 ws16 4 OK; ws9b ws16b 4 OK 0 fails (instruction lines shortened to 8 words); audit; looked at 9b at 1366 (nail picture now px-nail: the old one showed a hammer). NEXT: queue WS-G1-F ONLY after WS-G1-SPK-FIX passes.
    Still not built from her packet: "less common letters j v w x y z, -zz, qu" (few safe pictures: no queen; x: box fox ox) and Kindergarten (waits, HoS 2026-12-15).
 6. Ask 1G (Snowline) for Level 1 slopes WS.G1.U01-U10 (note in snowline card).
 

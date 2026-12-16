@@ -15,7 +15,7 @@ SENT: {
 },
 pat: { test: /^[^aeiou]*oo[^aeiou]*$/,
  sort: [['oo, like moon', ['moon', 'spoon', 'tooth', 'broom']], ['long o, like cone', ['cone', 'rope', 'phone', 'boat', 'goat', 'coat']]],
- findSay: 'Tap the pictures with oo, like moon.', sortSay: 'Sort: oo like moon, or long o like cone?',
+ findSay: 'Tap the pictures with oo, like moon.', sortSay: 'Sort: oo or long o?',
  near: ['oo', 'o', 'u', 'oa', 'ow', 'a', 'e', 'i'],
  at: function (u) { for (var k = 0; k < u.length; k++) if (u[k] === 'oo') return k; return 0; },
  other: ['mop', 'pot', 'top', 'hop', 'not', 'dog', 'cot', 'log'],
