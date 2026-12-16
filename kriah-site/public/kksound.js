@@ -37,6 +37,10 @@ function swell(notes, t, dur, vol){ t=t||now(); vol=vol||.05;
 function boom(t){ t=t||now(); const o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine';
   o.frequency.setValueAtTime(110,t); o.frequency.exponentialRampToValueAtTime(38,t+.9); env(g,t,.01,.6,1.1); o.connect(g); route(g,.8,.4); o.start(t); o.stop(t+1.3); }
 function noise(sec){ const b=ctx.createBuffer(1, ctx.sampleRate*sec, ctx.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return b; }
+/* a soft footstep on marble: a short low thump of noise, a little different each time */
+function step(){ const t=now(), s=ctx.createBufferSource(), lp=ctx.createBiquadFilter(), g=ctx.createGain(); s.buffer=noise(.12);
+  lp.type='lowpass'; lp.frequency.value=700+Math.random()*500; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.09+Math.random()*.03,t+.006); g.gain.exponentialRampToValueAtTime(.001,t+.09);
+  s.connect(lp); lp.connect(g); g.connect(out); s.start(t); s.stop(t+.12); }
 function air(t, from, to, dur, vol){ t=t||now(); const s=ctx.createBufferSource(), bp=ctx.createBiquadFilter(), g=ctx.createGain(); s.buffer=noise(dur+.1);
   bp.type='bandpass'; bp.Q.value=1.2; bp.frequency.setValueAtTime(from,t); bp.frequency.exponentialRampToValueAtTime(to,t+dur);
   g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||.12,t+dur*.4); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
@@ -72,6 +76,7 @@ root.KriahSound = {
     [D.D4,D.E5/2*2,D.Fs4,D.A4,D.B4,D.D5,D.E5,D.Fs5,D.A5,D.B5,D.D6].forEach((f,i)=>harp(f, t+.35+i*.085, .11)); shimmer(t+1.3, 10, .05); air(t+.1, 300, 2500, 1.6, .09); }),
   choose: safe(() => { bell(D.A5, 0, .12); bell(D.D6, now()+.12, .12); }),
   enter: safe(() => { air(now(), 2500, 400, 1.1, .07); swell([D.D4,D.Fs4,D.A4,D.D5], now(), 2.6, .03); shimmer(now()+.2, 8, .04); }),
+  step:  safe(() => step()),
   word:  safe(() => harp(D.D5*[1,1.122,1.26,1.5][Math.floor(Math.random()*4)], 0, .025))
 };
 })(window);

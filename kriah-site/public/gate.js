@@ -55,7 +55,7 @@ async function mount3(K, at, label){
     <button class="kksnd" data-kk="sound" aria-label="Sound">${root.KriahGame&&root.KriahGame.Sound.muted?'&#128263;':'&#128266;'}</button>`;
   host.dataset.w3='1';
   host.querySelector('.kksnd').onclick = e => { const m=root.KriahGame.Sound.toggle(); e.currentTarget.innerHTML=m?'&#128263;':'&#128266;'; snd('ambience', !m); };
-  W3 = K.M.createWorld(K.T, host.querySelector('.kk3d'), {at, art:'art/', debug:/[?&]debug\b/.test(location.search)});
+  W3 = K.M.createWorld(K.T, host.querySelector('.kk3d'), {at, art:'art/', onStep:()=>snd('step'), debug:/[?&]debug\b/.test(location.search)});
   run = live(host); await Promise.all([W3.ready, load(GEN.map(A).concat([A(TALK)], Object.values(YK).map(A)))]);
   requestAnimationFrame(() => requestAnimationFrame(() => { const v = host && host.querySelector('.kkveil'); if(v) v.classList.add('gone'); }));
   after(1400, () => { const v=host.querySelector('.kkveil'); if(v) v.remove(); });

@@ -138,6 +138,7 @@ export function createWorld(THREE, canvas, opts){
     if(C.tw){ const k=Math.min(1,(t-C.tw.t0)/C.tw.ms), e=ease(k), before=C.pos.clone(); C.pos.lerpVectors(C.tw.a, C.tw.b, e); C.look.lerpVectors(C.tw.la, C.tw.lb, e); C.dist+=C.pos.distanceTo(before); C.walking=Math.min(1,C.walking+dt*3);
       if(k>=1){ const d=C.tw.done; C.tw=null; if(d) d(); } }
     else C.walking=Math.max(0,C.walking-dt*2.5);
+    { const st=Math.floor(C.dist/0.72); if(st!==C.step){ C.step=st; if(C.walking>.5 && opts.onStep) opts.onStep(); } }   // a footstep each step
     const ph=C.dist/0.72*Math.PI, bob=Math.abs(Math.sin(ph))*.06*C.walking, sway=Math.sin(ph)*.035*C.walking, idle=Math.sin(t/2600)*.02;
     ptr.x+=(ptr.tx-ptr.x)*Math.min(1,dt*3); ptr.y+=(ptr.ty-ptr.y)*Math.min(1,dt*3);
     cam.position.set(C.pos.x+sway, C.pos.y+bob+idle, C.pos.z); tmp.copy(C.look); tmp.x+=ptr.x*1.6; tmp.y-=ptr.y*.8; cam.lookAt(tmp);
