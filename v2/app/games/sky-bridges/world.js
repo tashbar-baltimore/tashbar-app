@@ -316,7 +316,10 @@ export async function createSky(canvas) {
   let job = null, countSpeed = 1, ticker = null;
   /* v: what he typed; r: THE JUDGE's answer; onDone(kind) kind = 'land' | 'short' | 'long' */
   function build(v, r, onDone) {
-    const it = gap.it, w = gap.w; v = Math.max(0, Math.floor(Number(v) || 0)); r = Number(r);
+    let it = gap.it; const w = gap.w; v = Math.max(0, Math.floor(Number(v) || 0)); r = Number(r);
+    const same = v === r, U = it.unit || 1;
+    if (U > 1) {   /* times tens: a plank is a ten, so 3 × 40 is 12 planks in 3 groups of 4 */
+      v = v < r ? Math.floor(v / U) : Math.ceil(v / U); r = r / U;   /* short stays short, long stays long */ it = Object.assign({}, it, it.a % U === 0 && it.a >= U ? { a: it.a / U } : { b: it.b / U }); }
     if (gap.beam) { road.remove(gap.beam); gap.beam = null; }
     while (hollow.children.length) hollow.remove(hollow.children[0]);
     if (r === 0 && !gap.whole) {   /* a zero answer: no planks at all; the far island glides in to meet his */
@@ -328,7 +331,7 @@ export async function createSky(canvas) {
     const colour = colourer(it, v, it.op === '÷' ? r : r), cf = it.op === '÷' ? colour : (j => colour(j)), shown = Math.max(0, plain);
     const g = beamOf(shown, it.op === '÷' ? cf : (j => cf(j)), u, true); g.position.set(x0, 0, 0); road.add(g); gap.beam = g;
     const right = it.op === '÷' ? Number(r) * it.b : (gap.whole ? gap.whole - start : r), len = shown * u, need = gap.whole ? (gap.whole - start) * u : w;
-    const res = Math.abs(len - need) < 1e-6 && Number(v) === Number(r) ? 'land' : len < need - 1e-6 ? 'short' : Number(v) === Number(r) ? 'land' : 'long';
+    const res = Math.abs(len - need) < 1e-6 && same ? 'land' : len < need - 1e-6 ? 'short' : same ? 'land' : 'long';
     const dur = Math.min(1.05, 0.06 * shown + 0.15) / countSpeed;
     job = { kind: 'count', g, n: shown, k: 0, dur, res, onDone, u, x0, right, need, colour: cf, v };
     tick(true);

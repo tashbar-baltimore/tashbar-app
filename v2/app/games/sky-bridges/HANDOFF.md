@@ -43,3 +43,14 @@ HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.
 2. Painted side-view cast for the 3D world (order: boy walk/think/cheer/oops, guide point/nod) to replace the code-built figures; the K-ABC friends are used in "Who's right?".
 3. Fresh review 2 (G8 needs 5s).
 4. Seat 2G2 in docs/v2-all/program/LANES.md is open: the Sky Bridges levels must follow the Math facts skill map in program.json (LAUNCH-PROMPT.md section 5).
+
+## Seat 2G2 (session_0185JPkwjujQZgcuURgNaXNs, 2026-12-16): levels follow the Math facts map
+- Done: 30 levels in the map's order with its codes (card, "Seat 2G2"). bank.js: a 2.0 block after the 1.0 code adds C1, MQ, D9, MT, M11,
+  M12, MZ, DZ, swaps M4/M5 to her order, adds divide by 1 to D1; new levels ask 1.0's answer rule as the 1.0 level of the same sign.
+  Items carry `unit` (10 for MT); world.js draws a plank per ten. help.js: each new level's steps and example. Map spaced for 7 chapters.
+  Test: plays MT at 1366x768 and DZ at 390x844 too.
+## Next
+1. Look at MT and DZ as a boy (screens), and at the 7-chapter map.
+2. Levels still missing on the map: L04.07 share/groups, L03.12 Grade 2 equal groups, L05.04 times as many, L05.11 factors (ask: are
+   these Sky Bridges levels? they are on the map as "Sky Bridges, level to come").
+3. Painted cast; fresh review 2; then the HoS look (gate 6).

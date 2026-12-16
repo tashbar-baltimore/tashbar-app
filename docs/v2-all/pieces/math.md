@@ -9,3 +9,11 @@
 - **Open questions:**
   - HOS QUESTION: may a fresh Claude session score the 38 lessons (so the finished ones can show "preview ready")?
   - HOS QUESTION: the world art kit order (G2M-1 to G2M-30): to which image account address should it be emailed?
+
+- **Her math books absorbed (2026-12-16):** the Math skill map now has Grades 1-8 rows from her own Tashbar books and the Harcourt workbooks she sent (`docs/v2-all/khaver-core/sources/math-her-books.md`, `math-workbooks.md`). Grades 2-3 gaps are marked in the map; Grade 4 is next (seat 2L).
+## Seat 2L (launch, 2026-12-16): Place value and Facts lessons, session_01BjE2DZ2iqoc2VZDc1hhDvv
+- **Skill map coded** (`docs/v2-all/program/program.json`, Math, on top of the map from her books and the Harcourt workbooks): every Grade 2-5 place-value, operations and facts row has `code`, `game` and `family`; rows still to build have `plan` (their page). Ladder codes from 1.0 `src/SkillFlowData.js`; finer skills got the next free number (MATH.PV.L04.02, L05.03-04; MATH.OPS.L03.07-13, L04.10-16, L05.06-13, L06.06-08). Fractions, decimals, measurement and geometry rows are marked for family 4 or later.
+- **Gaps in Grades 2-3 (to build, seat 2L):** Grade 2 times0 (equal groups, x2 x5 x10), share0 (division as sharing); Grade 3 sq1 (square facts), div3 (divide by 1, 2, 5, 10), div4 (divide by 9), pv10k (place value to 10,000), col3 (add and subtract 3-4 digits), mul3 (multiply 2-3 digits by 1 digit), rem3 (divide with remainders). Grade 2 facts within 20 (MATH.OPS.L03.03) is fluency: the game carries it (Sky Bridges A1-A6, S1-S2). Grade 2 compare and order to 1,000 is taught in pv3.
+- **Game seats (2G Builders' Yard, 2G2 Sky Bridges):** each row names its game and "(level to come)". Grade 4 order: pv5a, pv5b, pv5c, pv5d, add5, sub5, fact12, expr5, cmp5, mul5b, mul5a, mul5c, div5a, div5b, word5, fact5. Grade 5: pv6a, mul6, div6a, div6b, ord6, expr6, word6.
+- **Lessons done to skill:** Grade 3 (built before). Grade 4: none yet.
+- **Next:** engine tools for big numbers (a chart to the millions, a column tool for adding and subtracting with trades), then batch 1: g4-math pv5a, pv5b, pv5c, pv5d, add5.
