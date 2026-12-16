@@ -1012,21 +1012,23 @@
      },
      {
       "skill": "Times: equal groups, x2, x5, x10 (her Book 4 starts here)",
-      "lesson": "",
+      "lesson": "g2-math/times0",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L03.12",
       "game": "The Sky Bridges, level E1 Equal groups of 2, 5, 10",
       "family": "2. Place value and facts",
-      "plan": "/g2-math/times0.html"
+      "plan": "/g2-math/times0.html",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Equal shares: division as sharing",
-      "lesson": "",
+      "lesson": "g2-math/share0",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L03.13",
       "game": "The Sky Bridges, level H1 Fair shares",
       "family": "2. Place value and facts",
-      "plan": "/g2-math/share0.html"
+      "plan": "/g2-math/share0.html",
+      "status": "draft: plays to Done at both sizes; review next"
      }
     ],
     "3": [
@@ -1156,30 +1158,33 @@
      },
      {
       "skill": "Square facts (3 x 3, 4 x 4 ...)",
-      "lesson": "",
+      "lesson": "g3-math/sq1",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
       "code": "MATH.OPS.L04.11",
       "game": "The Sky Bridges, level MQ Square facts",
       "family": "2. Place value and facts",
-      "plan": "/g3-math/sq1.html"
+      "plan": "/g3-math/sq1.html",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Divide by 1, 2, 5, 10 with fact families (her Book 7)",
-      "lesson": "",
+      "lesson": "g3-math/div3",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
       "code": "MATH.OPS.L04.12",
       "game": "The Sky Bridges, level D1 Divide by 1, 2, 5 and 10",
       "family": "2. Place value and facts",
-      "plan": "/g3-math/div3.html"
+      "plan": "/g3-math/div3.html",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Divide by 9 (her Book 7)",
-      "lesson": "",
+      "lesson": "g3-math/div4",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
       "code": "MATH.OPS.L04.13",
       "game": "The Sky Bridges, level D9 Divide by 9",
       "family": "2. Place value and facts",
-      "plan": "/g3-math/div4.html"
+      "plan": "/g3-math/div4.html",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Place value to 10,000",

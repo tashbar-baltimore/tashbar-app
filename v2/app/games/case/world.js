@@ -168,6 +168,9 @@ export async function createTown(canvas) {
   addEventListener('resize', resize); resize();
 
   let t = 0, last = performance.now(), slowT = 0, cheer = 0, talk = 0, sway = 0, lit = 0;
+  /* a case note: Reb Tzvi holds up a paper; it flutters up toward the boy's view and away (CASE-1-FIX2 review: the note happens in the town) */
+  const noteM = new THREE.MeshStandardMaterial({ color: 0xfff3d0, emissive: 0x806a40, emissiveIntensity: 0.5, side: THREE.DoubleSide, transparent: true }), flying = [];
+  function note() { if (!guide) return; const m = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.05), noteM.clone()); m.position.set(guide.position.x + 0.35, 2.0, guide.position.z); scene.add(m); flying.push({ m, a: 0 }); talk = 2.2; cheer = 1.0; }
   function loop(now) {
     requestAnimationFrame(loop);
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; t += dt;
@@ -186,6 +189,10 @@ export async function createTown(canvas) {
     if (bP.armL && bP.armR) { const c = cheer > 0; bP.armL.rotation.z = c ? 2.6 : 0.05 + Math.sin(t * 1.6) * 0.03; bP.armR.rotation.z = c ? -2.6 : -0.05 - Math.sin(t * 1.6) * 0.03; }
     if (gP.armR) gP.armR.rotation.z = talk > 0 ? -1.2 - Math.sin(t * 6) * 0.3 : -0.08;
     cheer = Math.max(0, cheer - dt); talk = Math.max(0, talk - dt); sway = Math.max(0, sway - dt);
+    for (let i = flying.length - 1; i >= 0; i--) { const f = flying[i]; f.a += dt; const k = f.a / 2.2;
+      if (k < 0.3) f.m.position.y = 2.0 + k * 1.5; else { f.m.position.y += dt * 1.4; f.m.position.z += dt * 5; f.m.position.x += Math.sin(f.a * 5) * dt; }
+      f.m.rotation.z = Math.sin(f.a * 6) * 0.4; f.m.rotation.y += dt * 2; f.m.material.opacity = k < 0.7 ? 1 : Math.max(0, 1 - (k - 0.7) / 0.3);
+      if (k >= 1) { scene.remove(f.m); f.m.geometry.dispose(); f.m.material.dispose(); flying.splice(i, 1); } }
     for (let i = 0; i < SP.n; i++) { if (SP.l[i] <= 0) { SP.p[i * 3 + 1] = -99; continue; } SP.l[i] -= dt; SP.v[i * 3 + 1] -= 4 * dt; SP.p[i * 3] += SP.v[i * 3] * dt; SP.p[i * 3 + 1] += SP.v[i * 3 + 1] * dt; SP.p[i * 3 + 2] += SP.v[i * 3 + 2] * dt; } SP.g.attributes.position.needsUpdate = true;
     aim(); cam.pos.lerp(cam.tp, Math.min(1, raw * 1.8)); cam.look.lerp(cam.tl, Math.min(1, raw * 2.2));
     camera.position.copy(cam.pos); if (sway > 0) camera.position.x += Math.sin(t * 22) * 0.08 * sway; camera.lookAt(cam.look);
@@ -204,7 +211,7 @@ export async function createTown(canvas) {
       if (sparks && n > before) { const L = lanterns[n - 1]; sparkle(L.x, 3.2, L.z); } },
     lit() { return lit; },
     flicker() { const L = lanterns[Math.max(0, lit - 1)]; if (L) L.flick = 1.1; sway = 0.6; },
-    cheer() { cheer = 1.4; }, talk() { talk = 2.2; },
+    cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, note,
     stats() { return { pr, lit, chapter }; }
   };
 }

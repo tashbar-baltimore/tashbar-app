@@ -89,3 +89,9 @@ The 3 changes that matter most:
 1. The painted people (GAME-E4-1) in, so Reb Tzvi and the boy match the painted street.
 2. One case counter, not two: "0 of 7 clues" stays at 0 while the 5 note boxes fill, and nothing says what a note does. Make each note a clue, or label the notes ("5 notes open the box").
 3. Make a filled note happen in the world (Reb Tzvi walks to the next door, the note is pinned on the board); on a phone, put the strip on one row.
+
+## Fixes for re-review 2 (CASE-1-FIX2 by REV4; 3G2, 2026-12-16)
+1. **One counter, one goal:** a single chip: "📌 0/7 · Town Hall · Case notes 1 of 5 □□□□□" (the place hides on a phone so it stays on one row); Reb Tzvi says what the notes are for ("Five notes finish this street.").
+2. **A note happens in the town:** when a note fills, Reb Tzvi holds up a paper that flutters up toward the boy and away, while the boy cheers.
+3. Waits on art: the painted people (GAME-E4-1; HOS QUESTION above).
+- `node v2/tests/case.js`: 0 FAIL.

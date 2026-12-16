@@ -10,6 +10,8 @@
     'g2-math/pv1': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L03.02', does: 'build and read 3-digit loads' },
     'g2-math/pv2': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L03.03', does: 'stretch and squeeze loads (expanded form)' },
     'g2-math/pv3': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L03.01', does: 'compare and line up loads' },
+    'g2-math/times0': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.12', does: 'equal groups of 2, 5 and 10' },
+    'g2-math/share0': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.13', does: 'fair shares' },
     'g2-math/pv4': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L03.04', does: 'jump 10 or 100 more or less' },
     /* Grade 2 Word Study (Mrs. Khaver's units) -> Snowline (v2/app/games/snowline, one level per unit, ws-bank.js made from the lessons) */
     /* Grade 2 Math, arrays -> The Sky Bridges, level R1 (rows of chairs) */
@@ -48,6 +50,9 @@
     'g3-math/times3': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.06', does: 'times 7, 8 and 9' },
     'g3-math/times4': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.01', does: 'every times fact to 10 × 10' },
     'g3-math/div2': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.02', does: 'divide facts' },
+    'g3-math/sq1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.11', does: 'square facts' },
+    'g3-math/div3': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.02', does: 'divide by 2, 5 and 10' },
+    'g3-math/div4': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.13', does: 'divide by 9' },
     'g3-math/times5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.08', does: 'times tens (3 × 40)' },
     /* Grade 4 Math (seat 2L) -> The Sky Bridges, chapter 7 */
     'g4-math/fact12': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.12', does: 'times and divide facts to 12' },
