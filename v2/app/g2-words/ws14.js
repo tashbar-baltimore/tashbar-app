@@ -133,10 +133,6 @@ WSU({
 ],
 "heart": [
 [
-"after",
-"Come after lunch."
-],
-[
 "every",
 "I see him every week."
 ],
@@ -153,8 +149,16 @@ WSU({
 "pic": "/pics/ws-u14-book.webp",
 "alt": "Chaim reads a book about a pony and a bee",
 "pair": [
-{"text": "Feed the <b>pony</b>.", "pic": "/pics/ws-w-pony.webp", "alt": "A small brown pony"},
-{"text": "A <b>bee</b> can sting.", "pic": "/pics/ws-w-bee.webp", "alt": "A honeybee on a flower"}
+{
+"text": "Feed the <b>pony</b>.",
+"pic": "/pics/ws-w-pony.webp",
+"alt": "A small brown pony"
+},
+{
+"text": "A <b>bee</b> can sting.",
+"pic": "/pics/ws-w-bee.webp",
+"alt": "A honeybee on a flower"
+}
 ],
 "point": "<b>Pony</b> ends with y. <b>Bee</b> has ee. Both say long e."
 },
@@ -239,7 +243,7 @@ WSU({
 "right": 0,
 "why": "Long e at the end of a two-part word is often <b>y</b>. <b>pony</b>.",
 "pay": "Dovid used y at the end!",
-"hint": "Long e at the end of a two-part word: often y."
+"hint": "Say po · ny. Which letter ends it?"
 },
 "we3": {
 "w": "queen",

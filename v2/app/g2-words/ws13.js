@@ -1,6 +1,6 @@
 /* v2/app/g2-words/ws13.js: Grade 2 Word Study, Unit 13 (Long o teams).
    SOURCE: Mrs. Khaver's Grade 2 spelling book, Unit 13: her word list, review and heart words, word sort, rhymes, meanings, sentences, proofread paragraph and spelling test.
-   Changes from the book: boys' names, Ima and Abba; "Grandpa" is Zaidy. Builds on: Unit 6: long o with a silent e. Engine: ws-unit.js. Code: WS.G2.U13. */
+   Changes from the book: boys' names, Ima and Abba; "Grandpa" is Zeidy. Builds on: Unit 6: long o with a silent e. Engine: ws-unit.js. Code: WS.G2.U13. */
 WSU({
 "id": "g2-ws13",
 "skill": "I can spell long o with o, oa, ow and oe.",
@@ -150,10 +150,18 @@ WSU({
 "label": "Swim time",
 "title": "Long o, many ways.",
 "pic": "/pics/ws-u13-float.webp",
-"alt": "Zaidy helps Dovid float in a lake",
+"alt": "Zeidy helps Dovid float in a lake",
 "pair": [
-{"text": "Zaidy helps me <b>float</b>.", "pic": "/pics/ws-u13-float.webp", "alt": "Zaidy, waist-deep in a lake, helps Dovid float; both in modest swim shirts"},
-{"text": "Look at the <b>snow</b>!", "pic": "/pics/ws-w-snowstorm.webp", "alt": "A house in a snowstorm"}
+{
+"text": "Zeidy helps me <b>float</b>.",
+"pic": "/pics/ws-u13-float.webp",
+"alt": "Zeidy, waist-deep in a lake, helps Dovid float; both in modest swim shirts"
+},
+{
+"text": "Look at the <b>snow</b>!",
+"pic": "/pics/ws-w-snowstorm.webp",
+"alt": "A house in a snowstorm"
+}
 ],
 "point": "<b>Float</b> has oa. <b>Snow</b> has ow. Both say long o."
 },
@@ -238,7 +246,7 @@ WSU({
 "right": 1,
 "why": "Long o at the end is often <b>ow</b>. <b>show</b>.",
 "pay": "Avi used ow at the end!",
-"hint": "Long o at the end: often ow."
+"hint": "Say show. Which letters end it?"
 },
 "we3": {
 "w": "toast",
@@ -248,7 +256,7 @@ WSU({
 "who": "Dovid",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "My Zaidy will help me swim. He can do moast things in a lake. First he got me to flote. He said, \"Lie back. Do not let one toa hit the sand.\" Zaidy toeld me how he swam in a lake as a boy. Next time he will sho me how to swim laps. My pal Jow will come too!",
+"text": "My Zeidy will help me swim. He can do moast things in a lake. First he got me to flote. He said, \"Lie back. Do not let one toa hit the sand.\" Zeidy toeld me how he swam in a lake as a boy. Next time he will sho me how to swim laps. My pal Jow will come too!",
 "fix": [
 [
 "moast",

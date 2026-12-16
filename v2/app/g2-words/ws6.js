@@ -131,10 +131,6 @@ WSU({
 "I have a hat."
 ],
 [
-"off",
-"Turn off the light."
-],
-[
 "took",
 "He took my pen."
 ]
@@ -147,8 +143,16 @@ WSU({
 "pic": "/pics/ws-u06-dog.webp",
 "alt": "Dovid runs after his brown dog",
 "pair": [
-{"text": "Dovid has a <b>dog</b>.", "pic": "/pics/ws-w-dog.webp", "alt": "A friendly brown dog with a wet black nose"},
-{"text": "The dog has a wet <b>nose</b>.", "pic": "/pics/ws-w-nose.webp", "alt": "A cartoon puppy's face up close, the wet nose in front"}
+{
+"text": "Dovid has a <b>dog</b>.",
+"pic": "/pics/ws-w-dog.webp",
+"alt": "A friendly brown dog with a wet black nose"
+},
+{
+"text": "The dog has a wet <b>nose</b>.",
+"pic": "/pics/ws-w-nose.webp",
+"alt": "A cartoon puppy's face up close, the wet nose in front"
+}
 ],
 "point": "<b>Dog</b> has short o. <b>Nose</b> has long o. The e at the end makes the o long."
 },

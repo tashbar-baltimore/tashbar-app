@@ -151,7 +151,7 @@ WSU({
 "label": "The train",
 "title": "Long a, many ways.",
 "pic": "/pics/ws-u11-train.webp",
-"alt": "Naftali and Zaidy wait for a steam train",
+"alt": "Naftali and Zeidy wait for a steam train",
 "pair": [
 {"text": "Get on the <b>train</b>.", "pic": "/pics/ws-w-train.webp", "alt": "A red steam train engine"},
 {"text": "The <b>sleigh</b> is in the snow.", "pic": "/pics/ws-w-sleigh.webp", "alt": "A wooden sleigh on snow, no rider"}

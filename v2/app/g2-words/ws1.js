@@ -127,16 +127,8 @@ WSU({
 ],
 "heart": [
 [
-"help",
-"Can you help me?"
-],
-[
 "why",
 "Why is it dark?"
-],
-[
-"for",
-"This is for you."
 ]
 ],
 "sortSay": "Sort by the vowel sound.",
@@ -147,8 +139,16 @@ WSU({
 "pic": "/pics/ws-u01-fishtank.webp",
 "alt": "Dovid and Avi add a plant to the class fish tank",
 "pair": [
-{"text": "Avi and I <b>fix</b> the fish tank.", "pic": "/pics/ws-u01-fishtank.webp", "alt": "Dovid and Avi kneel by a class fish tank; Dovid puts in a plant, Avi holds a net"},
-{"text": "The <b>cat</b> sat in a box.", "pic": "/pics/ws-w-cat.webp", "alt": "A friendly orange tabby cat sitting"}
+{
+"text": "Avi and I <b>fix</b> the fish tank.",
+"pic": "/pics/ws-u01-fishtank.webp",
+"alt": "Dovid and Avi kneel by a class fish tank; Dovid puts in a plant, Avi holds a net"
+},
+{
+"text": "The <b>cat</b> sat in a box.",
+"pic": "/pics/ws-w-cat.webp",
+"alt": "A friendly orange tabby cat sitting"
+}
 ],
 "point": "<b>Fix</b> has short i. <b>Cat</b> has short a."
 },

@@ -130,20 +130,7 @@ WSU({
 "Eli had a bath in the tub."
 ]
 ],
-"heart": [
-[
-"by",
-"Sit by me."
-],
-[
-"he",
-"He is my friend."
-],
-[
-"she",
-"She has a red pen."
-]
-],
+"heart": [],
 "sortSay": "Sort by the blend.",
 "sortHint": "Find the two letters that go side by side.",
 "hook": {
@@ -152,8 +139,16 @@ WSU({
 "pic": "/pics/ws-u03-purim.webp",
 "alt": "Naftali tries on his Purim mask and belt",
 "pair": [
-{"text": "Naftali has a <b>mask</b>.", "pic": "/pics/ws-w-mask.webp", "alt": "A colorful Purim mask with no face behind it"},
-{"text": "He has a <b>belt</b> on.", "pic": "/pics/ws-w-belt.webp", "alt": "A brown leather belt with a buckle, curled"}
+{
+"text": "Naftali has a <b>mask</b>.",
+"pic": "/pics/ws-w-mask.webp",
+"alt": "A colorful Purim mask with no face behind it"
+},
+{
+"text": "He has a <b>belt</b> on.",
+"pic": "/pics/ws-w-belt.webp",
+"alt": "A brown leather belt with a buckle, curled"
+}
 ],
 "point": "In <b>mask</b>, s and k sit side by side. In <b>belt</b>, l and t do. Sound out both."
 },

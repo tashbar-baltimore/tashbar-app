@@ -80,11 +80,11 @@ WSU({
 [
 "new",
 [
-"few",
-"mew"
+"stew",
+"chew"
 ],
 [
-"menu",
+"cube",
 "unit"
 ]
 ],
@@ -133,10 +133,6 @@ WSU({
 ],
 "heart": [
 [
-"began",
-"We began to eat."
-],
-[
 "come",
 "Come with me."
 ],
@@ -153,8 +149,12 @@ WSU({
 "pic": "/pics/ws-u15-canteen.webp",
 "alt": "A boy points at the canteen menu, a cold drink with ice cubes on his tray",
 "pair": [
-{"text": "Get an ice <b>cube</b>."},
-{"text": "Pick a <b>few</b> good things."}
+{
+"text": "Get an ice <b>cube</b>."
+},
+{
+"text": "Pick a <b>few</b> good things."
+}
 ],
 "point": "<b>Cube</b> has u and an e at the end. <b>Few</b> has ew. Both say long u."
 },
@@ -217,7 +217,7 @@ WSU({
 "Long u at the end of a part: just <b>u</b>.",
 "/z/. Write <b>s</b>.",
 "Short i. Write <b>i</b>.",
-"/k/ at the end of a long word: often <b>c</b>."
+"/k/ at the end of a two-part word: often <b>c</b>."
 ],
 "end": "In mu · sic, u alone says long u."
 }
@@ -241,7 +241,7 @@ WSU({
 "right": 1,
 "why": "Music is mu · sic. Long u at the end of a part is often just <b>u</b>. <b>music</b>.",
 "pay": "Avi wrote u alone!",
-"hint": "Long u at the end of a part: often just u."
+"hint": "Say mu · sic. What is at the end of mu?"
 },
 "we3": {
 "w": "cute",
