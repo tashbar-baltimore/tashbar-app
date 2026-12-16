@@ -9,7 +9,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#e9d7b4;font-family:'T
 [hidden]{display:none!important}
 .sw-loading{margin:auto;font-size:50px;font-weight:900;color:#5a3a10;text-shadow:0 3px 0 #fff}
 .sw-panel{margin:auto;max-width:760px;width:calc(100% - 24px);max-height:calc(100vh - 110px);overflow:auto;box-sizing:border-box;text-align:center;background:rgba(255,248,232,.94);border-radius:28px;padding:20px 24px 24px;box-shadow:0 18px 50px rgba(40,24,6,.4)}
-.sw-panel h1{margin:0;font-size:52px;line-height:1.05;font-weight:900;color:#4a2a10;font-family:Georgia,'Times New Roman',serif}
+.sw-panel h1{margin:0;font-size:52px;line-height:1.05;font-weight:900;color:#4a2a10;font-family:inherit}
 .sw-panel h2{margin:0 0 6px;font-size:30px;color:#4a2a10}
 .sw-panel small{display:block;font-size:15px;font-weight:800;color:#8a5a20;text-transform:uppercase;letter-spacing:.06em}
 .sw-sub{margin:6px 0 12px;font-size:23px;font-weight:700;color:#5a3a18}
