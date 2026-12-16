@@ -1,0 +1,317 @@
+/* Kriyah Kingdom: THE COURSE (COURSE-PLAN.md). A real Ashkenazi Kriyah program, one new sound at a time.
+   HoS 2026-12-16: "make the curriculum incredible ... so deep, so amazing, so ambitious". It replaces "all the letters,
+   then all the nekudos" with Orton-Gillingham synthetic reading: from the very first lesson he reads beats, and every word
+   he sees is made ONLY of what he has learned (checked here, by code, from the word's own letters and nekudos).
+   Every lesson: review -> meet the new sound (memory picture, story) -> I do -> we do -> you do -> real words -> a game -> check.
+   He moves on only when the check shows he has it (mastery). Shared by the site (browser) and the tests (Node). */
+(function(root){
+"use strict";
+/* ---------- sounds (Ashkenazi, as taught in cheder) ---------- */
+const V = {'א':'','בּ':'b','ב':'v','ג':'g','ד':'d','ה':'h','ו':'v','ז':'z','ח':'ch','ט':'t','י':'y','כּ':'k','כ':'ch','ך':'ch','ל':'l','מ':'m','ם':'m','נ':'n','ן':'n','ס':'s','ע':'','פּ':'p','פ':'f','ף':'f','צ':'tz','ץ':'tz','ק':'k','ר':'r','שׁ':'sh','שׂ':'s','תּ':'t','ת':'s'};
+const NAME = {'א':'Alef','בּ':'Beis','ב':'Veis','ג':'Gimmel','ד':'Daled','ה':'Hei','ו':'Vov','ז':'Zayin','ח':'Ches','ט':'Tes','י':'Yud','כּ':'Kaf','כ':'Chaf','ך':'Chaf at the end','ל':'Lamed','מ':'Mem','ם':'Mem at the end','נ':'Nun','ן':'Nun at the end','ס':'Samech','ע':'Ayin','פּ':'Pei','פ':'Fei','ף':'Fei at the end','צ':'Tzadik','ץ':'Tzadik at the end','ק':'Kuf','ר':'Reish','שׁ':'Shin','שׂ':'Sin','תּ':'Tof','ת':'Sof'};
+const NEK = {kometz:['ָ','Kometz','aw','aw'], pasach:['ַ','Pasach','ah','a'], segol:['ֶ','Segol','eh','e'], tzeirei:['ֵ','Tzeirei','ay','ay'], chirik:['ִ','Chirik','ee','i'], cholam:['ֹ','Cholam','o','o'], kubutz:['ֻ','Kubutz','oo','oo'], shuruk:['וּ','Shuruk','oo','oo'], sheva:['ְ','Sheva',"'","'"]};   // [mark, name, open sound, closed sound]
+const MARK2NEK = {'ָ':'kometz','ַ':'pasach','ֶ':'segol','ֵ':'tzeirei','ִ':'chirik','ֹ':'cholam','ֺ':'cholam','ֻ':'kubutz','ְ':'sheva','ֱ':'chataf','ֲ':'chataf','ֳ':'chataf'};
+const SOF = {'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'};
+const RULES = {   // the reading rules, in a boy's words (what the General says), with an example
+  closed:   {name:'A letter at the end', line:'A letter with no nekudah at the end closes the beat. מָם says "mawm".', ex:'שָׁם'},
+  quiet:    {name:'Quiet letters at the end', line:'An Alef or Hei at the end with no nekudah is quiet. מָה says "maw".', ex:'מָה'},
+  yud:      {name:'The helper Yud', line:'A Yud after Chirik or Tzeirei is quiet. It only helps: מִי says "mee".', ex:'מִי'},
+  sheva:    {name:'Sheva at the start', line:'A Sheva at the start is a tiny quick sound: שְׁמַע says "sh\'ma".', ex:'שְׁמַע'},
+  sheva2:   {name:'The quiet Sheva', line:'A Sheva in the middle closes the beat: מִצְוָה says "mitz-vaw".', ex:'מִצְוָה'},
+  chataf:   {name:'Chataf', line:'Two dots next to a nekudah: say that nekudah, very quick. אֲנִי says "a-nee".', ex:'אֲנִי'},
+  endpasach:{name:'Pasach at the end', line:'A Pasach under the last Ches or Ayin is said first: רוּחַ says "roo-ach".', ex:'רוּחַ'},
+  dagesh:   {name:'The dot that works twice', line:'A dot in the middle can close one beat and start the next: אִמָּא says "im-maw".', ex:'אִמָּא'},
+  katan:    {name:'Kometz Katan', line:'In some words the Kometz is short and says "o": כָּל says "kol".', ex:'כָּל'}
+};
+const KATAN = new Set(['כָּל','חָכְמָה']);
+const BAD = /יה|אל(?![א-ת])|^אֵל|שד[י]/;   // never make a holy name by chance in a made-up beat
+
+/* ---------- what a written word asks of a reader ---------- */
+const isLet = ch => ch >= 'א' && ch <= 'ת';
+function clusters(w){ const out=[]; for(const ch of w.normalize('NFC')){ if(isLet(ch)) out.push({b:ch, m:''}); else if(out.length && ch>='֑' && ch<='ׇ') out[out.length-1].m+=ch; } return out; }
+const vowelOf = m => { for(const ch of m) if(MARK2NEK[ch]) return MARK2NEK[ch]; return null; };
+/* need(word): every letter, nekudah and rule a boy must know to read it. Returns a Set of tokens. */
+function need(word){
+  const N = new Set(), words = word.split(/\s+/).filter(Boolean);
+  for(const w of words){ const cs = clusters(w); if(KATAN.has(w.normalize('NFC'))) N.add('katan');
+    const vavVowel = c => c && c.b==='ו' && !/[\u05B0-\u05B8\u05BB]/.test(c.m) && (c.m.includes('\u05B9') || c.m.includes('\u05BC'));
+    cs.forEach((c,i) => { const {b,m}=c, dot=m.includes('\u05BC'), v=vowelOf(m), last=i===cs.length-1, prev=cs[i-1], pv=prev&&(vowelOf(prev.m)||(vavVowel(prev)?'cholam':null));
+      if(!v && !last && b!=='ו' && vavVowel(cs[i+1])){ let id=b; if(b==='ש') id=m.includes('\u05C2')?'שׂ':'שׁ'; else if('בכפת'.includes(b)) id=dot?b+'\u05BC':b; N.add(id); return; }
+      if(b==='ו' && !v && m.includes('ֹ')){ N.add('cholamvav'); N.add('cholam'); return; }   // וֹ
+      if(b==='ו' && m.includes('ֹ') && !/[ְ-ָֻ]/.test(m)){ N.add('cholamvav'); N.add('cholam'); return; }
+      if(b==='ו' && dot && !/[ְ-ֹֻ]/.test(m)){ N.add('shuruk'); return; }               // וּ
+      if(b==='י' && !v && !dot && pv && ['chirik','tzeirei','segol'].includes(pv)){ N.add('yud'); return; }   // the helper Yud
+      if((b==='א'||b==='ה') && !v && !dot && i>0){ N.add('quiet'); return; }                          // quiet at the end (or in the middle)
+      let id = b;
+      if(b==='ש') id = m.includes('ׂ') ? 'שׂ' : 'שׁ';
+      else if('בכפת'.includes(b)) id = dot ? b+'ּ' : b;
+      N.add(id);
+      if(v==='chataf'){ N.add('chataf'); const base = m.includes('ֱ')?'segol':m.includes('ֲ')?'pasach':'kometz'; N.add(base); }
+      else if(v==='sheva'){ if(b==='ך') N.add('kaf-sheva'); else if(i===0 || (prev && vowelOf(prev.m)==='sheva')) N.add('sheva'); else N.add('sheva2'); }
+      else if(v){ N.add(v); if(last && v==='pasach' && (b==='ח'||b==='ע') && i>0) N.add('endpasach'); }
+      else if(last) N.add('closed');
+      else if(!'אהוי'.includes(b)) N.add('sheva2');   // a letter with nothing under it in the middle: read it as closing the beat
+    }); }
+  return N;
+}
+const can = (word, K) => { for(const t of need(word)) if(!K.has(t)) return false; return true; };
+
+/* ---------- the course: 9 lands, one new thing a lesson ----------
+   n: what is new. hook: what the General says to open the lesson. land: which castle of the kingdom map. */
+const LANDS = [
+  {id:'garden',  name:'The Listening Garden', pic:'kk-garden',   line:'First we train our ears. No page yet!'},
+  {id:'fortress',name:'The Letter Fortress',   pic:'kk-fortress', line:'Here letters and Kometz build your first beats.'},
+  {id:'fortress2',name:'The Fortress Bridge',  pic:'kk-bridge',   line:'Pasach joins the army. Two sounds, aw and ah!'},
+  {id:'tower',   name:'The Nekudos Tower',     pic:'kk-tower',    line:'Every floor of the tower is a new nekudah.'},
+  {id:'tower2',  name:'The Tower Garden',      pic:'kk-tower',    line:'Segol and Tzeirei: eh and ay.'},
+  {id:'tower3',  name:'The Tower Top',         pic:'kk-tower',    line:'Cholam and the two Oo sounds.'},
+  {id:'bridge',  name:'The Bridge of Beats',   pic:'kk-bridge',   line:'Sheva: the beats join into long words.'},
+  {id:'secrets', name:'The Hall of Secrets',   pic:'kk-secrets',  line:'Every door here hides a reading secret.'},
+  {id:'siddur',  name:'The Siddur Palace',     pic:'kk-siddur',   line:'Now you read real tefillah, smooth and proud.'}
+];
+const L = (u, n, hook, t) => ({u, n:[].concat(n), hook, t});
+const SEQ = [
+  // 0 The Listening Garden: ears first (Orton-Gillingham: sounds before letters). The grown-up says it; he answers.
+  {u:0, ear:'clap',  t:'Clap the beats',     hook:'Clap with me! Every beat gets one clap.'},
+  {u:0, ear:'first', t:'The first sound',     hook:'Listen to the very first sound of a word.'},
+  {u:0, ear:'blend', t:'Push the sounds together', hook:'I say the sounds apart. You push them together!'},
+  // 1 The Letter Fortress: Kometz and the first letters. He reads from today.
+  L(1, ['kometz','מ','שׁ'], 'Meet Kometz, Mem and Shin. Today you start reading!'),
+  L(1, 'ל',   'Lamed is the tallest letter. It stands up high!'),
+  L(1, 'closed', 'A letter at the end closes the door of the beat.'),
+  L(1, 'ם',   'Mem has a special shape at the end of a word.'),
+  L(1, 'בּ',  'Beis is a house with a door, and a dot inside.'),
+  L(1, 'תּ',  'Tof stands on one foot. t!'),
+  L(1, 'ר',   'Reish is round, like a bent head. r!'),
+  L(1, 'נ',   'Nun bends like a little boy bowing. n!'),
+  L(1, 'ן',   'Nun at the end stands up straight and tall.'),
+  L(1, 'ד',   'Daled has a corner. Reish is round. Look closely!'),
+  L(1, 'ה',   'Hei has a little window open. h!'),
+  {u:1, check:true, t:'The Fortress gate', hook:'Read me the Fortress words, and its gate opens!'},
+  // 2 The Fortress Bridge: Pasach, and the rest of the plain letters
+  L(2, 'pasach', 'Pasach is a flat line: ah. Kometz has a little T: aw.'),
+  L(2, 'א',   'Alef makes no sound. It lets the nekudah talk.'),
+  L(2, 'ג',   'Gimmel walks with one foot out. g!'),
+  L(2, 'ק',   'Kuf has a leg that goes down low. k!'),
+  L(2, 'ח',   'Ches is closed all around, like a gate. ch!'),
+  L(2, 'ע',   'Ayin is quiet too. Only its nekudah talks.'),
+  L(2, 'ט',   'Tes opens at the top, like a basket. t!'),
+  L(2, 'ס',   'Samech is round all around. s!'),
+  L(2, 'quiet','Some letters at the end keep quiet. Shhh!'),
+  L(2, 'צ',   'Tzadik has a straight back and arms up. tz!'),
+  L(2, 'ז',   'Zayin wears a hat. Vov does not. z!'),
+  L(2, 'ו',   'Vov is a straight line with a little head. v!'),
+  L(2, 'י',   'Yud is the smallest letter. It floats up high. y!'),
+  {u:2, check:true, t:'The Bridge gate', hook:'Cross the bridge: read me all of these!'},
+  // 3 The Nekudos Tower: Chirik, the helper Yud, and the dotted twins
+  L(3, 'chirik', 'Chirik is one little dot under the letter: ee!'),
+  L(3, 'yud',  'After Chirik, a Yud just helps. It makes no sound.'),
+  L(3, 'ב',   'Veis is Beis without the dot: v!'),
+  L(3, 'כּ',  'Kaf is round. Beis has a corner. Kaf says k!'),
+  L(3, 'כ',   'Chaf is Kaf without the dot: ch!'),
+  L(3, 'ך',   'Chaf at the end goes down low.'),
+  L(3, 'פּ',  'Pei has a mouth with a dot in it: p!'),
+  L(3, 'פ',   'Fei is Pei without the dot: f!'),
+  L(3, 'ף',   'Fei at the end goes down low.'),
+  {u:3, check:true, t:'The Tower door', hook:'Read these, and the Tower door opens!'},
+  // 4 The Tower Garden: Segol, Tzeirei, Sof, Sin, Tzadik at the end
+  L(4, 'segol',  'Segol is three eggs: eh!'),
+  L(4, 'tzeirei','Tzeirei is two eggs side by side: ay!'),
+  L(4, 'ת',   'Sof is Tof without the dot: s!'),
+  L(4, 'שׂ',  'Sin has its dot on the left side: s!'),
+  L(4, 'ץ',   'Tzadik at the end goes down straight.'),
+  {u:4, check:true, t:'The Garden gate', hook:'Show me eh and ay, and the garden opens!'},
+  // 5 The Tower Top: Cholam, and the Oo sounds
+  L(5, 'cholam',   'Cholam is a dot up high, on the left: o!'),
+  L(5, 'cholamvav','A Vov with a dot on its head also says o!'),
+  L(5, 'kubutz',   'Kubutz is three dots going down a slide: oo!'),
+  L(5, 'shuruk',   'A Vov with a dot in its middle says oo!'),
+  {u:5, check:true, t:'The Tower top', hook:'Read me these from the top of the tower!'},
+  // 6 The Bridge of Beats: Sheva
+  L(6, 'sheva',  'Sheva at the start is a tiny, quick sound.'),
+  L(6, 'sheva2', 'Sheva in the middle closes the beat.'),
+  L(6, 'kaf-sheva','Chaf at the end often has a Sheva inside: ch!'),
+  {u:6, check:true, t:'Across the bridge', hook:'Long words now! Cross the whole bridge!'},
+  // 7 The Hall of Secrets: the rules
+  L(7, 'chataf',    'A Chataf is a quick nekudah with two dots.'),
+  L(7, 'endpasach', 'Pasach at the end comes first: roo-ach!'),
+  L(7, 'dagesh',    'Sometimes a dot makes a letter work twice.'),
+  L(7, 'katan',     'A secret: sometimes Kometz says o.'),
+  {u:7, check:true, t:'The Hall of Secrets', hook:'You know every secret. Prove it!'},
+  // 8 The Siddur Palace: real tefillah, smooth
+  {u:8, phrase:0, t:'Modeh Ani',     hook:'The first words a Yid says every morning.'},
+  {u:8, phrase:1, t:'Modeh Ani, part 2', hook:'Now the end of Modeh Ani.'},
+  {u:8, phrase:2, t:'Mah Tovu',      hook:'What we say when we walk into shul.'},
+  {u:8, phrase:3, t:'Torah Tziva',   hook:'The first pasuk a child learns.'},
+  {u:8, check:true, t:'The Siddur Palace', hook:'Read like a real Yid in shul!'}
+].map((s,i)=>Object.assign({i, id:'c'+String(i).padStart(2,'0')}, s, s.n?{t:s.t||titleOf(s.n)}:{}));
+function titleOf(n){ const k=n[n.length-1]; if(NEK[k]) return 'Meet '+NEK[k][1]; if(RULES[k]) return RULES[k].name; if(k==='cholamvav') return 'Vov with a dot on top'; if(k==='kaf-sheva') return 'Chaf at the end with a Sheva';
+  const ns=n.map(x=>NEK[x]?NEK[x][1]:NAME[x]); return 'Meet '+(ns.length>1 ? ns.slice(0,-1).join(', ')+' and '+ns[ns.length-1] : NAME[k]); }
+
+/* ---------- real words, each with how it sounds and what it means (no holy names) ---------- */
+const WORDS = [
+ ['שָׁם','shawm','there'],['מָר','mawr','bitter'],['רָם','rawm','high'],['תָּם','tawm','whole and simple'],['שָׁר','shawr','he sings'],['מָן','mawn','the mon in the midbar'],
+ ['רָן','rawn','sings with joy'],['דָּן','Dawn','Dan, a shevet'],['הָר','hawr','a mountain'],['שָׁלָם','shaw-lawm','whole'],['מָשָׁל','maw-shawl','a mashal'],['בָּרָד','baw-rawd','hail'],
+ ['דָּר','dawr','lives'],['הָדָר','haw-dawr','beauty'],
+ ['גַּם','gam','also'],['דָּג','dawg','a fish'],['אָדָם','aw-dawm','a person'],['חַם','cham','hot'],['קַר','kar','cold'],['טַל','tal','dew'],['סַל','sal','a basket'],['עַם','am','a nation'],
+ ['שַׁעַר','sha-ar','a gate'],['נַעַר','na-ar','a boy'],['גַּן','gan','a garden'],['צַד','tzad','a side'],['יָם','yawm','the sea'],['יָד','yawd','a hand'],['חַג','chag','a Yom Tov'],['קָם','kawm','got up'],
+ ['קַל','kal','easy'],['מָה','maw','what'],['בָּא','baw','came'],['אַתָּה','a-taw','you'],['עַתָּה','a-taw','now'],['שָׁנָה','shaw-naw','a year'],['חַלָּה','cha-law','challah'],['מַצָּה','ma-tzaw','matzah'],
+ ['אַבָּא','a-baw','Abba'],['סַבָּא','sa-baw','Zaidy'],['זָז','zawz','moves'],['וָו','vawv','a hook'],
+ ['מִי','mee','who'],['כִּי','kee','because'],['פִּי','pee','my mouth'],['שִׁיר','sheer','a song'],['גִּיל','geel','joy'],['דִּין','deen','a law'],['אִישׁ','eesh','a man'],['אִם','im','if'],['עִם','im','with'],
+ ['אִמָּא','i-maw','Ima'],['נִסִּים','ni-seem','miracles'],['צַדִּיק','tza-deek','a tzaddik'],['חָלָב','chaw-lawv','milk'],['זָהָב','zaw-hawv','gold'],['לָבָן','law-vawn','white'],['אָב','awv','a father'],
+ ['כַּף','kaf','a spoon'],['פִּיל','peel','an elephant'],['דַּף','daf','a page'],['אַף','af','a nose'],['עָף','awf','flies'],['חָכָם','chaw-chawm','wise'],['בִּימָה','bee-maw','the bimah'],
+ ['לֶחֶם','le-chem','bread'],['יֶלֶד','ye-led','a child'],['כֶּלֶב','ke-lev','a dog'],['גֶּשֶׁם','ge-shem','rain'],['חֶסֶד','che-sed','kindness'],['בֵּן','bayn','a son'],['אֵם','aym','a mother'],
+ ['שֵׁם','shaym','a name'],['עֵץ','aytz','a tree'],['אֶרֶץ','e-retz','land'],['סֵפֶר','say-fer','a sefer'],['בַּיִת','ba-yis','a house'],['שַׁבָּת','sha-baws','Shabbos'],['בָּשָׂר','baw-sawr','meat'],
+ ['עֶשֶׂר','e-ser','ten'],['שָׂדֶה','saw-deh','a field'],['פֶּסַח','pe-sach','Pesach'],['כִּסֵּא','ki-say','a chair'],['דֶּלֶת','de-les','a door'],['זֶה','zeh','this'],['אֵשׁ','aysh','fire'],['רֶגֶל','re-gel','a foot'],['בֶּגֶד','be-ged','clothes'],
+ ['שָׁלוֹם','shaw-lom','peace, hello'],['תּוֹרָה','to-raw','Torah'],['טוֹב','tov','good'],['קוֹל','kol','a voice'],['יוֹם','yom','a day'],['גָּדוֹל','gaw-dol','big'],['אוֹר','or','light'],['לֹא','lo','no'],
+ ['מֹשֶׁה','Mo-sheh','Moshe'],['אֹהֶל','o-hel','a tent'],['עוֹלָם','o-lawm','the world'],['יוֹסֵף','Yo-sayf','Yosef'],['כֹּהֵן','ko-hayn','a kohen'],['שׁוֹפָר','sho-fawr','a shofar'],['סוֹף','sof','the end'],['דּוֹד','dod','an uncle'],
+ ['הוּא','hoo','he'],['סוּכָּה','soo-kaw','a sukkah'],['כֻּלָּם','koo-lawm','everyone'],['פּוּרִים','Poo-reem','Purim'],['תּוּת','toos','a strawberry'],['שׁוּק','shook','a market'],['אוּלָם','oo-lawm','a hall'],
+ ['שְׁמַע','sh\'ma','hear'],['בְּרָכָה','b\'raw-chaw','a bracha'],['מֶלֶךְ','me-lech','a king'],['בָּרוּךְ','baw-ruch','blessed'],['מִצְוָה','mitz-vaw','a mitzvah'],['יִשְׂרָאֵל','Yis-raw-ayl','Yisrael'],
+ ['תְּפִלָּה','t\'fi-law','tefillah'],['מִדְבָּר','mid-bawr','the midbar'],['שֻׁלְחָן','shul-chawn','a table'],['זְמַן','z\'man','time'],['שִׂמְחָה','sim-chaw','joy'],['חֹשֶׁךְ','cho-shech','darkness'],['דֶּרֶךְ','de-rech','a road'],['לְךָ','l\'chaw','to you'],
+ ['אֲנִי','a-nee','I'],['אֲשֶׁר','a-sher','that'],['אֱמֶת','e-mes','truth'],['חֲנֻכָּה','Cha-noo-kaw','Chanukah'],['אַהֲרֹן','A-ha-ron','Aharon'],['רוּחַ','roo-ach','the wind'],['תַּפּוּחַ','ta-poo-ach','an apple'],
+ ['שָׂמֵחַ','saw-may-ach','happy'],['כָּל','kol','all'],['חָכְמָה','choch-maw','wisdom']
+].map(([w,say,mean])=>({show:w, say, mean, real:true}));
+/* the siddur: lines read smooth, in one breath (no holy names on these lines) */
+const PHRASES = [
+ {show:'מוֹדֶה אֲנִי לְפָנֶיךָ', say:'mo-deh a-nee l\'faw-ne-chaw', mean:'I thank You', parts:['מוֹדֶה אֲנִי','לְפָנֶיךָ']},
+ {show:'מֶלֶךְ חַי וְקַיָּם', say:'me-lech chai v\'ka-yawm', mean:'King who lives forever', parts:['מֶלֶךְ חַי','וְקַיָּם']},
+ {show:'מַה טֹּבוּ אֹהָלֶיךָ יַעֲקֹב', say:'mah to-voo o-haw-le-chaw ya-a-kov', mean:'How good are your tents, Yaakov', parts:['מַה טֹּבוּ','אֹהָלֶיךָ','יַעֲקֹב']},
+ {show:'תּוֹרָה צִוָּה לָנוּ מֹשֶׁה', say:'to-raw tzi-vaw law-noo mo-sheh', mean:'Moshe commanded us the Torah', parts:['תּוֹרָה צִוָּה','לָנוּ מֹשֶׁה']}
+];
+const MORE = [   // the second half of each line, for the check and the next time
+ {show:'שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי', say:'she-he-che-zar-taw bee nish-maw-see', mean:'that You gave my soul back to me'},
+ {show:'בְּחֶמְלָה רַבָּה אֱמוּנָתֶךָ', say:'b\'chem-law ra-baw e-moo-naw-se-chaw', mean:'with mercy; great is Your faithfulness'},
+ {show:'מִשְׁכְּנֹתֶיךָ יִשְׂרָאֵל', say:'mish-k\'no-se-chaw yis-raw-ayl', mean:'your homes, Yisrael'},
+ {show:'מוֹרָשָׁה קְהִלַּת יַעֲקֹב', say:'mo-raw-shaw k\'hi-las ya-a-kov', mean:'an inheritance for Yaakov\'s people'}
+];
+const EAR = {   // the Listening Garden: the grown-up says it, he answers (no page)
+  clap: [['Shabbos','2'],['Moshe','2'],['Yerushalayim','5'],['Tatty','2'],['challah','2'],['Moshiach','3'],['sefer','2'],['tefillin','3'],['dag','1'],['Chanukah','3']].map(([w,n])=>({ear:`Say "${w}". He claps each beat.`, say:n+' claps', kid:'👏'})),
+  first:[['matzah','m'],['Shabbos','sh'],['lulav','l'],['bracha','b'],['dag','d'],['rain','r'],['nose','n'],['tent','t'],['gate','g'],['king','k']].map(([w,s])=>({ear:`Say "${w}". Ask: what is the first sound?`, say:s, kid:'👂'})),
+  blend:[['m … aw','maw'],['sh … aw','shaw'],['l … aw','law'],['b … aw','baw'],['sh … aw … m','shawm'],['m … aw … n','mawn'],['d … aw … g','dawg'],['h … aw … r','hawr'],['t … aw … l','tawl'],['r … aw … m','rawm']].map(([a,b])=>({ear:`Say slowly: "${a}". Ask: what does it make?`, say:b, kid:'🧩'}))
+};
+
+/* ---------- what he knows before (and after) a lesson ---------- */
+function knownBefore(i){ const K=new Set(); for(let j=0;j<i&&j<SEQ.length;j++) (SEQ[j].n||[]).forEach(t=>K.add(t));
+  if(i>=SEQ.length) SEQ.forEach(s=>(s.n||[]).forEach(t=>K.add(t))); return K; }
+const knownAfter = i => { const K=knownBefore(i); (SEQ[i]&&SEQ[i].n||[]).forEach(t=>K.add(t)); return K; };
+const LETTERS = Object.keys(V), VOWELS = ['kometz','pasach','segol','tzeirei','chirik','cholam','kubutz','shuruk'];
+
+/* ---------- made-up beats built only from what he knows (each is checked with need()) ---------- */
+const carrier = c => c.length>1 ? c : c;   // a letter as written (with its dot)
+function beatOf(c, v){ if(v==='shuruk') return {show:c+'וּ', say:V[c]+'oo'}; if(v==='cholamvav') return {show:c+'וֹ', say:V[c]+'o'}; return {show:c+NEK[v][0], say:V[c]+NEK[v][2]}; }
+const sofOf = c => SOF[c] || c;
+function made(K, seed, want){   // a pool of made-up beats and short made-up words he can read, the new thing first
+  const R = rng(seed), lets = LETTERS.filter(c=>K.has(c) && !'ךםןףץ'.includes(c)), ends = LETTERS.filter(c=>K.has(c) && !'אהעוי'.includes(c) && (c.length===1||c==='שׁ'||c==='שׂ'));
+  const vows = VOWELS.filter(v=>K.has(v)).concat(K.has('cholamvav')?['cholamvav']:[]), out=[], seen=new Set();
+  const add = it => { if(!it || seen.has(it.show) || BAD.test(it.show.replace(/[^א-ת]/g,'')) || !can(it.show, K)) return; seen.add(it.show); out.push(it); };
+  const pick = a => a[Math.floor(R()*a.length)];
+  for(let k=0;k<400 && out.length<60;k++){
+    const ruled = rulePattern(want, K, R, lets, vows, pick); if(ruled){ add(ruled); if(R()<.7) continue; }
+    const c = (want && lets.includes(want) && R()<.6) ? want : pick(lets), v = (want && vows.includes(want) && R()<.6) ? want : pick(vows); if(!c||!v) break;
+    const b = beatOf(c==='ו'&&(v==='shuruk'||v==='cholamvav')?'מ':c, v), shape = R();
+    if(want && 'ךםןףץ'.includes(want)){ const pre=beatOf(c, v); add({show:pre.show+want, say:V[c]+(v==='shuruk'?'oo':v==='cholamvav'?'o':NEK[v][3])+V[want], kind:'made'}); continue; }
+    if(shape<.4) add({show:b.show, say:b.say, kind:'beat'});
+    else if(shape<.75 && K.has('closed')){ const d=pick(ends); if(!d) continue; const fin = SOF[d] && K.has(SOF[d]) ? SOF[d] : (SOF[d] ? null : d); if(!fin) continue;
+      add({show:b.show+fin, say:V[c]+(v==='shuruk'?'oo':v==='cholamvav'?'o':NEK[v][3])+V[d], kind:'made'}); }
+    else { const c2=pick(lets), v2=pick(vows); if(!c2||!v2) continue; const b2=beatOf(c2==='ו'&&(v2==='shuruk'||v2==='cholamvav')?'ל':c2, v2); add({show:b.show+b2.show, say:b.say+'-'+b2.say, kind:'made'}); }
+  }
+  return out;
+}
+/* made-up practice for the reading rules: each one shows the rule at work */
+function rulePattern(t, K, R, lets, vows, pick){ const c=pick(lets), d=pick(lets), v=pick(vows), w=pick(vows); if(!c||!v) return null; const b=beatOf(c,v), b2=d&&w?beatOf(d,w):null;
+  const cl = x => x==='shuruk'?'oo':x==='cholamvav'?'o':NEK[x][3];
+  if(t==='quiet'){ const q = R()<.5 ? 'ה' : 'א', vv = K.has('pasach') && R()<.4 ? 'pasach' : 'kometz', x=beatOf(c,vv); return R()<.5||!b2 ? {show:x.show+q, say:x.say, kind:'made'} : {show:b2.show+x.show+q, say:b2.say+'-'+x.say, kind:'made'}; }
+  if(t==='yud'){ const vv = K.has('tzeirei') && R()<.4 ? 'tzeirei' : 'chirik'; if(!K.has(vv)) return null; const x=beatOf(c,vv); return R()<.5||!b2 ? {show:x.show+'י', say:x.say, kind:'made'} : {show:b2.show+x.show+'י', say:b2.say+'-'+x.say, kind:'made'}; }
+  if(t==='sheva' && b2 && !'אהע'.includes(c)) return {show:c+'\u05B0'+b2.show, say:V[c]+"'"+b2.say, kind:'made'};
+  if(t==='sheva2' && b2){ const e=pick(lets); if(!e||'אהעוי'.includes(d)) return null; const be=beatOf(e,w); return {show:b.show+d+'\u05B0'+be.show, say:V[c]+cl(v)+V[d]+'-'+be.say, kind:'made'}; }
+  if(t==='kaf-sheva') return {show:(b2?b2.show:'')+b.show+'ךְ', say:(b2?b2.say+'-':'')+V[c]+cl(v)+'ch', kind:'made'};
+  if(t==='chataf' && b2){ const g = pick(['א','ע','ח'].filter(x=>K.has(x))), mk = pick([['\u05B2','a'],['\u05B1','e']]); if(!g) return null; return {show:g+mk[0]+b2.show, say:V[g]+mk[1]+'-'+b2.say, kind:'made'}; }
+  if(t==='endpasach'){ const g = R()<.5 ? 'ח' : 'ע'; if(!K.has(g)) return null; const x=beatOf(c, K.has('shuruk')&&R()<.4?'shuruk':v); return {show:x.show+g+'\u05B7', say:x.say+'-a'+V[g], kind:'made'}; }
+  return null; }
+function rng(seed){ let s = 0; for(const ch of String(seed)) s = (s*31 + ch.charCodeAt(0)) >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t>>>15, t|1); t ^= t + Math.imul(t ^ t>>>7, t|61); return ((t ^ t>>>14) >>> 0) / 4294967296; }; }
+const shuffle = (a, R) => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(R()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const DOUBLE = w => { const cs=clusters(w); return cs.some((c,i)=>i>0 && c.m.includes('\u05BC') && c.b!=='ו' && vowelOf(cs[i-1].m) && vowelOf(cs[i-1].m)!=='sheva'); };
+const uses = (it, t) => t==='dagesh' ? DOUBLE(it.show) : need(it.show).has(t);
+
+/* ---------- the memory picture, look-alikes and the "meet" card ---------- */
+const TWINS = [['בּ','כּ','Beis has a corner. Kaf is round.'],['ב','כ','Veis has a corner. Chaf is round.'],['ד','ר','Daled has a corner. Reish is round.'],['ה','ח','Hei has a window open. Ches is closed.'],
+ ['ח','ת','Sof has a foot. Ches does not.'],['ו','ז','Zayin has a hat. Vov does not.'],['ו','ן','Nun at the end goes down low.'],['ו','י','Yud is short and stays up top.'],['ג','נ','Gimmel has a foot. Nun does not.'],
+ ['ט','מ','Tes opens at the top. Mem opens at the bottom.'],['ס','ם','Samech is round. Mem at the end is a box.'],['ע','צ','Tzadik has a straight back. Ayin does not.'],['ד','ך','Chaf at the end goes down low.'],
+ ['בּ','ב','Dot: b. No dot: v.'],['כּ','כ','Dot: k. No dot: ch.'],['פּ','פ','Dot: p. No dot: f.'],['תּ','ת','Dot: t. No dot: s.'],['שׁ','שׂ','Dot on the right: sh. Dot on the left: s.'],
+ ['kometz','pasach','Kometz is a little T: aw. Pasach is a flat line: ah.'],['segol','tzeirei','Segol: three eggs, eh. Tzeirei: two eggs, ay.'],['chirik','tzeirei','Chirik: one dot, ee. Tzeirei: two dots, ay.'],['cholam','shuruk','Dot up high: o. Dot in the Vov: oo.']];
+function meet(t, K){   // everything the "meet" screen needs for one new thing
+  if(NEK[t]) return {kind:'nek', t, glyph:t==='shuruk'?'וּ':'א'+NEK[t][0], name:NEK[t][1], sound:NEK[t][2], twins:TWINS.filter(x=>(x[0]===t&&K.has(x[1]))||(x[1]===t&&K.has(x[0])))};
+  if(t==='cholamvav') return {kind:'nek', t, glyph:'וֹ', name:'Vov with a dot on top', sound:'o', rule:'A Vov with a dot on its head is not a letter. It says o: שָׁלוֹם says "shaw-lom".', ex:'שָׁלוֹם', twins:[]};
+  if(t==='kaf-sheva') return {kind:'rule', t, glyph:'ךְ', name:'Chaf at the end with a Sheva', sound:'ch', rule:'Chaf at the end often has a Sheva inside. It still says ch: מֶלֶךְ says "me-lech".', ex:'מֶלֶךְ', twins:[]};
+  if(RULES[t]) return {kind:'rule', t, glyph:RULES[t].ex, name:RULES[t].name, rule:RULES[t].line, ex:RULES[t].ex, twins:[]};
+  return {kind:'let', t, glyph:t, name:NAME[t], sound:V[t]||'quiet', twins:TWINS.filter(x=>(x[0]===t&&K.has(x[1]))||(x[1]===t&&K.has(x[0])))};
+}
+
+/* ---------- one lesson, built for today ----------
+   S.course: {at: lesson index, done: {id: day}, tries: {id: n}, h: {show: [1,0,...]}}  (h: his last answers on each thing he read) */
+function lesson(i, S, day){
+  const s = SEQ[i]; if(!s) return null; const C = S && S.course || {}, seed = s.id+'|'+day+'|'+((C.tries||{})[s.id]||0), R = rng(seed);
+  const K0 = knownBefore(i), K = knownAfter(i), out = {i, id:s.id, t:s.t, hook:s.hook, land:LANDS[s.u], u:s.u, again:!!((C.tries||{})[s.id])};
+  out.review = review(S, K0, R, s.ear||i===3 ? 0 : 5);
+  if(s.ear){ const xs = shuffle(EAR[s.ear], R); out.kind='ear'; out.ido=[xs[0]]; out.wedo=xs.slice(1,3); out.youdo=xs.slice(3,8); out.check=xs.slice(8,10).concat(xs.slice(3,4)); out.words=[]; return out; }
+  if(s.phrase!=null){ const p = PHRASES[s.phrase], m = MORE[s.phrase]; out.kind='phrase';
+    out.ido=[p]; out.wedo=p.parts.map(x=>wordOf(x)||{show:x, say:'', kind:'part'}); out.youdo=[p, m, p];
+    out.words = WORDS.filter(w=>p.show.includes(w.show)||m.show.includes(w.show)).slice(0,4); out.check=[p, m]; return out; }
+  if(s.check){ out.kind='check'; const unitWords = shuffle(WORDS.filter(w=>can(w.show,K) && !can(w.show, knownBefore(firstOfUnit(s.u)))), R),
+      older = shuffle(WORDS.filter(w=>can(w.show,K)), R), pool = made(K, seed, null);
+    out.ido=[]; out.wedo=[]; out.youdo=uniq(unitWords.slice(0,6).concat(pool.slice(0,8-Math.min(6,unitWords.length)), older.slice(0,2))).slice(0,10);
+    out.words=unitWords.slice(0,4); out.check=uniq(unitWords.slice(6,9).concat(pool.slice(8,12))).slice(0,6); if(s.u===8){ out.youdo=PHRASES.concat(MORE); out.check=shuffle(PHRASES.concat(MORE),R).slice(0,4); } return out; }
+  out.kind='lesson'; out.meet = s.n.map(t=>meet(t, K0)); const t = s.n[s.n.length-1];
+  const real = WORDS.filter(w=>can(w.show,K)), realNew = shuffle(real.filter(w=>s.n.some(x=>uses(w,x))), R), pool = made(K, seed, t);
+  const newPool = pool.filter(it=>s.n.some(x=>uses(it,x))), oldPool = pool.filter(it=>!s.n.some(x=>uses(it,x)));
+  const easy = newPool.filter(x=>x.kind==='beat'), hard = newPool.filter(x=>x.kind!=='beat');
+  out.ido = models(s.n, K, R, realNew);   // the guide shows how: parts slide together into one beat
+  out.wedo = uniq(easy.slice(0,2).concat(hard.slice(0,1), realNew.slice(0,1), easy.slice(2,4))).slice(0,4);
+  out.youdo = uniq(easy.slice(4,7).concat(hard.slice(1,4), oldPool.slice(0,2), realNew.slice(1,3))).slice(0,9);
+  out.words = realNew.slice(0,4).concat(shuffle(real.filter(w=>!realNew.includes(w)),R)).slice(0,4);
+  out.check = uniq(shuffle(easy.slice(7,9).concat(hard.slice(4,6), realNew.slice(3,4)), R).concat(newPool.slice(9,12))).slice(0,5);
+  if(out.check.length<4) out.check = uniq(out.check.concat(shuffle(newPool.concat(realNew),R))).slice(0,5);
+  const fill = (xs, n, from) => { const f=from.filter(Boolean); let k=0; while(xs.length<n && f.length && k<40){ xs.push(f[k%f.length]); k++; } return xs; };
+  fill(out.wedo, 3, newPool.concat(realNew)); fill(out.youdo, 6, shuffle(newPool.concat(realNew, oldPool),R)); fill(out.check, 4, shuffle(newPool.concat(realNew),R));
+  return out;
+}
+const uniq = xs => { const s=new Set(); return xs.filter(x=>x && !s.has(x.show) && s.add(x.show)); };
+const wordOf = w => WORDS.find(x=>x.show===w);
+const firstOfUnit = u => SEQ.findIndex(s=>s.u===u);
+function models(n, K, R, realNew){   // I do: 3 models of the new thing, each a little harder
+  const t = n[n.length-1], xs=[];
+  n.filter(x=>LETTERS.includes(x) && x!==t && !'ךםןףץ'.includes(x)).forEach(c=>VOWELS.filter(v=>K.has(v)).slice(0,1).forEach(v=>{ const b=beatOf(c,v); xs.push({show:b.show, say:b.say, parts:[c, NEK[v][0]], partsSay:[V[c]||'(quiet)', NEK[v][2]]}); }));
+  if(LETTERS.includes(t)){ const vs = VOWELS.filter(v=>K.has(v)); const c = 'ךםןףץ'.includes(t) ? null : t;
+    if(c) vs.slice(0,2).forEach(v=>{ const b=beatOf(c,v); xs.push({show:b.show, say:b.say, parts:[c, NEK[v][0]], partsSay:[V[c]||'(quiet)', NEK[v][2]]}); });
+    else { const base = {'ם':'מ','ן':'נ','ך':'כ','ף':'פ','ץ':'צ'}[t]; ['kometz','pasach'].filter(v=>K.has(v)).slice(0,2).forEach(v=>{ const pre = LETTERS.find(x=>K.has(x)&&!'אהעוךםןףץ'.includes(x)&&x!==base) || 'שׁ'; const b=beatOf(pre,v);
+      xs.push({show:b.show+t, say:V[pre]+NEK[v][3]+V[t], parts:[b.show, t], partsSay:[b.say, V[t]]}); }); } }
+  else if(VOWELS.includes(t) || t==='cholamvav'){ ['מ','שׁ','ל','בּ'].filter(c=>K.has(c)).slice(0,2).forEach(c=>{ const b=beatOf(c,t); xs.push({show:b.show, say:b.say, parts:[c, t==='shuruk'?'וּ':t==='cholamvav'?'וֹ':NEK[t][0]], partsSay:[V[c], t==='cholamvav'?'o':NEK[t][2]]}); }); }
+  realNew.slice(0, 3-xs.length).forEach(w=>xs.push({show:w.show, say:w.say, mean:w.mean, parts:w.say.split('-'), real:true}));
+  return xs.slice(0,3);
+}
+/* review: the things he read before that he missed most, or has not seen longest (spaced, keeps building) */
+function review(S, K, R, n){
+  if(!n) return []; const H = (S && S.course && S.course.h) || {};
+  const seen = Object.keys(H).filter(w=>can(w, K)).map(w=>({w, h:H[w], miss:H[w].slice(-4).filter(x=>!x).length}));
+  seen.sort((a,b)=>b.miss-a.miss || a.h.length-b.h.length);
+  const xs = seen.slice(0, n).map(x=>wordOf(x.w) || {show:x.w, say:sayOf(x.w), kind:'made'});
+  if(xs.length < n) xs.push(...made(K, 'rev'+n+(S&&S.course&&S.course.at), null).slice(0, n-xs.length));
+  return shuffle(xs, R);
+}
+function sayOf(w){ const it = WORDS.find(x=>x.show===w); if(it) return it.say; const cs=clusters(w); let s=''; cs.forEach((c,i)=>{ const v=vowelOf(c.m); let id=c.b; if(c.b==='ש') id=c.m.includes('ׂ')?'שׂ':'שׁ'; else if('בכפת'.includes(c.b)) id=c.m.includes('ּ')?c.b+'ּ':c.b;
+  if(c.b==='ו' && c.m.includes('ּ') && !v){ s+='oo'; return; } if(c.b==='ו' && c.m.includes('ֹ')){ s+='o'; return; }
+  s += (V[id]||'') + (v && NEK[v] ? (i<cs.length-1 && !vowelOf(cs[i+1].m) && i+1===cs.length-1 ? NEK[v][3] : NEK[v][2]) : '') + (v && i<cs.length-1 && vowelOf(cs[i+1].m) ? '-' : ''); }); return s; }
+
+/* ---------- marking and moving on (mastery) ---------- */
+function mark(S, show, ok){ const C = S.course = S.course || {at:0, done:{}, tries:{}, h:{}}; const h = C.h[show] = C.h[show] || []; h.push(ok?1:0); if(h.length>8) h.shift(); }
+function finish(S, i, score, total, day){   // he moves on when the check is 4 of 5 (80%); else the lesson comes back with more practice
+  const C = S.course = S.course || {at:0, done:{}, tries:{}, h:{}}, s = SEQ[i], pass = total ? score/total >= .8 : true;
+  if(pass){ C.done[s.id] = day; if(C.at === i) C.at = i+1; } else C.tries[s.id] = (C.tries[s.id]||0)+1;
+  return {pass, next: C.at, landDone: pass && (!SEQ[i+1] || SEQ[i+1].u !== s.u), land: LANDS[s.u]};
+}
+const at = S => Math.min((S && S.course && S.course.at) || 0, SEQ.length-1);
+const progress = S => { const a = (S && S.course && S.course.at) || 0; return {at:a, of:SEQ.length, land:LANDS[(SEQ[Math.min(a,SEQ.length-1)]||{}).u||0], pct:Math.round(100*a/SEQ.length)}; };
+
+const API = {SEQ, LANDS, WORDS, PHRASES, MORE, EAR, RULES, NAME, V, NEK, need, can, knownBefore, knownAfter, lesson, mark, finish, at, progress, made, meet, sayOf, clusters};
+if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahCourse = API;
+})(typeof self !== 'undefined' ? self : this);
