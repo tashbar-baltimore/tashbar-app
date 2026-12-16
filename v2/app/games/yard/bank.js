@@ -137,7 +137,9 @@ var GC_GAMES = {};
     { id: 'A2', ch: 'c0', op: 'build', as: 'B1', skill: PV, name: 'Tens and Ones: build the number', items: function () { var o = []; range(10, 99).forEach(function (n) { o.push([n]); if (n % 3 === 0) o.push([n, 1]); }); return o; } },
     { id: 'A3', ch: 'c0', op: 'place', as: 'B2', skill: PV, name: 'Tens and Ones: load the words', items: function () { var o = []; range(1, 9).forEach(function (t) { range(0, 9).forEach(function (u) { o.push([0, t, u, 1]); }); }); return o; } },
     { id: 'A4', ch: 'c0', op: 'stretch', as: 'E1', skill: PV, name: 'Tens and Ones: stretch it', items: function () { return range(11, 99).filter(function (n) { return n % 10; }).map(function (n) { return [n]; }); } },
-    { id: 'A5', ch: 'c0', op: 'join', as: 'E3', skill: ADD, name: 'Add Tens and Ones', items: function () { var o = []; range(1, 9).forEach(function (t) { range(1, 9).forEach(function (u) { o.push([0, t, u]); }); }); return o; } }
+    { id: 'A5', ch: 'c0', op: 'join', as: 'E3', skill: ADD, name: 'Add Tens and Ones', items: function () { var o = []; range(1, 9).forEach(function (t) { range(1, 9).forEach(function (u) { o.push([0, t, u]); }); }); return o; } },
+    { id: 'A6', ch: 'c0', op: 'jump', as: 'J1', skill: ADD, name: 'Add On: 34 + 20, 34 + 5', items: function () {   /* a 2-digit load and whole tens or a few ones, no trade, sum below 100 (her Lesson 8) */
+      var o = []; range(11, 89).forEach(function (n) { var t = Math.floor(n / 10), u = n % 10; range(1, 8 - t + 1).forEach(function (k) { if (t + k <= 9) o.push([n, k * 10]); }); range(1, 9 - u).forEach(function (k) { if (n % 3 === k % 3) o.push([n, k]); }); }); return o; } }
   ];
   var AS = {}; C0.forEach(function (l) { AS[l.id] = l.as; });
   Array.prototype.unshift.apply(Y.levels, C0);
@@ -145,7 +147,7 @@ var GC_GAMES = {};
   var ans = Y.answer, shw = Y.show;
   Y.answer = function (lv, d) { return ans(AS[lv] || lv, d); };
   Y.show = function (lv, d) { return shw(AS[lv] || lv, d); };
-  Y.masters[NUM] = ['A1']; Y.masters[PV] = ['A2', 'A3', 'A4']; Y.masters[ADD] = ['A5'];
+  Y.masters[NUM] = ['A1']; Y.masters[PV] = ['A2', 'A3', 'A4']; Y.masters[ADD] = ['A5', 'A6'];
 })(GC_GAMES.yard);
 var Y = GC_GAMES.yard, BY = {}, ITEMS = {};
 Y.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });

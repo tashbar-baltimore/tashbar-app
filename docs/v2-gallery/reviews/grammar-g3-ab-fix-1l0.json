@@ -230,5 +230,6 @@
    "wrong_answers": [],
    "notes": "Point 'In the hay. is a fragment.' has the same broken period: write '\"In the hay\" is a fragment. Join it to the sentence next to it.'"
   }
- }
+ },
+ "supersedes": "grammar-g3-ab-fix-1l2.json (a second review: g3-5 and g3-6 have two right answers in five items, which the first review did not catch)"
 }

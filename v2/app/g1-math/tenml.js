@@ -36,7 +36,7 @@
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The bell race', run: function (sc) {
     PV.show(sc, STAGE.say('Race to Zeidy\'s <em>bell</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>The path has 100 number stones.</p><p>A small step: 1 more.</p><p>A big jump: 10 more!</p></div></div>');
+      '<p>The path has 100 number stones.</p><p>A small step: 1 more.</p><p>A big jump: 10 more!</p></div></div>' + '<div class="hpoint"><span>The point</span>10 more changes the tens. The ones stay.</div>');
     PV.next('Let\'s race');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The bell race', run: function (sc) {
