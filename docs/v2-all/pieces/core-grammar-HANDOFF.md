@@ -10,6 +10,8 @@
 
 - 2026-12-16 18:30 (session_01Ub8m74h9axfV2c3gspcyAs): 3L2's GRAM-G2-B-FIX note on g2-12 fixed (lowercase owners, names before plain plurals, 'the' owners in sorts); rules pass on g2-1..15 for MISTAKES 32/47/50 and rule 14 points: g2-3 command/exclamation sorts lost their end marks, g2-8 and g2-5 points made true. Re-review GRAM-G2-B-FIX2 asked. gr-check.js now flags choices never right (MISTAKES 47) and 'X or Y?' asks.
 
+- While it waits (same session): reviewed FIX1-C (`reviews/g2-words-fix1-c-3l.json`: ws13 Pass; ws12, 14, 15 Needs work, false heart words) and WS-G1-SPK (`reviews/g1-words-spk-3l.json`: speaker Pass; the Level 1 maker draws cow and car as middle-sound words: wrong answer, Units 1-5; MISTAKES 55). g2-3 own-command build accepts every right order. Batch 4 planned below (rules checked), not built.
+
 ## Level split
 As written in `core-grammar.md` "Level split": 3L Level 2 and the maker `gr-unit.js`; 3L2 Level 3; 3L3 Level 4 then 5. Level 6: whoever finishes first writes it in the card first.
 
