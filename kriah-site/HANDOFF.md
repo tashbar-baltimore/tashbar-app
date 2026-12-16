@@ -293,11 +293,16 @@ Work order (each step committed and pushed when it works; the preview updated at
 26. Palace rooms (1366 and 390, at lesson 58 and 64): Trophy Hall now shows his course records (castles won, lessons won,
    words he can read, best days in a row) and hides zero records; every room line and door label speaks to the boy
    ("your", "you"). play-local passes; preview 1797447608-b1fc.
-NEXT (FRONT seat), exact next step: look at lessons 21-64 at 390 (run going, pictures in the scratchpad look390p2), fix anything off, republish the preview.
-Waits on: the HoS's look at the preview; the rebbe's recordings.
-Spoken models wait on the rebbe's recordings. Going live waits on the HoS's look at the preview.
-Going live waits on the HoS's look at the preview (no pull request until then).
-Notes: the checkup is now only in the grown-ups' screen ([data-go=check]); the course starts every boy at the Garden of Sounds
-(HoS: everyone starts from Alef). Later: let a strong checkup skip him ahead whole lands; the report and Map Room follow the course;
-the brain's gap finder does not yet see course answers (course answers are kept in S.course.h).
-Checks: node tests/play-course.js (a whole lesson, both sizes), play-local, play-pegs, play-trace, play-cloud (emulator, see above).
+## 2026-12-16 HoS: "What happened to making it more immersive ... other people walking in and walking around ... much more like the Royal Road" (THE CURRENT JOB)
+Honest answer given: the front door was built as flat layered pictures, not a 3D world; nobody walks in it; step 4 was marked
+done too early. Now: a real 3D walk like the 2.0 Royal Road (v2/app/royal/road.js on claude/sweet-euler-2m2yex), in
+`public/world.js` (three.js from web/vendor/three, copied to public/lib/):
+  W1. The road: he walks (first person, eye height, gentle step bob) up a marble avenue to the Royal Gate; lawns, cypresses,
+      balustrades, lamps, the skyline (Royal Road art from the shared library, copied with its catalog rows).
+  W2. People: boys and men walking up the road and into the gate, some standing and talking, guards at the gate
+      (Royal Road walkers now; order KRIAH-WALK-1 for front and side views and more people).
+  W3. The gate opens with his name; the leaves swing in 3D; he walks through into the courtyard.
+  W4. The courtyard in 3D: the five doors are the buttons (gold = today's lesson); boys walk in and out of the doors;
+      the General and Yanky stand in the world. Tap a door: he walks to it, it opens, through the light into the lesson.
+  W5. Fallback: no WebGL or reduced motion -> the old 2D gate (gate.js stays). Tests: kk.js passGate still passes.
+NEXT (FRONT seat), exact next step: W1 (world.js, the road and the gate in 3D), then W2-W5; lessons 38-64 at 390 still to look at.
