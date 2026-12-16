@@ -29,7 +29,7 @@ sortSay: 'Sort by how the ending was added.', sortHint: 'Is the first part a who
 hook: { label: 'The fishbowl', title: 'Able or ible?', pic: '/pics/ws-w-fishbowl.webp', alt: 'A round fishbowl with a goldfish',
  pair: [ { text: 'A fishbowl is <b>breakable</b>.' },
          { text: 'At night, the stars are <b>visible</b>.' } ],
- point: 'Break is a whole word, so it takes able. Vis is not a whole word, so visible takes ible.' },
+ point: 'Break is a whole word, and a whole word usually takes able. Vis is not a whole word, so visible takes ible.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">This chair is ___.</p>', opts: ['comfortible', 'comfortable'], right: 1, n: 'comfortable',
  why: 'Comfort is a whole word: add able. <b>Comfortable</b>.', pay: 'comfortable!' },
 teach: [

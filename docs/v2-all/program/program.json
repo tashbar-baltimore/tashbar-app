@@ -847,6 +847,34 @@
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
       "code": "MATH.OPS.L01.02",
       "game": ""
+     },
+     {
+      "skill": "Take away within 10",
+      "lesson": "/g0-math/take.html",
+      "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
+      "code": "MATH.OPS.L01.02",
+      "game": ""
+     },
+     {
+      "skill": "Two parts make the whole (break apart within 10)",
+      "lesson": "/g0-math/parts.html",
+      "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
+      "code": "MATH.OPS.L01.03",
+      "game": ""
+     },
+     {
+      "skill": "Ten friends: what makes 10",
+      "lesson": "/g0-math/ten.html",
+      "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
+      "code": "MATH.OPS.L01.04",
+      "game": ""
+     },
+     {
+      "skill": "Count to 100 by tens",
+      "lesson": "/g0-math/tens.html",
+      "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
+      "code": "MATH.NUM.L01.05",
+      "game": ""
      }
     ],
     "1": [
