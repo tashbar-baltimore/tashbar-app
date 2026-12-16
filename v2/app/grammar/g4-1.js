@@ -72,7 +72,7 @@ GRU({
     B('Stay with me.', 'Turn it into a command.', 'A command tells him what to do: <b>Stay with me.</b>', ['will', '?'], { show: '<p class="spsent">You will stay with me.</p>' }),
     B('How tall the rock is!', 'Turn it into an exclamation. Start with How.', 'It shows strong feeling and ends with <b>!</b>', ['?'], { show: '<p class="spsent">The rock is very tall.</p>' }),
     P(KIND, '<b>Tell me where you are ___</b>', ['Question', 'Command'], 1, 'It tells someone to do something. It does not ask. It is a <b>command</b>.'),
-    P('Which one is a question?', '', ['How far we walked', 'How far did we walk', 'We walked so far'], 1, '<b>How far did we walk?</b> asks something. <b>How far we walked!</b> shows feeling.')
+    P('Which one is a question?', '', ['How far we walked', 'How far did we walk', 'We walked so very far'], 1, '<b>How far did we walk?</b> asks something. <b>How far we walked!</b> shows feeling.')
   ],
   big: { label: 'Fix Tzvi Hirsch\'s notebook', pic: '/pics/core-c45-b2-ch5.webp', alt: 'Night under the rock ledge; the boys look up at the stars',
     lines: ['<b>Tzvi Hirsch\'s notebook:</b>', 'What a night it was? Were we scared. I wonder if anyone heard the whistle? Stay put and stay together.'],
@@ -84,7 +84,7 @@ GRU({
       B('Stay where you are.', 'Add a command for a lost hiker.', 'A command tells him what to do. A period or ! both work.', ['?', '!'], { to: '*', show: '<p class="spsent">Tell a lost hiker what to do.</p>' })
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>How did Scout find them!</b>',
-    opts: ['It asks, so it needs a question mark.', 'It shows feeling, so ! is right.', 'It needs a period.'], right: 0,
+    opts: ['It asks, so it needs a question mark.', 'It shows strong feeling, so the ! at the end is right.', 'It needs a period.'], right: 0,
     why: '<b>How did Scout find them</b> asks something. It needs <b>?</b>', pay: 'It asks!',
     fix: B('How did Scout find them?', 'Fix it. Build it.', 'It asks something: <b>?</b>', ['!']) },
   mixed: [
