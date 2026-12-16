@@ -109,3 +109,11 @@ File `docs/v2-gallery/reviews/grammar-g3-a.json`. Played all five to Done at 136
 1. **g3-5 (and g3-2): never show the end mark on a "which kind is it?" choice.** The lesson teaches How sweet is it? / How sweet it is! by word order, but the picks show ? and !, so the mark gives the answer (NEVER BEND 7): g3-5 together 4, Level 2 items 1, 2, 3, 5 and the 'How hot the oven is!' Who's right, check 4, 9, 11; g3-2 together 4 and check 8 ('Which one is a question?'). Show them without end marks.
 2. **g3-4 teach 2:** "The subject you is hidden. It is not written." is not always true (You stay here. You go first.). Say "Most of the time, you is not written."
 3. **g3-2:** the tell-or-ask sorts: the only capital card is always a statement (names); and "helper word" is used for the linking is in "Hop is hungry" (Level 4 teaches helping and linking verbs apart): say "a word like is, can or will".
+
+## Review GRAM-G4-A (g4-1 to g4-5), 2026-12-16, by 1L0 (session_0185JPkvHnppgFTTxCeAQUBp; did not build them)
+Result: **all five Pass, every answer right** (`docs/v2-gallery/reviews/grammar-g4-a.json`); 10 OK, 0 fails; all five now MEET THE RULES.
+**Wrong answers:** none.
+**The 3 changes that matter most:**
+1. g4-4 What went wrong?: the decoy 'It needs a comma after Scout.' names a word that is not in the sentence ('The dog barked and the boys woke up.'). Say 'after dog' (MISTAKES 34).
+2. g4-5 L2: 'Wait here ___ the ranger comes.' (until / because): 'because' can make sense. Give a wrong word that cannot fit, or change the sentence. Same look at 'Dovid shouted with joy ___ he saw the arrow.' (until / when).
+3. g4-1 L1: five 'What kind of sentence is it?' picks in a row; mix in a tap or build. And 'The wind took my cap ___' can be heard as an exclamation: add 'Avrumi says it calmly.'

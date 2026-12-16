@@ -1,0 +1,163 @@
+{
+ "batch": "GRAM-G4-A",
+ "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of these lessons; builds Level 1 Word Study)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read every line of g4-1..g4-5 and checked every answer, alt and teach-step word number by hand; played all five to Done at 1366 (all right) and 390 (with misses): 10 OK, 0 fails; looked at hook, teach, Who's right?, the big moment and Done of g4-4 and g4-5 at 390. No exceptions asked.",
+ "lessons": {
+  "grammar/g4-1": {
+   "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of these lessons; builds Level 1 Word Study)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "answers": "Every answer right: all 4-kind picks, end marks, sorts, builds (alt 'Stay where you are!' accepted), the notebook's 3 wrong marks (the command is right). Teach step word numbers match the sentence tokens.",
+   "missing": [
+    "Practice 3: Level 1 is five 'What kind of sentence is it?' picks in a row with the same four buttons, then a sort; it reads as one task repeated. Mix in a tap or a build."
+   ],
+   "change": [],
+   "upgrade": [
+    "L1 'The wind took my cap ___' with Exclamation offered: a boy can hear it said with strong feeling. Add 'Avrumi says it calmly.' (as in L2) so only Statement fits."
+   ]
+  },
+  "grammar/g4-2": {
+   "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of these lessons; builds Level 1 Word Study)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: every tap set is each word once in its sentence; simple subjects and verbs (no helping verbs, no words before the verb); fragments miss exactly the part named; build alts cover held up / held ... up and moon/stars.",
+   "missing": [],
+   "change": [],
+   "upgrade": [
+    "check 'The search team walked up the hill': some books call 'search team' one name; 'team' is the right choice here and the why says so, but a plainer subject (The tired team) avoids the question."
+   ]
+  },
+  "grammar/g4-3": {
+   "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of these lessons; builds Level 1 Word Study)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: each compound subject/predicate has two parts and one shared other part; every 'nothing' item joins two objects with one verb; every two-part build has its other order in alt; the report finds only the one shared predicate (stayed put).",
+   "missing": [],
+   "change": [],
+   "upgrade": []
+  },
+  "grammar/g4-4": {
+   "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of these lessons; builds Level 1 Word Study)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "answers": "Every answer right: each joining-word pick has one word that fits; Yes/No items 3 and 3 in practice, 2 and 2 in the check, commas left out; comma picks have one right; builds have alts for both orders.",
+   "missing": [
+    "Mistakes 3: the What went wrong? choice 'It needs a comma after Scout.' names Scout, but the sentence says 'The dog barked and the boys woke up.' A boy hunts for a word that is not there."
+   ],
+   "change": [
+    "oops: change the decoy to 'It needs a comma after dog.' (or after barked) so every choice talks about the sentence on screen."
+   ],
+   "upgrade": []
+  },
+  "grammar/g4-5": {
+   "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of these lessons; builds Level 1 Word Study)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "answers": "Every answer right. Each part he taps has a subject and a verb and is each word once; compound-or-complex items show a comma in both kinds; the because/when builds list both orders.",
+   "missing": [
+    "Practice 3: L2 'Wait here ___ the ranger comes.' offers until/because; 'because the ranger comes' can make sense (wait here, since the ranger is coming here). 'Dovid shouted with joy ___ he saw the arrow.' offers until/when; 'until' can also be read. Neither is wrong as keyed, but the wrong word should make no sense (her rule in the file header)."
+   ],
+   "change": [
+    "L2: give 'Wait here ___ the ranger comes.' a wrong word that cannot fit (for example 'or', which is not a starting word), or change the sentence."
+   ],
+   "upgrade": []
+  }
+ }
+}
