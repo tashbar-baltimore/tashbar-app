@@ -24,7 +24,7 @@ GRU({
   ],
   teach: [
     { label: 'compound: comma', title: 'A compound sentence gets a <em>comma</em>.', text: 'Abba winked, and we cheered.',
-      steps: [['Abba winked. A whole sentence.', [0, 1], 'hA'], ['We cheered. A whole sentence.', [3, 4], 'hA'], ['The comma goes before the joining word.', [2], 'hB']],
+      steps: [['Abba winked. A whole sentence.', [0, 1], 'hA'], ['We cheered. A whole sentence.', [4, 5], 'hA'], ['The comma goes before the joining word.', [2], 'hB']],
       end: 'Compound sentence: a comma before and, but or or.' },
     { label: 'simple: no comma', title: 'A simple sentence gets <em>no</em> comma.', text: 'Abba winked and gave us cupcakes.',
       steps: [['Abba winked. A whole sentence.', [0, 1], 'hA'], ['Gave us cupcakes. Who? It does not say.', [3, 4, 5], 'hB'], ['Not two sentences. No comma.', [2], 'hB']],

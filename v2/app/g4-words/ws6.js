@@ -4,13 +4,13 @@
    New rule: a prefix goes in front of a base word and changes its meaning. Spell the prefix, then spell the base word the same as always.
    un- means "not" or "undo", in- means "not", re- means "again", sub- means "under". Builds on: Unit 5 (long o). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws6', skill: 'I can spell words with prefixes.', builds: 'Unit 1: short vowels (un, re, pre go in front of words he can spell)',
+id: 'g4-ws6', skill: 'I can spell words with prefixes.', builds: 'Unit 1: short vowels (un, re, in, sub go in front of words he can spell)',
 say: { unblock: 'un + block', unlock: 'un + lock', unpack: 'un + pack', unsafe: 'un + safe', rewash: 're + wash', refill: 're + fill', retell: 're + tell', redo: 're + do',
  incorrect: 'in + correct', incomplete: 'in + complete', subway: 'sub + way', submarine: 'sub + marine' },
 groups: [
- { bin: 'un-', tap: 'un', words: ['unblock', 'unlock', 'unpack', 'unsafe'] },
- { bin: 're-', tap: 're', words: ['rewash', 'refill', 'retell', 'redo'] },
- { bin: 'in-, sub-', tap: 'in or sub', words: ['incorrect', 'incomplete', 'subway', 'submarine'] }
+ { bin: 'not, or undo it', tap: 'a prefix that means not or undo', tapSay: 'Tap: the prefix means not, or undo.', words: ['unblock', 'unlock', 'unpack', 'unsafe', 'incorrect', 'incomplete'] },
+ { bin: 'again', tap: 'a prefix that means again', tapSay: 'Tap words whose prefix means again.', words: ['rewash', 'refill', 'retell', 'redo'] },
+ { bin: 'under', tap: 'a prefix that means under', tapSay: 'Tap words whose prefix means under.', words: ['subway', 'submarine'] }
 ],
 SENT: {
  unblock: 'Move the bikes to ___ the door.', unlock: 'Abba will ___ the shul in the morning.', unpack: 'We ___ our bags after the trip.', unsafe: 'It is ___ to cross on a red light.',
@@ -22,7 +22,7 @@ RHY: [ ['clock', ['unlock', 'block'], ['black', 'redo']], ['hill', ['refill', 's
 warm: [ ['coach', 'Our coach taught us to throw.'], ['bolt', 'Lock the door with the bolt.'] ],
 review: [ ['height', 'Measure the height of the door.'], ['valley', 'A river runs through the valley.'] ],
 heart: [ ['answer', 'Write the answer.'], ['wrong', 'That answer is wrong.'], ['through', 'We walked through the park.'] ],
-sortSay: 'Sort by the prefix.', sortHint: 'Look at the first part of the word.',
+sortSay: 'Sort by what the prefix means.', sortHint: 'un, in: not. re: again. sub: under.',
 hook: { label: 'The locked door', title: 'Yehuda could not <em>unlock</em> the door.', pic: '/pics/blue-front-door-yellow-house.webp', alt: 'A blue front door in a yellow house',
  lines: ['He tried the key. It was the <b>incorrect</b> key!', 'He had to <b>redo</b> it with the right one.', 'un, in, re, sub: parts that change a word.'] },
 hookb: { kind: 'pick', say: 'Which word means to open with a key?', show: '<p class="spsent">un- means undo.</p>', opts: ['unlock', 'relock'], right: 0, n: 'unlock',

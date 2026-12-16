@@ -23,6 +23,7 @@ RHY: [ ['pole', ['goal', 'hole'], ['pale', 'pier']], ['peer', ['steer', 'cheer']
 warm: [ ['eruption', 'The volcano had an eruption.'], ['forgetful', 'Zeidy is forgetful.'] ],
 review: [ ['allergic', 'He is allergic to nuts.'], ['kernel', 'A corn kernel popped.'] ],
 heart: [ ['colonel', 'The colonel led the army.'] ],
+cue: { peer: 'a boy your age', prey: 'an animal that is hunted', waste: 'to use up for nothing', presents: 'gifts', counsel: 'advice', poll: 'to ask many people' },
 sortSay: 'Sort by what each word means.', sortHint: 'Think of its meaning. The spelling tells you which one.',
 hook: { label: 'The bakery', title: 'The cakes smell so <em>sweet</em>.', pic: '/pics/bakery-bread-shelves.webp', alt: 'Shelves of fresh bread and cakes in a bakery',
  lines: ['<b>sweet</b> and <b>suite</b> sound the same.', 'sweet: a taste. suite: a set of rooms.', 'The sentence tells you which one!'] },

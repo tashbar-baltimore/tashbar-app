@@ -32,7 +32,7 @@ GRU({
       steps: [['Abba says it calmly: <b>Hop ate the frosting.</b> A statement.', []], ['Shmuli shouts it in shock:', [0, 1, 2, 3], 'hA'], ['Same words. Strong feeling: an exclamation mark.', [4], 'hB']],
       end: 'Calm: a period. Strong feeling: an exclamation mark.' },
     { label: 'How...!', title: '<em>How</em> can ask, or show feeling.', text: 'How sweet the frosting is!',
-      steps: [['<b>How sweet is the frosting?</b> This asks. <b>is</b> comes before the frosting.', []], ['<b>How sweet the frosting is!</b> Here <b>is</b> comes at the end.', [4], 'hA'], ['It shows strong feeling. It is an exclamation.', [5], 'hB']],
+      steps: [['<b>How sweet is the frosting?</b> This asks. <b>is</b> comes before the frosting.', []], ['<b>How sweet the frosting is!</b> Here the word <b>is</b> comes at the end.', [4], 'hA'], ['It shows strong feeling. It is an exclamation.', [5], 'hB']],
       end: 'How sweet is it? asks. How sweet it is! shows feeling.' }
   ],
   we: [

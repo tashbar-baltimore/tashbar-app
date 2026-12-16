@@ -84,7 +84,7 @@
     G4.mixed(sc, [
       { kind: 'tread', h: h, m: 0, n: PV.tstr(h, 0), mins: [0, 30], say: 'What time is it?', short: 'read ' + PV.tstr(h, 0), why: 'The long hand is on 12. The short hand is on ' + h + ': <b>' + PV.tstr(h, 0) + '</b>.' },
       { kind: 'pad', n: a + b, max: 2, say: 'Make a ten. Then add the rest.', show: BG(a + ' + ' + b + ' = ?'), short: a + ' + ' + b, why: a + ' needs ' + (10 - a) + ' to make 10. 10 + ' + (b - 10 + a) + ' = <b>' + (a + b) + '</b>.' },
-      { kind: 'nline', from: c, by: -k, say: 'Hop back ' + k + ' from ' + c + '.', short: c + ' − ' + k, why: 'Do not say ' + c + '. Count back ' + k + ': <b>' + (c - k) + '</b>.' },
+      { kind: 'nline', from: c, by: -k, max: 20, say: 'Hop back ' + k + ' from ' + c + '.', short: c + ' − ' + k, why: 'Do not say ' + c + '. Count back ' + k + ': <b>' + (c - k) + '</b>.' },
       I.padN()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });

@@ -29,6 +29,7 @@ GRU({
   photos: [['/pics/core-c45-b1-ch1-silverbox.webp', 'The rebbe shows the esrog in a silver box'], ['/pics/core-c45-b1-ch3-leaves.webp', 'Leaves on the stairs going up'], ['/pics/core-c45-b1-ch10.webp', 'A boy shows a homemade wind alarm in a backyard sukkah']],
   hook: { label: 'The silver box', title: 'A word, or a <em>name</em>?',
     pic: '/pics/core-c45-b1-ch1-silverbox.webp', alt: 'The rebbe shows the esrog in a silver box',
+    pair: [{ text: '<b>The rebbe</b> showed us an esrog.' }, { text: '<b>Rabbi Feldman</b> showed us an esrog.' }], point: 'Same man. Rabbi Feldman is his special name, so it gets capitals.',
     lines: ['<b>The rebbe</b> showed us an esrog.', '<b>Rabbi Feldman</b> showed us an esrog.', 'Same man. One is his special name.', 'Today: <b>common</b> and <b>proper</b> nouns.'] },
   hookb: T('Our class rebbe is rabbi feldman.', ['rabbi', 'feldman'], 'Tap the words that need capitals.', '<b>Rabbi Feldman</b> is his own special name. It gets capitals.', { pay: 'Rabbi Feldman!', keep: true }),
   warm: [

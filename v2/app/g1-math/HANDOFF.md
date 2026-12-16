@@ -27,16 +27,20 @@ All five: Done at 1366 (3 stars) and 390 with misses (0 fails); audit: every rul
 9. `g1-math/dbl` Doubles and doubles + 1 (MATH.OPS.L02.04, Sky Bridges doubles; half.js line). Toy ship (g1-ship art). Done at 1366 and 390, 0 fails.
 10. `g1-math/pv1` What a digit is worth (the underlined digit; MATH.PV.L02.01). Bedtime page hunt (g1-reads art). Done at 1366 and 390, 0 fails. (The `digits` kind prints 'tens'/'ones' under the digits: a look cue for Level 1, so pv1 uses picks.)
 
-## Batch L1-MATH-C (3 lessons): in the review queue, 2026-12-16
+## Batch L1-MATH-C (3 lessons): PASSED review 2026-12-16 (REV3 g1-math-c-rev3.json; its fix-first notes done: clock toast at 7:00 and wake at 6:30, tset says Long hand / Short hand / half hour, ten says "fill the box with the first number", cback hook line and the number strip stops at 20)
 11. `g1-math/cback` Count back 1, 2 or 3 (MATH.OPS.L02.03, Sky Bridges C1; half.js line). Hop hops back on the bakery floor tiles (g1-cake art). New stage kind `nline` (pv.js + pv.css `.nl/.nlb`, robot line): an 11-number line, he taps each tile Hop lands on; tapping the start again is the taught mistake.
 12. `g1-math/clock` Tell time to the hour and half hour (MATH.MEAS.L02.02; book 1.4 "Clocks" from its title). Shmuli's loose-tooth morning (g1-tooth art). `tread` takes `it.mins` ([0, 30]) and `tset` takes `it.step` (30) and `noRing`. No game practices time (waits on 2G).
 13. `g1-math/ten` Make a ten to add (MATH.OPS.L02.05, Sky Bridges; half.js line). Abba's roll boxes of 10 (g1-cake art). Taught mistake: after the 10, add only the rest.
 After C: Level 1 has every book 1.2 skill. Books 1.3/1.4 wait on smaller copies. Next possible Level 1 lessons from the Grade 2 practice-book order (sources/math-workbooks.md) that are Level 1 skills: missing numbers (MATH.OPS.L02.06, Sky Bridges), add three numbers (L02.07), compare two-digit numbers (>, <, =). Or Level K from the 10-20 book order (extend `k-numbers`, never rebuild).
 
+## Batch L1-MATH-D (3 lessons): built 2026-12-16, to the queue next
+14. `g1-math/miss` Find the missing number, 8 + ? = 13, and take away by thinking addition (MATH.OPS.L02.06, Sky Bridges; half.js line). Zeidy's goat pens (g1-barn art). `tenf` takes `miss: true` (he puts counters up to the total, writes how many he put).
+15. `g1-math/add3n` Add three numbers: find a ten or a double first (MATH.OPS.L02.07; no game yet). Snack stand (g1-snack art).
+16. `g1-math/cmp` Compare two-digit numbers with >, <, = (MATH.PV.L02.02, Builders' Yard). Rugelach boxes (g1-hop art). The `sign` kind now uses it.why when given (PV.whyCmp talks about hundreds).
+
 ## Exact next step
-L1-MATH-A and L1-MATH-B passed. L1-MATH-C is in the review queue (2026-12-16).
-1. While C waits: review any open batch in the queue that is not mine; else build L1-MATH-D: missing numbers (8 + ? = 13; MATH.OPS.L02.06, Sky Bridges), add three numbers (L02.07), compare two-digit numbers.
-2. When C's review is back: fix every note, ask for a re-review (scores, MISTAKES 31), and when it passes add two lines to CHANGES.md.
+1. Queue L1-MATH-D (miss, add3n, cmp) for review once its run is 0 fails.
+2. While D waits: review open batches not mine; else Level 1 "10 more and 10 less" (MATH.PV.L02.03) or Level K from the 10-20 book (extend k-numbers, never rebuild).
 
 ## How to run the checks
 `G2SHOTS=<dir> STDAUDIT=<file> G2ONLY=g1-math/add1 node docs/v2-gallery/reviews/tools/rev3-runner.js v2/tests/g2-math-pv.js`; `node v2/tests/half.js`; `python3 docs/v2-all/program/audit.py <STDAUDIT file>`; `python3 docs/v2-all/program/mk.py`.

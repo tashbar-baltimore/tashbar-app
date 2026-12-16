@@ -23,6 +23,7 @@ GRU({
   photos: [['/pics/core-c45-b4-ch6-tape.webp', 'Two boys tape the key back under the box in the attic'], ['/pics/core-c45-b4-ch2-map.webp', 'Six boys and Zeidy study the old harbor map'], ['/pics/core-c45-b4-ch4-archive.webp', 'The archivist opens a water-stained old book for the boys']],
   hook: { label: 'One or more?', title: 'Make the verb <em>match</em>',
     pic: '/pics/core-c45-b4-ch6-tape.webp', alt: 'Two boys tape the key back under the box in the attic',
+    pair: [{ text: '<b>Yehuda tapes</b> the key.' }, { text: '<b>The boys tape</b> the key.' }], point: 'One boy: the verb gets -s. More than one: no -s.',
     lines: ['<b>Yehuda tapes</b> the key. One boy: the verb gets -s.', '<b>The boys tape</b> the key. More than one: no -s.', 'Today: make the verb <b>match</b> the subject.'] },
   hookb: P('When does it happen?', '<b>Zeidy will tell the story.</b>', ['Past', 'Present', 'Future'], 2, '<b>Will tell</b>: not yet. Future.', { keep: true, pay: 'Future!' }),
   warm: [

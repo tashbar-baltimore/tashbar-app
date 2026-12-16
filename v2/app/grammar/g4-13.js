@@ -25,6 +25,7 @@ GRU({
   photos: [['/pics/core-c45-b4-cover.webp', 'In the attic, Yehuda points to the star on the old map as Zeidy thinks'], ['/pics/core-c45-b4-ch3-microfilm.webp', 'The boys read a 1904 newspaper on microfilm'], ['/pics/core-c45-b4-ch1-photo.webp', 'Zeidy holds an old photograph on Chanukah night']],
   hook: { label: 'Then, now, later', title: 'When did it <em>happen</em>?',
     pic: '/pics/core-c45-b4-cover.webp', alt: 'In the attic, Yehuda points to the star on the old map as Zeidy thinks',
+    pair: [{ text: 'In 1904, a fire <b>burned</b> the city.' }, { text: 'Tomorrow, the boys <b>will visit</b> the harbor.' }], point: 'A verb shows when: in the past, now, or later.',
     lines: ['In 1904, a fire <b>burned</b> the city. That is the past.', 'Today, Yehuda <b>reads</b> about it. That is now.', 'Tomorrow, the boys <b>will visit</b> the harbor.'] },
   hookb: T('Zeidy smiled and closed the box.', ['smiled', 'closed'], 'Tap every action verb.', 'Zeidy did two things: <b>smiled</b> and <b>closed</b>.', { pay: 'Two actions!' }),
   warm: [
