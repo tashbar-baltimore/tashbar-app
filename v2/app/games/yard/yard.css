@@ -98,3 +98,15 @@ body.st{background:#f0dcc0;overflow:hidden;height:100vh}
 @keyframes ydrush{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
 .yd-rush span{flex:1;height:12px;background:rgba(255,255,255,.3);border-radius:8px;overflow:hidden}.yd-rush i{display:block;height:100%;background:#ffd34d;animation:ydbell linear forwards}
 @keyframes ydbell{from{width:100%}to{width:0}}
+/* E1 Stretch it (YARD-1 review 2): the load in three piles; he writes what each pile is worth */
+.yd-piles{display:flex;align-items:center;gap:6px}
+.yd-pile{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fbefd5;border:3px solid transparent;border-radius:16px;padding:6px 10px;min-width:110px;font:inherit;cursor:pointer}
+.yd-pile.on{border-color:#e0a72a;background:#fff4d2}
+.yd-pile b{font-size:18px;color:#5a3a18}
+.yd-pileset{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;max-width:150px;min-height:28px;align-items:flex-end}
+.yd-pileset em{font-size:14px;color:#9a7a50}
+.yd-pile .yd-slot{min-width:70px;font-size:30px;font-weight:900}
+.yd-plus{font-style:normal;font-size:30px;font-weight:900;color:#7a3e10}
+@media (max-width:700px){.yd-pile{min-width:0;padding:4px 6px}.yd-pile b{font-size:15px}.yd-pileset{max-width:84px}.yd-pile .yd-slot{min-width:50px;font-size:24px}.yd-plus{font-size:22px}.yd-piles{gap:2px}
+  .yd-pad .yd-key{height:52px}}
+.yd-pileset .yd-ico.yd-o{width:10px;height:10px}

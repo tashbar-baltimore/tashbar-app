@@ -147,13 +147,20 @@ function next() {
 function panel(it) {
   const op = it.op, p = $('#panel');
   inp = { op, v: '', h: 0, t: 0, o: 0, picks: [] };
-  if (op === 'jump') { const g = dig(it.d[0]); inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = Number(it.d[0]); }
+  if (op === 'jump' || op === 'hop') { const g = dig(it.d[0]); inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = Number(it.d[0]); }
   if (op === 'part') { const g = dig(it.d[0]); g[it.d[1]] = 0; inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = inp.known = g[0] * 100 + g[1] * 10 + g[2]; }
-  if (op === 'build' || op === 'place' || op === 'join' || op === 'jump' || op === 'part') {
+  if (op === 'build' || op === 'place' || op === 'join' || op === 'jump' || op === 'hop' || op === 'part') {
     p.innerHTML = '<div class="yd-pegs">' + [['Slabs', 'hundreds', 'h'], ['Beams', 'tens', 't'], ['Blocks', 'ones', 'o']].map(r =>
       '<div class="yd-peg" data-k="' + r[2] + '"><b>' + r[0] + '</b><button class="yd-pm" data-k="' + r[2] + '" data-d="-1" aria-label="One less ' + r[0] + '">−</button><span class="yd-tally" id="tal-' + r[2] + '"></span><button class="yd-pm" data-k="' + r[2] + '" data-d="1" aria-label="One more ' + r[0] + '">+</button></div>').join('') + '</div>' + go('Send the load', 'send', true);
     p.querySelectorAll('.yd-pm').forEach(b => b.onclick = () => { if (armed) change(b.dataset.k, +b.dataset.d); });
     tally();
+  } else if (op === 'stretch') {   /* the wagon's load in three piles: he writes what each pile is worth (3 slabs: 300) */
+    const g = dig(it.d[0]); inp.parts = ['', '', '']; inp.at = 0;
+    p.innerHTML = '<div class="yd-piles">' + [['Slabs', 'h'], ['Beams', 't'], ['Blocks', 'o']].map((r, i) => (i ? '<i class="yd-plus">+</i>' : '') +
+      '<button class="yd-pile' + (i ? '' : ' on') + '" data-i="' + i + '"><b>' + r[0] + '</b><span class="yd-pileset">' + (g[i] ? ('<i class="yd-ico yd-' + r[1] + '"></i>').repeat(g[i]) : '<em>none</em>') + '</span><span class="yd-slot" id="pile-' + i + '">?</span></button>').join('') + '</div>' +
+      '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
+    p.querySelectorAll('.yd-pile').forEach(b => b.onclick = () => { if (armed) pileAt(+b.dataset.i); });
+    p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
   } else if (op === 'part-keypad') {
     p.innerHTML = '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
     p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
@@ -190,8 +197,13 @@ function tally() {
   ['h', 't', 'o'].forEach(k => { const n = inp[k]; $('#tal-' + k).innerHTML = n ? ('<i class="yd-ico yd-' + k + '"></i>').repeat(n) : '<em>none</em>'; });
   const n = inp.h * 100 + inp.t * 10 + inp.o; W.setLoad(0, n); const s = $('#send'); if (s) s.disabled = inp.start !== undefined ? n === inp.start : !n;
 }
+function pileAt(i) { inp.at = i; document.querySelectorAll('.yd-pile').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); }
 function key(k) {
   if (!armed) return;
+  if (inp.op === 'stretch') { const i = inp.at, v = inp.parts[i];
+    inp.parts[i] = k === '⌫' ? v.slice(0, -1) : v.length < 3 ? (v === '0' ? '' : v) + k : v;
+    $('#pile-' + i).textContent = inp.parts[i] || '?'; SFX.chisel();
+    const s = $('#send'); if (s) s.disabled = inp.parts.some(x => x === ''); return; }
   if (k === '⌫') inp.v = inp.v.slice(0, -1); else if (inp.v.length < 4) inp.v += k;
   const sl = $('#slot'); if (sl) sl.textContent = inp.v || '?'; SFX.chisel();
   const s = $('#send'); if (s) s.disabled = !inp.v;
@@ -207,6 +219,8 @@ function sendNow() {
   if (!inp) return; const op = inp.op;
   if (op === 'build' || op === 'place' || op === 'join' || op === 'jump') return send(String(inp.h * 100 + inp.t * 10 + inp.o), $('#send'));
   if (op === 'part') return send(String(inp.h * 100 + inp.t * 10 + inp.o - inp.known), $('#send'));
+  if (op === 'hop') { const k = inp.h * 100 + inp.t * 10 + inp.o - inp.start; inp.made = inp.start + k; return send(k ? (k > 0 ? '+' : '-') + Math.abs(k) : '0', $('#send')); }   /* the jump is read from what he did */
+  if (op === 'stretch') return send(inp.parts.map(Number).filter(x => x).join(' + ') || '0', $('#send'));
   if (op === 'order') return send(inp.picks.map(i => cur.d[i]).join(', '), $('#send'));
   return send(String(Number(inp.v)), $('#send'));
 }
@@ -223,12 +237,12 @@ function proofLane(it) { const op = it.op, d = it.d;
   if (op === 'has') return [d[2], d[3], d[4]].map(String).indexOf(it.right);
   if (op === 'cmp') return d[0] >= d[1] ? 0 : 1;
   if (op === 'order') return d.indexOf(Math.max.apply(null, d));
-  if (op === 'hop') return 1; return 0; }
+  return 0; }
 function right(it, el) {
   const op = it.op;
   if (!it.again) { R.right++; R.answers.push(1); }
   R.streak++; R.best = Math.max(R.best, R.streak); P.loads++;
-  if (op === 'place' || op === 'join' || op === 'jump') W.setLoad(0, Number(it.right)); if (op === 'part') W.setLoad(0, Number(it.d[0])); if (op === 'jump') W.relabel(0, String(it.right));   /* the proof: the load of his slip */
+  if (op === 'place' || op === 'join' || op === 'jump') W.setLoad(0, Number(it.right)); if (op === 'part') W.setLoad(0, Number(it.d[0])); if (op === 'jump') W.relabel(0, String(it.right)); if (op === 'hop') { W.setLoad(0, Number(it.d[1])); W.relabel(0, String(it.d[1])); tradeSay('That was ' + it.right + '!'); }   /* the proof: the load of his slip */
   S.right(spot(proofLane(it))); W.cheer(); setTimeout(hud, 460);
   const lane = proofLane(it), run = R; SFX.creak();
   setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden'; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; const gold = it.rush && performance.now() - it.t0 < RUSH_MS; W.lay((R.race && R.right >= RACE_PASS) || gold); SFX.stone();
@@ -242,12 +256,12 @@ function miss(it, el) {
   if (!it.again) { const n = B.level(it.lv).count; let j = it.i; for (let t = 0; t < 10 && j === it.i; t++) j = Math.floor(Math.random() * n);   /* at most two more: the same order soon, then a new order of the same job */
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
   /* his own load, the wrong places lit */
-  if (op === 'build' || op === 'place' || op === 'join' || op === 'jump' || op === 'part') {
-    const mine = (Number(it.sent) || 0) + (op === 'part' ? inp.known || 0 : 0), md = dig(mine), rd = dig(op === 'part' ? Number(it.d[0]) : Number(a)); if (mine < 1000) W.setLoad(0, mine, [md[0] !== rd[0], md[1] !== rd[1], md[2] !== rd[2]]);
+  if (op === 'build' || op === 'place' || op === 'join' || op === 'jump' || op === 'part' || op === 'hop') {
+    const mine = op === 'hop' ? (inp.made || 0) : (Number(it.sent) || 0) + (op === 'part' ? inp.known || 0 : 0), md = dig(mine), rd = dig(op === 'part' || op === 'hop' ? Number(it.d[op === 'hop' ? 1 : 0]) : Number(a)); if (mine < 1000) W.setLoad(0, mine, [md[0] !== rd[0], md[1] !== rd[1], md[2] !== rd[2]]);
   }
   const h = H.howTo(it), w = $('#why'); w.hidden = false; $('#panel').style.visibility = 'hidden';
-  const said = (op === 'build' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : '';
-  w.innerHTML = '<div class="yd-whyrow"><div class="yd-whytext"><h3>' + esc(said) + esc(H.missSay(it, a)) + '</h3><div class="yd-whypic">' + H.why(it, a) + '</div>' +
+  const said = (op === 'build' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : op === 'hop' && inp.made != null ? 'You made ' + inp.made + '. ' : op === 'stretch' && it.sent ? 'You wrote ' + it.sent + '. ' : '';
+  w.innerHTML = '<div class="yd-whyrow"><div class="yd-whytext"><div class="yd-whypic">' + H.why(it, a) + '</div><h3>' + esc(said) + esc(H.missSay(it, a)) + '</h3>' +
     '<p class="yd-rem"><b>Remember:</b> ' + esc(h.steps[0] || '') + '</p></div></div>' + go('Got it', 'gotit');
   S.speak(said + H.missSay(it, a) + ' ' + (h.steps[0] || ''));
   const run = R; let gone = false; const on = () => { if (gone || R !== run) return; gone = true; next(); };
