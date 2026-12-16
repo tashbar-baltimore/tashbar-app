@@ -1,0 +1,44 @@
+# Piece: The Switch Yard 2.0 (grammar game; port of 1.0's row G-E3; seat 3G)
+
+- **What the HoS asked, in his words (2026-12-16):** "the games get blended right into the lessons ... the teaching first half and the second half of the game". LANES: "port the newest 1.0 Switch Yard, never rebuild it".
+- **Code:** `v2/app/games/switch-yard/` (`index.html`; `game.js` the game and the 3D yard; `kit.js` 2.0's copy of 1.0's world kit; `bank.js` the lines and cars; `sw.css`). Uses 2.0's three.js in `v2/app/lib/` and the painted set in `art/`.
+- **Open it:** `/games/switch-yard/`; `?lv=<line>` or `?skill=<code>` opens a line; `&from=lesson` ends with "Back to the lesson" (games/half.js).
+- **Status:** DRAFT, review asked (SW-1 in LANES.md). Plays start to finish at 1366x768 and 390x844.
+- **Source of the port:** 1.0's Switch Yard was never merged to main; it is on branch `claude/work-game-G-E3-1` (2026-12-09): `src/GameSwitch.js` (lines and cars), `src/GameSwitchUI.html` (reasons, kid words, How to do it), `tools/game-switch/sample/src/yard.js` (the 3D yard after its gate 2 review 1). Ported as they were; changes are listed below.
+
+## The game
+The Golden City station. Reb Yona the stationmaster needs a signalman. A word car rolls in; the card at the top shows its sentence with the word lit (or the whole word group). He pulls one of the levers (2 to 4, one for each track, each in its train's colour): the lever IS the word's job (Noun, Action word, Describing word, Statement, Question, Naming part ...), or, on a two-word line, one of the car's two words. Right: the car runs down its track and couples onto its own train, the reason shows for a moment, the clock runs faster with a streak, the engine toots. Wrong: the car bumps to a stop before the wrong train, the switch is thrown the right way, the WHY card says why in kid words with "How to do it", then "Next car"; the missed car comes back 2 later (no pay) and a fresh car of the same track later. 12 cars a line (+ up to 2 review cars from lines he passed with the same levers); a line is done at 80% right the first time; stars 3 (all), 2 (done), 1. When the line ends, the trains leave on time.
+
+## Part two of every core skill: coverage
+| Lesson (2.0) | Code | Line | Levers |
+|---|---|---|---|
+| grammar/g2-1 sentences and fragments | GRAM.L02.01 | S1 (new) | Sentence / Fragment |
+| grammar/g2-2 statements and questions | GRAM.L02.02 | S2 (new; no end mark on the car) | Statement / Question |
+| grammar/g2-3 commands and exclamations | GRAM.L02.03 | S3 (new; no end mark) | Command / Exclamation |
+| grammar/g2-4 the subject | GRAM.L02.04 | S4 (new) | Naming part / Telling part |
+| grammar/g2-5 the predicate | GRAM.L02.05 | S5 (new) | the two words: which starts the telling part? |
+| grammar/g2-6 join with and | GRAM.L02.06 | S6 (new) | Naming parts / Telling parts |
+| grammar/g2-7 nouns | LANG.GRAM.L01.02 | 1.0's N2, N3, N4 | Noun / Action word |
+| grammar/g2-8 plurals -s, -es | GRAM.L02.08 | E8 (new) | -s / -es |
+| grammar/g2-9 proper nouns | GRAM.L02.09 | C9 (new; the lit word comes in small letters) | Common noun / Proper noun |
+| grammar/g2-10 plurals that change | GRAM.L02.10 | E10 (new) | the two words (teeth / tooths) |
+| grammar/g2-11 collective nouns | LANG.GRAM.L03.03 | 1.0's G1, G2 | One thing / Group |
+| grammar/g2-12 the owner's mark | GRAM.L02.12 | O12 (new) | the two words (Eli's / Elis) |
+| (1.0 ladder, Levels 1-4) | LANG.GRAM.L01.01-L04.07 | 1.0's 22 lines, word for word | as in 1.0 |
+32 lines, 833 cars (1.0: 22 lines, 641 cars; new: 10 lines, 192 cars). g2-11 and g2-12 go into `games/half.js` when 3L builds their pages.
+
+## Changes from 1.0 (and why)
+- Kid words: Verb shows as "Action word", Describing as "Describing word" (the 2.0 lessons say noun and action word); a Noun "names a person, an animal, a place or a thing" (g2-7 teaches animals are nouns).
+- Every reason starts with a capital (a grammar game must); the 1.0 reasons began with the lit word in small letters.
+- Two-word "pick" lines (new) put the right word on either lever by the sentence, so the side never gives it away (the test checks 30-70%).
+- 2.0's stage replaces 1.0's TLK pills and TLVoice; the levers are big DOM tiles in the trains' order (2x2 on a phone with 4 levers); no music file.
+- The yard is built for each line with its number of tracks (1.0's sample had 2); an island platform between each two trains.
+
+## Checks
+- `node v2/tests/switch-yard.js` (NOBROWSER=1 for the bank only): every car's key is a lever and judged right, every other lever wrong, no key on the page, every reason; two-word lines balanced; every Level 2 grammar code opens a line; half.js names only lines that exist. Played with real taps: from a lesson (GRAM.L02.01) at 1366x768, 16 cars with 2 misses to the end card and back to the lesson ('half-done'); at 390x844 S5, E10 and J3 (4 levers) with a miss each. 0 FAIL (2026-12-16).
+- `node v2/tests/half.js`: passes with the grammar lines mapped.
+- Looked at as a boy (1366 and 390): S2 (statement, missed on purpose: WHY card, "Next car"), J3 on a phone (4 levers 2x2), D1. Fixed after looking: "Describing word" did not fit on a phone; reasons in small letters.
+
+## Not yet / open
+- Reb Yona is the shared game-guide picture; 1.0's GAME-E3-1 order (Reb Yona, the station) never came back.
+- 1.0's twists per platform (green signal at 5 in a row, twin cars at the Junction, the empty siding) are not ported yet: next step after review.

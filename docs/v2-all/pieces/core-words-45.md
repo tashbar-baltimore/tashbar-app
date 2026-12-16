@@ -83,6 +83,14 @@ Played again to Done at 1366 and 390: 10 OK, 0 fails; every sort, rhyme, note an
 3. **ws1, lead and dove with no sentence:** in the sort and the "Tap every word with short a or e" screens he may read "to lead" or "he dove in" and find no pile. Add a cue on those cards (lead (metal), dove (bird)) or keep them to sentence items.
 Small: ws2 "I am eight years old" (a Grade 5 boy is not); ws3 hoof is said both ways (accept both piles or keep it out of sorts); ws4 swore/swear sentences go to the rebbe's check.
 
+### Review WS-G4 units 16-28 and WS-G5 units 11-15 (REV4, 2026-12-16)
+Played to Done at 1366 and 390 (with misses): 36 OK, 0 fails. Every answer checked: **no wrong answers.** All **Needs work**, most of them only because `builds` is missing.
+The 3 changes that matter most:
+1. **Add `builds`** to every g4-words and g5-words unit. After that, g4 ws17, 20, 21, 23-28 and g5 ws11, 12, 14 have nothing left to fix.
+2. **False rules:** g4 ws18 "/oo/ at the very end. Write ew." (too, zoo, blue, true; the hook already says "often"); g5 ws13 Oops "au in the middle; aw at the end" (the unit's own lawyer and flawless).
+3. **Rules that need "often" or a named exception:** g4 ws16 (never double x: fixing, boxed); g4 ws19 "In the middle: ou" (flower, power, crowd) and "/oi/ in the middle: oi" (royal); g4 ws22 "/us/ at the end is ous" (bus, circus, cactus); g5 ws15 "Most job words end in or" (teacher, baker, farmer).
+Small: g4 ws21's hook line "Short vowel, then a double letter" reads like a rule (blanket, lemon). g5 ws17 (REV3 has WS-G5-D): replenish is not "prefix + whole word".
+
 ### Review WS-G5 units 16-20 (REV3, 2026-12-16)
 Played to Done at 1366 and 390 (with misses): 10 OK, 0 fails. Every pile, rhyme, note fix and blank checked: **no wrong answers.** All five **Needs work** (`docs/v2-gallery/reviews/g5-words-rev3-d.json`).
 The 3 changes that matter most:
@@ -90,3 +98,19 @@ The 3 changes that matter most:
 2. **Add `builds`** to every unit (as REV4 said).
 3. **ws17 false rule:** "a prefix goes in front of a whole word", but repaired (repair), replenish (plenish) and overwhelm (whelm) are not; repaired sits in the "re (again)" pile. Name them as words to learn and move repaired out.
 Also: the note pictures in ws17 (kelp, for a note about fixing a chair) and ws20 (the Andes, for an ambulance after a fall) do not match their notes; ws18 has only 2 rhyme sets, and its "convert" is said two ways.
+
+### Review WS-G4 units 24-28 (REV3, 2026-12-16; the last 5 of WS-G4, row WS-G4-E)
+Played to Done at 1366 and 390 (with misses): 10 OK, 0 fails. Every pile, rhyme, note fix and blank checked: **no wrong answers.** All five **Needs work** (`docs/v2-gallery/reviews/g4-words-rev3-e.json`).
+The 3 changes that matter most:
+1. **Add `builds`** to every unit (as REV4 said).
+2. **ws24, ws25, ws26: look-only sorts** (the printed word goes in the pile named after its own ending); blank the ending on the card and say the word. **ws27 (by meaning) and ws28 (prefix / suffix / both) already do it right**: copy that.
+3. **ws25 rule needs "most":** "after one short vowel, double the consonant" breaks on triple and nickel.
+Also: ws24 rhyme card "manger" (use ranger); ws28 hook picture shows bus stops, not an interstate; ws27 "prints" and "route" need a cue in the meaning sort.
+
+### Review WS-G4 units 19-23 (REV3, 2026-12-16; row WS-G4-D)
+Played to Done at 1366 and 390 (with misses): 10 OK, 0 fails. Every pile, rhyme, note fix and blank checked. All five **Needs work** (`docs/v2-gallery/reviews/g4-words-rev3-d.json`).
+**Wrong answer (fix first):** ws19 rhyme set "round" keys **wound** as a rhyme, but a boy who reads it as the injury (/woond/) is marked wrong. Use found, or show "wound (the clock)".
+The 3 changes that matter most:
+1. **False heart words:** ws21 (until, button, rabbit), ws22 (open, even), ws23 (oatmeal) are called "heart words: they do not follow the rules", but each follows its unit's own rule. Move them to review words; pick real heart words.
+2. **Look-only sorts** in ws19, ws20, ws21, ws23 (the printed word goes in the pile named after its own letters); blank the part on the card. ws22's long-or-short sort is the model.
+3. **Add `builds`**; and two rules need "most": ws19 "ow before just n or l" (noun, foul), ws23 "never split a team" (react, create).
