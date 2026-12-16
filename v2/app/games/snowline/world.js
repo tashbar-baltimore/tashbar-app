@@ -331,7 +331,8 @@ export async function createWorld(canvas, opt) {
     camera.position.set(cx, gy + high, back); camera.lookAt(st.x * 0.45, gy + 1.2, -16);
     /* a tall phone: zoom in on gates that are still far (54 degrees at 20 m or more), out to 76 at the stop (10 m), so the gate
        words read big while he decides and all three whole boards show when he waits (at a fixed 70 the far words were about 16 px and the outer boards were cut off at the stop) */
-    if (tall) { const gd = G && !G.passed ? G.s - Tr : 99, want = gd >= 99 ? 62 : 76 - 22 * Math.max(0, Math.min(1, (gd - 10) / 10));
+    { const gd = G && !G.passed ? G.s - Tr : 99, base = tall ? 76 : camera.aspect < 1.2 ? 60 : 50, far = tall ? 54 : base - 10,
+        want = gd >= 99 ? (tall ? 62 : base) : base - (base - far) * Math.max(0, Math.min(1, (gd - 10) / 10));   /* review 2: on a computer too, far gates zoom in so the words read big */
       if (Math.abs(camera.fov - want) > 0.05) { camera.fov += (want - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix(); } }
     sky.position.copy(camera.position); stars.position.copy(camera.position); pano.position.set(camera.position.x, camera.position.y + 140, camera.position.z);
     renderer.render(scene, camera);
