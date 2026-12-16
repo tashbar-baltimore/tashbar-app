@@ -223,13 +223,17 @@ Decided (HoS): consent is one plain line at sign-up ("by signing up you agree th
 used to help other children learn"); no checkbox, no parent-only rule, always recording. No lawyer.
 
 Work order (each step committed and pushed when it works; the preview updated at the end of each):
-1. Consent: one line at sign-up instead of the checkbox. [ ]
+1. Consent: one line at sign-up instead of the checkbox. [done]
 2. THE COURSE (course.js + COURSE-PLAN.md): a real Ashkenazi Kriyah program in lessons, one new sound at a time, each
    lesson: review, meet the new sound with its memory picture and story, I do / we do / you do, read real words made
    only of what he has learned (computed from the word's letters and nekudos), a game, a check; spaced review; units
-   end in real siddur words and phrases. The grown-up listens and taps (blueprint). [ ]
-3. The lesson in the world: each lesson is a quest he walks into (rooms, floating cards, the guide beside him). [ ]
+   end in real siddur words and phrases. The grown-up listens and taps (blueprint). [done: course.js, 65 lessons, 9 lands; COURSE-PLAN.md]
+3. The lesson in the world: each lesson is a quest he walks into (rooms, floating cards, the guide beside him). [done: quest.js + gate.js land(); the golden door = today's lesson; test tests/play-course.js]
 4. The front door: the gate opens with his name (no four letters); first-person walk in (camera walks, gentle step
    bob); the courtyard doors themselves are the buttons, floating, few labels; slower flying; the General speaks in a
-   small floating bubble that never covers the picture's important parts. [ ]
-5. Look at every screen (1366 and 390), tests, push, preview, short note to the HoS. [ ]
+   small floating bubble that never covers the picture's important parts. [done in code: gate .kkname, R.walk(), doors-as-buttons, bubble; look at it next]
+5. Look at every screen (1366 and 390), tests, push, preview, short note to the HoS. [in progress]
+Notes: the checkup is now only in the grown-ups' screen ([data-go=check]); the course starts every boy at the Garden of Sounds
+(HoS: everyone starts from Alef). Later: let a strong checkup skip him ahead whole lands; the report and Map Room follow the course;
+the brain's gap finder does not yet see course answers (course answers are kept in S.course.h).
+Checks: node tests/play-course.js (a whole lesson, both sizes), play-local, play-pegs, play-trace, play-cloud (emulator, see above).

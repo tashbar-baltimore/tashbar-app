@@ -303,9 +303,10 @@ function sayOf(w){ const it = WORDS.find(x=>x.show===w); if(it) return it.say; c
   s += (V[id]||'') + (v && NEK[v] ? (i<cs.length-1 && !vowelOf(cs[i+1].m) && i+1===cs.length-1 ? NEK[v][3] : NEK[v][2]) : '') + (v && i<cs.length-1 && vowelOf(cs[i+1].m) ? '-' : ''); }); return s; }
 
 /* ---------- marking and moving on (mastery) ---------- */
-function mark(S, show, ok){ const C = S.course = S.course || {at:0, done:{}, tries:{}, h:{}}; const h = C.h[show] = C.h[show] || []; h.push(ok?1:0); if(h.length>8) h.shift(); }
+const cs = S => { const C = S.course = S.course || {}; C.at = C.at || 0; C.done = C.done || {}; C.tries = C.tries || {}; C.h = C.h || {}; return C; };
+function mark(S, show, ok){ const C = cs(S); const h = C.h[show] = C.h[show] || []; h.push(ok?1:0); if(h.length>8) h.shift(); }
 function finish(S, i, score, total, day){   // he moves on when the check is 4 of 5 (80%); else the lesson comes back with more practice
-  const C = S.course = S.course || {at:0, done:{}, tries:{}, h:{}}, s = SEQ[i], pass = total ? score/total >= .8 : true;
+  const C = cs(S), s = SEQ[i], pass = total ? score/total >= .8 : true;
   if(pass){ C.done[s.id] = day; if(C.at === i) C.at = i+1; } else C.tries[s.id] = (C.tries[s.id]||0)+1;
   return {pass, next: C.at, landDone: pass && (!SEQ[i+1] || SEQ[i+1].u !== s.u), land: LANDS[s.u]};
 }

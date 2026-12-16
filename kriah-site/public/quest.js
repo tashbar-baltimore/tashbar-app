@@ -1,0 +1,175 @@
+/* Kriyah Kingdom: the lesson, lived inside the kingdom (COURSE-PLAN.md). course.js decides WHAT he reads; this is HOW it feels.
+   HoS 2026-12-16: "immersive ... floating ... the kids can fly through it ... we shouldn't be having so many labels".
+   One lesson = one quest in a land of the kingdom: the castle is the room, the General stands beside him and talks,
+   every card floats in from the sky, a right answer flies into his treasure chest, a slip turns into "fix it" right away.
+   The grown-up listens and taps (blueprint): one line tells him what to listen for, two buttons (Right / Not yet). */
+(function(root){
+"use strict";
+const C = () => root.KriahCourse, GK = () => root.KriahGate, PG = () => root.KriahPegs || {letters:{}, neks:{}, pairs:{}};
+const S = () => root.KriahSound || {}; const snd = (n, ...a) => { const f = S()[n]; if(f) f(...a); };
+const esc = t => String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const heb = t => `<bdi dir="rtl" lang="he">${esc(t)}</bdi>`;
+const PHASES = [['review','Warm up'],['meet','Meet'],['ido','Watch me'],['wedo','Together'],['youdo','You read'],['words','Real words'],['check','Show me']];
+let Q = null;   // the quest that is running
+/* the lands' pictures (named here in full so tools/site-art.js copies them): kk-garden-open kk-garden-closed kk-fortress-open kk-fortress-closed
+   kk-bridge-open kk-bridge-closed kk-tower-open kk-tower-closed kk-secrets-open kk-secrets-closed kk-siddur-open kk-siddur-closed */
+
+/* o: {S (his state), day, name, save(now), start(it), clip(it, mark), onDone(result), onStop()} */
+async function play(o){
+  const Co = C(), i = Co.at(o.S), L = Co.lesson(i, o.S, o.day); if(!L) return o.onStop();
+  const land = L.land, open = L.kind!=='check';
+  const W = await GK().land({pic: land.pic + (open ? '-open' : '-closed'), label: L.t, line: L.again ? 'Again today, so it gets strong. You can do it!' : L.hook});
+  Q = {o, L, W, i, steps: plan(L), k: 0, right: 0, score: 0, total: 0, firstTry: {}};
+  const F = W.front;
+  F.insertAdjacentHTML('beforeend', `
+    <div class="qtop"><button class="qx" data-q="stop" aria-label="Stop for now (saved)">&#x2715;</button>
+      <div class="qpath" aria-hidden="true">${PHASES.filter(([p])=>Q.steps.some(s=>s.ph===p)).map(([p,t])=>`<i data-ph="${p}" title="${t}"></i>`).join('')}</div>
+      <div class="qchest" aria-label="Right the first time"><b>0</b></div></div>
+    <div class="qbanner"><small>${esc(land.name)}</small><b>${esc(L.t)}</b></div>
+    <div class="qstage" aria-live="polite"></div>
+    <div class="qadult" hidden></div>`);
+  W.tap(F.querySelector('[data-q="stop"]'), () => { snd('tap'); stop(); });
+  W.after(2600, () => { const b = F.querySelector('.qbanner'); if(b) b.classList.add('gone'); });
+  // one gold "Start" (also the gesture the microphone wants)
+  go(F, 'Start', () => next(), 2400);
+}
+function plan(L){
+  const st = []; const add = (ph, type, xs, extra) => (xs||[]).forEach(it => st.push(Object.assign({ph, type, it}, extra||{})));
+  add('review','read', L.review, {score:false});
+  if(L.kind==='lesson'){ (L.meet||[]).forEach(m => st.push({ph:'meet', type:'meet', it:m})); add('ido','model', L.ido); add('wedo','together', L.wedo); }
+  if(L.kind==='ear'){ add('ido','model', L.ido); add('wedo','together', L.wedo); }
+  if(L.kind==='phrase'){ add('ido','model', L.ido); add('wedo','together', L.wedo); }
+  add('youdo','read', L.youdo, {score:false});
+  if((L.youdo||[]).length >= 5) st.push({ph:'youdo', type:'stretch'});
+  add('words','read', L.words, {score:false});
+  add('check','read', L.check, {score:true});
+  st.push({ph:'end', type:'end'});
+  return st;
+}
+function stop(){ if(!Q) return; const o=Q.o; Q=null; try{ root.KriahVoice && root.KriahVoice.cancel(); }catch(e){} o.save(true); GK().close(); o.onStop(); }
+
+/* one floating gold button (the one gold thing on the screen) */
+function go(F, label, fn, delay){ const old = F.querySelector('.qgo'); if(old) old.remove();
+  const b = document.createElement('button'); b.className = 'qgo'; b.innerHTML = `<span>${esc(label)}</span>`; F.appendChild(b);
+  setTimeout(() => b.classList.add('in'), delay||200); Q.W.tap(b, () => { if(b.disabled) return; b.disabled = true; snd('tap'); b.classList.add('gone'); setTimeout(()=>b.remove(), 400); fn(); }); return b; }
+const say = t => { if(t && Q) Q.W.G.say(t); };
+function setPhase(ph){ if(!Q) return; Q.W.front.querySelectorAll('.qpath i').forEach(x => { x.classList.toggle('on', x.dataset.ph===ph); });
+  const all=[...Q.W.front.querySelectorAll('.qpath i')], at=all.findIndex(x=>x.dataset.ph===ph); all.forEach((x,n)=>x.classList.toggle('done', n<at)); }
+
+function next(){
+  if(!Q) return; const s = Q.steps[Q.k++]; if(!s) return;
+  const F = Q.W.front, stage = F.querySelector('.qstage'), ad = F.querySelector('.qadult'); ad.hidden = true; ad.innerHTML = '';
+  const old = stage.querySelector('.qcard'); if(old){ old.classList.add('out'); setTimeout(()=>old.remove(), 500); }
+  setPhase(s.ph);
+  const first = Q.steps.findIndex(x=>x.ph===s.ph) === Q.k-1;
+  if(first) say({review:'First, a warm-up. Read me these!', meet:null, ido:'Watch me first. Listen.', wedo:'Now together with me!', youdo:'Now you! Read it to your grown-up.', words:'Real words! Look what you can read now.', check:'Show me you have it!'}[s.ph] || Q.L.hook);
+  ({read, meet, model, together, stretch, end})[s.type](s, stage, ad, F);
+}
+
+/* ---- the card: it floats in from the sky ---- */
+function card(stage, inner, cls){ const c = document.createElement('div'); c.className = 'qcard ' + (cls||''); c.innerHTML = inner; stage.appendChild(c);
+  requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('in'))); snd('word');
+  const pad = c.querySelector('.qpad'); if(pad) Q.W.tap(pad, () => { const d = c.querySelector('.qdots'); if(d.children.length >= 8) d.innerHTML = '';   // he claps on the drum: one light a beat
+    d.insertAdjacentHTML('beforeend', '<i></i>'); snd('tap'); pad.classList.remove('hit'); void pad.offsetWidth; pad.classList.add('hit'); const r = pad.getBoundingClientRect(); Q.W.R.burst(r.left+r.width/2, r.top+r.height/2, 14, ['#ffd34d','#fff'], 160, .6); });
+  return c; }
+const bigOf = it => { const w = it.show||''; const len = w.replace(/[^א-ת]/g,'').length; return it.ear ? 'ear' : len>9 ? 'line' : len>4 ? 'word' : ''; };
+function face(it){ if(it.ear) return it.kid==='👏' ? `<button class="qpad" aria-label="Clap">👏</button><div class="qdots" aria-hidden="true"></div>` : `<div class="qbig ear">${esc(it.kid||'👂')}</div>`;
+  return `<div class="qbig ${bigOf(it)}">${heb(it.show)}</div>${it.mean ? `<p class="qmean">${esc(it.mean)}</p>` : ''}`; }
+
+/* read: he reads it, the grown-up taps */
+function read(s, stage, ad){
+  const it = s.it, c = card(stage, face(it), s.score ? 'check' : ''), id = 'c:' + (it.show || it.ear);
+  const rec = {id, show:it.show, say:it.say, step:'course'}; if(!it.ear) Q.o.start(rec);
+  ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear)+'<br>' : ''}He should say: <b>${esc(it.say)}</b></p>
+    <div class="qbtns"><button class="qok" data-a="1">&#10003; Right</button><button class="qno" data-a="0">Not yet</button></div>`;
+  ad.hidden = false; const t0 = performance.now();
+  ad.querySelectorAll('[data-a]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.done) return; ad.dataset.done = '1'; const ok = b.dataset.a==='1';
+    if(!it.ear) Q.o.clip(rec, ok ? 'RIGHT' : 'WRONG'); if(it.show && !it.ear) C().mark(Q.o.S, it.show, ok); Q.o.save();
+    const firstTime = !Q.firstTry[id]; Q.firstTry[id] = 1;
+    if(s.score && firstTime){ Q.total++; if(ok) Q.score++; }
+    if(ok){ if(firstTime){ Q.right++; const ch = Q.W.front.querySelector('.qchest b'); ch.textContent = Q.right; ch.parentNode.classList.remove('pop'); void ch.offsetWidth; ch.parentNode.classList.add('pop'); }
+      fly(c, true); snd('coin', Q.right); say(cheer(Q.right, performance.now()-t0)); setTimeout(next, 750); }
+    else { fly(c, false); fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); } }));
+}
+const cheer = (n, ms) => n%10===0 ? `${n} in a row of gold! Amazing!` : ms<2500 ? ['Yes!','Fast and right!','Strong!','Like a prince!','Beautiful!'][n%5] : ['Right!','Good!','You got it!','Yes, keep going!'][n%4];
+function fly(c, ok){ const R = Q.W.R, r = c.getBoundingClientRect(), x = r.left+r.width/2, y = r.top+r.height/2;
+  if(ok){ R.burst(x, y, 40, ['#ffd34d','#fff6c8','#ffffff'], 320, 1.1); const ch = Q.W.front.querySelector('.qchest').getBoundingClientRect();
+    c.style.setProperty('--fx', (ch.left+ch.width/2 - x)+'px'); c.style.setProperty('--fy', (ch.top+ch.height/2 - y)+'px'); c.classList.add('won'); }
+  else c.classList.add('slip'); }
+
+/* fix it now (Orton-Gillingham): show it, say it together, he says it alone */
+function fix(it, stage, ad, done){
+  const parts = String(it.say||'').split(/[-\s]+/).filter(Boolean), peg = pegOf(it);
+  setTimeout(() => { if(!Q) return; stage.querySelectorAll('.qcard').forEach(x=>x.remove());
+    const c = card(stage, `<div class="qbig ${bigOf(it)}">${heb(it.show||'')}</div>${peg ? `<div class="qpeg small">${peg}</div>` : `<p class="qbeats">${parts.map(p=>`<span>${esc(p)}</span>`).join('')}</p>`}`, 'fixit');
+    say(it.ear ? 'Let\'s do it together. Then you alone!' : parts.length>1 ? 'Slow, beat by beat. Then fast!' : 'Look closely. Say it with me!');
+    ad.innerHTML = `<ol class="qsteps">${(it.ear ? [`Do it together with him: ${esc(it.say)}.`, 'Now he does it alone.']
+      : parts.length>1 ? [`Slide your finger under each beat: ${esc(parts.join(' … '))}.`, `Together, fast: "${esc(parts.join(''))}".`, 'He reads it alone.']
+      : [`Say it together: "${esc(it.say)}".`, 'Cover the picture. He says it alone.']).map(x=>`<li>${x}</li>`).join('')}</ol>`;
+    ad.hidden = false; delete ad.dataset.done;
+    go(Q.W.front, 'Got it', () => { c.classList.add('out'); done(); }, 500); }, 600);
+}
+function pegOf(it){ const P = PG(); if(!it.show) return ''; const cs = C().clusters(it.show); if(cs.length!==1) return '';
+  const c = cs[0], id = c.b==='ש' ? (c.m.includes('ׂ')?'שׂ':'שׁ') : ('בכפת'.includes(c.b) && c.m.includes('ּ') ? c.b+'ּ' : c.b), p = P.letters[id];
+  return p ? (p.pic ? `<img src="art/${esc(p.pic)}.webp" alt="">` : (p.svg||'')) + `<span>${esc(p.line||'')}</span>` : ''; }
+
+/* meet: the new letter, nekudah or rule, with its memory picture and a story; "say it 3 times" */
+function meet(s, stage, ad){
+  const m = s.it, P = PG(), p = m.kind==='let' ? P.letters[m.t] : m.kind==='nek' ? P.neks[m.t] : null;
+  const pic = p && p.pic ? `<img class="qposter" src="art/${esc(p.pic)}.webp" alt="${esc(p.word||'')}">` : p && p.svg ? `<div class="qsvg">${p.svg}</div>` : '';
+  const c = card(stage, `<div class="qmeet">${pic}<div class="qbig glyph">${heb(m.glyph)}</div></div>
+    <p class="qname">${esc(m.name)}${m.sound ? ` <i>says</i> <b>${esc(m.sound)}</b>` : ''}</p>${m.rule ? `<p class="qrule">${esc(m.rule).replace(/([֐-׿]+)/g, '<bdi dir="rtl">$1</bdi>')}</p>` : ''}
+    <div class="qorbs" aria-label="Say it 3 times">${[0,1,2].map(n=>`<button class="qorb" data-n="${n}" aria-label="Said it ${n+1}"></button>`).join('')}</div>`, 'meet');
+  say(p && p.line ? p.line + ' Say it 3 times!' : m.rule ? m.rule : `This is ${m.name}. Say it 3 times!`);
+  ad.innerHTML = `<p class="qwhat">${p && p.how ? esc(p.how) : 'Point to it. He says it 3 times, tapping a light each time.'}</p>`; ad.hidden = false;
+  let lit = 0; c.querySelectorAll('.qorb').forEach(b => Q.W.tap(b, () => { if(b.classList.contains('on')) return; b.classList.add('on'); lit++; snd('coin', lit-1);
+    const r=b.getBoundingClientRect(); Q.W.R.burst(r.left+r.width/2, r.top+r.height/2, 18, ['#ffd34d','#fff'], 200, .7);
+    if(lit===3){ say(['Yes!','Now you know it!','It is yours!'][Math.floor(Math.random()*3)]); setTimeout(() => twins(s, stage, ad) || go(Q.W.front, 'Next', next), 500); } }));
+}
+function twins(s, stage, ad){ const m = s.it; if(!m.twins || !m.twins.length || s.twinsShown) return false; s.twinsShown = true;
+  const tw = m.twins[0], other = tw[0]===m.t ? tw[1] : tw[0], N = C().NEK, show = x => N[x] ? (x==='shuruk'?'וּ':'א'+N[x][0]) : x;
+  stage.querySelectorAll('.qcard').forEach(x=>x.classList.add('out'));
+  card(stage, `<div class="qtwins"><div class="qbig">${heb(show(m.t))}</div><div class="qvs">or</div><div class="qbig">${heb(show(other))}</div></div><p class="qrule">${esc(tw[2])}</p>`, 'meet');
+  say('Look-alikes! ' + tw[2]); ad.innerHTML = `<p class="qwhat">Point to one, then the other. He says each one. Then mix them up.</p>`; ad.hidden = false;
+  go(Q.W.front, 'Next', next, 900); return true; }
+
+/* I do: the parts float apart, then slide together into one beat; the grown-up reads the model aloud */
+function model(s, stage, ad){
+  const it = s.it;
+  if(it.ear || !it.parts){ card(stage, face(it)); ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Show him how: ' : 'Read it to him smoothly: '}<b>${esc(it.say)}</b></p>`; ad.hidden=false; go(Q.W.front, 'Next', next, 900); return; }
+  const parts = it.parts, ps = it.partsSay || parts, heb1 = /[֐-׿]/.test(parts[0]);
+  const c = card(stage, `<div class="qslide">${heb1 ? parts.map((p,n)=>`<span class="qpart" style="--n:${n};--of:${parts.length}">${heb(p)}</span>`).join('') : ''}</div>
+    <div class="qbig ${bigOf(it)} qwhole">${heb(it.show)}</div><p class="qbeats">${ps.map(p=>`<span>${esc(p)}</span>`).join('<i>+</i>')} <i>&rarr;</i> <b>${esc(it.say)}</b></p>${it.mean?`<p class="qmean">${esc(it.mean)}</p>`:''}`, 'model' + (heb1 ? '' : ' nosplit'));
+  say(`Listen: ${ps.join(' … ')} … ${it.say}!`);
+  setTimeout(() => { if(c.isConnected){ c.classList.add('joined'); snd('choose'); } }, 1500);
+  ad.innerHTML = `<p class="qwhat">Read it to him: <b>${esc(ps.join(' … '))}</b>, then together fast: <b>${esc(it.say)}</b>. He says it after you.</p>`; ad.hidden = false;
+  go(Q.W.front, 'Next', next, 2200);
+}
+/* we do: read it together (not scored) */
+function together(s, stage, ad){ const it = s.it; card(stage, face(it));
+  ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Do it together.' : 'Read it together, out loud:'} <b>${esc(it.say)}</b></p>`; ad.hidden = false; go(Q.W.front, 'Next', next, 700); }
+/* every few minutes he stands up (kids with gaps and ADHD do not sit still long) */
+function stretch(s, stage, ad){ const moves = [['Stand up tall like a guard!','🧍'],['Jump 3 times!','🦘'],['March in place, 5 steps!','🥁'],['Touch your toes, then reach the sky!','🙌']], m = moves[Math.floor(Math.random()*moves.length)];
+  card(stage, `<div class="qbig ear">${m[1]}</div><p class="qname">${esc(m[0])}</p>`, 'stretch'); say('Royal stretch! ' + m[0]); Q.W.G.pose(3);
+  setTimeout(() => { if(Q){ Q.W.G.pose(1); go(Q.W.front, 'Next', next, 100); } }, 6000); }
+
+/* the end: the check decides (80%); a new jewel; the castle opens at the end of a land */
+function end(s, stage, ad){
+  const o = Q.o, r = C().finish(o.S, Q.i, Q.score, Q.total, o.day); o.save(true); setPhase('end');
+  const nextL = C().SEQ[r.next];
+  Q.W.G.pose(r.pass ? 3 : 4);
+  const stars = Q.total ? (Q.score===Q.total ? 3 : Q.score/Q.total>=.8 ? 2 : 1) : 3;
+  card(stage, `<div class="qstars">${[0,1,2].map(n=>`<i class="${n<stars?'on':''}" style="--n:${n}">&#9733;</i>`).join('')}</div>
+    <p class="qname">${r.pass ? (r.landDone ? esc(r.land.name) + ' is yours!' : 'You have it!') : 'Strong work today!'}</p>
+    <p class="qmean">${Q.total ? `${Q.score} of ${Q.total} on the first try` : ''}</p>
+    ${r.pass && nextL ? `<p class="qnext">Next: <b>${esc(nextL.t)}</b></p>` : !r.pass ? '<p class="qnext">Tomorrow we practice this again, and it will get easy.</p>' : ''}`, 'end');
+  snd(r.pass ? 'open' : 'jewel', 3);
+  const R = Q.W.R; for(let k=0;k<(r.pass?5:2);k++) setTimeout(() => R.burst(innerWidth*(.2+.6*Math.random()), innerHeight*(.25+.3*Math.random()), 60, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 420, 1.4, 80), k*350);
+  say(r.pass ? (r.landDone ? 'The castle opens for you! A whole land of the kingdom!' : `Well done, ${o.name}! A new jewel for your crown.`) : 'I am proud of you. Tomorrow it gets easier!');
+  if(r.pass && r.landDone && !GK().still()){ const pic = r.land.pic + '-open'; const v = document.createElement('div'); v.className = 'qcastle'; v.innerHTML = `<i style="background-image:url('${GK().art(pic)}')"></i>`; Q.W.host.appendChild(v); requestAnimationFrame(()=>v.classList.add('in')); }
+  ad.hidden = true;
+  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; Q = null; GK().close(); oo.onDone(res); }, 1600);
+}
+
+root.KriahQuest = {play, stop:()=>stop()};
+})(typeof self !== 'undefined' ? self : this);

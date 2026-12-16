@@ -31,18 +31,14 @@ What the HoS asked (2026-12-16): "A small button for someone new. A parent, a te
    - A gold bar jumps with his voice, and the screen says "We heard him!"
    - If the microphone is blocked, one picture shows exactly where to tap on a Chromebook, an iPad or a phone.
    - Nobody can go on until the microphone hears him.
-   - The agreement is on this same screen, in plain words, with one box to tick.
+   - The agreement is one plain line on this same screen (no box to tick).
    - Then one gold button: "Go to the gate".
    - A tutor who got a code from the parent types it on the name screen instead.
 
-## The agreement (draft wording)
-> **Kriyah Kingdom listens, so the microphone must be on.** While he reads, we save his voice reading each word with no name, no account and nothing about who he is: only the word and whether it was right. Nobody can play it back from the app. We use these recordings for one thing: to teach our own computer to hear Hebrew reading, so that one day it can help every child read on his own.
-> ☐ I am his parent, or I have his parent's permission, and I agree.
-> Want his recordings deleted? Write to us and we will delete them.
+## The agreement (HoS 2026-12-16: one line, no checkbox, always recording)
+> By going on, you agree that his reading, never with a name, may be recorded and used to help other children learn to read.
 
-- In the US, children's privacy law (COPPA) expects a parent's permission before a child's voice is saved. When a rebbe or a tutor signs a boy up, the box asks him to confirm that he has that permission.
-- The wording does not promise that the computer corrects him, because it does not yet. It will say so when it does.
-- HOS QUESTION: may a lawyer the school uses read this wording before it goes live?
+- HoS: "just say by signing up, you're agreeing ... It should always be recording ... It's not linked ever ... to one kid." No lawyer, no parent-only rule.
 
 ## Making sure the microphone is on, every day
 - **His voice lights the gate.** The General says the four letters. The boy says each one aloud, and a coin glows only when the microphone hears him. So every day starts with a microphone check that he never notices.

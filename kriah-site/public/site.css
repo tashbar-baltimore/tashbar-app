@@ -452,7 +452,7 @@ body.inkk{overflow:hidden}
 .joincard .meter{height:22px;border-radius:11px;background:#efe6d6;overflow:hidden;margin:12px 0;border:2px solid #e8d4a8}
 .joincard .meter b{display:block;height:100%;width:calc(var(--lv,0) * 100%);background:linear-gradient(90deg,#f5b700,#ffe48f);transition:width .08s}
 .joincard .heard{font-weight:800;color:#2f7d32;font-size:20px}
-.joincard .agree{display:flex;gap:10px;align-items:flex-start;background:#fbf3e4;border-radius:14px;padding:14px;margin:12px 0;font-size:15px;line-height:1.5}
+.joincard .agree{font-size:14px;line-height:1.45;color:#6b5a3a;margin:10px 0}
 .joincard .agree input{width:24px;height:24px;flex:none;margin-top:2px}
 .joincard .help{background:#f3f6ff;border-radius:14px;padding:10px 14px 10px 30px;font-size:15px}
 .joincard .err{color:#b3261e;font-weight:700}
@@ -512,3 +512,115 @@ body.inkk{overflow:hidden}
 .kkscroll{min-width:min(380px,36vw);padding:1em 15% 1.5em}
 @media (max-width:760px){.kkscroll{min-width:0;padding:.8em 13% 1.1em}}
 @media (max-width:760px){.kkcoins{bottom:calc(2.2vh + 122px)}}   /* on a phone the help can take three lines: the coins sit above it */
+/* ===== the lesson in the kingdom (quest.js): everything floats; few words; one gold button ===== */
+.kkguide.land{left:1vw;bottom:0;top:auto;max-width:min(430px,40vw);z-index:3}
+.kkguide.land .kkgen-wrap{height:min(40vh,360px)}
+.kkguide.land .kkscroll{margin-top:2vh;padding:10px 16px;border-radius:22px}
+.kkguide.land .kkscroll p{font-size:clamp(16px,1.6vw,22px)}
+.qtop{position:absolute;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:14px;z-index:6;pointer-events:none}
+.qtop>*{pointer-events:auto}
+.qx{width:44px;height:44px;min-height:0;border-radius:50%;border:2px solid #fff6;background:#0008;color:#fff;font-size:18px;padding:0;cursor:pointer;backdrop-filter:blur(6px)}
+.qpath{flex:1;display:flex;justify-content:center;gap:10px}
+.qpath i{width:16px;height:16px;border-radius:50%;background:#fff3;border:2px solid #fff8;transform:rotate(45deg);border-radius:4px;transition:all .4s}
+.qpath i.done{background:#ffd34d;border-color:#fff3c0}
+.qpath i.on{background:#fff;box-shadow:0 0 14px #ffd34d,0 0 4px #fff;transform:rotate(45deg) scale(1.35)}
+.qchest{min-width:74px;height:50px;border-radius:16px;background:linear-gradient(#7a4a1c,#4a2a0c);border:3px solid #e8b84a;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 8px 20px #0008;font:900 22px Nunito,sans-serif;color:#ffe9a8}
+.qchest::before{content:"";width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,#ffd34d 45%,#b47b10)}
+.qchest.pop{animation:qpop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes qpop{40%{transform:scale(1.3)}}
+.qbanner{position:absolute;top:76px;left:50%;transform:translateX(-50%);text-align:center;z-index:5;pointer-events:none;transition:opacity 1s,transform 1s;text-shadow:0 3px 14px #000c}
+.qbanner small{display:block;font:800 14px Nunito,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ffe9a8}
+.qbanner b{display:block;font:700 clamp(26px,3.6vw,44px) Cinzel,Georgia,serif;color:#fff}
+.qbanner.gone{opacity:0;transform:translate(-50%,-20px)}
+.qstage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:4;padding:90px 4vw 150px max(4vw,min(30vw,400px))}
+.qcard{position:absolute;pointer-events:auto;min-width:min(360px,80vw);max-width:min(720px,58vw);padding:22px 34px 20px;border-radius:30px;text-align:center;color:#2a1c08;
+ background:linear-gradient(170deg,#fffdf6f2,#f6e8c8f2);border:3px solid #e2bf6a;box-shadow:0 30px 70px #000b,0 0 0 8px #fff2,inset 0 0 0 3px #fff9;
+ opacity:0;transform:translateY(-70vh) rotate(-4deg) scale(.7);transition:transform 1.1s cubic-bezier(.2,1.15,.35,1),opacity .6s}
+.qcard.in{opacity:1;transform:none;animation:qbob 5s ease-in-out 1.2s infinite}
+@keyframes qbob{50%{transform:translateY(-10px) rotate(.4deg)}}
+.qcard.out{animation:none;opacity:0;transform:translateY(-40px) scale(.9);transition:transform .5s ease-in,opacity .45s}
+.qcard.won{animation:none;opacity:0;transform:translate(var(--fx),var(--fy)) scale(.08) rotate(20deg);transition:transform .75s cubic-bezier(.6,0,.8,.4),opacity .75s ease-in}
+.qcard.slip{animation:qshake .5s}
+@keyframes qshake{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+.qcard.check{border-color:#ffd34d;box-shadow:0 30px 70px #000b,0 0 0 8px #ffd34d55,0 0 40px #ffd34d66}
+.qcard.fixit{border-color:#7fc4ff;background:linear-gradient(170deg,#f8fcff,#e2f0ff)}
+.qbig{font-family:"Noto Serif Hebrew","Times New Roman",serif;direction:rtl;font-size:clamp(96px,13vw,170px);line-height:1.35;font-weight:500;color:#1b1206}
+.qbig.word{font-size:clamp(70px,9vw,120px)}.qbig.line{font-size:clamp(40px,4.6vw,64px);line-height:1.6}
+.qbig.ear{font-family:inherit;font-size:clamp(70px,9vw,110px);line-height:1.2}
+.qmean{margin:4px 0 0;font:700 18px Nunito,sans-serif;color:#7a6440}
+.qname{margin:8px 0 4px;font:900 clamp(22px,2.4vw,30px) Nunito,sans-serif}.qname i{font-weight:600;color:#8a7450}.qname b{color:#8c1c3a}
+.qrule{margin:6px auto 0;max-width:30em;font:700 18px/1.4 Nunito,sans-serif;color:#5a4a2a}
+.qmeet{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,40px)}
+.qposter{width:clamp(130px,16vw,220px);aspect-ratio:1;object-fit:cover;border-radius:22px;box-shadow:0 10px 26px #0005;border:3px solid #fff}
+.qsvg{width:clamp(130px,16vw,220px)}.qsvg svg{width:100%;height:auto}
+.qbig.glyph{font-size:clamp(110px,15vw,200px)}
+.qorbs{display:flex;justify-content:center;gap:18px;margin-top:10px}
+.qorb{width:54px;height:54px;min-height:0;border-radius:50%;padding:0;border:3px solid #e2bf6a;background:radial-gradient(circle at 35% 30%,#fff,#f1e2bc);cursor:pointer;transition:all .3s cubic-bezier(.2,1.5,.4,1)}
+.qorb.on{background:radial-gradient(circle at 35% 30%,#fff6c8,#ffd34d 50%,#c58a12);transform:scale(1.15);box-shadow:0 0 22px #ffd34d}
+.qtwins{display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,60px)}.qvs{font:800 22px Nunito,sans-serif;color:#9a8460}
+.qslide{display:flex;flex-direction:row-reverse;justify-content:center;gap:clamp(30px,5vw,70px);height:0;overflow:visible;position:relative;top:clamp(20px,3vw,40px)}
+.qpart{font-family:"Noto Serif Hebrew",serif;font-size:clamp(70px,9vw,120px);line-height:1.35;color:#8c1c3a;transition:all .9s cubic-bezier(.5,0,.3,1);opacity:1}
+.qcard.model .qwhole{opacity:0;transition:opacity .6s .6s}
+.qcard.model.joined .qpart{gap:0;opacity:0;transform:translateX(calc((var(--n) - (var(--of) - 1)/2) * 40px)) scale(.9)}
+.qcard.model.joined .qwhole{opacity:1}
+.qcard.model.nosplit .qwhole{opacity:1}
+.qbeats{margin:6px 0 0;font:800 clamp(18px,2vw,24px) Nunito,sans-serif;color:#5a4a2a}
+.qbeats span{display:inline-block;padding:2px 10px;border-radius:10px;background:#fff8;margin:0 2px}.qbeats i{font-style:normal;color:#b49a6a;margin:0 4px}.qbeats b{color:#8c1c3a}
+.qpeg{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}.qpeg img,.qpeg svg{width:84px;height:84px;border-radius:14px;object-fit:cover}
+.qpeg span{font:700 17px/1.35 Nunito,sans-serif;color:#3a5a7a;text-align:left;max-width:20em}
+.qstars{display:flex;justify-content:center;gap:12px}
+.qstars i{font-style:normal;font-size:clamp(54px,6vw,80px);color:#d8c9a6;animation:qstar .7s cubic-bezier(.2,1.6,.4,1) backwards;animation-delay:calc(.3s + var(--n) * .25s)}
+.qstars i.on{color:#ffc928;text-shadow:0 0 22px #ffd34daa,0 3px 0 #b47b10}
+@keyframes qstar{from{transform:scale(0) rotate(-90deg);opacity:0}}
+.qnext{margin:8px 0 0;font:700 18px Nunito,sans-serif;color:#5a4a2a}
+.qadult{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;
+ max-width:min(860px,92vw);padding:10px 16px;border-radius:20px;background:#0b1424d9;border:1px solid #fff3;backdrop-filter:blur(8px);color:#e9eef8;animation:qrise .5s cubic-bezier(.2,1.2,.4,1)}
+.qadult[hidden]{display:none}
+@keyframes qrise{from{transform:translate(-50%,30px);opacity:0}}
+.qwhat{margin:0;font:600 16px/1.4 Nunito,sans-serif}.qwhat b{color:#ffe08a;font-weight:900}
+.qbtns{display:flex;gap:10px}
+.qok,.qno{min-height:48px;padding:8px 22px;border-radius:14px;font:900 18px Nunito,sans-serif;cursor:pointer;border:0}
+.qok{background:#2f9e5b;color:#fff;box-shadow:0 4px 0 #1d6b3b}.qno{background:#fff1;color:#fff;border:2px solid #fff6}
+.qsteps{margin:0;padding-left:22px;font:600 16px/1.5 Nunito,sans-serif}.qsteps li::marker{color:#ffe08a;font-weight:900}
+.qgo{position:absolute;right:max(4vw,30px);bottom:100px;z-index:7;min-height:0;padding:16px 38px;border-radius:999px;border:3px solid #fff3c0;cursor:pointer;
+ background:linear-gradient(#ffe27a,#f2b51e 60%,#d18f0c);color:#3a2400;font:900 clamp(20px,2vw,26px) Nunito,sans-serif;box-shadow:0 14px 34px #000a,0 0 30px #ffd34d88;
+ opacity:0;transform:translateY(30px) scale(.8);transition:opacity .5s,transform .6s cubic-bezier(.2,1.5,.4,1)}
+.qgo.in{opacity:1;transform:none;animation:qglow 2.4s ease-in-out .6s infinite}
+.qgo.gone{opacity:0;transform:scale(1.3);animation:none}
+@keyframes qglow{50%{box-shadow:0 14px 34px #000a,0 0 54px #ffd34dcc}}
+.qcastle{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity 2.4s ease;pointer-events:none}
+.qcastle i{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.15);transition:transform 9s ease-out}
+.qcastle.in{opacity:1}.qcastle.in i{transform:scale(1)}
+@media (max-width:760px){
+ .kkguide.land{max-width:70vw}.kkguide.land .kkgen-wrap{height:22vh}.kkguide.land .kkscroll p{font-size:15px}
+ .qstage{padding:70px 3vw 210px 3vw;align-items:flex-start;padding-top:90px}
+ .qcard{max-width:94vw;min-width:0;width:92vw;padding:14px 16px}
+ .qbig{font-size:96px}.qbig.word{font-size:64px}.qbig.line{font-size:34px}.qbig.glyph{font-size:110px}
+ .qposter{width:110px}.qgo{right:50%;transform:translateX(50%) scale(.8);bottom:auto;top:auto}.qgo.in{transform:translateX(50%)}
+ .qgo{bottom:120px}.qadult{bottom:8px;padding:8px 10px}.qwhat{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.qcard.in,.qgo.in{animation:none}.qcard{transition:opacity .3s}}
+/* HoS 2026-12-16: the long scroll "cuts into the page and into the water": the General now talks in a small floating bubble by his head */
+.kkscroll{background:linear-gradient(170deg,#fffdf8,#f8eedb);border:3px solid #e8c878;border-radius:26px;box-shadow:0 14px 34px #0008;filter:none;
+ min-width:0;max-width:min(330px,30vw);padding:12px 18px;margin-top:3vh}
+.kkscroll::before{display:block;content:"";position:absolute;left:-15px;top:22px;border:13px solid transparent;border-right-color:#e8c878;border-left:0}
+.kkscroll::after{content:"";position:absolute;left:-10px;top:24px;border:11px solid transparent;border-right-color:#fffdf8;border-left:0}
+.kkscroll p{text-align:left;font-size:clamp(16px,1.5vw,21px)}
+.kkguide.court .kkscroll{margin-top:2vh}
+@media (max-width:760px){.kkscroll{max-width:58vw;padding:8px 12px}.kkscroll p{font-size:15px}}
+.qtop{right:84px}
+.qpad{display:block;margin:0 auto;width:clamp(150px,16vw,200px);aspect-ratio:1;min-height:0;border-radius:50%;border:4px solid #e2bf6a;background:radial-gradient(circle at 40% 30%,#fff,#f3e3bb);font-size:clamp(70px,8vw,100px);cursor:pointer;padding:0;transition:transform .12s}
+.qpad:active,.qpad.hit{transform:scale(.9)}
+.qdots{display:flex;justify-content:center;gap:10px;min-height:30px;margin-top:10px}
+.qdots i{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,#ffd34d 50%,#c58a12);box-shadow:0 0 12px #ffd34d;animation:qstar .4s cubic-bezier(.2,1.6,.4,1)}
+/* the gate opens with his name (HoS 2026-12-16) */
+.kkname{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);z-index:4;min-height:0;padding:18px 54px;border-radius:22px;cursor:pointer;overflow:hidden;
+ border:3px solid #fff3c0;background:linear-gradient(#ffe68a,#f2b51e 55%,#c98a0c);color:#3a2400;font:900 clamp(28px,3.4vw,46px) Cinzel,Georgia,serif;
+ box-shadow:0 18px 40px #000a,0 0 40px #ffd34d99;animation:kknamein 1s cubic-bezier(.2,1.3,.4,1) 1.6s backwards,qglow 2.4s ease-in-out 2.6s infinite;transition:opacity .5s,transform .5s}
+.kkname .glint{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#fff9 50%,transparent 60%);transform:translateX(-120%);animation:kkglint 3.2s ease-in-out 2.4s infinite}
+@keyframes kkglint{40%,100%{transform:translateX(120%)}}
+.kkname.away{opacity:0;transform:translate(-50%,-50%) scale(1.4);pointer-events:none}
+.kkguide.away{opacity:0;transform:translateX(-60px);transition:opacity .6s,transform .8s}
+@keyframes kknamein{from{opacity:0;transform:translate(-50%,-10%) scale(.6)}}
+.kkdoor .kkhang{animation:kkhangbob 4.5s ease-in-out infinite;animation-delay:calc(var(--i) * -.8s)}
+@keyframes kkhangbob{50%{transform:translateX(-50%) translateY(-.35em) rotate(.6deg)}}

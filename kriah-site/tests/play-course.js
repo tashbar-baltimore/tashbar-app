@@ -1,0 +1,36 @@
+// The course (COURSE-PLAN.md): a boy plays a whole lesson inside the kingdom, at Chromebook and phone size.
+// Checks: the lesson opens in its castle, the new letter is met (3 lights), the model joins, he reads, a slip turns into "fix it",
+// right answers fill his chest, the end shows stars, and passing moves him to the next lesson.
+const {chromium}=require('playwright'),KK=require('./kk.js'),path=require('path'),http=require('http'),fs=require('fs');
+let bad=0; const ok=(c,m)=>{ console.log((c?'ok   ':'FAIL ')+m); if(!c) bad++; };
+const root=path.join(__dirname,'../public'),art=path.join(__dirname,'../../art/sounds'),out=process.env.OUT||require('os').tmpdir();
+const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.startsWith('/sfx/')?path.join(art,path.basename(u)):u.startsWith('/art/')?path.join(art,'../pics',path.basename(u)):path.join(root,u==='/'?'index.html':u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.mp3')?'audio/mpeg':f.endsWith('.webp')?'image/webp':'text/html'});fs.createReadStream(f).pipe(r);});
+(async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}),errs=[];
+for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await b.newPage({viewport:vp, reducedMotion:'reduce'});p.on('pageerror',e=>errs.push(e.message));
+ await p.addInitScript(()=>sessionStorage.setItem('kk:arrived','1'));
+ await p.goto('http://localhost:'+srv.address().port+'/');await KK.start(p,'parent');await KK.named(p,'Moshe');await KK.passGate(p);
+ await p.evaluate(()=>{ window.__kriah.K.S.course={at:3}; });   // Kometz with Mem and Shin: the first letter lesson
+ await p.click(vp.width>1000?'.kkdoor[data-door=read]':'.kkdock [data-door=read]',{force:true});
+ await p.waitForSelector('.qgo.in',{timeout:20000}); ok(/Fortress/i.test(await p.textContent('.qbanner')), vp.width+': the lesson opens in its castle');
+ const seen=new Set(); let slipped=false, chest=0;
+ for(let k=0;k<300;k++){
+  const st=await p.evaluate(()=>{const q=document.querySelector('.qcard.in:not(.out):not(.won)'),r=q&&q.getBoundingClientRect();return {cls:q?q.className:'',orb:!!document.querySelector('.qorb:not(.on)'),ok:!!document.querySelector('.qadult:not([hidden]) .qok'),go:document.querySelector('.qgo.in:not([disabled])')?document.querySelector('.qgo').textContent:'',
+   fits:!r||(r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight)}});
+  st.cls.split(' ').forEach(c=>seen.add(c)); if(!st.fits) seen.add('OFFSCREEN');
+  if(st.orb){ for(let i=0;i<3;i++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(60);} await p.waitForTimeout(700); continue; }
+  if(st.ok){ const no=!slipped&&seen.has('model'); await p.click(no?'.qno':'.qok',{force:true}); if(no) slipped=true; await p.waitForTimeout(no?900:850); continue; }
+  if(st.go){ if(/courtyard/.test(st.go)) break; await p.click('.qgo',{force:true}); await p.waitForTimeout(450); continue; }
+  await p.waitForTimeout(250); }
+ chest=+(await p.textContent('.qchest b'));
+ if(vp.width<1000) await p.screenshot({path:out+'/course-end-'+vp.width+'.png'});
+ ok(seen.has('meet')&&seen.has('model'), vp.width+': he meets the new letters and watches them join');
+ ok(seen.has('fixit'), vp.width+': a slip turns into "fix it" right away');
+ ok(seen.has('check')&&seen.has('end'), vp.width+': the check, then the end with stars');
+ ok(!seen.has('OFFSCREEN'), vp.width+': every card fits on the screen');
+ ok(chest>=6, vp.width+': right answers fill his chest ('+chest+')');
+ ok((await p.$$('.qstars i.on')).length>=2, vp.width+': stars at the end');
+ ok(await p.evaluate(()=>window.__kriah.K.S.course.at)===4, vp.width+': passing moves him to the next lesson');
+ await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000});
+ ok(/Lamed|ל/.test(await p.textContent('.kkdoor[data-door=read]')), vp.width+': the golden door now names the next lesson');
+ await p.close();}
+ok(!errs.length,'no page errors '+errs.join('|')); await b.close();srv.close(); if(bad){console.log('FAIL');process.exit(1);} console.log('ok   the course plays');})();

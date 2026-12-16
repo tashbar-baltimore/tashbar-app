@@ -1,11 +1,9 @@
 // Shared test steps for the front door (public/gate.js) and sign-up (app.js, SIGN-IN-PLAN.md).
-// The tests run Chromium with a fake microphone (--use-fake-device-for-media-stream), so his "voice" lights the coins and passes the microphone check.
+// The tests run Chromium with a fake microphone (--use-fake-device-for-media-stream), so his "voice" passes the microphone check. The gate opens when he taps his name (HoS 2026-12-16).
 async function passGate(p, shot){
-  await p.waitForSelector('button.kkcoin, .kkdoor');
-  for (let i=0; i<4 && await p.$('button.kkcoin:not(.spent)'); i++){ await p.click('button.kkcoin:not(.spent)', {force:true}); await p.waitForTimeout(120); }
-  if (shot) { await p.waitForTimeout(400); await shot('gate-lit'); }
-  if (await p.$('.kkcoins, [data-w]')) { await p.waitForSelector('[data-w]', {timeout:20000}); await p.waitForTimeout(900); if (shot) { await p.waitForTimeout(600); await shot('gate-who'); } await p.click('[data-w="0"]'); }
-  await p.waitForSelector('.kkdoor'); await p.waitForTimeout(300);
+  await p.waitForSelector('.kkname, .kkdoor', {timeout:20000});
+  if (await p.$('.kkname:not(.away)')) { if (shot) { await p.waitForTimeout(2600); await shot('gate-name'); } await p.click('.kkname', {force:true}); }
+  await p.waitForSelector('.kkdoor', {timeout:25000}); await p.waitForTimeout(300);
 }
 async function adult(p){ await passGate(p); await p.click('.kktop [data-door=grownups]', {force:true}); await p.waitForSelector('#app .panel'); }
 // sign-up: from the welcome gate (signed out) or straight from "Who is bringing him?" (signed in)
@@ -18,12 +16,11 @@ async function start(p, role, shot){
 // the microphone check (and the agreement on a signed-in copy), then the gate
 async function mic(p, shot){
   await p.waitForSelector('#micon, #micgo:not([hidden])'); if (await p.$('#micon:not([hidden])')) await p.click('#micon');
-  if (await p.$('#agree')) await p.check('#agree');
   await p.waitForSelector('#micgo:not([hidden]):not([disabled])', {timeout:15000}); if (shot) await shot('0c-mic');
   await p.click('#micgo');
 }
 async function named(p, name, shot){
   await p.waitForSelector('#bn'); await p.fill('#bn', name); await p.click('[data-grade="1"]'); if (shot) await shot('0b-name'); await p.click('#addb');
-  await mic(p, shot); await p.waitForSelector('button.kkcoin, .kkdoor');
+  await mic(p, shot); await p.waitForSelector('.kkname, .kkdoor', {timeout:20000});
 }
 module.exports = {passGate, adult, start, mic, named};

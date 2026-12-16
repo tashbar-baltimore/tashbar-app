@@ -53,7 +53,7 @@ async function arrival(){
 
 /* the stage: a picture world (scene) the camera moves over, a sparkle layer, and the people and words in front */
 async function mount(kind, pic, label, from){
-  const lay = !!LAYERS[kind], pics=(lay?layerPics(kind):[A(pic)]).concat(GEN.map(A), [A(TALK)], Object.values(YK).map(A), kind==='gate'?STEPS.map(A):[]);
+  const lay = !!LAYERS[kind], pics=(lay?layerPics(kind):[A(pic)]).concat(GEN.map(A), [A(TALK)], Object.values(YK).map(A));
   if(!host){ host=document.createElement('div'); host.className='kkstage'; document.body.appendChild(host); document.body.classList.add('inkk'); }
   else { if(arriving) from='white'; const v=document.createElement('div'); v.className='kkveil '+(from||'dark'); host.appendChild(v); }
   arriving=false;
@@ -73,7 +73,7 @@ async function mount(kind, pic, label, from){
 /* the living scene: the camera (zoom and position, with tweens), the pointer's depth, a slow breath, and the sparkles */
 function live(h){
   const box=h.querySelector('.kkbox'), sc=h.querySelector('.kkscene'), front=h.querySelector('.kkfront'), cv=h.querySelector('.kkfx'), g=cv.getContext('2d');
-  const cam={z:1,x:0,y:0}, ptr={x:0,y:0,tx:0,ty:0}, parts=[], dpr=Math.min(2,root.devicePixelRatio||1); let tw=null, raf=0, on=true, last=performance.now();
+  let walking=0; const cam={z:1,x:0,y:0}, ptr={x:0,y:0,tx:0,ty:0}, parts=[], dpr=Math.min(2,root.devicePixelRatio||1); let tw=null, raf=0, on=true, last=performance.now();
   const glow={}; const dot = c => glow[c] || (glow[c]=(()=>{ const s=document.createElement('canvas'); s.width=s.height=64; const x=s.getContext('2d'), r=x.createRadialGradient(32,32,0,32,32,32);
     r.addColorStop(0,'#fff'); r.addColorStop(.25,c); r.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=r; x.fillRect(0,0,64,64); return s; })());
   const size=()=>{ cv.width=innerWidth*dpr; cv.height=innerHeight*dpr; sc.style.fontSize=(box.offsetWidth/100)+'px'; }; size(); addEventListener('resize', size);
@@ -87,7 +87,8 @@ function live(h){
     if(tw){ const k=Math.min(1,(t-tw.t0)/tw.ms), e=tw.e(k); for(const p of ['z','x','y']) cam[p]=tw.a[p]+(tw.b[p]-tw.a[p])*e; if(k>=1){ const d=tw.done; tw=null; if(d) d(); } }
     const k=1-Math.pow(.025,dt); ptr.x+=(ptr.tx-ptr.x)*k; ptr.y+=(ptr.ty-ptr.y)*k;
     const br = calm?0:Math.sin(t/4200)*.008, dx = calm?0:Math.sin(t/7300)*.4, dy = calm?0:Math.cos(t/9100)*.3;
-    sc.style.transform=`translate3d(${cam.x+dx-ptr.x*1.1}%,${cam.y+dy-ptr.y*.7}%,0) scale(${cam.z*(1.04+br)})`;
+    const wb = walking ? -Math.abs(Math.sin(t/300))*.9*walking : 0, ws = walking ? Math.sin(t/600)*.25*walking : 0;   // walking: a soft step bob and sway
+    sc.style.transform=`translate3d(${cam.x+dx-ptr.x*1.1+ws}%,${cam.y+dy-ptr.y*.7+wb}%,0) scale(${cam.z*(1.04+br)})`;
     front.style.transform=`translate3d(${ptr.x*-10}px,${ptr.y*-6}px,0)`;
     // true depth: each layer slides with the finger and zooms with the camera by its own amount (near things fast, the sky slow)
     for(const L of layers){ const s=1+(cam.z-1)*L.d*.55+(calm?0:br*L.d*2); L.el.style.transform=`translate3d(${(-ptr.x*1.6+dx*.6)*L.d}%,${(-ptr.y*.9+dy*.5)*L.d+(cam.y*L.d*.12)}%,0) scale(${s})`; }
@@ -111,6 +112,7 @@ function live(h){
   raf=requestAnimationFrame(frame);
   return {
     cam, front, sc,
+    walk(on){ walking = calm ? 0 : (on ? 1 : 0); },
     fly(b, ms, e, done){ if(calm){ Object.assign(cam,b); if(done) done(); return; } tw={a:{...cam}, b:Object.assign({...cam},b), ms, e:e||ease.inOut, t0:performance.now(), done}; },
     burst(x, y, n, colors, speed, life, grav){ if(calm) return; for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, v=(speed||260)*(.3+Math.random()*.7);
       parts.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, s:2+Math.random()*5, life:(life||1.1)*(.6+Math.random()*.6), max:life||1.1, c:colors[i%colors.length], g:grav||0, drag:1.6}); } },
@@ -147,93 +149,51 @@ function buddy(front, pose, where){
 const tap = (el, fn) => { el.onpointerdown = e => { if(e.button>0) return; e.preventDefault(); if(run) run.ripple(e.clientX, e.clientY); fn(e); }; el.onclick = e => { if(e.detail===0) fn(e); }; };
 const center = el => { const r=el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; };
 
-/* The gate. o: {name, coins:[{show, pic, name}], fresh, onOpen(reader)} */
+/* The gate. o: {name, fresh, onOpen(reader)}
+   HoS 2026-12-16: "to read these 4 letters to make the thing open is like ... random ... Just put in your code is easier. There's reading once the thing starts."
+   and "the boy should be walking forward ... like he's choosing to walk into the door that he does his learning in."
+   So: his own name glows on the doors; he taps it; the doors swing open; the camera WALKS him through (step by step) into the courtyard. */
 async function gate(o){
   await arrival();
-  const {sc, front} = await mount('gate', 'kk-gate-closed', 'The Royal Gate'); const R=run; let lit=0;
-  R.cam.z=1.22; R.cam.y=6; R.fly({z:1,y:0}, 3200, ease.out);   // the camera settles down onto the gate
-  sc.insertAdjacentHTML('beforeend', JEWELS.map(([x,y],i)=>`<i class="kkjewel" data-j="${i}" style="left:${x}%;top:${y}%;--j:${i}"><b></b></i>`).join('')
-    + `<img class="kkyanky" src="${A(STEPS[0])}" alt="" aria-hidden="true">`);
-  const V = root.KriahVoice; let ears = !!(o.mic && V && V.stream);   // with the microphone on, his voice lights each coin
-  const G = guide(front, 0, ears ? (o.fresh ? 'Say each letter with me, out loud. Your voice lights it!' : 'Read me these four letters out loud. Your voice opens the gate!')
-    : (o.fresh ? 'Say these four letters with me. Then tap each one!' : 'Read me these four letters, and the gate opens!'));
-  front.insertAdjacentHTML('beforeend', `<div class="kkcoins" role="group" aria-label="Four gold coins">${o.coins.map((c,i)=>`<button class="kkcoin" style="--i:${i}" data-c="${i}" aria-label="${esc(c.name)}"><span class="face"><img src="${A(c.pic)}" alt=""><bdi dir="rtl" class="kkl">${esc(c.show)}</bdi><i class="glint"></i></span></button>`).join('')}</div>
-    <p class="kkhelp"><span class="kkhint"></span> <button class="kkskip" data-kk="skip">Skip today</button></p>`);
-  const hint = front.querySelector('.kkhint');
-  const setHint = () => { hint.innerHTML = ears ? (o.fresh?'Say each letter with him. The glowing coin is listening.':'He reads each letter aloud. The glowing coin is listening.')
-    : `${o.fresh?'Say each letter with him.':'He reads each letter aloud.'} Then tap it.${o.askMic?' <button class="kkmicoff" data-kk="mic">The microphone is off. Turn it on</button>':''}`;
-    const m = hint.querySelector('[data-kk="mic"]'); if(m) tap(m, () => { snd('tap'); o.askMic().then(ok => { if(!ok||!host) return; ears = !!V.stream; setHint(); G.say('I can hear you now! Say the letter on the glowing coin.'); armNext(); }); }); };
-  setHint();
-  tap(front.querySelector('[data-kk="skip"]'), () => { snd('tap'); opened(true); });
-  const Y = buddy(front, 'proud');
-  const coinsEl = front.querySelector('.kkcoins');   // the coins lean a little toward the finger
-  coinsEl.onpointermove = e => coinsEl.querySelectorAll('button.kkcoin').forEach(b => { const [x,y]=center(b), dx=e.clientX-x, dy=e.clientY-y, d=Math.hypot(dx,dy), f=Math.max(0,1-d/260)*8;
-    b.style.setProperty('--mx', (dx/(d||1)*f)+'px'); b.style.setProperty('--my', (dy/(d||1)*f)+'px'); });
-  coinsEl.onpointerleave = () => coinsEl.querySelectorAll('button.kkcoin').forEach(b => { b.style.setProperty('--mx','0px'); b.style.setProperty('--my','0px'); });
-  let stopEar = null, quiet = null, nudged = 0, armed = null;
-  const unarm = () => { if(stopEar) stopEar(); stopEar = null; clearTimeout(quiet); if(armed){ armed.classList.remove('listen'); armed.style.setProperty('--lv', 0); } armed = null; };
-  function arm(b){ unarm(); if(!host || b.disabled) return; armed = b; b.classList.add('listen');
-    stopEar = V.hear(lv => b.style.setProperty('--lv', lv.toFixed(2)), () => { unarm(); fire(b); });
-    quiet = setTimeout(() => { if(!host || armed!==b) return; nudged++;
-      if(nudged===1) G.say("I can't hear you! Say it nice and loud.");
-      else { G.say('Still quiet. Ask your grown-up: is the microphone on? You can tap the coin, too.'); b.dataset.tapok='1'; front.querySelectorAll('button.kkcoin').forEach(x=>x.dataset.tapok='1'); } }); }
-  function armNext(){ if(!ears) return; const n = front.querySelector('button.kkcoin:not(.spent):not([disabled])'); if(n) arm(n); }
-  front.querySelectorAll('.kkcoin').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => {
-    if(b.disabled) return; if(ears && !b.dataset.tapok && armed!==b) return arm(b); if(ears && !b.dataset.tapok) return; unarm(); fire(b); }); });
-  if(ears) after(1500, armNext);
-  function fire(b){
-    if(b.disabled) return; b.disabled = true; const i = lit++, j = sc.querySelector(`[data-j="${i}"]`), c = o.coins[+b.dataset.c];
-    snd('coin', i); const [x1,y1]=center(b), [x2,y2]=center(j), r1=b.getBoundingClientRect(), s=j.getBoundingClientRect().width/r1.width;
-    const fly = document.createElement('div'); fly.className='kkcoin kkfly'; fly.innerHTML=b.innerHTML+'<i class="edge"></i>'; Object.assign(fly.style,{left:r1.left+'px',top:r1.top+'px',width:r1.width+'px',height:r1.height+'px'});
-    host.appendChild(fly); b.classList.add('spent'); R.burst(x1, y1, 14, ['#ffd34d','#fff6c8'], 160, .6);
-    const lift = Math.min(160, innerHeight*.18), ms = still()?10:780;
-    const an = fly.animate([{transform:'translate(0,0) scale(1) rotateY(0deg)'},{transform:`translate(${(x2-x1)*.45}px,${(y2-y1)*.5-lift}px) scale(${(1+s)/2*1.15}) rotateY(540deg)`, offset:.5},
-      {transform:`translate(${x2-x1}px,${y2-y1}px) scale(${s}) rotateY(1080deg)`}], {duration:ms, easing:'cubic-bezier(.45,0,.25,1)', fill:'forwards'});
-    let tr=true; const trail=()=>{ if(!tr||!host) return; const [x,y]=center(fly); R.trail(x,y); requestAnimationFrame(trail); }; trail();
-    an.onfinish = () => { tr=false; fly.remove(); if(!host) return; const [jx,jy]=center(j);
-      j.classList.add('on'); j.querySelector('b').innerHTML=`<bdi dir="rtl">${esc(c.show)}</bdi>`; snd('jewel', i);
-      R.burst(jx, jy, 46, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 340, 1.2); sc.style.setProperty('--charge', i+1); Y.hop(); if(i===3) Y.set('crown');
-      if(i < 3){ after(350, armNext); return G.say(['Yes! Three more.','Two more. Strong reading!','One more, and the gate opens!'][i]); }
-      G.pose(3); G.say('Well done, '+o.name+'! Open the gate!'); front.querySelectorAll('.kkcoins,.kkhelp').forEach(x=>x.classList.add('away'));
-      after(1100, () => opened(false)); };
-  }
-  function opened(skip){ if(host.dataset.opened) return; host.dataset.opened='1'; unarm();
-    front.querySelectorAll('.kkcoins,.kkhelp,.kkskip').forEach(x=>x.classList.add('away'));
-    const plate = sc.querySelector('[data-j="1"]'), [px,py] = plate ? center(plate) : [innerWidth/2, innerHeight/4];
-    if(!skip){ snd('open'); sc.classList.add('flare'); R.burst(px-40, py, 140, ['#ffd34d','#fff6c8','#ffffff','#ffe9a8','#9ad7ff'], 620, 1.8, 120); }
+  const {sc, front} = await mount('gate', 'kk-gate-closed', 'The Royal Gate'); const R=run;
+  R.cam.z=1.22; R.cam.y=6; R.fly({z:1,y:0}, 4200, ease.out);   // the camera settles down onto the gate, slowly
+  sc.insertAdjacentHTML('beforeend', JEWELS.map(([x,y],i)=>`<i class="kkjewel" data-j="${i}" style="left:${x}%;top:${y}%;--j:${i}"><b></b></i>`).join(''));
+  const G = guide(front, 0, o.fresh ? `Welcome, ${o.name}! Tap your name. The gate opens for you!` : `Welcome back, ${o.name}! Tap your name to come in.`);
+  front.insertAdjacentHTML('beforeend', `<button class="kkname" data-kk="open" aria-label="Open the gate, ${esc(o.name)}"><span>${esc(o.name)}</span><i class="glint"></i></button>`);
+  const nm = front.querySelector('.kkname'); nm.onpointerenter = () => snd('hover');
+  tap(nm, () => opened());
+  if(o.auto) after(1600, () => opened());
+  function opened(){ if(!host || host.dataset.opened) return; host.dataset.opened='1'; nm.classList.add('away');
+    const [px,py] = center(nm); snd('open'); sc.classList.add('flare'); R.burst(px, py, 140, ['#ffd34d','#fff6c8','#ffffff','#ffe9a8','#9ad7ff'], 620, 1.8, 120);
+    G.pose(3); G.say('Come in!'); sc.querySelectorAll('.kkjewel').forEach((j,i) => after(i*140, () => { j.classList.add('on'); const [jx,jy]=center(j); R.burst(jx, jy, 30, ['#ffd34d','#fff6c8','#9ad7ff'], 260, 1); snd('jewel', i); }));
     const bloom=document.createElement('i'); bloom.className='kkbloom'; host.appendChild(bloom);
-    after(skip?50:450, () => { bloom.classList.add('on'); after(500, () => { sc.classList.add('opening'); bloom.classList.remove('on'); bloom.classList.add('off');
-      Y.away(); const yi=sc.querySelector('.kkyanky'); let f=0; const wt=setInterval(() => { if(!host) return clearInterval(wt); yi.src=A(STEPS[f++%8]); }, 95); setTimeout(() => clearInterval(wt), 4300);
-      R.fly({z:1.32, y:5}, skip?600:3400, ease.inOut, () => who()); }); });
-  }
-  function who(){ G.pose(4); G.say('Who is reading with you today?');
-    front.insertAdjacentHTML('beforeend', `<div class="kkwho" role="group" aria-label="Who is reading with you today?">${WHO.map(([w],i)=>`<button class="kkplaque ${i?'':'first'}" style="--i:${i}" data-w="${i}"><span>${esc(w)}</span></button>`).join('')}</div>`);
-    front.querySelectorAll('[data-w]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { if(b.disabled) return; snd('choose'); const [x,y]=center(b); R.burst(x,y,30,['#ffd34d','#fff'],260,.9);
-      front.querySelectorAll('.kkwho button').forEach(x=>x.disabled=true); b.classList.add('chosen'); R.fly({z:1.9, y:12}, 1100, ease.inOut);
-      after(650, () => { const v=document.createElement('i'); v.className='kkveil white'; host.appendChild(v); after(450, () => o.onOpen(WHO[+b.dataset.w])); }); }); });
-    after(400, () => { const f = front.querySelector('[data-w]'); if(f) f.focus({preventScroll:true}); });
+    after(450, () => { bloom.classList.add('on'); after(600, () => { sc.classList.add('opening'); bloom.classList.remove('on'); bloom.classList.add('off');
+      G.el.classList.add('away');
+      // he walks in: step, step, step through the doorway (the camera bobs with each step)
+      after(700, () => { R.walk(1); R.fly({z:1.9, y:9}, 4600, ease.inOut, () => { R.walk(0); const v=document.createElement('i'); v.className='kkveil white'; host.appendChild(v);
+        after(500, () => o.onOpen(WHO[0])); }); }); }); });
   }
 }
 
 /* The courtyard. o: {rank (html), read: words on the golden door, line, onGo(where)} where = read|garden|library|treasury|map|grownups|boys */
 async function courtyard(o){
   const {sc, front} = await mount('court', 'kk-courtyard', 'The courtyard', 'white'); const R=run;
-  R.cam.z=1.3; R.cam.y=-7; R.fly({z:1,y:0}, 2800, ease.out); snd('enter');
-  const NAME = {read:[o.read,'10 minutes'], garden:['Warm-up Garden','He plays alone'], library:['Library','Memory pictures'], treasury:['Treasury','His jewels'], map:['Map Room','His rooms']};
+  R.cam.z=1.45; R.cam.y=-9; R.walk(1); R.fly({z:1,y:0}, 4200, ease.out, () => R.walk(0)); snd('enter');   // he is still walking in from the gate
+  const NAME = {read:[o.read,'Today'], garden:['Garden',''], library:['Library',''], treasury:['Treasury',''], map:['Map','']};   // HoS: fewer labels
   sc.insertAdjacentHTML('beforeend', `<i class="kkdoorlight" aria-hidden="true"></i>` + Object.entries(DOORS).map(([k,[l,t,w,h]],i)=>
     `<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;--i:${i}" aria-label="${esc(NAME[k][0])}">
-      <span class="kkhang"><b>${esc(NAME[k][0])}</b><small>${esc(NAME[k][1])}</small></span></button>`).join(''));
+      <span class="kkhang"><b>${esc(NAME[k][0])}</b>${NAME[k][1]?`<small>${esc(NAME[k][1])}</small>`:''}</span></button>`).join(''));
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
-    <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}"><span>${esc(NAME[k][0])}</span><small>${esc(NAME[k][1])}</small></button>`).join('')}</nav>`);
+    <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}"><span>${esc(NAME[k][0])}</span></button>`).join('')}</nav>`);
   guide(front, 1, o.line, 'court');
   buddy(front, 'wave', 'court');
   host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { const d=b.dataset.door; if(host.dataset.going) return;
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
     host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=sc.querySelector(`.kkdoor[data-door="${d}"]`), [l,t,w,h]=DOORS[d];
     if(door){ const [x,y]=center(door); R.burst(x,y,60,['#ffd34d','#fff6c8','#fff'],380,1.2); door.classList.add('chosen'); }
-    // the camera flies to that door, then through the light
-    R.fly({z:2.4, x:(50-(l+w/2))*1.4, y:(50-(t+h/2))*1.4}, still()?10:1200, ease.inOut);
-    after(800, () => { const v=document.createElement('i'); v.className='kkveil white'; host.appendChild(v); after(420, () => { close(); o.onGo(d); }); }); }); });
+    // he walks up to that door, then through the light
+    R.walk(1); R.fly({z:2.4, x:(50-(l+w/2))*1.4, y:(50-(t+h/2))*1.4}, still()?10:2000, ease.inOut);
+    after(1500, () => { const v=document.createElement('i'); v.className='kkveil white'; host.appendChild(v); after(420, () => { close(); o.onGo(d); }); }); }); });
 }
 
 /* The Warm-up Garden: games he plays alone. They never count as his reading. */
@@ -273,5 +233,13 @@ async function readers(o){
     host.dataset.going='1'; snd('choose'); const [x,y]=center(b); R.burst(x,y,30,['#ffd34d','#fff'],260,.9); b.classList.add('chosen'); o.pick(b.dataset.boy); }); });
 }
 
-root.KriahGate = {gate, courtyard, garden, welcome, readers, close, WHO};
+/* a land of the course (quest.js): the castle of this unit is the room, the camera drifts in slowly, the General stands beside him.
+   o: {pic, label, line, pose}. Gives the parts quest.js builds on. */
+async function land(o){
+  const {sc, front} = await mount('land', o.pic, o.label, o.from||'white'); const R=run;
+  R.cam.z=1.3; R.cam.y=-5; R.fly({z:1.04,y:0}, 5200, ease.out); snd('enter');
+  const G = guide(front, o.pose==null?1:o.pose, o.line, 'land');
+  return {front, sc, R, G, host, tap, center, still, after};
+}
+root.KriahGate = {gate, courtyard, garden, welcome, readers, land, close, WHO, art:A};
 })(window);
