@@ -265,7 +265,10 @@ function pageWords(){
   const xs=K.BANK.filter(i=>steps.has(i.step)&&(good(i.id)||(i.parts.length&&i.parts.every(x=>L.has(x))&&i.neks.every(x=>Nk.has(x)))));
   for(let i=xs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [xs[i],xs[j]]=[xs[j],xs[i]]; }
   return xs.slice(0,16); }
-function pagePage(){
+/* The library: little books he can really read (library.js); "A mixed page" is the page below. */
+function pagePage(){ if(!window.KriahLibrary) return mixedPage(); Stage.off(); if(scrollY>0) scrollTo(0,0);
+  KriahLibrary.open({app, K, name, esc, save, today, play:n=>Game.Sound.play(n), mixed:mixedPage, back:home}); }
+function mixedPage(){
   const ws=pageWords(); Stage.off();
   if(ws.length<12){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>A page opens once ${name()} reads enough letters and nekudos right. Keep going with today's practice.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
   const slip=new Set(), lines=[0,1,2,3].map(r=>ws.slice(r*4,r*4+4)).filter(l=>l.length);
@@ -281,7 +284,8 @@ function pagePage(){
      <h2>${name()} read a whole page: ${ws.length} words!</h2>
      <ul class="won"><li>${clean} read with no slip.</li><li>Pages read so far: ${K.S.pages.length}</li>
      ${slip.size?`<li>These come back in tomorrow's practice: <bdi dir="rtl" class="hx">${ws.filter(w=>slip.has(w.id)).map(w=>esc(w.show)).join('  ')}</bdi></li>`:''}</ul>
-     <div class="row"><button class="gold" data-go="page">Another page</button><button data-go="home">Back</button></div></section>`; }; }
+     <div class="row"><button class="gold" id="pmore">Another page</button><button data-go="home">Back</button></div></section>`;
+    document.getElementById('pmore').onclick=mixedPage; }; }
 /* Which picture? Solo peg review: a letter he has met shows big; he taps its memory picture from three (look-alikes first).
    It strengthens the letter-picture-sound link; a computer can check it without listening, so it never counts as reading. */
 function pegRound(){
