@@ -36,7 +36,7 @@ WSU({
 }
 ],
 "SENT": {
-"pet": "Moshe has a ___ fish.",
+"pet": "Chaim has a ___ fish.",
 "tell": "I will ___ Yossi how to get to my house.",
 "went": "Gavi and Sam ___ to the park.",
 "not": "It is ___ nice to be mean.",
@@ -149,12 +149,12 @@ WSU({
 "sortHint": "Say each word. Listen to the middle.",
 "hook": {
 "label": "The pet lamb",
-"title": "Moshe has a new <em>pet</em> lamb!",
-"pic": "/pics/flock-of-sheep-desert.webp",
-"alt": "A big flock of sheep on rocky ground",
+"title": "Chaim has a new <em>pet</em> lamb!",
+"pic": "/pics/ws-u02-lamb.webp",
+"alt": "Chaim washes a happy lamb in a tub",
 "lines": [
 "A lamb is a baby sheep.",
-"Moshe gives him a bath in a <b>tub</b>.",
+"Chaim gives him a bath in a <b>tub</b>.",
 "Listen to the middle sound of <b>pet</b>."
 ]
 },
@@ -225,12 +225,12 @@ WSU({
 "opts": [
 {
 "name": "Dovid",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "tell"
 },
 {
 "name": "Avi",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "tel"
 }
 ],
@@ -244,9 +244,9 @@ WSU({
 "hint": "Short vowel, then l at the end: ll."
 },
 "par": {
-"who": "Moshe",
-"pic": "/pics/flock-of-sheep-desert.webp",
-"alt": "A flock of sheep",
+"who": "Chaim",
+"pic": "/pics/ws-bg-workshop.webp",
+"alt": "A worktable with a blank sheet under a lamp",
 "text": "Let me tel you about Ben. He is my new peet lamb. He is nott very big yet. I weint to the shop to get food for him. I give him a bath in the tubb. Taking care of Ben is my jobb.",
 "fix": [
 [
@@ -277,7 +277,7 @@ WSU({
 },
 "oops": {
 "say": "Avi spelled job as jub. Why?",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-worried.webp",
 "alt": "Avi",
 "wrote": "It is my <b>jub</b> to feed the sheep.",
 "opts": [
@@ -293,8 +293,8 @@ WSU({
 },
 "done": {
 "say": "I can spell short e, o and u!",
-"pic": "/pics/core-c45-p-spell.webp",
-"alt": "A spelling bee on a stage",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
 "home": "ask someone to read you the 10 words. Spell each one."
 }
 });

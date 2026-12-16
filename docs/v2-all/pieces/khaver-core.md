@@ -21,3 +21,18 @@ Every Grade 2 unit has a code `WS.G2.U01`-`WS.G2.U30` and the reading-ladder run
 - **Not mine:** `v2/tests/half.js` fails on sky-bridges A1-A6 (math rungs with no lesson): the Sky Bridges seat.
 
 - **Rules check (2026-12-16, LAUNCH-PROMPT 4b):** the Core Program page now shows each lesson as MEETS THE RULES or FAILS with the reasons (`docs/v2-all/program/audit.json`, from `audit.py`). Fix this seat's FAILS before building more; the independent review goes in the same batch (`docs/v2-gallery/reviews/`).
+
+## Review WS-G2-A (Units 1-15), 2026-12-16, by REV1 (session_01BjE2DZ2iqoc2VZDc1hhDvv; did not build them)
+Result: **Needs work** (file `docs/v2-gallery/reviews/g2-words.json`). All 15 reach Done at 1366 and 390 (30 OKs, 0 fails), and the rules check finds nothing else wrong. Fixed since the first review: the had/has blanks, decoy tiles, extra boxes, Dan's note.
+
+**Every wrong answer:**
+- ws1, ws2, ws9: a sentence blank that two words fit, and Units 1-10 do not say the word (ws-unit.js `spellSent` says it only when `cfg.teams` is set): "I have ___ sefarim." (six or ten), "The ___ is baking in the oven." (bun or pie), "Is ___ a good book to read?" (that or this).
+- ws12: "Long i before t? Write igh." (teach 1, the WE3 hint, the What went wrong? why) is false (kite, bite, white). "Long i at the end of a short word: y." (Who's right? why) is false, and the unit's own tie, lie and high show it.
+- ws13: "Long o before st or ld? Just o." is false for st (cost, lost), and the unit's own toast shows it. Keep ld; teach most as a word to learn.
+
+**The 3 changes that matter most:**
+1. In ws-unit.js `spellSent`, say the word for every grade (`hear: w + '. ' + ...`). One fix, every unit.
+2. Show the lesson it builds on: ws-unit.js never uses `cfg.builds` (RULES.md NEVER BEND 3), and `builds` is empty in ws6-ws15. Fill it and show it under the "I can" line.
+3. Rewrite the false rules in ws12 and ws13 (above). Then ask for a re-review in the queue.
+
+Smaller notes, one per unit, are in the review file's `change` lists (for example: the ws1/ws2 hookb emojis; the ws11 clue for break; the ws8 "out of range" sentence; the Fix it spell showing exactly as many boxes as letters).
