@@ -117,5 +117,5 @@
       '<div class="home"><b>At home:</b> make a pattern with coins. Can your family find the rule?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-coin-nickel.webp', 'A real nickel']], id: 'g3-pat1', skill: 'I can find the rule in a number pattern and use it.', builds: 'Skip counting and the times facts', grower: { label: 'Coins in the pushka', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/g2m-coin-nickel.webp', 'A real nickel']], id: 'g3-pat1', skill: 'I can find the rule in a number pattern and use it.', builds: 'Skip counting and the times facts', grower: { label: 'Coins in the pushka', slots: 40 }, screens: S }); });
 })();

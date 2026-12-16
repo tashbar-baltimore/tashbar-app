@@ -117,5 +117,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'The <em>( )</em> go first!', pic: PIC.scene, alt: PIC.alt, title: 'Your Chanukah orders', home: 'write 20 − (3 × 4) and (20 − 3) × 4. Ask your family which is bigger.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [[PIC.scene, PIC.alt], ['/pics/chanukah-menorah-all-lit.webp', 'A Chanukah menorah with all its candles lit'], ['/pics/lang-use7-rain-hall.webp', 'Boys at a yeshiva Chanukah book sale on a rainy afternoon']], id: 'g4-expr5', skill: 'I can work out an expression with ( ), and find a letter with a bar model.', builds: 'Grade 3 two-step stories (pick the sign, then step 2), and Grade 4 facts to 12', grower: { label: 'Orders done', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], ['/pics/chanukah-menorah-all-lit.webp', 'A Chanukah menorah with all its candles lit'], ['/pics/lang-use7-rain-hall.webp', 'Boys at a yeshiva Chanukah book sale on a rainy afternoon']], id: 'g4-expr5', skill: 'I can work out an expression with ( ), and find a letter with a bar model.', builds: 'Grade 3 two-step stories (pick the sign, then step 2), and Grade 4 facts to 12', grower: { label: 'Orders done', slots: 40 }, screens: S }); });
 })();

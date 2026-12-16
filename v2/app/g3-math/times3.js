@@ -113,5 +113,5 @@
       '<div class="home"><b>At home:</b> show your family 9 × 6 as 10 rows of 6, less one row.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rows-folding-chairs.webp', 'Rows of folding chairs'], ['/pics/g2m-classroom-desk-rows.webp', 'Rows of desks in a classroom']], id: 'g3-times3', skill: 'I can multiply by 7, 8 and 9 with quick ways.', builds: 'Times 2, 5 and 10, and doubles', grower: { label: 'Shtenders set', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/g2m-rows-folding-chairs.webp', 'Rows of folding chairs'], ['/pics/g2m-classroom-desk-rows.webp', 'Rows of desks in a classroom']], id: 'g3-times3', skill: 'I can multiply by 7, 8 and 9 with quick ways.', builds: 'Times 2, 5 and 10, and doubles', grower: { label: 'Shtenders set', slots: 40 }, screens: S }); });
 })();
