@@ -148,14 +148,14 @@ WSU({
 "sortHint": "Find the two letters that go side by side.",
 "hook": {
 "label": "Purim fun",
-"title": "Naftali <em>plans</em> for Purim!",
+"title": "Two sounds side by side.",
 "pic": "/pics/ws-u03-purim.webp",
 "alt": "Naftali tries on his Purim mask and belt",
-"lines": [
-"He has a black <b>mask</b> and a <b>belt</b>.",
-"<b>Plans</b> starts with p and l.",
-"The p and l sit side by side."
-]
+"pair": [
+{"text": "Naftali has a <b>mask</b>.", "pic": "/pics/ws-w-mask.webp", "alt": "A colorful Purim mask with no face behind it"},
+{"text": "He has a <b>belt</b> on.", "pic": "/pics/ws-w-belt.webp", "alt": "A brown leather belt with a buckle, curled"}
+],
+"point": "In <b>mask</b>, s and k sit side by side. In <b>belt</b>, l and t do. Sound out both."
 },
 "hookb": {
 "kind": "pick",
@@ -168,7 +168,7 @@ WSU({
 "right": 0,
 "n": "grass",
 "why": "g + r: you hear both. <b>gr</b>ass.",
-"pay": "gr is a blend!"
+"pay": "It is the blend gr!"
 },
 "teach": [
 {
@@ -186,7 +186,7 @@ WSU({
 "Short a. Write <b>a</b>.",
 "/s/ at the end. Grass has two: <b>ss</b>."
 ],
-"end": "gr is a blend. Grass ends in ss."
+"end": "It starts with the blend gr. Grass ends in ss."
 },
 {
 "label": "blend at the end",
@@ -203,7 +203,7 @@ WSU({
 "/s/. Write <b>s</b>.",
 "/k/ right after it. Write <b>k</b>. A blend at the end!"
 ],
-"end": "sk is a blend at the end: mask."
+"end": "The blend sk is at the end: mask."
 },
 {
 "label": "ck",
@@ -293,7 +293,7 @@ WSU({
 "right": 0,
 "n": "ss",
 "why": "Grass ends in two s's: <b>ss</b>, like class and dress.",
-"pay": "grass has ss!",
+"pay": "Grass has ss!",
 "w": "grass"
 },
 "done": {
