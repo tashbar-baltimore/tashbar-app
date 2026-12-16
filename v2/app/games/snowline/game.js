@@ -249,7 +249,7 @@ function stretchStart() {
   const hud = $('#hud'); if (hud) hud.after(el);
   const run = R; (function tick(now) { if (R !== run || !R.stretch || R.stretch.done) return; const st = R.stretch, wt = W.clock(), dt = (wt - st.last) * 1000; st.last = wt;
     st.t += dt;   /* world time (re-review: on a slow screen the skier slows, so the sled must too; it stops while paused) */ const sl = $('.sl-rsled'), me = $('.sl-rme');
-    if (sl) sl.style.left = Math.min(100, st.t / STRETCH_MS * 100) * 0.88 + '%'; if (me) me.style.left = st.got / STRETCH * 88 + '%';
+    if (sl) sl.style.left = Math.min(100, st.t / STRETCH_MS * 100) * 0.88 + '%'; if (me) me.style.left = st.got / STRETCH * 88 + '%'; const lab = $('.sl-rlab'); if (lab) lab.style.opacity = Math.max(st.t / STRETCH_MS, st.got / STRETCH) > 0.55 ? 0 : 1;   /* the label fades as they near the flag, so it never lies across the lanes (2L) */
     if (st.t >= STRETCH_MS) return stretchEnd(false); requestAnimationFrame(tick); })(performance.now());
 }
 function stretchEnd(win) {

@@ -3,7 +3,7 @@
    New rule: a vowel team stays together in one syllable: coast · al, not co · astal. Sorted by team family. fairground has two teams (ai and ou), so it is spelled in the "We do" step, not sorted.
    Tricky ones taught: ou says short u in southern; ough says long o in although and /uf/ in roughness; augh says /af/ in laughter. Builds on: Unit 12. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws13', skill: 'I can keep a vowel team in one syllable.', teams: 'ough|augh|ou|ow|aw|au|oo|ai|oi|oa|ea|er|ar|ch|sh|th|ng|tion',
+id: 'g5-ws13', skill: 'I can keep a vowel team in one syllable.', builds: 'Unit 12: two vowels that are not a team', teams: 'ough|augh|ou|ow|aw|au|oo|ai|oi|oa|ea|er|ar|ch|sh|th|ng|tion',
 say: { grownup: 'grown · up (ow)', encounter: 'en · coun · ter (ou)', grouchy: 'grouch · y (ou)', boundary: 'bound · a · ry (ou)', doubting: 'doubt · ing (ou; silent b)', southern: 'south · ern (here ou says short u)', although: 'al · though (ough says long o)', roughness: 'rough · ness (ough says /uf/)',
  flawless: 'flaw · less (aw)', lawyer: 'law · yer (aw)', applause: 'ap · plause (au; s says /z/)', faucet: 'fau · cet (au; c says /s/)', caution: 'cau · tion (au; tion says /shun/)', laughter: 'laugh · ter (augh says /af/)',
  footprint: 'foot · print (oo)', appoint: 'ap · point (oi)', coastal: 'coast · al (oa)', bleachers: 'bleach · ers (ea)', entertain: 'en · ter · tain (ai)', fairground: 'fair · ground (ai, then ou)',
@@ -41,7 +41,7 @@ par: { who: 'Yehuda', pic: '/pics/animal-prints-in-concrete.webp', alt: 'Animal 
  text: 'We sat high in the bleechers. The crowd gave loud aplause. A grouchey man sat near us. He was a lawer from the city. A ball flew over the bowndary. Then we washed up at the fawcet.',
  fix: [['bleechers', 'bleachers'], ['aplause', 'applause'], ['grouchey', 'grouchy'], ['lawer', 'lawyer'], ['bowndary', 'boundary'], ['fawcet', 'faucet']] },
 oops: { say: 'Avi spelled caution as cawtion. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Walk with <b>cawtion</b> on the ice.', opts: ['au in the middle; aw at the end.', 'caution has a long a.', 'caution ends with shun.'], right: 0, n: 'au',
- why: 'cau · tion: au is in the middle, not the end. <b>caution</b>.', pay: 'au in the middle!', w: 'caution' },
+ wrote: 'Walk with <b>cawtion</b> on the ice.', opts: ['caution is spelled with au, like cause.', 'caution has a long a.', 'caution ends with shun.'], right: 0, n: 'au',
+ why: 'cau · tion: au, like cause. <b>caution</b>.', pay: 'au in caution!', w: 'caution' },
 done: { say: 'I can keep vowel teams together!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
 });

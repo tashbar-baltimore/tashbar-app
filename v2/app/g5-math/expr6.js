@@ -19,7 +19,7 @@
       [[X('−', X('×', c, a, 1), b), c + ' times ' + a + ', then take away ' + b], [X('+', c, X('−', a, b, 1)), c + ' more than the difference of ' + a + ' and ' + b]]]; },
     function () { var a = R(3, 15), b = R(2, 12), c = R(2, 6); return ['add ' + a + ' and ' + b + ', then multiply by ' + c, X('×', X('+', a, b, 1), c), 'The adding comes first, so it goes in ( ).',
       [[X('+', a, X('×', b, c, 1)), 'add ' + a + ' to the product of ' + b + ' and ' + c], [X('+', X('×', a, c, 1), b), 'multiply ' + a + ' by ' + c + ', then add ' + b]]]; },
-    function () { var a = R(4, 12), b = R(3, 9), c = R(2, a - 1); return ['multiply ' + a + ' by ' + b + ', then subtract ' + c, X('−', X('×', a, b, 1), c), 'Multiply first, then take away.',
+    function () { var a = R(4, 12), b = R(3, 9), c = R(2, Math.min(a, b) - 1); return ['multiply ' + a + ' by ' + b + ', then subtract ' + c, X('−', X('×', a, b, 1), c), 'Multiply first, then take away.',
       [[X('×', a, X('−', b, c, 1)), a + ' times the difference of ' + b + ' and ' + c], [X('×', X('−', a, c, 1), b), 'subtract ' + c + ' from ' + a + ', then multiply by ' + b]]]; },
     function () { var a = R(3, 9), b = R(3, 9), c = R(2, 15); return [c + ' more than the product of ' + a + ' and ' + b, X('+', X('×', a, b, 1), c), 'The product is ' + a + ' × ' + b + '. Then add ' + c + '.',
       [[X('×', a, X('+', b, c, 1)), a + ' times the sum of ' + b + ' and ' + c], [X('×', X('+', c, a, 1), b), 'add ' + c + ' and ' + a + ', then multiply by ' + b]]]; },
@@ -152,5 +152,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Words in, <em>expression</em> out!', pic: PIC.scene, alt: PIC.alt, title: 'Your Friday orders', home: 'say an order in words, like "twice the sum of 3 and 4". Have someone write it with ( ). Check it together.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g5-expr6', skill: 'I can write words as an expression, and read one without working it out.', builds: 'The order of operations', grower: { label: 'Orders packed', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g5-expr6', game: { game: 'yard', skill: 'MATH.OPS.L06.07' }, skill: 'I can write words as an expression, and read one without working it out.', builds: 'The order of operations', grower: { label: 'Orders packed', slots: 40 }, screens: S }); });
 })();

@@ -3,7 +3,7 @@
    New rule: each long vowel has a few spellings. Long a: a_e, ai, ey (prey). Long e: ee, ea, e_e. Long i: i_e, y_e (type), i before nd (grind).
    Long o: oa, ow, o before lk or ld (yolk, folks). Builds on: Unit 1. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws2', skill: 'I can spell long vowels in many ways.', teams: 'ai|ey|ee|ea|oa|ow|ch|th|nd|lk',
+id: 'g5-ws2', skill: 'I can spell long vowels in many ways.', builds: 'Unit 1: short vowels; Level 4 Units 2-5: long vowels', teams: 'ai|ey|ee|ea|oa|ow|ch|th|nd|lk',
 say: { rough: 'r · ou · gh (ou says short u, gh says /f/)', eight: 'eigh · t (eigh says long a)', great: 'g · r · ea · t (ea says long a)', prey: 'p · r · ey (ey says long a)', type: 't · y · p + silent e (y says long i)', grind: 'g · r · i · nd (i is long before nd)', yolk: 'y · o · lk (l is silent; o is long)', folks: 'f · o · lk · s (l is silent; o is long)',
  theme: 'th · e · m + silent e', paste: 'p · a · s · t + silent e', growth: 'g · r · ow · th (grow + th)', tenth: 't · e · n · th', decay: 'de · cay' },
 groups: [
@@ -22,14 +22,14 @@ CLUE: { greed: 'wanting too much', plead: 'to beg', prey: 'an animal hunted for 
 RHY: [ ['soak', ['oak', 'yolk'], ['sock', 'prey']], ['sweet', ['greet', 'heat'], ['sweat', 'grind']], ['tray', ['prey', 'stay'], ['tree', 'coach']], ['wave', ['shave', 'brave'], ['wove', 'heap']], ['find', ['grind', 'kind'], ['fund', 'paid']] ],
 warm: [ ['rough', 'The bark is rough.'], ['guess', 'Guess the number.'] ],
 review: [ ['stuff', 'Put your stuff away.'], ['decay', 'Brush so your teeth don’t decay.'] ],
-heart: [ ['great', 'What a great day!'], ['eight', 'I am eight years old.'], ['bread', 'Pass the bread.'] ],
+heart: [ ['great', 'What a great day!'], ['eight', 'My brother is eight years old.'], ['bread', 'Pass the bread.'] ],
 sortSay: 'Sort by the long vowel sound.', sortHint: 'Say it. Which vowel says its name?',
 hook: { label: 'Breakfast', title: 'Eli cut his egg in half.', pic: '/pics/boiled-egg-cut-in-half-shell.webp', alt: 'Two whole eggs and one boiled egg cut in half',
  lines: ['The <b>yolk</b> was bright yellow.', 'yolk: long o, but no oa, no ow!', 'Long vowels have many spellings.'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The hawk caught its ___.</p>', opts: ['pray', 'prey'], right: 1, n: 'prey',
  why: 'An animal hunted is <b>prey</b>, with ey. pray is what we do in shul.', pay: 'ey says long a!' },
 teach: [
- { label: 'ai', title: 'Watch me spell <em>paid</em>.', parts: ['p', 'ai', 'd'], notes: ['/p/. Write <b>p</b>.', 'Long a in the middle. Write <b>ai</b>.', '/d/. Write <b>d</b>.'], end: 'p, ai, d: paid. Not payed!' },
+ { label: 'ai', title: 'Watch me spell <em>paid</em>.', parts: ['p', 'ai', 'd'], notes: ['/p/. Write <b>p</b>.', 'Long a in the middle. Here it is <b>ai</b>.', '/d/. Write <b>d</b>.'], end: 'p, ai, d: paid. Not payed! (paste and great are other ways.)' },
  { label: 'y_e', title: 'Now <em>type</em>.', parts: ['t', 'y', 'p', 'e'], notes: ['/t/. Write <b>t</b>.', 'Long i. Here it is <b>y</b>.', '/p/. Write <b>p</b>.', 'Silent <b>e</b> makes y say long i.'], end: 'type: y acts like i.' },
  { label: 'olk', title: 'Now <em>folks</em>.', parts: ['f', 'o', 'l', 'k', 's'], notes: ['/f/. Write <b>f</b>.', 'Long o. Just <b>o</b>.', 'A silent <b>l</b>!', '/k/. Write <b>k</b>.', 'Write <b>s</b>.'], end: 'folks, like yolk: silent l.' }
 ],

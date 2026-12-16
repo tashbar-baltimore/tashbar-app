@@ -48,3 +48,9 @@ The 3 changes that matter most:
 2. A safety exit on the overlay itself (outside the iframe), so a game that forgets the message or fails to load never traps a boy.
 3. A weak check says it gets a re-teach, but it only shows Finish (1 star): build the re-teach or change the words.
 Everything else checked and right: the pick order, 'none', ready only from the map, the map-vs-bank test, 'Coming soon' with the right stars, no game after a failed set B, speech cancelled.
+
+## Review BLEND-2 (REV4, session_011aBuQqRSLkTiZtmf5vcdfs, 2026-12-16): Needs work for one line
+`docs/v2-gallery/reviews/blend-2-rev4.json`. No wrong answers; half.js OK 8, 0 fails; g2-12, g4-8 Done at 1366 and 390.
+1. g4-8 (spell plurals -s, -es, -ies, -ves) opens One or Many (P1), which only asks one or many: not today's skill. Take g4-8 out of HALF.map ("Coming soon") until a plural-spelling line exists; ask 3G to drop GRAM.L04.08 (and GRAM.L05.12) from P1's `also`.
+2. Set `mark: 'fix'` in the error asks of gr-unit.js and ws-unit.js, so the look never hangs on the ask's words.
+3. g2-11, g2-12, g2-14 lines and the inline highlight: Pass.

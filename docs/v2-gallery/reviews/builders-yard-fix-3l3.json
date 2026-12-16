@@ -1,0 +1,40 @@
+{
+ "id": "YARD-1-FIX (The Builders' Yard 2.0, re-review of review 2 points 2-3; review 2: docs/v2-gallery/reviews/builders-yard-rev3.json)",
+ "reviewer": "independent (did not build it): session_019CjfB6guMhk3BUEHtjEAQG, seat 3L3",
+ "date": "2026-12-16",
+ "kind": "game",
+ "scores": {
+  "look": 2,
+  "correctness": 5,
+  "excitement": 3,
+  "fun": 4,
+  "feel": 4
+ },
+ "g": {
+  "G0 comparable to a bought game": 2,
+  "G1 a real game, the skill is the move": 5,
+  "G2 curriculum": 5,
+  "G3 excitement": 3,
+  "G4 a kid can play it": 4,
+  "G5 graphics": 2,
+  "G6 works every time": 4,
+  "G7 server sets money (preview only)": 4,
+  "G8 all 5": "no"
+ },
+ "verdict": "Points 2 and 3 of review 2 are fixed: every one of the 13 levels is now a move, and the help and WHY lines are short and lead with the picture. Still Needs work only for the look (G0, G5): the block characters and plain world, which wait on the art order GAME-E5-2. Every answer is right.",
+ "wrong": [],
+ "checked": [
+  "Recomputed all 2,694 items of E1 and J4 from their own numbers (E1: hundreds + tens + ones with empty piles left out; J4: the jump is to minus from, always 1, 10 or 100) and sent each to THE JUDGE: 0 differ.",
+  "Played E1 and J4 myself with the real buttons (not the test hook) at 1366x768 and 390x844: one order right, one wrong each. E1: he taps a pile (its pieces are drawn), types what it is worth, sends the slip; a miss shows 'You wrote 9 + 10 + 5. 915 = 900 + 10 + 5.' under the drawn load. J4: he takes a slab off or puts a beam on, and the jump is read from what he did; a miss shows both loads drawn with the changed place in red, then 'You made 216. 226 into 236 is +10.' 0 page errors, nothing wider than the screen.",
+  "Help lines (help.js stretch, hop): every line 8 words or fewer; the WHY card starts with the picture of the load.",
+  "node v2/tests/yard.js (through run-test.js): 8 OK, 0 FAIL (bank, E1 and J4 built with the buttons, B1 run of 24 loads at 1366 with 2 misses, C2 at 390)."
+ ],
+ "change": [
+  "Look (G0, G5): unchanged since review 2: the boy and Reb Yona are still block figures and the world is plain; this waits on GAME-E5-2 and is the only thing between the yard and Pass.",
+  "J4: the first wagon's sign keeps the start number (781) after he changes the load to 681, so the sign and the load disagree while he works. Show the load's number as it changes (or '781 → 681').",
+  "E1: when a pile is empty he must still type 0 before he can send; say it on the pile ('none: type 0') so a boy is not stuck on a grey button."
+ ],
+ "not_checked": [
+  "G6 5-minute random tapping and CPU slowed 4x; every spoken line (sound)."
+ ]
+}

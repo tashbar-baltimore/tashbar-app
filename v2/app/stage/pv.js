@@ -268,6 +268,7 @@
     var unit = it.cm ? ' cm' : ' inches';
     switch (it.kind) {
       case 'tno': return ans ? 'You wrote ' + ans + '. It is ' + it.t + ' tens ' + it.o + ' ones.' : '';
+      case 'nline': return ans ? 'You tapped ' + ans + '. It lands on ' + (it.from + it.by) + '.' : '';
       case 'tenf': return typeof ans === 'number' ? 'You wrote ' + ans + '. It is ' + it.n + '.' : '';
       case 'discs': return 'You made ' + PV.fmt(ans) + '. The order is ' + PV.fmt(it.n) + '.';
       case 'area': return typeof ans === 'number' ? 'You got ' + PV.fmt(ans) + '.' : '';
@@ -484,6 +485,19 @@
       drawF(); padUp();
       return;
     }
+    if (it.kind === 'nline') {   /* Level 1 (seat 2L0): count on or back on a number line of 11 numbers. it.from is gold; he taps each number
+       he lands on, one hop at a time (it.by hops; minus counts back). Tapping the start again, or skipping a number, is a miss. */
+      var top = Math.max(it.from, it.from + it.by), bot = Math.min(it.from, it.from + it.by), lo = Math.max(0, Math.min(bot - 2, top + 2 - 10)), nat = 0, hits = [];
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="nl" id="nl"></div><div class="nlh">' + (quiet ? '' : 'Tap where each hop lands.') + '</div>');
+      var drawL = function () { var h = ''; for (var v = lo; v < lo + 11; v++) { var hi = hits.indexOf(v);
+          h += '<button class="nlb' + (v === it.from ? ' st' : '') + (hi >= 0 ? ' hit' : '') + '" data-nl="' + v + '"' + (hi >= 0 ? ' data-h="' + (hi + 1) + '"' : '') + '>' + v + '</button>'; }
+        $('#nl').innerHTML = h;
+        $$('[data-nl]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.nl, want = it.from + (it.by < 0 ? -1 : 1) * (nat + 1);
+          if (v !== want) { finish(false, String(v), b, it.why); return; }
+          hits.push(v); nat++; STAGE.tone([[600 + nat * 80, .04, .06, 'triangle']]); drawL();
+          if (nat === Math.abs(it.by)) finish(true, String(v), $('[data-nl="' + v + '"]'), it.why); }; }); };
+      drawL(); return;
+    }
     if (it.kind === 'tno') {   /* Level 1 (seat 2L0): fill in the tens and the ones of it.t * 10 + it.o. Two boxes; he taps a box (the tens box is on first),
        types one digit, and the next box comes on; Check when both are filled. */
       var tv = [null, null], tat = 0;
@@ -513,7 +527,7 @@
       var hh = null, mm = null;
       PV.show(sc, head + STAGE.say(it.say || 'What time is it?') + '<div class="ask2"><div>' + PV.clock(it.h, it.m, { ring: it.ring && !quiet }) + '</div><div>' +
         '<div class="tdig" id="td">__:__</div><p class="tlab">Hour</p><div class="tkeys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (v) { return '<button class="key" data-th="' + v + '">' + v + '</button>'; }).join('') + '</div>' +
-        '<p class="tlab">Minutes</p><div class="tkeys">' + [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55].map(function (v) { return '<button class="key" data-tm="' + v + '">' + ('0' + v).slice(-2) + '</button>'; }).join('') + '</div>' +
+        '<p class="tlab">Minutes</p><div class="tkeys">' + (it.mins || [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]).map(function (v) { return '<button class="key" data-tm="' + v + '">' + ('0' + v).slice(-2) + '</button>'; }).join('') + '</div>' +
         '<div style="text-align:right;margin-top:8px"><button class="trade" id="tck" style="font-size:22px;padding:12px 26px">Check</button></div></div></div>');
       var drawD = function () { $('#td').innerHTML = (hh == null ? '__' : hh) + ':' + (mm == null ? '__' : ('0' + mm).slice(-2)); };
       $$('[data-th]').forEach(function (b) { b.onclick = function () { hh = +b.dataset.th; $$('[data-th]').forEach(function (x) { x.classList.toggle('on', x === b); }); drawD(); }; });
@@ -524,7 +538,7 @@
     if (it.kind === 'tset') {   /* set the clock: move the hands to a time */
       var ch = it.sh || 12, cm = it.sm || 0;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div id="ck"></div><div>' +
-        '<div class="tset"><b>Minute hand</b><button class="trade" data-mv="-5">− 5 min</button><button class="trade" data-mv="5">+ 5 min</button></div>' +
+        '<div class="tset"><b>Minute hand</b><button class="trade" data-mv="-' + (it.step || 5) + '">− ' + (it.step || 5) + ' min</button><button class="trade" data-mv="' + (it.step || 5) + '">+ ' + (it.step || 5) + ' min</button></div>' +
         '<div class="tset"><b>Hour hand</b><button class="trade" data-hv="-1">− 1 hour</button><button class="trade" data-hv="1">+ 1 hour</button></div>' +
         '<div style="text-align:right;margin-top:12px"><button class="trade" id="tck" style="font-size:22px;padding:12px 26px">Check</button></div></div></div>');
       var drawC = function () { $('#ck').innerHTML = PV.clock(ch, cm, { ring: !quiet && !it.noRing }); };

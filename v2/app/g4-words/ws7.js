@@ -4,7 +4,7 @@
    New rule: two letters, one sound: th, wh, ng, ch. After a short vowel, /ch/ is spelled tch (kitchen, snatch); after a long vowel, two
    vowels or a consonant it is ch (reach, choose). Builds on: Unit 6 (prefixes); Grade 2 digraphs. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws7', skill: 'I can spell digraphs: th, wh, ng, ch, tch.', teams: 'oo|ou|ea|ir|ai|er',
+id: 'g4-ws7', skill: 'I can spell digraphs: th, wh, ng, ch, tch.', builds: 'Level 2 Unit 9: ch, tch, sh, th, ph, ng and wh', teams: 'oo|ou|ea|ir|ai|er',
 groups: [
  { bin: 'th, wh, ng', tap: 'th, wh or ng', words: ['thirty', 'width', 'whirl', 'whisper', 'bring'] },
  { bin: 'ch', tap: 'ch (no t)', words: ['choose', 'chair', 'touch', 'reach'] },
@@ -20,13 +20,13 @@ RHY: [ ['catch', ['snatch', 'match'], ['much', 'bring']], ['sing', ['bring', 'ri
 warm: [ ['unlock', 'Abba will unlock the shul.'], ['refill', 'Refill my cup, please.'] ],
 review: [ ['scratch', 'The cat can scratch you.'], ['sheet', 'Take a clean sheet.'] ],
 heart: [ ['which', 'Which one is yours?'], ['enough', 'We have enough food.'], ['laugh', 'That joke made me laugh.'] ],
-sortSay: 'Sort by the digraph.', sortHint: 'One short vowel letter, then /ch/? tch.',
+sortSay: 'Sort by the digraph.', sortHint: 'One short vowel letter, then /ch/? Usually tch.',
 hook: { label: 'Challah day', title: 'Mendy baked challah in the <em>kitchen</em>.', pic: '/pics/core-math-meas0404-today.webp', alt: 'A boy kneads challah dough in a kitchen under a clock',
  lines: ['He had to <b>stretch</b> the dough.', 'Zeidy said, \u201cDon\u2019t <b>touch</b> the hot oven!\u201d', 'kitchen, stretch, touch: one /ch/ sound, two spellings.'] },
-hookb: { kind: 'pick', say: 'Which word ends with tch?', show: '<p class="spsent">tch comes right after a short vowel.</p>', opts: ['snatch', 'reach'], right: 0, n: 'snatch',
+hookb: { kind: 'pick', say: 'Which word ends with tch?', show: '<p class="spsent">tch often comes right after a short vowel.</p>', opts: ['snatch', 'reach'], right: 0, n: 'snatch',
  why: '<b>snatch</b>: short a, then tch.', pay: 'Short vowel, then tch!' },
 teach: [
- { label: 'tch', title: 'Watch me spell <em>kitchen</em>.', parts: ['k', 'i', 'tch', 'e', 'n'], notes: ['/k/. Write <b>k</b>.', 'Short i. Write <b>i</b>.', '/ch/ right after a short vowel. Write <b>tch</b>.', 'A quick e. Write <b>e</b>.', '/n/. Write <b>n</b>.'], end: 'Short vowel, then tch: kitchen.' },
+ { label: 'tch', title: 'Watch me spell <em>kitchen</em>.', parts: ['k', 'i', 'tch', 'e', 'n'], notes: ['/k/. Write <b>k</b>.', 'Short i. Write <b>i</b>.', '/ch/ right after a short vowel. Usually <b>tch</b>.', 'A quick e. Write <b>e</b>.', '/n/. Write <b>n</b>.'], end: 'Short vowel, then tch: kitchen. (much, such, rich and which use just ch.)' },
  { label: 'ch', title: 'Now <em>reach</em>.', parts: ['r', 'ea', 'ch'], notes: ['/r/. Write <b>r</b>.', 'Long e. Write <b>ea</b>.', '/ch/ after two vowels. Write just <b>ch</b>.'], end: 'After a long vowel: ch. reach.' },
  { label: 'wh, th', title: 'Now <em>width</em>.', parts: ['w', 'i', 'd', 'th'], notes: ['/w/. Write <b>w</b>.', 'Short i. Write <b>i</b>.', '/d/. Write <b>d</b>. Don\u2019t skip it!', '/th/. Two letters, one sound. Write <b>th</b>.'], end: 'w, i, d, th: width. Don\u2019t skip the d!' }
 ],

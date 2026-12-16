@@ -5,7 +5,7 @@
    -ly how, -ion a thing or act, -ed past. Spell each part; change the base only by the rules (happy → happily). Builds on: Units 6, 10, 17.
    Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws28', skill: 'I can spell words with prefixes and suffixes.', teams: 'ea|ie|ion',
+id: 'g4-ws28', skill: 'I can spell words with prefixes and suffixes.', builds: 'Unit 6: prefixes; Unit 10: suffixes; Unit 17: y to i', teams: 'ea|ie|ion',
 say: { route: 'r · ou · t + silent e (a way to go)', flour: 'fl · our (for baking)', carefully: 'care + ful + ly', incorrect: 'in + correct', beautiful: 'beauty: y to i, + ful (a heart word)', different: 'dif · fer · ent', favorite: 'fa · vor · ite (a heart word)', infrequent: 'in + frequent', interstate: 'inter + state', unkind: 'un + kind', interview: 'inter + view',
  action: 'act + ion (ion says /shun/)', happily: 'happy: y to i, + ly', kindly: 'kind + ly', sadly: 'sad + ly',
  unchanged: 'un + change + d (change already ends in e)', reaction: 're + act + ion (ion says /shun/)', unhappily: 'un + happy: y to i, + ly', unkindly: 'un + kind + ly' },

@@ -1,0 +1,146 @@
+{
+ "batch": "GRAM-G4-B-FIX (grammar g4-6 to g4-10; seat 3L3)",
+ "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of these lessons; builds Level 1 Word Study)",
+ "date": "2026-12-16",
+ "kind": "lesson re-review",
+ "how": "Read commit c5e41ee3 against every point of reviews/grammar-g4-b.json, and grepped all ten g4 lessons for the same wide rules ('each word', 'every word', 'end in s, x, ch or sh'). g4-7: teach 2 now 'Each main word gets a capital. Small words like of stay small.'; header says the same; no item uses a name with a small word. g4-8: teach 2's end line and the sort why say 'Hear an extra part, like box-es? Add -es.'; BUT the teach 2 title on screen still reads 'After s, x, ch or sh: add -es.' (the rule too wide that the review named), and the sort hint asks 'Does it end in s, x, ch or sh?'. g4-9: L2 decoy family is now herd ('A herd of fish' does not fit). g4-8 mixed why says springtime. Played g4-7, g4-8, g4-9 to Done at 1366 (3 stars) and 390 with misses (2 stars): 6 OK, 0 fails.",
+ "lessons": {
+  "grammar/g4-6": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; no item changed but the ones in the fix.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "grammar/g4-7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; no item changed but the ones in the fix.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "grammar/g4-8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with the small title fix listed",
+   "wrong_answers": [],
+   "answers": "Every answer right; no item changed but the ones in the fix.",
+   "missing": [
+    "Teach 2 title still reads 'After s, x, ch or sh: add -es.' (stomach, stomachs), the same rule the end line now gets right."
+   ],
+   "change": [
+    "Title: 'Hear an extra part? Add <em>-es</em>.' and sort hint 'Say it. Do you hear an extra part?'"
+   ],
+   "upgrade": []
+  },
+  "grammar/g4-9": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; no item changed but the ones in the fix.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "grammar/g4-10": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; no item changed but the ones in the fix.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  }
+ }
+}

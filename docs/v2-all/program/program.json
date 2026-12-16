@@ -838,15 +838,17 @@
      },
      {
       "skill": "Count back 1, 2 or 3",
-      "lesson": "",
+      "lesson": "/g1-math/cback.html",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
       "code": "MATH.OPS.L02.03",
       "game": "The Sky Bridges, level C1 Count on and back"
      },
      {
-      "skill": "Tell time on a clock (book 1.4, to read when sent smaller)",
-      "lesson": "",
-      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
+      "skill": "Tell time to the hour and half hour (book 1.4 \"Clocks\"; details when the book comes smaller)",
+      "lesson": "/g1-math/clock.html",
+      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
+      "code": "MATH.MEAS.L02.02",
+      "game": "none yet: no game practices telling time (waits on 2G)"
      },
      {
       "skill": "Add and take away review (book 1.4)",
@@ -1458,7 +1460,7 @@
      },
      {
       "skill": "Divide by 2 digits",
-      "lesson": "g5-math/div6b",
+      "lesson": "/g5-math/div6b.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "2. Place value and facts",
       "code": "MATH.OPS.L06.02",
@@ -1542,7 +1544,7 @@
     "5": [
      {
       "skill": "Place value to billions; powers of ten",
-      "lesson": "g5-math/pv6a",
+      "lesson": "/g5-math/pv6a.html",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "family": "2. Place value and facts",
       "code": "MATH.PV.L06.01",
@@ -1552,7 +1554,7 @@
      },
      {
       "skill": "Multiply multi-digit numbers",
-      "lesson": "g5-math/mul6",
+      "lesson": "/g5-math/mul6.html",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "family": "2. Place value and facts",
       "code": "MATH.OPS.L06.01",
@@ -1562,7 +1564,7 @@
      },
      {
       "skill": "Divide by tens; estimate each quotient digit",
-      "lesson": "g5-math/div6a",
+      "lesson": "/g5-math/div6a.html",
       "plan": "/g5-math/div6a.html",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "code": "MATH.OPS.L06.06",
@@ -1572,7 +1574,7 @@
      },
      {
       "skill": "Long division by 2 digits",
-      "lesson": "g5-math/div6b",
+      "lesson": "/g5-math/div6b.html",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "family": "2. Place value and facts",
       "code": "MATH.OPS.L06.02",
@@ -1582,7 +1584,7 @@
      },
      {
       "skill": "Order of operations",
-      "lesson": "g5-math/ord6",
+      "lesson": "/g5-math/ord6.html",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "family": "2. Place value and facts",
       "code": "MATH.OPS.L06.05",
@@ -1592,7 +1594,7 @@
      },
      {
       "skill": "Write and read expressions",
-      "lesson": "g5-math/expr6",
+      "lesson": "/g5-math/expr6.html",
       "plan": "/g5-math/expr6.html",
       "status": "draft: plays to Done at both sizes; review next (MATH-G7)",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
@@ -1607,7 +1609,7 @@
       "code": "MATH.OPS.L06.08",
       "game": "The Builders' Yard (level to come)",
       "plan": "/g5-math/eq6.html",
-      "lesson": "g5-math/eq6",
+      "lesson": "/g5-math/eq6.html",
       "status": "draft: plays to Done at both sizes; review next (MATH-G7)"
      },
      {
