@@ -148,23 +148,27 @@ function next() {
   W.dusk(n <= 11 ? 0 : (n - 11) / 8);
   /* the turns are not all the same: "Who's right?" (two friends call a length, he taps the one who is right), "Pick the beam" (three
      beams on the cart), and THE STORM RUN after the surge (three gaps against a burning fuse); the Great Gap is typed, the boss */
-  R.move = again || rest <= 2 ? 'type' : (n === 4 || n === 16) ? 'who' : (n === 7 || n === 18) ? 'pick' : 'type';
+  /* "Check the beam" (review 2: a new move): from chapter 2 on, a friend says how long he built it; he taps It fits, or Fix it and types the length */
+  const later = (B.level(R.lv).ch || 'c1') !== 'c1';
+  R.move = again || rest <= 2 ? 'type' : (n === 4 || n === 16) ? 'who' : (n === 7 || n === 18) ? 'pick' : later && (n === 2 || n === 9) ? 'check' : 'type';
   R.rush = !again && n >= 11 && n <= 13 && rest > 2;
   if (n === 10 && !R.surged) { R.surged = true; W.surge(); SFX.wind(); banner('The storm is coming! Build fast!'); }
   else if (n === 11 && R.rush) { banner('STORM RUN! Beat the fuse three times!'); SFX.page(); MUSIC.play('game-music-boss'); }
   else if (rest === 2) { banner('The Great Gap! Three beams to the market!'); SFX.page(); MUSIC.play('game-music-boss'); }
   else if (R.move === 'who') { banner('Who’s right? Tap the friend with the right beam.'); }
   else if (R.move === 'pick') { banner('Pick the beam that fits!'); }
+  else if (R.move === 'check') { banner('Check the beam! Does it fit?'); }
   else if (kind === 'spire' && rest > 2) { banner('A rock spire! Land your beam on it.'); }
   else if (crystal) { banner('A crystal! Answer fast to catch it.'); }
   if (n === 14) MUSIC.play('game-music-play');
   W.storm(true); W.shot('gap');
   const sh = H.show(it), tag = again ? 'Again' : it.review ? 'Review' : B.level(it.lv).name;
-  $('#card').innerHTML = '<div class="sk-q"><div class="sk-qt"><small>' + esc(tag) + ' · Bridge ' + n + '</small><h2>' + sh.html.replace('{in}', '<span class="sk-slot" id="slot">?</span>') + '</h2></div>' +
+  /* the card counts the road's bridges (20), not the turns: a fact asked again is 'Again', not a new bridge (review 2); a phone shows the level name only */
+  $('#card').innerHTML = '<div class="sk-q"><div class="sk-qt"><small>' + esc(tag) + (again ? '' : '<span class="sk-bn"> · Bridge ' + Math.min(R.k, R.q.length) + ' of ' + R.q.length + '</span>') + '</small><h2>' + sh.html.replace('{in}', '<span class="sk-slot" id="slot">?</span>') + '</h2></div>' +
     '<button class="sk-hear" id="hear" aria-label="Hear it again">🔊</button><button class="sk-how" id="how">How to do it</button></div>';
   $('#hear').onclick = () => S.speak(sh.say); $('#how').onclick = () => howTo(it);
   S.speak(sh.say); W.talk();
-  if (R.move === 'who' || R.move === 'pick') choices(it); else panel();
+  if (R.move === 'who' || R.move === 'pick') choices(it); else if (R.move === 'check') check(it); else panel();
   inp = ''; armed = true; askedAt = performance.now(); W.wait(true);
   fuse(R.rush ? RUSH : 0);
 }
@@ -187,6 +191,17 @@ function choices(it) {
     if (R.move === 'who') { const im = b.querySelector('img'); if (im) im.src = im.src.replace('-think', '-happy'); } b.classList.add('on'); send(); });
   const said = R.move === 'who' ? o.map((v, j) => FRIENDS[(f0 + j) % 4] + ' says ' + v + '.').join(' ') + ' Who is right?' : 'Pick the beam: ' + o.join(', ') + '.';
   setTimeout(() => { if (armed && cur === it) S.speak(said); }, 1400);
+}
+/* "Check the beam": a friend built a length (the right one or a near miss, from the bank); It fits sends his length to THE JUDGE,
+   Fix it opens the keypad and he types the length himself. The page never knows which it is. */
+function check(it) {
+  const o = B.choices(it.lv, it.i, 2) || [], p = $('#panel'); if (!o.length) return panel();
+  const v = o[Math.floor(Math.random() * o.length)], f = FRIENDS[Math.floor(Math.random() * 4)], nm = f[0].toUpperCase() + f.slice(1);
+  p.innerHTML = '<div class="sk-check"><div class="sk-friend sk-still"><img src="/pics/kabc-' + f + '-think.webp" alt=""><span class="sk-says">I built <b>' + esc(v) + '</b>!</span></div>' +
+    '<div class="sk-cbtn"><button class="sk-beam sk-fits" data-c="fits"><b>It fits</b></button><button class="sk-beam sk-fixit" data-c="fix"><b>Fix it</b></button></div></div>';
+  p.querySelector('[data-c="fits"]').onclick = e => { if (!armed) return; inp = v; const sl = $('#slot'); if (sl) sl.textContent = v; e.currentTarget.classList.add('on'); send(); };
+  p.querySelector('[data-c="fix"]').onclick = () => { if (!armed) return; panel(); banner('Type the right length.'); S.speak('Type the right length.'); };
+  setTimeout(() => { if (armed && cur === it) S.speak(nm + ' built ' + v + '. Does it fit?'); }, 1400);
 }
 /* the storm creeps closer while he thinks (tension, never a loss) */
 function stormTick() { MUSIC.check(); if (!R || !armed || R.fix) return; const d = W.storm(true); W.storm(true, d - 0.16);

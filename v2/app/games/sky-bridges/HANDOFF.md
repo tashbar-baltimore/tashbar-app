@@ -78,7 +78,9 @@ HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.
 2. Review 2 asked in LANES (review queue, batch SKY-2G2, 2026-12-16). While it waits (review gate): reviewing MATH-G3 (g3-math, 19 lessons)
    5 at a time. Part 1 done (times1-5, `docs/v2-gallery/reviews/g3-math-b1.json`, notes in docs/v2-all/pieces/math.md).
    Part 2 done (div1, div2, est1, est2, word3: `reviews/g3-math-b2.json`). Part 3 done (frac3a-e, b3). Part 4 done (b4): MATH-G3 fully reviewed.
-   EXACT NEXT STEP: check LANES for SKY-2G2 review results (fix every point); if still waiting, review the oldest queue batch no REV seat has taken; check the inbox for GAMES-SKY-2.
+   Review 2 came back Needs work (REV4); every point that does not wait on art is fixed (card, 'Review 2 fixes'); RE-REVIEW asked (SKY-2G2-FIX).
+   EXACT NEXT STEP: while SKY-2G2-FIX waits: review the oldest queue batch no seat has taken; check the inbox for GAMES-SKY-2;
+   then the next game step: a second new move for chapters 4+ (two gaps at once: pick the gap his beam fits), the island seam at 1366.
    How: read each .js, work every maker for every value it can draw; play with
    `G2ONLY=g3-math/<p>,... G2SHOTS=<dir> node <runner> v2/tests/g2-math-pv.js` (runner: launch chromium, call the module, print oks/fails);
    `STDAUDIT=<f> STDAUDIT_FAST=1 G2ONLY=... node <runner> v2/tests/g2-math-pv.js`, then `python3 docs/v2-all/program/audit.py <f>` and `mk.py`.
