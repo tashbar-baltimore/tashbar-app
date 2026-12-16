@@ -1,0 +1,218 @@
+{
+ "batch": "MATH-G2-FIX (re-review of add1, add4, word1; look at sub2, time1, len1, len2)",
+ "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+ "date": "2026-12-16",
+ "how": "Read the 2L fix commits (14f85b8d, d20bff34, 429aa907, 84ddee47) line by line against the notes in g2-math-rev2-b1/b2.json; worked every new number by hand; played all 7 to Done at 1366 and 390 with misses; rules check run. Replaces the b1/b2 entries for these 7 lessons. Test result: 6 of 7 reach Done at both sizes with 0 fails; time1 fails only the made-things count (test entry not updated).",
+ "lessons": {
+  "add1": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "rereview": true,
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 3
+   },
+   "overall": 4,
+   "verdict": "Needs work (big 1: a false statement)",
+   "answers": "Vans: 32+25 = 57 (no trade), 36+47 = 83, 58+19 = 77 (17 ones), 45+45 = 90 (10 ones, 0 left), 67+28 = 95 (trays reach 9); a wrong Send says how many too few or too many; mixed now has today's skill (a 2-digit add with a trade). WRONG: big2 asks 'Which van has the most?' with 36+47, 58+19, 45+45 and says '45 + 45 = 90: the most!', but the new Siyum van (67 + 28 = 95) has more. A boy who just packed 95 is told 90 is the most.",
+   "missing": [
+    "big2: a false 'most' after the 5th van was added (MISTAKES 5: the story's numbers must match)"
+   ],
+   "change": [
+    "big2: put all five vans in the choices (or make him order them), so 67 + 28 = 95 is the most; or ask 'Which of these three has the most?'"
+   ]
+  },
+  "add4": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "rereview": true,
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 3
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Trucks: 236+148 = 384 (ones trade), 245+178 = 423 (two trades), 352+173 = 525 (tray trade only), 367+256 = 623 (two), 189+511 = 700 (runs on to 700); big2 'most' = 700, true of all five; mixed story why now (a+7) − (b−3) = a − b + 10, matching the story; hookb compares 245 and 178 (look-first). No wrong answer.",
+   "missing": [
+    "big2 lists 3 of the 5 trucks (still right: 700 is the most of all)"
+   ],
+   "change": [
+    "big2: list all five trucks, or have him order them"
+   ]
+  },
+  "word1": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "rereview": true,
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 3
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Cards: 52−34 = 18 (compare), 50−36 = 14 (needs more), 18+12 = 30 (add, no 'more'), 40−15 = 25 (take away, no 'away'), 24+30 = 54 (two batches), 25−17 = 8 (how many he ate); a wrong pile says why from the story; 5 cards then solved; 'need' stories a − b with a > b; no bold clue words in practice, mixed and check. No wrong answer.",
+   "missing": [
+    "card 5 'Zaidy baked 24 rugelach. Then he baked 30. How many did he bake?' can be read as 'how many the second time' (30); it is only sorted, not solved, but the question should say 'in all' or 'altogether'"
+   ],
+   "change": [
+    "card 5: 'How many did he bake altogether?'"
+   ]
+  },
+  "sub2": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "rereview": true,
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 3
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Chain: 965−342 = 623, 623−118 = 505, 505−237 = 268 (across a zero), 268−129 = 139, 139−64 = 75 (break a box); big2 965−75 = 890 = 342+118+237+129+64; hookb asks the trays in 427 (2). No wrong answer.",
+   "missing": [],
+   "change": []
+  },
+  "time1": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "rereview": true,
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 3
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Clocks 8:05, 1:40, 3:55, 12:50, 6:25 (12:50 keeps the hour hand on the 12 side on the geared clock); hookb asks which hand tells the hour (short); a wrong set draws the right clock. No wrong answer.",
+   "missing": [
+    "test kit: time1 FAILS 'the Done screen should show 3 things he made, shows 5' at both sizes: its LESSONS entry in v2/tests/g2-math-pv.js still expects 3 clocks (builder's fix: set it to 5)"
+   ],
+   "change": []
+  },
+  "len1": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "rereview": true,
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 3
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Boxes 7, 10, 4, 9, 12 inches; a wrong cut says too short by (b−L) or a tail of (L−b); big2 7+10+4 = 21 for the first three. No wrong answer.",
+   "missing": [],
+   "change": []
+  },
+  "len2": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "rereview": true,
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 3
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "New teach3: a 7 cm piece from 2 to 9, counted 3..9 = 7 spaces and 9−2 = 7; 'littlest finger' for 1 cm. No wrong answer.",
+   "missing": [],
+   "change": []
+  }
+ }
+}

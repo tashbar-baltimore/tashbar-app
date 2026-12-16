@@ -2,8 +2,7 @@
  "add1": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 1 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-math-rev2-b1.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-math-rev2-fix1.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -11,6 +10,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -67,25 +67,24 @@
  },
  "add4": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 1 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-math-rev2-b1.json: lowest score 1"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "data1": {
   "exceptions": [],
@@ -2235,15 +2234,14 @@
  },
  "len1": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -2253,7 +2251,7 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "len2": {
   "exceptions": [],
@@ -2474,15 +2472,14 @@
  },
  "sub2": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 1 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -2492,19 +2489,18 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "time1": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -2514,13 +2510,12 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "word1": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 1 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-math-rev2-b2.json: lowest score 2"
+   "AIM FOR a picture on every screen: 8 of 14 screens: words only on teach1, teach2, teach3, we3, we4, mixed"
   ],
   "meets": [
    "a hook",
@@ -2528,13 +2523,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "independent review, no score below 3"
   ],
   "ok": false
  },
