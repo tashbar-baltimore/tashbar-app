@@ -1,0 +1,163 @@
+{
+ "batch": "GRAM-G3-A-FIX (grammar g3-1 to g3-5, seat 3L2): re-review of 3L3's GRAM-G3-A notes",
+ "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons; builds Level 1 math)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "supersedes": "grammar-g3-a.json",
+ "how": "Read the fix commit (794bfb11) line by line against every point of grammar-g3-a.json, and re-checked every changed item's answer: each pick with hidden end marks still has exactly one right choice by word order or meaning, each tell-or-ask sort card fits one bin and no card starts with a name, each why matches its item. Grepped all five files for any remaining pick whose choices differ by an end mark (none: the remaining marks are in 'Which question matches?' and 'written right' picks, where every choice has the same mark). Played all five to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails. Looked at g3-5 Level 2 'Which one shows strong feeling?' (no marks) at 1366.",
+ "lessons": {
+  "grammar/g3-1": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons; builds Level 1 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "answers": "Every answer right. Shmuli is gone from the pick-who list (Abba, Eli); the new mixed item (Eli smiled. Eli waved. / Eli smiled and waved.) has one right choice.",
+   "missing": [
+    "Pictures 3: practice and check screens are words and tiles; the cake story shows only as a thumbnail there (as in the first review)."
+   ],
+   "change": [],
+   "upgrade": []
+  },
+  "grammar/g3-2": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons; builds Level 1 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "answers": "Every answer right. Together 4 and check 8 now show both choices without end marks and say so; every tell-or-ask card starts lowercase with no name first (he will, my brother, my cousin, the bunny); \"is, can or will\" replaces \"helper word\" in teach, steps, tap and build.",
+   "missing": [
+    "Pictures 3: practice and check screens are words and tiles; the cake story shows only as a thumbnail there (as in the first review)."
+   ],
+   "change": [],
+   "upgrade": []
+  },
+  "grammar/g3-3": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons; builds Level 1 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "answers": "Every answer right. The mixed Who's right says it once: \"Who joined them right?\".",
+   "missing": [
+    "Pictures 3: practice and check screens are words and tiles; the cake story shows only as a thumbnail there (as in the first review)."
+   ],
+   "change": [],
+   "upgrade": []
+  },
+  "grammar/g3-4": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons; builds Level 1 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "answers": "Every answer right. Teach 2 and the notes now say \"Most of the time, you is not written\"; the two \"What kind?\" picks hide the ? and the why says \"It asks if you can / will\".",
+   "missing": [
+    "Pictures 3: practice and check screens are words and tiles; the cake story shows only as a thumbnail there (as in the first review)."
+   ],
+   "change": [],
+   "upgrade": []
+  },
+  "grammar/g3-5": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons; builds Level 1 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "answers": "Every answer right. Every exclamation/ask/strong-feeling pick and the Who's right now show the sentences without end marks, so word order (How tall the cake is / How tall is the cake) or the words (so hot, huge mess) decide; check 4, 9, 11 the same.",
+   "missing": [
+    "Pictures 3: practice and check screens are words and tiles; the cake story shows only as a thumbnail there (as in the first review)."
+   ],
+   "change": [],
+   "upgrade": [
+    "g3-2 tells him 'The end marks are hidden.'; g3-5's picks do not, so a boy may think the lines are written wrong. Add the same short line to g3-5's say ('Which one is an exclamation? The end marks are hidden.' is 8 words).",
+    "'We made a huge mess' is the only feeling word cue in its pick; a second word that shows feeling (We made a huge mess, oh no) would make it surer."
+   ]
+  }
+ }
+}
