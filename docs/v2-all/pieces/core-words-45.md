@@ -10,7 +10,7 @@ Seat: session_012aQwkz9B1hYghUaQ3RKNTm, 2026-12-16. Pair: seat 1G (Snowline) add
 - Words: hers first; where the source shows only part of her 20, the rest are words of the same pattern, marked "added" in the file's head.
 - Our own sentences (frum life, boys' names, kosher food); pictures only from `art/`.
 
-## Lessons done to unit: none yet
+## Lessons done to unit: Grade 4 Unit 1 (ws1, tested 1366 + 390)
 ## Game levels done to unit: none (seat 1G)
 ## Next
 Batch 1: Grade 4 Units 1-5 (short vowels; long a, e, i, o), tested with `G2ONLY=g4-words/wsN` in `v2/tests/g2-math-pv.js`.
