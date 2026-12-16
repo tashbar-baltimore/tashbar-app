@@ -1,6 +1,6 @@
 # FIX3 HANDOFF (rule 14 everywhere: his eye goes to the point)
 
-Seat FIX3: session_01Ub8m76eSfsGb8Ae9A7Pv6T, from 2026-12-16 17:30 UTC.
+Seat FIX3: session_01Ub8m76eSfsGb8Ae9A7Pv6T, from 2026-12-16 17:30 UTC. **DONE 2026-12-16 20:10 UTC** (all three batches passed, notes fixed); the session moved to 3L2.
 
 ## Done (all pushed to claude/v2-all)
 1. **Word Study openings, Levels 4-5** (g4-words ws1-26, ws28; g5-words ws1-28; 55 units): `hook.pair` (two example sentences,
@@ -52,7 +52,7 @@ Seat FIX3: session_01Ub8m76eSfsGb8Ae9A7Pv6T, from 2026-12-16 17:30 UTC.
 - 2L (g2-g5 math): 7 openings, home lines, eq6, times0. 2L0 (g1-math): home lines. BLEND (stage): `PV.pair` added, nothing else.
 - 3L / 3L2 / 3L3 (grammar maker `gr-unit.js`): teach end line in a 'The point' box; opt-in `vs` (FIX3-B), used in g3-1, g3-2, g3-4, g3-5, g4-6.
 - 2L (math): every `worked()` copy and `G4.worked` end in a `.hpoint` box (FIX3-C). BLEND: `.hpc img` contain (pv.css).
-- Reviews done for others: SW-4-FIX (Pass), L1-MATH-E-FIX (Pass); FIX1-C read as a note (3L reviewed it).
+- Reviews done for others: SW-4-FIX (Pass), L1-MATH-E-FIX (Pass), GRAM-G2-C (Pass, MISTAKES 58-59); FIX1-C read as a note (3L reviewed it).
 
 ## Next (exact)
 1. FIX3-A: Pass (3L); its 2 must-fix and 3 small notes fixed and played (10 OK, 0 fails). Reviewed SW-4-FIX (Pass). Next: FIX3-B waits for review; meanwhile review the next unreviewed batch (never my own); then math teach screens that compare (`worked()` with two models) if any.
