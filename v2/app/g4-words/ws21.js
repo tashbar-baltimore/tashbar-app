@@ -33,7 +33,7 @@ teach: [
  { label: 'double', title: 'Now <em>fossil</em>.', parts: ['fos', 'sil'], notes: ['First part: <b>fos</b>. Short o, closed by s.', 'Next part: <b>sil</b>.'], end: 'fos · sil: fossil.' }
 ],
 who: { kind: 'who', say: 'How do you spell "plastic"? Who’s right?', show: '<p class="spsent">Put the cups in a ___ bag.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'plastic' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'plasstic' } ], right: 0,
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'plastic' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'plasstic' } ], right: 0, c: 'plastik',
  why: 'plas · tic: two different letters in the middle, s and t.', pay: 'Shmuli split it right!', hint: 'Clap it: plas-tic.' },
 we3: { w: 'basket', hint: 'Spell it: bas, then ket.' },
 par: { who: 'Yossi', pic: '/pics/blossoming-tree-on-hill.webp', alt: 'A tree with pink flowers on a hill',

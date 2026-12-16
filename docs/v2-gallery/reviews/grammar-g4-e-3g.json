@@ -1,0 +1,122 @@
+{
+ "batch": "GRAM-G4-E",
+ "reviewer": "3G (session_019CjfB3iZzUBn1XCHhUmSbs), did not build these lessons",
+ "date": "2026-12-16",
+ "how": "Read all five data files line by line; put every pick choice into its blank and every build's tiles into other orders to look for a second right answer (MISTAKES 4, 36, 44); tried each rule against the header's breakers. Played all five to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails. Looked at the g4-24 and g4-23 openings at 390 (pair and point boxes, picture).",
+ "lessons": {
+  "grammar/g4-21": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": [
+    "Small: the skill line says 'I and me' but the lesson teaches he/him, we/us, they/them too: 'I can choose I or me, he or him, we or us.'"
+   ]
+  },
+  "grammar/g4-22": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": [
+    "Small: teach 1 says only 'add -s', but practice has He fixes and He watches (-es). Add one step: 'Ends in s, x, ch, sh? Add -es.'"
+   ]
+  },
+  "grammar/g4-23": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "The sentence never says who owns the thing, so a second choice is also right English (MISTAKES 4): L1 'I found ___ coat on the stairs.' (their coat: he found the boys' coat); check 'We sat in ___ seats.' (their seats); check W 'Reb Shimon opened ___ book.' (our book); L1 'Cody and Dovid fed ___ fish.' (our fish); L1 'We ate ___ lunch' (their); we 'Nosson lost ___ hat.' (our); L1 'Reb Shimon lit ___ lamp.' (our); check 'The boys hung ___ coats up.' (his, one boy's coats); L3 build 'Cody fixed his net.' (their net)."
+   ],
+   "change": [
+    "Name the owner on every 'who owns it' pick and build, the way warm 1 does: '(the coat is his own)', '(the boys own the seats)', or a sentence that fixes it: 'I lost my coat. Then I found ___ coat on the stairs.' Keep the rule: the owner is in the sentence, so only one word fits.",
+    "Mine/ours/theirs items are fine: 'alone at the end' decides them."
+   ]
+  },
+  "grammar/g4-24": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": []
+  },
+  "grammar/g4-25": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "Big step 5 'Add an end with two adjectives': tiles The, dark, sky, was, gray (+ darkly). 'The gray sky was dark.' is right too but only 'The dark sky was gray.' is accepted (no alt). Add alt: ['The gray sky was dark.']."
+   ],
+   "change": [
+    "Small: oops sentence 'The tall boy ran fast.': fast after ran is not about a noun, so good; but say so in the why ('fast tells how he ran'), or he may think fast is an adjective he missed."
+   ]
+  }
+ },
+ "upgrade": "g4-24 and g4-21 are strong: every blank is decided by the sentence. The Switch Yard lines for these five (GRAM.L04.20-24) do not exist yet: the lessons show Coming soon (seat 3G batch 4)."
+}

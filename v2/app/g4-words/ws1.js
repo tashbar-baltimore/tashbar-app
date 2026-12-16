@@ -38,7 +38,7 @@ teach: [
  { label: 'ea = short e', title: 'Now <em>wealth</em>.', parts: ['w', 'ea', 'l', 'th'], notes: ['/w/. Write <b>w</b>.', 'Short e. In this word it is spelled <b>ea</b>.', '/l/. Write <b>l</b>.', '/th/. Two letters, one sound. Write <b>th</b>.'], end: 'The team ea can say short e: wealth, like head and bread.' }
 ],
 who: { kind: 'who', say: 'How do you spell "build"? Who’s right?', show: '<p class="spsent">Let’s ___ a sukkah in the yard.</p>',
- opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'bild' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'build' } ], right: 1,
+ opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'bild' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'build' } ], right: 1, c: 'biuld',
  why: 'Build has a tricky short i: <b>ui</b>. Spell it b · ui · l · d: <b>build</b>.', pay: 'Dovid knew the ui!', hint: 'This short i hides in two letters.' },
 we3: { w: 'shelf', hint: 'Spell it: sh, then short e, then l and f.' },
 par: { who: 'Naftali', pic: '/pics/core-math-pv0401-today.webp', alt: 'A boy by a long shelf of seforim',

@@ -36,7 +36,7 @@ teach: [
  { label: 'u + e: cruel', title: 'Now <em>cruel</em>.', parts: ['cru', 'el'], notes: ['<b>cru</b>: u says /oo/.', '<b>el</b>: the e says its own sound.'], end: 'cru · el: cruel.' }
 ],
 who: { kind: 'who', say: 'How do you spell "diet"? Who’s right?', show: '<p class="spsent">Fruit is part of a healthy ___.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'diet' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'dyet' } ], right: 0,
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'diet' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'dyet' } ], right: 0, c: 'diat',
  why: 'di · et: two vowels, two parts. <b>Diet</b>.', pay: 'Shmuli split the vowels!', hint: 'Clap it: di-et.' },
 we3: { w: 'piano', hint: 'Spell it: pi, then an, then o.' },
 par: { who: 'Yehuda', pic: '/pics/core-c45-b2-ch8-wide.webp', alt: 'A ranger with his radio',

@@ -165,6 +165,14 @@
     /* HoS 2026-12-16: "can a kid just tap one, and then if it's wrong, taps the other one ... How do we know that he knows it?"
        A two-choice opening can be guessed, so it becomes "tap every word with ..." from up to 6 of the unit's words
        (up to 3 right, 3 from the other bins); he must find all of them and no others. */
+    /* Who's right? with a third speller (RULES 12, MISTAKES 56): who.c is a second, different misspelling; a cast boy not already on the screen says it, in a random place */
+    var whoAsk = function () {
+      var w = C.who; if (!w || !w.c || w.opts.length > 2) return w;
+      var used = w.opts.map(function (o) { return o.name; }), name = ['Naftali', 'Chaim', 'Eli', 'Avi', 'Shmuli', 'Dovid'].filter(function (x) { return used.indexOf(x) < 0; })[0];
+      var opts = w.opts.slice(), at = Math.floor(Math.random() * 3), right = w.right;
+      opts.splice(at, 0, { name: name, pic: '/pics/core-f-cast-' + name.toLowerCase() + '.webp', say: w.c }); if (at <= right) right++;
+      var o = {}; for (var k in w) o[k] = w[k]; o.opts = opts; o.right = right; return o;
+    };
     var hookAsk = function () {
       var hb = C.hookb, G = C.groups || [];
       if (!hb || hb.kind !== 'pick' || (hb.opts || []).length > 2 || G.length < 2) return hb;
@@ -186,7 +194,7 @@
     };
     C.teach.forEach(function (t, i) { S.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Learn: ' + t.label, run: function (sc) { boxes(sc, t); } }); });
     S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = [C.sortHint, false]; PV.ask(sc, sortItem(4), 'learn', PV.go); } });
-    S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = [C.who.hint, true]; PV.ask(sc, C.who, 'learn', PV.go); } });
+    S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = [C.who.hint, true]; PV.ask(sc, whoAsk(), 'learn', PV.go); } });
     S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = [C.we3.hint, true]; PV.ask(sc, spellHear(C.we3.w), 'learn', PV.go); } });
     S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Rhymes end the same.', true]; PV.ask(sc, rhyme(1), 'learn', PV.go); } });
     S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });

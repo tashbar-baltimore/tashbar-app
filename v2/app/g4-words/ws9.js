@@ -33,7 +33,7 @@ teach: [
  { label: 'guard', title: 'Now <em>guard</em>.', parts: ['g', 'u', 'ar', 'd'], notes: ['/g/. Write <b>g</b>.', 'A silent <b>u</b>. You don\u2019t hear it!', '/\u00e4r/. Write <b>ar</b>.', '/d/. Write <b>d</b>.'], end: 'Spell it g, silent u, ar, d: guard.' }
 ],
 who: { kind: 'who', say: 'How do you spell "morning"? Who\u2019s right?', show: '<p class="spsent">We daven Shacharis in the ___.</p>',
- opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'moring' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'morning' } ], right: 1,
+ opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'moring' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'morning' } ], right: 1, c: 'morrning',
  why: 'Say it in parts: <b>morn</b> \u00b7 <b>ing</b>. Don\u2019t lose the n! <b>Morning</b>.', pay: 'Shmuli kept morn!', hint: 'Clap it: morn-ing.' },
 we3: { w: 'fort', hint: 'Spell it: f, then or, then t.' },
 par: { who: 'Avrumi', pic: '/pics/core-c45-b2-ch3.webp', alt: 'Two boys in the rain',

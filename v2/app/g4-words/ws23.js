@@ -34,7 +34,7 @@ teach: [
  { label: 'oa', title: 'Now <em>oatmeal</em>.', parts: ['oa', 't', 'm', 'ea', 'l'], notes: ['Long o. The team <b>oa</b>.', '/t/. Write <b>t</b>.', '/m/. Write <b>m</b>.', 'Long e. The team <b>ea</b>.', '/l/. Write <b>l</b>.'], end: 'oat · meal: two teams!' }
 ],
 who: { kind: 'who', say: 'How do you spell "sleeve"? Who’s right?', show: '<p class="spsent">I rolled up my ___.</p>',
- opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'sleeve' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'sleve' } ], right: 0,
+ opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'sleeve' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'sleve' } ], right: 0, c: 'sleave',
  why: 'Long e is the team <b>ee</b>. A word can’t end in v, so add e: <b>sleeve</b>.', pay: 'Chaim used ee!', hint: 'Which team says long e here?' },
 we3: { w: 'coach', hint: 'Spell it: c, then oa, then ch.' },
 par: { who: 'Mendy', pic: '/pics/bullfrog.webp', alt: 'A bullfrog by a pond',

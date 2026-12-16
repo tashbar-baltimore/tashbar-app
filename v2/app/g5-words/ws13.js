@@ -36,7 +36,7 @@ teach: [
  { label: 'ou', title: 'Now <em>southern</em>.', parts: ['south', 'ern'], notes: ['First part: <b>south</b>. Say it slowly: south · ern.', 'In southern, ou says short u. Tricky!'], end: 'south · ern: southern.' }
 ],
 who: { kind: 'who', say: 'How do you spell "grouchy"? Who’s right?', show: '<p class="spsent">He was ___ because he was tired.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'growchy' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'grouchy' } ], right: 1,
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'growchy' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'grouchy' } ], right: 1, c: 'grouchey',
  why: 'grouch · y: the team is <b>ou</b>. <b>Grouchy</b>.', pay: 'Dovid used ou!', hint: 'Think of the word grouch.' },
 we3: { w: 'fairground', hint: 'Fair, then ground. Two teams!' },
 par: { who: 'Yehuda', pic: '/pics/animal-prints-in-concrete.webp', alt: 'Animal footprints in a sidewalk',
