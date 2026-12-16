@@ -12,13 +12,14 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  const LI = vp.width>1000 ? 3 : 14; await p.evaluate(i=>{ window.__kriah.K.S.course={at:i}; }, LI);   // 1366: Kometz with Mem and Shin (the first letter lesson); 390: the Fortress gate (the end of a land)
  await p.click(vp.width>1000?'.kkdoor[data-door=read]':'.kkdock [data-door=read]',{force:true});
  await p.waitForSelector('.qgo.in',{timeout:20000}); ok(/Fortress/i.test(await p.textContent('.qbanner')), vp.width+': the lesson opens in its castle');
- const seen=new Set(); let slipped=false, chest=0, reads=0;
+ const seen=new Set(); let slipped=false, twin='', slips=0, chest=0, reads=0;
  for(let k=0;k<300;k++){
   const st=await p.evaluate(()=>{const q=document.querySelector('.qcard.in:not(.out):not(.won)'),r=q&&q.getBoundingClientRect();return {cls:q?q.className:'',orb:!!document.querySelector('.qorb:not(.on)'),ok:!!document.querySelector('.qadult:not([hidden]) .qok'),go:document.querySelector('.qgo.in:not([disabled])')?document.querySelector('.qgo').textContent:'',
    fits:!r||(r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight)}});
   st.cls.split(' ').forEach(c=>seen.add(c)); if(!st.fits) seen.add('OFFSCREEN');
   if(st.orb){ for(let i=0;i<3;i++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(60);} await p.waitForTimeout(700); continue; }
-  if(st.ok){ reads++; const no=!slipped&&reads===3; await p.click(no?'.qno':'.qok',{force:true}); if(no) slipped=true; await p.waitForTimeout(no?900:850); continue; }
+  const tw=await p.$('[data-tw]:not([data-tw=""])'); if(tw){ if(!twin) await p.screenshot({path:out+'/course-twin-'+vp.width+'.png'}); twin=await tw.getAttribute('data-tw'); await tw.click({force:true}); await p.waitForTimeout(900); continue; }
+  if(st.ok){ reads++; const no=(!slipped&&reads===3)||(slipped&&!twin&&slips<4&&reads%4===0&&!/check/.test(st.cls)); await p.click(no?'.qno':'.qok',{force:true}); if(no){ slipped=true; slips++; } await p.waitForTimeout(no?900:850); continue; }
   if(st.go){ if(/courtyard/.test(st.go)) break; await p.click('.qgo',{force:true}); await p.waitForTimeout(450); continue; }
   await p.waitForTimeout(250); }
  chest=+(await p.textContent('.qchest b'));
@@ -31,6 +32,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  ok(chest>=4, vp.width+': right answers fill his chest ('+chest+')');
  ok((await p.$$('.qstars i.on')).length>=2, vp.width+': stars at the end');
  ok(await p.evaluate(()=>Object.values(window.__kriah.K.S.items).some(x=>x.h.some(h=>h.mode==='course'))), vp.width+': his lesson answers reach the gap finder');
+ if(twin) ok(await p.evaluate(c=>Object.values(window.__kriah.K.S.items).some(x=>x.h.some(h=>h.code===c)), twin), vp.width+': the grown-up taps which look-alike he said, and the gap finder has it ('+twin+')');
  ok(await p.evaluate(()=>window.__kriah.K.S.course.at)===LI+1, vp.width+': passing moves him to the next lesson');
  await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000});
  ok((LI===3?/Lamed/:/Pasach/).test(await p.textContent('.kkdoor[data-door=read]')), vp.width+': the golden door now names the next lesson');

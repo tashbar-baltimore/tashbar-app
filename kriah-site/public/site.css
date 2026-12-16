@@ -631,3 +631,5 @@ body.inkk{overflow:hidden}
  .qgo,.qgo.in{right:12px;left:auto;bottom:128px;transform:none;padding:12px 26px;font-size:20px}.qgo.gone{transform:scale(1.2)}
 }
 @media (max-width:760px){.qadult{width:94vw;flex-wrap:nowrap;gap:10px;justify-content:space-between}.qok,.qno{white-space:nowrap;padding:8px 14px;font-size:16px}.qbtns{flex:none}}
+
+.qadult .qbtns:has([data-tw]){flex-wrap:wrap;justify-content:center}

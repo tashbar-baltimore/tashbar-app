@@ -253,8 +253,11 @@ Work order (each step committed and pushed when it works; the preview updated at
     play-local passes in full after items 11-13 (incl. the new checks). [done]
 14. play-cloud passes (29). Course answers reach the gap finder: a lesson item that is also in the checkup's bank (same
     letters and nekudos) is recorded with mode 'course' (app.js startCourse record()). Test: play-course. [done]
-NEXT (FRONT seat), exact next step: republish the preview; then the slip in a lesson could ask the grown-up "What did he
-say?" with the look-alike (as the checkup does: TWIN codes) so the gap finder sees mix-ups, not only "Not yet".
+15. A slip in a lesson asks the grown-up "What did he say?" with the look-alikes (Pasach for Kometz, Beis for Kaf ...) and
+   "Something else"; the choice is saved with TWIN/NTWIN codes, as in the checkup, so the gap finder sees the mix-up.
+   play-course checks it (390: NTWIN:kometz|pasach).
+NEXT (FRONT seat), exact next step: republish the preview; then the Map door: show the 9 lands with his castles (the
+course road), not the old step list.
 Spoken models wait on the rebbe's recordings. Going live waits on the HoS's look at the preview.
 Going live waits on the HoS's look at the preview (no pull request until then).
 Notes: the checkup is now only in the grown-ups' screen ([data-go=check]); the course starts every boy at the Garden of Sounds

@@ -130,8 +130,10 @@ async function startCourse(){
   else Voice.on = false;
   app.innerHTML = ''; const back = () => { Voice.cancel(); Voice.on = false; save(true); court(); };
   const norm = x => String(x||'').normalize('NFC'), byShow = {}; K.BANK.forEach(i=>{ const k=norm(i.show); if(!byShow[k]) byShow[k]=i.id; });
-  const record = (it, ok, ms) => { const id = byShow[norm(it.show)]; if(id) K.record(id, ok, ok?null:'WRONG', Math.round(ms), today(), 'course'); };   // the same item in the checkup's bank: the gap finder sees it
-  window.KriahQuest.play({S:K.S, day:today(), name:who||'', record, save:n=>save(n), start:it=>Voice.start(it), clip:(it,m)=>keepClip(it,m), onDone:back, onStop:back});
+  const record = (it, ok, ms, code) => { const id = byShow[norm(it.show)]; if(id) K.record(id, ok, ok?null:(code||'WRONG'), Math.round(ms), today(), 'course'); };
+  const twins = it => { const i = K.ITEM[byShow[norm(it.show)]]; if(!i) return [];   // the look-alikes he might have said, in the checkup's words
+    return i.parts.flatMap(p=>twinsOf(p).map(t=>({code:'TWIN:'+key(p,t.o), label:esc(t.o)}))).concat(i.neks.flatMap(k=>ntwinsOf(k).map(t=>({code:'NTWIN:'+key(k,t.o), label:esc(N[t.o].n)})))).slice(0,3); };   // the same item in the checkup's bank: the gap finder sees it
+  window.KriahQuest.play({S:K.S, day:today(), name:who||'', record, twins, save:n=>save(n), start:it=>Voice.start(it), clip:(it,m)=>keepClip(it,m), onDone:back, onStop:back});
 }
 function nextSection(){ // checkup: move on, skipping a section whose foundation was mostly wrong
  while(++RUN.si<RUN.secs.length){ const s=RUN.secs[RUN.si]; if(!s.need||K.sectionOk(s.need)){ RUN.q=s.items.map(id=>({id})); RUN.i=0; return true; } RUN.total-=s.items.length; }
