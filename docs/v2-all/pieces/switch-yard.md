@@ -78,3 +78,5 @@ File `docs/v2-gallery/reviews/switch-yard-2l.json`. Golden cars, the express (S 
 
 ## Review 3 (2L): fixes pass; look waits on GAME-E3-2
 Fixed after: the boy stands clear of the lever balls on a phone; "On time." never splits; a golden-car banner waits for a streak banner. `node v2/tests/switch-yard.js` all green.
+
+**Note from REV4 (BLEND-2 review, 2026-12-16):** P1 "One or Many" only asks whether a noun is one or many, but its `also` includes GRAM.L04.08 (Level 4: spell plurals -s, -es, -ies, -ves) and GRAM.L05.12; a Level 4 boy who finishes that lesson gets a game that never makes him spell a plural. Not an exact fit: drop those codes from P1 (check GRAM.L03.14 the same way) until a plural-spelling line exists. Review: `docs/v2-gallery/reviews/blend-2-rev4.json`.
