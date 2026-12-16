@@ -14,7 +14,7 @@
   var why = function (h, m) { return m === 0 ? 'The long hand is on 12. The short hand is on ' + h + ': <b>' + T(h, 0) + '</b>.'
     : 'The long hand is on 6: 30 minutes. The short hand is just past ' + h + ': <b>' + T(h, 30) + '</b>.'; };
   var read = function (h, m, say) { return { kind: 'tread', h: h, m: m, n: T(h, m), mins: [0, 30], say: say || 'What time is it?', short: 'read ' + T(h, m), why: why(h, m) }; };
-  var set = function (h, m, say) { return { kind: 'tset', h: h, m: m, n: T(h, m), sh: 12, sm: 0, step: 30, noRing: true, say: say || 'Set the clock to <em>' + T(h, m) + '</em>.', short: 'set ' + T(h, m), why: why(h, m) }; };
+  var set = function (h, m, say) { return { kind: 'tset', h: h, m: m, n: T(h, m), sh: 12, sm: 0, step: 30, noRing: true, names: ['Long hand', 'Short hand'], say: say || 'Set the clock to <em>' + T(h, m) + '</em>.', short: 'set ' + T(h, m), why: why(h, m) }; };
   /* which time does the clock show? the right one, the half/hour swap, and the next hour */
   var pick = function (h, m) { return G4.shuf({ kind: 'pick', say: 'Which time does the clock show?', show: CK(h, m), opts: [T(h, m), T(h, 30 - m), T(nx(h), m)], right: 0, n: T(h, m), short: 'which ' + T(h, m), why: why(h, m) }); };
   var I = {
@@ -64,7 +64,7 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Long hand on 6: half past.', true]; PV.ask(sc, read(6, 30), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* Shmuli's day: five clocks to set */
-  var ORD = [[7, 0, 'He wakes up at 7:00.'], [7, 30, 'He eats toast at 7:30.'], [9, 0, 'Cheder starts at 9:00.'], [12, 30, 'Lunch is at 12:30.'], [4, 30, 'He shows Zeidy at 4:30.']], oi = 0;
+  var ORD = [[6, 30, 'He wakes up at 6:30.'], [7, 0, 'He eats toast at 7:00.'], [9, 0, 'Cheder starts at 9:00.'], [12, 30, 'Lunch is at 12:30.'], [4, 30, 'He shows Zeidy at 4:30.']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Shmuli\'s day', run: function bigRun(sc) {
     var o = ORD[oi], hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Set the five clocks of Shmuli\'s day.'); window.__big = { ask: true }; STAGE.item();
     var it = set(o[0], o[1], o[2] + ' Set it.'); it.pay = T(o[0], o[1]) + '!';

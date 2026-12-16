@@ -499,6 +499,7 @@
     if (it.kind === 'nline') {   /* Level 1 (seat 2L0): count on or back on a number line of 11 numbers. it.from is gold; he taps each number
        he lands on, one hop at a time (it.by hops; minus counts back). Tapping the start again, or skipping a number, is a miss. */
       var top = Math.max(it.from, it.from + it.by), bot = Math.min(it.from, it.from + it.by), lo = Math.max(0, Math.min(bot - 2, top + 2 - 10)), nat = 0, hits = [];
+      if (it.max != null && lo + 10 > it.max) lo = Math.max(0, it.max - 10);   /* it.max: the strip never shows a number past it (count back within 20) */
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="nl" id="nl"></div><div class="nlh">' + (quiet ? '' : 'Tap where each hop lands.') + '</div>');
       var drawL = function () { var h = ''; for (var v = lo; v < lo + 11; v++) { var hi = hits.indexOf(v);
           h += '<button class="nlb' + (v === it.from ? ' st' : '') + (hi >= 0 ? ' hit' : '') + '" data-nl="' + v + '"' + (hi >= 0 ? ' data-h="' + (hi + 1) + '"' : '') + '>' + v + '</button>'; }
@@ -549,8 +550,8 @@
     if (it.kind === 'tset') {   /* set the clock: move the hands to a time */
       var ch = it.sh || 12, cm = it.sm || 0;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div id="ck"></div><div>' +
-        '<div class="tset"><b>Minute hand</b><button class="trade" data-mv="-' + (it.step || 5) + '">− ' + (it.step || 5) + ' min</button><button class="trade" data-mv="' + (it.step || 5) + '">+ ' + (it.step || 5) + ' min</button></div>' +
-        '<div class="tset"><b>Hour hand</b><button class="trade" data-hv="-1">− 1 hour</button><button class="trade" data-hv="1">+ 1 hour</button></div>' +
+        '<div class="tset"><b>' + (it.names ? it.names[0] : 'Minute hand') + '</b><button class="trade" data-mv="-' + (it.step || 5) + '">− ' + (it.step === 30 ? 'half hour' : (it.step || 5) + ' min') + '</button><button class="trade" data-mv="' + (it.step || 5) + '">+ ' + (it.step === 30 ? 'half hour' : (it.step || 5) + ' min') + '</button></div>' +
+        '<div class="tset"><b>' + (it.names ? it.names[1] : 'Hour hand') + '</b><button class="trade" data-hv="-1">− 1 hour</button><button class="trade" data-hv="1">+ 1 hour</button></div>' +
         '<div style="text-align:right;margin-top:12px"><button class="trade" id="tck" style="font-size:22px;padding:12px 26px">Check</button></div></div></div>');
       var drawC = function () { $('#ck').innerHTML = PV.clock(ch, cm, { ring: !quiet && !it.noRing }); };
       $$('[data-mv]').forEach(function (b) { b.onclick = function () { cm += +b.dataset.mv; if (cm >= 60) { cm -= 60; ch = ch % 12 + 1; } if (cm < 0) { cm += 60; ch = ch === 1 ? 12 : ch - 1; } STAGE.tone([[600, .03, .05, 'sine']]); drawC(); }; });

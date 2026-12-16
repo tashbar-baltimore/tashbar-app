@@ -110,3 +110,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - The Builders' Yard has a Level 1 chapter, The Little Yard (count on by 1 and 10, tens and ones, add tens and ones): the Level 1 place-value lessons now open it instead of "Coming soon" (waits on its review, YARD-2). Real people in the Yard still wait on art order GAME-E5-2.
 - WS-G1-C passed review (REV3): Level 1 Word Study ws11-15, long vowels and ar/or, 0 wrong answers.
 - Small notes left: the long-e hook marks the word 'bell'; the ar/or sort never sorts or.
+- Level 1 Math lessons 11-13 passed review (L1-MATH-C): count back 1, 2 or 3 on a number line, tell time to the hour and half hour, make a ten to add (g1-math cback, clock, ten).
+- Waits on 2G: no game practices telling time yet (clock).
