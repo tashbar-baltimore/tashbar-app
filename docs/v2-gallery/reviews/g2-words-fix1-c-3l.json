@@ -1,0 +1,137 @@
+{
+ "batch": "FIX1-C (rule 11 and true rules in g2-words ws12 .. ws15; seat FIX1)",
+ "reviewer": "independent (seat 3L, session_01Ub8m74h9axfV2c3gspcyAs; built none of these; builds Level 2 grammar)",
+ "date": "2026-12-16",
+ "kind": "lesson re-review",
+ "supersedes": [
+  "g2-words.json"
+ ],
+ "how": "Read the live data of ws12-ws15 (groups, SENT, CLUE, RHY, hook, hookb, teach notes and ends, Who's right?, we3, the note to fix and its six fixes, oops, warm, review, heart, done) and the maker's heart-word line (ws-unit.js spellWhy: '<w> is a heart word: it does not follow the rules'). Tried every SENT blank against the unit's ten words; every rhyme answer and decoy said aloud; every rule line checked against 5 common words (MISTAKES 1); every heart word said by the rules (MISTAKES 2). decodable.py: 0 READS in Units 12-15; focus.py: no flags. Played ws12-ws15 to Done at 1366 (3 stars) and 390 with misses (2 stars): 8 OK, 0 fails. Looked at the ws15 opening at 390 (pair big, point in its box) and the ws12 note to fix at 1366.",
+ "lessons": {
+  "g2-words/ws12": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 2,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Needs work: two false teaching lines (NEVER BEND 1)",
+   "wrong_answers": [],
+   "answers": "Every blank, rhyme, sort word, fix and oops choice right; no blank fits a second unit word; rhymes night/my/pie/kind/why right with true decoys.",
+   "missing": [
+    "Heart words begin, those, apart follow the rules (be-gin; th-o_e-s like home; a-part with ar from Level 1), but on a miss the maker says '<w> is a heart word: it does not follow the rules' (MISTAKES 2).",
+    "Who's right? why: 'In a short word, y at the end says long i: dry, my.' Day, boy, key, toy are short words whose end y does not say long i (teach 2 rightly says 'often'). Make it 'After a consonant at the end of a short word, y often says long i: dry, my.'"
+   ],
+   "change": [
+    "heart: only true heart words (or [] as the maker allows); begin, those, apart may stay as review words.",
+    "The Who's right? why as above.",
+    "Keep the rest."
+   ],
+   "upgrade": []
+  },
+  "g2-words/ws13": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (one small words note)",
+   "wrong_answers": [],
+   "answers": "Every blank, rhyme (boat, snow, go, cold, post), sort word, fix and oops choice right. 'o before ld says long o' holds (old, bold, gold, hold, sold, told); most is taught by heart in teach 3.",
+   "missing": [],
+   "change": [
+    "Small: the Who's right? why says the same line twice ('Long o at the end is often ow. show. Long o at the end: often ow.'): keep one.",
+    "Small: the cast is spelled Zaidy here (opening and note) and Zeidy in grammar and math; one spelling across 2.0 (the HoS's cast notes decide; decodable.py already knows zaidy)."
+   ],
+   "upgrade": []
+  },
+  "g2-words/ws14": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Needs work: a false heart word (NEVER BEND 1)",
+   "wrong_answers": [],
+   "answers": "Every blank, rhyme (see, feed, peas, lean, brief), sort word, fix and oops choice right. 'y at the end of a two-part word often says long e' and 'ea often says long e' hold with 'often'.",
+   "missing": [
+    "Heart word 'after' follows the rules (af-ter, er from Level 1); the maker tells him it 'does not follow the rules' (MISTAKES 2). every and special are true heart words."
+   ],
+   "change": [
+    "Drop 'after' from heart (a review word is fine).",
+    "Small: the Who's right? why says the same line twice; keep one.",
+    "Keep the rest."
+   ],
+   "upgrade": []
+  },
+  "g2-words/ws15": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Needs work: a false heart word (NEVER BEND 1)",
+   "wrong_answers": [],
+   "answers": "Every blank, sort word, fix and oops choice right. Rhymes right; one decoy is close: 'new' offers menu, whose end (men-u, /nyoo/) sounds like new to a 7-year-old.",
+   "missing": [
+    "Heart word 'began' follows the rules (be-gan, like begin); the maker says it 'does not follow the rules' (MISTAKES 2). come and give are true heart words.",
+    "Teach 3 note '/k/ at the end of a long word: often c.' uses 'long word' for a two-part word (MISTAKES 9): 'at the end of a two-part word'."
+   ],
+   "change": [
+    "Drop 'began' from heart.",
+    "Rhyme 'new': swap the decoy menu for cube; 'new' and 'dew' ask for the same two words (few, mew): give one of them another pair (e.g. 'blue: clue, cues' is taken; 'stew: few, new' with new as the rhyme word changed).",
+    "'long word' to 'two-part word' in teach 3, and the Who's right? why once, not twice."
+   ],
+   "upgrade": [
+    "Optional: 'In fuel, long u is spelled ue' (oops why); fuel is fu-el, two parts. 'Fuel has u, then e.' is safer."
+   ]
+  }
+ }
+}
