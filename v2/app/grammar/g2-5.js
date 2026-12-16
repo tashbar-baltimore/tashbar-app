@@ -11,7 +11,7 @@ GRU({
   photos: [['/pics/g1-sukkah-p2.webp', 'Shmuli hangs a paper chain in the sukkah'], ['/pics/g1-sukkah-p8.webp', 'Eli laughs as a drop of rain lands on his kippah'], ['/pics/g1-sukkah-p3.webp', 'Shmuli, Eli and Abba run through the rain with a box']],
   hook: { label: 'What did he do?', title: 'What did he do?',
     pic: '/pics/g1-sukkah-p8.webp', alt: 'Eli laughs with his hands out as a drop of rain splashes on his kippah',
-    pair: [{ text: 'Eli <b>laughed at the rain</b>.' }, { text: 'Abba <b>carried the soup</b>.' }], point: 'The predicate tells what the subject does.',
+    pair: [{ text: 'Eli <b>laughed at the rain</b>.' }, { text: 'Abba <b>carried the soup</b>.' }], point: 'The predicate tells what the subject does or is.',
     lines: ['<b>Eli laughed at the rain.</b>', 'Who? <b>Eli</b>, the subject.', 'What did he do? <b>laughed at the rain</b>. That is the <b>predicate</b>.'] },
   hookb: T('Eli laughed at the rain.', ['laughed', 'at', 'the', 'rain'], 'Tap what Eli did.', 'What did Eli do? <b>laughed at the rain</b>. That is the predicate.', { pay: 'You found what he did!' }),
   warm: [
