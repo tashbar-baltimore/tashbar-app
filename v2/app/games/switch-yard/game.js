@@ -326,7 +326,9 @@
     p4: { text: 'Twin cars: the same word can come back with a new job.' }, p5: { text: 'Empty siding: win back every car you missed.' },
     /* the Level 2 lines (review SW-1-FIX): each chapter has its own twist too */
     q1: { text: 'Golden cars: get them right the first time. The express comes at 6 in a row.', streak: 6, done: 'The express is through!', gold: true },
-    q2: { text: 'Golden cars: get them right the first time. Missed cars wait on the siding: win them back.', gold: true, siding: true } };
+    q2: { text: 'Golden cars: get them right the first time. Missed cars wait on the siding: win them back.', gold: true, siding: true },
+    /* the Level 4 lines (seat 3G, 2026-12-16): golden cars, the siding, and the night express at 8 in a row */
+    q4: { text: 'Night run: golden cars, the siding, and the night express at 8 in a row.', streak: 8, done: 'The night express is through!', gold: true, siding: true } };
   function goal() { return R ? GOAL[B.level(R.lv).ch] || {} : {}; }
   function sidingOn() { return R && (B.level(R.lv).ch === 'p5' || !!goal().siding); }
   /* ---------- 3. before a line: How to do it (the lesson's steps and one worked car) ---------- */
@@ -369,7 +371,7 @@
   function cardHtml(it, revealed) {
     var t = esc(it.text), mark = function (s) { return s.replace(/\*([^*]+)\*/, '<mark>$1</mark>'); };
     if (revealed) t = esc(revealed);
-    else if (it.op === 'ask' || it.op === 'cmd') t = t + '<span class="sw-endbox" aria-label="end mark missing"></span>';
+    else if (it.op === 'ask' || it.op === 'cmd' || it.op === 'kind4') t = t + '<span class="sw-endbox" aria-label="end mark missing"></span>';
     else if (it.pair && it.op !== 'find') t = t.replace('_', '<span class="sw-gap" aria-label="gap"></span>');
     return '<div class="sw-q' + (it.text.length > 34 ? ' long' : '') + '">' + mark(t) + '</div>';
   }
@@ -400,6 +402,7 @@
   function revealText(it, right) {
     if (it.op === 'ask') return it.text + (right === 'Question' ? '?' : '.');
     if (it.op === 'cmd') return it.text + (right === 'Exclamation' ? '!' : '.');
+    if (it.op === 'kind4') return it.text + (right === 'Question' ? '?' : right === 'Exclamation' ? '!' : '.');
     if (it.op === 'cap' && right === 'Proper noun') return it.text.replace(/\*([^*]+)\*/, function (m, w) { return '*' + w.charAt(0).toUpperCase() + w.slice(1) + '*'; });
     var rv = B.reveal(it.lv, it.i); return rv.whole || '';
   }

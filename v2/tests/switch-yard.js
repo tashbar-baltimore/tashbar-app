@@ -99,11 +99,11 @@ module.exports = async function (browser) {
     else out.oks.push('Switch Yard 1366x768: from the lesson (GRAM.L02.01) ' + r.cars + ' cars with ' + r.missed + ' misses and ' + r.golds + ' golden cars to the end card (' + stars + ' stars), back to the lesson');
     await ctx.close();
   } catch (e) { out.fails.push('Switch Yard 1366: ' + String(e).slice(0, 200)); }
-  for (const lv of ['S5', 'E10', 'J3']) {
+  for (const lv of ['S5', 'E10', 'J3', 'K4', 'SS4', 'CX4', 'PL4']) {
     try {
       const { ctx, f, errs } = await open(390, 844, 'http://v2.test/games/switch-yard/index.html?lv=' + lv);
       await f.waitForSelector('.sw-intro #go'); await f.click('.sw-intro #go');
-      const r = await play(f, '390 ' + lv, [0], 4);
+      const r = await play(f, '390 ' + lv, [0], lv === 'J3' ? 6 : 4);   /* J3's twin cars can each push the car that comes back one place later */
       const n = await f.$$eval('.sw-lv', x => x.length);
       if (errs.length) out.fails.push('Switch Yard 390 ' + lv + ': page errors: ' + errs.slice(0, 3).join(' | '));
       else out.oks.push('Switch Yard 390x844 ' + lv + ': ' + r.cars + ' cars with a miss, ' + n + ' levers');
