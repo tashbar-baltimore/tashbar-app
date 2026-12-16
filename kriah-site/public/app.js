@@ -194,10 +194,13 @@ function fixIt(it, code, done){
 /* every 8 answers he gets up and moves (kids with gaps and ADHD do not sit still long), then the next one comes down */
 function next(){ if(RUN && RUN.n%8===0 && RUN.i<RUN.q.length){ const b=Stage.breakTime(RUN.n/8, ()=>{ if(RUN) show(); }); RUN.stop=b.stop; return; } show(); }
 /* Catch the letter: solo, because it trains telling two look-alikes apart by their shape; nobody needs to hear him.
-   It takes the pair he mixes up most (from his practice), else a pair of letters he has met. It is not counted as reading. */
+   It takes the pair he mixes up most (letters or nekudos, from his practice), else a pair of letters he has met. It is not counted as reading. */
 function catchPair(){
-  const cnt={}; Object.values(K.S.items||{}).forEach(s=>(s.h||[]).forEach(x=>{ if(x.code&&x.code.startsWith('TWIN:')){ const k=x.code.slice(5); cnt[k]=(cnt[k]||0)+1; } }));
-  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]; let pr=top?top[0].split('|'):null;
+  const cnt={}; Object.values(K.S.items||{}).forEach(s=>(s.h||[]).forEach(x=>{ if(x.code&&/^N?TWIN:/.test(x.code)) cnt[x.code]=(cnt[x.code]||0)+1; }));
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+  if(top && top[0].startsWith('NTWIN:')){ const [a,b]=top[0].slice(6).split('|'), tw=ntwinsOf(a).find(x=>x.o===b);   // a nekudah pair: shown under a plain Mem (מָ, מַ)
+    if(N[a]&&N[b]) return {pair:[a,b].map(k=>k==='shuruk'?'מוּ':'מ'+N[k].m), cue:tw?tw.cue:''}; }
+  let pr=top&&top[0].startsWith('TWIN:')?top[0].slice(5).split('|'):null;
   if(!pr){ const met=K.BANK.filter(i=>i.step==='let'&&K.S.items[i.id]&&K.S.items[i.id].h.length).map(i=>i.show);
     for(const c of met){ const o=twinsOf(c).find(x=>met.includes(x.o)); if(o){ pr=[c,o.o]; break; } } }
   pr=pr||['ב','כ']; const tw=twinsOf(pr[0]).find(x=>x.o===pr[1]);
