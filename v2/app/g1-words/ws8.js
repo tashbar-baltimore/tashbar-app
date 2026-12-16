@@ -13,13 +13,13 @@ SENT: {
  patch: 'Ima sews a ___ on it.', whip: 'We ___ the eggs.', when: 'I know ___ to stop.', graph: 'We drew a ___ in math.'
 },
 pat: { test: /^(?=.*(?:ch|wh|ph))[^aeiou]*[aeiou][^aeiou]*$/,
- sort: [['ch, like chips', ['chips', 'match']], ['sh, like fish', ['shell', 'fish', 'trash']]],
+ sort: [['ch, like chips', ['chips', 'match', 'chess', 'chicks']], ['sh, like fish', ['shell', 'fish', 'shoe', 'sheep']]],
  findSay: 'Tap the pictures with ch.', sortSay: 'Sort: ch or sh?',
  near: ['ch', 'sh', 'th', 'tch', 'wh', 'ph', 'w', 'f', 'c', 'h', 't'],
  at: function (u) { for (var k = 0; k < u.length; k++) if (/^(ch|tch|wh|ph)$/.test(u[k])) return k; return 0; },
  other: ['chest', 'bench', 'pitch', 'ditch', 'which', 'chimp', 'chug', 'lunch'],
  read: ['chips', 'match'] },
-hook: { label: 'Thinking', title: 'Shmuli is <em>thinking</em>.', pic: '/pics/g1-cake-p3.webp', alt: 'Shmuli rests his chin on his hands and looks at a tall frosted cake on a stand',
+hook: { label: 'Thinking', title: 'Look at Shmuli’s <em>chin</em>.', pic: '/pics/g1-cake-p3.webp', alt: 'Shmuli rests his chin on his hands and looks at a tall frosted cake on a stand',
  lines: ['Shmuli rests his <b>chin</b> on his hands.', 'Listen to the start of <b>chin</b>: ch.', 'c and h are two letters.', 'Together they say <b>one</b> sound: ch.'] },
 warm: [['fish', 'A fish can swim.'], ['thin', 'The stick is thin.']],
 teach: [

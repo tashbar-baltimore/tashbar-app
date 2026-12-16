@@ -28,7 +28,7 @@ GRU({
     lines: ['One <b>leaf</b> fell. Then a pile of <b>leaves</b>!', 'One <b>box</b>. Two <b>boxes</b>.', 'Today: spell nouns for <b>more than one</b>.'] },
   hookb: P('How do you spell two of them?', '<b>One box, two ___</b>', ['boxs', 'boxes', 'boxies'], 1, 'Say it: <b>box-es</b>. You can hear the extra part.', { pay: 'Boxes!' }),
   warm: [
-    P('Which word should have a capital?', '<b>The boys looked for the esrog on thursday.</b>', ['esrog', 'thursday', 'looked'], 1, '<b>Thursday</b> is a special day: a proper noun.'),
+    P('Which word should have a capital?', '<b>The boys searched for the esrog on thursday.</b>', ['esrog', 'thursday', 'searched'], 1, '<b>Thursday</b> is a special day: a proper noun.'),
     P('Is it a run-on?', '<b>The hall was dark we found the light.</b>', YN, 0, 'Two sentences: <b>The hall was dark</b> and <b>we found the light</b>.', { keep: true })
   ],
   teach: [
@@ -61,9 +61,9 @@ GRU({
     So('Sort: how does the y change?', YS, [['penny', 0], ['toy', 1], ['family', 0], ['key', 1]], 'No vowel before y: <b>pennies, families</b>. A vowel before y: <b>toys, keys</b>.'),
     P(pl('party'), '', ['partys', 'partyes', 'parties'], 2, 'No vowel before y: <b>parties</b>.'),
     P(pl('day'), '', ['days', 'daies', 'dayes'], 0, 'A vowel (a) before y: just -s. <b>days</b>.'),
-    P(pl('shelf'), '', ['shelves', 'shelfs', 'shelvs'], 0, 'Change f to v, add -es: <b>shelves</b>.'),
-    P(pl('knife'), '', ['knifes', 'knivs', 'knives'], 2, 'Change f to v, then -es: <b>knives</b>.'),
-    W('Who is right?', '<b>One leaf, a pile of ___</b>', ['Yehuda', 'leaves'], ['Nosson', 'leafs'], 0, 'Change f to v, add -es: <b>leaves</b>.')
+    P(pl('shelf'), '', ['shelves', 'shelfs', 'shelfves'], 0, 'Change f to v, add -es: <b>shelves</b>.'),
+    P(pl('knife'), '', ['knifes', 'knifves', 'knives'], 2, 'Change f to v, then -es: <b>knives</b>.'),
+    W('Who is right?', '<b>One leaf, a pile of ___</b>', ['Yehuda', 'leaves'], ['Nosson', 'leafes'], 0, 'Change f to v, add -es: <b>leaves</b>.')
   ],
   L3: [
     B('Two boxes sat on the shelves.', PLB, 'box: <b>boxes</b>. shelf: <b>shelves</b>.', ['boxs', 'shelfs'], { show: S('Two (box) sat on the (shelf).') }),
@@ -83,25 +83,25 @@ GRU({
       B('The custodian had many keys.', 'Add the last line. Pick the plural.', 'A vowel before y: just -s. <b>keys</b>.', ['keies', 'two'], { to: '*', show: S('The custodian had many (key).') })
     ] },
   oops: { who: 'Tzvi Hirsch', say: 'Tzvi Hirsch wrote this. What went wrong?', wrote: 'Tzvi Hirsch wrote: <b>We read two storys.</b>',
-    opts: ['story has no vowel before y. It should be stories.', 'It should say two story, with no s.', 'Nothing is wrong with it.'], right: 0,
+    opts: ['No vowel before y. It should be stories.', 'It should say two story, with no s at the end.', 'Nothing is wrong with it.'], right: 0,
     why: 'No vowel before y: change y to i, add -es. <b>stories</b>.', pay: 'Stories!',
     fix: B('We read two stories.', 'Fix it. Build it.', 'No vowel before y: <b>stories</b>.', ['storys']) },
   mixed: [
-    P('Which word should have a capital?', '<b>We visited baltimore in the spring.</b>', ['visited', 'baltimore', 'spring'], 1, '<b>Baltimore</b> is a special place. <b>spring</b> is a season: small.'),
+    P('Which word should have a capital?', '<b>We traveled to baltimore in the springtime.</b>', ['traveled', 'baltimore', 'springtime'], 1, '<b>Baltimore</b> is a special place. <b>spring</b> is a season: small.'),
     P('Which one fixes the run-on?', '<b>The bell rang we ran inside.</b>', ['The bell rang. We ran inside.', 'The bell rang, we ran inside.', 'The bell. Rang we ran inside.'], 0, 'A period after <b>rang</b>, and a capital on <b>We</b>.'),
     P('What is the simple predicate?', '<b>The custodian locked the door.</b>', ['custodian', 'locked', 'door'], 1, 'What did he do? He <b>locked</b>. That is the verb.')
   ],
   check: [
     So('Sort: add -s or add -es?', SE, [['peach', 1], ['bag', 0], ['dress', 1], ['cup', 0]], 'Add -es: <b>peaches, dresses</b>. Just -s: <b>bags, cups</b>.'),
     P(pl('city'), '', ['citys', 'cities', 'cityes'], 1, 'No vowel before y: <b>cities</b>.'),
-    P(pl('leaf'), '', ['leafs', 'leavs', 'leaves'], 2, 'Change f to v, add -es: <b>leaves</b>.'),
+    P(pl('leaf'), '', ['leafs', 'leafves', 'leaves'], 2, 'Change f to v, add -es: <b>leaves</b>.'),
     B('The boys carried boxes.', PLB, 'A vowel before y: <b>boys</b>. box ends in x: <b>boxes</b>.', ['boxs', 'boies'], { show: S('The (boy) carried (box).') }),
     W('Who is right?', '<b>One monkey, two ___</b>', ['Binyamin', 'monkeys'], ['Dovid', 'monkies'], 0, 'A vowel (e) before y: just -s. <b>monkeys</b>.'),
-    P(pl('wolf'), '', ['wolves', 'wolfs', 'wolfes'], 0, 'Change f to v, add -es: <b>wolves</b>.'),
+    P(pl('wolf'), '', ['wolves', 'wolfs', 'wolfves'], 0, 'Change f to v, add -es: <b>wolves</b>.'),
     So('Sort: how does the y change?', YS, [['baby', 0], ['boy', 1], ['berry', 0], ['day', 1]], 'No vowel before y: <b>babies, berries</b>. A vowel before y: <b>boys, days</b>.'),
     P(pl('lunch'), '', ['lunchs', 'lunches', 'lunchies'], 1, '<b>lunch</b> ends in ch: <b>lunches</b>.'),
     B('We ate the cherries.', PL1, 'No vowel before y: <b>cherries</b>.', ['cherrys'], { show: S('We ate the (cherry).') }),
-    P(pl('half'), '', ['halfs', 'halvs', 'halves'], 2, 'Change f to v, add -es: <b>halves</b>.'),
+    P(pl('half'), '', ['halfs', 'halfves', 'halves'], 2, 'Change f to v, add -es: <b>halves</b>.'),
     B('Two classes saw the shelves.', PLB, 'class: <b>classes</b>. shelf: <b>shelves</b>.', ['classs', 'shelfs'], { show: S('Two (class) saw the (shelf).') }),
     P(pl('toy'), '', ['toies', 'toys', 'toyes'], 1, 'A vowel (o) before y: just -s. <b>toys</b>.')
   ],
