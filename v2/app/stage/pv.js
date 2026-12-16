@@ -871,7 +871,7 @@
     }
     if (it.kind === 'sign') {   /* tap <, = or > between two numbers */
       var pa = it.pics ? '<div class="picbox" style="min-height:0">' + PV.pieces.apply(null, PV.hto(it.a).concat([6])) + '</div>' : '', pb = it.pics ? '<div class="picbox" style="min-height:0">' + PV.pieces.apply(null, PV.hto(it.b).concat([6])) + '</div>' : '';
-      PV.show(sc, head + STAGE.say(it.say || 'Tap the right sign.') + '<div class="cmp"><div>' + pa + '<b class="num">' + PV.big(it.a) + '</b></div><div class="signs">' + ['<', '=', '>'].map(function (g) { return '<button class="sg" data-g="' + g + '">' + g + '</button>'; }).join('') + '</div><div>' + pb + '<b class="num">' + it.b + '</b></div></div>');
+      PV.show(sc, head + STAGE.say(it.say || 'Tap the right sign.') + '<div class="cmp' + (Math.max(it.a, it.b) >= 10000 ? ' bigs' : '') + '"><div>' + pa + '<b class="num">' + PV.big(it.a) + '</b></div><div class="signs">' + ['<', '=', '>'].map(function (g) { return '<button class="sg" data-g="' + g + '">' + g + '</button>'; }).join('') + '</div><div>' + pb + '<b class="num">' + PV.big(it.b) + '</b></div></div>');
       var want = it.a > it.b ? '>' : it.a < it.b ? '<' : '=';
       $$('[data-g]').forEach(function (b) { b.onclick = function () { var ok = b.dataset.g === want; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, b.dataset.g, b, PV.whyCmp(it.a, it.b)); }; });
       return;
