@@ -10,11 +10,12 @@ Owner: https://claude.ai/code/session_01JPKZXHA4JbUQbAHYejfM1E · claim `claude/
 - 2.0's own copies of `GLTFLoader.js` and `BufferGeometryUtils.js` in `v2/app/lib/` (two example paths in a comment renamed so `v2/build.js` does not read them as art).
 
 ## Taken over 2026-12-16 by session_011aBuQsUyEB9yyCFTy1sAVr (from session_01BjE2DcKEqmJeEh7ZBP5Ytm, quiet 5 hours)
+- DONE: steady speed (review 1, point 4): while the gates are up he cruises at 7 m/s and brakes only in the last 4.5 m if he has not chosen (before: braking from 16 m, almost a stop at every gate); a phone may choose from 30 m (was 24). Choosing speeds him back up as before.
 - DONE: gate words bigger on a phone: on a tall screen the camera zooms in on far gates (54 degrees at 20 m) and eases out to 76 at the stop (10 m). Far words went from about 16 px to about 22 px, and all three boards now show whole when he waits (before, the outer two were cut off). Desktop unchanged. `v2/tests/snowline.js` passes.
 - DONE: the lesson handoff. `?skill=<code>&from=lesson`: the end card's gold button is "Back to the lesson" (posts 'half-done'); plain "Ski on" / "Ski it again" stays in the game. `games/half.js` no longer marks Snowline `back: false`, so g2-words ws1-15 open it. `node v2/tests/half.js` plays g2-words/ws1 → WS1 → 20 gates → back to the lesson's 3 stars.
 
 ## NEXT (exact next step first)
-1. Review 1 is in and its fixes 1-8 are done (`docs/v2-all/reviews/snowline.md`); gate words on a phone DONE. NEXT: excitement and feel (points 3-4): steady speed when he chooses early, things to steer around between gates (snow mounds, flags; steering is the move, a bump costs speed, not money), one chapter challenge per slope (look in `MOODS` in world.js).
+1. Review 1 is in and its fixes 1-8 are done (`docs/v2-all/reviews/snowline.md`); gate words on a phone DONE. NEXT: excitement and feel (points 3-4): things to steer around between gates (snow mounds, flags; steering is the move, a bump costs speed, not money), one chapter challenge per slope (look in `MOODS` in world.js).
 2. G6: 5-minute random tapping, CPU slowed 4x, 10 runs clean.
 3. A second fresh reviewer on the fixed version; fix to all 5s (G8).
 4. Picture order SNOW2-PICS-1 RECEIVED and in (2026-12-15): the sky panorama (day/dusk/night) replaces the low-poly far peaks on every slope; the valley picture sits behind the mountain map and the end card. Recorded sounds: 1.0 order 1 (`docs/games/orders/G-E2-sounds.md` on `claude/work-game-G-E2-1`); clips let a boy with no device voice play the ~1,200 heard items.
