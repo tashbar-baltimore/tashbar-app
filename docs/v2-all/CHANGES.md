@@ -89,3 +89,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Waits on 2G: The Builders' Yard has no Level 1 levels yet, so the counting and tens lessons show "Coming soon" for their game half.
 - Level 3 grammar lessons 6-10 passed review (GRAM-G3-B): end marks for commands and exclamations, subjects, long subjects, fixing fragments by joining, predicates (grammar g3-6 to g3-10) now meet every rule.
 - Waits on 3L2: in three subject picks the name is the only capitalized choice (g3-7), and one mixed choice in g3-10 has a word the sentence does not (both scored 3, not blocking).
+- Level 1 Math lessons 6-10 passed review (L1-MATH-B): fill in the tens and ones, tens plus ones (40 + 7), add tens and ones (30 + 6, 34 + 20), doubles and doubles + 1, what the underlined digit is worth (g1-math tens3, tens4, addt, dbl, pv1).
+- Waits on 2G: the Builders' Yard has no Level 1 levels yet (tens3, tens4, addt, pv1 point to it).
