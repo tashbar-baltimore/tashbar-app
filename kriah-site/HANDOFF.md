@@ -149,6 +149,15 @@ alone and it tells him if he was right.
   (how Cholam and Kometz are said).
 - Privacy wording on the sign-in screen checked by whoever handles the school's notices.
 
+## Seat CHUMASH (session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
+- The ladder goes on after "Whole siddur lines" with chumash steps from Bereishis (the first parsha), in `brain.js` like the siddur steps.
+- Step 1 built (branch `claude/kriyah-chumash-words`): `cword` "Chumash words", 18 words from Bereishis 1:1-5, each checked mark by mark
+  (pausal forms kept as printed: הַמָּיִם "ha-maw-yim"); one rule for the grown-up: וַ + a letter with a dot says that letter twice
+  (וַיֹּאמֶר vai-yo-mer, וַתֹּאמֶר vat-to-mer). Never the Name: the pesukim use אֱלֹקִים.
+- NEXT: step 2 `pasuk`, whole pesukim Bereishis 1:1-5 (line items, the name of the pasuk as the grown-up's line), then the rest of
+  the first parsha's words; then add the chumash steps to the top rank ("reads the siddur and the chumash smoothly"; app.js RANKS)
+  and one chumash word to the checkup's last reading section.
+
 ## Checks
 ```
 node kriah-site/tests/play-local.js [pictures folder]
