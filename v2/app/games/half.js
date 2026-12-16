@@ -96,6 +96,7 @@
     'grammar/g2-8': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.08', does: 'plurals: add -s or -es' },
     'grammar/g2-9': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.09', does: 'common or proper noun: does it need a capital?' },
     'grammar/g2-10': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.10', does: 'plurals that change: teeth, mice, sheep' },
+    'grammar/g2-12': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.12', does: 'the owner’s mark: \'s' },
     /* Grade 3 Math, times and divide facts -> The Sky Bridges (v2/app/games/sky-bridges, levels by rung in its bank.js) */
     'g3-math/div1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.07', does: 'share or make groups' },
     'g3-math/times1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.04', does: 'times 0, 1, 2, 5 and 10' },
