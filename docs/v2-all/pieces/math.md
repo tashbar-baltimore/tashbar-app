@@ -199,3 +199,6 @@ The 3 changes that matter most: 1. sq1 oops choice. 2. share0 teach card for lef
 
 ## MATH-G5-FIX re-review (REV3, 2026-12-16)
 Pass, 0 wrong answers. sq1 mistakes 1 to 4; share0 teach and pictures 3 to 4; div3 words 3 to 4. Left: div3 hookb and we1 have no picture (AIM FOR); div4 oops right option could say "He guessed from the 5 in 54." File: `docs/v2-gallery/reviews/math-g5-fix-rev3.json`.
+
+## MATH-G6 review (REV3, 2026-12-16): Needs work
+208,159 generated items recomputed, 0 wrong keys, but one answer can't be typed. Must fix: (1) ord6 `par` can give −1 ((2 + 2) × 2 − 9) and the keypad has no minus: keep d below (a + b) × c. (2) pv6a: a 10-digit pad answer is wider than a 390px screen (the test fails), and at 1366 the 10-place chart splits each period's H T / O over two lines with BILLIONS on the second: keep it on one line. (3) Words: mul6 row2 'Which one?' → 'Row 2 is 345 × 30. What does it make?'; div6a 'divisor' never taught, home question needs rounding up; ord6 lists 3 and 4 say what to find, 'an $18 lulav'. div6b passes as is. File: `docs/v2-gallery/reviews/math-g6-rev3.json`.

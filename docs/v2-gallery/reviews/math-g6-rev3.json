@@ -1,0 +1,210 @@
+{
+ "batch": "MATH-G6 (g5-math pv6a, mul6, div6a, div6b, ord6)",
+ "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "note": "Read every line of the five lesson files. Dumped every generator 3,000 times (208,159 unique items) and recomputed every key with my own script (long division, two-row multiplication, remainders, order of operations, powers of ten, estimates, first-digit place, too big or too small): 0 wrong keys. Worked every fixed item by hand. Played all five to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 1 FAIL (pv6a too wide on a phone). Looked at the teach, big-moment and oops screens. Also checked the REV3 notes on MATH-G5: div3 we1 has its picture, times0 trays show pretzels. Both fixed.",
+ "lessons": {
+  "g5-math/pv6a": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "minutes": 14,
+   "wrong_answers": [],
+   "answers_checked": "Every build, worth, pow, zeros, mul and div item; 8,100,000,000 teach; 238,900,000; 10^3 = 1,000 (Chaim); 6 x 10^4 = 60,000; the five sky numbers (186,000; 238,900; 93,000,000; 1,000,000,000 s is about 32 years; 8,100,000,000); oops 4,006,000,000; mixed 213, 1,058, 480,000, 67,636. No wrong answer.",
+   "missing": [
+    "On a phone a 10-digit answer (10^9 = 1,000,000,000) pushes the answer box and keypad past the screen: the test fails ('wider than the screen at practice, 390px').",
+    "At 1366 the 10-place chart breaks into two lines: each period's H and T on top, its O below, and BILLIONS on the second line. A boy cannot read it as one number."
+   ],
+   "change": [
+    "Shrink the pad's answer box font for 10 digits so it fits 390px.",
+    "Keep the 10-place chart on one line (H T O under each period name) at 1366; let it wrap by whole periods only on a phone.",
+    "Put the number words (left) right above the chart, not far to the side."
+   ],
+   "upgrade": [
+    "Light up the period being read as the voice reads it."
+   ],
+   "fit": "Grade 5, right after the g4-math lessons it names.",
+   "appeal": "Real stories (sky numbers, siyum halls, camp vans, Purim boxes, Sukkos market).",
+   "ready": "Needs work"
+  },
+  "g5-math/mul6": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "minutes": 14,
+   "wrong_answers": [],
+   "answers_checked": "Every two2/three/four item (a x ones + a x tens = a x b), row2, est; hook about 800; 346 x 4 = 1,384; 346 x 20 = 6,920; 346 x 24 = 8,304; 125 x 32 = 4,000; 53 x 24 = 1,272; 218 x 35 = 7,630; halls 864, 2,250, 6,880, 5,760, 32,500; oops 213 x 42 = 8,946 (Dovid's 1,278 left out the 0); mixed 4,000,000, 405, 76,123, 7 R 5. No wrong answer.",
+   "missing": [
+    "The row2 ask 'Row 2 of 345 x 37. Which one?' does not say what to pick."
+   ],
+   "change": [
+    "Say it: 'Row 2 of 345 x 37 is 345 x 30. What does it make?'"
+   ],
+   "upgrade": [
+    "The hall fills row by row behind the multiplication."
+   ],
+   "fit": "Grade 5, right after the g4-math lessons it names.",
+   "appeal": "Real stories (sky numbers, siyum halls, camp vans, Purim boxes, Sukkos market).",
+   "ready": "Ready, with scores of 3 listed"
+  },
+  "g5-math/div6a": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "minutes": 14,
+   "wrong_answers": [],
+   "answers_checked": "Every tens, fit, off, qr2, long item; hook about 7; 276 / 4 = 69; 23 x 7 = 161; 2,400 / 60 = 40; 147 / 23 = 6 R 9; 174 / 29 = 6; 3,500 / 70 = 50; 158 / 32 = 4 R 30 (Chaim); 287 / 41 = 7; trips 6 R 9, 6, 8 R 2, 7, 7 R 39; oops 5 R 29 to 6; mixed 7,704, 52,000, 1,225, 31,625. No wrong answer.",
+   "missing": [
+    "teach3 says 'less than the divisor' but the lesson never teaches the word 'divisor'.",
+    "The home question (250 boys, 48 a bus: how many buses?) needs 6 buses, rounding up, which the lesson never teaches: it only counts full vans."
+   ],
+   "change": [
+    "Say 'less than the number you divide by' (or teach 'divisor' on teach1).",
+    "Make the home question 'How many full buses? How many boys are left?'"
+   ],
+   "upgrade": [
+    "One trip asks: how many vans do we need for everyone? (7, not 6)"
+   ],
+   "fit": "Grade 5, right after the g4-math lessons it names.",
+   "appeal": "Real stories (sky numbers, siyum halls, camp vans, Purim boxes, Sukkos market).",
+   "ready": "Ready, with scores of 3 listed"
+  },
+  "g5-math/div6b": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "minutes": 15,
+   "wrong_answers": [],
+   "answers_checked": "Every two, four, zero, first, chk item (first-digit place checked against the real quotient length); 864 / 24 = 36; 2,460 / 12 = 205; 205 x 12 = 2,460; 928 / 32 = 29; 1,560 / 15 = 104 (Chaim); 1,350 / 18 = 75; orders 36, 75, 205, 51, 62 R 24; oops 1,000 / 25 = 40; mixed 60, 21,801, 305,020,000, 7 R 4; home 1,512 / 14 = 108. No wrong answer.",
+   "missing": [
+    "teach1 step 2 'Round 24 to 20: 8 / 2 = 4' skips why it is 8 / 2 (86 is about 80)."
+   ],
+   "change": [
+    "Say 'Round 86 to 80 and 24 to 20: 80 / 20 = 4.'"
+   ],
+   "upgrade": [
+    "The boxes stack up on Zaidy's table as each order is packed."
+   ],
+   "fit": "Grade 5, right after the g4-math lessons it names.",
+   "appeal": "Real stories (sky numbers, siyum halls, camp vans, Purim boxes, Sukkos market).",
+   "ready": "Ready for final review"
+  },
+  "g5-math/ord6": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 1,
+   "minutes": 14,
+   "wrong_answers": [
+    "Level 2 'par' item (a + b) x c - d can come out negative: (2 + 2) x 2 - 9 = -1 (seen in the dump). The keypad has no minus key, so he cannot answer it at all."
+   ],
+   "answers_checked": "Every md, two, ltr, par, brk, first item by eval; hook 18 + 2 x 45 = 108; (4 + 3) x 6 = 42; 45 x 12 = 540; 24 / 4 x 2 = 12; 3 x [20 - (4 + 6)] = 30; 7 + 15 = 22; 36 / 6 x 3 = 18 (Chaim); 2 x [15 - 7] = 16; lists 108, 26, 30, 29, 36 and their wrong expressions; oops 20 - 2 x 5 = 10; mixed 42, 8,316, 7, 30.",
+   "missing": [
+    "'two' can give 0 (2 x 3 - 3 x 2): right, but a dull item.",
+    "Lists 3 and 4 never say what to find (change? what each family pays?).",
+    "'a $18 lulav' (hook and list 1) should be 'an $18 lulav'."
+   ],
+   "change": [
+    "Fix par so the answer is never below 1 (d at most (a + b) x c - 1).",
+    "End list 3 with 'How much change?' and list 4 with 'What does each family pay?'",
+    "Write 'an $18 lulav'; skip 'two' items where both parts are equal."
+   ],
+   "upgrade": [
+    "Let him type the price of each item into the list before he picks the expression."
+   ],
+   "fit": "Grade 5, right after the g4-math lessons it names.",
+   "appeal": "Real stories (sky numbers, siyum halls, camp vans, Purim boxes, Sukkos market).",
+   "ready": "Needs work"
+  }
+ }
+}

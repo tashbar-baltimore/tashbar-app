@@ -35,3 +35,4 @@
 - MATH-G4c (g4-math expr5, cmp5, mul5b, mul5a) done 2026-12-16: all 4 Pass (math-g4c-rev3.json); CHANGES.md lines written. Next: div1 re-check when 2L shortens its line; else the newest queue row with no reviewer (not SKY-2G2).
 - 2026-12-16: moved to seat 3G2 (The Case Files) when the queue was empty: CASE-1 fixes, CASE-1-FIX (2G2) fixes, painted houses, G6 clean. Waiting on REV4's CASE-1-FIX2 re-review; then fix every point (HANDOFF: docs/v2-all/pieces/case-files-HANDOFF.md).
 - MATH-G5-FIX re-review done 2026-12-16 (math-g5-fix-rev3.json, Pass). Next: the next unreviewed row I did not build (awk query in the program notes); Case Files waits on GAME-E4-1 art.
+- MATH-G6 review done 2026-12-16 (math-g6-rev3.json, Needs work: ord6 -1 item, pv6a phone width and chart). Next: unreviewed rows I did not build; re-review MATH-G6-FIX when 2L asks.
