@@ -31,6 +31,12 @@ module.exports = async function (browser) {
       const built = Object.keys(PLAN).filter(k => PLAN[k].game === g && PLAN[k].skill === l.skill);
       if (built.length && !(GAMES[g] && GAMES[g].back === false)) bad.push(g + ' ' + l.id + ': its rung ' + l.skill + ' is ready and its lesson ' + built[0] + ' is built, but HALF.map does not name it');
       else waiting.push(g + ' ' + l.id); }); });
+  /* built lessons the map gives no game (no game in program.json, or not in it at all): listed for the map's owner, not a fail */
+  const nogame = [];
+  ['g2-math', 'g3-math', 'g4-math', 'g5-math', 'g2-words', 'g3-words', 'g4-words', 'g5-words', 'grammar'].forEach(d => { const dir = path.join(APP, d); if (!fs.existsSync(dir)) return;
+    fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== 'index.html').forEach(f => { const k = d + '/' + f.slice(0, -5);
+      if (!MAP[k] && !PLAN[k] && !/^(g\d-words|grammar)\//.test(k)) nogame.push(k); }); });
+  if (nogame.length) out.oks.push('Game half: ' + nogame.length + ' built lessons have no game in program.json yet, so they end with Finish (' + nogame.join(', ') + ')');
   if (waiting.length) out.oks.push('Handoff map: ' + waiting.length + ' game rungs wait for their lesson (' + waiting.slice(0, 8).join(', ') + (waiting.length > 8 ? ', ...' : '') + ')');
   if (bad.length) out.fails.push('Handoff map: ' + bad.slice(0, 6).join('; ')); else out.oks.push('Handoff map: ' + Object.keys(MAP).length + ' lessons, each with its game level; every built lesson of ' + Object.keys(banks).join(', ') + ' opens its ready rung');
   if (!browser) return out;
