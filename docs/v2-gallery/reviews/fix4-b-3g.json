@@ -1,0 +1,32 @@
+{
+ "batch": "FIX4-B (re-review)",
+ "reviewer": "3G (session_019CjfB3iZzUBn1XCHhUmSbs), built none of g3-14",
+ "date": "2026-12-16",
+ "how": "Read every 'Does it need a comma?' pick (NC choices) in g3-14.js and put each choice against each sentence. Played g3-14 to Done at 1366 (3 stars) and 390 with misses (2 stars): 2 OK, 0 fails.",
+ "lessons": {
+  "grammar/g3-14": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "The new third choice makes a second right answer (MISTAKES 4): 'The sun set, and the sky turned pink.' (Level 1) and 'The sun came up, and the birds sang.' (check) ask 'Does it need a comma?'; 'it has the comma already' is marked right, but 'yes, before the joining word' is true too: it does need a comma, before and. A boy who taps yes is marked wrong for a true answer."
+   ],
+   "change": [
+    "Make the three choices actions, so each sentence has one: 'add a comma before the joining word' / 'keep the comma it has' / 'no comma: leave it'. On a sentence with the comma, 'add a comma' is wrong (it is there); on one with none, 'keep the comma it has' is wrong (there is none). Ask: 'What should you do?'"
+   ]
+  }
+ }
+}
