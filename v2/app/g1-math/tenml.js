@@ -85,7 +85,7 @@
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     var a = R(5, 9), b = R(2, 18 - a), x = R(2, 8) * 10 + R(5, 9), y = (Math.floor(x / 10) + 1) * 10 + R(0, 4), p = R(1, 9), q = 10 - p, r = R(1, 8);
     G4.mixed(sc, [
-      { kind: 'sign', a: x, b: y, n: '<', say: 'Tap the right sign.', short: x + ' ? ' + y, why: 'Look at the tens first: ' + Math.floor(x / 10) + ' tens and ' + Math.floor(y / 10) + ' tens. <b>' + x + ' &lt; ' + y + '</b>.' },
+      (function () { var sw = R(0, 1), l = sw ? y : x, r = sw ? x : y; return { kind: 'sign', a: l, b: r, n: sw ? '>' : '<', say: 'Tap the right sign.', short: l + ' ? ' + r, why: 'Look at the tens first: ' + Math.floor(l / 10) + ' tens and ' + Math.floor(r / 10) + ' tens. <b>' + l + (sw ? ' &gt; ' : ' &lt; ') + r + '</b>.' }; })(),
       { kind: 'pad', n: b, max: 2, say: 'What is the missing number?', show: BG(a + ' + ? = ' + (a + b)), short: a + ' + ? = ' + (a + b), why: a + ' and <b>' + b + '</b> more make ' + (a + b) + '.' },
       { kind: 'pad', n: 10 + r, max: 2, say: 'Find a ten first.', show: BG(p + ' + ' + r + ' + ' + q + ' = ?'), short: p + ' + ' + r + ' + ' + q, why: p + ' + ' + q + ' make 10. 10 + ' + r + ' = <b>' + (10 + r) + '</b>.' },
       I.cM()   /* today's skill in the mixed review (MISTAKES 7) */

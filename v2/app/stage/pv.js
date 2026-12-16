@@ -908,10 +908,10 @@
         '<div class="opbtns"><button class="pk" data-op="+">+ Add</button><button class="pk" data-op="-">− Take away</button></div><div id="w"></div>');
       $$('[data-op]').forEach(function (b) { b.onclick = function () {
         if ($('#w').innerHTML) return;
-        var ok = b.dataset.op === it.op; b.classList.add(ok ? 'pick' : 'nope');
+        var useAlt = it.alt && b.dataset.op === it.alt, ok = b.dataset.op === it.op || useAlt; b.classList.add(ok ? 'pick' : 'nope');   /* it.alt: a second right sign (adding up to a missing part), shown as it.altEq */
         if (!ok) { finish(false, b.dataset.op, b, it.whyOp || it.why); return; }
         STAGE.tone([[660, .06, .08, 'sine']]);
-        $('#w').innerHTML = '<div class="num" style="text-align:center">' + it.a + (it.op === '+' ? ' + ' : ' − ') + it.b + ' = ?</div><div id="w2"></div>';
+        $('#w').innerHTML = '<div class="num" style="text-align:center">' + (useAlt ? it.altEq : it.a + (it.op === '+' ? ' + ' : ' − ') + it.b + ' = ?') + '</div><div id="w2"></div>';
         PV.pad($('#w2'), function (val, el) { finish(val === it.n, val, el, it.why); });
       }; });
       return;

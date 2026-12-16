@@ -89,7 +89,7 @@ module.exports = async function (browser) {
         for (const x of want) await pg.click(`.tile[data-v="${x}"]`); await pg.click('#slck'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'three') { const k = [0, 1, 2], pr = k.flatMap(i => k.filter(j => j > i && (ai.nums[i] + ai.nums[j]) % 10 === 0).map(j => [i, j]))[0]; for (const i of pr) await pg.click(`[data-t3="${i}"]`);
         const s = String(wrong ? ai.n + 1 : ai.n); for (const c of s) await pg.click(`[data-k="${c}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); continue; }
-      if (ai.kind === 'story') { if (wrong) { await pg.click(`[data-op="${ai.op === '+' ? '-' : '+'}"]`); continue; } await pg.click(`[data-op="${ai.op}"]`);
+      if (ai.kind === 'story') { if (wrong && !ai.alt) { await pg.click(`[data-op="${ai.op === '+' ? '-' : '+'}"]`); continue; } await pg.click(`[data-op="${ai.op}"]`);
         for (const c of String(ai.n)) await pg.click(`[data-k="${c}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); continue; }
       if (ai.act && await pg.$('#actok')) {   /* act on the picture (rows, clock, graph) instead of the keypad */
         if (ai.act === 'rows' || ai.act === 'addrows') { const rs = await pg.$$('.tkrow'); for (let i = 0; i < rs.length - (wrong ? 1 : 0); i++) await rs[i].click(); }
