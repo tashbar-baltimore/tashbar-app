@@ -39,7 +39,7 @@ export const T = {
   fix: 'Fix-It Tent', fixGo: 'The Fix-It Tent. We practice the tricky ones, nice and slow.', fixDone: 'You fixed', fixMore: 'Some still need practice. Come back soon!', fixAsk: 'That was a hard one. The Fix-It Tent can help!',
   daily: 'Daily Gate', dailyGo: 'The Daily Gate! Every sound you know, mixed.',
   focusGo: 'Pick a door, then press Go.', firstGo: 'Pick a door! Press the arrow keys, or tap the door.', firstGoTouch: 'Pick a door! Swipe, or tap the door.', end: 'Great run! You reached the camp.', worlds: 'Pick a world. Each one is a new place.', levels: 'Pick a level. Stars show what you know.',
-  soon: 'Coming soon', campTitle: 'My Camp', campCan: 'You have enough light! Build the next piece.', campMore: 'Read on! {n} more light builds the next piece.', campAll: 'Your camp is complete! Your friends love it.', campBuilt: 'Built! It will stand in your camp.', campEnd: 'You can build', locked: 'Opens at two stars', freedSound: 'You freed', record: 'New record!', notYet: 'Meet them all for your first star.',
+  soon: 'Coming soon', campTitle: 'My Camp', campCan: 'You have enough light! Build the next piece.', campMore: 'Read on! {n} more light builds the next piece.', campAll: 'Your camp is complete! Your friends love it.', campBuilt: 'Built! It will stand in your camp.', campEnd: 'You can build', locked: 'Opens at two stars', freedSound: 'You freed', record: 'New record!', notYet: 'Meet them all to earn a level star.',
 };
 const WORDS = K.WORDS || {};
 const RUNNERS = ['yehuda', 'ari', 'mendel', 'tzvi'], NAMES = { yehuda: 'Yehuda', ari: 'Ari', mendel: 'Mendel', tzvi: 'Tzvi' };
@@ -364,24 +364,25 @@ function endRun() {
   const lvB = D.level(rc.lid), wc0 = S.p.wc || '', wdone = !!(lvB && lvB.boss && (rc.focus ? fin.stars >= 2 : rc.seals >= 1)); if (wdone && wc0.indexOf(lvB.world) < 0) S.p.wc = wc0 + lvB.world;
   const newT = D.trails.filter((t) => t.at > lt0 && t.at <= S.p.lt).pop(); if (newT) S.p.tr = newT.id;
   save(); post({ t: 'done', lv: rc.lid, stars: fin.stars, w: rc.wid }); RC = null;
+  const runSt = fin.fix || fin.daily || !rc.n ? 0 : rc.n >= 6 && rc.okN >= 0.95 * rc.n ? 3 : rc.okN >= 0.8 * rc.n ? 2 : rc.okN >= 0.5 * rc.n ? 1 : 0;   /* 2.0: stars for THIS run (first-try reads); level stars stay the slow, real ones */
   const st = fin.stars || 0, learnedShow = (i) => D.items[i].kind === 'order' ? D.items[i].tiles[0] + ' …' : D.items[i].he, learned = rc.learned.filter((i, k, a) => a.indexOf(i) === k && a.findIndex((j) => learnedShow(j) === learnedShow(i)) === k).slice(0, 6), r = rescueOf(lvB.world), nextW = wdone ? D.worlds[D.worlds.map((w) => w.id).indexOf(lvB.world) + 1] : null;
   if (wdone && r.who) setFriends(freed());
   const sg = cropUrl('dash-stars', [0, 0, 512, 512]), so = sg && cropUrl('dash-stars', [512, 0, 512, 512]);
-  const stars = st ? '<div class="m3-stars" aria-label="' + st + ' stars">' + [0, 1, 2].map((k) => '<i class="' + (k < st ? '' : 'off') + '" style="animation-delay:' + (0.3 + k * 0.4) + 's' + (sg ? ';background-image:url(' + (k < st ? sg : so) + ')' : '') + '">' + (sg ? '' : '⭐') + '</i>').join('') + '</div>' : '';
+  const stars = runSt || st ? '<p class="m3-line m3-runst">' + E(runSt === 3 ? 'A perfect run!' : runSt === 2 ? 'Great reading!' : runSt === 1 ? 'Good run!' : 'Keep reading!') + '</p><div class="m3-stars" aria-label="' + runSt + ' stars this run">' + [0, 1, 2].map((k) => '<i class="' + (k < runSt ? '' : 'off') + '" style="animation-delay:' + (0.3 + k * 0.4) + 's' + (sg ? ';background-image:url(' + (k < runSt ? sg : so) + ')' : '') + '">' + (sg ? '' : '⭐') + '</i>').join('') + '</div>' : '';
   const its = D.level(rc.lid).items, mt = its.filter((i) => LE.met(S.p, i)).length;
   setTimeout(() => {
     screen('<div class="m3-scr m3-end"><div class="m3-card">' + '<h2 class="m3-h">' + E(fin.daily ? T.daily + ' done!' : fin.fix ? T.fix : T.end) + '</h2>' + stars +
       (fin.fix ? '<p class="m3-line">🛠️ ' + (fin.fixed.length ? E(T.fixDone) + ' ' + fin.fixed.map((i) => he(D.items[i].kind === 'order' ? D.items[i].tiles[0] : D.items[i].he)).join(' ') + '!' : E(T.fixMore)) + '</p>' : '') +
       (!st && !fin.fix && !fin.daily ? '<p class="m3-line">' + E(mt < its.length ? 'You have met ' + mt + ' of the ' + its.length + ' ' + (lvB.world === 'W1' ? 'letters' : 'sounds') + ' here. ' + T.notYet : 'All ' + its.length + ' met! Come back tomorrow to make them strong.') + '</p>' : '') +
-      '<div class="m3-row">' + (st ? K.pill('rank', starTxt(st)) : '') + K.pill('subj', fin.daily ? T.daily : D.level(rc.lid).title) + K.pill('rank', '✨ +' + rc.pts + ' light') + K.pill('prog', '✨ ' + S.p.lt + ' in all') + (rec ? K.pill('now', T.record) : '') + (rc.best >= 2 ? K.pill('subj', 'Best streak ' + rc.best) : '') + '</div>' +
+      '<div class="m3-row">' + (st ? K.pill('rank', 'Level: ' + starTxt(st)) : '') + K.pill('subj', fin.daily ? T.daily : D.level(rc.lid).title) + K.pill('rank', '✨ +' + rc.pts + ' light') + K.pill('prog', '✨ ' + S.p.lt + ' in all') + (rec ? K.pill('now', T.record) : '') + (rc.best >= 2 ? K.pill('subj', 'Best streak ' + rc.best) : '') + '</div>' +
       (wdone ? '<p class="m3-line m3-unlock">🏆 ' + E(T.worldDone) + '</p><p class="m3-line m3-unlock">' + (r.who ? '<img class="m3-friend" alt="" src="' + cheerImg(r.who) + '">' : '') + E(r.who ? T.freedFriend.replace('{f}', r.name) : T.foundThing.replace('{t}', r.thing)) + '</p>' + (nextW ? '<p class="m3-line">Next: ' + E(nextW.name) + '</p>' : '') : '') +
       (campNext() && lightLeft() >= campNext().cost ? '<p class="m3-line m3-unlock">⛺ ' + E(T.campEnd) + ': ' + E(campNext().name) + '!</p>' : '') +
       (freed().length && !wdone ? '<p class="m3-line">Your caravan: ' + freed().map((id) => E(NAMES[id])).join(', ') + '</p>' : '') +
       (learned.length ? '<p class="m3-line">Today you freed:</p><div class="m3-row">' + learned.map((i) => K.pill('now', D.items[i].kind === 'order' ? D.items[i].tiles[0] + ' …' : D.items[i].he)).join('') + '</div>' : '') +
       (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? '<p class="m3-line">' + E(T.fixAsk) + '</p>' : '') +
-      '<div class="m3-row">' + K.main(WORDS.next || 'Next', 'data-m3="play"') + K.quiet('Play again', 'data-m3="again" data-id="' + rc.lid + '"') + K.quiet('⛺ My Camp', 'data-m3="camp"') + (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? K.quiet('🛠️ ' + T.fix, 'data-m3="fix"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + K.quiet(WORDS.close || 'Close', 'data-m3="close"') + '</div></div>' + toolsHtml() + '</div>', 'end');
+      '<div class="m3-row">' + K.main(WORDS.next || 'Next', 'data-m3="play"') + K.quiet('Play again', 'data-m3="again" data-id="' + rc.lid + '"') + K.quiet('⛺ My Camp', 'data-m3="camp"') + (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? K.quiet('🛠️ ' + T.fix, 'data-m3="fix"') : '') + '</div></div>' + toolsHtml() + '</div>', 'end');
     UI.querySelectorAll('.m3-row .tlk-pill').forEach((p) => { if (/[֐-׿]/.test(p.textContent)) { p.classList.add('he'); p.dir = 'rtl'; } });
-    say(T.end); for (let k = 0; k < st; k++) setTimeout(() => { if (S.screen === 'end') AU.hit(k * 3); }, 380 + k * 420);
+    say(T.end); for (let k = 0; k < runSt; k++) setTimeout(() => { if (S.screen === 'end') AU.hit(k * 3); }, 380 + k * 420); if (runSt === 3) setTimeout(() => { if (S.screen === 'end') AU.fanfare(); }, 1700);
   }, 3200);   /* the camp he built shows first (2.0) */
 }
 
