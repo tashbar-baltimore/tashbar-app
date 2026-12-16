@@ -157,3 +157,11 @@ node kriah-site/tests/play-trace.js  # a finger along the road traces the letter
 cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/rules.test.js"
 (the same for tests/storage.test.js and tests/play-cloud.js; needs firebase-tools, @firebase/rules-unit-testing and Java)
 ```
+
+## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
+- Findings, fixes and rebbe questions: `docs/kriah/CHECK.md`.
+- Done: round 1, every item in `brain.js` and every memory-picture line (4 made-up words replaced, the Vov+Cholam beat out,
+  6 grown-up rule texts made true, one phrase hint). Branch `claude/kriyah-check-brain`.
+- NEXT: Build the word shows a Cholam/Shuruk Vav, a quiet Yud and a quiet last letter as their own tiles (טָ ט וֹ ר for טָטוֹר);
+  join them to their beat, and skip decoy tiles that never exist (Ches with a dot, a final letter at the start). Then every
+  child and grown-up screen against PROMPT section 3.

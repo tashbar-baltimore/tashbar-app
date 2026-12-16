@@ -1,0 +1,47 @@
+# Kriyah Kingdom: independent check (seat CHECK)
+
+Checked against `docs/kriah/PROMPT.md` section 3. One row per finding: the item, what is wrong, the fix.
+"Fixed" names the pull request branch. Kodesh questions are listed at the bottom for the rebbe.
+
+## Round 1 (2026-12-16): the ladder data in `kriah-site/public/brain.js` (547 items) and the memory-picture lines in `pegs.js`
+
+How it was checked: every item read letter by letter and nekudah by nekudah, and its sound for the grown-up worked out
+from the letters (Ashkenazi: Kometz aw, Tzeirei ay, Cholam o, ת with no dot = s). A script also checked every Hebrew
+string for stray characters, two nekudos on one letter, and the Divine Name (none; the 2 hits were נִהְיָה and גְּאֻלָּה, which are fine).
+Each reading rule was tested against real siddur words that might break it.
+
+| # | Item | What is wrong | Fix | Status |
+|---|---|---|---|---|
+| 1 | Quiet Sheva step, made-up word זִטְטָז "zit-tawz" | Breaks its own rule: a Sheva under the first of two same letters is said (zi-t'-tawz), so it is not a quiet Sheva. | Now זִסְטָז "zis-tawz". The maker (`RULE.sheva2`) never puts the same letter on both sides of the Sheva. | Fixed, `claude/kriyah-check-brain` |
+| 2 | Two beats, פֻּמֻ "poo-moo" | Says an English bathroom word. | Now לֻמֻ "loo-moo". | Fixed, same |
+| 3 | Closed beats, טִט "tit" | Says an English rude word. | Now טִס "tis". | Fixed, same |
+| 4 | Vav step, זֹוָס "zo-vaws" | A Cholam right before a Vov sits where the dot of וֹ sits: a child sees "zo-o..." The word teaches the wrong look. | Now זֶוָס "zeh-vaws". The maker (`RULE.vav`) never puts a Cholam right before a Vov with its own nekudah. | Fixed, same |
+| 5 | Beat וֹ "vo" (Vov + Cholam) | On the page וֹ alone is the Cholam Vav "o"; the Vav step teaches exactly that. A beat that says "vo" contradicts it. | Taken out of the beats (215 beats now). | Fixed, same |
+| 6 | Rule: Quiet Sheva | Not true for two same letters (הַלְלוּ ha-l'loo) or a letter with a dot (דִּבְּרוּ dib-b'roo). | Both named in the rule. | Fixed, same |
+| 7 | Rule: three jobs of Vav | Breaks on real siddur words: מִצְוֹת (vo, not o) and וְצִוָּנוּ (a dotted Vav with a Kometz is v). Both are in אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ. | Both named in the rule. | Fixed, same |
+| 8 | Rule: Yud after Chirik or Tzeirei | Not quiet when the Yud has its own nekudah (מִיָּד mi-yawd). | Now "a Yud with no nekudah of its own". | Fixed, same |
+| 9 | Rule: quiet letter at the end | A ה with a dot (הּ) at the end is said: לָהּ lawh. | Now "no nekudah and no dot", with the הּ example. | Fixed, same |
+| 10 | Rule: Chataf ("say that nekudah") | A Chataf Kometz says "o", not "aw" (צָהֳרַיִם tzo-ho-ra-yim). | Named in the rule. | Fixed, same |
+| 11 | Rule: a dot that works twice | Not true after a Sheva (מִשְׁכָּן mish-kawn: the dot only changes the sound), and a dot in a Vav is a Shuruk (בָּרוּךְ). | Now "right after a nekudah", with both named. | Fixed, same |
+| 12 | Phrase בְּכָל לְבָבְךָ "b'chol l'vawv-chaw" | The Sheva after the long Kometz is said: l'vaw-v'chaw (siddurim mark it as a said Sheva). | Now "b'chol l'vaw-v'chaw". For the rebbe (how the school says it). | Fixed, same |
+| 13 | Memory picture for Sheva: "Sheva. Two dots. Shh!" | He meets the Sheva first at the start of a word, where it is said (s'-tzaysh); "Shh!" teaches him it is always quiet. | Not changed: the picture (KRIAH-NEK-1, allowed by the HoS) shows the boy saying shh, and the grown-up line already says "At the start of a word it says a quick e". For the rebbe. | For the rebbe |
+
+The same four made-up words and the phrase were changed in every copy: `docs/kriah/index.html`, `CLIPS.csv`,
+`RECORDINGS.csv`, `RECORDING-SCRIPT.html`, `REVIEW-SHEET.html` (nothing was recorded yet).
+
+Checked and right (no change): all 32 letters and sounds; the 9 nekudos; the 20 look-alike letter lines and 5 nekudah
+lines; all 22 siddur words; the 6 Kometz Katan words; the other 11 phrases and 6 lines (ה׳ and אֱלֹקֵינוּ, never the Name);
+all meaning words and roots; the other 152 made-up words (sound, rule and English/Yiddish/Hebrew meaning); all 32
+letter memory pictures (each Hebrew word has that sound: Avatiach, Balonim, Kochav, ... Shabbos) and the 17 pair lines.
+
+Noted, not changed (sounds are as people usually say them, not wrong): siddur hints "a-taw", "ha-gaw-fen" do not show
+the doubled letter, while "shab-bos" does.
+
+## Next (in order)
+1. Build the word: the decoy tile can be a form that never exists (a Ches with a dot, a final Mem at the start). Skip those decoys.
+2. Every child and grown-up screen in `app.js`, `stage.js`, `game.js`, `lesson.js`, `report.js` against section 3 (words a child sees, one gold button, one door).
+
+## For the rebbe to check
+- Row 12: בְּכָל לְבָבְךָ read l'vaw-v'chaw (said Sheva). If the school reads it l'vawv-chaw, say so and it goes back.
+- Rows 6-11: the six rule texts (grown-up screens only).
+- Row 13: is "Sheva. Two dots. Shh!" right for a boy who first meets the Sheva at the start of a word (said quickly)? If not, the line becomes "Sheva. Two dots. Quick!" and the picture is re-ordered.
