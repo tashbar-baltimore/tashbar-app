@@ -112,3 +112,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Small notes left: the long-e hook marks the word 'bell'; the ar/or sort never sorts or.
 - Level 1 Math lessons 11-13 passed review (L1-MATH-C): count back 1, 2 or 3 on a number line, tell time to the hour and half hour, make a ten to add (g1-math cback, clock, ten).
 - Waits on 2G: no game practices telling time yet (clock).
+- Level 3 grammar lessons 11-15 passed review (GRAM-G3-C): compound predicates, simple sentences, compound sentences with and/but/or, commas in compound sentences, nouns in both parts (grammar g3-11 to g3-15).
+- Waits on 3L2: g3-12 needs a teach step that shows two joined sentences; g3-15's "Pick a place" step (both scored 3, not blocking).
