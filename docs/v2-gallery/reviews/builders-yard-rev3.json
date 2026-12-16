@@ -1,0 +1,40 @@
+{
+ "id": "YARD-1 (The Builders' Yard 2.0, review 2; review 1 was docs/v2-all/reviews/builders-yard.md, 2026-12-15)",
+ "reviewer": "independent (did not build it): session_0185JPkwjujQZgcuURgNaXNs, seat REV3",
+ "date": "2026-12-16",
+ "kind": "game",
+ "scores": {
+  "look": 2,
+  "correctness": 5,
+  "excitement": 3,
+  "fun": 3,
+  "feel": 4
+ },
+ "g": {
+  "G0 comparable to a bought game": 2,
+  "G1 a real game, the skill is the move": 4,
+  "G2 curriculum": 5,
+  "G3 excitement": 3,
+  "G4 a kid can play it": 3,
+  "G5 graphics": 2,
+  "G6 works every time": 4,
+  "G7 server sets money (preview only)": 4,
+  "G8 all 5": "no"
+ },
+ "verdict": "Needs work (G8). Every answer is right; the yard may stay the part two of g2-math pv1-pv4.",
+ "wrong": [],
+ "checked": [
+  "All 16,606 items of the 13 levels recomputed from their own numbers (build, place, which, has, stretch, part, join, cmp, order, jump, hop): 0 differ from the key; no 'which place' item has a repeated digit and every 'has' item has exactly one right wagon.",
+  "node v2/tests/yard.js: 6 OK, 0 FAIL (bank, J3/E2/C1 built with the buttons, B1 run of 24 loads at 1366 with 2 misses, C2 at 390).",
+  "Looked at it myself: B1 at 1366 (order, a miss: 'You sent 988. 978 is 9 hundreds, 7 tens and 8 ones' with the pieces drawn and Remember; next order back on the wagon), C2 at 390 (four wagons 2x2 with big boards, WHY card), J4 at 1366. 0 page errors.",
+  "Review 1's points, now: 3 (skill is the move) mostly fixed (11 of 13; E1 and J4 still tap quizzes); 4 (WHY over the panel) fixed; 5 (next order while the camera is away) fixed; 6 (phone wagons tiny) fixed; 7 (excitement) partly: a rush order every 5th order with a gold stone, a halfway moment, the Gate Raising after all 13; 1 (block characters) and 2 (plain, low-poly look) NOT fixed; 8 (reading load) not fixed."
+ ],
+ "change": [
+  "Look (G5, the HoS's 'no more stick figure nonsense'): the boy is still a cube with a head peeking over the wagon (on the phone he stands inside the wagon group), Reb Yona is a black block; cone pines, black-rimmed wheels, flat hills. The 1.0 art order GAME-E5-1 never came back: re-send it from the HoS's image account as a numbered order list (or reuse the cast characters in art/), and put real characters and textured trees in.",
+  "E1 (stretch it) and J4 (which jump?) are still 3-4 way tap quizzes over the yard (J4: '+10 / -100 / -10 / -1' under two wagons). Make the move the skill: E1 unload the wagon into three piles and label them; J4 he loads or takes off the pieces that turn 333 into 323 and the jump is read from what he did.",
+  "A weak reader (G4): 'Remember: Find the load with the fewest hundreds. Tap it first.' and the WHY lines are full sentences; keep the spoken line, but cut each to 6-8 words and lead with the picture (the right load drawn), so a Grade 2 boy below level gets it without reading."
+ ],
+ "not_checked": [
+  "G6 5-minute random tapping and CPU slowed 4x; every word spoken (sound)."
+ ]
+}
