@@ -55,7 +55,7 @@ GRU({
     P('Which line is written right?', '', ['Shmuli frosted the cake?', 'shmuli frosted the cake.', 'Shmuli frosted the cake.'], 2, 'It tells, so it ends with a period: <b>Shmuli frosted the cake.</b>'),
     P('Which end mark does it need?', sh('Is the cake ready'), EM, 1, 'It asks. It needs a question mark.'),
     P('Which end mark does it need?', sh('Eli and I washed the bowls'), EM, 0, 'It tells. It needs a period.'),
-    W('Is it written right? Who\'s right?', sh('Where is Hop?'), ['Avi', 'Yes. Capital start, capital name, question mark.'], ['Naftali', 'No. It tells where Hop is, so it needs a period.'], 0, 'It asks where Hop is. All three things are right.')
+    W('Is it written right? Who\'s right?', sh('Where is Hop?'), ['Avi', 'Yes. Capital start, capital name, question mark.'], ['Naftali', 'No. It tells where Hop is, so it needs a period.'], 0, 'It asks where Hop is. All three things are right.', { c: ['Dovid', 'No. Hop does not need a capital.'] })
   ],
   L3: [
     B('Hop and I hid.', FC, 'A name and I get capitals: <b>Hop and I hid.</b>', ['hop', 'i'], { show: fixit('hop and i hid.') }),
@@ -81,7 +81,7 @@ GRU({
   mixed: [
     P('Which question matches?', sh('Hop is sleepy.'), ['Hop is sleepy?', 'Is Hop sleepy?', 'Sleepy is Hop?'], 1, 'Move <b>is</b> to the front: <b>Is Hop sleepy?</b>'),
     P('What is missing?', sh('Hop licked the bowl clean.'), MS3, 2, 'Who? <b>Hop</b>. What happened? <b>Licked the bowl clean</b>. It is whole.'),
-    W('Who joined them right?', '<p class="spsent">Abba smiled.<br>Zeidy smiled.</p>', ['Chaim', 'Abba and Zeidy smiled.'], ['Naftali', 'Abba smiled and Zeidy.'], 0, 'Join the subjects: <b>Abba and Zeidy smiled.</b>')
+    W('Who joined them right?', '<p class="spsent">Abba smiled.<br>Zeidy smiled.</p>', ['Chaim', 'Abba and Zeidy smiled.'], ['Naftali', 'Abba smiled and Zeidy.'], 0, 'Join the subjects: <b>Abba and Zeidy smiled.</b>', { c: ['Avi', 'Abba smiled Zeidy smiled.'] })
   ],
   check: [
     T('then eli and i ate.', ['then', 'eli', 'i'], TC, 'The start: <b>Then</b>. A name: <b>Eli</b>. The word <b>I</b>.'),
@@ -92,7 +92,7 @@ GRU({
     P('Which end mark does it need?', sh('Shmuli and I swept the floor'), EM, 0, 'It tells. It needs a period.'),
     B('Eli and I sang.', FC, 'A name and I: <b>Eli and I sang.</b>', ['eli', 'i'], { show: fixit('eli and i sang.') }),
     B('Can Hop come in?', FX, 'A capital name, and it asks: <b>Can Hop come in?</b>', ['hop', '.'], { show: fixit('can hop come in.') }),
-    W('Is it written right? Who\'s right?', sh('Did eli bring the eggs?'), ['Dovid', 'Yes. It ends with a question mark.'], ['Avi', 'No. The name Eli needs a capital.'], 1, 'The end is right, but the name needs a capital: <b>Did Eli bring the eggs?</b>'),
+    W('Is it written right? Who\'s right?', sh('Did eli bring the eggs?'), ['Dovid', 'Yes. It ends with a question mark.'], ['Avi', 'No. The name Eli needs a capital.'], 1, 'The end is right, but the name needs a capital: <b>Did Eli bring the eggs?</b>', { c: ['Chaim', 'No. It needs a period at the end.'] }),
     T('yesterday i saw hop.', ['yesterday', 'i', 'hop'], TC, 'The start: <b>Yesterday</b>. The word <b>I</b>. A name: <b>Hop</b>.'),
     P('Which line is written right?', '', ['Hop and i ran.', 'Hop and I ran.', 'hop and I ran.'], 1, 'A name and I: <b>Hop and I ran.</b>'),
     B('I gave Eli a bun.', FX, 'The word <b>I</b>, the name <b>Eli</b>, and a period.', ['i', 'eli'], { show: fixit('i gave eli a bun') })

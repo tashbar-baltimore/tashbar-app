@@ -48,7 +48,7 @@ GRU({
     P('Which end mark does it need?', sh('Why is the cake so flat'), EM, 1, 'It asks why. It needs a question mark.'),
     P('Which end mark does it need?', sh('Shmuli wonders why the cake fell'), EM, 0, 'It tells what Shmuli wonders. It is a statement. It needs a period.'),
     P('Which end mark does it need?', sh('Did Abba wash the bowl'), EM, 1, 'It asks about Abba. It needs a question mark.'),
-    W('Which end mark? Who\'s right?', sh('Eli asked where Hop was'), ['Chaim', 'A question mark. It has the word where.'], ['Naftali', 'A period. It tells what Eli asked.'], 1, 'It tells what Eli did. It is a statement, so it ends with a period.')
+    W('Which end mark? Who\'s right?', sh('Eli asked where Hop was'), ['Chaim', 'A question mark. It has the word where.'], ['Naftali', 'A period. It tells what Eli asked.'], 1, 'It tells what Eli did. It is a statement, so it ends with a period.', { c: ['Avi', 'No mark. It is a fragment with no subject.'] })
   ],
   L2: [
     P('Which question matches?', sh('Hop is hungry.'), ['Is Hop hungry?', 'Hop is hungry?', 'Is hungry Hop?'], 0, 'Move <b>is</b> to the front: <b>Is Hop hungry?</b>'),
@@ -81,6 +81,7 @@ GRU({
     fix: B('Can Eli help?', 'Fix it. Build it.', 'A question ends with a question mark: <b>Can Eli help?</b>', ['.']) },
   mixed: [
     P('What is missing?', sh('The little white bunny.'), MS3, 1, 'What about the bunny? It does not say. Add a predicate.'),
+    P('What is missing?', sh('The little white bunny hid.'), MS3, 2, 'Who hid? The bunny. What did it do? It hid. Nothing is missing.'),
     T('The little white bunny hid.', ['The', 'little', 'white', 'bunny'], 'Tap every word of the subject.', 'Who hid? <b>The little white bunny</b>.'),
     P('Which says it in one sentence?', '', ['Abba and Eli baked bread.', 'Abba baked bread. Eli baked bread.', 'Abba baked bread, Eli baked bread.'], 0, 'Join the two people with and: <b>Abba and Eli baked bread.</b>')
   ],
@@ -91,7 +92,7 @@ GRU({
     P('Which question matches?', sh('The bunny is sorry.'), ['The bunny is sorry?', 'Is the bunny sorry?', 'Sorry is the bunny?'], 1, 'Move <b>is</b> to the front: <b>Is the bunny sorry?</b>'),
     B('Can Zeidy taste it?', Q, 'Move <b>can</b> to the front. End with a question mark.', ['.'], { show: st('Zeidy can taste it.') }),
     B('Is the cake flat?', Q, 'Move <b>is</b> to the front. End with a question mark.', ['.'], { show: st('The cake is flat.') }),
-    W('Which end mark? Who\'s right?', sh('Did Hop eat the frosting'), ['Dovid', 'A question mark. It asks.'], ['Avi', 'A period. It tells about Hop.'], 0, 'It asks if Hop ate it. It needs a question mark.'),
+    W('Which end mark? Who\'s right?', sh('Did Hop eat the frosting'), ['Dovid', 'A question mark. It asks.'], ['Avi', 'A period. It tells about Hop.'], 0, 'It asks if Hop ate it. It needs a question mark.', { c: ['Chaim', 'No mark. It is a fragment.'] }),
     P('Which one asks? The end marks are hidden.', '', ['Shmuli asked what Zeidy wants', 'What does Zeidy want', 'Shmuli knows what Zeidy wants'], 1, '<b>What does Zeidy want?</b> asks. The other two tell: what Shmuli asked, and what he knows.'),
     P('Which word moves to the front?', sh('The plates are dry.'), ['The', 'plates', 'are', 'dry'], 2, 'Move <b>are</b> to the front: <b>Are the plates dry?</b>'),
     P('Which question matches?', sh('Abba was tired.'), ['Was Abba tired?', 'Abba was tired?', 'Tired was Abba?'], 0, 'Move <b>was</b> to the front: <b>Was Abba tired?</b>'),

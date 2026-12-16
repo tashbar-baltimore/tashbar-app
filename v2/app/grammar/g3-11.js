@@ -46,7 +46,7 @@ GRU({
     P('One predicate or two?', sh('Hop jumped and ran away.'), OM, 1, 'Hop did two things: <b>jumped</b> and <b>ran away</b>.'),
     P('One predicate or two?', sh('Shmuli and Dov held the poles.'), OM, 0, 'Two people, one thing they did: <b>held the poles</b>. And joins the subjects here.'),
     P('One predicate or two?', sh('Abba smiled and gave us cupcakes.'), OM, 1, 'Abba did two things: <b>smiled</b> and <b>gave us cupcakes</b>.'),
-    W('One predicate or two? Who\'s right?', sh('Eli and Hop slept.'), ['Naftali', 'One. Eli and Hop did one thing.'], ['Chaim', 'Two. It has the word and in it.'], 0, 'And joins two subjects here. They did one thing: <b>slept</b>.'),
+    W('One predicate or two? Who\'s right?', sh('Eli and Hop slept.'), ['Naftali', 'One. Eli and Hop did one thing.'], ['Chaim', 'Two. It has the word and in it.'], 0, 'And joins two subjects here. They did one thing: <b>slept</b>.', { c: ['Avi', 'None. It is a fragment.'] }),
     P('One predicate or two?', sh('The boys sat in the tent.'), OM, 0, 'The boys did one thing: <b>sat in the tent</b>.'),
     P('One predicate or two?', sh('Dov sat on the blanket.'), OM, 0, 'Dov did one thing: <b>sat on the blanket</b>.')
   ],
@@ -90,7 +90,7 @@ GRU({
     T('Hop climbed up and sat down.', ['climbed', 'up', 'and', 'sat', 'down'], TP, 'What did Hop do? <b>climbed up and sat down</b>.'),
     B('Shmuli woke up and looked out.', JN, 'One Shmuli: <b>Shmuli woke up and looked out.</b>', ['Shmuli'], { show: sh('Shmuli woke up. Shmuli looked out.') }),
     P(WJ, sh('Dov stood up. Dov stretched.'), ['Dov stood up, Dov stretched.', 'Dov stood up and stretched.', 'Dov stood. Up and stretched.'], 1, 'One Dov: <b>Dov stood up and stretched.</b>'),
-    W('One predicate or two? Who\'s right?', sh('Abba opened the box and smiled.'), ['Dovid', 'One. Abba is the only subject here.'], ['Avi', 'Two. Abba opened it and smiled.'], 1, 'One subject, two things he did: two predicates.'),
+    W('One predicate or two? Who\'s right?', sh('Abba opened the box and smiled.'), ['Dovid', 'One. Abba is the only subject here.'], ['Avi', 'Two. Abba opened it and smiled.'], 1, 'One subject, two things he did: two predicates.', { c: ['Chaim', 'None. Smiled is not a sentence by itself.'] }),
     T('The boys packed up and went inside.', ['packed', 'up', 'and', 'went', 'inside'], TP, 'What did they do? <b>packed up and went inside</b>.'),
     B('Eli sat up and rubbed his eyes.', JN, 'One Eli: <b>Eli sat up and rubbed his eyes.</b>', ['Eli'], { show: sh('Eli sat up. Eli rubbed his eyes.') }),
     P('One predicate or two?', sh('The lantern glowed all night.'), OM, 0, 'The lantern did one thing: <b>glowed all night</b>.'),

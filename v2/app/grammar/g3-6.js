@@ -48,7 +48,7 @@ GRU({
     P(WM, ctx('Abba asks:', 'Can you see the barn'), EM3, 1, 'Abba asks. A question mark.'),
     P(WM, ctx('Eli whispers:', 'Follow me into the barn'), EM3, 0, 'Eli whispers. A calm command: a period.'),
     P(WM, ctx('Zeidy cheers:', 'The baby goat is here'), EM3, 2, 'Zeidy cheers. Strong feeling: an exclamation mark.'),
-    W('Which end mark? Who\'s right?', ctx('Abba calls out fast:', 'Catch the donkey'), ['Naftali', 'An exclamation mark. It is a strong command.'], ['Chaim', 'A period. Every command ends with a period.'], 0, 'Abba calls it out fast. A strong command ends with an exclamation mark.')
+    W('Which end mark? Who\'s right?', ctx('Abba calls out fast:', 'Catch the donkey'), ['Naftali', 'An exclamation mark. It is a strong command.'], ['Chaim', 'A period. Every command ends with a period.'], 0, 'Abba calls it out fast. A strong command ends with an exclamation mark.', { c: ['Avi', 'A question mark. Abba wants to know.'] })
   ],
   L2: [
     P(CQ, sh('Hold the lantern up high!'), CE, 0, 'It tells you to do something. A strong command.'),
@@ -56,7 +56,7 @@ GRU({
     P(CQ, sh('Can we run to the barn?'), CE, 2, 'It asks something. It ends with a question mark: a question.'),
     P(CQ, sh('The barn is so dark!'), CE, 1, 'It shows feeling. It tells no one to do anything: an exclamation.'),
     So('Sort: command or exclamation?', CE2, [['Hurry up!', 0], ['How soft the goat is!', 1], ['Come and see!', 0], ['This party is the best!', 1]], 'Commands tell you to do something: <b>Hurry up! Come and see!</b>'),
-    W('Command or exclamation? Who\'s right?', sh('Pet the goat gently!'), ['Dovid', 'An exclamation. It ends with an exclamation mark.'], ['Avi', 'A command. It tells you what to do.'], 1, 'It tells you to pet the goat. A command can end with ! too.')
+    W('Command or exclamation? Who\'s right?', sh('Pet the goat gently!'), ['Dovid', 'An exclamation. It ends with an exclamation mark.'], ['Avi', 'A command. It tells you what to do.'], 1, 'It tells you to pet the goat. A command can end with ! too.', { c: ['Naftali', 'A question. It asks you to pet the goat.'] })
   ],
   L3: [
     B('Look at the baby goat!', 'Eli is so excited. Build it.', 'Said with joy: <b>Look at the baby goat!</b>', ['.'], { show: ctx('Eli says it with joy:', 'look at the baby goat') }),
@@ -93,7 +93,7 @@ GRU({
     So('Sort: command or exclamation?', CE2, [['Open the door!', 0], ['What a big barn this is!', 1], ['Sit down!', 0], ['How tiny she is!', 1]], 'Commands tell you to do something: <b>Open the door! Sit down!</b>'),
     B('Hold my hand!', 'Shmuli is scared. Build it.', 'Said in fear: a strong command, <b>Hold my hand!</b>', ['.'], { show: ctx('Shmuli says in fear:', 'hold my hand') }),
     B('Please sit here.', 'Zeidy asks calmly. Build it.', 'A calm command: <b>Please sit here.</b>', ['!'], { show: ctx('Zeidy asks calmly:', 'please sit here') }),
-    W('Which end mark? Who\'s right?', ctx('Abba says softly:', 'Close the gate'), ['Dovid', 'A period. Abba says it softly.'], ['Avi', 'An exclamation mark. Every command needs one.'], 0, 'Abba says it softly. A calm command ends with a period.'),
+    W('Which end mark? Who\'s right?', ctx('Abba says softly:', 'Close the gate'), ['Dovid', 'A period. Abba says it softly.'], ['Avi', 'An exclamation mark. Every command needs one.'], 0, 'Abba says it softly. A calm command ends with a period.', { c: ['Chaim', 'A question mark. Abba is asking.'] }),
     P(WM, ctx('Shmuli asks:', 'May I pet the goat'), EM3, 1, 'Shmuli asks. A question mark.'),
     B('How cute the donkey is!', 'Eli is so happy. Build it.', 'Strong feeling: <b>How cute the donkey is!</b>', ['.'], { show: ctx('Eli is so happy:', 'how cute the donkey is') }),
     P(CQ, sh('Will you come back here?'), CE, 2, 'It asks something. It ends with a question mark: a question.')

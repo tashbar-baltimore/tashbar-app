@@ -16,9 +16,10 @@ Session: session_01Ub8m76eSfsGb8Ae9A7Pv6T from 2026-12-16 20:10 UTC (took over f
    'Sentence or fragment?' / 'Does it tell or ask?' ask is 'What is it?', and the third choice is right at least once in practice
    and once in the check (g3-1 'Nothing: it is whole' x2, g3-3 x1, g3-4 'a question' x2, g3-5, g3-6 x2, g3-7, g3-9 'Both are whole'
    x2 and 'a question' x2, g3-10 x2); hook points g3-1, g3-4, g3-9 as whole sentences ('Number 1 tells ...', '"In the hay" is a
-   fragment.'); g3-2 last why names both others. 18 OK, 0 fails (g3-1..7, 9, 10). NEXT: gr-check.js lists 36 two-person Who's right?
-   outside Together in g3-1..g3-15 (MISTAKES 56): give each a third person with a real slip (`{ c: [name, line] }`), and g3-2
-   'Nothing: it is whole' (never right 2x), g3-7 'The lantern' (never right 2x); then ask GRAM-G3-AB-FIX2 in LANES.
+   fragment.'); g3-2 last why names both others. 18 OK, 0 fails (g3-1..7, 9, 10). DONE (21:00): all 36 two-person Who's right?
+   outside Together in g3-1..g3-15 now have a third person with a real slip (`c:`); g3-2 mixed adds 'The little white bunny hid.'
+   (Nothing: it is whole is right); g3-7 'The lantern gave off a warm light' (lantern right). NEXT: play g3-1..g3-15 (runrepo.js,
+   small sets), then ask GRAM-G3-AB-FIX2 in LANES.
 1. GRAM-G3-C **passed** (2L0, `grammar-g3-c-2l0.json`); its small notes are done (g3-12 teach 3 shows two joined sentences; g3-15 'Pick where Hop sleeps', hookb 'name things'). CHANGES lines written.
 2. **Waiting: GRAM-G3-AB-FIX** (rules 12/14 re-review of passed g3-1 .. g3-10). While it waits: no new lessons; review the oldest unclaimed batch not built by 3L2 (done so far: GRAM-G2-B-FIX, L1-MATH-A, GRAM-G4-C, L1-MATH-D).
 3. After GRAM-G3-AB-FIX passes: batch 4 (program.json after GRAM.L03.12: GRAM.L03.13 concrete and abstract nouns, MECH.L03.04 capitalizing proper nouns, GRAM.L03.14 singular and plural, GRAM.L03.15 plurals y to -ies, MECH.L03.05 punctuating the four kinds; new story from art/CATALOG.md, e.g. g2-turtle or g2-robot). Build to RULES.md 11-14 from the start: 3 choices, hook pair + point, capitals.

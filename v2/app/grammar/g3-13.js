@@ -48,7 +48,7 @@ GRU({
     P(SQ, sh('Dov and Shmuli climbed the hill.'), SC, 0, 'One subject part, Dov and Shmuli. Simple.'),
     P(SQ, sh('Eli hugged Hop and fell asleep.'), SC, 0, 'One subject part, Eli. Simple.'),
     P(SQ, sh('Shmuli was tired, but Dov was wide awake.'), SC, 1, 'Two subjects, Shmuli and Dov, each with its own predicate: compound.'),
-    W('Simple or compound? Who\'s right?', sh('Hop ate a crumb, and the turtle ate a leaf.'), ['Naftali', 'Compound. Hop ate, and the turtle ate.'], ['Chaim', 'Simple. It is about eating the whole time.'], 0, 'Two subjects, Hop and the turtle, each with its own predicate: compound.'),
+    W('Simple or compound? Who\'s right?', sh('Hop ate a crumb, and the turtle ate a leaf.'), ['Naftali', 'Compound. Hop ate, and the turtle ate.'], ['Chaim', 'Simple. It is about eating the whole time.'], 0, 'Two subjects, Hop and the turtle, each with its own predicate: compound.', { c: ['Avi', 'Simple. The comma makes it one sentence.'] }),
     P(SQ, sh('Abba smiled and gave us cupcakes.'), SC, 0, 'One subject part, Abba. Simple.')
   ],
   L2: [
@@ -91,7 +91,7 @@ GRU({
     P(WJ, sh('The tent was small, ___ we all fit inside.'), JW, 1, 'Small, but we fit! A turn: <b>but</b>.'),
     P(WJ, sh('Shall we sing, ___ shall we tell a story?'), JW, 2, 'Sing or tell a story: a choice. <b>or</b>.'),
     B('Hop hid, and Eli looked for him.', JN, 'A comma, then and: <b>Hop hid, and Eli looked for him.</b>', ['but'], { show: sh('Hop hid. Eli looked for him. (and)') }),
-    W('Simple or compound? Who\'s right?', sh('Eli laughed and clapped.'), ['Dovid', 'Simple. Eli is the only subject.'], ['Avi', 'Compound. It has two actions in it.'], 0, 'One subject part, Eli. Simple.'),
+    W('Simple or compound? Who\'s right?', sh('Eli laughed and clapped.'), ['Dovid', 'Simple. Eli is the only subject.'], ['Avi', 'Compound. It has two actions in it.'], 0, 'One subject part, Eli. Simple.', { c: ['Chaim', 'Compound. It needs a comma before and.'] }),
     P(WJ, sh('Abba made cocoa, ___ we drank it all.'), JW, 0, 'One more thing that happened: <b>and</b>.'),
     B('Dov wanted to sleep, but Shmuli talked.', JN, 'A comma, then but: <b>Dov wanted to sleep, but Shmuli talked.</b>', ['and'], { show: sh('Dov wanted to sleep. Shmuli talked. (but)') }),
     P(SQ, sh('The birds sang, but Eli kept sleeping.'), SC, 1, 'Two subjects, each with its own predicate: compound.'),

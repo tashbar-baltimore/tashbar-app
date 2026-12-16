@@ -47,7 +47,7 @@ GRU({
     P('Which one is a sentence?', '', ['Under the big wooden kitchen table.', 'Hop ran under the table.', 'Ran under the table.'], 1, 'Only one says who and what happened: <b>Hop ran under the table.</b>'),
     P('Which one is a sentence?', '', ['The oven was hot.', 'The hot oven in the corner.', 'Was very hot.'], 0, 'What? <b>The oven</b>. What about it? <b>was hot</b>.'),
     P('Which one is a fragment?', '', ['Zeidy laughed.', 'Shmuli cried out loud.', 'The flat, sad cake.'], 2, 'It names a thing, <b>the flat, sad cake</b>, but says nothing about it.'),
-    W('Is it a sentence? Who\'s right?', '<p class="spsent"><b>Abba washed the bowls.</b></p>', ['Naftali', 'It is a sentence. It has who and what happened.'], ['Chaim', 'It is a fragment. It has no subject, so it is not whole.'], 0, 'Who? <b>Abba</b>. What did he do? <b>washed the bowls</b>. A whole sentence.')
+    W('Is it a sentence? Who\'s right?', '<p class="spsent"><b>Abba washed the bowls.</b></p>', ['Naftali', 'It is a sentence. It has who and what happened.'], ['Chaim', 'It is a fragment. It has no subject, so it is not whole.'], 0, 'Who? <b>Abba</b>. What did he do? <b>washed the bowls</b>. A whole sentence.', { c: ['Avi', 'It is a fragment. It has no predicate.'] })
   ],
   L2: [
     P('What is missing?', '<p class="spsent"><b>Cracked three eggs.</b></p>', MS3, 0, 'Who cracked them? It does not say. Add a subject.'),
@@ -89,7 +89,7 @@ GRU({
     P('What is missing?', '<p class="spsent"><b>Eli and his cousin.</b></p>', MS3, 1, 'What did they do? Add a predicate.'),
     B('Shmuli tasted the frosting.', 'Add who. Build the sentence.', 'Add the subject: <b>Shmuli</b> tasted the frosting.', ['tasting'], { show: fr('Tasted the frosting.', 'Who? Shmuli.') }),
     B('The cookies smelled sweet.', 'Add what happened. Build the sentence.', 'Add the predicate: The cookies <b>smelled sweet</b>.', ['smelling'], { show: fr('The cookies.', 'What about them? They smelled sweet.') }),
-    W('Is it a sentence? Who\'s right?', '<p class="spsent"><b>Zeidy sat down.</b></p>', ['Avi', 'It is a fragment. It is much too short to be a sentence.'], ['Dovid', 'It is a sentence. It has who and what happened.'], 1, 'Who? <b>Zeidy</b>. What did he do? <b>sat down</b>. Short, but whole.'),
+    W('Is it a sentence? Who\'s right?', '<p class="spsent"><b>Zeidy sat down.</b></p>', ['Avi', 'It is a fragment. It is much too short to be a sentence.'], ['Dovid', 'It is a sentence. It has who and what happened.'], 1, 'Who? <b>Zeidy</b>. What did he do? <b>sat down</b>. Short, but whole.', { c: ['Chaim', 'It is a fragment. It does not say where he sat.'] }),
     P('Which one is a sentence?', '', ['After the big mess.', 'Abba cleaned up.', 'Cleaned up the mess.'], 1, 'Who? <b>Abba</b>. What did he do? <b>cleaned up</b>.'),
     P('Which one is a fragment?', '', ['Hop sat in the big flour sack.', 'The bunny in the flour sack.', 'Hop sneezed.'], 1, 'It names <b>the bunny</b> but says nothing about him.'),
     P('What is missing?', '<p class="spsent"><b>Then wiped his glasses.</b></p>', MS3, 0, 'Who wiped them? Add a subject.'),
