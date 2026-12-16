@@ -4,7 +4,7 @@
    New rule: long a has many spellings: a_e (face), ai (rail), ay (clay), eigh (eight), ey (they), and a alone at the end of a syllable (ma-jor).
    Builds on: Unit 1 (short vowels); Grade 2 long a. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws2', skill: 'I can spell long a six ways.', teams: 'eigh|ai|ay|ey',
+id: 'g4-ws2', say: { ache: 'a · ch (here ch says /k/) + silent e (it makes a say its name)' }, skill: 'I can spell long a six ways.', teams: 'eigh|ai|ay|ey',
 groups: [
  { bin: 'a_e', tap: 'a and silent e', words: ['pale', 'slate', 'face', 'ache', 'gate'] },
  { bin: 'ai, ay', tap: 'ai or ay', words: ['rail', 'drain', 'paint', 'clay', 'tray'] },
@@ -22,7 +22,7 @@ review: [ ['wealth', 'Torah is worth more than wealth.'], ['shelf', 'Put it on t
 heart: [ ['great', 'What a great day!'], ['straight', 'Stand up straight.'], ['break', 'Don’t break the cup.'] ],
 sortSay: 'Sort by the long a spelling.', sortHint: 'Look for a_e, ai, ay, eigh or ey.',
 hook: { label: 'Eight cars', title: 'The old train had <em>eight</em> cars.', pic: '/pics/b-and-o-steam-locomotive.webp', alt: 'An old steam train engine on rails',
- lines: ['It rode on a long <b>rail</b>.', 'Its smoke was <b>pale</b> gray.', 'eight, rail, pale: one sound, three spellings!'] },
+ lines: ['We held the <b>rail</b> and climbed on.', 'Its smoke was <b>pale</b> gray.', 'eight, rail, pale: one sound, three spellings!'] },
 hookb: { kind: 'pick', say: 'Which word says long a?', show: '<p class="spsent">Long a says its name: a, like <b>day</b>.</p>', opts: ['they', 'then'], right: 0, n: 'they',
  why: '<b>they</b>: th · ey. Here ey says long a.', pay: 'ey can say long a!' },
 teach: [

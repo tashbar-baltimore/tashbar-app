@@ -10,14 +10,15 @@ Seat: session_012aQwkz9B1hYghUaQ3RKNTm, 2026-12-16. Pair: seat 1G (Snowline) add
 - Words: hers first; where the source shows only part of her 20, the rest are words of the same pattern, marked "added" in the file's head.
 - Our own sentences (frum life, boys' names, kosher food); pictures only from `art/`.
 
-## Lessons done to unit: Grade 4 Units 1-5 (`v2/app/g4-words/ws1-5`: short vowels; long a, e, i, o). Each reaches Done at 1366 (all right, 3 stars) and 390 (with misses, set B), 0 fails. DRAFT: not yet reviewed by an independent reviewer.
+## Lessons done to unit: Grade 4 Units 1-5 (`v2/app/g4-words/ws1-5`: short vowels; long a, e, i, o). Each reaches Done at 1366 (all right, 3 stars) and 390 (with misses, set B), 0 fails. Independent review 1 (2026-12-16): scores ws1 5/4/5/5/5, ws2 5/5/5/5/5, ws3 4/4/4/4/5, ws4 5/4/5/4/5, ws5 3/4/4/4/5 (correctness, clarity, real rule, sentences, fit); one wrong answer (ws5 rhyme: mole rhymes with roll) and 17 smaller points, all fixed the same day (capital Most in a fix, own as a heart word, Gemara to Pirkei Avos, hook pictures and lines, ws3 bin name, freeze to speed, beach to peach and a lake, igh note, sigt to site, sort hints, ache says /k/). Waits for: the HoS's look on the panel.
 ## Game levels done to unit: none (seat 1G)
 ## Next
-1. Independent review of Grade 4 Units 1-5 (every answer right, no score below 3); her 3 passes (edit, line edit, proofread).
+1. Her 3 passes on Units 1-5 (edit, line edit, proofread); then the HoS's look on the panel.
 2. Batch 2: Grade 4 Units 6-10 (prefixes; digraphs; three-letter blends; r-controlled /är/ /ôr/; suffixes).
 3. Seat 1G: Snowline levels for WS.G4.U01-U05, then `HALF.map` lines.
 
 ## Decisions
+- Engine: `say` per unit overrides "say it slowly" for a word the rule would mislead (ache: ch says /k/); no silent-e note when a vowel team already makes the long sound (speed, cheese).
 - Shared engine `ws-unit.js` takes `teams` per unit (Grade 4 letter teams: ea, ai, igh ...), so "say it slowly" keeps them together; Grade 2 units unchanged.
 - `pv.css`: on phones the sound boxes are 38px and wrap, so 8-letter words fit at 390px (CHANGES.md).
 - Where her source shows only part of a unit's 20 words, added words of the same pattern are listed in each file's head.
