@@ -44,7 +44,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Juice for the siyum', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'More than 15 left, or fewer?', show: '<div class="num" style="text-align:center">4 packs of 5. Gives 3 away.</div>', opts: ['More than 15', 'Fewer than 15'], right: 0, n: 'more',
+    PV.ask(sc, { kind: 'pick', say: 'More than 15 left, or fewer?', show: '<div class="num" style="text-align:center">4 packs of 5. Gives 3 away.</div>', opts: ['More than 15', 'Fewer than 15', 'Just 15'], keep: true, right: 0, n: 'more',
       why: '4 × 5 = 20. 20 − 3 = <b>17</b>. More than 15!', pay: '17! More than 15.' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {

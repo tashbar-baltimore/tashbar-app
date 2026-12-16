@@ -28,7 +28,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Zeidy\'s clocks', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Which hand tells the hour?', show: '<div class="guide" style="justify-content:center"><div style="width:180px">' + PV.clock(4, 15) + '</div></div>', opts: ['The short hand', 'The long hand'], right: 0, n: 'short',
+    PV.ask(sc, { kind: 'pick', say: 'Which hand tells the hour?', show: '<div class="guide" style="justify-content:center"><div style="width:180px">' + PV.clock(4, 15) + '</div></div>', opts: ['The short hand', 'The long hand', 'Both hands together'], keep: true, right: 0, n: 'short',
       why: 'The short hand tells the hour. It is just past the <b>4</b>. The long hand tells the minutes. Let\'s learn to read it!', pay: 'Short hand: the hour!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {

@@ -20,8 +20,8 @@
     miss: function () { var j = R(3, 9), s = R(2, 15), a = list(s, j, 5), m = R(1, 3), sh = a.map(function (v, i) { return i === m ? '<span style="color:#e0452b">?</span>' : v; });
       return { kind: 'pad', n: a[m], say: 'What number is missing?', show: '<div class="num" style="text-align:center">' + sh.join(', ') + '</div>', short: 'miss ' + a.join(','),
         why: 'The rule is +' + j + '. ' + a[m - 1] + ' + ' + j + ' = <b>' + a[m] + '</b>.' }; },
-    nine: function () { var ok = R(0, 1), v = ok ? 9 * R(2, 9) : PV.pick([37, 46, 55, 64, 28, 19, 47, 56]); if (!ok && v % 9 === 0) v++; var t = Math.floor(v / 10), o = v % 10;
-      return { kind: 'pick', say: 'Is ' + v + ' in the 9s?', show: '<div class="num" style="text-align:center">' + v + ' &nbsp; → &nbsp; ' + t + ' + ' + o + ' = ?</div>', opts: ['Yes, the digits make 9', 'No, the digits do not make 9'], right: ok ? 0 : 1, n: ok ? 'yes' : 'no', short: 'nine ' + v,
+    nine: function () { var ok = R(0, 1), v = ok ? 9 * R(2, 9) : PV.pick([37, 46, 55, 64, 28, 19, 47, 56]); if (!ok && v % 9 === 0) v++; var t = Math.floor(v / 10), o = v % 10, s = t + o, d = R(0, 1) && s - 1 !== 9 ? s - 1 : (s + 1 === 9 ? s + 2 : s + 1), no = (ok ? [8, 10] : [s, d]).sort(function (x, y) { return x - y; });
+      return { kind: 'pick', say: 'Is ' + v + ' in the 9s?', show: '<div class="num" style="text-align:center">' + v + ' &nbsp; → &nbsp; ' + t + ' + ' + o + ' = ?</div>', opts: ['Yes, the digits make 9'].concat(no.map(function (x) { return 'No, the digits make ' + x; })), keep: true, right: ok ? 0 : 1 + no.indexOf(s), n: ok ? 'yes' : 'no, ' + (t + o), short: 'nine ' + v,
         why: t + ' + ' + o + ' = ' + (t + o) + '. ' + (ok ? '<b>Yes</b>, it is in the 9s.' : '<b>No</b>, not in the 9s.') }; }
   };
   var LEVELS = [
@@ -45,7 +45,7 @@
     PV.ask(sc, { kind: 'pad', n: 35, say: 'Warm-up! What is 7 × 5?', show: '<div class="num" style="text-align:center">7 × 5 = <span style="color:#e0452b">?</span></div>', why: 'Count by 5s seven times: <b>35</b>.', pay: '35!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Warm-up! Is 17 odd or even?', show: '<div class="num" style="text-align:center">17</div>', opts: ['Odd', 'Even'], right: 0, n: 'odd', why: '8 pairs and 1 left over: <b>odd</b>.', pay: 'Odd!' }, 'learn', PV.go);
+    PV.ask(sc, (function (it) { it.say = 'Warm-up! ' + it.say; it.pay = 'Odd numbers end in 1, 3, 5, 7, 9!'; return it; })(PV.oeAll('odd', 17, 11, 99)), 'learn', PV.go);
   } });
   var worked = function (sc, title, body, notes, end) {
     var k = 0;

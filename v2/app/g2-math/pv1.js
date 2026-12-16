@@ -160,15 +160,15 @@
   } });
   /* 8. MIXED REVIEW (earlier skills) */
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var a = R(2, 8), b = R(1, 9); if (a === b) b = (b % 9) + 1; var big = a * 10 + b, small = b * 10 + a; var s0 = R(2, 8) * 100 + R(1, 5) * 10;
+    var a = R(2, 8), b = R(1, 9); if (a === b) b = (b % 9) + 1; var big = a * 10 + b, small = b * 10 + a, least = Math.min(a, b) * 11; var s0 = R(2, 8) * 100 + R(1, 5) * 10;
     var n10 = R(2, 8) * 10 + R(1, 9);
     var items = [
       { kind: 'more10', n: n10 + 10, places: 2, say: 'What is <em>10 more</em> than ' + n10 + '?', show: '<div class="num">' + n10 + ' + 10</div>', why: '10 more: the tens go up by 1. It is <b>' + (n10 + 10) + '</b>.' },
-      { kind: 'compare', say: 'Tap the <em>bigger</em> number.', opts: Math.random() < .5 ? [big, small] : [small, big], why: 'Look at the tens first. ' + Math.max(big, small) + ' has more tens.' },
+      { kind: 'compare', say: 'Tap the <em>biggest</em> number.', opts: [big, small, least].sort(function () { return Math.random() - .5; }), why: 'Look at the tens first. ' + Math.max(big, small) + ' has the most tens.' },
       { kind: 'count10', n: s0 + 30, say: 'Count by tens. What comes next?', show: '<div class="num" style="font-size:44px">' + s0 + ', ' + (s0 + 10) + ', ' + (s0 + 20) + ', ?</div>', why: 'Each jump adds one ten. Next is <b>' + (s0 + 30) + '</b>.' },
       I.build(withZero())
     ];
-    items[1].right = items[1].opts[0] > items[1].opts[1] ? 0 : 1;
+    items[1].right = items[1].opts.indexOf(Math.max.apply(null, items[1].opts));
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2c6aad">Mixed review · ' + (i + 1) + ' of 4</p>' }); };
     one();
   } });

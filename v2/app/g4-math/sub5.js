@@ -12,9 +12,9 @@
     sub: function (p) { p = p || plain(); return { kind: 'col', op: '-', a: p[0], b: p[1], n: p[0] - p[1], say: 'Subtract in columns.', short: F(p[0]) + ' − ' + F(p[1]), why: F(p[0]) + ' − ' + F(p[1]) + ' = <b>' + F(p[0] - p[1]) + '</b>.' }; },
     zero: function () { return I.sub(zeroTop()); },
     round: function () { var g = R(1, 9) * 100000, b = R(10000, g - 1000); if (g > 900000) g = 900000; return I.sub([g, b]); },
-    back: function () { var p = zeroTop(), d = p[0] - p[1], off = R(0, 1) ? 0 : PV.pick([1000, 100, 10]), g = d + off, sum = g + p[1];
-      return { kind: 'pick', say: 'Add back to check. Is it right?', show: B(F(p[0]) + ' − ' + F(p[1]) + ' = ' + F(g)), opts: ['Yes, it adds back.', 'No, it does not.'], right: off ? 1 : 0, n: off ? 'no' : 'yes', short: 'check ' + F(p[0]) + ' − ' + F(p[1]),
-        why: F(g) + ' + ' + F(p[1]) + ' = ' + F(sum) + '. ' + (off ? 'That is not ' + F(p[0]) + ', so it is wrong. The answer is <b>' + F(d) + '</b>.' : 'That is the top number, so <b>it is right</b>.') }; },
+    back: function () { var p = zeroTop(), d = p[0] - p[1], off = R(0, 2) === 0 ? 0 : PV.pick([1000, 100, 10]) * (R(0, 1) && d > 2000 ? -1 : 1), g = d + off, sum = g + p[1];
+      return { kind: 'pick', say: 'Add back to check. Is it right?', show: B(F(p[0]) + ' − ' + F(p[1]) + ' = ' + F(g)), keep: true, opts: ['Yes, it adds back.', 'No, the answer is too big.', 'No, the answer is too small.'], right: !off ? 0 : (off > 0 ? 1 : 2), n: !off ? 'yes' : (off > 0 ? 'too big' : 'too small'), short: 'check ' + F(p[0]) + ' − ' + F(p[1]),
+        why: F(g) + ' + ' + F(p[1]) + ' = ' + F(sum) + '. ' + (off ? 'That is ' + (off > 0 ? 'more' : 'less') + ' than ' + F(p[0]) + ', so the answer is <b>too ' + (off > 0 ? 'big' : 'small') + '</b>. It is ' + F(d) + '.' : 'That is the top number, so <b>it is right</b>.') }; },
     nines: function () { var z = PV.pick(['3,005', '60,004', '50,000', '700,002']), n = +z.replace(/,/g, ''), s = String(n), j = s.length - 2; var o = s.split(''); o[0] = String(+o[0] - 1); for (var i = 1; i < s.length - 1; i++) o[i] = '9'; o[s.length - 1] = String(+s[s.length - 1] + 10);
       var right = o.slice(0, -1).join('') + '|' + o[s.length - 1], w1 = s.slice(0, -1) + '|' + (+s[s.length - 1] + 10), w2 = String(+s[0] - 1) + s.slice(1, -1) + '|' + (+s[s.length - 1] + 10);
       var fmt = function (t) { var q = t.split('|'); return q[0].split('').concat([q[1]]).join(' · '); };
