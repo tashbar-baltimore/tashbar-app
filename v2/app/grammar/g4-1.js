@@ -8,7 +8,7 @@
    No choice shows the end mark when the kind is the question (MISTAKES 32): the words decide, not the mark.
    Items never have two right end marks: What/How exclamations offer only ? and !; calm commands say "calmly"; a sort card has no end mark, so he sorts by meaning, not by looks.
    Builds on: Level 3, commands and exclamations (GRAM.L03.03-04). Engine: gr-unit.js. Story: Lost on the Ridge Trail (Grades 4-5 storybook B2). */
-var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
+var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var KS = ['Statement', 'Question', 'Command', 'Exclamation'];
 var KIND = 'What kind of sentence is it?';
 GRU({
@@ -51,11 +51,11 @@ GRU({
   ],
   levels: ['Level 1: what is its job?', 'Level 2: pick the end mark', 'Level 3: change the kind'],
   L1: [
-    P(KIND, '<b>The wind took my cap ___</b>', KS, 0, 'It tells what happened. It is a <b>statement</b>.'),
+    P('Avrumi says it calmly. What kind is it?', '<b>The wind took my cap ___</b>', KS, 0, 'It tells what happened. It is a <b>statement</b>.'),
     P(KIND, '<b>Did you see where it went ___</b>', KS, 1, 'It asks something. It is a <b>question</b>.'),
-    P(KIND, '<b>Look behind that rock ___</b>', KS, 2, 'It tells someone to do something. It is a <b>command</b>.'),
+    F('Tap every command.', ['Look behind that rock', 'The rock is huge', 'Stay on the trail', 'Did you look there'], ['Look behind that rock', 'Stay on the trail'], 'A command tells someone what to do: <b>Look behind that rock. Stay on the trail.</b>'),
     P(KIND, '<b>What a strong wind this is ___</b>', KS, 3, 'It shows strong feeling. It does not ask. It is an <b>exclamation</b>.'),
-    P(KIND, '<b>How did the cap fly so far ___</b>', KS, 1, '<b>How did ...</b> asks something. It is a <b>question</b>.'),
+    B('How did the cap fly so far?', 'Build the question.', '<b>How did ...</b> asks something. It ends with <b>?</b>', ['!']),
     So('Read each one. What is its job?', KS, [['the trail is wet', 0], ['can you see the blue mark', 1], ['tie your boots', 2], ['what a mess this is', 3]], 'Tells: <b>the trail is wet</b>. Asks: <b>can you see</b>. Order: <b>tie your boots</b>. Feeling: <b>what a mess</b>.')
   ],
   L2: [

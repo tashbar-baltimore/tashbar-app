@@ -39,7 +39,7 @@ GRU({
   L1: [
     P('Who is the subject?', '<b>Eli shook the towel.</b>', ['Eli', 'the towel', 'shook'], 0, 'Who shook? <b>Eli</b>.'),
     P('What is the subject?', '<b>The lamp lit the sukkah.</b>', ['the sukkah', 'lit', 'The lamp'], 2, 'What lit the sukkah? <b>The lamp</b>.'),
-    P('Who is the subject?', '<b>Zeidy told a story.</b>', ['a story', 'Zeidy', 'told'], 1, 'Who told? <b>Zeidy</b>. The story did not tell anything.'),
+    T('The two boys swept the floor.', ['The', 'two', 'boys'], 'Tap every word of the subject.', 'Who swept? <b>The two boys</b>. All three words name them.'),
     So('Sort: naming part or telling part?', NT, [['Our new table', 0], ['got wet', 1], ['Abba and Zeidy', 0], ['ate fish', 1]], 'Naming parts: <b>Our new table, Abba and Zeidy</b>.'),
     So('Sort: naming part or telling part?', NT, [['The big pot', 0], ['was full', 1], ['Shmuli', 0], ['said a bracha', 1]], 'Naming parts: <b>The big pot, Shmuli</b>.'),
     W('Who is the subject? Who\'s right?', '<b>Shmuli hugged Zeidy.</b>', ['Eli', 'Zeidy'], ['Chaim', 'Shmuli'], 1, 'Who hugged? <b>Shmuli</b>. Zeidy got the hug.')

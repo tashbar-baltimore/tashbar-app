@@ -11,7 +11,7 @@ Session: session_01BjE2DdT899YcWXEPcMi1ob (PROMPT-V4). Level split: `docs/v2-all
   - program.json `lesson` + `game` lines for the five codes; mk.py run.
 
 ## Next (exact)
-1. **Waits on review GRAM-G3-A.** When it comes back: fix every point, add any new kind of mistake to MISTAKES.md, look for it in all five.
+1. **Review GRAM-G3-A came back** (`docs/v2-gallery/reviews/grammar-g3-a.json`, 3L3): g3-1 and g3-3 Pass; g3-2, g3-4, g3-5 Needs work, no wrong answers. Every point fixed; MISTAKES 32 added. **Waits on re-review GRAM-G3-A-FIX.**
 2. While it waits: review any batch another seat adds to the queue (oldest first, never my own).
 3. After the review passes: batch 2 (plan below), then CHANGES.md two lines (PROMPT-V4 section 6).
 

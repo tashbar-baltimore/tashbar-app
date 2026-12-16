@@ -21,14 +21,13 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
 - Game half: `game: { game: 'snowline', skill: 'WS.G1.U0N' }`: "Coming soon" until Snowline has Level 1 slopes (1G).
 
 ## Next (exact)
-1. While WS-G1-A waits for review (one batch at a time): review the oldest batch I did not build (LANES review queue), or fix AIM FOR misses.
-2. When the review comes back: fix every point; add new kinds of mistakes to MISTAKES.md; fix the maker once.
-3. Then Units 6-10: blends; digraphs th, sh; ch, tch, wh, ph; long a (a_e); long i (i_e) (program.json Level 1 rows 6-10). The maker needs:
+1. (done) Review WS-G1-A fixed in the maker, see the end of this file.
+2. Units 6-10 (batch WS-G1-B). Then Units 6-10: blends; digraphs th, sh; ch, tch, wh, ph; long a (a_e); long i (i_e) (program.json Level 1 rows 6-10). The maker needs:
    CCVC/CVCC words (WORDS check allows only CVC now), and the digraph units need letter-team tiles (sh as one tile) like ws-unit TEAMS.
 4. Ask 1G (Snowline) for Level 1 slopes WS.G1.U01-U05 (note in snowline card).
 
 ## Open problems / waits on
-- Waits on: independent review of WS-G1-A.
+- Nothing waits: WS-G1-A reviewed (all Pass) and fixed.
 - Kindergarten: 2.0 has `k-abc` (letters) already; Level K Word Study rows are not in program.json. Not started; HOS QUESTION only if needed later.
 
 ## How to check
@@ -40,3 +39,8 @@ File `docs/v2-gallery/reviews/g1-words-a-3l.json`. Every answer right; 10 OK, 0 
 1. Pictures with a second name and another vowel: gift ("present"), bed (pillows photo: "pillow"), dish (a plate: "plate"), cub ("bear"). Drop them from VOW or swap the picture.
 2. Short-e rhymes: only "well" has two pictures; add a family (hen/pen, pet/jet) so the e rhyme is not always the same.
 3. Short-i rhymes: only "wish" (fish, dish), and dish is the plate picture; add big/pig/wig or similar.
+
+**Fixed (2026-12-16):** VOW now has `words` (pictures named one way: used for sorts, finds, rhymes) and `read` (pictures only tapped after reading the word: mat, dog, ox, cub, bun, duck).
+gift, dish, bed and rock pictures removed from the maker (bed stays a word to spell, with no picture). Rhyme families rebuilt from sort-safe pictures:
+short i now wish/fish, win/pin, pink/ink; short e well/bell/shell, pet/net, rest/nest, went/tent, melt/belt; a family with one picture asks "Tap the picture that rhymes with X." (1 of 4).
+check-keys now also fails any sort, find or rhyme card that is not sort-safe. The same mistake (a picture named two ways) is MISTAKES 34; nothing new to add.
