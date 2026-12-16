@@ -60,6 +60,11 @@ function signs(K, today){
   return out;
 }
 
+/* the course (course.js): which land and lesson, how many done, and the sounds he slipped on most lately */
+function course(K){ const C = root.KriahCourse; if(!C) return ''; const i = C.at(K.S), L = C.SEQ[i], land = C.LANDS[L.u], done = Object.keys((K.S.course||{}).done||{}).length;
+  const h = (K.S.course||{}).h||{}, weak = Object.keys(h).map(w=>[w, h[w].filter(x=>!x).length, h[w].length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  return `<h3>The course</h3><p>${done} of ${C.SEQ.length} lessons done. Now: <b>${esc(L.t)}</b>, in ${esc(land.name)}.</p>`
+   + (weak.length ? `<p class="muted">Lately he slipped on: ${weak.map(([w,n,t])=>`<bdi dir="rtl" class="hx">${esc(w)}</bdi> (${n} of ${t})`).join(', ')}. These come back in his warm-ups.</p>` : ''); }
 function render(K, o){
   const N = o.N, H = K.holes(), top = H[0], R = o.rank, today = o.today;
   const cur = STEPS.find(s=>!K.stepDone(s.id)), done = STEPS.filter(s=>K.stepDone(s.id)).length;
@@ -71,6 +76,7 @@ function render(K, o){
   <p>Rank: <b>${esc(R.name)}</b>. ${done} of ${STEPS.length} steps done. ${cur?`Now working on: <b>${esc(cur.name)}</b>.`:'Every step is done.'}
    ${K.S.sessions?` ${K.S.sessions} ${K.S.sessions===1?'practice':'practices'} so far${K.S.best?`; best one-minute race: ${K.S.best}`:''}.`:''}</p>
 
+  ${course(K)}
   <h3>${top?'His gap':'His gap: nothing clear yet'}</h3>
   ${top?`<div class="hole"><h3>${esc(top.t)}${top.where?' — <span dir="auto">'+heb(top.where)+'</span>':''}</h3>
    <dl><dt>What we saw</dt><dd>${heb(top.ev)}</dd>
