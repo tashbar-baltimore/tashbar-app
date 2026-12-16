@@ -124,3 +124,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Waits on FIX1: Level 2 Word Study Units 7-15 still have words he has not been taught to read (DECODABLE.md); being fixed five units at a time.
 - WS-G45-FIX passed re-review 3 (REV3): Level 4-5 Word Study, the last 3 wrong answers fixed (g4 ws10 gap sort, g4 ws15).
 - Left, small: 'eddies' in one g5 rhyme set.
+- Level 1 Word Study, rules 11-14 (seat 1L0, passed WS-G1-RULES-FIX): a Level 1 boy now reads only what he has been taught (titles, story lines, sentences, the note to fix; new check `check-read.js`); "What went wrong?" shows his word with one spot marked; no 2-way questions; the point sits in its own box.
+- Also: each picture has its own small speaker button, so hearing a word never picks it (MISTAKES 45). Waits on: Snowline Level 1 slopes (asked in the Snowline HANDOFF).
