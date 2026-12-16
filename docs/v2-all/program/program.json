@@ -889,6 +889,13 @@
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
       "code": "MATH.MEAS.L01.01",
       "game": ""
+     },
+     {
+      "skill": "Where is it? above, below, beside, between",
+      "lesson": "/g0-math/where.html",
+      "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
+      "code": "MATH.GEO.L01.02",
+      "game": ""
      }
     ],
     "1": [
