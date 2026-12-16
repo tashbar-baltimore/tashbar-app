@@ -21,11 +21,16 @@
 | G4-13 | Past, present and future | GRAM.L04.12 | `/grammar/g4-13.html` | REVIEWED: Pass (GRAM-G4-C, 3L2); small notes fixed |
 | G4-14 | Subject-verb agreement | GRAM.L04.13 | `/grammar/g4-14.html` | REVIEWED: Pass (GRAM-G4-C, 3L2); small notes fixed |
 | G4-15 | Main and helping verbs | GRAM.L04.14 | `/grammar/g4-15.html` | REVIEWED: Pass (GRAM-G4-C, 3L2); small notes fixed |
-| G4-16 | Progressive verbs | GRAM.L04.15 | `/grammar/g4-16.html` | Needs work (REV5); fixed, RE-REVIEW asked (GRAM-G4-D-FIX) |
+| G4-16 | Progressive verbs | GRAM.L04.15 | `/grammar/g4-16.html` | REVIEWED: Pass (GRAM-G4-D-FIX, REV5) |
 | G4-17 | Linking verbs | GRAM.L04.16 | `/grammar/g4-17.html` | REVIEWED: Pass (GRAM-G4-D, REV5) |
 | G4-18 | Irregular verbs | GRAM.L04.17 | `/grammar/g4-18.html` | REVIEWED: Pass (GRAM-G4-D, REV5) |
 | G4-19 | Can, may, must | GRAM.L04.18 | `/grammar/g4-19.html` | REVIEWED: Pass (GRAM-G4-D, REV5); small notes fixed |
-| G4-20 | Pronouns | GRAM.L04.19 | `/grammar/g4-20.html` | Needs work (REV5); fixed, RE-REVIEW asked (GRAM-G4-D-FIX) |
+| G4-20 | Pronouns | GRAM.L04.19 | `/grammar/g4-20.html` | REVIEWED: Pass (GRAM-G4-D-FIX, REV5) |
+| G4-21 | I or me (subject and object pronouns) | GRAM.L04.20 | `/grammar/g4-21.html` | REVIEW asked (GRAM-G4-E) |
+| G4-22 | He runs, they run (pronoun-verb agreement) | GRAM.L04.21 | `/grammar/g4-22.html` | REVIEW asked (GRAM-G4-E) |
+| G4-23 | Possessive pronouns | GRAM.L04.22 | `/grammar/g4-23.html` | REVIEW asked (GRAM-G4-E) |
+| G4-24 | Their, there, they're | GRAM.L04.23 | `/grammar/g4-24.html` | REVIEW asked (GRAM-G4-E) |
+| G4-25 | Adjectives | GRAM.L04.24 | `/grammar/g4-25.html` | REVIEW asked (GRAM-G4-E) |
 
 All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all MEET THE RULES. Its 3 points fixed: g4-1 L1 now mixes a find (tap every command) and a build into the kind picks, and the cap item says 'calmly'; g4-4 oops decoy names dog (was already fixed); g4-5 L2 wrong words that cannot fit (but). Re-tested 0 fails.
 
@@ -38,13 +43,22 @@ All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all 
 - Maker `gr-unit.js` (3L owns it): two backward-safe additions only: the Grades 4-5 cast pictures in CAST (Avrumi, Tzvi Hirsch, Yehuda, Binyamin) and their names in NAMES (so a name tile keeps its capital).
 
 ## Next (exact)
-1. GRAM-G4-D reviewed by REV5: g4-17, g4-18, g4-19 Pass; g4-16 (3 wrong answers: are + -ing / plain present for a plan) and g4-20 (teach highlights counted without the period tokens; decoys not in the sentence) Needs work. All fixed 2026-12-16; GRAM-G4-D-FIX asks for the re-review (LANES). Lesson learned: print teach highlights from PV.WTOK (scratch tok.js idea: match the text with /[A-Za-z0-9'\u2019]+|[.?!,]/g) before pushing.
-2. While GRAM-G4-D-FIX waits (review gate): review the oldest open batch I did not build. Done meanwhile: reviewed WS-G5-E (`reviews/g5-words-e-3l3.json`: ONE WRONG ANSWER in ws25, the sion tap; supersedes 3L2's pass; MISTAKES 62).
+1. GRAM-G4-D passed (re-review GRAM-G4-D-FIX, REV5: all Pass). g4-6 AIM FOR fixed (fragment now right twice).
+2. GRAM-G4-E built and tested 2026-12-16 (Done at 1366 and 390, 0 fails; audit all but the review); waits for review (LANES row GRAM-G4-E). While it waits: review the oldest open batch I did not build; when its review comes back, fix every point and check g4-1..g4-20 for the same mistake.
+3. After G4-E: GRAM-G4-F = g4-26..30 (GRAM.L04.25 order of adjectives, .26 adjectives that compare, .27 more/most, .28 good/bad, .29 adverbs).
+- Tools: `node docs/v2-all/program/gr-check.js v2/app/grammar g4-21` (longest, never-right choices, >8-word asks); teach highlight check: tokens are /[A-Za-z0-9'\u2019]+|[.?!,]/g (periods count).
 3. After G4-D passes: plan GRAM-G4-E (g4-21..g4-25: GRAM.L04.20 subject and object pronouns, and the next codes in program.json).
 - Decided for G4-D: g4-19 "may" always has its meaning in the sentence ("Yes, you may"; "We are not sure. It may"), never "can" for leave; g4-20 uses he, him, it, they, them only, and only the oops (and one check Who's right?) has two boys before "he".
 - Done 2026-12-16: GRAM-G4-C small notes fixed (3L2 review: Pass).
 - Done 2026-12-16: GRAM-G4-B-FIX passed (1L0); rules 12 and 14 on g4-1..g4-10 (`docs/v2-all/FIX2.md`); the grammar maker's opening takes hook.pair + hook.point (FIX3 since added the point box and t.vs to the teach screens).
 - Done before: reviewed GRAM-G3-A, GRAM-G2-B (MISTAKES 36), WS-G1-B, YARD-1-FIX.
+
+## Plan for GRAM-G4-F (g4-26 to g4-30), after GRAM-G4-E passes
+- g4-26 GRAM.L04.25 order of adjectives: number, opinion, size, age, color (two big old red boats). Break-test: only two or three adjectives at a time; no pair where both orders are said (a little old man / an old little man): use number + size, size + color, opinion + color only; builds take only the one order.
+- g4-27 GRAM.L04.26 adjectives that compare: -er (two things), -est (three or more); spelling: big, bigger (double), nice, nicer (drop e), happy, happier (y to i). Break-test: no long words (more/most is g4-28); no good/bad (g4-29); "than" after -er.
+- g4-28 GRAM.L04.27 more and most: long adjectives (careful, more careful, most careful); never "more bigger". Break-test: two-syllable words that take both (quieter / more quiet) left out.
+- g4-29 GRAM.L04.28 good, better, best; bad, worse, worst. Break-test: "well" left out (adverb, Lesson 30); "badder", "gooder", "more better" as the wrong forms.
+- g4-30 GRAM.L04.29 adverbs: how (quickly), when (today), where (outside). Break-test: -ly adjectives (friendly, lovely) never asked; "fast" and "hard" (both adjective and adverb) only after a verb; taps say "tells how, when or where".
 
 ## Plan for GRAM-G4-D (g4-16 to g4-20), book B5 (the lighthouse)
 - g4-16 GRAM.L04.15 progressive verbs: is/are + -ing (now), was/were + -ing (past), will be + -ing. Break-test: -ing spelling (running, making) shown as whole words, never asked to spell; "is" alone never counted as progressive; a noun ending in -ing (the ceiling, the morning) never a card.
