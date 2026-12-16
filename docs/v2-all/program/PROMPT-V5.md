@@ -128,6 +128,7 @@ When a review comes back:
 - **Pictures:**
   - Search `art/CATALOG.md` first.
   - Order only whole kits, from the HoS's image account by email (`docs/art-orders/`).
+  - Pictures that come back arrive in the Drive folder "Tashbar Art Inbox" (link in CLAUDE.md, art rule d); issue #1489 lists each arrival and whose it is. Look there before you re-order.
   - Never draw pictures in code.
   - Check every picture against its order and the picture rules: boys and men only, kosher food, no words in pictures.
 - **When credits come back, or a new session gets this prompt:** read your HANDOFF and `git log`, and start at the exact next step. Never redo, never re-decide.
