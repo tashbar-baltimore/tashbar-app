@@ -8,12 +8,12 @@
 "use strict";
 /* ---------- sounds (Ashkenazi, as taught in cheder) ---------- */
 const V = {'א':'','בּ':'b','ב':'v','ג':'g','ד':'d','ה':'h','ו':'v','ז':'z','ח':'ch','ט':'t','י':'y','כּ':'k','כ':'ch','ך':'ch','ל':'l','מ':'m','ם':'m','נ':'n','ן':'n','ס':'s','ע':'','פּ':'p','פ':'f','ף':'f','צ':'tz','ץ':'tz','ק':'k','ר':'r','שׁ':'sh','שׂ':'s','תּ':'t','ת':'s'};
-const NAME = {'א':'Alef','בּ':'Beis','ב':'Veis','ג':'Gimmel','ד':'Daled','ה':'Hei','ו':'Vov','ז':'Zayin','ח':'Ches','ט':'Tes','י':'Yud','כּ':'Kaf','כ':'Chaf','ך':'Chaf at the end','ל':'Lamed','מ':'Mem','ם':'Mem at the end','נ':'Nun','ן':'Nun at the end','ס':'Samech','ע':'Ayin','פּ':'Pei','פ':'Fei','ף':'Fei at the end','צ':'Tzadik','ץ':'Tzadik at the end','ק':'Kuf','ר':'Reish','שׁ':'Shin','שׂ':'Sin','תּ':'Tof','ת':'Sof'};
+const NAME = {'א':'Alef','בּ':'Beis','ב':'Veis','ג':'Gimmel','ד':'Daled','ה':'Hei','ו':'Vov','ז':'Zayin','ח':'Ches','ט':'Tes','י':'Yud','כּ':'Kaf','כ':'Chaf','ך':'Chaf at the end','ל':'Lamed','מ':'Mem','ם':'Mem at the end','נ':'Nun','ן':'Nun at the end','ס':'Samech','ע':'Ayin','פּ':'Pei','פ':'Fei','ף':'Fei at the end','צ':'Tzadik','ץ':'Tzadik at the end','ק':'Kuf','ר':'Reish','שׁ':'Shin','שׂ':'Sin','תּ':'Tuf','ת':'Suf'};
 const NEK = {kometz:['ָ','Kometz','aw','aw'], pasach:['ַ','Pasach','ah','a'], segol:['ֶ','Segol','eh','e'], tzeirei:['ֵ','Tzeirei','ay','ay'], chirik:['ִ','Chirik','ee','i'], cholam:['ֹ','Cholam','o','o'], kubutz:['ֻ','Kubutz','oo','oo'], shuruk:['וּ','Shuruk','oo','oo'], sheva:['ְ','Sheva',"'","'"]};   // [mark, name, open sound, closed sound]
 const MARK2NEK = {'ָ':'kometz','ַ':'pasach','ֶ':'segol','ֵ':'tzeirei','ִ':'chirik','ֹ':'cholam','ֺ':'cholam','ֻ':'kubutz','ְ':'sheva','ֱ':'chataf','ֲ':'chataf','ֳ':'chataf'};
 const SOF = {'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'};
 const RULES = {   // the reading rules, in a boy's words (what the General says), with an example
-  closed:   {name:'A letter at the end', hint:'Last letter closes it', line:'A letter with no nekudah at the end closes the beat. מָם says "mawm".', ex:'שָׁם'},
+  closed:   {name:'A letter at the end', hint:'Last letter closes it', line:'A letter with no nekudah at the end closes the beat. מָשָׁל says "maw-shawl".', ex:'מָשָׁל'},
   quiet:    {name:'Quiet letters at the end', hint:'Quiet at the end', line:'An Alef or Hei at the end with no nekudah is quiet. מָה says "maw".', ex:'מָה'},
   yud:      {name:'The helper Yud', hint:'Yud just helps', line:'A Yud with no nekudah after Chirik or Tzeirei is quiet. It only helps: מִי says "mee".', ex:'מִי'},
   sheva:    {name:'Sheva at the start', hint:'A tiny quick sound', line:'A Sheva at the start is a tiny quick sound: שְׁמַע says "sh\'ma".', ex:'שְׁמַע'},
@@ -84,7 +84,7 @@ const SEQ = [
   L(1, 'closed', 'A letter at the end closes the door of the beat.'),
   L(1, 'ם',   'Mem has a special shape at the end of a word.'),
   L(1, 'בּ',  'Beis is a house with a door, and a dot inside.'),
-  L(1, 'תּ',  'Tof has two legs and a dot inside. t!'),
+  L(1, 'תּ',  'Tuf has two legs and a dot inside. t!'),
   L(1, 'ר',   'Reish is round, like a bent head. r!'),
   L(1, 'נ',   'Nun bends like a little boy bowing. n!'),
   L(1, 'ן',   'Nun at the end stands up straight and tall.'),
@@ -117,10 +117,10 @@ const SEQ = [
   L(3, 'פ',   'Fei is Pei without the dot: f!'),
   L(3, 'ף',   'Fei at the end goes down low.'),
   {u:3, check:true, t:'The Tower door', hook:'Read these, and the Tower door opens!'},
-  // 4 The Tower Garden: Segol, Tzeirei, Sof, Sin, Tzadik at the end
+  // 4 The Tower Garden: Segol, Tzeirei, Suf, Sin, Tzadik at the end
   L(4, 'segol',  'Segol is three eggs: eh!'),
   L(4, 'tzeirei','Tzeirei is two eggs side by side: ay!'),
-  L(4, 'ת',   'Sof is Tof without the dot: s!'),
+  L(4, 'ת',   'Suf is Tuf without the dot: s!'),
   L(4, 'שׂ',  'Sin has its dot on the left side: s!'),
   L(4, 'ץ',   'Tzadik at the end goes down straight.'),
   {u:4, check:true, t:'The Garden gate', hook:'Show me eh and ay, and the garden opens!'},
@@ -240,7 +240,7 @@ const uses = (it, t) => t==='dagesh' ? DOUBLE(it.show) : need(it.show).has(t);
 
 /* ---------- the memory picture, look-alikes and the "meet" card ---------- */
 const TWINS = [['בּ','כּ','Beis has a corner. Kaf is round.'],['ב','כ','Veis has a corner. Chaf is round.'],['ד','ר','Daled has a corner. Reish is round.'],['ה','ח','Hei has a window open. Ches is closed.'],
- ['ח','ת','Sof has a foot. Ches does not.'],['ו','ז','Zayin has a hat. Vov does not.'],['ו','ן','Nun at the end goes down low.'],['ו','י','Yud is short and stays up top.'],['ג','נ','Gimmel has a foot. Nun does not.'],
+ ['ח','ת','Suf has a foot. Ches does not.'],['ו','ז','Zayin has a hat. Vov does not.'],['ו','ן','Nun at the end goes down low.'],['ו','י','Yud is short and stays up top.'],['ג','נ','Gimmel has a foot. Nun does not.'],
  ['ט','מ','Tes opens at the top. Mem opens at the bottom.'],['ס','ם','Samech is round. Mem at the end is a box.'],['ע','צ','Tzadik has a straight back. Ayin does not.'],['ד','ך','Chaf at the end goes down low.'],
  ['בּ','ב','Dot: b. No dot: v.'],['כּ','כ','Dot: k. No dot: ch.'],['פּ','פ','Dot: p. No dot: f.'],['תּ','ת','Dot: t. No dot: s.'],['שׁ','שׂ','Dot on the right: sh. Dot on the left: s.'],
  ['kometz','pasach','Kometz is a little T: aw. Pasach is a flat line: ah.'],['segol','tzeirei','Segol: three eggs, eh. Tzeirei: two eggs, ay.'],['chirik','tzeirei','Chirik: one dot, ee. Tzeirei: two dots, ay.'],['cholam','shuruk','Dot up high: o. Dot in the Vov: oo.']];
