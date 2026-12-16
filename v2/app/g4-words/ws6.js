@@ -2,7 +2,7 @@
    SOURCE: Mrs. Khaver's Grade 4 spelling book, Unit 6: her skill and words (unblock unlock rewash incorrect subway).
    Added (same pattern, until the full list is in): unpack, unsafe, refill, retell, redo, incomplete, submarine. Our own sentences.
    New rule: a prefix goes in front of a base word and changes its meaning. Spell the prefix, then spell the base word the same as always.
-   un- and in- mean "not" or "undo", re- means "again", sub- means "under". Builds on: Unit 5 (long o). Engine: ../g2-words/ws-unit.js. */
+   un- means "not" or "undo", in- means "not", re- means "again", sub- means "under". Builds on: Unit 5 (long o). Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g4-ws6', skill: 'I can spell words with prefixes.',
 say: { unblock: 'un + block', unlock: 'un + lock', unpack: 'un + pack', unsafe: 'un + safe', rewash: 're + wash', refill: 're + fill', retell: 're + tell', redo: 're + do',
@@ -18,13 +18,13 @@ SENT: {
  incorrect: 'One answer was ___, so I fixed it.', incomplete: 'My work is ___. I need two more lines.', subway: 'We rode the ___ under the city.', submarine: 'A ___ can go deep under the sea.'
 },
 CLUE: { unlock: 'to open with a key', refill: 'to fill again', incorrect: 'not right', subway: 'a train under the ground', unsafe: 'not safe', retell: 'to tell again', submarine: 'a boat that goes under water', incomplete: 'not finished' },
-RHY: [ ['clock', ['unlock', 'block'], ['black', 'redo']], ['hill', ['refill', 'still'], ['hall', 'unsafe']], ['bell', ['retell', 'spell'], ['ball', 'subway']], ['back', ['unpack', 'snack'], ['book', 'refill']], ['play', ['subway', 'stay'], ['plan', 'unlock']] ],
+RHY: [ ['clock', ['unlock', 'block'], ['black', 'redo']], ['hill', ['refill', 'still'], ['hall', 'unsafe']], ['bell', ['retell', 'spell'], ['ball', 'subway']], ['back', ['unpack', 'snack'], ['book', 'refill']], ['will', ['refill', 'still'], ['wall', 'unlock']] ],
 warm: [ ['coach', 'Our coach taught us to throw.'], ['bolt', 'Lock the door with the bolt.'] ],
 review: [ ['height', 'Measure the height of the door.'], ['valley', 'A river runs through the valley.'] ],
 heart: [ ['answer', 'Write the answer.'], ['wrong', 'That answer is wrong.'], ['through', 'We walked through the park.'] ],
 sortSay: 'Sort by the prefix.', sortHint: 'Look at the first part of the word.',
 hook: { label: 'The locked door', title: 'Yehuda could not <em>unlock</em> the door.', pic: '/pics/blue-front-door-yellow-house.webp', alt: 'A blue front door in a yellow house',
- lines: ['He tried the key. It was the <b>incorrect</b> key!', 'He had to <b>redo</b> it with the right one.', 'un, in, re: little parts that change a word.'] },
+ lines: ['He tried the key. It was the <b>incorrect</b> key!', 'He had to <b>redo</b> it with the right one.', 'un, in, re, sub: parts that change a word.'] },
 hookb: { kind: 'pick', say: 'Which word means to open with a key?', show: '<p class="spsent">un- means undo.</p>', opts: ['unlock', 'relock'], right: 0, n: 'unlock',
  why: '<b>un</b> + lock: undo the lock. <b>unlock</b>.', pay: 'un means undo!' },
 teach: [
@@ -37,8 +37,8 @@ who: { kind: 'who', say: 'How do you spell "incorrect"? Who\u2019s right?', show
  why: 'Spell the prefix, then the whole base word: in + <b>correct</b>. Two r\u2019s: <b>incorrect</b>.', pay: 'Avi kept the base word whole!', hint: 'in + correct. Spell correct the usual way.' },
 we3: { w: 'unpack', hint: 'un, then pack.' },
 par: { who: 'Yehuda', pic: '/pics/blue-front-door-yellow-house.webp', alt: 'A blue front door',
- text: 'We came home on the subwey. I had to unlok the door. Then I had to unpak my bag. My homework was incomplet. I had one incorect answer. I had to reddo it.',
- fix: [['subwey', 'subway'], ['unlok', 'unlock'], ['unpak', 'unpack'], ['incomplet', 'incomplete'], ['incorect', 'incorrect'], ['reddo', 'redo']] },
+ text: 'We came home on the subwey. I had to unlok the door. Then I had to unpak my bag. My homework was uncomplete. I had one incorect answer. I had to reddo it.',
+ fix: [['subwey', 'subway'], ['unlok', 'unlock'], ['unpak', 'unpack'], ['uncomplete', 'incomplete'], ['incorect', 'incorrect'], ['reddo', 'redo']] },
 oops: { say: 'Naftali spelled refill as reefill. Why is it wrong?', pic: '/pics/core-f-cast-naftali.webp', alt: 'Naftali',
  wrote: 'Can you <b>reefill</b> my cup with water?', opts: ['The prefix is re: just r and e.', 'refill needs a silent e.', 'refill has one l.'], right: 0, n: 're',
  why: 're + fill: <b>refill</b>.', pay: 're is just r, e!', w: 'refill' },

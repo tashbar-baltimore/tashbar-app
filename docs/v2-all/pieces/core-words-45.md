@@ -11,12 +11,12 @@ Seat: session_012aQwkz9B1hYghUaQ3RKNTm, 2026-12-16. Pair: seat 1G (Snowline) add
 - Our own sentences (frum life, boys' names, kosher food); pictures only from `art/`.
 
 ## Lessons done to unit: Grade 4 Units 1-5 (`v2/app/g4-words/ws1-5`: short vowels; long a, e, i, o). Each reaches Done at 1366 (all right, 3 stars) and 390 (with misses, set B), 0 fails. Independent review 1 (2026-12-16): scores ws1 5/4/5/5/5, ws2 5/5/5/5/5, ws3 4/4/4/4/5, ws4 5/4/5/4/5, ws5 3/4/4/4/5 (correctness, clarity, real rule, sentences, fit); one wrong answer (ws5 rhyme: mole rhymes with roll) and 17 smaller points, all fixed the same day (capital Most in a fix, own as a heart word, Gemara to Pirkei Avos, hook pictures and lines, ws3 bin name, freeze to speed, beach to peach and a lake, igh note, sigt to site, sort hints, ache says /k/). Waits for: the HoS's look on the panel.
-Grade 4 Units 6-10 (prefixes; digraphs; three-letter blends; ar and or; suffixes): built and tested 2026-12-16 (Done at 1366 and 390, 0 fails); independent review running.
+Grade 4 Units 6-10 (prefixes; digraphs; three-letter blends; ar and or; suffixes): built and tested 2026-12-16 (Done at 1366 and 390, 0 fails). Independent review 2 (correct/clear/rule/sentences/fit): ws6 5/4/4/5/5, ws7 4/3/4/5/5, ws8 4/4/5/3/5, ws9 3/4/5/5/5, ws10 3/4/5/5/5. Two wrong answers fixed (ws9 long ar/or words sat in a third bin, so carpet could be a word not to tap; ws10 carefully has ful, so the taps now say "at the end"), plus 13 smaller points (pork, spork, sprang, staps, touch hint, ch (no t), width ending, uncomplete); retested, 0 fails.
 
 ## Game levels done to unit: none (seat 1G)
 ## Next
 1. Her 3 passes on Units 1-5 (edit, line edit, proofread); then the HoS's look on the panel.
-2. Fix review 2 (Units 6-10). Batch 3: Grade 4 Units 11-15 (er/ir/ur; silent letters; soft c and g; plurals; compound words).
+2. Batch 3: Grade 4 Units 11-15 (er/ir/ur; silent letters; soft c and g; plurals; compound words).
 3. Seat 1G: Snowline levels for WS.G4.U01-U05, then `HALF.map` lines.
 
 ## Decisions
