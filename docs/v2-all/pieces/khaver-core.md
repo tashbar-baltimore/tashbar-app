@@ -18,6 +18,9 @@ Every Grade 2 unit has a code `WS.G2.U01`-`WS.G2.U30` and the reading-ladder run
 - **Decided:** the old Grade 3 ladder rungs (c9+) stay in `bank.js` but are not played until their lessons exist. Answer keys a reviewer finds unclear go in `BLOCK` in mk-ws.js, never edited by hand in ws-bank.js.
 - **Answer-key review 1 (fresh reviewer, 2026-12-16):** 16 items had two right gates (a decoy also fit the sentence or also rhymed), a non-word (sox, joe) or no gate for the word (we): all left out through `BLOCK` / `NOTWORD` in mk-ws.js. 706 items remain.
 - **Next:** levels for Units 16+ as the lessons land; then gate 6 (HOS LOOK).
+- **REQUEST from 1L0 (2026-12-16): Level 1 slopes WS.G1.U01-U10** (lessons `v2/app/g1-words/ws1`-`ws10`, codes in program.json; their game half says "Coming soon" until then).
+  Each unit file calls `L1U(cfg)` (not WSU): `cfg.words` (12 words), `cfg.SENT` (one-blank sentences, 6 words or fewer), `cfg.heart`, `cfg.chain`; Units 6-10 also `cfg.pat.sort` (two sound piles of picture words) and `cfg.pat.read`.
+  Rhyme families: `RIME` in `v2/app/g1-words/l1-unit.js` (first word is the spoken target). Pictures only from the one-name lists there (MISTAKES 34). A Level 1 boy reads only CVC words in Units 1-5.
 - **Not mine:** `v2/tests/half.js` fails on sky-bridges A1-A6 (math rungs with no lesson): the Sky Bridges seat.
 
 - **Rules check (2026-12-16, LAUNCH-PROMPT 4b):** the Core Program page now shows each lesson as MEETS THE RULES or FAILS with the reasons (`docs/v2-all/program/audit.json`, from `audit.py`). Fix this seat's FAILS before building more; the independent review goes in the same batch (`docs/v2-gallery/reviews/`).
