@@ -39,7 +39,9 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
    rule 12 no 2-way question: Who's right? has three (Naftali joins), the pictures find is 3 of 6, rhymes 1-2 of 6, the short-or-long question is now "read each word, tap every word with long X" (3 of 6 written words, no tap-to-hear);
    rule 11: new check `node v2/app/g1-words/check-read.js` (words on screen he must read: the opening's story lines, the sentences with a blank, the note to fix) = 0; every SENT rewritten to taught spellings;
    What went wrong? choices are the word he wrote with one spot marked (`oops.marks`: {at: letter} or {gap: place}, the first is right), so he reads no new words.
-   NEXT: play test ws1-16 (log in scratch wsr.log), audit.py + mk.py, push, LANES row WS-G1-RULES asks a re-review. Rule 13 (round a and g): the stage font already (Andika), nothing to do.
+   Tested: 32 OK, 0 fails (1366 and 390 with misses); audit: all 16 meet every rule; MISTAKES 49. QUEUED: LANES row WS-G1-RULES (FIX1 reviewing). Rule 13: the stage font (Andika), nothing to do.
+   On its review: fix every point (maker first), re-run check-read, check-keys, play ws1-16, audit, then CHANGES.md two lines when it passes.
+5f. Reviews while WS-G1-RULES waits: GRAM-G3-AB-FIX done (`reviews/grammar-g3-ab-fix-1l0.json`: g3-5, g3-6 two right answers; MISTAKES 50); YARD-2-FIX in progress (A6 469 items recomputed, 0 wrong; trades read right; `node v2/tests/yard.js` takes over 10 minutes, run it with no timeout).
 6. Ask 1G (Snowline) for Level 1 slopes WS.G1.U01-U10 (note in snowline card).
 
 ## Open problems / waits on
