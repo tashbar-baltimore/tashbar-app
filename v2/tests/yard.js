@@ -59,8 +59,9 @@ module.exports = async function (browser) {
           if (load) { await pg.waitForTimeout(3500); const fx = await pg.evaluate(() => window.__yard.W.missFx());
             if (!(fx.ghosts + fx.extras)) out.fails.push('Yard ' + tag + ': a wrong load (' + s.cur.lv + ') shows no ghost and no extra piece');
             else if (fx.fallen < fx.extras) out.fails.push('Yard ' + tag + ': extra pieces did not fall off (' + fx.fallen + ' of ' + fx.extras + ')');
-            if (txt.split(/\s+/).length > 10 || /Remember/.test(txt)) out.fails.push('Yard ' + tag + ': the miss line is more than one short line: ' + txt.slice(0, 80));
-            if (!seenMiss && process.env.YARD_SHOT) await pg.screenshot({ path: process.env.YARD_SHOT + '-' + w + '-miss.png' }); }
+          }
+          if (txt.split(/\s+/).length > 10 || /Remember/.test(txt)) out.fails.push('Yard ' + tag + ': the miss line is more than one short line: ' + txt.slice(0, 80));
+          if (!seenMiss && process.env.YARD_SHOT) { await pg.waitForTimeout(load ? 0 : 2500); await pg.screenshot({ path: process.env.YARD_SHOT + '-' + w + '-' + lv + '-miss.png' }); }
           seenMiss = true; sawWhy = sawWhy || !!txt; await pg.click('#gotit'); }
         else await pg.waitForFunction(q => !window.__yard.state().R || window.__yard.state().seq !== q, seq0, { timeout: 60000 });
       }
@@ -137,6 +138,7 @@ module.exports = async function (browser) {
   await play(1366, 768, 'B1', 30, [2, 9]);
   await play(390, 844, 'C2', 4, [1]);
   await play(390, 844, 'J1', 3, [0]);
+  await play(1366, 768, 'B4', 2, [0]);
   return out;
 };
 if (require.main === module) (async () => {
