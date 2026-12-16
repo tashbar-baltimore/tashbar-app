@@ -27,7 +27,7 @@ GRU({
     pic: '/pics/core-c45-b4-cover.webp', alt: 'In the attic, Yehuda points to the star on the old map as Zeidy thinks',
     pair: [{ text: 'In 1904, a fire <b>burned</b> the city.' }, { text: 'Tomorrow, the boys <b>will visit</b> the harbor.' }], point: 'A verb shows when: in the past, now, or later.',
     lines: ['In 1904, a fire <b>burned</b> the city. That is the past.', 'Today, Yehuda <b>reads</b> about it. That is now.', 'Tomorrow, the boys <b>will visit</b> the harbor.'] },
-  hookb: T('Zeidy smiled and closed the box.', ['smiled', 'closed'], 'Tap every action verb.', 'Zeidy did two things: <b>smiled</b> and <b>closed</b>.', { pay: 'Two actions!' }),
+  hookb: P('When did the fire burn?', '<b>In 1904, a fire burned the city.</b>', ['Now', 'Later', 'In the past'], 2, '1904 was long ago. <b>Burned</b> is the past.', { keep: true, pay: 'The past!' }),
   warm: [
     P('Which word is the action verb?', '<b>Nosson wondered about the newspaper.</b>', ['Nosson', 'wondered', 'newspaper'], 1, 'He did it in his mind: <b>wondered</b>.'),
     P('Which word fits?', '<b>The ___ bike was red.</b> (one boy)', ['boys', 'boy\'s', 'boys\''], 1, 'One owner: <b>boy\'s</b>.')

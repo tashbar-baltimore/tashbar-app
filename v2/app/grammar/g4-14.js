@@ -25,7 +25,7 @@ GRU({
     pic: '/pics/core-c45-b4-ch6-tape.webp', alt: 'Two boys tape the key back under the box in the attic',
     pair: [{ text: '<b>Yehuda tapes</b> the key.' }, { text: '<b>The boys tape</b> the key.' }], point: 'One boy: the verb gets -s. More than one: no -s.',
     lines: ['<b>Yehuda tapes</b> the key. One boy: the verb gets -s.', '<b>The boys tape</b> the key. More than one: no -s.', 'Today: make the verb <b>match</b> the subject.'] },
-  hookb: P('When does it happen?', '<b>Zeidy will tell the story.</b>', ['Past', 'Present', 'Future'], 2, '<b>Will tell</b>: not yet. Future.', { keep: true, pay: 'Future!' }),
+  hookb: P('Which verb fits?', '<b>The boys ___ the key.</b>', ['tapes', 'tape', 'tapies'], 1, 'Many boys: no -s. <b>The boys tape</b>.', { pay: 'Tape!' }),
   warm: [
     P(FITV, '<b>Yesterday, Nosson ___ the box.</b>', ['opens', 'opened', 'will open'], 1, 'Yesterday: the past. <b>Opened</b>.'),
     P('Which word is the action verb?', '<b>Binyamin remembered the neighborhood.</b>', ['Binyamin', 'remembered', 'neighborhood'], 1, 'He did it in his mind: <b>remembered</b>.')
