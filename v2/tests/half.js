@@ -99,7 +99,7 @@ module.exports = async function (browser) {
   /* THE GAME HALF placeholder (seat BLEND): a lesson whose game level is not ready (it does not load games/half.js itself: the stage does)
      shows the game's name and picture and "Coming soon" after a passed SHOW ME, and Finish still ends with stars; a lesson that is the
      whole job ("none" in the map) goes straight to Finish. */
-  for (const [soon, want] of [['g4-words/ws3', 'Snowline'], ['g2-words/ws1', 'Snowline'], ['g2-math/add1', 'The Builders’ Yard'], ['g2-math/num1', '']]) {
+  for (const [soon, want] of [['g4-words/ws3', 'Snowline'], ['g2-math/add1', 'The Builders’ Yard'], ['g2-math/num1', '']]) {
     try {
       const p2 = await ctx.newPage(), e2 = []; p2.on('pageerror', e => e2.push(e.message));
       await p2.goto('http://v2.test/' + soon + '.html'); await p2.waitForFunction(() => window.PV && window.HALF && window.HALF_PLAN && document.querySelector('#next'), null, { timeout: 30000 });
@@ -118,6 +118,37 @@ module.exports = async function (browser) {
       await p2.close();
     } catch (e) { out.fails.push('Game half ' + soon + ': ' + String(e).slice(0, 200)); }
   }
+  /* Snowline from a Grade 2 spelling lesson (g2-words/ws1 -> WS.G2.U01): a whole run of 20 gates to its end card, whose gold
+     "Back to the lesson" closes the game and gives the lesson its stars (REV3, BLEND-1: before, Snowline could not hand back) */
+  try {
+    const w2 = {}; ['ws-bank.js', 'bank.js'].forEach(x => new Function('window', fs.readFileSync(path.join(APP, 'games', 'snowline', x), 'utf8'))(w2)); const SB = w2.SNOWBANK;
+    const p4 = await ctx.newPage(), e4 = []; p4.on('pageerror', e => e4.push(e.message));
+    await p4.goto('http://v2.test/g2-words/ws1.html'); await p4.waitForFunction(() => window.PV && window.HALF && window.HALF_PLAN && document.querySelector('#next'), null, { timeout: 30000 });
+    const lab = await p4.evaluate(() => new Promise(res => { window.__stars = null; PV.ask = (sc, it, k, cb) => cb(true, it, it.n);
+      PV.check({ id: 'check', sec: 'check', label: 'On your own' }, () => [1, 2, 3, 4, 5, 6].map(n => ({ say: 'q' + n, n: n })), st => { window.__stars = st; });
+      setTimeout(() => res(document.querySelector('#next').textContent), 100); }));
+    if (lab !== 'On to Snowline') throw new Error('a passed check shows "' + lab + '"');
+    await p4.click('#next'); await p4.waitForSelector('.half-game iframe', { timeout: 5000 });
+    const fr = await (await p4.$('.half-game iframe')).contentFrame();
+    await fr.waitForFunction(() => window.__snow && window.__snow.state().R, null, { timeout: 90000 });
+    const lv = await fr.evaluate(() => window.__snow.state().R.lv); await fr.evaluate(() => window.__snow.W.speed(40));
+    if (SB.level(lv).skill !== 'WS.G2.U01') out.fails.push('Game half g2-words/ws1: Snowline opened ' + lv + ' (' + SB.level(lv).skill + '), want WS.G2.U01');
+    for (let g = 0; g < 40; g++) {
+      await fr.waitForFunction(() => { const s = window.__snow.state(); return !s.R || (s.armed && window.__snow.W.gatesUp()); }, null, { timeout: 60000 });
+      const s = await fr.evaluate(() => { const s = window.__snow.state(); return { R: !!s.R, cur: s.cur, seq: s.seq }; }); if (!s.R) break;
+      const words = await fr.evaluate(() => window.__snow.W.stats().gates), lane = words.indexOf(SB.judge(s.cur.lv, s.cur.i, '').right);
+      await fr.evaluate(l => window.__snow.choose(l), lane);
+      await fr.waitForFunction(q => !window.__snow.state().R || window.__snow.state().seq !== q, s.seq, { timeout: 30000 });
+    }
+    await fr.waitForSelector('.sl-endcard #go', { timeout: 120000 });
+    const gold = await fr.textContent('.sl-endcard #go'); await fr.click('.sl-endcard #go');
+    await p4.waitForFunction(() => !document.querySelector('.half-game') && window.__stars != null, null, { timeout: 10000 }).catch(() => {});
+    const st = await p4.evaluate(() => ({ open: !!document.querySelector('.half-game'), stars: window.__stars }));
+    if (gold !== 'Back to the lesson' || st.open || st.stars !== 3) out.fails.push('Game half g2-words/ws1: Snowline end card "' + gold + '" left ' + JSON.stringify(st));
+    else out.oks.push('Game half g2-words/ws1: "On to Snowline" → ' + lv + ' (WS.G2.U01) → a whole run → "Back to the lesson" → 3 stars');
+    if (e4.length) out.fails.push('Game half g2-words/ws1: page errors: ' + e4.slice(0, 2).join(' | '));
+    await p4.close();
+  } catch (e) { out.fails.push('Game half g2-words/ws1 (Snowline): ' + String(e).slice(0, 200)); }
   /* a ready game from another family opens on its rung (grammar/g2-1 -> The Switch Yard), and the overlay's safety exit closes it and
      hands back to the lesson even if the game never says 'half-done' */
   try {

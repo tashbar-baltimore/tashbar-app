@@ -56,8 +56,8 @@
   /* THE GAME HALF (seat BLEND, PROMPT-V4 section 4): every core game, its picture (from art/) and whether it can open from a lesson.
      A level is ready only when MAP above names it (v2/tests/half.js checks it is in the game's bank). Everything else shows "Coming soon". */
   var GAMES = {
-    /* back: false = the game does not post 'half-done' yet, so it would trap him: its lines show "Coming soon" until it does (REV3, BLEND-1) */
-    'snowline': { name: 'Snowline', pic: '/pics/snow-pano-day.webp', alt: 'A wide snowy mountain range under a blue sky', back: false },
+    /* back: false would mark a game that does not post 'half-done' yet (its lines then show "Coming soon"); every game here hands back now */
+    'snowline': { name: 'Snowline', pic: '/pics/snow-pano-day.webp', alt: 'A wide snowy mountain range under a blue sky' },
     'yard': { name: 'The Builders’ Yard', pic: '/pics/g1-building-yard-bg.webp', alt: 'A sunny building yard with bricks and boards' },
     'sky-bridges': { name: 'The Sky Bridges', pic: '/pics/dash-bridge-path.webp', alt: 'A wooden plank bridge with rope rails' },
     'switch-yard': { name: 'The Switch Yard', pic: '/pics/core-w13-linking-today.webp', alt: 'A boy links the cars of a wooden toy train' },
