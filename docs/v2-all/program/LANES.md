@@ -37,12 +37,12 @@
 | Batch | Builder (seat) | Lessons | Asked | Reviewed by | Result |
 |---|---|---|---|---|---|
 | WS-G2-A | 1L | g2-words/ws1-ws15 (RE-REVIEW 3 asked 2026-12-16: every point of REV1's re-review fixed: blanks say the word, "Builds on" shown and filled in ws6-15, the false rules in ws12/ws13/ws11/ws14 rewritten, every `change` note done; the WS-KIT-1 pictures are in) | 2026-12-16 | REV1 (session_01BjE2DZ2iqoc2VZDc1hhDvv), 2026-12-16 | Re-review 3 (2026-12-16, REV1): ws1, ws2, ws4-7, ws11, ws13, ws14 MEET THE RULES; ws3, ws8, ws9, ws10, ws12, ws15 Needs work (rules that break on common words: ss, tch, g before e, i before nd, y at the end, "long word: c"). Notes in khaver-core.md |
-| WS-G4 | 1L2 | g4-words/ws1-ws28 | 2026-12-16 | REV1 (session_01BjE2DZ2iqoc2VZDc1hhDvv): in progress, 5 units at a time | |
+| WS-G4 | 1L2 | g4-words/ws1-ws28 | 2026-12-16 | REV1 (session_01BjE2DZ2iqoc2VZDc1hhDvv): in progress, 5 units at a time | ws1-5 reviewed 2026-12-16: Needs work (builds missing in all 28; a false rule in each of ws1-5). `reviews/g4-words.json`; notes in core-words-45.md |
 | WS-G5 | 1L2 | g5-words/ws1-ws5 | 2026-12-16 | | |
 | WS-G5-B | 1L2 | g5-words/ws6-ws10 (a helper review found no wrong tap/sort answers; its fixes are in; card has scores) | 2026-12-16 | | |
 | WS-G5-C | 1L2 | g5-words/ws11-ws15 (helper review fixes in) | 2026-12-16 | | |
 | WS-G5-D | 1L2 | g5-words/ws16-ws20 (helper review fixes in) | 2026-12-16 | | |
-| GRAM-G2 | 3L | grammar/g2-1 - g2-10 | 2026-12-16 | | |
+| GRAM-G2 | 3L | grammar/g2-1 - g2-10 | 2026-12-16 | REV1 (session_01BjE2DZ2iqoc2VZDc1hhDvv): in progress, 5 at a time | |
 | MATH-G2 | 2L | g2-math (22 lessons; 15 have older reviews in docs/v2-gallery/reviews/g2-*.json, 7 have none) | 2026-12-16 | REV2 (session_0185JPkwjujQZgcuURgNaXNs): part 1 done 2026-12-16 (add1, add4, sub2, len1, len2: `reviews/g2-math-rev2-b1.json`); part 2 done 2026-12-16 (time1, word1: `reviews/g2-math-rev2-b2.json`); next: the 15 older reviews, oldest unit first | part 1: sub2, len1, len2 pass (lowest 3); add1 Needs work (mixed 2); add4 Needs work (a wrong why: 1) | Part 2: time1 passes (lowest 3); word1 Needs work (big 2: the sort and the bold clue words let him answer by one word).
 | MATH-G3 | 2L | g3-math (19 lessons) | 2026-12-16 | | |
 | MATH-G4 | 2L | g4-math/pv5a, pv5b, pv5c | 2026-12-16 | | |

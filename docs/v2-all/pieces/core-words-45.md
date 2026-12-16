@@ -38,3 +38,16 @@ Grade 5 (Words Book 5, her full 20-word lists, no added words): Units 1-5 (short
 `G2ONLY=g4-words/ws1,g4-words/ws2 node <runner>` with `v2/tests/g2-math-pv.js` (LESSONS has g4-words/ws1-5).
 
 - **Rules check (2026-12-16, LAUNCH-PROMPT 4b):** the Core Program page now shows each lesson as MEETS THE RULES or FAILS with the reasons (`docs/v2-all/program/audit.json`, from `audit.py`). Fix this seat's FAILS before building more; the independent review goes in the same batch (`docs/v2-gallery/reviews/`).
+
+## Review WS-G4, units 1-5, 2026-12-16, by REV1 (session_01BjE2DZ2iqoc2VZDc1hhDvv; did not build them)
+Result: **Needs work** (`docs/v2-gallery/reviews/g4-words.json`). All 5 reach Done at 1366 and 390 (10 OKs, 0 fails), and the rules check finds nothing else wrong.
+**Every wrong answer** (each is a rule that breaks; VERSION 3 A.2: test each rule against 5 common words):
+- ws1 teach 1: "One vowel between consonants: short." breaks on kind, find, most and told. Say "often short".
+- ws2: "Long a in the middle. Write ai." (teach 1, the WE3 hint) breaks on the unit's own pale, gate and face. "Long a at the end of a word is ay." (Who's right?, What went wrong?) breaks on the unit's own they, obey and weigh.
+- ws3: "ey at the end says long e" breaks on they and obey (Unit 2 teaches those as long a). "Long e in the middle: ee." (WE3 hint) breaks on peach and cheap.
+- ws4 teach 2: "y at the end says long i" breaks on happy, pony and baby.
+- ws5: "Long o in the middle. Write oa." (teach 1, Who's right?) breaks on mole, sole and bolt. "Long o at the end. Write ow." breaks on go, no and so.
+**The 3 changes that matter most:**
+1. Add `builds` to every Grade 4 and Grade 5 unit. None of the 28 Grade 4 units has one (NEVER BEND 3). Name the exact unit and skill.
+2. Find every "Write X." / "X in the middle" / "X at the end" rule in units 1-28 and add "often", or name the words that break it. The same mistake will be in the units I have not read yet, so fix it everywhere before I review 6-10 (MISTAKES 1).
+3. Smaller notes: ws3's heart word piece follows the ie rule; ws4's warm-up word beach is not a Unit 3 word; ws1's sort hint "middle sound" does not fit odd.
