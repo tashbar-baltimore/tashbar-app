@@ -1,22 +1,22 @@
 /* v2/app/g5-words/ws28.js: Grade 5 Word Study, Unit 28 (Suffixes -ible and -able). Code WS.G5.U28.
    SOURCE: Mrs. Khaver's Words Book 5, Unit 28: her skill and all 20 words (enjoyable breakable favorable likable usable respectable affordable possible unreasonable laughable comfortable convertible invisible honorable capable sensible unbelievable bearable collapsible suitable); review uniform bicycle triangle manageable tangible.
    New rule: able and ible sound the same, so think. A whole base word usually takes able (enjoy + able). A base that ends in e drops it (like: likable).
-   When the first part is not a whole word, it is usually ible (possible, visible, sensible). convertible, collapsible and capable break the rule: they stay out of the sort, and the teach says so.
+   When the first part is not a whole word, it is usually ible (possible, visible, sensible). convertible, collapsible and capable break the rule: they stay out of the sort, and the teach says so. usable stays out too: its card would show 'us', a whole word (lovable, a book word of the same kind, sorts instead).
    The sort hides the ending: he must ask "is the first part a whole word?". Builds on: Unit 24. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws28', skill: 'I can choose able or ible.', builds: 'Unit 24: less and ness', teams: 'able|ible',
 say: { enjoyable: 'enjoy + able', breakable: 'break + able', favorable: 'favor + able', respectable: 'respect + able', affordable: 'afford + able', laughable: 'laugh + able', comfortable: 'comfort + able', honorable: 'honor + able', suitable: 'suit + able', unreasonable: 'un + reason + able',
- likable: 'like: drop e, + able', usable: 'use: drop e, + able', unbelievable: 'un + believe: drop e, + able', bearable: 'bear + able',
+ likable: 'like: drop e, + able', lovable: 'love: drop e, + able', usable: 'use: drop e, + able', unbelievable: 'un + believe: drop e, + able', bearable: 'bear + able',
  possible: 'poss + ible', invisible: 'in + vis + ible', sensible: 'sens + ible', convertible: 'convert + ible (learn it)', collapsible: 'collapse: drop e, + ible (learn it)', capable: 'cap + able (learn it)',
  tripod: 'tri + pod', century: 'cent + ur + y', manageable: 'manage + able (keep the e: soft g)', uniform: 'uni + form' },
 groups: [
  { blank: 'able$', bin: 'whole word + able', tap: 'a whole word + able', tapSay: 'Tap: a whole word + able.', words: ['enjoyable', 'breakable', 'respectable', 'affordable', 'laughable', 'comfortable', 'suitable', 'honorable'] },
- { blank: 'able$', bin: 'drop the e + able', tap: 'drop the e, add able', tapSay: 'Tap the words that drop an e.', words: ['likable', 'usable', 'unbelievable'] },
+ { blank: 'able$', bin: 'drop the e + able', tap: 'drop the e, add able', tapSay: 'Tap the words that drop an e.', words: ['likable', 'lovable', 'unbelievable'] },
  { blank: 'ible$', bin: 'not a whole word + ible', tap: 'not a whole word + ible', tapSay: 'Tap: not a whole word + ible.', words: ['possible', 'invisible', 'sensible'] }
 ],
 SENT: {
  enjoyable: 'The trip was very ___.', breakable: 'Glass is ___, so be careful.', respectable: 'He wore a ___ suit to the wedding.', affordable: 'The shoes were ___.', laughable: 'His silly excuse was ___.', comfortable: 'This chair is ___.', suitable: 'Is this coat ___ for snow?', honorable: 'Keeping a promise is ___.',
- likable: 'The new boy is very ___.', usable: 'The old pen is still ___.', unbelievable: 'The story sounded ___.',
+ likable: 'The new boy is very ___.', lovable: 'The puppy is soft and ___.', usable: 'The old pen is still ___.', unbelievable: 'The story sounded ___.',
  possible: 'Is it ___ to finish today?', invisible: 'The air is ___.', sensible: 'Wearing a coat in the cold is ___.',
  favorable: 'The weather is ___ for a picnic.', bearable: 'The heat was ___ in the shade.', unreasonable: 'It is ___ to want everything now.', convertible: 'The sofa is ___ into a bed.', collapsible: 'We took a ___ chair to the park.', capable: 'He is a ___ helper.'
 },
