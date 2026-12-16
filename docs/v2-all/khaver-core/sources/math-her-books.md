@@ -31,4 +31,4 @@ Her own lessons, each fact family in the same five steps: **Building Understandi
 | "10-20+ kg math" (131 pages) | yes | numbers 11 to 20 one at a time (trace, count, ten frame); what comes next/before; missing numbers to 20; larger or smaller; then Unit 7 "Addition: introduction": compare amounts, equal amounts, add one more |
 | Kindergarten Student 1 | **no: over the size limit** | |
 | Preschool Math | **no: 13.8 MB, too big** | |
-Her note: "Not positive about these kg books." Kindergarten math stays later (HoS 2026-12-15: K-2 later); the 10-20 order above goes in the skill map as the K order to check with her.
+Her note: "Not positive about these kg books." Kindergarten and Grade 1 math START NOW (HoS 2026-12-16: "That's fine to start that now", seat 2L0); the 10-20 order above is the K order (her note: "Not positive about these kg books", so follow its order, keep the lessons our own). Books 1.3, 1.4, Kindergarten Student 1 and Preschool Math are too big to download: build from 1.2 and the 10-20 book first; the rest waits on smaller copies.
