@@ -10,7 +10,7 @@ var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
 var TW = 'Tap every word of the whole subject.', MW = 'Which is the main word of the subject?';
 GRU({
   id: 'gr-g3-8', code: 'GRAM.L03.06', game: { game: 'switch-yard', skill: 'GRAM.L03.06' },
-  alt: { 'The tiny white goat slept.': ['The white tiny goat slept.'], 'Abba and Zeidy carried the table.': ['Zeidy and Abba carried the table.'], 'Shmuli and Eli fed the donkey.': ['Eli and Shmuli fed the donkey.'] },
+  alt: { 'The tiny white goat slept.': ['The white tiny goat slept.'], 'Abba and Zeidy carried the table.': ['Zeidy and Abba carried the table.'], 'Shmuli and Eli fed the donkey.': ['Eli and Shmuli fed the donkey.'], 'Zeidy and Abba laughed.': ['Zeidy and Shmuli laughed.', 'Zeidy and Eli laughed.', 'Abba and Zeidy laughed.', 'Abba and Shmuli laughed.', 'Abba and Eli laughed.', 'Shmuli and Zeidy laughed.', 'Shmuli and Abba laughed.', 'Shmuli and Eli laughed.', 'Eli and Zeidy laughed.', 'Eli and Abba laughed.', 'Eli and Shmuli laughed.'] },
   skill: 'I can find a subject that has many words.',
   builds: 'Level 3, Lesson 7: subjects',
   photos: [['/pics/g1-barn-p8.webp', 'Shmuli, Eli and Zeidy laugh in the barn beside the mother goat and her little ones'], ['/pics/g1-barn-p3.webp', 'Shmuli, Eli and Abba eat corn at a table with jam jars and challah'], ['/pics/g1-barn-p7.webp', 'Shmuli gently pets a soft baby goat while Eli claps']],
