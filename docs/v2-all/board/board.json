@@ -177,7 +177,35 @@
      "/g4-words/ws7.html",
      "/g4-words/ws8.html",
      "/g4-words/ws9.html",
-     "/g4-words/ws10.html", "/g4-words/ws11.html", "/g4-words/ws12.html", "/g4-words/ws13.html", "/g4-words/ws14.html", "/g4-words/ws15.html", "/g4-words/ws16.html", "/g4-words/ws17.html", "/g4-words/ws18.html", "/g4-words/ws19.html", "/g4-words/ws20.html", "/g4-words/ws21.html", "/g4-words/ws22.html", "/g4-words/ws23.html", "/g4-words/ws24.html", "/g4-words/ws25.html", "/g4-words/ws26.html", "/g4-words/ws27.html", "/g4-words/ws28.html", "/g5-words/ws1.html", "/g5-words/ws2.html", "/g5-words/ws3.html", "/g5-words/ws4.html", "/g5-words/ws5.html", "/g5-words/ws6.html", "/g5-words/ws7.html", "/g5-words/ws8.html", "/g5-words/ws9.html", "/g5-words/ws10.html"
+     "/g4-words/ws10.html",
+     "/g4-words/ws11.html",
+     "/g4-words/ws12.html",
+     "/g4-words/ws13.html",
+     "/g4-words/ws14.html",
+     "/g4-words/ws15.html",
+     "/g4-words/ws16.html",
+     "/g4-words/ws17.html",
+     "/g4-words/ws18.html",
+     "/g4-words/ws19.html",
+     "/g4-words/ws20.html",
+     "/g4-words/ws21.html",
+     "/g4-words/ws22.html",
+     "/g4-words/ws23.html",
+     "/g4-words/ws24.html",
+     "/g4-words/ws25.html",
+     "/g4-words/ws26.html",
+     "/g4-words/ws27.html",
+     "/g4-words/ws28.html",
+     "/g5-words/ws1.html",
+     "/g5-words/ws2.html",
+     "/g5-words/ws3.html",
+     "/g5-words/ws4.html",
+     "/g5-words/ws5.html",
+     "/g5-words/ws6.html",
+     "/g5-words/ws7.html",
+     "/g5-words/ws8.html",
+     "/g5-words/ws9.html",
+     "/g5-words/ws10.html"
     ],
     "games": [
      {
@@ -199,7 +227,12 @@
      "/grammar/g2-2.html",
      "/grammar/g2-3.html",
      "/grammar/g2-4.html",
-     "/grammar/g2-5.html"
+     "/grammar/g2-5.html",
+     "/grammar/g2-6.html",
+     "/grammar/g2-7.html",
+     "/grammar/g2-8.html",
+     "/grammar/g2-9.html",
+     "/grammar/g2-10.html"
     ],
     "games": [
      {
@@ -273,7 +306,12 @@
      "/g2-math/sub2.html",
      "/g2-math/num1.html",
      "/g2-math/num2.html",
-     "/g3-math/times5.html"
+     "/g3-math/times5.html",
+     "/g3-math/pv10k.html",
+     "/g3-math/col3.html",
+     "/g4-math/pv5a.html",
+     "/g4-math/pv5b.html",
+     "/g4-math/pv5c.html"
     ],
     "games": [
      {

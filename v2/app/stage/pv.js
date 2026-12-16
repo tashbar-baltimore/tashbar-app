@@ -843,17 +843,19 @@
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="sortw" id="sow"></div>'); drawSo(); return;
     }
     if (it.kind === 'wbuild') {   /* GRAMMAR: build a sentence from word tiles. Tap a tile to add it to the line; tap a word in the line to take it back; Check.
-         it.n = the sentence ("Eli ran to the sukkah."); it.extra = decoy tiles (optional); it.want (filled in) = its words and marks in order; it.tiles (filled in) = shuffled tiles */
-      var wt = it.want = String(it.n).match(PV.WTOK), wtl = it.tiles = it.tiles || (function () { var t; do { t = PV.shuf(wt.concat(it.extra || [])); } while (t.length > 1 && t.join(' ') === wt.join(' ')); return t; })(), wl = [];
+         it.n = the sentence ("Eli ran to the sukkah."); it.extra = decoy tiles (optional); it.alt = other right orders (optional); it.low = show the first word small (optional); it.want (filled in) = its words and marks in order; it.tiles (filled in) = shuffled tiles */
+      var wt = it.want = String(it.n).match(PV.WTOK), cap = function (w) { return w.charAt(0).toUpperCase() + w.slice(1); },
+        wtl = it.tiles = it.tiles || (function () { var b = wt.slice(), t; if (it.low) b[0] = b[0].toLowerCase(); do { t = PV.shuf(b.concat(it.extra || [])); } while (t.length > 1 && t.join(' ') === b.join(' ')); return t; })(), wl = [],
+        oks = [wt.join(' ')].concat((it.alt || []).map(function (a) { return String(a).match(PV.WTOK).join(' '); }));   /* it.alt: other right orders; it.low: the first word's tile is shown small and the line gives it its capital */
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div id="wbw"></div>');
       var drawW = function () {
-        $('#wbw').innerHTML = '<p class="wbline">' + (wl.length ? wl.map(function (ti, k) { return '<button class="wbw' + (/^[.?!,]$/.test(wtl[ti]) ? ' wbp' : '') + '" data-wl="' + k + '">' + wtl[ti] + '</button>'; }).join('') : '<span class="wbph">Tap the words in order.</span>') + '</p>' +
+        $('#wbw').innerHTML = '<p class="wbline">' + (wl.length ? wl.map(function (ti, k) { return '<button class="wbw' + (/^[.?!,]$/.test(wtl[ti]) ? ' wbp' : '') + '" data-wl="' + k + '">' + (it.low && !k ? cap(wtl[ti]) : wtl[ti]) + '</button>'; }).join('') : '<span class="wbph">Tap the words in order.</span>') + '</p>' +
           '<div class="wbtiles">' + wtl.map(function (t, i) { return '<button class="wbt' + (/^[.?!,]$/.test(t) ? ' wbp' : '') + '" data-wb="' + i + '"' + (wl.indexOf(i) >= 0 ? ' disabled' : '') + '>' + t + '</button>'; }).join('') + '</div>' +
           '<div style="text-align:right"><button class="trade" id="wbk" style="font-size:22px;padding:12px 26px">Check</button></div>';
         $$('[data-wb]', $('#wbw')).forEach(function (b) { b.onclick = function () { wl.push(+b.dataset.wb); STAGE.tone([[520 + 30 * wl.length, .04, .07, 'sine']]); drawW(); }; });
         $$('[data-wl]', $('#wbw')).forEach(function (b) { b.onclick = function () { wl.splice(+b.dataset.wl, 1); drawW(); }; });
         $('#wbk').onclick = function (e) { if (!wl.length) { PV.info('Tap a word first.'); return; }
-          var got = wl.map(function (i) { return wtl[i]; }); finish(got.join(' ') === wt.join(' '), PV.wjoin(got), e.currentTarget, it.why); };
+          var got = wl.map(function (i, k) { return it.low && !k ? cap(wtl[i]) : wtl[i]; }); finish(oks.indexOf(got.join(' ')) >= 0, PV.wjoin(got), e.currentTarget, it.why); };
       };
       drawW(); return;
     }
@@ -871,7 +873,7 @@
     }
     if (it.kind === 'sign') {   /* tap <, = or > between two numbers */
       var pa = it.pics ? '<div class="picbox" style="min-height:0">' + PV.pieces.apply(null, PV.hto(it.a).concat([6])) + '</div>' : '', pb = it.pics ? '<div class="picbox" style="min-height:0">' + PV.pieces.apply(null, PV.hto(it.b).concat([6])) + '</div>' : '';
-      PV.show(sc, head + STAGE.say(it.say || 'Tap the right sign.') + '<div class="cmp"><div>' + pa + '<b class="num">' + PV.big(it.a) + '</b></div><div class="signs">' + ['<', '=', '>'].map(function (g) { return '<button class="sg" data-g="' + g + '">' + g + '</button>'; }).join('') + '</div><div>' + pb + '<b class="num">' + it.b + '</b></div></div>');
+      PV.show(sc, head + STAGE.say(it.say || 'Tap the right sign.') + '<div class="cmp' + (Math.max(it.a, it.b) >= 10000 ? ' bigs' : '') + '"><div>' + pa + '<b class="num">' + PV.big(it.a) + '</b></div><div class="signs">' + ['<', '=', '>'].map(function (g) { return '<button class="sg" data-g="' + g + '">' + g + '</button>'; }).join('') + '</div><div>' + pb + '<b class="num">' + PV.big(it.b) + '</b></div></div>');
       var want = it.a > it.b ? '>' : it.a < it.b ? '<' : '=';
       $$('[data-g]').forEach(function (b) { b.onclick = function () { var ok = b.dataset.g === want; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, b.dataset.g, b, PV.whyCmp(it.a, it.b)); }; });
       return;
