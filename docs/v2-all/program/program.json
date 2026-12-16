@@ -749,213 +749,501 @@
      {
       "skill": "Add within 100 · One Van",
       "lesson": "/g2-math/add1.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L03.01",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Count up · More for the Kiddush",
       "lesson": "/g2-math/add2.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L03.08",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Add three numbers · Three trays",
       "lesson": "/g2-math/add3.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L03.05",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Add within 1,000 · Chanukah trucks",
       "lesson": "/g2-math/add4.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L03.02",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Graphs · picture and bar graphs",
       "lesson": "/g2-math/data1.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "family": "other Math (fractions: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Fair shares · halves, thirds, fourths",
       "lesson": "/g2-math/frac1.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "family": "other Math (fractions: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Shapes · sides and corners",
       "lesson": "/g2-math/geo1.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "family": "other Math (fractions: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Length · Gift ribbons",
       "lesson": "/g2-math/len1.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "family": "other Math (fractions: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Centimeters · bookmarks",
       "lesson": "/g2-math/len2.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "family": "other Math (fractions: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Money · The pushka",
       "lesson": "/g2-math/money1.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "family": "other Math (fractions: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Money · The class store",
       "lesson": "/g2-math/money2.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "family": "other Math (fractions: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Odd and even · pairs",
       "lesson": "/g2-math/num1.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L03.11",
+      "game": "The Sky Bridges (level to come)",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Arrays · add the rows",
       "lesson": "/g2-math/num2.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L03.04",
+      "game": "The Sky Bridges (level to come)",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Place Value 1 · Zaidy&#x27;s Kiddush",
       "lesson": "/g2-math/pv1.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.PV.L03.02",
+      "game": "The Builders' Yard, levels B1-B4",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Place Value 2 · Zaidy&#x27;s Slips",
       "lesson": "/g2-math/pv2.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.PV.L03.03",
+      "game": "The Builders' Yard, levels E1-E3",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Place Value 3 · Load the Van",
       "lesson": "/g2-math/pv3.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.PV.L03.01",
+      "game": "The Builders' Yard, levels C1-C2",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Place Value 4 · The Phone Rings",
       "lesson": "/g2-math/pv4.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.PV.L03.04",
+      "game": "The Builders' Yard, levels J1-J4",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Subtract within 100 · Tomchei Shabbos",
       "lesson": "/g2-math/sub1.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L03.07",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Subtract within 1,000 · The big store",
       "lesson": "/g2-math/sub2.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L03.09",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Time · Zeidy&#x27;s clocks",
       "lesson": "/g2-math/time1.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "family": "other Math (fractions: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Word problems · Kiddush in shul",
       "lesson": "/g2-math/word1.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L03.06",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Word problems within 1,000 · A busy week",
       "lesson": "/g2-math/word2.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L03.10",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Add and subtract within 20 from memory (fluency: game only; strategies taught in Grade 1)",
+      "lesson": "",
+      "source": "1.0 ladder MATH.OPS.L03.03",
+      "code": "MATH.OPS.L03.03",
+      "game": "The Sky Bridges, levels A1-A6, S1-S2",
+      "family": "2. Place value and facts"
      }
     ],
     "3": [
      {
       "skill": "Divide: share or make groups",
       "lesson": "/g3-math/div1.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L04.07",
+      "game": "The Sky Bridges (level to come)",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Divide: times backwards",
       "lesson": "/g3-math/div2.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L04.02",
+      "game": "The Sky Bridges, divide levels",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Round to the nearest 10 or 100",
       "lesson": "/g3-math/est1.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.PV.L04.01",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Estimate first",
       "lesson": "/g3-math/est2.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L04.03",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Fractions on a number line",
       "lesson": "/g3-math/frac3a.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "family": "other Math (fractions: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Equal fractions",
       "lesson": "/g3-math/frac3b.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "family": "other Math (fractions: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Whole numbers as fractions",
       "lesson": "/g3-math/frac3c.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "family": "other Math (fractions: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Compare fractions",
       "lesson": "/g3-math/frac3d.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "family": "other Math (fractions: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "What a fraction means",
       "lesson": "/g3-math/frac3e.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "family": "other Math (fractions: family 4; measurement, geometry, data: later)"
      },
      {
       "skill": "Find the rule in a pattern",
       "lesson": "/g3-math/pat1.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L04.10",
+      "game": "The Sky Bridges (level to come)",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Times 0, 1, 2, 5 and 10",
       "lesson": "/g3-math/times1.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L04.04",
+      "game": "The Sky Bridges, levels M1-M3",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Times 3, 4 and 6",
       "lesson": "/g3-math/times2.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L04.05",
+      "game": "The Sky Bridges, levels M4-M6",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Times 7, 8 and 9",
       "lesson": "/g3-math/times3.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L04.06",
+      "game": "The Sky Bridges, levels M7-M9",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Every fact to 10 × 10",
       "lesson": "/g3-math/times4.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L04.01",
+      "game": "The Sky Bridges, level MX",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Times tens: small fact, then the tens",
       "lesson": "/g3-math/times5.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L04.08",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Two-step stories",
       "lesson": "/g3-math/word3.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "code": "MATH.OPS.L04.09",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
      },
      {
       "skill": "Area: count the squares",
       "lesson": "/g3-math/meas3a.html",
-      "source": "2.0 math ladder (her research paper decisions)"
+      "source": "2.0 math ladder (her research paper decisions)",
+      "family": "other Math (fractions: family 4; measurement, geometry, data: later)"
      }
     ],
     "4": [
      {
-      "skill": "Skill map to write (order and pace decided: PLAN section 5)",
+      "skill": "Read and write numbers to 1,000,000",
       "lesson": "",
-      "source": "to build"
+      "plan": "/g4-math/pv5a.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 4.NBT.A.2",
+      "code": "MATH.PV.L05.01",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Each place is worth 10 times the place to its right",
+      "lesson": "",
+      "plan": "/g4-math/pv5b.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 4.NBT.A.1",
+      "code": "MATH.PV.L05.03",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Compare and order numbers to 1,000,000",
+      "lesson": "",
+      "plan": "/g4-math/pv5c.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 4.NBT.A.2",
+      "code": "MATH.PV.L05.04",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Round to any place",
+      "lesson": "",
+      "plan": "/g4-math/pv5d.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 4.NBT.A.3",
+      "code": "MATH.PV.L05.02",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Add big numbers in columns (regroup)",
+      "lesson": "",
+      "plan": "/g4-math/add5.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 4.NBT.B.4",
+      "code": "MATH.OPS.L05.03",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Subtract big numbers in columns, across zeros",
+      "lesson": "",
+      "plan": "/g4-math/sub5.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 4.NBT.B.4",
+      "code": "MATH.OPS.L05.06",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Times as many: compare with the bar model",
+      "lesson": "",
+      "plan": "/g4-math/cmp5.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 4.OA.A.1-2",
+      "code": "MATH.OPS.L05.04",
+      "game": "The Sky Bridges (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Factors, multiples, prime and composite",
+      "lesson": "",
+      "plan": "/g4-math/fact5.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 4.OA.B.4",
+      "code": "MATH.OPS.L05.11",
+      "game": "The Sky Bridges (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Multiply by 10, 100, 1,000 and by tens and hundreds",
+      "lesson": "",
+      "plan": "/g4-math/mul5a.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 4.NBT.B.5",
+      "code": "MATH.OPS.L05.08",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Multiply up to 4 digits by 1 digit",
+      "lesson": "",
+      "plan": "/g4-math/mul5b.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 4.NBT.B.5",
+      "code": "MATH.OPS.L05.01",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Multiply 2 digits by 2 digits",
+      "lesson": "",
+      "plan": "/g4-math/mul5c.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 4.NBT.B.5",
+      "code": "MATH.OPS.L05.09",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Divide with a remainder",
+      "lesson": "",
+      "plan": "/g4-math/div5a.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 4.NBT.B.6",
+      "code": "MATH.OPS.L05.10",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Long division by 1 digit",
+      "lesson": "",
+      "plan": "/g4-math/div5b.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 4.NBT.B.6",
+      "code": "MATH.OPS.L05.02",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Multi-step stories: what the remainder means",
+      "lesson": "",
+      "plan": "/g4-math/word5.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 4.OA.A.3",
+      "code": "MATH.OPS.L05.05",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Grade 4 fractions and decimals (family 4, with The Harbour Pilot); measurement, angles and geometry (later)",
+      "lesson": "",
+      "source": "opens after families 1-3",
+      "family": "other Math"
      }
     ],
     "5": [
      {
-      "skill": "Skill map to write (order and pace decided: PLAN section 5)",
+      "skill": "Powers of 10: times and divide by 10, 100, 1,000",
       "lesson": "",
-      "source": "to build"
+      "plan": "/g5-math/pv6a.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 5.NBT.A.1-2",
+      "code": "MATH.PV.L06.01",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "The standard way to multiply (3 digits by 2 digits)",
+      "lesson": "",
+      "plan": "/g5-math/mul6.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 5.NBT.B.5",
+      "code": "MATH.OPS.L06.01",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Divide by tens; estimate a quotient",
+      "lesson": "",
+      "plan": "/g5-math/div6a.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 5.NBT.B.6",
+      "code": "MATH.OPS.L06.06",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Long division by a 2-digit number",
+      "lesson": "",
+      "plan": "/g5-math/div6b.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 5.NBT.B.6",
+      "code": "MATH.OPS.L06.02",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Order of operations with parentheses",
+      "lesson": "",
+      "plan": "/g5-math/ord6.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 5.OA.A.1",
+      "code": "MATH.OPS.L06.05",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Write and read expressions",
+      "lesson": "",
+      "plan": "/g5-math/expr6.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 5.OA.A.2",
+      "code": "MATH.OPS.L06.07",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Multi-step stories with the bar model and a letter",
+      "lesson": "",
+      "plan": "/g5-math/word6.html",
+      "source": "2.0 math ladder (PLAN section 5, East Asian pace); 5.NBT.B.5-6, PLAN 5.4",
+      "code": "MATH.OPS.L06.08",
+      "game": "The Builders' Yard (level to come)",
+      "family": "2. Place value and facts"
+     },
+     {
+      "skill": "Grade 5 decimals and fractions (MATH.PV.L06.02-03, MATH.OPS.L06.03-04: family 4, with The Harbour Pilot); volume and the coordinate plane (later)",
+      "lesson": "",
+      "source": "opens after families 1-3",
+      "family": "other Math"
      }
     ],
     "6": [
