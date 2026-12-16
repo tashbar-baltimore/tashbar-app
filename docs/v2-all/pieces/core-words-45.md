@@ -142,3 +142,5 @@ The 3 changes that matter most:
 ## REV5 review of WS-G5-F (2026-12-16, `docs/v2-gallery/reviews/g5-words-f-rev5.json`)
 - ws28 Needs work. Wrong answers: (1) sensible in 'not a whole word + ible': sense is a whole word that drops its e (like lik?, lov?), so the sort's own test puts it in 'drop the e + able'. Take it out of groups (sort, hookb, taps); use possible, invisible and terrible/horrible/edible; add sensible to the teach 3 learn-by-heart line ('sense is a word, but it takes ible'). (2) Rhyme with fuse: 'use' read cold is also yoos; swap for choose, news or shoes.
 - ws27 Pass: add 'A hundred centimeters make a meter.' to the cent teach line.
+
+- 2026-12-16 REV3 re-review of WS-G5-F (ws27, ws28): every REV5 wrong answer fixed (sensible learned by heart, fuse rhymes choose/news, centimeter line, third speller). 4 ok, 0 fail. Both Pass, 4 each. File: docs/v2-gallery/reviews/g5-words-f-rev3.json.
