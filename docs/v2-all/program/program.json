@@ -77,11 +77,25 @@
       "game": "Snowline (level to come)"
      },
      {
+      "skill": "x, qu, zz",
+      "lesson": "/g1-words/ws8c.html",
+      "source": "Mrs. Khaver Phonics practice 1 packet (her order: after -ng, the less common letters j, v, w, x, y, z, -zz, qu; words our own, same pattern)",
+      "code": "WS.G1.U08C",
+      "game": "Snowline (level to come)"
+     },
+     {
       "skill": "Long a (a_e)",
       "lesson": "/g1-words/ws9.html",
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
       "code": "WS.G1.U09",
       "game": "Snowline"
+     },
+     {
+      "skill": "Long a (ai, ay)",
+      "lesson": "/g1-words/ws9b.html",
+      "source": "Mrs. Khaver Phonics practice 1 packet (her order: first vowel teams ai, oo; words our own, same pattern)",
+      "code": "WS.G1.U09B",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Long i (i_e)",
@@ -141,6 +155,13 @@
       "code": "WS.G2.U01",
       "ladder": "READ.PA.L02.01",
       "game": "Snowline, level WS1"
+     },
+     {
+      "skill": "oo (moon, book)",
+      "lesson": "/g1-words/ws16b.html",
+      "source": "Mrs. Khaver Phonics practice 1 packet (her order: first vowel teams ai, oo; words our own, same pattern)",
+      "code": "WS.G1.U16B",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "short e, o, u",
@@ -791,6 +812,15 @@
    "method": "Concept: objects, then picture (bar model), then rule (Singapore). Steps: worked example, I do, we do, you do. Grades 6-8 problem first.",
    "game": "The Sky Bridges (facts); The Builders' Yard (place value, fractions); The Harbour Pilot (number line)",
    "grades": {
+    "K": [
+     {
+      "skill": "Numbers 11 to 20: 10 and some more",
+      "lesson": "/g0-math/teen.html",
+      "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
+      "code": "MATH.NUM.L01.03",
+      "game": ""
+     }
+    ],
     "1": [
      {
       "skill": "Add one-digit numbers with counters",
