@@ -40,6 +40,9 @@ There are two kinds of rules:
 
    A lesson is not done until it passes with no score below 3. When lessons share a lesson maker (like the spelling unit maker), the maker is reviewed once, and each unit's data and screens are reviewed per batch of up to 5.
 10. **No real student names or data** anywhere.
+11. **He can read every word he must read (HoS 2026-12-16: "how can we expect the child to read the word middle ... if we didn't teach those skills yet").** In reading and spelling lessons, every word a boy must read (the opening, stories, sentences, choices, the note to fix) uses only spelling patterns already taught by that unit, or a heart word already taught. Example: Level 2, Unit 1 may not use *middle* (Unit 28), *listen* (silent t), *fixed* or *played* (-ed endings are never taught at Level 2), *day* or *play* (Unit 11), *book* (Unit 23). Directions are read aloud by the voice and still use the easiest words. Check: `python3 docs/v2-all/program/decodable.py` (Level 2 Word Study today; every word it flags is swapped or accepted by the reviewer). In math, grammar and reading lessons, words stay within the level's reading, and every story at Levels K-2 is read aloud.
+12. **No guessing (HoS 2026-12-16: "can a kid just tap one, and then if it's wrong, taps the other one ... How do we know that he knows it?").** A question that counts never has only 2 choices. Use at least 3 choices, or "tap every word with ..." from 5-6 cards with 2-3 right, or "how many ... can you find?", or he builds, spells or types the answer. Two choices only in "Who's right?", where he must also tap the reason.
+13. **The simple a and g (HoS 2026-12-16: "the basic circle A with the line, circle G with the line").** Every screen a boy reads uses a font with the round "a" and "g" (the shared stage uses Andika: `v2/app/lib/fonts/`). Never the curly printed a and g in lessons or games. Matching the two kinds of a and g may be taught once, as its own exercise.
 
 ## AIM FOR (a shortfall needs a written reason the reviewer accepts)
 | Target | Number |
@@ -66,5 +69,5 @@ A NEVER BEND rule has no exceptions. The checker never accepts one, even if some
 
 ## How it is checked
 - **Automatically:** `audit.py` (LAUNCH-PROMPT.md 4b). It plays each lesson and shows MEETS THE RULES or FAILS on the Core Program page. A part that is missing entirely breaks NEVER BEND 3. A part that is there but below its number misses an AIM FOR target.
-- **By the reviewer:** rules 1, 2, 7 and 8, the appeal, and the exceptions.
+- **By the reviewer:** rules 1, 2, 7, 8, 11 and 12, the appeal, and the exceptions (rule 11 with `decodable.py`'s list in hand).
 - **Fix it once:** a problem in many lessons is fixed in the lesson maker or the stage. It is logged in `docs/v2-all/CHANGES.md`, and every lesson using it is checked again.

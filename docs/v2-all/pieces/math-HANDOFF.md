@@ -8,10 +8,11 @@ Seat 2L: session_01BjE2DdVDf7Ezn57MGSHEJY since 2026-12-16 15:25 UTC (took the o
 - BUILDING batch 7 (MATH-G7): g5-math expr6 (MATH.OPS.L06.07) and eq6 (MATH.OPS.L06.08; the program row's plan said word6.html, the lesson is eq6, as this HANDOFF had decided). Both in `v2/tests/g2-math-pv.js` LESSONS (product 5).
 
 ## Exact next step (session_01BjE2DdVDf7Ezn57MGSHEJY)
-1. MATH-G7 (expr6, eq6) is being reviewed by BLEND (session_019CjfB3iZzUBn1XCHhUmSbs). When it comes back: fix every point, add new mistake kinds to MISTAKES.md, then ask in ONE new LANES row for the re-review AND the re-score of frac3b (big), frac3d (check), col3 (practice), pv6a, mul6, div6a, ord6 (practice, check) after the fixes listed in math.md ("Fixed after MATH-G6-FIX ...").
-2. When MATH-G7 passes: program.json rows to reviewed, board.json + all page (Level 5 Math line), mk.py, dispatch v2-board, CHANGES.md two lines.
-3. Then batch 8 (plan, decided): the two Grade 2 gaps in program.json (MATH.OPS.L03.03): g2-math fact1 (count on, doubles, make a ten) and fact2 (count back, think addition, fact families), each with The Sky Bridges levels its row names as the game half. They build on g1-math dbl (2L0's doubles) and g2-math add1.
-4. Grade 6-8 Math rows in program.json have no code, family or seat. HOS QUESTION: should seat 2L build Level 6 (exponents and order of operations, properties, GCF and LCM, expressions, one-step equations) after batch 8, or does Level 6 wait for the launch of Levels K-5?
+1. MATH-G7 came back (BLEND, `reviews/math-g7-blend.json`): expr6 Pass, eq6 Needs work (teach said 'opposite sign', false for 150 − n = 64). All fixed; MATH-G7-FIX row asks for the re-review AND re-scores of pv6a, mul6, div6a, ord6, frac3b, frac3d, col3. Wait for it; never review it yourself.
+2. When it passes: program.json rows of expr6, eq6 to reviewed; board.json + all page (Level 5 Math line: add expr6 'Write and read expressions', eq6 'Letters for unknowns'); mk.py; dispatch v2-board; CHANGES.md two lines.
+3. Then batch 8 (decided): Grade 2 gaps (MATH.OPS.L03.03): g2-math fact1 (count on, doubles, make a ten) and fact2 (count back, think addition, fact families); game half The Sky Bridges levels named in their program rows (C1, A2, A4, A3, A1, A5, A6 / A7, S1, S2, FX). Build on g1-math dbl and g2-math add1. Remember: teach screens must be named teach1..teachN (the test robot matches /^teach\d$/), and every lesson names its game in PV.run or via a page-path program row.
+4. HOS QUESTION (open): Level 6-8 Math rows have no code, family or seat; should 2L build Level 6 after batch 8?
+5. While waiting: review the oldest open batch you did not build (done so far: L1-MATH-B-FIX, `reviews/g1-math-b-fix-2l.json`).
 
 ## Earlier (session_012aQwm39Dp3x5v1Hp8qA3vY)
 ### Done (all pushed to `claude/v2-all`)

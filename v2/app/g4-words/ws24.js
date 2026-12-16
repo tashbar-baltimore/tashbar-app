@@ -9,9 +9,9 @@ say: { paper: 'pa · per', blossom: 'blos · som', sugar: 'sug · ar', color: 'c
  odor: 'o · dor', anchor: 'an · chor (ch says /k/)', doctor: 'doc · tor', actor: 'ac · tor',
  polar: 'po · lar', dollar: 'dol · lar', collar: 'col · lar', cellar: 'cel · lar' },
 groups: [
- { bin: '-er', tap: 'er at the end', words: ['grocer', 'danger', 'ladder', 'winter'] },
- { bin: '-or', tap: 'or at the end', words: ['odor', 'anchor', 'doctor', 'actor'] },
- { bin: '-ar', tap: 'ar at the end', words: ['polar', 'dollar', 'collar', 'cellar'] }
+ { blank: 'er$', bin: '-er', tap: 'er at the end', words: ['grocer', 'danger', 'ladder', 'winter'] },
+ { blank: 'or$', bin: '-or', tap: 'or at the end', words: ['odor', 'anchor', 'doctor', 'actor'] },
+ { blank: 'ar$', bin: '-ar', tap: 'ar at the end', words: ['polar', 'dollar', 'collar', 'cellar'] }
 ],
 SENT: {
  grocer: 'The ___ sold us fresh apples.', danger: 'A red sign means ___.', ladder: 'Abba climbed the ___ to the roof.', winter: 'It snows in the ___.',

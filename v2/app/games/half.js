@@ -22,6 +22,16 @@
     /* Grade 2 Word Study (Mrs. Khaver's units) -> Snowline (v2/app/games/snowline, one level per unit, ws-bank.js made from the lessons) */
     /* Grade 2 Math, arrays -> The Sky Bridges, level R1 (rows of chairs) */
     'g2-math/num2': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.04', does: 'rows of chairs (arrays)' },
+    'g1-words/ws1': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U01', does: 'ski the gates for Level 1 Word Study Unit 1' },
+    'g1-words/ws2': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U02', does: 'ski the gates for Level 1 Word Study Unit 2' },
+    'g1-words/ws3': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U03', does: 'ski the gates for Level 1 Word Study Unit 3' },
+    'g1-words/ws4': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U04', does: 'ski the gates for Level 1 Word Study Unit 4' },
+    'g1-words/ws5': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U05', does: 'ski the gates for Level 1 Word Study Unit 5' },
+    'g1-words/ws6': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U06', does: 'ski the gates for Level 1 Word Study Unit 6' },
+    'g1-words/ws7': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U07', does: 'ski the gates for Level 1 Word Study Unit 7' },
+    'g1-words/ws8': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U08', does: 'ski the gates for Level 1 Word Study Unit 8' },
+    'g1-words/ws9': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U09', does: 'ski the gates for Level 1 Word Study Unit 9' },
+    'g1-words/ws10': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U10', does: 'ski the gates for Level 1 Word Study Unit 10' },
     'g2-words/ws1': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U01', does: 'ski the gates for Word Study Unit 1' },
     'g2-words/ws2': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U02', does: 'ski the gates for Word Study Unit 2' },
     'g2-words/ws3': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U03', does: 'ski the gates for Word Study Unit 3' },

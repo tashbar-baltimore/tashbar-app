@@ -32,13 +32,13 @@ teach: [
 ],
 who: { kind: 'who', say: 'How do you spell "kennel"? Who’s right?', show: '<p class="spsent">The dog sleeps in a ___.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'kennel' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'kenel' } ], right: 0,
- why: 'ken · nel: short e, then one /n/ sound. Double it: <b>kennel</b>.', pay: 'Shmuli doubled the n!', hint: 'Clap it: ken-nel.' },
+ why: 'ken · nel: here the n is doubled: <b>kennel</b>. Clap it to hear both parts.', pay: 'Shmuli doubled the n!', hint: 'Clap it: ken-nel.' },
 we3: { w: 'dentist', hint: 'den, then tist.' },
 par: { who: 'Yehuda', pic: '/pics/emek-haelah-valley-view.webp', alt: 'A wide valley of fields and hills',
  text: 'We hiked into the valy. I counted fiveteen sheep. A horse began to galop. I found a fragmint of clay. Then a vulcher flew overhead. Two boys were absint that day.',
  fix: [['valy', 'valley'], ['fiveteen', 'fifteen'], ['galop', 'gallop'], ['fragmint', 'fragment'], ['vulcher', 'vulture'], ['absint', 'absent']] },
 oops: { say: 'Avi spelled summon as sumon. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Ring the bell to <b>sumon</b> the boys.', opts: ['sum · mon: short u, so double the m.', 'summon ends with en.', 'summon has a long u.'], right: 0, n: 'mm',
+ wrote: 'Ring the bell to <b>sumon</b> the boys.', opts: ['sum · mon: summon has two m’s.', 'summon ends with en.', 'summon has a long u.'], right: 0, n: 'mm',
  why: 'sum · mon: two m’s. <b>summon</b>.', pay: 'Double the m!', w: 'summon' },
 done: { say: 'I can spell closed syllables!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
 });
