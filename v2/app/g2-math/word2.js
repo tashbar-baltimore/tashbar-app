@@ -7,16 +7,19 @@
   var NAMES = ['Dovid', 'Avi', 'Chaim', 'Naftali', 'Shmuli', 'Yossi', 'Moshe', 'Eli'];
   var THINGS = ['rugelach', 'cups', 'napkins', 'plates', 'pretzels', 'stickers'];
   var big = function (s) { return '<div class="num" style="text-align:center;font-size:44px">' + s + '</div>'; };
-  var WHY = { join: 'More came: <b>add</b>.', sep: 'Some went away: <b>take away</b>.', cmp: '"How many more" compares: <b>take away</b>.', tot: '"In all" puts them together: <b>add</b>.' };
+  var WHY = { need: 'He has some. Find the rest he needs: <b>take away</b>.', join: 'More came: <b>add</b>.', sep: 'Some went away: <b>take away</b>.', cmp: '"How many more" compares: <b>take away</b>.', tot: '"In all" puts them together: <b>add</b>.' };
   var nums = function (sub) { for (;;) { var a = R(sub ? 312 : 128, sub ? 899 : 589), b = R(105, sub ? a - 100 : 899 - a); if (b < 105 || a % 10 === 0 || b % 10 === 0) continue; if (sub ? a - b >= 100 : a + b <= 999) return [a, b]; } };
   var calc = function (a, b, op) { var A = H(a), B = H(b);
     return op === '+' ? PV.whyAdd(a, b) : PV.whySub(a, b); };
-  var story = function (kind) {
-    var n = P(NAMES), m = P(NAMES.filter(function (x) { return x !== n; })), t = P(THINGS), sub = kind === 'sep' || kind === 'cmp', p = nums(sub), a = p[0], b = p[1], it;
-    if (kind === 'join') it = { lines: [n + ' has ' + a + ' ' + t + '.', 'He gets ' + b + ' more.', 'How many <b>in all</b>?'], op: '+' };
-    if (kind === 'tot') it = { lines: [n + ' has ' + a + ' ' + t + '.', m + ' has ' + b + '.', 'How many do they have <b>in all</b>?'], op: '+' };
-    if (kind === 'sep') it = { lines: [n + ' has ' + a + ' ' + t + '.', 'He gives ' + b + ' away.', 'How many are <b>left</b>?'], op: '-' };
-    if (kind === 'cmp') it = { lines: [n + ' has ' + a + ' ' + t + '.', m + ' has ' + b + '.', 'How many <b>more</b> does ' + n + ' have?'], op: '-' };
+  /* bold: the clue words in bold (Together only; in practice, the mixed review and the check he reads the whole story, MISTAKES 7b) */
+  var story = function (kind, bold) {
+    var n = P(NAMES), m = P(NAMES.filter(function (x) { return x !== n; })), t = P(THINGS), sub = kind === 'sep' || kind === 'cmp' || kind === 'need', p = nums(sub), a = p[0], b = p[1], it;
+    var B = function (w) { return bold ? '<b>' + w + '</b>' : w; };
+    if (kind === 'join') it = { lines: [n + ' has ' + a + ' ' + t + '.', P(['He gets ' + b + ' more.', m + ' gives him ' + b + '.']), 'How many ' + B('in all') + '?'], op: '+' };
+    if (kind === 'tot') it = { lines: [n + ' has ' + a + ' ' + t + '.', m + ' has ' + b + '.', 'How many do they have ' + B('in all') + '?'], op: '+' };
+    if (kind === 'sep') it = { lines: [n + ' has ' + a + ' ' + t + '.', P(['He gives ' + b + ' away.', 'He uses ' + b + ' at the Kiddush.']), 'How many are ' + B('left') + '?'], op: '-' };
+    if (kind === 'cmp') it = { lines: [n + ' has ' + a + ' ' + t + '.', m + ' has ' + b + '.', 'How many ' + B('more') + ' does ' + n + ' have?'], op: '-' };
+    if (kind === 'need') it = { lines: [n + ' needs ' + a + ' ' + t + '.', 'He has ' + b + '.', 'How many ' + B('more') + ' does he need?'], op: '-' };
     it.kind = 'story'; it.a = a; it.b = b; it.n = it.op === '+' ? a + b : a - b; it.short = it.lines.join(' ').replace(/<[^>]+>/g, '');
     it.whyOp = WHY[kind] + ' ' + a + (it.op === '+' ? ' + ' : ' − ') + b + ' = ' + it.n + '.'; it.why = calc(a, b, it.op);
     return it;
@@ -24,9 +27,9 @@
   var LEVELS = [
     { name: 'Level 1: in all or left?', n: 4, gen: function (k) { return story(['join', 'sep', 'sep', 'join'][k]); } },
     { name: 'Level 2: two people', n: 4, gen: function (k) { return story(['tot', 'cmp', 'tot', 'cmp'][k]); } },
-    { name: 'Level 3: mixed stories', n: 4, gen: function (k) { return story(['cmp', 'join', 'cmp', 'tot'][k]); } }
+    { name: 'Level 3: mixed stories', n: 4, gen: function (k) { return story(['cmp', 'need', 'join', 'need'][k]); } }
   ];
-  var checkSet = function () { return [story('join'), story('sep'), story('cmp'), story('tot'), story('sep'), story('cmp')]; };
+  var checkSet = function () { return [story('join'), story('sep'), story('cmp'), story('tot'), story('need'), story('cmp')]; };
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'A busy week', run: function (sc) {
@@ -76,14 +79,14 @@
       opts: [{ name: 'Chaim', say: '850', pic: PIC.chaim }, { name: 'Avi', say: '350', pic: PIC.avi }], right: 1,
       why: 'Chaim added. But left must be less than 600! 600 − 250 = <b>350</b>.', pay: 'Avi took away: 350.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is it joining or taking away?', true]; var it = story('cmp'); it.say = '"How many more"? Think!'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = story('join'); it.say = 'Read it. Then tap add or take away.'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is it joining or taking away?', true]; var it = story('cmp', true); it.say = '"How many more"? Think!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = story('join', true); it.say = 'Read it. Then tap add or take away.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: he makes his own story (start, what happens, how many), then solves it. Twice: once adding, once taking away. */
   var ROWS = [['Zaidy has', [240, 315, 480], ' rugelach.'], ['', ['bakes', 'gives away'], ''], ['', [125, 160, 208], ' more.']], made = 0, firstOp = null;
   S.push({ id: 'big', sec: 'build', label: 'Make a story', run: function bigRun(sc) {
     var pick = [null, firstOp ? (firstOp === '+' ? 1 : 0) : null, null]; window.__big = { make: true, fixed: !!firstOp }; STAGE.item();
-    var row = function (r, i) { return '<div class="mkrow"><b>' + (i === 0 ? 'Start' : i === 1 ? 'Then he' : 'How many') + '</b>' + ROWS[r][1].map(function (v, j) { return '<button class="pk' + (pick[r] === j ? ' pick' : '') + '" data-m' + r + '="' + j + '"' + (r === 1 && firstOp ? ' disabled' : '') + '>' + v + '</button>'; }).join('') + '</div>'; };
+    var row = function (r, i) { return '<div class="mkrow"><b>' + (i === 0 ? 'Start' : i === 1 ? 'Then he' : 'This many') + '</b>' + ROWS[r][1].map(function (v, j) { return '<button class="pk' + (pick[r] === j ? ' pick' : '') + '" data-m' + r + '="' + j + '"' + (r === 1 && firstOp ? ' disabled' : '') + '>' + v + '</button>'; }).join('') + '</div>'; };
     PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say(made ? 'Now make a story the other way.' : 'Make your own story. Then solve it!') + '</div>' +
       '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Story ' + (made + 1) + ' of 2</p><div id="mk">' + [0, 1, 2].map(function (r) { return row(r, r); }).join('') + '</div><div id="w"></div>');
     var tryDone = function () {
@@ -100,6 +103,19 @@
       var after = function () { PV.log.product.push({ who: op === '+' ? 'Add story' : 'Take-away story', slip: lines.slice(0, 2).join(' ') + ' → ' + n }); firstOp = firstOp || op; made++; if (made < 2) bigRun(sc); else PV.go(); };
     };
     [0, 1, 2].forEach(function (r) { PV.$$('[data-m' + r + ']').forEach(function (b) { b.onclick = function () { pick[r] = +b.getAttribute('data-m' + r); PV.$$('[data-m' + r + ']').forEach(function (x) { x.classList.toggle('pick', x === b); }); STAGE.tone([[600 + r * 80, .05, .08, 'sine']]); tryDone(); }; }); });
+  } });
+  /* big2: solve three stories friends made; one says "more" but is a take-away */
+  var FRIEND = [['Dovid', ['Avi needs 500 cups.', 'He has 275.', 'How many more does he need?'], '-', 500, 275, 'need'],
+    ['Chaim', ['Moshe has 348 stickers.', 'Eli gives him 165.', 'How many does Moshe have now?'], '+', 348, 165, 'join'],
+    ['Yossi', ['There were 712 napkins.', 'The boys used 436.', 'How many are there now?'], '-', 712, 436, 'sep']];
+  S.push({ id: 'big2', sec: 'build', label: 'Make a story', run: function (sc) {
+    var j = 0, one = function () {
+      if (j >= FRIEND.length) { PV.go(); return; }
+      var f = FRIEND[j], n = f[2] === '+' ? f[3] + f[4] : f[3] - f[4];
+      PV.ask(sc, { kind: 'story', say: 'Solve ' + f[0] + '\'s story.', pic: PIC.zaidy, lines: f[1], op: f[2], a: f[3], b: f[4], n: n,
+        whyOp: WHY[f[5]] + ' ' + f[3] + (f[2] === '+' ? ' + ' : ' − ') + f[4] + ' = ' + n + '.', why: calc(f[3], f[4], f[2]) }, 'learn', function () { j++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Story ' + (j + 1) + ' of ' + FRIEND.length + '</p>' });
+    };
+    one();
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali got 864. What went wrong?',

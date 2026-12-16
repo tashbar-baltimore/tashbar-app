@@ -67,18 +67,18 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.digit(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: pair the boys at three tables into learning partners */
-  var TB = [12, 9, 14], ti = 0;
+  var TB = [12, 9, 14, 7, 16], ti = 0;
   S.push({ id: 'big', sec: 'build', label: 'Learning partners', run: function bigRun(sc) {
     PV.tok(PIC.avi);   /* in the beis medrash the counters are boys, not socks */
     var n = TB[ti]; window.__big = { ask: true }; STAGE.item();
     var it = { kind: 'pairs', n: n, ansText: OE(n), say: 'Table ' + (ti + 1) + ': ' + n + ' boys. Make partners!', pay: n % 2 ? 'One boy learns with the Rebbi.' : 'Everyone has a partner!',
       why: n % 2 ? Math.floor(n / 2) + ' pairs and 1 left: <b>odd</b>.' : n / 2 + ' pairs, none left: <b>even</b>.' };
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: n + ' boys', slip: OE(n) }); ti++; if (ti < 3) bigRun(sc); else PV.go(); },
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: n + ' boys', slip: OE(n) }); ti++; if (ti < TB.length) bigRun(sc); else PV.go(); },
       { head: '<div class="guide"><img src="' + PIC.bm + '" alt="Rows of shtenders in a beis medrash" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0;font-size:20px">Learning time in the beis medrash.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Learning partners', run: function (sc) {
     PV.tok(PIC.avi);
-    PV.ask(sc, { kind: 'pick', say: 'Now 10 boys. Odd or even?', show: '<div class="partshow">' + PV.toks(10, { rows: 2 }) + '</div>', opts: ['even (all in pairs)', 'odd (one left over)'], right: 0, n: 'even', why: '9 + 1 = 10. Everyone has a partner: <b>even</b>.', pay: '10 is even!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Now 10 boys. Odd or even?', show: '<div class="partshow">' + PV.toks(10, { rows: 2 }) + '</div>', opts: ['even (all in pairs)', 'odd (one left over)'], right: 0, n: 'even', why: '5 pairs: 5 + 5 = 10. Everyone has a partner: <b>even</b>.', pay: '10 is even!' }, 'learn', PV.go);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.tok();

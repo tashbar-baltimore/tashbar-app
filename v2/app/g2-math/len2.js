@@ -71,12 +71,12 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.est(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: cut three bookmarks for the Chumash party, then compare two */
-  var BK = [[12, 'Bereishis'], [15, 'Shemos'], [9, 'Vayikra']], bi = 0;
+  var BK = [[12, 'Bereishis'], [15, 'Shemos'], [9, 'Vayikra'], [20, 'Bamidbar'], [6, 'Devarim']], bi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Cut the bookmarks', run: function bigRun(sc) {
     var b = BK[bi]; window.__big = { ask: true }; STAGE.item();
     var it = { kind: 'rcut', cm: true, from: 5, n: b[0], color: ['#3c9a5f', '#2c6aad', '#8a5cc2'][bi], ansText: b[0] + ' cm', say: 'A bookmark for ' + b[1] + ': <em>' + b[0] + ' cm</em>.', why: 'Stretch it until it ends at ' + b[0] + '.', pay: 'Just right!' };
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: b[1], slip: b[0] + ' cm' }); bi++; if (bi < 3) bigRun(sc); else PV.go(); },
-      { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Bookmark ' + (bi + 1) + ' of 3</p>' });
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: b[1], slip: b[0] + ' cm' }); bi++; if (bi < BK.length) bigRun(sc); else PV.go(); },
+      { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Bookmark ' + (bi + 1) + ' of ' + BK.length + '</p>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Cut the bookmarks', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 6, say: 'How much longer is Shemos than Vayikra?', show: two(15, 9), why: '15 − 9 = <b>6 cm</b>.', pay: '6 cm longer!' }, 'learn', PV.go);
