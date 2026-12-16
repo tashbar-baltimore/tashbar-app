@@ -1,0 +1,42 @@
+{
+ "batch": "WS-G1-D (g1-words/ws16, Level 1: ou, ow, oi, oy; maker change cfg.teams, twins ou/ow and oi/oy, P.sorts)",
+ "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of the Level 1 units or the maker; builds Grade 2-5 math)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read ws16 line by line and the maker diff (commit 9b9b0dc1: TEAMS_X from cfg.teams, the two new twins, P.sorts/drawSort, SAFEU over every sort). check-keys.js: 0 fails (READ cow owl cloud coin). Played to Done at 1366 (3 stars) and 390 with misses: 2 OK, 0 fails. Looked at the hook, the opening tap-every pictures, we1 (two draws), the teach screens, the word chain, the oops and the test start, at 1366 and 390.",
+ "lessons": {
+  "g1-words/ws16": {
+   "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of the Level 1 units or the maker; builds Grade 2-5 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 3,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed (together, practice: the missing-sound question on a word without today's pattern; see change 1)",
+   "wrong_answers": [],
+   "answers_checked": "Sort piles right (ow like cow: cow, owl, cloud, mouse; short o: mop, pot, top, box, fox, lock, sock, clock). Chain oil-boil-coil-coin-join-joint-point: one sound each step, every word real. Who's right? coyn/coin right (coyn is kind). Oops 'The boi ran to shul.': the right choice names the y. 12 sentences each fit their word (tzedakah, latkes, shul: warm, kosher). Heart words could and four. Teams: ou, oi, oy are tiles only in this unit, so Unit 6's 'you' splits as before; ou/ow and oi/oy are never decoys for each other (TWIN).",
+   "missing": [],
+   "change": [
+    "1. The missing-sound question (we1 and Level 1 'hear it', half its draws) on a word from pat.other (hop, not, got, top...) has no ou/ow/oi/oy, so P.at returns 0 and it asks the first sound: 'h' is the only consonant among oi, ou, oa tiles, found by looks, and it does not test today's skill. Fallback to the vowel instead (hop: middle sound, o against ou, ow, oa: the real contrast). In ws16 (and ws13-15, same 'return 0'): return the index of the vowel unit when no team is found.",
+    "2. Small, true-rule wording: the hook's 'o and u together say ow.' and teach 1 'o and u say ow.' Use 'can say ow' (the unit's own heart words could and four, and 'you' in Unit 6)."
+   ],
+   "upgrade": []
+  }
+ }
+}
