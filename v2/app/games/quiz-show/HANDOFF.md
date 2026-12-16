@@ -16,9 +16,9 @@
 - Playthrough (Playwright, 1366×768 and phone): play the Beaver game through all squares, final and winner; make a game from 4 fractions lessons; download the email file and open it. Last run: no errors.
 
 ## Next step
-Wait for the HoS to say how it goes into the 2.0 Arena. Then, on `claude/v2-all`: the Arena door in `v2/app/index.html`, a button on `/all/`, `docs/v2-all/pieces/quiz-show.md`, a row in `docs/v2-all/board/board.json`, the pictures, sounds and music into `art/` with catalog rows, and a test in `v2/tests/`.
+Wait for the HoS to say how it goes into the 2.0 Arena. Then, on `claude/v2-all`: the Arena door in `v2/app/index.html`, a button on `/all/`, `docs/v2-all/pieces/quiz-show.md`, a row in `docs/v2-all/board/board.json`, and a test in `v2/tests/`.
 
-## HOS QUESTIONS (the work goes on; these only matter when it goes into 2.0)
-- HOS QUESTION: 2.0 game rule G7 says no answer keys on the page, and G1 says "a real game, not a quiz". This is a teacher-run class quiz show, so the answer is on the screen for the teacher to reveal. OK as a class tool in the Arena?
-- HOS QUESTION: the music is Kevin MacLeod's, free with a credit line (CC BY 4.0). OK for 2.0?
-- HOS QUESTION: the Beaver game's answer pictures (Pixabay, Flickr, iNaturalist, Wikimedia; all free licenses) and its emoji picture cards would go into `art/` with catalog rows. OK?
+## HoS decisions (2026-12-16: "For all three. Yeah, go ahead, do that.")
+- A teacher-run class quiz show with the answer on screen (for the teacher to reveal) is OK in the 2.0 Arena (exception to G1 and G7 for this game).
+- Kevin MacLeod music (CC BY 4.0, with the credit line) is OK for 2.0.
+- The Beaver game's free-license pictures go into the shared library. DONE: 5 new pictures (`art/pics/qs-*.webp`, originals in `art/originals/`) and the 8 songs (`art/sounds/mus-*.mp3`) have catalog rows; the other 11 pictures and every sound were already in the library. The game now names every file as `/pics/<file>` or `/sounds/<file>` and keeps no copies of its own (`node v2/build.js` copies them; `tools/quiz-show/build.js` puts them inside the one file).

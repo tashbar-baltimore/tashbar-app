@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Builds Quiz Showdown as ONE html file that can be emailed and opened with no internet:
+/* Builds Quiz Showdown as ONE html file (pictures and sounds from the shared art library) that can be emailed and opened with no internet:
    every script and the style sheet are put inside, and every picture, sound and song is put inside as data.
    Use: node tools/quiz-show/build.js [out.html]   (default: Quiz-Showdown.html in the current folder) */
 'use strict';
@@ -10,12 +10,13 @@ const read = f => fs.readFileSync(path.join(DIR, f), 'utf8');
 const safe = js => js.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--');
 const MIME = {'.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png', '.webp':'image/webp', '.mp3':'audio/mpeg', '.svg':'image/svg+xml'};
 
-const assets = {};
-for (const sub of ['media/pics', 'media/sounds', 'media/music']) {
-  for (const f of fs.readdirSync(path.join(DIR, sub)).sort()) {
-    const m = MIME[path.extname(f).toLowerCase()]; if (!m) continue;
-    assets[sub + '/' + f] = 'data:' + m + ';base64,' + fs.readFileSync(path.join(DIR, sub, f)).toString('base64');
-  }
+/* every library file the game names as /pics/<file> or /sounds/<file> comes from the shared art library (art/), like the 2.0 build */
+const ART = path.join(__dirname, '../../art'), assets = {};
+for (const f of ['qs.js', 'maker.js', 'credits.js'].concat(fs.readdirSync(path.join(DIR, 'boards')).map(b => 'boards/' + b))) {
+  const re = /\/(pics|sounds)\/([a-z0-9][a-z0-9-]*\.[a-z0-9]+)/g, t = read(f); let m;
+  while ((m = re.exec(t))) { const key = '/' + m[1] + '/' + m[2], abs = path.join(ART, m[1], m[2]);
+    if (assets[key]) continue; if (!fs.existsSync(abs)) { console.error('not in the art library: art/' + m[1] + '/' + m[2]); process.exit(1); }
+    assets[key] = 'data:' + MIME[path.extname(abs).toLowerCase()] + ';base64,' + fs.readFileSync(abs).toString('base64'); }
 }
 let html = read('index.html');
 html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, f) => '<style>\n' + read(f) + '\n</style>');

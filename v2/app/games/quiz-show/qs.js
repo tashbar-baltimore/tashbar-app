@@ -57,7 +57,8 @@ const valueOf = (b, r) => (b.values && b.values[r]) || (r + 1) * 100;
 const gameName = b => [b.title.top, b.title.main, b.title.sub].filter(Boolean).join(' ');
 
 /* ---------- pictures ---------- */
-function pic(src){ if (!src) return ''; return /^(data:|https?:|blob:)/.test(src) ? src : R('media/pics/' + src); }
+/* a picture is a library path (/pics/<file>, from art/pics) or a picture a teacher added in the Game Maker (data:) */
+function pic(src){ if (!src) return ''; return /^(data:|https?:|blob:)/.test(src) ? src : R(src.charAt(0) === '/' ? src : '/pics/' + src); }
 function picInto(el, src){
   if (!el || !src) return;
   const u = pic(src), im = new Image();
@@ -97,22 +98,67 @@ function noise(d, o = {}){
   src.connect(bp).connect(g).connect(c.destination); src.start(t);
 }
 const N = m => 440 * Math.pow(2, (m - 69) / 12);
+/* every sound and song this game plays, all from the shared art library (art/sounds); the 2.0 build copies the ones named here */
+const SOUNDS = {
+  'game-jingle-start':'/sounds/game-jingle-start.mp3',
+  'game-jingle-summit':'/sounds/game-jingle-summit.mp3',
+  'game-sfx-sparkle':'/sounds/game-sfx-sparkle.mp3',
+  'mus-gameshow-board':'/sounds/mus-gameshow-board.mp3',
+  'mus-gameshow-think':'/sounds/mus-gameshow-think.mp3',
+  'mus-rock-board':'/sounds/mus-rock-board.mp3',
+  'mus-rock-think':'/sounds/mus-rock-think.mp3',
+  'mus-silly-board':'/sounds/mus-silly-board.mp3',
+  'mus-silly-think':'/sounds/mus-silly-think.mp3',
+  'mus-win-epic':'/sounds/mus-win-epic.mp3',
+  'mus-win-silly':'/sounds/mus-win-silly.mp3',
+  'sfx-bell-1':'/sounds/sfx-bell-1.mp3',
+  'sfx-coin-6':'/sounds/sfx-coin-6.mp3',
+  'sfx-coin-stack-1':'/sounds/sfx-coin-stack-1.mp3',
+  'sfx-combo-6':'/sounds/sfx-combo-6.mp3',
+  'sfx-fanfare-1':'/sounds/sfx-fanfare-1.mp3',
+  'sfx-fanfare-2':'/sounds/sfx-fanfare-2.mp3',
+  'sfx-level-1':'/sounds/sfx-level-1.mp3',
+  'sfx-level-3':'/sounds/sfx-level-3.mp3',
+  'sfx-menu-2':'/sounds/sfx-menu-2.mp3',
+  'sfx-open-2':'/sounds/sfx-open-2.mp3',
+  'sfx-say-1':'/sounds/sfx-say-1.mp3',
+  'sfx-say-2':'/sounds/sfx-say-2.mp3',
+  'sfx-say-3':'/sounds/sfx-say-3.mp3',
+  'sfx-say-4':'/sounds/sfx-say-4.mp3',
+  'sfx-say-5':'/sounds/sfx-say-5.mp3',
+  'sfx-say-congratulations':'/sounds/sfx-say-congratulations.mp3',
+  'sfx-say-correct':'/sounds/sfx-say-correct.mp3',
+  'sfx-say-final-round':'/sounds/sfx-say-final-round.mp3',
+  'sfx-say-go':'/sounds/sfx-say-go.mp3',
+  'sfx-say-hurry-up':'/sounds/sfx-say-hurry-up.mp3',
+  'sfx-say-its-a-tie':'/sounds/sfx-say-its-a-tie.mp3',
+  'sfx-say-power-up':'/sounds/sfx-say-power-up.mp3',
+  'sfx-say-ready':'/sounds/sfx-say-ready.mp3',
+  'sfx-say-set':'/sounds/sfx-say-set.mp3',
+  'sfx-say-time-over':'/sounds/sfx-say-time-over.mp3',
+  'sfx-say-you-win':'/sounds/sfx-say-you-win.mp3',
+  'sfx-shuffle':'/sounds/sfx-shuffle.mp3',
+  'sfx-tick':'/sounds/sfx-tick.mp3',
+  'sfx-whoosh':'/sounds/sfx-whoosh.mp3',
+  'sfx-zap-3':'/sounds/sfx-zap-3.mp3'
+};
+const snd = name => R(SOUNDS[name] || '/sounds/' + name + '.mp3');
 const sndCache = {};
 function play(name, vol = 1){
   if (!settings.sound) return null;
   try {
-    let base = sndCache[name]; if (!base) { base = sndCache[name] = new Audio(R('media/sounds/' + name + '.mp3')); base.preload = 'auto'; }
+    let base = sndCache[name]; if (!base) { base = sndCache[name] = new Audio(snd(name)); base.preload = 'auto'; }
     const a = base.cloneNode(); a.volume = Math.max(0, Math.min(1, vol)); a.play().catch(() => {}); return a;
   } catch(e) { return null; }
 }
-['sfx-say-correct','sfx-coin-6','sfx-open-2','sfx-zap-3','sfx-tick','sfx-whoosh','game-sfx-sparkle'].forEach(n => { sndCache[n] = new Audio(R('media/sounds/' + n + '.mp3')); sndCache[n].preload = 'auto'; });
+['sfx-say-correct','sfx-coin-6','sfx-open-2','sfx-zap-3','sfx-tick','sfx-whoosh','game-sfx-sparkle'].forEach(n => { sndCache[n] = new Audio(snd(n)); sndCache[n].preload = 'auto'; });
 let bgm = null, bgmName = '', bgmFade = 0;
 function track(kind){ const p = MUSIC[(S && S.pack) || (G && G.music) || 'gameshow'] || MUSIC.gameshow; return p[kind] || ''; }
 function music(name, vol = .5, loop = true){
   if (bgmName === name && bgm && !bgm.paused) return;
   stopMusic(); bgmName = name;
   if (!settings.sound || !settings.music || !name) return;
-  try { bgm = new Audio(R('media/music/' + name + '.mp3')); bgm.loop = loop; bgm.volume = vol; bgm.play().catch(() => {}); } catch(e) {}
+  try { bgm = new Audio(snd(name)); bgm.loop = loop; bgm.volume = vol; bgm.play().catch(() => {}); } catch(e) {}
 }
 function stopMusic(){ clearInterval(bgmFade); if (bgm) { try { bgm.pause(); } catch(e) {} } bgm = null; bgmName = ''; }
 function fadeMusic(ms = 600){
@@ -598,7 +644,7 @@ function judged(ok){
 async function bonusSplash(){
   const words = bonusName().split(' ');
   showOv(`<div class="splash"><div class="rays"></div><div class="bonus-art" id="bart"><span class="emoji">💰</span></div><h1 class="splash-title">${words.map(esc).join('<br>')}!</h1></div>`);
-  if (G.bonusPic) picInto($('#bart'), G.bonusPic); else picInto($('#bart'), 'bonus.jpg');
+  if (G.bonusPic) picInto($('#bart'), G.bonusPic); else picInto($('#bart'), '/pics/dollar-bills-and-coins.webp');
   SFX.bonus(); setTimeout(() => confetti(140), 900); say(bonusName() + '!');
   await wait(2800);
   bonusWager();
