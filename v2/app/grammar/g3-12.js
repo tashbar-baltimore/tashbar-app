@@ -12,7 +12,7 @@ var MS = ['Subject part', 'Predicate part'], K3 = ['a simple sentence', 'two joi
 var WK = 'What is it?', TS = 'Tap every word of the subject part.';
 GRU({
   id: 'gr-g3-12', code: 'GRAM.L03.10', game: { game: 'switch-yard', skill: 'GRAM.L03.10' },
-  alt: { 'Dov and Shmuli watched the sun.': ['Shmuli and Dov watched the sun.'] },
+  alt: { 'Dov and Shmuli watched the sun.': ['Shmuli and Dov watched the sun.'], 'Eli and Hop slept.': ['Eli and Abba slept.', 'Eli and Dov slept.', 'Hop and Eli slept.', 'Hop and Abba slept.', 'Hop and Dov slept.', 'Abba and Eli slept.', 'Abba and Hop slept.', 'Abba and Dov slept.', 'Dov and Eli slept.', 'Dov and Hop slept.', 'Dov and Abba slept.'] },
   skill: 'I can tell a simple sentence.',
   builds: 'Level 3, Lesson 11: compound predicates',
   photos: [['/pics/g2-camp-c3p3.webp', 'Shmuli and Dov sit on a hill and watch the sun rise over red-roofed houses'], ['/pics/g2-camp-c1p1.webp', 'Dov with a backpack tells Shmuli about his campout plan at the front door'], ['/pics/g2-camp-c3p2.webp', 'Dov and Shmuli tiptoe out of the tent at sunrise toward a hillside village']],
@@ -73,7 +73,7 @@ GRU({
       B('Shmuli and I tiptoed out.', 'Join them into one simple sentence. Build it.', 'Two names, one subject part: <b>Shmuli and I tiptoed out.</b>', ['tiptoed'], { from: 'Shmuli tiptoed out. I tiptoed out.', to: 'Shmuli and I tiptoed out.', show: sh('Shmuli tiptoed out. I tiptoed out.') }),
       B('We climbed the hill and sat down.', 'Join them into one simple sentence. Build it.', 'One subject part, two actions: <b>We climbed the hill and sat down.</b>', ['We'], { from: 'We climbed the hill. We sat down.', to: 'We climbed the hill and sat down.', show: sh('We climbed the hill. We sat down.') }),
       B('The sky turned pink and gold.', 'Join them into one simple sentence. Build it.', 'One subject part: <b>The sky turned pink and gold.</b>', ['turned', 'sky'], { from: 'The sky turned pink. The sky turned gold.', to: 'The sky turned pink and gold.', show: sh('The sky turned pink. The sky turned gold.') }),
-      B('Eli and Hop slept.', 'Pick who slept. Build a simple sentence.', 'Any two work: <b>Eli and Hop slept.</b>', ['Abba', 'Pickle'], { to: '*', show: sh('___ and ___ slept.') })
+      B('Eli and Hop slept.', 'Pick who slept. Build a simple sentence.', 'Any two work: <b>Eli and Hop slept.</b>', ['Abba', 'Dov'], { to: '*', show: sh('___ and ___ slept.') })
     ] },
   oops: { who: 'Dovid', say: 'Dovid sorted a sentence. What went wrong?', wrote: '<b>Dov and Eli ate cupcakes.</b><br>Dovid said: <b>two sentences joined</b>',
     opts: ['Dov and Eli is one subject part. It is simple.', 'It is a fragment.', 'It needs a comma after Dov.'], right: 0,

@@ -19,6 +19,7 @@ GRU({
   photos: [['/pics/core-c45-b2-ch4.webp', 'Everything from the packs laid out on a poncho'], ['/pics/core-c45-b2-ch5.webp', 'Night under the rock ledge, stars above'], ['/pics/core-c45-b2-ch6.webp', 'The boys build an arrow of white stones at dawn']],
   hook: { label: 'What is in the packs?', title: 'What do they have?',
     pic: '/pics/core-c45-b2-ch4.webp', alt: 'Everything from the two packs is laid out on an orange poncho; a deer runs off',
+    pair: [{ text: 'The <b>whistle</b> works.' }, { text: '<b>The old silver whistle</b> still works.' }], point: 'The subject can be one main word or a whole part. Both tell who or what.',
     lines: ['The boys empty their packs.', '<b>The old silver whistle</b> still works.', 'Every sentence has two parts.', 'Today: the <b>whole part</b> and its <b>main word</b>.'] },
   hookb: P('<b>The wet map tore in half.</b> What is it about?', '', ['tore in half', 'the wet map', 'in half'], 1, 'It is about <b>the wet map</b>. That is the subject.', { pay: 'The map!' }),
   warm: [

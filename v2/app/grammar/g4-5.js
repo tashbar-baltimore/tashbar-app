@@ -28,6 +28,7 @@ GRU({
   photos: [['/pics/core-c45-b2-ch10.webp', 'The story told at the campfire'], ['/pics/core-c45-b2-ch5.webp', 'Night under the rock ledge, stars above'], ['/pics/core-c45-b2-ch8-wide.webp', 'Scout licks Tzvi Hirsch; the ranger arrives']],
   hook: { label: 'The campfire story', title: 'Why did they stay?',
     pic: '/pics/core-c45-b2-ch10.webp', alt: 'At the campfire Tzvi Hirsch tells the story; the ranger holds up the red cap',
+    pair: [{ text: 'We stayed put.' }, { text: 'We stayed put <b>because it was dark</b>.' }], point: 'The because part tells why. It cannot stand alone.',
     lines: ['At the campfire, Reb Akiva asks why.', 'Tzvi Hirsch says, <b>We stayed put because it was dark.</b>', 'One part tells <b>why</b>.', 'Today: <b>complex</b> sentences.'] },
   hookb: P('Is this a whole sentence?', '<b>because it was dark</b>', ['Yes, it is a whole sentence.', 'No, it is not done.', 'It is a question.'], 1, 'Because it was dark ... Then what? It <b>cannot stand alone</b>.', { pay: 'Not done!', keep: true }),
   warm: [

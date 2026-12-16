@@ -11,7 +11,7 @@ var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
 var WF = 'Which part is the fragment?', JN = 'Join the fragment to its sentence. Build it.';
 GRU({
   id: 'gr-g3-9', code: 'GRAM.L03.07', game: { game: 'switch-yard', skill: 'GRAM.L03.07' },
-  alt: {},
+  alt: { 'We laughed all night.': ['We sang all night.', 'We played all night.'] },
   skill: 'I can fix a fragment by joining it to a sentence.',
   builds: 'Level 3, Lesson 8: multiword subjects',
   photos: [['/pics/g1-barn-p1.webp', 'Zeidy ties a string of lights to a tree while a donkey in a party hat looks on'], ['/pics/g1-barn-p6.webp', 'Shmuli and Eli kneel in the hay as Zeidy holds up a lantern by a mother goat and her baby'], ['/pics/g1-barn-p4.webp', 'Zeidy points into the open barn while Shmuli and Eli look nervous']],

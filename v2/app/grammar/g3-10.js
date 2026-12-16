@@ -11,7 +11,7 @@ var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
 var TP = 'Tap every word of the predicate.', WP = 'Which is the predicate?', PM = 'Which predicate makes sense?';
 GRU({
   id: 'gr-g3-10', code: 'GRAM.L03.08', game: { game: 'switch-yard', skill: 'GRAM.L03.08' },
-  alt: {},
+  alt: { 'Eli clapped his hands.': ['Eli waved his hands.', 'Eli raised his hands.'] },
   skill: 'I can find the predicate of a sentence.',
   builds: 'Level 3, Lesson 7: subjects',
   photos: [['/pics/g1-barn-p2.webp', 'Abba, Shmuli and Eli run happily down a dirt path toward the farm'], ['/pics/g1-barn-p7.webp', 'Shmuli gently pets a soft baby goat while Eli claps'], ['/pics/g1-barn-p3.webp', 'Shmuli, Eli and Abba eat corn at a table with jam jars and challah']],

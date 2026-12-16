@@ -30,9 +30,10 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
 5. (done) Batch WS-G1-C (ws11-ws15): REV3 Pass (`reviews/g1-words-rev3-c.json`), every note fixed (maker `pat.sorts` = more than one pair of sort piles; ws15 or/o). Units 1-15 meet every audit rule.
    Also done while waiting: SNOW-2-LOOK review, MATH-G7-FIX re-review, SW-4 review (`reviews/switch-yard-sw4-1l0.json`).
    REV3 upgrade ideas not built (optional): the story picture grows with the chain (snowman nose, snow on the ledge, barn lights).
-5b. Unit 16 (program row 16: ou, ow, oi, oy) DRAFTED: ws16.js/.html; maker `cfg.teams` adds letter teams for one unit only (ou, oi, oy), twins ou/ow, oi/oy; new PIC cow, owl, cloud, mouse, coin, horse. check-keys 0 fails.
-   NEXT: play test ws16 (1366, 390) 0 fails, look at screens, program.json row 16 (lesson, code WS.G1.U16, game, source), audit + mk, queue WS-G1-D (ws16 alone: Level 1 ends at row 16).
-   After D: Level 1 is complete. Next seat work: Level K Word Study rows are not in program.json (HOS QUESTION only if needed); else review others' batches.
+5b. Unit 16 (ou, ow, oi, oy) = batch WS-G1-D, QUEUED for review 2026-12-16 (ws16 + program row 16; 2 OK 0 fails, check-keys 0 fails, audit all but review). Level 1 is complete when it passes.
+   On review: fix every point in the maker once; re-test; MISTAKES.md for new kinds.
+5c. Reviews while D waits: WS-G45-FIX (claimed with 2L, who has g5 ws16-20). Written: `reviews/g45-words-fix-1l0-a.json` (maker, g4 ws1-10), `-b.json` (g4 ws11-28), `-c.json` (g5 ws1-15).
+   Played: g4 ws1-15 0 fails; g4 ws16-28 run in /tmp scratch (g4d.log), then g5 ws1-15; put the results in the LANES WS-G45-FIX row.
 6. Ask 1G (Snowline) for Level 1 slopes WS.G1.U01-U10 (note in snowline card).
 
 ## Open problems / waits on
