@@ -7,3 +7,5 @@ HoS: "make me a place that I can look ... the 4 parts ... skill map, placement, 
 - After any change: `python3 docs/v2-all/program/mk.py` (writes `v2/app/program/data.js`) and commit both.
 - Builders: when a lesson is built, put its page in its skill's `lesson`; when a checklist line changes, change its `status`. Never mark `done` what is not done.
 - The HoS's notes: Approve / Needs changes per lesson or game, saved in his browser; "My notes" copies them (to paste into Claude) or emails them with the subject "2.0 REVIEW NOTES". A builder who gets them fixes each one and writes it in the piece's card.
+
+- More builders: the prompt is `BUILDER-PROMPT.md`; who builds what is `LANES.md`.

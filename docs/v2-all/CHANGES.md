@@ -6,3 +6,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-15 · Math builder · `stage.js` state adds `bonuses` (how many $1 streak bonuses were paid) and `misses` (each wrong tap: screen, item number, question), for the tests. Nothing a boy sees changes.
 - 2026-12-15 · Math builder · New answer kind `atile` in `v2/app/stage/pv.js` (tap each floor square to cover a shape; the grid measures the card and keeps square cells on a phone). First used by `g3-math/meas3a`. No change to other lessons.
 - 2026-12-15 · Core curriculum builder · Word study answer kinds in `v2/app/stage/pv.js` + `pv.css`: `spell` (hear a word or read a clue, tap letter tiles into sound boxes, 🔊 Hear it; `PV.tilesFor` makes the tiles), `sort` (tap a word card, then its pile; Check when all are placed), and `findall` option `inline` (tap the words right inside a text, for proofreading). Test steps for both in `v2/tests/g2-math-pv.js`. First used by `g2-words/ws1`. No change to other lessons.
+
+- 2026-12-16 (core curriculum): `.spbox` sound boxes grow to fit letter teams (dge, tch); was a fixed 70px width.
