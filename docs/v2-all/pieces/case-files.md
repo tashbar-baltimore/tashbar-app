@@ -81,4 +81,11 @@ Look 3, correctness 5, excitement 3, fun 3, feel 4; no wrong keys (the 13 change
 3. **Words:** a fix document about a mark (C1, K1, K2, T2, E1) now asks "Look at the mark after the glowing word. Stamp the right way to write it."; F118's reason reads "It requests a reply by Friday: polite and exact. Formal."
 - `node v2/tests/case.js`: 0 FAIL.
 4. **The street's houses** are now the shared painted house (`art/models/game-house-2.glb`: lit cross-barred windows, a plank door, a tile roof), sized to each lot and tinted four ways; the code-drawn boxes stay only as a fallback if the model fails to load.
-- **G6 (2026-12-16):** CPU slowed 4x at 1366x768: 10 rounds (M2, S1, A2, C1, U2, K2, T2, E1, W1, Z1) played to the end card with misses, then 1,764 random taps in 5 minutes: 0 errors, nothing wider than the screen. Again on the newest build (painted houses, case notes): 1,937 random taps in 5 minutes, 0 errors.
+- **G6 (2026-12-16):** CPU slowed 4x at 1366x768: 10 rounds (M2, S1, A2, C1, U2, K2, T2, E1, W1, Z1) played to the end card with misses, then 1,764 random taps in 5 minutes: 0 errors, nothing wider than the screen.
+
+## Re-review 2 (REV4, 2026-12-16)
+Verdict: Needs work. Scores: look 4, correctness 5, excitement 4, fun 4, feel 4. Every one of the 536 documents is right (0 wrong); all 4 fixes from re-review 1 are in and work, and the painted houses make the street a real town. Full review: `docs/v2-gallery/reviews/case-files-rev4.json`.
+The 3 changes that matter most:
+1. The painted people (GAME-E4-1) in, so Reb Tzvi and the boy match the painted street.
+2. One case counter, not two: "0 of 7 clues" stays at 0 while the 5 note boxes fill, and nothing says what a note does. Make each note a clue, or label the notes ("5 notes open the box").
+3. Make a filled note happen in the world (Reb Tzvi walks to the next door, the note is pinned on the board); on a phone, put the strip on one row.

@@ -166,7 +166,7 @@ function card(html) { const c = $('#card'); if (c) c.innerHTML = html; }
 let cur = null, armed = false, seq = 0;
 function next() {
   if (!R || !$('#why')) return;
-  $('#why').hidden = true;
+  $('#why').hidden = true; W.pause(false);   /* the card that paused the slope (How to do it) is gone: never leave him frozen with no button (G6 found it) */
   let it = null, again = false;
   const due = R.again.findIndex(a => a.at <= R.k);
   if (due >= 0 && R.asked >= 1) { it = R.again.splice(due, 1)[0].it; again = true; }

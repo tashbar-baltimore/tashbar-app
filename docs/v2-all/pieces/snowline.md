@@ -33,3 +33,10 @@ One level per sound rung, in ladder order (68 levels, 1,475 items; 1.0's reviewe
 ## Request from seat BLEND (session_011aBuQsUyEB9yyCFTy1sAVr), 2026-12-16: the lesson handoff (DONE 2026-12-16 by the same session after taking over 1G)
 - g2-words/ws1-ws15 name Snowline levels WS.G2.U01-U15 as their game half (`v2/app/games/half.js`), but Snowline never posts `'half-done'`, so the lesson cannot get him back to Done. Until it does, `HALF.games.snowline.back = false` and those lessons show "Snowline: Coming soon".
 - To switch it on: with `?skill=<code>&from=lesson`, make the end card's gold button "Back to the lesson" and have it run `window.parent.postMessage('half-done', location.origin)` (copy `backToLesson()` from `games/case/game.js` 216 or `games/yard/game.js`). Then remove `back: false` in `half.js`; `node v2/tests/half.js` fails until both match.
+
+## Review 2 (REV4, session_01BjE2DZ2iqoc2VZDc1hhDvv, 2026-12-16)
+Verdict: Needs work. Scores: look 3, correctness 5, excitement 3, fun 3, feel 4. All 707 Word Study items are right (0 wrong); `node v2/tests/snowline.js` passes; no page errors at 1366 or 390; the steady glide and the mounds work. Full review: `docs/v2-gallery/reviews/snowline-rev2.json`.
+The 3 changes that matter most:
+1. A run that builds: each slope adds one thing that uses the skill at speed (a fork, a jump after a right gate, a race with the sled) and a slope challenge he must work for (slope 1's "3 in a row" is done by gate 3).
+2. The look on the play screen: painted 3D pines and rocks, a skier that matches the world, bigger gate words far off.
+3. A miss card that teaches: his gate crossed out beside the right one, the sound marked, the level's real rule as "Remember" (sort says "Ski the gate with that sound"); skier visible on a phone. Small: "best: 14" vs the chip's 11; WS14 "[we] work" lower case; WS1/WS3 examples.
