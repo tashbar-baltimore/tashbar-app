@@ -31,8 +31,8 @@ GRU({
       end: 'Two simple sentences + a comma + a joining word = a compound sentence.' },
     { label: 'and, but, or', title: 'Pick the <em>joining word</em> that fits.', text: 'Dov wanted to stay up, but he fell asleep.',
       steps: [['And adds one more thing.', []], ['But shows a turn. He wanted to stay up. Then he fell asleep!', [6], 'hB'], ['Or gives a choice: We can sleep, or we can talk.', []]],
-      end: 'and: one more thing. but: a turn. or: a choice.' },
-    { label: 'simple or compound?', title: 'Count the <em>subjects</em>.', text: 'Eli slept and snored.',
+      end: 'And: one more thing. But: a turn. Or: a choice.' },
+    { label: 'Simple or compound?', title: 'Count the <em>subjects</em>.', text: 'Eli slept and snored.',
       steps: [['Who slept? Eli. Who snored? Eli.', [0], 'hA'], ['One subject part, Eli. It has and, but it is simple.', [2], 'hB'], ['A compound sentence has two subjects that each do their own thing.', []]],
       end: 'Two subjects, each with its own predicate: compound. One subject part: simple.' }
   ],

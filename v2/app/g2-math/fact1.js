@@ -118,6 +118,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can pick a <em>fast way</em> to add!', pic: PIC.scene, alt: PIC.alt, title: 'Your bridge planks', home: 'roll two dice. Say the fast way, then the sum.' }, box);
+  G4.done(S, { say: 'I can pick a <em>fast way</em> to add!', pic: PIC.scene, alt: PIC.alt, title: 'Your bridge planks', home: 'Roll two dice. Say the fast way, then the sum.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]].concat(BPIC), id: 'g2-fact1', game: { game: 'sky-bridges', skill: 'MATH.OPS.L03.03', lv: 'C1,A2,A4,A3,A1,A5,A6' }, skill: 'I can pick a fast way to add facts to 20.', builds: 'Level 1: doubles, count on, make a ten', grower: { label: 'Bridge planks', slots: 40 }, screens: S }); });
 })();

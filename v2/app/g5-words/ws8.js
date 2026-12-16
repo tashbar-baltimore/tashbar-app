@@ -36,18 +36,18 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'THREAT · en: the stress is on threat, not en. So don’t double: <b>threatening</b>.', pay: 'No stress, no double!' },
 teach: [
  { label: 'stress', title: 'Watch me spell <em>regretted</em>.', parts: ['regret', 't', 'ed'], notes: ['Base word: <b>regret</b>. Say it: re · GRET. The stress is on gret.', 'Stressed, one short vowel, one consonant: double it. Add <b>t</b>.', 'Add <b>ed</b>.'], end: 'regret + t + ed: regretted.' },
- { label: 'drop e', title: 'Now <em>complicated</em>.', parts: ['complicat', 'ed'], notes: ['Base word: <b>complicate</b>. Drop the silent e.', 'Add <b>ed</b>.'], end: 'complicate, drop the e: complicated.' },
- { label: 'y to i', title: 'Now <em>qualified</em>.', parts: ['qualif', 'i', 'ed'], notes: ['Base word: <b>qualify</b>. A consonant, f, before y.', 'Change y to <b>i</b>.', 'Add <b>ed</b>.'], end: 'qualify → qualified.' }
+ { label: 'drop e', title: 'Now <em>complicated</em>.', parts: ['complicat', 'ed'], notes: ['Base word: <b>complicate</b>. Drop the silent e.', 'Add <b>ed</b>.'], end: 'Complicate, drop the e: complicated.' },
+ { label: 'y to i', title: 'Now <em>qualified</em>.', parts: ['qualif', 'i', 'ed'], notes: ['Base word: <b>qualify</b>. A consonant, f, before y.', 'Change y to <b>i</b>.', 'Add <b>ed</b>.'], end: 'Qualify → qualified.' }
 ],
 who: { kind: 'who', say: 'How do you spell "referred"? Who’s right?', show: '<p class="spsent">The rebbi ___ us to the next pasuk.</p>',
  opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'refered' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'referred' } ], right: 1,
  why: 're · FER: the stress is on fer. Double the r: <b>referred</b>.', pay: 'Eli doubled the r!', hint: 'Say it. Where is the stress?' },
-we3: { w: 'accepted', hint: 'accept, then ed.' },
+we3: { w: 'accepted', hint: 'Accept, then ed.' },
 par: { who: 'Yossi', pic: '/pics/dripping-tap.webp', alt: 'A dripping tap',
  text: 'This morning I went joging. The tap was driping when I came home. Abba aplyed a new washer. I was fasinated by how it worked. It was not complecated. The rain was easeing too.',
  fix: [['joging', 'jogging'], ['driping', 'dripping'], ['aplyed', 'applied'], ['fasinated', 'fascinated'], ['complecated', 'complicated'], ['easeing', 'easing']] },
 oops: { say: 'Dovid spelled envied as envyed. Why is it wrong?', pic: '/pics/core-f-cast-dovid.webp', alt: 'Dovid',
- wrote: 'He never <b>envyed</b> his friend.', opts: ['Consonant + y: change y to i before ed.', 'envied doubles the v.', 'envied drops the e.'], right: 0, n: 'ied',
- why: 'envy → env + i + ed: <b>envied</b>.', pay: 'y to i!', w: 'envied' },
-done: { say: 'I can add ed and ing!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'He never <b>envyed</b> his friend.', opts: ['Consonant + y: change y to i before ed.', 'Envied doubles the v.', 'Envied drops the e.'], right: 0, n: 'ied',
+ why: 'Envy → env + i + ed: <b>envied</b>.', pay: 'y to i!', w: 'envied' },
+done: { say: 'I can add ed and ing!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

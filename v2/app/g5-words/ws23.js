@@ -40,13 +40,13 @@ teach: [
 ],
 who: { kind: 'who', say: 'How do you spell "incorrect"? Who’s right?', show: '<p class="spsent">Fix the ___ answer.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'incorect' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'incorrect' } ], right: 1,
- why: 'in + correct: keep both r’s. <b>incorrect</b>.', pay: 'Dovid kept correct!', hint: 'Spell correct first.' },
-we3: { w: 'dismount', hint: 'dis, then mount.' },
+ why: 'in + correct: keep both r’s. <b>Incorrect</b>.', pay: 'Dovid kept correct!', hint: 'Spell correct first.' },
+we3: { w: 'dismount', hint: 'It is dis, then mount.' },
 par: { who: 'Yehuda', pic: '/pics/potato-kugel-in-oven.webp', alt: 'Kugel in the oven',
  text: 'I was mistaiken about the time. Abba was upset, but he did not prejuge me. I did not mean to disobay. The rules were easy to misunderstan. My answer was incorect. Now I preveiw the schedule first.',
  fix: [['mistaiken', 'mistaken'], ['prejuge', 'prejudge'], ['disobay', 'disobey'], ['misunderstan', 'misunderstand'], ['incorect', 'incorrect'], ['preveiw', 'preview']] },
 oops: { say: 'Avi spelled disapprove as dissapprove. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Rebbi will <b>dissapprove</b> of talking.', opts: ['dis + approve: just one s.', 'disapprove has a long i.', 'disapprove ends with oove.'], right: 0, n: 's',
- why: 'dis + approve: one s. <b>disapprove</b>.', pay: 'One s!', w: 'disapprove' },
-done: { say: 'I can add pre, dis, mis and in!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'Rebbi will <b>dissapprove</b> of talking.', opts: ['dis + approve: just one s.', 'Disapprove has a long i.', 'Disapprove ends with oove.'], right: 0, n: 's',
+ why: 'dis + approve: one s. <b>Disapprove</b>.', pay: 'One s!', w: 'disapprove' },
+done: { say: 'I can add pre, dis, mis and in!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

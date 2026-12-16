@@ -20,8 +20,8 @@ pat: { test: /^[^aeiou]+a[^aeiou]e$/, ls: ['short a, like cat', 'long a, like ca
  read: ['cake', 'gate', 'rake', 'cape', 'snake'] },
 eNote: ['The e makes the a say its name', 'Without the e, the a is short'],
 hook: { label: 'A cake', title: 'Shmuli made a <em>cake</em>!', pic: '/pics/g1-cake-cover.webp', alt: 'Shmuli proudly holds up a frosted cake in the bakery beside Abba in his apron',
- lines: ['Shmuli made a <b>cake</b>!'],
- point: ['Say <b>cake</b>: c, a, k. The a says its name: <b>long a</b>.', 'The e at the end is quiet: a <b>magic e</b>.'] },
+ lines: ['It is a big <b>cake</b>.', 'Yum! Come and get some!'],
+ point: ['Say <b>cake</b>: c, a, k. The a says its name: <b>long a</b>.', 'The e at the end is quiet: a <b>magic e</b>.'], key: { parts: ['c', 'a', 'k', 'e'], at: [1, 3] } },
 warm: [['chip', 'I ate a chip.'], ['catch', 'Catch the ball.']],
 teach: [
  { label: 'magic e', title: 'Watch me spell <em>cape</em>.', pic: '/pics/ws-w-cape.webp', parts: ['c', 'a', 'p', 'e'],

@@ -143,14 +143,14 @@ WSU({
 "sortHint": "Silent e at the end? Then i says its name.",
 "hook": {
 "label": "The art room",
-"title": "Avi likes to <em>mix</em> and make art!",
+"title": "Short i, long i.",
 "pic": "/pics/ws-u05-paint.webp",
 "alt": "Avi paints a long green line",
-"lines": [
-"He dips the <b>tip</b> of his brush.",
-"He makes a long <b>line</b>.",
-"<b>Tip</b> has short i. <b>Line</b> has long i."
-]
+"pair": [
+{"text": "A fish has a <b>fin</b>.", "pic": "/pics/ws-w-fin.webp", "alt": "A goldfish swimming, its big tail fin clear"},
+{"text": "Abba can fix the <b>pipe</b>.", "pic": "/pics/ws-w-pipe.webp", "alt": "A short grey metal water pipe with a bend"}
+],
+"point": "<b>Fin</b> has short i. <b>Pipe</b> has long i. The e at the end makes the i long."
 },
 "hookb": {
 "kind": "pick",
@@ -163,7 +163,7 @@ WSU({
 "right": 1,
 "n": "five",
 "why": "f · <b>i</b> · v · e. The silent e makes i say its name. <b>five</b>.",
-"pay": "five has long i!"
+"pay": "Five has long i!"
 },
 "teach": [
 {
@@ -192,7 +192,7 @@ WSU({
 ],
 "notes": [
 "/l/. Write <b>l</b>.",
-"i says its name: /ī/. Write <b>i</b>.",
+"The i says its name: /ī/. Write <b>i</b>.",
 "/n/. Write <b>n</b>.",
 "Add a silent <b>e</b>. It makes i say its name."
 ],
@@ -284,13 +284,13 @@ WSU({
 "right": 0,
 "n": "silent e",
 "why": "Five says /ī/. Long i needs a silent e: <b>five</b>.",
-"pay": "five has a silent e!",
+"pay": "Five has a silent e!",
 "w": "five"
 },
 "done": {
 "say": "I can spell short i and long i!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
-"home": "ask someone to read you the 10 words. Spell each one."
+"home": "Ask someone to read you the 10 words. Spell each one."
 }
 });

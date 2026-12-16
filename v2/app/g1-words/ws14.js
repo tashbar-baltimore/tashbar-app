@@ -18,9 +18,9 @@ pat: { test: /igh|^[^aeiou]+y$/, isLong: /igh|y$|i[^aeiou]e$/, ls: ['short i, li
  near: ['t', 'n', 'l', 'r', 'f', 's', 'k', 'd'],
  other: ['pin', 'kit', 'hid', 'rid', 'fin', 'bit', 'dim', 'rip'],
  read: ['light', 'kite', 'bike', 'pipe'] },
-hook: { label: 'A light', title: 'It is dark in the <em>barn</em>.', pic: '/pics/g1-barn-p5.webp', alt: 'Eli holds on to Shmuli in the dark barn as Zeidy lifts a lantern',
- lines: ['It is <b>night</b>.', 'Zeidy has a <b>light</b>.'],
- point: ['Say <b>light</b>: l, igh, t.', 'Three letters, i, g, h, say <b>long i</b>.'] },
+hook: { label: 'A light', title: 'It is <em>night</em>.', pic: '/pics/g1-barn-p5.webp', alt: 'Eli holds on to Shmuli in the dark barn as Zeidy lifts a lantern',
+ lines: ['Hop can not see!', 'Zeidy has a <b>light</b>.'],
+ point: ['Say <b>light</b>: l, igh, t.', 'Three letters, i, g, h, say <b>long i</b>.'], key: { parts: ['l', 'igh', 't'], at: [1] } },
 warm: [['goat', 'A goat eats grass.'], ['go', 'Let us go outside.']],
 teach: [
  { label: 'y', title: 'Watch me spell <em>my</em>.', parts: ['m', 'y'],

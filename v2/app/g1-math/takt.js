@@ -95,6 +95,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can take away <em>tens</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Pita\'s figs', home: 'take away 30 from 75, and 20 from 48.' }, box);
+  G4.done(S, { say: 'I can take away <em>tens</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Pita\'s figs', home: 'Take away 30 from 75, and 20 from 48.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-takt', skill: 'I can take away tens.', builds: 'Level 1, Lesson 17: 10 more and 10 less', game: { game: 'yard', skill: 'MATH.OPS.L02.11' }, grower: { label: 'Figs', slots: 40 }, screens: S }); });
 })();

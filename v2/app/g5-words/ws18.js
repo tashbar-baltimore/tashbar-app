@@ -34,19 +34,19 @@ hook: { label: 'The present', title: 'Same letters, two meanings.', pic: '/pics/
 hookb: { kind: 'pick', say: 'Which meaning fits here?', show: '<p class="spsent">Bubby gave me a present.</p>', opts: ['PRES-ent: a gift', 'pre-SENT: to show'], right: 0, n: 'present',
  why: 'A gift: <b>PRES-ent</b>. Same spelling either way.', pay: 'A gift!' },
 teach: [
- { label: 'desert', title: 'Watch me spell <em>desert</em>.', parts: ['des', 'ert'], notes: ['DES-ert: a sandy place.', 'de-SERT: to leave. Same spelling, one s.'], end: 'des · ert: desert.' },
- { label: 'minute', title: 'Now <em>minute</em>.', parts: ['min', 'ute'], notes: ['MIN-ute: sixty seconds.', 'my-NUTE: very tiny. Same spelling!'], end: 'min · ute: minute.' },
- { label: 'conduct', title: 'Now <em>conduct</em>.', parts: ['con', 'duct'], notes: ['CON-duct: how you behave.', 'con-DUCT: to lead a band. Same spelling.'], end: 'con · duct: conduct.' }
+ { label: 'desert', title: 'Watch me spell <em>desert</em>.', parts: ['des', 'ert'], notes: ['DES-ert: a sandy place.', 'Say de-SERT for to leave. Same spelling, one s.'], end: 'des · ert: desert.' },
+ { label: 'minute', title: 'Now <em>minute</em>.', parts: ['min', 'ute'], notes: ['MIN-ute: sixty seconds.', 'Say my-NUTE for very tiny. Same spelling!'], end: 'min · ute: minute.' },
+ { label: 'conduct', title: 'Now <em>conduct</em>.', parts: ['con', 'duct'], notes: ['CON-duct: how you behave.', 'Say con-DUCT for to lead a band. Same spelling.'], end: 'con · duct: conduct.' }
 ],
 who: { kind: 'who', say: 'How do you spell "research"? Who’s right?', show: '<p class="spsent">He did ___ for his report.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'reserch' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'research' } ], right: 1,
  why: 're + search: <b>research</b>.', pay: 'Dovid found search!', hint: 'Spell search inside it.' },
-we3: { w: 'entrance', hint: 'en, then trance.' },
+we3: { w: 'entrance', hint: 'It is en, then trance.' },
 par: { who: 'Yehuda', pic: '/pics/g2m-gift-box-ribbon.webp', alt: 'A wrapped present',
  text: 'I won the spelling contesst. Bubby gave me a presant. It was a book about the dessert. One minit later I began to read. I did reserch on camels. I was very contant.',
  fix: [['contesst', 'contest'], ['presant', 'present'], ['dessert', 'desert'], ['minit', 'minute'], ['reserch', 'research'], ['contant', 'content']] },
 oops: { say: 'Avi wrote dessert for the sandy place. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Camels can cross the <b>dessert</b>.', opts: ['dessert, with two s’s, is the sweet.', 'desert has a long e.', 'desert ends with irt.'], right: 0, n: 's',
+ wrote: 'Camels can cross the <b>dessert</b>.', opts: ['Dessert, with two s’s, is the sweet.', 'Desert has a long e.', 'Desert ends with irt.'], right: 0, n: 's',
  why: 'The sandy place has one s: <b>desert</b>.', pay: 'One s for sand!', w: 'desert' },
-done: { say: 'I can spell homographs!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I can spell homographs!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

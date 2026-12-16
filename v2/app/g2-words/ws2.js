@@ -149,14 +149,14 @@ WSU({
 "sortHint": "Say each word. What vowel do you hear?",
 "hook": {
 "label": "The pet sheep",
-"title": "Chaim has a <em>pet</em> sheep!",
+"title": "Short e and short u.",
 "pic": "/pics/ws-u02-lamb.webp",
 "alt": "Chaim washes a happy lamb in a tub",
-"lines": [
-"Ben is his pet sheep.",
-"Chaim gives him a bath in a <b>tub</b>.",
-"<b>Pet</b> has e. <b>Tub</b> has u."
-]
+"pair": [
+{"text": "Chaim has a <b>pet</b>.", "pic": "/pics/ws-w-lamb.webp", "alt": "A white lamb"},
+{"text": "He gets a bath in a <b>tub</b>.", "pic": "/pics/ws-w-tub.webp", "alt": "A round metal washtub"}
+],
+"point": "<b>Pet</b> has short e. <b>Tub</b> has short u."
 },
 "hookb": {
 "kind": "pick",
@@ -169,7 +169,7 @@ WSU({
 "right": 0,
 "n": "pet",
 "why": "p · <b>e</b> · t. The middle sound is /e/, like egg. <b>pet</b>.",
-"pay": "pet has short e!"
+"pay": "Pet has short e!"
 },
 "teach": [
 {
@@ -295,6 +295,6 @@ WSU({
 "say": "I can spell short e, o and u!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
-"home": "ask someone to read you the 10 words. Spell each one."
+"home": "Ask someone to read you the 10 words. Spell each one."
 }
 });

@@ -308,6 +308,6 @@ WSU({
 "say": "I can spell three-letter blends!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
-"home": "ask Ima or Abba to quiz you on the 10 words. Spell each one."
+"home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."
 }
 });

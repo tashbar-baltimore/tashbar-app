@@ -29,21 +29,21 @@ hook: { label: 'Breakfast', title: 'Long vowels, many ways.', pic: '/pics/boiled
          { text: 'We rode in a <b>sleigh</b>.', pic: '/pics/ws-w-sleigh.webp', alt: 'A wooden sleigh on snow, no rider' } ],
  point: 'Yolk says long o with just o. Sleigh says long a with eigh. Long vowels have many spellings.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The hawk caught its ___.</p>', opts: ['pray', 'prey'], right: 1, n: 'prey',
- why: 'An animal hunted is <b>prey</b>, with ey. pray is what we do in shul.', pay: 'ey says long a!' },
+ why: 'An animal hunted is <b>prey</b>, with ey. Pray is what we do in shul.', pay: 'The team ey says long a!' },
 teach: [
  { label: 'ai', title: 'Watch me spell <em>paid</em>.', parts: ['p', 'ai', 'd'], notes: ['/p/. Write <b>p</b>.', 'Long a in the middle. Here it is <b>ai</b>.', '/d/. Write <b>d</b>.'], end: 'p, ai, d: paid. Not payed! (paste and great are other ways.)' },
- { label: 'y_e', title: 'Now <em>type</em>.', parts: ['t', 'y', 'p', 'e'], notes: ['/t/. Write <b>t</b>.', 'Long i. Here it is <b>y</b>.', '/p/. Write <b>p</b>.', 'Silent <b>e</b> makes y say long i.'], end: 'type: y acts like i.' },
- { label: 'olk', title: 'Now <em>folks</em>.', parts: ['f', 'o', 'l', 'k', 's'], notes: ['/f/. Write <b>f</b>.', 'Long o. Just <b>o</b>.', 'A silent <b>l</b>!', '/k/. Write <b>k</b>.', 'Write <b>s</b>.'], end: 'folks, like yolk: silent l.' }
+ { label: 'y_e', title: 'Now <em>type</em>.', parts: ['t', 'y', 'p', 'e'], notes: ['/t/. Write <b>t</b>.', 'Long i. Here it is <b>y</b>.', '/p/. Write <b>p</b>.', 'Silent <b>e</b> makes y say long i.'], end: 'Type: y acts like i.' },
+ { label: 'olk', title: 'Now <em>folks</em>.', parts: ['f', 'o', 'l', 'k', 's'], notes: ['/f/. Write <b>f</b>.', 'Long o. Just <b>o</b>.', 'A silent <b>l</b>!', '/k/. Write <b>k</b>.', 'Write <b>s</b>.'], end: 'Folks, like yolk: silent l.' }
 ],
 who: { kind: 'who', say: 'How do you spell "growth"? Who’s right?', show: '<p class="spsent">The plant’s ___ was fast.</p>',
  opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'growth' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'groath' } ], right: 0,
- why: 'growth comes from grow: grow + th.', pay: 'Avi kept grow!', hint: 'What word is inside it?' },
-we3: { w: 'greet', hint: 'g, r, ee, t.' },
+ why: 'Growth comes from grow: grow + th.', pay: 'Avi kept grow!', hint: 'What word is inside it?' },
+we3: { w: 'greet', hint: 'Spell it: g, r, ee, t.' },
 par: { who: 'Eli', pic: '/pics/boiled-egg-cut-in-half-shell.webp', alt: 'A boiled egg cut in half',
  text: 'At breakfast I ate an egg. The yoke was bright. I added some spise. My coche says eggs help growth. I payed for my own juice. Then I went to greit my friends. My folkes waved goodbye.',
  fix: [['yoke', 'yolk'], ['spise', 'spice'], ['coche', 'coach'], ['payed', 'paid'], ['greit', 'greet'], ['folkes', 'folks']] },
 oops: { say: 'Shmuli spelled grind as grynd. Why is it wrong?', pic: '/pics/core-f-cast-shmuli.webp', alt: 'Shmuli',
- wrote: 'We <b>grynd</b> the coffee beans.', opts: ['Before nd, long i is just i.', 'grind has a silent e.', 'grind has igh.'], right: 0, n: 'ind',
- why: 'Like kind and find: <b>grind</b>.', pay: 'i before nd!', w: 'grind' },
-done: { say: 'I can spell long vowels!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'We <b>grynd</b> the coffee beans.', opts: ['Before nd, long i is just i.', 'Grind has a silent e.', 'Grind has igh.'], right: 0, n: 'ind',
+ why: 'Like kind and find: <b>grind</b>.', pay: 'It is i before nd!', w: 'grind' },
+done: { say: 'I can spell long vowels!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

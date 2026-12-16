@@ -19,9 +19,9 @@ pat: { test: /^[^aeiou]+i[^aeiou]e$/, ls: ['short i, like pin', 'long i, like ki
  other: ['pin', 'kit', 'hid', 'rid', 'fin', 'bit', 'dim', 'rip'],
  read: ['kite', 'pipe', 'bike', 'slide', 'dime'] },
 eNote: ['The e makes the i say its name', 'Without the e, the i is short'],
-hook: { label: 'Snow!', title: 'Shmuli and Eli <em>dive</em>!', pic: '/pics/g1-snow-p2.webp', alt: 'Shmuli and Eli in sweaters, mittens and hats leap joyfully into deep fresh snow',
+hook: { label: 'Dive!', title: 'Time to <em>dive</em>!', pic: '/pics/g1-snow-p2.webp', alt: 'Shmuli and Eli in sweaters, mittens and hats leap joyfully into deep fresh snow',
  lines: ['Shmuli and Eli <b>dive</b> in!'],
- point: ['Say <b>dive</b>: d, i, v. The i says its name: <b>long i</b>.', 'The e at the end is quiet: a <b>magic e</b>.'] },
+ point: ['Say <b>dive</b>: d, i, v. The i says its name: <b>long i</b>.', 'The e at the end is quiet: a <b>magic e</b>.'], key: { parts: ['d', 'i', 'v', 'e'], at: [1, 3] } },
 warm: [['cake', 'Ima baked a cake.'], ['gate', 'Shut the gate, please.']],
 teach: [
  { label: 'magic e', title: 'Watch me spell <em>pine</em>.', parts: ['p', 'i', 'n', 'e'],

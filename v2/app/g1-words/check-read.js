@@ -43,8 +43,8 @@ for (const u of units) {
   const C = win.__L1.cfg;
   (C.heart || []).forEach(h => heart.add(h[0]));
   /* on screen and not read by the voice: the opening's lines, the sentence with a blank, the note to fix and its choices
-     (the title, the warm-up and review sentences and the last screen are read aloud: directions, easiest words, not listed) */
-  const read = [...(C.hook.lines || []).map(l => ['opening', l]), ...Object.values(C.SENT || {}).map(s => ['sentence', s]),
+     the title is read too (WS-G1-RULES review) and the point box shows only the key word; the voice says the point's sentences, the warm-up and review sentences and the last screen */
+  const read = [['title', C.hook.title], ['label', C.hook.label], ['point box', (C.hook.key ? C.hook.key.parts.join('') : '')], ...(C.hook.lines || []).map(l => ['opening', l]), ...Object.values(C.SENT || {}).map(s => ['sentence', s]),
     ['note to fix', C.oops.wrote.replace(/<b>[a-z]+<\/b>/, ' ')], ...(C.oops.marks ? [] : C.oops.opts).map(o => ['choice', o])];
   const flags = new Map();
   for (const [where, t] of read) for (const w of words(t)) {

@@ -94,5 +94,5 @@ GRU({
     So('Command or exclamation? Sort.', CE, [['Open the door.', 0], ['Oh no, it broke!', 1], ['Sweep the floor.', 0], ['What a surprise!', 1]], 'Commands: <b>Open the door. Sweep the floor.</b>')
   ],
   done: { say: 'I can write commands and exclamations!', pic: '/pics/g1-sukkah-p6.webp', alt: 'Shmuli and Eli run out and point up at a rainbow over the sukkah',
-    made: 'The sign lines you fixed', home: 'say one command and one exclamation. Say the exclamation with feeling!' }
+    made: 'The sign lines you fixed', home: 'Say one command and one exclamation. Say the exclamation with feeling!' }
 });
