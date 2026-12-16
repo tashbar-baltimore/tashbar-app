@@ -27,7 +27,7 @@
   "Recomputed all 2,694 items of E1 and J4 from their own numbers (E1: hundreds + tens + ones with empty piles left out; J4: the jump is to minus from, always 1, 10 or 100) and sent each to THE JUDGE: 0 differ.",
   "Played E1 and J4 myself with the real buttons (not the test hook) at 1366x768 and 390x844: one order right, one wrong each. E1: he taps a pile (its pieces are drawn), types what it is worth, sends the slip; a miss shows 'You wrote 9 + 10 + 5. 915 = 900 + 10 + 5.' under the drawn load. J4: he takes a slab off or puts a beam on, and the jump is read from what he did; a miss shows both loads drawn with the changed place in red, then 'You made 216. 226 into 236 is +10.' 0 page errors, nothing wider than the screen.",
   "Help lines (help.js stretch, hop): every line 8 words or fewer; the WHY card starts with the picture of the load.",
-  "node v2/tests/yard.js: see the queue row (run through run-test.js)."
+  "node v2/tests/yard.js (through run-test.js): 8 OK, 0 FAIL (bank, E1 and J4 built with the buttons, B1 run of 24 loads at 1366 with 2 misses, C2 at 390)."
  ],
  "change": [
   "Look (G0, G5): unchanged since review 2: the boy and Reb Yona are still block figures and the world is plain; this waits on GAME-E5-2 and is the only thing between the yard and Pass.",
