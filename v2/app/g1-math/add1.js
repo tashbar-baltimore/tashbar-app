@@ -88,7 +88,7 @@
     G4.mixed(sc, [
       G1M.count(9, 'How many plums? Count them.', 'Count them: <b>9</b>.'),
       { kind: 'pad', n: 13, max: 2, say: 'What comes after 12?', show: BG('11, 12, ?'), why: '11, 12, <b>13</b>.' },
-      { kind: 'pick', keep: true, say: 'Which is more?', show: '', opts: m ? ['6', '9'] : ['9', '6'], right: m, n: '9', why: '9 comes after 6. <b>9</b> is more.' },
+      G4.shuf({ kind: 'pick', say: 'Which is the most?', show: '', opts: ['9', '6', String(m ? 4 : 7)], right: 0, n: '9', why: '9 comes after ' + (m ? '6 and 4' : '6 and 7') + '. <b>9</b> is the most.' }),
       I.small()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });
