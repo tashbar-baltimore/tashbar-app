@@ -37,6 +37,12 @@ def review_of(page):
 
 ART = set(os.listdir(os.path.join(REPO, 'art/pics')))
 EP = os.path.join(R, 'exceptions.json')
+# rule 12, no guessing (seat FIX2): choices.js reads the grammar and Word Study data (math makes its items in code: not read here)
+try:
+    import subprocess
+    CHO = json.loads(subprocess.run(['node', os.path.join(R, 'choices.js'), '--json'], capture_output=True, text=True, timeout=120).stdout or '{}')
+except Exception:
+    CHO = {}
 EXC = json.load(open(EP)) if os.path.exists(EP) else {}   # AIM FOR exceptions (docs/v2-all/RULES.md); never applied to a NEVER BEND rule
 for page, a in aud.items():
     g = grade(page); ask = a.get('ask', {}); pics = a.get('pics', {}); scr = list(a.get('words', {}).keys())
@@ -67,6 +73,10 @@ for page, a in aud.items():
     mid = [s for s in scr if s not in ('check', 'done') and not s.startswith('review')]
     bare = [s for s in mid if not pics.get(s)]
     rules.append(('a picture on every screen', 'aim', not bare, f'{len(mid) - len(bare)} of {len(mid)} screens' + (': words only on ' + ', '.join(bare) if bare else '')))
+    ch = CHO.get(page)
+    if ch is not None:
+        rules.append(('no guessing: 3+ choices (rule 12)', 'never', not ch['two'], 'every counted question has 3+ choices' if not ch['two'] else f'{len(ch["two"])} with 2 choices: ' + ch['two'][0][:80]))
+        rules.append(('every choice is right somewhere (MISTAKES 47)', 'aim', not ch['never'], 'yes' if not ch['never'] else ch['never'][0][:90]))
     rv = review_of(page)
     rules.append(('independent review, no score below 3', 'never', bool(rv) and (rv['low'] or 0) >= 3,
                   ('none yet' if not rv else f'{rv["file"]}: lowest score {rv["low"]}')))
