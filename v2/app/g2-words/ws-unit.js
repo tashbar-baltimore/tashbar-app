@@ -11,10 +11,12 @@
   /* say a word sound by sound: letter teams stay together; the silent-e rule and x = /ks/ are named */
   var TEAMS = null, SAY = {}, OWN = {};   /* a unit may name more letter teams (Grade 4: ea, ai, igh ...); Grade 2 units keep the list below */
   /* a unit with its own teams says ITS words with them; warm-up, review and heart words from other units use this broad list instead */
-  var BROAD = /augh|ough|eigh|igh|tch|dge|kn|wr|mb|ee|ea|oa|ai|ay|oo|ew|ie|ou|ow|oi|oy|aw|au|ar|or|er|ir|ur|ck|ll|ss|ff|sh|ch|th|ng|wh|ph|[a-z]/g;
+  var BROAD = /augh|ough|eigh|igh|tch|dge|kn|wr|mb|ee|ea|oa|ai|ay|oo|ew|ie|ou|ow|oi|oy|aw|au|ar|or|er|ir|ur|ck|ll|ss|ff|sh|ch|th|ng(?!e$)|wh|ph|[a-z]/g;
+  var HEART = {};   /* heart words: no sound-by-sound line and no silent-e rule (they do not follow the rules) */
   var sounds = function (w) {
     if (SAY[w]) return SAY[w];
-    var t = w.match(TEAMS ? (OWN[w] ? TEAMS : BROAD) : /tch|ck|ll|ss|ff|sh|ch|th|ng|wh|ph|[a-z]/g), s = t.join(' · ');
+    w = w.toLowerCase();
+    var t = w.match(TEAMS ? (OWN[w] ? TEAMS : BROAD) : /tch|dge|ck|ll|ss|ff|sh|ch|th|ng(?!e$)|wh|ph|[a-z]/g), s = t.join(' · ');
     if (/[aeiou][^aeiou]e$/.test(w) && !/(ee|ea|oa|ai|oo)[^aeiou]e$/.test(w) && t[t.length - 1] === 'e') s = t.slice(0, -1).join(' · ') + ' + silent e (it makes ' + w.match(/([aeiou])[^aeiou]e$/)[1] + ' say its name)';
     if (/x/.test(w)) s += ' · x says /ks/';
     return s;
@@ -22,16 +24,29 @@
   window.WSU = function (C) {
     SAY = C.say || {};
     OWN = {}; C.groups.forEach(function (g) { g.words.forEach(function (w) { OWN[w] = 1; }); });
-    TEAMS = C.teams ? new RegExp(C.teams + '|tch|ck|ll|ss|ff|sh|ch|th|ng|wh|ph|[a-z]', 'g') : null;
+    TEAMS = C.teams ? new RegExp(C.teams + '|tch|dge|ck|ll|ss|ff|sh|ch|th|ng(?!e$)|wh|ph|[a-z]', 'g') : null;
+    HEART = {}; (C.heart || []).forEach(function (p) { HEART[p[0]] = 1; });
     var P = PV.pick, G = C.groups, ALL = [].concat.apply([], G.map(function (g) { return g.words; }));
     var gOf = function (w) { for (var i = 0; i < G.length; i++) if (G[i].words.indexOf(w) >= 0) return i; return -1; };
     var SENT = C.SENT, CLUE = C.CLUE;
     var hearOf = function (w) { var s = SENT[w]; return s ? w + '. ' + s.replace('___', w) + ' ' + w + '.' : w + '.'; };
-    var spellWhy = function (w) { return 'Say it slowly: ' + sounds(w) + '. It is spelled <b>' + w + '</b>.'; };
-    var spellHear = function (w, say) { return { kind: 'spell', n: w, say: say || 'Listen. Spell the word.', hear: hearOf(w), why: spellWhy(w), short: 'Spell "' + w + '"', pay: w + ' is on the word wall!' }; };
-    var spellSent = function (w) { return { kind: 'spell', n: w, say: 'Spell the missing word.', sent: SENT[w], hear: (TEAMS ? w + '. ' : '') + SENT[w].replace('___', 'blank'), why: SENT[w].replace('___', '<b>' + w + '</b>'), short: SENT[w], pay: 'Yes: ' + w + '.' }; };   /* units with their own teams (Grades 4-5) say the word first, like a spelling test */
-    var spellClue = function (w) { return { kind: 'spell', n: w, say: 'Read the clue. Spell the word.', clue: CLUE[w], hear: CLUE[w], why: CLUE[w] + ': <b>' + w + '</b>.', short: 'Clue: ' + CLUE[w], pay: w + '!' }; };
-    var spellList = function (pair, say) { return { kind: 'spell', n: pair[0], say: say || 'Spell it.', hear: pair[0] + '. ' + pair[1] + ' ' + pair[0] + '.', why: spellWhy(pair[0]), short: 'Spell "' + pair[0] + '"' }; };
+    var spellWhy = function (w) { return HEART[w] ? '<b>' + w + '</b> is a heart word: it does not follow the rules. Learn it by heart.' : 'Say it slowly: ' + sounds(w) + '. It is spelled <b>' + w + '</b>.'; };
+    /* tiles: the word's letters + the unit's competing spellings (the other groups' letters), a silent-e lure, a doubled letter and one other letter;
+       2 more boxes than letters, so neither the tiles nor the boxes give the word away (independent review 2026-12-16) */
+    var LURE = []; G.forEach(function (g) { String(g.tap).replace(/[^a-z]/g, '').split('').forEach(function (c) { if (LURE.indexOf(c) < 0) LURE.push(c); }); });
+    var tilesOf = function (w) {
+      var ex = shuffle(LURE.filter(function (c) { return w.indexOf(c) < 0; })).slice(0, 2), cons = w.replace(/[aeiouy]/g, '');
+      if (w.slice(-1) !== 'e') ex.push('e');
+      if (cons) ex.push(cons[cons.length - 1]);
+      var other = 'bdgmnprst'.split('').filter(function (c) { return w.indexOf(c) < 0 && ex.indexOf(c) < 0; });
+      ex.push(other[Math.floor(Math.random() * other.length)]);
+      return shuffle(w.split('').concat(ex));
+    };
+    var BOX = function (o) { o.tiles = tilesOf(o.n); o.boxes = o.n.length + 2; return o; };
+    var spellHear = function (w, say) { return BOX({ kind: 'spell', n: w, say: say || 'Listen. Spell the word.', hear: hearOf(w), why: spellWhy(w), short: 'Spell "' + w + '"', pay: w + ' is on the word wall!' }); };
+    var spellSent = function (w) { return BOX({ kind: 'spell', n: w, say: 'Spell the missing word.', sent: SENT[w], hear: (TEAMS ? w + '. ' : '') + SENT[w].replace('___', 'blank'), why: SENT[w].replace('___', '<b>' + w + '</b>'), short: SENT[w], pay: 'Yes: ' + w + '.' }); };   /* units with their own teams (Grades 4-5) say the word first, like a spelling test */
+    var spellClue = function (w) { return BOX({ kind: 'spell', n: w, say: 'Read the clue. Spell the word.', clue: CLUE[w], hear: CLUE[w], why: CLUE[w] + ': <b>' + w + '</b>.', short: 'Clue: ' + CLUE[w], pay: w + '!' }); };
+    var spellList = function (pair, say) { return BOX({ kind: 'spell', n: pair[0], say: say || 'Spell it.', hear: pair[0] + '. ' + pair[1] + ' ' + pair[0] + '.', why: spellWhy(pair[0]), short: 'Spell "' + pair[0] + '"' }); };
     /* her Word Sort: n cards spread over the groups */
     var sortItem = function (n, say) {
       var per = Math.ceil(n / G.length), ws = [];
@@ -62,7 +77,7 @@
     } });
     S.push({ id: 'hookb', sec: 'warm', label: C.hook.label, run: function (sc) { PV.ask(sc, C.hookb, 'learn', PV.go); } });
     C.warm.forEach(function (p, i) { S.push({ id: 'review' + (i + 1), sec: 'warm', label: 'Warm-up', run: function (sc) {
-      PV.ask(sc, { kind: 'spell', n: p[0], say: 'Warm-up from last week! Spell it.', hear: p[0] + '. ' + p[1] + ' ' + p[0] + '.', why: spellWhy(p[0]), short: 'Spell "' + p[0] + '"', pay: 'You remember ' + p[0] + '!' }, 'learn', PV.go); } }); });
+      PV.ask(sc, BOX({ kind: 'spell', n: p[0], say: 'Warm-up from last week! Spell it.', hear: p[0] + '. ' + p[1] + ' ' + p[0] + '.', why: spellWhy(p[0]), short: 'Spell "' + p[0] + '"', pay: 'You remember ' + p[0] + '!' }), 'learn', PV.go); } }); });
     var boxes = function (sc, t) {
       var k = 0;
       PV.show(sc, STAGE.say(t.title) + '<div class="spboxes" id="tb">' + t.parts.map(function () { return '<span class="spbox"></span>'; }).join('') + '</div><ul class="steps">' + t.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>');

@@ -72,7 +72,7 @@ WSU({
 "dry"
 ],
 [
-"tie",
+"mind",
 "wild"
 ]
 ],
@@ -84,7 +84,7 @@ WSU({
 ],
 [
 "light",
-"try"
+"wild"
 ]
 ],
 [
@@ -110,7 +110,16 @@ WSU({
 ]
 ]
 ],
-"warm": [["train", "A train runs on tracks."], ["weigh", "How much does it weigh?"]],
+"warm": [
+[
+"train",
+"A train runs on tracks."
+],
+[
+"weigh",
+"How much does it weigh?"
+]
+],
 "review": [
 [
 "hay",
@@ -188,9 +197,9 @@ WSU({
 "notes": [
 "/d/. Write <b>d</b>.",
 "/r/. Write <b>r</b>.",
-"Long i at the end of a short word? Write <b>y</b>."
+"Long i at the end? Often <b>y</b>."
 ],
-"end": "y at the end says long i: dry."
+"end": "y at the end often says long i: dry, my."
 },
 {
 "label": "i alone",
@@ -288,5 +297,6 @@ WSU({
 "pic": "/pics/core-c45-p-spell.webp",
 "alt": "A spelling bee on a stage",
 "home": "ask someone to read you the 10 words. Spell each one."
-}
+},
+"teams": "igh|ie"
 });

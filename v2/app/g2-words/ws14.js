@@ -24,7 +24,7 @@ WSU({
 },
 {
 "bin": "ie, y, ey, e",
-"tap": "ie, y, ey",
+"tap": "ie, y, ey, e",
 "words": [
 "thief",
 "chief",
@@ -110,7 +110,16 @@ WSU({
 ]
 ]
 ],
-"warm": [["toast", "I ate toast."], ["show", "Show me the way."]],
+"warm": [
+[
+"toast",
+"I ate toast."
+],
+[
+"show",
+"Show me the way."
+]
+],
 "review": [
 [
 "grow",
@@ -288,5 +297,6 @@ WSU({
 "pic": "/pics/core-c45-p-spell.webp",
 "alt": "A spelling bee on a stage",
 "home": "ask someone to read you the 10 words. Spell each one."
-}
+},
+"teams": "ee|ea|ie|ey"
 });
