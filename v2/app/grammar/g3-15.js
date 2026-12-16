@@ -63,7 +63,7 @@ GRU({
     T('Eli held a cupcake in each hand.', ['Eli', 'cupcake', 'hand'], TN, 'Nouns: <b>Eli, cupcake, hand</b>.'),
     F('Tap every noun.', ['lantern', 'glowed', 'Shmuli', 'sleepy', 'hill', 'tiptoed'], ['lantern', 'Shmuli', 'hill'], 'Nouns: <b>lantern, Shmuli, hill</b>. The others tell what someone did or is like.'),
     T('Dov and Shmuli watched the sunrise from the hill.', ['Dov', 'Shmuli', 'sunrise', 'hill'], TN, 'Four nouns: <b>Dov, Shmuli, sunrise, hill</b>.'),
-    P('How many nouns?', sh('Abba put the box on the table.'), ['2 nouns', '3 nouns', '4 nouns'], 1, 'Three: <b>Abba, box, table</b>.'),
+    P('How many nouns?', sh('Abba put the box down.'), ['2 nouns', '3 nouns', '4 nouns'], 0, 'Two: <b>Abba, box</b>. Down is not a noun.'),
     T('A firefly landed on the tent.', ['firefly', 'tent'], TN, 'Nouns: <b>firefly, tent</b>.')
   ],
   big: { label: 'Shmuli\'s packing list', pic: '/pics/g2-camp-cover.webp', alt: 'Shmuli, Eli and Dov lie in a glowing orange tent at dusk holding cupcakes, with a lantern above and Hop at the door',
@@ -80,9 +80,9 @@ GRU({
     why: 'Dov is a person. Names are nouns: <b>Dov, stone</b>.', pay: 'Every one!',
     fix: T('Dov found a smooth stone.', ['Dov', 'stone'], 'Fix it. Tap every noun.', 'Nouns: <b>Dov, stone</b>.') },
   mixed: [
-    P('Simple or compound?', sh('Eli slept, but Dov stayed up.'), ['one simple sentence', 'a compound sentence', 'a fragment'], 1, 'Two subjects, each with its own predicate: compound.'),
+    P('What kind of sentence is it?', sh('Eli slept, but Dov stayed up.'), ['one simple sentence', 'a compound sentence', 'a fragment'], 1, 'Two subjects, each with its own predicate: compound.'),
     P('Where does the comma go?', sh('We can read or we can sing.'), ['after or', 'after read', 'after sing'], 1, 'Before the joining word: <b>We can read, or we can sing.</b>'),
-    P('One predicate or two?', sh('Hop sniffed and hid.'), ['just one predicate', 'two predicates', 'no predicate at all'], 1, 'Hop did two things: <b>sniffed</b> and <b>hid</b>.')
+    P('How many predicates?', sh('Hop sniffed and hid.'), ['just one predicate', 'two predicates', 'no predicate at all'], 1, 'Hop did two things: <b>sniffed</b> and <b>hid</b>.')
   ],
   check: [
     P(WN, sh('The lantern flickered.'), ['flickered', 'lantern', 'the'], 1, 'The lantern: yes! <b>lantern</b> is a thing.'),
@@ -92,7 +92,7 @@ GRU({
     T('Shmuli put the cupcakes in a box.', ['Shmuli', 'cupcakes', 'box'], TN, 'Nouns: <b>Shmuli, cupcakes, box</b>.'),
     P(WN, sh('Dov laughed loudly.'), ['loudly', 'laughed', 'Dov'], 2, '<b>Dov</b> is a person. A name is a noun.'),
     T('The boys watched the moon.', ['boys', 'moon'], TN, 'Nouns: <b>boys, moon</b>.'),
-    P('How many nouns?', sh('Dov set the lantern by the door.'), ['2 nouns', '4 nouns', '3 nouns'], 2, 'Three: <b>Dov, lantern, door</b>.'),
+    P('How many nouns?', sh('Dov and Eli set the lantern by the door.'), ['2 nouns', '4 nouns', '3 nouns'], 1, 'Four: <b>Dov, Eli, lantern, door</b>.'),
     T('Abba and Eli walked to the house.', ['Abba', 'Eli', 'house'], TN, 'Nouns: <b>Abba, Eli, house</b>.'),
     F('Tap every noun.', ['backyard', 'happy', 'blanket', 'yawned'], ['backyard', 'blanket'], 'Nouns: <b>backyard, blanket</b>.'),
     P(WN, sh('A turtle crawled slowly.'), ['turtle', 'crawled', 'slowly'], 0, 'A turtle: yes! <b>turtle</b> is an animal.'),
