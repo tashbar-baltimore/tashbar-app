@@ -343,6 +343,10 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 .kboy{width:100%;border:0;cursor:pointer;text-align:left;font:inherit}.kpages{display:flex;flex-direction:column;gap:14px;margin-top:10px}.kpage{width:100%;max-width:760px;height:auto;border-radius:10px;box-shadow:0 2px 14px rgba(0,0,0,.18);background:#fff}
 @media (max-width:700px){.mrow.mh{display:none}.mrow{grid-template-columns:1fr 1fr 1fr}.mname{grid-column:1/-1}.mrow>span[data-l]::before{content:attr(data-l);display:block;font:700 10px/1.2 var(--sans);color:var(--soft);text-transform:uppercase}.mrow>span[data-l="Needs you"]{grid-column:1/-1}}
 .pson-top{display:flex;align-items:center;gap:14px;margin:4px 0 14px}.pbig{width:56px;height:56px;font-size:20px}
+.bdesk{margin-top:16px;padding:14px 16px;border-radius:16px;background:linear-gradient(180deg,#FFFDF6,#F8EDD3);box-shadow:inset 0 0 0 1.5px rgba(201,160,74,.6),0 6px 18px rgba(80,55,10,.08)}
+.bdo{display:flex;gap:10px;flex-wrap:wrap}.bdesk h3 small{display:block;margin-top:2px;letter-spacing:0;text-transform:none}.bcode{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(201,160,74,.6);display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bcode p{margin:0;flex:1 1 220px}
+.bcode.done{flex-direction:column;align-items:flex-start;gap:2px}.bcode.done p{flex:none}.bbig{font:800 44px/1.1 var(--caps);letter-spacing:.18em;color:#5A3A08}
+.tchips button.off{background:#FDECEC!important;box-shadow:inset 0 0 0 1.5px #E7A0A0!important;color:#8A1C1C}
 .pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.pstats div{padding:14px;border-radius:14px;background:linear-gradient(180deg,#FFFDF6,#FBF2DC);box-shadow:inset 0 0 0 1.5px rgba(201,160,74,.55)}
 .pstats b{display:block;font:800 30px/1 var(--caps);color:#5A3A08}.pstats span{font:700 13px/1.25 var(--sans);color:var(--soft)}
 .pdot{width:14px;height:14px;border-radius:50%;flex:0 0 14px;box-shadow:0 0 0 3px rgba(0,0,0,.06)}.pbell{font-size:20px}
@@ -548,7 +552,7 @@ TOOLS.today = async () => {
 /* Give Work: one tool for giving lessons, and the teacher's own lessons and worksheets (HoS 2026-12-14: "nothing should be twice") */
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const shortName = n => String(n || '').split(':')[0];
-TOOLS.give = async () => {
+TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that class, only that boy */
  const t = toolCard('Give Work', 'Give lessons to a class or to some boys. Make your own lessons and worksheets here too.'), body = t.querySelector('.tbody');
  body.innerHTML = '<p class="tnone">Loading...</p>';
  let C, cat, mine, sheets;
@@ -556,6 +560,7 @@ TOOLS.give = async () => {
  try { await load(); } catch (e) { body.innerHTML = '<p class="tmsg">The school server did not answer. Try again in a minute.</p>'; return; }
  const boyName = {}; (C.boys || []).forEach(b => { boyName[b.id] = b.name; });
  const pick = {cls:null, out:new Set(), items:[], due:ymd(new Date())}; let done = null, view = 'give', edit = null;
+ if (pre && pre.cls) { const c0 = (C.classes || []).find(c => c.id === pre.cls); if (c0) { pick.cls = c0.id; if (pre.only) c0.sids.forEach(x => { if (x !== pre.only) pick.out.add(x); }); } }
  const all = () => [...(mine || []).map(l => ({id:'TCH.' + l.id, name:l.title, mark:'&#9733; '})), ...(sheets || []).map(s => ({id:s.skill, name:s.title, mark:''})), ...(cat || []).map(x => ({id:x[0], name:x[1], mark:''}))];
  const nameOf = id => (all().find(x => x.id === id) || {name:id}).name;
  const dayChip = (label, d) => `<button type="button" data-due="${d}" aria-pressed="${pick.due === d}">${label}</button>`;
@@ -946,6 +951,9 @@ const DEMO_PAR = (() => {   /* the preview's made-up family; nothing is saved */
    and his full card (sgBoy). Check Work: the worksheets the boys handed in, each boy's page with his writing on it (ycSheetWork, ycSheetAnswer, ycSheetImg),
    and "Give it back to fix" (ycSheetReopen). ---------- */
 const BSUBJ = [['MATH', 'Math'], ['READ', 'Reading'], ['LANG', 'Writing']];
+const YC_AUTO = {core:[{t:'subj', k:'MATH', name:'Math'}, {t:'game', k:'sky', name:'Sky Bridges (game)'}, {t:'subj', k:'READ', name:'Reading'}, {t:'subj', k:'LANG', name:'Writing'}, {t:'review', name:'Review of old lessons'}],
+ addons:[{t:'subj', k:'SCI'}, {t:'subj', k:'SOC'}, {t:'subj', k:'COMP'}]};   /* 1.0 YC.AUTO, the standard list */
+const ADDON_K = ['SCI', 'SOC', 'COMP', 'ELEC', 'VOC', 'LIFE'], CORE_K = ['MATH', 'READ', 'LANG', 'SCI', 'SOC'];
 const SGN = {MATH:'Math', READ:'Reading', LANG:'Writing', SCI:'Science', SOC:'Social Studies', COMP:'Computing', ELEC:'Electives', VOC:'Trades', LIFE:'Life & Money'};   /* 1.0 SG_SUBJ, without Limudei Kodesh */
 TOOLS.classes = async () => {
  const t = toolCard('My Classes', 'Every boy in your class: his level, what he mastered, where he is stuck.'), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
@@ -963,6 +971,7 @@ TOOLS.classes = async () => {
    else h += `<div class="pstats"><div><b>${k.mm || 0}</b><span>mastered this month</span></div><div><b>${k.mt || 0}</b><span>mastered in all</span></div><div><b>${b.yday || 0}</b><span>mastered yesterday</span></div></div>
     <h3>Subjects</h3><div class="psubj">${Object.keys(k.cells || {}).filter(x => SGN[x] && (k.cells[x].level || k.cells[x].status !== 'gray')).map(x => { const c = k.cells[x], d = SUBJ_DOT[c.status] || SUBJ_DOT.gray, nw = c.now && (CAT[c.now] || c.now); return `<div class="trow"><span class="pdot" style="background:${d[1]}"></span><b>${SGN[x]}</b><small>${c.level ? 'Level ' + c.level + ' &middot; ' : ''}${d[0]}${nw ? ' &middot; now: ' + esc(nw) : ''}</small></div>`; }).join('') || '<p class="tnone">No lessons yet.</p>'}</div>
     ${(b.stuck || []).length ? `<h3>Stuck on</h3>${b.stuck.map(s => `<div class="trow"><span class="ftag">${esc((BSUBJ.find(y => y[0] === s.k) || [0, s.k])[1])}</span><b>${esc(s.name)}</b><small>missed twice, not mastered yet</small></div>`).join('')}` : ''}`;
+   h += boyDesk(b);
    body.innerHTML = h; return; }
   if (!M.cls) { body.innerHTML = h + '<p class="tnone" style="margin-top:14px">Pick a class.</p>'; return; }
   if (!M.board) { body.innerHTML = h + '<p class="tnone">Opening the class...</p>'; return; }
@@ -977,9 +986,57 @@ TOOLS.classes = async () => {
  body.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.cls) return pick(d.cls);
   if ('back' in d) { M.boy = null; draw(); return; }
-  if (d.boy) { M.boy = d.boy; M.card = null; draw(); try { M.card = await api('sgBoy', d.boy); } catch (er) { M.card = {cells:{}}; } if (M.boy === d.boy) draw(); } });
+  if (d.boy) { M.boy = d.boy; M.card = null; M.desk = null; M.code = null; M.msg = ''; draw(); loadDesk(d.boy); try { M.card = await api('sgBoy', d.boy); } catch (er) { M.card = {cells:{}}; } if (M.boy === d.boy) draw(); return; }
+  /* the boy card's quick jobs (HoS 2026-12-16: "very quickly assigning a child in one spot ... add an elective, or take away an elective, or what's available ... giving a kid a new code") */
+  const sid = M.boy, D = M.desk; if (!sid) return;
+  if ('givework' in d) { const c = C.classes.find(x => x.sids.includes(sid)); TOOLS.give(null, {cls: c && c.id, only: sid}); return; }
+  if (d.add && D) { const has = D.addons.some(x => x.k === d.add), core = D.core, adds = D.addAll.filter(x => !(x.t === 'subj' && x.k === d.add)); if (!has) adds.push({t:'subj', k:d.add});
+   D.addAll = adds; D.addons = adds.filter(x => x.t === 'subj'); D.own = true; D.core = core; M.msg = ''; draw();
+   try { await api('ycSaveBucket', [sid], core, adds); M.msg = (has ? SGN[d.add] + ' taken off' : SGN[d.add] + ' added') + '. It opens after his list.'; } catch (er) { M.msg = String(er.message || er); loadDesk(sid); } draw(); return; }
+  if (d.core && D) { const has = D.core.some(x => x.t === 'subj' && x.k === d.core), core = has ? D.core.filter(x => !(x.t === 'subj' && x.k === d.core)) : [...D.core, {t:'subj', k:d.core}];
+   if (!core.length) { M.msg = 'He needs at least one thing on his list.'; draw(); return; }
+   const adds = D.addAll.filter(x => !(x.t === 'subj' && x.k === d.core)); D.core = core; D.addAll = adds; D.addons = adds.filter(x => x.t === 'subj'); D.own = true; M.msg = ''; draw();
+   try { await api('ycSaveBucket', [sid], core, adds); M.msg = SGN[d.core] + (has ? ' taken off his list.' : ' added to his list.'); } catch (er) { M.msg = String(er.message || er); loadDesk(sid); } draw(); return; }
+  if (d.away && D) { const tk = D.taken.find(x => x.doors.includes(d.away));
+   try { if (tk) { if (tk.sids.length > 1) { M.msg = 'That was taken from a few boys together. The teacher who took it can give it back.'; draw(); return; } D.acc = await api('ycGiveBack', tk.id); M.msg = 'Given back.'; }
+    else { const u = new Date(); u.setDate(u.getDate() + 1); u.setHours(8, 0, 0, 0); D.acc = await api('ycTakeAway', {sids:[sid], doors:[d.away], until:u.getTime()}); M.msg = 'Taken away until tomorrow at 8:00.'; }
+   } catch (er) { M.msg = String(er.message || er); } deskTaken(); draw(); return; }
+  if ('newcode' in d) { try { M.code = {ask: (await api('sgFreeCode')).code}; } catch (er) { M.msg = String(er.message || er); } draw(); return; }
+  if ('codeyes' in d && M.code) { try { await api('sgSetCode', sid, M.code.ask); M.code = {done: M.code.ask}; } catch (er) { M.code = null; M.msg = String(er.message || er); } draw(); return; }
+  if ('codeno' in d) { M.code = null; draw(); } });
+ const deskTaken = () => { const D = M.desk; if (D && D.acc) D.taken = (D.acc.takeaways || []).filter(x => (x.sids || []).includes(M.boy)); };
+ async function loadDesk(sid) { try { const [bk, acc] = await Promise.all([api('ycBuckets'), api('ycAccess')]); if (M.boy !== sid) return; const mine = (bk.buckets || {})[sid];
+   const all = mine ? mine.addons : YC_AUTO.addons; M.desk = {own: !!mine, core: mine ? mine.core : YC_AUTO.core, addAll: all, addons: all.filter(x => x.t === 'subj'), by: mine && mine.by, acc}; deskTaken(); } catch (er) { M.desk = {err: String(er.message || er)}; } if (M.boy === sid) draw(); }
+ function boyDesk(b) { const D = M.desk, first = String(b.name || '').split(/\s+/)[0];
+  let h = `<div class="bdesk"><div class="bdo"><button type="button" class="gold" data-givework>Give ${esc(first)} work</button><button type="button" class="quiet" data-newcode>New code</button></div>`;
+  if (M.code && M.code.ask) h += `<div class="bcode"><p>Give ${esc(first)} the new code <b>${esc(M.code.ask)}</b>? His old code stops working.</p><button type="button" class="quiet" data-codeyes>Yes, give it</button><button type="button" class="quiet" data-codeno>No</button></div>`;
+  if (M.code && M.code.done) h += `<div class="bcode done"><p>${esc(first)}'s new code</p><b class="bbig">${esc(M.code.done)}</b><small>Tell him. It works now.</small></div>`;
+  if (!D) return h + '<p class="tnone">Opening his list...</p></div>';
+  if (D.err) return h + `<p class="tmsg">${esc(D.err)}</p></div>`;
+  const other = D.core.filter(x => x.t !== 'subj');
+  h += `<h3>His list every day <small>(he does these first, at his level)</small></h3><div class="tchips">${CORE_K.map(k => `<button type="button" data-core="${k}" aria-pressed="${D.core.some(x => x.t === 'subj' && x.k === k)}">${SGN[k]}</button>`).join('')}${other.map(x => `<span class="ftag">${esc(x.name || '')}</span>`).join('')}</div><small class="tnone">${D.own ? 'His own list' + (D.by ? ', from ' + esc(D.by) : '') : 'The standard list for every boy'}.</small>
+   <h3>Add-ons and electives <small>(open after his list is done)</small></h3><div class="tchips">${ADDON_K.filter(k => !D.core.some(x => x.t === 'subj' && x.k === k)).map(k => `<button type="button" data-add="${k}" aria-pressed="${D.addons.some(x => x.k === k)}">${SGN[k]}</button>`).join('')}</div>
+   <h3>Taken away <small>(tap to take away until tomorrow; tap again to give back)</small></h3><div class="tchips">${(D.acc && D.acc.doors || []).filter(x => x.id !== 'all').map(x => { const off = D.taken.some(t => t.doors.includes(x.id)); return `<button type="button" data-away="${esc(x.id)}" aria-pressed="${off}" class="${off ? 'off' : ''}">${x.icon || ''} ${esc(x.name)}${off ? ' &middot; taken' : ''}</button>`; }).join('')}</div>
+   <p class="tmsg" aria-live="polite">${esc(M.msg || '')}</p></div>`;
+  return h; }
  if (C.classes.length === 1) pick(C.classes[0].id); else draw();
 };
+/* the preview's made-up school, for the boy card (1.0 ycBuckets, ycSaveBucket, ycAccess, ycTakeAway, ycGiveBack, sgFreeCode, sgSetCode) */
+Object.assign(DEMO_API, (() => {
+ const B = {P0:{core:[{t:'subj', k:'MATH', name:'Math at his level'}, {t:'subj', k:'READ', name:'Reading at his level'}, {t:'subj', k:'LANG', name:'Writing at his level'}], addons:[{t:'subj', k:'SCI', name:'Science at his level'}, {t:'subj', k:'VOC', name:'Trades at his level'}], by:'Rabbi Katz'}};
+ const doors = [['canteen', 'Canteen', '🥪'], ['store', 'Store', '🛍️'], ['arena', 'Chavrusa duels', '⚔️'], ['games', 'Mistake Detective & Kodesh Quest', '🕵️'], ['library', 'My Library (books)', '📚'], ['music', 'Music', '🎵'], ['profile', 'My profile', '🎒']];
+ let nox = [{id:'n1', sids:['P1'], doors:['store'], until:Date.now() + 864e5, why:'', by:'Rabbi Katz', mine:true}];
+ const acc = () => ({doors: doors.map(d => ({id:d[0], name:d[1], icon:d[2], rule:true})), takeaways: nox.filter(x => x.until > Date.now()).map(x => ({...x, names:[]}))});
+ return {
+  ycBuckets: () => ({boys:[], buckets:B, subjects:[]}),
+  ycSaveBucket: (t, sids, core, addons) => { sids.forEach(sid => { B[sid] = core.length ? {core, addons, by:'You'} : undefined; }); return {buckets:B}; },
+  ycAccess: acc,
+  ycTakeAway: (t, x) => { nox.push({id:'n' + Date.now(), sids:x.sids, doors:x.doors, until:x.until, why:x.why || '', by:'You', mine:true}); return acc(); },
+  ycGiveBack: (t, id) => { nox = nox.filter(x => x.id !== id); return acc(); },
+  sgFreeCode: () => ({code: String(2000 + Math.floor(Math.random() * 7000))}),
+  sgSetCode: (t, sid, code) => ({ok:true, name:sid})
+ };
+})());
 const SHEET_W = 1000, SHEET_H = 1294, SHEET_U = 10000;
 function sheetTextPage(sh, i) {   /* a typed worksheet's page, drawn the same way the boy saw it (1.0 PortalYC textPage) */
  const c = document.createElement('canvas'); c.width = SHEET_W; c.height = SHEET_H; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, SHEET_W, SHEET_H); let y = 70;
