@@ -6,7 +6,7 @@
    so the mark never decides the kind (MISTAKES 32). Every exclamation is a whole sentence (no "What a mess!").
    Builds on: Level 3, Lessons 4-5 (commands, exclamations). Engine: gr-unit.js. Story: Zeidy's barn party (g1-barn pages). Seat 3L2. */
 var B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
-var EM3 = ['.', '?', '!'], CE = ['a command, do it now', 'an exclamation, wow'], CE2 = ['Command', 'Exclamation'];
+var EM3 = ['.', '?', '!'], CE = ['a command', 'an exclamation'], CE2 = ['Command', 'Exclamation'];
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, ctx = function (w, s) { return '<p class="spsent">' + w + '<br><b>' + s + '</b></p>'; };
 var WM = 'Which end mark fits?', CQ = 'Command or exclamation?';
 GRU({
