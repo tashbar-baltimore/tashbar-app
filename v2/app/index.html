@@ -1110,14 +1110,21 @@ TOOLS.office = () => TOOLS.counter('office');
 /* The Canteen, in the boys' My Money hall (HoS 2026-12-14: "run by the children for the children"):
    every boy orders his food here and picks it up at canteen time; a Canteen Crew boy also works the orders and the counter */
 const kidApi = (fn, ...a) => DEMO ? Promise.resolve().then(() => DEMO_KID[fn](...a)) : fn === 'talkLoad' ? talkLoadLive() : call(fn, boy && boy.token, ...a);
-TOOLS.canteenKid = async () => {
- const t = toolCard('The Canteen', 'Pick your food. Get it at canteen time.', {pic:'/pics/cn-room-counter-1.webp',   /* picture order 11: the canteen from the line */
+/* the Canteen Crew is on the boys' side (HoS 2026-12-16: "I don't want those kids ... having to go into the headquarters"): a crew boy gets
+   his own door, "Canteen Crew", next to The Canteen, one tap to the order slips */
+function kidCrewCheck(r) { call('cnKidInfo', r.token).then(i => { r.crew = !!(i && i.crew && i.crew.isCrew); }).catch(() => {}); }
+const CREW_ROOM = ['Canteen Crew', '/pics/ycw-ic-work.webp', null, null, 'crewKid'];
+TOOLS.crewKid = () => TOOLS.canteenKid('crew');
+TOOLS.canteenKid = async (open) => {
+ const t = toolCard(open === 'crew' ? 'Canteen Crew' : 'The Canteen', open === 'crew' ? 'Make the orders and hand them over.' : 'Pick your food. Get it at canteen time.', {pic:'/pics/cn-room-counter-1.webp',   /* picture order 11: the canteen from the line */
   scene:'url(/pics/cn-room-counter-1.webp) left top/50.1% 100% no-repeat, url(/pics/cn-room-counter-2.webp) right top/50% 100% no-repeat, #E8B878'});
  t.querySelector('.tcard').classList.add('wide');
- const body = t.querySelector('.tbody'), C = {info:null, menu:null, cart:{}, tab:'order', crew:null, done:null};
+ const body = t.querySelector('.tbody'), C = {info:null, menu:null, cart:{}, tab: open === 'crew' ? 'crew' : 'order', crew:null, done:null};
  body.innerHTML = '<p class="tnone">Opening the canteen...</p>';
  try { [C.info, C.menu] = await Promise.all([kidApi('cnKidInfo'), kidApi('cnOrderMenu')]); } catch (e) { body.innerHTML = '<p class="tmsg">The canteen did not answer. Try again in a minute.</p>'; return; }
  const isCrew = C.info && C.info.crew && C.info.crew.isCrew;
+ if (C.tab === 'crew') { if (isCrew) C.crew = await kidApi('cnCrewOrders').catch(() => ({open:false, text:''})); else C.tab = 'order'; }
+ const ownDoor = open === 'crew' || (boy && boy.crew);   /* the crew has its own door: no tabs to switch */
  const item = id => (C.menu.menu || []).find(m => m.id === id) || {name:id, price:0};
  const cart = () => Object.keys(C.cart).filter(id => C.cart[id] > 0).map(id => ({id, qty:C.cart[id]}));
  const tot = () => cart().reduce((n, c) => n + item(c.id).price * c.qty, 0);
@@ -1147,7 +1154,7 @@ TOOLS.canteenKid = async () => {
    <div class="tgo"><button type="button" class="quiet" data-counter>Open the register</button><span class="tmsg" aria-live="polite"></span></div>`;
  }
  function render() {
-  const tabs = isCrew ? `<div class="tchips" style="margin:6px 0 4px"><button type="button" data-tab="order" aria-pressed="${C.tab === 'order'}">Buy food</button><button type="button" data-tab="crew" aria-pressed="${C.tab === 'crew'}">Canteen Crew</button></div>` : '';
+  const tabs = isCrew && !ownDoor ? `<div class="tchips" style="margin:6px 0 4px"><button type="button" data-tab="order" aria-pressed="${C.tab === 'order'}">Buy food</button><button type="button" data-tab="crew" aria-pressed="${C.tab === 'crew'}">Canteen Crew</button></div>` : '';
   const learn = !isCrew && C.info.crew && C.info.crew.assigned ? `<p class="tlead" style="margin-top:14px">You are on the Canteen Crew list. Finish the Canteen Crew lessons (${(C.info.crew.done || []).length} of ${(C.info.crew.all || []).length} done) to start working.</p>` : '';
   body.innerHTML = tabs + (C.tab === 'crew' ? crewView() : orderView()) + learn;
  }
@@ -1209,7 +1216,8 @@ async function key(k) {
  busy = false; code = '';
  if (!r) { if (road && road.code) { road.code(4, 'bad'); setTimeout(dots, 900); } else dots(); say("That code didn't work. Try again."); $('#signin').classList.remove('shake'); void $('#signin').offsetWidth; $('#signin').classList.add('shake'); return; }
   if (r.kind === 'error') { dots(); say('The school server did not answer. Try again in a minute.'); return; }
- say(''); if (r.kind === 'staff' || r.kind === 'parent') enterWing(r); else enter(r);
+ say(''); if (r.kind === 'kid' && !DEMO && r.crew === undefined) kidCrewCheck(r);   /* in the background: is he on the Canteen Crew? (never slows his sign-in) */
+ if (r.kind === 'staff' || r.kind === 'parent') enterWing(r); else enter(r);
 }
 document.querySelectorAll('.keys [data-k]').forEach(b => b.addEventListener('click', () => key(b.dataset.k)));
 document.addEventListener('keydown', e => { if ($('#signin-ui').hidden) return; if (/^\d$/.test(e.key)) key(e.key); else if (e.key === 'Backspace') key('back'); });
@@ -1391,7 +1399,8 @@ function openPage(id) {
  closePage(); const h = HALLS.find(x => x.id === id), p = document.createElement('section'); p.className = 'page'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', h ? h.name : "Today's lesson");
  /* a boy sees only the subjects assigned to him (HoS 2026-12-13); until the server sends his list (boy.subjects), all of them */
  const mine = !h && boy && Array.isArray(boy.subjects) && boy.subjects.length ? {...TODAY_ROOM, rooms: TODAY_ROOM.rooms.filter(r => boy.subjects.includes(r[0]))} : TODAY_ROOM;
- openRoom(boy && boy.cls ? classRoom(boy.cls) : (h || mine), p);   /* every door opens its room: the old list pages are deleted (HoS 2026-12-14: "we don't want to build on top of other stuff") */
+ const hh = h && h.id === 'bank' && boy && boy.crew ? {...h, rooms: [h.rooms[0], CREW_ROOM, ...h.rooms.slice(1)]} : h;
+ openRoom(boy && boy.cls ? classRoom(boy.cls) : (hh || mine), p);   /* every door opens its room: the old list pages are deleted (HoS 2026-12-14: "we don't want to build on top of other stuff") */
 }
 /* the room behind a hall door: its picture fills the screen and its places turn on a gold ring (royal/ring.js) */
 async function openRoom(h, p) {
