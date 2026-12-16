@@ -524,11 +524,11 @@
     }
     if (it.kind === 'nline') {   /* Level 1 (seat 2L0): count on or back on a number line of 11 numbers. it.from is gold; he taps each number
        he lands on, one hop at a time (it.by hops; minus counts back). Tapping the start again, or skipping a number, is a miss. */
-      var top = Math.max(it.from, it.from + it.by), bot = Math.min(it.from, it.from + it.by), lo = Math.max(0, Math.min(bot - 2, top + 2 - 10)), nat = 0, hits = [];
+      var top = Math.max(it.from, it.from + it.by), bot = Math.min(it.from, it.from + it.by), lo = Math.max(it.neg ? -99 : 0, Math.min(bot - 2, top + 2 - 10)), nat = 0, hits = [];   /* it.neg (Level 6 integers): the strip goes below 0 */
       if (it.max != null && lo + 10 > it.max) lo = Math.max(0, it.max - 10);   /* it.max: the strip never shows a number past it (count back within 20) */
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="nl" id="nl"></div><div class="nlh">' + (quiet ? '' : 'Tap where each hop lands.') + '</div>');
       var drawL = function () { var h = ''; for (var v = lo; v < lo + 11; v++) { var hi = hits.indexOf(v);
-          h += '<button class="nlb' + (v === it.from ? ' st' : '') + (hi >= 0 ? ' hit' : '') + '" data-nl="' + v + '"' + (hi >= 0 ? ' data-h="' + (hi + 1) + '"' : '') + '>' + v + '</button>'; }
+          h += '<button class="nlb' + (v === it.from ? ' st' : '') + (hi >= 0 ? ' hit' : '') + '" data-nl="' + v + '"' + (hi >= 0 ? ' data-h="' + (hi + 1) + '"' : '') + ' aria-label="' + (v < 0 ? 'minus ' + (-v) : v) + '">' + PV.signed(v) + '</button>'; }
         $('#nl').innerHTML = h;
         $$('[data-nl]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.nl, want = it.from + (it.by < 0 ? -1 : 1) * (nat + 1);
           if (v !== want) { finish(false, String(v), b, it.why); return; }
@@ -1096,7 +1096,7 @@
         for (var g = 0; g < 20 && typeof t === 'object'; g++) { var p = first(t, 'r'), u = xget(t, p), v = PV.xval(u); out.push([p, String(v)]);
           if (p === 'r') t = v; else xget(t, p.slice(0, -1))[p.slice(-1)] = v; } return out; };
       it._steps = xseq();
-      var xr = function (t, p) { if (typeof t !== 'object') return '<span class="xn">' + (t < 0 ? PV.signed(t) : PV.fmt(t)) + '</span>';
+      var xr = function (t, p) { if (typeof t !== 'object') return '<span class="xn">' + (t < 0 ? (p.slice(-1) === 'b' ? '(' + PV.signed(t) + ')' : PV.signed(t)) : PV.fmt(t)) + '</span>';   /* a negative after a sign sits in ( ) */
         var on = xsel === p, inner = t.o === '^' && typeof t.b === 'number' ? xr(t.a, p + 'a') + '<button class="xo xpow' + (on ? ' on' : '') + '" data-xo="' + p + '" aria-label="to the power of ' + t.b + '">' + t.b + '</button>'
           : xr(t.a, p + 'a') + '<button class="xo' + (on ? ' on' : '') + '" data-xo="' + p + '">' + t.o + '</button>' + xr(t.b, p + 'b');
         return '<span class="xg' + (on ? ' on' : '') + '">' + (t.p ? '<span class="xp">' + (t.p === 2 ? '[' : '(') + '</span>' : '') + inner + (t.p ? '<span class="xp">' + (t.p === 2 ? ']' : ')') + '</span>' : '') + '</span>'; };

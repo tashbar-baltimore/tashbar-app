@@ -63,4 +63,6 @@ session_01BjE2DdVDf7Ezn57MGSHEJY moved to REV4. The next 2L session starts at "M
 - exp7 BUILT (v2/app/g6-math/exp7.js, .html; registered in v2/tests/g2-math-pv.js and half.js; program.json status built): 2 OK 0 fails at 1366 and 390; audit meets every rule but the review. Section 4 done for it (MISTAKES 3: never 2⁴ beside 4 × 4).
 - prop7 BUILT (area kind for the share; MISTAKES 3: redraw when a + b × c = a × (b + c), never m = 5 beside 5 × 2). 2 OK 0 fails.
 - gcf7 BUILT (findall primes and shared factors, a factor tree grown in the big moment; G4.shuf is for picks only, mix() for arrays). 2 OK 0 fails.
-- NEXT (exact): int7a (number line with negatives: check PV nline kind first), then, int7a (needs it.neg pads), int7b; then section 4 for the batch and the queue line MATH-L6-A.
+- int7a BUILT (nline it.neg: the strip goes below 0; the play test types − and . with the neg and dot keys). 2 OK 0 fails.
+- int7b BUILT. Batch 1 asked for review: queue row MATH-L6-A (2026-12-17). 10 OK 0 fails; audit 258.
+- NEXT (exact): the review gate: while MATH-L6-A waits, build nothing new. Fix review notes on my own work (MATH-L6-A when it returns; fact1 if MATH-G8-FIX2 finds more), or review the oldest batch I did not build, or bring in pictures that came back (3G2: GAME-E4-2 needs a session that can save Drive files). Then Level 6 batch 2: dec7, frac7, expr7, eq7, ratio7 (design them in math.md first, as batch 1).

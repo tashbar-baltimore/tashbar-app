@@ -159,6 +159,9 @@
     'g3-math/div3': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.02', does: 'divide by 2, 5 and 10' },
     'g3-math/div4': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.13', does: 'divide by 9' },
     'g3-math/times5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.08', does: 'times tens (3 × 40)' },
+    /* Level 6 Math (seat 2L) -> The Sky Bridges chapter 8 */
+    'g6-math/exp7': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L07.03', does: 'powers in the right order' },
+    'g6-math/prop7': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L07.05', does: 'swap, group and share to work it out fast' },
     /* Grade 4 Math (seat 2L) -> The Sky Bridges, chapter 7 */
     'g4-math/fact12': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.12', does: 'times and divide facts to 12' },
     'g4-math/cmp5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.04', does: 'times as many' },
