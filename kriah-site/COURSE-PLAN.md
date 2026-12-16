@@ -47,6 +47,7 @@ One short line tells him what to listen for ("He should say: lah"), and two butt
 - Ashkenazi sounds in the "He should say" lines (aw for Kometz, o for Cholam, Sav for ת without a dot; a doubling dot splits the beats: אִמָּא is "im-maw").
 - Kometz Katan words and the Sheva rules (which Sheva says, which is quiet).
 - No holy names are used as practice words (the code blocks them).
+- Siddur lines: the course writes מַה טֹבוּ without the dagesh in the Tes (a siddur has טֹּבוּ), so the doubling lesson does not make him say "mat-to-voo". Keep it, or print it as in the siddur?
 
 ## Still to come
 
