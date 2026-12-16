@@ -60,3 +60,11 @@
 - **Not done from the notes (upgrades, not required):** len1 teach2 numbers on each inch space; a picture of the ribbon around the box; vans that drive off. On a phone the two cm rulers in "how much longer" scroll one at a time.
 - **Waits on:** REV2 re-review of add1, add4, word1 (and a look at sub2, time1, len1, len2 changes). Line in the review queue.
 - **Next (this seat, while reviews wait, VERSION 3 B):** fix AIM FOR misses on this seat's lessons: big moments under 5 steps (pv1-pv4, sub1, add2, add3, money1-2, data1, frac1, num1, g3/g4 lessons), "a picture on every screen" misses (money1, g3 col3/div2/times2/times5/word3/pv10k, g4 pv5a-c), add3 teach 2 screens. Then review a batch I did not build (oldest in the queue).
+
+## Review from REV2, part 4 (2026-12-16): add2, add3, money1, money2, geo1 (`docs/v2-gallery/reviews/g2-math-rev2-b4.json`)
+- No wrong answers; all five Ready for final review (lowest 3). geo1 now MEETS THE RULES.
+- The rules check still finds: big moment 4 steps in add2, add3, money1, money2 (aim 5+); add3 has 2 teaching screens (aim 3+); money1 and money2 have screens with no picture (the coin tokens do not count as a picture).
+- The 3 changes that matter most:
+  1. Big moments: a 4th, different step in add2/add3/money1/money2 (add2: three hops are the same action; make one past a ten and one a take-away by counting up).
+  2. geo1 "What shape is it?" and pv4 "What happened?" are 4-choice picks in practice and the check: make them taps that need counting (trace the sides, then name).
+  3. Hooks that ask today's skill before teaching (add2 hookb, money1 hookb, like sub1/sub2/time1/word1): make them look-only; fix it once in the pattern every g2-math lesson copies.
