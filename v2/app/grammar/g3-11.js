@@ -11,7 +11,7 @@ var TP = 'Tap every word of the whole predicate.', JN = 'Join them into one sent
 var OM = ['just one predicate', 'two predicates'];
 GRU({
   id: 'gr-g3-11', code: 'GRAM.L03.09', game: { game: 'switch-yard', skill: 'GRAM.L03.09' },
-  alt: {},
+  alt: { 'We cheered and ate cupcakes.': ['We clapped and ate cupcakes.', 'We sang and ate cupcakes.'] },
   skill: 'I can join two predicates with and.',
   builds: 'Level 3, Lesson 10: predicates',
   photos: [['/pics/g2-camp-c1p3.webp', 'Shmuli kneels by a blue backpack and packs a flashlight and a sleeping bag while Eli hugs his blanket'], ['/pics/g2-camp-c2p1.webp', 'Eli giggles under a flopped tent while Dov and Shmuli hold up the poles'], ['/pics/g2-camp-c2p3.webp', 'Dov, Eli and Shmuli laugh and eat cupcakes in the glowing tent']],
