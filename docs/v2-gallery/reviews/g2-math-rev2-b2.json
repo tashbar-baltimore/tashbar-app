@@ -1,0 +1,87 @@
+{
+ "batch": "MATH-G2 part 2 (time1, word1)",
+ "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+ "date": "2026-12-16",
+ "how": "Read every line of time1.js and word1.js and the pv.js tread/tset/story code; worked every answer by hand; played both to Done at 1366 (3 stars) and 390 with misses (2 stars), 0 fails; looked at hookb, we3, big at both sizes; audit.py run. Supersedes the older g2-unit4.json (time1) and g2-unit2.json (word1) entries.",
+ "lessons": {
+  "time1": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 3,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 3
+   },
+   "overall": 4,
+   "minutes": "about 15",
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: hookb 4:15; review 35 and 7:30; teach 2:00, 2:20, 3:40/3:55 (hour hand still the 3); we1 9:25; we2 2:50 (Avi right, Chaim 3:50 wrong); we3 6:35; we4 11:10; tm() never gives :00 or :30; five(): hand on k = 5k; big 8:05, 1:40, 3:55 with a geared clock (the minute hand moves the hour hand past 12, pv.js tset); big2 1:40; oops 3:20 (3:04 wrong, decoys false); mixed coins q d n n p p = 47, change p..100, a take-away with a trade, a clock. No wrong answer.",
+   "missing": [
+    "hook: hookb asks him to read 4:15 before any teaching (Grade 1 taught only the hour and half hour) - MISTAKES 6",
+    "big: 4 steps by the audit (aim 5+); all three clocks are the same action, and a wrong set only says the time in words",
+    "words: the set-the-clock why says 'Hour hand to 6' while teach3 rightly says the hour hand goes past the number; the at-home line starts with an emoji (MISTAKES 10)"
+   ],
+   "change": [
+    "hookb: make it look-only (show Zeidy's clock, 'By the end you will read it') and ask the first read in we1",
+    "big: 5 clocks that differ (one just before the hour like 3:55, one with the hour hand near the next number), and on a wrong set draw the right hands faintly beside his",
+    "I.set why: 'Minute hand on the 7 for 35 minutes. The hour hand moves past the 6 by itself.'"
+   ],
+   "upgrade": [
+    "Let him check a clock he set by reading it aloud with Zeidy, ending on the shul clock tower picture"
+   ]
+  },
+  "word1": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 3,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 3
+   },
+   "overall": 3,
+   "minutes": "about 15",
+   "verdict": "Needs work (big 2)",
+   "answers": "Checked: hookb 36+25=61; review 54-28=26, 48+22=70; teach 24+13=37, 50-18=32, 45-30=15; we1 63-21=42; we2 52-20=32 (Avi right, Dovid 72 added); story(): join a+b, sep a-b, cmp a-b with a>b, part a-b; nums(): trade exactly when asked, a-b>=10, a+b<100; big sort 6 cards each in the right pile; big2 47+24=71; oops 34+52=86 is a right sum, the story compares, 52-34=18 (decoy '34+52 is 96' is false); mixed sum, take-away with a trade, count up to a ten, a compare story. No wrong answer.",
+   "missing": [
+    "big: 1 step by the audit (aim 5+). Every add card says 'more' and every take-away card says 'away' or 'eat', so he can sort by spotting one word without reading the story - the keyword habit teach3 warns against; no 'how many more' card at all",
+    "practice and check: story() bolds the clue word ('in all', 'left', 'more') in every story, so the add/take-away tap is done by looks in all 12 practice items and the check",
+    "hook: hookb asks the add-or-take-away choice before any teaching (MISTAKES 6)",
+    "pictures: the small photo beside a story is a random pastry photo (cookies beside a cups story, MISTAKES 12)"
+   ],
+   "change": [
+    "big: 6 cards a word cannot sort: two compare cards ('Moshe has 52. Shmuli has 34. How many more does Moshe have?'), one where 'more' is a take-away ('Dovid needs 50 cups. He has 32. How many more does he need?'), one take-away with no 'away'; a wrong pile says why from the story",
+    "word1.js story(): no <b> on the clue words in practice and the check (keep it in teach and together)",
+    "hookb: look-only, and ask the first choice in we1; match the photo to the THING in the story (or no photo)"
+   ],
+   "upgrade": [
+    "End the big moment by solving one compare card on a number line (count up), so the trickiest kind is the one he builds"
+   ]
+  }
+ }
+}

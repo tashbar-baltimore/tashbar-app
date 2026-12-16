@@ -1,37 +1,98 @@
-{"reviewer":"fresh","date":"2026-12-14","lessons":{
-"sub1":{"scores":{"skill":5,"teaching_order":3,"correctness":4,"explanations":5,"ladder":4,"hands_on":4,"check":4,"reading":4,"appeal":3},"overall":4,
-"findings":[
-"sub1.js:16-18,23,25 (missing()): 'a - ? = c' is solved by counting up, which is only taught in the NEXT lesson (add2). It is in Level 3 (2 of 4 items) and check item 6, with no teaching. Fix: swap for 'a - b' with a break, or add a count-up line to teach3.",
-"sub1.js:98-109 (mixed): none of the 4 items is take-away with a break (add, 3-digit sign, 10 less, stretch). Standard wants today's skill mixed with earlier ones. Fix: make item 1 a break subtraction.",
-"sub1.js:89 (big2): 28 + 45 + 36 is a three-number sum that crosses 100; add3 teaches it a lesson later. Fix: replace with 'How many did Zaidy give in all? (two boxes)' or move.",
-"sub1.js:93 (oops): option 'He took away the tens wrong' is also arguably true (tens should be 7 after the break). Fix: drop it or word it 'He added.' style plainly wrong ('He took 8 from 4.').",
-"sub1.js:81-84: if a boy removes pieces without ever breaking, he cannot reach the answer, but the mat never asks him to explain; fine, but a plain 'break' hint after 2 wrong tries would help.",
-"sub1.js:35,117: same oven picture is the hook and the Done picture; Done shows no new picture of what he made beyond slips.",
-"Generators verified: pair() always gives a-b>=10, break case tens-1-bt>=1, no negatives; why() text correct for both cases."]},
-"add2":{"scores":{"skill":5,"teaching_order":4,"correctness":5,"explanations":5,"ladder":4,"hands_on":3,"check":4,"reading":4,"appeal":3},"overall":4,
-"findings":[
-"add2.js:200-205 (big): the 'big moment' is the same hop item as practice, three times. No new build. Fix: let him plan the hops himself on one long line (e.g. 68 to 100) and show the baker's tray filling, or make it a distinct simulation.",
-"add2.js:186-189 (teach3): 'take away by counting up' is taught in 2 lines. Fix: add one worked step showing 62 - 38 as the gap between the two numbers on the same line.",
-"add2.js:206-208 (big2): 36 + 37 + 32 = 105 is a 3-number sum (taught in add3, a later lesson) and over 100. Fix: use two orders.",
-"add2.js:152 : `plan()` (line 132) is unused dead code.",
-"add2.js:194: Chaim's explanation '7 - 4 and 6 - 0' is hard for a weak reader. Fix: 'Chaim took the digits apart. Hop it: 46 to 50 is 4...'",
-"pv.js hop kind: in check, 'You landed on N!' and 'Too far! Undo' still appear (PV.info ignores quiet). Minor hint; suppress in quiet.",
-"Generators verified: pairT/pairA never multiples of ten at 'from', diff always 2-digit (min 11), why() correct incl. e===t case (e.g. 21 to 36). All fixed items check out (33, 24, 36, 32, 37, 32, 105)."]},
-"word1":{"scores":{"skill":4,"teaching_order":2,"correctness":3,"explanations":3,"ladder":3,"hands_on":2,"check":3,"reading":4,"appeal":3},"overall":3,
-"findings":[
-"word1.js:19,26-30,30: 'part' stories (Level 3 k=1,3; check item 4) are never taught. Worse, teach1 says 'more came: add' but the part story says 'Then he got some more.' and the answer is take away. The clue-word method taught here gives the wrong choice. Fix: teach a part story (draw 11 + ? = 45, find the gap) or remove it; teach 'ask what is missing', not clue words.",
-"word1.js:19,10: 'part' is ambiguous. 11 + ? = 45 is a valid add reading, but tapping Add scores a miss, and WHY.part ('Find the part he got') is vague. Fix: replace 'part' with a plain 'How many more to reach' story, or accept either op.",
-"word1.js:83-98 (big): a 6-card sort is 12 taps, about a minute, with no numbers; wrong move just says 'add/take away' again. Not a build or simulation. Product (word1.js:135) is always '3 cards / 3 cards', so he makes nothing. Fix: let him pick a card, choose op, solve it, and put it on the Kiddush list.",
-"word1.js:112-124 (mixed): no story item, so today's skill is absent. Fix: add one story to the 4.",
-"word1.js:58-69 (teach): clue-word strategy ('in all', 'left', 'how many more') is brittle and breaks on 'gets some more'. Better: picture put-together, take-apart, compare.",
-"word1.js:35: hook text says 'Do we add or take away?' but the picture alt is an oven scene, not cups.",
-"Generators verified: nums() keeps a+b<100, a-b>=10, carry matches hard; join/sep/cmp wording and answers are right. Fixed items (61, 26, 22, 37, 32, 15, 71, 18) all correct."]},
-"add3":{"scores":{"skill":5,"teaching_order":5,"correctness":5,"explanations":5,"ladder":3,"hands_on":3,"check":3,"reading":5,"appeal":3},"overall":4,
-"findings":[
-"add3.js:157,166 and pv.js 'three' default say: the check coaches the method: 'Find the ten in your head.' (items 1, 4, 6) and 'Tap two that make a ten.' with the pair total shown (item 2). Standard says no hints. Fix: say 'Add them.' for head items; in the check use sum items only.",
-"add3.js:162-163: Level 1 and most of Level 2 are the same tap-two-then-type item (7 of 8). Fix: vary forms (e.g. show a missing number, or a tray picture).",
-"add3.js:213-222 (big): 'Set the tables' is three more of the same 'three' item; no build. Fix: let him drag three trays onto a table and see the ten join.",
-"add3.js:149: comment says the ten pair never repeats order; not implemented (harmless).",
-"add3.js:252: home task (ages of three people) may sum over 99 or have no ten; use 'three numbers on a bus ticket' or give numbers.",
-"Generators verified: trio() always has exactly one pair whose ones make 10 (x+z, y+z, z%10 rejected), total <= 99, so one valid pair and a 2-digit answer. why() finds the right pair. Fixed trios (26,31,14), (18,24,12), (35,21,15), tables 71/72/59, oops 80 all unique and correct."]}
-}}
+{
+ "reviewer": "fresh",
+ "date": "2026-12-14",
+ "lessons": {
+  "sub1": {
+   "scores": {
+    "skill": 5,
+    "teaching_order": 3,
+    "correctness": 4,
+    "explanations": 5,
+    "ladder": 4,
+    "hands_on": 4,
+    "check": 4,
+    "reading": 4,
+    "appeal": 3
+   },
+   "overall": 4,
+   "findings": [
+    "sub1.js:16-18,23,25 (missing()): 'a - ? = c' is solved by counting up, which is only taught in the NEXT lesson (add2). It is in Level 3 (2 of 4 items) and check item 6, with no teaching. Fix: swap for 'a - b' with a break, or add a count-up line to teach3.",
+    "sub1.js:98-109 (mixed): none of the 4 items is take-away with a break (add, 3-digit sign, 10 less, stretch). Standard wants today's skill mixed with earlier ones. Fix: make item 1 a break subtraction.",
+    "sub1.js:89 (big2): 28 + 45 + 36 is a three-number sum that crosses 100; add3 teaches it a lesson later. Fix: replace with 'How many did Zaidy give in all? (two boxes)' or move.",
+    "sub1.js:93 (oops): option 'He took away the tens wrong' is also arguably true (tens should be 7 after the break). Fix: drop it or word it 'He added.' style plainly wrong ('He took 8 from 4.').",
+    "sub1.js:81-84: if a boy removes pieces without ever breaking, he cannot reach the answer, but the mat never asks him to explain; fine, but a plain 'break' hint after 2 wrong tries would help.",
+    "sub1.js:35,117: same oven picture is the hook and the Done picture; Done shows no new picture of what he made beyond slips.",
+    "Generators verified: pair() always gives a-b>=10, break case tens-1-bt>=1, no negatives; why() text correct for both cases."
+   ]
+  },
+  "add2": {
+   "scores": {
+    "skill": 5,
+    "teaching_order": 4,
+    "correctness": 5,
+    "explanations": 5,
+    "ladder": 4,
+    "hands_on": 3,
+    "check": 4,
+    "reading": 4,
+    "appeal": 3
+   },
+   "overall": 4,
+   "findings": [
+    "add2.js:200-205 (big): the 'big moment' is the same hop item as practice, three times. No new build. Fix: let him plan the hops himself on one long line (e.g. 68 to 100) and show the baker's tray filling, or make it a distinct simulation.",
+    "add2.js:186-189 (teach3): 'take away by counting up' is taught in 2 lines. Fix: add one worked step showing 62 - 38 as the gap between the two numbers on the same line.",
+    "add2.js:206-208 (big2): 36 + 37 + 32 = 105 is a 3-number sum (taught in add3, a later lesson) and over 100. Fix: use two orders.",
+    "add2.js:152 : `plan()` (line 132) is unused dead code.",
+    "add2.js:194: Chaim's explanation '7 - 4 and 6 - 0' is hard for a weak reader. Fix: 'Chaim took the digits apart. Hop it: 46 to 50 is 4...'",
+    "pv.js hop kind: in check, 'You landed on N!' and 'Too far! Undo' still appear (PV.info ignores quiet). Minor hint; suppress in quiet.",
+    "Generators verified: pairT/pairA never multiples of ten at 'from', diff always 2-digit (min 11), why() correct incl. e===t case (e.g. 21 to 36). All fixed items check out (33, 24, 36, 32, 37, 32, 105)."
+   ]
+  },
+  "add3": {
+   "scores": {
+    "skill": 5,
+    "teaching_order": 5,
+    "correctness": 5,
+    "explanations": 5,
+    "ladder": 3,
+    "hands_on": 3,
+    "check": 3,
+    "reading": 5,
+    "appeal": 3
+   },
+   "overall": 4,
+   "findings": [
+    "add3.js:157,166 and pv.js 'three' default say: the check coaches the method: 'Find the ten in your head.' (items 1, 4, 6) and 'Tap two that make a ten.' with the pair total shown (item 2). Standard says no hints. Fix: say 'Add them.' for head items; in the check use sum items only.",
+    "add3.js:162-163: Level 1 and most of Level 2 are the same tap-two-then-type item (7 of 8). Fix: vary forms (e.g. show a missing number, or a tray picture).",
+    "add3.js:213-222 (big): 'Set the tables' is three more of the same 'three' item; no build. Fix: let him drag three trays onto a table and see the ten join.",
+    "add3.js:149: comment says the ten pair never repeats order; not implemented (harmless).",
+    "add3.js:252: home task (ages of three people) may sum over 99 or have no ten; use 'three numbers on a bus ticket' or give numbers.",
+    "Generators verified: trio() always has exactly one pair whose ones make 10 (x+z, y+z, z%10 rejected), total <= 99, so one valid pair and a 2-digit answer. why() finds the right pair. Fixed trios (26,31,14), (18,24,12), (35,21,15), tables 71/72/59, oops 80 all unique and correct."
+   ]
+  },
+  "word1 (superseded 2026-12-16)": {
+   "scores": {
+    "skill": 4,
+    "teaching_order": 2,
+    "correctness": 3,
+    "explanations": 3,
+    "ladder": 3,
+    "hands_on": 2,
+    "check": 3,
+    "reading": 4,
+    "appeal": 3
+   },
+   "overall": 3,
+   "findings": [
+    "word1.js:19,26-30,30: 'part' stories (Level 3 k=1,3; check item 4) are never taught. Worse, teach1 says 'more came: add' but the part story says 'Then he got some more.' and the answer is take away. The clue-word method taught here gives the wrong choice. Fix: teach a part story (draw 11 + ? = 45, find the gap) or remove it; teach 'ask what is missing', not clue words.",
+    "word1.js:19,10: 'part' is ambiguous. 11 + ? = 45 is a valid add reading, but tapping Add scores a miss, and WHY.part ('Find the part he got') is vague. Fix: replace 'part' with a plain 'How many more to reach' story, or accept either op.",
+    "word1.js:83-98 (big): a 6-card sort is 12 taps, about a minute, with no numbers; wrong move just says 'add/take away' again. Not a build or simulation. Product (word1.js:135) is always '3 cards / 3 cards', so he makes nothing. Fix: let him pick a card, choose op, solve it, and put it on the Kiddush list.",
+    "word1.js:112-124 (mixed): no story item, so today's skill is absent. Fix: add one story to the 4.",
+    "word1.js:58-69 (teach): clue-word strategy ('in all', 'left', 'how many more') is brittle and breaks on 'gets some more'. Better: picture put-together, take-apart, compare.",
+    "word1.js:35: hook text says 'Do we add or take away?' but the picture alt is an oven scene, not cups.",
+    "Generators verified: nums() keeps a+b<100, a-b>=10, carry matches hard; join/sep/cmp wording and answers are right. Fixed items (61, 26, 22, 37, 32, 15, 71, 18) all correct."
+   ],
+   "superseded_by": "g2-math-rev2-b2.json"
+  }
+ }
+}
