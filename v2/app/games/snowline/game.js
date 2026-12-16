@@ -92,7 +92,7 @@ function map() {
   const done = B.levels.filter(l => P.lv[l.id] && P.lv[l.id].pass).length;
   W.setMood(cur.id);
   /* the trail zig-zags down the mountain: 12 slopes, the village at the bottom */
-  const pts = B.chapters.map((c, i) => ({ x: i % 2 ? 640 : 200, y: 70 + i * 74 }));
+  const gap = B.chapters.length > 1 ? Math.min(260, 814 / (B.chapters.length - 1)) : 0, pts = B.chapters.map((c, i) => ({ x: i % 2 ? 640 : 200, y: 70 + i * gap }));   /* the slopes spread down the whole mountain, however many are built */
   let path = 'M ' + pts[0].x + ' ' + pts[0].y; for (let i = 1; i < pts.length; i++) path += ' Q ' + (pts[i - 1].x + pts[i].x) / 2 + ' ' + (pts[i - 1].y + 37) + ' ' + pts[i].x + ' ' + pts[i].y;
   let svg = '<svg class="sl-map" viewBox="0 0 840 980" role="img" aria-label="The mountain trail">' +
     '<defs><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#dfe9f6"/><stop offset="1" stop-color="#b9cbe2"/></linearGradient></defs>' +

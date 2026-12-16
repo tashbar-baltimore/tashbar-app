@@ -10,12 +10,17 @@ const fs = require('fs'), path = require('path');
 const SRC = path.join(__dirname, '..', '..', 'g2-words'), OUT = path.join(__dirname, 'ws-bank.js');
 const CH = (n) => 'c' + Math.min(8, Math.ceil(n / 4));   /* 4 units a slope: units 1-4 slope 1 ... units 29-30 slope 8 */
 const BLOCK = {};   /* 'WS3:fit:word' -> reason */
+/* the skill code of each unit is the one the lesson seat wrote in the skill map (docs/v2-all/program/program.json): one code joins both halves */
+const PROG = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', '..', 'docs', 'v2-all', 'program', 'program.json'), 'utf8'));
+const WSROWS = PROG.subjects.find((x) => /^Word Study/.test(x.name)).grades['2'];
+const codeOf = (n) => { const r = WSROWS.find((x) => x.lesson === '/g2-words/ws' + n + '.html') || WSROWS[n - 1]; if (!r || !r.code) throw new Error('ws' + n + ': no skill code in program.json'); return r.code; };
 const units = [];
 for (let n = 1; n <= 30; n++) {
   const f = path.join(SRC, 'ws' + n + '.js'); if (!fs.existsSync(f)) continue;
   let U = null; const WSU = (u) => { U = u; }; new Function('WSU', fs.readFileSync(f, 'utf8'))(WSU); units.push({ n, U });
 }
-const clean = (w) => String(w).toLowerCase().replace(/[^a-z]/g, '');
+const clean = (w) => (/^[a-z]+$/i.test(String(w).trim()) ? String(w).trim().toLowerCase() : '');   /* only plain words: isn't, I'm never lose their apostrophe */
+const gate = (t) => String(t).replace(/, | or /g, '/');   /* a sound group on a ski gate: sh, ch or tch -> sh/ch/tch */
 function dist(a, b) {   /* edit distance, with a bonus for the same first and last letters */
   const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i].concat(Array(n).fill(0)));
   for (let j = 1; j <= n; j++) d[0][j] = j;
@@ -26,14 +31,15 @@ function nearest(w, pool, k) { return pool.filter((x) => x !== w).map((x) => [di
 const rows = [], seen = [];
 units.forEach(({ n, U }) => {
   const id = 'WS' + n, words = [], groupOf = {};
-  U.groups.forEach((g) => g.words.forEach((w) => { w = clean(w); if (w && words.indexOf(w) < 0) { words.push(w); groupOf[w] = g.tap; } }));
-  const extra = (U.review || []).concat(U.heart || []).map((x) => clean(x[0])).filter((w) => w && words.indexOf(w) < 0);
+  U.groups.forEach((g) => g.words.forEach((w) => { w = clean(w); if (w && words.indexOf(w) < 0) { words.push(w); groupOf[w] = gate(g.tap); } }));
+  const rhy = []; (U.RHY || []).forEach((r) => [r[0]].concat(r[1] || []).forEach((x) => { x = clean(x); if (x && words.indexOf(x) < 0 && rhy.indexOf(x) < 0) rhy.push(x); }));   /* her rhyme words (fill, rag) */
+  const extra = (U.review || []).concat(U.heart || []).map((x) => clean(x[0])).concat(rhy).filter((w, k, a) => w && words.indexOf(w) < 0 && a.indexOf(w) === k);
   extra.forEach((w) => seen.push(w)); words.forEach((w) => seen.push(w));
   const pool = Array.from(new Set(seen)), items = [], skip = (k, w) => BLOCK[id + ':' + k + ':' + w];
   /* read: every word of the unit (and its review and heart words) */
   words.concat(extra).forEach((w) => { if (skip('read', w)) return; const dd = nearest(w, pool, 2); if (dd.length === 2) items.push(['read', w].concat(dd)); });
   /* sort: which sound or team? (the lesson's own group names) */
-  const taps = U.groups.map((g) => g.tap);
+  const taps = U.groups.map((g) => gate(g.tap));
   if (taps.length >= 2) words.forEach((w) => { if (skip('sort', w)) return; items.push(['sort', w, groupOf[w]].concat(taps.filter((t) => t !== groupOf[w]))); });
   /* fit: her sentences; the other gates are words of the unit from the other groups */
   Object.keys(U.SENT || {}).forEach((w0) => { const w = clean(w0), s = String(U.SENT[w0]); if (skip('fit', w) || s.indexOf('___') < 0) return;
@@ -42,7 +48,7 @@ units.forEach(({ n, U }) => {
   /* rhyme: her rhymes (a word, the rhymes, the words that do not) */
   (U.RHY || []).forEach((r) => { const rt = clean(r[1][0]), wr = (r[2] || []).map(clean).slice(0, 2); if (!rt || wr.length < 2 || skip('rhyme', rt)) return; items.push(['rhyme', clean(r[0]), rt].concat(wr)); });
   const ex = U.teach && U.teach[0] ? String(U.teach[0].end).replace(/<[^>]+>/g, '') : '';
-  rows.push({ id, n, ch: CH(n), skill: 'WS.L02.' + String(n).padStart(2, '0'), lesson: 'g2-words/ws' + n, name: String(U.skill).replace(/^I can spell /, '').replace(/^words with /, '').replace(/\.$/, ''),
+  rows.push({ id, n, ch: CH(n), skill: codeOf(n), lesson: 'g2-words/ws' + n, name: String(U.skill).replace(/^I can spell /, '').replace(/^words with /, '').replace(/\.$/, ''),
     rule: String(U.sortHint || '').replace(/<[^>]+>/g, ''), sortSay: String(U.sortSay || 'Which sound?'), example: ex, items });
 });
 const out = '/* made by mk-ws.js from v2/app/g2-words/wsN.js (do not edit by hand): Snowline\'s Word Study levels, one per unit, in unit order */\nwindow.SNOW_WS = ' + JSON.stringify(rows) + ';\n';
