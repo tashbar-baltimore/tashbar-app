@@ -49,7 +49,7 @@ One short line tells him what to listen for ("He should say: lah"), and two butt
 - No holy names are used as practice words (the code blocks them).
 - Chaf at the end: he meets ך in lesson 34 (counting from 0, as in course.js) and practices made-up beats ending in a bare ך (רֵך "raych"); ךְ with its Sheva comes in lesson 52, after Sheva. A printed siddur always has ךְ (or ךָ). Keep the bare ך for those lessons, or show ךְ from the start?
 - Made-up words never have a dotted letter right after a nekudah (שָׁבָּ): in real Hebrew that dot doubles, so the made-up words would teach a wrong reading (fixed 2026-12-16).
-- Siddur lines: the course writes מַה טֹבוּ without the dagesh in the Tes (a siddur has טֹּבוּ), so the doubling lesson does not make him say "mat-to-voo". Keep it, or print it as in the siddur?
+- Siddur lines: the course prints מַה טֹּבוּ as a siddur does, with the dot in the Tes, and the grown-up hears "mah to-voo". The doubling lesson teaches a dot right after a nekudah inside one word; this dot starts a new word, so he is not taught to say "mat-to-voo". Is "mah to-voo" how our rebbeim want it read?
 
 ## Still to come
 
