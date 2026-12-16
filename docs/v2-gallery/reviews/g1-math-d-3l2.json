@@ -1,0 +1,93 @@
+{
+ "batch": "L1-MATH-D (g1-math miss, add3n, cmp, seat 2L0)",
+ "reviewer": "independent (seat 3L2, session_01BjE2DdT899YcWXEPcMi1ob; built none of these lessons; builds Level 3 grammar)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read the three data files line by line; worked every generator (ranges, distinct choices, ties, accidental second answers) and every fixed item by hand. Played all three at 1366 and 390 (6 OK, 0 fails) and looked at the screenshots: add3n big moment at 390 (frames, pad, feedback fit), cmp hookb at 390 (rods side by side, three signs). Rule 12: every counted pick has 3 choices (sign >, <, =; first-pair picks; biggest-number picks; oops picks); Who's right has 2 with a reason. Rule 14: the opening screens are a picture with lines, no hook pair or point box (upgrade notes). MISTAKES walked: today's skill in each mixed review; every big step re-asks on a miss.",
+ "supersedes": [],
+ "lessons": {
+  "g1-math/miss": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "Generator two(): totals 8 to 18, the part 2 to 9; every pad, frame and think item has one answer. The 'which number goes in the box' pick offers the part, the total and the total plus the first number: one right. Hook (7 in, pen of 10) matches hookb 7 + ? = 10; big-moment pens 6+4, 8+4, 9+6, 7+7, 5+6 all right; the oops (6 + ? = 14, he wrote 20) and its fix agree.",
+   "missing": [],
+   "change": [
+    "The pick 'Which number goes in the box?' (Level 1, Level 2, the check): the right answer is the part (2-9), the other two are the total and total + first number, nearly always 2 digits. A boy can pick the only one-digit number without thinking (rule 12's point). Make one wrong choice one-digit too: the first number (the slip 'I copied the 8'), or part plus or minus 1."
+   ],
+   "upgrade": [
+    "Rule 14: an opening pair would help: '7 goats in' and 'the pen holds 10' side by side, the point 'The missing number is the part you put.' in its own box."
+   ]
+  },
+  "g1-math/add3n": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "tenTrip never makes a second ten or a double (c is not a and not 10 - a; 5 is left out); dblTrip can give 5 + 5, which is a ten and a double, and the why says 'make 10': still right. 'Which two make a ten or a double?' gives three different pairs (a double row's third choice is a double that is not there). Hook 4 + 5 + 6 = 15; teach rows, together rows and the five orders (14, 16, 19, 15, 17) all right; the oops (3 + 7 + 5 = 10) and its fix agree.",
+   "missing": [],
+   "change": [],
+   "upgrade": [
+    "Rule 14: an opening pair (the three baskets 4, 5, 6 big, side by side) with the point 'Find two that make 10. Then add the third.'"
+   ]
+  },
+  "g1-math/cmp": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "pair(): different tens with the smaller-tens number given the bigger ones digit (the trap), same tens with different ones, or equal; 'Which number is the biggest?' (a number, its digits switched, the bigger tens with 0 ones) always has one biggest, never a tie. Every sign item has one right sign; the five boxes (34<43, 57>52, 80>68, 46=46, 19<91) are right; the oops 28 > 31 and its fix agree; rank items have 4 different numbers.",
+   "missing": [],
+   "change": [],
+   "upgrade": [
+    "Rule 14: hookb already shows 29 and 32 side by side with rods; the hook screen could do the same with the point 'Tens first. More tens is more.'"
+   ]
+  }
+ }
+}

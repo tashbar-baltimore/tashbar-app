@@ -47,3 +47,14 @@ Rule 12, all 105 counted picks with 2 choices now have 3 (never a second right o
 Rule 14: every opening has `hook.pair` (two examples side by side) and `hook.point`; titles are short labels; every sentence starts with a capital (home lines, "The word is ..." whys). focus.py flags nothing in g3 but the g3-3 capital-fixing items it skips.
 Also: teach-step highlights now count commas and periods as tokens (g3-9, g3-11, g3-13, g3-14 pointed one word off); every "pick one" big step lists its other right sentences in `alt`.
 
+
+## Math, Level 1 (g1-math; seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr, 2026-12-16)
+
+Rule 12, every counted question with 2 choices fixed (5 in 3 lessons):
+- pv1: "Is the underlined digit tens or ones?" is now "What is the underlined digit worth?" (40, 4, or the whole number 47); "Where is the 3 worth more?" (both the we-do and the practice item) is now "worth the most" of 3 numbers, the third with the digit in the ones place too.
+- addsub: "Which one tells the story?" and the big moment's "+ or −?" now have a third choice that starts with the wrong number (the story starts with 6: 6 + 3, 6 − 3, 7 + 3); the why says which number the story starts with.
+- add1 mixed review: "Which is more?" of 2 is now "Which is the most?" of 3.
+- Left as they are: "Who's right?" (two people, as in Levels 2-5); clock reading (`tread`: he taps the hour from 12 and then the minutes, so he builds the time); `sign` has 3 (<, =, >). The lessons since (cback .. takt) already had 3 choices on every pick.
+- Check: pv1, addsub, add1 reach Done at 1366 and 390 with misses, 0 fails.
+
+Rule 13: the stage (Andika), nothing set here.
