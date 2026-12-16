@@ -77,3 +77,14 @@ The rules that held: ck, ll and dge after a short vowel; c before e; ai/oa/ow/y 
 - Units 1-5 (short a, i, o, e, u; batch WS-G1-A): reviewed, all Pass; review points fixed (pictures with a second name out of sorts and rhymes; new rhyme families).
 - Units 6-10 (blends; sh, th; ch, tch, wh, ph; long a (a_e); long i (i_e); batch WS-G1-B): review asked 2026-12-16. Pattern mode of the same maker: letter teams are one tile, sorts by sound, short-or-long by ear for magic e, word chains.
 - Her Grade 1 lists were read only in part: our own words in her pattern (said in each unit file). Game half: Snowline Level 1 slopes still to come (1G).
+
+## Review WS-G1-B (REV4, session_011aBuQqRSLkTiZtmf5vcdfs, 2026-12-16): ws7 Pass; ws6, ws8, ws9, ws10 Needs work
+File `docs/v2-gallery/reviews/g1-words-b-rev4.json`. 10 OK, 0 fails; check-keys 0 fails; no wrong answer key. Maker pattern mode: Pass with two changes.
+Must fix (scores below 3):
+- **ws6 (words 1):** the oops shows "The **fag** waves in the wind." That is a slur; use a misspelling that is no word (e.g. "We ride the **sed** in snow.", w: sled). MISTAKES 38.
+- **ws8 (mistakes 1):** the oops RIGHT option "After a short vowel, ch at the end is spelled tch." and the Who's-right hint state the rule with no exception, while much and rich are today's words (MISTAKES 1). Say "most" and name this word.
+- **ws9, ws10 (mistakes 2):** "Long a/i needs a magic e at the end." and "Does the a say its name? Then add e." are not always true (rain, day, my, night). Say it for this word: "cake needs a magic e."
+The 3 changes that matter most:
+1. ws6 oops: replace "fag".
+2. ws8/ws9/ws10: no bare rule in an oops answer or hint ("most", or about this word); much and rich get a miss why that names them as the few ch words.
+3. Maker: "Say it slowly" by sound units (sh · i · p, c · a · tch, c · a · k · (e)), not letters (MISTAKES 39); spelling boxes = sound units + 1 in pattern mode.
