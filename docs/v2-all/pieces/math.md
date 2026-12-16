@@ -157,3 +157,9 @@ File `docs/v2-gallery/reviews/g3-math-b4.json`. All four play to Done at 1366 an
 16 lessons (g3-math times1-5, div1, div2, est1, est2, word3, mul3, rem3; g4-math pv5d, add5, sub5, fact12), file `docs/v2-gallery/reviews/math-g3-fix-rev3.json` (supersedes g3-math-b1, g3-math-b2 and math-g4b-blend for these). Both wrong answers are fixed (times3 way, div2 prove); every generated item recomputed independently: 0 wrong. 15 Pass, 1 Needs work.
 - **div1 (must fix): the test FAILS at 1366 and 390:** "Bus 3: tap the fair ways to share 36." is 9 words (instruction limit 8). Shorten it, e.g. "Bus 3: tap fair ways to share 36."
 - Still open (scores 3, not blocking): div2 inside(): the right card is still the only one showing n (spot the number); times2 help() and times3 way() are plain 3-choice picks; times1 builds names no lesson (none of the 16 names the lesson it builds on); mul3, rem3, pv5d, add5, sub5, fact12 have pictures on 4 of 13 screens.
+
+## MATH-G4c review (REV3, 2026-12-16): all 4 Pass
+expr5, cmp5, mul5b, mul5a (`docs/v2-gallery/reviews/math-g4c-rev3.json`). 0 wrong answers (every generated item recomputed independently, every hand-written item worked); 8 ok, 0 FAIL at 1366 and 390. The 3 changes that matter most:
+1. expr5 teaches two skills (expressions with ( ) and a letter in a bar model): keep ( ) here and move the bar items to cmp5 or their own lesson.
+2. mul5b words: "Hillel has 45, 5 times as many. Find n." -> "Hillel has 45. That is 5 times as many as Zevi. Find n."; carry why "The 1 tens go" -> "The 1 ten goes"; Level 1 draws 10 × 4 and 100 × 7 (no carry).
+3. builds in all four describe skills, not lessons: name the exact lessons (MISTAKES 15).

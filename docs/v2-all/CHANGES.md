@@ -56,3 +56,7 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - `v2/app/games/switch-yard/` is 1.0's Switch Yard (never merged to main; from `claude/work-game-G-E3-1`) on 2.0's stage: its 22 lines word for word plus a line for each Level 2 grammar lesson. Waits on review SW-1.
 - Shared `games/half.js`: grammar/g2-1 to g2-10 now open their Switch Yard line (g2-1, g2-2, g2-9 moved from The Case Files to their exact lines). `program.json` names each line; `mk.py` re-run. `v2/tests/half.js` passes.
 - 2026-12-16 (2L): pv.js gets three Grade 4 kinds: `expr` (an expression from PV.X; he taps the sign to do first, writes what it makes, and it gets shorter), `barq` (a bar model with a letter, or `rows` of same-size boxes for times as many; he picks the sign, then works it out), `mcol` (multiply in columns: each column's total, one digit written, the rest carried). The math test plays all three.
+
+## 2026-12-16 REV3: MATH-G4c passed review; MATH-G3-FIX re-reviewed
+- Grade 4 Math batch 3 (`v2/app/g4-math/` expr5, cmp5, mul5b, mul5a) passed independent review: no wrong answers, every score 3 or more (`docs/v2-gallery/reviews/math-g4c-rev3.json`).
+- MATH-G3-FIX re-review: 15 of 16 fixed lessons pass (`math-g3-fix-rev3.json`); div1 waits on one 9-word line. `audit.py` now reads a review file that lists "supersedes" after the files it replaces.
