@@ -59,3 +59,11 @@ The 3 changes that matter most:
 2. **ws7, false rule:** "/ch/ right after a short vowel. Write tch." breaks on much, such, rich, which (which is the unit's own heart word). Say "often tch" and name those four.
 3. **ws6 and ws10, rules that need "often":** "/k/ after a short vowel: ck" and "/l/ after a short vowel: ll" (picnic, plastic, pal, until): say "at the end of a short word". "Keep the whole base word" (happiness, beautiful, easily): say "most base words".
 ws8 and ws9: every rule holds.
+
+### Review WS-G5 units 1-5 (REV3, 2026-12-16)
+Played to Done at 1366 and 390 (with misses): 10 OK, 0 fails. Every answer checked: **no wrong answers.** All five **Needs work**.
+The 3 changes that matter most:
+1. **Add `builds`** to every g5-words unit (NEVER BEND 3).
+2. **ws1, false rule:** "/s/ after a short vowel. Write ss." breaks on bus, yes, this, gas. Say "at the end of many short words" and name the exceptions.
+3. **ws2, false rule:** "Long a in the middle. Write ai." breaks on this unit's own paste, shave, great, eight. Say "often ai".
+ws3, ws4, ws5: every rule holds or is tied to its word.

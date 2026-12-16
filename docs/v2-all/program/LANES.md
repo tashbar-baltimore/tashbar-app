@@ -6,7 +6,7 @@
 
 | # | Family | Seat | Taken by | Folder (only this seat writes here) | Card |
 |---|---|---|---|---|---|
-| REV1 | Review: Word Study and Grammar | independent reviews (LAUNCH-PROMPT section 0, step 7) | session_01BjE2DZ2iqoc2VZDc1hhDvv, 2026-12-16 (moved from 2L by the version 2 prompt; VERSION 3; HANDOFF `docs/v2-gallery/reviews/REV1-HANDOFF.md`) | `docs/v2-gallery/reviews/` only | the builder's card |
+| REV1 | Review: Word Study and Grammar | independent reviews (LAUNCH-PROMPT section 0, step 7) | closed 2026-12-16: session_01BjE2DZ2iqoc2VZDc1hhDvv moved to REV3 (PROMPT-V4); its open reviews (WS-G4, WS-G5) go on there, HANDOFF `docs/v2-gallery/reviews/REV1-HANDOFF.md` | `docs/v2-gallery/reviews/` only | the builder's card |
 | REV2 | Review: Math | independent reviews (LAUNCH-PROMPT section 0, step 7) | session_0185JPkwjujQZgcuURgNaXNs, 2026-12-16 (VERSION 3; did MATH-G2 part 1; now part 2) | `docs/v2-gallery/reviews/` only | the builder's card |
 | 1L | Sounds and spelling, Grades 1-3 | lessons | session_01JPKZXHazkD9sgbrU44M8CZ (Grade 2 Units 1-15 built) | `v2/app/g2-words/ws1`-`ws30` | `docs/v2-all/pieces/khaver-core.md` |
 | 1L2 | Sounds and spelling, Grades 4-5 | lessons | session_012aQwkz9B1hYghUaQ3RKNTm, 2026-12-16 | `v2/app/g4-words/`, `v2/app/g5-words/` | `docs/v2-all/pieces/core-words-45.md` |
@@ -17,7 +17,7 @@
 | 3L | Grammar and Mechanics, Grades 2-6 | lessons | session_0185JPkybiQZSNyHXFoCChjU, 2026-12-16 | `v2/app/grammar/` | `docs/v2-all/pieces/core-grammar.md` |
 | 3G | Grammar | game: The Switch Yard | open. FIRST check 1.0's builder (claim-game-G-E3): port the newest 1.0 Switch Yard, never rebuild it | `v2/app/games/switch-yard/` | create `docs/v2-all/pieces/switch-yard.md` |
 | 3G2 | Mechanics | game: The Case Files | session_01BjE2DbGAHSm7jag1UWLUC9 (claim-v2-case-files); quiet since 2026-12-15 19:51, may be taken over | `v2/app/games/case/` | `docs/v2-all/pieces/case-files.md` + `case-files-HANDOFF.md` |
-| REV3 | Review: any family (oldest unreviewed batch first) | independent reviews (PROMPT-V4 section 3) | open | `docs/v2-gallery/reviews/` (own files only) | |
+| REV3 | Review: any family (oldest unreviewed batch first) | independent reviews (PROMPT-V4 section 3) | session_01BjE2DZ2iqoc2VZDc1hhDvv, 2026-12-16 (PROMPT-V4; took over its own REV1 work: WS-G4 ws11-28, WS-G5; HANDOFF `docs/v2-gallery/reviews/REV1-HANDOFF.md`) | `docs/v2-gallery/reviews/` (own files only) | |
 | REV4 | Review: any family (oldest unreviewed batch first) | independent reviews (PROMPT-V4 section 3) | open | `docs/v2-gallery/reviews/` (own files only) | |
 | BLEND | Game half of every lesson | the shared stage: after the check, the lesson opens its game at the same skill (placeholder "Coming soon" when not ready) (PROMPT-V4 section 4) | open | `v2/app/stage/` | |
 | 3L2 | Grammar and Mechanics, second builder | lessons: split the levels with 3L from 3L's HANDOFF; never write in 3L's files | open | `v2/app/grammar/` (the levels agreed with 3L only) | `docs/v2-all/pieces/core-grammar.md` |
