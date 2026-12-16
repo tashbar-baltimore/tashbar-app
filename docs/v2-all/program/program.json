@@ -78,28 +78,38 @@
      },
      {
       "skill": "Long o and u (o_e, u_e)",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws11.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U11",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Long e (e, ee, ea)",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws12.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U12",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Long o (o, oa, ow)",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws13.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U13",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Long i (i, y, igh)",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws14.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U14",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "r-controlled vowels",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws15.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U15",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Diphthongs ou, ow, oi, oy",
