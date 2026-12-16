@@ -32,7 +32,7 @@ hook: { label: 'The meadow', title: 'Open or closed?', pic: '/pics/beaver-in-clo
 hookb: { kind: 'pick', say: 'Which way do you clap it?', show: '<p class="spsent">A ___ has orange and black stripes.</p>', opts: ['tig · er', 'ti · ger'], right: 1, n: 'ti',
  why: '<b>Ti · ger</b>: the i says its name, so it is long.', pay: 'Open: ti!' },
 teach: [
- { label: 'open', title: 'Watch me spell <em>famous</em>.', parts: ['fa', 'mous'], notes: ['First part: <b>fa</b>. It ends with a, so a says its name.', 'Next part: <b>mous</b>. Here /us/ at the end is <b>ous</b>. (bus and cactus use us.)'], end: 'fa · mous: famous.' },
+ { label: 'open', title: 'Watch me spell <em>famous</em>.', parts: ['fa', 'mous'], notes: ['First part: <b>fa</b>. It ends with a, so a says its name.', 'Next part: <b>mous</b>. Here /us/ at the end is <b>ous</b>. (Bus and cactus use us.)'], end: 'fa · mous: famous.' },
  { label: 'closed', title: 'Now <em>cabin</em>.', parts: ['cab', 'in'], notes: ['Try ca · bin. Not a word! Close it: <b>cab</b>. Short a.', 'Next part: <b>in</b>.'], end: 'cab · in: cabin.' },
  { label: 'be-', title: 'Now <em>beside</em>.', parts: ['be', 'side'], notes: ['First part: <b>be</b>. It ends with e, so it is open.', 'Next part: <b>side</b>, with a silent e.'], end: 'be · side: beside.' }
 ],

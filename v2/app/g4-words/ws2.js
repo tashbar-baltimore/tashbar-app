@@ -29,7 +29,7 @@ hookb: { kind: 'pick', say: 'Which word says long a?', show: '<p class="spsent">
  why: '<b>They</b>: th · ey. Here ey says long a.', pay: 'The team ey can say long a!' },
 teach: [
  { label: 'ai', title: 'Watch me spell <em>drain</em>.', parts: ['d', 'r', 'ai', 'n'], notes: ['/d/. Write <b>d</b>.', '/r/. Write <b>r</b>.', 'Long a in the middle. Here it is <b>ai</b>.', '/n/. Write <b>n</b>.'], end: 'The team ai is often in the middle of a word: drain.' },
- { label: 'ay', title: 'Now <em>clay</em>.', parts: ['c', 'l', 'ay'], notes: ['/k/. Write <b>c</b>.', '/l/. Write <b>l</b>.', 'Long a at the end. Here it is <b>ay</b>.'], end: 'ay is often at the end of a word: clay. (they and weigh are other ways.)' },
+ { label: 'ay', title: 'Now <em>clay</em>.', parts: ['c', 'l', 'ay'], notes: ['/k/. Write <b>c</b>.', '/l/. Write <b>l</b>.', 'Long a at the end. Here it is <b>ay</b>.'], end: 'The ay is often at the end of a word: clay. (They and weigh are other ways.)' },
  { label: 'eigh', title: 'Now <em>eight</em>.', parts: ['eigh', 't'], notes: ['Long a, spelled <b>eigh</b>. Four letters, one sound!', '/t/. Write <b>t</b>.'], end: 'The letters eigh say long a: eight, weigh.' }
 ],
 who: { kind: 'who', say: 'How do you spell "tray"? Who’s right?', show: '<p class="spsent">Ima put the challah on a ___.</p>',

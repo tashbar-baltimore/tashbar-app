@@ -32,7 +32,7 @@ teach: [
    notes: ['First sound: <b>n</b>.', 'Then the vowel: <b>e</b>, like egg.', 'Next sound: <b>s</b>.', 'Last sound: <b>t</b>. The s and t at the end: a blend too.'], end: 'n · e · s · t. <b>nest</b>! A blend can be at the end.' }],
 who: { kind: 'who', say: 'How do you spell "swim"? Who’s right?',
  opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'swim' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'sim' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'swem' }], right: 0,
- why: 's · w · i · m. Two sounds before the i: <b>sw</b>. <b>swim</b>. (sim lost the w.)', pay: 'Shmuli heard both sounds!', hint: 'Say swim slowly. How many sounds before the i?' },
+ why: 's · w · i · m. Two sounds before the i: <b>sw</b>. <b>swim</b>. (Sim lost the w.)', pay: 'Shmuli heard both sounds!', hint: 'Say swim slowly. How many sounds before the i?' },
 we3: 'frog',
 chain: ['lap', 'clap', 'clip', 'slip', 'slap', 'flap', 'flat'],
 oops: { say: 'Shmuli wrote this. Tap where it went wrong.', pic: '/pics/core-f-cast-shmuli.webp', alt: 'Shmuli', wrote: 'A <b>fog</b> can jump and swim.',

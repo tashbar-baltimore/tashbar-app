@@ -31,7 +31,7 @@ teach: [
    notes: ['First sound: <b>l</b>.', 'Then <b>ea</b>. Here e and a say long e too.', 'Last sound: <b>f</b>.'], end: 'l · ea · f. <b>leaf</b>! The ee and ea can both say long e.' }],
 who: { kind: 'who', say: 'How do you spell "seed"? Who’s right?',
  opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'seed' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'sed' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'sid' }], right: 0,
- why: 's · ee · d. Long e in the middle: <b>ee</b>. <b>seed</b>. (sed has a short e.)', pay: 'Shmuli heard the long e!', hint: 'Does the e say its name?' },
+ why: 's · ee · d. Long e in the middle: <b>ee</b>. <b>seed</b>. (Sed has a short e.)', pay: 'Shmuli heard the long e!', hint: 'Does the e say its name?' },
 we3: 'tree',
 chain: ['met', 'meet', 'feet', 'feed', 'seed', 'see', 'bee'],
 oops: { say: 'Shmuli wrote this. Tap where it went wrong.', pic: '/pics/core-f-cast-shmuli.webp', alt: 'Shmuli', wrote: 'I have two <b>fet</b>.',
