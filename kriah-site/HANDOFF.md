@@ -268,7 +268,8 @@ Work order (each step committed and pushed when it works; the preview updated at
    (לֹא) no longer shows a "lo -> lo" join. Readings checked: שֹׁ sho, לֹא lo, מִצְוָה mitz-vaw, חָכְמָה choch-maw.
 20. Look-alike cards: the boy sees the two letters with one name under each (Samech / Mem at the end); the how-to-tell
    line goes to the grown-up bar and the General says it. Looked at lessons 22 and 33 at 390 (חָכָם chaw-chawm right).
-NEXT (FRONT seat), exact next step: look at the Siddur Palace lessons (60-64) at 1366 and fix anything off.
+21. Looked at Siddur Palace lesson 61 at 1366: readings right; the dagesh in טֹּבוּ is a question for the rebbe (COURSE-PLAN.md).
+NEXT (FRONT seat), exact next step: look at lessons 1-20 and the Treasury at 1366 and fix anything off.
 Waits on: the HoS's look at the preview; the rebbe's recordings.
 Spoken models wait on the rebbe's recordings. Going live waits on the HoS's look at the preview.
 Going live waits on the HoS's look at the preview (no pull request until then).
