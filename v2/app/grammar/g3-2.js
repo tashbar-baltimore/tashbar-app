@@ -31,8 +31,8 @@ GRU({
     { label: 'questions', title: 'A <em>question</em> asks something.', text: 'Is Hop in the flour sack?',
       steps: [['It asks where Hop is. It is a question.', []], ['Many questions start with a word like <b>is</b>, <b>can</b> or <b>will</b>.', [0], 'hA'], ['A question ends with a question mark.', [6], 'hB']],
       end: 'A question asks. It ends with a question mark.' },
-    { label: 'turn it around', title: 'Move <em>is, can or will</em> to ask.', text: 'Can Abba cut the cake?',
-      steps: [['The statement: <b>Abba can cut the cake.</b>', []], ['Move <b>can</b> to the front.', [0], 'hA'], ['Now it asks. End with a question mark.', [5], 'hB']],
+    { label: 'turn it around', title: 'Move <em>is, can or will</em> to ask.', text: 'Can Abba cut the cake?', vs: 'Abba can cut the cake.',
+      steps: [['Sentence 1 is a statement. It tells.', []], ['Move <b>can</b> to the front.', [0], 'hA'], ['Now it asks. End with a question mark.', [5], 'hB']],
       end: 'Move is, can or will to the front. End with a question mark.' }
   ],
   we: [
