@@ -133,8 +133,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zaidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your sorted stories</b></p><div class="product">' +
       '<div class="slip">+ Add<b>' + add.map(function (o) { return o.slip; }).join('<br>') + '</b></div><div class="slip">− Take away<b>' + sub.map(function (o) { return o.slip; }).join('<br>') + '</b></div></div>' +
-      '<div class="home">🏠 <b>At home:</b> make up an add story and a take-away story for your family.</div>');
+      '<div class="home"><b>At home:</b> make up an add story and a take-away story for your family.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-word1', skill: 'I can tell if a story needs add or take away.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-word1', skill: 'I can tell if a story needs add or take away.', builds: 'Adding, taking away and counting up to 100', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

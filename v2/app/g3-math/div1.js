@@ -116,8 +116,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="A boy shares a plate of cookies so each friend gets the same pile"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your trip snacks</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> share a snack fairly. Say the divide fact.</div>');
+      '<div class="home"><b>At home:</b> share a snack fairly. Say the divide fact.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-cookies-cooling-rack.webp', 'Cookies cooling on a rack', 'cookies'], ['/pics/soft-pretzels-basket.webp', 'A basket of soft pretzels', 'pretzel']], id: 'g3-div1', skill: 'I can divide by sharing equally or by making equal groups.', grower: { label: 'Snack bags', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-cookies-cooling-rack.webp', 'Cookies cooling on a rack', 'cookies'], ['/pics/soft-pretzels-basket.webp', 'A basket of soft pretzels', 'pretzel']], id: 'g3-div1', skill: 'I can divide by sharing equally or by making equal groups.', builds: 'Every times fact to 10 × 10', grower: { label: 'Snack bags', slots: 40 }, screens: S }); });
 })();

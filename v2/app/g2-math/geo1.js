@@ -110,8 +110,8 @@
       '<div class="donepic"><img src="' + PIC.make + '" alt="Two boys make paper decorations at the table"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your sukkah decorations</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> find a shape with 4 sides. Count its corners.</div>');
+      '<div class="home"><b>At home:</b> find a shape with 4 sides. Count its corners.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-paper-chain.webp','A chain of rolled colored paper'],['/pics/g2m-paper-garland.webp','A rainbow paper garland'],['/pics/sukkah-canvas.jpg','A sukkah']], id: 'g2-geo1', skill: 'I can name shapes by counting sides and corners.', grower: { label: 'Sukkah chain', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-paper-chain.webp','A chain of rolled colored paper'],['/pics/g2m-paper-garland.webp','A rainbow paper garland'],['/pics/sukkah-canvas.jpg','A sukkah']], id: 'g2-geo1', skill: 'I can name shapes by counting sides and corners.', builds: 'Cutting shapes into equal parts', grower: { label: 'Sukkah chain', slots: 40 }, screens: S }); });
 })();

@@ -123,8 +123,8 @@
       '<div class="donepic"><div>' + graph({ s: SETS[2], v: TV }) + '</div><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your trip graph</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> ask your family their favorite fruit. Make tally marks.</div>');
+      '<div class="home"><b>At home:</b> ask your family their favorite fruit. Make tally marks.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-sticker-sheets.webp','Sheets of small colored stickers']], id: 'g2-data1', skill: 'I can read and make picture graphs and bar graphs.', grower: { label: 'Sticker chart', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-sticker-sheets.webp','Sheets of small colored stickers']], id: 'g2-data1', skill: 'I can read and make picture graphs and bar graphs.', builds: 'Adding and taking away to 100', grower: { label: 'Sticker chart', slots: 40 }, screens: S }); });
 })();

@@ -111,8 +111,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Two boys at a bus stop point down a long road lined with evenly spaced bus stops"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your bus stops</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> walk across a room in 4 equal steps. Say each fourth.</div>');
+      '<div class="home"><b>At home:</b> walk across a room in 4 equal steps. Say each fourth.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/city-bus-seats-inside.webp', 'Seats and yellow poles inside a city bus']], id: 'g3-frac3a', skill: 'I can show a fraction on a number line by counting equal jumps.', grower: { label: 'Bus stops', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/city-bus-seats-inside.webp', 'Seats and yellow poles inside a city bus']], id: 'g3-frac3a', skill: 'I can show a fraction on a number line by counting equal jumps.', builds: 'Naming fractions, and rounding on a number line', grower: { label: 'Bus stops', slots: 40 }, screens: S }); });
 })();

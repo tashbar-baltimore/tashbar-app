@@ -79,7 +79,7 @@
   S.push({ id: 'big', sec: 'build', label: 'One van', run: function bigRun(sc) {
     var o = ORD[oi], n = o[0] + o[1]; window.__big = { n: n, start: [0, Math.floor(o[0] / 10), o[0] % 10] }; STAGE.item();
     PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Van ' + (oi + 1) + ' of 3. Add the second order.') + '</div>' +
-      '<p><span class="slip">🧾 ' + o[2] + ': <b>' + o[0] + ' + ' + o[1] + '</b></span></p><div id="w"></div>');
+      '<p><span class="slip">' + o[2] + ': <b>' + o[0] + ' + ' + o[1] + '</b></span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { bins: [0, 1, 1], trade: true, start: [0, Math.floor(o[0] / 10), o[0] % 10], check: 'Send it' }, function (v, el) {
       var val = v[1] * 10 + v[2];
       if (val !== n) { STAGE.wrong(el); PV.fb('no', '<span style="display:inline-block;vertical-align:middle">' + PV.pieces(0, v[1], v[2], 4) + '</span> The van gets ' + val + '. ' + why(o[0], o[1])); return; }
@@ -119,8 +119,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Zaidy and the boys with the packed orders"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your vans</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> add the ages of two people in your family. Did you trade?</div>');
+      '<div class="home"><b>At home:</b> add the ages of two people in your family. Did you trade?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-add1', skill: 'I can add 2-digit numbers with a trade.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-add1', skill: 'I can add 2-digit numbers with a trade.', builds: 'Trading 10 ones for a ten, and 10 more', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

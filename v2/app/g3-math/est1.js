@@ -112,8 +112,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Boys pack cans and boxes of pasta into cardboard boxes"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your can report</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> count the cans in your kitchen. About how many, to the nearest ten?</div>');
+      '<div class="home"><b>At home:</b> count the cans in your kitchen. About how many, to the nearest ten?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/plain-tin-can.webp', 'A plain metal can standing on a table']], id: 'g3-est1', skill: 'I can round a number to the nearest ten or hundred.', grower: { label: 'Cans counted', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/plain-tin-can.webp', 'A plain metal can standing on a table']], id: 'g3-est1', skill: 'I can round a number to the nearest ten or hundred.', builds: 'Numbers on a number line, and times tens', grower: { label: 'Cans counted', slots: 40 }, screens: S }); });
 })();

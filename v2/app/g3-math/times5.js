@@ -117,8 +117,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Boys stack boxes of pencils onto a cart in a school supply room"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your supply orders</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> find a pack of 10 at home. How many in 4 packs?</div>');
+      '<div class="home"><b>At home:</b> find a pack of 10 at home. How many in 4 packs?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/pencil-tip-green.webp', 'A sharpened green pencil', 'pencil'], ['/pics/crayons-in-round-holder.webp', 'Crayons in a round holder', 'crayon']], id: 'g3-times5', skill: 'I can multiply by tens: the small fact, then the tens.', grower: { label: 'Cartons packed', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/pencil-tip-green.webp', 'A sharpened green pencil', 'pencil'], ['/pics/crayons-in-round-holder.webp', 'Crayons in a round holder', 'crayon']], id: 'g3-times5', skill: 'I can multiply by tens: the small fact, then the tens.', builds: 'Every times fact to 10 × 10, and hundreds, tens and ones', grower: { label: 'Cartons packed', slots: 40 }, screens: S }); });
 })();

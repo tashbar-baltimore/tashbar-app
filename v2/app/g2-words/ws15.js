@@ -150,8 +150,8 @@ WSU({
 "hook": {
 "label": "The canteen",
 "title": "What's on the <em>menu</em>?",
-"pic": "/pics/cn-room-counter-1.webp",
-"alt": "A school canteen counter with baked goods and drinks",
+"pic": "/pics/ws-u15-canteen.webp",
+"alt": "A boy points at the canteen menu, a cold drink with ice cubes on his tray",
 "lines": [
 "Pick a <b>few</b> good things.",
 "Get a drink with an ice <b>cube</b>.",

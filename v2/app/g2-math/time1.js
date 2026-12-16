@@ -104,8 +104,8 @@
       '<div class="donepic"><img src="' + PIC.tower + '" alt="Zeidy oils the gears in the shul clock tower while the boys watch"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>The clocks you fixed</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> read a clock at supper. Tell your family the time.</div>');
+      '<div class="home"><b>At home:</b> read a clock at supper. Tell your family the time.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/t2c-brass-clockwork-inside.webp','Brass wheels inside an old clock'],['/pics/t2c-clock-winding-key.webp','A small brass clock key']], id: 'g2-time1', skill: 'I can tell time to 5 minutes.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/t2c-brass-clockwork-inside.webp','Brass wheels inside an old clock'],['/pics/t2c-clock-winding-key.webp','A small brass clock key']], id: 'g2-time1', skill: 'I can tell time to 5 minutes.', builds: 'Counting by 5s, and time to the hour and half hour', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

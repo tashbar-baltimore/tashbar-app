@@ -88,5 +88,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Line up the ones, carry the <em>tens</em>!', pic: PIC.scene, alt: PIC.alt, title: 'The account sheet', home: 'add the miles of two long trips on a map, in columns.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g4-add5', skill: 'I can add big numbers in columns.', grower: { label: 'Sales added', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g4-add5', skill: 'I can add big numbers in columns.', builds: 'Adding in columns to 10,000, and rounding big numbers', grower: { label: 'Sales added', slots: 40 }, screens: S }); });
 })();
