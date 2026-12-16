@@ -162,6 +162,8 @@
     /* Level 6 Math (seat 2L) -> The Sky Bridges chapter 8 */
     'g6-math/exp7': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L07.03', does: 'powers in the right order' },
     'g6-math/prop7': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L07.05', does: 'swap, group and share to work it out fast' },
+    'g6-math/int7a': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L07.01', does: 'add and take away negatives' },
+    'g6-math/int7b': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L08.02', does: 'times and divide negatives' },
     /* Grade 4 Math (seat 2L) -> The Sky Bridges, chapter 7 */
     'g4-math/fact12': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.12', does: 'times and divide facts to 12' },
     'g4-math/cmp5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.04', does: 'times as many' },
