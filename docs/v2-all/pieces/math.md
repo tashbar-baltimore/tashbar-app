@@ -243,3 +243,9 @@ The two Grade 2 gap rows (MATH.OPS.L03.03). Level 1 (seat 2L0, `g1-math`) teache
 
 ## MATH-G7-FIX re-review (1L0, 2026-12-16): Pass, all nine 4 (`reviews/math-g7-fix-1l0.json`)
 - 'opposite sign' wording on this card fixed. The two program.json rows on div6b are on purpose: the Grade 4 map row 'Divide by 2 digits' (MATH.OPS.L06.02) notes it is taught in Grade 5 and points to the Grade 5 lesson, so the Grade 4 row is not shown as a gap.
+
+## L1-MATH-C review (REV3, session_011aBuQrtDwMPFHzC3muQnsj, 2026-12-16): Pass, all three (`docs/v2-gallery/reviews/g1-math-c-rev3.json`)
+No wrong answers; Done at 1366 and 390, 0 fails; all three meet the rules. The 3 changes that matter most:
+1. clock: make the toast time agree (hook 7:00, Shmuli's day 7:30).
+2. clock: tset buttons in the lesson's words (long hand, short hand), not 'Minute hand / Hour hand / min'.
+3. ten: teach2's line 'Give the big number what it needs' does not match items that fill from the first number (6 + 7): say 'Fill the box with the first number' or put the bigger number first.

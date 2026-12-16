@@ -44,6 +44,17 @@ There are two kinds of rules:
 12. **No guessing (HoS 2026-12-16: "can a kid just tap one, and then if it's wrong, taps the other one ... How do we know that he knows it?").** A question that counts never has only 2 choices. Use at least 3 choices, or "tap every word with ..." from 5-6 cards with 2-3 right, or "how many ... can you find?", or he builds, spells or types the answer. Two choices only in "Who's right?", where he must also tap the reason.
 13. **The simple a and g (HoS 2026-12-16: "the basic circle A with the line, circle G with the line").** Every screen a boy reads uses a font with the round "a" and "g" (the shared stage uses Andika: `v2/app/lib/fonts/`). Never the curly printed a and g in lessons or games. Matching the two kinds of a and g may be taught once, as its own exercise.
 
+14. **His eye goes to the point (HoS 2026-12-16: "you're not drawing the reader's attention to the right parts ... you have to read it 3 or 4 times to even know what's being highlighted").** Every screen has one point, and it is the biggest, clearest thing on it:
+   - **Examples first, big.** What he must look at (the two sentences, the two numbers, the word) is the largest text on the screen, with the key word marked.
+   - **Things to compare sit side by side**, numbered, each with its own picture when it is a thing you can picture (flour beside a bowl of flour, flower beside a flower). The stage has this layout: `hook.pair` in the Word Study maker, `.hpair` for any lesson.
+   - **The teaching point is set apart** in its own box under the examples ("The point"), as one or two whole sentences. It is never one more line in a list of examples.
+   - **The title is a short label** (6 words or fewer), smaller in weight than the examples. It is never the first example hiding as a title.
+   - **Every sentence starts with a capital letter and ends with a mark.** When a sentence starts with the word being taught, capitalize it ("Few has ew!") or start another way ("The word few has ew.").
+   - **Nothing on the screen competes:** no line that repeats another, no line with no job.
+   Check: `python3 docs/v2-all/program/focus.py` (writes `docs/v2-all/FOCUS.md`: small first letters, openings to put side by side); the reviewer asks of every screen: "What is the one point, and is it the biggest thing?" Model: Level 4 Word Study Unit 27, the opening.
+
+15. **Games: a mistake is seen, not read (HoS 2026-12-16: "the mistake somehow should be visible, not like a whole written text of why the mistake is wrong").** In every game a wrong answer shows its consequence in the game's world (the wall topples, the bridge falls short and the walkers drop into the net and climb back up, the wagon tips), and what was missing or extra is visible (a glowing outline of the right answer). Dramatic and a little funny, never frightening or hurt. At most one short line of words after it. And every piece he handles shows at a glance what it is (its own shape, colour and value written on it).
+
 ## AIM FOR (a shortfall needs a written reason the reviewer accepts)
 | Target | Number |
 |---|---|
@@ -69,5 +80,5 @@ A NEVER BEND rule has no exceptions. The checker never accepts one, even if some
 
 ## How it is checked
 - **Automatically:** `audit.py` (LAUNCH-PROMPT.md 4b). It plays each lesson and shows MEETS THE RULES or FAILS on the Core Program page. A part that is missing entirely breaks NEVER BEND 3. A part that is there but below its number misses an AIM FOR target.
-- **By the reviewer:** rules 1, 2, 7, 8, 11 and 12, the appeal, and the exceptions (rule 11 with `decodable.py`'s list in hand).
+- **By the reviewer:** rules 1, 2, 7, 8, 11, 12 and 14, the appeal, and the exceptions (rule 11 with `decodable.py`'s list in hand).
 - **Fix it once:** a problem in many lessons is fixed in the lesson maker or the stage. It is logged in `docs/v2-all/CHANGES.md`, and every lesson using it is checked again.

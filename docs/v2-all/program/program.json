@@ -794,42 +794,42 @@
       "skill": "Count and color to 20",
       "lesson": "/g1-math/count20.html",
       "code": "MATH.NUM.L02.01",
-      "game": "The Builders' Yard (Level 1 rungs coming)",
+      "game": "The Builders' Yard, The Little Yard (Level 1)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Count by tens to 100",
       "lesson": "/g1-math/tens1.html",
       "code": "MATH.NUM.L02.01",
-      "game": "The Builders' Yard (Level 1 rungs coming)",
+      "game": "The Builders' Yard, The Little Yard (Level 1)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Tens and ones: make ten bars",
       "lesson": "/g1-math/tens2.html",
       "code": "MATH.PV.L02.01",
-      "game": "The Builders' Yard (Level 1 rungs coming)",
+      "game": "The Builders' Yard, The Little Yard (Level 1)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Fill in the tens and ones",
       "lesson": "/g1-math/tens3.html",
       "code": "MATH.PV.L02.01",
-      "game": "The Builders' Yard (Level 1 rungs coming)",
+      "game": "The Builders' Yard, The Little Yard (Level 1)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Two-digit numbers in expanded form (40 + 7)",
       "lesson": "/g1-math/tens4.html",
       "code": "MATH.PV.L02.01",
-      "game": "The Builders' Yard (Level 1 rungs coming)",
+      "game": "The Builders' Yard, The Little Yard (Level 1)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Add whole tens and ones (30 + 6)",
       "lesson": "/g1-math/addt.html",
       "code": "MATH.OPS.L02.10",
-      "game": "The Builders' Yard (Level 1 rungs coming)",
+      "game": "The Builders' Yard, The Little Yard (Level 1)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
@@ -843,7 +843,7 @@
       "skill": "Place value of a digit",
       "lesson": "/g1-math/pv1.html",
       "code": "MATH.PV.L02.01",
-      "game": "The Builders' Yard (Level 1 rungs coming)",
+      "game": "The Builders' Yard, The Little Yard (Level 1)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
@@ -880,6 +880,13 @@
       "source": "Grade 2 practice-book order (sources/math-workbooks.md: add 3 numbers), between her book 1.2 and Level 2",
       "code": "MATH.OPS.L02.07",
       "game": "none yet: no game practices adding three numbers (waits on 2G)"
+     },
+     {
+      "skill": "Compare two-digit numbers with >, < and =",
+      "lesson": "/g1-math/cmp.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: compare >, <, =), after her book 1.2 place value",
+      "code": "MATH.PV.L02.02",
+      "game": "The Builders' Yard (Level 1 rungs coming)"
      },
      {
       "skill": "Add and take away review (book 1.4)",
@@ -2650,35 +2657,35 @@
       "lesson": "/grammar/g4-1.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.01",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line K4"
      },
      {
       "skill": "Subjects and predicates",
       "lesson": "/grammar/g4-2.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.02",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line SS4"
      },
      {
       "skill": "Compound subjects and predicates",
       "lesson": "/grammar/g4-3.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.03",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line CP4"
      },
      {
       "skill": "Compound sentences and conjunctions",
       "lesson": "/grammar/g4-4.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.04",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line CS4"
      },
      {
       "skill": "Complex sentences",
       "lesson": "/grammar/g4-5.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.05",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line CX4"
      },
      {
       "skill": "Run-on sentences and how to fix them",
@@ -2699,7 +2706,7 @@
       "lesson": "/grammar/g4-8.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.08",
-      "game": "The Switch Yard, line P1 One or Many (from 1.0)"
+      "game": "The Switch Yard, line PL4 Spell the Plural"
      },
      {
       "skill": "Irregular and collective nouns",

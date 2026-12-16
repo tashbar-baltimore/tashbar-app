@@ -13,7 +13,7 @@ SENT: {
  nine: 'I have ___ coins.', ride: 'We ___ the bus.', hide: 'The cat can ___.', five: 'I see ___ ducks.'
 },
 pat: { test: /^[^aeiou]+i[^aeiou]e$/, ls: ['short i, like pin', 'long i, like kite'],
- sort: [['long i, like kite', ['kite', 'pipe', 'ice', 'bike']], ['short i, like pin', ['pin', 'fish', 'milk', 'ink']]],
+ sort: [['long i, like kite', ['kite', 'pipe', 'ice', 'bike']], ['short i, like pin', ['pin', 'fish', 'chicks', 'ink']]],
  findSay: 'Tap the pictures with long i.', sortSay: 'Sort: long i or short i?',
  near: ['t', 'p', 'm', 'n', 'd', 'k', 'l'],
  other: ['pin', 'kit', 'hid', 'rid', 'fin', 'bit', 'dim', 'rip'],
