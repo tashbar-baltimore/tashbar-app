@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds v2/app/program/data.js (the Core Program review page) from program.json,
 the reading Review Rooms index and the board's game list. Run: python3 docs/v2-all/program/mk.py"""
-import json, os
+import json, os, re
 R = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(R, '..', '..', '..'))
 d = json.load(open(os.path.join(R, 'program.json')))
 rr = json.load(open(os.path.join(REPO, 'review-room/lessons/index.json')))
@@ -19,6 +19,14 @@ for subj in json.load(open(os.path.join(R, '..', 'board', 'board.json'))):
             if gm['row'] not in seen:
                 seen.add(gm['row']); games.append({'row': gm['row'], 'name': gm['name'], 'skills': gm.get('skills', ''), 'status': gm.get('status', ''), 'page': gm.get('page', ''), 'subject': subj['subject']})
 d['games'] = games
+# A row may name its lesson the short way ('g4-math/add5'); write it the long way ('/g4-math/add5.html') when that page is built,
+# so its rules check, its link and its game half are not lost (seat BLEND, 2026-12-16: 14 math rows ended on plain Finish).
+for s in d['subjects']:
+    for rows in (s['grades'].values() if isinstance(s['grades'], dict) else []):
+        for k in rows:
+            l = str(k.get('lesson') or '').strip()
+            if l and not l.endswith('.html') and re.fullmatch(r'/?[\w-]+/[\w-]+', l) and os.path.exists(os.path.join(REPO, 'v2/app', l.strip('/') + '.html')):
+                k['lesson'] = '/' + l.strip('/') + '.html'
 # THE RULES CHECK (audit.py): each built lesson shows MEETS THE RULES or what it still fails
 ap = os.path.join(R, 'audit.json')
 AUD = json.load(open(ap)) if os.path.exists(ap) else {}
