@@ -983,13 +983,17 @@
     if (it.kind === 'barq') {   /* THE BAR MODEL WITH A LETTER (Grade 4): it.top = the whole bar (a number or the letter), it.parts = the parts below (numbers or the letter);
          he taps the sign that finds the letter (it.op, from it.a and it.b), then writes it. it.L = the letter (default n). */
       var bL = it.L || 'n', bst = 0, cell = function (v) { return v === bL ? '<b class="blet">' + bL + '</b>' : PV.fmt(v); };
-      var bar = '<div class="barq"><div class="bqrow"><div class="bqtop">' + cell(it.top) + '</div></div><div class="bqrow">' +
+      /* it.rows (compare, "times as many"): [[name, [boxes], total label or ''], ...]; each box is one same-size part, so 3 times as many is 3 boxes */
+      var bmx = it.rows ? Math.max.apply(null, it.rows.map(function (r) { return r[1].length; }).concat([8])) : 0, bw = 'width:calc((100% - ' + 4 * (bmx - 1) + 'px) / ' + bmx + ')';
+      var bar = it.rows ? '<div class="barq bqcmp">' + it.rows.map(function (r) { return '<div class="bqrow"><span class="bqn">' + r[0] + '</span><div class="bqbx">' +
+          r[1].map(function (v) { return '<div class="bqp" style="' + bw + '">' + cell(v) + '</div>'; }).join('') + '</div><span class="bqt">' + (r[2] !== '' && r[2] != null ? '= ' + cell(r[2]) : '') + '</span></div>'; }).join('') + '</div>' :
+        '<div class="barq"><div class="bqrow"><div class="bqtop">' + cell(it.top) + '</div></div><div class="bqrow">' +
         it.parts.map(function (v) { return '<div class="bqp">' + cell(v) + '</div>'; }).join('') + '</div></div>';
       PV.show(sc, head + STAGE.say(it.say || 'Find ' + bL + '.') + (it.show || '') + bar + '<div class="runline" id="rl"></div><div class="opbtns" id="bqo"></div><div id="w"></div>');
       var drawB = function () {
         if (!quiet) $('#rl').innerHTML = bst ? 'Work it out.' : 'Which sign finds ' + bL + '?';
         $('#bqo').innerHTML = bst ? '<div class="num" style="text-align:center">' + bL + ' = ' + PV.fmt(it.a) + ' ' + it.op + ' ' + PV.fmt(it.b) + '</div>' :
-          ['+', '−', '×', '÷'].map(function (o) { return '<button class="pk" data-bo="' + o + '">' + o + '</button>'; }).join('');
+          ['+', '−', '×', '÷'].map(function (o) { return '<button class="pk bqsign" data-bo="' + o + '">' + o + '</button>'; }).join('');
         $$('[data-bo]').forEach(function (b) { b.onclick = function () { if (b.dataset.bo !== it.op) { finish(false, 'sign ' + b.dataset.bo, b, it.whyOp || it.why); return; }
           STAGE.tone([[620, .05, .08, 'sine']]); bst = 1; drawB(); PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why); }, 6); }; });
       };
