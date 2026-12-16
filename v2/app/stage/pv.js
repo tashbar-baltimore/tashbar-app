@@ -267,6 +267,7 @@
   PV.resultOf = function (it, ans) {
     var unit = it.cm ? ' cm' : ' inches';
     switch (it.kind) {
+      case 'tno': return ans ? 'You wrote ' + ans + '. It is ' + it.t + ' tens ' + it.o + ' ones.' : '';
       case 'tenf': return typeof ans === 'number' ? 'You wrote ' + ans + '. It is ' + it.n + '.' : '';
       case 'discs': return 'You made ' + PV.fmt(ans) + '. The order is ' + PV.fmt(it.n) + '.';
       case 'area': return typeof ans === 'number' ? 'You got ' + PV.fmt(ans) + '.' : '';
@@ -482,6 +483,18 @@
       PV.pad($('#tfp'), function (val, el) { finish(val === it.n, val, el, it.why); }, 2);
       drawF(); padUp();
       return;
+    }
+    if (it.kind === 'tno') {   /* Level 1 (seat 2L0): fill in the tens and the ones of it.t * 10 + it.o. Two boxes; he taps a box (the tens box is on first),
+       types one digit, and the next box comes on; Check when both are filled. */
+      var tv = [null, null], tat = 0;
+      PV.show(sc, head + STAGE.say(it.say || 'Fill in the tens and ones.') + (it.show || '') + '<div class="tno" id="tno"></div><div class="keys tnk">' +
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button class="key" data-tk="' + k + '">' + k + '</button>'; }).join('') + '<button class="ck" data-tk="ck">Check</button></div>');
+      var drawN = function () { $('#tno').innerHTML = [0, 1].map(function (i) { return '<button class="tnb' + (tat === i ? ' on' : '') + '" data-tb="' + i + '" aria-label="' + ['tens', 'ones'][i] + ' box">' + (tv[i] == null ? '' : tv[i]) + '</button><span>' + ['tens', 'ones'][i] + '</span>'; }).join('');
+        $$('[data-tb]').forEach(function (b) { b.onclick = function () { tat = +b.dataset.tb; drawN(); }; }); };
+      $$('[data-tk]').forEach(function (b) { b.onclick = function () { var k = b.dataset.tk;
+        if (k === 'ck') { if (tv[0] == null || tv[1] == null) { PV.info('Fill both boxes.'); return; } finish(tv[0] === it.t && tv[1] === it.o, tv[0] + ' tens ' + tv[1] + ' ones', b, it.why); return; }
+        tv[tat] = +k; if (tat === 0) tat = 1; drawN(); }; });
+      drawN(); return;
     }
     if (it.kind === 'pay') {   /* make an amount: tap coins from the bank into the tray; tap a coin in the tray to take it back */
       var tray = [];

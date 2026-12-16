@@ -20,6 +20,10 @@ Session: session_01RmCu9o2AUsN3KcDJWCEzwr, took 2L0 2026-12-16 (PROMPT-V4; was R
 5. `g1-math/tens2` Tens and ones (MATH.PV.L02.01). Zeidy's figs; work mat trays + ones; one order starts with 12 loose figs (trade).
 All five: Done at 1366 (3 stars) and 390 with misses (0 fails); audit: every rule but the independent review; MISTAKES walked (new 3f: check's first item never the kind the mixed review ends with).
 
+## Batch L1-MATH-B (building while L1-MATH-A is reviewed; not queued until A passes and its notes are fixed)
+6. `g1-math/tens3` Fill in the tens and ones (MATH.PV.L02.01). Abba's bakery rolls (g1-hop art). New stage kind `tno` (pv.js + pv.css `.tno/.tnb/.tnk`, robot line in g2-math-pv.js): ___ tens ___ ones boxes. Done at 1366 and 390, 0 fails.
+7-10 next: "Two-digit numbers in expanded form (40 + 7)", "Add whole tens and ones (30 + 6)", "Doubles and doubles + 1", "Place value of a digit". (The `digits` kind prints 'tens'/'ones' under the digits: a look cue for Level 1; use a pick instead.)
+
 ## Exact next step
 While L1-MATH-A waits (at most one batch waiting): review the oldest open batch in the LANES.md queue that is not mine (PROMPT-V4 section 3; write `docs/v2-gallery/reviews/<batch>-2l0.json`). When L1-MATH-A's review comes back: fix every note, ask for a re-review. Then batch L1-MATH-B from program.json Math grade "1" in order: "Fill in the tens and ones", "Two-digit numbers in expanded form (40 + 7)", "Add whole tens and ones (30 + 6)", "Doubles and doubles + 1", "Place value of a digit" (same pattern: `g1-math/<id>.js` + `.html`, add to LESSONS in `v2/tests/g2-math-pv.js`, half.js line if the game has the rung, program.json lesson + code).
 
