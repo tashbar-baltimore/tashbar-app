@@ -193,6 +193,7 @@ const CAMP_PORT = [0.2, 6.2, 0, 0.2, -3.2, -10];   /* My Camp on a phone: the ca
 const CAMV = [[-3.5, 4.8, 4, 5.5, 0, -11], [0, 12, 12, -1, -3.5, 1]];   /* test hook: MD3.R.endCam = [...] tries another */
 /* ---------------- the frame ---------------- */
 const laneOf = (x) => (x < -LANE / 2 ? 0 : x > LANE / 2 ? 2 : 1);
+export function hintRight(w) { const r = w && w.doors.find((d) => d.right); if (r) r.hint = 1; return r; }
 export function curWall() { return R.walls.find((w) => !w.cleared && w.z < P.z + 1); }
 export function update(dt) {
   R.t += dt; const H0 = R.hooks;
@@ -276,6 +277,8 @@ export function shake(k) { if (!R.reduce) R.shake = Math.max(R.shake, k); }
 function bump(w, d) { P.fall = 0.7; P.fallWall = null; P.knock = 8; shake(0.45); AU.thud(); sandPuff(new THREE.Vector3(P.x, 0.4, w.z + WT / 2 + 0.6), 12); if (d) d.thud = 0.4; }
 function doorsTick(dt) {
   R.walls.forEach((w) => { w.doors.forEach((d) => {
+    /* 2.0: after a miss the right door glows, so his second try teaches the answer */
+    if (d.hint && d.faceMat && !w.cleared) { const k = 0.55 + 0.45 * Math.sin(R.t * 6); d.faceMat.emissive.setRGB(0.6 * k, 0.42 * k, 0.1 * k); if (d.nglow && !d.blaze) d.nglow.material.opacity = 0.6 + 0.4 * k; }
     if (w.style) { const lx = LANES[d.lane]; d.slot.position.x = lx; if (d.sink) d.slot.position.y = lerp(d.slot.position.y, -10.5, 1 - Math.exp(-dt * 2.2));
       if (d.droop && d.door) d.door.rotation.x = lerp(d.door.rotation.x, 0.9, dt * 4); if (d.wave && d.door) { d.wave += dt; d.door.rotation.y = Math.sin(d.wave * 9) * 0.35 * Math.max(0, 1.5 - d.wave); d.faceMat.emissive.setRGB(0.5 * Math.max(0, 1 - d.wave), 0.35 * Math.max(0, 1 - d.wave), 0.1 * Math.max(0, 1 - d.wave)); }
       if (d.shut && !d.dim) { d.dim = true; d.faceMat.color.set(0x7a6656); } return; }
