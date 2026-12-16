@@ -189,7 +189,7 @@ function hint() {
 }
 function howTo(it) {
   const h = HP.howTo(it); W.pause(true);
-  const w = $('#why'); w.hidden = false;
+  const w = $('#why'); w.hidden = false; w.className = 'sl-why';
   w.innerHTML = '<h3>How to do it</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="sl-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
   S.speak(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; W.pause(false); };
 }
@@ -239,7 +239,7 @@ function passed(ok) {
   const it = cur; if (!it) return;
   if (ok) {
     if (!it.again) { R.right++; R.answers.push(1); } R.asked += it.again ? 0 : 1;
-    R.streak++; R.best = Math.max(R.best, R.streak); P.poles++;
+    if (!it.again) { R.streak++; R.best = Math.max(R.best, R.streak); } P.poles++;   /* a gate that comes back is not counted in a row (the chip does not count it either: review 2) */
     SFX.pole(); S.right(spot()); setTimeout(hud, 460);
     const need = has('wax') ? 4 : 5;
     if (R.streak === need) { W.tuck(true); SFX.wind(true, 0.09); S.banner('<b>Tuck!</b> ' + need + ' clean in a row'); if (has('lanterns')) SFX.bells(); }
@@ -252,10 +252,12 @@ function passed(ok) {
       const L = B.level(it.lv), others = L.items.map((x, i) => i).filter(i => i !== it.i), j = others.length ? others[Math.floor(Math.random() * others.length)] : it.i;
       R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) });
     }
-    const h = HP.howTo(it), w = $('#why'); w.hidden = false;
-    w.innerHTML = '<div class="sl-whyrow">' + guide([], 'tiny') + '<div><h3>' + HP.missSay(it, it.right).replace(/^./, c => c.toUpperCase()) + '</h3>' + HP.why(it, it.right) +
-      '<p class="sl-rem"><b>Remember:</b> ' + esc(h.steps[h.steps.length - 1] || '') + '</p></div></div>' + go('Ski on', 'skion');
-    S.speak(HP.missSay(it, it.right) + ' ' + (h.steps[h.steps.length - 1] || ''));
+    const h = HP.howTo(it), w = $('#why'); w.hidden = false; w.className = 'sl-why miss';
+    const rem = HP.remember(it, it.right);   /* his gate crossed out beside the right one (review 2), the sounds, the real rule */
+    w.innerHTML = '<div class="sl-whyrow">' + guide([], 'tiny') + '<div><h3>' + HP.missSay(it, it.right).replace(/^./, c => c.toUpperCase()) + '</h3>' +
+      '<div class="sl-pair"><span class="sl-mine"><small>You skied</small><s>' + esc(it.chosen) + '</s></span><span class="sl-good"><small>The right gate</small><b>' + esc(it.right) + '</b></span></div>' + HP.why(it, it.right) +
+      '<p class="sl-rem"><b>Remember:</b> ' + esc(rem) + '</p></div></div>' + go('Ski on', 'skion');
+    S.speak(HP.missSay(it, it.right) + ' ' + rem);
     const run = R; let gone = false; const on = () => { if (gone || R !== run) return; gone = true; next(); };
     $('#skion').onclick = on; setTimeout(on, 5200);
     tag();

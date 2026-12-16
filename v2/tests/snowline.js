@@ -30,7 +30,7 @@ module.exports = async function (browser) {
       if (it.gates.indexOf(a) < 0) bad.push(l.id + '#' + i + ' key not on a gate');
       if (new Set(it.gates).size !== it.gates.length || it.gates.length < 2 || it.gates.length > 3) bad.push(l.id + '#' + i + ' gates ' + it.gates.join('/'));
       if (!B.judge(l.id, i, a).ok || B.judge(l.id, i, it.gates.find(g => g !== a)).ok) bad.push(l.id + '#' + i + ' judge');
-      const p = H.prompt(it), h = H.howTo(it); if (!p.say || !p.html || !H.why(it, a) || !H.missSay(it, a) || !h.steps.length) bad.push(l.id + '#' + i + ' help');
+      const p = H.prompt(it), h = H.howTo(it); if (!p.say || !p.html || typeof H.why(it, a) !== 'string' || !H.remember(it, a) || !H.missSay(it, a) || !h.steps.length) bad.push(l.id + '#' + i + ' help');
       if ('right' in it || 'key' in it) bad.push(l.id + '#' + i + ' the screen item holds the key'); });
   });
   /* the WHY teaches the lesson's rule: chop's sound line matches its key; L3 keeps the y after a vowel; a sound line only where it is sure */

@@ -13,7 +13,8 @@ const BLOCK = {   /* 'WS3:fit:word' -> reason (answer-key review 1, 2026-12-16) 
   'WS1:fit:six': 'bad also fits', 'WS4:fit:cape': 'cap also fits', 'WS9:fit:catch': 'bring also fits', 'WS10:fit:shred': 'scrape and split also fit',
   'WS14:fit:leaf': 'bee also fits', 'WS12:fit:cry': 'lie also fits', 'WS10:fit:scratch': 'decoy reads oddly',
   'WS11:rhyme:hay': 'weigh also rhymes', 'WS12:rhyme:cry': 'tie also rhymes', 'WS12:rhyme:tie': 'try also rhymes', 'WS13:rhyme:grow': 'toe also rhymes',
-  'WS6:rhyme:box': 'its word is sox', 'WS14:sort:we': 'we is plain e, no gate for it'
+  'WS6:rhyme:box': 'its word is sox', 'WS14:sort:we': 'we is plain e, no gate for it',
+  'WS1:fit:if': 'reads oddly after the cold sentence (review 2)', 'WS4:fit:cap': 'cape nearly fits (review 2)', 'WS14:fit:we': 'starts the sentence: the gate would need a capital (review 2)'
 };
 const NOTWORD = { sox: 'not the usual spelling of socks', joe: 'a name, not a word' };   /* never a gate, never asked */
 /* the skill code of each unit is the one the lesson seat wrote in the skill map (docs/v2-all/program/program.json): one code joins both halves */
@@ -53,7 +54,8 @@ units.forEach(({ n, U }) => {
     if (dd.length === 2) items.push(['fit', s.replace('___', '_'), w].concat(dd)); });
   /* rhyme: her rhymes (a word, the rhymes, the words that do not) */
   (U.RHY || []).forEach((r) => { const rt = clean(r[1][0]), wr = (r[2] || []).map(clean).slice(0, 2); if (!rt || !clean(r[0]) || wr.length < 2 || skip('rhyme', rt)) return; items.push(['rhyme', clean(r[0]), rt].concat(wr)); });
-  const ex = U.teach && U.teach[0] ? String(U.teach[0].end).replace(/<[^>]+>/g, '') : '';
+  const EX = { 1: 'Short a: cat. Short i: sit.', 3: 'gr is an r-blend: grab. st is an s-blend: stop. fl is an l-blend: flag.' };   /* review 2: the lesson's first example did not help him sort */
+  const ex = EX[n] || (U.teach && U.teach[0] ? String(U.teach[0].end).replace(/<[^>]+>/g, '') : '');
   rows.push({ id, n, ch: CH(n), skill: codeOf(n), lesson: 'g2-words/ws' + n, name: String(U.skill).replace(/^I can spell /, '').replace(/^words with /, '').replace(/\.$/, ''),
     rule: String(U.sortHint || '').replace(/<[^>]+>/g, ''), sortSay: String(U.sortSay || 'Which sound?'), example: ex, items });
 });

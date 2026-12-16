@@ -19,7 +19,7 @@
   /* a sound line is shown only where the splitter is sure: one beat (after the quiet e), and not a tricky-word level */
   function beats(w) { w = String(w).toLowerCase(); if (/[^aeiou]le$/.test(w)) return 2; w = w.replace(/([^aeiou])e$/, '$1'); return (w.replace(/^y/, '').match(/[aeiouy]+/g) || []).length; }
   function safe(w, lv) { return /^[a-z]+$/i.test(String(w)) && !/(ere$|oya|iu)/i.test(String(w)) && !/(ere$|oya|iu)/i.test(String(w)) && beats(w) === 1 && !/^(L7|K5|K6)$/.test(lv || '') && !/(ed|es)$/.test(String(w).toLowerCase()) || false; }
-  function soundLine(w) { return sounds(w).map(function (s) { return s === '(e)' ? '<span style="color:#8a94a6">e</span>' : '<b>' + esc(s) + '</b>'; }).join(' · '); }
+  function soundLine(w) { return '<span class="snd">' + sounds(w).map(function (s, i) { return s === '(e)' ? '<span style="color:#8a94a6">e</span>' : /[aeiou]/.test(s) || (i && s === 'y') ? '<b class="vw">' + esc(s) + '</b>' : '<b>' + esc(s) + '</b>'; }).join(' · ') + '</span>'; }   /* the vowel sound marked (review 2: "w-A-g, the middle sound") */
   /* the rule of each read and spell level, in the lesson's words: How to do it, the WHY and "Remember" all say it */
   var RULE = {
     A2: 'Say each sound. The vowel is short: a as in cat.', B1: 'Two letters, one sound: sh, ch, th, wh, ck.', B2: 'sh says shh. ch says ch, as in chin.',
@@ -75,7 +75,7 @@
   function lsWhy(w, a) { var v = vowelOf(w); return a === 'long' ? 'The <b>' + esc(v) + '</b> says its name, so it is long.' : 'The <b>' + esc(v) + '</b> does not say its name, so it is short.'; }
   function why(it, a) {
     var d = D(it), k = it.kind;
-    if (k === 'read' || k === 'non' || k === 'spell') return (it.chosen != null && it.gates && it.gates[it.chosen] != null && it.gates[it.chosen] !== a ? '<div>You skied <s>' + esc(it.gates[it.chosen]) + '</s>. The gate was <b>' + esc(a) + '</b>.</div>' : '<div>The gate was <b>' + esc(a) + '</b>.</div>') + (safe(a, it.lv) ? '<div>' + soundLine(a) + '</div>' : '');
+    if (k === 'read' || k === 'non' || k === 'spell') return safe(a, it.lv) ? '<div>' + soundLine(a) + '</div>' : '';   /* his gate and the right gate are shown by game.js (both kinds) */
     if (k === 'swap') return '<div>' + esc(d[1]) + ' → <b>' + esc(a) + '</b></div>' + (safe(a) ? '<div>' + soundLine(a) + '</div>' : '');
     if (k === 'ls') return '<div>' + lsWhy(d[1], a) + '</div>';
     if (k === 'chop') return '<div>' + (sounds(d[1]).filter(function (x) { return x !== '(e)'; }).length === Number(a) ? soundLine(d[1]) + ': ' : '') + '<b>' + esc(a) + ' sounds</b>.</div>';
@@ -86,7 +86,7 @@
     if (k === 'oc') return '<div><b>' + esc(d[1]) + '</b> ' + (a === 'open' ? 'ends with a vowel, so it is open. The vowel says its name.' : 'ends with a consonant, so it is closed. The vowel is short.') + '</div>';
     if (k === 'split' && String(d[1]).charAt(0) === '#') return '<div><b>' + esc(BEATS[a] || a) + '</b>: ' + esc(d[1].slice(1)) + (d[1] === '#1' ? ' beat' : ' beats') + '. Each beat has a vowel.</div>';
     if (k === 'split') return '<div><b>' + esc(a) + '</b></div><div>' + esc(splitWhy(d[1], a)) + '</div>';
-    if (k === 'sort') return '<div><b>' + esc(d[1]) + '</b>: ' + esc(a) + '.</div><div>' + esc(rule(it)) + '</div>';
+    if (k === 'sort') return safe(d[1], it.lv) ? '<div>' + soundLine(d[1]) + '</div>' : '';
     if (k === 'fit') return '<div>' + esc(d[1].replace('_', a)) + '</div>';
     if (k === 'rhyme') return '<div><b>' + esc(d[1]) + '</b> and <b>' + esc(a) + '</b> end the same.</div>';
     return '';
@@ -108,6 +108,16 @@
     if (k === 'fit') return d[1].replace('_', a);
     if (k === 'rhyme') return d[1] + ', ' + a + '.';
     return a;
+  }
+  /* "Remember" after a miss: the real rule (review 2: "Ski the gate with that sound" is not a rule) */
+  var SHORTEX = { a: 'cat', e: 'pet', i: 'sit', o: 'pot', u: 'cub' };
+  function remember(it, a) {
+    var k = it.kind, m = /^short ([aeiou])$/.exec(String(a)), l = /^long ([aeiou])$/.exec(String(a));
+    if (k === 'sort' && m) return m[1] + ' in the middle of a short word says /' + m[1] + '/, as in ' + SHORTEX[m[1]] + '.';
+    if (k === 'sort' && l) return 'Long ' + l[1] + ' says its name.';
+    if (k === 'fit') return 'Try each word in the gap. Pick the one that makes sense.';
+    if (k === 'rhyme') return 'Rhymes end the same: bag, wag.';
+    return rule(it);
   }
   function howTo(it) {
     var d = D(it), k = it.kind, w = String(d[1]), a = it.gates.indexOf('zat') >= 0 ? 'zat' : '';
@@ -150,5 +160,5 @@
     K7: ['phone: ph says f.', 'graph: ph says f.'], L1: ['make + ing: drop the e. making.', 'ride + ing: drop the e. riding.'], L2: ['run + ing: short u, so double the n. running.', 'stop + ed: short o, so double the p. stopped.'],
     L3: ['cry + es: the y turns to i. cries.', 'play + ed: a vowel before y. Keep the y. played.'], L6: ['night: igh says i. Picture the word you know.', 'cloud: ou says ow. Picture the word you know.']
   };
-  window.SNOWHELP = { prompt: prompt, why: why, missSay: missSay, howTo: howTo, sounds: sounds, safe: safe, rule: rule, said: said, BEATS: BEATS, esc: esc };
+  window.SNOWHELP = { prompt: prompt, why: why, missSay: missSay, remember: remember, howTo: howTo, sounds: sounds, safe: safe, rule: rule, said: said, BEATS: BEATS, esc: esc };
 })();
