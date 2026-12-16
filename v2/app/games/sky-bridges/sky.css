@@ -67,3 +67,22 @@ body.st{background:#cfe8fb;overflow:hidden;height:100vh}
 }
 @media (prefers-reduced-motion:reduce){.sk-isl.here ellipse,.sk-banner.on{animation:none}}
 .sk-slot.sk-fixing{border-bottom-color:#2e9e4f}
+/* "Who's right?": two painted friends, each calling a length; "Pick the beam": three beams on the cart; the storm run's fuse */
+.sk-who{display:flex;gap:18px;justify-content:center;align-items:flex-end}
+.sk-friend{display:flex;align-items:flex-end;gap:6px;border:0;background:#fff;border-radius:22px;padding:6px 16px 8px 8px;box-shadow:0 5px 0 #b9d3ea;cursor:pointer;font:inherit;min-height:120px;transition:transform .15s}
+.sk-friend img{height:116px;width:auto;display:block;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+.sk-says{position:relative;align-self:center;background:#fff8e6;border:3px solid #f2b433;border-radius:18px;padding:6px 14px;font-size:22px;font-weight:800;color:#5a3a10;white-space:nowrap}
+.sk-says b{font-size:40px;color:#1d2b3a;margin-left:4px}
+.sk-friend:hover,.sk-beam:hover{transform:translateY(-4px)}.sk-friend.on,.sk-beam.on{transform:scale(1.06)}
+.sk-pick{display:flex;gap:16px;justify-content:center}
+.sk-beam{min-width:150px;height:84px;border:0;border-radius:14px;cursor:pointer;font:inherit;color:#fff;box-shadow:0 6px 0 #7a5020,inset 0 -8px 0 rgba(0,0,0,.12);
+  background:repeating-linear-gradient(90deg,#c98d4a 0 26px,#a86d32 26px 30px);position:relative;transition:transform .15s}
+.sk-beam b{font-size:44px;font-weight:900;text-shadow:0 3px 0 rgba(60,30,0,.55)}
+.sk-beam::before,.sk-beam::after{content:'';position:absolute;top:10px;bottom:10px;width:7px;background:#e8d3a8;border-radius:4px}.sk-beam::before{left:18px}.sk-beam::after{right:18px}
+.sk-friend.ok,.sk-beam.ok{outline:5px solid #2e9e4f}.sk-friend.no,.sk-beam.no{outline:5px solid #c8442f}
+.sk-fuse{height:14px;border-radius:999px;background:rgba(60,40,20,.25);margin:6px 10px 0;overflow:hidden;box-shadow:inset 0 2px 3px rgba(0,0,0,.25)}
+.sk-fuse i{display:block;height:100%;background:linear-gradient(90deg,#ff3a1a,#ffb020 70%,#fff3a0);border-radius:999px;transform-origin:left;animation:sk-burn linear forwards}
+.sk-fuse.out{background:#c8442f}@keyframes sk-burn{to{transform:scaleX(0)}}
+@media (max-width:700px){.sk-friend{padding:4px 8px 6px 4px;min-height:96px}.sk-friend img{height:90px}.sk-says{font-size:15px;padding:4px 8px}.sk-says b{font-size:30px}.sk-who{gap:8px}
+  .sk-beam{min-width:96px;height:72px}.sk-beam b{font-size:34px}.sk-pick{gap:8px}}
+@media (prefers-reduced-motion:reduce){.sk-fuse i{animation:none}}
