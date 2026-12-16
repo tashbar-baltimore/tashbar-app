@@ -1,8 +1,12 @@
 /* v2/app/stage/stage.css: THE LESSON STAGE for every 2.0 lesson (HoS 2026-12-14, docs/LESSON-STAGE.md section 2).
    Ported from the tested FX stage in docs/extras/review-room/index.html. Lessons never restyle it. */
 :root{--st-ink:#2b1d10;--st-gold:#f7c948;--st-gold2:#d99a00;--st-ok:#2e9e4f;--st-no:#c8442f}
+/* HoS 2026-12-16: "the basic circle A with the line, circle G with the line", not the curly a and g many boys
+   find hard to recognize. Andika (SIL, made for beginning readers, OFL: lib/fonts/ANDIKA-OFL.txt) has the simple a and g. */
+@font-face{font-family:"Andika";font-weight:400;font-display:swap;src:url(../lib/fonts/andika-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Andika";font-weight:700 900;font-display:swap;src:url(../lib/fonts/andika-latin-700-normal.woff2) format("woff2")}
 *{box-sizing:border-box}
-body.st{margin:0;min-height:100vh;font-family:"Nunito","Trebuchet MS",system-ui,sans-serif;color:var(--st-ink);background:#4a2f1a radial-gradient(circle at 30% 0,#7a4f2c,#3a2414 70%)}
+body.st{margin:0;min-height:100vh;font-family:"Andika","Trebuchet MS",system-ui,sans-serif;color:var(--st-ink);background:#4a2f1a radial-gradient(circle at 30% 0,#7a4f2c,#3a2414 70%)}
 .st-hud{display:flex;gap:10px;align-items:center;max-width:1180px;margin:0 auto;padding:8px 12px 0;color:#fff}
 .st-grow{flex:1;min-width:0;display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.32);border-radius:14px;padding:5px 12px;font-size:13px}
 .st-grow b{white-space:nowrap}.st-grow span{white-space:nowrap;opacity:.9}

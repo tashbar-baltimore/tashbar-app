@@ -527,7 +527,7 @@
       var hh = null, mm = null;
       PV.show(sc, head + STAGE.say(it.say || 'What time is it?') + '<div class="ask2"><div>' + PV.clock(it.h, it.m, { ring: it.ring && !quiet }) + '</div><div>' +
         '<div class="tdig" id="td">__:__</div><p class="tlab">Hour</p><div class="tkeys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (v) { return '<button class="key" data-th="' + v + '">' + v + '</button>'; }).join('') + '</div>' +
-        '<p class="tlab">Minutes</p><div class="tkeys">' + [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55].map(function (v) { return '<button class="key" data-tm="' + v + '">' + ('0' + v).slice(-2) + '</button>'; }).join('') + '</div>' +
+        '<p class="tlab">Minutes</p><div class="tkeys">' + (it.mins || [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]).map(function (v) { return '<button class="key" data-tm="' + v + '">' + ('0' + v).slice(-2) + '</button>'; }).join('') + '</div>' +
         '<div style="text-align:right;margin-top:8px"><button class="trade" id="tck" style="font-size:22px;padding:12px 26px">Check</button></div></div></div>');
       var drawD = function () { $('#td').innerHTML = (hh == null ? '__' : hh) + ':' + (mm == null ? '__' : ('0' + mm).slice(-2)); };
       $$('[data-th]').forEach(function (b) { b.onclick = function () { hh = +b.dataset.th; $$('[data-th]').forEach(function (x) { x.classList.toggle('on', x === b); }); drawD(); }; });
@@ -538,7 +538,7 @@
     if (it.kind === 'tset') {   /* set the clock: move the hands to a time */
       var ch = it.sh || 12, cm = it.sm || 0;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div id="ck"></div><div>' +
-        '<div class="tset"><b>Minute hand</b><button class="trade" data-mv="-5">− 5 min</button><button class="trade" data-mv="5">+ 5 min</button></div>' +
+        '<div class="tset"><b>Minute hand</b><button class="trade" data-mv="-' + (it.step || 5) + '">− ' + (it.step || 5) + ' min</button><button class="trade" data-mv="' + (it.step || 5) + '">+ ' + (it.step || 5) + ' min</button></div>' +
         '<div class="tset"><b>Hour hand</b><button class="trade" data-hv="-1">− 1 hour</button><button class="trade" data-hv="1">+ 1 hour</button></div>' +
         '<div style="text-align:right;margin-top:12px"><button class="trade" id="tck" style="font-size:22px;padding:12px 26px">Check</button></div></div></div>');
       var drawC = function () { $('#ck').innerHTML = PV.clock(ch, cm, { ring: !quiet && !it.noRing }); };

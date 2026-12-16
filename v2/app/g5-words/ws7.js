@@ -29,7 +29,7 @@ hook: { label: 'Kugel', title: 'Ima peeled <em>potatoes</em> for kugel.', pic: '
 hookb: { kind: 'pick', say: 'Which plural is spelled right?', show: '<p class="spsent">Cowboys ride horses at ___.</p>', opts: ['rodeoes', 'rodeos'], right: 1, n: 'rodeos',
  why: 'rodeo has a vowel before the o, so just s: <b>rodeos</b>.', pay: 'Vowel + o: just s!' },
 teach: [
- { label: 'o + es', title: 'Watch me spell <em>potatoes</em>.', parts: ['potato', 'es'], notes: ['One: <b>potato</b>. A consonant, t, before the o.', 'So add <b>es</b>.'], end: 'potato + es: potatoes.' },
+ { label: 'o + es', title: 'Watch me spell <em>potatoes</em>.', parts: ['potato', 'es'], notes: ['One: <b>potato</b>. A consonant, t, before the o.', 'So here we add <b>es</b>.'], end: 'potato + es: potatoes. (pianos and photos just add s.)' },
  { label: 'x + es', title: 'Now <em>taxes</em>.', parts: ['tax', 'es'], notes: ['One: <b>tax</b>. It ends in x.', 'After s, x, ch or sh, add <b>es</b>.'], end: 'tax + es: taxes.' },
  { label: 'ies', title: 'Now <em>possibilities</em>.', parts: ['possibilit', 'i', 'es'], notes: ['One: <b>possibility</b>. A consonant, t, before the y.', 'Change y to <b>i</b>.', 'Add <b>es</b>.'], end: 'possibility → possibilities.' }
 ],

@@ -137,7 +137,18 @@
       PV.show(sc, STAGE.say(C.hook.title) + '<div class="scene"><img src="' + C.hook.pic + '" alt="' + C.hook.alt + '"><div class="side">' + C.hook.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>');
       PV.next('Let\'s see');
     } });
-    S.push({ id: 'hookb', sec: 'warm', label: C.hook.label, run: function (sc) { PV.ask(sc, C.hookb, 'learn', PV.go); } });
+    /* HoS 2026-12-16: "can a kid just tap one, and then if it's wrong, taps the other one ... How do we know that he knows it?"
+       A two-choice opening can be guessed, so it becomes "tap every word with ..." from up to 6 of the unit's words
+       (up to 3 right, 3 from the other bins); he must find all of them and no others. */
+    var hookAsk = function () {
+      var hb = C.hookb, G = C.groups || [];
+      if (!hb || hb.kind !== 'pick' || (hb.opts || []).length > 2 || G.length < 2) return hb;
+      var g = G.filter(function (x) { return x.words.indexOf(hb.n) >= 0; })[0] || G[0];
+      var yes = shuffle(g.words).slice(0, 3), no = shuffle([].concat.apply([], G.filter(function (x) { return x !== g; }).map(function (x) { return x.words; }))).slice(0, 3);
+      return { kind: 'findall', say: 'Tap every word with ' + g.tap + '.', show: hb.show || '', cards: shuffle(yes.concat(no)), find: yes,
+        why: yes.join(', ') + (yes.length === 1 ? ' has ' : ' have ') + g.tap + '.', n: hb.n, pay: 'You found every one!' };
+    };
+    S.push({ id: 'hookb', sec: 'warm', label: C.hook.label, run: function (sc) { PV.ask(sc, hookAsk(), 'learn', PV.go); } });
     C.warm.forEach(function (p, i) { S.push({ id: 'review' + (i + 1), sec: 'warm', label: 'Warm-up', run: function (sc) {
       PV.ask(sc, BOX({ kind: 'spell', n: p[0], say: 'Warm-up from last week! Spell it.', hear: p[0] + '. ' + p[1] + ' ' + p[0] + '.', why: spellWhy(p[0]), short: 'Spell "' + p[0] + '"', pay: 'You remember ' + p[0] + '!' }), 'learn', PV.go); } }); });
     var boxes = function (sc, t) {
