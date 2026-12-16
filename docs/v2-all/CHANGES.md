@@ -31,13 +31,10 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - `v2/app/stage/pv.js` + `pv.css`: when a lesson passes `builds` to `PV.run`, the first screen shows "Builds on: ..." beside the "Today: I can ..." line (RULES.md NEVER BEND 3). Lessons that pass no `builds` look the same as before.
 - `v2/app/g2-words/ws-unit.js` (also used by g4-words, g5-words): passes `builds`; every fill-in-the-blank says the word first (a blank alone can fit two words); both "Fix it" spells use extra boxes, so the boxes never give away the length.
 
-<<<<<<< HEAD
-## 2026-12-16 REV2: the rules check counts builds on the mat (v2/tests/g2-math-pv.js)
-- The step count for the big hands-on moment counted only `PV.ask` items, so a big moment built with `PV.mat` (pack 3-4 orders) showed "1 step". Each new `PV.mat` outside an ask now counts once under its screen (a mat inside an ask was already counted as that ask). Wrong tries are not counted (the audit run has no misses). pv2 and pv4 now meet every rule; every math lesson whose big moment uses the mat shows its real count at its next STDAUDIT run.
-- Test robot: a wrong "stretch" slip never repeats a tile (565 broke the 390 run of pv2: the robot planned 5 + 60 + 5 and stuck); a boy can always clear a part by tapping it.
-=======
 ## 2026-12-16 (seat 2L, session_012aQwm39Dp3x5v1Hp8qA3vY): Builds on, no emojis, big-moment steps counted
 - Every Math lesson (g2, g3, g4: 50 lessons) now passes `builds` to `PV.run`, so its first screen shows "Builds on: ..." in kid words (RULES.md NEVER BEND 3, MISTAKES 15). They showed none before.
 - Emojis taken out of the Math lessons (the at-home line, order slips; MISTAKES 10). The engine's hint bulb is untouched.
 - `v2/tests/g2-math-pv.js` (rules-check count): a big moment built on the work mat (`PV.mat`: pack a truck or van, then Send) now counts one step per mat, like one question. Before, a mat counted 0, so 5 different trucks showed "1 step". Mats inside a question are not counted twice.
->>>>>>> a6499a41a9f68281add6b62f1cf1ee5563e862b5
+
+## 2026-12-16 REV2 (session_0185JPkwjujQZgcuURgNaXNs): test robot
+- Test robot: a wrong "stretch" slip never repeats a tile (565 broke the 390 run of pv2: the robot planned 5 + 60 + 5 and stuck); a boy can always clear a part by tapping it.

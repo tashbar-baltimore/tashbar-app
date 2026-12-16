@@ -20,15 +20,9 @@ module.exports = async function (browser) {
       /* STANDARD count (docs/v2-gallery/STANDARD.md; read by docs/v2-all/program/audit.py when STDAUDIT names a file): answered items per screen, ladder levels, check size, pictures */
       window.__aud = { ask: {}, levels: null, check: null, pics: {}, words: {} };
       document.addEventListener('DOMContentLoaded', () => { const P = window.PV; if (!P || !P.ask) return; const A = window.__aud;
-<<<<<<< HEAD
-        const ask = P.ask; P.ask = function (sc, it, mode) { const id = mode === 'check' ? 'check' : ((window.__pv || {}).id || '?'); A.ask[id] = (A.ask[id] || 0) + 1; A.inAsk = 1; try { return ask.apply(this, arguments); } finally { A.inAsk = 0; } };
-        /* a build on the mat (PV.mat, used by most big moments) is a step too: count each new mat once, under its screen (a mat inside an ask is already counted as that ask) (REV2 2026-12-16; it was never counted) */
-        const mat = P.mat; if (mat) P.mat = function () { if (A.inAsk) return mat.apply(this, arguments); const id = (window.__pv || {}).id || '?'; A.ask[id] = (A.ask[id] || 0) + 1; return mat.apply(this, arguments); };
-=======
         const ask = P.ask; P.ask = function (sc, it, mode) { const id = mode === 'check' ? 'check' : ((window.__pv || {}).id || '?'); A.ask[id] = (A.ask[id] || 0) + 1; A._in = 1; try { return ask.apply(this, arguments); } finally { A._in = 0; } };
         /* a big moment built on the work mat (pack a truck, then Send) is one step per mat, like one question */
         const mat = P.mat; P.mat = function () { const id = (window.__pv || {}).id || '?'; if (!A._in && /^big/.test(id)) A.ask[id] = (A.ask[id] || 0) + 1; return mat.apply(this, arguments); };
->>>>>>> a6499a41a9f68281add6b62f1cf1ee5563e862b5
         const lad = P.ladder; P.ladder = function (sc, lv) { A.levels = lv.map(l => l.n); return lad.apply(this, arguments); };
         const ck = P.check; P.check = function (sc, mk, done) { const make = mk; return ck.call(this, sc, function () { const s = make(); if (A.check == null) A.check = s.length; return s; }, done); }; }); });   /* the game handoff has its own test (v2/tests/half.js) */
     await pg.route('**/*', r => { const u = new URL(r.request().url());

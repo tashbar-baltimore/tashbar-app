@@ -48,3 +48,4 @@
   1. Big moments one step short: pv1 and sub1 need a 4th, different order (a cascade; a gift that leaves 0 ones); pv3's van is 4 taps on one screen (one load per screen, or STAGE.item per load).
   2. pv4 "What happened?" is a plain 4-choice pick in practice and the check: show it on the mat or type the jump.
   3. Emojis on the slips, the van, the phone and the at-home line in every g2-math lesson (MISTAKES 10): fix once in the stage; sub1 hookb asks today's skill before teaching (look-only).
+- (REV2 note, same day) The emoji point is already done by seat 2L (CHANGES.md), and 2L's counter for builds on the mat is the one kept; the review's other points stand.
