@@ -1,0 +1,220 @@
+{
+ "reviewer": "independent (did not build it): session_0185JPkwjujQZgcuURgNaXNs, seat REV3",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "note": "WS-G4-D (1L2): g4-words/ws19-ws23. Played to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails. Every pile, rhyme, note fix and blank checked by hand: 1 wrong answer (ws19: the rhyme card 'wound'). All five Needs work: builds missing; ws19, 20, 21, 23 look-only sorts (ws22's long-or-short sort is good); ws21, 22, 23 call rule-following words heart words.",
+ "lessons": {
+  "g4-words/ws19": {
+   "scores": {
+    "skill": 2,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 2,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 1,
+   "minutes": "about 15",
+   "wrong_answers": [
+    "Rhyme set 'round' (Level 1 and the spelling test, when picked): 'wound' is keyed as rhyming, but wound the injury does not rhyme; a boy who reads it that way is marked wrong."
+   ],
+   "answers_checked": "All 13 words in the right pile (oi, oy / ou / ow). Rhyme sets boy, boil, down, proud right; decoys off. Note: 6 mistakes, each fix right. What went wrong (town: ow before n) is right.",
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15).",
+    "Only part of her word list for this unit is in ('added, same pattern, until the full list is in'); waits on her book."
+   ],
+   "change": [
+    "Rhyme 'round': the key says wound rhymes, but with no sentence most boys read wound as the injury (/woond/), which does not rhyme, and are marked wrong. Use found instead, or show 'wound (the clock)' on the card.",
+    "Look-only task (CLAUDE.md 'no label tasks he can do by looks alone'; MISTAKES 7b): the Together sort, 3 of the 4 Level 1 items and the test sort put the PRINTED word in a pile named after its own letters ('Look at the vowel team'). Blank the part on the card (p__nd, fr__n) and say the word, so he must remember the spelling. ws22 shows the way: its long-or-short sort cannot be done by looks.",
+    "Rule needs 'most': 'ow before just n or l' breaks on noun and foul (teach 3 and the oops answer say it as always)."
+   ],
+   "upgrade": [
+    "The coin-in-the-tzedakah-box note is warm and fits the picture."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (I do, we do); the words then need repetition, which the word wall and ladder give."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Good note; look-only middle; one rhyme card marks a right reading wrong."
+   },
+   "ready": false
+  },
+  "g4-words/ws20": {
+   "scores": {
+    "skill": 2,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 2,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "All 12 words in the right pile (aw / augh, ough / a before l). All 5 rhyme sets right (saw: straw, draw; ball: small, tall; taught: caught, fought; walk: stalk, talk; salt: halt, malt); decoys off. Note: 6 mistakes (cawt, aw for awe, tawt, smal, cof, tawking), each fix right. What went wrong (aw at the end) is right; bought and thought are real heart words.",
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15).",
+    "Only part of her word list for this unit is in ('added, same pattern, until the full list is in'); waits on her book."
+   ],
+   "change": [
+    "Look-only task (CLAUDE.md 'no label tasks he can do by looks alone'; MISTAKES 7b): the Together sort, 3 of the 4 Level 1 items and the test sort put the PRINTED word in a pile named after its own letters ('Look: aw, augh, ough, or a with l?'). Blank the part on the card (str__, c____t) and say the word, so he must remember the spelling. ws22 shows the way: its long-or-short sort cannot be done by looks.",
+    "Teach 2 (caught) and the who (fought) are the two hardest spellings; add 'ough or augh? learn each: caught, taught (augh); fought, bought, thought (ough)' as one line so he has a way to remember.",
+    "The note's 'Everyone stood in aw' uses aw (a real word) for awe; fine, but the fix screen should say why (awe = wonder)."
+   ],
+   "upgrade": [
+    "The ball-field note picture fits the story."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (I do, we do); the words then need repetition, which the word wall and ladder give."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Fair note, a real picture; look-only middle."
+   },
+   "ready": false
+  },
+  "g4-words/ws21": {
+   "scores": {
+    "skill": 2,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 2,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "All 12 words in the right pile (double letter / two different). All 5 rhyme sets right (drummer: summer, plumber; soggy: foggy, froggy; scanner: planner, manner; hollow: swallow, follow; fantastic: plastic, elastic); decoys off. Note: 6 mistakes, each fix right. What went wrong (welcome: one l) is right.",
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15).",
+    "Only part of her word list for this unit is in ('added, same pattern, until the full list is in'); waits on her book."
+   ],
+   "change": [
+    "Look-only task (CLAUDE.md 'no label tasks he can do by looks alone'; MISTAKES 7b): the Together sort, 3 of the 4 Level 1 items and the test sort put the PRINTED word in a pile named after its own letters ('Sort by the middle letters'). Blank the part on the card (su__er, ba__et) and say the word, so he must remember the spelling. ws22 shows the way: its long-or-short sort cannot be done by looks.",
+    "False label (MISTAKES 1): until, button and rabbit are listed as heart words, so the How-to box tells him 'rabbit is a heart word: it does not follow the rules', but each follows this unit's own closed-syllable rule (un · til, but · ton, rab · bit). Move them to the review words, or pick real heart words.",
+    "The sort hint 'Clap it. One sound or two in the middle?' is the right thinking; on blanked cards it becomes the task (he hears 'summer', sees su__er, picks m or mm)."
+   ],
+   "upgrade": [
+    "The picnic note and the blossom picture match."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (I do, we do); the words then need repetition, which the word wall and ladder give."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Good note and picture; look-only middle."
+   },
+   "ready": false
+  },
+  "g4-words/ws22": {
+   "scores": {
+    "skill": 2,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "All 13 sort words in the right pile (open: famous, bison, clover, tiger, paper, robot, music, pilot, spider; closed: cabin, planet, river, visit). All 5 rhyme sets right (vapor: paper, caper; inside: beside, decide; over: clover, rover; shiver: river, liver; in: begin, spin); decoys off. Note: 6 mistakes, each fix right. What went wrong (planet: one n) is right; teach 2 (try long first, then close it) is right.",
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15).",
+    "Only part of her word list for this unit is in ('added, same pattern, until the full list is in'); waits on her book."
+   ],
+   "change": [
+    "False label (MISTAKES 1): open and even are listed as heart words, so the How-to box tells him 'open is a heart word: it does not follow the rules', but they are open syllables (o · pen, e · ven), exactly this unit's rule; lemon is a closed one (lem · on). Move them to the review words, or pick real heart words.",
+    "demand: its clue 'a strong need or ask' is the noun, but its sentence is the verb ('The coach will demand that we try hard'); make the clue 'to ask for strongly'.",
+    "beside, demand, begin and decide (be-, de-) never come up in the sort or Level 1; add a third pile or a 'Tap the open first part' item so the be-/de- rule is practised, not only taught."
+   ],
+   "upgrade": [
+    "The long-or-short sort is the best sort in this run of units: it cannot be done by looks."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (I do, we do); the words then need repetition, which the word wall and ladder give."
+   },
+   "appeal": {
+    "score": 4,
+    "why": "A thinking sort, the beaver-in-clover note and picture match."
+   },
+   "ready": false
+  },
+  "g4-words/ws23": {
+   "scores": {
+    "skill": 2,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 2,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "All 12 words in the right pile (ai / ee, ea / oa). All 5 rhyme sets right (rain: brain, train; seed: speed, need; oak: croak, soak; meal: reveal, real; boast: toast, coast); decoys off. Note: 6 mistakes, each fix right. What went wrong (speed: ee) is right; great and break are real heart words.",
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15).",
+    "Only part of her word list for this unit is in ('added, same pattern, until the full list is in'); waits on her book."
+   ],
+   "change": [
+    "Look-only task (CLAUDE.md 'no label tasks he can do by looks alone'; MISTAKES 7b): the Together sort, 3 of the 4 Level 1 items and the test sort put the PRINTED word in a pile named after its own letters ('Find the two vowels side by side'). Blank the part on the card (br__n, cr__k) and say the word, so he must remember the spelling. ws22 shows the way: its long-or-short sort cannot be done by looks.",
+    "False label (MISTAKES 1): oatmeal are listed as heart words, so the How-to box tells him 'oatmeal is a heart word: it does not follow the rules', but it follows this unit's rule exactly (two teams: oat · meal); teach 3 even teaches it that way. Move them to the review words, or pick real heart words.",
+    "Rule needs 'most': 'Never split a team' breaks on react, create and lion; say 'most of the time' and name one."
+   ],
+   "upgrade": [
+    "The frog-and-pond note matches the bullfrog picture."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (I do, we do); the words then need repetition, which the word wall and ladder give."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Good note and picture; look-only middle."
+   },
+   "ready": false
+  }
+ }
+}
