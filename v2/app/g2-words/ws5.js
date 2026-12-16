@@ -30,22 +30,22 @@ WSU({
 }
 ],
 "SENT": {
-"pick": "Yossi likes to ___ flowers.",
+"pick": "Yossi will ___ a ripe fig from the tree.",
 "line": "Ben and Dov stand in ___ for the bus.",
 "tip": "Dip the ___ of the stick in the mud.",
 "side": "Plants grow well on this ___ of the hill.",
-"did": "I ___ my homework yesterday.",
+"did": "I ___ my math last night.",
 "fin": "A fish swims with its ___.",
-"pipe": "Water runs through the ___.",
-"mix": "I will ___ the paint colors.",
-"five": "I have ___ fingers on one hand.",
+"pipe": "Dad will fix the ___ by the sink. It drips.",
+"mix": "I will ___ the eggs in a dish.",
+"five": "Four and one make ___.",
 "hike": "We went on a long ___."
 },
 "CLUE": {
-"hike": "a long walk",
-"five": "the number after four",
-"pipe": "a metal or plastic tube",
-"mix": "to stir together",
+"hike": "a long trip up a hill",
+"five": "the sum of four and one",
+"pipe": "a long tube for gas",
+"mix": "to stir it up",
 "fin": "part of a fish"
 },
 "RHY": [
@@ -112,13 +112,13 @@ WSU({
 ],
 [
 "back",
-"Come back soon."
+"Come back home."
 ]
 ],
 "review": [
 [
 "cape",
-"The king wears a cape."
+"The king has a red cape."
 ],
 [
 "made",
@@ -142,14 +142,14 @@ WSU({
 "sortSay": "Short i or long i?",
 "sortHint": "Silent e at the end? Then i says its name.",
 "hook": {
-"label": "The paint studio",
-"title": "Avi likes to <em>mix</em> paint.",
+"label": "The art room",
+"title": "Avi likes to <em>mix</em> and make art!",
 "pic": "/pics/ws-u05-paint.webp",
 "alt": "Avi paints a long green line",
 "lines": [
 "He dips the <b>tip</b> of his brush.",
-"He paints a long <b>line</b>.",
-"Say <b>tip</b>, then <b>line</b>. Hear the i change?"
+"He makes a long <b>line</b>.",
+"<b>Tip</b> has short i. <b>Line</b> has long i."
 ]
 },
 "hookb": {
@@ -217,7 +217,7 @@ WSU({
 "who": {
 "kind": "who",
 "say": "How do you spell \"pick\"? Who's right?",
-"show": "<p class=\"spsent\">Yossi likes to ___ flowers.</p>",
+"show": "<p class=\"spsent\">Yossi will ___ a ripe fig from the tree.</p>",
 "opts": [
 {
 "name": "Dovid",
@@ -243,7 +243,7 @@ WSU({
 "who": "Avi",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "I like to paint. First, I picke my colors. Then I mixe them to make new colors. I use the tipe of my brush to make dots. Then I use the flat sid of my brush. I make a thick lin. Last, I show Abba what I dide.",
+"text": "I like to make art. First, I picke red and white. Then I mixe them to make pink. I use the tipe of my brush to make dots. Then I use the flat sid of my brush. I make a thick lin. Last, I show Abba what I dide.",
 "fix": [
 [
 "picke",
@@ -275,11 +275,11 @@ WSU({
 "say": "Dovid spelled five as fiv. Why?",
 "pic": "/pics/ws-pose-dovid-write.webp",
 "alt": "Dovid",
-"wrote": "I have <b>fiv</b> fingers on one hand.",
+"wrote": "I have <b>fiv</b> pens.",
 "opts": [
-"He forgot the silent e. Five has long i.",
+"He left out the e at the end. Five has long i.",
 "Five needs two v's.",
-"He wrote short a."
+"He put a, not i."
 ],
 "right": 0,
 "n": "silent e",

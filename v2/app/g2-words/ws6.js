@@ -30,21 +30,21 @@ WSU({
 }
 ],
 "SENT": {
-"box": "The game came in a square ___.",
-"dog": "Ron has a pet ___ and a lamb.",
-"cone": "My ice cream fell off the ___!",
-"rope": "Tie the bag with a ___.",
-"lock": "Bob used a key to ___ the door.",
+"box": "The game came in a big ___.",
+"dog": "Ron has a pet ___ that barks.",
+"cone": "A pine tree drops a ___.",
+"rope": "Grab the ___ and tug.",
+"lock": "Bob will ___ the gate.",
 "nose": "A dog has a wet ___.",
-"fox": "A ___ ran into the woods.",
-"poke": "Do not ___ the baby.",
-"pot": "Ima cooks soup in a big ___.",
+"fox": "A red ___ ran into its den.",
+"poke": "Do not ___ him with a stick.",
+"pot": "Ima has a big ___ on the stove.",
 "home": "We walk ___ after shul."
 },
 "CLUE": {
-"nose": "part of a face",
-"fox": "a wild animal",
-"poke": "push with a finger",
+"nose": "you smell with it",
+"fox": "it has red fur and digs a den",
+"poke": "jab with a stick",
 "pot": "a round, deep pan",
 "home": "the place where you live"
 },
@@ -108,11 +108,11 @@ WSU({
 "warm": [
 [
 "five",
-"I have five fingers."
+"I have five pens."
 ],
 [
 "pick",
-"I pick a flower."
+"I pick a fig."
 ]
 ],
 "review": [
@@ -136,7 +136,7 @@ WSU({
 ],
 [
 "took",
-"He took a book."
+"He took my pen."
 ]
 ],
 "sortSay": "Short o or long o?",
@@ -147,9 +147,9 @@ WSU({
 "pic": "/pics/ws-u06-dog.webp",
 "alt": "Dovid runs after his brown dog",
 "lines": [
-"His <b>dog</b> has a cold, wet <b>nose</b>.",
-"He runs <b>home</b> for his food.",
-"Say <b>dog</b>, then <b>home</b>. Hear the o change?"
+"His <b>dog</b> has a wet <b>nose</b>.",
+"He runs <b>home</b> for lunch.",
+"<b>Dog</b> has short o. <b>Home</b> has long o."
 ]
 },
 "hookb": {
@@ -275,11 +275,11 @@ WSU({
 "say": "Avi spelled cone as con. Why?",
 "pic": "/pics/ws-pose-avi-worried.webp",
 "alt": "Avi",
-"wrote": "My ice cream fell off the <b>con</b>!",
+"wrote": "A pine tree drops a <b>con</b>.",
 "opts": [
-"He forgot the silent e. Cone has long o.",
+"He left out the e at the end. Cone has long o.",
 "Cone needs two n's.",
-"He wrote short a."
+"He put short a."
 ],
 "right": 0,
 "n": "silent e",
