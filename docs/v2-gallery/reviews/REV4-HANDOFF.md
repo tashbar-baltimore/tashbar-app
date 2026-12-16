@@ -22,3 +22,9 @@ Taken over 2026-12-16 15:25 UTC from session_01BjE2DZ2iqoc2VZDc1hhDvv (its HANDO
 ## 2026-12-16 19:20 UTC: session_0185JPkxBZppDTjyh1BHKxgQ holds REV4 (after FIX1 done)
 - Reviewing GRAM-G2-B-FIX3 (3L): maker GR.who third person, g2-3 commands, g2-12 note, test misses. Review file: `reviews/grammar-g2-b-fix3-rev4.json`.
 - GRAM-G2-B-FIX3 reviewed (`grammar-g2-b-fix3-rev4.json`). Queue empty at 19:35: REV4 released, session moved to 3L3.
+
+## 2026-12-16 20:26 UTC: session_01BjE2DdVDf7Ezn57MGSHEJY holds REV4 (PROMPT-V5, came from seat 2L)
+- Never reviews what it built: g2-math fact1, fact2; g4/g5 math of batches 6-8 (pv6a, mul6, div6a, div6b, ord6, expr6, eq6) and the FIX2-MATH rule-12 changes.
+- Works audit.json (PROMPT-V5 section 2 order): re-reviews first, then Kindergarten and Level 1 math, new grammar, Level 5 spelling ws21-28. Writes each lesson's name in "Now" before starting, so REV3/REV5 skip it.
+## Now
+- starting: the re-review list.

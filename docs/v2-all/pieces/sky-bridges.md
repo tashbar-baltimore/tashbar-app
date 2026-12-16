@@ -127,3 +127,10 @@ File `docs/v2-gallery/reviews/sky-bridges-2l.json`. Check the beam now shows the
 1. **Money (must):** Fix it on a beam that fits is paid as right first time: the beam lands, "It did fit! Type its length.", he types the friend's number and gets 10 cents and keeps his streak. Make it a miss (no pay, streak breaks; "It did fit! Next time tap It fits.").
 2. After It fits on a wrong beam the WHY card says "You built 8"; name the friend ("Tzvi built 8. It was too short.").
 3. Optional: the glowing hollow shows how many planks are missing, so he can count it instead of working the fact; let the beam just fall short or stick out.
+
+## Order GAMES-SKY-2 arrived (2026-12-16): the painted people, faces and title
+All 10 pictures came to the Drive art inbox (issue #1489) and are in `art/` with catalog rows. Checked against the order: boys and men only, no text, faces truly transparent. The 7 textures came with smeared edges (not seamless as ordered): the app-ready files use the clean centre, blended so they repeat with no seam (the originals are kept as they came).
+- The people (`world.js` PAINT): shirts and tzitzis in white cotton (tinted), trousers and kippahs in grey twill (tinted), the guide's coat and hat in black wool, skin, hair (light hair uses the beard texture), the guide's beard, leather shoes.
+- The faces: the painted face sheets replace the built eyes, brows, nose and mouth; the mood picks the face (boy: happy, thinking, "oh!"; guide: warm smile, eager when he points, proud when he cheers). The guide's beard now hangs below his smile.
+- The title screen shows the title painting behind the card.
+- Also: three new Grade 1 Math map rows (MATH.OPS.L02.02, .05, .06) now name their levels (S1, A3, A7), so the map check passes.

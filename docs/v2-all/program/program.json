@@ -729,56 +729,56 @@
      },
      {
       "skill": "Suffixes",
-      "lesson": "",
+      "lesson": "/g5-words/ws21.html",
       "source": "Mrs. Khaver Words Book 5, Unit 21",
       "code": "WS.G5.U21",
       "game": "Snowline (level to add)"
      },
      {
       "skill": "Homophones",
-      "lesson": "",
+      "lesson": "/g5-words/ws22.html",
       "source": "Mrs. Khaver Words Book 5, Unit 22",
       "code": "WS.G5.U22",
       "game": "Snowline (level to add)"
      },
      {
       "skill": "Prefixes",
-      "lesson": "",
+      "lesson": "/g5-words/ws23.html",
       "source": "Mrs. Khaver Words Book 5, Unit 23",
       "code": "WS.G5.U23",
       "game": "Snowline (level to add)"
      },
      {
       "skill": "Suffixes -less and -ness",
-      "lesson": "",
+      "lesson": "/g5-words/ws24.html",
       "source": "Mrs. Khaver Words Book 5, Unit 24",
       "code": "WS.G5.U24",
       "game": "Snowline (level to add)"
      },
      {
       "skill": "Suffix -ion",
-      "lesson": "",
+      "lesson": "/g5-words/ws25.html",
       "source": "Mrs. Khaver Words Book 5, Unit 25",
       "code": "WS.G5.U25",
       "game": "Snowline (level to add)"
      },
      {
       "skill": "Words with Latin Roots",
-      "lesson": "",
+      "lesson": "/g5-words/ws26.html",
       "source": "Mrs. Khaver Words Book 5, Unit 26",
       "code": "WS.G5.U26",
       "game": "Snowline (level to add)"
      },
      {
       "skill": "Number Prefixes uni-, bi-, tri-, cent-",
-      "lesson": "",
+      "lesson": "/g5-words/ws27.html",
       "source": "Mrs. Khaver Words Book 5, Unit 27",
       "code": "WS.G5.U27",
       "game": "Snowline (level to add)"
      },
      {
       "skill": "Suffixes -ible and -able",
-      "lesson": "",
+      "lesson": "/g5-words/ws28.html",
       "source": "Mrs. Khaver Words Book 5, Unit 28",
       "code": "WS.G5.U28",
       "game": "Snowline (level to add)"
@@ -917,7 +917,7 @@
       "skill": "Add and take away within 10, mixed",
       "lesson": "/g1-math/addsub.html",
       "code": "MATH.OPS.L02.02",
-      "game": "The Sky Bridges, take-away rung",
+      "game": "The Sky Bridges, take-away rung (level S1)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
@@ -995,14 +995,14 @@
       "lesson": "/g1-math/ten.html",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md: book 1.4 adding review) and the Grade 2 practice book order (sources/math-workbooks.md: make a ten after doubles)",
       "code": "MATH.OPS.L02.05",
-      "game": "The Sky Bridges, make-ten level"
+      "game": "The Sky Bridges, make-ten level (level A3)"
      },
      {
       "skill": "Find the missing number (8 + ? = 13; take away by thinking addition)",
       "lesson": "/g1-math/miss.html",
       "source": "Grade 2 practice-book order (sources/math-workbooks.md: missing numbers, think addition), between her book 1.2 and Level 2",
       "code": "MATH.OPS.L02.06",
-      "game": "The Sky Bridges, missing-piece level"
+      "game": "The Sky Bridges, missing-piece level (level A7)"
      },
      {
       "skill": "Add three numbers (find a ten or a double first)",

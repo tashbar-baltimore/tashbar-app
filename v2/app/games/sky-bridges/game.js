@@ -68,7 +68,8 @@ function title() {
   W.reset(); W.upgrades(gear()); W.shot('title');
   const first = !P.seen;
   const lines = first ? ['The sky villages are cut off!', 'You are the bridge builder. The number you answer is how long your beam is.'] : ['Welcome back, bridge builder!', 'The villages are waiting for their road.'];
-  ui.innerHTML = '<div class="sk-title"><h1>The Sky Bridges</h1><p class="sk-sub">Your answer is your beam.</p>' + bubble(lines) +
+  /* the title painting (order GAMES-SKY-2: /pics/game-sky-title.webp) behind the title card */
+  ui.innerHTML = '<div class="sk-titlebg" style="background-image:url(/pics/game-sky-title.webp)"></div><div class="sk-title"><h1>The Sky Bridges</h1><p class="sk-sub">Your answer is your beam.</p>' + bubble(lines) +
     '<div class="sk-show">' + beamPic(3, 4) + '<span>3 + 4 = 7: a beam of 7 planks</span></div>' + go(first ? 'Start' : 'To the map') + '</div>';
   S.speak(lines.join(' '));
   $('#go').onclick = () => { P.seen = true; save(); SFX.start(); first ? start(nextLevel().id) : map(); };
