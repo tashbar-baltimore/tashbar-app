@@ -25,8 +25,8 @@
   var checkSet = function () { return [I.sign(), I.len(), I.rank(), I.most(), I.sign(), I.more()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The million-penny drive', run: function (sc) {
-    PV.show(sc, STAGE.say('The <em>million-penny drive</em> is on!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Our side: 98,450 pennies.</p><p>The other side: 102,300.</p><p>Who has more?</p></div></div>');
+    PV.show(sc, STAGE.say('Who has <em>more</em>?') + '<img src="' + PIC.scene + '" alt="' + PIC.alt + '" style="display:block;max-width:100%;max-height:150px;margin:0 auto 6px;border-radius:12px">' +
+      PV.pair([{ text: 'Our side: <b>98,450</b> pennies' }, { text: 'The other side: <b>102,300</b>' }], '98,450 has big digits. But who has more?', 'The question'));
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The million-penny drive', run: function (sc) {

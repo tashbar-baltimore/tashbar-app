@@ -24,7 +24,7 @@ CLUE: { route: 'a way to get somewhere', patience: 'waiting without getting upse
 RHY: [ ['boot', ['root', 'shoot'], ['boat', 'guest']], ['since', ['prince', 'wince'], ['sense', 'flour']], ['sour', ['flour', 'flower'], ['sore', 'knight']], ['light', ['knight', 'night'], ['late', 'weave']], ['best', ['guest', 'guessed'], ['beast', 'root']] ],
 warm: [ ['wagon', 'Pull the wagon.'], ['frozen', 'The pond is frozen.'] ],
 review: [ ['pebble', 'I found a pebble.'], ['doctor', 'The doctor checked me.'] ],
-heart: [ ["we've", 'We’ve been here before.'], ['their', 'That is their house.'], ['there', 'Put it over there.'] ],
+heart: [ ['once', 'I went there once.'], ['their', 'That is their house.'], ['there', 'Put it over there.'] ],
 sortSay: 'Sort by what the word means.', sortHint: 'Read the meaning. A person? A thing?',
 hook: { label: 'Same sound', title: 'Two words. One sound.', pic: '/pics/bowl-of-flour.webp', alt: 'A metal bowl full of flour',
  pair: [ { text: 'Ima got <b>flour</b> for the challah.', pic: '/pics/bowl-of-flour.webp', alt: 'A bowl of flour' },

@@ -10,10 +10,11 @@ say: { rancher: 'ranch + er', searcher: 'search + er', butcher: 'butch · er (le
  contest: 'con · test', desert: 'des · ert', entrance: 'en · trance', miniature: 'min · i · a · ture', disclosure: 'dis · clo · sure', picture: 'pic · ture' },
 groups: [
  { blank: 'cher$', bin: 'cher (c-h-e-r)', tap: 'the letters cher at the end', tapSay: 'Tap words that end in the letters cher.', words: ['rancher', 'searcher', 'butcher', 'stretcher'] },
- { blank: 'ture$', bin: 'ture', tap: 'the letters ture at the end', tapSay: 'Tap words that end in the letters ture.', words: ['future', 'mixture', 'feature', 'pasture', 'creature', 'lecture', 'gesture', 'nature', 'fracture', 'moisture', 'legislature'] },
- { blank: 'sure$|zure$', bin: 'sure or zure', tap: 'sure or zure at the end', tapSay: 'Tap words that end in sure or zure.', words: ['pressure', 'measure', 'pleasure', 'treasure', 'azure'] }
+ { blank: 'ture$', bin: 'ture', tap: 'the letters ture at the end', tapSay: 'Tap words that end in the letters ture.', words: ['future', 'mixture', 'feature', 'pasture', 'creature', 'lecture', 'gesture', 'nature', 'fracture', 'moisture', 'temperature'] },
+ { blank: 'sure$', bin: 'sure', tap: 'sure at the end', tapSay: 'Tap words that end in sure.', words: ['pressure', 'measure', 'pleasure', 'treasure', 'closure'] }
 ],
 SENT: {
+ closure: 'The road ___ made us late.', temperature: 'The ___ dropped at night.',
  rancher: 'The ___ rode out to check his cows.', searcher: 'A ___ found the lost hiker.', butcher: 'We buy kosher meat from the ___.', stretcher: 'They carried him on a ___.',
  future: 'He hopes to be a rebbi in the ___.', mixture: 'Stir the cake ___ well.', feature: 'His best ___ is his smile.', pasture: 'The cows graze in the ___.', creature: 'A turtle is a slow ___.', lecture: 'The professor gave a long ___.', gesture: 'He waved: a friendly ___.', nature: 'We took a ___ walk.', fracture: 'The X-ray showed a ___ in his arm.', moisture: 'The towel soaked up the ___.', legislature: 'The state ___ makes the laws.',
  pressure: 'Check the air ___ in the tires.', measure: 'Use a ruler to ___ the line.', pleasure: 'It was a ___ to meet you.', treasure: 'The pirates buried the ___.', azure: 'The sky was a deep ___ blue.'

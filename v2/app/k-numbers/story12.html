@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><link rel="stylesheet" href="../lib/fonts/andika.css">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Story Builder — Kindergarten Numbers</title>
@@ -15,12 +15,12 @@
 .sent{ display:flex; align-items:center; gap:8px; }
 .slot{ width:clamp(64px,9.5vh,84px); height:clamp(64px,9.5vh,84px); border-radius:18px; background:#fff; border:4px dashed #C9B8A0; display:flex; align-items:center; justify-content:center; padding:7px; }
 .slot.full{ border-style:solid; border-color:#8AC97A; } .slot svg{ height:100%; width:auto; } .slot.sign{ width:clamp(56px,8vh,70px); }
-.eq{ font:900 clamp(32px,5vh,46px)/1 system-ui, sans-serif; color:#5A4A3A; }
+.eq{ font:900 clamp(32px,5vh,46px)/1 "Andika",system-ui, sans-serif; color:#5A4A3A; }
 .tiles{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
 .tile{ width:clamp(64px,9.5vh,80px); height:clamp(64px,9.5vh,80px); border-radius:18px; background:linear-gradient(180deg,#fff,#F3F7FF); display:flex; align-items:center; justify-content:center; padding:8px;
   box-shadow:0 6px 0 #B9C7E6, 0 10px 16px rgba(30,40,90,.2); cursor:grab; touch-action:none; } .tile svg{ height:100%; width:auto; pointer-events:none; }
 .tile.picked{ outline:5px solid #FFC93D; transform:translateY(-6px); } .tile.hint{ box-shadow:0 0 0 6px rgba(255,210,61,.9), 0 0 24px 8px rgba(255,210,61,.7); }
-.sg{ font:900 54px/1 system-ui, sans-serif; } .sg.plus{ color:#22B45E; } .sg.minus{ color:#FF6A3D; }
+.sg{ font:900 54px/1 "Andika",system-ui, sans-serif; } .sg.plus{ color:#22B45E; } .sg.minus{ color:#FF6A3D; }
 .tiles[hidden]{ display:none; }
 @media (max-width:760px), (max-aspect-ratio:4/5){ .slot{ width:64px; height:64px; } .slot.sign{ width:56px; } .sent{ gap:5px; } .ui{ width:min(100%,370px); } }
 .tiles{ max-width:430px; } @media (max-width:760px), (max-aspect-ratio:4/5){ .tile{ width:60px; height:60px; } .tiles{ gap:8px; } }
