@@ -10,7 +10,7 @@ One session per seat. To take a seat: write your session name and the date in it
 | 2L | Place value and Facts (Math) | lessons: finish the map Grades 2-5, then lessons | open | `docs/v2-all/pieces/core-math.md` (create it) |
 | 2G | Place value | game: The Builders' Yard | open | `docs/v2-all/pieces/core-math.md` |
 | 2G2 | Facts | game: The Sky Bridges | open | `docs/v2-all/pieces/core-math.md` |
-| 3L | Grammar and Mechanics, Grades 2-6 | lessons (order: `docs/v2-all/khaver-core/sources/grammar-order.md`) | open | `docs/v2-all/pieces/core-grammar.md` (create it) |
+| 3L | Grammar and Mechanics, Grades 2-6 | lessons (order: `docs/v2-all/khaver-core/sources/grammar-order.md`) | session_0185JPkybiQZSNyHXFoCChjU, 2026-12-16 (took old lane B; works ahead of family order) | `docs/v2-all/pieces/core-grammar.md` (create it) |
 | 3G | Grammar | game: The Switch Yard (move into 2.0 first) | open | `docs/v2-all/pieces/core-grammar.md` |
 | 3G2 | Mechanics | game: The Case Files | open | `docs/v2-all/pieces/core-grammar.md` |
 | 4 | Number line, fractions, decimals | lessons + The Harbour Pilot | opens after families 1-3 | |
