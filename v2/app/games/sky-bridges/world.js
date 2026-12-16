@@ -435,7 +435,7 @@ export async function createSky(canvas) {
       if (sh !== job.shownN) { for (let j = job.shownN || 0; j < sh; j++) job.g.children[j].visible = true; job.shownN = sh; if (job.n <= 30 || sh % 3 === 0) SND.tick(sh / Math.max(1, job.n)); }
       if (job.k >= job.dur + 0.12) {
         const J = job; job = null;
-        if (J.look) { if (J.res === 'short') showHollow(J.x0 + J.n * J.u, Math.round((J.need - J.n * J.u) / J.u), J.u, j => J.colour(J.n + j) === RED ? GOLD : J.colour(J.n + j));
+        if (J.look) { if (J.res === 'short') {}   /* the friend's short beam just stops short: no glowing count of the missing planks, he still works the fact (2L review) */
           else if (J.res === 'long') showExtra(J.x0 + J.need, Math.round((J.n * J.u - J.need) / J.u), J.u); SND.thunk(); J.onDone(J.res); }
         else if (J.res === 'land') { SND.thunk(); emit(DU, gap.x0 + gap.w, 0.1, 0.5, 18, 2, 1); emit(GL, gap.x0 + gap.w / 2, 0.4, 0.5, 40, 3, 3);
           bridges.push(J.g); if (gap.stubG) bridges.push(gap.stubG); railsFor(J.g, J.x0, J.n * J.u); hang([J.g, gap.stubG], gap.x0, gap.w);

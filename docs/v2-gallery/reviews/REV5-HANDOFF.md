@@ -12,6 +12,8 @@ Session: session_011aBuQqi8SFUjsbP7zi7SZR, took REV5 2026-12-16 20:45 UTC. Built
 
 - 21:55 grammar g4-7 re-scored (224). WS-G5-F reviewed ahead of the queue (g5-words-f-rev5.json): ws27 Pass, ws28 Needs work (2 wrong answers: sensible in the ible pile; 'use' rhyme). 225. Notes in core-words-45.md.
 
+- 22:30 g2-words ws3, ws8-ws10 re-scored after adding `supersedes` to their re-reviews (MISTAKES 54); fact2 re-scored. GRAM-G4-D reviewed (grammar-g4-d-rev5.json): g4-17, 18, 19 Pass; g4-16 (3 wrong answers) and g4-20 (teach highlights) Needs work. 233. MISTAKES 61.
+
 ## Exact next step
 0. (done) grammar/g4-7: its re-review passed (grammar-g4-b-fix-1l0.json, now with supersedes) but the page was not in the audit run: run `G2ONLY=grammar/g4-7` with STDAUDIT_FAST, then audit.py + mk.py.
 2. Tell 3L/3L3: g3-14 and g4-6 now fail MISTAKES 47 (a choice never right): see audit.json.

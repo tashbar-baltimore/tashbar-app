@@ -127,7 +127,7 @@ export async function createYard(canvas) {
   const VAL = { slab: '100', beam: '10', block: '1' };
   function pieceTex(kind, glow) {
     const nx = kind === 'slab' ? 10 : 1, ny = kind === 'block' ? 1 : 10, u = kind === 'slab' ? 26 : 64, c = document.createElement('canvas'); c.width = nx * u; c.height = ny * u; const x = c.getContext('2d');
-    x.fillStyle = glow ? '#ff7a3d' : KC[kind].fill; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = KC[kind].fill;   /* a wrong piece keeps its colour (it is still a beam); it glows red */ x.fillRect(0, 0, c.width, c.height);
     try { if (goldImg.complete && goldImg.naturalWidth) { x.globalAlpha = 0.22; x.drawImage(goldImg, 0, 0, c.width, c.height); x.globalAlpha = 1; } } catch (e) {}
     if (kind !== 'block') for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 2; x.strokeRect(i * u + 1, j * u + 1, u - 2, u - 2); }
     x.strokeStyle = 'rgba(0,0,0,.55)'; x.lineWidth = 6; x.strokeRect(3, 3, c.width - 6, c.height - 6);
@@ -140,7 +140,7 @@ export async function createYard(canvas) {
   }
   const PM = {};
   function pieceMats(glow) { const k = glow ? 'g' : 'n'; if (PM[k]) return PM[k];
-    const em = glow ? { emissive: 0x7a2a00, emissiveIntensity: 0.6 } : {}, M = o => new THREE.MeshStandardMaterial(Object.assign(o, { roughness: 0.75 }, em));
+    const em = glow ? { emissive: 0xff2200, emissiveIntensity: 0.35 } : {}, M = o => new THREE.MeshStandardMaterial(Object.assign(o, { roughness: 0.75 }, em));
     PM[k] = { slab: M({ map: pieceTex('slab', glow) }), beam: M({ map: pieceTex('beam', glow) }), block: M({ map: pieceTex('block', glow) }),
       sslab: M({ color: KC.slab.side }), sbeam: M({ color: KC.beam.side }), sblock: M({ color: KC.block.side }) };
     return PM[k]; }
@@ -162,8 +162,8 @@ export async function createYard(canvas) {
     const put = (kind, p, i, glow) => { const real = i < d[p], o = real ? piece(kind, glow || (want != null && i >= r[p])) : ghost(kind); g.add(o);
       if (!real) fx.push({ o, k: 'ghost' }); else if (want != null && i >= r[p]) fx.push({ o, k: 'fall', t: -0.7 - (i - r[p]) * 0.18 }); return o; };
     const cnt = p => Math.max(d[p], r[p]);
-    for (let i = 0; i < cnt(0); i++) { const p = put('slab', 0, i, mark && mark[0]); p.position.set(x + 5 * U, 5 * U, -i * 0.02); p.rotation.y = -0.5; x += 0.2; }
-    if (cnt(0)) x += 0.75;
+    for (let i = 0; i < cnt(0); i++) { const p = put('slab', 0, i, mark && mark[0]); p.position.set(x + 5 * U, 5 * U, -i * 0.05); p.rotation.y = -0.28; x += 0.34; }   /* each slab's red edge and 100 show: two slabs read as two */
+    if (cnt(0)) x += 0.85;
     for (let i = 0; i < cnt(1); i++) { const p = put('beam', 1, i, mark && mark[1]); p.position.set(x + U / 2, 5 * U, 0); x += U + 0.05; }
     if (cnt(1)) x += 0.2;
     for (let i = 0; i < cnt(2); i++) { const p = put('block', 2, i, mark && mark[2]); p.position.set(x + U / 2, U / 2, 0); x += U + 0.05; }
@@ -250,7 +250,7 @@ export async function createYard(canvas) {
     /* the new quarter's houses rise (or sink at a new run) */
     quarter.forEach(q => { const want = q.on ? 1 : 0; if (Math.abs(q.s - want) > 0.002) { q.s += (want - q.s) * Math.min(1, raw * 1.6); q.g.scale.y = Math.max(0.001, q.s); if (!q.on && q.s < 0.01) q.g.visible = false; } });
     /* wagons roll to their places */
-    wagons.forEach(w => { const dx = w.tx - w.x; w.x += dx * Math.min(1, raw * 2.4); w.g.position.x = w.x; (w.g.userData.wheels || []).forEach(wh => { wh.rotation.y += 0; wh.rotation.z = -w.x / 0.5; }); });
+    wagons.forEach(w => { const dx = w.tx - w.x; w.x += dx * Math.min(1, raw * 2.4); w.g.position.x = w.x; if (w.tz != null) { w.z += (w.tz - w.z) * Math.min(1, raw * 2.4); w.g.position.z = w.z; } (w.g.userData.wheels || []).forEach(wh => { wh.rotation.y += 0; wh.rotation.z = -w.x / 0.5; }); });
     /* RULES 15: a wrong load shows itself. Ghosts pulse; extra pieces slide off the wagon and tumble to the ground; the wagon rocks. */
     wagons.forEach(w => { const L = w.load; if (!L || !L.userData.fx || !L.userData.fx.length) { if (w.tip) { w.tip = Math.max(0, w.tip - raw); w.g.rotation.x = Math.sin(t * 14) * 0.06 * w.tip; } return; }
       const sy = L.scale.y || 1, floor = -0.84 / sy;
@@ -312,6 +312,10 @@ export async function createYard(canvas) {
     stats() { return { pr, stones: laid.length, wagons: wagons.map(w => w.n) }; },
     /* RULES 15: what his miss shows (the test reads it): ghosts where pieces are missing, extras that fell off */
     missFx() { const o = { ghosts: 0, extras: 0, fallen: 0 }; wagons.forEach(w => ((w.load && w.load.userData.fx) || []).forEach(f => { if (f.k === 'ghost') o.ghosts++; else { o.extras++; if (f.done) o.fallen++; } })); return o; },
-    onFall(f) { SFX_FALL = f || (() => {}); }
+    onFall(f) { SFX_FALL = f || (() => {}); },
+    /* RULES 15 for the wagon taps: the wagon he picked rocks; the deciding place glows on each load; lined-up wagons roll into the right order */
+    rock(i) { const w = wagons[i]; if (w) { w.tip = 1.4; SFX_FALL(); } },
+    markPlace(i, p) { const w = wagons[i]; if (!w || !w.n) return; const m = [false, false, false]; [].concat(p).forEach(q => { if (q >= 0) m[q] = true; }); setLoad(i, w.n, m); },
+    reorder(order) { const spots = wagons.map(w => ({ x: w.tx, z: w.z })); order.forEach((wi, k) => { const w = wagons[wi]; if (!w) return; w.tx = spots[k].x; w.tz = spots[k].z; }); }
   };
 }
