@@ -161,7 +161,7 @@ function panel(it) {
   } else if (op === 'stretch') {   /* the wagon's load in three piles: he writes what each pile is worth (3 slabs: 300) */
     const g = dig(it.d[0]), small = Number(it.d[0]) < 100; inp.parts = [small ? '0' : '', '', '']; inp.at = small ? 1 : 0;   /* below 100: beams and blocks only */
     p.innerHTML = '<div class="yd-piles">' + [['Slabs', 'h'], ['Beams', 't'], ['Blocks', 'o']].map((r, i) => (small && !i) ? '' : (i > (small ? 1 : 0) ? '<i class="yd-plus">+</i>' : '') +
-      '<button class="yd-pile' + (i === inp.at ? ' on' : '') + '" data-i="' + i + '"><b>' + r[0] + '</b><span class="yd-pileset">' + (g[i] ? ('<i class="yd-ico yd-' + r[1] + '"></i>').repeat(g[i]) : '<em>none</em>') + '</span><span class="yd-slot" id="pile-' + i + '">?</span></button>').join('') + '</div>' +
+      '<button class="yd-pile' + (i === inp.at ? ' on' : '') + '" data-i="' + i + '"><b>' + r[0] + '</b><span class="yd-pileset">' + (g[i] ? ('<i class="yd-ico yd-' + r[1] + '"></i>').repeat(g[i]) : '<em>none: type 0</em>') + '</span><span class="yd-slot" id="pile-' + i + '">?</span></button>').join('') + '</div>' +
       '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
     p.querySelectorAll('.yd-pile').forEach(b => b.onclick = () => { if (armed) pileAt(+b.dataset.i); });
     p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
@@ -199,7 +199,7 @@ function change(k, d) {
 function tradeSay(t) { S.speak(t); const c = $('#trade'); if (c) { c.textContent = t; c.hidden = false; clearTimeout(c._t); c._t = setTimeout(() => { c.hidden = true; }, 2200); } }
 function tally() {
   ['h', 't', 'o'].forEach(k => { const n = inp[k], el = $('#tal-' + k); if (el) el.innerHTML = n ? ('<i class="yd-ico yd-' + k + '"></i>').repeat(n) : '<em>none</em>'; });
-  const n = inp.h * 100 + inp.t * 10 + inp.o; W.setLoad(0, n); const s = $('#send'); if (s) s.disabled = inp.start !== undefined ? n === inp.start : !n;
+  const n = inp.h * 100 + inp.t * 10 + inp.o; W.setLoad(0, n); if (inp.op === 'hop') W.relabel(0, String(n));   /* J4: his sign shows the load he has now (YARD-1-FIX) */ const s = $('#send'); if (s) s.disabled = inp.start !== undefined ? n === inp.start : !n;
 }
 function pileAt(i) { inp.at = i; document.querySelectorAll('.yd-pile').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); }
 function key(k) {
