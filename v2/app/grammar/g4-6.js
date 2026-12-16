@@ -16,7 +16,7 @@ var FIX = 'Which one fixes the run-on?';
 var JW = 'Which joining word fits best?';
 var PER = 'Fix it with a period and capital.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
-var YNP = function (show, right, why) { return P(RO, '<b>' + show + '</b>', ['A run-on', 'A fragment', 'Written right'], right ? 2 : 0, why, { keep: true }); };
+var YNP = function (show, right, why) { return P(RO, '<b>' + show + '</b>', ['A run-on', 'A fragment', 'Written right'], right === 'f' ? 1 : right ? 2 : 0, why, { keep: true }); };
 GRU({
   id: 'gr-g4-6', code: 'GRAM.L04.06',
   skill: 'I can find a run-on sentence and fix it.',
@@ -64,7 +64,7 @@ GRU({
     YNP('Tzvi Hirsch held the rope, Dovid tied it.', 0, 'Two sentences with only a comma between them. A comma alone is not enough.'),
     YNP('The fog was thick, but the light was bright.', 1, 'Two sentences, joined the right way: a comma and <b>but</b>.'),
     YNP('Nosson looked out the window and saw a green light far away.', 1, 'Long, but one subject, <b>Nosson</b>. Long is not the same as run-on.'),
-    YNP('It was late we went to sleep.', 0, 'Two sentences: <b>It was late</b> and <b>we went to sleep</b>.')
+    YNP('Because the fog was thick.', 'f', 'It starts with <b>because</b> and does not finish the thought. What happened? It is a fragment.')
   ],
   L2: [
     P(FIX, '<b>The rain stopped the stars came out.</b>', ['The rain stopped, the stars came out.', 'The rain stopped. The stars came out.', 'The rain. Stopped the stars came out.'], 1, 'A period after <b>stopped</b>, and a capital on <b>The</b>.'),
@@ -101,7 +101,7 @@ GRU({
     P('Compound or complex?', '<b>The boat turned when the bell rang.</b>', ['simple', 'compound', 'complex'], 2, '<b>When the bell rang</b> cannot stand alone. It is a <b>complex</b> sentence.')
   ],
   check: [
-    YNP('The lamp glowed we felt safe.', 0, 'Two sentences: <b>The lamp glowed</b> and <b>we felt safe</b>, with nothing between them.'),
+    YNP('When the lamp glowed.', 'f', 'It starts with <b>when</b> and does not finish the thought. What happened then? It is a fragment.'),
     YNP('Cody waved and smiled at the boys.', 1, 'One subject, <b>Cody</b>, with two verbs. One sentence.'),
     P(FIX, '<b>The tide came in the dock was wet.</b>', ['The tide came in, the dock was wet.', 'The tide came in. The dock was wet.', 'The tide. Came in the dock was wet.'], 1, 'A period after <b>in</b>, and a capital on <b>The</b>.'),
     B('The sun came up. We sailed home.', 'Fix it your way.', 'A period and a capital, or a comma and <b>and</b>. Both are right.', ['we', ',', 'and'], { show: S('The sun came up we sailed home.') }),

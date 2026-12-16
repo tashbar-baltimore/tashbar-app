@@ -1,0 +1,210 @@
+{
+ "reviewer": "independent (did not build it): session_019CjfB6guMhk3BUEHtjEAQG, seat 3L3 (while GRAM-G4-D waits)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "note": "WS-G5-E (1L2): g5-words ws21, ws23, ws24, ws25, ws26. Played to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails. Every pile, tap, rhyme, note fix and oops checked by hand and by script (each word against every group's ending). ONE WRONG ANSWER: ws25 'Tap the words that end in sion' can mark impression or discussion wrong. The other four Pass at 3: every Together Who's right? has only 2 spellers (RULES 12), and small rule-truth notes. A second review: 3L2's ws-g5-e-3l2.json (20:37, all 4) did not reach the LANES row and missed the ws25 wrong answer; this file is read after it so the wrong answer counts (MISTAKES 54).",
+ "lessons": {
+  "g5-words/ws21": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "All 20 words fit their pile's ending (ly / ion or ous / ic / ful, able, ty, ness) and no word fits two piles. 3 rhyme sets right (direction: correction, collection; position: addition, tradition; eruption: corruption, disruption), decoys off. Note: all 6 fixes right. Oops right. Every SENT has its blank, and he hears the word, so no blank is open to two words.",
+   "missing": [],
+   "change": [
+    "Rule 1, a rule that breaks inside the unit: the rule says 'keep the whole base before ly, ful, ty, ness' and 'find the base word, then add the suffix', but activity is active + ity (the e drops), scientific is science + tific, allergic is allergy + ic. Put activity under 'ity: drop the e' (or say 'often'), and say on the hook that some base words change (scientific, allergic).",
+    "Together 'Who's right?' shows only 2 spellers and ends on one tap (RULES 12; MISTAKES 56): a coin flip. Give it a third speller with a second, different misspelling (one maker change in ws-unit.js reaches every unit).",
+    "The hook point 'microscope in microscopic' also drops an e (microscope + ic): say so in the point, or pick a hook word that keeps its base (careful is fine)."
+   ],
+   "upgrade": [
+    "The microscope hook picture fits the word; keep it."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A suffix, prefix or root rule needs a shown reason (I do, we do); the 20 words then need repetition, which the sort, the ladder and the note give."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Real picture hook and a fair note; the middle is tile spelling and sorts."
+   },
+   "ready": false
+  },
+  "g5-words/ws23": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "All 20 words in the right prefix pile; no word starts with two prefixes' letters. 4 rhyme sets right (dismount: account, amount; mistrust: adjust, robust; disobey: okay, display; misjudge: nudge, fudge), decoys off. Note: 6 fixes right. Oops (one s in disapprove) right.",
+   "missing": [],
+   "change": [
+    "Together 'Who's right?' shows only 2 spellers and ends on one tap (RULES 12; MISTAKES 56): a coin flip. Give it a third speller with a second, different misspelling (one maker change in ws-unit.js reaches every unit).",
+    "Rule 1: 'in = not, add it and change nothing' is true for these 4 words, but in- becomes im-, il-, ir- before p, l, r (impossible, illegal, irregular), and many in- words are not 'not' (inside, income, invite). Say 'in often means not' and name one im- word.",
+    "dis and in both mean 'not' in the sort bins; since the prefix is hidden and he hears it, this works, but the hint 'Cover the prefix. Is a word left?' does not help him choose a pile: say 'Tap the speaker. Which prefix do you hear?'"
+   ],
+   "upgrade": [
+    "The kugel-in-the-oven hook ties to preheats; keep it."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A suffix, prefix or root rule needs a shown reason (I do, we do); the 20 words then need repetition, which the sort, the ladder and the note give."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Clear prefix meanings and a real story note."
+   },
+   "ready": false
+  },
+  "g5-words/ws24": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "All 20 words in the right pile (less / ness). 3 rhyme sets: sadness (madness, gladness), fearless (peerless, cheerless), stillness (illness, chillness); decoys off. Note: 6 fixes right. Oops (keep the e in fierceness) right. y-to-i teach (emptiness) right.",
+   "missing": [],
+   "change": [
+    "Together 'Who's right?' shows only 2 spellers and ends on one tap (RULES 12; MISTAKES 56): a coin flip. Give it a third speller with a second, different misspelling (one maker change in ws-unit.js reaches every unit).",
+    "Words a Level 5 boy may not read or know in the rhyme sets: 'peerless', 'cheerless' and 'chillness' (rare; chillness is hardly used). Use everyday rhymes he knows (careless: hairless; stillness: illness), or drop that set.",
+    "Line edit the note: 'I felt glad, not sadnes.' fixes to 'I felt glad, not sadness', which is not good English (glad is how he felt, sadness is a thing). Use 'There was gladness, not sadnes.'"
+   ],
+   "upgrade": [
+    "The menorah in the dark is a strong picture for darkness; keep it."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A suffix, prefix or root rule needs a shown reason (I do, we do); the 20 words then need repetition, which the sort, the ladder and the note give."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Warm Chanukah story; the middle is tile spelling and sorts."
+   },
+   "ready": false
+  },
+  "g5-words/ws25": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 1,
+   "minutes": "about 15",
+   "wrong_answers": [
+    "'Tap the words that end in sion.' (the sion group's tapSay, used by sameGroup() in practice and the check): its wrong cards come from the other piles, so impression or discussion can be a card he must NOT tap, but both really end in s-i-o-n (impre-ssion, discu-ssion). He is marked wrong for a right tap. Seen in the data: the ssion words match the sion$ blank too. Fix: say 'Tap the words where the ending says /zhun/.' (confusion, conclusion), or keep ssion words out of the sion tap's wrong cards."
+   ],
+   "answers_checked": "All 11 -ion words in the right pile (tion / ssion / sion); but ssion words also match sion (the wrong answer above). 3 rhyme sets right (nation: location, decoration; collection: election, correction; fusion: confusion, conclusion), decoys off. Note: 6 fixes right. Oops (drop the e in concentration) right.",
+   "missing": [
+    "Half of her 20 words, the base verbs impress, elect, locate, confuse, correct, discuss, concentrate, estimate, decorate, exhaust, are never spelled on their own; they show only inside the teach parts. Give each a spell-it turn (base word, then the -ion word), so all 20 are practised."
+   ],
+   "change": [
+    "Fix the wrong answer above first (it also counts in the check).",
+    "Together 'Who's right?' shows only 2 spellers and ends on one tap (RULES 12; MISTAKES 56): a coin flip. Give it a third speller with a second, different misspelling (one maker change in ws-unit.js reaches every unit).",
+    "The hookb 'decorateion' choice is turned into a tap by the maker; fine. The teach 'sion' screen says 'Here s + ion says /zhun/', but the sort bin says sion (/zhun/) while ssion also has s + ion: say 'one s + ion says /zhun/; ss + ion says /shun/'."
+   ],
+   "upgrade": [
+    "The sukkah at night picture fits decoration; keep it."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A suffix, prefix or root rule needs a shown reason (I do, we do); the 20 words then need repetition, which the sort, the ladder and the note give."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Real sukkah story and a sort that needs the base word."
+   },
+   "ready": false
+  },
+  "g5-words/ws26": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "All 20 words in the right root pile (port / spect / tract / miss, mit); no word holds two roots. 3 rhyme sets right (act: tract, fact; kiss: miss, dismiss; collect: inspect, respect), decoys off. Note: 6 fixes right. Oops (dismiss keeps both s's) right.",
+   "missing": [],
+   "change": [
+    "Together 'Who's right?' shows only 2 spellers and ends on one tap (RULES 12; MISTAKES 56): a coin flip. Give it a third speller with a second, different misspelling (one maker change in ws-unit.js reaches every unit).",
+    "Rule 1: 'the root keeps its spelling', but committee spells mit as mitt, and the bin says 'miss, mit'. Say 'mit can double its t: committee'.",
+    "The hook pair's second card is about the sukkah ('We inspect the sukkah'), next to a train picture: use a train line for both cards ('We inspect the engine') so the picture shows the point."
+   ],
+   "upgrade": [
+    "The train picture fits transport; keep it."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A suffix, prefix or root rule needs a shown reason (I do, we do); the 20 words then need repetition, which the sort, the ladder and the note give."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Roots by meaning is real thinking; the middle is tile spelling and sorts."
+   },
+   "ready": false
+  }
+ },
+ "supersedes": [
+  "ws-g5-e-3l2.json"
+ ]
+}

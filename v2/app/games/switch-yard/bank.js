@@ -1021,6 +1021,116 @@ var SW_NEW = {
     ['A _ of birds flew south.', 'flock', 'A group of birds is a flock.', 'pack'],
     ['Our whole _ sat down to eat.', 'family', 'Abba, Ima and the children are one family.', 'swarm']
   ],
+  W17: [   /* GRAM.L02.16 future with will (grammar/g2-17): after will, the action word has no -s and no -ed. Will is never a name; read only after will. */
+    ['Tomorrow Eli will _ a cake.', 'bake', 'After will, the action word has no -s and no -ed. Eli will bake.', 'bakes'],
+    ['Next week we will _ to the zoo.', 'walk', 'After will, the action word has no -s and no -ed. We will walk.', 'walked'],
+    ['Soon the dog will _ at the door.', 'bark', 'After will, the action word has no -s and no -ed. The dog will bark.', 'barks'],
+    ['Tonight Abba will _ us a story.', 'read', 'After will, the action word has no -s and no -ed. Abba will read.', 'reads'],
+    ['Later Dov will _ the plants.', 'water', 'After will, the action word has no -s and no -ed. Dov will water.', 'watered'],
+    ['Tomorrow the boys will _ ball.', 'play', 'After will, the action word has no -s and no -ed. The boys will play.', 'plays'],
+    ['Next week Zeidy will _ us.', 'visit', 'After will, the action word has no -s and no -ed. Zeidy will visit.', 'visited'],
+    ['Soon the baby will _ up.', 'wake', 'After will, the action word has no -s and no -ed. The baby will wake up.', 'wakes'],
+    ['After lunch we will _ the dishes.', 'wash', 'After will, the action word has no -s and no -ed. We will wash.', 'washed'],
+    ['Tomorrow Shmuli will _ his bike.', 'ride', 'After will, the action word has no -s and no -ed. Shmuli will ride.', 'rides'],
+    ['Tonight the stars will _.', 'shine', 'After will, the action word has no -s and no -ed. The stars will shine.', 'shines'],
+    ['Next year Moshe will _ to a new school.', 'go', 'After will, the action word has no -s and no -ed. Moshe will go.', 'goes'],
+    ['Soon the bus will _ here.', 'stop', 'After will, the action word has no -s and no -ed. The bus will stop.', 'stopped'],
+    ['Tomorrow I will _ my room.', 'clean', 'After will, the action word has no -s and no -ed. I will clean.', 'cleaned'],
+    ['Later the cat will _ a nap.', 'take', 'After will, the action word has no -s and no -ed. The cat will take a nap.', 'takes'],
+    ['On Sunday Avi will _ Zeidy.', 'help', 'After will, the action word has no -s and no -ed. Avi will help.', 'helped'],
+    ['Soon the rain will _.', 'end', 'After will, the action word has no -s and no -ed. The rain will end.', 'ended'],
+    ['Tomorrow Mendy will _ his kite.', 'fly', 'After will, the action word has no -s and no -ed. Mendy will fly.', 'flies'],
+    ['Next week the boys will _ a new song.', 'learn', 'After will, the action word has no -s and no -ed. The boys will learn.', 'learned'],
+    ['Soon the bell will _.', 'ring', 'After will, the action word has no -s and no -ed. The bell will ring.', 'rings']
+  ],
+  IS2: [   /* GRAM.L02.17 is, are, was, were (grammar/g2-18): one is/was, more than one are/were. No I or you, no group words; teeth is more than one. */
+    ['The dog _ happy now.', 'is', 'One dog, now: is.', 'are'],
+    ['The dogs _ happy now.', 'are', 'More than one dog, now: are.', 'is'],
+    ['Yesterday the sky _ gray.', 'was', 'One sky, before: was.', 'were'],
+    ['Yesterday the boys _ tired.', 'were', 'More than one boy, before: were.', 'was'],
+    ['Eli and Abba _ in the sukkah now.', 'are', 'Eli and Abba are two. More than one, now: are.', 'is'],
+    ['My tooth _ loose now.', 'is', 'One tooth, now: is.', 'are'],
+    ['My teeth _ white and clean.', 'are', 'Teeth means more than one tooth. More than one, now: are.', 'is'],
+    ['Last night the moon _ big.', 'was', 'One moon, before: was.', 'were'],
+    ['Last night the stars _ bright.', 'were', 'More than one star, before: were.', 'was'],
+    ['The cake _ in the oven now.', 'is', 'One cake, now: is. Was is for before.', 'was'],
+    ['The cookies _ hot now.', 'are', 'More than one cookie, now: are. Were is for before.', 'were'],
+    ['Yesterday Dov _ sick.', 'was', 'Dov is one. Yesterday is before: was.', 'is'],
+    ['Yesterday the shoes _ wet.', 'were', 'More than one shoe. Yesterday is before: were.', 'are'],
+    ['Mendy _ at shul now.', 'is', 'Mendy is one, now: is.', 'are'],
+    ['The birds _ in the tree now.', 'are', 'More than one bird, now: are.', 'is'],
+    ['Last week Zeidy _ here.', 'was', 'Zeidy is one, before: was.', 'were'],
+    ['Last week the twins _ here.', 'were', 'The twins are two, before: were.', 'was'],
+    ['Hop and Dov _ good friends.', 'are', 'Hop and Dov are two: are.', 'is'],
+    ['The apple _ red.', 'is', 'One apple: is.', 'are'],
+    ['Yesterday the roads _ icy.', 'were', 'More than one road, before: were.', 'was']
+  ],
+  HH2: [   /* GRAM.L02.18 has, have, had (grammar/g2-19): one has; more than one, I and you have; before: had for all (had is never wrong for a number). Two with has/have helping. */
+    ['Abba _ a black hat.', 'has', 'Abba is one: has.', 'have'],
+    ['The boys _ a ball.', 'have', 'More than one boy: have.', 'has'],
+    ['I _ a new pen.', 'have', 'I always takes have.', 'has'],
+    ['You _ a kind smile.', 'have', 'You always takes have.', 'has'],
+    ['Hop _ big feet.', 'has', 'Hop is one: has.', 'have'],
+    ['Eli and Dov _ a sled.', 'have', 'Eli and Dov are two: have.', 'has'],
+    ['Yesterday Dov _ a cold.', 'had', 'Yesterday is before: had.', 'has'],
+    ['Last week we _ a party.', 'had', 'Last week is before: had.', 'have'],
+    ['The cat _ a long tail.', 'has', 'One cat: has.', 'have'],
+    ['We _ two cats.', 'have', 'We is more than one: have.', 'has'],
+    ['Bubby _ a garden.', 'has', 'Bubby is one: has.', 'have'],
+    ['Last night the boys _ soup.', 'had', 'Last night is before: had.', 'have'],
+    ['My bike _ a bell.', 'has', 'One bike: has.', 'have'],
+    ['The twins _ red boots.', 'have', 'The twins are two: have.', 'has'],
+    ['Long ago Zeidy _ a horse.', 'had', 'Long ago is before: had.', 'has'],
+    ['Mendy _ jumped in the pool.', 'has', 'Has helps the verb jumped. Mendy is one: has.', 'have'],
+    ['The boys _ jumped in the pool.', 'have', 'Have helps the verb jumped. The boys are more than one: have.', 'has'],
+    ['They _ a big box.', 'have', 'They is more than one: have.', 'has'],
+    ['Yesterday I _ fun.', 'had', 'Yesterday is before: had.', 'have'],
+    ['The tree _ green leaves.', 'has', 'One tree: has.', 'have']
+  ],
+  Y3: [   /* GRAM.L03.15 plurals of nouns ending in y (grammar/g3-19): consonant before y: change y to i, add es; vowel before y: add s. No names, no -ie words, no money/guy. */
+    ['I see a bunny. Now I see two _.', 'bunnies', 'Bunny has n before the y. n is not a vowel: change y to i and add es: bunnies.', 'bunnys'],
+    ['Put the cup on the tray. Bring two _.', 'trays', 'Tray has a before the y. a is a vowel: just add s: trays.', 'traies'],
+    ['I ate a cherry. Then I ate three _.', 'cherries', 'Cherry has r before the y. r is not a vowel: change y to i and add es: cherries.', 'cherrys'],
+    ['Abba has a key. Zeidy has two _.', 'keys', 'Key has e before the y. e is a vowel: just add s: keys.', 'keies'],
+    ['We live in a city. We went to two more _.', 'cities', 'City has t before the y. t is not a vowel: change y to i and add es: cities.', 'citys'],
+    ['Avi has one toy. Eli has five _.', 'toys', 'Toy has o before the y. o is a vowel: just add s: toys.', 'toies'],
+    ['The puppy barked. Then two _ barked.', 'puppies', 'Puppy has p before the y. p is not a vowel: change y to i and add es: puppies.', 'puppys'],
+    ['A monkey ran by. Then two _ ran by.', 'monkeys', 'Monkey has e before the y. e is a vowel: just add s: monkeys.', 'monkies'],
+    ['I picked a berry. Then I picked ten _.', 'berries', 'Berry has r before the y. r is not a vowel: change y to i and add es: berries.', 'berrys'],
+    ['One day went by. Then two _ went by.', 'days', 'Day has a before the y. a is a vowel: just add s: days.', 'daies'],
+    ['Abba read a story. Then he read two _.', 'stories', 'Story has r before the y. r is not a vowel: change y to i and add es: stories.', 'storys'],
+    ['One boy sat down. Then six _ sat down.', 'boys', 'Boy has o before the y. o is a vowel: just add s: boys.', 'boies'],
+    ['A pony ate hay. Then three _ ate hay.', 'ponies', 'Pony has n before the y. n is not a vowel: change y to i and add es: ponies.', 'ponys'],
+    ['A turkey walked by. Then two _ walked by.', 'turkeys', 'Turkey has e before the y. e is a vowel: just add s: turkeys.', 'turkies'],
+    ['A baby smiled. Then two _ smiled.', 'babies', 'Baby has b before the y. b is not a vowel: change y to i and add es: babies.', 'babys'],
+    ['A donkey went up the hill. Then two _ went up.', 'donkeys', 'Donkey has e before the y. e is a vowel: just add s: donkeys.', 'donkies'],
+    ['We went to a party. We went to two _.', 'parties', 'Party has t before the y. t is not a vowel: change y to i and add es: parties.', 'partys'],
+    ['We hiked in a valley. We hiked in two _.', 'valleys', 'Valley has e before the y. e is a vowel: just add s: valleys.', 'vallies'],
+    ['A fly buzzed. Then three _ buzzed.', 'flies', 'Fly has l before the y. l is not a vowel: change y to i and add es: flies.', 'flys'],
+    ['One family came. Then two _ came.', 'families', 'Family has l before the y. l is not a vowel: change y to i and add es: families.', 'familys']
+  ],
+  AG4: [   /* GRAM.L04.13 subject-verb agreement (grammar/g4-14), present only: one adds -s/-es/-ies; more than one, I, you, we, they, and two joined by and: none; a group word is one. */
+    ['Zeidy _ at the table.', 'sings', 'Zeidy is one: add -s. Zeidy sings.', 'sing'],
+    ['The boys _ at the table.', 'sing', 'The boys are more than one: no -s. The boys sing.', 'sings'],
+    ['Yehuda _ the old lamp.', 'fixes', 'Yehuda is one. Fix ends in x: add -es. Yehuda fixes.', 'fix'],
+    ['Nosson _ the bags up the stairs.', 'carries', 'Nosson is one. Carry has r before y: change y to i, add -es. Nosson carries.', 'carry'],
+    ['Yehuda and Nosson _ the box shut.', 'tape', 'Two subjects joined by and are more than one: no -s. They tape.', 'tapes'],
+    ['The crew _ the boat.', 'fixes', 'A crew is one group: add -es. The crew fixes.', 'fix'],
+    ['We _ the attic.', 'clean', 'We takes no -s. We clean.', 'cleans'],
+    ['Reb Shimon _ the map.', 'studies', 'Reb Shimon is one. Study has d before y: change y to i, add -es.', 'study'],
+    ['They _ the key in a box.', 'find', 'They takes no -s. They find.', 'finds'],
+    ['The family _ dinner together.', 'eats', 'A family is one group: add -s. The family eats.', 'eat'],
+    ['My brother _ the dishes.', 'washes', 'My brother is one. Wash ends in sh: add -es.', 'wash'],
+    ['I _ the lantern.', 'hold', 'I takes no -s. I hold.', 'holds'],
+    ['You _ the rope.', 'pull', 'You takes no -s. You pull.', 'pulls'],
+    ['The dog _ the ball.', 'catches', 'One dog. Catch ends in ch: add -es. The dog catches.', 'catch'],
+    ['Mendy and Avi _ the stairs.', 'climb', 'Two subjects joined by and: no -s. They climb.', 'climbs'],
+    ['The baby _ at night.', 'cries', 'One baby. Cry has r before y: change y to i, add -es.', 'cry'],
+    ['The team _ the cart.', 'pushes', 'A team is one group. Push ends in sh: add -es.', 'push'],
+    ['Zeidy _ the door.', 'locks', 'Zeidy is one: add -s. Zeidy locks.', 'lock'],
+    ['The workers _ the roof.', 'fix', 'The workers are more than one: no -s.', 'fixes'],
+    ['He _ the bus.', 'misses', 'He is one. Miss ends in s: add -es. He misses.', 'miss']
+  ],
   PO4: [   /* GRAM.L04.10 possessive nouns (grammar/g4-10): the owner count comes first (One cat: / Two cats:); one owner adds 's, many with s add an apostrophe, a plural with no s adds 's. */
     ['One cat: the _ tail is long.', "cat's", "One owner: add 's. The cat's tail.", "cats'"],
     ['One boy: the _ coat is wet.', "boy's", "One owner: add 's. The boy's coat.", "boys'"],
@@ -1168,6 +1278,10 @@ var SW_LEVELS = [
   {id: "E10", ch: "q2", op: "pick", skill: "GRAM.L02.10", name: "Plurals That Change"},
   {id: "O12", ch: "q2", op: "pick", skill: "GRAM.L02.12", name: "The Owner’s Mark"},
   {id: "V14", ch: "q1", op: "pick", skill: "GRAM.L02.14", name: "Verbs for Now"},
+  {id: "W17", ch: "q1", op: "pick", skill: "GRAM.L02.16", name: "Will Do It Later"},
+  {id: "IS2", ch: "q1", op: "pick", skill: "GRAM.L02.17", name: "Is, Are, Was, Were"},
+  {id: "HH2", ch: "q1", op: "pick", skill: "GRAM.L02.18", name: "Has, Have, Had"},
+  {id: "Y3", ch: "q2", op: "pick", skill: "GRAM.L03.15", name: "Bunnies and Trays"},
   {id: "N1", ch: "p1", op: "ppt", skill: "LANG.GRAM.L01.01", name: "Naming Words"},
   {id: "N2", ch: "p1", op: "pos2", skill: "LANG.GRAM.L01.02", name: "Action Words 1", also: ["GRAM.L02.07"]},
   {id: "N3", ch: "p1", op: "pos2", skill: "LANG.GRAM.L01.02", name: "Action Words 2"},
@@ -1200,7 +1314,8 @@ var SW_LEVELS = [
   {id: "CN4", ch: "q4", op: "cap", skill: "GRAM.L04.07", name: "Names at Night"},
   {id: "PL4", ch: "q4", op: "plur4", skill: "GRAM.L04.08", name: "Spell the Plural"},
   {id: "PL9", ch: "q4", op: "pick", skill: "GRAM.L04.09", name: "Plurals and Groups"},
-  {id: "PO4", ch: "q4", op: "pick", skill: "GRAM.L04.10", name: "Who Owns It?"}
+  {id: "PO4", ch: "q4", op: "pick", skill: "GRAM.L04.10", name: "Who Owns It?"},
+  {id: "AG4", ch: "q4", op: "pick", skill: "GRAM.L04.13", name: "The Crew Agrees"}
 ];
 var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Noun Line"},{id: "p1",name: "The Morning Line"},{id: "p2",name: "The Market Line"},{id: "p3",name: "The Freight Line"},{id: "p4",name: "The Junction"},{id: "p5",name: "The Clock Line"},{id: "q4",name: "The Night Express"}];
 (function () {
@@ -1291,6 +1406,11 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     cxc: ['Read both parts.', 'Can each part stand alone? Compound.', 'Does one part start with a word like when, because, if or after, and not stand alone? Complex.']
   };
   var STEPS_LV = {
+    W17: ['Find will.', 'The action word right after will is plain.', 'No -s and no -ed: will bake.'],
+    IS2: ['Find who or what.', 'One? is (now) or was (before).', 'More than one? are (now) or were (before).'],
+    HH2: ['Find who has it.', 'One, like Abba or Hop? has. More than one, or I or you? have.', 'Before, like yesterday? had, for everyone.'],
+    Y3: ['Look at the letter before the y.', 'Not a vowel, like bunny? Change y to i and add es: bunnies.', 'A vowel (a, e, i, o, u), like tray? Just add s: trays.'],
+    AG4: ['Find the subject.', 'One, or one group? Add -s, -es or -ies: sings, fixes, carries.', 'More than one, or I, you, we, they, or two joined by and? No -s: sing.'],
     V14: ['Find who does it.', 'One, like Eli or the dog? Add -s: runs.', 'More than one, or I or you? No -s: run.'],
     CN4: ['Read the lit word.', 'The name of one special person, place, day, month or holiday? Proper: it gets a capital.', 'Any person, place or thing, or a season like summer? Common: no capital.'],
     PL9: ['Read the whole sentence.', 'More than one? Some plurals change: mouse, mice. Some stay the same: sheep.', 'A group word? Match it: a flock of birds, a herd of cows, a school of fish.'],
@@ -1300,7 +1420,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     SS4: ['Find the verb first.', 'Ask: who or what did it? That is the complete subject.', 'Its main word is the simple subject, not a describing word.'],
     O12: ['Read the sentence. Does something belong to someone?', 'Yes? Add the owner\'s mark: Eli\'s hat.', 'Just more than one? No mark: two cakes.']
   };
-  var ASK_LV = { SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
+  var ASK_LV = { Y3: 'Which word is spelled right?', SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
 
   var L = SW_LEVELS, C = SW_CHAPTERS, BY = {};
   L.forEach(function (l, n) { l.n = n; l.items = (OLD[l.id] || NEW[l.id]); l.count = l.items.length; l.kind = l.id.charAt(0) === 'J' && l.ch === 'p4' && l.op !== 'pos4' ? 'J' : l.op; BY[l.id] = l; });

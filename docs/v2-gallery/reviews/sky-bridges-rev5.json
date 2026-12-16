@@ -1,0 +1,52 @@
+{
+ "id": "SKY-2G2-FIX3 (The Sky Bridges 2.0: 2L's review fixes, the painted people from GAMES-SKY-2, Level 6 The Cloud Citadel)",
+ "reviewer": "independent (did not build it): session_011aBuQqi8SFUjsbP7zi7SZR, seat REV5",
+ "date": "2026-12-16",
+ "kind": "game",
+ "supersedes": [
+  "sky-bridges-2l.json"
+ ],
+ "files": [
+  "v2/app/games/sky-bridges/game.js (check(), send(), the WHY card)",
+  "v2/app/games/sky-bridges/bank.js (EX7, chapter 8)",
+  "v2/app/games/sky-bridges/world.js (PAINT)",
+  "art/pics/game-face-*.webp, game-tex-*.webp, game-sky-title.webp"
+ ],
+ "verdict": "Needs work",
+ "scores": {
+  "look": 3,
+  "correctness": 2,
+  "excitement": 3,
+  "fun": 3,
+  "feel": 3,
+  "skill_is_the_mechanic": 4,
+  "handoff": 4,
+  "never_repetitive": 4,
+  "answers_per_minute": 4,
+  "difficulty_fits": 4,
+  "story_and_progress": 4,
+  "struggling_boy": 3,
+  "chromebook_speed": 4
+ },
+ "broccoli_test": "Passed: the number he types is the beam's length, Level 6 too (x + 5 = 12 builds a beam of 7).",
+ "wrong": [
+  "RULES 12 (two choices that pay): on a Check the beam turn the friend's length is the right one half the time (check(): B.choices(lv, i, 2), one picked at random). Tapping It fits on a right beam sends it and pays 10 cents first try; tapping It fits on every check turn pays half the time with no working. Make It fits pay nothing by itself: after It fits on a right beam he types the length (or taps the fact's parts) to earn it, or pay only Fix it + the typed length."
+ ],
+ "rule15": "NOT MET YET (the HoS's note at the top of the card; PROMPT-V5 section 2 seat 2): on a miss the beam tips, but the WHY card comes up at once (on screen by 700 ms) and covers the gap: at 1366 the lower half, at 390 almost the whole screen. No walkers step out, drop into the net and climb back up. The card is 4-5 lines, and its first line repeats the next one ('You built 22. Your beam was too short. Brackets first: 6 + 2 = 8. Then 8 × 3 = 24.' then 'Brackets first: 6 + 2 = 8. Then 8 × 3 = 24.' then the fact, then 'Remember: ...'). Rule 15: the fall first, seen; at most one short line after it.",
+ "fixed": [
+  "2L point 1: Fix it on a beam that fits is a miss, no pay, streak breaks, the fact comes back (game.js: res === 'land' -> judgedWrong).",
+  "2L point 2: the WHY after a wrong It fits names the friend (it.by + ' built ').",
+  "2L point 3: no glowing count on the friend's short beam."
+ ],
+ "checked": [
+  "Level 6: recomputed all 152 facts from the card text with my own evaluator (powers, brackets, negatives, roots, n = k, and x solved by search from -500 to 500): 152 of 152 match the key; every answer a whole number above 0; every 3-choice set has exactly one right; every worked line ends in the answer. Levels X7 35, P7 29, I7 24, I8 16, V7 24, Q7 24.",
+  "GAMES-SKY-2: all 10 pictures looked at against the order: faces (boy happy, thinking, oh!; guide smile, eager, proud) on transparent ground, no head outline; 7 textures; the title painting. Boys and men only, no words, no other religion's symbol (the far village's square tower has no cross). The leather and beard textures still show their four mirrored quarters (a cross-shaped seam); on shoes and a beard it hardly shows.",
+  "Played with a script (built with v2/build.js): X7 at 1366 and Q7 at 390, a short miss, a long miss, a Check the beam turn and right answers; no page errors. The people wear the painted cloth; their painted faces are small at 1366 and barely seen at 390.",
+  "node v2/tests/sky-bridges.js: 10 OK, 0 FAIL (bank 42 levels with chapter 8, every key judged right; the road plays at 1366 and 390 with misses; G6 random taps)."
+ ],
+ "changes": [
+  "1. Rule 15 (the HoS's first ask): let the fall play first (walkers step onto the short beam, it gives way, they drop into the net and climb back up; a long beam tips), with the right length as a glowing outline; then one short line ('Brackets first: 8 × 3 = 24.') and the Build it right button. Keep the long WHY for How to do it.",
+  "2. Check the beam: It fits must not pay on a coin flip (RULES 12, MISTAKES 43).",
+  "3. Faces: the painted faces are the new paint, but at 1366 a face is a few pixels; bring the camera closer to the boy and Reb Ezra when they react (the cheer, the oh!)."
+ ]
+}
