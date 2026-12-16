@@ -3,7 +3,7 @@
    New rule: less = without (fearless); ness = the state of being (sadness). Add them to the whole base word: keep the e (hopeless, forgiveness), keep double letters (stillness, fullness).
    A consonant + y changes y to i: empty, emptiness. Builds on: Unit 21. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws24', skill: 'I can add less and ness.', teams: 'less|ness',
+id: 'g5-ws24', skill: 'I can add less and ness.', builds: 'Unit 21: suffixes on a base word', teams: 'less|ness',
 say: { needless: 'need + less', harmless: 'harm + less', hopeless: 'hope + less (keep the e)', fearless: 'fear + less', bottomless: 'bottom + less', effortless: 'effort + less', meaningless: 'meaning + less', motionless: 'motion + less', ceaseless: 'cease + less (keep the e)',
  sadness: 'sad + ness', gladness: 'glad + ness', darkness: 'dark + ness', fullness: 'full + ness (keep ll)', stillness: 'still + ness (keep ll)', weakness: 'weak + ness', foolishness: 'foolish + ness', fondness: 'fond + ness', emptiness: 'empty: y to i, + ness', forgiveness: 'forgive + ness (keep the e)', fierceness: 'fierce + ness (keep the e)',
  disobey: 'dis + obey', mistrust: 'mis + trust', preview: 'pre + view', weightlessness: 'weight + less + ness', thoughtlessness: 'thought + less + ness', happiness: 'happy: y to i, + ness' },

@@ -3,7 +3,7 @@
    New rule: with one consonant between two vowels, try splitting BEFORE it first: mi · nus. The first part is open and its vowel is long.
    If that is not a real word, split AFTER the consonant: pan · ic. Then the first part is closed and its vowel is short. Builds on: Unit 10 (closed syllables). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws11', skill: 'I can spell words with open syllables.', teams: 'or|er|ar|y',
+id: 'g5-ws11', skill: 'I can spell words with open syllables.', builds: 'Unit 10: closed syllables', teams: 'or|er|ar|y',
 say: { minus: 'mi · nus (open: long i)', loser: 'lo · ser (open: o says /oo/, like lose; s says /z/)', humor: 'hu · mor (open: long u)', recent: 're · cent (open: long e, c says /s/)', student: 'stu · dent (open: long u)', equal: 'e · qual (open: long e, qu)', profile: 'pro · file (open: long o; file has silent e)', local: 'lo · cal (open: long o)', vacant: 'va · cant (open: long a)', decent: 'de · cent (open: long e, c says /s/)', legal: 'le · gal (open: long e)', smoky: 'smo · ky (open: long o; y says /ee/)', tyrant: 'ty · rant (open: y says long i)',
  closet: 'clos · et (closed: short o, s says /z/)', comet: 'com · et (closed: short o)', punish: 'pun · ish (closed: short u)', cavern: 'cav · ern (closed: short a)', shiver: 'shiv · er (closed: short i)', linen: 'lin · en (closed: short i)', panic: 'pan · ic (closed: short a)',
  valley: 'val · ley', fifteen: 'fif · teen', culture: 'cul · ture', fatigue: 'fa · tigue (gue at the end, like league)', fugitive: 'fu · gi · tive', league: 'league (gue at the end, like fatigue)' },

@@ -3,7 +3,7 @@
    New rule: a contraction joins two words and an apostrophe (’) takes the place of the missing letters: do + not = don’t (the o of not is gone).
    n’t = not; ’ve = have; ’ll = will; ’re = are; ’s = is; ’d = would or had. won’t is a special one (will not). Builds on: Grade 4 homophones (they’re, there). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws9', skill: 'I can spell contractions.', teams: 'n’t|’ve|’ll|’re|’s|’d|th|wh|sh|ou|ey|oe',
+id: 'g5-ws9', skill: 'I can spell contractions.', builds: 'Level 4 Unit 27: homophones (they’re, there)', teams: 'n’t|’ve|’ll|’re|’s|’d|th|wh|sh|ou|ey|oe',
 say: { 'We’re': 'We + are = We’re', 'Don’t': 'Do + not = Don’t', 'It’s': 'It + is = It’s', 'I’ll': 'I + will = I’ll', 'They’re': 'They + are = They’re', there: 'th · ere (ere says /air/ here)', 'you’ve': 'you + have = you’ve', 'we’ve': 'we + have = we’ve', 'I’ve': 'I + have = I’ve', 'we’ll': 'we + will = we’ll',
  'doesn’t': 'does + not = doesn’t', 'wasn’t': 'was + not = wasn’t', 'couldn’t': 'could + not = couldn’t', 'didn’t': 'did + not = didn’t', 'shouldn’t': 'should + not = shouldn’t', 'wouldn’t': 'would + not = wouldn’t', 'don’t': 'do + not = don’t', 'isn’t': 'is + not = isn’t',
  'she’d': 'she + would = she’d', 'he’d': 'he + would = he’d', 'that’s': 'that + is = that’s', 'what’s': 'what + is = what’s', 'there’s': 'there + is = there’s', 'you’re': 'you + are = you’re', 'we’re': 'we + are = we’re', 'they’re': 'they + are = they’re',

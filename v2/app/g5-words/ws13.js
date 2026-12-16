@@ -3,7 +3,7 @@
    New rule: a vowel team stays together in one syllable: coast · al, not co · astal. Sorted by team family. fairground has two teams (ai and ou), so it is spelled in the "We do" step, not sorted.
    Tricky ones taught: ou says short u in southern; ough says long o in although and /uf/ in roughness; augh says /af/ in laughter. Builds on: Unit 12. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws13', skill: 'I can keep a vowel team in one syllable.', teams: 'ough|augh|ou|ow|aw|au|oo|ai|oi|oa|ea|er|ar|ch|sh|th|ng|tion',
+id: 'g5-ws13', skill: 'I can keep a vowel team in one syllable.', builds: 'Unit 12: two vowels that are not a team', teams: 'ough|augh|ou|ow|aw|au|oo|ai|oi|oa|ea|er|ar|ch|sh|th|ng|tion',
 say: { grownup: 'grown · up (ow)', encounter: 'en · coun · ter (ou)', grouchy: 'grouch · y (ou)', boundary: 'bound · a · ry (ou)', doubting: 'doubt · ing (ou; silent b)', southern: 'south · ern (here ou says short u)', although: 'al · though (ough says long o)', roughness: 'rough · ness (ough says /uf/)',
  flawless: 'flaw · less (aw)', lawyer: 'law · yer (aw)', applause: 'ap · plause (au; s says /z/)', faucet: 'fau · cet (au; c says /s/)', caution: 'cau · tion (au; tion says /shun/)', laughter: 'laugh · ter (augh says /af/)',
  footprint: 'foot · print (oo)', appoint: 'ap · point (oi)', coastal: 'coast · al (oa)', bleachers: 'bleach · ers (ea)', entertain: 'en · ter · tain (ai)', fairground: 'fair · ground (ai, then ou)',

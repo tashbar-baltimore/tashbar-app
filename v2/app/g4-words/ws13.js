@@ -4,7 +4,7 @@
    New rule: c says /s/ before e, i or y (center, city). g often says /j/ before e (page). Right after a short vowel, /j/ is spelled dge (badge, wedge).
    Builds on: Unit 7 (tch after a short vowel, the same idea). Engine: ../g2-words/ws-unit.js. */
 WSU({ pics: { badge: null },   /* here a badge is a prize pin, not the police star in PIC */
-id: 'g4-ws13', skill: 'I can spell words with soft c and soft g.', teams: 'dge|er|ir|ou',
+id: 'g4-ws13', skill: 'I can spell words with soft c and soft g.', builds: 'Unit 7: tch after a short vowel; Level 2 Unit 8: soft c and soft g', teams: 'dge|er|ir|ou',
 say: { page: 'p \u00b7 a \u00b7 ge (g says /j/, silent e makes a say its name)', cage: 'c \u00b7 a \u00b7 ge (g says /j/, silent e makes a say its name)', stage: 's \u00b7 t \u00b7 a \u00b7 ge (g says /j/, silent e makes a say its name)', huge: 'h \u00b7 u \u00b7 ge (g says /j/, silent e makes u say its name)', circus: 'c (says /s/) · ir · c (says /k/) · u · s', center: 'c (says /s/) · e · n · t · er', city: 'c (says /s/) · i · t · y', ounce: 'ou · n · ce (c says /s/)', face: 'f · a · ce (c says /s/, silent e makes a say its name)' },
 groups: [
  { bin: 'soft c', tap: 'c that says /s/', words: ['center', 'circus', 'city', 'ounce', 'face'] },
@@ -28,7 +28,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'Short a, then /j/: <b>dge</b>. <b>badge</b>.', pay: 'Short vowel, then dge!' },
 teach: [
  { label: 'soft c', title: 'Watch me spell <em>center</em>.', parts: ['c', 'e', 'n', 't', 'er'], notes: ['/s/. But e comes next, so write <b>c</b>.', 'Short e. Write <b>e</b>.', '/n/. Write <b>n</b>.', '/t/. Write <b>t</b>.', '/er/. Write <b>er</b>.'], end: 'c before e says /s/: center.' },
- { label: 'dge', title: 'Now <em>wedge</em>.', parts: ['w', 'e', 'dge'], notes: ['/w/. Write <b>w</b>.', 'Short e. Write <b>e</b>.', '/j/ right after a short vowel. Write <b>dge</b>.'], end: 'Short vowel, then dge: wedge.' },
+ { label: 'dge', title: 'Now <em>wedge</em>.', parts: ['w', 'e', 'dge'], notes: ['/w/. Write <b>w</b>.', 'Short e. Write <b>e</b>.', '/j/ right after a short vowel. Usually <b>dge</b>.'], end: 'Short vowel, then dge: wedge. (Long words like cabbage and village end in ge.)' },
  { label: 'ge', title: 'Now <em>stage</em>.', parts: ['s', 't', 'a', 'ge'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', 'Long a. Write <b>a</b>.', '/j/ after a long vowel. Write <b>ge</b>. The e also makes a say its name.'], end: 'Long vowel, then ge: stage.' }
 ],
 who: { kind: 'who', say: 'How do you spell "bridge"? Who’s right?', show: '<p class="spsent">We walked over the ___.</p>',

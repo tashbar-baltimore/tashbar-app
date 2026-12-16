@@ -4,7 +4,7 @@
    New rule: a word ends in a consonant + y? Change y to i before er, est, ed or ly (funny, funnier). Keep the y before ing (crying),
    and after a vowel (played). Builds on: Unit 14 (babies) and Unit 16 (ed, ing). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws17', skill: 'I can change y to i before an ending.', teams: 'ie|er|est|ed|ly|ea|nn|rr|pp',
+id: 'g4-ws17', skill: 'I can change y to i before an ending.', builds: 'Unit 14: plurals with ies; Unit 16: ed and ing', teams: 'ie|er|est|ed|ly|ea|nn|rr|pp',
 say: { funniest: 'funny: y to i, + est', skipping: 'skip + p + ing', saving: 'save, drop the e, + ing', says: 's · ay · s (ay sounds like e here: a heart word)', funnier: 'funny: y to i, + er', merrier: 'merry: y to i, + er', happier: 'happy: y to i, + er', tiniest: 'tiny: y to i, + est',
  replied: 'reply: y to i, + ed', cried: 'cry: y to i, + ed', carried: 'carry: y to i, + ed', tried: 'try: y to i, + ed',
  easily: 'easy: y to i, + ly', prettily: 'pretty: y to i, + ly', happily: 'happy: y to i, + ly', busily: 'busy: y to i, + ly' },
