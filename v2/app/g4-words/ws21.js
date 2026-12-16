@@ -24,7 +24,7 @@ sortSay: 'Sort by the middle letters.', sortHint: 'Clap it. One sound or two in 
 hook: { label: 'Spring', title: 'Split between two consonants.', pic: '/pics/blossoming-tree-on-hill.webp', alt: 'A tree covered with pale pink flowers on a green hill',
  pair: [ { text: 'The tree will <b>blossom</b>.', pic: '/pics/blossoming-tree-on-hill.webp', alt: 'A tree covered with pale pink flowers on a green hill' },
          { text: 'We filled a <b>basket</b>.', pic: '/pics/ws-w-basket.webp', alt: 'A woven picnic basket' } ],
- point: 'Split the word between the two consonants in the middle: blos · som, bas · ket.' },
+ point: 'Two consonants in the middle? Often split between them: blos · som, bas · ket.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We go to camp in the ___.</p>', opts: ['sumer', 'summer'], right: 1, n: 'summer',
  why: 'sum · mer: the first part ends with m. <b>Summer</b>.', pay: 'sum · mer!' },
 teach: [
