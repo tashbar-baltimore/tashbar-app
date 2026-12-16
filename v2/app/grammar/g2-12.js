@@ -5,7 +5,7 @@
    Most items show the words WITHOUT the mark and ask which need it, so he decides by meaning (an owner, or more than one), never by spotting the mark. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
-var OM = ["Needs 's (an owner)", 'Just s (more than one)'], YN = ["Yes: 's, it has an owner", 'No: just more than one'];
+var OM = ["Needs 's (an owner)", 'Just s (more than one)'], YN = ["Yes: 's, an owner", 'No: more than one'];   /* same length: neither is the longest */
 GRU({
   id: 'gr-g2-12', code: 'GRAM.L02.12',
   skill: 'I can show who owns something with \'s.',
@@ -23,7 +23,7 @@ GRU({
   teach: [
     { label: 'belongs to', title: "Add <em>'s</em> to show who owns it.", text: "Shmuli's spoon is in the bowl.",
       steps: [["Whose spoon? <b>Shmuli's</b>.", [0], 'hA'], ["The <b>'s</b> says: it belongs to Shmuli.", [0], 'hC'], ['The thing he owns comes next: <b>spoon</b>.', [1], 'hB']],
-      end: "Owner + 's, then the thing he owns." },
+      end: "One owner: add 's, then the thing he owns." },
     { label: 'the mark', title: 'The little mark goes up <em>high</em>.', text: "Abba's oven is very hot.",
       steps: [["<b>Abba</b> + <b>'s</b> = <b>Abba's</b>.", [0], 'hA'], ['The little mark is an <b>apostrophe</b>.', [0], 'hC'], ['Write the mark up high, then the s.', []]],
       end: 'The apostrophe goes up high, before the s.' },

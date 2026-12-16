@@ -8,28 +8,38 @@
     "1": [
      {
       "skill": "Short a",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws1.html",
+      "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U01",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Short i",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws2.html",
+      "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U02",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Short o",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws3.html",
+      "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U03",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Short e",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws4.html",
+      "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U04",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Short u",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws5.html",
+      "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U05",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Blends",

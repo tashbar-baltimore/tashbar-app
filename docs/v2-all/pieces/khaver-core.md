@@ -64,3 +64,7 @@ Every point of re-review 2 is fixed, and the new world-kit pictures pass the pic
 The rules that held: ck, ll and dge after a short vowel; c before e; ai/oa/ow/y with "often".
 - Picture check 2026-12-16 09:07 UTC: nothing new since 05:34 (quiet check 1). WS-WORDS-1 still open: 116 of 152 to come.
 - Picture check 2026-12-16 12:09 UTC: nothing new (quiet check 2). WS-WORDS-1 still open: 116 of 152 to come.
+
+## Level 1 Word Study (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp)
+- Units 1-5 (short a, i, o, e, u): `v2/app/g1-words/ws1`-`ws5`, maker `l1-unit.js` (Level 1: hear the sounds, picture sorts, word chain). Codes WS.G1.U01-U05. Review asked (WS-G1-A). HANDOFF: `v2/app/g1-words/HANDOFF.md`.
+- For 1G (Snowline): the game half asks for skill WS.G1.U01-U05; "Coming soon" until Level 1 slopes exist. Words per unit: the `words` list in each ws file.

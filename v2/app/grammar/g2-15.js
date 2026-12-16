@@ -7,7 +7,7 @@
    Builds on: Lesson 14, action verbs. Engine: gr-unit.js. Story: the snowman and the plum nose (g1-snow). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
-var SN = ['Verb gets -s', 'No -s'], YN = ['Yes, add -s', 'No -s'];
+var SN = ['Verb gets -s', 'No -s'], YN = ['Add -s', 'Not -s'];   /* same length: neither is the longest */
 GRU({
   id: 'gr-g2-15', code: 'GRAM.L02.14',
   skill: 'I can make a verb match one or more, now.',
@@ -48,7 +48,7 @@ GRU({
     P('Does the verb get -s?', 'Who does it? <b>Shmuli and Eli</b>', YN, 1, 'Two boys: no -s. <b>Shmuli and Eli run.</b>')
   ],
   L2: [
-    P('Which verb fits?', 'Eli ___ a plum. (now)', ['holds', 'hold'], 0, 'One boy, now: <b>holds</b>.'),
+    P('Which verb fits?', 'Eli and I ___ a plum. (now)', ['hold', 'holds'], 0, 'Two of us: no -s. <b>hold</b>.'),
     P('Which verb fits?', 'The boys ___ the snowman. (now)', ['build', 'builds'], 0, 'More than one: no -s. <b>build</b>.'),
     P('Which verb fits?', 'I ___ in the snow. (now)', ['jumps', 'jump'], 1, 'With <b>I</b>: no -s. <b>jump</b>.'),
     P('Which verb fits?', 'The snow ___ fast. (now)', ['fall', 'falls'], 1, 'One thing, the snow: <b>falls</b>.'),

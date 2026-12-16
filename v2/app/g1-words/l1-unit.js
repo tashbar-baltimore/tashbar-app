@@ -19,16 +19,16 @@
      first grader says for it; a picture that could be named two ways is left out (fin and fish are both a goldfish: only fish; the tin can is "can";
      the mug and the cup look alike: only cup). Grouped by the short vowel sound in the word. */
   var PIC = {
-    cat: 'kabc-pic-cat', cap: 'kabc-pic-cap', hat: 'kabc-pic-hat', map: 'kabc-pic-map', mat: 'kabc-pic-mat', pan: 'kabc-pic-pan', can: 'kabc-pic-tin',
-    bag: 'ws-w-bag', jam: 'ws-w-jam', bat: 'small-bat-flying', apple: 'kabc-pic-apple', ant: 'kabc-pic-ant',
-    pin: 'kabc-pic-pin', fish: 'kabc-pic-fish', milk: 'kabc-pic-milk', gift: 'kabc-pic-gift', dish: 'kabc-pic-dish', ink: 'kabc-pic-ink', igloo: 'kabc-pic-igloo',
-    mop: 'kabc-pic-mop', pot: 'kabc-pic-pot', top: 'kabc-pic-top', dog: 'kabc-pic-dog', ox: 'kabc-pic-ox', box: 'ws-w-box', fox: 'ws-w-fox',
-    lock: 'kabc-pic-lock', rock: 'kabc-pic-rock', sock: 'kabc-pic-sock', clock: 'kabc-pic-clock', octopus: 'kabc-pic-octopus',
-    net: 'kabc-pic-net', bell: 'kabc-pic-bell', tent: 'kabc-pic-tent', nest: 'kabc-pic-nest', egg: 'kabc-pic-egg', belt: 'ws-w-belt', bed: 'white-pillows-on-bed', shell: 'kabc-pic-shell',
-    sun: 'kabc-pic-sun', bug: 'kabc-pic-bug', bun: 'kabc-pic-bun', cup: 'kabc-pic-cup', nut: 'kabc-pic-nut', drum: 'kabc-pic-drum', duck: 'kabc-pic-duck',
-    truck: 'kabc-pic-truck', tub: 'ws-w-tub', hut: 'ws-w-hut', cub: 'ws-w-cub', plum: 'ws-w-plum', umbrella: 'kabc-pic-umbrella'
+    cat: '/pics/kabc-pic-cat.webp', cap: '/pics/kabc-pic-cap.webp', hat: '/pics/kabc-pic-hat.webp', map: '/pics/kabc-pic-map.webp', mat: '/pics/kabc-pic-mat.webp', pan: '/pics/kabc-pic-pan.webp', can: '/pics/kabc-pic-tin.webp',
+    bag: '/pics/ws-w-bag.webp', jam: '/pics/ws-w-jam.webp', bat: '/pics/small-bat-flying.webp', apple: '/pics/kabc-pic-apple.webp', ant: '/pics/kabc-pic-ant.webp',
+    pin: '/pics/kabc-pic-pin.webp', fish: '/pics/kabc-pic-fish.webp', milk: '/pics/kabc-pic-milk.webp', gift: '/pics/kabc-pic-gift.webp', dish: '/pics/kabc-pic-dish.webp', ink: '/pics/kabc-pic-ink.webp', igloo: '/pics/kabc-pic-igloo.webp',
+    mop: '/pics/kabc-pic-mop.webp', pot: '/pics/kabc-pic-pot.webp', top: '/pics/kabc-pic-top.webp', dog: '/pics/kabc-pic-dog.webp', ox: '/pics/kabc-pic-ox.webp', box: '/pics/ws-w-box.webp', fox: '/pics/ws-w-fox.webp',
+    lock: '/pics/kabc-pic-lock.webp', rock: '/pics/kabc-pic-rock.webp', sock: '/pics/kabc-pic-sock.webp', clock: '/pics/kabc-pic-clock.webp', octopus: '/pics/kabc-pic-octopus.webp',
+    net: '/pics/kabc-pic-net.webp', bell: '/pics/kabc-pic-bell.webp', tent: '/pics/kabc-pic-tent.webp', nest: '/pics/kabc-pic-nest.webp', egg: '/pics/kabc-pic-egg.webp', belt: '/pics/ws-w-belt.webp', bed: '/pics/white-pillows-on-bed.webp', shell: '/pics/kabc-pic-shell.webp',
+    sun: '/pics/kabc-pic-sun.webp', bug: '/pics/kabc-pic-bug.webp', bun: '/pics/kabc-pic-bun.webp', cup: '/pics/kabc-pic-cup.webp', nut: '/pics/kabc-pic-nut.webp', drum: '/pics/kabc-pic-drum.webp', duck: '/pics/kabc-pic-duck.webp',
+    truck: '/pics/kabc-pic-truck.webp', tub: '/pics/ws-w-tub.webp', hut: '/pics/ws-w-hut.webp', cub: '/pics/ws-w-cub.webp', plum: '/pics/ws-w-plum.webp', umbrella: '/pics/kabc-pic-umbrella.webp'
   };
-  var src = function (w) { return '/pics/' + PIC[w] + '.webp'; };
+  var src = function (w) { return PIC[w]; };   /* written out in full above, so the 2.0 build copies every picture */
   /* the short vowels: the key picture (the vowel is its first sound) and the picture words for the sorts */
   var VOW = {
     a: { key: 'apple', words: ['cat', 'cap', 'hat', 'map', 'mat', 'pan', 'can', 'bag', 'jam', 'bat'] },
@@ -49,7 +49,7 @@
   var big = function (w) { return PIC[w] ? '<div class="wspic"><img src="' + src(w) + '" alt=""></div>' : ''; };
   if (!document.getElementById('l1-css')) { var st = document.createElement('style'); st.id = 'l1-css';
     st.textContent = '.l1pc{display:inline-block;line-height:0}.l1pc img{width:96px;height:96px;object-fit:contain}.sochip .l1pc img{width:52px;height:52px}' +
-      '.facard:has(.l1pc),.socard:has(.l1pc){padding:8px 10px;background:#fff}.pk .l1pc img{width:110px;height:110px}.picks:has(.l1pc){display:flex;flex-wrap:wrap;gap:12px;justify-content:center}' +
+      '.facard:has(.l1pc),.socard:has(.l1pc){padding:8px 10px;background:#fff}.pk .l1pc img{width:110px;height:110px}.picks:has(.l1pc){flex-direction:row;flex-wrap:wrap;justify-content:center}.pk:has(.l1pc){padding:8px 10px;text-align:center}' +
       '.l1bin{display:inline-flex;align-items:center;gap:8px}.l1bin img{width:44px;height:44px;object-fit:contain}.l1word{font-size:64px;font-weight:900;text-align:center;letter-spacing:4px;margin:6px 0;color:#3a2400}' +
       '.l1gap{font-size:46px;font-weight:900;text-align:center;letter-spacing:10px;margin:4px 0}.l1gap i{display:inline-block;min-width:40px;border-bottom:5px solid #e0452b;font-style:normal;color:#e0452b}' +
       '.wspic{text-align:center;margin:2px 0 6px}.wspic img{max-height:190px;max-width:60%;object-fit:contain;border-radius:14px;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}' +
@@ -84,7 +84,7 @@
     var sound = function (w, p) {
       var right = w[p], tl;
       if (p === 1) tl = shuffle('aeiou'.split(''));
-      else tl = shuffle([right].concat(shuffle(CONS.filter(function (c) { return c !== right && w.indexOf(c) < 0 && !(right === 'c' && c === 'k') && !(right === 'k' && c === 'c'); })).slice(0, 3)));
+      else tl = shuffle([right].concat(shuffle(CONS.filter(function (c) { return c !== right && w.indexOf(c) < 0 && !(right === 'c' && c === 'k') && !(right === 'k' && c === 'c') && !(right === 'j' && c === 'g'); })).slice(0, 3)));
       var gap = w.split('').map(function (c, i) { return i === p ? '<i>?</i>' : c; }).join(' ');
       return { kind: 'spell', n: right, say: 'What is the ' + POS[p] + ' sound?', hear: w + '. ' + w + '.', tiles: tl,
         show: (PIC[w] ? big(w) : '') + '<p class="l1gap">' + gap + '</p>',
@@ -112,10 +112,11 @@
     /* rhyme: two pictures that rhyme with the word, two that do not (same first sound or same vowel, never the same ending) */
     /* families with today's vowel (and picture words for at least two rhymes); Unit 1 uses only short a */
     var famPics = function (f) { return f.slice(1).filter(function (w) { return PIC[w]; }); };
-    var RHY = RIME.filter(function (f) { return famPics(f).length >= 2 && f[0].indexOf(V) >= 0; });
-    if (!RHY.length) RHY = RIME.filter(function (f) { return famPics(f).length >= 2 && KNOWN.some(function (v) { return f[0].indexOf(v) >= 0; }); });
+    /* today's vowel first; the families of vowels taught before join in (review), so no rhyme comes back again and again */
+    var RHY = RIME.filter(function (f) { return famPics(f).length >= 2 && f[0].indexOf(V) >= 0; }),
+      RHO = RIME.filter(function (f) { return famPics(f).length >= 2 && RHY.indexOf(f) < 0 && KNOWN.some(function (v) { return f[0].indexOf(v) >= 0; }); }), lastFam = null;
     var rhyme = function () {
-      var fam = pick(RHY), target = fam[0], yes = shuffle(famPics(fam)).slice(0, 2), tv = target.replace(/[^aeiou]/g, '');
+      var pool = RHY.concat(RHY.length < 3 ? RHO : []).filter(function (f) { return f !== lastFam; }), fam = lastFam = pick(pool.length ? pool : RHY), target = fam[0], yes = shuffle(famPics(fam)).slice(0, 2), tv = target.replace(/[^aeiou]/g, '');
       /* not rhymes: same first sound or same vowel, but a different ending sound, and no word of the family */
       var no = shuffle(Object.keys(PIC).filter(function (w) { return KEYS.indexOf(w) < 0 && fam.indexOf(w) < 0 && (w[0] === target[0] || vowOf(w) === tv) && w.slice(-2) !== target.slice(-2) && w.slice(-1) !== target.slice(-1); })).slice(0, 2);
       return { kind: 'findall', say: 'Tap the pictures that rhyme with ' + target + '.', show: '<p class="spsent">Rhymes with <b>' + target + '</b>. Tap to hear.</p>',
@@ -126,23 +127,28 @@
     var readPic = function (w) {
       var same = Object.keys(PIC).filter(function (x) { return x !== w && x.length === w.length && KEYS.indexOf(x) < 0; });
       var by = function (d) { return shuffle(same.filter(function (x) { return diff(x, w) === d; })); };
-      var dec = by(1).concat(by(2)); for (var d = 3; d < w.length && dec.length < 2; d++) dec = dec.concat(by(d));
+      var dec = by(1).concat(by(2)); for (var d = 3; d <= w.length && dec.length < 2; d++) dec = dec.concat(by(d));
       var opts = shuffle([w].concat(dec.slice(0, 2)));
       return { kind: 'pick', say: 'Read the word. Tap its picture.', show: '<p class="l1word">' + w + '</p>', opts: opts.map(card), right: opts.indexOf(w), n: w,
         why: slow(w) + ': <b>' + w + '</b>.', short: 'Read "' + w + '"', ansText: w, pay: 'You read ' + w + '!' };
     };
     /* words he reads: today's picture words where every letter says one sound (no sh, ck, ll ... before they are taught) */
-    var READ = VOW[V].words.filter(function (w) { return !/sh|ch|th|ck|ll|ss|ng/.test(w); });
+    /* middle-sound questions: half today's words, half CVC picture words with another vowel, so the answer is not always today's vowel (MISTAKES 3d) */
+    var OTHER = Object.keys(PIC).filter(function (w) { return /^[^aeiou][aeiou][^aeiou]$/.test(w) && w[1] !== V; }), midN = 0;
+    var mid = function () { return sound((midN++ + Math.floor(Math.random() * 2)) % 2 ? pick(OTHER) : pick(WORDS), 1); };
+    var READ = VOW[V].words.filter(function (w) { return w.length >= 3 && !/sh|ch|th|ck|ll|ss|ng/.test(w); });
     if (READ.length < 2) throw new Error('L1U ' + C.id + ': fewer than 2 picture words to read');
 
     var LEVELS = [
-      { name: 'Level 1: hear it', n: 4, gen: function (k) { return [picSort(4), sound(pick(WORDS), 1), sound(pick(WORDS), k % 2 ? 2 : 0), rhyme()][k] || sound(pick(WORDS), 1); } },
+      { name: 'Level 1: hear it', n: 4, gen: function (k) { return [picSort(4), mid(), sound(pick(WORDS), k % 2 ? 2 : 0), rhyme()][k] || mid(); } },
       { name: 'Level 2: spell it', n: 4, gen: function () { return spellW(pick(WORDS)); } },
       { name: 'Level 3: read it', n: 4, gen: function (k) { return k % 2 ? spellSent(pick(Object.keys(SENT))) : readPic(pick(READ)); } }
     ];
     var checkSet = function () { var w = shuffle(WORDS);
-      return [spellW(w[0], 'Spell it.', false), spellW(w[1], 'Spell it.', false), sound(w[2], 1), readPic(pick(READ)), spellW(w[3], 'Spell it.', false), rhyme()]; };
+      return [spellW(w[0], 'Spell it.', false), spellW(w[1], 'Spell it.', false), mid(), readPic(pick(READ)), spellW(w[3], 'Spell it.', false), rhyme()]; };
 
+    /* for the answer-key check (v2/app/g1-words/check-keys.js): every item maker, so a script can draw each one many times */
+    window.__L1 = { picSort: picSort, sound: sound, rhyme: rhyme, readPic: readPic, spellW: spellW, spellSent: spellSent, findSound: findSound, checkSet: checkSet, LEVELS: LEVELS, READ: READ, PIC: PIC, VOW: VOW, RIME: RIME, cfg: C };
     /* --- the screens --- */
     var S = [];
     S.push({ id: 'hook', sec: 'warm', label: C.hook.label, run: function (sc) {
@@ -165,8 +171,8 @@
     var teachOf = function (t) { if (t.parts) return t; var w = t.w;
       return { label: t.label || w, title: 'Watch me spell <em>' + w + '</em>.', pic: PIC[w] ? src(w) : '', parts: w.split(''),
         notes: ['First sound: <b>' + w[0] + '</b>.', 'Middle sound: <b>' + w[1] + '</b>. ' + (t.note || NAMES[w[1]] + '.'), 'Last sound: <b>' + w[2] + '</b>.'], end: slow(w) + '. <b>' + w + '</b>!' }; };
-    C.teach.forEach(function (t, i) { var T = teachOf(t); S.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Learn: ' + (T.label || ''), run: function (sc) { boxes(sc, T); } }); });
-    S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Say it slowly. Listen to the middle.', false]; PV.ask(sc, sound(pick(WORDS), 1), 'learn', PV.go); } });
+    C.teach.forEach(function (t, i) { var T = teachOf(t); if (!i && !t.parts) T.end += ' <b>' + V + '</b> is a vowel. The vowels are a, e, i, o, u.'; S.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Learn: ' + (T.label || ''), run: function (sc) { boxes(sc, T); } }); });
+    S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Say it slowly. Listen to the middle.', false]; PV.ask(sc, sound(pick(OTHER), 1), 'learn', PV.go); } });   /* Together: a word with another vowel, so he listens, not guesses today's */
     S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = [C.who.hint, true]; PV.ask(sc, C.who, 'learn', PV.go); } });
     S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Say it slowly. One letter for each sound.', true]; PV.ask(sc, spellW(C.we3 || pick(WORDS)), 'learn', PV.go); } });
     S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Rhymes end the same.', true]; PV.ask(sc, rhyme(), 'learn', PV.go); } });
@@ -201,14 +207,14 @@
     } });
     var stars = 1;
     S.push({ id: 'check', sec: 'check', label: 'Spelling test', run: function (sc) {
-      PV.show(sc, STAGE.say('Now your <em>word test</em>. No hints.') + '<p style="font-size:22px">6 questions. Get 5 right to pass. Tap 🔊 to hear again.</p>');
+      PV.show(sc, STAGE.say('Now your <em>word test</em>. No hints.') + '<p style="font-size:22px">6 questions. Get 5 right to pass. Tap Hear it to hear a word again.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
     } });
     S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
       var pr = PV.log.product, made = pr.length ? [pr[0].from].concat(pr.map(function (x) { return x.to; })) : C.chain;
       PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic"><img src="' + C.done.pic + '" alt="' + C.done.alt + '"><div>' + STAGE.finish(stars) + '</div></div>' +
         '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your word chain</b></p><div class="chain">' + made.map(function (w) { return '<span>' + w + '</span>'; }).join('→') + '</div>' +
-        '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>');
+        '<div class="home"><b>At home:</b> ' + C.done.home + '</div>');
       window.__pv.done = true;
     } });
     window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S,
