@@ -1,0 +1,19 @@
+{
+ "batch": "FIX1-A (rule 11: g2-words ws2-ws6, every word he reads taught by that unit; commit 5d693aee)",
+ "reviewer": "independent (did not build it): session_011aBuQrtDwMPFHzC3muQnsj, seat REV3",
+ "date": "2026-12-16",
+ "kind": "re-review of one fix; only g2-words/ws3 carries scores here (a wrong why), so the others keep their earlier full reviews",
+ "how": "Read every changed line. Ran decodable.py: Units 2-6 now 0 words he reads that are not taught (directions read aloud: 6-10 each, lower priority). Tried every new or changed blank against all ten words of its unit (they are used only as spelling dictation with the word said first, ws-unit.js spellSent, so 'We ___ lunch at one.' fitting ate and made is not a two-fit problem). Checked every new clue against the ten words, every note to fix (six misspellings, each a unit word: Unit 3 plns, mlk, blt, maks, trps, gras), and every oops choice. Played G2ONLY=g2-words/ws2..ws6: 10 OK, 0 FAIL at 1366 and 390 with misses.",
+ "verdict": "ws2, ws4, ws5, ws6 Pass; ws3 Needs work (one false rule as the right why)",
+ "lessons": {
+  "g2-words/ws3": {"scores": {"answers": 1, "words": 3, "teach": 4, "practice": 4, "check": 4}, "overall": 1, "verdict": "Needs work", "ready": "Fix the oops why first",
+   "wrong_answers": ["oops 'Dovid spelled grass as gras. Why?': the right choice 'Short a, then s at the end: ss.' is a false rule (gas, has, as end in one s after short a; the fix narrowed MISTAKES 1's 'Short vowel, then s at the end' but it is still false). Say what is true of this word: 'Grass ends in two s's.' or 'Grass ends in ss.'"],
+   "change": ["Make the right why true for this word only (above).", "Its decoy 'Grass needs an e at the end.' is fine; keep 'He left out the r.' false (it is: gras has the r)."]}
+ },
+ "notes": {
+  "g2-words/ws2": "Pass. Every blank one fit; 'his pet sheep' (sheep: ee is in her Level 1 book) ok.",
+  "g2-words/ws4": "Pass. 'We ___ lunch at one.' fits ate and made, but it is dictation with the word said first.",
+  "g2-words/ws5": "Pass. Small: the clue 'a long tube for gas' (pipe) is odd beside the sink sentence; 'a long tube for water' is clearer.",
+  "g2-words/ws6": "Pass. Small: 'jab' in the poke clue is a hard word for the weakest reader; 'push with a stick' reads easier."
+ }
+}

@@ -12,7 +12,7 @@ import { createYard } from './world.js';
 
 const B = window.YARDBANK, H = window.YARDHELP, S = window.STAGE, esc = H.esc, dig = H.dig;
 const KEY = 'yard2', RUN = 20, REVIEW = 4, PASS = 17, RACE = 10, RACE_PASS = 9;
-const SITES = { A1: 'the tool shed', A2: 'the mule stable', A3: 'the water trough', A4: 'the yard fence', A5: 'the gatekeeper’s hut', B1: 'the first house', B2: 'the second house', B3: 'the third house', B4: 'the fourth house', E1: 'the well', E2: 'the well house roof', E3: 'the bakery oven',
+const SITES = { A1: 'the tool shed', A2: 'the mule stable', A3: 'the water trough', A4: 'the yard fence', A5: 'the gatekeeper’s hut', A6: 'the woodshed', B1: 'the first house', B2: 'the second house', B3: 'the third house', B4: 'the fourth house', E1: 'the well', E2: 'the well house roof', E3: 'the bakery oven',
   C1: 'the market hall', C2: 'the market roof', J1: 'the street of houses', J2: 'the scaffold tower', J3: 'the stonecutter’s bench', J4: 'the new Beis Midrash' };
 const GEAR = [   /* things he keeps: a rung mastered upgrades his yard, and they change the game */
   { id: 'awning', rung: 'MATH.PV.L03.02', name: 'A striped awning', what: 'Shade over your dispatch table.' },
@@ -31,7 +31,7 @@ function gear() { const u = {}; GEAR.forEach(g => u[g.id] = has(g.id)); return u
 function ladder() { const small = P.small || B.levels.some(l => l.ch === 'c0' && P.lv[l.id]); return B.levels.filter(l => small || l.ch !== 'c0'); }
 function nextLevel() { const L = ladder(); return L.find(l => !passed(l.id)) || L[L.length - 1]; }
 const allDone = () => ladder().every(l => passed(l.id));
-const SMALL = id => /^A[235]$/.test(id || '');   /* numbers below 100: no slabs on the panel */
+const SMALL = id => /^A[2356]$/.test(id || '');   /* numbers below 100: no slabs on the panel */
 
 /* sounds of the yard (made in code; recorded ones can replace them) */
 const SFX = (function () {
@@ -188,11 +188,17 @@ function panel(it) {
 }
 /* one piece on or off the wagon. Past 9 or below 0 the pieces trade, in front of him: that trade is the skill */
 const UP = { o: 't', t: 'h' }, DOWN = { t: 'o', h: 't' }, NAME = { h: 'slab', t: 'beam', o: 'block' };
-function change(k, d) {
+function change(k, d) {   /* trades chain like real pieces: 99 + 1 (ten blocks make a beam, then ten beams make a slab), 100 - 1 (a slab breaks, then a beam) (YARD-2) */
   if (d > 0 && inp[k] === 9) {
-    if (!UP[k] || inp[UP[k]] === 9 || (SMALL(cur && cur.lv) && k === 't')) return; inp[k] = 0; inp[UP[k]]++; tradeSay('Ten ' + NAME[k] + 's make one ' + NAME[UP[k]] + '!');
+    const chain = []; let j = k; while (j && inp[j] === 9) { chain.push(j); j = UP[j]; }
+    if (!j || (SMALL(cur && cur.lv) && j === 'h')) return;
+    chain.forEach(x => { inp[x] = 0; }); inp[j]++;
+    tradeSay(chain.map(x => 'Ten ' + NAME[x] + 's make one ' + NAME[UP[x]] + '!').join(' '));
   } else if (d < 0 && inp[k] === 0) {
-    const up = UP[k]; if (!up || !inp[up]) return; inp[up]--; inp[k] = 9; tradeSay('One ' + NAME[up] + ' breaks into ten ' + NAME[k] + 's!');
+    const chain = []; let j = k; while (j && inp[j] === 0) { chain.push(j); j = UP[j]; }
+    if (!j) return;
+    inp[j]--; chain.forEach(x => { inp[x] = 9; });
+    tradeSay(chain.slice().reverse().map(x => 'One ' + NAME[UP[x]] + ' breaks into ten ' + NAME[x] + 's!').join(' '));
   } else inp[k] += d;
   SFX.block(); tally();
 }

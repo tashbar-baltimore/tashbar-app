@@ -905,6 +905,20 @@
       "game": "The Builders' Yard (Level 1 rungs coming)"
      },
      {
+      "skill": "The equal sign: are both sides the same? (true or false, make it true)",
+      "lesson": "/g1-math/eqs.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: number sentences), with Level 1 skill MATH.OPS.L02.08 balance scale",
+      "code": "MATH.OPS.L02.08",
+      "game": "none yet: no game practices the equal sign (waits on 2G)"
+     },
+     {
+      "skill": "Story problems within 20 (in all, left, how many more, how many put in)",
+      "lesson": "/g1-math/story.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: word problems), with Level 1 skill MATH.OPS.L02.09",
+      "code": "MATH.OPS.L02.09",
+      "game": "none yet: no game practices story problems (waits on 2G)"
+     },
+     {
       "skill": "Add and take away review (book 1.4)",
       "lesson": "",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
