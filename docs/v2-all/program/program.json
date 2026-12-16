@@ -789,7 +789,9 @@
      {
       "skill": "Doubles and doubles + 1",
       "lesson": "",
-      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
+      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
+      "code": "MATH.OPS.L02.04",
+      "game": "The Sky Bridges, levels A2 Doubles, A4 Near doubles"
      },
      {
       "skill": "Place value of a digit",
@@ -799,7 +801,9 @@
      {
       "skill": "Count back 1, 2 or 3",
       "lesson": "",
-      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
+      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
+      "code": "MATH.OPS.L02.03",
+      "game": "The Sky Bridges, level C1 Count on and back"
      },
      {
       "skill": "Tell time on a clock (book 1.4, to read when sent smaller)",
@@ -978,7 +982,7 @@
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L03.03",
-      "game": "The Sky Bridges, levels A1-A6",
+      "game": "The Sky Bridges, levels C1, A2, A4, A3, A1, A5, A6",
       "family": "2. Place value and facts",
       "note": "strategies are Grade 1 lessons (1.0 MATH.OPS.L02.*); in Grade 2 this is fluency, so the game carries it"
      },
@@ -987,7 +991,7 @@
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L03.03",
-      "game": "The Sky Bridges, levels S1-S2",
+      "game": "The Sky Bridges, levels A7, S1, S2, FX",
       "family": "2. Place value and facts",
       "note": "as above: fluency, the game carries it"
      },
@@ -1039,7 +1043,7 @@
       "lesson": "/g3-math/div2.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.OPS.L04.02",
-      "game": "The Sky Bridges, divide levels",
+      "game": "The Sky Bridges, level D2 All dividing",
       "family": "2. Place value and facts"
      },
      {
@@ -1109,7 +1113,7 @@
       "lesson": "/g3-math/times2.html",
       "source": "2.0 math ladder (her research paper decisions); her Books 5-6 order: x4 double the double, x3 double plus one group, then x6",
       "code": "MATH.OPS.L04.05",
-      "game": "The Sky Bridges, levels M4-M6",
+      "game": "The Sky Bridges, levels M4 Times 4, M5 Times 3, M6 Times 6 (her order: 4 before 3)",
       "family": "2. Place value and facts"
      },
      {
@@ -1133,7 +1137,7 @@
       "lesson": "/g3-math/times5.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.OPS.L04.08",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Sky Bridges, level MT Times tens (a plank is a ten)",
       "family": "2. Place value and facts"
      },
      {
@@ -1155,7 +1159,7 @@
       "lesson": "",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
       "code": "MATH.OPS.L04.11",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level MQ Square facts",
       "family": "2. Place value and facts",
       "plan": "/g3-math/sq1.html"
      },
@@ -1164,7 +1168,7 @@
       "lesson": "",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
       "code": "MATH.OPS.L04.12",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level D1 Divide by 1, 2, 5 and 10",
       "family": "2. Place value and facts",
       "plan": "/g3-math/div3.html"
      },
@@ -1173,7 +1177,7 @@
       "lesson": "",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
       "code": "MATH.OPS.L04.13",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level D9 Divide by 9",
       "family": "2. Place value and facts",
       "plan": "/g3-math/div4.html"
      },
@@ -1305,7 +1309,7 @@
       "plan": "/g4-math/fact12.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md); her Book 7",
       "code": "MATH.OPS.L05.12",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, levels M11, M12, MZ, DZ (chapter 7, The Far Ridge)",
       "family": "2. Place value and facts"
      },
      {

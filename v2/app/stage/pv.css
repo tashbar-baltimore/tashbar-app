@@ -274,7 +274,7 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 /* big numbers (Grades 3-5): the chart to the millions, place-value discs, the column way */
 .chart.bigc{gap:5px;align-items:flex-end}.chart.bigc .pl b{width:56px;height:72px;font-size:40px;border-radius:12px}.chart.bigc .pl small{font-size:10px;width:60px;text-align:center;line-height:1.1;min-height:22px;display:flex;align-items:flex-end;justify-content:center}
 .chart.bigc .comma{font-size:44px;font-weight:800;color:#7a5a2e;align-self:flex-end;padding-bottom:6px}
-.digits.bigd .dg{width:64px;height:88px;font-size:56px}.digits.bigd ~ .digits.lab span,.digits.lab span{overflow-wrap:anywhere}
+.digits.bigd{gap:8px}.digits.bigd .dg{width:64px;height:88px;font-size:56px}.digits.bigd + .digits.lab{gap:8px}.digits.bigd + .digits.lab span{width:64px;font-size:10px;line-height:1.15}
 .dmat{background:#fff8e8;border:3px solid #e3c98f;border-radius:18px;padding:10px}
 .dbins{display:grid;grid-template-columns:repeat(var(--np),1fr);gap:6px;margin-bottom:8px}
 .dbin{border:0;background:#fff;border-radius:14px;box-shadow:0 4px 0 #d9c49c;padding:6px 2px;cursor:pointer;display:grid;place-items:center}
@@ -297,6 +297,7 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .colside{display:flex;flex-direction:column;align-items:center;gap:10px}
 .colnow{font-size:20px;font-weight:800;color:#2e7a3c;text-transform:uppercase}
 @media (max-width:700px){.chart.bigc .pl b{width:40px;height:58px;font-size:30px}.chart.bigc .pl small{width:42px;font-size:8px}.chart.bigc{gap:2px}.chart.bigc .comma{font-size:30px}
- .digits.bigd .dg{width:44px;height:66px;font-size:40px}
+ .digits.bigd{gap:4px}.digits.bigd .dg{width:48px;height:66px;font-size:40px}.digits.bigd + .digits.lab{gap:4px}.digits.bigd + .digits.lab span{width:48px;font-size:8px;text-transform:none}
+ .chart.bigc .pl small{text-transform:none;letter-spacing:0;font-size:8px;width:44px}
  .dmat{padding:6px}.dbins,.dcols{gap:3px}.disc{width:38px;height:38px;font-size:9px}.dgrp .disc{width:24px;height:24px;font-size:7px}.dcol h3{font-size:8px}.dcol{min-height:120px;padding:4px 1px}
  .colgrid{grid-template-columns:repeat(var(--L),40px);font-size:36px}.colgrid .cc{height:46px}.colgrid s{font-size:24px}.colwrap{gap:10px}}
