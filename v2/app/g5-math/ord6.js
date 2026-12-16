@@ -112,6 +112,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'Inside first, then × ÷, then <em>+ −</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your Sukkos lists', home: 'write a shopping list for Shabbos with prices. Make one expression for the total.' }, box);
+  G4.done(S, { say: 'Inside first, then × ÷, then <em>+ −</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your Sukkos lists', home: 'Write a shopping list for Shabbos with prices. Make one expression for the total.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g5-ord6', skill: 'I can work out an expression in the right order: ( ) and [ ], then × and ÷, then + and −.', builds: 'Expressions with ( ), and multiplying by 2 digits', grower: { label: 'Items bought', slots: 40 }, screens: S }); });
 })();

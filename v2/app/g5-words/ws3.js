@@ -38,7 +38,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "duty"? Who’s right?', show: '<p class="spsent">It is our ___ to help others.</p>',
  opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'dooty' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'duty' } ], right: 1,
  why: 'du · ty: an open syllable. After d, u says /oo/: <b>duty</b>.', pay: 'Dovid kept it open!', hint: 'Clap it: du-ty.' },
-we3: { w: 'booth', hint: 'b, oo, th.' },
+we3: { w: 'booth', hint: 'Spell it: b, oo, th.' },
 par: { who: 'Avi', pic: '/pics/astronaut-on-the-moon.webp', alt: 'An astronaut on the moon',
  text: 'We read about the first trip to the moon. Only a fue men went. The vue of Earth was amazing. Their duety was to collect rocks. They did not loose their tools. They had to proove they were there. The Earth had a blue hew.',
  fix: [['fue', 'few'], ['vue', 'view'], ['duety', 'duty'], ['loose', 'lose'], ['proove', 'prove'], ['hew', 'hue']] },

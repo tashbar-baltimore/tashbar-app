@@ -108,6 +108,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can solve <em>story problems</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Market day', home: 'make up a story for 9 + 6 and one for 14 − 5.' }, box);
+  G4.done(S, { say: 'I can solve <em>story problems</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Market day', home: 'Make up a story for 9 + 6 and one for 14 − 5.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-story', skill: 'I can solve a story problem.', builds: 'Level 1, Lesson 14: find the missing number', grower: { label: 'Fruit', slots: 40 }, screens: S }); });
 })();

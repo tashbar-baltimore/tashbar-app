@@ -10,8 +10,9 @@ GRU({
   skill: 'I can write commands and exclamations.',
   builds: 'Lesson 2: statements and questions',
   photos: [['/pics/g1-sukkah-p3.webp', 'Shmuli, Eli and Abba run through the rain with a box'], ['/pics/g1-sukkah-p6.webp', 'Shmuli and Eli point at a rainbow over the sukkah'], ['/pics/g1-sukkah-p1.webp', 'Shmuli and Eli hold up a long paper chain']],
-  hook: { label: 'Run!', title: 'The rain came fast. Abba called out!',
+  hook: { label: 'Run!', title: 'Do it, or a feeling?',
     pic: '/pics/g1-sukkah-p3.webp', alt: 'Shmuli, Eli and Abba run through the pouring rain holding a box over their heads',
+    pair: [{ text: '<b>Bring</b> the box inside.' }, { text: 'What a storm<b>!</b>' }], point: 'A command tells you to do something. An exclamation shows a big feeling.',
     lines: ['Abba said: <b>Bring the box inside.</b>', 'Eli said: <b>What a storm!</b>', 'One tells you to <b>do</b> something. One shows a <b>feeling</b>.'] },
   hookb: P('Which one tells you to do something?', '', ['What a storm!', 'Bring the box inside.', 'Is the box inside?'], 1, '<b>Bring the box inside.</b> tells Eli what to do.', { pay: 'That is a command!' }),
   warm: [

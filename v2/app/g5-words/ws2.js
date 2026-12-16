@@ -38,7 +38,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "growth"? Who’s right?', show: '<p class="spsent">The plant’s ___ was fast.</p>',
  opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'growth' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'groath' } ], right: 0,
  why: 'Growth comes from grow: grow + th.', pay: 'Avi kept grow!', hint: 'What word is inside it?' },
-we3: { w: 'greet', hint: 'g, r, ee, t.' },
+we3: { w: 'greet', hint: 'Spell it: g, r, ee, t.' },
 par: { who: 'Eli', pic: '/pics/boiled-egg-cut-in-half-shell.webp', alt: 'A boiled egg cut in half',
  text: 'At breakfast I ate an egg. The yoke was bright. I added some spise. My coche says eggs help growth. I payed for my own juice. Then I went to greit my friends. My folkes waved goodbye.',
  fix: [['yoke', 'yolk'], ['spise', 'spice'], ['coche', 'coach'], ['payed', 'paid'], ['greit', 'greet'], ['folkes', 'folks']] },

@@ -96,6 +96,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can read and make a <em>picture graph</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The snack stand', home: 'ask your family: apples, pears or plums? Make a graph.' }, box);
+  G4.done(S, { say: 'I can read and make a <em>picture graph</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The snack stand', home: 'Ask your family: apples, pears or plums? Make a graph.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-graph', skill: 'I can read and make a picture graph.', builds: 'Level 1, Lesson 20: story problems', grower: { label: 'Snacks', slots: 40 }, screens: S }); });
 })();

@@ -87,6 +87,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can tell <em>time</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Shmuli\'s day', home: 'read a clock at home on the hour and at half past.' }, box);
+  G4.done(S, { say: 'I can tell <em>time</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Shmuli\'s day', home: 'Read a clock at home on the hour and at half past.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-clock', skill: 'I can tell time to the hour and half hour.', builds: 'Level 1, Lesson 3: counting to 20', grower: { label: 'Clocks', slots: 40 }, screens: S }); });
 })();

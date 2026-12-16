@@ -21,8 +21,9 @@ GRU({
     'Eli dried the ship.': ['Eli wiped the ship.'], 'Eli rocked the ship.': ['Eli shook the ship.']
   },
   photos: [['/pics/g1-ship-p4.webp', 'The little red ship zooms across the water in the tub while Shmuli and Eli cheer'], ['/pics/g1-ship-p7.webp', 'A giant splash from the tub soaks Shmuli, Eli and a surprised wet Hop'], ['/pics/g1-ship-p8.webp', 'Hop sleeps on a striped towel in the sun while Shmuli and Eli tiptoe away with the ship']],
-  hook: { label: 'What did they do?', title: 'Zoom! The ship is off!',
+  hook: { label: 'What did they do?', title: 'Action words.',
     pic: '/pics/g1-ship-p4.webp', alt: 'The little red ship zooms across the water in the tub while Shmuli and Eli cheer',
+    pair: [{ text: 'The ship <b>zoomed</b>.' }, { text: 'The boys <b>cheered</b>.' }], point: 'An action verb tells what someone did.',
     lines: ['The ship <b>zoomed</b>. The boys <b>cheered</b>.', 'These words tell what they did.', 'Today: <b>action verbs</b>.'] },
   hookb: P('What did the ship do?', '<b>The ship zoomed across the tub.</b>', ['across', 'zoomed', 'tub'], 1, 'It <b>zoomed</b>. That word tells what the ship did.', { pay: 'Zoom! You found it!' }),
   warm: [

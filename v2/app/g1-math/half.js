@@ -94,6 +94,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can cut <em>halves</em> and <em>quarters</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Shmuli\'s cake', home: 'cut a sandwich into halves, then quarters.' }, box);
+  G4.done(S, { say: 'I can cut <em>halves</em> and <em>quarters</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Shmuli\'s cake', home: 'Cut a sandwich into halves, then quarters.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-half', skill: 'I can cut a whole into halves and quarters.', builds: 'Level 1, Lesson 23: shape rules', grower: { label: 'Cakes', slots: 40 }, screens: S }); });
 })();

@@ -27,3 +27,6 @@ As written in `core-grammar.md` "Level split": 3L Level 2 and the maker `gr-unit
 ## Decisions
 - "Builds on" says "Level 1" / "Lesson n", never "Grade" (HoS: Level 1-7 on screen).
 - g2-4 warm-ups follow its `builds` (Lesson 1), so the warm-up label and its items match.
+
+## Note from FIX2 (2026-12-16)
+Seat FIX2 (session_011aBuQpsJpUt6WAiopfswPi) fixed rule 12 in g2-1 to g2-15 while 3L waited on a re-review: 92 two-choice questions now have a real third choice or are "tap every" (list in `docs/v2-all/FIX2.md`). Every lesson plays to Done at 1366 and 390. Check: `node docs/v2-all/program/choices.js -v`. The re-reviewer of GRAM-G2-B-FIX should look at the new items too.

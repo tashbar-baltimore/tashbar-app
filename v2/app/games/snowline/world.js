@@ -8,6 +8,7 @@
    /pics/game-tex-bark.webp /pics/game-tex-meadow.webp /pics/game-tex-brass.webp /pics/game-tex-planks.webp
    /pics/snow-skier-back.webp /pics/snow-skier-left.webp /pics/snow-skier-right.webp
    /models/game-pine-snow-2.glb /models/game-peak-snow-2.glb /models/game-rock-2.glb /models/game-lantern-2.glb */
+if (document.fonts && document.fonts.load) document.fonts.load('900 40px Andika');   /* rule 13 (FIX2): the words on the boards use Andika, the round a and g; load its bold face before the first board */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
 
@@ -212,7 +213,7 @@ export async function createWorld(canvas, opt) {
     else { g.addColorStop(0, '#fff7e6'); g.addColorStop(1, '#efdcb8'); }
     x.fillStyle = g; x.fill(); x.lineWidth = 14; x.strokeStyle = state === 'right' ? '#a86a00' : '#7a5230'; x.stroke();
     x.globalAlpha = 0.08; x.fillStyle = '#5a3a1a'; for (let i = 0; i < 7; i++) x.fillRect(20, 40 + i * 32, 728, 3); x.globalAlpha = 1;
-    let fs = 170; x.font = '800 ' + fs + 'px Nunito, "Trebuchet MS", system-ui, sans-serif'; while (x.measureText(word).width > 680 && fs > 60) { fs -= 6; x.font = '800 ' + fs + 'px Nunito, "Trebuchet MS", system-ui, sans-serif'; }
+    let fs = 170; x.font = '800 ' + fs + 'px Andika, "Trebuchet MS", system-ui, sans-serif'; while (x.measureText(word).width > 680 && fs > 60) { fs -= 6; x.font = '800 ' + fs + 'px Andika, "Trebuchet MS", system-ui, sans-serif'; }
     x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = state === 'dim' ? '#6d665b' : '#2b1d10'; x.fillText(word, 384, 142);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
   }

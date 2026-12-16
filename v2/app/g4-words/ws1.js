@@ -40,7 +40,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "build"? Who’s right?', show: '<p class="spsent">Let’s ___ a sukkah in the yard.</p>',
  opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'bild' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'build' } ], right: 1,
  why: 'Build has a tricky short i: <b>ui</b>. Spell it b · ui · l · d: <b>build</b>.', pay: 'Dovid knew the ui!', hint: 'This short i hides in two letters.' },
-we3: { w: 'shelf', hint: 'sh, then short e, then l and f.' },
+we3: { w: 'shelf', hint: 'Spell it: sh, then short e, then l and f.' },
 par: { who: 'Naftali', pic: '/pics/core-math-pv0401-today.webp', alt: 'A boy by a long shelf of seforim',
  text: 'Our class wants to bild a new shelf for the seforim. Rebbi gave us a hent. Measure first! Moshe left a big blott of ink on the plan. We counted the summ of all the boards. Then the bel rang, and we went to the jim.',
  fix: [['bild', 'build'], ['hent', 'hint'], ['blott', 'blot'], ['summ', 'sum'], ['bel', 'bell'], ['jim', 'gym']] },

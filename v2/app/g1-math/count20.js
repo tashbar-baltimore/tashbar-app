@@ -97,6 +97,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can count to <em>20</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your chains', home: 'count 20 spoons. Make a full 10 first.' }, box);
+  G4.done(S, { say: 'I can count to <em>20</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your chains', home: 'Count 20 spoons. Make a full 10 first.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-count20', skill: 'I can count to 20.', builds: 'Level K: Ten and Some More', game: { game: 'yard', skill: 'MATH.NUM.L02.01' }, grower: { label: 'Chain links', slots: 40 }, screens: S }); });
 })();

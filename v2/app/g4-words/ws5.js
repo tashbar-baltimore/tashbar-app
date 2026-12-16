@@ -35,7 +35,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "load"? Who’s right?', show: '<p class="spsent">Help me ___ the van for the trip.</p>',
  opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'load' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'lowd' } ], right: 0,
  why: 'In load, long o in the middle is <b>oa</b>: <b>load</b>.', pay: 'Eli put oa in the middle!', hint: 'Long o in the middle of the word.' },
-we3: { w: 'coach', hint: 'oa, then ch.' },
+we3: { w: 'coach', hint: 'Spell it: oa, then ch.' },
 par: { who: 'Shmuli', pic: '/pics/alaska-snowy-mountain-forest.webp', alt: 'A snowy mountain',
  text: 'Our coche took us on a trip. We had to lode the van. The river did not flo because of the ice. I chos a seat by the window. The soul of my boot got wet. Then mowst of us were cold!',
  fix: [['coche', 'coach'], ['lode', 'load'], ['flo', 'flow'], ['chos', 'chose'], ['soul', 'sole'], ['mowst', 'most']] },

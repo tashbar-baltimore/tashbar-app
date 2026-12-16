@@ -35,7 +35,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "pitcher"? Who\u2019s right?', show: '<p class="spsent">Ima filled the ___ with juice.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'picher' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'pitcher' } ], right: 1,
  why: 'Short i, then /ch/: <b>tch</b>. <b>Pitcher</b>.', pay: 'Eli used tch!', hint: 'Is the vowel before /ch/ short?' },
-we3: { w: 'choose', hint: 'ch, then oo, then s and silent e.' },
+we3: { w: 'choose', hint: 'Spell it: ch, then oo, then s and silent e.' },
 par: { who: 'Mendy', pic: '/pics/core-math-meas0404-today.webp', alt: 'A boy kneads challah dough',
  text: 'On Friday I bake in the kichen. I bring a big picher of water. I reech for the flour. I strech the dough. Zeidy says, \u201cDon\u2019t tuch the oven!\u201d We make thurty rolls.',
  fix: [['kichen', 'kitchen'], ['picher', 'pitcher'], ['reech', 'reach'], ['strech', 'stretch'], ['tuch', 'touch'], ['thurty', 'thirty']] },

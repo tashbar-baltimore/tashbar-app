@@ -13,8 +13,9 @@ GRU({
   skill: 'I can make a verb match one or more, now.',
   builds: 'Lesson 14: action verbs',
   photos: [['/pics/g1-snow-p3.webp', 'Shmuli and Eli set a black hat on a snowman'], ['/pics/g1-snow-p5.webp', 'Shmuli presses a round purple plum onto the snowman as a nose while Eli laughs'], ['/pics/g1-snow-p8.webp', 'Hop the bunny sits on the snowman\'s face like a nose while Shmuli and Eli laugh']],
-  hook: { label: 'Now!', title: 'What is happening right now?',
+  hook: { label: 'Now!', title: 'Verbs for now.',
     pic: '/pics/g1-snow-p3.webp', alt: 'Shmuli and Eli in knitted hats reach up to set a black hat on a snowman',
+    pair: [{ text: 'Eli <b>builds</b>.' }, { text: 'The boys <b>build</b>.' }], point: 'One boy: the verb gets -s. Two boys: no -s.',
     lines: ['<b>Eli builds.</b> One boy: the verb gets -s.', '<b>The boys build.</b> Two boys: no -s.', 'Today: verbs for <b>now</b>.'] },
   hookb: P('Which sounds right?', '', ['Hop sniff the plum.', 'Hop sniffs the plum.', 'Hop and Eli sniffs the plum.'], 1, 'One bunny, now: <b>Hop sniffs</b>.', { pay: 'Sniff, sniff!' }),
   warm: [

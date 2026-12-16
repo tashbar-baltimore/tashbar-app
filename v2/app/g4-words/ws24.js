@@ -38,7 +38,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "dollar"? Who’s right?', show: '<p class="spsent">I gave a ___ to tzedakah.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'dollar' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'doller' } ], right: 0,
  why: '<b>Dollar</b> ends with ar. Picture it on a bill!', pay: 'Dovid used ar!', hint: 'It ends like polar.' },
-we3: { w: 'winter', hint: 'win, then ter.' },
+we3: { w: 'winter', hint: 'Spell it: win, then ter.' },
 par: { who: 'Eli', pic: '/pics/core-math-alg0702-today.webp', alt: 'Two boys in a grocery aisle',
  text: 'In the wintor we went to the grocar. I paid one dollor for milk. The grocer had a doctar for a son. We saw jars in his celler. A sign said danjer by the stairs.',
  fix: [['wintor', 'winter'], ['grocar', 'grocer'], ['dollor', 'dollar'], ['doctar', 'doctor'], ['celler', 'cellar'], ['danjer', 'danger']] },

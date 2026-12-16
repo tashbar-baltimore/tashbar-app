@@ -38,7 +38,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "ripped"? Who’s right?', show: '<p class="spsent">My bag ___ on the fence.</p>',
  opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'riped' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'ripped' } ], right: 1,
  why: 'Rip has a short i, so double the p: <b>ripped</b>.', pay: 'Chaim doubled the p!', hint: 'Is the i short or long?' },
-we3: { w: 'smiled', hint: 'smile, drop the e, add ed.' },
+we3: { w: 'smiled', hint: 'Smile, drop the e, add ed.' },
 par: { who: 'Mendy', pic: '/pics/chocolate-chip-cookies.webp', alt: 'A bowl of chocolate chip cookies',
  text: 'On Friday we were bakeing cookies. I taped the pan to check it. Then I tastted one. Yossi came skiping in. He smilled at me. We are saveing some for Shabbos.',
  fix: [['bakeing', 'baking'], ['taped', 'tapped'], ['tastted', 'tasted'], ['skiping', 'skipping'], ['smilled', 'smiled'], ['saveing', 'saving']] },

@@ -22,7 +22,7 @@ SENT: {
  desert: 'Camels can cross the ___.', subject: 'Math is my favorite ___.', minute: 'Wait one ___, please.'
 },
 CLUE: { compact: 'small and packed tight', conduct: 'the way someone behaves', rebel: 'someone who fights against a ruler', extract: 'to pull out', permits: 'allows', conflict: 'a fight or disagreement' },
-RHY: [ ['effect', ['select', 'neglect'], ['expand', 'extract']], ['dessert', ['alert', 'skirt'], ['dresser', 'protest']], ['confuse', ['refuse', 'excuse'], ['refund', 'extra']], ['tent', ['content', 'event'], ['contest', 'permits']] ],
+RHY: [ ['effect', ['select', 'neglect'], ['expand', 'extract']], ['dessert', ['alert', 'skirt'], ['dresser', 'protest']], ['confuse', ['amuse', 'accuse'], ['refund', 'extra']], ['tent', ['prevent', 'event'], ['contest', 'permits']] ],
 warm: [ ['unusual', 'Snow in May is unusual.'], ['rewrap', 'Please rewrap the gift.'] ],
 review: [ ['dishonest', 'Cheating is dishonest.'], ['effect', 'The medicine had a good effect.'] ],
 heart: [ ['affect', 'Noise can affect your sleep.'], ['dessert', 'We had cake for dessert.'] ],

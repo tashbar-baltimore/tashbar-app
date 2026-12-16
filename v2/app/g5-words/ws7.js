@@ -11,16 +11,17 @@ say: { rattlers: 'rattler + s', fangs: 'fang + s', rodeos: 'rodeo + s (a vowel b
 groups: [
  { blank: 's$', bin: 'just s', tap: 'just s added', tapSay: 'Tap words where only s was added.', words: ['rattlers', 'fangs', 'rodeos', 'reptiles', 'surroundings', 'beliefs'] },
  { blank: 'es$', bin: 'just es', tap: 'just es added', tapSay: 'Tap words where only es was added.', words: ['potatoes', 'taxes', 'batches', 'lashes', 'losses', 'notches', 'heroes'] },
- { blank: 'ies$', bin: 'y to i, add es', tap: 'y changed to i', words: ['countries', 'liberties', 'difficulties', 'abilities', 'identities', 'possibilities', 'eddies'] }
+ { blank: 'ies$', bin: 'y to i, add es', tap: 'y changed to i', words: ['countries', 'liberties', 'difficulties', 'abilities', 'identities', 'possibilities', 'stories'] }
 ],
 SENT: {
+ stories: 'Zeidy tells us ___ at night.',
  heroes: 'The firemen were real ___.',
  rattlers: 'Rattlesnakes are also called ___.', fangs: 'The snake showed its sharp ___.', rodeos: 'Cowboys ride horses at ___.', reptiles: 'Snakes and lizards are ___.', surroundings: 'Look around at your new ___.', beliefs: 'We hold our ___ strongly.',
  potatoes: 'Ima peeled ___ for the kugel.', taxes: 'People pay ___ to the government.', batches: 'We baked three ___ of cookies.', lashes: 'Your eye ___ keep dust out.', losses: 'The team had two wins and three ___.', notches: 'He cut three ___ in the stick.', zeroes: 'One million has six ___.',
  countries: 'Many ___ have their own flag.', liberties: 'The Bill of Rights protects our ___.', difficulties: 'He worked hard through his ___.', abilities: 'Reading and drawing are two of his ___.', identities: 'The spies hid their real ___.', possibilities: 'There are many ___ for what to do on the trip.', eddies: 'Leaves spun in the ___ of the stream.'
 },
 CLUE: { eddies: 'small whirlpools in water', liberties: 'freedoms', identities: 'who people really are', rattlers: 'rattlesnakes', notches: 'small V-shaped cuts', surroundings: 'everything around you', possibilities: 'things that could happen' },
-RHY: [ ['bangs', ['fangs', 'hangs'], ['bins', 'taxes']], ['fixes', ['mixes', 'sixes'], ['faxes', 'beliefs']], ['matches', ['batches', 'patches'], ['matters', 'eddies']], ['bosses', ['losses', 'tosses'], ['bases', 'rodeos']], ['teddies', ['eddies', 'steadies'], ['reeds', 'fangs']] ],
+RHY: [ ['bangs', ['fangs', 'hangs'], ['bins', 'taxes']], ['fixes', ['mixes', 'sixes'], ['faxes', 'beliefs']], ['matches', ['batches', 'patches'], ['matters', 'stories']], ['bosses', ['losses', 'tosses'], ['bases', 'rodeos']], ['teddies', ['eddies', 'steadies'], ['reeds', 'fangs']] ],
 warm: [ ['brought', 'Zeidy brought a gift.'], ['sprouts', 'A shoot sprouts.'] ],
 review: [ ['counter', 'Put it on the counter.'], ['mangoes', 'We bought ripe mangoes.'] ],
 heart: [ ['children', 'The children sang.'], ['feet', 'My feet are cold.'], ['geese', 'Geese flew south.'] ],
@@ -39,7 +40,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "losses"? Who’s right?', show: '<p class="spsent">The team had two wins and three ___.</p>',
  opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'losses' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'loss’s' } ], right: 0,
  why: 'Loss ends in s, so add es: <b>losses</b>. No ’ in a plural!', pay: 'Chaim added es!', hint: 'Does a plural use ’?' },
-we3: { w: 'taxes', hint: 'tax ends in x, so add es.' },
+we3: { w: 'taxes', hint: 'Tax ends in x, so add es.' },
 par: { who: 'Mendy', pic: '/pics/potato-kugel-in-oven.webp', alt: 'Potato kugel in the oven',
  text: 'We peeled potatos for two bachs of kugel. Our trip had many possibilitys. We saw reptils with sharp fangz. Kids from many countrys came too.',
  fix: [['potatos', 'potatoes'], ['bachs', 'batches'], ['possibilitys', 'possibilities'], ['reptils', 'reptiles'], ['fangz', 'fangs'], ['countrys', 'countries']] },

@@ -93,6 +93,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can add with <em>counters</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your baskets', home: 'put 4 spoons, then 3 more. Count them all.' }, box);
+  G4.done(S, { say: 'I can add with <em>counters</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your baskets', home: 'Put 4 spoons, then 3 more. Count them all.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-add1', skill: 'I can add two numbers with counters.', builds: 'Level K: Fill the Frame (counting to 10)', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.01' }, grower: { label: 'Plums', slots: 40 }, screens: S }); });
 })();

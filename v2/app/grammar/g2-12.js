@@ -12,8 +12,9 @@ GRU({
   builds: 'Lesson 8: plural nouns',
   alt: { "Shmuli's spoon.": ["Eli's spoon."] },
   photos: [['/pics/g1-cake-p2.webp', 'Shmuli stirs the batter while Abba slides a cake pan into the oven'], ['/pics/g1-cake-p8.webp', 'Zeidy holds up a piece of the flat cake while he, Shmuli and Abba laugh'], ['/pics/g1-cake-p7.webp', 'Zeidy opens the bakery door with his arms wide and a big smile']],
-  hook: { label: 'Whose is it?', title: 'Whose spoon is it?',
+  hook: { label: 'Whose is it?', title: 'Whose is it?',
     pic: '/pics/g1-cake-p2.webp', alt: 'Shmuli stirs the batter with a wooden spoon while Abba slides a cake pan into the oven',
+    pair: [{ text: 'This is <b>Shmuli\'s</b> spoon.' }, { text: 'Here are two <b>spoons</b>.' }], point: 'The \'s shows who owns it. Just more than one: no mark.',
     lines: ["This is <b>Shmuli's</b> spoon.", "The <b>'s</b> means it belongs to Shmuli.", 'Today: how to show who owns it.'] },
   hookb: P('Whose spoon is it?', "<b>Shmuli's spoon</b>", ['It belongs to Shmuli.', 'There are many Shmulis.', 'Shmuli wants a spoon.'], 0, "The <b>'s</b> shows the spoon belongs to Shmuli.", { pay: 'You read the little mark!' }),
   warm: [

@@ -11,8 +11,9 @@ GRU({
   builds: 'Lesson 8: plurals with -s and -es',
   alt: { 'I lost two teeth.': ['I lost one tooth.'] },
   photos: [['/pics/g1-tooth-p1.webp', 'Shmuli wiggles a loose front tooth while Eli watches'], ['/pics/g1-tooth-p5.webp', 'Shmuli, Abba and Eli search the kitchen'], ['/pics/g1-tooth-p8.webp', 'Shmuli holds up his tiny tooth']],
-  hook: { label: 'The lost tooth', title: 'Shmuli lost a tooth!',
+  hook: { label: 'The lost tooth', title: 'Plurals that change.',
     pic: '/pics/g1-tooth-p1.webp', alt: 'Shmuli wiggles a loose front tooth with his finger while Eli watches',
+    pair: [{ text: 'One <b>tooth</b>.' }, { text: 'Two <b>teeth</b>.' }], point: 'Some nouns do not add -s. They change inside.',
     lines: ['One <b>tooth</b>. Two... <b>tooths</b>? No!', 'We say two <b>teeth</b>.', 'Today: plurals that <b>change</b>.'] },
   hookb: P('One tooth, two ___?', '', ['tooths', 'teeth', 'teeths'], 1, 'Tooth does not add -s. It changes: <b>teeth</b>.', { pay: 'Teeth!' }),
   warm: [

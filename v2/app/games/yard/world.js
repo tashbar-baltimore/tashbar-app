@@ -8,6 +8,7 @@
    /pics/game-tex-planks.webp /pics/game-tex-meadow.webp /pics/game-tex-rope.webp /pics/game-tex-gravel.webp /pics/game-tex-granite.webp
    /pics/game-tex-bark.webp /pics/game-tex-brass.webp
    /models/game-pine-2.glb /models/game-peak-2.glb /models/game-boy.glb /models/game-guide.glb /models/game-lantern-2.glb */
+if (document.fonts && document.fonts.load) document.fonts.load('900 40px Andika');   /* rule 13 (FIX2): the words on the boards use Andika, the round a and g; load its bold face before the first board */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
 
@@ -164,7 +165,7 @@ export async function createYard(canvas) {
   /* number boards over wagons (for comparing and lining up) */
   function board(text, hot) { const c = document.createElement('canvas'); c.width = 320; c.height = 140; const x = c.getContext('2d');
     x.fillStyle = hot ? '#ffe07a' : '#fff3d8'; x.strokeStyle = '#6b4320'; x.lineWidth = 12; x.beginPath(); x.roundRect(8, 8, 304, 124, 26); x.fill(); x.stroke();
-    x.fillStyle = '#2b1d10'; x.font = '900 92px Nunito, "Trebuchet MS", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 160, 76);
+    x.fillStyle = '#2b1d10'; x.font = '900 92px Andika, "Trebuchet MS", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 160, 76);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false })); s.scale.set(1.5, 0.66, 1); s.renderOrder = 9; return s; }
 
   let wagons = [];   /* { g, n, load, x, tx, board } */

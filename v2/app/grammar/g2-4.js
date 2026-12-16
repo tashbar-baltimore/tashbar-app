@@ -10,8 +10,9 @@ GRU({
   skill: 'I can find the subject of a sentence.',
   builds: 'Lesson 1: the naming part',
   photos: [['/pics/g1-sukkah-p7.webp', 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah'], ['/pics/g1-sukkah-p4.webp', 'Abba carries a pot and talks to Eli by the sukkah'], ['/pics/g1-sukkah-p1.webp', 'Shmuli and Eli hold up a long paper chain']],
-  hook: { label: 'Who did it?', title: 'Someone carried the soup. Who?',
+  hook: { label: 'Who did it?', title: 'Who is it about?',
     pic: '/pics/g1-sukkah-p4.webp', alt: 'Abba carries a pot and talks to Eli, who stands with his arms folded',
+    pair: [{ text: '<b>Abba</b> carried the soup.' }, { text: '<b>The boys</b> ate the soup.' }], point: 'The subject tells who or what. It is the naming part.',
     lines: ['<b>Abba carried the soup.</b>', 'Who carried it? <b>Abba</b>.', 'Today: the <b>subject</b>, who or what a sentence is about.'] },
   hookb: W('Who carried the soup? Who\'s right?', '<b>Abba carried the soup.</b>', ['Dovid', 'the soup'], ['Avi', 'Abba'], 1, 'Ask: <b>who</b> carried? <b>Abba</b>. The soup did not carry anything!', { pay: 'Abba did it!' }),
   warm: [

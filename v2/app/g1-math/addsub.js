@@ -99,6 +99,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can add and <em>take away</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your farm day', home: 'put 6 spoons. Take away 2. How many are left?' }, box);
+  G4.done(S, { say: 'I can add and <em>take away</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your farm day', home: 'Put 6 spoons. Take away 2. How many are left?' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-addsub', skill: 'I can add or take away within 10.', builds: 'Level 1, Lesson 1: adding with counters', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.02' }, grower: { label: 'Farm jobs', slots: 40 }, screens: S }); });
 })();

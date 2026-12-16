@@ -25,8 +25,9 @@ GRU({
     'Eli and Avi ate figs.': ['Avi and Eli ate figs.']
   },
   photos: [['/pics/g1-ding-p8.webp', 'Abba, Zeidy, Shmuli and Eli laugh at the table with challah, apples and carrots'], ['/pics/g1-ding-p1.webp', 'Zeidy hangs a big brass bell on a wooden frame while Shmuli and Eli clap'], ['/pics/g1-ding-p7.webp', 'Eli laughs as Pita the donkey pulls the bell rope with his teeth']],
-  hook: { label: 'Keep them apart', title: 'Little marks keep a list neat.',
+  hook: { label: 'Keep them apart', title: 'Commas in a list.',
     pic: '/pics/g1-ding-p8.webp', alt: 'Abba, Zeidy, Shmuli and Eli laugh at the table with challah, apples and carrots',
+    pair: [{ text: 'We had <b>challah, apples, and carrots</b>.' }, { text: 'We had <b>challah and apples</b>.' }], point: 'Three or more things get commas. Two things just get and.',
     lines: ['On the table: <b>challah, apples, and carrots</b>.', 'The little marks keep the things apart.', 'Today: <b>commas</b> in a list and in a date.'] },
   hookb: P('How many things are on the table?', '<b>challah, apples, and carrots</b>', NUM, 0, 'The commas keep them apart: challah, apples, carrots. <b>Three</b> things.', { pay: 'The commas helped you count!' }),
   warm: [

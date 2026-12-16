@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><link rel="stylesheet" href="../lib/fonts/andika.css">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Show Me: Plus and minus — Kindergarten Numbers</title>
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="frame.css"><link rel="stylesheet" href="unit6.css"><link rel="stylesheet" href="hands-side.css">
 <style>
 .fact{ display:flex; align-items:center; gap:6px; background:#fff; border-radius:22px; padding:8px 14px; box-shadow:0 6px 0 #E3D3BE, 0 10px 18px rgba(60,40,20,.18); }
-.fact .n{ height:clamp(54px,8.5vh,74px); display:flex; } .fact .n svg{ height:100%; width:auto; } .fact b{ font:900 clamp(32px,5vh,46px)/1 system-ui, sans-serif; color:#5A4A3A; }
+.fact .n{ height:clamp(54px,8.5vh,74px); display:flex; } .fact .n svg{ height:100%; width:auto; } .fact b{ font:900 clamp(32px,5vh,46px)/1 "Andika",system-ui, sans-serif; color:#5A4A3A; }
 .fact b.plus{ color:#22B45E; } .fact b.minus{ color:#FF6A3D; } .fact .q{ color:#8A7A6A; } .fact[hidden], #hp[hidden], #check[hidden]{ display:none; }
 .pdots{ display:flex; gap:6px; } .pdots i{ width:24px; height:24px; border-radius:50%; background:#3B7BD8; } .pdots i.b{ background:#22B45E; } .pdots i.x{ background:#ccc; outline:3px solid #FF6A3D; } .pdots[hidden]{ display:none; }
 @media (max-width:760px), (max-aspect-ratio:4/5){ .ui{ flex-wrap:wrap; width:min(100%,370px); } .fact{ width:100%; justify-content:center; } #dots{ gap:2px; min-width:0; } #dots i{ width:11px; height:11px; border-width:2px; } }   /* 14 rounds: smaller dots so the home button stays on screen */

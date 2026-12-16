@@ -36,7 +36,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "suits"? Who’s right?', show: '<p class="spsent">Abba wears dark ___ on Shabbos.</p>',
  opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'soots' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'suits' } ], right: 1,
  why: '<b>Suits</b> spells /oo/ with ui, like fruit.', pay: 'Eli used ui!', hint: 'Think of fruit.' },
-we3: { w: 'grew', hint: 'g, r, then ew at the end.' },
+we3: { w: 'grew', hint: 'Spell it: g, r, then ew at the end.' },
 par: { who: 'Yossi', pic: '/pics/g1-sukkah-p7.webp', alt: 'A family eats in the sukkah',
  text: 'We ate in the sukkah. Ima made stoo with lots of fud. My tuter came too. He wore a dark sute. The walls were made of wud. Everyone was in a good mude.',
  fix: [['stoo', 'stew'], ['fud', 'food'], ['tuter', 'tutor'], ['sute', 'suit'], ['wud', 'wood'], ['mude', 'mood']] },

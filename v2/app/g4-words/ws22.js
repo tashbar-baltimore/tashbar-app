@@ -39,7 +39,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "robot"? Who’s right?', show: '<p class="spsent">We built a little ___ in class.</p>',
  opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'robbot' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'robot' } ], right: 1,
  why: '<b>Ro · bot</b>: the o says its name, so one b.', pay: 'Naftali kept it open!', hint: 'Clap it: ro-bot.' },
-we3: { w: 'paper', hint: 'pa, then per. One p in the middle.' },
+we3: { w: 'paper', hint: 'Spell it: pa, then per. One p in the middle.' },
 par: { who: 'Chaim', pic: '/pics/beaver-in-clover-meadow.webp', alt: 'A beaver in a clover meadow',
  text: 'On our trip we stayed in a cabbin. We sat besied the river. I saw a beaver in the clovver. My brother drew a tigger on paper. Then we went to see a bisson. We had to decied what to see next.',
  fix: [['cabbin', 'cabin'], ['besied', 'beside'], ['clovver', 'clover'], ['tigger', 'tiger'], ['bisson', 'bison'], ['decied', 'decide']] },

@@ -15,8 +15,9 @@ GRU({
   skill: 'I can join two sentences with and.',
   builds: 'Lesson 5: predicates',
   photos: [['/pics/g1-snack-p1.webp', 'Two boys carry a wooden snack stand through a courtyard'], ['/pics/g1-snack-p2.webp', 'One boy holds up a plum and the other holds a bun at the stand'], ['/pics/g1-snack-p8.webp', 'Happy boys eat plums and buns at the stand']],
-  hook: { label: 'The snack stand', title: 'Shmuli and Eli opened a snack stand!',
+  hook: { label: 'The snack stand', title: 'Join with and.',
     pic: '/pics/g1-snack-cover.webp', alt: 'Two smiling boys stand behind their snack stand',
+    pair: [{ text: 'Eli <b>sold plums</b>. Shmuli <b>sold plums</b>.' }, { text: 'Eli <b>and</b> Shmuli sold plums.' }], point: 'Both boys sold plums. Join the names with and.',
     lines: ['Abba wrote: <b>Eli sold plums. Shmuli sold plums.</b>', 'That says <b>sold plums</b> two times!', 'Today: join them with <b>and</b>.'] },
   hookb: P('Which says it in one sentence?', '', ['Eli and Shmuli sold plums.', 'Eli sold plums and Shmuli sold plums.', 'Eli sold plums. Shmuli sold plums.'], 0, 'Join the two names: <b>Eli and Shmuli</b>. Say <b>sold plums</b> once.', { pay: 'One smooth sentence!' }),
   warm: [

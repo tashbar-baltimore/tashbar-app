@@ -37,7 +37,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "noises"? Who’s right?', show: '<p class="spsent">We heard strange ___ in the attic.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'noises' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'noyses' } ], right: 0,
  why: 'Here /oi/ is in the middle, so <b>oi</b>: <b>noises</b>. (royal is a rare one with oy.)', pay: 'Dovid used oi!', hint: 'Is /oi/ in the middle or at the end?' },
-we3: { w: 'cloud', hint: 'c, l, then ou, then d.' },
+we3: { w: 'cloud', hint: 'Spell it: c, l, then ou, then d.' },
 par: { who: 'Moshe', pic: '/pics/coin-stacks-and-jar-sprouts.webp', alt: 'Coins beside a jar',
  text: 'I put a coyn in the tzedakah box. It made a lowd clink. A big crowed was in shul. I did not frawn. I enjoi giving. Zeidy wownd up the old clock.',
  fix: [['coyn', 'coin'], ['lowd', 'loud'], ['crowed', 'crowd'], ['frawn', 'frown'], ['enjoi', 'enjoy'], ['wownd', 'wound']] },
