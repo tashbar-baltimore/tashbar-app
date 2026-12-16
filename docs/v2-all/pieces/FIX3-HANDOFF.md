@@ -43,7 +43,7 @@ Seat FIX3: session_01Ub8m76eSfsGb8Ae9A7Pv6T, from 2026-12-16 17:30 UTC.
 - 2L (g2-g5 math): 7 openings, home lines, eq6, times0. 2L0 (g1-math): home lines. BLEND (stage): `PV.pair` added, nothing else.
 
 ## Next (exact)
-1. Audit of Levels 4-5 Word Study + 9 math pages (running), then the FIX3-A review line in LANES.
+1. FIX3-A asked in LANES (audit.py on Levels 4-5 Word Study + 9 math pages: no lesson worse). Fix its notes when a reviewer posts them.
 2. While FIX3-A waits: item 3 below.
 3. Reading (Review Rooms, `review-room/lessons/T-*.json`, keeper session_01XZmJ1bT8T33afRojZfnMYx): rule 14 not checked by any script
    yet; extend focus.py to read the JSON lessons, then fix with the keeper.

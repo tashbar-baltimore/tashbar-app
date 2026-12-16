@@ -51,7 +51,7 @@ GRU({
     P('One child, two ___.', '', ['childs', 'childrens', 'children'], 2, '<b>child</b> + ren: <b>children</b>.'),
     P('One fish, two ___.', '', ['fish', 'fishs', 'fishies'], 0, '<b>Fish</b> stays the same: two <b>fish</b>.'),
     P('One goose, two ___.', '', ['gooses', 'geese', 'geeses'], 1, '<b>Goose</b> changes: <b>geese</b>.'),
-    W('One deer, two ___. Who\'s right?', '', ['Chaim', 'deer'], ['Naftali', 'deers'], 0, '<b>Deer</b> stays the same: two <b>deer</b>.'),
+    W('One deer, two ___. Who\'s right?', '', ['Chaim', 'deer'], ['Naftali', 'deers'], 0, '<b>Deer</b> stays the same: two <b>deer</b>.', { c: ['Avi', 'deeres'] }),
     T('Three mice ran past my feet.', ['mice', 'feet'], 'Tap the two plural nouns.', 'More than one: <b>mice, feet</b>.')
   ],
   L3: [
@@ -88,7 +88,7 @@ GRU({
     Sp('feet', 'Spell the word for more than one.', 'My ___ are cold.', '<b>Foot</b> changes: <b>feet</b>.'),
     Sp('children', 'Spell the word for more than one.', 'The ___ played outside.', '<b>child</b> + ren: <b>children</b>.'),
     T('The men saw two geese.', ['men', 'geese'], 'Tap the two plural nouns.', 'More than one: <b>men, geese</b>.'),
-    W('One mouse, two ___. Who\'s right?', '', ['Eli', 'mice'], ['Shmuli', 'mouses'], 0, '<b>Mouse</b> changes: <b>mice</b>.'),
+    W('One mouse, two ___. Who\'s right?', '', ['Eli', 'mice'], ['Shmuli', 'mouses'], 0, '<b>Mouse</b> changes: <b>mice</b>.', { c: ['Avi', 'mices'] }),
     B('The men sat in shul.', 'Build it. Pick the right plural.', '<b>Man</b> changes: <b>men</b>.', ['mans'], { show: '<p class="spsent">The ___ sat in shul. (one man, many ___)</p>' }),
     P('How does it make a plural?', '<b>glass</b>', IR, 0, 'Glass ends in s: <b>glasses</b>.'),
     Sp('teeth', 'Spell the word for more than one.', 'He has white ___.', '<b>Tooth</b> changes: <b>teeth</b>.'),

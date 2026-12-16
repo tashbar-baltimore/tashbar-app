@@ -99,7 +99,7 @@ GRU({
     P('Where does the comma go?', 'April 2 2026', ['April 2, 2026', 'April, 2 2026', 'April 2 2026,'], 0, 'Between the day and the year: <b>April 2, 2026</b>.'),
     P('Which list is written right?', '', ['hats coats, and boots', 'hats, coats, and boots', 'hats, coats and, boots'], 1, 'A comma after each thing but the last: <b>hats, coats, and boots</b>.'),
     B('Eli ate plums, figs, and nuts.', 'Build it with commas.', 'A comma after each thing but the last: <b>plums, figs, and nuts</b>.', [','], { show: S('Eli ate plums figs and nuts.') }),
-    W('Who\'s right?', 'Shmuli and Eli ran.', ['Naftali', 'No comma. Only two names.'], ['Avi', 'Put a comma after Shmuli.'], 0, 'Two names joined by <b>and</b>: no comma.'),
+    W('Who\'s right?', 'Shmuli and Eli ran.', ['Naftali', 'No comma. Only two names.'], ['Avi', 'Put a comma after Shmuli.'], 0, 'Two names joined by <b>and</b>: no comma.', { c: ['Dovid', 'Put a comma after Eli.'] }),
     B('Zeidy came on July 1, 2026.', 'Build the date with a comma.', 'Between the day and the year: <b>July 1, 2026</b>.', [','], { show: S('on July 1 2026') }),
     P('How many things are in the list?', '<b>We need eggs, flour, and oil.</b>', NUM, 0, 'Eggs, flour, oil: <b>three</b> things.'),
     P('Which is written right?', '', ['Pita ate hay, and carrots.', 'Pita ate hay and carrots.', 'Pita ate, hay and carrots.'], 1, 'Only two things: <b>no comma</b>.'),

@@ -85,13 +85,13 @@ GRU({
     P('What is missing?', '<b>Hung the lights.</b>', WM, 0, 'Who hung the lights? The naming part is missing.'),
     B('Eli found his hat.', 'Fix the fragment. Build the sentence.', '<b>Eli found his hat.</b>', ['find'], { show: '<p class="spsent">Fragment: <s>Found his hat.</s></p>' }),
     T('The tired boys went to sleep.', ['went', 'to', 'sleep'], 'Tap what they did.', 'What did they do? <b>went to sleep</b>.'),
-    W('Is it a sentence? Who\'s right?', '<b>Zeidy sang.</b>', ['Chaim', 'It is a sentence.'], ['Naftali', 'It is a fragment.'], 0, '<b>Zeidy</b> (who) <b>sang</b> (what he did). Two words, both parts!'),
+    W('Is it a sentence? Who\'s right?', '<b>Zeidy sang.</b>', ['Chaim', 'A sentence. It tells who and what.'], ['Naftali', 'A fragment. It is too short.'], 0, '<b>Zeidy</b> (who) <b>sang</b> (what he did). Two words, both parts!', { c: ['Avi', 'A fragment. It has no who.'] }),
     So('Sort: sentence or fragment?', SF, [['Shmuli ran fast.', 0], ['In the big puddle.', 1], ['The sun came out.', 0], ['A wet paper chain.', 1]], 'Sentences: <b>Shmuli ran fast. The sun came out.</b>'),
     P('Which one is a fragment?', '', ['We ate in the sukkah.', 'The soup was hot.', 'Ate in the sukkah.'], 2, '<b>Ate in the sukkah.</b> Who ate? It does not say.'),
     P('What is missing?', '<b>My cousin Avi.</b>', WM, 1, 'What did Avi do? The telling part is missing.'),
     B('The wind blew hard.', 'Fix the fragment. Build the sentence.', '<b>The wind blew hard.</b>', ['blow'], { show: '<p class="spsent">Fragment: <s>The wind.</s></p>' }),
     T('Zeidy and Eli washed the cups.', ['Zeidy', 'and', 'Eli'], 'Tap who did it.', 'Who washed the cups? <b>Zeidy and Eli</b>.'),
-    W('Is it a sentence? Who\'s right?', '<b>Under the wet roof.</b>', ['Shmuli', 'It is a sentence.'], ['Eli', 'It is a fragment.'], 1, 'Who? What happened? It does not say. A fragment.')
+    W('Is it a sentence? Who\'s right?', '<b>Under the wet roof.</b>', ['Shmuli', 'A sentence. It tells where.'], ['Eli', 'A fragment. No who, no what happened.'], 1, 'Who? What happened? It does not say. A fragment.', { c: ['Dovid', 'A sentence. It ends with a period.'] })
   ],
   done: { say: 'I can tell a sentence from a fragment!', pic: '/pics/g1-sukkah-p7.webp', alt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah',
     made: 'The lines you fixed in Eli\'s note', home: 'Say one sentence about your day. Tell who, and what he did.' }

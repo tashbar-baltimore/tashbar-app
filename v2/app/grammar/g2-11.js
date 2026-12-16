@@ -87,7 +87,7 @@ GRU({
     P('Which word fits?', 'Our ___ learns in Room 4.', ['herd', 'class', 'swarm'], 1, 'Boys who learn together: a <b>class</b>.'),
     T('The family watched a herd of cows.', ['family', 'herd'], 'Tap the two collective nouns.', 'Groups: <b>family, herd</b>.'),
     P('Which is the collective noun?', '<b>A crowd walked to the farm.</b>', ['walked', 'crowd', 'farm'], 1, '<b>Crowd</b> names many people.'),
-    W('Two of them. Who\'s right?', 'a ___ of grapes', ['Chaim', 'a bunch of grapes'], ['Naftali', 'a flock of grapes'], 0, 'Grapes grow in a <b>bunch</b>. A flock is birds.'),
+    W('Two of them. Who\'s right?', 'a ___ of grapes', ['Chaim', 'a bunch of grapes'], ['Naftali', 'a flock of grapes'], 0, 'Grapes grow in a <b>bunch</b>. A flock is birds. A herd is cows.', { c: ['Avi', 'a herd of grapes'] }),
     B('A herd of cows ate hay.', 'Build it. Pick the right group word.', 'Cows in a group: a <b>herd</b>.', ['class'], { show: S('A ___ of cows ate hay.') }),
     F('Tap every word that names a group.', ['team', 'goat', 'swarm', 'desk', 'class', 'egg'], ['team', 'swarm', 'class'], 'A <b>team</b>, a <b>swarm</b>, a <b>class</b>: each names a group.'),
     F('Tap every word that names just one thing.', ['goat', 'herd', 'cup', 'crowd', 'hat', 'flock'], ['goat', 'cup', 'hat'], 'A <b>goat</b>, a <b>cup</b>, a <b>hat</b>: just one each.'),

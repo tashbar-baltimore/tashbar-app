@@ -78,7 +78,7 @@ module.exports = async function (browser) {
       if (ai.kind === 'build' && ai.start && ai.bins && !ai.bins.some(Boolean)) { await takeTo(wrong ? less1(hto(ai.n)) : hto(ai.n)); continue; }
       if (ai.kind === 'build' && ai.start) { await clickAll('[data-rm]'); const a = hto(ai.n); if (wrong) a[1] = (a[1] + 1) % 10; await pack(a); continue; }
       if (ai.kind === 'build') { const a = hto(ai.n); if (wrong) a[1] = (a[1] + 1) % 10; await pack(a); continue; }
-      if (ai.kind === 'who' || ai.kind === 'compare') { await pg.click(`[data-c="${wrong ? 1 - ai.right : ai.right}"]`); continue; }
+      if (ai.kind === 'who' || ai.kind === 'compare') { await pg.click(`[data-c="${wrong ? (ai.right + 1) % (ai.opts || [0, 1]).length : ai.right}"]`); continue; }   /* 3L: a Who's right? may have three people */
       if (ai.kind === 'sign') { const g = wrong ? (ai.n === '=' ? '<' : '=') : ai.n; await pg.click(`[data-g="${g}"]`); continue; }
       if (ai.kind === 'rank') { const o = ai.nums.slice().sort((x, y) => x - y); if (wrong) o.reverse(); for (const n of o) await pg.click(`[data-r="${ai.nums.indexOf(n)}"]`); continue; }
       if (ai.kind === 'make') { const s = String(wrong ? ai.digits.join('') : ai.n), used = []; for (const c of s) { const i = ai.digits.findIndex((d, j) => String(d) === c && !used.includes(j)); used.push(i); await pg.click(`[data-i="${i}"]`); } await pg.click('#mkck'); await pg.waitForTimeout(60); continue; }
@@ -128,7 +128,9 @@ module.exports = async function (browser) {
         for (const t of want) { let i = tl.findIndex((v, j) => v === t && !used.includes(j)); if (i < 0) i = tl.findIndex((v, j) => v.toLowerCase() === t.toLowerCase() && !used.includes(j)); used.push(i); await pg.click(`[data-wb="${i}"]`); } await pg.click('#wbk'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'sort') { for (let i = 0; i < ai.cards.length; i++) { const b = wrong && i === 0 ? (ai.cards[i][1] + 1) % ai.bins.length : ai.cards[i][1]; await pg.click(`[data-so="${i}"]`); await pg.click(`[data-sb="${b}"]`); }
         await pg.click('#sok'); await pg.waitForTimeout(60); continue; }
-      if (ai.kind === 'findall') { for (let i = 0; i < ai.cards.length; i++) if (ai.find.includes(ai.cards[i]) && !(wrong && ai.cards[i] === ai.find[0])) await pg.click(`[data-fa="${i}"]`); await pg.click('#fak'); await pg.waitForTimeout(60); continue; }
+      if (ai.kind === 'findall') { for (let i = 0; i < ai.cards.length; i++) if (ai.find.includes(ai.cards[i]) && !(wrong && ai.cards[i] === ai.find[0])) await pg.click(`[data-fa="${i}"]`);
+        if (wrong && ai.find.length === 1) { const j = ai.cards.findIndex(c => !ai.find.includes(c)); if (j >= 0) await pg.click(`[data-fa="${j}"]`); }   /* a miss on a one-answer tap taps a wrong card (3L: no 'Tap a card first.' stall) */
+        await pg.click('#fak'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'deal') { for (let i = 0; i < (ai.rem ? ai.n - ai.n % ai.k : ai.n); i++) await pg.click(`[data-pl="${wrong ? 0 : i % ai.k}"]`); await pg.click('#dlk'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'round') { if (!ai.nop) { await pg.click(`[data-rt="${ai.v}"]`); await pg.waitForTimeout(60); } const lo = ai.lo, hi = ai.lo + 10 * (ai.st || 1); await pg.click(`[data-re="${wrong ? (ai.n === lo ? hi : lo) : ai.n}"]`); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'two') { const typ = async v => { for (const ch of String(v)) await pg.click(`[data-k="${ch}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); };
