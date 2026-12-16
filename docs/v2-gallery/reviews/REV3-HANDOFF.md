@@ -25,3 +25,4 @@
 - After that: MATH-G3 (2L, g3-math, 19 lessons) if still open.
 - WS-G5-D done 2026-12-16 (g5-words-rev3-d.json; card note in core-words-45.md). Next: MATH-G3 (2L, g3-math, 19 lessons), in parts of about 5; claim it in LANES first. Play with `G2ONLY=g3-math/...` (check the page names in the test's LESSONS list).
 - MATH-G4 done 2026-12-16 (g4-math-rev3.json; all Pass; CHANGES.md lines written). Next: MATH-G4b (pv5d, add5, sub5, fact12; g3-math mul3, rem3) if still open in LANES; claim it first.
+- BLEND-1 reviewed 2026-12-16: Needs work (Snowline has no way back to the lesson). Next: the oldest batch in LANES with no reviewer that I did not build (not SKY-2G2: I built the Sky Bridges); if none, re-review batches whose builders fixed review notes.
