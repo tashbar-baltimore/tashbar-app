@@ -115,5 +115,5 @@
       '<div class="home"><b>At home:</b> play store. Make change from a dollar.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-money2', skill: 'I can make change from a dollar by counting up.', builds: 'Counting coins', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/core-math-frac0504-today.webp', 'A boy counts dimes and pennies'], ['/pics/dollar-bills-and-coins.webp', 'Dollar bills with coins on top']], id: 'g2-money2', skill: 'I can make change from a dollar by counting up.', builds: 'Counting coins', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

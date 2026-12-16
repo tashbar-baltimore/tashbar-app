@@ -118,5 +118,5 @@
       '<div class="home"><b>At home:</b> add two prices from a receipt, in columns.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g3-col3', skill: 'I can add and subtract big numbers in columns.', builds: 'Adding and taking away to 1,000, and numbers to 10,000', grower: { label: 'Trays baked', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/bakery-bread-shelves.webp', 'Bakery shelves full of fresh loaves'], ['/pics/core-c45-p-bakery.webp', 'Friday morning in a kosher bakery']], id: 'g3-col3', skill: 'I can add and subtract big numbers in columns.', builds: 'Adding and taking away to 1,000, and numbers to 10,000', grower: { label: 'Trays baked', slots: 40 }, screens: S }); });
 })();

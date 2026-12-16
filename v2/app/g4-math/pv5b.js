@@ -89,5 +89,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'One place left: <em>10 times</em>!', pic: PIC.scene, alt: PIC.alt, title: 'The donor\'s gifts', home: 'take a price, like $25. What is 10 times as much? 100 times?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g4-pv5b', skill: 'I can tell how much bigger a digit gets one place left.', builds: 'Numbers to a million, and times tens', grower: { label: 'Bricks for the shul', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/core-math-pv0501-today.webp', 'A fundraising board outside a shul being built']], id: 'g4-pv5b', skill: 'I can tell how much bigger a digit gets one place left.', builds: 'Numbers to a million, and times tens', grower: { label: 'Bricks for the shul', slots: 40 }, screens: S }); });
 })();

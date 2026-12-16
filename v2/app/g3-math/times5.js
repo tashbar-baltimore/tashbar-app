@@ -120,5 +120,5 @@
       '<div class="home"><b>At home:</b> find a pack of 10 at home. How many in 4 packs?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/pencil-tip-green.webp', 'A sharpened green pencil', 'pencil'], ['/pics/crayons-in-round-holder.webp', 'Crayons in a round holder', 'crayon']], id: 'g3-times5', skill: 'I can multiply by tens: the small fact, then the tens.', builds: 'Every times fact to 10 × 10, and hundreds, tens and ones', grower: { label: 'Cartons packed', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/pencil-tip-green.webp', 'A sharpened green pencil', 'pencil'], ['/pics/crayons-in-round-holder.webp', 'Crayons in a round holder', 'crayon'], ['/pics/core-math-ops0408-today.webp', 'Boys stack boxes of pencils on a cart']], id: 'g3-times5', skill: 'I can multiply by tens: the small fact, then the tens.', builds: 'Every times fact to 10 × 10, and hundreds, tens and ones', grower: { label: 'Cartons packed', slots: 40 }, screens: S }); });
 })();
