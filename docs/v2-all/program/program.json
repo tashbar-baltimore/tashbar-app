@@ -1345,12 +1345,13 @@
      },
      {
       "skill": "Multiply 2-, 3- and 4-digit numbers by 1 digit",
-      "lesson": "",
+      "lesson": "g4-math/mul5b",
       "plan": "/g4-math/mul5b.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L05.01",
       "game": "The Builders' Yard (level to come)",
-      "family": "2. Place value and facts"
+      "family": "2. Place value and facts",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Multiply by multiples of 10",
