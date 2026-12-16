@@ -1,0 +1,134 @@
+{
+ "batch": "MATH-G8",
+ "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Ran rev3-runner on fact1, fact2, add1 (6 OK, 0 fails) and frac3e (2 OK, 0 fails); read every generator in fact1.js and fact2.js; looked at the big screens at 390; walked MISTAKES 41, 47, 52.",
+ "verdict": "Needs work (fact1); fact2, add1, frac3e Pass",
+ "lessons": {
+  "g2-math/fact1": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 1,
+    "mistakes": 2,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "ready": "Not ready",
+   "wrong_answers": [
+    "fact('near') draws a = R(4, 8), so it gives 7 + 8 (a = 7). The lesson's own rule (line 4, teach3) says make a ten = 8 or 9 with 4 to 7, so 7 + 8 is also a make-a-ten fact. I.way('near') on 7 + 8 marks 'Make a ten' wrong though it is a right way (MISTAKES 52). Same for bridge plank 3 PL [[7, 8], 'near'] in the big moment."
+   ],
+   "answers": "Checked every generator: on, dbl, ten, sum, near pick, ten pick, frame, start. All right except 7 + 8 above (near draws a = 7 about 1 in 5).",
+   "missing": [],
+   "change": [
+    "Fix 7 + 8: draw near a = R(4, 6) (and 8 + 9 is fine), make plank 3 [6, 7] (or accept both ways when both fit, MISTAKES 52).",
+    "MISTAKES 47: checkSet asks way('ten') and way('dbl') only, so 'Count on' and 'Double + 1' are never the right answer in the check. Ask way for all four across practice and check (e.g. way('on') and way('near') in the check set).",
+    "hookb say is 12 words; trim to 8 or fewer for Level 2 instructions."
+   ],
+   "upgrade": [],
+   "supersedes": null
+  },
+  "g2-math/fact2": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: count back, use a double, think addition picks unique; fact-family houses: every bad card false (e.g. 8 - 13 = 5), all four true facts must be tapped; robot played 5 houses at 1366 and 390.",
+   "missing": [],
+   "change": [
+    "MISTAKES 47: way() draws the way at random and the check has one way item, so a way may never be the right answer in practice or check. Fix the ways in practice (one of each) and put two in the check."
+   ],
+   "upgrade": [],
+   "supersedes": null
+  },
+  "g2-math/add1": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "re-score",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "big2 fixed: 83, 77, 90, 95, right index 3 (95) is the most. Done at 1366 and 390 with misses, 0 fails.",
+   "missing": [],
+   "change": [],
+   "upgrade": [],
+   "supersedes": "REV2 add1 big2 point"
+  },
+  "g3-math/frac3e": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "hook look",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Hook strip [3,1,1,1]: right 'No, one part is bigger' is right; decoy 'No, it has 5 parts' is false (4 parts). Done at 1366 and 390, 0 fails.",
+   "missing": [],
+   "change": [],
+   "upgrade": [],
+   "supersedes": null
+  }
+ }
+}
