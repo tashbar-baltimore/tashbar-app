@@ -251,8 +251,10 @@ Work order (each step committed and pushed when it works; the preview updated at
     and the words he read right twice in a row, and a letter or nekudah whose course lesson he passed shines. Tests: play-course. [done]
 13. The grown-up's gap map names the course lesson that teaches each gap ("In the course: Meet Beis (The Letter Fortress)").
     play-local passes in full after items 11-13 (incl. the new checks). [done]
-NEXT (FRONT seat), exact next step: play-cloud result, republish the preview; then make course answers count for the brain's
-gap finder (course reads go to K.record with the item's letters), so gaps found in lessons show on the map.
+14. play-cloud passes (29). Course answers reach the gap finder: a lesson item that is also in the checkup's bank (same
+    letters and nekudos) is recorded with mode 'course' (app.js startCourse record()). Test: play-course. [done]
+NEXT (FRONT seat), exact next step: republish the preview; then the slip in a lesson could ask the grown-up "What did he
+say?" with the look-alike (as the checkup does: TWIN codes) so the gap finder sees mix-ups, not only "Not yet".
 Spoken models wait on the rebbe's recordings. Going live waits on the HoS's look at the preview.
 Going live waits on the HoS's look at the preview (no pull request until then).
 Notes: the checkup is now only in the grown-ups' screen ([data-go=check]); the course starts every boy at the Garden of Sounds

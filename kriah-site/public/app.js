@@ -129,7 +129,9 @@ async function startCourse(){
   if(Store.mode==='cloud' && Store.records){ if(!await Voice.enable()) return micNeeded(()=>startCourse()); Voice.on = true; }
   else Voice.on = false;
   app.innerHTML = ''; const back = () => { Voice.cancel(); Voice.on = false; save(true); court(); };
-  window.KriahQuest.play({S:K.S, day:today(), name:who||'', save:n=>save(n), start:it=>Voice.start(it), clip:(it,m)=>keepClip(it,m), onDone:back, onStop:back});
+  const norm = x => String(x||'').normalize('NFC'), byShow = {}; K.BANK.forEach(i=>{ const k=norm(i.show); if(!byShow[k]) byShow[k]=i.id; });
+  const record = (it, ok, ms) => { const id = byShow[norm(it.show)]; if(id) K.record(id, ok, ok?null:'WRONG', Math.round(ms), today(), 'course'); };   // the same item in the checkup's bank: the gap finder sees it
+  window.KriahQuest.play({S:K.S, day:today(), name:who||'', record, save:n=>save(n), start:it=>Voice.start(it), clip:(it,m)=>keepClip(it,m), onDone:back, onStop:back});
 }
 function nextSection(){ // checkup: move on, skipping a section whose foundation was mostly wrong
  while(++RUN.si<RUN.secs.length){ const s=RUN.secs[RUN.si]; if(!s.need||K.sectionOk(s.need)){ RUN.q=s.items.map(id=>({id})); RUN.i=0; return true; } RUN.total-=s.items.length; }

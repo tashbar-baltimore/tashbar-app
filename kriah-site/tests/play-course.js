@@ -30,6 +30,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  ok(!seen.has('OFFSCREEN'), vp.width+': every card fits on the screen');
  ok(chest>=4, vp.width+': right answers fill his chest ('+chest+')');
  ok((await p.$$('.qstars i.on')).length>=2, vp.width+': stars at the end');
+ ok(await p.evaluate(()=>Object.values(window.__kriah.K.S.items).some(x=>x.h.some(h=>h.mode==='course'))), vp.width+': his lesson answers reach the gap finder');
  ok(await p.evaluate(()=>window.__kriah.K.S.course.at)===LI+1, vp.width+': passing moves him to the next lesson');
  await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000});
  ok((LI===3?/Lamed/:/Pasach/).test(await p.textContent('.kkdoor[data-door=read]')), vp.width+': the golden door now names the next lesson');

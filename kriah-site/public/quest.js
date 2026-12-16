@@ -84,7 +84,7 @@ function read(s, stage, ad){
     <div class="qbtns"><button class="qok" data-a="1">&#10003; Right</button><button class="qno" data-a="0">Not yet</button></div>`;
   ad.hidden = false; const t0 = performance.now();
   ad.querySelectorAll('[data-a]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.done) return; ad.dataset.done = '1'; const ok = b.dataset.a==='1';
-    if(!it.ear) Q.o.clip(rec, ok ? 'RIGHT' : 'WRONG'); if(it.show && !it.ear) C().mark(Q.o.S, it.show, ok); Q.o.save();
+    if(!it.ear) Q.o.clip(rec, ok ? 'RIGHT' : 'WRONG'); if(!it.ear && Q.o.record) Q.o.record(it, ok, performance.now()-t0); if(it.show && !it.ear) C().mark(Q.o.S, it.show, ok); Q.o.save();
     const fk = (s.score ? 'k:' : '') + id, firstTime = !Q.firstTry[fk]; Q.firstTry[fk] = 1;   // the check counts its own first tries
     if(s.score && firstTime){ Q.total++; if(ok) Q.score++; }
     if(ok){ if(firstTime){ Q.right++; const ch = Q.W.front.querySelector('.qchest b'); ch.textContent = Q.right; ch.parentNode.classList.remove('pop'); void ch.offsetWidth; ch.parentNode.classList.add('pop'); }
