@@ -1,0 +1,122 @@
+{
+ "batch": "WS-G1-SPK re-score of Units 1-5 (the shared middle-sound pool fix in l1-unit.js; 3G's re-review g1-words-spk-fix-3g.json scored only ws1, so ws2-ws5 kept the 1s)",
+ "reviewer": "independent (seat REV5, session_011aBuQqi8SFUjsbP7zi7SZR; built no Word Study)",
+ "date": "2026-12-16",
+ "kind": "maker re-review",
+ "supersedes": [
+  "g1-words-spk-3l.json"
+ ],
+ "how": "Listed the middle-sound pool (OTHER) the maker builds for each of Units 1-5 and said every word aloud: ws1 pin mop pot top dog box fox net sun bug bun cup nut tub hut cub; ws2-ws5 the same set less that unit's vowel, plus cat cap hat map mat pan can bag jam bat: all short-vowel CVC, no cow, car, toy. check-keys.js fails on any w, y, r ending (line 20): 0 fails. check-read.js 0. No 'Tap the small speaker' line on screen. Played ws1-ws5 to Done at 1366 and ws2-ws5 at 390 with misses: 13 OK, 0 fails. Looked at Together 1 in ws2-ws5 (tub, bun, cat, bat: the frame t ? b with Hear it settles the word even when the picture could be named another way) and the spelling test.",
+ "lessons": {
+  "g1-words/ws1": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "The middle-sound item draws only short-vowel CVC words (list in how); the one wrong answer of g1-words-spk-3l.json is gone. Every other score as in that review."
+  },
+  "g1-words/ws2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "The middle-sound item draws only short-vowel CVC words (list in how); the one wrong answer of g1-words-spk-3l.json is gone. Every other score as in that review."
+  },
+  "g1-words/ws3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "The middle-sound item draws only short-vowel CVC words (list in how); the one wrong answer of g1-words-spk-3l.json is gone. Every other score as in that review."
+  },
+  "g1-words/ws4": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "The middle-sound item draws only short-vowel CVC words (list in how); the one wrong answer of g1-words-spk-3l.json is gone. Every other score as in that review."
+  },
+  "g1-words/ws5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "The middle-sound item draws only short-vowel CVC words (list in how); the one wrong answer of g1-words-spk-3l.json is gone. Every other score as in that review."
+  }
+ }
+}
