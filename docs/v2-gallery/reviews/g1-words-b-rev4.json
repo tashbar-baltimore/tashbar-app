@@ -1,0 +1,198 @@
+{
+ "batch": "WS-G1-B",
+ "reviewer": "session_011aBuQqRSLkTiZtmf5vcdfs (seat REV4; built none of these lessons or the maker)",
+ "date": "2026-12-16",
+ "how": "Read l1-unit.js (pattern mode, seg, twins, udiff, soundU, rhyme, readPic) and ws6-ws10 line by line; checked every SENT, sort pile, rhyme family, chain step, oops and Who's right by hand; node v2/app/g1-words/check-keys.js: 0 fails; G2ONLY=g1-words/ws6..ws10 on v2/tests/g2-math-pv.js: 10 OK, 0 fails (Done at 1366 all right, 3 stars; 390 with misses, 2 stars); looked at hookb, a sort, a spell item and its feedback, the oops at 1366 and 390.",
+ "maker": {
+  "verdict": "Pass with two changes",
+  "missing": [
+   "MAKER (pattern mode): every \"Say it slowly\" why (spellW, readPic) splits the word into LETTERS with slow(w): ship -> \"s · h · i · p\", catch -> \"c · a · t · c · h\", the same lesson that just taught \"two letters, one sound\". Use the sound units (seg(w): \"sh · i · p\", \"c · a · tch\"); for magic e, mark the quiet e (c · a · k · (e)).",
+   "MAKER (pattern mode): spelling boxes are letters + 1 (chat: 5 boxes for 3 tiles ch, a, t), while the teach cards showed one box per sound. Use seg(w).length + 1."
+  ],
+  "change": [
+   "slow() in pattern mode: join seg(w) with ' · ' (and show a quiet e as (e)); use it in spellW and readPic whys",
+   "boxes: seg(w).length + 1 in pattern mode",
+   "a word that breaks today's rule (much, rich) gets its own miss why: 'much is one of the few words with ch after a short vowel.'"
+  ]
+ },
+ "lessons": {
+  "g1-words/ws6": {
+   "reviewer": "session_011aBuQqRSLkTiZtmf5vcdfs (seat REV4; built none of these lessons or the maker)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 1,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 1,
+   "verdict": "Needs work (words 1: an offensive word on screen)",
+   "answers": "Checked: 12 words all have a blend (regex and by ear); sort piles: drum, plum, truck, clock, flag, frog start with a blend, the 12 one-sound pictures do not; chain lap-clap-clip-slip-slap-flap-flat one sound each; Who's right swim (Shmuli); heart you, what break the rules; review bug, hut (Unit 5). No wrong key.",
+   "missing": [
+    "oops: the misspelling shown is 'The fag waves in the wind.' That word is a slur in English; it may never be on a boy's screen (seen at 1366 and 390)."
+   ],
+   "change": [
+    "oops: use another 'a sound is missing' misspelling that is no word at all, e.g. 'We ride the <b>sed</b> in snow.' (w: 'sled'); read every misspelling aloud before using it"
+   ],
+   "upgrade": [
+    "bins 'blend first: dr, fl' / 'one sound first: d, f' could show one picture each (drum / dog) like the vowel bins do"
+   ]
+  },
+  "g1-words/ws7": {
+   "reviewer": "session_011aBuQqRSLkTiZtmf5vcdfs (seat REV4; built none of these lessons or the maker)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Pass (mistakes 3: maker why)",
+   "answers": "Checked: 12 words have sh or th, one vowel; sort sh (shell, fish, shoe, sheep) vs s (sun, sock, nest, mask, snake): no card has both; rhyme families wish/fish, well/bell/shell; chain path-bath-math-mash-cash-dash-dish one sound each; oops fis -> fish; heart are, were. No wrong key.",
+   "missing": [
+    "MAKER (pattern mode): every \"Say it slowly\" why (spellW, readPic) splits the word into LETTERS with slow(w): ship -> \"s · h · i · p\", catch -> \"c · a · t · c · h\", the same lesson that just taught \"two letters, one sound\". Use the sound units (seg(w): \"sh · i · p\", \"c · a · tch\"); for magic e, mark the quiet e (c · a · k · (e))."
+   ],
+   "change": [
+    "fixed in the maker (slow by sound units)"
+   ],
+   "upgrade": [
+    "th is taught but never heard in a sort (only sh vs s); a th find (moth is the only th picture) waits on a th picture or two (thumb, bath)"
+   ]
+  },
+  "g1-words/ws8": {
+   "reviewer": "session_011aBuQqRSLkTiZtmf5vcdfs (seat REV4; built none of these lessons or the maker)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 1,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 1,
+   "verdict": "Needs work (mistakes 1: a false rule given as the right answer)",
+   "answers": "Checked: 12 words have ch, tch, wh or ph; sort ch (chips, match, chess, chicks) vs sh: no card fits both; chain chin-chip-whip-ship-shop-chop-chomp one sound each; tiles never put tch with ch or wh with w (twins). Rule check (MISTAKES 1): 'after a short vowel: tch' breaks on much, rich (today's own words), such, which (in P.other).",
+   "missing": [
+    "oops: the right option is 'After a short vowel, ch at the end is spelled tch.' with no exception, while much and rich are today's spelling words: a boy who learns it spells mutch, ritch and is marked wrong (MISTAKES 1)",
+    "Who's right hint 'Is the a short? Then use tch at the end.' is the same bare rule",
+    "MAKER (pattern mode): every \"Say it slowly\" why (spellW, readPic) splits the word into LETTERS with slow(w): ship -> \"s · h · i · p\", catch -> \"c · a · t · c · h\", the same lesson that just taught \"two letters, one sound\". Use the sound units (seg(w): \"sh · i · p\", \"c · a · tch\"); for magic e, mark the quiet e (c · a · k · (e)). Here: catch -> 'c · a · t · c · h' (5) for 3 sounds."
+   ],
+   "change": [
+    "oops right option: 'Most short-vowel words end in tch. This one does: catch.' (or 'catch ends in tch, like match')",
+    "hint: 'Is the a short? Most words then use tch.'",
+    "much and rich: a miss why that names them as the few words with ch (maker)"
+   ],
+   "upgrade": [
+    "teach 2 end could list all four ch words a first grader meets (much, such, rich, which)"
+   ]
+  },
+  "g1-words/ws9": {
+   "reviewer": "session_011aBuQqRSLkTiZtmf5vcdfs (seat REV4; built none of these lessons or the maker)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 2,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work (mistakes 2: a rule stated as always)",
+   "answers": "Checked: 12 words a_e (regex and by ear); sort long a (cake, gate, rake, cape, snake, cage) vs short a (9 pictures): every card one pile; short-or-long items: lg test right for all 12 + 8 other; chain can-cane-lane-lake-make-made-mad, add/take away e with eNote; heart come, some break the magic-e rule (o says u). No wrong key.",
+   "missing": [
+    "oops right option 'Long a needs a magic e at the end.' and hint 'Does the a say its name? Then add e.' are not true (rain, day, paper, baby, eight); say it for this word (MISTAKES 1)",
+    "MAKER (pattern mode): every \"Say it slowly\" why (spellW, readPic) splits the word into LETTERS with slow(w): ship -> \"s · h · i · p\", catch -> \"c · a · t · c · h\", the same lesson that just taught \"two letters, one sound\". Use the sound units (seg(w): \"sh · i · p\", \"c · a · tch\"); for magic e, mark the quiet e (c · a · k · (e)). Here: cake -> 'c · a · k · e' as four sounds."
+   ],
+   "change": [
+    "oops right option: 'cake needs a magic e. It makes the a say its name.'",
+    "hint: 'Does the a say its name here? Add the magic e.'"
+   ],
+   "upgrade": [
+    "the hook could let him tap cap / cape on the cake picture"
+   ]
+  },
+  "g1-words/ws10": {
+   "reviewer": "session_011aBuQqRSLkTiZtmf5vcdfs (seat REV4; built none of these lessons or the maker)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 2,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work (mistakes 2: a rule stated as always)",
+   "answers": "Checked: 12 words i_e; sort long i (kite, pipe, ice, bike) vs short i (pin, fish, milk, ink): every card one pile; READ kite, pipe, bike, slide, dime (slide and dime only read, never named); chain pin-pine-line-lime-time-tide-ride; heart have, give (magic e that does not make the vowel long). No wrong key.",
+   "missing": [
+    "oops right option 'Long i needs a magic e at the end.' and hint 'Does the i say its name? Then add e.' are not true (my, find, night, tiger, child) (MISTAKES 1)",
+    "MAKER (pattern mode): every \"Say it slowly\" why (spellW, readPic) splits the word into LETTERS with slow(w): ship -> \"s · h · i · p\", catch -> \"c · a · t · c · h\", the same lesson that just taught \"two letters, one sound\". Use the sound units (seg(w): \"sh · i · p\", \"c · a · tch\"); for magic e, mark the quiet e (c · a · k · (e))."
+   ],
+   "change": [
+    "oops right option: 'bike needs a magic e. It makes the i say its name.'",
+    "hint: 'Does the i say its name here? Add the magic e.'"
+   ],
+   "upgrade": [
+    "hook title says 'white' but the lines teach 'dive': use one word (dive) in both"
+   ]
+  }
+ }
+}
