@@ -1,0 +1,73 @@
+# LAUNCH PROMPT: get the 2.0 core to the finish line (HoS 2026-12-16)
+
+**What the HoS asked, in his words:** "How do we get the core skills and games to the point that they're ready to launch in 2.0 for boys to learn? ... focus all of our energies on this goal ... get this to the finish line ... in a very, very focused way. Both the learning half ... and then the game repetition part ... done simultaneously ... in tandem, so that each game complements the skills. ... one type of game for a whole set of skills, but that they build off each other. The current games are going in the right direction."
+
+Paste into a new Claude Code session on `tashbar-baltimore/tashbar-app`:
+
+```
+Read docs/v2-all/program/LAUNCH-PROMPT.md on branch claude/v2-all and follow it exactly.
+Take the first open seat in docs/v2-all/program/LANES.md, write your name in it and push before you start.
+```
+
+---
+
+## 1. The goal (the only goal)
+
+2.0 launches when every line of the launch checklist on the review panel is green: https://tashbar-learning-v2--board-att1d7su.web.app/program/ (data: `docs/v2-all/program/program.json`). Launch is all at once, not one skill at a time. Every session works only on a line of that checklist, and on nothing else: no side projects, no new kinds of things, no work outside the core subjects (Word Study, Grammar and mechanics, Reading, Math, Writing).
+
+## 2. The design: one game per family of skills, one skill ladder for both halves
+
+- **The lesson teaches; the game makes it last.** A lesson teaches one new skill to mastery (`docs/v2-all/SYSTEM.md`). All repetition, review, speed and keeping old skills alive happen in the game.
+- **One game per family**, with its levels in the same order as the family's lessons, so the game grows with him: level N plays skill N mixed with every earlier skill of the family (old skills keep coming back, more and faster). The families and their games:
+
+| Family | Lessons (skill map) | Its game (in `v2/app/games/`) |
+|---|---|---|
+| Sounds and spelling, Grades 1-5 | Word Study (`v2/app/g2-words/` and the next grades) | Snowline (`snowline/`) |
+| Key words of every lesson | each lesson's key words | The Word Tower (to move into 2.0) |
+| Grammar | grammar ladder, Grades 2-6 | The Switch Yard (to move into 2.0) |
+| Capitals, punctuation, usage | mechanics ladder, Grades 2-6 | The Case Files (`case/`) |
+| Place value, trading, the four operations on big numbers | Math place value lessons | The Builders' Yard (`yard/`) |
+| Facts: add, subtract, times, divide | Math fact lessons | The Sky Bridges (`sky-bridges/`) |
+| Number line, fractions, decimals | Math number line and fraction lessons | The Harbour Pilot (to move into 2.0) |
+| Reading comprehension, Writing | Reading Review Rooms, Writing | none: the lesson is the whole job (thinking skills) |
+
+  A new game family only with the HoS's yes ("HOS QUESTION: ..."). Never a separate small game per lesson.
+- **One skill code joins the two halves.** Every skill on the map has a code (the reading/math ladder codes, e.g. `READ.PA.L02.01`, `MATH.PV.L03.02`; for a new skill, the family prefix and the next free number). The lesson names it, the game level names it, and the handoff `v2/app/games/half.js` (`HALF.map`) joins them: when he passes the lesson's check, its gold button opens the game on that level. The same code goes in the skill's row in `program.json` (`code`, `game`: "Snowline, level A3").
+
+## 3. Seats: build in pairs, one family at a time
+
+Each family is worked by a **pair**: a lesson seat and a game seat, at the same time, on the same skill codes, in the same order. The two seats write to each other only through the files: the skill map rows in `program.json` (lesson seat writes skill + code first; game seat adds the level), `HALF.map`, and the family's card `docs/v2-all/pieces/<family>.md` ("Lessons done to skill N; game levels done to skill N; next").
+
+**Order of families (finish one before opening the next):** 1. Sounds and spelling with Snowline; 2. Place value with The Builders' Yard and Facts with The Sky Bridges; 3. Grammar with The Switch Yard and Mechanics with The Case Files; 4. Number line and fractions with The Harbour Pilot; 5. Key words with The Word Tower; 6. Placement and routing (part 2 of SYSTEM.md) once families 1-3 are complete.
+
+## 4. The lesson seat
+
+Read only: `CLAUDE.md`, `docs/v2-all/SYSTEM.md`, `docs/v2-all/khaver-core/PLAN.md` sections 0-5, `docs/LESSON-STAGE.md`, `v2/app/stage/README.md`, `docs/v2-all/khaver-core/sources/` (Mrs. Khaver's skill orders and word lists).
+1. Finish the family's skill map first (every skill, every grade, in order, each built on the one before, with its code) in `program.json`.
+2. Build lessons in map order, 5 per batch, on the shared engine, with a unit maker when the lessons share a shape (example: `v2/app/g2-words/ws-unit.js`). Highly academic: each teaches a real rule; our own sentences; frum life, boys' names, kosher food; pictures only from `art/`.
+3. Test each one: add it to `LESSONS` in `v2/tests/g2-math-pv.js`, run `G2ONLY=<dir>/<page>`; it reaches Done at 1366 (all right) and 390 (with misses), 0 fails; look at the screens.
+4. Add its `HALF.map` line as soon as its game level exists.
+
+## 5. The game seat
+
+Read only: `CLAUDE.md`, `docs/games/PROMPTS.md` (the game gates and quality bars: B1-B12, C1-C5, gate 6 = the HoS look), `docs/games/TASTE.md`, `docs/games/CORE-API.md`, the game's folder in `v2/app/games/`, and the family's skill map in `program.json`.
+1. Make the game's level list follow the family's skill map exactly: one level per skill, same order, same code; each level mixes in the earlier skills of the family. Items come from the lessons' words and rules (the same word lists), checked by the game's judge, never decided by the page.
+2. Keep pace with the lesson seat: a level for every lesson built, in the same batch.
+3. Money is set only by the server (`src/GameCore.js` rules). Art from `art/` (world kits), never drawn in code.
+4. A game moving from 1.0 (Word Tower, Switch Yard, Harbour Pilot) moves into `v2/app/games/<name>/` first, the way Snowline, Case, Yard and Sky Bridges did, then follows the map.
+5. Test it the game's own way (its look harness and judge tests), and look at it as a boy at both sizes.
+
+## 6. Every batch, both seats (the HoS's review panel)
+
+- Set the skill rows (`lesson`, `code`, `game`), change checklist statuses honestly (`done` only when true), run `python3 docs/v2-all/program/mk.py`, add lessons to `docs/v2-all/board/board.json` and `v2/app/all/index.html`, update the family card.
+- Merge `origin/claude/v2-all` in, push to `claude/v2-all` (never force-push, never to main, no pull request, no approval line), start the panel rebuild: `gh api -X POST repos/tashbar-baltimore/tashbar-app/actions/workflows/v2-board.yml/dispatches -f ref=main`.
+- Tell the HoS in two or three lines what is new on the panel to look at.
+- His notes come as "2.0 REVIEW NOTES": fix each in the next batch; write it in the card.
+
+## 7. When a family is finished
+
+Every skill of the family has a lesson (tested, reviewed by an independent reviewer with every answer right and no score below 3, approved by the HoS on the panel) and a game level joined by `HALF.map`, and the game has passed gate 6 (the HoS look). Then mark its lines green and move the pair to the next family.
+
+## 8. Never
+
+Stop for an approval (do the next piece and write what waits); work outside the checklist; build a one-off mini-game for one lesson; draw pictures in code; copy her books' pages into the repository (it is public); put real student data anywhere. Save credits: read only the lines you need, test only what you changed, at most one helper agent. Push at least every 20 minutes with the card current, so a new session can take over at "next".

@@ -1,11 +1,18 @@
-# Core Program lanes (who builds what)
+# Seats for the 2.0 launch (docs/v2-all/program/LAUNCH-PROMPT.md)
 
-One builder per lane. To take a lane: write your session name and the date in its row, commit, push to `claude/v2-all`, then start. A lane with no commit for 2 hours may be taken over (start at its card's "Next").
+One session per seat. To take a seat: write your session name and the date in it, commit, push to `claude/v2-all`, then start. A seat with no commit for 2 hours may be taken over (start at its card's "Next"). Take seats top to bottom; families open in the order of LAUNCH-PROMPT.md section 3.
 
-| Lane | What | Taken by | Card |
-|---|---|---|---|
-| A | Word Study Grade 2, Units 1-30 (Mrs. Khaver's Grade 2 book) | session of 2026-12-15 (Units 1-10 built) | `docs/v2-all/pieces/khaver-core.md` |
-| B | Grammar, capitals and punctuation, Grades 2-6: skill map, then lessons | session_0185JPkybiQZSNyHXFoCChjU, 2026-12-16 | `docs/v2-all/pieces/core-grammar.md` (create it) |
-| C | Math Grades 4-8: skill map, then lessons (her math decisions: PLAN.md section 5) | open | `docs/v2-all/pieces/core-math-48.md` (create it) |
-| D | Word Study Grades 4 and 5 (her Grade 4 book, Words Book 5), Grades 6-8 roots in her style | open | `docs/v2-all/pieces/core-words-48.md` (create it) |
-| E | Placement and routing (part 2 of SYSTEM.md): placement check per subject, send-back to the missing skill, teacher "stuck" view | open, after B or C has a full map | `docs/v2-all/pieces/core-routing.md` (create it) |
+| # | Family | Seat | Taken by | Card |
+|---|---|---|---|---|
+| 1L | Sounds and spelling (Word Study Grades 1-5) | lessons | session of 2026-12-15 (Grade 2 Units 1-10 built) | `docs/v2-all/pieces/khaver-core.md` |
+| 1G | Sounds and spelling | game: Snowline, levels follow the Word Study map | open | `docs/v2-all/pieces/khaver-core.md` |
+| 1L2 | Sounds and spelling, Grades 4-5 (her Grade 4 book, Words Book 5) | lessons | open | `docs/v2-all/pieces/core-words-45.md` (create it) |
+| 2L | Place value and Facts (Math) | lessons: finish the map Grades 2-5, then lessons | open | `docs/v2-all/pieces/core-math.md` (create it) |
+| 2G | Place value | game: The Builders' Yard | open | `docs/v2-all/pieces/core-math.md` |
+| 2G2 | Facts | game: The Sky Bridges | open | `docs/v2-all/pieces/core-math.md` |
+| 3L | Grammar and Mechanics, Grades 2-6 | lessons (order: `docs/v2-all/khaver-core/sources/grammar-order.md`) | session_0185JPkybiQZSNyHXFoCChjU, 2026-12-16 (took old lane B; works ahead of family order) | `docs/v2-all/pieces/core-grammar.md` (create it) |
+| 3G | Grammar | game: The Switch Yard (move into 2.0 first) | open | `docs/v2-all/pieces/core-grammar.md` |
+| 3G2 | Mechanics | game: The Case Files | open | `docs/v2-all/pieces/core-grammar.md` |
+| 4 | Number line, fractions, decimals | lessons + The Harbour Pilot | opens after families 1-3 | |
+| 5 | Key words | The Word Tower | opens after families 1-3 | |
+| 6 | Placement and routing | build | opens after families 1-3 | |

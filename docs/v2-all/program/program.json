@@ -2208,6 +2208,11 @@
    "status": "building"
   },
   {
+   "part": "4. Games",
+   "item": "Every lesson joined to its game level (same skill code, game levels in the map's order)",
+   "status": "building"
+  },
+  {
    "part": "Launch",
    "item": "One home: every lesson and game reached from the boy's home screen",
    "status": "building"
