@@ -9,6 +9,7 @@ say: { wagon: 'wag · on', frozen: 'fro · zen', pebble: 'peb · ble', their: 't
  patience: 'pa · tience (waiting calmly)', patients: 'pa · tients (people a doctor helps)', knight: 'kn · igh · t (a soldier on a horse; k is silent)', night: 'n · igh · t (when it is dark)',
  flour: 'fl · our (for baking)', flower: 'fl · ow · er (it grows)', guest: 'g · ue · s · t (a visitor; u is silent)', guessed: 'guess + ed (made a guess)',
  weave: 'w · ea · v · e (to make cloth)', "we've": 'we + have = we’ve' },
+cue: { route: 'a way to go', prints: 'marks left' },
 groups: [
  { bin: 'names a person', tap: 'person', tapSay: 'Tap every word that names a person.', words: ['prince', 'patients', 'knight', 'guest'] },
  { bin: 'an object', tap: 'object', tapSay: 'Tap every word for something you can touch.', words: ['root', 'prints', 'flour', 'flower'] },

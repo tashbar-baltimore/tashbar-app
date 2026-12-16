@@ -11,7 +11,7 @@ say: { beautiful: 'beau · ti · ful', shoe: 'sh · oe (oe says /oo/)', two: 't 
 groups: [
  { bin: '/yoo/ as in you', tap: '/yoo/, as in you', words: ['few', 'mute', 'amuse', 'hue', 'view', 'union'] },
  { bin: '/oo/ as in moon', tap: '/oo/, as in moon', words: ['tuna', 'duty', 'lose', 'doom', 'bamboo', 'soothe', 'booth', 'prove', 'plume', 'bruise'] },
- { bin: 'oo as in book', tap: 'oo as in book', tapSay: 'Tap words with oo as in book.', words: ['crooks', 'hooks', 'handbook', 'hoof'] }
+ { bin: 'oo as in book', tap: 'oo as in book', tapSay: 'Tap words with oo as in book.', words: ['crooks', 'hooks', 'handbook'] }
 ],
 SENT: {
  few: 'Only a ___ boys were late.', mute: 'Press ___ to turn off the sound.', amuse: 'The clown tried to ___ the children.', hue: 'The sky had a pink ___.', view: 'We had a great ___ from the hill.', union: 'The fifty states form a ___.',

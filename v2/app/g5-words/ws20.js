@@ -36,7 +36,7 @@ who: { kind: 'who', say: 'How do you spell "distance"? Who’s right?', show: '<
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'distence' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'distance' } ], right: 1,
  why: 'distant ends with ant, so <b>distance</b>.', pay: 'Dovid thought of distant!', hint: 'Think of distant.' },
 we3: { w: 'attendance', hint: 'attend, then ance.' },
-par: { who: 'Yehuda', pic: '/pics/andes-mountains.webp', alt: 'Snowy mountains from an airplane',
+par: { who: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', alt: 'Yehuda',
  text: 'An ambulence came for Zeidy. We were glad for the asistance. He lost his balence on the ice. Rebbi noted my absense from class. With persistance I caught up. I learned the importence of helping.',
  fix: [['ambulence', 'ambulance'], ['asistance', 'assistance'], ['balence', 'balance'], ['absense', 'absence'], ['persistance', 'persistence'], ['importence', 'importance']] },
 oops: { say: 'Avi spelled absence as absance. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',

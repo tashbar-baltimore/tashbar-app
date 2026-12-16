@@ -76,7 +76,7 @@
     heron: '/pics/ws-w-heron.webp', mountain: '/pics/ws-w-mountain.webp', sandal: '/pics/ws-w-sandal.webp', barrel: '/pics/ws-w-barrel.webp', pretzel: '/pics/ws-w-pretzel.webp', nozzle: '/pics/ws-w-nozzle.webp'   /* G5 U16 */
   };
   if (!document.getElementById('wspic-css')) { var st = document.createElement('style'); st.id = 'wspic-css';
-    st.textContent = '.wsgap{display:inline-block;min-width:.9em;margin:0 1px;border-bottom:3px solid #e0452b;color:#e0452b;font-weight:900;text-align:center}.wspic{text-align:center;margin:2px 0 6px}.wspic img{max-height:210px;max-width:60%;object-fit:contain;border-radius:14px;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}@media(max-width:600px){.wspic img{max-height:130px;max-width:70%}}';
+    st.textContent = '.wscue{font-size:.7em;font-weight:600;color:#6b5a3a}.wsgap{display:inline-block;min-width:.9em;margin:0 1px;border-bottom:3px solid #e0452b;color:#e0452b;font-weight:900;text-align:center}.wspic{text-align:center;margin:2px 0 6px}.wspic img{max-height:210px;max-width:60%;object-fit:contain;border-radius:14px;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}@media(max-width:600px){.wspic img{max-height:130px;max-width:70%}}';
     document.head.appendChild(st); }
   /* a blanked card says its word when tapped (the sort still picks it up) */
   document.addEventListener('click', function (e) { var s = e.target && e.target.closest && e.target.closest('[data-wssay]'); if (s && window.STAGE) STAGE.speak(s.getAttribute('data-wssay')); }, true);
@@ -118,8 +118,10 @@
     var GAP = '<span class="wsgap">?</span>';
     G.forEach(function (g) { if (g.blank) g.words.forEach(function (w) { if (!new RegExp(g.blank).test(w)) throw new Error('WSU ' + C.id + ': ' + w + ' does not match its group blank ' + g.blank); }); });
     var BLANKED = G.some(function (g) { return g.blank; });
-    var cardOf = function (w) { var g = G[gOf(w)]; if (!g || !g.blank) return w;
-      return '<span class="wsc" data-wssay="' + w + '">' + w.replace(new RegExp(g.blank), function () { var gr = arguments[arguments.length - 1], k = gr && typeof gr === 'object' ? gr.k : null; return typeof k === 'string' ? GAP + k + GAP : GAP; }) + '</span>'; };
+    /* a word a boy could say two ways gets a short cue on its card: cfg.cue { lead: 'the metal' } (MISTAKES 3b) */
+    var CUE = C.cue || {}, cueOf = function (w) { return CUE[w] ? ' <small class="wscue">(' + CUE[w] + ')</small>' : ''; };
+    var cardOf = function (w) { var g = G[gOf(w)]; if (!g || !g.blank) return w + cueOf(w);
+      return '<span class="wsc" data-wssay="' + w + '">' + w.replace(new RegExp(g.blank), function () { var gr = arguments[arguments.length - 1], k = gr && typeof gr === 'object' ? gr.k : null; return typeof k === 'string' ? GAP + k + GAP : GAP; }) + '</span>' + cueOf(w); };
     var tapHear = BLANKED ? '<p class="spsent">Tap a word to hear it.</p>' : '';
     var sortItem = function (n, say) {
       var per = Math.ceil(n / G.length), ws = [];
@@ -134,7 +136,7 @@
       return { kind: 'findall', say: G[gi].tapSay || 'Tap every word with ' + G[gi].tap + '.', show: tapHear || undefined, cards: shuffle(find.concat(other)).map(cardOf), find: find.map(cardOf), why: G[gi].tap + ': <b>' + find.join(', ') + '</b>.', short: G[gi].tap + ' words', ansText: find.join(', ') }; };
     /* her Rhyme Time */
     var rhyme = function (k) { var r = C.RHY[k == null ? Math.floor(Math.random() * C.RHY.length) : k];
-      return { kind: 'findall', say: 'Tap the words that rhyme with ' + r[0] + '.', show: '<p class="spsent">Rhymes with <b>' + r[0] + '</b></p>', cards: shuffle(r[1].concat(r[2])), find: r[1].slice(), why: r[1].join(' and ') + ' end like <b>' + r[0] + '</b>.', short: 'Rhymes with ' + r[0], ansText: r[1].join(', ') }; };
+      return { kind: 'findall', say: 'Tap the words that rhyme with ' + r[0] + '.', show: '<p class="spsent">Rhymes with <b>' + r[0] + '</b></p>', cards: shuffle(r[1].concat(r[2])).map(function (w) { return w + cueOf(w); }), find: r[1].map(function (w) { return w + cueOf(w); }), why: r[1].join(' and ') + ' end like <b>' + r[0] + '</b>.', short: 'Rhymes with ' + r[0], ansText: r[1].join(', ') }; };
     var gi = function (k) { return k % G.length; };
     var LEVELS = [
       { name: 'Level 1: hear it', n: 4, gen: function (k) { return [sortItem(4), sameGroup(gi(1)), rhyme(), sameGroup(gi(0))][k]; } },
