@@ -5,7 +5,7 @@
 // No line written or spoken to the boy is longer than 12 words (T below; tests/lib/midbar3d.js checks it).
 import * as THREE from 'three';
 import { initScene, resize, setQuality, setWorld, V, renderer, composer, THEMES, LANE, rnd, COLLAPSE, theme } from './scene.js';
-import { P, R, steer, begin, titleMode, update, draw, makeWall, orbRibbon, rock, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT } from './play.js';
+import { P, R, steer, begin, titleMode, campView, update, draw, makeWall, orbRibbon, rock, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT } from './play.js';
 import { AU } from './audio.js';
 import { chaseStart, chaseGate, chaseEnd, slideStart, slideEnd, nightStart, nightEnd, finaleStart, herdStart, hawkStart, eventsInfo } from './moments.js';
 import { artInit, ask, gotPic, whenAll, pics, joined, crop, cropUrl } from './art.js';
@@ -38,7 +38,7 @@ export const T = {
   lantern: 'Zeidy’s lantern', water: 'water for the camp', home: 'everyone home',
   fix: 'Fix-It Tent', fixGo: 'The Fix-It Tent. We practice the tricky ones, nice and slow.', fixDone: 'You fixed', fixMore: 'Some still need practice. Come back soon!', fixAsk: 'That was a hard one. The Fix-It Tent can help!',
   daily: 'Daily Gate', dailyGo: 'The Daily Gate! Every sound you know, mixed.',
-  focusGo: 'Pick a door, then press Go.', end: 'Great run! You reached the camp.', worlds: 'Pick a world. Each one is a new place.', levels: 'Pick a level. Stars show what you know.',
+  focusGo: 'Pick a door, then press Go.', firstGo: 'Pick a door! Press the arrow keys, or tap the door.', firstGoTouch: 'Pick a door! Swipe, or tap the door.', end: 'Great run! You reached the camp.', worlds: 'Pick a world. Each one is a new place.', levels: 'Pick a level. Stars show what you know.',
   soon: 'Coming soon', campTitle: 'My Camp', campCan: 'You have enough light! Build the next piece.', campMore: 'Read on! {n} more light builds the next piece.', campAll: 'Your camp is complete! Your friends love it.', campBuilt: 'Built! It will stand in your camp.', campEnd: 'You can build', locked: 'Opens at two stars', freedSound: 'You freed', record: 'New record!', notYet: 'Meet them all for your first star.',
 };
 const WORDS = K.WORDS || {};
@@ -109,11 +109,14 @@ function campNext() { return CAMP.find((c) => !campHas(c)) || null; }
 function campPic(c) { const s = D.props[c.set][c.i]; return cropUrl(s.pic, s.box); }
 function myCamp(justBuilt) {
   const nx = campNext(), left = lightLeft(), n = campBuilt().length;
+  /* 2.0: his camp stands in 3D behind the card (the oasis), the new piece bursts with light */
+  const show = () => campView(D, campBuilt(), nx, justBuilt ? CAMP.find((c) => c.id === justBuilt) : null);
+  if (S.world !== 'W1') goWorld('W1').then(() => { if (S.screen === 'camp') show(); }); else show();
   const tiles = CAMP.map((c) => { const has = campHas(c), isNext = nx && c.id === nx.id, img = campPic(c);
     return '<div class="tlk tlk-tile m3-campt' + (has ? ' m3-has' : isNext ? '' : ' m3-lost') + (justBuilt === c.id ? ' m3-new' : '') + '">' + (img ? '<img alt="" src="' + img + '">' : '') + '<b>' + E(c.name) + '</b>' +
       (has ? K.pill('now', '✓ Built') : K.pill(isNext ? 'rank' : 'lock', '✨ ' + c.cost)) + '</div>'; }).join('');
   const line = !nx ? T.campAll : left >= nx.cost ? T.campCan : T.campMore.replace('{n}', nx.cost - left);
-  screen('<div class="m3-scr m3-top">' + K.back('data-m3="back"', 'tl', K.young(S.grade)) + '<div class="m3-card m3-wide"><h2 class="m3-h">⛺ ' + E(T.campTitle) + '</h2><p class="m3-line">' + E(line) + '</p>' +
+  screen('<div class="m3-scr m3-top m3-campv">' + K.back('data-m3="back"', 'tl', K.young(S.grade)) + '<div class="m3-card m3-wide"><h2 class="m3-h">⛺ ' + E(T.campTitle) + '</h2><p class="m3-line">' + E(line) + '</p>' +
     '<div class="m3-row">' + K.pill('rank', '✨ ' + left + ' light to spend') + K.pill('prog', n + ' of ' + CAMP.length + ' built') + '</div><div class="m3-camp">' + tiles + '</div>' +
     '<div class="m3-row">' + (nx && left >= nx.cost ? K.main('Build: ' + nx.name, 'data-m3="build"') : K.main('Play', 'data-m3="play"')) + '</div></div>' + toolsHtml() + '</div>', 'camp');
   say(justBuilt ? T.campBuilt : line);
@@ -254,7 +257,7 @@ function nextGate(gap) {
   RC.cur = G; const parts = G.parts || [{ choices: G.choices }], z0 = P.z - (gap || (RC.esc ? GAPS[RC.esc.kind] || 34 : 62)), gold = G.phase === 'gold' || G.phase === 'boss', boss = G.phase === 'boss';
   const great = boss && +RC.wid.slice(1) <= 3 ? +RC.wid.slice(1) : 0;
   const shuffle = !RC.esc && !RC.place && !RC.focus && !RC.fix && !G.glow && G.step >= 3 && !G.parts && G.choices.length === 3 && rnd() < 0.4;
-  G.walls = parts.map((pt, k) => { const w = makeWall({ z: z0 - k * (RC.esc && RC.esc.kind === 'leap' ? 34 : 26), choices: pt.choices.map((c) => ({ id: c.id, he: c.he, label: c.label, right: c.right })), prompt: k === 0 ? promptOf(G) : { text: 'Piece ' + (k + 1) }, glow: G.glow, gold, boss, great: k === 0 && !(RC.esc && STYLE[RC.esc.kind]) ? great : 0, shuffle,
+  G.walls = parts.map((pt, k) => { const w = makeWall({ z: z0 - k * (RC.esc && RC.esc.kind === 'leap' ? 34 : 26), choices: pt.choices.map((c) => ({ id: c.id, he: c.he, label: c.label, icon: G.kind === 'rule' ? RULE_ICON[c.label] || '' : '', right: c.right })), prompt: k === 0 ? promptOf(G) : { text: 'Piece ' + (k + 1) }, glow: G.glow, gold, boss, great: k === 0 && !(RC.esc && STYLE[RC.esc.kind]) ? great : 0, shuffle,
     style: RC.esc ? STYLE[RC.esc.kind] : undefined, night: !!(RC.esc && RC.esc.kind === 'night') });
     w.G = G; w.part = k; w.magnet = !!G.magnet; return w; });
   if (G.parts) G.walls.forEach((w, k) => { if (k) w.spec.prompt = promptOf(G); });
@@ -268,9 +271,19 @@ function nextGate(gap) {
 }
 /* the HOOKS: what each door means (play.js calls these) */
 const LOG = [];   /* what happened, for the tests */
+const SIDE = ['Left', 'Middle', 'Right'];
+/* a picture for each "Which group?" door (the lesson's own words stay under it, and the guide reads them) */
+const RULE_ICON = { 'Ah sneaks in first': '🐾', 'Has a sneaky ah': '🐾', 'Ah first, then the letter': '🐾', 'Read the normal way': '📖', 'No sneaky ah': '📖',
+  'Under the very last letter': '🔚', 'Under an earlier letter': '🔙', 'Breathe out h': '💨', 'Breathe out an h': '💨', 'Quiet Hei': '🤫', 'Keep the last letter quiet': '🤫',
+  'Last Hei speaks': '🔊', 'No speaking Hei': '🤫', 'Sheva is read': '🔊', 'Read the Sheva': '🔊', 'Sheva is quiet': '🤫', 'Keep it quiet': '🤫',
+  'Vav says vo': '🗣️', 'Says vo': '🗣️', 'Vav says only oh': '⭕', 'Says only oh': '⭕', 'Hat for the letter before': '👈', 'Hat for the Shin or Sin': '🎩',
+  'A trick at the end': '⚠️', 'No trick at the end': '✅', 'On the hand': '💪', 'Between the eyes': '👀', 'On the door': '🚪', 'Up high': '⬆️', 'Down low': '⬇️',
+  'Up in the sky': '☁️', 'Down on land': '⛰️', 'Water': '💧', 'Heaven': '☁️', 'Day one': '1️⃣', 'Day two': '2️⃣', 'Day three': '3️⃣' };
 const HOOKS = {
-  near(w) { if (w.part === 0) findShow(w.G); },
-  wait() { const d = document.createElement('div'); d.id = 'go'; d.innerHTML = K.main('Go', 'data-m3="go"'); if (!document.getElementById('go')) UI.appendChild(d); tip(T.focusGo); },
+  near(w) { if (w.part === 0) findShow(w.G);
+    /* "Which group?" doors carry English rules a weak reader may not read: the guide reads each door, left to right */
+    if (w.part === 0 && w.G.kind === 'rule') say('Which group? ' + w.doors.slice().sort((a, b) => a.lane - b.lane).map((d) => SIDE[d.lane] + ' door: ' + d.c.label + '.').join(' ')); },
+  wait(kind) { const d = document.createElement('div'); d.id = 'go'; d.innerHTML = K.main('Go', 'data-m3="go"'); if (!document.getElementById('go')) UI.appendChild(d); const line = kind === 'first' ? (S.touch ? T.firstGoTouch : T.firstGo) : T.focusGo; tip(line); if (kind === 'first') say(line); },
   go() { const g = document.getElementById('go'); if (g) g.remove(); },
   right(w, d) { const G = w.G; if (!RC) return; G.built = (G.built || '') + (G.parts ? (G.built && D.items[G.item].kind === 'order' ? ' ' : '') + String(d.c.he || '').replace('◌', '') : '');
     if (G.parts) builtShow(G.built);

@@ -456,7 +456,10 @@ export function propsTick(t) {
   if (T.sunGlow) { const sp = camera.position.clone().addScaledVector(T.sunDir, 520); T.sunGlow.position.copy(sp); T.sunGlow.scale.set(150, 150, 1); }
 }
 /* the camp at the end of a run: tents and palms around a ring of lanterns */
-export function buildCamp(z, D, built, next) {
+/* My Camp's 3D view (2.0): take his camp away before it is built again (each piece carries .camp) */
+export function campClear() { extra = extra.filter((m) => { if (!m.camp) return true; scene.remove(m); if (m.geometry && m.geometry !== T.planeGeo) m.geometry.dispose(); return false; }); }
+export function buildCamp(z, D, built, next) { const n0 = extra.length; buildCamp0(z, D, built, next); for (let i = n0; i < extra.length; i++) extra[i].camp = 1; }
+function buildCamp0(z, D, built, next) {
   const put = (pic, box, x, zz, h, flip) => { const c = crop(pic, box); if (!c) return; const m = billboard(tex(c), h, c.width / c.height, { color: theme.prop }); m.position.set(x, H(x, zz) - 0.1, zz); if (flip) m.scale.x *= -1; m.camp = 1; extra.push(m); };
   /* My Camp (2.0): the boy's own camp, the pieces he built with his light (main.js CAMP); the lantern path always; the full camp only at the World 6 finale */
   if (built) { const O = D.props.oasis; put(O[2].pic, O[2].box, -3.2, z - 17, 2.6);   /* his first tent, always, where the end camera sees it */

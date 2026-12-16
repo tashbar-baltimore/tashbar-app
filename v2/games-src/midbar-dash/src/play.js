@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { LANE, LANES, clamp, lerp, smooth, rnd, cv, tex, T, V, scene, camera, sun, doorLight, finalPass, bloom, billboard, faceCam, spawn, goldBurst, sandPuff, partsTick, partsClear,
-  envTick, propsTick, groundY, buildCamp, addExtra, theme, sunScreen, COLLAPSE, dropAt, leapAt, nightApply } from './scene.js';
+  envTick, propsTick, groundY, buildCamp, campClear, addExtra, theme, sunScreen, COLLAPSE, dropAt, leapAt, nightApply } from './scene.js';
 import { momentsReset, momentsTick, owns, lampDraw, finCam, buildFlags, buildRidges, buildLedges, buildGap, onSlope, waterY } from './moments.js';
 import { joined } from './art.js';
 import { AU } from './audio.js';
@@ -69,7 +69,10 @@ export function fitText(x, s, cx, cy, maxW, maxH, he, col) {
 }
 export function doorCanvas(c, gold, glow) { const W = 384, Hh = 576, k = cv(W, Hh), x = k.getContext('2d'); plaque(x, W, Hh, gold ? 1 : glow ? 2 : 0, 110, 96);
   const gr = x.createRadialGradient(W / 2, Hh * 0.48, 20, W / 2, Hh * 0.48, 220); gr.addColorStop(0, 'rgba(255,240,205,.5)'); gr.addColorStop(1, 'rgba(255,240,205,0)'); x.fillStyle = gr; x.fillRect(0, 0, W, Hh);
-  if (c.he) fitText(x, c.he, W / 2, Hh * 0.47, W * 0.76, Hh * 0.46, true, gold ? '#5b2c00' : '#3d2208'); else fitText(x, c.label || '', W / 2, Hh * 0.5, W * 0.76, Hh * 0.62, false, gold ? '#5b2c00' : '#3a1f06');
+  if (c.he) fitText(x, c.he, W / 2, Hh * 0.47, W * 0.76, Hh * 0.46, true, gold ? '#5b2c00' : '#3d2208');
+  else if (c.icon) { x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `150px 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif`; x.fillText(c.icon, W / 2, Hh * 0.31);
+    fitText(x, c.label || '', W / 2, Hh * 0.66, W * 0.78, Hh * 0.36, false, gold ? '#5b2c00' : '#3a1f06'); }
+  else fitText(x, c.label || '', W / 2, Hh * 0.5, W * 0.76, Hh * 0.62, false, gold ? '#5b2c00' : '#3a1f06');
   return k; }
 export function signCanvas(pr, gold) { const W = 1024, Hh = 400, c = cv(W, Hh), x = c.getContext('2d'); plaque(x, W, Hh, 1, 110, 120);
   if (pr.he) fitText(x, pr.he, W / 2, Hh / 2, W * 0.8, Hh * 0.62, true, '#3a1f06'); else fitText(x, pr.text || '', W / 2, Hh / 2 + 4, W * 0.82, Hh * 0.6, false, '#3a1f06'); return c; }
@@ -175,13 +178,18 @@ function clearList(list) { list.forEach((o) => { const m = o.s || o.grp || o.g; 
 export function begin(o) {
   R.walls.forEach(dropWall); R.walls = []; clearList(R.orbs); clearList(R.rocks); clearList(R.chests); partsClear();
   Object.assign(P, { x: 0, z: 0, y: 0, vy: 0, lane: 1, speed: 0, lean: 0, fall: 0, fallWall: null, knock: 0, land: 0, takeoff: 0, air: false, lock: -1, stumble: 0, dist: 0 });
-  Object.assign(R, { on: true, storm: 0, gold: 0, shake: 0, swoop: 0, slowT: 0, timeScale: 1, ride: false, streak: 0, boost: 0, paused: false, wait: false, go: false, camp: null, ended: false, endT: 0, t: 0, dip: 0, mode: 'run', dark: 0 }, o || {});
+  Object.assign(R, { on: true, storm: 0, gold: 0, shake: 0, swoop: 0, slowT: 0, timeScale: 1, ride: false, streak: 0, boost: 0, paused: false, wait: false, go: false, camp: null, ended: false, endT: 0, t: 0, dip: 0, mode: 'run', dark: 0, zoom: 0, zWall: null, moved: false, passN: 0, waitKind: '' }, o || {});
   camPos.set(0, 3.5, 7.6); roomT = null; momentsReset();
 }
-export function titleMode() { momentsReset(); R.walls.forEach(dropWall); R.walls = []; clearList(R.orbs); clearList(R.rocks); clearList(R.chests); R.on = false; R.mode = 'title'; P.x = 0; P.z = 0; P.lane = 1; P.speed = 0; P.y = 0; R.ride = false; R.storm = 0; R.ended = false; camPos.set(1.6, 2.6, 6.5); }
+export function titleMode() { momentsReset(); campClear(); R.campv = null; R.walls.forEach(dropWall); R.walls = []; clearList(R.orbs); clearList(R.rocks); clearList(R.chests); R.on = false; R.mode = 'title'; P.x = 0; P.z = 0; P.lane = 1; P.speed = 0; P.y = 0; R.ride = false; R.storm = 0; R.ended = false; camPos.set(1.6, 2.6, 6.5); }
+/* My Camp (2.0): his camp in 3D behind the My Camp card; the boy stands in it and the camera circles slowly */
+export function campView(D, built, next, burst) { if (!R.campv) { titleMode(); } else campClear(); const z = -20; R.campv = { z }; buildCamp(z, D, built || [], next || null);
+  scene.children.forEach((m) => { if (m.camp && m.isSprite && m.scale.x > 1.9 && m.scale.y > 1.9) { if (m.position.z > z - 5) m.visible = false; else m.scale.set(1.1, 1.1, 1); } });   /* the lantern path near the camera would blur the view */
+  P.x = -0.6; P.z = z - 14.5; P.y = groundY(P.x, P.z, R.t); if (burst) goldBurst(new THREE.Vector3(burst.x, groundY(burst.x, z + burst.dz, R.t) + Math.max(0.8, burst.h * 0.5), z + burst.dz), 1.4); }
 export function arrive(z, D, built, next) { R.camp = { z }; buildCamp(z, D, built || [], next || null); }
 
 /* the end view over his camp: [camX, camY, camZ from the camp, lookX, lookY, lookZ from the camp]; wide, then portrait */
+const CAMP_PORT = [0.2, 6.2, 0, 0.2, -3.2, -10];   /* My Camp on a phone: the camp fills the top half, above the card (test hook: MD3.R.campCam) */
 const CAMV = [[-3.5, 4.8, 4, 5.5, 0, -11], [0, 12, 12, -1, -3.5, 1]];   /* test hook: MD3.R.endCam = [...] tries another */
 /* ---------------- the frame ---------------- */
 const laneOf = (x) => (x < -LANE / 2 ? 0 : x > LANE / 2 ? 2 : 1);
@@ -190,12 +198,14 @@ export function update(dt) {
   R.t += dt; const H0 = R.hooks;
   if (R.on && !R.paused && owns(dt)) { input.left = input.right = input.jump = 0; }
   else if (R.on && !R.paused) {
-    if (P.fall <= 0 && P.lock < 0) { if (input.left && P.lane > 0) { P.lane--; AU.whoosh(); } if (input.right && P.lane < 2) { P.lane++; AU.whoosh(); } }
-    if (input.jump && R.wait) { R.wait = false; R.go = true; if (H0.go) H0.go(); }
+    if (P.fall <= 0 && P.lock < 0) { if (input.left && P.lane > 0) { P.lane--; AU.whoosh(); } if (input.right && P.lane < 2) { P.lane++; AU.whoosh(); } if (input.left || input.right) R.moved = true; }
+    if ((input.jump || (R.waitKind === 'first' && R.moved)) && R.wait) { R.wait = false; R.go = true; if (H0.go) H0.go(); }
     else if (input.jump && !P.air && P.fall <= 0 && !R.ride && !(curWall() && curWall().style === 'ledges' && P.z < curWall().leap.edge + 6)) { P.vy = 9.2; P.air = true; P.takeoff = 0.1; AU.jump(); sandPuff(new THREE.Vector3(P.x, 0.1, P.z), 5, 0.6); }
     const w = curWall(), front = w ? w.z + WT / 2 : -1e9, dist = w ? P.z - front : 1e9;
     /* Calm run: he walks, and stops before each wall until he presses Go */
-    if (R.focus && w && !w.cleared && dist < 12 && dist > 4 && !R.go && !w.goDone) { if (!R.wait) { R.wait = true; if (H0.wait) H0.wait(); } } else if (R.wait && (!w || dist <= 4)) R.wait = false;
+    /* 2.0: at the first door wall of a run, a boy who has not moved yet slows and waits ("Pick a door"), so he never runs into a door he did not choose */
+    const first = !R.focus && !R.moved && !R.passN && w && !w.style && !w.magnet;
+    if ((R.focus || first) && w && !w.cleared && dist < 12 && dist > 4 && !R.go && !w.goDone) { if (!R.wait) { R.wait = true; R.waitKind = R.focus ? 'calm' : 'first'; if (H0.wait) H0.wait(R.waitKind); } } else if (R.wait && (!w || dist <= 4)) R.wait = false;
     if (w && R.go && dist <= 4) { w.goDone = 1; R.go = false; }
     let want = (P.fall > 0 && !P.fallKind) || R.ended || R.wait ? 0 : (R.focus ? 6.2 : R.base + Math.min(3.5, R.streak * 0.45)) * (R.ride ? 1.25 : 1) * (1 + R.boost);
     P.speed = lerp(P.speed, want, 1 - Math.exp(-dt * (P.speed < want ? 1.2 : 6)));
@@ -225,7 +235,7 @@ export function update(dt) {
       if (w.magnet && dist < 9 && P.fall <= 0) { const r = w.doors.find((d) => d.right); if (r && P.lane !== r.lane) { P.lane = r.lane; w.helped = true; } }
       const thr = w.style === 'ledges' ? 0.7 : Math.max(3.2, P.speed * 0.42), wy = w.grp.position.y;
       if (P.lock < 0 && dist < thr && P.fall <= 0) {
-        const lane = laneOf(P.x), d = doorAt(w, lane); P.lock = lane; P.lane = lane;
+        const lane = laneOf(P.x), d = doorAt(w, lane); P.lock = lane; P.lane = lane; R.passN = (R.passN || 0) + 1;
         if (d && d.right) { d.target = 1.75; w.cleared = true; w.passX = w.style ? null : LANES[lane]; AU.creak(); doorLight.position.set(LANES[lane], wy + 2.0, w.z + WT / 2 + 1.2); doorLight.intensity = w.spec.night ? 40 : 14;
           goldBurst(new THREE.Vector3(LANES[lane], wy + (w.style === 'ledges' ? 3.4 : w.style === 'flags' ? 3.2 : 1.6), w.z + WT / 2 + 0.3), w.spec.night ? 1.8 : R.streak >= 4 ? 1.25 : 1);
           if (w.spec.night) { d.blaze = 1; AU.blaze(); } if (w.style === 'flags') { d.wave = 1; AU.chime(); } if (H0.right) H0.right(w, d); }
@@ -330,11 +340,21 @@ export function draw(dt, rdt) {
     if (R.camp) { const cz = R.camp.z, gy = P.y, E = R.endCam || CAMV[port ? 1 : 0];
       want = tmp.set(lerp(P.x, E[0], k), gy + lerp(3.4, E[1], k), lerp(P.z + 7.5, cz + E[2], k)); camLook.set(lerp(P.x, E[3], k), gy + lerp(1.3, E[4], k), lerp(P.z - 10, cz + E[5], k)); }
     else { want = tmp.set(P.x + lerp(0, 2.2, k), lerp(3.4, 1.9, k) + P.y, P.z + lerp(7.5, 5.4, k)); camLook.set(P.x - k * 0.4, lerp(1.3, 1.6, k) + P.y, P.z - 10); } }
+  else if (R.mode === 'title' && R.campv) { const cz = R.campv.z, E = R.campCam || (port ? CAMP_PORT : CAMV[0]), sw = reduce ? 0 : Math.sin(t * 0.18) * 1.2, gy = groundY(0, cz, t);
+    want = tmp.set(E[0] + sw, gy + E[1], cz + E[2] + Math.cos(t * 0.13) * (reduce ? 0 : 0.6)); camLook.set(E[3] + sw * 0.4, gy + E[4], cz + E[5]); }
   else if (R.mode === 'title') { const a = reduce ? 0.4 : 0.4 + Math.sin(t * 0.15) * 0.35; want = tmp.set(P.x + Math.sin(a) * 4.6, 1.15 + (port ? 0.5 : 0), P.z + Math.cos(a) * 4.6); camLook.set(P.x - 0.3, port ? -1.3 : -0.55, P.z - 2); }
   else { const base = dropAt(P.z), ry = Math.max(-6, P.y - base), slope = onSlope() ? 1 : 0; R.leapCam = lerp(R.leapCam || 0, P.air && R.leapCam > 0.05 && !reduce ? 1 : 0, 1 - Math.exp(-rdt * (P.air ? 3 : 1.5)));
     want = tmp.set(P.x * 0.82 + P.lean * -0.25 + R.leapCam * 4.2, lerp(3.5, 1.85, R.swoop) + (riding ? 1.3 : 0) + (P.y - groundY(P.x, P.z, t)) * 0.25 * (1 - R.leapCam) + base + ry * 0.6 + (port ? 0.9 : 0) + slope * 1.6 + R.leapCam * 0.4, P.z + lerp(7.6, 5.6, R.swoop) + (riding ? 1.5 : 0) + (port ? -2.1 : 0) + (COLLAPSE.on ? 2.4 : 0) + slope * 1.4 - R.leapCam * 3.5); if (COLLAPSE.on) want.y += 0.8;
     camLook.set(P.x * 0.9 - R.leapCam * 0.6, lerp(1.25, 1.55, R.swoop) + base + ry * 0.8 + (riding ? 1 : 0) + (port ? -0.7 : 0) - slope * 2.2, P.z - (port ? 7 : 10));
     if (R.look > 0 && !reduce) { const k = smooth(0, 0.5, R.look); want.set(lerp(want.x, P.x + 3.4, k), lerp(want.y, base + 7.5, k), lerp(want.z, P.z + 33, k)); camLook.set(lerp(camLook.x, P.x, k), lerp(camLook.y, base + 1.2, k), lerp(camLook.z, P.z - 3, k)); }
+    /* phone (2.0): about 2 s before a wall the camera closes in on its doors, so each door is big enough to read and tap (90px+); it lets go ~1 s before */
+    { const zw = port && !reduce && R.zoomOn !== false && !R.look ? curWall() : null; let zk = 0;
+      if (zw && !zw.cleared && !zw.style && P.fall <= 0) { const zd = P.z - (zw.z + WT / 2), sp = Math.max(6, P.speed); zk = smooth(sp * 3.0, sp * 2.3, zd) * smooth(4, 12, zd); R.zWall = zw; }
+      R.zoom = lerp(R.zoom || 0, zk, 1 - Math.exp(-rdt * 8));
+      /* the "Find the door" card steps aside to the corner once the wall is close, so it never covers the gold sign */
+      { const cw = curWall(), cd = cw && !cw.cleared ? P.z - (cw.z + WT / 2) : 1e9, near = cd < Math.max(6, P.speed) * 3.0 && cd > -2;
+        const fe = R.findEl || (R.findEl = document.getElementById('find')); if (fe && fe.classList.contains('aside') !== near) fe.classList.toggle('aside', near); }
+      if (R.zoom > 0.01 && R.zWall) { const zy = R.zWall.grp.position.y; camLook.set(lerp(camLook.x, 0, R.zoom), lerp(camLook.y, zy + (R.zLookY != null ? R.zLookY : 0.5), R.zoom), lerp(camLook.z, R.zWall.z, R.zoom)); } }
     if (P.fallKind === 'splash') { want.set(P.x * 0.6, base + 5.2, P.z + 7.5); camLook.set(P.x, Math.max(P.y, base - 9) + 0.8, P.z - 3); }
     if (R.cut && R.cut.k === 'cave') { want.set(P.x + 4.2, base + 2.8, P.z + 7); camLook.set(P.x + 2.5, base + 1.6, P.z - 6); }
     if (finCam(want, camLook, base)) { if (reduce) camPos.copy(want); } }
@@ -344,7 +364,8 @@ export function draw(dt, rdt) {
   if (dip > 0.5) { camPos.x = lerp(camPos.x, dipX, dip); camPos.y = Math.min(camPos.y, lerp(3.4, 2.5, dip) + P.y); } R.dip = dip;
   camera.position.copy(camPos); if (R.shake > 0 && !reduce) camera.position.add(new THREE.Vector3(rnd() - 0.5, rnd() - 0.5, 0).multiplyScalar(R.shake * 0.5));
   camera.lookAt(camLook); R.camRoll = lerp(R.camRoll, reduce ? 0 : -P.lean * 0.06, 1 - Math.exp(-rdt * 6)); camera.rotateZ(R.camRoll);
-  const baseFov = Math.max(52, 2 * Math.atan(0.62 / camera.aspect) * 180 / Math.PI); const fovW = Math.min(100, baseFov + R.swoop * 8 + (R.slowT > 0 ? -6 : 0) + Math.min(5, (P.speed - 13) * 0.6)); camera.fov = lerp(camera.fov, fovW, 1 - Math.exp(-rdt * 3)); camera.updateProjectionMatrix();
+  const baseFov = Math.max(52, 2 * Math.atan(0.62 / camera.aspect) * 180 / Math.PI); const fovW = Math.min(100, baseFov + R.swoop * 8 + (R.slowT > 0 ? -6 : 0) + Math.min(5, (P.speed - 13) * 0.6)); let fovT = fovW; if (R.zoom > 0.01 && R.zWall && R.mode === 'run') { const zd = Math.max(1, camPos.z - R.zWall.z), fit = 2 * Math.atan((R.fitW || 4.15) / zd / camera.aspect) * 180 / Math.PI; fovT = lerp(fovW, clamp(fit, 24, fovW), R.zoom); }
+  camera.fov = lerp(camera.fov, fovT, 1 - Math.exp(-rdt * (R.zoom > 0.01 ? 6 : 3))); camera.updateProjectionMatrix();
   propsTick(t);
   lampDraw(); nightApply(R.night || 0, P.x, P.y, P.z); if (R.night > 0.001) { const lp = new THREE.Vector3(P.x, P.y + 1.0, P.z).project(camera); finalPass.uniforms.uLamp.value.set(lp.x * 0.5 + 0.5, lp.y * 0.5 + 0.5); }
   sun.target.position.set(P.x, P.y, P.z - 18); sun.position.copy(sun.target.position).addScaledVector(T.lightDir, 80);
