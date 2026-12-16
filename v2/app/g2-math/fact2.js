@@ -113,6 +113,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can take away by <em>thinking addition</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your fact-family houses', home: 'pick three numbers that make a family, like 6, 7, 13. Say all four facts.' }, box);
+  G4.done(S, { say: 'I can take away by <em>thinking addition</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your fact-family houses', home: 'Pick three numbers that make a family, like 6, 7, 13. Say all four facts.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]].concat(HPIC), id: 'g2-fact2', game: { game: 'sky-bridges', skill: 'MATH.OPS.L03.03', lv: 'A7,S1,S2,FX' }, skill: 'I can take away facts to 20 by counting back or thinking addition.', builds: 'Add facts to 20: the fast way (fact1)', grower: { label: 'Stick pile', slots: 40 }, screens: S }); });
 })();

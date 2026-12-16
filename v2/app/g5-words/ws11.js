@@ -35,7 +35,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "minus"? Who’s right?', show: '<p class="spsent">Nine ___ four is five.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'minnus' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'minus' } ], right: 1,
  why: 'mi · nus: long i, so the first part is open. One n: <b>minus</b>.', pay: 'Dovid kept it open!', hint: 'Is the i long or short?' },
-we3: { w: 'profile', hint: 'pro, then file.' },
+we3: { w: 'profile', hint: 'Spell it: pro, then file.' },
 par: { who: 'Yehuda', pic: '/pics/big-dipper-and-north-star.webp', alt: 'A night sky full of stars',
  text: 'Our class went into a dark cavrn. One studint felt a shivver of cold. The air was smokey near the lamp. Nobody began to pannic. A lokal man led us out.',
  fix: [['cavrn', 'cavern'], ['studint', 'student'], ['shivver', 'shiver'], ['smokey', 'smoky'], ['pannic', 'panic'], ['lokal', 'local']] },

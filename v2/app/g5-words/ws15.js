@@ -39,7 +39,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "director"? Who’s right?', show: '<p class="spsent">The camp ___ blew the whistle.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'director' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'directer' } ], right: 0,
  why: 'Many job words end in or: <b>director</b>. Not all: founder. Learn each one.', pay: 'Shmuli used or!', hint: 'Think of governor and professor.' },
-we3: { w: 'perform', hint: 'per, then form.' },
+we3: { w: 'perform', hint: 'Spell it: per, then form.' },
 par: { who: 'Yehuda', pic: '/pics/full-moon.jpg', alt: 'The full moon',
  text: 'We read about the moon. It has a deep crator. Our profesor showed us a globe. He found the equater on it. I made an eror in my notes. I fixed it in the margen. Then he boiled water, and we saw vaper rise.',
  fix: [['crator', 'crater'], ['profesor', 'professor'], ['equater', 'equator'], ['eror', 'error'], ['margen', 'margin'], ['vaper', 'vapor']] },

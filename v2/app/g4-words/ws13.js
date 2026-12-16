@@ -36,7 +36,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "bridge"? Who’s right?', show: '<p class="spsent">We walked over the ___.</p>',
  opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'bridge' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'brige' } ], right: 0,
  why: 'Short i, then /j/: <b>dge</b>. <b>Bridge</b>.', pay: 'Avi used dge!', hint: 'Is the vowel before /j/ short?' },
-we3: { w: 'city', hint: 'c says /s/ before i.' },
+we3: { w: 'city', hint: 'Spell it: c says /s/ before i.' },
 par: { who: 'Shmuli', pic: '/pics/g2-badge-c1p1.webp', alt: 'A rebbi pins a badge on a boy',
  text: 'Today I got a gold baj in class. The rebbi stood in the senter of the room. I had a hugge smile on my fase. I read a whole paje by myself. Then we walked over the brige to go home.',
  fix: [['baj', 'badge'], ['senter', 'center'], ['hugge', 'huge'], ['fase', 'face'], ['paje', 'page'], ['brige', 'bridge']] },

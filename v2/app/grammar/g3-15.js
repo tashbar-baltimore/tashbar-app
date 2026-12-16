@@ -19,7 +19,7 @@ GRU({
     pic: '/pics/g2-camp-c1p3.webp', alt: 'In a cozy living room, Shmuli kneels by a blue backpack and packs a flashlight and a green sleeping bag while Eli hugs his blanket',
     pair: [{ text: '<b>Shmuli</b> packed a <b>flashlight</b>.' }, { text: 'He put it in his <b>bag</b>.' }], point: 'Words that name a person, a place, an animal or a thing are nouns.',
     lines: ['<b>Shmuli packed a flashlight in his bag.</b>', 'Shmuli, flashlight, bag: they name someone or something.', 'Naming words are nouns.'] },
-  hookb: P('Which words name things?', sh('Shmuli packed a flashlight in his bag.'), ['packed, in, his', 'flashlight, bag', 'a, his, packed'], 1, '<b>flashlight</b> and <b>bag</b> name things. Shmuli is a noun too!', { pay: 'Nouns!' }),
+  hookb: P('Which words name things?', sh('Shmuli packed a flashlight in his bag.'), ['packed, in, his', 'flashlight, bag', 'a, his, packed'], 1, '<b>Flashlight</b> and <b>bag</b> name things. Shmuli is a noun too!', { pay: 'Nouns!' }),
   warm: [
     P('Does it need a comma?', sh('Eli hugged his blanket and smiled.'), ['yes, before the joining word', 'yes, just after the joining word', 'no comma'], 2, 'Smiled has no who. One subject part: no comma.'),
     P('Which is the subject part?', sh('Dov and Eli packed the bags.'), ['Dov', 'Dov and Eli', 'Dov and Eli packed'], 1, 'Who packed? <b>Dov and Eli</b>.')
@@ -32,7 +32,7 @@ GRU({
       steps: [['In the subject part: boys.', [1], 'hA'], ['In the predicate part: cupcakes, tent.', [3, 6], 'hB'], ['Look for nouns in the whole sentence.', []]],
       end: 'Nouns can be in the subject part and in the predicate part.' },
     { label: 'the test', title: 'Can <em>a</em> or <em>the</em> go in front?', text: 'The soft quilt was warm.',
-      steps: [['the quilt? Yes! Quilt is a noun.', [2], 'hA'], ['the soft? No. Soft tells what it is like.', [1], 'hB'], ['the warm? No. Warm is not a noun.', [4], 'hB']],
+      steps: [['The quilt? Yes! Quilt is a noun.', [2], 'hA'], ['The soft? No. Soft tells what it is like.', [1], 'hB'], ['The warm? No. Warm is not a noun.', [4], 'hB']],
       end: 'A or the can go in front of most nouns. Names are nouns too.' }
   ],
   we: [

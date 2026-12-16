@@ -36,7 +36,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "sleeve"? Who’s right?', show: '<p class="spsent">I rolled up my ___.</p>',
  opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'sleeve' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'sleve' } ], right: 0,
  why: 'Long e is the team <b>ee</b>. A word can’t end in v, so add e: <b>sleeve</b>.', pay: 'Chaim used ee!', hint: 'Which team says long e here?' },
-we3: { w: 'coach', hint: 'c, then oa, then ch.' },
+we3: { w: 'coach', hint: 'Spell it: c, then oa, then ch.' },
 par: { who: 'Mendy', pic: '/pics/bullfrog.webp', alt: 'A bullfrog by a pond',
  text: 'Our coch took us to the pond. I ate otemeal first. We walked down a stone stercase. A frog began to croke. My leaf stayed aflote. My brane was full of new ideas.',
  fix: [['coch', 'coach'], ['otemeal', 'oatmeal'], ['stercase', 'staircase'], ['croke', 'croak'], ['aflote', 'afloat'], ['brane', 'brain']] },

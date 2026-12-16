@@ -21,7 +21,7 @@ GRU({
   ],
   teach: [
     { label: 'a group', title: 'A <em>collective noun</em> names a group.', text: 'A flock of sheep ran past.',
-      steps: [['<b>sheep</b>: many animals.', [3], 'hB'], ['<b>flock</b>: one word for the whole group.', [1], 'hA'], ['<b>flock</b> is a collective noun.', []]],
+      steps: [['<b>Sheep</b>: many animals.', [3], 'hB'], ['<b>Flock</b>: one word for the whole group.', [1], 'hA'], ['<b>Flock</b> is a collective noun.', []]],
       end: 'A collective noun names a whole group.' },
     { label: 'groups of people', title: 'Groups of people have names too.', text: 'Our class sang with the whole family.',
       steps: [['A <b>class</b>: boys who learn together.', [1], 'hA'], ['A <b>family</b>: people who live together.', [6], 'hA'], ['A <b>team</b>: boys who play together.', []]],
@@ -49,9 +49,9 @@ GRU({
     T('A crowd watched the team play.', ['crowd', 'team'], 'Tap the two collective nouns.', 'Groups: <b>crowd, team</b>.'),
     T('Our class saw a herd of goats.', ['class', 'herd'], 'Tap the two collective nouns.', 'Groups: <b>class, herd</b>.'),
     T('My family ate a bunch of grapes.', ['family', 'bunch'], 'Tap the two collective nouns.', 'Groups: <b>family, bunch</b>.'),
-    P('Which is the collective noun?', '<b>A swarm of bees buzzed by.</b>', ['bees', 'swarm', 'buzzed'], 1, '<b>swarm</b> names the whole group.'),
-    P('Which is the collective noun?', '<b>The class visited the farm.</b>', ['farm', 'visited', 'class'], 2, '<b>class</b> names a group of boys.'),
-    P('Which is the collective noun?', '<b>Eli fed a flock of chickens.</b>', ['chickens', 'flock', 'Eli'], 1, '<b>flock</b> names the whole group of hens.')
+    P('Which is the collective noun?', '<b>A swarm of bees buzzed by.</b>', ['bees', 'swarm', 'buzzed'], 1, '<b>Swarm</b> names the whole group.'),
+    P('Which is the collective noun?', '<b>The class visited the farm.</b>', ['farm', 'visited', 'class'], 2, '<b>Class</b> names a group of boys.'),
+    P('Which is the collective noun?', '<b>Eli fed a flock of chickens.</b>', ['chickens', 'flock', 'Eli'], 1, '<b>Flock</b> names the whole group of hens.')
   ],
   L3: [
     P('Which word fits?', 'A ___ of cows ate grass.', ['swarm', 'class', 'herd'], 2, 'Cows in a group: a <b>herd</b>.'),
@@ -85,7 +85,7 @@ GRU({
     P('Which word fits?', 'A ___ of birds sat on the barn.', ['flock', 'herd', 'team'], 0, 'Birds in a group: a <b>flock</b>.'),
     P('Which word fits?', 'Our ___ learns in Room 4.', ['herd', 'class', 'swarm'], 1, 'Boys who learn together: a <b>class</b>.'),
     T('The family watched a herd of cows.', ['family', 'herd'], 'Tap the two collective nouns.', 'Groups: <b>family, herd</b>.'),
-    P('Which is the collective noun?', '<b>A crowd walked to the farm.</b>', ['walked', 'crowd', 'farm'], 1, '<b>crowd</b> names many people.'),
+    P('Which is the collective noun?', '<b>A crowd walked to the farm.</b>', ['walked', 'crowd', 'farm'], 1, '<b>Crowd</b> names many people.'),
     W('Two of them. Who\'s right?', 'a ___ of grapes', ['Chaim', 'a bunch of grapes'], ['Naftali', 'a flock of grapes'], 0, 'Grapes grow in a <b>bunch</b>. A flock is birds.'),
     B('A herd of cows ate hay.', 'Build it. Pick the right group word.', 'Cows in a group: a <b>herd</b>.', ['class'], { show: S('A ___ of cows ate hay.') }),
     F('Tap every word that names a group.', ['team', 'goat', 'swarm', 'desk', 'class', 'egg'], ['team', 'swarm', 'class'], 'A <b>team</b>, a <b>swarm</b>, a <b>class</b>: each names a group.'),
@@ -95,5 +95,5 @@ GRU({
     B('Our class went to the farm.', 'Build it. Pick the right group word.', 'Boys who learn together: a <b>class</b>.', ['herd'], { show: S('Our ___ went to the farm.') })
   ],
   done: { say: 'I can name a group with one word!', pic: '/pics/g1-barn-p6.webp', alt: 'Shmuli and Eli kneel in the hay beside a mother goat and her new baby',
-    made: 'The farm sign you fixed', home: 'name three groups at home: a family, a bunch, a stack.' }
+    made: 'The farm sign you fixed', home: 'Name three groups at home: a family, a bunch, a stack.' }
 });

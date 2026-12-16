@@ -100,6 +100,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can <em>compare</em> numbers!', pic: PIC.end, alt: PIC.endAlt, title: 'Rugelach boxes', home: 'compare 47 and 74, and 56 and 59.' }, box);
+  G4.done(S, { say: 'I can <em>compare</em> numbers!', pic: PIC.end, alt: PIC.endAlt, title: 'Rugelach boxes', home: 'Compare 47 and 74, and 56 and 59.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-cmp', skill: 'I can compare two numbers.', builds: 'Level 1, Lesson 10: what a digit is worth', game: { game: 'yard', skill: 'MATH.PV.L02.02' }, grower: { label: 'Rugelach', slots: 40 }, screens: S }); });
 })();

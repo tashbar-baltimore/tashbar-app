@@ -39,7 +39,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "losses"? Who’s right?', show: '<p class="spsent">The team had two wins and three ___.</p>',
  opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'losses' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'loss’s' } ], right: 0,
  why: 'Loss ends in s, so add es: <b>losses</b>. No ’ in a plural!', pay: 'Chaim added es!', hint: 'Does a plural use ’?' },
-we3: { w: 'taxes', hint: 'tax ends in x, so add es.' },
+we3: { w: 'taxes', hint: 'Tax ends in x, so add es.' },
 par: { who: 'Mendy', pic: '/pics/potato-kugel-in-oven.webp', alt: 'Potato kugel in the oven',
  text: 'We peeled potatos for two bachs of kugel. Our trip had many possibilitys. We saw reptils with sharp fangz. Kids from many countrys came too.',
  fix: [['potatos', 'potatoes'], ['bachs', 'batches'], ['possibilitys', 'possibilities'], ['reptils', 'reptiles'], ['fangz', 'fangs'], ['countrys', 'countries']] },

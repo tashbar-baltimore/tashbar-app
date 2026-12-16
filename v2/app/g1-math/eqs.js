@@ -100,6 +100,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can check if <em>both sides</em> match!', pic: PIC.end, alt: PIC.endAlt, title: 'Zeidy\'s truck', home: 'is 6 + 4 = 5 + 5 true? Is 7 + 2 = 9 + 1?' }, box);
+  G4.done(S, { say: 'I can check if <em>both sides</em> match!', pic: PIC.end, alt: PIC.endAlt, title: 'Zeidy\'s truck', home: 'Is 6 + 4 = 5 + 5 true? Is 7 + 2 = 9 + 1?' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-eqs', skill: 'I can check if both sides match.', builds: 'Level 1, Lesson 16: compare with >, < and =', grower: { label: 'Sacks', slots: 40 }, screens: S }); });
 })();

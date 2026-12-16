@@ -38,7 +38,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "diet"? Who’s right?', show: '<p class="spsent">Fruit is part of a healthy ___.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'diet' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'dyet' } ], right: 0,
  why: 'di · et: two vowels, two parts. <b>Diet</b>.', pay: 'Shmuli split the vowels!', hint: 'Clap it: di-et.' },
-we3: { w: 'piano', hint: 'pi, then an, then o.' },
+we3: { w: 'piano', hint: 'Spell it: pi, then an, then o.' },
 par: { who: 'Yehuda', pic: '/pics/core-c45-b2-ch8-wide.webp', alt: 'A ranger with his radio',
  text: 'Last night I wrote in my diery. We saw a metior in the sky. Then we watched a vidio. Zeidy played the piana. It was a ginuine treat. The cold did not ruen it.',
  fix: [['diery', 'diary'], ['metior', 'meteor'], ['vidio', 'video'], ['piana', 'piano'], ['ginuine', 'genuine'], ['ruen', 'ruin']] },
