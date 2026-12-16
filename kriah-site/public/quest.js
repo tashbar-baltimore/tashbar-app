@@ -57,7 +57,7 @@ function setPhase(ph){ if(!Q) return; Q.W.front.querySelectorAll('.qpath i').for
   const all=[...Q.W.front.querySelectorAll('.qpath i')], at=all.findIndex(x=>x.dataset.ph===ph); all.forEach((x,n)=>x.classList.toggle('done', n<at)); }
 
 function next(){
-  if(!Q) return; const s = Q.steps[Q.k++]; if(!s) return;
+  if(!Q) return; const s = Q.steps[Q.k++]; if(Q.W.step) Q.W.step((Q.k-1)/Math.max(1,Q.steps.length-1)); if(!s) return;   // in 3D he walks a step closer to the castle
   const F = Q.W.front, stage = F.querySelector('.qstage'), ad = F.querySelector('.qadult'); ad.hidden = true; ad.innerHTML = ''; delete ad.dataset.done;
   stage.querySelectorAll('.qcard:not(.out)').forEach(old => { old.classList.add('out'); setTimeout(()=>old.remove(), 500); });   // every card still showing (a quick tap can leave two)
   setPhase(s.ph);

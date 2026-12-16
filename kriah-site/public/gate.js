@@ -315,7 +315,29 @@ async function readers(o){
 
 /* a land of the course (quest.js): the castle of this unit is the room, the camera drifts in slowly, the General stands beside him.
    o: {pic, label, line, pose}. Gives the parts quest.js builds on. */
+/* a lesson's land in 3D (world.js createLand): he walks a step toward the castle as the lesson goes on (step(k)) */
+const INDOOR = /kk-(secrets|siddur)/;
+async function land3(o, K){
+  if(host){ const v=document.createElement('div'); v.className='kkveil '+(o.from||'white'); host.appendChild(v); }
+  else { host=document.createElement('div'); host.className='kkstage'; document.body.appendChild(host); document.body.classList.add('inkk'); }
+  if(W3){ W3.stop(); W3=null; } if(run) run.stop(); Object.keys(host.dataset).forEach(k => delete host.dataset[k]);
+  const pre=document.createElement('canvas'); pre.className='kk3d';
+  const L = K.M.createLand(K.T, pre, {pic:o.pic, indoor:INDOOR.test(o.pic), art:'art/', onStep:()=>snd('step'), debug:/[?&]debug\b/.test(location.search)});
+  await Promise.all([L.ready, load(GEN.map(A).concat([A(TALK)]))]); if(!host){ L.stop(); return null; }
+  host.setAttribute('role','dialog'); host.setAttribute('aria-label', o.label);
+  host.innerHTML = `<div class="kkbox w3"><div class="kkscene"></div></div><canvas class="kkfx" aria-hidden="true"></canvas><div class="kkfront"></div><div class="kkveil start ${o.from||'white'}"></div>
+    <button class="kksnd" data-kk="sound" aria-label="Sound">${root.KriahGame&&root.KriahGame.Sound.muted?'&#128263;':'&#128266;'}</button>`;
+  host.prepend(pre); host.dataset.land3='1'; W3=L;
+  host.querySelector('.kksnd').onclick = e => { const m=root.KriahGame.Sound.toggle(); e.currentTarget.innerHTML=m?'&#128263;':'&#128266;'; snd('ambience', !m); };
+  run = live(host); const R=run; snd('ambience', true); snd('enter');
+  requestAnimationFrame(() => requestAnimationFrame(() => { const v = host && host.querySelector('.kkveil.start'); if(v) v.classList.add('gone'); }));
+  after(1400, () => host.querySelectorAll('.kkveil').forEach(v=>v.remove()));
+  const front=host.querySelector('.kkfront'), sc=host.querySelector('.kkscene');
+  const G = guide(front, o.pose==null?1:o.pose, o.line, 'land');
+  return {front, sc, R, G, host, tap, center, still, after, step:k=>{ if(W3===L) L.step(k); }};
+}
 async function land(o){
+  const K = await world3(); if(K && K.M.createLand){ const r = await land3(o, K); if(r) return r; }
   const {sc, front} = await mount('land', o.pic, o.label, o.from||'white'); const R=run;
   R.cam.z=1.3; R.cam.y=-5; R.fly({z:1.04,y:0}, 5200, ease.out); snd('enter');
   const G = guide(front, o.pose==null?1:o.pose, o.line, 'land');

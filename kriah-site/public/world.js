@@ -201,3 +201,110 @@ export function createWorld(THREE, canvas, opts){
     stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); R3.dispose(); }
   };
 }
+
+/* THE LESSON ROOMS in 3D (HoS 2026-12-16: "Make the lesson rooms 3D also").
+   Each land is a place he walks into: its painting stands round him as a curved backdrop, a real floor and path run up to it,
+   trees (outside) or columns (inside) line the path, boys and fathers walk along it to the castle, and each step of the lesson
+   carries him a little closer (step(k), k from 0 to 1): by the end he stands at the castle's door.
+   opts: {pic:'kk-tower-open', indoor:true|false, art, debug}. Same painted pieces as the walk. */
+export function createLand(THREE, canvas, opts){
+  opts = opts || {};
+  const ART = opts.art || 'art/', indoor = !!opts.indoor;
+  const small = Math.min(innerWidth, innerHeight) < 600, lite = small || (navigator.hardwareConcurrency||4) <= 4;
+  const R3 = new THREE.WebGLRenderer({canvas, antialias:!lite, powerPreference:'high-performance'});
+  R3.setPixelRatio(Math.min(devicePixelRatio||1, lite?1:1.5)); R3.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(indoor ? 0x2a1a3a : 0x367DD8);
+  const cam = new THREE.PerspectiveCamera(50, 1, .1, 300);
+  const loadImg = n => new Promise(r => { const i=new Image(); i.decoding='async'; i.onload=()=>r(i); i.onerror=()=>r(null); i.src=ART+n+'.webp'; });
+  const waits = [];
+  function tex(names, o){ o=o||{}; const c=document.createElement('canvas'); c.width=c.height=2;
+    const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; if(o.rep){ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(o.rep[0],o.rep[1]); }
+    waits.push(Promise.all(names.map(loadImg)).then(ims => { if(ims.some(i=>!i)) return; const tw=ims.reduce((a,i)=>a+i.naturalWidth,0), s=Math.min(1,(o.max||4096)/tw), crop=o.crop||1;
+      c.width=Math.round(tw*s); c.height=Math.round(ims[0].naturalHeight*s*crop); const x=c.getContext('2d'); let at=0;
+      ims.forEach(i => { const w=i.naturalWidth*s; x.drawImage(i, at, 0, w, i.naturalHeight*s); at+=w; }); if(o.onload) o.onload(x, c);
+      t.dispose(); t.needsUpdate=true; (t.userData.kids||[]).forEach(k=>{ k.dispose(); k.needsUpdate=true; }); }));
+    return t; }
+  const slices = (b,n) => Array.from({length:n}, (_,i) => b+'-'+(i+1));
+  const plane = (w, h, m) => new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
+  const flat = t => new THREE.MeshBasicMaterial({map:t, transparent:true, alphaTest:.3, toneMapped:false, side:THREE.DoubleSide});
+  const shadeT = (() => { const c=document.createElement('canvas'); c.width=c.height=64; const x=c.getContext('2d'), g=x.createRadialGradient(32,32,0,32,32,32); g.addColorStop(0,'rgba(30,20,10,.45)'); g.addColorStop(1,'rgba(30,20,10,0)'); x.fillStyle=g; x.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); })();
+  const shadeM = new THREE.MeshBasicMaterial({map:shadeT, transparent:true, depthWrite:false, toneMapped:false});
+  function shadow(x, z, w){ const m=plane(w, w*.45, shadeM); m.rotation.x=-Math.PI/2; m.position.set(x,.03,z); scene.add(m); return m; }
+
+  /* the land's painting, curved round him; its painted foreground is cut away where the real floor begins */
+  const BZ=-36, CROP=.8, R=40, TH=2.0;                 // the backdrop's front at z -36, an arc wide enough that its edges never show
+  const floorM = new THREE.MeshBasicMaterial({color:0xd9c9a8, toneMapped:false});
+  const back = tex([opts.pic], {max:2200, crop:CROP, onload:(x,c) => {   // the floor takes the colour of the painting's ground, so the two meet
+    const d=x.getImageData(0, c.height-6, c.width, 4).data; let r=0,g=0,b=0,n=0; for(let i=0;i<d.length;i+=16){ r+=d[i]; g+=d[i+1]; b+=d[i+2]; n++; }
+    floorM.color.setRGB(.55+.45*r/n/255, .55+.45*g/n/255, .55+.45*b/n/255, THREE.SRGBColorSpace); }});
+  const arc = R*TH, H = arc/(1100/(619*CROP));
+  { const geo=new THREE.CylinderGeometry(R, R, H, 48, 1, true, Math.PI-TH/2, TH); geo.translate(0, H/2, 0);
+    const m=new THREE.Mesh(geo, new THREE.MeshBasicMaterial({map:back, side:THREE.BackSide, toneMapped:false}));
+    m.position.set(0, 0, BZ+R); scene.add(m); }
+  // past the painting's edges: the sky picture all round (outside) or the room's dark walls (inside)
+  if(!indoor){ const t=tex(slices('world-r2-skyline',4), {max:4096}); t.wrapS=THREE.RepeatWrapping; t.repeat.set(2,1);
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(150,150,120,48,1,true), new THREE.MeshBasicMaterial({map:t, side:THREE.BackSide, depthWrite:false, toneMapped:false})); m.position.y=30; scene.add(m); }
+  // the floor: lawn outside, marble inside (a flat colour looked like a board); the colour taken from the painting tints it to match
+  const floorT = tex(indoor?slices('world-r-plaza',2):['world-lawn'], {max:2000, rep:indoor?[18,36]:[70,70]}); floorM.map=floorT;
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(140, 48), floorM); floor.rotation.x=-Math.PI/2; scene.add(floor);
+  const PATH0=8, PATH1=BZ+.5, PW=indoor?5:4.6;
+  const path = plane(PW, PATH0-PATH1, new THREE.MeshBasicMaterial({map:tex(indoor?slices('world-r-plaza',2):['world-r-avenue'],{max:2000, rep:[1,(PATH0-PATH1)/PW/(indoor?2:1)]}), toneMapped:false, transparent:true, opacity:.92}));
+  path.rotation.x=-Math.PI/2; path.position.set(0,.01,(PATH0+PATH1)/2); scene.add(path);
+  { const names = indoor ? slices('world-r-balustrade',2) : slices('world-r-flowerbed',3), L = indoor ? 9 : 10.5, h = indoor ? 1.1 : 1.2;
+    for(let x=-30; x<30; x+=L){ if(Math.abs(x+L/2)<PW/2+L/2-.5 && Math.abs(x+L/2)<L/2+.1) continue;
+      const m=plane(L, h, flat(tex(names,{max:3000}))); m.geometry.translate(0,h/2,0); m.position.set(x+L/2, 0, BZ+1.2); scene.add(m); } }
+  const turners=[];
+  function prop(n, x, z, h, asp, names){ const m=plane(h*asp, h, flat(tex(names||[n],{max:1024}))); m.geometry.translate(0,h/2,0); m.position.set(x,0,z); scene.add(m); turners.push(m); shadow(x+.2,z+.05,h*asp*1.2); return m; }
+  for(let z=PATH0-2; z>BZ+5; z-=6.5) [-1,1].forEach(s => indoor ? prop('world-r2-column', s*(PW/2+1.4), z, 5.6, 420/2026) : prop('world-r-cypress', s*(PW/2+1.8), z, 5.8, 360/2048));
+  if(!indoor) for(let z=PATH0; z>BZ+4; z-=10.5) [-1,1].forEach(s => { const m=plane(10.5, 1, flat(tex(slices('world-r-flowerbed',3),{max:3000}))); m.geometry.translate(0,.5,0); m.position.set(s*(PW/2+.6),0,z-5.25); m.rotation.y=s*Math.PI/2; scene.add(m); });
+
+  /* people walking up the path to the castle (seen from behind, as he is walking the same way) */
+  const SHEET = {
+    boy:{walk:tex(slices('world-r-ari-walk',2),{max:2048}), stand:tex(['world-r-ari-stand'],{max:1024}), wn:8, sn:4, asp:256/471, h:1.3},
+    man:{walk:tex(slices('world-r-adult-walk',2),{max:2048}), stand:tex(['world-r-adult-stand'],{max:1024}), wn:8, sn:4, asp:256/496, h:1.85}
+  };
+  const people=[]; const rnd=(a,b)=>a+Math.random()*(b-a);
+  function person(z, x){ const kind=Math.random()<.68?'boy':'man', S=SHEET[kind], wt=S.walk.clone(), st=S.stand.clone();
+    [[wt,S.walk,S.wn],[st,S.stand,S.sn]].forEach(([t,o,n])=>{ t.repeat.set(1/n,1); t.needsUpdate=true; (o.userData.kids=o.userData.kids||[]).push(t); });
+    const h=S.h*rnd(.92,1.08), mat=new THREE.MeshBasicMaterial({map:wt, transparent:true, alphaTest:.3, toneMapped:false, side:THREE.DoubleSide});
+    const m=plane(h*S.asp, h, mat); m.geometry.translate(0,h/2,0); m.position.set(x==null?rnd(-PW/2+.5,PW/2-.5):x, 0, z); scene.add(m);
+    const P={S, kind, m, mat, wt, st, sh:shadow(0,0,h*.55), speed:rnd(1.05,1.4), dist:Math.random()*3, a:0, t:Math.random()*9, stop:Math.random()<.25?rnd(BZ+8,BZ+16):null};
+    people.push(P); return P; }
+  const POOL = lite ? 6 : 10;
+  for(let i=0;i<POOL-2;i++) person(rnd(BZ+6, PATH0-6));
+
+  /* the camera: his eyes. step(k) walks him from the start of the path (k 0) to near the castle (k 1) */
+  const EYE=1.38, Z0=PATH0-1, Z1=BZ+11;
+  const C={z:Z0, tz:Z0, dist:0, walking:0, step:0};
+  const ptr={x:0,y:0,tx:0,ty:0}; const move=e=>{ ptr.tx=(e.clientX/innerWidth-.5)*2; ptr.ty=(e.clientY/innerHeight-.5)*2; }; addEventListener('pointermove', move);
+  function size(){ const w=innerWidth, h=innerHeight; R3.setSize(w,h,false); cam.aspect=w/h; cam.fov = cam.aspect<1 ? 76 : Math.min(66, Math.max(46, 2*Math.atan(Math.tan(32*Math.PI/180)/cam.aspect)*180/Math.PI)); cam.updateProjectionMatrix(); }
+  size(); addEventListener('resize', size);
+  let on=true, raf=0, last=performance.now(); const v=new THREE.Vector3(), look=new THREE.Vector3();
+  function frame(t){ if(!on) return; raf=requestAnimationFrame(frame); const dt=Math.min(.05,(t-last)/1000); last=t;
+    const gap=C.tz-C.z, sp=Math.min(Math.abs(gap), 1.6*dt); if(Math.abs(gap)>.01){ C.z+=Math.sign(gap)*sp; C.dist+=sp; C.walking=Math.min(1,C.walking+dt*3); } else C.walking=Math.max(0,C.walking-dt*2.5);
+    { const s=Math.floor(C.dist/.72); if(s!==C.step){ C.step=s; if(C.walking>.5 && opts.onStep) opts.onStep(); } }
+    const ph=C.dist/.72*Math.PI, bob=Math.abs(Math.sin(ph))*.06*C.walking, sway=Math.sin(ph)*.035*C.walking, idle=Math.sin(t/2600)*.02;
+    ptr.x+=(ptr.tx-ptr.x)*Math.min(1,dt*3); ptr.y+=(ptr.ty-ptr.y)*Math.min(1,dt*3);
+    cam.position.set(sway+Math.sin(t/7000)*.25, EYE+bob+idle, C.z); look.set(ptr.x*1.8+Math.sin(t/9000)*.5, 4.2-ptr.y*.9, BZ); cam.lookAt(look);
+    for(const m of turners) m.rotation.y=Math.atan2(cam.position.x-m.position.x, cam.position.z-m.position.z)*.6;
+    if(people.filter(p=>!p.gone).length<POOL && Math.random()<dt*.5) person(C.z+rnd(3,6));
+    for(let n=people.length-1;n>=0;n--){ const P=people[n], S=P.S; P.t+=dt; let walking=false;
+      if(P.stop!=null && P.m.position.z<=P.stop){ if(P.t>12){ P.stop=null; } }
+      else if(!P.gone){ P.m.position.z-=P.speed*dt; P.dist+=P.speed*dt; walking=true; if(P.stop!=null && P.m.position.z<=P.stop) P.t=0; }
+      if(P.m.position.z<BZ+3) P.gone=true;
+      P.a = P.gone ? Math.max(0,P.a-dt*1.5) : Math.min(1,P.a+dt*1.2);
+      if(walking){ if(P.mat.map!==P.wt){ P.mat.map=P.wt; P.mat.needsUpdate=true; } P.wt.offset.x=(Math.floor(P.dist/.36)%S.wn)/S.wn; }
+      else { if(P.mat.map!==P.st){ P.mat.map=P.st; P.mat.needsUpdate=true; } P.st.offset.x=([0,0,1,0,2,0,3,0][Math.floor(P.t/1.3)%8])/S.sn; }
+      P.m.rotation.y=Math.atan2(cam.position.x-P.m.position.x, cam.position.z-P.m.position.z);
+      const dz=cam.position.z-P.m.position.z; P.mat.opacity=P.a*Math.max(0,Math.min(1,(dz-1.8)/1.4)); P.m.visible=P.mat.opacity>.02;
+      P.sh.position.set(P.m.position.x+.15,.03,P.m.position.z+.05); P.sh.visible=P.m.visible;
+      if(P.gone && P.a<=0){ [[P.wt,S.walk],[P.st,S.stand]].forEach(([tt,o])=>{ const k=o.userData.kids, j=k?k.indexOf(tt):-1; if(j>=0) k.splice(j,1); tt.dispose(); }); scene.remove(P.m); scene.remove(P.sh); P.mat.dispose(); people.splice(n,1); } }
+    R3.render(scene, cam); }
+  raf=requestAnimationFrame(frame);
+  if(opts.debug) window.__kkl={people, cam, C};
+  return {
+    ready: Promise.race([Promise.all(waits), new Promise(r=>setTimeout(r,6000))]),
+    step(k){ C.tz = Z0 + (Z1-Z0)*Math.max(0,Math.min(1,k)); },
+    stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); R3.dispose(); }
+  };
+}
