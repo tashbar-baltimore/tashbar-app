@@ -49,7 +49,8 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
 5g. Batch WS-G1-E (her Phonics practice 1 packet order): Unit 5b ck ff ll ss (`ws5b`, WS.G1.U05B, after Unit 5) and Unit 8b ng nk (`ws8b`, WS.G1.U08B, after Unit 8); program rows; test list.
    check-read now strict: doubles only from 5b, ng/nk only from 8b (Unit 6 and 8 lines reworded); ws6 builds on 5b; ws12 Pita is "its"/"her" (Pita is female).
    Maker: TWIN ng/n, ng/g (no second right spelling); pictures ring, swing, sink, skunk, bunk, tank (chess king left out: he would say chess); a short second sort pile is filled with other-word pictures in the find question.
-   NEXT: play ws5b ws8b ws6 ws8 ws12 (log /tmp scratch wse.log; 0 fails), look at 8b at 1366, audit + mk, MISTAKES check, LANES review row WS-G1-E, push.
+   DONE: 10 OK 0 fails; audit all rules but review; QUEUED inside the LANES row WS-G1-SPK (one batch waiting). On its review: fix every point, CHANGES.md two lines.
+   While waiting: reviewing GRAM-G2-B-FIX2 (3L) -> `docs/v2-gallery/reviews/grammar-g2-b-fix2-1l0.json`.
 6. Ask 1G (Snowline) for Level 1 slopes WS.G1.U01-U10 (note in snowline card).
 
 ## Open problems / waits on
