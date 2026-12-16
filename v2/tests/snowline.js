@@ -80,7 +80,12 @@ module.exports = async function (browser) {
           if (r !== (g === 3 ? 'dodge' : 'bump')) out.fails.push('Snowline ' + tag + ': snow mound at gate ' + g + ': ' + r + ', want ' + (g === 3 ? 'dodge' : 'bump'));
           else out.oks.push('Snowline ' + tag + ': snow mound at gate ' + g + ' ' + (g === 3 ? 'steered around' : 'bumped (costs speed, not money)'));
         }
-        if (m) { await pg.waitForSelector('#skion', { timeout: 30000 }); sawWhy = sawWhy || /Remember/.test(await pg.textContent('#why')); await pg.click('#skion'); }
+        if (m && wait) {   /* G6 found it: "How to do it" opened over the miss card, then the card moved on by itself: the slope stayed paused with no button */
+          await pg.waitForSelector('#skion', { timeout: 30000 }); sawWhy = sawWhy || /Remember/.test(await pg.textContent('#why')); await pg.click('#how'); await pg.waitForTimeout(6500);
+          const st = await pg.evaluate(() => ({ p: window.__snow.W.isPaused(), h: document.querySelector('#why').hidden }));
+          if (st.p && st.h) out.fails.push('Snowline ' + tag + ': How to do it over the miss card leaves the slope frozen with no button');
+          else { out.oks.push('Snowline ' + tag + ': How to do it over the miss card never freezes the slope'); if (!st.h) await pg.click('#gotit').catch(() => {}); }
+        } else if (m) { await pg.waitForSelector('#skion', { timeout: 30000 }); sawWhy = sawWhy || /Remember/.test(await pg.textContent('#why')); await pg.click('#skion'); }
         else await pg.waitForFunction(q => !window.__snow.state().R || window.__snow.state().seq !== q, seq0, { timeout: 30000 });
       }
       const wide = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
