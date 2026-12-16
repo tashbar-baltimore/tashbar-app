@@ -84,6 +84,13 @@
       "game": "Snowline"
      },
      {
+      "skill": "Long a (ai, ay)",
+      "lesson": "/g1-words/ws9b.html",
+      "source": "Mrs. Khaver Phonics practice 1 packet (her order: first vowel teams ai, oo; words our own, same pattern)",
+      "code": "WS.G1.U09B",
+      "game": "Snowline (level to come)"
+     },
+     {
       "skill": "Long i (i_e)",
       "lesson": "/g1-words/ws10.html",
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
@@ -141,6 +148,13 @@
       "code": "WS.G2.U01",
       "ladder": "READ.PA.L02.01",
       "game": "Snowline, level WS1"
+     },
+     {
+      "skill": "oo (moon, book)",
+      "lesson": "/g1-words/ws16b.html",
+      "source": "Mrs. Khaver Phonics practice 1 packet (her order: first vowel teams ai, oo; words our own, same pattern)",
+      "code": "WS.G1.U16B",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "short e, o, u",
