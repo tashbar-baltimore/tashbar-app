@@ -4,7 +4,7 @@
    that uses a spelling pattern Level 1 has not taught by that unit. Allowed: the patterns of units 1..N (below),
    the heart words of units 1..N, the cast's names and Hebrew words, words of 1-2 letters (as decodable.py).
    Level 1 patterns: U1 a (and a plural -s), U2 i, U3 o, U4 e, U5 u, U5b ck ff ll ss zz, U6 blends,
-   U7 sh th, U8 ch tch wh ph, U8b ng nk, U9 a_e, U10 i_e, U11 o_e u_e, U12 e ee ea, U13 o oa ow, U14 y igh, U15 ar or, U16 ou ow oi oy.
+   U7 sh th, U8 ch tch wh ph, U8b ng nk, U9 a_e, U9b ai ay, U10 i_e, U11 o_e u_e, U12 e ee ea, U13 o oa ow, U14 y igh, U15 ar or, U16 ou ow oi oy, U16b oo.
    One beat only: Level 1 teaches no two-beat words. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const D = __dirname;
@@ -26,11 +26,13 @@ function ok(w, n) {
   const forms = [on + '(?:' + V.join('|') + ')' + co];
   const mag = [['a', 9], ['i', 10], ['o', 11], ['u', 11]].filter(x => x[1] <= n).map(x => x[0]);
   if (mag.length) forms.push(on + '(?:' + mag.join('|') + ')[bcdfgklmnprstvz]e');
+  if (n >= 9.5) forms.push(on + 'ai' + co, on + 'ay');   /* Unit 9b */
   if (n >= 12) forms.push(on + 'e', on + '(?:ee|ea)' + co);
   if (n >= 13) forms.push(on + 'o', on + 'oa' + co, on + 'ow' + co);
   if (n >= 14) forms.push(on + 'y', on + 'igh' + co);
   if (n >= 15) forms.push(on + '(?:ar|or)' + co);
   if (n >= 16) forms.push(on + '(?:ou|oi)' + co, on + '(?:oy|ow)' + co);
+  if (n >= 16.5) forms.push(on + 'oo' + co);   /* Unit 16b */
   return new RegExp('^(?:' + forms.join('|') + ')$').test(w);
 }
 const strip = t => String(t).replace(/<[^>]+>/g, ' ').replace(/___/g, ' ');

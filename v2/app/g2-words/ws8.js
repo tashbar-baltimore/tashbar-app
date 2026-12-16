@@ -127,10 +127,6 @@ WSU({
 ],
 "heart": [
 [
-"out",
-"Go out and run."
-],
-[
 "wash",
 "Wash your hands."
 ],
@@ -147,8 +143,16 @@ WSU({
 "pic": "/pics/big-dipper-and-north-star.webp",
 "alt": "Night sky with bright stars above mountains",
 "pair": [
-{"text": "The <b>mice</b> ran.", "pic": "/pics/ws-w-mice.webp", "alt": "Two small grey mice"},
-{"text": "The bird is in a <b>cage</b>.", "pic": "/pics/ws-w-cage.webp", "alt": "An empty round birdcage"}
+{
+"text": "The <b>mice</b> ran.",
+"pic": "/pics/ws-w-mice.webp",
+"alt": "Two small grey mice"
+},
+{
+"text": "The bird is in a <b>cage</b>.",
+"pic": "/pics/ws-w-cage.webp",
+"alt": "An empty round birdcage"
+}
 ],
 "point": "In <b>mice</b>, the c says /s/. In <b>cage</b>, the g says /j/."
 },

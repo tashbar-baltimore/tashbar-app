@@ -132,20 +132,7 @@ WSU({
 "Can a bee sting?"
 ]
 ],
-"heart": [
-[
-"far",
-"The shul is not far."
-],
-[
-"flower",
-"Smell the flower."
-],
-[
-"until",
-"Sit until I come."
-]
-],
+"heart": [],
 "sortSay": "Sort by the blend.",
 "sortHint": "Say the first three sounds.",
 "hook": {
@@ -154,8 +141,16 @@ WSU({
 "pic": "/pics/ws-u10-skunk.webp",
 "alt": "A skunk family sniffs under a bush at night",
 "pair": [
-{"text": "The skunk hid by a <b>shrub</b>.", "pic": "/pics/ws-w-shrub.webp", "alt": "A round green bush"},
-{"text": "The fish made a <b>splash</b>.", "pic": "/pics/px-splash.webp", "alt": "Drops of water falling and splashing, black and white drawing"}
+{
+"text": "The skunk hid by a <b>shrub</b>.",
+"pic": "/pics/ws-w-shrub.webp",
+"alt": "A round green bush"
+},
+{
+"text": "The fish made a <b>splash</b>.",
+"pic": "/pics/px-splash.webp",
+"alt": "Drops of water falling and splashing, black and white drawing"
+}
 ],
 "point": "<b>Shrub</b> starts with s, h, r. <b>Splash</b> starts with s, p, l. Sound out all three, fast."
 },

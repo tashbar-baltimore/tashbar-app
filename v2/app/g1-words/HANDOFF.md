@@ -50,7 +50,14 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
    check-read now strict: doubles only from 5b, ng/nk only from 8b (Unit 6 and 8 lines reworded); ws6 builds on 5b; ws12 Pita is "its"/"her" (Pita is female).
    Maker: TWIN ng/n, ng/g (no second right spelling); pictures ring, swing, sink, skunk, bunk, tank (chess king left out: he would say chess); a short second sort pile is filled with other-word pictures in the find question.
    DONE: 10 OK 0 fails; audit all rules but review; QUEUED inside the LANES row WS-G1-SPK (one batch waiting). On its review: fix every point, CHANGES.md two lines.
-   While waiting: reviewing GRAM-G2-B-FIX2 (3L) -> `docs/v2-gallery/reviews/grammar-g2-b-fix2-1l0.json`.
+   While waiting: reviewing GRAM-G2-B-FIX2 (3L) -> `docs/v2-gallery/reviews/grammar-g2-b-fix2-1l0.json`. (done: Needs work, rule 12 and a flaky g2-12 miss run; MISTAKES 56-57.)
+5h. WS-G1-SPK reviewed by 3L (`reviews/g1-words-spk-3l.json`): speaker Pass; wrong answer cow/car in the middle-sound pool (OTHER) and a shown line with untaught words.
+   FIXED: OTHER = /^[^aeiouwy][aeiou][^aeiouwyr]$/ (check-keys fails on any w/y/r one); the 'Tap the small speaker ...' lines are gone (the icon is on every card); the rhyme line shows only the word.
+   NEXT: full play ws1-16 + 5b 8b (log scratch wsall.log), audit + mk, LANES row WS-G1-SPK-FIX (RE-REVIEW, also covers 5b and 8b, which 3L did not review).
+5i. While WS-G1-SPK-FIX waits (not queued yet; one batch waiting): batch WS-G1-F = her packet's "first vowel teams": Unit 9b ai/ay (`ws9b`, after Unit 9) and Unit 16b oo (`ws16b`, after Unit 16).
+   Maker: TWIN ai/ay; pictures train nail snail hay tray clay moon spoon tooth broom book (boy reading; the old-book photo looked like a box, rain photo looked like clouds: left out).
+   check-read: U9b ai ay, U16b oo. check-keys 0, check-read 0. DONE: ws9 ws16 4 OK; ws9b ws16b 4 OK 0 fails (instruction lines shortened to 8 words); audit; looked at 9b at 1366 (nail picture now px-nail: the old one showed a hammer). NEXT: queue WS-G1-F ONLY after WS-G1-SPK-FIX passes.
+   Still not built from her packet: "less common letters j v w x y z, -zz, qu" (few safe pictures: no queen; x: box fox ox) and Kindergarten (waits, HoS 2026-12-15).
 6. Ask 1G (Snowline) for Level 1 slopes WS.G1.U01-U10 (note in snowline card).
 
 ## Open problems / waits on

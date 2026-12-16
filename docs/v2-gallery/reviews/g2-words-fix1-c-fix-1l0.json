@@ -1,0 +1,122 @@
+{
+ "batch": "FIX1-C-FIX (g2-words ws12-ws15 re-review, seat FIX1)",
+ "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of Level 2 Word Study)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "supersedes": [
+  "g2-words-fix1-c-3l.json"
+ ],
+ "how": "Checked every point of 3L's g2-words-fix1-c-3l.json in the data: heart lists of ws1-15 (each word read for whether it follows the rules taught by then), the ws12 Who's right? why, the ws13-15 why lines (said once) and hints, ws15 teach 3 and its rhyme sets, Zaidy spelled nowhere. decodable.py: Units 12-15 0 words he reads. Played ws12-ws15 to Done at 1366 (all right) and 390 (with misses): 8 OK, 0 fails.",
+ "lessons": {
+  "g2-words/ws12": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Heart list empty (the maker asks a review word); begin, those, apart gone. Why: 'After a consonant, y at the end of a short word often says long i: dry, my.' True with day, boy, key, toy.",
+   "missing": [],
+   "change": [
+    "Keep it."
+   ],
+   "upgrade": []
+  },
+  "g2-words/ws13": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Who's right? why said once ('Long o at the end is often ow. show.'); hint is a question ('Say show. Which letters end it?'); Zeidy everywhere. Heart only, our, who: true heart words for this level.",
+   "missing": [],
+   "change": [
+    "Keep it."
+   ],
+   "upgrade": []
+  },
+  "g2-words/ws14": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "'after' out of heart (every, special stay: true heart words); the why said once: 'Long e at the end of a two-part word is often y. pony.'",
+   "missing": [],
+   "change": [
+    "Keep it."
+   ],
+   "upgrade": []
+  },
+  "g2-words/ws15": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "'began' out of heart (come, give stay); teach 3 says 'two-part word'; rhymes: new to stew, chew (decoys cube, unit), no two asks with the same pair; why said once.",
+   "missing": [],
+   "change": [
+    "Keep it."
+   ],
+   "upgrade": [
+    "Optional, as 3L said: the oops why 'In fuel, long u is spelled ue.' (fuel is fu-el, two parts); 'Fuel has u, then e.' is safer."
+   ]
+  }
+ }
+}

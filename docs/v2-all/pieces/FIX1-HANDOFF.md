@@ -41,3 +41,7 @@ Seat: session_0185JPkxBZppDTjyh1BHKxgQ, taken 2026-12-16.
 
 ## Open problems
 - none
+
+## Done since (4)
+- FIX1-C reviewed by 3L: ws13 Pass; ws12, 14, 15 Needs work. Every point fixed (row FIX1-C-FIX): false heart words out of Units 1-15 (heart may be [], the maker then asks a review word), ws12 who why "after a consonant ... often", ws13-15 hint no longer repeats the why, ws15 rhyme new -> stew/chew, teach 3 "two-part word", Zaidy -> Zeidy. decodable.py 0 READS in Level 2.
+- Next: when FIX1-C-FIX passes, write two CHANGES.md lines (all Level 2 Word Study meets rule 11), mark FIX1 done in LANES, take the next open seat (REV4 if open). While waiting: review an open queue row not mine.
