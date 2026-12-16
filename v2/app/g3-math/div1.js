@@ -22,7 +22,7 @@
     fair: function (N) { N = N || PV.pick([12, 18, 24, 36]); var good = [], bad = [];
       for (var k = 2; k <= 9; k++) { if (N % k === 0 && N / k <= 12) good.push(k + ' boys, ' + N / k + ' each'); else bad.push(k + ' boys, ' + (Math.floor(N / k) + 1) + ' each'); }
       var find = shuf(good).slice(0, 3), cards = shuf(find.concat(shuf(bad).slice(0, 3)));
-      return { kind: 'findall', cards: cards, find: find, say: 'Tap every fair way to share ' + N + '.', short: 'fair ways for ' + N, why: 'Boys × each = ' + N + ': <b>' + find.join('; ') + '</b>.' }; }
+      return { kind: 'findall', cards: cards, find: find, say: 'Tap the fair ways to share ' + N + '.', short: 'fair ways for ' + N, why: 'Boys × each = ' + N + ': <b>' + find.join('; ') + '</b>.' }; }
   };
   var LEVELS = [
     { name: 'Level 1: share equally', n: 4, gen: function (k) { return [function () { return I.share(); }, I.fact, function () { return I.share(3, R(2, 4)); }, I.kind][k](); } },
@@ -79,7 +79,7 @@
   /* the big moment: three packing jobs for the trip, each a different move; a wrong move shows what it made */
   var JOBS = [function () { var it = I.share(4, 6); it.say = 'Bus 1: deal 24 cookies to 4 boys.'; return it; },
     function () { var it = I.bags(5, 4); it.say = 'Bus 2: 20 cookies, 5 in a bag.'; return it; },
-    function () { var it = I.fair(36); it.say = 'Bus 3: every fair way to share 36.'; return it; },
+    function () { var it = I.fair(36); it.say = 'Bus 3: tap the fair ways to share 36.'; return it; },
     function () { var it = I.share(3, 5); it.say = 'Bus 4: deal 15 cookies to 3 boys.'; return it; }], ji = 0;
   S.push({ id: 'big', sec: 'build', label: 'Pack the buses', run: function bigRun(sc) {
     var it = JOBS[ji](); window.__big = { ask: true }; STAGE.item(); it.pay = 'Bus ' + (ji + 1) + ' is packed!';

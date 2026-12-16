@@ -24,7 +24,7 @@
   var LEVELS = [
     { name: 'Level 1: trade across zeros', n: 4, gen: function (k) { return [I.nines, I.zero, I.nines, I.zero][k](); } },
     { name: 'Level 2: big numbers', n: 4, gen: function (k) { return [function () { return I.sub(); }, I.zero, I.back, I.round][k](); } },
-    { name: 'Level 3: how much more?', n: 4, gen: function (k) { return [I.round, I.back, I.zero, function () { return I.sub(); }][k](); } }
+    { name: 'Level 3: pick your way', n: 4, gen: function (k) { return [I.round, I.back, I.zero, function () { return I.sub(); }][k](); } }
   ];
   var checkSet = function () { return [I.zero(), I.sub(), I.nines(), I.round(), I.back(), I.zero()]; };
   var S = [], box = { stars: 1 };
@@ -83,7 +83,8 @@
       { kind: 'col', op: '+', a: 47586, b: 36749, n: 84335, say: 'Add in columns.', why: '47,586 + 36,749 = <b>84,335</b>.' },
       { kind: 'pad', n: 70000, max: 7, say: 'Round to the nearest thousand.', show: B('69,712'), why: 'The hundreds digit is 7: round up. 69 thousands become 70: <b>70,000</b>.' },
       { kind: 'rank', nums: [305050, 350005, 305500, 300555], say: 'Tap from <em>smallest</em> to <em>biggest</em>.', why: 'In order: <b>300,555 &lt; 305,050 &lt; 305,500 &lt; 350,005</b>.' },
-      { kind: 'pad', n: 8, say: 'What is 56 ÷ 7?', show: B('56 ÷ 7 = <span style="color:#e0452b">?</span>'), why: '7 × 8 = 56: <b>8</b>.' }
+      { kind: 'pad', n: 8, say: 'What is 56 ÷ 7?', show: B('56 ÷ 7 = <span style="color:#e0452b">?</span>'), why: '7 × 8 = 56: <b>8</b>.' },
+      I.zero()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });
   G4.checkScreen(S, checkSet, box);

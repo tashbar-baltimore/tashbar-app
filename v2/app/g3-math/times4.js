@@ -13,7 +13,8 @@
     turn: function () { var a = R(6, 9), b = R(3, 9); while (b === a) b = R(3, 9); return { kind: 'pad', n: a * b, say: a + ' × ' + b + ' = ' + a * b + '. So ' + b + ' × ' + a + ' = ?',
       show: '<div class="num" style="text-align:center">' + b + ' × ' + a + ' = <span style="color:#e0452b">?</span></div>', short: 'turn ' + a + ' × ' + b, why: 'Turn it around: the answer stays <b>' + a * b + '</b>.' }; },
     fact: function () { var a = R(3, 9), b = R(3, 9); return { kind: 'pad', n: a * b, say: 'What is ' + a + ' × ' + b + '?', show: '<div class="num" style="text-align:center">' + a + ' × ' + b + ' = <span style="color:#e0452b">?</span></div>', short: a + ' × ' + b,
-      why: a === 9 || b === 9 ? 'Times 10, less one group: <b>' + a * b + '</b>.' : 'Break it apart into easy facts: <b>' + a * b + '</b>.' }; },
+      why: (function () { var m = a === 9 ? b : b === 9 ? a : 0; if (m) return '10 × ' + m + ' = ' + 10 * m + ', less one ' + m + ': <b>' + a * b + '</b>.';
+        var big = Math.max(a, b), sm = Math.min(a, b), f = sm > 5 ? 5 : 2; return f + ' × ' + big + ' = ' + f * big + ', and ' + (sm - f) + ' × ' + big + ' = ' + (sm - f) * big + '. Together: <b>' + a * b + '</b>.'; })() }; },
     easy: function () { var e = shuf([[0, R(3, 9)], [1, R(3, 9)], [2, R(3, 9)], [5, R(3, 9)], [10, R(3, 9)]]).slice(0, 3).map(function (p) { return R(0, 1) ? p[0] + ' × ' + p[1] : p[1] + ' × ' + p[0]; }),
         h = shuf([[7, 6], [8, 7], [6, 9], [7, 7], [8, 3]]).slice(0, 3).map(function (p) { return p[0] + ' × ' + p[1]; }), cards = shuf(e.concat(h));
       return { kind: 'findall', cards: cards, find: e, say: 'Tap every fact with an easy rule.', short: 'easy rules', why: 'Easy rules: times 0, 1, 2, 5 and 10. <b>' + e.join(', ') + '</b>.' }; },

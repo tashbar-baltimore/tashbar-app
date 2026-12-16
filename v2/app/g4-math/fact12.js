@@ -12,7 +12,7 @@
     times: function (a, b) { a = a || big(); b = b || R(3, 12); return { kind: 'pad', n: a * b, say: 'What is ' + a + ' × ' + b + '?', show: Q(a + ' × ' + b + ' = ?'), short: a + ' × ' + b, why: splitWhy(a, b) }; },
     area: function (a, b) { a = a || big(); b = b || R(3, 9); return { kind: 'area', a: a, b: b, n: a * b, say: 'Multiply part by part.', show: B(b + ' × ' + a), short: b + ' × ' + a, why: splitWhy(a, b) }; },
     split: function () { var a = big(), b = R(3, 9), s = a - 10;
-      return G4.shuf({ kind: 'pick', say: 'Which helps with ' + a + ' × ' + b + '?', show: B(a + ' × ' + b), opts: ['10 × ' + b + ' + ' + s + ' × ' + b, '10 × ' + b + ' + ' + s, a + ' + ' + b + ' + 10'], right: 0, n: '10 × ' + b + ' + ' + s + ' × ' + b, short: 'split ' + a + ' × ' + b,
+      return G4.shuf({ kind: 'pick', say: 'Which helps with ' + a + ' × ' + b + '?', show: B(a + ' × ' + b), opts: ['10 × ' + b + ' + ' + s + ' × ' + b, '10 × ' + s + ' + ' + s + ' × ' + b, '10 × ' + b + ' + ' + s], right: 0, n: '10 × ' + b + ' + ' + s + ' × ' + b, short: 'split ' + a + ' × ' + b,
         why: a + ' is 10 and ' + s + '. Both parts are multiplied by ' + b + ': <b>10 × ' + b + ' + ' + s + ' × ' + b + '</b>.' }); },
     div: function () { var a = big(), b = R(3, 12); return { kind: 'pad', n: b, say: 'What is ' + a * b + ' ÷ ' + a + '?', show: Q(a * b + ' ÷ ' + a + ' = ?'), short: a * b + ' ÷ ' + a,
       why: 'Think: ' + a + ' × ? = ' + a * b + '. ' + a + ' × ' + b + ' = ' + a * b + ', so the answer is <b>' + b + '</b>.' }; },
@@ -32,7 +32,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The bakery', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Which way finds 12 × 7?', show: B('12 × 7'), opts: ['10 × 7, plus 2 × 7', '10 × 7, plus 2', '12 + 7'], right: 0, n: '10 × 7 + 2 × 7',
+    PV.ask(sc, { kind: 'pick', say: 'Which way finds 12 × 7?', show: B('12 × 7'), opts: ['10 × 7, plus 2 × 7', '10 × 2, plus 2 × 7', '10 × 7, plus 2'], right: 0, n: '10 × 7 + 2 × 7',
       why: '12 is 10 and 2. 10 × 7 = 70. 2 × 7 = 14. <b>70 + 14 = 84</b>.', pay: '84 rolls!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
@@ -73,7 +73,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '11 × 12 = 121 ?'),
-      opts: ['121 is 11 × 11, one 11 short.', 'He should add 11 + 12.', 'It is right: 11 × 12 = 121.'], right: 0, n: 'one 11 short',
+      opts: ['He did 11 × 11.', 'He did 11 + 12.', 'Nothing. It is right.'], right: 0, n: 'one 11 short',
       why: '11 × 11 = 121. 11 × 12 is one more 11: 121 + 11 = 132.', pay: 'One more 11!' }, 'learn', function () {
       var it = I.times(11, 12); it.say = 'Fix it. What is 11 × 12?'; PV.ask(sc, it, 'learn', PV.go);
     });
@@ -83,7 +83,8 @@
       { kind: 'col', op: '+', a: 34567, b: 28145, n: 62712, max: 6, say: 'Add in columns.', why: '34,567 + 28,145 = <b>62,712</b>.' },
       { kind: 'pad', n: 70000, max: 6, say: 'Round 68,412 to the nearest ten thousand.', show: B('68,412'), why: '68,412 is past 65,000, halfway: <b>70,000</b>.' },
       { kind: 'pad', n: 7, say: 'What is 56 ÷ 8?', show: Q('56 ÷ 8 = ?'), why: '8 × 7 = 56: <b>7</b>.' },
-      { kind: 'pad', n: 2400, say: 'What is 6 × 400?', show: Q('6 × 400 = ?'), why: '6 × 4 = 24. 24 hundreds = <b>2,400</b>.' }
+      { kind: 'pad', n: 2400, say: 'What is 6 × 400?', show: Q('6 × 400 = ?'), why: '6 × 4 = 24. 24 hundreds = <b>2,400</b>.' },
+      I.times(12)   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
