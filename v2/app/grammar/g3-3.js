@@ -5,7 +5,7 @@
    Abba and Zeidy are always written right here (never a capital test), so no item turns on "Abba" as a name or a word.
    Builds on: Lesson 2 (statements and questions). Engine: gr-unit.js. Story: Shmuli's cake (g1-cake pages). Game half: The Case Files. Seat 3L2. */
 var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who;
-var EM = ['a period ( . )', 'a question mark ( ? )'], MS = ['the subject (who or what)', 'the predicate (what happened)'];
+var EM = ['.', '?'], MS = ['Who or what (the subject)', 'What happened (predicate)'];
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
 var TC = 'Tap every word that needs a capital.', FC = 'Fix the capitals. Build it.', FX = 'Fix it. Build it.';
 GRU({
@@ -14,7 +14,7 @@ GRU({
   skill: 'I can fix the capitals and end marks in a sentence.',
   builds: 'Lesson 2: statements and questions',
   photos: [['/pics/g1-cake-p1.webp', 'Shmuli and Abba pour flour and eggs into a big mixing bowl'], ['/pics/g1-cake-cover.webp', 'Shmuli proudly holds up a frosted cake beside Abba'], ['/pics/g1-cake-p8.webp', 'Zeidy holds up a piece of the flat cake while everyone laughs']],
-  hook: { label: 'The bakery sign', title: 'Shmuli made a sign for the bakery.',
+  hook: { label: 'The bakery sign', title: 'Shmuli and Abba bake. Shmuli made a sign.',
     pic: '/pics/g1-cake-p1.webp', alt: 'Shmuli and Abba pour flour and eggs into a big mixing bowl',
     lines: ['The sign says: <b>shmuli and i bake cakes</b>', 'Three things are wrong!', 'Today: capitals and end marks.'] },
   hookb: P('Which sign is written right?', '', ['shmuli and i bake cakes', 'Shmuli and I bake cakes.', 'Shmuli and i bake cakes.'], 1, 'A capital to start, a capital for <b>I</b>, and a period: <b>Shmuli and I bake cakes.</b>', { pay: 'A good sign!' }),
@@ -54,7 +54,7 @@ GRU({
     P('Which line is written right?', '', ['Shmuli frosted the cake?', 'shmuli frosted the cake.', 'Shmuli frosted the cake.'], 2, 'It tells, so it ends with a period: <b>Shmuli frosted the cake.</b>'),
     P('Which end mark does it need?', sh('Is the cake ready'), EM, 1, 'It asks. It needs a question mark.'),
     P('Which end mark does it need?', sh('Eli and I washed the bowls'), EM, 0, 'It tells. It needs a period.'),
-    W('Is it written right? Who\'s right?', sh('Where is Hop?'), ['Avi', 'Yes. Capital start, capital name, question mark.'], ['Naftali', 'No. It needs a period.'], 0, 'It asks where Hop is. All three things are right.')
+    W('Is it written right? Who\'s right?', sh('Where is Hop?'), ['Avi', 'Yes. Capital start, capital name, question mark.'], ['Naftali', 'No. It tells where Hop is, so it needs a period.'], 0, 'It asks where Hop is. All three things are right.')
   ],
   L3: [
     B('Hop and I hid.', FC, 'A name and I get capitals: <b>Hop and I hid.</b>', ['hop', 'i'], { show: fixit('hop and i hid.') }),
