@@ -26,7 +26,16 @@ Seat FIX3: session_01Ub8m76eSfsGb8Ae9A7Pv6T, from 2026-12-16 17:30 UTC.
    `pair` no longer matches "repair". Now: 1 small letter (a false flag: a ternary in g3 est2 line 34, left) and 0 openings.
 7. **Word Study openings, Level 2 Units 7-15** (after FIX1-C): pair + point with word pictures (ws15 has none: no cube/few picture),
    capitals; `decodable.py` 0 READS in all of Level 2.
-8. **Play runs:** 55 Level 4-5 openings 94 OK, 0 fails; Level 2 Units 7-15 18 OK, 0 fails (1366 and 390 with misses).
+8. **Play runs (1366 and 390 with misses), all 0 fails:** Level 4-5 openings 94 OK; g5-words ws21-28 16 OK; Level 2 Word Study
+   ws1-15 and grammar g2-1..15 30 OK; grammar g3-2, g3-13, g3-15, g4-12 8 OK; 9 math pages 18 OK; aside fixes 16 OK.
+9. **Capitals behind a closing aside:** focus.py read "(Not in wind.)" as the end, so a line ending in ")" was never checked. Now it
+   drops the aside first: 33 more lines fixed in Word Study (teach ends "The ew is often at the end: stew. (Too, zoo ...)").
+10. **Rules audit** (audit.py) on Level 2 Word Study and grammar: no lesson got worse (g2-13 now meets every rule). The ws3, ws8-10,
+   ws12, ws15 fails are the old g2-words.json review (FIX1's re-reviews need "supersedes"), not rule 14.
+11. **Review Rooms:** capitals 0; titles over 6 words listed for the keeper in `docs/v2-all/pieces/reading-review-rooms.md`.
+   Other folders (k-numbers, k-shapes, kodesh, writing, math): the 28 flags there are comments, spoken chant halves and sentence
+   pieces; nothing to fix.
+12. FIX1-C: 3L claimed it a moment before me; my read is a note on its row (not a review).
 
 ## Owners told (only these parts of their files changed)
 - 1L2 (g4-words, g5-words): `hook:` blocks and capitals. 1L / FIX1 (g2-words ws1-15): `hook` and capitals.
@@ -34,7 +43,7 @@ Seat FIX3: session_01Ub8m76eSfsGb8Ae9A7Pv6T, from 2026-12-16 17:30 UTC.
 - 2L (g2-g5 math): 7 openings, home lines, eq6, times0. 2L0 (g1-math): home lines. BLEND (stage): `PV.pair` added, nothing else.
 
 ## Next (exact)
-1. Second play run (48 pages: g5-words ws21-28, grammar, math openings, capitals) result into this file; review FIX3-A asked in LANES.
+1. Audit of Levels 4-5 Word Study + 9 math pages (running), then the FIX3-A review line in LANES.
 2. While FIX3-A waits: item 3 below.
 3. Reading (Review Rooms, `review-room/lessons/T-*.json`, keeper session_01XZmJ1bT8T33afRojZfnMYx): rule 14 not checked by any script
    yet; extend focus.py to read the JSON lessons, then fix with the keeper.
