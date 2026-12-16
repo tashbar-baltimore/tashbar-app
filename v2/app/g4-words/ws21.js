@@ -26,7 +26,7 @@ hook: { label: 'Spring', title: 'Split between two consonants.', pic: '/pics/blo
          { text: 'We filled a <b>basket</b>.', pic: '/pics/ws-w-basket.webp', alt: 'A woven picnic basket' } ],
  point: 'Split the word between the two consonants in the middle: blos · som, bas · ket.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We go to camp in the ___.</p>', opts: ['sumer', 'summer'], right: 1, n: 'summer',
- why: 'sum · mer: the first part ends with m. <b>summer</b>.', pay: 'sum · mer!' },
+ why: 'sum · mer: the first part ends with m. <b>Summer</b>.', pay: 'sum · mer!' },
 teach: [
  { label: 'split', title: 'Watch me spell <em>blanket</em>.', parts: ['blan', 'ket'], notes: ['Clap the first part: <b>blan</b>. It ends with n, so the a is short.', 'Clap the next part: <b>ket</b>.'], end: 'blan · ket: blanket.' },
  { label: 'double', title: 'Now <em>traffic</em>.', parts: ['traf', 'fic'], notes: ['First part: <b>traf</b>. Short a, closed by f.', 'Next part: <b>fic</b>. It starts with f too!'], end: 'traf · fic: two f’s.' },
@@ -40,7 +40,7 @@ par: { who: 'Yossi', pic: '/pics/blossoming-tree-on-hill.webp', alt: 'A tree wit
  text: 'This sumer we went on a picnic. The morning was fogy. We drove through trafic. I spread a blankit on the grass. I found a fosil by a tree. The trees were in blosom.',
  fix: [['sumer', 'summer'], ['fogy', 'foggy'], ['trafic', 'traffic'], ['blankit', 'blanket'], ['fosil', 'fossil'], ['blosom', 'blossom']] },
 oops: { say: 'Avi spelled welcome as wellcome. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'We <b>wellcome</b> guests on Shabbos.', opts: ['wel · come: one l.', 'welcome has two m’s.', 'welcome ends with um.'], right: 0, n: 'wel',
+ wrote: 'We <b>wellcome</b> guests on Shabbos.', opts: ['wel · come: one l.', 'Welcome has two m’s.', 'Welcome ends with um.'], right: 0, n: 'wel',
  why: 'Clap it: wel · come. Only one l: <b>welcome</b>.', pay: 'One l!', w: 'welcome' },
-done: { say: 'I can spell closed syllables!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I can spell closed syllables!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

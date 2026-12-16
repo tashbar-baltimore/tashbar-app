@@ -28,21 +28,21 @@ hook: { label: 'Supplies', title: 'More than one.', pic: '/pics/blue-school-back
          { text: 'Ima cut two <b>lemons</b>.', pic: '/pics/ws-w-lemon.webp', alt: 'A yellow lemon' } ],
  point: 'Box ends in x, so add es: boxes. Lemon just adds s: lemons.' },
 hookb: { kind: 'pick', say: 'Which plural is spelled right?', show: '<p class="spsent">We packed our books in ___.</p>', opts: ['boxs', 'boxes'], right: 1, n: 'boxes',
- why: 'box ends in x, so add <b>es</b>: <b>boxes</b>.', pay: 'x, then es!' },
+ why: 'Box ends in x, so add <b>es</b>: <b>boxes</b>.', pay: 'It ends in x, so add es!' },
 teach: [
  { label: 's', title: 'Watch me spell <em>parents</em>.', parts: ['parent', 's'], notes: ['One: <b>parent</b>.', 'More than one? Just add <b>s</b>.'], end: 'parent + s: parents.' },
  { label: 'es', title: 'Now <em>dresses</em>.', parts: ['dress', 'es'], notes: ['One: <b>dress</b>. It ends in s.', 'After s, x, ch or sh, add <b>es</b>. You hear an extra beat.'], end: 'dress + es: dresses.' },
- { label: 'ies', title: 'Now <em>babies</em>.', parts: ['bab', 'i', 'es'], notes: ['One: <b>baby</b>. Before y there is a consonant, b.', 'So change y to <b>i</b>.', 'Then add <b>es</b>.'], end: 'baby → babies.' }
+ { label: 'ies', title: 'Now <em>babies</em>.', parts: ['bab', 'i', 'es'], notes: ['One: <b>baby</b>. Before y there is a consonant, b.', 'So change y to <b>i</b>.', 'Then add <b>es</b>.'], end: 'Baby → babies.' }
 ],
 who: { kind: 'who', say: 'How do you spell "hobbies"? Who’s right?', show: '<p class="spsent">His ___ are chess and baseball.</p>',
  opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'hobbys' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'hobbies' } ], right: 1,
- why: 'hobby ends in b + y. Change y to i, add es: <b>hobbies</b>.', pay: 'Dovid changed y to i!', hint: 'What comes before the y?' },
+ why: 'Hobby ends in b + y. Change y to i, add es: <b>hobbies</b>.', pay: 'Dovid changed y to i!', hint: 'What comes before the y?' },
 we3: { w: 'benches', hint: 'bench ends in ch, so add es.' },
 par: { who: 'Moshe', pic: '/pics/blue-school-backpack.webp', alt: 'A blue school backpack full of supplies',
  text: 'My parentes helped me pack my school supplys. I put my crayons in two boxs. I took some mintes for the bus. I sat on the benchs at the bus stop. I made no mistaks today.',
  fix: [['parentes', 'parents'], ['supplys', 'supplies'], ['boxs', 'boxes'], ['mintes', 'mints'], ['benchs', 'benches'], ['mistaks', 'mistakes']] },
 oops: { say: 'Eli spelled wishes as wishs. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
- wrote: 'We sent good <b>wishs</b>.', opts: ['wish ends in sh, so add es.', 'wish changes y to i.', 'wishes ends with ss.'], right: 0, n: 'es',
- why: 'After sh, add <b>es</b>: <b>wishes</b>.', pay: 'sh, then es!', w: 'wishes' },
-done: { say: 'I can spell plurals!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'We sent good <b>wishs</b>.', opts: ['Wish ends in sh, so add es.', 'Wish changes y to i.', 'Wishes ends with ss.'], right: 0, n: 'es',
+ why: 'After sh, add <b>es</b>: <b>wishes</b>.', pay: 'It ends in sh, so add es!', w: 'wishes' },
+done: { say: 'I can spell plurals!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

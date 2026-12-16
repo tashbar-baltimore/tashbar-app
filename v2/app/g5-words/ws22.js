@@ -32,9 +32,9 @@ hook: { label: 'The bakery', title: 'Same sound, two words.', pic: '/pics/bakery
 hookb: { kind: 'pick', say: 'Which word fits?', show: '<p class="spsent">The cake tasted very ___.</p>', opts: ['suite', 'sweet'], right: 1, n: 'ee',
  why: 'A taste: <b>sweet</b>. A suite is rooms.', pay: 'sweet!' },
 teach: [
- { label: 'stationery', title: 'Watch me spell <em>stationery</em>.', parts: ['station', 'er', 'y'], notes: ['Paper and envelopes.', '<b>e</b> for envelope: er.', 'Then <b>y</b>.'], end: 'stationery: paper.' },
- { label: 'stationary', title: 'Now <em>stationary</em>.', parts: ['station', 'ar', 'y'], notes: ['Not moving.', '<b>a</b> for stay: ar.', 'Then <b>y</b>.'], end: 'stationary: stays still.' },
- { label: 'council', title: 'Now <em>council</em>.', parts: ['coun', 'cil'], notes: ['A group that decides.', 'It ends with <b>cil</b>. counsel, with sel, is advice.'], end: 'coun · cil: council.' }
+ { label: 'stationery', title: 'Watch me spell <em>stationery</em>.', parts: ['station', 'er', 'y'], notes: ['Paper and envelopes.', 'Think <b>e</b> for envelope: er.', 'Then <b>y</b>.'], end: 'Stationery: paper.' },
+ { label: 'stationary', title: 'Now <em>stationary</em>.', parts: ['station', 'ar', 'y'], notes: ['Not moving.', 'Think <b>a</b> for stay: ar.', 'Then <b>y</b>.'], end: 'Stationary: stays still.' },
+ { label: 'council', title: 'Now <em>council</em>.', parts: ['coun', 'cil'], notes: ['A group that decides.', 'It ends with <b>cil</b>. Counsel, with sel, is advice.'], end: 'coun · cil: council.' }
 ],
 who: { kind: 'who', say: 'Which spelling fits? Who’s right?', show: '<p class="spsent">He tied a belt around his ___.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'waste' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'waist' } ], right: 1,
@@ -44,7 +44,7 @@ par: { who: 'Yehuda', pic: '/pics/bakery-bread-shelves.webp', alt: 'A bakery',
  text: 'Abba spoke to the city counsel. He asked people not to waist water. Then we walked on the peer by the lake. A hawk caught its pray. I wrote about it on new stationary. Later I ate a suite plum.',
  fix: [['counsel', 'council'], ['waist', 'waste'], ['peer', 'pier'], ['pray', 'prey'], ['stationary', 'stationery'], ['suite', 'sweet']] },
 oops: { say: 'Avi wrote presents for being there. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'We felt the rav’s <b>presents</b> in the room.', opts: ['presents are gifts. Being there is presence.', 'presence has a long e.', 'presence ends with ants.'], right: 0, n: 'ence',
+ wrote: 'We felt the rav’s <b>presents</b> in the room.', opts: ['Presents are gifts. Being there is presence.', 'Presence has a long e.', 'Presence ends with ants.'], right: 0, n: 'ence',
  why: 'Being there: <b>presence</b>.', pay: 'presence!', w: 'presence' },
-done: { say: 'I can choose the right homophone!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I can choose the right homophone!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

@@ -27,7 +27,7 @@ hook: { label: 'The garden', title: 'Two sounds, two teams.', pic: '/pics/bean-s
          { text: 'The cup sits on a <b>saucer</b>.', pic: '/pics/ws-w-saucer.webp', alt: 'A cup on a saucer' } ],
  point: 'Coil has oi, as in boy. Saucer has au, as in saw.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Zeidy ___ us a gift.</p>', opts: ['brought', 'brawt'], right: 0, n: 'brought',
- why: 'ough can say /aw/: <b>brought</b>, thought, fought.', pay: 'ough, like thought!' },
+ why: 'The letters ough can say /aw/: <b>brought</b>, thought, fought.', pay: 'It is ough, like thought!' },
 teach: [
  { label: 'oi', title: 'Watch me spell <em>turmoil</em>.', parts: ['t', 'ur', 'm', 'oi', 'l'], notes: ['/t/. Write <b>t</b>.', '/er/. Write <b>ur</b>.', '/m/. Write <b>m</b>.', '/oi/ inside a word. Here it is <b>oi</b>.', '/l/. Write <b>l</b>.'], end: 'tur · moil: turmoil. (royal is a rare one with oy.)' },
  { label: 'ou', title: 'Now <em>fountain</em>.', parts: ['f', 'ou', 'n', 't', 'ai', 'n'], notes: ['/f/. Write <b>f</b>.', '/ou/ inside a word. Here it is <b>ou</b>.', '/n/. Write <b>n</b>.', '/t/. Write <b>t</b>.', 'A quiet sound. Here it is <b>ai</b>, like mountain.', '/n/. Write <b>n</b>.'], end: 'foun · tain, like mountain. (town and crowd use ow.)' },
@@ -41,7 +41,7 @@ par: { who: 'Avi', pic: '/pics/bean-sprout-pushing-up-from-soil.webp', alt: 'A b
  text: 'I planted a bean by the fowntain. I was cawtious with the water. Soon a shoot sprowts up. Its roots coyl in the dirt. Zeidy brot me a pot. Then I took a mowthful of water.',
  fix: [['fowntain', 'fountain'], ['cawtious', 'cautious'], ['sprowts', 'sprouts'], ['coyl', 'coil'], ['brot', 'brought'], ['mowthful', 'mouthful']] },
 oops: { say: 'Naftali spelled bawl as baul. Why is it wrong?', pic: '/pics/core-f-cast-naftali.webp', alt: 'Naftali',
- wrote: 'The baby began to <b>baul</b>.', opts: ['bawl is spelled with aw, like crawl.', 'bawl has ou.', 'bawl ends with e.'], right: 0, n: 'aw',
- why: 'Like crawl and shawl: <b>bawl</b>.', pay: 'aw, like crawl!', w: 'bawl' },
-done: { say: 'I can spell aw, oi and ou!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'The baby began to <b>baul</b>.', opts: ['Bawl is spelled with aw, like crawl.', 'Bawl has ou.', 'Bawl ends with e.'], right: 0, n: 'aw',
+ why: 'Like crawl and shawl: <b>bawl</b>.', pay: 'It is aw, like crawl!', w: 'bawl' },
+done: { say: 'I can spell aw, oi and ou!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

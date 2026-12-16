@@ -31,7 +31,7 @@ hook: { label: 'Penguins', title: 'A quiet sound at the end.', pic: '/pics/emper
          { text: 'Ima cut a <b>lemon</b>.', pic: '/pics/ws-w-lemon.webp', alt: 'A yellow lemon' } ],
  point: 'Robin and lemon end with the same quiet sound. Robin has in. Lemon has on. Look, and learn each one.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The pond was ___ solid.</p>', opts: ['frozin', 'frozen'], right: 1, n: 'frozen',
- why: 'frozen comes from freeze. Made from a word: <b>en</b>.', pay: 'en, from freeze!' },
+ why: 'Frozen comes from freeze. Made from a word: <b>en</b>.', pay: 'It ends in en, from freeze!' },
 teach: [
  { label: 'en', title: 'Watch me spell <em>widen</em>.', parts: ['wid', 'en'], notes: ['The base word is <b>wide</b>. Drop the e: <b>wid</b>.', 'Add <b>en</b>. It means to make wide.'], end: 'wide + en: widen.' },
  { label: 'in', title: 'Now <em>robin</em>.', parts: ['rob', 'in'], notes: ['First part: <b>rob</b>. Short o.', 'The quiet /un/ here is <b>in</b>. Learn it by look.'], end: 'rob · in: robin.' },
@@ -39,13 +39,13 @@ teach: [
 ],
 who: { kind: 'who', say: 'How do you spell "golden"? Who’s right?', show: '<p class="spsent">The challah came out ___ brown.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'golden' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'goldin' } ], right: 0,
- why: 'golden comes from gold. Made from a word: <b>en</b>.', pay: 'Shmuli used en!', hint: 'What word is it made from?' },
+ why: 'Golden comes from gold. Made from a word: <b>en</b>.', pay: 'Shmuli used en!', hint: 'What word is it made from?' },
 we3: { w: 'lemon', hint: 'lem, then on.' },
 par: { who: 'Dovid', pic: '/pics/emperor-penguins-group.webp', alt: 'Penguins on the snow',
  text: 'My cousen and I read about the South Pole. A pengin can swim in frozin water. We ate a raisen snack. Then we pulled my wagin. I saw a robbin in a tree.',
  fix: [['cousen', 'cousin'], ['pengin', 'penguin'], ['frozin', 'frozen'], ['raisen', 'raisin'], ['wagin', 'wagon'], ['robbin', 'robin']] },
 oops: { say: 'Avi spelled shaken as shakin. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'The bottle was <b>shakin</b>.', opts: ['shaken comes from shake, so it ends in en.', 'shaken ends with on.', 'shaken has two k’s.'], right: 0, n: 'en',
- why: 'Made from shake: <b>shaken</b>.', pay: 'en, from shake!', w: 'shaken' },
-done: { say: 'I can spell en, in and on!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'The bottle was <b>shakin</b>.', opts: ['Shaken comes from shake, so it ends in en.', 'Shaken ends with on.', 'Shaken has two k’s.'], right: 0, n: 'en',
+ why: 'Made from shake: <b>shaken</b>.', pay: 'It ends in en, from shake!', w: 'shaken' },
+done: { say: 'I can spell en, in and on!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

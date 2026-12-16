@@ -30,21 +30,21 @@ hook: { label: 'The beach', title: 'Many spellings of /er/.', pic: '/pics/boat-o
          { text: 'A <b>fern</b> grows in the shade.', pic: '/pics/ws-w-fern.webp', alt: 'A green fern' } ],
  point: 'Surf has ur. Fern has er. Both say /er/, so learn which one each word uses.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Say each ___ clearly.</p>', opts: ['werd', 'word'], right: 1, n: 'word',
- why: 'After w, /er/ is often <b>or</b>: <b>word</b>, work.', pay: 'or after w!' },
+ why: 'After w, /er/ is often <b>or</b>: <b>word</b>, work.', pay: 'It is or after w!' },
 teach: [
  { label: 'ur', title: 'Watch me spell <em>return</em>.', parts: ['r', 'e', 't', 'ur', 'n'], notes: ['/r/. Write <b>r</b>.', 'Open part, re. Write <b>e</b>.', '/t/. Write <b>t</b>.', '/er/. In turn it is <b>ur</b>.', '/n/. Write <b>n</b>.'], end: 're + turn: return.' },
- { label: 'er', title: 'Now <em>swerve</em>.', parts: ['s', 'w', 'er', 'v', 'e'], notes: ['/s/. Write <b>s</b>.', '/w/. Write <b>w</b>.', '/er/. Here it is <b>er</b>.', '/v/. Write <b>v</b>.', 'No word ends in v. Add <b>e</b>.'], end: 'swerve, like nerve.' },
+ { label: 'er', title: 'Now <em>swerve</em>.', parts: ['s', 'w', 'er', 'v', 'e'], notes: ['/s/. Write <b>s</b>.', '/w/. Write <b>w</b>.', '/er/. Here it is <b>er</b>.', '/v/. Write <b>v</b>.', 'No word ends in v. Add <b>e</b>.'], end: 'Swerve, like nerve.' },
  { label: 'ear', title: 'Now <em>learning</em>.', parts: ['l', 'ear', 'n', 'ing'], notes: ['/l/. Write <b>l</b>.', '/er/. Here it is <b>ear</b>.', '/n/. Write <b>n</b>.', 'Add <b>ing</b>.'], end: 'learn + ing: learning.' }
 ],
 who: { kind: 'who', say: 'How do you spell "thirst"? Who’s right?', show: '<p class="spsent">Cold water will quench your ___.</p>',
  opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'thurst' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'thirst' } ], right: 1,
- why: '<b>thirst</b> has ir, like first.', pay: 'Avi used ir!', hint: 'Think of first.' },
+ why: '<b>Thirst</b> has ir, like first.', pay: 'Avi used ir!', hint: 'Think of first.' },
 we3: { w: 'stern', hint: 's, t, er, n.' },
 par: { who: 'Chaim', pic: '/pics/boat-on-tidal-flat.webp', alt: 'A boat on wet sand by the sea',
  text: 'At the beach the serf was strong. My shurt got wet. I felt a big thurst. I tried not to blirt out my wish to swim. We waited for the boat to retern. I wrote one werd in the sand.',
  fix: [['serf', 'surf'], ['shurt', 'shirt'], ['thurst', 'thirst'], ['blirt', 'blurt'], ['retern', 'return'], ['werd', 'word']] },
 oops: { say: 'Eli spelled work as werk. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
- wrote: 'I finished my <b>werk</b>.', opts: ['After w, /er/ is often or.', 'work has ir.', 'work ends with ck.'], right: 0, n: 'or',
- why: 'Like word and worm: <b>work</b>.', pay: 'or after w!', w: 'work' },
-done: { say: 'I can spell every /er/ spelling!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'I finished my <b>werk</b>.', opts: ['After w, /er/ is often or.', 'Work has ir.', 'Work ends with ck.'], right: 0, n: 'or',
+ why: 'Like word and worm: <b>work</b>.', pay: 'It is or after w!', w: 'work' },
+done: { say: 'I can spell every /er/ spelling!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

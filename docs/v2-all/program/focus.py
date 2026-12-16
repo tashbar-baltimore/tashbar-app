@@ -12,9 +12,11 @@ out = []; tot = collections.Counter()
 for f in sorted(glob.glob(os.path.join(ROOT, 'v2/app/g*-*/*.js')) + glob.glob(os.path.join(ROOT, 'v2/app/grammar/*.js'))):
     if re.search(r'unit\.js$|bank|data\.js$', f): continue
     s = open(f).read(); rel = os.path.relpath(f, ROOT); items = []
+    hdr = s.find('*/') if s.lstrip().startswith('/*') else -1; hdrl = s[:hdr].count('\n') + 1 if hdr > 0 else 0
     for ln, line in enumerate(s.split('\n'), 1):
-        if re.search(r'capital|fix the|needs a', line, re.I): continue
+        if ln <= hdrl or re.search(r'capital|fix the|needs a', line, re.I): continue  # the file's header comment is not read by a boy
         for m in re.finditer(r"(['\"])((?:(?!\1).){8,240}?)\1", line):
+            if 'parts:' in line and re.match(r'\s*<b>[^<]{1,6}</b>\s*:', m.group(2)): continue  # a sound-box label: the letters as written (te, cru)
             t = re.sub(r'<[^>]+>', '', m.group(2)).strip()
             if ' ' in t and re.search(r'[.!?]$', t) and re.match(r'[a-z]', t) and '___' not in t and not re.match(r'[a-z]+ ?[·=+(/]', t):
                 items.append(f'  - line {ln}: small first letter: "{t[:90]}"'); tot['small letter'] += 1

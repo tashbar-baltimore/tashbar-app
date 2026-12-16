@@ -1,0 +1,540 @@
+{
+ "batch": "WS-G45-FIX re-review 2 (1L2's fixes to the points of g45-words-fix-1l0-a/b/c.json and g5-words-fix-2l.json; maker ws-unit.js)",
+ "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 4-5 Word Study, the maker or these fixes)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read every point of the four earlier reviews and checked each in the data (node: groups, blanks, cues, heart words, rhymes, teach lines) and in the maker (TOEND one gap from the vowel to the end; the hear button is a capture-phase click that never chooses, and hides once the card is in a pile). Tried every card of the meaning sorts in every pile's test. Played 17 changed units to Done at 1366 and 390 with misses: 32 OK, 0 fails (g5 ws22 is not in the test list). focus.py for rule 14.",
+ "maker": {
+  "verdict": "Pass",
+  "note": "Both points fixed: one gap shape per card in a blanked sort; the 🔊 corner hears and never chooses."
+ },
+ "summary": "3 wrong answers in 2 lessons (g4 ws10: darkest, hardly; g4 ws15: yourself): Needs work. Every other point of the earlier reviews is fixed. Rule 14 is not met yet in Level 4-5 Word Study (focus.py).",
+ "three_changes": [
+  "1. g4 ws10: swap darkest and hardly (and kindly) for words that fit exactly one gap.",
+  "2. g4 ws15: swap yourself for a when/where/how compound.",
+  "3. Rule 14 on every Level 4-5 opening and capital (focus.py); add g5-words/ws22 (and any later unit) to the test list."
+ ],
+ "lessons": {
+  "g4-words/ws10": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 4-5 Word Study, the maker or these fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "wrong_answers": [
+    "'darkest' in 'describes: a ___ plant': the taught test ('Try each word in the gap: the ___, a ___ plant, he did it ___') puts darkest in 'the ___' (the darkest) and not in 'a ___ plant' (a darkest plant), so a boy who follows the hint is marked wrong. Swap for a describing word that fits 'a ___ plant' (thankful, cheerful, sleepless).",
+    "'hardly' in 'tells how: he did it ___': 'he did it hardly' is not English and hardly means 'barely', not 'in a hard way'; no gap fits it. Swap for quickly, softly or neatly."
+   ],
+   "answers_checked": "Every card tried in all three gaps.",
+   "missing": [],
+   "change": [
+    "'kindly' fits two gaps ('he did it kindly' and 'a kindly man'); swap for gladly or sadly (MISTAKES 3).",
+    "Rule 14 (NEVER BEND since 2026-12-16) not met yet: focus.py lists small first letters and an opening whose examples and point sit in one list (use hook.pair + hook.point, model g4 ws27). Seat 1L2 fixes its own lessons for rules 11-14 on its next pass."
+   ]
+  },
+  "g4-words/ws15": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 4-5 Word Study, the maker or these fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "wrong_answers": [
+    "'yourself' sits in 'tells when, where or how', but it tells none of them (it names a person: a pronoun). Swap for a compound that does (outside, upstairs, sometimes, everywhere)."
+   ],
+   "answers_checked": "campfire, fishbowl, overcoat, blindfold, snowstorm (things); bedroom, railroad, lookout (places); overhead, overnight (where, when): right. 'without' is gone from the heart words.",
+   "missing": [],
+   "change": [
+    "Rule 14 (NEVER BEND since 2026-12-16) not met yet: focus.py lists small first letters and an opening whose examples and point sit in one list (use hook.pair + hook.point, model g4 ws27). Seat 1L2 fixes its own lessons for rules 11-14 on its next pass."
+   ]
+  },
+  "g4-words/ws6": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 4-5 Word Study, the maker or these fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (fixes)",
+   "wrong_answers": [],
+   "answers_checked": "Sort by meaning (not or undo / again / under); builds names un, re, in, sub (no pre). Every card one meaning. Heart words answer, wrong, through break the rules.",
+   "missing": [],
+   "change": [
+    "Rule 14 (NEVER BEND since 2026-12-16) not met yet: focus.py lists small first letters and an opening whose examples and point sit in one list (use hook.pair + hook.point, model g4 ws27). Seat 1L2 fixes its own lessons for rules 11-14 on its next pass."
+   ]
+  },
+  "g4-words/ws17": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 4-5 Word Study, the maker or these fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (fixes)",
+   "wrong_answers": [],
+   "answers_checked": "Endings hidden; piles by meaning (compares / already happened / tells how); every card right. Heart words friend, buy, says.",
+   "missing": [],
+   "change": [
+    "Rule 14 (NEVER BEND since 2026-12-16) not met yet: focus.py lists small first letters and an opening whose examples and point sit in one list (use hook.pair + hook.point, model g4 ws27). Seat 1L2 fixes its own lessons for rules 11-14 on its next pass."
+   ]
+  },
+  "g4-words/ws3": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 4-5 Word Study, the maker or these fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (fixes)",
+   "wrong_answers": [],
+   "answers_checked": "One gap shape per card in the long e sort (TOEND); piles right (squeaky in ee/ea: its y is not a pile).",
+   "missing": [],
+   "change": [
+    "Rule 14 (NEVER BEND since 2026-12-16) not met yet: focus.py lists small first letters and an opening whose examples and point sit in one list (use hook.pair + hook.point, model g4 ws27). Seat 1L2 fixes its own lessons for rules 11-14 on its next pass."
+   ]
+  },
+  "g4-words/ws5": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 4-5 Word Study, the maker or these fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (fixes)",
+   "wrong_answers": [],
+   "answers_checked": "'o before ld and lt says long o: mold, bolt' holds for every one-syllable word I tried (old, cold, hold, told, colt, jolt, volt); most, post given as examples only.",
+   "missing": [],
+   "change": [
+    "Rule 14 (NEVER BEND since 2026-12-16) not met yet: focus.py lists small first letters and an opening whose examples and point sit in one list (use hook.pair + hook.point, model g4 ws27). Seat 1L2 fixes its own lessons for rules 11-14 on its next pass."
+   ]
+  },
+  "g4-words/ws19": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 4-5 Word Study, the maker or these fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (fixes)",
+   "wrong_answers": [],
+   "answers_checked": "oi/oy, ou, ow piles right ('sound' as asked).",
+   "missing": [],
+   "change": [
+    "Rule 14 (NEVER BEND since 2026-12-16) not met yet: focus.py lists small first letters and an opening whose examples and point sit in one list (use hook.pair + hook.point, model g4 ws27). Seat 1L2 fixes its own lessons for rules 11-14 on its next pass."
+   ]
+  },
+  "g4-words/ws27": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 4-5 Word Study, the maker or these fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (fixes)",
+   "wrong_answers": [],
+   "answers_checked": "Meaning sort with cues; every card in one pile (route: a way to go; prints: marks left).",
+   "missing": [],
+   "change": [
+    "'we've' is not a heart word: it says what it looks like (MISTAKES 2).",
+    "Rule 14 (NEVER BEND since 2026-12-16) not met yet: focus.py lists small first letters and an opening whose examples and point sit in one list (use hook.pair + hook.point, model g4 ws27). Seat 1L2 fixes its own lessons for rules 11-14 on its next pass."
+   ]
+  },
+  "g5-words/ws7": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 4-5 Word Study, the maker or these fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (fixes)",
+   "wrong_answers": [],
+   "answers_checked": "heroes in 'just es'; every plural in its pile.",
+   "missing": [],
+   "change": [
+    "'eddies' is a rare word (MISTAKES 8): use 'bodies' or 'stories'.",
+    "Rule 14 (NEVER BEND since 2026-12-16) not met yet: focus.py lists small first letters and an opening whose examples and point sit in one list (use hook.pair + hook.point, model g4 ws27). Seat 1L2 fixes its own lessons for rules 11-14 on its next pass."
+   ]
+  },
+  "g5-words/ws9": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 4-5 Word Study, the maker or these fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (fixes)",
+   "wrong_answers": [],
+   "answers_checked": "Endings hidden; piles by the word that got short; heart answer, ocean, there.",
+   "missing": [],
+   "change": [
+    "Rule 14 (NEVER BEND since 2026-12-16) not met yet: focus.py lists small first letters and an opening whose examples and point sit in one list (use hook.pair + hook.point, model g4 ws27). Seat 1L2 fixes its own lessons for rules 11-14 on its next pass."
+   ]
+  },
+  "g5-words/ws12": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 4-5 Word Study, the maker or these fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (fixes)",
+   "wrong_answers": [],
+   "answers_checked": "Heart ocean, sugar, island break the rules; every card has exactly one of its pile's pairs.",
+   "missing": [],
+   "change": [
+    "Rule 14 (NEVER BEND since 2026-12-16) not met yet: focus.py lists small first letters and an opening whose examples and point sit in one list (use hook.pair + hook.point, model g4 ws27). Seat 1L2 fixes its own lessons for rules 11-14 on its next pass."
+   ]
+  },
+  "g5-words/ws14": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 4-5 Word Study, the maker or these fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (fixes)",
+   "wrong_answers": [],
+   "answers_checked": "ripple, not cripple; camel gone; every card one pile.",
+   "missing": [],
+   "change": [
+    "Rule 14 (NEVER BEND since 2026-12-16) not met yet: focus.py lists small first letters and an opening whose examples and point sit in one list (use hook.pair + hook.point, model g4 ws27). Seat 1L2 fixes its own lessons for rules 11-14 on its next pass."
+   ]
+  },
+  "g5-words/ws15": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 4-5 Word Study, the maker or these fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (fixes)",
+   "wrong_answers": [],
+   "answers_checked": "ar pile has 5 (pillar, calendar, cellar, collar, dollar); every card one ending.",
+   "missing": [],
+   "change": [
+    "'refrigerator' is not a heart word: re · frig · er · a · tor says it by the rules (MISTAKES 2); 'ocean' is right.",
+    "Rule 14 (NEVER BEND since 2026-12-16) not met yet: focus.py lists small first letters and an opening whose examples and point sit in one list (use hook.pair + hook.point, model g4 ws27). Seat 1L2 fixes its own lessons for rules 11-14 on its next pass."
+   ]
+  },
+  "g5-words/ws16": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 4-5 Word Study, the maker or these fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (fixes)",
+   "wrong_answers": [],
+   "answers_checked": "Hint fixed ('Tap 🔊 to hear the ending').",
+   "missing": [],
+   "change": [
+    "Rule 14 (NEVER BEND since 2026-12-16) not met yet: focus.py lists small first letters and an opening whose examples and point sit in one list (use hook.pair + hook.point, model g4 ws27). Seat 1L2 fixes its own lessons for rules 11-14 on its next pass."
+   ]
+  },
+  "g5-words/ws18": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 4-5 Word Study, the maker or these fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (fixes)",
+   "wrong_answers": [],
+   "answers_checked": "insect decoy gone (effect: select, neglect / expand, extract).",
+   "missing": [],
+   "change": [
+    "Rhyme sets with words said two ways (MISTAKES 3b): 'excuse' (an excuse, /s/, does not rhyme with confuse) and 'refuse' (the refuse, garbage); 'content' (CONtent) for tent. Use amuse, accuse; present-free words like 'prevent'.",
+    "Rule 14 (NEVER BEND since 2026-12-16) not met yet: focus.py lists small first letters and an opening whose examples and point sit in one list (use hook.pair + hook.point, model g4 ws27). Seat 1L2 fixes its own lessons for rules 11-14 on its next pass."
+   ]
+  },
+  "g5-words/ws19": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 4-5 Word Study, the maker or these fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (fixes)",
+   "wrong_answers": [],
+   "answers_checked": "Hint fixed.",
+   "missing": [],
+   "change": [
+    "'azure' and 'legislature' are rare for Level 5 (MISTAKES 8): use 'closure', 'temperature'.",
+    "Rule 14 (NEVER BEND since 2026-12-16) not met yet: focus.py lists small first letters and an opening whose examples and point sit in one list (use hook.pair + hook.point, model g4 ws27). Seat 1L2 fixes its own lessons for rules 11-14 on its next pass."
+   ]
+  },
+  "g5-words/ws22": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 4-5 Word Study, the maker or these fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (fixes)",
+   "wrong_answers": [],
+   "answers_checked": "Cues on the two-meaning cards (peer, prey, waste, presents, counsel, poll); every card one pile. NOT PLAYED: g5-words/ws22 is not in v2/tests/g2-math-pv.js LESSONS, so the kit never plays it; add it.",
+   "missing": [],
+   "change": [
+    "Rule 14 (NEVER BEND since 2026-12-16) not met yet: focus.py lists small first letters and an opening whose examples and point sit in one list (use hook.pair + hook.point, model g4 ws27). Seat 1L2 fixes its own lessons for rules 11-14 on its next pass."
+   ]
+  }
+ }
+}

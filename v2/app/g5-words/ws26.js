@@ -35,18 +35,18 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'trans + port: <b>transport</b>.', pay: 'transport!' },
 teach: [
  { label: 'port', title: 'Watch me spell <em>transport</em>.', parts: ['trans', 'port'], notes: ['First part: <b>trans</b>, across.', 'Root: <b>port</b>, carry. Spell it whole.'], end: 'trans + port: transport. Carry across.' },
- { label: 'spect', title: 'Now <em>inspect</em>.', parts: ['in', 'spect'], notes: ['First part: <b>in</b>.', 'Root: <b>spect</b>, look. s, p, e, c, t.'], end: 'in + spect: inspect. Look into it.' },
+ { label: 'spect', title: 'Now <em>inspect</em>.', parts: ['in', 'spect'], notes: ['First part: <b>in</b>.', 'Root: <b>spect</b>, look. Spell it s, p, e, c, t.'], end: 'in + spect: inspect. Look into it.' },
  { label: 'tract', title: 'Now <em>tractor</em>.', parts: ['tract', 'or'], notes: ['Root: <b>tract</b>, pull.', 'Add <b>or</b>: a thing that does it.'], end: 'tract + or: tractor. It pulls!' }
 ],
 who: { kind: 'who', say: 'How do you spell "spectator"? Who’s right?', show: '<p class="spsent">Each ___ cheered for the team.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'specktator' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'spectator' } ], right: 1,
- why: 'The root is spect: no k. <b>spectator</b>: one who looks.', pay: 'Dovid kept the root!', hint: 'Spell the root spect first.' },
-we3: { w: 'attraction', hint: 'at, then tract, then ion.' },
+ why: 'The root is spect: no k. <b>Spectator</b>: one who looks.', pay: 'Dovid kept the root!', hint: 'Spell the root spect first.' },
+we3: { w: 'attraction', hint: 'It is at, then tract, then ion.' },
 par: { who: 'Yehuda', pic: '/pics/ws-w-train.webp', alt: 'A red steam train engine',
  text: 'We took a train for transportasion. We passed a big tracter on a farm. Abba let me inspeck the engine. There was an intermision for lunch. The trip was a great atraction. Every spectater smiled.',
  fix: [['transportasion', 'transportation'], ['tracter', 'tractor'], ['inspeck', 'inspect'], ['intermision', 'intermission'], ['atraction', 'attraction'], ['spectater', 'spectator']] },
 oops: { say: 'Avi spelled dismiss as dismis. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Rebbi will <b>dismis</b> us at three.', opts: ['The root is miss: keep both s’s.', 'dismiss starts with dys.', 'dismiss ends in e.'], right: 0, n: 's',
+ wrote: 'Rebbi will <b>dismis</b> us at three.', opts: ['The root is miss: keep both s’s.', 'Dismiss starts with dys.', 'Dismiss ends in e.'], right: 0, n: 's',
  why: 'dis + miss: <b>dismiss</b>.', pay: 'Keep the root whole!', w: 'dismiss' },
-done: { say: 'I can spell words with Latin roots!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I can spell words with Latin roots!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });
