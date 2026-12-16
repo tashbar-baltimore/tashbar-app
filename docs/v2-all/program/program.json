@@ -1365,12 +1365,13 @@
      },
      {
       "skill": "Multiply 2 digits by 2 digits",
-      "lesson": "",
+      "lesson": "g4-math/mul5c",
       "plan": "/g4-math/mul5c.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L05.09",
       "game": "The Builders' Yard (level to come)",
-      "family": "2. Place value and facts"
+      "family": "2. Place value and facts",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Divide with a remainder; zeros in the quotient",
