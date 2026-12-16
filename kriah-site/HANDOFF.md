@@ -249,8 +249,10 @@ Work order (each step committed and pushed when it works; the preview updated at
     fades in inside the picture. play-course's phone pass plays the Fortress gate (end of a land) to test it. [done]
 12. Library shelf fills from the course (S.course.met, written by quest.js meet()); the Treasury opens with "Castles won"
     and the words he read right twice in a row, and a letter or nekudah whose course lesson he passed shines. Tests: play-course. [done]
-NEXT (FRONT seat), exact next step: run play-local and play-cloud again (last full run was before items 11-12), then
-republish the preview; then the Map Room's "Gap map" for the grown-up should name the course lesson that fixes each gap.
+13. The grown-up's gap map names the course lesson that teaches each gap ("In the course: Meet Beis (The Letter Fortress)").
+    play-local passes in full after items 11-13 (incl. the new checks). [done]
+NEXT (FRONT seat), exact next step: play-cloud result, republish the preview; then make course answers count for the brain's
+gap finder (course reads go to K.record with the item's letters), so gaps found in lessons show on the map.
 Spoken models wait on the rebbe's recordings. Going live waits on the HoS's look at the preview.
 Going live waits on the HoS's look at the preview (no pull request until then).
 Notes: the checkup is now only in the grown-ups' screen ([data-go=check]); the course starts every boy at the Garden of Sounds

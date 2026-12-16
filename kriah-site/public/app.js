@@ -383,7 +383,7 @@ function map(justDone){
   return `<div><span>${esc(sp.name)}</span><span class="track"><i style="width:${g}%;background:var(--ok)"></i><i style="width:${y}%;background:var(--yel)"></i><i style="width:${r}%;background:var(--no)"></i></span><span class="muted">${xs.length} tried</span></div>`; }).join('');
  app.innerHTML=`${rose?`<section class="panel newrank"><div class="bigcrown">&#9819;</div><h2>${name()} is now ${esc(/^[AEIOU]/.test(R.name)?'an':'a')} ${esc(R.name)}!</h2><p>${name()} ${esc(RANKS[R.i].why)}. That is a real step up in the Kriyah Kingdom.</p></section>`:''}<section class="panel"><h2>${justDone?'Saved. ':''}${name()}'s gap map</h2>
   ${H.length?`<p class="muted">The top one is what to work on now. The daily practice works on it by itself.</p>${H.slice(0,3).map((h,n)=>`<div class="hole ${n?'second':''}"><h3>${n?'Also: ':''}${esc(h.t)}${h.where?' — <span dir="auto">'+esc(h.where)+'</span>':''}</h3><p class="muted">${esc(h.ev)}</p>
-   <dl>${h.cue?`<dt>What to look for</dt><dd><b>${esc(h.cue)}</b></dd>`:''}<dt>What it means</dt><dd>${esc(h.means)}</dd><dt>The fix</dt><dd>${esc(h.fix)}</dd><dt>Tonight (2 min)</dt><dd>${esc(h.tonight)}</dd></dl></div>`).join('')}`
+   <dl>${h.cue?`<dt>What to look for</dt><dd><b>${esc(h.cue)}</b></dd>`:''}<dt>What it means</dt><dd>${esc(h.means)}</dd><dt>The fix</dt><dd>${esc(h.fix)}</dd>${courseFor(h)}<dt>Tonight (2 min)</dt><dd>${esc(h.tonight)}</dd></dl></div>`).join('')}`
    :`<p>${Object.keys(K.S.items).length?'No clear gap from his answers so far. Keep the daily practice going; the map sharpens with every day.':'No answers yet. Start with the checkup.'}</p>`}
   <div class="row"><button class="gold" data-go="home">Back</button>${Object.keys(K.S.items).length?'<button data-go="send">Send to his rebbe</button>':''}</div><div id="sendbox"></div></section>
  <section class="panel"><h3 style="margin-top:0">Each step</h3><div class="steps">${bars}</div>
@@ -713,6 +713,11 @@ function skipOffer(){ if(!lastWasCheck) return ''; lastWasCheck = false; const t
     b.closest('.skipbox').innerHTML = `<p>Done. ${name()} starts at <b>${esc(t.land)}</b>.</p>`; }; });
   return `<div class="skipbox panel" style="margin-top:12px"><p><b>For the grown-up:</b> the checkup shows ${name()} already reads the lands before <b>${esc(t.land)}</b> solidly. Start him there?</p>
    <button id="skipgo">Start him at ${esc(t.land)}</button></div>`; }
+/* the gap map names the course lesson that teaches what the gap is about (grown-ups only) */
+function courseFor(h){ const C=window.KriahCourse; if(!C) return ''; const toks=[h.a,h.b,h.step].filter(Boolean);
+  let i = h.type==='EAR' ? 0 : C.SEQ.findIndex(x=>(x.n||[]).some(t=>toks.includes(t) || toks.includes(t.replace('\u05BC',''))));
+  if(i<0) return ''; const x=C.SEQ[i], at=(K.S.course&&K.S.course.at)||0;
+  return `<dt>In the course</dt><dd><b>${esc(x.t)}</b> (${esc(C.LANDS[x.u].name)})${i<at?'. He passed it; it comes back in his warm-ups.':'. He gets there in order.'}</dd>`; }
 function reward(r){
   const R=rankOf(K), rose = R.i > (K.S.rank||0); if(rose){ K.S.rank=R.i; save(true); }
   if(!r){ return map(true); }

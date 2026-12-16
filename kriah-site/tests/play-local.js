@@ -57,7 +57,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
       await p.click('[data-go=home], [data-go=court]'); await KK.adult(p); await p.click('[data-go=today]'); await answerAll();
     }
     await p.click('[data-go=map]'); await p.waitForSelector('.hole'); await snap('2-map');
-    ok(/ב|כ/.test(await p.textContent('.hole h3')), 'found the bet/kaf mix-up');
+    ok(/ב|כ/.test(await p.textContent('.hole h3')), 'found the bet/kaf mix-up'); ok(/In the course.*(Beis|Kaf)/.test(await p.textContent('.hole')), 'the gap names the course lesson that teaches it');
     // the grown-ups' report, behind the lock
     await p.click('[data-go=home], [data-go=court]'); await KK.adult(p); await p.click('[data-go=grownups]'); await p.waitForSelector('#gnum');
     const words = (await p.textContent('#app b')).trim(), W = {twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9};
