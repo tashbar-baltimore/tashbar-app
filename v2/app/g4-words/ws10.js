@@ -23,8 +23,10 @@ warm: [ ['morning', 'We daven in the morning.'], ['guard', 'A guard stood at the
 review: [ ['subway', 'We rode the subway.'], ['shriek', 'We heard a shriek.'] ],
 heart: [ ['beautiful', 'What a beautiful sky!'], ['truly', 'I am truly sorry.'], ['busy', 'Abba is busy.'] ],
 sortSay: 'Sort by what the suffix makes.', sortHint: 'Try each word in the gap: the ___, a ___ plant, he did it ___.',
-hook: { label: 'The dark night', title: 'The stars shone in the <em>darkness</em>.', pic: '/pics/big-dipper-and-north-star.webp', alt: 'Night sky with bright stars above rocky mountains',
- lines: ['It was the <b>darkest</b> night of the month.', 'What a <b>wonderful</b> sight!', 'ness, est, ful: endings that add to a word.'] },
+hook: { label: 'The dark night', title: 'Endings change a word.', pic: '/pics/big-dipper-and-north-star.webp', alt: 'Night sky with bright stars above rocky mountains',
+ pair: [ { text: 'The stars shone in the <b>darkness</b>.' },
+         { text: 'What a <b>wonderful</b> sight!' } ],
+ point: 'Ness makes a word a thing: darkness. Ful makes a word that tells what kind: wonderful.' },
 hookb: { kind: 'pick', say: 'Which word means full of wonder?', show: '<p class="spsent">-ful means full of.</p>', opts: ['wonderful', 'wondering'], right: 0, n: 'wonderful',
  why: 'wonder + <b>ful</b>: <b>wonderful</b>. One l!', pay: '-ful has one l!' },
 teach: [

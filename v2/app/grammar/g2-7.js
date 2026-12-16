@@ -16,7 +16,7 @@ GRU({
   hookb: P('Which word names a thing?', '<b>Eli held up a plum.</b>', ['held', 'plum', 'up'], 1, 'You can say <b>a plum</b>. It names a thing. It is a noun.', { pay: 'A plum is a thing!' }),
   warm: [
     B('Eli and Shmuli opened the stand.', 'Join them with and. Build it.', 'Join the subjects: <b>Eli and Shmuli</b>.', ['opened'], { show: '<p class="spsent">Eli opened the stand.<br>Shmuli opened the stand.</p>' }),
-    P('Which part is the same?', '<p class="spsent">Abba baked buns.<br>Abba sold buns.</p>', ['the subject (naming part)', 'the predicate (telling part)'], 0, 'Both are about <b>Abba</b>. Join the predicates.')
+    P('Which part is the same?', '<p class="spsent">Abba baked buns.<br>Abba sold buns.</p>', ['the subject (naming part)', 'the predicate (telling part)', 'Neither. Every word is different.'], 0, 'Both are about <b>Abba</b>. Join the predicates.')
   ],
   teach: [
     { label: 'person, place, thing', title: 'A <em>noun</em> names a person, place or thing.', text: 'Zeidy bought a bun at the park.',
@@ -77,7 +77,7 @@ GRU({
     B('Eli smiled and waved.', 'Join them with and. Build it.', 'Say <b>Eli</b> once: <b>Eli smiled and waved.</b>', ['Eli'], { show: '<p class="spsent">Eli smiled.<br>Eli waved.</p>' }),
     T('Zeidy tasted the sweet plum.', ['tasted', 'the', 'sweet', 'plum'], 'Tap every word of the predicate.', 'What did Zeidy do? <b>tasted the sweet plum</b>.'),
     P('Which end mark?', 'How much is a bun ___', ['.', '?', '!'], 1, '<b>How much</b> asks. A question mark.'),
-    P('Which one is a fragment?', '', ['Behind the stand.', 'Hop hid behind the stand.'], 0, '<b>Behind the stand.</b> Who? What happened? It does not say.')
+    P('Which one is a fragment?', '', ['Hop hid behind the stand.', 'Behind the stand.', 'The stand is big.'], 1, '<b>Behind the stand.</b> Who? What happened? It does not say.')
   ],
   check: [
     So('Sort: noun or not a noun?', NN, [['bench', 0], ['sang', 1], ['father', 0], ['soft', 1]], 'Nouns: <b>bench, father</b>.'),

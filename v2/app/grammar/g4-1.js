@@ -76,9 +76,9 @@ GRU({
     P('Which one is a question?', '', ['How far we walked', 'How far did we walk', 'We walked so very far'], 1, '<b>How far did we walk?</b> asks something. <b>How far we walked!</b> shows feeling.')
   ],
   big: { label: 'Fix Tzvi Hirsch\'s notebook', pic: '/pics/core-c45-b2-ch5.webp', alt: 'Night under the rock ledge; the boys look up at the stars',
-    lines: ['<b>Tzvi Hirsch\'s notebook:</b>', 'What a night it was? Were we scared. I wonder if anyone heard the whistle? Stay put and stay together.'],
+    lines: ['<b>Tzvi Hirsch\'s notebook:</b>', 'What a night it was? Were we scared. The wind howled all night. I wonder if anyone heard the whistle? Did the ranger come? Stay put and stay together.'],
     steps: [
-      GR.find('Tap the 3 sentences with wrong end marks.', ['What a night it was?', 'Were we scared.', 'I wonder if anyone heard the whistle?', 'Stay put and stay together.'], ['What a night it was?', 'Were we scared.', 'I wonder if anyone heard the whistle?'], 'Wrong marks: the first three. The command at the end is right.', { pay: 'You found all three!' }),
+      GR.find('Tap the 3 sentences with wrong end marks.', ['What a night it was?', 'Were we scared.', 'The wind howled all night.', 'I wonder if anyone heard the whistle?', 'Did the ranger come?', 'Stay put and stay together.'], ['What a night it was?', 'Were we scared.', 'I wonder if anyone heard the whistle?'], 'Wrong marks: <b>What a night it was!</b> <b>Were we scared?</b> <b>I wonder if anyone heard the whistle.</b> The other three are right.', { pay: 'You found all three!' }),
       B('What a night it was!', 'Fix it. Build it with the right mark.', 'It shows strong feeling. It does not ask: <b>!</b>', ['?'], { from: 'What a night it was?', to: 'What a night it was!' }),
       B('Were we scared?', 'Fix it. Build it with the right mark.', '<b>Were we ...</b> asks something: <b>?</b>', ['.'], { from: 'Were we scared.', to: 'Were we scared?' }),
       B('I wonder if anyone heard the whistle.', 'Fix it. Build it with the right mark.', 'It tells what he wonders. It does not ask: a <b>period</b>.', ['?'], { from: 'I wonder if anyone heard the whistle?', to: 'I wonder if anyone heard the whistle.' }),

@@ -5,7 +5,7 @@
    Most items show the words WITHOUT the mark and ask which need it, so he decides by meaning (an owner, or more than one), never by spotting the mark. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
-var OM = ['Needs a mark (an owner)', 'No mark (more than one)'], YN = ["Yes: 's, an owner", 'No: more than one'];   /* same length: neither is the longest */
+var OM = ['Needs a mark (an owner)', 'No mark (more than one)'];   /* rule 12: no 2-choice 'Does the s need a mark?': he taps every owner word in a line that also has plain plurals */
 GRU({
   id: 'gr-g2-12', code: 'GRAM.L02.12',
   skill: 'I can show who owns something with \'s.',
@@ -15,10 +15,10 @@ GRU({
   hook: { label: 'Whose is it?', title: 'Whose spoon is it?',
     pic: '/pics/g1-cake-p2.webp', alt: 'Shmuli stirs the batter with a wooden spoon while Abba slides a cake pan into the oven',
     lines: ["This is <b>Shmuli's</b> spoon.", "The <b>'s</b> means it belongs to Shmuli.", 'Today: how to show who owns it.'] },
-  hookb: P('Whose spoon is it?', "<b>Shmuli's spoon</b>", ['It belongs to Shmuli.', 'There are many Shmulis.'], 0, "The <b>'s</b> shows the spoon belongs to Shmuli.", { pay: 'You read the little mark!' }),
+  hookb: P('Whose spoon is it?', "<b>Shmuli's spoon</b>", ['It belongs to Shmuli.', 'There are many Shmulis.', 'Shmuli wants a spoon.'], 0, "The <b>'s</b> shows the spoon belongs to Shmuli.", { pay: 'You read the little mark!' }),
   warm: [
     T('Abba put the cake in the oven.', ['Abba', 'cake', 'oven'], 'Tap the three nouns.', 'Nouns: <b>Abba, cake, oven</b>.'),
-    P('Which is spelled right?', '', ['two dishs', 'two dishes'], 1, '<b>dish</b> ends in sh. Add -es: <b>dishes</b>.')
+    GR.spell('dishes', 'Spell the word for more than one.', 'Eli dried the ___.', '<b>dish</b> ends in sh. Add -es: <b>dishes</b>.')
   ],
   teach: [
     { label: 'belongs to', title: "Add <em>'s</em> to show who owns it.", text: "Shmuli's spoon is in the bowl.",
@@ -41,17 +41,17 @@ GRU({
   L1: [
     So('Which need a mark? Sort.', OM, [['a bakers apron', 0], ['two spoons', 1], ['Avis cup', 0], ['the pans', 1]], "Owners: <b>a baker's apron, Avi's cup</b>. More than one: <b>spoons, pans</b>."),
     So('Which need a mark? Sort.', OM, [['a boys coat', 0], ['the bowls', 1], ['Chaims bowl', 0], ['six cups', 1]], "Owners: <b>a boy's coat, Chaim's bowl</b>. More than one: <b>bowls, cups</b>."),
-    P('Does the s need a mark?', '<b>Hops</b> carrot', YN, 0, "The carrot belongs to Hop: <b>Hop's</b> carrot."),
-    P('Does the s need a mark?', 'two <b>carrots</b>', YN, 1, '<b>carrots</b>: just more than one. No mark.'),
-    P('Does the s need a mark?', '<b>Shmulis</b> apron', YN, 0, "The apron belongs to Shmuli: <b>Shmuli's</b> apron."),
-    P('Does the s need a mark?', 'all the <b>eggs</b>', YN, 1, '<b>eggs</b>: just more than one. No mark.')
+    T('Hops carrots are in Shmulis bowl.', ['Hops', 'Shmulis'], "Tap every owner. Each needs 's.", "The carrots belong to Hop. The bowl belongs to Shmuli: <b>Hop's</b>, <b>Shmuli's</b>. <b>carrots</b> is just more than one."),
+    T('Elis eggs and Avis plums are on the table.', ['Elis', 'Avis'], "Tap every owner. Each needs 's.", "The eggs belong to Eli, the plums to Avi: <b>Eli's</b>, <b>Avi's</b>. <b>eggs</b> and <b>plums</b> are just more than one."),
+    T('Zeidys cakes and Chaims buns are hot.', ['Zeidys', 'Chaims'], "Tap every owner. Each needs 's.", "The cakes belong to Zeidy, the buns to Chaim: <b>Zeidy's</b>, <b>Chaim's</b>. <b>cakes</b> and <b>buns</b> are just more than one."),
+    T('The boys ate Abbas peaches and Dovids pears.', ['Abbas', 'Dovids'], "Tap every owner. Each needs 's.", "The peaches belong to Abba, the pears to Dovid: <b>Abba's</b>, <b>Dovid's</b>. <b>boys</b>, <b>peaches</b> and <b>pears</b> are just more than one.")
   ],
   L2: [
     T('Shmulis cake fell on Abbas plates.', ['Shmulis', 'Abbas'], 'Tap the two words that need a mark.', "Owners: <b>Shmuli's, Abba's</b>. <b>plates</b> is just more than one."),
     T('Hop jumped on Zeidys hat and Elis bags.', ['Zeidys', 'Elis'], 'Tap the two words that need a mark.', "Owners: <b>Zeidy's, Eli's</b>. <b>bags</b> is just more than one."),
     T('Dovids coats are on Naftalis chair.', ['Dovids', 'Naftalis'], 'Tap the two words that need a mark.', "Owners: <b>Dovid's, Naftali's</b>. <b>coats</b> is just more than one."),
-    P('Which shows who owns it?', '', ['the rebbes book', "the rebbe's book"], 1, "The book belongs to the rebbe: <b>rebbe's</b>."),
-    P('Which is right?', 'The pans belong to Abba.', ["Abba's pans", "Abbas pan's"], 0, "The owner gets 's. The pans are just more than one: <b>Abba's pans</b>."),
+    P('Which shows who owns it?', '', ['the rebbes book', "the rebbe's book", "the rebbe book's"], 1, "The book belongs to the rebbe: <b>rebbe's</b>."),
+    P('Which is right?', 'The pans belong to Abba.', ["Abba's pans", "Abbas pan's", 'Abbas pans'], 0, "The owner gets 's. The pans are just more than one: <b>Abba's pans</b>."),
     P('Which word needs a mark?', '<b>Elis cakes fell.</b>', ['cakes', 'Elis', 'fell'], 1, "The cakes belong to Eli: <b>Eli's</b>. <b>cakes</b> is just more than one.")
   ],
   L3: [
@@ -77,19 +77,19 @@ GRU({
     fix: B('Abba baked two cakes.', 'Fix it. Build it right.', 'More than one: just s. <b>cakes</b>.', ["cake's"]) },
   mixed: [
     T('The class saw a flock of geese.', ['class', 'flock'], 'Tap the two collective nouns.', 'Groups: <b>class, flock</b>.'),
-    P('Which is spelled right?', '', ['two benches', 'two benchs'], 0, '<b>bench</b> ends in ch. Add -es: <b>benches</b>.'),
+    GR.spell('benches', 'Spell the word for more than one.', 'The boys sat on the ___.', '<b>bench</b> ends in ch. Add -es: <b>benches</b>.'),
     So('Sort: telling or asking?', ['Statement', 'Question'], [['is the cake done', 1], ['the oven is hot', 0], ['can I help', 1], ['Hop ate it', 0]], 'Questions ask: <b>Is the cake done? Can I help?</b>')
   ],
   check: [
     So('Which need a mark? Sort.', OM, [['a cats tail', 0], ['the hats', 1], ['Naftalis plate', 0], ['five plates', 1]], "Owners: <b>a cat's tail, Naftali's plate</b>. More than one: <b>hats, plates</b>."),
     P('Which is right?', 'The bowl belongs to Eli.', ['Elis bowl', "Eli's bowl", "Eli bowl's"], 1, "Owner + 's: <b>Eli's bowl</b>."),
-    P('Which is right?', 'The book belongs to the rebbe.', ['the rebbes book', "the rebbe's book"], 1, "Owner + 's: <b>the rebbe's book</b>."),
+    P('Which is right?', 'The book belongs to the rebbe.', ['the rebbes book', "the rebbe's book", "the rebbe book's"], 1, "Owner + 's: <b>the rebbe's book</b>."),
     T('Chaims hat fell on Dovids bags.', ['Chaims', 'Dovids'], 'Tap the two words that need a mark.', "Owners: <b>Chaim's, Dovid's</b>. <b>bags</b> is just more than one."),
     P('Which word needs a mark?', '<b>Avis cups are red.</b>', ['Avis', 'cups', 'red'], 0, "The cups belong to Avi: <b>Avi's</b>."),
     W('Two of them. Who\'s right?', 'Abba baked two ___.', ['Dovid', "cake's"], ['Eli', 'cakes'], 1, 'More than one, no owner: <b>cakes</b>. No mark.'),
     B("We ate Zeidy's cake.", 'Build it. Pick the right tile.', "The cake belongs to Zeidy: <b>Zeidy's</b>.", ['Zeidys'], { show: S('We ate ___ cake. (It belongs to Zeidy.)') }),
-    P('Does the s need a mark?', 'three <b>eggs</b>', YN, 1, '<b>eggs</b>: just more than one. No mark.'),
-    P('Does the s need a mark?', '<b>Chaims</b> coat', YN, 0, "The coat belongs to Chaim: <b>Chaim's</b> coat."),
+    T('Chaims eggs and Elis cakes are here.', ['Chaims', 'Elis'], "Tap every owner. Each needs 's.", "The eggs belong to Chaim, the cakes to Eli: <b>Chaim's</b>, <b>Eli's</b>. <b>eggs</b> and <b>cakes</b> are just more than one."),
+    T('Avis hat is on Zeidys chair.', ['Avis', 'Zeidys'], "Tap every owner. Each needs 's.", "The hat belongs to Avi, the chair to Zeidy: <b>Avi's</b>, <b>Zeidy's</b>."),
     T('Hop sat in Abbas hat and Elis shoes.', ['Abbas', 'Elis'], 'Tap the two words that need a mark.', "Owners: <b>Abba's, Eli's</b>. <b>shoes</b> is just more than one."),
     B("Shmuli held Abba's pans.", 'Build it. Pick the right tiles.', "The pans belong to Abba: <b>Abba's pans</b>.", ['Abbas', "pan's"], { show: S('Shmuli held ___ ___. (Abba owns the pans.)') }),
     P('Which word needs a mark?', '<b>Hop ate Shmulis carrots.</b>', ['Hop', 'carrots', 'Shmulis'], 2, "The carrots belong to Shmuli: <b>Shmuli's</b>.")

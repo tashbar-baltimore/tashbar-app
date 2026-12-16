@@ -21,8 +21,10 @@ warm: [ ['unlock', 'Abba will unlock the shul.'], ['refill', 'Refill my cup, ple
 review: [ ['scratch', 'The cat can scratch you.'], ['sheet', 'Take a clean sheet.'] ],
 heart: [ ['which', 'Which one is yours?'], ['enough', 'We have enough food.'], ['laugh', 'That joke made me laugh.'] ],
 sortSay: 'Sort by the digraph.', sortHint: 'One short vowel letter, then /ch/? Usually tch.',
-hook: { label: 'Challah day', title: 'Mendy baked challah in the <em>kitchen</em>.', pic: '/pics/core-math-meas0404-today.webp', alt: 'A boy kneads challah dough in a kitchen under a clock',
- lines: ['He had to <b>stretch</b> the dough.', 'Zeidy said, \u201cDon\u2019t <b>touch</b> the hot oven!\u201d', 'kitchen, stretch, touch: one /ch/ sound, two spellings.'] },
+hook: { label: 'Challah day', title: 'Two ways to spell /ch/.', pic: '/pics/core-math-meas0404-today.webp', alt: 'A boy kneads challah dough in a kitchen under a clock',
+ pair: [ { text: 'Mendy baked in the <b>kitchen</b>.', pic: '/pics/ws-w-kitchen.webp', alt: 'A cozy kitchen with a stove and table, no people' },
+         { text: 'The <b>torch</b> is bright.', pic: '/pics/ws-w-torch.webp', alt: 'A burning wooden torch' } ],
+ point: 'Right after a short vowel, /ch/ is often tch: kitchen. After a consonant, it is ch: torch.' },
 hookb: { kind: 'pick', say: 'Which word ends with tch?', show: '<p class="spsent">tch often comes right after a short vowel.</p>', opts: ['snatch', 'reach'], right: 0, n: 'snatch',
  why: '<b>snatch</b>: short a, then tch.', pay: 'Short vowel, then tch!' },
 teach: [

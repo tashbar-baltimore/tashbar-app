@@ -21,8 +21,10 @@ warm: [ ['eight', 'Chanukah has eight nights.'], ['tray', 'Put it on the tray.']
 review: [ ['drain', 'The water went down the drain.'], ['build', 'Let’s build a sukkah.'] ],
 heart: [ ['people', 'Many people came.'], ['police', 'The police helped us.'], ['ski', 'Can you ski?'] ],
 sortSay: 'Sort by the long e spelling.', sortHint: 'Tap 🔊. ee, ea, e_e or ey?',
-hook: { label: 'Sweet honey', title: 'Bees make sweet <em>honey</em>.', pic: '/pics/bees-on-flower-pollen.webp', alt: 'Two honey bees on a white flower',
- lines: ['They fly in the <b>evening</b> sun.', 'They <b>sleep</b> in the hive.', 'honey, evening, sleep: all say long e!'] },
+hook: { label: 'Sweet honey', title: 'Long e, many ways.', pic: '/pics/bees-on-flower-pollen.webp', alt: 'Two honey bees on a white flower',
+ pair: [ { text: 'Bees make sweet <b>honey</b>.', pic: '/pics/ws-w-honey.webp', alt: 'A jar of honey with a wooden dipper' },
+         { text: 'A <b>bee</b> sat on a flower.', pic: '/pics/ws-w-bee.webp', alt: 'A honeybee on a flower' } ],
+ point: 'Honey and bee both say long e. Long e can be spelled ey, ee, ea or e_e.' },
 hookb: { kind: 'pick', say: 'Which word ends with long e?', show: '<p class="spsent">Long e says its name: e, like <b>bee</b>.</p>', opts: ['honey', 'hen'], right: 0, n: 'honey',
  why: '<b>honey</b>: h · o · n · ey. Here ey at the end says long e.', pay: 'ey can say long e!' },
 teach: [

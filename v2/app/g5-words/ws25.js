@@ -22,8 +22,10 @@ warm: [ ['hopeless', 'Don’t give up; it is not hopeless.'], ['fearless', 'The 
 review: [ ['forgiveness', 'He asked for forgiveness.'], ['conclude', 'We conclude with a song.'] ],
 heart: [ ['ocean', 'The ocean is deep.'], ['cushion', 'Sit on the soft cushion.'] ],
 sortSay: 'Sort by how the ending is spelled.', sortHint: 'Tap 🔊. Think of the base word.',
-hook: { label: 'The sukkah', title: 'Abba and Yehuda build the sukkah.', pic: '/pics/core-c45-p-sukkah.webp', alt: 'A father and son build a sukkah at night',
- lines: ['Then they <b>decorate</b> it.', 'decorate: drop the e, add ion.', 'Each thing they hang is a <b>decoration</b>.'] },
+hook: { label: 'The sukkah', title: 'Adding ion.', pic: '/pics/core-c45-p-sukkah.webp', alt: 'A father and son build a sukkah at night',
+ pair: [ { text: 'They <b>decorate</b> the sukkah.' },
+         { text: 'Each thing they hang is a <b>decoration</b>.' } ],
+ point: 'Decorate ends in e. Drop the e, then add ion: decoration.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We hung a new ___ in the sukkah.</p>', opts: ['decorateion', 'decoration'], right: 1, n: 'decoration',
  why: 'decorate: drop the e, add ion. <b>decoration</b>.', pay: 'decoration!' },
 teach: [

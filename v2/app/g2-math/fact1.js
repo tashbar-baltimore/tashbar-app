@@ -1,7 +1,7 @@
 /* v2/app/g2-math/fact1.js: Level 2 Math, add facts to 20: pick the fast way (MATH.OPS.L03.03, the Grade 2 gap row "Facts: count on, doubles, make a ten").
    I can pick a fast way to add facts to 20. Builds on Level 1: doubles and doubles + 1 (g1-math/dbl), count on (g1-math/cback) and make a ten (g1-math/ten).
    Level 1 taught each way on its own; here he CHOOSES the way and uses it, so he gets fast and sure. One right way per item:
-   count on = one number is 1, 2 or 3 (the other 5 or more); double = the same number; double + 1 = next-door numbers; make a ten = 8 or 9 with 4 to 7.
+   count on = one number is 1, 2 or 3 (the other 5 to 7, never a sum of 10); double = the same number; double + 1 = next-door numbers; make a ten = 8 or 9 with 4 to 7.
    Story: the crew builds a craft-stick bridge and counts sticks for each part. Game half: The Sky Bridges C1, A2, A4, A3, A1, A5, A6 (games/half.js). */
 (function () {
   var R = PV.rnd, FR = G1M.frames, BG = G1M.big;
@@ -15,7 +15,7 @@
   var WAYS = ['Count on', 'Double', 'Double + 1', 'Make a ten'], K = { on: 0, dbl: 1, near: 2, ten: 3 };
   /* a fact of one kind, in either order */
   var fact = function (k) { var a, b;
-    if (k === 'on') { a = R(5, 9); b = R(1, 3); }
+    if (k === 'on') { do { a = R(5, 7); b = R(1, 3); } while (a + b === 10); }   /* never 8 or 9 (make a ten is as fast) and never a ten fact */
     else if (k === 'dbl') { a = R(3, 9); b = a; }
     else if (k === 'near') { a = R(4, 8); b = a + 1; }
     else { a = R(8, 9); b = R(4, a === 9 ? 7 : 6); }
@@ -90,7 +90,7 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.ten(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five planks, five ways: each fact he names the way for, then adds */
-  var PL = [[[9, 3], 'on'], [[6, 6], 'dbl'], [[7, 8], 'near'], [[9, 6], 'ten'], [[5, 8], 'ten']], pi = 0, pst = 0;
+  var PL = [[[2, 7], 'on'], [[6, 6], 'dbl'], [[7, 8], 'near'], [[9, 6], 'ten'], [[5, 8], 'ten']], pi = 0, pst = 0;
   S.push({ id: 'big', sec: 'build', label: 'Build the bridge', run: function bigRun(sc) {
     var pl = PL[pi], p = pl[0], k = pl[1], hd = G4.bigHead(BPIC[pi][0], BPIC[pi][1], 'Plank ' + (pi + 1) + ' of 5.'); window.__big = { ask: true }; STAGE.item();
     if (pst === 0) {
