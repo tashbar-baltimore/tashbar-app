@@ -16,7 +16,7 @@ SENT: {
  dentist: 'The ___ checked my teeth.', fifteen: 'Ten plus five is ___.', submit: 'Please ___ your work on time.', mustang: 'A ___ is a wild horse.', absent: 'Two boys were ___ today.', empire: 'Rome was a huge ___.', culture: 'Every people has its own ___.', excite: 'The trip will ___ the boys.', fragment: 'I found a ___ of an old plate.', vulture: 'A ___ circled over the desert.', pigment: 'Paint gets its color from ___.'
 },
 CLUE: { summon: 'to call someone to come', mustang: 'a wild horse', empire: 'many lands under one ruler', fragment: 'a broken piece', pigment: 'what gives something its color', gallop: 'to run fast, like a horse', kennel: 'a house for a dog' },
-RHY: [ ['hollow', ['follow', 'swallow'], ['yellow', 'kennel']], ['valley', ['alley', 'rally'], ['volley', 'empire']], ['blizzard', ['wizard', 'lizard'], ['buzzard', 'dentist']], ['submit', ['commit', 'permit'], ['summon', 'absent']], ['excite', ['invite', 'ignite'], ['exit', 'culture']] ],
+RHY: [ ['hollow', ['follow', 'swallow'], ['hill', 'kennel']], ['valley', ['alley', 'rally'], ['bully', 'empire']], ['blizzard', ['wizard', 'lizard'], ['buzzard', 'dentist']], ['submit', ['commit', 'permit'], ['summon', 'absent']], ['excite', ['invite', 'ignite'], ['exit', 'culture']] ],
 warm: [ ['shouldn’t', 'You shouldn’t run inside.'], ['we’re', 'We’re late!'] ],
 review: [ ['clammy', 'My hands felt clammy.'], ['hammock', 'Zeidy rests in a hammock.'] ],
 heart: [ ['won’t', 'I won’t forget.'], ['didn’t', 'We didn’t hear it.'], ['they’re', 'They’re here!'] ],

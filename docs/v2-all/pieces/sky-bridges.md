@@ -41,7 +41,16 @@ times 12 = times 10 plus 2 groups; times tens = the small fact, then the 0; divi
   at 390x844; MT at 1366x768; G6 1,004 random taps in 300 s at CPU 4x, no errors, still plays after. Looked as a boy: MT question and a
   long and a short miss (planks per ten, red extras, hollows, the WHY dots in tens), DZ miss on a phone, the 7-chapter map at both sizes
   (chapter 1 now has 8 islands: crowded, names cut, still readable).
-- **Not yet a level:** L04.07 share or make groups (div1), L03.12 Grade 2 equal groups x2, x5, x10, L05.04 times as many, L05.11 factors.
+- **Second batch (same day, HoS: "go ahead with the missing"):** 36 levels, 1,659 facts. Grade 2, before Times 0 and 1: R1 Rows of
+  chairs (L03.04), E1 Equal groups of 2, 5, 10 (L03.12), H1 Fair shares (L03.13). Grade 3: D0 Share or make groups (L04.07), before D1.
+  Grade 4, chapter 7 after DZ: TA Times as many (L05.04; the card says "3 times as many as 7", the beam's groups are the bar model), FP
+  Factor pairs (L05.11; "24 = 6 × ?", numbers with at least three factors). Each has its own card words, steps, example and WHY line.
+- **Checked (second batch):** `G6=1 node v2/tests/sky-bridges.js` all green (now also plays H1 at 390x844 and TA at 1366x768); G6 908
+  random taps in 300 s at CPU 4x. G6 first found a real bug: a walk from the old road could land after a new road began and wipe its gap
+  (then an answer crashed); a new road now cancels the old road's walk and beam. Looked as a boy: TA, H1, FP, R1; word cards now wrap
+  smaller so "Share 8 into 2 groups" and "6 times as many as 7" fit a phone; a factor-pair WHY says "36 = 9 × 4".
+- **Not a Sky Bridges level (written in the map):** L03.11 odd and even, L04.10 find the pattern rule: neither answer is a length of
+  planks, so the lesson is the whole job (or another family's game). Prime and composite (part of L05.11) stay in the lesson too.
 
 ## Part two of every core skill (G00): coverage (before seat 2G2)
 | Skill (rung) | Levels | Its 2.0 lesson |
