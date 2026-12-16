@@ -1,0 +1,383 @@
+{
+ "batch": "GRAM-G2-FIX (re-review of grammar g2-1 to g2-10 after 3L's fixes, commit 4ddc574c)",
+ "reviewer": "independent (seat REV3, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons or fixes)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "supersedes": [
+  "grammar-g2.json"
+ ],
+ "how": "Read the fix diff (acebf3e4..4ddc574c) line by line, then read g2-7 and g2-8 in full and the changed parts of g2-1, 3, 4, 5, 10; tested every rule they teach against 5 or more words (nouns: Eli, Abba, happy, ran, quickly; plurals: box, fox, peach, bench, lunch, bus, glass, dish, baby, leaf, man, horse, stomach; predicates: Eli can come in, Zeidy will eat, Zeidy was very happy). Played all ten with the test kit to Done at 1366 (3 stars) and 390 with misses (2 stars): 20 OK, 0 fails. Looked at g2-4's first screen (Builds on shown), its Lesson 1 warm-up at 390, its Done (4 lines) and g2-8's -es rule at 390.",
+ "lessons": {
+  "grammar/g2-1": {
+   "reviewer": "independent (seat REV3, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "builds says 'Level 1: ...' and 'Builds on' shows on the first screen (gr-unit passes builds)",
+    "Done shows his 4 lines; the test expects 4: passes"
+   ],
+   "answers": "Rechecked every changed item by hand (see fixes_checked) and every g2-5 line that says where the predicate starts. The other items are unchanged since REV1 checked every answer (grammar-g2.json, no wrong answer besides the g2-3 why now fixed). No wrong answer.",
+   "missing": [
+    "Pictures 3 (as REV1): practice screens are words and tiles on cream; the story picture is a small thumbnail there."
+   ],
+   "change": [],
+   "upgrade": [
+    "The sukkah story pictures carry the lesson; a picture on the practice screens (not only the hook and the note) would pull him in more."
+   ]
+  },
+  "grammar/g2-2": {
+   "reviewer": "independent (seat REV3, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "'Builds on: Lesson 1: sentences and fragments' shown",
+    "Done product 4: passes"
+   ],
+   "answers": "Rechecked every changed item by hand (see fixes_checked) and every g2-5 line that says where the predicate starts. The other items are unchanged since REV1 checked every answer (grammar-g2.json, no wrong answer besides the g2-3 why now fixed). No wrong answer.",
+   "missing": [
+    "Pictures 3 (as REV1): practice screens are words and tiles on cream; the story picture is a small thumbnail there."
+   ],
+   "change": [],
+   "upgrade": [
+    "The sukkah story pictures carry the lesson; a picture on the practice screens (not only the hook and the note) would pull him in more."
+   ]
+  },
+  "grammar/g2-3": {
+   "reviewer": "independent (seat REV3, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "check last sort why: 'Commands: Open the door. Sweep the floor.' (the cards in the question): fixed",
+    "Builds on shown; product 4"
+   ],
+   "answers": "Rechecked every changed item by hand (see fixes_checked) and every g2-5 line that says where the predicate starts. The other items are unchanged since REV1 checked every answer (grammar-g2.json, no wrong answer besides the g2-3 why now fixed). No wrong answer.",
+   "missing": [
+    "Pictures 3 (as REV1): practice screens are words and tiles on cream; the story picture is a small thumbnail there."
+   ],
+   "change": [],
+   "upgrade": [
+    "The sukkah story pictures carry the lesson; a picture on the practice screens (not only the hook and the note) would pull him in more."
+   ]
+  },
+  "grammar/g2-4": {
+   "reviewer": "independent (seat REV3, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "warm-ups now from Lesson 1 as builds says (sort sentence or fragment; fix 'Carried the soup.' by adding who)",
+    "teach 3 says 'the telling part', not 'predicate' (taught in Lesson 5)",
+    "Builds on shown; product 4"
+   ],
+   "answers": "Rechecked every changed item by hand (see fixes_checked) and every g2-5 line that says where the predicate starts. The other items are unchanged since REV1 checked every answer (grammar-g2.json, no wrong answer besides the g2-3 why now fixed). No wrong answer.",
+   "missing": [
+    "Pictures 3 (as REV1): practice screens are words and tiles on cream; the story picture is a small thumbnail there."
+   ],
+   "change": [
+    "Still open from REV1 (an upgrade, not a must): Level 1 practice is 3 plain 'Who is the subject?' picks; one tap-in-the-sentence item would make him think more."
+   ],
+   "upgrade": [
+    "The sukkah story pictures carry the lesson; a picture on the practice screens (not only the hook and the note) would pull him in more."
+   ]
+  },
+  "grammar/g2-5": {
+   "reviewer": "independent (seat REV3, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "teach 2 'The predicate usually starts with the action word' and its end line: true now (Eli can come in; Zeidy will eat); every item that still says 'starts there' is a sentence where it does",
+    "Builds on shown; product 4"
+   ],
+   "answers": "Rechecked every changed item by hand (see fixes_checked) and every g2-5 line that says where the predicate starts. The other items are unchanged since REV1 checked every answer (grammar-g2.json, no wrong answer besides the g2-3 why now fixed). No wrong answer.",
+   "missing": [
+    "Pictures 3 (as REV1): practice screens are words and tiles on cream; the story picture is a small thumbnail there."
+   ],
+   "change": [
+    "Still open from REV1 (an upgrade): Level 1 practice is 3 plain 'Which is the action word?' picks; a tap-in-the-sentence item is stronger."
+   ],
+   "upgrade": [
+    "The sukkah story pictures carry the lesson; a picture on the practice screens (not only the hook and the note) would pull him in more."
+   ]
+  },
+  "grammar/g2-6": {
+   "reviewer": "independent (seat REV3, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "Builds on shown; product 4 (no other change)"
+   ],
+   "answers": "Rechecked every changed item by hand (see fixes_checked) and every g2-5 line that says where the predicate starts. The other items are unchanged since REV1 checked every answer (grammar-g2.json, no wrong answer besides the g2-3 why now fixed). No wrong answer.",
+   "missing": [
+    "Pictures 3 (as REV1): practice screens are words and tiles on cream; the story picture is a small thumbnail there."
+   ],
+   "change": [],
+   "upgrade": [
+    "Show the two sentences sliding together into one (the repeated part fading) on the build screens: he would see the join, not only read it."
+   ]
+  },
+  "grammar/g2-7": {
+   "reviewer": "independent (seat REV3, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "teach 2 end 'Most nouns can have the or a in front. Names are nouns too.': true (Eli, Abba, Zeidy are names; it no longer says every word after the is a noun, so 'the happy boys' does not break it)",
+    "Builds on shown; product 4"
+   ],
+   "answers": "Read every item of the lesson data again (warm, teach word indexes, we, L1-L3, big steps, oops, mixed, check): every tap target is in its sentence, every sort card fits one bin only, every pick has one right choice, every build's decoy tiles cannot make a second right sentence. No wrong answer.",
+   "missing": [
+    "Pictures 3 (as REV1): practice screens are words and tiles on cream; the story picture is a small thumbnail there."
+   ],
+   "change": [],
+   "upgrade": [
+    "Let him sort the words of one sentence from the stand sign into person, place and thing boxes he drags to the picture."
+   ]
+  },
+  "grammar/g2-8": {
+   "reviewer": "independent (seat REV3, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "teach 2 end 'Ends in x or ch? Add -es. You hear an extra beat.' and teach 3 'Ends in s, x, z, ch or sh? Add -es. Most other nouns add -s.': true for box, fox, peach, bench, lunch, bus, glass, dish, brush, wish; 'most' covers baby, leaf, man; the beat is no longer the test, so horse, house, page do not break it",
+    "Builds on shown; product 4"
+   ],
+   "answers": "Read every item of the lesson data again (warm, teach word indexes, we, L1-L3, big steps, oops, mixed, check): every tap target is in its sentence, every sort card fits one bin only, every pick has one right choice, every build's decoy tiles cannot make a second right sentence. No wrong answer.",
+   "missing": [
+    "Small: 'Ends in ch? Add -es' breaks on stomach (stomachs: the ch says /k/). Rare at Level 2; no item uses it.",
+    "Pictures 3 (as REV1): practice screens are words and tiles on cream; the story picture is a small thumbnail there."
+   ],
+   "change": [
+    "Optional: 'ch that says /ch/' if a later lesson adds stomach."
+   ],
+   "upgrade": [
+    "Show one plum turning into a pile of plums as the -s snaps on, and a box splitting into boxes as -es snaps on."
+   ]
+  },
+  "grammar/g2-9": {
+   "reviewer": "independent (seat REV3, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "Builds on shown; product 4 (no other change)"
+   ],
+   "answers": "Rechecked every changed item by hand (see fixes_checked) and every g2-5 line that says where the predicate starts. The other items are unchanged since REV1 checked every answer (grammar-g2.json, no wrong answer besides the g2-3 why now fixed). No wrong answer.",
+   "missing": [
+    "Pictures 3 (as REV1): practice screens are words and tiles on cream; the story picture is a small thumbnail there."
+   ],
+   "change": [],
+   "upgrade": [
+    "A real calendar page where he taps the day, the month and the holiday to give them capitals."
+   ]
+  },
+  "grammar/g2-10": {
+   "reviewer": "independent (seat REV3, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "big task first why names the right forms: 'Right: teeth, children, men.'",
+    "Builds on shown; product 4"
+   ],
+   "answers": "Rechecked every changed item by hand (see fixes_checked) and every g2-5 line that says where the predicate starts. The other items are unchanged since REV1 checked every answer (grammar-g2.json, no wrong answer besides the g2-3 why now fixed). No wrong answer.",
+   "missing": [
+    "Pictures 3 (as REV1): practice screens are words and tiles on cream; the story picture is a small thumbnail there."
+   ],
+   "change": [],
+   "upgrade": [
+    "Pictures of one and many (one goose, three geese; one sheep, three sheep) on the sort cards would help the weakest reader."
+   ]
+  }
+ },
+ "three_changes": [
+  "Nothing blocks: every REV1 point is fixed and every answer is right.",
+  "Pictures stay 3: a story picture on practice screens would help (art, not a must).",
+  "Upgrades left from REV1: a tap-in-the-sentence item in g2-4 and g2-5 Level 1."
+ ]
+}

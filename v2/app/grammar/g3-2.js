@@ -6,7 +6,7 @@
    To turn a statement with a helper word into a question: move the helper word to the front and end with a question mark.
    Builds on: Lesson 1 (fixing fragments). Engine: gr-unit.js. Story: Shmuli's cake for Zeidy (g1-cake pages). Seat 3L2 (Level 3). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
-var TQ = ['Statement (tells)', 'Question (asks)'], EM = ['a period ( . )', 'a question mark ( ? )'], MS = ['the subject (who or what)', 'the predicate (what happened)'];
+var TQ = ['Statement (tells)', 'Question (asks)'], EM = ['.', '?'], MS = ['Who or what (the subject)', 'What happened (predicate)'];
 var st = function (s) { return '<p class="spsent">Statement: <b>' + s + '</b></p>'; }, sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
 var Q = 'Make it a question. Build it.';
 GRU({
@@ -36,7 +36,7 @@ GRU({
   ],
   we: [
     P('Does it tell or ask?', sh('Hop sat in the sack'), ['It tells: a statement.', 'It asks: a question.'], 0, 'It tells where Hop sat. A statement ends with a period.', { hint: 'Read it. Does it ask something?' }),
-    W('Which end mark? Who\'s right?', sh('Where did Hop go ___'), ['Dovid', 'It needs a period.'], ['Avi', 'It needs a question mark.'], 1, 'It asks where Hop went. It needs a question mark: <b>Where did Hop go?</b>', { hint: 'Does it ask?', pay: 'Avi is right!' }),
+    W('Which end mark? Who\'s right?', sh('Where did Hop go ___'), ['Dovid', 'It needs a period at the end.'], ['Avi', 'It needs a question mark.'], 1, 'It asks where Hop went. It needs a question mark: <b>Where did Hop go?</b>', { hint: 'Does it ask?', pay: 'Avi is right!' }),
     B('Is the oven hot?', Q, 'Move <b>is</b> to the front. End with a question mark.', ['.'], { show: st('The oven is hot.'), hint: 'Move the helper word first.' }),
     P('Which one is a question?', '', ['Abba asked who ate the cake.', 'Who ate the cake?'], 1, '<b>Abba asked who ate the cake.</b> tells what Abba did: a statement. <b>Who ate the cake?</b> asks.', { hint: 'Which one asks you something?' })
   ],

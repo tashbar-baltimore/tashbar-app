@@ -80,3 +80,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - MATH-G6 review fixed: a Grade 5 order-of-operations item could have a negative answer (now never); the 10-place chart stays on one line with the words above it; long typed answers fit a phone.
 - Grade 5 Math batch 6 passed review (MATH-G6-FIX): billions and powers of ten, multiplying by 2 digits, dividing by tens, long division by 2 digits, order of operations now meet every rule (g5-math pv6a, mul6, div6a, div6b, ord6).
 - Waits on 2L: some practice picks always have the right number in the middle, and one always answers '× first' (scored 3, not blocking; listed on the math card).
+- Level 2 grammar passed review (GRAM-G2-FIX): sentences and fragments, the four kinds of sentences, subjects, predicates, joining with and, nouns, plurals, and the rest of grammar g2-1 to g2-10 now meet every rule.
+- Waits on art: a story picture on the grammar practice screens (pictures scored 3, not blocking).

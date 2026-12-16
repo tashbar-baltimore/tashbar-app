@@ -5,6 +5,8 @@
 ## Done
 - REV1's GRAM-G2 notes, every point fixed (see the GRAM-G2-FIX line in LANES review queue). Test: all 10 lessons Done at 1366 and 390, 0 fails. Audit: g2-6, 9, 10 MEET THE RULES; g2-1-5, 7, 8 wait only on the re-review (old scores 1-2).
 
+- Reviewed MATH-G3-FRAC-FIX (2L's work) while waiting: 10 Pass, `docs/v2-gallery/reviews/math-g3-frac-fix-3l.json`; MISTAKES 32 added.
+
 ## Level split
 As written in `core-grammar.md` "Level split": 3L Level 2 and the maker `gr-unit.js`; 3L2 Level 3; 3L3 Level 4 then 5. Level 6: whoever finishes first writes it in the card first.
 

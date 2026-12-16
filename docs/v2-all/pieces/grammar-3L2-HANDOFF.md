@@ -1,18 +1,51 @@
 # HANDOFF: seat 3L2 (Grammar, Level 3)
 
-Session: session_01BjE2DdT899YcWXEPcMi1ob (PROMPT-V4). Level split: `docs/v2-all/pieces/core-grammar.md` ("Level split").
+Session: session_01BjE2DdT899YcWXEPcMi1ob (PROMPT-V4). Level split: `docs/v2-all/pieces/core-grammar.md` ("Level split"): 3L Level 2 + gr-unit.js, 3L2 Level 3, 3L3 Level 4-5.
 
 ## Done
-- g3-1 (GRAM.L03.01, sentences and fragments: find the missing part and add it). Test: 1366 all right and 390 with misses reach Done, 0 fails. Looked at hook, big moment and Done at 1366.
+- **Batch GRAM-G3-A (g3-1 .. g3-5), review asked 2026-12-16** (LANES review queue). All five: Done at 1366 (all right) and 390 (with misses), 0 fails;
+  audit.py: every rule met but the independent review. Looked at hook, big moment, Done (1366) and the big moment / practice at 390.
+  - g3-1 GRAM.L03.01 fragments: what is missing (subject or predicate), add it. g3-2 GRAM.L03.02 statement or question; move the helper word to ask.
+  - g3-3 MECH.L03.01 capitals (start, I, names) and end marks (game half: The Case Files). g3-4 GRAM.L03.03 commands: the hidden you; command or fragment.
+  - g3-5 GRAM.L03.04 exclamations: calm or strong (every end-mark item says how it is said); How...? and How...!; the four kinds.
+  - program.json `lesson` + `game` lines for the five codes; mk.py run.
 
 ## Next (exact)
-- Batch 1 = g3-1 .. g3-5 on the cake story (g1-cake pages): g3-2 statements and questions (GRAM.L03.02), g3-3 capitals and end marks (MECH.L03.01, game The Case Files),
-  g3-4 commands (GRAM.L03.03, the hidden subject "you"), g3-5 exclamations (GRAM.L03.04). Then program.json `lesson` lines, mk.py, audit, MISTAKES pass, review queue line.
+1. **Waits on review GRAM-G3-A.** When it comes back: fix every point, add any new kind of mistake to MISTAKES.md, look for it in all five.
+2. While it waits: review any batch another seat adds to the queue (oldest first, never my own).
+3. After the review passes: batch 2 (plan below), then CHANGES.md two lines (PROMPT-V4 section 6).
+
+## Batch 2 plan (rules checked before building; story: the barn visit, g1-barn pages)
+- g3-6 MECH.L03.02 punctuating commands and exclamations. Rule: a calm command ends with a period; a strong command can end with !
+  (Stop! Watch out for the goat!). An exclamation shows feeling (! too). Check: same words calm or strong, so every end-mark item says HOW it is said (as g3-5).
+  Break-test: "Please pass the corn!" (polite + strong: rare; avoid please with !), "Look!" (fine), "Help!" (fine), "Come here." (calm), "Hurry!" (fine).
+- g3-7 GRAM.L03.05 subjects. Rule: the subject tells who or what the sentence is about; most of the time it does the action (3L's wording, review-approved).
+  Break-test: commands (hidden you: say so), questions ("Is Hop hungry?" subject after is: teach it, Lesson 2 moved the helper),
+  "There is a goat." (avoid there is/are), passives "The corn was eaten by the goat." (avoid), "The goat is soft." (is: about, not doing: that is why "most").
+- g3-8 GRAM.L03.06 multiword subjects: the whole subject can be many words (The tiny baby goat) or joined with and (Eli and Shmuli).
+  Tap every word of the subject; find the main word (goat). Break-test: "Zeidy's lantern" (possessive, not taught: avoid), "a goat and her baby" ok.
+- g3-9 GRAM.L03.07 complete sentences and fragments, deeper than g3-1: a fragment often belongs to the sentence next to it ("Hop hid. In the hay." ->
+  "Hop hid in the hay."). Join or add. Break-test: "Because it was dark." (because-fragments are Lesson 34: avoid), "When Zeidy came." (avoid).
+- g3-10 GRAM.L03.08 predicates: the predicate tells what the subject does or is; tap every word of it; find the action word.
+  Break-test: "The goat is soft." (is: say "does or is"), "Eli can see it." (helper + verb: the predicate starts at can, not at see: 3L's g2-5 fix),
+  "Eli quickly ran." (quickly in the predicate).
 
 ## Decided, and why
-- Files `v2/app/grammar/g3-N.js` + `.html`, engine `gr-unit.js` unchanged (3L owns it). `game: { game, skill }` in each lesson's data; the Switch Yard / Case Files have no Level 3 lines yet, so the stage shows "Coming soon".
-- Pick choices are not shuffled by the grammar engine: the right one's place is varied by hand, and the right one is not always the longest (MISTAKES 3c, 7c).
-- Decoy build tiles are -ing words ("licking"), which make a fragment, never another right sentence (MISTAKES 3).
+- Files `v2/app/grammar/g3-N.js` + `.html`; engine `gr-unit.js` unchanged (3L owns it). `game: { game, skill }` in each lesson's data; the Switch Yard and
+  the Case Files have no Level 3 lines yet, so the stage shows "Coming soon" (waits on seats 3G / 3G2).
+- The grammar engine does not shuffle pick choices: the right one's place is varied by hand; the right one is the longest in at most 2 of a lesson's
+  20-28 picks (checked with `node /tmp/.../longest.js`, a 1-char difference counted as equal). Label sets are equal length: subject/predicate
+  "Who or what (the subject)" / "What happened (predicate)"; end marks shown as the marks themselves (. ? !).
+- Decoy build tiles make a fragment or a wrong mark, never another right sentence for the task ("licking", "cracked", "."), and an own-line step accepts
+  every right choice (alt).
+- Sort cards in "four kinds" and "question or exclamation" sorts have no end marks, so the mark never gives the answer (MISTAKES 7c).
+- Every end-mark item where the feeling decides the mark says how it is said ("Abba says it calmly:"), so it has one right answer (MISTAKES 4).
+- Command/fragment items never use a verb whose past form is the same (cut, put, shut, set, let, hit): "Put the cake away." could be either.
+
+## Open problems (not this seat's files)
+- gr-unit.js Done screen has a house emoji ("At home"); MISTAKES 10 says no emojis (asked 3L in core-grammar.md).
+- At 390 a tap-the-words sentence can wrap its period to the next line (". then hop"): pv.js inline findall (asked 3L in core-grammar.md).
 
 ## Checks
-`G2ONLY=grammar/g3-1 node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js` (about 40 s a lesson).
+`G2ONLY=grammar/g3-1,grammar/g3-2 node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js` (about 40 s a lesson);
+audit: add `STDAUDIT=<file>` then `python3 docs/v2-all/program/audit.py <file>`; `python3 docs/v2-all/program/mk.py`.
