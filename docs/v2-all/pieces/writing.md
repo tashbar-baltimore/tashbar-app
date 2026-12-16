@@ -10,3 +10,5 @@
 - **Open questions:** none.
 - **Reviews:** `docs/v2-gallery/reading-stage/stage/reviews/W-0001.json`, `W-0002.json` (fresh reviewers; W-0002 scored 4).
 - **Next:** G3 WRIT.PARA.L04.03 (paragraph) the same way; then move all writing lessons onto the shared core.
+
+- **Note from FIX3 (rule 14, 2026-12-16):** capitals: every line he reads starts with a capital (the small starts in W-0001 are sentence pieces he builds: fine). One screen to look at: W-0001's `tip` compares "too small" and "too big" as two more rows in a list of four. Rule 14 wants things compared side by side, each with its example: e.g. two cards under the umbrella picture, "Too small: Avrumi writes the headline. (The pictures and staples get wet.)" beside "Too big: Avrumi runs the bakery. (He does not.)", and "A topic sentence covers every detail" in its own point box. The 2.0 stage has the layout (`.hpair` / `.hpoint`, or `PV.pair(items, point)` in `v2/app/stage/pv.js`).
