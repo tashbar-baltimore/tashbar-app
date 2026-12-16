@@ -11,7 +11,14 @@ module.exports = async function (browser) {
   const bank = g => { if (banks[g]) return banks[g]; const w = {}; const f = path.join(APP, 'games', g, 'bank.js');
     if (!fs.existsSync(f)) return null; ['ws-bank.js'].forEach(x => { const e = path.join(APP, 'games', g, x); if (fs.existsSync(e)) new Function('window', fs.readFileSync(e, 'utf8'))(w); });   /* Snowline's Word Study levels */
     new Function('window', fs.readFileSync(f, 'utf8'))(w); return (banks[g] = Object.values(w).find(v => v && v.levels)); };
-  const bad = [];
+  const bad = [], GAMES = win.HALF.games || {};
+  /* every game folder with a bank, so a built lesson whose rung is ready is caught even before its first line in HALF.map */
+  fs.readdirSync(path.join(APP, 'games')).forEach(g => { if (fs.existsSync(path.join(APP, 'games', g, 'bank.js')) && GAMES[g]) bank(g); });
+  /* a game named in HALF.map must hand back ('half-done'), or be marked back: false (then its lines show "Coming soon"): it must never trap him */
+  [...new Set(Object.values(MAP).map(h => h.game))].forEach(g => { const f = path.join(APP, 'games', g, 'game.js');
+    const back = fs.existsSync(f) && /half-done/.test(fs.readFileSync(f, 'utf8'));
+    if (!back && !(GAMES[g] && GAMES[g].back === false)) bad.push(g + ': never posts half-done, so a boy could not get back to the lesson (mark it back: false in HALF.games until it does)');
+    if (back && GAMES[g] && GAMES[g].back === false) bad.push(g + ': now posts half-done; remove back: false in HALF.games so its lessons open it'); });
   Object.keys(MAP).forEach(k => { const h = MAP[k], B = bank(h.game);
     if (!fs.existsSync(path.join(APP, k + '.html'))) bad.push(k + ': no lesson page');
     else if (!/games\/half\.js|stage\/pv\.js/.test(fs.readFileSync(path.join(APP, k + '.html'), 'utf8'))) bad.push(k + ': the lesson page loads neither games/half.js nor the stage (stage/pv.js loads it)');
@@ -22,8 +29,14 @@ module.exports = async function (browser) {
   Object.keys(banks).forEach(g => { const have = new Set(Object.values(MAP).filter(h => h.game === g).map(h => h.skill));
     banks[g].levels.forEach(l => { if (have.has(l.skill)) return;
       const built = Object.keys(PLAN).filter(k => PLAN[k].game === g && PLAN[k].skill === l.skill);
-      if (built.length) bad.push(g + ' ' + l.id + ': its rung ' + l.skill + ' is ready and its lesson ' + built[0] + ' is built, but HALF.map does not name it');
+      if (built.length && !(GAMES[g] && GAMES[g].back === false)) bad.push(g + ' ' + l.id + ': its rung ' + l.skill + ' is ready and its lesson ' + built[0] + ' is built, but HALF.map does not name it');
       else waiting.push(g + ' ' + l.id); }); });
+  /* built lessons the map gives no game (no game in program.json, or not in it at all): listed for the map's owner, not a fail */
+  const nogame = [];
+  ['g2-math', 'g3-math', 'g4-math', 'g5-math', 'g2-words', 'g3-words', 'g4-words', 'g5-words', 'grammar'].forEach(d => { const dir = path.join(APP, d); if (!fs.existsSync(dir)) return;
+    fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== 'index.html').forEach(f => { const k = d + '/' + f.slice(0, -5);
+      if (!MAP[k] && !PLAN[k] && !/^(g\d-words|grammar)\//.test(k)) nogame.push(k); }); });
+  if (nogame.length) out.oks.push('Game half: ' + nogame.length + ' built lessons have no game in program.json yet, so they end with Finish (' + nogame.join(', ') + ')');
   if (waiting.length) out.oks.push('Handoff map: ' + waiting.length + ' game rungs wait for their lesson (' + waiting.slice(0, 8).join(', ') + (waiting.length > 8 ? ', ...' : '') + ')');
   if (bad.length) out.fails.push('Handoff map: ' + bad.slice(0, 6).join('; ')); else out.oks.push('Handoff map: ' + Object.keys(MAP).length + ' lessons, each with its game level; every built lesson of ' + Object.keys(banks).join(', ') + ' opens its ready rung');
   if (!browser) return out;
@@ -56,7 +69,7 @@ module.exports = async function (browser) {
       const go = () => { const b = document.querySelector('#next'); if (/new set/i.test(b.textContent)) { b.click(); setTimeout(go, 50); } else res(b.textContent); };
       setTimeout(go, 50);
     }));
-    if (label2 !== 'Finish') out.fails.push('Handoff ' + tag + ': a missed SHOW ME shows "' + label2 + '"; it must re-teach, not open the game');
+    if (label2 !== 'Finish') out.fails.push('Handoff ' + tag + ': a missed SHOW ME shows "' + label2 + '"; it must show Finish (1 star), not open the game');
     /* the real door: pass, tap the gold button, the yard opens over the lesson */
     await pg.evaluate(() => { window.__back = 0; const set = () => [1, 2, 3, 4, 5, 6].map(n => ({ say: 'q' + n, n: n })); PV.ask = (sc, it, k, cb) => cb(true, it, it.n); PV.check({ id: 'check' }, set, () => { window.__back++; }); });
     await pg.waitForFunction(() => /^On to/.test((document.querySelector('#next') || {}).textContent || ''));
@@ -81,12 +94,12 @@ module.exports = async function (browser) {
     if (await pg.$('.half-game')) out.fails.push('Handoff ' + tag + ': "Back to the lesson" did not close the game');
     else if (await pg.evaluate(() => window.__back) !== 1) out.fails.push('Handoff ' + tag + ': the lesson did not go on to Done after the game');
     if (errs.length) out.fails.push('Handoff ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
-    else out.oks.push('Handoff ' + tag + ': passed SHOW ME → "' + label + '" → the yard on B1 → 20 orders → "Back to the lesson" → Done; a missed SHOW ME re-teaches');
+    else out.oks.push('Handoff ' + tag + ': passed SHOW ME → "' + label + '" → the yard on B1 → 20 orders → "Back to the lesson" → Done; a missed SHOW ME shows Finish, not the game');
   } catch (e) { out.fails.push('Handoff ' + tag + ': ' + String(e).slice(0, 240)); }
   /* THE GAME HALF placeholder (seat BLEND): a lesson whose game level is not ready (it does not load games/half.js itself: the stage does)
      shows the game's name and picture and "Coming soon" after a passed SHOW ME, and Finish still ends with stars; a lesson that is the
      whole job ("none" in the map) goes straight to Finish. */
-  for (const [soon, want] of [['g4-words/ws3', 'Snowline'], ['g2-math/add1', 'The Builders’ Yard'], ['g2-math/num1', '']]) {
+  for (const [soon, want] of [['g4-words/ws3', 'Snowline'], ['g2-words/ws1', 'Snowline'], ['g2-math/add1', 'The Builders’ Yard'], ['g2-math/num1', '']]) {
     try {
       const p2 = await ctx.newPage(), e2 = []; p2.on('pageerror', e => e2.push(e.message));
       await p2.goto('http://v2.test/' + soon + '.html'); await p2.waitForFunction(() => window.PV && window.HALF && window.HALF_PLAN && document.querySelector('#next'), null, { timeout: 30000 });
@@ -105,6 +118,25 @@ module.exports = async function (browser) {
       await p2.close();
     } catch (e) { out.fails.push('Game half ' + soon + ': ' + String(e).slice(0, 200)); }
   }
+  /* a ready game from another family opens on its rung (grammar/g2-1 -> The Switch Yard), and the overlay's safety exit closes it and
+     hands back to the lesson even if the game never says 'half-done' */
+  try {
+    const p3 = await ctx.newPage(), e3 = []; p3.on('pageerror', e => e3.push(e.message));
+    await p3.goto('http://v2.test/grammar/g2-1.html'); await p3.waitForFunction(() => window.PV && window.HALF && window.HALF_PLAN && document.querySelector('#next'), null, { timeout: 30000 });
+    const lab = await p3.evaluate(() => new Promise(res => { window.__stars = null; PV.ask = (sc, it, k, cb) => cb(true, it, it.n);
+      PV.check({ id: 'check', sec: 'check', label: 'On your own' }, () => [1, 2, 3, 4, 5, 6].map(n => ({ say: 'q' + n, n: n })), st => { window.__stars = st; });
+      setTimeout(() => res(document.querySelector('#next').textContent), 100); }));
+    await p3.click('#next'); await p3.waitForSelector('.half-game iframe', { timeout: 5000 });
+    const src = await p3.evaluate(() => document.querySelector('.half-game iframe').getAttribute('src'));
+    if (lab !== 'On to The Switch Yard' || !/games\/switch-yard\/index\.html\?skill=GRAM\.L02\.01&from=lesson/.test(src)) out.fails.push('Game half grammar/g2-1: "' + lab + '" opened ' + src);
+    await p3.evaluate(() => { document.querySelector('.half-exit').hidden = false; });   /* the exit shows after 20 s unloaded or 6 minutes of play */
+    await p3.click('.half-exit'); await p3.waitForTimeout(200);
+    const st = await p3.evaluate(() => ({ open: !!document.querySelector('.half-game'), stars: window.__stars }));
+    if (st.open || st.stars !== 3) out.fails.push('Game half grammar/g2-1: the safety exit left ' + JSON.stringify(st));
+    else out.oks.push('Game half grammar/g2-1: "On to The Switch Yard" opens its rung GRAM.L02.01; the overlay\'s safety exit closes it → 3 stars');
+    if (e3.length) out.fails.push('Game half grammar/g2-1: page errors: ' + e3.slice(0, 2).join(' | '));
+    await p3.close();
+  } catch (e) { out.fails.push('Game half grammar/g2-1: ' + String(e).slice(0, 200)); }
   await ctx.close();
   return out;
 };

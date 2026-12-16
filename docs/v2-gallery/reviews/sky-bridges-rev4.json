@@ -1,0 +1,32 @@
+{
+ "id": "SKY-2G2 (The Sky Bridges 2.0, review 2)",
+ "reviewer": "independent (did not build it): session_01BjE2DZ2iqoc2VZDc1hhDvv, seat REV4",
+ "date": "2026-12-16",
+ "kind": "game",
+ "files": ["v2/app/games/sky-bridges/ (bank.js, help.js, game.js, world.js, sky.css, index.html)", "v2/tests/sky-bridges.js"],
+ "verdict": "Needs work",
+ "scores": {"look": 3, "correctness": 5, "excitement": 3, "fun": 3, "feel": 4, "skill_is_the_mechanic": 5, "handoff": 4, "never_repetitive": 3, "answers_per_minute": 4, "difficulty_fits": 4, "story_and_progress": 4, "struggling_boy": 4, "chromebook_speed": 4},
+ "broccoli_test": "Passed: the number he answers IS the beam's length, plank by plank; delete the skill and there is no game.",
+ "wrong": [],
+ "checked": [
+  "Every answer, worked from the spoken words alone (not from the game's own key): all 1,659 facts in 36 levels are right.",
+  "Every level asks only its own facts: Times 4 always has a 4, Times 3 a 3, ... Divide by 1, 2, 5, 10 only those divisors, Divide by 9 only 9, Add 8 and 9 always has an 8 or 9, Square facts only squares; Equal groups 2, 5, 10; Fair shares 2-5.",
+  "The 'How to do it' steps and WHY lines for a sample of every level (about 4 facts a level): every strategy is true and never says the answer (one wording slip each in A5 and MQ, below).",
+  "node v2/tests/sky-bridges.js: all 9 checks pass (bank, map, A2 road at 1366 with 2 misses, M4 / DZ / H1 / D0 at 390, MT and TA at 1366, a short G6 at CPU 4x).",
+  "Played as a boy (own script, scale 1): MX at 1366x768, 20 turns with a long and a short miss (16 type, 2 Who's right?, 2 pick); TA at 390x844, 8 turns with 2 misses. No page errors. Pay: 14 first-try rights + 10 in a row = $2.40 preview, right. Evening light came on; the WHY card shows his own beam, the dot picture in the card's colours and the lesson's step, then 'Build it right'."
+ ],
+ "flaws": [
+  "LOOK, people: Reb Ezra and the builder are still block figures with stand-in textures (order GAMES-SKY-2 not back), and the Who's right? friends are the painted 2D cast, so two art styles meet on one screen. A boy would notice both.",
+  "LOOK, phone: at 390x844 the 3D scene is small: the builder and Reb Ezra are about 20 px tall, half the screen is empty sky between the card and the keypad, and the card title is cut ('TIMES AS MANY · BRIDG...'); 'How to do it' wraps to two lines.",
+  "LOOK, edges: the near island's cut face shows a hard vertical seam where the rock meets the gap (1366, bridge 1), and a faint light band runs down the sky behind the gap.",
+  "FEEL: the card says 'Bridge 21' while the bar says '14 of 20': re-asks count as new bridges, so a 20-bridge road reads as 22. Count the road's bridges, not the turns.",
+  "EXCITEMENT / NEVER REPETITIVE: better than review 1 (Who's right? and pick turns, a storm run with music), but 16 of 20 turns are still 'type a number, press Build'. Each chapter needs one new thing to DO with the same fact (D9).",
+  "WORDS: A5 '10 plus 8' says 'Take from 8 to fill 10 up to 10. Then add what is left.' (10 is already 10; for 10 + n say '10 and 8 make 18'). MQ says '1 rows of 1' (row)."
+ ],
+ "change": [
+  "1. The painted people (order GAMES-SKY-2) in, so the 3D figures and the 2D friends match; until then, the Who's right? friends could stand in the 3D world as the same block figures.",
+  "2. The phone: bring the camera in (or the islands up) so the builder and the beam fill the middle of the screen; shorten the card title on a phone (level name only).",
+  "3. One new move per chapter (D9), e.g. two gaps at once where he picks the one his beam fits, or a beam already laid that he checks and fixes; fix the bridge count and the two help lines."
+ ],
+ "ship_rule": "Not met: look 3, excitement 3, fun 3 (the ship rule needs 5s). Correctness 5: no wrong answer anywhere."
+}

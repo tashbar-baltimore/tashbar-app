@@ -18,7 +18,10 @@
     stickers: function (k, q, b) { k = k || 4; q = q || R(5, 9); b = b || R(3, 9); var a = k * q - b; return { a: a, op1: '+', b: b, r1: k * q, op2: '÷', c: k, n: q, say: 'How many does each boy get?',
       story: 'Yaakov has ' + a + ' stickers. Zevi gives him ' + b + ' more. ' + k + ' boys share them equally.', why: a + ' + ' + b + ' = ' + k * q + '. ' + k * q + ' ÷ ' + k + ' = <b>' + q + '</b>.' }; },
     pages: function (p, d, w) { d = d || R(3, 6); w = w || R(4, 8); p = p || d * w + R(2, 5) * 5; return { a: w, op1: '×', b: d, r1: w * d, op2: '−', c: p, rev: true, n: p - w * d, say: 'How many pages are left?',
-      story: 'Baruch\'s masechta has ' + p + ' pages. He learns ' + w + ' pages a day. He learns for ' + d + ' days.', why: w + ' × ' + d + ' = ' + w * d + ' pages learned. ' + p + ' − ' + w * d + ' = <b>' + (p - w * d) + '</b>.' }; }
+      story: 'Baruch\'s masechta has ' + p + ' pages. He learns ' + w + ' pages a day. He learns for ' + d + ' days.', why: w + ' × ' + d + ' = ' + w * d + ' pages learned. ' + p + ' − ' + w * d + ' = <b>' + (p - w * d) + '</b>.' }; },
+    /* "more" here means take away: he cannot pick the sign from one word (MISTAKES 7b) */
+    cups: function () { var a = R(3, 5), b = R(4, 6), need = a * b + R(3, 12); return { a: a, op1: '×', b: b, r1: a * b, op2: '−', c: need, rev: true, n: need - a * b, say: 'How many more cups does he need?',
+      story: 'Shimon needs ' + need + ' cups. He has ' + a + ' packs of ' + b + ' cups.', why: a + ' × ' + b + ' = ' + a * b + ' cups he has. ' + need + ' − ' + a * b + ' = <b>' + (need - a * b) + '</b>.' }; }
   };
   var two = function (m) { var it = m(); it.kind = 'two'; it.short = it.story; return it; };
   var stepq = function () { var t = PV.pick([T.pages(), T.shelves(), T.juice()]), s1 = t.rev ? t.a + ' × ' + t.b : t.a + ' ' + t.op1 + ' ' + t.b;
@@ -29,9 +32,9 @@
   var LEVELS = [
     { name: 'Level 1: times, then one more step', n: 4, gen: function (k) { return [function () { return two(T.chairs); }, function () { return two(T.juice); }, function () { return two(T.cookies); }, function () { return two(T.chairs); }][k](); } },
     { name: 'Level 2: add, then share', n: 4, gen: function (k) { return [function () { return two(T.shelves); }, function () { return two(T.stickers); }, stepq, function () { return two(T.shelves); }][k](); } },
-    { name: 'Level 3: any two steps', n: 4, gen: function (k) { return [function () { return two(T.pages); }, stepq, function () { return two(T.juice); }, function () { return two(T.stickers); }][k](); } }
+    { name: 'Level 3: any two steps', n: 4, gen: function (k) { return [function () { return two(T.pages); }, function () { return two(T.cups); }, function () { return two(T.juice); }, function () { return two(T.stickers); }][k](); } }
   ];
-  var checkSet = function () { return [two(T.chairs), two(T.shelves), stepq(), two(T.juice), two(T.pages), two(T.stickers)]; };
+  var checkSet = function () { return [two(T.chairs), two(T.shelves), stepq(), two(T.cups), two(T.pages), two(T.stickers)]; };
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Juice for the siyum', run: function (sc) {
@@ -79,12 +82,12 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Gives away: take away.', true]; PV.ask(sc, two(T.juice), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: three siyum jobs, planned step by step */
-  var JOBS = [function () { return T.chairs(4, 6, 3); }, function () { return T.juice(5, 4, 6); }, function () { return T.stickers(4, 7, 5); }], ji = 0, JN = ['Chairs', 'Juice', 'Stickers'];
+  var JOBS = [function () { return T.chairs(4, 6, 3); }, function () { return T.juice(5, 4, 6); }, function () { return T.stickers(4, 7, 5); }, function () { return T.shelves(4, 6, 5); }], ji = 0, JN = ['Chairs', 'Juice', 'Stickers', 'Seforim'];
   S.push({ id: 'big', sec: 'build', label: 'Plan the siyum', run: function bigRun(sc) {
     window.__big = { ask: true }; STAGE.item();
     var it = two(JOBS[ji]); it.say = 'Job ' + (ji + 1) + '. ' + it.say; it.pay = 'Job ' + (ji + 1) + ' done: ' + it.n + '!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: JN[ji], slip: it.r1 + ' → ' + it.n }); ji++; if (ji < JOBS.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Friends share juice boxes on a bench" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Three jobs for the siyum. Plan each one.</p></div>' });
+      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Friends share juice boxes on a bench" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Four jobs for the siyum. Plan each one.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Plan the siyum', run: function (sc) {
     var it = two(function () { return T.pages(40, 5, 6); }); it.say = 'The masechta. ' + it.say; it.pay = '10 pages left before the siyum!';
@@ -102,7 +105,8 @@
       { kind: 'round', v: 46, lo: 40, st: 1, n: 50, nop: true, say: 'Round 46 to the nearest ten.', why: '46 is 4 from 50: <b>50</b>.' },
       { kind: 'pad', n: 280, say: 'What is 7 × 40?', show: '<div class="num" style="text-align:center">7 × 40 = <span style="color:#e0452b">?</span></div>', why: '7 × 4 = 28. 28 tens = <b>280</b>.' },
       { kind: 'pad', n: 9, say: 'What is 45 ÷ 5?', show: '<div class="num" style="text-align:center">45 ÷ 5 = <span style="color:#e0452b">?</span></div>', why: '5 × 9 = 45: <b>9</b>.' },
-      { kind: 'pad', n: 72, say: 'What is 9 × 8?', show: '<div class="num" style="text-align:center">9 × 8 = <span style="color:#e0452b">?</span></div>', why: '80 − 8 = <b>72</b>.' }
+      { kind: 'pad', n: 72, say: 'What is 9 × 8?', show: '<div class="num" style="text-align:center">9 × 8 = <span style="color:#e0452b">?</span></div>', why: '80 − 8 = <b>72</b>.' },
+      two(T.chairs)   /* today's skill in the mixed review (MISTAKES 7) */
     ];
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
     one();

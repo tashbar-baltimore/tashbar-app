@@ -2,7 +2,7 @@
    everything else is played through a game." "Games need to be made to be part two of every core skill").
    Each 2.0 lesson names the game level that is its part two. When he passes SHOW ME, the lesson's one gold button opens that game on his
    rung, over the lesson (no menu, no map, no story). The game's "Back to the lesson" (postMessage 'half-done') closes it and the lesson
-   shows its Done screen. A weak SHOW ME (both check sets missed) gets the lesson's own re-teach, not the game.
+   shows its Done screen. A weak SHOW ME (both check sets missed) does not open the game: it shows Finish (1 star) and the stage's "What slipped" list.
    HALF.map is the one list: add a line here when a lesson or a game level is built. Test: node v2/tests/half.js. */
 (function () {
   var MAP = {
@@ -55,7 +55,8 @@
   /* THE GAME HALF (seat BLEND, PROMPT-V4 section 4): every core game, its picture (from art/) and whether it can open from a lesson.
      A level is ready only when MAP above names it (v2/tests/half.js checks it is in the game's bank). Everything else shows "Coming soon". */
   var GAMES = {
-    'snowline': { name: 'Snowline', pic: '/pics/snow-pano-day.webp', alt: 'A wide snowy mountain range under a blue sky' },
+    /* back: false = the game does not post 'half-done' yet, so it would trap him: its lines show "Coming soon" until it does (REV3, BLEND-1) */
+    'snowline': { name: 'Snowline', pic: '/pics/snow-pano-day.webp', alt: 'A wide snowy mountain range under a blue sky', back: false },
     'yard': { name: 'The Builders’ Yard', pic: '/pics/g1-building-yard-bg.webp', alt: 'A sunny building yard with bricks and boards' },
     'sky-bridges': { name: 'The Sky Bridges', pic: '/pics/dash-bridge-path.webp', alt: 'A wooden plank bridge with rope rails' },
     'switch-yard': { name: 'The Switch Yard', pic: '/pics/core-w13-linking-today.webp', alt: 'A boy links the cars of a wooden toy train' },
@@ -84,7 +85,7 @@
       var skill = h.skill || (m && m.game === h.game ? m.skill : '') || (plan && plan.game === h.game ? plan.skill : '');
       var hit = null; Object.keys(MAP).some(function (x) { return MAP[x].game === h.game && MAP[x].skill === skill && (hit = MAP[x]); });
       var G = GAMES[h.game];
-      return { game: h.game, name: G.name, pic: G.pic, alt: G.alt, skill: skill, does: hit ? hit.does : '', ready: !!hit };
+      return { game: h.game, name: G.name, pic: G.pic, alt: G.alt, skill: skill, does: hit ? hit.does : '', ready: !!hit && G.back !== false };
     },
     url: function (h) { return '/games/' + h.game + '/index.html?skill=' + encodeURIComponent(h.skill) + '&from=lesson'; },
     /* opens the game over the lesson; onClose runs when he comes back. Returns false (and runs onClose) when the lesson has no game yet. */
@@ -97,12 +98,25 @@
       d.innerHTML = '<iframe src="' + this.url(h) + '" title="' + h.name + '" allow="autoplay" style="border:0;width:100%;height:100%;display:block"></iframe>';
       document.body.appendChild(d);
       try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
-      var f = d.firstChild;
+      var f = d.firstChild, timer = null;
+      /* SAFETY EXIT (REV3, BLEND-1): a game that does not load, or never says 'half-done', must never trap him. A small "Back to the
+         lesson" shows on the overlay if the game has not loaded in 20 s, or after 6 minutes of play. */
+      var x = document.createElement('button');
+      x.className = 'half-exit'; x.textContent = 'Back to the lesson'; x.hidden = true;
+      x.style.cssText = 'position:absolute;left:12px;bottom:12px;z-index:2;font:800 18px system-ui,sans-serif;padding:10px 18px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#3550a0;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer';
+      d.appendChild(x);
+      var showX = function () { x.hidden = false; };
+      timer = setTimeout(showX, 20000);
+      f.addEventListener('load', function () { clearTimeout(timer); timer = setTimeout(showX, 360000); });
+      var close = function () {
+        clearTimeout(timer); window.removeEventListener('message', open); open = null; d.remove();
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (y) {}
+        if (onClose) onClose();
+      };
+      x.onclick = close;
       open = function (e) {
         if (e.source !== f.contentWindow || e.data !== 'half-done') return;
-        window.removeEventListener('message', open); open = null; d.remove();
-        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (x) {}
-        if (onClose) onClose();
+        close();
       };
       window.addEventListener('message', open);
       return true;
