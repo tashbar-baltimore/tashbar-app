@@ -19,7 +19,7 @@
       /* review 8: in the 3D hall the lock's sentence is a brass plaque hung above the door, not a white quiz card (dark ink on light brass, D7) */
       '#tlg .tw-jam{font-size:20px;font-weight:700;color:#8a2a12;margin-top:4px}#tlg .tw-jam s{text-decoration-thickness:3px}' +
       '#tlg.tw-hall .tlg-tbl{display:none}'+
-      '#tlg.tw-hall .tlg-panel:has(.tlg-stars){position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(660px,calc(100% - 24px));margin:0;padding:10px 18px 12px;background:rgba(255,248,230,.95);border:3px solid #9a6e26;box-sizing:border-box;z-index:4}'+
+      '#tlg.tw-hall .tlg-panel:has(.tlg-stars){position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(660px,calc(100% - 24px));margin:0;padding:10px 18px 12px;background:rgba(255,248,230,.95);border:3px solid #9a6e26;box-sizing:border-box;z-index:4;animation:twRise .55s cubic-bezier(.2,.9,.3,1.15) 1.2s both}@keyframes twRise{from{opacity:0;transform:translate(-50%,60px)}to{opacity:1;transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){#tlg.tw-hall .tlg-panel:has(.tlg-stars){animation:none}}'+
       '#tlg.tw-hall .tlg-panel:has(.tlg-stars) h2{margin:0}#tlg.tw-hall .tlg-panel:has(.tlg-stars) p{margin:3px 0;font-size:16px}#tlg.tw-hall .tlg-panel:has(.tlg-stars) .tlg-stars{margin:2px 0}'+
       '#tlg.tw-hall .tlg-card{background:linear-gradient(180deg,#fbeec4 0%,#efd690 55%,#ddb966 100%);border:3px solid #9a6e26;box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(120,80,20,.35),0 10px 26px rgba(60,30,0,.35);border-radius:16px}' +
       '#tlg.tw-hall .tlg-card .tlg-q{color:#2e1c08}#tlg.tw-hall .tlg-card .tlg-tag{color:#5e3a08}#tlg.tw-hall .tlg-card .tlg-q .tlg-in{border-color:#8a5a12;color:#1d3f7a}#tlg.tw-hall .tlg-card .tlg-q .tlg-in.fix{color:#1c4d22;border-color:#1f6a3a}';   /* the 3D hall dropped mid-lock: his keys show as the key tiles, so he is never stuck (D8) */
@@ -759,6 +759,8 @@
       var keep = function (list, f) { var k = list.filter(f); return k.length >= 2 ? k : list; };
       if (ans.length) { var la = ans[ans.length - 1]; fresh = keep(fresh, function (d) { return shape(lv, d) !== shape(la.lv, la.d); }); }
       if (ans.length >= 2) { var e1 = endOf(ans[ans.length - 1].lv, ans[ans.length - 1].d), e2 = endOf(ans[ans.length - 2].lv, ans[ans.length - 2].d); if (e1 && e1 === e2) fresh = keep(fresh, function (d) { return endOf(lv, d) !== e1; }); }
+      /* review 12: from lock 13 the push: the clue word comes later in the sentence (an hour ago, and so does, two, now), never first */
+      if ((stones || 0) >= 12) fresh = keep(fresh, function (d) { var n = N({ lv: lv, op: opOf(lv), d: d }); return n.op === 'end' && !/^(Yesterday,|Right now,|Look!|Last week,)/.test(String(n.d[0])); });
       /* review 8: the first 3 locks are calm wins: Yesterday, then Right now, then Yesterday */
       if (ans.length < 3) { var w0 = ['Yesterday,', 'Right', 'Yesterday,'][ans.length]; fresh = keep(fresh, function (d) { var n = N({ lv: lv, op: opOf(lv), d: d }); return n.op === 'end' && String(n.d[0]).split(' ')[0] === w0; }); }
       return fresh; },
