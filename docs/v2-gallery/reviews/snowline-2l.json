@@ -1,0 +1,30 @@
+{
+ "id": "SNOW-2-FIX (Snowline 2.0, re-review of the SNOW-2 fixes)",
+ "reviewer": "independent (did not build it, did not do review 1 or 2): session_012aQwm39Dp3x5v1Hp8qA3vY, seat 2L",
+ "date": "2026-12-16",
+ "kind": "game",
+ "files": ["v2/app/games/snowline/ (game.js, world.js, mk-ws.js, ws-bank.js, snow.css)", "v2/tests/snowline.js"],
+ "verdict": "Fixes pass; the ship rule is not met yet (look waits on order SNOW2-PICS-2; 2 small points below)",
+ "scores": { "look": 3, "correctness": 5, "excitement": 4, "fun": 4, "feel": 4, "understands_in_20s": 4, "skill_is_the_mechanic": 4, "complements_reviews_reinforces": 4, "words_for_a_weak_reader": 4, "works_every_time": 4, "answers_per_minute": 4 },
+ "checked": [
+  "node v2/tests/snowline.js: all checks pass (bank 704 items in 15 Word Study levels, 1366 run with 2 misses, 390 run with a mound bumped and one steered around, How to do it over the miss card never freezes).",
+  "Played as a boy with real taps (keys 1-3, the game's own speed, scale 1): WS1 at 1366x768 with 3 misses (26 gates, 17 of 20 first try, 2 stars, $1.70), at 390x844 with 2 misses (24 gates, 18 of 20, $2.80) and at 390x844 with no misses (20 of 20, $4.00 = 20 x 10 cents + $1 at 10 and at 20 in a row: right). No page errors.",
+  "Miss card (point 3 of review 2): his gate crossed out beside the right one, the read word in sounds (h · i · m), the real rule as Remember; the card sits at the top and the skier stays in view at 1366 and 390. Pass.",
+  "Best in a row (review 2): end card 'best: 8 in a row' at 1366 matches the clean gates I counted (re-asked gates not counted); 14 at 390. Pass.",
+  "Word slips: WS1 'if', WS4 'cap', WS14 'we' fit items are blocked; WS1 example 'Short a: cat. Short i: sit.' and WS3 example now teach the sort. Pass.",
+  "A run that builds (point 1): 'Big air! 3 clean in a row' after every 3rd clean gate; the final stretch (last 5 gates) shows a sled-and-boy race bar under the HUD; a clean stretch beats the sled ('You beat the sled in the final stretch.'), a miss in the stretch loses it ('The sled won the final stretch. Next run!'); slope 1's challenge is now 'Ski 6 clean gates in a row'. Pass.",
+  "Gate words far off: about 22-26 px at 1366, readable at 390. Pass."
+ ],
+ "flaws": [
+  "WORKS EVERY TIME, the race clock: the sled moves on real time (performance.now, 52 s), but the skier moves on frame time capped at 0.05 s a frame (world.js line 270). On a slow screen the world runs slow and the sled does not: at 7.5 frames a second (1366, software drawing) the skier went at 0.375 of his speed, about 8 s a gate, so 5 gates take longer than 52 s even with no thinking time. A slow Chromebook can lose the race it earned. Run the race clock on the world's own time (W's st.t), not the wall clock.",
+  "FEEL, the fit miss card says the sentence twice: the title 'Last week Max had a cold.' and the line under the gates 'Last week Max had a cold.'. Keep one (the line, with the word marked).",
+  "LOOK (waits on SNOW2-PICS-2): the pines are low-poly cones, the rocks grey lumps, the skier a flat picture; and 'Big air!' shows no air: in my pictures he never leaves the snow and the ramp is hard to see before he reaches it. Until the jump frame comes, a short lift of the skier picture (and a brighter ramp with its poles) would make the jump something he sees.",
+  "LOOK (small): the hint '👆 Tap the gate ...' and the end card '🏁 You beat the sled ...' use emojis (MISTAKES 10); on a phone, after an outer gate, the skier rides half off the screen edge for a moment."
+ ],
+ "change": [
+  "1. Race clock on world time, so a slow screen never loses the final stretch.",
+  "2. Fit miss card: the sentence once.",
+  "3. When SNOW2-PICS-2 arrives: apply the painted-slope patch; meanwhile lift the skier on Big air."
+ ],
+ "ship_rule": "Not met: look 3 (waits on art), excitement 4, fun 4, feel 4. Correctness 5: no wrong answer, the pay and the counts are right."
+}

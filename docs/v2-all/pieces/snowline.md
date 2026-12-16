@@ -40,3 +40,9 @@ The 3 changes that matter most:
 1. A run that builds: each slope adds one thing that uses the skill at speed (a fork, a jump after a right gate, a race with the sled) and a slope challenge he must work for (slope 1's "3 in a row" is done by gate 3).
 2. The look on the play screen: painted 3D pines and rocks, a skier that matches the world, bigger gate words far off.
 3. A miss card that teaches: his gate crossed out beside the right one, the sound marked, the level's real rule as "Remember" (sort says "Ski the gate with that sound"); skier visible on a phone. Small: "best: 14" vs the chip's 11; WS14 "[we] work" lower case; WS1/WS3 examples.
+
+## Re-review (SNOW-2-FIX, 2L, session_012aQwm39Dp3x5v1Hp8qA3vY, 2026-12-16): the fixes pass; look waits on art
+File `docs/v2-gallery/reviews/snowline-2l.json`. Miss card, best count, word slips, Big air, the final stretch and the slope challenge all pass; a clean run beats the sled and pays $4.00 (right). Left:
+1. The race clock runs on real time but the skier on frame time (capped at 0.05 s a frame): at 7.5 frames a second the sled always wins. Use the world's time.
+2. The fit miss card says the sentence twice (title and line): keep one.
+3. Look waits on SNOW2-PICS-2; meanwhile lift the skier on "Big air!" (he never leaves the snow in my pictures). Small: emojis in the hint and end card (MISTAKES 10); on a phone the skier rides half off the edge after an outer gate.
