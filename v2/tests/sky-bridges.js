@@ -30,6 +30,17 @@ module.exports = async function (browser) {
   });
   if (n < 400) bad.push('only ' + n + ' facts (G2: 400 real problems)');
   if (bad.length) out.fails.push('Sky bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Sky bank: ' + B.levels.length + ' levels in order, ' + n + ' facts checked: keys, judge, help, steps');
+  /* PROMPT-V4 section 4: the blend lands in the right place. Every row of the Math map (program.json) that names The Sky Bridges:
+     its code opens a level (?skill=), and every level id it names is a real level (?lv=C1,A2,...). */
+  const rows = []; (function walk(o) { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') {
+    if (/Sky Bridges/.test(String(o.game || '')) && o.code) rows.push(o); Object.values(o).forEach(walk); } })(JSON.parse(fs.readFileSync(path.join(R, 'docs', 'v2-all', 'program', 'program.json'), 'utf8')));
+  const ids = new Set(B.levels.map(l => l.id)), mbad = [];
+  rows.forEach(r => { if (!B.levels.some(l => l.skill === r.code)) mbad.push(r.code + ' opens no level');
+    const named = String(r.game).replace(/^[^,]*,\s*levels?\s*/, '').match(/\b[A-Z][A-Z0-9]{1,2}\b/g) || [];
+    if (!named.length) mbad.push(r.code + ' names no level');
+    const rng = String(r.game).match(/\b([A-Z])(\d)-\1?(\d)\b/); if (rng) for (let k = +rng[2]; k <= +rng[3]; k++) named.push(rng[1] + k);
+    named.forEach(x => { if (!ids.has(x)) mbad.push(r.code + ' names ' + x + ', not a level'); }); });
+  if (rows.length < 20 || mbad.length) out.fails.push('Sky map: ' + rows.length + ' rows, ' + mbad.join('; ')); else out.oks.push('Sky map: all ' + rows.length + ' Math map rows that name The Sky Bridges open real levels (by code and by the levels they name)');
   if (!browser) return out;
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2sky-'));
   try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
@@ -50,6 +61,7 @@ module.exports = async function (browser) {
         await pg.waitForFunction(() => { const s = window.__sky.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
         const s = await pg.evaluate(() => { const s = window.__sky.state(); return { R: !!s.R, move: s.R && s.R.move, rush: s.R && s.R.rush, cur: s.cur, again: /Again/.test((document.querySelector('.sk-qt small') || {}).textContent || ''), gap: s.world.gap }; });
         if (!s.R) break;
+        if (k === 0 && s.cur.lv !== lv.split(',').find(x => B.level(x))) out.fails.push('Sky ' + tag + ': opened at ' + s.cur.lv + ', not the first level it was sent to');   /* PROMPT-V4 section 4 */
         if (s.gap && s.gap.kind === 'market') market = true;
         moves[s.move] = 1; if (s.rush) moves.rush = 1;
         if (s.move === 'who' || s.move === 'pick') { const kb = await pg.evaluate(() => [...document.querySelectorAll('#panel [data-v]')].map(b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height)));
@@ -88,7 +100,7 @@ module.exports = async function (browser) {
   await play(390, 844, 'M4', 5, [1, 3]);
   await play(1366, 768, 'MT', 5, [1, 3]);   /* times tens: a plank is a ten (seat 2G2, 2026-12-16) */
   await play(390, 844, 'DZ', 4, [2]);   /* Grade 4: divide to 12 */
-  await play(390, 844, 'H1', 4, [1]);   /* fair shares, a word card on a phone */
+  await play(390, 844, 'ZZ,H1,D0', 4, [1]);   /* fair shares, a word card on a phone; a list of levels (?lv=, the blend) opens its first real one */
   await play(1366, 768, 'TA', 4, [2]);   /* times as many: the beam is the bar model */
   /* G6: random tapping on a 4x slower computer (G6=1: the full 5 minutes; otherwise 40 seconds) */
   { const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];

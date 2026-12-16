@@ -68,17 +68,17 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.total(2, 3), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: set up shtenders for three shiurim, then count them by adding rows */
-  var ORD = [[3, 4, 'Mishnayos shiur'], [5, 2, 'Chumash shiur'], [4, 4, 'Gemara shiur']], oi = 0;
+  var ORD = [[3, 4, 'Mishnayos shiur'], [5, 2, 'Chumash shiur'], [4, 4, 'Gemara shiur'], [3, 3, 'Halacha shiur'], [2, 5, 'Navi shiur']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Set up the shtenders', run: function bigRun(sc) {
     var o = ORD[oi], r = o[0], c = o[1], n = r * c; window.__big = { ask: true }; STAGE.item();
     var it = { kind: 'arr', r: r, c: c, ansText: r + ' rows of ' + c, say: o[2] + ': set up <em>' + r + ' rows of ' + c + '</em>.', why: 'Go down ' + r + ' rows. Go across ' + c + '. Tap that circle.', pay: 'Set up!' };
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; }
       PV.ask(sc, { kind: 'pad', act: 'addrows', n: n, say: 'How many shtenders? Add the rows.', show: A(r, c), why: rep(c, r) + ' = <b>' + n + '</b>.', pay: n + ' shtenders!' }, 'learn', function () {
-        PV.log.product.push({ who: o[2], slip: r + ' rows of ' + c + ' = ' + n }); oi++; if (oi < 3) bigRun(sc); else PV.go(); });
-    }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Shiur ' + (oi + 1) + ' of 3</p>' });
+        PV.log.product.push({ who: o[2], slip: r + ' rows of ' + c + ' = ' + n }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); });
+    }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Shiur ' + (oi + 1) + ' of ' + ORD.length + '</p>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Set up the shtenders', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Which shiur needs the most shtenders?', show: '<div class="partrow">' + ORD.map(function (o) { return '<div style="text-align:center">' + PV.toks(0, { r: o[0], c: o[1] }) + '<p style="margin:2px 0;font-weight:800">' + o[2].split(' ')[0] + '</p></div>'; }).join('<span style="width:20px"></span>') + '</div>', opts: ORD.map(function (o) { return o[2]; }), right: 2, n: 'Gemara shiur',
+    PV.ask(sc, { kind: 'pick', say: 'Of these three, which needs the most?', show: '<div class="partrow">' + ORD.slice(0, 3).map(function (o) { return '<div style="text-align:center">' + PV.toks(0, { r: o[0], c: o[1] }) + '<p style="margin:2px 0;font-weight:800">' + o[2].split(' ')[0] + '</p></div>'; }).join('<span style="width:20px"></span>') + '</div>', opts: ORD.slice(0, 3).map(function (o) { return o[2]; }), right: 2, n: 'Gemara shiur',
       why: '12, 10 and 16. The Gemara shiur has <b>16</b>.', pay: 'The Gemara shiur!' }, 'learn', PV.go);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
