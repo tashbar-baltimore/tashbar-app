@@ -882,6 +882,13 @@
       "game": "none yet: no game practices adding three numbers (waits on 2G)"
      },
      {
+      "skill": "Compare two-digit numbers with >, < and =",
+      "lesson": "/g1-math/cmp.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: compare >, <, =), after her book 1.2 place value",
+      "code": "MATH.PV.L02.02",
+      "game": "The Builders' Yard (Level 1 rungs coming)"
+     },
+     {
       "skill": "Add and take away review (book 1.4)",
       "lesson": "",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
