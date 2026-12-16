@@ -29,5 +29,7 @@
     if (o) { out += '<span class="g1-ones">'; for (var k = 0; k < o; k++) out += '<i class="pc-o"></i>'; out += '</span>'; }
     return out + '</div>';
   };
+  /* two groups of trays and ones with a + between them (adding tens and ones) */
+  G1M.plus = function (t1, o1, t2, o2) { return '<div class="g1-sum">' + G1M.trays(t1, o1) + '<b>+</b>' + G1M.trays(t2, o2) + '</div>'; };
   G1M.rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
 })();

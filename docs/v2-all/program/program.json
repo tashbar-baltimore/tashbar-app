@@ -807,7 +807,9 @@
      },
      {
       "skill": "Add whole tens and ones (30 + 6)",
-      "lesson": "",
+      "lesson": "/g1-math/addt.html",
+      "code": "MATH.OPS.L02.10",
+      "game": "The Builders' Yard (Level 1 rungs coming)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
