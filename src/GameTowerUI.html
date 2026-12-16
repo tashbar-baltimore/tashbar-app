@@ -19,6 +19,7 @@
       /* review 8: in the 3D hall the lock's sentence is a brass plaque hung above the door, not a white quiz card (dark ink on light brass, D7) */
       '#tlg .tw-jam{font-size:20px;font-weight:700;color:#8a2a12;margin-top:4px}#tlg .tw-jam s{text-decoration-thickness:3px}' +
       '#tlg.tw-hall .tlg-tbl{display:none}'+
+      '#tlg .tlg-card:has(.tlg-why) .tw-clue{background:#ffd76a;border-radius:6px;padding:0 3px;box-shadow:0 0 12px rgba(255,170,30,.8);animation:twClue .5s ease-out 2}@keyframes twClue{50%{transform:scale(1.08)}}@media (prefers-reduced-motion:reduce){#tlg .tlg-card:has(.tlg-why) .tw-clue{animation:none}}'+
       '#tlg.tw-hall .tlg-panel:has(.tlg-stars){position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(660px,calc(100% - 24px));margin:0;padding:10px 18px 12px;background:rgba(255,248,230,.95);border:3px solid #9a6e26;box-sizing:border-box;z-index:4;animation:twRise .55s cubic-bezier(.2,.9,.3,1.15) 1.2s both}@keyframes twRise{from{opacity:0;transform:translate(-50%,60px)}to{opacity:1;transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){#tlg.tw-hall .tlg-panel:has(.tlg-stars){animation:none}}'+
       '#tlg.tw-hall .tlg-panel:has(.tlg-stars) h2{margin:0}#tlg.tw-hall .tlg-panel:has(.tlg-stars) p{margin:3px 0;font-size:16px}#tlg.tw-hall .tlg-panel:has(.tlg-stars) .tlg-stars{margin:2px 0}'+
       '#tlg.tw-hall .tlg-card{background:linear-gradient(180deg,#fbeec4 0%,#efd690 55%,#ddb966 100%);border:3px solid #9a6e26;box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(120,80,20,.35),0 10px 26px rgba(60,30,0,.35);border-radius:16px}' +
@@ -48,6 +49,7 @@
   function endFill(d, e) { return fill(d[0], e.replace('-', '')); }
   function starWord(s) { var m = /\*([^*]+)\*/.exec(s); return m ? m[1] : ''; }
   function plain(s) { return s.replace(/\*/g, ''); }
+  function clueMark(h) { return h.replace(/(Yesterday|Last week|an hour ago|Right now|Look!|so does|\bnow\b|\btwo\b|\bthree\b)/g, '<span class="tw-clue">$1</span>'); }   /* review 12 (D4): the clue word lights up after a miss (CSS), so the sentence shows why */
   function lit(s) { return esc(s).replace(/\*([^*]+)\*/, '<mark>$1</mark>'); }
   function markRoot(word, root) { var i = word.toLowerCase().indexOf(root.toLowerCase()); return i < 0 ? esc(word) : esc(word.slice(0, i)) + '<mark>' + esc(word.slice(i, i + root.length)) + '</mark>' + esc(word.slice(i + root.length)); }
   function rootLv() { return lvObj('R1') && lvObj('R2') ? lvObj('R1').items.concat(lvObj('R2').items) : []; }
@@ -70,7 +72,7 @@
     return o; }
   function show0(n) {
     var d = n.d, op = n.op, p;
-    if (op === 'end') { p = d[0].split('_'); var sp = p[0].lastIndexOf(' ') + 1; return { html: esc(p[0].slice(0, sp)) + '<span style="white-space:nowrap">' + esc(p[0].slice(sp)) + '{in}</span>' + esc(p[1]), long: true, tag: 'Snap on the ending', say: d[0].replace('_', ', blank,') }; }
+    if (op === 'end') { p = d[0].split('_'); var sp = p[0].lastIndexOf(' ') + 1; return { html: clueMark(esc(p[0].slice(0, sp))) + '<span style="white-space:nowrap">' + esc(p[0].slice(sp)) + '{in}</span>' + clueMark(esc(p[1])), long: true, tag: 'Snap on the ending', say: d[0].replace('_', ', blank,') }; }
     if (op === 'endw') return { html: esc(d[1]) + ' + {in} makes <b>' + esc(d[0]) + '</b>', long: true, tag: 'Which ending makes the word?', say: d[1] + ' plus what ending makes ' + d[0] + '?' };   /* review 11: he pushes the ending in, so the lock asks for it (no pull off, no = sign) */
     if (op === 'flash') return { html: '<span class="tw-flash">' + esc(d[0]) + '</span><br>Which one did you see? {in}', long: true, tag: 'Catch it in a flash', say: 'Look fast! Which one did you see?' };
     if (op === 'spell') { p = d[4].split('_'); return { html: esc(p[0]) + '{in}' + esc(p[1]), long: true, tag: 'Spelling lock: which key is spelled right?', say: 'Spell the word ' + d[0] + '. ' + fill(d[4], d[0]) }; }
