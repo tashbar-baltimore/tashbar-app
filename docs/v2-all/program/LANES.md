@@ -20,7 +20,7 @@
 | ART-PX | Word pictures (Pixabay) | pictures for the lessons, all subjects | session_01JPKZXFxD9HeENJjxthcf2T, 2026-12-16 (following `docs/v2-all/program/PIXABAY-PROMPT.md`; the key is saved as `PIXABAY_API_KEY` on this environment) | `art/` + the `PIC` map in `v2/app/g2-words/ws-unit.js` | `docs/v2-all/pieces/khaver-core.md` |
 | 4 | Number line, fractions, decimals | lessons + The Harbour Pilot | opens after families 1-3 | | |
 | 5 | Key words | The Word Tower | opens after families 1-3 | | |
-| 6 | Placement and routing | build | opens after families 1-3 | | |
+| 6 | Sign-up and saved place (LAUNCH-PROMPT section 000: no placement test; the teacher or parent picks the level; use 1.0's "who is stuck" screen) | build | opens after families 1-3; the HoS sees the sign-up design (what is asked, who sees it) before it is built | | |
 
 ## Already built: not seats, never rebuilt
 | Piece | Who keeps it | Card |
