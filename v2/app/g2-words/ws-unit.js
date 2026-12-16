@@ -146,8 +146,18 @@
     var checkSet = function () { var w = shuffle(ALL); return [spellHear(w[0], 'Spell it.'), spellHear(w[1], 'Spell it.'), sortItem(4, 'Sort them.'), spellHear(w[2], 'Spell it.'), rhyme(), spellHear(w[3], 'Spell it.')].map(function (it) { if (it.kind === 'spell') delete it.show; return it; }); };   /* the test shows no word pictures */
 
     var S = [];
+    /* HoS 2026-12-16: "the point that should be highlighted ... sentence number 1, proudly, prominently displayed ...
+       sentence 2 ... side by side ... the teaching message has to be set apart." C.hook.pair = [{text, pic, alt}, {text, pic, alt}]
+       and C.hook.point (one sentence, the lesson's point): the two examples are the biggest thing on the screen, each with its
+       picture, the key word marked; the point sits under them in its own box. The title stays a short label. */
     S.push({ id: 'hook', sec: 'warm', label: C.hook.label, run: function (sc) {
-      PV.show(sc, STAGE.say(C.hook.title) + '<div class="scene"><img src="' + C.hook.pic + '" alt="' + C.hook.alt + '"><div class="side">' + C.hook.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>');
+      if (C.hook.pair) {
+        PV.show(sc, STAGE.say(C.hook.title) + '<div class="hpair">' + C.hook.pair.map(function (p, k) {
+          return '<div class="hpc">' + (p.pic ? '<img src="' + p.pic + '" alt="' + p.alt + '">' : '') + '<p><span class="hpn">' + (k + 1) + '</span>' + p.text + '</p></div>'; }).join('<div class="hpvs" aria-hidden="true">⇄</div>') +
+          '</div>' + (C.hook.point ? '<div class="hpoint"><span>The point</span>' + C.hook.point + '</div>' : ''));
+      } else {
+        PV.show(sc, STAGE.say(C.hook.title) + '<div class="scene"><img src="' + C.hook.pic + '" alt="' + C.hook.alt + '"><div class="side">' + C.hook.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>');
+      }
       PV.next('Let\'s see');
     } });
     /* HoS 2026-12-16: "can a kid just tap one, and then if it's wrong, taps the other one ... How do we know that he knows it?"
@@ -158,8 +168,8 @@
       if (!hb || hb.kind !== 'pick' || (hb.opts || []).length > 2 || G.length < 2) return hb;
       var g = G.filter(function (x) { return x.words.indexOf(hb.n) >= 0; })[0] || G[0];
       var yes = shuffle(g.words).slice(0, 3), no = shuffle([].concat.apply([], G.filter(function (x) { return x !== g; }).map(function (x) { return x.words; }))).slice(0, 3);
-      return { kind: 'findall', say: 'Tap every word with ' + g.tap + '.', show: hb.show || '', cards: shuffle(yes.concat(no)), find: yes,
-        why: yes.join(', ') + (yes.length === 1 ? ' has ' : ' have ') + g.tap + '.', n: hb.n, pay: 'You found every one!' };
+      return { kind: 'findall', say: g.tapSay || ('Tap every word with ' + g.tap + '.'), show: g.tapSay ? '' : (hb.show || ''), cards: shuffle(yes.concat(no)), find: yes,
+        why: g.tapSay ? 'These fit: <b>' + yes.join(', ') + '</b>.' : yes.join(', ') + (yes.length === 1 ? ' has ' : ' have ') + g.tap + '.', n: hb.n, pay: 'You found every one!' };
     };
     S.push({ id: 'hookb', sec: 'warm', label: C.hook.label, run: function (sc) { PV.ask(sc, hookAsk(), 'learn', PV.go); } });
     C.warm.forEach(function (p, i) { S.push({ id: 'review' + (i + 1), sec: 'warm', label: 'Warm-up', run: function (sc) {

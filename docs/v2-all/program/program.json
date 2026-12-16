@@ -794,42 +794,42 @@
       "skill": "Count and color to 20",
       "lesson": "/g1-math/count20.html",
       "code": "MATH.NUM.L02.01",
-      "game": "The Builders' Yard (Level 1 rungs coming)",
+      "game": "The Builders' Yard, The Little Yard (Level 1)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Count by tens to 100",
       "lesson": "/g1-math/tens1.html",
       "code": "MATH.NUM.L02.01",
-      "game": "The Builders' Yard (Level 1 rungs coming)",
+      "game": "The Builders' Yard, The Little Yard (Level 1)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Tens and ones: make ten bars",
       "lesson": "/g1-math/tens2.html",
       "code": "MATH.PV.L02.01",
-      "game": "The Builders' Yard (Level 1 rungs coming)",
+      "game": "The Builders' Yard, The Little Yard (Level 1)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Fill in the tens and ones",
       "lesson": "/g1-math/tens3.html",
       "code": "MATH.PV.L02.01",
-      "game": "The Builders' Yard (Level 1 rungs coming)",
+      "game": "The Builders' Yard, The Little Yard (Level 1)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Two-digit numbers in expanded form (40 + 7)",
       "lesson": "/g1-math/tens4.html",
       "code": "MATH.PV.L02.01",
-      "game": "The Builders' Yard (Level 1 rungs coming)",
+      "game": "The Builders' Yard, The Little Yard (Level 1)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Add whole tens and ones (30 + 6)",
       "lesson": "/g1-math/addt.html",
       "code": "MATH.OPS.L02.10",
-      "game": "The Builders' Yard (Level 1 rungs coming)",
+      "game": "The Builders' Yard, The Little Yard (Level 1)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
@@ -843,7 +843,7 @@
       "skill": "Place value of a digit",
       "lesson": "/g1-math/pv1.html",
       "code": "MATH.PV.L02.01",
-      "game": "The Builders' Yard (Level 1 rungs coming)",
+      "game": "The Builders' Yard, The Little Yard (Level 1)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
@@ -873,6 +873,20 @@
       "source": "Grade 2 practice-book order (sources/math-workbooks.md: missing numbers, think addition), between her book 1.2 and Level 2",
       "code": "MATH.OPS.L02.06",
       "game": "The Sky Bridges, missing-piece level"
+     },
+     {
+      "skill": "Add three numbers (find a ten or a double first)",
+      "lesson": "/g1-math/add3n.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: add 3 numbers), between her book 1.2 and Level 2",
+      "code": "MATH.OPS.L02.07",
+      "game": "none yet: no game practices adding three numbers (waits on 2G)"
+     },
+     {
+      "skill": "Compare two-digit numbers with >, < and =",
+      "lesson": "/g1-math/cmp.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: compare >, <, =), after her book 1.2 place value",
+      "code": "MATH.PV.L02.02",
+      "game": "The Builders' Yard (Level 1 rungs coming)"
      },
      {
       "skill": "Add and take away review (book 1.4)",
@@ -1620,7 +1634,7 @@
       "skill": "Write and read expressions",
       "lesson": "/g5-math/expr6.html",
       "plan": "/g5-math/expr6.html",
-      "status": "draft: plays to Done at both sizes; review next (MATH-G7)",
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "code": "MATH.OPS.L06.07",
       "game": "The Builders' Yard (level to come)",
@@ -1634,7 +1648,7 @@
       "game": "The Builders' Yard (level to come)",
       "plan": "/g5-math/eq6.html",
       "lesson": "/g5-math/eq6.html",
-      "status": "draft: plays to Done at both sizes; review next (MATH-G7)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Add and subtract unlike fractions",
