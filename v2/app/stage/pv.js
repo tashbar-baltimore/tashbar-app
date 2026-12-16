@@ -764,8 +764,11 @@
     }
     if (it.kind === 'findall') {   /* tap every card that makes the target, then Check */
       var fa = {};
-      /* it.inline: the cards are the words of a text, tapped right where they stand (proofreading); it.tail[i] = what follows card i (punctuation, space) */
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + (it.inline ? '<p class="fainl">' + it.cards.map(function (c, i) { return '<button class="fainw" data-fa="' + i + '">' + c + '</button>' + ((it.tail || [])[i] || ' '); }).join('') + '</p>'
+      /* it.inline: the cards are the words of a text, tapped right where they stand (proofreading); it.tail[i] = what follows card i (punctuation, space).
+         A tapped word is highlighted ("tap the subject", "the words that need a capital"); it is struck out only when he is marking mistakes:
+         it.mark 'fix', or, when it.mark is not given, an ask that says wrong or mistake (seat BLEND, from 3L3's note). */
+      var faFix = it.mark ? it.mark === 'fix' : /wrong|mistake/i.test(it.say || '');
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + (it.inline ? '<p class="fainl' + (faFix ? ' fix' : '') + '">' + it.cards.map(function (c, i) { return '<button class="fainw" data-fa="' + i + '">' + c + '</button>' + ((it.tail || [])[i] || ' '); }).join('') + '</p>'
         : '<div class="fagrid">' + it.cards.map(function (c, i) { return '<button class="facard" data-fa="' + i + '">' + c + '</button>'; }).join('') + '</div>') +
         '<div style="text-align:right"><button class="trade" id="fak" style="font-size:22px;padding:12px 26px">Check</button></div>');
       $$('[data-fa]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.fa; fa[i] = !fa[i]; b.classList.toggle('on', !!fa[i]); STAGE.tone([[fa[i] ? 640 : 420, .04, .06, 'sine']]); }; });
