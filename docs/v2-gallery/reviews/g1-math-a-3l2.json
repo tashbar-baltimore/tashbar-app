@@ -1,0 +1,150 @@
+{
+ "batch": "L1-MATH-A (g1-math add1, addsub, count20, tens1, tens2; seat 2L0)",
+ "reviewer": "independent (seat 3L2, session_01BjE2DdT899YcWXEPcMi1ob; built none of these lessons; builds Level 3 grammar)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read all five data files and g1m.js line by line; worked every generator's range by hand (small, past, pic, num, match, mix, story, take, teen, put, next, pick, rank, trays, gap, tens, read, tensIn, trade) for impossible or duplicate choices and answers that do not fit the keypad; checked every fixed item, why and big-moment order; checked the build kind needs the trade (12 loose figs: 'Right amount! Now trade 10 for 1.'). Played all five to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails. Looked at add1 teach 3, together 1 and the big moment at 390.",
+ "lessons": {
+  "g1-math/add1": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right. match() choices are one plum up or down at random, never equal to the right one; past() always crosses 10 and stays within two frames (max 18).",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g1-math/addsub": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "answers": "Every answer right. mix() never goes below 0 or past 10; the story picks always offer the same two numbers with + and with −, so the story decides; the five farm stories work by hand (9, 5, 10, 0, 8).",
+   "missing": [
+    "Words 3: 'Eli has 7 corn. He eats 3.' and '9 corn. The goats eat 4.': corn is not counted that way; say 'ears of corn' or 'corn cobs'."
+   ],
+   "change": [],
+   "upgrade": [
+    "builds 'Lesson 1: adding with counters' could say 'Level 1, Lesson 1'."
+   ]
+  },
+  "g1-math/count20": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right. pick() offers 10+b, the turned-around b1, and one more or less: all different for every b. next() stays within 11-20; the five chains are different counts, so the hanging order has one answer.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g1-math/tens1": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right. next() ends at 100 at most; pick() offers t tens, t and 10+t, all different; the half-packed kiddush order (3 of 9 trays) works.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": [
+    "count20 and tens1 send the boy to the same game skill (MATH.NUM.L02.01); if the map has a counting-by-tens code, tens1 should open that level."
+   ]
+  },
+  "g1-math/tens2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Needs work: one item kind answered by color (NEVER BEND 7)",
+   "wrong_answers": [],
+   "answers": "Every answer right. two() never draws the same tens and ones digit, so the turned-around and t + o choices never equal the right one; trade() reads 11-14 loose figs as one more ten; order 3 (1 tray and 12 figs, pack 22) makes him trade, because the mat will not take 12 ones as right.",
+   "missing": [
+    "Practice 2 and check 2: tensIn ('How many tens are in 72?', practice L1 and L2, and the check) shows the number with its tens digit red and its ones digit blue, the same colors teach 2 uses for 'tens' and 'ones'. He can tap the red digit without knowing which place is the tens. Keep the colors in teach 2 and together 4; show plain digits in practice and the check."
+   ],
+   "change": [
+    "tensIn(): BG(n) with plain digits (no red/blue) in practice and the check."
+   ],
+   "upgrade": []
+  }
+ }
+}

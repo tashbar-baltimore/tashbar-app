@@ -93,5 +93,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can count <em>by tens</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your orders', home: 'count 10, 20, 30 ... all the way to 100.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-tens1', skill: 'I can count by tens to 100.', builds: 'Lesson 3: counting to 20', game: { game: 'yard', skill: 'MATH.NUM.L02.01' }, grower: { label: 'Cookies', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-tens1', skill: 'I can count by tens to 100.', builds: 'Level 1, Lesson 3: counting to 20', game: { game: 'yard', skill: 'MATH.NUM.L02.01' }, grower: { label: 'Cookies', slots: 40 }, screens: S }); });
 })();

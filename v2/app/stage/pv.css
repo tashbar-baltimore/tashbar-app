@@ -388,3 +388,11 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .g1-tray{display:flex;flex-direction:column;align-items:center;gap:4px}
 .g1-tray b{font-size:20px;color:#2c6aad}
 .g1-ones{display:grid;grid-template-columns:repeat(2,auto);gap:4px;align-self:flex-end}
+.tno{display:flex;justify-content:center;align-items:center;gap:10px;margin:12px 0;font-size:26px;font-weight:800}
+.tnb{width:66px;height:66px;border:3px solid #d8c49a;border-radius:12px;background:#fff;font:800 36px system-ui,sans-serif;color:#2b1d0e;cursor:pointer}
+.tnb.on{border-color:#e8a317;box-shadow:0 0 0 4px #ffe3a0}
+.tno span{margin-right:12px}
+.tnk{max-width:420px;margin:0 auto}
+.g1-sum{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.g1-sum .g1-trays{margin:4px 0}
+.g1-sum>b{font-size:40px}
