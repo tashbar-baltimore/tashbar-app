@@ -13,7 +13,8 @@
     turn: function () { var a = R(6, 9), b = R(3, 9); while (b === a) b = R(3, 9); return { kind: 'pad', n: a * b, say: a + ' × ' + b + ' = ' + a * b + '. So ' + b + ' × ' + a + ' = ?',
       show: '<div class="num" style="text-align:center">' + b + ' × ' + a + ' = <span style="color:#e0452b">?</span></div>', short: 'turn ' + a + ' × ' + b, why: 'Turn it around: the answer stays <b>' + a * b + '</b>.' }; },
     fact: function () { var a = R(3, 9), b = R(3, 9); return { kind: 'pad', n: a * b, say: 'What is ' + a + ' × ' + b + '?', show: '<div class="num" style="text-align:center">' + a + ' × ' + b + ' = <span style="color:#e0452b">?</span></div>', short: a + ' × ' + b,
-      why: a === 9 || b === 9 ? 'Times 10, less one group: <b>' + a * b + '</b>.' : 'Break it apart into easy facts: <b>' + a * b + '</b>.' }; },
+      why: (function () { var m = a === 9 ? b : b === 9 ? a : 0; if (m) return '10 × ' + m + ' = ' + 10 * m + ', less one ' + m + ': <b>' + a * b + '</b>.';
+        var big = Math.max(a, b), sm = Math.min(a, b), f = sm > 5 ? 5 : 2; return f + ' × ' + big + ' = ' + f * big + ', and ' + (sm - f) + ' × ' + big + ' = ' + (sm - f) * big + '. Together: <b>' + a * b + '</b>.'; })() }; },
     easy: function () { var e = shuf([[0, R(3, 9)], [1, R(3, 9)], [2, R(3, 9)], [5, R(3, 9)], [10, R(3, 9)]]).slice(0, 3).map(function (p) { return R(0, 1) ? p[0] + ' × ' + p[1] : p[1] + ' × ' + p[0]; }),
         h = shuf([[7, 6], [8, 7], [6, 9], [7, 7], [8, 3]]).slice(0, 3).map(function (p) { return p[0] + ' × ' + p[1]; }), cards = shuf(e.concat(h));
       return { kind: 'findall', cards: cards, find: e, say: 'Tap every fact with an easy rule.', short: 'easy rules', why: 'Easy rules: times 0, 1, 2, 5 and 10. <b>' + e.join(', ') + '</b>.' }; },
@@ -73,12 +74,12 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look for 0, 1, 2, 5 or 10.', true]; PV.ask(sc, I.easy(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: Rebbe's chart has three empty boxes; find every fact that fills each. A wrong pick shows what he chose */
-  var NB = [24, 36, 48], ni = 0;
+  var NB = [24, 36, 48, 18], ni = 0;
   S.push({ id: 'big', sec: 'build', label: 'Fill Rebbe\'s chart', run: function bigRun(sc) {
     var N = NB[ni]; window.__big = { ask: true }; STAGE.item();
     var it = I.makes(N); it.say = 'Box ' + (ni + 1) + ': every fact that makes ' + N + '.'; it.pay = 'Box ' + (ni + 1) + ' is full!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'makes ' + N, slip: it.find.join(', ') }); ni++; if (ni < NB.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Two boys point at chumashim on a long bookshelf" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Rebbe\'s chart has 3 empty boxes.</p></div>' });
+      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Two boys point at chumashim on a long bookshelf" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Rebbe\'s chart has 4 empty boxes.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Fill Rebbe\'s chart', run: function (sc) {
     var it = I.apart(9, 7); it.say = 'The hardest box: 9 × 7. Break it apart.'; it.pay = '63! The chart is done.';

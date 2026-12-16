@@ -22,7 +22,7 @@
     fair: function (N) { N = N || PV.pick([12, 18, 24, 36]); var good = [], bad = [];
       for (var k = 2; k <= 9; k++) { if (N % k === 0 && N / k <= 12) good.push(k + ' boys, ' + N / k + ' each'); else bad.push(k + ' boys, ' + (Math.floor(N / k) + 1) + ' each'); }
       var find = shuf(good).slice(0, 3), cards = shuf(find.concat(shuf(bad).slice(0, 3)));
-      return { kind: 'findall', cards: cards, find: find, say: 'Tap every fair way to share ' + N + '.', short: 'fair ways for ' + N, why: 'Boys × each = ' + N + ': <b>' + find.join('; ') + '</b>.' }; }
+      return { kind: 'findall', cards: cards, find: find, say: 'Tap the fair ways to share ' + N + '.', short: 'fair ways for ' + N, why: 'Boys × each = ' + N + ': <b>' + find.join('; ') + '</b>.' }; }
   };
   var LEVELS = [
     { name: 'Level 1: share equally', n: 4, gen: function (k) { return [function () { return I.share(); }, I.fact, function () { return I.share(3, R(2, 4)); }, I.kind][k](); } },
@@ -79,11 +79,12 @@
   /* the big moment: three packing jobs for the trip, each a different move; a wrong move shows what it made */
   var JOBS = [function () { var it = I.share(4, 6); it.say = 'Bus 1: deal 24 cookies to 4 boys.'; return it; },
     function () { var it = I.bags(5, 4); it.say = 'Bus 2: 20 cookies, 5 in a bag.'; return it; },
-    function () { var it = I.fair(36); it.say = 'Bus 3: every fair way to share 36.'; return it; }], ji = 0;
+    function () { var it = I.fair(36); it.say = 'Bus 3: tap the fair ways to share 36.'; return it; },
+    function () { var it = I.share(3, 5); it.say = 'Bus 4: deal 15 cookies to 3 boys.'; return it; }], ji = 0;
   S.push({ id: 'big', sec: 'build', label: 'Pack the buses', run: function bigRun(sc) {
     var it = JOBS[ji](); window.__big = { ask: true }; STAGE.item(); it.pay = 'Bus ' + (ji + 1) + ' is packed!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Bus ' + (ji + 1), slip: it.kind === 'deal' ? '24 ÷ 4 = 6 each' : it.kind === 'group' ? '20 ÷ 5 = 4 bags' : it.find.length + ' fair ways' }); ji++; if (ji < JOBS.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.bench + '" alt="Friends share juice boxes on a bench" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Three buses. Pack each one fairly.</p></div>' });
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Bus ' + (ji + 1), slip: ji === 2 ? it.find.length + ' fair ways' : ['24 ÷ 4 = 6 each', '20 ÷ 5 = 4 bags', '', '15 ÷ 3 = 5 each'][ji] }); ji++; if (ji < JOBS.length) bigRun(sc); else PV.go(); },
+      { head: '<div class="guide"><img src="' + PIC.bench + '" alt="Friends share juice boxes on a bench" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Four buses. Pack each one fairly.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Pack the buses', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: '18 cookies. 3 boys or 6 boys?', show: '<div class="num" style="text-align:center">18 ÷ 3 = 6 &nbsp;·&nbsp; 18 ÷ 6 = 3</div>', opts: ['3 boys: more for each', '6 boys: more for each', 'The same'], right: 0, n: '3 boys',

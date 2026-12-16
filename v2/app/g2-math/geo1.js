@@ -20,9 +20,9 @@
   var LEVELS = [
     { name: 'Level 1: count sides', n: 4, gen: function (k) { return [function () { return I.sides(3); }, function () { return I.sides(4); }, function () { return I.name(R(3, 4)); }, function () { return I.sides(5); }][k](); } },
     { name: 'Level 2: count corners', n: 4, gen: function (k) { return [function () { return I.corners(R(4, 6)); }, function () { return I.match(R(4, 6)); }, function () { return I.which(R(3, 6)); }, function () { return I.name(R(5, 6)); }][k](); } },
-    { name: 'Level 3: make and name', n: 4, gen: function (k) { return [function () { return I.dots(R(4, 5)); }, function () { return I.which(R(4, 6)); }, function () { return I.sides(6); }, function () { return I.name(R(3, 6)); }][k](); } }
+    { name: 'Level 3: make and name', n: 4, gen: function (k) { return [function () { return I.dots(R(4, 5)); }, function () { return I.which(R(4, 6)); }, function () { return I.sides(6); }, function () { return I.corners(R(3, 6)); }][k](); } }
   ];
-  var checkSet = function () { return [I.sides(R(4, 6)), I.name(R(3, 6)), I.which(R(3, 6)), I.match(R(3, 6)), I.dots(R(3, 6)), I.name(R(3, 6))]; };
+  var checkSet = function () { return [I.sides(R(4, 6)), I.name(R(3, 6)), I.which(R(3, 6)), I.match(R(3, 6)), I.dots(R(3, 6)), I.corners(R(3, 6))]; };
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Sukkah shapes', run: function (sc) {
