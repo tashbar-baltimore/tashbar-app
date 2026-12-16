@@ -491,7 +491,8 @@ function micStep(){ const cloud = Store.mode==='cloud', one = JOIN.boys.length==
       <li><b>Chromebook or computer:</b> tap the small sign at the left of the web address, and set Microphone to Allow.</li>
       <li><b>iPad or iPhone:</b> tap "aA" at the left of the web address, then Website Settings, then Microphone: Allow.</li>
       <li><b>Android phone:</b> tap the small sign at the left of the web address, then Permissions, then Microphone.</li></ul>
-      <button id="mictry" style="width:100%;min-height:52px">I turned it on. Try again</button></div>
+      <button id="mictry" style="width:100%;min-height:52px">I turned it on. Try again</button>
+      ${cloud ? '' : '<p class="muted">This copy saves nothing, so you may also <button class="plain" id="micskip">go on without the microphone</button>.</p>'}</div>
     ${cloud ? `<label class="agree"><input type="checkbox" id="agree"><span><b>His voice helps other children.</b> While he reads, we save his voice reading each word, with no name, no account and nothing about who he is: only the word and whether it was right. Nobody can play it back from the app. We use these recordings for one thing: to teach our own computer to hear Hebrew reading, so one day it can help every child read on his own. <b>I am his parent, or I have his parent's permission, and I agree.</b> Want his recordings deleted? Write to us and we will delete them.</span></label>`
       : '<p class="muted">This copy is on this device only. It saves no recordings.</p>'}
     <button class="gold" id="micgo" hidden disabled>Go to the gate</button>`);
@@ -503,6 +504,7 @@ function micStep(){ const cloud = Store.mode==='cloud', one = JOIN.boys.length==
     $('micon').hidden = true; $('mict').hidden = false; $('micgo').hidden = false;
     Voice.hear(lv => meter.style.setProperty('--lv', lv), () => { heard = true; meter.style.setProperty('--lv', 1); $('mics').textContent = 'We heard him! ✓'; KriahSound && KriahSound.jewel && KriahSound.jewel(3); ready(); }); };
   $('micon').onclick = listen; $('mictry').onclick = listen;
+  if($('micskip')) $('micskip').onclick = () => { heard = true; $('micgo').hidden = false; $('micon').hidden = true; ready(); $('micgo').click(); };
   $('micgo').onclick = async () => { if($('micgo').disabled) return; $('micgo').disabled = true;
     const consent = {v:AGREE_V, role:JOIN.role||'parent', at:Date.now(), heard:true, saves:cloud};
     try{ localStorage.setItem('kriah:agreed', JSON.stringify(consent)); }catch(e){}
