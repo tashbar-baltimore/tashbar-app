@@ -3,7 +3,9 @@
 What was changed, per lesson or game. Each seat adds its own section.
 ## Seat FIX2 HANDOFF (session_011aBuQpsJpUt6WAiopfswPi, 2026-12-16)
 - Done: `docs/v2-all/program/choices.js` (the rule 12 check for grammar and Word Study data, report `docs/v2-all/CHOICES.md`); Level 2 grammar g2-1 to g2-15 fixed (section below); g4-1 big step 1 now 6 lines.
-- Next (exact): 1) the games' fonts (rule 13): grep every `font-family` in `v2/app/games/` and give each game Andika (`../../lib/fonts/`), as the Switch Yard did; 2) the MISTAKES 47 warnings in CHOICES.md (g3, g4: a third choice never right) go to their seats 3L2 and 3L3 (written in their HANDOFFs); 3) Kindergarten pages (k-abc, k-numbers, k-shapes) and reading: look for 2-choice taps.
+- Next (exact): 1) read the math scan (runtime: every 2-choice question a boy is shown in g1-g5 math while the play test runs; scratch copy of `v2/tests/g2-math-pv.js` with a PV.ask hook that logs `TWO|...`) and fix or hand to 2L / 2L0; 2) reading (Review Rooms) and writing: look for 2-choice taps; 3) re-run `choices.js` after the seats fix the MISTAKES 47 warnings.
+- Handed over: Snowline's 230 two-gate sorts to 1G (`docs/v2-all/pieces/snowline-HANDOFF.md`); g3/g4 "third choice never right" to 3L2/3L3. The Builders' Yard (compare has <, >, =), Sky Bridges (typed answers), Case Files (tap the word) and Switch Yard (3G's cuts) have no 2-choice moves.
+- Known, not mine: `v2/tests/k-abc-unit1.js` fails "the menu shows Unit 1 games" on the branch as it was before FIX2 (same result on an untouched copy).
 - Decided: sorts into two bins where he places 4 or more cards, and the math `pairs` kind, are not guessing (all right by chance is 1 in 16 or less): they stay (answers the 3L3 and 2L questions above). A "tap every" needs 4+ cards and 2+ wrong ones.
 - Checks: `node docs/v2-all/program/choices.js -v` (exit 1 on any 2-choice question); play: `G2ONLY=grammar/g2-1,... node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`.
 
