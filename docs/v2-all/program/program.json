@@ -1018,7 +1018,7 @@
       "game": "The Sky Bridges, level E1 Equal groups of 2, 5, 10",
       "family": "2. Place value and facts",
       "plan": "/g2-math/times0.html",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Equal shares: division as sharing",
@@ -1028,7 +1028,7 @@
       "game": "The Sky Bridges, level H1 Fair shares",
       "family": "2. Place value and facts",
       "plan": "/g2-math/share0.html",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      }
     ],
     "3": [
@@ -1164,7 +1164,7 @@
       "game": "The Sky Bridges, level MQ Square facts",
       "family": "2. Place value and facts",
       "plan": "/g3-math/sq1.html",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Divide by 1, 2, 5, 10 with fact families (her Book 7)",
@@ -1174,7 +1174,7 @@
       "game": "The Sky Bridges, level D1 Divide by 1, 2, 5 and 10",
       "family": "2. Place value and facts",
       "plan": "/g3-math/div3.html",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Divide by 9 (her Book 7)",
@@ -1184,7 +1184,7 @@
       "game": "The Sky Bridges, level D9 Divide by 9",
       "family": "2. Place value and facts",
       "plan": "/g3-math/div4.html",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Place value to 10,000",
@@ -1194,7 +1194,7 @@
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
       "plan": "/g3-math/pv10k.html",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Add and subtract 3- and 4-digit numbers",
@@ -1204,7 +1204,7 @@
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
       "plan": "/g3-math/col3.html",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Time to the minute, elapsed time",
@@ -1220,7 +1220,7 @@
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
       "plan": "/g3-math/mul3.html",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Divide with remainders",
@@ -1230,7 +1230,7 @@
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
       "plan": "/g3-math/rem3.html",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Lines, angles, polygons, triangles, quadrilaterals",
@@ -1266,7 +1266,7 @@
       "code": "MATH.PV.L05.01",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Each place is worth 10 times the place to its right",
@@ -1276,7 +1276,7 @@
       "code": "MATH.PV.L05.03",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Compare and order numbers to 1,000,000",
@@ -1286,7 +1286,7 @@
       "code": "MATH.PV.L05.04",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Round big numbers to any place",
@@ -1296,7 +1296,7 @@
       "code": "MATH.PV.L05.02",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Add big numbers in columns",
@@ -1306,7 +1306,7 @@
       "code": "MATH.OPS.L05.03",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Subtract big numbers in columns, across zeros",
@@ -1316,7 +1316,7 @@
       "code": "MATH.OPS.L05.06",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Times and division facts through 12 (x11 from her Book 7)",
@@ -1326,7 +1326,7 @@
       "code": "MATH.OPS.L05.12",
       "game": "The Sky Bridges, levels M11, M12, MZ, DZ (chapter 7, The Far Ridge)",
       "family": "2. Place value and facts",
-      "status": "draft: plays to Done at both sizes; review next; HALF.map line added"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next; HALF.map line added"
      },
      {
       "skill": "Expressions, parentheses and letters (bar model with ?)",
@@ -1336,7 +1336,7 @@
       "code": "MATH.OPS.L05.13",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Times as many: compare with the bar model",
@@ -1346,7 +1346,7 @@
       "code": "MATH.OPS.L05.04",
       "game": "The Sky Bridges, level TA Times as many (the beam is the bar model)",
       "family": "2. Place value and facts",
-      "status": "draft: plays to Done at both sizes; review next; HALF.map line added"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next; HALF.map line added"
      },
      {
       "skill": "Multiply 2-, 3- and 4-digit numbers by 1 digit",
@@ -1356,7 +1356,7 @@
       "code": "MATH.OPS.L05.01",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Multiply by multiples of 10",
@@ -1366,7 +1366,7 @@
       "code": "MATH.OPS.L05.08",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Multiply 2 digits by 2 digits",
@@ -1376,7 +1376,7 @@
       "code": "MATH.OPS.L05.09",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Divide with a remainder; zeros in the quotient",
@@ -1386,7 +1386,7 @@
       "code": "MATH.OPS.L05.10",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Long division by 1 digit (after the fluency gate)",
@@ -1396,7 +1396,7 @@
       "code": "MATH.OPS.L05.02",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Stories: what the remainder means",
@@ -1406,7 +1406,7 @@
       "code": "MATH.OPS.L05.05",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Factors, multiples, prime and composite",
@@ -1416,7 +1416,7 @@
       "code": "MATH.OPS.L05.11",
       "game": "The Sky Bridges, level FP Factor pairs (prime and composite stay in the lesson)",
       "family": "2. Place value and facts",
-      "status": "draft: plays to Done at both sizes; review next"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Divide by 2 digits",
