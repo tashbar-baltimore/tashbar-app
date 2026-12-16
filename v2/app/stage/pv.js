@@ -524,7 +524,7 @@
     }
     if (it.kind === 'pay') {   /* make an amount: tap coins from the bank into the tray; tap a coin in the tray to take it back */
       var tray = [];
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="bank">' + ['q', 'd', 'n', 'p'].map(function (c) { return PV.coin(c, 'data-coin="' + c + '"'); }).join('') + '</div>' +
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="bank">' + (it.bank || ['q', 'd', 'n', 'p']).map(function (c) { return PV.coin(c, 'data-coin="' + c + '"'); }).join('') + '</div>' +
         '<div class="tray" id="tr"></div><div class="runline" id="rl"></div><div style="text-align:right"><button class="trade" id="mkc" style="font-size:22px;padding:12px 26px">Check</button></div>');
       var drawT = function () { $('#tr').innerHTML = tray.length ? tray.map(function (c, i) { return PV.coin(c, 'data-tc="' + i + '"'); }).join('') : '<em>Tap coins to put them here.</em>';
         $('#rl').innerHTML = quiet || it.noTotal ? '' : it.from != null ? it.from + '¢ + ' + PV.csum(tray) + '¢ change = <b>' + (it.from + PV.csum(tray)) + '¢</b>' + (it.from + PV.csum(tray) === 100 ? ' = $1 ✔' : '') : 'In the tray: <b>' + PV.csum(tray) + '¢</b>';
@@ -558,6 +558,18 @@
       $$('[data-hv]').forEach(function (b) { b.onclick = function () { ch = ((ch - 1 + +b.dataset.hv + 12) % 12) + 1; STAGE.tone([[450, .04, .06, 'sine']]); drawC(); }; });
       $('#tck').onclick = function () { finish(ch === it.h && cm === it.m, PV.tstr(ch, cm), $('#tck'), it.why || ('The clock shows ' + PV.tstr(ch, cm) + '. We need ' + PV.tstr(it.h, it.m) + '.')); };
       drawC(); return;
+    }
+    if (it.kind === 'units') {   /* Level 1 (seat 2L0): measure with units. A rope it.n units long (it.n <= 10); he lays cubes end to end with + 1 cube (- 1 takes one off);
+       when the cubes reach the end exactly, the keypad shows and he writes how many. In the check the cubes are already laid. it.color: the rope's colour */
+      var uN = quiet ? it.n : 0;
+      PV.show(sc, head + STAGE.say(it.say || 'Lay cubes under it. How long is it?') + (it.show || '') + '<div class="umeas"><div class="urib" style="width:' + it.n * 9 + '%;background:' + (it.color || '#a0522d') + '"></div><div class="ucubes" id="uc"></div></div>' +
+        (quiet ? '' : '<div class="hopbtns"><button class="trade" data-ub="-1">− 1 cube</button><button class="trade" data-ub="1">+ 1 cube</button></div>') + '<div class="runline" id="rl"></div><div id="w"></div>');
+      var drawU = function () { var h = ''; for (var k = 0; k < uN; k++) h += '<span class="ucube' + (k >= it.n ? ' over' : '') + '"></span>'; $('#uc').innerHTML = h;
+        if (!quiet) $('#rl').innerHTML = uN < it.n ? (uN ? uN + ' cubes. Keep going to the end.' : 'Start at the left end.') : uN > it.n ? 'Too many! It goes past the end.' : 'Right to the end. How many cubes?';
+        if (uN === it.n && !$('#w').innerHTML) PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why); });
+        if (uN !== it.n) $('#w').innerHTML = ''; };
+      $$('[data-ub]').forEach(function (b) { b.onclick = function () { uN = Math.max(0, Math.min(11, uN + +b.dataset.ub)); STAGE.tone([[440 + uN * 30, .04, .06, 'sine']]); drawU(); }; });
+      drawU(); return;
     }
     if (it.kind === 'rmeas' && !quiet && !it.nodrag) {   /* measure with a real move: slide the ruler so 0 lines up with the ribbon, then tap where it ends */
       var ra = it.start || 0, rN = it.cm ? 30 : 12, rU = it.cm ? 76 / 2.54 : 76, ro = ra ? 0 : (ra + it.n + 2 <= rN ? 2 : 1), rmoved = false;
@@ -896,10 +908,10 @@
         '<div class="opbtns"><button class="pk" data-op="+">+ Add</button><button class="pk" data-op="-">− Take away</button></div><div id="w"></div>');
       $$('[data-op]').forEach(function (b) { b.onclick = function () {
         if ($('#w').innerHTML) return;
-        var ok = b.dataset.op === it.op; b.classList.add(ok ? 'pick' : 'nope');
+        var useAlt = it.alt && b.dataset.op === it.alt, ok = b.dataset.op === it.op || useAlt; b.classList.add(ok ? 'pick' : 'nope');   /* it.alt: a second right sign (adding up to a missing part), shown as it.altEq */
         if (!ok) { finish(false, b.dataset.op, b, it.whyOp || it.why); return; }
         STAGE.tone([[660, .06, .08, 'sine']]);
-        $('#w').innerHTML = '<div class="num" style="text-align:center">' + it.a + (it.op === '+' ? ' + ' : ' − ') + it.b + ' = ?</div><div id="w2"></div>';
+        $('#w').innerHTML = '<div class="num" style="text-align:center">' + (useAlt ? it.altEq : it.a + (it.op === '+' ? ' + ' : ' − ') + it.b + ' = ?') + '</div><div id="w2"></div>';
         PV.pad($('#w2'), function (val, el) { finish(val === it.n, val, el, it.why); });
       }; });
       return;
