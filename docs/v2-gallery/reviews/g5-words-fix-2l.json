@@ -1,0 +1,193 @@
+{
+ "batch": "WS-G45-FIX, g5-words ws16-ws20 (the last five, taken from the end; re-review after g5-words-rev3-d.json)",
+ "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of these units, the maker or the fixes; builds Grade 2-5 math)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "supersedes": [
+  "g5-words-rev3-d.json"
+ ],
+ "how": "Read ws16-ws20 line by line against REV3's notes (g5-words-rev3-d.json) and the maker's blank, cue and hookAsk parts (ws-unit.js). Checked every pile, blank, cue, rhyme set and decoy, every sentence and every note fix by hand. Played all five to Done at 1366 (3 stars) and 390 with misses: 10 OK, 0 fails. Looked at the opening tap-every (ws18, ws20 at 390), the Together sorts (ws16, ws18 at 1366; ws17, ws19 at 390) and the rhymes (ws18 at 1366, ws17 at 390).",
+ "lessons": {
+  "g5-words/ws16": {
+   "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of these units, the maker or the fixes; builds Grade 2-5 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers_checked": "All 20 words in the right pile (en / an, on, ain / al, el / le); 4 rhyme sets right (angle, frighten, chuckle, fable), every decoy off; 6 note fixes right; oops (silent t) right.",
+   "fixes_checked": [
+    "builds: 'Units 14-15: le, al, el and er, or, ar endings': fixed.",
+    "Look-only sort: the cards blank the ending (nozz?, pretz?, mount?, list?) and say the word: fixed."
+   ],
+   "missing": [],
+   "change": [
+    "Small: the sort hint still says 'Look at the last two or three letters.', but those letters are now hidden. Say instead: 'Say it. Which ending did you learn?'"
+   ],
+   "upgrade": []
+  },
+  "g5-words/ws17": {
+   "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of these units, the maker or the fixes; builds Grade 2-5 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers_checked": "All 19 sorted words in the right meaning pile (un, dis, non: not; re: again; under, sub: under; over: too much; mis: wrong). 5 rhyme sets right (regain: remain, explain; unaware: beware, repair; submerge: emerge, urge; reunite: ignite, polite; misguide: provide, decide), decoys off. 6 note fixes right; oops (keep the h) right.",
+   "fixes_checked": [
+    "builds: 'Level 4 Unit 28: prefixes and suffixes': fixed.",
+    "Sorted by meaning (not or undo / again / under, over or wrong), not by letters: fixed.",
+    "False rule: the hook now says 'Most prefixes go in front of a whole word'; repaired is out of the piles and its card says 're is part of repair': fixed.",
+    "Note picture is Yehuda, not kelp: fixed."
+   ],
+   "missing": [],
+   "change": [],
+   "upgrade": []
+  },
+  "g5-words/ws18": {
+   "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of these units, the maker or the fixes; builds Grade 2-5 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers_checked": "Every cue and stress checked: CON-test (a game), COM-bat, CON-duct (how you act), CON-tract (a deal), CON-flict, PRO-test (a march), PRES-ent (a gift), REB-el, EN-trance (a door), DES-ert (sand), SUB-ject, MIN-ute: first part loud. con-TENT (happy), per-MITS (lets), re-FUSE (say no), ex-TRACT (pull out), in-SERT (put in): last part loud. All right. Rhymes: dessert (alert, skirt), confuse (refuse 'say no', excuse 'to forgive'), tent (content 'happy', event): right.",
+   "fixes_checked": [
+    "builds: 'Unit 17: prefixes': fixed.",
+    "Sorted by which part is loud for the meaning on the card (cue), not by first letters: fixed.",
+    "4 rhyme sets (was 2); convert is gone: fixed."
+   ],
+   "missing": [],
+   "change": [
+    "Small: the rhyme decoy 'insect' (for effect) shares the end letters and sound -ect; a boy who hears 'insect / effect' as a rhyme is marked wrong. Use a clear decoy, such as 'effort'."
+   ],
+   "upgrade": []
+  },
+  "g5-words/ws19": {
+   "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of these units, the maker or the fixes; builds Grade 2-5 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers_checked": "All 20 words in the right pile (cher / ture / sure or zure); rhymes right (measure: treasure, pleasure; creature: teacher, feature; pressure: fresher, refresher); 6 note fixes right; oops right.",
+   "fixes_checked": [
+    "builds: 'Unit 15: /er/ at the end': fixed.",
+    "Look-only sort: blanks (stret?, crea?, sear?, mea?) and the word is said: fixed.",
+    "Rule says 'usually ture' and names the cher base-word case; butcher is 'learn this one': fixed."
+   ],
+   "missing": [],
+   "change": [
+    "Small: the sort hint 'cher, ture or sure? Look at the end.' points at letters that are now hidden. Say: 'Base word ends in ch? Then cher. If not, most are ture.'"
+   ],
+   "upgrade": []
+  },
+  "g5-words/ws20": {
+   "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of these units, the maker or the fixes; builds Grade 2-5 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers_checked": "All 20 words in the right pile (16 ance, 4 ence); the ant/ent rule matches every 'say' card (distant, ignorant, brilliant, radiant, resistant, reluctant, hesitant; absent, dependent, resident, persistent); balance, substance, ambulance and the action words are 'learn it'. Rhymes right (stance, fence, glance); 6 note fixes right; oops right.",
+   "fixes_checked": [
+    "builds: 'Unit 17: prefixes (parts added to a word)': fixed.",
+    "Look-only sort: blanks (subst?, resist?, depend?, persist?) and the word is said: fixed.",
+    "Note picture is Yehuda, not the Andes: fixed."
+   ],
+   "missing": [],
+   "change": [],
+   "upgrade": []
+  }
+ }
+}
