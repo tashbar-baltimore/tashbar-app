@@ -38,17 +38,17 @@ GRU({
   we: [
     T('Eli hugged his blanket and smiled.', ['hugged', 'his', 'blanket', 'and', 'smiled'], TP, 'What did Eli do? <b>hugged his blanket and smiled</b>.', { hint: 'Find the subject. Take every word after it.' }),
     W('Which joins them right? Who\'s right?', sh('Dov grabbed a pole. Dov held it up.'), ['Dovid', 'Dov grabbed a pole and held it up.'], ['Avi', 'Dov grabbed a pole, Dov held it up.'], 0, 'Same subject: say Dov once and join with and. <b>Dov grabbed a pole and held it up.</b>', { hint: 'Say Dov only once.', pay: 'Dovid is right!' }),
-    P('One predicate or two?', sh('The tent flopped and fell down.'), OM, 1, 'The tent did two things: <b>flopped</b> and <b>fell down</b>.', { hint: 'How many things did the tent do?' }),
+    P('How many predicates?', sh('The tent flopped and fell down.'), OM, 1, 'The tent did two things: <b>flopped</b> and <b>fell down</b>.', { hint: 'How many things did the tent do?' }),
     B('Shmuli packed a flashlight and zipped his bag.', JN, 'One Shmuli, two predicates: <b>Shmuli packed a flashlight and zipped his bag.</b>', ['Shmuli'], { show: sh('Shmuli packed a flashlight. Shmuli zipped his bag.'), hint: 'Say Shmuli once. Use and.' })
   ],
   levels: ['Level 1: one or two predicates?', 'Level 2: tap the whole predicate', 'Level 3: join them'],
   L1: [
-    P('One predicate or two?', sh('Hop jumped and ran away.'), OM, 1, 'Hop did two things: <b>jumped</b> and <b>ran away</b>.'),
-    P('One predicate or two?', sh('Shmuli and Dov held the poles.'), OM, 0, 'Two people, one thing they did: <b>held the poles</b>. And joins the subjects here.'),
-    P('One predicate or two?', sh('Abba smiled and gave us cupcakes.'), OM, 1, 'Abba did two things: <b>smiled</b> and <b>gave us cupcakes</b>.'),
-    W('One predicate or two? Who\'s right?', sh('Eli and Hop slept.'), ['Naftali', 'One. Eli and Hop did one thing.'], ['Chaim', 'Two. It has the word and in it.'], 0, 'And joins two subjects here. They did one thing: <b>slept</b>.', { c: ['Avi', 'None. It is a fragment.'] }),
-    P('One predicate or two?', sh('The boys sat in the tent.'), OM, 0, 'The boys did one thing: <b>sat in the tent</b>.'),
-    P('One predicate or two?', sh('Dov sat on the blanket.'), OM, 0, 'Dov did one thing: <b>sat on the blanket</b>.')
+    P('How many predicates?', sh('Hop jumped and ran away.'), OM, 1, 'Hop did two things: <b>jumped</b> and <b>ran away</b>.'),
+    P('How many predicates?', sh('Shmuli and Dov held the poles.'), OM, 0, 'Two people, one thing they did: <b>held the poles</b>. And joins the subjects here.'),
+    P('How many predicates?', sh('Abba smiled and gave us cupcakes.'), OM, 1, 'Abba did two things: <b>smiled</b> and <b>gave us cupcakes</b>.'),
+    W('How many predicates? Who\'s right?', sh('Eli and Hop slept.'), ['Naftali', 'One. Eli and Hop did one thing.'], ['Chaim', 'Two. It has the word and in it.'], 0, 'And joins two subjects here. They did one thing: <b>slept</b>.', { c: ['Avi', 'None. It is a fragment.'] }),
+    P('How many predicates?', sh('The boys sat in the tent.'), OM, 0, 'The boys did one thing: <b>sat in the tent</b>.'),
+    P('How many predicates?', sh('The soft blue blanket.'), OM, 2, 'It names a blanket. It does not say what it did. No predicate.')
   ],
   L2: [
     T('Dov waved and called to Shmuli.', ['waved', 'and', 'called', 'to', 'Shmuli'], TP, 'What did Dov do? <b>waved and called to Shmuli</b>.'),
@@ -85,15 +85,15 @@ GRU({
     P('Which end mark fits?', '<p class="spsent">Dov shouts fast:<br><b>Catch the pole</b></p>', ['.', '?', '!'], 2, 'He shouts it fast. A strong command: an exclamation mark.')
   ],
   check: [
-    P('One predicate or two?', sh('Eli smiled and waved.'), OM, 1, 'Eli did two things: <b>smiled</b> and <b>waved</b>.'),
-    P('One predicate or two?', sh('Dov and Eli waved.'), OM, 0, 'Two people, one thing: <b>waved</b>.'),
+    P('How many predicates?', sh('Eli smiled and waved.'), OM, 1, 'Eli did two things: <b>smiled</b> and <b>waved</b>.'),
+    P('How many predicates?', sh('Dov and Eli waved.'), OM, 0, 'Two people, one thing: <b>waved</b>.'),
     T('Hop climbed up and sat down.', ['climbed', 'up', 'and', 'sat', 'down'], TP, 'What did Hop do? <b>climbed up and sat down</b>.'),
     B('Shmuli woke up and looked out.', JN, 'One Shmuli: <b>Shmuli woke up and looked out.</b>', ['Shmuli'], { show: sh('Shmuli woke up. Shmuli looked out.') }),
     P(WJ, sh('Dov stood up. Dov stretched.'), ['Dov stood up, Dov stretched.', 'Dov stood up and stretched.', 'Dov stood. Up and stretched.'], 1, 'One Dov: <b>Dov stood up and stretched.</b>'),
-    W('One predicate or two? Who\'s right?', sh('Abba opened the box and smiled.'), ['Dovid', 'One. Abba is the only subject here.'], ['Avi', 'Two. Abba opened it and smiled.'], 1, 'One subject, two things he did: two predicates.', { c: ['Chaim', 'None. Smiled is not a sentence by itself.'] }),
+    W('How many predicates? Who\'s right?', sh('Abba opened the box and smiled.'), ['Dovid', 'One. Abba is the only subject here.'], ['Avi', 'Two. Abba opened it and smiled.'], 1, 'One subject, two things he did: two predicates.', { c: ['Chaim', 'None. Smiled is not a sentence by itself.'] }),
     T('The boys packed up and went inside.', ['packed', 'up', 'and', 'went', 'inside'], TP, 'What did they do? <b>packed up and went inside</b>.'),
     B('Eli sat up and rubbed his eyes.', JN, 'One Eli: <b>Eli sat up and rubbed his eyes.</b>', ['Eli'], { show: sh('Eli sat up. Eli rubbed his eyes.') }),
-    P('One predicate or two?', sh('The lantern glowed all night.'), OM, 0, 'The lantern did one thing: <b>glowed all night</b>.'),
+    P('How many predicates?', sh('The lantern by the tent.'), OM, 2, 'It names a lantern. It does not say what it did. No predicate.'),
     P(WJ, sh('Hop ate a crumb. Hop fell asleep.'), ['Hop ate a crumb, Hop fell asleep.', 'Hop ate and a crumb fell asleep.', 'Hop ate a crumb and fell asleep.'], 2, 'One Hop: <b>Hop ate a crumb and fell asleep.</b>'),
     T('Dov will wake up and call me.', ['will', 'wake', 'up', 'and', 'call', 'me'], TP, 'Will helps both: <b>will wake up and call me</b>.'),
     B('The sun came up and shone.', JN, 'One sun: <b>The sun came up and shone.</b>', ['sun'], { show: sh('The sun came up. The sun shone.') })
