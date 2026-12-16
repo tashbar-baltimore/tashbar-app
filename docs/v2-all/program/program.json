@@ -947,6 +947,13 @@
       "game": "none yet: no game practices halves and quarters at Level 1 (waits on 2G)"
      },
      {
+      "skill": "Picture graphs: read and make one, most, fewest, how many more",
+      "lesson": "/g1-math/graph.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: picture and bar graphs), Level 1 skill MATH.STAT.L02.01; bar graphs and surveys stay at Level 2 (g2-math/data1)",
+      "code": "MATH.STAT.L02.01",
+      "game": "none yet: no game practices graphs at Level 1 (waits on 2G)"
+     },
+     {
       "skill": "Add and take away review (book 1.4)",
       "lesson": "",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
