@@ -1,0 +1,51 @@
+/* v2/app/g5-words/ws8.js: Grade 5 Word Study, Unit 8 (Inflectional endings). Code WS.G5.U08.
+   SOURCE: Mrs. Khaver's Words Book 5, Unit 8: her skill and all 20 words (jogging dripping skimmed accepted amusing easing regretted forbidding referred injured deserved applied relied renewing complicated qualified threatening gnarled envied fascinated); review difficulties notches rodeos adoring.
+   New rule: before ed or ing: (1) one short vowel + one consonant at the end of a stressed syllable: double it (jog → jogging, regret → regretted, refer → referred);
+   if the last syllable is not stressed, don’t (threaten → threatening). (2) Silent e: drop it (amuse → amusing). (3) Consonant + y: y to i before ed (apply → applied).
+   (4) Otherwise just add (accept → accepted). Builds on: Grade 4 Units 16-17. Engine: ../g2-words/ws-unit.js. */
+WSU({
+id: 'g5-ws8', skill: 'I can add ed and ing to any word.', teams: 'ing|ed',
+say: { jogging: 'jog + g + ing', dripping: 'drip + p + ing', skimmed: 'skim + m + ed', regretted: 're · GRET + t + ed (stress on gret)', forbidding: 'for · BID + d + ing (stress on bid)', referred: 're · FER + r + ed (stress on fer)',
+ amusing: 'amuse, drop the e, + ing', easing: 'ease, drop the e, + ing', injured: 'injure, drop the e, + ed', deserved: 'deserve, drop the e, + ed', complicated: 'complicate, drop the e, + ed', fascinated: 'fascinate, drop the e, + ed',
+ applied: 'apply: y to i, + ed', relied: 'rely: y to i, + ed', qualified: 'qualify: y to i, + ed', envied: 'envy: y to i, + ed',
+ accepted: 'accept + ed', renewing: 'renew + ing', threatening: 'THREAT · en + ing (stress on threat, so no double)', gnarled: 'gnarl + ed (g is silent)',
+ adoring: 'adore, drop the e, + ing', difficulties: 'difficulty: y to i, + es', notches: 'notch + es', rodeos: 'rodeo + s', potatoes: 'potato + es', countries: 'country: y to i, + es' },
+groups: [
+ { bin: 'double the last letter', tap: 'a doubled last letter', tapSay: 'Tap words where the last letter doubled.', words: ['jogging', 'dripping', 'skimmed', 'regretted', 'forbidding', 'referred'] },
+ { bin: 'drop the e', tap: 'a dropped e', tapSay: 'Tap words where the e was dropped.', words: ['amusing', 'easing', 'injured', 'deserved', 'complicated', 'fascinated'] },
+ { bin: 'y to i', tap: 'y changed to i', tapSay: 'Tap words where y became i.', words: ['applied', 'relied', 'qualified', 'envied'] },
+ { bin: 'just add', tap: 'nothing changed', tapSay: 'Tap words where nothing changed.', words: ['accepted', 'renewing', 'threatening', 'gnarled'] }
+],
+SENT: {
+ jogging: 'Abba goes ___ every morning.', dripping: 'Water was ___ from the tap.', skimmed: 'I ___ the page to find the answer.', regretted: 'He ___ saying the unkind words.', forbidding: 'The sign was ___ dogs in the park.', referred: 'The rebbi ___ us to the next pasuk.',
+ amusing: 'The story was very ___.', easing: 'The rain was ___ up at last.', injured: 'He ___ his ankle playing ball.', deserved: 'He ___ the prize for his hard work.', complicated: 'That puzzle was ___.', fascinated: 'We were ___ by the stars.',
+ applied: 'My brother ___ to a new yeshiva.', relied: 'We ___ on Zeidy’s map.', qualified: 'Our team ___ for the finals.', envied: 'He never ___ his friend’s new bike.',
+ accepted: 'He ___ the gift with thanks.', renewing: 'We are ___ our library cards.', threatening: 'Dark clouds were ___ rain.', gnarled: 'The old tree had ___ branches.'
+},
+CLUE: { skimmed: 'read quickly', regretted: 'felt sorry about', forbidding: 'not allowing', referred: 'sent someone to look at', envied: 'wished you had what someone else has', gnarled: 'twisted and knotty', fascinated: 'very interested' },
+RHY: [ ['logging', ['jogging', 'clogging'], ['lagging', 'easing']], ['slipping', ['dripping', 'tripping'], ['sleeping', 'renewing']], ['spied', ['applied', 'relied'], ['spade', 'gnarled']], ['pleasing', ['easing', 'teasing'], ['pressing', 'skimmed']], ['preferred', ['referred', 'stirred'], ['prepared', 'envied']] ],
+warm: [ ['potatoes', 'We peeled potatoes.'], ['countries', 'Many countries came.'] ],
+review: [ ['rodeos', 'Cowboys ride at rodeos.'], ['adoring', 'The adoring crowd cheered.'] ],
+heart: [ ['opened', 'I opened the door.'], ['visited', 'We visited Bubby.'], ['traveled', 'We traveled far.'] ],
+sortSay: 'Sort by how the base word changed.', sortHint: 'Find the base word. What changed?',
+hook: { label: 'The tap', title: 'Water was <em>dripping</em> from the tap.', pic: '/pics/dripping-tap.webp', alt: 'A tap with drops of water falling from it',
+ lines: ['Abba <b>applied</b> a new washer. Then it stopped!', 'drip → dripping. apply → applied.', 'Each base word changed in its own way.'] },
+hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Dark clouds were ___ rain.</p>', opts: ['threatenning', 'threatening'], right: 1, n: 'threatening',
+ why: 'THREAT · en: the stress is on threat, not en. So don’t double: <b>threatening</b>.', pay: 'No stress, no double!' },
+teach: [
+ { label: 'stress', title: 'Watch me spell <em>regretted</em>.', parts: ['regret', 't', 'ed'], notes: ['Base word: <b>regret</b>. Say it: re · GRET. The stress is on gret.', 'Stressed, one short vowel, one consonant: double it. Add <b>t</b>.', 'Add <b>ed</b>.'], end: 'regret + t + ed: regretted.' },
+ { label: 'drop e', title: 'Now <em>complicated</em>.', parts: ['complicat', 'ed'], notes: ['Base word: <b>complicate</b>. Drop the silent e.', 'Add <b>ed</b>.'], end: 'complicate, drop the e: complicated.' },
+ { label: 'y to i', title: 'Now <em>qualified</em>.', parts: ['qualif', 'i', 'ed'], notes: ['Base word: <b>qualify</b>. A consonant, f, before y.', 'Change y to <b>i</b>.', 'Add <b>ed</b>.'], end: 'qualify → qualified.' }
+],
+who: { kind: 'who', say: 'How do you spell "referred"? Who’s right?', show: '<p class="spsent">The rebbi ___ us to the next pasuk.</p>',
+ opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'refered' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'referred' } ], right: 1,
+ why: 're · FER: the stress is on fer. Double the r: <b>referred</b>.', pay: 'Eli doubled the r!', hint: 'Say it. Where is the stress?' },
+we3: { w: 'accepted', hint: 'accept, then ed.' },
+par: { who: 'Yossi', pic: '/pics/dripping-tap.webp', alt: 'A dripping tap',
+ text: 'This morning I went joging. The tap was driping when I came home. Abba aplyed a new washer. I was fasinated. It was not complecated. Now the drip is easeing.',
+ fix: [['joging', 'jogging'], ['driping', 'dripping'], ['aplyed', 'applied'], ['fasinated', 'fascinated'], ['complecated', 'complicated'], ['easeing', 'easing']] },
+oops: { say: 'Dovid spelled envied as envyed. Why is it wrong?', pic: '/pics/core-f-cast-dovid.webp', alt: 'Dovid',
+ wrote: 'He never <b>envyed</b> his friend.', opts: ['Consonant + y: change y to i before ed.', 'envied doubles the v.', 'envied drops the e.'], right: 0, n: 'ied',
+ why: 'envy → env + i + ed: <b>envied</b>.', pay: 'y to i!', w: 'envied' },
+done: { say: 'I can add ed and ing!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+});

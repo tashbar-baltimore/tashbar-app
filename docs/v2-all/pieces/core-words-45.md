@@ -21,7 +21,7 @@ Grade 5 (Words Book 5, her full 20-word lists, no added words): Units 1-5 (short
 ## Game levels done to unit: none (seat 1G)
 ## Next
 1. Her 3 passes on Units 1-5 (edit, line edit, proofread); then the HoS's look on the panel.
-2. Grade 5 Units 6-10 (oi/ou/aw; plurals; endings; contractions; closed syllables).
+2. Grade 5 Units 6-10 built (aw/oi/ou; plurals; endings; contractions; closed syllables): all reach Done at 1366 and 390 with misses, 0 fails; review 8 next. Then Units 11-15.
 3. Seat 1G: Snowline levels for WS.G4.U01-U05, then `HALF.map` lines.
 
 ## Decisions
