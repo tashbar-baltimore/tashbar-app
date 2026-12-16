@@ -1,0 +1,24 @@
+# Quiz Showdown — HANDOFF
+
+**What the HoS asked (2026-12-16):** "upgrade this game big time ... make it in a way that any topic could be chosen, and it'll make a Jeopardy game out of it ... Make different templates. Make the different music options ... you don't have to add it yet to 2.0, but get it to the point that it will be able to absorb any ... It'll be in the arena." He will explain later how to add it to the Arena.
+
+## Done
+- A class quiz show run by the teacher, with no typing: a team answers out loud, the teacher shows the answer and taps ✓ RIGHT or ✗ WRONG, and the score goes up by itself. Turns go Team 1, 2, 3, ... Upgraded from the Sign of the Beaver game a 5th grader wrote (that game is the first ready-made game, `boards/sign-of-the-beaver.js`).
+- Home: Play a game (ready-made games and My games), Make one from lessons, Make a new game, Open a game file, Continue.
+- 5 looks (Forest Trail, TV Studio, Outer Space, Stadium, Gold Scroll) and 4 music choices (Game Show, Rock Arena, Silly, No music). Real recorded music by Kevin MacLeod (CC BY 4.0, credited on the Credits screen). The real Jeopardy theme is owned by Sony, so it is not used.
+- 1 to 6 teams, 2 to 6 categories, 3 to 5 questions in each, a timer, 0 to 2 hidden bonus squares with bets, a final round with bets, a "take money away" choice, a podium tap to fix a score, "Oops, undo", ON FIRE streaks, new-leader banners, read-aloud.
+- Game Maker (`maker.js`): type questions, add pictures, fill one category or the whole board from lessons, save in My games, download one file to email (opens with no internet), download/open a .json of the questions.
+- Lessons: `boards/lesson-bank.js` holds 1,754 lessons (all subjects) taken from 1.0 by `tools/quiz-show/extract-lessons.js` and cleaned by `tools/quiz-show/clean.js` (no "Tap it" questions, no typing instructions, fraction answers as fractions).
+- One-file build to email: `node tools/quiz-show/build.js out.html` (about 11 MB).
+
+## Checks (run these)
+- Build: `node tools/quiz-show/build.js /tmp/qs.html`
+- Playthrough (Playwright, 1366×768 and phone): play the Beaver game through all squares, final and winner; make a game from 4 fractions lessons; download the email file and open it. Last run: no errors.
+
+## Next step
+Wait for the HoS to say how it goes into the 2.0 Arena. Then, on `claude/v2-all`: the Arena door in `v2/app/index.html`, a button on `/all/`, `docs/v2-all/pieces/quiz-show.md`, a row in `docs/v2-all/board/board.json`, the pictures, sounds and music into `art/` with catalog rows, and a test in `v2/tests/`.
+
+## HOS QUESTIONS (the work goes on; these only matter when it goes into 2.0)
+- HOS QUESTION: 2.0 game rule G7 says no answer keys on the page, and G1 says "a real game, not a quiz". This is a teacher-run class quiz show, so the answer is on the screen for the teacher to reveal. OK as a class tool in the Arena?
+- HOS QUESTION: the music is Kevin MacLeod's, free with a credit line (CC BY 4.0). OK for 2.0?
+- HOS QUESTION: the Beaver game's answer pictures (Pixabay, Flickr, iNaturalist, Wikimedia; all free licenses) and its emoji picture cards would go into `art/` with catalog rows. OK?
