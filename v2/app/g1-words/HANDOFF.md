@@ -34,6 +34,12 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
    On review: fix every point in the maker once; re-test; MISTAKES.md for new kinds.
 5c. Reviews while D waits: WS-G45-FIX (claimed with 2L, who has g5 ws16-20). Written: `reviews/g45-words-fix-1l0-a.json` (maker, g4 ws1-10), `-b.json` (g4 ws11-28), `-c.json` (g5 ws1-15).
    Played: g4 ws1-15 0 fails; g4 ws16-28 run in /tmp scratch (g4d.log), then g5 ws1-15; put the results in the LANES WS-G45-FIX row.
+5d. (done) WS-G1-D passed (2L); WS-G45-FIX review done (g5 ws1-15: 30 OK 0 fails).
+5e. RULES 11-14 PASS on all 16 units (PROMPT-V4 section 0), 2026-12-16. Done: rule 14 every sentence starts with a capital (focus.py: no Level 1 flags), the opening's point in its own box (`hook.point`, read by the voice);
+   rule 12 no 2-way question: Who's right? has three (Naftali joins), the pictures find is 3 of 6, rhymes 1-2 of 6, the short-or-long question is now "read each word, tap every word with long X" (3 of 6 written words, no tap-to-hear);
+   rule 11: new check `node v2/app/g1-words/check-read.js` (words on screen he must read: the opening's story lines, the sentences with a blank, the note to fix) = 0; every SENT rewritten to taught spellings;
+   What went wrong? choices are the word he wrote with one spot marked (`oops.marks`: {at: letter} or {gap: place}, the first is right), so he reads no new words.
+   NEXT: play test ws1-16 (log in scratch wsr.log), audit.py + mk.py, push, LANES row WS-G1-RULES asks a re-review. Rule 13 (round a and g): the stage font already (Andika), nothing to do.
 6. Ask 1G (Snowline) for Level 1 slopes WS.G1.U01-U10 (note in snowline card).
 
 ## Open problems / waits on
@@ -50,7 +56,7 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
 
 ## How to check
 - `G2ONLY=g1-words/ws1,...,g1-words/ws5` with `v2/tests/g2-math-pv.js` (a runner that launches chromium and calls it), 0 fails.
-- `node v2/app/g1-words/check-keys.js` 0 fails; then `STDAUDIT=... audit.py`, `mk.py`.
+- `node v2/app/g1-words/check-keys.js` 0 fails; `node v2/app/g1-words/check-read.js` 0 words; then `STDAUDIT=... audit.py`, `mk.py`.
 
 ## Review WS-G1-A (3L, session_011aBuQseg82vDqJgzpzMs2u, 2026-12-16): all five Pass, maker Pass
 File `docs/v2-gallery/reviews/g1-words-a-3l.json`. Every answer right; 10 OK, 0 fails; check-keys 0 fails. The 3 changes that matter most:

@@ -39,20 +39,20 @@ WSU({
 "pet": "Chaim has a ___ fish.",
 "tell": "I will ___ Yossi how to get to my house.",
 "went": "Gavi and Sam ___ to the park.",
-"not": "It is ___ nice to be mean.",
+"not": "It is ___ fun to be sick.",
 "tub": "Eli had a bath in the ___.",
-"hut": "The ___ has a leaky roof.",
+"hut": "Dad and I slept in a ___ on the hill.",
 "job": "It is my ___ to feed the sheep.",
-"bun": "The ___ is baking in the oven.",
-"tug": "Watch out, or the baby will ___ your hair!",
+"bun": "I ate a ___ with jam.",
+"tug": "The dog will ___ at the rope.",
 "fog": "I could not see the bus in the thick ___."
 },
 "CLUE": {
 "job": "work you must do",
-"fog": "a thick cloud near the ground",
-"hut": "a small, plain house",
+"fog": "a thick mist on the ground",
+"hut": "a home that is not big",
 "tub": "you take a bath in it",
-"bun": "a small, round bread"
+"bun": "you eat it; it is round and soft"
 },
 "RHY": [
 [
@@ -114,7 +114,7 @@ WSU({
 "warm": [
 [
 "had",
-"Max had a cold."
+"Max had a nap."
 ],
 [
 "will",
@@ -138,7 +138,7 @@ WSU({
 ],
 [
 "or",
-"Is it hot or cold?"
+"Is it a cat or a dog?"
 ],
 [
 "see",
@@ -146,16 +146,16 @@ WSU({
 ]
 ],
 "sortSay": "Sort by the vowel sound.",
-"sortHint": "Say each word. Listen to the middle.",
+"sortHint": "Say each word. What vowel do you hear?",
 "hook": {
-"label": "The pet lamb",
-"title": "Chaim has a new <em>pet</em> lamb!",
+"label": "The pet sheep",
+"title": "Chaim has a <em>pet</em> sheep!",
 "pic": "/pics/ws-u02-lamb.webp",
 "alt": "Chaim washes a happy lamb in a tub",
 "lines": [
-"A lamb is a baby sheep.",
+"Ben is his pet sheep.",
 "Chaim gives him a bath in a <b>tub</b>.",
-"Listen to the middle sound of <b>pet</b>."
+"<b>Pet</b> has e. <b>Tub</b> has u."
 ]
 },
 "hookb": {
@@ -221,7 +221,7 @@ WSU({
 "who": {
 "kind": "who",
 "say": "How do you spell \"tell\"? Who's right?",
-"show": "<p class=\"spsent\">I will ___ Yossi the way.</p>",
+"show": "<p class=\"spsent\">I will ___ Yossi a joke.</p>",
 "opts": [
 {
 "name": "Dovid",
@@ -247,7 +247,7 @@ WSU({
 "who": "Chaim",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "Let me tel you about Ben. He is my new peet lamb. He is nott very big yet. I weint to the shop to get food for him. I give him a bath in the tubb. Taking care of Ben is my jobb.",
+"text": "Let me tel you of Ben. He is my peet sheep. He is nott big yet. I weint to the shop to get grass for him. I give him a bath in the tubb. It is my jobb to feed him.",
 "fix": [
 [
 "tel",
@@ -281,8 +281,8 @@ WSU({
 "alt": "Avi",
 "wrote": "It is my <b>jub</b> to feed the sheep.",
 "opts": [
-"He wrote short u. Job has short o.",
-"He forgot the j.",
+"He put u. Job has short o.",
+"He left out the j.",
 "Job needs two b's."
 ],
 "right": 0,

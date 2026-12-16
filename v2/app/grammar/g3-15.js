@@ -19,7 +19,7 @@ GRU({
     pic: '/pics/g2-camp-c1p3.webp', alt: 'In a cozy living room, Shmuli kneels by a blue backpack and packs a flashlight and a green sleeping bag while Eli hugs his blanket',
     pair: [{ text: '<b>Shmuli</b> packed a <b>flashlight</b>.' }, { text: 'He put it in his <b>bag</b>.' }], point: 'Words that name a person, a place, an animal or a thing are nouns.',
     lines: ['<b>Shmuli packed a flashlight in his bag.</b>', 'Shmuli, flashlight, bag: they name someone or something.', 'Naming words are nouns.'] },
-  hookb: P('Which words name something?', sh('Shmuli packed a flashlight in his bag.'), ['packed, in, his', 'flashlight, bag', 'a, his, packed'], 1, '<b>flashlight</b> and <b>bag</b> name things. Shmuli is a noun too!', { pay: 'Nouns!' }),
+  hookb: P('Which words name things?', sh('Shmuli packed a flashlight in his bag.'), ['packed, in, his', 'flashlight, bag', 'a, his, packed'], 1, '<b>flashlight</b> and <b>bag</b> name things. Shmuli is a noun too!', { pay: 'Nouns!' }),
   warm: [
     P('Does it need a comma?', sh('Eli hugged his blanket and smiled.'), ['yes, before the joining word', 'yes, just after the joining word', 'no comma'], 2, 'Smiled has no who. One subject part: no comma.'),
     P('Which is the subject part?', sh('Dov and Eli packed the bags.'), ['Dov', 'Dov and Eli', 'Dov and Eli packed'], 1, 'Who packed? <b>Dov and Eli</b>.')
@@ -73,7 +73,7 @@ GRU({
       B('I will pack a flashlight.', 'Build it. Use a noun.', 'A noun at the end: <b>I will pack a flashlight.</b>', ['quickly'], { from: 'I will pack a ___.', to: 'I will pack a flashlight.', show: sh('I will pack a ___.') }),
       B('Eli will bring his quilt.', 'Build it. Use a noun.', 'A noun at the end: <b>Eli will bring his quilt.</b>', ['sleepy'], { from: 'Eli will bring his ___.', to: 'Eli will bring his quilt.', show: sh('Eli will bring his ___.') }),
       B('Abba will give us cupcakes.', 'Build it. Use a noun.', 'A noun at the end: <b>Abba will give us cupcakes.</b>', ['packed'], { from: 'Abba will give us ___.', to: 'Abba will give us cupcakes.', show: sh('Abba will give us ___.') }),
-      B('Hop will sleep in the tent.', 'Pick a place. Build it.', 'Any place works: <b>Hop will sleep in the tent.</b>', ['backyard', 'house'], { to: '*', show: sh('Hop will sleep in the ___.') })
+      B('Hop will sleep in the tent.', 'Pick where Hop sleeps. Build it.', 'Any of them works: <b>Hop will sleep in the tent.</b>', ['backyard', 'house'], { to: '*', show: sh('Hop will sleep in the ___.') })
     ] },
   oops: { who: 'Avi', say: 'Avi tapped the nouns. What went wrong?', wrote: '<b>Dov found a smooth stone.</b><br>Avi tapped: <b>stone</b>',
     opts: ['He missed Dov. A name is a noun too.', 'Smooth is a noun too.', 'Stone is not a noun.'], right: 0,
