@@ -34,7 +34,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Zaidy\'s honey cake', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Is Avi\'s cut fair?', show: strip([3, 1, 1, 1]), opts: ['Yes, 4 fair parts', 'No, one part is bigger', 'No, one part is smaller'], keep: true, right: 1, n: 'not fair',
+    PV.ask(sc, { kind: 'pick', say: 'Is Avi\'s cut fair?', show: strip([3, 1, 1, 1]), opts: ['Yes, 4 fair parts', 'No, one part is bigger', 'No, it has 5 parts'], keep: true, right: 1, n: 'not fair',
       why: 'One piece is much bigger. A fraction needs <b>equal parts</b>.', pay: 'Not fair! Fractions need equal parts.' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
