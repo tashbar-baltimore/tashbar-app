@@ -64,8 +64,8 @@
     PV.ask(sc, { kind: 'pad', n: 4200, max: 6, say: 'What is 60 × 70?', show: Q('60 × 70 = ?'), why: '6 × 7 = 42. Tens times tens: <b>4,200</b>.', pay: '4,200!' }, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['5 × 8 = 40 has its own 0.', true];
     PV.ask(sc, { kind: 'who', say: 'What is 50 × 80? Who\'s right?', show: B('50 × 80'),
-      opts: [{ name: 'Dovid', say: '5 × 8 = 40, so 400', pic: PIC.dovid }, { name: 'Chaim', say: '5 × 8 = 40, two more zeros: 4,000', pic: PIC.chaim }], right: 1,
-      why: '40 has its own 0. Tens times tens adds 2 more: <b>4,000</b>.', pay: 'Chaim kept every zero!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '5 × 8 = 40, two more zeros: 4,000', pic: PIC.dovid }, { name: 'Chaim', say: '5 × 8 = 40, so 400', pic: PIC.chaim }], right: 0,
+      why: '40 has its own 0. Tens times tens adds 2 more: <b>4,000</b>.', pay: 'Dovid kept every zero!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Step 1: 23 × 3. Step 2: × 10.', true]; PV.ask(sc, I.split(23, 3), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['8 × 9 first. Then hundreds.', true];
@@ -99,5 +99,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'The fact, then <em>count the zeros</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your bus orders', home: 'ask your family: 20 boys bring 30 cards each. How many cards?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [[PIC.scene, PIC.alt]], id: 'g4-mul5a', skill: 'I can multiply by tens and hundreds, like 30 × 40.', builds: 'Times tens like 3 × 40, and multiplying by 1 digit', grower: { label: 'Boys on buses', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [[PIC.scene, PIC.alt]], id: 'g4-mul5a', skill: 'I can multiply by tens and hundreds, like 30 × 40.', builds: 'Grade 3 times tens (3 × 40 = 12 tens), and Grade 4 multiply by 1 digit', grower: { label: 'Boys on buses', slots: 40 }, screens: S }); });
 })();
