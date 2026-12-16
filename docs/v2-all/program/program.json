@@ -91,152 +91,212 @@
      {
       "skill": "short a and i",
       "lesson": "/g2-words/ws1.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U01",
+      "ladder": "READ.PA.L02.01"
      },
      {
       "skill": "short e, o, u",
       "lesson": "/g2-words/ws2.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U02",
+      "ladder": "READ.PA.L02.01"
      },
      {
       "skill": "two-letter blends",
       "lesson": "/g2-words/ws3.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U03",
+      "ladder": "READ.PHON.L02.02"
      },
      {
       "skill": "short and long a",
       "lesson": "/g2-words/ws4.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U04",
+      "ladder": "READ.LV.L02.01"
      },
      {
       "skill": "short i and i_e",
       "lesson": "/g2-words/ws5.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U05",
+      "ladder": "READ.LV.L02.01"
      },
      {
       "skill": "short o and o_e",
       "lesson": "/g2-words/ws6.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U06",
+      "ladder": "READ.LV.L02.01"
      },
      {
       "skill": "short u and u_e",
       "lesson": "/g2-words/ws7.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U07",
+      "ladder": "READ.LV.L02.01"
      },
      {
       "skill": "soft c and g",
       "lesson": "/g2-words/ws8.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U08",
+      "ladder": "READ.PHON.L03.03"
      },
      {
       "skill": "digraphs ch, tch, sh, ph, th, ng, wh",
       "lesson": "/g2-words/ws9.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U09",
+      "ladder": "READ.PHON.L02.01"
      },
      {
       "skill": "three-letter blends",
       "lesson": "/g2-words/ws10.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U10",
+      "ladder": "READ.PHON.L02.02"
      },
      {
       "skill": "long a (ai, ay, ea, eigh, ey)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U11",
+      "ladder": "READ.LV.L02.02"
      },
      {
       "skill": "long i (i, y, igh, ie)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U12",
+      "ladder": "READ.LV.L03.02"
      },
      {
       "skill": "long o (o, oa, ow, oe)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U13",
+      "ladder": "READ.LV.L02.02"
      },
      {
       "skill": "long e (e, ee, ea, ie, y, ey)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U14",
+      "ladder": "READ.LV.L02.02"
      },
      {
       "skill": "long u (u_e, ew, ue, u)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U15",
+      "ladder": "READ.LV.L03.02"
      },
      {
       "skill": "silent letters (wr, kn, gn, mb, sc)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U16",
+      "ladder": "READ.PHON.L03.03"
      },
      {
       "skill": "r-controlled er, ir, ur, or",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U17",
+      "ladder": "READ.PHON.L03.02"
      },
      {
       "skill": "or, ore, oar, ar",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U18",
+      "ladder": "READ.PHON.L03.02"
      },
      {
       "skill": "eer, ere, ear",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U19",
+      "ladder": "READ.PHON.L03.02"
      },
      {
       "skill": "are, air, ear, ere",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U20",
+      "ladder": "READ.PHON.L03.02"
      },
      {
       "skill": "ou, ow",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U21",
+      "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "oy, oi",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U22",
+      "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "variant vowels (oo, ew, ue, ui)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U23",
+      "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "a, aw, au, augh, al, ough",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U24",
+      "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "ea, ou, y as short vowels",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U25",
+      "ladder": "READ.PHON.L03.03"
      },
      {
       "skill": "closed and open syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U26",
+      "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "VCe syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U27",
+      "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "consonant + le",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U28",
+      "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "vowel team syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U29",
+      "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "r-controlled syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U30",
+      "ladder": "READ.PHON.L03.01"
      }
     ],
     "3": [
