@@ -168,7 +168,7 @@
       if (!hb || hb.kind !== 'pick' || (hb.opts || []).length > 2 || G.length < 2) return hb;
       var g = G.filter(function (x) { return x.words.indexOf(hb.n) >= 0; })[0] || G[0];
       var yes = shuffle(g.words).slice(0, 3), no = shuffle([].concat.apply([], G.filter(function (x) { return x !== g; }).map(function (x) { return x.words; }))).slice(0, 3);
-      return { kind: 'findall', say: g.tapSay || ('Tap every word with ' + g.tap + '.'), show: g.tapSay ? '' : (hb.show || ''), cards: shuffle(yes.concat(no)), find: yes,
+      return { kind: 'findall', say: g.tapSay || ('Tap every word with ' + g.tap + '.'), show: (g.tapSay ? '' : (hb.show || '')) + tapHear, cards: shuffle(yes.concat(no)).map(cardOf), find: yes.map(cardOf),
         why: g.tapSay ? 'These fit: <b>' + yes.join(', ') + '</b>.' : yes.join(', ') + (yes.length === 1 ? ' has ' : ' have ') + g.tap + '.', n: hb.n, pay: 'You found every one!' };
     };
     S.push({ id: 'hookb', sec: 'warm', label: C.hook.label, run: function (sc) { PV.ask(sc, hookAsk(), 'learn', PV.go); } });
@@ -193,7 +193,7 @@
       var toks = C.par.text.split(/\s+/), cards = [], tail = [];
       toks.forEach(function (t) { var m = t.match(/^(["“]?)([A-Za-z'’]+)([.,!?"”]*)$/); if (!m) { tail[tail.length - 1] += t + ' '; return; }
         if (m[1] && tail.length) tail[tail.length - 1] += m[1]; cards.push(m[2]); tail.push((m[3] || '') + ' '); });
-      PV.ask(sc, { kind: 'findall', inline: true, tail: tail, say: C.par.who + '\'s note has ' + n + ' mistakes. Tap them.', show: '<div class="story"><img src="' + C.par.pic + '" alt="' + C.par.alt + '"><div><p>Read ' + C.par.who + '\'s note. Tap each word he spelled wrong.</p></div></div>',
+      PV.ask(sc, { kind: 'findall', inline: true, mark: 'fix', tail: tail, say: C.par.who + '\'s note has ' + n + ' mistakes. Tap them.', show: '<div class="story"><img src="' + C.par.pic + '" alt="' + C.par.alt + '"><div><p>Read ' + C.par.who + '\'s note. Tap each word he spelled wrong.</p></div></div>',
         cards: cards, find: PAR.map(function (p) { return p[0]; }), why: 'The ' + n + ' mistakes: <b>' + PAR.map(function (p) { return p[0]; }).join(', ') + '</b>.', pay: 'You found all ' + n + '!' }, 'learn', PV.go);
     } });
     S.push({ id: 'big2', sec: 'build', label: 'Fix the note', run: function (sc) {

@@ -11,7 +11,10 @@
 - Decided: Level 1 levels reuse 1.0 kinds (no new answer rules) so the judge stays 1.0's; Level 1 rungs come before B1 in the bank (ladder order).
 - Open: the review asks (YARD-1-FIX, then YARD-2 for The Little Yard) one at a time; YARD-2 is asked only after YARD-1-FIX comes back (one batch waiting at a time).
 - YARD-1-FIX came back (3L3): points 2-3 pass; still Needs work only for the look (GAME-E5-2). Its two small notes fixed (J4 sign follows the load; 'none: type 0'). YARD-2 asked.
-- EXACT NEXT STEP: when YARD-2 comes back, fix every point. Old line: when YARD-1-FIX comes back, fix every point. While it waits: REV3 reviews (never this game). When GAME-E5-2 arrives: check it against the order, into art/ with catalog rows, replace game-boy/game-guide billboards.
+- EXACT NEXT STEP: when YARD-2 comes back, fix every point. Then YARD-3 (planned 2026-12-16, not built while YARD-2 waits):
+  1. A6 Compare (MATH.PV.L02.02, `g1-math/cmp`): kind cmp on 2-digit pairs (as C1: tens first, then ones, some equal, some with swapped digits 47/74); HALF.map line.
+  2. Chapter c2 The Quarry (Level 3, `g3-math/pv10k` MATH.PV.L04.02; `est1` MATH.PV.L04.01): a fourth piece, the stone cart = 1000 (10 slabs make a cart); kinds build and place to 9,999 need a 2.0 answer rule (1.0's dig() is 3 places): write it in bank.js as its own small judge, tested two ways in yard.js. Rounding: a new move, "which yard is nearer?" (the load rolls to the nearer ten or hundred on a ramp), judged by its own rule.
+  3. Level 4-5 (`g4-math/pv5a-d`, `g5-math/pv6a`, to a million and billions): only after c2 passes; pieces get too many to load one by one, so the move there is the place chart (tap a digit into its period), not loading. Old line: when YARD-1-FIX comes back, fix every point. While it waits: REV3 reviews (never this game). When GAME-E5-2 arrives: check it against the order, into art/ with catalog rows, replace game-boy/game-guide billboards.
 - Decided: E1 keeps the slot per pile (not a free sum) so the place is the skill; the pile pictures show the pieces, he must turn 3 slabs into 300.
 
 ## NEXT (older, exact next step first) — taken over 2026-12-15 by session_0185JPkxckPduQExa89L85RN

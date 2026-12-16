@@ -910,6 +910,138 @@ var SW_NEW = {
     ['Two _ sat on the fence.', 'cats', 'Two cats means more than one. No mark.', 'cat\'s'],
     ['Eli has new _.', 'boots', 'Boots means more than one boot. No mark.', 'boot\'s'],
     ['The _ are in the sink.', 'cups', 'Cups means more than one cup. No mark.', 'cup\'s']
+  ],
+  PL4: [   /* GRAM.L04.08 spell plurals: -s, -es, -ies, -ves (grammar/g4-8). 5 cars per track; vowel + y and f-words that keep f go to -s, so the last letter never gives it away alone. */
+    ['We went on a long *trip*.', '-s', 'trip: most nouns just add -s. trips.'],
+    ['He lost his *toy*.', '-s', 'toy ends in o + y. A vowel before y: just add -s. toys.'],
+    ['The *monkey* ate a banana.', '-s', 'monkey ends in e + y. A vowel before y: just add -s. monkeys.'],
+    ['It was a sunny *day*.', '-s', 'day ends in a + y. A vowel before y: just add -s. days.'],
+    ['Hold on to the *cliff*.', '-s', 'cliff ends in ff. It keeps the f: just add -s. cliffs.'],
+    ['Put it in the *box*.', '-es', 'box ends in x. Add -es: boxes.'],
+    ['Eat your *lunch*.', '-es', 'lunch ends in ch. Add -es: lunches.'],
+    ['Pass me the *brush*.', '-es', 'brush ends in sh. Add -es: brushes.'],
+    ['The *bus* is here.', '-es', 'bus ends in s. Add -es: buses.'],
+    ['He picked a *peach*.', '-es', 'peach ends in ch. Add -es: peaches.'],
+    ['The *baby* is asleep.', '-ies', 'baby ends in b + y. A consonant before y: change y to i, add -es. babies.'],
+    ['Read me a *story*.', '-ies', 'story ends in r + y. Change y to i, add -es: stories.'],
+    ['We picked a *berry*.', '-ies', 'berry ends in r + y. Change y to i, add -es: berries.'],
+    ['The *puppy* barked.', '-ies', 'puppy ends in p + y. Change y to i, add -es: puppies.'],
+    ['They live in a big *city*.', '-ies', 'city ends in t + y. Change y to i, add -es: cities.'],
+    ['A *leaf* fell down.', '-ves', 'leaf ends in f. Change f to v, add -es: leaves.'],
+    ['Use the sharp *knife*.', '-ves', 'knife ends in fe. Change f to v, add -s: knives.'],
+    ['The *wolf* howled.', '-ves', 'wolf ends in f. Change f to v, add -es: wolves.'],
+    ['Put the book on the *shelf*.', '-ves', 'shelf ends in f. Change f to v, add -es: shelves.'],
+    ['Cut the bread in *half*.', '-ves', 'half ends in f. Change f to v, add -es: halves.']
+  ],
+  K4: [   /* GRAM.L04.01 the four kinds of sentences (grammar/g4-1). No end mark on the car (MISTAKES 32); exclamations use What a / How (the lesson's words), commands are calm. */
+    ['The trail goes up the hill', 'Statement', 'It tells something. It ends with a period.'],
+    ['I wonder where the cabin is', 'Statement', 'It tells what he wonders. It does not ask. A period.'],
+    ['Avrumi packed the map last night', 'Statement', 'It tells something about Avrumi. A period.'],
+    ['The wind blew all night', 'Statement', 'It tells what the wind did. A period.'],
+    ['Our camp is near the lake', 'Statement', 'It tells where the camp is. A period.'],
+    ['Did you pack the flashlight', 'Question', 'It asks something. It starts with did. A question mark.'],
+    ['Where is the trail map', 'Question', 'It asks where. A question mark.'],
+    ['Can we stop for lunch', 'Question', 'It asks something. It starts with can. A question mark.'],
+    ['How far is the cabin', 'Question', 'It asks how far. A question mark.'],
+    ['Who left the gate open', 'Question', 'It asks who. A question mark.'],
+    ['Please pass the water', 'Command', 'It tells someone to do something: pass the water. A command.'],
+    ['Put your boots by the door', 'Command', 'It tells you what to do: put your boots away. A command.'],
+    ['Hold the rope with both hands', 'Command', 'It tells you what to do: hold the rope. A command.'],
+    ['Close the tent flap', 'Command', 'It tells you what to do: close the flap. A command.'],
+    ['Fill the jugs at the stream', 'Command', 'It tells you what to do: fill the jugs. A command.'],
+    ['What a huge storm that was', 'Exclamation', 'It starts with What, but it does not ask. It shows strong feeling.'],
+    ['How tall that pine tree is', 'Exclamation', 'It starts with How, but it does not ask. It shows strong feeling.'],
+    ['What a long hike we had', 'Exclamation', 'It starts with What, but it does not ask. It shows strong feeling.'],
+    ['How cold the stream is', 'Exclamation', 'It starts with How, but it does not ask. It shows strong feeling.'],
+    ['What a great view this is', 'Exclamation', 'It starts with What, but it does not ask. It shows strong feeling.']
+  ],
+  SS4: [   /* GRAM.L04.02 the simple subject (grammar/g4-2): the main word of who or what. The other lever is a describing word in the subject or a noun after the verb. */
+    ['The tired boys rested under a ledge.', 'boys', 'Who rested? The tired boys. The main word is boys.', 'tired'],
+    ['A cold wind blew across the ridge.', 'wind', 'What blew? A cold wind. The main word is wind.', 'cold'],
+    ['The old map showed a hidden path.', 'map', 'What showed a path? The old map. The main word is map.', 'path'],
+    ['Our brave counselor found the trail.', 'counselor', 'Who found the trail? Our brave counselor. The main word is counselor.', 'brave'],
+    ['The little dog barked at the owl.', 'dog', 'Who barked? The little dog. The main word is dog.', 'owl'],
+    ['Two hungry campers ate the soup.', 'campers', 'Who ate? Two hungry campers. The main word is campers.', 'soup'],
+    ['The heavy pack slipped off his back.', 'pack', 'What slipped? The heavy pack. The main word is pack.', 'heavy'],
+    ['Avrumi carried the lantern.', 'Avrumi', 'Who carried the lantern? Avrumi. A name can be the simple subject.', 'lantern'],
+    ['The bright moon lit the camp.', 'moon', 'What lit the camp? The bright moon. The main word is moon.', 'camp'],
+    ['A tall pine stood by the tent.', 'pine', 'What stood by the tent? A tall pine. The main word is pine.', 'tall'],
+    ['The boys in the cabin sang.', 'boys', 'Who sang? The boys in the cabin. The main word is boys.', 'cabin'],
+    ['The rain on the roof kept us awake.', 'rain', 'What kept us awake? The rain on the roof. The main word is rain.', 'roof'],
+    ['Our rebbe told a story.', 'rebbe', 'Who told a story? Our rebbe. The main word is rebbe.', 'story'],
+    ['The muddy trail led down the hill.', 'trail', 'What led down the hill? The muddy trail. The main word is trail.', 'muddy'],
+    ['A red bird sat on the branch.', 'bird', 'What sat on the branch? A red bird. The main word is bird.', 'branch'],
+    ['The first group reached the top.', 'group', 'Who reached the top? The first group. The main word is group.', 'first'],
+    ['The leader of the group waved.', 'leader', 'Who waved? The leader of the group. The main word is leader.', 'group'],
+    ['Scout sniffed the cap.', 'Scout', 'Who sniffed the cap? Scout, the dog. His name is the simple subject.', 'cap'],
+    ['The warm fire dried our socks.', 'fire', 'What dried our socks? The warm fire. The main word is fire.', 'socks'],
+    ['Every camper made his bed.', 'camper', 'Who made his bed? Every camper. The main word is camper.', 'bed']
+  ],
+  CP4: [   /* GRAM.L04.03 compound subject, compound predicate, or neither (grammar/g4-3: "not every and"). Past tense, two parts only. */
+    ['Avrumi and Tzvi Hirsch carried the stones.', 'Compound subject', 'Two subjects, Avrumi and Tzvi Hirsch, share one verb: carried.'],
+    ['The boys and their rebbe sang by the fire.', 'Compound subject', 'Two subjects, the boys and their rebbe, share one verb: sang.'],
+    ['Scout and the boys ran up the hill.', 'Compound subject', 'Two subjects, Scout and the boys, share one verb: ran.'],
+    ['Rain and wind shook the tent.', 'Compound subject', 'Two subjects, rain and wind, share one verb: shook.'],
+    ['Dovid and Nosson packed the food.', 'Compound subject', 'Two subjects, Dovid and Nosson, share one verb: packed.'],
+    ['The counselor and the cook woke early.', 'Compound subject', 'Two subjects, the counselor and the cook, share one verb: woke.'],
+    ['Abba and Zeidy built the sukkah.', 'Compound subject', 'Two subjects, Abba and Zeidy, share one verb: built.'],
+    ['Scout sniffed the cap and ran up the hill.', 'Compound predicate', 'One subject, Scout, with two verbs: sniffed and ran.'],
+    ['The boys ate lunch and rested.', 'Compound predicate', 'One subject, the boys, with two verbs: ate and rested.'],
+    ['Yehuda tripped and fell.', 'Compound predicate', 'One subject, Yehuda, with two verbs: tripped and fell.'],
+    ['The wind howled and shook the trees.', 'Compound predicate', 'One subject, the wind, with two verbs: howled and shook.'],
+    ['Binyamin found the trail and called the others.', 'Compound predicate', 'One subject, Binyamin, with two verbs: found and called.'],
+    ['The fire crackled and glowed.', 'Compound predicate', 'One subject, the fire, with two verbs: crackled and glowed.'],
+    ['Tzvi Hirsch filled the jug and carried it back.', 'Compound predicate', 'One subject, Tzvi Hirsch, with two verbs: filled and carried.'],
+    ['Avrumi packed a map and a compass.', 'Not compound', 'One subject and one verb: packed. The and joins two things he packed.'],
+    ['We ate bread and soup.', 'Not compound', 'One subject and one verb: ate. The and joins two foods.'],
+    ['The boys hiked up and down the hill.', 'Not compound', 'One subject and one verb: hiked. The and joins up and down.'],
+    ['Nosson lost his hat and his gloves.', 'Not compound', 'One subject and one verb: lost. The and joins two things he lost.'],
+    ['The trail was long and steep.', 'Not compound', 'One subject and one verb: was. The and joins two describing words.'],
+    ['Dovid carried the pots and pans.', 'Not compound', 'One subject and one verb: carried. The and joins two things he carried.']
+  ],
+  CS4: [   /* GRAM.L04.04 compound sentence or not (grammar/g4-4): commas left out as in the lesson, so he decides by the subjects and verbs. */
+    ['The fog lifted and we saw the camp.', 'Compound sentence', 'Two sentences: The fog lifted. We saw the camp. Joined by and.'],
+    ['Avrumi lit the fire and Dovid cooked the soup.', 'Compound sentence', 'Two sentences: Avrumi lit the fire. Dovid cooked the soup.'],
+    ['The trail was steep but the boys kept going.', 'Compound sentence', 'Two sentences: The trail was steep. The boys kept going. Joined by but.'],
+    ['We can rest here or we can walk on.', 'Compound sentence', 'Two sentences: We can rest here. We can walk on. Joined by or.'],
+    ['Scout barked and the boys woke up.', 'Compound sentence', 'Two sentences: Scout barked. The boys woke up.'],
+    ['The night was cold but the tent was warm.', 'Compound sentence', 'Two sentences: The night was cold. The tent was warm.'],
+    ['Yehuda held the map and Nosson led the way.', 'Compound sentence', 'Two sentences: Yehuda held the map. Nosson led the way.'],
+    ['The rain stopped and the sun came out.', 'Compound sentence', 'Two sentences: The rain stopped. The sun came out.'],
+    ['You can carry the pot or you can carry the wood.', 'Compound sentence', 'Two sentences: You can carry the pot. You can carry the wood. Joined by or.'],
+    ['The boys were tired but they were happy.', 'Compound sentence', 'Two sentences: The boys were tired. They were happy.'],
+    ['Avrumi lit the fire and cooked the soup.', 'Not compound', 'One subject, Avrumi, with two verbs. It cannot be cut into two sentences.'],
+    ['Dovid and Nosson led the way.', 'Not compound', 'Two subjects, but one verb: led. One sentence.'],
+    ['The boys packed bread and cheese.', 'Not compound', 'One subject and one verb. The and joins two foods.'],
+    ['Scout barked and ran to the tent.', 'Not compound', 'One subject, Scout, with two verbs. Ran to the tent is not a sentence by itself.'],
+    ['The trail was steep and rocky.', 'Not compound', 'One subject and one verb. The and joins two describing words.'],
+    ['Yehuda held the map and the compass.', 'Not compound', 'One subject and one verb. The and joins two things he held.'],
+    ['The sun came out and dried the tents.', 'Not compound', 'One subject, the sun, with two verbs. Dried the tents is not a sentence by itself.'],
+    ['The cook and his helper washed the pots.', 'Not compound', 'Two subjects, but one verb: washed. One sentence.'],
+    ['We sang and clapped by the fire.', 'Not compound', 'One subject, we, with two verbs. One sentence.'],
+    ['The rain stopped.', 'Not compound', 'One subject and one verb. There is nothing to join.']
+  ],
+  CX4: [   /* GRAM.L04.05 compound or complex (grammar/g4-5): a comma in both kinds (the complex part first), so the comma never gives it away. Pairs share their words. */
+    ['When the fog lifted, we saw the camp.', 'Complex', 'When the fog lifted cannot stand alone. Complex.'],
+    ['Because it was late, the boys went to sleep.', 'Complex', 'Because it was late cannot stand alone. Complex.'],
+    ['After we ate, Dovid washed the pots.', 'Complex', 'After we ate cannot stand alone. Complex.'],
+    ['If it rains, we will stay inside.', 'Complex', 'If it rains cannot stand alone. Complex.'],
+    ['Before the sun rose, Avrumi lit the fire.', 'Complex', 'Before the sun rose cannot stand alone. Complex.'],
+    ['While the boys slept, Scout kept watch.', 'Complex', 'While the boys slept cannot stand alone. Complex.'],
+    ['Until the rain stopped, we waited in the tent.', 'Complex', 'Until the rain stopped cannot stand alone. Complex.'],
+    ['When Scout barked, the boys woke up.', 'Complex', 'When Scout barked cannot stand alone. Complex.'],
+    ['Because the trail was steep, we walked slowly.', 'Complex', 'Because the trail was steep cannot stand alone. Complex.'],
+    ['After the storm ended, the stars came out.', 'Complex', 'After the storm ended cannot stand alone. Complex.'],
+    ['The fog lifted, and we saw the camp.', 'Compound', 'The fog lifted. We saw the camp. Each part stands alone. Compound.'],
+    ['It was late, and the boys went to sleep.', 'Compound', 'It was late. The boys went to sleep. Each part stands alone. Compound.'],
+    ['We ate, and Dovid washed the pots.', 'Compound', 'We ate. Dovid washed the pots. Each part stands alone. Compound.'],
+    ['It may rain, or it may snow.', 'Compound', 'It may rain. It may snow. Each part stands alone. Compound.'],
+    ['The sun rose, and Avrumi lit the fire.', 'Compound', 'The sun rose. Avrumi lit the fire. Each part stands alone. Compound.'],
+    ['The boys slept, but Scout kept watch.', 'Compound', 'The boys slept. Scout kept watch. Each part stands alone. Compound.'],
+    ['The rain stopped, but the wind blew on.', 'Compound', 'The rain stopped. The wind blew on. Each part stands alone. Compound.'],
+    ['Scout barked, and the boys woke up.', 'Compound', 'Scout barked. The boys woke up. Each part stands alone. Compound.'],
+    ['The trail was steep, but we walked fast.', 'Compound', 'The trail was steep. We walked fast. Each part stands alone. Compound.'],
+    ['The storm ended, and the stars came out.', 'Compound', 'The storm ended. The stars came out. Each part stands alone. Compound.']
   ]
 };
 
@@ -929,7 +1061,7 @@ var SW_LEVELS = [
   {id: "N2", ch: "p1", op: "pos2", skill: "LANG.GRAM.L01.02", name: "Action Words 1", also: ["GRAM.L02.07"]},
   {id: "N3", ch: "p1", op: "pos2", skill: "LANG.GRAM.L01.02", name: "Action Words 2"},
   {id: "N4", ch: "p1", op: "find", skill: "LANG.GRAM.L01.02", name: "Action Words 3", also: ["GRAM.L02.13", "GRAM.L03.23"]},
-  {id: "P1", ch: "p1", op: "num", skill: "LANG.GRAM.L02.01", name: "One or Many", also: ["GRAM.L03.14", "GRAM.L04.08", "GRAM.L05.12"]},
+  {id: "P1", ch: "p1", op: "num", skill: "LANG.GRAM.L02.01", name: "One or Many", also: ["GRAM.L03.14", "GRAM.L05.12"]},
   {id: "D1", ch: "p2", op: "pos3", skill: "LANG.GRAM.L02.02", name: "Describing Words 1", also: ["GRAM.L02.25"]},
   {id: "D2", ch: "p2", op: "pos3", skill: "LANG.GRAM.L02.02", name: "Describing Words 2", also: ["GRAM.L03.47", "GRAM.L04.24", "GRAM.L05.42"]},
   {id: "T1", ch: "p2", op: "time", skill: "LANG.GRAM.L02.03", name: "Then and Now", also: ["GRAM.L02.15"]},
@@ -946,23 +1078,32 @@ var SW_LEVELS = [
   {id: "B1", ch: "p4", op: "abs", skill: "LANG.GRAM.L04.05", name: "Kindness and Courage", also: ["GRAM.L03.13", "GRAM.L05.11"]},
   {id: "T3", ch: "p5", op: "time", skill: "LANG.GRAM.L04.06", name: "Walked,  Walk,  Will Walk", also: ["GRAM.L03.26", "GRAM.L04.12", "GRAM.L05.22"]},
   {id: "T4", ch: "p5", op: "time", skill: "LANG.GRAM.L04.07", name: "Sang,  Brought,  Thought 1", also: ["GRAM.L03.35"]},
-  {id: "F2", ch: "p5", op: "fix", skill: "LANG.GRAM.L04.07", name: "Sang,  Brought,  Thought 2", also: ["GRAM.L04.17", "GRAM.L05.27"]}
+  {id: "F2", ch: "p5", op: "fix", skill: "LANG.GRAM.L04.07", name: "Sang,  Brought,  Thought 2", also: ["GRAM.L04.17", "GRAM.L05.27"]},
+  /* Level 4 sentence lines (2.0 lessons grammar/g4-1 .. g4-5, seat 3G 2026-12-16): The Night Express */
+  {id: "K4", ch: "q4", op: "kind4", skill: "GRAM.L04.01", name: "Four Kinds of Sentences"},
+  {id: "SS4", ch: "q4", op: "find", skill: "GRAM.L04.02", name: "The Simple Subject"},
+  {id: "CP4", ch: "q4", op: "cps", skill: "GRAM.L04.03", name: "Two Subjects or Two Verbs?"},
+  {id: "CS4", ch: "q4", op: "cmps", skill: "GRAM.L04.04", name: "Compound Sentences"},
+  {id: "CX4", ch: "q4", op: "cxc", skill: "GRAM.L04.05", name: "Compound or Complex"},
+  {id: "PL4", ch: "q4", op: "plur4", skill: "GRAM.L04.08", name: "Spell the Plural"}
 ];
-var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Noun Line"},{id: "p1",name: "The Morning Line"},{id: "p2",name: "The Market Line"},{id: "p3",name: "The Freight Line"},{id: "p4",name: "The Junction"},{id: "p5",name: "The Clock Line"}];
+var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Noun Line"},{id: "p1",name: "The Morning Line"},{id: "p2",name: "The Market Line"},{id: "p3",name: "The Freight Line"},{id: "p4",name: "The Junction"},{id: "p5",name: "The Clock Line"},{id: "q4",name: "The Night Express"}];
 (function () {
   var NEW = SW_NEW;
   /* the tracks of each kind of line (1.0's GSW_TRACKS + the 2.0 Level 2 kinds) */
   var TR = { ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
     grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'], pos4: ['Noun', 'Verb', 'Describing', 'Adverb'],
     frag: ['Sentence', 'Fragment'], ask: ['Statement', 'Question'], cmd: ['Command', 'Exclamation'], part: ['Naming part', 'Telling part'],
-    join: ['Naming parts', 'Telling parts'], ses: ['-s', '-es'], cap: ['Common noun', 'Proper noun'] };
+    join: ['Naming parts', 'Telling parts'], ses: ['-s', '-es'], cap: ['Common noun', 'Proper noun'],
+    kind4: ['Statement', 'Question', 'Command', 'Exclamation'], cps: ['Compound subject', 'Compound predicate', 'Not compound'], cmps: ['Compound sentence', 'Not compound'], cxc: ['Compound', 'Complex'], plur4: ['-s', '-es', '-ies', '-ves'] };
   var PAIR = { agr: 1, form: 1, find: 1, pick: 1 };
   /* kid words on the levers (1.0 gate 2 review: "as the lesson says"; the 2.0 lessons say noun and action word) */
   var NAME = { Noun: 'Noun', Verb: 'Action word', Describing: 'Describing word' };
   var COL = { Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
     One: '#2f6fd0', Many: '#7a5ad0', 'One thing': '#2f6fd0', Group: '#2f9e57', 'What kind': '#2f9e57', How: '#d9891f', Idea: '#7a5ad0', Right: '#2f9e57', Mistake: '#b0413e', Adverb: '#d9891f',
     Sentence: '#2f9e57', Fragment: '#b0413e', Statement: '#2f6fd0', Question: '#7a5ad0', Command: '#e0662f', Exclamation: '#d9a21f', 'Naming part': '#2f6fd0', 'Telling part': '#e0662f',
-    'Naming parts': '#2f6fd0', 'Telling parts': '#e0662f', '-s': '#2f6fd0', '-es': '#7a5ad0', 'Common noun': '#2f9e57', 'Proper noun': '#7a5ad0' };
+    'Naming parts': '#2f6fd0', 'Telling parts': '#e0662f', '-s': '#2f6fd0', '-es': '#7a5ad0', '-ies': '#2f9e57', '-ves': '#d9891f', 'Common noun': '#2f9e57', 'Proper noun': '#7a5ad0',
+    'Compound subject': '#2f6fd0', 'Compound predicate': '#e0662f', 'Not compound': '#8a8172', 'Compound sentence': '#7a5ad0', Compound: '#2f6fd0', Complex: '#2f9e57' };
   var PCOL = ['#2f6fd0', '#7a5ad0'];
   /* 1.0's reasons (src/GameSwitchUI.html on claude/work-game-G-E3-1), for the 1.0 items that carry no why of their own */
   var RULE = { Noun: 'names a person, an animal, a place or a thing', Verb: 'tells what someone or something does', Describing: 'tells what a person or thing is like',
@@ -1001,7 +1142,8 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
   var ASK = { ppt: 'A person, a place or a thing?', pos2: 'Noun or action word?', num: 'One or many?', pos3: 'Noun, action word or describing word?', time: 'When does it happen?',
     grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?', fix: 'The right past, or a mistake?', agr: 'Which word fits?', form: 'Which word fits?',
     find: 'Which word is the action?', pos4: 'What job does it do here?', frag: 'Is it a whole sentence?', ask: 'Does it tell or ask?', cmd: 'Command or exclamation?',
-    part: 'Who or what? Or what they did?', join: 'Which parts do you join with and?', ses: 'More than one: add -s or -es?', cap: 'Common noun or proper noun?', pick: 'Which word fits?' };
+    part: 'Who or what? Or what they did?', join: 'Which parts do you join with and?', ses: 'More than one: add -s or -es?', cap: 'Common noun or proper noun?', pick: 'Which word fits?',
+    kind4: 'What kind of sentence is it?', cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?' };
   /* How to do it: 1.0's steps for its kinds; the 2.0 kinds in the lessons' words */
   var STEPS = {
     ppt: ['Read the sentence. Find the lit word.', 'Is it someone? Person. Somewhere you can go? Place.', 'Anything else you can see or hold? Thing.'],
@@ -1025,14 +1167,20 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     join: ['Read both sentences.', 'Find the part that is the same in both.', 'Join the parts that are different with and.'],
     ses: ['Look at the end of the lit word.', 'Does it end in s, x, z, ch or sh? Add -es.', 'Most other nouns: add -s.'],
     cap: ['Read the sentence. Find the lit word.', 'Is it the name of one person, place, day, month or holiday? Proper noun: a capital.', 'Can it be any one, like a park or a boy? Common noun: no capital. Seasons get no capital.'],
-    pick: ['Read the sentence with each word in the gap.', 'Which word sounds right and is spelled right?', 'Pull that word.']
+    pick: ['Read the sentence with each word in the gap.', 'Which word sounds right and is spelled right?', 'Pull that word.'],
+    kind4: ['Read the words. The end mark is missing.', 'Does it tell? Statement. Does it ask? Question.', 'Does it tell you to do something? Command. Strong feeling, like What a ... or How ...? Exclamation.'],
+    cps: ['Find the verbs. Then ask who did them.', 'Two subjects that share one verb? Compound subject. One subject with two verbs? Compound predicate.', 'An and that joins two things, with one subject and one verb? Not compound.'],
+    cmps: ['Read the whole car. The commas are left out.', 'Can you cut it into two sentences, each with its own subject and verb?', 'Yes? Compound sentence. No? Not compound.'],
+    plur4: ['Look at the end of the lit word.', 'Ends in s, x, z, ch or sh? Add -es. A consonant and y? -ies. f or fe? Often -ves.', 'A vowel and y, and most other nouns: add -s.'],
+    cxc: ['Read both parts.', 'Can each part stand alone? Compound.', 'Does one part start with a word like when, because, if or after, and not stand alone? Complex.']
   };
   var STEPS_LV = {
     S5: ['Read the whole sentence.', 'Find the naming part: who or what?', 'The telling part comes next. It usually starts with the action word, or with is, are or was.'],
     E10: ['Read the sentence. Does it mean one, or more than one?', 'Some plurals change inside: tooth, teeth. Mouse, mice.', 'Some stay the same: sheep, deer. Child adds -ren: children.'],
+    SS4: ['Find the verb first.', 'Ask: who or what did it? That is the complete subject.', 'Its main word is the simple subject, not a describing word.'],
     O12: ['Read the sentence. Does something belong to someone?', 'Yes? Add the owner\'s mark: Eli\'s hat.', 'Just more than one? No mark: two cakes.']
   };
-  var ASK_LV = { S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
+  var ASK_LV = { SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
 
   var L = SW_LEVELS, C = SW_CHAPTERS, BY = {};
   L.forEach(function (l, n) { l.n = n; l.items = (OLD[l.id] || NEW[l.id]); l.count = l.items.length; l.kind = l.id.charAt(0) === 'J' && l.ch === 'p4' && l.op !== 'pos4' ? 'J' : l.op; BY[l.id] = l; });

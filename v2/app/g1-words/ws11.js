@@ -24,7 +24,7 @@ hook: { label: 'No nose!', title: 'The snowman has no <em>nose</em>!', pic: '/pi
 warm: [['bike', 'I ride my bike.'], ['gate', 'Shut the gate, please.']],
 teach: [
  { label: 'o_e', title: 'Watch me spell <em>cone</em>.', pic: '/pics/ws-w-cone.webp', parts: ['c', 'o', 'n', 'e'],
-   notes: ['First sound: <b>c</b>.', 'Then <b>o</b>. Here it says its name: long o.', 'Then <b>n</b>.', 'Last, a quiet <b>e</b>. It makes the o say its name.'], end: 'c · o · n · e. <b>cone</b>! Without the e, it is con.' },
+   notes: ['First sound: <b>c</b>.', 'Then <b>o</b>. Here it says its name: long o.', 'Then <b>n</b>.', 'Last, a quiet <b>e</b>. It makes the o say its name.'], end: 'c · o · n · e. <b>cone</b>! Without the e, the o is short.' },
  { label: 'rope', title: 'Watch me spell <em>rope</em>.', pic: '/pics/ws-w-rope.webp', parts: ['r', 'o', 'p', 'e'],
    notes: ['First sound: <b>r</b>.', 'Then <b>o</b>, long o.', 'Then <b>p</b>.', 'Last, the quiet <b>e</b>.'], end: 'r · o · p · e. <b>rope</b>!' },
  { label: 'u_e', title: 'Watch me spell <em>cube</em>.', pic: '/pics/px-cube.webp', parts: ['c', 'u', 'b', 'e'],

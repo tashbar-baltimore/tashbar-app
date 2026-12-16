@@ -53,6 +53,8 @@ There are two kinds of rules:
    - **Nothing on the screen competes:** no line that repeats another, no line with no job.
    Check: `python3 docs/v2-all/program/focus.py` (writes `docs/v2-all/FOCUS.md`: small first letters, openings to put side by side); the reviewer asks of every screen: "What is the one point, and is it the biggest thing?" Model: Level 4 Word Study Unit 27, the opening.
 
+15. **Games: a mistake is seen, not read (HoS 2026-12-16: "the mistake somehow should be visible, not like a whole written text of why the mistake is wrong").** In every game a wrong answer shows its consequence in the game's world (the wall topples, the bridge falls short and the walkers drop into the net and climb back up, the wagon tips), and what was missing or extra is visible (a glowing outline of the right answer). Dramatic and a little funny, never frightening or hurt. At most one short line of words after it. And every piece he handles shows at a glance what it is (its own shape, colour and value written on it).
+
 ## AIM FOR (a shortfall needs a written reason the reviewer accepts)
 | Target | Number |
 |---|---|

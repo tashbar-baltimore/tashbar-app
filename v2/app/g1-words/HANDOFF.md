@@ -26,18 +26,17 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
 3. While WS-G1-B waits (one batch at a time): review the oldest batch in the LANES queue not built by me, or fix own review notes.
    (done 2026-12-16: L1-MATH-A-FIX re-review, all five Pass with scores, `docs/v2-gallery/reviews/g1-math-a-fix-1l0.json`.)
    (done 2026-12-16: GRAM-G4-B-FIX re-review, all five Pass, one small g4-8 title point, `docs/v2-gallery/reviews/grammar-g4-b-fix-1l0.json`.)
-4. When WS-G1-B comes back: fix every point (maker once), MISTAKES.md for new kinds, re-test all ten units.
-5. DRAFTED 2026-12-16 (not queued; batch WS-G1-C goes in when WS-G1-B's review is back and its maker fixes are in): ws11-ws15 (long o and u with magic e; long e e/ee/ea; long o o/oa/ow; long i y/igh; ar and or). check-keys 0 fails, 10 OK 0 fails. To queue: re-test after the B fixes, look at the screens (1366 and 390), program.json rows 11-15 (lesson, code WS.G1.U11-15, game, source), audit, review queue line.
-   Was: Units 11-15 (program.json Level 1 rows: long o and u (o_e, u_e); long e (e, ee, ea); long o (o, oa, ow); long i (i, y, igh); r-controlled vowels).
-   Pattern mode already does these: a unit file with `pat` (test, sort, findSay, sortSay, near, at or ls, other, read). Vowel teams need TEAMS entries (ee, ea, oa, ow, igh, ar, or, er ...) in seg(); check twins (ee/ea, oa/ow).
-   Picture candidates found 2026-12-16 (view each before use): o_e cone (ws-w-cone), rope (ws-w-rope), nose (ws-w-nose), phone; u_e cube (px-cube), flute (silver-flute-drawing), mule (ws-w-mule: "donkey"? check);
-   ee/ea bee, tree, sheep, leaf (px-leaf), peach (px-peach), eagle (bald-eagle-head-side); oa boat, goat, coat (px-coat), toast (px-toast);
-   long i light (px-light), spider (garden-spider) + kite, pipe, ice, bike; ar car, star, scarf (knitted-striped-scarf); or torch (px-torch), fort (px-fort).
-   Pictures: search art/pics (names) and art/CATALOG.md (column "what it shows") for one-name pictures; view a contact sheet before using (MISTAKES 34).
+4. (done) WS-G1-B-FIX re-review passed (2L, `reviews/g1-words-b-fix-2l.json`); its one note (sheep card mostly rocks) fixed: new library crop `sheep-close-up`.
+5. (done) Batch WS-G1-C (ws11-ws15): REV3 Pass (`reviews/g1-words-rev3-c.json`), every note fixed (maker `pat.sorts` = more than one pair of sort piles; ws15 or/o). Units 1-15 meet every audit rule.
+   Also done while waiting: SNOW-2-LOOK review, MATH-G7-FIX re-review, SW-4 review (`reviews/switch-yard-sw4-1l0.json`).
+   REV3 upgrade ideas not built (optional): the story picture grows with the chain (snowman nose, snow on the ledge, barn lights).
+5b. Unit 16 (program row 16: ou, ow, oi, oy) DRAFTED: ws16.js/.html; maker `cfg.teams` adds letter teams for one unit only (ou, oi, oy), twins ou/ow, oi/oy; new PIC cow, owl, cloud, mouse, coin, horse. check-keys 0 fails.
+   NEXT: play test ws16 (1366, 390) 0 fails, look at screens, program.json row 16 (lesson, code WS.G1.U16, game, source), audit + mk, queue WS-G1-D (ws16 alone: Level 1 ends at row 16).
+   After D: Level 1 is complete. Next seat work: Level K Word Study rows are not in program.json (HOS QUESTION only if needed); else review others' batches.
 6. Ask 1G (Snowline) for Level 1 slopes WS.G1.U01-U10 (note in snowline card).
 
 ## Open problems / waits on
-- Waits on: re-review of WS-G1-B-FIX (LANES queue). Reviews: `docs/v2-gallery/reviews/g1-words-b-3l3.json`, `g1-words-b-rev4.json`; all points fixed 2026-12-16 (row WS-G1-B-FIX says how).
+- Waits on: nothing for B (passed). C goes in the queue once its play test is 0 fails. Reviews: `docs/v2-gallery/reviews/g1-words-b-3l3.json`, `g1-words-b-rev4.json`; all points fixed 2026-12-16 (row WS-G1-B-FIX says how).
 - Kindergarten: 2.0 has `k-abc` (letters) already; Level K Word Study rows are not in program.json. Not started; HOS QUESTION only if needed later.
 
 ## Pattern mode (Units 6 on), decided

@@ -38,7 +38,7 @@
     var it = { kind: 'shade', shape: 'rect', n: 4, k: 1, say: 'Warm-up! Shade <em>one fourth</em>.', why: '4 equal parts. Shade <b>1 part</b>.', pay: 'One fourth!' }; PV.ask(sc, it, 'learn', PV.go);
   } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Warm-up! Is this cut in halves?', show: '<div class="partshow">' + PV.part('rect', 2, { unequal: true }) + '</div>', opts: ['Yes', 'No, not equal'], right: 1, n: 'No', why: 'Halves are equal. These are not.', pay: 'Halves must be equal!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Warm-up! Is this cut in halves?', show: '<div class="partshow">' + PV.part('rect', 2, { unequal: true }) + '</div>', opts: ['Yes, two equal halves', 'No, the parts are not equal', 'No, it has 3 parts'], keep: true, right: 1, n: 'No', why: 'Halves are equal. These are not.', pay: 'Halves must be equal!' }, 'learn', PV.go);
   } });
   var worked = function (sc, title, k, what, notes, end) {
     var m = [];

@@ -88,7 +88,7 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Level 1 Math passed review (L1-MATH-A): add with counters, add or take away within 10, count to 20, count by tens to 100, tens and ones (g1-math add1, addsub, count20, tens1, tens2), on a new counters-on-ten-frames screen; the add lessons open The Sky Bridges.
 - Waits on 2G: The Builders' Yard has no Level 1 levels yet, so the counting and tens lessons show "Coming soon" for their game half.
 - Level 3 grammar lessons 6-10 passed review (GRAM-G3-B): end marks for commands and exclamations, subjects, long subjects, fixing fragments by joining, predicates (grammar g3-6 to g3-10) now meet every rule.
-- Waits on 3L2: in three subject picks the name is the only capitalized choice (g3-7), and one mixed choice in g3-10 has a word the sentence does not (both scored 3, not blocking).
+- Done by 3L2: the three g3-7 subject picks now have a second name among the choices, the g3-10 mixed choice matches its sentence, and two g3-9 joins put the phrase at the end (no comma question).
 
 ## 2026-12-16 (1L): rules 11-13 (HoS: words he can read, no guessing, the simple a and g)
 - RULES.md NEVER BEND 11, 12, 13; MISTAKES.md 0a-0c; PROMPT-V4 section 0; seats FIX1, FIX2.
@@ -106,3 +106,7 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Level 5 Math: all seven lessons now pass review (place value to billions, multiply big numbers, divide by tens, long division by 2 digits, order of operations, write and read expressions, letters for unknowns); the right answer is no longer always the middle choice, and the bar rule (not "the opposite sign") teaches how to find n.
 - Waits on 2G: the Builders' Yard has no Level 5 levels yet, so these lessons end their game half with "Coming soon".
 - Word Study maker (`ws-unit.js`): a sort pile named by letters can hide them on the cards (group `blank`: "ki?en", tap to hear), so a boy sorts from memory, not by looks; a word said two ways gets a short cue ("lead (the metal)"). Used in Levels 4-5 (1L2); Level 2 units unchanged until 1L turns it on.
+- Level 1 Math: count back 1, 2 or 3; tell time to the hour and half hour; make a ten to add: all three pass review and meet every rule (three small word fixes asked of 2L0: the toast time, the clock buttons' names, the make-a-ten rule line).
+- The Builders' Yard has a Level 1 chapter, The Little Yard (count on by 1 and 10, tens and ones, add tens and ones): the Level 1 place-value lessons now open it instead of "Coming soon" (waits on its review, YARD-2). Real people in the Yard still wait on art order GAME-E5-2.
+- WS-G1-C passed review (REV3): Level 1 Word Study ws11-15, long vowels and ar/or, 0 wrong answers.
+- Small notes left: the long-e hook marks the word 'bell'; the ar/or sort never sorts or.

@@ -10,10 +10,10 @@ say: { usually: 'usual + ly (so two l’s)', finally: 'final + ly (so two l’s)
  forgetful: 'forget + ful', comfortable: 'comfort + able', safety: 'safe + ty (keep the e)', activity: 'ac · tiv · i · ty', sickness: 'sick + ness',
  distance: 'distant → distance', ambulance: 'am · bu · lance', substance: 'sub · stance', aquatic: 'a · quat · ic (qu says /kw/)', mathematics: 'math · e · mat · ics' },
 groups: [
- { bin: 'ly', tap: 'ly at the end', tapSay: 'Tap words that end in ly.', words: ['usually', 'finally', 'apparently', 'completely', 'eventually', 'carefully'] },
- { bin: 'ion or ous', tap: 'ion or ous at the end', tapSay: 'Tap words that end in ion or ous.', words: ['serious', 'furious', 'eruption', 'direction', 'position', 'destruction'] },
- { bin: 'ic', tap: 'ic at the end', tapSay: 'Tap words that end in ic.', words: ['microscopic', 'allergic', 'scientific'] },
- { bin: 'ful, able, ty, ness', tap: 'ful, able, ty or ness', tapSay: 'Tap words ending in ful, able, ty, ness.', words: ['forgetful', 'comfortable', 'safety', 'activity', 'sickness'] }
+ { blank: 'ly$', bin: 'ly', tap: 'ly at the end', tapSay: 'Tap words that end in ly.', words: ['usually', 'finally', 'apparently', 'completely', 'eventually', 'carefully'] },
+ { blank: 'ion$|ous$', bin: 'ion or ous', tap: 'ion or ous at the end', tapSay: 'Tap words that end in ion or ous.', words: ['serious', 'furious', 'eruption', 'direction', 'position', 'destruction'] },
+ { blank: 'ic$', bin: 'ic', tap: 'ic at the end', tapSay: 'Tap words that end in ic.', words: ['microscopic', 'allergic', 'scientific'] },
+ { blank: 'ful$|able$|ty$|ness$', bin: 'ful, able, ty, ness', tap: 'ful, able, ty or ness', tapSay: 'Tap words ending in ful, able, ty, ness.', words: ['forgetful', 'comfortable', 'safety', 'activity', 'sickness'] }
 ],
 SENT: {
  usually: 'I ___ wake up at seven.', finally: 'After a long climb, we ___ reached the top.', apparently: 'The store is ___ closed today.', completely: 'The cup is ___ full.', eventually: 'If he keeps trying, he will ___ learn to ride.', carefully: 'Carry the eggs ___.',
