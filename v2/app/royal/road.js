@@ -357,7 +357,12 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
    const emboss=(drawP)=>{ x.save(); x.translate(4.5,6); x.fillStyle='rgba(60,32,0,.9)'; drawP(); x.restore(); x.save(); x.translate(2,3); x.fillStyle='rgba(110,64,6,.95)'; drawP(); x.restore(); x.save(); x.translate(-2,-2); x.fillStyle='rgba(255,250,222,.95)'; drawP(); x.restore();
     g=x.createLinearGradient(0,C-60,0,C+60); g.addColorStop(0,'#FFF6D2'); g.addColorStop(.45,'#E2A636'); g.addColorStop(.75,'#A8701A'); g.addColorStop(1,'#7A4A0A'); x.fillStyle=g; drawP(); };
    if(d==='back') emboss(()=>{ x.beginPath(); x.moveTo(C-58,C); x.lineTo(C-14,C-40); x.lineTo(C-14,C-17); x.lineTo(C+52,C-17); x.lineTo(C+52,C+17); x.lineTo(C-14,C+17); x.lineTo(C-14,C+40); x.closePath(); x.fill(); });
-   else emboss(()=>{ x.font=`700 132px Cinzel, 'Trajan Pro', Georgia, serif`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(d,C,C+8); }); };
+   else { x.font=`900 156px Cinzel, 'Trajan Pro', Georgia, serif`; x.textAlign='center'; x.textBaseline='middle'; x.lineJoin='round'; const Y=C+10;   /* the number stands out: a dark engraved edge, then a bright raised face (HoS 2026-12-16: "more pronounced") */
+    g=x.createRadialGradient(C,C,10,C,C,C-30); g.addColorStop(0,'rgba(120,70,8,.32)'); g.addColorStop(.7,'rgba(120,70,8,.12)'); g.addColorStop(1,'rgba(120,70,8,0)'); x.fillStyle=g; x.beginPath(); x.arc(C,C,C-30,0,TAU); x.fill();   /* a sunk field behind it */
+    x.fillStyle='rgba(50,24,0,.55)'; x.fillText(d,C+5,Y+7); x.strokeStyle='rgba(52,26,0,.95)'; x.lineWidth=11; x.strokeText(d,C+1.5,Y+2);
+    x.fillStyle='rgba(255,252,232,1)'; x.fillText(d,C-2.5,Y-3);
+    g=x.createLinearGradient(0,Y-62,0,Y+62); g.addColorStop(0,'#FFF4C4'); g.addColorStop(.38,'#F6C54C'); g.addColorStop(.7,'#C88A1E'); g.addColorStop(1,'#8E560C'); x.fillStyle=g; x.fillText(d,C,Y);
+    x.strokeStyle='rgba(255,246,206,.55)'; x.lineWidth=1.5; x.strokeText(d,C-1,Y-1.5); } };
   paint(); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8;
   if(document.fonts&&document.fonts.load) document.fonts.load('700 100px Cinzel').then(()=>{ paint(); t.needsUpdate=true; dirty(); }).catch(()=>{}); return t; }
  const edgeTex=canvasTex(512,16,(x)=>{ for(let i=0;i<128;i++){ x.fillStyle=i%2?'#C08A2C':'#FFE08C'; x.fillRect(i*4,0,4,16); } const g=x.createLinearGradient(0,0,512,0); g.addColorStop(0,'rgba(60,35,5,.45)'); g.addColorStop(.25,'rgba(255,240,200,.25)'); g.addColorStop(.5,'rgba(60,35,5,.45)'); g.addColorStop(.75,'rgba(255,240,200,.25)'); g.addColorStop(1,'rgba(60,35,5,.45)'); x.fillStyle=g; x.fillRect(0,0,512,16); });
