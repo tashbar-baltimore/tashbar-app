@@ -1,0 +1,415 @@
+{
+ "batch": "GRAM-G3-AB-FIX2: every point of grammar-g3-ab-fix-1l2.json and -1l0.json in grammar g3-1 .. g3-15 (seat 3L2)",
+ "reviewer": "independent (seat 1L2, session_011aBuQqRSLkTiZtmf5vcdfs; built none of these lessons)",
+ "date": "2026-12-16",
+ "kind": "lesson re-review",
+ "how": "Counted in g3-1 .. g3-10 how often each third choice is the answer and where (practice or check); grep for asks that name two kinds (0); read three Who's right? asks in g3-4 (third person with a real slip); ran gr-check.js (nothing flagged); played g3-1, g3-4, g3-9 to Done at 1366 and 390 with misses: 6 OK, 0 fails.",
+ "verdict": "Pass, all fifteen",
+ "lessons": {
+  "grammar/g3-1": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Checked by count: each new third choice is the answer in practice and in the check (e.g. g3-1 'Nothing: it is whole' right in practice line 57 and check line 96; g3-9 'Both are whole.' 2 of 6); no ask names only two kinds.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Checked by count: each new third choice is the answer in practice and in the check (e.g. g3-1 'Nothing: it is whole' right in practice line 57 and check line 96; g3-9 'Both are whole.' 2 of 6); no ask names only two kinds.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Checked by count: each new third choice is the answer in practice and in the check (e.g. g3-1 'Nothing: it is whole' right in practice line 57 and check line 96; g3-9 'Both are whole.' 2 of 6); no ask names only two kinds.",
+   "missing": [],
+   "change": [
+    "Small: the one 'What is missing?' in this lesson offers 'Nothing: it is whole' and it is never the answer here; since it appears once, fine to leave, or make it a whole sentence."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-4": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Checked by count: each new third choice is the answer in practice and in the check (e.g. g3-1 'Nothing: it is whole' right in practice line 57 and check line 96; g3-9 'Both are whole.' 2 of 6); no ask names only two kinds.",
+   "missing": [],
+   "change": [
+    "Small: the one 'What is missing?' in this lesson offers 'Nothing: it is whole' and it is never the answer here; since it appears once, fine to leave, or make it a whole sentence."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Checked by count: each new third choice is the answer in practice and in the check (e.g. g3-1 'Nothing: it is whole' right in practice line 57 and check line 96; g3-9 'Both are whole.' 2 of 6); no ask names only two kinds.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-6": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Checked by count: each new third choice is the answer in practice and in the check (e.g. g3-1 'Nothing: it is whole' right in practice line 57 and check line 96; g3-9 'Both are whole.' 2 of 6); no ask names only two kinds.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Checked by count: each new third choice is the answer in practice and in the check (e.g. g3-1 'Nothing: it is whole' right in practice line 57 and check line 96; g3-9 'Both are whole.' 2 of 6); no ask names only two kinds.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Checked by count: each new third choice is the answer in practice and in the check (e.g. g3-1 'Nothing: it is whole' right in practice line 57 and check line 96; g3-9 'Both are whole.' 2 of 6); no ask names only two kinds.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-9": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Checked by count: each new third choice is the answer in practice and in the check (e.g. g3-1 'Nothing: it is whole' right in practice line 57 and check line 96; g3-9 'Both are whole.' 2 of 6); no ask names only two kinds.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-10": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Checked by count: each new third choice is the answer in practice and in the check (e.g. g3-1 'Nothing: it is whole' right in practice line 57 and check line 96; g3-9 'Both are whole.' 2 of 6); no ask names only two kinds.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-11": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Checked by count: each new third choice is the answer in practice and in the check (e.g. g3-1 'Nothing: it is whole' right in practice line 57 and check line 96; g3-9 'Both are whole.' 2 of 6); no ask names only two kinds.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-12": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Checked by count: each new third choice is the answer in practice and in the check (e.g. g3-1 'Nothing: it is whole' right in practice line 57 and check line 96; g3-9 'Both are whole.' 2 of 6); no ask names only two kinds.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-13": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Checked by count: each new third choice is the answer in practice and in the check (e.g. g3-1 'Nothing: it is whole' right in practice line 57 and check line 96; g3-9 'Both are whole.' 2 of 6); no ask names only two kinds.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-14": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Checked by count: each new third choice is the answer in practice and in the check (e.g. g3-1 'Nothing: it is whole' right in practice line 57 and check line 96; g3-9 'Both are whole.' 2 of 6); no ask names only two kinds.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-15": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Checked by count: each new third choice is the answer in practice and in the check (e.g. g3-1 'Nothing: it is whole' right in practice line 57 and check line 96; g3-9 'Both are whole.' 2 of 6); no ask names only two kinds.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  }
+ }
+}
