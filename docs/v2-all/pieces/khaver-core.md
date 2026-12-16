@@ -68,3 +68,9 @@ The rules that held: ck, ll and dge after a short vowel; c before e; ai/oa/ow/y 
 ## Level 1 Word Study (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp)
 - Units 1-5 (short a, i, o, e, u): `v2/app/g1-words/ws1`-`ws5`, maker `l1-unit.js` (Level 1: hear the sounds, picture sorts, word chain). Codes WS.G1.U01-U05. Review asked (WS-G1-A). HANDOFF: `v2/app/g1-words/HANDOFF.md`.
 - For 1G (Snowline): the game half asks for skill WS.G1.U01-U05; "Coming soon" until Level 1 slopes exist. Words per unit: the `words` list in each ws file.
+
+## Level 1 Word Study (seat 1L0)
+- **Code:** `v2/app/g1-words/` (maker `l1-unit.js`, units `ws1`-`ws10`, answer-key check `check-keys.js`, HANDOFF.md). Codes WS.G1.U01-U10.
+- Units 1-5 (short a, i, o, e, u; batch WS-G1-A): reviewed, all Pass; review points fixed (pictures with a second name out of sorts and rhymes; new rhyme families).
+- Units 6-10 (blends; sh, th; ch, tch, wh, ph; long a (a_e); long i (i_e); batch WS-G1-B): review asked 2026-12-16. Pattern mode of the same maker: letter teams are one tile, sorts by sound, short-or-long by ear for magic e, word chains.
+- Her Grade 1 lists were read only in part: our own words in her pattern (said in each unit file). Game half: Snowline Level 1 slopes still to come (1G).
