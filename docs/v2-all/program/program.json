@@ -896,7 +896,7 @@
       "lesson": "/g2-math/num1.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.OPS.L03.11",
-      "game": "The Sky Bridges (level to come)",
+      "game": "none: odd and even is not a length (the lesson is the whole job)",
       "family": "2. Place value and facts"
      },
      {
@@ -904,7 +904,7 @@
       "lesson": "/g2-math/num2.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.OPS.L03.04",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level R1 Rows of chairs",
       "family": "2. Place value and facts"
      },
      {
@@ -1015,7 +1015,7 @@
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L03.12",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level E1 Equal groups of 2, 5, 10",
       "family": "2. Place value and facts",
       "plan": "/g2-math/times0.html"
      },
@@ -1024,7 +1024,7 @@
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L03.13",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level H1 Fair shares",
       "family": "2. Place value and facts",
       "plan": "/g2-math/share0.html"
      }
@@ -1035,7 +1035,7 @@
       "lesson": "/g3-math/div1.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.OPS.L04.07",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level D0 Share or make groups",
       "family": "2. Place value and facts"
      },
      {
@@ -1097,7 +1097,7 @@
       "lesson": "/g3-math/pat1.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.OPS.L04.10",
-      "game": "The Sky Bridges (level to come)",
+      "game": "none: a pattern rule is not a length (the lesson is the whole job)",
       "family": "2. Place value and facts"
      },
      {
@@ -1111,7 +1111,7 @@
      {
       "skill": "Times 3, 4 and 6",
       "lesson": "/g3-math/times2.html",
-      "source": "2.0 math ladder (her research paper decisions); her Books 5-6 order: x4 double the double, x3 double plus one group, then x6",
+      "source": "2.0 math ladder (her research paper decisions); her Books 5-6 order: x4 double the double, x3 double plus one group, then x6; x6 = x5 plus one more group",
       "code": "MATH.OPS.L04.05",
       "game": "The Sky Bridges, levels M4 Times 4, M5 Times 3, M6 Times 6 (her order: 4 before 3)",
       "family": "2. Place value and facts"
@@ -1209,21 +1209,23 @@
      },
      {
       "skill": "Multiply 2- and 3-digit by 1-digit",
-      "lesson": "",
+      "lesson": "g3-math/mul3",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L04.15",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "plan": "/g3-math/mul3.html"
+      "plan": "/g3-math/mul3.html",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Divide with remainders",
-      "lesson": "",
+      "lesson": "g3-math/rem3",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L04.16",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "plan": "/g3-math/rem3.html"
+      "plan": "/g3-math/rem3.html",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Lines, angles, polygons, triangles, quadrilaterals",
@@ -1283,30 +1285,33 @@
      },
      {
       "skill": "Round big numbers to any place",
-      "lesson": "",
+      "lesson": "g4-math/pv5d",
       "plan": "/g4-math/pv5d.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.PV.L05.02",
       "game": "The Builders' Yard (level to come)",
-      "family": "2. Place value and facts"
+      "family": "2. Place value and facts",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Add big numbers in columns",
-      "lesson": "",
+      "lesson": "g4-math/add5",
       "plan": "/g4-math/add5.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L05.03",
       "game": "The Builders' Yard (level to come)",
-      "family": "2. Place value and facts"
+      "family": "2. Place value and facts",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Subtract big numbers in columns, across zeros",
-      "lesson": "",
+      "lesson": "g4-math/sub5",
       "plan": "/g4-math/sub5.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L05.06",
       "game": "The Builders' Yard (level to come)",
-      "family": "2. Place value and facts"
+      "family": "2. Place value and facts",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Times and division facts through 12 (x11 from her Book 7)",
@@ -1332,7 +1337,7 @@
       "plan": "/g4-math/cmp5.html",
       "source": "1.0 ladder (4.OA.A.2)",
       "code": "MATH.OPS.L05.04",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level TA Times as many (the beam is the bar model)",
       "family": "2. Place value and facts"
      },
      {
@@ -1395,7 +1400,7 @@
       "plan": "/g4-math/fact5.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L05.11",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level FP Factor pairs (prime and composite stay in the lesson)",
       "family": "2. Place value and facts"
      },
      {
@@ -1676,86 +1681,121 @@
     ],
     "7": [
      {
+      "skill": "Expressions, variables and properties",
+      "lesson": "",
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+     },
+     {
+      "skill": "Integers: add, subtract, multiply, divide; four quadrants",
+      "lesson": "",
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+     },
+     {
       "skill": "Rational numbers: all four operations",
       "lesson": "",
-      "source": "2.0 math ladder (her research paper decisions); her 7 Pre-Algebra book (too big to download; to read when sent smaller)"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
      },
      {
-      "skill": "Expressions: combine like terms, distribute",
+      "skill": "Distributive property; simplify expressions",
       "lesson": "",
-      "source": "2.0 math ladder (her research paper decisions); her 7 Pre-Algebra book (too big to download; to read when sent smaller)"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
      },
      {
-      "skill": "Two-step equations and inequalities",
+      "skill": "One-step and two-step equations; write equations",
       "lesson": "",
-      "source": "2.0 math ladder (her research paper decisions); her 7 Pre-Algebra book (too big to download; to read when sent smaller)"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
      },
      {
-      "skill": "Proportions and percent problems",
+      "skill": "Variables on each side; inequalities",
       "lesson": "",
-      "source": "2.0 math ladder (her research paper decisions); her 7 Pre-Algebra book (too big to download; to read when sent smaller)"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
      },
      {
-      "skill": "Scale, similar figures",
+      "skill": "Ratios, unit rates, proportions",
       "lesson": "",
-      "source": "2.0 math ladder (her research paper decisions); her 7 Pre-Algebra book (too big to download; to read when sent smaller)"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
      },
      {
-      "skill": "Angles, circles, area and volume problems",
+      "skill": "Scale drawings, similar figures",
       "lesson": "",
-      "source": "2.0 math ladder (her research paper decisions); her 7 Pre-Algebra book (too big to download; to read when sent smaller)"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
      },
      {
-      "skill": "Samples and probability",
+      "skill": "Percent: proportion, equation, percent of change",
       "lesson": "",
-      "source": "2.0 math ladder (her research paper decisions); her 7 Pre-Algebra book (too big to download; to read when sent smaller)"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
      },
      {
-      "skill": "Linear equations (East Asian pace)",
+      "skill": "Simple interest (rebbe checks: ribbis)",
       "lesson": "",
-      "source": "2.0 math ladder (her research paper decisions); her 7 Pre-Algebra book (too big to download; to read when sent smaller)"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+     },
+     {
+      "skill": "Area and perimeter problems",
+      "lesson": "",
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
      }
     ],
     "8": [
      {
-      "skill": "Exponents and scientific notation",
+      "skill": "Functions and sequences",
       "lesson": "",
-      "source": "2.0 math ladder (her research paper decisions) (no Grade 8 book yet)"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
      },
      {
-      "skill": "Square roots and irrational numbers",
+      "skill": "Slope, rate of change, direct variation",
       "lesson": "",
-      "source": "2.0 math ladder (her research paper decisions) (no Grade 8 book yet)"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
      },
      {
-      "skill": "Linear equations and systems",
+      "skill": "Slope-intercept form; write linear equations",
       "lesson": "",
-      "source": "2.0 math ladder (her research paper decisions) (no Grade 8 book yet)"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
      },
      {
-      "skill": "Functions and slope",
+      "skill": "Systems of equations",
       "lesson": "",
-      "source": "2.0 math ladder (her research paper decisions) (no Grade 8 book yet)"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
      },
      {
-      "skill": "The Pythagorean theorem",
+      "skill": "Exponents, negative exponents, scientific notation",
       "lesson": "",
-      "source": "2.0 math ladder (her research paper decisions) (no Grade 8 book yet)"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
      },
      {
-      "skill": "Transformations and congruence",
+      "skill": "Linear and nonlinear functions",
       "lesson": "",
-      "source": "2.0 math ladder (her research paper decisions) (no Grade 8 book yet)"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+     },
+     {
+      "skill": "Square roots and the real numbers",
+      "lesson": "",
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+     },
+     {
+      "skill": "The Pythagorean theorem and the distance formula",
+      "lesson": "",
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+     },
+     {
+      "skill": "Angles, congruent triangles, transformations",
+      "lesson": "",
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
      },
      {
       "skill": "Short proofs: angles, congruent triangles",
       "lesson": "",
-      "source": "2.0 math ladder (her research paper decisions) (no Grade 8 book yet)"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
      },
      {
-      "skill": "Volume of cylinders, cones, spheres",
+      "skill": "Volume and surface area: cylinders, cones, spheres",
       "lesson": "",
-      "source": "2.0 math ladder (her research paper decisions) (no Grade 8 book yet)"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+     },
+     {
+      "skill": "Data: variation, box plots; probability and counting",
+      "lesson": "",
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
      }
     ]
    }

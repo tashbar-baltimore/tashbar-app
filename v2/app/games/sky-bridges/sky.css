@@ -30,6 +30,7 @@ body.st{background:#cfe8fb;overflow:hidden;height:100vh}
 .sk-q{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.95);border-radius:22px;padding:8px 14px;box-shadow:0 8px 24px rgba(20,50,90,.25)}
 .sk-qt{flex:1;min-width:0}.sk-qt small{display:block;font-size:14px;font-weight:800;color:#2f6ea8;text-transform:uppercase;letter-spacing:.05em}
 .sk-qt h2{margin:0;font-size:46px;line-height:1.15;color:#1d2b3a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sk-words{display:inline-block;white-space:normal;font-size:.72em;line-height:1.2}   /* a fact said in words (rows of, share, times as many) wraps */
 .sk-slot{display:inline-block;min-width:90px;border-bottom:6px solid #e0a72a;text-align:center;color:#b5541c}
 .sk-hear{flex:none;border:0;background:#e1eefa;border-radius:50%;width:64px;height:64px;font-size:28px;cursor:pointer;box-shadow:0 3px 0 #b9d3ea}
 .sk-how{flex:none;border:0;background:#fff3d6;color:#7a3e10;border-radius:14px;padding:10px 12px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;min-height:64px}
@@ -61,7 +62,7 @@ body.st{background:#cfe8fb;overflow:hidden;height:100vh}
 @media (max-width:700px){
   .sk-title h1{font-size:44px}.sk-bubble{font-size:19px}
   .sk-mappage{flex-direction:column;overflow:auto;max-height:100vh;padding:8px 0}.sk-mapcol{flex:none}
-  .sk-q{gap:6px;padding:6px 8px}.sk-qt h2{font-size:27px}.sk-slot{min-width:52px}.sk-how{font-size:13px;padding:6px;min-height:56px;max-width:84px}.sk-hear{width:56px;height:56px;font-size:24px}
+  .sk-q{gap:6px;padding:6px 8px}.sk-qt h2{font-size:27px}.sk-words{font-size:.64em}.sk-qt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sk-slot{min-width:52px}.sk-how{font-size:13px;padding:6px;min-height:56px;max-width:84px}.sk-hear{width:56px;height:56px;font-size:24px}
   .sk-pad{grid-template-columns:repeat(5,64px);gap:8px}.sk-key{height:64px}.sk-pad .st-go{grid-column:span 4;margin:0;min-height:64px}.sk-panel{padding:8px 10px;gap:8px}
   .sk-banner{font-size:18px}.sk-why{font-size:18px}.sk-why h3{font-size:20px}.sk-crys{top:auto;right:auto;left:10px;position:fixed;top:154px;font-size:18px}.sk-why{bottom:6px;padding:10px 14px}.sk-whypic svg{max-height:110px}
 }

@@ -116,12 +116,26 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     { id: 'M12', ch: 'c7', op: '×', skill: G4, name: 'Times 12', items: function () { return upTo12(12); } },
     { id: 'MZ', ch: 'c7', op: '×', skill: G4, name: 'Every fact to 12 × 12', items: function () { var o = []; range(2, 12).forEach(function (a) { range(2, 12).forEach(function (b) { o.push([a, b]); }); }); return o; } },
     { id: 'DZ', ch: 'c7', op: '÷', skill: G4, name: 'Divide to 12', items: function () { var o = []; range(2, 12).forEach(function (b) { range(1, 12).forEach(function (q) { o.push([b * q, b]); }); }); return o; } });
+  /* the rest of the map's "Sky Bridges" rows (seat 2G2, 2026-12-16, second batch). A kind tells the card how to say the fact; the rule
+     is still the times or divide rule. Grade 2: arrays, equal groups, fair shares (before Times 0 and 1); Grade 3: share or make groups
+     (before dividing by 1, 2, 5 and 10); Grade 4: times as many (the beam is the bar model) and factor pairs. */
+  var m1 = at('M1');
+  L.splice(m1, 0,
+    { id: 'R1', ch: 'c3', op: '×', kind: 'rows', skill: 'MATH.OPS.L03.04', name: 'Rows of chairs', items: function () { var o = []; range(2, 5).forEach(function (a) { range(2, 6).forEach(function (b) { o.push([a, b]); }); }); return o; } },
+    { id: 'E1', ch: 'c3', op: '×', kind: 'groups', skill: 'MATH.OPS.L03.12', name: 'Equal groups of 2, 5, 10', items: function () { var o = []; [2, 5, 10].forEach(function (b) { range(1, 6).forEach(function (a) { o.push([a, b]); }); }); return o; } },
+    { id: 'H1', ch: 'c3', op: '÷', kind: 'share', skill: 'MATH.OPS.L03.13', name: 'Fair shares', items: function () { var o = []; range(2, 5).forEach(function (b) { range(1, 5).forEach(function (q) { if (b * q <= 20) o.push([b * q, b]); }); }); return o; } });
+  L.splice(at('D1'), 0, { id: 'D0', ch: 'c6', op: '÷', kind: 'share', skill: 'MATH.OPS.L04.07', name: 'Share or make groups', items: function () { var o = []; range(2, 6).forEach(function (b) { range(2, 8).forEach(function (q) { o.push([b * q, b]); }); }); return o; } });
+  L.push({ id: 'TA', ch: 'c7', op: '×', kind: 'many', skill: 'MATH.OPS.L05.04', name: 'Times as many', items: function () { var o = []; range(2, 6).forEach(function (a) { range(3, 12).forEach(function (b) { o.push([a, b]); }); }); return o; } },
+    { id: 'FP', ch: 'c7', op: '÷', kind: 'pair', skill: 'MATH.OPS.L05.11', name: 'Factor pairs', items: function () {
+      /* a number with at least two factor pairs (not a single fact), each pair within 12 x 12 */
+      var o = []; range(12, 72).forEach(function (n) { var fs = range(2, 12).filter(function (f) { return n % f === 0 && n / f >= 2 && n / f <= 12; });
+        if (fs.length >= 3) fs.forEach(function (f) { o.push([n, f]); }); }); return o; } });
   sky.chapters.push({ id: 'c7', name: 'The Far Ridge' });
   /* 1.0's answer rule and duel, unchanged: a new level asks them as the 1.0 level with the same sign (C1 carries each fact's sign, as FX) */
-  var SAME = { C1: 'FX', MQ: 'M1', MT: 'M1', M11: 'M1', M12: 'M1', MZ: 'M1', D9: 'D1', DZ: 'D1' }, ans = sky.answer, duel = sky.duel;
+  var SAME = { R1: 'M1', E1: 'M1', TA: 'M1', H1: 'D1', D0: 'D1', FP: 'D1', C1: 'FX', MQ: 'M1', MT: 'M1', M11: 'M1', M12: 'M1', MZ: 'M1', D9: 'D1', DZ: 'D1' }, ans = sky.answer, duel = sky.duel;
   sky.answer = function (lv, d) { return ans(SAME[lv] || lv, d); };
   sky.duel = function (lv, d) { return duel(SAME[lv] || lv, d); };
-  sky.masters['MATH.OPS.L04.05'] = ['M4', 'M5', 'M6']; sky.masters['MATH.OPS.L04.11'] = ['MQ']; sky.masters['MATH.OPS.L04.12'] = ['D1']; sky.masters['MATH.OPS.L04.13'] = ['D9']; sky.masters['MATH.OPS.L04.08'] = ['MT']; sky.masters[G4] = ['M11', 'M12', 'MZ', 'DZ'];
+  sky.masters['MATH.OPS.L04.05'] = ['M4', 'M5', 'M6']; sky.masters['MATH.OPS.L04.11'] = ['MQ']; sky.masters['MATH.OPS.L04.12'] = ['D1']; sky.masters['MATH.OPS.L04.13'] = ['D9']; sky.masters['MATH.OPS.L04.08'] = ['MT']; sky.masters[G4] = ['M11', 'M12', 'MZ', 'DZ']; ['R1', 'E1', 'H1', 'D0', 'TA', 'FP'].forEach(function (id) { var x = L[at(id)]; sky.masters[x.skill] = [id]; });
 })();
 var G = GC_GAMES.sky, BY = {}, ITEMS = {};
 G.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
@@ -134,7 +148,7 @@ window.SKYBANK = {
   level: function (id) { var l = BY[id]; return l ? { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name, unit: l.unit || 1, count: items(id).length } : null; },
   /* what the screen may have: the fact's two numbers and its sign, never the answer (for +? the second number is the whole, which the
      question shows: "7 + ? = 10") */
-  item: function (lv, i) { var d = BY[lv] && items(lv)[i]; return d ? { lv: lv, i: i, op: opOf(lv, d), a: d[0], b: d[1], unit: BY[lv].unit || 1 } : null; },
+  item: function (lv, i) { var d = BY[lv] && items(lv)[i]; return d ? { lv: lv, i: i, op: opOf(lv, d), a: d[0], b: d[1], unit: BY[lv].unit || 1, kind: BY[lv].kind || '' } : null; },
   /* THE JUDGE: the only place that holds the rule */
   /* a "Who's right?" or "Pick the beam" turn: the right length and k near misses (the 1.0 Game Duel's misses), shuffled, so its place
      gives nothing away; THE JUDGE still decides the one he taps */

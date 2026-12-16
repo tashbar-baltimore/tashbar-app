@@ -1,5 +1,5 @@
 /* 2.0 TEST: The Sky Bridges 2.0 (v2/app/games/sky-bridges/), the math-facts game, played as a made-up boy.
-   1. The bank: 30 levels in the Math facts map's order (C1..DZ); every fact's key is judged right and a wrong number wrong; the item on the page never
+   1. The bank: 36 levels in the Math facts map's order (C1..DZ); every fact's key is judged right and a wrong number wrong; the item on the page never
       holds its key; every fact has its spoken line, its lesson step (which never says the answer), a WHY line and picture.
    2. The page: builds v2/, plays a whole road of A2 at 1366x768 with 2 misses on purpose (one short beam, one long) to the end card, and
       the first 4 facts of M4 at 390x844. Checks: no page errors; a miss shows the WHY card with "Remember", then he types the right answer himself; the run ends on its end card;
@@ -12,7 +12,7 @@ module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'sky-bridges');
   const win = {}; const run = f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win);
   run('bank.js'); run('help.js'); const B = win.SKYBANK, H = win.SKYHELP;
-  const want = 'C1 A2 A4 A3 A1 A5 A6 A7 S1 S2 FX M1 M2 M3 MQ M4 M5 M6 M7 M8 M9 MX D1 D9 D2 MT M11 M12 MZ DZ';
+  const want = 'C1 A2 A4 A3 A1 A5 A6 A7 S1 S2 FX R1 E1 H1 M1 M2 M3 MQ M4 M5 M6 M7 M8 M9 MX D0 D1 D9 D2 MT M11 M12 MZ DZ TA FP';
   if (B.levels.map(l => l.id).join(' ') !== want) out.fails.push('Sky bank: levels are ' + B.levels.map(l => l.id).join(' ') + ', want ' + want);
   let n = 0; const bad = [];
   B.levels.forEach((l, k) => {
@@ -88,6 +88,8 @@ module.exports = async function (browser) {
   await play(390, 844, 'M4', 5, [1, 3]);
   await play(1366, 768, 'MT', 5, [1, 3]);   /* times tens: a plank is a ten (seat 2G2, 2026-12-16) */
   await play(390, 844, 'DZ', 4, [2]);   /* Grade 4: divide to 12 */
+  await play(390, 844, 'H1', 4, [1]);   /* fair shares, a word card on a phone */
+  await play(1366, 768, 'TA', 4, [2]);   /* times as many: the beam is the bar model */
   /* G6: random tapping on a 4x slower computer (G6=1: the full 5 minutes; otherwise 40 seconds) */
   { const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
