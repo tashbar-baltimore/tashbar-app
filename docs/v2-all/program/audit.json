@@ -1,12 +1,13 @@
 {
  "add1": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 1 steps (need 5+)",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 1 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -15,18 +16,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "add2": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -35,20 +37,21 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": false
  },
  "add3": {
+  "exceptions": [],
   "fails": [
-   "teach (I do): 2 teaching screens (need 3+)",
-   "big hands-on moment: 4 steps (need 5+)"
+   "AIM FOR teach (I do): 2 teaching screens (aim 3+)",
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "together (we do)",
    "practice ladder",
    "What went wrong?",
@@ -56,20 +59,21 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": false
  },
  "add4": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 1 steps (need 5+)",
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-unit3.json: lowest score 2"
+   "AIM FOR big hands-on moment: 1 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-unit3.json: lowest score 2"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -78,18 +82,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "data1": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 3 steps (need 5+)"
+   "AIM FOR big hands-on moment: 3 steps (aim 5+)"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -98,20 +103,21 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": false
  },
  "frac1": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "a picture on every screen: 8 of 14 screens: words only on hookb, teach2, we3, we4, practice, mixed"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "AIM FOR a picture on every screen: 8 of 14 screens: words only on hookb, teach2, we3, we4, practice, mixed"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -120,18 +126,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "independent review, no score below 3"
   ],
   "ok": false
  },
  "g2-words/ws1": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -141,18 +148,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g2-words/ws10": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -162,18 +170,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g2-words/ws11": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 1"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 1"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -183,18 +192,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g2-words/ws12": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 1"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 1"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -204,18 +214,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g2-words/ws13": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 1"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 1"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -225,18 +236,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g2-words/ws14": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 1"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 1"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -246,18 +258,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g2-words/ws15": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -267,18 +280,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g2-words/ws2": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -288,18 +302,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g2-words/ws3": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -309,18 +324,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g2-words/ws4": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -330,18 +346,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g2-words/ws5": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -351,18 +368,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g2-words/ws6": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -372,18 +390,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g2-words/ws7": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -393,18 +412,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g2-words/ws8": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -414,18 +434,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g2-words/ws9": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -435,20 +456,21 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g3-math/col3": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 3 steps (need 5+)",
-   "a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 3 steps (aim 5+)",
+   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -457,19 +479,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only"
+   "pictures only from the art library"
   ],
   "ok": false
  },
  "g3-math/div1": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "a picture on every screen: 12 of 14 screens: words only on we4, mixed",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "AIM FOR a picture on every screen: 12 of 14 screens: words only on we4, mixed",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -478,19 +501,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only"
+   "pictures only from the art library"
   ],
   "ok": false
  },
  "g3-math/div2": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "a picture on every screen: 5 of 14 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, big2",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "AIM FOR a picture on every screen: 5 of 14 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, big2",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -499,18 +523,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only"
+   "pictures only from the art library"
   ],
   "ok": false
  },
  "g3-math/est1": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -519,19 +544,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g3-math/est2": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -540,19 +566,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g3-math/frac3a": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -561,19 +588,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g3-math/frac3b": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -582,19 +610,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g3-math/frac3c": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -603,19 +632,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g3-math/frac3d": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -624,19 +654,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g3-math/frac3e": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -645,19 +676,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g3-math/meas3a": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -666,19 +698,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g3-math/pat1": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -687,20 +720,21 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g3-math/pv10k": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 3 steps (need 5+)",
-   "a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 3 steps (aim 5+)",
+   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -709,18 +743,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only"
+   "pictures only from the art library"
   ],
   "ok": false
  },
  "g3-math/times1": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -729,20 +764,21 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g3-math/times2": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "a picture on every screen: 5 of 14 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "AIM FOR a picture on every screen: 5 of 14 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -751,18 +787,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only"
+   "pictures only from the art library"
   ],
   "ok": false
  },
  "g3-math/times3": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -771,19 +808,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g3-math/times4": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -792,20 +830,21 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g3-math/times5": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "a picture on every screen: 4 of 14 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, big2, mixed",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "AIM FOR a picture on every screen: 4 of 14 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, big2, mixed",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -814,19 +853,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only"
+   "pictures only from the art library"
   ],
   "ok": false
  },
  "g3-math/word3": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "a picture on every screen: 8 of 14 screens: words only on hookb, teach3, we3, we4, big2, mixed",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "AIM FOR a picture on every screen: 8 of 14 screens: words only on hookb, teach3, we3, we4, big2, mixed",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -835,19 +875,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only"
+   "pictures only from the art library"
   ],
   "ok": false
  },
  "g4-math/pv5a": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 3 steps (need 5+)",
-   "a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 3 steps (aim 5+)",
+   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -856,19 +897,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only"
+   "pictures only from the art library"
   ],
   "ok": false
  },
  "g4-math/pv5b": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 3 steps (need 5+)",
-   "a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 3 steps (aim 5+)",
+   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -877,19 +919,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only"
+   "pictures only from the art library"
   ],
   "ok": false
  },
  "g4-math/pv5c": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 3 steps (need 5+)",
-   "a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 3 steps (aim 5+)",
+   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -898,17 +941,18 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only"
+   "pictures only from the art library"
   ],
   "ok": false
  },
  "g4-words/ws1": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -918,18 +962,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws10": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -939,18 +984,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws11": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -960,18 +1006,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws12": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -981,18 +1028,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws13": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1002,18 +1050,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws14": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1023,18 +1072,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws15": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1044,18 +1094,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws16": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1065,18 +1116,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws17": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1086,18 +1138,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws18": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1107,18 +1160,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws19": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1128,18 +1182,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws2": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1149,18 +1204,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws20": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1170,18 +1226,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws21": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1191,18 +1248,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws22": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1212,18 +1270,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws23": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1233,18 +1292,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws24": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1254,18 +1314,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws25": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1275,18 +1336,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws26": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1296,18 +1358,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws27": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1317,18 +1380,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws28": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1338,18 +1402,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws3": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1359,18 +1424,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws4": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1380,18 +1446,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws5": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1401,18 +1468,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws6": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1422,18 +1490,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws7": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1443,18 +1512,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws8": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1464,18 +1534,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g4-words/ws9": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1485,18 +1556,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g5-words/ws1": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1506,18 +1578,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g5-words/ws2": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1527,18 +1600,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g5-words/ws3": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1548,18 +1622,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g5-words/ws4": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1569,18 +1644,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "g5-words/ws5": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1590,16 +1666,17 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "geo1": {
+  "exceptions": [],
   "fails": [],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1609,19 +1686,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true
  },
  "grammar/g2-1": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1631,18 +1709,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "grammar/g2-10": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1652,18 +1731,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "grammar/g2-2": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1673,18 +1753,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "grammar/g2-3": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1694,18 +1775,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "grammar/g2-4": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1715,18 +1797,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "grammar/g2-5": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1736,18 +1819,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "grammar/g2-6": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1757,18 +1841,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "grammar/g2-7": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1778,18 +1863,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "grammar/g2-8": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1799,18 +1885,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "grammar/g2-9": {
+  "exceptions": [],
   "fails": [
-   "independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1820,19 +1907,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "len1": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1841,19 +1929,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "len2": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1862,19 +1951,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "money1": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "a picture on every screen: 3 of 14 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, big, big2, mixed"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "AIM FOR a picture on every screen: 3 of 14 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, big, big2, mixed"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1883,19 +1973,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "independent review, no score below 3"
   ],
   "ok": false
  },
  "money2": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "a picture on every screen: 8 of 14 screens: words only on hookb, teach1, teach2, teach3, we1, big2"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "AIM FOR a picture on every screen: 8 of 14 screens: words only on hookb, teach1, teach2, teach3, we1, big2"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1904,18 +1995,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "independent review, no score below 3"
   ],
   "ok": false
  },
  "num1": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1924,17 +2016,18 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": false
  },
  "num2": {
+  "exceptions": [],
   "fails": [],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1944,19 +2037,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true
  },
  "pv1": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 1 steps (need 5+)"
+   "AIM FOR big hands-on moment: 1 steps (aim 5+)"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1965,19 +2059,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": false
  },
  "pv2": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 1 steps (need 5+)"
+   "AIM FOR big hands-on moment: 1 steps (aim 5+)"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1986,19 +2081,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": false
  },
  "pv3": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 1 steps (need 5+)"
+   "AIM FOR big hands-on moment: 1 steps (aim 5+)"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -2007,19 +2103,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": false
  },
  "pv4": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 1 steps (need 5+)"
+   "AIM FOR big hands-on moment: 1 steps (aim 5+)"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -2028,19 +2125,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": false
  },
  "sub1": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 1 steps (need 5+)"
+   "AIM FOR big hands-on moment: 1 steps (aim 5+)"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -2049,20 +2147,21 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": false
  },
  "sub2": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 1 steps (need 5+)",
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-unit3.json: lowest score 1"
+   "AIM FOR big hands-on moment: 1 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-unit3.json: lowest score 1"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -2071,19 +2170,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "time1": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 4 steps (need 5+)",
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-unit4.json: lowest score 2"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-unit4.json: lowest score 2"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -2092,19 +2192,20 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "word1": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 1 steps (need 5+)",
-   "independent review, no score below 3: docs/v2-gallery/reviews/g2-unit2.json: lowest score 2"
+   "AIM FOR big hands-on moment: 1 steps (aim 5+)",
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-unit2.json: lowest score 2"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -2113,18 +2214,19 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false
  },
  "word2": {
+  "exceptions": [],
   "fails": [
-   "big hands-on moment: 0 steps (need 5+)"
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)"
   ],
   "meets": [
-   "skill line and hook",
-   "review of the lesson before",
+   "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -2133,7 +2235,7 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures from the art library only",
+   "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],

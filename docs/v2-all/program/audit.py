@@ -32,38 +32,51 @@ def review_of(page):
     return None
 
 ART = set(os.listdir(os.path.join(REPO, 'art/pics')))
+EP = os.path.join(R, 'exceptions.json')
+EXC = json.load(open(EP)) if os.path.exists(EP) else {}   # AIM FOR exceptions (docs/v2-all/RULES.md); never applied to a NEVER BEND rule
 for page, a in aud.items():
     g = grade(page); ask = a.get('ask', {}); pics = a.get('pics', {}); scr = list(a.get('words', {}).keys())
     n = lambda pre: sum(v for k, v in ask.items() if re.match(pre, k))
     teach = len([s for s in scr if s.startswith('teach')])
     need_p = 8 if g == 0 else (15 if g >= 6 else 12)
     lv = a.get('levels') or []
+    # NEVER BEND (docs/v2-all/RULES.md): a part missing entirely; the check; pictures only from art/; the review. AIM FOR: the numbers.
+    # rule tuple: (name, kind 'never'|'aim', ok, why)
+    def part(name, cnt, need, unit):
+        if cnt < 1: return (name, 'never', False, f'missing ({cnt} {unit})')
+        return (name, 'aim', cnt >= need, f'{cnt} {unit} (aim {need}+)')
     rules = [
-        ('skill line and hook', 'hook' in scr, 'a hook screen'),
-        ('review of the lesson before', n(r'review') >= 2, f'{n(r"review")} review items (need 2-3)'),
-        ('teach (I do)', teach >= 3, f'{teach} teaching screens (need 3+)'),
-        ('together (we do)', n(r'we\d') >= 4, f'{n(r"we")} together items (need 4+)'),
-        ('practice ladder', len(lv) >= 3 and sum(lv) >= need_p, f'{sum(lv)} items in {len(lv)} levels (need {need_p}+ in 3)'),
-        ('big hands-on moment', n(r'big') >= 5, f'{n(r"big")} steps (need 5+)'),
-        ('What went wrong?', n(r'oops') >= 1, 'an oops screen'),
-        ('mixed review', n(r'mixed') >= 4, f'{n(r"mixed")} items (need 4+)'),
-        ('check, no hints, new set on a fail', (a.get('check') or 0) >= 6, f'{a.get("check")} items, pass at all but one (the stage gives the second set)'),
-        ('walk away with', a.get('product', 0) >= 1 and a.get('home'), f'{a.get("product")} things he made; at-home line: {"yes" if a.get("home") else "no"}'),
-        ('something that grows', bool(a.get('grower')), 'the grower on screen'),
+        ('a hook', 'never', 'hook' in scr, 'a hook screen'),
+        part('review of an earlier lesson', n(r'review'), 2, 'questions'),
+        part('teach (I do)', teach, 3, 'teaching screens'),
+        part('together (we do)', n(r'we\d'), 4, 'questions'),
+        (('practice ladder', 'never', False, 'missing') if not lv else ('practice ladder', 'aim', len(lv) >= 3 and sum(lv) >= need_p, f'{sum(lv)} questions in {len(lv)} levels (aim {need_p}+ in 3)')),
+        ('big hands-on moment', 'aim', n(r'big') >= 5, f'{n(r"big")} steps (aim 5+)'),
+        ('What went wrong?', 'aim', n(r'oops') >= 1, 'an oops screen'),
+        part('mixed review', n(r'mixed'), 4, 'questions'),
+        ('check, no hints, new set on a fail', 'never', (a.get('check') or 0) >= 6, f'{a.get("check")} questions'),
+        ('walk away with', 'aim', a.get('product', 0) >= 1 and a.get('home'), f'{a.get("product")} things he made; at-home line: {"yes" if a.get("home") else "no"}'),
+        ('something that grows', 'aim', bool(a.get('grower')), 'the grower on screen'),
     ]
     noart = sorted({p for v in pics.values() for p in v if not (p.startswith('/pics/') and p[6:] in ART)})
-    rules.append(('pictures from the art library only', not noart, 'all from art/' if not noart else 'not in art/: ' + ', '.join(noart[:3])))
+    rules.append(('pictures only from the art library', 'never', not noart, 'all from art/' if not noart else 'not in art/: ' + ', '.join(noart[:3])))
     mid = [s for s in scr if s not in ('check', 'done') and not s.startswith('review')]
     bare = [s for s in mid if not pics.get(s)]
-    rules.append(('a picture on every screen', not bare, f'{len(mid) - len(bare)} of {len(mid)} screens' + (': words only on ' + ', '.join(bare) if bare else '')))
+    rules.append(('a picture on every screen', 'aim', not bare, f'{len(mid) - len(bare)} of {len(mid)} screens' + (': words only on ' + ', '.join(bare) if bare else '')))
     rv = review_of(page)
-    rules.append(('independent review, no score below 3', bool(rv) and (rv['low'] or 0) >= 3,
+    rules.append(('independent review, no score below 3', 'never', bool(rv) and (rv['low'] or 0) >= 3,
                   ('none yet' if not rv else f'{rv["file"]}: lowest score {rv["low"]}')))
-    fails = [f'{r}: {why}' for r, ok, why in rules if not ok]
-    old[page] = {'ok': not fails, 'fails': fails, 'meets': [r for r, ok, why in rules if ok]}
+    ex = EXC.get(page, {}); excused = []
+    for i, (r, kind, ok, why) in enumerate(rules):
+        e = ex.get(r) or {}
+        if not ok and kind == 'aim' and e.get('accepted') is True:
+            rules[i] = (r, kind, True, why); excused.append(f'{r}: exception: {e.get("why", "")}')
+    fails = [f'{"NEVER BEND " if kind == "never" else "AIM FOR "}{r}: {why}' for r, kind, ok, why in rules if not ok]
+    old[page] = {'ok': not fails, 'fails': fails, 'exceptions': excused, 'meets': [r for r, kind, ok, why in rules if ok]}
 json.dump(old, open(OUT, 'w'), indent=1, sort_keys=True)
 ok = sum(1 for v in old.values() if v['ok'])
 print(f'audit.json: {len(old)} lessons, {ok} meet every rule')
 from collections import Counter
 c = Counter(f.split(':')[0] for v in old.values() for f in v['fails'])
+print(f"  {sum(len(v.get('exceptions', [])) for v in old.values())} accepted exceptions")
 for k, v in c.most_common(): print(f'  {v:3} fail: {k}')

@@ -1,5 +1,8 @@
 # PIXABAY PROMPT: word pictures for the 2.0 core lessons (HoS 2026-12-16: "dig into Pixabay")
 
+> **THE 2.0 RULES ARE ONE PAGE: `docs/v2-all/RULES.md` (HoS 2026-12-16).** It says what must be true (NEVER BEND and AIM FOR); where this document differs for 2.0, RULES.md wins.
+
+
 Paste into a NEW Claude Code chat on this repository: "Read docs/v2-all/program/PIXABAY-PROMPT.md on branch claude/v2-all and follow it exactly."
 
 ## 0. Before you start
