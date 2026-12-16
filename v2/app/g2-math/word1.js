@@ -7,16 +7,19 @@
   var NAMES = ['Dovid', 'Avi', 'Chaim', 'Naftali', 'Shmuli', 'Yossi', 'Moshe', 'Eli'];
   var THINGS = ['rugelach', 'cups', 'chairs', 'napkins', 'plates', 'pretzels'];
   var big = function (s) { return '<div class="num" style="text-align:center;font-size:44px">' + s + '</div>'; };
-  var WHY = { join: 'More came: <b>add</b>.', sep: 'Some went away: <b>take away</b>.', cmp: '"How many more" compares: <b>take away</b>.', part: 'Find the part he got: <b>take away</b>.' };
+  var WHY = { join: 'More came: <b>add</b>.', sep: 'Some went away: <b>take away</b>.', cmp: '"How many more" compares: <b>take away</b>.', need: 'He has some. Find the rest he needs: <b>take away</b>.', part: 'Find the part he got: <b>take away</b>.' };
   var nums = function (hard, sub) { for (;;) { var a = R(hard ? 24 : 21, hard ? 68 : 58), b = R(11, hard ? 39 : 30); if (sub && b >= a - 9) continue;
     var carry = sub ? (a % 10) < (b % 10) : (a % 10) + (b % 10) > 9; if (carry === hard && (!sub || a - b >= 10) && a + b < 100) return [a, b]; } };
   /* one story: kind join | sep | cmp | part */
-  var story = function (kind, hard) {
+  /* bold: show the clue words in bold (Together only; in practice, the mixed review and the check he must read the whole story) */
+  var story = function (kind, hard, bold) {
     var n = P(NAMES), m = P(NAMES.filter(function (x) { return x !== n; })), t = P(THINGS), sub = kind !== 'join', p = nums(hard, sub), a = p[0], b = p[1], it;
-    if (kind === 'join') it = { lines: [n + ' has ' + a + ' ' + t + '.', 'He gets ' + b + ' more.', 'How many <b>in all</b>?'], op: '+', a: a, b: b, n: a + b };
-    if (kind === 'sep') it = { lines: [n + ' has ' + a + ' ' + t + '.', 'He gives ' + b + ' away.', 'How many are <b>left</b>?'], op: '-', a: a, b: b, n: a - b };
-    if (kind === 'cmp') it = { lines: [n + ' has ' + a + ' ' + t + '.', m + ' has ' + b + '.', 'How many <b>more</b> does ' + n + ' have?'], op: '-', a: a, b: b, n: a - b };
-    if (kind === 'part') it = { lines: [n + ' had ' + b + ' ' + t + '.', 'Then he got some more.', 'Now he has ' + a + '.', 'How many did he <b>get</b>?'], op: '-', a: a, b: b, n: a - b };
+    var B = function (w) { return bold ? '<b>' + w + '</b>' : w; };
+    if (kind === 'join') it = { lines: [n + ' has ' + a + ' ' + t + '.', P(['He gets ' + b + ' more.', m + ' gives him ' + b + '.', 'He finds ' + b + '.']), 'How many ' + B('in all') + '?'], op: '+', a: a, b: b, n: a + b };
+    if (kind === 'sep') it = { lines: [n + ' has ' + a + ' ' + t + '.', P(['He gives ' + b + ' away.', 'He uses ' + b + ' at the Kiddush.', 'He brings ' + b + ' to ' + m + '.']), 'How many are ' + B('left') + '?'], op: '-', a: a, b: b, n: a - b };
+    if (kind === 'cmp') it = { lines: [n + ' has ' + a + ' ' + t + '.', m + ' has ' + b + '.', 'How many ' + B('more') + ' does ' + n + ' have?'], op: '-', a: a, b: b, n: a - b };
+    if (kind === 'need') it = { lines: [n + ' needs ' + a + ' ' + t + '.', 'He has ' + b + '.', 'How many ' + B('more') + ' does he need?'], op: '-', a: a, b: b, n: a - b };
+    if (kind === 'part') it = { lines: [n + ' had ' + b + ' ' + t + '.', 'Then he got some more.', 'Now he has ' + a + '.', 'How many did he ' + B('get') + '?'], op: '-', a: a, b: b, n: a - b };
     it.kind = 'story'; it.short = it.lines.join(' ').replace(/<[^>]+>/g, '');
     it.whyOp = WHY[kind] + ' ' + it.a + (it.op === '+' ? ' + ' : ' − ') + it.b + ' = ' + it.n + '.';
     it.why = it.a + (it.op === '+' ? ' + ' : ' − ') + it.b + ' = <b>' + it.n + '</b>.';
@@ -25,9 +28,9 @@
   var LEVELS = [
     { name: 'Level 1: add or take away?', n: 4, gen: function (k) { return story(['join', 'sep', 'sep', 'join'][k], false); } },
     { name: 'Level 2: with a trade', n: 4, gen: function (k) { return story(['sep', 'join', 'cmp', 'join'][k], true); } },
-    { name: 'Level 3: tricky stories', n: 4, gen: function (k) { return story(['cmp', 'sep', 'cmp', 'join'][k], k > 0); } }
+    { name: 'Level 3: tricky stories', n: 4, gen: function (k) { return story(['cmp', 'need', 'join', 'need'][k], k > 0); } }
   ];
-  var checkSet = function () { return [story('join', true), story('sep', true), story('cmp', false), story('join', false), story('sep', false), story('cmp', true)]; };
+  var checkSet = function () { return [story('join', true), story('sep', true), story('cmp', false), story('need', false), story('sep', false), story('cmp', true)]; };
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Kiddush in shul', run: function (sc) {
@@ -37,8 +40,8 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Kiddush in shul', run: function (sc) {
-    PV.ask(sc, { kind: 'story', pic: PIC.zaidy, lines: ['Zaidy has 36 cups.', 'The gabbai brings 25 more.', 'How many cups <b>in all</b>?'], op: '+', a: 36, b: 25, n: 61,
-      whyOp: 'More came: <b>add</b>. 36 + 25 = 61.', why: '6 + 5 = 11: trade a tray. 3 + 2 + 1 = 6 tens. <b>61</b>.', pay: '61 cups for the Kiddush!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'How many cups does Zaidy have first?', show: '<div class="story"><img src="' + PIC.zaidy + '" alt="Zaidy"><div><p>Zaidy has 36 cups.</p><p>The gabbai brings 25 more.</p></div></div>',
+      opts: ['36 cups', '25 cups', '61 cups'], right: 0, n: '36', why: 'Zaidy has <b>36</b> first. The 25 come later. Add or take away? Let\'s learn!', pay: '36 first. Then 25 more come.' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'diff', n: 26, places: 2, say: 'Warm-up! Take away.', show: big('54 − 28'), why: '4 take 8? Break a tray: 14 − 8 = 6. 4 − 2 = 2 tens. <b>26</b>.', pay: 'You broke a tray: 26.' }, 'learn', PV.go);
@@ -76,11 +79,17 @@
       opts: [{ name: 'Dovid', say: '72', pic: PIC.dovid }, { name: 'Avi', say: '32', pic: PIC.avi }], right: 1,
       why: 'Dovid added. But plates went away! 52 − 20 = <b>32</b>.', pay: 'Avi took away: 32.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the action word.', true]; var it = story('join', true); it.say = 'Read it. Then tap add or take away.'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = story('cmp', false); it.say = '"How many more"? Think!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the action word.', true]; var it = story('join', true, true); it.say = 'Read it. Then tap add or take away.'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = story('cmp', false, true); it.say = '"How many more"? Think!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: sort 6 story cards into the add pile and the take-away pile */
-  var CARDS = [['Avi brings 12 more chairs.', '+'], ['The boys eat 15 rugelach.', '-'], ['Eli gives away 20 cups.', '-'], ['Moshe finds 9 more plates.', '+'], ['8 napkins blow away.', '-'], ['Zaidy bakes 24 more.', '+']];
+  /* six cards no single word can sort: "more" is a take-away twice, one take-away says no "away", one add says no "more" */
+  var CARDS = [['Moshe has 52 sefarim. Shmuli has 34. How many more does Moshe have?', '-', 'It compares two piles. Find the difference: <b>take away</b>.', 52, 34],
+    ['Dovid needs 50 cups. He has 36. How many more does he need?', '-', 'He has some. Find the rest he needs: <b>take away</b>.', 50, 36],
+    ['Avi has 18 chairs. Eli brings 12. How many chairs now?', '+', 'Eli brings chairs: the pile grows. <b>Add</b>.', 18, 12],
+    ['There were 40 napkins. The boys used 15. How many now?', '-', 'The boys used some: the pile gets smaller. <b>Take away</b>.', 40, 15],
+    ['Zaidy baked 24 rugelach. Then he baked 30. How many did he bake?', '+', 'Two batches go together. <b>Add</b>.', 24, 30],
+    ['Chaim had 25 pretzels. Now he has 17. How many did he eat?', '-', 'The pile got smaller. Find what is gone: <b>take away</b>.', 25, 17]];
   S.push({ id: 'big', sec: 'build', label: 'Sort the stories', run: function (sc) {
     var sel = -1, left = CARDS.length; window.__big = { sort: CARDS.map(function (c) { return c[1]; }) }; STAGE.item();
     PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Tap a card. Then tap its pile.') + '</div>' +
@@ -90,15 +99,20 @@
     PV.$$('[data-b]').forEach(function (bin) { bin.onclick = function () {
       if (sel < 0) { PV.info('Tap a card first.'); return; }
       var c = CARDS[sel], card = PV.$('[data-s="' + sel + '"]');
-      if (c[1] !== bin.dataset.b) { STAGE.wrong(bin); PV.fb('no', c[1] === '+' ? 'More came: that is <b>add</b>.' : 'Some went away: that is <b>take away</b>.'); return; }
+      if (c[1] !== bin.dataset.b) { STAGE.wrong(bin); PV.fb('no', c[2]); return; }
       STAGE.right(bin); bin.querySelector('span').innerHTML += '<i>' + c[0] + '</i>'; card.remove(); sel = -1; left--;
       PV.log.product.push({ who: c[1] === '+' ? 'Add' : 'Take away', slip: c[0] });
-      if (!left) { PV.fb('ok', 'All 6 sorted! You read every clue.'); PV.lock(); PV.next(); } else PV.fb('ok', 'Yes! ' + left + ' to go.');
+      if (!left) { PV.fb('ok', 'All 6 sorted! You read every story, not one word.'); PV.lock(); PV.next(); } else PV.fb('ok', 'Yes! ' + left + ' to go.');
     }; });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Sort the stories', run: function (sc) {
-    PV.ask(sc, { kind: 'story', say: 'Now solve one of your cards.', pic: PIC.zaidy, lines: ['Zaidy has 47 rugelach.', 'He bakes 24 more.', 'How many <b>in all</b>?'], op: '+', a: 47, b: 24, n: 71,
-      whyOp: 'He baked more: <b>add</b>. 47 + 24 = 71.', why: '7 + 4 = 11: trade a tray. 4 + 2 + 1 = 7 tens. <b>71</b>.', pay: '71 rugelach!' }, 'learn', PV.go);
+    var pick = [0, 1, 2, 3, 5], j = 0, one = function () {
+      if (j >= pick.length) { PV.go(); return; }
+      var c = CARDS[pick[j]], n = c[1] === '+' ? c[3] + c[4] : c[3] - c[4], sents = c[0].match(/[^.?]+[.?]/g).map(function (x) { return x.trim(); });
+      PV.ask(sc, { kind: 'story', say: 'Solve card ' + (j + 1) + ' of ' + pick.length + '.', pic: PIC.zaidy, lines: sents, op: c[1], a: c[3], b: c[4], n: n,
+        whyOp: c[2] + ' ' + c[3] + (c[1] === '+' ? ' + ' : ' − ') + c[4] + ' = ' + n + '.', why: c[3] + (c[1] === '+' ? ' + ' : ' − ') + c[4] + ' = <b>' + n + '</b>.' }, 'learn', function () { j++; one(); });
+    };
+    one();
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali wrote 34 + 52 = 86. What went wrong?',
@@ -136,5 +150,5 @@
       '<div class="home"><b>At home:</b> make up an add story and a take-away story for your family.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-word1', skill: 'I can tell if a story needs add or take away.', builds: 'Adding, taking away and counting up to 100', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach','rugelach'],['/pics/cn-food-pretzel.webp','A big soft pretzel','pretzel']], id: 'g2-word1', skill: 'I can tell if a story needs add or take away.', builds: 'Adding, taking away and counting up to 100', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();
