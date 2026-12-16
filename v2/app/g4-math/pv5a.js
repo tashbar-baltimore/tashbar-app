@@ -89,5 +89,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'You can read big <em>numbers</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your crowd count', home: 'find a number over 10,000 in a newspaper or on a sign. Read it aloud.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g4-pv5a', skill: 'I can read and write numbers to a million.', grower: { label: 'Seats filled', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g4-pv5a', skill: 'I can read and write numbers to a million.', builds: 'Numbers to 10,000', grower: { label: 'Seats filled', slots: 40 }, screens: S }); });
 })();

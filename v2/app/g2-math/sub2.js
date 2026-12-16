@@ -86,7 +86,7 @@
   S.push({ id: 'big', sec: 'build', label: 'The big store', run: function bigRun(sc) {
     var o = OUT[gi], n = o[0] - o[1]; window.__big = { n: n, start: H(o[0]) }; STAGE.item();
     PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Order ' + (gi + 1) + ' of 3. Take it out.') + '</div>' +
-      '<p><span class="slip">🧾 ' + o[2] + ' takes <b>' + o[1] + '</b> from ' + o[0] + '</span></p><div id="w"></div>');
+      '<p><span class="slip">' + o[2] + ' takes <b>' + o[1] + '</b> from ' + o[0] + '</span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { bins: [0, 0, 0], brk: true, trade: true, start: H(o[0]), counts: false, check: 'What is left' }, function (v, el) {
       var val = v[0] * 100 + v[1] * 10 + v[2];
       if (val !== n) { STAGE.wrong(el); PV.fb('no', '<span style="display:inline-block;vertical-align:middle">' + PV.pieces(v[0], v[1], v[2], 3) + '</span> ' + val + ' left? ' + why(o[0], o[1])); return; }
@@ -127,8 +127,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Zaidy and the boys with the packed orders"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your orders</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> a book has 300 pages. You read 125. How many are left?</div>');
+      '<div class="home"><b>At home:</b> a book has 300 pages. You read 125. How many are left?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-sub2', skill: 'I can take away 3-digit numbers with breaks.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-sub2', skill: 'I can take away 3-digit numbers with breaks.', builds: 'Taking away with a break, and adding 3-digit numbers', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

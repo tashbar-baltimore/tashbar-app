@@ -109,8 +109,8 @@
       '<div class="donepic"><img src="' + PIC.bm + '" alt="Rows of shtenders in a beis medrash"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your learning partners</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> pair the socks. Odd or even?</div>');
+      '<div class="home"><b>At home:</b> pair the socks. Odd or even?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ token: '/pics/g2m-sock-cutout.webp', photos: [['/pics/g2m-three-socks.webp','Three socks: gray, navy and blue'],['/pics/g2m-striped-socks.webp','A pair of striped wool socks']], id: 'g2-num1', skill: 'I can tell if a number is odd or even.', grower: { label: 'Sock pairs', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ token: '/pics/g2m-sock-cutout.webp', photos: [['/pics/g2m-three-socks.webp','Three socks: gray, navy and blue'],['/pics/g2m-striped-socks.webp','A pair of striped wool socks']], id: 'g2-num1', skill: 'I can tell if a number is odd or even.', builds: 'Doubles, and the ones place', grower: { label: 'Sock pairs', slots: 40 }, screens: S }); });
 })();

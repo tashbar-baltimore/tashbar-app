@@ -92,5 +92,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Deal, then tell what is <em>left over</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your kiddush plates', home: '17 grapes for 3 people. How many each? How many left?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g3-rem3', skill: 'I can divide and tell what is left over.', grower: { label: 'Plates packed', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g3-rem3', skill: 'I can divide and tell what is left over.', builds: 'Dividing with a times fact', grower: { label: 'Plates packed', slots: 40 }, screens: S }); });
 })();

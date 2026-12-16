@@ -88,5 +88,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Split 11 and 12: <em>10 and a bit</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your bakery orders', home: 'a carton holds 12 eggs. How many in 4 cartons?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g4-fact12', skill: 'I can use times and divide facts up to 12.', grower: { label: 'Rolls packed', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g4-fact12', skill: 'I can use times and divide facts up to 12.', builds: 'Every times fact to 10 × 10, and multiplying part by part', grower: { label: 'Rolls packed', slots: 40 }, screens: S }); });
 })();

@@ -110,8 +110,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="A big braided challah on a silver challah tray, on a dining table"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your Shabbos tables</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> count the cups on your Shabbos table in rows. Say the times fact.</div>');
+      '<div class="home"><b>At home:</b> count the cups on your Shabbos table in rows. Say the times fact.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rows-folding-chairs.webp', 'Rows of folding chairs', 'chairs'], ['/pics/g2m-cookies-cooling-rack.webp', 'Cookies cooling on a rack', 'cookies']], id: 'g3-times2', skill: 'I can multiply by 3, 4 and 6 from facts I know.', grower: { label: 'Places set', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rows-folding-chairs.webp', 'Rows of folding chairs', 'chairs'], ['/pics/g2m-cookies-cooling-rack.webp', 'Cookies cooling on a rack', 'cookies']], id: 'g3-times2', skill: 'I can multiply by 3, 4 and 6 from facts I know.', builds: 'Times 0, 1, 2, 5 and 10', grower: { label: 'Places set', slots: 40 }, screens: S }); });
 })();

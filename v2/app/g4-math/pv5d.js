@@ -92,5 +92,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Look one place right, then <em>round</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your headlines', home: 'round the number of pages in a big sefer to the nearest hundred.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g4-pv5d', skill: 'I can round big numbers to any place.', grower: { label: 'Headlines written', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g4-pv5d', skill: 'I can round big numbers to any place.', builds: 'Rounding to 10 or 100, and comparing big numbers', grower: { label: 'Headlines written', slots: 40 }, screens: S }); });
 })();

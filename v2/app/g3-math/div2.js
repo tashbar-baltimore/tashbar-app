@@ -111,8 +111,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="A Seder plate with its foods for the Pesach Seder"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your Seder tables</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> ask a grown-up a divide fact. Answer with times.</div>');
+      '<div class="home"><b>At home:</b> ask a grown-up a divide fact. Answer with times.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-cookies-cooling-rack.webp', 'Cookies cooling on a rack', 'cookies']], id: 'g3-div2', skill: 'I can divide by asking a times question backwards.', grower: { label: 'Seder places', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-cookies-cooling-rack.webp', 'Cookies cooling on a rack', 'cookies']], id: 'g3-div2', skill: 'I can divide by asking a times question backwards.', builds: 'Dividing by sharing, and the times facts', grower: { label: 'Seder places', slots: 40 }, screens: S }); });
 })();

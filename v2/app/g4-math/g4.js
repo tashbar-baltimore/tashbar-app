@@ -26,7 +26,7 @@
       PV.show(sc, STAGE.say(o.say) + '<div class="donepic"><img src="' + o.pic + '" alt="' + o.alt + '"><div>' + STAGE.finish(box.stars) + '</div></div>' +
         '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>' + o.title + '</b></p><div class="product">' +
         PV.log.product.map(function (p) { return '<div class="slip">' + p.who + '<b>' + p.slip + '</b></div>'; }).join('') + '</div>' +
-        '<div class="home">🏠 <b>At home:</b> ' + o.home + '</div>');
+        '<div class="home"><b>At home:</b> ' + o.home + '</div>');
       window.__pv.done = true;
     } });
   };

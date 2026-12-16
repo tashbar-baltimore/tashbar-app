@@ -109,8 +109,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Rows of shtenders in a beis medrash"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your beis medrash</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> find rows in an egg box. Add the rows.</div>');
+      '<div class="home"><b>At home:</b> find rows in an egg box. Add the rows.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rows-folding-chairs.webp','Long rows of folding chairs in a hall'],['/pics/g2m-classroom-desk-rows.webp','Rows of desks and chairs in a classroom']], id: 'g2-num2', skill: 'I can find the total in an array by adding equal rows.', grower: { label: 'Shtender rows', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rows-folding-chairs.webp','Long rows of folding chairs in a hall'],['/pics/g2m-classroom-desk-rows.webp','Rows of desks and chairs in a classroom']], id: 'g2-num2', skill: 'I can find the total in an array by adding equal rows.', builds: 'Odd and even numbers', grower: { label: 'Shtender rows', slots: 40 }, screens: S }); });
 })();
