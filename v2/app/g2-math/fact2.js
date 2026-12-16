@@ -33,7 +33,7 @@
     /* missing number in an addition */
     miss: function (p) { p = p || big(); var c = p[0], b = p[1]; return { kind: 'pad', n: c - b, max: 2, say: 'What number is missing?', show: BG(b + ' + ? = ' + c), short: b + ' + ? = ' + c, why: b + ' + ' + (c - b) + ' = ' + c + '. <b>' + (c - b) + '</b>.' }; },
     /* which way is fastest? one right way per item */
-    way: function () { var w = R(0, 2), p = [small, big, dbl][w](); return { kind: 'pick', keep: true, say: 'Which way is fastest?', show: BG(p[0] + ' − ' + p[1]), opts: WAYS.slice(), right: w, n: WAYS[w], short: 'way ' + p[0] + ' − ' + p[1],
+    way: function (w0) { var w = w0 == null ? R(0, 2) : w0, p = [small, big, dbl][w](); return { kind: 'pick', keep: true, say: 'Which way is fastest?', show: BG(p[0] + ' − ' + p[1]), opts: WAYS.slice(), right: w, n: WAYS[w], short: 'way ' + p[0] + ' − ' + p[1],
       why: [p[1] + ' is small: <b>count back</b>.', p[1] + ' is big. Counting back is slow: <b>think addition</b>.', p[1] + ' + ' + p[1] + ' = ' + p[0] + ': <b>use the double</b>.'][w] }; },
     /* fact family: tap every fact that belongs (4 right, 1 that uses the numbers wrong) */
     fam: function (t) { t = t || (function () { var p = big(); return [p[1], p[0] - p[1], p[0]]; })(); var a = t[0], b = t[1], c = t[2];
@@ -42,11 +42,11 @@
         why: 'Two adds and two take-aways, all with ' + a + ', ' + b + ' and ' + c + '. ' + bad + ' is not true.' }; }
   };
   var LEVELS = [
-    { name: 'Level 1: count back a little', n: 6, gen: function (k) { return [I.back, function () { return I.sub(small()); }, I.way, I.back, I.miss, function () { return I.sub(small()); }][k](); } },
-    { name: 'Level 2: think addition', n: 6, gen: function (k) { return [I.think, I.miss, function () { return I.sub(big()); }, I.fam, I.way, function () { return I.sub(big()); }][k](); } },
-    { name: 'Level 3: fact families', n: 6, gen: function (k) { return [I.fam, I.sub, I.miss, I.way, I.sub, I.sub][k](); } }
+    { name: 'Level 1: count back a little', n: 6, gen: function (k) { return [I.back, function () { return I.sub(small()); }, function () { return I.way(0); }, I.back, I.miss, function () { return I.sub(small()); }][k](); } },
+    { name: 'Level 2: think addition', n: 6, gen: function (k) { return [I.think, I.miss, function () { return I.sub(big()); }, I.fam, function () { return I.way(1); }, function () { return I.sub(big()); }][k](); } },
+    { name: 'Level 3: fact families', n: 6, gen: function (k) { return [I.fam, I.sub, I.miss, function () { return I.way(2); }, I.sub, I.sub][k](); } }
   ];
-  var checkSet = function () { return [I.sub(small()), I.miss(), I.fam(), I.way(), I.sub(dbl()), I.sub(big())]; };
+  var checkSet = function () { var w = R(0, 2); return [I.sub(small()), I.way(w), I.fam(), I.way((w + R(1, 2)) % 3), I.sub(dbl()), I.sub(big())]; };   /* each way is the answer once in practice and two in the check (MISTAKES 47) */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Snap!', run: function (sc) {
     PV.show(sc, STAGE.say('<em>Snap!</em> The bridge broke.') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
