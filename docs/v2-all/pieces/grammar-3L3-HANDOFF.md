@@ -12,10 +12,15 @@
 | G4-4 | Compound sentences and conjunctions | GRAM.L04.04 | `/grammar/g4-4.html` | REVIEWED: Pass |
 | G4-5 | Complex sentences | GRAM.L04.05 | `/grammar/g4-5.html` | REVIEWED: Pass |
 | G4-6 | Run-on sentences and how to fix them | GRAM.L04.06 | `/grammar/g4-6.html` | REVIEWED: Pass |
-| G4-7 | Common and proper nouns | GRAM.L04.07 | `/grammar/g4-7.html` | Review points fixed; re-review asked (GRAM-G4-B-FIX) |
-| G4-8 | Singular and plural nouns | GRAM.L04.08 | `/grammar/g4-8.html` | Review points fixed; re-review asked (GRAM-G4-B-FIX) |
-| G4-9 | Irregular and collective nouns | GRAM.L04.09 | `/grammar/g4-9.html` | Review points fixed; re-review asked (GRAM-G4-B-FIX) |
+| G4-7 | Common and proper nouns | GRAM.L04.07 | `/grammar/g4-7.html` | REVIEWED: Pass (GRAM-G4-B-FIX, 1L0); last point fixed |
+| G4-8 | Singular and plural nouns | GRAM.L04.08 | `/grammar/g4-8.html` | REVIEWED: Pass (GRAM-G4-B-FIX, 1L0); last point fixed |
+| G4-9 | Irregular and collective nouns | GRAM.L04.09 | `/grammar/g4-9.html` | REVIEWED: Pass (GRAM-G4-B-FIX, 1L0); last point fixed |
 | G4-10 | Possessive nouns | GRAM.L04.10 | `/grammar/g4-10.html` | REVIEWED: Pass |
+| G4-11 | Plurals or possessives | MECH.L04.01 | `/grammar/g4-11.html` | Built; review asked (GRAM-G4-C) |
+| G4-12 | Action verbs | GRAM.L04.11 | `/grammar/g4-12.html` | Built; review asked (GRAM-G4-C) |
+| G4-13 | Past, present and future | GRAM.L04.12 | `/grammar/g4-13.html` | Built; review asked (GRAM-G4-C) |
+| G4-14 | Subject-verb agreement | GRAM.L04.13 | `/grammar/g4-14.html` | Built; review asked (GRAM-G4-C) |
+| G4-15 | Main and helping verbs | GRAM.L04.14 | `/grammar/g4-15.html` | Built; review asked (GRAM-G4-C) |
 
 All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all MEET THE RULES. Its 3 points fixed: g4-1 L1 now mixes a find (tap every command) and a build into the kind picks, and the cap item says 'calmly'; g4-4 oops decoy names dog (was already fixed); g4-5 L2 wrong words that cannot fit (but). Re-tested 0 fails.
 
@@ -28,10 +33,12 @@ All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all 
 - Maker `gr-unit.js` (3L owns it): two backward-safe additions only: the Grades 4-5 cast pictures in CAST (Avrumi, Tzvi Hirsch, Yehuda, Binyamin) and their names in NAMES (so a name tile keeps its capital).
 
 ## Next (exact)
-1. GRAM-G4-B reviewed by BLEND 2026-12-16 (no wrong answers; g4-6, g4-10 Pass; g4-7, g4-8, g4-9 one line each). All fixed; GRAM-G4-B-FIX (re-review) waits. No new lessons until it is back (PROMPT-V4).
-2. While it waits: review the oldest unreviewed batch I did not build (LANES review queue); fix any AIM FOR misses in my own lessons.
-3. When GRAM-G4-B comes back: fix every point, check all ten for the same mistake, re-test; then g4-11 to g4-15 (MECH.L04.01 plurals and possessives; GRAM.L04.11 action verbs; L04.12 verb tenses; L04.13 subject-verb agreement; L04.14 main and helping verbs). Pictures: the Grades 4-5 books still unused here (search art/CATALOG.md for core-c45-b3, -b4, -b6...).
-- Done before: reviewed GRAM-G3-A and GRAM-G2-B (one wrong answer found in g2-13; MISTAKES 36). My sync.sh stops on a table row changed on both sides (MISTAKES 37).
+1. GRAM-G4-C (g4-11 to g4-15) waits for its review (LANES queue). No new lessons until it is back (PROMPT-V4).
+2. While it waits: review the oldest unreviewed batch I did not build; fix AIM FOR misses in my own lessons.
+3. When GRAM-G4-C comes back: fix every point, check all fifteen for the same mistake, re-test, ask a re-review with scores.
+4. Then Level 4 Lessons 16-20 from program.json in order (GRAM.L04.15 progressive verbs, then linking verbs ...): same steps (html from g4-4.html, test list, program.json "lesson", mypages.txt).
+- Done 2026-12-16: GRAM-G4-B-FIX re-review passed (1L0), its one small point fixed (g4-8 -es title and hint). Rules 12 and 14 (HoS 2026-12-16) applied to g4-1..g4-10: every 2-choice pick has 3 real choices or is a tap; every sentence starts with a capital (focus.py: only false hits from \' and the g4-7 note he fixes are left). List in `docs/v2-all/FIX2.md`.
+- Done before: reviewed GRAM-G3-A, GRAM-G2-B (one wrong answer found in g2-13; MISTAKES 36), WS-G1-B, YARD-1-FIX. My sync.sh stops on a table row changed on both sides (MISTAKES 37).
 
 ## Decided and why
 - GRAM-G4-B: sort cards for proper/common are all small letters, and owner-word picks say how many owners in brackets, so he decides by meaning (MISTAKES 32). Build decoys keep marks inside the word only (boys', rebbe's): never a mark stuck to a word that a right order needs apart (MISTAKES 36).
@@ -42,6 +49,8 @@ All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all 
 - End-mark items never have two right answers: What/How exclamations offer only ? and !; calm commands say "calmly"; sort cards have no end mark so he sorts by meaning (MISTAKES 7c).
 - The notebook step taps whole sentence cards, not inline words: inline taps strike a word that is right (MISTAKES 22).
 - Instructions kept to 8 words (the test checks it for every lesson in this list).
+- Every inline tap in practice or the check has at least 2 right words: the test bot's miss turn leaves out the first right word, so a 1-word tap leaves it stuck ("Tap a card first"). Two right words is also less guessing (rule 12).
+- GRAM-G4-C: no sort of single helper words (has can be a main verb); verb sort cards are only-verb or only-noun words (no map, tape, box, thought); every tense blank has a time word; wrong past forms are made-up words (finded), never real ones.
 
 - Built sentences that start with a name (Scout, Avrumi) cannot take an alt order that starts with a small word (the engine capitalizes the first tile only when the first word is not a name): so every join with two right orders starts both halves with the same kind of word.
 
@@ -57,7 +66,7 @@ STDAUDIT=<f.json> STDAUDIT_FAST=1 G2ONLY=grammar/g4-1 node docs/v2-all/program/r
 python3 docs/v2-all/program/mk.py
 ```
 
-## Plan for GRAM-G4-C (g4-11 to g4-15), written while GRAM-G4-B-FIX waits (not built yet)
+## Plan for GRAM-G4-C (g4-11 to g4-15): BUILT 2026-12-16 as planned (kept for the reviewer: the breaking cases)
 Story: Book B4, The Map in Zeidy's Attic (pictures core-c45-b4-ch1-photo, -ch2-map, -ch3-microfilm, -ch4-archive, -ch5-box, -ch6-tape, -cover). 1904 then, today now: good for tenses.
 - g4-11 MECH.L04.01 plurals or possessives (when to use the apostrophe). Rule: an apostrophe only when someone owns something; a plural that owns nothing has none. Break-test: its/it's (leave out: pronouns later), the boys' map vs the boys found maps, years (1900s: no apostrophe; do not use), letters (no). Items: "Which needs an apostrophe?" with the owner in brackets; sort "owns something / just more than one" (cards with no apostrophes shown, MISTAKES 32).
 - g4-12 GRAM.L04.11 action verbs (Level 4: strong verbs; visible and mental actions: thought, wondered). Break-test: a word that is a noun and a verb (map, tape, box): only test it in a sentence ("We map the harbor." / "The map tore."). Never a lone card that can be both.
