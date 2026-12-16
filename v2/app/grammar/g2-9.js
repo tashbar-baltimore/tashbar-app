@@ -15,9 +15,9 @@ GRU({
   hook: { label: 'Special names', title: 'Some nouns are special names.',
     pic: '/pics/g1-snack-p5.webp', alt: 'Three boys look up at the snack stand where Abba and Zeidy smile',
     lines: ['A <b>boy</b> can be any boy. <b>Eli</b> is one special boy.', 'A <b>day</b> can be any day. <b>Sunday</b> is one special day.', 'Today: special names get a <b>capital</b>.'] },
-  hookb: P('Which one names one special boy?', '', ['boy', 'Eli'], 1, '<b>Eli</b> is the name of one boy. It starts with a capital.', { pay: 'A special name!' }),
+  hookb: F('Tap every name of one special person.', ['boy', 'Eli', 'man', 'Zeidy', 'rebbe', 'Shmuli'], ['Eli', 'Zeidy', 'Shmuli'], '<b>Eli, Zeidy, Shmuli</b> name one special person. They start with a capital.', { pay: 'Special names!' }),
   warm: [
-    P('Add -s or -es?', '<b>peach</b>', ['-s', '-es'], 1, '<b>peach</b> ends in ch: <b>peaches</b>.'),
+    GR.spell('peaches', 'Spell the word for more than one.', 'Eli ate two ___.', '<b>peach</b> ends in ch. Add -es: <b>peaches</b>.'),
     GR.spell('boxes', 'Spell the word for more than one.', 'Abba carried two ___.', '<b>box</b> + es = <b>boxes</b>.')
   ],
   teach: [

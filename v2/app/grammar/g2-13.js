@@ -31,7 +31,7 @@ GRU({
   hookb: P('How many things are on the table?', '<b>challah, apples, and carrots</b>', NUM, 0, 'The commas keep them apart: challah, apples, carrots. <b>Three</b> things.', { pay: 'The commas helped you count!' }),
   warm: [
     T('eli rang the bell on sunday in june.', ['eli', 'sunday', 'june'], 'Tap the words that need a capital.', 'A name, a day and a month: <b>Eli, Sunday, June</b>.'),
-    P('Which is written right?', '', ['We came in may.', 'We came in May.'], 1, 'A month gets a capital: <b>May</b>.')
+    P('Which is written right?', '', ['We came in may.', 'We came in May.', 'we came in May.'], 1, 'A month gets a capital: <b>May</b>.')
   ],
   teach: [
     { label: 'a list', title: 'Three or more things make a <em>list</em>.', text: 'Eli ate challah, apples, and carrots.',
@@ -57,15 +57,15 @@ GRU({
     So('Does it need commas? Sort.', NC, [['cups and plates', 1], ['cups plates and forks', 0], ['Hop and Pita', 1], ['Hop Pita and Eli', 0]], 'Three things need commas: <b>cups, plates, and forks</b>; <b>Hop, Pita, and Eli</b>.'),
     So('Does it need commas? Sort.', NC, [['nuts figs and plums', 0], ['nuts and figs', 1], ['Abba Zeidy and Eli', 0], ['Abba and Zeidy', 1]], 'Three things need commas: <b>nuts, figs, and plums</b>; <b>Abba, Zeidy, and Eli</b>.'),
     P('How many things are in the list?', '<b>Bring cups, plates, spoons, and forks.</b>', NUM, 1, 'cups, plates, spoons, forks: <b>four</b> things.'),
-    P('Does it need a comma?', '<b>Eli and Shmuli</b>', ['Yes, a comma', 'No, only two'], 1, 'Two names joined by and: <b>no comma</b>.')
+    P('Which one needs commas?', '', ['Eli and Shmuli', 'Eli Avi and Dovid', 'plums and figs'], 1, 'Three names need commas: <b>Eli, Avi, and Dovid</b>. Two things joined by and need <b>no comma</b>.')
   ],
   L2: [
     P('Where does the comma go?', 'March 3 2026', ['March 3, 2026', 'March, 3 2026', 'March 3 2026,'], 0, 'Between the day and the year: <b>March 3, 2026</b>.'),
     P('Where does the comma go?', 'October 12 2025', ['October, 12 2025', 'October 12 2025,', 'October 12, 2025'], 2, 'Between the day and the year: <b>October 12, 2025</b>.'),
     P('Which list is written right?', '', ['beans, corn, and peas', 'beans corn, and peas', 'beans, corn and, peas'], 0, 'A comma after each thing but the last: <b>beans, corn, and peas</b>.'),
     P('Which list is written right?', '', ['Eli Avi, and Dovid', 'Eli, Avi, and Dovid', 'Eli, Avi, and, Dovid'], 1, 'A comma after each name but the last: <b>Eli, Avi, and Dovid</b>.'),
-    P('Which date is written right?', '', ['May, 4, 2026', 'May 4, 2026'], 1, 'One comma, between the day and the year: <b>May 4, 2026</b>.'),
-    P('Which is written right?', '', ['We ate plums and figs.', 'We ate plums, and figs.'], 0, 'Only two things: <b>no comma</b>.')
+    P('Which date is written right?', '', ['May, 4, 2026', 'May 4, 2026', 'May 4 2026,'], 1, 'One comma, between the day and the year: <b>May 4, 2026</b>.'),
+    P('Which is written right?', '', ['We ate plums and figs.', 'We ate plums, and figs.', 'We ate, plums and figs.'], 0, 'Only two things: <b>no comma</b>.')
   ],
   L3: [
     B('Hop ate carrots, apples, and figs.', 'Build it with commas.', 'A comma after each thing but the last: <b>carrots, apples, and figs</b>.', [','], { show: S('Hop ate carrots apples and figs.') }),
@@ -91,7 +91,7 @@ GRU({
   mixed: [
     P('Which word needs a mark?', '<b>Elis bells rang.</b>', ['bells', 'Elis', 'rang'], 1, "The bells belong to Eli: <b>Eli's</b>. <b>bells</b> is just more than one."),
     P('Which word fits?', 'A ___ of birds sat on the bell.', ['herd', 'flock', 'class'], 1, 'Birds in a group: a <b>flock</b>.'),
-    P('Which is written right?', '', ['Zeidy came on tuesday.', 'Zeidy came on Tuesday.'], 1, 'A day of the week gets a capital: <b>Tuesday</b>.')
+    P('Which is written right?', '', ['Zeidy came on tuesday.', 'Zeidy came on Tuesday.', 'zeidy came on Tuesday.'], 1, 'A day of the week gets a capital: <b>Tuesday</b>.')
   ],
   check: [
     So('Does it need commas? Sort.', NC, [['pens and books', 1], ['pens books and bags', 0], ['Chaim and Avi', 1], ['Chaim Avi and Dovid', 0]], 'Three things need commas: <b>pens, books, and bags</b>; <b>Chaim, Avi, and Dovid</b>.'),
@@ -101,8 +101,8 @@ GRU({
     W('Who\'s right?', 'Shmuli and Eli ran.', ['Naftali', 'No comma. Only two names.'], ['Avi', 'Put a comma after Shmuli.'], 0, 'Two names joined by <b>and</b>: no comma.'),
     B('Zeidy came on July 1, 2026.', 'Build the date with a comma.', 'Between the day and the year: <b>July 1, 2026</b>.', [','], { show: S('on July 1 2026') }),
     P('How many things are in the list?', '<b>We need eggs, flour, and oil.</b>', NUM, 0, 'eggs, flour, oil: <b>three</b> things.'),
-    P('Which is written right?', '', ['Pita ate hay, and carrots.', 'Pita ate hay and carrots.'], 1, 'Only two things: <b>no comma</b>.'),
-    P('Which date is written right?', '', ['May, 5 2026', 'May 5, 2026'], 1, 'Between the day and the year: <b>May 5, 2026</b>.'),
+    P('Which is written right?', '', ['Pita ate hay, and carrots.', 'Pita ate hay and carrots.', 'Pita ate, hay and carrots.'], 1, 'Only two things: <b>no comma</b>.'),
+    P('Which date is written right?', '', ['May, 5 2026', 'May 5, 2026', 'May 5 2026,'], 1, 'Between the day and the year: <b>May 5, 2026</b>.'),
     T('Avi packed socks, shirts, and hats.', ['socks', 'shirts', 'hats'], 'Tap the three things Avi packed.', 'The list: <b>socks, shirts, hats</b>.'),
     P('Where does the comma go?', 'August 20 2025', ['August, 20 2025', 'August 20, 2025', 'August 20 2025,'], 1, 'Between the day and the year: <b>August 20, 2025</b>.'),
     B('Hop, Pita, and Eli ran.', 'Build it with commas.', 'Three names: <b>Hop, Pita, and Eli</b>.', [','], { show: S('Hop Pita and Eli ran.') })
