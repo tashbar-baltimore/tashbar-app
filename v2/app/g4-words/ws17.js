@@ -5,7 +5,7 @@
    and after a vowel (played). Builds on: Unit 14 (babies) and Unit 16 (ed, ing). Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g4-ws17', skill: 'I can change y to i before an ending.', teams: 'ie|er|est|ed|ly|ea|nn|rr|pp',
-say: { funnier: 'funny: y to i, + er', merrier: 'merry: y to i, + er', happier: 'happy: y to i, + er', tiniest: 'tiny: y to i, + est',
+say: { funniest: 'funny: y to i, + est', skipping: 'skip + p + ing', saving: 'save, drop the e, + ing', says: 's · ay · s (ay sounds like e here: a heart word)', funnier: 'funny: y to i, + er', merrier: 'merry: y to i, + er', happier: 'happy: y to i, + er', tiniest: 'tiny: y to i, + est',
  replied: 'reply: y to i, + ed', cried: 'cry: y to i, + ed', carried: 'carry: y to i, + ed', tried: 'try: y to i, + ed',
  easily: 'easy: y to i, + ly', prettily: 'pretty: y to i, + ly', happily: 'happy: y to i, + ly', busily: 'busy: y to i, + ly' },
 groups: [
@@ -14,11 +14,12 @@ groups: [
  { bin: '+ ly', tap: 'ly', words: ['easily', 'prettily', 'happily', 'busily'] }
 ],
 SENT: {
+ crying: 'The baby is ___ again.',
  funnier: 'His second joke was ___ than the first.', merrier: 'The more friends, the ___!', happier: 'I feel ___ after a nap.', tiniest: 'This is the ___ shell I ever saw.',
  replied: 'He ___ to my letter.', cried: 'The baby ___ all night.', carried: 'Abba ___ the heavy box.', tried: 'I ___ my best.',
  easily: 'He won the race ___.', prettily: 'The table was set ___ for Yom Tov.', happily: 'The boys sang ___.', busily: 'The bees worked ___.'
 },
-CLUE: { merrier: 'more happy and cheerful', replied: 'answered', busily: 'in a busy way', tiniest: 'the smallest of all', easily: 'with no trouble', prettily: 'in a pretty way' },
+CLUE: { merrier: 'more jolly, like "the more the ___"', replied: 'answered', busily: 'in a busy way', tiniest: 'the smallest of all', easily: 'with no trouble', prettily: 'in a pretty way' },
 RHY: [ ['side', ['cried', 'replied'], ['sad', 'easily']], ['fried', ['tried', 'dried'], ['fed', 'merrier']], ['sunnier', ['funnier', 'runnier'], ['sooner', 'carried']], ['shiniest', ['tiniest', 'whiniest'], ['shortest', 'happily']], ['hurried', ['worried', 'scurried'], ['hurt', 'busily']] ],
 warm: [ ['skipping', 'We went skipping home.'], ['saving', 'I am saving my money.'] ],
 review: [ ['hobbies', 'His hobbies are fun.'], ['knock', 'Knock on the door.'] ],

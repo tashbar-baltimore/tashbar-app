@@ -11,15 +11,15 @@ say: { tapped: 'tap + p + ed (double the p)', ripped: 'rip + p + ed (double the 
 groups: [
  { bin: 'double it', tap: 'a doubled letter', words: ['tapped', 'ripped', 'skipping', 'hopping'] },
  { bin: 'drop the e', tap: 'a dropped e', words: ['tasted', 'saving', 'baking', 'smiled'] },
- { bin: 'just add', tap: 'nothing changed', words: ['jumped', 'rested', 'melting', 'asked'] }
+ { bin: 'just add', tap: 'just added', words: ['jumped', 'rested', 'melting', 'asked'] }
 ],
 SENT: {
  tapped: 'Someone ___ on the door.', ripped: 'My bag ___ on the fence.', skipping: 'The boys went ___ down the path.', hopping: 'The bunny was ___ in the grass.',
  tasted: 'The soup ___ great.', saving: 'I am ___ my money for a new sefer.', baking: 'We are ___ cookies for Shabbos.', smiled: 'Zeidy ___ at me.',
  jumped: 'The frog ___ into the pond.', rested: 'We ___ after the long hike.', melting: 'The snow is ___ in the sun.', asked: 'I ___ the rebbi a question.'
 },
-CLUE: { ripped: 'torn', tasted: 'tried a bit of food', saving: 'keeping for later', rested: 'took a break', skipping: 'hopping from foot to foot', tapped: 'hit softly' },
-RHY: [ ['map', ['tapped', 'clapped'], ['taped', 'baking']], ['ship', ['ripped', 'dripped'], ['riped', 'smiled']], ['taking', ['baking', 'making'], ['backing', 'hopping']], ['bumped', ['jumped', 'pumped'], ['jammed', 'saving']], ['tested', ['rested', 'nested'], ['rusted', 'asked']] ],
+CLUE: { ripped: 'torn', tasted: 'tried a bit of food', saving: 'keeping for later', rested: 'took a break', skipping: 'moving along with a step and a bounce', tapped: 'hit softly' },
+RHY: [ ['zapped', ['tapped', 'clapped'], ['taped', 'baking']], ['whipped', ['ripped', 'dripped'], ['wiped', 'smiled']], ['taking', ['baking', 'making'], ['backing', 'hopping']], ['bumped', ['jumped', 'pumped'], ['jammed', 'saving']], ['tested', ['rested', 'nested'], ['rusted', 'asked']] ],
 warm: [ ['railroad', 'The train runs on the railroad.'], ['yourself', 'Did you do it yourself?'] ],
 review: [ ['babies', 'The babies slept.'], ['huge', 'An elephant is huge.'] ],
 heart: [ ['said', 'Abba said yes.'], ['heard', 'I heard a bird.'], ['bought', 'We bought milk.'] ],

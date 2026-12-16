@@ -4,7 +4,7 @@
    New rule: /ô/ (as in saw) is spelled aw (straw), au or augh (caught), ough (fought), or a before l (small, halt; in talk and stalk the l is silent).
    Builds on: Unit 19. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws20', skill: 'I can spell aw, au, ough and al.', teams: 'augh|ough|aw|al|ll|ng|st|lk',
+id: 'g4-ws20', skill: 'I can spell aw, augh, ough and al.', teams: 'augh|ough|aw|al|ll|ng|st|lk',
 say: { awe: 'aw + e (a silent e at the end)', caught: 'c · augh (says /aw/) · t', taught: 't · augh (says /aw/) · t', fought: 'f · ough (says /aw/) · t', cough: 'c · ough (says /awf/)',
  stalk: 's · t · al (the l is silent) · k', talking: 't · al (the l is silent) · k · ing', halt: 'h · al · t', small: 's · m · all' },
 groups: [
@@ -41,6 +41,6 @@ par: { who: 'Eli', pic: '/pics/baseball-home-plate-chalk-lines.webp', alt: 'Home
  fix: [['cawt', 'caught'], ['aw', 'awe'], ['tawt', 'taught'], ['smal', 'small'], ['cof', 'cough'], ['tawking', 'talking']] },
 oops: { say: 'Avi spelled draw as drau. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
  wrote: 'Can you <b>drau</b> a map?', opts: ['At the end of a word, /aw/ is aw.', 'draw has augh.', 'draw ends with silent e.'], right: 0, n: 'aw',
- why: 'au never ends a word. Use aw: <b>draw</b>, like saw.', pay: 'aw at the end!', w: 'draw' },
-done: { say: 'I can spell aw, au and al!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ why: 'Not au: use aw at the end. <b>draw</b>, like saw.', pay: 'aw at the end!', w: 'draw' },
+done: { say: 'I can spell aw, augh, ough and al!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
 });

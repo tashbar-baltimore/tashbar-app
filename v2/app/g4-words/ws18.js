@@ -5,7 +5,7 @@
    Her unit also names /ū/ (cute); her text copy shows no /ū/ word, so it waits for her full list. Builds on: Unit 5 (long o). Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g4-ws18', skill: 'I can spell the oo sounds in moon and book.', teams: 'oo|ew|ui|or|th',
-say: { tutor: 't · u (says /oo/) · t · or', suits: 's · ui (says /oo/) · t · s', crook: 'c · r · oo (as in book) · k', wood: 'w · oo (as in book) · d', good: 'g · oo (as in book) · d', foot: 'f · oo (as in book) · t' },
+say: { suit: 's · ui (says /oo/) · t', tutor: 't · u (says /oo/) · t · or', suits: 's · ui (says /oo/) · t · s', crook: 'c · r · oo (as in book) · k', wood: 'w · oo (as in book) · d', good: 'g · oo (as in book) · d', foot: 'f · oo (as in book) · t' },
 groups: [
  { bin: 'oo, like moon', tap: 'oo like moon', words: ['mood', 'food', 'cool', 'tooth'] },
  { bin: 'ew, u, ui', tap: 'ew, u or ui', words: ['stew', 'grew', 'tutor', 'suits'] },
@@ -14,7 +14,7 @@ groups: [
 SENT: {
  mood: 'Zeidy is in a happy ___ today.', food: 'We brought ___ to the sukkah.', cool: 'The fall air is ___.', tooth: 'My front ___ is loose.',
  stew: 'Ima made a hot ___ for dinner.', grew: 'The plant ___ tall.', tutor: 'My ___ helps me with math.', suits: 'Abba and Zeidy wear dark ___ on Shabbos.',
- crook: 'The shepherd held a long ___.', wood: 'The sukkah is made of ___.', good: 'That was a ___ game.', foot: 'I hurt my ___.'
+ crook: 'The shepherd held a long ___.', wood: 'The sukkah is made of ___.', good: 'That was a ___ game.', foot: 'I put my sock on my ___.'
 },
 CLUE: { mood: 'how you feel', tutor: 'a teacher who helps one boy', crook: 'a shepherd’s stick with a hook', stew: 'a thick, hot soup', suits: 'matching jackets and pants', grew: 'got bigger' },
 RHY: [ ['food', ['mood', 'rude'], ['made', 'foot']], ['few', ['stew', 'grew'], ['fun', 'cool']], ['look', ['crook', 'book'], ['luck', 'tooth']], ['hood', ['wood', 'good'], ['hid', 'mood']], ['pool', ['cool', 'tool'], ['pull', 'suits']] ],

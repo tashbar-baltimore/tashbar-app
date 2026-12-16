@@ -1,0 +1,45 @@
+/* v2/app/g4-words/ws25.js: Grade 4 Word Study, Unit 25 (Consonant + le syllables). Code WS.G4.U25.
+   SOURCE: Mrs. Khaver's Grade 4 spelling book, Unit 25: her skill and words (pebble trouble cuddle marble freckle).
+   Added (same pattern, until the full list is in): bubble, puddle, apple, candle, tickle, table. Our own sentences.
+   New rule: a final -ble, -dle, -ple, -kle syllable takes the consonant before it: peb · ble, ta · ble. After one short vowel, double
+   the consonant (pebble, puddle) or use ck (freckle). After a long vowel, a team or two consonants, don’t (table, trouble, marble, candle).
+   Builds on: Unit 21 (closed syllables). Engine: ../g2-words/ws-unit.js. */
+WSU({
+id: 'g4-ws25', skill: 'I can spell words that end in le.', teams: 'ble|dle|ple|kle|ck|ou|ar',
+say: { doctor: 'doc · tor', dollar: 'dol · lar', trainer: 'train · er', visit: 'vis · it', little: 'lit · tle', purple: 'pur · ple', people: 'peo · ple (a heart word)', pebble: 'peb · ble', cuddle: 'cud · dle', bubble: 'bub · ble', puddle: 'pud · dle', apple: 'ap · ple',
+ trouble: 'trou · ble (ou says short u)', marble: 'mar · ble', candle: 'can · dle', freckle: 'freck · le', tickle: 'tick · le', table: 'ta · ble (a says its name)' },
+groups: [
+ { bin: 'double letter + le', tap: 'a double letter', words: ['pebble', 'cuddle', 'bubble', 'puddle', 'apple'] },
+ { bin: 'no double letter', tap: 'no double letter', words: ['trouble', 'marble', 'candle', 'freckle', 'tickle', 'table'] }
+],
+SENT: {
+ pebble: 'I found a smooth ___ by the lake.', cuddle: 'The puppies ___ to stay warm.', bubble: 'Blow a big ___!', puddle: 'Don’t step in the ___.', apple: 'I made a bracha on the ___.',
+ trouble: 'We had ___ finding the shul.', marble: 'He rolled a blue ___.', candle: 'Light the Chanukah ___.', freckle: 'He has a ___ on his nose.', tickle: 'Don’t ___ me!', table: 'Set the ___ for Shabbos.'
+},
+CLUE: { pebble: 'a small, smooth stone', cuddle: 'to hug close', freckle: 'a small brown spot on skin', trouble: 'a problem', marble: 'a small glass ball for a game', puddle: 'a little pool of water' },
+RHY: [ ['double', ['bubble', 'trouble'], ['dabble', 'candle']], ['middle', ['fiddle', 'riddle'], ['muddle', 'apple']], ['huddle', ['cuddle', 'puddle'], ['hurdle', 'pebble']], ['handle', ['candle', 'sandal'], ['handy', 'table']], ['pickle', ['tickle', 'nickel'], ['packed', 'marble']] ],
+warm: [ ['doctor', 'The doctor checked me.'], ['dollar', 'I gave a dollar.'] ],
+review: [ ['trainer', 'The trainer helped me.'], ['visit', 'We visit Bubby.'] ],
+heart: [ ['little', 'A little bird sang.'], ['people', 'Many people came.'], ['purple', 'Grapes can be purple.'] ],
+sortSay: 'Sort by the letters before le.', sortHint: 'Short vowel and one sound? Double it.',
+hook: { label: 'Marbles', title: 'Moshe rolled a blue <em>marble</em>.', pic: '/pics/core-math-ops0403-today.webp', alt: 'A boy sizes up a big jar of marbles while his friend waits',
+ lines: ['It hit a <b>pebble</b> and stopped!', 'mar · ble. peb · ble. The last part is ble.', 'Why does pebble have two b’s?'] },
+hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Don’t step in the ___.</p>', opts: ['pudle', 'puddle'], right: 1, n: 'puddle',
+ why: 'Short u, then one /d/ sound: double it. <b>puddle</b>.', pay: 'Short vowel: double!' },
+teach: [
+ { label: 'double', title: 'Watch me spell <em>pebble</em>.', parts: ['peb', 'ble'], notes: ['First part: <b>peb</b>. Short e, closed by b.', 'Last part: <b>ble</b>. It takes its own b.'], end: 'peb · ble: two b’s.' },
+ { label: 'ckle', title: 'Now <em>freckle</em>.', parts: ['freck', 'le'], notes: ['First part: <b>freck</b>. Short e, then /k/ is <b>ck</b>.', 'Then <b>le</b>.'], end: 'freck · le: freckle.' },
+ { label: 'no double', title: 'Now <em>table</em>.', parts: ['ta', 'ble'], notes: ['First part: <b>ta</b>. Open, so a says its name.', 'Last part: <b>ble</b>. No double!'], end: 'ta · ble: one b.' }
+],
+who: { kind: 'who', say: 'How do you spell "candle"? Who’s right?', show: '<p class="spsent">Light the Chanukah ___.</p>',
+ opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'canddle' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'candle' } ], right: 1,
+ why: 'can · dle: n and d are two sounds. No double: <b>candle</b>.', pay: 'Eli didn’t double!', hint: 'How many sounds before le?' },
+we3: { w: 'bubble', hint: 'bub, then ble.' },
+par: { who: 'Moshe', pic: '/pics/core-math-ops0403-today.webp', alt: 'A boy with a jar of marbles',
+ text: 'We played with a marbel at recess. It rolled into a pudle. Then it hit a peble. My friend has a frekle on his nose. We had no truble at all. Later we sat at the tabel for lunch.',
+ fix: [['marbel', 'marble'], ['pudle', 'puddle'], ['peble', 'pebble'], ['frekle', 'freckle'], ['truble', 'trouble'], ['tabel', 'table']] },
+oops: { say: 'Chaim spelled cuddle as cudle. Why is it wrong?', pic: '/pics/core-f-cast-chaim.webp', alt: 'Chaim',
+ wrote: 'The puppies <b>cudle</b> to stay warm.', opts: ['Short u and one /d/ sound: double the d.', 'cuddle ends with el.', 'cuddle has a long u.'], right: 0, n: 'dd',
+ why: 'cud · dle: two d’s. <b>cuddle</b>.', pay: 'Double the d!', w: 'cuddle' },
+done: { say: 'I can spell words that end in le!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+});
