@@ -36,7 +36,7 @@ GRU({
     { label: 'add -s', title: 'Most nouns: add <em>-s</em>.', text: 'One desk, two desks. One boy, three boys.',
       steps: [['<b>desk</b>: one. It is <b>singular</b>.', [1], 'hB'], ['<b>desks</b>: more than one. It is <b>plural</b>.', [4], 'hA'], ['<b>boy</b> has a vowel before y. Just add -s: <b>boys</b>.', [10], 'hA']],
       end: 'Singular means one. Plural means more than one.' },
-    { label: 'add -es', title: 'After s, x, ch or sh: add <em>-es</em>.', text: 'We stacked the boxes on two benches.',
+    { label: 'add -es', title: 'Hear an extra part? Add <em>-es</em>.', text: 'We stacked the boxes on two benches.',
       steps: [['<b>box</b> ends in x: <b>boxes</b>.', [3], 'hA'], ['<b>bench</b> ends in ch: <b>benches</b>.', [6], 'hA'], ['Say it: box-es. You can hear the extra part.', []]],
       end: 'Hear an extra part, like box-es? Add -es.' },
     { label: 'y and f words', title: 'Nouns that end in <em>y</em> or <em>f</em>.', text: 'The rebbe told stories about leaves.',
@@ -44,7 +44,7 @@ GRU({
       end: 'story, stories. day, days. Many f words: leaf, leaves.' }
   ],
   we: [
-    So('Sort: add -s or add -es?', SE, [['desk', 0], ['bench', 1], ['key', 0], ['glass', 1]], 'You hear an extra part: <b>bench-es, glass-es</b>. Just -s: <b>desks, keys</b>.', { hint: 'Does it end in s, x, ch or sh?' }),
+    So('Sort: add -s or add -es?', SE, [['desk', 0], ['bench', 1], ['key', 0], ['glass', 1]], 'You hear an extra part: <b>bench-es, glass-es</b>. Just -s: <b>desks, keys</b>.', { hint: 'Hear an extra part? Add -es.' }),
     P(pl('story'), '', ['storys', 'stories', 'storyes'], 1, 'No vowel before y: change y to i, add -es. <b>stories</b>.', { hint: 'What comes right before the y?' }),
     B('The leaves fell on the benches.', PLB, 'leaf: <b>leaves</b>. bench ends in ch: <b>benches</b>.', ['leafs', 'benchs'], { show: S('The (leaf) fell on the (bench).'), hint: 'Look at the last letters.' }),
     W('Who is right?', '<b>One key, two ___</b>', ['Avrumi', 'keies'], ['Tzvi Hirsch', 'keys'], 1, 'A vowel (e) comes before y. Just add -s: <b>keys</b>.', { hint: 'Is there a vowel before the y?', pay: 'Tzvi Hirsch got it!' })

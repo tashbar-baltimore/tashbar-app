@@ -10,6 +10,14 @@
     'g1-math/add1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.01', does: 'add facts to 20' },
     'g1-math/addsub': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.02', does: 'take-away facts' },
     'g1-math/dbl': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.04', does: 'doubles' },
+    /* Level 1 Math (seat 2L0) -> The Builders' Yard, chapter c0 The Little Yard (seat 2G, 2026-12-16): A1 count on, A2-A4 tens and ones, A5 add tens and ones */
+    'g1-math/count20': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L02.01', does: 'count on by ones and tens' },
+    'g1-math/tens1': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L02.01', does: 'count on by ones and tens' },
+    'g1-math/tens2': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L02.01', does: 'build tens and ones' },
+    'g1-math/tens3': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L02.01', does: 'build tens and ones' },
+    'g1-math/tens4': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L02.01', does: 'build tens and ones' },
+    'g1-math/pv1': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L02.01', does: 'build tens and ones' },
+    'g1-math/addt': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L02.10', does: 'add tens and ones' },
     'g1-math/miss': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.06', does: 'missing numbers' },
     'g1-math/ten': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.05', does: 'make a ten' },
     'g1-math/cback': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.03', does: 'count on and back' },
@@ -112,8 +120,13 @@
     'grammar/g2-11': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.11', does: 'group words: a flock, a team' },
     'grammar/g2-12': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.12', does: 'the owner’s mark (’s)' },
     'grammar/g2-14': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.13', does: 'find the action word' },
-    /* Level 4 grammar (seat 3L3) -> 1.0's One or Many line (its also code) */
-    'grammar/g4-8': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.08', does: 'one or many: singular and plural nouns' },
+    /* Level 4 grammar (seat 3L3) -> The Switch Yard's Night Express (seat 3G, 2026-12-16); g4-8 -> PL4 Spell the Plural */
+    'grammar/g4-1': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.01', does: 'the four kinds of sentences' },
+    'grammar/g4-2': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.02', does: 'find the simple subject' },
+    'grammar/g4-3': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.03', does: 'compound subject or compound predicate' },
+    'grammar/g4-4': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.04', does: 'compound sentence or not' },
+    'grammar/g4-5': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.05', does: 'compound or complex' },
+    'grammar/g4-8': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.08', does: 'spell the plural: -s, -es, -ies or -ves' },
     /* Grade 3 Math, times and divide facts -> The Sky Bridges (v2/app/games/sky-bridges, levels by rung in its bank.js) */
     'g3-math/div1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.07', does: 'share or make groups' },
     'g3-math/times1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.04', does: 'times 0, 1, 2, 5 and 10' },

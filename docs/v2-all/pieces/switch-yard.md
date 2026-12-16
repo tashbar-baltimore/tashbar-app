@@ -80,3 +80,7 @@ File `docs/v2-gallery/reviews/switch-yard-2l.json`. Golden cars, the express (S 
 Fixed after: the boy stands clear of the lever balls on a phone; "On time." never splits; a golden-car banner waits for a streak banner. `node v2/tests/switch-yard.js` all green.
 
 **Note from REV4 (BLEND-2 review, 2026-12-16):** P1 "One or Many" only asks whether a noun is one or many, but its `also` includes GRAM.L04.08 (Level 4: spell plurals -s, -es, -ies, -ves) and GRAM.L05.12; a Level 4 boy who finishes that lesson gets a game that never makes him spell a plural. Not an exact fit: drop those codes from P1 (check GRAM.L03.14 the same way) until a plural-spelling line exists. Review: `docs/v2-gallery/reviews/blend-2-rev4.json`.
+
+
+## Level 4 lines (seat 3G, session_019CjfB3iZzUBn1XCHhUmSbs, 2026-12-16): The Night Express
+Five new lines so grammar/g4-1..g4-5 open the real game, not "Coming soon": K4 (four kinds), SS4 (simple subject), CP4 (compound subject, compound predicate or not compound), CS4 (compound sentence or not), CX4 (compound or complex). 100 cars, each with its why, in the lessons' own words; the rules each lesson teaches were checked against every car (What/How exclamations do not ask; calm commands; "not every and"; commas hidden or shown in both kinds so they never give the answer). New chapter twist: golden cars + the siding + the night express at 8 in a row. Review asked: SW-4.

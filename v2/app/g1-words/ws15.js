@@ -10,7 +10,7 @@ words: ['car', 'star', 'jar', 'farm', 'park', 'cart', 'for', 'corn', 'fork', 'ho
 SENT: {
  car: 'Abba drives the ___.', star: 'I see a bright ___.', jar: 'Open the ___ of jam.', farm: 'Zeidy lives on a ___.',
  park: 'We play at the ___.', cart: 'Push the ___ in the store.', for: 'This gift is ___ you.', corn: 'We ate ___ on the cob.',
- fork: 'Eat with a ___.', horn: 'The car ___ goes beep.', born: 'The baby was ___ today.', sport: 'Soccer is my best ___.'
+ fork: 'Eat with a ___.', horn: 'The car ___ goes beep.', born: 'The baby was ___ today.', sport: 'Soccer is my favorite ___.'
 },
 pat: { test: /^[^aeiou]*(ar|or)[^aeiou]*$/,
  sort: [['ar, like car', ['car', 'star', 'scarf']], ['a, like cat', ['cat', 'cap', 'hat', 'map', 'pan', 'can', 'bag', 'jam', 'bat']]],
@@ -40,5 +40,5 @@ oops: { say: 'Eli wrote this. What went wrong?', pic: '/pics/core-f-cast-eli.web
 review: [['night', 'We sleep at night.'], ['coat', 'Zip up your coat.']],
 heart: [['warm', 'The soup is warm.'], ['word', 'Read the word.']],
 done: { say: 'I can spell ar and or words!', pic: '/pics/g1-barn-p8.webp', alt: 'Shmuli, Eli and Zeidy laugh in the barn beside the mother goat and her little ones',
- home: 'find a jar, a fork or a cart. Say it: ar or or?' }
+ home: 'find a jar, a fork or a cart. Do you hear ar or or?' }
 });

@@ -1,5 +1,11 @@
 # Piece: The Builders' Yard 2.0 (place value game; row G-E5)
 
+> **HoS 2026-12-16, binding, before anything else in this card.** In his words: "Can you figure out a way that the student knows right away which thing they push is the hundreds, is the tens, and ones blocks? ... you see the consequence of not getting the right math equation ... the mistake somehow should be visible, not like a whole written text of why the mistake is wrong ... how it's missing and how like the whole thing topples over ... the graphics and the whole design layout needs a big upgrade."
+> 1. **He knows each piece at a glance.** Hundreds, tens and ones each have their own shape (a flat 10 x 10 slab, a beam of 10, one block), their own colour, and their value written big on the piece and on its button ("100", "10", "1"), the same in every level. Tapping one says it ("one hundred"). The slab visibly is 10 beams; the beam visibly is 10 blocks.
+> 2. **A mistake shows its consequence, not a paragraph.** Too little: the gap shows (a ghost outline where the missing pieces belong), the wall leans and topples, or the crane cannot finish the order. Too much: the wagon is overloaded and tips, or the extra spills off. He sees exactly what was missing or extra. At most one short line of words after it.
+> 3. **The look and the layout get a big upgrade:** one clear play area, big pieces, nothing small or crowded, real art. The people, the mule and the title painting were never sent until now: order GAME-E5-3 went to the HoS's image account on 2026-12-16 (Gmail thread 1a27fa6bba53ec2b); check each picture against its line when it arrives.
+> 4. This comes before any other Yard work. Then a fresh review (G0-G8) and the HoS's look link.
+
 - **What the HoS asked, in his words (2026-12-15):** "It should be rebuilt with a whole nother level of excitement, of function, of graphics, of upgrades, of purpose ... comparable to something that you would buy." "Games need to be made to be part two of every core skill and complement and review and reinforce."
 - **Code:** `v2/app/games/yard/` (`index.html`, `game.js` the game, `world.js` the 3D yard, `bank.js` the levels and THE JUDGE, `help.js` the lesson's words and pictures, `yard.css`). Uses 2.0's three.js and GLTFLoader in `v2/app/lib/` and the shared models and textures in `art/`.
 - **Open it:** `/games/yard/` in the 2.0 app; a lesson hands off with `?lv=<level>` or `?skill=<rung>`. **The handoff is in (2026-12-15):** passing SHOW ME in g2-math pv1-pv4 opens the yard over the lesson on the first level of that rung he has not built (`&from=lesson`: one bridge line, then the orders; the end card's gold button is "Back to the lesson"). Card: `docs/v2-all/pieces/handoff.md`.
@@ -62,3 +68,10 @@ The 3 changes that matter most:
 1. Look (G0, G5): still block figures and a plain world; the only thing between the yard and Pass (waits on GAME-E5-2).
 2. J4: the first wagon's sign keeps the start number (781) after the load becomes 681; show the number as the load changes.
 3. E1: an empty pile still needs a typed 0 before Send works; say it on the pile ('none: type 0').
+
+## The Little Yard: Level 1 rungs (2G, 2026-12-16; review YARD-2 to be asked after YARD-1-FIX)
+| Skill (map code) | Levels | Lessons that open it |
+|---|---|---|
+| MATH.NUM.L02.01 count to 120, by ones and tens | A1 one more, ten more | `g1-math/count20`, `tens1` |
+| MATH.PV.L02.01 tens and ones | A2 build it, A3 load the words, A4 stretch it | `g1-math/tens2`, `tens3`, `tens4`, `pv1` |
+| MATH.OPS.L02.10 add tens and ones | A5 30 + 6 | `g1-math/addt` |

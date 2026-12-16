@@ -51,3 +51,20 @@ Golden cars + express (q1), golden cars + siding (q2); Reb Yona and the boy move
 
 ## Review 3 (SW-1-FIX2, by 2L): fixes pass, 2026-12-16
 Three phone points fixed after. Next (exact): nothing to build until GAME-E3-2's pictures come (order must be sent from a session with the image account's address); then put them in, ask a fresh review for the 5s. Meanwhile: review unclaimed queue rows; add half.js lines for grammar/g2-11, g2-12 when their .html pages exist.
+
+
+## Taken over 2026-12-16 15:40 UTC by session_019CjfB3iZzUBn1XCHhUmSbs (seat quiet since 09:32, waiting on art)
+Why: 15 built grammar lessons (Levels 2-4) still ended on "Coming soon" because no line opened their skill.
+### Batch 1 (done, review asked: SW-4 in LANES.md)
+- Chapter q4 "The Night Express" (twist: golden cars, the siding, and the night express at 8 in a row; GOAL.q4 in game.js).
+- Lines (bank.js SW_NEW, 20 cars each, every car with its why, checked by hand): K4 four kinds (GRAM.L04.01, op kind4: 4 tracks, no end mark on the car, revealed with its mark), SS4 the simple subject (GRAM.L04.02, op find with ASK_LV/STEPS_LV), CP4 compound subject / predicate / not compound (GRAM.L04.03, op cps), CS4 compound sentence or not (GRAM.L04.04, op cmps, commas left out as in the lesson), CX4 compound or complex (GRAM.L04.05, op cxc, commas in both kinds, the pairs share words).
+- half.js maps grammar/g4-1..g4-5; program.json names lines K4, SS4, CP4, CS4, CX4; mk.py re-run.
+- PL4 "Spell the Plural" (GRAM.L04.08, op plur4: -s / -es / -ies / -ves, 5 each; vowel+y words and cliff go to -s so the last letter alone never decides). Why: REV4 (BLEND-2) found g4-8 opened One or Many (P1), not its skill; P1 no longer lists GRAM.L04.08 (it keeps L03.14 and L05.12: "singular and plural nouns", a fit).
+### Rules 12 and 13 (done 2026-12-16, in SW-4)
+- NEVER BEND 12 (no guessing): `cutLine()` in game.js: a line with 2 tracks or a two-word (PAIR) line plays as cuts of 5 cars (`nextCut`, `chip`, `send`): "Tap every car for <track>" with 2 or 3 right (PAIR: each car shows the right or the other word; "Tap every car where the yellow word is ..." / "where the word fits"). All-or-nothing: one pay per cut (S.right), the other cars of the cut fill the train bar; per-car first-try count for the stars; a miss lists each wrong car with "It goes to X" or "Tap this one too / Do not tap this one" and its why, and it comes back 2 places later (+ a fresh car of its track). Cut lines deal 15 cars (3 cuts); 3-4 lever lines unchanged. Golden cars: every 3rd cut in a gold chapter. Keys 1-5 tap, Enter sends.
+- NEVER BEND 13: sw.css @font-face Andika (../../lib/fonts), body font Andika; FONT for the 3D plates Andika (fonts.load at start).
+- Test: play() plays cuts with real taps (a miss flips one car); G6 now ends on N1 (3 levers).
+### Next (exact)
+1. While SW-4 waits: no new lines (review gate). Review a queue batch, or fix BLEND-2 notes (my own BLEND work) when they come.
+2. When SW-4 passes: batch 2 = g4-6 run-ons (op 'run': Run-on / Correct), g4-7 common or proper Level 4 (op cap, days/holidays/seasons/camp names, lit word small), g4-9 irregular plurals and group words (op pick), g4-10 possessives (op pick, owner count in the car), g2-15 present tense -s with one (op pick). Then batch 3: Level 3 g3-1, g3-2, g3-4, g3-5 (fragments, statement/question, commands, exclamations at Level 3 words).
+3. Art: GAME-E3-2 still waits on being sent from a session with the image account's address.

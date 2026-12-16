@@ -1,0 +1,24 @@
+{
+ "batch": "L1-MATH-C (g1-math cback, clock, ten)",
+ "reviewer": "independent (did not build it): session_011aBuQrtDwMPFHzC3muQnsj, seat REV3",
+ "date": "2026-12-16",
+ "kind": "lessons",
+ "how": "Read all three data files line by line; worked every fixed item by hand (hooks, warm-ups, every teach screen, Who's right, the five big-moment steps, the oops and its fix); checked every generator's range and every pick for a decoy that equals or is also right for any draw (ten same(): 10 + r, 10 + b, a + r are never equal and never true, since a is 6-9 and b > 10 - a; clock pick(): h:mm, the half/hour swap and the next hour are always three different times; cback say(): the right count, the count that says the start, one short). Played G2ONLY=g1-math/cback,clock,ten with v2/tests/g2-math-pv.js: Done at 1366 (3 stars) and 390 with misses (2 stars), 6 OK, 0 FAIL. Looked at teach and big screens at both sizes. MISTAKES walked: 3f (the check never starts with the kind the mixed review ends with), 7 (today's skill in every mixed review), 7c (right choice never the only longest), 5 (stories worked from their words).",
+ "lessons": {
+  "g1-math/cback": {"scores": {"skill": 4, "hook": 4, "review": 4, "teach": 5, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 3, "words": 4}, "overall": 4, "verdict": "Pass", "ready": "Ready", "wrong_answers": [],
+   "answers": "Every answer right: 9 - 2, 7 - 2, 8 - 1, 12 - 3, 10 - 2, 9 - 3 (Dovid 6), 14 - 3, 11 - 2, the five hops (12, 7, 17, 9, 18), the oops (16 - 2 = 14). Generators stay at or above 1 and at or below 20.",
+   "missing": [],
+   "change": ["Pictures 3: the hook picture is Hop leaping at the cake; the line beside it is about number tiles on the floor. A picture of Hop on the floor (or the line 'Hop loves to hop!') would match."],
+   "upgrade": ["The number tiles can show 21 and 22 when Hop starts on 20 (count back to 20 only); start the strip at most at 20."]},
+  "g1-math/clock": {"scores": {"skill": 4, "hook": 4, "review": 4, "teach": 5, "together": 4, "practice": 4, "big": 3, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 3}, "overall": 4, "verdict": "Pass", "ready": "Fix the two lines first", "wrong_answers": [],
+   "answers": "Every answer right: 7:00, 12 - 2 = 10, 11 + 1 = 12, 3:00, 9:00, 12:00, 3:30, 4:00, 8:30 (not 9:30), 5:00, 10:30 (Dovid), set 2:00, 6:30, the five clocks, the oops (6:30, not 7:30). The half-past short hand is drawn between the hour and the next.",
+   "missing": [],
+   "change": ["Big 3 (MISTAKES 5, a story whose numbers do not match): the hook says 'Shmuli eats toast at 7 o'clock' and asks 'Toast time! What time is it?' (7:00), but Shmuli's day says 'He eats toast at 7:30.' Make them agree (e.g. 'He wakes up at 6:30' and 'He eats toast at 7:00').", "Words 3: the set-the-clock tool (tset) says 'Minute hand', 'Hour hand', '- 30 min', '+ 1 hour', but the lesson teaches 'long hand' and 'short hand'. Let tset take the lesson's names (long hand: half an hour; short hand: 1 hour) for Level 1."],
+   "upgrade": ["sH and sHalf never ask for 12:00 or 12:30 (12:00 is where the clock starts); the big moment has 12:30, so only 12:00 is never set. Fine; a start at 6:00 would allow it."]},
+  "g1-math/ten": {"scores": {"skill": 4, "hook": 4, "review": 4, "teach": 3, "together": 4, "practice": 4, "big": 4, "mistakes": 5, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 3, "words": 4}, "overall": 4, "verdict": "Pass", "ready": "Fix the one line first", "wrong_answers": [],
+   "answers": "Every answer right: 9 + 4 = 13, 10 + 6, 7 + 3, 8 + 5, 7 + 6, 8 + 4 = 12, 9 + 6 = 15 (Dovid), 7 + 5, 8 + 7 = 10 + 5, the five orders (12, 14, 11, 17, 13), the oops (8 + 4 = 12). two(): a 6-9, b from 11 - a to 9 or 18 - a, so every sum is 11-18 and the rest is at least 1.",
+   "missing": [],
+   "change": ["Teach 3: teach2's rule says 'Give the big number what it needs', but the items fill the box from the first number even when it is the smaller one (Order 5: 6 + 7; two() makes 6 + 9, 7 + 8 ...). Say 'Fill the box with the first number' (or put the bigger number first in every item).", "Pictures 3: the hook picture is pouring flour; the lines are about a box of 9 rolls and 4 more. Fine, but the rolls are what he counts."],
+   "upgrade": []}
+ }
+}
