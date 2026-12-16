@@ -1,0 +1,234 @@
+{
+ "batch": "GRAM-G3-AB-FIX (grammar g3-1 to g3-10, rules 12 and 14; seat 3L2)",
+ "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of these lessons; builds Level 1 Word Study)",
+ "date": "2026-12-16",
+ "kind": "lesson re-review",
+ "how": "Read commit c7bca27e (every + line in g3-1 .. g3-10) against FIX2.md's Level 3 list and RULES 11-14; worked every new third choice against what the lessons teach (g3-5 teach lines grepped for what counts as an exclamation). Played g3-1 .. g3-10 to Done at 1366 (all right) and 390 with misses: 20 OK, 0 fails.",
+ "lessons": {
+  "grammar/g3-1": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "The hook point puts a sentence with its own period inside another sentence ('Hop jumped. tells who and what happened'), so it reads as two broken sentences (rule 14: the point is one or two whole sentences). Write: 'The first one tells who and what happened: a sentence. The second is missing what happened: a fragment.' The new third choice 'Nothing: it is whole' fits (a fragment he thinks is whole)."
+  },
+  "grammar/g3-2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "The third end-mark choice is a comma: three buttons, but no one reads a sentence ending with a comma, so it is close to a 2-way guess (the lesson cannot use ! before g3-5). Fine to keep; better would be a third that is a real slip (a fragment check, or 'it needs no mark')."
+  },
+  "grammar/g3-3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Same comma third choice as g3-2 (small)."
+  },
+  "grammar/g3-4": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "The hook point puts a sentence with its own period inside another sentence ('Hop jumps. tells what Hop does. Catch Hop. tells you...'), so it reads as two broken sentences (rule 14: the point is one or two whole sentences). Write: 'The first one tells who and what happened: a sentence. The second is missing what happened: a fragment.'"
+  },
+  "grammar/g3-5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 1,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "'Which one is an exclamation? The end marks are hidden.' ['How tall the cake is', 'How tall is the cake', 'The cake is tall'] (line 55): the lesson teaches 'Ovens are hot!' as an exclamation, so 'The cake is tall' with a hidden end mark can be one too: two right answers.",
+    "Same at line 43 ('Hop is in the hall'), line 57 ('The big bowl is empty now') and line 92 ('The line is long')."
+   ],
+   "notes": "Fix: make every decoy one that can never be an exclamation, a question ('Is the cake tall', 'Is Hop in the hall', 'Is the big bowl empty now', 'Is the line long'). MISTAKES 48."
+  },
+  "grammar/g3-6": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "'Which one is an exclamation? The end marks are hidden.' ['How big is the barn', 'How big the barn is', 'The barn is big'] (line 24): 'The barn is big' can be an exclamation too (g3-5 teaches 'Ovens are hot!'). Use 'Is the barn big'."
+   ],
+   "notes": "'Hold the lantern!' as a command, not an exclamation, matches g3-7's 'Both are commands'."
+  },
+  "grammar/g3-7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": ""
+  },
+  "grammar/g3-8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": ""
+  },
+  "grammar/g3-9": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": ""
+  },
+  "grammar/g3-10": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Point 'In the hay. is a fragment.' has the same broken period: write '\"In the hay\" is a fragment. Join it to the sentence next to it.'"
+  }
+ }
+}
