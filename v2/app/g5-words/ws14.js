@@ -1,7 +1,7 @@
 /* v2/app/g5-words/ws14.js: Grade 5 Word Study, Unit 14 (Consonant + le syllables, and /ul/ spelled al, el). Code WS.G5.U14.
    SOURCE: Mrs. Khaver's Words Book 5, Unit 14: her skill and all 20 words (stable saddle table noble cattle stumble terrible beetle kettle eagle royal cripple hospital legal label vocal journal medal several sample); review entertain encounter southern impossible people.
    New rule: a consonant + le is always the last syllable: ta · ble, sad · dle. A long vowel before it stays open (one consonant); a short vowel needs two consonants (dd, tt, mb, mp).
-   /ul/ at the end can also be al or el (royal, label): learn those. terrible (-ible) is spelled in the "We do" step, not sorted. Builds on: Unit 11. Engine: ../g2-words/ws-unit.js. */
+   /ul/ at the end can also be al or el (royal, label): learn those. terrible (three parts) is spelled in the "We do" step, not sorted. Builds on: Unit 11. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws14', skill: 'I can spell words that end in le, al or el.', teams: 'ea|ee|our|al|el|le',
 say: { stable: 'sta · ble (open: long a)', table: 'ta · ble (open: long a)', noble: 'no · ble (open: long o)', beetle: 'bee · tle (ee)', eagle: 'ea · gle (ea)',
@@ -16,14 +16,14 @@ groups: [
 SENT: {
  stable: 'The horse sleeps in the ___.', table: 'Set the ___ for Shabbos.', noble: 'Saving the kitten was a ___ deed.', beetle: 'A shiny black ___ crawled by.', eagle: 'The ___ built a nest high up.',
  saddle: 'Put the ___ on the horse.', cattle: 'The farmer has fifty ___.', stumble: 'Don’t ___ on the stairs.', kettle: 'The ___ whistled on the stove.', cripple: 'A big storm can ___ the whole city.', sample: 'Try a ___ of the new cake.',
- royal: 'The king lived in a ___ palace.', hospital: 'Bubby is getting better in the ___.', legal: 'Is it ___ to fish in this lake?', label: 'Read the ___ on the jar.', vocal: 'The choir does ___ warm-ups.', journal: 'He writes in his ___ every night.', medal: 'He won a gold ___.', several: 'I called him ___ times.', terrible: 'The storm was ___.'
+ royal: 'The king lived in a ___ palace.', hospital: 'Bubby is getting better in the ___.', legal: 'Is it ___ to fish in this lake?', label: 'Read the ___ on the jar.', vocal: 'The choir does ___ warm-ups.', journal: 'He writes in his ___ about his trip.', medal: 'He won a gold ___.', several: 'I called him ___ times.', terrible: 'The storm was ___.'
 },
 CLUE: { noble: 'good and honorable', royal: 'of a king or queen', vocal: 'done with the voice', journal: 'a notebook you write in each day', several: 'more than two, but not many', cattle: 'cows and bulls on a farm' },
 RHY: [ ['table', ['stable', 'cable'], ['tablet', 'medal']], ['kettle', ['settle', 'metal'], ['kitten', 'eagle']], ['cattle', ['battle', 'rattle'], ['cuddle', 'label']], ['medal', ['pedal', 'meddle'], ['middle', 'noble']], ['stumble', ['humble', 'crumble'], ['stable', 'vocal']] ],
 warm: [ ['entertain', 'The clown came to entertain us.'], ['encounter', 'We may encounter a deer.'] ],
 review: [ ['southern', 'Florida is a southern state.'], ['impossible', 'Nothing is impossible.'] ],
 heart: [ ['people', 'Many people came.'], ['castle', 'The king lived in a castle.'], ['camel', 'A camel can go days without water.'] ],
-sortSay: 'Sort by the end of each word.', sortHint: 'le? Look before it. Long or short?',
+sortSay: 'Sort by the end of each word.', sortHint: 'Look at the end. le, al or el?',
 hook: { label: 'The eagle', title: 'An <em>eagle</em> built its nest up high.', pic: '/pics/eagle-at-nest-in-tree.webp', alt: 'An eagle at its big nest of sticks, high in a tree',
  lines: ['ea · gle. Clap it: two parts.', 'The last part is <b>gle</b>: a consonant + le.', 'Consonant + le is always the last part.'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The ___ built a nest high up.</p>', opts: ['eagel', 'eagle'], right: 1, n: 'gle',

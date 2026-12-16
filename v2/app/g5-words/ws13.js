@@ -4,9 +4,9 @@
    Tricky ones taught: ou says short u in southern; ough says long o in although and /uf/ in roughness; augh says /af/ in laughter. Builds on: Unit 12. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws13', skill: 'I can keep a vowel team in one syllable.', teams: 'ough|augh|ou|ow|aw|au|oo|ai|oi|oa|ea|er|ar|ch|sh|th|ng|tion',
-say: { grownup: 'grown · up (ow)', encounter: 'en · coun · ter (ou)', grouchy: 'grou · chy (ou)', boundary: 'bound · a · ry (ou)', doubting: 'doubt · ing (ou; silent b)', southern: 'south · ern (here ou says short u)', although: 'al · though (ough says long o)', roughness: 'rough · ness (ough says /uf/)',
+say: { grownup: 'grown · up (ow)', encounter: 'en · coun · ter (ou)', grouchy: 'grouch · y (ou)', boundary: 'bound · a · ry (ou)', doubting: 'doubt · ing (ou; silent b)', southern: 'south · ern (here ou says short u)', although: 'al · though (ough says long o)', roughness: 'rough · ness (ough says /uf/)',
  flawless: 'flaw · less (aw)', lawyer: 'law · yer (aw)', applause: 'ap · plause (au; s says /z/)', faucet: 'fau · cet (au; c says /s/)', caution: 'cau · tion (au; tion says /shun/)', laughter: 'laugh · ter (augh says /af/)',
- footprint: 'foot · print (oo)', appoint: 'ap · point (oi)', coastal: 'coast · al (oa)', bleachers: 'blea · chers (ea)', entertain: 'en · ter · tain (ai)', fairground: 'fair · ground (ai, then ou)',
+ footprint: 'foot · print (oo)', appoint: 'ap · point (oi)', coastal: 'coast · al (oa)', bleachers: 'bleach · ers (ea)', entertain: 'en · ter · tain (ai)', fairground: 'fair · ground (ai, then ou)',
  poet: 'po · et', radio: 'ra · di · o', fuel: 'fu · el', nowadays: 'now · a · days (ow, ay)', distraught: 'dis · traught (augh says /aw/)', taught: 'taught (augh says /aw/)', cough: 'cough (ough says /awf/)' },
 groups: [
  { bin: 'ou, ow, ough', tap: 'ou, ow or ough', tapSay: 'Tap words with ou, ow or ough.', words: ['grownup', 'encounter', 'grouchy', 'boundary', 'doubting', 'southern', 'although', 'roughness'] },
@@ -23,7 +23,7 @@ RHY: [ ['laughter', ['after', 'rafter'], ['later', 'lawyer']], ['appoint', ['joi
 warm: [ ['poet', 'The poet wrote a song.'], ['radio', 'Tatty heard it on the radio.'] ],
 review: [ ['fuel', 'The truck needs more fuel.'], ['nowadays', 'Nowadays we send emails.'] ],
 heart: [ ['distraught', 'He was distraught when he lost it.'], ['taught', 'Rebbi taught us a new song.'], ['cough', 'Cover your mouth when you cough.'] ],
-sortSay: 'Sort by the vowel team.', sortHint: 'Find the team first. Which family?',
+sortSay: 'Sort by the vowel team.', sortHint: 'Find the team. augh and ough differ!',
 hook: { label: 'Footprints', title: 'Who left these <em>footprints</em>?', pic: '/pics/animal-prints-in-concrete.webp', alt: 'Small animal footprints pressed into a concrete sidewalk',
  lines: ['foot · print. Clap it: two parts.', 'foot has the team <b>oo</b>.', 'A team never splits. It stays in one part.'] },
 hookb: { kind: 'pick', say: 'Which way do you clap it?', show: '<p class="spsent">We drove through a ___ town by the sea.</p>', opts: ['co · astal', 'coast · al'], right: 1, n: 'oa',
@@ -31,17 +31,17 @@ hookb: { kind: 'pick', say: 'Which way do you clap it?', show: '<p class="spsent
 teach: [
  { label: 'ough', title: 'Watch me spell <em>although</em>.', parts: ['al', 'though'], notes: ['First part: <b>al</b>.', 'Next: <b>though</b>. Here ough says long o.'], end: 'al · though: although.' },
  { label: 'augh', title: 'Now <em>laughter</em>.', parts: ['laugh', 'ter'], notes: ['First part: <b>laugh</b>. augh says /af/ here.', 'Next: <b>ter</b>.'], end: 'laugh · ter: laughter.' },
- { label: 'ou', title: 'Now <em>southern</em>.', parts: ['south', 'ern'], notes: ['First part: <b>south</b>, like the word south.', 'But in southern, ou says short u. Tricky!'], end: 'south · ern: southern.' }
+ { label: 'ou', title: 'Now <em>southern</em>.', parts: ['south', 'ern'], notes: ['First part: <b>south</b>. Say it slowly: south · ern.', 'In southern, ou says short u. Tricky!'], end: 'south · ern: southern.' }
 ],
 who: { kind: 'who', say: 'How do you spell "grouchy"? Who’s right?', show: '<p class="spsent">He was ___ because he was tired.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'growchy' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'grouchy' } ], right: 1,
- why: 'grou · chy: the team is <b>ou</b>. <b>grouchy</b>.', pay: 'Dovid used ou!', hint: 'Think of the word grouch.' },
+ why: 'grouch · y: the team is <b>ou</b>. <b>grouchy</b>.', pay: 'Dovid used ou!', hint: 'Think of the word grouch.' },
 we3: { w: 'fairground', hint: 'fair, then ground. Two teams!' },
 par: { who: 'Yehuda', pic: '/pics/animal-prints-in-concrete.webp', alt: 'Animal footprints in a sidewalk',
  text: 'We sat high in the bleechers. The crowd gave loud aplause. A grouchey man sat near us. He was a lawer from the city. A ball flew over the bowndary. Then we washed up at the fawcet.',
  fix: [['bleechers', 'bleachers'], ['aplause', 'applause'], ['grouchey', 'grouchy'], ['lawer', 'lawyer'], ['bowndary', 'boundary'], ['fawcet', 'faucet']] },
 oops: { say: 'Avi spelled caution as cawtion. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Walk with <b>cawtion</b> on the ice.', opts: ['Before a consonant like t, use au.', 'caution has a long a.', 'caution ends with shun.'], right: 0, n: 'au',
- why: 'cau · tion: au comes before the t. <b>caution</b>.', pay: 'au before t!', w: 'caution' },
+ wrote: 'Walk with <b>cawtion</b> on the ice.', opts: ['au in the middle; aw at the end.', 'caution has a long a.', 'caution ends with shun.'], right: 0, n: 'au',
+ why: 'cau · tion: au is in the middle, not the end. <b>caution</b>.', pay: 'au in the middle!', w: 'caution' },
 done: { say: 'I can keep vowel teams together!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
 });
