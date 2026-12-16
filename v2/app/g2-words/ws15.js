@@ -110,7 +110,16 @@ WSU({
 ]
 ]
 ],
-"warm": [["leaf", "A leaf fell."], ["keys", "Where are my keys?"]],
+"warm": [
+[
+"leaf",
+"A leaf fell."
+],
+[
+"keys",
+"Where are my keys?"
+]
+],
 "review": [
 [
 "pony",
@@ -290,5 +299,6 @@ WSU({
 "pic": "/pics/core-c45-p-spell.webp",
 "alt": "A spelling bee on a stage",
 "home": "ask someone to read you the 10 words. Spell each one."
-}
+},
+"teams": "ew|ue"
 });

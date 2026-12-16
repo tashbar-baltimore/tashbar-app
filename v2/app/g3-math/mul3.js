@@ -8,7 +8,7 @@
   var two = function () { return R(1, 9) * 10 + R(1, 9); }, three = function () { return R(1, 4) * 100 + R(0, 9) * 10 + R(1, 9); };
   var I = {
     area: function (a, b) { a = a || two(); b = b || R(3, 9); return { kind: 'area', a: a, b: b, n: a * b, say: 'Multiply part by part.', show: B(b + ' × ' + a), short: b + ' × ' + a,
-      why: b + ' × ' + a + ' = ' + String(a).split('').map(function (d, i, s) { return b + ' × ' + d * Math.pow(10, s.length - 1 - i); }).filter(function (x) { return !/× 0$/.test(x); }).join(' + ') + ' = <b>' + F(a * b) + '</b>.' }; },
+      why: (function () { var ps = String(a).split('').map(function (d, i, s) { return +d * Math.pow(10, s.length - 1 - i); }).filter(function (x) { return x; }); return ps.map(function (x) { return b + ' × ' + x + ' = ' + F(b * x) + '.'; }).join(' ') + ' Add: ' + ps.map(function (x) { return F(b * x); }).join(' + ') + ' = <b>' + F(a * b) + '</b>.'; })() }; },
     area3: function () { return I.area(three(), R(2, 6)); },
     part: function () { var b = R(2, 9), t = R(2, 9) * PV.pick([10, 100]); return { kind: 'pad', n: b * t, say: 'What is ' + b + ' × ' + t + '?', show: B(b + ' × ' + t + ' = <span style="color:#e0452b">?</span>'), short: b + ' × ' + t,
       why: b + ' × ' + t / (t >= 100 ? 100 : 10) + ' = ' + b * t / (t >= 100 ? 100 : 10) + ', so ' + b + ' × ' + t + ' = <b>' + F(b * t) + '</b>.' }; },
@@ -31,7 +31,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The shul library', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Which way finds 4 × 23?', show: B('4 × 23'), opts: ['4 × 20, plus 4 × 3', '4 × 20, plus 3', '4 + 23'], right: 0, n: '4 × 20 + 4 × 3',
+    PV.ask(sc, { kind: 'pick', say: 'Which way finds 4 × 23?', show: B('4 × 23'), opts: ['4 × 20, plus 4 × 3', '4 × 20, plus 3 more', '4 + 23'], right: 0, n: '4 × 20 + 4 × 3',
       why: 'Each shelf has 20 and 3. 4 shelves: 4 × 20 and 4 × 3. <b>80 + 12 = 92</b>.', pay: 'Part by part!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {

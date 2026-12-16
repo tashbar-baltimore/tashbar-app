@@ -17,7 +17,7 @@
     fact: function () { var t = trip(6);
       return G4.shuf({ kind: 'pick', say: 'Which fact helps with ' + t.n + ' ÷ ' + t.k + '?', show: B(t.n + ' ÷ ' + t.k),
         opts: [t.k + ' × ' + t.q + ' = ' + t.k * t.q, t.k + ' × ' + (t.q + 1) + ' = ' + t.k * (t.q + 1), (t.k + 1) + ' × ' + t.q + ' = ' + (t.k + 1) * t.q], right: 0, n: t.k + ' × ' + t.q, short: 'fact for ' + t.n + ' ÷ ' + t.k,
-        why: t.k * (t.q + 1) + ' is more than ' + t.n + '. ' + t.k * t.q + ' is the closest, not over: <b>' + t.k + ' × ' + t.q + '</b>.' }); },
+        why: 'We share among ' + t.k + ', so use the ' + t.k + ' times table. ' + t.k * (t.q + 1) + ' is more than ' + t.n + '. ' + t.k * t.q + ' is the closest, not over: <b>' + t.k + ' × ' + t.q + '</b>.' }); },
     which: function () { var t = trip(5);
       return G4.shuf({ kind: 'pick', say: 'Which answer is right for ' + t.n + ' ÷ ' + t.k + '?', show: B(t.n + ' ÷ ' + t.k),
         opts: [t.q + ' R ' + t.r, (t.q - 1) + ' R ' + (t.r + t.k), (t.q + 1) + ' R ' + t.r], right: 0, n: t.q + ' R ' + t.r, short: 'right answer for ' + t.n + ' ÷ ' + t.k,
@@ -77,7 +77,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '25 ÷ 4 = 5 R 5 ?'),
-      opts: ['5 left: each plate gets 1 more.', 'He should multiply 25 × 4.', 'It is right: 4 × 5 = 20.'], right: 0, n: 'left over too big',
+      opts: ['5 left: each plate gets 1 more.', 'He should multiply 25 × 4 instead.', 'It is right: 4 × 5 = 20.'], right: 0, n: 'left over too big',
       why: '5 left is more than 4 plates. Give each one more: 6 each, 1 left.', pay: 'Keep dealing!' }, 'learn', function () {
       var it = I.deal({ n: 25, k: 4, q: 6, r: 1 }); it.say = 'Fix it. Share 25 on 4 plates.'; PV.ask(sc, it, 'learn', PV.go);
     });

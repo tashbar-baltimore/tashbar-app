@@ -32,7 +32,10 @@
     'g3-math/times2': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.05', does: 'times 3, 4 and 6' },
     'g3-math/times3': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.06', does: 'times 7, 8 and 9' },
     'g3-math/times4': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.01', does: 'every times fact to 10 × 10' },
-    'g3-math/div2': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.02', does: 'divide facts' }
+    'g3-math/div2': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.02', does: 'divide facts' },
+    'g3-math/times5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.08', does: 'times tens (3 × 40)' },
+    /* Grade 4 Math (seat 2L) -> The Sky Bridges, chapter 7 */
+    'g4-math/fact12': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.12', does: 'times and divide facts to 12' }
   };
   function here() { var m = location.pathname.match(/([a-z0-9-]+\/[a-z0-9-]+)\.html$/); return m ? m[1] : ''; }
   var open = null;

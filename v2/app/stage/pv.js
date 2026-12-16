@@ -811,18 +811,18 @@
     }
     if (it.kind === 'spell') {   /* WORD STUDY: hear a word (or read a clue) and spell it. Tap a letter tile to put it in the next empty box; tap a box to take its letter back; Check.
          it.n = the word; it.tiles = the letter tiles (default: the word's letters + 3 decoys, shuffled); it.hear = what the guide reads ("sat. Dan sat down. sat."); it.sent = a sentence with ___ (optional); it.clue = a meaning clue (optional) */
-      var wd = String(it.n), tl = it.tiles || PV.tilesFor(wd), sx = [], hear = it.hear || wd;
+      var wd = String(it.n), tl = it.tiles || PV.tilesFor(wd), sx = [], hear = it.hear || wd, nb = Math.max(wd.length, it.boxes || 0);   /* it.boxes: more boxes than letters, so the boxes do not give away the word's length */
       it.tiles = tl;
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + (it.sent ? '<p class="spsent">' + it.sent.replace('___', '<span class="spgap">' + wd.replace(/./g, '_ ') + '</span>') + '</p>' : '') +
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + (it.sent ? '<p class="spsent">' + it.sent.replace('___', '<span class="spgap">' + (it.boxes ? '_____' : wd.replace(/./g, '_ ')) + '</span>') + '</p>' : '') +
         (it.clue ? '<p class="spsent"><b>Clue:</b> ' + it.clue + '</p>' : '') + '<div id="spw"></div>');
       var drawSp = function () {
-        $('#spw').innerHTML = '<div class="sphear"><button class="trade" id="sph">🔊 Hear it</button></div><div class="spboxes">' + wd.split('').map(function (c, i) { return '<button class="spbox' + (sx[i] != null ? ' on' : '') + '" data-sx="' + i + '" aria-label="box ' + (i + 1) + '">' + (sx[i] != null ? tl[sx[i]] : '') + '</button>'; }).join('') + '</div>' +
+        $('#spw').innerHTML = '<div class="sphear"><button class="trade" id="sph">🔊 Hear it</button></div><div class="spboxes">' + Array.apply(null, Array(nb)).map(function (c, i) { return '<button class="spbox' + (sx[i] != null ? ' on' : '') + '" data-sx="' + i + '" aria-label="box ' + (i + 1) + '">' + (sx[i] != null ? tl[sx[i]] : '') + '</button>'; }).join('') + '</div>' +
           '<div class="sptiles">' + tl.map(function (t, i) { return '<button class="sptile" data-st="' + i + '"' + (sx.indexOf(i) >= 0 ? ' disabled' : '') + '>' + t + '</button>'; }).join('') + '</div>' +
           '<div style="text-align:right"><button class="trade" id="spk" style="font-size:22px;padding:12px 26px">Check</button></div>';
         $('#sph').onclick = function () { STAGE.speak(hear); };
-        $$('[data-st]', $('#spw')).forEach(function (b) { b.onclick = function () { var e = -1; for (var i = 0; i < wd.length; i++) if (sx[i] == null) { e = i; break; } if (e < 0) return; sx[e] = +b.dataset.st; STAGE.tone([[560 + 40 * e, .05, .08, 'sine']]); drawSp(); }; });
+        $$('[data-st]', $('#spw')).forEach(function (b) { b.onclick = function () { var e = -1; for (var i = 0; i < nb; i++) if (sx[i] == null) { e = i; break; } if (e < 0) return; sx[e] = +b.dataset.st; STAGE.tone([[560 + 40 * e, .05, .08, 'sine']]); drawSp(); }; });
         $$('[data-sx]', $('#spw')).forEach(function (b) { b.onclick = function () { var i = +b.dataset.sx; if (sx[i] == null) return; sx[i] = null; drawSp(); }; });
-        $('#spk').onclick = function (e) { var got = ''; for (var i = 0; i < wd.length; i++) { if (sx[i] == null) { PV.info('Fill every box.'); return; } got += tl[sx[i]]; }
+        $('#spk').onclick = function (e) { var got = ''; for (var i = 0; i < nb; i++) { if (sx[i] == null) { if (i < wd.length && !it.boxes) { PV.info('Fill every box.'); return; } continue; } got += tl[sx[i]]; } if (!got) { PV.info('Tap the letters.'); return; }
           finish(got === wd, got, e.currentTarget, it.why); };
       };
       drawSp(); setTimeout(function () { STAGE.speak(hear); }, 450); return;
@@ -1065,7 +1065,8 @@
     var one = function () {
       if (li >= levels.length) { done(); return; }
       var L = levels[li], it = L.gen(k), tries = 0;
-      while (tries++ < 8 && JSON.stringify(it) === JSON.stringify(window.__ai)) it = L.gen(k);   /* never the same item twice in a row */
+      var sig = function (o) { return JSON.stringify(o, function (key, v) { return key.charAt(0) === '_' ? undefined : v; }); };   /* _steps etc. are added by the tool */
+      while (tries++ < 8 && sig(it) === sig(window.__ai)) it = L.gen(k);   /* never the same item twice in a row */
       var head = '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">' + L.name + '<span class="lvl">' + (count + 1) + ' of ' + total + '</span></p>';
       PV.ask(sc, it, 'learn', function (ok) {
         if (!ok) PV.log.practiceMiss++;
