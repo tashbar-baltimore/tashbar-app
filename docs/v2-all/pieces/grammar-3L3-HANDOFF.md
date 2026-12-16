@@ -91,3 +91,9 @@ Same files and steps as g4-6 to g4-10 (html from g4-4.html, test list, program.j
 ## Note from FIX2 (2026-12-16)
 `node docs/v2-all/program/choices.js -v` lists, for your lessons, the third choices added for rule 12 that are never the answer (MISTAKES 47): make each one right at least once in practice and once in the check, or turn the ask into "tap every ...". Report: `docs/v2-all/CHOICES.md`.
 FIX2 also gave g4-1's big step 1 six lines (3 wrong marks, 3 right), so it is not 3 of 4.
+
+## REV5 review of GRAM-G4-D (2026-12-16, `docs/v2-gallery/reviews/grammar-g4-d-rev5.json`)
+- Wrong answers, g4-16: check 'Next week, we ___' (are visiting is right too), mixed 'Tomorrow, the boat ___' (leaves is right too), L3 build 3 extra tile 'are' (Tomorrow we are sailing home). Teach 1: 'most of the time it is going on now'.
+- g4-20: every teach highlight is one token off (the period is a token): teach 1 him = 8; teach 2 they = 6, them = 8; teach 3 It = 5. 'Who does it stand for' decoys must come from the sentences (no The stairs, The deep sea, The big boat). Oops fix: add 'Nosson and Cody ran. Nosson fell.' to alt.
+- g4-19 (Pass): teach 3 'May rain' = [7, 8]; meaning choices 'Able to.' / 'Has to.' / 'Allowed to.' / 'Might happen.'
+- g4-17, g4-18 Pass.
