@@ -53,8 +53,8 @@ GRU({
     B('The donkey stood by the gate.', JN, 'Join them: <b>The donkey stood by the gate.</b>', ['.'], { show: sh('The donkey stood. By the gate.') }),
     B('Shmuli petted the goat with care.', JN, 'Join them: <b>Shmuli petted the goat with care.</b>', ['.'], { show: sh('Shmuli petted the goat. With care.') }),
     P('Which fixes it?', sh('Eli climbed. Up the hay.'), ['Eli climbed. Up, the hay.', 'Eli climbed up the hay.', 'Eli. Climbed up the hay.'], 1, 'Join them: <b>Eli climbed up the hay.</b>'),
-    B('In the morning we went home.', JN, 'Join them: <b>In the morning we went home.</b>', ['.'], { show: sh('In the morning. We went home.') }),
-    P('Which fixes it?', sh('After the party. Zeidy rested.'), ['After the party Zeidy rested.', 'After the party. Zeidy. Rested.', 'After the party, rested.'], 0, 'Join them: <b>After the party Zeidy rested.</b>'),
+    B('We went home in the morning.', JN, 'Join them: <b>We went home in the morning.</b>', ['.'], { show: sh('We went home. In the morning.') }),
+    P('Which fixes it?', sh('Zeidy rested. After the party.'), ['Zeidy rested after the party.', 'Zeidy. Rested after the party.', 'Zeidy rested. After, the party.'], 0, 'Join them: <b>Zeidy rested after the party.</b>'),
     W('How do we fix it? Who\'s right?', sh('The baby goat drank. From her mother.'), ['Naftali', 'Take away From her mother. Keep the rest.'], ['Chaim', 'Join them into one sentence.'], 1, 'From her mother belongs with the baby goat drank: <b>The baby goat drank from her mother.</b>')
   ],
   L3: [

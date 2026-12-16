@@ -11,7 +11,7 @@
       why: n + ' equal parts, 1 shaded: <b>one ' + FN[n][0] + '</b>.' }; },
     equal: function (n) { var shape = SH(), r = R(0, 2), opts = [0, 1, 2].map(function (i) { return [shape, n, i !== r]; }); return { kind: 'equal', opts: opts, right: r, ansText: 'equal parts', say: 'Which is cut into <em>' + FN[n][1] + '</em>?', short: 'fair ' + FN[n][1], why: FN[n][1].charAt(0).toUpperCase() + FN[n][1].slice(1) + ' must be <b>equal</b> parts. Only one is fair.' }; },
     whole: function (n) { return { kind: 'pad', act: 'pieces', n: n, say: 'How many ' + FN[n][1] + ' make the whole?', show: '<div class="partshow">' + PV.part(SH(), n, {}) + '</div>', short: FN[n][1] + ' in a whole', why: n + ' ' + FN[n][1] + ' make one whole: <b>' + n + '</b>.' }; },
-    bigger: function () { var a = R(2, 3), b = a + 1, sw = R(0, 1), L = sw ? b : a, Rt = sw ? a : b; return { kind: 'pick', say: 'Which piece is bigger?', show: '<div class="partrow">' + PV.part('circle', L, { shaded: [0] }) + PV.part('circle', Rt, { shaded: [0] }) + '</div>', opts: ['one ' + FN[L][0], 'one ' + FN[Rt][0]], right: sw, n: 'one ' + FN[a][0], short: FN[a][0] + ' or ' + FN[b][0],
+    bigger: function () { var a = R(2, 3), b = a + 1, sw = R(0, 1), L = sw ? b : a, Rt = sw ? a : b; return { kind: 'pick', say: 'Which piece is bigger?', show: '<div class="partrow">' + PV.part('circle', L, { shaded: [0] }) + PV.part('circle', Rt, { shaded: [0] }) + '</div>', opts: ['one ' + FN[L][0], 'one ' + FN[Rt][0], 'Same size'], keep: true, right: sw, n: 'one ' + FN[a][0], short: FN[a][0] + ' or ' + FN[b][0],
       why: 'Same cake: fewer parts means bigger pieces. <b>One ' + FN[a][0] + '</b> is bigger.' }; }
   };
   var LEVELS = [

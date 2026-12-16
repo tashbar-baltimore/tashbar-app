@@ -15,12 +15,12 @@
       return { kind: 'atile', rows: f.rows, cols: f.cols, cells: f.cells, n: n, say: 'Cover the floor. How much area?', short: 'cover ' + f.rows + 'x' + f.cols + '-' + n,
         why: 'Every square covered, no gaps: <b>' + n + ' square units</b>.' }; },
     bigger: function () { var a = rect(R(2, 4), R(3, 5)), b = ell(R(3, 4), R(3, 5), 1, R(1, 2)); while (a.cells.length === b.cells.length) a = rect(R(2, 4), R(3, 5));
-      var na = a.cells.length, nb = b.cells.length, right = na > nb ? 0 : 1;
+      var na = a.cells.length, nb = b.cells.length, right = na > nb ? 0 : na < nb ? 1 : 2;
       return { kind: 'pick', say: 'Which floor has more area?', show: '<div style="display:flex;gap:22px;justify-content:center;flex-wrap:wrap"><div><p style="text-align:center;margin:0;font-weight:800">Floor A</p>' + grid(a, true) + '</div><div><p style="text-align:center;margin:0;font-weight:800">Floor B</p>' + grid(b, true) + '</div></div>',
-        opts: ['Floor A', 'Floor B'], right: right, n: right ? 'B' : 'A', short: 'bigger ' + na + '/' + nb, why: 'A has ' + na + ' squares. B has ' + nb + '. <b>Floor ' + (right ? 'B' : 'A') + '</b>.' }; },
-    gaps: function () { var f = rect(R(2, 3), R(3, 5)), n = f.cells.length, ok = R(0, 1), g = ok ? 0 : R(2, 4), skip = {}, m = n - g;
+        opts: ['Floor A', 'Floor B', 'Same area'], keep: true, right: right, n: ['A', 'B', 'same'][right], short: 'bigger ' + na + '/' + nb, why: 'A has ' + na + ' squares. B has ' + nb + '. <b>' + ['Floor A', 'Floor B', 'Same area'][right] + '</b>.' }; },
+    gaps: function () { var f = rect(R(2, 3), R(3, 5)), n = f.cells.length, ok = R(0, 1), g = ok ? 0 : R(2, 4), skip = {}, m = n - g, no = (ok ? [n - 1, n + 1] : [n, n + (R(0, 1) ? 1 : -1)]).sort(function (x, y) { return x - y; });
       f.cells.slice().sort(function () { return Math.random() - .5; }).slice(0, g).forEach(function (k) { skip[k] = 1; });
-      return { kind: 'pick', say: 'Is ' + m + ' the area of this floor?', show: grid(f, true, skip), opts: ['Yes: every square has a mat', 'No: there are gaps'], right: ok ? 0 : 1, keep: true, n: ok ? 'yes' : 'no', short: 'gaps ' + n + '/' + g,
+      return { kind: 'pick', say: 'Is ' + m + ' the area of this floor?', show: grid(f, true, skip), opts: ['Yes, it is ' + m].concat(no.map(function (x) { return 'No, it is ' + x; })), right: ok ? 0 : 1 + no.indexOf(n), keep: true, n: ok ? 'yes' : 'no, ' + n, short: 'gaps ' + n + '/' + g,
         why: ok ? 'Every square has a mat: <b>' + n + ' square units</b>.' : 'Area counts every square, gaps too: <b>' + n + '</b>, not ' + m + '.' }; }
   };
   var LEVELS = [
