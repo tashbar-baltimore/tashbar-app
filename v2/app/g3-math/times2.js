@@ -72,7 +72,7 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.six(4); it.pay = '6 × 4 = 24!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: set three tables as arrays (rolls, cups, chairs); a wrong table shows what it holds */
-  var TB = [[3, 8, 'challah rolls'], [4, 9, 'cups'], [6, 6, 'chairs']], ti = 0;
+  var TB = [[3, 8, 'challah rolls'], [4, 9, 'cups'], [6, 6, 'chairs'], [6, 8, 'napkins']], ti = 0;
   S.push({ id: 'big', sec: 'build', label: 'Set the tables', run: function bigRun(sc) {
     var t = TB[ti]; window.__big = { ask: true }; STAGE.item();
     var it = I.build(t[0], t[1]); it.say = 'Table ' + (ti + 1) + ': ' + t[0] + ' rows of ' + t[1] + ' ' + t[2] + '.'; it.pay = t[0] + ' × ' + t[1] + ' = ' + t[0] * t[1] + ' ' + t[2] + '!';

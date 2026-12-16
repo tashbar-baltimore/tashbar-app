@@ -62,7 +62,7 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Each part is multiplied.', true]; PV.ask(sc, I.split(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Hundreds, tens, ones: one box each.', true]; PV.ask(sc, I.area(126, 4), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var ORD = [[34, 7, 'Chumashim'], [126, 4, 'Siddurim'], [45, 8, 'Tehillim']], oi = 0;
+  var ORD = [[34, 7, 'Chumashim'], [126, 4, 'Siddurim'], [45, 8, 'Tehillim'], [208, 3, 'Haggados'], [67, 9, 'Machzorim']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Library orders', run: function bigRun(sc) {
     var o = ORD[oi]; window.__big = { ask: true }; STAGE.item();
     var it = I.area(o[0], o[1]); it.say = o[2] + ': ' + o[1] + ' shelves of ' + o[0] + '.'; it.pay = F(o[0] * o[1]) + ' ' + o[2].toLowerCase() + '!';

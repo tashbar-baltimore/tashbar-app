@@ -693,6 +693,28 @@
   ],
   "ok": false
  },
+ "g3-math/mul3": {
+  "exceptions": [],
+  "fails": [
+   "AIM FOR big hands-on moment: 3 steps (aim 5+)",
+   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/math-g4b-blend.json: lowest score 2"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library"
+  ],
+  "ok": false
+ },
  "g3-math/pat1": {
   "exceptions": [],
   "fails": [
@@ -737,11 +759,55 @@
   ],
   "ok": false
  },
+ "g3-math/rem3": {
+  "exceptions": [],
+  "fails": [
+   "AIM FOR big hands-on moment: 3 steps (aim 5+)",
+   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/math-g4b-blend.json: lowest score 2"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library"
+  ],
+  "ok": false
+ },
  "g3-math/times1": {
   "exceptions": [],
   "fails": [
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "independent review, no score below 3"
+  ],
+  "ok": false
+ },
+ "g3-math/times2": {
+  "exceptions": [],
+  "fails": [
    "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g3-math-b1.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -759,33 +825,11 @@
   ],
   "ok": false
  },
- "g3-math/times2": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "AIM FOR a picture on every screen: 5 of 14 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "teach (I do)",
-   "together (we do)",
-   "practice ladder",
-   "What went wrong?",
-   "mixed review",
-   "check, no hints, new set on a fail",
-   "walk away with",
-   "something that grows",
-   "pictures only from the art library"
-  ],
-  "ok": false
- },
  "g3-math/times3": {
   "exceptions": [],
   "fails": [
    "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g3-math-b1.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -806,8 +850,7 @@
  "g3-math/times4": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
   ],
   "meets": [
    "a hook",
@@ -821,16 +864,15 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false
  },
  "g3-math/times5": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "AIM FOR a picture on every screen: 4 of 14 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, big2, mixed",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
   ],
   "meets": [
    "a hook",
@@ -843,7 +885,9 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures only from the art library"
+   "pictures only from the art library",
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false
  },
@@ -869,12 +913,12 @@
   ],
   "ok": false
  },
- "g4-math/pv5a": {
+ "g4-math/add5": {
   "exceptions": [],
   "fails": [
    "AIM FOR big hands-on moment: 3 steps (aim 5+)",
    "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/math-g4b-blend.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -888,15 +932,103 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library"
+  ],
+  "ok": false
+ },
+ "g4-math/fact12": {
+  "exceptions": [],
+  "fails": [
+   "AIM FOR big hands-on moment: 3 steps (aim 5+)",
+   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/math-g4b-blend.json: lowest score 2"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library"
+  ],
+  "ok": false
+ },
+ "g4-math/pv5a": {
+  "exceptions": [],
+  "fails": [
+   "AIM FOR big hands-on moment: 3 steps (aim 5+)"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false
  },
  "g4-math/pv5b": {
   "exceptions": [],
   "fails": [
+   "AIM FOR big hands-on moment: 3 steps (aim 5+)"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "independent review, no score below 3"
+  ],
+  "ok": false
+ },
+ "g4-math/pv5c": {
+  "exceptions": [],
+  "fails": [
+   "AIM FOR big hands-on moment: 3 steps (aim 5+)"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "independent review, no score below 3"
+  ],
+  "ok": false
+ },
+ "g4-math/pv5d": {
+  "exceptions": [],
+  "fails": [
    "AIM FOR big hands-on moment: 3 steps (aim 5+)",
    "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/math-g4b-blend.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -913,12 +1045,12 @@
   ],
   "ok": false
  },
- "g4-math/pv5c": {
+ "g4-math/sub5": {
   "exceptions": [],
   "fails": [
    "AIM FOR big hands-on moment: 3 steps (aim 5+)",
    "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/math-g4b-blend.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -1092,7 +1224,7 @@
  "g4-words/ws16": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
@@ -1114,7 +1246,7 @@
  "g4-words/ws17": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
@@ -1136,7 +1268,7 @@
  "g4-words/ws18": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words.json: lowest score 1"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
@@ -1158,7 +1290,7 @@
  "g4-words/ws19": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
@@ -1202,7 +1334,7 @@
  "g4-words/ws20": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
@@ -1224,7 +1356,7 @@
  "g4-words/ws21": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
@@ -1246,7 +1378,7 @@
  "g4-words/ws22": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
@@ -1268,7 +1400,7 @@
  "g4-words/ws23": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
@@ -1290,7 +1422,7 @@
  "g4-words/ws24": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words-rev3-e.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -1312,7 +1444,7 @@
  "g4-words/ws25": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words-rev3-e.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -1334,7 +1466,7 @@
  "g4-words/ws26": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words-rev3-e.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -1356,7 +1488,7 @@
  "g4-words/ws27": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words-rev3-e.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -1378,7 +1510,7 @@
  "g4-words/ws28": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words-rev3-e.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -1598,7 +1730,7 @@
  "g5-words/ws11": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g5-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
@@ -1620,7 +1752,7 @@
  "g5-words/ws12": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g5-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
@@ -1642,7 +1774,7 @@
  "g5-words/ws13": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g5-words.json: lowest score 1"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
@@ -1664,7 +1796,7 @@
  "g5-words/ws14": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g5-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
@@ -1686,7 +1818,7 @@
  "g5-words/ws15": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g5-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
@@ -1708,7 +1840,7 @@
  "g5-words/ws16": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g5-words-rev3-d.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -1730,7 +1862,7 @@
  "g5-words/ws17": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g5-words-rev3-d.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -1752,7 +1884,7 @@
  "g5-words/ws18": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g5-words-rev3-d.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -1774,7 +1906,7 @@
  "g5-words/ws19": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g5-words-rev3-d.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -1818,7 +1950,7 @@
  "g5-words/ws20": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g5-words-rev3-d.json: lowest score 2"
   ],
   "meets": [
    "a hook",

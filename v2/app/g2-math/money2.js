@@ -75,14 +75,14 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count up from 80 to 100.', true]; var it = I.give(80, IT('a cup of juice')); it.say = 'Juice is 80¢. Give change from $1.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.story(56, IT('a pencil')), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var BUY = [['Shmuli', IT('a cookie'), 45], ['Naftali', IT('a notebook'), 72], ['Chaim', IT('crayons'), 39]], bi = 0, fund = 0;
+  var BUY = [['Shmuli', IT('a cookie'), 45], ['Naftali', IT('a notebook'), 72], ['Chaim', IT('crayons'), 39], ['Eli', IT('a pretzel'), 85], ['Yossi', IT('a cup of juice'), 50]], bi = 0, fund = 0;
   S.push({ id: 'big', sec: 'build', label: 'Store is open', run: function bigRun(sc) {
     var b = BUY[bi], it = I.give(b[2], b[1]); it.say = b[0] + ' buys ' + b[1].n + ': ' + b[2] + '¢. Give change from $1.'; it.pay = 'Change given! ' + b[2] + '¢ goes to the chesed fund.';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } fund += b[2]; PV.log.product.push({ who: b[0], slip: b[1].n + ': ' + b[2] + '¢, change ' + (100 - b[2]) + '¢' }); bi++; if (bi < 3) bigRun(sc); else PV.go(); },
-      { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Customer ' + (bi + 1) + ' of 3</p>' });
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } fund += b[2]; PV.log.product.push({ who: b[0], slip: b[1].n + ': ' + b[2] + '¢, change ' + (100 - b[2]) + '¢' }); bi++; if (bi < BUY.length) bigRun(sc); else PV.go(); },
+      { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Customer ' + (bi + 1) + ' of ' + BUY.length + '</p>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Store is open', run: function (sc) {
-    PV.ask(sc, { kind: 'sum', n: 156, places: 3, say: 'How much for the chesed fund?', show: big('45¢ + 72¢ + 39¢'), why: '45 + 72 = 117. 117 + 39 = 156. <b>156¢</b> = $1.56.', pay: '156¢: that is $1.56 for chesed!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'sum', n: 156, places: 3, say: 'The first three: how much for chesed?', show: big('45¢ + 72¢ + 39¢'), why: '45 + 72 = 117. 117 + 39 = 156. <b>156¢</b> = $1.56.', pay: '156¢: that is $1.56 for chesed!' }, 'learn', PV.go);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali gave 25¢ change for 85¢. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><div class="coins">' + PV.coin('q', 'tabindex="-1"') + '</div></div>',

@@ -68,7 +68,7 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the place first. Then step one to the right.', true]; PV.ask(sc, I.look(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look one place right. Then zeros.', true]; PV.ask(sc, I.pad(10000), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var HEAD = [[92718, 1000, 'Sunday'], [48350, 10000, 'Monday'], [137612, 10000, 'Tuesday']], hi = 0;
+  var HEAD = [[92718, 1000, 'Sunday'], [48350, 10000, 'Monday'], [137612, 10000, 'Tuesday'], [455000, 100000, 'Wednesday'], [99512, 1000, 'Thursday']], hi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Write the headlines', run: function bigRun(sc) {
     var o = HEAD[hi]; window.__big = { ask: true }; STAGE.item();
     var it = I.line(o[1], o[0]); it.say = o[2] + ': ' + F(o[0]) + '. Nearest ' + NM[o[1]] + '.'; it.pay = '"About ' + F(it.n) + '!"';

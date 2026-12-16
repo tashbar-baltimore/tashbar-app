@@ -60,7 +60,7 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the first place that differs.', true]; PV.ask(sc, I.rank(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Check each one against the target.', true]; PV.ask(sc, I.more(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var ROUNDS = [[[48215, 48512, 45821, 48152], 'Grades 1-4'], [[103456, 130456, 103465, 100346], 'Grades 5-8'], [[251003, 250013, 251030, 215030], 'The whole school, weeks 1-4']], ri = 0;
+  var ROUNDS = [[[48215, 48512, 45821, 48152], 'Grades 1-4'], [[103456, 130456, 103465, 100346], 'Grades 5-8'], [[251003, 250013, 251030, 215030], 'The whole school, weeks 1-4'], [[700070, 700700, 707000, 770000], 'The teachers'], [[99999, 100001, 99990, 100010], 'The office']], ri = 0;
   S.push({ id: 'big', sec: 'build', label: 'Line up the jars', run: function bigRun(sc) {
     var o = ROUNDS[ri]; window.__big = { ask: true }; STAGE.item();
     var it = { kind: 'rank', nums: o[0].slice(), say: o[1] + ': smallest to biggest.', pay: 'The jars are in order!', why: 'In order: <b>' + o[0].slice().sort(function (x, y) { return x - y; }).map(F).join(' &lt; ') + '</b>.' };

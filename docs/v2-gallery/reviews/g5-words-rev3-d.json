@@ -1,0 +1,213 @@
+{
+ "reviewer": "independent (did not build it): session_0185JPkwjujQZgcuURgNaXNs, seat REV3",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "note": "WS-G5-D (1L2): g5-words/ws16-ws20. Played to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails. Every sort pile, rhyme, note fix and blank checked by hand: no wrong answers. All five Needs work: builds missing, and the sorts are look-only (ws18: sorted by first letters, not by meaning).",
+ "lessons": {
+  "g5-words/ws16": {
+   "scores": {
+    "skill": 2,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 2,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "All 20 words in the right ending pile (en / an, on, ain / al, el / le). All 4 rhyme sets right (angle: tangle, dangle; frighten: brighten, tighten; chuckle: buckle, knuckle; fable: table, cable) and every decoy is off. The note has 6 mistakes; each fix is right. What went wrong (silent t) is right.",
+   "missing": [
+    "builds is missing (no unit in g5-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Look-only task (CLAUDE.md: 'no label tasks he can do by looks alone'; MISTAKES 7b): the Together sort, 3 of the 4 Level 1 items (sort + two 'Tap words that end/start in ...') and the sort in the spelling test sort the PRINTED word by its own visible letters ('Look at the last two or three letters'). Show each card with the spelling part blanked (e.g. moun__, sand__, fab__) and say the word, so he must remember the spelling; or sort by something he has to think about.",
+    "The rule says 'you cannot hear which, so look and learn'; give him a helper he can use where one exists: al is often an adjective (global, practical, signal as in 'a signal light') and le follows a doubled or ck consonant (nozzle, chuckle). One teach line is enough.",
+    "Only 4 rhyme sets, so the rhyme item repeats often; add a fifth on a unit word (e.g. nozzle: puzzle, muzzle)."
+   ],
+   "upgrade": [
+    "The mountain hook photo is right for 'mountain'; keep it."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (I do, we do); the 20 words then need repetition, which the word wall and ladder give."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Real photo hook and a fair note; the middle is tile spelling and look-only sorts."
+   },
+   "ready": false
+  },
+  "g5-words/ws17": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 3,
+    "together": 2,
+    "practice": 2,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "All 20 words in their prefix pile. All 5 rhyme sets right (regain: remain, explain; unaware: beware, repair; submerge: emerge, urge; reunite: ignite, polite; misguide: provide, decide); decoys off. Note: 6 mistakes, each fix right. What went wrong (dis + honest) is right.",
+   "missing": [
+    "builds is missing (no unit in g5-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Look-only task (CLAUDE.md: 'no label tasks he can do by looks alone'; MISTAKES 7b): the Together sort, 3 of the 4 Level 1 items (sort + two 'Tap words that end/start in ...') and the sort in the spelling test sort the PRINTED word by its own visible letters ('Look at the first letters'). Show each card with the spelling part blanked (e.g. __usual, __gain, __honest) and say the word, so he must remember the spelling; or sort by something he has to think about. Here the better task is by MEANING: pile 'not', 'again', 'too much / under', and he reads the word to decide.",
+    "False rule (MISTAKES 1): the unit says 'a prefix goes in front of a whole word', but repaired is not re + paired (repair is one word), replenish is not re + a word (plenish), and overwhelm is not over + a word he knows. repaired also sits in the 're (again)' pile. Tell him these 3 'start like a prefix but the rest is not a word: learn them', and move repaired out of the 'again' pile.",
+    "The note's picture (kelp under the sea) does not match the note (Abba fixing a chair, wrapping a gift). Use a picture of the chair or the gift, or write the note about the sea."
+   ],
+   "upgrade": [
+    "hookb 'under + water or und + erwater' is too easy for Grade 5; ask which word means 'not friendly' instead."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (I do, we do); the 20 words then need repetition, which the word wall and ladder give."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Lively hook photo; the sorts are by looks and the note picture is off."
+   },
+   "ready": false
+  },
+  "g5-words/ws18": {
+   "scores": {
+    "skill": 2,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "All 20 words in their first-letter pile. Both rhyme sets right (effect: select, neglect; dessert: alert, convert) though convert is itself said two ways (CON-vert does not rhyme). Note: 6 mistakes (contesst, presant, dessert, minit, reserch, contant), each fix right. What went wrong (desert / dessert) is right. Teach cards (desert, minute, conduct) are right.",
+   "missing": [
+    "builds is missing (no unit in g5-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "The sorts do not practise the skill: homographs are sorted by their first letters ('d, s, m'), which says nothing about two meanings and two ways to say them, and is look-only. Make the Together sort and Level 1 by MEANING and STRESS: show the word in a sentence and he taps the right meaning or the stressed part (PRES-ent / pre-SENT), as hookb already does well.",
+    "Only 2 rhyme sets, both on review and heart words; swap convert for a word said one way (dessert: alert, avert) and add 2 sets on this unit's words or drop the rhyme item here.",
+    "Teach card 3: 'con-DUCT: to lead a band' is fine; add the noun/verb stress rule on the end line so the 3 cards tie back to the rule ('thing first, action second')."
+   ],
+   "upgrade": [
+    "A second picture showing the other meaning (desert: sand vs to leave) would make the two meanings stick."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (I do, we do); the 20 words then need repetition, which the word wall and ladder give."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "The hookb meaning choice is a real thinking task; the rest is sorts by first letters."
+   },
+   "ready": false
+  },
+  "g5-words/ws19": {
+   "scores": {
+    "skill": 2,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 2,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "All 20 words in the right pile (cher / ture / sure, zure). All 3 rhyme sets right (measure: treasure, pleasure; creature: teacher, feature; pressure: fresher, refresher); decoys off. Note: 6 mistakes, each fix right. What went wrong (ture) is right. The rule (cher only when the base word ends in ch; butcher is the one to learn) holds for every word in the unit.",
+   "missing": [
+    "builds is missing (no unit in g5-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Look-only task (CLAUDE.md: 'no label tasks he can do by looks alone'; MISTAKES 7b): the Together sort, 3 of the 4 Level 1 items (sort + two 'Tap words that end/start in ...') and the sort in the spelling test sort the PRINTED word by its own visible letters ('cher, ture or sure? Look at the end'). Show each card with the spelling part blanked (e.g. rancher -> ranch__, nature -> na__) and say the word, so he must remember the spelling; or sort by something he has to think about.",
+    "The best thinking in this unit is 'is there a base word ending in ch?'; make that the sort: rancher, searcher, stretcher vs nature, future, he says the base word first.",
+    "Review sentence 'The paper had a full disclosure.' means little to a Grade 5 boy; use 'The company made a full disclosure of its prices.' or a simpler word from Unit 15."
+   ],
+   "upgrade": [
+    "Only 3 rhyme sets, none on a cher word; replace the rhyme item with a 'what is the base word?' item (stretcher: stretch, nature: no base word)."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (I do, we do); the 20 words then need repetition, which the word wall and ladder give."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Real cow photo, a clear rule; the middle is look-only."
+   },
+   "ready": false
+  },
+  "g5-words/ws20": {
+   "scores": {
+    "skill": 2,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 2,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "All 20 words in the right pile (16 ance, 4 ence). All 3 rhyme sets right (stance: dance, chance; fence: sense, tense; glance: prance, France); decoys off. Note: 6 mistakes (ambulence, asistance, balence, absense, persistance, importence), each fix right. What went wrong (absent -> absence) is right. Every ant -> ance and ent -> ence pair in the unit is right.",
+   "missing": [
+    "builds is missing (no unit in g5-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Look-only task (CLAUDE.md: 'no label tasks he can do by looks alone'; MISTAKES 7b): the Together sort, 3 of the 4 Level 1 items (sort + two 'Tap words that end/start in ...') and the sort in the spelling test sort the PRINTED word by its own visible letters ('Think: distant or absent? Or learn it'). Show each card with the spelling part blanked (e.g. dist____, abs____) and say the word, so he must remember the spelling; or sort by something he has to think about.",
+    "The note's picture (the Andes from an airplane) does not match the note (an ambulance for Zeidy after a fall on ice). Use a fitting picture (an ambulance, a snowy path) or write the note about the flight.",
+    "The sort piles are 16 ance and 4 ence, so 'ance' is right most of the time by guessing. In the sort, give him 2 and 2 and make him say the ant/ent word first ('absent, so...')."
+   ],
+   "upgrade": [
+    "The hint 'Think: distant or absent?' is exactly right; once the cards are blanked it becomes the whole task."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (I do, we do); the 20 words then need repetition, which the word wall and ladder give."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Good hook with the distant/distance link; middle look-only."
+   },
+   "ready": false
+  }
+ }
+}
