@@ -1,0 +1,32 @@
+{
+ "batch": "SNOW-2-LOOK-FIX (Snowline: every point of 1L0's SNOW-2-LOOK review, plus the new Level 1 mountain G1U1-10)",
+ "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of Snowline; built the Level 1 math lessons only)",
+ "date": "2026-12-16",
+ "kind": "game re-review",
+ "supersedes": "snowline-look-1l0.json (every point re-scored here)",
+ "how": "Ran v2/tests/snowline.js (all page checks ok at 1366x768 and 390x844; one FAIL: ws-bank.js not current, see change). Played ?skill=WS.G1.U07 to the end at 1366 and 390 with a player that answers from the bank (20 of 20), checking at every gate that no banner was up while the gates were live; shots at gates 1, 9, 10, 16-18 and the end card. Read every Level 1 item of G1U1-10 (377): 120 read, 99 fit, 31 rhyme, 127 sort. Ran mk-ws.js to compare the bank with its maker (put the committed file back).",
+ "points": {
+  "G5U1 lead and dove no longer sorted": "Fixed: neither is in a sort item. lead stays only as a read item and in 'A pencil has _ inside.'; dove as read items, 'A white _ landed on the roof.' and two rhymes with love (the only rhyme choice each time).",
+  "Final stretch banner on a phone": "Fixed: one short line under 600 px ('Final stretch! 5 clean gates.'). At 390 the race strip sits above the question and the gates are clear.",
+  "Banners over live gates (Big air, Final stretch, 10 in a row)": "Fixed: new gates wait while a banner is up. 0 of 40 gates (20 at each size) were live under a banner.",
+  "End card covered by the streak toast": "Fixed: the card waits for the banner. At 390 the card reads cleanly: stars, $4.00 earned (preview), 20 of 20, the sled line, Next and The mountain.",
+  "ws-bank.js current": "Was current at 1G's commit; it is not current now (see change)."
+ },
+ "scores": { "play": 4, "skill": 4, "look": 4, "phone": 4, "answers": 4, "help": 4, "money": 4 },
+ "overall": 4,
+ "verdict": "Pass",
+ "wrong_answers": [],
+ "answers": "Level 1 mountain G1U1-10: every item has one right answer. Read items: no two choices sound the same. Sorts: every word sorts one way only (G1U6 by first sound: fish, box one sound; G1U7 sh or s: nest, mask have s, no word has both; G1U9 cage long a). Rhymes: one rhyming choice each. Fit: the decoys do not fit the sentence.",
+ "change": [
+  "ws-bank.js is not current again, so tests/snowline.js FAILS ('ws-bank.js was not current'): other seats have since added g1-words ws11-15 (G1U11-15, 193 new items) and changed G5U3 (+9 items), G5U18 (+47), G5U10, G5U11, G5U20 (+1 each). Run node mk-ws.js, read the new items, commit. Not this batch's mistake, but the kit fails until it is done."
+ ],
+ "weak_but_ok": [
+  "G1U10 'The cat can _.' (hide; hike/ride): 'ride' also makes a sentence a boy can picture. Say 'The cat can _ under the bed.'",
+  "G1U9 'Let us _ a card.' (make; bake/cake): 'bake a card' is silly but grammatical; fine for Level 1."
+ ],
+ "seen": [
+  "390 Final stretch: sled strip above the question, gates ten/thin/then clear.",
+  "1366 gate 10: Read it card, three clear gates, painted pines and lanterns.",
+  "390 end card: nothing over the text."
+ ]
+}
