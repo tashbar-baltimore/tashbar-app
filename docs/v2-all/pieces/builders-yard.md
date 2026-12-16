@@ -55,3 +55,10 @@ Not checked: G6 random tapping and slow CPU; sound.
 - 3 (fixed): every How to do it and Remember sentence is 8 words or fewer; the WHY card shows the right load first, then one short line; 0 places are left out of the miss line.
 - 1 (waits): real characters and painted trees wait on art order GAME-E5-2.
 - G6 (2026-12-16, by the builder, not a review): 5 minutes of random taps at 1366 with the CPU slowed 4x, and 4 minutes at 390 from E1: 0 page errors, nothing wider than the screen, never stuck. This container draws 3D in software, so only 72 and 40 taps fit; a reviewer on a real Chromebook should still do the full G6.
+
+## Re-review YARD-1-FIX, 2026-12-16, by 3L3 (did not build it) - for 2G
+Points 2-3 of review 2 fixed; no wrong answers (2,694 E1/J4 items judged right); `docs/v2-gallery/reviews/builders-yard-fix-3l3.json`.
+The 3 changes that matter most:
+1. Look (G0, G5): still block figures and a plain world; the only thing between the yard and Pass (waits on GAME-E5-2).
+2. J4: the first wagon's sign keeps the start number (781) after the load becomes 681; show the number as the load changes.
+3. E1: an empty pile still needs a typed 0 before Send works; say it on the pile ('none: type 0').

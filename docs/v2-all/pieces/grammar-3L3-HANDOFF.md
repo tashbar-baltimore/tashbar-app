@@ -12,10 +12,10 @@
 | G4-4 | Compound sentences and conjunctions | GRAM.L04.04 | `/grammar/g4-4.html` | REVIEWED: Pass |
 | G4-5 | Complex sentences | GRAM.L04.05 | `/grammar/g4-5.html` | REVIEWED: Pass |
 | G4-6 | Run-on sentences and how to fix them | GRAM.L04.06 | `/grammar/g4-6.html` | REVIEWED: Pass |
-| G4-7 | Common and proper nouns | GRAM.L04.07 | `/grammar/g4-7.html` | DRAFT: same |
-| G4-8 | Singular and plural nouns | GRAM.L04.08 | `/grammar/g4-8.html` | DRAFT: same |
-| G4-9 | Irregular and collective nouns | GRAM.L04.09 | `/grammar/g4-9.html` | DRAFT: same |
-| G4-10 | Possessive nouns | GRAM.L04.10 | `/grammar/g4-10.html` | DRAFT: same |
+| G4-7 | Common and proper nouns | GRAM.L04.07 | `/grammar/g4-7.html` | Review points fixed; re-review asked (GRAM-G4-B-FIX) |
+| G4-8 | Singular and plural nouns | GRAM.L04.08 | `/grammar/g4-8.html` | Review points fixed; re-review asked (GRAM-G4-B-FIX) |
+| G4-9 | Irregular and collective nouns | GRAM.L04.09 | `/grammar/g4-9.html` | Review points fixed; re-review asked (GRAM-G4-B-FIX) |
+| G4-10 | Possessive nouns | GRAM.L04.10 | `/grammar/g4-10.html` | REVIEWED: Pass |
 
 All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all MEET THE RULES. Its 3 points fixed: g4-1 L1 now mixes a find (tap every command) and a build into the kind picks, and the cap item says 'calmly'; g4-4 oops decoy names dog (was already fixed); g4-5 L2 wrong words that cannot fit (but). Re-tested 0 fails.
 
