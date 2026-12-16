@@ -1077,6 +1077,43 @@
       };
       drawQ(); return;
     }
+    if (it.kind === 'ldiv') {   /* LONG DIVISION BY 1 DIGIT (Grade 4): it.a (2-4 digits) ÷ it.b. For each place, from the left: he writes the answer digit (how many b's fit),
+         the product shows, then he writes what is left after taking it away; the next digit comes down. A place where b does not fit gets a 0 in the answer.
+         it._steps = [digit, left, digit, left, ...]; it.n = the answer, it.r = the remainder. */
+      var lD = String(it.a).split('').map(Number), lL = lD.length, lsteps = [], li = 0, lcur = lD[0];
+      while (lcur < it.b && li < lL - 1) { li++; lcur = lcur * 10 + lD[li]; }
+      for (;;) { var qd = Math.floor(lcur / it.b), pr = qd * it.b, rm = lcur - pr; lsteps.push({ col: li, cur: lcur, qd: qd, pr: pr, rm: rm }); if (li >= lL - 1) break; li++; lcur = rm * 10 + lD[li]; }
+      it._steps = []; lsteps.forEach(function (x) { it._steps.push(String(x.qd), String(x.rm)); });
+      var lk = 0, lph = 0, lbuf = '', lbad = false;   /* lk = step, lph 0 = the answer digit, 1 = what is left */
+      PV.show(sc, head + STAGE.say(it.say || ('Divide ' + PV.fmt(it.a) + ' ÷ ' + it.b + '.')) + (it.show || '') + '<div id="w"></div>');
+      var drawL = function () {
+        var cols = lL, row = function (cells, cls) { return '<div class="lrow ' + (cls || '') + '"><span class="ll">' + (cls === 'lm' ? '−' : '') + '</span>' + cells.map(function (c) { return '<span class="' + (c && c.on ? 'on' : '') + '">' + (c == null ? '' : c.t != null ? c.t : c) + '</span>'; }).join('') + '</div>'; };
+        var at = function (num, end, on) { var s = String(num), a = []; for (var c = 0; c < cols; c++) a.push(null); for (var j = 0; j < s.length; j++) { var c2 = end - s.length + 1 + j; if (c2 >= 0) a[c2] = { t: s[j], on: on }; } return a; };
+        var q = []; for (var c = 0; c < cols; c++) q.push(null);
+        lsteps.forEach(function (x, k) { if (k < lk || (k === lk && lph > 0)) q[x.col] = { t: x.qd }; else if (k === lk) q[x.col] = { t: lbuf || '?', on: true }; });
+        var h = '<div class="ldiv">' + row(q, 'lq') + '<div class="lrow ldd"><span class="ll">' + it.b + '</span>' + lD.map(function (d) { return '<span>' + d + '</span>'; }).join('') + '</div>';
+        lsteps.forEach(function (x, k) { if (k > lk) return;
+          if (k < lk || lph > 0) { h += row(at(x.pr, x.col), 'lm'); h += row(k < lk || lph > 1 ? at(k < lsteps.length - 1 ? x.rm * 10 + lD[x.col + 1] : x.rm, k < lsteps.length - 1 ? x.col + 1 : x.col) : at(lbuf || '?', x.col, true), 'lr'); } });
+        h += '</div>';
+        var x = lsteps[lk], done = lk >= lsteps.length;
+        var line = done ? '' : lph === 0 ? 'How many ' + it.b + 's fit in ' + x.cur + '?' : x.cur + ' − ' + x.pr + ' = ?';
+        $('#w').innerHTML = h + (done ? '' : '<div class="arun">' + line + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') +
+          '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">' + (lk === lsteps.length - 1 && lph === 1 ? 'Check' : 'Write') + '</button></div>');
+        $$('#w [data-k]').forEach(function (bt) { bt.onclick = function () { var kk = bt.dataset.k;
+          if (kk === 'del') { lbuf = lbuf.slice(0, -1); drawL(); return; }
+          if (kk !== 'ck') { if (lbuf.length < 2) lbuf = (lbuf === '0' ? '' : lbuf) + kk; drawL(); return; }
+          if (!lbuf) { PV.info('Type a number first.'); return; }
+          var st = lsteps[lk], want = lph === 0 ? st.qd : st.rm, wh = lph === 0 ? it.b + ' × ' + st.qd + ' = ' + st.pr + (st.qd ? '' : '') + '. ' + (st.qd + 1) + ' × ' + it.b + ' = ' + (st.qd + 1) * it.b + ' is more than ' + st.cur + '. So ' + st.qd + '.' : st.cur + ' − ' + st.pr + ' = ' + st.rm + '.';
+          if (+lbuf !== want && !quiet) { finish(false, +lbuf, bt, wh); return; }
+          if (+lbuf !== want) lbad = true;
+          lbuf = '';
+          if (lph === 0) { lph = 1; STAGE.tone([[620, .05, .08, 'sine']]); drawL(); return; }
+          lk++; lph = 0;
+          if (lk >= lsteps.length) { drawL(); finish(!lbad, lbad ? -1 : it.n, $('.ldiv'), it.why || wh); return; }
+          STAGE.tone([[700, .05, .08, 'sine']]); drawL(); }; });
+      };
+      drawL(); return;
+    }
     if (it.kind === 'area') {   /* the area model (multiply by 1 digit, Grades 3-4): the number splits into its places; he writes each part's product, then adds the parts. it.a, it.b (1 digit) */
       var ap = String(it.a).split('').map(function (d, i2, arr) { return +d * Math.pow(10, arr.length - 1 - i2); }).filter(function (x) { return x; }), av = [], ai2 = 0, abuf = '', abad = false;
       it._steps = ap.map(function (x) { return String(x * it.b); }).concat([String(it.a * it.b)]);
