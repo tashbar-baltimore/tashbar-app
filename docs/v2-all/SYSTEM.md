@@ -1,5 +1,8 @@
 # The Tashbar system of learning (all subjects, Grades K-8)
 
+> **THE 2.0 RULES ARE ONE PAGE: `docs/v2-all/RULES.md` (HoS 2026-12-16).** It says what must be true (NEVER BEND and AIM FOR); where this document differs for 2.0, RULES.md wins.
+
+
 HoS 2026-12-15: "We want a system of learning throughout all the subjects ... what needs to be taught is taught, and ... all the repetition and the review and the fluency is all done through gaming ... we're looking for the different teaching methods, the different ways we can structure a lesson. We want to follow what's successful ... imitate what's successful ... structure each little bite size of learning accordingly ... a comprehensive program with all the different skills."
 
 No one outside program is "put in". Each successful program is studied for what it does best, and that piece is used where it fits in our system. Mrs. Khaver's books are the spine where they exist.

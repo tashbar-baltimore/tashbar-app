@@ -1,5 +1,8 @@
 # General prompt for any 2.0 curriculum builder (HoS 2026-12-14)
 
+> **THE 2.0 RULES ARE ONE PAGE: `docs/v2-all/RULES.md` (HoS 2026-12-16).** It says what must be true (NEVER BEND and AIM FOR); where this document differs for 2.0, RULES.md wins.
+
+
 Paste everything below the line into a new Claude Code session on `tashbar-baltimore/tashbar-app`. Then add one line saying which subject, grade or unit you are working on.
 
 ---

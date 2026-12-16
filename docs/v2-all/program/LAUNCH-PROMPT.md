@@ -1,5 +1,8 @@
 # LAUNCH PROMPT: get the 2.0 core to the finish line (HoS 2026-12-16)
 
+> **THE 2.0 RULES ARE ONE PAGE: `docs/v2-all/RULES.md` (HoS 2026-12-16).** It says what must be true (NEVER BEND and AIM FOR); where this document differs for 2.0, RULES.md wins.
+
+
 **What the HoS asked, in his words:** "How do we get the core skills and games to the point that they're ready to launch in 2.0 for boys to learn? ... focus all of our energies on this goal ... get this to the finish line ... in a very, very focused way. Both the learning half ... and then the game repetition part ... done simultaneously ... in tandem, so that each game complements the skills. ... one type of game for a whole set of skills, but that they build off each other. The current games are going in the right direction."
 
 Paste into a new Claude Code session on `tashbar-baltimore/tashbar-app`:
@@ -60,10 +63,10 @@ Read only: `CLAUDE.md`, `docs/v2-all/SYSTEM.md`, `docs/v2-all/khaver-core/PLAN.m
 ## 4b. Done right the first time (HoS 2026-12-16: "I want work done right the first time. With all the rules that we put into place")
 
 A lesson is built only when all of these are true. Until then it is a draft, and it is labeled that way everywhere.
-1. **Read the rules before you write**, once a session: `docs/LESSON-STAGE.md` (the stage and the look), `docs/v2-gallery/STANDARD.md` (the parts and their numbers), CLAUDE.md "Teaching standard" and "Shared art library", `docs/v2-all/SYSTEM.md` (which method for which kind of skill).
+1. **Read the rules before you write**, once a session: `docs/v2-all/RULES.md` (the one page: NEVER BEND and AIM FOR, with how exceptions work), then `docs/v2-all/SYSTEM.md` (which method for which kind of skill). LESSON-STAGE.md and STANDARD.md explain how, when you need detail.
 2. **The rules check passes.** Run your lessons through it and fix every FAIL:
    `STDAUDIT=/tmp/aud.json STDAUDIT_FAST=1 G2ONLY=<dir>/<page>,... node <runner> v2/tests/g2-math-pv.js`, then `python3 docs/v2-all/program/audit.py /tmp/aud.json`, then `mk.py`. The panel shows each lesson as MEETS THE RULES or FAILS with the reasons. It counts: review 2+, teach 3+, together 4+, practice ladder 12+ in 3 levels (K 8, Grades 6-8 15), big moment 5+ steps, What went wrong?, mixed 4+, check 6 with a second set, something he made plus an at-home line, the grower, a picture on every screen but the check, pictures only from `art/`, and an independent review.
-3. **The independent review is in the same batch, not later.** One fresh reviewer (a session or helper that did not write the lessons) scores each lesson on STANDARD.md's rows, plus "fit" and "appeal", against the code and the screens, and checks every answer. It writes `docs/v2-gallery/reviews/<dir>-<page>.json` (or one file with a `"lessons"` map). Every answer right and no score below 3, or you fix it first. Never build more than one batch (5 lessons) ahead of its review.
+3. **The independent review is in the same batch, not later** (RULES.md NEVER BEND 9; it also accepts or rejects any AIM FOR exception in `docs/v2-all/program/exceptions.json`). One fresh reviewer (a session or helper that did not write the lessons) scores each lesson on STANDARD.md's rows, plus "fit" and "appeal", against the code and the screens, and checks every answer. It writes `docs/v2-gallery/reviews/<dir>-<page>.json` (or one file with a `"lessons"` map). Every answer right and no score below 3, or you fix it first. Never build more than one batch (5 lessons) ahead of its review.
 4. **The look, not only the frame.** A picture beside a worksheet is not enough (LESSON-STAGE.md, "The look"): the middle of each screen is something he acts on, with few, big words. The rules check cannot see this; the reviewer's "appeal" score (3 or more) and your own look at both sizes must.
 5. **Line edit every word** as the weakest reader in the grade (CLAUDE.md), and keep the picture rules (boys and men only, kosher food, no other religions' symbols, no Divine Name, pictures only from `art/`, never drawn in code).
 6. **Fix it once, for everyone.** A problem that shows in many lessons is fixed in the unit maker or the stage (`ws-unit.js`, `pv.js`), logged in `docs/v2-all/CHANGES.md`, and every lesson that uses it is checked again.
