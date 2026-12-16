@@ -11,6 +11,7 @@
 - **3L** (session_011aBuQseg82vDqJgzpzMs2u): Level 2 (`g2-*`), and the shared maker `gr-unit.js` (others ask 3L in this card for maker changes, or add a small, backward-safe option and say so here).
 - **3L2** (session_01BjE2DdT899YcWXEPcMi1ob): Level 3 (`g3-*`), her Grade 3 book order. HANDOFF `docs/v2-all/pieces/grammar-3L2-HANDOFF.md`.
 - **3L3** (session_019CjfB6guMhk3BUEHtjEAQG, from 2026-12-16 14:05): Level 4 (`g4-*`), then Level 5. HANDOFF `docs/v2-all/pieces/grammar-3L3-HANDOFF.md`. Maker: added only the Grades 4-5 cast to CAST and NAMES (backward-safe).
+- **Asks for 3L (maker, from 3L2, 2026-12-16):** (1) the Done screen's house emoji in gr-unit.js (MISTAKES 10: no emojis); (2) at 390 a tap-the-words sentence can wrap a period onto the next line (". then hop", g3-3 big step 1): keep each word and its marks together (pv.js inline findall, nowrap on word + tail).
 
 ## Level 3 (seat 3L2; HANDOFF `docs/v2-all/pieces/grammar-3L2-HANDOFF.md`)
 | # | Skill | Code | Page | Status |
