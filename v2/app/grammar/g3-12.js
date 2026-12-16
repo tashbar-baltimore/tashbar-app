@@ -22,7 +22,7 @@ GRU({
     lines: ['<b>Shmuli and Dov watched the sunrise.</b>', 'Two boys. Is that two sentences?', 'No! It is one simple sentence.'] },
   hookb: P('Who watched the sunrise?', sh('Shmuli and Dov watched the sunrise.'), ['just Shmuli by himself', 'Shmuli and Dov', 'only Dov'], 1, 'Both boys: <b>Shmuli and Dov</b>. That is one subject part.', { pay: 'Both of them!' }),
   warm: [
-    P('One predicate or two?', sh('Dov woke up and stretched.'), ['just one predicate', 'two predicates', 'no predicate at all'], 1, 'Dov did two things: <b>woke up</b> and <b>stretched</b>.'),
+    P('How many predicates?', sh('Dov woke up and stretched.'), ['just one predicate', 'two predicates', 'no predicate at all'], 1, 'Dov did two things: <b>woke up</b> and <b>stretched</b>.'),
     B('Eli yawned and fell asleep.', 'Join them into one sentence. Build it.', 'One Eli: <b>Eli yawned and fell asleep.</b>', ['Eli'], { show: sh('Eli yawned. Eli fell asleep.') })
   ],
   teach: [

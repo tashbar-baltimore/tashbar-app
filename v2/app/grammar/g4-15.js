@@ -47,7 +47,7 @@ GRU({
     T('The boys were climbing the stairs.', ['were', 'climbing'], BOTH, 'Helper: <b>were</b>. Main verb: <b>climbing</b>.', { hint: 'Which word comes before the action?' }),
     P(MAIN, '<b>Avrumi has drawn a map.</b>', ['Avrumi', 'has', 'drawn'], 2, '<b>Drawn</b> tells the action. <b>Has</b> helps.', { hint: 'Which word tells the action?' }),
     B('Zeidy has kept the box.', ADDH, 'One person: <b>has</b>.', ['have', 'is'], { show: S('Zeidy ___ kept the box. (has or have)'), hint: 'Zeidy is one person.' }),
-    W('Who is right?', '<b>The crew will visit the shul.</b> Which is the main verb?', ['Nosson', 'visit'], ['Dovid', 'will'], 0, '<b>Will</b> helps. <b>Visit</b> is the action.', { pay: 'Nosson got it!' })
+    W('Who is right?', '<b>The crew will visit the shul.</b> Which is the main verb?', ['Nosson', 'visit'], ['Dovid', 'will'], 0, '<b>Will</b> helps. <b>Visit</b> is the action.', { c: ['Yehuda', 'shul'], pay: 'Nosson got it!' })
   ],
   levels: ['Level 1: find the helper', 'Level 2: helper or main verb?', 'Level 3: add the helper'],
   L1: [
@@ -96,13 +96,13 @@ GRU({
     T('Yehuda is opening the box.', ['is', 'opening'], BOTH, 'Helper: <b>is</b>. Main verb: <b>opening</b>.'),
     P(MAIN, '<b>The boys have studied the newspaper.</b>', ['newspaper', 'have', 'studied'], 2, '<b>Studied</b> tells the action.'),
     B('Nosson has found the date.', ADDH, 'One boy: <b>has</b>.', ['have', 'are'], { show: S('Nosson ___ found the date. (has or have)') }),
-    W('Who is right?', '<b>Dovid can fix it.</b> Which is the helper?', ['Binyamin', 'can'], ['Tzvi Hirsch', 'fix'], 0, '<b>Can</b> helps. <b>Fix</b> is the main verb.'),
+    W('Who is right?', '<b>Dovid can fix it.</b> Which is the helper?', ['Binyamin', 'can'], ['Tzvi Hirsch', 'fix'], 0, '<b>Can</b> helps. <b>Fix</b> is the main verb.', { c: ['Yehuda', 'it'] }),
     T('We had waited all day.', ['had', 'waited'], BOTH, 'Helper: <b>had</b>. Main verb: <b>waited</b>.'),
     P(WHELP, '<b>Zeidy was singing softly.</b>', ['singing', 'was', 'softly'], 1, '<b>Was</b> helps. <b>Singing</b> is the main verb.'),
     T('The crew will check the docks.', ['will', 'check'], BOTH, 'Helper: <b>will</b>. Main verb: <b>check</b>.'),
     P(MAIN, '<b>Avrumi has not finished the notebook.</b>', ['finished', 'not', 'notebook'], 0, '<b>Finished</b> tells the action. <b>Not</b> is not a verb.'),
     B('The boys are reading the paper.', ADDH, 'Many boys, now: <b>are</b>.', ['is', 'was'], { show: S('The boys ___ reading the paper. (is or are)') }),
-    W('Who is right?', '<b>The boys were laughing.</b> Which is the main verb?', ['Yehuda', 'were'], ['Nosson', 'laughing'], 1, '<b>Laughing</b> tells the action. <b>Were</b> helps.'),
+    W('Who is right?', '<b>The boys were laughing.</b> Which is the main verb?', ['Yehuda', 'were'], ['Nosson', 'laughing'], 1, '<b>Laughing</b> tells the action. <b>Were</b> helps.', { c: ['Dovid', 'boys'] }),
     T('Dovid can carry the lamp.', ['can', 'carry'], BOTH, 'Helper: <b>can</b>. Main verb: <b>carry</b>.'),
     P(WHELP, '<b>The archivist had opened the book.</b>', ['opened', 'had', 'book'], 1, '<b>Had</b> helps. <b>Opened</b> is the main verb.')
   ],

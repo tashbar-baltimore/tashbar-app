@@ -48,7 +48,7 @@ GRU({
     So('Sort: add -s or add -es?', SE, [['desk', 0], ['bench', 1], ['key', 0], ['glass', 1]], 'You hear an extra part: <b>bench-es, glass-es</b>. Just -s: <b>desks, keys</b>.', { hint: 'Hear an extra part? Add -es.' }),
     P(pl('story'), '', ['storys', 'stories', 'storyes'], 1, 'No vowel before y: change y to i, add -es. <b>Stories</b>.', { hint: 'What comes right before the y?' }),
     B('The leaves fell on the benches.', PLB, 'Leaf: <b>leaves</b>. Bench ends in ch: <b>benches</b>.', ['leafs', 'benchs'], { show: S('The (leaf) fell on the (bench).'), hint: 'Look at the last letters.' }),
-    W('Who is right?', '<b>One key, two ___</b>', ['Avrumi', 'keies'], ['Tzvi Hirsch', 'keys'], 1, 'A vowel (e) comes before y. Just add -s: <b>keys</b>.', { hint: 'Is there a vowel before the y?', pay: 'Tzvi Hirsch got it!' })
+    W('Who is right?', '<b>One key, two ___</b>', ['Avrumi', 'keies'], ['Tzvi Hirsch', 'keys'], 1, 'A vowel (e) comes before y. Just add -s: <b>keys</b>.', { c: ['Yehuda', 'keyes'], hint: 'Is there a vowel before the y?', pay: 'Tzvi Hirsch got it!' })
   ],
   levels: ['Level 1: -s or -es?', 'Level 2: y and f nouns', 'Level 3: build it with plurals'],
   L1: [
@@ -65,7 +65,7 @@ GRU({
     P(pl('day'), '', ['days', 'daies', 'dayes'], 0, 'A vowel (a) before y: just -s. <b>Days</b>.'),
     P(pl('shelf'), '', ['shelves', 'shelfs', 'shelfves'], 0, 'Change f to v, add -es: <b>shelves</b>.'),
     P(pl('knife'), '', ['knifes', 'knifves', 'knives'], 2, 'Change f to v, then -es: <b>knives</b>.'),
-    W('Who is right?', '<b>One leaf, a pile of ___</b>', ['Yehuda', 'leaves'], ['Nosson', 'leafes'], 0, 'Change f to v, add -es: <b>leaves</b>.')
+    W('Who is right?', '<b>One leaf, a pile of ___</b>', ['Yehuda', 'leaves'], ['Nosson', 'leafes'], 0, 'Change f to v, add -es: <b>leaves</b>.', { c: ['Avrumi', 'leafs'] })
   ],
   L3: [
     B('Two boxes sat on the shelves.', PLB, 'Box: <b>boxes</b>. Shelf: <b>shelves</b>.', ['boxs', 'shelfs'], { show: S('Two (box) sat on the (shelf).') }),
@@ -98,7 +98,7 @@ GRU({
     P(pl('city'), '', ['citys', 'cities', 'cityes'], 1, 'No vowel before y: <b>cities</b>.'),
     P(pl('leaf'), '', ['leafs', 'leafves', 'leaves'], 2, 'Change f to v, add -es: <b>leaves</b>.'),
     B('The boys carried boxes.', PLB, 'A vowel before y: <b>boys</b>. Box ends in x: <b>boxes</b>.', ['boxs', 'boies'], { show: S('The (boy) carried (box).') }),
-    W('Who is right?', '<b>One monkey, two ___</b>', ['Binyamin', 'monkeys'], ['Dovid', 'monkies'], 0, 'A vowel (e) before y: just -s. <b>Monkeys</b>.'),
+    W('Who is right?', '<b>One monkey, two ___</b>', ['Binyamin', 'monkeys'], ['Dovid', 'monkies'], 0, 'A vowel (e) before y: just -s. <b>Monkeys</b>.', { c: ['Nosson', 'monkeyes'] }),
     P(pl('wolf'), '', ['wolves', 'wolfs', 'wolfves'], 0, 'Change f to v, add -es: <b>wolves</b>.'),
     So('Sort: how does the y change?', YS, [['baby', 0], ['boy', 1], ['berry', 0], ['day', 1]], 'No vowel before y: <b>babies, berries</b>. A vowel before y: <b>boys, days</b>.'),
     P(pl('lunch'), '', ['lunchs', 'lunches', 'lunchies'], 1, '<b>Lunch</b> ends in ch: <b>lunches</b>.'),
