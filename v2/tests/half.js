@@ -36,7 +36,7 @@ module.exports = async function (browser) {
       else waiting.push(g + ' ' + l.id); }); });
   /* built lessons the map gives no game (no game in program.json, or not in it at all): listed for the map's owner, not a fail */
   const nogame = [];
-  ['g1-math', 'g2-math', 'g3-math', 'g4-math', 'g5-math', 'g1-words', 'g2-words', 'g3-words', 'g4-words', 'g5-words', 'grammar'].forEach(d => { const dir = path.join(APP, d); if (!fs.existsSync(dir)) return;
+  ['g1-math', 'g2-math', 'g3-math', 'g4-math', 'g5-math', 'g6-math', 'g1-words', 'g2-words', 'g3-words', 'g4-words', 'g5-words', 'grammar'].forEach(d => { const dir = path.join(APP, d); if (!fs.existsSync(dir)) return;
     fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== 'index.html').forEach(f => { const k = d + '/' + f.slice(0, -5);
       if (!MAP[k] && !PLAN[k] && !/^(g\d-words|grammar)\//.test(k)) nogame.push(k); }); });
   if (nogame.length) out.oks.push('Game half: ' + nogame.length + ' built lessons have no game in program.json yet, so they end with Finish (' + nogame.join(', ') + ')');
