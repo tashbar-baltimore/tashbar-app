@@ -86,9 +86,7 @@ The 3 changes that matter most: (1) fix the two g2-8 rules; (2) fix the g2-7 nou
 Every point fixed: product 4 in the test (all 10 Done at 1366 and 390, 0 fails); "Builds on" shown; g2-3 why; g2-5 "usually"; g2-4 warm-ups from Lesson 1 and "telling part"; g2-7 and g2-8 rules made true; g2-10 why names the right forms. Re-review GRAM-G2-FIX asked.
 
 ## Level 4 lessons (seat 3L3)
-| # | Skill | Code | Page | Status |
-|---|---|---|---|---|
-| G4-1 | The four kinds of sentences | GRAM.L04.01 | `/grammar/g4-1.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; audit meets all but review |
-| G4-2 | Complete and simple subjects and predicates | GRAM.L04.02 | `/grammar/g4-2.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; audit meets all but review |
-| G4-3 | Compound subjects and predicates | GRAM.L04.03 | `/grammar/g4-3.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy |
-| G4-4 | Compound sentences and conjunctions | GRAM.L04.04 | `/grammar/g4-4.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy |
+The table and status are in `docs/v2-all/pieces/grammar-3L3-HANDOFF.md` (one file per seat, so merges never clash).
+
+## GRAM-G2-FIX re-review (REV3, session_01RmCu9o2AUsN3KcDJWCEzwr, 2026-12-16): Pass
+All ten Level 2 lessons pass (`docs/v2-gallery/reviews/grammar-g2-fix-rev3.json`): every REV1 point fixed, every rule true, 20 OK and 0 fails at both sizes, all MEET THE RULES. Scores of 3: pictures only. Left (not musts): a story picture on practice screens; a tap-in-the-sentence item in g2-4 and g2-5 Level 1; 'ch adds -es' breaks on stomach if a later lesson uses it.

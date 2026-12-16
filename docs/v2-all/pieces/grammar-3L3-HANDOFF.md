@@ -3,6 +3,14 @@
 **Seat:** 3L3 in `docs/v2-all/program/LANES.md`. Session session_019CjfB6guMhk3BUEHtjEAQG, from 2026-12-16 14:05 UTC, prompt `docs/v2-all/program/PROMPT-V4.md`.
 **Files (only this seat writes them):** `v2/app/grammar/g4-*.js|html`, this HANDOFF. Card: `docs/v2-all/pieces/core-grammar.md` (Level 4 section).
 
+## Lessons
+| # | Skill | Code | Page | Status |
+|---|---|---|---|---|
+| G4-1 | The four kinds of sentences | GRAM.L04.01 | `/grammar/g4-1.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy |
+| G4-2 | Complete and simple subjects and predicates | GRAM.L04.02 | `/grammar/g4-2.html` | DRAFT: same |
+| G4-3 | Compound subjects and predicates | GRAM.L04.03 | `/grammar/g4-3.html` | DRAFT: same |
+| G4-4 | Compound sentences and conjunctions | GRAM.L04.04 | `/grammar/g4-4.html` | DRAFT: same |
+
 ## Done
 - g4-1 Four kinds of sentences (GRAM.L04.01): built, Done at 1366 and 390 (with misses), 0 fails; audit: everything met except the independent review.
 - g4-2 Complete and simple subjects and predicates (GRAM.L04.02): built, 0 fails, audit all but review.
