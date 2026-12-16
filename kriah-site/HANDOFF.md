@@ -305,4 +305,13 @@ done too early. Now: a real 3D walk like the 2.0 Royal Road (v2/app/royal/road.j
   W4. The courtyard in 3D: the five doors are the buttons (gold = today's lesson); boys walk in and out of the doors;
       the General and Yanky stand in the world. Tap a door: he walks to it, it opens, through the light into the lesson.
   W5. Fallback: no WebGL or reduced motion -> the old 2D gate (gate.js stays). Tests: kk.js passGate still passes.
-NEXT (FRONT seat), exact next step: W1 (world.js, the road and the gate in 3D), then W2-W5; lessons 38-64 at 390 still to look at.
+Done 2026-12-16 (W1-W5): world.js built and wired (gate.js gate3/court3; old picture scenes kept for reduced motion, no 3D, ?flat;
+?debug exposes window.__kkw). Road with cypresses and flowerbeds, the gate in 3D (leaves swing, his 4 jewels light in the arch
+settings), the courtyard (palace front, fountain with water, hedges, columns), boys and men walking up the road, waiting at the gate,
+walking in with him, crossing the courtyard to the doors. Doors are real buttons laid over the painted doors (.kkdoors3). Phone view
+uses a fixed 76 degree view. Lessons 21-64 at 390 looked at: fine. play-local 101 ok, play-course ok; preview 1797450003-a22d.
+Order KRIAH-WALK-1 (orders/KRIAH-WALK-1.md) sent, Gmail thread 1a2805f3fadbe95a: 5 people x front/back/side/talk + 2 gate guards.
+Gotcha: a texture cloned before its picture loads must be dispose()d before needsUpdate, or WebGL refuses the bigger picture.
+NEXT (FRONT seat), exact next step: when KRIAH-WALK-1 arrives, check each against the order, art/ + catalog rows, add to world.js
+SHEET (front walkers coming toward him, side walkers crossing, talking pairs at the fountain, guards at the gate). Meanwhile: sound
+of footsteps and the crowd in kksound.js; the Warm-up Garden and the lesson rooms in the same 3D world.
