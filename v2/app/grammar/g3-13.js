@@ -26,10 +26,10 @@ GRU({
   ],
   teach: [
     { label: 'compound', title: 'A <em>compound sentence</em> joins two sentences.', text: 'Eli slept, and Dov read a book.',
-      steps: [['Eli slept. That is one simple sentence.', [0, 1], 'hA'], ['Dov read a book. That is another.', [3, 4, 5, 6], 'hA'], ['A comma and the word and join them.', [2], 'hB']],
+      steps: [['Eli slept. That is one simple sentence.', [0, 1], 'hA'], ['Dov read a book. That is another.', [4, 5, 6, 7], 'hA'], ['A comma and the word and join them.', [2, 3], 'hB']],
       end: 'Two simple sentences + a comma + a joining word = a compound sentence.' },
     { label: 'and, but, or', title: 'Pick the <em>joining word</em> that fits.', text: 'Dov wanted to stay up, but he fell asleep.',
-      steps: [['And adds one more thing.', []], ['But shows a turn. He wanted to stay up. Then he fell asleep!', [5], 'hB'], ['Or gives a choice: We can sleep, or we can talk.', []]],
+      steps: [['And adds one more thing.', []], ['But shows a turn. He wanted to stay up. Then he fell asleep!', [6], 'hB'], ['Or gives a choice: We can sleep, or we can talk.', []]],
       end: 'and: one more thing. but: a turn. or: a choice.' },
     { label: 'simple or compound?', title: 'Count the <em>subjects</em>.', text: 'Eli slept and snored.',
       steps: [['Who slept? Eli. Who snored? Eli.', [0], 'hA'], ['One subject part, Eli. It has and, but it is simple.', [2], 'hB'], ['A compound sentence has two subjects that each do their own thing.', []]],

@@ -25,6 +25,7 @@ GRU({
   photos: [['/pics/core-c45-b1-cover.webp', 'Four boys stare into an empty silver box'], ['/pics/core-c45-b1-ch8.webp', 'The boys crowd the doorway of the Rav\'s office with a notebook and a drawing'], ['/pics/core-c45-b1-ch9b.webp', 'Rabbi Feldman and the six boys lean in, delighted, around his desk']],
   hook: { label: 'Whose is it?', title: 'Who <em>owns</em> it?',
     pic: '/pics/core-c45-b1-cover.webp', alt: 'Four boys stare into an empty silver box',
+    pair: [{ text: 'The <b>rebbe\'s</b> box' }, { text: 'The <b>boys\'</b> notebook' }], point: 'The mark shows who owns it: one rebbe, or all the boys.',
     lines: ['The <b>rebbe\'s</b> box: it belongs to the rebbe.', 'The <b>boys\'</b> notebook: it belongs to all the boys.', 'Today: show who <b>owns</b> it.'] },
   hookb: P('Who owns the silver box?', '<b>the rebbe\'s silver box</b>', ['the rebbe', 'the boys', 'the custodian'], 0, 'The <b>\'s</b> on <b>rebbe\'s</b> shows it belongs to the rebbe.', { pay: 'The rebbe\'s box!' }),
   warm: [

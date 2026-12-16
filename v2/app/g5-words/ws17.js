@@ -9,7 +9,7 @@ say: { unusual: 'un + usual', underwater: 'under + water', unaware: 'un + aware'
  disconnect: 'dis + connect', discourage: 'dis + courage', dishonest: 'dis + honest (silent h)', nonspecific: 'non + specific', misguide: 'mis + guide (silent u)', overwhelm: 'over + whelm', submerge: 'sub + merge',
  listen: 'lis · ten (silent t)', signal: 'sig · nal', fable: 'fa · ble', impatiently: 'im + patient + ly', inaccurate: 'in + accurate', misspell: 'mis + spell (so two s’s)', unnecessary: 'un + necessary (so two n’s)' },
 groups: [
- { bin: 'not, or undo it', tap: 'a prefix that means not or undo', tapSay: 'Tap words whose prefix means not.', words: ['unusual', 'unaware', 'unfriendly', 'unfinished', 'unimportant', 'dishonest', 'nonspecific', 'disconnect', 'discourage'] },
+ { bin: 'not, or undo it', tap: 'a prefix that means not or undo', tapSay: 'Tap: the prefix means not, or undo.', words: ['unusual', 'unaware', 'unfriendly', 'unfinished', 'unimportant', 'dishonest', 'nonspecific', 'disconnect', 'discourage'] },
  { bin: 'again', tap: 'a prefix that means again', tapSay: 'Tap words whose prefix means again.', words: ['regain', 'refreeze', 'replenish', 'reunite', 'rediscover', 'rewrap'] },
  { bin: 'under, over or wrong', tap: 'a prefix that means under, over or wrong', tapSay: 'Tap: prefix means under, over or wrong.', words: ['underwater', 'submerge', 'overwhelm', 'misguide'] }
 ],

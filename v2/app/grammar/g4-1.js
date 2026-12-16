@@ -20,6 +20,7 @@ GRU({
   photos: [['/pics/core-c45-b2-ch1.webp', 'Avrumi points at a tall cloud over Ridge Trail'], ['/pics/core-c45-b2-ch3.webp', 'Two boys crouch on their packs in the rain'], ['/pics/core-c45-b2-ch5.webp', 'Night under the rock ledge, stars above']],
   hook: { label: 'A storm on the trail', title: 'A storm is coming!',
     pic: '/pics/core-c45-b2-ch1.webp', alt: 'Boys on Ridge Trail; Avrumi points up at a tall cloud that is flat on top',
+    pair: [{ text: 'Avrumi points up. <b>Look at that cloud.</b>' }, { text: 'Tzvi Hirsch asks, <b>Is it going to rain?</b>' }], point: 'Every sentence has a job. Today: the four kinds.',
     lines: ['Avrumi points up. <b>Look at that cloud.</b>', 'Tzvi Hirsch asks, <b>Is it going to rain?</b>', 'Every sentence has a job.', 'Today: the <b>four kinds</b>.'] },
   hookb: P('Tzvi Hirsch asks, <b>Is it going to rain?</b> What is its job?', '', ['It tells something.', 'It asks something.', 'It gives an order.'], 1, 'It asks something, so it is a <b>question</b>. It ends with <b>?</b>', { pay: 'It asks!' }),
   warm: [

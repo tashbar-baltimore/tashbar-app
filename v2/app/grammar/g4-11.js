@@ -25,6 +25,7 @@ GRU({
   photos: [['/pics/core-c45-b4-ch1-photo.webp', 'Zeidy holds an old photograph on Chanukah night'], ['/pics/core-c45-b4-ch2-map.webp', 'Six boys and Zeidy study the old harbor map'], ['/pics/core-c45-b4-ch6-tape.webp', 'Two boys tape the key back under the box in the attic']],
   hook: { label: 'Owner or many?', title: 'Does it <em>own</em> something?',
     pic: '/pics/core-c45-b4-ch1-photo.webp', alt: 'Zeidy holds an old photograph on Chanukah night',
+    pair: [{ text: '<b>Zeidy\'s</b> photo' }, { text: '<b>Two photos</b>' }], point: 'Zeidy owns the photo, so it gets a mark. Two photos own nothing: no mark.',
     lines: ['<b>Zeidy\'s</b> photo: Zeidy owns it. Add a mark.', '<b>Two photos</b>: just more than one. No mark.', 'Today: a mark only for an <b>owner</b>.'] },
   hookb: P('Who owns the box?', '<b>Zeidy\'s box</b>', ['Zeidy', 'Yehuda', 'we cannot tell'], 0, 'The <b>\'s</b> on <b>Zeidy\'s</b> shows it belongs to Zeidy.', { pay: 'Zeidy\'s box!', keep: true }),
   warm: [

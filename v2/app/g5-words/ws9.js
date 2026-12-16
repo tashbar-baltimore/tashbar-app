@@ -9,9 +9,9 @@ say: { 'We’re': 'We + are = We’re', 'Don’t': 'Do + not = Don’t', 'It’s
  'she’d': 'she + would = she’d', 'he’d': 'he + would = he’d', 'that’s': 'that + is = that’s', 'what’s': 'what + is = what’s', 'there’s': 'there + is = there’s', 'you’re': 'you + are = you’re', 'we’re': 'we + are = we’re', 'they’re': 'they + are = they’re',
  'won’t': 'will + not = won’t (a special one)', 'aren’t': 'are + not = aren’t', dripping: 'drip + p + ing', applied: 'apply: y to i, + ed', envied: 'envy: y to i, + ed', jogging: 'jog + g + ing' },
 groups: [
- { bin: 'not → n’t', tap: 'n’t', tapSay: 'Tap the words made with not.', words: ['doesn’t', 'wasn’t', 'couldn’t', 'didn’t', 'shouldn’t', 'wouldn’t', 'don’t', 'isn’t'] },
- { bin: 'have, will → ’ve, ’ll', tap: '’ve or ’ll', tapSay: 'Tap the words made with have or will.', words: ['you’ve', 'we’ve', 'I’ve', 'we’ll'] },
- { bin: 'is, are, would → ’s, ’re, ’d', tap: '’s, ’re or ’d', tapSay: 'Tap words made with is, are or would.', words: ['that’s', 'what’s', 'there’s', 'you’re', 'we’re', 'they’re', 'she’d', 'he’d'] }
+ { blank: '’[a-z]+$', bin: 'not → n’t', tap: 'n’t', tapSay: 'Tap the words made with not.', words: ['doesn’t', 'wasn’t', 'couldn’t', 'didn’t', 'shouldn’t', 'wouldn’t', 'don’t', 'isn’t'] },
+ { blank: '’[a-z]+$', bin: 'have, will → ’ve, ’ll', tap: '’ve or ’ll', tapSay: 'Tap the words made with have or will.', words: ['you’ve', 'we’ve', 'I’ve', 'we’ll'] },
+ { blank: '’[a-z]+$', bin: 'is, are, would → ’s, ’re, ’d', tap: '’s, ’re or ’d', tapSay: 'Tap words made with is, are or would.', words: ['that’s', 'what’s', 'there’s', 'you’re', 'we’re', 'they’re', 'she’d', 'he’d'] }
 ],
 SENT: {
  'doesn’t': 'He ___ like spicy food. (does not)', 'wasn’t': 'It ___ cold today. (was not)', 'couldn’t': 'I ___ find my hat. (could not)', 'didn’t': 'We ___ hear the bell. (did not)', 'shouldn’t': 'You ___ run in the hall. (should not)', 'wouldn’t': 'The door ___ open. (would not)', 'don’t': 'Please ___ forget your lunch. (do not)', 'isn’t': 'It ___ time to go yet. (is not)',
@@ -23,7 +23,7 @@ RHY: [ ['hair', ['they’re', 'where'], ['here', 'don’t']], ['peel', ['we’ll
 warm: [ ['dripping', 'The tap was dripping.'], ['applied', 'He applied to a yeshiva.'] ],
 review: [ ['won’t', 'I won’t be late.'], ['aren’t', 'We aren’t ready yet.'] ],
 heart: [ ['envied', 'He never envied anyone.'], ['jogging', 'Abba goes jogging.'], ['there', 'Put it over there.'] ],
-sortSay: 'Sort by the word that got short.', sortHint: 'Say the two long words. Which one shrank?',
+sortSay: 'Hear each word. Which word got short?', sortHint: 'Say the two long words. Which one shrank?',
 hook: { label: 'The crew', title: 'The boys made a plan.', pic: '/pics/core-c45-b1-ch9b.webp', alt: 'A rebbi and six boys lean in together around a table',
  lines: ['“<b>We’ll</b> meet after Mincha,” said Dovid.', '“<b>Don’t</b> be late!” said the rebbi.', 'we will → we’ll. do not → don’t.'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">___ coming for Shabbos. (they are)</p>', opts: ['Their', 'They’re'], right: 1, n: 'they’re',

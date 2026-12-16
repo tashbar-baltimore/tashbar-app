@@ -11,7 +11,7 @@ var TP = 'Tap every word of the whole predicate.', JN = 'Join them into one sent
 var OM = ['just one predicate', 'two predicates'];
 GRU({
   id: 'gr-g3-11', code: 'GRAM.L03.09', game: { game: 'switch-yard', skill: 'GRAM.L03.09' },
-  alt: {},
+  alt: { 'We cheered and ate cupcakes.': ['We clapped and ate cupcakes.', 'We sang and ate cupcakes.'] },
   skill: 'I can join two predicates with and.',
   builds: 'Level 3, Lesson 10: predicates',
   photos: [['/pics/g2-camp-c1p3.webp', 'Shmuli kneels by a blue backpack and packs a flashlight and a sleeping bag while Eli hugs his blanket'], ['/pics/g2-camp-c2p1.webp', 'Eli giggles under a flopped tent while Dov and Shmuli hold up the poles'], ['/pics/g2-camp-c2p3.webp', 'Dov, Eli and Shmuli laugh and eat cupcakes in the glowing tent']],
@@ -28,7 +28,7 @@ GRU({
       steps: [['The subject: Shmuli.', [0], 'hA'], ['He packed a bag.', [1, 2, 3], 'hB'], ['He rolled his mat, too.', [5, 6, 7], 'hB'], ['And joins the two predicates.', [4], 'hA']],
       end: 'Two predicates joined with and make a compound predicate.' },
     { label: 'join them', title: 'Same subject? <em>Join</em> them.', text: 'Eli yawned. Eli fell asleep.',
-      steps: [['Both sentences are about Eli.', [0, 2], 'hA'], ['Keep the first Eli. Take away the second one.', [2], 'hA'], ['Put and between the predicates: Eli yawned and fell asleep.', [1, 3, 4], 'hB']],
+      steps: [['Both sentences are about Eli.', [0, 3], 'hA'], ['Keep the first Eli. Take away the second one.', [3], 'hA'], ['Put and between the predicates: Eli yawned and fell asleep.', [1, 4, 5], 'hB']],
       end: 'Same subject: say it once, then join the predicates with and.' },
     { label: 'whole predicate', title: 'The whole predicate has <em>both</em>.', text: 'Dov held the pole and laughed.',
       steps: [['The subject: Dov.', [0], 'hA'], ['What did Dov do? Held the pole and laughed.', [1, 2, 3, 4, 5], 'hB'], ['No comma before and here. It joins two predicates.', [4], 'hB']],
