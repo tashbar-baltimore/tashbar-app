@@ -131,7 +131,7 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 @media (max-width:600px){.clockwrap .clock{width:210px;height:210px}.tdig{font-size:40px}.tkeys .key{font-size:18px}}
 .tkeys .key{font:inherit;font-weight:800;border:0;border-radius:12px;background:#fff;box-shadow:0 3px 0 #d9c49c;cursor:pointer;color:#3a2400;font-size:22px;padding:8px 0}.tkeys .key.on{background:#2c6aad;color:#fff;box-shadow:0 3px 0 #1d4a7a}@media (max-width:600px){.tkeys .key{font-size:18px}}
 
-.ruler{width:100%;display:block;margin:6px 0}.rnum{cursor:pointer}.rnum:hover text{fill:#2c6aad}
+.ruler{width:100%;display:block;margin:6px 0}.rwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}@media (max-width:600px){.rwrap{max-width:calc(100vw - 44px)}.rwrap>svg.ruler{min-width:820px}}.rnum{cursor:pointer}.rnum:hover text{fill:#2c6aad}
 
 .partbox{display:flex;justify-content:center;margin:8px 0}.partbox .part{width:300px;max-width:80vw;height:auto}
 .partrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.partrow .card{padding:10px}.partrow .part{width:170px;height:auto}
