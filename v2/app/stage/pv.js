@@ -1036,6 +1036,31 @@
       };
       drawM(); return;
     }
+    if (it.kind === 'mul2') {   /* MULTIPLY BY 2 DIGITS, the standard way (Grade 5): it.a (2-4 digits) × it.b (2 digits). Row 1: a × the ones digit; row 2: a × the tens
+         (a 0 holds the ones place); then he adds the two rows. it._steps = row 1, row 2, the total. */
+      var mo = it.b % 10, mt = it.b - mo, mr = [it.a * mo, it.a * mt], mv = [], mi = 0, mbuf = '', mbad = false;
+      it._steps = [String(mr[0]), String(mr[1]), String(it.a * it.b)];
+      PV.show(sc, head + STAGE.say(it.say || ('Multiply ' + PV.fmt(it.a) + ' × ' + it.b + '.')) + (it.show || '') + '<div id="w"></div>');
+      var drawM = function () {
+        var line = function (t, cls, sign) { return '<div class="mrow ' + (cls || '') + '"><span class="ms">' + (sign || '') + '</span><span class="mn">' + t + '</span></div>'; };
+        var cell = function (k) { return mv[k] != null ? PV.fmt(mv[k]) : k === mi ? '<b class="tot">' + (mbuf ? PV.fmt(mbuf) : '?') + '</b>' : ''; };
+        var h = '<div class="areaw m2"><div class="mul2t">' + line(PV.fmt(it.a)) + line(String(it.b), 'mb', '×') +
+          line(cell(0), 'mp' + (mi === 0 ? ' cur' : '')) + line(cell(1), 'mp' + (mi === 1 ? ' cur' : ''), '+') + line(mi >= 2 ? cell(2) : '', 'mt' + (mi === 2 ? ' cur' : '')) + '</div>';
+        h += '<div class="arun">' + (mi === 0 ? PV.fmt(it.a) + ' × ' + mo + ' = ?' : mi === 1 ? PV.fmt(it.a) + ' × ' + mt + ' = ?' : PV.fmt(mv[0]) + ' + ' + PV.fmt(mv[1]) + ' = ?') + '</div>';
+        h += '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">' + (mi === 2 ? 'Check' : 'Write') + '</button></div></div>';
+        $('#w').innerHTML = h;
+        $$('[data-k]', $('#w')).forEach(function (bt) { bt.onclick = function () { var kk = bt.dataset.k;
+          if (kk === 'del') { mbuf = mbuf.slice(0, -1); drawM(); return; }
+          if (kk !== 'ck') { if (mbuf.length < 7) mbuf = (mbuf === '0' ? '' : mbuf) + kk; drawM(); return; }
+          if (!mbuf) { PV.info('Type a number first.'); return; }
+          var want = it._steps[mi], wh = mi === 0 ? PV.fmt(it.a) + ' × ' + mo + ' = ' + PV.fmt(+want) + '.' : mi === 1 ? PV.fmt(it.a) + ' × ' + mt + ' = ' + PV.fmt(+want) + ': the 0 holds the ones place.' : 'Add the rows: ' + PV.fmt(mv[0]) + ' + ' + PV.fmt(mv[1]) + ' = ' + PV.fmt(+want) + '.';
+          if (mbuf !== want && !quiet) { finish(false, +mbuf, bt, wh); return; }
+          if (mbuf !== want) mbad = true;
+          if (mi < 2) { mv[mi] = +want; mbuf = ''; mi++; STAGE.tone([[560 + 60 * mi, .05, .08, 'sine']]); drawM(); return; }
+          finish(!mbad && +mbuf === it.n, +mbuf, bt, it.why || wh); }; });
+      };
+      drawM(); return;
+    }
     if (it.kind === 'area2') {   /* THE AREA MODEL, 2 digits × 2 digits (Grade 4): it.a and it.b split into tens and ones; a 2 × 2 grid of four parts. He writes each part's
          product (tens × tens first), then adds the four. it._steps = the four products and the total. */
       var ga = [Math.floor(it.a / 10) * 10, it.a % 10].filter(function (x) { return x; }), gb = [Math.floor(it.b / 10) * 10, it.b % 10].filter(function (x) { return x; }), gp = [], gv = [], gi = 0, gbuf = '', gbad = false;
