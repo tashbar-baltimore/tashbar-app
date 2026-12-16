@@ -5,7 +5,7 @@ Every builder reads this page before building and checks its own work against ev
 Every reviewer adds a line here when it finds a kind of mistake that is not on the list yet (one line: the mistake, a real example, the check).
 
 ## Teaching (the costliest: a boy learns something false)
-1. **A rule that is not true.** "Long i at the end is always igh" (my, dry); "Most action words take -ance". Check: before writing any rule, list 5 common words that break it. If you find one, say "often", name the exception, or drop the rule.
+1. **A rule that is not true.** "Long i at the end is always igh" (my, dry); "Most action words take -ance"; "short vowel, then /s/: ss" (bus, yes, this); "short vowel, then /ch/: tch" (much, such, rich, which); "g before e says /j/" (get). Check: before writing any rule, list 5 common words that break it. If you find one, say "often", name the exception, or drop the rule.
 2. **A word called a "heart word" (learn by heart) that follows the rule.** Check: say the word by the rule; if it works, it is not a heart word.
 3. **A sort or tap where a word fits two bins, or a decoy that is also right** (carpet in two bins; "carefully" has ful in the middle; mole and roll rhyme). Check every word against every bin and every decoy against the question.
 4. **A blank that two words fit.** Check: try every other choice in the blank; the spoken sentence names the word first, like a spelling test.
