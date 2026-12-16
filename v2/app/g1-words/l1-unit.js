@@ -33,7 +33,7 @@
     cone: '/pics/ws-w-cone.webp', rope: '/pics/ws-w-rope.webp', cube: '/pics/px-cube.webp', bee: '/pics/kabc-pic-bee.webp', tree: '/pics/kabc-pic-tree.webp', leaf: '/pics/px-leaf.webp', peach: '/pics/px-peach.webp',
     eagle: '/pics/bald-eagle-head-side.webp', boat: '/pics/kabc-pic-boat.webp', goat: '/pics/kabc-pic-goat.webp', coat: '/pics/px-coat.webp', toast: '/pics/px-toast.webp', light: '/pics/px-light.webp',
     spider: '/pics/garden-spider.webp', car: '/pics/kabc-pic-car.webp', star: '/pics/kabc-pic-star.webp', scarf: '/pics/knitted-striped-scarf.webp', torch: '/pics/px-torch.webp', fort: '/pics/px-fort.webp',
-    sheep: '/pics/flock-of-sheep-desert.webp', shoe: '/pics/brown-suede-lace-up-shoe.webp', chess: '/pics/chess-pieces-on-board.webp', chicks: '/pics/yellow-chicks-eggshells.webp',
+    sheep: '/pics/sheep-close-up.webp', shoe: '/pics/brown-suede-lace-up-shoe.webp', chess: '/pics/chess-pieces-on-board.webp', chicks: '/pics/yellow-chicks-eggshells.webp',
     truck: '/pics/kabc-pic-truck.webp', tub: '/pics/ws-w-tub.webp', hut: '/pics/ws-w-hut.webp', cub: '/pics/ws-w-cub.webp', plum: '/pics/ws-w-plum.webp', umbrella: '/pics/kabc-pic-umbrella.webp'
   };
   var src = function (w) { return PIC[w]; };   /* written out in full above, so the 2.0 build copies every picture */
