@@ -32,3 +32,18 @@ Rule 12, every counted question with 2 choices fixed (32 in 26 lessons):
 - Left as they are: "Who's right?" (two people); the `pairs` kind (he pairs every counter first, and the odd/even buttons open only when one or none is left; FIX2 seat: say if this counts).
 
 Rule 13: the math pages use the shared stage (Andika), nothing set here.
+
+## Level 3 grammar, g3-1 to g3-15 (seat 3L2, session_01BjE2DdT899YcWXEPcMi1ob, 2026-12-16)
+
+Rule 12, all 105 counted picks with 2 choices now have 3 (never a second right one):
+- What is missing? third choice "Nothing: it is whole". End marks for tell/ask (g3-2, g3-3, g3-4): third choice ",".
+- Command or fragment: third "a question (it asks)". Command or exclamation: third "a question" (every line ends with !).
+- Sentence or fragment / What is it?: third "a question". Which part is the fragment? (g3-9, g3-10): third "Both are whole."
+- One predicate or two: third "no predicate at all". Simple or compound: third "a fragment".
+- Does it need a comma? now "yes, before the joining word" / "yes, just after the joining word" / "no comma".
+- One-off picks (hooks, joins, which one asks): a third sentence that is a known slip (a comma splice, "Abba knows who ate the cake").
+- Sorts into two bins left as they are (he places 4 cards), as in g4.
+
+Rule 14: every opening has `hook.pair` (two examples side by side) and `hook.point`; titles are short labels; every sentence starts with a capital (home lines, "The word is ..." whys). focus.py flags nothing in g3 but the g3-3 capital-fixing items it skips.
+Also: teach-step highlights now count commas and periods as tokens (g3-9, g3-11, g3-13, g3-14 pointed one word off); every "pick one" big step lists its other right sentences in `alt`.
+

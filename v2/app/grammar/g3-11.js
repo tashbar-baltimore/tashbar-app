@@ -8,15 +8,16 @@
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
 var TP = 'Tap every word of the whole predicate.', JN = 'Join them into one sentence. Build it.', WJ = 'Which joins them right?';
-var OM = ['just one predicate', 'two predicates'];
+var OM = ['just one predicate', 'two predicates', 'no predicate at all'];
 GRU({
   id: 'gr-g3-11', code: 'GRAM.L03.09', game: { game: 'switch-yard', skill: 'GRAM.L03.09' },
   alt: { 'We cheered and ate cupcakes.': ['We clapped and ate cupcakes.', 'We sang and ate cupcakes.'] },
   skill: 'I can join two predicates with and.',
   builds: 'Level 3, Lesson 10: predicates',
   photos: [['/pics/g2-camp-c1p3.webp', 'Shmuli kneels by a blue backpack and packs a flashlight and a sleeping bag while Eli hugs his blanket'], ['/pics/g2-camp-c2p1.webp', 'Eli giggles under a flopped tent while Dov and Shmuli hold up the poles'], ['/pics/g2-camp-c2p3.webp', 'Dov, Eli and Shmuli laugh and eat cupcakes in the glowing tent']],
-  hook: { label: 'Too many Elis', title: 'Shmuli\'s note says Eli again and again!',
+  hook: { label: 'Too many Elis', title: 'Say it <em>once</em>',
     pic: '/pics/g2-camp-cover.webp', alt: 'Shmuli, Eli and Dov lie in a glowing orange tent at dusk holding cupcakes, with a lantern hanging above',
+    pair: [{ text: '<b>Eli yawned. Eli fell asleep.</b>' }, { text: '<b>Eli yawned and fell asleep.</b>' }], point: 'Same subject? Say it once. Join the two predicates with and.',
     lines: ['<b>Eli yawned. Eli rubbed his eyes. Eli fell asleep.</b>', 'Eli, Eli, Eli!', 'Can we say Eli only once?'] },
   hookb: P('Which says Eli only once?', sh('Eli yawned. Eli fell asleep.'), ['Eli yawned and fell asleep.', 'Eli yawned, Eli fell asleep.', 'Eli yawned. Eli fell asleep.'], 0, 'One Eli, two things he did: <b>Eli yawned and fell asleep.</b>', { pay: 'Much better!' }),
   warm: [
@@ -68,7 +69,7 @@ GRU({
   big: { label: 'Shmuli\'s campout note', pic: '/pics/g2-camp-c2p1.webp', alt: 'Eli is stuck giggling under a flopped tent while Dov and Shmuli hold up the poles in the backyard',
     lines: ['<b>Shmuli\'s note</b> says each name two times.', 'Join each pair. Say the name once.'],
     steps: [
-      P('Which pair has the same subject?', sh('Dov held a pole. Shmuli held a pole.<br>Eli giggled. Eli crawled out.'), ['the Dov and Shmuli pair', 'the Eli pair'], 1, 'Both Eli sentences have the same subject, Eli. Join their predicates.', { pay: 'Right!' }),
+      P('Which pair has the same subject?', sh('Dov held a pole. Shmuli held a pole.<br>Eli giggled. Eli crawled out.'), ['the Dov and Shmuli pair', 'the Eli pair', 'neither pair'], 1, 'Both Eli sentences have the same subject, Eli. Join their predicates.', { pay: 'Right!' }),
       B('Eli giggled and crawled out.', JN, 'One Eli: <b>Eli giggled and crawled out.</b>', ['Eli'], { from: 'Eli giggled. Eli crawled out.', to: 'Eli giggled and crawled out.', show: sh('Eli giggled. Eli crawled out.') }),
       B('The tent shook and flopped down.', JN, 'One tent: <b>The tent shook and flopped down.</b>', ['tent'], { from: 'The tent shook. The tent flopped down.', to: 'The tent shook and flopped down.', show: sh('The tent shook. The tent flopped down.') }),
       B('Abba came over and fixed it.', JN, 'One Abba: <b>Abba came over and fixed it.</b>', ['Abba'], { from: 'Abba came over. Abba fixed it.', to: 'Abba came over and fixed it.', show: sh('Abba came over. Abba fixed it.') }),
@@ -98,5 +99,5 @@ GRU({
     B('The sun came up and shone.', JN, 'One sun: <b>The sun came up and shone.</b>', ['sun'], { show: sh('The sun came up. The sun shone.') })
   ],
   done: { say: 'I can join two predicates!', pic: '/pics/g2-camp-c2p3.webp', alt: 'Dov, Eli and Shmuli sit in the glowing tent laughing and eating cupcakes by flashlight',
-    made: 'Shmuli\'s campout note, joined', home: 'tell two things you did this morning in one sentence. Use and.' }
+    made: 'Shmuli\'s campout note, joined', home: 'Tell two things you did this morning in one sentence. Use and.' }
 });

@@ -6,7 +6,7 @@
    so marks never tell sentence from fragment (both have them); joins never add a word, so the fix is the join itself.
    Builds on: Level 3, Lessons 7-8 (subjects) and Level 3, Lesson 1. Engine: gr-unit.js. Story: Zeidy's barn party (g1-barn pages). Seat 3L2. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
-var SF = ['A whole sentence', 'A fragment'], SF2 = ['a sentence', 'a fragment'];
+var SF = ['A whole sentence', 'A fragment'], SF2 = ['a sentence', 'a fragment', 'a question'];
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
 var WF = 'Which part is the fragment?', JN = 'Join the fragment to its sentence. Build it.';
 GRU({
@@ -15,8 +15,9 @@ GRU({
   skill: 'I can fix a fragment by joining it to a sentence.',
   builds: 'Level 3, Lesson 8: multiword subjects',
   photos: [['/pics/g1-barn-p1.webp', 'Zeidy ties a string of lights to a tree while a donkey in a party hat looks on'], ['/pics/g1-barn-p6.webp', 'Shmuli and Eli kneel in the hay as Zeidy holds up a lantern by a mother goat and her baby'], ['/pics/g1-barn-p4.webp', 'Zeidy points into the open barn while Shmuli and Eli look nervous']],
-  hook: { label: 'A broken note', title: 'Eli wrote a note. Something broke off!',
+  hook: { label: 'A broken note', title: 'A piece <em>broke off</em>',
     pic: '/pics/g1-barn-p6.webp', alt: 'Shmuli and Eli kneel in the hay with wide eyes as Zeidy holds up a lantern by a mother goat and her new baby',
+    pair: [{ text: '<b>We saw a baby goat. In the hay.</b>' }, { text: '<b>We saw a baby goat in the hay.</b>' }], point: 'In the hay. is a fragment. Join it to the sentence next to it.',
     lines: ['<b>We saw a baby goat. In the hay.</b>', 'In the hay. Who? What happened?', 'It broke off the sentence before it.'] },
   hookb: P('How can Eli fix it?', sh('We saw a baby goat. In the hay.'), ['Join them: We saw a baby goat in the hay.', 'Take away the first sentence. Keep In the hay.', 'Add a question mark after hay.'], 0, 'In the hay belongs to the sentence before it. Join them.', { pay: 'Fixed!' }),
   warm: [
@@ -35,16 +36,16 @@ GRU({
       end: 'A fragment often belongs to the sentence next to it. Join them.' }
   ],
   we: [
-    P(WF, sh('Zeidy hung the lights. On the tree.'), ['Zeidy hung the lights.', 'On the tree.'], 1, 'On the tree. Who? What happened? It does not say. A fragment.', { hint: 'Which part does not tell who?' }),
+    P(WF, sh('Zeidy hung the lights. On the tree.'), ['Zeidy hung the lights.', 'On the tree.', 'Both are whole.'], 1, 'On the tree. Who? What happened? It does not say. A fragment.', { hint: 'Which part does not tell who?' }),
     B('Zeidy hung the lights on the tree.', JN, 'Join them: <b>Zeidy hung the lights on the tree.</b>', ['.'], { show: sh('Zeidy hung the lights. On the tree.'), hint: 'Where did he hang them?' }),
     W('Sentence or fragment? Who\'s right?', sh('Ran to the barn.'), ['Dovid', 'A fragment. It does not say who ran.'], ['Avi', 'A sentence. It tells us what happened at the barn.'], 0, 'Who ran? It does not say. It is a fragment.', { hint: 'Who ran?', pay: 'Dovid is right!' }),
     So('Sort them.', SF, [['The donkey ate.', 0], ['With his hat on.', 1], ['After the party.', 1], ['Abba waved.', 0]], 'A whole sentence tells who and what happened: <b>The donkey ate. Abba waved.</b>', { hint: 'Who? What happened?' })
   ],
   levels: ['Level 1: find the fragment', 'Level 2: join it', 'Level 3: fix the note'],
   L1: [
-    P(WF, sh('We ate sweet yellow corn. At the table.'), ['We ate sweet yellow corn.', 'At the table.'], 1, 'At the table. Who? What happened? It does not say.'),
-    P(WF, sh('Up the path. We ran as fast as we could.'), ['Up the path.', 'We ran as fast as we could.'], 0, 'Up the path. Who? What happened? It does not say.'),
-    P(WF, sh('The two little goats slept. By their mother.'), ['The two little goats slept.', 'By their mother.'], 1, 'By their mother. Who? What happened? It does not say.'),
+    P(WF, sh('We ate sweet yellow corn. At the table.'), ['We ate sweet yellow corn.', 'At the table.', 'Both are whole.'], 1, 'At the table. Who? What happened? It does not say.'),
+    P(WF, sh('Up the path. We ran as fast as we could.'), ['Up the path.', 'We ran as fast as we could.', 'Both are whole.'], 0, 'Up the path. Who? What happened? It does not say.'),
+    P(WF, sh('The two little goats slept. By their mother.'), ['The two little goats slept.', 'By their mother.', 'Both are whole.'], 1, 'By their mother. Who? What happened? It does not say.'),
     P('Sentence or fragment?', sh('With jam on top.'), SF2, 1, 'Who? What happened? It does not say. A fragment.'),
     P('Sentence or fragment?', sh('The lantern swung.'), SF2, 0, 'What? The lantern. What happened? Swung. A whole sentence.'),
     So('Sort them.', SF, [['Under the table.', 1], ['Hop hid.', 0], ['The lights blinked.', 0], ['By the old gate.', 1]], 'Fragments do not tell who and what happened: <b>Under the table. By the old gate.</b>')
@@ -84,19 +85,19 @@ GRU({
     P('Which is the subject?', sh('Is the barn warm?'), ['the barn', 'warm', 'is the barn'], 0, 'Tell it: The barn is warm. The subject is <b>the barn</b>.')
   ],
   check: [
-    P(WF, sh('Little Hop ran off fast. Into the corn.'), ['Little Hop ran off fast.', 'Into the corn.'], 1, 'Into the corn. Who? What happened? It does not say.'),
+    P(WF, sh('Little Hop ran off fast. Into the corn.'), ['Little Hop ran off fast.', 'Into the corn.', 'Both are whole.'], 1, 'Into the corn. Who? What happened? It does not say.'),
     P('Sentence or fragment?', sh('Near the big tree.'), SF2, 1, 'Who? What happened? It does not say. A fragment.'),
     P('Sentence or fragment?', sh('The hens clucked.'), SF2, 0, 'Who? The hens. What happened? Clucked. A whole sentence.'),
     B('Eli sat on the fence.', JN, 'Join them: <b>Eli sat on the fence.</b>', ['.'], { show: sh('Eli sat. On the fence.') }),
     So('Sort them.', SF, [['The goat yawned.', 0], ['In the warm hay.', 1], ['Before dinner.', 1], ['Zeidy sang.', 0]], 'Fragments do not tell who and what happened: <b>In the warm hay. Before dinner.</b>'),
     P('Which fixes it?', sh('We drank cider. With Zeidy.'), ['We drank cider. With, Zeidy.', 'We drank. Cider with Zeidy.', 'We drank cider with Zeidy.'], 2, 'Join them: <b>We drank cider with Zeidy.</b>'),
     W('Sentence or fragment? Who\'s right?', sh('Fed the hungry hens.'), ['Dovid', 'A sentence. It tells us what happened to the hens.'], ['Avi', 'A fragment. It does not say who fed them.'], 1, 'Who fed them? It does not say. A fragment.'),
-    P(WF, sh('Under the moon. We walked home.'), ['Under the moon.', 'We walked home.'], 0, 'Under the moon. Who? What happened? It does not say.'),
+    P(WF, sh('Under the moon. We walked home.'), ['Under the moon.', 'We walked home.', 'Both are whole.'], 0, 'Under the moon. Who? What happened? It does not say.'),
     B('The donkey slept by the door.', JN, 'Join them: <b>The donkey slept by the door.</b>', ['.'], { show: sh('The donkey slept. By the door.') }),
     P('Which part is a fragment?', sh('We packed up our bags. Said goodbye to Zeidy. Then we all left for home.'), ['We packed up our bags.', 'Said goodbye to Zeidy.', 'Then we all left for home.'], 1, 'Said goodbye to Zeidy. Who said it? It does not say.'),
     P('Which fixes it?', sh('Shmuli waved. From the car.'), ['Shmuli waved from the car.', 'Shmuli. Waved from the car.', 'Shmuli waved. From, the car.'], 0, 'Join them: <b>Shmuli waved from the car.</b>'),
     B('Abba drove us home at night.', JN, 'Join them: <b>Abba drove us home at night.</b>', ['.'], { show: sh('Abba drove us home. At night.') })
   ],
   done: { say: 'I can fix fragments!', pic: '/pics/g1-barn-p1.webp', alt: 'Zeidy ties a string of lights to a tree while a donkey in a party hat looks on',
-    made: 'Eli\'s note, all joined', home: 'write two sentences about your day. Check: does each one tell who and what happened?' }
+    made: 'Eli\'s note, all joined', home: 'Write two sentences about your day. Check: does each one tell who and what happened?' }
 });

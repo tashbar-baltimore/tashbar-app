@@ -48,3 +48,6 @@ After C: Level 1 has every book 1.2 skill. Books 1.3/1.4 wait on smaller copies.
 ## Open problems / waits on
 - Books 1.3, 1.4, Kindergarten Student 1, Preschool Math: too big to download (sources/math-her-books.md); build from 1.2 and the 10-20 book first.
 - The Builders' Yard has no Level 1 rungs (waits on seat 2G, quiet).
+
+- 2026-12-16: Lesson 17 tenml (10 more and 10 less, MATH.PV.L02.03, g1-ding p2/p5/p7, hchart seq j ±10 with `line`; Builders' Yard) built: Done at 1366 and 390 with misses, 0 fails. First lesson of batch E; queue E only after L1-MATH-D passes. Next for E: Level 1 'add tens to a two-digit number' or 'subtract tens' (book order), then Level K.
+- 2026-12-16: Lesson 18 takt (take away tens, MATH.OPS.L02.11, g1-pita p1/p6/p8, trays then hchart jumps up need = tens; Builders' Yard) built: Done at 1366 and 390 with misses, 0 fails. Batch E so far: tenml, takt. Next for E: balance scale true or false (MATH.OPS.L02.08), story problems within 20 (MATH.OPS.L02.09).

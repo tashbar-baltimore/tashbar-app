@@ -1,0 +1,15 @@
+{
+ "id": "FIX2-MATH",
+ "batch": "FIX2-MATH re-review (rule 12: no counted question with 2 choices; 32 items in 26 lessons of math Levels 2-5; commit d56b0388)",
+ "reviewer": "independent (did not build it): session_011aBuQrtDwMPFHzC3muQnsj, seat REV3",
+ "date": "2026-12-16",
+ "kind": "re-review of one fix across lessons; the lessons keep their earlier full reviews (this file has no per-lesson scores on purpose, so it does not replace them)",
+ "how": "Read every changed line of the commit. New helpers: PV.oe(n) (right: the pairs and the parity; decoys: parity flipped, pairs miscounted; never equal to each other or true) and PV.oeAll(want, must, lo, hi) (6 cards, 2-3 of the wanted kind, the key taken from the cards themselves). Worked each changed item from its own numbers: add2 (47 < 80), add4 (245 > 178), frac1 bigger (one 1/a is bigger than one 1/(a+1); 'Same size' never right), geo1 (2 unequal parts), len2 (cm smaller), num1/num2 (o10 even; 9 > 6 counters), pv1 (ab, ba and the double digit are always 3 different numbers; the key is the max), pv3 (85), share0 fair (the uneven plate really holds q + 1) and can (left over = n mod k; the two 'No' counts differ), time1 (short hand), times0 (the short plate holds g - 1), div1 (sharing or groups; 'Putting groups together' never right), est2 (too big when the answer is over the estimate), frac3b (n/d more when n x b > a x d; every d is a multiple of b, so a x d / b is whole), frac3c, frac3e, meas3a (Same area when the counts are equal; area counts the gaps), pat1 (digit sums 10 and 11 for the non-9s list, the decoy is never 9), times1/times4 (must cards match their kind: 17, 37 odd, 64 even), word3 (20 - 3 = 17 > 15), add5 (off by 9,000 or 90,000), sub5 (the answer off by 10, 100 or 1,000; never 0 or less), div6b (q +/- 1 or 10), eq6 (n too big when the guess is over n). Played all 26 with v2/tests/g2-math-pv.js: 52 OK, 0 FAIL (Done at 1366 and at 390 with misses).",
+ "verdict": "Pass, with one decoy to change in g3-math/frac3e",
+ "wrong": [],
+ "results": {
+  "pass": ["g2-math/add2", "g2-math/add4", "g2-math/frac1", "g2-math/geo1", "g2-math/len2", "g2-math/num1", "g2-math/num2", "g2-math/pv1", "g2-math/pv3", "g2-math/share0", "g2-math/time1", "g2-math/times0", "g3-math/div1", "g3-math/est2", "g3-math/frac3b", "g3-math/frac3c", "g3-math/meas3a", "g3-math/pat1", "g3-math/times1", "g3-math/times4", "g3-math/word3", "g4-math/add5", "g4-math/sub5", "g5-math/div6b", "g5-math/eq6"],
+  "change": {"g3-math/frac3e": "Avi's cut (strip 3-1-1-1): 'No, one part is smaller' can be read as true, since there are smaller parts (three of them). Make the third choice plainly false, e.g. 'No, it has 3 parts' or 'Yes, 4 fair parts' plus 'No, it has 5 parts' (MISTAKES 3: a decoy that is also right)."}
+ },
+ "notes": ["The 'Yes' choice of every keep:true Yes / too big / too small item comes up about a third to a half of the time (MISTAKES 3d); its place is fixed, the answer is not.", "The pairs kind (he pairs every counter first; odd or even opens after) is left at 2 buttons: it counts as a build, not a pick (my view; the FIX2 seat decides)."]
+}
