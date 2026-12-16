@@ -22,7 +22,7 @@ GRU({
     lines: ['Zeidy sees the flat cake.', 'He laughs: <b>What a funny cake this is!</b>', 'Today: exclamations.'] },
   hookb: P('How does Zeidy feel?', sh('What a funny cake this is!'), ['very calm and very quiet', 'full of strong feeling', 'sleepy'], 1, 'He laughs out loud. Strong feeling ends with an exclamation mark.', { pay: 'You felt it!' }),
   warm: [
-    P('Command or fragment?', sh('Rinse the bowl.'), ['a command (do it now)', 'a fragment (no who)', 'a question (it asks)'], 0, 'It tells you to do it now. It is a command.'),
+    P('What is it?', sh('Rinse the bowl.'), ['a command (do it now)', 'a fragment (no who)', 'a question (it asks)'], 0, 'It tells you to do it now. It is a command.'),
     W('Who is the subject? Who\'s right?', sh('Please close the door.'), ['Chaim', 'The subject is you. It is hidden.'], ['Dovid', 'The subject is the door. It gets closed.'], 0, 'Who should close it? <b>You</b>. The door is what you close.')
   ],
   teach: [
@@ -40,7 +40,7 @@ GRU({
     P(WM, ctx('Shmuli shouts with joy:', 'Zeidy is here'), EM3, 2, 'Shmuli shouts with joy. Strong feeling: <b>Zeidy is here!</b>', { hint: 'How does Shmuli say it?' }),
     W('Which end mark? Who\'s right?', ctx('Abba says it calmly:', 'The oven is hot'), ['Dovid', 'An exclamation mark. Ovens are hot!'], ['Avi', 'A period. Abba says it calmly.'], 1, 'Abba says it calmly. A calm statement ends with a period.', { hint: 'How does Abba say it?', pay: 'Avi is right!' }),
     B('How big the cake is!', BE, 'The word <b>is</b> goes at the end, then the exclamation mark: <b>How big the cake is!</b>', ['?'], { show: tell('Eli is amazed. He is not asking. Show strong feeling.'), hint: 'Put is at the end.' }),
-    P('Which one is an exclamation? The end marks are hidden.', '', ['How fast is Hop', 'How fast Hop is', 'Hop is in the hall'], 1, '<b>How fast Hop is!</b> shows feeling. <b>How fast is Hop?</b> asks.', { hint: 'Where is the word is?' })
+    P('Which one is an exclamation? The end marks are hidden.', '', ['How fast is Hop', 'How fast Hop is', 'Is Hop in the hall'], 1, '<b>How fast Hop is!</b> shows feeling. <b>How fast is Hop?</b> asks.', { hint: 'Where is the word is?' })
   ],
   levels: ['Level 1: which end mark?', 'Level 2: ask or feel?', 'Level 3: all four kinds'],
   L1: [
@@ -52,9 +52,9 @@ GRU({
     W('Which end mark? Who\'s right?', ctx('Shmuli gasps:', 'Hop is on the table'), ['Naftali', 'An exclamation mark. Shmuli gasps.'], ['Chaim', 'A question mark. It has the word is.'], 0, 'A gasp is strong feeling: <b>Hop is on the table!</b> It does not ask.')
   ],
   L2: [
-    P('Which one is an exclamation? The end marks are hidden.', '', ['How tall the cake is', 'How tall is the cake', 'The cake is tall'], 0, 'The word <b>is</b> at the end and strong feeling: <b>How tall the cake is!</b>'),
+    P('Which one is an exclamation? The end marks are hidden.', '', ['How tall the cake is', 'How tall is the cake', 'Is the cake tall'], 0, 'The word <b>is</b> at the end and strong feeling: <b>How tall the cake is!</b>'),
     P('Which one asks? The end marks are hidden.', '', ['How soft the bun is', 'The bun is soft', 'How soft is the bun'], 2, 'The word <b>is</b> before the bun: it asks. <b>How soft is the bun?</b>'),
-    P('Which one is an exclamation? The end marks are hidden.', '', ['What is in the bowl', 'What a big mess this is', 'The big bowl is empty now'], 1, '<b>What a big mess this is!</b> shows strong feeling.'),
+    P('Which one is an exclamation? The end marks are hidden.', '', ['What is in the bowl', 'What a big mess this is', 'Is the big bowl empty now'], 1, '<b>What a big mess this is!</b> shows strong feeling.'),
     So('Sort: question or exclamation?', QE, [['How sweet is it', 0], ['How sweet it is', 1], ['How fast Hop runs', 1], ['How fast does Hop run', 0]], 'Questions put the helper word before the subject: <b>is it, does Hop</b>.'),
     P('Which one shows strong feeling? The end marks are hidden.', '', ['Oh no, we made a huge mess', 'We used two big blue bowls', 'We will clean up'], 0, '<b>Oh no, we made a huge mess!</b> shows strong feeling.'),
     W('What kind is it? The end mark is hidden.', sh('How hot the oven is'), ['Dovid', 'A question. It starts with the word How.'], ['Avi', 'An exclamation. It shows strong feeling.'], 1, 'The word <b>is</b> comes at the end. It shows feeling. It does not ask: How hot the oven is!')
@@ -81,7 +81,7 @@ GRU({
     why: 'Zeidy laughed with joy. Strong feeling: <b>What a funny cake this is!</b>', pay: 'Sharp eyes!',
     fix: B('What a funny cake this is!', 'Fix it. Build it.', 'Strong feeling: an exclamation mark.', ['.']) },
   mixed: [
-    P('Command or fragment?', sh('Fill the cup.'), ['a command (do it now)', 'a fragment (no who)', 'a question (it asks)'], 0, 'It tells you to do it now. It is a command.'),
+    P('What is it?', sh('Can you fill the cup?'), ['a command (do it now)', 'a fragment (no who)', 'a question (it asks)'], 2, 'It asks you something. It ends with a question mark. A question.'),
     P('Which line is written right?', '', ['Eli and I sang.', 'Eli and i sang.', 'eli and I sang.'], 0, 'A capital name and a capital <b>I</b>: <b>Eli and I sang.</b>'),
     P('Which question matches?', sh('Zeidy is hungry.'), ['Zeidy is hungry?', 'Is Zeidy hungry?', 'Hungry is Zeidy?'], 1, 'Move <b>is</b> to the front: <b>Is Zeidy hungry?</b>')
   ],
@@ -89,7 +89,7 @@ GRU({
     P(WM, ctx('Eli cheers:', 'Our cake won first prize'), EM3, 2, 'Eli cheers. Strong feeling: an exclamation mark.'),
     P(WM, ctx('Abba says it calmly:', 'The plates are in the sink'), EM3, 0, 'Abba says it calmly. A period.'),
     P(WM, ctx('Shmuli asks:', 'Where is the frosting'), EM3, 1, 'Shmuli asks. A question mark.'),
-    P('Which one is an exclamation? The end marks are hidden.', '', ['How long is the line', 'The line is long', 'How long the line is'], 2, 'The word <b>is</b> at the end and strong feeling: <b>How long the line is!</b>'),
+    P('Which one is an exclamation? The end marks are hidden.', '', ['How long is the line', 'Is the line long', 'How long the line is'], 2, 'The word <b>is</b> at the end and strong feeling: <b>How long the line is!</b>'),
     So('Sort: question or exclamation?', QE, [['How big is Hop', 0], ['How big Hop is', 1], ['How warm the bun is', 1], ['How warm is the bun', 0]], 'Questions put <b>is</b> before the subject.'),
     W('Which end mark? Who\'s right?', ctx('Zeidy laughs out loud:', 'That bunny is so silly'), ['Avi', 'A period. It just tells us about the bunny.'], ['Naftali', 'An exclamation mark. Zeidy laughs out loud.'], 1, 'Zeidy laughs out loud. Strong feeling: an exclamation mark.'),
     B('How sweet this jam is!', BE, 'The word <b>is</b> at the end, then the exclamation mark: <b>How sweet this jam is!</b>', ['?'], { show: tell('Eli loves the jam. Show strong feeling.') }),

@@ -80,7 +80,7 @@ GRU({
     fix: B('Then Eli and I ate cake.', FX, 'A capital for the name: <b>Then Eli and I ate cake.</b>', ['eli']) },
   mixed: [
     P('Which question matches?', sh('Hop is sleepy.'), ['Hop is sleepy?', 'Is Hop sleepy?', 'Sleepy is Hop?'], 1, 'Move <b>is</b> to the front: <b>Is Hop sleepy?</b>'),
-    P('What is missing?', sh('Licked the bowl clean.'), MS3, 0, 'Who licked it? It does not say. Add a subject.'),
+    P('What is missing?', sh('Hop licked the bowl clean.'), MS3, 2, 'Who? <b>Hop</b>. What happened? <b>Licked the bowl clean</b>. It is whole.'),
     W('Who joined them right?', '<p class="spsent">Abba smiled.<br>Zeidy smiled.</p>', ['Chaim', 'Abba and Zeidy smiled.'], ['Naftali', 'Abba smiled and Zeidy.'], 0, 'Join the subjects: <b>Abba and Zeidy smiled.</b>')
   ],
   check: [

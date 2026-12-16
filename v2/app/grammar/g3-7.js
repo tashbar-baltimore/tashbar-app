@@ -22,7 +22,7 @@ GRU({
     lines: ['<b>Zeidy tied the lights to the tree.</b>', 'Who is this sentence about?', 'That part has a name: the subject.'] },
   hookb: P('Who is the sentence about?', sh('Zeidy tied the lights to the tree.'), ['the lights', 'the tree', 'Zeidy'], 2, 'Who tied the lights? Zeidy. The sentence is about him.', { pay: 'You found it!' }),
   warm: [
-    P('Sentence or fragment?', sh('Ran down the path.'), ['a whole sentence', 'a fragment', 'a question'], 1, 'Who ran? It does not say. A fragment.'),
+    P('What is it?', sh('Ran down the path.'), ['a whole sentence', 'a fragment', 'a question'], 1, 'Who ran? It does not say. A fragment.'),
     So('Sort the parts.', MS, [['the donkey', 0], ['wore a hat', 1], ['Abba', 0], ['ran to the farm', 1]], 'Who or what: <b>the donkey, Abba</b>. What happened: <b>wore a hat, ran to the farm</b>.')
   ],
   teach: [
@@ -82,7 +82,7 @@ GRU({
     fix: T('The baby goat drank milk.', ['The', 'baby', 'goat'], 'Fix it. Tap every word of the subject.', 'Who drank? <b>The baby goat</b>.') },
   mixed: [
     P('Which end mark fits?', '<p class="spsent">Eli shouts in fear:<br><b>Watch out for the donkey</b></p>', ['.', '?', '!'], 2, 'He shouts in fear. A strong command: an exclamation mark.'),
-    P('Command or exclamation?', sh('How warm the hay is!'), ['a command', 'an exclamation', 'a question'], 1, 'It tells no one to do anything. It shows feeling.'),
+    P('What is it?', sh('How warm is the hay?'), ['a command', 'an exclamation', 'a question'], 2, 'The word <b>is</b> comes before <b>the hay</b>, and it ends with a question mark: a question.'),
     P('Which question matches?', sh('The goats are hungry.'), ['Are the goats hungry?', 'The goats are hungry?', 'Hungry are the goats?'], 0, 'Move <b>are</b> to the front: <b>Are the goats hungry?</b>')
   ],
   check: [
