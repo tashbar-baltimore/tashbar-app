@@ -19,7 +19,7 @@ SENT: {
  polar: 'A ___ bear lives in the cold north.', dollar: 'I gave a ___ to tzedakah.', collar: 'Fold your shirt ___ down.', cellar: 'We keep jars in the ___.'
 },
 CLUE: { grocer: 'a person who sells food', odor: 'a smell', anchor: 'a heavy hook that holds a ship still', polar: 'near the North or South Pole', cellar: 'a room under the house', collar: 'the part of a shirt around your neck' },
-RHY: [ ['stranger', ['danger', 'manger'], ['dinner', 'actor']], ['factor', ['actor', 'tractor'], ['fact', 'cellar']], ['holler', ['dollar', 'collar'], ['hollow', 'winter']], ['madder', ['ladder', 'adder'], ['meadow', 'odor']], ['printer', ['winter', 'splinter'], ['print', 'polar']] ],
+RHY: [ ['stranger', ['danger', 'ranger'], ['dinner', 'actor']], ['factor', ['actor', 'tractor'], ['fact', 'cellar']], ['holler', ['dollar', 'collar'], ['hollow', 'winter']], ['madder', ['ladder', 'adder'], ['meadow', 'odor']], ['printer', ['winter', 'splinter'], ['print', 'polar']] ],
 warm: [ ['croak', 'Frogs croak at night.'], ['speed', 'Don’t speed!'] ],
 review: [ ['paper', 'Write on the paper.'], ['blossom', 'The trees blossom.'] ],
 heart: [ ['sugar', 'Add some sugar.'], ['color', 'What color is it?'], ['answer', 'I know the answer.'] ],

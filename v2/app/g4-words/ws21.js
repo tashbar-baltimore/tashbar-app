@@ -19,10 +19,10 @@ CLUE: { fossil: 'a shape of a long-ago animal in stone', traffic: 'many cars on 
 RHY: [ ['drummer', ['summer', 'plumber'], ['swimmer', 'basket']], ['soggy', ['foggy', 'froggy'], ['saggy', 'napkin']], ['scanner', ['planner', 'manner'], ['sooner', 'fossil']], ['hollow', ['swallow', 'follow'], ['hallway', 'plastic']], ['fantastic', ['plastic', 'elastic'], ['fanatic', 'basket']] ],
 warm: [ ['caught', 'Eli caught the ball.'], ['small', 'A mouse is small.'] ],
 review: [ ['skipping', 'We went skipping.'], ['enjoy', 'I enjoy learning.'] ],
-heart: [ ['until', 'Wait until I come.'], ['button', 'Push the button.'], ['rabbit', 'A rabbit hopped by.'] ],
+heart: [ ['busy', 'The shop is busy.'], ['been', 'I have been there.'], ['does', 'He does his work.'] ],
 sortSay: 'Sort by the middle letters.', sortHint: 'Clap it. One sound or two in the middle?',
 hook: { label: 'Spring', title: 'The trees <em>blossom</em> after a cold winter.', pic: '/pics/blossoming-tree-on-hill.webp', alt: 'A tree covered with pale pink flowers on a green hill',
- lines: ['Summer is coming soon!', 'blos · som. sum · mer. Clap each part.', 'Short vowel, then a double letter: sum · mer.'] },
+ lines: ['Summer is coming soon!', 'blos · som. sum · mer. Clap each part.', 'Here a short vowel, then a double letter: sum · mer.'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We go to camp in the ___.</p>', opts: ['sumer', 'summer'], right: 1, n: 'summer',
  why: 'sum · mer: the first part ends with m. <b>summer</b>.', pay: 'sum · mer!' },
 teach: [

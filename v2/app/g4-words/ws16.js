@@ -29,7 +29,7 @@ hook: { label: 'Baking', title: 'Mendy and Yossi were <em>baking</em> cookies.',
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The bunny was ___ in the grass.</p>', opts: ['hoping', 'hopping'], right: 1, n: 'hopping',
  why: 'hop has a short o, so double the p: <b>hopping</b>. hoping means wishing!', pay: 'Short vowel: double it!' },
 teach: [
- { label: 'double', title: 'Watch me spell <em>skipping</em>.', parts: ['skip', 'p', 'ing'], notes: ['The base word: <b>skip</b>. Short i, one p.', 'Short vowel, one consonant? Double it. Add another <b>p</b>.', 'Add <b>ing</b>.'], end: 'skip + p + ing: skipping.' },
+ { label: 'double', title: 'Watch me spell <em>skipping</em>.', parts: ['skip', 'p', 'ing'], notes: ['The base word: <b>skip</b>. Short i, one p.', 'Short vowel, one consonant? Double it (but never x or w: fixing, snowing). Add another <b>p</b>.', 'Add <b>ing</b>.'], end: 'skip + p + ing: skipping.' },
  { label: 'drop e', title: 'Now <em>saving</em>.', parts: ['sav', 'ing'], notes: ['The base word is <b>save</b>. It ends in silent e. Drop it: <b>sav</b>.', 'Add <b>ing</b>.'], end: 'save, drop the e: saving.' },
  { label: 'just add', title: 'Now <em>jumped</em>.', parts: ['jump', 'ed'], notes: ['The base word: <b>jump</b>. It ends in two consonants.', 'Nothing to change. Just add <b>ed</b>.'], end: 'jump + ed: jumped.' }
 ],
