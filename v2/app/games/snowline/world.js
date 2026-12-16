@@ -130,13 +130,25 @@ export async function createWorld(canvas, opt) {
     for (let i = 0; i < NR; i++) { const side = r() < 0.5 ? -1 : 1; props.push({ kind: 'rock', i, x: side * (6.6 + r() * 30), s: Tr - 15 + r() * 260, sc: 1 + r() * 2.8, rot: r() * 6.28, on: r() < M.rocks + 0.05 }); }
     for (let i = 0; i < NL; i++) props.push({ kind: 'lan', i, x: (i % 2 ? 1 : -1) * 6.2, s: Tr + 8 + Math.floor(i / 2) * 32, sc: 1.25, rot: 0, on: !!M.lan || lanternsOn });
   }
+  /* the painted slope (order SNOW2-PICS-2, review 2 "two styles"): when the painted pines and rocks are in art/, they stand as boards that face
+     the camera in place of the models; until then (or if one is missing) the models stay. Never blocks the start. */
+  const SPR = { pine: ['/pics/snow-pine-a.webp', '/pics/snow-pine-b.webp', '/pics/snow-pine-c.webp'], rock: ['/pics/snow-rock-a.webp', '/pics/snow-rock-b.webp'] };
+  let spr = null;
+  Promise.all([].concat(SPR.pine, SPR.rock).map(u => texL.loadAsync(u))).then(ts => {
+    ts.forEach(t => { t.colorSpace = THREE.SRGBColorSpace; });
+    const mats = ts.map(t => new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.1, depthWrite: true }));
+    const make = (n, from, cnt) => Array.from({ length: n }, (_, i) => { const k = from + i % cnt, sp = new THREE.Sprite(mats[k]); sp.center.set(0.5, 0.02); sp.userData.asp = ts[k].image.width / ts[k].image.height; sp.visible = false; scene.add(sp); return sp; });
+    spr = { pine: make(NP, 0, 3), rock: make(NR, 3, 2) };
+  }).catch(() => { spr = null; });
+  let airT = null; texL.loadAsync('/pics/snow-skier-air.webp').then(t => { t.colorSpace = THREE.SRGBColorSpace; airT = t; }).catch(() => {});
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v3 = new THREE.Vector3(), sc3 = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
   function drawProps() {
     for (const p of props) {
       if (p.s < Tr - 12) { p.s += p.kind === 'lan' ? 32 * NL / 2 : 270; }
-      const set = p.kind === 'pine' ? pines : p.kind === 'rock' ? rocks : lans;
-      if (!p.on || (p.kind === 'pine' && M.drop && p.x > 8) || (M.ice && p.kind !== 'lan' && Math.abs(p.x) > 9 && Math.abs(p.x) < 34)) { set.hide(p.i); continue; }
+      const set = p.kind === 'pine' ? pines : p.kind === 'rock' ? rocks : lans, sp = spr && spr[p.kind] ? spr[p.kind][p.i] : null;
+      if (!p.on || (p.kind === 'pine' && M.drop && p.x > 8) || (M.ice && p.kind !== 'lan' && Math.abs(p.x) > 9 && Math.abs(p.x) < 34)) { set.hide(p.i); if (sp) sp.visible = false; continue; }
       const z = -(p.s - Tr);
+      if (sp) { set.hide(p.i); const hh = p.sc * (p.kind === 'pine' ? 3.3 : 1.1); sp.scale.set(hh * sp.userData.asp, hh, 1); sp.position.set(p.x, H(p.x, p.s) - 0.15, z); sp.visible = true; continue; }
       q.setFromAxisAngle(up, p.rot); v3.set(p.x, H(p.x, p.s) - (p.kind === 'rock' ? 0.25 * p.sc : 0.05), z); sc3.setScalar(p.sc);
       m4.compose(v3, q, sc3); set.set(p.i, m4);
     }
@@ -277,13 +289,13 @@ export async function createWorld(canvas, opt) {
     /* steering */
     const ax = (st.tx - st.x) * 9 - st.vx * 4.2; st.vx += ax * dt; st.x += st.vx * dt;
     st.lean += ((Math.abs(st.vx) > 0.9 ? Math.sign(st.vx) : 0) - st.lean) * Math.min(1, dt * 8);
-    skMat.map = st.lean < -0.4 ? skT.left : st.lean > 0.4 ? skT.right : skT.back;
+    skMat.map = st.air > 0 && airT ? airT : st.lean < -0.4 ? skT.left : st.lean > 0.4 ? skT.right : skT.back;
     const img = skMat.map.image, asp = img && img.width ? img.width / img.height : 0.6, hgt = st.tuck ? 1.45 : 1.75;
     const gy = H(st.x, Tr); skier.scale.set(hgt * asp, hgt, 1); skier.position.set(st.x, gy + hgt / 2 - 0.05 + Math.sin(st.t * 7) * 0.015, 0);
     if (st.air > 0) { const k0 = st.air; st.air = Math.max(0, st.air - dt / 1.35); const ph = 1 - st.air; skier.position.y += Math.sin(ph * Math.PI) * 1.6; skier.rotation.z = Math.sin(ph * Math.PI * 2) * 0.16;
       if (k0 > 0 && st.air === 0) puff(st.x, gy, 0, 30, 1.3, 0); }
     if (st.stumble > 0) { st.stumble = Math.max(0, st.stumble - dt * 0.9); const k = st.stumble; skier.rotation.z = Math.sin(k * 14) * 0.5 * k; skier.position.y -= 0.35 * Math.sin(k * Math.PI); } else if (!(st.air > 0)) skier.rotation.z = 0;
-    { const up = st.air > 0 ? Math.sin((1 - st.air) * Math.PI) : 0; const sz = 0.2 - up * 1.1; shadow.position.set(st.x + 0.25 + up * 0.3, H(st.x + 0.25, Tr - sz) + 0.06, sz); shadow.scale.set(1 - up * 0.2, 1 - up * 0.45, 1); shadow.material.map = up > 0.05 ? airBlob : groundBlob; }   /* in the air his shadow stays on the snow: the gap shows the jump */
+    { const up = st.air > 0 ? Math.sin((1 - st.air) * Math.PI) : 0; const sz = 0.2 - up * 1.1; shadow.position.set(st.x + 0.1, H(st.x + 0.1, Tr - sz) + 0.06, sz); shadow.scale.set(1 - up * 0.2, 1 - up * 0.45, 1); shadow.material.map = up > 0.05 ? airBlob : groundBlob; }   /* in the air his shadow stays on the snow: the gap shows the jump */
     if (Math.abs(st.vx) > 1.2 && st.speed > 3 && Math.random() < 0.6) puff(st.x, gy, 0.5, 2, 0.6, -Math.sign(st.vx));
     /* tracks */
     if (!trk.length || Tr - trk[trk.length - 1].s > 0.6) { trk.push({ x: st.x, s: Tr }); if (trk.length > TRK) trk.shift(); }

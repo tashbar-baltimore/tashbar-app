@@ -3,7 +3,7 @@
    New rule: the soft ending /un/ can be spelled en, an, on or ain; /ul/ can be al, el or le. You cannot hear which, so look at the word and learn it.
    Helpers: a verb made from a noun often adds en (fright, frighten; length, lengthen). Builds on: Units 14-15. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws16', skill: 'I can spell /ul/ and /un/ at the end of a word.', teams: 'oo|ou|ai|ng|gth|sh|ck|tz|zz',
+id: 'g5-ws16', skill: 'I can spell /ul/ and /un/ at the end of a word.', builds: 'Units 14-15: le, al, el and er, or, ar endings', teams: 'oo|ou|ai|ng|gth|sh|ck|tz|zz',
 say: { woolen: 'wool · en (ends with en)', listen: 'lis · ten (silent t; ends with en)', frighten: 'fright + en (igh)', lengthen: 'length + en',
  slogan: 'slo · gan (ends with an)', heron: 'her · on (ends with on)', captain: 'cap · tain (ends with ain)', mountain: 'moun · tain (ends with ain)',
  sandal: 'san · dal (ends with al)', signal: 'sig · nal (g is heard here; ends with al)', global: 'glo · bal (ends with al)', practical: 'prac · ti · cal (ends with al)', bushel: 'bush · el (ends with el)', marvel: 'mar · vel (ends with el)', barrel: 'bar · rel (ends with el)', pretzel: 'pret · zel (ends with el)',

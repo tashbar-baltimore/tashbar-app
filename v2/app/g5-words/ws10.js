@@ -3,7 +3,7 @@
    New rule: a closed syllable ends with a consonant, and its vowel is most often short. With two consonants between vowels, split between them: den · tist, jog · ger.
    If you hear one sound in the middle after a short vowel, it is often a double letter (hollow, summon). Builds on: Grade 4 Unit 21. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws10', skill: 'I can spell words with closed syllables.', teams: 'er|ow|ar|ey|ure|ire',
+id: 'g5-ws10', skill: 'I can spell words with closed syllables.', builds: 'Level 4 Unit 21: closed syllables', teams: 'er|ow|ar|ey|ure|ire',
 say: { jogger: 'jog · ger', flatter: 'flat · ter', hollow: 'hol · low', blizzard: 'bliz · zard', goggles: 'gog · gles', summon: 'sum · mon', kennel: 'ken · nel', valley: 'val · ley', gallop: 'gal · lop',
  dentist: 'den · tist', fifteen: 'fif · teen', submit: 'sub · mit', mustang: 'mus · tang', absent: 'ab · sent', empire: 'em · pire', culture: 'cul · ture', excite: 'ex · cite', fragment: 'frag · ment', vulture: 'vul · ture', pigment: 'pig · ment',
  'won’t': 'will + not = won’t (a special one)', 'shouldn’t': 'should + not = shouldn’t', 'we’re': 'we + are = we’re', clammy: 'clam · my', hammock: 'ham · mock', 'didn’t': 'did + not = didn’t', 'they’re': 'they + are = they’re' },

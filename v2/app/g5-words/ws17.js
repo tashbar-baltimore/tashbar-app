@@ -3,7 +3,7 @@
    New rule: a prefix goes in front of a whole word and changes its meaning. Never drop or change a letter: dis + honest = dishonest, mis + spell = misspell.
    un, non, dis = not; re = again; mis = wrongly; under = below; over = too much; sub = under. Builds on: Grade 4 Unit 28. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws17', skill: 'I can add a prefix without changing the word.', teams: 'un|under|re|dis|non|mis|over|sub',
+id: 'g5-ws17', skill: 'I can add a prefix without changing the word.', builds: 'Level 4 Unit 28: prefixes and suffixes', teams: 'un|under|re|dis|non|mis|over|sub',
 say: { unusual: 'un + usual', underwater: 'under + water', unaware: 'un + aware', unfriendly: 'un + friendly', unfinished: 'un + finished', unimportant: 'un + important',
  regain: 're + gain', repaired: 'repair + ed (re is part of repair)', refreeze: 're + freeze', replenish: 're + plenish (to fill again)', reunite: 're + unite', rediscover: 're + discover', rewrap: 're + wrap (silent w)',
  disconnect: 'dis + connect', discourage: 'dis + courage', dishonest: 'dis + honest (silent h)', nonspecific: 'non + specific', misguide: 'mis + guide (silent u)', overwhelm: 'over + whelm', submerge: 'sub + merge',

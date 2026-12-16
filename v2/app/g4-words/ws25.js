@@ -5,7 +5,7 @@
    the consonant (pebble, puddle) or use ck (freckle). After a long vowel, a team or two consonants, don’t (table, trouble, marble, candle).
    Builds on: Unit 21 (closed syllables). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws25', skill: 'I can spell words that end in le.', teams: 'ble|dle|ple|kle|ck|ou|ar',
+id: 'g4-ws25', skill: 'I can spell words that end in le.', builds: 'Unit 21: closed syllables', teams: 'ble|dle|ple|kle|ck|ou|ar',
 say: { pickle: 'pick · le', doctor: 'doc · tor', dollar: 'dol · lar', trainer: 'train · er', visit: 'vis · it', little: 'lit · tle', purple: 'pur · ple', people: 'peo · ple (a heart word)', pebble: 'peb · ble', cuddle: 'cud · dle', bubble: 'bub · ble', puddle: 'pud · dle', apple: 'ap · ple',
  trouble: 'trou · ble (ou says short u: learn by look)', marble: 'mar · ble', candle: 'can · dle', freckle: 'freck · le', tickle: 'tick · le', table: 'ta · ble (a says its name)' },
 groups: [
@@ -23,11 +23,11 @@ RHY: [ ['double', ['bubble', 'trouble'], ['dabble', 'candle']], ['middle', ['fid
 warm: [ ['doctor', 'The doctor checked me.'], ['dollar', 'I gave a dollar.'] ],
 review: [ ['trainer', 'The trainer helped me.'], ['visit', 'We visit Bubby.'] ],
 heart: [ ['little', 'A little bird sang.'], ['people', 'Many people came.'], ['purple', 'Grapes can be purple.'] ],
-sortSay: 'Sort by the letters before le.', sortHint: 'Short vowel, one letter? Double it or ck.',
+sortSay: 'Sort by the letters before le.', sortHint: 'Short vowel, one sound before le? Most words double it or use ck.',
 hook: { label: 'Marbles', title: 'Moshe rolled a blue <em>marble</em>.', pic: '/pics/core-math-ops0403-today.webp', alt: 'A boy sizes up a big jar of marbles while his friend waits',
  lines: ['It hit a <b>pebble</b> and stopped!', 'mar · ble. peb · ble. The last part is ble.', 'Why does pebble have two b’s?'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Don’t step in the ___.</p>', opts: ['pudle', 'puddle'], right: 1, n: 'puddle',
- why: 'Short u, then one /d/ sound: double it. <b>puddle</b>.', pay: 'Short vowel: double!' },
+ why: 'Short u, then one /d/ sound: double it. <b>puddle</b>.', pay: 'Short u: double the d!' },
 teach: [
  { label: 'double', title: 'Watch me spell <em>pebble</em>.', parts: ['peb', 'ble'], notes: ['First part: <b>peb</b>. Short e, closed by b.', 'Last part: <b>ble</b>. It takes its own b.'], end: 'peb · ble: two b’s.' },
  { label: 'ckle', title: 'Now <em>freckle</em>.', parts: ['freck', 'le'], notes: ['First part: <b>freck</b>. Short e, then /k/ is <b>ck</b>.', 'Then <b>le</b>.'], end: 'freck · le: freckle.' },

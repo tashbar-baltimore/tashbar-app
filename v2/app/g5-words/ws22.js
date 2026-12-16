@@ -3,7 +3,7 @@
    New rule: homophones sound the same but have different spellings and meanings. The sentence tells you which spelling to use.
    Memory helps: stationEry has e for envelope; stationAry has a for stAy. The sort is by last letter (a look-carefully warm-up); the real work is choosing the spelling from the sentence, the clue and the paragraph. Builds on: Grade 4 Unit 27. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws22', skill: 'I can choose the right homophone.', teams: 'ee|ui|ay|ey|ai|ie|ou|er|or|ar|ll',
+id: 'g5-ws22', skill: 'I can choose the right homophone.', builds: 'Level 4 Unit 27: homophones', teams: 'ee|ui|ay|ey|ai|ie|ou|er|or|ar|ll',
 say: { sweet: 'sweet: a taste, like sugar', suite: 'suite: a set of rooms (ui says /wee/)', pray: 'pray: talk to Hashem', prey: 'prey: an animal that is hunted', poll: 'poll: a vote (two l’s)', pole: 'pole: a long stick (o, silent e)', waste: 'waste: to use up for nothing', waist: 'waist: the middle of your body (ai)',
  manor: 'man · or: a big house', manner: 'man · ner: a way of acting', pier: 'pier: a walkway over water (ie)', peer: 'peer: someone your age (ee)', currant: 'cur · rant: a small dried fruit', current: 'cur · rent: water or air that flows',
  presence: 'pres · ence: being there', presents: 'pres · ents: gifts', council: 'coun · cil: a group that decides', counsel: 'coun · sel: advice', stationery: 'sta · tion · er · y: paper (e for envelope)', stationary: 'sta · tion · ar · y: not moving (a for stay)',

@@ -2,7 +2,8 @@
    SOURCE: skill and order from her Grade 4 grammar book (Wonders order). Our own sentences (her rule).
    The rules taught (checked against words that could break them):
    - Singular means one; plural means more than one. Most nouns add -s (desk, desks).
-   - Nouns that end in s, x, ch or sh add -es (box, boxes; bench, benches; dish, dishes; class, classes).
+   - Nouns that end in s, x, ch or sh add -es when you hear an extra part (box-es, bench-es, dish-es, class-es). ch that says k
+     (stomach) just adds -s: no such word is used.
    - A consonant before y: change y to i and add -es (story, stories). A vowel before y: just add -s (day, days; key, keys; boy, boys).
    - Many nouns that end in f or fe change to -ves (leaf, shelf, knife, wolf, half). The teach card says "many": roof and cliff
      just add -s, so no item asks about an f word outside that list. Irregular plurals (men, mice) are Lesson 9.
@@ -37,13 +38,13 @@ GRU({
       end: 'Singular means one. Plural means more than one.' },
     { label: 'add -es', title: 'After s, x, ch or sh: add <em>-es</em>.', text: 'We stacked the boxes on two benches.',
       steps: [['<b>box</b> ends in x: <b>boxes</b>.', [3], 'hA'], ['<b>bench</b> ends in ch: <b>benches</b>.', [6], 'hA'], ['Say it: box-es. You can hear the extra part.', []]],
-      end: 'Nouns that end in s, x, ch or sh add -es.' },
+      end: 'Hear an extra part, like box-es? Add -es.' },
     { label: 'y and f words', title: 'Nouns that end in <em>y</em> or <em>f</em>.', text: 'The rebbe told stories about leaves.',
       steps: [['<b>story</b>: no vowel before y. Change y to i, add -es: <b>stories</b>.', [3], 'hA'], ['<b>leaf</b>: change f to v, add -es: <b>leaves</b>.', [5], 'hA'], ['A vowel before y? Just add -s: <b>day, days</b>.', []]],
       end: 'story, stories. day, days. Many f words: leaf, leaves.' }
   ],
   we: [
-    So('Sort: add -s or add -es?', SE, [['desk', 0], ['bench', 1], ['key', 0], ['glass', 1]], 'Add -es after s, x, ch or sh: <b>benches, glasses</b>. Just -s: <b>desks, keys</b>.', { hint: 'Does it end in s, x, ch or sh?' }),
+    So('Sort: add -s or add -es?', SE, [['desk', 0], ['bench', 1], ['key', 0], ['glass', 1]], 'You hear an extra part: <b>bench-es, glass-es</b>. Just -s: <b>desks, keys</b>.', { hint: 'Does it end in s, x, ch or sh?' }),
     P(pl('story'), '', ['storys', 'stories', 'storyes'], 1, 'No vowel before y: change y to i, add -es. <b>stories</b>.', { hint: 'What comes right before the y?' }),
     B('The leaves fell on the benches.', PLB, 'leaf: <b>leaves</b>. bench ends in ch: <b>benches</b>.', ['leafs', 'benchs'], { show: S('The (leaf) fell on the (bench).'), hint: 'Look at the last letters.' }),
     W('Who is right?', '<b>One key, two ___</b>', ['Avrumi', 'keies'], ['Tzvi Hirsch', 'keys'], 1, 'A vowel (e) comes before y. Just add -s: <b>keys</b>.', { hint: 'Is there a vowel before the y?', pay: 'Tzvi Hirsch got it!' })
@@ -87,7 +88,7 @@ GRU({
     why: 'No vowel before y: change y to i, add -es. <b>stories</b>.', pay: 'Stories!',
     fix: B('We read two stories.', 'Fix it. Build it.', 'No vowel before y: <b>stories</b>.', ['storys']) },
   mixed: [
-    P('Which word should have a capital?', '<b>We traveled to baltimore in the springtime.</b>', ['traveled', 'baltimore', 'springtime'], 1, '<b>Baltimore</b> is a special place. <b>spring</b> is a season: small.'),
+    P('Which word should have a capital?', '<b>We traveled to baltimore in the springtime.</b>', ['traveled', 'baltimore', 'springtime'], 1, '<b>Baltimore</b> is a special place. <b>springtime</b> is a season: small.'),
     P('Which one fixes the run-on?', '<b>The bell rang we ran inside.</b>', ['The bell rang. We ran inside.', 'The bell rang, we ran inside.', 'The bell. Rang we ran inside.'], 0, 'A period after <b>rang</b>, and a capital on <b>We</b>.'),
     P('What is the simple predicate?', '<b>The custodian locked the door.</b>', ['custodian', 'locked', 'door'], 1, 'What did he do? He <b>locked</b>. That is the verb.')
   ],
