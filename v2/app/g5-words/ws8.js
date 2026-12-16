@@ -5,7 +5,7 @@
    (4) Otherwise just add (accept → accepted). Builds on: Grade 4 Units 16-17. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws8', skill: 'I can add ed and ing to any word.', teams: 'ing|ed',
-say: { jogging: 'jog + g + ing', dripping: 'drip + p + ing', skimmed: 'skim + m + ed', regretted: 're · GRET + t + ed (stress on gret)', forbidding: 'for · BID + d + ing (stress on bid)', referred: 're · FER + r + ed (stress on fer)',
+say: { opened: 'open + ed (stress on o, so no double)', visited: 'visit + ed (stress on vis, so no double)', traveled: 'travel + ed (stress on trav, so no double)', diaries: 'diary: y to i, + es', jogging: 'jog + g + ing', dripping: 'drip + p + ing', skimmed: 'skim + m + ed', regretted: 're · GRET + t + ed (stress on gret)', forbidding: 'for · BID + d + ing (stress on bid)', referred: 're · FER + r + ed (stress on fer)',
  amusing: 'amuse, drop the e, + ing', easing: 'ease, drop the e, + ing', injured: 'injure, drop the e, + ed', deserved: 'deserve, drop the e, + ed', complicated: 'complicate, drop the e, + ed', fascinated: 'fascinate, drop the e, + ed',
  applied: 'apply: y to i, + ed', relied: 'rely: y to i, + ed', qualified: 'qualify: y to i, + ed', envied: 'envy: y to i, + ed',
  accepted: 'accept + ed', renewing: 'renew + ing', threatening: 'THREAT · en + ing (stress on threat, so no double)', gnarled: 'gnarl + ed (g is silent)',
@@ -18,14 +18,14 @@ groups: [
 ],
 SENT: {
  jogging: 'Abba goes ___ every morning.', dripping: 'Water was ___ from the tap.', skimmed: 'I ___ the page to find the answer.', regretted: 'He ___ saying the unkind words.', forbidding: 'The sign was ___ dogs in the park.', referred: 'The rebbi ___ us to the next pasuk.',
- amusing: 'The story was very ___.', easing: 'The rain was ___ up at last.', injured: 'He ___ his ankle playing ball.', deserved: 'He ___ the prize for his hard work.', complicated: 'That puzzle was ___.', fascinated: 'We were ___ by the stars.',
+ amusing: 'The clown was so ___ that we laughed.', easing: 'The rain was ___ up at last.', injured: 'He ___ his ankle playing ball.', deserved: 'He ___ the prize for his hard work.', complicated: 'The rules were too ___ to follow.', fascinated: 'We were ___ by the stars.',
  applied: 'My brother ___ to a new yeshiva.', relied: 'We ___ on Zeidy’s map.', qualified: 'Our team ___ for the finals.', envied: 'He never ___ his friend’s new bike.',
  accepted: 'He ___ the gift with thanks.', renewing: 'We are ___ our library cards.', threatening: 'Dark clouds were ___ rain.', gnarled: 'The old tree had ___ branches.'
 },
 CLUE: { skimmed: 'read quickly', regretted: 'felt sorry about', forbidding: 'not allowing', referred: 'sent someone to look at', envied: 'wished you had what someone else has', gnarled: 'twisted and knotty', fascinated: 'very interested' },
 RHY: [ ['logging', ['jogging', 'clogging'], ['lagging', 'easing']], ['slipping', ['dripping', 'tripping'], ['sleeping', 'renewing']], ['spied', ['applied', 'relied'], ['spade', 'gnarled']], ['pleasing', ['easing', 'teasing'], ['pressing', 'skimmed']], ['preferred', ['referred', 'stirred'], ['prepared', 'envied']] ],
 warm: [ ['potatoes', 'We peeled potatoes.'], ['countries', 'Many countries came.'] ],
-review: [ ['rodeos', 'Cowboys ride at rodeos.'], ['adoring', 'The adoring crowd cheered.'] ],
+review: [ ['diaries', 'We write in our diaries.'], ['adoring', 'The adoring crowd cheered.'] ],
 heart: [ ['opened', 'I opened the door.'], ['visited', 'We visited Bubby.'], ['traveled', 'We traveled far.'] ],
 sortSay: 'Sort by how the base word changed.', sortHint: 'Find the base word. What changed?',
 hook: { label: 'The tap', title: 'Water was <em>dripping</em> from the tap.', pic: '/pics/dripping-tap.webp', alt: 'A tap with drops of water falling from it',
@@ -42,7 +42,7 @@ who: { kind: 'who', say: 'How do you spell "referred"? Who’s right?', show: '<
  why: 're · FER: the stress is on fer. Double the r: <b>referred</b>.', pay: 'Eli doubled the r!', hint: 'Say it. Where is the stress?' },
 we3: { w: 'accepted', hint: 'accept, then ed.' },
 par: { who: 'Yossi', pic: '/pics/dripping-tap.webp', alt: 'A dripping tap',
- text: 'This morning I went joging. The tap was driping when I came home. Abba aplyed a new washer. I was fasinated. It was not complecated. Now the drip is easeing.',
+ text: 'This morning I went joging. The tap was driping when I came home. Abba aplyed a new washer. I was fasinated by how it worked. It was not complecated. The rain was easeing too.',
  fix: [['joging', 'jogging'], ['driping', 'dripping'], ['aplyed', 'applied'], ['fasinated', 'fascinated'], ['complecated', 'complicated'], ['easeing', 'easing']] },
 oops: { say: 'Dovid spelled envied as envyed. Why is it wrong?', pic: '/pics/core-f-cast-dovid.webp', alt: 'Dovid',
  wrote: 'He never <b>envyed</b> his friend.', opts: ['Consonant + y: change y to i before ed.', 'envied doubles the v.', 'envied drops the e.'], right: 0, n: 'ied',
