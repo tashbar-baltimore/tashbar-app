@@ -74,7 +74,7 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Five or more rounds up.', true]; PV.ask(sc, I.half(true), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: the can report; each class's cans, rounded; a wrong end shows how far each end is */
-  var REP = [['Rabbi Toledano\'s class', 67, 'ten'], ['Rabbi Weiss\'s class', 85, 'ten'], ['The whole school', 342, 'hundred']], ri = 0;
+  var REP = [['Rabbi Toledano\'s class', 67, 'ten'], ['Rabbi Weiss\'s class', 85, 'ten'], ['The whole school', 342, 'hundred'], ['Rabbi Sasson\'s class', 96, 'ten']], ri = 0;
   S.push({ id: 'big', sec: 'build', label: 'The can report', run: function bigRun(sc) {
     var r = REP[ri]; window.__big = { ask: true }; STAGE.item();
     var it = r[2] === 'ten' ? I.ten(r[1], true) : I.hund(r[1]); it.say = r[0] + ': ' + r[1] + ' cans. Round it.'; it.pay = 'About ' + it.n + ' cans!';

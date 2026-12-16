@@ -79,12 +79,12 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the tens on each side.', true]; PV.ask(sc, I.same(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: pack three supply orders on the mat; a wrong pack shows what he packed */
-  var ORD = [[6, 5, 'pencils'], [4, 7, 'erasers'], [9, 4, 'crayons']], oi = 0;
+  var ORD = [[6, 5, 'pencils'], [4, 7, 'erasers'], [9, 4, 'crayons'], [7, 3, 'notebooks']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Pack the orders', run: function bigRun(sc) {
     var o = ORD[oi]; window.__big = { ask: true }; STAGE.item();
     var it = I.mat(o[0], o[1]); it.say = 'Order ' + (oi + 1) + ': ' + o[0] + ' cartons of ' + o[1] * 10 + ' ' + o[2] + '.'; it.pay = o[0] * o[1] * 10 + ' ' + o[2] + ' packed!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[2], slip: o[0] + ' × ' + o[1] * 10 + ' = ' + o[0] * o[1] * 10 }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Boys stack boxes of pencils onto a cart" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Three orders for the classrooms. Pack each one.</p></div>' });
+      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Boys stack boxes of pencils onto a cart" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Four orders for the classrooms. Pack each one.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Pack the orders', run: function (sc) {
     var it = I.makes(240); it.say = 'Every way to fill an order of 240.'; it.pay = 'All the ways to 240!';

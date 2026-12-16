@@ -784,8 +784,30 @@
  "g3-math/times1": {
   "exceptions": [],
   "fails": [
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "independent review, no score below 3"
+  ],
+  "ok": false
+ },
+ "g3-math/times2": {
+  "exceptions": [],
+  "fails": [
    "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g3-math-b1.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -803,33 +825,11 @@
   ],
   "ok": false
  },
- "g3-math/times2": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "AIM FOR a picture on every screen: 5 of 14 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "teach (I do)",
-   "together (we do)",
-   "practice ladder",
-   "What went wrong?",
-   "mixed review",
-   "check, no hints, new set on a fail",
-   "walk away with",
-   "something that grows",
-   "pictures only from the art library"
-  ],
-  "ok": false
- },
  "g3-math/times3": {
   "exceptions": [],
   "fails": [
    "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g3-math-b1.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -850,8 +850,7 @@
  "g3-math/times4": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
   ],
   "meets": [
    "a hook",
@@ -865,16 +864,15 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false
  },
  "g3-math/times5": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "AIM FOR a picture on every screen: 4 of 14 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, big2, mixed",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
   ],
   "meets": [
    "a hook",
@@ -887,7 +885,9 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures only from the art library"
+   "pictures only from the art library",
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false
  },
@@ -960,9 +960,7 @@
  "g4-math/pv5a": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 3 steps (aim 5+)",
-   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 3 steps (aim 5+)"
   ],
   "meets": [
    "a hook",
@@ -975,16 +973,16 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures only from the art library"
+   "pictures only from the art library",
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false
  },
  "g4-math/pv5b": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 3 steps (aim 5+)",
-   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 3 steps (aim 5+)"
   ],
   "meets": [
    "a hook",
@@ -997,16 +995,16 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures only from the art library"
+   "pictures only from the art library",
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false
  },
  "g4-math/pv5c": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 3 steps (aim 5+)",
-   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR big hands-on moment: 3 steps (aim 5+)"
   ],
   "meets": [
    "a hook",
@@ -1019,7 +1017,9 @@
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures only from the art library"
+   "pictures only from the art library",
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false
  },

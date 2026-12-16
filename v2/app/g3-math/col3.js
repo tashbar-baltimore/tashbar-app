@@ -81,7 +81,7 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Top smaller? Tap Trade first.', true]; var it = I.sub([6421, 2753]); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Add the answer to the number taken away.', true]; PV.ask(sc, I.back(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var ORD = [[1356, 2478, 'Challos'], [2689, 1547, 'Rolls'], [3175, 2836, 'Rugelach']], oi = 0;
+  var ORD = [[1356, 2478, 'Challos'], [2689, 1547, 'Rolls'], [3175, 2836, 'Rugelach'], [4508, 1395, 'Cookies'], [2999, 1001, 'Babka']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'The order board', run: function bigRun(sc) {
     var o = ORD[oi]; window.__big = { ask: true }; STAGE.item();
     var it = I.add([o[0], o[1]]); it.say = 'Add the ' + o[2].toLowerCase() + ' orders.'; it.pay = F(o[0] + o[1]) + ' ' + o[2].toLowerCase() + '!';

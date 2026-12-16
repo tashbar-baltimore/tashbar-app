@@ -23,3 +23,12 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 
 ## Lesson data: how a builder names the game
 In `PV.run({ ..., game: { game: 'snowline', skill: 'WS.G4.U03' } })` (makers pass `C.game`). `game: 'none'` when the lesson is the whole job. Ids: snowline, yard, sky-bridges, switch-yard, case, word-tower, harbour.
+
+
+## Review BLEND-1 (REV3, 2026-12-16): Needs work (`docs/v2-gallery/reviews/blend-1-rev3.json`)
+**Wrong:** Snowline cannot hand back. HALF.map makes g2-words/ws1-ws15 open Snowline as ready, but Snowline never posts 'half-done' (its end card goes to the next level or the map), and the overlay has no button of its own: the boy is stuck in the game, the lesson never reaches Done and gives no stars. The yard, the Case Files and the Sky Bridges do post it; tests/half.js plays only the yard.
+The 3 changes that matter most:
+1. Snowline: a 'Back to the lesson' end card with from=lesson that posts 'half-done' (as the other games do), and one g2-words lesson played through Snowline to Done in tests/half.js. Until then take g2-words/ws1-15 out of HALF.map ('Coming soon' still finishes).
+2. A safety exit on the overlay itself (outside the iframe), so a game that forgets the message or fails to load never traps a boy.
+3. A weak check says it gets a re-teach, but it only shows Finish (1 star): build the re-teach or change the words.
+Everything else checked and right: the pick order, 'none', ready only from the map, the map-vs-bank test, 'Coming soon' with the right stars, no game after a failed set B, speech cancelled.
