@@ -574,7 +574,8 @@
      }
     }
    ],
-   "order": "boy-torn-flour-bag (ORDER-T-0016.md T0016-1)"
+   "pic": "g2-flour-bag-torn",
+   "alt": "In a kitchen, flour pours from a torn paper bag onto the floor. One boy stamps his foot with a frown; another boy runs to get a broom."
   },
   {
    "type": "twins"
@@ -616,7 +617,9 @@
      "label": "Yosef:"
     }
    ],
-   "order": "boy-alone-on-bench (ORDER-T-0016.md T0016-2)"
+   "pic": "g2-bench-no-drink",
+   "alt": "In a spring park, a sad boy sits on a bench looking down. Another boy smiles and holds out a juice box to him.",
+   "picAfter": true
   },
   {
    "type": "done",

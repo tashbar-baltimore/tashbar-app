@@ -544,8 +544,8 @@
    "type": "check",
    "title": "Last story. You do it alone!",
    "unseen": true,
-   "pic": "g1-reads-cover",
-   "alt": "At night in a cozy bedroom, two boys in pajamas and kippot sit together in bed sharing a small picture book; a bunny peeks from under the bed and the moon shines in the window.",
+   "pic": "g2-clue-tidy-room",
+   "alt": "A bedroom split in two. On the left, a made bed and toys in a box. On the right, a messy bed with toys and socks on the floor.",
    "picAfter": true,
    "text": "Eli’s side was tidy, but Shmuli’s was messy. Eli put away every toy. Eli felt drowsy. His eyes kept closing.",
    "asks": [

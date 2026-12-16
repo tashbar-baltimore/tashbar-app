@@ -48,3 +48,8 @@ FIX4 has no quiet builder's findings left. Take the next open item of PROMPT-V5 
 - Reviewed exp7, prop7, gcf7, int7a, int7b (built by 2L). `docs/v2-gallery/reviews/math-l6-a-fix4.json`. prop7 Needs work (friendly() wrong answer, MISTAKES 68); the other four Pass. Audit 266/268.
 - Told the builder in the LANES row. A re-review of prop7 goes to a reviewer who is not 2L (may be me: I did not build it).
 - Exact next step: take the next open item from PROMPT-V5 section 2 (oldest review waiting not built by me), else bring in inbox pictures (UP-1, EXTRAS-WOOD, MIDBAR-DASH-9).
+
+## UP-1 pictures (done 2026-12-16)
+- g2-flour-bag-torn, g2-bench-no-drink, g2-clue-tidy-room: newest inbox copies checked against UPGRADE-B1 (boys only, no text, kosher, modest); originals jpg 1600px, pics webp 1100px; catalog rows filled; art check 0 fails.
+- T-0016 'order' placeholders replaced by pic + alt (bench picture after he answers); T-0044 check now shows the tidy room instead of g1-reads-cover. Not played on the stage (those lessons are the Review Room's copies; the upgrade page needs a republish by its owner).
+- Next: EXTRAS-WOOD (10) and MIDBAR-DASH-9 (13, game paused) still in the inbox; check their seats first.
