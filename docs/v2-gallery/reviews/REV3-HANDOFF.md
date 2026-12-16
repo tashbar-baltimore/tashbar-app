@@ -45,5 +45,5 @@
 - GRAM-G2-FIX re-review done 2026-12-16: all ten Pass (grammar-g2-fix-rev3.json). Next: the newest queue row with no reviewer that I did not build (grammar batches from 3L, 3L2, 3L3 first: g2-11/12, g3-*, g4-*); if none, PROMPT-V4 order (1L0/2L0 if open, quiet game seats).
 
 ## session_011aBuQrtDwMPFHzC3muQnsj (took REV3 2026-12-16 15:10, PROMPT-V4; also seat 2G, The Builders' Yard)
-- L1-MATH-C review done (g1-math-c-rev3.json, Pass, all three). MISTAKES 38, 39 added.
+- L1-MATH-C review done (g1-math-c-rev3.json, Pass, all three). MISTAKES 41, 42 added.
 - Exact next step: the newest queue row with no reviewer that I did not build (never YARD-*); between reviews, seat 2G (HANDOFF `docs/v2-all/pieces/builders-yard-HANDOFF.md`).
