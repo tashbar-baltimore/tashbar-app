@@ -9,9 +9,9 @@ say: { unusual: 'un + usual', underwater: 'under + water', unaware: 'un + aware'
  disconnect: 'dis + connect', discourage: 'dis + courage', dishonest: 'dis + honest (silent h)', nonspecific: 'non + specific', misguide: 'mis + guide (silent u)', overwhelm: 'over + whelm', submerge: 'sub + merge',
  listen: 'lis · ten (silent t)', signal: 'sig · nal', fable: 'fa · ble', impatiently: 'im + patient + ly', inaccurate: 'in + accurate', misspell: 'mis + spell (so two s’s)', unnecessary: 'un + necessary (so two n’s)' },
 groups: [
- { bin: 'un, under (not, below)', tap: 'un at the start', tapSay: 'Tap words that start with un.', words: ['unusual', 'underwater', 'unaware', 'unfriendly', 'unfinished', 'unimportant'] },
- { bin: 're (again)', tap: 're at the start', tapSay: 'Tap words that start with re.', words: ['regain', 'repaired', 'refreeze', 'replenish', 'reunite', 'rediscover', 'rewrap'] },
- { bin: 'dis, non, mis, over, sub', tap: 'dis, non, mis, over or sub', tapSay: 'Tap: starts with dis, non, mis, over, sub.', words: ['disconnect', 'discourage', 'dishonest', 'nonspecific', 'misguide', 'overwhelm', 'submerge'] }
+ { bin: 'not, or undo it', tap: 'a prefix that means not or undo', tapSay: 'Tap words whose prefix means not.', words: ['unusual', 'unaware', 'unfriendly', 'unfinished', 'unimportant', 'dishonest', 'nonspecific', 'disconnect', 'discourage'] },
+ { bin: 'again', tap: 'a prefix that means again', tapSay: 'Tap words whose prefix means again.', words: ['regain', 'refreeze', 'replenish', 'reunite', 'rediscover', 'rewrap'] },
+ { bin: 'under, over or wrong', tap: 'a prefix that means under, over or wrong', tapSay: 'Tap: prefix means under, over or wrong.', words: ['underwater', 'submerge', 'overwhelm', 'misguide'] }
 ],
 SENT: {
  unusual: 'Snow in May is ___.', underwater: 'Fish can breathe ___.', unaware: 'He was ___ that we were behind him.', unfriendly: 'The guard dog looked ___.', unfinished: 'He left his homework ___.', unimportant: 'Skip the ___ details.',
@@ -23,9 +23,9 @@ RHY: [ ['regain', ['remain', 'explain'], ['region', 'dishonest']], ['unaware', [
 warm: [ ['listen', 'Please listen to Rebbi.'], ['fable', 'The fable ended with a lesson.'] ],
 review: [ ['inaccurate', 'The old map was inaccurate.'], ['impatiently', 'He waited impatiently for the bus.'] ],
 heart: [],
-sortSay: 'Sort by the prefix.', sortHint: 'Look at the first letters.',
+sortSay: 'Sort by what the prefix means.', sortHint: 'un, dis, non: not. re: again.',
 hook: { label: 'Under the sea', title: 'Fish live <em>underwater</em>.', pic: '/pics/kelp-forest-underwater.webp', alt: 'Tall brown kelp plants growing up through blue-green sea water, with sunlight above',
- lines: ['under + water = <b>underwater</b>.', 'A prefix goes in front of a whole word.', 'Keep every letter of both parts.'] },
+ lines: ['under + water = <b>underwater</b>.', 'Most prefixes go in front of a whole word.', 'Keep every letter of both parts.'] },
 hookb: { kind: 'pick', say: 'How is it built?', show: '<p class="spsent">Fish can breathe ___.</p>', opts: ['under + water', 'und + erwater'], right: 0, n: 'under',
  why: '<b>under + water</b>: a prefix + a whole word.', pay: 'under + water!' },
 teach: [
