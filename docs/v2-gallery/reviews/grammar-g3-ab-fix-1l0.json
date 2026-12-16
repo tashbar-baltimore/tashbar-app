@@ -116,7 +116,7 @@
     "'Which one is an exclamation? The end marks are hidden.' ['How tall the cake is', 'How tall is the cake', 'The cake is tall'] (line 55): the lesson teaches 'Ovens are hot!' as an exclamation, so 'The cake is tall' with a hidden end mark can be one too: two right answers.",
     "Same at line 43 ('Hop is in the hall'), line 57 ('The big bowl is empty now') and line 92 ('The line is long')."
    ],
-   "notes": "Fix: make every decoy one that can never be an exclamation, a question ('Is the cake tall', 'Is Hop in the hall', 'Is the big bowl empty now', 'Is the line long'). MISTAKES 48."
+   "notes": "Fix: make every decoy one that can never be an exclamation, a question ('Is the cake tall', 'Is Hop in the hall', 'Is the big bowl empty now', 'Is the line long'). MISTAKES 50."
   },
   "grammar/g3-6": {
    "scores": {
