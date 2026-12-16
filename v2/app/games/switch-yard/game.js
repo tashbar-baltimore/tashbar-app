@@ -1,0 +1,452 @@
+/* v2/app/games/switch-yard/game.js: THE SWITCH YARD 2.0 (seat 3G, 2026-12-16), the port of 1.0's row G-E3.
+   The yard scene is 1.0's (tools/game-switch/sample/src/yard.js on claude/work-game-G-E3-1, after its gate 2 review 1): the yard runs away
+   from the boy, each track leads into its own train, a word car rolls in, he pulls a lever and the car runs down that track and couples on.
+   Made general for 2.0: 2, 3 or 4 tracks (1.0's lines have up to 4), two-word lines (the levers are two words of the car: find it, pick the
+   word for the gap), every line of the bank (bank.js), and 2.0's stage (../../stage/stage.js: preview money, streak, stars, voice).
+   THE SKILL IS THE MOVE: the lever he pulls IS the word's job. A right car couples on; a wrong one bumps to a stop before the wrong train, the
+   switch is thrown the right way, the WHY card says why in kid words with "How to do it", and the car comes back 2 later (no pay), with a
+   fresh car of the same kind later. No timer.
+   THE HANDOFF (games/half.js): ?skill=<code>&from=lesson opens the first line of his rung he has not passed; the end card's gold button is
+   "Back to the lesson" (postMessage 'half-done'). ?lv=<id> opens a line. Money: the stage shows the server's rates as PREVIEW only. */
+(function () {
+  'use strict';
+  var B = window.SWBANK, S = window.STAGE, $ = function (s) { return document.querySelector(s); };
+  var KEY = 'switch2', RUN = 12, REVIEW = 2, PASS = 0.8, FONT = "'Trebuchet MS', system-ui, sans-serif";
+  var reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function ease(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+  function easeOut(t) { t = Math.max(0, Math.min(1, t)); return 1 - (1 - t) * (1 - t); }
+  function easeIn(t) { t = Math.max(0, Math.min(1, t)); return t * t; }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  var P = load();
+  function load() { try { var p = JSON.parse(localStorage.getItem(KEY) || 'null'); if (p && p.lv) return p; } catch (e) {} return { lv: {}, seen: false }; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+  function passed(id) { return !!(P.lv[id] && P.lv[id].pass); }
+  function nextLevel() { return B.levels.filter(function (l) { return !passed(l.id); })[0] || B.levels[0]; }
+
+  S.mount({ grower: { label: 'Cars on the trains', slots: RUN }, key: 'switch-yard' });
+
+  /* ======================= THE WORLD: 1.0's yard, any number of tracks ======================= */
+  var W = null;
+  function flatWorld() {   /* no 3D on this machine: the cards and levers are the whole game; the world only waits a moment */
+    function later(fn, ms) { if (fn) setTimeout(fn, reduce ? 50 : ms); }
+    return { flat: true, setTracks: function () {}, arrive: function (w, secs, done) { later(done, 500); }, right: function (k, done) { later(done, 300); },
+      wrong: function (k, r, done) { later(done, 600); }, leave: function (done) { later(done, 600); }, streak: function () {}, talk: function () {} };
+  }
+  function makeWorld(St) {
+    var T = St.THREE, scene = St.scene, cam = St.camera, tall = innerWidth / innerHeight < 1;
+    var m4 = new T.Matrix4(), q = new T.Quaternion(), e3 = new T.Euler(), v1 = new T.Vector3();
+    var SW = new T.Vector3(0, 0, 0.6), IN0 = new T.Vector3(0, 0, 30), WAIT = new T.Vector3(0, 0, 2.2), Z0 = -3.4, STEP = 2.45, SLOTS = 7;
+    var anim = [], steam = [], camKick = 0, streakN = 0, talking = 0;
+    function tween(dur, fn, then) { anim.push({ t: 0, d: Math.max(0.01, reduce ? Math.min(dur, 0.25) : dur), fn: fn, then: then }); }
+
+    /* the painted gold sky on the kit's dome (1.0: GAME-ART items 21-24) */
+    if (St.skyDome) new T.TextureLoader().load('/pics/game-sky-gold-1.webp', function (t) {
+      t.colorSpace = T.SRGBColorSpace; t.wrapS = T.MirroredRepeatWrapping; t.repeat.set(3, 2); t.offset.set(0, -1);
+      var m = St.skyDome.material; if (m.map) m.map.dispose(); m.map = t; m.needsUpdate = true; });
+
+    /* ---------- what never changes: the ground, the station hall, the Golden City, the hills (1.0, as it was) ---------- */
+    St.ground('trail', 400, 3);
+    var hall = St.mesh(new T.BoxGeometry(26, 7, 5), 'plaster', 6, 1.6, { tint: '#f1d8a8' }); hall.position.set(0, 3.5, -46); scene.add(hall);
+    var hallTop = St.mesh(new T.BoxGeometry(27, 0.6, 5.6), 'stone', 10, 0.3, { tint: '#ffe9c4' }); hallTop.position.set(0, 7.2, -46); scene.add(hallTop);
+    var gable = St.mesh(new T.BoxGeometry(9, 3.4, 5.2), 'plaster', 2, 1, { tint: '#f1d8a8' }); gable.position.set(0, 8.6, -46); scene.add(gable);
+    var archMat = St.mat('slate', 1, 1, { tint: '#4a3a28', rough: 1 });
+    var arches = new T.InstancedMesh(new T.BoxGeometry(2.4, 3.4, 0.2), archMat, 5), archTops = new T.InstancedMesh(new T.CircleGeometry(1.2, 20, 0, Math.PI), archMat, 5);
+    for (var ai = 0; ai < 5; ai++) { var ax = (ai - 2) * 4.6; m4.makeTranslation(ax, 1.7, -43.4); arches.setMatrixAt(ai, m4); m4.makeTranslation(ax, 3.4, -43.38); archTops.setMatrixAt(ai, m4); }
+    scene.add(arches); scene.add(archTops);
+    var seedC = 5; function rc() { seedC = (seedC * 16807) % 2147483647; return seedC / 2147483647; }
+    var houseMat = St.mat('plaster', 1, 1, { tint: '#ffffff' }), NH = 70, houses = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), houseMat, NH), TINTS = ['#f4dcae', '#ecd09c', '#f8e6c4', '#e8c896', '#f0d4a4'], col = new T.Color();
+    for (var hi = 0; hi < NH; hi++) {
+      var side = hi % 2 ? 1 : -1, hx = side * (17 + rc() * 50), hz = -34 - rc() * 34, hw = 3 + rc() * 5, hh = 2.5 + rc() * 6, hd = 3 + rc() * 4;
+      if (hi > 50) { hx = -50 + rc() * 100; hz = -52 - rc() * 14; }
+      m4.compose(v1.set(hx, hh / 2, hz), q.identity(), new T.Vector3(hw, hh, hd)); houses.setMatrixAt(hi, m4); houses.setColorAt(hi, col.set(TINTS[hi % 5]));
+    }
+    houses.castShadow = true; houses.receiveShadow = true; scene.add(houses);
+    var capMat = St.mat('stone', 1, 0.25, { tint: '#ffe9c4' }), caps = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), capMat, NH);
+    var winMat = St.mat('slate', 1, 1, { tint: '#3a2c1e', rough: 1 }), wins = new T.InstancedMesh(new T.BoxGeometry(0.7, 1.1, 0.12), winMat, NH * 2), hm = new T.Matrix4(), hp = new T.Vector3(), hs = new T.Vector3();
+    for (var hj = 0; hj < NH; hj++) { houses.getMatrixAt(hj, hm); hm.decompose(hp, q, hs);
+      m4.compose(v1.set(hp.x, hs.y + 0.18, hp.z), q.identity(), new T.Vector3(hs.x + 0.25, 0.36, hs.z + 0.25)); caps.setMatrixAt(hj, m4);
+      for (var wk = 0; wk < 2; wk++) { m4.compose(v1.set(hp.x + (wk ? 0.25 : -0.25) * hs.x, Math.min(hs.y - 1, 1.6 + (hs.y > 5 ? 2.2 * wk : 0)), hp.z + hs.z / 2 + 0.04), q.identity(), new T.Vector3(1, 1, 1)); wins.setMatrixAt(hj * 2 + wk, m4); } }
+    caps.castShadow = true; scene.add(caps); scene.add(wins);
+    var wall = new T.Mesh(new T.BoxGeometry(240, 10, 2.5), St.mat('plaster', 24, 1, { tint: '#e8cc98' })); wall.position.set(0, 5, -78); wall.receiveShadow = true; scene.add(wall);
+    var towers = new T.InstancedMesh(new T.BoxGeometry(6, 15, 6), St.mat('plaster', 1, 2, { tint: '#e2c48e' }), 11);
+    for (var ti = 0; ti < 11; ti++) { m4.makeTranslation((ti - 5) * 20, 7.5, -77); towers.setMatrixAt(ti, m4); } scene.add(towers);
+    var hillMat = St.mat('meadow', 8, 2, { tint: '#c4ad7a' });
+    [[-140, -170, 100], [0, -190, 120], [140, -170, 100]].forEach(function (hl) { var hill = new T.Mesh(new T.SphereGeometry(hl[2], 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), hillMat); hill.scale.y = 0.3; hill.position.set(hl[0], 0, hl[1]); scene.add(hill); });
+
+    var wheelGeo = new T.CylinderGeometry(0.42, 0.42, 0.16, 18), wheelMat = St.mat('granite', 1, 1, { tint: '#3a3a3a', metal: 0.5, rough: 0.5 });
+    var puffTex = (function () { var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); var t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })();
+    function puff(pos, color, size, life, up) { var sp = new T.Sprite(new T.SpriteMaterial({ map: puffTex, color: color || '#ffffff', transparent: true, depthWrite: false, opacity: 0.9 })); sp.position.copy(pos); sp.scale.setScalar(size || 0.6); scene.add(sp); steam.push({ s: sp, t: 0, life: life || 1.4, up: up == null ? 1.6 : up, grow: (size || 0.6) * 2.4 }); }
+    var railMat = St.mat('granite', 1, 30, { metal: 0.55, rough: 0.4, tint: '#a8a29a' }), sleeperMat = St.mat('wood', 1, 0.25, { tint: '#8a6a4a' });
+    var carBodyMat = St.mat('wood', 1, 1, { tint: '#c7a47a' }), carRoofMat = St.mat('slate', 1, 1, { tint: '#7d8794' });
+
+    /* Reb Yona, the stationmaster (the shared game-guide picture until GAME-E3-1 arrives), and the station clock: set on the yard */
+    var yona = null, yImg = new Image(); yImg.onload = function () { yona = St.cutout(yImg, 2.2); scene.add(yona); place0(); }; yImg.src = '/pics/game-guide-flat.webp';
+    var clock = new T.Group(); scene.add(clock);
+    var cpost = St.mesh(new T.CylinderGeometry(0.1, 0.13, 3.0, 10), 'slate', 1, 2); cpost.position.y = -1.6; clock.add(cpost);
+    clock.add(St.mesh(new T.TorusGeometry(0.62, 0.08, 10, 36), 'brass', 1, 1, { metal: 0.7, rough: 0.3 }));
+    var fc = document.createElement('canvas'); fc.width = fc.height = 256; var fx = fc.getContext('2d'); fx.fillStyle = '#f6efdd'; fx.beginPath(); fx.arc(128, 128, 126, 0, 7); fx.fill();
+    fx.strokeStyle = '#3a2a14'; for (var h = 0; h < 12; h++) { var an = h / 12 * Math.PI * 2; fx.lineWidth = h % 3 ? 6 : 12; fx.beginPath(); fx.moveTo(128 + Math.sin(an) * 92, 128 - Math.cos(an) * 92); fx.lineTo(128 + Math.sin(an) * 116, 128 - Math.cos(an) * 116); fx.stroke(); }
+    var ft = new T.CanvasTexture(fc); ft.colorSpace = T.SRGBColorSpace;
+    var face = new T.Mesh(new T.CircleGeometry(0.6, 36), new T.MeshStandardMaterial({ map: ft, emissive: '#fff4d8', emissiveMap: ft, emissiveIntensity: 0.4, roughness: 0.7 })); face.position.z = 0.03; clock.add(face);
+    var handMat = St.mat('slate', 1, 1, { tint: '#2a1c0c', rough: 0.6 });
+    var hH = new T.Mesh(new T.BoxGeometry(0.06, 0.36, 0.03), handMat); hH.geometry.translate(0, 0.16, 0); hH.position.z = 0.06; clock.add(hH);
+    var hM = new T.Mesh(new T.BoxGeometry(0.04, 0.52, 0.03), handMat); hM.geometry.translate(0, 0.24, 0); hM.position.z = 0.08; clock.add(hM);
+    hH.rotation.z = -Math.PI * 2 * (7 / 12); hM.rotation.z = -Math.PI * 2 * (45 / 60);
+    var lampMat = St.mat('plaster', 1, 1, { tint: '#ffd27a', rough: 0.4 }); lampMat.emissive.set('#ffb02e'); lampMat.emissiveIntensity = 1.2;
+
+    /* ---------- the yard for a line: n tracks, a train on each, the switch, the levers, the island platforms ---------- */
+    var Y = null, LINE = [], COLS = [], TRAIN = [], LEVER = [], blade = null;
+    function spacing(n) { return n === 2 ? (tall ? 5.8 : 6.6) : n === 3 ? (tall ? 3.4 : 4.2) : (tall ? 2.85 : 3.5); }
+    function branch(k) { var x = LINE[k]; return [SW.clone(), new T.Vector3(x * 0.18, 0, SW.z - 1.6), new T.Vector3(x * 0.78, 0, SW.z - 3.6), new T.Vector3(x, 0, SW.z - 5.2), new T.Vector3(x, 0, Z0 - SLOTS * STEP - 8)]; }
+    function routeTo(k, zEnd) { var b = branch(k); b[b.length - 1] = new T.Vector3(LINE[k], 0, zEnd); return new T.CatmullRomCurve3([IN0.clone(), WAIT.clone()].concat(b), false, 'centripetal'); }
+    function uOf(curve, pt) { var best = 0, bd = 1e9; for (var i = 0; i <= 300; i++) { var p = curve.getPointAt(i / 300), dd = p.distanceToSquared(pt); if (dd < bd) { bd = dd; best = i / 300; } } return best; }
+    function setTracks(colors) {
+      if (Y) { scene.remove(Y); Y.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); }
+      Y = new T.Group(); scene.add(Y); var n = colors.length, sp = spacing(n), sleepers = [];
+      LINE = colors.map(function (c, i) { return (i - (n - 1) / 2) * sp; }); COLS = colors.slice(); TRAIN = []; LEVER = [];
+      var span = LINE[n - 1] - LINE[0];
+      var bed = St.mesh(new T.BoxGeometry(span + 4.2, 0.1, 80), 'gravel', 3, 28); bed.position.set(0, 0.03, -12); bed.castShadow = false; Y.add(bed);
+      function lay(curve) {
+        var L = curve.getLength(), m = Math.max(2, Math.round(L / 0.62)), i;
+        for (i = 0; i <= m; i++) { var u = i / m, p = curve.getPointAt(u), tg = curve.getTangentAt(u); sleepers.push({ p: p, a: Math.atan2(tg.x, tg.z) }); }
+        [-0.5, 0.5].forEach(function (off) {
+          var pts = []; for (i = 0; i <= m * 2; i++) { var u2 = i / (m * 2), p2 = curve.getPointAt(u2), t2 = curve.getTangentAt(u2); pts.push(new T.Vector3(p2.x + t2.z * off, 0.2, p2.z - t2.x * off)); }
+          var tube = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), m * 2, 0.06, 6, false), railMat); tube.castShadow = true; tube.receiveShadow = true; Y.add(tube);
+        });
+      }
+      lay(new T.LineCurve3(IN0, SW));
+      LINE.forEach(function (x, k) { lay(new T.CatmullRomCurve3(branch(k), false, 'centripetal')); });
+      var inst = new T.InstancedMesh(new T.BoxGeometry(1.7, 0.14, 0.32), sleeperMat, sleepers.length);
+      sleepers.forEach(function (s, i) { e3.set(0, s.a + Math.PI / 2, 0); q.setFromEuler(e3); m4.compose(v1.set(s.p.x, 0.1, s.p.z), q, new T.Vector3(1, 1, 1)); inst.setMatrixAt(i, m4); });
+      inst.receiveShadow = true; Y.add(inst);
+      /* the switch blade and its signal */
+      blade = new T.Group(); blade.position.set(SW.x, 0.24, SW.z + 0.9); Y.add(blade);
+      var bl = St.mesh(new T.BoxGeometry(0.12, 0.1, 2.4), 'brass', 1, 1, { metal: 0.6, rough: 0.35 }); bl.position.z = -1.2; blade.add(bl);
+      var sig = new T.Group(); sig.position.set(LINE[0] - 0.4 + (n === 2 ? 1.0 : 0), 0, SW.z - 2.6); if (n > 2) sig.position.x = (LINE[0] + LINE[1]) / 2; Y.add(sig);
+      var pole = St.mesh(new T.CylinderGeometry(0.08, 0.1, 2.8, 10), 'slate', 1, 2); pole.position.y = 1.4; sig.add(pole);
+      var head = St.mesh(new T.BoxGeometry(0.5, 0.7, 0.35), 'slate', 1, 1); head.position.y = 2.9; sig.add(head);
+      var lamp = new T.Mesh(new T.SphereGeometry(0.15, 16, 10), lampMat); lamp.position.set(0, 2.95, 0.2); sig.add(lamp);
+      /* the lever frame by the switch: one lever per track, its knob in the track's colour */
+      var fw = Math.max(5.4, span * 0.62 + 2), frame = St.mesh(new T.BoxGeometry(fw, 0.4, 0.9), 'wood', 2, 1, { tint: '#8a5a32' }); frame.position.set(0, 0.2, SW.z + 4.4); Y.add(frame);
+      LINE.forEach(function (x, k) {
+        var lev = new T.Group(); lev.position.set(n === 2 ? (k ? 1 : -1) * (tall ? 1.6 : 1.9) : x * 0.6, 0.4, SW.z + 4.4); Y.add(lev);
+        var arm = new T.Group(); lev.add(arm);
+        var rod = St.mesh(new T.CylinderGeometry(0.06, 0.06, 1.5, 8), 'brass', 1, 1, { metal: 0.6, rough: 0.35 }); rod.position.y = 0.75; arm.add(rod);
+        var knob = new T.Mesh(new T.SphereGeometry(0.17, 14, 10), St.mat('plaster', 1, 1, { tint: COLS[k], rough: 0.45 })); knob.position.y = 1.5; arm.add(knob);
+        arm.rotation.x = 0.45; LEVER.push({ g: lev, arm: arm });
+      });
+      /* an island platform between each two trains, with its canopy; the first one holds the benches */
+      for (var k = 0; k < n - 1; k++) {
+        var pw = LINE[k + 1] - LINE[k] - 2.2, px = (LINE[k] + LINE[k + 1]) / 2;
+        var plat = St.mesh(new T.BoxGeometry(pw, 0.9, 30), 'stone', Math.max(1, pw / 2.5), 12, { tint: '#ffe9c4' }); plat.position.set(px, 0.45, Z0 - 13); Y.add(plat);
+        var top = St.mesh(new T.BoxGeometry(pw, 0.08, 30), 'plaster', 2, 12, { tint: '#efdcb8' }); top.position.set(px, 0.92, Z0 - 13); Y.add(top);
+        var canopy = St.mesh(new T.BoxGeometry(pw + 1.6, 0.25, 12), 'slate', 2, 6, { tint: '#c8d0da' }); canopy.position.set(px, 4.4, Z0 - 22); Y.add(canopy);
+        var posts = new T.InstancedMesh(new T.CylinderGeometry(0.11, 0.14, 3.5, 10), St.mat('brass', 1, 2, { metal: 0.5, rough: 0.4, tint: '#6b5a3a' }), 10);
+        for (var pi = 0; pi < 5; pi++) [-1, 1].forEach(function (sx, j) { m4.makeTranslation(px + sx * Math.max(0.2, pw / 2 - 0.4), 2.65, Z0 - 16.5 - pi * 2.8); posts.setMatrixAt(pi * 2 + j, m4); });
+        posts.castShadow = true; Y.add(posts);
+      }
+      /* the trains: an engine at the far end and open wagons, one train per track */
+      LINE.forEach(function (x, k) {
+        var g = new T.Group(); g.position.set(x, 0, 0); Y.add(g); var tr = { g: g, slots: [], next: 0 };
+        var eng = new T.Group(); eng.position.z = Z0 - SLOTS * STEP - 2.6; g.add(eng);
+        var boiler = St.mesh(new T.CylinderGeometry(0.85, 0.85, 3.6, 20), 'slate', 2, 1, { tint: COLS[k], rough: 0.45, metal: 0.3 }); boiler.rotation.x = Math.PI / 2; boiler.position.set(0, 1.6, -0.6); eng.add(boiler);
+        [-1.6, -0.4, 0.8].forEach(function (z) { var band = St.mesh(new T.TorusGeometry(0.86, 0.05, 6, 24), 'brass', 1, 1, { metal: 0.7, rough: 0.3 }); band.position.set(0, 1.6, z); eng.add(band); });
+        var cab = St.mesh(new T.BoxGeometry(1.9, 2.2, 1.7), 'wood', 1, 1, { tint: '#7a4a28' }); cab.position.set(0, 1.8, 1.9); eng.add(cab);
+        var cabRoof = St.mesh(new T.BoxGeometry(2.2, 0.18, 2.0), 'slate', 1, 1, { tint: '#7d8794' }); cabRoof.position.set(0, 3.0, 1.9); eng.add(cabRoof);
+        var stack = St.mesh(new T.CylinderGeometry(0.3, 0.22, 1.1, 12), 'granite', 1, 1, { tint: '#2a2a2a' }); stack.position.set(0, 2.9, -1.8); eng.add(stack); tr.stack = stack;
+        var fr = St.mesh(new T.BoxGeometry(1.7, 0.35, 5.2), 'granite', 1, 2, { tint: '#3a3632' }); fr.position.set(0, 0.62, 0); eng.add(fr);
+        [-1.7, -0.5, 0.7, 1.9].forEach(function (z) { [-0.72, 0.72].forEach(function (wx) { var w = new T.Mesh(wheelGeo, wheelMat); w.rotation.z = Math.PI / 2; w.position.set(wx, 0.45, z); eng.add(w); }); });
+        for (var si = 0; si < SLOTS; si++) {
+          var wg = new T.Group(); wg.position.z = Z0 - si * STEP; g.add(wg);
+          var deck = St.mesh(new T.BoxGeometry(1.5, 0.26, 2.15), 'wood', 1, 1, { tint: '#9a7448' }); deck.position.y = 0.7; wg.add(deck);
+          var band2 = new T.Mesh(new T.BoxGeometry(1.52, 0.12, 2.17), St.mat('plaster', 1, 1, { tint: '#8a7a62', rough: 0.8 })); band2.position.y = 0.88; wg.add(band2);
+          tr.slots.push({ g: wg, band: band2, z: Z0 - si * STEP });
+        }
+        tr.slots.reverse();   /* fill from the engine end, so each car rolls up to the one before it */
+        TRAIN.push(tr);
+      });
+      place0(); fit();
+    }
+    function place0() {   /* Reb Yona and the clock at the front of the platform he sees first */
+      var n = LINE.length, px = n ? (n === 2 ? 0 : (LINE[0] + LINE[1]) / 2) : 0;
+      clock.position.set(px + (n > 2 ? 0.2 : 0), 3.5, Z0 - 2.4);
+      if (yona) yona.position.set(px - (tall ? 0.55 : 0.8) * (n > 2 ? 0.5 : 1), 0.92, Z0 - 2.0);
+    }
+    function makeCar(word) {
+      var g = new T.Group();
+      var body = new T.Mesh(new T.BoxGeometry(1.35, 1.1, 2.0), carBodyMat); body.position.y = 1.05; body.castShadow = true; body.receiveShadow = true; g.add(body);
+      var rf = new T.Mesh(new T.BoxGeometry(1.55, 0.16, 2.2), carRoofMat); rf.position.y = 1.68; rf.castShadow = true; g.add(rf);
+      [-0.66, 0.66].forEach(function (z) { [-0.58, 0.58].forEach(function (x) { var w = new T.Mesh(wheelGeo, wheelMat); w.scale.set(0.75, 1, 0.75); w.rotation.z = Math.PI / 2; w.position.set(x, 0.36, z); g.add(w); }); });
+      var holder = new T.Group(); holder.position.y = 1.78; g.add(holder);
+      if (word) { var pw = Math.min(4.2, Math.max(tall ? 2.6 : 3.0, word.length * 0.36)), ph = tall ? 1.15 : 1.3;
+        var pl = St.plate(word, { w: pw, h: ph, tex: 'plaster', glow: 0.8, font: FONT }); pl.position.y = ph / 2 + 0.05; holder.add(pl); g.userData.plate = pl; }
+      g.userData.holder = holder; g.userData.car = true;
+      scene.add(g); return g;
+    }
+    function placeOn(car, curve, u) { u = Math.max(0, Math.min(1, u)); var p = curve.getPointAt(u), tg = curve.getTangentAt(Math.min(0.999, u)); car.position.set(p.x, 0, p.z); car.rotation.y = Math.atan2(tg.x, tg.z); }
+
+    /* the camera: behind the lever frame, looking down the yard to the station and the city */
+    var look = new T.Vector3(), camBase = new T.Vector3();
+    function fit() {
+      var a = innerWidth / innerHeight, wide = LINE.length > 2; tall = a < 1; cam.fov = a < 1 ? (wide ? 66 : 62) : 46; cam.aspect = a; cam.updateProjectionMatrix();
+      if (a < 1) { camBase.set(0, 7.6, wide ? 17 : 15.5); look.set(0, 0.4, -7); } else { camBase.set(0, 6.8, 14.5); look.set(0, 0.8, -9); }
+      cam.position.copy(camBase); cam.lookAt(look);
+    }
+    addEventListener('resize', fit);
+    St.follow(new T.Vector3(0, 0, -4));
+
+    var cur = null;
+    function throwSwitch(k, slow) {
+      var target = LINE.length ? -Math.atan2(LINE[k], 6) * 0.9 : 0;
+      tween(slow ? 0.35 : 0.08, function (t) { blade.rotation.y += (target - blade.rotation.y) * ease(t); });
+      var L = LEVER[k]; if (L) tween(0.12, function (t) { L.arm.rotation.x = 0.45 - 0.9 * ease(t); }, function () { tween(0.6, function (t) { L.arm.rotation.x = -0.45 + 0.9 * ease(t); }); });
+      lampMat.color.set(COLS[k]); lampMat.emissive.set(COLS[k]);
+    }
+    function toot(f) { if (S.mute) return; try { var ac = S.ac || (S.ac = new (window.AudioContext || window.webkitAudioContext)()), t = ac.currentTime, g = ac.createGain(); g.connect(ac.destination);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.07, t + 0.06); g.gain.setValueAtTime(0.07, t + 0.55); g.gain.linearRampToValueAtTime(0, t + 0.75);
+      [f, f * 1.26, f * 1.5].forEach(function (fq) { var o = ac.createOscillator(); o.type = 'triangle'; o.frequency.value = fq; o.connect(g); o.start(t); o.stop(t + 0.8); }); } catch (e) {} }
+
+    var api = {
+      flat: false, setTracks: setTracks, toot: toot,
+      /* a car rolls in to wait before the switch; done() when it stands there (the levers wake then) */
+      arrive: function (word, secs, done) {
+        var car = makeCar(word), r0 = routeTo(0, -10), uw = uOf(r0, WAIT); cur = { car: car, r0: r0 };
+        placeOn(car, r0, 0); tween(Math.max(1.0, secs), function (t) { placeOn(car, r0, uw * easeOut(t)); }, done);
+      },
+      right: function (k, done) {
+        var c = cur; cur = null; if (!c) { if (done) done(); return; } throwSwitch(k);
+        var tr = TRAIN[k], slot = tr.slots[Math.min(tr.next, SLOTS - 1)], over = tr.next >= SLOTS; tr.next++;
+        var R = routeTo(k, slot.z + (over ? 1.4 : 0)), u0 = uOf(R, c.car.position);
+        tween(0.85, function (t) { placeOn(c.car, R, u0 + (1 - u0) * easeOut(t)); }, function () {
+          if (over) { scene.remove(c.car); } else { tr.g.attach(c.car); c.car.position.set(0, 0.55, slot.z); c.car.rotation.y = 0; c.car.scale.setScalar(0.92); c.car.userData.holder.visible = false;
+            slot.band.material.color.set(COLS[k]); slot.band.material.emissive.set(COLS[k]); slot.band.material.emissiveIntensity = 0.4; }
+          for (var i = 0; i < 7; i++) puff(new T.Vector3(LINE[k] + (Math.random() - 0.5) * 1.2, 1.0, slot.z + 1.1), '#ffe2a0', 0.3, 0.5, 1.0);
+          if (streakN === 3 || streakN === 10) { puff(tr.stack.getWorldPosition(new T.Vector3()).setY(3.6), '#ffffff', 0.9, 1.8, 2.0); toot(392 + k * 51); }
+        });
+        setTimeout(function () { if (done) done(); }, reduce ? 200 : 450);   /* the next car may start rolling in while this one couples */
+      },
+      /* a wrong lever: the car runs toward the wrong train, bumps to a stop, comes back, and the switch is thrown the right way */
+      wrong: function (k, right, done) {
+        var c = cur; cur = null; if (!c) { if (done) done(); return; } throwSwitch(k);
+        var Rw = routeTo(k, Z0 + 1.2), uw = uOf(Rw, c.car.position);
+        tween(0.5, function (t) { placeOn(c.car, Rw, uw + (1 - uw) * easeIn(t)); }, function () {
+          camKick = 0.25; S.tone([[110, .16, .25, 'square']]);
+          tween(0.7, function (t) { placeOn(c.car, Rw, 1 - (1 - uw) * easeOut(t)); }, function () {
+            throwSwitch(right, true); var Rok = routeTo(right, Z0 + 1.2);
+            tween(1.0, function (t) { placeOn(c.car, Rok, uw + (1 - uw) * ease(t)); }, function () {
+              setTimeout(function () { tween(0.5, function (t) { c.car.position.y = -1.6 * easeIn(t); }, function () { scene.remove(c.car); }); }, 500);
+              if (done) done();
+            });
+          });
+        });
+      },
+      leave: function (done) {
+        toot(392); setTimeout(function () { toot(494); }, 500);
+        setTimeout(function () {
+          tween(3.2, function (t) { TRAIN.forEach(function (tr) { tr.g.position.z = -30 * easeIn(t); if (Math.random() < 0.3) puff(tr.stack.getWorldPosition(new T.Vector3()).setY(3.5), '#f4f1ea', 0.8, 2.0, 2.4); }); }, done);
+        }, 700);
+      },
+      streak: function (n) { streakN = n; },
+      talk: function (secs) { talking = Math.max(talking, secs || 2); }
+    };
+    St.onFrame(function (dt, time) {
+      for (var i = anim.length - 1; i >= 0; i--) { var a = anim[i]; a.t += dt; var k = Math.min(1, a.t / a.d); a.fn(k); if (k >= 1) { anim.splice(i, 1); if (a.then) a.then(); } }
+      for (var j = steam.length - 1; j >= 0; j--) { var p = steam[j]; p.t += dt; var f = p.t / p.life; p.s.position.y += p.up * dt; p.s.scale.setScalar(p.grow * (0.4 + f)); p.s.material.opacity = 0.9 * (1 - f); if (f >= 1) { scene.remove(p.s); p.s.material.dispose(); steam.splice(j, 1); } }
+      TRAIN.forEach(function (tr) { if (Math.random() < dt * (0.5 + streakN * 0.3)) puff(tr.stack.getWorldPosition(v1).setY(3.5), '#f4f1ea', 0.5, 1.8, 1.4); });   /* a streak puffs more steam */
+      hM.rotation.z -= dt * (0.05 + streakN * 0.12); hH.rotation.z -= dt * (0.004 + streakN * 0.01);   /* and runs the clock */
+      scene.children.forEach(function (o) { if (o.userData && o.userData.car) o.userData.holder.rotation.y = -o.rotation.y; });   /* the word always faces the boy */
+      talking = Math.max(0, talking - dt); if (yona) yona.position.y = 0.92 + (talking > 0 ? Math.abs(Math.sin(time * 6)) * 0.05 : 0);
+      if (camKick > 0) { camKick = Math.max(0, camKick - dt); cam.position.set(camBase.x + Math.sin(time * 60) * camKick * 0.12, camBase.y, camBase.z); cam.lookAt(look); }
+      lampMat.emissiveIntensity = 0.9 + (Math.sin(time * 2.4) * 0.5 + 0.5) * 0.6;
+    });
+    setTracks(['#2f6fd0', '#e0662f']);
+    St.start();
+    return api;
+  }
+
+  /* ======================= THE GAME ======================= */
+  var ui = $('#ui'), R = null, armed = false, seq = 0, FROM = false;
+  function go(label, id) { return '<button class="st-go" id="' + (id || 'go') + '">' + esc(label) + '</button>'; }
+  function plainBtn(label, id) { return '<button class="sw-plain" id="' + id + '">' + esc(label) + '</button>'; }
+  function bubble(lines) { return '<div class="sw-bubble"><b class="sw-who">Reb Yona</b>' + lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>'; }
+  function hud() { var h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } }
+  function chName(id) { var c = B.chapters.filter(function (c) { return c.id === id; })[0]; return c ? c.name : ''; }
+  function speak(t) { S.speak(t); if (W && W.talk) W.talk(Math.min(6, String(t).split(' ').length * 0.32)); }
+  function colorsOf(lv) { var l = B.level(lv); return B.PAIR[l.op] ? B.pcol.slice() : B.tracks[l.op].map(function (t) { return B.colors[t] || '#2f6fd0'; }); }
+  function stars(id) { var n = (P.lv[id] || {}).stars || 0; return '<span class="sw-stars" aria-label="' + n + ' stars">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= n ? 'on' : '') + '">★</i>'; }).join('') + '</span>'; }
+
+  /* ---------- 1. the opening: Reb Yona needs a signalman ---------- */
+  function title() {
+    R = null; armed = false; $('#card').hidden = true; $('#levers').innerHTML = '';
+    var first = !P.seen, lines = first ? ['Good morning! I am Reb Yona, the stationmaster.', 'Word cars come in all day. Read each car and pull the right lever. Send it to the right train!']
+      : ['Welcome back, signalman!', 'The trains are waiting.'];
+    ui.innerHTML = '<div class="sw-panel sw-title"><h1>The Switch Yard</h1><p class="sw-sub">Read the car. Pull the lever.</p>' + bubble(lines) + go(first ? 'Start' : 'To the station') + '</div>';
+    speak(lines.join(' '));
+    $('#go').onclick = function () { P.seen = true; save(); if (first) intro(nextLevel().id); else map(); };
+  }
+
+  /* ---------- 2. the station: every line, by platform ---------- */
+  function map() {
+    R = null; armed = false; $('#card').hidden = true; $('#levers').innerHTML = ''; speak('');
+    var nx = nextLevel();
+    var html = B.chapters.map(function (c) {
+      var ls = B.levels.filter(function (l) { return l.ch === c.id; });
+      return '<section class="sw-ch"><h2>' + esc(c.name) + '</h2><div class="sw-lines">' + ls.map(function (l) {
+        return '<button class="sw-line' + (l.id === nx.id ? ' next' : '') + (passed(l.id) ? ' done' : '') + '" data-lv="' + l.id + '"><b>' + esc(l.name) + '</b>' + stars(l.id) + '</button>'; }).join('') + '</div></section>';
+    }).join('');
+    ui.innerHTML = '<div class="sw-panel sw-map"><h1>The Station</h1>' + go('Play: ' + nx.name) + '<div class="sw-chs">' + html + '</div></div>';
+    $('#go').onclick = function () { intro(nx.id); };
+    [].forEach.call(document.querySelectorAll('.sw-line'), function (b) { b.onclick = function () { intro(b.getAttribute('data-lv')); }; });
+  }
+
+  /* ---------- 3. before a line: How to do it (the lesson's steps and one worked car) ---------- */
+  function intro(lv) {
+    var l = B.level(lv), h = B.howTo(lv); R = null; armed = false; $('#card').hidden = true;
+    if (W && W.setTracks) W.setTracks(colorsOf(lv));
+    var levs = B.PAIR[l.op] ? '' : '<div class="sw-tracks">' + B.tracks[l.op].map(function (t) { return '<span style="--c:' + (B.colors[t] || '#2f6fd0') + '">' + esc(B.label(t)) + '</span>'; }).join('') + '</div>';
+    ui.innerHTML = '<div class="sw-panel sw-intro"><small>' + esc(chName(l.ch)) + '</small><h1>' + esc(l.name) + '</h1>' + levs +
+      '<ol class="sw-steps">' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+      '<p class="sw-ex"><b>Example:</b> ' + esc(h.example) + '</p>' + go('Start the line') + '</div>';
+    speak(l.name + '. ' + h.steps.join(' '));
+    $('#go').onclick = function () { start(lv); };
+  }
+
+  /* ---------- 4. a line: RUN cars, a little review from lines he passed, a miss comes back ---------- */
+  function deal(lv) {
+    var l = B.level(lv), idx = [], i;
+    for (i = 0; i < l.count; i++) idx.push(i);
+    var pick = null;
+    for (var tries = 0; tries < 200; tries++) {   /* shuffled, never three of one track in a row (1.0 review 1: a pattern lets him win without reading) */
+      var a = shuffle(idx.slice()).slice(0, Math.min(RUN, l.count)), ok = true;
+      if (!B.PAIR[l.op]) for (var k = 2; k < a.length; k++) { var r0 = B.judge(lv, a[k], '').right; if (r0 === B.judge(lv, a[k - 1], '').right && r0 === B.judge(lv, a[k - 2], '').right) { ok = false; break; } }
+      pick = a; if (ok) break;
+    }
+    var q = pick.map(function (i) { return { lv: lv, i: i }; });
+    /* REVIEW: up to two cars from lines he passed with the same levers (the levers never change in a line) */
+    var rev = B.levels.filter(function (o) { return o.id !== lv && o.op === l.op && passed(o.id); });
+    for (var r = 0; r < REVIEW && rev.length; r++) { var o = rev[Math.floor(Math.random() * rev.length)]; q.splice(Math.min(q.length, 4 + r * 4), 0, { lv: o.id, i: Math.floor(Math.random() * o.count), review: true }); }
+    return q;
+  }
+  function start(lv) {
+    var l = B.level(lv); if (!l) return map();
+    if (W && W.setTracks) W.setTracks(colorsOf(lv));
+    S.filled = 0; S.fresh = false;   /* a new line: the cars on the trains start again (the money and the best streak go on) */
+    R = { lv: lv, queue: deal(lv), shown: 0, first: 0, fresh: 0, best: 0, streak: 0, seen: {}, used: {} };
+    R.queue.forEach(function (c) { R.used[c.lv + '#' + c.i] = 1; });
+    ui.innerHTML = ''; $('#card').hidden = false; hud(); next();
+  }
+  var cur = null;
+  function cardHtml(it, revealed) {
+    var t = esc(it.text), mark = function (s) { return s.replace(/\*([^*]+)\*/, '<mark>$1</mark>'); };
+    if (revealed) t = esc(revealed);
+    else if (it.op === 'ask' || it.op === 'cmd') t = t + '<span class="sw-endbox" aria-label="end mark missing"></span>';
+    else if (it.pair && it.op !== 'find') t = t.replace('_', '<span class="sw-gap" aria-label="gap"></span>');
+    return '<div class="sw-q' + (it.text.length > 34 ? ' long' : '') + '">' + mark(t) + '</div>';
+  }
+  function next() {
+    if (!R) return;
+    if (!R.queue.length) return finish();
+    var c = R.queue.shift(), it = B.item(c.lv, c.i);
+    cur = { lv: c.lv, i: c.i, it: it, again: !!c.again, review: !!c.review, missed: false }; seq++; S.item(); if (cur.again) S.paid = true;
+    R.shown++; if (!cur.again) R.fresh++;
+    var tag = cur.again ? 'This car is back' : cur.review ? 'Review car: ' + B.level(c.lv).name : '';
+    $('#card').innerHTML = (tag ? '<div class="sw-tag">' + esc(tag) + '</div>' : '') + cardHtml(it) + '<div class="sw-ask">' + esc(it.ask) + '</div>';
+    levers(false);
+    speak(it.say + ' ' + it.ask);
+    var secs = Math.min(3.2, 1.0 + it.say.split(' ').length * 0.18);   /* the car reaches the switch as the reading ends (1.0's B5: the levers wake no sooner) */
+    var mine = seq; W.arrive(it.plate || '', secs, function () { if (mine === seq && R) { armed = true; levers(true); } });
+  }
+  function levers(on, mark) {
+    if (!cur) { $('#levers').innerHTML = ''; return; }
+    var it = cur.it, cols = colorsOf(R ? R.lv : it.lv);
+    $('#levers').innerHTML = it.levers.map(function (t, k) {
+      var st = mark ? (mark.right === t ? ' right' : mark.picked === t ? ' off' : ' dim') : '';
+      return '<button class="sw-lv' + st + '" data-k="' + k + '" style="--c:' + cols[k] + '" aria-keyshortcuts="' + (k + 1) + '"' + (on ? '' : ' disabled') + '>' + esc(it.pair ? t : B.label(t)) + '</button>';
+    }).join('');
+    $('#levers').className = 'sw-levers n' + it.levers.length;
+  }
+  function revealText(it, right) {
+    if (it.op === 'ask') return it.text + (right === 'Question' ? '?' : '.');
+    if (it.op === 'cmd') return it.text + (right === 'Exclamation' ? '!' : '.');
+    if (it.op === 'cap' && right === 'Proper noun') return it.text.replace(/\*([^*]+)\*/, function (m, w) { return '*' + w.charAt(0).toUpperCase() + w.slice(1) + '*'; });
+    var rv = B.reveal(it.lv, it.i); return rv.whole || '';
+  }
+  function choose(k) {
+    if (!armed || !cur || !R) return; armed = false;
+    var it = cur.it, pick = it.levers[k], j = B.judge(it.lv, it.i, pick), rv = B.reveal(it.lv, it.i), right = j.right, rk = it.levers.indexOf(right);
+    var btn = document.querySelector('.sw-lv[data-k="' + k + '"]');
+    levers(false, { picked: pick, right: right });
+    if (j.ok) {
+      var firstTry = !cur.again && !cur.missed; if (firstTry) R.first++;
+      R.streak++; R.best = Math.max(R.best, R.streak); W.streak(R.streak);
+      S.right(document.querySelector('.sw-lv[data-k="' + k + '"]') || btn);
+      var rt = revealText(it, right);
+      $('#card').innerHTML = cardHtml(it, rt || null) + '<div class="sw-why ok">' + esc(rv.why) + '</div>';
+      var mine = seq; W.right(k, function () { if (mine !== seq) return; setTimeout(function () { if (mine === seq) next(); }, reduce ? 400 : 1100); });
+      setTimeout(hud, 460);
+    } else {
+      cur.missed = true; R.streak = 0; W.streak(0); S.wrong(btn);
+      var h = B.howTo(it.lv);
+      $('#card').innerHTML = cardHtml(it) + '<div class="sw-why no"><p>' + esc(rv.why) + '</p>' + (rv.whole ? '<p class="sw-whole">' + esc(rv.whole) + '</p>' : '') +
+        '<p class="sw-right">It goes to <b style="color:' + colorsOf(R.lv)[rk] + '">' + esc(it.pair ? right : B.label(right)) + '</b>.</p>' +
+        '<details class="sw-how"><summary>How to do it</summary><ol>' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></details></div>';
+      speak(rv.why);
+      /* it comes back 2 cars later (no pay), and a fresh car of the same track later still */
+      R.queue.splice(Math.min(2, R.queue.length), 0, { lv: it.lv, i: it.i, again: true });
+      var l = B.level(it.lv), fresh = [];
+      for (var i = 0; i < l.count; i++) if (!R.used[it.lv + '#' + i] && (B.PAIR[l.op] || B.judge(it.lv, i, '').right === right)) fresh.push(i);
+      if (fresh.length && !cur.again) { var fi = fresh[Math.floor(Math.random() * fresh.length)]; R.used[it.lv + '#' + fi] = 1; R.queue.splice(Math.min(5, R.queue.length), 0, { lv: it.lv, i: fi }); }
+      var mine2 = seq;
+      W.wrong(k, rk, function () { if (mine2 !== seq) return;
+        $('#levers').innerHTML = '<div class="sw-nextwrap">' + go('Next car', 'nextcar') + '</div>'; $('#levers').className = 'sw-levers';
+        $('#nextcar').onclick = function () { next(); }; });
+      setTimeout(hud, 160);
+    }
+  }
+
+  /* ---------- 5. the end of a line: the trains leave on time ---------- */
+  function backToLesson() { try { S.speak(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
+  function finish() {
+    var r = R; R = null; cur = null; armed = false; $('#levers').innerHTML = '';
+    var n = Math.max(1, r.fresh), ok = r.first, frac = ok / n, pass = frac >= PASS, st = ok === n ? 3 : pass ? 2 : 1, l = B.level(r.lv), old = P.lv[r.lv] || {};
+    P.lv[r.lv] = { pass: !!(old.pass || pass), best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st) }; save();
+    $('#card').innerHTML = '<div class="sw-q">' + (pass ? 'All aboard! The trains leave on time.' : 'The trains are loaded.') + '</div>';
+    speak(pass ? 'All aboard! The trains leave on time!' : 'The trains are loaded. Try the line again to get more right the first time.');
+    W.leave(function () {
+      $('#card').hidden = true;
+      var html = '<h2>' + (pass ? 'On time!' : 'Good work, signalman!') + '</h2>' + S.finish(st) +
+        '<p class="sw-res">' + ok + ' of ' + n + ' cars right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '</p>' +
+        '<p class="sw-res2">' + (pass ? esc(l.name) + ': done.' : 'Get ' + Math.ceil(PASS * n) + ' of ' + n + ' right the first time to finish the line.') + '</p>';
+      var nx = B.rung(l.skill).filter(function (o) { return !passed(o.id); })[0];
+      if (FROM) {
+        ui.innerHTML = '<div class="sw-panel sw-end">' + html + '<div class="sw-btns">' + go('Back to the lesson') + plainBtn(pass ? 'Play on' : 'Try again', 'again') + '</div></div>';
+        $('#go').onclick = backToLesson; $('#again').onclick = function () { pass ? intro((nx || nextLevel()).id) : start(r.lv); };
+        return;
+      }
+      ui.innerHTML = '<div class="sw-panel sw-end">' + html + '<div class="sw-btns">' + go(pass ? 'Next line' : 'Try again') + plainBtn('The station', 'tomap') + '</div></div>';
+      $('#go').onclick = function () { pass ? intro(nextLevel().id) : start(r.lv); };
+      $('#tomap').onclick = map;
+    });
+  }
+
+  /* ---------- his hands: tap a lever, or keys 1 to 4 ---------- */
+  $('#levers').addEventListener('click', function (e) { var b = e.target.closest('.sw-lv[data-k]'); if (b && !b.disabled) choose(Number(b.getAttribute('data-k'))); });
+  addEventListener('keydown', function (e) { if (/^[1-4]$/.test(e.key) && armed && cur && Number(e.key) <= cur.it.levers.length) { e.preventDefault(); choose(Number(e.key) - 1); } });
+
+  window.__sw = { B: B, start: start, intro: intro, map: map, title: title, choose: choose,
+    state: function () { return { seq: seq, armed: armed, lv: R && R.lv, cur: cur && { lv: cur.lv, i: cur.i, again: cur.again }, left: R ? R.queue.length : 0, R: R && { first: R.first, fresh: R.fresh }, P: P, stage: S.state(), flat: !W || W.flat }; } };
+
+  /* ---------- start: the world, then the line the lesson asked for (or the opening) ---------- */
+  function boot(St) {
+    try { W = St && !St.flat ? makeWorld(St) : flatWorld(); } catch (e) { try { console.warn('Switch Yard: 3D did not start, flat yard', e); } catch (x) {} W = flatWorld(); }
+    if (St && St.show) St.show();
+    hud();
+    var q = new URLSearchParams(location.search), rung = q.get('skill') ? B.rung(q.get('skill')) : [];
+    FROM = q.get('from') === 'lesson' && window.parent !== window;
+    var want = B.level(q.get('lv') || '') || rung.filter(function (l) { return !passed(l.id); })[0] || rung[0];
+    if (want) { P.seen = true; save(); intro(want.id); } else title();
+  }
+  window.TLStage.make($('#stage'), { mood: 'gold', fov: 50, reduce: reduce }).then(boot, function () { boot(null); });
+})();
