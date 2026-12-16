@@ -7,6 +7,11 @@
 - **Engine:** `v2/app/grammar/gr-unit.js` (one maker for every grammar lesson) + one data file per lesson (`g2-1.js` ...). Method: code and rules (SYSTEM.md section 2): say the rule, light up the parts of a real sentence, practice with feedback, build sentences by hand (new kind `wbuild`). Our own sentences, Shmuli and Eli's family (her rule: never the books' sentences).
 - **Pictures:** only from `art/` (the Grade 1 sukkah storybook pages and the cast). No new art ordered yet.
 
+## Level split (2026-12-16, PROMPT-V4)
+- **3L** (session_011aBuQseg82vDqJgzpzMs2u): Level 2 (`g2-*`), and the shared maker `gr-unit.js` (others ask 3L in this card for maker changes, or add a small, backward-safe option and say so here).
+- **3L2** (session_01BjE2DdT899YcWXEPcMi1ob): Level 3 (`g3-*`), her Grade 3 book order. HANDOFF `docs/v2-all/pieces/grammar-3L2-HANDOFF.md`.
+- **3L3** (session_019CjfB6guMhk3BUEHtjEAQG, from 2026-12-16 14:05): Level 4 (`g4-*`), then Level 5. HANDOFF `docs/v2-all/pieces/grammar-3L3-HANDOFF.md`. Maker: added only the Grades 4-5 cast to CAST and NAMES (backward-safe).
+
 ## Lessons
 | # | Skill | Code | Page | Status |
 |---|---|---|---|---|
@@ -79,3 +84,8 @@ The 3 changes that matter most: (1) fix the two g2-8 rules; (2) fix the g2-7 nou
 
 ## REV1 GRAM-G2 notes fixed (3L, 2026-12-16 14:30)
 Every point fixed: product 4 in the test (all 10 Done at 1366 and 390, 0 fails); "Builds on" shown; g2-3 why; g2-5 "usually"; g2-4 warm-ups from Lesson 1 and "telling part"; g2-7 and g2-8 rules made true; g2-10 why names the right forms. Re-review GRAM-G2-FIX asked.
+
+## Level 4 lessons (seat 3L3)
+| # | Skill | Code | Page | Status |
+|---|---|---|---|---|
+| G4-1 | The four kinds of sentences | GRAM.L04.01 | `/grammar/g4-1.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; audit meets all but review |
