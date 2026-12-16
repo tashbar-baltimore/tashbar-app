@@ -53,6 +53,13 @@ All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all 
 - Done 2026-12-16: GRAM-G4-B-FIX passed (1L0); rules 12 and 14 on g4-1..g4-10 (`docs/v2-all/FIX2.md`); the grammar maker's opening takes hook.pair + hook.point (FIX3 since added the point box and t.vs to the teach screens).
 - Done before: reviewed GRAM-G3-A, GRAM-G2-B (MISTAKES 36), WS-G1-B, YARD-1-FIX.
 
+## Plan for GRAM-G4-F (g4-26 to g4-30), after GRAM-G4-E passes
+- g4-26 GRAM.L04.25 order of adjectives: number, opinion, size, age, color (two big old red boats). Break-test: only two or three adjectives at a time; no pair where both orders are said (a little old man / an old little man): use number + size, size + color, opinion + color only; builds take only the one order.
+- g4-27 GRAM.L04.26 adjectives that compare: -er (two things), -est (three or more); spelling: big, bigger (double), nice, nicer (drop e), happy, happier (y to i). Break-test: no long words (more/most is g4-28); no good/bad (g4-29); "than" after -er.
+- g4-28 GRAM.L04.27 more and most: long adjectives (careful, more careful, most careful); never "more bigger". Break-test: two-syllable words that take both (quieter / more quiet) left out.
+- g4-29 GRAM.L04.28 good, better, best; bad, worse, worst. Break-test: "well" left out (adverb, Lesson 30); "badder", "gooder", "more better" as the wrong forms.
+- g4-30 GRAM.L04.29 adverbs: how (quickly), when (today), where (outside). Break-test: -ly adjectives (friendly, lovely) never asked; "fast" and "hard" (both adjective and adverb) only after a verb; taps say "tells how, when or where".
+
 ## Plan for GRAM-G4-D (g4-16 to g4-20), book B5 (the lighthouse)
 - g4-16 GRAM.L04.15 progressive verbs: is/are + -ing (now), was/were + -ing (past), will be + -ing. Break-test: -ing spelling (running, making) shown as whole words, never asked to spell; "is" alone never counted as progressive; a noun ending in -ing (the ceiling, the morning) never a card.
 - g4-17 GRAM.L04.16 linking verbs: is, am, are, was, were link the subject to a word that names or describes it. Break-test: "is" with -ing is a helper (Lesson 15), so linking items never have -ing after is; seem/feel/look left out (they can be action verbs).
