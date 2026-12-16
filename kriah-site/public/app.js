@@ -739,11 +739,11 @@ function reward(r){
 }
 /* The palace: each new rank opens a new room (2.0 Kingdom art). His own progress only, never other children. */
 const ROOMS = [
-  {id:'treasury', rank:0, name:'The Treasury',  pic:'ycw-k-vault',     what:'His crown jewels'},
+  {id:'treasury', rank:0, name:'The Treasury',  pic:'ycw-k-vault',     what:'Your crown jewels'},
   {id:'library',  rank:1, name:'The Library',   pic:'ycw-k-library',   what:'Memory pictures. Trace a letter'},
-  {id:'trophies', rank:2, name:'The Trophy Hall', pic:'ycw-k-trophies', what:'His best records'},
+  {id:'trophies', rank:2, name:'The Trophy Hall', pic:'ycw-k-trophies', what:'Your best records'},
   {id:'study',    rank:3, name:'The Study Hall', pic:'ycw-k-hall',     what:'The road to Kriyah master'},
-  {id:'light',    rank:4, name:'The Hall of Light', pic:'ycw-k-gate-hall', one:true, what:'The reading rules he knows'},
+  {id:'light',    rank:4, name:'The Hall of Light', pic:'ycw-k-gate-hall', one:true, what:'The reading rules you know'},
   {id:'summit',   rank:5, name:'The Summit',    pic:'ycw-k-summit',    what:'The crown of the Prince'}];
 const roomPic = (r, part) => r.one ? `art/${r.pic}.webp` : `art/${r.pic}-${part||2}.webp`;
 function palace(){
@@ -776,8 +776,8 @@ function room(r){
       return `<li class="${d?'done':now?'now':''}"><span>${d?'&#10004;':now?'&#9654;':''}</span>${esc(l.name)}${now?` <small>(${at-first} of ${xs.length})</small>`:''}</li>`; }).join('')}</ol>`; }
   else if(r.id==='light'){ const C=window.KriahCourse, at=(K.S.course&&K.S.course.at)||0;   // the course's rule lessons (not a letter, not a gate)
     const xs=C.SEQ.map((x,i)=>[x,i]).filter(([x,i])=>x.u>0&&x.u<8&&!/^Meet |gate$|door$|^The (Tower top|Hall of Secrets)$|^Across/.test(x.t));
-    body=`<p>The reading rules. Each one he knows is a gold seal.</p><div class="seals">${xs.map(([x,i])=>`<div class="seal ${at>i?'on':''}"><i>&#10022;</i><small>${esc(x.t)}</small></div>`).join('')}</div>`; }
-  else if(r.id==='summit'){ body=`<div class="bigcrown">&#9819;</div><h3>${name()}, Prince of the Kingdom</h3><p>He reads the siddur smoothly. The whole kingdom is proud of him.</p>`; }
+    body=`<p>The reading rules. Each one you know is a gold seal.</p><div class="seals">${xs.map(([x,i])=>`<div class="seal ${at>i?'on':''}"><i>&#10022;</i><small>${esc(x.t)}</small></div>`).join('')}</div>`; }
+  else if(r.id==='summit'){ body=`<div class="bigcrown">&#9819;</div><h3>${name()}, Prince of the Kingdom</h3><p>You read the Siddur smoothly. The whole kingdom is proud of you!</p>`; }
   app.innerHTML=`<section class="roomview"><div class="roombg ${r.one?'one':''}">${bg}</div><div class="roomcard"><h2>${esc(r.name)}</h2>${body}
     <div class="row"><button class="gold" data-go="palace">Back to the palace</button></div></div></section>`;
   if(r.id==='library') Store.library().then(L => { const c=app.querySelector('.roomcard h2'); if(!L||!c) return; const wk=(L.weeks||{})['w'+Math.floor(Date.now()/6048e5)]||0;
