@@ -113,8 +113,10 @@
      },
      {
       "skill": "Diphthongs ou, ow, oi, oy",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws16.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U16",
+      "game": "Snowline (level to come)"
      }
     ],
     "2": [
@@ -2232,10 +2234,10 @@
      },
      {
       "skill": "Compound sentences",
-      "lesson": "",
+      "lesson": "/grammar/g3-13.html",
       "source": "her Grade 3 grammar book, lesson 16",
       "code": "GRAM.L03.11",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: simple or compound)"
      },
      {
       "skill": "Punctuating simple and compound sentences",
