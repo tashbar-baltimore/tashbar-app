@@ -812,6 +812,15 @@
    "method": "Concept: objects, then picture (bar model), then rule (Singapore). Steps: worked example, I do, we do, you do. Grades 6-8 problem first.",
    "game": "The Sky Bridges (facts); The Builders' Yard (place value, fractions); The Harbour Pilot (number line)",
    "grades": {
+    "K": [
+     {
+      "skill": "Numbers 11 to 20: 10 and some more",
+      "lesson": "/g0-math/teen.html",
+      "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
+      "code": "MATH.NUM.L01.03",
+      "game": ""
+     }
+    ],
     "1": [
      {
       "skill": "Add one-digit numbers with counters",
