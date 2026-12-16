@@ -312,6 +312,16 @@ walking in with him, crossing the courtyard to the doors. Doors are real buttons
 uses a fixed 76 degree view. Lessons 21-64 at 390 looked at: fine. play-local 101 ok, play-course ok; preview 1797450003-a22d.
 Order KRIAH-WALK-1 (orders/KRIAH-WALK-1.md) sent, Gmail thread 1a2805f3fadbe95a: 5 people x front/back/side/talk + 2 gate guards.
 Gotcha: a texture cloned before its picture loads must be dispose()d before needsUpdate, or WebGL refuses the bigger picture.
-NEXT (FRONT seat), exact next step: when KRIAH-WALK-1 arrives, check each against the order, art/ + catalog rows, add to world.js
-SHEET (front walkers coming toward him, side walkers crossing, talking pairs at the fountain, guards at the gate). Meanwhile: sound
-of footsteps and the crowd in kksound.js; the Warm-up Garden and the lesson rooms in the same 3D world.
+DONE 2026-12-16 (FRONT seat):
+- W6 footsteps (kksound step). W7 the lesson rooms are 3D too (HoS: "Make the lesson rooms 3D also"): world.js createLand,
+  gate.js land3 (falls back to the 2D picture room on reduced motion / no WebGL / ?flat); quest.js walks him one stretch per step.
+- PICTURES BROUGHT IN (Drive "Tashbar Art Inbox", issue #1489): all 22 of KRIAH-WALK-1, checked against the order:
+  kk-walk-{a,b,c,d,e}-{front,back,side,talk} (a Shmuli, b Dovi, c father, d rebbe with sefer, e Yitzy) and kk-guard-left/right.
+  Originals in art/originals; walk sheets split into -1/-2 webp halves in art/pics; catalog rows. tools/site-art.js copies them.
+- They are in the walk: boys and fathers walk up with him, come toward him, cross the courtyard (side view, turned to the way
+  they walk), friends talk by the fountain, the rebbe walks with his sefer; the lesson-room paths have them too (world.js CAST).
+- Guards: only frame 3 of each guard sheet shows a kippah, so they stand still on frame 3 (catalog row says so). HOS QUESTION sent:
+  may frames 1, 2, 4 be used, or re-send with a kippah in every frame?
+Checks: walk.js 1366 + 390 and look3.js L60: 0 errors, 0 missing files, looked at; play-local passes.
+NEXT (FRONT seat), exact next step: the crowd sound (soft voices in the courtyard) in kksound.js; the Warm-up Garden in the
+same 3D world; then wait for the HoS look at the preview (no pull request until then).

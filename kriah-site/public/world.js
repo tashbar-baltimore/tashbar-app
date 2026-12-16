@@ -6,6 +6,26 @@
    Pictures from the shared library (art/): the gate and courtyard of order KRIAH-GATE-2 (kk2-*), and the Royal Road pieces (world-*):
    'world-r2-skyline' 'world-lawn' 'world-r-avenue' 'world-r-plaza' 'world-r-cypress' 'world-r-hedge' 'world-r-flowerbed' 'world-r-topiary-cone' 'world-r2-column'
    'world-r-ari-walk' 'world-r-ari-stand' 'world-r-adult-walk' 'world-r-adult-stand' 'kk2-gate-wall' 'kk2-gate-door-left' 'kk2-gate-door-right' 'kk2-court-back' 'kk2-court-fountain' */
+/* ---------- the people (order KRIAH-WALK-1, art/kk-walk-*): five of them, each seen from the front, the back and the side (8 walking frames)
+   and talking (4 frames). A frame is 256 x 512; the figure stands from y 60 to y 495. a Shmuli, b Dovi, c a father, d the rebbe, e Yitzy. ---------- */
+const CAST = {a:1.2, b:1.45, c:1.85, d:1.8, e:1.35}, CAST_PICK = ['a','b','e','a','b','e','c','d','c'];
+const castKind = () => CAST_PICK[Math.floor(Math.random()*CAST_PICK.length)];
+function castSheets(tex, slices){ const S={}; for(const k in CAST){ const n='kk-walk-'+k+'-';
+  S[k]={h:CAST[k], front:tex(slices(n+'front',2),{max:2048}), back:tex(slices(n+'back',2),{max:2048}), side:tex(slices(n+'side',2),{max:2048}), talk:tex([n+'talk'],{max:1024})}; } return S; }
+const NF = s => s==='talk' ? 4 : 8;
+function castBody(THREE, S, k, sc){ const B=S[k], tx={};
+  for(const s of ['front','back','side','talk']){ const t=B[s].clone(); t.repeat.set(1/NF(s),1); t.needsUpdate=true; (B[s].userData.kids=B[s].userData.kids||[]).push(t); tx[s]=t; }
+  const mat=new THREE.MeshBasicMaterial({map:tx.talk, transparent:true, alphaTest:.3, toneMapped:false, side:THREE.DoubleSide});
+  const h=B.h*sc, H=h*512/440, m=new THREE.Mesh(new THREE.PlaneGeometry(H*.5, H), mat); m.geometry.translate(0, H/2-h*17/440, 0);
+  return {B, tx, mat, m, h}; }
+// he sees each one from where he stands: walking toward him = front, away = back, across = side (turned to the way he walks)
+function castPose(P, cam, dir){ const m=P.m, dx=cam.position.x-m.position.x, dz=cam.position.z-m.position.z, L=Math.hypot(dx,dz)||1;
+  m.rotation.y=Math.atan2(dx,dz); let s='talk', f, flip=1;
+  if(dir){ const d=(dir.x*dx+dir.z*dz)/L; s = d>.45 ? 'front' : d<-.45 ? 'back' : 'side'; if(s==='side') flip=(dir.x*dz-dir.z*dx)>=0?1:-1; f=Math.floor(P.dist/.34)%8; }
+  else f=[0,0,1,0,2,0,3,3,1][Math.floor(P.t/1.1)%9];
+  const t=P.tx[s]; if(P.mat.map!==t){ P.mat.map=t; P.mat.needsUpdate=true; } t.offset.x=f/NF(s); m.scale.x=flip; }
+function castFree(P){ for(const s in P.tx){ const k=P.B[s].userData.kids, j=k?k.indexOf(P.tx[s]):-1; if(j>=0) k.splice(j,1); P.tx[s].dispose(); } P.mat.dispose(); }
+
 export function createWorld(THREE, canvas, opts){
   opts = opts || {};
   const ART = opts.art || 'art/';
@@ -91,21 +111,15 @@ export function createWorld(THREE, canvas, opts){
   const resetDrop = i => { dp[i*3]=FTOP.x+(Math.random()-.5)*.2; dp[i*3+1]=FTOP.y; dp[i*3+2]=FTOP.z+(Math.random()-.5)*.2; const a=Math.random()*Math.PI*2, v=.35+Math.random()*.6; dv[i*3]=Math.cos(a)*v; dv[i*3+1]=1.3+Math.random()*1.1; dv[i*3+2]=Math.sin(a)*v; };
   for(let i=0;i<DN;i++){ resetDrop(i); dp[i*3+1]-=Math.random()*1.2; }
 
-  /* ---------- people: boys and their fathers walking (Royal Road walkers, 8-frame sheets seen from behind) ---------- */
-  const SHEET = {
-    boy:   {walk:tex(slices('world-r-ari-walk',2),{max:2048}), stand:tex(['world-r-ari-stand'],{max:1024}), wn:8, sn:4, asp:256/471, h:1.3},
-    man:   {walk:tex(slices('world-r-adult-walk',2),{max:2048}), stand:tex(['world-r-adult-stand'],{max:1024}), wn:8, sn:4, asp:256/496, h:1.85}
-  };
+  /* ---------- people: boys, fathers and a rebbe walking up the road, through the gate, across the courtyard and to the doors ---------- */
+  const SHEET = castSheets(tex, slices);
   const people = []; if(opts.debug) window.__kkw = {people, cam, THREE, get SHEET(){ return SHEET; }};
-  function person(kind, path, o){ o=o||{}; const S=SHEET[kind], sc=(o.scale||1)*(.92+Math.random()*.16);
-    const wt=S.walk.clone(), st=S.stand.clone(); [[wt,S.walk],[st,S.stand]].forEach(([t,o],i)=>{ t.repeat.set(1/(i?S.sn:S.wn),1); t.needsUpdate=true; (o.userData.kids=o.userData.kids||[]).push(t); });
-    const mat=new THREE.MeshBasicMaterial({map:wt, transparent:true, alphaTest:.3, toneMapped:false, side:THREE.DoubleSide});
-    const h=S.h*sc, m=plane(h*S.asp, h, mat); m.geometry.translate(0,h/2,0); scene.add(m);
-    const sh=shadow(0,0,h*.55);
-    const P={kind, m, mat, wt, st, S, sh, path:path.map(p=>new THREE.Vector3(p[0],0,p[1])), i:1, dist:Math.random()*3, speed:(o.speed||1.25)*(.9+Math.random()*.2), wait:o.wait||null, fade:o.fade!==false, a:0, gone:false, stand:!!o.stand, t:Math.random()*10};
+  function person(kind, path, o){ o=o||{}; const b=castBody(THREE, SHEET, kind, (o.scale||1)*(.94+Math.random()*.12)), m=b.m; scene.add(m);
+    const sh=shadow(0,0,b.h*.5);
+    const P=Object.assign(b, {kind, sh, path:path.map(p=>new THREE.Vector3(p[0],0,p[1])), i:1, dist:Math.random()*3, speed:(o.speed||1.25)*(.9+Math.random()*.2), wait:o.wait||null, fade:o.fade!==false, a:0, gone:false, stand:!!o.stand, t:Math.random()*10, near:o.near});
     m.position.copy(P.path[0]); people.push(P); return P; }
   const rnd = (a,b) => a+Math.random()*(b-a);
-  const kinds = () => Math.random()<.68 ? 'boy' : 'man';
+  const kinds = castKind;
   const doorKeys = Object.keys(DOORS);
   function toDoor(k){ const d=doorW[k]; return [[rnd(d.x0+.4,d.x1-.4), CZ+2.2], [d.x, CZ+.4]]; }
   // on the road: people walk up behind him, past him, and wait at the gate until it opens
@@ -113,12 +127,19 @@ export function createWorld(THREE, canvas, opts){
   // inside: from the gateway, round the fountain, to a door, and in
   function courtWalker(start){ const k=doorKeys[Math.floor(Math.random()*doorKeys.length)], s=Math.random()<.5?-1:1;
     const p=[[start?start[0]:rnd(-1.6,1.6), start?start[1]:-1.2], [s*rnd(4.5,7), CZ/2+rnd(-2,2)], ...toDoor(k)]; return person(kinds(), p, {}); }
-  const POOL = lite ? 7 : 11;
+  // others come out toward him on the road, and cross the courtyard from side to side
+  function roadComer(z){ const x=rnd(-2.4,2.4); return person(kinds(), [[x, z], [x+rnd(-.6,.6), 60]], {}); }
+  function crosser(){ const s=Math.random()<.5?-1:1, z=rnd(CZ+4, -5); return person(kinds(), [[s*13, z], [-s*13, z+rnd(-3,3)]], {}); }
+  const POOL = lite ? 8 : 12;
   let mode = opts.at==='court' ? 'court' : 'road', spawnT = 0;
-  if(mode==='road'){ for(let i=0;i<6;i++) roadWalker(rnd(8,26)); }
+  if(mode==='road'){ for(let i=0;i<5;i++) roadWalker(rnd(8,26)); for(let i=0;i<3;i++) roadComer(rnd(4,20)); }
+  for(let i=0;i<2;i++){ const P=crosser(); P.m.position.x*=rnd(-.6,.6); }
   for(let i=0;i<4;i++){ const P=courtWalker([rnd(-5,5), rnd(-4,CZ+6)]); P.i=1+Math.floor(Math.random()*2); }
-  // a few who stand and look at the fountain
-  [[-2.8,CZ/2+3.6],[2.6,CZ/2+3.9],[.6,CZ/2+4.4]].forEach(([x,z]) => person(kinds(), [[x,z],[x,z]], {stand:true}));
+  // friends standing by the fountain, talking
+  [[-3.1,CZ/2+3.6],[-2.3,CZ/2+3.9],[2.6,CZ/2+3.9],[3.4,CZ/2+3.5]].forEach(([x,z]) => person(kinds(), [[x,z],[x,z]], {stand:true}));
+  // the two guards of the Royal Gate stand on either side of the arch (only frame 3 of their sheets: the one with his kippah)
+  ['left','right'].forEach((side,i) => { const s=i?1:-1, t=tex(['kk-guard-'+side],{max:1024}), g=t.clone(); g.repeat.set(1/4,1); g.offset.x=2/4; g.needsUpdate=true; (t.userData.kids=t.userData.kids||[]).push(g);
+    const h=1.95, H=h*512/440, m=plane(H*.5, H, flat(g)); m.geometry.translate(0,H/2-h*17/440,0); m.position.set(s*(LW+1.25), 0, .7); scene.add(m); turners.push(m); shadow(s*(LW+1.25)+.15,.75,1); });
 
   /* ---------- the camera: his own eyes ---------- */
   const EYE=1.38;
@@ -153,7 +174,7 @@ export function createWorld(THREE, canvas, opts){
     // people
     spawnT-=dt;
     if(spawnT<=0){ spawnT=rnd(1.6,3.2); const live=people.filter(p=>!p.gone&&!p.stand).length;
-      if(live<POOL){ if(mode==='road') roadWalker(C.pos.z+rnd(4,9)); else courtWalker(); } }
+      if(live<POOL){ const r=Math.random(); if(mode==='road') (r<.7?roadWalker(C.pos.z+rnd(4,9)):roadComer(rnd(2,5))); else (r<.6?courtWalker():crosser()); } }
     for(let n=people.length-1;n>=0;n--){ const P=people[n]; P.t+=dt;
       let walking=false;
       if(!P.stand && !(P.wait==='gate' && gateK<.55 && P.i>=P.path.length-1 && P.m.position.distanceTo(P.path[P.path.length-1])<.05)){
@@ -164,16 +185,12 @@ export function createWorld(THREE, canvas, opts){
         if(P.i>=P.path.length && !P.wait && P.fade){ P.a=Math.max(0,P.a-dt*1.8); if(P.a<=0) P.gone=true; }
       }
       if(!P.gone) P.a=Math.min(1,P.a+dt*1.5);
-      const S=P.S;
-      if(walking){ if(P.mat.map!==P.wt){ P.mat.map=P.wt; P.mat.needsUpdate=true; } P.wt.offset.x=(Math.floor(P.dist/.36)%S.wn)/S.wn; }
-      else { if(P.mat.map!==P.st){ P.mat.map=P.st; P.mat.needsUpdate=true; } P.st.offset.x=([0,0,1,0,2,0,3,0][Math.floor(P.t/1.3)%8])/S.sn; }
-      // seen from behind: they face away from him, so they turn with him
-      P.m.rotation.y=Math.atan2(cam.position.x-P.m.position.x, cam.position.z-P.m.position.z);
+      castPose(P, cam, walking ? v : null);
       // walkers behind him (between him and the camera's back) never show; fade near and far
       const dz=cam.position.z-P.m.position.z, behind = dz < 1.8, near=Math.max(0,Math.min(1,(dz-1.8)/1.4));   // never a giant see-through head: he only sees people 2 m or more ahead
       P.mat.opacity=P.a*(behind?0:near); P.mat.transparent=true; P.m.visible=P.mat.opacity>.02;
       P.sh.position.set(P.m.position.x+.15, .03, P.m.position.z+.05); P.sh.material=shadeM; P.sh.visible=P.m.visible;
-      if(P.gone){ [[P.wt,S.walk],[P.st,S.stand]].forEach(([t,o])=>{ const k=o.userData.kids, j=k?k.indexOf(t):-1; if(j>=0) k.splice(j,1); }); scene.remove(P.m); scene.remove(P.sh); P.mat.dispose(); P.wt.dispose(); P.st.dispose(); people.splice(n,1); }
+      if(P.gone){ castFree(P); scene.remove(P.m); scene.remove(P.sh); people.splice(n,1); }
     }
     R3.render(scene, cam);
   }
@@ -258,20 +275,14 @@ export function createLand(THREE, canvas, opts){
   for(let z=PATH0-2; z>BZ+5; z-=6.5) [-1,1].forEach(s => indoor ? prop('world-r2-column', s*(PW/2+1.4), z, 5.6, 420/2026) : prop('world-r-cypress', s*(PW/2+1.8), z, 5.8, 360/2048));
   if(!indoor) for(let z=PATH0; z>BZ+4; z-=10.5) [-1,1].forEach(s => { const m=plane(10.5, 1, flat(tex(slices('world-r-flowerbed',3),{max:3000}))); m.geometry.translate(0,.5,0); m.position.set(s*(PW/2+.6),0,z-5.25); m.rotation.y=s*Math.PI/2; scene.add(m); });
 
-  /* people walking up the path to the castle (seen from behind, as he is walking the same way) */
-  const SHEET = {
-    boy:{walk:tex(slices('world-r-ari-walk',2),{max:2048}), stand:tex(['world-r-ari-stand'],{max:1024}), wn:8, sn:4, asp:256/471, h:1.3},
-    man:{walk:tex(slices('world-r-adult-walk',2),{max:2048}), stand:tex(['world-r-adult-stand'],{max:1024}), wn:8, sn:4, asp:256/496, h:1.85}
-  };
-  const people=[]; const rnd=(a,b)=>a+Math.random()*(b-a);
-  function person(z, x){ const kind=Math.random()<.68?'boy':'man', S=SHEET[kind], wt=S.walk.clone(), st=S.stand.clone();
-    [[wt,S.walk,S.wn],[st,S.stand,S.sn]].forEach(([t,o,n])=>{ t.repeat.set(1/n,1); t.needsUpdate=true; (o.userData.kids=o.userData.kids||[]).push(t); });
-    const h=S.h*rnd(.92,1.08), mat=new THREE.MeshBasicMaterial({map:wt, transparent:true, alphaTest:.3, toneMapped:false, side:THREE.DoubleSide});
-    const m=plane(h*S.asp, h, mat); m.geometry.translate(0,h/2,0); m.position.set(x==null?rnd(-PW/2+.5,PW/2-.5):x, 0, z); scene.add(m);
-    const P={S, kind, m, mat, wt, st, sh:shadow(0,0,h*.55), speed:rnd(1.05,1.4), dist:Math.random()*3, a:0, t:Math.random()*9, stop:Math.random()<.25?rnd(BZ+8,BZ+16):null};
+  /* people on the path: most walk up to the castle with him (seen from behind), some come back toward him, a few stop to talk */
+  const SHEET = castSheets(tex, slices);
+  const people=[]; const rnd=(a,b)=>a+Math.random()*(b-a); const dirUp=new THREE.Vector3(0,0,-1), dirDown=new THREE.Vector3(0,0,1);
+  function person(z, x, back){ const b=castBody(THREE, SHEET, castKind(), rnd(.94,1.06)), m=b.m; m.position.set(x==null?rnd(-PW/2+.5,PW/2-.5):x, 0, z); scene.add(m);
+    const P=Object.assign(b, {sh:shadow(0,0,b.h*.5), back:!!back, speed:rnd(1.05,1.4), dist:Math.random()*3, a:0, t:Math.random()*9, stop:!back&&Math.random()<.25?rnd(BZ+8,BZ+16):null});
     people.push(P); return P; }
   const POOL = lite ? 6 : 10;
-  for(let i=0;i<POOL-2;i++) person(rnd(BZ+6, PATH0-6));
+  for(let i=0;i<POOL-2;i++) person(rnd(BZ+6, PATH0-6), null, i%3===2);
 
   /* the camera: his eyes. step(k) walks him from the start of the path (k 0) to near the castle (k 1) */
   const EYE=1.38, Z0=PATH0-1, Z1=BZ+11;
@@ -287,18 +298,16 @@ export function createLand(THREE, canvas, opts){
     ptr.x+=(ptr.tx-ptr.x)*Math.min(1,dt*3); ptr.y+=(ptr.ty-ptr.y)*Math.min(1,dt*3);
     cam.position.set(sway+Math.sin(t/7000)*.25, EYE+bob+idle, C.z); look.set(ptr.x*1.8+Math.sin(t/9000)*.5, 4.2-ptr.y*.9, BZ); cam.lookAt(look);
     for(const m of turners) m.rotation.y=Math.atan2(cam.position.x-m.position.x, cam.position.z-m.position.z)*.6;
-    if(people.filter(p=>!p.gone).length<POOL && Math.random()<dt*.5) person(C.z+rnd(3,6));
-    for(let n=people.length-1;n>=0;n--){ const P=people[n], S=P.S; P.t+=dt; let walking=false;
+    if(people.filter(p=>!p.gone).length<POOL && Math.random()<dt*.5){ if(Math.random()<.3) person(BZ+rnd(5,8), null, true); else person(C.z+rnd(3,6)); }
+    for(let n=people.length-1;n>=0;n--){ const P=people[n]; P.t+=dt; let walking=false;
       if(P.stop!=null && P.m.position.z<=P.stop){ if(P.t>12){ P.stop=null; } }
-      else if(!P.gone){ P.m.position.z-=P.speed*dt; P.dist+=P.speed*dt; walking=true; if(P.stop!=null && P.m.position.z<=P.stop) P.t=0; }
-      if(P.m.position.z<BZ+3) P.gone=true;
+      else if(!P.gone){ P.m.position.z+=(P.back?1:-1)*P.speed*dt; P.dist+=P.speed*dt; walking=true; if(P.stop!=null && P.m.position.z<=P.stop) P.t=0; }
+      if(P.m.position.z<BZ+3 || P.m.position.z>PATH0+4) P.gone=true;
       P.a = P.gone ? Math.max(0,P.a-dt*1.5) : Math.min(1,P.a+dt*1.2);
-      if(walking){ if(P.mat.map!==P.wt){ P.mat.map=P.wt; P.mat.needsUpdate=true; } P.wt.offset.x=(Math.floor(P.dist/.36)%S.wn)/S.wn; }
-      else { if(P.mat.map!==P.st){ P.mat.map=P.st; P.mat.needsUpdate=true; } P.st.offset.x=([0,0,1,0,2,0,3,0][Math.floor(P.t/1.3)%8])/S.sn; }
-      P.m.rotation.y=Math.atan2(cam.position.x-P.m.position.x, cam.position.z-P.m.position.z);
+      castPose(P, cam, walking ? (P.back?dirDown:dirUp) : null);
       const dz=cam.position.z-P.m.position.z; P.mat.opacity=P.a*Math.max(0,Math.min(1,(dz-1.8)/1.4)); P.m.visible=P.mat.opacity>.02;
       P.sh.position.set(P.m.position.x+.15,.03,P.m.position.z+.05); P.sh.visible=P.m.visible;
-      if(P.gone && P.a<=0){ [[P.wt,S.walk],[P.st,S.stand]].forEach(([tt,o])=>{ const k=o.userData.kids, j=k?k.indexOf(tt):-1; if(j>=0) k.splice(j,1); tt.dispose(); }); scene.remove(P.m); scene.remove(P.sh); P.mat.dispose(); people.splice(n,1); } }
+      if(P.gone && P.a<=0){ castFree(P); scene.remove(P.m); scene.remove(P.sh); people.splice(n,1); } }
     R3.render(scene, cam); }
   raf=requestAnimationFrame(frame);
   if(opts.debug) window.__kkl={people, cam, C};
