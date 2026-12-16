@@ -137,10 +137,11 @@ function twins(s, stage, ad){ const m = s.it; if(!m.twins || !m.twins.length || 
 function model(s, stage, ad){
   const it = s.it;
   if(it.ear || !it.parts){ card(stage, face(it)); ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Show him how: ' : 'Read it to him smoothly: '}<b>${esc(it.say)}</b></p>`; ad.hidden=false; go(Q.W.front, 'Next', next, 900); return; }
-  const parts = it.parts, ps = it.partsSay || parts, heb1 = /[֐-׿]/.test(parts[0]);
+  const parts = it.parts, line = bigOf(it)==='line' || parts.some(x=>/\s/.test(x)), heb1 = !line && /[֐-׿]/.test(parts[0]);
+  const ps = line || !it.partsSay || it.partsSay.some(x=>/[֐-׿]/.test(x)) ? (line ? String(it.say).split(/\s+/) : (it.partsSay||parts)) : it.partsSay;   // a siddur line: whole, word by word
   const c = card(stage, `<div class="qslide">${heb1 ? parts.map((p,n)=>`<span class="qpart" style="--n:${n};--of:${parts.length}">${heb(p)}</span>`).join('') : ''}</div>
     <div class="qbig ${bigOf(it)} qwhole">${heb(it.show)}</div><p class="qbeats">${ps.map(p=>`<span>${esc(p)}</span>`).join('<i>+</i>')} <i>&rarr;</i> <b>${esc(it.say)}</b></p>${it.mean?`<p class="qmean">${esc(it.mean)}</p>`:''}`, 'model' + (heb1 ? '' : ' nosplit'));
-  say(`Listen: ${ps.join(' … ')} … ${it.say}!`);
+  say(line ? `Listen: ${it.say}.` : `Listen: ${ps.join(' … ')} … ${it.say}!`);
   setTimeout(() => { if(c.isConnected){ c.classList.add('joined'); snd('choose'); } }, 1500);
   ad.innerHTML = `<p class="qwhat">Read it to him: <b>${esc(ps.join(' … '))}</b>, then together fast: <b>${esc(it.say)}</b>. He says it after you.</p>`; ad.hidden = false;
   go(Q.W.front, 'Next', next, 2200);
