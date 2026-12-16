@@ -214,12 +214,12 @@ WSU({
 "opts": [
 {
 "name": "Dovid",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "baje"
 },
 {
 "name": "Avi",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "badge"
 }
 ],
@@ -234,8 +234,8 @@ WSU({
 },
 "par": {
 "who": "Shmuli",
-"pic": "/pics/big-dipper-and-north-star.webp",
-"alt": "Stars in the night sky",
+"pic": "/pics/ws-bg-workshop.webp",
+"alt": "A worktable with a blank sheet under a lamp",
 "text": "My class has two pet myce. They live in a cajge. It is a nice plase for them. They have lots of spase to run. They get fresh water, not ise. My teacher gave me a bajge for taking care of them.",
 "fix": [
 [
@@ -266,7 +266,7 @@ WSU({
 },
 "oops": {
 "say": "Dovid spelled place as plase. Why?",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-write.webp",
 "alt": "Dovid",
 "wrote": "School is a busy <b>plase</b>.",
 "opts": [
@@ -282,8 +282,8 @@ WSU({
 },
 "done": {
 "say": "I can spell soft c and soft g!",
-"pic": "/pics/core-c45-p-spell.webp",
-"alt": "A spelling bee on a stage",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
 "home": "ask someone to read you the 10 words. Spell each one."
 }
 });

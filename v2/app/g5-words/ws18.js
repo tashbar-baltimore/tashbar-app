@@ -11,18 +11,18 @@ say: { contest: 'con · test', content: 'con · tent', combat: 'com · bat', com
  unusual: 'un + usual', rewrap: 're + wrap (silent w)', dishonest: 'dis + honest (silent h)', effect: 'ef · fect (the result: a noun)', affect: 'af · fect (to change something: a verb)', dessert: 'des · sert (two s’s: the sweet)' },
 groups: [
  { bin: 'con or com', tap: 'con or com at the start', tapSay: 'Tap words that start with con or com.', words: ['contest', 'content', 'combat', 'compact', 'conduct', 'contract', 'conflict'] },
- { bin: 'p or re', tap: 'p or re at the start', tapSay: 'Tap words that start with p or re.', words: ['protest', 'permits', 'present', 'rebel', 'refuse', 'research'] },
+ { bin: 'pro, per, pre or re', tap: 'pro, per, pre or re at the start', tapSay: 'Tap words starting pro, per, pre or re.', words: ['protest', 'permits', 'present', 'rebel', 'refuse', 'research'] },
  { bin: 'ex, en, in', tap: 'ex, en or in at the start', tapSay: 'Tap words starting with ex, en or in.', words: ['excuse', 'extract', 'entrance', 'insert'] },
  { bin: 'd, s, m', tap: 'd, s or m at the start', tapSay: 'Tap words starting with d, s or m.', words: ['desert', 'subject', 'minute'] }
 ],
 SENT: {
- contest: 'Yossi won the spelling ___.', content: 'He was ___ with a simple meal.', combat: 'Soldiers train for ___.', compact: 'The tent folds up small and ___.', conduct: 'Rebbi praised his good ___.', contract: 'Both sides signed the ___.', conflict: 'The two boys solved their ___ calmly.',
- protest: 'The workers held a ___.', permits: 'Abba ___ us to stay up late on Purim.', present: 'Bubby gave me a ___.', rebel: 'The ___ would not obey the king.', refuse: 'Never ___ to help a friend.', research: 'He did ___ for his report.',
+ contest: 'Yossi won the spelling ___.', content: 'He was ___ with a simple meal.', combat: 'Soldiers train hard for ___ in battle.', compact: 'The tent folds up small and ___.', conduct: 'Rebbi praised his good ___.', contract: 'Both sides signed the ___.', conflict: 'The two boys solved their ___ calmly.',
+ protest: 'The workers marched in a ___ against the new law.', permits: 'Abba ___ us to stay up late on Purim.', present: 'Bubby gave me a ___.', rebel: 'The ___ would not obey the king.', refuse: 'Never ___ to help a friend.', research: 'He did ___ for his report.',
  excuse: 'What is your ___ for being late?', extract: 'The dentist had to ___ a tooth.', entrance: 'Meet me at the front ___.', insert: 'Please ___ the coin in the slot.',
  desert: 'Camels can cross the ___.', subject: 'Math is my favorite ___.', minute: 'Wait one ___, please.'
 },
 CLUE: { compact: 'small and packed tight', conduct: 'the way someone behaves', rebel: 'someone who fights against a ruler', extract: 'to pull out', permits: 'allows', conflict: 'a fight or disagreement' },
-RHY: [ ['present', ['pleasant', 'peasant'], ['parent', 'refuse']], ['rebel', ['pebble', 'treble'], ['label', 'extract']], ['insert', ['alert', 'dessert'], ['insect', 'minute']] ],
+RHY: [ ['effect', ['select', 'neglect'], ['insect', 'extract']], ['dessert', ['alert', 'convert'], ['dresser', 'protest']] ],
 warm: [ ['unusual', 'Snow in May is unusual.'], ['rewrap', 'Please rewrap the gift.'] ],
 review: [ ['dishonest', 'Cheating is dishonest.'], ['effect', 'The medicine had a good effect.'] ],
 heart: [ ['affect', 'Noise can affect your sleep.'], ['dessert', 'We had cake for dessert.'] ],

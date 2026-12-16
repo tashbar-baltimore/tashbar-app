@@ -138,8 +138,8 @@ WSU({
 "hook": {
 "label": "The sock maker",
 "title": "The sock maker had a <em>huge</em> bag!",
-"pic": "/pics/donkey-with-saddle-rocky-path.webp",
-"alt": "A donkey with a saddle on a rocky path",
+"pic": "/pics/ws-u07-mule.webp",
+"alt": "Long ago, a sock maker loads a big sack on his mule",
 "lines": [
 "He loads it on his <b>mule</b>.",
 "He likes to <b>hum</b> as he works.",
@@ -217,12 +217,12 @@ WSU({
 "opts": [
 {
 "name": "Dovid",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "use"
 },
 {
 "name": "Avi",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "us"
 }
 ],
@@ -237,8 +237,8 @@ WSU({
 },
 "par": {
 "who": "Zevi",
-"pic": "/pics/g2m-striped-socks.webp",
-"alt": "A pair of striped wool socks",
+"pic": "/pics/ws-bg-workshop.webp",
+"alt": "A worktable with a blank sheet under a lamp",
 "text": "A man made socks. He liked to hume a tune as he worked. Soon he had a hueg bag of socks. He said, \"I muste take them to the shop. What can I uss to carry them?\" He put the bag on his muel. Then he fed it a plumm.",
 "fix": [
 [
@@ -269,7 +269,7 @@ WSU({
 },
 "oops": {
 "say": "Dovid spelled huge as hug. Why?",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-write.webp",
 "alt": "Dovid",
 "wrote": "An elephant is <b>hug</b>.",
 "opts": [
@@ -285,8 +285,8 @@ WSU({
 },
 "done": {
 "say": "I can spell short u and long u!",
-"pic": "/pics/core-c45-p-spell.webp",
-"alt": "A spelling bee on a stage",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
 "home": "ask someone to read you the 10 words. Spell each one."
 }
 });

@@ -142,9 +142,9 @@ WSU({
 "sortHint": "Silent e at the end? Then o says its name.",
 "hook": {
 "label": "The dog",
-"title": "Ari's <em>dog</em> runs <em>home</em>!",
-"pic": "/pics/dog-in-green-grass-wide.webp",
-"alt": "A dog in green grass",
+"title": "Dovid's <em>dog</em> runs <em>home</em>!",
+"pic": "/pics/ws-u06-dog.webp",
+"alt": "Dovid runs after his brown dog",
 "lines": [
 "His <b>dog</b> has a cold, wet <b>nose</b>.",
 "He runs <b>home</b> for his food.",
@@ -220,12 +220,12 @@ WSU({
 "opts": [
 {
 "name": "Dovid",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "nos"
 },
 {
 "name": "Avi",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "nose"
 }
 ],
@@ -239,9 +239,9 @@ WSU({
 "hint": "Short vowel, then /k/ at the end: ck."
 },
 "par": {
-"who": "Ari",
-"pic": "/pics/dog-in-green-grass-wide.webp",
-"alt": "A dog in green grass",
+"who": "Dovid",
+"pic": "/pics/ws-bg-workshop.webp",
+"alt": "A worktable with a blank sheet under a lamp",
 "text": "My dogg likes to run. He sniffs with his nos. He found a foxe in a boks! I held his roap. Then we went hoam for lunch.",
 "fix": [
 [
@@ -272,7 +272,7 @@ WSU({
 },
 "oops": {
 "say": "Avi spelled cone as con. Why?",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-worried.webp",
 "alt": "Avi",
 "wrote": "My ice cream fell off the <b>con</b>!",
 "opts": [
@@ -288,8 +288,8 @@ WSU({
 },
 "done": {
 "say": "I can spell short o and long o!",
-"pic": "/pics/core-c45-p-spell.webp",
-"alt": "A spelling bee on a stage",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
 "home": "ask someone to read you the 10 words. Spell each one."
 }
 });
