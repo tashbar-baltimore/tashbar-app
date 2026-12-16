@@ -4,6 +4,7 @@
    Two things joined by "and" get no comma. In a date, a comma goes between the day and the year (May 4, 2026).
    The comma before "and" (the serial comma): we teach it and use it, and say that some books skip it. So no item ever marks the
    list without it wrong: builds accept it (alt), and no pick or tap turns on that one comma. Dates always end the sentence.
+   Tiles: a comma or a period is its own tile (PV.WTOK), so the decoy is an extra comma tile, never a word with a comma stuck on (MISTAKES 34).
    Builds on: Lesson 9, names of days and months. Engine: gr-unit.js. Story: Zeidy's new bell (g1-ding). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
@@ -67,26 +68,26 @@ GRU({
     P('Which is written right?', '', ['We ate plums and figs.', 'We ate plums, and figs.'], 0, 'Only two things: <b>no comma</b>.')
   ],
   L3: [
-    B('Hop ate carrots, apples, and figs.', 'Build it with commas.', 'A comma after each thing but the last: <b>carrots, apples, and figs</b>.', ['carrots', 'apples'], { show: S('Hop ate carrots apples and figs.') }),
-    B('Zeidy hung the bell on May 4, 2026.', 'Build the date with a comma.', 'Between the day and the year: <b>May 4, 2026</b>.', ['4'], { show: S('on May 4 2026') }),
-    B('We packed cups, plates, and forks.', 'Build it with commas.', 'A comma after each thing but the last: <b>cups, plates, and forks</b>.', ['cups', 'plates'], { show: S('We packed cups plates and forks.') }),
-    B('Eli was born on June 9, 2019.', 'Build the date with a comma.', 'Between the day and the year: <b>June 9, 2019</b>.', ['9'], { show: S('on June 9 2019') }),
-    B('Eli and Avi ate figs.', 'Join the two names. Comma or not?', 'Two names joined by and: <b>no comma</b>.', ['Eli,'], { show: S('Eli ___ Avi ate figs.') }),
-    B('Pita, Hop, and Eli ran.', 'Build it with commas.', 'Three names: <b>Pita, Hop, and Eli</b>.', ['Pita', 'Hop'], { show: S('Pita Hop and Eli ran.') })
+    B('Hop ate carrots, apples, and figs.', 'Build it with commas.', 'A comma after each thing but the last: <b>carrots, apples, and figs</b>.', [','], { show: S('Hop ate carrots apples and figs.') }),
+    B('Zeidy hung the bell on May 4, 2026.', 'Build the date with a comma.', 'Between the day and the year: <b>May 4, 2026</b>.', [','], { show: S('on May 4 2026') }),
+    B('We packed cups, plates, and forks.', 'Build it with commas.', 'A comma after each thing but the last: <b>cups, plates, and forks</b>.', [','], { show: S('We packed cups plates and forks.') }),
+    B('Eli was born on June 9, 2019.', 'Build the date with a comma.', 'Between the day and the year: <b>June 9, 2019</b>.', [','], { show: S('on June 9 2019') }),
+    B('Eli and Avi ate figs.', 'Join the two names. Comma or not?', 'Two names joined by and: <b>no comma</b>.', [','], { show: S('Eli ___ Avi ate figs.') }),
+    B('Pita, Hop, and Eli ran.', 'Build it with commas.', 'Three names: <b>Pita, Hop, and Eli</b>.', [','], { show: S('Pita Hop and Eli ran.') })
   ],
   big: { label: 'Fix Shmuli\'s note', pic: '/pics/g1-ding-p1.webp', alt: 'Zeidy hangs a big brass bell on a wooden frame while Shmuli and Eli clap',
     lines: ['<b>Shmuli\'s note to Zeidy:</b>', 'Come on June 9 2026. Bring rope nails and a hammer. Abba Eli and I will help.'],
     steps: [
       P('What is missing in the note?', '', ['Capitals', 'End marks', 'Commas'], 2, 'The date and the two lists need <b>commas</b>.', { pay: 'Commas it is!' }),
-      B('Come on June 9, 2026.', 'Fix the date. Build it.', 'Between the day and the year: <b>June 9, 2026</b>.', ['9'], { from: 'Come on June 9 2026.', to: 'Come on June 9, 2026.' }),
-      B('Bring rope, nails, and a hammer.', 'Fix the list. Build it.', 'Three things: <b>rope, nails, and a hammer</b>.', ['rope', 'nails'], { from: 'Bring rope nails and a hammer.', to: 'Bring rope, nails, and a hammer.' }),
-      B('Abba, Eli, and I will help.', 'Fix the list. Build it.', 'Three helpers: <b>Abba, Eli, and I</b>.', ['Abba', 'Eli'], { from: 'Abba Eli and I will help.', to: 'Abba, Eli, and I will help.' }),
-      B('Zeidy will ring it on June 10, 2026.', 'Add a line. Pick June 10 or 11.', 'Between the day and the year: a <b>comma</b>.', ['11,', '10'], { to: '*', show: S('Zeidy will ring it on June ___ 2026.') })
+      B('Come on June 9, 2026.', 'Fix the date. Build it.', 'Between the day and the year: <b>June 9, 2026</b>.', [','], { from: 'Come on June 9 2026.', to: 'Come on June 9, 2026.' }),
+      B('Bring rope, nails, and a hammer.', 'Fix the list. Build it.', 'Three things: <b>rope, nails, and a hammer</b>.', [','], { from: 'Bring rope nails and a hammer.', to: 'Bring rope, nails, and a hammer.' }),
+      B('Abba, Eli, and I will help.', 'Fix the list. Build it.', 'Three helpers: <b>Abba, Eli, and I</b>.', [','], { from: 'Abba Eli and I will help.', to: 'Abba, Eli, and I will help.' }),
+      B('Zeidy will ring it on June 10, 2026.', 'Add a line. Pick June 10 or 11.', 'Between the day and the year: a <b>comma</b>.', ['11'], { to: '*', show: S('Zeidy will ring it on June ___ 2026.') })
     ] },
   oops: { who: 'Chaim', say: 'Chaim wrote this. What went wrong?', wrote: 'Chaim wrote: <b>Hop ate carrots, and figs.</b>',
     opts: ['He needs two commas.', 'Only two things. No comma.', 'Nothing is wrong.'], right: 1,
     why: '<b>carrots and figs</b>: only two things. No comma.', pay: 'Two things: no comma!',
-    fix: B('Hop ate carrots and figs.', 'Fix it. Build it right.', 'Two things: <b>no comma</b>.', ['carrots,']) },
+    fix: B('Hop ate carrots and figs.', 'Fix it. Build it right.', 'Two things: <b>no comma</b>.', [',']) },
   mixed: [
     P('Which word needs a mark?', '<b>Elis bells rang.</b>', ['bells', 'Elis', 'rang'], 1, "The bells belong to Eli: <b>Eli's</b>. <b>bells</b> is just more than one."),
     P('Which word fits?', 'A ___ of birds sat on the bell.', ['herd', 'flock', 'class'], 1, 'Birds in a group: a <b>flock</b>.'),
@@ -96,15 +97,15 @@ GRU({
     So('Does it need commas? Sort.', NC, [['pens and books', 1], ['pens books and bags', 0], ['Chaim and Avi', 1], ['Chaim Avi and Dovid', 0]], 'Three things need commas: <b>pens, books, and bags</b>; <b>Chaim, Avi, and Dovid</b>.'),
     P('Where does the comma go?', 'April 2 2026', ['April 2, 2026', 'April, 2 2026', 'April 2 2026,'], 0, 'Between the day and the year: <b>April 2, 2026</b>.'),
     P('Which list is written right?', '', ['hats coats, and boots', 'hats, coats, and boots', 'hats, coats and, boots'], 1, 'A comma after each thing but the last: <b>hats, coats, and boots</b>.'),
-    B('Eli ate plums, figs, and nuts.', 'Build it with commas.', 'A comma after each thing but the last: <b>plums, figs, and nuts</b>.', ['plums', 'figs'], { show: S('Eli ate plums figs and nuts.') }),
+    B('Eli ate plums, figs, and nuts.', 'Build it with commas.', 'A comma after each thing but the last: <b>plums, figs, and nuts</b>.', [','], { show: S('Eli ate plums figs and nuts.') }),
     W('Who\'s right?', 'Shmuli and Eli ran.', ['Naftali', 'No comma. Only two names.'], ['Avi', 'Put a comma after Shmuli.'], 0, 'Two names joined by <b>and</b>: no comma.'),
-    B('Zeidy came on July 1, 2026.', 'Build the date with a comma.', 'Between the day and the year: <b>July 1, 2026</b>.', ['1'], { show: S('on July 1 2026') }),
+    B('Zeidy came on July 1, 2026.', 'Build the date with a comma.', 'Between the day and the year: <b>July 1, 2026</b>.', [','], { show: S('on July 1 2026') }),
     P('How many things are in the list?', '<b>We need eggs, flour, and oil.</b>', NUM, 0, 'eggs, flour, oil: <b>three</b> things.'),
     P('Which is written right?', '', ['Pita ate hay, and carrots.', 'Pita ate hay and carrots.'], 1, 'Only two things: <b>no comma</b>.'),
     P('Which date is written right?', '', ['May, 5 2026', 'May 5, 2026'], 1, 'Between the day and the year: <b>May 5, 2026</b>.'),
     T('Avi packed socks, shirts, and hats.', ['socks', 'shirts', 'hats'], 'Tap the three things Avi packed.', 'The list: <b>socks, shirts, hats</b>.'),
     P('Where does the comma go?', 'August 20 2025', ['August, 20 2025', 'August 20, 2025', 'August 20 2025,'], 1, 'Between the day and the year: <b>August 20, 2025</b>.'),
-    B('Hop, Pita, and Eli ran.', 'Build it with commas.', 'Three names: <b>Hop, Pita, and Eli</b>.', ['Hop', 'Pita'], { show: S('Hop Pita and Eli ran.') })
+    B('Hop, Pita, and Eli ran.', 'Build it with commas.', 'Three names: <b>Hop, Pita, and Eli</b>.', [','], { show: S('Hop Pita and Eli ran.') })
   ],
   done: { say: 'I can put in the commas!', pic: '/pics/g1-ding-p8.webp', alt: 'Abba, Zeidy, Shmuli and Eli laugh at the table with challah, apples and carrots',
     made: 'The note you fixed', home: 'write three things you need for Shabbos, with commas.' }
