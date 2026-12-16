@@ -29,6 +29,7 @@ Every reviewer adds a line here when it finds a kind of mistake that is not on t
 ## Words a boy reads
 0a. **A word he has not been taught to read yet** (Level 2, Unit 1 had *middle, listen, fixed, played, day, book, school, about*: 23 such words, and about 25 in every Level 2 unit). Check: `python3 docs/v2-all/program/decodable.py`; swap each flagged word for a taught one. Write stories from the unit's own words first.
 0b. **A two-choice question** he can pass by tapping one, then the other. Use 3+ choices or "tap every word with ...".
+0d. **The point is lost on the screen** (Level 4 Unit 27: the title was the first example, the second example and the rule were small lines under it, and the rule began "flour and flower ..." with a small letter). Examples big and side by side, the point in its own box, the title a short label. Check: `focus.py` and rule 14.
 0c. **The curly a and g.** Lessons and games use the round a and g (Andika in the stage); a game with its own font changes it.
 8. **Hard, rare or made-up words** (sigt, staps, uncomplete, spork, "Gemara" in a Grade 4 spelling list). Check: would the weakest reader in the grade know it?
 9. **Shorthand or teacher talk** ("long word" for two-part word; "Write y" where it is only often y). Line-edit every word as the weakest reader.
