@@ -19,7 +19,7 @@
 // otherwise everything is saved on this device.
 (function(){
   var fb = 'https://www.gstatic.com/firebasejs/10.14.1/', list = [];
-  list.push('brain.js', 'lesson.js', 'store.js', 'voice.js', 'report.js', 'game.js', 'pegs.js', 'trace.js', 'tracer.js', 'stage.js', 'app.js');
+  list.push('brain.js', 'lesson.js', 'store.js', 'voice.js', 'report.js', 'game.js', 'pegs.js', 'trace.js', 'tracer.js', 'stage.js', 'gate.js', 'app.js');
   function fail(){ document.getElementById('app').innerHTML = '<section class="panel"><h2>Could not load</h2><p>Check the internet connection, then reload the page.</p></section>'; }
   // Firebase (modular): every part it uses, gathered into one window.KriahFB before store.js runs
   var start = !window.KRIAH_FIREBASE ? Promise.resolve() :

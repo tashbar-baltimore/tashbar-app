@@ -49,7 +49,21 @@ function setSaved(ok, e){ const el=document.getElementById('saved'); if(el) el.t
   if(!ok) setTimeout(()=>save(true), 8000); }
 addEventListener('pagehide', ()=>{ if(saveT){ clearTimeout(saveT); save(true); } });
 async function openBoy(b){ who = b.name; BID = b.id; BOY = b; app.innerHTML = '<section class="panel"><p>Opening...</p></section>';
-  K = Brain(await Store.getState(b.id)); home(); }
+  K = Brain(await Store.getState(b.id)); front(); }
+/* ---- the front door (gate.js): every day starts at the Royal Gate, then the courtyard ---- */
+const Gate = window.KriahGate;
+function gateCoins(){ const lets=K.BANK.filter(i=>i.step==='let'&&pegFor(i)), known=lets.filter(i=>Game.SOLID.includes(K.status(i.id))), met=lets.filter(i=>K.status(i.id)!=='NEW');
+  const pool = known.length>=4 ? known : met.length>=4 ? met : null, pick = pool ? pool.slice().sort(()=>Math.random()-.5).slice(0,4) : lets.filter((i,n,a)=>a.findIndex(j=>pegFor(j).pic.slice(0,6)===pegFor(i).pic.slice(0,6))===n).slice(0,4);
+  return {fresh:!pool, coins:pick.map(i=>{ const p=pegFor(i); return {show:i.show, pic:p.pic, name:p.name}; })}; }
+function front(){ if(!Gate) return home(); const w=K.S.withToday;
+  if(w && w.day===today()) return court();
+  const c=gateCoins(); Gate.gate({name:who||'Yanky', fresh:c.fresh, coins:c.coins, onOpen:r=>{ K.S.withToday={day:today(), who:r[0]}; save(true); court(); }}); }
+function court(){ if(!Gate) return home(); app.innerHTML=''; const w=K.S.withToday||{}, r=Gate.WHO.find(x=>x[0]===w.who)||Gate.WHO[0], R=rankOf(K), done=K.S.checkupDone;
+  Gate.courtyard({rank:crown(R.name), read: done ? r[1] : r[1].replace('Read','Start'),
+    line: done ? (R.next ? `${R.left} ${R.left===1?'step':'steps'} to ${R.next}. Let's go!` : 'Prince of the Kingdom! Keep reading strong.') : 'First, a short checkup. It shows where to start.',
+    onGo: d => { if(d==='read') startRun(done?'today':'check'); else if(d==='garden') Gate.garden({onGo:g=>{ if(g==='court') court(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else pegsPage(); }});
+      else if(d==='library') room(ROOMS.find(x=>x.id==='library')); else if(d==='treasury') room(ROOMS.find(x=>x.id==='treasury')); else if(d==='map') palace();
+      else if(d==='grownups') home(); else boysPage().catch(fail); }}); }
 const app = document.getElementById('app');
 const heb = s => esc(s).replace(/[\u0590-\u05FF][\u0590-\u05FF\s\/]*[\u0590-\u05FF]|[\u0590-\u05FF]/g, m=>'<bdi dir="rtl" class="hx">'+m+'</bdi>');
 const esc = t => String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -75,7 +89,7 @@ function home(){
   <li><b>Tap what really happened,</b> even when he fixes it himself a moment later. That is how it finds the gap.</li>
   <li><b>Stop on a win.</b> If he is tired, tap "Stop for now"; it is saved.</li>
   <li><b>Once a week,</b> open his gap map and tap "Send to his rebbe."</li></ol>
-  <div class="row"><button data-go="boys">Back to my boys</button><button data-go="grownups">For grown-ups: ${name()}'s report</button><button class="plain" data-go="reset">Start over for ${name()}</button></div></section>`;
+  <div class="row"><button data-go="court">The courtyard</button><button data-go="boys">Back to my boys</button><button data-go="grownups">For grown-ups: ${name()}'s report</button><button class="plain" data-go="reset">Start over for ${name()}</button></div></section>`;
 }
 let RUN = null;
 /* before the very first checkup: 30 seconds on how to sit with him */
@@ -359,7 +373,7 @@ function map(justDone){
 }
 app.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(!g) return; const v=g.dataset.go; Voice.cancel(); Stage.off();
  if(RUN&&RUN.stop) RUN.stop(); RUN=null;
- if(v==='home') home(); else if(v==='check'||v==='today') startRun(v==='check'?'check':'today'); else if(v==='map') map(); else if(v==='race') race(); else if(v==='catch') catchPage(); else if(v==='build') buildPage(); else if(v==='page') pagePage(); else if(v==='pegs') pegsPage();
+ if(v==='home'||v==='court') court(); else if(v==='adult') home(); else if(v==='check'||v==='today') startRun(v==='check'?'check':'today'); else if(v==='map') map(); else if(v==='race') race(); else if(v==='catch') catchPage(); else if(v==='build') buildPage(); else if(v==='page') pagePage(); else if(v==='pegs') pegsPage();
  else if(v==='send'){ map(); const t=summary(), box=document.getElementById('sendbox');
   box.innerHTML='<div class="ask" style="background:transparent;border:2px solid var(--line)"><b>Copy this into an email to his rebbe.</b><textarea id="sumtext" readonly style="width:100%;min-height:220px;margin-top:8px;font:15px/1.45 Nunito,system-ui,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></textarea><div class="row"><button id="copysum" class="gold">Copy</button></div></div>';
   document.getElementById('sumtext').value=t; box.scrollIntoView({block:'start'});
@@ -558,7 +572,7 @@ function reward(r){
     ${r.jewels.length?`<li>&#9670; <b>${r.jewels.length} new crown ${r.jewels.length===1?'jewel':'jewels'}:</b> ${r.jewels.slice(0,12).map(id=>`<bdi dir="rtl" class="hx">${esc(K.ITEM[id].show)}</bdi>`).join(' &nbsp; ')}${r.jewels.length>12?` and ${r.jewels.length-12} more`:''}</li>`:''}
     ${r.streak>1?`<li>&#128293; ${r.streak} days in a row</li>`:''}</ul>
    <p>${crown(R.name)}</p>${nx}
-   <div class="row"><button class="gold" data-go="home">Done</button><button data-go="palace">The palace</button><button data-go="map">Gap map</button></div></section>`;
+   <div class="row"><button class="gold" data-go="court">Done</button><button data-go="palace">The palace</button><button data-go="map">Gap map</button></div></section>`;
 }
 /* The palace: each new rank opens a new room (2.0 Kingdom art). His own progress only, never other children. */
 const ROOMS = [
@@ -575,7 +589,7 @@ function palace(){
    <div class="rooms">${ROOMS.map(r=>{ const open=R.i>=r.rank;
      return `<button class="room ${open?'open':'locked'}" data-room="${r.id}"><img src="${roomPic(r)}" alt="" loading="lazy"><span class="rname">${esc(r.name)}</span>
        <small>${open?esc(r.what):'Opens for a '+esc(RANKS[r.rank].name)}</small>${open?'':'<i class="lock" aria-hidden="true">&#128274;</i>'}</button>`; }).join('')}</div>
-   <div class="row" style="justify-content:center"><button class="gold" data-go="home">Back</button></div></section>`;
+   <div class="row" style="justify-content:center"><button class="gold" data-go="court">Back to the courtyard</button></div></section>`;
   app.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{ const r=ROOMS.find(x=>x.id===b.dataset.room);
     if(R.i<r.rank){ Game.Sound.play('sfx-pop-1'); const left=RANKS.slice(R.i+1, r.rank+1).reduce((n,x)=>n+x.steps.filter(s=>!K.stepDone(s)).length,0);
       return toast({kind:'run', text:`${r.name} opens when ${who||'he'} is a ${RANKS[r.rank].name}: ${left} ${left===1?'step':'steps'} to go.`}); }

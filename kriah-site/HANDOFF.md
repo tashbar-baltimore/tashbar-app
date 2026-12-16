@@ -165,3 +165,10 @@ cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --pro
 - HoS answered (2026-12-16): the guide is the General (courageous, cool); a new boy, Yanky; parents may share "Then and now"; picture order KRIAH-GATE-1 (30 pictures, `orders/KRIAH-GATE-1.md`) sent, Gmail thread 1a27c6eb9fc2c32c. Pictures 1-2 (General and Yanky reference sheets) set the look for the rest.
 - Next step: build step 1 of the plan (the 2D gate and courtyard: shields for brothers, 4 picture coins, "Who is reading with you?", courtyard with one gold door) with art we have; swap in KRIAH-GATE-1 pictures as they arrive (check each against its prompt and the picture rules, art/ + catalog rows).
 - Still waiting: KRIAH-NEK-1 pictures (inbox thread 1a27ba18b7bd40ef).
+
+## 2026-12-16: KRIAH-GATE-1 pictures in, front door step 1 built
+- All 30 pictures arrived (Gmail thread 1a27c6eb9fc2c32c) and were checked against the order. They are in `art/` as `kk-*` with catalog rows, plus two cut-outs made in code: `kk-general-cut` (6 General poses) and `kk-yanky-cut` (8-frame walk).
+- Notes from the check: `kk-courtyard` had faint carved marks on the arch band (softened in the app copy only; original unchanged). `kk-yanky-poses` pose (f) has a crown with no kippah: do not use it until a redo comes (HoS told). `kk-treasury` shows necklaces/earrings on stands (no people). `kk-siddur-*`: a rebbe may look it over.
+- Built (`public/gate.js`, `site.css`, `app.js`): opening a reader goes to the Royal Gate (4 letter coins he knows light 4 jewels, the gate opens, Yanky walks in), then "Who is reading with you today?", then the courtyard (gold door = today's reading or the checkup; Warm-up Garden, Library, Treasury, Map Room; "For grown-ups" opens the old home page). Once a day per reader (`K.S.withToday`). Boy-facing "home" exits now go to the courtyard.
+- Tests: `tests/kk.js` passes the gate; play-local, play-pegs, play-trace pass; play-cloud on the emulator.
+- Next: kingdom map (step 2) with `kk-kingdom-map` and the castle pictures; the castle opening ceremony (step 3) on a new rank; shields for brothers on the readers list (`kk-shields`, 12 in a 6x2 sheet).

@@ -1,7 +1,7 @@
 // Plays the signed-in site against the Firebase emulators (auth + Firestore):
 //   npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/play-cloud.js"
 // Parent and rebbe are two separate made-up accounts in two browsers.
-const {chromium} = require('playwright'); const path = require('path'), http = require('http'), fs = require('fs');
+const {chromium} = require('playwright'); const KK = require('./kk.js'); const path = require('path'), http = require('http'), fs = require('fs');
 const root = path.join(__dirname, '..', 'public'), types = {'.html':'text/html','.js':'text/javascript','.css':'text/css'};
 const cfg = 'window.KRIAH_FIREBASE={apiKey:"demo-key",authDomain:"demo-kriah.firebaseapp.com",projectId:"demo-kriah",storageBucket:"demo-kriah.appspot.com",database:"kriyah",bucket:"demo-kriah-kriyah",emulator:true};';
 const srv = http.createServer((q,r)=>{ const u=q.url.split('?')[0]; if(u==='/config.js'){ r.writeHead(200,{'content-type':'text/javascript'}); return r.end(cfg); }
@@ -18,10 +18,10 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   await R.fill('#cn','Kitah Alef'); await R.click('#addc'); await R.waitForSelector('.code'); const code = (await R.textContent('.code')).trim();
   ok(/^[A-Z2-9]{6}$/.test(code), 'rebbe made a class: '+code);
   const P = await open(); await account(P, 'parent@example.com');
-  await P.fill('#bn','Moshe'); await P.click('#addb'); await P.waitForSelector('[data-go=check]'); await P.click('[data-go=check]'); await P.click('#fgo');
+  await P.fill('#bn','Moshe'); await P.click('#addb'); await KK.adult(P); await P.waitForSelector('[data-go=check]'); await P.click('[data-go=check]'); await P.click('#fgo');
   for (let n=0; n<12; n++) { if (await P.$('#tdone')) await P.click('#tdone'); else await P.click('[data-a=RIGHT]'); }
-  await P.click('[data-go=home]'); await P.waitForTimeout(2500);
-  await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]'); await P.waitForSelector('[data-go=check], [data-go=today]');
+  await P.click('[data-go=home], [data-go=court]'); await KK.adult(P); await P.waitForTimeout(2500);
+  await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]'); await KK.adult(P); await P.waitForSelector('[data-go=check], [data-go=today]');
   ok(await P.evaluate(()=>Object.keys(window.__kriah.K.S.items).length) >= 10, 'his answers were saved on the server and came back');
   await P.click('[data-go=boys]'); await P.waitForSelector('[data-join]'); await P.fill('[data-code]', 'WRONG2'); await P.click('[data-join]');
   await P.waitForFunction(()=>/not found/.test(document.getElementById('err2').textContent)); ok(true, 'a wrong code is refused kindly');
@@ -36,9 +36,9 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   const les = await R.textContent('.lessonbox');
   ok(/I do/.test(les) && /We do/.test(les) && /You do/.test(les) && /Moshe/.test(les) && /Veis has a floor/.test(les), 'the rebbe gets a ready 5-minute lesson for the group: I do, we do, you do, with each boy\'s turn');
   ok((await R.$$('.lessonbox .pegcard')).length === 2 && (await R.$$('.lessonbox .lcard')).length >= 8, 'the lesson shows both memory pictures and cards to read');
-  await R.click('[data-cboy]'); await R.waitForSelector('[data-go=check]'); ok(true, 'rebbe can practice with him');
+  await R.click('[data-cboy]'); await KK.adult(R); await R.waitForSelector('[data-go=check]'); ok(true, 'rebbe can practice with him');
   // every practice is recorded; recordings carry no name (read here with the emulator's admin key)
-  await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]'); await P.click('[data-go=check], [data-go=today]');
+  await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]'); await KK.adult(P); await P.click('[data-go=check], [data-go=today]');
   await P.waitForSelector('[data-a=RIGHT], #tdone'); let sawDot = false;
   for (let n=0; n<6; n++) { if (await P.$('#fixdone')) { await P.click('#fixdone'); continue; } if (await P.$('#tdone')) { await P.click('#tdone'); continue; } if(!await P.$('[data-a=RIGHT]')) break; await P.waitForTimeout(700); sawDot = sawDot || !!(await P.$('.recdot')); await P.click(n===3?'[data-a=STUCK]':'[data-a=RIGHT]'); }
   ok(sawDot, 'a Recording sign shows while he practices');
