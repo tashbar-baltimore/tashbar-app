@@ -1209,21 +1209,23 @@
      },
      {
       "skill": "Multiply 2- and 3-digit by 1-digit",
-      "lesson": "",
+      "lesson": "g3-math/mul3",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L04.15",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "plan": "/g3-math/mul3.html"
+      "plan": "/g3-math/mul3.html",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Divide with remainders",
-      "lesson": "",
+      "lesson": "g3-math/rem3",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L04.16",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "plan": "/g3-math/rem3.html"
+      "plan": "/g3-math/rem3.html",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Lines, angles, polygons, triangles, quadrilaterals",
@@ -1283,30 +1285,33 @@
      },
      {
       "skill": "Round big numbers to any place",
-      "lesson": "",
+      "lesson": "g4-math/pv5d",
       "plan": "/g4-math/pv5d.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.PV.L05.02",
       "game": "The Builders' Yard (level to come)",
-      "family": "2. Place value and facts"
+      "family": "2. Place value and facts",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Add big numbers in columns",
-      "lesson": "",
+      "lesson": "g4-math/add5",
       "plan": "/g4-math/add5.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L05.03",
       "game": "The Builders' Yard (level to come)",
-      "family": "2. Place value and facts"
+      "family": "2. Place value and facts",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Subtract big numbers in columns, across zeros",
-      "lesson": "",
+      "lesson": "g4-math/sub5",
       "plan": "/g4-math/sub5.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L05.06",
       "game": "The Builders' Yard (level to come)",
-      "family": "2. Place value and facts"
+      "family": "2. Place value and facts",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Times and division facts through 12 (x11 from her Book 7)",

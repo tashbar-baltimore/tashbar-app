@@ -311,7 +311,12 @@
      "/g3-math/col3.html",
      "/g4-math/pv5a.html",
      "/g4-math/pv5b.html",
-     "/g4-math/pv5c.html"
+     "/g4-math/pv5c.html",
+     "/g4-math/pv5d.html",
+     "/g4-math/add5.html",
+     "/g4-math/sub5.html",
+     "/g3-math/mul3.html",
+     "/g3-math/rem3.html"
     ],
     "games": [
      {
