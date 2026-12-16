@@ -656,11 +656,11 @@
         (it.mode === 'color' ? '<div style="text-align:right"><button class="trade" id="hck" style="font-size:22px;padding:12px 26px">Check</button></div>' : ''));
       var drawHC = function () { var h = ''; for (var v = 1; v <= hmax; v++) h += '<button class="hcc' + (hon[v] ? ' ' + hon[v] : '') + '" data-hc="' + v + '">' + v + '</button>';
         $('#hc').innerHTML = h;
-        if (!quiet) $('#rl').innerHTML = it.mode === 'color' ? 'Tap each one. Look for stripes!' : 'Tap the next number.';
+        if (!quiet) $('#rl').innerHTML = it.mode === 'color' ? 'Tap each one. Look for stripes!' : it.line || 'Tap the next number.';
         $$('#hc [data-hc]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.hc;
           if (it.mode === 'color') { if (hon[v] === 'shown') return; hon[v] = hon[v] ? '' : 'on'; STAGE.tone([[480 + (v % 10) * 30, .03, .05, 'sine']]); drawHC(); return; }
           if (hon[v]) return; var want = hlast + it.j;
-          if (v !== want) { it.res = 'You tapped ' + v + '. ' + hlast + ' + ' + it.j + ' = ' + want + '.'; finish(false, v, b, it.why); return; }
+          if (v !== want) { it.res = 'You tapped ' + v + '. ' + hlast + (it.j < 0 ? ' − ' + -it.j : ' + ' + it.j) + ' = ' + want + '.'; finish(false, v, b, it.why); return; }
           hon[v] = 'on'; hlast = v; hnext++; STAGE.tone([[560 + hnext * 60, .05, .08, 'sine']]); drawHC();
           if (hnext >= it.need) finish(true, v, $('#hc'), it.why); }; });
       };
