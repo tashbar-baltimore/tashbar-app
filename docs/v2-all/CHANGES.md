@@ -84,3 +84,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Waits on art: a story picture on the grammar practice screens (pictures scored 3, not blocking).
 - Level 3 grammar passed review (GRAM-G3-A-FIX): fixing fragments, statements and questions, capitals and end marks, commands, exclamations (grammar g3-1 to g3-5) now meet every rule; the end marks no longer give the answer away.
 - Waits on 3L2: g3-5 could say "The end marks are hidden." as g3-2 does (a small note, not blocking); story pictures on practice screens (pictures scored 3).
+2026-12-16 (seat ART-PX) ws-unit.js: `PIC` now has all 152 storybook word pictures (WS-WORDS-1, Grades 2, 4, 5). Pictures that arrived for other 2.0 seats (Sky Bridges, Case Files, Builders' Yard, Snowline, Midbar Dash, reading guides, UP-1, Woodshop) are listed on issue #1489: take yours from the Drive art inbox.
