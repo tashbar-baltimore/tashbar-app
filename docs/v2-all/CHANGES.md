@@ -82,3 +82,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Waits on 2L: some practice picks always have the right number in the middle, and one always answers '× first' (scored 3, not blocking; listed on the math card).
 - Level 2 grammar passed review (GRAM-G2-FIX): sentences and fragments, the four kinds of sentences, subjects, predicates, joining with and, nouns, plurals, and the rest of grammar g2-1 to g2-10 now meet every rule.
 - Waits on art: a story picture on the grammar practice screens (pictures scored 3, not blocking).
+- Level 3 grammar passed review (GRAM-G3-A-FIX): fixing fragments, statements and questions, capitals and end marks, commands, exclamations (grammar g3-1 to g3-5) now meet every rule; the end marks no longer give the answer away.
+- Waits on 3L2: g3-5 could say "The end marks are hidden." as g3-2 does (a small note, not blocking); story pictures on practice screens (pictures scored 3).
