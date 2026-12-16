@@ -143,7 +143,7 @@ WSU({
 "sortSay": "Short u or long u?",
 "sortHint": "Silent e at the end? Then u says its name.",
 "hook": {
-"label": "The sock maker",
+"label": "The sock man",
 "title": "The sock man had a <em>huge</em> bag!",
 "pic": "/pics/ws-u07-mule.webp",
 "alt": "Long ago, a sock maker loads a big sack on his mule",

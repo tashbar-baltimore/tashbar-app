@@ -147,7 +147,7 @@ WSU({
 "sortSay": "Sort by how long o is spelled.",
 "sortHint": "Look for oa, ow, or o and oe.",
 "hook": {
-"label": "Learning to swim",
+"label": "Swim time",
 "title": "Zaidy helps me <em>float</em>!",
 "pic": "/pics/ws-u13-float.webp",
 "alt": "Zaidy helps Dovid float in a lake",

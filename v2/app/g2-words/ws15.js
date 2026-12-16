@@ -148,7 +148,7 @@ WSU({
 "sortSay": "Sort by how long u is spelled.",
 "sortHint": "Silent e, u alone, or ew and ue?",
 "hook": {
-"label": "The canteen",
+"label": "Lunch time",
 "title": "What's on the <em>menu</em>?",
 "pic": "/pics/ws-u15-canteen.webp",
 "alt": "A boy points at the canteen menu, a cold drink with ice cubes on his tray",

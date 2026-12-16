@@ -148,7 +148,7 @@ WSU({
 "sortSay": "Sort by the letter team.",
 "sortHint": "Two letters, one sound. Find the team.",
 "hook": {
-"label": "The sandwich",
+"label": "Lunch",
 "title": "Let's <em>chop</em> and make lunch!",
 "pic": "/pics/ws-u09-sandwich.webp",
 "alt": "Dovid and Abba make a cheese and tomato sandwich",

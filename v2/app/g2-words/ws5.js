@@ -142,13 +142,21 @@ WSU({
 "sortSay": "Short i or long i?",
 "sortHint": "Silent e at the end? Then i says its name.",
 "hook": {
-"label": "The art room",
+"label": "Art time",
 "title": "Short i, long i.",
 "pic": "/pics/ws-u05-paint.webp",
 "alt": "Avi paints a long green line",
 "pair": [
-{"text": "A fish has a <b>fin</b>.", "pic": "/pics/ws-w-fin.webp", "alt": "A goldfish swimming, its big tail fin clear"},
-{"text": "Abba can fix the <b>pipe</b>.", "pic": "/pics/ws-w-pipe.webp", "alt": "A short grey metal water pipe with a bend"}
+{
+"text": "A fish has a <b>fin</b>.",
+"pic": "/pics/ws-w-fin.webp",
+"alt": "A goldfish swimming, its big tail fin clear"
+},
+{
+"text": "Abba can fix the <b>pipe</b>.",
+"pic": "/pics/ws-w-pipe.webp",
+"alt": "A short grey metal water pipe with a bend"
+}
 ],
 "point": "<b>Fin</b> has short i. <b>Pipe</b> has long i. The e at the end makes the i long."
 },

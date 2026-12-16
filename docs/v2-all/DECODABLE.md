@@ -1,6 +1,6 @@
 # Decodable-words report (made by docs/v2-all/program/decodable.py)
 
-Words a boy must read that use a pattern not yet taught: **0**. In directions (read aloud, lower priority): 133.
+Words a boy must read that use a pattern not yet taught: **0**. In directions (read aloud, lower priority): 126.
 A flag is a word to look at, not always a mistake: a reviewer decides. Fix by swapping in a taught word, or (rarely) by making it a taught heart word.
 
 ## Level 2, Unit 1: 0 words he reads, 13 in directions
@@ -45,8 +45,7 @@ A flag is a word to look at, not always a mistake: a reviewer decides. Fix by sw
 - hears vowel: two or more beats (syllables are Unit 26)
 - hears write: silent letter
 - hears wrote: silent letter
-## Level 2, Unit 5: 0 words he reads, 6 in directions
-- hears room: oo, ui, ould
+## Level 2, Unit 5: 0 words he reads, 5 in directions
 - hears say: long a team (ai, ay, eigh, ey)
 - hears silent: two or more beats (syllables are Unit 26)
 - hears spelled: ending -ed / -ing / -est (not taught)
@@ -59,10 +58,9 @@ A flag is a word to look at, not always a mistake: a reviewer decides. Fix by sw
 - hears spelled: ending -ed / -ing / -est (not taught)
 - hears vowel: two or more beats (syllables are Unit 26)
 - hears write: silent letter
-## Level 2, Unit 7: 0 words he reads, 7 in directions
+## Level 2, Unit 7: 0 words he reads, 6 in directions
 - hears added: ending -ed / -ing / -est (not taught)
 - hears after: two or more beats (syllables are Unit 26)
-- hears maker: two or more beats (syllables are Unit 26)
 - hears say: long a team (ai, ay, eigh, ey)
 - hears silent: two or more beats (syllables are Unit 26)
 - hears spelled: ending -ed / -ing / -est (not taught)
@@ -76,14 +74,13 @@ A flag is a word to look at, not always a mistake: a reviewer decides. Fix by sw
 - hears spelled: ending -ed / -ing / -est (not taught)
 - hears vowel: two or more beats (syllables are Unit 26)
 - hears write: silent letter
-## Level 2, Unit 9: 0 words he reads, 12 in directions
+## Level 2, Unit 9: 0 words he reads, 11 in directions
 - hears after: two or more beats (syllables are Unit 26)
 - hears find: long i (ie, ind, ild)
 - hears here: eer, ere, ear
 - hears letter: two or more beats (syllables are Unit 26)
 - hears letters: two or more beats (syllables are Unit 26)
 - hears often: two or more beats (syllables are Unit 26)
-- hears sandwich: two or more beats (syllables are Unit 26)
 - hears say: long a team (ai, ay, eigh, ey)
 - hears silent: two or more beats (syllables are Unit 26)
 - hears spelled: ending -ed / -ing / -est (not taught)
@@ -111,39 +108,35 @@ A flag is a word to look at, not always a mistake: a reviewer decides. Fix by sw
 - hears write: silent letter
 - hears wrong: silent letter
 - hears wrote: silent letter
-## Level 2, Unit 12: 0 words he reads, 9 in directions
+## Level 2, Unit 12: 0 words he reads, 8 in directions
 - hears air: are, air
 - hears alone: two or more beats (syllables are Unit 26)
 - hears before: or, ore, oar; two or more beats (syllables are Unit 26)
 - hears letter: two or more beats (syllables are Unit 26)
-- hears mountain: two or more beats (syllables are Unit 26)
 - hears spelled: ending -ed / -ing / -est (not taught)
 - hears write: silent letter
 - hears wrong: silent letter
 - hears wrote: silent letter
-## Level 2, Unit 13: 0 words he reads, 11 in directions
+## Level 2, Unit 13: 0 words he reads, 10 in directions
 - hears alone: two or more beats (syllables are Unit 26)
 - hears before: or, ore, oar; two or more beats (syllables are Unit 26)
 - hears heart: eer, ere, ear
 - hears here: eer, ere, ear
 - hears learn: eer, ere, ear
-- hears learning: eer, ere, ear; ending -ed / -ing / -est (not taught)
 - hears middle: consonant + le; two or more beats (syllables are Unit 26)
 - hears spelled: ending -ed / -ing / -est (not taught)
 - hears write: silent letter
 - hears wrong: silent letter
 - hears wrote: silent letter
-## Level 2, Unit 14: 0 words he reads, 7 in directions
-- hears book: oo, ui, ould
+## Level 2, Unit 14: 0 words he reads, 6 in directions
 - hears here: eer, ere, ear
 - hears ponee: two or more beats (syllables are Unit 26)
 - hears spelled: ending -ed / -ing / -est (not taught)
 - hears write: silent letter
 - hears wrong: silent letter
 - hears wrote: silent letter
-## Level 2, Unit 15: 0 words he reads, 9 in directions
+## Level 2, Unit 15: 0 words he reads, 8 in directions
 - hears alone: two or more beats (syllables are Unit 26)
-- hears canteen: two or more beats (syllables are Unit 26)
 - hears mewsic: two or more beats (syllables are Unit 26)
 - hears silent: two or more beats (syllables are Unit 26)
 - hears sometimes: two or more beats (syllables are Unit 26)
