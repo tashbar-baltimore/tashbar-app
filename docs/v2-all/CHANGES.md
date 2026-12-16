@@ -100,3 +100,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Waits on 2G: the Builders' Yard has no Level 1 levels yet (tens3, tens4, addt, pv1 point to it).
 - Level 5 Math: all seven lessons now pass review (place value to billions, multiply big numbers, divide by tens, long division by 2 digits, order of operations, write and read expressions, letters for unknowns); the right answer is no longer always the middle choice, and the bar rule (not "the opposite sign") teaches how to find n.
 - Waits on 2G: the Builders' Yard has no Level 5 levels yet, so these lessons end their game half with "Coming soon".
+- Word Study maker (`ws-unit.js`): a sort pile named by letters can hide them on the cards (group `blank`: "ki?en", tap to hear), so a boy sorts from memory, not by looks; a word said two ways gets a short cue ("lead (the metal)"). Used in Levels 4-5 (1L2); Level 2 units unchanged until 1L turns it on.
