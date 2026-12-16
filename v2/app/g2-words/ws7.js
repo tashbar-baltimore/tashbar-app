@@ -144,14 +144,14 @@ WSU({
 "sortHint": "Silent e at the end? Then u says its name.",
 "hook": {
 "label": "The sock man",
-"title": "The sock man had a <em>huge</em> bag!",
+"title": "Short u, long u.",
 "pic": "/pics/ws-u07-mule.webp",
 "alt": "Long ago, a sock maker loads a big sack on his mule",
-"lines": [
-"He loads it on his <b>mule</b>.",
-"He likes to <b>hum</b> as he works.",
-"<b>Hum</b> has short u. <b>Huge</b> has long u."
-]
+"pair": [
+{"text": "A <b>cub</b> naps.", "pic": "/pics/ws-w-cub.webp", "alt": "A little bear cub sitting"},
+{"text": "The <b>mule</b> has a big bag.", "pic": "/pics/ws-w-mule.webp", "alt": "A grey mule with long ears"}
+],
+"point": "<b>Cub</b> has short u. <b>Mule</b> has long u. The e at the end makes the u long."
 },
 "hookb": {
 "kind": "pick",
@@ -164,7 +164,7 @@ WSU({
 "right": 1,
 "n": "huge",
 "why": "h · <b>u</b> · g · e. The silent e makes u say its name. <b>huge</b>.",
-"pay": "huge has long u!"
+"pay": "Huge has long u!"
 },
 "teach": [
 {
@@ -193,11 +193,11 @@ WSU({
 ],
 "notes": [
 "/m/. Write <b>m</b>.",
-"u says its name: /ū/. Write <b>u</b>.",
+"The u says its name: /ū/. Write <b>u</b>.",
 "/l/. Write <b>l</b>.",
 "Add a silent <b>e</b>. It makes u say its name."
 ],
-"end": "Silent e: u says its name. mule."
+"end": "Silent e: the u says its name: mule."
 },
 {
 "label": "blend at the end",
@@ -214,7 +214,7 @@ WSU({
 "/s/. Write <b>s</b>.",
 "/t/ right after it. Write <b>t</b>. A blend!"
 ],
-"end": "st at the end: must."
+"end": "It ends with st: must."
 }
 ],
 "who": {
@@ -287,7 +287,7 @@ WSU({
 "right": 0,
 "n": "silent e",
 "why": "Huge says /ū/. Long u needs a silent e: <b>huge</b>.",
-"pay": "huge has a silent e!",
+"pay": "Huge has a silent e!",
 "w": "huge"
 },
 "done": {

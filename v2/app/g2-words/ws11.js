@@ -149,14 +149,14 @@ WSU({
 "sortHint": "Look for ai, ay, or the rest.",
 "hook": {
 "label": "The train",
-"title": "Get on the <em>train</em>!",
+"title": "Long a, many ways.",
 "pic": "/pics/ws-u11-train.webp",
 "alt": "Naftali and Zaidy wait for a steam train",
-"lines": [
-"Back then, the <b>main</b> way to go was a <b>train</b>.",
-"In <b>train</b>, a says its name.",
-"Long a has lots of ways to spell it!"
-]
+"pair": [
+{"text": "Get on the <b>train</b>.", "pic": "/pics/ws-w-train.webp", "alt": "A red steam train engine"},
+{"text": "The <b>sleigh</b> is in the snow.", "pic": "/pics/ws-w-sleigh.webp", "alt": "A wooden sleigh on snow, no rider"}
+],
+"point": "<b>Train</b> has ai. <b>Sleigh</b> has eigh. Both say long a."
 },
 "hookb": {
 "kind": "pick",
@@ -169,7 +169,7 @@ WSU({
 "right": 0,
 "n": "train",
 "why": "tr · <b>ai</b> · n. Long a spelled <b>ai</b>.",
-"pay": "train has ai!"
+"pay": "Train has ai!"
 },
 "teach": [
 {
@@ -185,7 +185,7 @@ WSU({
 "Long a in the middle? Often <b>ai</b>.",
 "/l/. Write <b>l</b>."
 ],
-"end": "ai is often in the middle: nail. ay is often at the end: hay."
+"end": "The ai is often in the middle: nail. The ay is often at the end: hay."
 },
 {
 "label": "ay at the end",
@@ -213,7 +213,7 @@ WSU({
 "/w/. Write <b>w</b>.",
 "Long a here is spelled <b>eigh</b>. Learn it by heart."
 ],
-"end": "weigh: long a spelled eigh."
+"end": "Weigh: long a spelled eigh."
 }
 ],
 "who": {
@@ -286,7 +286,7 @@ WSU({
 "right": 0,
 "n": "ai",
 "why": "In the middle, long a is often <b>ai</b>. <b>train</b>.",
-"pay": "train has ai!",
+"pay": "Train has ai!",
 "w": "train"
 },
 "done": {

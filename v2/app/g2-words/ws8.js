@@ -143,14 +143,14 @@ WSU({
 "sortHint": "The c before e says /s/. The g before e often says /j/.",
 "hook": {
 "label": "The stars",
-"title": "The stars shine in <em>space</em>!",
+"title": "Soft c and soft g.",
 "pic": "/pics/big-dipper-and-north-star.webp",
 "alt": "Night sky with bright stars above mountains",
-"lines": [
-"Space is a huge <b>place</b>.",
-"<b>Space</b>: the c says /s/.",
-"<b>Page</b>: the g says /j/."
-]
+"pair": [
+{"text": "The <b>mice</b> ran.", "pic": "/pics/ws-w-mice.webp", "alt": "Two small grey mice"},
+{"text": "The bird is in a <b>cage</b>.", "pic": "/pics/ws-w-cage.webp", "alt": "An empty round birdcage"}
+],
+"point": "In <b>mice</b>, the c says /s/. In <b>cage</b>, the g says /j/."
 },
 "hookb": {
 "kind": "pick",
@@ -163,7 +163,7 @@ WSU({
 "right": 1,
 "n": "ice",
 "why": "i · <b>c</b> · e. c before e says /s/. <b>ice</b>.",
-"pay": "ice has soft c!"
+"pay": "Ice has soft c!"
 },
 "teach": [
 {
@@ -179,7 +179,7 @@ WSU({
 "/s/. Before e, c says /s/. Write <b>c</b>.",
 "Add <b>e</b>. It makes c soft and i long."
 ],
-"end": "c before e says /s/: ice."
+"end": "The c before e says /s/: ice."
 },
 {
 "label": "soft g",
@@ -211,7 +211,7 @@ WSU({
 "Short a. Write <b>a</b>.",
 "Short vowel, then /j/ at the end? Write <b>dge</b>."
 ],
-"end": "Short vowel, then /j/: dge. badge."
+"end": "Short vowel, then /j/: dge, as in badge."
 }
 ],
 "who": {
@@ -237,7 +237,7 @@ WSU({
 },
 "we3": {
 "w": "space",
-"hint": "c before e says /s/."
+"hint": "The c before e says /s/."
 },
 "par": {
 "who": "Shmuli",
@@ -284,7 +284,7 @@ WSU({
 "right": 0,
 "n": "ce",
 "why": "In <b>place</b>, c before e says /s/. Write <b>ce</b>.",
-"pay": "place has ce!",
+"pay": "Place has ce!",
 "w": "place"
 },
 "done": {

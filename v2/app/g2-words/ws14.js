@@ -149,14 +149,14 @@ WSU({
 "sortHint": "Look for ee, ea, or the rest.",
 "hook": {
 "label": "Find out",
-"title": "What will Chaim find out? Let's <em>see</em>!",
+"title": "Long e, many ways.",
 "pic": "/pics/ws-u14-book.webp",
 "alt": "Chaim reads a book about a pony and a bee",
-"lines": [
-"How do you feed a <b>pony</b>?",
-"Why does a <b>bee</b> sting hurt?",
-"Long e has six ways to spell it!"
-]
+"pair": [
+{"text": "Feed the <b>pony</b>.", "pic": "/pics/ws-w-pony.webp", "alt": "A small brown pony"},
+{"text": "A <b>bee</b> can sting.", "pic": "/pics/ws-w-bee.webp", "alt": "A honeybee on a flower"}
+],
+"point": "<b>Pony</b> ends with y. <b>Bee</b> has ee. Both say long e."
 },
 "hookb": {
 "kind": "pick",
@@ -169,7 +169,7 @@ WSU({
 "right": 0,
 "n": "bee",
 "why": "b · <b>ee</b>. Long e spelled <b>ee</b>.",
-"pay": "bee has ee!"
+"pay": "Bee has ee!"
 },
 "teach": [
 {
@@ -185,7 +185,7 @@ WSU({
 "Long e. Here it is <b>ee</b>.",
 "/d/. Write <b>d</b>."
 ],
-"end": "ee says long e: need."
+"end": "The ee says long e: need."
 },
 {
 "label": "ea",
@@ -200,7 +200,7 @@ WSU({
 "Long e. Here it is <b>ea</b>.",
 "/f/. Write <b>f</b>."
 ],
-"end": "ea often says long e: leaf."
+"end": "The ea often says long e: leaf."
 },
 {
 "label": "y at the end",
@@ -217,7 +217,7 @@ WSU({
 "/n/. Write <b>n</b>.",
 "Long e at the end of a two-part word? Often <b>y</b>."
 ],
-"end": "y at the end of a two-part word often says long e: pony."
+"end": "The y at the end of a two-part word often says long e: pony."
 }
 ],
 "who": {
@@ -290,7 +290,7 @@ WSU({
 "right": 0,
 "n": "ie",
 "why": "In <b>thief</b> and <b>chief</b>, long e is spelled <b>ie</b>.",
-"pay": "thief has ie!",
+"pay": "Thief has ie!",
 "w": "thief"
 },
 "done": {
