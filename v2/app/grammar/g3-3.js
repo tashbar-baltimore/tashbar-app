@@ -12,7 +12,7 @@ GRU({
   id: 'gr-g3-3', code: 'MECH.L03.01', game: { game: 'case', skill: 'MECH.L03.01' },
   alt: { 'Eli and I ate it.': ['Abba and I ate it.', 'Zeidy and I ate it.', 'Eli and Abba ate it.', 'Abba and Eli ate it.', 'Eli and Zeidy ate it.', 'Zeidy and Eli ate it.', 'Abba and Zeidy ate it.', 'Zeidy and Abba ate it.'] },
   skill: 'I can fix the capitals and end marks in a sentence.',
-  builds: 'Lesson 2: statements and questions',
+  builds: 'Level 3, Lesson 2: statements and questions',
   photos: [['/pics/g1-cake-p1.webp', 'Shmuli and Abba pour flour and eggs into a big mixing bowl'], ['/pics/g1-cake-cover.webp', 'Shmuli proudly holds up a frosted cake beside Abba'], ['/pics/g1-cake-p8.webp', 'Zeidy holds up a piece of the flat cake while everyone laughs']],
   hook: { label: 'The bakery sign', title: 'Shmuli and Abba bake. Shmuli made a sign.',
     pic: '/pics/g1-cake-p1.webp', alt: 'Shmuli and Abba pour flour and eggs into a big mixing bowl',
@@ -80,7 +80,7 @@ GRU({
   mixed: [
     P('Which question matches?', sh('Hop is sleepy.'), ['Hop is sleepy?', 'Is Hop sleepy?', 'Sleepy is Hop?'], 1, 'Move <b>is</b> to the front: <b>Is Hop sleepy?</b>'),
     P('What is missing?', sh('Licked the bowl clean.'), MS, 0, 'Who licked it? It does not say. Add a subject.'),
-    W('Who joined them right? Who\'s right?', '<p class="spsent">Abba smiled.<br>Zeidy smiled.</p>', ['Chaim', 'Abba and Zeidy smiled.'], ['Naftali', 'Abba smiled and Zeidy.'], 0, 'Join the subjects: <b>Abba and Zeidy smiled.</b>')
+    W('Who joined them right?', '<p class="spsent">Abba smiled.<br>Zeidy smiled.</p>', ['Chaim', 'Abba and Zeidy smiled.'], ['Naftali', 'Abba smiled and Zeidy.'], 0, 'Join the subjects: <b>Abba and Zeidy smiled.</b>')
   ],
   check: [
     T('then eli and i ate.', ['then', 'eli', 'i'], TC, 'The start: <b>Then</b>. A name: <b>Eli</b>. The word <b>I</b>.'),
