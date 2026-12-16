@@ -22,9 +22,9 @@ GRU({
     { label: 'person, place, thing', title: 'A <em>noun</em> names a person, place or thing.', text: 'Zeidy bought a bun at the park.',
       steps: [['<b>Zeidy</b> is a person. A noun.', [0], 'hA'], ['<b>bun</b> is a thing. A noun.', [3], 'hD'], ['<b>park</b> is a place. A noun.', [6], 'hB']],
       end: 'Person, place or thing? It is a noun.' },
-    { label: 'the a test', title: 'Test it: can <em>the</em> go in front?', text: 'The boys ran to the store.',
+    { label: 'the a test', title: 'A test: can <em>the</em> go in front?', text: 'The boys ran to the store.',
       steps: [['<b>the boys</b>: yes! <b>boys</b> is a noun.', [1], 'hA'], ['<b>the store</b>: yes! <b>store</b> is a noun.', [5], 'hB'], ['<b>the ran</b>? No. <b>ran</b> is an action, not a noun.', [2], 'hC']],
-      end: 'If the or a fits in front, it is a noun.' },
+      end: 'Most nouns can have the or a in front. Names are nouns too.' },
     { label: 'animals too', title: 'Animals are nouns too.', text: 'A bird sat on the box.',
       steps: [['<b>bird</b>: an animal. A noun.', [1], 'hA'], ['<b>box</b>: a thing. A noun.', [5], 'hD'], ['<b>sat</b> and <b>on</b> are not nouns.', [2, 3], 'hC']],
       end: 'People, places, animals and things are nouns.' }

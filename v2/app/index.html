@@ -385,7 +385,8 @@ const HALLS = [
  {id:'map', name:'The Arena', css:'#1E40AF', pic:'world-r-room-arena', ic:'/pics/ycw-ic-arena.webp', head:'/pics/world-r-room-arena.webp',
   /* HoS 2026-12-13: all learning goes through the middle door (each lesson's practice is its game; Chumash Lab and Torah Tracks join the
      Kodesh curriculum); "the arena is fine by itself", so this door is The Arena */
-  rooms:[['The Arena','/pics/ycw-ic-arena.webp'],['Duels','/pics/ycb-ic-duels.webp'],['Trophies','/pics/ycw-ic-trophy.webp']]},
+  /* HoS 2026-12-16: "You can add it to the 2.0 arena now": Quiz Showdown, the class quiz show on any topic (games/quiz-show/) */
+  rooms:[['Quiz Showdown','/pics/ycw-ic-games.webp',null,null,'quizshow','The class quiz show · tap to open'],['The Arena','/pics/ycw-ic-arena.webp'],['Duels','/pics/ycb-ic-duels.webp'],['Trophies','/pics/ycw-ic-trophy.webp']]},
  {id:'library', name:'My Library', css:'#9F1239', pic:'world-r-room-library', ic:'/pics/ycw-ic-library.webp', head:'/pics/world-r-room-library.webp',
   rooms:[['Read for fun','/pics/ycw-ic-library.webp'],['For me','/pics/ycw-ic-detective.webp'],['Homework','/pics/ycw-ic-work.webp']]},
  {id:'bank', name:'My Money', css:'#047857', pic:'world-r-room-money', ic:'/pics/ycw-ic-bank.webp', head:'/pics/world-r-room-money.webp',
@@ -467,6 +468,7 @@ const DEMO_API = (() => {   /* the preview's made-up school; nothing is saved */
 function api(fn, ...args) { return DEMO ? Promise.resolve().then(() => DEMO_API[fn](null, ...args)) : call(fn, adult && adult.token, ...args); }
 const TOOLS = {};
 TOOLS.mlesson = r => { location.href = r[6]; };   /* a Math lesson (MATH_ROOMS) */
+TOOLS.quizshow = () => { location.href = '/games/quiz-show/'; };   /* Quiz Showdown: a teacher runs it for the class (HoS 2026-12-16) */
 function toolCard(title, lead, o = {}) {
  document.querySelector('.tool')?.remove();
  const t = document.createElement('div'); t.className = 'tool'; t.setAttribute('role', 'dialog'); t.setAttribute('aria-label', title);
