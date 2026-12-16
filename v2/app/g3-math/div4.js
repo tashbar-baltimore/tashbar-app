@@ -89,7 +89,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid says 54 ÷ 9 = 5. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">54 ÷ 9 = 5 ?</div></div>',
-      opts: ['He used the tens digit. Add 1.', 'He divided by 10.', 'He used the ones digit.'], right: 0, n: 'add 1',
+      opts: ['He used the tens digit. Add 1.', 'He used 9 × 6 = 54.', 'He used the ones digit.'], right: 0, n: 'add 1',
       why: '9 × 5 = 45, not 54. The tens digit is 5; one more is 6. 9 × 6 = 54.', pay: 'Tens digit plus 1!' }, 'learn', function () {
       var it = I.fact(6); it.say = 'Fix it. What is 54 ÷ 9?'; PV.ask(sc, it, 'learn', PV.go);
     });

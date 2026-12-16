@@ -6,6 +6,11 @@
   var R = PV.rnd;
   var PIC = { scene: '/pics/math-ops-class-pushka.webp', alt: 'A rebbe holds the class tzedakah pushka while boys drop in coins', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp' };
   var A = function (r, c) { return '<div class="partshow">' + PV.toks(0, { r: r, c: c }) + '</div>'; };
+  /* coin stacks (MATH-G5 note): every counter is a penny, and each row starts with the coin it is worth */
+  var COIN = { 1: '/pics/g2m-coin-penny.webp', 2: '', 5: '/pics/g2m-coin-nickel.webp', 10: '/pics/g2m-coin-dime.webp' };
+  var CA = function (r, c) { var h = PV.toks(0, { r: r, c: c }).split('<span class="tk"></span>').join('<span class="tk" style="background:url(' + COIN[1] + ') center/92% no-repeat #fff8e6"></span>');
+    if (COIN[c]) h = h.split('<div class="tkrow">').join('<div class="tkrow"><img src="' + COIN[c] + '" alt="" style="width:40px;height:40px;margin-right:8px;flex:none">');
+    return '<div class="partshow">' + h + '</div>'; };
   var big = function (t) { return '<div class="num" style="text-align:center">' + t + '</div>'; };
   var shuf = function (a) { return a.sort(function () { return Math.random() - .5; }); };
   var D = [1, 2, 5, 10];
@@ -24,7 +29,7 @@
     miss: function () { var d = PV.pick([2, 5, 10]), q = R(2, 10), n = d * q; return { kind: 'pad', n: q, say: 'What number is missing?', show: big('<span style="color:#e0452b">?</span> × ' + d + ' = ' + n), short: '? × ' + d + ' = ' + n,
       why: n + ' ÷ ' + d + ' = ' + q + '. So <b>' + q + '</b> × ' + d + ' = ' + n + '.' }; },
     /* count up by stacks */
-    up: function (d, q) { d = d || PV.pick([2, 5, 10]); q = q || R(3, 7); var n = d * q; return { kind: 'pad', act: 'upto', k: d, total: n, n: q, say: n + '¢ in stacks of ' + d + '. How many stacks?', show: A(Math.min(10, q + 2), d), short: n + ' ÷ ' + d,
+    up: function (d, q) { d = d || PV.pick([2, 5, 10]); q = q || R(3, 7); var n = d * q; return { kind: 'pad', act: 'upto', k: d, total: n, n: q, say: n + '¢ in stacks of ' + d + '. How many stacks?', show: CA(Math.min(10, q + 2), d), short: n + ' ÷ ' + d,
       why: d + ' × ' + q + ' = ' + n + '. So ' + n + ' ÷ ' + d + ' = <b>' + q + '</b>.' }; },
   };
   var LEVELS = [
@@ -59,7 +64,7 @@
     worked(sc, 'Divide by <em>10</em>, then by <em>5</em>.', big('60 ÷ 10 = 6<br>30 ÷ 5 = 6'), ['60¢ in dimes: 6 dimes.', 'Divide by 10: take off the 0.', '30¢ in nickels: count by 5s.', '5, 10, 15, 20, 25, 30: 6 nickels.'], '60 ÷ 10 = 6. 30 ÷ 5 = 6.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: by 2 and by 1', run: function (sc) {
-    worked(sc, 'Divide by <em>2</em>, then by <em>1</em>.', big('14 ÷ 2 = 7<br>8 ÷ 1 = 8'), ['14 in 2 stacks: half of 14.', 'Half of 14 is 7.', '8 in stacks of 1: 8 stacks.', 'Divide by 1: it stays the same.'], 'By 2: half. By 1: the same.');
+    worked(sc, 'Divide by <em>2</em>, then by <em>1</em>.', big('14 ÷ 2 = 7<br>8 ÷ 1 = 8'), ['14 in stacks of 2: 7 stacks.', 'Half of 14 is 7.', '8 in stacks of 1: 8 stacks.', 'Divide by 1: it stays the same.'], 'By 2: half. By 1: the same.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: a fact family', run: function (sc) {
     worked(sc, 'One <em>fact family</em>, four facts.', big('5 × 7 = 35 &nbsp; 7 × 5 = 35<br>35 ÷ 5 = 7 &nbsp; 35 ÷ 7 = 5'), ['3 numbers: 5, 7 and 35.', 'Two times facts.', 'Two divide facts.', 'Know one, and you know all four.'], 'The family of 5, 7 and 35.');
@@ -95,7 +100,7 @@
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     var items = [
       { kind: 'pad', n: 49, say: 'What is 7 × 7?', show: big('7 × 7 = <span style="color:#e0452b">?</span>'), why: '7 rows of 7: <b>49</b>.' },
-      { kind: 'pad', n: 300, say: 'About how much is 289 + 12?', show: big('289 + 12 ≈ <span style="color:#e0452b">?</span>'), why: '289 is about 290. 290 + 10 = <b>300</b>.' },
+      { kind: 'pad', n: 300, say: 'Round each to the nearest ten. About how much is 289 + 12?', show: big('289 + 12 ≈ <span style="color:#e0452b">?</span>'), why: '289 is about 290. 290 + 10 = <b>300</b>.' },
       { kind: 'pad', n: 6, say: 'What is 48 ÷ 8?', show: big('48 ÷ 8 = <span style="color:#e0452b">?</span>'), why: '8 × 6 = 48: <b>6</b>.' },
       I.fact(5)   /* today's skill in the mixed review (MISTAKES 7) */
     ];
