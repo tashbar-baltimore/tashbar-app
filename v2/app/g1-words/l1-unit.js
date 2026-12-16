@@ -77,11 +77,12 @@
   var posName = function (at, n) { return at === 0 ? 'first' : at === n - 1 ? 'last' : n === 3 ? 'middle' : ORD[at]; };
   var rimeOf = function (w) { for (var i = 0; i < RIME.length; i++) if (RIME[i].indexOf(w) >= 0) return i; return -1; };
   var KEYS = ['apple', 'ant', 'igloo', 'octopus', 'egg', 'umbrella'];
-  /* a picture card: he taps it to hear its name (the click listener below), so no card can be named two ways */
-  var card = function (w) { return '<span class="l1pc" data-l1say="' + w + '"><img src="' + src(w) + '" alt=""></span>'; };
+  /* a picture card: a small speaker button on it says its name (the click listener below), a tap on the picture chooses it; no card can be named two ways */
+  /* MISTAKES 45: hearing is its own speaker button that never chooses; a tap on the picture only chooses */
+  var card = function (w) { return '<span class="l1pc"><img src="' + src(w) + '" alt=""><span class="l1spk" role="button" aria-label="Hear it" data-l1say="' + w + '">🔊</span></span>'; };
   var big = function (w) { return PIC[w] ? '<div class="wspic"><img src="' + src(w) + '" alt=""></div>' : ''; };
   if (!document.getElementById('l1-css')) { var st = document.createElement('style'); st.id = 'l1-css';
-    st.textContent = '.l1pc{display:inline-block;line-height:0}.l1pc img{width:96px;height:96px;object-fit:contain}.sochip .l1pc img{width:52px;height:52px}' +
+    st.textContent = '.l1pc{display:inline-block;line-height:0;position:relative}.l1spk{position:absolute;top:-8px;right:-8px;width:34px;height:34px;display:grid;place-items:center;font-size:18px;line-height:1;background:#fff;border:2px solid #e3d3b0;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.15);cursor:pointer}.l1pc img{width:96px;height:96px;object-fit:contain}.sochip .l1pc img{width:52px;height:52px}' +
       '.facard:has(.l1pc),.socard:has(.l1pc){padding:8px 10px;background:#fff}.pk .l1pc img{width:110px;height:110px}.picks:has(.l1pc){flex-direction:row;flex-wrap:wrap;justify-content:center}.pk:has(.l1pc){padding:8px 10px;text-align:center}' +
       '.l1bin{display:inline-flex;align-items:center;gap:8px}.l1bin img{width:44px;height:44px;object-fit:contain}.l1point{margin-top:10px;padding:8px 12px;border:3px solid #f5c542;border-radius:14px;background:#fffbea}.l1kw{display:flex;align-items:center;gap:6px;font-size:40px;font-weight:900;margin-top:4px}.l1kw i{font-style:normal;color:#b9a27a;font-size:28px}.l1kw u{text-decoration:none;outline:4px solid #f5a623;border-radius:8px;padding:0 6px;color:#b5651d;background:#fff}.l1kw .l1pk{width:56px;height:56px;object-fit:contain;margin-left:10px}.l1point .l1pl{display:block;font-size:15px;font-weight:800;color:#b5651d;text-transform:uppercase;letter-spacing:1px}.l1point p{margin:4px 0;font-weight:800}.l1ox{font-size:44px;font-weight:900;letter-spacing:6px}.l1ox u{text-decoration:none;outline:4px solid #e0533d;border-radius:6px;padding:0 2px;color:#c0392b}.l1ox .l1gp{font-style:normal;display:inline-block;min-width:26px;outline:4px dashed #e0533d;border-radius:6px;color:#c0392b}.l1wc{font-size:34px;font-weight:900;letter-spacing:2px;padding:4px 8px}.l1word{font-size:64px;font-weight:900;text-align:center;letter-spacing:4px;margin:6px 0;color:#3a2400}' +
       '.l1gap{font-size:46px;font-weight:900;text-align:center;letter-spacing:10px;margin:4px 0}.l1gap i{display:inline-block;min-width:40px;border-bottom:5px solid #e0452b;font-style:normal;color:#e0452b}' +
@@ -89,7 +90,8 @@
       '.chain{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:30px;font-weight:900;margin:6px 0}.chain span{background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 3px 0 #c9b48e}' +
       '@media(max-width:600px){.l1pc img{width:72px;height:72px}.pk .l1pc img{width:80px;height:80px}.l1word{font-size:52px}.l1gap{font-size:38px}.wspic img{max-height:120px}.chain{font-size:24px}}';
     document.head.appendChild(st); }
-  document.addEventListener('click', function (e) { var s = e.target && e.target.closest && e.target.closest('[data-l1say]'); if (s && window.STAGE) STAGE.speak(s.getAttribute('data-l1say')); }, true);
+  document.addEventListener('click', function (e) { var s = e.target && e.target.closest && e.target.closest('[data-l1say]'); if (!s) return; if (s.classList.contains('l1spk')) { e.stopPropagation(); e.preventDefault(); } if (window.STAGE) STAGE.speak(s.getAttribute('data-l1say')); }, true);
+  ['pointerdown', 'mousedown', 'touchstart'].forEach(function (t) { document.addEventListener(t, function (e) { if (e.target && e.target.closest && e.target.closest('.l1spk')) e.stopPropagation(); }, true); });
   var NAMES = { a: 'a, like apple', i: 'i, like igloo', o: 'o, like octopus', e: 'e, like egg', u: 'u, like umbrella' };
   var slow = function (w) { return w.split('').join(' · '); };
   var CONS = 'bcdfghjklmnprstvwz'.split('');
@@ -145,17 +147,17 @@
       BINS.forEach(function (v, b) { shuffle(binWords(v)).slice(0, per).forEach(function (w) { cs.push([w, b]); }); });
       cs = shuffle(cs).slice(0, n);
       if (cs.every(function (c) { return c[1] === cs[0][1]; })) return picSort(n, say);   /* never all in one pile */
-      return { kind: 'sort', say: say || (P ? P.sortSay : 'Sort by the vowel sound.'), show: '<p class="spsent">Tap a picture to hear it.</p>', bins: BINS.map(binName), cards: cs.map(function (c) { return [card(c[0]), c[1]]; }),
+      return { kind: 'sort', say: say || (P ? P.sortSay : 'Sort by the vowel sound.'), show: '<p class="spsent">Tap 🔊 to hear a picture.</p>', bins: BINS.map(binName), cards: cs.map(function (c) { return [card(c[0]), c[1]]; }),
         why: BINS.map(function (v, b) { var f = cs.filter(function (c) { return c[1] === b; }).map(function (c) { return c[0]; }); return f.length ? binText(v) + ': <b>' + f.join(', ') + '</b>' : ''; }).filter(Boolean).join('. ') + '.',
         short: 'Sort ' + cs.map(function (c) { return c[0]; }).join(', '), ansText: cs.map(function (c) { return c[0] + ' → ' + binText(BINS[c[1]]); }).join(', ') };
     };
     /* tap the pictures with today's sound: three that have it, three that do not (rule 12: never a 2-way guess) */
     var findSound = function (say) {
       if (P) { drawSort(); var py = shuffle(P.sort[0][1]).slice(0, 3), pn = shuffle(P.sort[1][1]).slice(0, 3);
-        return { kind: 'findall', say: say || P.findSay, show: '<p class="spsent">Tap a picture to hear it. Then Check.</p>', cards: shuffle(py.concat(pn)).map(card), find: py.map(card),
+        return { kind: 'findall', say: say || P.findSay, show: '<p class="spsent">Tap 🔊 to hear a picture. Then Check.</p>', cards: shuffle(py.concat(pn)).map(card), find: py.map(card),
           why: P.sort[0][0] + ': <b>' + py.join(', ') + '</b>.', short: P.findSay, ansText: py.join(', ') }; }
       var yes = shuffle(VOW[V].words).slice(0, 3), no = shuffle(binWords('-').filter(function (w) { return vowOf(w) !== V; })).slice(0, 3);
-      return { kind: 'findall', say: say || 'Tap the pictures with ' + NAMES[V] + '.', show: '<p class="spsent">Tap a picture to hear it. Then Check.</p>',
+      return { kind: 'findall', say: say || 'Tap the pictures with ' + NAMES[V] + '.', show: '<p class="spsent">Tap 🔊 to hear a picture. Then Check.</p>',
         cards: shuffle(yes.concat(no)).map(card), find: yes.map(card), why: NAMES[V] + ': <b>' + yes.join(', ') + '</b>.', short: 'Pictures with ' + V, ansText: yes.join(', ') };
     };
     /* rhyme: two pictures that rhyme with the word, two that do not (same first sound or same vowel, never the same ending) */
@@ -171,7 +173,7 @@
       var ok = function (w) { return KEYS.indexOf(w) < 0 && fam.indexOf(w) < 0 && w.slice(-2) !== target.slice(-2) && w.slice(-1) !== target.slice(-1); };
       var near = shuffle(SAFEU.filter(function (w) { return ok(w) && (w[0] === target[0] || vowOf(w) === tv); })), far = shuffle(SAFEU.filter(function (w) { return ok(w) && near.indexOf(w) < 0; }));
       var no = near.concat(far).slice(0, 6 - yes.length), one = yes.length === 1;
-      return { kind: 'findall', say: one ? 'Tap the picture that rhymes with ' + target + '.' : 'Tap the pictures that rhyme with ' + target + '.', show: '<p class="spsent">Rhymes with <b>' + target + '</b>. Tap to hear.</p>',
+      return { kind: 'findall', say: one ? 'Tap the picture that rhymes with ' + target + '.' : 'Tap the pictures that rhyme with ' + target + '.', show: '<p class="spsent">Rhymes with <b>' + target + '</b>. Tap 🔊 to hear.</p>',
         cards: shuffle(yes.concat(no)).map(card), find: yes.map(card), why: '<b>' + yes.join('</b> and <b>') + '</b> end' + (one ? 's' : '') + ' like <b>' + target + '</b>.', short: 'Rhymes with ' + target, ansText: yes.join(', ') };
     };
     /* read the word, tap its picture: the other pictures differ from it by one or two sounds, so he must read every letter */
