@@ -30,22 +30,22 @@ WSU({
 }
 ],
 "SENT": {
-"cape": "The king wears a ___, not a coat.",
-"rake": "We ___ the leaves in the fall.",
+"cape": "A ___ hangs from his neck to his feet.",
+"rake": "We ___ the leaves into a pile.",
 "bag": "Shimon put the leaves into a big ___.",
 "made": "Who ___ this mess?",
 "bake": "Dan will help me ___ challah.",
-"back": "I stood at the ___ of the line.",
-"cap": "He wore a ___ to keep the sun off.",
-"ate": "We ___ lunch at noon.",
+"back": "I sat in the ___ of the van.",
+"cap": "He has on a ___ to keep the sun off.",
+"ate": "We ___ lunch at one.",
 "mad": "Do not get ___. Help clean up!",
-"jam": "I like ___ on my bread."
+"jam": "I like grape ___ on my bun."
 },
 "CLUE": {
-"cap": "a kind of hat",
-"ate": "had some food",
-"mad": "angry",
-"jam": "a sweet spread for bread"
+"cap": "a hat that keeps the sun off",
+"ate": "had lunch",
+"mad": "cross, not glad",
+"jam": "sweet, from grapes; put it on a bun"
 },
 "RHY": [
 [
@@ -148,7 +148,7 @@ WSU({
 "lines": [
 "We put on a <b>cap</b>.",
 "We <b>made</b> a big pile of leaves.",
-"Say <b>cap</b>, then <b>cape</b>. Hear the a change?"
+"<b>Cap</b> has short a. <b>Cape</b> has long a."
 ]
 },
 "hookb": {
@@ -242,7 +242,7 @@ WSU({
 "who": "Naftali",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "Do not get madd when a park is a mess. Get people to help clean it up. Wear a capp to keep the sun out of your eyes. Then rak the leaves. Put the trash in a bagg. Bring a snack you have madde. You can bak a cake, too!",
+"text": "Do not get madd when a park is a mess. Get the class to help clean it up. Put on a capp to keep the sun out of your eyes. Then rak the leaves. Put the trash in a bagg. Bring a snack you have madde. You can bak a cake, too!",
 "fix": [
 [
 "madd",
@@ -276,9 +276,9 @@ WSU({
 "alt": "Avi",
 "wrote": "Who <b>mad</b> this mess?",
 "opts": [
-"He forgot the silent e. Made has long a.",
+"He left out the e at the end. Made has long a.",
 "Made needs two d's.",
-"He wrote the wrong first letter."
+"The m at the start is not right."
 ],
 "right": 0,
 "n": "silent e",
