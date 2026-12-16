@@ -30,14 +30,14 @@ GRU({
   hook: { label: 'The silver box', title: 'A word, or a <em>name</em>?',
     pic: '/pics/core-c45-b1-ch1-silverbox.webp', alt: 'The rebbe shows the esrog in a silver box',
     lines: ['<b>The rebbe</b> showed us an esrog.', '<b>Rabbi Feldman</b> showed us an esrog.', 'Same man. One is his special name.', 'Today: <b>common</b> and <b>proper</b> nouns.'] },
-  hookb: P('Which part needs capital letters?', '<b>Our class rebbe is rabbi feldman.</b>', ['our class rebbe', 'rabbi feldman'], 1, '<b>Rabbi Feldman</b> is his own special name. It gets capitals.', { pay: 'Rabbi Feldman!', keep: true }),
+  hookb: T('Our class rebbe is rabbi feldman.', ['rabbi', 'feldman'], 'Tap the words that need capitals.', '<b>Rabbi Feldman</b> is his own special name. It gets capitals.', { pay: 'Rabbi Feldman!', keep: true }),
   warm: [
-    P('Is it a run-on?', '<b>The box was open it was empty.</b>', YN, 0, 'Two sentences: <b>The box was open</b> and <b>it was empty</b>, with nothing between them.', { keep: true }),
+    P('Run-on, fragment, or written right?', '<b>The box was open it was empty.</b>', ['A run-on', 'A fragment', 'Written right'], 0, 'Two sentences: <b>The box was open</b> and <b>it was empty</b>, with nothing between them.', { keep: true }),
     P('What is the simple subject?', '<b>The shiny silver box sat on the desk.</b>', ['silver', 'box', 'desk'], 1, 'What sat on the desk? The <b>box</b>. It is a noun.')
   ],
   teach: [
     { label: 'common nouns', title: 'A <em>common noun</em>: any person, place or thing.', text: 'The rebbe put the box on the desk.',
-      steps: [['<b>rebbe</b>: a person. It could be any rebbe.', [1], 'hA'], ['<b>box</b> and <b>desk</b>: things.', [4, 7], 'hB'], ['Common nouns start with a small letter.', []]],
+      steps: [['The word <b>rebbe</b> names a person. It could be any rebbe.', [1], 'hA'], ['The words <b>box</b> and <b>desk</b> name things.', [4, 7], 'hB'], ['Common nouns start with a small letter.', []]],
       end: 'A common noun names any person, place or thing.' },
     { label: 'proper nouns', title: 'A <em>proper noun</em> names one special one.', text: 'Rabbi Feldman teaches on Glen Avenue.',
       steps: [['<b>Rabbi Feldman</b>: one special person.', [0, 1], 'hA'], ['<b>Glen Avenue</b>: one special street.', [4, 5], 'hB'], ['Each main word gets a capital. Small words like <b>of</b> stay small.', []]],
@@ -72,7 +72,7 @@ GRU({
   L3: [
     B('We met Rabbi Feldman on Sunday.', PICK, 'A special person and a special day: <b>Rabbi Feldman</b>, <b>Sunday</b>.', ['rabbi', 'sunday'], { show: S('we met rabbi feldman on sunday.') }),
     B('The esrog came from Israel.', PICK, 'One special place: <b>Israel</b>. <b>esrog</b> stays small.', ['israel', 'Esrog'], { show: S('the esrog came from israel.') }),
-    B('Leaves fell on the stairs.', FIXC, '<b>stairs</b> is common, so it stays small.', ['Stairs'], { show: S('Leaves fell on the Stairs.') }),
+    B('Leaves fell on the stairs.', FIXC, 'The word <b>stairs</b> is common. It stays small.', ['Stairs'], { show: S('Leaves fell on the Stairs.') }),
     B('In the fall we go to Camp Pine Lake.', FIXC, '<b>fall</b> is a season: small. <b>Camp Pine Lake</b> is one special camp: capitals.', ['Fall', 'camp'], { show: S('In the Fall we go to camp Pine Lake.') }),
     B('Yehuda lives on Glen Avenue.', PICK, 'One special street: <b>Glen Avenue</b>.', ['glen', 'avenue'], { show: S('Yehuda lives on glen avenue.') }),
     B('Sukkos comes in the fall.', FIXC, '<b>Sukkos</b> is a holiday: capital. <b>fall</b> is a season: small.', ['sukkos', 'Fall'], { show: S('sukkos comes in the Fall.') })
@@ -82,7 +82,7 @@ GRU({
     steps: [
       T('On tuesday the silver box was empty. Leaves were on the Stairs. Nosson ran to rabbi feldman.', ['tuesday', 'Stairs', 'rabbi', 'feldman'], 'Tap the 4 words written wrong.', '<b>Tuesday</b> and <b>Rabbi Feldman</b> need capitals. <b>stairs</b> is common. <b>Leaves</b> starts a sentence, so it is right.', { pay: 'You found all four!' }),
       B('On Tuesday the silver box was empty.', FIXC, '<b>Tuesday</b> is a special day: capital.', ['tuesday'], { from: 'On tuesday the silver box was empty.', to: 'On Tuesday the silver box was empty.' }),
-      B('Leaves were on the stairs.', FIXC, '<b>stairs</b> is common: small.', ['Stairs'], { from: 'Leaves were on the Stairs.', to: 'Leaves were on the stairs.' }),
+      B('Leaves were on the stairs.', FIXC, 'The word <b>stairs</b> is common. It stays small.', ['Stairs'], { from: 'Leaves were on the Stairs.', to: 'Leaves were on the stairs.' }),
       B('Nosson ran to Rabbi Feldman.', FIXC, '<b>Rabbi Feldman</b> is his name: capitals.', ['rabbi', 'feldman'], { from: 'Nosson ran to rabbi feldman.', to: 'Nosson ran to Rabbi Feldman.' }),
       B('We solved the case on Sunday.', 'Add the last line. Pick a day.', 'A day of the week is a proper noun: a capital.', ['sunday', 'Monday', 'monday'], { to: '*', show: S('We solved the case on ___.') })
     ] },
@@ -92,7 +92,7 @@ GRU({
     fix: B('In the fall we build a sukkah.', FIXC, 'Common nouns stay small: <b>fall</b>, <b>sukkah</b>.', ['Fall', 'Sukkah']) },
   mixed: [
     P('What is compound here?', '<b>Yehuda and Avrumi searched the hall.</b>', ['the subject', 'the predicate', 'nothing'], 0, 'Two boys share one verb: a compound <b>subject</b>.'),
-    P('Which joining word fits?', '<b>The box was shut, ___ the esrog was gone.</b>', ['or', 'but'], 1, 'Shut, yet the esrog was gone: a surprise. Use <b>but</b>.'),
+    P('Which joining word fits?', '<b>The box was shut, ___ the esrog was gone.</b>', ['or', 'but', 'so'], 1, 'Shut, yet the esrog was gone: a surprise. Use <b>but</b>.'),
     P('What kind of sentence is it?', '<b>Where did the esrog go ___</b>', ['Statement', 'Question', 'Command', 'Exclamation'], 1, 'It asks something. It is a <b>question</b>.')
   ],
   check: [
@@ -110,5 +110,5 @@ GRU({
     P(RIGHT, '', ['Our class went to Israel.', 'Our Class went to Israel.', 'Our class went to israel.'], 0, '<b>class</b> is common: small. <b>Israel</b> is a place: capital.')
   ],
   done: { say: 'I can spot proper nouns!', pic: '/pics/core-c45-b1-ch10.webp', alt: 'A boy shows a homemade wind alarm in a backyard sukkah',
-    made: 'Avrumi\'s clue list, fixed', home: 'name three proper nouns at home: a person, a street, a day.' }
+    made: 'Avrumi\'s clue list, fixed', home: 'Name three proper nouns at home: a person, a street, a day.' }
 });

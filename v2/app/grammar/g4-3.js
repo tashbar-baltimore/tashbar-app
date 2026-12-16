@@ -33,7 +33,7 @@ GRU({
   hook: { label: 'The stone arrow', title: 'Two boys, one big job',
     pic: '/pics/core-c45-b2-ch6.webp', alt: 'At dawn Avrumi and Tzvi Hirsch build a giant arrow of white stones on the bare rock',
     lines: ['<b>Avrumi and Tzvi Hirsch</b> built an arrow.', 'They <b>carried and stacked</b> white stones.', 'Two subjects. Two verbs.', 'Today: <b>compound</b> parts.'] },
-  hookb: P('<b>Avrumi and Tzvi Hirsch built an arrow.</b> Who built it?', '', ['only Avrumi, with no help', 'Avrumi and Tzvi Hirsch'], 1, 'Both boys built it. The subject has two parts: <b>Avrumi and Tzvi Hirsch</b>.', { pay: 'Both of them!' }),
+  hookb: P('<b>Avrumi and Tzvi Hirsch built an arrow.</b> Who built it?', '', ['only Avrumi, with no help', 'Avrumi and Tzvi Hirsch', 'only Tzvi Hirsch'], 1, 'Both boys built it. The subject has two parts: <b>Avrumi and Tzvi Hirsch</b>.', { pay: 'Both of them!' }),
   warm: [
     P('What is the simple subject?', '<b>The white stones shone in the sun.</b>', ['white', 'stones', 'sun'], 1, 'What shone? The <b>stones</b>. White tells about them.'),
     P('What is the simple predicate?', '<b>Avrumi lifted a flat stone.</b>', ['lifted', 'Avrumi', 'stone'], 0, 'What did Avrumi do? He <b>lifted</b>. That is the verb.')
@@ -57,8 +57,8 @@ GRU({
   ],
   we: [
     T('The ranger and his dog climbed the hill.', ['ranger', 'dog'], 'Tap the two simple subjects.', 'Who climbed? The <b>ranger</b> and his <b>dog</b>.', { hint: 'Who climbed? Tap the main words.' }),
-    W('Which one has a compound predicate?', '', ['Avrumi', 'The boys ate and rested.'], ['Tzvi Hirsch', 'The boys ate bread and cheese.'], 0, '<b>ate</b> and <b>rested</b> are two verbs. <b>bread and cheese</b> are two things, with one verb.', { hint: 'Count the verbs.', pay: 'Two verbs!' }),
-    P(WHAT, '<b>The drone rose and turned.</b>', CP, 1, '<b>rose</b> and <b>turned</b> are two verbs for one subject: a compound <b>predicate</b>.', { hint: 'Count the verbs.' }),
+    W('Which one has a compound predicate?', '', ['Avrumi', 'The boys ate and rested.'], ['Tzvi Hirsch', 'The boys ate bread and cheese.'], 0, '<b>Ate</b> and <b>rested</b> are two verbs. <b>Bread and cheese</b> are two things, with one verb.', { hint: 'Count the verbs.', pay: 'Two verbs!' }),
+    P(WHAT, '<b>The drone rose and turned.</b>', CP, 1, '<b>Rose</b> and <b>turned</b> are two verbs for one subject: a compound <b>predicate</b>.', { hint: 'Count the verbs.' }),
     B('Avrumi and Tzvi Hirsch waved.', 'Join them into one sentence.', 'Both waved. Join the subjects with <b>and</b>.', ['?'], { show: '<p class="spsent">Avrumi waved. Tzvi Hirsch waved.</p>', hint: 'Who waved? Put both names first.' })
   ],
   levels: ['Level 1: find the two parts', 'Level 2: subject, predicate or nothing?', 'Level 3: join two sentences'],
@@ -71,12 +71,12 @@ GRU({
     T('A big map and a small compass lay on the rock.', ['map', 'compass'], 'Tap the two simple subjects.', 'What lay on the rock? A <b>map</b> and a <b>compass</b>.')
   ],
   L2: [
-    P(WHAT, '<b>The deer stopped and listened.</b>', CP, 1, '<b>stopped</b> and <b>listened</b>: two verbs, one subject. A compound <b>predicate</b>.'),
+    P(WHAT, '<b>The deer stopped and listened.</b>', CP, 1, '<b>Stopped</b> and <b>listened</b>: two verbs, one subject. A compound <b>predicate</b>.'),
     P(WHAT, '<b>Avrumi and Tzvi Hirsch slept under the ledge.</b>', CP, 0, 'Two subjects, <b>Avrumi and Tzvi Hirsch</b>, share one verb. A compound <b>subject</b>.'),
-    P(WHAT, '<b>Tzvi Hirsch lost his cap and his map.</b>', CP, 2, '<b>his cap and his map</b> are two things he lost. One subject, one verb: <b>nothing</b> is compound.'),
+    P(WHAT, '<b>Tzvi Hirsch lost his cap and his map.</b>', CP, 2, '<b>His cap and his map</b> are two things he lost. One subject, one verb: <b>nothing</b> is compound.'),
     P(WHAT, '<b>Dovid and Nosson ran to Reb Akiva.</b>', CP, 0, 'Two subjects, <b>Dovid and Nosson</b>, share one verb. A compound <b>subject</b>.'),
-    P(WHAT, '<b>The boys ate crackers and apples.</b>', CP, 2, '<b>crackers and apples</b> are two things they ate. One verb: <b>nothing</b> is compound.'),
-    P(WHAT, '<b>Scout barked and wagged his tail.</b>', CP, 1, '<b>barked</b> and <b>wagged</b>: two verbs, one subject. A compound <b>predicate</b>.')
+    P(WHAT, '<b>The boys ate crackers and apples.</b>', CP, 2, '<b>Crackers and apples</b> are two things they ate. One verb: <b>nothing</b> is compound.'),
+    P(WHAT, '<b>Scout barked and wagged his tail.</b>', CP, 1, '<b>Barked</b> and <b>wagged</b>: two verbs, one subject. A compound <b>predicate</b>.')
   ],
   L3: [
     B('Avrumi and Tzvi Hirsch shivered.', 'Join them with and.', 'Both shivered. Join the subjects: <b>Avrumi and Tzvi Hirsch</b>.', ['?'], { show: '<p class="spsent">Avrumi shivered. Tzvi Hirsch shivered.</p>' }),
@@ -97,27 +97,27 @@ GRU({
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin answered this. What went wrong?', wrote: '<b>Tzvi Hirsch grabbed his whistle and his cap.</b> Binyamin said: a compound predicate.',
     opts: ['He is right. It has two verbs, so the predicate is compound.', 'It has a compound subject.', 'There is one verb, grabbed. Nothing is compound.'], right: 2,
-    why: '<b>his whistle and his cap</b> are two things he grabbed. There is only one verb: <b>grabbed</b>.', pay: 'One verb!',
+    why: '<b>His whistle and his cap</b> are two things he grabbed. There is only one verb: <b>grabbed</b>.', pay: 'One verb!',
     fix: P(WHAT, '<b>Tzvi Hirsch grabbed his whistle and his cap.</b>', CP, 2, 'One subject, one verb, <b>grabbed</b>. <b>Nothing</b> is compound.') },
   mixed: [
     P('What is the simple subject?', '<b>The tired search team rested.</b>', ['tired', 'team', 'rested'], 1, 'Who rested? The <b>team</b>. Tired and search tell about it.'),
-    P('What kind of sentence is it?', '<b>Stay close to me ___</b>', ['Question', 'Command'], 1, 'It tells someone to do something. It is a <b>command</b>.'),
-    P('Which part is missing?', '<b>Climbed the steep hill.</b>', ['the subject', 'the predicate'], 0, 'Who climbed? We do not know. It needs a <b>subject</b>.')
+    P('What kind of sentence is it?', '<b>Stay close to me ___</b>', ['Question', 'Statement', 'Command'], 2, 'It tells someone to do something. It is a <b>command</b>.'),
+    P('Which part is missing?', '<b>Climbed the steep hill.</b>', ['the subject', 'the predicate', 'nothing: it is whole'], 0, 'Who climbed? We do not know. It needs a <b>subject</b>.')
   ],
   check: [
     T('The poncho and the stones showed the way.', ['poncho', 'stones'], 'Tap the two simple subjects.', 'What showed the way? The <b>poncho</b> and the <b>stones</b>.'),
     T('The drone beeped and landed.', ['beeped', 'landed'], 'Tap the two verbs.', 'What did the drone do? It <b>beeped</b> and <b>landed</b>.'),
     P(WHAT, '<b>Reb Akiva and Rabbi Weiss waited at camp.</b>', CP, 0, 'Two subjects share one verb, <b>waited</b>. A compound <b>subject</b>.'),
-    P(WHAT, '<b>The boys rested and talked.</b>', CP, 1, '<b>rested</b> and <b>talked</b>: two verbs, one subject. A compound <b>predicate</b>.'),
-    P(WHAT, '<b>Avrumi drew the trail and the stream.</b>', CP, 2, '<b>the trail and the stream</b> are two things he drew. One verb: <b>nothing</b> is compound.'),
+    P(WHAT, '<b>The boys rested and talked.</b>', CP, 1, '<b>Rested</b> and <b>talked</b>: two verbs, one subject. A compound <b>predicate</b>.'),
+    P(WHAT, '<b>Avrumi drew the trail and the stream.</b>', CP, 2, '<b>The trail and the stream</b> are two things he drew. One verb: <b>nothing</b> is compound.'),
     B('Dovid and Nosson cheered.', 'Join them with and.', 'Both cheered. Join the subjects: <b>Dovid and Nosson</b>.', ['?'], { show: '<p class="spsent">Dovid cheered. Nosson cheered.</p>' }),
     B('Scout sat and waited.', 'Join them with and.', 'One subject, two verbs: <b>sat and waited</b>.', ['?'], { show: '<p class="spsent">Scout sat. Scout waited.</p>' }),
     W('Which one has a compound subject?', '', ['Yehuda', 'Bread and jam tasted good.'], ['Binyamin', 'He ate bread and jam for lunch today.'], 0, '<b>Bread and jam</b> is who or what tasted good: two subjects. In the other, they are two things he ate.'),
     P('Which one joins them right?', '<b>Tzvi Hirsch laughed. Avrumi laughed.</b>', ['Tzvi Hirsch laughed and Avrumi.', 'Tzvi Hirsch and Avrumi laughed.', 'Laughed Tzvi Hirsch and Avrumi.'], 1, 'Both laughed. The subjects go first: <b>Tzvi Hirsch and Avrumi laughed.</b>'),
-    P(WHAT, '<b>The wind howled and shook the trees.</b>', CP, 1, '<b>howled</b> and <b>shook</b>: two verbs, one subject. A compound <b>predicate</b>.'),
+    P(WHAT, '<b>The wind howled and shook the trees.</b>', CP, 1, '<b>Howled</b> and <b>shook</b>: two verbs, one subject. A compound <b>predicate</b>.'),
     T('The counselor and the ranger made a plan.', ['counselor', 'ranger'], 'Tap the two simple subjects.', 'Who made a plan? The <b>counselor</b> and the <b>ranger</b>.'),
-    P(WHAT, '<b>Two boys and a dog walked back to camp.</b>', CP, 0, '<b>boys</b> and <b>dog</b> share one verb, walked. A compound <b>subject</b>.')
+    P(WHAT, '<b>Two boys and a dog walked back to camp.</b>', CP, 0, '<b>Boys</b> and <b>dog</b> share one verb, walked. A compound <b>subject</b>.')
   ],
   done: { say: 'I can join subjects and verbs!', pic: '/pics/core-c45-b2-ch7.webp', alt: 'A search drone flies over the white stone arrow on the mountain',
-    made: 'The ranger\'s report, joined', home: 'join two sentences about your day with and.' }
+    made: 'The ranger\'s report, joined', home: 'Join two sentences about your day with and.' }
 });

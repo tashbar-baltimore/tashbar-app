@@ -168,7 +168,7 @@
       if (!hb || hb.kind !== 'pick' || (hb.opts || []).length > 2 || G.length < 2) return hb;
       var g = G.filter(function (x) { return x.words.indexOf(hb.n) >= 0; })[0] || G[0];
       var yes = shuffle(g.words).slice(0, 3), no = shuffle([].concat.apply([], G.filter(function (x) { return x !== g; }).map(function (x) { return x.words; }))).slice(0, 3);
-      return { kind: 'findall', say: g.tapSay || ('Tap every word with ' + g.tap + '.'), show: g.tapSay ? '' : (hb.show || ''), cards: shuffle(yes.concat(no)), find: yes,
+      return { kind: 'findall', say: g.tapSay || ('Tap every word with ' + g.tap + '.'), show: (g.tapSay ? '' : (hb.show || '')) + tapHear, cards: shuffle(yes.concat(no)).map(cardOf), find: yes.map(cardOf),
         why: g.tapSay ? 'These fit: <b>' + yes.join(', ') + '</b>.' : yes.join(', ') + (yes.length === 1 ? ' has ' : ' have ') + g.tap + '.', n: hb.n, pay: 'You found every one!' };
     };
     S.push({ id: 'hookb', sec: 'warm', label: C.hook.label, run: function (sc) { PV.ask(sc, hookAsk(), 'learn', PV.go); } });

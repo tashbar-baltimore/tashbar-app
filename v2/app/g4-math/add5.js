@@ -14,9 +14,9 @@
     est: function () { var p = pair(10000, 99999), r = function (x) { return Math.round(x / 1000) * 1000; }, e = r(p[0]) + r(p[1]), o = [e, e + 10000, e - 10000].map(F);
       return G4.shuf({ kind: 'pick', say: 'About how much? Round to thousands.', show: B(F(p[0]) + ' + ' + F(p[1])), opts: o, right: 0, n: F(e), short: 'about ' + F(p[0]) + ' + ' + F(p[1]),
         why: F(p[0]) + ' is about ' + F(r(p[0])) + '. ' + F(p[1]) + ' is about ' + F(r(p[1])) + '. About <b>' + F(e) + '</b>.' }); },
-    sense: function () { var p = pair(10000, 99999), s = p[0] + p[1], bad = s + PV.pick([9000, -9000, 90000]), sh = R(0, 1), shown = sh ? s : bad, r = function (x) { return Math.round(x / 1000) * 1000; }, e = r(p[0]) + r(p[1]);
-      return G4.shuf({ kind: 'pick', say: 'Is this answer close to the estimate?', show: B(F(p[0]) + ' + ' + F(p[1]) + ' = ' + F(shown)), opts: ['Yes, it is close', 'No, it is far off'], right: sh ? 0 : 1, n: sh ? 'yes' : 'no', short: F(p[0]) + ' + ' + F(p[1]) + ' = ' + F(shown) + '?',
-        why: 'The estimate is about ' + F(e) + '. ' + F(shown) + (sh ? ' is close: <b>yes</b>.' : ' is far off: <b>no</b>. The sum is ' + F(s) + '.') }); }
+    sense: function () { var p = pair(10000, 99999), s = p[0] + p[1], bad = s + PV.pick([9000, -9000, 90000, -9000]), sh = R(0, 2) === 0, shown = sh ? s : bad, r = function (x) { return Math.round(x / 1000) * 1000; }, e = r(p[0]) + r(p[1]);
+      return ({ kind: 'pick', keep: true, say: 'Is this answer close to the estimate?', show: B(F(p[0]) + ' + ' + F(p[1]) + ' = ' + F(shown)), opts: ['Yes, it is close', 'No, it is too big', 'No, it is too small'], right: sh ? 0 : (bad > s ? 1 : 2), n: sh ? 'yes' : (bad > s ? 'too big' : 'too small'), short: F(p[0]) + ' + ' + F(p[1]) + ' = ' + F(shown) + '?',
+        why: 'The estimate is about ' + F(e) + '. ' + F(shown) + (sh ? ' is close: <b>yes</b>.' : ' is far ' + (bad > s ? 'more: <b>too big</b>' : 'less: <b>too small</b>') + '. The sum is ' + F(s) + '.') }); }
   };
   var LEVELS = [
     { name: 'Level 1: five digits', n: 4, gen: function (k) { return [function () { return I.add(); }, I.est, function () { return I.add(); }, function () { return I.add(); }][k](); } },

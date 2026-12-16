@@ -34,7 +34,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Chanukah trucks', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Which order is bigger?', show: '<div class="order">School: 245 &nbsp; · &nbsp; Shul: 178</div>', opts: ['The school: 245', 'The shul: 178'], right: 0, n: '245', why: '2 boxes is more than 1 box. <b>245</b> is bigger.', pay: 'Now let\'s add them!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Which order is bigger?', show: '<div class="order">School: 245 &nbsp; · &nbsp; Shul: 178</div>', opts: ['The school: 245', 'The shul: 178', 'They are the same'], keep: true, right: 0, n: '245', why: '2 boxes is more than 1 box. <b>245</b> is bigger.', pay: 'Now let\'s add them!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'sum', n: 82, places: 2, say: 'Warm-up! Add them.', show: expr(47, 35), why: '7 + 5 = 12: trade a tray. 1 + 4 + 3 = 8 tens. <b>82</b>.', pay: '82: you traded!' }, 'learn', PV.go);

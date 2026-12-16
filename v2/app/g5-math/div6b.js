@@ -21,10 +21,10 @@
       if (!up && +s.slice(0, 3) < b) continue;
       return G4.shuf({ kind: 'pick', say: 'Where does the first digit go?', show: B(F(a) + ' ÷ ' + b), opts: [up ? Hn : Tn, up ? Tn : Hn, 'Over the ones'], right: 0, n: up ? 'hundreds' : 'tens', short: 'start of ' + F(a) + ' ÷ ' + b,
         why: up ? b + ' fits in ' + two + ', so the answer starts over the hundreds: ' + big + ' digits.' : two + ' is less than ' + b + '. Use ' + s.slice(0, 3) + ': the answer starts over the tens, <b>' + big + ' digits</b>.' }); } },
-    /* is it right? check with times (Yes or No, half and half) */
-    chk: function () { var b = b2(), q = R(21, 98), a = b * q, ok = R(0, 1), say = ok ? q : q + PV.pick([1, -1, 10]);
-      return { kind: 'pick', keep: true, say: 'Is ' + F(a) + ' ÷ ' + b + ' = ' + say + '?', show: B(b + ' × ' + say + ' = ?'), opts: ['Yes', 'No'], right: ok ? 0 : 1, n: ok ? 'yes' : 'no', short: 'check ' + F(a) + ' ÷ ' + b,
-        why: b + ' × ' + say + ' = ' + F(b * say) + (ok ? '. That is ' + F(a) + ': <b>yes</b>.' : ', not ' + F(a) + ': <b>no</b>. It is ' + q + '.') }; }
+    /* is it right? check with times: Yes, too big or too small (rule 12: 3 choices) */
+    chk: function () { var b = b2(), q = R(21, 98), a = b * q, ok = R(0, 2) === 0, say = ok ? q : q + PV.pick([1, -1, 10, -10]);
+      return { kind: 'pick', keep: true, say: 'Is ' + F(a) + ' ÷ ' + b + ' = ' + say + '?', show: B(b + ' × ' + say + ' = ?'), opts: ['Yes', 'No: too big', 'No: too small'], right: ok ? 0 : (say > q ? 1 : 2), n: ok ? 'yes' : (say > q ? 'too big' : 'too small'), short: 'check ' + F(a) + ' ÷ ' + b,
+        why: b + ' × ' + say + ' = ' + F(b * say) + (ok ? '. That is ' + F(a) + ': <b>yes</b>.' : (say > q ? ', more than ' : ', less than ') + F(a) + '. ' + say + ' is <b>too ' + (say > q ? 'big' : 'small') + '</b>. It is ' + q + '.') }; }
   };
   var LEVELS = [
     { name: 'Level 1: 2-digit answers', n: 4, gen: function (k) { return [I.two, I.chk, I.two, I.first][k](); } },

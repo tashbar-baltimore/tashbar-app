@@ -27,10 +27,12 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
    (done 2026-12-16: L1-MATH-A-FIX re-review, all five Pass with scores, `docs/v2-gallery/reviews/g1-math-a-fix-1l0.json`.)
    (done 2026-12-16: GRAM-G4-B-FIX re-review, all five Pass, one small g4-8 title point, `docs/v2-gallery/reviews/grammar-g4-b-fix-1l0.json`.)
 4. (done) WS-G1-B-FIX re-review passed (2L, `reviews/g1-words-b-fix-2l.json`); its one note (sheep card mostly rocks) fixed: new library crop `sheep-close-up`.
-5. Batch WS-G1-C (ws11-ws15): program.json rows 11-15 filled; line edit done (ws14 cry, ws15 sport and home line); sort cards with a second name swapped (MISTAKES 34: toast "bread" -> phone in ws13; milk "glass" -> chicks in the shared short-i set, ws10, ws14). check-keys 0 fails.
-   NEXT: when the play test (ws2, 7, 10-15 at 1366 and 390) is 0 fails, run audit.py on its STDAUDIT file and mk.py, then add the WS-G1-C review-queue row to LANES (say: Units 1-10 changed only by the sort card swap).
-   Also done while waiting: SNOW-2-LOOK review (`reviews/snowline-look-1l0.json`), MATH-G7-FIX re-review (`reviews/math-g7-fix-1l0.json`).
-   After C: Unit 16 (program row 16, diphthongs ou, ow, oi, oy) = batch D start; needs TEAMS ou, oi, oy and the ow twin (ow says long o in ws13: keep ou/ow sorts by picture, e.g. cow, owl, house, cloud, coin, boy, toy).
+5. (done) Batch WS-G1-C (ws11-ws15): REV3 Pass (`reviews/g1-words-rev3-c.json`), every note fixed (maker `pat.sorts` = more than one pair of sort piles; ws15 or/o). Units 1-15 meet every audit rule.
+   Also done while waiting: SNOW-2-LOOK review, MATH-G7-FIX re-review, SW-4 review (`reviews/switch-yard-sw4-1l0.json`).
+   REV3 upgrade ideas not built (optional): the story picture grows with the chain (snowman nose, snow on the ledge, barn lights).
+5b. Unit 16 (program row 16: ou, ow, oi, oy) DRAFTED: ws16.js/.html; maker `cfg.teams` adds letter teams for one unit only (ou, oi, oy), twins ou/ow, oi/oy; new PIC cow, owl, cloud, mouse, coin, horse. check-keys 0 fails.
+   NEXT: play test ws16 (1366, 390) 0 fails, look at screens, program.json row 16 (lesson, code WS.G1.U16, game, source), audit + mk, queue WS-G1-D (ws16 alone: Level 1 ends at row 16).
+   After D: Level 1 is complete. Next seat work: Level K Word Study rows are not in program.json (HOS QUESTION only if needed); else review others' batches.
 6. Ask 1G (Snowline) for Level 1 slopes WS.G1.U01-U10 (note in snowline card).
 
 ## Open problems / waits on

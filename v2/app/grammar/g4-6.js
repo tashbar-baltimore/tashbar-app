@@ -11,12 +11,12 @@
    Engine: gr-unit.js. Story: Book B5, the night in the lighthouse (Reb Shimon Gold, Tzvi Hirsch and the crew). */
 var B = GR.build, P = GR.pick, W = GR.who, F = GR.find;
 var YN = ['Yes', 'No'];
-var RO = 'Is it a run-on?';
+var RO = 'Run-on, fragment, or written right?';
 var FIX = 'Which one fixes the run-on?';
 var JW = 'Which joining word fits best?';
 var PER = 'Fix it with a period and capital.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
-var YNP = function (show, right, why) { return P(RO, '<b>' + show + '</b>', YN, right, why, { keep: true }); };
+var YNP = function (show, right, why) { return P(RO, '<b>' + show + '</b>', ['A run-on', 'A fragment', 'Written right'], right ? 2 : 0, why, { keep: true }); };
 GRU({
   id: 'gr-g4-6', code: 'GRAM.L04.06',
   skill: 'I can find a run-on sentence and fix it.',
@@ -36,12 +36,12 @@ GRU({
     lines: ['<b>The waves crashed the boat rocked we held on.</b>', 'No stops! It all runs together.', 'Today: fix <b>run-on sentences</b>.'] },
   hookb: P('How many sentences are run together?', '<b>The waves crashed the boat rocked we held on.</b>', ['two', 'three', 'four'], 1, 'Three: <b>The waves crashed. The boat rocked. We held on.</b>', { pay: 'Three! You split them.', keep: true }),
   warm: [
-    P('Which joining word fits?', '<b>The lamp was bright, ___ the fog was thick.</b>', ['or', 'but'], 1, 'Bright, yet the fog was thick: something different. Use <b>but</b>.'),
+    P('Which joining word fits?', '<b>The lamp was bright, ___ the fog was thick.</b>', ['or', 'but', 'so'], 1, 'Bright, yet the fog was thick: something different. Use <b>but</b>.'),
     P('Where does the comma go?', '', ['Tzvi Hirsch rowed and, Dovid steered.', 'Tzvi Hirsch rowed, and Dovid steered.', 'Tzvi Hirsch, rowed and Dovid steered.'], 1, 'Two sentences: the comma goes right before <b>and</b>.')
   ],
   teach: [
     { label: 'what a run-on is', title: 'A <em>run-on</em> runs two sentences together.', text: 'The wind howled the boat rocked.',
-      steps: [['<b>The wind howled</b> is a sentence.', [0, 1, 2], 'hA'], ['<b>the boat rocked</b> is a sentence too.', [3, 4, 5], 'hB'], ['Nothing stops between them. That is a <b>run-on</b>.', []]],
+      steps: [['<b>The wind howled</b> is a sentence.', [0, 1, 2], 'hA'], ['<b>The boat rocked</b> is a sentence too.', [3, 4, 5], 'hB'], ['Nothing stops between them. That is a <b>run-on</b>.', []]],
       end: 'Two sentences with no stop between them: a run-on.' },
     { label: 'a comma is not enough', title: 'A comma <em>alone</em> cannot join them.', text: 'The wind howled, the boat rocked.',
       steps: [['Two sentences again.', [0, 1, 2, 4, 5, 6], 'hA'], ['Only a comma between them. Still a <b>run-on</b>!', [3], 'hD'], ['A comma needs a joining word too: <b>, and</b>.', []]],
@@ -69,8 +69,8 @@ GRU({
     P(FIX, '<b>The rain stopped the stars came out.</b>', ['The rain stopped, the stars came out.', 'The rain stopped. The stars came out.', 'The rain. Stopped the stars came out.'], 1, 'A period after <b>stopped</b>, and a capital on <b>The</b>.'),
     P(FIX, '<b>The boat was small it was strong.</b>', ['The boat was small, but it was strong.', 'The boat was small, it was strong.', 'The boat was small but, it was strong.'], 0, 'A comma, then <b>but</b>: small, yet strong.'),
     P(FIX, '<b>Captain Turner called we answered.</b>', ['Captain Turner called. we answered.', 'Captain Turner called. We answered.', 'Captain Turner called, we answered.'], 1, 'A period, and the next sentence starts with a capital: <b>We</b>.'),
-    P(JW, '<b>We can stay up ___ we can go to bed.</b>', ['but', 'or'], 1, 'A choice: stay up, or go to bed. Use <b>, or</b>.'),
-    P(JW, '<b>The light was far away ___ Dovid saw it.</b>', ['but', 'or'], 0, 'Far away, yet he saw it: something surprising. Use <b>, but</b>.'),
+    P(JW, '<b>We can stay up ___ we can go to bed.</b>', ['but', 'or', 'because'], 1, 'A choice: stay up, or go to bed. Use <b>, or</b>.'),
+    P(JW, '<b>The light was far away ___ Dovid saw it.</b>', ['but', 'or', 'so'], 0, 'Far away, yet he saw it: something surprising. Use <b>, but</b>.'),
     W('Who fixed it right?', '<b>Binyamin rang the bell the boat turned.</b>', ['Dovid', 'Binyamin rang the bell, the boat turned.'], ['Nosson', 'Binyamin rang the bell. The boat turned.'], 1, 'A comma alone is not enough. Nosson used a period and a capital.')
   ],
   L3: [
@@ -97,7 +97,7 @@ GRU({
   mixed: [
     P('What kind of sentence is it?', '<b>Hold on to the rail ___</b>', ['Statement', 'Question', 'Command', 'Exclamation'], 2, 'It tells someone what to do. It is a <b>command</b>.'),
     P('What is the simple subject?', '<b>The old lighthouse stood in the bay.</b>', ['old', 'lighthouse', 'stood in the bay'], 1, 'What stood in the bay? The <b>lighthouse</b>. That is the simple subject.'),
-    P('Compound or complex?', '<b>The boat turned when the bell rang.</b>', ['compound', 'complex'], 1, '<b>when the bell rang</b> cannot stand alone. It is a <b>complex</b> sentence.')
+    P('Compound or complex?', '<b>The boat turned when the bell rang.</b>', ['simple', 'compound', 'complex'], 2, '<b>When the bell rang</b> cannot stand alone. It is a <b>complex</b> sentence.')
   ],
   check: [
     YNP('The lamp glowed we felt safe.', 0, 'Two sentences: <b>The lamp glowed</b> and <b>we felt safe</b>, with nothing between them.'),
@@ -111,8 +111,8 @@ GRU({
     YNP('The bell rang, the boat turned.', 0, 'Two sentences with only a comma. A comma alone is not enough.'),
     P(FIX, '<b>Binyamin was cold he found a coat.</b>', ['Binyamin was cold. he found a coat.', 'Binyamin was cold, he found a coat.', 'Binyamin was cold. He found a coat.'], 2, 'A period, and the next sentence starts with a capital: <b>He</b>.'),
     B('We can sail now, or we can wait.', 'Fix it using <b>, or</b>', 'Two choices: a comma, then <b>or</b>.', [], { show: S('We can sail now we can wait.') }),
-    P(JW, '<b>The boat was old ___ it still floated.</b>', ['or', 'but'], 1, 'Old, yet it still floated: something different. Use <b>, but</b>.')
+    P(JW, '<b>The boat was old ___ it still floated.</b>', ['or', 'but', 'so'], 1, 'Old, yet it still floated: something different. Use <b>, but</b>.')
   ],
   done: { say: 'I can fix a run-on!', pic: '/pics/core-c45-b5-ch12.webp', alt: 'A boy rings the fog bell at sunset',
-    made: 'The storm log, fixed', home: 'tell two things you did today. Stop between them.' }
+    made: 'The storm log, fixed', home: 'Tell two things you did today. Stop between them.' }
 });
