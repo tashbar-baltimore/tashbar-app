@@ -39,5 +39,5 @@ Its ladder is the kriyah rungs (`LK.KRI.L01.01` to `L03.10`, then `LK.CHU.L02.02
 - Play it as a boy with test hooks in the frame (`window.MD3`: `auto(true,'RRW...')`, `screen()`, `startLevel(id)`, `moment(kind)`, `finale()`); a ready script: start the page, tap Play, Let's go, Next on each meet card, then `MD3.auto` steers.
 
 ## Open questions
-- HOS QUESTION: the rebbe's recordings of the Hebrew sounds (204 for Worlds 1-2): are they made, and where are they?
+- DECIDED (HoS 2026-12-16): "We're gonna do the recording one day, but not anytime soon. So leave it empty for now." The game stays without Hebrew sound until then; no builder asks again.
 - Picture Order 9 (13 animated-runner pictures) was SENT 2026-12-16 from the 01@ mailbox; the replies come back in that thread. Until they come, the game keeps the order-2 runners.
