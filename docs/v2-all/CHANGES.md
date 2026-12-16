@@ -84,5 +84,6 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Waits on art: a story picture on the grammar practice screens (pictures scored 3, not blocking).
 - Level 3 grammar passed review (GRAM-G3-A-FIX): fixing fragments, statements and questions, capitals and end marks, commands, exclamations (grammar g3-1 to g3-5) now meet every rule; the end marks no longer give the answer away.
 - Waits on 3L2: g3-5 could say "The end marks are hidden." as g3-2 does (a small note, not blocking); story pictures on practice screens (pictures scored 3).
+2026-12-16 (seat ART-PX) ws-unit.js: `PIC` now has all 152 storybook word pictures (WS-WORDS-1, Grades 2, 4, 5). Pictures that arrived for other 2.0 seats (Sky Bridges, Case Files, Builders' Yard, Snowline, Midbar Dash, reading guides, UP-1, Woodshop) are listed on issue #1489: take yours from the Drive art inbox.
 - Level 1 Math passed review (L1-MATH-A): add with counters, add or take away within 10, count to 20, count by tens to 100, tens and ones (g1-math add1, addsub, count20, tens1, tens2), on a new counters-on-ten-frames screen; the add lessons open The Sky Bridges.
 - Waits on 2G: The Builders' Yard has no Level 1 levels yet, so the counting and tens lessons show "Coming soon" for their game half.
