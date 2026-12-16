@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const D = __dirname, ART = new Set(fs.readdirSync(path.join(D, '..', '..', '..', 'art', 'pics')));
 const units = fs.readdirSync(D).filter(f => /^ws\d+\.js$/.test(f)).sort((a, b) => parseInt(a.slice(2)) - parseInt(b.slice(2)));
 let fails = 0; const bad = (u, m) => { fails++; if (fails < 60) console.log('FAIL', u, m); };
-const strip = h => String(h).replace(/.*data-l1say="([a-z]+)".*/, '$1');
+const strip = h => String(h).replace(/.*data-l1say="([a-z]+)".*/, '$1').replace(/^<span class="l1wc">([a-z]+)<\/span>$/, '$1');
 for (const u of units) {
   const el = { appendChild() {}, style: {} };
   const win = { addEventListener() {} };
@@ -25,7 +25,9 @@ for (const u of units) {
     ps.cards.forEach((c, i) => { const w = ws[i], v = vow(w), b = P ? P.sort.findIndex(s => s[1].includes(w)) : ps.bins.length === 2 && C.known.length === 0 ? (v === V ? 0 : 1) : C.known.concat([V]).slice(-3).indexOf(v); if (b !== c[1]) bad(u, 'sort: ' + w + ' in the wrong pile'); });
     if (P) {
       const w = (t % 2 ? P.other : C.words)[t % (t % 2 ? P.other : C.words).length], it = K.soundU(w);
-      if (P.ls) { const lg = (P.isLong || /[aeiou][^aeiou]e$/).test(w) ? 1 : 0; if (it.right !== lg || it.opts.length !== 2) bad(u, 'short/long: ' + w); }
+      if (P.ls) { const isL = x => (P.isLong || /[aeiou][^aeiou]e$/).test(x), cs = it.cards.map(strip), fd = it.find.map(strip);
+        if (it.kind !== 'findall' || cs.length !== 6 || fd.length !== 3 || new Set(cs).size !== 6 || !cs.includes(w)) bad(u, 'long-vowel find: wants 3 of 6 with ' + w + ': ' + cs);
+        for (const c of cs) if (isL(c) !== fd.includes(c)) bad(u, 'long-vowel find: ' + c + ' marked wrong'); }
       else { const un = seg(w); let at = P.at(un); if (at < 0) at = Math.max(0, un.findIndex(x => /[aeiou]/.test(x))); const r = un[at]; if (!r || it.n !== r) bad(u, 'soundU: wrong answer ' + w); if (it.tiles.filter(x => x === r).length !== 1 || new Set(it.tiles).size !== it.tiles.length) bad(u, 'soundU: tiles ' + it.tiles + ' for ' + w);
         if (it.tiles.some(x => x !== r && K.twins(x, r))) bad(u, 'soundU: a decoy says the same sound ' + w); if (/sh|th|ch|wh|ph/.test(w) && !/sh|th|ch|wh|ph/.test(r) && !C.id.endsWith('6')) bad(u, 'soundU: asks ' + r + ' in ' + w); }
     }
@@ -34,13 +36,13 @@ for (const u of units) {
       if (new Set(it.tiles).size !== it.tiles.length) bad(u, 'sound: same tile twice ' + it.tiles);
       if (p !== 1 && it.tiles.some(x => x !== w[p] && ((w[p] === 'c' && x === 'k') || (w[p] === 'k' && x === 'c') || (w[p] === 'j' && x === 'g')))) bad(u, 'sound: a decoy says the same sound ' + w); }
     const r = K.rhyme(), tg = r.say.match(/rhymes? with (\w+)/)[1], cards = r.cards.map(strip), find = r.find.map(strip);
-    if (find.length < 1 || find.length > 2 || cards.length !== 4) bad(u, 'rhyme: wants 1-2 of 4 ' + tg + ' ' + cards);
+    if (find.length < 1 || find.length > 2 || cards.length !== 6 || new Set(cards).size !== 6) bad(u, 'rhyme: wants 1-2 of 6 ' + tg + ' ' + cards);
     for (const c of cards) if (!K.SAFE.includes(c)) bad(u, 'rhyme card not safe: ' + c);
     for (const c of cards) { const rh = !!(K.RIME[fam(c)] && K.RIME[fam(c)][0] === tg); if (rh !== find.includes(c)) bad(u, 'rhyme: ' + c + (rh ? ' rhymes with ' : ' does not rhyme with ') + tg); if (!find.includes(c) && c.slice(-2) === tg.slice(-2)) bad(u, 'rhyme: decoy ' + c + ' looks like a rhyme of ' + tg); }
     const w = K.READ[t % K.READ.length], rp = K.readPic(w), os = rp.opts.map(strip);
     if (os.length !== 3 || new Set(os).size !== 3 || os[rp.right] !== w) bad(u, 'read: options ' + os + ' for ' + w);
     rights[rp.right] = (rights[rp.right] || 0) + 1;
-    const fs_ = K.findSound(); for (const c of fs_.cards.map(strip)) if (!K.SAFE.includes(c)) bad(u, 'find card not safe: ' + c);
+    const fs_ = K.findSound(); if (fs_.cards.length !== 6 || fs_.find.length !== 3 || new Set(fs_.cards.map(strip)).size !== 6) bad(u, 'find: wants 3 of 6 ' + fs_.cards.map(strip)); for (const c of fs_.cards.map(strip)) if (!K.SAFE.includes(c)) bad(u, 'find card not safe: ' + c);
      for (const c of fs_.cards.map(strip)) if ((P ? P.sort[0][1].includes(c) : vow(c) === V) !== fs_.find.map(strip).includes(c)) bad(u, 'find: ' + c);
     const sw = K.spellW(C.words[t % C.words.length]); const un = seg(sw.n); for (const ch of new Set(un)) if (sw.tiles.filter(x => x === ch).length < un.filter(x => x === ch).length) bad(u, 'spell: tiles miss ' + ch + ' in ' + sw.n);
     if (sw.tiles.some(x => !un.includes(x) && un.some(y => K.twins(x, y)))) bad(u, 'spell: a decoy tile says a sound of ' + sw.n + ': ' + sw.tiles);

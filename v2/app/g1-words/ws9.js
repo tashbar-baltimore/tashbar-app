@@ -8,9 +8,9 @@ game: { game: 'snowline', skill: 'WS.G1.U09' },
 v: 'a', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['cake', 'make', 'bake', 'gate', 'late', 'tape', 'cape', 'game', 'name', 'same', 'cave', 'wave'],
 SENT: {
- cake: 'Ima baked a big ___.', make: 'Let us ___ a card.', bake: 'We ___ challah for Shabbos.', gate: 'Shut the ___, please.',
- late: 'Do not be ___.', tape: 'Fix it with ___.', cape: 'The king has a red ___.', game: 'We play a ___.',
- name: 'Write your ___ here.', same: 'Our hats are the ___.', cave: 'A bear sleeps in a ___.', wave: 'I ___ to Zeidy.'
+ cake: 'Ima made a big ___.', make: 'We can ___ a cake.', bake: 'We ___ challah.', gate: 'Shut the ___, Eli.',
+ late: 'Run! We are ___!', tape: 'Fix it with ___.', cape: 'The king has a red ___.', game: 'Chess is a fun ___.',
+ name: 'His ___ is Shmuli.', same: 'The two hats are the ___.', cave: 'A bat is in the ___.', wave: 'I ___ to Zeidy.'
 },
 pat: { test: /^[^aeiou]+a[^aeiou]e$/, ls: ['short a, like cat', 'long a, like cake'],
  sort: [['long a, like cake', ['cake', 'gate', 'rake', 'cape', 'snake', 'cage']], ['short a, like cat', ['cat', 'cap', 'hat', 'map', 'pan', 'can', 'bag', 'jam', 'bat']]],
@@ -20,7 +20,8 @@ pat: { test: /^[^aeiou]+a[^aeiou]e$/, ls: ['short a, like cat', 'long a, like ca
  read: ['cake', 'gate', 'rake', 'cape', 'snake'] },
 eNote: ['The e makes the a say its name', 'Without the e, the a is short'],
 hook: { label: 'A cake', title: 'Shmuli made a <em>cake</em>!', pic: '/pics/g1-cake-cover.webp', alt: 'Shmuli proudly holds up a frosted cake in the bakery beside Abba in his apron',
- lines: ['Shmuli made a <b>cake</b>!', 'Say <b>cake</b>: c, a, k.', 'The a says its name: a! That is <b>long a</b>.', 'The e at the end is quiet. It is a <b>magic e</b>.'] },
+ lines: ['Shmuli made a <b>cake</b>!'],
+ point: ['Say <b>cake</b>: c, a, k. The a says its name: <b>long a</b>.', 'The e at the end is quiet: a <b>magic e</b>.'] },
 warm: [['chip', 'I ate a chip.'], ['catch', 'Catch the ball.']],
 teach: [
  { label: 'magic e', title: 'Watch me spell <em>cape</em>.', pic: '/pics/ws-w-cape.webp', parts: ['c', 'a', 'p', 'e'],
@@ -30,15 +31,15 @@ teach: [
  { label: 'gate', title: 'Watch me spell <em>gate</em>.', pic: '/pics/kabc-pic-gate.webp', parts: ['g', 'a', 't', 'e'],
    notes: ['First sound: <b>g</b>.', 'Then <b>a</b>, long a.', 'Then <b>t</b>.', 'Last, the quiet <b>e</b>.'], end: 'g · a · t · e. <b>gate</b>!' }],
 who: { kind: 'who', say: 'How do you spell "tape"? Who’s right?',
- opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'tap' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'tape' }], right: 1,
+ opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'tap' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'tape' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'tope' }], right: 1,
  why: 'In <b>tape</b> the a says its name, so it needs the magic e. (tap has a short a.)', pay: 'Eli used the magic e!', hint: 'Does the a say its name here? Add the magic e.' },
 we3: 'game',
 chain: ['can', 'cane', 'lane', 'lake', 'make', 'made', 'mad'],
-oops: { say: 'Eli wrote this. What went wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli', wrote: 'Ima baked a big <b>cak</b>.',
- opts: ['cake needs a magic e for long a.', 'The first sound is wrong.', 'A sound is missing in the middle.'], right: 0,
+oops: { say: 'Eli wrote this. Tap where it went wrong.', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli', wrote: 'Ima made a big <b>cak</b>.',
+ marks: [{ gap: 3 }, { at: 0 }, { at: 1 }],
  why: 'In <b>cake</b> the a says its name, so add the magic e: <b>cake</b>.', pay: 'You added the magic e!', w: 'cake' },
 review: [['cap', 'Put on your cap.'], ['chop', 'Abba will chop the wood.']],
 heart: [['come', 'Come and see!'], ['some', 'I want some.']],
 done: { say: 'I can read and spell long a words!', pic: '/pics/g1-cake-p8.webp', alt: 'Zeidy holds up a plate with a piece of the flat cake while he, Shmuli and Abba laugh',
- home: 'say cap and cape, tap and tape. Which one says its name?' }
+ home: 'Say cap and cape, tap and tape. Which one says its name?' }
 });

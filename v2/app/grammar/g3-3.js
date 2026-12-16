@@ -5,7 +5,7 @@
    Abba and Zeidy are always written right here (never a capital test), so no item turns on "Abba" as a name or a word.
    Builds on: Lesson 2 (statements and questions). Engine: gr-unit.js. Story: Shmuli's cake (g1-cake pages). Game half: The Case Files. Seat 3L2. */
 var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who;
-var EM = ['.', '?'], MS = ['Who or what (the subject)', 'What happened (predicate)'];
+var EM = ['.', '?', ','], MS = ['Who or what (the subject)', 'What happened (predicate)'], MS3 = ['Who or what (the subject)', 'What happened (predicate)', 'Nothing: it is whole'];
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
 var TC = 'Tap every word that needs a capital.', FC = 'Fix the capitals. Build it.', FX = 'Fix it. Build it.';
 GRU({
@@ -14,8 +14,9 @@ GRU({
   skill: 'I can fix the capitals and end marks in a sentence.',
   builds: 'Level 3, Lesson 2: statements and questions',
   photos: [['/pics/g1-cake-p1.webp', 'Shmuli and Abba pour flour and eggs into a big mixing bowl'], ['/pics/g1-cake-cover.webp', 'Shmuli proudly holds up a frosted cake beside Abba'], ['/pics/g1-cake-p8.webp', 'Zeidy holds up a piece of the flat cake while everyone laughs']],
-  hook: { label: 'The bakery sign', title: 'Shmuli and Abba bake. Shmuli made a sign.',
+  hook: { label: 'The bakery sign', title: 'Fix the <em>sign</em>',
     pic: '/pics/g1-cake-p1.webp', alt: 'Shmuli and Abba pour flour and eggs into a big mixing bowl',
+    pair: [{ text: '<b>shmuli and i bake cakes</b>' }, { text: '<b>Shmuli and I bake cakes.</b>' }], point: 'A capital to start, a capital for names and I, and an end mark.',
     lines: ['The sign says: <b>shmuli and i bake cakes</b>', 'Three things are wrong!', 'Today: capitals and end marks.'] },
   hookb: P('Which sign is written right?', '', ['shmuli and i bake cakes', 'Shmuli and I bake cakes.', 'Shmuli and i bake cakes.'], 1, 'A capital to start, a capital for <b>I</b>, and a period: <b>Shmuli and I bake cakes.</b>', { pay: 'A good sign!' }),
   warm: [
@@ -79,7 +80,7 @@ GRU({
     fix: B('Then Eli and I ate cake.', FX, 'A capital for the name: <b>Then Eli and I ate cake.</b>', ['eli']) },
   mixed: [
     P('Which question matches?', sh('Hop is sleepy.'), ['Hop is sleepy?', 'Is Hop sleepy?', 'Sleepy is Hop?'], 1, 'Move <b>is</b> to the front: <b>Is Hop sleepy?</b>'),
-    P('What is missing?', sh('Licked the bowl clean.'), MS, 0, 'Who licked it? It does not say. Add a subject.'),
+    P('What is missing?', sh('Licked the bowl clean.'), MS3, 0, 'Who licked it? It does not say. Add a subject.'),
     W('Who joined them right?', '<p class="spsent">Abba smiled.<br>Zeidy smiled.</p>', ['Chaim', 'Abba and Zeidy smiled.'], ['Naftali', 'Abba smiled and Zeidy.'], 0, 'Join the subjects: <b>Abba and Zeidy smiled.</b>')
   ],
   check: [
@@ -97,5 +98,5 @@ GRU({
     B('I gave Eli a bun.', FX, 'The word <b>I</b>, the name <b>Eli</b>, and a period.', ['i', 'eli'], { show: fixit('i gave eli a bun') })
   ],
   done: { say: 'I can fix capitals and end marks!', pic: '/pics/g1-cake-p8.webp', alt: 'Zeidy holds up a piece of the flat cake while everyone laughs',
-    made: 'Shmuli\'s story, fixed', home: 'write one line about your day. Check the start, names and I, and the end mark.' }
+    made: 'Shmuli\'s story, fixed', home: 'Write one line about your day. Check the start, names and I, and the end mark.' }
 });
