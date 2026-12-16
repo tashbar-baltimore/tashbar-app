@@ -965,7 +965,7 @@
       drawA(); return;
     }
     if (it.kind === 'col') {   /* the column way: add or subtract big numbers place by place, from the ones. + : type the column's total (13 writes 3 and carries 1). − : when the top digit is smaller, tap Trade first (across zeros: each 0 becomes 9). it.a, it.b, it.op '+' or '-' */
-      var add = it.op !== '-', As = String(it.a), Bs = String(it.b), L = Math.max(As.length, Bs.length);
+      var add = it.op !== '-' && it.op !== '−', As = String(it.a), Bs = String(it.b), L = Math.max(As.length, Bs.length);
       var A = As.padStart(L, ' ').split('').map(function (x) { return x === ' ' ? null : +x; }), B = Bs.padStart(L, ' ').split('').map(function (x) { return x === ' ' ? null : +x; });
       var T = A.map(function (x) { return x || 0; }), was = A.map(function () { return null; }), carry = A.map(function () { return 0; }), ans = [], c = L - 1, buf = '', bad = false;
       var cname = function (k) { return PV.PLACES7[7 - L + k]; };
