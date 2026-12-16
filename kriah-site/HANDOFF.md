@@ -290,7 +290,10 @@ Work order (each step committed and pushed when it works; the preview updated at
    Test note: never check out another branch in this folder while a look run is going (the board branch has no art, so
    pictures 404); the board is edited in a separate worktree (git worktree add ../kboard FETCH_HEAD).
    play-course passes; preview 1797446862-4f09.
-NEXT (FRONT seat), exact next step: look at lessons 21-64 at 390 (run started), fix anything off, republish the preview.
+26. Palace rooms (1366 and 390, at lesson 58 and 64): Trophy Hall now shows his course records (castles won, lessons won,
+   words he can read, best days in a row) and hides zero records; every room line and door label speaks to the boy
+   ("your", "you"). play-local passes; preview 1797447608-b1fc.
+NEXT (FRONT seat), exact next step: look at lessons 21-64 at 390 (run going, pictures in the scratchpad look390p2), fix anything off, republish the preview.
 Waits on: the HoS's look at the preview; the rebbe's recordings.
 Spoken models wait on the rebbe's recordings. Going live waits on the HoS's look at the preview.
 Going live waits on the HoS's look at the preview (no pull request until then).
