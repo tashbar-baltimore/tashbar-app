@@ -6,7 +6,7 @@ let bad=0; const ok=(c,m)=>{ console.log((c?'ok   ':'FAIL ')+m); if(!c) bad++; }
 const root=path.join(__dirname,'../public'),art=path.join(__dirname,'../../art/sounds'),out=process.env.OUT||require('os').tmpdir();
 const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.startsWith('/sfx/')?path.join(art,path.basename(u)):u.startsWith('/art/')?path.join(art,'../pics',path.basename(u)):path.join(root,u==='/'?'index.html':u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.mp3')?'audio/mpeg':f.endsWith('.webp')?'image/webp':'text/html'});fs.createReadStream(f).pipe(r);});
 (async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}),errs=[];
-for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await b.newPage({viewport:vp, reducedMotion:'reduce'});p.on('pageerror',e=>errs.push(e.message));
+for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await b.newPage({viewport:vp, reducedMotion:'reduce'});p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n').slice(1,3).join(' ')));
  await p.addInitScript(()=>sessionStorage.setItem('kk:arrived','1'));
  await p.goto('http://localhost:'+srv.address().port+'/');await KK.start(p,'parent');await KK.named(p,'Moshe');await KK.passGate(p);
  await p.evaluate(()=>{ window.__kriah.K.S.course={at:3}; });   // Kometz with Mem and Shin: the first letter lesson
@@ -32,5 +32,10 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  ok(await p.evaluate(()=>window.__kriah.K.S.course.at)===4, vp.width+': passing moves him to the next lesson');
  await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000});
  ok(/Lamed|ל/.test(await p.textContent('.kkdoor[data-door=read]')), vp.width+': the golden door now names the next lesson');
+ if(vp.width>1000){   // finishing a land raises his rank: the courtyard celebrates
+  await p.click('.kkdoor[data-door=read]',{force:true}); await p.waitForSelector('.qx',{timeout:20000}); await p.waitForTimeout(800);
+  await p.evaluate(()=>{ window.__kriah.K.S.course.at=29; }); await p.click('.qx',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000}); await p.waitForTimeout(2500);
+  ok(/now a Gatekeeper/.test(await p.textContent('.kkguide')), vp.width+': a finished land makes him a Gatekeeper, and the courtyard says so');
+  await p.screenshot({path:out+'/course-rank-'+vp.width+'.png'}); }
  await p.close();}
 ok(!errs.length,'no page errors '+errs.join('|')); await b.close();srv.close(); if(bad){console.log('FAIL');process.exit(1);} console.log('ok   the course plays');})();

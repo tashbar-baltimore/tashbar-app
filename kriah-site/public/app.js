@@ -15,10 +15,15 @@ const RANKS = [
   {name:'Captain of the Guard', steps:['sheva','long','siddur'],        why:'reads whole words'},
   {name:'Royal Advisor', steps:['sheva2','vav','yud','quiet','chataf','dagesh','endpasach','katan'], why:'knows the reading rules'},
   {name:'Prince of the Kingdom', steps:['phrase','line'],                why:'reads the siddur smoothly'}];
+/* the course (course.js) also gives ranks: each rank is a land finished (lessons, not checkup steps) */
+const RANK_LAND = [null, 2, 5, 6, 7, 8];   // Gatekeeper: the Bridge Fortress (almost every letter); Palace Guard: every nekudah; Captain: the Bridge (long words); Advisor: the Secret Rooms; Prince: the Siddur Hall
+function courseRank(K){ const C = window.KriahCourse; if(!C) return {r:0, left:0}; const at = (K.S.course && K.S.course.at) || 0, endOf = u => C.SEQ.reduce((e,x,i)=>x.u===u?i:e, -1);
+  let r = 0; for(let i=1;i<RANK_LAND.length;i++){ if(at > endOf(RANK_LAND[i])) r = i; else break; }
+  return {r, left: RANK_LAND[r+1]!=null ? endOf(RANK_LAND[r+1]) + 1 - at : 0}; }
 function rankOf(K){ let r = 0; for(let i=1;i<RANKS.length;i++){ if(RANKS[i].steps.every(s=>K.stepDone(s))) r=i; else break; }
-  r = Math.max(r, K.S.rank||0);   // a rank once earned stays
-  const nx = RANKS[r+1], left = nx ? RANKS.slice(1,r+2).flatMap(x=>x.steps).filter(s=>!K.stepDone(s)).length : 0;
-  return {i:r, name:RANKS[r].name, next:nx?nx.name:null, left}; }
+  const c = courseRank(K), byCourse = c.r >= r; r = Math.max(r, c.r, K.S.rank||0);   // a rank once earned stays
+  const nx = RANKS[r+1], left = !nx ? 0 : byCourse ? c.left : RANKS.slice(1,r+2).flatMap(x=>x.steps).filter(s=>!K.stepDone(s)).length;
+  return {i:r, name:RANKS[r].name, next:nx?nx.name:null, left, unit: byCourse ? 'lesson' : 'step'}; }
 /* the rank badge always shows where he is on the ladder, so a child sees which rank is higher */
 const crown = n => { const i=Math.max(0,RANKS.findIndex(r=>r.name===n));
   return `<span class="rank" title="Rank ${i+1} of ${RANKS.length}">&#9819; ${esc(n)} <span class="pips" aria-label="rank ${i+1} of ${RANKS.length}">${RANKS.map((r,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</span><small>${i+1} of ${RANKS.length}</small></span>`; };
@@ -60,9 +65,10 @@ function front(){ if(!Gate) return home(); const w=K.S.withToday;
 let picked = false;
 const roleWho = () => { let r=''; try{ r=localStorage.getItem('kriah:role')||''; }catch(e){} return ({parent:'Abba', rebbe:'My rebbe', tutor:'A tutor', family:'A big brother'})[r] || 'Someone else'; };
 function court(){ if(!Gate) return home(); app.innerHTML=''; const w=K.S.withToday||{}, r=Gate.WHO.find(x=>x[0]===w.who)||Gate.WHO[0], R=rankOf(K), done=K.S.checkupDone;
+  const rose = R.i > (K.S.rank||0); if(rose){ K.S.rank = R.i; save(true); }
   const CL = window.KriahCourse, L = CL.SEQ[CL.at(K.S)], land = CL.LANDS[L.u];
-  Gate.courtyard({rank:crown(R.name), read: L.t,
-    line: (K.S.course && K.S.course.at) ? `Today: ${L.t}. ${land.line}` : 'Your first lesson is ready. Today you start reading!',
+  Gate.courtyard({rank:crown(R.name), read: L.t, rose,
+    line: rose ? `${who||'You'} ${who?'is':'are'} now ${/^[AEIOU]/.test(R.name)?'an':'a'} ${R.name}!` : (K.S.course && K.S.course.at) ? `Today: ${L.t}. ${land.line}` : 'Your first lesson is ready. Today you start reading!',
     onGo: d => { if(d==='read') startCourse(); else if(d==='garden') Gate.garden({onGo:g=>{ if(g==='court') court(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else pegsPage(); }});
       else if(d==='library') room(ROOMS.find(x=>x.id==='library')); else if(d==='treasury') room(ROOMS.find(x=>x.id==='treasury')); else if(d==='map') palace();
       else if(d==='grownups') home(); else startPage().catch(fail); }}); }
@@ -73,7 +79,7 @@ const name = () => esc(who || 'him');
 function home(){
  const H = K.holes(), done = K.S.checkupDone;
  app.innerHTML = `<section class="panel">
-  ${(()=>{ const R=rankOf(K); return `<p style="margin:0 0 8px">${crown(R.name)}${R.next&&done?` <span class="muted">Next rank: <b>${esc(R.next)}</b>, ${R.left} ${R.left===1?'step':'steps'} to go</span>`:''}</p>`; })()}
+  ${(()=>{ const R=rankOf(K); return `<p style="margin:0 0 8px">${crown(R.name)}${R.next&&done?` <span class="muted">Next rank: <b>${esc(R.next)}</b>, ${R.left} ${R.unit||'step'}${R.left===1?'':'s'} to go</span>`:''}</p>`; })()}
   <h2>${done?'Ready for today':'Start with the checkup'}</h2>
   <p class="muted">${done?'About 10 minutes. It mixes review, his top problem, and a little new.':'About 10 minutes. It is also his first practice: it only decides where to start.'}</p>
   ${done?homeGame():''}
@@ -696,7 +702,7 @@ function reward(r){
   const R=rankOf(K), rose = R.i > (K.S.rank||0); if(rose){ K.S.rank=R.i; save(true); }
   if(!r){ return map(true); }
   Game.Sound.play(rose?'sfx-fanfare-2':r.stars===3?'sfx-fanfare-1':'sfx-star-'+r.stars);
-  const nx = R.next ? `<p class="muted">Next rank: <b>${esc(R.next)}</b>, ${R.left} ${R.left===1?'step':'steps'} to go.</p>` : '';
+  const nx = R.next ? `<p class="muted">Next rank: <b>${esc(R.next)}</b>, ${R.left} ${R.unit||'step'}${R.left===1?'':'s'} to go.</p>` : '';
   app.innerHTML = `${rose?`<section class="panel newrank"><div class="bigcrown">&#9819;</div><h2>${name()} is now ${/^[AEIOU]/.test(R.name)?'an':'a'} ${esc(R.name)}!</h2><p>${name()} ${esc(RANKS[R.i].why)}. That is a real step up in the Kriyah Kingdom.</p></section>`:''}
    <section class="panel reward"><div class="stars">${[1,2,3].map(n=>`<span class="${n<=r.stars?'on':''}">&#9733;</span>`).join('')}</div>
    <h2>${r.right>=r.goal?'Quest complete!':'Well done!'}</h2>
@@ -724,8 +730,8 @@ function palace(){
        <small>${open?esc(r.what):'Opens for a '+esc(RANKS[r.rank].name)}</small>${open?'':'<i class="lock" aria-hidden="true">&#128274;</i>'}</button>`; }).join('')}</div>
    <div class="row" style="justify-content:center"><button class="gold" data-go="court">Back to the courtyard</button></div></section>`;
   app.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{ const r=ROOMS.find(x=>x.id===b.dataset.room);
-    if(R.i<r.rank){ Game.Sound.play('sfx-pop-1'); const left=RANKS.slice(R.i+1, r.rank+1).reduce((n,x)=>n+x.steps.filter(s=>!K.stepDone(s)).length,0);
-      return toast({kind:'run', text:`${r.name} opens when ${who||'he'} is a ${RANKS[r.rank].name}: ${left} ${left===1?'step':'steps'} to go.`}); }
+    if(R.i<r.rank){ Game.Sound.play('sfx-pop-1');
+      return toast({kind:'run', text:`${r.name} opens when ${who||'he'} is a ${RANKS[r.rank].name}.`}); }
     room(r); }); }
 function room(r){
   Stage.on(); document.body.classList.add('inpalace'); Game.Sound.play('sfx-chest', .6); if(scrollY>0) scrollTo(0,0);
@@ -740,9 +746,9 @@ function room(r){
     const T=[['&#9733;','Most in a row, right', K.S.bestRun||0],['&#9201;','One-minute race, best', K.S.best||0],['&#128293;','Days in a row, best', best],['&#127919;','Most right in one day', Math.max(0,...(K.S.days||[]).map(d=>d.right))],
       ...Object.entries(cat).map(([p,h])=>['&#10024;',`Caught <bdi dir="rtl" class="hx">${esc(p.split('|')[0])}</bdi>, best`, h])];
     body=`<p>${name()}'s own records. Beat them!</p><div class="trophies">${T.map(([ic,l,v])=>`<div class="trophy"><span class="tic">${ic}</span><b>${v}</b><small>${l}</small></div>`).join('')}</div>`; }
-  else if(r.id==='study'){ const xs=STEPS.filter(s=>s.id!=='ear'); let cur=false;
-    body=`<p>The road to Kriyah master. Every stone he finishes lights up.</p><ol class="road">${xs.map(s=>{ const d=K.stepDone(s.id), now=!d&&!cur; if(now) cur=true;
-      return `<li class="${d?'done':now?'now':''}"><span>${d?'&#10004;':now?'&#9654;':''}</span>${esc(s.name)}</li>`; }).join('')}</ol>`; }
+  else if(r.id==='study'){ const C=window.KriahCourse, at=(K.S.course&&K.S.course.at)||0;   // the road of the course: one stone per land
+    body=`<p>The road to the Siddur. Every land he finishes lights up.</p><ol class="road">${C.LANDS.map((l,u)=>{ const xs=C.SEQ.map((x,i)=>[x,i]).filter(([x])=>x.u===u), first=xs[0][1], last=xs[xs.length-1][1], d=at>last, now=!d&&at>=first;
+      return `<li class="${d?'done':now?'now':''}"><span>${d?'&#10004;':now?'&#9654;':''}</span>${esc(l.name)}${now?` <small>(${at-first} of ${xs.length})</small>`:''}</li>`; }).join('')}</ol>`; }
   else if(r.id==='light'){ const xs=STEPS.filter(s=>RANKS[4].steps.includes(s.id));
     body=`<p>The reading rules. Each one he knows is a gold seal.</p><div class="seals">${xs.map(s=>`<div class="seal ${K.stepDone(s.id)?'on':''}"><i>&#10022;</i><small>${esc(s.name)}</small></div>`).join('')}</div>`; }
   else if(r.id==='summit'){ body=`<div class="bigcrown">&#9819;</div><h3>${name()}, Prince of the Kingdom</h3><p>He reads the siddur smoothly. The whole kingdom is proud of him.</p>`; }

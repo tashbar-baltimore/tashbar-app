@@ -236,8 +236,13 @@ Work order (each step committed and pushed when it works; the preview updated at
    walk-in, courtyard, a whole lesson at 1366 and 390; play-local, play-course, play-pegs, play-trace, play-cloud (29) pass;
    preview version 1797404564-06cc; later lands (Sheva, siddur lines) looked at, siddur "watch me" fixed]
 6. The grown-ups' report shows the course (land, lesson, lessons done, sounds he slipped on lately). [done]
-NEXT: Map Room and ranks follow the course (lands = rooms); a strong checkup may skip whole lands; spoken models
-(the General says the sounds) once recordings exist; look at lessons from later lands (sheva, phrases) as a boy.
+7. Builder prompt (docs/kriah/PROMPT.md) adopted; this is the FRONT seat. Hebrew check of the course done (sounds, doubling
+   dot, narrowed rules, true letter-shape lines, no rude made-up words; siddur lessons word by word, 5-item check). [done]
+8. Ranks follow the course (RANK_LAND in app.js: a rank per land finished), the Study Hall's road shows the lands, and the
+   courtyard celebrates a new rank (General cheers, Yanky crowned, fireworks). Test: play-course. [done]
+NEXT (FRONT seat), exact next step: shields for brothers on the readers' gate (each boy's shield shows his land and rank);
+then a strong checkup may skip whole lands (grown-up chooses); spoken models wait on the rebbe's recordings.
+Going live waits on the HoS's look at the preview (no pull request until then).
 Notes: the checkup is now only in the grown-ups' screen ([data-go=check]); the course starts every boy at the Garden of Sounds
 (HoS: everyone starts from Alef). Later: let a strong checkup skip him ahead whole lands; the report and Map Room follow the course;
 the brain's gap finder does not yet see course answers (course answers are kept in S.course.h).

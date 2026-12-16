@@ -64,7 +64,7 @@ async function mount(kind, pic, label, from){
     <canvas class="kkfx" aria-hidden="true"></canvas><div class="kkfront"></div><div class="kkveil start ${from||'dark'}"></div>
     <button class="kksnd" data-kk="sound" aria-label="Sound">${root.KriahGame&&root.KriahGame.Sound.muted?'&#128263;':'&#128266;'}</button>`;
   host.querySelector('.kksnd').onclick = e => { const m=root.KriahGame.Sound.toggle(); e.currentTarget.innerHTML=m?'&#128263;':'&#128266;'; snd('ambience', !m); };
-  run = live(host); requestAnimationFrame(() => requestAnimationFrame(() => host && host.querySelector('.kkveil').classList.add('gone')));
+  run = live(host); requestAnimationFrame(() => requestAnimationFrame(() => { const v = host && host.querySelector('.kkveil'); if(v) v.classList.add('gone'); }));
   after(1400, () => { const v=host.querySelector('.kkveil'); if(v) v.remove(); });
   snd('ambience', true);
   return {sc: host.querySelector('.kkscene'), front: host.querySelector('.kkfront')};
@@ -185,8 +185,11 @@ async function courtyard(o){
       <span class="kkhang"><b>${esc(NAME[k][0])}</b>${NAME[k][1]?`<small>${esc(NAME[k][1])}</small>`:''}</span></button>`).join(''));
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}"><span>${esc(NAME[k][0])}</span></button>`).join('')}</nav>`);
-  guide(front, 1, o.line, 'court');
-  buddy(front, 'wave', 'court');
+  const G = guide(front, o.rose ? 3 : 1, o.line, 'court');
+  const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court');
+  if(o.rose){   // a new rank: the whole courtyard celebrates (HoS: the castle ceremony on a new rank)
+    after(1600, () => { snd('open'); for(let k=0;k<6;k++) after(k*380, () => { R.burst(innerWidth*(.15+.7*Math.random()), innerHeight*(.15+.35*Math.random()), 70, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 440, 1.5, 90); });
+      Y.hop(); after(1000, () => Y.set('crown')); }); }
   host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { const d=b.dataset.door; if(host.dataset.going) return;
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
     host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=sc.querySelector(`.kkdoor[data-door="${d}"]`), [l,t,w,h]=DOORS[d];
