@@ -90,7 +90,7 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round each to the nearest hundred.', true]; PV.ask(sc, I.build(slip(1, '−')), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: Rabbi Toledano's case file; build the estimate for each slip on the mat */
-  var CASE = [{ a: 296, b: 412, op: '+', ra: 300, rb: 400, est: 700, unit: 'hundred' }, { a: 675, b: 219, op: '+', ra: 700, rb: 200, est: 900, unit: 'hundred' }, { a: 538, b: 207, op: '−', ra: 500, rb: 200, est: 300, unit: 'hundred' }], ci = 0;
+  var CASE = [{ a: 296, b: 412, op: '+', ra: 300, rb: 400, est: 700, unit: 'hundred' }, { a: 675, b: 219, op: '+', ra: 700, rb: 200, est: 900, unit: 'hundred' }, { a: 538, b: 207, op: '−', ra: 500, rb: 200, est: 300, unit: 'hundred' }, { a: 452, b: 386, op: '−', ra: 500, rb: 400, est: 100, unit: 'hundred' }], ci = 0;
   S.push({ id: 'big', sec: 'build', label: 'The case file', run: function bigRun(sc) {
     var s = CASE[ci]; window.__big = { ask: true }; STAGE.item();
     var it = I.build(s); it.say = 'Slip ' + (ci + 1) + ': ' + txt(s) + '. Build the estimate.'; it.pay = 'About ' + s.est + '!';

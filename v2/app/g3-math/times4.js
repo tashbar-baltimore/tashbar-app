@@ -73,12 +73,12 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look for 0, 1, 2, 5 or 10.', true]; PV.ask(sc, I.easy(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: Rebbe's chart has three empty boxes; find every fact that fills each. A wrong pick shows what he chose */
-  var NB = [24, 36, 48], ni = 0;
+  var NB = [24, 36, 48, 18], ni = 0;
   S.push({ id: 'big', sec: 'build', label: 'Fill Rebbe\'s chart', run: function bigRun(sc) {
     var N = NB[ni]; window.__big = { ask: true }; STAGE.item();
     var it = I.makes(N); it.say = 'Box ' + (ni + 1) + ': every fact that makes ' + N + '.'; it.pay = 'Box ' + (ni + 1) + ' is full!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'makes ' + N, slip: it.find.join(', ') }); ni++; if (ni < NB.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Two boys point at chumashim on a long bookshelf" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Rebbe\'s chart has 3 empty boxes.</p></div>' });
+      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Two boys point at chumashim on a long bookshelf" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Rebbe\'s chart has 4 empty boxes.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Fill Rebbe\'s chart', run: function (sc) {
     var it = I.apart(9, 7); it.say = 'The hardest box: 9 × 7. Break it apart.'; it.pay = '63! The chart is done.';

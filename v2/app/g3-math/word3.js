@@ -79,12 +79,12 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Gives away: take away.', true]; PV.ask(sc, two(T.juice), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: three siyum jobs, planned step by step */
-  var JOBS = [function () { return T.chairs(4, 6, 3); }, function () { return T.juice(5, 4, 6); }, function () { return T.stickers(4, 7, 5); }], ji = 0, JN = ['Chairs', 'Juice', 'Stickers'];
+  var JOBS = [function () { return T.chairs(4, 6, 3); }, function () { return T.juice(5, 4, 6); }, function () { return T.stickers(4, 7, 5); }, function () { return T.shelves(4, 6, 5); }], ji = 0, JN = ['Chairs', 'Juice', 'Stickers', 'Seforim'];
   S.push({ id: 'big', sec: 'build', label: 'Plan the siyum', run: function bigRun(sc) {
     window.__big = { ask: true }; STAGE.item();
     var it = two(JOBS[ji]); it.say = 'Job ' + (ji + 1) + '. ' + it.say; it.pay = 'Job ' + (ji + 1) + ' done: ' + it.n + '!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: JN[ji], slip: it.r1 + ' → ' + it.n }); ji++; if (ji < JOBS.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Friends share juice boxes on a bench" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Three jobs for the siyum. Plan each one.</p></div>' });
+      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Friends share juice boxes on a bench" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Four jobs for the siyum. Plan each one.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Plan the siyum', run: function (sc) {
     var it = two(function () { return T.pages(40, 5, 6); }); it.say = 'The masechta. ' + it.say; it.pay = '10 pages left before the siyum!';
