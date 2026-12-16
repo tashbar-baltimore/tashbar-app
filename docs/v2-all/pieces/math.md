@@ -23,3 +23,5 @@
 - **Batch 3 started:** g4-math fact12 (MATH.OPS.L05.12) built, 0 fails at both sizes. Engine fix: the practice ladder no longer repeats an item from a tool that adds `_steps` (area, col).
 - **Game levels:** HALF.map lines added: g4-math/fact12 and g3-math/times5 (The Sky Bridges M11-DZ and MT). Note: `node v2/tests/half.js` already fails on the branch for Sky Bridges Grade 1-2 rungs (L02.*) with no lesson yet; not this seat's family.
 - **Next:** batch 3: expr5, cmp5 (then its HALF.map line, Sky Bridges TA), mul5b, mul5a; then a fresh review of fact12 and batch 3.
+
+- **Rules check (2026-12-16, LAUNCH-PROMPT 4b):** the Core Program page now shows each lesson as MEETS THE RULES or FAILS with the reasons (`docs/v2-all/program/audit.json`, from `audit.py`). Fix this seat's FAILS before building more; the independent review goes in the same batch (`docs/v2-gallery/reviews/`).

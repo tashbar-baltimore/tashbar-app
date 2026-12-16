@@ -33,3 +33,5 @@ Grade 5 (Words Book 5, her full 20-word lists, no added words): Units 1-5 (short
 
 ## How to test
 `G2ONLY=g4-words/ws1,g4-words/ws2 node <runner>` with `v2/tests/g2-math-pv.js` (LESSONS has g4-words/ws1-5).
+
+- **Rules check (2026-12-16, LAUNCH-PROMPT 4b):** the Core Program page now shows each lesson as MEETS THE RULES or FAILS with the reasons (`docs/v2-all/program/audit.json`, from `audit.py`). Fix this seat's FAILS before building more; the independent review goes in the same batch (`docs/v2-gallery/reviews/`).

@@ -55,3 +55,5 @@ Batch 3: Grade 2 lessons 11-15 (collective nouns; possessive nouns; commas in a 
 - Independent review (score 3+ on all 9 points) not yet done.
 - Real art: uses the sukkah storybook pages; a grammar world kit is not ordered.
 - The HoS's 2.0 REVIEW NOTES: none yet.
+
+- **Rules check (2026-12-16, LAUNCH-PROMPT 4b):** the Core Program page now shows each lesson as MEETS THE RULES or FAILS with the reasons (`docs/v2-all/program/audit.json`, from `audit.py`). Fix this seat's FAILS before building more; the independent review goes in the same batch (`docs/v2-gallery/reviews/`).
