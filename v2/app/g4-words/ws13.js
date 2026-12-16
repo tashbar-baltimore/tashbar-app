@@ -34,7 +34,7 @@ teach: [
  { label: 'ge', title: 'Now <em>stage</em>.', parts: ['s', 't', 'a', 'ge'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', 'Long a. Write <b>a</b>.', '/j/ after a long vowel. Write <b>ge</b>. The e also makes a say its name.'], end: 'Long vowel, then ge: stage.' }
 ],
 who: { kind: 'who', say: 'How do you spell "bridge"? Who’s right?', show: '<p class="spsent">We walked over the ___.</p>',
- opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'bridge' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'brige' } ], right: 0,
+ opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'bridge' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'brige' } ], right: 0, c: 'bridj',
  why: 'Short i, then /j/: <b>dge</b>. <b>Bridge</b>.', pay: 'Avi used dge!', hint: 'Is the vowel before /j/ short?' },
 we3: { w: 'city', hint: 'Spell it: c says /s/ before i.' },
 par: { who: 'Shmuli', pic: '/pics/g2-badge-c1p1.webp', alt: 'A rebbi pins a badge on a boy',

@@ -26,7 +26,7 @@ RHY: [ ['dismount', ['account', 'amount'], ['dismiss', 'preview']], ['mistrust',
 warm: [ ['presence', 'We felt his presence.'], ['stationary', 'The gym bike is stationary.'] ],
 review: [ ['current', 'The river current was strong.'], ['misbehave', 'Don’t misbehave in shul.'] ],
 heart: [ ['misspell', 'Try not to misspell it.'] ],
-sortSay: 'Sort by the prefix.', sortHint: 'Cover the prefix. Is a word left?',
+sortSay: 'Sort by the prefix.', sortHint: 'Tap the speaker. Which prefix do you hear?',
 hook: { label: 'The oven', title: 'A part at the front.', pic: '/pics/potato-kugel-in-oven.webp', alt: 'A potato kugel baking in the oven',
  pair: [ { text: 'Abba <b>preheats</b> the oven.' },
          { text: 'I <b>misspelled</b> a word.' } ],
@@ -36,10 +36,10 @@ hookb: { kind: 'pick', say: 'How is it built?', show: '<p class="spsent">Rebbi w
 teach: [
  { label: 'mis', title: 'Watch me spell <em>misunderstand</em>.', parts: ['mis', 'understand'], notes: ['Prefix: <b>mis</b>. It means wrongly.', 'Whole word: <b>understand</b>.'], end: 'mis + understand: misunderstand.' },
  { label: 'pre', title: 'Now <em>preview</em>.', parts: ['pre', 'view'], notes: ['Prefix: <b>pre</b>. It means before.', 'Whole word: <b>view</b>.'], end: 'pre + view: preview.' },
- { label: 'in', title: 'Now <em>inexpensive</em>.', parts: ['in', 'expensive'], notes: ['Prefix: <b>in</b>. It means not.', 'Whole word: <b>expensive</b>.'], end: 'in + expensive: inexpensive.' }
+ { label: 'in', title: 'Now <em>inexpensive</em>.', parts: ['in', 'expensive'], notes: ['Prefix: <b>in</b>. It often means not. Before p it is im: impossible.', 'Whole word: <b>expensive</b>.'], end: 'in + expensive: inexpensive.' }
 ],
 who: { kind: 'who', say: 'How do you spell "incorrect"? Who’s right?', show: '<p class="spsent">Fix the ___ answer.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'incorect' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'incorrect' } ], right: 1,
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'incorect' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'incorrect' } ], right: 1, c: 'encorrect',
  why: 'in + correct: keep both r’s. <b>Incorrect</b>.', pay: 'Dovid kept correct!', hint: 'Spell correct first.' },
 we3: { w: 'dismount', hint: 'It is dis, then mount.' },
 par: { who: 'Yehuda', pic: '/pics/potato-kugel-in-oven.webp', alt: 'Kugel in the oven',

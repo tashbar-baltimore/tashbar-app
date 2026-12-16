@@ -35,7 +35,7 @@ teach: [
  { label: 'ow', title: 'Now <em>frown</em>.', parts: ['f', 'r', 'ow', 'n'], notes: ['/f/. Write <b>f</b>.', '/r/. Write <b>r</b>.', '/ou/ before just n. Here it is <b>ow</b>. Like town and growl.', '/n/. Write <b>n</b>.'], end: 'Before just n or l, often ow: frown. (Noun and foul use ou.)' }
 ],
 who: { kind: 'who', say: 'How do you spell "noises"? Who’s right?', show: '<p class="spsent">We heard strange ___ in the attic.</p>',
- opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'noises' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'noyses' } ], right: 0,
+ opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'noises' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'noyses' } ], right: 0, c: 'noizes',
  why: 'Here /oi/ is in the middle, so <b>oi</b>: <b>noises</b>. (Royal is a rare one with oy.)', pay: 'Dovid used oi!', hint: 'Is /oi/ in the middle or at the end?' },
 we3: { w: 'cloud', hint: 'Spell it: c, l, then ou, then d.' },
 par: { who: 'Moshe', pic: '/pics/coin-stacks-and-jar-sprouts.webp', alt: 'Coins beside a jar',

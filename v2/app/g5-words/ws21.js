@@ -6,8 +6,8 @@ WSU({
 id: 'g5-ws21', skill: 'I can add suffixes to a base word.', builds: 'Unit 20: ance and ence', teams: 'ly|ion|ous|ic|ful|able|ty|ness',
 say: { usually: 'usual + ly (so two l’s)', finally: 'final + ly (so two l’s)', apparently: 'apparent + ly', completely: 'complete + ly (keep the e)', eventually: 'eventual + ly (so two l’s)', carefully: 'care + ful + ly (two l’s)',
  serious: 'se · ri · ous (ous says /us/)', furious: 'fu · ri · ous (fury: y to i, + ous)', eruption: 'erupt + ion', direction: 'direct + ion', position: 'po · si · tion', destruction: 'de · struc · tion',
- microscopic: 'mi · cro · scop · ic', allergic: 'al · ler · gic (g says /j/)', scientific: 'sci · en · tif · ic (sc says /s/)',
- forgetful: 'forget + ful', comfortable: 'comfort + able', safety: 'safe + ty (keep the e)', activity: 'ac · tiv · i · ty', sickness: 'sick + ness',
+ microscopic: 'microscope: drop e, + ic', allergic: 'allergy: the y goes, + ic', scientific: 'science changes: scientific',
+ forgetful: 'forget + ful', comfortable: 'comfort + able', safety: 'safe + ty (keep the e)', activity: 'active: drop e, + ity', sickness: 'sick + ness',
  distance: 'distant → distance', ambulance: 'am · bu · lance', substance: 'sub · stance', aquatic: 'a · quat · ic (qu says /kw/)', mathematics: 'math · e · mat · ics' },
 groups: [
  { blank: 'ly$', bin: 'ly', tap: 'ly at the end', tapSay: 'Tap words that end in ly.', words: ['usually', 'finally', 'apparently', 'completely', 'eventually', 'carefully'] },
@@ -30,7 +30,7 @@ sortSay: 'Sort by the suffix.', sortHint: 'Cover the base word. What is left?',
 hook: { label: 'The microscope', title: 'Find the base word.', pic: '/pics/classic-microscope.webp', alt: 'An old-style microscope',
  pair: [ { text: 'Germs are <b>microscopic</b>.' },
          { text: 'Be <b>careful</b> with the glass.' } ],
- point: 'Find the base word first: microscope in microscopic, care in careful. Then add the ending.' },
+ point: 'Find the base word first: microscope drops its e in microscopic; care stays in careful. Some base words change, like science in scientific.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Carry the eggs ___.</p>', opts: ['carefuly', 'carefully'], right: 1, n: 'll',
  why: 'care + ful + ly: <b>carefully</b>, two l’s.', pay: 'carefully!' },
 teach: [
@@ -39,7 +39,7 @@ teach: [
  { label: 'ion', title: 'Now <em>direction</em>.', parts: ['direct', 'ion'], notes: ['Base word: <b>direct</b>.', 'Add <b>ion</b>. No change!'], end: 'direct + ion: direction.' }
 ],
 who: { kind: 'who', say: 'How do you spell "completely"? Who’s right?', show: '<p class="spsent">The cup is ___ full.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'completely' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'completly' } ], right: 0,
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'completely' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'completly' } ], right: 0, c: 'compleatly',
  why: 'complete + ly: keep the e. <b>Completely</b>.', pay: 'Shmuli kept the e!', hint: 'Spell complete first.' },
 we3: { w: 'forgetful', hint: 'Forget, then ful.' },
 par: { who: 'Yehuda', pic: '/pics/classic-microscope.webp', alt: 'A microscope',

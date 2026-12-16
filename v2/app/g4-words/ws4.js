@@ -33,7 +33,7 @@ teach: [
  { label: 'i + mb', title: 'Now <em>climb</em>.', parts: ['c', 'l', 'i', 'mb'], notes: ['/k/. Write <b>c</b>.', '/l/. Write <b>l</b>.', 'Long i, all alone. Write <b>i</b>.', '/m/, with a quiet b. Write <b>mb</b>.'], end: 'Climb: long i, then mb with a quiet b.' }
 ],
 who: { kind: 'who', say: 'How do you spell "height"? Who’s right?', show: '<p class="spsent">Measure the ___ of the door.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'hight' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'height' } ], right: 1,
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'hight' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'height' } ], right: 1, c: 'hite',
  why: 'Height is h + eight, with long i: <b>height</b>.', pay: 'Naftali remembered eigh!', hint: 'It is spelled like eight, plus h.' },
 we3: { w: 'smile', hint: 'Spell it: i, then silent e at the end.' },
 par: { who: 'Avi', pic: '/pics/diamond-kite-in-sky.webp', alt: 'A kite in the sky',
