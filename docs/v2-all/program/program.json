@@ -43,28 +43,38 @@
      },
      {
       "skill": "Blends",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws6.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U06",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Digraphs th, sh",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws7.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U07",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Digraphs ch, tch, wh, ph",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws8.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U08",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Long a (a_e)",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws9.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U09",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Long i (i_e)",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws10.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U10",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Long o and u (o_e, u_e)",
@@ -1452,7 +1462,7 @@
       "code": "MATH.OPS.L06.02",
       "note": "taught in Grade 5 (div6a, div6b), after long division by 1 digit is solid",
       "game": "The Builders' Yard (level to come)",
-      "status": "draft: plays to Done at both sizes; review next (MATH-G6)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Lines, rays, angles; measure angles",
@@ -1536,7 +1546,7 @@
       "code": "MATH.PV.L06.01",
       "game": "The Builders' Yard (level to come)",
       "plan": "/g5-math/pv6a.html",
-      "status": "draft: plays to Done at both sizes; review next (MATH-G6)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Multiply multi-digit numbers",
@@ -1546,7 +1556,7 @@
       "code": "MATH.OPS.L06.01",
       "game": "The Builders' Yard (level to come)",
       "plan": "/g5-math/mul6.html",
-      "status": "draft: plays to Done at both sizes; review next (MATH-G6)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Divide by tens; estimate each quotient digit",
@@ -1556,7 +1566,7 @@
       "code": "MATH.OPS.L06.06",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "status": "draft: plays to Done at both sizes; review next (MATH-G6)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Long division by 2 digits",
@@ -1566,7 +1576,7 @@
       "code": "MATH.OPS.L06.02",
       "game": "The Builders' Yard (level to come)",
       "plan": "/g5-math/div6b.html",
-      "status": "draft: plays to Done at both sizes; review next (MATH-G6)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Order of operations",
@@ -1576,7 +1586,7 @@
       "code": "MATH.OPS.L06.05",
       "game": "The Builders' Yard (level to come)",
       "plan": "/g5-math/ord6.html",
-      "status": "draft: plays to Done at both sizes; review next (MATH-G6)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Write and read expressions",
@@ -2136,10 +2146,10 @@
      },
      {
       "skill": "Subjects",
-      "lesson": "",
+      "lesson": "/grammar/g3-7.html",
       "source": "her Grade 3 grammar book, lesson 9",
       "code": "GRAM.L03.05",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: find the subject)"
      },
      {
       "skill": "Multiword subjects",
