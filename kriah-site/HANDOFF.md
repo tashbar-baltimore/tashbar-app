@@ -263,8 +263,11 @@ Work order (each step committed and pushed when it works; the preview updated at
    play-local passes (0 FAIL); preview republished (1797433947-b932).
 18. Rule lessons: the boy's card and the General show a 2-4 word hint (RULES[..].hint, e.g. "Short Kometz says o");
    the full rule with its example goes to the grown-up bar ("Tell him: ..."). Looked at lesson 57 at 390.
-NEXT (FRONT seat), exact next step: republish the preview; look at lessons 45-53 (Cholam, Kubutz, Sheva) at 390 and fix
-anything off. Waits on: the HoS's look at the preview; the rebbe's recordings.
+19. Fixes from looking at lessons 45, 51, 54, 57 at 390: the nekudah memory pictures (abp-nek-*) were never copied
+   (tools/site-art.js only matched names followed by ".webp"; it now also matches pegs.js's "pic" names); a one-beat word
+   (לֹא) no longer shows a "lo -> lo" join. Readings checked: שֹׁ sho, לֹא lo, מִצְוָה mitz-vaw, חָכְמָה choch-maw.
+NEXT (FRONT seat), exact next step: look at lessons 20-40 at 390 (Fortress Bridge, Nekudos Tower) and fix anything off.
+Waits on: the HoS's look at the preview; the rebbe's recordings.
 Spoken models wait on the rebbe's recordings. Going live waits on the HoS's look at the preview.
 Going live waits on the HoS's look at the preview (no pull request until then).
 Notes: the checkup is now only in the grown-ups' screen ([data-go=check]); the course starts every boy at the Garden of Sounds

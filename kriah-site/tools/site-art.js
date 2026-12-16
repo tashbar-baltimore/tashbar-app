@@ -11,7 +11,7 @@ for(const p of pics){ const one=path.join(lib,'pics',p+'.webp');
   const files=fs.existsSync(one)?[p+'.webp']:[1,2,3].map(i=>p+'-'+i+'.webp');
   for(const f of files){ fs.copyFileSync(path.join(lib,'pics',f), path.join(out('art'),f)); n++; } }
 // the school Aleph-Beis poster pictures used as memory pictures (pegs.js: art/abp-....webp)
-for(const p of new Set(code.match(/abp-[a-z0-9-]+(?=\.webp)/g)||[])){ fs.copyFileSync(path.join(lib,'pics',p+'.webp'), path.join(out('art'),p+'.webp')); n++; }
+for(const p of new Set(code.match(/abp-[a-z0-9-]+(?=\.webp|")/g)||[])){ fs.copyFileSync(path.join(lib,'pics',p+'.webp'), path.join(out('art'),p+'.webp')); n++; }
 // the Kriyah Kingdom front door pictures (orders KRIAH-GATE-1 and -2): every 'kk-...' or 'kk2-...' name in the code or the style sheet
 const css=fs.readFileSync(path.join(pub,'site.css'),'utf8');
 for(const p of new Set((code+css).match(/kk2?-[a-z0-9-]+/g)||[])){ const f=path.join(lib,'pics',p+'.webp'); if(fs.existsSync(f)){ fs.copyFileSync(f, path.join(out('art'),p+'.webp')); n++; } }
