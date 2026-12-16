@@ -2,97 +2,12 @@
  "reviewer": "independent (did not build it): session_01BjE2DZ2iqoc2VZDc1hhDvv, seat REV1",
  "date": "2026-12-16",
  "kind": "lesson",
- "note": "Re-review of batch WS-G2-A (Units 1-15) after the builder's fixes. Every answer in every unit's data was checked by hand (groups, sentences, clues, rhymes, warm-ups, teach notes, Who's right?, proofread note, What went wrong?). The engine was read once (ws-unit.js). All 15 played to Done at 1366x768 (all right) and 390x844 (misses) with screenshots; a few looked at. Fixed since the first review: the had/has blanks, decoy tiles now include the competing spellings, more boxes than letters, Dan's note. Still open: the sentence items in Units 1-10 do not say the word (one maker fix), false spelling rules in Units 12 and 13, and the builds-on line (maker, plus the empty builds in Units 6-15).",
+ "note": "Re-review 3 of WS-G2-A (Units 1-15). Every point of re-review 2 is fixed: the sentence items now say the word (ws-unit.js), 'Builds on' is shown on the first screen and filled in every unit, the ws11-ws14 rules have 'often', the emojis are gone, and every change note is done. New world-kit pictures checked one by one (boys with kippot, kosher food, no text, each matches its story). VERSION 3 A.2 was then applied to every rule the units state (5 common words against each): the ck, ll and dge rules and 'c before e says /s/' hold; ss, tch, 'g before e', 'i before ld or nd', 'y at the end' and 'long word: c' do not. Played all 15 to Done again (fast rules-check run, 15 OKs, 0 fails; the full 1366 + 390-with-misses run was in re-review 2, and the changes since are text, pictures and the maker's spoken word); rules check: only the review was missing.",
  "lessons": {
   "g2-words/ws1": {
    "scores": {
-    "skill": 2,
-    "hook": 3,
-    "review": 4,
-    "teach": 4,
-    "together": 4,
-    "practice": 3,
-    "big": 3,
-    "mistakes": 4,
-    "mixed": 4,
-    "check": 1,
-    "walkaway": 4,
-    "pictures": 3,
-    "words": 4
-   },
-   "overall": 2,
-   "minutes": "about 15",
-   "wrong_answers": [
-    "ws-unit.js spellSent says the word only when cfg.teams is set (Units 11-15). In Units 1-10 the sentence item is read with a blank and no word, and this unit has a blank that another real word fits, built from the tiles on screen, so a right spelling can be marked wrong (practice and the spelling test). Here: 'I have ___ sefarim.' (six; ten also fits: tiles add e, and t/n can come as decoys)."
-   ],
-   "missing": [
-    "skill bridge: ws-unit.js never shows cfg.builds, so no boy sees the lesson it builds on (RULES.md NEVER BEND 3: the skill names the lesson it builds on)",
-    "big hands-on moment: the proofread note (find 6, fix 6) counts as the build; it meets the step count, but nothing he builds stays on screen"
-   ],
-   "change": [
-    "Hook says 'Then Dan and I sat down', but Dan's note says 'Then Avi and I saat down': make the hook match (Avi).",
-    "sortSay 'Sort by the middle sound.' does not fit 'if' (i is the first sound): 'Sort by the vowel sound.'",
-    "CLUE.has 'holds something' is vague (had, held fit): 'owns it now'.",
-    "hookb shows an emoji (apple); pictures come only from art/: use an apple picture from the catalog or no picture."
-   ],
-   "upgrade": [
-    "When the Word Study world kit (docs/art-orders/WS-KIT-1.md) arrives, put the scene in the middle of the practice and teach screens, not a thumbnail."
-   ],
-   "fit": {
-    "verdict": "Both",
-    "why": "A spelling pattern needs to be shown once with a reason (sound boxes do it), then the 10 words need fast repetition, which Snowline gives as part two."
-   },
-   "appeal": {
-    "score": 3,
-    "why": "A real photo on the hook, lively right and wrong answers, the streak, the money pops, the word wall that grows and the Done slips pull him along; the middle of most screens is plain tiles and boxes on cream until the world kit art arrives."
-   },
-   "ready": "Needs work"
-  },
-  "g2-words/ws2": {
-   "scores": {
-    "skill": 2,
-    "hook": 3,
-    "review": 4,
-    "teach": 4,
-    "together": 4,
-    "practice": 3,
-    "big": 3,
-    "mistakes": 4,
-    "mixed": 4,
-    "check": 1,
-    "walkaway": 4,
-    "pictures": 3,
-    "words": 4
-   },
-   "overall": 2,
-   "minutes": "about 15",
-   "wrong_answers": [
-    "ws-unit.js spellSent says the word only when cfg.teams is set (Units 11-15). In Units 1-10 the sentence item is read with a blank and no word, and this unit has a blank that another real word fits, built from the tiles on screen, so a right spelling can be marked wrong (practice and the spelling test). Here: 'The ___ is baking in the oven.' (bun; pie also fits)."
-   ],
-   "missing": [
-    "skill bridge: ws-unit.js never shows cfg.builds, so no boy sees the lesson it builds on (RULES.md NEVER BEND 3: the skill names the lesson it builds on)",
-    "big hands-on moment: the proofread note (find 6, fix 6) counts as the build; it meets the step count, but nothing he builds stays on screen"
-   ],
-   "change": [
-    "hookb shows an emoji (egg); pictures come only from art/."
-   ],
-   "upgrade": [
-    "When the Word Study world kit (docs/art-orders/WS-KIT-1.md) arrives, put the scene in the middle of the practice and teach screens, not a thumbnail."
-   ],
-   "fit": {
-    "verdict": "Both",
-    "why": "A spelling pattern needs to be shown once with a reason (sound boxes do it), then the 10 words need fast repetition, which Snowline gives as part two."
-   },
-   "appeal": {
-    "score": 3,
-    "why": "A real photo on the hook, lively right and wrong answers, the streak, the money pops, the word wall that grows and the Done slips pull him along; the middle of most screens is plain tiles and boxes on cream until the world kit art arrives."
-   },
-   "ready": "Needs work"
-  },
-  "g2-words/ws3": {
-   "scores": {
-    "skill": 2,
-    "hook": 3,
+    "skill": 4,
+    "hook": 4,
     "review": 4,
     "teach": 4,
     "together": 4,
@@ -105,33 +20,104 @@
     "pictures": 3,
     "words": 4
    },
-   "overall": 2,
+   "overall": 3,
    "minutes": "about 15",
    "wrong_answers": [],
    "missing": [
-    "skill bridge: ws-unit.js never shows cfg.builds, so no boy sees the lesson it builds on (RULES.md NEVER BEND 3: the skill names the lesson it builds on)",
-    "big hands-on moment: the proofread note (find 6, fix 6) counts as the build; it meets the step count, but nothing he builds stays on screen"
+    "big hands-on moment: the proofread note (find 6, fix 6) is the build; it meets the step count, but nothing he builds stays on screen"
    ],
-   "change": [
-    "WE3 and teach3 both use crack; use trips or clap for the together spell so the teach word is not repeated."
-   ],
+   "change": [],
    "upgrade": [
-    "When the Word Study world kit (docs/art-orders/WS-KIT-1.md) arrives, put the scene in the middle of the practice and teach screens, not a thumbnail."
+    "When the matching storybook word pictures (docs/art-orders/WS-WORDS-1.md) arrive, show them on the spelling items, so every practice screen has a picture of the word's meaning."
    ],
    "fit": {
     "verdict": "Both",
-    "why": "A spelling pattern needs to be shown once with a reason (sound boxes do it), then the 10 words need fast repetition, which Snowline gives as part two."
+    "why": "A spelling pattern is shown once with its reason (sound boxes), then Snowline gives the fast repetition as part two."
    },
    "appeal": {
     "score": 3,
-    "why": "A real photo on the hook, lively right and wrong answers, the streak, the money pops, the word wall that grows and the Done slips pull him along; the middle of most screens is plain tiles and boxes on cream until the world kit art arrives."
+    "why": "The new world-kit scene on the hook and the Who's right? boys, lively feedback, the streak, money pops, the word wall and the Done slips; the middle of the practice screens is still tiles and boxes on cream until the word pictures arrive."
+   },
+   "ready": "Ready for final review"
+  },
+  "g2-words/ws2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "big hands-on moment: the proofread note (find 6, fix 6) is the build; it meets the step count, but nothing he builds stays on screen"
+   ],
+   "change": [],
+   "upgrade": [
+    "When the matching storybook word pictures (docs/art-orders/WS-WORDS-1.md) arrive, show them on the spelling items, so every practice screen has a picture of the word's meaning."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern is shown once with its reason (sound boxes), then Snowline gives the fast repetition as part two."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "The new world-kit scene on the hook and the Who's right? boys, lively feedback, the streak, money pops, the word wall and the Done slips; the middle of the practice screens is still tiles and boxes on cream until the word pictures arrive."
+   },
+   "ready": "Ready for final review"
+  },
+  "g2-words/ws3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 1,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [
+    "teach 1 note and end, and the What went wrong? option and why: 'Short vowel, then /s/ at the end? Write ss.' is false for very common words: bus, yes, this, us, gas. Say 'Often ss: grass, miss, dress' (and bus, yes, this do not)."
+   ],
+   "missing": [
+    "big hands-on moment: the proofread note (find 6, fix 6) is the build; it meets the step count, but nothing he builds stays on screen"
+   ],
+   "change": [],
+   "upgrade": [
+    "When the matching storybook word pictures (docs/art-orders/WS-WORDS-1.md) arrive, show them on the spelling items, so every practice screen has a picture of the word's meaning."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern is shown once with its reason (sound boxes), then Snowline gives the fast repetition as part two."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "The new world-kit scene on the hook and the Who's right? boys, lively feedback, the streak, money pops, the word wall and the Done slips; the middle of the practice screens is still tiles and boxes on cream until the word pictures arrive."
    },
    "ready": "Needs work"
   },
   "g2-words/ws4": {
    "scores": {
-    "skill": 2,
-    "hook": 3,
+    "skill": 4,
+    "hook": 4,
     "review": 4,
     "teach": 4,
     "together": 4,
@@ -144,33 +130,32 @@
     "pictures": 3,
     "words": 4
    },
-   "overall": 2,
+   "overall": 3,
    "minutes": "about 15",
    "wrong_answers": [],
    "missing": [
-    "skill bridge: ws-unit.js never shows cfg.builds, so no boy sees the lesson it builds on (RULES.md NEVER BEND 3: the skill names the lesson it builds on)",
-    "big hands-on moment: the proofread note (find 6, fix 6) counts as the build; it meets the step count, but nothing he builds stays on screen"
+    "big hands-on moment: the proofread note (find 6, fix 6) is the build; it meets the step count, but nothing he builds stays on screen"
    ],
    "change": [
-    "The Fix it spell (proofread) shows exactly as many boxes as letters (it does not use BOX), so the boxes give away the length; use BOX there too (maker, every unit)."
+    "sortHint 'Silent e at the end? Then a says its name.' breaks on this book's own heart words (have, are). Say 'Most often, a says its name' or name the heart words as the rule-breakers."
    ],
    "upgrade": [
-    "When the Word Study world kit (docs/art-orders/WS-KIT-1.md) arrives, put the scene in the middle of the practice and teach screens, not a thumbnail."
+    "When the matching storybook word pictures (docs/art-orders/WS-WORDS-1.md) arrive, show them on the spelling items, so every practice screen has a picture of the word's meaning."
    ],
    "fit": {
     "verdict": "Both",
-    "why": "A spelling pattern needs to be shown once with a reason (sound boxes do it), then the 10 words need fast repetition, which Snowline gives as part two."
+    "why": "A spelling pattern is shown once with its reason (sound boxes), then Snowline gives the fast repetition as part two."
    },
    "appeal": {
     "score": 3,
-    "why": "A real photo on the hook, lively right and wrong answers, the streak, the money pops, the word wall that grows and the Done slips pull him along; the middle of most screens is plain tiles and boxes on cream until the world kit art arrives."
+    "why": "The new world-kit scene on the hook and the Who's right? boys, lively feedback, the streak, money pops, the word wall and the Done slips; the middle of the practice screens is still tiles and boxes on cream until the word pictures arrive."
    },
-   "ready": "Needs work"
+   "ready": "Ready for final review"
   },
   "g2-words/ws5": {
    "scores": {
-    "skill": 2,
-    "hook": 3,
+    "skill": 4,
+    "hook": 4,
     "review": 4,
     "teach": 4,
     "together": 4,
@@ -183,33 +168,32 @@
     "pictures": 3,
     "words": 4
    },
-   "overall": 2,
+   "overall": 3,
    "minutes": "about 15",
    "wrong_answers": [],
    "missing": [
-    "skill bridge: ws-unit.js never shows cfg.builds, so no boy sees the lesson it builds on (RULES.md NEVER BEND 3: the skill names the lesson it builds on)",
-    "big hands-on moment: the proofread note (find 6, fix 6) counts as the build; it meets the step count, but nothing he builds stays on screen"
+    "big hands-on moment: the proofread note (find 6, fix 6) is the build; it meets the step count, but nothing he builds stays on screen"
    ],
    "change": [
-    "'I ___ the paint colors.' reads oddly in the present; 'I will ___ the paint colors.'"
+    "sortHint 'Silent e at the end? Then i says its name.' breaks on this book's own heart words (give, live). Say 'Most often, i says its name' or name the heart words as the rule-breakers."
    ],
    "upgrade": [
-    "When the Word Study world kit (docs/art-orders/WS-KIT-1.md) arrives, put the scene in the middle of the practice and teach screens, not a thumbnail."
+    "When the matching storybook word pictures (docs/art-orders/WS-WORDS-1.md) arrive, show them on the spelling items, so every practice screen has a picture of the word's meaning."
    ],
    "fit": {
     "verdict": "Both",
-    "why": "A spelling pattern needs to be shown once with a reason (sound boxes do it), then the 10 words need fast repetition, which Snowline gives as part two."
+    "why": "A spelling pattern is shown once with its reason (sound boxes), then Snowline gives the fast repetition as part two."
    },
    "appeal": {
     "score": 3,
-    "why": "A real photo on the hook, lively right and wrong answers, the streak, the money pops, the word wall that grows and the Done slips pull him along; the middle of most screens is plain tiles and boxes on cream until the world kit art arrives."
+    "why": "The new world-kit scene on the hook and the Who's right? boys, lively feedback, the streak, money pops, the word wall and the Done slips; the middle of the practice screens is still tiles and boxes on cream until the word pictures arrive."
    },
-   "ready": "Needs work"
+   "ready": "Ready for final review"
   },
   "g2-words/ws6": {
    "scores": {
-    "skill": 2,
-    "hook": 3,
+    "skill": 4,
+    "hook": 4,
     "review": 4,
     "teach": 4,
     "together": 4,
@@ -222,34 +206,32 @@
     "pictures": 3,
     "words": 4
    },
-   "overall": 2,
+   "overall": 3,
    "minutes": "about 15",
    "wrong_answers": [],
    "missing": [
-    "skill bridge: ws-unit.js never shows cfg.builds, so no boy sees the lesson it builds on (RULES.md NEVER BEND 3: the skill names the lesson it builds on)",
-    "big hands-on moment: the proofread note (find 6, fix 6) counts as the build; it meets the step count, but nothing he builds stays on screen"
+    "big hands-on moment: the proofread note (find 6, fix 6) is the build; it meets the step count, but nothing he builds stays on screen"
    ],
    "change": [
-    "builds is empty: name the lesson it builds on (Unit 5: short i and long i).",
-    "RHY target 'sox' is not a standard spelling for a Grade 2 boy: use 'ox' or 'socks'."
+    "sortHint 'Silent e at the end? Then o says its name.' breaks on this book's own heart words (come, done, some, one). Say 'Most often, o says its name' or name the heart words as the rule-breakers."
    ],
    "upgrade": [
-    "When the Word Study world kit (docs/art-orders/WS-KIT-1.md) arrives, put the scene in the middle of the practice and teach screens, not a thumbnail."
+    "When the matching storybook word pictures (docs/art-orders/WS-WORDS-1.md) arrive, show them on the spelling items, so every practice screen has a picture of the word's meaning."
    ],
    "fit": {
     "verdict": "Both",
-    "why": "A spelling pattern needs to be shown once with a reason (sound boxes do it), then the 10 words need fast repetition, which Snowline gives as part two."
+    "why": "A spelling pattern is shown once with its reason (sound boxes), then Snowline gives the fast repetition as part two."
    },
    "appeal": {
     "score": 3,
-    "why": "A real photo on the hook, lively right and wrong answers, the streak, the money pops, the word wall that grows and the Done slips pull him along; the middle of most screens is plain tiles and boxes on cream until the world kit art arrives."
+    "why": "The new world-kit scene on the hook and the Who's right? boys, lively feedback, the streak, money pops, the word wall and the Done slips; the middle of the practice screens is still tiles and boxes on cream until the word pictures arrive."
    },
-   "ready": "Needs work"
+   "ready": "Ready for final review"
   },
   "g2-words/ws7": {
    "scores": {
-    "skill": 2,
-    "hook": 3,
+    "skill": 4,
+    "hook": 4,
     "review": 4,
     "teach": 4,
     "together": 4,
@@ -262,37 +244,34 @@
     "pictures": 3,
     "words": 4
    },
-   "overall": 2,
+   "overall": 3,
    "minutes": "about 15",
    "wrong_answers": [],
    "missing": [
-    "skill bridge: ws-unit.js never shows cfg.builds, so no boy sees the lesson it builds on (RULES.md NEVER BEND 3: the skill names the lesson it builds on)",
-    "big hands-on moment: the proofread note (find 6, fix 6) counts as the build; it meets the step count, but nothing he builds stays on screen"
+    "big hands-on moment: the proofread note (find 6, fix 6) is the build; it meets the step count, but nothing he builds stays on screen"
    ],
    "change": [
-    "builds is empty (Unit 6).",
-    "'long u (as in fume)': fume is not a word a Grade 2 boy knows; 'as in mule' or 'cube'.",
-    "'Glue can ___ two pieces together.' (fuse) is a hard meaning; keep the clue but say 'join' in the why."
+    "sortHint 'Silent e at the end? Then u says its name.' breaks on this book's own heart words (none common; keep it, the other units need it). Say 'Most often, u says its name' or name the heart words as the rule-breakers."
    ],
    "upgrade": [
-    "When the Word Study world kit (docs/art-orders/WS-KIT-1.md) arrives, put the scene in the middle of the practice and teach screens, not a thumbnail."
+    "When the matching storybook word pictures (docs/art-orders/WS-WORDS-1.md) arrive, show them on the spelling items, so every practice screen has a picture of the word's meaning."
    ],
    "fit": {
     "verdict": "Both",
-    "why": "A spelling pattern needs to be shown once with a reason (sound boxes do it), then the 10 words need fast repetition, which Snowline gives as part two."
+    "why": "A spelling pattern is shown once with its reason (sound boxes), then Snowline gives the fast repetition as part two."
    },
    "appeal": {
     "score": 3,
-    "why": "A real photo on the hook, lively right and wrong answers, the streak, the money pops, the word wall that grows and the Done slips pull him along; the middle of most screens is plain tiles and boxes on cream until the world kit art arrives."
+    "why": "The new world-kit scene on the hook and the Who's right? boys, lively feedback, the streak, money pops, the word wall and the Done slips; the middle of the practice screens is still tiles and boxes on cream until the word pictures arrive."
    },
-   "ready": "Needs work"
+   "ready": "Ready for final review"
   },
   "g2-words/ws8": {
    "scores": {
-    "skill": 2,
-    "hook": 3,
+    "skill": 4,
+    "hook": 4,
     "review": 4,
-    "teach": 4,
+    "teach": 1,
     "together": 4,
     "practice": 3,
     "big": 3,
@@ -305,40 +284,38 @@
    },
    "overall": 2,
    "minutes": "about 15",
-   "wrong_answers": [],
+   "wrong_answers": [
+    "sortHint, teach 2 note and end: 'g before e says /j/' is false for get, gear, geese, gecko. Say 'g before e often says /j/: cage, page' (c before e is always /s/, keep it)."
+   ],
    "missing": [
-    "skill bridge: ws-unit.js never shows cfg.builds, so no boy sees the lesson it builds on (RULES.md NEVER BEND 3: the skill names the lesson it builds on)",
-    "big hands-on moment: the proofread note (find 6, fix 6) counts as the build; it meets the step count, but nothing he builds stays on screen"
+    "big hands-on moment: the proofread note (find 6, fix 6) is the build; it meets the step count, but nothing he builds stays on screen"
    ],
-   "change": [
-    "builds is empty (Units 4-7: silent e).",
-    "'He hit the ball out of ___.' (range) is not how boys talk about a hit ball: 'The cows roam on the open ___.' or a clearer sentence."
-   ],
+   "change": [],
    "upgrade": [
-    "When the Word Study world kit (docs/art-orders/WS-KIT-1.md) arrives, put the scene in the middle of the practice and teach screens, not a thumbnail."
+    "When the matching storybook word pictures (docs/art-orders/WS-WORDS-1.md) arrive, show them on the spelling items, so every practice screen has a picture of the word's meaning."
    ],
    "fit": {
     "verdict": "Both",
-    "why": "A spelling pattern needs to be shown once with a reason (sound boxes do it), then the 10 words need fast repetition, which Snowline gives as part two."
+    "why": "A spelling pattern is shown once with its reason (sound boxes), then Snowline gives the fast repetition as part two."
    },
    "appeal": {
     "score": 3,
-    "why": "A real photo on the hook, lively right and wrong answers, the streak, the money pops, the word wall that grows and the Done slips pull him along; the middle of most screens is plain tiles and boxes on cream until the world kit art arrives."
+    "why": "The new world-kit scene on the hook and the Who's right? boys, lively feedback, the streak, money pops, the word wall and the Done slips; the middle of the practice screens is still tiles and boxes on cream until the word pictures arrive."
    },
    "ready": "Needs work"
   },
   "g2-words/ws9": {
    "scores": {
-    "skill": 2,
-    "hook": 3,
+    "skill": 4,
+    "hook": 4,
     "review": 4,
-    "teach": 4,
+    "teach": 1,
     "together": 4,
     "practice": 3,
     "big": 3,
     "mistakes": 4,
     "mixed": 4,
-    "check": 1,
+    "check": 3,
     "walkaway": 4,
     "pictures": 3,
     "words": 4
@@ -346,34 +323,31 @@
    "overall": 2,
    "minutes": "about 15",
    "wrong_answers": [
-    "ws-unit.js spellSent says the word only when cfg.teams is set (Units 11-15). In Units 1-10 the sentence item is read with a blank and no word, and this unit has a blank that another real word fits, built from the tiles on screen, so a right spelling can be marked wrong (practice and the spelling test). Here: 'Is ___ a good book to read?' (that; this also fits, same length)."
+    "teach 2 note and end, and the Who's right? hint: 'Short vowel, then /ch/ at the end? Write tch.' is false for much, such, rich and which. Say 'Often tch: catch, match' and name much, such, rich, which as the ones that do not."
    ],
    "missing": [
-    "skill bridge: ws-unit.js never shows cfg.builds, so no boy sees the lesson it builds on (RULES.md NEVER BEND 3: the skill names the lesson it builds on)",
-    "big hands-on moment: the proofread note (find 6, fix 6) counts as the build; it meets the step count, but nothing he builds stays on screen"
+    "big hands-on moment: the proofread note (find 6, fix 6) is the build; it meets the step count, but nothing he builds stays on screen"
    ],
-   "change": [
-    "builds is empty (Unit 3: blends; Unit 8)."
-   ],
+   "change": [],
    "upgrade": [
-    "When the Word Study world kit (docs/art-orders/WS-KIT-1.md) arrives, put the scene in the middle of the practice and teach screens, not a thumbnail."
+    "When the matching storybook word pictures (docs/art-orders/WS-WORDS-1.md) arrive, show them on the spelling items, so every practice screen has a picture of the word's meaning."
    ],
    "fit": {
     "verdict": "Both",
-    "why": "A spelling pattern needs to be shown once with a reason (sound boxes do it), then the 10 words need fast repetition, which Snowline gives as part two."
+    "why": "A spelling pattern is shown once with its reason (sound boxes), then Snowline gives the fast repetition as part two."
    },
    "appeal": {
     "score": 3,
-    "why": "A real photo on the hook, lively right and wrong answers, the streak, the money pops, the word wall that grows and the Done slips pull him along; the middle of most screens is plain tiles and boxes on cream until the world kit art arrives."
+    "why": "The new world-kit scene on the hook and the Who's right? boys, lively feedback, the streak, money pops, the word wall and the Done slips; the middle of the practice screens is still tiles and boxes on cream until the word pictures arrive."
    },
    "ready": "Needs work"
   },
   "g2-words/ws10": {
    "scores": {
-    "skill": 2,
-    "hook": 3,
+    "skill": 4,
+    "hook": 4,
     "review": 4,
-    "teach": 4,
+    "teach": 1,
     "together": 4,
     "practice": 3,
     "big": 3,
@@ -386,32 +360,30 @@
    },
    "overall": 2,
    "minutes": "about 15",
-   "wrong_answers": [],
+   "wrong_answers": [
+    "teach 3 (scratch): 'Short vowel, then /ch/? Write tch.' is false for much, such, rich, which (same fix as Unit 9)."
+   ],
    "missing": [
-    "skill bridge: ws-unit.js never shows cfg.builds, so no boy sees the lesson it builds on (RULES.md NEVER BEND 3: the skill names the lesson it builds on)",
-    "big hands-on moment: the proofread note (find 6, fix 6) counts as the build; it meets the step count, but nothing he builds stays on screen"
+    "big hands-on moment: the proofread note (find 6, fix 6) is the build; it meets the step count, but nothing he builds stays on screen"
    ],
-   "change": [
-    "builds is empty (Unit 3: two-letter blends).",
-    "catch is both a warm-up and a review word: use another Unit 9 word (thin, while, bring) for one of them."
-   ],
+   "change": [],
    "upgrade": [
-    "When the Word Study world kit (docs/art-orders/WS-KIT-1.md) arrives, put the scene in the middle of the practice and teach screens, not a thumbnail."
+    "When the matching storybook word pictures (docs/art-orders/WS-WORDS-1.md) arrive, show them on the spelling items, so every practice screen has a picture of the word's meaning."
    ],
    "fit": {
     "verdict": "Both",
-    "why": "A spelling pattern needs to be shown once with a reason (sound boxes do it), then the 10 words need fast repetition, which Snowline gives as part two."
+    "why": "A spelling pattern is shown once with its reason (sound boxes), then Snowline gives the fast repetition as part two."
    },
    "appeal": {
     "score": 3,
-    "why": "A real photo on the hook, lively right and wrong answers, the streak, the money pops, the word wall that grows and the Done slips pull him along; the middle of most screens is plain tiles and boxes on cream until the world kit art arrives."
+    "why": "The new world-kit scene on the hook and the Who's right? boys, lively feedback, the streak, money pops, the word wall and the Done slips; the middle of the practice screens is still tiles and boxes on cream until the word pictures arrive."
    },
    "ready": "Needs work"
   },
   "g2-words/ws11": {
    "scores": {
-    "skill": 2,
-    "hook": 3,
+    "skill": 4,
+    "hook": 4,
     "review": 4,
     "teach": 4,
     "together": 4,
@@ -424,35 +396,30 @@
     "pictures": 3,
     "words": 4
    },
-   "overall": 2,
+   "overall": 3,
    "minutes": "about 15",
    "wrong_answers": [],
    "missing": [
-    "skill bridge: ws-unit.js never shows cfg.builds, so no boy sees the lesson it builds on (RULES.md NEVER BEND 3: the skill names the lesson it builds on)",
-    "big hands-on moment: the proofread note (find 6, fix 6) counts as the build; it meets the step count, but nothing he builds stays on screen"
+    "big hands-on moment: the proofread note (find 6, fix 6) is the build; it meets the step count, but nothing he builds stays on screen"
    ],
-   "change": [
-    "builds is empty (Unit 4: long a with silent e).",
-    "Teach 1 says 'Long a in the middle? Write ai.' with no 'often', in a unit whose steak and break have long a in the middle spelled ea: 'Long a in the middle? Often ai.'",
-    "CLUE.break 'fall apart' is not what break means: 'to crack into pieces'."
-   ],
+   "change": [],
    "upgrade": [
-    "When the Word Study world kit (docs/art-orders/WS-KIT-1.md) arrives, put the scene in the middle of the practice and teach screens, not a thumbnail."
+    "When the matching storybook word pictures (docs/art-orders/WS-WORDS-1.md) arrive, show them on the spelling items, so every practice screen has a picture of the word's meaning."
    ],
    "fit": {
     "verdict": "Both",
-    "why": "A spelling pattern needs to be shown once with a reason (sound boxes do it), then the 10 words need fast repetition, which Snowline gives as part two."
+    "why": "A spelling pattern is shown once with its reason (sound boxes), then Snowline gives the fast repetition as part two."
    },
    "appeal": {
     "score": 3,
-    "why": "A real photo on the hook, lively right and wrong answers, the streak, the money pops, the word wall that grows and the Done slips pull him along; the middle of most screens is plain tiles and boxes on cream until the world kit art arrives."
+    "why": "The new world-kit scene on the hook and the Who's right? boys, lively feedback, the streak, money pops, the word wall and the Done slips; the middle of the practice screens is still tiles and boxes on cream until the word pictures arrive."
    },
-   "ready": "Needs work"
+   "ready": "Ready for final review"
   },
   "g2-words/ws12": {
    "scores": {
-    "skill": 2,
-    "hook": 3,
+    "skill": 4,
+    "hook": 4,
     "review": 4,
     "teach": 1,
     "together": 4,
@@ -468,33 +435,102 @@
    "overall": 2,
    "minutes": "about 15",
    "wrong_answers": [
-    "teach1 note, WE3 hint and oops why: 'Long i before t? Write igh.' is a false rule (kite, bite, white, write). Use 'Here long i is spelled igh. Learn it: light, sight, night.'",
-    "WHO why: 'Long i at the end of a short word: y.' is false, and this unit's own tie, lie and high say so. Use 'Long i at the end is often y: dry, cry, try.'"
+    "teach 3: 'Long i before ld or nd? Just i.' and 'i before ld or nd says long i' are false for wind (the wind blows). Say 'often'.",
+    "Who's right? why: 'y at the end says long i: dry, my' is false for two-part words (pony, happy, baby), which Unit 14 teaches. Say 'In a one-part word, y at the end says long i: dry, my.'"
    ],
    "missing": [
-    "skill bridge: ws-unit.js never shows cfg.builds, so no boy sees the lesson it builds on (RULES.md NEVER BEND 3: the skill names the lesson it builds on)",
-    "big hands-on moment: the proofread note (find 6, fix 6) counts as the build; it meets the step count, but nothing he builds stays on screen"
+    "big hands-on moment: the proofread note (find 6, fix 6) is the build; it meets the step count, but nothing he builds stays on screen"
    ],
-   "change": [
-    "builds is empty (Unit 5: long i with silent e)."
-   ],
+   "change": [],
    "upgrade": [
-    "When the Word Study world kit (docs/art-orders/WS-KIT-1.md) arrives, put the scene in the middle of the practice and teach screens, not a thumbnail."
+    "When the matching storybook word pictures (docs/art-orders/WS-WORDS-1.md) arrive, show them on the spelling items, so every practice screen has a picture of the word's meaning."
    ],
    "fit": {
     "verdict": "Both",
-    "why": "A spelling pattern needs to be shown once with a reason (sound boxes do it), then the 10 words need fast repetition, which Snowline gives as part two."
+    "why": "A spelling pattern is shown once with its reason (sound boxes), then Snowline gives the fast repetition as part two."
    },
    "appeal": {
     "score": 3,
-    "why": "A real photo on the hook, lively right and wrong answers, the streak, the money pops, the word wall that grows and the Done slips pull him along; the middle of most screens is plain tiles and boxes on cream until the world kit art arrives."
+    "why": "The new world-kit scene on the hook and the Who's right? boys, lively feedback, the streak, money pops, the word wall and the Done slips; the middle of the practice screens is still tiles and boxes on cream until the word pictures arrive."
    },
    "ready": "Needs work"
   },
   "g2-words/ws13": {
    "scores": {
-    "skill": 2,
-    "hook": 3,
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "big hands-on moment: the proofread note (find 6, fix 6) is the build; it meets the step count, but nothing he builds stays on screen"
+   ],
+   "change": [],
+   "upgrade": [
+    "When the matching storybook word pictures (docs/art-orders/WS-WORDS-1.md) arrive, show them on the spelling items, so every practice screen has a picture of the word's meaning."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern is shown once with its reason (sound boxes), then Snowline gives the fast repetition as part two."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "The new world-kit scene on the hook and the Who's right? boys, lively feedback, the streak, money pops, the word wall and the Done slips; the middle of the practice screens is still tiles and boxes on cream until the word pictures arrive."
+   },
+   "ready": "Ready for final review"
+  },
+  "g2-words/ws14": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "big hands-on moment: the proofread note (find 6, fix 6) is the build; it meets the step count, but nothing he builds stays on screen"
+   ],
+   "change": [],
+   "upgrade": [
+    "When the matching storybook word pictures (docs/art-orders/WS-WORDS-1.md) arrive, show them on the spelling items, so every practice screen has a picture of the word's meaning."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern is shown once with its reason (sound boxes), then Snowline gives the fast repetition as part two."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "The new world-kit scene on the hook and the Who's right? boys, lively feedback, the streak, money pops, the word wall and the Done slips; the middle of the practice screens is still tiles and boxes on cream until the word pictures arrive."
+   },
+   "ready": "Ready for final review"
+  },
+  "g2-words/ws15": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
     "review": 4,
     "teach": 1,
     "together": 4,
@@ -510,105 +546,22 @@
    "overall": 2,
    "minutes": "about 15",
    "wrong_answers": [
-    "teach3: 'Long o before st or ld? Just o.' and 'o before st or ld says long o' are false for st (cost, lost), and this unit's own toast has oa before st. Keep ld (told, cold, gold); teach most as a word to learn."
+    "teach 3 (music): '/k/ at the end of a long word: c.' uses 'long word' (MISTAKES 9) and is false for attack, unpack, backpack. Say 'At the end of a two-part word, /k/ is often c: music, picnic.'"
    ],
    "missing": [
-    "skill bridge: ws-unit.js never shows cfg.builds, so no boy sees the lesson it builds on (RULES.md NEVER BEND 3: the skill names the lesson it builds on)",
-    "big hands-on moment: the proofread note (find 6, fix 6) counts as the build; it meets the step count, but nothing he builds stays on screen"
+    "big hands-on moment: the proofread note (find 6, fix 6) is the build; it meets the step count, but nothing he builds stays on screen"
    ],
-   "change": [
-    "builds is empty (Unit 6: long o with silent e)."
-   ],
+   "change": [],
    "upgrade": [
-    "When the Word Study world kit (docs/art-orders/WS-KIT-1.md) arrives, put the scene in the middle of the practice and teach screens, not a thumbnail."
+    "When the matching storybook word pictures (docs/art-orders/WS-WORDS-1.md) arrive, show them on the spelling items, so every practice screen has a picture of the word's meaning."
    ],
    "fit": {
     "verdict": "Both",
-    "why": "A spelling pattern needs to be shown once with a reason (sound boxes do it), then the 10 words need fast repetition, which Snowline gives as part two."
+    "why": "A spelling pattern is shown once with its reason (sound boxes), then Snowline gives the fast repetition as part two."
    },
    "appeal": {
     "score": 3,
-    "why": "A real photo on the hook, lively right and wrong answers, the streak, the money pops, the word wall that grows and the Done slips pull him along; the middle of most screens is plain tiles and boxes on cream until the world kit art arrives."
-   },
-   "ready": "Needs work"
-  },
-  "g2-words/ws14": {
-   "scores": {
-    "skill": 2,
-    "hook": 3,
-    "review": 4,
-    "teach": 4,
-    "together": 4,
-    "practice": 3,
-    "big": 3,
-    "mistakes": 4,
-    "mixed": 4,
-    "check": 3,
-    "walkaway": 4,
-    "pictures": 3,
-    "words": 4
-   },
-   "overall": 2,
-   "minutes": "about 15",
-   "wrong_answers": [],
-   "missing": [
-    "skill bridge: ws-unit.js never shows cfg.builds, so no boy sees the lesson it builds on (RULES.md NEVER BEND 3: the skill names the lesson it builds on)",
-    "big hands-on moment: the proofread note (find 6, fix 6) counts as the build; it meets the step count, but nothing he builds stays on screen"
-   ],
-   "change": [
-    "builds is empty (Unit 13).",
-    "Teach 3 says 'a long word' and Who's right says 'a two-part word' for pony: say 'a two-part word' both times."
-   ],
-   "upgrade": [
-    "When the Word Study world kit (docs/art-orders/WS-KIT-1.md) arrives, put the scene in the middle of the practice and teach screens, not a thumbnail."
-   ],
-   "fit": {
-    "verdict": "Both",
-    "why": "A spelling pattern needs to be shown once with a reason (sound boxes do it), then the 10 words need fast repetition, which Snowline gives as part two."
-   },
-   "appeal": {
-    "score": 3,
-    "why": "A real photo on the hook, lively right and wrong answers, the streak, the money pops, the word wall that grows and the Done slips pull him along; the middle of most screens is plain tiles and boxes on cream until the world kit art arrives."
-   },
-   "ready": "Needs work"
-  },
-  "g2-words/ws15": {
-   "scores": {
-    "skill": 2,
-    "hook": 3,
-    "review": 4,
-    "teach": 4,
-    "together": 4,
-    "practice": 3,
-    "big": 3,
-    "mistakes": 4,
-    "mixed": 4,
-    "check": 3,
-    "walkaway": 4,
-    "pictures": 3,
-    "words": 4
-   },
-   "overall": 2,
-   "minutes": "about 15",
-   "wrong_answers": [],
-   "missing": [
-    "skill bridge: ws-unit.js never shows cfg.builds, so no boy sees the lesson it builds on (RULES.md NEVER BEND 3: the skill names the lesson it builds on)",
-    "big hands-on moment: the proofread note (find 6, fix 6) counts as the build; it meets the step count, but nothing he builds stays on screen"
-   ],
-   "change": [
-    "builds is empty (Unit 7: long u with silent e).",
-    "'The rebbe gave us ___ to start.' (cues) is hard to picture; a clearer sentence, such as 'The actors waited for their ___.'"
-   ],
-   "upgrade": [
-    "When the Word Study world kit (docs/art-orders/WS-KIT-1.md) arrives, put the scene in the middle of the practice and teach screens, not a thumbnail."
-   ],
-   "fit": {
-    "verdict": "Both",
-    "why": "A spelling pattern needs to be shown once with a reason (sound boxes do it), then the 10 words need fast repetition, which Snowline gives as part two."
-   },
-   "appeal": {
-    "score": 3,
-    "why": "A real photo on the hook, lively right and wrong answers, the streak, the money pops, the word wall that grows and the Done slips pull him along; the middle of most screens is plain tiles and boxes on cream until the world kit art arrives."
+    "why": "The new world-kit scene on the hook and the Who's right? boys, lively feedback, the streak, money pops, the word wall and the Done slips; the middle of the practice screens is still tiles and boxes on cream until the word pictures arrive."
    },
    "ready": "Needs work"
   }

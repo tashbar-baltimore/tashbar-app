@@ -38,7 +38,7 @@ Written 2026-12-15 05:10 UTC from GitHub (every branch with work not yet on main
 | B6 | **The Case Files** | capitals, punctuation, usage | MOVING, IN (2026-12-15): rebuilt in 2.0, `v2/app/games/case/` (3D Lanternford at dusk, a lantern lit per document, 21 levels = 536 documents from 1.0, the judge, review + reinforce, chapter tests pin the clues); DRAFT, not reviewed. Card `pieces/case-files.md`, branch `claude/v2-case-files` | fresh review; G6 random tapping; the handoff from the writing lessons once they are in 2.0 |
 | B7 | **The Switch Yard** | grammar | QUIET since 12-09, WAITS (art) | same |
 | B8 | **The Harbour Pilot** | number line, decimals | QUIET since 12-14 | sample, chapter 1 |
-| B9 | **Midbar Dash** (kriyah speed) | kriyah | IN 2.0, DRAFT, in rebuild (12-16): `v2/app/games/midbar-dash/`, card `pieces/midbar-dash.md`; review 1: 4/4/3/3/4 | review 1 fixes and a 3D My Camp done; next review 2 (all 5s) |
+| B9 | **Midbar Dash** (kriyah speed) | kriyah | IN 2.0, DRAFT, in rebuild (12-16): `v2/app/games/midbar-dash/`, card `pieces/midbar-dash.md`; review 2: 3/4/3/3/3 | review 2 fixes under way (stars, end card, phone, words); then review 3 (all 5s) |
 | B10 | Game kit (look, voice, checks) | all games | QUIET since 12-08 (`work-game-G-KIT-3`) | only what a game asks for |
 | — | Paused by the HoS: The Star Chart, The Map Tower, The Sky Garden, The Kiddush Kitchen | | PAUSED | nothing |
 | — | Not started: Measurement game, Shapes and graphs game, Fluency game, Balance game | | OPEN | after B4-B8 |
