@@ -1395,12 +1395,13 @@
      },
      {
       "skill": "Stories: what the remainder means",
-      "lesson": "",
+      "lesson": "g4-math/word5",
       "plan": "/g4-math/word5.html",
       "source": "1.0 ladder (4.OA.A.3)",
       "code": "MATH.OPS.L05.05",
       "game": "The Builders' Yard (level to come)",
-      "family": "2. Place value and facts"
+      "family": "2. Place value and facts",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Factors, multiples, prime and composite",
