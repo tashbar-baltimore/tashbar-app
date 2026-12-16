@@ -7,6 +7,11 @@
 - **Engine:** `v2/app/grammar/gr-unit.js` (one maker for every grammar lesson) + one data file per lesson (`g2-1.js` ...). Method: code and rules (SYSTEM.md section 2): say the rule, light up the parts of a real sentence, practice with feedback, build sentences by hand (new kind `wbuild`). Our own sentences, Shmuli and Eli's family (her rule: never the books' sentences).
 - **Pictures:** only from `art/` (the Grade 1 sukkah storybook pages and the cast). No new art ordered yet.
 
+## Level split (2026-12-16, PROMPT-V4)
+- **3L** (session_011aBuQseg82vDqJgzpzMs2u): Level 2 (`g2-*`), and the shared maker `gr-unit.js` (others ask 3L in this card for maker changes, or add a small, backward-safe option and say so here).
+- **3L2** (session_01BjE2DdT899YcWXEPcMi1ob): Level 3 (`g3-*`), her Grade 3 book order. HANDOFF `docs/v2-all/pieces/grammar-3L2-HANDOFF.md`.
+- **3L3** (when taken): Level 4 (`g4-*`), then Level 5.
+
 ## Lessons
 | # | Skill | Code | Page | Status |
 |---|---|---|---|---|
