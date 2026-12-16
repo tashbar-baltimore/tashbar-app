@@ -63,3 +63,4 @@ Every point of re-review 2 is fixed, and the new world-kit pictures pass the pic
 - Not wrong, but worth doing: the ws4-ws7 sort hints say "Silent e at the end? Then a says its name". Add "most often" or name the heart words that break it (have, give, come).
 The rules that held: ck, ll and dge after a short vowel; c before e; ai/oa/ow/y with "often".
 - Picture check 2026-12-16 09:07 UTC: nothing new since 05:34 (quiet check 1). WS-WORDS-1 still open: 116 of 152 to come.
+- Picture check 2026-12-16 12:09 UTC: nothing new (quiet check 2). WS-WORDS-1 still open: 116 of 152 to come.
