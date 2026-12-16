@@ -130,3 +130,11 @@ File `docs/v2-gallery/reviews/g3-math-b2.json`. All five play to Done at 1366 an
   2. est1, est2, word3: put one item of today's skill in the mixed review.
   3. est2 `reas()`/`again()`: wrong answers at least 300 from the estimate, and teach3 says when to count again.
 - Also: div1 Bus 3 says "every fair way" but shows 3 of 5 (Done slip "3 fair ways"); div2 `inside()` and word3's one-word sign clues let him answer by spotting (MISTAKES 7b); big moments are 4 steps (aim 5).
+
+## Review MATH-G3 part 3: frac3a-frac3e (2026-12-16, session_01RmCu9rb9hRMJGVfU21fVTS from seat 2G2)
+File `docs/v2-gallery/reviews/g3-math-b3.json`. All five play to Done at 1366 and 390 with misses, 0 fails. **No wrong answers.**
+- **All five Needs work for one reason (mixed 2):** no mixed review has an item of today's skill (MISTAKES 7). Fix it once: one item of today's skill in each.
+- **The 3 changes that matter most:**
+  1. Each mixed review: one item of today's skill (frac3a a mark on the line, 3b an equal fraction, 3c wholes, 3d a compare, 3e name the shaded part).
+  2. The plain yes/no and 3-choice picks in practice (3b `same()`, 3c `one()`, 3e `name()`/`fair()`): he shades or builds first, then answers.
+  3. frac3d: "=" is never the right sign; add one equal pair. Big moments in 3b and 3e are 4 steps (aim 5).
