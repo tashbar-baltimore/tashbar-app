@@ -21,6 +21,7 @@
   PV.nm = function (i, k) { return k + ' ' + PV.NAME[i][k === 1 ? 0 : 1]; };
   /* big numbers (Grades 3-5): place names to the millions, numbers with commas, the value of each place */
   PV.PLACES7 = ['millions', 'hundred thousands', 'ten thousands', 'thousands', 'hundreds', 'tens', 'ones'];
+  PV.PLACES10 = ['billions', 'hundred millions', 'ten millions'].concat(PV.PLACES7);   /* Grade 5: to the billions */
   PV.fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
   PV.wordsL = function (n) {   /* number words to 999,999 */
     var th = Math.floor(n / 1000), r = n % 1000, w = [];
@@ -62,10 +63,16 @@
 
   /* THE PLACE CHART + KEYPAD: digits fill from the left; tap a place to fix it. */
   PV.chart = function (host, places, onCheck, o) {
-    o = o || {}; var names = places === 2 ? ['tens', 'ones'] : places > 3 ? PV.PLACES7.slice(7 - places) : PV.PLACE, d = [], cur = 0;
+    o = o || {}; var names = places === 2 ? ['tens', 'ones'] : places > 3 ? PV.PLACES10.slice(10 - places) : PV.PLACE, d = [], cur = 0;
     for (var i = 0; i < places; i++) d.push('');
     var draw = function () {
-      host.innerHTML = '<div class="chartwrap"><div class="chart' + (places > 3 ? ' bigc' : '') + '">' + names.map(function (n, i) { return (places > 3 && i && (places - i) % 3 === 0 ? '<span class="comma">,</span>' : '') + '<div class="pl' + (i === cur ? ' cur' : '') + (o.lit === i ? ' lit' : '') + '" data-pl="' + i + '"><small>' + n + '</small><b>' + d[i] + '</b></div>'; }).join('') + '</div>' +
+      var cell = function (n, i) { return '<div class="pl' + (i === cur ? ' cur' : '') + (o.lit === i ? ' lit' : '') + '" data-pl="' + i + '"><small>' + n + '</small><b>' + d[i] + '</b></div>'; };
+      var body = places > 7 ? (function () {   /* 8-10 places (Grade 5): grouped by period, each with its name over H T O, so ten places fit a phone */
+        var out = '', per = ['ones', 'thousands', 'millions', 'billions'], start = 0, first = places % 3 || 3;
+        for (var g = 0; start < places; g++) { var len = g ? 3 : first, cells = ''; for (var i = start; i < start + len; i++) cells += cell(['O', 'T', 'H'][places - 1 - i - 3 * Math.floor((places - 1 - i) / 3)], i);
+          out += (start ? '<span class="comma">,</span>' : '') + '<div class="per"><small class="pn">' + per[Math.floor((places - 1 - start) / 3)] + '</small><div class="pcs">' + cells + '</div></div>'; start += len; }
+        return out; })() : names.map(function (n, i) { return (places > 3 && i && (places - i) % 3 === 0 ? '<span class="comma">,</span>' : '') + cell(n, i); }).join('');
+      host.innerHTML = '<div class="chartwrap"><div class="chart' + (places > 7 ? ' c10' : places > 3 ? ' bigc' : '') + '">' + body + '</div>' +
         '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button data-k="' + k + '">' + k + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">Check</button></div></div>';
       $$('[data-pl]', host).forEach(function (p) { p.onclick = function () { cur = +p.dataset.pl; d[cur] = ''; draw(); }; });
       $$('[data-k]', host).forEach(function (b) { b.onclick = function () {
@@ -195,7 +202,7 @@
   PV.whyCmp = function (a, b) {
     if (a > 999 || b > 999) { var A = String(a), B = String(b), sg2 = a > b ? '&gt;' : a < b ? '&lt;' : '=';
       if (A.length !== B.length) return PV.big(a > b ? a : b) + ' has more digits, so it is bigger. <b>' + PV.big(a) + ' ' + sg2 + ' ' + PV.big(b) + '</b>.';
-      for (var q = 0; q < A.length; q++) if (A[q] !== B[q]) return 'Same until the ' + PV.PLACES7[7 - A.length + q] + ': ' + Math.max(+A[q], +B[q]) + ' is more than ' + Math.min(+A[q], +B[q]) + '. <b>' + PV.big(a) + ' ' + sg2 + ' ' + PV.big(b) + '</b>.';
+      for (var q = 0; q < A.length; q++) if (A[q] !== B[q]) return 'Same until the ' + PV.PLACES10[10 - A.length + q] + ': ' + Math.max(+A[q], +B[q]) + ' is more than ' + Math.min(+A[q], +B[q]) + '. <b>' + PV.big(a) + ' ' + sg2 + ' ' + PV.big(b) + '</b>.';
       return 'Every place is the same. <b>' + PV.big(a) + ' = ' + PV.big(b) + '</b>.'; }
     var x = PV.hto(a), y = PV.hto(b), sg = a > b ? '&gt;' : a < b ? '&lt;' : '=';
     for (var i = 0; i < 3; i++) if (x[i] !== y[i]) return (i ? 'The ' + PV.PLACE.slice(0, i).join(' and ') + ' are the same. ' : '') + 'Look at the ' + PV.PLACE[i] + ': ' + Math.max(x[i], y[i]) + ' is more than ' + Math.min(x[i], y[i]) + '. So <b>' + a + ' ' + sg + ' ' + b + '</b>.';
@@ -1195,7 +1202,7 @@
     if (it.kind === 'digits') {   /* tap the digit that is worth it.worth */
       var ds = String(it.num).split('');
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="digits' + (ds.length > 3 ? ' bigd' : '') + '">' + ds.map(function (c, i) { return '<button class="dg" data-d="' + i + '">' + c + '</button>'; }).join('') + '</div>' +
-        '<div class="digits lab">' + (ds.length > 3 ? PV.PLACES7.slice(7 - ds.length) : PV.PLACE.slice(3 - ds.length)).map(function (p) { return '<span>' + p + '</span>'; }).join('') + '</div>');
+        '<div class="digits lab">' + (ds.length > 3 ? PV.PLACES10.slice(10 - ds.length) : PV.PLACE.slice(3 - ds.length)).map(function (p) { return '<span>' + p + '</span>'; }).join('') + '</div>');
       $$('[data-d]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.d, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
       return;
     }

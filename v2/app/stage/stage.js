@@ -27,7 +27,7 @@
       } catch (e) {}
     },
     speak: function (t) {
-      t = String(t || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      t = String(t || '').replace(/<sup>(\d+)<\/sup>/g, ' to the power of $1').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
       S.lastSpoken = t;
       if (S.mute || !window.speechSynthesis || !t) return;
       try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.rate = 0.92;
@@ -53,7 +53,7 @@
       var m = document.getElementById('st-mute'); if (m) m.onclick = function () { S.mute = !S.mute; if (S.mute && window.speechSynthesis) speechSynthesis.cancel(); S.redraw(); };
       var b = document.querySelector('.st-say'); if (b) b.onclick = function () { S.speak(b.dataset.say || ''); };
     },
-    say: function (html) { return '<div class="st-cmd"><h1>' + html + '</h1><button class="st-say" data-say="' + String(html).replace(/<[^>]+>/g, '').replace(/"/g, '&quot;') + '" aria-label="Hear it again">🔊</button></div>'; },
+    say: function (html) { return '<div class="st-cmd"><h1>' + html + '</h1><button class="st-say" data-say="' + String(html).replace(/<sup>(\d+)<\/sup>/g, ' to the power of $1').replace(/<[^>]+>/g, '').replace(/"/g, '&quot;') + '" aria-label="Hear it again">🔊</button></div>'; },
     item: function () { S.paid = false; S.miss = false; S.fresh = false; S.items++; },
     quiet: function (on) { S.silent = !!on; },
     burst: function (el) {

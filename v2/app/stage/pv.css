@@ -365,3 +365,6 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .lrow span.on{background:#fff3c4;border-radius:8px}
 @media (max-width:600px){.ldiv{font-size:26px}.lrow span{width:30px}.lrow .ll{width:52px}}
 .lrow .ll{white-space:nowrap}.ldd .ll{border-right:4px solid #3550a0;border-radius:0 0 12px 0}
+/* the 10-place chart (Grade 5, to the billions): periods with H T O */
+.chart.c10{gap:4px;align-items:flex-end}.chart.c10 .per{display:flex;flex-direction:column;align-items:center;gap:2px}.chart.c10 .pn{font-size:12px;font-weight:800;color:#7a5a2e;text-transform:uppercase;letter-spacing:.04em}.chart.c10 .pcs{display:flex;gap:4px}.chart.c10 .pl small{font-size:12px;min-height:0;width:auto;text-align:center}.chart.c10 .pl b{width:46px;height:62px;font-size:34px;border-radius:10px}.chart.c10 .comma{font-size:36px;font-weight:800;color:#7a5a2e;align-self:flex-end;padding-bottom:4px}
+@media (max-width:700px){.chart.c10{gap:2px}.chart.c10 .pcs{gap:2px}.chart.c10 .pl b{width:27px;height:44px;font-size:22px;border-radius:7px}.chart.c10 .pn{font-size:9px}.chart.c10 .pl small{font-size:10px}.chart.c10 .comma{font-size:22px;padding-bottom:2px}}
