@@ -2,7 +2,7 @@
    1. The bank: 19 levels in ladder order (A1..A6 The Little Yard, Level 1; B1..J4), every item's key is judged right and a wrong load wrong, every item has its order,
       a WHY, a "How to do it", and choices that hold the key; the item on the page never holds its key.
    2. The page: builds v2/, plays a run of B1 at 1366x768 with 2 misses on purpose and the first 4 orders of C2 at 390x844.
-      Checks: no page errors; a miss shows the WHY card with "Remember"; the run ends on its end card; one pay (preview) per first-try
+      Checks: no page errors; a miss on a load shows itself on the wagon (RULES 15: extra pieces tumble off, missing ones glow) with one short line, no paragraph; the run ends on its end card; one pay (preview) per first-try
       right order; no order twice in a run (re-asks aside); nothing wider than the screen.
    Run alone: node v2/tests/yard.js. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
@@ -42,7 +42,7 @@ module.exports = async function (browser) {
     const tag = w + 'x' + h + ' ' + lv;
     try {
       await pg.goto('http://v2.test/games/yard/index.html?lv=' + lv); await pg.waitForFunction(() => window.__yard, null, { timeout: 60000 });
-      let missed = 0, sent = 0, sawWhy = false, keyOnPage = false; const seen = {}; let twice = false;
+      let missed = 0, sent = 0, sawWhy = false, seenMiss = false, keyOnPage = false; const seen = {}; let twice = false;
       for (let k = 0; k < orders; k++) {
         await pg.waitForFunction(() => { const s = window.__yard.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
         const s = await pg.evaluate(() => { const s = window.__yard.state(); return { R: !!s.R, cur: s.cur, again: /Again/.test((document.querySelector('.yd-qt small') || {}).textContent || '') }; });
@@ -54,13 +54,20 @@ module.exports = async function (browser) {
         if (m) missed++; sent++;
         const seq0 = await pg.evaluate(() => window.__yard.state().seq);
         await pg.evaluate(v => window.__yard.send(v), v);
-        if (m) { await pg.waitForSelector('#gotit', { timeout: 30000 }); sawWhy = sawWhy || /Remember/.test(await pg.textContent('#why')); await pg.click('#gotit'); }
+        if (m) { await pg.waitForSelector('#gotit', { timeout: 30000 });
+          const load = /build|place|join|jump|part|hop/.test(s.cur.op), txt = (await pg.textContent('#why')).replace('Got it', '').trim();
+          if (load) { await pg.waitForTimeout(3500); const fx = await pg.evaluate(() => window.__yard.W.missFx());
+            if (!(fx.ghosts + fx.extras)) out.fails.push('Yard ' + tag + ': a wrong load (' + s.cur.lv + ') shows no ghost and no extra piece');
+            else if (fx.fallen < fx.extras) out.fails.push('Yard ' + tag + ': extra pieces did not fall off (' + fx.fallen + ' of ' + fx.extras + ')');
+            if (txt.split(/\s+/).length > 10 || /Remember/.test(txt)) out.fails.push('Yard ' + tag + ': the miss line is more than one short line: ' + txt.slice(0, 80));
+            if (!seenMiss && process.env.YARD_SHOT) await pg.screenshot({ path: process.env.YARD_SHOT + '-' + w + '-miss.png' }); }
+          seenMiss = true; sawWhy = sawWhy || !!txt; await pg.click('#gotit'); }
         else await pg.waitForFunction(q => !window.__yard.state().R || window.__yard.state().seq !== q, seq0, { timeout: 60000 });
       }
       if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) out.fails.push('Yard ' + tag + ': wider than the screen');
       if (keyOnPage) out.fails.push('Yard ' + tag + ': the item on the page holds its key');
       if (twice) out.fails.push('Yard ' + tag + ': the same order came twice in one run');
-      if (miss.length && !sawWhy) out.fails.push('Yard ' + tag + ': no WHY card with "Remember" after a miss');
+      if (miss.length && !sawWhy) out.fails.push('Yard ' + tag + ': nothing shown after a miss');
       if (orders >= 30) {
         await pg.waitForSelector('.yd-endcard', { timeout: 60000 }).catch(() => {});
         if (!await pg.$('.yd-endcard')) out.fails.push('Yard ' + tag + ': the run did not reach its end card');
@@ -129,6 +136,7 @@ module.exports = async function (browser) {
   await taps('J3', 3); await taps('E2', 2); await taps('C1', 3); await taps('E1', 3); await taps('J4', 3); await taps('A4', 3); await taps('A1', 4); await taps('A5', 2); await taps('A3', 2); await taps('A2', 2); await taps('A6', 3);
   await play(1366, 768, 'B1', 30, [2, 9]);
   await play(390, 844, 'C2', 4, [1]);
+  await play(390, 844, 'J1', 3, [0]);
   return out;
 };
 if (require.main === module) (async () => {
