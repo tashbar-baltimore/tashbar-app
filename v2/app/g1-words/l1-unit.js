@@ -32,7 +32,7 @@
     kite: '/pics/kabc-pic-kite.webp', pipe: '/pics/ws-w-pipe.webp', mice: '/pics/ws-w-mice.webp', ice: '/pics/ws-w-ice.webp', bike: '/pics/bicycle-at-rack.webp', slide: '/pics/empty-playground-slides.webp', dime: '/pics/g2m-coin-dime.webp',
     cone: '/pics/ws-w-cone.webp', rope: '/pics/ws-w-rope.webp', cube: '/pics/px-cube.webp', bee: '/pics/kabc-pic-bee.webp', tree: '/pics/kabc-pic-tree.webp', leaf: '/pics/px-leaf.webp', peach: '/pics/px-peach.webp',
     eagle: '/pics/bald-eagle-head-side.webp', boat: '/pics/kabc-pic-boat.webp', goat: '/pics/kabc-pic-goat.webp', coat: '/pics/px-coat.webp', toast: '/pics/px-toast.webp', light: '/pics/px-light.webp',
-    spider: '/pics/garden-spider.webp', car: '/pics/kabc-pic-car.webp', star: '/pics/kabc-pic-star.webp', scarf: '/pics/knitted-striped-scarf.webp', torch: '/pics/px-torch.webp', fort: '/pics/px-fort.webp',
+    spider: '/pics/garden-spider.webp', car: '/pics/kabc-pic-car.webp', star: '/pics/kabc-pic-star.webp', scarf: '/pics/knitted-striped-scarf.webp', torch: '/pics/px-torch.webp', fort: '/pics/px-fort.webp', horse: '/pics/horses-grazing-one-and-many.webp', cow: '/pics/brown-white-cow-field.webp', owl: '/pics/barn-owl.webp', cloud: '/pics/ws-w-cloud.webp', mouse: '/pics/kabc-pic-mouse.webp', coin: '/pics/ws-w-coin.webp',
     sheep: '/pics/sheep-close-up.webp', shoe: '/pics/brown-suede-lace-up-shoe.webp', chess: '/pics/chess-pieces-on-board.webp', chicks: '/pics/yellow-chicks-eggshells.webp',
     truck: '/pics/kabc-pic-truck.webp', tub: '/pics/ws-w-tub.webp', hut: '/pics/ws-w-hut.webp', cub: '/pics/ws-w-cub.webp', plum: '/pics/ws-w-plum.webp', umbrella: '/pics/kabc-pic-umbrella.webp'
   };
@@ -61,10 +61,12 @@
     ['night', 'light'], ['far', 'car', 'star'], ['porch', 'torch'], ['sort', 'fort']];
   /* sound units: two or three letters that say one sound are one unit (sh, th, ch, tch, wh, ph, ck, ng, igh, ee, ea, oa, ow, ar, or, and a doubled letter) */
   var TEAMS = ['tch', 'igh', 'sh', 'th', 'ch', 'wh', 'ph', 'ck', 'ng', 'ee', 'ea', 'oa', 'ow', 'ar', 'or'];
-  var seg = function (w) { var o = [], i = 0; while (i < w.length) { var t = null; TEAMS.forEach(function (x) { if (!t && w.substr(i, x.length) === x) t = x; });
+  /* letter teams one unit adds for itself (cfg.teams, e.g. ou, oi, oy in Unit 16), so earlier units' words split as before */
+  var TEAMS_X = [];
+  var seg = function (w) { var o = [], i = 0; while (i < w.length) { var t = null; TEAMS.concat(TEAMS_X).forEach(function (x) { if (!t && w.substr(i, x.length) === x) t = x; });
     if (!t && !/[aeiou]/.test(w[i]) && w[i] === w[i + 1]) t = w[i] + w[i]; t = t || w[i]; o.push(t); i += t.length; } return o; };
   /* two spellings of one sound: never a right tile and a decoy together (c/k, ph/f, tch/ch, wh/w) */
-  var TWIN = [['c', 'k'], ['ck', 'k'], ['ck', 'c'], ['ph', 'f'], ['tch', 'ch'], ['wh', 'w'], ['ee', 'ea'], ['oa', 'ow'], ['igh', 'y']];
+  var TWIN = [['c', 'k'], ['ck', 'k'], ['ck', 'c'], ['ph', 'f'], ['tch', 'ch'], ['wh', 'w'], ['ee', 'ea'], ['oa', 'ow'], ['igh', 'y'], ['ou', 'ow'], ['oi', 'oy']];
   var twins = function (a, b) { return TWIN.some(function (t) { return (t[0] === a && t[1] === b) || (t[0] === b && t[1] === a); }); };
   /* how a word changes into the next in a chain: one unit changed, added or taken away; null if more */
   var udiff = function (a, b) { var x = seg(a), y = seg(b), k;
@@ -93,6 +95,7 @@
   var CONS = 'bcdfghjklmnprstvwz'.split('');
 
   window.L1U = function (C) {
+    TEAMS_X = C.teams || [];
     var V = C.v || '', KNOWN = (C.known || []).concat(V && (C.known || []).indexOf(V) < 0 ? [V] : []), WORDS = C.words, SENT = C.SENT || {}, P = C.pat || null;
     /* P (Units 6 on): a spelling pattern, not one short vowel. P.test = today's words; P.sort = two picture piles [[label, words], ...] (the first is today's);
        P.near = decoy tiles; P.at(units) = which sound a "missing sound" question asks; P.ls = [short, long] labels (or one pair per vowel) and P.isLong (regex) for the long-vowel units (a listen-and-tap); P.read = words he reads; P.other = words with another pattern */
@@ -134,7 +137,10 @@
     var binText = function (v) { return P ? P.sort[v][0] : v === '-' ? 'not ' + V : NAMES[v]; };
     var binName = function (v) { return P ? P.sort[v][0] : v === '-' ? 'not ' + V : '<span class="l1bin"><img src="' + src(VOW[v].key) + '" alt="">' + NAMES[v] + '</span>'; };
     var binWords = function (v) { if (P) return P.sort[v][1]; if (v !== '-') return VOW[v].words; var o = []; 'aioeu'.split('').forEach(function (x) { if (x !== V) o = o.concat(VOW[x].words); }); return o; };
-    var picSort = function (n, say) {
+    /* P.sorts (optional): more than one pair of piles, [[label, words], [label, words], sortSay, findSay]; each sort or find draws one */
+    if (P && P.sorts) { P.sorts.unshift([P.sort[0], P.sort[1], P.sortSay, P.findSay]); }
+    var drawSort = function () { if (!P || !P.sorts) return; var s = P.sorts[Math.floor(Math.random() * P.sorts.length)]; P.sort = [s[0], s[1]]; P.sortSay = s[2]; P.findSay = s[3]; };
+    var picSort = function (n, say) { drawSort();
       var per = Math.ceil(n / BINS.length), cs = [];
       BINS.forEach(function (v, b) { shuffle(binWords(v)).slice(0, per).forEach(function (w) { cs.push([w, b]); }); });
       cs = shuffle(cs).slice(0, n);
@@ -145,7 +151,7 @@
     };
     /* tap the pictures with today's sound: two that have it, two that do not */
     var findSound = function (say) {
-      if (P) { var py = shuffle(P.sort[0][1]).slice(0, 2), pn = shuffle(P.sort[1][1]).slice(0, 2);
+      if (P) { drawSort(); var py = shuffle(P.sort[0][1]).slice(0, 2), pn = shuffle(P.sort[1][1]).slice(0, 2);
         return { kind: 'findall', say: say || P.findSay, show: '<p class="spsent">Tap a picture to hear it. Then Check.</p>', cards: shuffle(py.concat(pn)).map(card), find: py.map(card),
           why: P.sort[0][0] + ': <b>' + py.join(', ') + '</b>.', short: P.findSay, ansText: py.join(', ') }; }
       var yes = shuffle(VOW[V].words).slice(0, 2), no = shuffle(binWords('-').filter(function (w) { return vowOf(w) !== V; })).slice(0, 2);
@@ -154,7 +160,7 @@
     };
     /* rhyme: two pictures that rhyme with the word, two that do not (same first sound or same vowel, never the same ending) */
     /* families with today's vowel (and picture words for at least two rhymes); Unit 1 uses only short a */
-    var SAFEU = P ? SAFE.concat(P.sort[0][1], P.sort[1][1]).filter(function (w, k, a) { return a.indexOf(w) === k; }) : SAFE;
+    var SAFEU = P ? SAFE.concat.apply(SAFE, (P.sorts || [P.sort]).map(function (x) { return x[0][1].concat(x[1][1]); })).filter(function (w, k, a) { return a.indexOf(w) === k; }) : SAFE;
     var famPics = function (f) { return f.slice(1).filter(function (w) { return PIC[w] && SAFEU.indexOf(w) >= 0; }); };
     /* today's vowel first; the families of vowels taught before join in (review), so no rhyme comes back again and again */
     var RHY = RIME.filter(function (f) { return famPics(f).length >= 1 && (P ? famPics(f).some(function (w) { return P.sort[0][1].indexOf(w) >= 0; }) : f[0].indexOf(V) >= 0); }),

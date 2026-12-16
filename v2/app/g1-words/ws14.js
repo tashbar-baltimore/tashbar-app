@@ -13,7 +13,7 @@ SENT: {
  light: 'Turn on the ___.', right: 'Turn ___ at the corner.', might: 'It ___ rain today.', tight: 'My shoe is too ___.'
 },
 pat: { test: /igh|^[^aeiou]+y$/, isLong: /igh|y$|i[^aeiou]e$/, ls: ['short i, like pin', 'long i, like kite'],
- sort: [['long i, like kite', ['kite', 'pipe', 'ice', 'bike', 'spider']], ['short i, like pin', ['pin', 'fish', 'chicks', 'ink']]],
+ sort: [['long i, like kite', ['kite', 'pipe', 'ice', 'bike', 'spider', 'light']], ['short i, like pin', ['pin', 'fish', 'chicks', 'ink']]],
  findSay: 'Tap the pictures with long i.', sortSay: 'Sort: long i or short i?',
  near: ['t', 'n', 'l', 'r', 'f', 's', 'k', 'd'],
  other: ['pin', 'kit', 'hid', 'rid', 'fin', 'bit', 'dim', 'rip'],
