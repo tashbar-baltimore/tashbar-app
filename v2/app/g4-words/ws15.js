@@ -8,9 +8,9 @@ id: 'g4-ws15', skill: 'I can spell compound words.', builds: 'Unit 6: prefixes (
 say: { fishbowl: 'fish + bowl, keep both whole', campfire: 'camp + fire, keep both whole', railroad: 'rail + road, keep both whole', bedroom: 'bed + room, keep both whole', yourself: 'your + self, keep both whole', lookout: 'look + out, keep both whole', overhead: 'over + head, keep both whole',
  snowstorm: 'snow + storm, keep both whole', blindfold: 'blind + fold, keep both whole', overdo: 'over + do, keep both whole', overnight: 'over + night, keep both whole', overcoat: 'over + coat, keep both whole' , thumbs: 'th · u · m · s (b is silent)', everyone: 'ev · er · y · one' },
 groups: [
- { bin: 'over + a word', tap: 'over at the start', words: ['overhead', 'overdo', 'overnight', 'overcoat'] },
- { bin: 'two things', tap: 'two things joined', words: ['campfire', 'railroad', 'snowstorm', 'fishbowl', 'bedroom'] },
- { bin: '+ out, self, fold', tap: 'out, self or fold', words: ['lookout', 'yourself', 'blindfold'] }
+ { bin: 'a thing', tap: 'a thing', tapSay: 'Tap the words that name a thing.', words: ['campfire', 'fishbowl', 'overcoat', 'blindfold', 'snowstorm'] },
+ { bin: 'a place', tap: 'a place', tapSay: 'Tap the words that name a place.', words: ['bedroom', 'railroad', 'lookout'] },
+ { bin: 'tells when, where or how', tap: 'when, where or how', tapSay: 'Tap words that tell when, where, how.', words: ['overhead', 'overnight', 'yourself'] }
 ],
 SENT: {
  overhead: 'A plane flew ___.', overdo: 'Don’t ___ it, or you’ll get tired.', overnight: 'We stayed ___ at Bubby’s house.', overcoat: 'Wear your warm ___ in the snow.',
@@ -21,8 +21,8 @@ CLUE: { overhead: 'up above your head', overdo: 'to do too much', lookout: 'a hi
 RHY: [ ['goal', ['fishbowl', 'roll'], ['ball', 'bedroom']], ['red', ['overhead', 'bed'], ['road', 'lookout']], ['zoom', ['bedroom', 'broom'], ['zoo', 'campfire']], ['toad', ['railroad', 'load'], ['tide', 'overdo']], ['shout', ['lookout', 'about'], ['short', 'yourself']] ],
 warm: [ ['babies', 'The babies slept.'], ['boxes', 'Stack the boxes.'] ],
 review: [ ['bridge', 'Walk over the bridge.'], ['thumbs', 'He gave two thumbs up.'] ],
-heart: [ ['something', 'I found something good.'], ['everyone', 'Everyone came to shul.'], ['without', 'Don’t go without me.'] ],
-sortSay: 'Sort the compound words.', sortHint: 'over? Two things? out, self or fold?',
+heart: [ ['something', 'I found something good.'], ['everyone', 'Everyone came to shul.'], ['answer', 'Raise your hand to answer.'] ],
+sortSay: 'Sort by what the word means.', sortHint: 'A thing? A place? Or when, where, how?',
 hook: { label: 'The campfire', title: 'The boys sang at the <em>campfire</em>.', pic: '/pics/read-flu-campfire-niggun.webp', alt: 'Camp boys singing a quiet niggun around a campfire at night by a lake',
  lines: ['Stars shone <b>overhead</b>.', 'camp + fire = campfire. over + head = overhead.', 'Two small words make one big word.'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Feed the fish in the ___.</p>', opts: ['fishbowl', 'fishbol'], right: 0, n: 'fishbowl',

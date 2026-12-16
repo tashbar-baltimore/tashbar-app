@@ -22,7 +22,7 @@ CLUE: { patriot: 'someone who loves his country', meander: 'to wander, winding b
 RHY: [ ['riot', ['quiet', 'diet'], ['ride', 'fluid']], ['trial', ['dial', 'vial'], ['trail', 'meteor']], ['fuel', ['jewel', 'duel'], ['fool', 'piano']] ],
 warm: [ ['recent', 'This is my most recent test.'], ['closet', 'Hang your coat in the closet.'] ],
 review: [ ['minus', 'Nine minus four is five.'], ['situation', 'Stay calm in a hard situation.'] ],
-heart: [ ['variety', 'The store has a variety of fruit.'], ['create', 'Let’s create a new game.'], ['lion', 'A lion roars.'] ],
+heart: [ ['ocean', 'The ocean is deep.'], ['sugar', 'Tea with sugar, please.'], ['island', 'We sailed to an island.'] ],
 sortSay: 'Sort by the two vowels side by side.', sortHint: 'Find the two vowels side by side.',
 hook: { label: 'The radio', title: 'The ranger spoke on his <em>radio</em>.', pic: '/pics/core-c45-b2-ch8-wide.webp', alt: 'A ranger arrives with his radio while a search dog greets a boy',
  lines: ['ra · di · o. Clap it: three parts!', 'The i and the o sit side by side.', 'But each one says its own sound. Split them!'] },

@@ -10,10 +10,11 @@ say: { rattlers: 'rattler + s', fangs: 'fang + s', rodeos: 'rodeo + s (a vowel b
  mangoes: 'mango + es', brought: 'b · r · ough · t (ough says /aw/)', counter: 'coun · ter', coil: 'c · oi · l', clause: 'c · l · au · s · e', sprouts: 'sprout + s' },
 groups: [
  { blank: 's$', bin: 'just s', tap: 'just s added', tapSay: 'Tap words where only s was added.', words: ['rattlers', 'fangs', 'rodeos', 'reptiles', 'surroundings', 'beliefs'] },
- { blank: 'es$', bin: 'just es', tap: 'just es added', tapSay: 'Tap words where only es was added.', words: ['potatoes', 'taxes', 'batches', 'lashes', 'losses', 'notches', 'zeroes'] },
+ { blank: 'es$', bin: 'just es', tap: 'just es added', tapSay: 'Tap words where only es was added.', words: ['potatoes', 'taxes', 'batches', 'lashes', 'losses', 'notches', 'heroes'] },
  { blank: 'ies$', bin: 'y to i, add es', tap: 'y changed to i', words: ['countries', 'liberties', 'difficulties', 'abilities', 'identities', 'possibilities', 'eddies'] }
 ],
 SENT: {
+ heroes: 'The firemen were real ___.',
  rattlers: 'Rattlesnakes are also called ___.', fangs: 'The snake showed its sharp ___.', rodeos: 'Cowboys ride horses at ___.', reptiles: 'Snakes and lizards are ___.', surroundings: 'Look around at your new ___.', beliefs: 'We hold our ___ strongly.',
  potatoes: 'Ima peeled ___ for the kugel.', taxes: 'People pay ___ to the government.', batches: 'We baked three ___ of cookies.', lashes: 'Your eye ___ keep dust out.', losses: 'The team had two wins and three ___.', notches: 'He cut three ___ in the stick.', zeroes: 'One million has six ___.',
  countries: 'Many ___ have their own flag.', liberties: 'The Bill of Rights protects our ___.', difficulties: 'He worked hard through his ___.', abilities: 'Reading and drawing are two of his ___.', identities: 'The spies hid their real ___.', possibilities: 'There are many ___ for what to do on the trip.', eddies: 'Leaves spun in the ___ of the stream.'

@@ -6,8 +6,8 @@
    No action word here has the same past form (cut, put, shut, set, let, hit), so every command / fragment card has one answer.
    Builds on: Lesson 3 (capitals and end marks) and Lesson 1 (fragments). Engine: gr-unit.js. Story: Shmuli's cake (g1-cake pages). Seat 3L2. */
 var B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
-var K3 = ['a statement', 'a question', 'a command'], CF = ['a command (do it now)', 'a fragment (no who)'], CF2 = ['Command', 'Fragment'], SC = ['Statement (tells)', 'Command (tells you to do)'],
-  MS = ['Who or what (the subject)', 'What happened (predicate)'];
+var K3 = ['a statement', 'a question', 'a command'], CF = ['a command (do it now)', 'a fragment (no who)', 'a question (it asks)'], CF2 = ['Command', 'Fragment'], SC = ['Statement (tells)', 'Command (tells you to do)'],
+  MS = ['Who or what (the subject)', 'What happened (predicate)'], MS3 = ['Who or what (the subject)', 'What happened (predicate)', 'Nothing: it is whole'];
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, tell = function (s) { return '<p class="spsent">' + s + '</p>'; };
 var BC = 'Build the command.', PO = 'Make it polite. Build the command.';
 GRU({
@@ -16,13 +16,14 @@ GRU({
   skill: 'I can write commands and find the hidden you.',
   builds: 'Level 3, Lesson 3: capitals and end marks',
   photos: [['/pics/g1-cake-p2.webp', 'Shmuli stirs the batter while Abba slides a pan into the oven'], ['/pics/g1-cake-p4.webp', 'Hop leaps toward the cake as Shmuli and Abba look on'], ['/pics/g1-cake-p6.webp', 'Shmuli throws up his arms at the flat cake while Abba laughs']],
-  hook: { label: 'Catch Hop!', title: 'Hop is jumping at the cake!',
+  hook: { label: 'Catch Hop!', title: 'Do it <em>now</em>!',
     pic: '/pics/g1-cake-p4.webp', alt: 'Hop leaps through the air toward the cake as Shmuli and Abba look on',
+    pair: [{ text: '<b>Hop jumps.</b>' }, { text: '<b>Catch Hop.</b>' }], point: 'Hop jumps. tells what Hop does. Catch Hop. tells you to do something: a command.',
     lines: ['Abba calls out: <b>Catch Hop.</b>', 'Who should catch him? <b>You!</b>', 'Today: commands.'] },
   hookb: P('What does this line do?', sh('Catch Hop.'), ['It tells someone to do something.', 'It asks a question.', 'It tells us what Hop did in the bakery.'], 0, '<b>Catch Hop.</b> tells someone to do something. It is a command.', { pay: 'You got it!' }),
   warm: [
     P('Which line is written right?', '', ['Did eli see Hop?', 'Did Eli see Hop?', 'did Eli see Hop?'], 1, 'Capital start, capital names, and it asks: <b>Did Eli see Hop?</b>'),
-    P('Which end mark does it need?', sh('Shmuli and I ran to the door'), ['.', '?'], 0, 'It tells. It needs a period.')
+    P('Which end mark does it need?', sh('Shmuli and I ran to the door'), ['.', '?', ','], 0, 'It tells. It needs a period.')
   ],
   teach: [
     { label: 'commands', title: 'A <em>command</em> tells someone to do something.', text: 'Stir the batter.',
@@ -82,7 +83,7 @@ GRU({
   mixed: [
     P('Which line is written right?', '', ['Can Eli help?', 'can Eli help?', 'Can eli help?'], 0, 'Capital start, capital name, question mark: <b>Can Eli help?</b>'),
     P('Which question matches?', sh('The pan is hot.'), ['Is the pan hot?', 'The pan is hot?', 'Hot is the pan?'], 0, 'Move <b>is</b> to the front: <b>Is the pan hot?</b>'),
-    P('What is missing?', sh('The big wooden spoon.'), MS, 1, 'What about the spoon? It does not say. Add a predicate.')
+    P('What is missing?', sh('The big wooden spoon.'), MS3, 1, 'What about the spoon? It does not say. Add a predicate.')
   ],
   check: [
     So('Sort: statement or command?', SC, [['Close the door.', 1], ['Eli closed the door.', 0], ['Please sit here.', 1], ['Zeidy sat here.', 0]], 'Commands: <b>Close the door. Please sit here.</b>'),
@@ -99,5 +100,5 @@ GRU({
     P('What kind of sentence is it?', sh('Abba told Eli to get the eggs.'), K3, 0, 'It tells what Abba did. It is a statement.')
   ],
   done: { say: 'I can write a command!', pic: '/pics/g1-cake-p2.webp', alt: 'Shmuli stirs the batter while Abba slides a cake pan into the oven',
-    made: 'Shmuli\'s recipe, as commands', home: 'give someone at home a polite command with please. Then do one they give you.' }
+    made: 'Shmuli\'s recipe, as commands', home: 'Give someone at home a polite command with please. Then do one they give you.' }
 });

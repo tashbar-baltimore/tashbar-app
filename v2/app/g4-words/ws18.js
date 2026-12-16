@@ -21,7 +21,7 @@ RHY: [ ['food', ['mood', 'rude'], ['made', 'foot']], ['few', ['stew', 'grew'], [
 warm: [ ['funnier', 'That joke was funnier.'], ['replied', 'He replied to me.'] ],
 review: [ ['tapped', 'He tapped the drum.'], ['circus', 'We saw a circus.'] ],
 heart: [ ['could', 'I could see it.'], ['would', 'Would you like some?'], ['shoe', 'Tie your shoe.'] ],
-sortSay: 'Sort by the spelling.', sortHint: 'Say it: moon or book? Then look.',
+sortSay: 'Sort by the spelling.', sortHint: 'Tap 🔊. moon or book?',
 hook: { label: 'The sukkah', title: 'Ima made <em>stew</em> for the sukkah.', pic: '/pics/g1-sukkah-p7.webp', alt: 'A family eats soup in the sukkah with challah, chicken and salads',
  lines: ['The <b>food</b> was hot. The air was <b>cool</b>.', 'The walls were made of <b>wood</b>.', 'stew, food: /oo/ like moon. wood: oo like book.'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Ima made a hot ___ for dinner.</p>', opts: ['stew', 'stoo'], right: 0, n: 'stew',

@@ -19,7 +19,7 @@ CLUE: { summon: 'to call someone to come', mustang: 'a wild horse', empire: 'man
 RHY: [ ['hollow', ['follow', 'swallow'], ['hill', 'kennel']], ['valley', ['alley', 'rally'], ['bully', 'empire']], ['blizzard', ['wizard', 'lizard'], ['buzzard', 'dentist']], ['submit', ['commit', 'permit'], ['summon', 'absent']], ['excite', ['invite', 'ignite'], ['exit', 'culture']] ],
 warm: [ ['shouldn’t', 'You shouldn’t run inside.'], ['we’re', 'We’re late!'] ],
 review: [ ['clammy', 'My hands felt clammy.'], ['hammock', 'Zeidy rests in a hammock.'] ],
-heart: [ ['won’t', 'I won’t forget.'], ['didn’t', 'We didn’t hear it.'], ['they’re', 'They’re here!'] ],
+heart: [ ['won’t', 'I won’t forget.'], ['island', 'We sailed to an island.'], ['answer', 'I know the answer.'] ],
 sortSay: 'Sort by the middle consonants.', sortHint: 'Clap it. Two same letters, or two different?',
 hook: { label: 'The valley', title: 'We hiked down into the <em>valley</em>.', pic: '/pics/emek-haelah-valley-view.webp', alt: 'Emek HaElah, the wide valley of fields and hills, seen from a hilltop',
  lines: ['We counted <b>fifteen</b> sheep in the fields.', 'val · ley. fif · teen. Clap each part.', 'The first part ends with a consonant: closed!'] },

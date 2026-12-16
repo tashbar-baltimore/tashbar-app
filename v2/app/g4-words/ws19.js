@@ -8,10 +8,11 @@ id: 'g4-ws19', skill: 'I can spell oi, oy, ou and ow.', builds: 'Unit 18: the oo
 say: { destroy: 'd · e · s · t · r · oy', crowd: 'c · r · ow · d (learn this one: ow before d)', wound: 'w · ou · n · d (wound up, like a clock)', noises: 'n · oi · s · es' },
 groups: [
  { blank: 'oi|oy', bin: 'oi, oy', tap: 'oi or oy', words: ['noises', 'coin', 'point', 'destroy', 'enjoy'] },
- { blank: 'ou', bin: 'ou', tap: 'ou', words: ['pound', 'wound', 'loud', 'cloud'] },
+ { blank: 'ou', bin: 'ou', tap: 'ou', words: ['pound', 'sound', 'loud', 'cloud'] },
  { blank: 'ow', bin: 'ow', tap: 'ow', words: ['frown', 'crowd', 'town', 'growl'] }
 ],
 SENT: {
+ sound: 'I heard a loud ___.',
  noises: 'We heard strange ___ in the attic.', coin: 'I put a ___ in the tzedakah box.', point: 'Don’t ___ at people.', destroy: 'A big wave can ___ a sand castle.', enjoy: 'I ___ learning with my chavrusa.',
  pound: 'Buy a ___ of apples.', wound: 'Zeidy ___ up the old clock.', loud: 'The music is too ___.', cloud: 'A dark ___ hid the sun.',
  frown: 'Turn that ___ upside down!', crowd: 'A big ___ came to the parade.', town: 'We live in a small ___.', growl: 'I heard the dog ___.'
@@ -21,7 +22,7 @@ RHY: [ ['boy', ['enjoy', 'toy'], ['bay', 'coin']], ['boil', ['soil', 'coil'], ['
 warm: [ ['mood', 'I am in a good mood.'], ['stew', 'The stew is hot.'] ],
 review: [ ['easily', 'He won easily.'], ['wrist', 'My wrist hurts.'] ],
 heart: [ ['young', 'My brother is young.'], ['country', 'We love our country.'], ['touch', 'Don’t touch it.'] ],
-sortSay: 'Sort by oi or oy, ou, or ow.', sortHint: 'Look at the vowel team.',
+sortSay: 'Sort by oi or oy, ou, or ow.', sortHint: 'Tap 🔊. oi, oy, ou or ow?',
 hook: { label: 'Tzedakah', title: 'Moshe put a <em>coin</em> in the tzedakah box.', pic: '/pics/coin-stacks-and-jar-sprouts.webp', alt: 'Stacks of coins growing taller beside a glass jar',
  lines: ['The coins made <b>loud</b> <b>noises</b>.', 'He did not <b>frown</b>. He smiled!', 'coin, noises: /oi/. loud, frown: /ou/.'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">I ___ learning with my chavrusa.</p>', opts: ['enjoi', 'enjoy'], right: 1, n: 'enjoy',

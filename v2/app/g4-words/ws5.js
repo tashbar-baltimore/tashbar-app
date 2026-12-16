@@ -20,7 +20,7 @@ RHY: [ ['roll', ['scroll', 'stroll'], ['rule', 'rail']], ['road', ['load', 'toad
 warm: [ ['bright', 'The sun is bright.'], ['reply', 'Write a reply.'] ],
 review: [ ['money', 'Put money in the box.'], ['slate', 'The roof is slate.'] ],
 heart: [ ['though', 'It rained, though.'], ['sew', 'Ima can sew a button.'], ['both', 'Both boys came.'] ],
-sortSay: 'Sort by the long o spelling.', sortHint: 'Look for o_e, oa, ow, or o alone.',
+sortSay: 'Sort by the long o spelling.', sortHint: 'Tap 🔊. o_e, oa, ow, or o alone?',
 hook: { label: 'Snow peak', title: 'Snow lay on the tall <em>slope</em>.', pic: '/pics/alaska-snowy-mountain-forest.webp', alt: 'A huge snowy mountain above a green forest',
  lines: ['The river did not <b>flow</b>. It was ice!', 'A <b>coach</b> led the boys up the trail.', 'slope, flow, coach: all long o.'] },
 hookb: { kind: 'pick', say: 'Which word says long o?', show: '<p class="spsent">Long o says its name: o, like <b>go</b>.</p>', opts: ['bolt', 'blot'], right: 0, n: 'bolt',

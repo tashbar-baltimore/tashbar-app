@@ -8,7 +8,7 @@
    Builds on: Level 3, Lesson 12: simple sentences. Engine: gr-unit.js. Story: the backyard campout (g2-camp pages). Seat 3L2. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
-var SC = ['one simple sentence', 'a compound sentence'], JW = ['and', 'but', 'or'], WJ = 'Which joining word fits best?', SQ = 'Simple or compound?';
+var SC = ['one simple sentence', 'a compound sentence', 'a fragment'], JW = ['and', 'but', 'or'], WJ = 'Which joining word fits best?', SQ = 'Simple or compound?';
 var JN = 'Join them. Use a comma and the joining word.';
 GRU({
   id: 'gr-g3-13', code: 'GRAM.L03.11', game: { game: 'switch-yard', skill: 'GRAM.L03.11' },
@@ -16,12 +16,13 @@ GRU({
   skill: 'I can join two sentences into a compound sentence.',
   builds: 'Level 3, Lesson 12: simple sentences',
   photos: [['/pics/g2-camp-c2p4.webp', 'Dov and Shmuli shake hands in the tent while Eli sleeps under a plaid quilt'], ['/pics/g2-camp-c3p1.webp', 'Shmuli, sleepy, rubs his eyes in the tent as Hop pats his arm'], ['/pics/g2-camp-c3p4.webp', 'Dov and Shmuli look fondly at Eli, who sleeps in the tent cuddling Hop']],
-  hook: { label: 'Two in one', title: 'Two sentences can become <em>one</em>.',
+  hook: { label: 'Two in one', title: 'Two in <em>one</em>',
     pic: '/pics/g2-camp-c2p4.webp', alt: 'At night in the tent, Dov and Shmuli shake hands while Eli sleeps under a plaid quilt',
+    pair: [{ text: '<b>Eli slept. Dov and Shmuli made a plan.</b>' }, { text: '<b>Eli slept, but Dov and Shmuli made a plan.</b>' }], point: 'A comma and a joining word join two sentences: a compound sentence.',
     lines: ['<b>Eli slept. Dov and Shmuli made a plan.</b>', 'Two sentences, two different subjects.', 'We can join them into one big sentence!'] },
   hookb: P('Which joins them?', sh('Eli slept. Dov and Shmuli made a plan.'), ['Eli slept, but Dov and Shmuli made a plan.', 'Eli slept Dov and Shmuli made a plan.', 'Eli slept and. Dov and Shmuli made a plan.'], 0, 'A comma and a joining word: <b>Eli slept, but Dov and Shmuli made a plan.</b>', { pay: 'Joined!' }),
   warm: [
-    P('What is it?', sh('Dov and Shmuli shook hands.'), ['a sentence', 'a fragment'], 0, 'One subject part, one predicate part: simple.'),
+    P('What is it?', sh('Dov and Shmuli shook hands.'), ['a sentence', 'a fragment', 'a question'], 0, 'One subject part, one predicate part: simple.'),
     B('Eli yawned and closed his eyes.', 'Join them into one simple sentence. Build it.', 'One Eli: <b>Eli yawned and closed his eyes.</b>', ['Eli'], { show: sh('Eli yawned. Eli closed his eyes.') })
   ],
   teach: [
@@ -80,7 +81,7 @@ GRU({
     why: 'There is no choice here. Cold, then warm: a turn. <b>The tent was cold, but we were warm.</b>', pay: 'Good thinking!',
     fix: B('The tent was cold, but we were warm.', 'Fix it. Build it.', 'A turn: <b>The tent was cold, but we were warm.</b>', ['or']) },
   mixed: [
-    P('What is it?', sh('Up the hill at sunrise.'), ['a sentence', 'a fragment'], 1, 'Who? What happened? It does not say. A fragment.'),
+    P('What is it?', sh('Up the hill at sunrise.'), ['a sentence', 'a fragment', 'a question'], 1, 'Who? What happened? It does not say. A fragment.'),
     T('Dov grabbed a pole and held it up.', ['grabbed', 'a', 'pole', 'and', 'held', 'it', 'up'], 'Tap every word of the whole predicate.', 'What did Dov do? <b>grabbed a pole and held it up</b>.'),
     P('Which is the main word of the subject?', sh('The soft plaid quilt slipped.'), ['plaid', 'quilt', 'soft'], 1, 'The thing itself is the <b>quilt</b>.')
   ],
@@ -99,5 +100,5 @@ GRU({
     B('The sky was gray, but the sun came out.', JN, 'A comma, then but: <b>The sky was gray, but the sun came out.</b>', ['or'], { show: sh('The sky was gray. The sun came out. (but)') })
   ],
   done: { say: 'I can build compound sentences!', pic: '/pics/g2-camp-c3p4.webp', alt: 'Dov and Shmuli look fondly at Eli, who sleeps in the tent cuddling Hop under a quilt',
-    made: 'Shmuli\'s morning note, joined', home: 'say a compound sentence about your morning with and, but or or.' }
+    made: 'Shmuli\'s morning note, joined', home: 'Say a compound sentence about your morning with and, but or or.' }
 });

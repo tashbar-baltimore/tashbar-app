@@ -891,6 +891,13 @@
       "game": "The Builders' Yard (Level 1 rungs coming)"
      },
      {
+      "skill": "Find 10 more and 10 less",
+      "lesson": "/g1-math/tenml.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: 10 more, 10 less), after compare",
+      "code": "MATH.PV.L02.03",
+      "game": "The Builders' Yard (Level 1 rungs coming)"
+     },
+     {
       "skill": "Add and take away review (book 1.4)",
       "lesson": "",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"

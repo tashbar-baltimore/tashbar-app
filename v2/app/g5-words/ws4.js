@@ -21,7 +21,7 @@ CLUE: { barge: 'a flat boat for heavy loads', marsh: 'soft, wet land', scarce: '
 RHY: [ ['part', ['heart', 'chart'], ['port', 'fare']], ['bear', ['swear', 'fare'], ['beer', 'thorn']], ['horse', ['force', 'course'], ['harsh', 'scarce']], ['born', ['thorn', 'scorn'], ['barn', 'flare']], ['dare', ['flare', 'square'], ['door', 'marsh']] ],
 warm: [ ['view', 'What a view!'], ['bruise', 'I have a bruise.'] ],
 review: [ ['prove', 'Can you prove it?'], ['uproar', 'The news caused an uproar.'] ],
-heart: [ ['bear', 'A bear lives in the woods.'], ['wear', 'Wear your coat.'], ['four', 'I have four books.'] ],
+heart: [ ['heart', 'Learn it by heart.'], ['sure', 'Are you sure?'], ['sugar', 'Tea with sugar, please.'] ],
 sortSay: 'Sort by the vowel sound.', sortHint: 'Say it. Car, care or for?',
 hook: { label: 'The harbor', title: 'A long <em>barge</em> came down the river.', pic: '/pics/ws-w-barge.webp', alt: 'A long flat river barge loaded with coal',
  lines: ['The captain called, “All <b>aboard</b>!”', 'barge: /ar/. aboard: /or/.', 'Each rider paid a <b>fare</b>. /air/!'] },
