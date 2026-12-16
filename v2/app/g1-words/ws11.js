@@ -32,7 +32,7 @@ teach: [
    notes: ['First sound: <b>c</b>.', 'Then <b>u</b>. Here it says its name: long u.', 'Then <b>b</b>.', 'Last, the quiet <b>e</b>.'], end: 'c · u · b · e. <b>cube</b>! Without the e, it is cub.' }],
 who: { kind: 'who', say: 'How do you spell "hope"? Who’s right?',
  opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'hop' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'hope' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'hape' }], right: 1,
- why: 'In <b>hope</b> the o says its name, so it needs the magic e. (hop has a short o.)', pay: 'Eli used the magic e!', hint: 'Does the o say its name here? Add the magic e.' },
+ why: 'In <b>hope</b> the o says its name, so it needs the magic e. (Hop has a short o.)', pay: 'Eli used the magic e!', hint: 'Does the o say its name here? Add the magic e.' },
 we3: 'joke',
 chain: ['cut', 'cute', 'mute', 'mule', 'mole', 'hole', 'home'],
 oops: { say: 'Eli wrote this. Tap where it went wrong.', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli', wrote: 'Hold on to the <b>rop</b>.',

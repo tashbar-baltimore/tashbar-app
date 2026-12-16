@@ -28,8 +28,8 @@ hook: { label: 'Snow peak', title: 'Long o, many ways.', pic: '/pics/alaska-snow
 hookb: { kind: 'pick', say: 'Which word says long o?', show: '<p class="spsent">Long o says its name: o, like <b>go</b>.</p>', opts: ['bolt', 'blot'], right: 0, n: 'bolt',
  why: '<b>Bolt</b>: o alone before l and t says long o.', pay: 'The letter o before lt says long o!' },
 teach: [
- { label: 'oa', title: 'Watch me spell <em>groan</em>.', parts: ['g', 'r', 'oa', 'n'], notes: ['/g/. Write <b>g</b>.', '/r/. Write <b>r</b>.', 'Long o in the middle. Here it is <b>oa</b>.', '/n/. Write <b>n</b>.'], end: 'oa is often in the middle: groan, load, coach. (mole and bolt are other ways.)' },
- { label: 'ow', title: 'Now <em>flow</em>.', parts: ['f', 'l', 'ow'], notes: ['/f/. Write <b>f</b>.', '/l/. Write <b>l</b>.', 'Long o at the end. Here it is <b>ow</b>.'], end: 'ow is often at the end: flow, mows. (go and so use just o.)' },
+ { label: 'oa', title: 'Watch me spell <em>groan</em>.', parts: ['g', 'r', 'oa', 'n'], notes: ['/g/. Write <b>g</b>.', '/r/. Write <b>r</b>.', 'Long o in the middle. Here it is <b>oa</b>.', '/n/. Write <b>n</b>.'], end: 'The oa is often in the middle: groan, load, coach. (Mole and bolt are other ways.)' },
+ { label: 'ow', title: 'Now <em>flow</em>.', parts: ['f', 'l', 'ow'], notes: ['/f/. Write <b>f</b>.', '/l/. Write <b>l</b>.', 'Long o at the end. Here it is <b>ow</b>.'], end: 'The ow is often at the end: flow, mows. (Go and so use just o.)' },
  { label: 'o + ld', title: 'Now <em>mold</em>.', parts: ['m', 'o', 'l', 'd'], notes: ['/m/. Write <b>m</b>.', 'Long o, all alone. Write <b>o</b>.', '/l/. Write <b>l</b>.', '/d/. Write <b>d</b>.'], end: 'The letter o before ld and lt says long o: mold, bolt. Most and post do too.' }
 ],
 who: { kind: 'who', say: 'How do you spell "load"? Who’s right?', show: '<p class="spsent">Help me ___ the van for the trip.</p>',

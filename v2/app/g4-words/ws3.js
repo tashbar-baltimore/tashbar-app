@@ -30,7 +30,7 @@ hookb: { kind: 'pick', say: 'Which word ends with long e?', show: '<p class="sps
 teach: [
  { label: 'ee', title: 'Watch me spell <em>reef</em>.', parts: ['r', 'ee', 'f'], notes: ['/r/. Write <b>r</b>.', 'Long e. Write <b>ee</b>.', '/f/. Write <b>f</b>.'], end: 'The team ee says long e: reef.' },
  { label: 'ea', title: 'Now <em>peach</em>.', parts: ['p', 'ea', 'ch'], notes: ['/p/. Write <b>p</b>.', 'Long e. Here it is <b>ea</b>.', '/ch/. After two vowels, ch, not tch. Write <b>ch</b>.'], end: 'The team ea says long e: peach.' },
- { label: 'ey', title: 'Now <em>valley</em>.', parts: ['v', 'a', 'll', 'ey'], notes: ['/v/. Write <b>v</b>.', 'Short a. Write <b>a</b>.', '/l/. Write <b>ll</b>.', 'Long e at the end. Here it is <b>ey</b>.'], end: 'ey at the end can say long e: valley, honey. (In they, ey says long a.)' }
+ { label: 'ey', title: 'Now <em>valley</em>.', parts: ['v', 'a', 'll', 'ey'], notes: ['/v/. Write <b>v</b>.', 'Short a. Write <b>a</b>.', '/l/. Write <b>ll</b>.', 'Long e at the end. Here it is <b>ey</b>.'], end: 'The ey at the end can say long e: valley, honey. (In they, ey says long a.)' }
 ],
 who: { kind: 'who', say: 'How do you spell "money"? Who’s right?', show: '<p class="spsent">Put your ___ in the tzedakah box.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'money' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'monee' } ], right: 0,

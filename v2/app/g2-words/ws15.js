@@ -219,7 +219,7 @@ WSU({
 "Short i. Write <b>i</b>.",
 "/k/ at the end of a long word: often <b>c</b>."
 ],
-"end": "mu · sic: u alone says long u."
+"end": "In mu · sic, u alone says long u."
 }
 ],
 "who": {
@@ -239,7 +239,7 @@ WSU({
 }
 ],
 "right": 1,
-"why": "mu · sic. Long u at the end of a part is often just <b>u</b>. <b>music</b>.",
+"why": "Music is mu · sic. Long u at the end of a part is often just <b>u</b>. <b>music</b>.",
 "pay": "Avi wrote u alone!",
 "hint": "Long u at the end of a part: often just u."
 },

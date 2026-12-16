@@ -29,7 +29,7 @@ hookb: { kind: 'pick', say: 'Which word says long i?', show: '<p class="spsent">
  why: '<b>Flight</b>: f · l · igh · t. The letters igh say long i.', pay: 'The letters igh say long i!' },
 teach: [
  { label: 'igh', title: 'Watch me spell <em>bright</em>.', parts: ['b', 'r', 'igh', 't'], notes: ['/b/. Write <b>b</b>.', '/r/. Write <b>r</b>.', 'Long i. Write <b>igh</b>. The g and h are quiet.', '/t/. Write <b>t</b>.'], end: 'It is igh before t: bright, flight, sight.' },
- { label: 'y', title: 'Now <em>reply</em>.', parts: ['r', 'e', 'p', 'l', 'y'], notes: ['/r/. Write <b>r</b>.', 'A quick, soft e. Write <b>e</b>.', '/p/. Write <b>p</b>.', '/l/. Write <b>l</b>.', 'Long i at the end. Here it is <b>y</b>.'], end: 'y at the end can say long i: reply, shy, pry. (In happy and baby, y says long e.)' },
+ { label: 'y', title: 'Now <em>reply</em>.', parts: ['r', 'e', 'p', 'l', 'y'], notes: ['/r/. Write <b>r</b>.', 'A quick, soft e. Write <b>e</b>.', '/p/. Write <b>p</b>.', '/l/. Write <b>l</b>.', 'Long i at the end. Here it is <b>y</b>.'], end: 'The y at the end can say long i: reply, shy, pry. (In happy and baby, y says long e.)' },
  { label: 'i + mb', title: 'Now <em>climb</em>.', parts: ['c', 'l', 'i', 'mb'], notes: ['/k/. Write <b>c</b>.', '/l/. Write <b>l</b>.', 'Long i, all alone. Write <b>i</b>.', '/m/, with a quiet b. Write <b>mb</b>.'], end: 'Climb: long i, then mb with a quiet b.' }
 ],
 who: { kind: 'who', say: 'How do you spell "height"? Who’s right?', show: '<p class="spsent">Measure the ___ of the door.</p>',

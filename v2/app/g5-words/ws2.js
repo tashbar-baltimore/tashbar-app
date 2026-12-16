@@ -31,7 +31,7 @@ hook: { label: 'Breakfast', title: 'Long vowels, many ways.', pic: '/pics/boiled
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The hawk caught its ___.</p>', opts: ['pray', 'prey'], right: 1, n: 'prey',
  why: 'An animal hunted is <b>prey</b>, with ey. Pray is what we do in shul.', pay: 'The team ey says long a!' },
 teach: [
- { label: 'ai', title: 'Watch me spell <em>paid</em>.', parts: ['p', 'ai', 'd'], notes: ['/p/. Write <b>p</b>.', 'Long a in the middle. Here it is <b>ai</b>.', '/d/. Write <b>d</b>.'], end: 'p, ai, d: paid. Not payed! (paste and great are other ways.)' },
+ { label: 'ai', title: 'Watch me spell <em>paid</em>.', parts: ['p', 'ai', 'd'], notes: ['/p/. Write <b>p</b>.', 'Long a in the middle. Here it is <b>ai</b>.', '/d/. Write <b>d</b>.'], end: 'Spell it p, ai, d: paid. Not payed! (Paste and great are other ways.)' },
  { label: 'y_e', title: 'Now <em>type</em>.', parts: ['t', 'y', 'p', 'e'], notes: ['/t/. Write <b>t</b>.', 'Long i. Here it is <b>y</b>.', '/p/. Write <b>p</b>.', 'Silent <b>e</b> makes y say long i.'], end: 'Type: y acts like i.' },
  { label: 'olk', title: 'Now <em>folks</em>.', parts: ['f', 'o', 'l', 'k', 's'], notes: ['/f/. Write <b>f</b>.', 'Long o. Just <b>o</b>.', 'A silent <b>l</b>!', '/k/. Write <b>k</b>.', 'Write <b>s</b>.'], end: 'Folks, like yolk: silent l.' }
 ],

@@ -196,7 +196,7 @@ WSU({
 "/j/. Here g says /j/. Write <b>g</b>.",
 "Add <b>e</b>. It makes this g soft."
 ],
-"end": "g before e often says /j/: cage. (Not always: get.)"
+"end": "Before e, g often says /j/: cage. (Not always: get.)"
 },
 {
 "label": "dge",

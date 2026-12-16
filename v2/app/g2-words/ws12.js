@@ -217,7 +217,7 @@ WSU({
 "/l/. Write <b>l</b>.",
 "/d/. Write <b>d</b>."
 ],
-"end": "i before ld or nd often says long i: wild, mind. (Not in wind, the air.)"
+"end": "Before ld or nd, i often says long i: wild, mind. (Not in wind, the air.)"
 }
 ],
 "who": {

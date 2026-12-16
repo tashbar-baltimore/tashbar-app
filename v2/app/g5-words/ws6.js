@@ -29,9 +29,9 @@ hook: { label: 'The garden', title: 'Two sounds, two teams.', pic: '/pics/bean-s
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Zeidy ___ us a gift.</p>', opts: ['brought', 'brawt'], right: 0, n: 'brought',
  why: 'The letters ough can say /aw/: <b>brought</b>, thought, fought.', pay: 'It is ough, like thought!' },
 teach: [
- { label: 'oi', title: 'Watch me spell <em>turmoil</em>.', parts: ['t', 'ur', 'm', 'oi', 'l'], notes: ['/t/. Write <b>t</b>.', '/er/. Write <b>ur</b>.', '/m/. Write <b>m</b>.', '/oi/ inside a word. Here it is <b>oi</b>.', '/l/. Write <b>l</b>.'], end: 'tur · moil: turmoil. (royal is a rare one with oy.)' },
- { label: 'ou', title: 'Now <em>fountain</em>.', parts: ['f', 'ou', 'n', 't', 'ai', 'n'], notes: ['/f/. Write <b>f</b>.', '/ou/ inside a word. Here it is <b>ou</b>.', '/n/. Write <b>n</b>.', '/t/. Write <b>t</b>.', 'A quiet sound. Here it is <b>ai</b>, like mountain.', '/n/. Write <b>n</b>.'], end: 'foun · tain, like mountain. (town and crowd use ow.)' },
- { label: 'au', title: 'Now <em>cautious</em>.', parts: ['c', 'au', 'tious'], notes: ['/k/. Write <b>c</b>.', '/aw/ inside a word. Here it is <b>au</b>.', '/shus/. Write <b>tious</b>.'], end: 'cau · tious: cautious. (lawn and dawdle use aw.)' }
+ { label: 'oi', title: 'Watch me spell <em>turmoil</em>.', parts: ['t', 'ur', 'm', 'oi', 'l'], notes: ['/t/. Write <b>t</b>.', '/er/. Write <b>ur</b>.', '/m/. Write <b>m</b>.', '/oi/ inside a word. Here it is <b>oi</b>.', '/l/. Write <b>l</b>.'], end: 'tur · moil: turmoil. (Royal is a rare one with oy.)' },
+ { label: 'ou', title: 'Now <em>fountain</em>.', parts: ['f', 'ou', 'n', 't', 'ai', 'n'], notes: ['/f/. Write <b>f</b>.', '/ou/ inside a word. Here it is <b>ou</b>.', '/n/. Write <b>n</b>.', '/t/. Write <b>t</b>.', 'A quiet sound. Here it is <b>ai</b>, like mountain.', '/n/. Write <b>n</b>.'], end: 'foun · tain, like mountain. (Town and crowd use ow.)' },
+ { label: 'au', title: 'Now <em>cautious</em>.', parts: ['c', 'au', 'tious'], notes: ['/k/. Write <b>c</b>.', '/aw/ inside a word. Here it is <b>au</b>.', '/shus/. Write <b>tious</b>.'], end: 'cau · tious: cautious. (Lawn and dawdle use aw.)' }
 ],
 who: { kind: 'who', say: 'How do you spell "scrawny"? Who’s right?', show: '<p class="spsent">The ___ kitten needed food.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'scrawny' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'scrauny' } ], right: 0,

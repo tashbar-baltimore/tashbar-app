@@ -31,12 +31,12 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'At the end of a word, /oi/ is <b>oy</b>: <b>enjoy</b>.', pay: 'It is oy at the end!' },
 teach: [
  { label: 'oi, oy', title: 'Watch me spell <em>destroy</em>.', parts: ['d', 'e', 's', 't', 'r', 'oy'], notes: ['/d/. Write <b>d</b>.', 'A quick e. Write <b>e</b>.', '/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', '/r/. Write <b>r</b>.', '/oi/ at the end. Write <b>oy</b>.'], end: 'At the end: oy. Destroy.' },
- { label: 'ou', title: 'Now <em>pound</em>.', parts: ['p', 'ou', 'n', 'd'], notes: ['/p/. Write <b>p</b>.', '/ou/ in the middle, before nd. Write <b>ou</b>.', '/n/. Write <b>n</b>.', '/d/. Write <b>d</b>.'], end: 'ou is often in the middle: pound. (crowd and flower use ow.)' },
- { label: 'ow', title: 'Now <em>frown</em>.', parts: ['f', 'r', 'ow', 'n'], notes: ['/f/. Write <b>f</b>.', '/r/. Write <b>r</b>.', '/ou/ before just n. Here it is <b>ow</b>. Like town and growl.', '/n/. Write <b>n</b>.'], end: 'Before just n or l, often ow: frown. (noun and foul use ou.)' }
+ { label: 'ou', title: 'Now <em>pound</em>.', parts: ['p', 'ou', 'n', 'd'], notes: ['/p/. Write <b>p</b>.', '/ou/ in the middle, before nd. Write <b>ou</b>.', '/n/. Write <b>n</b>.', '/d/. Write <b>d</b>.'], end: 'The ou is often in the middle: pound. (Crowd and flower use ow.)' },
+ { label: 'ow', title: 'Now <em>frown</em>.', parts: ['f', 'r', 'ow', 'n'], notes: ['/f/. Write <b>f</b>.', '/r/. Write <b>r</b>.', '/ou/ before just n. Here it is <b>ow</b>. Like town and growl.', '/n/. Write <b>n</b>.'], end: 'Before just n or l, often ow: frown. (Noun and foul use ou.)' }
 ],
 who: { kind: 'who', say: 'How do you spell "noises"? Who’s right?', show: '<p class="spsent">We heard strange ___ in the attic.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'noises' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'noyses' } ], right: 0,
- why: 'Here /oi/ is in the middle, so <b>oi</b>: <b>noises</b>. (royal is a rare one with oy.)', pay: 'Dovid used oi!', hint: 'Is /oi/ in the middle or at the end?' },
+ why: 'Here /oi/ is in the middle, so <b>oi</b>: <b>noises</b>. (Royal is a rare one with oy.)', pay: 'Dovid used oi!', hint: 'Is /oi/ in the middle or at the end?' },
 we3: { w: 'cloud', hint: 'Spell it: c, l, then ou, then d.' },
 par: { who: 'Moshe', pic: '/pics/coin-stacks-and-jar-sprouts.webp', alt: 'Coins beside a jar',
  text: 'I put a coyn in the tzedakah box. It made a lowd clink. A big crowed was in shul. I did not frawn. I enjoi giving. Zeidy wownd up the old clock.',

@@ -3,13 +3,13 @@
    flag frog drum plum clap swim sled spin nest tent belt jump. Our own sentences (6 words or fewer).
    Builds on: Unit 5, short u. A blend is two sounds side by side; he says both. Engine: l1-unit.js (pattern mode). */
 L1U({
-id: 'g1-ws6', skill: 'I can hear, read and spell words with blends.', builds: 'Short u words (sun, bug)',
+id: 'g1-ws6', skill: 'I can hear, read and spell words with blends.', builds: 'Double endings (duck, bell)',
 game: { game: 'snowline', skill: 'WS.G1.U06' },
 v: '', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['flag', 'frog', 'drum', 'plum', 'clap', 'swim', 'sled', 'spin', 'nest', 'tent', 'belt', 'jump'],
 SENT: {
  flag: 'The ___ is red.', frog: 'Hop is a ___.', drum: 'Tap the ___!', plum: 'Ima has a red ___.',
- clap: 'We ___ and sing.', swim: 'Hop can ___ in the pond.', sled: 'The ___ is fast.', spin: 'Can you ___ the top?',
+ clap: 'We ___ and hop.', swim: 'Hop can ___ in the pond.', sled: 'The ___ is fast.', spin: 'Can you ___ the top?',
  nest: 'The ___ is on a stump.', tent: 'We sat in a ___.', belt: 'Abba has a black ___.', jump: 'Hop can ___ up!'
 },
 pat: { test: /^(?:(?:bl|cl|fl|gl|pl|sl|br|cr|dr|fr|gr|pr|tr|sk|sm|sn|sp|st|sw)[aeiou][b-df-hj-np-tv-z]+|[b-df-hj-np-tv-z]+[aeiou](?:st|nt|lt|mp|nd|sk|lk|ft|lp|nk))$/,
@@ -19,8 +19,8 @@ pat: { test: /^(?:(?:bl|cl|fl|gl|pl|sl|br|cr|dr|fr|gr|pr|tr|sk|sm|sn|sp|st|sw)[a
  at: function (u) { return !/[aeiou]/.test(u[0] + u[1]) ? 1 : u.length - 2; },
  other: ['clip', 'stop', 'spot', 'crab', 'grin', 'lamp', 'hand', 'milk'],
  read: ['drum', 'plum', 'flag', 'frog', 'nest', 'tent', 'belt', 'milk', 'mask'] },
-hook: { label: 'Clap!', title: 'A big <em>bell</em>!', pic: '/pics/g1-ding-p1.webp', alt: 'Zeidy hangs a big brass bell on a wooden frame while Shmuli and Eli clap their hands',
- lines: ['Zeidy hangs a big bell.', 'Shmuli and Eli <b>clap</b>!'],
+hook: { label: 'Clap!', title: 'A big <em>bell</em>!', pic: '/pics/g1-ding-p1.webp', alt: 'Zeidy has a big brass bell on a wooden frame while Shmuli and Eli clap their hands',
+ lines: ['Zeidy has a big bell.', 'Shmuli and Eli <b>clap</b>!'],
  point: ['Say <b>clap</b> slowly: c, l, a, p.', 'The c and l are two sounds side by side. That is a <b>blend</b>.'], key: { parts: ['c', 'l', 'a', 'p'], at: [0, 1] } },
 warm: [['cup', 'I drink from a cup.'], { w: 'bed', pos: 1 }],
 teach: [
@@ -32,7 +32,7 @@ teach: [
    notes: ['First sound: <b>n</b>.', 'Then the vowel: <b>e</b>, like egg.', 'Next sound: <b>s</b>.', 'Last sound: <b>t</b>. The s and t at the end: a blend too.'], end: 'n · e · s · t. <b>nest</b>! A blend can be at the end.' }],
 who: { kind: 'who', say: 'How do you spell "swim"? Who’s right?',
  opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'swim' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'sim' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'swem' }], right: 0,
- why: 's · w · i · m. Two sounds before the i: <b>sw</b>. <b>swim</b>. (sim lost the w.)', pay: 'Shmuli heard both sounds!', hint: 'Say swim slowly. How many sounds before the i?' },
+ why: 's · w · i · m. Two sounds before the i: <b>sw</b>. <b>swim</b>. (Sim lost the w.)', pay: 'Shmuli heard both sounds!', hint: 'Say swim slowly. How many sounds before the i?' },
 we3: 'frog',
 chain: ['lap', 'clap', 'clip', 'slip', 'slap', 'flap', 'flat'],
 oops: { say: 'Shmuli wrote this. Tap where it went wrong.', pic: '/pics/core-f-cast-shmuli.webp', alt: 'Shmuli', wrote: 'A <b>fog</b> can jump and swim.',
