@@ -26,21 +26,21 @@ hook: { label: 'The night sky', title: 'Open or closed?', pic: '/pics/big-dipper
          { text: 'We saw a <b>comet</b>.', pic: '/pics/ws-w-comet.webp', alt: 'A comet with a long bright tail in the night sky' } ],
  point: 'Ro · bot: the first part ends with o. It is open, so o says its name. Com · et: it ends with m. It is closed.' },
 hookb: { kind: 'pick', say: 'Which way do you clap it?', show: '<p class="spsent">Every ___ needs a pencil.</p>', opts: ['stu · dent', 'stud · ent'], right: 0, n: 'stu',
- why: '<b>stu · dent</b>: u says its name, so the first part is open.', pay: 'stu · dent!' },
+ why: '<b>Stu · dent</b>: u says its name, so the first part is open.', pay: 'stu · dent!' },
 teach: [
- { label: 'open', title: 'Watch me spell <em>recent</em>.', parts: ['re', 'cent'], notes: ['First part: <b>re</b>. It ends with e. Open, so e says its name.', 'Next part: <b>cent</b>. c says /s/ before e.'], end: 're · cent: recent.' },
+ { label: 'open', title: 'Watch me spell <em>recent</em>.', parts: ['re', 'cent'], notes: ['First part: <b>re</b>. It ends with e. Open, so e says its name.', 'Next part: <b>cent</b>. The c says /s/ before e.'], end: 're · cent: recent.' },
  { label: 'closed', title: 'Now <em>panic</em>.', parts: ['pan', 'ic'], notes: ['Try pa · nic first: “pay-nic” is not a word.', 'So split after n: <b>pan</b>, short a. Then <b>ic</b>.'], end: 'pan · ic: panic.' },
  { label: 'y', title: 'Now <em>tyrant</em>.', parts: ['ty', 'rant'], notes: ['First part: <b>ty</b>. Open, and y says long i.', 'Next part: <b>rant</b>.'], end: 'ty · rant: tyrant.' }
 ],
 who: { kind: 'who', say: 'How do you spell "minus"? Who’s right?', show: '<p class="spsent">Nine ___ four is five.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'minnus' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'minus' } ], right: 1,
  why: 'mi · nus: long i, so the first part is open. One n: <b>minus</b>.', pay: 'Dovid kept it open!', hint: 'Is the i long or short?' },
-we3: { w: 'profile', hint: 'pro, then file.' },
+we3: { w: 'profile', hint: 'Spell it: pro, then file.' },
 par: { who: 'Yehuda', pic: '/pics/big-dipper-and-north-star.webp', alt: 'A night sky full of stars',
  text: 'Our class went into a dark cavrn. One studint felt a shivver of cold. The air was smokey near the lamp. Nobody began to pannic. A lokal man led us out.',
  fix: [['cavrn', 'cavern'], ['studint', 'student'], ['shivver', 'shiver'], ['smokey', 'smoky'], ['pannic', 'panic'], ['lokal', 'local']] },
 oops: { say: 'Avi spelled shiver as shivver. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'The cold made me <b>shivver</b>.', opts: ['English words almost never double v.', 'shiver has a long i.', 'shiver ends with ur.'], right: 0, n: 'v',
- why: 'shiv · er: one v. <b>shiver</b>.', pay: 'One v!', w: 'shiver' },
-done: { say: 'I can spell open syllables!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'The cold made me <b>shivver</b>.', opts: ['English words almost never double v.', 'Shiver has a long i.', 'Shiver ends with ur.'], right: 0, n: 'v',
+ why: 'shiv · er: one v. <b>Shiver</b>.', pay: 'One v!', w: 'shiver' },
+done: { say: 'I can spell open syllables!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

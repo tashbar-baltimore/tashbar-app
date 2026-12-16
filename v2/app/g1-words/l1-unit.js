@@ -83,7 +83,7 @@
   if (!document.getElementById('l1-css')) { var st = document.createElement('style'); st.id = 'l1-css';
     st.textContent = '.l1pc{display:inline-block;line-height:0}.l1pc img{width:96px;height:96px;object-fit:contain}.sochip .l1pc img{width:52px;height:52px}' +
       '.facard:has(.l1pc),.socard:has(.l1pc){padding:8px 10px;background:#fff}.pk .l1pc img{width:110px;height:110px}.picks:has(.l1pc){flex-direction:row;flex-wrap:wrap;justify-content:center}.pk:has(.l1pc){padding:8px 10px;text-align:center}' +
-      '.l1bin{display:inline-flex;align-items:center;gap:8px}.l1bin img{width:44px;height:44px;object-fit:contain}.l1point{margin-top:10px;padding:8px 12px;border:3px solid #f5c542;border-radius:14px;background:#fffbea}.l1point .l1pl{display:block;font-size:15px;font-weight:800;color:#b5651d;text-transform:uppercase;letter-spacing:1px}.l1point p{margin:4px 0;font-weight:800}.l1ox{font-size:44px;font-weight:900;letter-spacing:6px}.l1ox u{text-decoration:none;outline:4px solid #e0533d;border-radius:6px;padding:0 2px;color:#c0392b}.l1ox .l1gp{font-style:normal;display:inline-block;min-width:26px;outline:4px dashed #e0533d;border-radius:6px;color:#c0392b}.l1wc{font-size:34px;font-weight:900;letter-spacing:2px;padding:4px 8px}.l1word{font-size:64px;font-weight:900;text-align:center;letter-spacing:4px;margin:6px 0;color:#3a2400}' +
+      '.l1bin{display:inline-flex;align-items:center;gap:8px}.l1bin img{width:44px;height:44px;object-fit:contain}.l1point{margin-top:10px;padding:8px 12px;border:3px solid #f5c542;border-radius:14px;background:#fffbea}.l1kw{display:flex;align-items:center;gap:6px;font-size:40px;font-weight:900;margin-top:4px}.l1kw i{font-style:normal;color:#b9a27a;font-size:28px}.l1kw u{text-decoration:none;outline:4px solid #f5a623;border-radius:8px;padding:0 6px;color:#b5651d;background:#fff}.l1kw .l1pk{width:56px;height:56px;object-fit:contain;margin-left:10px}.l1point .l1pl{display:block;font-size:15px;font-weight:800;color:#b5651d;text-transform:uppercase;letter-spacing:1px}.l1point p{margin:4px 0;font-weight:800}.l1ox{font-size:44px;font-weight:900;letter-spacing:6px}.l1ox u{text-decoration:none;outline:4px solid #e0533d;border-radius:6px;padding:0 2px;color:#c0392b}.l1ox .l1gp{font-style:normal;display:inline-block;min-width:26px;outline:4px dashed #e0533d;border-radius:6px;color:#c0392b}.l1wc{font-size:34px;font-weight:900;letter-spacing:2px;padding:4px 8px}.l1word{font-size:64px;font-weight:900;text-align:center;letter-spacing:4px;margin:6px 0;color:#3a2400}' +
       '.l1gap{font-size:46px;font-weight:900;text-align:center;letter-spacing:10px;margin:4px 0}.l1gap i{display:inline-block;min-width:40px;border-bottom:5px solid #e0452b;font-style:normal;color:#e0452b}' +
       '.wspic{text-align:center;margin:2px 0 6px}.wspic img{max-height:190px;max-width:60%;object-fit:contain;border-radius:14px;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}' +
       '.chain{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:30px;font-weight:900;margin:6px 0}.chain span{background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 3px 0 #c9b48e}' +
@@ -222,10 +222,13 @@
     /* --- the screens --- */
     var S = [];
     S.push({ id: 'hook', sec: 'warm', label: C.hook.label, run: function (sc) {
-      /* rule 14: the story lines, then the teaching point in its own box; rule 11: the voice reads the point (and the story), the story lines use only taught spellings */
-      var pt = C.hook.point || [];
+      /* rule 14: the story lines, then the teaching point in its own box; rule 11 (WS-G1-RULES review): the box shows only the key word split into its sounds,
+         the part taught today marked (and the vowel's key picture in Units 1-5); the voice says the point (hook.point), so he reads no word not yet taught */
+      var pt = C.hook.point || [], ky = C.hook.key;
+      var pointBox = function () { if (!ky) return ''; var kp = !P && V && VOW[V] && PIC[VOW[V].key] ? '<img class="l1pk" src="' + PIC[VOW[V].key] + '" alt="">' : '';
+        return '<div class="l1kw">' + ky.parts.map(function (p, k) { return ky.at.indexOf(k) >= 0 ? '<u>' + p + '</u>' : '<span>' + p + '</span>'; }).join('<i>·</i>') + kp + '</div>'; };
       PV.show(sc, STAGE.say(C.hook.title) + '<div class="scene"><img src="' + C.hook.pic + '" alt="' + C.hook.alt + '"><div class="side">' + C.hook.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') +
-        (pt.length ? '<div class="l1point"><span class="l1pl">The point</span>' + pt.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div>' : '') + '</div></div>');
+        (pt.length ? '<div class="l1point"><span class="l1pl">The point</span>' + pointBox() + '</div>' : '') + '</div></div>');
       var sb = document.querySelector('.st-say'), all = [C.hook.title].concat(C.hook.lines, pt).join(' ');
       if (sb) { sb.dataset.say = all.replace(/<[^>]+>/g, ''); setTimeout(function () { STAGE.speak(all); }, 260); }
       PV.next('Let\'s see');

@@ -29,21 +29,21 @@ hook: { label: 'Firewood', title: 'Short u, two ways.', pic: '/pics/axe-splittin
          { text: 'He split a <b>tough</b> log.', pic: '/pics/axe-splitting-wood.webp', alt: 'An axe blade pushed into a log of wood' } ],
  point: 'Stump and tough both say short u. Short u can be spelled u or ou.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">His joke made us ___.</p>', opts: ['laff', 'laugh'], right: 1, n: 'laugh',
- why: 'Short a, then /f/: <b>laugh</b>. A tricky one!', pay: 'au, then gh!' },
+ why: 'Short a, then /f/: <b>laugh</b>. A tricky one!', pay: 'It is au, then gh!' },
 teach: [
- { label: 'short u', title: 'Watch me spell <em>stump</em>.', parts: ['s', 't', 'u', 'm', 'p'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', 'Short u. One letter: <b>u</b>.', '/m/. Write <b>m</b>.', '/p/. Write <b>p</b>.'], end: 'Most short vowels: one letter. stump.' },
- { label: 'tricky', title: 'Now <em>tough</em>.', parts: ['t', 'ou', 'gh'], notes: ['/t/. Write <b>t</b>.', 'Short u. Here it is <b>ou</b>.', '/f/. Here it is <b>gh</b>.'], end: 'tough, like rough: ough.' },
+ { label: 'short u', title: 'Watch me spell <em>stump</em>.', parts: ['s', 't', 'u', 'm', 'p'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', 'Short u. One letter: <b>u</b>.', '/m/. Write <b>m</b>.', '/p/. Write <b>p</b>.'], end: 'Most short vowels: one letter. Stump.' },
+ { label: 'tricky', title: 'Now <em>tough</em>.', parts: ['t', 'ou', 'gh'], notes: ['/t/. Write <b>t</b>.', 'Short u. Here it is <b>ou</b>.', '/f/. Here it is <b>gh</b>.'], end: 'Tough, like rough: ough.' },
  { label: 'tricky', title: 'Now <em>guess</em>.', parts: ['g', 'u', 'e', 'ss'], notes: ['/g/. Write <b>g</b>.', 'A silent <b>u</b> keeps the g hard.', 'Short e. Write <b>e</b>.', '/s/ at the end, after a short vowel. Here it is <b>ss</b>.'], end: 'g, silent u, e, ss: guess. (bus and yes use one s.)' }
 ],
 who: { kind: 'who', say: 'How do you spell "batch"? Who’s right?', show: '<p class="spsent">Ima baked a ___ of cookies.</p>',
  opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'bach' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'batch' } ], right: 1,
- why: 'Short a, then /ch/: <b>tch</b>. <b>batch</b>.', pay: 'Naftali used tch!', hint: 'Short vowel, then /ch/?' },
-we3: { w: 'tenth', hint: 't, e, n, th.' },
+ why: 'Short a, then /ch/: <b>tch</b>. <b>Batch</b>.', pay: 'Naftali used tch!', hint: 'Short vowel, then /ch/?' },
+we3: { w: 'tenth', hint: 'Spell it: t, e, n, th.' },
 par: { who: 'Yehuda', pic: '/pics/axe-splitting-wood.webp', alt: 'An axe in a log',
  text: 'On the tenth day of camp we chopped wood. The logs were ruff. I sat on a stumpp. My hands got dammp. We made a bach of cookies. I started to laff. It was a tuff day, but fun.',
  fix: [['ruff', 'rough'], ['stumpp', 'stump'], ['dammp', 'damp'], ['bach', 'batch'], ['laff', 'laugh'], ['tuff', 'tough']] },
 oops: { say: 'Dovid spelled guess as gess. Why is it wrong?', pic: '/pics/core-f-cast-dovid.webp', alt: 'Dovid',
- wrote: 'Can you <b>gess</b> the number?', opts: ['guess has a silent u after g.', 'guess has a long e.', 'guess ends with ce.'], right: 0, n: 'gu',
- why: 'g, then a silent u: <b>guess</b>, like guest.', pay: 'Silent u!', w: 'guess' },
-done: { say: 'I can spell short vowels!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'Can you <b>gess</b> the number?', opts: ['Guess has a silent u after g.', 'Guess has a long e.', 'Guess ends with ce.'], right: 0, n: 'gu',
+ why: 'It is g, then a silent u: <b>guess</b>, like guest.', pay: 'Silent u!', w: 'guess' },
+done: { say: 'I can spell short vowels!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

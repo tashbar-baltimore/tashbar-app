@@ -89,6 +89,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can find the <em>missing number</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The goat pens', home: 'find 7 + ? = 12 and 9 + ? = 16.' }, box);
+  G4.done(S, { say: 'I can find the <em>missing number</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The goat pens', home: 'Find 7 + ? = 12 and 9 + ? = 16.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-miss', skill: 'I can find the missing number.', builds: 'Level 1, Lesson 13: make a ten to add', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.06' }, grower: { label: 'Goats', slots: 40 }, screens: S }); });
 })();

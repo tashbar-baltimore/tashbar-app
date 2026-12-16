@@ -9,8 +9,9 @@ GRU({
   skill: 'I can find the predicate of a sentence.',
   builds: 'Lesson 4: subjects',
   photos: [['/pics/g1-sukkah-p2.webp', 'Shmuli hangs a paper chain in the sukkah'], ['/pics/g1-sukkah-p8.webp', 'Eli laughs as a drop of rain lands on his kippah'], ['/pics/g1-sukkah-p3.webp', 'Shmuli, Eli and Abba run through the rain with a box']],
-  hook: { label: 'What did he do?', title: 'We know who. Now: what did he do?',
+  hook: { label: 'What did he do?', title: 'What did he do?',
     pic: '/pics/g1-sukkah-p8.webp', alt: 'Eli laughs with his hands out as a drop of rain splashes on his kippah',
+    pair: [{ text: 'Eli <b>laughed at the rain</b>.' }, { text: 'Abba <b>carried the soup</b>.' }], point: 'The predicate tells what the subject does.',
     lines: ['<b>Eli laughed at the rain.</b>', 'Who? <b>Eli</b>, the subject.', 'What did he do? <b>laughed at the rain</b>. That is the <b>predicate</b>.'] },
   hookb: T('Eli laughed at the rain.', ['laughed', 'at', 'the', 'rain'], 'Tap what Eli did.', 'What did Eli do? <b>laughed at the rain</b>. That is the predicate.', { pay: 'You found what he did!' }),
   warm: [
@@ -93,5 +94,5 @@ GRU({
     W('Where does the predicate start? Who\'s right?', '<b>The little lamb ran away.</b>', ['Dovid', 'It starts at little.'], ['Avi', 'It starts at ran.'], 1, '<b>The little lamb</b> is the subject. <b>ran</b> starts the predicate.')
   ],
   done: { say: 'I can find the predicate of a sentence!', pic: '/pics/g1-sukkah-p7.webp', alt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah',
-    made: 'Shmuli\'s list, with the predicates you added', home: 'tell someone what each person at home did today. Say who, then what he did.' }
+    made: 'Shmuli\'s list, with the predicates you added', home: 'Tell someone what each person at home did today. Say who, then what he did.' }
 });

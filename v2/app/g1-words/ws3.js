@@ -12,9 +12,9 @@ SENT: {
  dog: 'A ___ ran at Hop!', log: 'Hop sat on a ___.', hot: 'The pot is ___!', not: 'Hop is ___ on the mat.',
  got: 'Eli ___ a hat.', dot: 'Tap the big ___.', jog: 'Abba can ___ a lot.', nod: 'Zeidy did a ___.'
 },
-hook: { label: 'A hot day', title: 'It is so <em>hot</em>!', pic: '/pics/g1-ship-p1.webp', alt: 'Shmuli and Eli fan themselves in the yard while Abba carries a big tub of water',
+hook: { label: 'Hot!', title: 'Hot, hot, <em>hot</em>!', pic: '/pics/g1-ship-p1.webp', alt: 'Shmuli and Eli fan themselves in the yard while Abba carries a big tub of water',
  lines: ['Hop is so <b>hot</b>!', 'Abba has a fix!'],
- point: ['Say <b>hot</b> slowly: h, o, t.', 'The middle sound is <b>o</b>, like octopus.'] },
+ point: ['Say <b>hot</b> slowly: h, o, t.', 'The middle sound is <b>o</b>, like octopus.'], key: { parts: ['h', 'o', 't'], at: [1] } },
 warm: [['big', 'Pita is a big donkey.'], ['sit', 'Please sit in your seat.']],
 teach: [{ w: 'mop', label: 'short o', note: 'Short o, like the start of octopus.' }, { w: 'dog', label: 'dog' }, { w: 'pot', label: 'pot' }],
 who: { kind: 'who', say: 'How do you spell "hop"? Who’s right?',

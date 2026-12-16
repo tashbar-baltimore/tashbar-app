@@ -15,8 +15,9 @@ GRU({
   skill: 'I can join two sentences with and.',
   builds: 'Lesson 5: predicates',
   photos: [['/pics/g1-snack-p1.webp', 'Two boys carry a wooden snack stand through a courtyard'], ['/pics/g1-snack-p2.webp', 'One boy holds up a plum and the other holds a bun at the stand'], ['/pics/g1-snack-p8.webp', 'Happy boys eat plums and buns at the stand']],
-  hook: { label: 'The snack stand', title: 'Shmuli and Eli opened a snack stand!',
+  hook: { label: 'The snack stand', title: 'Join with and.',
     pic: '/pics/g1-snack-cover.webp', alt: 'Two smiling boys stand behind their snack stand',
+    pair: [{ text: 'Eli <b>sold plums</b>. Shmuli <b>sold plums</b>.' }, { text: 'Eli <b>and</b> Shmuli sold plums.' }], point: 'Both boys sold plums. Join the names with and.',
     lines: ['Abba wrote: <b>Eli sold plums. Shmuli sold plums.</b>', 'That says <b>sold plums</b> two times!', 'Today: join them with <b>and</b>.'] },
   hookb: P('Which says it in one sentence?', '', ['Eli and Shmuli sold plums.', 'Eli sold plums and Shmuli sold plums.', 'Eli sold plums. Shmuli sold plums.'], 0, 'Join the two names: <b>Eli and Shmuli</b>. Say <b>sold plums</b> once.', { pay: 'One smooth sentence!' }),
   warm: [
@@ -68,7 +69,7 @@ GRU({
   big: { label: 'Fix Avi\'s stand report', pic: '/pics/g1-snack-p7.webp', alt: 'Boys share plums and challah at the stand while Abba and Zeidy laugh',
     lines: ['<b>Cousin Avi\'s report:</b>', 'We set up. We sold plums. Shmuli waved. Eli waved. Abba laughed. Zeidy laughed.'],
     steps: [
-      So('Find the pairs that can join. Sort them.', ['Same predicate: join subjects', 'Same subject: join predicates'], [['Shmuli waved. Eli waved.', 0], ['We set up. We sold plums.', 1], ['Abba laughed. Zeidy laughed.', 0]], '<b>waved</b> and <b>laughed</b> repeat: join the subjects. <b>We</b> repeats: join the predicates.', { pay: 'You found all three pairs!' }),
+      So('Find the pairs that can join. Sort them.', ['Same predicate: join subjects', 'Same subject: join predicates'], [['Shmuli waved. Eli waved.', 0], ['We set up. We sold plums.', 1], ['Abba laughed. Zeidy laughed.', 0]], '<b>Waved</b> and <b>laughed</b> repeat: join the subjects. <b>We</b> repeats: join the predicates.', { pay: 'You found all three pairs!' }),
       B('We set up and sold plums.', 'Join them with and. Build it.', 'Say <b>We</b> once. Join the predicates.', ['We'], { from: 'We set up. We sold plums.', to: 'We set up and sold plums.' }),
       B('Shmuli and Eli waved.', 'Join them with and. Build it.', 'Join the subjects: <b>Shmuli and Eli waved.</b>', ['waved'], { from: 'Shmuli waved. Eli waved.', to: 'Shmuli and Eli waved.' }),
       B('Abba and Zeidy laughed.', 'Join them with and. Build it.', 'Join the subjects: <b>Abba and Zeidy laughed.</b>', ['laughed'], { from: 'Abba laughed. Zeidy laughed.', to: 'Abba and Zeidy laughed.' }),
@@ -99,5 +100,5 @@ GRU({
     So('Sort: joined subjects or joined predicates?', JN, [['Abba and Eli cleaned up.', 0], ['Zeidy sat and rested.', 1], ['The buns and plums ran out.', 0], ['Eli yawned and stretched.', 1]], 'Two doers: <b>Abba and Eli, The buns and plums</b>.')
   ],
   done: { say: 'I can join two sentences with and!', pic: '/pics/g1-snack-p8.webp', alt: 'Happy boys eat plums and buns at the stand',
-    made: 'Avi\'s report, joined with and', home: 'say two short sentences about your family. Then join them with and.' }
+    made: 'Avi\'s report, joined with and', home: 'Say two short sentences about your family. Then join them with and.' }
 });

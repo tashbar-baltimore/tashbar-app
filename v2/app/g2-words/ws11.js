@@ -36,23 +36,23 @@ WSU({
 }
 ],
 "SENT": {
-"nail": "Abba hammered a ___ to hang the picture.",
+"nail": "Abba can hang his hat on a ___.",
 "train": "A ___ runs on tracks.",
 "weigh": "How much does the box ___?",
 "prey": "Cats like to hunt for ___.",
-"sleigh": "The ___ moved over the ice.",
-"steak": "We ate ___ for dinner.",
+"sleigh": "The ___ slid on the snow.",
+"steak": "We ate ___ and rice.",
 "stay": "Please ___ in your seat.",
 "break": "Do not ___ the cup.",
 "main": "This is the ___ road.",
 "hay": "Horses eat ___."
 },
 "CLUE": {
-"steak": "a kind of meat",
+"steak": "meat you can grill",
 "stay": "not go",
 "break": "to crack into pieces",
-"main": "most important",
-"hay": "cut and dried grass"
+"main": "the top one",
+"hay": "grass for a horse to eat"
 },
 "RHY": [
 [
@@ -149,13 +149,13 @@ WSU({
 "sortHint": "Look for ai, ay, or the rest.",
 "hook": {
 "label": "The train",
-"title": "All aboard the <em>train</em>!",
+"title": "Get on the <em>train</em>!",
 "pic": "/pics/ws-u11-train.webp",
 "alt": "Naftali and Zaidy wait for a steam train",
 "lines": [
-"Long ago, the <b>main</b> way to travel was a <b>train</b>.",
-"Say <b>train</b>. Hear a say its name?",
-"Long a has many spellings!"
+"Back then, the <b>main</b> way to go was a <b>train</b>.",
+"In <b>train</b>, a says its name.",
+"Long a has lots of ways to spell it!"
 ]
 },
 "hookb": {
@@ -185,7 +185,7 @@ WSU({
 "Long a in the middle? Often <b>ai</b>.",
 "/l/. Write <b>l</b>."
 ],
-"end": "ai in the middle: nail. ay at the end: hay."
+"end": "ai is often in the middle: nail. ay is often at the end: hay."
 },
 {
 "label": "ay at the end",
@@ -198,9 +198,9 @@ WSU({
 "notes": [
 "/s/. Write <b>s</b>.",
 "/t/. Write <b>t</b>.",
-"Long a at the end? Write <b>ay</b>."
+"Long a at the end? Most often <b>ay</b>."
 ],
-"end": "Long a at the end of a word: ay."
+"end": "Long a at the end is most often ay: stay."
 },
 {
 "label": "eigh",
@@ -233,9 +233,9 @@ WSU({
 }
 ],
 "right": 1,
-"why": "Long a at the end: write <b>ay</b>. <b>hay</b>.",
+"why": "Long a at the end is most often <b>ay</b>. <b>hay</b>.",
 "pay": "Avi used ay at the end!",
-"hint": "Long a at the end of a word."
+"hint": "Long a at the end: most often ay."
 },
 "we3": {
 "w": "train",
@@ -245,7 +245,7 @@ WSU({
 "who": "Naftali",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "There are many ways to travel. A sleagh ride is fun. A horse will need to eat some hai. It is fun to take a trayn. You don't have to stai in your seat. Long ago, the train was the mayn way to travel. Some trains served staik for dinner.",
+"text": "A sleagh ride is fun. A horse will need to eat some hai. It is fun to ride a trayn, as well. You do not have to stai in your seat. Back then, the train was the mayn way to go. Some trains had staik for lunch.",
 "fix": [
 [
 "sleagh",
@@ -279,13 +279,13 @@ WSU({
 "alt": "Dovid",
 "wrote": "A <b>trayn</b> runs on tracks.",
 "opts": [
-"ay goes at the end. In the middle, write ai.",
-"He forgot the r.",
-"Train needs a silent e."
+"In train, the long a is ai.",
+"He left out the r.",
+"Train needs an e at the end."
 ],
 "right": 0,
 "n": "ai",
-"why": "Long a in the middle of a word: <b>ai</b>. <b>train</b>.",
+"why": "In the middle, long a is often <b>ai</b>. <b>train</b>.",
 "pay": "train has ai!",
 "w": "train"
 },
@@ -293,7 +293,7 @@ WSU({
 "say": "I can spell long a teams!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
-"home": "ask someone to read you the 10 words. Spell each one."
+"home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."
 },
 "teams": "eigh|ai|ay|ey|ea"
 });

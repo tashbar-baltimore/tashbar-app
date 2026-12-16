@@ -33,21 +33,21 @@ hook: { label: 'The bicycle', title: 'How many?', pic: '/pics/bicycle-at-rack.we
          { text: 'A <b>tricycle</b> has three wheels.' } ],
  point: 'Bi means two. Tri means three. The prefix tells you how many.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">I ride my ___ to shul.</p>', opts: ['bycycle', 'bicycle'], right: 1, n: 'bicycle',
- why: 'bi means two: <b>bicycle</b>.', pay: 'bicycle!' },
+ why: 'The prefix bi means two: <b>bicycle</b>.', pay: 'bicycle!' },
 teach: [
- { label: 'bi', title: 'Watch me spell <em>bicycle</em>.', parts: ['bi', 'cycle'], notes: ['Prefix: <b>bi</b>, two. b, i.', 'Then <b>cycle</b>: c, y, c, l, e.'], end: 'bi + cycle: bicycle. Two wheels.' },
+ { label: 'bi', title: 'Watch me spell <em>bicycle</em>.', parts: ['bi', 'cycle'], notes: ['Prefix: <b>bi</b>, two. Spell it b, i.', 'Then <b>cycle</b>: c, y, c, l, e.'], end: 'bi + cycle: bicycle. Two wheels.' },
  { label: 'tri', title: 'Now <em>triangle</em>.', parts: ['tri', 'angle'], notes: ['Prefix: <b>tri</b>, three.', 'Then <b>angle</b>, a corner.'], end: 'tri + angle: triangle. Three corners.' },
- { label: 'cent', title: 'Now <em>century</em>.', parts: ['cent', 'ury'], notes: ['Prefix: <b>cent</b>, a hundred. c, not s!', 'Then <b>ury</b>.'], end: 'cent + ury: century. A hundred years.' }
+ { label: 'cent', title: 'Now <em>century</em>.', parts: ['cent', 'ury'], notes: ['Prefix: <b>cent</b>, a hundred. Write c, not s!', 'Then <b>ury</b>.'], end: 'cent + ury: century. A hundred years.' }
 ],
 who: { kind: 'who', say: 'How do you spell "binoculars"? Who’s right?', show: '<p class="spsent">Zeidy looked at the birds with ___.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'bynoculars' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'binoculars' } ], right: 1,
- why: 'bi means two: two eyes. <b>binoculars</b>.', pay: 'Dovid spelled bi!', hint: 'Two eyepieces: which prefix?' },
-we3: { w: 'tricycle', hint: 'tri, then cycle.' },
+ why: 'The prefix bi means two: two eyes, <b>binoculars</b>.', pay: 'Dovid spelled bi!', hint: 'Two eyepieces: which prefix?' },
+we3: { w: 'tricycle', hint: 'It is tri, then cycle.' },
 par: { who: 'Yehuda', pic: '/pics/old-binoculars-on-books.webp', alt: 'Old binoculars resting on a stack of books',
  text: 'I looked through Zeidy’s binoculers. A boy rode by on a unicicle. His brother rode a tricycal. A centapede crawled on the path. Three birds sang like a treo. The roof was a triangel.',
  fix: [['binoculers', 'binoculars'], ['unicicle', 'unicycle'], ['tricycal', 'tricycle'], ['centapede', 'centipede'], ['treo', 'trio'], ['triangel', 'triangle']] },
 oops: { say: 'Avi spelled century as sentury. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'The shul is a <b>sentury</b> old.', opts: ['cent means a hundred: c, not s.', 'century has two n’s.', 'century ends in ey.'], right: 0, n: 'c',
+ wrote: 'The shul is a <b>sentury</b> old.', opts: ['The prefix cent means a hundred: c, not s.', 'Century has two n’s.', 'Century ends in ey.'], right: 0, n: 'c',
  why: 'cent + ury: <b>century</b>.', pay: 'Cent starts with c!', w: 'century' },
-done: { say: 'I can spell number prefixes!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I can spell number prefixes!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

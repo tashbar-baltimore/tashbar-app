@@ -15,7 +15,7 @@
       why: 'Count by ' + g + 's: ' + rep(0, k).map(function (x, i) { return (i + 1) * g; }).join(', ') + '. <b>' + k * g + '</b>.' }; },
     /* are the groups equal? Yes about half the time (MISTAKES 3d) */
     same: function () { var k = R(3, 4), g = R(3, 5), ok = R(0, 1), off = ok ? -1 : R(0, k - 1);
-      return { kind: 'pick', say: 'Are these groups equal?', show: plates(k, g, off), opts: ['Yes: each plate has ' + g, 'Yes: each plate has ' + (g + 1), 'No: one plate has ' + (g - 1)], right: ok ? 0 : 2, keep: true, n: ok ? 'yes' : 'no', short: 'equal groups?',
+      return { kind: 'pick', say: 'Are these groups equal?', show: plates(k, g, off), opts: ['Yes: each plate has ' + g, 'Yes: each plate has ' + (g + 1), 'No: one plate has ' + (g - 1)], right: ok ? 0 : 2, keep: true, n: ok ? 'yes' : 'no', short: 'Equal groups?',
         why: ok ? 'Every plate has ' + g + ': <b>equal groups</b>.' : 'One plate has only ' + (g - 1) + ': <b>not equal</b>.' }; },
     /* tap each row to add it: count by the row */
     rows: function (r, c) { r = r || R(3, 5); c = c || PV.pick([2, 5, 10]); return { kind: 'pad', act: 'addrows', n: r * c, say: r + ' rows of ' + c + '. Tap each row.', show: '<div class="partshow">' + PV.toks(0, { r: r, c: c }) + '</div>', short: r + ' rows of ' + c,

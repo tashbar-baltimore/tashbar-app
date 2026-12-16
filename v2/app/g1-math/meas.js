@@ -93,6 +93,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can measure with <em>cubes</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Pita\'s rope', home: 'measure a spoon with paper clips, end to end.' }, box);
+  G4.done(S, { say: 'I can measure with <em>cubes</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Pita\'s rope', home: 'Measure a spoon with paper clips, end to end.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-meas', skill: 'I can measure with cubes.', builds: 'Level 1, Lesson 16: compare numbers', grower: { label: 'Cubes', slots: 40 }, screens: S }); });
 })();

@@ -88,6 +88,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'Zeros become <em>nines</em>!', pic: PIC.scene, alt: PIC.alt, title: 'The fund board', home: 'a sefer costs $100. You have $37. How much more do you need?' }, box);
+  G4.done(S, { say: 'Zeros become <em>nines</em>!', pic: PIC.scene, alt: PIC.alt, title: 'The fund board', home: 'A sefer costs $100. You have $37. How much more do you need?' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-sub5', skill: 'I can subtract big numbers, even across zeros.', builds: 'Taking away in columns, and adding big numbers', grower: { label: 'Bricks for the shul', slots: 40 }, screens: S }); });
 })();

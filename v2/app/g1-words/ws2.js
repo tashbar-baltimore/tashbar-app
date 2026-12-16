@@ -12,9 +12,9 @@ SENT: {
  big: 'The cat is ___.', dig: 'Eli can ___ a pit.', fig: 'Eli has a ___.', lid: 'The pan has a ___.',
  him: 'Hop is sad. Pat ___!', did: 'Eli ___ it!', zip: 'Abba can ___ the bag.', tip: 'Tap the ___ of the pin.'
 },
-hook: { label: 'Pita wants it', title: 'Pita wants the <em>fig</em>!', pic: '/pics/g1-pita-p5.webp', alt: 'Eli holds up a purple fig while Pita the donkey looks up at it',
- lines: ['Eli has a <b>fig</b>.', 'Pita can nab it!'],
- point: ['Say <b>fig</b> slowly: f, i, g.', 'The middle sound is <b>i</b>, like igloo.'] },
+hook: { label: 'Pita', title: 'Eli has a <em>fig</em>!', pic: '/pics/g1-pita-p5.webp', alt: 'Eli holds up a purple fig while Pita the donkey looks up at it',
+ lines: ['Pita is big.', 'Can Pita nab it?'],
+ point: ['Say <b>fig</b> slowly: f, i, g.', 'The middle sound is <b>i</b>, like igloo.'], key: { parts: ['f', 'i', 'g'], at: [1] } },
 warm: [['cat', 'The cat sat on the mat.'], ['map', 'The map shows the way.']],
 teach: [{ w: 'pin', label: 'short i', note: 'Short i, like the start of igloo.' }, { w: 'big', label: 'big' }, { w: 'lid', label: 'lid' }],
 who: { kind: 'who', say: 'How do you spell "sit"? Who’s right?',

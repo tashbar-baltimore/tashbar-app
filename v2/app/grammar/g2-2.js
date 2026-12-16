@@ -9,8 +9,9 @@ GRU({
   skill: 'I can tell a statement from a question.',
   builds: 'Lesson 1: sentences and fragments',
   photos: [['/pics/g1-sukkah-p4.webp', 'Abba carries a pot and talks to Eli by the sukkah'], ['/pics/g1-sukkah-p8.webp', 'Eli laughs as a drop of rain lands on his kippah'], ['/pics/g1-sukkah-p6.webp', 'Shmuli and Eli point at a rainbow over the sukkah']],
-  hook: { label: 'Questions for Zeidy', title: 'Shmuli has questions for Zeidy.',
+  hook: { label: 'Questions for Zeidy', title: 'Tell or ask?',
     pic: '/pics/g1-sukkah-cover.webp', alt: 'Shmuli and Eli share an umbrella in the rain outside the sukkah',
+    pair: [{ text: 'It rained on the sukkah<b>.</b>' }, { text: '<b>Did</b> it rain on the sukkah<b>?</b>' }], point: 'One tells. It ends with a period. One asks. It ends with a question mark.',
     lines: ['Shmuli asks Zeidy: <b>Did it rain on your sukkah?</b>', 'Some sentences <b>tell</b>. Some sentences <b>ask</b>.', 'Today: how to tell them apart.'] },
   hookb: P('Which sentence asks something?', '', ['It rained on the sukkah.', 'Did it rain on the sukkah?', 'The sukkah got wet.'], 1, '<b>Did it rain on the sukkah?</b> asks. It wants an answer.', { pay: 'That one asks!' }),
   warm: [
@@ -93,5 +94,5 @@ GRU({
     So('Does it tell or ask? Sort.', TA, [['Where did it go', 1], ['It fell down', 0], ['Can you see it', 1], ['I see it', 0]], 'Asks: <b>Where did it go? Can you see it?</b>')
   ],
   done: { say: 'I can tell a statement from a question!', pic: '/pics/g1-sukkah-p7.webp', alt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah',
-    made: 'The questions you fixed for Zeidy', home: 'ask someone at home three questions. Start one with why.' }
+    made: 'The questions you fixed for Zeidy', home: 'Ask someone at home three questions. Start one with why.' }
 });

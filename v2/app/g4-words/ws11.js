@@ -27,21 +27,21 @@ hook: { label: 'The garden', title: 'One sound, two spellings.', pic: '/pics/com
          { text: 'He got dirt on his <b>shirt</b>.', pic: '/pics/ws-w-shirt.webp', alt: 'A boy\'s white button shirt' } ],
  point: 'Fern has er. Shirt has ir. Both say /er/, so learn which one each word uses.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">A little ___ sang outside.</p>', opts: ['bird', 'burd'], right: 0, n: 'bird',
- why: '<b>bird</b> is spelled with ir. Picture it!', pay: 'bird, with ir!' },
+ why: '<b>Bird</b> is spelled with ir. Picture it!', pay: 'Bird, with ir!' },
 teach: [
- { label: 'er', title: 'Watch me spell <em>herb</em>.', parts: ['h', 'er', 'b'], notes: ['/h/. Write <b>h</b>.', '/er/. In herb it is <b>er</b>.', '/b/. Write <b>b</b>.'], end: 'herb: h, er, b.' },
- { label: 'ir', title: 'Now <em>shirt</em>.', parts: ['sh', 'ir', 't'], notes: ['/sh/. Write <b>sh</b>.', '/er/. In shirt it is <b>ir</b>.', '/t/. Write <b>t</b>.'], end: 'shirt: sh, ir, t.' },
+ { label: 'er', title: 'Watch me spell <em>herb</em>.', parts: ['h', 'er', 'b'], notes: ['/h/. Write <b>h</b>.', '/er/. In herb it is <b>er</b>.', '/b/. Write <b>b</b>.'], end: 'Herb: h, er, b.' },
+ { label: 'ir', title: 'Now <em>shirt</em>.', parts: ['sh', 'ir', 't'], notes: ['/sh/. Write <b>sh</b>.', '/er/. In shirt it is <b>ir</b>.', '/t/. Write <b>t</b>.'], end: 'Shirt: sh, ir, t.' },
  { label: 'ur', title: 'Now <em>turkey</em>.', parts: ['t', 'ur', 'k', 'ey'], notes: ['/t/. Write <b>t</b>.', '/er/. In turkey it is <b>ur</b>.', '/k/. Write <b>k</b>.', 'Long e at the end. Write <b>ey</b>.'], end: 'tur · key: turkey.' }
 ],
 who: { kind: 'who', say: 'How do you spell "nurse"? Who’s right?', show: '<p class="spsent">The ___ checked my arm.</p>',
  opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'nurse' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'nerse' } ], right: 0,
- why: '<b>nurse</b> has ur, like turn and curl.', pay: 'Naftali used ur!', hint: 'Think of purse. Same ending!' },
-we3: { w: 'dirt', hint: 'd, then ir, then t.' },
+ why: '<b>Nurse</b> has ur, like turn and curl.', pay: 'Naftali used ur!', hint: 'Think of purse. Same ending!' },
+we3: { w: 'dirt', hint: 'Spell it: d, then ir, then t.' },
 par: { who: 'Ari', pic: '/pics/compost-bin-food-scraps.webp', alt: 'A wooden garden bin of scraps',
  text: 'I was ferst in the garden today. I got durt on my shurt. A berd sat on the fence. I cut a fresh hurb for Ima. Then I took a tern with the hose.',
  fix: [['ferst', 'first'], ['durt', 'dirt'], ['shurt', 'shirt'], ['berd', 'bird'], ['hurb', 'herb'], ['tern', 'turn']] },
 oops: { say: 'Eli spelled curl as cirl. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
  wrote: 'The cat likes to <b>cirl</b> up.', opts: ['curl is spelled with ur.', 'curl is spelled with er.', 'curl needs a silent e.'], right: 0, n: 'ur',
- why: '/er/ in curl is <b>ur</b>: <b>curl</b>, like turn.', pay: 'ur, like turn!', w: 'curl' },
-done: { say: 'I can spell er, ir and ur words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ why: '/er/ in curl is <b>ur</b>: <b>curl</b>, like turn.', pay: 'It is ur, like turn!', w: 'curl' },
+done: { say: 'I can spell er, ir and ur words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });
