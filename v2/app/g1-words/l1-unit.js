@@ -147,7 +147,7 @@
       BINS.forEach(function (v, b) { shuffle(binWords(v)).slice(0, per).forEach(function (w) { cs.push([w, b]); }); });
       cs = shuffle(cs).slice(0, n);
       if (cs.every(function (c) { return c[1] === cs[0][1]; })) return picSort(n, say);   /* never all in one pile */
-      return { kind: 'sort', say: say || (P ? P.sortSay : 'Sort by the vowel sound.'), show: '<p class="spsent">Tap the small speaker to hear a picture.</p>', bins: BINS.map(binName), cards: cs.map(function (c) { return [card(c[0]), c[1]]; }),
+      return { kind: 'sort', say: say || (P ? P.sortSay : 'Sort by the vowel sound.'), show: '', bins: BINS.map(binName), cards: cs.map(function (c) { return [card(c[0]), c[1]]; }),
         why: BINS.map(function (v, b) { var f = cs.filter(function (c) { return c[1] === b; }).map(function (c) { return c[0]; }); return f.length ? binText(v) + ': <b>' + f.join(', ') + '</b>' : ''; }).filter(Boolean).join('. ') + '.',
         short: 'Sort ' + cs.map(function (c) { return c[0]; }).join(', '), ansText: cs.map(function (c) { return c[0] + ' → ' + binText(BINS[c[1]]); }).join(', ') };
     };
@@ -155,10 +155,10 @@
     var findSound = function (say) {
       if (P) { drawSort(); var py = shuffle(P.sort[0][1]).slice(0, 3), pn = shuffle(P.sort[1][1]).slice(0, 3);
         if (pn.length < 3) pn = pn.concat(shuffle(P.other.filter(function (w) { return PIC[w] && !P.test.test(w) && py.indexOf(w) < 0; })).slice(0, 3 - pn.length));   /* a short second pile: fill with pictures of other words */
-        return { kind: 'findall', say: say || P.findSay, show: '<p class="spsent">Tap the small speaker to hear a picture. Then Check.</p>', cards: shuffle(py.concat(pn)).map(card), find: py.map(card),
+        return { kind: 'findall', say: say || P.findSay, show: '', cards: shuffle(py.concat(pn)).map(card), find: py.map(card),
           why: P.sort[0][0] + ': <b>' + py.join(', ') + '</b>.', short: P.findSay, ansText: py.join(', ') }; }
       var yes = shuffle(VOW[V].words).slice(0, 3), no = shuffle(binWords('-').filter(function (w) { return vowOf(w) !== V; })).slice(0, 3);
-      return { kind: 'findall', say: say || 'Tap the pictures with ' + NAMES[V] + '.', show: '<p class="spsent">Tap the small speaker to hear a picture. Then Check.</p>',
+      return { kind: 'findall', say: say || 'Tap the pictures with ' + NAMES[V] + '.', show: '',
         cards: shuffle(yes.concat(no)).map(card), find: yes.map(card), why: NAMES[V] + ': <b>' + yes.join(', ') + '</b>.', short: 'Pictures with ' + V, ansText: yes.join(', ') };
     };
     /* rhyme: two pictures that rhyme with the word, two that do not (same first sound or same vowel, never the same ending) */
@@ -174,7 +174,7 @@
       var ok = function (w) { return KEYS.indexOf(w) < 0 && fam.indexOf(w) < 0 && w.slice(-2) !== target.slice(-2) && w.slice(-1) !== target.slice(-1); };
       var near = shuffle(SAFEU.filter(function (w) { return ok(w) && (w[0] === target[0] || vowOf(w) === tv); })), far = shuffle(SAFEU.filter(function (w) { return ok(w) && near.indexOf(w) < 0; }));
       var no = near.concat(far).slice(0, 6 - yes.length), one = yes.length === 1;
-      return { kind: 'findall', say: one ? 'Tap the picture that rhymes with ' + target + '.' : 'Tap the pictures that rhyme with ' + target + '.', show: '<p class="spsent">Rhymes with <b>' + target + '</b>. Tap the speaker to hear.</p>',
+      return { kind: 'findall', say: one ? 'Tap the picture that rhymes with ' + target + '.' : 'Tap the pictures that rhyme with ' + target + '.', show: '<p class="spsent l1kw"><b>' + target + '</b></p>',
         cards: shuffle(yes.concat(no)).map(card), find: yes.map(card), why: '<b>' + yes.join('</b> and <b>') + '</b> end' + (one ? 's' : '') + ' like <b>' + target + '</b>.', short: 'Rhymes with ' + target, ansText: yes.join(', ') };
     };
     /* read the word, tap its picture: the other pictures differ from it by one or two sounds, so he must read every letter */
@@ -189,7 +189,7 @@
     };
     /* words he reads: today's picture words where every letter says one sound (no sh, ck, ll ... before they are taught) */
     /* middle-sound questions: half today's words, half CVC picture words with another vowel, so the answer is not always today's vowel (MISTAKES 3d) */
-    var OTHER = Object.keys(PIC).filter(function (w) { return /^[^aeiou][aeiou][^aeiou]$/.test(w) && w[1] !== V; }), midN = 0;
+    var OTHER = Object.keys(PIC).filter(function (w) { return /^[^aeiouwy][aeiou][^aeiouwyr]$/.test(w) && w[1] !== V; })   /* no w, y, r at the end (cow, toy, car: the vowel says another sound) */, midN = 0;
     /* Units 6 on: a missing-sound question on today's pattern (the gap shows where), or, in the magic-e units, "short or long?" */
     var soundU = function (w) {
       if (P.ls) {   /* rule 12: no short-or-long 2-way guess; he reads 6 words and taps every one with the long vowel (3 right) */
@@ -221,7 +221,7 @@
       return [spellW(w[0], 'Spell it.', false), spellW(w[1], 'Spell it.', false), mid(), readPic(pick(READ)), spellW(w[3], 'Spell it.', false), rhyme()]; };
 
     /* for the answer-key check (v2/app/g1-words/check-keys.js): every item maker, so a script can draw each one many times */
-    window.__L1 = { SAFE: SAFEU, seg: seg, P: P, twins: twins, soundU: P ? soundU : null, picSort: picSort, sound: sound, rhyme: rhyme, readPic: readPic, spellW: spellW, spellSent: spellSent, findSound: findSound, checkSet: checkSet, LEVELS: LEVELS, READ: READ, PIC: PIC, VOW: VOW, RIME: RIME, cfg: C };
+    window.__L1 = { OTHER: OTHER, SAFE: SAFEU, seg: seg, P: P, twins: twins, soundU: P ? soundU : null, picSort: picSort, sound: sound, rhyme: rhyme, readPic: readPic, spellW: spellW, spellSent: spellSent, findSound: findSound, checkSet: checkSet, LEVELS: LEVELS, READ: READ, PIC: PIC, VOW: VOW, RIME: RIME, cfg: C };
     /* --- the screens --- */
     var S = [];
     S.push({ id: 'hook', sec: 'warm', label: C.hook.label, run: function (sc) {
