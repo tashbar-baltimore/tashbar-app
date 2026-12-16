@@ -65,7 +65,7 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['After the comma: always 3 digits.', true]; PV.ask(sc, I.words(470008), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Name each place from the right: ones, tens, hundreds ...', true]; PV.ask(sc, I.worth(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var SEC = [[42315, 'Section A', [3, 12, 3, 1, 5]], [126090, 'Section B', [1, 1, 16, 0, 9, 0]], [21803, 'Section C', [1, 11, 8, 0, 3]]], si = 0;
+  var SEC = [[42315, 'Section A', [3, 12, 3, 1, 5]], [126090, 'Section B', [1, 1, 16, 0, 9, 0]], [21803, 'Section C', [1, 11, 8, 0, 3]], [30510, 'Section D', [2, 10, 4, 11, 0]], [200007, 'Section E', [1, 9, 9, 9, 9, 17]]], si = 0;
   S.push({ id: 'big', sec: 'build', label: 'Count the crowd', run: function bigRun(sc) {
     var o = SEC[si]; window.__big = { ask: true }; STAGE.item();
     var it = I.discs(o[0]); it.start = o[2]; it.why = 'Trade 10 for 1 to the left. Then it is <b>' + F(o[0]) + '</b>.'; it.say = o[1] + ': make the ushers\' count.'; it.show = '<div class="order" style="font-size:24px">' + PV.wordsL(o[0]) + '</div>'; it.pay = F(o[0]) + ' in ' + o[1] + '!';
