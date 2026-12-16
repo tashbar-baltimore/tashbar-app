@@ -51,3 +51,11 @@ Result: **Needs work** (`docs/v2-gallery/reviews/g4-words.json`). All 5 reach Do
 1. Add `builds` to every Grade 4 and Grade 5 unit. None of the 28 Grade 4 units has one (NEVER BEND 3). Name the exact unit and skill.
 2. Find every "Write X." / "X in the middle" / "X at the end" rule in units 1-28 and add "often", or name the words that break it. The same mistake will be in the units I have not read yet, so fix it everywhere before I review 6-10 (MISTAKES 1).
 3. Smaller notes: ws3's heart word piece follows the ie rule; ws4's warm-up word beach is not a Unit 3 word; ws1's sort hint "middle sound" does not fit odd.
+
+### Review WS-G4 units 6-10 (REV1, 2026-12-16)
+Played to Done at 1366 and 390 (with misses): 10 OK, 0 fails. Every answer checked: **no wrong answers.** All five **Needs work**, mainly because `builds` is still missing in every g4-words unit (NEVER BEND 3): add one line per unit naming the unit and skill it builds on, and the five can go to Ready.
+The 3 changes that matter most:
+1. **Add `builds`** to every unit (ws1-28).
+2. **ws7, false rule:** "/ch/ right after a short vowel. Write tch." breaks on much, such, rich, which (which is the unit's own heart word). Say "often tch" and name those four.
+3. **ws6 and ws10, rules that need "often":** "/k/ after a short vowel: ck" and "/l/ after a short vowel: ll" (picnic, plastic, pal, until): say "at the end of a short word". "Keep the whole base word" (happiness, beautiful, easily): say "most base words".
+ws8 and ws9: every rule holds.
