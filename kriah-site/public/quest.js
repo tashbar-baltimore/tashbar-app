@@ -132,7 +132,7 @@ function meet(s, stage, ad){
     if(lit===3){ say(['Yes!','Now you know it!','It is yours!'][Math.floor(Math.random()*3)]); setTimeout(() => twins(s, stage, ad) || go(Q.W.front, 'Next', next), 500); } }));
 }
 function twins(s, stage, ad){ const m = s.it; if(!m.twins || !m.twins.length || s.twinsShown) return false; s.twinsShown = true;
-  const tw = m.twins[0], other = tw[0]===m.t ? tw[1] : tw[0], N = C().NEK, show = x => N[x] ? (x==='shuruk'?'וּ':'א'+N[x][0]) : x;
+  const tw = m.twins[0], other = tw[0]===m.t ? tw[1] : tw[0], N = C().NEK, show = x => N[x] ? (x==='shuruk'?'וּ':'מ'+N[x][0]) : x;
   stage.querySelectorAll('.qcard').forEach(x=>x.classList.add('out'));
   const nm = x => N[x] ? N[x][1] : (C().NAME[x] || '');   // the boy sees two names; the how-to-tell line is for the grown-up (and the General says it)
   card(stage, `<div class="qtwins"><div><div class="qbig">${heb(show(m.t))}</div><p class="qrule">${esc(nm(m.t))}</p></div><div class="qvs">or</div><div><div class="qbig">${heb(show(other))}</div><p class="qrule">${esc(nm(other))}</p></div></div>`, 'meet');
@@ -142,7 +142,7 @@ function twins(s, stage, ad){ const m = s.it; if(!m.twins || !m.twins.length || 
 /* I do: the parts float apart, then slide together into one beat; the grown-up reads the model aloud */
 function model(s, stage, ad){
   const it = s.it;
-  if(it.ear || !it.parts || (it.parts.length===1 && !/\s/.test(it.parts[0]))){ /* one beat: nothing to join */ card(stage, face(it)); ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Show him how: ' : 'Read it to him smoothly: '}<b>${esc(it.say)}</b></p>`; ad.hidden=false; go(Q.W.front, 'Next', next, 900); return; }
+  if(it.ear || !it.parts || (it.parts.length===1 && !/\s/.test(it.parts[0]))){ /* one beat: nothing to join */ card(stage, face(it)); if(!it.ear) say(`Listen: ${it.say}!`); ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Show him how: ' : 'Read it to him smoothly: '}<b>${esc(it.say)}</b></p>`; ad.hidden=false; go(Q.W.front, 'Next', next, 900); return; }
   const parts = it.parts, line = bigOf(it)==='line' || parts.some(x=>/\s/.test(x)), heb1 = !line && /[֐-׿]/.test(parts[0]);
   const ps = line || !it.partsSay || it.partsSay.some(x=>/[֐-׿]/.test(x)) ? (line ? String(it.say).split(/\s+/) : (it.partsSay||parts)) : it.partsSay;   // a siddur line: whole, word by word
   const c = card(stage, `<div class="qslide">${heb1 ? parts.map((p,n)=>`<span class="qpart" style="--n:${n};--of:${parts.length}">${heb(p)}</span>`).join('') : ''}</div>

@@ -90,7 +90,7 @@ const L = [
 
 /* nekudos under Mem: [key, name, sound, peg, how, status, art] (the dots are drawn by us, as the peg) */
 const NK = [
- ['kometz','Kometz','aw','Kometz. Little T. aw!','Two fingers make the T. Mouth tall: "aw". Always next to Pasach.','published (mouth cue)',
+ ['kometz','Kometz','aw','Kometz. Little T. aw!','Two fingers make the T. Mouth tall: "aw".','published (mouth cue)',
    `<rect x="80" y="170" width="40" height="7" rx="2" fill="#123"/><rect x="96" y="170" width="8" height="24" rx="2" fill="#123"/>`+mouth(true)],
  ['pasach','Pasach','ah','Pasach. Flat line. ah!','One flat finger. Mouth wide, like at the doctor: "ahh".','published (mouth cue)',
    `<rect x="78" y="172" width="44" height="7" rx="2" fill="#123"/>`+mouth(false)],

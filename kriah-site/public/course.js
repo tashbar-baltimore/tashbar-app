@@ -155,7 +155,7 @@ function titleOf(n){ const k=n[n.length-1]; if(NEK[k]) return 'Meet '+NEK[k][1];
 const WORDS = [
  ['שָׁם','shawm','there'],['מָר','mawr','bitter'],['רָם','rawm','high'],['תָּם','tawm','whole and simple'],['שָׁר','shawr','he sings'],['מָן','mawn','the mon in the midbar'],
  ['רָן','rawn','sings with joy'],['דָּן','Dawn','Dan, a shevet'],['הָר','hawr','a mountain'],['שָׁלָם','shaw-lawm','whole'],['מָשָׁל','maw-shawl','a mashal'],['בָּרָד','baw-rawd','hail'],
- ['דָּר','dawr','lives'],['הָדָר','haw-dawr','beauty'],
+ ['דָּר','dawr','lives'],['הָדָר','haw-dawr','beauty'],['נַהַר','na-har','a river'],['דַּל','dal','poor'],['בַּר','bar','a son (bar mitzvah)'],['אָמַר','aw-mar','he said'],['אַל','al','do not'],
  ['גַּם','gam','also'],['דָּג','dawg','a fish'],['אָדָם','aw-dawm','a person'],['חַם','cham','hot'],['קַר','kar','cold'],['טַל','tal','dew'],['סַל','sal','a basket'],['עַם','am','a nation'],
  ['שַׁעַר','sha-ar','a gate'],['נַעַר','na-ar','a boy'],['גַּן','gan','a garden'],['צַד','tzad','a side'],['יָם','yawm','the sea'],['יָד','yawd','a hand'],['חַג','chag','a Yom Tov'],['קָם','kawm','got up'],
  ['קַל','kal','easy'],['מָה','maw','what'],['בָּא','baw','came'],['אַתָּה','at-taw','you'],['עַתָּה','at-taw','now'],['שָׁנָה','shaw-naw','a year'],['חַלָּה','chal-law','challah'],['מַצָּה','matz-tzaw','matzah'],
@@ -204,9 +204,10 @@ const carrier = c => c.length>1 ? c : c;   // a letter as written (with its dot)
 function beatOf(c, v){ if(v==='shuruk') return {show:c+'וּ', say:V[c]+'oo'}; if(v==='cholamvav') return {show:c+'וֹ', say:V[c]+'o'}; return {show:c+NEK[v][0], say:V[c]+NEK[v][2]}; }
 const sofOf = c => SOF[c] || c;
 function made(K, seed, want){   // a pool of made-up beats and short made-up words he can read, the new thing first
+  // never a dotted letter right after a nekudah (DOUBLE): in real Hebrew it doubles (שָׁבָּ is not "shaw-baw"); the doubling lesson uses real words
   const R = rng(seed), lets = LETTERS.filter(c=>K.has(c) && !'ךםןףץ'.includes(c)), ends = LETTERS.filter(c=>K.has(c) && !'אהעוי'.includes(c) && (c.length===1||c==='שׁ'||c==='שׂ'));
   const vows = VOWELS.filter(v=>K.has(v)).concat(K.has('cholamvav')?['cholamvav']:[]), out=[], seen=new Set();
-  const add = it => { if(!it || seen.has(it.show) || BAD.test(it.show.replace(/[^א-ת]/g,'')) || rude(it.say) || !can(it.show, K)) return; seen.add(it.show); out.push(it); };
+  const add = it => { if(!it || seen.has(it.show) || BAD.test(it.show.replace(/[^א-ת]/g,'')) || rude(it.say) || DOUBLE(it.show) || !can(it.show, K)) return; seen.add(it.show); out.push(it); };
   const pick = a => a[Math.floor(R()*a.length)];
   for(let k=0;k<400 && out.length<60;k++){
     const ruled = rulePattern(want, K, R, lets, vows, pick); if(ruled){ add(ruled); if(R()<.7) continue; }
@@ -244,7 +245,7 @@ const TWINS = [['בּ','כּ','Beis has a corner. Kaf is round.'],['ב','כ','Ve
  ['בּ','ב','Dot: b. No dot: v.'],['כּ','כ','Dot: k. No dot: ch.'],['פּ','פ','Dot: p. No dot: f.'],['תּ','ת','Dot: t. No dot: s.'],['שׁ','שׂ','Dot on the right: sh. Dot on the left: s.'],
  ['kometz','pasach','Kometz is a little T: aw. Pasach is a flat line: ah.'],['segol','tzeirei','Segol: three eggs, eh. Tzeirei: two eggs, ay.'],['chirik','tzeirei','Chirik: one dot, ee. Tzeirei: two dots, ay.'],['cholam','shuruk','Dot up high: o. Dot in the Vov: oo.']];
 function meet(t, K){   // everything the "meet" screen needs for one new thing
-  if(NEK[t]) return {kind:'nek', t, glyph:t==='shuruk'?'וּ':'א'+NEK[t][0], name:NEK[t][1], sound:NEK[t][2], twins:TWINS.filter(x=>(x[0]===t&&K.has(x[1]))||(x[1]===t&&K.has(x[0])))};
+  if(NEK[t]) return {kind:'nek', t, glyph:t==='shuruk'?'וּ':'מ'+NEK[t][0], name:NEK[t][1], sound:NEK[t][2], twins:TWINS.filter(x=>(x[0]===t&&K.has(x[1]))||(x[1]===t&&K.has(x[0])))};
   if(t==='cholamvav') return {kind:'nek', t, glyph:'וֹ', name:'Vov with a dot on top', sound:'o', hint:'Dot on top says o', rule:'A Vov with a dot on its head is not a letter. It says o: שָׁלוֹם says "shaw-lom".', ex:'שָׁלוֹם', twins:[]};
   if(t==='kaf-sheva') return {kind:'rule', t, glyph:'ךְ', name:'Chaf at the end with a Sheva', sound:'ch', hint:'It still says ch', rule:'Chaf at the end often has a Sheva inside. It still says ch: מֶלֶךְ says "me-lech".', ex:'מֶלֶךְ', twins:[]};
   if(RULES[t]) return {kind:'rule', t, glyph:RULES[t].ex, name:RULES[t].name, hint:RULES[t].hint, rule:RULES[t].line, ex:RULES[t].ex, twins:[]};
