@@ -1,0 +1,44 @@
+/* v2/app/g4-words/ws8.js: Grade 4 Word Study, Unit 8 (Three-letter blends). Code WS.G4.U08.
+   SOURCE: Mrs. Khaver's Grade 4 spelling book, Unit 8: her skill and words (shred script straps sprang throb shriek screw strand splashing throat).
+   Added (same pattern, until the full list is in): splash (for splashing), spray, split. Our own sentences.
+   New rule: three consonants together at the start, and you hear every one: scr, str, spr, spl, shr, thr (sh and th count as one sound).
+   Builds on: Unit 7 (digraphs); Grade 2 Unit 10. Engine: ../g2-words/ws-unit.js. */
+WSU({
+id: 'g4-ws8', skill: 'I can spell three-letter blends.', teams: 'ie|ew|oa|ay',
+groups: [
+ { bin: 'scr, str', tap: 'scr or str', words: ['script', 'screw', 'straps', 'strand'] },
+ { bin: 'spr, spl', tap: 'spr or spl', words: ['sprang', 'spray', 'splash', 'split'] },
+ { bin: 'shr, thr', tap: 'shr or thr', words: ['shred', 'shriek', 'throb', 'throat'] }
+],
+SENT: {
+ script: 'The sofer writes in a neat ___.', screw: 'Turn the ___ to hold the shelf.', straps: 'Pull the ___ of your backpack tight.', strand: 'A ___ of hair fell on his face.',
+ sprang: 'The cat ___ onto the fence.', spray: 'Ima will ___ the plants with water.', splash: 'The ducks ___ in the pond.', split: 'We ___ the apple in two.',
+ shred: 'Please ___ the old papers.', shriek: 'We heard a loud ___ from the owl.', throb: 'My finger began to ___ after I hit it.', throat: 'Drink tea for a sore ___.'
+},
+CLUE: { script: 'a kind of handwriting', strand: 'one thin thread or hair', sprang: 'jumped (long ago)', shriek: 'a loud, sharp scream', throb: 'to beat with pain', shred: 'to tear into strips' },
+RHY: [ ['few', ['screw', 'new'], ['saw', 'throb']], ['hand', ['strand', 'band'], ['hound', 'split']], ['boat', ['throat', 'coat'], ['bat', 'shred']], ['day', ['spray', 'stay'], ['dot', 'script']], ['rang', ['sprang', 'sang'], ['ring', 'straps']] ],
+warm: [ ['kitchen', 'We bake in the kitchen.'], ['reach', 'I can\u2019t reach it.'] ],
+review: [ ['unlock', 'Unlock the door.'], ['whisper', 'Please whisper.'] ],
+heart: [ ['straight', 'Draw a straight line.'], ['shoe', 'Tie your shoe.'], ['thought', 'I thought so.'] ],
+sortSay: 'Sort by the blend.', sortHint: 'Say the first three sounds.',
+hook: { label: 'The river', title: 'The river <em>sprang</em> over the rocks.', pic: '/pics/brown-rushing-river.webp', alt: 'Fast brown water rushing and splashing in a river',
+ lines: ['We heard the water <b>splash</b>.', 'A <b>strand</b> of weed floated by.', 's \u00b7 p \u00b7 l: three sounds together!'] },
+hookb: { kind: 'pick', say: 'Which word starts with three sounds?', show: '<p class="spsent">Listen to the start.</p>', opts: ['strand', 'sand'], right: 0, n: 'strand',
+ why: '<b>str</b>and: s, t, r. Three sounds.', pay: 'str: three sounds!' },
+teach: [
+ { label: 'scr', title: 'Watch me spell <em>script</em>.', parts: ['s', 'c', 'r', 'i', 'p', 't'], notes: ['/s/. Write <b>s</b>.', '/k/. Write <b>c</b>.', '/r/. Write <b>r</b>. Three sounds: scr!', 'Short i. Write <b>i</b>.', '/p/. Write <b>p</b>.', '/t/. Write <b>t</b>.'], end: 'scr at the start: script.' },
+ { label: 'thr', title: 'Now <em>throat</em>.', parts: ['th', 'r', 'oa', 't'], notes: ['/th/. Write <b>th</b>.', '/r/. Write <b>r</b>. th + r!', 'Long o. Write <b>oa</b>.', '/t/. Write <b>t</b>.'], end: 'thr at the start: throat.' },
+ { label: 'shr', title: 'Now <em>shriek</em>.', parts: ['sh', 'r', 'ie', 'k'], notes: ['/sh/. Write <b>sh</b>.', '/r/. Write <b>r</b>.', 'Long e, spelled <b>ie</b> here.', '/k/. Write <b>k</b>.'], end: 'shr at the start, ie for long e: shriek.' }
+],
+who: { kind: 'who', say: 'How do you spell "screw"? Who\u2019s right?', show: '<p class="spsent">Turn the ___ to hold the shelf.</p>',
+ opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'screw' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'scew' } ], right: 0,
+ why: 'Say all three: s \u00b7 c \u00b7 <b>r</b>. Then ew. <b>screw</b>.', pay: 'Naftali kept the r!', hint: 'Say all three sounds at the start.' },
+we3: { w: 'splash', hint: 's, p, l, then ash.' },
+par: { who: 'Chaim', pic: '/pics/brown-rushing-river.webp', alt: 'A rushing river',
+ text: 'We hiked by the river. The water sprung over the rocks with a big spash. I heard an owl shreek. My backpack stapps were tight. My sore throt began to throb. I tore a shed of paper to write in my notebook.',
+ fix: [['sprung', 'sprang'], ['spash', 'splash'], ['shreek', 'shriek'], ['stapps', 'straps'], ['throt', 'throat'], ['shed', 'shred']] },
+oops: { say: 'Eli spelled split as spit. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
+ wrote: 'We <b>spit</b> the apple in two.', opts: ['He lost the l. Say all three: s, p, l.', 'split needs a silent e.', 'split has two t\u2019s.'], right: 0, n: 'spl',
+ why: 's \u00b7 p \u00b7 <b>l</b> \u00b7 i \u00b7 t: <b>split</b>.', pay: 'spl!', w: 'split' },
+done: { say: 'I can spell three-letter blends!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+});
