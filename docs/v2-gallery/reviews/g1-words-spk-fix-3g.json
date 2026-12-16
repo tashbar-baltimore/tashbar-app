@@ -1,0 +1,81 @@
+{
+ "batch": "WS-G1-SPK-FIX (+ WS-G1-E: g1-words/ws5b, ws8b)",
+ "reviewer": "independent (seat 3G, session_019CjfB3iZzUBn1XCHhUmSbs; built none of Level 1 Word Study)",
+ "date": "2026-12-16",
+ "kind": "maker re-review + 2 lessons",
+ "how": "Listed every word the middle-sound pool OTHER lets in (cat cap hat map mat pan can bag jam bat pin mop pot top dog box fox net sun bug bun cup nut tub hut cub: all short vowels, no cow or car); grep: no 'Tap the small speaker' line left; check-keys.js 0 fails, check-read.js 0 words; read every line of ws5b.js and ws8b.js (rules, sentences, Who's right?, chain, oops, heart words); played ws1, ws5b, ws8b to Done at 1366 and 390 with misses: 6 OK, 0 fails; looked at both openings at 390 (the picture matches the words; the point box b·a·ck, s·w·i·ng).",
+ "verdict": "Pass: the 3L points are fixed; ws5b and ws8b Pass, 0 wrong answers",
+ "wrong": [],
+ "lessons": {
+  "g1-words/ws1 (maker fix)": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "The middle-sound item now draws only true short-vowel CVC words; cow and car are gone and check-keys fails on any."
+  },
+  "g1-words/ws5b": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Rules are true as worded: k after a short vowel 'most often ck'; f, l, s 'often doubled, not always: bus, yes' (P.other holds bus, yes, gas, if, pal). Who's right? duck with 3 choices (duk, duck, dock); oops hil -> hill; chain back-sack-sock-lock-luck-duck-tuck, one change each; heart words put, full. Small: the hook says 'its back' while the picture's alt says 'her back' (alt only)."
+  },
+  "g1-words/ws8b": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "ng taught as one sound, nk as n then k (the oops 'sik' and Who's right? 'buk' both lose the n); win vs wing taught side by side; chain sink-sank-tank-thank-think-pink-wink, one change each; th words come after Unit 7; heart words they, there."
+  }
+ },
+ "change": [],
+ "upgrade": [
+  "Big moment scored 3 in both: it is the maker's usual one; nothing to fix."
+ ]
+}
