@@ -172,7 +172,7 @@ function next() {
   if (due >= 0 && R.asked >= 1) { it = R.again.splice(due, 1)[0].it; again = true; }
   else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++; }
   else if (R.again.length) { it = R.again.shift().it; again = true; }
-  else return finish();
+  else return afterBanner(finish);   /* the end card waits until a banner ('20 in a row! +$1.00') has gone, so it never covers the summary (review 3) */
   if (!again && !R.race && !R.stretch && R.q.length >= STRETCH * 2 && R.k === R.q.length - STRETCH + 1) stretchStart();   /* the 5th gate from the end */
   it.again = again; cur = it; armed = false; seq++; S.item(); if (again) { S.paid = true; }   /* a gate that comes back does not pay twice */
   const p = HP.prompt(it), lvName = (B.level(it.lv) || {}).name || '';
@@ -181,7 +181,7 @@ function next() {
   $('#hear').onclick = () => S.speak(p.say);
   $('#how').onclick = () => howTo(it);
   S.speak(p.say);
-  const rise = () => { if (cur !== it) return; if (W.moundAhead()) return setTimeout(rise, 120); W.spawnGates(it.gates); };   /* never while a snow mound is still ahead */
+  const rise = () => { if (cur !== it) return; if (W.moundAhead() || document.querySelector('.st-banner')) return setTimeout(rise, 120); W.spawnGates(it.gates); };   /* never while a snow mound is still ahead, nor under a banner (review 3: Big air, Final stretch sat over live gate words) */
   setTimeout(rise, 700);   /* the voice leads, then the gates rise; he may choose once he can read them (onNear) */
 }
 function hint() {
@@ -243,7 +243,7 @@ function jumped(on) {
 const STRETCH = 5, STRETCH_MS = 52000;
 function stretchStart() {
   R.stretch = { got: 0, t: 0, last: W.clock(), done: false };
-  S.banner('<b>Final stretch!</b> Beat the sled to the hollow: ' + STRETCH + ' clean gates.'); SFX.bells();
+  S.banner(innerWidth < 600 ? '<b>Final stretch!</b> ' + STRETCH + ' clean gates.' : '<b>Final stretch!</b> Beat the sled to the hollow: ' + STRETCH + ' clean gates.'); SFX.bells();   /* a short line on a phone (review 3) */
   const el = document.createElement('div'); el.className = 'sl-race'; el.id = 'race';
   el.innerHTML = '<div class="sl-rtrack"><img class="sl-rsled" src="/pics/snow-sled.webp" alt="the supply sled"><img class="sl-rme" src="/pics/snow-skier-back.webp" alt="you"><span class="sl-rlab">Final stretch</span><span class="sl-rflag" aria-label="the hollow"></span></div>';
   const hud = $('#hud'); if (hud) hud.after(el);
@@ -296,6 +296,7 @@ function spot() { const d = document.createElement('div'), sp = W.screenOf(Math.
 function tag() { const t = $('#tag'); if (!t || !R) return; t.textContent = R.race ? R.right + ' of ' + R.answers.length + ' right (win: ' + RACE_PASS + ' of ' + RACE + ')' : (R.streak >= 3 ? R.streak + ' clean in a row' : ''); }
 
 /* ---------- 4. the end of a run ---------- */
+function afterBanner(fn) { setTimeout(function wait() { if (document.querySelector('.st-banner')) return setTimeout(wait, 150); fn(); }, 450); }   /* a streak banner comes 400 ms after the pay */
 function finish() {
   const r = R; R = null; cur = null; W.ride(false); W.tuck(false); SFX.wind(false);
   const n = r.race ? RACE : RUN, ok = r.right;
