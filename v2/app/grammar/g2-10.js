@@ -64,7 +64,7 @@ GRU({
   big: { label: 'Fix Shmuli\'s story', pic: '/pics/g1-tooth-p8.webp', alt: 'Shmuli grins with a gap in his teeth and holds up his tiny tooth',
     lines: ['<b>Shmuli\'s tooth story:</b>', 'Two of my tooths were loose. All the childs in my class saw. Even the mans in shul smiled.'],
     steps: [
-      T('Two of my tooths were loose. All the childs in my class saw. Even the mans in shul smiled.', ['tooths', 'childs', 'mans'], 'Three plurals are wrong. Tap them.', 'These change: <b>tooths, childs, mans</b>.', { pay: 'You found all three!' }),
+      T('Two of my tooths were loose. All the childs in my class saw. Even the mans in shul smiled.', ['tooths', 'childs', 'mans'], 'Three plurals are wrong. Tap them.', 'These are wrong. Right: <b>teeth, children, men</b>.', { pay: 'You found all three!' }),
       Sp('teeth', 'Fix it. Spell it right.', 'Two of my ___ were loose.', '<b>tooth</b> changes: <b>teeth</b>.', { from: 'tooths', to: 'teeth' }),
       Sp('children', 'Fix it. Spell it right.', 'All the ___ in my class saw.', '<b>child</b> + ren: <b>children</b>.', { from: 'childs', to: 'children' }),
       Sp('men', 'Fix it. Spell it right.', 'Even the ___ in shul smiled.', '<b>man</b> changes: <b>men</b>.', { from: 'mans', to: 'men' }),
