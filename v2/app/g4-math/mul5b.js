@@ -92,5 +92,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Column by column, <em>carry</em> as you go!', pic: PIC.scene, alt: PIC.alt, title: 'Your supply orders', home: 'a box holds 125 crayons. How many in 4 boxes? Estimate first.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']], id: 'g4-mul5b', skill: 'I can multiply a number up to 4 digits by 1 digit.', builds: 'g3-math mul3 (multiply part by part, the area model) and g4-math fact12 (facts to 12)', grower: { label: 'Boxes packed', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']], id: 'g4-mul5b', skill: 'I can multiply a number up to 4 digits by 1 digit.', builds: 'Multiplying part by part, and facts to 12', grower: { label: 'Boxes packed', slots: 40 }, screens: S }); });
 })();

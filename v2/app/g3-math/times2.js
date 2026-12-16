@@ -16,11 +16,14 @@
     fact: function (a, b) { var n = a * b, k = a === 3 || b === 3 ? 3 : a === 4 || b === 4 ? 4 : 6, o = k === a ? b : a;
       return { kind: 'pad', n: n, say: 'What is ' + a + ' × ' + b + '?', show: '<div class="num" style="text-align:center">' + a + ' × ' + b + ' = <span style="color:#e0452b">?</span></div>', short: a + ' × ' + b,
         why: k === 3 ? 'Double ' + o + ' is ' + 2 * o + ', plus ' + o + ': <b>' + n + '</b>.' : k === 4 ? 'Double ' + o + ' is ' + 2 * o + ', double again: <b>' + n + '</b>.' : '3 × ' + o + ' is ' + 3 * o + ', doubled: <b>' + n + '</b>.' }; },
-    help: function () { var c = R(4, 9), k = PV.pick([3, 4, 6]), right = k === 3 ? '2 × ' + c + ', plus one ' + c : k === 4 ? 'Double ' + c + ', then double' : '3 × ' + c + ', then double',
-        wr = k === 3 ? ['Double ' + c + ', then double', '3 + ' + c + ', then add ' + c] : k === 4 ? ['Double ' + c + ', then add 4 more', '2 × ' + c + ', plus one ' + c] : ['Double ' + c + ', then double', '5 × ' + c + ', take away ' + c],
-        o = [right, wr[0], wr[1]].sort(function () { return Math.random() - .5; });
-      return { kind: 'pick', say: k + ' × ' + c + '. Which way helps?', show: A(k, c), opts: o, right: o.indexOf(right), n: right, short: 'a way for ' + k + ' × ' + c,
-        why: right + ': <b>' + k * c + '</b>.' }; },
+    help: function () { var c = R(4, 9), k = PV.pick([3, 4, 6]), slip = PV.pick([10, -10]),
+        w = k === 3 ? ['2 × ' + c + ' = ' + 2 * c + ', plus ' + c, 3 * c, 'Double ' + c + ', double again', 4 * c]
+          : k === 4 ? ['Double ' + c + ' = ' + 2 * c + ', double again', 4 * c, 'Double ' + c + ' = ' + 2 * c + ', plus 4', 2 * c + 4]
+          : ['3 × ' + c + ' = ' + 3 * c + ', then double', 6 * c, '5 × ' + c + ' = ' + 5 * c + ', take away ' + c, 4 * c],
+        right = w[0] + ' = ' + w[1], o = [right, w[2] + ' = ' + w[3], w[0] + ' = ' + (w[1] + slip)].sort(function () { return Math.random() - .5; });
+      /* every choice shows its work: one has a wrong way, one a wrong sum, so he checks both (MATH-G3-FIX note: no plain pick) */
+      return { kind: 'pick', say: k + ' × ' + c + '. Which has no mistake?', show: A(k, c), opts: o, right: o.indexOf(right), n: right, short: 'a way for ' + k + ' × ' + c,
+        why: right + '. So ' + k + ' × ' + c + ' = <b>' + k * c + '</b>.' }; },
     build: function (r, c) { return { kind: 'arr', r: r, c: c, max: 10, n: r * c, ansText: r + ' × ' + c, say: 'Build ' + r + ' × ' + c + '.', short: 'build ' + r + ' × ' + c, why: r + ' rows of ' + c + ': <b>' + r * c + '</b>.' }; }
   };
   var LEVELS = [

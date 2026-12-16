@@ -122,5 +122,5 @@
       '<div class="home"><b>At home:</b> put 2 spoons at each place. Count by 2s.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/oatmeal-cookies-on-tray.webp', 'A row of oatmeal cookies on a white tray'], ['/pics/stacks-of-white-plates.webp', 'Tall stacks of plain white plates']], id: 'g2-times0', skill: 'I can count equal groups by 2s, 5s and 10s.', builds: 'g2-math num2 (add equal rows) and g2-math money1 (count nickels and dimes)', grower: { label: 'Plates set', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/oatmeal-cookies-on-tray.webp', 'A row of oatmeal cookies on a white tray'], ['/pics/stacks-of-white-plates.webp', 'Tall stacks of plain white plates']], id: 'g2-times0', skill: 'I can count equal groups by 2s, 5s and 10s.', builds: 'Adding equal rows, and counting nickels and dimes', grower: { label: 'Plates set', slots: 40 }, screens: S }); });
 })();

@@ -118,5 +118,5 @@
       '<div class="home"><b>At home:</b> find a square on a board game. Count its rows.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g3-sq1', skill: 'I can multiply a number by itself, and use it for the fact next to it.', builds: 'g3-math times4 (every fact to 10 × 10) and g3-math times3 (turn it around)', grower: { label: 'Squares built', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g3-sq1', skill: 'I can multiply a number by itself, and use it for the fact next to it.', builds: 'Every times fact to 10 × 10, and turning a fact around', grower: { label: 'Squares built', slots: 40 }, screens: S }); });
 })();

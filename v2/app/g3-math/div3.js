@@ -115,5 +115,5 @@
       '<div class="home"><b>At home:</b> stack coins by 5s or 10s. Say the divide fact.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g3-div3', skill: 'I can divide by 1, 2, 5 and 10, and check with a fact family.', builds: 'g3-math div2 (a times question backwards) and g3-math times1 (times 0, 1, 2, 5, 10)', grower: { label: 'Coins stacked', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g3-div3', skill: 'I can divide by 1, 2, 5 and 10, and check with a fact family.', builds: 'Dividing with a times fact, and times 0, 1, 2, 5 and 10', grower: { label: 'Coins stacked', slots: 40 }, screens: S }); });
 })();

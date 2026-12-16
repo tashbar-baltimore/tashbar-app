@@ -117,5 +117,5 @@
       '<div class="home"><b>At home:</b> say the 9s up to 90. Then go back down.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g3-div4', skill: 'I can divide by 9 with the 9s facts and their patterns.', builds: 'g3-math times3 (the 9s: ten groups less one) and g3-math div3 (divide by 1, 2, 5, 10)', grower: { label: 'Shelves filled', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g3-div4', skill: 'I can divide by 9 with the 9s facts and their patterns.', builds: 'The 9s facts, and dividing by 1, 2, 5 and 10', grower: { label: 'Shelves filled', slots: 40 }, screens: S }); });
 })();

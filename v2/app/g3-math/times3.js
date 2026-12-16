@@ -16,10 +16,13 @@
     fact: function (a, b) { var n = a * b, k = [7, 8, 9].indexOf(a) >= 0 ? a : b, o = k === a ? b : a;
       return { kind: 'pad', n: n, say: 'What is ' + a + ' × ' + b + '?', show: '<div class="num" style="text-align:center">' + a + ' × ' + b + ' = <span style="color:#e0452b">?</span></div>', short: a + ' × ' + b,
         why: k === 9 ? '10 × ' + o + ' is ' + 10 * o + ', less ' + o + ': <b>' + n + '</b>.' : k === 8 ? '4 × ' + o + ' is ' + 4 * o + ', doubled: <b>' + n + '</b>.' : '5 × ' + o + ' is ' + 5 * o + ', plus 2 × ' + o + ' is ' + 2 * o + ': <b>' + n + '</b>.' }; },
-    way: function () { var c = R(3, 9), k = PV.pick([7, 8, 9]), right = k === 9 ? '10 × ' + c + ' − ' + c : k === 8 ? 'Double 4 × ' + c : '5 × ' + c + ' + 2 × ' + c,
-        o = [right, k + ' + ' + c, k === 9 ? '10 × ' + c + ' − 10' : k === 8 ? '4 + ' + c + ' + 4' : '5 × ' + c + ' + 2'].sort(function () { return Math.random() - .5; });
-      if (o[0] === o[1] || o[1] === o[2] || o[0] === o[2]) return I.way();   /* maker check: never two choices the same */
-      return { kind: 'pick', say: k + ' × ' + c + '. Which quick way works?', show: A(k, c), opts: o, right: o.indexOf(right), n: right, short: 'a way for ' + k + ' × ' + c, why: right + ' = <b>' + k * c + '</b>.' }; },
+    way: function () { var c = R(3, 9), k = PV.pick([7, 8, 9]), slip = PV.pick([10, -10]),
+        w = k === 9 ? ['10 × ' + c + ' = ' + 10 * c + ', take away ' + c, 9 * c, '10 × ' + c + ' = ' + 10 * c + ', take away 10', 10 * c - 10]
+          : k === 8 ? ['4 × ' + c + ' = ' + 4 * c + ', then double', 8 * c, '4 × ' + c + ' = ' + 4 * c + ', plus 4', 4 * c + 4]
+          : ['5 × ' + c + ' = ' + 5 * c + ', plus 2 × ' + c, 7 * c, '5 × ' + c + ' = ' + 5 * c + ', plus 2', 5 * c + 2],
+        right = w[0] + ' = ' + w[1], o = [right, w[2] + ' = ' + w[3], w[0] + ' = ' + (w[1] + slip)].sort(function () { return Math.random() - .5; });
+      /* every choice shows its work: one has a wrong way, one a wrong sum, so he checks both (MATH-G3-FIX note: no plain pick) */
+      return { kind: 'pick', say: k + ' × ' + c + '. Which has no mistake?', show: A(k, c), opts: o, right: o.indexOf(right), n: right, short: 'a way for ' + k + ' × ' + c, why: right + '. So ' + k + ' × ' + c + ' = <b>' + k * c + '</b>.' }; },
     build: function (r, c) { return { kind: 'arr', r: r, c: c, max: 10, n: r * c, ansText: r + ' × ' + c, say: 'Build ' + r + ' × ' + c + '.', short: 'build ' + r + ' × ' + c, why: r + ' rows of ' + c + ': <b>' + r * c + '</b>.' }; }
   };
   var LEVELS = [
