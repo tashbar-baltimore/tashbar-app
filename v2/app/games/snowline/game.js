@@ -254,12 +254,24 @@ function finish() {
     say = pass ? 'Slope marked! The sleds can follow your line.' : 'Good run! Get ' + PASS + ' right to mark it. Ski it again!';
   }
   save();
+  if (FROM && !r.race) {   /* opened by a lesson (games/half.js): the gold button takes him back to the lesson's Done and stars */
+    ui.innerHTML = '<div class="sl-end"><div class="sl-endcard">' + html + (win ? '<div class="sl-sledrun"><img src="/pics/snow-sled.webp" alt="the supply sled climbing your line"></div>' : '') +
+      '<div class="sl-endbtns">' + go('Back to the lesson') + '<button class="sl-plain" id="again">' + (win ? 'Ski on' : 'Ski it again') + '</button></div></div></div>';
+    S.speak(say);
+    $('#go').onclick = backToLesson;
+    $('#again').onclick = () => win ? start((nextLevel() || B.level(r.lv)).id) : start(r.lv);
+    return;
+  }
   ui.innerHTML = '<div class="sl-end"><div class="sl-endcard">' + html + (win ? '<div class="sl-sledrun"><img src="/pics/snow-sled.webp" alt="the supply sled climbing your line"></div>' : '') +
     '<div class="sl-endbtns">' + go(win ? 'Next' : 'Ski it again') + '<button class="sl-plain" id="tomap">The mountain</button></div></div></div>';
   S.speak(say);
   $('#go').onclick = () => { if (!win) return r.race ? start(r.ch, true) : start(r.lv); const c = chOf((nextLevel() || {}).ch); return passedIn(c.id) && !P.races[c.id] ? map() : start(nextLevel().id); };
   $('#tomap').onclick = map;
 }
+
+/* THE HANDOFF (games/half.js): ?skill=<code>&from=lesson opens his rung's level; the end card's gold button is "Back to the lesson" */
+const FROM = new URLSearchParams(location.search).get('from') === 'lesson';
+function backToLesson() { try { S.speak(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
 
 /* ---------- input: tap the gate, arrow keys, 1-3 ---------- */
 function laneFromKey(k) { const n = W.lanes(); if (!n) return -1; if (k === 'ArrowLeft') return 0; if (k === 'ArrowRight') return n - 1; if ((k === 'ArrowUp' || k === 'ArrowDown') && n === 3) return 1; const d = parseInt(k, 10); return d >= 1 && d <= n ? d - 1 : -1; }

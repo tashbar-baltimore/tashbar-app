@@ -44,7 +44,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Kugel for the simcha', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: '4 times as many as 2. Which is it?', show: '<div class="tstory">The Cohens bake 2 kugels. The caterer bakes 4 times as many.</div>', opts: ['4 groups of 2: 8 kugels', '2 and 4 more: 6 kugels', '4 take away 2: 2 kugels'], right: 0, n: '8 kugels',
+    PV.ask(sc, { kind: 'pick', say: '4 times as many as 2. Which is it?', show: '<div class="tstory">The Cohens bake 2 kugels. The caterer bakes 4 times as many.</div>', opts: ['2 and 4 more: 6 kugels', '4 groups of 2: 8 kugels', '4 less 2: 2 kugels'], right: 1, n: '8 kugels',
       why: '4 times as many as 2 is 4 groups of 2: 4 × 2 = <b>8 kugels</b>.', pay: '8 kugels!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
@@ -68,7 +68,7 @@
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['5 same boxes of 7. Which sign?', false]; var it = I.big(5, 7, ['Shloimy', 'Mendy']); it.pay = '35!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Times as many: how many boxes?', true];
-    PV.ask(sc, { kind: 'who', say: 'Dovi has 5. Akiva has 4 times as many. Who\'s right?', show: B('4 times as many as 5'),
+    PV.ask(sc, { kind: 'who', say: 'Zevi has 5. Hillel has 4 times as many. Who\'s right?', show: B('4 times as many as 5'),
       opts: [{ name: 'Dovid', say: '4 × 5 = 20', pic: PIC.dovid }, { name: 'Chaim', say: '5 + 4 = 9', pic: PIC.chaim }], right: 0,
       why: '4 times as many is 4 boxes of 5: 4 × 5 = <b>20</b>. 5 + 4 is "4 more".', pay: 'Dovid made 4 boxes!' }, 'learn', PV.go);
   } });
@@ -81,13 +81,13 @@
   S.push({ id: 'big', sec: 'build', label: 'Kugel orders', run: function bigRun(sc) {
     var o = ORD[oi], nm = [o[0], o[1]]; window.__big = { ask: true }; STAGE.item();
     var it = o[4] ? I.big(o[2], o[3], nm) : I.small(o[2], o[3], nm);
-    it.say = 'Order ' + (oi + 1) + ': find n.'; it.show = '<div class="tstory">' + (o[4] ? o[0] + (/^The .*s$/.test(o[0]) ? ' bake ' : ' bakes ') + o[3] + ' kugels. ' + o[1] + ' bakes ' + o[2] + ' times as many.' : o[1] + ' bakes ' + o[2] * o[3] + ' kugels. That is ' + o[2] + ' times as many as ' + o[0] + '.') + '</div>'; it.pay = (o[4] ? o[2] * o[3] : o[3]) + ' kugels!';
+    it.say = 'Order ' + (oi + 1) + ': find n.'; it.show = '<div class="tstory">' + (o[4] ? o[0] + (/^The .*s$/.test(o[0]) ? ' bake ' : ' bakes ') + o[3] + ' kugels. ' + o[1] + ' bakes ' + o[2] + ' times as many.' : o[1] + ' bakes ' + o[2] * o[3] + ' kugels. That is ' + o[2] + ' times as many as ' + o[0].replace(/^The /, 'the ') + '.') + '</div>'; it.pay = (o[4] ? o[2] * o[3] : o[3]) + ' kugels!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0] + ' and ' + o[1], slip: o[2] * o[3] + ' = ' + o[2] + ' × ' + o[3] }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
       G4.bigHead(PIC.scene, PIC.alt, 'Five kugel orders. Read each bar.'));
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '8 times as many as 4 = 12 ?'),
-      opts: ['He added 8 more.', 'He did 8 × 4.', 'Nothing. It is right.'], right: 0, n: 'added',
+      opts: ['He did 8 × 4.', 'Nothing. It is right.', 'He added 8 more.'], right: 2, n: 'added',
       why: '8 + 4 = 12 is "8 more". 8 times as many is 8 boxes of 4: 8 × 4 = 32.', pay: '8 boxes of 4!' }, 'learn', function () {
       var it = I.big(8, 4, ['Eli', 'Avi']); it.say = 'Fix it. Avi has 8 times as many as Eli. Find n.'; PV.ask(sc, it, 'learn', PV.go);
     });
@@ -103,5 +103,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Times as many: <em>same-size boxes</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your kugel orders', home: 'find something at home that is 2 times as long as your hand.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [[PIC.scene, PIC.alt], ['/pics/core-math-ops0502-today.webp', 'A grandfather puts rugelach from a tray into small boxes for his grandsons']], id: 'g4-cmp5', skill: 'I can use a bar model to solve "times as many".', builds: 'Grade 4 expressions: a letter in a bar model (n = 45 − 28), and facts to 12', grower: { label: 'Kugels baked', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], ['/pics/core-math-ops0502-today.webp', 'A grandfather puts rugelach from a tray into small boxes for his grandsons']], id: 'g4-cmp5', skill: 'I can use a bar model to solve "times as many".', builds: 'Grade 4 expressions: a letter in a bar model (n = 45 − 28), and facts to 12', grower: { label: 'Kugels baked', slots: 40 }, screens: S }); });
 })();

@@ -115,5 +115,5 @@
       '<div class="home"><b>At home:</b> ask someone for a hard fact. Break it apart out loud.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-classroom-desk-rows.webp', 'Rows of desks in a classroom'], ['/pics/g2m-sticker-sheets.webp', 'Sheets of stickers in rows']], id: 'g3-times4', skill: 'I can find every times fact to 10 × 10.', builds: 'Times facts for 2 to 9', grower: { label: 'Chart boxes', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/g2m-classroom-desk-rows.webp', 'Rows of desks in a classroom'], ['/pics/g2m-sticker-sheets.webp', 'Sheets of stickers in rows']], id: 'g3-times4', skill: 'I can find every times fact to 10 × 10.', builds: 'Times facts for 2 to 9', grower: { label: 'Chart boxes', slots: 40 }, screens: S }); });
 })();

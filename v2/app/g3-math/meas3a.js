@@ -116,5 +116,5 @@
       '<div class="home"><b>At home:</b> cover a book with sticky notes. How many cover it?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/kabc-pic-mat.webp', 'A woven straw mat with a blue border']], id: 'g3-meas3a', skill: 'I can find area by counting the squares that cover a shape.', builds: 'Times facts and arrays: rows of the same', grower: { label: 'Mats laid', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/kabc-pic-mat.webp', 'A woven straw mat with a blue border']], id: 'g3-meas3a', skill: 'I can find area by counting the squares that cover a shape.', builds: 'Times facts and arrays: rows of the same', grower: { label: 'Mats laid', slots: 40 }, screens: S }); });
 })();

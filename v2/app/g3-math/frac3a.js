@@ -114,5 +114,5 @@
       '<div class="home"><b>At home:</b> walk across a room in 4 equal steps. Say each fourth.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/city-bus-seats-inside.webp', 'Seats and yellow poles inside a city bus']], id: 'g3-frac3a', skill: 'I can show a fraction on a number line by counting equal jumps.', builds: 'Naming fractions, and rounding on a number line', grower: { label: 'Bus stops', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/city-bus-seats-inside.webp', 'Seats and yellow poles inside a city bus']], id: 'g3-frac3a', skill: 'I can show a fraction on a number line by counting equal jumps.', builds: 'Naming fractions, and rounding on a number line', grower: { label: 'Bus stops', slots: 40 }, screens: S }); });
 })();

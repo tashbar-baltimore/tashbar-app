@@ -4,7 +4,7 @@
    Big moment: five bus orders, each split into a fact and its tens. Shared pieces: g4.js. */
 (function () {
   var R = PV.rnd, B = G4.big, F = PV.fmt;
-  var PIC = { scene: '/pics/core-math-ops0505-today.webp', alt: 'A rebbe with a clipboard watches boys climb into vans, two boys waving from the last van', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/city-bus-seats-inside.webp', alt: 'Seats and yellow poles inside a city bus', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
   var I = {
     /* 6 × 40: a fact, then tens */
@@ -23,7 +23,7 @@
     /* the pattern: one fact, three sizes */
     pat: function () { var a = R(3, 9), b = R(3, 9), k = R(0, 2), Ls = [[a, b * 10], [a * 10, b * 10], [a, b * 100]][k], n = Ls[0] * Ls[1];
       return { kind: 'pad', n: n, max: 6, say: 'Use the fact. What is ' + Ls[0] + ' × ' + F(Ls[1]) + '?', show: B(a + ' × ' + b + ' = ' + a * b) + Q(Ls[0] + ' × ' + F(Ls[1]) + ' = ?'), short: Ls[0] + ' × ' + Ls[1],
-        why: a + ' × ' + b + ' = ' + a * b + '. Count the zeros: <b>' + F(n) + '</b>.' }; }
+        why: a + ' × ' + b + ' = ' + a * b + '. Then add the zeros of the tens and hundreds: <b>' + F(n) + '</b>.' }; }
   };
   var LEVELS = [
     { name: 'Level 1: times tens', n: 4, gen: function (k) { return [I.one, I.pat, I.one, I.size][k](); } },
@@ -38,7 +38,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Buses to the siyum', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Which fact helps with 30 × 40?', show: B('30 × 40'), opts: ['3 × 4', '30 + 40', '3 + 4'], right: 0, n: '3 × 4',
+    PV.ask(sc, { kind: 'pick', say: 'Which fact helps with 30 × 40?', show: B('30 × 40'), opts: ['30 + 40', '3 × 4', '4 + 30'], right: 1, n: '3 × 4',
       why: '30 × 40 is 3 × 4 = 12, with tens times tens: <b>1,200</b>.', pay: '3 × 4 = 12!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
@@ -83,8 +83,8 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '40 × 50 = 200 ?'),
-      opts: ['He lost two zeros.', 'He added 40 + 50.', 'Nothing. It is right.'], right: 0, n: 'lost zeros',
-      why: '4 × 5 = 20. Tens times tens adds 2 zeros: 2,000. He wrote only 200.', pay: 'Keep every zero!' }, 'learn', function () {
+      opts: ['Nothing. It is right.', 'He added 40 + 50.', 'He lost a zero.'], right: 2, n: 'lost a zero',
+      why: '4 × 5 = 20. Tens times tens adds 2 more zeros: 2,000. He wrote 200, one zero short.', pay: 'Keep every zero!' }, 'learn', function () {
       PV.ask(sc, { kind: 'pad', n: 2000, max: 6, say: 'Fix it. What is 40 × 50?', show: Q('40 × 50 = ?'), why: '4 × 5 = 20. Then 2 more zeros: <b>2,000</b>.' }, 'learn', PV.go);
     });
   } });
@@ -99,5 +99,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'The fact, then <em>count the zeros</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your bus orders', home: 'ask your family: 20 boys bring 30 cards each. How many cards?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [[PIC.scene, PIC.alt]], id: 'g4-mul5a', skill: 'I can multiply by tens and hundreds, like 30 × 40.', builds: 'Grade 3 times tens (3 × 40 = 12 tens), and Grade 4 multiply by 1 digit', grower: { label: 'Boys on buses', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-mul5a', skill: 'I can multiply by tens and hundreds, like 30 × 40.', builds: 'Grade 3 times tens (3 × 40 = 12 tens), and Grade 4 multiply by 1 digit', grower: { label: 'Boys on buses', slots: 40 }, screens: S }); });
 })();

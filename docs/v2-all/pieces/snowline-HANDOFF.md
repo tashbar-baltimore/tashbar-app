@@ -9,6 +9,9 @@ Owner: https://claude.ai/code/session_01JPKZXHA4JbUQbAHYejfM1E · claim `claude/
 - `v2/tests/snowline.js`: the bank (order, keys, help) + the page at 1366x768 (20 gates, 2 misses) and 390x844 (4 gates).
 - 2.0's own copies of `GLTFLoader.js` and `BufferGeometryUtils.js` in `v2/app/lib/` (two example paths in a comment renamed so `v2/build.js` does not read them as art).
 
+## Taken over 2026-12-16 by session_011aBuQsUyEB9yyCFTy1sAVr (from session_01BjE2DcKEqmJeEh7ZBP5Ytm, quiet 5 hours)
+- DONE: the lesson handoff. `?skill=<code>&from=lesson`: the end card's gold button is "Back to the lesson" (posts 'half-done'); plain "Ski on" / "Ski it again" stays in the game. `games/half.js` no longer marks Snowline `back: false`, so g2-words ws1-15 open it. `node v2/tests/half.js` plays g2-words/ws1 → WS1 → 20 gates → back to the lesson's 3 stars.
+
 ## NEXT (exact next step first)
 1. Review 1 is in and its fixes 1-8 are done (`docs/v2-all/reviews/snowline.md`). NEXT: excitement and feel (points 3-4): things to steer around between gates (snow mounds, flags; steering is the move, a bump costs speed, not money), one chapter challenge per slope (look in `MOODS` in world.js), steady speed when he chooses early, gate words bigger on a phone.
 2. G6: 5-minute random tapping, CPU slowed 4x, 10 runs clean.

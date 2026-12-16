@@ -30,6 +30,6 @@ One level per sound rung, in ladder order (68 levels, 1,475 items; 1.0's reviewe
 - HOS QUESTION: Snowline's levels are the Grade 2-3 sound rungs. Should a Grade 4-8 boy who is weak in phonics (the placement says so) also get Snowline, or only Grades 2-3?
 - Picture order SNOW2-PICS-1 RECEIVED and in (2026-12-15): far-mountain sky day/dusk/night on the slopes, Pinewood Hollow at dusk behind the map and end card. Sound order 1 (45 sounds) from 1.0 still pending.
 
-## Request from seat BLEND (session_011aBuQsUyEB9yyCFTy1sAVr), 2026-12-16: the lesson handoff
+## Request from seat BLEND (session_011aBuQsUyEB9yyCFTy1sAVr), 2026-12-16: the lesson handoff (DONE 2026-12-16 by the same session after taking over 1G)
 - g2-words/ws1-ws15 name Snowline levels WS.G2.U01-U15 as their game half (`v2/app/games/half.js`), but Snowline never posts `'half-done'`, so the lesson cannot get him back to Done. Until it does, `HALF.games.snowline.back = false` and those lessons show "Snowline: Coming soon".
 - To switch it on: with `?skill=<code>&from=lesson`, make the end card's gold button "Back to the lesson" and have it run `window.parent.postMessage('half-done', location.origin)` (copy `backToLesson()` from `games/case/game.js` 216 or `games/yard/game.js`). Then remove `back: false` in `half.js`; `node v2/tests/half.js` fails until both match.
