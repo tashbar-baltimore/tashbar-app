@@ -91,152 +91,212 @@
      {
       "skill": "short a and i",
       "lesson": "/g2-words/ws1.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U01",
+      "ladder": "READ.PA.L02.01"
      },
      {
       "skill": "short e, o, u",
       "lesson": "/g2-words/ws2.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U02",
+      "ladder": "READ.PA.L02.01"
      },
      {
       "skill": "two-letter blends",
       "lesson": "/g2-words/ws3.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U03",
+      "ladder": "READ.PHON.L02.02"
      },
      {
       "skill": "short and long a",
       "lesson": "/g2-words/ws4.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U04",
+      "ladder": "READ.LV.L02.01"
      },
      {
       "skill": "short i and i_e",
       "lesson": "/g2-words/ws5.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U05",
+      "ladder": "READ.LV.L02.01"
      },
      {
       "skill": "short o and o_e",
       "lesson": "/g2-words/ws6.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U06",
+      "ladder": "READ.LV.L02.01"
      },
      {
       "skill": "short u and u_e",
       "lesson": "/g2-words/ws7.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U07",
+      "ladder": "READ.LV.L02.01"
      },
      {
       "skill": "soft c and g",
       "lesson": "/g2-words/ws8.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U08",
+      "ladder": "READ.PHON.L03.03"
      },
      {
       "skill": "digraphs ch, tch, sh, ph, th, ng, wh",
       "lesson": "/g2-words/ws9.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U09",
+      "ladder": "READ.PHON.L02.01"
      },
      {
       "skill": "three-letter blends",
       "lesson": "/g2-words/ws10.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U10",
+      "ladder": "READ.PHON.L02.02"
      },
      {
       "skill": "long a (ai, ay, ea, eigh, ey)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U11",
+      "ladder": "READ.LV.L02.02"
      },
      {
       "skill": "long i (i, y, igh, ie)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U12",
+      "ladder": "READ.LV.L03.02"
      },
      {
       "skill": "long o (o, oa, ow, oe)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U13",
+      "ladder": "READ.LV.L02.02"
      },
      {
       "skill": "long e (e, ee, ea, ie, y, ey)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U14",
+      "ladder": "READ.LV.L02.02"
      },
      {
       "skill": "long u (u_e, ew, ue, u)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U15",
+      "ladder": "READ.LV.L03.02"
      },
      {
       "skill": "silent letters (wr, kn, gn, mb, sc)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U16",
+      "ladder": "READ.PHON.L03.03"
      },
      {
       "skill": "r-controlled er, ir, ur, or",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U17",
+      "ladder": "READ.PHON.L03.02"
      },
      {
       "skill": "or, ore, oar, ar",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U18",
+      "ladder": "READ.PHON.L03.02"
      },
      {
       "skill": "eer, ere, ear",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U19",
+      "ladder": "READ.PHON.L03.02"
      },
      {
       "skill": "are, air, ear, ere",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U20",
+      "ladder": "READ.PHON.L03.02"
      },
      {
       "skill": "ou, ow",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U21",
+      "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "oy, oi",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U22",
+      "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "variant vowels (oo, ew, ue, ui)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U23",
+      "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "a, aw, au, augh, al, ough",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U24",
+      "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "ea, ou, y as short vowels",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U25",
+      "ladder": "READ.PHON.L03.03"
      },
      {
       "skill": "closed and open syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U26",
+      "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "VCe syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U27",
+      "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "consonant + le",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U28",
+      "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "vowel team syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U29",
+      "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "r-controlled syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U30",
+      "ladder": "READ.PHON.L03.01"
      }
     ],
     "3": [
@@ -747,37 +807,1277 @@
    "grades": {
     "2": [
      {
-      "skill": "Skill map to write from her grammar books' order",
+      "skill": "Sentences and fragments",
       "lesson": "",
-      "source": "to build"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Statements and questions",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Commands and exclamations",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Subjects: the naming part",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Predicates: the telling part",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Joining two subjects or two predicates with and",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Nouns: people, places, things",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Plural nouns with -s and -es",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Proper nouns: names, days, months, holidays",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Irregular plural nouns (men, feet, children)",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Collective nouns (a flock, a class)",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Possessive nouns ('s)",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Commas in a series and in dates",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Action verbs",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Present-tense verbs (-s with one)",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Past-tense verbs (-ed)",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Future-tense verbs (will)",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "is, are, was, were",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "has, have, had (helping verbs)",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Irregular past verbs (went, saw, came)",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Contractions with not",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Pronouns (I, you, he, it, we, they)",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "I and me",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Possessive pronouns (my, his, our, their)",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Contractions with pronouns (I'm, he's, we're)",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Adjectives: what kind, how many",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Articles a, an, the",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Adjectives that compare (-er, -est)",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Adverbs: how, when, where",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Prepositions (in, on, under)",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Compound sentences with and, but",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Quotation marks for what someone says",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+     },
+     {
+      "skill": "Titles of books",
+      "lesson": "",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
      }
     ],
     "3": [
      {
-      "skill": "Skill map to write from her grammar books' order",
+      "skill": "Sentences and fragments (review from Grade 2, deeper)",
       "lesson": "",
-      "source": "to build"
+      "source": "her Grade 3 grammar book, lesson 1, 4"
+     },
+     {
+      "skill": "Statements and questions",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 2"
+     },
+     {
+      "skill": "Capitals and end marks",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 3"
+     },
+     {
+      "skill": "Commands",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 5"
+     },
+     {
+      "skill": "Exclamations",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 6"
+     },
+     {
+      "skill": "Punctuating commands and exclamations",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 7-8 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Subjects",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 9"
+     },
+     {
+      "skill": "Multiword subjects",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 10"
+     },
+     {
+      "skill": "Complete sentences and fragments",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 11"
+     },
+     {
+      "skill": "Predicates",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 12"
+     },
+     {
+      "skill": "Compound predicates",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 13-14 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Simple sentences",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 15"
+     },
+     {
+      "skill": "Compound sentences",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 16"
+     },
+     {
+      "skill": "Punctuating simple and compound sentences",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 17-18 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Nouns",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 19"
+     },
+     {
+      "skill": "Concrete and abstract nouns",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 20"
+     },
+     {
+      "skill": "Capitalizing proper nouns",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 21"
+     },
+     {
+      "skill": "Singular and plural nouns",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 22"
+     },
+     {
+      "skill": "Plurals: y to -ies",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 23"
+     },
+     {
+      "skill": "Punctuating the four kinds of sentences",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 24"
+     },
+     {
+      "skill": "Irregular plurals and collective nouns",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 25-26 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Spelling plural nouns",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 27"
+     },
+     {
+      "skill": "Special nouns",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 28"
+     },
+     {
+      "skill": "Commas",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 29"
+     },
+     {
+      "skill": "Combining sentences",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 30"
+     },
+     {
+      "skill": "Singular possessive nouns",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 31"
+     },
+     {
+      "skill": "Plural possessive nouns",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 32"
+     },
+     {
+      "skill": "Apostrophes in possessive nouns",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 33-34 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Verbs",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 35"
+     },
+     {
+      "skill": "Action verbs",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 36"
+     },
+     {
+      "skill": "Quotation marks, and colons in time",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 37"
+     },
+     {
+      "skill": "Present-tense verbs",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 38"
+     },
+     {
+      "skill": "Subject-verb agreement",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 39"
+     },
+     {
+      "skill": "Past-tense verbs",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 40-41 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Abbreviations and name titles",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 42"
+     },
+     {
+      "skill": "Future-tense verbs",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 43"
+     },
+     {
+      "skill": "Agreement with future-tense verbs",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 44"
+     },
+     {
+      "skill": "Book titles",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 45"
+     },
+     {
+      "skill": "Combining sentences with verbs",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 46-48 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Linking verbs",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 49-50 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "End marks and complete sentences",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 51"
+     },
+     {
+      "skill": "Contractions with not",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 52-53 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Using apostrophes",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 54"
+     },
+     {
+      "skill": "Main and helping verbs",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 55-56 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Commas and quotation marks in dialogue",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 57"
+     },
+     {
+      "skill": "Complex sentences",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 58"
+     },
+     {
+      "skill": "Subordinating conjunctions (because, when, if)",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 59"
+     },
+     {
+      "skill": "Commas in complex sentences",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 60"
+     },
+     {
+      "skill": "Irregular verbs",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 61"
+     },
+     {
+      "skill": "Forms of have and do",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 62-63 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Pronouns",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 64"
+     },
+     {
+      "skill": "Pronoun agreement",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 65-66 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Singular and plural pronouns",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 67"
+     },
+     {
+      "skill": "Subject pronouns",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 68"
+     },
+     {
+      "skill": "Object pronouns",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 69-71 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Pronoun-verb agreement",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 72-73 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Possessive pronouns",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 74"
+     },
+     {
+      "skill": "Stand-alone possessive and reflexive pronouns",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 75-76 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Pronoun-verb contractions",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 77-78 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Contractions vs possessive pronouns (it's, its)",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 79"
+     },
+     {
+      "skill": "Adjectives",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 80"
+     },
+     {
+      "skill": "Articles",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 81"
+     },
+     {
+      "skill": "Commas in a series and in dates",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 82-83 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Adjectives that compare",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 84"
+     },
+     {
+      "skill": "Comparing with spelling changes",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 85-86 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Adverbs that tell how",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 87"
+     },
+     {
+      "skill": "Adverbs that tell where and when",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 88-90 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Adverbs that compare",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 91-92 (two book lessons: the second, a review, goes to the game)"
+     },
+     {
+      "skill": "Using more and most",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 93"
+     },
+     {
+      "skill": "Prepositions",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 94"
+     },
+     {
+      "skill": "Prepositional phrases",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 95"
+     },
+     {
+      "skill": "Commas after introductory words",
+      "lesson": "",
+      "source": "her Grade 3 grammar book, lesson 96"
      }
     ],
     "4": [
      {
-      "skill": "Skill map to write from her grammar books' order",
+      "skill": "Four kinds of sentences",
       "lesson": "",
-      "source": "to build"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Subjects and predicates",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Compound subjects and predicates",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Compound sentences and conjunctions",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Complex sentences",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Run-on sentences and how to fix them",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Common and proper nouns",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Singular and plural nouns",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Irregular and collective nouns",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Possessive nouns",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Plurals and possessives (when to use the apostrophe)",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Action verbs",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Verb tenses: past, present, future",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Subject-verb agreement",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Main and helping verbs",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Progressive verbs (is running, was running)",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Linking verbs",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Irregular verbs",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Modal helpers (can, may, must)",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Pronouns and antecedents",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Subject and object pronouns",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Pronoun-verb agreement",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Possessive pronouns",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Pronouns and homophones (their, there, they're)",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Adjectives",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Order of adjectives",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Adjectives that compare",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Comparing with more and most",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Comparing with good and bad",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Adverbs",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Adverbs that compare",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Negatives (no double negatives)",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Prepositions and prepositional phrases",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Sentence combining",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Commas: introductory words, direct address, series",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Quotation marks and dialogue",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Titles",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Abbreviations",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Letters: greeting, closing, commas",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+     },
+     {
+      "skill": "Commonly confused words (to, too, two)",
+      "lesson": "",
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
      }
     ],
     "5": [
      {
-      "skill": "Skill map to write from her grammar books' order",
+      "skill": "Sentences",
       "lesson": "",
-      "source": "to build"
+      "source": "her Grade 5 grammar book, lesson 1"
+     },
+     {
+      "skill": "Commands and exclamations",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 2-3 (book lessons joined: the review lesson goes to the game)"
+     },
+     {
+      "skill": "Subjects and predicates",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 4"
+     },
+     {
+      "skill": "Compound subjects and predicates",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 5"
+     },
+     {
+      "skill": "Commas",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 6"
+     },
+     {
+      "skill": "Compound sentences and conjunctions",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 7"
+     },
+     {
+      "skill": "Run-on sentences",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 8"
+     },
+     {
+      "skill": "Punctuation in compound sentences",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 9-10 (book lessons joined: the review lesson goes to the game)"
+     },
+     {
+      "skill": "Sentence combining",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 11"
+     },
+     {
+      "skill": "Complex sentences",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 12"
+     },
+     {
+      "skill": "Run-ons and fragments: correcting them",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 13-14 (book lessons joined: the review lesson goes to the game)"
+     },
+     {
+      "skill": "Common and proper nouns",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 15"
+     },
+     {
+      "skill": "Concrete and abstract nouns",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 16"
+     },
+     {
+      "skill": "Capitalizing proper nouns",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 17"
+     },
+     {
+      "skill": "Singular and plural nouns",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 18-19 (book lessons joined: the review lesson goes to the game)"
+     },
+     {
+      "skill": "More plurals and collective nouns",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 20"
+     },
+     {
+      "skill": "Irregular plural nouns",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 21"
+     },
+     {
+      "skill": "Appositives",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 22"
+     },
+     {
+      "skill": "Possessive nouns",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 23"
+     },
+     {
+      "skill": "Plural possessive nouns",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 24"
+     },
+     {
+      "skill": "Prepositional phrases",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 25"
+     },
+     {
+      "skill": "Nouns in prepositional phrases",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 26"
+     },
+     {
+      "skill": "Punctuating titles and letters",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 27"
+     },
+     {
+      "skill": "Action verbs",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 28"
+     },
+     {
+      "skill": "Subject-verb agreement",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 29"
+     },
+     {
+      "skill": "Verb tenses",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 30-31 (book lessons joined: the review lesson goes to the game)"
+     },
+     {
+      "skill": "Avoid shifting tenses",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 32"
+     },
+     {
+      "skill": "Main and helping verbs",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 33"
+     },
+     {
+      "skill": "Participles and perfect tenses",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 34"
+     },
+     {
+      "skill": "Linking verbs",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 35-36 (book lessons joined: the review lesson goes to the game)"
+     },
+     {
+      "skill": "Punctuating titles and product names",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 37"
+     },
+     {
+      "skill": "Irregular verbs",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 38-40 (book lessons joined: the review lesson goes to the game)"
+     },
+     {
+      "skill": "Pronouns and antecedents",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 41-43 (book lessons joined: the review lesson goes to the game)"
+     },
+     {
+      "skill": "Kinds of pronouns",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 44"
+     },
+     {
+      "skill": "Subject and object pronouns",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 45"
+     },
+     {
+      "skill": "Quotation marks in dialogue",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 46"
+     },
+     {
+      "skill": "Indefinite and other pronouns",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 47"
+     },
+     {
+      "skill": "Pronoun-verb agreement",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 48"
+     },
+     {
+      "skill": "Subject pronoun-verb contractions",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 49"
+     },
+     {
+      "skill": "Abbreviations",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 50"
+     },
+     {
+      "skill": "Possessive pronouns",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 51-52 (book lessons joined: the review lesson goes to the game)"
+     },
+     {
+      "skill": "Apostrophes, possessives and reflexive pronouns",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 53"
+     },
+     {
+      "skill": "Homophones",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 54"
+     },
+     {
+      "skill": "Possessive pronouns and contractions that sound alike",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 55"
+     },
+     {
+      "skill": "Punctuating poetry",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 56"
+     },
+     {
+      "skill": "Pronouns and homophones",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 57"
+     },
+     {
+      "skill": "Independent and dependent clauses",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 58"
+     },
+     {
+      "skill": "Appositives in sentences",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 59"
+     },
+     {
+      "skill": "Clauses",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 60"
+     },
+     {
+      "skill": "More about complex sentences",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 61"
+     },
+     {
+      "skill": "Commas with clauses",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 62"
+     },
+     {
+      "skill": "Adjectives",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 63"
+     },
+     {
+      "skill": "Order of adjectives",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 64"
+     },
+     {
+      "skill": "Capitalization and punctuation",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 65"
+     },
+     {
+      "skill": "Adjectives that compare",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 66"
+     },
+     {
+      "skill": "Using more and most",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 67-68 (book lessons joined: the review lesson goes to the game)"
+     },
+     {
+      "skill": "Comparing with good and bad",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 69-72 (book lessons joined: the review lesson goes to the game)"
+     },
+     {
+      "skill": "Adverbs",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 73"
+     },
+     {
+      "skill": "Adverbs before adjectives and other adverbs",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 74"
+     },
+     {
+      "skill": "Capitals and abbreviations in letters",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 75"
+     },
+     {
+      "skill": "Adverbs that compare",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 76-77 (book lessons joined: the review lesson goes to the game)"
+     },
+     {
+      "skill": "Negatives and negative contractions",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 78-79 (book lessons joined: the review lesson goes to the game)"
+     },
+     {
+      "skill": "Correcting double negatives",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 80"
+     },
+     {
+      "skill": "Combining sentences",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 81"
+     },
+     {
+      "skill": "Commas and colons",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 82"
+     },
+     {
+      "skill": "Prepositional phrases as adjectives",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 83"
+     },
+     {
+      "skill": "Prepositional phrases as adverbs",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 84"
+     },
+     {
+      "skill": "Pronouns in prepositional phrases",
+      "lesson": "",
+      "source": "her Grade 5 grammar book, lesson 85"
      }
     ],
     "6": [
      {
-      "skill": "Skill map to write from her grammar books' order",
+      "skill": "The four kinds of sentences; subject and predicate",
       "lesson": "",
-      "source": "to build"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Fragments and run-ons",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Compound subjects, predicates and sentences",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Common, proper, collective and compound nouns",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Possessive nouns and appositives",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Action verbs: direct and indirect objects",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Transitive and intransitive verbs",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Linking verbs, predicate nouns and adjectives",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Principal parts of verbs",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Present, past and future perfect tenses",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Progressive forms",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Irregular verbs (lie, lay; sit, set; rise, raise)",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Personal pronouns: subject and object case",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Pronouns and antecedents: agreement",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Possessive pronouns and contractions",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Indefinite pronouns and agreement",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Reflexive and intensive pronouns",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Interrogative and demonstrative pronouns",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Adjectives and articles; proper adjectives",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Comparing adjectives",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Adverbs; comparing adverbs",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Adjective or adverb (good, well; bad, badly)",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Avoiding double negatives",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Prepositions and prepositional phrases",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Pronouns as objects of prepositions",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Conjunctions: coordinating and correlative",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Interjections",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Independent and dependent clauses",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Adjective clauses (who, which, that)",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Adverb clauses",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Noun clauses",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Simple, compound, complex sentences",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Subject-verb agreement: compound subjects",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Agreement with indefinite pronouns and inverted sentences",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Capitalization: names, places, titles, first words",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Commas: series, introductory words, clauses, direct address",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Semicolons and colons",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Quotation marks and italics",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Apostrophes, hyphens, dashes and parentheses",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+     },
+     {
+      "skill": "Usage: commonly confused words (accept, except; affect, effect; than, then)",
+      "lesson": "",
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
      }
     ]
    }
@@ -865,7 +2165,7 @@
   {
    "part": "1. Skill map",
    "item": "Grammar, capitals, punctuation: every grade",
-   "status": "todo"
+   "status": "done"
   },
   {
    "part": "1. Skill map",

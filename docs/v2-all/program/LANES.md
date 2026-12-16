@@ -5,8 +5,8 @@ One session per seat. To take a seat: write your session name and the date in it
 | # | Family | Seat | Taken by | Card |
 |---|---|---|---|---|
 | 1L | Sounds and spelling (Word Study Grades 1-5) | lessons | session of 2026-12-15 (Grade 2 Units 1-10 built) | `docs/v2-all/pieces/khaver-core.md` |
-| 1G | Sounds and spelling | game: Snowline, levels follow the Word Study map | session_012aQwkz9B1hYghUaQ3RKNTm, 2026-12-16 (Sky Bridges builder; Sky Bridges round 2 pushed, 2G2 left open with its HANDOFF) | `docs/v2-all/pieces/khaver-core.md` |
-| 1L2 | Sounds and spelling, Grades 4-5 (her Grade 4 book, Words Book 5) | lessons | open | `docs/v2-all/pieces/core-words-45.md` (create it) |
+| 1G | Sounds and spelling | game: Snowline, levels follow the Word Study map | session_01BjE2DcKEqmJeEh7ZBP5Ytm, 2026-12-16 | `docs/v2-all/pieces/khaver-core.md` |
+| 1L2 | Sounds and spelling, Grades 4-5 (her Grade 4 book, Words Book 5) | lessons | session_012aQwkz9B1hYghUaQ3RKNTm, 2026-12-16 (was the Sky Bridges builder; Sky Bridges round 2 pushed, seat 2G2 still open with its HANDOFF) | `docs/v2-all/pieces/core-words-45.md` (create it) |
 | 2L | Place value and Facts (Math) | lessons: finish the map Grades 2-5, then lessons | open | `docs/v2-all/pieces/core-math.md` (create it) |
 | 2G | Place value | game: The Builders' Yard | open | `docs/v2-all/pieces/core-math.md` |
 | 2G2 | Facts | game: The Sky Bridges | open | `docs/v2-all/pieces/core-math.md` |

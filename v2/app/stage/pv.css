@@ -260,3 +260,14 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .fainw{font:inherit;border:0;background:transparent;padding:0 1px;margin:0 -1px;border-radius:8px;cursor:pointer;color:inherit}
 .fainw:hover{background:#fff2c4}.fainw.on{background:#ffd9d0;color:#b3261e;text-decoration:line-through;text-decoration-thickness:3px}
 @media (max-width:600px){.fainl{font-size:22px;padding:8px 10px}}
+
+/* GRAMMAR: build a sentence from word tiles (wbuild), and the "Watch me" sentence whose parts light up (gw) */
+.wbline{min-height:64px;font-size:30px;background:#fff;border:3px dashed #e0b860;border-radius:16px;padding:10px 14px;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wbph{color:#a08a60;font-size:22px}
+.wbw,.wbt{font:inherit;font-size:28px;font-weight:800;border:3px solid #e8d3a6;background:#fff8e6;border-radius:14px;padding:6px 14px;cursor:pointer;color:#3a2400}
+.wbw{background:#eaf4ff;border-color:#8fb8e8}.wbw.wbp,.wbt.wbp{min-width:44px;padding:6px 10px;color:#b3261e}
+.wbtiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:8px 0}.wbt:disabled{opacity:.25;cursor:default}
+.gsent{font-size:36px;font-weight:800;text-align:center;line-height:1.7;margin:10px 0}
+.gw{display:inline-block;padding:0 4px;border-radius:10px;transition:background .3s}
+.gw.hA{background:#d6e8ff;color:#1d4f91}.gw.hB{background:#ffe2c4;color:#9a4a10}.gw.hC{background:#ffd9d0;color:#b3261e;outline:3px solid #e0452b}.gw.hD{background:#d9f2dd;color:#22703a}
+@media (max-width:600px){.wbw,.wbt{font-size:22px;padding:5px 10px}.wbline{font-size:22px}.gsent{font-size:26px}}
