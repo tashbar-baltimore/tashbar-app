@@ -96,3 +96,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Level 2 Unit 1 rewritten to 0 flagged words (story, sentences, meanings, the note to fix, the opening).
 - Word Study maker: the 2-word opening question is now "tap every word with ..." from 6 cards (all Word Study units, Levels 2, 4, 5).
 - Stage font: Andika (round a and g) for every lesson on the stage. Tested: g2-words ws1, ws15, g4-words ws1, g5-words ws1 reach Done, 0 fails.
+- Level 1 Math lessons 6-10 passed review (L1-MATH-B): fill in the tens and ones, tens plus ones (40 + 7), add tens and ones (30 + 6, 34 + 20), doubles and doubles + 1, what the underlined digit is worth (g1-math tens3, tens4, addt, dbl, pv1).
+- Waits on 2G: the Builders' Yard has no Level 1 levels yet (tens3, tens4, addt, pv1 point to it).
