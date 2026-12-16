@@ -10,6 +10,7 @@
     'g1-math/add1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.01', does: 'add facts to 20' },
     'g1-math/addsub': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.02', does: 'take-away facts' },
     'g1-math/dbl': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.04', does: 'doubles' },
+    'g1-math/miss': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.06', does: 'missing numbers' },
     'g1-math/ten': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.05', does: 'make a ten' },
     'g1-math/cback': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.03', does: 'count on and back' },
     /* Grade 2 Math, place value -> The Builders' Yard (v2/app/games/yard, levels by rung in its bank.js) */
