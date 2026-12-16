@@ -19,6 +19,9 @@ Every reviewer adds a line here when it finds a kind of mistake that is not on t
 7b. **A task he can do by spotting one word** (word1: every story bolds 'in all' / 'left'; every add card says 'more', every take-away card 'away'). Check: hide the bold and cover the clue word; if the answer is still forced by one word, add items where that word misleads ("How many more does he need?" is a take-away).
 7c. **A word sort he can do by looks** (g4/g5 word study: printed words sorted into piles named after their own letters, 'ends in ar', 'starts with dis'). Check: cover the pile names; if the letters on the card alone answer it, blank that part (moun__) and say the word, or sort by sound, meaning or parts (g4-words ws22, ws27, ws28 do it right).
 
+7c. **The right choice is always the longest** (fact12: hookb, every "split" item and the oops answer are the longest choice, so he can pick by length). Check: `SHOW_LONGEST=1 MATH_ONLY=<pages> node v2/tests/math-status.js` lists them; the right one may be the longest in at most a third of a lesson's choice questions; give a decoy the same length.
+7d. **Today's skill missing from the mixed review** keeps coming back (all six of MATH-G4b): the mixed review is the one place he must pick today's skill out from among the old ones.
+
 ## Words a boy reads
 8. **Hard, rare or made-up words** (sigt, staps, uncomplete, spork, "Gemara" in a Grade 4 spelling list). Check: would the weakest reader in the grade know it?
 9. **Shorthand or teacher talk** ("long word" for two-part word; "Write y" where it is only often y). Line-edit every word as the weakest reader.
