@@ -1096,7 +1096,7 @@
         for (var g = 0; g < 20 && typeof t === 'object'; g++) { var p = first(t, 'r'), u = xget(t, p), v = PV.xval(u); out.push([p, String(v)]);
           if (p === 'r') t = v; else xget(t, p.slice(0, -1))[p.slice(-1)] = v; } return out; };
       it._steps = xseq();
-      var xr = function (t, p) { if (typeof t !== 'object') return '<span class="xn">' + (t < 0 ? PV.signed(t) : PV.fmt(t)) + '</span>';
+      var xr = function (t, p) { if (typeof t !== 'object') return '<span class="xn">' + (t < 0 ? (p.slice(-1) === 'b' ? '(' + PV.signed(t) + ')' : PV.signed(t)) : PV.fmt(t)) + '</span>';   /* a negative after a sign sits in ( ) */
         var on = xsel === p, inner = t.o === '^' && typeof t.b === 'number' ? xr(t.a, p + 'a') + '<button class="xo xpow' + (on ? ' on' : '') + '" data-xo="' + p + '" aria-label="to the power of ' + t.b + '">' + t.b + '</button>'
           : xr(t.a, p + 'a') + '<button class="xo' + (on ? ' on' : '') + '" data-xo="' + p + '">' + t.o + '</button>' + xr(t.b, p + 'b');
         return '<span class="xg' + (on ? ' on' : '') + '">' + (t.p ? '<span class="xp">' + (t.p === 2 ? '[' : '(') + '</span>' : '') + inner + (t.p ? '<span class="xp">' + (t.p === 2 ? ']' : ')') + '</span>' : '') + '</span>'; };
