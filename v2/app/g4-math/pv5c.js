@@ -8,14 +8,14 @@
   var near = function (n, k) { var s = String(n).split(''), L = s.length, q = R(1, Math.min(k || 4, L - 1)); var d = +s[q], e = R(0, 9); while (e === d) e = R(0, 9); s[q] = String(e); return +s.join(''); };
   var six = function () { return R(100000, 999999); }, five = function () { return R(10000, 99999); };
   var I = {
-    sign: function (p) { var a = p ? p[0] : PV.pick([six, five])(), b = p ? p[1] : near(a); return { kind: 'sign', a: a, b: b, n: a > b ? '>' : a < b ? '<' : '=', say: 'Tap the right sign.', short: F(a) + ' ? ' + F(b) }; },
+    sign: function (p) { var a = p ? p[0] : PV.pick([six, five])(), b = p ? p[1] : (R(0, 5) ? near(a) : a); return { kind: 'sign', a: a, b: b, n: a > b ? '>' : a < b ? '<' : '=', say: 'Tap the right sign.', short: F(a) + ' ? ' + F(b) }; },
     len: function () { var a = R(90000, 99999), b = R(100000, 109999); if (R(0, 1)) { var t = a; a = b; b = t; } return { kind: 'sign', a: a, b: b, n: a > b ? '>' : '<', say: 'Tap the right sign.', short: F(a) + ' ? ' + F(b) }; },
-    rank: function () { var a = six(), ns = [a]; while (ns.length < 4) { var x = near(a, 3); if (ns.indexOf(x) < 0) ns.push(x); } return { kind: 'rank', nums: ns, say: 'Tap from <em>smallest</em> to <em>biggest</em>.', short: 'order ' + ns.map(F).join(', '), why: 'Same until a place differs. In order: <b>' + ns.slice().sort(function (x, y) { return x - y; }).map(F).join(' &lt; ') + '</b>.' }; },
+    rank: function () { var a = six(), ns = [a]; while (ns.length < 4) { var x = near(a, 3); if (ns.indexOf(x) < 0) ns.push(x); } return { kind: 'rank', nums: ns, say: 'Tap from <em>smallest</em> to <em>biggest</em>.', short: 'order ' + ns.map(F).join(', '), why: 'Count the digits, then go left to right until a place differs. In order: <b>' + ns.slice().sort(function (x, y) { return x - y; }).map(F).join(' &lt; ') + '</b>.' }; },
     more: function () { var t = R(2, 8) * 100000 + R(0, 9) * 10000, cs = []; while (cs.length < 6) { var x = t + R(-60000, 60000); x = Math.max(100000, x); if (cs.indexOf(x) < 0 && x !== t) cs.push(x); }
       var find = cs.filter(function (x) { return x > t; }); if (!find.length || find.length === cs.length) return I.more();
-      return { kind: 'findall', cards: cs.map(F), find: find.map(F), say: 'Tap every number more than ' + F(t) + '.', short: 'more than ' + F(t), why: 'More than ' + F(t) + ': <b>' + find.map(F).join(', ') + '</b>.' }; },
+      return { kind: 'findall', cards: cs.map(F), find: find.map(F), say: 'Tap every number more than ' + F(t) + '.', short: 'more than ' + F(t), why: 'Compare each one with ' + F(t) + ' from the left. More than it: <b>' + find.map(F).join(', ') + '</b>.' }; },
     most: function () { var a = six(), ns = [a]; while (ns.length < 3) { var x = near(a, 4); if (ns.indexOf(x) < 0) ns.push(x); } var mx = Math.max.apply(null, ns);
-      return { kind: 'pick', say: 'Which jar has the most pennies?', opts: ns.map(F), right: ns.indexOf(mx), n: F(mx), short: 'most of ' + ns.map(F).join(', '), why: 'Compare from the left: <b>' + F(mx) + '</b> is the most.' }; }
+      return { kind: 'pick', say: 'Which jar has the most pennies?', opts: ns.map(F), right: ns.indexOf(mx), n: F(mx), short: 'most of ' + ns.map(F).join(', '), why: (function () { var o2 = ns.slice().sort(function (x, y) { return y - x; }); return PV.whyCmp(o2[0], o2[1]) + ' <b>' + F(mx) + '</b> is the most.'; })() }; }
   };
   var LEVELS = [
     { name: 'Level 1: which is more?', n: 4, gen: function (k) { return [I.len, function () { return I.sign(); }, I.most, function () { return I.sign(); }][k](); } },
@@ -26,12 +26,12 @@
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The million-penny drive', run: function (sc) {
     PV.show(sc, STAGE.say('The <em>million-penny drive</em> is on!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Grade 4: 98,450 pennies.</p><p>Grade 5: 102,300 pennies.</p><p>Who has more?</p></div></div>');
+      '<p>Our side: 98,450 pennies.</p><p>The other side: 102,300.</p><p>Who has more?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The million-penny drive', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Which grade has more pennies?', show: B('98,450 &nbsp; or &nbsp; 102,300'), opts: ['Grade 4: it starts with 9', 'Grade 5: more digits', 'They are the same'], right: 1, n: 'Grade 5',
-      why: '102,300 has 6 digits. 98,450 has only 5. <b>Grade 5</b> has more.', pay: 'More digits, more pennies!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Which side has more pennies?', show: B('98,450 &nbsp; or &nbsp; 102,300'), opts: ['Ours: it starts with 9', '102,300: more digits', 'They are the same'], right: 1, n: '102,300',
+      why: '102,300 has 6 digits. 98,450 has only 5. <b>102,300</b> is more.', pay: 'More digits, more pennies!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'sign', a: 645, b: 654, n: '<', say: 'Warm-up! Tap the right sign.', pay: '645 < 654!' }, 'learn', PV.go);
@@ -69,7 +69,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid wrote 7,980 > 12,045.', show: G4.oopsShow(PIC.dovid, 'Dovid', '7,980 > 12,045 ?'),
-      opts: ['12,045 has more digits, so it is bigger.', '7 is bigger than 1, so he is right.', 'They are equal.'], right: 0, n: 'more digits',
+      opts: ['12,045 has more digits.', '7 is more than 1, so yes.', 'They are equal.'], right: 0, n: 'more digits',
       why: 'He compared the first digits, but the numbers have different lengths. 12,045 is bigger.', pay: 'Count the digits first!' }, 'learn', function () {
       var it = I.sign([7980, 12045]); it.say = 'Fix it. Tap the right sign.'; PV.ask(sc, it, 'learn', PV.go);
     });

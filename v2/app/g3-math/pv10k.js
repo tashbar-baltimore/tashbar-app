@@ -15,7 +15,7 @@
     stretch: function () { var n = num(R(0, 1)), p = parts(n); return { kind: 'pad', n: n, say: 'Put it together. What number?', show: big(p.map(F).join(' + ')), short: p.join(' + '), why: p.join(' + ') + ' = <b>' + F(n) + '</b>.' }; },
     worth: function () { var n = num(), s = String(n), k = R(0, 2); while (s[k] === '0') k = (k + 1) % 3; var w = +s[k] * [1000, 100, 10][k];
       return { kind: 'digits', num: n, right: k, n: w, say: 'Tap the digit worth ' + F(w) + '.', short: 'worth ' + F(w) + ' in ' + F(n), why: 'In ' + F(n) + ', the ' + s[k] + ' is in the ' + PL[k] + ': <b>' + F(w) + '</b>.' }; },
-    value: function () { var n = num(), s = String(n), k = R(0, 2); while (s[k] === '0') k = (k + 1) % 3; var d = s[k], w = +d * [1000, 100, 10][k], o = [w, +d * [100, 10, 1000][k], +d].map(F);
+    value: function () { var n = num(), s = String(n), k = R(0, 2); while (s[k] === '0') k = (k + 1) % 3; var d = s[k], w = +d * [1000, 100, 10][k], o = [w, +d * [100, 1000, 100][k], +d * [10000, 10, 1][k]].map(F);
       return { kind: 'pick', say: 'What is the ' + d + ' worth?', show: big(s.split('').map(function (c, i) { return i === k ? '<span style="color:#e0452b">' + c + '</span>' : c; }).join('')), opts: o, right: 0, n: F(w), short: 'the ' + d + ' in ' + F(n), why: 'The ' + d + ' is in the ' + PL[k] + ' place: <b>' + F(w) + '</b>.' }; },
     trade: function () { var h = R(11, 19), t = R(0, 9), n = h * 100 + t * 10; return { kind: 'pad', n: n, say: 'Trade, then write the number.', show: '<div class="order" style="font-size:24px">' + h + ' hundreds and ' + t + ' tens</div>', short: h + ' hundreds ' + t + ' tens', why: '10 hundreds = 1 thousand. ' + h + ' hundreds = 1 thousand ' + (h - 10) + ' hundreds: <b>' + F(n) + '</b>.' }; }
   };
@@ -35,7 +35,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The seforim warehouse', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: '2,400 and 2,040. Same or not?', show: big('2,400 &nbsp; and &nbsp; 2,040'), opts: ['Not the same: the 4 moved', 'The same: same digits', 'The same: both have a 0'], right: 0, n: 'not the same',
+    PV.ask(sc, { kind: 'pick', say: '2,400 and 2,040. Same or not?', show: big('2,400 &nbsp; and &nbsp; 2,040'), opts: ['No: the 4 moved', 'Yes: same digits', 'Yes: both have a 0'], right: 0, n: 'not the same',
       why: 'In 2,400 the 4 is 4 hundreds. In 2,040 it is 4 tens.', pay: 'Where a digit sits tells its worth!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
@@ -84,7 +84,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid wrote four thousand sixty-two as 462.', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">462 ?</div></div>',
-      opts: ['He left out the 0 for the hundreds.', 'He should write 4,620.', 'He wrote the digits backwards.'], right: 0, n: 'the 0',
+      opts: ['He left out the 0.', 'It should be 4,620.', 'He wrote it backwards.'], right: 0, n: 'the 0',
       why: 'There are 0 hundreds. The 0 holds the place: 4,062.', pay: 'Zero holds the place!' }, 'learn', function () {
       var it = I.words(4062); it.say = 'Fix it. Write four thousand sixty-two.'; PV.ask(sc, it, 'learn', PV.go);
     });
