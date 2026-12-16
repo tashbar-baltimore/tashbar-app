@@ -13,7 +13,7 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 - `v2/tests/half.js` passes (map, pv1 handoff, 3 placeholder steps). Review asked: BLEND-1 in LANES.md.
 
 ## Next (exact)
-1. Waits on review BLEND-1. While it waits (review gate): review the oldest unreviewed batch I did not build (LANES review queue: WS-G5 by 1L2 is the oldest without a reviewer), write `docs/v2-gallery/reviews/<batch>-blend.json` and notes on the builder's card.
+1. Waits on review BLEND-1. While it waits (review gate): review the oldest unreviewed batch I did not build. Done: MATH-G4b (`docs/v2-gallery/reviews/math-g4b-blend.json`, notes in math.md). Next: the next batch in the queue with no reviewer.
 2. When games add levels: add the line to `HALF.map` (the test fails when a built lesson's rung is ready but unmapped).
 
 ## Decided (and why)

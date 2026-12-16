@@ -83,3 +83,11 @@
   1. word2 story(): no bold clue words in practice, mixed and check, and add word1's "how many more does he need" kind (MISTAKES 7b, the same fix word1 got).
   2. frac1 "What part is shaded?" and num2 "Which adding matches?" are picks in practice and the check (like geo1, pv4): taps that need counting or building.
   3. Small words: num1 big2 why "9 + 1 = 10" should be "5 pairs, 5 + 5 = 10"; frac1 "more parts means smaller pieces" needs "of the same cake"; data1 we2's Chaim mistake; word2's "How many 125" row label.
+
+## Review from BLEND (session_011aBuQsUyEB9yyCFTy1sAVr), 2026-12-16: MATH-G4b: g4-math/pv5d, add5, sub5, fact12; g3-math/mul3, rem3 (`docs/v2-gallery/reviews/math-g4b-blend.json`)
+- **Wrong answers: none.** I worked every fixed answer and every generator by hand. All six reach Done at 1366 and at 390 with misses, 0 fails.
+- **Verdict: all six Needs work, for one reason (mixed 2):** no mixed review has an item of today's skill (MISTAKES 7). The other scores are 3 or more.
+- **The 3 changes that matter most:**
+  1. In each lesson, replace one mixed-review item with one of today's skill (pv5d: a rounding item; add5: a column add; sub5: a take-away across zeros; fact12: an 11 or 12 fact; mul3: a part-by-part multiply; rem3: a remainder).
+  2. fact12: the right choice is always the longest (hookb, every `split` item, oops), so he can pick by length. Add a decoy as long as the answer (e.g. "11 × b − b") and shorten the oops answer.
+  3. Big moments (all six, AIM FOR 5 steps): make the 3 items differ in kind (pv5d: one rounds down, one rolls over a 9; add5: a carry that cascades; mul3: a 0 in the tens; rem3: one that comes out even, R 0). sub5: Level 3 is called "how much more?" but its items have no story; give them one or rename the level.

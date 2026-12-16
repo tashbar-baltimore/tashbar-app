@@ -1,0 +1,226 @@
+{
+ "batch": "MATH-G4b (g4-math/pv5d, add5, sub5, fact12; g3-math/mul3, rem3)",
+ "reviewer": "independent (seat BLEND, session_011aBuQsUyEB9yyCFTy1sAVr; built none of these lessons)",
+ "date": "2026-12-16",
+ "how": "Read every line of the six lesson files; worked every fixed answer and every generator by hand (place digits, carries, trades across zeros, splits, remainders); played all six to Done at 1366 (all right) and 390 (with misses): 0 fails; looked at two opening screens. No exceptions in exceptions.json for these lessons.",
+ "lessons": {
+  "g4-math/pv5d": {
+   "reviewer": "independent (seat BLEND, session_011aBuQsUyEB9yyCFTy1sAVr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 3
+   },
+   "overall": 4,
+   "verdict": "Needs work (mixed 2: today's skill is missing from the mixed review; every answer right)",
+   "answers": "Checked: hook 92,718 → about 93,000 (yes); review 460 → 500, 405,360 < 450,360; teach 34,672 → 35,000, 268,415 → 300,000, 69,800 → 70,000; we1 57,381 → 57,000; we2 45,500 → 46,000 (Chaim); generators: line/pad look at the digit one place right (p/10) and Math.round matches '5 or more up'; look taps index 6 − len(p) + 1 of a 6-digit number (hundreds / thousands / ten thousands: right); nine always has a 9 in the place and 5+ after it, so it rolls over; which: t ± 9,999, boundary t − 5,000 rounds to t and t + 5,000 does not, as the why says; big 92,718 → 93,000, 48,350 → 50,000, 137,612 → 140,000; oops 38,650 → 39,000 (Dovid rounded to the hundred); mixed rank, 8,600 ÷ 10 = 860, 7,312 − 2,847 = 4,465, 8 × 9 = 72. No wrong answer.",
+   "missing": [
+    "mixed: none of the 4 mixed-review items is today's skill (MISTAKES 7)",
+    "big: three steps of the same action (AIM FOR 5); a wrong step re-asks the same item"
+   ],
+   "change": [
+    "mixed: replace one item with a rounding item (e.g. round 46,500 to the nearest thousand)",
+    "big: make the three headlines differ: one rounds down, one rounds up across a 9 (e.g. 199,600 to the nearest thousand), one where he picks the place"
+   ],
+   "upgrade": [
+    "Let the headline type itself in the newspaper as he rounds"
+   ]
+  },
+  "g4-math/add5": {
+   "reviewer": "independent (seat BLEND, session_011aBuQsUyEB9yyCFTy1sAVr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 3
+   },
+   "overall": 4,
+   "verdict": "Needs work (mixed 2: today's skill is missing from the mixed review; every answer right)",
+   "answers": "Checked: hook estimate 47,000 + 39,000 = 86,000; review 2,648 + 1,375 = 4,023, 38,597 → 39,000; teach 46,825 + 38,597 = 85,422 (carry row 1111 right), 352,416 + 67,935 = 420,351 (carry row 111 1 right), estimate 420,000; we1 27,456 + 45,978 = 73,434; we2 52,304 + 6,175 = 58,479 (Chaim: 5 under 4); generators keep 2-4 carries and sums ≤ 999,999; est decoys ±10,000; sense shows the sum or the sum ± 9,000 / + 90,000 (far from an estimate that is within 1,000); big 85,422, 83,252, then all four 168,674 (the chain holds); oops 38,476 + 25,839 = 64,315, Dovid's 53,205 is every carry dropped; mixed 604,215 < 640,125, 246,708 → 250,000, 10 × 470 = 4,700, 9 × 6 = 54. No wrong answer.",
+   "missing": [
+    "mixed: none of the 4 mixed-review items is today's skill (MISTAKES 7)",
+    "big: three steps of the same action (AIM FOR 5); a wrong step re-asks the same item (the chained third sum is a good touch)"
+   ],
+   "change": [
+    "mixed: replace one item with a column add of today's size",
+    "big: one sum with a carry that cascades (e.g. 59,996 + 7)"
+   ],
+   "upgrade": [
+    "Show the account sheet filling in"
+   ]
+  },
+  "g4-math/sub5": {
+   "reviewer": "independent (seat BLEND, session_011aBuQsUyEB9yyCFTy1sAVr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 3
+   },
+   "overall": 4,
+   "verdict": "Needs work (mixed 2: today's skill is missing from the mixed review; every answer right)",
+   "answers": "Checked: review 6,421 − 2,753 = 3,668, 36,518 + 63,482 = 100,000; teach 40,005 → 3 9 9 9 15, 40,005 − 12,368 = 27,637 (each place right), add back 40,005; we1 50,002 − 18,456 = 31,546; we2 3,000 − 1 = 2,999 (Chaim); nines: for 3,005 / 60,004 / 50,000 / 700,002 the right top and both decoys are built right; zeroTop has a 0 in the tens and a bigger bottom ones digit, so it always trades across zeros; back: off by 1,000/100/10 never adds back; big 100,000 − 63,482 = 36,518, − 78,095 = 21,905, − 90,407 = 9,593; oops 6,004 − 2,357 = 3,647, Dovid's 4,353 is small-from-big in every place; mixed 47,586 + 36,749 = 84,335, 69,712 → 70,000, rank right, 56 ÷ 7 = 8. No wrong answer.",
+   "missing": [
+    "mixed: none of the 4 mixed-review items is today's skill (MISTAKES 7)",
+    "big: three steps of the same action (AIM FOR 5); a wrong step re-asks the same item",
+    "practice: Level 3 is called 'how much more?' but its items are plain 'Subtract in columns' with no story"
+   ],
+   "change": [
+    "mixed: replace one item with a subtraction across zeros",
+    "practice Level 3: give its items a 'how much more?' story, or rename the level"
+   ],
+   "upgrade": [
+    "Fill the thermometer on the fund board as each week is solved"
+   ]
+  },
+  "g4-math/fact12": {
+   "reviewer": "independent (seat BLEND, session_011aBuQsUyEB9yyCFTy1sAVr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 3
+   },
+   "overall": 4,
+   "verdict": "Needs work (mixed 2: today's skill is missing from the mixed review; every answer right)",
+   "answers": "Checked: hook 12 × 7 = 70 + 14 = 84; review 10 × 9 = 90, 4 × 32 = 128; teach 11 × 6 = 66 ('up to 9 the digit comes twice' holds for 1-9), 12 × 8 = 96, 96 ÷ 12 = 8; we1 12 × 7 = 84; we2 12 × 6 = 72 (Chaim); we3 99 ÷ 11 = 9; we4 11 × 11 = 110 + 11 = 121; generators: splitWhy right for every a in 11-12 and b in 3-12; div and miss give b; big 12 × 8 = 96, 12 × 9 = 108, 11 × 7 = 77; oops 11 × 12 = 132 (121 is one 11 short); mixed 34,567 + 28,145 = 62,712, 68,412 → 70,000, 56 ÷ 8 = 7, 6 × 400 = 2,400. No wrong answer.",
+   "missing": [
+    "mixed: none of the 4 mixed-review items is today's skill (MISTAKES 7)",
+    "big: three steps of the same action (AIM FOR 5); a wrong step re-asks the same item",
+    "think: the right choice is the longest in hookb, in every 'split' item (Level 1, Level 2, the check) and in oops, so he can pick by length (README pick rule: at most a third)"
+   ],
+   "change": [
+    "mixed: replace one item with an 11 or 12 fact (e.g. 132 ÷ 11)",
+    "split: add a decoy as long as the answer (e.g. '10 × b + 1 × 10' or '11 × b − b'), and shorten the oops answer"
+   ],
+   "upgrade": [
+    "Let the bags fill on the bakery shelf as each order is packed"
+   ]
+  },
+  "g3-math/mul3": {
+   "reviewer": "independent (seat BLEND, session_011aBuQsUyEB9yyCFTy1sAVr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 3
+   },
+   "overall": 4,
+   "verdict": "Needs work (mixed 2: today's skill is missing from the mixed review; every answer right)",
+   "answers": "Checked: hook 4 × 23 = 80 + 12 = 92; review 6 × 40 = 240, 7 × 8 = 56; teach 4 × 23 = 92, 3 × 214 = 600 + 30 + 12 = 642, estimate 600; we1 6 × 34 = 204; we2 5 × 24 = 120 (Chaim); we4 4 × 126 = 504; generators: area why skips a 0 part (305 → 300 and 5) and adds right; part 2-9 × 20-900 right; split decoys ((b+1) × ..., b × t/10) never equal the answer and one is as long as it; big 7 × 34 = 238, 4 × 126 = 504, 8 × 45 = 360; oops 6 × 47 = 282, Dovid's 247 = 240 + 7; mixed 2,476 + 3,658 = 6,134, six thousand forty = 6,040, 63 ÷ 9 = 7, 652 → 700. No wrong answer.",
+   "missing": [
+    "mixed: none of the 4 mixed-review items is today's skill (MISTAKES 7)",
+    "big: three steps of the same action (AIM FOR 5); a wrong step re-asks the same item"
+   ],
+   "change": [
+    "mixed: replace one item with a 'part by part' multiply",
+    "big: one order with a 0 in the tens (e.g. 5 × 208) so a part drops out"
+   ],
+   "upgrade": [
+    "Fill the shelf with chumashim as each order is solved"
+   ]
+  },
+  "g3-math/rem3": {
+   "reviewer": "independent (seat BLEND, session_011aBuQsUyEB9yyCFTy1sAVr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Needs work (mixed 2: today's skill is missing from the mixed review; every answer right)",
+   "answers": "Checked: hook 13 ÷ 4 = 3 R 1; review 24 ÷ 4 = 6, 5 × 7 = 35; teach 23 ÷ 4 = 5 R 3 (4 × 6 = 24 too many), left over < 4, 4 × 5 + 3 = 23; we1 14 ÷ 3 = 4 R 2; we2 22 ÷ 4 = 5 R 2 (Chaim; 4 R 6 has too many left); we4 27 ÷ 5 = 5 R 2; generators: r is 1 to k − 1, so every remainder is less than the divisor; fact decoys (k × (q+1) is over n; (k+1) × q is a different table, and the why says to use the k table); which decoys (q−1) R (r+k) and (q+1) R r; big 26 ÷ 4 = 6 R 2, 19 ÷ 3 = 6 R 1, 31 ÷ 5 = 6 R 1; oops 25 ÷ 4 = 6 R 1; mixed 4 × 32 = 128, 56 ÷ 7 = 8, 5,203 − 1,476 = 3,727 (op '−' is read as take away), 3 × 30 = 90. No wrong answer.",
+   "missing": [
+    "mixed: none of the 4 mixed-review items is today's skill (MISTAKES 7)",
+    "big: three steps of the same action (AIM FOR 5); a wrong step re-asks the same item (dealing makes each step hands-on)"
+   ],
+   "change": [
+    "mixed: replace one item with a remainder item (e.g. 29 ÷ 6 = ? R ?)",
+    "big: one order that comes out even (R 0) so he sees when there is no remainder"
+   ],
+   "upgrade": [
+    "Show the left-over cookies going on a small extra plate"
+   ]
+  }
+ }
+}
