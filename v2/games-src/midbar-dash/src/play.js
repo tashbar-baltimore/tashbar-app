@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { LANE, LANES, clamp, lerp, smooth, rnd, cv, tex, T, V, scene, camera, sun, doorLight, finalPass, bloom, billboard, faceCam, spawn, goldBurst, sandPuff, partsTick, partsClear,
-  envTick, propsTick, groundY, buildCamp, addExtra, theme, sunScreen, COLLAPSE, dropAt, leapAt, nightApply } from './scene.js';
+  envTick, propsTick, groundY, buildCamp, campClear, addExtra, theme, sunScreen, COLLAPSE, dropAt, leapAt, nightApply } from './scene.js';
 import { momentsReset, momentsTick, owns, lampDraw, finCam, buildFlags, buildRidges, buildLedges, buildGap, onSlope, waterY } from './moments.js';
 import { joined } from './art.js';
 import { AU } from './audio.js';
@@ -181,10 +181,15 @@ export function begin(o) {
   Object.assign(R, { on: true, storm: 0, gold: 0, shake: 0, swoop: 0, slowT: 0, timeScale: 1, ride: false, streak: 0, boost: 0, paused: false, wait: false, go: false, camp: null, ended: false, endT: 0, t: 0, dip: 0, mode: 'run', dark: 0, zoom: 0, zWall: null, moved: false, passN: 0, waitKind: '' }, o || {});
   camPos.set(0, 3.5, 7.6); roomT = null; momentsReset();
 }
-export function titleMode() { momentsReset(); R.walls.forEach(dropWall); R.walls = []; clearList(R.orbs); clearList(R.rocks); clearList(R.chests); R.on = false; R.mode = 'title'; P.x = 0; P.z = 0; P.lane = 1; P.speed = 0; P.y = 0; R.ride = false; R.storm = 0; R.ended = false; camPos.set(1.6, 2.6, 6.5); }
+export function titleMode() { momentsReset(); campClear(); R.campv = null; R.walls.forEach(dropWall); R.walls = []; clearList(R.orbs); clearList(R.rocks); clearList(R.chests); R.on = false; R.mode = 'title'; P.x = 0; P.z = 0; P.lane = 1; P.speed = 0; P.y = 0; R.ride = false; R.storm = 0; R.ended = false; camPos.set(1.6, 2.6, 6.5); }
+/* My Camp (2.0): his camp in 3D behind the My Camp card; the boy stands in it and the camera circles slowly */
+export function campView(D, built, next, burst) { if (!R.campv) { titleMode(); } else campClear(); const z = -20; R.campv = { z }; buildCamp(z, D, built || [], next || null);
+  scene.children.forEach((m) => { if (m.camp && m.isSprite && m.scale.x > 1.9 && m.scale.y > 1.9) { if (m.position.z > z - 5) m.visible = false; else m.scale.set(1.1, 1.1, 1); } });   /* the lantern path near the camera would blur the view */
+  P.x = -0.6; P.z = z - 14.5; P.y = groundY(P.x, P.z, R.t); if (burst) goldBurst(new THREE.Vector3(burst.x, groundY(burst.x, z + burst.dz, R.t) + Math.max(0.8, burst.h * 0.5), z + burst.dz), 1.4); }
 export function arrive(z, D, built, next) { R.camp = { z }; buildCamp(z, D, built || [], next || null); }
 
 /* the end view over his camp: [camX, camY, camZ from the camp, lookX, lookY, lookZ from the camp]; wide, then portrait */
+const CAMP_PORT = [0.2, 6.2, 0, 0.2, -3.2, -10];   /* My Camp on a phone: the camp fills the top half, above the card (test hook: MD3.R.campCam) */
 const CAMV = [[-3.5, 4.8, 4, 5.5, 0, -11], [0, 12, 12, -1, -3.5, 1]];   /* test hook: MD3.R.endCam = [...] tries another */
 /* ---------------- the frame ---------------- */
 const laneOf = (x) => (x < -LANE / 2 ? 0 : x > LANE / 2 ? 2 : 1);
@@ -335,6 +340,8 @@ export function draw(dt, rdt) {
     if (R.camp) { const cz = R.camp.z, gy = P.y, E = R.endCam || CAMV[port ? 1 : 0];
       want = tmp.set(lerp(P.x, E[0], k), gy + lerp(3.4, E[1], k), lerp(P.z + 7.5, cz + E[2], k)); camLook.set(lerp(P.x, E[3], k), gy + lerp(1.3, E[4], k), lerp(P.z - 10, cz + E[5], k)); }
     else { want = tmp.set(P.x + lerp(0, 2.2, k), lerp(3.4, 1.9, k) + P.y, P.z + lerp(7.5, 5.4, k)); camLook.set(P.x - k * 0.4, lerp(1.3, 1.6, k) + P.y, P.z - 10); } }
+  else if (R.mode === 'title' && R.campv) { const cz = R.campv.z, E = R.campCam || (port ? CAMP_PORT : CAMV[0]), sw = reduce ? 0 : Math.sin(t * 0.18) * 1.2, gy = groundY(0, cz, t);
+    want = tmp.set(E[0] + sw, gy + E[1], cz + E[2] + Math.cos(t * 0.13) * (reduce ? 0 : 0.6)); camLook.set(E[3] + sw * 0.4, gy + E[4], cz + E[5]); }
   else if (R.mode === 'title') { const a = reduce ? 0.4 : 0.4 + Math.sin(t * 0.15) * 0.35; want = tmp.set(P.x + Math.sin(a) * 4.6, 1.15 + (port ? 0.5 : 0), P.z + Math.cos(a) * 4.6); camLook.set(P.x - 0.3, port ? -1.3 : -0.55, P.z - 2); }
   else { const base = dropAt(P.z), ry = Math.max(-6, P.y - base), slope = onSlope() ? 1 : 0; R.leapCam = lerp(R.leapCam || 0, P.air && R.leapCam > 0.05 && !reduce ? 1 : 0, 1 - Math.exp(-rdt * (P.air ? 3 : 1.5)));
     want = tmp.set(P.x * 0.82 + P.lean * -0.25 + R.leapCam * 4.2, lerp(3.5, 1.85, R.swoop) + (riding ? 1.3 : 0) + (P.y - groundY(P.x, P.z, t)) * 0.25 * (1 - R.leapCam) + base + ry * 0.6 + (port ? 0.9 : 0) + slope * 1.6 + R.leapCam * 0.4, P.z + lerp(7.6, 5.6, R.swoop) + (riding ? 1.5 : 0) + (port ? -2.1 : 0) + (COLLAPSE.on ? 2.4 : 0) + slope * 1.4 - R.leapCam * 3.5); if (COLLAPSE.on) want.y += 0.8;

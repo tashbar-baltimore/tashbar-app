@@ -5,7 +5,7 @@
 // No line written or spoken to the boy is longer than 12 words (T below; tests/lib/midbar3d.js checks it).
 import * as THREE from 'three';
 import { initScene, resize, setQuality, setWorld, V, renderer, composer, THEMES, LANE, rnd, COLLAPSE, theme } from './scene.js';
-import { P, R, steer, begin, titleMode, update, draw, makeWall, orbRibbon, rock, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT } from './play.js';
+import { P, R, steer, begin, titleMode, campView, update, draw, makeWall, orbRibbon, rock, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT } from './play.js';
 import { AU } from './audio.js';
 import { chaseStart, chaseGate, chaseEnd, slideStart, slideEnd, nightStart, nightEnd, finaleStart, herdStart, hawkStart, eventsInfo } from './moments.js';
 import { artInit, ask, gotPic, whenAll, pics, joined, crop, cropUrl } from './art.js';
@@ -109,11 +109,14 @@ function campNext() { return CAMP.find((c) => !campHas(c)) || null; }
 function campPic(c) { const s = D.props[c.set][c.i]; return cropUrl(s.pic, s.box); }
 function myCamp(justBuilt) {
   const nx = campNext(), left = lightLeft(), n = campBuilt().length;
+  /* 2.0: his camp stands in 3D behind the card (the oasis), the new piece bursts with light */
+  const show = () => campView(D, campBuilt(), nx, justBuilt ? CAMP.find((c) => c.id === justBuilt) : null);
+  if (S.world !== 'W1') goWorld('W1').then(() => { if (S.screen === 'camp') show(); }); else show();
   const tiles = CAMP.map((c) => { const has = campHas(c), isNext = nx && c.id === nx.id, img = campPic(c);
     return '<div class="tlk tlk-tile m3-campt' + (has ? ' m3-has' : isNext ? '' : ' m3-lost') + (justBuilt === c.id ? ' m3-new' : '') + '">' + (img ? '<img alt="" src="' + img + '">' : '') + '<b>' + E(c.name) + '</b>' +
       (has ? K.pill('now', '✓ Built') : K.pill(isNext ? 'rank' : 'lock', '✨ ' + c.cost)) + '</div>'; }).join('');
   const line = !nx ? T.campAll : left >= nx.cost ? T.campCan : T.campMore.replace('{n}', nx.cost - left);
-  screen('<div class="m3-scr m3-top">' + K.back('data-m3="back"', 'tl', K.young(S.grade)) + '<div class="m3-card m3-wide"><h2 class="m3-h">⛺ ' + E(T.campTitle) + '</h2><p class="m3-line">' + E(line) + '</p>' +
+  screen('<div class="m3-scr m3-top m3-campv">' + K.back('data-m3="back"', 'tl', K.young(S.grade)) + '<div class="m3-card m3-wide"><h2 class="m3-h">⛺ ' + E(T.campTitle) + '</h2><p class="m3-line">' + E(line) + '</p>' +
     '<div class="m3-row">' + K.pill('rank', '✨ ' + left + ' light to spend') + K.pill('prog', n + ' of ' + CAMP.length + ' built') + '</div><div class="m3-camp">' + tiles + '</div>' +
     '<div class="m3-row">' + (nx && left >= nx.cost ? K.main('Build: ' + nx.name, 'data-m3="build"') : K.main('Play', 'data-m3="play"')) + '</div></div>' + toolsHtml() + '</div>', 'camp');
   say(justBuilt ? T.campBuilt : line);
