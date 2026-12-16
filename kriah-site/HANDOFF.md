@@ -178,3 +178,8 @@ cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --pro
 - Wrote `FRONT-DOOR-AUDIT.md` (12 points against the best children's game openings). Built the pass: `kksound.js` (one score in D major made in code: coin bells rising, gate boom + swell + harp sweep, fountain/birds/soft chord under it); `gate.js` rebuilt (living camera with drift, pointer depth and fly-ins; light rays; golden motes and spark bursts on a canvas; General breathes, melts between poses, words on a parchment scroll word by word; coins turn with a glint and fly in an arc with a trail; jewels ignite right to left like Hebrew; light flood then camera flies through the gate; courtyard plaques hang on the doors; every move to another place flies to it through light).
 - Taps act on touch-down (a floating coin lost normal clicks).
 - Next after the HoS's audit notes: his list first; then recorded voice for the General, a real music theme, layered art (order KRIAH-GATE-2) for true depth.
+
+## 2026-12-16 pass 3 (audit 2)
+- Done: per-pose art (18 new kk-gen-*/kk-yanky-* files, cataloged), Yanky as companion, fountains/birds/ripples, coin lean and arc, frame-rate-independent easing, walk-position fix. Audit 2 in FRONT-DOOR-AUDIT.md. Order KRIAH-GATE-2 (orders/KRIAH-GATE-2.md) sent, Gmail thread 1a27d015973e6548.
+- Checks: art check ok; play-local ok (92). Looked at 1366x768 and 390x844.
+- Next: when KRIAH-GATE-2 arrives, check each against the order, add to art/, build the layered gate (3D door leaves, fly-down, talking General). Not live; HoS has not said to open a PR.

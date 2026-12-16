@@ -18,3 +18,15 @@ The yardstick: the opening of the best games children love (the hub world of a t
 | 12 | Smoothness | Some moves use plain timing; pictures can pop in | Every move eases like a real object; pictures load before the scene shows; motion only through the GPU; reduce-motion still honoured |
 
 Still to come after this pass (needs new art or voice): the General's real recorded voice (plan step 7); a short music theme from the image/sound account; separate sky, castle and foreground layers for true depth (picture order KRIAH-GATE-2); the 3D golden road (plan step 5).
+
+## Audit 2 (2026-12-16): "a whole other level, no rough edges"
+
+What was still rough after pass 2, and what pass 3 did about it:
+
+1. **The General and Yanky were cut from sprite sheets at uneven spacing**: poses jittered and the staff tip of the next pose showed. Now each pose is its own file (`kk-gen-*`, `kk-yanky-*`, `kk-yanky-step-1..8`), feet on one line, head centred.
+2. **Yanky stood still.** Now he is a companion: he stands by the coins, hops at each jewel, is amazed when the fourth lights, walks up the road through the open gate (8 real walk frames), and salutes or jumps in the courtyard and garden.
+3. **The world was still.** Now the fountains throw droplets and the pools ripple, birds cross the sky, and dust drifts in the light.
+4. **Coins felt flat.** Now they lean toward the finger and fly on an arc with a turn and a trail; the jewel lights with a ring.
+5. **The motion stuttered on slow Chromebooks.** The easing now uses frame time, so it moves the same at any frame rate.
+6. **Walking Yanky popped to the top of the screen** (an old stage rule `.gate img`). It's fixed with a stronger rule.
+7. **What only new pictures can fix** (order KRIAH-GATE-2, 31 pictures, sent): true layers (sky, far hills, wall, door leaves that swing in 3D, foreground flowers) for deep parallax; an arrival fly-down; a General with a talking mouth; a coin edge so coins truly spin; Yanky's crown pose with his kippah.

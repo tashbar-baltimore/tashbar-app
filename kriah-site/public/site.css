@@ -321,15 +321,14 @@ body.inkk{overflow:hidden}
 .kkscene.opening .kkopen{opacity:1}.kkscene.opening .kkjewel{opacity:0;transition:opacity .5s}
 .kkbloom{position:absolute;inset:0;z-index:10;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 30%,#fff 0,#fff9e0 35%,#ffe9a8cc 60%,#ffe9a800 90%);transition:opacity .45s ease-in}
 .kkbloom.on{opacity:1}.kkbloom.off{opacity:0;transition:opacity 1.6s ease-out}
-.kkyanky{position:absolute;left:50%;bottom:-4%;height:60%;aspect-ratio:137.5/619;background:url(art/kk-yanky-cut.webp) 0 0/800% 100% no-repeat;transform:translateX(-50%);opacity:0;filter:drop-shadow(0 1em 1.4em #0007)}
-.kkscene.opening .kkyanky{animation:kkwalk .75s steps(8) infinite,kkup 3.6s cubic-bezier(.4,.1,.6,1) .3s forwards}
-@keyframes kkwalk{to{background-position-x:114.29%}}
+.kkscene img.kkyanky{position:absolute;top:auto;object-fit:contain;left:50%;bottom:-4%;height:60%;aspect-ratio:402/618;transform:translateX(-50%);opacity:0;filter:drop-shadow(0 1em 1.4em #0007)}
+.kkscene.opening img.kkyanky{animation:kkup 3.6s cubic-bezier(.4,.1,.6,1) .3s forwards}
 @keyframes kkup{0%{bottom:-4%;height:60%;opacity:0}12%{opacity:1}100%{bottom:31%;height:22%;opacity:.9}}
 /* the General and his scroll */
 .kkguide{position:absolute;left:1.5vw;bottom:0;display:flex;align-items:flex-start;gap:4px;max-width:min(600px,62vw);opacity:0;transform:translateX(-60px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.22,1,.36,1)}
 .kkguide.in{opacity:1;transform:none}
-.kkgen-wrap{position:relative;height:min(56vh,540px);aspect-ratio:183/619;flex:none}
-.kkgen{position:absolute;inset:0;background:url(art/kk-general-cut.webp) 0 0/600% 100% no-repeat;background-position-x:calc(var(--p) * 20%);opacity:0;transition:opacity .22s ease;
+.kkgen-wrap{position:relative;height:min(58vh,560px);aspect-ratio:596/1113;flex:none;margin-right:-2%}
+.kkgen{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .28s ease;
  transform-origin:50% 100%;animation:kkbreathe 3.8s ease-in-out infinite;filter:drop-shadow(0 14px 22px #000a)}
 .kkgen.on{opacity:1}
 .kkguide.court{top:54px;bottom:auto}.kkguide.court .kkgen-wrap{height:min(34vh,300px)}.kkguide.court .kkscroll{margin-top:3vh}
@@ -403,3 +402,20 @@ body.inkk{overflow:hidden}
  .kkdock .kkplaque{flex:1 1 42vw}.kkdock .main{flex-basis:90vw}
  .kktop .rank small,.kktop .rank .pips{display:none}.kktop .kkglass{padding:4px 10px;font-size:13px;white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.kkstage *,.kkstage *::before,.kkstage *::after{animation:none!important;transition:none!important}.kkrays{display:none}}
+/* audit 2: Yanky beside the boy, the General talking, water, ripples, coins leaning to the finger */
+.kkguide.talk .kkgen.on{animation:kkbreathe 3.8s ease-in-out infinite,kktalk .5s ease-in-out 3}
+@keyframes kktalk{50%{translate:0 -3px}}
+.kkbuddy{position:absolute;right:3vw;bottom:0;height:min(44vh,420px);aspect-ratio:566/949;pointer-events:none;opacity:0;transform:translateX(60px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.22,1,.36,1)}
+.kkbuddy.in{opacity:1;transform:none}.kkbuddy.gone{opacity:0;transform:translateY(30px) scale(.9);transition-duration:.6s}
+.kkbuddy img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .25s;filter:drop-shadow(0 12px 18px #0009);transform-origin:50% 100%;animation:kkbreathe 3.2s ease-in-out -1s infinite}
+.kkbuddy img.on{opacity:1}
+.kkbuddy.hop{animation:kkhop .8s cubic-bezier(.3,1.6,.5,1)}
+@keyframes kkhop{30%{translate:0 -38px}60%{translate:0 0}75%{translate:0 -10px}}
+.kkbuddy.court{right:auto;left:29%;height:min(32vh,300px)}
+.kkbuddy.garden{height:min(40vh,380px)}
+.kkspring{position:absolute;width:1px;height:1px}
+.kkripple{position:absolute;z-index:16;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid #fff6c8;pointer-events:none;animation:kkrip .6s ease-out forwards}
+@keyframes kkrip{to{transform:scale(6);opacity:0}}
+.kkcoin{--mx:0px;--my:0px;transform:translate(var(--mx),var(--my))}
+.kkcoin:hover{transform:translate(var(--mx),calc(var(--my) - 6px)) scale(1.08)}.kkcoin:active{transform:translate(var(--mx),var(--my)) scale(.94)}
+@media (max-width:760px){.kkbuddy{display:none}}
