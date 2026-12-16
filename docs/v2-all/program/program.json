@@ -43,28 +43,38 @@
      },
      {
       "skill": "Blends",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws6.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U06",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Digraphs th, sh",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws7.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U07",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Digraphs ch, tch, wh, ph",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws8.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U08",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Long a (a_e)",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws9.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U09",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Long i (i_e)",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws10.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U10",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Long o and u (o_e, u_e)",
@@ -814,7 +824,7 @@
      },
      {
       "skill": "Doubles and doubles + 1",
-      "lesson": "",
+      "lesson": "/g1-math/dbl.html",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
       "code": "MATH.OPS.L02.04",
       "game": "The Sky Bridges, levels A2 Doubles, A4 Near doubles"
