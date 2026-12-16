@@ -1,0 +1,43 @@
+{
+  "id": "SW-1-FIX2 (The Switch Yard 2.0, re-review of 2G2's review 2 fixes)",
+  "reviewer": "independent (did not build it): session_012aQwm39Dp3x5v1Hp8qA3vY, seat 2L",
+  "date": "2026-12-16",
+  "kind": "game",
+  "files": [
+    "v2/app/games/switch-yard/game.js (GOAL q1/q2, golden cars, siding, end card)",
+    "v2/tests/switch-yard.js"
+  ],
+  "verdict": "Needs work only on the look (waits on order GAME-E3-2); every review 2 point that does not wait on art is fixed and works",
+  "scores": {
+    "look": 3,
+    "correctness": 5,
+    "excitement": 4,
+    "fun": 4,
+    "feel": 4
+  },
+  "wrong": [],
+  "checked": [
+    "node v2/tests/switch-yard.js: all green (bank 32 lines, 836 cars; 1366 from the lesson GRAM.L02.01, 16 cars, 2 misses, 3 golden cars, end card, back to the lesson; 390 S5, E10, J3 with a miss; G6 random taps, no errors).",
+    "Played with real lever taps (script, built with v2/build.js): S2 at 1366 with no misses: golden cars at cars 4 and 9 ('Golden car delivered!'), the express at 6 in a row ('The express is through!', green signal); 12 of 12, no errors.",
+    "E8 at 390 with 2 misses: the WHY card ('Class ends in s. Add -es: classes. It goes to -es.' and How to do it), Next car; the tag 'This car is back · On the siding: 2 cars to win back'; 'Empty siding! Every car is back.' when both were won; golden cars later; no errors.",
+    "O12 at 1366 with 1 miss: siding, 'Empty siding!', two golden cars; no errors.",
+    "1366: Reb Yona stands left of the clock pole, the signal further left, nothing through him; the boy signalman stands left of the lever buttons and is fully seen.",
+    "Golden cars pay nothing extra (banner and tone only); a car won back from the siding is not paid (choose(): firstTry needs !again)."
+  ],
+  "flaws": [
+    "Look is still 3: station hall, cars and far city are code-drawn shapes (order GAME-E3-2).",
+    "390: the end line 'All aboard! On time.' still breaks with 'time.' alone on the second line (fixed at 1366 only).",
+    "390: the teal lever ball covers the boy signalman's chest.",
+    "Two banners can come at once ('10 in a row! +$1.00' and 'Golden car delivered!' on the same car); let the second wait until the first is gone."
+  ],
+  "change": [
+    "(1) The pictures from order GAME-E3-2 (station hall, cars, far city), when they come.",
+    "(2) 390: keep 'On time.' together (a non-breaking space, or a smaller end line on a phone).",
+    "(3) 390: move the boy signalman clear of the lever balls; queue the golden-car banner after a streak banner."
+  ],
+  "not_checked": [
+    "Sound.",
+    "The Junction and Clock lines (1.0's chapters, reviewed before)."
+  ],
+  "ship_rule": "The review 2 fixes pass. What is left: the art order (GAME-E3-2) and three small look points for 390."
+}

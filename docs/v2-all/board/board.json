@@ -290,7 +290,13 @@
      "/g3-math/times3.html",
      "/g3-math/times4.html",
      "/g3-math/div1.html",
-     "/g3-math/div2.html"
+     "/g3-math/div2.html",
+     "/g2-math/times0.html",
+     "/g2-math/share0.html",
+     "/g3-math/sq1.html",
+     "/g3-math/div3.html",
+     "/g3-math/div4.html",
+     "/g4-math/fact5.html"
     ],
     "games": [
      {
@@ -327,7 +333,13 @@
      "/g4-math/sub5.html",
      "/g3-math/mul3.html",
      "/g3-math/rem3.html",
-     "/g4-math/fact12.html"
+     "/g4-math/fact12.html",
+     "/g4-math/mul5b.html",
+     "/g4-math/mul5a.html",
+     "/g4-math/mul5c.html",
+     "/g4-math/div5a.html",
+     "/g4-math/div5b.html",
+     "/g4-math/expr5.html"
     ],
     "games": [
      {
@@ -431,7 +443,9 @@
     "lessons": [
      "/g2-math/word1.html",
      "/g2-math/word2.html",
-     "/g3-math/word3.html"
+     "/g3-math/word3.html",
+     "/g4-math/cmp5.html",
+     "/g4-math/word5.html"
     ],
     "games": []
    }

@@ -69,3 +69,9 @@ Look 3, correctness 5, excitement 3, fun 3, feel 4; no wrong cars (C9 checked ag
 - **Feel:** the end card says "All aboard! On time." (no lone word on a second line).
 - **Still waits on art:** the station hall, the cars and the far city are code-drawn shapes until order GAME-E3-2 (written in `docs/art-orders/GAME-E3-2.md`) is sent from a session with the image account's address and its pictures come back. Pictures are never drawn in code.
 - Test: the 1366 run from the lesson must see a golden car and the end card's count. MISTAKES.md 24-25 added.
+
+## Re-review SW-1-FIX2 (2L, session_012aQwm39Dp3x5v1Hp8qA3vY, 2026-12-16): the fixes pass; look waits on art
+File `docs/v2-gallery/reviews/switch-yard-2l.json`. Golden cars, the express (S lines) and the siding (E/O lines) work at 1366 and 390 with real lever taps; Reb Yona and the boy are clear at 1366; no extra pay for golden cars or won-back cars. Left:
+1. The pictures from order GAME-E3-2.
+2. 390: "All aboard! On time." still leaves "time." alone on the second line.
+3. 390: the teal lever ball covers the boy signalman; two banners can come at once (streak and golden car): let the second wait.
