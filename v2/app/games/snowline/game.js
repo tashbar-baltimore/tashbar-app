@@ -173,6 +173,7 @@ function next() {
   else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++; }
   else if (R.again.length) { it = R.again.shift().it; again = true; }
   else return finish();
+  if (!again && !R.race && !R.stretch && R.q.length >= STRETCH * 2 && R.k === R.q.length - STRETCH + 1) stretchStart();   /* the 5th gate from the end */
   it.again = again; cur = it; armed = false; seq++; S.item(); if (again) { S.paid = true; }   /* a gate that comes back does not pay twice */
   const p = HP.prompt(it), lvName = (B.level(it.lv) || {}).name || '';
   card('<div class="sl-q"><img class="sl-face" src="/pics/snow-nosson.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.review ? 'Review: ' + lvName : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
@@ -201,23 +202,24 @@ function choose(lane) {
   armed = false; P.lv.__taught = 1; const h = $('#hint'); if (h) h.hidden = true;
   W.commit(lane, v.ok, rightLane); SFX.carve();
   /* a snow mound behind the gate (not in the first gates, not after a miss): steering around it is the move; a bump costs speed, never money */
-  if (v.ok && R.asked >= 2 && Math.random() < (R.ch === 'c7' ? 0.7 : 0.35) && W.mound()) moundHint();
+  if (v.ok && !it.again && (R.streak + 1) % 3 === 0) W.ramp();   /* every 3rd clean gate in a row earns a jump ramp behind the gate (review 2: a jump that needs a right gate first) */
+  else if (v.ok && R.asked >= 2 && Math.random() < (R.ch === 'c7' ? 0.7 : 0.35) && W.mound()) moundHint();
   it.ok = v.ok; it.right = v.right; it.chosen = chosen;
 }
 /* one challenge per slope (seat 1G, excitement): shown when the run starts, cheered when he does it, named on the end card; no money (the server sets money) */
-const CHALLENGE = {
-  c1: ['Plant 3 poles in a row.', r => r.best >= 3],
-  c2: ['Tuck! Ski 5 clean gates in a row.', r => r.best >= 5],
-  c3: ['Plant 15 poles on this run.', r => r.right >= 15],
-  c4: ['Ski 8 clean gates in a row.', r => r.best >= 8],
+const CHALLENGE = {   /* review 2: each one asks for work (slope 1 is no longer '3 in a row') */
+  c1: ['Ski 6 clean gates in a row.', r => r.best >= 6],
+  c2: ['Beat the sled in the final stretch.', r => !!r.beatSled],
+  c3: ['Plant 17 poles on this run.', r => r.right >= 17],
+  c4: ['Take 2 big jumps.', r => (r.jumps || 0) >= 2],
   c5: ['Steer around 2 snow mounds.', r => (r.dodges || 0) >= 2],
   c6: ['No miss in the first 10 gates.', r => r.answers.length >= 10 && r.answers.slice(0, 10).every(x => x)],
   c7: ['Steer around 3 snow mounds.', r => (r.dodges || 0) >= 3],
-  c8: ['Ski 6 clean gates in a row in the dark.', r => r.best >= 6],
-  c9: ['Plant 17 poles for the doctor.', r => r.right >= 17],
+  c8: ['Ski 8 clean gates in a row in the dark.', r => r.best >= 8],
+  c9: ['Plant 18 poles for the doctor.', r => r.right >= 18],
   c10: ['Ski 10 clean gates in a row.', r => r.best >= 10],
-  c11: ['Steer around 3 snow mounds.', r => (r.dodges || 0) >= 3],
-  c12: ['Ski 12 clean gates in a row.', r => r.best >= 12]
+  c11: ['Take 4 big jumps.', r => (r.jumps || 0) >= 4],
+  c12: ['Beat the sled and plant 18 poles.', r => !!r.beatSled && r.right >= 18]
 };
 function challenge() {   /* checked after every gate and mound; cheers once */
   const c = R && !R.race && CHALLENGE[R.ch]; if (!c || R.chDone || !c[1](R)) return;
@@ -230,6 +232,31 @@ function moundHint() {
   const h = $('#hint'); if (!h) return; h.hidden = false; h.innerHTML = '<span>⛷️</span> Snow ahead! Tap left or right to steer around it.';
   setTimeout(() => { if (h) h.hidden = true; }, 4500);
 }
+function jumped(on) {
+  if (!R || !on) return;
+  R.jumps = (R.jumps || 0) + 1; SFX.carve(); setTimeout(() => SFX.pole(), 700);
+  S.banner('<b>Big air!</b> ' + (R.streak >= 3 ? R.streak + ' clean in a row' : 'Clean gates earn the jump'));
+  challenge();
+}
+/* the final stretch (review 2: a race against the sled at the end): the last 5 gates of a run, the supply sled races him to the hollow.
+   It moves on a clock (STRETCH_MS for 5 gates, frozen while How to do it is open); each first-try right gate moves him one step. No money. */
+const STRETCH = 5, STRETCH_MS = 52000;
+function stretchStart() {
+  R.stretch = { got: 0, t: 0, last: performance.now(), done: false };
+  S.banner('<b>Final stretch!</b> Beat the sled to the hollow: ' + STRETCH + ' clean gates.'); SFX.bells();
+  const el = document.createElement('div'); el.className = 'sl-race'; el.id = 'race';
+  el.innerHTML = '<div class="sl-rtrack"><img class="sl-rsled" src="/pics/snow-sled.webp" alt="the supply sled"><img class="sl-rme" src="/pics/snow-skier-back.webp" alt="you"><span class="sl-rlab">Final stretch</span><span class="sl-rflag">🏁</span></div>';
+  const hud = $('#hud'); if (hud) hud.after(el);
+  const run = R; (function tick(now) { if (R !== run || !R.stretch || R.stretch.done) return; const st = R.stretch, dt = now - st.last; st.last = now;
+    if (!W.isPaused()) st.t += dt; const sl = $('.sl-rsled'), me = $('.sl-rme');
+    if (sl) sl.style.left = Math.min(100, st.t / STRETCH_MS * 100) * 0.88 + '%'; if (me) me.style.left = st.got / STRETCH * 88 + '%';
+    if (st.t >= STRETCH_MS) return stretchEnd(false); requestAnimationFrame(tick); })(performance.now());
+}
+function stretchEnd(win) {
+  const st = R && R.stretch; if (!st || st.done) return; st.done = true; R.beatSled = win;
+  S.banner(win ? '<b>You beat the sled!</b> The hollow sees your line first.' : 'The sled got there first. Next run!'); if (win) { SFX.bells(); SFX.pole(); }
+  challenge();
+}
 function bumped(hit) {
   if (!R) return;
   if (hit) { R.bumps = (R.bumps || 0) + 1; SFX.whump(); } else { R.dodges = (R.dodges || 0) + 1; SFX.carve(); }
@@ -239,7 +266,8 @@ function passed(ok) {
   const it = cur; if (!it) return;
   if (ok) {
     if (!it.again) { R.right++; R.answers.push(1); } R.asked += it.again ? 0 : 1;
-    if (!it.again) { R.streak++; R.best = Math.max(R.best, R.streak); } P.poles++;   /* a gate that comes back is not counted in a row (the chip does not count it either: review 2) */
+    if (!it.again) { R.streak++; R.best = Math.max(R.best, R.streak); } P.poles++;
+    if (R.stretch && !R.stretch.done && !it.again && ++R.stretch.got >= STRETCH) stretchEnd(true);   /* a gate that comes back is not counted in a row (the chip does not count it either: review 2) */
     SFX.pole(); S.right(spot()); setTimeout(hud, 460);
     const need = has('wax') ? 4 : 5;
     if (R.streak === need) { W.tuck(true); SFX.wind(true, 0.09); S.banner('<b>Tuck!</b> ' + need + ' clean in a row'); if (has('lanterns')) SFX.bells(); }
@@ -287,6 +315,7 @@ function finish() {
     html = '<h2>' + (pass ? 'Slope marked!' : 'Good run!') + '</h2>' + S.finish(stars) +
       '<p class="sl-res">' + ok + ' of ' + n + ' gates right on the first try' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
       '<p class="sl-res2">' + (pass ? 'You marked this slope. The sleds can follow your line.' : 'Get ' + PASS + ' of ' + n + ' to mark it. Ski it again!') + '</p>' +
+      (r.stretch ? '<p class="sl-chal' + (r.beatSled ? ' done' : '') + '">' + (r.beatSled ? '🏁 You beat the sled in the final stretch.' : 'The sled won the final stretch. Next run!') + '</p><br>' : '') +
       (CHALLENGE[r.ch] ? '<p class="sl-chal' + (r.chDone ? ' done' : '') + '">' + (r.chDone ? '✓ Slope challenge done: ' : 'Slope challenge, next time: ') + esc(CHALLENGE[r.ch][0]) + '</p>' : '');
     say = pass ? 'Slope marked! The sleds can follow your line.' : 'Good run! Get ' + PASS + ' right to mark it. Ski it again!';
   }
@@ -320,11 +349,11 @@ $('#world').addEventListener('pointerdown', e => { if (!armed) { if (R) { const 
 /* ---------- start ---------- */
 (async function () {
   W = await createWorld($('#world'));
-  W.onPass(ok => passed(ok)); W.onBump(bumped);
+  W.onPass(ok => passed(ok)); W.onBump(bumped); W.onJump(jumped);
   W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; if (!P.lv.__taught) hint();
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { S.speak(HP.prompt(it).say); hint(); } setTimeout(nudge, 12000); };   /* he waits: the word again, and where to tap */
     setTimeout(nudge, 12000); });
-  window.__snow = { W, B, bumped, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, gates: cur.gates, kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
+  window.__snow = { W, B, bumped, jumped, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, gates: cur.gates, kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
   document.body.classList.add('sl-ready');
   /* the handoff: a 2.0 lesson opens its rung's level by itself (?lv=<level id> or ?skill=<rung id>) */
   const q = new URLSearchParams(location.search), want = B.level(q.get('lv') || '') || B.levels.find(l => l.skill === q.get('skill'));
