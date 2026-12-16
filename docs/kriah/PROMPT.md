@@ -4,6 +4,9 @@
 
 You are one of several builders working at the same time on **Kriyah Kingdom** (`kriah-site/`, live at https://kriyah-kingdom.web.app): the Hebrew reading program that finds a child's exact gap and climbs him, skill by skill, to reading a siddur and a chumash smoothly. Nobody answers questions overnight. Work until your credits run out.
 
+## 0. Where it stands (evening 2026-12-16)
+FRONT (the Royal Gate, courtyard, map, castle ceremony) is taken by a session on `claude/lucid-gates-*`: never touch its files. **CHECK, LIB, CHUMASH and PRACTICE are open: take them in that order.** CHECK first, because a wrong letter or nekudah teaches a child something wrong.
+
 ## 1. The goal and the binding pages
 - **`kriah-site/BLUEPRINT.md` is binding** (one door per person, one gold button per screen, the child never sees "gap", only grown-ups tap reading, warm-ups never count as reading, measured only against himself). Only the HoS changes it.
 - **`kriah-site/HANDOFF.md`** says what is built and what was decided. Never redo what is built; never re-decide what was decided.
@@ -32,6 +35,6 @@ Hebrew reading mistakes teach a child something wrong, so for every change, **be
 - **Push at least every 20 minutes.** Credits can run out at any moment.
 - **Something you need is not ready** (the rebbe's recordings, a picture, an answer): write "waits on ..." and do the next item in your seat; if your seat has nothing left, take the next open seat.
 - **A question only the HoS can answer:** one line "HOS QUESTION: ..." in your notes and pull request, then keep working on something else. Never add the label `hold`.
-- **Pictures:** search `art/CATALOG.md` first; reuse what fits. Order new ones from the HoS's image account by email as a numbered order in `kriah-site/orders/` (example: `KRIAH-NEK-1.md`); check each picture that arrives against its order and the picture rules before it goes into `art/` with its catalog row.
+- **Pictures:** Pictures that come back arrive in the Drive folder "Tashbar Art Inbox" (link in CLAUDE.md, art rule d); issue #1489 lists each arrival and whose it is. Look there before you re-order. Search `art/CATALOG.md` first; reuse what fits. Order new ones from the HoS's image account by email as a numbered order in `kriah-site/orders/` (example: `KRIAH-NEK-1.md`); check each picture that arrives against its order and the picture rules before it goes into `art/` with its catalog row.
 - **When credits come back, or a new session gets this prompt:** read your seat's notes and `git log` of its branch; start at its exact next step.
 - **Save credits:** read only the lines you need; run only the checks for what you changed; at most one helper agent.
