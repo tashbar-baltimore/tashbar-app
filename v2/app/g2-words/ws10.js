@@ -51,7 +51,7 @@ WSU({
 "strange": "odd",
 "shred": "to cut into strips",
 "split": "to cut in two",
-"scrape": "to rub skin off",
+"scrape": "to rub mud off a mat",
 "stripe": "a long line, like on a flag",
 "throne": "the seat of a king"
 },
@@ -129,7 +129,7 @@ WSU({
 ],
 [
 "sting",
-"Do wasps sting?"
+"Can a bee sting?"
 ]
 ],
 "heart": [
