@@ -9,3 +9,4 @@ HoS: "make me a place that I can look ... the 4 parts ... skill map, placement, 
 - The HoS's notes: Approve / Needs changes per lesson or game, saved in his browser; "My notes" copies them (to paste into Claude) or emails them with the subject "2.0 REVIEW NOTES". A builder who gets them fixes each one and writes it in the piece's card.
 
 - More builders: the prompt is `BUILDER-PROMPT.md`; who builds what is `LANES.md`.
+- To finish 2.0: `LAUNCH-PROMPT.md` (lessons and games in pairs, one game per family of skills); seats in `LANES.md`. Each skill row may carry `code` (the skill code shared with its game level) and `game` ("Snowline, level A3"); the page shows both.
