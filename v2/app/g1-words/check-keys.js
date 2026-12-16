@@ -2,7 +2,8 @@
    Run: node v2/app/g1-words/check-keys.js   (no browser). Draws every item maker of every unit 400 times and checks each answer. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const D = __dirname, ART = new Set(fs.readdirSync(path.join(D, '..', '..', '..', 'art', 'pics')));
-const units = fs.readdirSync(D).filter(f => /^ws\d+\.js$/.test(f)).sort((a, b) => parseInt(a.slice(2)) - parseInt(b.slice(2)));
+const unitN = f => parseInt(f.slice(2)) + (/^ws\d+b/.test(f) ? 0.5 : 0);   /* ws5b comes after ws5 */
+const units = fs.readdirSync(D).filter(f => /^ws\d+b?\.js$/.test(f)).sort((a, b) => unitN(a) - unitN(b));
 let fails = 0; const bad = (u, m) => { fails++; if (fails < 60) console.log('FAIL', u, m); };
 const strip = h => String(h).replace(/.*data-l1say="([a-z]+)".*/, '$1').replace(/^<span class="l1wc">([a-z]+)<\/span>$/, '$1');
 for (const u of units) {
@@ -29,7 +30,7 @@ for (const u of units) {
         if (it.kind !== 'findall' || cs.length !== 6 || fd.length !== 3 || new Set(cs).size !== 6 || !cs.includes(w)) bad(u, 'long-vowel find: wants 3 of 6 with ' + w + ': ' + cs);
         for (const c of cs) if (isL(c) !== fd.includes(c)) bad(u, 'long-vowel find: ' + c + ' marked wrong'); }
       else { const un = seg(w); let at = P.at(un); if (at < 0) at = Math.max(0, un.findIndex(x => /[aeiou]/.test(x))); const r = un[at]; if (!r || it.n !== r) bad(u, 'soundU: wrong answer ' + w); if (it.tiles.filter(x => x === r).length !== 1 || new Set(it.tiles).size !== it.tiles.length) bad(u, 'soundU: tiles ' + it.tiles + ' for ' + w);
-        if (it.tiles.some(x => x !== r && K.twins(x, r))) bad(u, 'soundU: a decoy says the same sound ' + w); if (/sh|th|ch|wh|ph/.test(w) && !/sh|th|ch|wh|ph/.test(r) && !C.id.endsWith('6')) bad(u, 'soundU: asks ' + r + ' in ' + w); }
+        if (it.tiles.some(x => x !== r && K.twins(x, r))) bad(u, 'soundU: a decoy says the same sound ' + w); if (/sh|th|ch|wh|ph/.test(w) && !/sh|th|ch|wh|ph/.test(r) && !/(6|8b)$/.test(C.id)) bad(u, 'soundU: asks ' + r + ' in ' + w); }
     }
     if (!P) for (const p of [0, 1, 2]) { const w = C.words[t % C.words.length], it = K.sound(w, p);
       if (it.n !== w[p]) bad(u, 'sound: wrong answer ' + w + p); if (it.tiles.filter(x => x === w[p]).length !== 1) bad(u, 'sound: tiles ' + it.tiles);

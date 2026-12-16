@@ -42,6 +42,13 @@
       "game": "Snowline"
      },
      {
+      "skill": "Double endings ck, ff, ll, ss",
+      "lesson": "/g1-words/ws5b.html",
+      "source": "Mrs. Khaver Phonics practice 1 packet (her order: double endings, then digraphs, then -ng; words our own, same pattern)",
+      "code": "WS.G1.U05B",
+      "game": "Snowline (level to come)"
+     },
+     {
       "skill": "Blends",
       "lesson": "/g1-words/ws6.html",
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
@@ -61,6 +68,13 @@
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
       "code": "WS.G1.U08",
       "game": "Snowline"
+     },
+     {
+      "skill": "Endings ng, nk",
+      "lesson": "/g1-words/ws8b.html",
+      "source": "Mrs. Khaver Phonics practice 1 packet (her order: double endings, then digraphs, then -ng; words our own, same pattern)",
+      "code": "WS.G1.U08B",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Long a (a_e)",

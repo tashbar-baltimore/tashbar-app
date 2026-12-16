@@ -46,6 +46,10 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
    Upgrade idea from 1L2 (not a rule break): the 'Today' and 'Builds on' lines show words he cannot read yet (the voice reads them).
    SEAT 1L0 IS DONE with Level 1 Word Study (16 units). Next session: review WS-G1-SPK notes if any; otherwise take the next open seat (PROMPT-V4 section 2.3).
 5f. Reviews while WS-G1-RULES waits: GRAM-G3-AB-FIX done (`reviews/grammar-g3-ab-fix-1l0.json`: g3-5, g3-6 two right answers; MISTAKES 50); YARD-2-FIX Pass (`reviews/yard-2-fix-1l0.json`; `node v2/tests/yard.js` takes about 12 minutes, run it with no timeout).
+5g. Batch WS-G1-E (her Phonics practice 1 packet order): Unit 5b ck ff ll ss (`ws5b`, WS.G1.U05B, after Unit 5) and Unit 8b ng nk (`ws8b`, WS.G1.U08B, after Unit 8); program rows; test list.
+   check-read now strict: doubles only from 5b, ng/nk only from 8b (Unit 6 and 8 lines reworded); ws6 builds on 5b; ws12 Pita is "its"/"her" (Pita is female).
+   Maker: TWIN ng/n, ng/g (no second right spelling); pictures ring, swing, sink, skunk, bunk, tank (chess king left out: he would say chess); a short second sort pile is filled with other-word pictures in the find question.
+   NEXT: play ws5b ws8b ws6 ws8 ws12 (log /tmp scratch wse.log; 0 fails), look at 8b at 1366, audit + mk, MISTAKES check, LANES review row WS-G1-E, push.
 6. Ask 1G (Snowline) for Level 1 slopes WS.G1.U01-U10 (note in snowline card).
 
 ## Open problems / waits on
