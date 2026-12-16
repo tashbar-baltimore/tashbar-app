@@ -87,3 +87,8 @@ Rule 12, every counted question with 2 choices fixed (5 in 3 lessons):
 - Check: pv1, addsub, add1 reach Done at 1366 and 390 with misses, 0 fails.
 
 Rule 13: the stage (Andika), nothing set here.
+
+## The Switch Yard (seat 3G, session_019CjfB3iZzUBn1XCHhUmSbs, 2026-12-16)
+- Rule 12: the 25 lines with 2 levers (S1-S4, S6, E8, C9, N2, N3, P1, P2, G1, A1, F1, B1, F2, CS4, CX4) and the 7 two-word lines (S5, E10, O12, N4, G2, A2, SS4) play as cuts of 4-5 cars, "Tap every car for <track>" / "where the yellow word is ..." with 2-3 right, paid only when every car is right (`cutLine`, `nextCut`, `send` in `games/switch-yard/game.js`). 3- and 4-lever lines stay one car at a time.
+- Rule 13: `sw.css` loads Andika (body font); the 3D word plates use Andika.
+- Test: `node v2/tests/switch-yard.js` plays cuts with real taps, 0 FAIL. In review as SW-4-FIX.

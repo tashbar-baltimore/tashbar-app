@@ -1168,7 +1168,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     ses: ['Look at the end of the lit word.', 'Does it end in s, x, z, ch or sh? Add -es.', 'Most other nouns: add -s.'],
     cap: ['Read the sentence. Find the lit word.', 'Is it the name of one person, place, day, month or holiday? Proper noun: a capital.', 'Can it be any one, like a park or a boy? Common noun: no capital. Seasons get no capital.'],
     pick: ['Read the sentence with each word in the gap.', 'Which word sounds right and is spelled right?', 'Pull that word.'],
-    kind4: ['Read the words. The end mark is missing.', 'Does it tell? Statement. Does it ask? Question.', 'Does it tell you to do something? Command. Strong feeling, like What a ... or How ...? Exclamation.'],
+    kind4: ['Read the words. The end mark is missing.', 'Does it tell? Statement. Does it ask? Question.', 'Does it tell you to do something? Command.', 'Does it show strong feeling, like What a ... or How ... : Exclamation.'],
     cps: ['Find the verbs. Then ask who did them.', 'Two subjects that share one verb? Compound subject. One subject with two verbs? Compound predicate.', 'An and that joins two things, with one subject and one verb? Not compound.'],
     cmps: ['Read the whole car. The commas are left out.', 'Can you cut it into two sentences, each with its own subject and verb?', 'Yes? Compound sentence. No? Not compound.'],
     plur4: ['Look at the end of the lit word.', 'Ends in s, x, z, ch or sh? Add -es. A consonant and y? -ies. f or fe? Often -ves.', 'A vowel and y, and most other nouns: add -s.'],
@@ -1205,7 +1205,8 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
       return { why: why, whole: PAIR[l.op] && l.op !== 'find' ? plain(d[0]).replace('_', d[1]) : '' }; },
     howTo: function (lv) { var l = BY[lv]; if (!l) return null; var steps = STEPS_LV[lv] || STEPS[l.kind] || STEPS[l.op];
       var j = 0, d = l.items[j], ex = PAIR[l.op] ? plain(d[0]).replace('_', '___') + ' ' + reason(l, d) : plain(d[0]) + ' ' + reason(l, d) + ' So it goes on the ' + (NAME[d[1]] || d[1]) + ' track.';
-      return { steps: steps, example: ex }; },
+      var exSent = PAIR[l.op] ? plain(d[0]).replace('_', '___') : plain(d[0]), exRest = ex.slice(exSent.length + 1);   /* SW-4 review: the sentence set apart from its reason */
+      return { steps: steps, example: ex, exSent: exSent, exRest: exRest }; },
     lit: lit, plain: plain
   };
 })();
