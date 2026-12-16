@@ -23,17 +23,19 @@ Seat FIX3: session_01Ub8m76eSfsGb8Ae9A7Pv6T, from 2026-12-16 17:30 UTC.
    teach screen ("<b>te</b>: long e again.": the letters as written), and bold quotes from a sentence in grammar ("What did he do? <b>hung the chain</b>").
 6. **focus.py** (the check): reads JS strings with a scanner (escaped quotes broke the old pattern, so it missed many and flagged
    pieces), skips header comments, comments, the end of a joined string (n + ' is bigger.'), sentences he fixes, sound-box labels;
-   `pair` no longer matches "repair". Now: 47 small letters (all in Level 2 Units 7-15 and one false flag in g3 est2) and 9 openings (Level 2 Units 7-15).
+   `pair` no longer matches "repair". Now: 1 small letter (a false flag: a ternary in g3 est2 line 34, left) and 0 openings.
+7. **Word Study openings, Level 2 Units 7-15** (after FIX1-C): pair + point with word pictures (ws15 has none: no cube/few picture),
+   capitals; `decodable.py` 0 READS in all of Level 2.
+8. **Play runs:** 55 Level 4-5 openings 94 OK, 0 fails; Level 2 Units 7-15 18 OK, 0 fails (1366 and 390 with misses).
 
 ## Owners told (only these parts of their files changed)
-- 1L2 (g4-words, g5-words): `hook:` blocks and capitals. 1L / FIX1 (g2-words ws1-6): `hook` and capitals.
+- 1L2 (g4-words, g5-words): `hook:` blocks and capitals. 1L / FIX1 (g2-words ws1-15): `hook` and capitals.
 - 3L (grammar g2-*): hook pair/point, capitals. 3L2 / 3L3: capitals only (g3-2, g3-13, g3-15, g4-12).
 - 2L (g2-g5 math): 7 openings, home lines, eq6, times0. 2L0 (g1-math): home lines. BLEND (stage): `PV.pair` added, nothing else.
 
 ## Next (exact)
-1. Play run of the 55 Level 4-5 units (Done at 1366 and 390): result into this file, then review FIX3-A in LANES (asked).
-2. Level 2 Word Study Units 7-15: openings (pair + point) and capitals **after FIX1 finishes each unit** (FIX1 rewrites the same
-   lines for rule 11); use only words decodable.py allows for that unit; re-run `decodable.py` to 0 READS.
+1. Second play run (48 pages: g5-words ws21-28, grammar, math openings, capitals) result into this file; review FIX3-A asked in LANES.
+2. While FIX3-A waits: item 3 below.
 3. Reading (Review Rooms, `review-room/lessons/T-*.json`, keeper session_01XZmJ1bT8T33afRojZfnMYx): rule 14 not checked by any script
    yet; extend focus.py to read the JSON lessons, then fix with the keeper.
 4. Games are not lessons: rule 15 is theirs.
