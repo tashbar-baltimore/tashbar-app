@@ -44,7 +44,7 @@ GRU({
   we: [
     P(WADJ, '<b>Cody pulled a heavy net.</b>', ['pulled', 'heavy', 'net'], 1, '<b>Heavy</b> tells what kind of net.', { hint: 'Which word tells about the net?' }),
     T('The tall boy found a red shell.', ['tall', 'red'], DESC, '<b>Tall</b> boy. <b>Red</b> shell.', { hint: 'Find the nouns first.' }),
-    So('Sort the words.', ['What kind', 'How many', 'Not an adjective'], [['wet', 'What kind'], ['two', 'How many'], ['ran', 'Not an adjective'], ['tall', 'What kind'], ['five', 'How many'], ['boat', 'Not an adjective']], 'What kind: <b>wet, tall</b>. How many: <b>two, five</b>. <b>Ran</b> is a verb; <b>boat</b> is a noun.'),
+    So('Sort the words.', ['What kind', 'How many', 'Not an adjective'], [['wet', 0], ['two', 1], ['ran', 2], ['tall', 0], ['five', 1], ['boat', 2]], 'What kind: <b>wet, tall</b>. How many: <b>two, five</b>. <b>Ran</b> is a verb; <b>boat</b> is a noun.'),
     W('Who is right?', '<b>The night was stormy.</b> Which word is the adjective?', ['Nosson', 'night'], ['Dovid', 'stormy'], 1, '<b>Stormy</b> tells about the night. <b>Was</b> links them.', { c: ['Avrumi', 'was'], pay: 'Dovid got it!' })
   ],
   levels: ['Level 1: find the adjective', 'Level 2: before the noun, or after was', 'Level 3: build it'],
