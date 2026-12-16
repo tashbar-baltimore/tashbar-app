@@ -32,6 +32,8 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 
 - HALF.map: 2L's new Level 6 lessons g6-math/exp7 (X7 Powers and order) and prop7 (P7 Smart order) open The Sky Bridges; both rungs open at 1366 and 390, 0 errors. half.js 0 FAIL; 2 left with no game (g1-math unit1, unit2).
 
+- `v2/tests/half.js` now also lists g0-math (Kindergarten, 13 lessons, `game: ""`: Finish, no game half). Note left for 2L0 in `v2/app/g1-math/HANDOFF.md` (its decision: a K rung in a game, or "none yet").
+
 ## Next (exact)
 0. DONE 2026-12-16 16:00: BLEND-2 notes fixed, in queue row SW-4 (one batch): g4-8 now opens PL4 Spell the Plural (not P1); GR.tap sets `mark` (fix when the ask says wrong/mistake; a lesson may pass its own), ws-unit note mark fix. half.js static 0 fails.
 1. DONE 2026-12-16: Snowline posts half-done; `back: false` removed; g2-words ws1-15 open Snowline.
