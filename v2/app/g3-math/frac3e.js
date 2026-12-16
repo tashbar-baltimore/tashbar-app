@@ -15,8 +15,9 @@
         why: ok ? 'Every piece is the same size: <b>equal parts</b>.' : 'Some pieces are bigger: <b>not equal</b>. Not a fraction yet.' }; },
     name: function () { var d = PV.pick([3, 4, 5, 6, 8]), a = R(1, d - 1), w = []; for (var i = 0; i < d; i++) w.push(1);
       var right = a + '/' + d, opts = [right, d + '/' + a, a + '/' + (d - a)].filter(function (x, i, A) { return A.indexOf(x) === i; }).sort(function () { return Math.random() - .5; });
-      return { kind: 'pick', say: 'What fraction is shaded?', show: strip(w, a), opts: opts, right: opts.indexOf(right), n: right, short: 'name ' + right,
-        why: d + ' equal parts in all, ' + a + ' shaded: <b>' + right + '</b>.' }; }
+      var first = { kind: 'pad', n: d, say: 'How many equal parts in all?', show: strip(w, a), short: 'parts ' + d, why: 'Count every part: <b>' + d + '</b>. That is the bottom number.' };
+      first.then = { kind: 'pick', say: 'What fraction is shaded?', show: strip(w, a), opts: opts, right: opts.indexOf(right), n: right, short: 'name ' + right,
+        why: d + ' equal parts in all, ' + a + ' shaded: <b>' + right + '</b>.' }; return first; }
   };
   var LEVELS = [
     { name: 'Level 1: cut it fair', n: 4, gen: function (k) { return [function () { return I.cut([4, 3, 6][turn++ % 3], 1); }, I.fair, function () { return I.cut(4); }, I.name][k](); } },
@@ -71,12 +72,12 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Cut first. Then shade.', true]; PV.ask(sc, I.cut(6), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: cut and serve three honey cakes */
-  var CAKES = [['The Levy table', 4, 3], ['The Katz table', 6, 5], ['The Stern table', 8, 3], ['The Cohen table', 3, 2]], ci = 0;
+  var CAKES = [['The Levy table', 4, 3], ['The Katz table', 6, 5], ['The Stern table', 8, 3], ['The Cohen table', 3, 2], ['The Gold table', 5, 4]], ci = 0;
   S.push({ id: 'big', sec: 'build', label: 'Serve the cakes', run: function bigRun(sc) {
     var c = CAKES[ci]; window.__big = { ask: true }; STAGE.item();
     var it = I.cut(c[1], c[2]); it.say = c[0] + ': cut in ' + c[1] + '. Serve ' + c[2] + '.'; it.pay = c[2] + '/' + c[1] + ' served!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: c[0], slip: c[2] + '/' + c[1] + ' served' }); ci++; if (ci < CAKES.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Zaidy cuts honey cake" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Four tables want honey cake. Cut fair, then serve.</p></div>' });
+      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Zaidy cuts honey cake" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Five tables want honey cake. Cut fair, then serve.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Serve the cakes', run: function (sc) {
     var it = I.name(); it.say = 'What is left on Zaidy\'s plate?'; it.pay = 'Right: ' + it.n + '!';
@@ -93,7 +94,7 @@
     var items = [
       { kind: 'pad', n: 63, say: 'What is 7 × 9?', show: '<div class="num" style="text-align:center">7 × 9 = <span style="color:#e0452b">?</span></div>', why: '70 − 7 = <b>63</b>.' },
       { kind: 'pad', n: 240, say: 'What is 4 × 60?', show: '<div class="num" style="text-align:center">4 × 60 = <span style="color:#e0452b">?</span></div>', why: '4 × 6 = 24. 24 tens = <b>240</b>.' },
-      { kind: 'round', v: 83, lo: 80, st: 1, n: 80, nop: true, say: 'Round 83 to the nearest ten.', why: '83 is 3 from 80: <b>80</b>.' },
+      I.name(),
       { kind: 'pad', n: 8, say: 'What is 56 ÷ 7?', show: '<div class="num" style="text-align:center">56 ÷ 7 = <span style="color:#e0452b">?</span></div>', why: '7 × 8 = 56: <b>8</b>.' }
     ];
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };

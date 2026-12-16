@@ -15,9 +15,10 @@
     name: function (p) { p = p || PV.pick(PAIRS); var a = p[0], b = p[1], d = p[2], n = a * d / b, t = d / b; return { kind: 'pad', n: n, say: a + '/' + b + ' = ?/' + d, short: 'name ' + p.join('/'),
       show: '<div class="num" style="text-align:center">' + a + '/' + b + ' = <span style="color:#e0452b">?</span>/' + d + '</div>', why: b + ' × ' + t + ' = ' + d + ', so ' + a + ' × ' + t + ' = <b>' + n + '</b>.' }; },
     same: function () { var p = PV.pick(PAIRS), a = p[0], b = p[1], d = p[2], ok = R(0, 1), n = ok ? a * d / b : a * d / b + PV.pick([-1, 1]); if (n < 1) { n = a * d / b; ok = 1; }
-      return { kind: 'pick', say: 'Are ' + a + '/' + b + ' and ' + n + '/' + d + ' the same share?', show: '<div class="num" style="text-align:center">' + a + '/' + b + ' &nbsp; and &nbsp; ' + n + '/' + d + '</div>',
+      var first = I.cover(p); first.say = 'Shade ' + a + '/' + b + ' in ' + d + ' pieces.';
+      first.then = { kind: 'pick', say: 'Are ' + a + '/' + b + ' and ' + n + '/' + d + ' the same share?', show: '<div class="num" style="text-align:center">' + a + '/' + b + ' &nbsp; and &nbsp; ' + n + '/' + d + '</div>',
         opts: ['Yes, the same share', 'No, not the same'], right: ok ? 0 : 1, n: ok ? 'yes' : 'no', short: 'same ' + a + b + n + d,
-        why: a + '/' + b + ' = ' + a * d / b + '/' + d + '. ' + (ok ? '<b>Yes</b>, the same.' : '<b>No</b>, ' + n + '/' + d + ' is not.') }; }
+        why: a + '/' + b + ' = ' + a * d / b + '/' + d + '. ' + (ok ? '<b>Yes</b>, the same.' : '<b>No</b>, ' + n + '/' + d + ' is not.') }; return first; }
   };
   var LEVELS = [
     { name: 'Level 1: halves', n: 4, gen: function (k) { return [function () { return I.cover([[1, 2, 4], [1, 2, 6], [1, 2, 8]][turn++ % 3]); }, function () { return I.cover([1, 3, 6]); }, function () { return I.cover([1, 4, 8]); }, function () { return I.cover([1, 2, 10]); }][k](); } },
@@ -92,7 +93,7 @@
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     var items = [
-      { kind: 'fline', mode: 'place', d: 6, a: 5, say: 'Tap the mark for 5/6.', why: '6 jumps to 1. Count 5: <b>5/6</b>.' },
+      I.cover([3, 4, 8]),
       { kind: 'pad', n: 54, say: 'What is 9 × 6?', show: '<div class="num" style="text-align:center">9 × 6 = <span style="color:#e0452b">?</span></div>', why: '60 − 6 = <b>54</b>.' },
       { kind: 'pad', n: 9, say: 'What is 72 ÷ 8?', show: '<div class="num" style="text-align:center">72 ÷ 8 = <span style="color:#e0452b">?</span></div>', why: '8 × 9 = 72: <b>9</b>.' },
       { kind: 'pad', n: 600, say: 'About how much is 389 + 214?', show: '<div class="num" style="text-align:center">389 + 214 ≈ <span style="color:#e0452b">?</span></div>', why: '400 + 200 = <b>600</b>.' }

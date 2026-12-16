@@ -8,19 +8,20 @@
   var NM = { 2: 'halves', 3: 'thirds', 4: 'fourths', 5: 'fifths', 6: 'sixths', 8: 'eighths' }, turn = 0;
   var sg = function (a1, b1, a2, b2) { return a1 * b2 > a2 * b1 ? '>' : a1 * b2 < a2 * b1 ? '<' : '='; };
   var mk = function (a1, b1, a2, b2, o) { var g = sg(a1, b1, a2, b2), it = { kind: 'fcmp', a1: a1, b1: b1, a2: a2, b2: b2, n: g, say: 'Which pan has more kugel?', short: a1 + '/' + b1 + ' ' + a2 + '/' + b2 };
-    it.why = b1 === b2 ? 'Same size pieces. ' + Math.max(a1, a2) + ' pieces is more: <b>' + a1 + '/' + b1 + ' ' + g + ' ' + a2 + '/' + b2 + '</b>.'
+    it.why = g === '=' ? 'Same size pieces, same number of pieces: <b>' + a1 + '/' + b1 + ' = ' + a2 + '/' + b2 + '</b>.' : b1 === b2 ? 'Same size pieces. ' + Math.max(a1, a2) + ' pieces is more: <b>' + a1 + '/' + b1 + ' ' + g + ' ' + a2 + '/' + b2 + '</b>.'
       : 'Both have ' + a1 + (a1 === 1 ? ' piece' : ' pieces') + '. ' + NM[Math.min(b1, b2)] + ' are bigger: <b>' + a1 + '/' + b1 + ' ' + g + ' ' + a2 + '/' + b2 + '</b>.';
     for (var k in o || {}) it[k] = o[k]; return it; };
   var I = {
     bottom: function (o) { var b = PV.pick([4, 6, 8]), a1 = R(1, b - 1), a2 = R(1, b - 1); while (a2 === a1) a2 = R(1, b - 1); return mk(a1, b, a2, b, o); },
+    eq: function (o) { var b = PV.pick([3, 4, 6, 8]), a = R(1, b - 1); return mk(a, b, a, b, o); },
     top: function (o) { var a = PV.pick([1, 1, 2, 3]), bs = [2, 3, 4, 6, 8].filter(function (b) { return b > a; }), b1 = PV.pick(bs), b2 = PV.pick(bs); while (b2 === b1) b2 = PV.pick(bs); return mk(a, b1, a, b2, o); }
   };
   var LEVELS = [
-    { name: 'Level 1: same size pieces', n: 4, gen: function (k) { return [function () { return [mk(3, 8, 5, 8), mk(2, 6, 5, 6), mk(3, 4, 1, 4)][turn++ % 3]; }, function () { return I.bottom(); }, function () { return mk(1, 3, 1, 6); }, function () { return I.bottom(); }][k](); } },
+    { name: 'Level 1: same size pieces', n: 4, gen: function (k) { return [function () { return [mk(3, 8, 5, 8), mk(2, 6, 5, 6), mk(3, 4, 1, 4)][turn++ % 3]; }, function () { return I.bottom(); }, function () { return mk(1, 3, 1, 6); }, function () { return I.eq(); }][k](); } },
     { name: 'Level 2: same number of pieces', n: 4, gen: function (k) { return [function () { return I.top(); }, function () { return I.top(); }, function () { return I.bottom({ pre: true }); }, function () { return I.top({ pre: true }); }][k](); } },
     { name: 'Level 3: no pans', n: 4, gen: function (k) { return [function () { return I.top({ bare: true }); }, function () { return I.bottom({ bare: true }); }, function () { return I.top({ bare: true }); }, function () { return I.bottom({ bare: true }); }][k](); } }
   ];
-  var checkSet = function () { return [I.bottom({ pre: true }), I.top({ bare: true }), I.top({ pre: true }), I.bottom({ bare: true }), I.top({ bare: true }), I.bottom({ bare: true })]; };
+  var checkSet = function () { return [I.bottom({ pre: true }), I.top({ bare: true }), I.top({ pre: true }), I.bottom({ bare: true }), I.top({ bare: true }), I.eq({ bare: true })]; };
   var pans = function (a1, b1, a2, b2) { return '<div class="fbars"><div class="fbrow"><span class="fbl">' + a1 + '/' + b1 + '</span><div class="fbar mine">' + PV.fbarH(b1, a1) + '</div></div><div class="fbrow"><span class="fbl">' + a2 + '/' + b2 + '</span><div class="fbar mine">' + PV.fbarH(b2, a2) + '</div></div></div>'; };
 
   var S = [];
@@ -91,6 +92,7 @@
     var items = [
       { kind: 'fbar', a: 3, b: 4, d: 8, n: 6, say: 'Shade the same as 3/4.', why: 'Each fourth is 2 eighths: <b>6/8</b>.' },
       { kind: 'pad', n: 3, say: 'How many wholes is 12/4?', show: '<div class="num" style="text-align:center">12/4 = <span style="color:#e0452b">?</span></div>', why: '12 ÷ 4 = <b>3</b>.' },
+      I.top({ bare: true }),
       { kind: 'pad', n: 56, say: 'What is 8 × 7?', show: '<div class="num" style="text-align:center">8 × 7 = <span style="color:#e0452b">?</span></div>', why: '8 × 7 = <b>56</b>.' },
       { kind: 'pad', n: 6, say: 'What is 54 ÷ 9?', show: '<div class="num" style="text-align:center">54 ÷ 9 = <span style="color:#e0452b">?</span></div>', why: '9 × 6 = 54: <b>6</b>.' }
     ];

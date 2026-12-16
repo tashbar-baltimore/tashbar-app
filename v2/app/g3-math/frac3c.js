@@ -17,8 +17,9 @@
     name: function () { var b = PV.pick([2, 3, 4, 6]), k = R(2, 4); return { kind: 'pad', n: b * k, say: k + ' = ?/' + b, show: '<div class="num" style="text-align:center">' + k + ' = <span style="color:#e0452b">?</span>/' + b + '</div>', short: 'name ' + k + '/' + b,
       why: 'Each whole is ' + b + '/' + b + '. ' + k + ' × ' + b + ' = <b>' + b * k + '</b>.' }; },
     one: function () { var b = PV.pick([3, 4, 5, 6, 8]), ok = R(0, 1), t = ok ? b : b + PV.pick([-1, 1]);
-      return { kind: 'pick', say: 'Is ' + t + '/' + b + ' one whole?', show: '<div class="num" style="text-align:center">' + t + '/' + b + '</div>', opts: ['Yes, one whole', 'No, not one whole'], right: ok ? 0 : 1, n: ok ? 'yes' : 'no', short: 'one ' + t + '/' + b,
-        why: 'One whole is ' + b + '/' + b + '. ' + (ok ? '<b>Yes</b>.' : t + '/' + b + ' is ' + (t < b ? 'less' : 'more') + ': <b>no</b>.') }; }
+      var first = { kind: 'trays', b: b, w: 2, n: t, say: 'Shade ' + t + '/' + b + '.', short: 'shade ' + t + '/' + b, why: 'Each tray is cut in ' + b + '. Shade <b>' + t + '</b> pieces.' };
+      first.then = { kind: 'pick', say: 'Is ' + t + '/' + b + ' one whole?', show: '<div class="num" style="text-align:center">' + t + '/' + b + '</div>', opts: ['Yes, one whole', 'No, not one whole'], right: ok ? 0 : 1, n: ok ? 'yes' : 'no', short: 'one ' + t + '/' + b,
+        why: 'One whole is ' + b + '/' + b + '. ' + (ok ? '<b>Yes</b>.' : t + '/' + b + ' is ' + (t < b ? 'less' : 'more') + ': <b>no</b>.') }; return first; }
   };
   var LEVELS = [
     { name: 'Level 1: fill the trays', n: 4, gen: function (k) { return [function () { return I.tray([4, 3, 2][turn++ % 3], 1); }, function () { return I.tray(4, 2); }, I.one, function () { return I.tray(3, 2); }][k](); } },
@@ -95,7 +96,7 @@
     var items = [
       { kind: 'fbar', a: 2, b: 3, d: 6, n: 4, say: 'Shade the same as 2/3.', why: 'Each third is 2 sixths: <b>4/6</b>.' },
       { kind: 'pad', n: 42, say: 'What is 7 × 6?', show: '<div class="num" style="text-align:center">7 × 6 = <span style="color:#e0452b">?</span></div>', why: '7 × 6 = <b>42</b>.' },
-      { kind: 'fline', mode: 'place', d: 8, a: 3, say: 'Tap the mark for 3/8.', why: '8 jumps to 1. Count 3: <b>3/8</b>.' },
+      I.tray(4, 2),
       { kind: 'pad', n: 150, say: 'What is 5 × 30?', show: '<div class="num" style="text-align:center">5 × 30 = <span style="color:#e0452b">?</span></div>', why: '5 × 3 = 15. 15 tens = <b>150</b>.' }
     ];
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
