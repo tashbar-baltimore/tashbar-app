@@ -40,3 +40,6 @@ Owner: https://claude.ai/code/session_01JPKZXHA4JbUQbAHYejfM1E · claim `claude/
 ## How to run the checks
 - `node v2/tests/snowline.js` (bank always; the page when Playwright is there).
 - `V2_OUT=/tmp/x node v2/build.js; cd /tmp/x; python3 -m http.server 8765` then open http://localhost:8765/games/snowline/ (debug: `window.__snow`).
+
+## Re-review SNOW-2-FIX2 (REV3, 2026-12-16): fixes pass
+`docs/v2-gallery/reviews/snowline-rev3.json`: look 3, correctness 5, excitement 4, fun 4, feel 4. Every point seen working at 1366 and 390. Next: (1) apply the painted-slope patch when SNOW2-PICS-2 arrives; (2) on a phone, move the 'Big air!' banner off the gates; (3) start the boy and the sled side by side in the race bar. G6 not re-run on this build.

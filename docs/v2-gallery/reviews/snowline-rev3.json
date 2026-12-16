@@ -1,0 +1,32 @@
+{
+ "id": "snowline",
+ "batch": "SNOW-2-FIX2",
+ "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; did not build Snowline, did not do reviews 1-3)",
+ "date": "2026-12-16",
+ "kind": "game",
+ "supersedes": [
+  "snowline-2l.json"
+ ],
+ "scores": {
+  "look": 3,
+  "correctness": 5,
+  "excitement": 4,
+  "fun": 4,
+  "feel": 4,
+  "understands_in_20s": 4,
+  "skill_is_the_mechanic": 4,
+  "complements_reviews_reinforces": 4,
+  "words_for_a_weak_reader": 4,
+  "works_every_time": 5,
+  "answers_per_minute": 4
+ },
+ "verdict": "Fixes pass. Every point of the SNOW-2-FIX re-review that does not wait on art is fixed. The ship rule is not met yet: look 3 waits on order SNOW2-PICS-2 (the painted slope).",
+ "wrong": [],
+ "checked": "Read the fix diff (game.js, help.js, snow.css, world.js, test). Race: W.clock() is the world's own seconds (dt capped at 0.05 s a frame, 0 while paused), so on a slow screen the sled slows with the skier and stops while How to do it is open; the test holds the clock and the sled waits (ok). Played a run at 1366 and 390 (all right, one fit miss on purpose): fit miss card says 'Put it in the sentence:', his gate crossed out beside the right one, the sentence once with the right word marked, Remember line; Big air: the skier rises with his shadow left on the snow (clear at 1366 and 390), blue kicker with taller poles; the race bar shows the sled, the boy and a CSS checkered flag; on a phone after an outer gate the camera follows him and he stays whole on screen; end card: no emoji, one gold button, sled and challenge lines. node v2/tests/snowline.js: 10 ok, 0 fail. Sampled 22 Level 5 items (fit, read, sort, rhyme) against their keys: all right.",
+ "change": [
+  "1. When SNOW2-PICS-2 arrives: apply the painted-slope patch (pines, rocks, snow tile, the jump frame of the same boy).",
+  "2. On a phone the 'Big air!' banner sits over the gates for a moment: move it lower or shorten it to one line.",
+  "3. In the race bar the boy starts behind the sled at the left edge: start them side by side so the race reads at a glance."
+ ],
+ "not_checked": "G6 (5 minutes of random tapping on a 4x slowed CPU) not re-run on this build; the Level 4 and 5 mountains played only through sampled keys, not run by run."
+}
