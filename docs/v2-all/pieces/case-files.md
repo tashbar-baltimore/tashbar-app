@@ -80,3 +80,10 @@ Look 3, correctness 5, excitement 3, fun 3, feel 4; no wrong keys (the 13 change
 2. **The case grows every few documents:** the strip shows 5 case notes per run (🔎 □□□□□); every 4 first-try right documents fills one with a pop and a line from Reb Tzvi ("Two notes. Someone moved that box."); a chapter test still pins the place's clue to the board.
 3. **Words:** a fix document about a mark (C1, K1, K2, T2, E1) now asks "Look at the mark after the glowing word. Stamp the right way to write it."; F118's reason reads "It requests a reply by Friday: polite and exact. Formal."
 - `node v2/tests/case.js`: 0 FAIL.
+
+## Re-review 2 (REV4, 2026-12-16)
+Verdict: Needs work. Scores: look 3, correctness 5, excitement 4, fun 4, feel 4. Every one of the 536 documents is right (0 wrong); all 4 fixes from re-review 1 are in and work. Full review: `docs/v2-gallery/reviews/case-files-rev4.json`.
+The 3 changes that matter most:
+1. The painted people (GAME-E4-1) in, and a real look for the street (windows with frames and glass, doors that open).
+2. One case counter, not two: "0 of 7 clues" stays at 0 while the 5 note boxes fill, and nothing says what a note does. Make each note a clue, or label the notes ("5 notes open the box").
+3. Make a filled note happen in the world (Reb Tzvi walks to the next door, the note is pinned on the board); on a phone, put the strip on one row.

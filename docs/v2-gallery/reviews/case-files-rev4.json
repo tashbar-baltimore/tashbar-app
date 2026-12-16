@@ -1,0 +1,30 @@
+{
+ "id": "CASE-1-FIX2 (The Case Files 2.0, re-review 2)",
+ "reviewer": "independent (did not build it): session_01BjE2DZ2iqoc2VZDc1hhDvv, seat REV4",
+ "date": "2026-12-16",
+ "kind": "game",
+ "files": ["v2/app/games/case/ (bank.js, game.js, world.js, index.html)", "v2/tests/case.js"],
+ "verdict": "Needs work",
+ "scores": {"look": 3, "correctness": 5, "excitement": 4, "fun": 4, "feel": 4, "skill_is_the_mechanic": 5, "handoff": 4, "never_repetitive": 4, "answers_per_minute": 5, "difficulty_fits": 4, "story_and_progress": 4, "struggling_boy": 4, "chromebook_speed": 4},
+ "broccoli_test": "Passed: finding and fixing the mistake in the document IS the detective work; delete the grammar and there is no case.",
+ "wrong": [],
+ "checked": [
+  "Every answer, read by me from the document itself (not from the game's key): all 536 documents in 21 levels. 0 wrong keys. Spot keys on a repeated word point at the right copy (U117, T117, E12); multi-tap keys are right; every Clean document is clean.",
+  "Kinds across the bank: spot 234, pick 145, type 71, fix 61, multi 19, order 6.",
+  "The 4 fixes from re-review 1: (1) Reb Tzvi and the boy now stand in the street above the document panel at 1366 and at 390, seen the whole time; (2) the case-notes strip (5 boxes) fills one box after 4 first-try rights with 'Reb Tzvi: A note for the case! Keep reading.' (seen at 1366 after 7 documents and at 390); (3) a missing-mark fix asks 'Look at the mark after the glowing word. Stamp the right way to write it.' and the WHY card shows the word unstruck with a red caret where the comma goes; (4) F118's reason reads 'It requests a reply by Friday: polite and exact. Formal.'",
+  "node v2/tests/case.js: all 5 checks pass (bank; M1 at 1366 with 2 misses; Q1, X1, F1 at 390 with misses).",
+  "Played as a boy (own script, real taps, scale 1): K1 at 1366x768 (spot 5, fix 7) and E1 at 390x844 (spot 5, pick 2, fix 2), with misses. No page errors. Pay in the preview chip goes up 10 cents a first-try right."
+ ],
+ "flaws": [
+  "LOOK, people and street: Reb Tzvi and the boy are still block figures (about 90 px at 1366, about 50 px at 390), waiting on the painted people (GAME-E4-1). The windows and doors are flat code-drawn rectangles. A boy sees a street of boxes.",
+  "FEEL, two counters: the strip shows '0 of 7 clues' and the five case-note boxes side by side. The clues stay at 0 the whole chapter while the notes fill, and nothing says what a note is or what 5 notes do. He does not know which one is the case.",
+  "EXCITEMENT: a filled note is only a box turning cream and one line from Reb Tzvi. Nothing happens in the street (he does not walk to a door, find a footprint, or open the box), so the case grows on the bar, not in the world.",
+  "PHONE: at 390x844 the strip needs two rows and the order text wraps to three lines, so the street between them is a narrow band."
+ ],
+ "change": [
+  "1. The painted people (GAME-E4-1) in, and a real look for the street (windows with frames and glass, a door or two that open).",
+  "2. One case counter, not two: make each filled note a clue on the board ('2 of 7 clues'), or label the notes ('Case notes 1 of 5: 5 notes open the box') so he knows what he is working toward.",
+  "3. Make a filled note happen in the world: Reb Tzvi walks to the next door, a lantern pins the note to the board, or the boy picks up something; on a phone, put the strip on one row (clues and notes as one chip)."
+ ],
+ "ship_rule": "Not met: look 3, excitement 4, fun 4, feel 4 (the ship rule needs 5s for look, correctness, excitement, fun and feel). Correctness 5: no wrong answer anywhere."
+}
