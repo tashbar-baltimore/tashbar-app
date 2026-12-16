@@ -39,6 +39,6 @@ oops: { say: 'Shmuli wrote this. What went wrong?', pic: '/pics/core-f-cast-shmu
  why: 'b · oy. At the end of a word, we write <b>oy</b>: <b>boy</b>.', pay: 'You used oy!', w: 'boy' },
 review: [['fork', 'Eat with a fork.'], ['boat', 'The boat floats on the lake.']],
 heart: [['could', 'I could not find it.'], ['four', 'I have four books.']],
-done: { say: 'I can spell ou, ow, oi and oy words!', pic: '/pics/g1-ship-p7.webp', alt: 'A giant splash from the tub soaks Shmuli, Eli and a surprised wet Hop, with the ship upside down in the water',
+done: { say: 'I can spell the ow and oy sounds!', pic: '/pics/g1-ship-p7.webp', alt: 'A giant splash from the tub soaks Shmuli, Eli and a surprised wet Hop, with the ship upside down in the water',
  home: 'find a coin, a toy or a cloud. Do you hear ow or oy?' }
 });

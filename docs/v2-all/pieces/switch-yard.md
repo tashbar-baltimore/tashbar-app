@@ -84,3 +84,6 @@ Fixed after: the boy stands clear of the lever balls on a phone; "On time." neve
 
 ## Level 4 lines (seat 3G, session_019CjfB3iZzUBn1XCHhUmSbs, 2026-12-16): The Night Express
 Five new lines so grammar/g4-1..g4-5 open the real game, not "Coming soon": K4 (four kinds), SS4 (simple subject), CP4 (compound subject, compound predicate or not compound), CS4 (compound sentence or not), CX4 (compound or complex). 100 cars, each with its why, in the lessons' own words; the rules each lesson teaches were checked against every car (What/How exclamations do not ask; calm commands; "not every and"; commas hidden or shown in both kinds so they never give the answer). New chapter twist: golden cars + the siding + the night express at 8 in a row. Review asked: SW-4.
+
+
+**Rules 12 and 13 (3G, 2026-12-16):** every 2-lever line plays as cuts of 5 cars ("Tap every car for <track>", 2-3 right, counted only when all are right; the cars then roll to the trains he chose); two-word lines show one word per car ("Tap every car where the yellow word is ..."). Lines with 3-4 levers stay one car at a time. Andika on the page and plates. In SW-4.

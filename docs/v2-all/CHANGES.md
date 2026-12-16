@@ -88,7 +88,7 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Level 1 Math passed review (L1-MATH-A): add with counters, add or take away within 10, count to 20, count by tens to 100, tens and ones (g1-math add1, addsub, count20, tens1, tens2), on a new counters-on-ten-frames screen; the add lessons open The Sky Bridges.
 - Waits on 2G: The Builders' Yard has no Level 1 levels yet, so the counting and tens lessons show "Coming soon" for their game half.
 - Level 3 grammar lessons 6-10 passed review (GRAM-G3-B): end marks for commands and exclamations, subjects, long subjects, fixing fragments by joining, predicates (grammar g3-6 to g3-10) now meet every rule.
-- Waits on 3L2: in three subject picks the name is the only capitalized choice (g3-7), and one mixed choice in g3-10 has a word the sentence does not (both scored 3, not blocking).
+- Done by 3L2: the three g3-7 subject picks now have a second name among the choices, the g3-10 mixed choice matches its sentence, and two g3-9 joins put the phrase at the end (no comma question).
 
 ## 2026-12-16 (1L): rules 11-13 (HoS: words he can read, no guessing, the simple a and g)
 - RULES.md NEVER BEND 11, 12, 13; MISTAKES.md 0a-0c; PROMPT-V4 section 0; seats FIX1, FIX2.

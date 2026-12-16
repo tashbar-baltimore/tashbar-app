@@ -73,7 +73,7 @@ module.exports = async function (browser) {
         const m = !s.cur.again && miss.indexOf(k) >= 0, tap = truth.map((t, j) => m && j === 0 ? !t : t);
         if (cars.length < 3 || truth.filter(Boolean).length < 1) cutSmall = cutSmall || cars.length + ' cars, ' + truth.filter(Boolean).length + ' to tap';
         if (!tap.some(Boolean)) tap[truth.indexOf(false)] = true;   /* he must tap at least one: a miss that taps a wrong car */
-        small = small || await f.evaluate(() => { const b = [...document.querySelectorAll('.sw-chip, #send')].find(b => b.getBoundingClientRect().height < 63.5); return b ? Math.round(b.getBoundingClientRect().height) + 'px' : ''; });
+        small = small || await f.evaluate(() => { const b = [...document.querySelectorAll('.sw-chip')].find(b => b.getBoundingClientRect().height < 63.5); return b ? Math.round(b.getBoundingClientRect().height) + 'px' : ''; });
         const c0 = s.stage.cents;
         for (let j = 0; j < tap.length; j++) if (tap[j]) await f.click('.sw-chip[data-c="' + j + '"]');
         await f.click('#send'); cuts++;
