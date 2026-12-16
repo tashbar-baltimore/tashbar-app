@@ -21,3 +21,11 @@ Test the wording-only pages and geo1 (dots kind), look at every screen at 390 an
 ## Decided, and why
 - K trays: opt-in look, so Level 1's reviewed lessons do not change.
 - A square is accepted for "a rectangle sign": it is one (MISTAKES 52: never mark a right answer wrong).
+
+## Batch FIX4-B folded into FIX4-A (2026-12-16 23:00 UTC)
+- FIX4-A was unclaimed, so ws9b joined it (4 lessons; one batch waiting at a time).
+- ws9b: true rule (ai never at the end; in the middle ai or magic e), clay card dropped, find turned to the ai pile, the streak banner on a phone (stage.css, told in the queue row for BLEND). 0 fails, check-read 0. Audit 258.
+- Queue rows MATH-G5, CASE-1-FIX2, SNOW-2, MATH-G8-FIX2, GRAM-G4-E, YARD-R15 have an empty "Reviewed by" but were all reviewed (git log); not mine to edit.
+
+## Exact next step (now)
+FIX4-A waits on its re-review. While it waits: review the oldest open batch not mine (none open at 23:00), or bring in pictures that came back; else look for new review findings in audit.json whose builder seat is quiet. When FIX4-A comes back: fix every point, MISTAKES lines, CHANGES lines (section 7).
