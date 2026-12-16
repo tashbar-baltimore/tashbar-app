@@ -316,6 +316,7 @@ export async function createSky(canvas) {
   let job = null, countSpeed = 1, ticker = null;
   /* v: what he typed; r: THE JUDGE's answer; onDone(kind) kind = 'land' | 'short' | 'long' */
   function build(v, r, onDone) {
+    if (!gap) return;   /* no gap open (a road just reset): nothing to build on */
     let it = gap.it; const w = gap.w; v = Math.max(0, Math.floor(Number(v) || 0)); r = Number(r);
     const same = v === r, U = it.unit || 1;
     if (U > 1) {   /* times tens: a plank is a ten, so 3 × 40 is 12 planks in 3 groups of 4 */
@@ -338,6 +339,7 @@ export async function createSky(canvas) {
   }
   /* after a miss, the right beam: laid quickly with its true colours */
   function fix(r, onDone) {
+    if (!gap) return;
     const it = gap.it; while (hollow.children.length) hollow.remove(hollow.children[0]);
     if (gap.beam) { road.remove(gap.beam); gap.beam = null; }
     if (Number(r) === 0 && !gap.whole) { gap.zero = true; job = { kind: 'zero', k: 0, v: 0, onDone }; return; }
@@ -509,7 +511,7 @@ export async function createSky(canvas) {
   const proj = new THREE.Vector3();
   return {
     shot, newGap, build, fix, cross,
-    reset() { startRoad(); stormOn = false; stormD = 9; dusk = 0; gust = 0; rainbow.material.opacity = 0; walkers.forEach(w => scene.remove(w.o)); walkers.length = 0; crystal.visible = false; while (hollow.children.length) hollow.remove(hollow.children[0]); },
+    reset() { walk = null; job = null; fallJob = null; startRoad();   /* a new road: the old road's walk or beam never lands on it (G6) */ stormOn = false; stormD = 9; dusk = 0; gust = 0; rainbow.material.opacity = 0; walkers.forEach(w => scene.remove(w.o)); walkers.length = 0; crystal.visible = false; while (hollow.children.length) hollow.remove(hollow.children[0]); },
     gap() { return gap && { w: gap.w, kind: gap.kind, whole: gap.whole, stub: gap.stub }; },
     set band(v) { band = v; if (shotKind === 'gap' || shotKind === 'cross') shot(shotKind); }, get band() { return band; },
     /* the storm: on/off, how far behind him (2 close .. 10 far) */

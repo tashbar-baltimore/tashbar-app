@@ -9,6 +9,12 @@
   function show(it) {
     var a = it.a, b = it.b, op = it.op, s = SIGN[op];
     var b1 = function (n, c) { return '<b style="color:' + c + '">' + n + '</b>'; };
+    /* the map's word kinds (seat 2G2): the same fact, said the way its lesson says it */
+    if (it.kind === 'rows') return { html: '<span class="sk-words">' + b1(a, BLUE) + ' rows of ' + b1(b, GOLD) + ' = {in}</span>', say: a + ' rows of ' + b + ' chairs. How many chairs?', tag: '' };
+    if (it.kind === 'groups') return { html: a + ' × ' + b + ' = {in}', say: a + (a === 1 ? ' group of ' : ' groups of ') + b, tag: '' };
+    if (it.kind === 'share') return { html: '<span class="sk-words">Share ' + a + ' into ' + b1(b, BLUE) + ' groups: {in} each</span>', say: 'Share ' + a + ' into ' + b + ' equal groups. How many in each?', tag: '' };
+    if (it.kind === 'many') return { html: '<span class="sk-words">' + b1(a, BLUE) + ' times as many as ' + b1(b, GOLD) + ' = {in}</span>', say: a + ' times as many as ' + b, tag: '' };
+    if (it.kind === 'pair') return { html: a + ' = ' + b + ' × {in}', say: a + ' equals ' + b + ' times what?', tag: '' };
     if (op === '+?') return { html: b1(a, BLUE) + ' ' + s + ' {in} = ' + b, say: a + ' plus what makes ' + b + '?', tag: '' };
     if (op === '+') return { html: b1(a, BLUE) + ' ' + s + ' ' + b1(b, GOLD) + ' = {in}', say: a + ' plus ' + b, tag: '' };
     if (op === '-') return { html: a + ' ' + s + ' ' + b1(b, BLUE) + ' = {in}', say: a + ' take away ' + b, tag: '' };   /* the part he knows is blue, as on the beam */
@@ -17,6 +23,11 @@
   /* the lesson's step for this kind of fact (the "Remember:" line); never the answer */
   function steps(it) {
     var a = it.a, b = it.b, op = it.op, lv = it.lv, lo = Math.min(a, b), hi = Math.max(a, b);
+    if (it.kind === 'rows') return ['Add the rows: ' + b + ', ' + a + ' times.', 'Or count by ' + b + 's, ' + a + ' times.'];
+    if (it.kind === 'groups') return b === 2 ? ['Groups of 2: count by 2s.', 'Count ' + a + ' jumps of 2.'] : ['Groups of ' + b + ': count by ' + b + 's.', 'Count ' + a + (a === 1 ? ' jump of ' : ' jumps of ') + b + '.'];
+    if (it.kind === 'share') return ['Deal them out one at a time to ' + b + ' groups.', 'Or ask: ' + b + ' times what is ' + a + '?'];
+    if (it.kind === 'many') return ['Draw a bar for ' + b + '.', 'Draw the same bar ' + a + ' times: ' + a + ' × ' + b + '.'];
+    if (it.kind === 'pair') return ['A factor pair: two numbers that multiply to ' + a + '.', 'Count by ' + b + 's to ' + a + '. How many jumps?'];
     if (lv === 'C1') return op === '+' ? ['Start at ' + a + '.', 'Count on ' + b + '.'] : ['Taking away ' + b + '? Start at ' + a + '.', 'Count back ' + b + '.'];
     if (op === '+') {
       if (lv === 'A2' || a === b) return ['A double: the same number twice.', 'Double ' + a + '.'];
@@ -70,6 +81,12 @@
     M5: { k: 3, ex: [[3, 6, 'Example: 3 × 6. Double 6 is 12, one more 6: 18.'], [3, 7, 'Example: 3 × 7. Double 7 is 14, one more 7: 21.']] },
     M11: { k: 11, ex: [[3, 11, 'Example: 3 × 11. 10 × 3 is 30, one more 3: 33.'], [7, 11, 'Example: 7 × 11. 10 × 7 is 70, one more 7: 77.']] },
     M12: { k: 12, ex: [[3, 12, 'Example: 3 × 12. 10 × 3 is 30, 2 × 3 is 6: 36.'], [5, 12, 'Example: 5 × 12. 10 × 5 is 50, 2 × 5 is 10: 60.']] },
+    R1: { k: 0, ex: [[3, 7, 'Example: 3 rows of 7. 7, 14, 21. That is 21 chairs.'], [4, 8, 'Example: 4 rows of 8. 8, 16, 24, 32. That is 32 chairs.'], [6, 7, 'Example: 6 rows of 7. 7, 14, 21, 28, 35, 42. That is 42 chairs.']] },
+    E1: { k: 0, ex: [[3, 2, 'Example: 3 × 2. Count by 2s: 2, 4, 6.'], [4, 5, 'Example: 4 × 5. Count by 5s: 5, 10, 15, 20.'], [3, 10, 'Example: 3 × 10. Count by 10s: 10, 20, 30.'], [8, 3, 'Example: 8 × 3. Count by 3s: 3, 6, 9, 12, 15, 18, 21, 24.'], [7, 10, 'Example: 7 × 10. Count by 10s: 10, 20, 30, 40, 50, 60, 70.']] },
+    H1: { k: 0, ex: [[8, 2, 'Example: share 8 into 2 groups. 2 × 4 is 8: 4 each.'], [9, 3, 'Example: share 9 into 3 groups. 3 × 3 is 9: 3 each.'], [30, 6, 'Example: share 30 into 6 groups. 6 × 5 is 30: 5 each.']] },
+    D0: { k: 0, ex: [[18, 3, 'Example: share 18 into 3 groups. 3 × 6 is 18: 6 each.'], [20, 4, 'Example: share 20 into 4 groups. 4 × 5 is 20: 5 each.'], [28, 7, 'Example: share 28 into 7 groups. 7 × 4 is 28: 4 each.'], [63, 7, 'Example: share 63 into 7 groups. 7 × 9 is 63: 9 each.']] },
+    TA: { k: 0, ex: [[3, 7, 'Example: 3 times as many as 7. Three bars of 7: 21.'], [4, 9, 'Example: 4 times as many as 9. Four bars of 9: 36.'], [7, 2, 'Example: 7 times as many as 2. Seven bars of 2: 14.'], [5, 8, 'Example: 5 times as many as 8. Five bars of 8: 40.']] },
+    FP: { k: 0, ex: [[36, 4, 'Example: 36 = 4 × ?. Count by 4s to 36: 9 jumps. 4 and 9 are a factor pair.'], [30, 5, 'Example: 30 = 5 × ?. Count by 5s to 30: 6 jumps.'], [100, 20, 'Example: 100 = 20 × ?. Count by 20s to 100: 5 jumps.']] },
     D9: { k: 9, ex: [[36, 9, 'Example: 36 ÷ 9. 9 × 4 is 36. That is 4.'], [63, 9, 'Example: 63 ÷ 9. 9 × 7 is 63. That is 7.']] } };
   function howTo(it) { var own = EXL[it.lv === 'C1' ? 'C1' + (it.op === '-' ? '-' : '+') : it.lv];
     if (own) { var o = own.ex.filter(function (x) { return [x[0], x[1]].every(function (n) { return n === own.k || (n !== it.a && n !== it.b); }); })[0];
@@ -78,6 +95,7 @@
     return { steps: s, example: e ? e[2] : '' }; }
   /* the fact said whole, from THE JUDGE's answer */
   function fact(it, r) { var a = it.a, b = it.b, op = it.op;
+    if (it.kind === 'pair') return a + ' = ' + b + ' × ' + r;
     if (op === '+') return a + ' + ' + b + ' = ' + r; if (op === '+?') return a + ' + ' + r + ' = ' + b; if (op === '-') return a + ' − ' + b + ' = ' + r;
     if (op === '×') return a + ' × ' + b + ' = ' + r; return a + ' ÷ ' + b + ' = ' + r; }
   function missSay(it, r, sent) {
@@ -85,6 +103,10 @@
     if (op === '+') return how + a + ' blue and ' + b + ' gold make ' + r + '.';
     if (op === '+?') return how + a + ' and ' + r + ' make ' + b + '.';
     if (op === '-') return how + b + ' and ' + r + ' make ' + a + '. So ' + a + ' take away ' + b + ' is ' + r + '.';
+    if (it.kind === 'rows') return how + a + ' rows of ' + b + ' make ' + r + ' chairs.';
+    if (it.kind === 'share') return how + b + ' groups of ' + r + ' make ' + a + '. So ' + a + ' shared into ' + b + ' is ' + r + ' each.';
+    if (it.kind === 'many') return how + a + ' bars of ' + b + ' make ' + r + '.';
+    if (it.kind === 'pair') return how + b + ' × ' + r + ' = ' + a + '. ' + b + ' and ' + r + ' are a factor pair of ' + a + '.';
     if (op === '×' && it.unit === 10) return how + (a % 10 === 0 && a >= 10 ? (a / 10) + ' tens times ' + b : a + ' times ' + (b / 10) + ' tens') + ' is ' + (Number(r) / 10) + ' tens. ' + fact(it, r) + '.';
     if (op === '×') return how + a + (a === 1 ? ' group of ' : ' groups of ') + b + (a === 1 ? ' makes ' : ' make ') + r + '.';
     return how + b + ' times ' + r + ' is ' + a + '. So ' + a + ' divided by ' + b + ' is ' + r + '.';
