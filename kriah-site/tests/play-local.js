@@ -156,7 +156,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     await p.click('[data-go=palace]'); await p.waitForSelector('.rooms');
     ok((await p.$$('.room.open')).length===4 && (await p.$$('.room.locked')).length===2, 'the palace: each rank opens a room (4 open, 2 locked for a Captain of the Guard)');
     await p.click('.room.locked'); ok(/opens when .* steps? to go/.test(await p.textContent('#toast')), 'a locked room says how many steps until it opens');
-    await p.click('[data-room=study]'); await p.waitForSelector('.road'); ok((await p.$$('.road li.done')).length>=8 && (await p.$$('.road li.now')).length===1, 'the Study Hall shows his road: done stones lit, one "now"');
+    await p.click('[data-room=study]'); await p.waitForSelector('.road'); ok((await p.$$('.road li')).length===9 && (await p.$$('.road li.now')).length===1, 'the Study Hall shows the road of the course: 9 lands, one "now"');
     await snap('6b-study'); await p.click('[data-go=palace]');
     await p.click('[data-go=home], [data-go=court]'); await KK.adult(p); await p.click('[data-go=boys]'); await p.waitForSelector('.rank');
     ok((await p.$$('.rank')).length >= 2, 'ranks show on the family list');

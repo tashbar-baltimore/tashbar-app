@@ -38,6 +38,7 @@ function summaryOf(K){
   const keep = h => Object.fromEntries(Object.entries({type:h.type, t:h.t, where:h.where||'', a:h.a, b:h.b, nek:h.nek, cue:h.cue, item:h.item, step:h.step}).filter(([,v])=>v!==undefined&&v!==null));
   return { top: H.slice(0,3).map(keep),
     step: cur ? cur.name : 'All steps done', stepId: cur ? cur.id : null,
+    ...(()=>{ const C=window.KriahCourse; if(!C) return {}; const L=C.SEQ[C.at(K.S)]; return {land: C.LANDS[L.u].name, lesson: L.t}; })(),
     g: tried.filter(i=>['FAST','KEPT'].includes(st(i.id))).length, y: tried.filter(i=>st(i.id)==='RIGHT').length,
     r: tried.filter(i=>st(i.id)==='LEARNING').length, sessions: K.S.sessions||0, best: K.S.best||0,
     checkup: !!K.S.checkupDone, day: today(), rank: rankOf(K).name,
@@ -65,7 +66,7 @@ function front(){ if(!Gate) return home(); const w=K.S.withToday;
 let picked = false;
 const roleWho = () => { let r=''; try{ r=localStorage.getItem('kriah:role')||''; }catch(e){} return ({parent:'Abba', rebbe:'My rebbe', tutor:'A tutor', family:'A big brother'})[r] || 'Someone else'; };
 function court(){ if(!Gate) return home(); app.innerHTML=''; const w=K.S.withToday||{}, r=Gate.WHO.find(x=>x[0]===w.who)||Gate.WHO[0], R=rankOf(K), done=K.S.checkupDone;
-  const rose = R.i > (K.S.rank||0); if(rose){ K.S.rank = R.i; save(true); }
+  const cr = courseRank(K).r, rose = cr > (K.S.rank||0); if(rose){ K.S.rank = cr; save(true); }   // a rank from the course is celebrated here; one from practice on the reward screen
   const CL = window.KriahCourse, L = CL.SEQ[CL.at(K.S)], land = CL.LANDS[L.u];
   Gate.courtyard({rank:crown(R.name), read: L.t, rose,
     line: rose ? `${who||'You'} ${who?'is':'are'} now ${/^[AEIOU]/.test(R.name)?'an':'a'} ${R.name}!` : (K.S.course && K.S.course.at) ? `Today: ${L.t}. ${land.line}` : 'Your first lesson is ready. Today you start reading!',
@@ -134,7 +135,7 @@ function nextSection(){ // checkup: move on, skipping a section whose foundation
  while(++RUN.si<RUN.secs.length){ const s=RUN.secs[RUN.si]; if(!s.need||K.sectionOk(s.need)){ RUN.q=s.items.map(id=>({id})); RUN.i=0; return true; } RUN.total-=s.items.length; }
  return false;
 }
-function finish(){ if(RUN.kind==='check'){ K.S.checkupDone=true; }   /* everyone starts at Alef: the checkup finds his gaps and sets his pace; it never skips a step */ K.S.sessions=(K.S.sessions||0)+1; window.KriahReport.snapshot(K, RUN.day); const RES = RUN.G ? RUN.G.finish() : null; save(true); RUN=null; app.innerHTML=""; Stage.gate(()=>{ Stage.off(); reward(RES); }); }
+function finish(){ lastWasCheck = RUN.kind==='check'; if(RUN.kind==='check'){ K.S.checkupDone=true; }   /* everyone starts at Alef: the checkup finds his gaps and sets his pace; it never skips a step */ K.S.sessions=(K.S.sessions||0)+1; window.KriahReport.snapshot(K, RUN.day); const RES = RUN.G ? RUN.G.finish() : null; save(true); RUN=null; app.innerHTML=""; Stage.gate(()=>{ Stage.off(); reward(RES); }); }
 function show(){
  if(RUN.i>=RUN.q.length){ if(RUN.kind==='check'&&nextSection()) return show(); return finish(); }
  const step=RUN.q[RUN.i], it=K.ITEM[step.id], pct=Math.round(100*RUN.n/RUN.total);
@@ -437,7 +438,7 @@ async function startPage(){ BID = null; K = null; RUN = null;
     JOIN = newJoin(); return joinStep(); }
   if(!Gate) return boysPage();
   app.innerHTML = '';
-  Gate.readers({boys: boys.map(b=>({id:b.id, name:b.name, rank:b.summary&&b.summary.rank})),
+  Gate.readers({boys: boys.map(b=>({id:b.id, name:b.name, rank:b.summary&&b.summary.rank, land:b.summary&&b.summary.land})),
     pick: id => { picked = true; openBoy(boys.find(b=>b.id===id)).catch(fail); },
     add: () => { JOIN = newJoin(true); joinStep(); },
     grownups: () => boysPage().catch(fail)}); }
@@ -540,7 +541,7 @@ function micWatch(){ Voice.watch(() => { if(RUN && Voice.on){ Voice.off(); micNe
 async function boysPage(){ BID = null; K = null; RUN = null;
   const [boys, classes, schools] = await Promise.all([Store.boys(), Store.classes(), Store.schools()]);
   app.innerHTML = `<section class="panel"><h2>${boys.length ? 'Who is reading today?' : 'Add your son'}</h2>
-   <div class="boys">${boys.map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b> ${b.summary&&b.summary.rank?crown(b.summary.rank):''}<br><span class="muted">${b.summary ? esc(b.summary.top[0] ? 'Working on: '+b.summary.top[0].t : 'Now learning: '+b.summary.step) : 'Start with the checkup'}</span></div>
+   <div class="boys">${boys.map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b> ${b.summary&&b.summary.rank?crown(b.summary.rank):''}<br><span class="muted">${b.summary ? esc(b.summary.lesson ? 'Today: '+b.summary.lesson+(b.summary.land?' ('+b.summary.land+')':'') : b.summary.top[0] ? 'Working on: '+b.summary.top[0].t : 'Now learning: '+b.summary.step) : 'Start with the first lesson'}</span></div>
      ${dots(b.summary)}<button class="gold" data-boy="${esc(b.id)}">Start</button></div>`).join('')}</div>
    <h3>${boys.length?'Add another boy':'His first name'}</h3>
    <div class="row"><input class="in" id="bn" placeholder="First name or nickname" maxlength="30" autocomplete="off"><button id="addb" class="${boys.length?'':'gold'}">Add</button></div><p class="err" id="err"></p>
@@ -698,6 +699,17 @@ function toast(m){ if(!m) return; let el=document.getElementById('toast'); if(!e
 function homeGame(){ const T=Game.treasure(K), streak=Game.dayStreak(K.S, today()), goal=Game.goalFor(K.S);
   return `<div class="gamebar"><span>&#127919; Today's quest: <b>${goal} right</b></span><span>&#9670; <b>${T.total}</b> crown ${T.total===1?'jewel':'jewels'}</span>${streak?`<span>&#128293; <b>${streak}</b> ${streak===1?'day':'days in a row'}</span>`:''}
    <button class="plain snd" data-go="sound">${Game.Sound.muted?'Sound: off':'Sound: on'}</button></div>`; }
+/* after a checkup: if he already reads whole lands solidly, the grown-up may start him further along the course (never automatic) */
+let lastWasCheck = false;
+const LAND_NEEDS = [['ear'], ['let','nek','beat','two','closed','quiet','yud','vav'], null, null, null, null, ['sheva','sheva2','long'], ['chataf','dagesh','endpasach','katan'], ['siddur','phrase','line']];
+function skipTarget(){ const C=window.KriahCourse; if(!C) return null; const cur=C.SEQ[C.at(K.S)].u; let u=0;
+  while(u<8){ const need = LAND_NEEDS[u] || LAND_NEEDS[1]; if(!need.every(s=>K.stepDone(s))) break; u++; }
+  if(u<=cur) return null; const i = C.SEQ.findIndex(x=>x.u===u); return i<0 ? null : {i, land:C.LANDS[u].name}; }
+function skipOffer(){ if(!lastWasCheck) return ''; lastWasCheck = false; const t = skipTarget(); if(!t) return '';
+  setTimeout(() => { const b = document.getElementById('skipgo'); if(b) b.onclick = () => { const C=window.KriahCourse; K.S.course = K.S.course || {}; K.S.course.at = t.i; save(true);
+    b.closest('.skipbox').innerHTML = `<p>Done. ${name()} starts at <b>${esc(t.land)}</b>.</p>`; }; });
+  return `<div class="skipbox panel" style="margin-top:12px"><p><b>For the grown-up:</b> the checkup shows ${name()} already reads the lands before <b>${esc(t.land)}</b> solidly. Start him there?</p>
+   <button id="skipgo">Start him at ${esc(t.land)}</button></div>`; }
 function reward(r){
   const R=rankOf(K), rose = R.i > (K.S.rank||0); if(rose){ K.S.rank=R.i; save(true); }
   if(!r){ return map(true); }
@@ -710,7 +722,7 @@ function reward(r){
     <li>&#9733; ${r.newBest?`New best: <b>${r.bestRun} in a row!</b>`:`Best run today: ${r.bestRun} in a row`}</li>
     ${r.jewels.length?`<li>&#9670; <b>${r.jewels.length} new crown ${r.jewels.length===1?'jewel':'jewels'}:</b> ${r.jewels.slice(0,12).map(id=>`<bdi dir="rtl" class="hx">${esc(K.ITEM[id].show)}</bdi>`).join(' &nbsp; ')}${r.jewels.length>12?` and ${r.jewels.length-12} more`:''}</li>`:''}
     ${r.streak>1?`<li>&#128293; ${r.streak} days in a row</li>`:''}</ul>
-   <p>${crown(R.name)}</p>${nx}
+   <p>${crown(R.name)}</p>${nx}${skipOffer()}
    <div class="row"><button class="gold" data-go="court">Done</button><button data-go="palace">The palace</button><button data-go="map">Gap map</button></div></section>`;
 }
 /* The palace: each new rank opens a new room (2.0 Kingdom art). His own progress only, never other children. */
@@ -731,7 +743,7 @@ function palace(){
    <div class="row" style="justify-content:center"><button class="gold" data-go="court">Back to the courtyard</button></div></section>`;
   app.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{ const r=ROOMS.find(x=>x.id===b.dataset.room);
     if(R.i<r.rank){ Game.Sound.play('sfx-pop-1');
-      return toast({kind:'run', text:`${r.name} opens when ${who||'he'} is a ${RANKS[r.rank].name}.`}); }
+      return toast({kind:'run', text:`${r.name} opens when ${who||'he'} is a ${RANKS[r.rank].name}`+(r.rank===R.i+1&&R.left?`: ${R.left} ${R.unit}${R.left===1?'':'s'} to go.`:'.')}); }
     room(r); }); }
 function room(r){
   Stage.on(); document.body.classList.add('inpalace'); Game.Sound.play('sfx-chest', .6); if(scrollY>0) scrollTo(0,0);

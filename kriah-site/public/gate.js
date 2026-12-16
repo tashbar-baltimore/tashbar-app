@@ -229,7 +229,7 @@ async function readers(o){
   guide(front, 4, 'Who is reading today?');
   buddy(front, 'proud');
   front.insertAdjacentHTML('beforeend', `<div class="kktop"><span class="grow"></span><button class="kkglass" data-kk="grownups">For grown-ups</button></div>
-    <nav class="kkdock always kkfirst" aria-label="Readers">${o.boys.map((b,i)=>`<button class="kkplaque ${i?'':'first main'}" style="--i:${i}" data-boy="${esc(b.id)}"><span>${esc(b.name)}</span>${b.rank?`<small>${esc(b.rank)}</small>`:''}</button>`).join('')}
+    <nav class="kkdock always kkfirst" aria-label="Readers">${o.boys.map((b,i)=>`<button class="kkplaque ${i?'':'first main'}" style="--i:${i}" data-boy="${esc(b.id)}"><span>${esc(b.name)}</span>${b.rank||b.land?`<small>${esc([b.rank, b.land].filter(Boolean).join(' · '))}</small>`:''}</button>`).join('')}
     <button class="kkplaque quiet small" style="--i:${o.boys.length}" data-kk="add"><span>Add a reader</span></button></nav>`);
   host.querySelectorAll('[data-boy],[data-kk="add"],[data-kk="grownups"]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { if(host.dataset.going) return;
     if(!b.dataset.boy){ snd('tap'); close(); return (b.dataset.kk==='add'?o.add:o.grownups)(); }
