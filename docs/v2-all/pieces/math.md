@@ -41,3 +41,11 @@
   1. word1 big: cards one word cannot sort (two "how many more" compares, one "how many more does he need" take-away, a take-away with no "away"); a wrong pile says why from the story.
   2. word1.js story(): drop the bold on the clue words in practice and the check (keep it in teach and together).
   3. time1 big: 5 clocks that differ, and on a wrong set show the right hands beside his; both hooks look-only (MISTAKES 6).
+
+## Review from REV2, part 3 (2026-12-16): pv1, pv2, pv3, pv4, sub1 (`docs/v2-gallery/reviews/g2-math-rev2-b3.json`)
+- No wrong answers; all five Ready for final review (lowest 3). pv2 and pv4 now MEET THE RULES (the rules check now counts builds on the mat, docs/v2-all/CHANGES.md).
+- The 3 changes that matter most:
+  1. Big moments one step short: pv1 and sub1 need a 4th, different order (a cascade; a gift that leaves 0 ones); pv3's van is 4 taps on one screen (one load per screen, or STAGE.item per load).
+  2. pv4 "What happened?" is a plain 4-choice pick in practice and the check: show it on the mat or type the jump.
+  3. Emojis on the slips, the van, the phone and the at-home line in every g2-math lesson (MISTAKES 10): fix once in the stage; sub1 hookb asks today's skill before teaching (look-only).
+- (REV2 note, same day) The emoji point is already done by seat 2L (CHANGES.md), and 2L's counter for builds on the mat is the one kept; the review's other points stand.

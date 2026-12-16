@@ -2,29 +2,6 @@
  "reviewer": "fresh",
  "date": "2026-12-14",
  "lessons": {
-  "sub1": {
-   "scores": {
-    "skill": 5,
-    "teaching_order": 3,
-    "correctness": 4,
-    "explanations": 5,
-    "ladder": 4,
-    "hands_on": 4,
-    "check": 4,
-    "reading": 4,
-    "appeal": 3
-   },
-   "overall": 4,
-   "findings": [
-    "sub1.js:16-18,23,25 (missing()): 'a - ? = c' is solved by counting up, which is only taught in the NEXT lesson (add2). It is in Level 3 (2 of 4 items) and check item 6, with no teaching. Fix: swap for 'a - b' with a break, or add a count-up line to teach3.",
-    "sub1.js:98-109 (mixed): none of the 4 items is take-away with a break (add, 3-digit sign, 10 less, stretch). Standard wants today's skill mixed with earlier ones. Fix: make item 1 a break subtraction.",
-    "sub1.js:89 (big2): 28 + 45 + 36 is a three-number sum that crosses 100; add3 teaches it a lesson later. Fix: replace with 'How many did Zaidy give in all? (two boxes)' or move.",
-    "sub1.js:93 (oops): option 'He took away the tens wrong' is also arguably true (tens should be 7 after the break). Fix: drop it or word it 'He added.' style plainly wrong ('He took 8 from 4.').",
-    "sub1.js:81-84: if a boy removes pieces without ever breaking, he cannot reach the answer, but the mat never asks him to explain; fine, but a plain 'break' hint after 2 wrong tries would help.",
-    "sub1.js:35,117: same oven picture is the hook and the Done picture; Done shows no new picture of what he made beyond slips.",
-    "Generators verified: pair() always gives a-b>=10, break case tens-1-bt>=1, no negatives; why() text correct for both cases."
-   ]
-  },
   "add2": {
    "scores": {
     "skill": 5,
@@ -93,6 +70,30 @@
     "Generators verified: nums() keeps a+b<100, a-b>=10, carry matches hard; join/sep/cmp wording and answers are right. Fixed items (61, 26, 22, 37, 32, 15, 71, 18) all correct."
    ],
    "superseded_by": "g2-math-rev2-b2.json"
+  },
+  "sub1 (superseded 2026-12-16)": {
+   "scores": {
+    "skill": 5,
+    "teaching_order": 3,
+    "correctness": 4,
+    "explanations": 5,
+    "ladder": 4,
+    "hands_on": 4,
+    "check": 4,
+    "reading": 4,
+    "appeal": 3
+   },
+   "overall": 4,
+   "findings": [
+    "sub1.js:16-18,23,25 (missing()): 'a - ? = c' is solved by counting up, which is only taught in the NEXT lesson (add2). It is in Level 3 (2 of 4 items) and check item 6, with no teaching. Fix: swap for 'a - b' with a break, or add a count-up line to teach3.",
+    "sub1.js:98-109 (mixed): none of the 4 items is take-away with a break (add, 3-digit sign, 10 less, stretch). Standard wants today's skill mixed with earlier ones. Fix: make item 1 a break subtraction.",
+    "sub1.js:89 (big2): 28 + 45 + 36 is a three-number sum that crosses 100; add3 teaches it a lesson later. Fix: replace with 'How many did Zaidy give in all? (two boxes)' or move.",
+    "sub1.js:93 (oops): option 'He took away the tens wrong' is also arguably true (tens should be 7 after the break). Fix: drop it or word it 'He added.' style plainly wrong ('He took 8 from 4.').",
+    "sub1.js:81-84: if a boy removes pieces without ever breaking, he cannot reach the answer, but the mat never asks him to explain; fine, but a plain 'break' hint after 2 wrong tries would help.",
+    "sub1.js:35,117: same oven picture is the hook and the Done picture; Done shows no new picture of what he made beyond slips.",
+    "Generators verified: pair() always gives a-b>=10, break case tens-1-bt>=1, no negatives; why() text correct for both cases."
+   ],
+   "superseded_by": "g2-math-rev2-b3.json"
   }
  }
 }
