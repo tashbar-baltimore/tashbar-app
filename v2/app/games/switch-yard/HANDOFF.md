@@ -70,6 +70,6 @@ Why: 15 built grammar lessons (Levels 2-4) still ended on "Coming soon" because 
 - K4 intro: the example sentence is set apart in quotes, bold, with the end-mark box (`howTo().exSent/exRest`); step 3 split, step 4 "Does it show strong feeling, like What a ... or How ... : Exclamation."
 - Test: the 390 loop plays CP4 and CS4 too.
 ### Next (exact)
-1. While SW-4-FIX waits: no new lines (review gate). Review a queue batch, or fix BLEND-2 notes (my own BLEND work) when they come.
+1. While SW-4-FIX waits (queue row in LANES.md): review the oldest unclaimed batch (WS-G1-SPK-FIX done 2026-12-16), never build new lines. When it comes back: fix every point, rerun `node v2/tests/switch-yard.js` (about 10 minutes; 0 FAIL on 2026-12-16).
 2. When SW-4 passes: batch 2 = g4-6 run-ons (op 'run': Run-on / Correct), g4-7 common or proper Level 4 (op cap, days/holidays/seasons/camp names, lit word small), g4-9 irregular plurals and group words (op pick), g4-10 possessives (op pick, owner count in the car), g2-15 present tense -s with one (op pick). Then batch 3: Level 3 g3-1, g3-2, g3-4, g3-5 (fragments, statement/question, commands, exclamations at Level 3 words).
 3. Art: GAME-E3-2 still waits on being sent from a session with the image account's address.
