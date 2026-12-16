@@ -5,7 +5,7 @@
    try the long vowel first (ti · ger); if that is not a word, close it and make the vowel short (cab · in). be- and de- are open too (be · side).
    Builds on: Unit 21 (closed syllables). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws22', skill: 'I can spell words with open syllables.', teams: 'ou|er|ide',
+id: 'g4-ws22', skill: 'I can spell words with open syllables.', builds: 'Unit 21: closed syllables', teams: 'ou|er|ide',
 say: { music: 'mu · sic (u says its name)', pilot: 'pi · lot (i says its name)', spider: 'spi · der (i says its name)', summer: 'sum · mer', blanket: 'blan · ket', open: 'o · pen', even: 'e · ven', lemon: 'lem · on', famous: 'fa · mous (a says its name)', bison: 'bi · son (i says its name)', clover: 'clo · ver (o says its name)', tiger: 'ti · ger (i says its name)', paper: 'pa · per (a says its name)', robot: 'ro · bot (o says its name)',
  beside: 'be (open) · side', demand: 'de (open) · mand', begin: 'be (open) · gin', decide: 'de (open) · cide',
  cabin: 'cab · in (short a)', planet: 'plan · et (short a)', river: 'riv · er (short i)', visit: 'vis · it (short i)' },
@@ -23,14 +23,14 @@ CLUE: { famous: 'known by many people', bison: 'a big wild animal with a hump', 
 RHY: [ ['vapor', ['paper', 'caper'], ['pepper', 'river']], ['inside', ['beside', 'decide'], ['insect', 'robot']], ['over', ['clover', 'rover'], ['oven', 'visit']], ['shiver', ['river', 'liver'], ['shaver', 'famous']], ['in', ['begin', 'spin'], ['bean', 'planet']] ],
 warm: [ ['summer', 'We go to camp in the summer.'], ['blanket', 'Bubby gave me a blanket.'] ],
 review: [ ['caught', 'He caught the ball.'], ['cried', 'The baby cried.'] ],
-heart: [ ['open', 'Open the door.'], ['even', 'Is six even?'], ['lemon', 'A lemon is sour.'] ],
+heart: [ ['many', 'I have many books.'], ['any', 'Do you have any?'], ['lemon', 'A lemon is sour.'] ],
 sortSay: 'Sort by the first vowel.', sortHint: 'Clap the first part. Long or short?',
 hook: { label: 'The meadow', title: 'A beaver sat in the <em>clover</em>.', pic: '/pics/beaver-in-clover-meadow.webp', alt: 'A brown beaver sitting in green grass with white clover flowers',
  lines: ['clo · ver. The first part ends with o.', 'So the o says its name!', 'That is an open syllable.'] },
 hookb: { kind: 'pick', say: 'Which way do you clap it?', show: '<p class="spsent">A ___ has orange and black stripes.</p>', opts: ['tig · er', 'ti · ger'], right: 1, n: 'ti',
  why: '<b>ti · ger</b>: the i says its name, so it is long.', pay: 'Open: ti!' },
 teach: [
- { label: 'open', title: 'Watch me spell <em>famous</em>.', parts: ['fa', 'mous'], notes: ['First part: <b>fa</b>. It ends with a, so a says its name.', 'Next part: <b>mous</b>. /us/ at the end is <b>ous</b>.'], end: 'fa · mous: famous.' },
+ { label: 'open', title: 'Watch me spell <em>famous</em>.', parts: ['fa', 'mous'], notes: ['First part: <b>fa</b>. It ends with a, so a says its name.', 'Next part: <b>mous</b>. Here /us/ at the end is <b>ous</b>. (bus and cactus use us.)'], end: 'fa · mous: famous.' },
  { label: 'closed', title: 'Now <em>cabin</em>.', parts: ['cab', 'in'], notes: ['Try ca · bin. Not a word! Close it: <b>cab</b>. Short a.', 'Next part: <b>in</b>.'], end: 'cab · in: cabin.' },
  { label: 'be-', title: 'Now <em>beside</em>.', parts: ['be', 'side'], notes: ['First part: <b>be</b>. It ends with e, so it is open.', 'Next part: <b>side</b>, with a silent e.'], end: 'be · side: beside.' }
 ],
