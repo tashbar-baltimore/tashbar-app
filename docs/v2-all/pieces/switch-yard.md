@@ -25,7 +25,7 @@ The Golden City station. Reb Yona the stationmaster needs a signalman. A word ca
 | grammar/g2-11 collective nouns | LANG.GRAM.L03.03 | 1.0's G1, G2 | One thing / Group |
 | grammar/g2-12 the owner's mark | GRAM.L02.12 | O12 (new) | the two words (Eli's / Elis) |
 | (1.0 ladder, Levels 1-4) | LANG.GRAM.L01.01-L04.07 | 1.0's 22 lines, word for word | as in 1.0 |
-32 lines, 833 cars (1.0: 22 lines, 641 cars; new: 10 lines, 192 cars). g2-11 and g2-12 go into `games/half.js` when 3L builds their pages.
+32 lines, 836 cars (1.0: 22 lines, 641 cars; new: 10 lines, 195 cars). g2-11 and g2-12 go into `games/half.js` when 3L builds their pages.
 
 ## Changes from 1.0 (and why)
 - Kid words: Verb shows as "Action word", Describing as "Describing word" (the 2.0 lessons say noun and action word); a Noun "names a person, an animal, a place or a thing" (g2-7 teaches animals are nouns).
@@ -42,3 +42,11 @@ The Golden City station. Reb Yona the stationmaster needs a signalman. A word ca
 ## Not yet / open
 - Reb Yona is the shared game-guide picture; 1.0's GAME-E3-1 order (Reb Yona, the station) never came back.
 - 1.0's twists per platform (green signal at 5 in a row, twin cars at the Junction, the empty siding) are not ported yet: next step after review.
+
+## Review 1 (REV3, 2026-12-16): Needs work (`docs/v2-gallery/reviews/switch-yard-rev3.json`)
+Scores: look 2, correctness 5, excitement 3, fun 3, feel 4. **No wrong answers:** all 192 new cars checked by hand, and 1.0's 641 cars match the 1.0 branch word for word. The lines are right and may open from the lessons now.
+The 3 changes that matter most:
+1. **Look:** the town is plain boxes with black-square windows and Reb Yona is a block figure; use the painted set (Look A) and order the station and Reb Yona.
+2. **Excitement:** port 1.0's twists (green signal at 5 in a row, twin cars, the empty siding) and a big finish for each line.
+3. **C9 wording:** the question is yes/no ("Does it need a capital?") but the levers are Common noun / Proper noun; make them match. Also the intro title shows in a serif fallback font.
+Not checked here: every word spoken (G4), the 5-minute random-tapping and slow-CPU runs (G6).

@@ -29,6 +29,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#e9d7b4;font-family:'T
 .sw-tracks span{border:4px solid var(--c);border-radius:16px;padding:6px 14px;font-size:20px;font-weight:800;background:#fff}
 .sw-steps{text-align:left;font-size:22px;line-height:1.35;margin:12px auto 6px;max-width:600px;padding-left:30px}
 .sw-steps li{margin:4px 0}
+.sw-goal{font-size:19px;font-weight:800;color:#7a4a00;margin:8px 0 0}
 .sw-ex{font-size:19px;background:#fff3d6;border-radius:14px;padding:8px 12px;text-align:left}
 /* the car's card */
 .sw-card{position:fixed;left:50%;transform:translateX(-50%);top:84px;z-index:4;width:min(720px,calc(100% - 20px));box-sizing:border-box;background:rgba(255,255,255,.95);border-radius:22px;box-shadow:0 10px 34px rgba(40,24,6,.28);padding:10px 22px 12px;text-align:center}
