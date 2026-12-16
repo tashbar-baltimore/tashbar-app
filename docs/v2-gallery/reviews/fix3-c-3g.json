@@ -1,0 +1,13 @@
+{
+ "batch": "FIX3-C (rule 14: the end line of every math worked example in its own box)",
+ "reviewer": "independent (seat 3G, session_019CjfB3iZzUBn1XCHhUmSbs; built none of it)",
+ "date": "2026-12-16",
+ "kind": "stage change in 46 lesson files",
+ "how": "Read commit bb897863: the same one-line swap in 45 local worked() copies and G4.worked (46 identical +/- lines): after the last 'Show me' the end line goes in a .hpoint box after the steps, with the old PV.fb line kept as the fallback when there is no step list. PV.fb was called with speak=false, so nothing that was spoken is lost. Played g3-math/times5, g5-math/div6b, g2-math/geo1 to Done at 1366 and 390 with misses (FAILS 0). Looked at the end of div6b teach 1 (1366) and times5 teach 1 (390): the answer sits in the green box under the steps ('864 ÷ 24 = 36 boxes.', '6 × 30 = 180.'), big and clear, the last step still in orange.",
+ "verdict": "Pass",
+ "wrong": [],
+ "change": [],
+ "upgrade": [
+  "Small: g5-math/div6b teach 1 at 1366x768: the Next button ends at 838px, 70px below the screen, so he must scroll (the long-division example is tall; the box adds about 20px). Tighten the step lines or the board on the long-division screens so Next shows without a scroll."
+ ]
+}
