@@ -9,7 +9,7 @@ v: 'u', known: ['a', 'i', 'o', 'e'],
 words: ['sun', 'bug', 'bun', 'cup', 'nut', 'tub', 'hut', 'cub', 'rug', 'mud', 'run', 'fun'],
 SENT: {
  sun: 'The ___ is hot today.', bug: 'A ___ is on the leaf.', bun: 'Eli ate a soft ___.', cup: 'Fill the ___ with water.',
- nut: 'The squirrel has a ___.', tub: 'We splash in the ___.', hut: 'We made a little ___.', cub: 'A baby bear is a ___.',
+ nut: 'Crack the ___ open.', tub: 'We splash in the ___.', hut: 'We made a little ___.', cub: 'A baby bear is a ___.',
  rug: 'The ___ is on the floor.', mud: 'Pita sat in the ___.', run: 'We ___ to the park.', fun: 'Recess is so much ___.'
 },
 hook: { label: 'Splash!', title: 'Fun in the <em>tub</em>!', pic: '/pics/g1-ship-cover.webp', alt: 'Shmuli and Eli splash in a tub of water with a little red sailboat',
