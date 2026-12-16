@@ -36,22 +36,22 @@ WSU({
 }
 ],
 "SENT": {
-"keys": "The ___ will open the doors.",
+"keys": "Abba has the ___ to the van.",
 "chief": "The fire ___ is in charge.",
 "mean": "A red sign can ___ stop.",
-"we": "___ work together as a team.",
+"we": "___ can win as a team!",
 "queen": "Esther was the ___.",
 "bee": "A ___ can sting.",
-"need": "I ___ a pencil.",
+"need": "I ___ a pen.",
 "leaf": "A ___ fell from the tree.",
-"thief": "The ___ ran away.",
+"thief": "The ___ ran off with the bag.",
 "pony": "I rode a ___."
 },
 "CLUE": {
-"pony": "a small horse",
+"pony": "a horse that is not big",
 "leaf": "part of a plant",
-"bee": "an insect that makes honey",
-"thief": "a robber",
+"bee": "it can buzz and sting",
+"thief": "one who steals",
 "need": "must have"
 },
 "RHY": [
@@ -78,14 +78,14 @@ WSU({
 ]
 ],
 [
-"bony",
+"peas",
 [
-"pony"
+"keys",
+"bees"
 ],
 [
-"queen",
-"thief",
-"bee"
+"leaf",
+"need"
 ]
 ],
 [
@@ -138,7 +138,7 @@ WSU({
 ],
 [
 "every",
-"I read every day."
+"I see him every week."
 ],
 [
 "special",
@@ -149,13 +149,13 @@ WSU({
 "sortHint": "Look for ee, ea, or the rest.",
 "hook": {
 "label": "Find it in a book",
-"title": "You can find it in a <em>book</em>!",
+"title": "What will Chaim find out? Let's <em>see</em>!",
 "pic": "/pics/ws-u14-book.webp",
 "alt": "Chaim reads a book about a pony and a bee",
 "lines": [
-"How do you care for a <b>pony</b>?",
+"How do you feed a <b>pony</b>?",
 "Why does a <b>bee</b> sting hurt?",
-"Long e has six spellings!"
+"Long e has six ways to spell it!"
 ]
 },
 "hookb": {
@@ -200,7 +200,7 @@ WSU({
 "Long e. Here it is <b>ea</b>.",
 "/f/. Write <b>f</b>."
 ],
-"end": "ea says long e: leaf."
+"end": "ea often says long e: leaf."
 },
 {
 "label": "y at the end",
@@ -217,7 +217,7 @@ WSU({
 "/n/. Write <b>n</b>.",
 "Long e at the end of a two-part word? Often <b>y</b>."
 ],
-"end": "y at the end of a two-part word says long e: pony."
+"end": "y at the end of a two-part word often says long e: pony."
 }
 ],
 "who": {
@@ -237,9 +237,9 @@ WSU({
 }
 ],
 "right": 0,
-"why": "Long e at the end of a two-part word: <b>y</b>. <b>pony</b>.",
+"why": "Long e at the end of a two-part word is often <b>y</b>. <b>pony</b>.",
 "pay": "Dovid used y at the end!",
-"hint": "Long e at the end of a two-part word."
+"hint": "Long e at the end of a two-part word: often y."
 },
 "we3": {
 "w": "queen",
@@ -249,14 +249,14 @@ WSU({
 "who": "Chaim",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "A good book can tell you what you nead to know. You can learn how to care for a poney. You can learn why a bie sting hurts. You can read about a quene or a king. Do white clouds meen good weather? Wea can find out in a book!",
+"text": "Chaim has a fact sheet. It has what he will ned. It tells how to feed a pone. It tells why a bie sting hurts. It tells what a qeen bee eats. Do white clouds meen it will be fine? Wea can find out!",
 "fix": [
 [
-"nead",
+"ned",
 "need"
 ],
 [
-"poney",
+"pone",
 "pony"
 ],
 [
@@ -264,7 +264,7 @@ WSU({
 "bee"
 ],
 [
-"quene",
+"qeen",
 "queen"
 ],
 [
@@ -281,11 +281,11 @@ WSU({
 "say": "Avi wrote theef. Why is it wrong?",
 "pic": "/pics/ws-pose-avi-worried.webp",
 "alt": "Avi",
-"wrote": "The <b>theef</b> ran away.",
+"wrote": "The <b>theef</b> ran off with the bag.",
 "opts": [
-"Thief is spelled with ie.",
-"He forgot the h.",
-"Thief needs a silent e."
+"Thief has ie.",
+"He left out the h.",
+"Thief needs an e at the end."
 ],
 "right": 0,
 "n": "ie",
@@ -297,7 +297,7 @@ WSU({
 "say": "I can spell long e teams!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
-"home": "Ask someone to read you the 10 words. Spell each one."
+"home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."
 },
 "teams": "ee|ea|ie|ey"
 });
