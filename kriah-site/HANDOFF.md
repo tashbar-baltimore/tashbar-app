@@ -209,3 +209,27 @@ cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --pro
   - Yanky's new poses: wave instead of salute, and the crown with his kippah when the gate's last jewel lights.
 - Fixed on the way: on a phone with no microphone, the three-line help covered the coins; the coins now sit above it.
 - Checks: play-local 96 ok, play-cloud 29 ok (emulator), play-pegs and play-trace ok, art check ok (4,455 files). Looked at 1366x768 and 390x844: the arrival, the gate, a coin flying, the jewels, the doors swinging, who, the courtyard, the welcome.
+
+## 2026-12-16 night: HoS "work straight ... make the curriculum incredible" (THE CURRENT JOB)
+HoS, in his words (short): the graphics are better but the words run over the pictures; everything should float like the
+Royal Road rooms, and a boy should fly through; fewer labels; past the gate it is "back to buttons again". Reading four
+letters to open the gate "is random ... just put in your code is easier; there's reading once the thing starts". The
+flying a little slower. "The boy should be walking forward like he is in the Royal Road ... choosing to walk into the door
+that he does his learning in", not watching Yanky from behind. The General with the long scroll is awkward: it cuts
+into the page and the water. MOST IMPORTANT: "the actual Kriya part is not anywhere close ... you just took the Aleph
+phase chart ... it doesn't link ... it's not a Kriya program yet. It's a great foundation." Work straight through the
+night and after every reset: "make the curriculum incredible ... so deep, so amazing, so ambitious".
+Decided (HoS): consent is one plain line at sign-up ("by signing up you agree that recordings, never with a name, may be
+used to help other children learn"); no checkbox, no parent-only rule, always recording. No lawyer.
+
+Work order (each step committed and pushed when it works; the preview updated at the end of each):
+1. Consent: one line at sign-up instead of the checkbox. [ ]
+2. THE COURSE (course.js + COURSE-PLAN.md): a real Ashkenazi Kriyah program in lessons, one new sound at a time, each
+   lesson: review, meet the new sound with its memory picture and story, I do / we do / you do, read real words made
+   only of what he has learned (computed from the word's letters and nekudos), a game, a check; spaced review; units
+   end in real siddur words and phrases. The grown-up listens and taps (blueprint). [ ]
+3. The lesson in the world: each lesson is a quest he walks into (rooms, floating cards, the guide beside him). [ ]
+4. The front door: the gate opens with his name (no four letters); first-person walk in (camera walks, gentle step
+   bob); the courtyard doors themselves are the buttons, floating, few labels; slower flying; the General speaks in a
+   small floating bubble that never covers the picture's important parts. [ ]
+5. Look at every screen (1366 and 390), tests, push, preview, short note to the HoS. [ ]
