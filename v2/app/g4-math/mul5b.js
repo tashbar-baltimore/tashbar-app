@@ -18,10 +18,12 @@
     /* the carried number: where does it go? */
     carry: function () { var b = R(4, 9), o = R(3, 9); while (o * b < 10) o++; var t = o * b, right = 'Write ' + t % 10 + ', carry ' + Math.floor(t / 10);
       return G4.shuf({ kind: 'pick', say: 'The ones make ' + t + '. What now?', show: B('…' + o + ' × ' + b), opts: [right, 'Write ' + t + ' in the ones', 'Write ' + Math.floor(t / 10) + ', carry ' + t % 10], right: 0, n: right, short: 'carry for ' + t,
-        why: 'Only one digit fits in the ones: ' + t % 10 + '. The ' + Math.floor(t / 10) + ' tens go to the tens column: <b>' + right + '</b>.' }); }
+        why: 'Only one digit fits in the ones: ' + t % 10 + '. The ' + Math.floor(t / 10) + (Math.floor(t / 10) === 1 ? ' ten goes' : ' tens go') + ' to the tens column: <b>' + right + '</b>.' }); }
   };
+  /* a number whose ones (at least) carry, so every Level 1 item has something to carry (REV3) */
+  var carried = function (d) { var b = R(3, 9), a; do { a = num(d); } while ((a % 10) * b < 10); return I.col(a, b); };
   var LEVELS = [
-    { name: 'Level 1: 2 and 3 digits', n: 4, gen: function (k) { return [function () { return I.col(num(2)); }, I.carry, function () { return I.col(num(3)); }, function () { return I.area(); }][k](); } },
+    { name: 'Level 1: 2 and 3 digits', n: 4, gen: function (k) { return [function () { return carried(2); }, I.carry, function () { return carried(3); }, function () { return I.area(); }][k](); } },
     { name: 'Level 2: 4 digits', n: 4, gen: function (k) { return [I.est, function () { return I.col(num(4)); }, function () { return I.col(num(4)); }, I.carry][k](); } },
     { name: 'Level 3: zeros inside', n: 4, gen: function (k) { return [function () { return I.col(R(1, 9) * 1000 + R(1, 9) * 10 + R(1, 9)); }, I.est, function () { return I.col(R(1, 9) * 1000 + R(1, 9) * 100 + R(1, 9)); }, function () { return I.col(R(1, 9) * 100 + R(1, 9)); }][k](); } }
   ];
@@ -81,7 +83,7 @@
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
-      { kind: 'barq', rows: [['Zevi', ['n'], ''], ['Hillel', ['n', 'n', 'n', 'n', 'n'], 45]], op: '÷', a: 45, b: 5, n: 9, say: 'Hillel has 45, 5 times as many. Find n.', short: '45 is 5 times n', why: '45 ÷ 5 = <b>9</b>.' },
+      { kind: 'barq', rows: [['Zevi', ['n'], ''], ['Hillel', ['n', 'n', 'n', 'n', 'n'], 45]], op: '÷', a: 45, b: 5, n: 9, say: 'Hillel has 45. That is 5 times as many as Zevi. Find n.', short: '45 is 5 times n', why: '45 ÷ 5 = <b>9</b>.' },
       { kind: 'expr', t: PV.X('−', 50, PV.X('×', 4, 6, 1)), n: 26, say: 'Work it out. Tap the sign to do first.', short: '50 − (4 × 6)', why: 'First 4 × 6 = 24. Then 50 − 24 = <b>26</b>.' },
       { kind: 'pad', n: 11, say: 'What is 132 ÷ 12?', show: Q('132 ÷ 12 = ?'), why: '12 × 11 = 132: <b>11</b>.' },
       { kind: 'col', op: '−', a: 70000, b: 23456, n: 46544, max: 6, say: 'Subtract in columns.', why: '70,000 − 23,456 = <b>46,544</b>.' },
@@ -90,5 +92,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Column by column, <em>carry</em> as you go!', pic: PIC.scene, alt: PIC.alt, title: 'Your supply orders', home: 'a box holds 125 crayons. How many in 4 boxes? Estimate first.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']], id: 'g4-mul5b', skill: 'I can multiply a number up to 4 digits by 1 digit.', builds: 'Grade 3 multiply part by part (the area model: 214 × 3 = 600 + 30 + 12)', grower: { label: 'Boxes packed', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']], id: 'g4-mul5b', skill: 'I can multiply a number up to 4 digits by 1 digit.', builds: 'g3-math mul3 (multiply part by part, the area model) and g4-math fact12 (facts to 12)', grower: { label: 'Boxes packed', slots: 40 }, screens: S }); });
 })();

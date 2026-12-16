@@ -114,4 +114,5 @@ The 3 changes that matter most: (1) the painted people (GAMES-SKY-2); (2) "Check
 
 ## Re-review fixes (3G's `sky-bridges-3g.json`, 2026-12-16)
 - "Check the beam" is now a look-and-judge moment: **Fix it** lays the friend's beam across the gap first (his planks and colours; it falls short with the glowing hollow, sticks out with red planks, or lands), the banner says "Too short!", "Too long!" or "It did fit!", then the keypad opens. **It fits** clears the buttons ("Let's see!") and lays his beam for real; on a right one the friend's face turns happy and says "It fits!".
-- Still open: the painted people (order GAMES-SKY-2, not back yet); the light band in the sky at 1366 (it comes from the cloud layer and drifts with it; not the sky dome, the rainbow or the clouds' faint haze; next: test the far cloud sprites one by one).
+- The light band in the sky at 1366 (review 2) is gone: it was the seam where the cloud sea's picture repeats (it drifted with the sea); the tiles now meet mirrored.
+- Still open: the painted people (order GAMES-SKY-2, not back yet).

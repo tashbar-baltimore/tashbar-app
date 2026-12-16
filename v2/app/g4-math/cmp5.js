@@ -1,5 +1,5 @@
 /* v2/app/g4-math/cmp5.js: Grade 4 Math, times as many: compare with the bar model (MATH.OPS.L05.04; 4.OA.A.1-2, the 1.0 ladder).
-   I can use a bar model to solve "times as many". Builds on g4-math expr5 (a letter in a bar model) and fact12 (facts to 12).
+   I can use a bar model to solve "times as many". Builds on g4-math expr5 (expressions) and fact12 (facts to 12).
    Story: kugel for a sheva brachos. Kind `barq` with rows: each box is the same size, so "3 times as many" is 3 boxes.
    Big moment: five kugel orders, each a bar model he reads, picks the sign for and works out. Part two: The Sky Bridges, level TA. Shared pieces: g4.js. */
 (function () {
@@ -56,7 +56,7 @@
   var bars = function (rows) { return '<div class="barq bqcmp">' + rows.map(function (r) { return '<div class="bqrow"><span class="bqn">' + r[0] + '</span><div class="bqbx">' + r[1].map(function (v) { var h = String(v).charAt(0) === '+'; return '<div class="bqp' + (h ? ' half' : '') + '">' + (v === 'n' ? '<b class="blet">n</b>' : h ? String(v).slice(1) : v) + '</div>'; }).join('') + '</div><span class="bqt">' + (r[2] !== '' ? '= ' + (r[2] === 'n' ? '<b class="blet">n</b>' : r[2]) : '') + '</span></div>'; }).join('') + '</div>'; };
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: times as many', run: function (sc) {
     G4.worked(sc, '<em>Times as many</em> means same-size boxes.', bars([['Eli', [6], ''], ['Avi', [6, 6, 6], 'n']]),
-      ['Eli has 6. That is one box.', 'Avi has 3 times as many: 3 boxes of 6.', 'n = 3 × 6 = 18.', 'Avi has 18.'], 'n = 3 × 6 = 18.');
+      ['Eli has 6. That is one box.', 'Avi has 3 times as many: 3 boxes of 6.', 'The letter n stands for what we need: Avi\'s number.', 'n = 3 × 6 = 18. Avi has 18.'], 'n = 3 × 6 = 18.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: find one box', run: function (sc) {
     G4.worked(sc, 'Know the big bar? <em>Divide</em> to find one box.', bars([['Yossi', ['n'], ''], ['Baruch', ['n', 'n', 'n', 'n'], 20]]),
@@ -103,5 +103,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Times as many: <em>same-size boxes</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your kugel orders', home: 'find something at home that is 2 times as long as your hand.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], ['/pics/core-math-ops0502-today.webp', 'A grandfather puts rugelach from a tray into small boxes for his grandsons']], id: 'g4-cmp5', skill: 'I can use a bar model to solve "times as many".', builds: 'Grade 4 expressions: a letter in a bar model (n = 45 − 28), and facts to 12', grower: { label: 'Kugels baked', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], ['/pics/core-math-ops0502-today.webp', 'A grandfather puts rugelach from a tray into small boxes for his grandsons']], id: 'g4-cmp5', skill: 'I can use a bar model to solve "times as many".', builds: 'g4-math expr5 (expressions with ( )) and g4-math fact12 (facts to 12)', grower: { label: 'Kugels baked', slots: 40 }, screens: S }); });
 })();

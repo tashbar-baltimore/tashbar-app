@@ -1,7 +1,7 @@
 /* v2/app/g4-math/expr5.js: Grade 4 Math, expressions with ( ) and a letter (MATH.OPS.L05.13; Harcourt practice book order, PLAN 5.4).
-   I can work out an expression with ( ), and find a letter with a bar model. Builds on g3-math word3 (two-step stories) and g4-math fact12.
-   Story: Chanukah shopping at the toy store. New kinds (pv.js): `expr` (tap the part to do first, write what it makes, the expression
-   gets shorter) and `barq` (a bar model with a letter: pick the sign that finds it, then work it out).
+   I can work out an expression with ( ): the ( ) go first. Builds on g3-math word3 (two-step stories) and g4-math fact12.
+   Story: Chanukah shopping at the toy store. New kind `expr` (pv.js): tap the part to do first, write what it makes, the expression
+   gets shorter. No ( ): left to right. (The bar model with a letter is taught in cmp5.)
    Big moment: five Chanukah orders: he picks the expression that tells each story, then works it out. Shared pieces: g4.js. */
 (function () {
   var R = PV.rnd, B = G4.big, X = PV.X, T = PV.xtxt, V = PV.xval;
@@ -26,20 +26,14 @@
     match: function () { var k = R(2, 5), v = R(3, 9), a = k * v + R(5, 25), right = a + ' − (' + k + ' × ' + v + ')';
       return G4.shuf({ kind: 'pick', say: 'Which expression tells the story?', show: '<div class="tstory">Yossi has $' + a + '. He buys ' + k + ' games at $' + v + ' each. How much is left?</div>',
         opts: [right, '(' + a + ' − ' + k + ') × ' + v, '(' + a + ' − ' + v + ') + ' + k], right: 0, n: right, short: 'story: ' + right,
-        why: 'First the cost: ' + k + ' × ' + v + ' = ' + k * v + '. Then take it from $' + a + ': <b>' + right + ' = ' + (a - k * v) + '</b>.' }); },
-    bar: function (k) { k = k == null ? R(0, 3) : k;
-      if (k === 0) { var T0 = R(40, 99), a = R(11, T0 - 11); return { kind: 'barq', top: T0, parts: [a, 'n'], op: '−', a: T0, b: a, n: T0 - a, say: 'The whole is ' + T0 + '. Find n.', short: T0 + ' = ' + a + ' + n', why: 'n is the part that is missing: ' + T0 + ' − ' + a + ' = <b>' + (T0 - a) + '</b>.' }; }
-      if (k === 1) { var a1 = R(12, 60), b1 = R(12, 39); return { kind: 'barq', top: 'n', parts: [a1, b1], op: '+', a: a1, b: b1, n: a1 + b1, say: 'n is the whole bar. Find n.', short: 'n = ' + a1 + ' + ' + b1, why: 'The whole is both parts together: ' + a1 + ' + ' + b1 + ' = <b>' + (a1 + b1) + '</b>.' }; }
-      var g = R(3, 6), v = R(3, 12);
-      if (k === 2) return { kind: 'barq', top: 'n', parts: Array(g).fill(v), op: '×', a: g, b: v, n: g * v, say: g + ' same parts. Find the whole, n.', short: 'n = ' + g + ' × ' + v, why: g + ' parts of ' + v + ': ' + g + ' × ' + v + ' = <b>' + g * v + '</b>.' };
-      return { kind: 'barq', top: g * v, parts: Array(g).fill('n'), op: '÷', a: g * v, b: g, n: v, say: g * v + ' in ' + g + ' same parts. Find n.', short: g * v + ' = ' + g + ' × n', why: 'Share ' + g * v + ' into ' + g + ' same parts: ' + g * v + ' ÷ ' + g + ' = <b>' + v + '</b>.' }; }
+        why: 'First the cost: ' + k + ' × ' + v + ' = ' + k * v + '. Then take it from $' + a + ': <b>' + right + ' = ' + (a - k * v) + '</b>.' }); }
   };
   var LEVELS = [
     { name: 'Level 1: ( ) first', n: 4, gen: function (k) { return [function () { return I.par(0); }, function () { return I.par(1); }, I.match, function () { return I.par(2); }][k](); } },
     { name: 'Level 2: two parts, or no ( )', n: 4, gen: function (k) { return [I.two, I.ltr, function () { return I.par(3); }, I.two][k](); } },
-    { name: 'Level 3: find the letter', n: 4, gen: function (k) { return [function () { return I.bar(0); }, function () { return I.bar(2); }, function () { return I.bar(3); }, function () { return I.bar(1); }][k](); } }
+    { name: 'Level 3: ( ) or not?', n: 4, gen: function (k) { return [I.ltr, function () { return I.par(3); }, I.match, I.two][k](); } }
   ];
-  var checkSet = function () { return [I.par(0), I.bar(0), I.two(), I.match(), I.bar(3), I.ltr()]; };
+  var checkSet = function () { return [I.par(0), I.par(1), I.two(), I.match(), I.par(2), I.ltr()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The toy store', run: function (sc) {
     PV.show(sc, STAGE.say('Chanukah shopping at the <em>toy store</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -66,9 +60,9 @@
     G4.worked(sc, 'Move the <em>( )</em>, and the answer changes.', shown('(20 − 2) × 6'),
       ['Same numbers. The ( ) moved.', '20 − 2 = 18 first.', '18 × 6 = 108.', 'Not 8! The ( ) tell the story.'], '(20 − 2) × 6 = 108.');
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: a letter', run: function (sc) {
-    G4.worked(sc, 'A <em>letter</em> stands for a number we need.', '<div class="barq"><div class="bqrow"><div class="bqtop">45</div></div><div class="bqrow"><div class="bqp">28</div><div class="bqp"><b class="blet">n</b></div></div></div>',
-      ['The whole bar is 45.', 'One part is 28. The other part is n.', 'A missing part? Take away: n = 45 − 28.', 'n = 17. Check: 28 + 17 = 45.'], 'n = 17.');
+  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: no ( )', run: function (sc) {
+    G4.worked(sc, 'No ( )? Go <em>left to right</em>.', '<div class="xexp">20 − 2 + 3</div>',
+      ['There are no ( ). Start on the left.', '20 − 2 = 18.', '18 + 3 = 21.', 'With ( ), 20 − (2 + 3) = 15. Not the same!'], '20 − 2 + 3 = 21.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the sign inside the ( ) first.', false]; var it = ex(X('×', 3, X('+', 2, 5, 1))); it.why = walk(it.t); it.pay = '21!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Which part is in the ( )?', true];
@@ -76,8 +70,8 @@
       opts: [{ name: 'Dovid', say: '30 − 10 = 20, then + 5: 25', pic: PIC.dovid }, { name: 'Chaim', say: '10 + 5 = 15, then 30 − 15: 15', pic: PIC.chaim }], right: 1,
       why: 'The ( ) go first: 10 + 5 = 15. 30 − 15 = <b>15</b>.', pay: 'Chaim did the ( ) first!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['4 same parts of 9. Which sign makes the whole?', true];
-    PV.ask(sc, { kind: 'barq', top: 'n', parts: [9, 9, 9, 9], op: '×', a: 4, b: 9, n: 36, say: '4 boxes of 9 gelt. Find n.', short: 'n = 4 × 9', why: '4 parts of 9: 4 × 9 = <b>36</b>.' }, 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['No ( ). Which sign is on the left?', true];
+    var it = ex(PV.X('+', PV.X('−', 30, 12), 5), 'No ( ). Go left to right.', 'Left to right: 30 − 12 = 18, then 18 + 5 = <b>23</b>.'); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Two parts in ( ). Do each one, then add.', true];
     var it = ex(X('+', X('÷', 24, 4, 1), X('×', 3, 2, 1))); it.why = '24 ÷ 4 = 6. 3 × 2 = 6. 6 + 6 = <b>12</b>.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
@@ -86,7 +80,7 @@
     ['Avi buys 3 dreidels at $4 and a $5 game.', X('+', X('×', 3, 4, 1), 5), '$', ['3 × (4 + 5)', '(3 + 4) × 5']],
     ['Moshe has $50. He buys 2 seforim at $12.', X('−', 50, X('×', 2, 12, 1)), '$', ['(50 − 2) × 12', '50 − 2 + 12']],
     ['2 sets of 18 stickers, shared by 4 brothers.', X('÷', X('×', 2, 18, 1), 4), ' stickers each', ['(2 + 18) ÷ 4', '2 × 18 × 4']],
-    ['Eli has $40. He buys a $15 puzzle and an $8 ball.', X('−', 40, X('+', 15, 8, 1)), '$', ['(40 − 15) × 8', '40 + 15 − 8']],
+    ['Eli has $40. He buys a $15 puzzle and an $8 ball.', X('−', 40, X('+', 15, 8, 1)), '$', ['40 − 15 + 8', '(40 − 15) × 8']],
     ['5 bags of 6 gelt. The boys eat 4.', X('−', X('×', 5, 6, 1), 4), ' gelt', ['5 × (6 − 4)', '(5 + 6) − 4']]
   ], oi = 0, ost = 0;
   S.push({ id: 'big', sec: 'build', label: 'Chanukah orders', run: function bigRun(sc) {
@@ -117,5 +111,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'The <em>( )</em> go first!', pic: PIC.scene, alt: PIC.alt, title: 'Your Chanukah orders', home: 'write 20 − (3 × 4) and (20 − 3) × 4. Ask your family which is bigger.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], ['/pics/chanukah-menorah-all-lit.webp', 'A Chanukah menorah with all its candles lit'], ['/pics/lang-use7-rain-hall.webp', 'Boys at a yeshiva Chanukah book sale on a rainy afternoon']], id: 'g4-expr5', skill: 'I can work out an expression with ( ), and find a letter with a bar model.', builds: 'Grade 3 two-step stories (pick the sign, then step 2), and Grade 4 facts to 12', grower: { label: 'Orders done', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], ['/pics/chanukah-menorah-all-lit.webp', 'A Chanukah menorah with all its candles lit'], ['/pics/lang-use7-rain-hall.webp', 'Boys at a yeshiva Chanukah book sale on a rainy afternoon']], id: 'g4-expr5', skill: 'I can work out an expression with ( ): the ( ) go first.', builds: 'g3-math word3 (two-step stories) and g4-math fact12 (facts to 12)', grower: { label: 'Orders done', slots: 40 }, screens: S }); });
 })();
