@@ -3,7 +3,7 @@
    The rule taught: singular = one, plural = more than one. Most nouns add -s. Nouns that end in s, x, z, ch or sh add -es;
    you can hear the extra beat (box, box-es). Builds on: Lesson 7, nouns. Engine: gr-unit.js. Story: Shmuli and Eli's snack stand. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find, Sp = GR.spell;
-var SE = ['Add -s', 'Add -es'], ES = ['-s', '-es'];
+var SE = ['Add -s', 'Add -es'], ES = ['just -s', 'add -es'];   /* same length (MISTAKES 7c) */
 GRU({
   id: 'gr-g2-8', code: 'GRAM.L02.08',
   skill: 'I can make nouns plural with -s and -es.',
@@ -49,8 +49,8 @@ GRU({
     T('Eli washed the dishes and one cup.', ['Eli', 'cup'], 'Tap the two singular nouns.', 'Just one: <b>Eli, cup</b>. <b>dishes</b> is plural.'),
     T('The foxes ran past the benches.', ['foxes', 'benches'], 'Tap the two plural nouns.', 'More than one: <b>foxes, benches</b>.'),
     P('Which noun means more than one?', '', ['glass', 'glasses'], 1, '<b>glasses</b>: glass + es. More than one.'),
-    P('Which is spelled right?', '', ['three boxs', 'three boxes'], 1, '<b>box</b> ends in x. Add -es: <b>boxes</b>.'),
-    P('Which is spelled right?', '', ['two lunches', 'two lunchs'], 0, '<b>lunch</b> ends in ch. Add -es: <b>lunches</b>.')
+    P('Which is spelled right?', '', ['three boxs', 'three boxes', 'three boxxes'], 1, '<b>box</b> ends in x. Add -es: <b>boxes</b>.'),
+    P('Which is spelled right?', '', ['two lunches', 'two lunchs', 'two lunnches'], 0, '<b>lunch</b> ends in ch. Add -es: <b>lunches</b>.')
   ],
   L3: [
     Sp('boxes', 'Spell the word for more than one.', 'Abba packed two ___.', '<b>box</b> + es = <b>boxes</b>.'),
@@ -76,7 +76,7 @@ GRU({
   mixed: [
     T('Zeidy gave the rebbe a cake.', ['Zeidy', 'rebbe', 'cake'], 'Tap the three nouns.', 'Nouns: <b>Zeidy, rebbe, cake</b>.'),
     B('Abba washed and dried the cups.', 'Join them with and. Build it.', 'Say <b>Abba</b> once. Join the predicates.', ['Abba'], { show: '<p class="spsent">Abba washed the cups.<br>Abba dried the cups.</p>' }),
-    P('Which is the action word?', '<b>Eli counted the coins.</b>', ['coins', 'counted', 'Eli'], 1, 'What did Eli do? He <b>counted</b>.'),
+    P('Which is the action word?', '<b>Eli counted the pennies.</b>', ['pennies', 'counted', 'Eli'], 1, 'What did Eli do? He <b>counted</b>.'),
     So('Sort: sentence or fragment?', ['Sentence', 'Fragment'], [['The buns sold out.', 0], ['Two boxes of plums.', 1], ['Eli clapped.', 0], ['At the stand.', 1]], 'Sentences: <b>The buns sold out. Eli clapped.</b>')
   ],
   check: [
@@ -87,7 +87,7 @@ GRU({
     Sp('cups', 'Spell the word for more than one.', 'Abba filled the ___.', '<b>cup</b> + s = <b>cups</b>.'),
     T('The boxes and the bags fell.', ['boxes', 'bags'], 'Tap the two plural nouns.', 'More than one: <b>boxes, bags</b>.'),
     W('Two of them. Who\'s right?', 'one wish, two ___', ['Chaim', 'wishs'], ['Naftali', 'wishes'], 1, '<b>wish</b> ends in sh. Add -es: <b>wishes</b>.'),
-    P('Which is spelled right?', '', ['two foxes', 'two foxs'], 0, '<b>fox</b> ends in x: <b>foxes</b>.'),
+    P('Which is spelled right?', '', ['two foxes', 'two foxs', 'two foxxes'], 0, '<b>fox</b> ends in x: <b>foxes</b>.'),
     B('Eli bought three peaches.', 'Build it. Pick the right plural.', '<b>peach</b> ends in ch: <b>peaches</b>.', ['peachs'], { show: '<p class="spsent">Eli bought three ___. (one peach, three ___)</p>' }),
     Sp('dishes', 'Spell the word for more than one.', 'We washed all the ___.', '<b>dish</b> + es = <b>dishes</b>.'),
     So('Sort: add -s or add -es?', SE, [['bus', 1], ['coat', 0], ['ax', 1], ['chair', 0]], 'Add -es after s and x: <b>buses, axes</b>.'),
