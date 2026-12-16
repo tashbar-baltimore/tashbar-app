@@ -19,8 +19,12 @@ Seat: session_0185JPkxBZppDTjyh1BHKxgQ, taken 2026-12-16.
 - "lamb" (Unit 2 opening) became "sheep": the picture is a lamb, and a lamb is a sheep; "lamb" has a silent b (Unit 16).
 - While FIX1-A waits for review, I keep fixing Units 7-15 (it is fixing a rule in my seat, not building new lessons), and review a batch I did not build when one is open.
 
+## Also done
+- Reviewed WS-G1-RULES (Level 1, 1L0's work): Needs work, `docs/v2-gallery/reviews/g1-words-rules-fix1.json`; MISTAKES 51.
+- FIX1-A came back (REV3): one false why in ws3 (ss rule), small clue notes; all fixed; FIX1-A-FIX re-review asked.
+
 ## Next step
-- Review GRAM-G3-AB-FIX (open in the queue, not mine) if still open; then Units 7-11, same steps; ask review FIX1-B for 7-11 when FIX1-A is back.
+- Units 7-11, same steps (also: no 'short vowel, then s: ss' or other rule a common word breaks, MISTAKES 1); ask review FIX1-B for 7-11 when FIX1-A-FIX is back. If a review is open and not mine, review it first.
 
 ## Open problems
 - none
