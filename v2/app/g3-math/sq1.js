@@ -90,7 +90,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid says 6 × 6 = 12. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">6 × 6 = 12 ?</div></div>',
-      opts: ['He added 6 + 6.', 'He counted one row.', 'He used 6 × 2.'], right: 0, n: 'he added',
+      opts: ['He added 6 + 6.', 'He counted one row.', 'He used 6 × 7.'], right: 0, n: 'he added',
       why: '6 + 6 = 12. But 6 × 6 is 6 rows of 6: 36.', pay: 'Times, not plus!' }, 'learn', function () {
       var it = I.fact(6); it.say = 'Fix it. What is 6 × 6?'; PV.ask(sc, it, 'learn', PV.go);
     });

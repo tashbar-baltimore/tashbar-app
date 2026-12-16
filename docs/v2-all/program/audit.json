@@ -514,7 +514,9 @@
  },
  "g3-math/div3": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR a picture on every screen: 12 of 14 screens: words only on hookb, we1"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -528,10 +530,9 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": false
  },
  "g3-math/div4": {
   "exceptions": [],
@@ -816,9 +817,7 @@
  },
  "g3-math/sq1": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/math-g5.json: lowest score 1"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -832,9 +831,10 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g3-math/times1": {
   "exceptions": [],

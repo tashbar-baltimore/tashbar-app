@@ -65,6 +65,9 @@
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: check with groups', run: function (sc) {
     worked(sc, 'Check a share with <em>groups</em>.', plates([4, 4, 4]), ['12 shared by 3 boys.', 'Each boy gets 4.', 'Check: 3 groups of 4.', '4, 8, 12. It works!'], '12 shared by 3 is 4 each.');
   } });
+  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: left over', run: function (sc) {
+    worked(sc, 'Sometimes one is <em>left over</em>.', plates([3, 3]) + '<div style="text-align:center;margin-top:6px">' + PV.toks(1) + ' <b>left over</b></div>', ['7 cookies. 2 boys.', 'Deal them: 3 each.', 'One cookie is left.', 'So 7 is not fair for 2 boys.'], '7 shared by 2: 3 each, 1 left over.');
+  } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One for each boy, again and again.', false]; var it = I.deal(2, 4); it.pay = '4 each!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Look at each plate.', true];
     PV.ask(sc, { kind: 'who', say: 'Is this fair? Who\'s right?', show: plates([4, 3, 5]),
@@ -75,10 +78,10 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Deal them out. Is any left?', true]; PV.ask(sc, I.can(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: five shares for five tables, each a different number of boys */
-  var ORD = [[2, 5, 'pretzels'], [3, 3, 'cookies'], [4, 2, 'rugelach'], [5, 2, 'apples'], [3, 5, 'crackers']], oi = 0;
+  var ORD = [[2, 5, 'pretzels', '/pics/cn-food-pretzel.webp'], [3, 3, 'cookies', CK], [4, 2, 'muffins', '/pics/cn-food-muffin.webp'], [5, 2, 'apples', '/pics/cn-food-apple.webp'], [3, 5, 'bagels', '/pics/cn-food-bagel.webp']], oi = 0;  /* each table deals its own treat (MATH-G5 note) */
   S.push({ id: 'big', sec: 'build', label: 'Share the treats', run: function bigRun(sc) {
     var o = ORD[oi]; window.__big = { ask: true }; STAGE.item();
-    var it = I.deal(o[0], o[1]); it.say = 'Table ' + (oi + 1) + ': share ' + o[0] * o[1] + ' ' + o[2] + '.'; it.pay = o[1] + ' ' + o[2] + ' each!';
+    var it = I.deal(o[0], o[1]); it.pic = o[3]; it.say = 'Table ' + (oi + 1) + ': share ' + o[0] * o[1] + ' ' + o[2] + '.'; it.pay = o[1] + ' ' + o[2] + ' each!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0] * o[1] + ' ' + o[2] + ', ' + o[0] + ' boys', slip: o[1] + ' each' }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
       { head: '<div class="guide"><img src="' + PIC.scene + '" alt="' + PIC.alt + '" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Five tables. Share fairly at each one.</p></div>' });
   } });

@@ -67,3 +67,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - **Waits:** Snowline's "Back to the lesson" (seat 1G) before the Grade 2 spelling lessons open it; a game for 19 built math lessons and a row in program.json for 5 of them (seat 2L, request in math.md).
 - 2026-12-16 (seat 1G, session_011aBuQsUyEB9yyCFTy1sAVr): Snowline hands back to the lesson ("Back to the lesson" on its end card when opened from a lesson). The Grade 2 spelling lessons ws1-15 now open Snowline on their unit's slope instead of "Coming soon".
 - 2026-12-16 (2L): `PV.run({ shufPicks: true })` (every g3-math and g4-math lesson): pick choices come in a new order each time, so the right one is never always first (MISTAKES 3c); `keep: true` on an item keeps its order. frac3b's big moment has a fourth tray (2/5 = 4/10), 5 steps.
+- MATH-G5-FIX passed re-review (REV3): sq1's wrong oops answer fixed, share0 teaches the left-over, div3 says one thing per line.
+- Still to do there: a picture on div3's first two screens.
