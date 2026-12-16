@@ -1,0 +1,120 @@
+{
+ "batch": "GRAM-G2-C (grammar g2-16 .. g2-20, Level 2 batch 4, and REV4's small notes on GRAM-G2-B-FIX3; seat 3L)",
+ "reviewer": "independent (seat FIX3, session_01Ub8m76eSfsGb8Ae9A7Pv6T; built none of these lessons; FIX3 changed the grammar maker's teach screens (FIX3-B) earlier, not these files)",
+ "date": "2026-12-16",
+ "kind": "lesson review",
+ "how": "Read all five lesson files line by line: every find (which cards are right for the sentence shown), sort, pick (3 choices), build (the wrong word offered), spell, Who's right (three people where it counts), the big note's taps and fixes, oops, mixed and the 12 check items; counted the teach-screen word indexes against the sentences. Rule 11 is for reading and spelling lessons (not grammar); rule 12: 3+ choices or tap-every; rule 14: hook pair + point, one point a screen. Played g2-16 .. g2-20 to Done at 1366 and 390 with misses: 10 OK, 0 fails (the repo's g2-math-pv.js). Looked at g2-19 teach 3 (1366) and the g2-20 opening (390).",
+ "lessons": {
+  "grammar/g2-16": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right: each 'tap every verb that fits' has exactly the -ed verbs for a past time word and exactly the -s verbs for 'now'; the spell items say 'you hear /t/, you write -ed'; teach token marks right (pulled 1, laughed 4, rested 8). The rule says 'most' and points to Lesson 20. Small: the oops sentence 'Pita jumpt in the mud.' has no time word, so 'He needs -s: jumps' is also a correct sentence; start it 'Yesterday Pita jumpt ...'."
+  },
+  "grammar/g2-17": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right: after will, no -s and no -ed every time; the 'now' and 'last night' items mixed in keep it from being 'always tap will'; 'going to' handled by 'one way'. Small: L2 'Last night Eli ___ at Hop.' with talked: 'talked at Hop' is not how we say it; use smiled or looked only (smiled, looked)."
+  },
+  "grammar/g2-18": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right: one is/was, more are/were, two names joined by and are more than one, 'teeth' (no -s, more than one) on purpose; I and you kept out as the header says. Hook pair and teach marks right."
+  },
+  "grammar/g2-19": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right (had never marked wrong for a number; I and you take have; the big note's three wrong 'has' all tap, gr-check allows it). Teach 3 (rule 14, one point a screen): it teaches had AND has helping a verb on one screen, and its point box holds both ('Had is for before. Has and have can help a verb.'); give 'has jumped' its own screen (or its own step after had is done) so each screen has one point. Small: the hook point is three pieces ('One: has. More than one, I and you: have. Before: had.'); two whole sentences read easier."
+  },
+  "grammar/g2-20": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right: run/ran, see/saw, go/went, come/came, sit/sat, eat/ate, get/got, make/made; -ed verbs mixed in (walked, rested, looked) so 'some change' is real; 'rang' only as a right word. Small: the big note's picture text says Pita pulls the rope 'with his teeth' (catalog row g1-ding-p7), but g2-16 calls Pita 'she' (catalog g1-pita: 'rolls on her back'); pick one for the cast."
+  }
+ },
+ "also": "Teach screens mark time words (Yesterday, Last night) with hC, the red outline that reads like 'wrong' (g2-19 teach 3: Yesterday and had both outlined red). A calm color for 'when' words (hA or hB) would not look like a mistake."
+}
