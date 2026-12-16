@@ -5,6 +5,7 @@
      like because, if, when, after, before, until or while ("Other words like it", not a closed list).
    - If that part comes first, put a comma after it. If it comes last, most of the time there is no comma ("most of the time": although-parts often take one).
    - Compound (Lesson 4): two parts that can each stand alone. Complex: one part cannot.
+   Compound-or-complex items show a comma in BOTH kinds (the complex part comes first), so the comma never gives the answer (MISTAKES 32).
    Every part he finds has a subject and a verb (no "before dinner" phrases). Joining-word items offer two words, and the wrong one
    makes no sense in the sentence (never two words that both fit). Built sentences start both orders with a small word, so alt orders can be built.
    Builds on: Level 4, Lesson 4: compound sentences. Engine: gr-unit.js. Story: Lost on the Ridge Trail (B2), the campfire at the end. */
@@ -52,7 +53,7 @@ GRU({
   ],
   we: [
     T('Because the map was wet, Avrumi drew a new one.', ['Because', 'the', 'map', 'was', 'wet'], PART, 'It cannot stand alone: <b>Because the map was wet</b>. It ends at the comma.', { hint: 'Start at Because. Stop at the comma.' }),
-    W('Which one is a complex sentence?', '', ['Avrumi', 'The rain fell, and the boys waited.'], ['Tzvi Hirsch', 'The boys waited until the rain stopped.'], 1, '<b>until the rain stopped</b> cannot stand alone. The other is two whole sentences: compound.', { hint: 'Can both parts stand alone?', pay: 'Complex!' }),
+    W('Which one is a complex sentence?', '', ['Avrumi', 'The rain fell, and the boys waited.'], ['Tzvi Hirsch', 'Until the rain stopped, the boys waited.'], 1, '<b>Until the rain stopped</b> cannot stand alone. The other is two whole sentences: compound.', { hint: 'Can both parts stand alone?', pay: 'Complex!' }),
     P(WD, '<b>Stay under the ledge ___ the storm passes.</b>', ['because', 'until'], 1, 'Stay there up to the time the storm passes: <b>until</b>.', { hint: 'Say the sentence with each word.' }),
     P('Which one has the comma right?', '', ['If we stay together we will be safe.', 'If we stay together, we will be safe.', 'If, we stay together we will be safe.'], 1, 'The if part comes first, so the comma goes after it: <b>together,</b>', { hint: 'Find where the if part ends.' })
   ],
@@ -79,7 +80,7 @@ GRU({
     B('The dog barked because he found the cap.', 'Join them with because.', 'Why did he bark? <b>because he found the cap</b>.', [','], { show: '<p class="spsent">The dog barked. He found the cap.</p>' }),
     P('Which one has the comma right?', '', ['After the boys ate they, packed up.', 'After, the boys ate they packed up.', 'After the boys ate, they packed up.'], 2, 'The after part comes first, so the comma goes after it: <b>ate,</b>'),
     P(CC, '<b>The rain stopped, and the stars came out.</b>', CX, 0, 'Both parts can stand alone: <b>compound</b>.', { keep: true }),
-    P(CC, '<b>The stars came out after the rain stopped.</b>', CX, 1, '<b>after the rain stopped</b> cannot stand alone: <b>complex</b>.', { keep: true })
+    P(CC, '<b>After the rain stopped, the stars came out.</b>', CX, 1, '<b>After the rain stopped</b> cannot stand alone: <b>complex</b>.', { keep: true })
   ],
   big: { label: 'Fix the campfire story', pic: '/pics/core-c45-b2-ch5.webp', alt: 'Night under the rock ledge; the boys look up at the Big Dipper',
     lines: ['<b>The campfire story:</b>', 'The boys stayed put. The trail was dark. The rain stopped. The stars came out. The drone flew over. The boys waved.'],
@@ -95,7 +96,7 @@ GRU({
     why: 'The because part comes first. Put a comma where it ends: <b>thick,</b>', pay: 'Comma!',
     fix: B('Because the fog was thick, the drone flew low.', 'Fix it. Build it.', 'A comma after the because part: <b>thick,</b>', []) },
   mixed: [
-    P('Is it a compound sentence?', '<b>Avrumi slept, but Tzvi Hirsch stayed awake.</b>', ['Yes', 'No'], 0, 'Two whole sentences, a comma and but: <b>compound</b>.', { keep: true }),
+    P('Which joining word fits?', '<b>The ledge was dry, ___ the trail was wet.</b>', ['but', 'or'], 0, 'Dry, yet wet: something different. Use <b>but</b>.'),
     P('What is compound here?', '<b>The ranger and Scout walked back.</b>', ['the subject', 'the predicate', 'nothing'], 0, 'Two subjects share one verb: a compound <b>subject</b>.'),
     P('What is the simple subject?', '<b>The long cold night ended.</b>', ['cold', 'night', 'ended'], 1, 'What ended? The <b>night</b>.')
   ],
@@ -106,10 +107,10 @@ GRU({
     P(WD, '<b>Blow the whistle three times ___ you are lost.</b>', ['until', 'if'], 1, 'Only when you are lost: <b>if</b>.'),
     P('Which one has the comma right?', '', ['While Avrumi slept, Tzvi Hirsch kept watch.', 'While Avrumi slept Tzvi Hirsch, kept watch.', 'While, Avrumi slept Tzvi Hirsch kept watch.'], 0, 'The while part comes first, so the comma goes after it: <b>slept,</b>'),
     P(CC, '<b>Avrumi slept, and Tzvi Hirsch kept watch.</b>', CX, 0, 'Both parts can stand alone: <b>compound</b>.', { keep: true }),
-    P(CC, '<b>Avrumi slept while Tzvi Hirsch kept watch.</b>', CX, 1, '<b>while Tzvi Hirsch kept watch</b> cannot stand alone: <b>complex</b>.', { keep: true }),
+    P(CC, '<b>While Tzvi Hirsch kept watch, Avrumi slept.</b>', CX, 1, '<b>While Tzvi Hirsch kept watch</b> cannot stand alone: <b>complex</b>.', { keep: true }),
     B('Because the rock was wet, Tzvi Hirsch slipped.', 'Move the because part to the front.', 'The because part comes first, so a comma goes after it.', [], { show: '<p class="spsent">Tzvi Hirsch slipped because the rock was wet.</p>' }),
     So('Can it stand alone?', ALONE, [['the rain stopped', 0], ['after the rain stopped', 1], ['if the dog barks', 1], ['the dog barks', 0]], 'Sentences: <b>the rain stopped, the dog barks</b>. Not done: <b>after ..., if ...</b>'),
-    W('Which one is a complex sentence?', '', ['Yehuda', 'We waited until Scout came.'], ['Binyamin', 'We waited, and Scout came.'], 0, '<b>until Scout came</b> cannot stand alone: complex. The other is two whole sentences.'),
+    W('Which one is a complex sentence?', '', ['Yehuda', 'Until Scout came, we waited.'], ['Binyamin', 'We waited, and Scout came.'], 0, '<b>Until Scout came</b> cannot stand alone: complex. The other is two whole sentences.'),
     P('Which part cannot stand alone?', '<b>The boys cheered when the drone landed.</b>', ['The boys cheered', 'when the drone landed'], 1, '<b>when the drone landed</b> is not done by itself.'),
     P(WD, '<b>Pack your poncho ___ it rains.</b>', ['if', 'until'], 0, 'You need it only if it rains: <b>if</b>.')
   ],
