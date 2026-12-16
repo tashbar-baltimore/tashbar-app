@@ -22,8 +22,10 @@ warm: [ ['carpet', 'Wipe your feet on the carpet.'], ['morning', 'We daven in th
 review: [ ['wonderful', 'What a wonderful day!'], ['kitchen', 'Bring it to the kitchen.'] ],
 heart: [ ['worse', 'The rain got worse.'], ['word', 'Read the first word.'], ['work', 'I finished my work.'] ],
 sortSay: 'Sort by er, ir or ur.', sortHint: 'Picture it. After w, or says /er/.',
-hook: { label: 'The garden', title: 'Ari was <em>first</em> in the garden.', pic: '/pics/compost-bin-food-scraps.webp', alt: 'A wooden garden bin filled with vegetable scraps and leaves',
- lines: ['He got <b>dirt</b> on his <b>shirt</b>.', 'Then he cut an <b>herb</b> for Ima.', 'first, shirt, herb: three spellings, one /er/ sound.'] },
+hook: { label: 'The garden', title: 'One sound, two spellings.', pic: '/pics/compost-bin-food-scraps.webp', alt: 'A wooden garden bin filled with vegetable scraps and leaves',
+ pair: [ { text: 'A <b>fern</b> grows in the shade.', pic: '/pics/ws-w-fern.webp', alt: 'A green fern' },
+         { text: 'He got dirt on his <b>shirt</b>.', pic: '/pics/ws-w-shirt.webp', alt: 'A boy\'s white button shirt' } ],
+ point: 'Fern has er. Shirt has ir. Both say /er/, so learn which one each word uses.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">A little ___ sang outside.</p>', opts: ['bird', 'burd'], right: 0, n: 'bird',
  why: '<b>bird</b> is spelled with ir. Picture it!', pay: 'bird, with ir!' },
 teach: [

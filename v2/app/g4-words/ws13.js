@@ -22,8 +22,10 @@ warm: [ ['kneel', 'We kneel to plant seeds.'], ['answer', 'Raise your hand to an
 review: [ ['first', 'Who will be first?'], ['stretch', 'Stretch before you run.'] ],
 heart: [ ['once', 'I went there once.'], ['change', 'I need change for a dollar.'], ['since', 'I waited since lunch.'] ],
 sortSay: 'Sort by soft c, ge or dge.', sortHint: 'c says /s/? Short vowel, then dge?',
-hook: { label: 'The badge', title: 'Shmuli got a gold <em>badge</em>.', pic: '/pics/g2-badge-c1p1.webp', alt: 'A rebbi smiles and pins a gold star badge on a boy’s shirt in class',
- lines: ['Rabbi Gold pinned it on, right in the <b>center</b>.', 'Shmuli had a big smile on his <b>face</b>.', 'Here c says /s/, and dge says /j/.'] },
+hook: { label: 'The badge', title: 'Two ways to end with /j/.', pic: '/pics/g2-badge-c1p1.webp', alt: 'A rebbi smiles and pins a gold star badge on a boy’s shirt in class',
+ pair: [ { text: 'A bird sits in a <b>cage</b>.', pic: '/pics/ws-w-cage.webp', alt: 'An empty round birdcage' },
+         { text: 'Shmuli got a gold <b>badge</b>.', pic: '/pics/ws-w-badge.webp', alt: 'A gold star-shaped police badge with nothing written on it' } ],
+ point: 'Both end with /j/. Right after a short vowel, use dge: badge. After a long vowel, use ge: cage.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The rebbi gave me a gold ___.</p>', opts: ['bage', 'badge'], right: 1, n: 'badge',
  why: 'Short a, then /j/: <b>dge</b>. <b>badge</b>.', pay: 'Short vowel, then dge!' },
 teach: [

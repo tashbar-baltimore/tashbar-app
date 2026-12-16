@@ -11,7 +11,7 @@ GRU({
   hook: { label: 'The sukkah note', title: 'Shmuli wrote a note. Something is missing!',
     pic: '/pics/g1-sukkah-p2.webp', alt: 'Shmuli stands on a step stool and hangs a paper chain in the sukkah',
     lines: ['Shmuli wrote: <b>Hung the paper chain.</b>', 'Who hung it? The note does not say!', 'Today: what makes a <b>sentence</b>.'] },
-  hookb: P('Which one tells who and what?', '', ['Hung the paper chain.', 'Shmuli hung the paper chain.'], 1, '<b>Shmuli</b> tells who. <b>hung the paper chain</b> tells what he did.', { pay: 'Now we know who did it!' }),
+  hookb: P('Which one tells who and what?', '', ['Hung the paper chain.', 'Shmuli hung the paper chain.', 'Shmuli and the paper chain.'], 1, '<b>Shmuli</b> tells who. <b>hung the paper chain</b> tells what he did.', { pay: 'Now we know who did it!' }),
   warm: [
     T('eli and shmuli ran in the rain.', ['eli', 'shmuli'], 'Tap the words that need a capital.', 'A sentence starts with a capital: <b>Eli</b>. A name gets one too: <b>Shmuli</b>.'),
     B('Abba made soup.', 'Build it. Start with the capital.', 'Capital first, period last: <b>Abba made soup.</b>')
@@ -37,17 +37,17 @@ GRU({
   L1: [
     So('Sort: sentence or fragment?', SF, [['The chairs got wet.', 0], ['Under the table.', 1], ['Zeidy came to eat.', 0], ['A bowl of soup.', 1]], 'Sentences: <b>The chairs got wet. Zeidy came to eat.</b> The others miss a part.'),
     So('Sort: sentence or fragment?', SF, [['Eli laughed.', 0], ['Jumped in a puddle.', 1], ['The rain stopped.', 0], ['My little brother.', 1]], 'Sentences: <b>Eli laughed. The rain stopped.</b> The others miss a part.'),
-    P('Which one is a sentence?', '', ['The wet chairs in the sukkah.', 'The chairs got wet.'], 1, '<b>The chairs</b> (who) <b>got wet</b> (what happened). Both parts!'),
-    P('Which one is a fragment?', '', ['Under the table.', 'Eli hid under the table.'], 0, '<b>Under the table.</b> Who? What happened? It does not say.'),
-    P('Is this a sentence?', '<b>Zeidy came to eat.</b>', ['Yes. It has both parts.', 'No. One part is missing.'], 0, '<b>Zeidy</b> is who. <b>came to eat</b> is what he did. A sentence.'),
-    P('Is this a sentence?', '<b>Shmuli and Abba.</b>', ['Yes. It has both parts.', 'No. One part is missing.'], 1, 'It tells who, but not what they did. A fragment.')
+    P('Which one is a sentence?', '', ['The wet chairs in the sukkah.', 'The chairs got wet.', 'Got wet in the rain.'], 1, '<b>The chairs</b> (who) <b>got wet</b> (what happened). Both parts!'),
+    P('Which one is a fragment?', '', ['Eli hid under the table.', 'Under the table.', 'The cat sat on the bench.'], 1, '<b>Under the table.</b> Who? What happened? It does not say.'),
+    GR.find('Tap every sentence.', ['Zeidy came to eat.', 'Shmuli and Abba.', 'The sukkah shook.', 'Under the wet roof.', 'A big blue bowl.'], ['Zeidy came to eat.', 'The sukkah shook.'], 'Both parts: <b>Zeidy came to eat. The sukkah shook.</b> The others miss a part.'),
+    GR.find('Tap every fragment.', ['Shmuli and Abba.', 'Eli hung a chain.', 'Ran to the sukkah.', 'The wind blew.', 'Abba sat down.'], ['Shmuli and Abba.', 'Ran to the sukkah.'], 'Fragments miss a part: <b>Shmuli and Abba.</b> (what did they do?) <b>Ran to the sukkah.</b> (who ran?)')
   ],
   L2: [
     P('What is missing?', '<b>Fell on the roof.</b>', WM, 0, 'What fell on the roof? It does not say who. The naming part is missing.'),
     P('What is missing?', '<b>The little boys.</b>', WM, 1, 'What did the little boys do? The telling part is missing.'),
     T('My big brother hung the lights.', ['My', 'big', 'brother'], 'Tap who did it.', 'Who hung the lights? <b>My big brother</b>.'),
     T('Eli shook the wet chairs.', ['shook', 'the', 'wet', 'chairs'], 'Tap what he did.', 'What did Eli do? <b>shook the wet chairs</b>.'),
-    P('What is missing?', '<b>Ate soup in the sukkah.</b>', WM, 0, 'Who ate soup? It does not say. The naming part is missing.'),
+    P('What is missing?', '<b>Eli ate soup in the sukkah.</b>', WM, 2, '<b>Eli</b> tells who. <b>ate soup in the sukkah</b> tells what he did. Nothing is missing.'),
     P('What is missing?', '<b>Zeidy and Shmuli.</b>', WM, 1, 'What did they do? It does not say. The telling part is missing.')
   ],
   L3: [
@@ -74,19 +74,19 @@ GRU({
     fix: B('The paper chain fell down.', 'Add a telling part. Build it.', 'What happened? <b>The paper chain fell down.</b>', ['falls']) },
   mixed: [
     T('i saw zeidy in shul.', ['i', 'zeidy'], 'Tap the words that need a capital.', '<b>I</b> is always a capital. A name too: <b>Zeidy</b>.'),
-    P('Which end mark?', 'Where is my hat ___', ['.', '?'], 1, 'It asks something. It ends with a question mark: <b>Where is my hat?</b>'),
+    GR.find('Tap every line that asks something.', ['Where is my hat', 'My hat is wet', 'Is it raining', 'The soup is hot', 'Abba made soup'], ['Where is my hat', 'Is it raining'], 'They ask, so they end with a question mark: <b>Where is my hat? Is it raining?</b>'),
     So('Sort: does it need a capital?', ['Needs a capital', 'No capital'], [['Eli', 0], ['sukkah', 1], ['Zeidy', 0], ['soup', 1]], 'Names get capitals: <b>Eli, Zeidy</b>.'),
     B('I helped Abba.', 'Build it. Start with the capital.', '<b>I</b> is a capital. <b>Abba</b> is a name. A period to stop.')
   ],
   check: [
     So('Sort: sentence or fragment?', SF, [['The sukkah got wet.', 0], ['Over the fence.', 1], ['Eli smiled.', 0], ['Two wet boys.', 1]], 'Sentences: <b>The sukkah got wet. Eli smiled.</b>'),
-    P('Which one is a sentence?', '', ['Abba and the big soup pot.', 'Abba lifted the pot.'], 1, '<b>Abba</b> (who) <b>lifted the pot</b> (what he did).'),
+    P('What is missing?', '<b>Abba lifted the pot.</b>', WM, 2, '<b>Abba</b> (who) <b>lifted the pot</b> (what he did). Nothing is missing.'),
     P('What is missing?', '<b>Hung the lights.</b>', WM, 0, 'Who hung the lights? The naming part is missing.'),
     B('Eli found his hat.', 'Fix the fragment. Build the sentence.', '<b>Eli found his hat.</b>', ['find'], { show: '<p class="spsent">Fragment: <s>Found his hat.</s></p>' }),
     T('The tired boys went to sleep.', ['went', 'to', 'sleep'], 'Tap what they did.', 'What did they do? <b>went to sleep</b>.'),
     W('Is it a sentence? Who\'s right?', '<b>Zeidy sang.</b>', ['Chaim', 'It is a sentence.'], ['Naftali', 'It is a fragment.'], 0, '<b>Zeidy</b> (who) <b>sang</b> (what he did). Two words, both parts!'),
     So('Sort: sentence or fragment?', SF, [['Shmuli ran fast.', 0], ['In the big puddle.', 1], ['The sun came out.', 0], ['A wet paper chain.', 1]], 'Sentences: <b>Shmuli ran fast. The sun came out.</b>'),
-    P('Which one is a fragment?', '', ['Ate in the sukkah.', 'We ate in the sukkah.'], 0, '<b>Ate in the sukkah.</b> Who ate? It does not say.'),
+    P('Which one is a fragment?', '', ['We ate in the sukkah.', 'The soup was hot.', 'Ate in the sukkah.'], 2, '<b>Ate in the sukkah.</b> Who ate? It does not say.'),
     P('What is missing?', '<b>My cousin Avi.</b>', WM, 1, 'What did Avi do? The telling part is missing.'),
     B('The wind blew hard.', 'Fix the fragment. Build the sentence.', '<b>The wind blew hard.</b>', ['blow'], { show: '<p class="spsent">Fragment: <s>The wind.</s></p>' }),
     T('Zeidy and Eli washed the cups.', ['Zeidy', 'and', 'Eli'], 'Tap who did it.', 'Who washed the cups? <b>Zeidy and Eli</b>.'),

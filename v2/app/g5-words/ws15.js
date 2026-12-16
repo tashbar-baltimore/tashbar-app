@@ -25,8 +25,10 @@ warm: [ ['journal', 'I write in my journal.'], ['legal', 'Is it legal to fish he
 review: [ ['terrible', 'The storm was terrible.'], ['remainder', 'Eat the remainder tomorrow.'] ],
 heart: [ ['refrigerator', 'Put the milk in the refrigerator.'], ['ocean', 'The ocean is deep.'] ],
 sortSay: 'Sort by how /er/ is spelled.', sortHint: 'Tap 🔊 to hear it. Which ending: er, or, ar?',
-hook: { label: 'The moon', title: 'Look at each <em>crater</em> on the moon.', pic: '/pics/full-moon.jpg', alt: 'The full moon, with its dark and light patches',
- lines: ['cra · ter: the last part says /er/.', 'But /er/ can be <b>er</b>, <b>or</b> or <b>ar</b>.', 'equator ends with or. pillar ends with ar.'] },
+hook: { label: 'The moon', title: 'Same sound at the end.', pic: '/pics/full-moon.jpg', alt: 'The full moon, with its dark and light patches',
+ pair: [ { text: 'Look at the <b>crater</b>.', pic: '/pics/ws-w-crater.webp', alt: 'A deep crater on the moon' },
+         { text: 'The roof stands on a <b>pillar</b>.', pic: '/pics/ws-w-pillar.webp', alt: 'A tall stone pillar holding up a roof' } ],
+ point: 'Crater ends with er. Pillar ends with ar. Both end with /er/, so learn each one.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The moon has a deep ___.</p>', opts: ['crator', 'crater'], right: 1, n: 'er',
  why: 'cra · ter: this one ends with <b>er</b>.', pay: 'crater!' },
 teach: [

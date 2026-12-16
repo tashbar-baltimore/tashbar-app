@@ -27,8 +27,10 @@ warm: [ ['location', 'We found a good location.'], ['decoration', 'We hung a dec
 review: [ ['telescope', 'Look through the telescope.'], ['photograph', 'Take a photograph of us.'] ],
 heart: [ ['science', 'We learn science in class.'], ['sword', 'The knight had a sword.'] ],
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Which root do you hear?',
-hook: { label: 'The train', title: 'Trains <em>transport</em> people.', pic: '/pics/ws-w-train.webp', alt: 'A red steam train engine',
- lines: ['trans means across. port means carry.', '<b>transport</b>: carry across.', 'The root keeps its spelling in every word.'] },
+hook: { label: 'The train', title: 'Roots keep their spelling.', pic: '/pics/ws-w-train.webp', alt: 'A red steam train engine',
+ pair: [ { text: 'Trains <b>transport</b> people.' },
+         { text: 'We <b>inspect</b> the sukkah.' } ],
+ point: 'Port means carry: transport. Spect means look: inspect. The root keeps its spelling.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Trucks ___ food to the store.</p>', opts: ['transpore', 'transport'], right: 1, n: 'transport',
  why: 'trans + port: <b>transport</b>.', pay: 'transport!' },
 teach: [

@@ -25,8 +25,10 @@ warm: [ ['summer', 'We go to camp in the summer.'], ['blanket', 'Bubby gave me a
 review: [ ['caught', 'He caught the ball.'], ['cried', 'The baby cried.'] ],
 heart: [ ['many', 'I have many books.'], ['any', 'Do you have any?'], ['lemon', 'A lemon is sour.'] ],
 sortSay: 'Sort by the first vowel.', sortHint: 'Clap the first part. Long or short?',
-hook: { label: 'The meadow', title: 'A beaver sat in the <em>clover</em>.', pic: '/pics/beaver-in-clover-meadow.webp', alt: 'A brown beaver sitting in green grass with white clover flowers',
- lines: ['clo · ver. The first part ends with o.', 'So the o says its name!', 'That is an open syllable.'] },
+hook: { label: 'The meadow', title: 'Open or closed?', pic: '/pics/beaver-in-clover-meadow.webp', alt: 'A brown beaver sitting in green grass with white clover flowers',
+ pair: [ { text: 'A beaver sat in the <b>clover</b>.', pic: '/pics/beaver-in-clover-meadow.webp', alt: 'A brown beaver sitting in green grass with white clover flowers' },
+         { text: 'We slept in a <b>cabin</b>.', pic: '/pics/ws-w-cabin.webp', alt: 'A log cabin in the woods' } ],
+ point: 'Clo · ver: the first part ends with o, so o says its name. Cab · in: it ends with b, so the a is short.' },
 hookb: { kind: 'pick', say: 'Which way do you clap it?', show: '<p class="spsent">A ___ has orange and black stripes.</p>', opts: ['tig · er', 'ti · ger'], right: 1, n: 'ti',
  why: '<b>ti · ger</b>: the i says its name, so it is long.', pay: 'Open: ti!' },
 teach: [

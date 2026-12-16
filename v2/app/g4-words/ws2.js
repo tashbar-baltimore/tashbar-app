@@ -21,8 +21,10 @@ warm: [ ['build', 'Let’s build a sukkah.'], ['gym', 'We play ball in the gym.'
 review: [ ['wealth', 'Torah is worth more than wealth.'], ['shelf', 'Put it on the shelf.'] ],
 heart: [ ['great', 'What a great day!'], ['straight', 'Stand up straight.'], ['break', 'Don’t break the cup.'] ],
 sortSay: 'Sort by the long a spelling.', sortHint: 'Tap 🔊. a_e, ai, ay, eigh or ey?',
-hook: { label: 'Eight cars', title: 'The old train had <em>eight</em> cars.', pic: '/pics/b-and-o-steam-locomotive.webp', alt: 'An old steam train engine on rails',
- lines: ['We held the <b>rail</b> and climbed on.', 'Its smoke was <b>pale</b> gray.', 'eight, rail, pale: one sound, three spellings!'] },
+hook: { label: 'Eight cars', title: 'Long a, many ways.', pic: '/pics/b-and-o-steam-locomotive.webp', alt: 'An old steam train engine on rails',
+ pair: [ { text: 'The train had <b>eight</b> cars.', pic: '/pics/ws-w-train.webp', alt: 'A red steam train engine' },
+         { text: 'Hold on to the <b>rail</b>.', pic: '/pics/ws-w-rail.webp', alt: 'A wooden stair rail along a few steps' } ],
+ point: 'Eight and rail both say long a. Long a can be spelled eigh, ai, ay or a_e.' },
 hookb: { kind: 'pick', say: 'Which word says long a?', show: '<p class="spsent">Long a says its name: a, like <b>day</b>.</p>', opts: ['they', 'then'], right: 0, n: 'they',
  why: '<b>they</b>: th · ey. Here ey says long a.', pay: 'ey can say long a!' },
 teach: [

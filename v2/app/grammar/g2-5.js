@@ -12,7 +12,7 @@ GRU({
   hook: { label: 'What did he do?', title: 'We know who. Now: what did he do?',
     pic: '/pics/g1-sukkah-p8.webp', alt: 'Eli laughs with his hands out as a drop of rain splashes on his kippah',
     lines: ['<b>Eli laughed at the rain.</b>', 'Who? <b>Eli</b>, the subject.', 'What did he do? <b>laughed at the rain</b>. That is the <b>predicate</b>.'] },
-  hookb: P('What did Eli do?', '<b>Eli laughed at the rain.</b>', ['Eli', 'laughed at the rain'], 1, 'What did Eli do? <b>laughed at the rain</b>. That is the predicate.', { pay: 'You found what he did!' }),
+  hookb: T('Eli laughed at the rain.', ['laughed', 'at', 'the', 'rain'], 'Tap what Eli did.', 'What did Eli do? <b>laughed at the rain</b>. That is the predicate.', { pay: 'You found what he did!' }),
   warm: [
     T('My little brother found a frog.', ['My', 'little', 'brother'], 'Tap every word of the subject.', 'Who found it? <b>My little brother</b>.'),
     W('Who is the subject? Who\'s right?', '<b>The wind blew the leaves.</b>', ['Dovid', 'the leaves'], ['Avi', 'the wind'], 1, 'What blew? <b>The wind</b>.')

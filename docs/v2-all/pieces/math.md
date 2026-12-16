@@ -249,3 +249,8 @@ No wrong answers; Done at 1366 and 390, 0 fails; all three meet the rules. The 3
 1. clock: make the toast time agree (hook 7:00, Shmuli's day 7:30).
 2. clock: tset buttons in the lesson's words (long hand, short hand), not 'Minute hand / Hour hand / min'.
 3. ten: teach2's line 'Give the big number what it needs' does not match items that fill from the first number (6 + 7): say 'Fill the box with the first number' or put the bigger number first.
+
+## Batch 8 built (2L, session_01BjE2DdVDf7Ezn57MGSHEJY, 2026-12-16): g2-math fact1, fact2 (MATH.OPS.L03.03)
+- fact1 "Add facts to 20: pick the fast way": count on (one number 1-3, the other 5-7, never a sum of 10), double, double + 1 (next-door numbers), make a ten (8 or 9 with 4-7): one right way per item, and every way is the answer in practice and the check (MISTAKES 47). Name the way, then add (it.then). Big: five bridge planks (2 + 7, 6 + 6, 7 + 8, 9 + 6, 5 + 8). Oops: 8 + 5 = 10 + 5 (added all 5).
+- fact2 "Take-away facts: think addition": count back (take away 1-3), use a double (14 − 7), think addition (13 − 8: 8 + ? = 13); missing number; fact families (tap every fact in the family: 4 right, 1 that misuses the numbers). Big: five fact-family houses. Oops: 12 − 3 = 10 (counted the start).
+- Game half: The Sky Bridges levels from the program rows (fact1 C1,A2,A4,A3,A1,A5,A6; fact2 A7,S1,S2,FX). New in `games/half.js`: a map line or a lesson's own `game` may name `lv`, and the game URL passes `&lv=` (sky-bridges reads it).

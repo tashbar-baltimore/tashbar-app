@@ -3,7 +3,7 @@
    The rule taught: singular = one, plural = more than one. Most nouns add -s. Nouns that end in s, x, z, ch or sh add -es;
    you can hear the extra beat (box, box-es). Builds on: Lesson 7, nouns. Engine: gr-unit.js. Story: Shmuli and Eli's snack stand. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find, Sp = GR.spell;
-var SE = ['Add -s', 'Add -es'], ES = ['just -s', 'add -es'];   /* same length (MISTAKES 7c) */
+var SE = ['Add -s', 'Add -es'];   /* rule 12: no 2-choice '-s or -es?' pick: he taps every word that takes -es (or just -s) from 6, or spells it */
 GRU({
   id: 'gr-g2-8', code: 'GRAM.L02.08',
   skill: 'I can make nouns plural with -s and -es.',
@@ -13,7 +13,7 @@ GRU({
   hook: { label: 'More than one', title: 'One plum is not enough!',
     pic: '/pics/g1-snack-p8.webp', alt: 'A crowd of happy boys eat plums and buns at the stand',
     lines: ['One <b>plum</b>. Ten <b>plums</b>.', 'One <b>box</b>. Two <b>boxes</b>.', 'Today: how to write <b>more than one</b>.'] },
-  hookb: P('Which word means more than one?', '', ['plum', 'plums'], 1, '<b>plums</b> ends in -s. It means more than one.', { pay: 'The -s means more!' }),
+  hookb: F('Tap every word that means more than one.', ['plums', 'coin', 'buns', 'box', 'cups'], ['plums', 'buns', 'cups'], '<b>plums, buns, cups</b> end in -s. They mean more than one.', { pay: 'The -s means more!' }),
   warm: [
     T('Abba put the buns on a tray.', ['Abba', 'buns', 'tray'], 'Tap the three nouns.', 'Nouns: <b>Abba, buns, tray</b>.'),
     So('Sort: noun or not a noun?', ['Noun', 'Not a noun'], [['basket', 0], ['jumped', 1], ['corner', 0], ['softly', 1]], 'Nouns: <b>basket, corner</b>.')
@@ -39,16 +39,16 @@ GRU({
   L1: [
     So('Sort: add -s or add -es?', SE, [['bun', 0], ['lunch', 1], ['plum', 0], ['glass', 1]], 'Add -es after ch and s: <b>lunches, glasses</b>.'),
     So('Sort: add -s or add -es?', SE, [['fox', 1], ['bag', 0], ['brush', 1], ['tray', 0]], 'Add -es after x and sh: <b>foxes, brushes</b>.'),
-    P('Add -s or -es?', '<b>bench</b>', ES, 1, '<b>bench</b> ends in ch: <b>benches</b>.'),
-    P('Add -s or -es?', '<b>coin</b>', ES, 0, '<b>coin</b> ends in n: <b>coins</b>.'),
-    P('Add -s or -es?', '<b>bus</b>', ES, 1, '<b>bus</b> ends in s: <b>buses</b>.'),
-    P('Add -s or -es?', '<b>napkin</b>', ES, 0, '<b>napkin</b> ends in n: <b>napkins</b>.')
+    F('Tap every word that takes -es.', ['bench', 'coin', 'bus', 'napkin', 'dish', 'cup'], ['bench', 'bus', 'dish'], 'They end in ch, s, sh: <b>benches, buses, dishes</b>. The others take just -s.'),
+    F('Tap every word that takes just -s.', ['coin', 'fox', 'napkin', 'dress', 'plum', 'wish'], ['coin', 'napkin', 'plum'], 'They end in n and m: <b>coins, napkins, plums</b>. The others take -es.'),
+    F('Tap every word that takes -es.', ['hat', 'peach', 'bun', 'glass', 'box', 'pen'], ['peach', 'glass', 'box'], 'They end in ch, s, x: <b>peaches, glasses, boxes</b>. The others take just -s.'),
+    F('Tap every word that takes just -s.', ['lunch', 'coat', 'book', 'fox', 'bus', 'cup'], ['coat', 'book', 'cup'], 'They end in t, k, p: <b>coats, books, cups</b>. The others take -es.')
   ],
   L2: [
     T('Two boys ate three peaches.', ['boys', 'peaches'], 'Tap the two plural nouns.', 'More than one: <b>boys, peaches</b>.'),
     T('Eli washed the dishes and one cup.', ['Eli', 'cup'], 'Tap the two singular nouns.', 'Just one: <b>Eli, cup</b>. <b>dishes</b> is plural.'),
     T('The foxes ran past the benches.', ['foxes', 'benches'], 'Tap the two plural nouns.', 'More than one: <b>foxes, benches</b>.'),
-    P('Which noun means more than one?', '', ['glass', 'glasses'], 1, '<b>glasses</b>: glass + es. More than one.'),
+    F('Tap every word that means more than one.', ['glasses', 'glass', 'dishes', 'dish', 'boxes', 'box'], ['glasses', 'dishes', 'boxes'], '<b>glasses, dishes, boxes</b> end in -es: more than one. <b>glass</b> ends in s but is just one.'),
     P('Which is spelled right?', '', ['three boxs', 'three boxes', 'three boxxes'], 1, '<b>box</b> ends in x. Add -es: <b>boxes</b>.'),
     P('Which is spelled right?', '', ['two lunches', 'two lunchs', 'two lunnches'], 0, '<b>lunch</b> ends in ch. Add -es: <b>lunches</b>.')
   ],
@@ -81,8 +81,8 @@ GRU({
   ],
   check: [
     So('Sort: add -s or add -es?', SE, [['spoon', 0], ['peach', 1], ['hat', 0], ['wish', 1]], 'Add -es after ch and sh: <b>peaches, wishes</b>.'),
-    P('Add -s or -es?', '<b>class</b>', ES, 1, '<b>class</b> ends in s: <b>classes</b>.'),
-    P('Add -s or -es?', '<b>book</b>', ES, 0, '<b>book</b> ends in k: <b>books</b>.'),
+    F('Tap every word that takes -es.', ['class', 'book', 'lunch', 'pen', 'box', 'hat'], ['class', 'lunch', 'box'], 'They end in s, ch, x: <b>classes, lunches, boxes</b>. The others take just -s.'),
+    F('Tap every word that takes just -s.', ['book', 'dish', 'bun', 'bus', 'cup', 'peach'], ['book', 'bun', 'cup'], 'They end in k, n, p: <b>books, buns, cups</b>. The others take -es.'),
     Sp('benches', 'Spell the word for more than one.', 'The boys sat on the ___.', '<b>bench</b> + es = <b>benches</b>.'),
     Sp('cups', 'Spell the word for more than one.', 'Abba filled the ___.', '<b>cup</b> + s = <b>cups</b>.'),
     T('The boxes and the bags fell.', ['boxes', 'bags'], 'Tap the two plural nouns.', 'More than one: <b>boxes, bags</b>.'),

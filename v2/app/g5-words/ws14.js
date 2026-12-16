@@ -24,8 +24,10 @@ warm: [ ['entertain', 'The clown came to entertain us.'], ['encounter', 'We may 
 review: [ ['southern', 'Florida is a southern state.'], ['impossible', 'Nothing is impossible.'] ],
 heart: [ ['people', 'Many people came.'], ['castle', 'The king lived in a castle.'], ['island', 'We sailed to an island.'] ],
 sortSay: 'Sort by the end of each word.', sortHint: 'Tap 🔊. le, al or el?',
-hook: { label: 'The eagle', title: 'An <em>eagle</em> built its nest up high.', pic: '/pics/eagle-at-nest-in-tree.webp', alt: 'An eagle at its big nest of sticks, high in a tree',
- lines: ['ea · gle. Clap it: two parts.', 'The last part is <b>gle</b>: a consonant + le.', 'Consonant + le is the last part.'] },
+hook: { label: 'The eagle', title: 'Two ways to end with /ul/.', pic: '/pics/eagle-at-nest-in-tree.webp', alt: 'An eagle at its big nest of sticks, high in a tree',
+ pair: [ { text: 'An <b>eagle</b> built a nest.', pic: '/pics/ws-w-eagle.webp', alt: 'An eagle in its nest on a cliff' },
+         { text: 'Abba filled the <b>barrel</b>.', pic: '/pics/ws-w-barrel.webp', alt: 'A wooden rain barrel' } ],
+ point: 'Eagle ends with a consonant + le. Barrel ends with el. Both say /ul/, so learn each one.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The ___ built a nest high up.</p>', opts: ['eagel', 'eagle'], right: 1, n: 'gle',
  why: 'ea · gle: the last part is <b>gle</b>.', pay: 'eagle!' },
 teach: [
