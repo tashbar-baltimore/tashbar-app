@@ -10,7 +10,7 @@
   function dig(n) { n = Number(n); return [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10]; }
   var PLACE = ['hundreds', 'tens', 'ones'], ONE = ['hundred', 'ten', 'one'], WORTH = [100, 10, 1];
   var PIECE = ['slab', 'beam', 'block'], PIECES = ['slabs', 'beams', 'blocks'];
-  var OPS = { B1: 'build', B2: 'place', B3: 'which', B4: 'has', E1: 'stretch', E2: 'part', E3: 'join', C1: 'cmp', C2: 'order', J1: 'jump', J2: 'jump', J3: 'jump', J4: 'hop' };
+  var OPS = { A1: 'jump', A2: 'build', A3: 'place', A4: 'stretch', A5: 'join', B1: 'build', B2: 'place', B3: 'which', B4: 'has', E1: 'stretch', E2: 'part', E3: 'join', C1: 'cmp', C2: 'order', J1: 'jump', J2: 'jump', J3: 'jump', J4: 'hop' };
   function opOf(lv) { return OPS[lv] || ''; }
   /* numbers in words, for the voice ("nine hundred eighty-seven") */
   var U1 = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
@@ -98,18 +98,27 @@
     jump: [['Which piece moves? Block 1, beam 10, slab 100.', 'More: put one on. Less: take one off.', 'Ten blocks make one beam.', 'One beam breaks into ten blocks.'], '463 + 10 = 473. 295 + 10 = 305.'],
     hop: [['Find the digit that changed.', 'Its place says the piece: block, beam, slab.', 'Bigger? Put one on. Smaller? Take one off.'], '624 into 524: take off one slab. -100.']
   };
-  function howTo(it) { var h = HOW[opOf(it.lv)] || HOW.build; return { steps: h[0], example: h[1] }; }
+  var HOW1 = {   /* Level 1 (The Little Yard, numbers up to 120): beams and blocks first */
+    jump: [['One more: put on one block.', 'Ten more: put on one beam.', 'Ten blocks make one beam.'], '19 + 1 = 20. 40 + 10 = 50.'],
+    build: [['Tens digit: load that many beams.', 'Ones digit: that many blocks.', 'Then send the load.'], 'Build 47: 4 beams, 7 blocks.'],
+    place: [['Tens first: that many beams.', 'Then ones: that many blocks.', 'No ones? No blocks.'], '3 tens and 5 ones is 35.'],
+    stretch: [['A beam is 10. 4 beams: type 40.', 'Blocks are ones. 7 blocks: type 7.'], '47 = 40 + 7.'],
+    join: [['30 means 3 beams.', '6 means 6 blocks.', 'Then send the load.'], '30 + 6 = 36.']
+  };
+  function howTo(it) { var h = (/^A/.test(it.lv) && HOW1[opOf(it.lv)]) || HOW[opOf(it.lv)] || HOW.build, st = h[0];
+    if (it.lv === 'A1' && Math.abs(Number(it.d[1])) === 10) st = [st[1], st[0], st[2]];   /* Remember names the piece this order moves */
+    return { steps: st, example: h[1] }; }
   function loadSvg(n, mark) {
-    var d = dig(n), x = 4, s = '', u = 6, g = 1, i, j, k;
+    var d = dig(n), x = n < 100 ? 34 : 4, s = '', u = 6, g = 1, i, j, k;   /* below 100 the tens label needs room on the left */
     function sq(x0, y0, col) { return '<rect x="' + x0 + '" y="' + y0 + '" width="' + (u - g) + '" height="' + (u - g) + '" fill="' + col + '"/>'; }
     var cols = ['#e7c27d', '#efd6a0', '#f4e4bf'], edge = ['#8a5a1e', '#8a5a1e', '#8a5a1e'], top = 6, H = 10 * u, groups = [];
     for (i = 0; i < d[0]; i++) { var t = ''; for (j = 0; j < 10; j++) for (k = 0; k < 10; k++) t += sq(x + k * u, top + j * u, cols[0]); s += '<g>' + t + '<rect x="' + x + '" y="' + top + '" width="' + (10 * u - g) + '" height="' + (H - g) + '" fill="none" stroke="' + edge[0] + '" stroke-width="1.2"/></g>'; x += 10 * u + 4; }
-    groups.push([4, x]); var x1 = x + (d[0] ? 6 : 0); x = x1;
+    groups.push([n < 100 ? 34 : 4, x]); var x1 = x + (d[0] ? 6 : 0); x = x1;
     for (i = 0; i < d[1]; i++) { var b = ''; for (j = 0; j < 10; j++) b += sq(x, top + j * u, cols[1]); s += b + '<rect x="' + x + '" y="' + top + '" width="' + (u - g) + '" height="' + (H - g) + '" fill="none" stroke="' + edge[1] + '" stroke-width="1.2"/>'; x += u + 3; }
     groups.push([x1, x]); var x2 = x + (d[1] ? 6 : 0); x = x2;
     for (i = 0; i < d[2]; i++) { s += sq(x, top + H - u, cols[2]) + '<rect x="' + x + '" y="' + (top + H - u) + '" width="' + (u - g) + '" height="' + (u - g) + '" fill="none" stroke="' + edge[2] + '" stroke-width="1.2"/>'; x += u + 3; }
     groups.push([x2, x]); var w = Math.max(x + 34, 120), lab = '';
-    [0, 1, 2].forEach(function (p) { var gx = groups[p], cx = d[p] ? (gx[0] + gx[1]) / 2 : gx[0] + 8, on = mark && mark.indexOf(p) >= 0;
+    [0, 1, 2].forEach(function (p) { if (p === 0 && n < 100) return; var gx = groups[p], cx = d[p] ? (gx[0] + gx[1]) / 2 : gx[0] + 8, on = mark && mark.indexOf(p) >= 0;
       lab += '<text x="' + cx + '" y="' + (top + H + 15 + (p === 1 ? 17 : 0)) + '" text-anchor="middle" font-size="15" font-weight="' + (on ? 800 : 600) + '" fill="' + (on ? '#b3460c' : '#3a2a14') + '">' + d[p] + ' ' + (d[p] === 1 ? ONE[p] : PLACE[p]) + '</text>'; });
     return '<svg class="tly-why" viewBox="0 0 ' + w + ' ' + (top + H + 40) + '" width="' + Math.min(360, w * 1.15) + '" role="img" aria-label="' + esc(n + ': ' + placeWords(d)) + '">' + s + lab + '</svg>';
   }

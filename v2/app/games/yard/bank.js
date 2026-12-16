@@ -125,6 +125,28 @@ var GC_GAMES = {};
   };
 })();
 /* ===== end of 1.0 code ===== */
+/* 2.0 (2026-12-16, seat 2G): chapter c0, The Little Yard: the Level 1 rungs the Level 1 math lessons open (g1-math count20, tens1-4, addt, pv1).
+   Each level is played with one of 1.0's own kinds and judged by 1.0's own rule for that kind (AS: the 1.0 level whose answer rule it uses),
+   on numbers up to 120. No new answer rule is written here. */
+(function (Y) {
+  function range(a, b) { var o = []; for (var i = a; i <= b; i++) o.push(i); return o; }
+  var NUM = 'MATH.NUM.L02.01', PV = 'MATH.PV.L02.01', ADD = 'MATH.OPS.L02.10';
+  var C0 = [
+    { id: 'A1', ch: 'c0', op: 'jump', as: 'J1', skill: NUM, name: 'Count On: one more, ten more', items: function () {   /* 1 more up to 120; 10 more on whole tens and on numbers to 100 */
+      var o = []; range(1, 119).forEach(function (n) { o.push([n, 1]); }); range(1, 10).forEach(function (t) { o.push([t * 10, 10]); }); range(11, 89).forEach(function (n) { if (n % 10) o.push([n, 10]); }); return o; } },
+    { id: 'A2', ch: 'c0', op: 'build', as: 'B1', skill: PV, name: 'Tens and Ones: build the number', items: function () { var o = []; range(10, 99).forEach(function (n) { o.push([n]); if (n % 3 === 0) o.push([n, 1]); }); return o; } },
+    { id: 'A3', ch: 'c0', op: 'place', as: 'B2', skill: PV, name: 'Tens and Ones: load the words', items: function () { var o = []; range(1, 9).forEach(function (t) { range(0, 9).forEach(function (u) { o.push([0, t, u, 1]); }); }); return o; } },
+    { id: 'A4', ch: 'c0', op: 'stretch', as: 'E1', skill: PV, name: 'Tens and Ones: stretch it', items: function () { return range(11, 99).filter(function (n) { return n % 10; }).map(function (n) { return [n]; }); } },
+    { id: 'A5', ch: 'c0', op: 'join', as: 'E3', skill: ADD, name: 'Add Tens and Ones', items: function () { var o = []; range(1, 9).forEach(function (t) { range(1, 9).forEach(function (u) { o.push([0, t, u]); }); }); return o; } }
+  ];
+  var AS = {}; C0.forEach(function (l) { AS[l.id] = l.as; });
+  Array.prototype.unshift.apply(Y.levels, C0);
+  Y.chapters.unshift({ id: 'c0', name: 'The Little Yard' });
+  var ans = Y.answer, shw = Y.show;
+  Y.answer = function (lv, d) { return ans(AS[lv] || lv, d); };
+  Y.show = function (lv, d) { return shw(AS[lv] || lv, d); };
+  Y.masters[NUM] = ['A1']; Y.masters[PV] = ['A2', 'A3', 'A4']; Y.masters[ADD] = ['A5'];
+})(GC_GAMES.yard);
 var Y = GC_GAMES.yard, BY = {}, ITEMS = {};
 Y.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
 function items(id) { return ITEMS[id] || (ITEMS[id] = BY[id].items()); }
