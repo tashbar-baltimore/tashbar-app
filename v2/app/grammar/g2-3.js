@@ -34,7 +34,7 @@ GRU({
   we: [
     So('Command or exclamation? Sort.', CE, [['Close the door', 0], ['What a storm', 1], ['Get the towels', 0], ['How cold it is', 1]], 'Commands: <b>Close the door. Get the towels.</b> Feelings: <b>What a storm! How cold it is!</b>', { hint: 'Does it tell you to do something?' }),
     W('Which end mark? Who\'s right?', 'Hang up your wet coat ___', ['Dovid', 'a period'], ['Avi', 'a question mark'], 0, 'It tells you to do something. It does not ask. A command: <b>Hang up your wet coat.</b>', { hint: 'Does it ask, or tell you to do?', pay: 'Dovid knows a command!' }),
-    F('Tap the two commands.', ['Eli, come inside.', 'It is so cold.', 'Bring the chairs.', 'We will eat soon.'], ['Eli, come inside.', 'Bring the chairs.'], 'Commands tell someone to do: <b>come inside, bring the chairs</b>.', { hint: 'Who must do something?' }),
+    F('Tap every command.', ['Eli, come inside.', 'It is so cold.', 'Bring the chairs.', 'We will eat soon.', 'Is the sukkah dry?', 'Wipe the table.'], ['Eli, come inside.', 'Bring the chairs.', 'Wipe the table.'], 'Commands tell someone to do: <b>come inside, bring the chairs, wipe the table</b>.', { hint: 'Who must do something?' }),
     B('Please bring the soup.', 'Make a command. Build it.', 'Start with please or the action: <b>Please bring the soup.</b>', ['?'], { hint: 'Who brings it? You! Start with please.' })
   ],
   levels: ['Level 1: which kind?', 'Level 2: the end mark', 'Level 3: write them'],
@@ -52,7 +52,7 @@ GRU({
     P('Which end mark?', 'Are the chairs dry ___', EM, 1, '<b>Are</b> is at the front. It asks.'),
     P('Which end mark?', 'How happy Zeidy is ___', EM, 2, 'A strong feeling: <b>How happy Zeidy is!</b>'),
     P('Which end mark?', 'Abba hung a lamp ___', EM, 0, 'It tells something. A period.'),
-    W('Which end mark? Who\'s right?', 'Oh no, my kippah is wet ___', ['Chaim', 'an exclamation mark'], ['Naftali', 'a question mark'], 0, '<b>Oh no</b> shows a strong feeling. An exclamation mark.')
+    W('Which end mark? Who\'s right?', 'Oh no, my kippah is wet ___', ['Chaim', 'An exclamation mark. Oh no is a big feeling.'], ['Naftali', 'A question mark. He asks something.'], 0, '<b>Oh no</b> shows a strong feeling. An exclamation mark.', { c: ['Dovid', 'An exclamation mark. It tells you to do it.'] })
   ],
   L3: [
     B('Wipe the wet chairs.', 'Build the command.', 'The action comes first: <b>Wipe the wet chairs.</b>', ['?'], { show: '<p class="spsent">Tell Eli to wipe the chairs.</p>' }),
@@ -74,7 +74,7 @@ GRU({
   oops: { who: 'Naftali', say: 'Naftali says this has no naming part. Is he right?', wrote: 'Naftali read: <b>Sit down.</b>',
     opts: ['No. The naming part is a hidden you.', 'Yes. It is a fragment.', 'Yes. It needs a question mark.'], right: 0,
     why: '<b>Sit down.</b> means <b>You</b> sit down. A command hides its naming part.', pay: 'The hidden you!',
-    fix: F('Tap the two commands.', ['Sit down.', 'The soup.', 'Eat slowly.', 'In the sukkah.'], ['Sit down.', 'Eat slowly.'], 'Commands: <b>Sit down. Eat slowly.</b> The others are fragments.') },
+    fix: F('Tap every command.', ['Sit down.', 'The soup.', 'Eat slowly.', 'In the sukkah.', 'Abba is here.', 'Pass the salt.'], ['Sit down.', 'Eat slowly.', 'Pass the salt.'], 'Commands: <b>Sit down. Eat slowly. Pass the salt.</b> The others do not tell you to do something.') },
   mixed: [
     P('Which one asks?', '', ['The boots are wet', 'Are the boots wet', 'Wipe the boots'], 1, '<b>Are</b> moved to the front. It asks.'),
     B('Can Zeidy come in?', 'Turn it into a question.', 'Move <b>can</b> to the front: <b>Can Zeidy come in?</b>', ['.'], { show: '<p class="spsent">Statement: Zeidy can come in.</p>' }),
@@ -89,8 +89,8 @@ GRU({
     P('Which end mark?', 'How wet we got ___', EM, 2, 'A strong feeling: <b>How wet we got!</b>'),
     B('Dry your hands.', 'Build the command.', 'The action comes first: <b>Dry your hands.</b>', ['?'], { show: '<p class="spsent">Tell Eli to dry his hands.</p>' }),
     B('What a big puddle!', 'Build the exclamation.', 'Strong feeling: <b>What a big puddle!</b>', ['?'], { show: '<p class="spsent">Show surprise at the puddle.</p>' }),
-    F('Tap the two commands.', ['Take your boots off.', 'The boots are wet.', 'Hang your coat up.', 'Is it still raining?'], ['Take your boots off.', 'Hang your coat up.'], 'Commands: <b>Take your boots off. Hang your coat up.</b>'),
-    W('Which end mark? Who\'s right?', 'Oh, what a mess ___', ['Shmuli', 'a period'], ['Eli', 'an exclamation mark'], 1, 'A strong feeling. An exclamation mark.'),
+    F('Tap every command.', ['Take your boots off.', 'The boots are wet.', 'Hang your coat up.', 'Is it still raining?', 'Shut the door.', 'We are home.'], ['Take your boots off.', 'Hang your coat up.', 'Shut the door.'], 'Commands: <b>Take your boots off. Hang your coat up. Shut the door.</b>'),
+    W('Which end mark? Who\'s right?', 'Oh, what a mess ___', ['Shmuli', 'A period. It just tells.'], ['Eli', 'An exclamation mark. What a mess is a big feeling.'], 1, 'A strong feeling. An exclamation mark.', { c: ['Avi', 'An exclamation mark. It tells you to do it.'] }),
     P('What kind of sentence is it?', '<b>Is the door shut?</b>', K4, 1, '<b>Is</b> is at the front. It asks.'),
     P('Which end mark?', 'Did you see the lightning ___', EM, 1, '<b>Did</b> starts a question.'),
     So('Command or exclamation? Sort.', CE, [['Open the door', 0], ['Oh no, it broke', 1], ['Sweep the floor', 0], ['What a surprise', 1]], 'Commands: <b>Open the door. Sweep the floor.</b>')

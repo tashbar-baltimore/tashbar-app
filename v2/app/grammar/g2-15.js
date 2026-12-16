@@ -88,7 +88,7 @@ GRU({
     F('Tap every verb that fits.', ['rolls', 'roll', 'push', 'pushes', 'kicks', 'kick'], ['roll', 'push', 'kick'], 'With <b>we</b>: no -s. <b>roll, push, kick</b>.', { show: S('We ___ a big ball. (now)') }),
     F('Tap every verb that fits.', ['dig', 'digs', 'hops', 'hop', 'nap', 'naps'], ['digs', 'hops', 'naps'], 'One bunny: the verb gets -s. <b>digs, hops, naps</b>.', { show: S('Hop ___ in the snow. (now)') }),
     B('Eli points at the snowman.', 'Build it. Pick the right verb.', 'One boy, now: <b>points</b>.', ['point'], { show: S('Eli ___ at the snowman. (now)') }),
-    W('Who\'s right?', 'I ___ my hat. (now)', ['Dovid', 'I finds my hat.'], ['Avi', 'I find my hat.'], 1, 'With <b>I</b>: no -s. <b>I find my hat.</b>'),
+    W('Who\'s right?', 'I ___ my hat. (now)', ['Dovid', 'I finds my hat.'], ['Avi', 'I find my hat.'], 1, 'With <b>I</b>: no -s. <b>I find my hat.</b>', { c: ['Naftali', 'I findes my hat.'] }),
     F('Who fits? Tap every one.', ['the boys', 'Hop', 'we', 'Eli', 'I', 'Abba'], ['the boys', 'we', 'I'], '<b>Eat</b> has no -s: more than one, or I, or you. <b>the boys, we, I</b>.', { show: S('___ eat the plums. (now)') }),
     B('The boys shiver.', 'Build it. Pick the right verb.', 'More than one: no -s. <b>shiver</b>.', ['shivers'], { show: S('The boys ___. (now)') }),
     F('Tap every verb that fits.', ['want', 'wants', 'eats', 'eat', 'get', 'gets'], ['want', 'eat', 'get'], 'With <b>you</b>: no -s. <b>want, eat, get</b>.', { show: S('You ___ the plum. (now)') }),

@@ -45,7 +45,7 @@ GRU({
     So('Which need a mark? Sort.', OM, [['a boys coat', 0], ['the bowls', 1], ['the cats bowl', 0], ['Chaim sees six cups', 1]], "Owners: <b>a boy's coat, the cat's bowl</b>. More than one: <b>bowls, cups</b>."),
     T('Hops carrots are in the cats bowl.', ['Hops', 'cats'], "Tap every owner. Each needs 's.", "The carrots belong to Hop. The bowl belongs to the cat: <b>Hop's</b>, <b>cat's</b>. <b>carrots</b> is just more than one."),
     T('The bakers eggs and Avis plums are on the table.', ['bakers', 'Avis'], "Tap every owner. Each needs 's.", "The eggs belong to the baker, the plums to Avi: <b>baker's</b>, <b>Avi's</b>. <b>eggs</b> and <b>plums</b> are just more than one."),
-    T('The boys ate buns and the cooks cakes.', ['cooks'], "Tap every owner. Each needs 's.", "The cakes belong to the cook: <b>cook's</b>. <b>boys</b>, <b>buns</b> and <b>cakes</b> are just more than one. <b>cakes</b> and <b>buns</b> are just more than one."),
+    T('The boys ate buns and the cooks cakes.', ['cooks'], "Tap every owner. Each needs 's.", "The cakes belong to the cook: <b>cook's</b>. <b>boys</b>, <b>buns</b> and <b>cakes</b> are just more than one."),
     T('The boys ate Abbas peaches and the cooks pears.', ['Abbas', 'cooks'], "Tap every owner. Each needs 's.", "The peaches belong to Abba, the pears to the cook: <b>Abba's</b>, <b>cook's</b>. <b>boys</b>, <b>peaches</b> and <b>pears</b> are just more than one.")
   ],
   L2: [
@@ -88,7 +88,7 @@ GRU({
     P('Which is right?', 'The book belongs to the rebbe.', ['the rebbes book', "the rebbe's book", "the rebbe book's"], 1, "Owner + 's: <b>the rebbe's book</b>."),
     T('The bakers hat fell on Chaims bags.', ['bakers', 'Chaims'], 'Tap the two words that need a mark.', "Owners: <b>the baker's</b> hat, <b>Chaim's</b> bags. <b>bags</b> is just more than one."),
     P('Which word needs a mark?', '<b>The cooks cups are red.</b>', ['cooks', 'cups', 'red'], 0, "The cups belong to the cook: <b>cook's</b>. <b>cups</b> is just more than one."),
-    W('Two of them. Who\'s right?', 'Abba baked two ___.', ['Dovid', "cake's"], ['Eli', 'cakes'], 1, 'More than one, no owner: <b>cakes</b>. No mark.'),
+    W('Two of them. Who\'s right?', 'Abba baked two ___.', ['Dovid', "cake's"], ['Eli', 'cakes'], 1, 'More than one, no owner: <b>cakes</b>. No mark.', { c: ['Avi', 'cake'] }),
     B("We ate Zeidy's cake.", 'Build it. Pick the right tile.', "The cake belongs to Zeidy: <b>Zeidy's</b>.", ['Zeidys'], { show: S('We ate ___ cake. (It belongs to Zeidy.)') }),
     T('Avi and Chaim ate the cooks eggs.', ['cooks'], "Tap every owner. Each needs 's.", "The eggs belong to the cook: <b>cook's</b>. <b>eggs</b> is just more than one."),
     T('Avis hat is on Zeidys chair.', ['Avis', 'Zeidys'], "Tap every owner. Each needs 's.", "The hat belongs to Avi, the chair to Zeidy: <b>Avi's</b>, <b>Zeidy's</b>."),
