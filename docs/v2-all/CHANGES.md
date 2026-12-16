@@ -108,3 +108,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Word Study maker (`ws-unit.js`): a sort pile named by letters can hide them on the cards (group `blank`: "ki?en", tap to hear), so a boy sorts from memory, not by looks; a word said two ways gets a short cue ("lead (the metal)"). Used in Levels 4-5 (1L2); Level 2 units unchanged until 1L turns it on.
 - Level 1 Math: count back 1, 2 or 3; tell time to the hour and half hour; make a ten to add: all three pass review and meet every rule (three small word fixes asked of 2L0: the toast time, the clock buttons' names, the make-a-ten rule line).
 - The Builders' Yard has a Level 1 chapter, The Little Yard (count on by 1 and 10, tens and ones, add tens and ones): the Level 1 place-value lessons now open it instead of "Coming soon" (waits on its review, YARD-2). Real people in the Yard still wait on art order GAME-E5-2.
+- WS-G1-C passed review (REV3): Level 1 Word Study ws11-15, long vowels and ar/or, 0 wrong answers.
+- Small notes left: the long-e hook marks the word 'bell'; the ar/or sort never sorts or.
