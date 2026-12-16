@@ -25,7 +25,7 @@ GRU({
     pic: '/pics/core-c45-b4-ch6-tape.webp', alt: 'Two boys tape the key back under the box in the attic',
     pair: [{ text: '<b>Yehuda tapes</b> the key.' }, { text: '<b>The boys tape</b> the key.' }], point: 'One boy: the verb gets -s. More than one: no -s.',
     lines: ['<b>Yehuda tapes</b> the key. One boy: the verb gets -s.', '<b>The boys tape</b> the key. More than one: no -s.', 'Today: make the verb <b>match</b> the subject.'] },
-  hookb: P('When does it happen?', '<b>Zeidy will tell the story.</b>', ['Past', 'Present', 'Future'], 2, '<b>Will tell</b>: not yet. Future.', { keep: true, pay: 'Future!' }),
+  hookb: P('Which verb fits?', '<b>The boys ___ the key.</b>', ['tapes', 'tape', 'tapies'], 1, 'Many boys: no -s. <b>The boys tape</b>.', { pay: 'Tape!' }),
   warm: [
     P(FITV, '<b>Yesterday, Nosson ___ the box.</b>', ['opens', 'opened', 'will open'], 1, 'Yesterday: the past. <b>Opened</b>.'),
     P('Which word is the action verb?', '<b>Binyamin remembered the neighborhood.</b>', ['Binyamin', 'remembered', 'neighborhood'], 1, 'He did it in his mind: <b>remembered</b>.')
@@ -45,7 +45,7 @@ GRU({
     P(FITV, '<b>Avrumi ___ a map.</b>', ['draw', 'draws', 'drawed'], 1, 'One boy: <b>draws</b>.', { hint: 'One boy or more?' }),
     F('Tap every subject that goes with <b>looks</b>.', ['Zeidy', 'the boys', 'the crew', 'Dovid and Avrumi', 'Nosson'], ['Zeidy', 'the crew', 'Nosson'], 'One: <b>Zeidy, Nosson</b>, and <b>the crew</b> (one group). <b>The boys</b> and <b>Dovid and Avrumi</b> look.', { hint: 'Looks is for one.' }),
     B('The boys look at the map.', MATCHB, 'Many boys: no -s. <b>Look</b>.', ['looks'], { show: S('The boys ___ at the map. (look)'), hint: 'One boy or more?' }),
-    W('Who is right?', '<b>The crew ___ the boat.</b>', ['Binyamin', 'fix'], ['Dovid', 'fixes'], 1, 'A crew is one group: <b>fixes</b>.', { pay: 'Dovid got it!' })
+    W('Who is right?', '<b>The crew ___ the boat.</b>', ['Binyamin', 'fix'], ['Dovid', 'fixes'], 1, 'A crew is one group: <b>fixes</b>.', { c: ['Yehuda', 'fixs'], pay: 'Dovid got it!' })
   ],
   levels: ['Level 1: pick the match', 'Level 2: find the wrong verb', 'Level 3: build it right'],
   L1: [
@@ -62,7 +62,7 @@ GRU({
     T('Yehuda and Avrumi draws a map and labels it.', ['draws', 'labels'], TW, 'Two boys joined by and: <b>draw</b> and <b>label</b>.'),
     T('The crew fix the old boat and paint it.', ['fix', 'paint'], TW, 'A crew is one group: <b>fixes</b> and <b>paints</b>.'),
     T('Nosson watch the door and wait.', ['watch', 'wait'], TW, 'One boy: <b>watches</b> and <b>waits</b>. Watch ends in ch: add -es.'),
-    W('Who is right?', '<b>We ___ the attic.</b>', ['Tzvi Hirsch', 'clean'], ['Nosson', 'cleans'], 0, '<b>We</b> gets no -s: <b>we clean</b>.')
+    W('Who is right?', '<b>We ___ the attic.</b>', ['Tzvi Hirsch', 'clean'], ['Nosson', 'cleans'], 0, '<b>We</b> gets no -s: <b>we clean</b>.', { c: ['Dovid', 'cleanes'] })
   ],
   L3: [
     B('Zeidy tells the story.', MATCHB, 'One person: <b>tells</b>.', ['tell'], { show: S('Zeidy ___ the story. (tell)') }),
@@ -95,13 +95,13 @@ GRU({
     T('The boys carries the lamp and walks home.', ['carries', 'walks'], TW, 'Many boys: no -s. <b>The boys carry</b> and <b>walk</b>.'),
     F('Tap every subject that goes with <b>sings</b>.', ['Zeidy', 'the boys', 'the class', 'we', 'Avrumi'], ['Zeidy', 'the class', 'Avrumi'], 'One: <b>Zeidy, Avrumi</b>, and <b>the class</b> (one group).'),
     B('Yehuda and Dovid tape the key.', MATCHB, 'Two boys joined by and: <b>tape</b>.', ['tapes'], { show: S('Yehuda and Dovid ___ the key. (tape)') }),
-    W('Who is right?', '<b>The team ___ fast.</b>', ['Yehuda', 'runs'], ['Binyamin', 'run'], 0, 'A team is one group: <b>runs</b>.'),
+    W('Who is right?', '<b>The team ___ fast.</b>', ['Yehuda', 'runs'], ['Binyamin', 'run'], 0, 'A team is one group: <b>runs</b>.', { c: ['Nosson', 'runes'] }),
     P(FITV, '<b>We ___ the photo.</b>', ['studies', 'study', 'studys'], 1, '<b>We</b> gets no -s: <b>study</b>.'),
     T('Avrumi draw a star and color it.', ['draw', 'color'], TW, 'One boy: <b>Avrumi draws</b> and <b>colors</b>.'),
     P(FITV, '<b>Zeidy and Yehuda ___ the box.</b>', ['open', 'opens', 'openes'], 0, 'Two people joined by and: <b>open</b>.'),
     F('Tap every subject that goes with <b>walk</b>.', ['the boys', 'Dovid', 'they', 'Nosson and Avrumi', 'the crew'], ['the boys', 'they', 'Nosson and Avrumi'], 'No -s: <b>the boys, they, Nosson and Avrumi</b>. One: <b>Dovid, the crew</b>.'),
     B('The family eats together.', MATCHB, 'A family is one group: <b>eats</b>.', ['eat'], { show: S('The family ___ together. (eat)') }),
-    W('Who is right?', '<b>Dovid ___ the lamp.</b>', ['Nosson', 'fixes'], ['Tzvi Hirsch', 'fixs'], 0, 'Fix ends in x: add -es. <b>Fixes</b>.'),
+    W('Who is right?', '<b>Dovid ___ the lamp.</b>', ['Nosson', 'fixes'], ['Tzvi Hirsch', 'fixs'], 0, 'Fix ends in x: add -es. <b>Fixes</b>.', { c: ['Yehuda', 'fix'] }),
     T('Yehuda and Nosson waits at the door and knocks.', ['waits', 'knocks'], TW, 'Two boys joined by and: <b>wait</b> and <b>knock</b>.')
   ],
   done: { say: 'I can make the verb match!', pic: '/pics/core-c45-b4-ch4-archive.webp', alt: 'The archivist opens a water-stained old book for the boys',

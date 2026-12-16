@@ -10,6 +10,8 @@
    /pics/game-tex-plaster.webp /pics/game-tex-rooftile.webp /pics/game-tex-water.webp /pics/game-tex-goldstone.webp
    /pics/ycb-cloud-1.webp /pics/ycb-cloud-2.webp /pics/ycb-cloud-3.webp /pics/ycb-cloud-4.webp /pics/game-cloudsea-1.webp /pics/game-cloudsea-2.webp
    /pics/game-falls-2.webp /pics/game-tex-brick.webp
+   /pics/game-tex-skin.webp /pics/game-tex-hair.webp /pics/game-tex-beard.webp /pics/game-tex-cloth-white.webp /pics/game-tex-cloth-dark.webp
+   /pics/game-tex-wool-black.webp /pics/game-tex-leather.webp /pics/game-face-boy.webp /pics/game-face-guide.webp
    /models/game-pine-2.glb /models/game-peak-snow-2.glb /models/game-lantern-2.glb
    /models/game-house-2.glb /models/game-gate-2.glb /models/game-crystal.glb /models/game-eagle.glb /models/game-rock-2.glb */
 import * as THREE from '../../lib/three.module.min.js';
@@ -145,51 +147,58 @@ export async function createSky(canvas) {
   /* the boy, Reb Ezra the bridge master, and the villagers who follow the road */
   /* ---------- the people: rounded, painted-toy figures with faces, built here and moved by a rig (walk, think, cheer, oops, shrug, point).
      Every figure faces +z; parts: body (the hips), head, armL/armR (shoulders), legL/legR (hips) ---------- */
-  /* PAINT: what is painted on the people. Stand-ins until order GAMES-SKY-2 arrives (docs/art-orders/GAMES-SKY-2.md): the plaster
-     texture tinted by each colour gives a soft painted grain, so no figure part is a plain colour (art bible, Look A, rule 2). */
-  const PAINT = { cloth: 'plaster' };
-  const SM = {}; const sm = (c, r) => SM[c + ':' + (r || 0.7)] || (SM[c + ':' + (r || 0.7)] = new THREE.MeshStandardMaterial({ color: c, map: T(PAINT.cloth, 1, 1), roughness: r || 0.7 }));
-  const SKIN = 0xf1c6a2, SKIN2 = 0xe7b08a;
-  const cap = (r, l, c) => mesh(new THREE.CapsuleGeometry(r, l, 6, 12), sm(c));
-  const ball = (r, c, w, h) => mesh(new THREE.SphereGeometry(r, 20, 14, 0, w || Math.PI * 2, 0, h || Math.PI), sm(c));
-  function face(head, R, o) {   /* eyes with a shine, brows, a nose, cheeks, a smile (and an open "oh!" mouth for a fall) */
-    const f = new THREE.Group(); head.add(f);
-    [-1, 1].forEach(s => { const e = ball(R * 0.13, 0x1d1a1a); e.scale.set(0.85, 1.15, 0.6); e.position.set(s * R * 0.36, R * 0.1, R * 0.9); f.add(e);
-      const hl = mesh(new THREE.SphereGeometry(R * 0.045, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff })); hl.position.set(s * R * 0.36 + R * 0.04, R * 0.16, R * 0.98); f.add(hl);
-      const br = mesh(new THREE.BoxGeometry(R * 0.26, R * 0.05, R * 0.05), sm(o.hair || 0x3a2416)); br.position.set(s * R * 0.37, R * 0.36, R * 0.9); br.rotation.z = -s * 0.12; f.add(br); f.userData['br' + s] = br;
-      const ck = mesh(new THREE.CircleGeometry(R * 0.13, 14), new THREE.MeshBasicMaterial({ color: 0xf08a7a, transparent: true, opacity: 0.45, depthWrite: false })); ck.position.set(s * R * 0.55, -R * 0.12, R * 0.84); ck.rotation.y = s * 0.55; f.add(ck); });
-    const no = ball(R * 0.1, SKIN2); no.position.set(0, -R * 0.05, R * 1.0); f.add(no);
-    const sm1 = mesh(new THREE.TorusGeometry(R * 0.2, R * 0.035, 6, 16, Math.PI), sm(0x7a2f28)); sm1.rotation.z = Math.PI; sm1.position.set(0, -R * 0.22, R * 0.93); f.add(sm1);
-    const oh = ball(R * 0.1, 0x5a1f1a); oh.scale.set(1, 1.3, 0.5); oh.position.set(0, -R * 0.33, R * 0.92); oh.visible = false; f.add(oh);
-    return { smile: sm1, oh, f };
+  /* PAINT: what is painted on the people, from order GAMES-SKY-2 (art/CATALOG.md): cloth, wool, skin, hair, beard and leather
+     textures, each tinted by the part's colour (art bible, Look A, rule 2: the shape is built here, what he sees on it is painted) */
+  const PAINT = { cloth: 'cloth-white', pants: 'cloth-dark', coat: 'wool-black', skin: 'skin', hair: 'hair', beard: 'beard', shoes: 'leather', plain: 'plaster' };
+  const SM = {}; const sm = (c, r, kind) => { const key = c + ':' + (r || 0.7) + ':' + (kind || 'cloth');
+    return SM[key] || (SM[key] = new THREE.MeshStandardMaterial({ color: c, map: T(PAINT[kind || 'cloth'], 1, 1), roughness: r || 0.7 })); };
+  /* a light colour for the dark textures (trousers, kippahs) so the tint keeps its brightness */
+  const lift = (c, k) => new THREE.Color(c).lerp(new THREE.Color(0xffffff), k).getHex();
+  const light = c => { const x = new THREE.Color(c); return x.r * 0.3 + x.g * 0.59 + x.b * 0.11 > 0.45; };
+  const SKIN = 0xffffff, SKIN2 = 0xf3e2d6;
+  const cap = (r, l, c, kind) => mesh(new THREE.CapsuleGeometry(r, l, 6, 12), sm(c, 0.7, kind));
+  const ball = (r, c, w, h, kind) => mesh(new THREE.SphereGeometry(r, 20, 14, 0, w || Math.PI * 2, 0, h || Math.PI), sm(c, 0.7, kind));
+  /* the face: a painted face sheet from order GAMES-SKY-2 (three faces side by side) laid on the front of the head; the mood picks the third.
+     Boy: happy, thinking, "oh!". Guide: warm smile, eager, proud. */
+  const FACES = {};
+  function face(head, R, o) {
+    const file = '/pics/game-face-' + (o.hat ? 'guide' : 'boy') + '.webp';
+    const t = TL.load(file); t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(1 / 3, 1); FACES[file] = (FACES[file] || 0) + 1;   /* one texture per figure (its own third); the browser loads the file once */
+    const w = 1.05, g = new THREE.SphereGeometry(R * 1.012, 20, 14, Math.PI / 2 - w / 2, w, 1.08, 1.03);
+    const m = mesh(g, new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: 0.08, roughness: 0.75, depthWrite: false }));
+    m.castShadow = false; m.renderOrder = 2; head.add(m);
+    const smile = new THREE.Object3D(), oh = new THREE.Object3D();   /* kept for the rig: visible flags pick the face */
+    let cur = -1; const pick = mood => { const i = o.hat ? (mood === 'point' ? 1 : mood === 'cheer' ? 2 : 0)
+      : (mood === 'oops' ? 2 : mood === 'think' || mood === 'shrug' ? 1 : 0); if (i !== cur) { cur = i; t.offset.x = i / 3; } };
+    pick('idle'); return { smile, oh, f: m, pick };
   }
   function person(o) {
     const H = o.h || 1.5, k = H / 1.5, root = new THREE.Group(), body = new THREE.Group(); root.add(body);
     const hip = 0.52 * k; body.position.y = hip;
     const legL = new THREE.Group(), legR = new THREE.Group();
     [[legL, 1], [legR, -1]].forEach(([g, s]) => { g.position.set(s * 0.085 * k, 0, 0); body.add(g);
-      const l = cap(0.075 * k, 0.3 * k, o.pants); l.position.y = -0.22 * k; g.add(l);
-      const sh = ball(0.085 * k, o.shoes || 0x2b211c); sh.scale.set(1, 0.6, 1.5); sh.position.set(0, -0.47 * k, 0.04 * k); g.add(sh); });
+      const l = cap(0.075 * k, 0.3 * k, lift(o.pants, 0.55), 'pants'); l.position.y = -0.22 * k; g.add(l);
+      const sh = ball(0.085 * k, o.shoes || 0xc8a890, 0, 0, 'shoes'); sh.scale.set(1, 0.6, 1.5); sh.position.set(0, -0.47 * k, 0.04 * k); g.add(sh); });
     const coat = o.coat;
-    const tor = coat ? mesh(new THREE.CylinderGeometry(0.17 * k, 0.27 * k, 0.72 * k, 18), sm(coat, 0.8)) : cap(0.17 * k, 0.2 * k, o.shirt);
+    const tor = coat ? mesh(new THREE.CylinderGeometry(0.17 * k, 0.27 * k, 0.72 * k, 18), sm(lift(coat, 0.75), 0.85, 'coat')) : cap(0.17 * k, 0.2 * k, o.shirt);
     tor.position.y = coat ? 0.18 * k : 0.22 * k; body.add(tor);
-    if (!coat) { const b = mesh(new THREE.CylinderGeometry(0.172 * k, 0.172 * k, 0.07 * k, 18), sm(o.pants)); b.position.y = 0.03 * k; body.add(b);
+    if (!coat) { const b = mesh(new THREE.CylinderGeometry(0.172 * k, 0.172 * k, 0.07 * k, 18), sm(lift(o.pants, 0.55), 0.7, 'pants')); b.position.y = 0.03 * k; body.add(b);
       [-1, 1].forEach(s => { for (let j = 0; j < 2; j++) { const tz = mesh(new THREE.CylinderGeometry(0.008 * k, 0.008 * k, 0.24 * k, 4), sm(0xf8f6ee)); tz.position.set(s * (0.16 + j * 0.02) * k, -0.1 * k, (j ? 0.03 : -0.02) * k); body.add(tz); } }); }
     else { const col = mesh(new THREE.CylinderGeometry(0.09 * k, 0.12 * k, 0.08 * k, 14), sm(0xf8f6ee)); col.position.y = 0.55 * k; body.add(col); }
     const sy = (coat ? 0.48 : 0.4) * k, armL = new THREE.Group(), armR = new THREE.Group();
     [[armL, 1], [armR, -1]].forEach(([g, s]) => { g.position.set(s * (coat ? 0.22 : 0.2) * k, sy, 0); body.add(g);
-      const a = cap(0.055 * k, 0.24 * k, coat || o.shirt); a.position.y = -0.16 * k; g.add(a);
-      const hd = ball(0.055 * k, SKIN); hd.position.y = -0.36 * k; g.add(hd); });
+      const a = coat ? mesh(new THREE.CapsuleGeometry(0.055 * k, 0.24 * k, 6, 12), sm(lift(coat, 0.75), 0.85, 'coat')) : cap(0.055 * k, 0.24 * k, o.shirt); a.position.y = -0.16 * k; g.add(a);
+      const hd = ball(0.055 * k, SKIN, 0, 0, 'skin'); hd.position.y = -0.36 * k; g.add(hd); });
     const head = new THREE.Group(); head.position.y = sy + 0.05 * k; body.add(head);
-    const R = (coat ? 0.19 : 0.23) * k, hs = ball(R, SKIN); hs.position.y = R; head.add(hs);
-    [-1, 1].forEach(s => { const e = ball(R * 0.22, SKIN2); e.position.set(s * R * 0.95, R, 0); head.add(e); });
-    const hair = ball(R * 1.06, o.hair || 0x3a2416, Math.PI * 2, Math.PI * 0.55); hair.position.y = R; hair.rotation.x = -0.35; head.add(hair);
+    const R = (coat ? 0.19 : 0.23) * k, hs = ball(R, SKIN, 0, 0, 'skin'); hs.position.y = R; head.add(hs);
+    [-1, 1].forEach(s => { const e = ball(R * 0.22, SKIN2, 0, 0, 'skin'); e.position.set(s * R * 0.95, R, 0); head.add(e); });
+    const hc = o.hair || 0x3a2416, hair = light(hc) ? ball(R * 1.06, lift(hc, 0.3), Math.PI * 2, Math.PI * 0.55, 'beard') : ball(R * 1.06, lift(hc, 0.6), Math.PI * 2, Math.PI * 0.55, 'hair'); hair.position.y = R; hair.rotation.x = -0.35; head.add(hair);
     const F = face(hs, R, o); hs.userData.face = F;
-    if (o.hat) { const br = mesh(new THREE.CylinderGeometry(R * 1.55, R * 1.55, 0.03 * k, 24), sm(0x16161a, 0.5)); br.position.y = R * 1.75; head.add(br);
-      const cr = mesh(new THREE.CylinderGeometry(R * 0.95, R * 1.0, R * 0.8, 24), sm(0x16161a, 0.5)); cr.position.y = R * 2.15; head.add(cr);
-      const bd = ball(R * 0.75, 0xeeeae2, Math.PI * 2, Math.PI); bd.scale.set(1.05, 1.2, 0.7); bd.position.set(0, R * 0.15, R * 0.5); head.add(bd); F.smile.position.y += R * 0.02; F.smile.position.z += R * 0.12;
-      [-1, 1].forEach(s => { const g = mesh(new THREE.TorusGeometry(R * 0.2, R * 0.025, 6, 16), sm(0x8a6a3a, 0.4)); g.position.set(s * R * 0.36, R * 1.1, R * 0.98); hs.parent.add(g); }); }
-    else { const kp = ball(R * 0.62, o.kippah || 0x23366e, Math.PI * 2, Math.PI * 0.3); kp.position.y = R * 1.42; kp.rotation.x = -0.25; head.add(kp); }
+    if (o.hat) { const br = mesh(new THREE.CylinderGeometry(R * 1.55, R * 1.55, 0.03 * k, 24), sm(lift(0x16161a, 0.75), 0.5, 'coat')); br.position.y = R * 1.75; head.add(br);
+      const cr = mesh(new THREE.CylinderGeometry(R * 0.95, R * 1.0, R * 0.8, 24), sm(lift(0x16161a, 0.75), 0.5, 'coat')); cr.position.y = R * 2.15; head.add(cr);
+      const bd = ball(R * 0.72, 0xffffff, Math.PI * 2, Math.PI, 'beard'); bd.scale.set(1.0, 1.05, 0.72); bd.position.set(0, -R * 0.98, R * 0.42); head.add(bd);   /* the beard hangs below the painted smile */
+      [-1, 1].forEach(s => { const g = mesh(new THREE.TorusGeometry(R * 0.2, R * 0.025, 6, 16), sm(0x8a6a3a, 0.4, 'plain')); g.position.set(s * R * 0.36, R * 1.1, R * 0.98); hs.parent.add(g); }); }
+    else { const kp = ball(R * 0.62, lift(o.kippah || 0x23366e, 0.5), Math.PI * 2, Math.PI * 0.3, 'pants'); kp.position.y = R * 1.42; kp.rotation.x = -0.25; head.add(kp); }
     root.userData.rig = { body, head, armL, armR, legL, legR, F, k, hip, a: { lx: 0, rx: 0, lz: 0, rz: 0, hx: 0, hz: 0, hy: 0, bx: 0 } };
     root.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = false; } });
     return root;
@@ -210,7 +219,7 @@ export async function createSky(canvas) {
     g.head.rotation.set(a.hx, a.hy, a.hz); g.body.rotation.x = a.bx;
     const br = mood === 'walk' ? 0 : Math.sin(t * 2.2) * 0.012; g.body.scale.set(1 - br, 1 + br, 1 - br);
     g.body.position.y = g.hip + bob;
-    g.F.smile.visible = mood !== 'oops'; g.F.oh.visible = mood === 'oops';
+    g.F.smile.visible = mood !== 'oops'; g.F.oh.visible = mood === 'oops'; if (g.F.pick) g.F.pick(mood);
     return bob;
   }
   const boy = person({ shirt: 0x5f8a3e, pants: 0x2c3140, hair: 0x2a1a10, kippah: 0x2b4a9a }), guide = person({ h: 1.8, coat: 0x1c1c22, pants: 0x1c1c22, hair: 0xe9e5dc, hat: true });

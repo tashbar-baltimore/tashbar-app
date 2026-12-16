@@ -20,7 +20,7 @@ GRU({
     lines: ['<b>Abba winked and gave us cupcakes.</b>', '<b>Abba winked, and we cheered.</b>', 'Why does only one have a comma?'] },
   hookb: P('Which one is a compound sentence?', '', ['Abba winked and gave us cupcakes.', 'Abba winked, and we cheered.', 'Abba winked at us.'], 1, 'Abba winked. We cheered. Two whole sentences joined: compound. It gets the comma.', { pay: 'You saw it!' }),
   warm: [
-    P('Simple or compound?', sh('Dov packed a bag, and Shmuli packed snacks.'), ['one simple sentence', 'a compound sentence', 'a fragment'], 1, 'Two subjects, each with its own predicate: compound.'),
+    P('What kind of sentence is it?', sh('Dov packed a bag, and Shmuli packed snacks.'), ['one simple sentence', 'a compound sentence', 'a fragment'], 1, 'Two subjects, each with its own predicate: compound.'),
     P('Which joining word fits best?', sh('We can play now, ___ we can play later.'), ['and', 'but', 'or'], 2, 'Now or later: a choice. <b>or</b>.')
   ],
   teach: [

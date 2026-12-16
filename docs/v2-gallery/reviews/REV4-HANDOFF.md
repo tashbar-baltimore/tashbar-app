@@ -22,3 +22,12 @@ Taken over 2026-12-16 15:25 UTC from session_01BjE2DZ2iqoc2VZDc1hhDvv (its HANDO
 ## 2026-12-16 19:20 UTC: session_0185JPkxBZppDTjyh1BHKxgQ holds REV4 (after FIX1 done)
 - Reviewing GRAM-G2-B-FIX3 (3L): maker GR.who third person, g2-3 commands, g2-12 note, test misses. Review file: `reviews/grammar-g2-b-fix3-rev4.json`.
 - GRAM-G2-B-FIX3 reviewed (`grammar-g2-b-fix3-rev4.json`). Queue empty at 19:35: REV4 released, session moved to 3L3.
+
+## 2026-12-16 20:26 UTC: session_01BjE2DdVDf7Ezn57MGSHEJY holds REV4 (PROMPT-V5, came from seat 2L)
+- Never reviews what it built: g2-math fact1, fact2; g4/g5 math of batches 6-8 (pv6a, mul6, div6a, div6b, ord6, expr6, eq6) and the FIX2-MATH rule-12 changes.
+- Works audit.json (PROMPT-V5 section 2 order): re-reviews first, then Kindergarten and Level 1 math, new grammar, Level 5 spelling ws21-28. Writes each lesson's name in "Now" before starting, so REV3/REV5 skip it.
+## Now
+- K-C done 21:45: Kindergarten math fully reviewed (11/13 pass). NEXT (exact): Level 1 math never reviewed, in batches of 5: L1-a g1-math tens3, tens4, dbl, cmp, add3n; L1-b miss, eqs, takt, tenml, story. Then new grammar (g2-16..20, g3-11..15, g4-6, g4-10..15), then Level 5 spelling ws21-28 (WS-G5-E row asks for it). Never fact1/fact2 (built them).
+- K-A done 21:00, K-B done 21:25 (tens and next Needs work: the "after" pick with a 2-step decoy). Now K-C: g0-math long, where, count. (Earlier: no open re-reviews at 20:30. Reviewing Kindergarten math (2L0 built, never reviewed), batch K-A: g0-math teen, next, miss, more, join. Then K-B: take, parts, ten, tens, which; K-C: long, where, count. Review file `reviews/g0-math-a-rev4.json` etc.
+
+- 2026-12-16 20:50 UTC: refreshed Level 1 math audits (15 lessons re-run at 1366, 0 fails). Audit 193/253. Every Level 1 math lesson meets the rules except shp (my L1-MATH-F review, score 2: the dots check accepts a non-square). Kindergarten and Level 1 math done. NEXT (exact): new grammar, GRAM-G2-C (g2-16..20, 3L) first, then GRAM-G3-C (g3-11..15), GRAM-G4-B (g4-6..10, g4-6 only new), GRAM-G4-C (g4-11..15); then Level 5 spelling ws21-28 (WS-G5-E). Never fact1/fact2 or g4/g5 math batches 6-8 (I built them).

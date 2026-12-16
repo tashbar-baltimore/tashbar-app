@@ -50,7 +50,7 @@ GRU({
     So('Sort: does the word change?', CS, [['man', 0], ['fish', 1], ['tooth', 0], ['sheep', 1]], 'Changes: <b>men, teeth</b>. Stays the same: <b>fish, sheep</b>.', { hint: 'Say two of them out loud.' }),
     P(pl('mouse'), '', ['mouses', 'mice', 'mices'], 1, '<b>Mouse</b> changes to <b>mice</b>. No -s.', { hint: 'Say: two little ...' }),
     B('Three geese flew over the boat.', PL1, '<b>Goose</b> changes to <b>geese</b>.', ['gooses'], { show: S('Three (goose) flew over the boat.'), hint: 'It changes like foot and feet.' }),
-    W('Who is right?', '<b>The crew ___ ready.</b>', ['Nosson', 'is'], ['Dovid', 'are'], 0, 'A crew is one group: <b>The crew is ready.</b>', { hint: 'Is a crew one group?', pay: 'Nosson got it!' })
+    W('Who is right?', '<b>The crew ___ ready.</b>', ['Nosson', 'is'], ['Dovid', 'are'], 0, 'A crew is one group: <b>The crew is ready.</b>', { c: ['Yehuda', 'be'], hint: 'Is a crew one group?', pay: 'Nosson got it!' })
   ],
   levels: ['Level 1: plurals that change', 'Level 2: group nouns', 'Level 3: build it right'],
   L1: [
@@ -59,7 +59,7 @@ GRU({
     P(pl('child'), '', ['childs', 'childrens', 'children'], 2, '<b>Child</b> changes to <b>children</b>. It is already plural: no -s.'),
     P(pl('foot'), '', ['feet', 'foots', 'feets'], 0, '<b>Foot</b> changes to <b>feet</b>.'),
     P(pl('sheep'), '', ['sheeps', 'sheep', 'sheepies'], 1, '<b>Sheep</b> stays the same: one sheep, ten <b>sheep</b>.'),
-    W('Who is right?', '<b>We saw five ___ in the woods.</b>', ['Yehuda', 'deers'], ['Binyamin', 'deer'], 1, '<b>Deer</b> stays the same: five <b>deer</b>.')
+    W('Who is right?', '<b>We saw five ___ in the woods.</b>', ['Yehuda', 'deers'], ['Binyamin', 'deer'], 1, '<b>Deer</b> stays the same: five <b>deer</b>.', { c: ['Nosson', 'deeres'] })
   ],
   L2: [
     P(GRP, '<b>A flock of gulls flew by.</b>', ['flock', 'gulls', 'flew'], 0, 'A <b>flock</b> is a group of birds.'),
@@ -100,7 +100,7 @@ GRU({
     P(pl('man'), '', ['men', 'mans', 'meen'], 0, '<b>Man</b> changes to <b>men</b>.'),
     P(GRP, '<b>The herd of cows walked slowly.</b>', ['cows', 'herd', 'slowly'], 1, 'A <b>herd</b> is a group of cows.'),
     B('Two children waved at us.', PL1, '<b>Child</b> changes to <b>children</b>.', ['childs'], { show: S('Two (child) waved at us.') }),
-    W('Who is right?', '<b>The class ___ quiet.</b>', ['Avrumi', 'is'], ['Tzvi Hirsch', 'are'], 0, 'A class is one group: <b>The class is quiet.</b>'),
+    W('Who is right?', '<b>The class ___ quiet.</b>', ['Avrumi', 'is'], ['Tzvi Hirsch', 'are'], 0, 'A class is one group: <b>The class is quiet.</b>', { c: ['Dovid', 'be'] }),
     P(pl('fish'), '', ['fish', 'fishs', 'fishies'], 0, '<b>Fish</b> stays the same.'),
     So('Sort: is it a group word?', GN, [['crew', 0], ['sailor', 1], ['fleet', 0], ['boat', 1]], 'Groups: <b>crew, fleet</b>. One thing: <b>sailor, boat</b>.'),
     P(pl('foot'), '', ['foots', 'feet', 'feets'], 1, '<b>Foot</b> changes to <b>feet</b>.'),
