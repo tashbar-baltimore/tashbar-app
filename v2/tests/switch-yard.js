@@ -117,7 +117,7 @@ module.exports = async function (browser) {
     else out.oks.push('Switch Yard 1366x768: from the lesson (GRAM.L02.01) ' + r.cars + ' cars with ' + r.missed + ' misses and ' + r.golds + ' golden cars to the end card (' + stars + ' stars), back to the lesson');
     await ctx.close();
   } catch (e) { out.fails.push('Switch Yard 1366: ' + String(e).slice(0, 200)); }
-  for (const lv of ['S5', 'E10', 'J3', 'K4', 'SS4', 'CP4', 'CS4', 'CX4', 'PL4', 'V14', 'RO4', 'PO4', 'W17', 'Y3', 'AG4']) {
+  for (const lv of ['S5', 'E10', 'J3', 'K4', 'SS4', 'CP4', 'CS4', 'CX4', 'PL4', 'V14', 'RO4', 'PO4', 'W17', 'IS2', 'HH2', 'Y3', 'AG4']) {
     try {
       const { ctx, f, errs } = await open(390, 844, 'http://v2.test/games/switch-yard/index.html?lv=' + lv);
       await f.waitForSelector('.sw-intro #go'); await f.click('.sw-intro #go');

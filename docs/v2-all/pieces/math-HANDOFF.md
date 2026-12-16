@@ -62,4 +62,6 @@ session_01BjE2DdVDf7Ezn57MGSHEJY moved to REV4. The next 2L session starts at "M
 - Engine done: PV.pad(host, onCheck, max, o): o.neg adds a minus key, o.dec a point key (off unless a pad item sets it.neg / it.dec); the pad kind compares with a 1e-9 tolerance and says negatives with a real minus (PV.signed). The expr kind takes '^' (PV.X('^', 3, 2)): the exponent is a raised button he taps; it.neg gives its keypad a minus key. Regression: ord6, expr5, add1, coins 4 OK.
 - exp7 BUILT (v2/app/g6-math/exp7.js, .html; registered in v2/tests/g2-math-pv.js and half.js; program.json status built): 2 OK 0 fails at 1366 and 390; audit meets every rule but the review. Section 4 done for it (MISTAKES 3: never 2⁴ beside 4 × 4).
 - prop7 BUILT (area kind for the share; MISTAKES 3: redraw when a + b × c = a × (b + c), never m = 5 beside 5 × 2). 2 OK 0 fails.
-- NEXT (exact): gcf7 (design in math.md), same pattern; then, int7a (needs it.neg pads), int7b; then section 4 for the batch and the queue line MATH-L6-A.
+- gcf7 BUILT (findall primes and shared factors, a factor tree grown in the big moment; G4.shuf is for picks only, mix() for arrays). 2 OK 0 fails.
+- int7a BUILT (nline it.neg: the strip goes below 0; the play test types − and . with the neg and dot keys). 2 OK 0 fails.
+- NEXT (exact): then, int7a (needs it.neg pads), int7b; then section 4 for the batch and the queue line MATH-L6-A.

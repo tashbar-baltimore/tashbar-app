@@ -1,0 +1,96 @@
+{
+ "batch": "FIX4-A (re-review)",
+ "reviewer": "3G (session_019CjfB3iZzUBn1XCHhUmSbs), built none of these",
+ "date": "2026-12-16",
+ "supersedes": [
+  "g0-math-a-rev4.json (next)",
+  "g0-math-b-rev4.json (tens)",
+  "g1-math-f-2l.json (shp)",
+  "g1-words-f-rev5.json (ws9b)"
+ ],
+ "how": "Read each point of the four old reviews against the code: next.js pick/pad/path and teach say 'right after'/'right before', pick's third choice is two steps away, ORD step 2 'Shmuli is on 15. Step back.'; tens.js next() asks 'What comes next?' on a '10, 20, ?' row with s+1 and s-10 or s+20 as the others, trays draw their rolls; shp.js dshape sets it.shape and pv.js dots checks right corners (dot product 0) and, for sq, 4 equal sides; teach card 'three dots in a line make one side'; 'color'; ws9b.js true rule (ai never at the end; middle ai or magic e, learned), clay dropped, find 'Long a in the middle?' with train, nail, snail. Played all four to Done at 1366 (3 stars) and 390 with misses (2 stars): 8 OK, 0 fails.",
+ "lessons": {
+  "g0-math/next": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": [
+    "Small: pick()'s comment says 'never past the 20 stones', but for 'right before 19' the third choice can be 21 (n - 2j with j = -1 is n + 2). Not a wrong answer; for the 20-stone path keep it to n - 2 when n + 2 > 20."
+   ]
+  },
+  "g0-math/tens": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": []
+  },
+  "g1-math/shp": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": []
+  },
+  "g1-words/ws9b": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": []
+  }
+ }
+}
