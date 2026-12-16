@@ -1,0 +1,183 @@
+{
+ "batch": "MATH-G5-FIX (2L fixes, commit 74515edc: share0, g3-math/sq1, div3, div4)",
+ "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons or fixes)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "supersedes": [
+  "math-g5.json"
+ ],
+ "how": "Read the fix diff line by line; rechecked every changed item (sq1 oops, div4 oops, share0 teach4 and the five named treats, div3 teach2, mixed review and coin stacks); played div3, div4, sq1 at 1366 and 390 (6 OK, 0 fails) and share0 at 1366 and 390 with misses (OK); looked at teach4, the big-moment tables and the div3 Who's right screens; ran audit.py. times0 is carried over from REV4 unchanged.",
+ "lessons": {
+  "times0": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review",
+   "answers": "Checked: plates() k x g for k 2-5, g 2/5/10 and its count-by why; same() Yes/No (the off plate has g-1, the why names it); rows(), nickels() 3-8, dimes() 3-9; next() s*g...(s+3)*g; write() k x g with k != g, so k + g and g x g are never the same card; build() up to 5 x 10; fact() 2-9 x 2/5/10; hookb 8, review 50c and 12; teach 3 x 4, 3 x 5 = 15, 2 x 10 = 20; Who's right (Avi: one plate has 3); trays 6, 10, 40, 25, 30; 7 nickels 35c; oops 4 x 5 = 9 (he added); mixed 75, 50c (q d d n), 463 and today's write(). No wrong answer.",
+   "missing": [
+    "Every plate is drawn with the same plain tokens, so 'rolls', 'rugelach' and 'grapes' all look alike (the photos are only on the hook)."
+   ],
+   "change": [
+    "Draw the tokens as the thing named on a tray (rolls, grapes, pretzels) at least in the big moment."
+   ],
+   "upgrade": [
+    "The kiddush table fills tray by tray behind the build."
+   ]
+  },
+  "share0": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review",
+   "answers": "Rechecked: teach4 7 cookies, 2 boys: 3 each, 1 left over; each table names its treat with its picture (pretzels, cookies, muffins, apples, bagels); table 2: 9 cookies, 3 each. No wrong answer.",
+   "missing": [
+    "The left-over cookie in teach4 is a plain token, not the cookie picture."
+   ],
+   "change": [
+    "Add a teach card: 7 cookies, 2 boys: deal 3 each, 1 is left over, so 7 cannot be shared fairly.",
+    "Draw each table's treat (pretzels, apples) or name only cookies."
+   ],
+   "upgrade": [
+    "Each friend's plate fills on the big moment's table with his name."
+   ]
+  },
+  "g3-math/sq1": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review",
+   "answers": "Rechecked: oops options 'He added 6 + 6.' (right), 'He counted one row.', 'He used 6 x 7.': exactly one is right. Rest as REV4. No wrong answer.",
+   "missing": [
+    "WRONG (two right choices): oops 'Dovid says 6 x 6 = 12. What went wrong?' offers 'He added 6 + 6.' (the key) and 'He used 6 x 2.' 6 x 2 is also 12, so a boy who picks it is right too and is marked wrong."
+   ],
+   "change": [
+    "None needed for review; keep the oops wording this plain in later lessons."
+   ],
+   "upgrade": [
+    "The club's board wall fills, board by board."
+   ]
+  },
+  "g3-math/div3": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Ready, with scores of 3 listed",
+   "answers": "Rechecked: teach2 '14 in stacks of 2: 7 stacks.'; mixed 'Round each to the nearest ten. About how much is 289 + 12?' key 300 (290 + 10); coin stacks with a nickel or dime icon at the head of each row; 9 / 1 Who's right: Avi (9). No wrong answer.",
+   "missing": [
+    "AIM FOR a picture on every screen: hookb and we1 are still words only (audit.py)."
+   ],
+   "change": [
+    "Put the coin-stack picture on hookb and we1."
+   ],
+   "upgrade": [
+    "The pushka's coins land in stacks, stack by stack."
+   ]
+  },
+  "g3-math/div4": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review",
+   "answers": "Rechecked: oops 54 / 9 = 5: right option 'He used the tens digit. Add 1.', decoy 'He used 9 x 6 = 54.'. Correct, but the right option reads oddly.",
+   "missing": [
+    "Oops: 'He divided by 10.' is a weak decoy (54 / 10 is not 5)."
+   ],
+   "change": [
+    "Say the mistake plainly: 'He guessed from the 5 in 54.'"
+   ],
+   "upgrade": [
+    "The shelf wall fills, shelf by shelf."
+   ]
+  }
+ }
+}

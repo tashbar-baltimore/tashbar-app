@@ -10,7 +10,7 @@
 import { createWorld } from './world.js';
 
 const B = window.SNOWBANK, HP = window.SNOWHELP, S = window.STAGE, esc = HP.esc;
-const KEY = 'snowline2';
+const KEY = 'snowline2' + (window.SNOWBANK && window.SNOWBANK.mountain !== 2 ? '-g' + window.SNOWBANK.mountain : '');   /* each mountain keeps its own progress */
 const RUN = 20, REVIEW = 4, PASS = 17, RACE = 10, RACE_PASS = 9;
 const SLOPE = {   /* Reb Nosson's lines per slope (1.0's reviewed lines, only what the game does) */
   c1: ['The road to Pinewood Hollow is buried in snow.', 'Mark the safe line, pole by pole. The sleds will follow you.'],
@@ -116,7 +116,7 @@ function map() {
   const race = passedIn(cur.id) && !P.races[cur.id];
   ui.innerHTML = '<div class="sl-mappage"><div class="sl-mapcol">' + svg + '</div><div class="sl-side">' +
     guide([SLOPE[cur.id][0]]) +
-    '<div class="sl-next"><small>Slope ' + cur.id.slice(1) + ': ' + esc(cur.name) + '</small><b>' + esc(race ? 'Race run' : nx.name) + '</b><span>' + P.poles + ' poles planted on the mountain</span></div>' +
+    '<div class="sl-next"><small>' + (B.mountain !== 2 ? 'Level ' + B.mountain + ' mountain · ' : '') + 'Slope ' + cur.id.slice(1) + ': ' + esc(cur.name) + '</small><b>' + esc(race ? 'Race run' : nx.name) + '</b><span>' + P.poles + ' poles planted on the mountain</span></div>' +
     go(race ? 'Race run!' : 'Ski it') +
     '<h3>Your patrol gear</h3><ul class="sl-gear">' + gear + '</ul></div></div>';
   S.speak(SLOPE[cur.id][0]);

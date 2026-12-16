@@ -67,3 +67,7 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - **Waits:** Snowline's "Back to the lesson" (seat 1G) before the Grade 2 spelling lessons open it; a game for 19 built math lessons and a row in program.json for 5 of them (seat 2L, request in math.md).
 - 2026-12-16 (seat 1G, session_011aBuQsUyEB9yyCFTy1sAVr): Snowline hands back to the lesson ("Back to the lesson" on its end card when opened from a lesson). The Grade 2 spelling lessons ws1-15 now open Snowline on their unit's slope instead of "Coming soon".
 - 2026-12-16 (2L): `PV.run({ shufPicks: true })` (every g3-math and g4-math lesson): pick choices come in a new order each time, so the right one is never always first (MISTAKES 3c); `keep: true` on an item keeps its order. frac3b's big moment has a fourth tray (2/5 = 4/10), 5 steps.
+- MATH-G5-FIX passed re-review (REV3): sq1's wrong oops answer fixed, share0 teaches the left-over, div3 says one thing per line.
+- Still to do there: a picture on div3's first two screens.
+- SW-1-FIX2 passed re-review (2L): The Switch Yard 2.0 has every Grade 2 grammar lesson's line, with golden cars, the express and the siding on the Level 2 lines; no wrong cars in 836; the last 3 phone points (boy clear of the levers, "On time." kept together, banners one at a time) fixed after.
+- Still to do there: the look (station hall, cars, far city) waits on picture order GAME-E3-2 being sent from the image account; then a fresh review for the 5s.

@@ -73,8 +73,11 @@
     return { html: esc(d[1]), say: String(d[1]) };
   }
   function lsWhy(w, a) { var v = vowelOf(w); return a === 'long' ? 'The <b>' + esc(v) + '</b> says its name, so it is long.' : 'The <b>' + esc(v) + '</b> does not say its name, so it is short.'; }
+  function fill(s, a) { return s.replace('_', s.charAt(0) === '_' ? String(a).charAt(0).toUpperCase() + String(a).slice(1) : a); }   /* a gap at the start gets a capital: That’s a great idea! */
   function why(it, a) {
     var d = D(it), k = it.kind;
+    var LG = WSL[it.lv] && WSL[it.lv].long, cw = k === 'sort' ? d[1] : a;   /* a contraction: doesn’t = does + not */
+    if (LG && LG[cw] && (k === 'read' || k === 'sort')) return '<div><b>' + esc(cw) + '</b> = ' + esc(LG[cw]).replace(' ', ' + ') + '</div>';
     if (k === 'read' || k === 'non' || k === 'spell') return safe(a, it.lv) ? '<div>' + soundLine(a) + '</div>' : '';   /* his gate and the right gate are shown by game.js (both kinds) */
     if (k === 'swap') return '<div>' + esc(d[1]) + ' → <b>' + esc(a) + '</b></div>' + (safe(a) ? '<div>' + soundLine(a) + '</div>' : '');
     if (k === 'ls') return '<div>' + lsWhy(d[1], a) + '</div>';
@@ -87,7 +90,7 @@
     if (k === 'split' && String(d[1]).charAt(0) === '#') return '<div><b>' + esc(BEATS[a] || a) + '</b>: ' + esc(d[1].slice(1)) + (d[1] === '#1' ? ' beat' : ' beats') + '. Each beat has a vowel.</div>';
     if (k === 'split') return '<div><b>' + esc(a) + '</b></div><div>' + esc(splitWhy(d[1], a)) + '</div>';
     if (k === 'sort') return safe(d[1], it.lv) ? '<div>' + soundLine(d[1]) + '</div>' : '';
-    if (k === 'fit') return '<div>' + esc(d[1].replace('_', a)) + '</div>';
+    if (k === 'fit') return '<div>' + esc(fill(d[1], a)) + '</div>';
     if (k === 'rhyme') return '<div><b>' + esc(d[1]) + '</b> and <b>' + esc(a) + '</b> end the same.</div>';
     return '';
   }
@@ -105,7 +108,7 @@
     if (k === 'split' && String(d[1]).charAt(0) === '#') return a + ' has ' + d[1].slice(1) + (d[1] === '#1' ? ' beat.' : ' beats.');
     if (k === 'split') return d[1] + ' splits ' + a.replace('-', ', ') + '.';
     if (k === 'sort') return d[1] + ': ' + a + '.';
-    if (k === 'fit') return d[1].replace('_', a);
+    if (k === 'fit') return fill(d[1], a);
     if (k === 'rhyme') return d[1] + ', ' + a + '.';
     return a;
   }
@@ -117,6 +120,8 @@
     if (k === 'sort' && l) return 'Long ' + l[1] + ' says its name.';
     if (k === 'fit') return 'Try each word in the gap. Pick the one that makes sense.';
     if (k === 'rhyme') return 'Rhymes end the same: bag, wag.';
+    var LG = WSL[it.lv] && WSL[it.lv].long;   /* the contractions unit: its rule is only for its contractions, not for review words like peel */
+    if (LG && k === 'read' && !LG[a]) return 'Say each sound. Find the letters for each sound.';
     return rule(it);
   }
   function howTo(it) {

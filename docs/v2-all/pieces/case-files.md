@@ -101,3 +101,4 @@ File `docs/v2-gallery/reviews/case-files-2l.json`. One chip, one row on a phone;
 1. The painted people (GAME-E4-1).
 2. The chip starts with an emoji pin and shows a bare "0/7" on a phone: use the game's own pin picture or the word, e.g. "Clues 0/7 · Notes 1 of 5" (MISTAKES 10).
 3. Optional: two lines of writing on the note paper.
+- Chip: 'Clues N of 7' in words instead of the pin emoji and bare 0/7 (2L's CASE-1-FIX3 note). `node v2/tests/case.js` 0 FAIL.
