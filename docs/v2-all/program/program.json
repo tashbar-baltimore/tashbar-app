@@ -748,8 +748,10 @@
     "1": [
      {
       "skill": "Add one-digit numbers with counters",
-      "lesson": "",
-      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
+      "lesson": "/g1-math/add1.html",
+      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
+      "code": "MATH.OPS.L02.01",
+      "game": "The Sky Bridges, level A1 Add 0, 1 and 2"
      },
      {
       "skill": "Add and take away within 10, mixed",
