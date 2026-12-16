@@ -122,8 +122,11 @@
     { story: 'Avi saves the same each week. In 9 weeks he has 216 coins.', top: 216, parts: rep('n', 9), eq: '9 × n = 216', wrong: ['n + 9 = 216', 'n − 9 = 216'], op: '÷', A: 216, Bv: 9, n: 24, back: '9 × 24', bv: 216 },
     { story: 'Yossi had 150 coins. He spent some on a sefer. 64 are left.', top: 150, parts: ['n', 64], eq: '150 − n = 64', wrong: ['n − 150 = 64', '64 − n = 150'], op: '−', A: 150, Bv: 64, n: 86, back: '150 − 86', bv: 64 }
   ], ji = 0, jst = 0;
+  /* one picture per jar (art/CATALOG.md) */
+  var JPIC = [[PIC.scene, PIC.alt], ['/pics/coin-stacks-and-jar-sprouts.webp', 'Stacks of coins next to a glass jar full of coins'], ['/pics/math-ops-class-pushka.webp', 'A class tzedakah pushka'],
+    ['/pics/coin-stacks-with-sprouts.webp', 'Three stacks of coins, each taller than the last'], ['/pics/core-math-pv0401-today.webp', 'A boy looks along a long shelf of seforim']];
   S.push({ id: 'big', sec: 'build', label: 'Savings jars', run: function bigRun(sc) {
-    var j = JARS[ji], story = '<div class="tstory">' + j.story + '</div>', hd = G4.bigHead(PIC.scene, PIC.alt, 'Five savings jars.'); window.__big = { ask: true }; STAGE.item();
+    var j = JARS[ji], story = '<div class="tstory">' + j.story + '</div>', hd = G4.bigHead(JPIC[ji][0], JPIC[ji][1], 'Five savings jars.'); window.__big = { ask: true }; STAGE.item();
     if (jst === 0) {
       PV.ask(sc, { kind: 'pick', say: 'Jar ' + (ji + 1) + ': which equation tells it?', show: story + bar(j.top, j.parts), opts: [j.eq].concat(j.wrong), right: 0, n: j.eq, short: 'jar ' + (ji + 1),
         why: 'It tells the jar: <b>' + j.eq + '</b>.' }, 'learn', function (ok) { if (ok) jst = 1; bigRun(sc); }, hd); return;

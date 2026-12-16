@@ -851,6 +851,13 @@
       "game": "none yet: no game practices telling time (waits on 2G)"
      },
      {
+      "skill": "Make a ten to add (8 + 5 = 10 + 3)",
+      "lesson": "/g1-math/ten.html",
+      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md: book 1.4 adding review) and the Grade 2 practice book order (sources/math-workbooks.md: make a ten after doubles)",
+      "code": "MATH.OPS.L02.05",
+      "game": "The Sky Bridges, make-ten level"
+     },
+     {
       "skill": "Add and take away review (book 1.4)",
       "lesson": "",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
