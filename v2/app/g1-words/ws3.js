@@ -26,6 +26,6 @@ oops: { say: 'Eli wrote this. What went wrong?', pic: '/pics/core-f-cast-eli.web
  why: 'd · o · g. The middle sound is <b>o</b>, like octopus: <b>dog</b>.', pay: 'You heard the o!', w: 'dog' },
 review: [['pin', 'Abba fixed it with a pin.'], ['cap', 'Shmuli wears a blue cap.']],
 heart: [['to', 'We go to shul.']],
-done: { say: 'I can read and spell short o words!', pic: '/pics/g1-ship-cover.webp', alt: 'Shmuli and Eli splash in a tub of water with a little red sailboat',
+done: { say: 'I can read and spell short o words!', pic: '/pics/g1-ship-p3.webp', alt: 'Eli points at a little red ship and a tub of water while Shmuli thinks',
  home: 'find a pot, a mop or a top. Say it slowly: what is in the middle?' }
 });
