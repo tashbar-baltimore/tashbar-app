@@ -31,7 +31,7 @@
     { name: 'Level 2: + or −?', n: 4, gen: function (k) { return [I.mix, I.mix, I.story, I.mix][k](); } },
     { name: 'Level 3: just numbers', n: 4, gen: function (k) { return [function () { return I.num(false); }, I.story, function () { return I.num(true); }, function () { return I.num(R(0, 1) === 1); }][k](); } }
   ];
-  var checkSet = function () { return [I.take(), I.mix(), I.num(false), I.story(), I.num(true), I.picTake()]; };
+  var checkSet = function () { return [I.mix(), I.take(), I.num(false), I.story(), I.num(true), I.picTake()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Zeidy\'s farm', run: function (sc) {
     PV.show(sc, STAGE.say('A day at <em>Zeidy\'s farm</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +

@@ -786,7 +786,9 @@
      },
      {
       "skill": "Tens and ones: make ten bars",
-      "lesson": "",
+      "lesson": "/g1-math/tens2.html",
+      "code": "MATH.PV.L02.01",
+      "game": "The Builders' Yard (Level 1 rungs coming)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
@@ -2634,7 +2636,7 @@
      },
      {
       "skill": "Common and proper nouns",
-      "lesson": "",
+      "lesson": "/grammar/g4-7.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.07",
       "game": "The Switch Yard (level to come)"

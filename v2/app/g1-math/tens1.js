@@ -29,7 +29,7 @@
     { name: 'Level 2: make the number', n: 4, gen: function (k) { return [I.build, I.pick, I.build, I.trays][k](); } },
     { name: 'Level 3: just numbers', n: 4, gen: function (k) { return [I.tens, I.gap, I.pick, I.tens][k](); } }
   ];
-  var checkSet = function () { return [I.trays(), I.build(), I.next(), I.pick(), I.tens(), I.gap()]; };
+  var checkSet = function () { return [I.build(), I.trays(), I.next(), I.pick(), I.tens(), I.gap()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Abba\'s bakery', run: function (sc) {
     PV.show(sc, STAGE.say('Cookies at <em>Abba\'s bakery</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -67,11 +67,12 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Ten tens.', true];
     PV.ask(sc, { kind: 'pad', n: 100, max: 3, say: 'How many cookies?', show: TR(10), short: '10 trays', why: '10, 20 ... 90, <b>100</b>. Ten tens make 100.' }, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five shul orders: he packs each one with trays */
-  var ORD = [['The shul needs 30.', 3], ['The school needs 70.', 7], ['Zeidy needs 50.', 5], ['The kiddush needs 90.', 9], ['Our class needs 20.', 2]], oi = 0;
+  /* five shul orders: he packs each one with trays (order 4 starts with 3 trays packed) */
+  var ORD = [['The shul needs 30.', 3], ['The school needs 70.', 7], ['Zeidy needs 50.', 5], ['Abba packed 3 trays. The kiddush needs 90.', 9, 3], ['Our class needs 20.', 2]], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Pack the orders', run: function bigRun(sc) {
     var o = ORD[oi], hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Five orders. Pack each one.'); window.__big = { ask: true }; STAGE.item();
     var it = build(o[1], 'Order ' + (oi + 1) + ': ' + o[0]); it.pay = o[1] + ' trays!';
+    if (o[2]) { it.start = [0, o[2], 0]; it.pay = o[2] + ' and ' + (o[1] - o[2]) + ' more: ' + o[1] + ' trays!'; }   /* one order is half packed: he adds the rest */
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Order ' + (oi + 1), slip: o[1] * 10 + ' cookies' }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
