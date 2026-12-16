@@ -5,7 +5,7 @@
    4 together screens (one "Who's right?"), practice ladder (3 levels of 4, a miss gives a fresh item), the big moment (fix a boy's note step by step),
    What went wrong?, mixed review (earlier lessons), the check (6, pass at 5, a second set on a fail), done (the sentences he fixed).
    Data helpers (use them in the lesson file): GR.tap(text, find[], say, why)  tap words inside a sentence (find needs 2+ words, each once in the text);
-   GR.build(sentence, say, why, extra[])  build it from word tiles; GR.sort(say, bins[], [[card, bin]...], why); GR.pick(say, show, opts[], right, why);
+   GR.build(sentence, say, why, extra[])  build it from word tiles; GR.find(say, cards[], find[], why)  tap every card that fits (2+); GR.sort(say, bins[], [[card, bin]...], why); GR.pick(say, show, opts[], right, why);
    GR.who(say, show, [name, says], [name, says], right, why). Every item may carry hint, pay, short. */
 (function () {
   var CAST = { Shmuli: '/pics/core-f-cast-shmuli.webp', Eli: '/pics/core-f-cast-eli.webp', Dovid: '/pics/core-f-cast-dovid.webp', Avi: '/pics/core-f-cast-avi.webp',
@@ -19,6 +19,7 @@
   window.GR = {
     tap: function (text, find, say, why, o) { var s = split(text); return Object.assign({ kind: 'findall', inline: true, cards: s.cards, tail: s.tail, find: find.slice(), say: say, why: why, short: strip(text), ansText: find.join(', ') }, o || {}); },
     build: function (n, say, why, extra, o) { return Object.assign({ kind: 'wbuild', n: n, extra: extra || [], say: say || 'Build the sentence.', why: why || ('The sentence: <b>' + n + '</b>'), short: 'Build: ' + n, ansText: n }, o || {}); },
+    find: function (say, cards, find, why, o) { return Object.assign({ kind: 'findall', say: say, cards: cards, find: find, why: why, short: cards.join(' / '), ansText: find.join(' ') }, o || {}); },
     sort: function (say, bins, cards, why, o) { return Object.assign({ kind: 'sort', say: say, bins: bins, cards: cards, why: why, short: cards.map(function (c) { return c[0]; }).join(' / '), ansText: bins.join(' | ') }, o || {}); },
     pick: function (say, show, opts, right, why, o) { return Object.assign({ kind: 'pick', say: say, show: show ? '<p class="spsent">' + show + '</p>' : '', opts: opts, right: right, n: strip(opts[right]), why: why, short: strip(show || say) }, o || {}); },
     who: function (say, show, a, b, right, why, o) { return Object.assign({ kind: 'who', say: say, show: show ? '<p class="spsent">' + show + '</p>' : '', opts: [a, b].map(function (p) { return { name: p[0], pic: CAST[p[0]] || CAST.Dovid, say: p[1] }; }), right: right, n: [a, b][right][1], why: why, short: strip(show || say) }, o || {}); }
@@ -53,7 +54,7 @@
     /* THE BIG MOMENT: a boy's note; each step fixes one line, and the fixed lines are what he made */
     S.push({ id: 'big', sec: 'build', label: C.big.label, run: function (sc) {
       var note = '<div class="story"><img src="' + C.big.pic + '" alt="' + C.big.alt + '"><div>' + C.big.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>';
-      var steps = C.big.steps.map(function (st, i) { st = copy(st); if (!i) st.show = note + (st.show || ''); return st; });
+      var steps = C.big.steps.map(function (st, i) { st = copy(st); if (!st.show && st.from) st.show = '<p class="spsent">The note says: <b>' + st.from + '</b></p>'; if (!i) st.show = note + (st.show || ''); return st; });
       seq(sc, steps, C.big.label, '#b5651d', PV.go, function (st) { if (st.to) PV.log.product.push({ from: st.from, to: st.to }); });
     } });
     S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
