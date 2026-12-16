@@ -149,14 +149,14 @@ WSU({
 "sortHint": "Look for igh, y, or i and ie.",
 "hook": {
 "label": "The hike",
-"title": "Let's hike up a <em>high</em> hill!",
+"title": "Long i, many ways.",
 "pic": "/pics/ws-u12-hike.webp",
 "alt": "Avi ties his boots while Chaim points at the mountains",
-"lines": [
-"From the top, what a <b>sight</b>!",
-"You may see a <b>wild</b> fox.",
-"<b>high</b>, <b>sight</b>, <b>wild</b>: long i, three ways."
-]
+"pair": [
+{"text": "The <b>light</b> is on.", "pic": "/pics/ws-w-light.webp", "alt": "A glowing table lamp"},
+{"text": "You may see a <b>wild</b> fox.", "pic": "/pics/ws-w-fox.webp", "alt": "A red fox standing"}
+],
+"point": "<b>Light</b> has igh. <b>Wild</b> has just i. Both say long i."
 },
 "hookb": {
 "kind": "pick",
@@ -169,7 +169,7 @@ WSU({
 "right": 0,
 "n": "high",
 "why": "h · <b>igh</b>. Long i spelled <b>igh</b>.",
-"pay": "high has igh!"
+"pay": "High has igh!"
 },
 "teach": [
 {
@@ -185,7 +185,7 @@ WSU({
 "Long i, then t? Often <b>igh</b>.",
 "/t/. Write <b>t</b>."
 ],
-"end": "igh says long i: light."
+"end": "The igh says long i: light."
 },
 {
 "label": "y at the end",
@@ -200,7 +200,7 @@ WSU({
 "/r/. Write <b>r</b>.",
 "Long i at the end? Often <b>y</b>."
 ],
-"end": "y at the end often says long i: dry, my."
+"end": "The y at the end often says long i: dry, my."
 },
 {
 "label": "i alone",
@@ -289,8 +289,8 @@ WSU({
 ],
 "right": 0,
 "n": "igh",
-"why": "<b>igh</b> says long i: <b>light</b>, <b>night</b>.",
-"pay": "light has igh!",
+"why": "The team <b>igh</b> says long i: <b>light</b>, <b>night</b>.",
+"pay": "Light has igh!",
 "w": "light"
 },
 "done": {
