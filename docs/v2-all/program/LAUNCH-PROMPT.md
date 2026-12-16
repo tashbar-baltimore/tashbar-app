@@ -15,6 +15,17 @@ Then keep working without stopping to report, until your credits run out.
 
 ---
 
+## 000. HoS DECISIONS 2026-12-16 (these win over anything below)
+**In his words:** "all we should do now is we should focus on the core topics ... most of which Mrs. Khaver sent ... those core topics blended with the games ... once we put live the core skills, we can work on leisurely all the other stuff." "We'll do everything by levels. No grades."
+
+1. **Focus now: only the core topics from Mrs. Khaver's curriculum (spelling and word study, math, grammar and mechanics, reading) and their games.** Science, history, money skills, extras and old 1.0 features wait until the core is live. Do not start them.
+2. **Levels, not grades.** Everything a boy, parent or teacher sees says "Level 1" to "Level 7" (or more), never "Grade" and never "class". A level is the work for one school year. Folder and file names (`g2-words`, `g4-math`) stay as they are; only words on the screen change. New screens use "Level" from today; changing the words on built screens is one job for one seat, done once in the shared code.
+3. **No placement test for now.** The teacher or the parent picks the boy's starting level (and may change it). The Pathfinder stays as it is; its reliability is checked later, and a better kind of test may come later.
+4. **Saving each boy's place is needed:** he continues tomorrow where he stopped.
+5. **The "who is stuck" teacher screen already exists in 1.0:** use it, never rebuild it.
+6. **No bulk move of boys from 1.0.** Only names would come over, and even that is replaced by a **sign-up**: a one-time sign-up for each child, done by a parent or a teacher, for a Tashbar boy, a boy at another school or a homeschooled boy. It holds his starting level and what he gets (subjects, electives, vocational and extra work), a short profile, and parent details if wanted; it can be changed later. (Seat 6. Because it collects children's details, its design shows the HoS what is asked and who can see it before it is built.)
+7. **The 1.0 feature lists are not a to-do list.** Many 1.0 features will not come to 2.0. Nothing from them is built until the core is live and the HoS picks it.
+
 ## 00. VERSION 3: right the first time, and never stop (HoS 2026-12-16)
 **What the HoS asked, in his words:** "I want them to work until they run out of work credits and then start again ... I don't want it being done with repetitive mistakes that I have to keep on fixing that we're only going to see later. ... If it takes slower till it gets done, I want it done perfect the first time."
 

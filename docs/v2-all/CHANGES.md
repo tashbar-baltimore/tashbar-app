@@ -38,3 +38,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 
 ## 2026-12-16 REV2 (session_0185JPkwjujQZgcuURgNaXNs): test robot
 - Test robot: a wrong "stretch" slip never repeats a tile (565 broke the 390 run of pv2: the robot planned 5 + 60 + 5 and stuck); a boy can always clear a part by tapping it.
+- 2026-12-16 (seat 2L): `pv.js` `PV.ruler` with `cm: true` now sits in a `.rwrap` strip that scrolls sideways on a phone (the 30 cm ruler is drawn 820 px wide there, so its numbers are readable; before they were about 6 px). The `rmeas` slide-the-ruler kind gets the same strip in cm. `rcut` takes `why` as a function of the length he cut, so a lesson can show the real result of a wrong cut. Only len1 and len2 use these; both re-tested at 1366 and 390.

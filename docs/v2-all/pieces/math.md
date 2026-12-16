@@ -50,6 +50,17 @@
   3. Emojis on the slips, the van, the phone and the at-home line in every g2-math lesson (MISTAKES 10): fix once in the stage; sub1 hookb asks today's skill before teaching (look-only).
 - (REV2 note, same day) The emoji point is already done by seat 2L (CHANGES.md), and 2L's counter for builds on the mat is the one kept; the review's other points stand.
 
+## Seat 2L, session_012aQwm39Dp3x5v1Hp8qA3vY (VERSION 3), 2026-12-16
+- **Done (pushed):**
+  - "Builds on: ..." now shows on the first screen of all 50 Math lessons (none showed it: NEVER BEND 3). Kid words, naming the earlier skill.
+  - Emojis out of every Math lesson (MISTAKES 10).
+  - REV2 notes fixed, every point: add4 (the wrong why in the mixed story now shows (a+7) − (b−3); look-only hook; 5 trucks that differ; a wrong Send says how many too few or too many), add1 (today's skill in the mixed review; 5 vans that differ), sub2 (5 orders that chain; look-only hook; big2 asks how many went out), word1 (6 cards no single word can sort, each wrong pile says why from the story, then he solves 5 of them; no bold clue words in practice, mixed, check; a "how many more does he need" kind; look-only hook; photos only beside the thing named), time1 (look-only hook; 5 clocks that differ; a wrong set shows the right clock; the hour-hand why is true), len1 (5 boxes; a wrong cut says "too short, will not tie" or the tail left), len2 (a worked not-at-0 screen in cm; "littlest finger"; the cm ruler scrolls on a phone so the numbers are readable).
+  - Rules check: a big moment on the work mat counts one step per truck (CHANGES.md).
+  - All 7 play to Done at 1366 and 390 with 0 fails.
+- **Not done from the notes (upgrades, not required):** len1 teach2 numbers on each inch space; a picture of the ribbon around the box; vans that drive off. On a phone the two cm rulers in "how much longer" scroll one at a time.
+- **Waits on:** REV2 re-review of add1, add4, word1 (and a look at sub2, time1, len1, len2 changes). Line in the review queue.
+- **Next (this seat, while reviews wait, VERSION 3 B):** fix AIM FOR misses on this seat's lessons: big moments under 5 steps (pv1-pv4, sub1, add2, add3, money1-2, data1, frac1, num1, g3/g4 lessons), "a picture on every screen" misses (money1, g3 col3/div2/times2/times5/word3/pv10k, g4 pv5a-c), add3 teach 2 screens. Then review a batch I did not build (oldest in the queue).
+
 ## Review from REV2, part 4 (2026-12-16): add2, add3, money1, money2, geo1 (`docs/v2-gallery/reviews/g2-math-rev2-b4.json`)
 - No wrong answers; all five Ready for final review (lowest 3). geo1 now MEETS THE RULES.
 - The rules check still finds: big moment 4 steps in add2, add3, money1, money2 (aim 5+); add3 has 2 teaching screens (aim 3+); money1 and money2 have screens with no picture (the coin tokens do not count as a picture).
