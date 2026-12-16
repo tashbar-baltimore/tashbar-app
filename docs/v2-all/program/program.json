@@ -2070,38 +2070,38 @@
     "3": [
      {
       "skill": "Sentences and fragments (review from Grade 2, deeper)",
-      "lesson": "",
+      "lesson": "/grammar/g3-1.html",
       "source": "her Grade 3 grammar book, lesson 1, 4",
       "code": "GRAM.L03.01",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: sentence or fragment)"
      },
      {
       "skill": "Statements and questions",
-      "lesson": "",
+      "lesson": "/grammar/g3-2.html",
       "source": "her Grade 3 grammar book, lesson 2",
       "code": "GRAM.L03.02",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: tell or ask)"
      },
      {
       "skill": "Capitals and end marks",
-      "lesson": "",
+      "lesson": "/grammar/g3-3.html",
       "source": "her Grade 3 grammar book, lesson 3",
       "code": "MECH.L03.01",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files (Level 3 level to come: capitals and end marks)"
      },
      {
       "skill": "Commands",
-      "lesson": "",
+      "lesson": "/grammar/g3-4.html",
       "source": "her Grade 3 grammar book, lesson 5",
       "code": "GRAM.L03.03",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: command or fragment)"
      },
      {
       "skill": "Exclamations",
-      "lesson": "",
+      "lesson": "/grammar/g3-5.html",
       "source": "her Grade 3 grammar book, lesson 6",
       "code": "GRAM.L03.04",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: the four kinds)"
      },
      {
       "skill": "Punctuating commands and exclamations",
@@ -2597,14 +2597,14 @@
      },
      {
       "skill": "Compound sentences and conjunctions",
-      "lesson": "",
+      "lesson": "/grammar/g4-4.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.04",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Complex sentences",
-      "lesson": "",
+      "lesson": "/grammar/g4-5.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.05",
       "game": "The Switch Yard (level to come)"

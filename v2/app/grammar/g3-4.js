@@ -6,8 +6,8 @@
    No action word here has the same past form (cut, put, shut, set, let, hit), so every command / fragment card has one answer.
    Builds on: Lesson 3 (capitals and end marks) and Lesson 1 (fragments). Engine: gr-unit.js. Story: Shmuli's cake (g1-cake pages). Seat 3L2. */
 var B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
-var K3 = ['a statement', 'a question', 'a command'], CF = ['a command', 'a fragment'], CF2 = ['Command', 'Fragment'], SC = ['Statement (tells)', 'Command (tells you to do)'],
-  MS = ['the subject (who or what)', 'the predicate (what happened)'];
+var K3 = ['a statement', 'a question', 'a command'], CF = ['a command (do it now)', 'a fragment (no who)'], CF2 = ['Command', 'Fragment'], SC = ['Statement (tells)', 'Command (tells you to do)'],
+  MS = ['Who or what (the subject)', 'What happened (predicate)'];
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, tell = function (s) { return '<p class="spsent">' + s + '</p>'; };
 var BC = 'Build the command.', PO = 'Make it polite. Build the command.';
 GRU({
@@ -22,7 +22,7 @@ GRU({
   hookb: P('What does this line do?', sh('Catch Hop.'), ['It tells someone to do something.', 'It asks a question.', 'It tells us what Hop did in the bakery.'], 0, '<b>Catch Hop.</b> tells someone to do something. It is a command.', { pay: 'You got it!' }),
   warm: [
     P('Which line is written right?', '', ['Did eli see Hop?', 'Did Eli see Hop?', 'did Eli see Hop?'], 1, 'Capital start, capital names, and it asks: <b>Did Eli see Hop?</b>'),
-    P('Which end mark does it need?', sh('Shmuli and I ran to the door'), ['a period ( . )', 'a question mark ( ? )'], 0, 'It tells. It needs a period.')
+    P('Which end mark does it need?', sh('Shmuli and I ran to the door'), ['.', '?'], 0, 'It tells. It needs a period.')
   ],
   teach: [
     { label: 'commands', title: 'A <em>command</em> tells someone to do something.', text: 'Stir the batter.',
@@ -48,7 +48,7 @@ GRU({
     P('What kind of sentence is it?', sh('Can you open the door?'), K3, 1, 'It asks, and it ends with a question mark. It is a question.'),
     P('What kind of sentence is it?', sh('Place the cake on the shelf.'), K3, 2, 'It tells someone to do something. It is a command.'),
     P('What kind of sentence is it?', sh('Hop sat on the shelf.'), K3, 0, 'It tells what Hop did. It is a statement.'),
-    W('What kind is it? Who\'s right?', sh('Shmuli will wash the pan.'), ['Avi', 'A command. It has an action word.'], ['Naftali', 'A statement. It tells what Shmuli will do.'], 1, 'It tells what Shmuli will do. It is a statement. A command would be <b>Wash the pan.</b>')
+    W('What kind is it? Who\'s right?', sh('Shmuli will wash the pan.'), ['Avi', 'A command. It has an action word in it: wash.'], ['Naftali', 'A statement. It tells what Shmuli will do.'], 1, 'It tells what Shmuli will do. It is a statement. A command would be <b>Wash the pan.</b>')
   ],
   L2: [
     P('Command or fragment?', sh('Lick the spoon.'), CF, 0, 'It tells you to do it now. It is a command.'),
@@ -56,7 +56,7 @@ GRU({
     P('Command or fragment?', sh('Sweep the floor.'), CF, 0, 'It tells you to do it now. It is a command.'),
     P('Command or fragment?', sh('Mixed in the flour.'), CF, 1, 'It already happened, and it does not say who. A fragment.'),
     So('Sort: command or fragment?', CF2, [['Wash your hands.', 0], ['Washed his hands.', 1], ['Bring the plates.', 0], ['Brought the plates.', 1]], 'Commands: <b>Wash your hands. Bring the plates.</b>'),
-    W('Who is the subject? Who\'s right?', sh('Turn off the mixer.'), ['Dovid', 'The subject is you. It is hidden.'], ['Chaim', 'The subject is the mixer.'], 0, 'Who should turn it off? <b>You</b>. The mixer is what you turn off.')
+    W('Who is the subject? Who\'s right?', sh('Turn off the mixer.'), ['Dovid', 'The subject is you. It is hidden.'], ['Chaim', 'The subject is the mixer. It gets turned off.'], 0, 'Who should turn it off? <b>You</b>. The mixer is what you turn off.')
   ],
   L3: [
     B('Hold the bowl.', BC, 'The action first: <b>Hold the bowl.</b>', ['held'], { show: tell('Tell Eli to hold the bowl.') }),
@@ -90,7 +90,7 @@ GRU({
     P('What kind of sentence is it?', sh('Will you hand me the spoon?'), K3, 1, 'It asks, and it ends with a question mark. It is a question.'),
     P('Command or fragment?', sh('Spilled the milk.'), CF, 1, 'It already happened, and it does not say who. A fragment.'),
     P('Command or fragment?', sh('Pour the milk.'), CF, 0, 'It tells you to do it now. It is a command.'),
-    W('Who is the subject? Who\'s right?', sh('Please feed Hop.'), ['Avi', 'The subject is Hop.'], ['Naftali', 'The subject is you. It is hidden.'], 1, 'Who should feed Hop? <b>You</b>. Hop is the one you feed.'),
+    W('Who is the subject? Who\'s right?', sh('Please feed Hop.'), ['Avi', 'The subject is Hop, the bunny who eats.'], ['Naftali', 'The subject is you. It is hidden.'], 1, 'Who should feed Hop? <b>You</b>. Hop is the one you feed.'),
     B('Rinse the cups.', BC, 'The action first: <b>Rinse the cups.</b>', ['rinsed'], { show: tell('Tell Eli to rinse the cups.') }),
     B('Please open the box.', PO, 'Please, then the action: <b>Please open the box.</b>', ['opened'], { show: tell('Ask Abba to open the box. Start with please.') }),
     So('Sort: command or fragment?', CF2, [['Taste the frosting.', 0], ['Tasted the frosting.', 1], ['Fill the pan.', 0], ['Licked the plate.', 1]], 'Commands: <b>Taste the frosting. Fill the pan.</b>'),

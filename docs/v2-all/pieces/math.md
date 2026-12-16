@@ -214,6 +214,7 @@ The 3 changes that matter most (none blocks):
 1. frac3d eq(): show two names for one share (1/2 and 2/4, 2/3 and 4/6), not the same fraction twice: now he can tap '=' by looks.
 2. frac3d check: shuffle the 6 items, so the last answer is not always '='.
 3. col3 story(): add items where the key word misleads ("How many more does it need?"), and give the why from the story, not the word (MISTAKES 7b).
+
 ## MATH-G6-FIX re-review (REV3, session_01RmCu9o2AUsN3KcDJWCEzwr, 2026-12-16): Pass
 All five pass (`docs/v2-gallery/reviews/math-g6-fix-rev3.json`): every point of math-g6-rev3.json fixed; 36,000 drawn items recomputed, 0 wrong keys; 10 OK, 0 fails at 1366 and 390; all five MEET THE RULES. Scores of 3 (practice and check) in pv6a, mul6, div6a, ord6. The 3 changes that matter most:
 1. The right number is always the middle of three (MISTAKES 3e): div6a fit() (q − 1, q, q + 1), mul6 est() and row2(), pv6a worth() and zeros() (÷ 10, it, × 10). Give decoys that are sometimes both bigger or both smaller; fix it once in a shared helper.
