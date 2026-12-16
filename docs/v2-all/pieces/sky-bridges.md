@@ -99,3 +99,11 @@ answer's size; the beam's planks do. The answer key is still in the page (SKYBAN
 ## Review 2 (REV4, fresh reviewer, 2026-12-16): Needs work
 Look 3, correctness 5, excitement 3, fun 3, feel 4; skill is the mechanic 5 (broccoli test passed). **No wrong answers:** all 1,659 facts worked from the spoken words, every level asks only its own facts, the help steps are true. `node v2/tests/sky-bridges.js` all green; played MX at 1366 and TA at 390 with misses, no errors. Full file: `docs/v2-gallery/reviews/sky-bridges-rev4.json`.
 The 3 changes that matter most: (1) the painted people in (block figures and painted 2D friends now share a screen); (2) the phone: the builder is about 20 px and half the screen is empty sky, the card title is cut; (3) one new move per chapter: 16 of 20 turns are still "type a number". Small: "Bridge 21" while the bar says 14 of 20; A5 "10 plus 8" help line; MQ "1 rows of 1".
+
+## Review 2 fixes (seat 2G2, session_01RmCu9rb9hRMJGVfU21fVTS, 2026-12-16)
+- **Phone:** shorter gaps on a tall screen (0.72 ×) and the frame a little to the left: the builder is about 50 px (was 20-40), the landing edge shows; the card title shows the level name only on a phone; the banner sits below the crystal chip.
+- **Bridge count:** the card says "Bridge 7 of 20" and counts the road's bridges; a fact asked again says "Again" (no new number).
+- **Words:** 10 + 8 says "Adding to 10? Keep the 10. The 8 goes in the ones place."; MQ 1 × 1 says "1 row of 1. Times 1: the number stays the same."
+- **A new move, "Check the beam"** (bridges 2 and 9, chapter 2 on): a friend says "I built 20!"; he taps It fits (his friend's length goes to THE JUDGE) or Fix it (the keypad opens, he types it). The page still never holds the key. Pressed both buttons in a browser at 390: both land, no errors.
+- Test: a chapter 2+ road must have a check turn with two buttons of 64 px or more; chapter 1 must not. `node v2/tests/sky-bridges.js` all green.
+- **Still open:** the painted people (waits on order GAMES-SKY-2; the 2D friends and the 3D figures still differ); one more new move for later chapters (two gaps at once) is the next game step; the island seam and the sky band at 1366 not touched yet.

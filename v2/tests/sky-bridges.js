@@ -66,6 +66,8 @@ module.exports = async function (browser) {
         moves[s.move] = 1; if (s.rush) moves.rush = 1;
         if (s.move === 'who' || s.move === 'pick') { const kb = await pg.evaluate(() => [...document.querySelectorAll('#panel [data-v]')].map(b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height)));
           if (!kb.length) out.fails.push('Sky ' + tag + ': a ' + s.move + ' turn shows no choices'); else if (kb.some(x => x < 64)) out.fails.push('Sky ' + tag + ': a ' + s.move + ' choice is smaller than 64 px'); }
+        if (s.move === 'check') { const kb = await pg.evaluate(() => [...document.querySelectorAll('#panel [data-c]')].map(b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height)));
+          if (kb.length !== 2) out.fails.push('Sky ' + tag + ': a check turn shows ' + kb.length + ' buttons, want It fits and Fix it'); else if (kb.some(x => x < 64)) out.fails.push('Sky ' + tag + ': a check button is smaller than 64 px'); }
         keyOnPage = keyOnPage || JSON.stringify(s.cur).indexOf('right') >= 0;
         if (k === 0) { const kb = await pg.evaluate(() => [...document.querySelectorAll('.sk-key,#send')].map(b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height))); if (kb.some(x => x < 64)) out.fails.push('Sky ' + tag + ': a key is smaller than 64 px (' + Math.min(...kb) + ', G4)'); }
         const id = s.cur.lv + ':' + s.cur.i; if (!s.again) { if (seen[id] && (drawn[s.cur.lv] || 0) < B.level(s.cur.lv).count) twice = true; seen[id] = 1; drawn[s.cur.lv] = (drawn[s.cur.lv] || 0) + 1; }
@@ -79,6 +81,9 @@ module.exports = async function (browser) {
           await pg.waitForFunction(() => window.__sky.state().armed, null, { timeout: 30000 }); await pg.evaluate(v => window.__sky.answer(v), right); }   /* he builds it right himself */
         await pg.waitForFunction(q => !window.__sky.state().R || window.__sky.state().seq !== q, seq0, { timeout: 60000 });
       }
+      const first = B.level(lv.split(',').find(x => B.level(x)));   /* review 2: from chapter 2 on, the road has a "Check the beam" turn (bridge 2) */
+      if (sent >= 2 && first.ch !== 'c1' && !moves.check) out.fails.push('Sky ' + tag + ': a chapter ' + first.ch + ' road had no Check the beam turn');
+      if (first.ch === 'c1' && moves.check) out.fails.push('Sky ' + tag + ': chapter 1 should not have a Check the beam turn yet');
       if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) out.fails.push('Sky ' + tag + ': wider than the screen');
       if (keyOnPage) out.fails.push('Sky ' + tag + ': the item on the page holds its key');
       if (twice) out.fails.push('Sky ' + tag + ': a fact came twice in one run while others of its level were unused');
