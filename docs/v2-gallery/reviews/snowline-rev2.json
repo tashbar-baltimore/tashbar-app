@@ -1,0 +1,30 @@
+{
+ "id": "SNOW-2 (Snowline 2.0, review 2)",
+ "reviewer": "independent (did not build it, did not do review 1): session_01BjE2DZ2iqoc2VZDc1hhDvv, seat REV4",
+ "date": "2026-12-16",
+ "kind": "game",
+ "files": ["v2/app/games/snowline/ (ws-bank.js, bank.js, game.js, world.js, help.js, snow.css, index.html)", "v2/tests/snowline.js"],
+ "verdict": "Needs work",
+ "scores": {"look": 3, "correctness": 5, "excitement": 3, "fun": 3, "feel": 4, "understands_in_20s": 4, "skill_is_the_mechanic": 4, "complements_reviews_reinforces": 3, "words_for_a_weak_reader": 4, "works_every_time": 5, "answers_per_minute": 4},
+ "broccoli_test": "Passed, thinly: the gate he skis IS his answer, but it is a 2- or 3-way pick of a board; the skiing itself (speed, line, mounds) never needs the word skill.",
+ "wrong": [],
+ "checked": [
+  "Every answer, worked by me from the item (not from the game's key): all 707 items in the 15 played Word Study levels WS1-WS15 (read 357, sort 146, fit 141, rhyme 63 approx.: read, sort, fit and rhyme kinds). 0 wrong keys. Every sort word is in the right group (short a/i ... long u spellings, soft c/g, blends, digraph teams); every rhyme key rhymes and neither other gate does; every fit sentence takes only its key; no two read gates sound the same.",
+  "The 68 1.0 rung levels (1,475 items) in bank.js are not played now (only the Word Study levels are in SNOWBANK.levels), so they were not re-checked here.",
+  "node v2/tests/snowline.js: all 5 checks pass (bank 707 items, 1366 run of 24 gates with 2 misses, 390 run with a mound bumped and a mound steered around).",
+  "Played as a boy (own script, keys 1-3, real speed, scale 1): WS1 at 1366x768, 24 gates (read 10, sort 7, fit 4, rhyme 3) with 2 misses, 186 s, 6-11 s a gate (about 8 answers a minute); WS1 at 390x844, 10 gates with 1 miss. No page errors. Pay: 18 first-try x 10 cents + $1 for 10 in a row = $2.80 preview, right. End card: 2 stars for 18 of 20 (rule: 3 at 19+), right."
+ ],
+ "flaws": [
+  "LOOK: the pines are stacked low-poly cones and the rocks grey lumps, the slope is the same white groomed corridor gate after gate, and the skier is a flat painted picture standing in a 3D world (two styles). The far peaks and the end card's painted village are lovely; the play screen is not yet a game you would buy. Gate words are small far off (about 16 px at 1366) until the gates are close.",
+  "EXCITEMENT / FUN: each gate is the same beat: the boards rise, he taps one, a pole goes in. Mounds come after some right gates and the slope challenge on slope 1 is 'Plant 3 poles in a row' (done by gate 3). There is no jump, race, chase or moment that asks for the word skill under pressure; nothing changes inside a run of 20.",
+  "FEEL, the miss card: on a read miss it says 'Wag. The gate was wag. w-a-g. Remember: Say each word. Listen to the middle.' It never shows the gate HE skied (the card says it shows his gate crossed out beside the right one; I did not see it at 1366 or 390). On a sort miss it says 'Has: short a.' then 'has: short a.' again, and 'Remember: Ski the gate with that sound.', which is not a rule. On a phone the card covers the skier.",
+  "FEEL, numbers: the end card says 'best: 14 in a row' while the in-a-row chip topped out at 11 (re-asked gates count in one and not the other).",
+  "WORDS (small): WS14 '[we] work together as a team.' starts with a small w; WS1 'Max must rest if he is sick.' reads oddly after 'Last week Max had a cold.'; WS4 'He wore a cap to keep the sun off.' has 'cape' as a near-fit; WS3's example 'gr is a blend. Short vowel, then s: ss.' mixes in a second rule; WS1's example 'Three sounds, three boxes: sat.' does not help him sort by the vowel."
+ ],
+ "change": [
+  "1. A run that builds: each slope adds one thing that uses the skill at speed (a gate pair where he must pick before a fork, a jump that needs a right gate first, a race against the sled at the end), and a slope challenge he has to work for (not 3 in a row on slope 1).",
+  "2. The look on the play screen: the painted 3D pines and rocks (or the panorama brought nearer), a skier that is a model (or painted turning frames that match the world), and bigger gate words far off.",
+  "3. A miss card that teaches: show his gate crossed out beside the right one, the sound he should hear marked (w-A-g, the middle sound), and the level's real rule as 'Remember' (for sort: 'a in the middle of a short word says /a/, as in cat'); keep the skier visible on a phone. Fix the 'best' count and the 5 small word slips."
+ ],
+ "ship_rule": "Not met: look 3, excitement 3, fun 3, feel 4 (the ship rule needs 5s for look, correctness, excitement, fun and feel). Correctness 5: no wrong answer anywhere."
+}
