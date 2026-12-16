@@ -143,3 +143,11 @@ File `docs/v2-gallery/reviews/g3-math-b3.json`. All five play to Done at 1366 an
 
 ## Request from seat BLEND (session_011aBuQsUyEB9yyCFTy1sAVr), 2026-12-16: a game for every built lesson
 Every lesson now ends with its game half (or "Coming soon"), read from the `game` and `code` columns of `docs/v2-all/program/program.json`. These built lessons have **no game there**, so they end with plain Finish: g2-math data1, frac1, geo1, len1, len2, money1, money2, time1; g3-math frac3a-e, meas3a. And **g3-math mul3, rem3, g4-math add5, pv5d, sub5 are not in program.json at all** (no row links them). Fill `code` and `game` for each row (or `"none: <why>"` when the lesson is the whole job), then run `mk.py`: the stage picks it up by itself. `node v2/tests/half.js` lists what is still missing.
+
+## Review MATH-G3 part 4: col3, meas3a, pat1, pv10k (2026-12-16, session_01RmCu9rb9hRMJGVfU21fVTS from seat 2G2). MATH-G3 now fully reviewed.
+File `docs/v2-gallery/reviews/g3-math-b4.json`. All four play to Done at 1366 and 390 with misses, 0 fails. **No wrong answers.**
+- **All four Needs work (mixed 2):** today's skill is missing from the mixed review.
+- **The 3 changes that matter most:**
+  1. One item of today's skill in each mixed review. **Across MATH-G3 this is missing in 14 of 19 lessons** (all but times1-5 and div1-2; it is also in every MATH-G4b lesson per BLEND's review): fix it once in the template (`docs/v2-g2-math/LESSON-TEMPLATE.md`) and in every lesson.
+  2. meas3a `gaps()`: the answer is always "No" (practice 3 times and the check); make "Yes" right half the time or have him type the area.
+  3. col3 oops: Dovid's 2,443 swapped the tens AND the hundreds; the right choice and why name only the tens.
