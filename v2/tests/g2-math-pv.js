@@ -68,7 +68,8 @@ module.exports = async function (browser) {
         if (miss && !bigMissed) { bigMissed = true; const wc = st.big.cut === 2 ? 3 : 2; await pg.click(`[data-cut="${wc}"]`); await pg.waitForTimeout(60);
           if (await pg.evaluate(n => document.querySelectorAll('.partshow svg [stroke-width="4"]').length !== n, wc)) bad(`big: a wrong cut does not show ${wc} parts (${w}px)`); continue; }
         await pg.click(`[data-cut="${st.big.cut}"]`); await pg.waitForTimeout(60); continue; }
-      if (id === 'big' && st.big && st.big.rank) { lastAi = null; for (const n of st.big.rank) await pg.click(`[data-n="${n}"]`); continue; }
+      if (id === 'big' && st.big && st.big.rank) { lastAi = null; for (const n of st.big.rank) await pg.click(`[data-n="${n}"]`);
+        await pg.evaluate(k => { const A = window.__aud; if (A) A.ask.big = (A.ask.big || 0) + k; }, st.big.rank.length); continue; }   /* each load is one step of the big moment (as the work mat counts one per truck) */
       if (id === 'big' && st.big && st.big.make && await pg.$('#mk button:not([disabled])')) { lastAi = null; await pg.click('[data-m0="0"]'); if (!st.big.fixed) await pg.click('[data-m1="0"]'); await pg.click('[data-m2="0"]'); continue; }
       if (id === 'big' && st.big && st.big.sort) { lastAi = null; for (let i = 0; i < st.big.sort.length; i++) { await pg.click(`[data-s="${i}"]`); await pg.click(`[data-b="${st.big.sort[i]}"]`); } continue; }
       if (id === 'big' && st.big && st.big.start && !(await pg.$('[data-add]'))) { lastAi = null; await takeTo(hto(st.big.n)); continue; }

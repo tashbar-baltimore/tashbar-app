@@ -88,7 +88,7 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* BIG MOMENT: load the van, smallest order first; then the biggest order from Zaidy's digit cards */
   S.push({ id: 'big', sec: 'build', label: 'Load the van', run: function (sc) {
-    var nums = [418, 481, 409, 390], sorted = nums.slice().sort(function (x, y) { return x - y; }), got = [];
+    var nums = [418, 481, 409, 490, 390], sorted = nums.slice().sort(function (x, y) { return x - y; }), got = [];
     window.__big = { rank: sorted }; STAGE.item();
     PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Load the van. <em>Smallest</em> order first!') + '</div>' +
       '<div class="cards">' + nums.map(function (n) { return '<button class="card" data-n="' + n + '" style="min-width:150px">' + PV.pieces(H(n)[0], H(n)[1], H(n)[2], 3) + '<b>' + n + '</b></button>'; }).join('') + '</div>' +
@@ -97,8 +97,8 @@
       var n = +b.dataset.n, want = sorted[got.length];
       if (n !== want) { STAGE.wrong(b); PV.fb('no', n + ' is not the smallest left. Try ' + want + '? ' + PV.whyCmp(want, n).replace(/^.*?Look/, 'Look')); return; }
       got.push(n); b.disabled = true; b.classList.add('pick'); STAGE.tone([[500 + got.length * 90, .1, .12, 'sine']]);
-      PV.$('#van').innerHTML = '' + got.map(function (x) { return '<span class="sl full" style="display:inline-grid;place-items:center;min-width:90px">' + x + '</span>'; }).join('');
-      if (got.length === 4) { STAGE.right(b); PV.log.product.push({ who: 'Van loaded', slip: got.join(' &lt; ') }); PV.fb('ok', 'Loaded! ' + got.join(' &lt; ')); PV.next(); }
+      PV.$('#van').innerHTML = '' + got.map(function (x) { return '<span class="sl full" style="display:inline-grid;place-items:center;min-width:110px;padding:0 6px">' + x + '</span>'; }).join('');
+      if (got.length === nums.length) { STAGE.right(b); PV.log.product.push({ who: 'Van loaded', slip: got.join(' &lt; ') }); PV.fb('ok', 'Loaded! ' + got.join(' &lt; ')); PV.next(); }
       else PV.info('Good! Which is smallest now?');
     }; });
   } });
