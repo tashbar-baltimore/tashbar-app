@@ -44,7 +44,7 @@ WSU({
 "CLUE": {
 "nose": "you smell with it",
 "fox": "it has red fur and digs a den",
-"poke": "jab with a stick",
+"poke": "tap hard with a stick",
 "pot": "a round, deep pan",
 "home": "the place where you live"
 },
