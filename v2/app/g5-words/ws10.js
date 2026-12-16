@@ -21,8 +21,10 @@ warm: [ ['shouldn’t', 'You shouldn’t run inside.'], ['we’re', 'We’re lat
 review: [ ['clammy', 'My hands felt clammy.'], ['hammock', 'Zeidy rests in a hammock.'] ],
 heart: [ ['won’t', 'I won’t forget.'], ['island', 'We sailed to an island.'], ['answer', 'I know the answer.'] ],
 sortSay: 'Sort by the middle consonants.', sortHint: 'Clap it. Two same letters, or two different?',
-hook: { label: 'The valley', title: 'We hiked down into the <em>valley</em>.', pic: '/pics/emek-haelah-valley-view.webp', alt: 'Emek HaElah, the wide valley of fields and hills, seen from a hilltop',
- lines: ['We counted <b>fifteen</b> sheep in the fields.', 'val · ley. fif · teen. Clap each part.', 'The first part ends with a consonant: closed!'] },
+hook: { label: 'The valley', title: 'Closed first parts.', pic: '/pics/emek-haelah-valley-view.webp', alt: 'Emek HaElah, the wide valley of fields and hills, seen from a hilltop',
+ pair: [ { text: 'We hiked into the <b>valley</b>.', pic: '/pics/ws-w-valley.webp', alt: 'A green valley between two hills' },
+         { text: 'The <b>napkin</b> is on the table.', pic: '/pics/ws-w-napkin.webp', alt: 'A folded cloth napkin' } ],
+ point: 'Val · ley and nap · kin: the first part ends with a consonant. It is closed, so the vowel is short.' },
 hookb: { kind: 'pick', say: 'Which way do you clap it?', show: '<p class="spsent">A river runs through the ___.</p>', opts: ['va · lley', 'val · ley'], right: 1, n: 'val',
  why: '<b>val · ley</b>: split between the two l’s. val is closed.', pay: 'val · ley!' },
 teach: [

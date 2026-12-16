@@ -24,8 +24,10 @@ warm: [ ['poet', 'The poet wrote a song.'], ['radio', 'Tatty heard it on the rad
 review: [ ['fuel', 'The truck needs more fuel.'], ['nowadays', 'Nowadays we send emails.'] ],
 heart: [ ['laugh', 'We laugh at the funny story.'], ['ocean', 'The ocean is deep.'], ['cough', 'Cover your mouth when you cough.'] ],
 sortSay: 'Sort by the vowel team.', sortHint: 'Find the team. augh and ough differ!',
-hook: { label: 'Footprints', title: 'Who left these <em>footprints</em>?', pic: '/pics/animal-prints-in-concrete.webp', alt: 'Small animal footprints pressed into a concrete sidewalk',
- lines: ['foot · print. Clap it: two parts.', 'foot has the team <b>oo</b>.', 'A team usually stays in one part.'] },
+hook: { label: 'Footprints', title: 'A team stays together.', pic: '/pics/animal-prints-in-concrete.webp', alt: 'Small animal footprints pressed into a concrete sidewalk',
+ pair: [ { text: 'Who left this <b>footprint</b>?', pic: '/pics/ws-w-footprint.webp', alt: 'A muddy boot print on a floor' },
+         { text: 'We drank at the <b>fountain</b>.', pic: '/pics/ws-w-fountain.webp', alt: 'A stone water fountain in a park, no statues' } ],
+ point: 'Foot · print and foun · tain: the team oo or ou stays in one part.' },
 hookb: { kind: 'pick', say: 'Which way do you clap it?', show: '<p class="spsent">We drove through a ___ town by the sea.</p>', opts: ['co · astal', 'coast · al'], right: 1, n: 'oa',
  why: '<b>oa</b> is a team. Keep it together: <b>coast · al</b>.', pay: 'coast · al!' },
 teach: [

@@ -19,7 +19,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'v2/app/g*-*/*.js')) + glob.glob(os
             if ' ' in t and re.search(r'[.!?]$', t) and re.match(r'[a-z]', t) and '___' not in t and not re.match(r'[a-z]+ ?[·=+(/]', t):
                 items.append(f'  - line {ln}: small first letter: "{t[:90]}"'); tot['small letter'] += 1
     if 'WSU(' in s and re.search(r'hook:\s*\{', s) or '"hook"' in s:
-        if 'WSU(' in s and 'pair' not in s:
+        if 'WSU(' in s and not re.search(r'\bpair\s*:|"pair"\s*:', s):  # 'pair' alone matched 'repair'
             items.append('  - opening: examples and point in one list: use hook.pair + hook.point'); tot['opening'] += 1
     if items: out.append(f'- **{rel}**\n' + '\n'.join(items))
 head = ['# Focus report (made by docs/v2-all/program/focus.py)', '',

@@ -27,8 +27,10 @@ warm: [ ['presence', 'We felt his presence.'], ['stationary', 'The gym bike is s
 review: [ ['current', 'The river current was strong.'], ['misbehave', 'Don’t misbehave in shul.'] ],
 heart: [ ['misspell', 'Try not to misspell it.'] ],
 sortSay: 'Sort by the prefix.', sortHint: 'Cover the prefix. Is a word left?',
-hook: { label: 'The oven', title: 'Abba <em>preheats</em> the oven.', pic: '/pics/potato-kugel-in-oven.webp', alt: 'A potato kugel baking in the oven',
- lines: ['pre + heats: heats it <b>before</b> baking.', 'pre means before.', 'Add the prefix. Keep every letter.'] },
+hook: { label: 'The oven', title: 'A part at the front.', pic: '/pics/potato-kugel-in-oven.webp', alt: 'A potato kugel baking in the oven',
+ pair: [ { text: 'Abba <b>preheats</b> the oven.' },
+         { text: 'I <b>misspelled</b> a word.' } ],
+ point: 'Pre means before. Mis means wrongly. Add the prefix and keep every letter: mis + spelled.' },
 hookb: { kind: 'pick', say: 'How is it built?', show: '<p class="spsent">Rebbi will ___ of talking during davening.</p>', opts: ['dis + approve', 'diss + approve'], right: 0, n: 'dis',
  why: '<b>dis + approve</b>: one s, from dis.', pay: 'disapprove!' },
 teach: [

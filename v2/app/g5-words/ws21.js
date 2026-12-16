@@ -27,8 +27,10 @@ warm: [ ['distance', 'The distance is two miles.'], ['ambulance', 'The ambulance
 review: [ ['substance', 'Glue is a sticky substance.'], ['aquatic', 'Fish are aquatic animals.'] ],
 heart: [ ['mathematics', 'Mathematics is my best subject.'], ['truly', 'true drops its e: truly.'] ],
 sortSay: 'Sort by the suffix.', sortHint: 'Cover the base word. What is left?',
-hook: { label: 'The microscope', title: 'Germs are <em>microscopic</em>.', pic: '/pics/classic-microscope.webp', alt: 'An old-style microscope',
- lines: ['We used a microscope in a <b>scientific</b> test.', 'microscope + ic = <b>microscopic</b>.', 'Find the base word. Then add the suffix.'] },
+hook: { label: 'The microscope', title: 'Find the base word.', pic: '/pics/classic-microscope.webp', alt: 'An old-style microscope',
+ pair: [ { text: 'Germs are <b>microscopic</b>.' },
+         { text: 'Be <b>careful</b> with the glass.' } ],
+ point: 'Find the base word first: microscope in microscopic, care in careful. Then add the ending.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Carry the eggs ___.</p>', opts: ['carefuly', 'carefully'], right: 1, n: 'll',
  why: 'care + ful + ly: <b>carefully</b>, two l’s.', pay: 'carefully!' },
 teach: [

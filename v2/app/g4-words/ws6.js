@@ -23,8 +23,10 @@ warm: [ ['coach', 'Our coach taught us to throw.'], ['bolt', 'Lock the door with
 review: [ ['height', 'Measure the height of the door.'], ['valley', 'A river runs through the valley.'] ],
 heart: [ ['answer', 'Write the answer.'], ['wrong', 'That answer is wrong.'], ['through', 'We walked through the park.'] ],
 sortSay: 'Sort by what the prefix means.', sortHint: 'un, in: not. re: again. sub: under.',
-hook: { label: 'The locked door', title: 'Yehuda could not <em>unlock</em> the door.', pic: '/pics/blue-front-door-yellow-house.webp', alt: 'A blue front door in a yellow house',
- lines: ['He tried the key. It was the <b>incorrect</b> key!', 'He had to <b>redo</b> it with the right one.', 'un, in, re, sub: parts that change a word.'] },
+hook: { label: 'The locked door', title: 'A part at the front.', pic: '/pics/blue-front-door-yellow-house.webp', alt: 'A blue front door in a yellow house',
+ pair: [ { text: 'Abba will <b>unlock</b> the door.', pic: '/pics/ws-w-lock.webp', alt: 'A closed brass padlock' },
+         { text: 'The <b>submarine</b> goes under the sea.', pic: '/pics/ws-w-submarine.webp', alt: 'A yellow submarine under the sea' } ],
+ point: 'Un and sub are prefixes. Un means not, or undo it. Sub means under.' },
 hookb: { kind: 'pick', say: 'Which word means to open with a key?', show: '<p class="spsent">un- means undo.</p>', opts: ['unlock', 'relock'], right: 0, n: 'unlock',
  why: '<b>un</b> + lock: undo the lock. <b>unlock</b>.', pay: 'un means undo!' },
 teach: [

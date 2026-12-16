@@ -21,8 +21,10 @@ warm: [ ['peach', 'Abba cut a ripe peach.'], ['honey', 'Dip the apple in honey.'
 review: [ ['eight', 'Chanukah has eight nights.'], ['concrete', 'The sidewalk is concrete.'] ],
 heart: [ ['eye', 'Close one eye.'], ['buy', 'Let’s buy bread.'], ['island', 'We sailed to an island.'] ],
 sortSay: 'Sort by the long i spelling.', sortHint: 'Tap 🔊. i_e, igh, eigh, y, or i alone?',
-hook: { label: 'Up high', title: 'The kite flew to a great <em>height</em>.', pic: '/pics/diamond-kite-in-sky.webp', alt: 'A striped kite high in the sky',
- lines: ['The sky was <b>bright</b>.', 'Yossi watched its <b>flight</b> with a <b>smile</b>.', 'height, bright, smile: all long i!'] },
+hook: { label: 'Up high', title: 'Long i, many ways.', pic: '/pics/diamond-kite-in-sky.webp', alt: 'A striped kite high in the sky',
+ pair: [ { text: 'The <b>light</b> is on.', pic: '/pics/ws-w-light.webp', alt: 'A glowing table lamp' },
+         { text: 'The kite flew to a great <b>height</b>.', pic: '/pics/diamond-kite-in-sky.webp', alt: 'A striped kite with a long tail high in the sky' } ],
+ point: 'Light and height both say long i. Long i can be spelled igh, eigh, i_e or y.' },
 hookb: { kind: 'pick', say: 'Which word says long i?', show: '<p class="spsent">Long i says its name: i, like <b>kite</b>.</p>', opts: ['flight', 'flit'], right: 0, n: 'flight',
  why: '<b>flight</b>: f · l · igh · t. igh says long i.', pay: 'igh says long i!' },
 teach: [

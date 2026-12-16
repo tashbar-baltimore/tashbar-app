@@ -21,8 +21,10 @@ warm: [ ['valley', 'We hiked down into the valley.'], ['fifteen', 'He is fifteen
 review: [ ['culture', 'Every land has its own culture.'], ['fugitive', 'The fugitive ran from the police.'] ],
 heart: [ ['fatigue', 'After the long hike I felt fatigue.'], ['league', 'Our team won the league.'] ],
 sortSay: 'Sort by the first vowel sound.', sortHint: 'Try mi · nus first. Long? Open!',
-hook: { label: 'The night sky', title: 'We looked for a <em>comet</em> in the sky.', pic: '/pics/big-dipper-and-north-star.webp', alt: 'A night sky full of bright stars above rocky mountains',
- lines: ['A <b>student</b> brought his telescope.', 'stu · dent: the first part ends with u. Open!', 'com · et: the first part ends with m. Closed!'] },
+hook: { label: 'The night sky', title: 'Open or closed?', pic: '/pics/big-dipper-and-north-star.webp', alt: 'A night sky full of bright stars above rocky mountains',
+ pair: [ { text: 'The <b>robot</b> can walk.', pic: '/pics/ws-w-robot.webp', alt: 'A friendly toy robot' },
+         { text: 'We saw a <b>comet</b>.', pic: '/pics/ws-w-comet.webp', alt: 'A comet with a long bright tail in the night sky' } ],
+ point: 'Ro · bot: the first part ends with o. It is open, so o says its name. Com · et: it ends with m. It is closed.' },
 hookb: { kind: 'pick', say: 'Which way do you clap it?', show: '<p class="spsent">Every ___ needs a pencil.</p>', opts: ['stu · dent', 'stud · ent'], right: 0, n: 'stu',
  why: '<b>stu · dent</b>: u says its name, so the first part is open.', pay: 'stu · dent!' },
 teach: [

@@ -22,8 +22,10 @@ warm: [ ['funnier', 'That joke was funnier.'], ['replied', 'He replied to me.'] 
 review: [ ['tapped', 'He tapped the drum.'], ['circus', 'We saw a circus.'] ],
 heart: [ ['could', 'I could see it.'], ['would', 'Would you like some?'], ['shoe', 'Tie your shoe.'] ],
 sortSay: 'Sort by the spelling.', sortHint: 'Tap 🔊. moon or book?',
-hook: { label: 'The sukkah', title: 'Ima made <em>stew</em> for the sukkah.', pic: '/pics/g1-sukkah-p7.webp', alt: 'A family eats soup in the sukkah with challah, chicken and salads',
- lines: ['The <b>food</b> was hot. The air was <b>cool</b>.', 'The walls were made of <b>wood</b>.', 'stew, food: /oo/ like moon. wood: oo like book.'] },
+hook: { label: 'The sukkah', title: 'Two sounds of oo.', pic: '/pics/g1-sukkah-p7.webp', alt: 'A family eats soup in the sukkah with challah, chicken and salads',
+ pair: [ { text: 'The <b>moon</b> is bright.', pic: '/pics/full-moon.jpg', alt: 'The full moon' },
+         { text: 'Abba cut the <b>wood</b>.', pic: '/pics/ws-w-wood.webp', alt: 'A stack of cut firewood' } ],
+ point: 'Moon and wood both have oo. In moon it says /oo/. In wood it says the sound in book.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Ima made a hot ___ for dinner.</p>', opts: ['stew', 'stoo'], right: 0, n: 'stew',
  why: 'At the end of a word, /oo/ is often <b>ew</b>: <b>stew</b>.', pay: 'ew at the end!' },
 teach: [

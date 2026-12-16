@@ -26,8 +26,10 @@ warm: [ ['tripod', 'The camera stood on a tripod.'], ['century', 'A century is a
 review: [ ['uniform', 'Wear your school uniform.'], ['manageable', 'The job is manageable.'] ],
 heart: [ ['although', 'I came, although it rained.'], ['tongue', 'The dog stuck out its tongue.'] ],
 sortSay: 'Sort by how the ending was added.', sortHint: 'Is the first part a whole word?',
-hook: { label: 'The fishbowl', title: 'A glass fishbowl is <em>breakable</em>.', pic: '/pics/ws-w-fishbowl.webp', alt: 'A round fishbowl with a goldfish',
- lines: ['It can break: break + able = <b>breakable</b>.', 'able and ible sound the same.', 'Is the first part a whole word? Then use able.'] },
+hook: { label: 'The fishbowl', title: 'Able or ible?', pic: '/pics/ws-w-fishbowl.webp', alt: 'A round fishbowl with a goldfish',
+ pair: [ { text: 'A fishbowl is <b>breakable</b>.' },
+         { text: 'At night, the stars are <b>visible</b>.' } ],
+ point: 'Break is a whole word, so it takes able. Vis is not a whole word, so visible takes ible.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">This chair is ___.</p>', opts: ['comfortible', 'comfortable'], right: 1, n: 'comfortable',
  why: 'comfort is a whole word: add able. <b>comfortable</b>.', pay: 'comfortable!' },
 teach: [

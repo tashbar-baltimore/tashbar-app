@@ -25,8 +25,10 @@ warm: [ ['route', 'The bus takes a long route.'], ['flour', 'We bake with flour.
 review: [ ['carefully', 'Carry it carefully.'], ['incorrect', 'That answer is incorrect.'] ],
 heart: [ ['beautiful', 'What a beautiful day!'], ['enough', 'We have enough chairs.'], ['favorite', 'Shabbos is my favorite day.'] ],
 sortSay: 'Sort by the parts added.', sortHint: 'Find the base word. What was added?',
-hook: { label: 'Road trip', title: 'We drove on the <em>interstate</em>.', pic: '/pics/ss-hist-license-plates-highway.webp', alt: 'From the back seat of a car on a highway, a boy points ahead while his father drives',
- lines: ['We sang <b>happily</b> the whole way.', 'inter + state. happy → happily.', 'A part before, or a part after!'] },
+hook: { label: 'Road trip', title: 'At the front, at the end.', pic: '/pics/ss-hist-license-plates-highway.webp', alt: 'From the back seat of a car on a highway, a boy points ahead while his father drives',
+ pair: [ { text: 'We drove on the <b>interstate</b>.' },
+         { text: 'We sang <b>happily</b> all the way.' } ],
+ point: 'Inter is a prefix: it goes at the front. Ly is a suffix: it goes at the end.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The plan stayed ___.</p>', opts: ['unchanged', 'unchangeed'], right: 0, n: 'unchanged',
  why: 'change ends in e, so add just d: <b>unchanged</b>.', pay: 'un + change + d!' },
 teach: [
