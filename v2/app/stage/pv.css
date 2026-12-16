@@ -313,3 +313,8 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .abox.cur{background:#fff1c9;border-color:#f0a020}
 .arun{font-size:30px;font-weight:800;color:#3a2400}.arun .tot{color:#e0452b}
 @media (max-width:700px){.abox{min-height:84px}.abox small{font-size:15px}.abox b{font-size:22px}.aside{font-size:28px;padding:0 4px}.arun{font-size:22px}}
+/* THE GAME HALF placeholder (seat BLEND): the game's picture, big, with "Coming soon" across it */
+.soon { position: relative; margin: 10px auto 6px; max-width: 640px; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.soon img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.soon figcaption { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: rgba(255,255,255,.94); color: #3550a0; font-weight: 900; font-size: 26px; padding: 6px 22px; border-radius: 999px; white-space: nowrap; }
+.soonline { text-align: center; font-size: 22px; margin: 6px 0 0; }

@@ -75,3 +75,10 @@ The 3 changes that matter most:
 2. **Grade 5 false rules:** ws6 "/oi/, /ou/, /aw/ inside a word: oi, ou, au" (royal, town, crowd, lawn, and the unit's own dawdle and scrawny); ws7 "consonant before the o: add es" (pianos, photos, solos); ws10 "one /n/ sound: double it" in the Who's right? and Oops (lemon, seven, river, cabin).
 3. **Rules that need "often" or a named exception:** g5 ws8 and g4 ws16 doubling (never double x: fixing, boxing); g4 ws11 "after w, or says /er/" (worn, sword); g4 ws13 "short vowel, then dge" (cabbage, village).
 g4 ws12, ws14, ws15 and g5 ws9: every rule holds.
+
+### Second look, WS-G5 units 1-5 (REV3, 2026-12-16)
+Played again to Done at 1366 and 390: 10 OK, 0 fails; every sort, rhyme, note and blank checked again: no wrong answers. Three more things to fix:
+1. **ws5, a look-only task:** this unit sorts by the *spelling* of /er/, but the sort cards (Together, 3 of the 4 Level 1 items, the spelling test) show the printed word, so he only spots "ir" in "shirt". Show the word with its /er/ part blanked (sh__t, l__rn) and say it, so he has to remember the spelling.
+2. **ws4, opening picture:** g1-harbor-bg has no barge, but the title is "A long barge came into the harbor"; and line 3 jumps to a "bus fare". Use a picture with a barge, or say what the picture shows; say "boat fare".
+3. **ws1, lead and dove with no sentence:** in the sort and the "Tap every word with short a or e" screens he may read "to lead" or "he dove in" and find no pile. Add a cue on those cards (lead (metal), dove (bird)) or keep them to sentence items.
+Small: ws2 "I am eight years old" (a Grade 5 boy is not); ws3 hoof is said both ways (accept both piles or keep it out of sorts); ws4 swore/swear sentences go to the rebbe's check.
