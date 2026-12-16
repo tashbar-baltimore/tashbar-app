@@ -50,6 +50,7 @@ export async function createSky(canvas) {
   /* the sea of cloud far below, and painted cumulus drifting at every depth */
   const seaG = new THREE.Group(); scene.add(seaG);
   const seaM = new THREE.MeshBasicMaterial({ color: 0xffffff, map: tex('/pics/game-cloudsea-1.webp', 6, 1), transparent: true, fog: true, depthWrite: false });
+  seaM.map.wrapS = THREE.MirroredRepeatWrapping;   /* the cloud sea's tiles meet mirrored: no seam line drifting across the sky (REV4 review 2, 'a light band at 1366') */
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(3000, 900), seaM); sea.rotation.x = -Math.PI / 2; sea.position.set(0, -60, -300); seaG.add(sea);
   const seaFill = new THREE.Mesh(new THREE.PlaneGeometry(3000, 1400), new THREE.MeshBasicMaterial({ color: 0xf4efe6, fog: true })); seaFill.rotation.x = -Math.PI / 2; seaFill.position.set(0, -62, -200); seaG.add(seaFill);
   const clouds = [], rc = rnd(7);
