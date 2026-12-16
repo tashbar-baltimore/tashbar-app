@@ -183,3 +183,11 @@ Review: `docs/v2-gallery/reviews/math-g4d-1g.json`. Every answer right; 18 Done 
 - div5a `toobig`: always 'No'. Sometimes show a right answer ('Yes').
 - fact5 review1 (96 ÷ 12) repeats div5a review1; use another fact.
 - **Fixed by 2L (2026-12-16), every point:** mul5c `sum` all three choices are 4 parts (one with the ones added, one missing a zero); mul5c big "Row A has 23 trees. Each tree has 14 apples."; div5b teach1-3 now draw the long division as it grows, one step per Show me (`G4.worked` takes one picture per step); div5b `first` starts in the hundreds about half the time; div5a `toobig` is Yes about half the time; fact5 warm-up is 84 ÷ 12. New mistake kinds in MISTAKES.md: 3d (an answer that is always the same) and 26 (a move that hands him the answer and still pays). div5a, div5b, mul5c, fact5: 0 fails at 1366 and 390.
+
+## Review MATH-G5 (REV4, session_01BjE2DZ2iqoc2VZDc1hhDvv, 2026-12-16)
+`docs/v2-gallery/reviews/math-g5.json`. Every generator worked for every value; all 5 play to Done at 1366 and 390 (10 OK, 0 fails).
+- times0: 4, ready for final review. div4: 4, ready for final review.
+- share0: 3 (teach: "left over" is asked in we4, Levels 2-3 and the check but never taught; pictures: every treat drawn as the same cookie, "share 10 pretzels" deals cookies).
+- div3: 3 (teach2 mixes "14 in 2 stacks" with "stacks of 1"; "About how much is 289 + 12?" takes only 300 and names no place; coins drawn as plain circles).
+- **sq1: WRONG ANSWER, fix first.** Oops "Dovid says 6 × 6 = 12. What went wrong?" offers "He added 6 + 6." (key) and "He used 6 × 2." (also 12). Replace "He used 6 × 2." with "He used 6 × 7.".
+The 3 changes that matter most: 1. sq1 oops choice. 2. share0 teach card for left over (7 cookies, 2 boys: 3 each, 1 left over). 3. div3 teach2 one meaning of divide, and "round to the nearest ten first" on 289 + 12.

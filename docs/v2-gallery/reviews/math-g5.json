@@ -1,0 +1,184 @@
+{
+ "batch": "MATH-G5 (g2-math times0, share0; g3-math sq1, div3, div4)",
+ "reviewer": "independent (seat REV4, session_01BjE2DZ2iqoc2VZDc1hhDvv; built none of these lessons)",
+ "date": "2026-12-16",
+ "how": "Read every line of the five lesson files; worked every generator for every value it can draw (plates, same, rows, nickels, dimes, next, write, build, fact; deal, fair, each, can, total; build, fact, shape, root, next, near; fact, fam, miss, up; fact, up, tens, which, miss, fam) and every fixed item; played all five to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) with v2/tests/g2-math-pv.js: 10 OK, 0 fails; looked at the big-moment screens.",
+ "lessons": {
+  "times0": {
+   "reviewer": "independent (seat REV4, session_01BjE2DZ2iqoc2VZDc1hhDvv; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review",
+   "answers": "Checked: plates() k x g for k 2-5, g 2/5/10 and its count-by why; same() Yes/No (the off plate has g-1, the why names it); rows(), nickels() 3-8, dimes() 3-9; next() s*g...(s+3)*g; write() k x g with k != g, so k + g and g x g are never the same card; build() up to 5 x 10; fact() 2-9 x 2/5/10; hookb 8, review 50c and 12; teach 3 x 4, 3 x 5 = 15, 2 x 10 = 20; Who's right (Avi: one plate has 3); trays 6, 10, 40, 25, 30; 7 nickels 35c; oops 4 x 5 = 9 (he added); mixed 75, 50c (q d d n), 463 and today's write(). No wrong answer.",
+   "missing": [
+    "Every plate is drawn with the same plain tokens, so 'rolls', 'rugelach' and 'grapes' all look alike (the photos are only on the hook)."
+   ],
+   "change": [
+    "Draw the tokens as the thing named on a tray (rolls, grapes, pretzels) at least in the big moment."
+   ],
+   "upgrade": [
+    "The kiddush table fills tray by tray behind the build."
+   ]
+  },
+  "share0": {
+   "reviewer": "independent (seat REV4, session_01BjE2DZ2iqoc2VZDc1hhDvv; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Ready, with scores of 3 listed",
+   "answers": "Checked: deal() k 2-4 (5 in the big moment, 5 names), q 2-5; fair() moves one from a plate to the next so the total stays k x q and 'Fair is q each' is true; each() up to 25 by 5; can() adds 1..k-1 so left = n % k and 'No: left over' is right; total() k x 2/5/10; hookb 12 by 3 = 4; teach 6 by 3, 3-3-2, 12 by 3; Who's right 4-3-5 (fair is 4); we3 15 by 3 = 5; trays 10/2, 9/3, 8/4, 10/5, 15/3; 20 stickers by 2 = 10; oops 4-3-2 (fair is 3); mixed 30, 58, 31c (d d n n p) and today's each(). No wrong answer.",
+   "missing": [
+    "Teach: 'left over' is never taught (teach1-3 are deal, fair, check with groups), yet we4, Level 2, Level 3 and the check all ask 'Can 2 boys share 7 fairly?' and the why says '1 is left over'.",
+    "Pictures: every treat is the same chocolate-chip cookie: 'Table 1: share 10 pretzels' deals 10 cookies; apples, crackers and rugelach too."
+   ],
+   "change": [
+    "Add a teach card: 7 cookies, 2 boys: deal 3 each, 1 is left over, so 7 cannot be shared fairly.",
+    "Draw each table's treat (pretzels, apples) or name only cookies."
+   ],
+   "upgrade": [
+    "Each friend's plate fills on the big moment's table with his name."
+   ]
+  },
+  "g3-math/sq1": {
+   "reviewer": "independent (seat REV4, session_01BjE2DZ2iqoc2VZDc1hhDvv; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 1,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 1,
+   "verdict": "Needs work (wrong answer)",
+   "answers": "Checked: build() 3-9 squares; fact() 2-10; shape() n x n against n x (n+1), never the same card; root() 3-10; next() squares from 1-5; near() n x (n +/- 1) = n x n +/- n, why right both ways; hookb 64 (16 is 8 + 8); review 42, 32; teach 16, 1-4-9-16-25, 36 + 6 = 42; Who's right 49 + 7 = 56; we3 81 -> 9; boards 9, 36, 16, 81, 49; big2 72; mixed 8, 600, 54 and today's near(). One item has two right answers (below).",
+   "missing": [
+    "WRONG (two right choices): oops 'Dovid says 6 x 6 = 12. What went wrong?' offers 'He added 6 + 6.' (the key) and 'He used 6 x 2.' 6 x 2 is also 12, so a boy who picks it is right too and is marked wrong."
+   ],
+   "change": [
+    "Oops: replace 'He used 6 x 2.' (also 12) with 'He used 6 x 7.', so only 'He added 6 + 6.' is right."
+   ],
+   "upgrade": [
+    "The club's board wall fills, board by board."
+   ]
+  },
+  "g3-math/div3": {
+   "reviewer": "independent (seat REV4, session_01BjE2DZ2iqoc2VZDc1hhDvv; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Ready, with scores of 3 listed",
+   "answers": "Checked: fact() d 1/2/5/10, q 2-10 (100 / 10 = 10, 'take off the 0' still right); fam() a 2/5/10, b 3-9, b != a: the 3 decoys (n / n = a, a + b = n, b / a = n) are false for every value; miss() ? x d; up() d x q with q+2 rows shown; hookb 4 dimes; review 35, 4; teach 60/10, 30/5, 14/2, 8/1, the 5-7-35 family; Who's right 9 / 1 = 9; piles 7, 8, 9, 6, 9; family 5-8-40; oops 50 / 10 = 500 (he added a 0); mixed 49, 300, 6 and today's fact(5). No wrong answer.",
+   "missing": [
+    "Words: teach2 says '14 in 2 stacks: half of 14' (2 stacks, how many in each) and then '8 in stacks of 1: 8 stacks' (how many stacks), while every up() item asks 'in stacks of 2. How many stacks?'. Two meanings of divide in one card, without saying so.",
+    "Mixed: 'About how much is 289 + 12?' takes only 300 and never says to the nearest ten or hundred (the exact 301 is marked wrong).",
+    "Pictures: '70c in dimes' is drawn as plain beige circles, not dimes."
+   ],
+   "change": [
+    "Teach2: keep one meaning ('14 in stacks of 2: 7 stacks. Half of 14 is 7.').",
+    "Say 'Round to the nearest ten first.' on the 289 + 12 item.",
+    "Draw the coins as dimes, nickels and pennies (the coin pictures from money1)."
+   ],
+   "upgrade": [
+    "The pushka's coins land in stacks, stack by stack."
+   ]
+  },
+  "g3-math/div4": {
+   "reviewer": "independent (seat REV4, session_01BjE2DZ2iqoc2VZDc1hhDvv; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review",
+   "answers": "Checked: fact() 2-10; up() 9 x q shelves; tens() q 2-9: the tens digit of 9q is q - 1, so 'tens digit plus 1' is right; which() 9x and 9x-1/+1/+2: a decoy can never be a 9s number or match another card, and the digit sum is 9 exactly for the 9s numbers 18-81; miss(); fam() b 3-8 with decoys n / 9 = b+1, 9 + b = n, n / b = 10, all false; hookb 3; review 54, 8; teach 36/9 = 4, 63/9 = 7, 45 and 46; Who's right 72/9 = 8; boxes 4, 7, 2, 9, 6; oops 54 / 9 = 5 (tens digit, add 1); mixed 7, 64, 512 and today's fact(). No wrong answer.",
+   "missing": [
+    "Oops: 'He divided by 10.' is a weak decoy (54 / 10 is not 5)."
+   ],
+   "change": [
+    "Oops: 'He used 9 x 5 = 45.' as a decoy that names the check."
+   ],
+   "upgrade": [
+    "The shelf wall fills, shelf by shelf."
+   ]
+  }
+ }
+}
