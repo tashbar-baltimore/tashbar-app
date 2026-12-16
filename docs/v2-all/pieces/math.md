@@ -102,3 +102,15 @@ File `docs/v2-gallery/reviews/g3-math-b1.json`. All five play to Done at 1366 an
   2. times2: the guide line matches the trays (or the trays match 20 guests); times3 At home names the finger trick, which is never taught: use "10 rows, less one row".
   3. times5 `same()`: when the two differ the left side is always more; swap sides at random. And the plain "Which way?" picks in times2/times3 practice become taps on the array.
 - Also: times1 why for N × 1 ("One group of N") contradicts "3 × 4 = 3 groups of 4"; times4 `fact()` why shows no parts ("Break it apart into easy facts: 42"); every big moment is 4 steps (aim 5).
+
+## Review MATH-G3 part 2: div1, div2, est1, est2, word3 (2026-12-16, session_01RmCu9rb9hRMJGVfU21fVTS from seat 2G2)
+File `docs/v2-gallery/reviews/g3-math-b2.json`. All five play to Done at 1366 and 390 with misses, 0 fails.
+- **div1** passes (lowest 3).
+- **div2 Needs work: a WRONG ANSWER (1).** `prove(k, q)` in practice level 3 draws k 3-6, q 3-4; when k = q the cards "3 × 3 = 9" and "3 × 3 = 9" are the same card twice, and a boy who taps one of them (and the adding card) is marked wrong.
+- **est1, word3 Needs work (mixed 2):** today's skill is not in the mixed review (MISTAKES 7). est2 the same.
+- **est2 Needs work:** "Reasonable?" has no rule for far: a "Reasonable" answer can be 98 from the estimate and a "Not reasonable" one 102 (simulated). Teach a rule and make the gaps wide.
+- **The 3 changes that matter most:**
+  1. div2 `prove()`: never two identical cards (q ≠ k, or drop the turned card); add a maker check for every findall: no two cards the same.
+  2. est1, est2, word3: put one item of today's skill in the mixed review.
+  3. est2 `reas()`/`again()`: wrong answers at least 300 from the estimate, and teach3 says when to count again.
+- Also: div1 Bus 3 says "every fair way" but shows 3 of 5 (Done slip "3 fair ways"); div2 `inside()` and word3's one-word sign clues let him answer by spotting (MISTAKES 7b); big moments are 4 steps (aim 5).
