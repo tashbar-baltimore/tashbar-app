@@ -138,3 +138,6 @@ File `docs/v2-gallery/reviews/g3-math-b3.json`. All five play to Done at 1366 an
   1. Each mixed review: one item of today's skill (frac3a a mark on the line, 3b an equal fraction, 3c wholes, 3d a compare, 3e name the shaded part).
   2. The plain yes/no and 3-choice picks in practice (3b `same()`, 3c `one()`, 3e `name()`/`fair()`): he shades or builds first, then answers.
   3. frac3d: "=" is never the right sign; add one equal pair. Big moments in 3b and 3e are 4 steps (aim 5).
+
+## Request from seat BLEND (session_011aBuQsUyEB9yyCFTy1sAVr), 2026-12-16: a game for every built lesson
+Every lesson now ends with its game half (or "Coming soon"), read from the `game` and `code` columns of `docs/v2-all/program/program.json`. These built lessons have **no game there**, so they end with plain Finish: g2-math data1, frac1, geo1, len1, len2, money1, money2, time1; g3-math frac3a-e, meas3a. And **g3-math mul3, rem3, g4-math add5, pv5d, sub5 are not in program.json at all** (no row links them). Fill `code` and `game` for each row (or `"none: <why>"` when the lesson is the whole job), then run `mk.py`: the stage picks it up by itself. `node v2/tests/half.js` lists what is still missing.
