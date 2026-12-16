@@ -111,7 +111,7 @@ function map() {
   svg += '<g transform="translate(300 940)">';
   for (let i = 0; i < 8; i++) { const lit = i < Math.ceil(vill / 3); svg += '<g transform="translate(' + i * 32 + ' 0)"><path d="M0 0 L0 -20 L13 -32 L26 -20 L26 0 Z" fill="#7a4f2c"/><path d="M-3 -19 L13 -34 L29 -19" fill="none" stroke="#fff" stroke-width="5"/><rect x="9" y="-15" width="8" height="8" fill="' + (lit ? '#ffd54a' : '#3a2a1a') + '"/></g>'; }
   svg += '<text x="128" y="30" text-anchor="middle" font-size="22" font-weight="800" fill="#1f2a44">Pinewood Hollow</text></g></svg>';
-  const gear = GEAR.map(g => '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + (has(g.id) ? esc(g.what) : 'Win the race on slope ' + chOf(g.ch).id.slice(1)) + '</span></li>').join('');
+  const gear = GEAR.filter(g => chOf(g.ch)).map(g => '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + (has(g.id) ? esc(g.what) : 'Win the race on slope ' + chOf(g.ch).id.slice(1)) + '</span></li>').join('');
   const race = passedIn(cur.id) && !P.races[cur.id];
   ui.innerHTML = '<div class="sl-mappage"><div class="sl-mapcol">' + svg + '</div><div class="sl-side">' +
     guide([SLOPE[cur.id][0]]) +
@@ -134,8 +134,8 @@ function pickRun(lv, race) {
     return shuffle(q);
   }
   const L = B.level(lv), ord = shuffle(L.items.map((_, i) => i));
-  const prev = B.levels.slice(0, L.n).filter(l => P.lv[l.id] && P.lv[l.id].pass);
-  const nRev = prev.length ? REVIEW : 0;
+  const prev = B.levels.slice(0, L.n);   /* every earlier skill of the family comes back (launch prompt: level N = skill N mixed with every earlier skill); his misses weigh most */
+  const nRev = prev.length ? Math.min(REVIEW + 2, REVIEW - 1 + Math.floor(L.n / 4)) : 0;   /* old skills come back more as he climbs: 3 to 6 of 20 */
   for (let k = 0; k < RUN - nRev; k++) q.push({ lv: lv, i: ord[k % ord.length] });
   /* review: weakest first (his misses), spread over the run */
   for (let k = 0; k < nRev; k++) {
