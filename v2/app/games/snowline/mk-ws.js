@@ -19,7 +19,7 @@ const BLOCK = {   /* 'WS3:fit:word' -> reason (answer-key review 1, 2026-12-16) 
   'G4U10:fit:sickly': 'darkest also fits', 'G4U10:fit:helpful': 'hardly also fits', 'G4U11:fit:turkey': 'bird nearly fits', 'G4U12:fit:kneel': 'climb also fits',
   'G4U16:fit:ripped': 'rested also fits', 'G4U16:fit:smiled': 'jumped also fits', 'G4U17:fit:crying': 'carried also fits', 'G4U25:fit:apple': 'candle also fits',
   'G4U28:fit:sadly': 'unhappily also fits', 'G4U28:fit:happily': 'unhappily also fits',
-  'G5U1:fit:shrug': 'scan also fits', 'G5U6:fit:scrawny': 'stout also fits', 'G5U7:fit:liberties': 'beliefs also fits', 'G5U8:fit:deserved': 'accepted also fits',
+  'G5U17:fit:unfinished': 'underwater also fits', 'G5U17:fit:discourage': 'misguide also fits', 'G5U17:fit:misguide': 'discourage also fits', 'G5U1:sort:lead': 'two sounds (led, leed)', 'G5U1:sort:dove': 'two sounds (the bird, he dove in)', 'G5U1:read:lead': 'two sounds', 'G5U1:read:dove': 'two sounds', 'G5U1:fit:shrug': 'scan also fits', 'G5U6:fit:scrawny': 'stout also fits', 'G5U7:fit:liberties': 'beliefs also fits', 'G5U8:fit:deserved': 'accepted also fits',
   'G5U14:fit:royal': 'noble also fits', 'G5U20:fit:persistence': 'assistance also fits',
   'G1U1:fit:hat': 'cat also fits', 'G1U1:fit:map': 'man also fits', 'G1U1:fit:pan': 'can also fits', 'G1U1:fit:bag': 'can also fits', 'G1U1:fit:cat': 'cap also fits', 'G1U3:fit:top': 'mop also fits', 'G1U4:fit:leg': 'bed also fits', 'G1U4:fit:web': 'bed also fits', 'G1U5:fit:sun': 'bun also fits', 'G1U5:fit:rug': 'bug also fits', 'G1U6:fit:drum': 'plum also fits', 'G1U6:fit:swim': 'spin also fits', 'G1U6:fit:tent': 'nest also fits', 'G1U6:fit:belt': 'tent also fits', 'G1U6:fit:jump': 'clap also fits', 'G1U8:fit:chop': 'chip also fits', 'G1U8:fit:whip': 'chip also fits', 'G1U9:fit:bake': 'make also fits', 'G1U9:fit:cape': 'cake also fits', 'G1U10:fit:hike': 'bike also fits', 'G1U10:fit:lime': 'line also fits'
 };
@@ -42,7 +42,7 @@ const HOMO = [['medal','metal','meddle'],['desert','dessert'],['pedal','peddle']
 const SAME = {}; HOMO.forEach((g) => g.forEach((w) => { SAME[w] = (SAME[w] || []).concat(g.filter((x) => x !== w)); }));
 const clean = (w) => { const t = String(w).trim().replace(/'/g, '\u2019');   /* plain words, and contractions with their apostrophe (Level 5 Unit 9: doesn’t, I’ve) */
   const x = /^[a-z]+$/i.test(t) || /^[a-z]+\u2019[a-z]+$/i.test(t) ? (/^I(\u2019|$)/.test(t) ? 'I' + t.slice(1).toLowerCase() : t.toLowerCase()) : ''; return NOTWORD[x] ? '' : x; };
-const gate = (t) => String(t).replace(/, | or /g, '/');   /* a sound group on a ski gate: sh, ch or tch -> sh/ch/tch */
+const gate = (t) => String(t).replace(/^a prefix that means /, '').replace(/, | or /g, '/');   /* a short board: 'a prefix that means again' -> again */   /* a sound group on a ski gate: sh, ch or tch -> sh/ch/tch */
 function dist(a, b) {   /* edit distance, with a bonus for the same first and last letters */
   const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i].concat(Array(n).fill(0)));
   for (let j = 1; j <= n; j++) d[0][j] = j;
