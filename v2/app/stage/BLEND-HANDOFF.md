@@ -21,7 +21,7 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 ## Decided (and why)
 - Readiness comes only from `HALF.map` (the test checks each line against the game's bank), so the stage never loads a game's bank.
 - The family default (words → Snowline, grammar → The Switch Yard) is only a safety net; a lesson's own `game` wins.
-- Grammar follows program.json: g2-1 to g2-10 (not g2-7) open The Switch Yard (seat 3G's port; its codes match exactly). The interim Case Files lines were removed once the Switch Yard arrived.
+- Grammar follows program.json: g2-1 to g2-10 open The Switch Yard (seat 3G's port and its own HALF.map lines). The interim Case Files lines were removed once the Switch Yard arrived.
 - A game must hand back to count as ready (`back: false` otherwise); the safety exit is a backstop, not the way out.
 
 ## Lesson data: how a builder names the game
