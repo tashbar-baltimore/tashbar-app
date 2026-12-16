@@ -62,12 +62,29 @@ module.exports = async function (browser) {
   }
   /* plays cars with real taps; miss: the car numbers (0 = first) he gets wrong on purpose. Stops at the end card or after max cars. */
   async function play(f, tag, miss, max) {
-    let k = 0, missed = 0, small = '', wide = false, again = 0, sawWhy = false, golds = 0; const firstRight = [];
+    let k = 0, missed = 0, small = '', wide = false, again = 0, sawWhy = false, golds = 0, cuts = 0, cutSmall = ''; const firstRight = [];
     for (; k < max; k++) {
       await f.waitForFunction(() => { const s = window.__sw.state(); return !s.lv || s.armed; }, null, { timeout: 90000 });
       const s = await f.evaluate(() => window.__sw.state()); if (!s.lv) break;
-      if (s.cur.again) again++;
+      if (s.cur.again || (s.cur.cut && s.cur.cut.cars.some(c => c.again))) again++;
       if (await f.evaluate(() => /Golden car/.test((document.querySelector('.sw-tag') || {}).textContent || ''))) golds++;
+      if (s.cur.cut) {   /* NEVER BEND 12: a cut of cars, tap every car for the track; a miss flips one car */
+        const cars = s.cur.cut.cars, truth = cars.map(c => c.word ? c.word === B.judge(c.lv, c.i, '').right : B.judge(c.lv, c.i, '').right === s.cur.cut.target);
+        const m = !s.cur.again && miss.indexOf(k) >= 0, tap = truth.map((t, j) => m && j === 0 ? !t : t);
+        if (cars.length < 3 || truth.filter(Boolean).length < 1) cutSmall = cutSmall || cars.length + ' cars, ' + truth.filter(Boolean).length + ' to tap';
+        if (!tap.some(Boolean)) tap[truth.indexOf(false)] = true;   /* he must tap at least one: a miss that taps a wrong car */
+        small = small || await f.evaluate(() => { const b = [...document.querySelectorAll('.sw-chip, #send')].find(b => b.getBoundingClientRect().height < 63.5); return b ? Math.round(b.getBoundingClientRect().height) + 'px' : ''; });
+        const c0 = s.stage.cents;
+        for (let j = 0; j < tap.length; j++) if (tap[j]) await f.click('.sw-chip[data-c="' + j + '"]');
+        await f.click('#send'); cuts++;
+        const mm = tap.some((t, j) => t !== truth[j]);
+        if (mm) { missed++; await f.waitForSelector('#nextcar', { timeout: 60000 }); sawWhy = sawWhy || await f.evaluate(() => /goes to|this one/.test((document.querySelector('.sw-why.no') || {}).textContent || ''));
+          await f.click('#nextcar'); }
+        else { await f.waitForFunction(q => window.__sw.state().seq !== q || !window.__sw.state().lv, s.seq, { timeout: 60000 });
+          const c1 = await f.evaluate(() => window.__sw.state().stage.cents); firstRight.push(s.cur.again ? c1 === c0 : c1 > c0); }
+        wide = wide || await f.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+        continue;
+      }
       const a = B.judge(s.cur.lv, s.cur.i, '').right, it = B.item(s.cur.lv, s.cur.i);
       const m = !s.cur.again && miss.indexOf(k) >= 0, pick = m ? it.levers.find(v => v !== a) : a;
       small = small || await f.evaluate(() => { const b = [...document.querySelectorAll('.sw-lv')].find(b => b.getBoundingClientRect().height < 63.5); return b ? Math.round(b.getBoundingClientRect().height) + 'px' : ''; });
@@ -83,8 +100,9 @@ module.exports = async function (browser) {
     if (wide) out.fails.push('Switch Yard ' + tag + ': wider than the screen');
     if (missed && !sawWhy) out.fails.push('Switch Yard ' + tag + ': no WHY card after a miss');
     if (missed && !again) out.fails.push('Switch Yard ' + tag + ': a missed car did not come back');
+    if (cutSmall) out.fails.push('Switch Yard ' + tag + ': a cut too small to count (' + cutSmall + ')');
     if (firstRight.some(x => !x)) out.fails.push('Switch Yard ' + tag + ': pay wrong (a first-try right car unpaid, or a car that came back paid)');
-    return { cars: k, missed, golds };
+    return { cars: k, missed, golds, cuts };
   }
   try {   /* 1366x768: from a lesson, a whole line to the end card, then back to the lesson */
     const { ctx, pg, f, errs } = await open(1366, 768, 'http://v2.test/games/switch-yard/index.html?skill=GRAM.L02.01&from=lesson', true);
@@ -124,7 +142,7 @@ module.exports = async function (browser) {
     }
     if (errs.length) out.fails.push('Switch Yard G6: page errors in ' + secs + ' s of random tapping (CPU 4x): ' + errs.slice(0, 3).join(' | '));
     else {
-      await f.evaluate(() => window.__sw.start('N2')); await f.waitForFunction(() => window.__sw.state().armed, null, { timeout: 120000 });
+      await f.evaluate(() => window.__sw.start('N1')); await f.waitForFunction(() => window.__sw.state().armed, null, { timeout: 120000 });
       const s = await f.evaluate(() => window.__sw.state()), it = B.item(s.cur.lv, s.cur.i), a = B.judge(s.cur.lv, s.cur.i, '').right;
       await f.click('.sw-lv[data-k="' + it.levers.indexOf(a) + '"]');
       const ok = await f.waitForFunction(q => window.__sw.state().seq !== q, s.seq, { timeout: 120000 }).then(() => true, () => false);

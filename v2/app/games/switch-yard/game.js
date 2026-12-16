@@ -13,7 +13,8 @@
 (function () {
   'use strict';
   var B = window.SWBANK, S = window.STAGE, $ = function (s) { return document.querySelector(s); };
-  var KEY = 'switch2', RUN = 12, REVIEW = 2, PASS = 0.8, FONT = "'Trebuchet MS', system-ui, sans-serif";
+  var KEY = 'switch2', RUN = 12, REVIEW = 2, PASS = 0.8, FONT = "Andika, 'Trebuchet MS', system-ui, sans-serif";   /* NEVER BEND 13: the round a and g, on the word plates too */
+  if (document.fonts && document.fonts.load) document.fonts.load('700 40px Andika');
   var reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function ease(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
@@ -230,7 +231,7 @@
       /* a car rolls in to wait before the switch; done() when it stands there (the levers wake then) */
       arrive: function (word, secs, done, gold) {
         var car = makeCar(word, gold), r0 = routeTo(0, -10), uw = uOf(r0, WAIT); cur = { car: car, r0: r0 };
-        placeOn(car, r0, 0); tween(Math.max(1.0, secs), function (t) { placeOn(car, r0, uw * easeOut(t)); }, done);
+        placeOn(car, r0, 0); tween(Math.max(0.5, secs), function (t) { placeOn(car, r0, uw * easeOut(t)); }, done);
       },
       right: function (k, done) {
         var c = cur; cur = null; if (!c) { if (done) done(); return; } throwSwitch(k);
@@ -349,7 +350,7 @@
     for (i = 0; i < l.count; i++) idx.push(i);
     var pick = null;
     for (var tries = 0; tries < 200; tries++) {   /* shuffled, never three of one track in a row (1.0 review 1: a pattern lets him win without reading) */
-      var a = shuffle(idx.slice()).slice(0, Math.min(RUN, l.count)), ok = true;
+      var a = shuffle(idx.slice()).slice(0, Math.min(B.PAIR[l.op] || B.tracks[l.op].length === 2 ? 15 : RUN, l.count)), ok = true;   /* a cut line: 3 cuts of 5 */
       if (!B.PAIR[l.op]) for (var k = 2; k < a.length; k++) { var r0 = B.judge(lv, a[k], '').right; if (r0 === B.judge(lv, a[k - 1], '').right && r0 === B.judge(lv, a[k - 2], '').right) { ok = false; break; } }
       pick = a; if (ok) break;
     }
@@ -362,6 +363,7 @@
   function start(lv) {
     var l = B.level(lv); if (!l) return map();
     if (W && W.setTracks) W.setTracks(colorsOf(lv));
+    S.slots = B.PAIR[l.op] || B.tracks[l.op].length === 2 ? 15 : RUN;   /* a cut line fills 15 cars, 5 at a time */
     S.filled = 0; S.fresh = false;   /* a new line: the cars on the trains start again (the money and the best streak go on) */
     R = { lv: lv, queue: deal(lv), shown: 0, first: 0, fresh: 0, best: 0, streak: 0, seen: {}, used: {}, golds: 0, gold: 0 };
     R.queue.forEach(function (c) { R.used[c.lv + '#' + c.i] = 1; });
@@ -378,6 +380,7 @@
   function next() {
     if (!R) return;
     if (!R.queue.length) return finish();
+    if (cutLine()) return nextCut();
     var c = R.queue.shift(), it = B.item(c.lv, c.i);
     cur = { lv: c.lv, i: c.i, it: it, again: !!c.again, review: !!c.review, twin: !!c.twin, missed: false, gold: !!goal().gold && !c.again && !c.twin && !c.review && R.fresh % 5 === 3 }; seq++; S.item(); if (cur.again) S.paid = true;
     R.shown++; if (!cur.again) R.fresh++;
@@ -405,6 +408,106 @@
     if (it.op === 'kind4') return it.text + (right === 'Question' ? '?' : right === 'Exclamation' ? '!' : '.');
     if (it.op === 'cap' && right === 'Proper noun') return it.text.replace(/\*([^*]+)\*/, function (m, w) { return '*' + w.charAt(0).toUpperCase() + w.slice(1) + '*'; });
     var rv = B.reveal(it.lv, it.i); return rv.whole || '';
+  }
+  /* ---------- NEVER BEND 12 (no guessing): a line with only 2 levers comes as a CUT of 4-5 cars ----------
+     "Tap every car for <track>" (2 or 3 are right). The cut counts only when every car is right, so a guess almost never wins;
+     then the cars roll through the switch to the trains he sent them to. Lines with 3 or 4 levers stay one car at a time. */
+  function cutLine() { var l = B.level(R.lv); return !!B.PAIR[l.op] || B.tracks[l.op].length === 2; }
+  function trackOf(c) { return B.judge(c.lv, c.i, '').right; }
+  function chipText(it, word) {   /* a two-word car shows one of its words: in the gap, or lit in the sentence */
+    if (it.op === 'find') { var re = new RegExp('(^|[^A-Za-z’\'])(' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-z])'); return it.text.replace(re, '$1*$2*'); }
+    return it.text.indexOf('_') >= 0 ? it.text.replace('_', '*' + word + '*') : it.text;
+  }
+  function cutAsk(op, lv) {
+    if (!B.PAIR[op]) return '';
+    var a = B.item(lv, 0).ask || '', m = /^Which word (is|starts) (.*)\?$/.exec(a);
+    return m ? 'Tap every car where the yellow word ' + m[1] + ' ' + m[2] + '.' : 'Tap every car where the word fits.';
+  }
+  function nextCut() {
+    var l = B.level(R.lv), pair = !!B.PAIR[l.op], tr = pair ? null : B.tracks[l.op].slice(), want = Math.random() < 0.5 ? 2 : 3, size = 5, take = [], target = '';
+    if (pair) {
+      take = R.queue.splice(0, Math.min(size, R.queue.length));
+      if (take.length < 4) for (var f = 0; f < l.count && take.length < 4; f++) if (!R.used[R.lv + '#' + f]) { R.used[R.lv + '#' + f] = 1; take.push({ lv: R.lv, i: f }); }
+      want = Math.min(want, take.length - 1);
+      var yes = shuffle(take.map(function (c, k) { return k; })).slice(0, Math.max(1, want));
+      take.forEach(function (c, k) { var it = B.item(c.lv, c.i), right = trackOf(c), other = it.levers.filter(function (v) { return v !== right; })[0]; c.truth = yes.indexOf(k) >= 0; c.word = c.truth ? right : other; });
+    } else {
+      target = tr[Math.floor(Math.random() * 2)];
+      var need = function (t) { return t === target ? want : size - want; }, n = {}; n[tr[0]] = 0; n[tr[1]] = 0;
+      for (var q = 0; q < R.queue.length && take.length < size; q++) { var c = R.queue[q], t = trackOf(c); if (n[t] < need(t)) { n[t]++; take.push(c); R.queue.splice(q, 1); q--; } }
+      [tr[0], tr[1]].forEach(function (t) {   /* the queue ran short of a track: fresh cars of that track (or review cars of the same levers) */
+        for (var f = 0; f < l.count && n[t] < Math.min(2, need(t)); f++) if (!R.used[R.lv + '#' + f] && trackOf({ lv: R.lv, i: f }) === t) { R.used[R.lv + '#' + f] = 1; n[t]++; take.push({ lv: R.lv, i: f }); }
+      });
+      if (!n[target]) target = tr[0] === target ? tr[1] : tr[0];
+      take.forEach(function (c) { c.truth = trackOf(c) === target; });
+    }
+    if (!take.length) return finish();
+    take = shuffle(take);
+    var allAgain = take.every(function (c) { return c.again; }), fresh = take.filter(function (c) { return !c.again; }).length;
+    R.cuts = (R.cuts || 0) + 1;
+    cur = { cut: take.map(function (c) { return { lv: c.lv, i: c.i, it: B.item(c.lv, c.i), word: c.word || '', truth: !!c.truth, again: !!c.again, review: !!c.review, on: false }; }),
+      target: target, lv: take[0].lv, i: take[0].i, it: B.item(take[0].lv, take[0].i), again: allAgain, missed: false,
+      gold: !!goal().gold && !take.some(function (c) { return c.again; }) && R.cuts % 3 === 2 };
+    seq++; S.item(); if (allAgain) S.paid = true;
+    R.shown += take.length; R.fresh += fresh; if (cur.gold) R.golds++;
+    var ask = pair ? cutAsk(l.op, R.lv) : 'Tap every car for ' + B.label(target) + '.';
+    var tag = cur.gold ? 'Golden cars: get every one right!' : take.some(function (c) { return c.again; }) ? 'A car is back' : take.some(function (c) { return c.review; }) ? 'With review cars' : '';
+    if (sidingOn() && R.siding) tag = (tag ? tag + ' · ' : '') + 'On the siding: ' + R.siding + (R.siding === 1 ? ' car' : ' cars') + ' to win back';
+    var col = pair ? B.pcol[0] : colorsOf(R.lv)[tr.indexOf(target)];
+    $('#card').innerHTML = (tag ? '<div class="sw-tag">' + esc(tag) + '</div>' : '') + '<div class="sw-cutask" style="--c:' + col + '">' + (target ? esc(ask).replace(esc(B.label(target)), '<b>' + esc(B.label(target)) + '</b>') : esc(ask)) + '</div>' +
+      '<div class="sw-cut">' + cur.cut.map(function (c, k) { return '<button class="sw-chip" data-c="' + k + '" aria-pressed="false" style="--c:' + col + '">' + cardHtml(c.word ? { text: chipText(c.it, c.word), op: 'cut' } : c.it).replace('class="sw-q', 'class="sw-q sw-cq') + '</button>'; }).join('') + '</div>';
+    $('#levers').innerHTML = '<div class="sw-nextwrap">' + go('Send the cars', 'send') + '</div>'; $('#levers').className = 'sw-levers';
+    $('#send').disabled = true; $('#send').onclick = send;
+    speak(ask); armed = true;
+  }
+  function chip(k) {
+    if (!armed || !cur || !cur.cut || !cur.cut[k]) return;
+    var c = cur.cut[k]; c.on = !c.on;
+    var b = document.querySelector('.sw-chip[data-c="' + k + '"]'); if (b) { b.classList.toggle('on', c.on); b.setAttribute('aria-pressed', String(c.on)); }
+    S.tone && S.tone([[c.on ? 660 : 440, .05]]);
+    $('#send').disabled = !cur.cut.some(function (x) { return x.on; });
+  }
+  function send() {
+    if (!armed || !cur || !cur.cut) return; armed = false;
+    var l = B.level(R.lv), pair = !!B.PAIR[l.op], tr = pair ? null : B.tracks[l.op], cs = cur.cut, ok = cs.every(function (c) { return c.on === c.truth; }), btn = $('#send');
+    cs.forEach(function (c, k) { var b = document.querySelector('.sw-chip[data-c="' + k + '"]'); if (b) { b.disabled = true; b.classList.add(c.on === c.truth ? 'good' : 'bad'); } });
+    var other = function (t) { return tr[0] === t ? tr[1] : tr[0]; };
+    cs.forEach(function (c) { if (c.on === c.truth && !c.again) R.first++; });
+    if (ok) {
+      R.streak += cs.length; R.best = Math.max(R.best, R.streak); W.streak(R.streak); W.cheer();
+      S.right(btn); S.filled = Math.min(S.slots, S.filled + cs.length - 1);   /* S.right put one car on the train: the rest of the cut joins it */
+      if (cur.gold) { R.gold++; setTimeout(function () { S.banner('<b>Golden cars delivered!</b>'); S.tone([[880, .08], [1175, .08], [1568, .2]]); }, 500); }
+      var g = GOAL[l.ch]; if (g && g.streak && R.streak >= g.streak && !R.goal) { R.goal = true; W.signal('#2fbf4f'); setTimeout(function () { S.banner('<b>' + esc(g.done) + '</b>'); S.tone([[784, .1], [988, .1], [1175, .25]]); }, 1400); }
+      $('#card').insertAdjacentHTML('beforeend', '<div class="sw-why ok">Every car is right!</div>');
+    } else {
+      cur.missed = true; R.streak = 0; W.streak(0); W.signal('#e0662f'); S.wrong(btn);
+      var bad = cs.filter(function (c) { return c.on !== c.truth; });
+      bad.forEach(function (c) {
+        if (!c.again) R.siding = (R.siding || 0) + 1;
+        R.queue.splice(Math.min(2, R.queue.length), 0, { lv: c.lv, i: c.i, again: true });
+        if (!pair && !c.again) { var t = trackOf(c), fr = []; for (var i = 0; i < l.count; i++) if (!R.used[R.lv + '#' + i] && trackOf({ lv: R.lv, i: i }) === t) fr.push(i);
+          if (fr.length) { var fi = fr[Math.floor(Math.random() * fr.length)]; R.used[R.lv + '#' + fi] = 1; R.queue.splice(Math.min(5, R.queue.length), 0, { lv: R.lv, i: fi }); } }
+      });
+      var h = B.howTo(R.lv);
+      $('#card').insertAdjacentHTML('beforeend', '<div class="sw-why no">' + bad.map(function (c) {
+        var rv = B.reveal(c.lv, c.i), where = pair ? (c.truth ? 'Tap this one too.' : 'Do not tap this one.') : 'It goes to ' + B.label(trackOf(c)) + '.';
+        return '<p><b>' + esc((c.word ? chipText(c.it, c.word) : c.it.text).replace(/\*/g, '')) + '</b> ' + esc(where) + ' ' + esc(rv.why) + '</p>';
+      }).join('') + '<details class="sw-how"><summary>How to do it</summary><ol>' + h.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></details></div>');
+      speak(bad.length === 1 ? 'One car is not right. Read why.' : bad.length + ' cars are not right. Read why.');
+    }
+    $('#levers').innerHTML = '';
+    var mine = seq, k = 0;
+    (function roll() {   /* the cars go through the switch, one after the other, to the train he sent each one to */
+      if (mine !== seq) return;
+      if (k >= cs.length) {
+        if (ok) setTimeout(function () { if (mine === seq) next(); }, reduce ? 300 : 900);
+        else { $('#levers').innerHTML = '<div class="sw-nextwrap">' + go('Next cars', 'nextcar') + '</div>'; $('#levers').className = 'sw-levers'; $('#nextcar').onclick = function () { next(); }; }
+        setTimeout(hud, 160); return;
+      }
+      var c = cs[k++], sent = pair ? (c.on ? 0 : 1) : tr.indexOf(c.on ? cur.target : other(cur.target)), right = pair ? (c.truth ? 0 : 1) : tr.indexOf(trackOf(c));
+      var b = document.querySelector('.sw-chip[data-c="' + (k - 1) + '"]'); if (b) b.classList.add('gone');
+      W.arrive(c.it.plate || c.word || '', 0.5, function () { if (mine !== seq) return; if (sent === right) W.right(sent, roll); else W.wrong(sent, right, roll); }, cur.gold);
+    })();
   }
   function choose(k) {
     if (!armed || !cur || !R) return; armed = false;
@@ -479,10 +582,12 @@
 
   /* ---------- his hands: tap a lever, or keys 1 to 4 ---------- */
   $('#levers').addEventListener('click', function (e) { var b = e.target.closest('.sw-lv[data-k]'); if (b && !b.disabled) choose(Number(b.getAttribute('data-k'))); });
-  addEventListener('keydown', function (e) { if (/^[1-4]$/.test(e.key) && armed && cur && Number(e.key) <= cur.it.levers.length) { e.preventDefault(); choose(Number(e.key) - 1); } });
+  $('#card').addEventListener('click', function (e) { var b = e.target.closest('.sw-chip[data-c]'); if (b && !b.disabled) chip(Number(b.getAttribute('data-c'))); });
+  addEventListener('keydown', function (e) { if (armed && cur && cur.cut) { if (/^[1-5]$/.test(e.key)) { e.preventDefault(); chip(Number(e.key) - 1); } else if (e.key === 'Enter' && !$('#send').disabled) { e.preventDefault(); send(); } return; }
+    if (/^[1-4]$/.test(e.key) && armed && cur && Number(e.key) <= cur.it.levers.length) { e.preventDefault(); choose(Number(e.key) - 1); } });
 
-  window.__sw = { B: B, start: start, intro: intro, map: map, title: title, choose: choose,
-    state: function () { return { seq: seq, armed: armed, lv: R && R.lv, cur: cur && { lv: cur.lv, i: cur.i, again: cur.again }, left: R ? R.queue.length : 0, R: R && { first: R.first, fresh: R.fresh }, P: P, stage: S.state(), flat: !W || W.flat }; } };
+  window.__sw = { B: B, start: start, intro: intro, map: map, title: title, choose: choose, chip: chip, send: send,
+    state: function () { return { seq: seq, armed: armed, lv: R && R.lv, cur: cur && { lv: cur.lv, i: cur.i, again: cur.again, cut: cur.cut && { target: cur.target, cars: cur.cut.map(function (c) { return { lv: c.lv, i: c.i, word: c.word, again: c.again }; }) } }, left: R ? R.queue.length : 0, R: R && { first: R.first, fresh: R.fresh }, P: P, stage: S.state(), flat: !W || W.flat }; } };
 
   /* ---------- start: the world, then the line the lesson asked for (or the opening) ---------- */
   function boot(St) {

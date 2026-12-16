@@ -1,6 +1,9 @@
 /* v2/app/games/switch-yard/sw.css: The Switch Yard's own layout over its 3D yard. Money, streak, sound, the gold button, stars and sparks
    come from the lesson stage (v2/app/stage/stage.css), never restyled here. Every tap target is at least 64px tall. */
-html,body{margin:0;height:100%;overflow:hidden;background:#e9d7b4;font-family:'Trebuchet MS',system-ui,sans-serif;color:#2a1a08}
+/* NEVER BEND 13: the simple a and g (Andika, as the stage: v2/app/lib/fonts/) */
+@font-face{font-family:"Andika";font-weight:400;font-display:swap;src:url(../../lib/fonts/andika-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Andika";font-weight:700 900;font-display:swap;src:url(../../lib/fonts/andika-latin-700-normal.woff2) format("woff2")}
+html,body{margin:0;height:100%;overflow:hidden;background:#e9d7b4;font-family:"Andika",'Trebuchet MS',system-ui,sans-serif;color:#2a1a08}
 #stage{position:fixed;inset:0}
 #hud{position:fixed;left:0;right:0;top:0;z-index:5}
 #hud .st-hud{margin:6px auto 0}
@@ -62,3 +65,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#e9d7b4;font-family:'T
   .sw-panel h1{font-size:38px}.sw-steps{font-size:19px}.sw-card{top:76px;padding:8px 12px 10px}
   .sw-why{font-size:17px}.sw-ask{font-size:17px}
 }
+/* NEVER BEND 12: a cut of cars, "tap every car for ..." (2-lever lines). Each car is a 64px+ tap target; a tapped car wears its track's colour. */
+.sw-cutask{font-size:22px;font-weight:800;color:#2a1a08;margin:2px 0 6px}
+.sw-cutask b{color:var(--c);white-space:nowrap}
+.sw-cut{display:flex;flex-direction:column;gap:7px}
+.sw-chip{min-height:64px;width:100%;border:4px solid #d8c8a6;border-radius:16px;background:#fffaf0;font:inherit;color:inherit;cursor:pointer;padding:4px 12px;text-align:left;display:flex;align-items:center;gap:10px}
+.sw-chip::before{content:'';flex:0 0 28px;height:28px;border-radius:50%;border:4px solid #c9b48a;box-sizing:border-box}
+.sw-chip.on{border-color:var(--c);background:#fff}
+.sw-chip.on::before{background:var(--c);border-color:var(--c);box-shadow:inset 0 0 0 4px #fff}
+.sw-chip .sw-cq{font-size:clamp(19px,3.2vh,26px);line-height:1.2}
+.sw-chip.good{border-color:#2f9e57}.sw-chip.bad{border-color:#d0451b;background:#fff1e6}
+.sw-chip.gone{opacity:.55}
+.sw-chip:disabled{cursor:default;color:inherit}
+@media (max-width:700px){.sw-cutask{font-size:18px}.sw-chip .sw-cq{font-size:18px}.sw-chip{min-height:64px;padding:2px 8px}}
