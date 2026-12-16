@@ -2,5 +2,35 @@
 
 Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
 
-- Done: seat taken.
-- Next: look at what 2.0 has for K-1 (`k-abc`, `g1-math`, program.json Word Study grades), then plan the Level 1 units (short a, i, o, e, u ...) with the Word Study maker `v2/app/g2-words/ws-unit.js`.
+## Done
+- **Batch WS-G1-A (Units 1-5: short a, i, o, e, u)** built and asked for review (LANES review queue).
+  `ws1.js`-`ws5.js` + pages, all on the Level 1 maker `l1-unit.js`. Codes WS.G1.U01-U05 in program.json (Level 1 rows 1-5).
+  Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars), 0 fails. audit.py: every rule met but the review.
+- **Answer-key check** `node v2/app/g1-words/check-keys.js` (no browser): draws every item maker of every unit 400 times;
+  checks sort piles, rhymes (no decoy rhymes or looks like a rhyme), reading options (3, different, right place spread),
+  sound tiles (one right tile, no c/k or j/g twin), spelling tiles, sentence length (6 words or fewer, one blank), every picture in art/. 0 fails.
+
+## Decided (and why)
+- **Own maker, not ws-unit.js:** Level 1 must HEAR sounds before spelling (her CVC packet: picture, first, middle, last sound, whole word) and cannot read a proofread note.
+  So: picture cards he names or taps to hear (sorts and rhymes never doable by looks, MISTAKES 7c), first/middle/last sound with the gap shown,
+  "read the word, tap its picture" (decoys one or two sounds away), and the big moment is a **word chain** (one sound changes each step, 6 steps; a wrong word shows "You spelled ..." and which sound changes).
+- Middle-sound questions are half today's vowel, half another (MISTAKES 3d); Together's middle-sound question always uses another vowel.
+- Her heart words "up, down, be, ride" are left out: they follow the rules (MISTAKES 2). Heart words used: the, was, to, said, of.
+- Her Grade 1 lists were only partly read (source file): Unit 1-2 use her words; Units 3-5 words are our own CVC words in the same pattern (said in each file).
+- Pictures: K ABC set (kabc-pic-*), storybook ws-w-*, three photos, Level 1 story sets (g1-hop, g1-pita, g1-ship, g1-reads). A picture named two ways is left out (fin/fish, mug/cup; the tin can is "can").
+- Game half: `game: { game: 'snowline', skill: 'WS.G1.U0N' }`: "Coming soon" until Snowline has Level 1 slopes (1G).
+
+## Next (exact)
+1. While WS-G1-A waits for review (one batch at a time): review the oldest batch I did not build (LANES review queue), or fix AIM FOR misses.
+2. When the review comes back: fix every point; add new kinds of mistakes to MISTAKES.md; fix the maker once.
+3. Then Units 6-10: blends; digraphs th, sh; ch, tch, wh, ph; long a (a_e); long i (i_e) (program.json Level 1 rows 6-10). The maker needs:
+   CCVC/CVCC words (WORDS check allows only CVC now), and the digraph units need letter-team tiles (sh as one tile) like ws-unit TEAMS.
+4. Ask 1G (Snowline) for Level 1 slopes WS.G1.U01-U05 (note in snowline card).
+
+## Open problems / waits on
+- Waits on: independent review of WS-G1-A.
+- Kindergarten: 2.0 has `k-abc` (letters) already; Level K Word Study rows are not in program.json. Not started; HOS QUESTION only if needed later.
+
+## How to check
+- `G2ONLY=g1-words/ws1,...,g1-words/ws5` with `v2/tests/g2-math-pv.js` (a runner that launches chromium and calls it), 0 fails.
+- `node v2/app/g1-words/check-keys.js` 0 fails; then `STDAUDIT=... audit.py`, `mk.py`.

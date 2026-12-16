@@ -126,6 +126,116 @@
   ],
   "ok": true
  },
+ "g1-words/ws1": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen"
+  ],
+  "ok": false
+ },
+ "g1-words/ws2": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen"
+  ],
+  "ok": false
+ },
+ "g1-words/ws3": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen"
+  ],
+  "ok": false
+ },
+ "g1-words/ws4": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen"
+  ],
+  "ok": false
+ },
+ "g1-words/ws5": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen"
+  ],
+  "ok": false
+ },
  "g2-words/ws1": {
   "exceptions": [],
   "fails": [],
@@ -2511,6 +2621,116 @@
   ],
   "ok": true
  },
+ "grammar/g2-11": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen"
+  ],
+  "ok": false
+ },
+ "grammar/g2-12": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen"
+  ],
+  "ok": false
+ },
+ "grammar/g2-13": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen"
+  ],
+  "ok": false
+ },
+ "grammar/g2-14": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen"
+  ],
+  "ok": false
+ },
+ "grammar/g2-15": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen"
+  ],
+  "ok": false
+ },
  "grammar/g2-2": {
   "exceptions": [],
   "fails": [],
@@ -2681,9 +2901,7 @@
  },
  "grammar/g3-1": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -2697,14 +2915,15 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "grammar/g3-2": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g3-a.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -2725,9 +2944,7 @@
  },
  "grammar/g3-3": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -2741,14 +2958,15 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "grammar/g3-4": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g3-a.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -2770,7 +2988,7 @@
  "grammar/g3-5": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g3-a.json: lowest score 2"
   ],
   "meets": [
    "a hook",

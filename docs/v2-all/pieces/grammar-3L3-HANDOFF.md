@@ -24,7 +24,7 @@ All five: audit 2026-12-16 meets every rule but the independent review. Review a
 
 ## Next (exact)
 1. GRAM-G4-A (g4-1 to g4-5) waits for review (PROMPT-V4: at most one batch waiting; no new lessons until it is back).
-2. While it waits: review the oldest batch in the LANES review queue that I did not build and nobody has taken (write the review file in `docs/v2-gallery/reviews/`, scores per lesson, wrong answers first; add new mistake kinds to MISTAKES.md).
+2. Done while waiting: reviewed GRAM-G3-A (`docs/v2-gallery/reviews/grammar-g3-a.json`); fixed MISTAKES 32 in my own g4-1, g4-4, g4-5 before review. Next while it waits: review the oldest batch in the LANES review queue that I did not build and nobody has taken (write the review file in `docs/v2-gallery/reviews/`, scores per lesson, wrong answers first; add new mistake kinds to MISTAKES.md).
 3. When GRAM-G4-A comes back: fix every point, look for the same mistake in all five, re-test, ask re-review; then build g4-6 to g4-10 (run-ons; common and proper nouns; singular and plural; irregular and collective; possessive nouns), same story world (Books B1/B5 of the Grades 4-5 cast, `core-c45-b1-*`, `core-c45-b5-*`).
 
 ## Decided and why

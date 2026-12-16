@@ -11,7 +11,8 @@ var B = GR.build, P = GR.pick, W = GR.who;
 var YN = ['Yes', 'No'];
 var ISC = 'Is it a compound sentence?';
 var JW = 'Which joining word fits?';
-var YNP = function (show, right, why) { return P(ISC, '<b>' + show + '</b>', YN, right, why, { keep: true }); };
+/* MISTAKES 32: a comma on screen would give the answer, so the sentence is shown with its commas left out; he decides by the subjects */
+var YNP = function (show, right, why) { return P(ISC, '<b>' + show.replace(/,/g, '') + '</b><br><small>(commas left out)</small>', YN, right, why, { keep: true }); };
 GRU({
   id: 'gr-g4-4', code: 'GRAM.L04.04',
   skill: 'I can join two sentences with a comma and and, but or or.',
@@ -32,7 +33,7 @@ GRU({
   hook: { label: 'The drone finds them', title: 'Two things happen at once',
     pic: '/pics/core-c45-b2-ch9.webp', alt: 'Dovid watches the drone screen at the trailhead with Reb Akiva',
     lines: ['<b>The drone flew over the hill.</b>', '<b>Dovid saw the arrow.</b>', 'Two short sentences.', 'Today: join them into <b>one</b>.'] },
-  hookb: P('Which one joins the two sentences?', '<b>The drone flew over the hill. Dovid saw the arrow.</b>', ['The drone flew over the hill, and Dovid saw the arrow.', 'The drone flew over the hill and the arrow.'], 0, 'Both sentences stay whole. A comma and <b>and</b> join them.', { pay: 'Joined!' }),
+  hookb: P('Which one joins the two sentences?', '<b>The drone flew over the hill. Dovid saw the arrow.</b>', ['The drone flew over the hill, and Dovid saw the arrow.', 'The drone flew over the hill and over the white stone arrow.'], 0, 'Both sentences stay whole. A comma and <b>and</b> join them.', { pay: 'Joined!' }),
   warm: [
     P('What is compound here?', '<b>Scout sniffed and barked.</b>', ['the subject', 'the predicate', 'nothing'], 1, 'One subject, two verbs: <b>sniffed and barked</b>. A compound predicate.'),
     P('What is compound here?', '<b>Dovid and Nosson cheered.</b>', ['the subject', 'the predicate', 'nothing'], 0, 'Two subjects, one verb: <b>Dovid and Nosson</b>. A compound subject.')
@@ -56,7 +57,7 @@ GRU({
   ],
   we: [
     P(JW, '<b>The trail was steep, ___ the boys kept going.</b>', ['or', 'but'], 1, 'It was steep, yet they kept going. That is a surprise: <b>but</b>.', { hint: 'Is it a choice, or a surprise?' }),
-    W('Which one is a compound sentence?', '', ['Avrumi', 'The boys sang and clapped.'], ['Tzvi Hirsch', 'The boys sang, and the dog barked.'], 1, 'Two subjects (<b>boys, dog</b>), two sentences, a comma. The other has one subject and two verbs.', { hint: 'Is there a subject on both sides of and?', pay: 'Two sentences!' }),
+    W('Which one is a compound sentence?', '', ['Avrumi', 'The boys sang songs and clapped their hands.'], ['Tzvi Hirsch', 'The boys sang and the dog barked.'], 1, 'Two subjects (<b>boys, dog</b>): two sentences. It needs a comma: <b>sang, and</b>. The other has one subject and two verbs.', { hint: 'Is there a subject on both sides of and?', pay: 'Two sentences!' }),
     B('The fog lifted, and the sun came out.', 'Join them using <b>, and</b>', 'Two sentences: a comma, then <b>and</b>.', [], { show: '<p class="spsent">The fog lifted. The sun came out.</p>', hint: 'The comma goes right before and.' }),
     P('Which one has the comma right?', '', ['Avrumi held the light and, Tzvi Hirsch read the map.', 'Avrumi held the light, and Tzvi Hirsch read the map.', 'Avrumi, held the light and Tzvi Hirsch read the map.'], 1, 'The comma goes before the joining word: <b>light, and</b>.', { hint: 'The comma goes before and.' })
   ],
@@ -67,7 +68,7 @@ GRU({
     P(JW, '<b>The boys were hungry, ___ they had only one apple.</b>', ['but', 'or'], 0, 'Hungry, yet only one apple: something different. Use <b>but</b>.'),
     P(JW, '<b>Do you want the apple, ___ do you want a cracker?</b>', ['or', 'but'], 0, 'It asks him to choose. Use <b>or</b>.'),
     P(JW, '<b>The drone flew over, ___ Dovid saw the arrow.</b>', ['and', 'or'], 0, 'One more thing happened. Use <b>and</b>.'),
-    P(JW, '<b>Scout was tired, ___ he kept sniffing.</b>', ['or', 'but'], 1, 'Tired, yet he kept going: a surprise. Use <b>but</b>.')
+    P(JW, '<b>Is Scout tired, ___ is he still sniffing?</b>', ['but', 'or'], 1, 'It asks us to choose. Use <b>or</b>.')
   ],
   L2: [
     YNP('The boys shivered and waited.', 1, 'One subject, <b>boys</b>, with two verbs. It is a compound predicate, not a compound sentence.'),
@@ -82,8 +83,8 @@ GRU({
     B('The night was cold, but the boys stayed together.', 'Join them using <b>, but</b>', 'Cold, yet they stayed together: a comma, then <b>but</b>.', [], { show: '<p class="spsent">The night was cold. The boys stayed together.</p>' }),
     B('We can wait here, or we can walk down.', 'Join them using <b>, or</b>', 'Two choices: a comma, then <b>or</b>.', [], { show: '<p class="spsent">We can wait here. We can walk down.</p>' }),
     P('Which one has the comma right?', '', ['The map tore, but the compass worked.', 'The map tore but, the compass worked.', 'The map, tore but the compass worked.'], 0, 'The comma goes before the joining word: <b>tore, but</b>.'),
-    P('Which one needs a comma?', '', ['Avrumi sat down and rested.', 'Avrumi sat down and Tzvi Hirsch rested.'], 1, 'Two subjects, <b>Avrumi</b> and <b>Tzvi Hirsch</b>: two sentences. Put a comma before and.'),
-    P('Which one needs a comma?', '', ['The ranger came and Scout came too.', 'The ranger came and smiled.'], 0, 'Two subjects, <b>the ranger</b> and <b>Scout</b>: two sentences. Put a comma before and.')
+    P('Which one needs a comma?', '', ['Avrumi sat down on the big rock and rested.', 'Avrumi sat down and Tzvi Hirsch rested.'], 1, 'Two subjects, <b>Avrumi</b> and <b>Tzvi Hirsch</b>: two sentences. Put a comma before and.'),
+    P('Which one needs a comma?', '', ['The ranger came and Scout came too.', 'The ranger came up the hill and smiled.'], 0, 'Two subjects, <b>the ranger</b> and <b>Scout</b>: two sentences. Put a comma before and.')
   ],
   big: { label: 'Fix the camp newspaper', pic: '/pics/core-c45-b2-ch10.webp', alt: 'Tzvi Hirsch tells the story at the campfire; the ranger holds up the red cap',
     lines: ['<b>The Pine Lake Ripple:</b>', 'The storm hit Ridge Trail. Two boys got lost. The boys were scared. They stayed calm. The drone flew at dawn. Dovid saw the arrow.'],
@@ -95,7 +96,7 @@ GRU({
       B('The dog found the cap, and the boys cheered.', 'Add a compound sentence for the end.', 'Two sentences joined by a comma and <b>and</b>. Either order is right.', [], { to: '*', show: '<p class="spsent">The dog found the cap. The boys cheered.</p>' })
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>The dog barked and the boys woke up.</b>',
-    opts: ['It needs a comma after Scout.', 'Two sentences are joined. It needs a comma before and.', 'Nothing is wrong.'], right: 1,
+    opts: ['It needs a comma after the word dog, right before barked.', 'Two sentences are joined. It needs a comma before and.', 'Nothing is wrong.'], right: 1,
     why: '<b>The dog barked</b> and <b>the boys woke up</b> are two sentences. Put a comma before <b>and</b>.', pay: 'Comma!',
     fix: B('The dog barked, and the boys woke up.', 'Fix it. Build it.', 'A comma before <b>and</b> joins the two sentences.', []) },
   mixed: [
@@ -112,7 +113,7 @@ GRU({
     B('The sun rose, and the boys woke up.', 'Join them using <b>, and</b>', 'Two sentences: a comma, then <b>and</b>.', [], { show: '<p class="spsent">The sun rose. The boys woke up.</p>' }),
     B('Avrumi was tired, but he smiled.', 'Join them using <b>, but</b>', 'Tired, yet he smiled: a comma, then <b>but</b>.', [], { show: '<p class="spsent">Avrumi was tired. He smiled.</p>' }),
     P('Which one has the comma right?', '', ['Scout ran, and the boys followed.', 'Scout ran and, the boys followed.', 'Scout, ran and the boys followed.'], 0, 'The comma goes before the joining word: <b>ran, and</b>.'),
-    W('Which one is a compound sentence?', '', ['Yehuda', 'Reb Akiva called and waited.'], ['Binyamin', 'Reb Akiva called, and Rabbi Weiss waited.'], 1, 'Two subjects, two sentences: <b>Reb Akiva called</b> and <b>Rabbi Weiss waited</b>.'),
+    W('Which one is a compound sentence?', '', ['Yehuda', 'Reb Akiva called the camp and waited by the gate.'], ['Binyamin', 'Reb Akiva called and Rabbi Weiss waited.'], 1, 'Two subjects, two sentences: <b>Reb Akiva called</b> and <b>Rabbi Weiss waited</b>. It needs a comma before and.'),
     YNP('The boys packed up, and they hiked down.', 0, 'Two sentences: <b>The boys packed up</b> and <b>they hiked down</b>.'),
     YNP('Tzvi Hirsch hugged Scout and laughed.', 1, 'One subject, two verbs: a compound predicate.'),
     P('Which one has the comma right?', '', ['The rain stopped but, the wind blew.', 'The rain stopped, but the wind blew.', 'The rain, stopped but the wind blew.'], 1, 'The comma goes before the joining word: <b>stopped, but</b>.')

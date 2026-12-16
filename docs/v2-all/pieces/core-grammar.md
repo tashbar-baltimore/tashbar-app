@@ -35,6 +35,11 @@
 | G2-8 | Plural nouns with -s and -es | GRAM.L02.08 | `/grammar/g2-8.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; review 2 done, every point fixed |
 | G2-9 | Proper nouns: names, days, months, holidays | GRAM.L02.09 | `/grammar/g2-9.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; review 2 done, every point fixed |
 | G2-10 | Plurals that change (men, feet, children) | GRAM.L02.10 | `/grammar/g2-10.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; review 2 done, every point fixed |
+| G2-11 | Collective nouns | GRAM.L02.11 | `/grammar/g2-11.html` | DRAFT: test passes, looked at as a boy; review GRAM-G2-B asked |
+| G2-12 | Possessive nouns ('s) | GRAM.L02.12 | `/grammar/g2-12.html` | DRAFT: test passes, looked at as a boy; review GRAM-G2-B asked |
+| G2-13 | Commas in a list and in a date | MECH.L02.01 | `/grammar/g2-13.html` | DRAFT: test passes, looked at as a boy; review GRAM-G2-B asked |
+| G2-14 | Action verbs | GRAM.L02.13 | `/grammar/g2-14.html` | DRAFT: test passes, looked at as a boy; review GRAM-G2-B asked |
+| G2-15 | Present-tense verbs (-s with one) | GRAM.L02.14 | `/grammar/g2-15.html` | DRAFT: test passes, looked at as a boy; review GRAM-G2-B asked |
 
 **Batch 1 (2026-12-16):** lessons 1-5. Each: hook, 2 warm-ups, 3 "Watch me" screens where the parts of a real sentence light up, 4 together screens (one "Who's right?"), an 18-item practice ladder (sort, tap the words, pick, build the sentence from word tiles), a big moment (fix a boy's note, step by step), What went wrong?, mixed review, a check of 6 (pass at 5) with a second set.
 
@@ -64,7 +69,7 @@ Answers point: G2-6 4, G2-7 1, G2-8 5, G2-9 1, G2-10 2; every other point 4-5, e
 - Every "fix it" mistake screen now shows the wrong line again above the tiles.
 
 ## Next
-Batch 3: Grade 2 lessons 11-15 (collective nouns; possessive nouns; commas in a series and in dates; action verbs; present-tense verbs).
+Batch 4 (after GRAM-G2-B passes): g2-16 past tense -ed (GRAM.L02.15), g2-17 future with will, g2-18 is/are/was/were, g2-19 has/have/had, g2-20 irregular past.
 
 ## Rules still to meet (honest)
 - Independent review (score 3+ on all 9 points) not yet done.
@@ -100,3 +105,12 @@ The table and status are in `docs/v2-all/pieces/grammar-3L3-HANDOFF.md` (one fil
 
 ## GRAM-G2-FIX re-review (REV3, session_01RmCu9o2AUsN3KcDJWCEzwr, 2026-12-16): Pass
 All ten Level 2 lessons pass (`docs/v2-gallery/reviews/grammar-g2-fix-rev3.json`): every REV1 point fixed, every rule true, 20 OK and 0 fails at both sizes, all MEET THE RULES. Scores of 3: pictures only. Left (not musts): a story picture on practice screens; a tap-in-the-sentence item in g2-4 and g2-5 Level 1; 'ch adds -es' breaks on stomach if a later lesson uses it.
+
+## Review GRAM-G3-A (g3-1 to g3-5), 2026-12-16, by 3L3 (session_019CjfB6guMhk3BUEHtjEAQG; did not build them)
+File `docs/v2-gallery/reviews/grammar-g3-a.json`. Played all five to Done at 1366 and 390 with misses: 10 OK, 0 fails. Every answer checked: **no wrong answers.**
+- **g3-1, g3-3: Pass** (they meet every rule).
+- **g3-2, g3-4, g3-5: Needs work.**
+**The 3 changes that matter most:**
+1. **g3-5 (and g3-2): never show the end mark on a "which kind is it?" choice.** The lesson teaches How sweet is it? / How sweet it is! by word order, but the picks show ? and !, so the mark gives the answer (NEVER BEND 7): g3-5 together 4, Level 2 items 1, 2, 3, 5 and the 'How hot the oven is!' Who's right, check 4, 9, 11; g3-2 together 4 and check 8 ('Which one is a question?'). Show them without end marks.
+2. **g3-4 teach 2:** "The subject you is hidden. It is not written." is not always true (You stay here. You go first.). Say "Most of the time, you is not written."
+3. **g3-2:** the tell-or-ask sorts: the only capital card is always a statement (names); and "helper word" is used for the linking is in "Hop is hungry" (Level 4 teaches helping and linking verbs apart): say "a word like is, can or will".

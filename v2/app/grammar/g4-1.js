@@ -5,6 +5,7 @@
    - A question asks and ends with a question mark. It OFTEN starts with is, can, do, who, what or how (not always: "You found it?").
    - A command tells someone to do something. The doer is you, but MOST commands do not say it. Most end with a period; a strong one can end with !.
    - An exclamation shows strong feeling and ends with !. It can start with What or How, like a question, but it does not ask.
+   No choice shows the end mark when the kind is the question (MISTAKES 32): the words decide, not the mark.
    Items never have two right end marks: What/How exclamations offer only ? and !; calm commands say "calmly"; a sort card has no end mark, so he sorts by meaning, not by looks.
    Builds on: Level 3, commands and exclamations (GRAM.L03.03-04). Engine: gr-unit.js. Story: Lost on the Ridge Trail (Grades 4-5 storybook B2). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
@@ -44,7 +45,7 @@ GRU({
   ],
   we: [
     So('Read each one. What is its job?', KS, [['we will wait under the rock', 0], ['where is the blue mark', 1], ['hold my hand', 2], ['how dark the sky is', 3]], 'Tells: <b>we will wait</b>. Asks: <b>where is</b>. Order: <b>hold my hand</b>. Feeling: <b>how dark the sky is</b>.', { hint: 'Does it tell, ask, order or show feeling?' }),
-    W('What kind is it? <b>I wonder where the trail goes.</b>', '', ['Avrumi', 'A question'], ['Tzvi Hirsch', 'A statement'], 1, 'It tells what he wonders. It does not ask. It is a <b>statement</b>.', { hint: 'Does it ask, or tell what he thinks?', pay: 'Tzvi Hirsch is right!' }),
+    W('What kind is it? <b>I wonder where the trail goes ___</b>', '', ['Avrumi', 'A question'], ['Tzvi Hirsch', 'A statement'], 1, 'It tells what he wonders. It does not ask. It is a <b>statement</b>.', { hint: 'Does it ask, or tell what he thinks?', pay: 'Tzvi Hirsch is right!' }),
     P('Avrumi says it calmly. Which end mark?', '<b>Put on your poncho ___</b>', ['?', '.', '!'], 1, 'A calm command ends with a <b>period</b>.', { hint: 'Is it an order or a question?' }),
     B('How fast the clouds move!', 'Avrumi is amazed. Build what he says.', 'It shows strong feeling. It does not ask. It ends with <b>!</b>', ['?'], { hint: 'Does it ask? Or show feeling?' })
   ],
@@ -70,8 +71,8 @@ GRU({
     B('Can you see the trail?', 'Turn it into a question.', 'Move <b>can</b> to the front: <b>Can you see the trail?</b>', ['.'], { show: '<p class="spsent">You can see the trail.</p>' }),
     B('Stay with me.', 'Turn it into a command.', 'A command tells him what to do: <b>Stay with me.</b>', ['will', '?'], { show: '<p class="spsent">You will stay with me.</p>' }),
     B('How tall the rock is!', 'Turn it into an exclamation. Start with How.', 'It shows strong feeling and ends with <b>!</b>', ['?'], { show: '<p class="spsent">The rock is very tall.</p>' }),
-    P(KIND, '<b>Tell me where you are.</b>', ['Question', 'Command'], 1, 'It tells someone to do something. It does not ask. It is a <b>command</b>.'),
-    P('Which one is a question?', '', ['How far we walked!', 'How far did we walk?', 'We walked so far.'], 1, '<b>How far did we walk?</b> asks something. The others do not ask.')
+    P(KIND, '<b>Tell me where you are ___</b>', ['Question', 'Command'], 1, 'It tells someone to do something. It does not ask. It is a <b>command</b>.'),
+    P('Which one is a question?', '', ['How far we walked', 'How far did we walk', 'We walked so very far'], 1, '<b>How far did we walk?</b> asks something. <b>How far we walked!</b> shows feeling.')
   ],
   big: { label: 'Fix Tzvi Hirsch\'s notebook', pic: '/pics/core-c45-b2-ch5.webp', alt: 'Night under the rock ledge; the boys look up at the stars',
     lines: ['<b>Tzvi Hirsch\'s notebook:</b>', 'What a night it was? Were we scared. I wonder if anyone heard the whistle? Stay put and stay together.'],
@@ -83,7 +84,7 @@ GRU({
       B('Stay where you are.', 'Add a command for a lost hiker.', 'A command tells him what to do. A period or ! both work.', ['?', '!'], { to: '*', show: '<p class="spsent">Tell a lost hiker what to do.</p>' })
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>How did Scout find them!</b>',
-    opts: ['It asks, so it needs a question mark.', 'It shows feeling, so ! is right.', 'It needs a period.'], right: 0,
+    opts: ['It asks, so it needs a question mark.', 'It shows strong feeling, so the ! at the end is right.', 'It needs a period.'], right: 0,
     why: '<b>How did Scout find them</b> asks something. It needs <b>?</b>', pay: 'It asks!',
     fix: B('How did Scout find them?', 'Fix it. Build it.', 'It asks something: <b>?</b>', ['!']) },
   mixed: [
@@ -102,8 +103,8 @@ GRU({
     B('Hand me the flashlight.', 'Build the command.', 'It tells someone to do something. It ends with a <b>period</b>.', ['?']),
     So('Read each one. What is its job?', KS, [['the ranger has a radio', 0], ['who saw my cap', 1], ['blow the whistle three times', 2], ['what a brave dog', 3]], 'Tells: <b>the ranger has a radio</b>. Asks: <b>who saw</b>. Order: <b>blow the whistle</b>. Feeling: <b>what a brave dog</b>.'),
     So('Read each one. What is its job?', KS, [['how tired we are', 3], ['please pack the map', 2], ['how long is the trail', 1], ['the rain stopped at dawn', 0]], 'Feeling: <b>how tired we are</b>. Order: <b>please pack</b>. Asks: <b>how long is</b>. Tells: <b>the rain stopped</b>.'),
-    W('What kind is it? <b>Tell me your name.</b>', '', ['Avrumi', 'A question'], ['Yehuda', 'A command'], 1, 'It tells someone to do something. It does not ask. It is a <b>command</b>.'),
-    P('Which one is an exclamation?', '', ['How tired we are!', 'How tired are we?', 'We are tired now.'], 0, '<b>How tired we are!</b> shows strong feeling. It does not ask.')
+    W('What kind is it? <b>Tell me your name ___</b>', '', ['Avrumi', 'A question'], ['Yehuda', 'A command'], 1, 'It tells someone to do something. It does not ask. It is a <b>command</b>.'),
+    P('Which one is an exclamation?', '', ['How tired we are', 'How tired are we', 'We are tired now'], 0, '<b>How tired we are!</b> shows strong feeling. <b>How tired are we?</b> asks.')
   ],
   done: { say: 'I can tell the four kinds of sentences!', pic: '/pics/core-c45-b2-ch10.webp', alt: 'Tzvi Hirsch tells the story at the campfire; the ranger holds up the red cap',
     made: 'Tzvi Hirsch\'s notebook, fixed', home: 'at supper, say one sentence of each kind.' }

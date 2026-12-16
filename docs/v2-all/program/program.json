@@ -8,28 +8,38 @@
     "1": [
      {
       "skill": "Short a",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws1.html",
+      "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U01",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Short i",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws2.html",
+      "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U02",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Short o",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws3.html",
+      "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U03",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Short e",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws4.html",
+      "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U04",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Short u",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws5.html",
+      "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U05",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Blends",
@@ -1909,35 +1919,35 @@
      },
      {
       "skill": "Collective nouns (a flock, a class)",
-      "lesson": "",
+      "lesson": "/grammar/g2-11.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.11",
       "game": "The Switch Yard, line G1-G2 A Flock of Words (from 1.0)"
      },
      {
       "skill": "Possessive nouns ('s)",
-      "lesson": "",
+      "lesson": "/grammar/g2-12.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.12",
       "game": "The Switch Yard, line O12 The Owner’s Mark"
      },
      {
       "skill": "Commas in a series and in dates",
-      "lesson": "",
+      "lesson": "/grammar/g2-13.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "MECH.L02.01",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Action verbs",
-      "lesson": "",
+      "lesson": "/grammar/g2-14.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.13",
       "game": "The Switch Yard, line N4 Action Words 3 (from 1.0)"
      },
      {
       "skill": "Present-tense verbs (-s with one)",
-      "lesson": "",
+      "lesson": "/grammar/g2-15.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.14",
       "game": "The Switch Yard (level to come)"
