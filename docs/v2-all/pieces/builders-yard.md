@@ -41,3 +41,11 @@ sent 2026-12-08 from another account) has not come back; the shared models stand
 ## Open questions
 - Art: GAME-E5-1 never came back, so it went again as GAME-E5-2 (2026-12-15, Gmail thread 1a27b39219afceb6), with a title painting added (`docs/art-orders/GAME-ART.md`). Until it arrives, the shared models stand in.
 - Taken over 2026-12-15 by session_0185JPkxckPduQExa89L85RN (the first builder moved to Snowline; quiet 5 hours).
+
+## Review 2 (REV3, 2026-12-16): Needs work (`docs/v2-gallery/reviews/builders-yard-rev3.json`)
+Scores: look 2, correctness 5, excitement 3, fun 3, feel 4. **No wrong answers:** all 16,606 items recomputed from their numbers, 0 differ. Review 1's points 3-6 are fixed (11 of 13 levels make the skill the move; the WHY card, the camera, the phone wagons), point 7 partly (rush orders, gold stone, halfway, the Gate Raising).
+The 3 changes that matter most:
+1. **Look:** block characters (the boy peeks over the wagon; on a phone he stands inside the wagons), cone pines, black-rimmed wheels. Re-send GAME-E5-1 or use the cast from art/.
+2. **E1 and J4** are still tap quizzes; make the move the skill (unload into three piles; load or take off pieces to make the jump).
+3. **Reading load:** cut Remember and WHY lines to 6-8 words and lead with the picture.
+Not checked: G6 random tapping and slow CPU; sound.

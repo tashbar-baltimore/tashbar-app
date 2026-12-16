@@ -221,7 +221,7 @@ export async function createSky(canvas) {
   const crystal = model('game-crystal', 0.9); crystal.visible = false; scene.add(crystal);
   function newGap(it, kind) {
     const a = it.a, b = it.b, op = it.op, r = Math.random;
-    const w = kind === 'spire' ? 4.2 + r() * 1.6 : 5.2 + r() * 2.6;
+    const w = (kind === 'spire' ? 4.2 + r() * 1.6 : 5.2 + r() * 2.6) * (camera.aspect < 0.8 ? 0.72 : 1);   /* a phone gets shorter gaps, so the builder and his beam fill the screen (review 2) */
     const whole = op === '+?' ? b : op === '-' ? a : op === '÷' ? a : null, stub = op === '+?' ? a : op === '-' ? b : 0;
     gap = { w, it, whole, stub, u: whole ? w / whole : 0, x0: edge, kind, beam: null, stubG: null };
     if (far) road.remove(far);
@@ -391,7 +391,7 @@ export async function createSky(canvas) {
   function shot(kind) {
     shotKind = kind; const tall = camera.aspect < 0.8;
     if (kind === 'title') { cam.tp.set(-12, 6, 22); cam.tl.set(4, 0.5, -6); }
-    else if (kind === 'gap' && gap) frame(gap.x0 + gap.w / 2 - (tall ? 0.4 : 0.8), gap.w + (tall ? 3.6 : 11), band - 0.5);
+    else if (kind === 'gap' && gap) frame(gap.x0 + gap.w / 2 - (tall ? 1.1 : 0.8), gap.w + (tall ? 3.4 : 11), band - 0.5);
     else if (kind === 'cross') frame(boyX + 3, tall ? 10 : 16, band - 0.5);
     else if (kind === 'wide') frame(edge + 4, tall ? 22 : 34, 0.05);
     else if (kind === 'finale' && far) { cam.tp.set(far.position.x - 4, 7, 24); cam.tl.set(far.position.x + 1, 2.5, 0); }
