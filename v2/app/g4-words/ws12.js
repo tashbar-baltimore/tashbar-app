@@ -4,7 +4,7 @@
    New rule: some letters are written but not heard. k before n (kneel), w before r (wrist), b after m (thumb) or before t (doubt), w after s (answer).
    Builds on: Unit 7 (digraphs). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws12', skill: 'I can spell words with silent letters.', teams: 'kn|wr|mb|bt|ee|ou|le|igh|ng',
+id: 'g4-ws12', skill: 'I can spell words with silent letters.', builds: 'Unit 7: digraphs', teams: 'kn|wr|mb|bt|ee|ou|le|igh|ng',
 say: { kneel: 'n · ee · l (k is silent)', knot: 'n · o · t (k is silent)', knock: 'n · o · ck (k is silent)', knife: 'n · i · f + silent e (k is silent)',
  wrinkle: 'r · i · n · k · le (w is silent)', wrist: 'r · i · s · t (w is silent)', write: 'r · i · t + silent e (w is silent)', wrong: 'r · o · ng (w is silent)',
  thumbs: 'th · u · m · s (b is silent)', lamb: 'l · a · m (b is silent)', climb: 'c · l · i · m (b is silent)', doubtful: 'd · ou · t · f · u · l (b is silent)', answer: 'a · n · s · er (w is silent)' },

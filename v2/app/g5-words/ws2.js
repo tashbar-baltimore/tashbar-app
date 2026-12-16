@@ -3,7 +3,7 @@
    New rule: each long vowel has a few spellings. Long a: a_e, ai, ey (prey). Long e: ee, ea, e_e. Long i: i_e, y_e (type), i before nd (grind).
    Long o: oa, ow, o before lk or ld (yolk, folks). Builds on: Unit 1. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws2', skill: 'I can spell long vowels in many ways.', teams: 'ai|ey|ee|ea|oa|ow|ch|th|nd|lk',
+id: 'g5-ws2', skill: 'I can spell long vowels in many ways.', builds: 'Unit 1: short vowels; Level 4 Units 2-5: long vowels', teams: 'ai|ey|ee|ea|oa|ow|ch|th|nd|lk',
 say: { rough: 'r · ou · gh (ou says short u, gh says /f/)', eight: 'eigh · t (eigh says long a)', great: 'g · r · ea · t (ea says long a)', prey: 'p · r · ey (ey says long a)', type: 't · y · p + silent e (y says long i)', grind: 'g · r · i · nd (i is long before nd)', yolk: 'y · o · lk (l is silent; o is long)', folks: 'f · o · lk · s (l is silent; o is long)',
  theme: 'th · e · m + silent e', paste: 'p · a · s · t + silent e', growth: 'g · r · ow · th (grow + th)', tenth: 't · e · n · th', decay: 'de · cay' },
 groups: [

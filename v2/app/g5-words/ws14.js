@@ -3,7 +3,7 @@
    New rule: a consonant + le is always the last syllable: ta · ble, sad · dle. A long vowel before it stays open (one consonant); a short vowel needs two consonants (dd, tt, mb, mp).
    /ul/ at the end can also be al or el (royal, label): learn those. terrible (three parts) is spelled in the "We do" step, not sorted. Builds on: Unit 11. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws14', skill: 'I can spell words that end in le, al or el.', teams: 'ea|ee|our|al|el|le',
+id: 'g5-ws14', skill: 'I can spell words that end in le, al or el.', builds: 'Unit 11: open syllables', teams: 'ea|ee|our|al|el|le',
 say: { stable: 'sta · ble (open: long a)', table: 'ta · ble (open: long a)', noble: 'no · ble (open: long o)', beetle: 'bee · tle (ee)', eagle: 'ea · gle (ea)',
  saddle: 'sad · dle (short a: dd)', cattle: 'cat · tle (short a: tt)', stumble: 'stum · ble (short u: mb)', kettle: 'ket · tle (short e: tt)', cripple: 'crip · ple (short i: pp)', sample: 'sam · ple (short a: mp)',
  royal: 'roy · al (ends with al)', hospital: 'hos · pi · tal (ends with al)', legal: 'le · gal (ends with al)', label: 'la · bel (ends with el)', vocal: 'vo · cal (ends with al)', journal: 'jour · nal (our says /er/; ends with al)', medal: 'med · al (ends with al)', several: 'sev · er · al (ends with al)',

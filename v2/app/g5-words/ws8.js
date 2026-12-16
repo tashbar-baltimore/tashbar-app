@@ -4,7 +4,7 @@
    if the last syllable is not stressed, don’t (threaten → threatening). (2) Silent e: drop it (amuse → amusing). (3) Consonant + y: y to i before ed (apply → applied).
    (4) Otherwise just add (accept → accepted). Builds on: Grade 4 Units 16-17. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws8', skill: 'I can add ed and ing to any word.', teams: 'ing|ed',
+id: 'g5-ws8', skill: 'I can add ed and ing to any word.', builds: 'Level 4 Units 16-17: ed, ing and y to i', teams: 'ing|ed',
 say: { opened: 'open + ed (stress on o, so no double)', visited: 'visit + ed (stress on vis, so no double)', traveled: 'travel + ed (stress on trav, so no double)', diaries: 'diary: y to i, + es', jogging: 'jog + g + ing', dripping: 'drip + p + ing', skimmed: 'skim + m + ed', regretted: 're · GRET + t + ed (stress on gret)', forbidding: 'for · BID + d + ing (stress on bid)', referred: 're · FER + r + ed (stress on fer)',
  amusing: 'amuse, drop the e, + ing', easing: 'ease, drop the e, + ing', injured: 'injure, drop the e, + ed', deserved: 'deserve, drop the e, + ed', complicated: 'complicate, drop the e, + ed', fascinated: 'fascinate, drop the e, + ed',
  applied: 'apply: y to i, + ed', relied: 'rely: y to i, + ed', qualified: 'qualify: y to i, + ed', envied: 'envy: y to i, + ed',

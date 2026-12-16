@@ -3,7 +3,7 @@
    New rule: pre = before, dis = not or the opposite, mis = wrongly, in = not. Add the prefix to the whole word and change nothing: dis + approve = disapprove (one s), in + correct = incorrect.
    Sorted by prefix. Builds on: Unit 17. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws23', skill: 'I can spell words with pre, dis, mis and in.', teams: 'pre|dis|mis|in',
+id: 'g5-ws23', skill: 'I can spell words with pre, dis, mis and in.', builds: 'Unit 17: prefixes', teams: 'pre|dis|mis|in',
 say: { prewash: 'pre + wash', preheats: 'pre + heats', preview: 'pre + view (iew says /yoo/)', prejudge: 'pre + judge (dge)',
  disable: 'dis + able', discolor: 'dis + color', disconnect: 'dis + connect', discomfort: 'dis + comfort', dismount: 'dis + mount', disobey: 'dis + obey (ey says long a)', dishonest: 'dis + honest (silent h)', disapprove: 'dis + approve (one s, two p’s)',
  mistaken: 'mis + taken', mistrust: 'mis + trust', misjudge: 'mis + judge (dge)', misunderstand: 'mis + understand',

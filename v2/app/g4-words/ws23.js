@@ -4,7 +4,7 @@
    New rule: two vowels that work as a team stay in the same syllable: train · er, re · veal, a · float. Never split a team.
    oatmeal has two teams (oa, ea), so it is taught on its own, not sorted. Builds on: Unit 22 (open syllables). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws23', skill: 'I can spell words with vowel teams.', teams: 'ai|ee|ea|oa|er|ve|se|st',
+id: 'g4-ws23', skill: 'I can spell words with vowel teams.', builds: 'Unit 22: open syllables', teams: 'ai|ee|ea|oa|er|ve|se|st',
 say: { tiger: 'ti · ger', beside: 'be · side', foggy: 'fog · gy', trainer: 'train · er (ai stays together)', staircase: 'stair · case (ai stays together)', reveal: 're · veal (ea stays together)', increase: 'in · crease (ea stays together)', afloat: 'a · float (oa stays together)', oatmeal: 'oat · meal (oa and ea)', sleeve: 'sl · ee · v · e' },
 groups: [
  { bin: 'ai', tap: 'ai', words: ['brain', 'trainer', 'staircase', 'paint'] },

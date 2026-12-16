@@ -4,7 +4,7 @@
    New rule: a prefix goes in front of a base word and changes its meaning. Spell the prefix, then spell the base word the same as always.
    un- means "not" or "undo", in- means "not", re- means "again", sub- means "under". Builds on: Unit 5 (long o). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws6', skill: 'I can spell words with prefixes.',
+id: 'g4-ws6', skill: 'I can spell words with prefixes.', builds: 'Unit 1: short vowels (un, re, pre go in front of words he can spell)',
 say: { unblock: 'un + block', unlock: 'un + lock', unpack: 'un + pack', unsafe: 'un + safe', rewash: 're + wash', refill: 're + fill', retell: 're + tell', redo: 're + do',
  incorrect: 'in + correct', incomplete: 'in + complete', subway: 'sub + way', submarine: 'sub + marine' },
 groups: [
@@ -28,8 +28,8 @@ hook: { label: 'The locked door', title: 'Yehuda could not <em>unlock</em> the d
 hookb: { kind: 'pick', say: 'Which word means to open with a key?', show: '<p class="spsent">un- means undo.</p>', opts: ['unlock', 'relock'], right: 0, n: 'unlock',
  why: '<b>un</b> + lock: undo the lock. <b>unlock</b>.', pay: 'un means undo!' },
 teach: [
- { label: 'un-', title: 'Watch me spell <em>unlock</em>.', parts: ['un', 'l', 'o', 'ck'], notes: ['The prefix: <b>un</b>. It means undo.', '/l/. Write <b>l</b>.', 'Short o. Write <b>o</b>.', '/k/ after a short vowel. Write <b>ck</b>.'], end: 'un + lock: the base word stays the same. unlock.' },
- { label: 're-', title: 'Now <em>refill</em>.', parts: ['re', 'f', 'i', 'll'], notes: ['The prefix: <b>re</b>. It means again.', '/f/. Write <b>f</b>.', 'Short i. Write <b>i</b>.', '/l/ after a short vowel. Write <b>ll</b>.'], end: 're + fill: fill again. refill.' },
+ { label: 'un-', title: 'Watch me spell <em>unlock</em>.', parts: ['un', 'l', 'o', 'ck'], notes: ['The prefix: <b>un</b>. It means undo.', '/l/. Write <b>l</b>.', 'Short o. Write <b>o</b>.', '/k/ at the end of a short word, after a short vowel. Usually <b>ck</b>.'], end: 'un + lock: the base word stays the same. unlock.' },
+ { label: 're-', title: 'Now <em>refill</em>.', parts: ['re', 'f', 'i', 'll'], notes: ['The prefix: <b>re</b>. It means again.', '/f/. Write <b>f</b>.', 'Short i. Write <b>i</b>.', '/l/ at the end of a short word, after a short vowel. Usually <b>ll</b>.'], end: 're + fill: fill again. refill.' },
  { label: 'in-', title: 'Now <em>incorrect</em>.', parts: ['in', 'c', 'o', 'rr', 'e', 'c', 't'], notes: ['The prefix: <b>in</b>. It means not.', '/k/. Write <b>c</b>.', 'A quick o. Write <b>o</b>.', '/r/. correct has <b>rr</b>.', 'Short e. Write <b>e</b>.', '/k/. Write <b>c</b>.', '/t/. Write <b>t</b>.'], end: 'in + correct: not correct. incorrect. Keep both r\u2019s!' }
 ],
 who: { kind: 'who', say: 'How do you spell "incorrect"? Who\u2019s right?', show: '<p class="spsent">One answer was ___, so I fixed it.</p>',

@@ -5,7 +5,7 @@
    try the long vowel first (ti · ger); if that is not a word, close it and make the vowel short (cab · in). be- and de- are open too (be · side).
    Builds on: Unit 21 (closed syllables). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws22', skill: 'I can spell words with open syllables.', teams: 'ou|er|ide',
+id: 'g4-ws22', skill: 'I can spell words with open syllables.', builds: 'Unit 21: closed syllables', teams: 'ou|er|ide',
 say: { music: 'mu · sic (u says its name)', pilot: 'pi · lot (i says its name)', spider: 'spi · der (i says its name)', summer: 'sum · mer', blanket: 'blan · ket', open: 'o · pen', even: 'e · ven', lemon: 'lem · on', famous: 'fa · mous (a says its name)', bison: 'bi · son (i says its name)', clover: 'clo · ver (o says its name)', tiger: 'ti · ger (i says its name)', paper: 'pa · per (a says its name)', robot: 'ro · bot (o says its name)',
  beside: 'be (open) · side', demand: 'de (open) · mand', begin: 'be (open) · gin', decide: 'de (open) · cide',
  cabin: 'cab · in (short a)', planet: 'plan · et (short a)', river: 'riv · er (short i)', visit: 'vis · it (short i)' },
