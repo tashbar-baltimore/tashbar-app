@@ -54,3 +54,4 @@ Not checked: G6 random tapping and slow CPU; sound.
 - 2 (fixed): E1 Stretch it: the load stands in three piles; he taps a pile and types its worth (8 slabs: 800); 0 piles take 0. J4 Which jump: he turns the first load into the second with the + and − buttons (trades included); the jump is read from what he did; right: "That was +10!". The skill is now the move in all 13 levels.
 - 3 (fixed): every How to do it and Remember sentence is 8 words or fewer; the WHY card shows the right load first, then one short line; 0 places are left out of the miss line.
 - 1 (waits): real characters and painted trees wait on art order GAME-E5-2.
+- G6 (2026-12-16, by the builder, not a review): 5 minutes of random taps at 1366 with the CPU slowed 4x, and 4 minutes at 390 from E1: 0 page errors, nothing wider than the screen, never stuck. This container draws 3D in software, so only 72 and 40 taps fit; a reviewer on a real Chromebook should still do the full G6.
