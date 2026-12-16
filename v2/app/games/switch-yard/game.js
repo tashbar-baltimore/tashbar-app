@@ -428,6 +428,8 @@
     if (pair) {
       take = R.queue.splice(0, Math.min(size, R.queue.length));
       if (take.length < 4) for (var f = 0; f < l.count && take.length < 4; f++) if (!R.used[R.lv + '#' + f]) { R.used[R.lv + '#' + f] = 1; take.push({ lv: R.lv, i: f }); }
+      var inCut = function (f) { return take.some(function (c) { return c.lv === R.lv && c.i === f; }); };   /* a short line ran out of new cars: cars he already sorted ride again (4 at least, so it is never a guess) */
+      for (var f2 = 0; f2 < l.count && take.length < 4; f2++) if (!inCut(f2)) take.push({ lv: R.lv, i: f2 });
       want = Math.min(want, take.length - 1);
       var yes = shuffle(take.map(function (c, k) { return k; })).slice(0, Math.max(1, want));
       take.forEach(function (c, k) { var it = B.item(c.lv, c.i), right = trackOf(c), other = it.levers.filter(function (v) { return v !== right; })[0]; c.truth = yes.indexOf(k) >= 0; c.word = c.truth ? right : other; });
@@ -437,6 +439,9 @@
       for (var q = 0; q < R.queue.length && take.length < size; q++) { var c = R.queue[q], t = trackOf(c); if (n[t] < need(t)) { n[t]++; take.push(c); R.queue.splice(q, 1); q--; } }
       [tr[0], tr[1]].forEach(function (t) {   /* the queue ran short of a track: fresh cars of that track (or review cars of the same levers) */
         for (var f = 0; f < l.count && n[t] < Math.min(2, need(t)); f++) if (!R.used[R.lv + '#' + f] && trackOf({ lv: R.lv, i: f }) === t) { R.used[R.lv + '#' + f] = 1; n[t]++; take.push({ lv: R.lv, i: f }); }
+      });
+      [tr[0], tr[1]].forEach(function (t) {   /* still short (a short line): cars he already sorted ride again, so a cut has 2 of each track */
+        for (var f = 0; f < l.count && n[t] < Math.min(2, need(t)); f++) if (trackOf({ lv: R.lv, i: f }) === t && !take.some(function (c) { return c.lv === R.lv && c.i === f; })) { n[t]++; take.push({ lv: R.lv, i: f }); }
       });
       if (!n[target]) target = tr[0] === target ? tr[1] : tr[0];
       take.forEach(function (c) { c.truth = trackOf(c) === target; });
