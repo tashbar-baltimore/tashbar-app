@@ -54,3 +54,13 @@ HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.
 2. Done (second batch): R1, E1, H1, D0, TA, FP; every Sky Bridges row on the map now has its level (36). Odd/even and pattern rule
    are marked "none" in the map. When the lesson seat builds a lesson for one of these codes, it adds the HALF.map line.
 3. Painted cast; fresh review 2; then the HoS look (gate 6).
+
+## Seat 2G2, rebuild (2026-12-16, HoS: "rebuild The Sky Bridges in 2.0 ... starting from your newest work")
+- Art: order GAMES-SKY-2 (docs/art-orders/GAMES-SKY-2.md) emailed to the image account: paint for the people (cloth, wool, skin, hair,
+  beard, leather), two face sheets (boy, guide) and a title picture. Nothing from GAMES-SKY-1 ever came back.
+- Stand-in until it comes: every figure part has the plaster texture tinted (`PAINT` in world.js), and the bridge bindings use the rope texture,
+  so no figure part is a plain colour (art bible rule 2).
+## Next
+1. When GAMES-SKY-2 arrives: add it to art/ with catalog rows, set PAINT per part (cloth/wool/skin/hair/beard/leather), put the face
+   sheets on the heads (one third per mood, swapped by the rig's mood), and the title picture behind the title card.
+2. Fresh review 2 (G8: look, correctness, excitement, fun and feel all 5), fix its findings; then the HoS look (gate 6).
