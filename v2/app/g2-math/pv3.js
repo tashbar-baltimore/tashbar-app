@@ -45,7 +45,7 @@
     PV.ask(sc, { kind: 'stretch', n: 476, say: 'Warm-up! Stretch <em>476</em>.', pay: '400 + 70 + 6.' }, 'learn', PV.go);
   } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'compare', say: 'Grade 1 warm-up: tap the <em>bigger</em> one.', opts: [58, 85], right: 1, why: 'Tens first: 8 tens beat 5 tens. 85 is bigger.', pay: '8 tens beat 5 tens.' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'compare', say: 'Level 1 warm-up: tap the <em>biggest</em> one.', opts: [58, 85, 49], right: 1, why: 'Tens first: 8 tens beat 5 tens and 4 tens. 85 is the biggest.', pay: '8 tens beat 5 tens.' }, 'learn', PV.go);
   } });
   var worked = function (sc, title, a, b, notes, end, lit) {
     var step = 0, x = H(a), y = H(b);

@@ -1,0 +1,296 @@
+{
+ "batch": "WS-G45-FIX part 1: the ws-unit.js maker change (blank, cue) and g4-words ws1-ws10 (seat 1L2's fixes)",
+ "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of these units)",
+ "date": "2026-12-16",
+ "kind": "lesson re-review",
+ "how": "Read the maker change (v2/app/g2-words/ws-unit.js: group `blank`, named group k, BLANKED tap-to-hear, `cue`) and every group, rule line (teach end, oops, hint), heart word and rhyme set of g4 ws1-10. Scanned all 48 g4/g5 units' groups (script): no unit mixes hidden and shown piles. Played g4 ws1-10 to Done at 1366 (3 stars) and 390 with misses (2 stars): 20 OK, 0 fails. Looked at g4 ws2's opening tap-every-word at 390.",
+ "maker": {
+  "verdict": "Pass with two fixes",
+  "change": [
+   "1. NOT BY LOOKS, still a leak (MISTAKES 7c): a group blank with a named group k (a_e, e_e, i_e, o_e) shows two gaps around the kept consonant ('p?l?', 'sl?t?', 'th?s?'), while every other pile shows one gap. So the magic-e pile is found by counting gaps in g4 ws2, ws3, ws4, ws5 (and any unit using k). Fix in the maker: one gap from the vowel to the end of the word for every group in a blanked sort ('p?' for pale, 'r?' for rail, 'w?' for weigh), or one gap of the same look for every card, so the shape never tells the pile.",
+   "2. Tap to hear vs tap to choose: in 'Tap every word with ...' (findall) the same tap that says the word also picks the card, so hearing all six picks all six and he must untap the wrong ones. Give blanked cards a small speaker of their own (tap it to hear), or make the first tap only say the word."
+  ],
+  "keep": [
+   "The regex check that every word of a blanked group matches its blank (throws at load).",
+   "`cue` on words said two ways ('lead (the metal)')."
+  ]
+ },
+ "lessons": {
+  "g4-words/ws1": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right (gym, build, wealth with their short vowels).",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "Magic-e pile still spotted by looks: its cards show two gaps (p?l?, sl?t?) while every other card has one (maker point 1)."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; heart words people, police, ski are real.",
+   "missing": [],
+   "change": [
+    "Magic-e pile still spotted by looks: its cards show two gaps (p?l?, sl?t?) while every other card has one (maker point 1)."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws4": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "Magic-e pile still spotted by looks: its cards show two gaps (p?l?, sl?t?) while every other card has one (maker point 1). 'Long i before t is often igh' is fair (kite, white are the other way: keep 'often')."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "Magic-e pile still spotted by looks: its cards show two gaps (p?l?, sl?t?) while every other card has one (maker point 1).",
+    "Teach 3 end: 'o before ld, lt, st often says long o' is not true for st (cost, lost, frost, cloth are short). Say 'o before ld and lt says long o: mold, bolt. most and post too.'"
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws6": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Needs work",
+   "ready": "Fix first",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "STILL BY LOOKS (MISTAKES 7c): piles 'un-', 're-', 'in-, sub-' with 'Sort by the prefix. Look at the first part of the word.' He sorts by spotting the first letters. Sort by meaning instead (not / again / under), as g5 ws17 does, or blank the prefix and play the word.",
+    "builds says 'un, re, pre go in front' but the unit has un, re, in, sub (no pre)."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; rules say 'after a long vowel: ch' and name much, such, rich, which.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws9": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right (heart words heart, warm, word break ar/or).",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws10": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Needs work",
+   "ready": "Fix first",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "STILL BY LOOKS (MISTAKES 7c): piles '-ly', '-ful', '-ness, -est' with 'Look at the end of the word.' Sort by what the suffix does (in a way / full of / being, most) or blank the suffix and play the word."
+   ],
+   "upgrade": []
+  }
+ },
+ "also_seen_outside_this_part": [
+  "g4 ws17 ('+ er, est / + ed / + ly', 'Look at the end') and g5 ws9 (contraction piles named by the visible ending n't, 've, 's) still sort by looks; g4 ws28 (prefix only / suffix only / both) is close to it.",
+  "g5 ws22 sorts homophones by meaning with no sentence: several cards fit two piles (MISTAKES 3): peer (a person, or to look), prey (an animal, or to hunt), waste (to throw away, or trash), presents (gifts, or shows), counsel (advice, or a lawyer), poll (a vote, or to ask). Give each card a cue or a sentence, or drop the two-pile words."
+ ]
+}

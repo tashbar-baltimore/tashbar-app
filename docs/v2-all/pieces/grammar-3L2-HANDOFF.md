@@ -11,10 +11,9 @@ Session: session_01BjE2DdT899YcWXEPcMi1ob (PROMPT-V4). Level split: `docs/v2-all
   - program.json `lesson` + `game` lines for the five codes; mk.py run.
 
 ## Next (exact)
-1. **Batch 2 built and waiting for review: GRAM-G3-B** (grammar g3-6 .. g3-10, barn story). All five together: 10 OK, 0 fails (1366 all right, 390 with misses); audit: every rule met but the review. Words checked with `longest.js`: right choice longest in at most 5 of 28 picks (g3-6), 1 (g3-7), 0 (g3-8, g3-9, g3-10). Command/exclamation labels are now 'a command' / 'an exclamation' (g3-6, g3-7, g3-10).
-2. While GRAM-G3-B waits: **no new lessons.** Review the oldest batch in LANES.md's queue that has no reviewer and that this seat did not build (write `docs/v2-gallery/reviews/<batch>-3l2.json`, fill the LANES row). Then fix GRAM-G3-B's notes when they come.
-3. After GRAM-G3-B passes: two lines in `docs/v2-all/CHANGES.md`; then batch 3 (Level 3 grammar lessons 11-15 from her book: see program.json, codes after GRAM.L03.08).
-4. Done reviews by this seat: GRAM-G2-B-FIX (`grammar-g2-b-fix-3l2.json`), L1-MATH-A (`g1-math-a-3l2.json`).
+1. GRAM-G3-B **passed** (2L0, `grammar-g3-b-2l0.json`); its small notes are done (g3-7 three picks with a second name, g3-10 mixed choice, g3-9 joins with the phrase at the end). CHANGES lines written (by the reviewer; the "waits on 3L2" line now says done).
+2. **Batch 3 (g3-11 .. g3-15), camp story (g2-camp pages: Shmuli, Dov, Eli, Hop, Abba).** g3-11 GRAM.L03.09 compound predicates and g3-12 GRAM.L03.10 simple sentences: built, 0 fails. Next: (g3-12 done) GRAM.L03.10 simple sentences (one subject + one predicate, either may be compound; still simple), g3-13 GRAM.L03.11 compound sentences (two simple sentences joined with a comma and and/but/or), g3-14 MECH.L03.03 punctuating simple and compound sentences (comma only before the joining word of a compound sentence, none in a compound predicate), g3-15 GRAM.L03.12 nouns (person, place, thing; animals count as things or say "animal"). Then review queue line GRAM-G3-C.
+3. Done reviews by this seat: GRAM-G2-B-FIX, L1-MATH-A.
 
 ## Batch 2 decisions (for the reviewer)
 - g3-6: every end-mark item says HOW it is said (softly, shouts, in fear, with joy); command-or-exclamation picks show only lines ending in !, so the mark never decides the kind; no "please ... !".

@@ -17,8 +17,8 @@
     same: function () { var p = PV.pick(PAIRS), a = p[0], b = p[1], d = p[2], ok = R(0, 1), n = ok ? a * d / b : a * d / b + PV.pick([-1, 1]); if (n < 1) { n = a * d / b; ok = 1; }
       var first = I.cover(p); first.say = 'Shade ' + a + '/' + b + ' in ' + d + ' pieces.';
       first.then = { kind: 'pick', say: 'Are ' + a + '/' + b + ' and ' + n + '/' + d + ' the same share?', show: '<div class="num" style="text-align:center">' + a + '/' + b + ' &nbsp; and &nbsp; ' + n + '/' + d + '</div>',
-        opts: ['Yes, the same share', 'No, not the same'], right: ok ? 0 : 1, n: ok ? 'yes' : 'no', short: 'same ' + a + b + n + d,
-        why: a + '/' + b + ' = ' + a * d / b + '/' + d + '. ' + (ok ? '<b>Yes</b>, the same.' : '<b>No</b>, ' + n + '/' + d + ' is not.') }; return first; }
+        opts: ['Yes, the same', 'No, ' + n + '/' + d + ' is more', 'No, ' + n + '/' + d + ' is less'], keep: true, right: ok ? 0 : (n * b > a * d ? 1 : 2), n: ok ? 'yes' : (n * b > a * d ? 'more' : 'less'), short: 'same ' + a + b + n + d,
+        why: a + '/' + b + ' = ' + a * d / b + '/' + d + '. ' + (ok ? '<b>Yes</b>, the same.' : '<b>No</b>, ' + n + '/' + d + ' is ' + (n * b > a * d ? 'more' : 'less') + '.') }; return first; }
   };
   var LEVELS = [
     { name: 'Level 1: halves', n: 4, gen: function (k) { return [function () { return I.cover([[1, 2, 4], [1, 2, 6], [1, 2, 8]][turn++ % 3]); }, function () { return I.cover([1, 3, 6]); }, function () { return I.cover([1, 4, 8]); }, function () { return I.cover([1, 2, 10]); }][k](); } },

@@ -113,8 +113,10 @@
      },
      {
       "skill": "Diphthongs ou, ow, oi, oy",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws16.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U16",
+      "game": "Snowline (level to come)"
      }
     ],
     "2": [
@@ -2218,31 +2220,31 @@
      },
      {
       "skill": "Compound predicates",
-      "lesson": "",
+      "lesson": "/grammar/g3-11.html",
       "source": "her Grade 3 grammar book, lesson 13-14 (two book lessons: the second, a review, goes to the game)",
       "code": "GRAM.L03.09",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: two predicates)"
      },
      {
       "skill": "Simple sentences",
-      "lesson": "",
+      "lesson": "/grammar/g3-12.html",
       "source": "her Grade 3 grammar book, lesson 15",
       "code": "GRAM.L03.10",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: simple or not)"
      },
      {
       "skill": "Compound sentences",
-      "lesson": "",
+      "lesson": "/grammar/g3-13.html",
       "source": "her Grade 3 grammar book, lesson 16",
       "code": "GRAM.L03.11",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: simple or compound)"
      },
      {
       "skill": "Punctuating simple and compound sentences",
-      "lesson": "",
+      "lesson": "/grammar/g3-14.html",
       "source": "her Grade 3 grammar book, lesson 17-18 (two book lessons: the second, a review, goes to the game)",
       "code": "MECH.L03.03",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files (Level 3 level to come: commas in compound sentences)"
      },
      {
       "skill": "Nouns",

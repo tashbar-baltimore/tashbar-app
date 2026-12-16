@@ -15,7 +15,7 @@
       why: n + ' ÷ ' + g + ' = <b>' + b + ' bags</b>. Check: ' + b + ' × ' + g + ' = ' + n + '.' }; },
     kind: function () { var g = R(3, 5), b = R(3, 6), n = g * b, sh = R(0, 1),
         st = sh ? n + ' pens, ' + g + ' boys. How many each?' : n + ' pens, ' + g + ' in a box. How many boxes?';
-      return { kind: 'pick', say: 'Sharing, or making groups?', show: '<p class="num" style="text-align:center;font-size:26px">' + st + '</p>', opts: ['Sharing among boys', 'Making groups of the same'], right: sh ? 0 : 1, n: sh ? 'sharing' : 'groups', short: 'which divide',
+      return { kind: 'pick', say: 'What kind of story is it?', show: '<p class="num" style="text-align:center;font-size:26px">' + st + '</p>', opts: ['Sharing among boys', 'Making groups of the same', 'Putting groups together'], keep: true, right: sh ? 0 : 1, n: sh ? 'sharing' : 'groups', short: 'which divide',
         why: sh ? 'We know the boys. Find each share: <b>sharing</b>.' : 'We know how many in each. Find the boxes: <b>groups</b>.' }; },
     fact: function () { var k = R(2, 9), q = R(2, 9), n = k * q; return { kind: 'pad', n: q, say: 'What is ' + n + ' ÷ ' + k + '?', show: '<div class="num" style="text-align:center">' + n + ' ÷ ' + k + ' = <span style="color:#e0452b">?</span></div>', short: n + ' ÷ ' + k,
       why: 'Share ' + n + ' among ' + k + ': ' + q + ' each. ' + k + ' × ' + q + ' = ' + n + '. <b>' + q + '</b>.' }; },
