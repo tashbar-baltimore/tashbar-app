@@ -14,6 +14,12 @@ Session: session_011aBuQqi8SFUjsbP7zi7SZR, took REV5 2026-12-16 20:45 UTC. Built
 
 - 22:30 g2-words ws3, ws8-ws10 re-scored after adding `supersedes` to their re-reviews (MISTAKES 54); fact2 re-scored. GRAM-G4-D reviewed (grammar-g4-d-rev5.json): g4-17, 18, 19 Pass; g4-16 (3 wrong answers) and g4-20 (teach highlights) Needs work. 233. MISTAKES 61.
 
+- 23:10 SKY-2G2-FIX3 reviewed (sky-bridges-rev5.json): Needs work (RULES 12 coin-flip It fits; rule 15 not met). Level 6 152 facts all right. MISTAKES 62.
+
+- 23:30 GRAM-G4-D-FIX re-reviewed: g4-16, g4-19, g4-20 Pass (grammar-g4-d-fix-rev5.json). 249 of 258.
+
+- 23:45 Queue empty. Fixed g2-math/fact1 as FIX4 (seat 2L released; math-g8-fix-3l.json's two draw-range points, MISTAKES 52) and asked MATH-G8-FIX2. REV5 NEVER reviews fact1 now.
+
 ## Exact next step
 0. (done) grammar/g4-7: its re-review passed (grammar-g4-b-fix-1l0.json, now with supersedes) but the page was not in the audit run: run `G2ONLY=grammar/g4-7` with STDAUDIT_FAST, then audit.py + mk.py.
 2. Tell 3L/3L3: g3-14 and g4-6 now fail MISTAKES 47 (a choice never right): see audit.json.
@@ -22,3 +28,7 @@ Session: session_011aBuQqi8SFUjsbP7zi7SZR, took REV5 2026-12-16 20:45 UTC. Built
 ## How
 - Runner: `STDAUDIT=<f> STDAUDIT_FAST=1 G2SHOTS=<dir> G2ONLY=<pages> node docs/v2-gallery/reviews/tools/rev3-runner.js v2/tests/g2-math-pv.js` (FAST = 1366 only; leave FAST out for 1366 + 390 with misses). Then `python3 docs/v2-all/program/audit.py <f>`, `python3 docs/v2-all/program/mk.py`, and check the count did not go down.
 - Level 1 Word Study: `node v2/app/g1-words/check-keys.js`, `node v2/app/g1-words/check-read.js`.
+
+## 2026-12-16 late check
+- Queue: only MATH-G8-FIX2 open (REV5 fixed fact1, so another reviewer takes it). g4-6 now passes the audit; g3-14 still fails MISTAKES 47 ("yes, just after the joining word" never right) — 3L2 is active and its HANDOFF line 71 already names the fix.
+- Exact next step for whoever sits REV5: fetch, look at the LANES review queue for a row with an empty reviewer or a RE-REVIEW ask (never MATH-G8-FIX2 for this session), review it as in section 4.

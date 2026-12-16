@@ -33,7 +33,7 @@ teach: [
  { label: 'eigh', title: 'Now <em>eight</em>.', parts: ['eigh', 't'], notes: ['Long a, spelled <b>eigh</b>. Four letters, one sound!', '/t/. Write <b>t</b>.'], end: 'The letters eigh say long a: eight, weigh.' }
 ],
 who: { kind: 'who', say: 'How do you spell "tray"? Who’s right?', show: '<p class="spsent">Ima put the challah on a ___.</p>',
- opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'trai' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'tray' } ], right: 1,
+ opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'trai' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'tray' } ], right: 1, c: 'trae',
  why: 'In tray, long a is at the <b>end</b>, so it is ay: <b>tray</b>.', pay: 'Shmuli put ay at the end!', hint: 'Where is the long a? At the end.' },
 we3: { w: 'paint', hint: 'Here long a in the middle is ai.' },
 par: { who: 'Eli', pic: '/pics/b-and-o-steam-locomotive.webp', alt: 'An old steam train',

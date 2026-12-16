@@ -37,7 +37,7 @@ GRU({
   teach: [
     { label: 'going on now', title: 'Now: <em>am, is, are</em> + -ing', text: 'Reb Shimon is climbing the stairs.',
       steps: [['<b>Is</b> is the helper.', [2], 'hA'], ['<b>Climbing</b> ends in -ing.', [3], 'hD'], ['Together they show it going on now.', [2, 3], 'hB']],
-      end: 'Am, is or are with an -ing verb: it is going on now.' },
+      end: 'Am, is or are with an -ing verb: most of the time, it is going on now.' },
     { label: 'going on before', title: 'Before: <em>was, were</em> + -ing', text: 'The boys were watching the waves.',
       steps: [['<b>Were</b> is the helper. It is the past.', [2], 'hA'], ['<b>Watching</b>: the action kept going.', [3], 'hD'], ['One boy: <b>was</b>. Many boys: <b>were</b>.', []]],
       end: 'Was or were with an -ing verb: it was going on.' },
@@ -71,16 +71,16 @@ GRU({
   L3: [
     B('Reb Shimon is climbing the stairs.', ADD, 'Now, one man: <b>is climbing</b>.', ['climbs', 'are'], { show: S('(now) Reb Shimon ___ the stairs. (climb)') }),
     B('The boys were watching the waves.', ADD, 'Before, many boys: <b>were watching</b>.', ['was', 'watched'], { show: S('(before) The boys ___ the waves. (watch)') }),
-    B('Tomorrow we will be sailing home.', ADD, 'Later: <b>will be sailing</b>.', ['sailed', 'are'], { show: S('Tomorrow we ___ home. (sail)') }),
+    B('Tomorrow we will be sailing home.', ADD, 'Later: <b>will be sailing</b>.', ['sailed', 'is'], { show: S('Tomorrow we ___ home. (sail)') }),
     B('Cody was waving at us.', ADD, 'Before, one boy: <b>was waving</b>.', ['were', 'waves'], { show: S('(before) Cody ___ at us. (wave)') }),
     B('The gulls are flying low.', ADD, 'Now, many gulls: <b>are flying</b>.', ['is', 'flew'], { show: S('(now) The gulls ___ low. (fly)') }),
     B('I am holding the rope.', ADD, 'Now, I: <b>am holding</b>.', ['is', 'held'], { show: S('(now) I ___ the rope. (hold)') })
   ],
   big: { label: 'Fix the night log', pic: '/pics/core-c45-b5-ch6.webp', alt: 'The boys spot a tiny green boat light far out on the water',
-    lines: ['<b>Reb Shimon\'s night log:</b>', 'The wind is blow hard. The boys was watching the water. A green light were blinking far away. We will be calling the boat.'],
+    lines: ['<b>Reb Shimon\'s night log:</b>', 'The wind is blow hard right now. The boys was watching the water. A green light were blinking far away. We will be calling the boat.'],
     steps: [
-      T('The wind is blow hard. The boys was watching the water. A green light were blinking far away. We will be calling the boat.', ['blow', 'was', 'were'], 'Tap the 3 verb words that are wrong.', '<b>Is blowing</b> needs -ing. <b>The boys were</b>. <b>A light was</b>.', { pay: 'All three!' }),
-      B('The wind is blowing hard.', 'Fix it. Add the -ing.', 'Is needs an -ing verb: <b>is blowing</b>.', ['blow', 'blows'], { from: 'The wind is blow hard.', to: 'The wind is blowing hard.' }),
+      T('The wind is blow hard right now. The boys was watching the water. A green light were blinking far away. We will be calling the boat.', ['blow', 'was', 'were'], 'Tap the 3 verb words that are wrong.', '<b>Is blowing</b> needs -ing. <b>The boys were</b>. <b>A light was</b>.', { pay: 'All three!' }),
+      B('The wind is blowing hard right now.', 'Fix it. Add the -ing.', 'Is needs an -ing verb: <b>is blowing</b>.', ['blow', 'blows'], { from: 'The wind is blow hard right now.', to: 'The wind is blowing hard right now.' }),
       B('The boys were watching the water.', 'Fix it. Many boys: were.', 'Many boys: <b>were watching</b>.', ['was'], { from: 'The boys was watching the water.', to: 'The boys were watching the water.' }),
       B('A green light was blinking far away.', 'Fix it. One light: was.', 'One light: <b>was blinking</b>.', ['were'], { from: 'A green light were blinking far away.', to: 'A green light was blinking far away.' }),
       B('Cody was steering the boat.', 'Add a line. What was Cody doing?', 'Before, one boy: <b>was steering</b>.', ['were', 'steers'], { to: '*', show: S('Cody ___ the boat. (steer)') })
@@ -91,7 +91,7 @@ GRU({
     fix: B('Right now the boys are fishing.', 'Fix it. Build it.', 'Many boys, now: <b>are fishing</b>.', ['is']) },
   mixed: [
     P('Which is the main verb?', '<b>Reb Shimon has lit the lamp.</b>', ['has', 'lamp', 'lit'], 2, '<b>Lit</b> tells the action. <b>Has</b> helps.'),
-    P(FITV, '<b>Tomorrow, the boat ___ the dock.</b>', ['will leave', 'left', 'leaves'], 0, 'Tomorrow: <b>will leave</b>.'),
+    P(FITV, '<b>Tomorrow, the boat ___ the dock.</b>', ['will leave', 'left', 'leave'], 0, 'Tomorrow: <b>will leave</b>.'),
     P('Which word fits?', '<b>The ___ cap blew away.</b> (one captain)', ['captains', 'captain\'s', 'captains\''], 1, 'One owner: <b>captain\'s</b>.')
   ],
   check: [
@@ -100,7 +100,7 @@ GRU({
     So(SORTW, NBL, [['we are eating', 0], ['the bell was ringing', 1], ['the boys will be resting', 2], ['Reb Shimon is singing', 0]], 'Now: <b>are eating, is singing</b>. Before: <b>was ringing</b>. Later: <b>will be resting</b>.'),
     B('The gulls were calling loudly.', ADD, 'Before, many gulls: <b>were calling</b>.', ['was', 'called'], { show: S('(before) The gulls ___ loudly. (call)') }),
     W('Who is right?', '<b>Right now, Dovid ___ the map.</b>', ['Avrumi', 'are reading'], ['Binyamin', 'is reading'], 1, 'Now, one boy: <b>is reading</b>.', { c: ['Nosson', 'reading'] }),
-    P(FITV, '<b>Next week, we ___ the lighthouse.</b>', ['will be visiting', 'were visiting', 'are visiting'], 0, 'Next week: <b>will be visiting</b>.'),
+    P(FITV, '<b>Next week, we ___ the lighthouse.</b>', ['will be visiting', 'were visiting', 'is visiting'], 0, 'Next week: <b>will be visiting</b>.'),
     T('Reb Shimon was turning the lamp.', ['was', 'turning'], ING, 'The verb: <b>was turning</b>.'),
     P(WHEN3, '<b>We will be waiting at the dock.</b>', NBL, 2, '<b>Will be</b>: it will be going on later.', { keep: true }),
     P(FITV, '<b>Right now, I ___ the bell.</b>', ['am ringing', 'is ringing', 'are ringing'], 0, 'Now, I: <b>am ringing</b>.'),

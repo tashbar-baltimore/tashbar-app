@@ -36,7 +36,7 @@ teach: [
  { label: '-ly', title: 'Now <em>carefully</em>.', parts: ['care', 'ful', 'ly'], notes: ['The base word: <b>care</b>. Keep the e.', 'Add <b>ful</b>.', 'Add <b>ly</b>. Now there are two l\u2019s: one from ful, one from ly.'], end: 'care + ful + ly: carefully.' }
 ],
 who: { kind: 'who', say: 'How do you spell "spoonful"? Who\u2019s right?', show: '<p class="spsent">Add a ___ of sugar.</p>',
- opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'spoonfull' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'spoonful' } ], right: 1,
+ opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'spoonfull' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'spoonful' } ], right: 1, c: 'spunful',
  why: 'The suffix -ful has <b>one</b> l: <b>spoonful</b>.', pay: 'Naftali knows -ful has one l!', hint: 'How many l\u2019s in the suffix -ful?' },
 we3: { w: 'darkness', hint: 'Dark, then ness.' },
 par: { who: 'Tzvi', pic: '/pics/big-dipper-and-north-star.webp', alt: 'A night sky with stars',

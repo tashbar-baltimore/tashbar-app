@@ -11,7 +11,7 @@
    Engine: gr-unit.js. Story: Book B5, The Lighthouse (the rules at the light, the fog bell). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var MEANS = 'What does the helper mean here?';
-var M4 = ['He is able to.', 'He has to.', 'He is allowed to.', 'It might happen.'];
+var M4 = ['Able to.', 'Has to.', 'Allowed to.', 'Might happen.'];
 var HT = 'Tap every helper: can, may or must.';
 var TW = 'Tap every verb that is wrong.';
 var FITM = 'Which helper fits?';
@@ -41,7 +41,7 @@ GRU({
       steps: [['<b>Must</b> means it is a rule.', [1], 'hA'], ['<b>Wear</b> is the main verb.', [2], 'hD'], ['It is not a choice. He has to.', []]],
       end: 'Must plus a verb: he has to.' },
     { label: 'may', title: '<em>May</em>: allowed, or maybe.', text: 'You may ring the bell. It may rain.',
-      steps: [['<b>May ring</b>: he is allowed to.', [1, 2], 'hA'], ['<b>May rain</b>: maybe it will.', [6, 7], 'hB'], ['Read the sentence to know which.', []]],
+      steps: [['<b>May ring</b>: he is allowed to.', [1, 2], 'hA'], ['<b>May rain</b>: maybe it will.', [7, 8], 'hB'], ['Read the sentence to know which.', []]],
       end: 'May means allowed to, or maybe. The sentence tells you.' }
   ],
   we: [

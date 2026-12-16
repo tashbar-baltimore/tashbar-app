@@ -36,7 +36,7 @@ teach: [
  { label: 'self', title: 'Now <em>yourself</em>.', parts: ['your', 'self'], notes: ['First word: <b>your</b>. Keep the u!', 'Second word: <b>self</b>.'], end: 'your + self: yourself.' }
 ],
 who: { kind: 'who', say: 'How do you spell "railroad"? Who’s right?', show: '<p class="spsent">The train runs on the ___.</p>',
- opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'railroad' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'railrode' } ], right: 0,
+ opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'railroad' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'railrode' } ], right: 0, c: 'raleroad',
  why: 'rail + road, a road for trains: <b>railroad</b>.', pay: 'Naftali kept road!', hint: 'What two small words make it?' },
 we3: { w: 'campfire', hint: 'Camp, then fire.' },
 par: { who: 'Yossi', pic: '/pics/read-flu-campfire-niggun.webp', alt: 'Boys singing around a campfire',

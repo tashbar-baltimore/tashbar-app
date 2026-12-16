@@ -33,7 +33,7 @@ teach: [
  { label: 'shr', title: 'Now <em>shriek</em>.', parts: ['sh', 'r', 'ie', 'k'], notes: ['/sh/. Write <b>sh</b>.', '/r/. Write <b>r</b>.', 'Long e, spelled <b>ie</b> here.', '/k/. Write <b>k</b>.'], end: 'It is shr at the start, and ie for long e: shriek.' }
 ],
 who: { kind: 'who', say: 'How do you spell "screw"? Who\u2019s right?', show: '<p class="spsent">Turn the ___ to hold the shelf.</p>',
- opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'screw' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'scew' } ], right: 0,
+ opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'screw' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'scew' } ], right: 0, c: 'scroo',
  why: 'Say all three: s \u00b7 c \u00b7 <b>r</b>. Then ew. <b>Screw</b>.', pay: 'Naftali kept the r!', hint: 'Say all three sounds at the start.' },
 we3: { w: 'splash', hint: 'Spell it: s, p, l, then ash.' },
 par: { who: 'Chaim', pic: '/pics/brown-rushing-river.webp', alt: 'A rushing river',

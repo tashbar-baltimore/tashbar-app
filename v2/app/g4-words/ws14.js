@@ -35,7 +35,7 @@ teach: [
  { label: 'ies', title: 'Now <em>babies</em>.', parts: ['bab', 'i', 'es'], notes: ['One: <b>baby</b>. Before y there is a consonant, b.', 'So change y to <b>i</b>.', 'Then add <b>es</b>.'], end: 'Baby → babies.' }
 ],
 who: { kind: 'who', say: 'How do you spell "hobbies"? Who’s right?', show: '<p class="spsent">His ___ are chess and baseball.</p>',
- opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'hobbys' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'hobbies' } ], right: 1,
+ opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'hobbys' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'hobbies' } ], right: 1, c: 'hobbyes',
  why: 'Hobby ends in b + y. Change y to i, add es: <b>hobbies</b>.', pay: 'Dovid changed y to i!', hint: 'What comes before the y?' },
 we3: { w: 'benches', hint: 'Bench ends in ch, so add es.' },
 par: { who: 'Moshe', pic: '/pics/blue-school-backpack.webp', alt: 'A blue school backpack full of supplies',

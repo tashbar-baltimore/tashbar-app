@@ -437,13 +437,33 @@
     if (it.op === 'find') { var re = new RegExp('(^|[^A-Za-z’\'])(' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-z])'); return it.text.replace(re, '$1*$2*'); }
     return it.text.indexOf('_') >= 0 ? it.text.replace('_', '*' + word + '*') : it.text;
   }
+  /* rule: a cut's ask is a plain sentence, never a track label pasted in (SW-5 review). [ask, the words to underline] */
+  var YW = 'Tap every car where the yellow word ';
+  var CUT_ASK = {
+    'Sentence': ['Tap every whole sentence.', 'whole sentence'], 'Fragment': ['Tap every car that is not a whole sentence.', 'not a whole sentence'],
+    'Statement': ['Tap every statement.', 'statement'], 'Question': ['Tap every question.', 'question'],
+    'Command': ['Tap every command.', 'command'], 'Exclamation': ['Tap every exclamation.', 'exclamation'],
+    'Naming part': ['Tap every naming part.', 'naming part'], 'Telling part': ['Tap every telling part.', 'telling part'],
+    '-s': ['Tap every car where you add -s.', '-s'], '-es': ['Tap every car where you add -es.', '-es'],
+    'Common noun': [YW + 'is a common noun.', 'common noun'], 'Proper noun': [YW + 'is a proper noun.', 'proper noun'],
+    'Noun': [YW + 'is a noun.', 'noun'], 'Action word': [YW + 'is an action word.', 'action word'],
+    'One': [YW + 'means one.', 'one'], 'Many': [YW + 'means many.', 'many'],
+    'One thing': [YW + 'is one thing.', 'one thing'], 'Group': [YW + 'is a group.', 'group'],
+    'What kind': [YW + 'tells what kind.', 'what kind'], 'How': [YW + 'tells how.', 'how'],
+    'Right': [YW + 'is right.', 'right'], 'Mistake': [YW + 'is a mistake.', 'mistake'],
+    'Thing': [YW + 'is a thing.', 'thing'], 'Idea': [YW + 'is an idea.', 'idea'],
+    'Compound sentence': ['Tap every compound sentence.', 'compound sentence'], 'Not compound': ['Tap every sentence that is not compound.', 'not compound'],
+    'Compound': ['Tap every compound sentence.', 'compound'], 'Complex': ['Tap every complex sentence.', 'complex'],
+    'Correct': ['Tap every sentence that is correct.', 'correct'], 'Run-on': ['Tap every run-on.', 'run-on']
+  };
+  function trackAsk(label) { return CUT_ASK[label] || ['Tap every car for ' + label + '.', label]; }
   function cutAsk(op, lv) {
     if (!B.PAIR[op]) return '';
     var a = B.item(lv, 0).ask || '', m = /^Which word (is|starts) (.*)\?$/.exec(a);
     return m ? 'Tap every car where the yellow word ' + m[1] + ' ' + m[2] + '.' : 'Tap every car where the word fits.';
   }
   function nextCut() {
-    var l = B.level(R.lv), pair = !!B.PAIR[l.op], tr = pair ? null : B.tracks[l.op].slice(), want = Math.random() < 0.5 ? 2 : 3, size = 5, take = [], target = '';
+    var l = B.level(R.lv), pair = !!B.PAIR[l.op], tr = pair ? null : B.tracks[l.op].slice(), want = Math.random() < 0.5 ? 2 : 3, size = innerWidth < 560 ? 4 : 5, take = [], target = '';
     if (pair) {
       take = R.queue.splice(0, Math.min(size, R.queue.length));
       if (take.length < 4) for (var f = 0; f < l.count && take.length < 4; f++) if (!R.used[R.lv + '#' + f]) { R.used[R.lv + '#' + f] = 1; take.push({ lv: R.lv, i: f }); }
@@ -474,11 +494,11 @@
       gold: !!goal().gold && !take.some(function (c) { return c.again; }) && R.cuts % 3 === 2 };
     seq++; S.item(); if (allAgain) S.paid = true;
     R.shown += take.length; R.fresh += fresh; if (cur.gold) R.golds++;
-    var ask = pair ? cutAsk(l.op, R.lv) : 'Tap every car for ' + B.label(target) + '.';
+    var ta = pair ? null : trackAsk(B.label(target)), ask = pair ? cutAsk(l.op, R.lv) : ta[0];
     var tag = cur.gold ? 'Golden cars: get every one right!' : take.some(function (c) { return c.again; }) ? 'A car is back' : take.some(function (c) { return c.review; }) ? 'With review cars' : '';
     if (sidingOn() && R.siding) tag = (tag ? tag + ' · ' : '') + 'On the siding: ' + R.siding + (R.siding === 1 ? ' car' : ' cars') + ' to win back';
     var col = pair ? B.pcol[0] : colorsOf(R.lv)[tr.indexOf(target)];
-    $('#card').innerHTML = (tag ? '<div class="sw-tag">' + esc(tag) + '</div>' : '') + '<div class="sw-cutask" style="--c:' + col + '">' + (target ? esc(ask).replace(esc(B.label(target)), '<b>' + esc(B.label(target)) + '</b>') : esc(ask)) + '</div>' + (l.op === 'cmps' ? '<div class="sw-note">(commas left out)</div>' : '') +
+    $('#card').innerHTML = (tag ? '<div class="sw-tag">' + esc(tag) + '</div>' : '') + '<div class="sw-cutask" style="--c:' + col + '">' + (ta ? esc(ask).replace(esc(ta[1]), '<b>' + esc(ta[1]) + '</b>') : esc(ask)) + '</div>' + (l.op === 'cmps' ? '<div class="sw-note">(commas left out)</div>' : '') +
       '<div class="sw-cut">' + cur.cut.map(function (c, k) { return '<button class="sw-chip" data-c="' + k + '" aria-pressed="false" style="--c:' + col + '">' + cardHtml(c.word ? { text: chipText(c.it, c.word), op: 'cut' } : c.it).replace('class="sw-q', 'class="sw-q sw-cq') + '</button>'; }).join('') + '</div>';
     $('#levers').innerHTML = '<div class="sw-nextwrap">' + go('Send the cars', 'send') + '</div>'; $('#levers').className = 'sw-levers';
     $('#send').disabled = true; $('#send').onclick = send;

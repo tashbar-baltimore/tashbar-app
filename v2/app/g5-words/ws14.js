@@ -36,7 +36,7 @@ teach: [
  { label: 'al', title: 'Now <em>journal</em>.', parts: ['jour', 'nal'], notes: ['First part: <b>jour</b>. Here our says /er/.', 'Last part: <b>nal</b>. This one ends with al. Learn it!'], end: 'jour · nal: journal.' }
 ],
 who: { kind: 'who', say: 'How do you spell "noble"? Who’s right?', show: '<p class="spsent">Saving the kitten was a ___ deed.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'nobble' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'noble' } ], right: 1,
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'nobble' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'noble' } ], right: 1, c: 'nobul',
  why: 'no · ble: long o, so the first part is open. One b: <b>noble</b>.', pay: 'Dovid kept it open!', hint: 'Is the o long or short?' },
 we3: { w: 'terrible', hint: 'Spell it ter, then ri, then ble.' },
 par: { who: 'Yehuda', pic: '/pics/eagle-at-nest-in-tree.webp', alt: 'An eagle at its nest',

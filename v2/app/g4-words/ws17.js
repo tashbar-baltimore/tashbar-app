@@ -37,7 +37,7 @@ teach: [
  { label: 'ly', title: 'Now <em>easily</em>.', parts: ['eas', 'i', 'ly'], notes: ['The base word is <b>easy</b>. Before the y is s, a consonant.', 'Change y to <b>i</b>.', 'Add <b>ly</b>.'], end: 'Easy → easily. But crying keeps its y!' }
 ],
 who: { kind: 'who', say: 'How do you spell "carried"? Who’s right?', show: '<p class="spsent">Abba ___ the heavy box.</p>',
- opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'carried' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'carryed' } ], right: 0,
+ opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'carried' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'carryed' } ], right: 0, c: 'caried',
  why: 'Carry: r + y, so y to i: <b>carried</b>.', pay: 'Naftali changed y to i!', hint: 'What comes before the y?' },
 we3: { w: 'happier', hint: 'Happy: change y to i, add er.' },
 par: { who: 'Tzvi Hirsch', pic: '/pics/core-c45-b2-ch8.webp', alt: 'A dog licks a boy',

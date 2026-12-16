@@ -1,0 +1,83 @@
+{
+ "batch": "GRAM-G4-D-FIX (re-review of grammar g4-16, g4-19, g4-20 after REV5's notes; seat 3L3)",
+ "reviewer": "independent (seat REV5, session_011aBuQqi8SFUjsbP7zi7SZR; built no grammar)",
+ "date": "2026-12-16",
+ "kind": "lesson re-review",
+ "supersedes": [
+  "grammar-g4-d-rev5.json"
+ ],
+ "how": "Read the diff of 47f25b38 line by line; put every new choice and tile into its sentence (no second right answer); counted every new teach highlight against PV.WTOK (node); checked each 'Who or what does it stand for?' decoy is in the sentence and is not the answer. Played g4-16, g4-19, g4-20 to Done at 1366 and 390 with misses: 6 OK, 0 fails.",
+ "lessons": {
+  "grammar/g4-16": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "'Next week, we ___' now offers is visiting (we is: wrong), 'Tomorrow, the boat ___' offers leave (the boat leave: wrong), the Tomorrow build's extra tile is 'is' (we is: wrong): one right answer each. Teach 1 says 'most of the time'. The night log line says 'right now', so 'is blowing' is the fix.",
+   "change": []
+  },
+  "grammar/g4-19": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "Teach 3 'May rain' lights tokens 7, 8 (may, rain). Meaning choices Able to. / Has to. / Allowed to. / Might happen.",
+   "change": []
+  },
+  "grammar/g4-20": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "Teach highlights: him 8; The boys + They 0, 1, 6; two maps + them 3, 4, 8; It 5: all right. Every 'stands for' decoy is a noun in the sentence and only one fits the pronoun. Oops fix takes both orders.",
+   "change": [
+    "Small words: 'The bell was loud for the boys.' reads oddly; 'The bell by the boys was loud.' or keep."
+   ]
+  }
+ }
+}

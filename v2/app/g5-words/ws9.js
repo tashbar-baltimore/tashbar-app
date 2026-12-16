@@ -36,7 +36,7 @@ teach: [
  { label: '’re', title: 'Now <em>we’re</em>.', parts: ['we', '’', 're'], notes: ['First word: <b>we</b>.', 'The a of are is gone. Put <b>’</b>.', 'Keep <b>re</b>.'], end: 'we + are = we’re.' }
 ],
 who: { kind: 'who', say: 'How do you spell "didn’t"? Who’s right?', show: '<p class="spsent">We ___ hear the bell. (did not)</p>',
- opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'did’nt' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'didn’t' } ], right: 1,
+ opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'did’nt' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'didn’t' } ], right: 1, c: 'didnt',
  why: 'The ’ goes where the o of not was: <b>didn’t</b>.', pay: 'Chaim put it in the right place!', hint: 'Which letter is missing?' },
 we3: { w: 'isn’t', hint: 'Spell it: is, n, ’, t.' },
 par: { who: 'Dovid', pic: '/pics/core-c45-b1-ch9b.webp', alt: 'A rebbi and boys around a table',

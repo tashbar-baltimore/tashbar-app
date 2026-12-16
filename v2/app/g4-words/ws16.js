@@ -36,7 +36,7 @@ teach: [
  { label: 'just add', title: 'Now <em>jumped</em>.', parts: ['jump', 'ed'], notes: ['The base word: <b>jump</b>. It ends in two consonants.', 'Nothing to change. Just add <b>ed</b>.'], end: 'jump + ed: jumped.' }
 ],
 who: { kind: 'who', say: 'How do you spell "ripped"? Who’s right?', show: '<p class="spsent">My bag ___ on the fence.</p>',
- opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'riped' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'ripped' } ], right: 1,
+ opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'riped' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'ripped' } ], right: 1, c: 'ript',
  why: 'Rip has a short i, so double the p: <b>ripped</b>.', pay: 'Chaim doubled the p!', hint: 'Is the i short or long?' },
 we3: { w: 'smiled', hint: 'Smile, drop the e, add ed.' },
 par: { who: 'Mendy', pic: '/pics/chocolate-chip-cookies.webp', alt: 'A bowl of chocolate chip cookies',

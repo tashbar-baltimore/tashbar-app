@@ -35,7 +35,7 @@ teach: [
  { label: 'our', title: 'Now <em>source</em>.', parts: ['s', 'our', 'ce'], notes: ['/s/. Write <b>s</b>.', '/or/. Here it is <b>our</b>, like four.', '/s/ at the end. Write <b>ce</b>.'], end: 'Source, like course.' }
 ],
 who: { kind: 'who', say: 'How do you spell "sword"? Who’s right?', show: '<p class="spsent">The knight held a ___.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'sword' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'sord' } ], right: 0,
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'sword' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'sord' } ], right: 0, c: 'sorde',
  why: '<b>Sword</b> has a silent w after s.', pay: 'Shmuli kept the silent w!', hint: 'One letter is silent.' },
 we3: { w: 'marsh', hint: 'Spell it: m, ar, sh.' },
 par: { who: 'Yehuda', pic: '/pics/g1-harbor-bg.webp', alt: 'A painted harbor with a dock',
