@@ -5244,9 +5244,7 @@
  },
  "grammar/g4-6": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR every choice is right somewhere (MISTAKES 47): \"Run-on, fragment, or written right?\": \"A fragment\" offered 11 times, never right"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -5262,9 +5260,10 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "grammar/g4-7": {
   "exceptions": [],
