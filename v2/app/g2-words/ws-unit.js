@@ -113,7 +113,7 @@
       });
     } });
     S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-      var items = C.review.map(function (p) { return spellList(p); }).concat([spellList(P(C.heart), 'A word to know by heart.'), sameGroup()]);
+      var items = C.review.map(function (p) { return spellList(p); }).concat([((C.heart && C.heart.length) ? spellList(P(C.heart), 'A word to know by heart.') : spellList(P(C.review)))   /* heart: [] when the unit has no true heart word */, sameGroup()]);
       var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2c6aad">Mixed review · ' + (i + 1) + ' of ' + items.length + '</p>' }); };
       one();
     } });

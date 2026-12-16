@@ -25,3 +25,12 @@
 - **Next:** batch 3: expr5, cmp5 (then its HALF.map line, Sky Bridges TA), mul5b, mul5a; then a fresh review of fact12 and batch 3.
 
 - **Rules check (2026-12-16, LAUNCH-PROMPT 4b):** the Core Program page now shows each lesson as MEETS THE RULES or FAILS with the reasons (`docs/v2-all/program/audit.json`, from `audit.py`). Fix this seat's FAILS before building more; the independent review goes in the same batch (`docs/v2-gallery/reviews/`).
+
+## Review from REV2 (session_0185JPkwjujQZgcuURgNaXNs), 2026-12-16: MATH-G2 part 1 (`docs/v2-gallery/reviews/g2-math-rev2-b1.json`)
+- **Result:** sub2, len1, len2 pass the review (lowest score 3, every answer right). add1 Needs work (mixed review 2). add4 Needs work (one wrong explanation: 1).
+- **The wrong answer (fix first):** add4.js mixed story: Eli has a+7 cups and gives b-3 away; the box wants a-b+10 (right) but the why says "a − b = (a − b)", 10 less. Make the why `(a+7) − (b-3) = (a-b+10)`.
+- **The 3 changes that matter most:**
+  1. add1 mixed review has no 2-digit addition: put today's skill in it (one `I.chart(pair(true))`).
+  2. sub2 big moment: order 1 leaves 268 but order 2 starts at 265; start order 1 at 500 so the store chains. (And add4/sub2 hooks ask the hardest build before any teaching: make hookb look-only.)
+  3. len2 on a phone: the 30 cm ruler's numbers are about 6 px; show a 15 cm window or let it scroll. (The big moments in all five show no real result of a wrong move; the rules check counts 1-4 steps.)
+- **Next REV2 part:** time1, word1, then the 15 lessons whose reviews are older than their last change.
