@@ -84,7 +84,7 @@ What a child sees, every day, in order:
 - **The family lantern** (cooperative, never a race): the family's house on the map lights a window for every day *anyone* in the family read. Brothers build it together.
 - **Big brothers can sit with little brothers.** A big brother can be the one beside him, and the big brother's reading time is his own.
 - **Recording: "Then and now."** At the gate of each new castle, the app plays the recording of him reading at the *first* gate, then now. The parent hears the change; the child hears himself grow. This is the most powerful thing we have, and it is already possible with the recording that is live.
-- **Recordings stay private.** Only the family and his rebbe can hear them. Sharing one with Zeidy is the parent's choice, one recording at a time.
+- **Recordings stay private.** Only the family and his rebbe can hear them. A parent may share a "Then and now" recording (HoS 2026-12-16: yes), one recording at a time.
 
 ## The four doors (blueprint), as wings of the palace
 
@@ -95,25 +95,28 @@ Like the Royal Road's wings, grown-ups walk a different path:
 - **The parent:** the **Parent's Study** wing: his card, his recordings, the one thing to do at home this week, the join code for a tutor.
 - **The rebbe and school:** the **Rebbe's Hall** (group lesson, class page) and the **Principal's Tower** (school page). Plain and fast, no game. Grown-up screens never show coins or rewards.
 
-## The guide
+## The guide: the General, and the boy: Yanky (HoS 2026-12-16)
 
-One friendly guide who speaks in short sentences (2-4 words on screen, the voice says the rest):
-
-- Proposed: **the Royal Scribe**, a kind man with a quill who writes every new letter into the boy's royal book. He fits a kingdom of reading, and writing the letters is his job.
+**The General** leads every boy through the kingdom. HoS: "someone like the general ... very courageous and cool ... commands respect and coolness, and you want to listen to him and you want to do what he says."
+- A tall, strong, kind Jewish general: short dark beard, black velvet kippah, tzitzis, a crimson royal coat with gold, a dark-blue cape, a gold commander's staff (never a weapon).
+- He speaks in short, sure commands (2-4 words on screen; his voice says the rest): "Forward!", "Read it to me.", "That's my soldier!"
+- He kneels down to talk when a boy finds something hard, and salutes him when he wins.
 - His voice should be a real rebbe's voice (the voice recordings already on the next-steps list).
+
+**Yanky** is the new boy of Kriyah Kingdom (HoS: "Someone awesome, someone very lovable"): about 6, a huge gap-toothed grin, freckles, curly peyos, a royal-blue kippah, a short crimson cape and red sneakers. He walks the golden road, pushes open the gates and cheers. (His name can be changed any time.)
 
 ## Pictures and sound we need
 
 What we already have and will reuse: the Aleph-Beis poster pictures (`abp-*`), the castle badge (`core-gm-castle`), the Royal Road's sky and garden pieces, coin sounds (`sfx-coin-*`).
 
-**New picture order, KRIAH-GATE-1 (about 24 pictures, from the HoS's image account).** Each one: painted storybook style matching the poster, boys and men only, no writing in the picture, warm and bright.
+**Picture order KRIAH-GATE-1 (30 pictures), sent to the HoS's image account 2026-12-16: `orders/KRIAH-GATE-1.md`.** Each one: painted storybook style matching the poster, boys and men only, no writing in the picture, warm and bright.
 
 1. The kingdom map: a green valley, a road winding up to a palace on a mountain, seven castles along it (one wide picture, plus each castle as its own layer).
 2. The golden road and the great front gate (wide, for the 3D walk).
 3. The courtyard inside the gate, with one large gold door and four side doors.
 4-10. The seven castles, each from the outside, closed and then open (14 pictures).
-11. The Royal Scribe: standing, talking, writing, cheering (a sheet of poses).
-12. The Kriyah boy walking and standing (a sheet of frames), unless we use Ari from the Royal Road.
+11. The General: a reference sheet and a sheet of poses.
+12. Yanky: a reference sheet, walking frames and a sheet of poses.
 13. The six rank badges.
 14. Shields for brothers: 12 shield designs (animals and pictures).
 15. The jewel treasury room.
@@ -138,12 +141,13 @@ Each step is finished, looked at as a child at phone and Chromebook size, and th
 4. **The picture order KRIAH-GATE-1**, sent as soon as you say yes, and each picture placed as it arrives.
 5. **The 3D golden road:** the Royal Road engine carried over, with the Kriyah gate, the coin seal and the castles in 3D.
 6. **The Shabbos crown and the family lantern.**
-7. **The Royal Scribe's voice**, once the rebbe's recordings are made.
+7. **The General's voice**, once the rebbe's recordings are made.
 8. **The Library Tower and Jewel Treasury** rebuilt as real rooms.
 
-## Decisions only you can make
+## Decided by the HoS (2026-12-16)
 
-- **HOS QUESTION:** Is the guide the Royal Scribe, or would you like a different guide?
-- **HOS QUESTION:** Should the walking boy be Ari from the Royal Road (the same boy across all of Tashbar) or a new boy just for Kriyah Kingdom?
-- **HOS QUESTION:** May a parent share a "Then and now" recording with grandparents?
-- **HOS QUESTION:** May I send the picture order KRIAH-GATE-1 to your image account?
+- The guide is **the General**, courageous and cool.
+- A **new boy**, Yanky, just for Kriyah Kingdom.
+- Parents **may share** a "Then and now" recording.
+- The castle picture order **is sent** to the HoS's image account.
+- Pictures: "much larger than life and incredible and so stunning and breathtaking."

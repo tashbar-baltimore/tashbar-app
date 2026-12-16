@@ -162,5 +162,6 @@ cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --pro
 - PR 1487 merged and is live (checked on kriyah-kingdom.web.app: poster pegs, lesson.js, trace.js, config bucket).
 - HoS asked for a very ambitious plan for the front door, built on the 2.0 Royal Road (branch `claude/sweet-euler-2m2yex`, `v2/app/royal/road.js`: the walk up the avenue, the gold-coin key, doors that are buttons, grown-up wings, the room ring).
 - Written: `kriah-site/FRONT-DOOR-PLAN.md` (a proposal; BLUEPRINT unchanged). Also a page for the HoS: https://claude.ai/artifact/XoeWTYwvwBuwvdMjAdCPhP
-- Next step: the HoS answers the 4 HOS QUESTION lines at its end; then build step 1 (the 2D gate and courtyard: shields, 4 picture coins, "Who is reading with you?"). Picture order KRIAH-GATE-1 is in the plan but is not sent until he says yes.
+- HoS answered (2026-12-16): the guide is the General (courageous, cool); a new boy, Yanky; parents may share "Then and now"; picture order KRIAH-GATE-1 (30 pictures, `orders/KRIAH-GATE-1.md`) sent, Gmail thread 1a27c6eb9fc2c32c. Pictures 1-2 (General and Yanky reference sheets) set the look for the rest.
+- Next step: build step 1 of the plan (the 2D gate and courtyard: shields for brothers, 4 picture coins, "Who is reading with you?", courtyard with one gold door) with art we have; swap in KRIAH-GATE-1 pictures as they arrive (check each against its prompt and the picture rules, art/ + catalog rows).
 - Still waiting: KRIAH-NEK-1 pictures (inbox thread 1a27ba18b7bd40ef).
