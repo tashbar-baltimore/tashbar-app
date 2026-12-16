@@ -27,7 +27,7 @@ GRU({
     lines: ['<b>They\'re</b> in <b>their</b> boat.', 'The lighthouse is over <b>there</b>.', 'Today: their, there, they\'re.'] },
   hookb: P('Which word fits?', '<b>The lighthouse is over ___.</b>', T3, 1, 'A place: <b>there</b>.', { pay: 'There!' }),
   warm: [
-    P('Which word fits?', '<b>The boys rowed ___ boat.</b>', ['his', 'their', 'my'], 1, 'The boys own it: <b>their</b> boat.'),
+    P('Which word fits?', '<b>The boys rowed ___ boat.</b> (the boys own the boat)', ['his', 'their', 'my'], 1, 'The boys own it: <b>their</b> boat.'),
     T('The sail is our\'s, and the map is their\'s.', ['our\'s', 'their\'s'], TW, 'No apostrophe: <b>ours</b>, <b>theirs</b>.')
   ],
   teach: [
@@ -86,7 +86,7 @@ GRU({
     why: 'Say it: they are going home. It fits! <b>They\'re going home.</b>', pay: 'They\'re!',
     fix: B('They\'re going home.', 'Fix it. Build it.', '<b>They\'re</b> = they are.', ['There', 'Their']) },
   mixed: [
-    P('Which word fits?', '<b>The boat lost ___ sail.</b>', ['it\'s', 'its', 'their'], 1, 'The boat owns the sail: <b>its</b>.'),
+    P('Which word fits?', '<b>The boat lost ___ sail.</b> (the sail on the boat)', ['it\'s', 'its', 'their'], 1, 'The boat owns the sail: <b>its</b>.'),
     P('Which verb fits?', '<b>He ___ the fog bell.</b>', ['ring', 'ringing', 'rings'], 2, '<b>He</b>: add -s. <b>He rings</b>.'),
     P('Which pronoun fits?', '<b>Cody and ___ swam.</b>', ['me', 'I', 'him'], 1, 'Cover <b>Cody and</b>: <b>I swam</b>.')
   ],

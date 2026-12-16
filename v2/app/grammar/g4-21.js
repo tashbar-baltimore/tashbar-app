@@ -15,7 +15,7 @@ var PB = 'Build it. Pick the right pronoun.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
   id: 'gr-g4-21', code: 'GRAM.L04.20',
-  skill: 'I can choose between I and me.',
+  skill: 'I can choose I, me, he or him.',
   builds: 'Level 4, Lesson 20: pronouns and the nouns they stand for',
   game: { game: 'switch-yard', skill: 'GRAM.L04.20' },
   alt: {},
@@ -103,6 +103,6 @@ GRU({
     W('Who is right?', '<b>Reb Shimon called Dovid and ___.</b>', ['Nosson', 'I'], ['Binyamin', 'we'], 2, 'Cover <b>Dovid and</b>: <b>called me</b>.', { c: ['Tzvi', 'me'] }),
     P(FIT, '<b>Cody waved to ___.</b>', ['they', 'them', 'he'], 1, 'After to: <b>them</b>.')
   ],
-  done: { say: 'I can choose between I and me!', pic: '/pics/core-c45-b5-ch2.webp', alt: 'The workboat in steep waves; Reb Shimon on the radio',
+  done: { say: 'I can choose I, me, he or him!', pic: '/pics/core-c45-b5-ch2.webp', alt: 'The workboat in steep waves; Reb Shimon on the radio',
     made: 'The thank-you note, fixed', home: 'Say a sentence with a friend\'s name and I. Then with me.' }
 });

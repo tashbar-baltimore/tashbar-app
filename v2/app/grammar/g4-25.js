@@ -28,7 +28,7 @@ GRU({
   hookb: T('He climbed the steep, dark stairs.', ['steep', 'dark'], DESC, '<b>Steep</b> and <b>dark</b> tell about the stairs.', { pay: 'Steep and dark!' }),
   warm: [
     P('What does the verb do here?', '<b>The sea was calm.</b>', ['It links.', 'It helps an -ing verb.', 'It is an action.'], 0, '<b>Was</b> links the sea to calm.', { keep: true }),
-    P('Which word fits?', '<b>The boys rowed ___ boat.</b>', ['there', 'their', 'they\'re'], 1, 'They own it: <b>their</b> boat.')
+    P('Which word fits?', '<b>The boys rowed ___ boat.</b> (the boys own the boat)', ['there', 'their', 'they\'re'], 1, 'They own it: <b>their</b> boat.')
   ],
   teach: [
     { label: 'what kind', title: 'Adjectives tell <em>what kind</em>.', text: 'A cold wind hit the old boat.',
@@ -79,15 +79,15 @@ GRU({
       B('Reb Shimon held the old radio.', 'Build it. Add old.', '<b>Old</b> radio.', ['older'], { from: 'Reb Shimon held the radio.', to: 'Reb Shimon held the old radio.' }),
       B('The boys were cold and scared.', 'Build it. Add cold after were.', 'After <b>were</b>: <b>cold</b> and scared.', ['coldly'], { from: 'The boys were scared.', to: 'The boys were cold and scared.', alt: ['The boys were scared and cold.'] }),
       T('The huge waves hit the small boat. Reb Shimon held the old radio. The boys were cold and scared.', ['huge', 'small', 'old', 'cold', 'scared'], 'Tap all 5 adjectives now.', '<b>Huge</b> waves, <b>small</b> boat, <b>old</b> radio. The boys were <b>cold</b> and <b>scared</b>.', { pay: 'All five!' }),
-      B('The dark sky was gray.', 'Add an end with two adjectives.', '<b>Dark</b> sky, and it <b>was gray</b>.', ['darkly'], { to: '*', show: S('The ___ sky was ___. (dark, gray)') })
+      B('The dark sky was gray.', 'Add an end with two adjectives.', '<b>Dark</b> sky, and it <b>was gray</b>.', ['darkly'], { to: '*', alt: ['The gray sky was dark.'], show: S('The ___ sky was ___. (dark, gray)') })
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda tapped these. What went wrong?', wrote: 'Yehuda tapped the adjectives in <b>The tall boy ran fast.</b> He tapped: <b>tall, ran</b>.',
     opts: ['Ran is a verb. Only tall tells about a noun.', 'He should tap boy too.', 'Nothing is wrong with it.'], right: 0,
-    why: '<b>Tall</b> tells about the boy. <b>Ran</b> is what he did: a verb.', pay: 'Just tall!',
+    why: '<b>Tall</b> tells about the boy. <b>Ran</b> is what he did: a verb. <b>Fast</b> tells how he ran, not about a noun.', pay: 'Just tall!',
     fix: T('The tall boy saw a green light.', ['tall', 'green'], DESC, '<b>Tall</b> boy. <b>Green</b> light.') },
   mixed: [
     P('Which word fits?', '<b>___ rowing home now.</b>', ['Their', 'There', 'They\'re'], 2, 'They are rowing: <b>They\'re</b>.'),
-    P('Which word fits?', '<b>The gull flapped ___ wings.</b>', ['it\'s', 'its', 'their'], 1, 'The gull owns them: <b>its</b> wings.'),
+    P('Which word fits?', '<b>The gull flapped ___ wings.</b> (the gull has two wings)', ['it\'s', 'its', 'their'], 1, 'The gull owns them: <b>its</b> wings.'),
     P('Which verb fits?', '<b>They ___ zemiros.</b>', ['sings', 'sing', 'singing'], 1, '<b>They</b>: no -s. <b>They sing</b>.')
   ],
   check: [
