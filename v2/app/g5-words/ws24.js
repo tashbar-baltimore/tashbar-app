@@ -16,7 +16,7 @@ SENT: {
  sadness: 'We felt ___ when Zeidy left.', gladness: 'Our hearts were full of ___ at the wedding.', darkness: 'The candles lit up the ___.', fullness: 'After the big meal, I felt a ___.', stillness: 'In the ___ of the night, I heard an owl.', weakness: 'After the flu, he felt ___ in his legs.', foolishness: 'It was ___ to skate on thin ice.', fondness: 'He has a ___ for animals.', emptiness: 'After the guests left, the house had an ___.', forgiveness: 'He asked his brother for ___.', fierceness: 'The lion roared with ___.'
 },
 CLUE: { ceaseless: 'never stopping', effortless: 'done without trying hard', fondness: 'a liking for something', motionless: 'not moving at all', needless: 'not needed', bottomless: 'so deep it has no bottom' },
-RHY: [ ['sadness', ['madness', 'gladness'], ['sandals', 'fearless']], ['fearless', ['peerless', 'cheerless'], ['farewell', 'darkness']], ['stillness', ['illness', 'chillness'], ['stiffness', 'hopeless']] ],
+RHY: [ ['sadness', ['madness', 'gladness'], ['sandals', 'fearless']], ['sickness', ['thickness', 'quickness'], ['sickly', 'fearless']], ['careless', ['hairless', 'airless'], ['carefully', 'stillness']] ],
 warm: [ ['disobey', 'Never disobey your parents.'], ['mistrust', 'Don’t mistrust a good friend.'] ],
 review: [ ['preview', 'We saw a preview.'], ['weightlessness', 'Astronauts feel weightlessness.'] ],
 heart: [ ['thoughtlessness', 'Forgive his thoughtlessness.'], ['happiness', 'We wish you happiness.'] ],
@@ -33,11 +33,11 @@ teach: [
  { label: 'keep ll', title: 'Now <em>stillness</em>.', parts: ['still', 'ness'], notes: ['Base word: <b>still</b>. Two l’s.', 'Add <b>ness</b>. Two s’s too!'], end: 'still + ness: stillness.' }
 ],
 who: { kind: 'who', say: 'How do you spell "hopeless"? Who’s right?', show: '<p class="spsent">Don’t give up; it is not ___.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'hopless' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'hopeless' } ], right: 1,
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'hopless' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'hopeless' } ], right: 1, c: 'hopeles',
  why: 'hope + less: keep the e. <b>Hopeless</b>.', pay: 'Dovid kept hope!', hint: 'Spell hope first.' },
 we3: { w: 'fearless', hint: 'Fear, then less.' },
 par: { who: 'Yehuda', pic: '/pics/chanukah-menorah-candles-lit.webp', alt: 'Candles in a dark room',
- text: 'We lit candles in the darknes. The flames were motionles. I felt glad, not sadnes. My little brother was fearles. He asked forgivness for a fight. It was a stilness I will remember.',
+ text: 'We lit candles in the darknes. The flames were motionles. There was gladness, not sadnes. My little brother was fearles. He asked forgivness for a fight. It was a stilness I will remember.',
  fix: [['darknes', 'darkness'], ['motionles', 'motionless'], ['sadnes', 'sadness'], ['fearles', 'fearless'], ['forgivness', 'forgiveness'], ['stilness', 'stillness']] },
 oops: { say: 'Avi spelled fierceness as fiercness. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
  wrote: 'The lion roared with <b>fiercness</b>.', opts: ['fierce + ness: keep the e.', 'Fierceness has a long a.', 'Fierceness has one s.'], right: 0, n: 'e',

@@ -35,7 +35,7 @@ teach: [
  { label: 'al', title: 'Now <em>talking</em>.', parts: ['t', 'al', 'k', 'ing'], notes: ['/t/. Write <b>t</b>.', '/aw/. Write <b>al</b>. The l is silent!', '/k/. Write <b>k</b>.', 'Add <b>ing</b>.'], end: 'talk + ing: talking.' }
 ],
 who: { kind: 'who', say: 'How do you spell "fought"? Who’s right?', show: '<p class="spsent">The two kings ___ a long war.</p>',
- opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'fawt' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'fought' } ], right: 1,
+ opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'fawt' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'fought' } ], right: 1, c: 'fougt',
  why: '<b>Fought</b> has ough, like bought and thought.', pay: 'Naftali used ough!', hint: 'Think of bought.' },
 we3: { w: 'small', hint: 'Spell it: s, m, then all.' },
 par: { who: 'Eli', pic: '/pics/baseball-home-plate-chalk-lines.webp', alt: 'Home plate on a ball field',

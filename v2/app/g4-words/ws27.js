@@ -38,7 +38,7 @@ teach: [
  { label: 'patience', title: 'Now <em>patience</em>.', parts: ['pa', 'tience'], notes: ['First part: <b>pa</b>. The a says its name.', '/shuns/. Here it is <b>tience</b>.'], end: 'Patience: waiting calmly. Patients: sick people.' }
 ],
 who: { kind: 'who', say: 'Which word fits? Who’s right?', show: '<p class="spsent">The doctor helped many ___.</p>',
- opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'patience' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'patients' } ], right: 1,
+ opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'patience' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'patients' } ], right: 1, c: 'pacience',
  why: 'People a doctor helps are <b>patients</b>.', pay: 'Dovid used the meaning!', hint: 'People, or a way of waiting?' },
 we3: { w: 'route', hint: 'Spell it: r, ou, t, then silent e.' },
 par: { who: 'Mendy', pic: '/pics/bowl-of-flour.webp', alt: 'A bowl of flour',

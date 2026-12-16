@@ -40,7 +40,7 @@ teach: [
  { label: 'y to i', title: 'Now <em>qualified</em>.', parts: ['qualif', 'i', 'ed'], notes: ['Base word: <b>qualify</b>. A consonant, f, before y.', 'Change y to <b>i</b>.', 'Add <b>ed</b>.'], end: 'Qualify → qualified.' }
 ],
 who: { kind: 'who', say: 'How do you spell "referred"? Who’s right?', show: '<p class="spsent">The rebbi ___ us to the next pasuk.</p>',
- opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'refered' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'referred' } ], right: 1,
+ opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'refered' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'referred' } ], right: 1, c: 'referd',
  why: 're · FER: the stress is on fer. Double the r: <b>referred</b>.', pay: 'Eli doubled the r!', hint: 'Say it. Where is the stress?' },
 we3: { w: 'accepted', hint: 'Accept, then ed.' },
 par: { who: 'Yossi', pic: '/pics/dripping-tap.webp', alt: 'A dripping tap',

@@ -37,7 +37,7 @@ teach: [
  { label: 'be-', title: 'Now <em>beside</em>.', parts: ['be', 'side'], notes: ['First part: <b>be</b>. It ends with e, so it is open.', 'Next part: <b>side</b>, with a silent e.'], end: 'be · side: beside.' }
 ],
 who: { kind: 'who', say: 'How do you spell "robot"? Who’s right?', show: '<p class="spsent">We built a little ___ in class.</p>',
- opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'robbot' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'robot' } ], right: 1,
+ opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'robbot' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'robot' } ], right: 1, c: 'robut',
  why: '<b>Ro · bot</b>: the o says its name, so one b.', pay: 'Naftali kept it open!', hint: 'Clap it: ro-bot.' },
 we3: { w: 'paper', hint: 'Spell it: pa, then per. One p in the middle.' },
 par: { who: 'Chaim', pic: '/pics/beaver-in-clover-meadow.webp', alt: 'A beaver in a clover meadow',

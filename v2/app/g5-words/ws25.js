@@ -10,7 +10,7 @@ say: { impression: 'impress + ion (keep ss)', election: 'elect + ion', location:
 groups: [
  { blank: 'tion$', bin: 'tion', tap: 'tion at the end', tapSay: 'Tap the words that end in tion.', words: ['election', 'correction', 'location', 'concentration', 'estimation', 'decoration', 'exhaustion'] },
  { blank: 'ssion$', bin: 'ssion (keep ss)', tap: 'ssion at the end', tapSay: 'Tap the words that end in ssion.', words: ['impression', 'discussion'] },
- { blank: 'sion$', bin: 'sion (/zhun/)', tap: 'sion at the end', tapSay: 'Tap the words that end in sion.', words: ['confusion', 'conclusion'] }
+ { blank: 'sion$', bin: 'sion (/zhun/)', tap: 'sion that says /zhun/', tapSay: 'Tap the words where the ending says /zhun/.', words: ['confusion', 'conclusion'] }
 ],
 SENT: {
  election: 'Who won the ___ for class leader?', correction: 'Rebbi made one ___ on my test.', location: 'This is a good ___ for the sukkah.', concentration: 'Learning takes ___.', estimation: 'My ___ was close to the real answer.', decoration: 'We hung a new ___ in the sukkah.', exhaustion: 'After the long hike, we felt ___.',
@@ -31,10 +31,10 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
 teach: [
  { label: 'just add', title: 'Watch me spell <em>election</em>.', parts: ['elect', 'ion'], notes: ['Base word: <b>elect</b>. It ends in t.', 'Just add <b>ion</b>.'], end: 'elect + ion: election.' },
  { label: 'drop e', title: 'Now <em>location</em>.', parts: ['locat', 'ion'], notes: ['Base word: <b>locate</b>. It ends in e.', 'Drop the e. Add <b>ion</b>.'], end: 'locate + ion: location.' },
- { label: 'sion', title: 'Now <em>confusion</em>.', parts: ['confus', 'ion'], notes: ['Base word: <b>confuse</b>. Drop the e.', 'Add <b>ion</b>. Here s + ion says /zhun/.'], end: 'confuse + ion: confusion.' }
+ { label: 'sion', title: 'Now <em>confusion</em>.', parts: ['confus', 'ion'], notes: ['Base word: <b>confuse</b>. Drop the e.', 'Add <b>ion</b>. One s + ion says /zhun/. Double ss + ion says /shun/.'], end: 'confuse + ion: confusion.' }
 ],
 who: { kind: 'who', say: 'How do you spell "discussion"? Who’s right?', show: '<p class="spsent">We had a long ___ about the trip.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'discution' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'discussion' } ], right: 1,
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'discution' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'discussion' } ], right: 1, c: 'discusion',
  why: 'discuss + ion: keep the ss. <b>Discussion</b>.', pay: 'Dovid kept the base word!', hint: 'Spell discuss first.' },
 we3: { w: 'concentration', hint: 'Concentrate: drop the e, add ion.' },
 par: { who: 'Yehuda', pic: '/pics/core-c45-p-sukkah.webp', alt: 'A father and son build a sukkah at night',

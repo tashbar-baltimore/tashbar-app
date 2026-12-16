@@ -37,7 +37,7 @@ teach: [
  { label: 'both', title: 'Now <em>unhappily</em>.', parts: ['un', 'happ', 'i', 'ly'], notes: ['Prefix <b>un</b>: not.', 'Base word: <b>happy</b>. Keep happ.', 'Change y to <b>i</b>.', 'Suffix <b>ly</b>.'], end: 'un + happy + ly: unhappily.' }
 ],
 who: { kind: 'who', say: 'How do you spell "interview"? Who’s right?', show: '<p class="spsent">The paper will ___ our principal.</p>',
- opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'interview' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'intervew' } ], right: 0,
+ opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'interview' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'intervew' } ], right: 0, c: 'innerview',
  why: 'inter + view. Keep view whole: <b>interview</b>.', pay: 'Eli kept view whole!', hint: 'It is inter, plus which word?' },
 we3: { w: 'sadly', hint: 'Spell it: sad, then ly.' },
 par: { who: 'Yossi', pic: '/pics/ss-hist-license-plates-highway.webp', alt: 'A boy and his father driving on a highway',

@@ -36,7 +36,7 @@ teach: [
  { label: 'no double', title: 'Now <em>table</em>.', parts: ['ta', 'ble'], notes: ['First part: <b>ta</b>. Open, so a says its name.', 'Last part: <b>ble</b>. No double!'], end: 'ta · ble: one b.' }
 ],
 who: { kind: 'who', say: 'How do you spell "candle"? Who’s right?', show: '<p class="spsent">Light the Chanukah ___.</p>',
- opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'canddle' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'candle' } ], right: 1,
+ opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'canddle' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'candle' } ], right: 1, c: 'candel',
  why: 'can · dle: n and d are two sounds. No double: <b>candle</b>.', pay: 'Eli didn’t double!', hint: 'How many sounds before le?' },
 we3: { w: 'bubble', hint: 'Spell it: bub, then ble.' },
 par: { who: 'Moshe', pic: '/pics/core-math-ops0403-today.webp', alt: 'A boy with a jar of marbles',

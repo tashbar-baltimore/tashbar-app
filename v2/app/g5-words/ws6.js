@@ -34,7 +34,7 @@ teach: [
  { label: 'au', title: 'Now <em>cautious</em>.', parts: ['c', 'au', 'tious'], notes: ['/k/. Write <b>c</b>.', '/aw/ inside a word. Here it is <b>au</b>.', '/shus/. Write <b>tious</b>.'], end: 'cau · tious: cautious. (Lawn and dawdle use aw.)' }
 ],
 who: { kind: 'who', say: 'How do you spell "scrawny"? Who’s right?', show: '<p class="spsent">The ___ kitten needed food.</p>',
- opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'scrawny' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'scrauny' } ], right: 0,
+ opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'scrawny' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'scrauny' } ], right: 0, c: 'scronny',
  why: '/aw/ before n is often <b>aw</b>: <b>scrawny</b>, like dawn.', pay: 'Dovid used aw!', hint: 'Think of dawn.' },
 we3: { w: 'hoist', hint: 'Spell it: h, oi, s, t.' },
 par: { who: 'Avi', pic: '/pics/bean-sprout-pushing-up-from-soil.webp', alt: 'A bean sprout in soil',

@@ -37,7 +37,7 @@ teach: [
  { label: 'er', title: 'Now <em>shatter</em>.', parts: ['shat', 'ter'], notes: ['First part: <b>shat</b>. Short a.', 'Last part: <b>ter</b>. Most /er/ endings are er.'], end: 'shat · ter: shatter.' }
 ],
 who: { kind: 'who', say: 'How do you spell "director"? Who’s right?', show: '<p class="spsent">The camp ___ blew the whistle.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'director' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'directer' } ], right: 0,
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'director' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'directer' } ], right: 0, c: 'directar',
  why: 'Many job words end in or: <b>director</b>. Not all: founder. Learn each one.', pay: 'Shmuli used or!', hint: 'Think of governor and professor.' },
 we3: { w: 'perform', hint: 'Spell it: per, then form.' },
 par: { who: 'Yehuda', pic: '/pics/full-moon.jpg', alt: 'The full moon',

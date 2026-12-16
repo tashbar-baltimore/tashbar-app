@@ -36,7 +36,7 @@ teach: [
  { label: 'tricky', title: 'Now <em>guess</em>.', parts: ['g', 'u', 'e', 'ss'], notes: ['/g/. Write <b>g</b>.', 'A silent <b>u</b> keeps the g hard.', 'Short e. Write <b>e</b>.', '/s/ at the end, after a short vowel. Here it is <b>ss</b>.'], end: 'Spell it g, silent u, e, ss: guess. (Bus and yes use one s.)' }
 ],
 who: { kind: 'who', say: 'How do you spell "batch"? Who’s right?', show: '<p class="spsent">Ima baked a ___ of cookies.</p>',
- opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'bach' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'batch' } ], right: 1,
+ opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'bach' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'batch' } ], right: 1, c: 'bacth',
  why: 'Short a, then /ch/: <b>tch</b>. <b>Batch</b>.', pay: 'Naftali used tch!', hint: 'Short vowel, then /ch/?' },
 we3: { w: 'tenth', hint: 'Spell it: t, e, n, th.' },
 par: { who: 'Yehuda', pic: '/pics/axe-splitting-wood.webp', alt: 'An axe in a log',
