@@ -4,13 +4,21 @@
 
 You are one of several builders working at the same time, while the HoS sleeps. Nobody will answer questions until morning. Work until your credits run out.
 
+## 0. NEW RULES 11-13, and the fix pass (HoS 2026-12-16, afternoon): read first
+Three new NEVER BEND rules in `docs/v2-all/RULES.md`:
+- **11. He can read every word he must read.** Only spelling patterns and heart words already taught by that unit. Check with `python3 docs/v2-all/program/decodable.py` (it writes `docs/v2-all/DECODABLE.md`: about 25 untaught words in every Level 2 spelling unit today; Unit 1 is already fixed as the model).
+- **12. No guessing.** No question that counts has only 2 choices (the Word Study maker already turns its 2-word opening into "tap every word with ..." from 6 cards).
+- **13. The simple a and g.** The stage now uses Andika (round a and g). Games with their own font change to it.
+
+**Every seat, on its very next pass, fixes its own lessons for rules 11-13 before building anything new.** Reviewers check 11-13 in every review and re-review, from today, and add a line for each new kind of slip to `MISTAKES.md`. The seats FIX1 and FIX2 in LANES.md sweep what has no owner.
+
 ## 1. The goal (nothing else tonight)
 The **core curriculum** (Mrs. Khaver's: spelling and word study, math, grammar and mechanics, reading) as **lessons with their games blended in**: every lesson is **first half: teaching** (review, I do, we do, you do, check) and **second half: the game** for the same skill. Nothing else: no science or history, no sign-up, no placement, no 1.0 features, no new subjects. Decisions already made, never re-decided: `LAUNCH-PROMPT.md` section 000 (core first; **"Level 1-7" on screen, never "Grade" or "class"**; no placement test).
 
 ## 2. Start (10 minutes, once)
 1. `git fetch origin claude/v2-all && git checkout -B v2-all origin/claude/v2-all`. All 2.0 work lives on branch `claude/v2-all`. Never merge it to main, never open a pull request, never force-push, never post or ask for "APPROVED FOR 2.0".
 2. Read, once each, only: this page; `docs/v2-all/RULES.md` (NEVER BEND / AIM FOR); `docs/v2-all/MISTAKES.md` (the mistakes reviewers keep finding); `docs/v2-all/program/LANES.md` (seats and the review queue); your seat's card and HANDOFF.
-3. **Take a seat** in LANES.md, first open one in this order (section 3b of LAUNCH-PROMPT, the duplicate check: a seat with a push in the last 2 hours is taken; a seat quiet 2 hours or more may be taken over from its HANDOFF, never restarted). **Order for 2026-12-16 day** (after the first night: 68 of 142 lessons meet every rule; grammar did not move; 48 Level 4-5 spelling lessons wait for review):
+3. **Take a seat** in LANES.md, first open one in this order (**FIX1 and FIX2 first while they are open**, then (section 3b of LAUNCH-PROMPT, the duplicate check: a seat with a push in the last 2 hours is taken; a seat quiet 2 hours or more may be taken over from its HANDOFF, never restarted). **Order for 2026-12-16 day** (after the first night: 68 of 142 lessons meet every rule; grammar did not move; 48 Level 4-5 spelling lessons wait for review):
    1. **3L2, then 3L3: grammar lessons.** The biggest gap (about 250 skills, 12 built, nobody built grammar overnight). 3L is quiet: if it is still quiet, take 3L over from its HANDOFF first (fix REV1's GRAM-G2 notes: g2-7 and g2-8 false rules, g2-3 why, g2-5 rule), then 3L2 and 3L3 split the next levels with it in its HANDOFF. Never two seats on the same level.
    2. **REV3, REV4: review.** Oldest unreviewed batch first: Level 4 and Level 5 spelling (WS-G4 ws11-28, WS-G5) and every grammar batch as soon as it is asked.
    3. **1L0 and 2L0: Levels K-1 from her K-2 books** (HoS 2026-12-16: they come in now). Check what 2.0 already has for K-1 (`k-abc`, `k-numbers`, `g1-math`) first and extend it; never rebuild.
