@@ -1,0 +1,218 @@
+{
+ "reviewer": "independent (did not build it): session_0185JPkwjujQZgcuURgNaXNs, seat REV3",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "note": "WS-G4-E (1L2): g4-words/ws24-ws28. Played to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails. Every pile, rhyme, note fix and blank checked by hand: no wrong answers. All five Needs work (builds missing); ws24-26 also have look-only sorts; ws27 and ws28 sort by meaning and parts, which makes him think.",
+ "lessons": {
+  "g4-words/ws24": {
+   "scores": {
+    "skill": 2,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 2,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "All 12 words in the right ending pile (er / or / ar). All 5 rhyme sets right (stranger: danger, manger; factor: actor, tractor; holler: dollar, collar; madder: ladder, adder; printer: winter, splinter); decoys off. Note: 6 mistakes, each fix right. What went wrong (actor ends in or) is right; 'or often means a person who does' is said with 'often' and grocer is named as the er one.",
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15).",
+    "Only 5 of her words for this unit are in (the rest are 'added, same pattern, until the full list is in'); waits on her book."
+   ],
+   "change": [
+    "Look-only task (CLAUDE.md 'no label tasks he can do by looks alone'; MISTAKES 7b): the Together sort, 3 of the 4 Level 1 items and the test sort put the PRINTED word in a pile named after its own letters ('Sort by how the word ends'). Blank the part on the card (grocer -> groc__, dollar -> doll__) and say the word, so he must remember the spelling. ws27 and ws28 show the way: sort by meaning or by the parts added.",
+    "Rhyme card 'manger' is best known from another religion's story; use 'ranger' (stranger: danger, ranger).",
+    "Give the ar words a hook he can hold: dollar, collar, cellar all have a double l before ar; say it on teach 3 ('-llar: learn the three')."
+   ],
+   "upgrade": [
+    "The grocery picture and 'one dollar' make a good hook."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (I do, we do); the words then need repetition, which the word wall and ladder give."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Real picture, a fair note; the middle is look-only sorts."
+   },
+   "ready": false
+  },
+  "g4-words/ws25": {
+   "scores": {
+    "skill": 2,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 2,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "All 12 words in the right pile (double + le / ck + le / no double). All 5 rhyme sets right (double: bubble, trouble; middle: fiddle, riddle; huddle: cuddle, puddle; handle: candle, sandal; pickle: tickle, nickel); decoys off (muddle does not rhyme with middle). Note: 6 mistakes, each fix right. What went wrong (double the d) is right.",
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15).",
+    "Only 5 of her words for this unit are in (the rest are 'added, same pattern, until the full list is in'); waits on her book."
+   ],
+   "change": [
+    "Look-only task (CLAUDE.md 'no label tasks he can do by looks alone'; MISTAKES 7b): the Together sort, 3 of the 4 Level 1 items and the test sort put the PRINTED word in a pile named after its own letters ('Sort by the letters before le'). Blank the part on the card (pe__le, ta__le) and say the word, so he must remember the spelling. ws27 and ws28 show the way: sort by meaning or by the parts added.",
+    "The rule says 'after one short vowel, double the consonant', with no 'often'; triple and nickel break it. Say 'most words' and name one exception.",
+    "The best thinking is the reason (short vowel and one sound -> double); make the sort ask that: he hears 'puddle', sees pu__le, and picks d or dd."
+   ],
+   "upgrade": [
+    "The marble hook (it hit a pebble: why two b's?) is a real question; keep it."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (I do, we do); the words then need repetition, which the word wall and ladder give."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Good hook picture and question; look-only middle."
+   },
+   "ready": false
+  },
+  "g4-words/ws26": {
+   "scores": {
+    "skill": 2,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 2,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "All 11 words in the right pile (en / in / on). All 5 rhyme sets right (taken: shaken, waken; spoken: token, broken; hidden: ridden, forbidden; kitten: mitten, written; button: mutton, glutton); decoys off. Note: 6 mistakes, each fix right. What went wrong (shaken from shake) is right; 'a word made from another word usually takes en' holds for every en word here (shake, wide, freeze, gold).",
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15).",
+    "Only 5 of her words for this unit are in (the rest are 'added, same pattern, until the full list is in'); waits on her book."
+   ],
+   "change": [
+    "Look-only task (CLAUDE.md 'no label tasks he can do by looks alone'; MISTAKES 7b): the Together sort, 3 of the 4 Level 1 items and the test sort put the PRINTED word in a pile named after its own letters ('Sort by how the word ends'). Blank the part on the card (frozen -> froz__, robin -> rob__) and say the word, so he must remember the spelling. ws27 and ws28 show the way: sort by meaning or by the parts added.",
+    "The sort hint 'Made from another word? Try en' is the real thinking; on blanked cards it becomes the whole task (he must think of freeze for froz__).",
+    "4 of the 5 rhyme sets are on words outside the unit (token, ridden, mitten, mutton); put 2 on unit words (dragon: wagon is close but not exact; use frozen: chosen, and golden: olden)."
+   ],
+   "upgrade": [
+    "The penguin photo and 'penguin and frozen: one in, one en' is a clear opener."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (I do, we do); the words then need repetition, which the word wall and ladder give."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Real penguin photo, fair note; look-only middle."
+   },
+   "ready": false
+  },
+  "g4-words/ws27": {
+   "scores": {
+    "skill": 2,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "All 13 words in the right meaning pile (person: prince, patients, knight, guest; object: root, prints, flour, flower; idea, action or time: patience, weave, guessed, night, route). All 5 rhyme sets right (boot: root, route; since: prince, wince; sour: flour, flower; light: knight, night; best: guest, guessed); decoys off. Note: 6 mistakes including the homophone slip flower -> flour, each fix right. What went wrong (route) is right.",
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15).",
+    "Only 5 of her words for this unit are in (the rest are 'added, same pattern, until the full list is in'); waits on her book."
+   ],
+   "change": [
+    "The meaning sort makes him think (good), but 2 cards can be read two ways with no sentence: 'prints' (marks, or he prints) and 'route' (said 'rowt' by many, and a way is close to 'an object'). Show them with a 3-word cue or keep them to sentence items.",
+    "Teach 1 spells root but never shows route next to it (only the end line names it); show both on the boxes so the two spellings are seen side by side.",
+    "'we've' sits in the heart words, but its partner 'weave' is in the unit; put them together once (a Who's right? with weave / we've) so the homophone pair is practised."
+   ],
+   "upgrade": [
+    "A picture for the flour/flower hook that shows both (flour on the counter, a flower in the window) would make the pair stick."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (I do, we do); the words then need repetition, which the word wall and ladder give."
+   },
+   "appeal": {
+    "score": 4,
+    "why": "Meaning sort, a homophone slip in the note, a real picture."
+   },
+   "ready": false
+  },
+  "g4-words/ws28": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "All 12 words in the right pile (prefix only / suffix only / both). All 5 rhyme sets right (blind: unkind, behind; badly: sadly, madly; fraction: action, traction; state: interstate, late; blindly: kindly, unkindly); decoys off. Note: 6 mistakes, each fix right. What went wrong (kind + ly) is right; teach 3 (un + happ + i + ly) is right.",
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15).",
+    "Only 5 of her words for this unit are in (the rest are 'added, same pattern, until the full list is in'); waits on her book."
+   ],
+   "change": [
+    "The opening picture (two boys at a bus stop, a road lined with bus stops) does not show an interstate or a car trip; use a highway picture or say 'We took the bus'.",
+    "The sentence for sadly ('He felt sad and waved ___ goodbye') and unhappily ('He did not sit happily. He sat ___.') give the base word away; fine for Level 3, but in the spelling test hear the word in a sentence without its base.",
+    "The sort is a real thinking sort (good); add one card where the prefix is not a prefix (e.g. 'uncle', 'interest') as a decoy so he checks for a base word."
+   ],
+   "upgrade": [
+    "Mixed review words carefully and incorrect are not from the last units; take 2 from Units 26-27 so the review looks back."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (I do, we do); the words then need repetition, which the word wall and ladder give."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A thinking sort; the hook picture is off."
+   },
+   "ready": false
+  }
+ }
+}
