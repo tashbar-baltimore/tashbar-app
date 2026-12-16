@@ -26,7 +26,8 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
 3. While WS-G1-B waits (one batch at a time): review the oldest batch in the LANES queue not built by me, or fix own review notes.
    (done 2026-12-16: L1-MATH-A-FIX re-review, all five Pass with scores, `docs/v2-gallery/reviews/g1-math-a-fix-1l0.json`.)
 4. When WS-G1-B comes back: fix every point (maker once), MISTAKES.md for new kinds, re-test all ten units.
-5. Then Units 11-15 (program.json Level 1 rows: long o and u (o_e, u_e); long e (e, ee, ea); long o (o, oa, ow); long i (i, y, igh); r-controlled vowels).
+5. DRAFTED 2026-12-16 (not queued; batch WS-G1-C goes in when WS-G1-B's review is back and its maker fixes are in): ws11-ws15 (long o and u with magic e; long e e/ee/ea; long o o/oa/ow; long i y/igh; ar and or). check-keys 0 fails, 10 OK 0 fails. To queue: re-test after the B fixes, look at the screens (1366 and 390), program.json rows 11-15 (lesson, code WS.G1.U11-15, game, source), audit, review queue line.
+   Was: Units 11-15 (program.json Level 1 rows: long o and u (o_e, u_e); long e (e, ee, ea); long o (o, oa, ow); long i (i, y, igh); r-controlled vowels).
    Pattern mode already does these: a unit file with `pat` (test, sort, findSay, sortSay, near, at or ls, other, read). Vowel teams need TEAMS entries (ee, ea, oa, ow, igh, ar, or, er ...) in seg(); check twins (ee/ea, oa/ow).
    Picture candidates found 2026-12-16 (view each before use): o_e cone (ws-w-cone), rope (ws-w-rope), nose (ws-w-nose), phone; u_e cube (px-cube), flute (silver-flute-drawing), mule (ws-w-mule: "donkey"? check);
    ee/ea bee, tree, sheep, leaf (px-leaf), peach (px-peach), eagle (bald-eagle-head-side); oa boat, goat, coat (px-coat), toast (px-toast);
