@@ -1,0 +1,418 @@
+{
+ "batch": "WS-G45-FIX part 3: g5-words ws1-ws15 (seat 1L2's fixes; 2L reviews g5 ws16-20)",
+ "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of these units)",
+ "date": "2026-12-16",
+ "kind": "lesson re-review",
+ "how": "Read every group and blank, teach end line, oops, heart word and rhyme set of g5 ws1-15 against the rules each unit teaches. Play result in the LANES row. Maker points in part 1.",
+ "lessons": {
+  "g5-words/ws1": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; lead and dove now carry cues (the metal, the bird).",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g5-words/ws2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "HEART WORD THAT FOLLOWS THE RULE (MISTAKES 2): 'eight' (eigh = long a, Level 4 Unit 2) and 'bread' (ea = short e, Level 4 Unit 1) follow rules he was taught. 'great' is right."
+   ],
+   "upgrade": []
+  },
+  "g5-words/ws3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g5-words/ws4": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "HEART WORD THAT FOLLOWS THE RULE (MISTAKES 2): 'bear' and 'wear' (ear says /air/, like swear in this unit's pile) and 'four' (our says /or/, like source and course, today's teach 3) follow this unit's own rules."
+   ],
+   "upgrade": []
+  },
+  "g5-words/ws5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "HEART WORD THAT FOLLOWS THE RULE (MISTAKES 2): 'earth': ear says /er/ is this unit's 'or, ear' pile (learning, yearns). 'were' and 'journey' are right."
+   ],
+   "upgrade": []
+  },
+  "g5-words/ws6": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g5-words/ws7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "One card fits two piles.",
+   "missing": [],
+   "change": [
+    "TWO RIGHT ANSWERS (MISTAKES 3): 'zeroes' is in 'just es', but 'zeros' (just s) is also right and more common. Drop it or use 'heroes' / 'echoes'."
+   ],
+   "upgrade": []
+  },
+  "g5-words/ws8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "HEART WORD THAT FOLLOWS THE RULE (MISTAKES 2): 'opened', 'visited', 'traveled' follow this unit's rule (stress on the first part: just add). Use them as 'just add' cards instead."
+   ],
+   "upgrade": []
+  },
+  "g5-words/ws9": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Needs work",
+   "ready": "Fix first",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "HEART WORD THAT FOLLOWS THE RULE (MISTAKES 2): 'envied' and 'jogging' follow Unit 8's rules. 'there' is right.",
+    "Still by looks: piles named by the visible ending (n't, 've, 's), see part 1."
+   ],
+   "upgrade": []
+  },
+  "g5-words/ws10": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "HEART WORD THAT FOLLOWS THE RULE (MISTAKES 2): 'didn't' (did + not, Unit 9) and 'they're' (they + are) follow the contraction rule. 'won't' is right."
+   ],
+   "upgrade": []
+  },
+  "g5-words/ws11": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; 'English words almost never double v' is true.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g5-words/ws12": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2
+   },
+   "overall": 4,
+   "verdict": "Needs work",
+   "ready": "Fix first",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "HEART WORD THAT FOLLOWS THE RULE (MISTAKES 2): all three: 'variety' (ie, two sounds), 'create' (ea, two sounds) and 'lion' (io, two sounds) are this unit's own pattern. Pick words that break it."
+   ],
+   "upgrade": []
+  },
+  "g5-words/ws13": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "HEART WORD THAT FOLLOWS THE RULE (MISTAKES 2): 'taught' and 'distraught' are augh, this unit's 'aw, au, augh' pile. 'cough' is fair."
+   ],
+   "upgrade": []
+  },
+  "g5-words/ws14": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2
+   },
+   "overall": 4,
+   "verdict": "Needs work",
+   "ready": "Fix first",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "A HURTFUL WORD ON A BOY'S SCREEN (like MISTAKES 38): 'cripple' (her book's word) shows as a card in sorts and taps. Its sentence uses the verb, but the card alone reads as the old word for a disabled person. Use 'ripple' (same pattern: crip/rip · ple). HOS QUESTION only if her list must keep it.",
+    "HEART WORD THAT FOLLOWS THE RULE (MISTAKES 2): 'camel' (cam · el, short a, el: this unit's al/el pile)."
+   ],
+   "upgrade": []
+  },
+  "g5-words/ws15": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "sortHint 'Look at the end: er, or, ar?' but the ending is hidden on the card; say 'Tap to hear it. Which ending does it use?'",
+    "The 'ends with ar' pile has only two words (pillar, calendar): add cellar, collar, dollar, polar.",
+    "HEART WORD THAT FOLLOWS THE RULE (MISTAKES 2): 'margin' (ar says /ar/)."
+   ],
+   "upgrade": []
+  }
+ }
+}
