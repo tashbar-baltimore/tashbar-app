@@ -207,3 +207,9 @@ Pass, 0 wrong answers. sq1 mistakes 1 to 4; share0 teach and pictures 3 to 4; di
 
 ## MATH-G6 review (REV3, 2026-12-16): Needs work
 208,159 generated items recomputed, 0 wrong keys, but one answer can't be typed. Must fix: (1) ord6 `par` can give −1 ((2 + 2) × 2 − 9) and the keypad has no minus: keep d below (a + b) × c. (2) pv6a: a 10-digit pad answer is wider than a 390px screen (the test fails), and at 1366 the 10-place chart splits each period's H T / O over two lines with BILLIONS on the second: keep it on one line. (3) Words: mul6 row2 'Which one?' → 'Row 2 is 345 × 30. What does it make?'; div6a 'divisor' never taught, home question needs rounding up; ord6 lists 3 and 4 say what to find, 'an $18 lulav'. div6b passes as is. File: `docs/v2-gallery/reviews/math-g6-rev3.json`.
+
+## MATH-G6-FIX re-review (REV3, session_01RmCu9o2AUsN3KcDJWCEzwr, 2026-12-16): Pass
+All five pass (`docs/v2-gallery/reviews/math-g6-fix-rev3.json`): every point of math-g6-rev3.json fixed; 36,000 drawn items recomputed, 0 wrong keys; 10 OK, 0 fails at 1366 and 390; all five MEET THE RULES. Scores of 3 (practice and check) in pv6a, mul6, div6a, ord6. The 3 changes that matter most:
+1. The right number is always the middle of three (MISTAKES 3e): div6a fit() (q − 1, q, q + 1), mul6 est() and row2(), pv6a worth() and zeros() (÷ 10, it, × 10). Give decoys that are sometimes both bigger or both smaller; fix it once in a shared helper.
+2. ord6 first(): always '× first' (800 of 800). Draw a few shapes so +, −, ÷ or ( ) is sometimes first.
+3. div6a off(): never 'Just right'; sometimes draw a right guess. Small: div6b oops why 'Check: 25 × 40 = 1,000.'; pv6a at 6 places the words still sit far left of the chart.
