@@ -81,7 +81,8 @@
       { kind: 'col', op: '+', a: 2476, b: 3658, n: 6134, say: 'Add in columns.', why: '2,476 + 3,658 = <b>6,134</b>.' },
       { kind: 'chart', n: 6040, places: 4, say: 'Write the number.', show: '<div class="order" style="font-size:24px">six thousand forty</div>', why: '6 thousands, 0 hundreds, 4 tens, 0 ones: <b>6,040</b>.' },
       { kind: 'pad', n: 7, say: 'What is 63 ÷ 9?', show: B('63 ÷ 9 = <span style="color:#e0452b">?</span>'), why: '9 × 7 = 63: <b>7</b>.' },
-      { kind: 'pad', n: 700, say: 'Round 652 to the nearest hundred.', show: B('652'), why: '652 is past 650, halfway: <b>700</b>.' }
+      { kind: 'pad', n: 700, say: 'Round 652 to the nearest hundred.', show: B('652'), why: '652 is past 650, halfway: <b>700</b>.' },
+      I.area()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });
   G4.checkScreen(S, checkSet, box);

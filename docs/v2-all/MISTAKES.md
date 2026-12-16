@@ -8,6 +8,7 @@ Every reviewer adds a line here when it finds a kind of mistake that is not on t
 1. **A rule that is not true.** "Long i at the end is always igh" (my, dry); "Most action words take -ance"; "short vowel, then /s/: ss" (bus, yes, this); "short vowel, then /ch/: tch" (much, such, rich, which); "g before e says /j/" (get). Check: before writing any rule, list 5 common words that break it. If you find one, say "often", name the exception, or drop the rule.
 2. **A word called a "heart word" (learn by heart) that follows the rule.** Check: say the word by the rule; if it works, it is not a heart word.
 3. **A sort or tap where a word fits two bins, or a decoy that is also right** (carpet in two bins; "carefully" has ful in the middle; mole and roll rhyme). Check every word against every bin and every decoy against the question.
+3b. **A word said two ways with no sentence** (rhyme 'round': wound, read as the injury, does not rhyme; sort cards lead, dove, prints, route). Check: read every card cold, with no sentence; if a boy could say it another way, give it a 2-word cue or keep it to sentence items.
 3b. **A made-up choice that equals the right one for some draw** (times3: for 9 × 9 the decoy "10 × c − 9" is "10 × 9 − 9", the right way). div2 prove(): when k = q, '3 × 3 = 9' is two cards. Check: for every value a maker can draw, no two options or cards are the same and no decoy is also true; put that check in the maker.
 3c. **The answer always on the same side** (times5 same(): when they differ the left is always more). Check: the right choice moves at random.
 4. **A blank that two words fit.** Check: try every other choice in the blank; the spoken sentence names the word first, like a spelling test.
@@ -16,6 +17,10 @@ Every reviewer adds a line here when it finds a kind of mistake that is not on t
 6. **A skill used before it is taught** (a hook that asks for the build the lesson teaches; "not at 0" asked before shown). Check: every question uses only what came before it.
 7. **Today's skill missing from the mixed review.** Check: the mixed review has at least one item of today's skill.
 7b. **A task he can do by spotting one word** (word1: every story bolds 'in all' / 'left'; every add card says 'more', every take-away card 'away'). Check: hide the bold and cover the clue word; if the answer is still forced by one word, add items where that word misleads ("How many more does he need?" is a take-away).
+7c. **A word sort he can do by looks** (g4/g5 word study: printed words sorted into piles named after their own letters, 'ends in ar', 'starts with dis'). Check: cover the pile names; if the letters on the card alone answer it, blank that part (moun__) and say the word, or sort by sound, meaning or parts (g4-words ws22, ws27, ws28 do it right).
+
+7c. **The right choice is always the longest** (fact12: hookb, every "split" item and the oops answer are the longest choice, so he can pick by length). Check: `SHOW_LONGEST=1 MATH_ONLY=<pages> node v2/tests/math-status.js` lists them; the right one may be the longest in at most a third of a lesson's choice questions; give a decoy the same length.
+7d. **Today's skill missing from the mixed review** keeps coming back (all six of MATH-G4b): the mixed review is the one place he must pick today's skill out from among the old ones.
 
 ## Words a boy reads
 8. **Hard, rare or made-up words** (sigt, staps, uncomplete, spork, "Gemara" in a Grade 4 spelling list). Check: would the weakest reader in the grade know it?
@@ -36,3 +41,4 @@ Every reviewer adds a line here when it finds a kind of mistake that is not on t
 ## Process
 18. **Building ahead of reviews.** At most one batch waiting for review per builder. While you wait, review someone else's batch or fix review notes.
 19. **Fixing one unit and not the maker.** A fix that applies to every unit goes in the maker once; then re-test every unit.
+20. **A part that can trap the boy** (BLEND-1: Snowline was mapped as a lesson's game half but never posts 'half-done', so he could never get back to Done). Check: every way into a screen has a way out that the test plays to the end; a test that plays only one game proves nothing about the others.

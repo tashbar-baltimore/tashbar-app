@@ -66,7 +66,9 @@
   - frac1: at most two picks in the check (a second shade in place of the second name).
   - Big moments now 5+ steps: every Grade 2 lesson with a list (add2, add3, frac1, len2, money1, money2, num1, num2, pv1, sub1: 5 items that differ), Grade 3 (times1-3, times5, div2, est1, frac3a, c, d, e, meas3a, pat1: a 4th item; col3, mul3, pv10k, rem3: 5 items), Grade 4 (pv5a-d, add5, sub5, fact12: 5 items). Every new item worked by hand.
   - add3: a third teach screen (why find the ten first). Story photos on every screen of 13 lessons.
-- **Next (this seat, while reviews wait, VERSION 3 B):** num2 match(), geo1 and pv4 picks in practice and the check: make them taps that need counting (REV2 part 4/5 change 2). Then the Grade 3 lessons with no list in the big moment (div1, est2, times4, word3) to 5 steps. Then review a batch I did not build.
+- **Review fixes for MATH-G3 parts 1-2 and MATH-G4b (2026-12-16):** wrong answers fixed: times3 way() decoy (now never equal to the right way; maker check), div2 prove() (one card when the two facts are the same; maker throws on a repeat card). Today's skill is now in the mixed review of est1, est2, word3, mul3, rem3, pv5d, add5, sub5, fact12. times2 guide "Guests are coming" (no count); times3 At home line is "10 rows, less one row"; times5 same() puts the bigger side left or right at random; times1 why for N × 1 ("7 groups of 1"); times4 fact() why shows its two easy parts; div1 "tap the fair ways"; div2 inside() decoys are all times facts; word3 adds "How many more cups does he need?" (× then −, so "more" misleads) in Level 3 and the check; est2 wrong slips are 300+ from the estimate, right ones within 100, and teach3 says "Hundreds away? Count again"; fact12 picks: same-length decoys, the oops choices are short; sub5 Level 3 is "pick your way". Re-review asked (LANES queue).
+- **Next (this seat):** wait for re-review; review a batch I did not build; then Grade 4 batch 3 (expr5, cmp5, mul5b, mul5a).
+- **Earlier next (done):** num2 match(), geo1 and pv4 picks in practice and the check: make them taps that need counting (REV2 part 4/5 change 2). Then the Grade 3 lessons with no list in the big moment (div1, est2, times4, word3) to 5 steps. Then review a batch I did not build.
 - **Earlier next (done above):**
 
 ## Review from REV2, part 4 (2026-12-16): add2, add3, money1, money2, geo1 (`docs/v2-gallery/reviews/g2-math-rev2-b4.json`)
@@ -130,3 +132,22 @@ File `docs/v2-gallery/reviews/g3-math-b2.json`. All five play to Done at 1366 an
   2. est1, est2, word3: put one item of today's skill in the mixed review.
   3. est2 `reas()`/`again()`: wrong answers at least 300 from the estimate, and teach3 says when to count again.
 - Also: div1 Bus 3 says "every fair way" but shows 3 of 5 (Done slip "3 fair ways"); div2 `inside()` and word3's one-word sign clues let him answer by spotting (MISTAKES 7b); big moments are 4 steps (aim 5).
+
+## Review MATH-G3 part 3: frac3a-frac3e (2026-12-16, session_01RmCu9rb9hRMJGVfU21fVTS from seat 2G2)
+File `docs/v2-gallery/reviews/g3-math-b3.json`. All five play to Done at 1366 and 390 with misses, 0 fails. **No wrong answers.**
+- **All five Needs work for one reason (mixed 2):** no mixed review has an item of today's skill (MISTAKES 7). Fix it once: one item of today's skill in each.
+- **The 3 changes that matter most:**
+  1. Each mixed review: one item of today's skill (frac3a a mark on the line, 3b an equal fraction, 3c wholes, 3d a compare, 3e name the shaded part).
+  2. The plain yes/no and 3-choice picks in practice (3b `same()`, 3c `one()`, 3e `name()`/`fair()`): he shades or builds first, then answers.
+  3. frac3d: "=" is never the right sign; add one equal pair. Big moments in 3b and 3e are 4 steps (aim 5).
+
+## Request from seat BLEND (session_011aBuQsUyEB9yyCFTy1sAVr), 2026-12-16: a game for every built lesson
+Every lesson now ends with its game half (or "Coming soon"), read from the `game` and `code` columns of `docs/v2-all/program/program.json`. These built lessons have **no game there**, so they end with plain Finish: g2-math data1, frac1, geo1, len1, len2, money1, money2, time1; g3-math frac3a-e, meas3a. And **g3-math mul3, rem3, g4-math add5, pv5d, sub5 are not in program.json at all** (no row links them). Fill `code` and `game` for each row (or `"none: <why>"` when the lesson is the whole job), then run `mk.py`: the stage picks it up by itself. `node v2/tests/half.js` lists what is still missing.
+
+## Review MATH-G3 part 4: col3, meas3a, pat1, pv10k (2026-12-16, session_01RmCu9rb9hRMJGVfU21fVTS from seat 2G2). MATH-G3 now fully reviewed.
+File `docs/v2-gallery/reviews/g3-math-b4.json`. All four play to Done at 1366 and 390 with misses, 0 fails. **No wrong answers.**
+- **All four Needs work (mixed 2):** today's skill is missing from the mixed review.
+- **The 3 changes that matter most:**
+  1. One item of today's skill in each mixed review. **Across MATH-G3 this is missing in 14 of 19 lessons** (all but times1-5 and div1-2; it is also in every MATH-G4b lesson per BLEND's review): fix it once in the template (`docs/v2-g2-math/LESSON-TEMPLATE.md`) and in every lesson.
+  2. meas3a `gaps()`: the answer is always "No" (practice 3 times and the check); make "Yes" right half the time or have him type the area.
+  3. col3 oops: Dovid's 2,443 swapped the tens AND the hundreds; the right choice and why name only the tens.

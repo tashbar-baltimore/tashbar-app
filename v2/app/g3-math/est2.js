@@ -8,6 +8,8 @@
   var r10 = function (v) { return Math.floor(v / 10) * 10 + (v % 10 >= 5 ? 10 : 0); }, r100 = function (v) { return Math.floor(v / 100) * 100 + (v % 100 >= 50 ? 100 : 0); };
   var big = function (v) { return v >= 1000 ? Math.floor(v / 1000) + ',' + String(v % 1000).padStart(3, '0') : String(v); };
   /* a slip: hundreds (h) or tens; sums stay under 1,000 so the mat can hold them */
+  /* a wrong slip is 300 or more from the estimate; a right one is always within 100 (each number moves at most 50 when rounded) */
+  var far = function (s) { var d = PV.pick([300, 400]) + R(1, 9) * 10, sg = s.est - d > 0 && R(0, 1) ? -1 : 1; return s.est + sg * d; };
   var slip = function (h, op) {
     op = op || PV.pick(['+', '−']); var rd = h ? r100 : r10, a, b, g = 0;
     do { if (h) { a = R(120, 680); b = R(110, 480); } else { a = R(21, 89); b = R(12, 79); }
@@ -26,12 +28,12 @@
       show: '<div class="num" style="text-align:center">' + txt(s) + ' ≈ <span style="color:#e0452b">?</span></div>', why: why(s) }; },
     one: function (s) { s = s || slip(1); var v = s.a, lo = Math.floor(v / 100) * 100; return { kind: 'round', v: v, lo: s.h ? lo : Math.floor(v / 10) * 10, st: s.h ? 10 : 1, n: s.ra, nop: true,
       say: 'Slip: ' + txt(s) + '. Round ' + v + ' first.', short: 'round ' + v, why: v + ' rounds to <b>' + s.ra + '</b>.' }; },
-    reas: function () { var s = slip(1), off = R(0, 1), ans = off ? s.exact + PV.pick([-1, 1]) * PV.pick([200, 300, 400]) : s.exact; if (ans <= 0) { ans = s.exact; off = 0; }
+    reas: function () { var s = slip(1), off = R(0, 1), ans = off ? far(s) : s.exact;
       return { kind: 'pick', say: 'A slip says ' + txt(s) + ' = ' + big(ans) + '. Reasonable?', show: '<div class="num" style="text-align:center">' + txt(s) + ' = ' + big(ans) + '</div>',
         opts: ['Reasonable: it is close', 'Not reasonable: too far'], right: off, n: off ? 'not reasonable' : 'reasonable', short: 'reas ' + txt(s),
-        why: 'Estimate: ' + s.ra + ' ' + s.op + ' ' + s.rb + ' = ' + s.est + '. ' + big(ans) + ' is ' + (off ? 'far from it: <b>count again</b>.' : 'close: <b>reasonable</b>.') }; },
+        why: 'Estimate: ' + s.ra + ' ' + s.op + ' ' + s.rb + ' = ' + s.est + '. ' + big(ans) + ' is ' + (off ? 'hundreds away: <b>count again</b>.' : 'within 100: <b>reasonable</b>.') }; },
     again: function () { var cards = [], find = [];
-      for (var i = 0; i < 6; i++) { var s = slip(1, i % 2 ? '−' : '+'), off = i % 3 === 0 || i === 4, ans = off ? s.exact + (s.exact > 400 ? -1 : 1) * PV.pick([200, 300]) : s.exact, c = txt(s) + ' = ' + ans;
+      for (var i = 0; i < 6; i++) { var s = slip(1, i % 2 ? '−' : '+'), off = i % 3 === 0 || i === 4, ans = off ? far(s) : s.exact, c = txt(s) + ' = ' + ans;
         cards.push(c); if (off) find.push(c); }
       return { kind: 'findall', cards: cards.sort(function () { return Math.random() - .5; }), find: find, say: 'Which slips must be counted again?', short: 'count again',
         why: 'Estimate each one. Far from the estimate: <b>count again</b>.' }; }
@@ -77,7 +79,7 @@
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: reasonable', run: function (sc) {
     worked(sc, 'Is it <em>reasonable</em>?', '<div class="num" style="text-align:center">312 + 489 = 801 ?</div>',
-      ['312 is about 300.', '489 is about 500.', 'Estimate: 800.', '801 is close. Reasonable!'], 'Far from the estimate? Count again.');
+      ['312 is about 300.', '489 is about 500.', 'Estimate: 800.', '801 is close. Reasonable!'], 'Hundreds away from the estimate? Count again.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round each one. Then build both.', false];
     var it = I.build({ a: 312, b: 489, op: '+', ra: 300, rb: 500, est: 800, unit: 'hundred' }); it.pay = 'About 800!'; PV.ask(sc, it, 'learn', PV.go); } });
@@ -90,7 +92,7 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round each to the nearest hundred.', true]; PV.ask(sc, I.build(slip(1, '−')), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: Rabbi Toledano's case file; build the estimate for each slip on the mat */
-  var CASE = [{ a: 296, b: 412, op: '+', ra: 300, rb: 400, est: 700, unit: 'hundred' }, { a: 675, b: 219, op: '+', ra: 700, rb: 200, est: 900, unit: 'hundred' }, { a: 538, b: 207, op: '−', ra: 500, rb: 200, est: 300, unit: 'hundred' }], ci = 0;
+  var CASE = [{ a: 296, b: 412, op: '+', ra: 300, rb: 400, est: 700, unit: 'hundred' }, { a: 675, b: 219, op: '+', ra: 700, rb: 200, est: 900, unit: 'hundred' }, { a: 538, b: 207, op: '−', ra: 500, rb: 200, est: 300, unit: 'hundred' }, { a: 452, b: 386, op: '−', ra: 500, rb: 400, est: 100, unit: 'hundred' }], ci = 0;
   S.push({ id: 'big', sec: 'build', label: 'The case file', run: function bigRun(sc) {
     var s = CASE[ci]; window.__big = { ask: true }; STAGE.item();
     var it = I.build(s); it.say = 'Slip ' + (ci + 1) + ': ' + txt(s) + '. Build the estimate.'; it.pay = 'About ' + s.est + '!';
@@ -113,7 +115,8 @@
       { kind: 'round', v: 342, lo: 300, st: 10, n: 300, nop: true, say: 'Round 342 to the nearest hundred.', why: 'Tens digit 4: round down to <b>300</b>.' },
       { kind: 'pad', n: 240, say: 'What is 8 × 30?', show: '<div class="num" style="text-align:center">8 × 30 = <span style="color:#e0452b">?</span></div>', why: '8 × 3 = 24. 24 tens = <b>240</b>.' },
       { kind: 'pad', n: 7, say: 'What is 42 ÷ 6?', show: '<div class="num" style="text-align:center">42 ÷ 6 = <span style="color:#e0452b">?</span></div>', why: '6 × 7 = 42: <b>7</b>.' },
-      { kind: 'pad', n: 54, say: 'What is 9 × 6?', show: '<div class="num" style="text-align:center">9 × 6 = <span style="color:#e0452b">?</span></div>', why: '60 − 6 = <b>54</b>.' }
+      { kind: 'pad', n: 54, say: 'What is 9 × 6?', show: '<div class="num" style="text-align:center">9 × 6 = <span style="color:#e0452b">?</span></div>', why: '60 − 6 = <b>54</b>.' },
+      I.pad()   /* today's skill in the mixed review (MISTAKES 7) */
     ];
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
     one();

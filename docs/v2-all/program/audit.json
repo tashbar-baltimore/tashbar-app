@@ -454,9 +454,7 @@
  "g3-math/col3": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 3 steps (aim 5+)",
-   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g3-math-b4.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -464,12 +462,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures only from the art library"
+   "pictures only from the art library",
+   "a picture on every screen"
   ],
   "ok": false
  },
@@ -564,8 +564,7 @@
  "g3-math/frac3a": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g3-math-b3.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -573,6 +572,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -587,7 +587,7 @@
   "exceptions": [],
   "fails": [
    "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g3-math-b3.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -608,8 +608,7 @@
  "g3-math/frac3c": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g3-math-b3.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -617,6 +616,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -630,8 +630,7 @@
  "g3-math/frac3d": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g3-math-b3.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -639,6 +638,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -674,8 +674,7 @@
  "g3-math/meas3a": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g3-math-b4.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -683,6 +682,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -718,8 +718,7 @@
  "g3-math/pat1": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g3-math-b4.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -727,6 +726,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -740,9 +740,7 @@
  "g3-math/pv10k": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 3 steps (aim 5+)",
-   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g3-math-b4.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -750,12 +748,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
    "walk away with",
    "something that grows",
-   "pictures only from the art library"
+   "pictures only from the art library",
+   "a picture on every screen"
   ],
   "ok": false
  },
@@ -1290,7 +1290,7 @@
  "g4-words/ws19": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words-rev3-d.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -1334,7 +1334,7 @@
  "g4-words/ws20": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words-rev3-d.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -1356,7 +1356,7 @@
  "g4-words/ws21": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words-rev3-d.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -1378,7 +1378,7 @@
  "g4-words/ws22": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words-rev3-d.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -1400,7 +1400,7 @@
  "g4-words/ws23": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words-rev3-d.json: lowest score 2"
   ],
   "meets": [
    "a hook",

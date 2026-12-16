@@ -1,0 +1,30 @@
+{
+ "id": "SW-1 (The Switch Yard 2.0, review 1)",
+ "reviewer": "independent (did not build it): session_0185JPkwjujQZgcuURgNaXNs, seat REV3",
+ "date": "2026-12-16",
+ "kind": "game",
+ "scores": {
+  "look": 2,
+  "correctness": 5,
+  "excitement": 3,
+  "fun": 3,
+  "feel": 4
+ },
+ "verdict": "Needs work (G8: every score must be 5 before it is finished). The lines are right and may open from the grammar lessons now.",
+ "wrong": [],
+ "checked": [
+  "All 192 new cars by hand, against their lever and their reason: S1 (20), S2 (20, no end marks; 'I know where the box is' is a fair trap), S3 (20), S4 (20), S5 (20, the decoy is never the first word of the telling part), S6 (20), E8 (20; horse, house, page add -s), C9 (20), E10 (16), O12 (16; plurals with no mark, owners with 's): no wrong key, no wrong reason.",
+  "1.0's 22 lines: compared with src/GameSwitch.js on claude/work-game-G-E3-1: all 641 cars word for word with the same right track (0 differ).",
+  "node v2/tests/switch-yard.js: 5 OK, 0 FAIL (bank 833 cars; from the lesson GRAM.L02.01, 16 cars with 2 misses to the end card and back to the lesson; S5, E10, J3 on a phone).",
+  "Looked at it myself: S5 at 1366 (a miss shows the WHY card, 'It goes to was', How to do it), C9 at 390 (levers 64px+, the card fits), the O12 intro card. 0 page errors.",
+  "half.js and plan.js both send grammar g2-1 to g2-10 to their Switch Yard line."
+ ],
+ "change": [
+  "Look (G5, 'never code-drawn shapes standing in for art'): the Golden City is plain boxes with black squares for windows, and Reb Yona is a block figure. Use the painted set and the 3D Look A of the art bible; order the station and Reb Yona (1.0's GAME-E3-1 order never came back) as a numbered order list.",
+  "Excitement (G3): port 1.0's twists (green signal at 5 in a row, twin cars at the Junction, the empty siding) and give each line a big finish (the full train leaves the station); right now every car is the same move from first to last.",
+  "C9's question 'Does it need a capital?' is a yes/no question, but the levers say Common noun / Proper noun; ask 'Common noun or proper noun?' (the capital comes in the reason), or label the levers 'No capital' / 'Capital'. Also: the intro card's title shows in a serif fallback font, unlike the rest of the game."
+ ],
+ "not_checked": [
+  "G4 every word spoken (sound was not checked), G6 5-minute random tapping and CPU slowed 4x: not run in this review."
+ ]
+}
