@@ -17,6 +17,7 @@ for (const u of units) {
   for (const w of Object.keys(K.PIC)) if (!ART.has(K.PIC[w].replace('/pics/', ''))) bad(u, 'no picture in art/pics: ' + K.PIC[w]);
   const vow = w => { for (const v in K.VOW) if (K.VOW[v].words.includes(w)) return v; return null; };
   const fam = w => K.RIME.findIndex(f => f.includes(w));
+  for (const w of K.OTHER || []) if (/[wyr]$/.test(w) || /^[wy]/.test(w)) bad(u, 'middle-sound word whose vowel says another sound: ' + w);   /* cow, car (WS-G1-SPK) */
   for (const w of C.words) if (!C.SENT[w]) bad(u, 'no sentence for ' + w);
   for (const [w, s] of Object.entries(C.SENT)) { if (s.split(/\s+/).length > 6) bad(u, 'sentence over 6 words: ' + s); if ((s.match(/___/g) || []).length !== 1) bad(u, 'one blank: ' + s); }
   const rights = {};
