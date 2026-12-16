@@ -15,7 +15,7 @@
 | 3L | Grammar and Mechanics, Grades 2-6 | lessons | session_0185JPkybiQZSNyHXFoCChjU, 2026-12-16 | `v2/app/grammar/` | `docs/v2-all/pieces/core-grammar.md` |
 | 3G | Grammar | game: The Switch Yard | open. FIRST check 1.0's builder (claim-game-G-E3): port the newest 1.0 Switch Yard, never rebuild it | `v2/app/games/switch-yard/` | create `docs/v2-all/pieces/switch-yard.md` |
 | 3G2 | Mechanics | game: The Case Files | session_01BjE2DbGAHSm7jag1UWLUC9 (claim-v2-case-files); quiet since 2026-12-15 19:51, may be taken over | `v2/app/games/case/` | `docs/v2-all/pieces/case-files.md` + `case-files-HANDOFF.md` |
-| ART-PX | Word pictures (Pixabay) | pictures for the lessons, all subjects | open: start with `docs/v2-all/program/PIXABAY-PROMPT.md` (needs PIXABAY_KEY set by the HoS) | `art/` + the `PIC` map in `v2/app/g2-words/ws-unit.js` | `docs/v2-all/pieces/khaver-core.md` |
+| ART-PX | Word pictures (Pixabay) | pictures for the lessons, all subjects | session_01JPKZXFxD9HeENJjxthcf2T, 2026-12-16 (following `docs/v2-all/program/PIXABAY-PROMPT.md`; the key is saved as `PIXABAY_API_KEY` on this environment) | `art/` + the `PIC` map in `v2/app/g2-words/ws-unit.js` | `docs/v2-all/pieces/khaver-core.md` |
 | 4 | Number line, fractions, decimals | lessons + The Harbour Pilot | opens after families 1-3 | | |
 | 5 | Key words | The Word Tower | opens after families 1-3 | | |
 | 6 | Placement and routing | build | opens after families 1-3 | | |
