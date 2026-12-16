@@ -13,3 +13,8 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-16 (seat 1L2): sound boxes on phones 38px (not 40), so 8-letter Grade 4 words (concrete, squeaky) fit at 390px.
 - 2026-12-16 ws-unit.js: a unit with its own letter teams says only its group words with them; warm-up, review and heart words use a broad team list (BROAD), so kneel is kn · ee · l, not k · n · e · e · l.
 - 2026-12-16 ws-unit.js: a group may give tapSay, its whole "Tap every word ..." line (homophones sort by meaning).
+
+## 2026-12-16 · seat 2L (Math): big-number tools in the lesson player
+- `pv.js`: new kinds `discs` (place-value discs to the millions: lay, take back, trade 10 for 1, break 1 into 10) and `col` (add or subtract in columns from the ones; + types each column's total and carries, − taps "Trade 1 from the left" first, across zeros each 0 becomes 9). New helpers `PV.PLACES7`, `PV.fmt` (commas), `PV.big`, `PV.wordsL` (words to 999,999).
+- Additive changes only: the place chart takes 4-7 places (labels and a comma; 2-3 places unchanged); `PV.pad(host, cb, max)` takes more digits when an item sets `max` (default 4 unchanged); `digits` labels numbers over 3 digits; `sign` and `rank` show commas only from 10,000; `whyCmp` explains numbers over 999 place by place. CSS added at the end of `pv.css`.
+- Test steps for `discs` and `col` in `v2/tests/g2-math-pv.js`. Every lesson in that test re-run after the change.
