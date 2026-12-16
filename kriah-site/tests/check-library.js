@@ -19,6 +19,7 @@ function spell(w){
     if(b==='י' && !m && i>0 && /[\u05B4\u05B5\u05B6]/.test(C[i-1].m)) continue;                                            // helper Yud
     if(b==='י' && !m && i>0 && /[\u05B7\u05B8]/.test(C[i-1].m)){ out+= (n&&n.b==='ו'&&!n.m) ? (i++, 'v') : 'i'; continue; } // ai, awv
     if('אה'.includes(b) && !m && i>0) continue;                                                                             // quiet
+    if(!n && 'חע'.includes(b) && m.includes('\u05B7') && i>0){ out += 'a'+cons(b,m); continue; }                    // Pasach at the end: said first
     out += cons(b,m);
     if(vk) out += V[vk];
     else if(m.includes('\u05B0') && i===0) out += "'";

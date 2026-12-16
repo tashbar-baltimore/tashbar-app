@@ -145,6 +145,15 @@ const BOOKS = [
   ['דִּירָה גְּדוֹלָה',"dee-raw g'do-law",'A big home.'],
   ['בֵּיצָה לְבָנָה',"bay-tzaw l'vaw-naw",'A white egg.'],
   ['שָׂדֶה יָפֶה','saw-deh yaw-feh','A pretty field.']]},
+ {id:'say', name:'Good words', cover:'תּוֹדָה', lines:[
+  ['בֹּקֶר טוֹב','bo-ker tov','Good morning.'],
+  ['עֶרֶב טוֹב','e-rev tov','Good evening.'],
+  ['אֲנִי יֶלֶד','a-nee ye-led','I am a boy.'],
+  ['תּוֹדָה רַבָּה','to-daw rab-baw','Thank you very much.'],
+  ['מַזָּל טוֹב','maz-zawl tov','Mazal tov.'],
+  ['שָׁנָה טוֹבָה',"shaw-naw to-vaw",'A good year.'],
+  ['חַג שָׂמֵחַ','chag saw-may-ach','A happy Yom Tov.'],
+  ['רְפוּאָה שְׁלֵמָה',"r'foo-aw sh'lay-maw",'A full recovery (get well).']]},
  {id:'shabbos', name:'Shabbos table', cover:'נֵר', kodesh:true, lines:[
   ['שַׁבָּת שָׁלוֹם','shab-baws shaw-lom','Good Shabbos.'],
   ['נֵרוֹת שַׁבָּת','nay-ros shab-baws','Shabbos candles.'],
