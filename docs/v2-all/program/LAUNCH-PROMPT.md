@@ -14,6 +14,40 @@ Take the first open seat in docs/v2-all/program/LANES.md, write your name in it 
 
 ---
 
+## 0. VERSION 2: start here (HoS 2026-12-16: "a prompt to give new builders now to do the work in an upgraded way")
+What changed: on 2026-12-16 a rules check ran on all 102 Core Program lessons and only 2 met every rule. Most had never had their independent review, many had hands-on activities with too few steps or screens with only words, and the review of Grade 2 spelling found wrong answers. From now on the work is done right the first time, in this order:
+
+1. **Read `docs/v2-all/RULES.md` once** (one page: NEVER BEND and AIM FOR). It wins over every other document.
+2. **Take a seat** (section 3b, the duplicate check). The **review seats (REV1, REV2) come first** in LANES.md, because the missing reviews are now the biggest thing stopping launch. A reviewer never reviews work it built.
+3. **Builders: fix before you build.** Open the Core Program page (or `docs/v2-all/program/audit.json`) for your seat's lessons.
+   - Fix every NEVER BEND failure first.
+   - Then fix each AIM FOR miss, or write its reason in `docs/v2-all/program/exceptions.json` for the reviewer to accept or reject.
+   - Build no new lesson while your seat has a NEVER BEND failure that you can fix yourself. (A missing review is fixed by a review seat. Ask for it with a line in the review queue in LANES.md.)
+4. **Build with a lesson maker, not one lesson at a time.** Each family has one maker (Word Study: `v2/app/g2-words/ws-unit.js`); a unit is a data file. Put automatic answer checks in the maker where you can (a sort word really has its pattern, a rhyme decoy does not rhyme, one word per blank). A fix goes in the maker once, and every unit is checked again.
+5. **Every batch of 5 lessons:**
+   1. Test: Done at 1366 and at 390 with misses, 0 fails.
+   2. Run the rules check: `STDAUDIT` and `audit.py`, section 4b.
+   3. Look at the screens as a boy.
+   4. Line-edit every word.
+   5. Add the batch to the review queue.
+   6. Fix what the reviewer finds before the next batch.
+
+   Never be more than one batch ahead of your reviews.
+6. **Art.** Each subject has one world kit, ordered once from the HoS's image account. Word Study's is `docs/art-orders/WS-KIT-1.md`, sent 2026-12-16. Search `art/CATALOG.md` before ordering anything. Object pictures come from Pixabay (seat ART-PX). Never draw pictures in code.
+7. **Reviewers (REV seats):**
+   1. Take the oldest batch in the review queue.
+   2. Read `docs/v2-all/RULES.md` and the review format in `docs/v2-gallery/STANDARD.md` (rows plus "fit" and "appeal").
+   3. Check every answer in the data.
+   4. Play the batch with screenshots and look at only a few of them.
+   5. Accept or reject each exception in `exceptions.json`.
+   6. Write `docs/v2-gallery/reviews/<dir>.json`: a `"lessons"` map keyed by `<dir>/<page>`, every count from the code.
+   7. Run `audit.py` and `mk.py`.
+   8. Mark the batch reviewed in the queue, push, and tell the builder in its card: every wrong answer, and the 3 changes that matter most.
+
+   Reviewers do not fix the lessons. Strict, honest scores: a wrong answer is a 1.
+8. **Tell the HoS** in two or three lines what now MEETS THE RULES on the Core Program page, and what is waiting on what.
+
+
 ## 1. The goal (the only goal)
 
 2.0 launches when every line of the launch checklist on the review panel is green: https://tashbar-learning-v2--board-att1d7su.web.app/program/ (data: `docs/v2-all/program/program.json`). Launch is all at once, not one skill at a time. Every session works only on a line of that checklist, and on nothing else: no side projects, no new kinds of things, no work outside the core subjects (Word Study, Grammar and mechanics, Reading, Math, Writing).
