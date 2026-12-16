@@ -151,3 +151,8 @@ File `docs/v2-gallery/reviews/g3-math-b4.json`. All four play to Done at 1366 an
   1. One item of today's skill in each mixed review. **Across MATH-G3 this is missing in 14 of 19 lessons** (all but times1-5 and div1-2; it is also in every MATH-G4b lesson per BLEND's review): fix it once in the template (`docs/v2-g2-math/LESSON-TEMPLATE.md`) and in every lesson.
   2. meas3a `gaps()`: the answer is always "No" (practice 3 times and the check); make "Yes" right half the time or have him type the area.
   3. col3 oops: Dovid's 2,443 swapped the tens AND the hundreds; the right choice and why name only the tens.
+
+## MATH-G3-FIX re-review (REV3, 2026-12-16)
+16 lessons (g3-math times1-5, div1, div2, est1, est2, word3, mul3, rem3; g4-math pv5d, add5, sub5, fact12), file `docs/v2-gallery/reviews/math-g3-fix-rev3.json` (supersedes g3-math-b1, g3-math-b2 and math-g4b-blend for these). Both wrong answers are fixed (times3 way, div2 prove); every generated item recomputed independently: 0 wrong. 15 Pass, 1 Needs work.
+- **div1 (must fix): the test FAILS at 1366 and 390:** "Bus 3: tap the fair ways to share 36." is 9 words (instruction limit 8). Shorten it, e.g. "Bus 3: tap fair ways to share 36."
+- Still open (scores 3, not blocking): div2 inside(): the right card is still the only one showing n (spot the number); times2 help() and times3 way() are plain 3-choice picks; times1 builds names no lesson (none of the 16 names the lesson it builds on); mul3, rem3, pv5d, add5, sub5, fact12 have pictures on 4 of 13 screens.
