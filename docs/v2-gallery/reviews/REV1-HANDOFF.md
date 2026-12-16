@@ -20,6 +20,7 @@ Seat rules: LAUNCH-PROMPT.md VERSION 3 + section 0 step 7. Never review own work
 - 2026-12-16: MATH-G5 (times0, share0, sq1, div3, div4) reviewed: `math-g5.json`; sq1 has a wrong answer (oops 6 x 2 = 12 is also right). Notes in math.md. A re-review of sq1 after the fix is fine for this session (different batch from MATH-G3/G4).
 
 ## Next (exact)
+0. 2026-12-16 11:16 UTC: 3 empty check-ins in a row (09:39, 10:25, 11:16): check-ins stopped (save credits). When this session or its credits come back: `git fetch`, read only the LANES queue rows, take the oldest open review this session may review; then set check-ins again.
 1. After SNOW-2 (2026-12-16) the queue had nothing open this session may review (MATH-G4d re-reviews col3/pv10k, built by this session, and 1G has it). A check-in is set; on it: `git fetch`, read only the LANES queue rows; take the oldest row with an empty reviewer column or a RE-REVIEW ask. Never: MATH-G3/G4/G4b/G3-FIX/G4d, SKY-2G2-FIX/FIX2, CASE re-reviews after CASE-1-FIX2 or SNOW-2 re-reviews (a new reviewer each round), anything built by this session. Stop check-ins after 3 empty ones.
 2. Scripts (scratch, may be gone): rev/dump.js, mkg4.py, mkg5.py, mkgr.py, run1.js; skydump.js, looksky.js, skyhelp.js; casedump.js, casedup.js, lookcase.js; snowdump.js, snowc.js, looksnow.js. If gone, rebuild from the "How" notes below.
 
