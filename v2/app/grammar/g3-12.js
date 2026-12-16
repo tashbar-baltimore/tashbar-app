@@ -33,8 +33,8 @@ GRU({
       steps: [['Who watched? Shmuli and Dov.', [0, 1, 2], 'hA'], ['They did one thing together.', [3, 4, 5], 'hB'], ['It is still one subject part. Still simple.', []]],
       end: 'And can join two names in the subject part. Still simple.' },
     { label: 'two actions', title: 'Two actions can share <em>one</em> part.', text: 'Dov woke up and looked out.',
-      steps: [['The subject part: Dov.', [0], 'hA'], ['The predicate part: woke up and looked out.', [1, 2, 3, 4, 5], 'hB'], ['One Dov, one predicate part. Still simple.', []]],
-      end: 'And can join two actions in the predicate part. Still simple.' }
+      steps: [['The subject part: Dov.', [0], 'hA'], ['The predicate part: woke up and looked out.', [1, 2, 3, 4, 5], 'hB'], ['One Dov, one predicate part. Still simple.', []], ['Not simple: Dov slept, and Eli read. Two subjects, each with its own predicate. Two sentences joined.', []]],
+      end: 'Two actions, one subject part: simple. Two subjects that each do their own thing: two sentences joined.' }
   ],
   we: [
     So('Sort the parts.', MS, [['Shmuli and Eli', 0], ['packed and left', 1], ['the boys', 0], ['laughed at Hop', 1]], 'Subject parts: <b>Shmuli and Eli, the boys</b>.', { hint: 'Who? Or what did they do?' }),
