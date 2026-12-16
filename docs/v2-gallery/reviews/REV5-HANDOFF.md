@@ -28,3 +28,7 @@ Session: session_011aBuQqi8SFUjsbP7zi7SZR, took REV5 2026-12-16 20:45 UTC. Built
 ## How
 - Runner: `STDAUDIT=<f> STDAUDIT_FAST=1 G2SHOTS=<dir> G2ONLY=<pages> node docs/v2-gallery/reviews/tools/rev3-runner.js v2/tests/g2-math-pv.js` (FAST = 1366 only; leave FAST out for 1366 + 390 with misses). Then `python3 docs/v2-all/program/audit.py <f>`, `python3 docs/v2-all/program/mk.py`, and check the count did not go down.
 - Level 1 Word Study: `node v2/app/g1-words/check-keys.js`, `node v2/app/g1-words/check-read.js`.
+
+## 2026-12-16 late check
+- Queue: only MATH-G8-FIX2 open (REV5 fixed fact1, so another reviewer takes it). g4-6 now passes the audit; g3-14 still fails MISTAKES 47 ("yes, just after the joining word" never right) — 3L2 is active and its HANDOFF line 71 already names the fix.
+- Exact next step for whoever sits REV5: fetch, look at the LANES review queue for a row with an empty reviewer or a RE-REVIEW ask (never MATH-G8-FIX2 for this session), review it as in section 4.
