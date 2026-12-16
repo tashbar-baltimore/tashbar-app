@@ -10,10 +10,10 @@ say: { prewash: 'pre + wash', preheats: 'pre + heats', preview: 'pre + view (iew
  incorrect: 'in + correct (two r’s)', injustice: 'in + justice', inexpensive: 'in + expensive', indefinite: 'in + definite',
  presence: 'pres · ence', stationary: 'sta · tion · ar · y', current: 'cur · rent', misbehave: 'mis + behave', misspell: 'mis + spell (so two s’s)' },
 groups: [
- { bin: 'pre (before)', tap: 'pre at the start', tapSay: 'Tap words that start with pre.', words: ['prewash', 'preheats', 'preview', 'prejudge'] },
- { bin: 'dis (not, opposite)', tap: 'dis at the start', tapSay: 'Tap words that start with dis.', words: ['disable', 'discolor', 'disconnect', 'discomfort', 'dismount', 'disobey', 'dishonest', 'disapprove'] },
- { bin: 'mis (wrongly)', tap: 'mis at the start', tapSay: 'Tap words that start with mis.', words: ['mistaken', 'mistrust', 'misjudge', 'misunderstand'] },
- { bin: 'in (not)', tap: 'in at the start', tapSay: 'Tap words that start with in.', words: ['incorrect', 'injustice', 'inexpensive', 'indefinite'] }
+ { blank: '^pre', bin: 'pre (before)', tap: 'pre at the start', tapSay: 'Tap words that start with pre.', words: ['prewash', 'preheats', 'preview', 'prejudge'] },
+ { blank: '^dis', bin: 'dis (not, opposite)', tap: 'dis at the start', tapSay: 'Tap words that start with dis.', words: ['disable', 'discolor', 'disconnect', 'discomfort', 'dismount', 'disobey', 'dishonest', 'disapprove'] },
+ { blank: '^mis', bin: 'mis (wrongly)', tap: 'mis at the start', tapSay: 'Tap words that start with mis.', words: ['mistaken', 'mistrust', 'misjudge', 'misunderstand'] },
+ { blank: '^in', bin: 'in (not)', tap: 'in at the start', tapSay: 'Tap words that start with in.', words: ['incorrect', 'injustice', 'inexpensive', 'indefinite'] }
 ],
 SENT: {
  prewash: 'Mommy will ___ the stained shirt.', preheats: 'Abba ___ the oven before baking.', preview: 'We saw a ___ of the new museum.', prejudge: 'Don’t ___ a new boy before you know him.',

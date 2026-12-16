@@ -8,8 +8,8 @@ say: { needless: 'need + less', harmless: 'harm + less', hopeless: 'hope + less 
  sadness: 'sad + ness', gladness: 'glad + ness', darkness: 'dark + ness', fullness: 'full + ness (keep ll)', stillness: 'still + ness (keep ll)', weakness: 'weak + ness', foolishness: 'foolish + ness', fondness: 'fond + ness', emptiness: 'empty: y to i, + ness', forgiveness: 'forgive + ness (keep the e)', fierceness: 'fierce + ness (keep the e)',
  disobey: 'dis + obey', mistrust: 'mis + trust', preview: 'pre + view', weightlessness: 'weight + less + ness', thoughtlessness: 'thought + less + ness', happiness: 'happy: y to i, + ness' },
 groups: [
- { bin: 'less (without)', tap: 'less at the end', tapSay: 'Tap words that end in less.', words: ['needless', 'harmless', 'hopeless', 'fearless', 'bottomless', 'effortless', 'meaningless', 'motionless', 'ceaseless'] },
- { bin: 'ness (being)', tap: 'ness at the end', tapSay: 'Tap words that end in ness.', words: ['sadness', 'gladness', 'darkness', 'fullness', 'stillness', 'weakness', 'foolishness', 'fondness', 'emptiness', 'forgiveness', 'fierceness'] }
+ { blank: 'less$', bin: 'less (without)', tap: 'less at the end', tapSay: 'Tap words that end in less.', words: ['needless', 'harmless', 'hopeless', 'fearless', 'bottomless', 'effortless', 'meaningless', 'motionless', 'ceaseless'] },
+ { blank: 'ness$', bin: 'ness (being)', tap: 'ness at the end', tapSay: 'Tap words that end in ness.', words: ['sadness', 'gladness', 'darkness', 'fullness', 'stillness', 'weakness', 'foolishness', 'fondness', 'emptiness', 'forgiveness', 'fierceness'] }
 ],
 SENT: {
  needless: 'Shouting is ___; just ask nicely.', harmless: 'This little snake is ___.', hopeless: 'Don’t give up; it is not ___.', fearless: 'The ___ boy jumped in first.', bottomless: 'The well looked ___.', effortless: 'He made the hard jump look ___.', meaningless: 'A word with no sense is ___.', motionless: 'The deer stood ___ in the field.', ceaseless: 'The ___ rain fell all week.',
