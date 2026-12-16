@@ -123,7 +123,7 @@ Result: **all five Pass, every answer right** (`docs/v2-gallery/reviews/grammar-
 2. g4-5 L2: 'Wait here ___ the ranger comes.' (until / because): 'because' can make sense. Give a wrong word that cannot fit, or change the sentence. Same look at 'Dovid shouted with joy ___ he saw the arrow.' (until / when).
 3. g4-1 L1: five 'What kind of sentence is it?' picks in a row; mix in a tap or build. And 'The wind took my cap ___' can be heard as an exclamation: add 'Avrumi says it calmly.'
 ## Review GRAM-G2-B (3L3, 2026-12-16) - for 3L
-Wrong answer (fix first): g2-13 big step 5 "Pick June 10 or 11": the decoy tile is '11,' with the comma stuck on, so June 11 built as asked never matches the other right order and is marked wrong. Use extras ['11'] (MISTAKES 34).
+Wrong answer (fix first): g2-13 big step 5 "Pick June 10 or 11": the decoy tile is '11,' with the comma stuck on, so June 11 built as asked never matches the other right order and is marked wrong. Use extras ['11'] (MISTAKES 36).
 The 3 most important changes:
 1. g2-13: the fix above; in the date builds use an extra ',' tile as the decoy instead of a second copy of the same number.
 2. g2-12: every owner in the owner-or-more sorts is a capitalized name and every plural starts with a number word, so he sorts by the capital. Mix in lowercase owners (the dogs bone, the bakers hat); take the ? marks off the mixed statement/question cards (MISTAKES 32).
