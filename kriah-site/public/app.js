@@ -763,15 +763,16 @@ function room(r){
   let body='';
   if(r.id==='treasury') body=treasureTiles();
   else if(r.id==='library'){ const cm=((K.S.course||{}).met||[]).map(t=>/^[a-z]/.test(t)?'N:'+t:'L:'+t), met=K.BANK.filter(i=>['let','nek'].includes(i.step)&&((K.S.items[i.id]&&K.S.items[i.id].h.length)||cm.includes(i.id))&&pegFor(i));   // met in practice or in the course
-    body=`<div class="row" style="justify-content:center;margin-bottom:12px"><button class="gold" data-go="page">Read a page (with a grown-up)</button></div><p>Every letter and nekudah ${name()} has met, with its memory picture. Tap one to see it big${window.KriahTracer?' and trace it':''}.</p>
+    body=`<div class="row" style="justify-content:center;margin-bottom:12px"><button class="gold" data-go="page">Read a page (with a grown-up)</button></div><p>Every letter and nekudah you have met. Tap one to see it big${window.KriahTracer?' and trace it':''}.</p>
      <div class="pegshelf">${met.map(i=>`<button class="pegmini" data-peg="${esc(i.id)}"><span class="pegpic" style="--fade:${fadeOf(i.id)}">${pegFor(i).svg}</span><small>${esc(pegFor(i).name)}</small></button>`).join('')||'<p class="muted">The shelf fills up as he meets letters in practice.</p>'}</div>`; }
-  else if(r.id==='trophies'){ const days=(K.S.days||[]).map(d=>d.day).sort((a,b)=>a-b); let best=0,run=0; days.forEach((d,i)=>{ run=(i&&d===days[i-1]+1)?run+1:1; best=Math.max(best,run); });
+  else if(r.id==='trophies'){ const CS=courseStats(), days=[...new Set((K.S.days||[]).map(d=>d.day).concat(CS.days))].sort((a,b)=>a-b); let best=0,run=0; days.forEach((d,i)=>{ run=(i&&d===days[i-1]+1)?run+1:1; best=Math.max(best,run); });
     const cat={}; (K.S.catches||[]).forEach(c=>{ cat[c.pair]=Math.max(cat[c.pair]||0,c.hit); });
-    const T=[['&#9733;','Most in a row, right', K.S.bestRun||0],['&#9201;','One-minute race, best', K.S.best||0],['&#128293;','Days in a row, best', best],['&#127919;','Most right in one day', Math.max(0,...(K.S.days||[]).map(d=>d.right))],
+    const T=[['&#127984;','Castles won', CS.won],['&#128220;','Lessons won', CS.lessons],['&#128214;','Words you can read', CS.words],['&#128293;','Days in a row, best', best],   // his lessons first; the practice records once he has one
+      ...[['&#9733;','Most in a row, right', K.S.bestRun||0],['&#9201;','One-minute race, best', K.S.best||0],['&#127919;','Most right in one day', Math.max(0,...(K.S.days||[]).map(d=>d.right))]].filter(x=>x[2]>0),
       ...Object.entries(cat).map(([p,h])=>['&#10024;',`Caught <bdi dir="rtl" class="hx">${esc(p.split('|')[0])}</bdi>, best`, h])];
-    body=`<p>${name()}'s own records. Beat them!</p><div class="trophies">${T.map(([ic,l,v])=>`<div class="trophy"><span class="tic">${ic}</span><b>${v}</b><small>${l}</small></div>`).join('')}</div>`; }
+    body=`<p>Your own records. Beat them!</p><div class="trophies">${T.map(([ic,l,v])=>`<div class="trophy"><span class="tic">${ic}</span><b>${v}</b><small>${l}</small></div>`).join('')}</div>`; }
   else if(r.id==='study'){ const C=window.KriahCourse, at=(K.S.course&&K.S.course.at)||0;   // the road of the course: one stone per land
-    body=`<p>The road to the Siddur. Every land he finishes lights up.</p><ol class="road">${C.LANDS.map((l,u)=>{ const xs=C.SEQ.map((x,i)=>[x,i]).filter(([x])=>x.u===u), first=xs[0][1], last=xs[xs.length-1][1], d=at>last, now=!d&&at>=first;
+    body=`<p>The road to the Siddur. Every land you finish lights up.</p><ol class="road">${C.LANDS.map((l,u)=>{ const xs=C.SEQ.map((x,i)=>[x,i]).filter(([x])=>x.u===u), first=xs[0][1], last=xs[xs.length-1][1], d=at>last, now=!d&&at>=first;
       return `<li class="${d?'done':now?'now':''}"><span>${d?'&#10004;':now?'&#9654;':''}</span>${esc(l.name)}${now?` <small>(${at-first} of ${xs.length})</small>`:''}</li>`; }).join('')}</ol>`; }
   else if(r.id==='light'){ const C=window.KriahCourse, at=(K.S.course&&K.S.course.at)||0;   // the course's rule lessons (not a letter, not a gate)
     const xs=C.SEQ.map((x,i)=>[x,i]).filter(([x,i])=>x.u>0&&x.u<8&&!/^Meet |gate$|door$|^The (Tower top|Hall of Secrets)$|^Across/.test(x.t));
@@ -795,6 +796,10 @@ function treasureTiles(){
   return courseJewels() + `<p>Every letter you learn is a crown jewel. ${have} of ${T.all.length} shine!</p>
    <div class="tiles jewels">${T.all.map(i=>`<button class="tile ${solid(i.id)?'jw':''}" data-peg="${esc(i.id)}" title="${esc(i.say)}"><b>${esc(i.show)}</b><small>${solid(i.id)?'&#9670;':'&nbsp;'}</small></button>`).join('')}</div>`
 ; }
+/* his course in numbers (the Trophy Hall): castles and lessons won, real words he read right twice, the days he won a lesson */
+function courseStats(){ const C=window.KriahCourse, S=K.S.course||{}; if(!C) return {won:0, lessons:0, words:0, days:[]}; const at=S.at||0, h=S.h||{}, done=S.done||{};
+  return {won:C.LANDS.filter((l,u)=>{ const last=C.SEQ.reduce((e,x,i)=>x.u===u?i:e,-1); return at>last; }).length, lessons:Object.keys(done).length,
+    words:C.WORDS.filter(w=>{ const x=h[w.show]; return x&&x.length>=2&&x[x.length-1]&&x[x.length-2]; }).length, days:Object.values(done).filter(d=>typeof d==='number')}; }
 /* from the course: each castle he won, and each word he read right twice in a row */
 function courseJewels(){ const C=window.KriahCourse; if(!C) return ''; const at=(K.S.course&&K.S.course.at)||0, h=(K.S.course&&K.S.course.h)||{};
   const won=C.LANDS.filter((l,u)=>{ const last=C.SEQ.reduce((e,x,i)=>x.u===u?i:e,-1); return at>last; }), ws=C.WORDS.filter(w=>{ const x=h[w.show]; return x&&x.length>=2&&x[x.length-1]&&x[x.length-2]; });   // real words only (made-up beats are practice, not treasure), with what each means
