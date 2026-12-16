@@ -3687,7 +3687,7 @@
   },
   {
    "part": "1. Skill map",
-   "item": "Science, history and geography, financial literacy: every grade",
+   "item": "Science, history and geography, financial literacy: after the core is live (HoS 2026-12-16)",
    "status": "todo"
   },
   {
@@ -3697,12 +3697,12 @@
   },
   {
    "part": "2. Placement and routing",
-   "item": "A short placement check per subject finds his first missing skill",
+   "item": "The teacher or parent picks his starting level (no placement test for now, HoS 2026-12-16)",
    "status": "todo"
   },
   {
    "part": "2. Placement and routing",
-   "item": "A missed check sends him back to the exact missing skill",
+   "item": "Later: a missed check sends him back to the exact missing skill (after the core is live)",
    "status": "todo"
   },
   {
@@ -3712,7 +3712,7 @@
   },
   {
    "part": "2. Placement and routing",
-   "item": "Teacher screen: who is stuck, on which skill, which lesson to reteach",
+   "item": "Teacher screen: who is stuck (already in 1.0: use it, never rebuild)",
    "status": "todo"
   },
   {
@@ -3812,7 +3812,7 @@
   },
   {
    "part": "Launch",
-   "item": "Switch-over plan from 1.0 (each boy's place carried over)",
+   "item": "Sign-up: one-time sign-up for each child by a parent or teacher (level, subjects, extras, profile); no bulk move from 1.0",
    "status": "todo"
   }
  ]

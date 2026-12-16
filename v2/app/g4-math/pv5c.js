@@ -84,5 +84,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Count the digits, then <em>from the left</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your penny chart', home: 'look at two prices of cars or houses in an ad. Which is more? How do you know?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g4-pv5c', skill: 'I can compare and order big numbers.', builds: 'Reading big numbers, and how a digit grows one place left', grower: { label: 'Pennies counted', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/core-math-alg0501-today.webp', 'A boy drops a coin into a row of jars'], ['/pics/g2m-coin-penny.webp', 'A real penny']], id: 'g4-pv5c', skill: 'I can compare and order big numbers.', builds: 'Reading big numbers, and how a digit grows one place left', grower: { label: 'Pennies counted', slots: 40 }, screens: S }); });
 })();

@@ -2,51 +2,6 @@
  "reviewer": "fresh",
  "date": "2026-12-14",
  "lessons": {
-  "add2": {
-   "scores": {
-    "skill": 5,
-    "teaching_order": 4,
-    "correctness": 5,
-    "explanations": 5,
-    "ladder": 4,
-    "hands_on": 3,
-    "check": 4,
-    "reading": 4,
-    "appeal": 3
-   },
-   "overall": 4,
-   "findings": [
-    "add2.js:200-205 (big): the 'big moment' is the same hop item as practice, three times. No new build. Fix: let him plan the hops himself on one long line (e.g. 68 to 100) and show the baker's tray filling, or make it a distinct simulation.",
-    "add2.js:186-189 (teach3): 'take away by counting up' is taught in 2 lines. Fix: add one worked step showing 62 - 38 as the gap between the two numbers on the same line.",
-    "add2.js:206-208 (big2): 36 + 37 + 32 = 105 is a 3-number sum (taught in add3, a later lesson) and over 100. Fix: use two orders.",
-    "add2.js:152 : `plan()` (line 132) is unused dead code.",
-    "add2.js:194: Chaim's explanation '7 - 4 and 6 - 0' is hard for a weak reader. Fix: 'Chaim took the digits apart. Hop it: 46 to 50 is 4...'",
-    "pv.js hop kind: in check, 'You landed on N!' and 'Too far! Undo' still appear (PV.info ignores quiet). Minor hint; suppress in quiet.",
-    "Generators verified: pairT/pairA never multiples of ten at 'from', diff always 2-digit (min 11), why() correct incl. e===t case (e.g. 21 to 36). All fixed items check out (33, 24, 36, 32, 37, 32, 105)."
-   ]
-  },
-  "add3": {
-   "scores": {
-    "skill": 5,
-    "teaching_order": 5,
-    "correctness": 5,
-    "explanations": 5,
-    "ladder": 3,
-    "hands_on": 3,
-    "check": 3,
-    "reading": 5,
-    "appeal": 3
-   },
-   "overall": 4,
-   "findings": [
-    "add3.js:157,166 and pv.js 'three' default say: the check coaches the method: 'Find the ten in your head.' (items 1, 4, 6) and 'Tap two that make a ten.' with the pair total shown (item 2). Standard says no hints. Fix: say 'Add them.' for head items; in the check use sum items only.",
-    "add3.js:162-163: Level 1 and most of Level 2 are the same tap-two-then-type item (7 of 8). Fix: vary forms (e.g. show a missing number, or a tray picture).",
-    "add3.js:213-222 (big): 'Set the tables' is three more of the same 'three' item; no build. Fix: let him drag three trays onto a table and see the ten join.",
-    "add3.js:149: comment says the ten pair never repeats order; not implemented (harmless).",
-    "add3.js:252: home task (ages of three people) may sum over 99 or have no ten; use 'three numbers on a bus ticket' or give numbers.",
-    "Generators verified: trio() always has exactly one pair whose ones make 10 (x+z, y+z, z%10 rejected), total <= 99, so one valid pair and a 2-digit answer. why() finds the right pair. Fixed trios (26,31,14), (18,24,12), (35,21,15), tables 71/72/59, oops 80 all unique and correct."
-   ]
-  },
   "word1 (superseded 2026-12-16)": {
    "scores": {
     "skill": 4,
@@ -94,6 +49,53 @@
     "Generators verified: pair() always gives a-b>=10, break case tens-1-bt>=1, no negatives; why() text correct for both cases."
    ],
    "superseded_by": "g2-math-rev2-b3.json"
+  },
+  "add2 (superseded 2026-12-16)": {
+   "scores": {
+    "skill": 5,
+    "teaching_order": 4,
+    "correctness": 5,
+    "explanations": 5,
+    "ladder": 4,
+    "hands_on": 3,
+    "check": 4,
+    "reading": 4,
+    "appeal": 3
+   },
+   "overall": 4,
+   "findings": [
+    "add2.js:200-205 (big): the 'big moment' is the same hop item as practice, three times. No new build. Fix: let him plan the hops himself on one long line (e.g. 68 to 100) and show the baker's tray filling, or make it a distinct simulation.",
+    "add2.js:186-189 (teach3): 'take away by counting up' is taught in 2 lines. Fix: add one worked step showing 62 - 38 as the gap between the two numbers on the same line.",
+    "add2.js:206-208 (big2): 36 + 37 + 32 = 105 is a 3-number sum (taught in add3, a later lesson) and over 100. Fix: use two orders.",
+    "add2.js:152 : `plan()` (line 132) is unused dead code.",
+    "add2.js:194: Chaim's explanation '7 - 4 and 6 - 0' is hard for a weak reader. Fix: 'Chaim took the digits apart. Hop it: 46 to 50 is 4...'",
+    "pv.js hop kind: in check, 'You landed on N!' and 'Too far! Undo' still appear (PV.info ignores quiet). Minor hint; suppress in quiet.",
+    "Generators verified: pairT/pairA never multiples of ten at 'from', diff always 2-digit (min 11), why() correct incl. e===t case (e.g. 21 to 36). All fixed items check out (33, 24, 36, 32, 37, 32, 105)."
+   ],
+   "superseded_by": "g2-math-rev2-b4.json"
+  },
+  "add3 (superseded 2026-12-16)": {
+   "scores": {
+    "skill": 5,
+    "teaching_order": 5,
+    "correctness": 5,
+    "explanations": 5,
+    "ladder": 3,
+    "hands_on": 3,
+    "check": 3,
+    "reading": 5,
+    "appeal": 3
+   },
+   "overall": 4,
+   "findings": [
+    "add3.js:157,166 and pv.js 'three' default say: the check coaches the method: 'Find the ten in your head.' (items 1, 4, 6) and 'Tap two that make a ten.' with the pair total shown (item 2). Standard says no hints. Fix: say 'Add them.' for head items; in the check use sum items only.",
+    "add3.js:162-163: Level 1 and most of Level 2 are the same tap-two-then-type item (7 of 8). Fix: vary forms (e.g. show a missing number, or a tray picture).",
+    "add3.js:213-222 (big): 'Set the tables' is three more of the same 'three' item; no build. Fix: let him drag three trays onto a table and see the ten join.",
+    "add3.js:149: comment says the ten pair never repeats order; not implemented (harmless).",
+    "add3.js:252: home task (ages of three people) may sum over 99 or have no ten; use 'three numbers on a bus ticket' or give numbers.",
+    "Generators verified: trio() always has exactly one pair whose ones make 10 (x+z, y+z, z%10 rejected), total <= 99, so one valid pair and a 2-digit answer. why() finds the right pair. Fixed trios (26,31,14), (18,24,12), (35,21,15), tables 71/72/59, oops 80 all unique and correct."
+   ],
+   "superseded_by": "g2-math-rev2-b4.json"
   }
  }
 }

@@ -114,5 +114,5 @@
       '<div class="home"><b>At home:</b> ask a grown-up a divide fact. Answer with times.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-cookies-cooling-rack.webp', 'Cookies cooling on a rack', 'cookies']], id: 'g3-div2', skill: 'I can divide by asking a times question backwards.', builds: 'Dividing by sharing, and the times facts', grower: { label: 'Seder places', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-cookies-cooling-rack.webp', 'Cookies cooling on a rack', 'cookies'], ['/pics/seder-plate-simanim.webp', 'A Seder plate']], id: 'g3-div2', skill: 'I can divide by asking a times question backwards.', builds: 'Dividing by sharing, and the times facts', grower: { label: 'Seder places', slots: 40 }, screens: S }); });
 })();
