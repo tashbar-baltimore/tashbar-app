@@ -1,0 +1,24 @@
+{
+  "batch": "MATH-G8-FIX",
+  "reviewer": "3L (session_01Ub8m74h9axfV2c3gspcyAs), did not build these lessons",
+  "date": "2026-12-16",
+  "supersedes": "math-g8-2l0.json",
+  "how": "Read fact1.js and fact2.js generators (fact(), way(), checkSet, levels, teach, hookb) against every point of math-g8-2l0.json. Ran every number each generator can draw against the lesson's own teach4 words (fact1: '2 is small: count on', 'same numbers: double', 'next-door numbers: double + 1', '9 is close to 10: make a ten'; fact2: '2 is small: count back', '8 is big: think addition', '7 + 7 = 14: use a double'). fact1 and fact2: 4 OK, 0 fails at 1366 and 390 with misses.",
+  "lessons": {
+    "g2-math/fact1": { "verdict": "Needs work",
+      "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 2, "big": 4, "mistakes": 4, "mixed": 4, "check": 2, "walkaway": 4, "pictures": 4, "words": 4 },
+      "missing": [],
+      "change": [
+        "MISTAKES 52, same kind as the 7 + 8 fix: fact('near') still draws 8 + 9. Both numbers are close to 10, so 'Make a ten' is right by the lesson's own words, but only 'Double + 1' is marked right. Draw near from [4, 5, 6] only (4+5, 5+6, 6+7).",
+        "MISTAKES 52: fact('dbl') draws a = R(3, 9). 3 + 3: '3 is small: count on' (teach1 says exactly that about 3 + 9). 8 + 8 and 9 + 9: '9 is close to 10: make a ten'. A way pick on these marks a right way wrong. Draw doubles from R(4, 7).",
+        "Every other point of math-g8-2l0 is fixed: plank 3 is 5 + 6, teach shows 6 + 7, check asks the way for on, near and one of dbl/ten, hookb says 8 words."
+      ] },
+    "g2-math/fact2": { "verdict": "Pass",
+      "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 3, "walkaway": 4, "pictures": 4, "words": 4 },
+      "missing": [],
+      "change": [
+        "Small: teach4 says '8 is big: think addition', and a double (16 − 8) also takes away a big number. The header says doubles come first, but the boy is never told. Add 'Is it a double? Use the double first.' to teach4 and to the way-pick why, so 'Use a double' is the one right way for 16 − 8 by his own rule.",
+        "Fixed as asked: practice asks the way once for each of the three, the check twice (two different ways)."
+      ] }
+  }
+}
