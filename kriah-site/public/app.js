@@ -2,7 +2,7 @@
    (docs/kriah/index.html); around them: sign-in, "my boys", and "my class". */
 (function(){
 "use strict";
-const {Brain, STEPS, STEP, HOLES, N, twinsOf, ntwinsOf, key} = window.KriahBrain;
+const {Brain, STEPS, STEP, HOLES, N, twinsOf, ntwinsOf, key} = window.KriahBrain, LETTER = window.KriahBrain.L;
 const Store = window.KriahStore, Voice = window.KriahVoice, Game = window.KriahGame, Stage = window.KriahStage;
 const today = () => { const d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5); };
 let who = '', BID = null, K = null, saveT = null, BOY = null;
@@ -183,6 +183,9 @@ function fixIt(it, code, done){
       : line ? [`Read it to him once, slowly, pointing under each word.`, `Read it together.`, `He reads it alone. Your finger stays under the words.`]
       : code==='GUESS' ? [`Cover the word. Uncover one beat at a time, right to left.`, `He says each beat as it appears: ${esc(beats.join(' … '))}.`, `Then the whole word, fast: "${esc(beats.join(''))}".`]
       : code==='ORDER' ? [`Point under the first beat (on the right). He says only that one.`, `Move your finger left, beat by beat: ${esc(beats.join(' … '))}.`, `Then the whole word: "${esc(beats.join(''))}".`]
+      : it.step==='beat' ? (()=>{ const c=LETTER[it.parts[0]], k=N[it.neks[0]], a=c&&c.v?c.v:'', o=k?k.s:'';   // one beat: the letter's sound, then the nekudah
+          return a ? [`Say the letter's sound, then slide into the nekudah: "${esc(a)} … ${esc(o)}".`, `Say it together, fast: "${esc(it.say)}".`, `He reads it alone.`]
+                   : [`This letter is quiet. Say only the nekudah: "${esc(it.say)}".`, `Say it together.`, `He reads it alone.`]; })()
       : [`Say each beat with him, your finger sliding under it: ${esc(beats.join(' … '))}.`, `Slide them together, don't stop: "${esc(beats.join(''))}".`, `He reads the whole word alone.`]; }
   { RUN.again=RUN.again||{}; if(!RUN.again[it.id]){ RUN.again[it.id]=1; RUN.q.splice(Math.min(RUN.q.length, RUN.i+4), 0, {id:it.id, why:'Again: show you have it'}); RUN.total++; } }
   app.innerHTML=`<section class="panel run fix"><div class="hud"><div class="top"><span>${title}</span><span>Not scored</span></div></div>
