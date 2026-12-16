@@ -21,6 +21,11 @@
 | G4-13 | Past, present and future | GRAM.L04.12 | `/grammar/g4-13.html` | REVIEWED: Pass (GRAM-G4-C, 3L2); small notes fixed |
 | G4-14 | Subject-verb agreement | GRAM.L04.13 | `/grammar/g4-14.html` | REVIEWED: Pass (GRAM-G4-C, 3L2); small notes fixed |
 | G4-15 | Main and helping verbs | GRAM.L04.14 | `/grammar/g4-15.html` | REVIEWED: Pass (GRAM-G4-C, 3L2); small notes fixed |
+| G4-16 | Progressive verbs | GRAM.L04.15 | `/grammar/g4-16.html` | REVIEW asked (GRAM-G4-D) |
+| G4-17 | Linking verbs | GRAM.L04.16 | `/grammar/g4-17.html` | REVIEW asked (GRAM-G4-D) |
+| G4-18 | Irregular verbs | GRAM.L04.17 | `/grammar/g4-18.html` | REVIEW asked (GRAM-G4-D) |
+| G4-19 | Can, may, must | GRAM.L04.18 | `/grammar/g4-19.html` | REVIEW asked (GRAM-G4-D) |
+| G4-20 | Pronouns | GRAM.L04.19 | `/grammar/g4-20.html` | REVIEW asked (GRAM-G4-D) |
 
 All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all MEET THE RULES. Its 3 points fixed: g4-1 L1 now mixes a find (tap every command) and a build into the kind picks, and the cap item says 'calmly'; g4-4 oops decoy names dog (was already fixed); g4-5 L2 wrong words that cannot fit (but). Re-tested 0 fails.
 
@@ -33,8 +38,11 @@ All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all 
 - Maker `gr-unit.js` (3L owns it): two backward-safe additions only: the Grades 4-5 cast pictures in CAST (Avrumi, Tzvi Hirsch, Yehuda, Binyamin) and their names in NAMES (so a name tile keeps its capital).
 
 ## Next (exact)
-1. GRAM-G4-C reviewed by 3L2: all Pass, 0 wrong answers. Its small notes fixed 2026-12-16: the opening question of g4-12..g4-15 now asks about the opening (not the lesson before); no one-word taps left (g4-12 oops fix, g4-15 together 1 and oops fix tap two words); g4-15 right choices spread over the three places (7/6/7).
-2. Build GRAM-G4-D, g4-16 to g4-20, from the plan below (book B5, the lighthouse; pictures not yet used: ch1, ch3, ch4, ch5, ch6, ch7, cover). Same steps as G4-C: html from g4-4.html with the title, test list, program.json "lesson", hook.pair + hook.point, every tap 2+ right words, 3+ choices on every counted pick, longest-answer check, 1366/390 test, look, audit, mk.py, queue row.
+1. GRAM-G4-D (g4-16..g4-20) is built and waits for review (LANES row GRAM-G4-D). Tested 2026-12-16: Done at 1366 and 390 with misses, 0 fails; audit meets every rule but the review; count of lessons meeting the rules did not go down (224).
+2. While it waits (review gate): review the oldest open batch I did not build (PROMPT-V5 section 2: re-reviews first, then K and Level 1 math, new grammar, Level 5 spelling). When the G4-D review comes back: fix every point, add new mistakes to MISTAKES.md, look for the same mistake in g4-1..g4-15.
+3. After G4-D passes: plan GRAM-G4-E (g4-21..g4-25: GRAM.L04.20 subject and object pronouns, and the next codes in program.json).
+- Decided for G4-D: g4-19 "may" always has its meaning in the sentence ("Yes, you may"; "We are not sure. It may"), never "can" for leave; g4-20 uses he, him, it, they, them only, and only the oops (and one check Who's right?) has two boys before "he".
+- Done 2026-12-16: GRAM-G4-C small notes fixed (3L2 review: Pass).
 - Done 2026-12-16: GRAM-G4-B-FIX passed (1L0); rules 12 and 14 on g4-1..g4-10 (`docs/v2-all/FIX2.md`); the grammar maker's opening takes hook.pair + hook.point (FIX3 since added the point box and t.vs to the teach screens).
 - Done before: reviewed GRAM-G3-A, GRAM-G2-B (MISTAKES 36), WS-G1-B, YARD-1-FIX.
 
