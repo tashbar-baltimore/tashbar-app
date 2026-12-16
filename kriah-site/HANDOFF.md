@@ -154,9 +154,11 @@ alone and it tells him if he was right.
 - Step 1 built (branch `claude/kriyah-chumash-words`): `cword` "Chumash words", 18 words from Bereishis 1:1-5, each checked mark by mark
   (pausal forms kept as printed: הַמָּיִם "ha-maw-yim"); one rule for the grown-up: וַ + a letter with a dot says that letter twice
   (וַיֹּאמֶר vai-yo-mer, וַתֹּאמֶר vat-to-mer). Never the Name: the pesukim use אֱלֹקִים.
-- NEXT: step 2 `pasuk`, whole pesukim Bereishis 1:1-5 (line items, the name of the pasuk as the grown-up's line), then the rest of
-  the first parsha's words; then add the chumash steps to the top rank ("reads the siddur and the chumash smoothly"; app.js RANKS)
-  and one chumash word to the checkup's last reading section.
+- Step 2 built (branch `claude/kriyah-chumash-pasuk`, on top of step 1): `pasuk` "Whole pesukim", Bereishis 1:1-5 as printed (בֹקֶר and
+  תְהוֹם with no dot, pausal הַמָּיִם, לָיְלָה). The grown-up's line gives the pasuk's name and its sounds. Screens treat a pasuk like a
+  siddur line (`LINEY` in app.js: line size, marked by mistakes, line steps in Fix it now).
+- NEXT: more of the first parsha (Bereishis 1:6-13 words and pesukim) as step 3; then the chumash steps join the top rank
+  (app.js RANKS: "reads the siddur and the chumash smoothly") and one chumash word joins the checkup's last reading section.
 
 ## Checks
 ```
