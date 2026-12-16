@@ -30,7 +30,7 @@ body.st{background:#2e2a44;overflow:hidden;height:100vh}
 .cf-run{display:flex;flex-direction:column;height:100%}
 .cf-case{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;margin:6px 12px 0;max-width:calc(100% - 24px);pointer-events:none}
 .cf-case span{border-radius:999px;padding:5px 12px;font:700 15px system-ui;box-shadow:0 3px 10px rgba(0,0,0,.3)}
-.cf-case .cf-pins{background:rgba(30,20,10,.78);color:#ffe9b0}.cf-case .cf-tzvi{background:rgba(255,250,240,.96);color:#3a2410}
+.cf-case .cf-pins{background:rgba(30,20,10,.78);color:#ffe9b0}.cf-notes i{display:inline-block;width:14px;height:18px;margin-left:5px;vertical-align:-3px;border-radius:3px;border:2px solid #ffe9b0;opacity:.45}.cf-notes i.on{background:#fff6d8;opacity:1}.cf-notes i.new{animation:cfnote .9s ease-out}@keyframes cfnote{0%{transform:scale(2.2) rotate(-12deg)}100%{transform:none}}.cf-case .cf-tzvi{background:rgba(255,250,240,.96);color:#3a2410}
 .cf-desk{align-self:center;width:min(980px,calc(100% - 16px));margin-top:auto;margin-bottom:10px;pointer-events:none}
 .cf-intro{margin-bottom:30vh}.cf-intro .cf-bubble{font-size:24px}
 .cf-doc{display:flex;flex-direction:column;gap:8px}

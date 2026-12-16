@@ -145,6 +145,7 @@ export async function createTown(canvas) {
   const cam = { pos: new THREE.Vector3(0, 3.2, 12), look: new THREE.Vector3(0, 2, -10), tp: new THREE.Vector3(0, 3.2, 12), tl: new THREE.Vector3(0, 2, -10) };
   let mode = 'title';
   function shot(kind) { mode = kind; }
+  const AHEAD = 12.5;
   function aim() {
     const tall = camera.aspect < 0.8, z = walk.z;
     if (mode === 'title') { cam.tp.set(-2.2, 4.4, z + 9); cam.tl.set(0.6, 2.6, z - 14); }
@@ -168,8 +169,9 @@ export async function createTown(canvas) {
     waterT.offset.x += dt * 0.01;
     /* the two walk to the lantern */
     walk.z += (walk.tz - walk.z) * Math.min(1, raw * 1.6); const moving = Math.abs(walk.tz - walk.z) > 0.05;
-    if (guide) { guide.position.z = walk.z - 1.2; guide.position.y = moving ? Math.abs(Math.sin(t * 7)) * 0.05 : 0; }
-    if (boy) { boy.position.z = walk.z - 0.8; boy.position.y = cheer > 0 ? Math.abs(Math.sin(t * 9)) * 0.2 : moving ? Math.abs(Math.sin(t * 8 + 1)) * 0.06 : 0; }
+    /* the two walk ahead of the camera, far enough up the street to stand above the document panel (CASE-1-FIX review: Reb Tzvi was only a hat behind it) */
+    if (guide) { guide.position.z = walk.z - AHEAD - 0.4; guide.position.y = moving ? Math.abs(Math.sin(t * 7)) * 0.05 : 0; }
+    if (boy) { boy.position.z = walk.z - AHEAD; boy.position.y = cheer > 0 ? Math.abs(Math.sin(t * 9)) * 0.2 : moving ? Math.abs(Math.sin(t * 8 + 1)) * 0.06 : 0; }
     if (bP.armL && bP.armR) { const c = cheer > 0; bP.armL.rotation.z = c ? 2.6 : 0.05 + Math.sin(t * 1.6) * 0.03; bP.armR.rotation.z = c ? -2.6 : -0.05 - Math.sin(t * 1.6) * 0.03; }
     if (gP.armR) gP.armR.rotation.z = talk > 0 ? -1.2 - Math.sin(t * 6) * 0.3 : -0.08;
     cheer = Math.max(0, cheer - dt); talk = Math.max(0, talk - dt); sway = Math.max(0, sway - dt);

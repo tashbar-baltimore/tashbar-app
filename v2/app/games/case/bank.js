@@ -439,7 +439,7 @@
     ["fix","The storeroom was super clean.","The storeroom was very clean.","mega|crazy","Super is friendly. A formal letter says very."],
     ["pick","Dear Rabbi Gold, we thank you for your letter.","Formal","Friendly","Dear, and polite full words: formal."],
     ["pick","Hi Avi! Guess what happened today!","Friendly","Formal","Hi and Guess what: a friendly note."],
-    ["pick","The council requests a reply by Friday.","Formal","Friendly","Requests, a reply by Friday: polite and exact. Formal."],
+    ["pick","The council requests a reply by Friday.","Formal","Friendly","It requests a reply by Friday: polite and exact. Formal."],
     ["pick","You won't believe this, but the box is back!","Friendly","Formal","You won't believe this: a friendly note."],
     ["pick","We respectfully ask the council for its help.","Formal","Friendly","Respectfully ask: formal."],
     ["pick","Thanks so much, you're the best!","Friendly","Formal","Thanks so much, you're the best: a friendly note."],
