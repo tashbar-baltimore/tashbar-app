@@ -107,7 +107,7 @@
  "fact1": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/math-g8-fix-3l.json: lowest score 2"
   ],
   "meets": [
    "a hook",
