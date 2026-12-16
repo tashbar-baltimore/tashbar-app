@@ -512,7 +512,7 @@
     var light = new T3.Sprite(new T3.SpriteMaterial({ map: gt, transparent: true, depthWrite: false, opacity: 0 })); light.position.z = -0.2; sc.add(light); h.light = light;
     var pic = function (file, cb) { try { new T3.TextureLoader().load('/pics/' + file, function (tx) { if (H !== h) return; tx.colorSpace = T3.SRGBColorSpace; tx.anisotropy = 4; cb(tx); }, undefined, function () {}); } catch (e) {} };   /* picture order 1: each painting swaps in when it is in the library; until then the hall keeps its built look */
     pic('game-tower-doorface-1.webp', function (tx) { var df = new T3.Mesh(new T3.PlaneGeometry(2.02, 2.02), new T3.MeshStandardMaterial({ map: tx, transparent: true, alphaTest: 0.5, roughness: 0.45, metalness: 0.35 })); df.position.z = 0.203; df.receiveShadow = true; door.add(df); inner.visible = false; (h.sock || []).forEach(function (k) { k.visible = false; }); });
-    pic('game-tower-key-1.webp', function (tx) { h.keyTex = tx; var kp = new T3.Mesh(new T3.PlaneGeometry(1.1, 0.55), new T3.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: 0.4, side: T3.DoubleSide, toneMapped: false })); kp.position.x = -0.55; key.children.forEach(function (c) { c.visible = false; }); key.add(kp); if (h.ready) { try { window.TLGAME.reinput(); } catch (e) {} } });   /* picture order 2: the painted key (the flying key and the keys on the wall) */
+    pic('game-tower-key-1.webp', function (tx) { h.keyTex = tx; var kp = new T3.Mesh(new T3.PlaneGeometry(1.1, 0.55), new T3.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: 0.4, side: T3.DoubleSide, toneMapped: false })); kp.position.x = -0.55; key.children.forEach(function (c) { c.visible = false; }); key.add(kp); h.keyPlane = kp; if (h.ready) { try { window.TLGAME.reinput(); } catch (e) {} } });   /* picture order 2: the painted key (the flying key and the keys on the wall) */
     /* picture order 3 (2026-12-15): the painted Reb Shimon (calm, and cheering on a streak and when the door opens) and the painted wall lantern */
     pic('game-tower-keeper-1.webp', function (tx) { var gg = new T3.Group(), pm = new T3.Mesh(new T3.PlaneGeometry(0.5, 1), new T3.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: 0.3, toneMapped: false })); pm.position.y = 0.5; gg.add(pm);
       if (h.guide) sc.remove(h.guide); h.guideH = 1; h.guidePlane = pm; h.keepTx = tx; h.guidePainted = true; sc.add(gg); h.guide = gg; });
@@ -525,6 +525,8 @@
     if (V.ch === 't1') {   /* the Gate Hall's own painted back wall */
       pic('game-tower-hallwall-1.webp', function (tx) { tx.wrapS = tx.wrapT = T3.ClampToEdgeWrapping; wallM.material.map = tx; wallM.material.color.set('#ffffff'); wallM.material.needsUpdate = true; h.wallTex = tx; h.place(); });
     }
+    if (V.ch === 't1') ['2', '3'].forEach(function (n) { pic('game-tower-hallwall-' + n + '.webp', function (tx) { tx.wrapS = tx.wrapT = T3.ClampToEdgeWrapping; h['wall' + n] = tx; h.place(); }); });   /* picture order 4: the hall at evening (lock 10) and night (lock 15), when they are in the library */
+    h.keyBy = {}; ['ed', 'ing', 's'].forEach(function (e) { pic('game-tower-key-' + e + '.webp', function (tx) { h.keyBy['-' + e] = tx; }); });   /* picture order 4: each ending its own key */
     pic('game-tower-stair-1.webp', function (tx) { endM.material.map = tx; endM.material.color.set('#ffffff'); endM.material.needsUpdate = true; steps.visible = false; });
     pic('game-tower-stud-1.webp', function (tx) { h.studOn = h.tum.map(function (m) { var mk = function (off) { var c = tx.clone(); c.repeat.set(0.5, 1); c.offset.set(off, 0); c.needsUpdate = true; var q = new T3.Mesh(new T3.PlaneGeometry(0.2, 0.2), new T3.MeshBasicMaterial({ map: c, transparent: true, depthWrite: false, toneMapped: false })); q.position.set(m.position.x, m.position.y, 0.215); door.add(q); return q; }; var off = mk(0); off.material.color.set('#8c7a62'); m.visible = false; var on = mk(0.5); on.material.opacity = 0; return on; }); });
     var oring = new T3.Group(); h.oring = oring; h.ost = [];   /* review 10 (D9): the outer ring of 12 brass teeth turns a notch and lights 4 teeth every 5 locks */
@@ -559,7 +561,7 @@
       vault.position.set(h.cx, h.cy, -0.5); vault.scale.set(r, r, r); vault.visible = wide() && !h.arch;
       if (h.arch) { var aS = 1.12 * r / 0.325; h.arch.scale.set(aS, aS, 1); h.arch.position.set(h.cx, h.cy + 0.07 * aS, -0.45); }   /* the painted arch: its round opening (radius 0.325 of the picture, centre 57% down) sits just outside the door's rim */
       if (h.wallTex) { var wz = d + 1.2, vh = 2 * Math.tan(cam.fov * Math.PI / 360) * wz, vw = vh * ar, fy = -1.18 * r - 0.1 - (h.cy - 2.2) * 0, top = (2.2 + vh / 2) - h.cy, Hi = Math.max(vw * 1.04 * 1152 / 2048, top - fy + 0.2), Wi = Hi * 2048 / 1152, x0 = Math.min(-0.37 * Wi, -vw / 2 - h.cx - 0.1);
-        h.wallTex.repeat.set(1 / Wi, 1 / Hi); h.wallTex.offset.set(-x0 / Wi, -fy / Hi); }   /* the painted wall: its plain stone (20-55% across) behind the door, its foot at the floor, filling the screen */   /* the pillars stand on the floor: their height from the floor to the door's middle */
+        [h.wallTex, h.wall2, h.wall3].forEach(function (wt) { if (wt) { wt.repeat.set(1 / Wi, 1 / Hi); wt.offset.set(-x0 / Wi, -fy / Hi); } }); }   /* the painted wall: its plain stone (20-55% across) behind the door, its foot at the floor, filling the screen */   /* the pillars stand on the floor: their height from the floor to the door's middle */
       h.pil.forEach(function (pb) { var hy = 1.18 + 0.01; pb.scale.y = hy; pb.position.y = -hy / 2; });
       tun.position.set(h.cx, h.cy, -4.6); tun.scale.set(r, 1, r); endM.position.set(h.cx, h.cy, -8); endM.scale.set(r, r, 1);
       steps.position.set(h.cx, h.cy, -1.6); steps.scale.set(r, r, r); pl.position.set(h.cx, h.cy + r * 0.4, -3.2);
@@ -593,6 +595,7 @@
     var lv5 = Math.min(3, Math.floor((V.turned || 0) / 5)); if (h.lampLv == null) h.lampLv = lv5;   /* review 6 (D9): the hall brightens every 5 locks: both lamps flare up, a step at a time */
     if (lv5 > h.lampLv && !V.reduce) h.lamps.forEach(function (g) { hallBurst(h, g.position.x, g.position.y + 2.5 * g.scale.y, 12); }); h.lampLv = lv5;
     h.lamps.forEach(function (g) { g.children.forEach(function (c) { if (c.userData.glow === 1) { c.material.opacity = 0.45 + 0.15 * lv5; c.scale.setScalar(1.5 * (1 + 0.3 * lv5)); } else if (c.userData.glow === 2) { c.material.opacity = 0.18 + 0.12 * lv5; c.scale.setScalar(3.4 * (1 + 0.2 * lv5)); } }); });   /* review 11: each stage the lamps' light grows (seen in a still frame) */
+    if (h.wallTex) { var sg = h.open >= 0 ? 3 : (V.turned || 0) >= 15 ? 3 : (V.turned || 0) >= 10 ? 2 : 1, wv = sg >= 3 && h.wall3 ? h.wall3 : sg >= 2 && h.wall2 ? h.wall2 : h.wallTex; if (h.wall.material.map !== wv) { h.wall.material.map = wv; h.wall.material.needsUpdate = true; } }   /* picture order 4: day, evening at lock 10, night from lock 15 */
     var tn = V.turned || 0, stg = h.open >= 0 ? 4 : tn >= 15 ? 3 : tn >= 10 ? 2 : tn >= 5 ? 1 : 0;   /* review 10 (D9): the hall changes in stages: a ring turns at 5, the second lock face at 10, the door glows from 15 */
     if (h.stg == null) { h.stg = stg; h.stT = -9; h.ringA = h.ringTo = -Math.min(3, stg) * Math.PI / 6; }
     if (stg > h.stg) { var was = h.stg; h.stg = stg; if (stg < 4) { h.stT = t + 0.45; h.ringFrom = h.ringA; h.ringTo = -stg * Math.PI / 6; if (!V.reduce) { h.kick = t + 0.45; h.kickN = 1.6; hallFlash(h); }
@@ -668,12 +671,12 @@
     var pxW = 2 * h.th / Math.max(320, h.el.clientHeight);   /* world units per screen px */
     R.world.forEach(function (tg, i) { var g = new T3.Group(), pl = S.plate(tg.name, { w: 1.9, h: 0.62, tex: 'plaster', fill: '#f6ead0', edge: '#9a6e26' }), hit;
       if (h.keyTex && !wide()) {   /* review 7: a phone gets real keys too: three keys hang in a row under the door, bow up, the word plate under each */
-        var nw = Math.min(112, (V.w - 40) / 3 - 8), kh = 150 * pxW, kp2 = new T3.Mesh(new T3.PlaneGeometry(kh, kh / 2), new T3.MeshBasicMaterial({ map: h.keyTex, transparent: true, alphaTest: 0.4, toneMapped: false }));
+        var nw = Math.min(112, (V.w - 40) / 3 - 8), kh = 150 * pxW, kp2 = new T3.Mesh(new T3.PlaneGeometry(kh, kh / 2), new T3.MeshBasicMaterial({ map: (h.keyBy && h.keyBy[tg.name]) || h.keyTex, transparent: true, alphaTest: 0.4, toneMapped: false }));
         kp2.rotation.z = -Math.PI / 2; kp2.position.set(0, 0.5 * kh, 0); g.add(kp2);
         var ps2 = nw * pxW / 1.9; pl.scale.setScalar(ps2); pl.position.set(0, -0.31 * ps2, 0.04); g.userData.tap = 0; g.userData.tex = true;
         hit = new T3.Mesh(new T3.PlaneGeometry(nw * pxW, kh + 0.62 * ps2), new T3.MeshBasicMaterial({ visible: false })); hit.position.set(0, 0.5 * kh - 0.31 * ps2, 0.08); g.userData.px = Math.round(Math.min(nw, 150 + 0.62 * ps2 / pxW));
       } else if (h.keyTex) {   /* the painted key (picture order 2), 290 px wide: its bow hangs on the hook, the word sits on its shaft */
-        var kw = 290 * pxW, kp = new T3.Mesh(new T3.PlaneGeometry(kw, kw / 2), new T3.MeshBasicMaterial({ map: h.keyTex, transparent: true, alphaTest: 0.4, toneMapped: false })); kp.position.set(0.33 * kw, 0, 0); g.add(kp);
+        var kw = 290 * pxW, kp = new T3.Mesh(new T3.PlaneGeometry(kw, kw / 2), new T3.MeshBasicMaterial({ map: (h.keyBy && h.keyBy[tg.name]) || h.keyTex, transparent: true, alphaTest: 0.4, toneMapped: false })); kp.position.set(0.33 * kw, 0, 0); g.add(kp);
         var ps = 150 * pxW / 1.9; pl.scale.setScalar(ps); pl.position.set(0.38 * kw, 0, 0.04); g.userData.tap = 0.38 * kw; g.userData.px = Math.round(0.62 * ps / pxW); g.userData.tex = true;
         hit = new T3.Mesh(new T3.PlaneGeometry(kw * 1.05, 80 * pxW), new T3.MeshBasicMaterial({ visible: false })); hit.position.set(0.33 * kw, 0, 0.08);
       } else {
@@ -712,6 +715,7 @@
     if (h.key) dropPlate(h, h.key);   /* a quick boy: the last key's plate goes before the new one comes */
     var fr = h.from; if (!fr && h.rack && h.rack.length) { var rk = h.rack.filter(function (q) { return q.userData.v === String((window.TLGAME.state() || {}).round && window.TLGAME.state().round.typed); })[0] || h.rack[h.focus] || null; if (rk) fr = { x: rk.position.x, y: rk.position.y }; }
     rackClear(h);   /* the keys leave the wall: the one he picked flies */
+    if (h.keyPlane) { var st1 = window.TLGAME.state(), kt = (h.keyBy && st1 && st1.round && h.keyBy[st1.round.typed]) || h.keyTex; if (h.keyPlane.material.map !== kt) { h.keyPlane.material.map = kt; h.keyPlane.material.needsUpdate = true; } }   /* the key he picked flies (its own picture, when order 4 is in) */
     h.key = { t: t + (V.reduce ? 0 : 0.08), ok: !!r.ok, plate: plate, from: fr, snap: snapTo };   /* review 9 (D2): the key lifts for 80 ms before it flies */
     if (r.ok) { var i = V.mode === 'place' ? Math.min(V.need - 1, V.turned - 1) : Math.max(0, (r.stones || 1) - 1); h.lit[i] = t + (V.reduce ? 0 : 0.38);
       var a = Math.PI / 2 - i / 20 * Math.PI * 2; setTimeout(function () { if (H === h) hallBurst(h, h.cx + Math.cos(a) * h.r * 0.66, h.cy + Math.sin(a) * h.r * 0.66, 10); }, V.reduce ? 0 : 380);
