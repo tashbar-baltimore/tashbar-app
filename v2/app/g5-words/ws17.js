@@ -37,7 +37,7 @@ who: { kind: 'who', say: 'How do you spell "refreeze"? Who’s right?', show: '<
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'refreeze' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'refreze' } ], right: 0,
  why: 're + freeze: keep the whole word. <b>refreeze</b>.', pay: 'Shmuli kept freeze!', hint: 'Spell freeze first.' },
 we3: { w: 'disconnect', hint: 'dis, then connect.' },
-par: { who: 'Yehuda', pic: '/pics/kelp-forest-underwater.webp', alt: 'Kelp under the sea',
+par: { who: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', alt: 'Yehuda',
  text: 'Abba repaird the old chair. I was unawear he had started. The paint was still unfinnished. He did not want to discurage me. Then I helped him rewrapp a gift. It was not unimportent work.',
  fix: [['repaird', 'repaired'], ['unawear', 'unaware'], ['unfinnished', 'unfinished'], ['discurage', 'discourage'], ['rewrapp', 'rewrap'], ['unimportent', 'unimportant']] },
 oops: { say: 'Avi spelled dishonest as disonest. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',

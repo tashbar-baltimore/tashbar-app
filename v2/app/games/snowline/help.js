@@ -118,6 +118,7 @@
     var k = it.kind, m = /^short ([aeiou])$/.exec(String(a)), l = /^long ([aeiou])$/.exec(String(a));
     if (k === 'sort' && m) return m[1] + ' in the middle of a short word says /' + m[1] + '/, as in ' + SHORTEX[m[1]] + '.';
     if (k === 'sort' && l) return 'Long ' + l[1] + ' says its name.';
+    var TS = WSL[it.lv] && WSL[it.lv].tapSay; if (k === 'sort' && TS && TS[a]) return TS[a];   /* Level 1 piles in the lesson's words: Sh, like fish. */
     if (k === 'fit') return 'Try each word in the gap. Pick the one that makes sense.';
     if (k === 'rhyme') return 'Rhymes end the same: bag, wag.';
     var LG = WSL[it.lv] && WSL[it.lv].long;   /* the contractions unit: its rule is only for its contractions, not for review words like peel */

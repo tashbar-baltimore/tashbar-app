@@ -76,8 +76,10 @@
     heron: '/pics/ws-w-heron.webp', mountain: '/pics/ws-w-mountain.webp', sandal: '/pics/ws-w-sandal.webp', barrel: '/pics/ws-w-barrel.webp', pretzel: '/pics/ws-w-pretzel.webp', nozzle: '/pics/ws-w-nozzle.webp'   /* G5 U16 */
   };
   if (!document.getElementById('wspic-css')) { var st = document.createElement('style'); st.id = 'wspic-css';
-    st.textContent = '.wspic{text-align:center;margin:2px 0 6px}.wspic img{max-height:210px;max-width:60%;object-fit:contain;border-radius:14px;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}@media(max-width:600px){.wspic img{max-height:130px;max-width:70%}}';
+    st.textContent = '.wscue{font-size:.7em;font-weight:600;color:#6b5a3a}.wsgap{display:inline-block;min-width:.9em;margin:0 1px;border-bottom:3px solid #e0452b;color:#e0452b;font-weight:900;text-align:center}.wspic{text-align:center;margin:2px 0 6px}.wspic img{max-height:210px;max-width:60%;object-fit:contain;border-radius:14px;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}@media(max-width:600px){.wspic img{max-height:130px;max-width:70%}}';
     document.head.appendChild(st); }
+  /* a blanked card says its word when tapped (the sort still picks it up) */
+  document.addEventListener('click', function (e) { var s = e.target && e.target.closest && e.target.closest('[data-wssay]'); if (s && window.STAGE) STAGE.speak(s.getAttribute('data-wssay')); }, true);
   window.WSU = function (C) {
     SAY = C.say || {};
     OWN = {}; C.groups.forEach(function (g) { g.words.forEach(function (w) { OWN[w] = 1; }); });
@@ -110,20 +112,31 @@
     var spellClue = function (w) { return BOX({ kind: 'spell', n: w, say: 'Read the clue. Spell the word.', clue: CLUE[w], hear: CLUE[w], why: CLUE[w] + ': <b>' + w + '</b>.', short: 'Clue: ' + CLUE[w], pay: w + '!' }); };
     var spellList = function (pair, say) { return BOX({ kind: 'spell', n: pair[0], say: say || 'Spell it.', hear: pair[0] + '. ' + pair[1] + ' ' + pair[0] + '.', why: spellWhy(pair[0]), short: 'Spell "' + pair[0] + '"' }); };
     /* her Word Sort: n cards spread over the groups */
+    /* NOT BY LOOKS (reviews WS-G4-D/E, WS-G5-D; MISTAKES 7c): a group with `blank` (a regex source) hides the part of each word that decides
+       its pile, so the card reads "sh?t" and he taps it to hear "shirt": he sorts by remembering the spelling, not by spotting the letters.
+       A named group k stays shown (a_e: 'a(?<k>[^aeiou]+)e$' gives c?k?). Every word of the group must match (checked below). */
+    var GAP = '<span class="wsgap">?</span>';
+    G.forEach(function (g) { if (g.blank) g.words.forEach(function (w) { if (!new RegExp(g.blank).test(w)) throw new Error('WSU ' + C.id + ': ' + w + ' does not match its group blank ' + g.blank); }); });
+    var BLANKED = G.some(function (g) { return g.blank; });
+    /* a word a boy could say two ways gets a short cue on its card: cfg.cue { lead: 'the metal' } (MISTAKES 3b) */
+    var CUE = C.cue || {}, cueOf = function (w) { return CUE[w] ? ' <small class="wscue">(' + CUE[w] + ')</small>' : ''; };
+    var cardOf = function (w) { var g = G[gOf(w)]; if (!g || !g.blank) return w + cueOf(w);
+      return '<span class="wsc" data-wssay="' + w + '">' + w.replace(new RegExp(g.blank), function () { var gr = arguments[arguments.length - 1], k = gr && typeof gr === 'object' ? gr.k : null; return typeof k === 'string' ? GAP + k + GAP : GAP; }) + '</span>' + cueOf(w); };
+    var tapHear = BLANKED ? '<p class="spsent">Tap a word to hear it.</p>' : '';
     var sortItem = function (n, say) {
       var per = Math.ceil(n / G.length), ws = [];
       G.forEach(function (g) { ws = ws.concat(shuffle(g.words).slice(0, per)); });
       ws = shuffle(ws).slice(0, n);
-      return { kind: 'sort', say: say || C.sortSay || 'Sort the words.', bins: G.map(function (g) { return g.bin; }), cards: ws.map(function (w) { return [w, gOf(w)]; }),
+      return { kind: 'sort', say: say || C.sortSay || 'Sort the words.', show: tapHear || undefined, bins: G.map(function (g) { return g.bin; }), cards: ws.map(function (w) { return [cardOf(w), gOf(w)]; }),
         why: G.map(function (g) { var f = ws.filter(function (w) { return g.words.indexOf(w) >= 0; }); return f.length ? g.tap + ': <b>' + f.join(', ') + '</b>' : ''; }).filter(Boolean).join('. ') + '.',
         short: 'Sort ' + ws.join(', '), ansText: G.map(function (g) { return g.tap; }).join(' | ') }; };
     /* her "compare vowel sounds" / "find the pattern": tap every word of one group */
     var sameGroup = function (gi) { gi = gi == null ? Math.floor(Math.random() * G.length) : gi;
       var find = shuffle(G[gi].words).slice(0, 2), other = shuffle(ALL.filter(function (w) { return gOf(w) !== gi; })).slice(0, 2);
-      return { kind: 'findall', say: G[gi].tapSay || 'Tap every word with ' + G[gi].tap + '.', cards: shuffle(find.concat(other)), find: find, why: G[gi].tap + ': <b>' + find.join(', ') + '</b>.', short: G[gi].tap + ' words', ansText: find.join(', ') }; };
+      return { kind: 'findall', say: G[gi].tapSay || 'Tap every word with ' + G[gi].tap + '.', show: tapHear || undefined, cards: shuffle(find.concat(other)).map(cardOf), find: find.map(cardOf), why: G[gi].tap + ': <b>' + find.join(', ') + '</b>.', short: G[gi].tap + ' words', ansText: find.join(', ') }; };
     /* her Rhyme Time */
     var rhyme = function (k) { var r = C.RHY[k == null ? Math.floor(Math.random() * C.RHY.length) : k];
-      return { kind: 'findall', say: 'Tap the words that rhyme with ' + r[0] + '.', show: '<p class="spsent">Rhymes with <b>' + r[0] + '</b></p>', cards: shuffle(r[1].concat(r[2])), find: r[1].slice(), why: r[1].join(' and ') + ' end like <b>' + r[0] + '</b>.', short: 'Rhymes with ' + r[0], ansText: r[1].join(', ') }; };
+      return { kind: 'findall', say: 'Tap the words that rhyme with ' + r[0] + '.', show: '<p class="spsent">Rhymes with <b>' + r[0] + '</b></p>', cards: shuffle(r[1].concat(r[2])).map(function (w) { return w + cueOf(w); }), find: r[1].map(function (w) { return w + cueOf(w); }), why: r[1].join(' and ') + ' end like <b>' + r[0] + '</b>.', short: 'Rhymes with ' + r[0], ansText: r[1].join(', ') }; };
     var gi = function (k) { return k % G.length; };
     var LEVELS = [
       { name: 'Level 1: hear it', n: 4, gen: function (k) { return [sortItem(4), sameGroup(gi(1)), rhyme(), sameGroup(gi(0))][k]; } },

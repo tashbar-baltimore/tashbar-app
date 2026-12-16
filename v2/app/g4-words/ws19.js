@@ -7,9 +7,9 @@ WSU({
 id: 'g4-ws19', skill: 'I can spell oi, oy, ou and ow.', builds: 'Unit 18: the oo sounds in moon and book', teams: 'oi|oy|ou|ow|es|nd',
 say: { destroy: 'd · e · s · t · r · oy', crowd: 'c · r · ow · d (learn this one: ow before d)', wound: 'w · ou · n · d (wound up, like a clock)', noises: 'n · oi · s · es' },
 groups: [
- { bin: 'oi, oy', tap: 'oi or oy', words: ['noises', 'coin', 'point', 'destroy', 'enjoy'] },
- { bin: 'ou', tap: 'ou', words: ['pound', 'wound', 'loud', 'cloud'] },
- { bin: 'ow', tap: 'ow', words: ['frown', 'crowd', 'town', 'growl'] }
+ { blank: 'oi|oy', bin: 'oi, oy', tap: 'oi or oy', words: ['noises', 'coin', 'point', 'destroy', 'enjoy'] },
+ { blank: 'ou', bin: 'ou', tap: 'ou', words: ['pound', 'wound', 'loud', 'cloud'] },
+ { blank: 'ow', bin: 'ow', tap: 'ow', words: ['frown', 'crowd', 'town', 'growl'] }
 ],
 SENT: {
  noises: 'We heard strange ___ in the attic.', coin: 'I put a ___ in the tzedakah box.', point: 'Don’t ___ at people.', destroy: 'A big wave can ___ a sand castle.', enjoy: 'I ___ learning with my chavrusa.',

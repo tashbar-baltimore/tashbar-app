@@ -6,9 +6,9 @@
 WSU({
 id: 'g4-ws4', skill: 'I can spell long i many ways.', builds: 'Unit 3: long e many ways; Level 2 Unit 12: long i', teams: 'eigh|igh|mb',
 groups: [
- { bin: 'i_e', tap: 'i and silent e', words: ['drive', 'pride', 'smile', 'prize'] },
- { bin: 'igh, eigh', tap: 'igh or eigh', words: ['bright', 'flight', 'sight', 'height'] },
- { bin: 'y, i', tap: 'y or i alone', words: ['pry', 'shy', 'reply', 'climb', 'child', 'wild'] }
+ { blank: 'i(?<k>[^aeiou]+)e$', bin: 'i_e', tap: 'i and silent e', words: ['drive', 'pride', 'smile', 'prize'] },
+ { blank: 'eigh|igh', bin: 'igh, eigh', tap: 'igh or eigh', words: ['bright', 'flight', 'sight', 'height'] },
+ { blank: 'y$|i(?=[^aeiou]{2})', bin: 'y, i', tap: 'y or i alone', words: ['pry', 'shy', 'reply', 'climb', 'child', 'wild'] }
 ],
 SENT: {
  drive: 'Abba will ___ us to shul.', pride: 'He felt ___ in his neat work.', smile: 'A ___ makes a friend happy.', prize: 'Moshe won a ___ for his Chumash.',

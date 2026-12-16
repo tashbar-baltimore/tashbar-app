@@ -460,7 +460,7 @@
         gone = {}, seen = 0, padOn = false;
       if (quiet && op === '-') for (var g = ta - tb; g < ta; g++) gone[g] = 1;
       var ngone = function () { return Object.keys(gone).length; };
-      var line = function () { return op === '+' ? (put || !tb ? ta + ' and ' + put + ' more' : 'Tap a box to put one.') : op === '-' ? (ngone() ? ta + ' take away ' + ngone() : 'Tap one to take it away.') : (seen ? 'You counted ' + seen : 'Tap each one as you count.'); };
+      var line = function () { return op === '+' ? (put || !tb ? ta + ' and ' + put + ' more' + (it.miss ? ' make ' + (ta + put) : '') : 'Tap a box to put one.') : op === '-' ? (ngone() ? ta + ' take away ' + ngone() : 'Tap one to take it away.') : (seen ? 'You counted ' + seen : 'Tap each one as you count.'); };
       var drawF = function () {
         var fr = '';
         for (var f = 0; f < cells / 10; f++) {
@@ -474,7 +474,7 @@
         }
         $('#tfw').innerHTML = fr; $('#rl').innerHTML = quiet ? '' : line();
         $$('.tf-cell.tap').forEach(function (b) { b.onclick = function () { var c = +b.dataset.tf;
-          if (op === '+') { if (c < ta + put) put--; else if (put < tb) put++; else { PV.info('That is ' + tb + ' more already.'); return; } }
+          if (op === '+') { if (c < ta + put) put--; else if (put < tb) put++; else { PV.info(it.miss ? 'That makes ' + (ta + tb) + ' already.' : 'That is ' + tb + ' more already.'); return; } }
           if (op === '-') { if (gone[c]) delete gone[c]; else if (ngone() < tb) gone[c] = 1; else { PV.info('You took away ' + tb + ' already.'); return; } }
           if (op === 'n') { seen = Math.max(seen, c + 1); }
           STAGE.tone([[520 + c * 20, .05, .08, 'triangle']]); drawF(); padUp(); }; });

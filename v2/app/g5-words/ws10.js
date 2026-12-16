@@ -8,8 +8,8 @@ say: { jogger: 'jog · ger', flatter: 'flat · ter', hollow: 'hol · low', blizz
  dentist: 'den · tist', fifteen: 'fif · teen', submit: 'sub · mit', mustang: 'mus · tang', absent: 'ab · sent', empire: 'em · pire', culture: 'cul · ture', excite: 'ex · cite', fragment: 'frag · ment', vulture: 'vul · ture', pigment: 'pig · ment',
  'won’t': 'will + not = won’t (a special one)', 'shouldn’t': 'should + not = shouldn’t', 'we’re': 'we + are = we’re', clammy: 'clam · my', hammock: 'ham · mock', 'didn’t': 'did + not = didn’t', 'they’re': 'they + are = they’re' },
 groups: [
- { bin: 'double consonant', tap: 'a double middle consonant', tapSay: 'Tap words with a double middle consonant.', words: ['jogger', 'flatter', 'hollow', 'blizzard', 'goggles', 'summon', 'kennel', 'valley', 'gallop'] },
- { bin: 'two different consonants', tap: 'two different middle consonants', tapSay: 'Tap words with two different middle consonants.', words: ['dentist', 'fifteen', 'submit', 'mustang', 'absent', 'empire', 'culture', 'excite', 'fragment', 'vulture', 'pigment'] }
+ { blank: '([b-df-hj-np-tv-z])\\1', bin: 'double consonant', tap: 'a double middle consonant', tapSay: 'Tap words with a double middle consonant.', words: ['jogger', 'flatter', 'hollow', 'blizzard', 'goggles', 'summon', 'kennel', 'valley', 'gallop'] },
+ { blank: '(?<=[aeiou])[^aeiou]{2}(?=[aeiou])', bin: 'two different consonants', tap: 'two different middle consonants', tapSay: 'Tap words with two different middle consonants.', words: ['dentist', 'fifteen', 'submit', 'mustang', 'absent', 'empire', 'culture', 'excite', 'fragment', 'vulture', 'pigment'] }
 ],
 SENT: {
  jogger: 'A ___ ran past our house.', flatter: 'The pancake got ___ when I pressed it.', hollow: 'An owl lives in the ___ tree.', blizzard: 'The ___ closed the schools.', goggles: 'Wear ___ to protect your eyes.', summon: 'Ring the bell to ___ the boys.', kennel: 'The dog sleeps in a ___.', valley: 'A river runs through the ___.', gallop: 'Watch the horses ___ across the field.',

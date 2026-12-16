@@ -9,9 +9,9 @@ say: { stable: 'sta · ble (open: long a)', table: 'ta · ble (open: long a)', n
  royal: 'roy · al (ends with al)', hospital: 'hos · pi · tal (ends with al)', legal: 'le · gal (ends with al)', label: 'la · bel (ends with el)', vocal: 'vo · cal (ends with al)', journal: 'jour · nal (our says /er/; ends with al)', medal: 'med · al (ends with al)', several: 'sev · er · al (ends with al)',
  terrible: 'ter · ri · ble', entertain: 'en · ter · tain', encounter: 'en · coun · ter', southern: 'south · ern (ou says short u)', impossible: 'im · pos · si · ble', people: 'peo · ple (eo says long e)', castle: 'cas · tle (silent t)', camel: 'cam · el (ends with el)' },
 groups: [
- { bin: 'long vowel + one consonant + le', tap: 'a long vowel before le', tapSay: 'Tap words with a long vowel before le.', words: ['stable', 'table', 'noble', 'beetle', 'eagle'] },
- { bin: 'short vowel + two consonants + le', tap: 'two consonants before le', tapSay: 'Tap words with two consonants before le.', words: ['saddle', 'cattle', 'stumble', 'kettle', 'cripple', 'sample'] },
- { bin: 'al or el', tap: 'al or el at the end', tapSay: 'Tap words that end in al or el.', words: ['royal', 'hospital', 'legal', 'label', 'vocal', 'journal', 'medal', 'several'] }
+ { blank: '[^aeiou]le$', bin: 'long vowel + one consonant + le', tap: 'a long vowel before le', tapSay: 'Tap words with a long vowel before le.', words: ['stable', 'table', 'noble', 'beetle', 'eagle'] },
+ { blank: '[^aeiou]{2}le$', bin: 'short vowel + two consonants + le', tap: 'two consonants before le', tapSay: 'Tap words with two consonants before le.', words: ['saddle', 'cattle', 'stumble', 'kettle', 'cripple', 'sample'] },
+ { blank: 'al$|el$', bin: 'al or el', tap: 'al or el at the end', tapSay: 'Tap words that end in al or el.', words: ['royal', 'hospital', 'legal', 'label', 'vocal', 'journal', 'medal', 'several'] }
 ],
 SENT: {
  stable: 'The horse sleeps in the ___.', table: 'Set the ___ for Shabbos.', noble: 'Saving the kitten was a ___ deed.', beetle: 'A shiny black ___ crawled by.', eagle: 'The ___ built a nest high up.',

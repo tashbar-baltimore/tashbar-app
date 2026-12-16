@@ -6,9 +6,9 @@
 WSU({
 id: 'g4-ws5', skill: 'I can spell long o many ways.', builds: 'Unit 4: long i many ways; Level 2 Unit 13: long o', teams: 'oa|ow|qu',
 groups: [
- { bin: 'o_e', tap: 'o and silent e', words: ['quote', 'chose', 'mole', 'sole'] },
- { bin: 'oa, ow', tap: 'oa or ow', words: ['groan', 'load', 'coach', 'flow', 'mows'] },
- { bin: 'o + two consonants', tap: 'o alone', words: ['bolt', 'mold', 'most', 'scroll'] }
+ { blank: 'o(?<k>[^aeiou]+)e$', bin: 'o_e', tap: 'o and silent e', words: ['quote', 'chose', 'mole', 'sole'] },
+ { blank: 'oa|ow', bin: 'oa, ow', tap: 'oa or ow', words: ['groan', 'load', 'coach', 'flow', 'mows'] },
+ { blank: 'o(?=[^aeiou]{2})', bin: 'o + two consonants', tap: 'o alone', words: ['bolt', 'mold', 'most', 'scroll'] }
 ],
 SENT: {
  quote: 'Rebbi wrote a ___ from Pirkei Avos on the board.', chose: 'Dovid ___ the red pen.', mole: 'A ___ digs tunnels under the grass.', sole: 'The ___ of my shoe has a hole.',

@@ -9,9 +9,9 @@ say: { kneel: 'n · ee · l (k is silent)', knot: 'n · o · t (k is silent)', k
  wrinkle: 'r · i · n · k · le (w is silent)', wrist: 'r · i · s · t (w is silent)', write: 'r · i · t + silent e (w is silent)', wrong: 'r · o · ng (w is silent)',
  thumbs: 'th · u · m · s (b is silent)', lamb: 'l · a · m (b is silent)', climb: 'c · l · i · m (b is silent)', doubtful: 'd · ou · t · f · u · l (b is silent)', answer: 'a · n · s · er (w is silent)' },
 groups: [
- { bin: 'kn', tap: 'kn', words: ['kneel', 'knot', 'knock', 'knife'] },
- { bin: 'wr', tap: 'wr', words: ['wrinkle', 'wrist', 'write', 'wrong'] },
- { bin: 'mb, bt, sw', tap: 'mb, bt or sw', words: ['thumbs', 'lamb', 'climb', 'doubtful', 'answer'] }
+ { blank: '^kn', bin: 'kn', tap: 'kn', words: ['kneel', 'knot', 'knock', 'knife'] },
+ { blank: '^wr', bin: 'wr', tap: 'wr', words: ['wrinkle', 'wrist', 'write', 'wrong'] },
+ { blank: 'mb|bt|sw', bin: 'mb, bt, sw', tap: 'mb, bt or sw', words: ['thumbs', 'lamb', 'climb', 'doubtful', 'answer'] }
 ],
 SENT: {
  kneel: 'We ___ down to plant the seeds.', knot: 'Tie a ___ in the rope.', knock: 'Please ___ before you come in.', knife: 'Cut the bread with a ___.',

@@ -8,9 +8,9 @@ id: 'g4-ws20', skill: 'I can spell aw, augh, ough and al.', builds: 'Unit 19: oi
 say: { awe: 'aw + e (a silent e at the end)', caught: 'c · augh (says /aw/) · t', taught: 't · augh (says /aw/) · t', fought: 'f · ough (says /aw/) · t', cough: 'c · ough (says /awf/)',
  stalk: 's · t · al (the l is silent) · k', talking: 't · al (the l is silent) · k · ing', halt: 'h · al · t', small: 's · m · all' },
 groups: [
- { bin: 'aw', tap: 'aw', words: ['straw', 'laws', 'awe', 'draw'] },
- { bin: 'augh, ough', tap: 'augh or ough', words: ['caught', 'taught', 'fought', 'cough'] },
- { bin: 'a before l', tap: 'a before l', words: ['halt', 'stalk', 'talking', 'small'] }
+ { blank: 'aw', bin: 'aw', tap: 'aw', words: ['straw', 'laws', 'awe', 'draw'] },
+ { blank: 'augh|ough', bin: 'augh, ough', tap: 'augh or ough', words: ['caught', 'taught', 'fought', 'cough'] },
+ { blank: 'a(?=l)', bin: 'a before l', tap: 'a before l', words: ['halt', 'stalk', 'talking', 'small'] }
 ],
 SENT: {
  straw: 'Drink your juice with a ___.', laws: 'The Torah has many ___.', awe: 'We looked at the mountains in ___.', draw: 'Can you ___ a map?',

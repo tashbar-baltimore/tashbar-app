@@ -7,8 +7,8 @@ WSU({
 id: 'g4-ws9', skill: 'I can spell words with ar and or.', builds: 'Unit 8: three-letter blends', teams: 'ar|or|ue',
 say: { guard: 'g \u00b7 (silent u) \u00b7 ar \u00b7 d', charge: 'ch \u00b7 ar \u00b7 ge (ge says /j/)', argue: 'ar \u00b7 g \u00b7 ue' },
 groups: [
- { bin: 'ar', tap: 'ar', words: ['dart', 'spark', 'charge', 'guard', 'argue', 'carpet'] },
- { bin: 'or', tap: 'or', words: ['fort', 'worn', 'torch', 'horn', 'morning', 'stormy'] }
+ { blank: 'ar', bin: 'ar', tap: 'ar', words: ['dart', 'spark', 'charge', 'guard', 'argue', 'carpet'] },
+ { blank: 'or', bin: 'or', tap: 'or', words: ['fort', 'worn', 'torch', 'horn', 'morning', 'stormy'] }
 ],
 SENT: {
  dart: 'The fish can ___ under a rock.', spark: 'A ___ flew from the fire.', charge: 'The store did not ___ us for the bag.', guard: 'A ___ stood at the gate.',
