@@ -15,6 +15,11 @@ for(const p of new Set(code.match(/abp-[a-z0-9-]+(?=\.webp|")/g)||[])){ fs.copyF
 // the Kriyah Kingdom front door pictures (orders KRIAH-GATE-1 and -2): every 'kk-...' or 'kk2-...' name in the code or the style sheet
 const css=fs.readFileSync(path.join(pub,'site.css'),'utf8');
 for(const p of new Set((code+css).match(/kk2?-[a-z0-9-]+/g)||[])){ const f=path.join(lib,'pics',p+'.webp'); if(fs.existsSync(f)){ fs.copyFileSync(f, path.join(out('art'),p+'.webp')); n++; } }
+// the 3D walk (world.js): the Royal Road pieces, every 'world-...' name; a wide one comes in slices -1, -2 ...; and three.js from web/vendor
+for(const p of new Set((code.match(/'world-[a-z0-9-]+'/g)||[]).map(s=>s.slice(1,-1)))){ const one=path.join(lib,'pics',p+'.webp');
+  const files=fs.existsSync(one)?[p+'.webp']:[1,2,3,4].map(i=>p+'-'+i+'.webp').filter(f=>fs.existsSync(path.join(lib,'pics',f)));
+  for(const f of files){ fs.copyFileSync(path.join(lib,'pics',f), path.join(out('art'),f)); n++; } }
+for(const f of ['three.module.min.js','LICENSE']){ fs.copyFileSync(path.join(__dirname,'../../web/vendor/three',f), path.join(out('lib'),f)); n++; }
 // sounds: every 'sfx-...' name; a name ending in '-' is a numbered set (sfx-right-1 ... )
 const all=fs.readdirSync(path.join(lib,'sounds'));
 for(const s of new Set(code.match(/sfx-[a-z0-9-]+/g))){ for(const f of all.filter(f=>f.endsWith('.mp3')&&(s.endsWith('-')?f.startsWith(s)&&/^\d+\.mp3$/.test(f.slice(s.length)):f===s+'.mp3'))){

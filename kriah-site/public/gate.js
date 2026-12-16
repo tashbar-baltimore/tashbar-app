@@ -33,9 +33,35 @@ const FOUNTAINS = {gate:[[8.6,56.5],[91.4,56.5]], court:[[50,51.5]], garden:[]};
 const ease = {inOut: t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2, out: t => 1-Math.pow(1-t,5)};
 
 let host=null, run=null;   // run: the living scene (camera, pointer, sparkles), one at a time
-function close(){ if(run) run.stop(); run=null; if(host) host.remove(); host=null; document.body.classList.remove('inkk'); snd('ambience', false); }
+function close(){ if(W3){ W3.stop(); W3=null; } if(run) run.stop(); run=null; if(host) host.remove(); host=null; document.body.classList.remove('inkk'); snd('ambience', false); }
 const after = (ms, f) => { const h=host; return setTimeout(() => { if(host && host===h) f(); }, still() ? Math.min(ms, 120) : ms); };
 const load = srcs => Promise.all(srcs.map(s => new Promise(r => { const i=new Image(); i.onload=i.onerror=()=>r(); i.src=s; if(i.decode) i.decode().then(r, r); })));
+
+/* THE WALK in 3D (world.js; HoS 2026-12-16: "much more like the Royal Road ... other people walking in and walking around").
+   Used when the device can draw 3D and motion is allowed; otherwise the picture scenes below (also with ?flat in the address). */
+let W3=null, W3P=null;
+const world3 = () => W3P || (W3P = (async () => { try{
+  if(still() || /[?&]flat\b/.test(location.search)) return null;
+  const c=document.createElement('canvas'); if(!(c.getContext('webgl2')||c.getContext('webgl'))) return null;
+  const [T, M] = await Promise.all([import('./lib/three.module.min.js'), import('./world.js')]); return {T, M};
+} catch(e){ console.warn('3D walk off:', e && e.message); return null; } })());
+async function mount3(K, at, label){
+  if(W3 && host && host.dataset.w3) return {front: host.querySelector('.kkfront'), reuse:true};
+  if(!host){ host=document.createElement('div'); host.className='kkstage'; document.body.appendChild(host); document.body.classList.add('inkk'); }
+  if(run) run.stop(); Object.keys(host.dataset).forEach(k => delete host.dataset[k]); const from=arriving?'white':'dark'; arriving=false;
+  host.setAttribute('role','dialog'); host.setAttribute('aria-label', label);
+  host.innerHTML = `<canvas class="kk3d" aria-hidden="true"></canvas><div class="kkbox w3"><div class="kkscene"></div></div><div class="kkdoors3"></div>
+    <canvas class="kkfx" aria-hidden="true"></canvas><div class="kkfront"></div><div class="kkveil start ${from}"></div>
+    <button class="kksnd" data-kk="sound" aria-label="Sound">${root.KriahGame&&root.KriahGame.Sound.muted?'&#128263;':'&#128266;'}</button>`;
+  host.dataset.w3='1';
+  host.querySelector('.kksnd').onclick = e => { const m=root.KriahGame.Sound.toggle(); e.currentTarget.innerHTML=m?'&#128263;':'&#128266;'; snd('ambience', !m); };
+  W3 = K.M.createWorld(K.T, host.querySelector('.kk3d'), {at, art:'art/', debug:/[?&]debug\b/.test(location.search)});
+  run = live(host); await Promise.all([W3.ready, load(GEN.map(A).concat([A(TALK)], Object.values(YK).map(A)))]);
+  requestAnimationFrame(() => requestAnimationFrame(() => { const v = host && host.querySelector('.kkveil'); if(v) v.classList.add('gone'); }));
+  after(1400, () => { const v=host.querySelector('.kkveil'); if(v) v.remove(); });
+  snd('ambience', true);
+  return {front: host.querySelector('.kkfront'), reuse:false};
+}
 
 /* the arrival: once a visit, the camera soars down over the whole kingdom, along the golden road, to the Royal Gate; then through bright light to the gate */
 let arriving=false;
@@ -154,6 +180,7 @@ const center = el => { const r=el.getBoundingClientRect(); return [r.left+r.widt
    and "the boy should be walking forward ... like he's choosing to walk into the door that he does his learning in."
    So: his own name glows on the doors; he taps it; the doors swing open; the camera WALKS him through (step by step) into the courtyard. */
 async function gate(o){
+  const K = await world3(); if(K) return gate3(o, K);
   await arrival();
   const {sc, front} = await mount('gate', 'kk-gate-closed', 'The Royal Gate'); const R=run;
   R.cam.z=1.22; R.cam.y=6; R.fly({z:1,y:0}, 4200, ease.out);   // the camera settles down onto the gate, slowly
@@ -175,8 +202,51 @@ async function gate(o){
   }
 }
 
+/* the gate in 3D: he walks up the road with the others, his name opens the gate, everyone walks in */
+async function gate3(o, K){
+  await arrival();
+  const {front} = await mount3(K, 'road', 'The Royal Gate'); const W=W3;
+  W.approach();
+  const G = guide(front, 0, o.auto ? `Welcome, ${o.name}! The gate opens for you.` : o.fresh ? `Welcome, ${o.name}! Tap your name. The gate opens for you!` : `Welcome back, ${o.name}! Tap your name to come in.`, 'w3');
+  front.insertAdjacentHTML('beforeend', `<button class="kkname w3" data-kk="open" aria-label="Open the gate, ${esc(o.name)}"><span>${esc(o.name)}</span><i class="glint"></i></button>`);
+  const nm = front.querySelector('.kkname'); nm.onpointerenter = () => snd('hover');
+  tap(nm, () => opened()); if(o.auto) after(2600, () => opened());
+  function opened(){ if(!host || host.dataset.opened) return; host.dataset.opened='1'; nm.classList.add('away');
+    const [px,py] = center(nm); snd('open'); run.burst(px, py, 140, ['#ffd34d','#fff6c8','#ffffff','#ffe9a8','#9ad7ff'], 620, 1.8, 120);
+    G.pose(3); G.say('Come in!'); W.open();
+    after(1300, () => { G.el.classList.add('away'); snd('enter'); W.through(() => { if(host && W3===W) o.onOpen(WHO[0]); }); });
+  }
+}
+/* the courtyard in 3D: the five doors are real buttons laid over the painted doors; he walks to the one he taps */
+async function court3(o, K){
+  const {front, reuse} = await mount3(K, 'court', 'The courtyard'); const W=W3;
+  host.setAttribute('aria-label','The courtyard'); delete host.dataset.going;
+  if(reuse) front.innerHTML=''; else W.court();
+  const NAME = {read:o.read, garden:'Garden', library:'Library', treasury:'Treasury', map:'Map'};
+  const layer = host.querySelector('.kkdoors3');
+  layer.innerHTML = Object.keys(DOORS).map((k,i)=>`<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="--i:${i}" aria-label="${esc(NAME[k])}"><span class="kkhang"><b>${esc(NAME[k])}</b></span></button>`).join('');
+  const btns = [...layer.querySelectorAll('.kkdoor')];
+  const place = () => { if(!host || W3!==W) return; for(const b of btns){ const r=W.doorRect(b.dataset.door); if(!r){ b.style.display='none'; continue; }
+      b.style.display=''; b.style.left=r.left+'px'; b.style.top=r.top+'px'; b.style.width=r.width+'px'; b.style.height=r.height+'px'; b.style.fontSize=Math.max(9,Math.min(18,r.width/7))+'px'; }
+    requestAnimationFrame(place); };
+  place();
+  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
+    <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}"><span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
+  const G = guide(front, o.rose ? 3 : 1, o.line, 'court w3');
+  const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court w3');
+  if(o.rose){ after(1600, () => { snd('open'); for(let k=0;k<6;k++) after(k*380, () => { run.burst(innerWidth*(.15+.7*Math.random()), innerHeight*(.15+.35*Math.random()), 70, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 440, 1.5, 90); });
+      Y.hop(); after(1000, () => Y.set('crown')); }); }
+  host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { const d=b.dataset.door; if(host.dataset.going) return;
+    if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
+    host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=layer.querySelector(`.kkdoor[data-door="${d}"]`);
+    if(door){ const [x,y]=center(door); run.burst(x,y,60,['#ffd34d','#fff6c8','#fff'],380,1.2); door.classList.add('chosen'); }
+    G.el.classList.add('away'); Y.away();
+    W.toDoor(d); after(2300, () => { const v=document.createElement('i'); v.className='kkveil white'; host.appendChild(v); after(420, () => { close(); o.onGo(d); }); }); }); });
+}
+
 /* The courtyard. o: {rank (html), read: words on the golden door, line, onGo(where)} where = read|garden|library|treasury|map|grownups|boys */
 async function courtyard(o){
+  const K = await world3(); if(K) return court3(o, K);
   const {sc, front} = await mount('court', 'kk-courtyard', 'The courtyard', 'white'); const R=run;
   R.cam.z=1.45; R.cam.y=-9; R.walk(1); R.fly({z:1,y:0}, 4200, ease.out, () => R.walk(0)); snd('enter');   // he is still walking in from the gate
   const NAME = {read:[o.read,''], garden:['Garden',''], library:['Library',''], treasury:['Treasury',''], map:['Map','']};   // HoS: fewer labels

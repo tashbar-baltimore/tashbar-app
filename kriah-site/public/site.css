@@ -634,3 +634,8 @@ body.inkk{overflow:hidden}
 @media (max-width:760px){.qadult{width:94vw;flex-wrap:nowrap;gap:10px;justify-content:space-between}.qok,.qno{white-space:nowrap;padding:8px 14px;font-size:16px}.qbtns{flex:none}}
 
 .qadult .qbtns:has([data-tw]){flex-wrap:wrap;justify-content:center}
+/* THE WALK in 3D (world.js): the world fills the screen; the doors are real buttons laid over the painted doors */
+.kk3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.kkbox.w3{display:none}
+.kkdoors3{position:absolute;inset:0;z-index:2;pointer-events:none}.kkdoors3 .kkdoor{pointer-events:auto}
+.kkname.w3{top:66%}
