@@ -21,7 +21,7 @@
       return { kind: 'pad', n: b, max: 2, say: 'Think: ' + a + ' + ? = ' + (a + b) + '.', show: BG((a + b) + ' − ' + a + ' = ?'), short: (a + b) + ' − ' + a, why: a + ' + ' + b + ' = ' + (a + b) + ', so ' + (a + b) + ' − ' + a + ' = <b>' + b + '</b>.' }; },
     /* which number fits? the part, the total, the two numbers added */
     pick: function () { var p = two(), a = p[0], b = p[1], n = a + b;
-      return G4.shuf({ kind: 'pick', say: 'Which number goes in the box?', show: BG(a + ' + ? = ' + n), opts: [String(b), String(n), String(a + n)], right: 0, n: String(b), short: 'which ' + a + ' + ? = ' + n, why: why(a, b) }); }
+      return G4.shuf({ kind: 'pick', say: 'Which number goes in the box?', show: BG(a + ' + ? = ' + n), opts: [String(b), String(n), String(a === b ? (b === 9 ? 8 : b + 1) : a)], right: 0, n: String(b), short: 'which ' + a + ' + ? = ' + n, why: why(a, b) }); }
   };
   var LEVELS = [
     { name: 'Level 1: put more', n: 4, gen: function (k) { return [I.frame, I.padP, I.frame, I.pick][k](); } },
@@ -32,7 +32,7 @@
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Zeidy\'s goats', run: function (sc) {
     PV.show(sc, STAGE.say('How many <em>more</em>?') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Zeidy\'s pen holds 10 goats.</p><p>7 goats are in.</p><p>How many more can come in?</p></div></div>');
+      '<p>Zeidy\'s pen holds 10 goats.</p><p>7 goats are in.</p><p>How many more can come in?</p></div></div>' + '<div class="hpoint"><span>The point</span>Count on from the part to the whole. That is the missing number.</div>');
     PV.next('Let\'s find out');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Zeidy\'s goats', run: function (sc) {

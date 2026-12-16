@@ -40,7 +40,7 @@
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Pita\'s figs', run: function (sc) {
     PV.show(sc, STAGE.say('Pita loves <em>figs</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Zeidy packs figs in bags of 10.</p><p>Pita does not eat one fig.</p><p>He eats a whole bag!</p></div></div>');
+      '<p>Zeidy packs figs in bags of 10.</p><p>Pita does not eat one fig.</p><p>He eats a whole bag!</p></div></div>' + '<div class="hpoint"><span>The point</span>Take away tens. The ones stay.</div>');
     PV.next('Let\'s count figs');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Pita\'s figs', run: function (sc) {

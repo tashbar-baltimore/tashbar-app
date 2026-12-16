@@ -41,7 +41,7 @@
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Three baskets', run: function (sc) {
     PV.show(sc, STAGE.say('Three <em>baskets</em> of plums!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Basket 1 has 4 plums.</p><p>Basket 2 has 5.</p><p>Basket 3 has 6.</p><p>How many in all?</p></div></div>');
+      '<p>Basket 1 has 4 plums.</p><p>Basket 2 has 5.</p><p>Basket 3 has 6.</p><p>How many in all?</p></div></div>' + '<div class="hpoint"><span>The point</span>Add two numbers first: find a ten or a double.</div>');
     PV.next('Let\'s add');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Three baskets', run: function (sc) {
