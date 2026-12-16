@@ -77,6 +77,13 @@ const BOOKS = [
   ['אָב עַם רַק','awv am rak','father, nation, only'],
   ['דַּף פַּח חַד','daf pach chad','page, can, sharp'],
   ['טַל שַׁק כֵּן','tal shak kayn','dew, sack, yes']]},
+ {id:'short2', name:'More short words', cover:'דֹּב', lines:[
+  ['דֹּב צָב חֵץ','dov tzawv chaytz','bear, turtle, arrow'],
+  ['חֹק חֹם קֹר','chok chom kor','a law, heat, cold'],
+  ['נֵס פַּךְ תֹּף','nays pach tof','miracle, jug, drum'],
+  ['שָׁם מָן עֵד','shawm mawn ayd','there, manna, witness'],
+  ['שֵׁן אַף גַּב','shayn af gav','tooth, nose, back'],
+  ['גַּל רַב חֵן','gal rav chayn','wave, rabbi, grace']]},
  {id:'two', name:'Two beats', cover:'סֵפֶר', lines:[
   ['דָּבָר זָהָב לָבָן','daw-vawr zaw-hawv law-vawn','thing, gold, white'],
   ['חָלָב גָּמָל נָהָר','chaw-lawv gaw-mawl naw-hawr','milk, camel, river'],
@@ -86,6 +93,13 @@ const BOOKS = [
   ['כָּתַב אָכַל שָׁמַר','kaw-sav aw-chal shaw-mar','wrote, ate, guarded'],
   ['מַיִם עָנָן חָתָן','ma-yim aw-nawn chaw-sawn','water, cloud, groom'],
   ['אֶרֶץ בֶּגֶד גֶּפֶן','e-retz be-ged ge-fen','land, clothing, vine']]},
+ {id:'two2', name:'Crown and king', cover:'כֶּתֶר', lines:[
+  ['כֶּתֶר מֶלֶךְ זָקֵן','ke-ser me-lech zaw-kayn','crown, king, old man'],
+  ['בֹּקֶר עֶרֶב חֶדֶר','bo-ker e-rev che-der','morning, evening, cheder'],
+  ['קָטָן חָכָם יָשָׁר','kaw-tawn chaw-chawm yaw-shawr','small, wise, honest'],
+  ['דֶּרֶךְ קֶשֶׁת פֶּרַח','de-rech ke-shes pe-rach','road, rainbow, flower'],
+  ['אֹהֶל כֹּהֵן חָמֵץ','o-hel ko-hayn chaw-maytz','tent, kohen, chametz'],
+  ['עַיִן אֹזֶן זָנָב','a-yin o-zen zaw-nawv','eye, ear, tail']]},
  {id:'boy', name:'A boy ate bread', cover:'לֶחֶם', lines:[
   ['יֶלֶד אָכַל לֶחֶם','ye-led aw-chal le-chem','A boy ate bread.'],
   ['יֶלֶד לָקַח סֵפֶר','ye-led law-kach say-fer','A boy took a book.'],
@@ -95,6 +109,15 @@ const BOOKS = [
   ['חָלָב לָבָן','chaw-lawv law-vawn','White milk.'],
   ['עָנָן לָבָן','aw-nawn law-vawn','A white cloud.'],
   ['גֶּשֶׁם רַב','ge-shem rav','A lot of rain.']]},
+ {id:'king', name:'A wise king', cover:'מֶלֶךְ', lines:[
+  ['מֶלֶךְ חָכָם','me-lech chaw-chawm','A wise king.'],
+  ['כֶּתֶר זָהָב','ke-ser zaw-hawv','A crown of gold.'],
+  ['מֶלֶךְ הָלַךְ','me-lech haw-lach','A king walked.'],
+  ['זָקֵן יָשַׁב','zaw-kayn yaw-shav','An old man sat.'],
+  ['יֶלֶד קָטָן','ye-led kaw-tawn','A small boy.'],
+  ['פֶּרַח לָבָן','pe-rach law-vawn','A white flower.'],
+  ['כֹּהֵן זָקֵן','ko-hayn zaw-kayn','An old kohen.'],
+  ['חֶדֶר קָטָן','che-der kaw-tawn','A small room.']]},
  {id:'garden', name:'In the garden', cover:'גַּן', lines:[
   ['יֶלֶד בְּגַן',"ye-led b'gan",'A boy in a garden.'],
   ['דָּג בְּמַיִם',"dawg b'ma-yim",'A fish in water.'],
