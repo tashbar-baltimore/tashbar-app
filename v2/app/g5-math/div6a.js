@@ -60,7 +60,7 @@
       ['147 ÷ 23. Round 23 to 20.', '140 ÷ 20 = 7. Try 7.', '23 × 7 = 161. More than 147: too big.', 'Try 6: 138. 9 left. 6 vans, 9 boys left.'], '147 ÷ 23 = 6 R 9.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: a guess too small', run: function (sc) {
-    G4.worked(sc, 'Left over must be <em>less</em> than the divisor.', [B('174 ÷ 29'), B('170 ÷ 30 = 5'), B('29 × 5 = 145<br>174 − 145 = 29'), B('29 × 6 = 174')],
+    G4.worked(sc, 'Left over: <em>less</em> than what you divide by.', [B('174 ÷ 29'), B('170 ÷ 30 = 5'), B('29 × 5 = 145<br>174 − 145 = 29'), B('29 × 6 = 174')],
       ['174 ÷ 29. Round 29 to 30.', '170 ÷ 30 is about 5. Try 5.', '29 left. One more 29 fits: too small.', 'Try 6: 29 × 6 = 174. Nothing left.'], '174 ÷ 29 = 6.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Take a 0 off each.', false];
@@ -84,7 +84,7 @@
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '174 ÷ 29 = 5 R 29 ?'),
       opts: ['29 left: one more 29 fits.', 'He should round 29 to 20.', 'Nothing. It is right.'], right: 0, n: 'one more fits',
-      why: 'The left over must be less than 29. 29 × 6 = 174, so 174 ÷ 29 = 6.', pay: 'Less than the divisor!' }, 'learn', function () {
+      why: 'The left over must be less than 29. 29 × 6 = 174, so 174 ÷ 29 = 6.', pay: 'Less than 29!' }, 'learn', function () {
       PV.ask(sc, ld(174, 29, 'Fix it. Divide 174 ÷ 29.'), 'learn', PV.go);
     });
   } });
@@ -98,6 +98,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'Guess with tens, then <em>check</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your trips', home: '250 boys go to a wedding. Each bus holds 48. How many buses?' }, box);
+  G4.done(S, { say: 'Guess with tens, then <em>check</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your trips', home: '250 boys go to a wedding. Each bus holds 48. How many full buses? How many boys are left?' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.crowd, PIC.crowdAlt]], id: 'g5-div6a', skill: 'I can divide by a 2-digit number: guess each digit with tens, then check.', builds: 'Long division by 1 digit, and multiplying by 2 digits', grower: { label: 'Boys in vans', slots: 40 }, screens: S }); });
 })();

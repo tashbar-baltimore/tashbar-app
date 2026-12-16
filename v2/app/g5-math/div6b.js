@@ -62,7 +62,7 @@
   var steps = function (a, b, hs) { return hs.map(function (h) { return ldraw(a, b, h); }); };
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: place by place', run: function (sc) {
     G4.worked(sc, 'Guess, times, take away, <em>bring down</em>.', steps(864, 24, [0, 1, 2, 4]),
-      ['8 is less than 24. Use 86.', 'Round 24 to 20: 8 ÷ 2 = 4. 24 × 4 = 96: too big. Try 3.', '24 × 3 = 72. 86 − 72 = 14. Bring down the 4: 144.', '144 ÷ 24: try 6. 24 × 6 = 144. Nothing left.'], '864 ÷ 24 = 36 boxes.');
+      ['8 is less than 24. Use 86.', '86 is about 80. 24 is about 20. 80 ÷ 20 = 4. 24 × 4 = 96: too big. Try 3.', '24 × 3 = 72. 86 − 72 = 14. Bring down the 4: 144.', '144 ÷ 24: try 6. 24 × 6 = 144. Nothing left.'], '864 ÷ 24 = 36 boxes.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: a 0 in the answer', run: function (sc) {
     G4.worked(sc, 'It does not fit? <em>Write a 0</em> and go on.', steps(2460, 12, [1, 2, 4, 6]),

@@ -70,7 +70,7 @@
       var body = places > 7 ? (function () {   /* 8-10 places (Grade 5): grouped by period, each with its name over H T O, so ten places fit a phone */
         var out = '', per = ['ones', 'thousands', 'millions', 'billions'], start = 0, first = places % 3 || 3;
         for (var g = 0; start < places; g++) { var len = g ? 3 : first, cells = ''; for (var i = start; i < start + len; i++) cells += cell(['O', 'T', 'H'][places - 1 - i - 3 * Math.floor((places - 1 - i) / 3)], i);
-          out += (start ? '<span class="comma">,</span>' : '') + '<div class="per"><small class="pn">' + per[Math.floor((places - 1 - start) / 3)] + '</small><div class="pcs">' + cells + '</div></div>'; start += len; }
+          out += (start ? '<span class="comma">,</span>' : '') + '<div class="per"><small class="pn">' + per[Math.floor((places - 1 - start) / 3)] + '</small><div class="pcells">' + cells + '</div></div>'; start += len; }
         return out; })() : names.map(function (n, i) { return (places > 3 && i && (places - i) % 3 === 0 ? '<span class="comma">,</span>' : '') + cell(n, i); }).join('');
       host.innerHTML = '<div class="chartwrap"><div class="chart' + (places > 7 ? ' c10' : places > 3 ? ' bigc' : '') + '">' + body + '</div>' +
         '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button data-k="' + k + '">' + k + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">Check</button></div></div>';
@@ -173,7 +173,7 @@
   PV.pad = function (host, onCheck, max) {
     var d = ''; max = max || 4;
     var draw = function () {
-      host.innerHTML = '<div class="chartwrap"><div class="padbox">' + (d ? (max > 4 ? PV.fmt(d) : d) : '&nbsp;') + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button data-k="' + k + '">' + k + '</button>'; }).join('') +
+      host.innerHTML = '<div class="chartwrap"><div class="padbox' + (d.length > 7 ? ' long' : '') + '">' + (d ? (max > 4 ? PV.fmt(d) : d) : '&nbsp;') + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button data-k="' + k + '">' + k + '</button>'; }).join('') +
         '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">Check</button></div></div>';
       $$('[data-k]', host).forEach(function (b) { b.onclick = function () { var k = b.dataset.k;
         if (k === 'del') { d = d.slice(0, -1); draw(); return; }
@@ -1257,7 +1257,7 @@
     /* chart answers: read, words, order, trade, more10, count10 */
     var places = it.places || 3, show = it.show || '';
     if (it.kind === 'read') show = '<div class="picbox">' + PV.pieces(it.v[0], it.v[1], it.v[2], it.u || 9) + '</div>';
-    PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div>' + show + '</div><div id="w"></div></div>');
+    PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2' + (places > 7 ? ' stack' : '') + '"><div>' + show + '</div><div id="w"></div></div>');   /* 8-10 places: the words right above the chart, the chart on one line (MATH-G6) */
     var ch = PV.chart($('#w'), places, function (val, d, el) {
       var ok = val === it.n; if (!ok && !quiet) { var a = String(it.n).padStart(places, '0'); d.forEach(function (x, i) { if (x !== a[i]) ch.mark(i); }); }
       finish(ok, val, el, it.why || PV.whyNum(it.n, val));

@@ -77,3 +77,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Engine (v2/app/stage/pv.js, pv.css): place chart to the billions drawn in periods (PV.PLACES10); new kind `mul2` (two rows, then the total); `[ ]` brackets in expressions; the voice reads <sup>n</sup> as 'to the power of n'; `.tok-pic .arc.on` draws array squares as the lesson's token picture.
 - Fixed REV3 notes: div3's first two screens have the pushka picture; times0's kiddush trays show real food.
 - Engine: `it.then` on any item: after he gets it right, the next part asks (shade first, then say Yes or No). Fraction lessons frac3a-e now review today's skill and make him shade or count before he picks; frac3d sometimes has equal pans.
+- MATH-G6 review fixed: a Grade 5 order-of-operations item could have a negative answer (now never); the 10-place chart stays on one line with the words above it; long typed answers fit a phone.
