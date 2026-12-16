@@ -21,15 +21,15 @@ GRU({
     { label: 'what he did', title: 'The <em>predicate</em> tells what the subject did.', text: 'Eli shook the wet chairs.',
       steps: [['The subject: <b>Eli</b>.', [0], 'hA'], ['Ask: what did Eli do? <b>shook the wet chairs</b>.', [1, 2, 3, 4], 'hB'], ['That is the <b>predicate</b>, the telling part.', []]],
       end: 'Subject: who. Predicate: what he did.' },
-    { label: 'the action word', title: 'The predicate starts with the <em>action word</em>.', text: 'The hot soup smelled so good.',
-      steps: [['The subject: <b>The hot soup</b>.', [0, 1, 2], 'hA'], ['The action word: <b>smelled</b>. The predicate starts here.', [3], 'hD'], ['It runs to the end: <b>smelled so good</b>.', [4, 5], 'hB']],
+    { label: 'the action word', title: 'The predicate starts with the <em>action word</em>.', text: 'The hot soup bubbled in the pot.',
+      steps: [['The subject: <b>The hot soup</b>.', [0, 1, 2], 'hA'], ['The action word: <b>bubbled</b>. The predicate starts here.', [3], 'hD'], ['It runs to the end: <b>bubbled in the pot</b>.', [4, 5, 6], 'hB']],
       end: 'Find the action word. The predicate starts there.' },
     { label: 'what he is', title: 'Some predicates tell what someone <em>is</em>.', text: 'Zeidy was very happy.',
       steps: [['The subject: <b>Zeidy</b>.', [0], 'hA'], ['No action here. <b>was</b> tells how he is.', [1], 'hD'], ['The predicate: <b>was very happy</b>.', [2, 3], 'hB']],
       end: 'A predicate tells what the subject does, or what it is.' }
   ],
   we: [
-    So('Sort: subject or predicate?', NT, [['The big pot', 0], ['boiled over', 1], ['Abba', 0], ['turned off the fire', 1]], 'Predicates: <b>boiled over, turned off the fire</b>.', { hint: 'Does it tell what happened?' }),
+    So('Sort: subject or predicate?', NT, [['The big pot', 0], ['boiled over', 1], ['Abba', 0], ['moved the pot', 1]], 'Predicates: <b>boiled over, moved the pot</b>.', { hint: 'Does it tell what happened?' }),
     W('Where does the predicate start? Who\'s right?', '<b>The tired boys climbed into bed.</b>', ['Chaim', 'It starts at climbed.'], ['Naftali', 'It starts at boys.'], 0, '<b>The tired boys</b> is the subject. The action <b>climbed</b> starts the predicate.', { hint: 'Find the action word.', pay: 'Chaim found the action word!' }),
     T('Shmuli hung the long paper chain.', ['hung', 'the', 'long', 'paper', 'chain'], 'Tap every word of the predicate.', 'What did Shmuli do? <b>hung the long paper chain</b>.', { hint: 'What did Shmuli do?' }),
     B('The rain fell all night.', 'Add a predicate. Build it.', 'What did the rain do? <b>fell all night</b>.', [], { show: '<p class="spsent">The rain ___</p>', hint: 'The subject comes first.' })
@@ -47,7 +47,7 @@ GRU({
     T('Eli wiped the wet table.', ['wiped', 'the', 'wet', 'table'], 'Tap every word of the predicate.', 'What did Eli do? <b>wiped the wet table</b>.'),
     T('The two boys ran out fast.', ['ran', 'out', 'fast'], 'Tap every word of the predicate.', 'What did the boys do? <b>ran out fast</b>.'),
     T('Zeidy told us a long story.', ['told', 'us', 'a', 'long', 'story'], 'Tap every word of the predicate.', 'What did Zeidy do? <b>told us a long story</b>.'),
-    T('Our sukkah was warm and dry.', ['was', 'warm', 'and', 'dry'], 'Tap every word of the predicate.', 'What was the sukkah? <b>was warm and dry</b>.'),
+    T('Our sukkah was warm and dry.', ['was', 'warm', 'and', 'dry'], 'Tap every word of the predicate.', 'How was the sukkah? It <b>was warm and dry</b>.'),
     T('A tiny bird landed on the roof.', ['landed', 'on', 'the', 'roof'], 'Tap every word of the predicate.', 'What did the bird do? <b>landed on the roof</b>.'),
     T('Abba and I said Kiddush.', ['said', 'Kiddush'], 'Tap every word of the predicate.', 'What did we do? <b>said Kiddush</b>.')
   ],
@@ -62,10 +62,11 @@ GRU({
   big: { label: 'Finish Shmuli\'s list', pic: '/pics/g1-sukkah-p1.webp', alt: 'Shmuli and Eli hold up a long paper chain at the kitchen table',
     lines: ['<b>Shmuli\'s list of who did what. The predicates are missing!</b>', 'Abba ___. Eli ___. I ___.'],
     steps: [
-      So('Sort the pieces: subject or predicate?', NT, [['Abba', 0], ['built the walls', 1], ['Eli', 0], ['made a paper chain', 1]], 'Predicates tell what they did: <b>built the walls, made a paper chain</b>.', { pay: 'You found the predicates!' }),
+      F('Which pieces can be predicates? Tap them.', ['built the walls', 'the walls', 'made a paper chain', 'a paper chain', 'hung the lamp'], ['built the walls', 'made a paper chain', 'hung the lamp'], 'A predicate starts with the action: <b>built, made, hung</b>. <b>the walls</b> has no action.', { pay: 'You found the predicates!' }),
       B('Abba built the walls.', 'What did Abba do? Build it.', 'Abba (subject) <b>built the walls</b> (predicate).', ['Eli'], { from: 'Abba ___.', to: 'Abba built the walls.' }),
       B('Eli made a paper chain.', 'What did Eli do? Build it.', 'Eli (subject) <b>made a paper chain</b> (predicate).', ['walls'], { from: 'Eli ___.', to: 'Eli made a paper chain.' }),
-      B('I hung the lamp.', 'What did Shmuli do? Build it.', 'I (subject) <b>hung the lamp</b> (predicate).', ['hang'], { from: 'I ___.', to: 'I hung the lamp.' })
+      B('I hung the lamp.', 'Shmuli wrote about himself. What did he do?', 'I (subject) <b>hung the lamp</b> (predicate).', ['hang'], { from: 'I ___.', to: 'I hung the lamp.' }),
+      B('Zeidy told a story.', 'Add your own line for Zeidy.', 'Any predicate that tells what he did: <b>Zeidy told a story.</b> or <b>Zeidy sang a song.</b>', ['sang', 'song'], { alt: ['Zeidy sang a song.'], to: '*', show: '<p class="spsent">Zeidy ___</p>' })
     ] },
   oops: { who: 'Dovid', say: 'Dovid tapped this predicate. What went wrong?', wrote: 'The big <b>dog barked loudly</b>.',
     opts: ['He tapped part of the subject.', 'He forgot the end mark.', 'Barked is not an action.'], right: 0,

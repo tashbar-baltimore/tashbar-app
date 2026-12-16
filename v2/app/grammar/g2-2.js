@@ -11,7 +11,7 @@ GRU({
   photos: [['/pics/g1-sukkah-p4.webp', 'Abba carries a pot and talks to Eli by the sukkah'], ['/pics/g1-sukkah-p8.webp', 'Eli laughs as a drop of rain lands on his kippah'], ['/pics/g1-sukkah-p6.webp', 'Shmuli and Eli point at a rainbow over the sukkah']],
   hook: { label: 'Questions for Zeidy', title: 'Shmuli has questions for Zeidy.',
     pic: '/pics/g1-sukkah-cover.webp', alt: 'Shmuli and Eli share an umbrella in the rain outside the sukkah',
-    lines: ['Shmuli wants to know: <b>Did it rain on Zeidy\'s sukkah?</b>', 'Some sentences <b>tell</b>. Some sentences <b>ask</b>.', 'Today: how to tell them apart.'] },
+    lines: ['Shmuli asks Zeidy: <b>Did it rain on your sukkah?</b>', 'Some sentences <b>tell</b>. Some sentences <b>ask</b>.', 'Today: how to tell them apart.'] },
   hookb: P('Which sentence asks something?', '', ['It rained on the sukkah.', 'Did it rain on the sukkah?'], 1, '<b>Did it rain on the sukkah?</b> asks. It wants an answer.', { pay: 'That one asks!' }),
   warm: [
     So('Sort: sentence or fragment?', ['Sentence', 'Fragment'], [['Eli got wet.', 0], ['The wet chairs.', 1], ['Abba made soup.', 0], ['Ran to the door.', 1]], 'Sentences have both parts: <b>Eli got wet. Abba made soup.</b>'),
@@ -65,7 +65,8 @@ GRU({
       F('Three lines have the wrong end mark. Tap them.', ['When did you build a sukkah.', 'Did it rain?', 'It rained a lot?', 'Where did you eat.'], ['When did you build a sukkah.', 'It rained a lot?', 'Where did you eat.'], '<b>When</b> and <b>Where</b> ask: question marks. <b>It rained a lot</b> tells: a period.', { pay: 'You found all three!' }),
       B('When did you build a sukkah?', 'It asks. Fix the end mark.', '<b>When</b> asks. End with a question mark.', ['.'], { from: 'When did you build a sukkah.', to: 'When did you build a sukkah?' }),
       B('It rained a lot.', 'It tells. Fix the end mark.', 'It tells something. End with a period.', ['?'], { from: 'It rained a lot?', to: 'It rained a lot.' }),
-      B('Where did you eat?', 'It asks. Fix the end mark.', '<b>Where</b> asks. End with a question mark.', ['.'], { from: 'Where did you eat.', to: 'Where did you eat?' })
+      B('Where did you eat?', 'It asks. Fix the end mark.', '<b>Where</b> asks. End with a question mark.', ['.'], { from: 'Where did you eat.', to: 'Where did you eat?' }),
+      B('What did you eat?', 'Add your own question for Zeidy.', 'A question asks and ends with ?: <b>What did you eat?</b> or <b>Who did you eat with?</b>', ['who', 'with', '.'], { alt: ['Who did you eat with?', 'What did you eat with?'], to: '*', show: '<p class="spsent">Use some of the words. End it the right way.</p>' })
     ] },
   oops: { who: 'Chaim', say: 'Chaim used a period here. What went wrong?', wrote: 'Chaim wrote: <b>Can I have more soup.</b>',
     opts: ['It asks. It needs a question mark.', 'Soup needs a capital letter.', 'It is a fragment.'], right: 0,
@@ -82,7 +83,7 @@ GRU({
     P('Which end mark?', 'The lamp is bright ___', EM, 0, 'It tells. <b>The lamp is bright.</b>'),
     So('Does it tell or ask? Sort.', TA, [['Is it late', 1], ['Abba is tired', 0], ['What did you see', 1], ['The cups are clean', 0]], 'Asks: <b>Is it late? What did you see?</b>'),
     B('Are the boys home?', 'Turn it into a question.', 'Move <b>are</b> to the front: <b>Are the boys home?</b>', ['.'], { show: '<p class="spsent">Statement: The boys are home.</p>' }),
-    T('Eli is up. Why is it so dark? It is late. Who turned off the lamp?', ['Why', 'Who'], 'Tap the words that start questions.', '<b>Why</b> and <b>Who</b> start questions.'),
+    T('Eli is up. Why is it so cold? It is late. Who opened the window?', ['Why', 'Who'], 'Tap the words that start questions.', '<b>Why</b> and <b>Who</b> start questions.'),
     W('Which end mark? Who\'s right?', 'How many cups do we need ___', ['Eli', 'a question mark'], ['Shmuli', 'a period'], 0, '<b>How many</b> asks. A question mark.'),
     P('What kind of sentence is it?', '<b>Can Zeidy stay?</b>', KS, 1, '<b>Can</b> is at the front. It asks.'),
     P('What kind of sentence is it?', '<b>The chairs are dry now.</b>', KS, 0, 'It tells something. A statement.'),
