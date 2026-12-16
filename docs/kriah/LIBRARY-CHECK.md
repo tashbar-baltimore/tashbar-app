@@ -217,7 +217,28 @@ How it was checked (2026-12-16): each word read by eye, letter by letter and nek
 | 8. A pretty field. | שָׂדֶה | Sin, Daled, Hei | kometz, segol | quiet, two | saw-deh |
 |  | יָפֶה | Yud, Fei, Hei | kometz, segol | quiet, two | yaw-feh |
 
-## 10. Good words
+## 10. In the palace
+
+| Line | Word | Letters | Nekudos | Needs | Sound |
+|---|---|---|---|---|---|
+| 1. A big tower. | מִגְדָּל | Mem, Gimmel, Daled, Lamed | chirik, kometz | sheva2, closed, two | mig-dawl |
+|  | גָּדוֹל | Gimmel, Daled, Lamed | kometz, cholam | vav, closed, two | gaw-dol |
+| 2. A king's palace. | אַרְמוֹן | Alef, Reish, Mem, Nun sofis | pasach, cholam | sheva2, vav, closed, two | ar-mon |
+|  | מֶלֶךְ | Mem, Lamed, Chaf sofis | segol | closed, two | me-lech |
+| 3. A long table. | שֻׁלְחָן | Shin, Lamed, Ches, Nun sofis | kubutz, kometz | sheva2, closed, two | shool-chawn |
+|  | אָרֹךְ | Alef, Reish, Chaf sofis | kometz, cholam | closed, two | aw-roch |
+| 4. A bottle of water. | בַּקְבּוּק | Beis, Kuf | pasach, shuruk | sheva2, closed, two | bak-book |
+|  | מַיִם | Mem, Yud, Mem sofis | pasach, chirik | closed, two | ma-yim |
+| 5. A white notebook. | מַחְבֶּרֶת | Mem, Ches, Beis, Reish, Suf | pasach, segol | sheva2, closed, two, long | mach-be-res |
+|  | לְבָנָה | Lamed, Veis, Nun, Hei | kometz | sheva, quiet, two | l'vaw-naw |
+| 6. A great joy. | שִׂמְחָה | Sin, Mem, Ches, Hei | chirik, kometz | sheva2, quiet, two | sim-chaw |
+|  | גְּדוֹלָה | Gimmel, Daled, Lamed, Hei | cholam, kometz | sheva, vav, quiet, two | g'do-law |
+| 7. A good family. | מִשְׁפָּחָה | Mem, Shin, Pei, Ches, Hei | chirik, kometz | sheva2, quiet, two, long | mish-paw-chaw |
+|  | טוֹבָה | Tes, Veis, Hei | cholam, kometz | vav, quiet, two | to-vaw |
+| 8. A great mitzvah. | מִצְוָה | Mem, Tzadik, Vov, Hei | chirik, kometz | sheva2, quiet, two | mitz-vaw |
+|  | גְּדוֹלָה | Gimmel, Daled, Lamed, Hei | cholam, kometz | sheva, vav, quiet, two | g'do-law |
+
+## 11. Good words
 
 | Line | Word | Letters | Nekudos | Needs | Sound |
 |---|---|---|---|---|---|
@@ -238,7 +259,7 @@ How it was checked (2026-12-16): each word read by eye, letter by letter and nek
 | 8. A full recovery (get well). | רְפוּאָה | Reish, Fei, Alef, Hei | shuruk, kometz | sheva, quiet, two | r'foo-aw |
 |  | שְׁלֵמָה | Shin, Lamed, Mem, Hei | tzeirei, kometz | sheva, quiet, two | sh'lay-maw |
 
-## 11. Shabbos table (kodesh: for the rebbe to check)
+## 12. Shabbos table (kodesh: for the rebbe to check)
 
 | Line | Word | Letters | Nekudos | Needs | Sound |
 |---|---|---|---|---|---|
@@ -259,7 +280,7 @@ How it was checked (2026-12-16): each word read by eye, letter by letter and nek
 | 8. Abba says the bracha. | אַבָּא | Alef, Beis | pasach, kometz | dagesh, quiet, two | ab-baw |
 |  | מְבָרֵךְ | Mem, Veis, Reish, Chaf sofis | kometz, tzeirei | sheva, closed, two | m'vaw-raych |
 
-## 12. Brachos on food (kodesh: for the rebbe to check)
+## 13. Brachos on food (kodesh: for the rebbe to check)
 
 | Line | Word | Letters | Nekudos | Needs | Sound |
 |---|---|---|---|---|---|
@@ -289,7 +310,7 @@ How it was checked (2026-12-16): each word read by eye, letter by letter and nek
 |  | נִהְיָה | Nun, Hei, Yud | chirik, kometz | sheva2, quiet, two | nih-yaw |
 |  | בִּדְבָרוֹ | Beis, Daled, Veis, Reish | chirik, kometz, cholam | sheva2, vav, two, long | bid-vaw-ro |
 
-## 13. In the morning (kodesh: for the rebbe to check)
+## 14. In the morning (kodesh: for the rebbe to check)
 
 | Line | Word | Letters | Nekudos | Needs | Sound |
 |---|---|---|---|---|---|

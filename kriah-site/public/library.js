@@ -145,6 +145,15 @@ const BOOKS = [
   ['דִּירָה גְּדוֹלָה',"dee-raw g'do-law",'A big home.'],
   ['בֵּיצָה לְבָנָה',"bay-tzaw l'vaw-naw",'A white egg.'],
   ['שָׂדֶה יָפֶה','saw-deh yaw-feh','A pretty field.']]},
+ {id:'palace', name:'In the palace', cover:'מִגְדָּל', lines:[
+  ['מִגְדָּל גָּדוֹל','mig-dawl gaw-dol','A big tower.'],
+  ['אַרְמוֹן מֶלֶךְ','ar-mon me-lech','A king\'s palace.'],
+  ['שֻׁלְחָן אָרֹךְ','shool-chawn aw-roch','A long table.'],
+  ['בַּקְבּוּק מַיִם','bak-book ma-yim','A bottle of water.'],
+  ['מַחְבֶּרֶת לְבָנָה',"mach-be-res l'vaw-naw",'A white notebook.'],
+  ['שִׂמְחָה גְּדוֹלָה',"sim-chaw g'do-law",'A great joy.'],
+  ['מִשְׁפָּחָה טוֹבָה','mish-paw-chaw to-vaw','A good family.'],
+  ['מִצְוָה גְּדוֹלָה',"mitz-vaw g'do-law",'A great mitzvah.']]},
  {id:'say', name:'Good words', cover:'תּוֹדָה', lines:[
   ['בֹּקֶר טוֹב','bo-ker tov','Good morning.'],
   ['עֶרֶב טוֹב','e-rev tov','Good evening.'],
