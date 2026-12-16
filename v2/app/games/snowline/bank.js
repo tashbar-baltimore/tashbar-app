@@ -103,7 +103,7 @@ var MT = 2; try { var qs = new URLSearchParams(location.search), sk = /^WS\.G(\d
   MT = +(sk && sk[1]) || +(lvq && lvq[1]) || +qs.get('m') || (/^WS\d+$/.test(qs.get('lv') || '') ? 2 : +localStorage.getItem('snowline-mtn')) || 2; } catch (e) { MT = 2; }
 if (!(window.SNOW_WS || []).some(function (w) { return (w.g || 2) === MT; })) MT = 2;
 try { localStorage.setItem('snowline-mtn', String(MT)); } catch (e) {}
-var WS = (window.SNOW_WS || []).filter(function (w) { return (w.g || 2) === MT; }).map(function (w) { return { id: w.id, ch: w.ch, kind: 'mix', skill: w.skill, name: w.name, lesson: w.lesson, rule: w.rule, sortSay: w.sortSay, example: w.example, items: w.items }; });
+var WS = (window.SNOW_WS || []).filter(function (w) { return (w.g || 2) === MT; }).map(function (w) { return { id: w.id, ch: w.ch, kind: 'mix', skill: w.skill, name: w.name, lesson: w.lesson, rule: w.rule, long: w.long, sortSay: w.sortSay, example: w.example, items: w.items }; });
 var G3 = RAW.filter(function (r) { return +r[1].slice(1) >= 9; }).map(function (r) { return { id: r[0], ch: r[1], kind: r[2], skill: r[3], name: r[4], items: items(r) }; });
 var LV = WS.map(function (l, i) { l.n = i; return l; });   /* G3 is kept for when her Grade 3 units are mapped; a level with no lesson is not played (launch prompt: one level per skill of the map) */
 var BY = {}; LV.forEach(function (l) { BY[l.id] = l; });

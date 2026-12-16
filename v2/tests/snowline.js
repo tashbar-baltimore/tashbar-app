@@ -37,17 +37,18 @@ module.exports = async function (browser) {
   B.levels.forEach(l => l.items.forEach((d, i) => { const it = B.item(l.id, i), a = B.judge(l.id, i, '').right;
     if (it.kind === 'chop' && /·/.test(H.why(it, a)) && H.sounds(it.word).filter(x => x !== '(e)').length !== Number(a)) bad.push(l.id + '#' + i + ' chop sound line does not match ' + a);
     if (/^(read|spell)$/.test(it.kind) && /·/.test(H.why(it, a)) && !H.safe(a, l.id)) bad.push(l.id + '#' + i + ' sound line on a word the splitter is not sure of'); }));
-  /* the Level 4 mountain (?m=4 or a lesson's ?skill=WS.G4...): one level per Level 4 unit, in order, the map's code, every item sound */
-  { const w4 = {}; ['ws-bank.js', 'bank.js'].forEach(f => new Function('window', 'location', 'localStorage', fs.readFileSync(path.join(D, f), 'utf8'))(w4, { search: '?skill=WS.G4.U03' }, { getItem() { return null; }, setItem() {} }));
-    const B4 = w4.SNOWBANK, u4 = fs.readdirSync(path.join(R, 'v2', 'app', 'g4-words')).filter(f => /^ws\d+\.js$/.test(f)).map(f => +f.match(/\d+/)[0]).sort((a, b) => a - b);
-    if (B4.mountain !== 4 || B4.levels.map(l => l.id).join(' ') !== u4.map(n => 'G4U' + n).join(' ')) out.fails.push('Snowline Level 4: levels ' + B4.levels.map(l => l.id).join(' ') + ' do not follow the units');
+  /* the Level 4 and Level 5 mountains (?m=4 or a lesson's ?skill=WS.G4...): one level per unit the skill map lists with a lesson, in order, the map's code, every item sound */
+  const WSG = JSON.parse(fs.readFileSync(path.join(R, 'docs', 'v2-all', 'program', 'program.json'), 'utf8')).subjects.find(x => /^Word Study/.test(x.name)).grades;
+  for (const G of [4, 5]) { const w4 = {}; ['ws-bank.js', 'bank.js'].forEach(f => new Function('window', 'location', 'localStorage', fs.readFileSync(path.join(D, f), 'utf8'))(w4, { search: '?skill=WS.G' + G + '.U03' }, { getItem() { return null; }, setItem() {} }));
+    const B4 = w4.SNOWBANK, u4 = (WSG[G] || []).filter(r => r.lesson).map(r => +r.lesson.match(/ws(\d+)\.html$/)[1]).sort((a, b) => a - b);
+    if (B4.mountain !== G || !u4.length || B4.levels.map(l => l.id).join(' ') !== u4.map(n => 'G' + G + 'U' + n).join(' ')) out.fails.push('Snowline Level ' + G + ': levels ' + B4.levels.map(l => l.id).join(' ') + ' do not follow the units');
     let n4 = 0; const bad4 = [];
-    B4.levels.forEach(l => { if (l.skill !== 'WS.G4.U' + String(l.id.slice(3)).padStart(2, '0')) bad4.push(l.id + ' code ' + l.skill); if (!fs.existsSync(path.join(R, 'v2', 'app', l.lesson + '.html'))) bad4.push(l.id + ' no lesson page');
+    B4.levels.forEach(l => { if (l.skill !== 'WS.G' + G + '.U' + String(l.id.slice(3)).padStart(2, '0')) bad4.push(l.id + ' code ' + l.skill); if (!fs.existsSync(path.join(R, 'v2', 'app', l.lesson + '.html'))) bad4.push(l.id + ' no lesson page');
       ['read', 'sort', 'fit', 'rhyme'].forEach(k2 => { if (!l.items.some(d => d[0] === k2)) bad4.push(l.id + ' has no ' + k2); });
       l.items.forEach((d, i) => { n4++; const it = B4.item(l.id, i), a = B4.judge(l.id, i, '').right;
         if (it.gates.indexOf(a) < 0 || new Set(it.gates).size !== it.gates.length || it.gates.length < 2) bad4.push(l.id + '#' + i + ' gates');
         const p = H.prompt(it); if (!p.say || !H.remember(it, a) || !H.missSay(it, a) || !H.howTo(it).steps.length) bad4.push(l.id + '#' + i + ' help'); }); });
-    if (bad4.length) out.fails.push('Snowline Level 4: ' + bad4.length + ' problems, e.g. ' + bad4.slice(0, 5).join('; ')); else out.oks.push('Snowline Level 4 mountain: ' + B4.levels.length + ' levels in unit order, ' + n4 + ' items, every key on a gate, help for every item'); }
+    if (bad4.length) out.fails.push('Snowline Level ' + G + ': ' + bad4.length + ' problems, e.g. ' + bad4.slice(0, 5).join('; ')); else out.oks.push('Snowline Level ' + G + ' mountain: ' + B4.levels.length + ' levels in unit order, ' + n4 + ' items, every key on a gate, help for every item'); }
   if (B.level('L3') && !/Keep the y/.test(H.howTo(B.item('L3', 0)).steps.join(' '))) bad.push('L3 How to do it never says to keep the y after a vowel');
   if (n < 400) out.fails.push('Snowline bank: only ' + n + ' items (want 400+)');
   if (bad.length) out.fails.push('Snowline bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Snowline bank: ' + B.levels.length + ' levels in order (' + wsl.length + ' Word Study units first), ' + n + ' items, every key on a gate, help for every item');

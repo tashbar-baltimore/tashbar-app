@@ -99,7 +99,7 @@ module.exports = async function (browser) {
   /* THE GAME HALF placeholder (seat BLEND): a lesson whose game level is not ready (it does not load games/half.js itself: the stage does)
      shows the game's name and picture and "Coming soon" after a passed SHOW ME, and Finish still ends with stars; a lesson that is the
      whole job ("none" in the map) goes straight to Finish. */
-  for (const [soon, want] of [['g5-words/ws3', 'Snowline'], ['g2-math/add1', 'The Builders’ Yard'], ['g2-math/num1', '']]) {
+  for (const [soon, want] of [['g2-math/add1', 'The Builders’ Yard'], ['g2-math/num1', '']]) {
     try {
       const p2 = await ctx.newPage(), e2 = []; p2.on('pageerror', e => e2.push(e.message));
       await p2.goto('http://v2.test/' + soon + '.html'); await p2.waitForFunction(() => window.PV && window.HALF && window.HALF_PLAN && document.querySelector('#next'), null, { timeout: 30000 });
