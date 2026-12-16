@@ -1,17 +1,17 @@
 /* v2/app/g5-words/ws3.js: Grade 5 Word Study, Unit 3 (/ū/ as in you, /ŭ/ as in book, /ü/ as in moon). Code WS.G5.U03.
    SOURCE: Mrs. Khaver's Words Book 5, Unit 3: her skill and all 20 words (tuna duty lose few doom bamboo soothe crooks hoof hooks booth handbook prove mute amuse plume hue view bruise union); review theme coach bride accuse.
-   New rule: /yoo/ (you) is u_e, ew, ue, iew or u in an open syllable (mute, few, hue, view, union). /oo/ (moon) is oo, u, u_e, ui, o (doom, tuna, plume, bruise, prove).
-   /ŭ/ (book) is oo (hooks). hoof is said both ways, so it is taught but not sorted. Builds on: Grade 4 Unit 18. Engine: ../g2-words/ws-unit.js. */
+   New rule: /yoo/ (you) is u_e, ew, ue, iew or u (mute, few, hue, view, union). /oo/ (moon) is oo, u, u_e, ui, o (doom, tuna, plume, bruise, prove); after t, d, l and r, u usually says /oo/. Which one is learned by look.
+   /ŭ/ (book) is oo (hooks). hoof is sorted with book (the way most of our boys say it). Builds on: Grade 4 Unit 18. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws3', skill: 'I can spell the sounds in you, moon and book.', teams: 'oo|ew|ue|iew|ui|th|ion|ook',
-say: { few: 'f · ew (says /yoo/)', mute: 'm · u · t + silent e (u says /yoo/)', amuse: 'a · muse (u says /yoo/, s says /z/)', hue: 'h · ue (says /yoo/)', view: 'v · iew (says /yoo/)', union: 'u · nion (u says /yoo/)',
+say: { beautiful: 'beau · ti · ful', shoe: 'sh · oe (oe says /oo/)', two: 't · w · o (w is silent; o says /oo/)', yolk: 'y · o · lk (l is silent)', type: 't · y · p + silent e (y says long i)', few: 'f · ew (says /yoo/)', mute: 'm · u · t + silent e (u says /yoo/)', amuse: 'a · muse (u says /yoo/, s says /z/)', hue: 'h · ue (says /yoo/)', view: 'v · iew (says /yoo/)', union: 'u · nion (u says /yoo/)',
  tuna: 'tu · na (u says /oo/)', duty: 'du · ty (u says /oo/)', lose: 'l · o · s · e (o says /oo/, s says /z/)', prove: 'p · r · o · v · e (o says /oo/)', plume: 'p · l · u · m + silent e (u says /oo/)', bruise: 'b · r · ui · s · e (ui says /oo/, s says /z/)',
  soothe: 's · oo · th · e', bamboo: 'bam · boo', handbook: 'hand + book', crooks: 'c · r · oo · k · s (oo as in book)', hooks: 'h · oo · k · s (oo as in book)', hoof: 'h · oo · f',
  accuse: 'ac · cuse (u says /yoo/)', theme: 'th · e · m + silent e' },
 groups: [
  { bin: '/yoo/ as in you', tap: '/yoo/, as in you', words: ['few', 'mute', 'amuse', 'hue', 'view', 'union'] },
  { bin: '/oo/ as in moon', tap: '/oo/, as in moon', words: ['tuna', 'duty', 'lose', 'doom', 'bamboo', 'soothe', 'booth', 'prove', 'plume', 'bruise'] },
- { bin: '/oo/ as in book', tap: 'oo, as in book', words: ['crooks', 'hooks', 'handbook'] }
+ { bin: 'oo as in book', tap: 'oo as in book', tapSay: 'Tap words with oo as in book.', words: ['crooks', 'hooks', 'handbook', 'hoof'] }
 ],
 SENT: {
  few: 'Only a ___ boys were late.', mute: 'Press ___ to turn off the sound.', amuse: 'The clown tried to ___ the children.', hue: 'The sky had a pink ___.', view: 'We had a great ___ from the hill.', union: 'The fifty states form a ___.',
@@ -35,7 +35,7 @@ teach: [
 ],
 who: { kind: 'who', say: 'How do you spell "duty"? Who’s right?', show: '<p class="spsent">It is our ___ to help others.</p>',
  opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'dooty' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'duty' } ], right: 1,
- why: 'du · ty: an open syllable, so just <b>u</b>.', pay: 'Dovid kept it open!', hint: 'Clap it: du-ty.' },
+ why: 'du · ty: an open syllable. After d, u says /oo/: <b>duty</b>.', pay: 'Dovid kept it open!', hint: 'Clap it: du-ty.' },
 we3: { w: 'booth', hint: 'b, oo, th.' },
 par: { who: 'Avi', pic: '/pics/astronaut-on-the-moon.webp', alt: 'An astronaut on the moon',
  text: 'We read about the first trip to the moon. Only a fue men went. The vue of Earth was amazing. Their duety was to collect rocks. They did not loose their tools. They had to proove they were there. The Earth had a blue hew.',

@@ -4,20 +4,20 @@
    Builds on: Grade 4 Unit 11. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws5', skill: 'I can spell every /er/ spelling.', teams: 'ear|er|ir|ur|or|ve|ch|sh|st|ng|qu',
-say: { word: 'w · or · d (after w, or says /er/)', work: 'w · or · k (after w, or says /er/)', learning: 'l · ear · n · ing (ear says /er/)', yearns: 'y · ear · n · s (ear says /er/)',
+say: { were: 'w · ere (said /wer/)', heart: 'h · ear · t (ear says /ar/ here)', source: 's · our · ce (our says /or/)', journey: 'jour · ney (our says /er/)', earth: 'ear · th (ear says /er/)', word: 'w · or · d (after w, or says /er/)', work: 'w · or · k (after w, or says /er/)', learning: 'l · ear · n · ing (ear says /er/)', yearns: 'y · ear · n · s (ear says /er/)',
  midterm: 'mid · term', return: 're · turn', nerve: 'n · er · v · e (no word ends in v)', verse: 'v · er · s · e', swerve: 's · w · er · v · e (no word ends in v)',
  aboard: 'a · board (oar says /or/)', barge: 'b · ar · ge (g says /j/)', scarce: 's · c · ar · ce (said /skairs/)' },
 groups: [
- { bin: 'er', tap: 'er', words: ['nerve', 'verse', 'stern', 'midterm', 'swerve'] },
- { bin: 'ir', tap: 'ir', words: ['squirt', 'thirst', 'shirt', 'squirm'] },
- { bin: 'ur', tap: 'ur', words: ['surf', 'lurk', 'spurts', 'lurch', 'blurt', 'spur', 'return'] },
- { bin: 'or, ear', tap: 'or or ear', words: ['word', 'work', 'learning', 'yearns'] }
+ { bin: 'er', tap: 'er', tapSay: 'Tap words where /er/ is spelled er.', words: ['nerve', 'verse', 'stern', 'midterm', 'swerve'] },
+ { bin: 'ir', tap: 'ir', tapSay: 'Tap words where /er/ is spelled ir.', words: ['squirt', 'thirst', 'shirt', 'squirm'] },
+ { bin: 'ur', tap: 'ur', tapSay: 'Tap words where /er/ is spelled ur.', words: ['surf', 'lurk', 'spurts', 'lurch', 'blurt', 'spur', 'return'] },
+ { bin: 'or, ear', tap: 'or or ear', tapSay: 'Tap words with /er/ spelled or, ear.', words: ['word', 'work', 'learning', 'yearns'] }
 ],
 SENT: {
- nerve: 'It took ___ to stand up and speak.', verse: 'We sang the first ___ of the song.', stern: 'The rebbi gave a ___ look.', midterm: 'We studied hard for the ___ test.', swerve: 'The bike had to ___ around the rock.',
+ nerve: 'A ___ in my tooth hurt.', verse: 'We sang the first ___ of the song.', stern: 'The rebbi gave a ___ look.', midterm: 'We studied hard for the ___ test.', swerve: 'The bike had to ___ around the rock.',
  squirt: 'Don’t ___ water at your brother!', thirst: 'Cold water will quench your ___.', shirt: 'Tuck in your ___.', squirm: 'Try not to ___ in your seat.',
  surf: 'The ___ crashed onto the sand.', lurk: 'A cat may ___ behind the fence.', spurts: 'The water came out in ___.', lurch: 'The bus gave a sudden ___.', blurt: 'Raise your hand. Don’t ___ out the answer.', spur: 'The rider used a ___ on his boot.', return: 'Please ___ the book to the library.',
- word: 'Say each ___ clearly.', work: 'I finished my ___ before supper.', learning: 'We love ___ Torah.', yearns: 'He ___ to see his grandfather.'
+ word: 'Say each ___ clearly.', work: 'Abba goes to ___ every day.', learning: 'We love ___ Torah.', yearns: 'He ___ to see his grandfather.'
 },
 CLUE: { stern: 'strict and serious', lurk: 'to hide and wait', lurch: 'a sudden jerk', blurt: 'to say without thinking', yearns: 'wants very much', squirm: 'to wiggle', spurts: 'short bursts', swerve: 'to turn suddenly' },
 RHY: [ ['burst', ['thirst', 'first'], ['best', 'surf']], ['dirt', ['shirt', 'blurt'], ['dart', 'nerve']], ['perk', ['lurk', 'work'], ['park', 'spur']], ['curve', ['nerve', 'swerve'], ['carve', 'word']], ['worm', ['squirm', 'term'], ['warm', 'verse']] ],

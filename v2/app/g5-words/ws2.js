@@ -4,7 +4,7 @@
    Long o: oa, ow, o before lk or ld (yolk, folks). Builds on: Unit 1. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws2', skill: 'I can spell long vowels in many ways.', teams: 'ai|ey|ee|ea|oa|ow|ch|th|nd|lk',
-say: { prey: 'p · r · ey (ey says long a)', type: 't · y · p + silent e (y says long i)', grind: 'g · r · i · nd (i is long before nd)', yolk: 'y · o · lk (l is silent; o is long)', folks: 'f · o · lk · s (l is silent; o is long)',
+say: { rough: 'r · ou · gh (ou says short u, gh says /f/)', eight: 'eigh · t (eigh says long a)', great: 'g · r · ea · t (ea says long a)', prey: 'p · r · ey (ey says long a)', type: 't · y · p + silent e (y says long i)', grind: 'g · r · i · nd (i is long before nd)', yolk: 'y · o · lk (l is silent; o is long)', folks: 'f · o · lk · s (l is silent; o is long)',
  theme: 'th · e · m + silent e', paste: 'p · a · s · t + silent e', growth: 'g · r · ow · th (grow + th)', tenth: 't · e · n · th', decay: 'de · cay' },
 groups: [
  { bin: 'long a', tap: 'a long a sound', words: ['paste', 'shave', 'paid', 'aim', 'prey'] },
@@ -13,7 +13,7 @@ groups: [
  { bin: 'long o', tap: 'a long o sound', words: ['coach', 'oak', 'growth', 'yolk', 'folks', 'tow'] }
 ],
 SENT: {
- paste: 'Use ___ to stick the paper down.', shave: 'Zeidy does not ___ his beard.', paid: 'Abba ___ for the groceries.', aim: 'Take ___ and throw the ball.', prey: 'The hawk caught its ___.',
+ paste: 'Mix flour and water to make ___.', shave: 'Zeidy does not ___ his beard.', paid: 'Abba ___ for the groceries.', aim: 'Take ___ and throw the ball.', prey: 'The hawk caught its ___.',
  greed: '___ means always wanting more.', plead: 'I will ___ with my brother to share.', greet: 'We ___ guests with a smile.', heap: 'A ___ of leaves sat in the yard.', theme: 'The ___ of the story is kindness.',
  bride: 'The ___ walked to the chuppah.', spice: 'Cinnamon is a sweet ___.', type: 'I can ___ fast on the computer.', grind: 'We ___ the coffee beans.',
  coach: 'Our ___ blew the whistle.', oak: 'An acorn grows into an ___ tree.', growth: 'The plant’s ___ was fast.', yolk: 'The egg ___ is yellow.', folks: 'Our ___ came to the play.', tow: 'The truck will ___ our car.'

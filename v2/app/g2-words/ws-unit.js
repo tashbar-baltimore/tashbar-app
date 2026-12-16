@@ -15,7 +15,7 @@
   var sounds = function (w) {
     if (SAY[w]) return SAY[w];
     var t = w.match(TEAMS ? (OWN[w] ? TEAMS : BROAD) : /tch|ck|ll|ss|ff|sh|ch|th|ng|wh|ph|[a-z]/g), s = t.join(' · ');
-    if (/[aeiou][^aeiou]e$/.test(w) && !/(ee|ea|oa|ai|oo)[^aeiou]e$/.test(w)) s = t.slice(0, -1).join(' · ') + ' + silent e (it makes ' + w.match(/([aeiou])[^aeiou]e$/)[1] + ' say its name)';
+    if (/[aeiou][^aeiou]e$/.test(w) && !/(ee|ea|oa|ai|oo)[^aeiou]e$/.test(w) && t[t.length - 1] === 'e') s = t.slice(0, -1).join(' · ') + ' + silent e (it makes ' + w.match(/([aeiou])[^aeiou]e$/)[1] + ' say its name)';
     if (/x/.test(w)) s += ' · x says /ks/';
     return s;
   };
@@ -29,7 +29,7 @@
     var hearOf = function (w) { var s = SENT[w]; return s ? w + '. ' + s.replace('___', w) + ' ' + w + '.' : w + '.'; };
     var spellWhy = function (w) { return 'Say it slowly: ' + sounds(w) + '. It is spelled <b>' + w + '</b>.'; };
     var spellHear = function (w, say) { return { kind: 'spell', n: w, say: say || 'Listen. Spell the word.', hear: hearOf(w), why: spellWhy(w), short: 'Spell "' + w + '"', pay: w + ' is on the word wall!' }; };
-    var spellSent = function (w) { return { kind: 'spell', n: w, say: 'Spell the missing word.', sent: SENT[w], hear: SENT[w].replace('___', 'blank'), why: SENT[w].replace('___', '<b>' + w + '</b>'), short: SENT[w], pay: 'Yes: ' + w + '.' }; };
+    var spellSent = function (w) { return { kind: 'spell', n: w, say: 'Spell the missing word.', sent: SENT[w], hear: (TEAMS ? w + '. ' : '') + SENT[w].replace('___', 'blank'), why: SENT[w].replace('___', '<b>' + w + '</b>'), short: SENT[w], pay: 'Yes: ' + w + '.' }; };   /* units with their own teams (Grades 4-5) say the word first, like a spelling test */
     var spellClue = function (w) { return { kind: 'spell', n: w, say: 'Read the clue. Spell the word.', clue: CLUE[w], hear: CLUE[w], why: CLUE[w] + ': <b>' + w + '</b>.', short: 'Clue: ' + CLUE[w], pay: w + '!' }; };
     var spellList = function (pair, say) { return { kind: 'spell', n: pair[0], say: say || 'Spell it.', hear: pair[0] + '. ' + pair[1] + ' ' + pair[0] + '.', why: spellWhy(pair[0]), short: 'Spell "' + pair[0] + '"' }; };
     /* her Word Sort: n cards spread over the groups */
