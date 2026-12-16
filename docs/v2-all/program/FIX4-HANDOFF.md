@@ -29,3 +29,10 @@ Test the wording-only pages and geo1 (dots kind), look at every screen at 390 an
 
 ## Exact next step (now)
 FIX4-A waits on its re-review. While it waits: review the oldest open batch not mine (none open at 23:00), or bring in pictures that came back; else look for new review findings in audit.json whose builder seat is quiet. When FIX4-A comes back: fix every point, MISTAKES lines, CHANGES lines (section 7).
+
+## While FIX4-A waits: pictures that came back (23:30 UTC)
+- READING-GUIDES (RD-1..RD-12) were in the Drive Art Inbox since 14:07 and in no seat's hands. The Drive connector's download_file_content saves the file to disk (tool-results/*.png) and shows it, so a session can fetch inbox pictures one by one (3G2 thought it could not).
+- All 12 checked against their rows and the picture rules: boys only, kippot, no text. The 2026-12-14 copies in the inbox are older sends, not used. Avrumi talk: a stray smudge under the figure erased in the webp (original kept as it came).
+- art/pics 512 px webp (31-46 KB), originals PNG; catalog rows filled; art.js check 0 fails.
+- The gallery reading stage (docs/v2-gallery/reading-stage/stage) now takes `guide.moods` (ok: cheer, no: oops, think: on the "Watch my magnifying glass" screen); stage.json points every grade guide and T-0003/T-0006 at the new set. Its T-lessons live on the review-room branch, so it was not played here; the script passes node --check.
+- Still in the inbox and in no one's hands: UP-1 (3), EXTRAS-WOOD (10), MIDBAR-DASH-9 (13, game paused), GAME-E5-2 (8, the Yard: seat 2G is active, left to it).

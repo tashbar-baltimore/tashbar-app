@@ -2,7 +2,8 @@
  "T-0003": {
   "guide": {
    "name": "Naftali",
-   "pic": "g3-clock-naftali-guide"
+   "pic": "guide-b23-naftali-talk",
+   "moods": {"ok": "guide-b23-naftali-cheer", "no": "guide-b23-naftali-oops", "think": "guide-b23-naftali-think"}
   },
   "boardPics": {
    "when": "clock-face",
@@ -47,7 +48,8 @@
  "T-0006": {
   "guide": {
    "name": "Avrumi",
-   "pic": "core-c45-avrumi-guide"
+   "pic": "guide-e45-avrumi-talk",
+   "moods": {"ok": "guide-e45-avrumi-cheer", "no": "guide-e45-avrumi-oops", "think": "guide-e45-avrumi-think"}
   },
   "lines": {
    "hook": {
@@ -75,43 +77,50 @@
   "2": {
    "guide": {
     "name": "Naftali",
-    "pic": "g3-clock-naftali-guide"
+    "pic": "guide-b23-naftali-talk",
+    "moods": {"ok": "guide-b23-naftali-cheer", "no": "guide-b23-naftali-oops", "think": "guide-b23-naftali-think"}
    }
   },
   "3": {
    "guide": {
     "name": "Naftali",
-    "pic": "g3-clock-naftali-guide"
+    "pic": "guide-b23-naftali-talk",
+    "moods": {"ok": "guide-b23-naftali-cheer", "no": "guide-b23-naftali-oops", "think": "guide-b23-naftali-think"}
    }
   },
   "4": {
    "guide": {
     "name": "Avrumi",
-    "pic": "core-c45-avrumi-guide"
+    "pic": "guide-e45-avrumi-talk",
+    "moods": {"ok": "guide-e45-avrumi-cheer", "no": "guide-e45-avrumi-oops", "think": "guide-e45-avrumi-think"}
    }
   },
   "5": {
    "guide": {
     "name": "Avrumi",
-    "pic": "core-c45-avrumi-guide"
+    "pic": "guide-e45-avrumi-talk",
+    "moods": {"ok": "guide-e45-avrumi-cheer", "no": "guide-e45-avrumi-oops", "think": "guide-e45-avrumi-think"}
    }
   },
   "6": {
    "guide": {
     "name": "Gavriel",
-    "pic": "w48-gavriel-guide"
+    "pic": "guide-m68-gavriel-talk",
+    "moods": {"ok": "guide-m68-gavriel-cheer", "no": "guide-m68-gavriel-oops", "think": "guide-m68-gavriel-think"}
    }
   },
   "7": {
    "guide": {
     "name": "Gavriel",
-    "pic": "w48-gavriel-guide"
+    "pic": "guide-m68-gavriel-talk",
+    "moods": {"ok": "guide-m68-gavriel-cheer", "no": "guide-m68-gavriel-oops", "think": "guide-m68-gavriel-think"}
    }
   },
   "8": {
    "guide": {
     "name": "Gavriel",
-    "pic": "w48-gavriel-guide"
+    "pic": "guide-m68-gavriel-talk",
+    "moods": {"ok": "guide-m68-gavriel-cheer", "no": "guide-m68-gavriel-oops", "think": "guide-m68-gavriel-think"}
    }
   }
  }
