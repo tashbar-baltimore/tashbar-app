@@ -6,7 +6,7 @@
  "supersedes": [
   "g1-math-e-1l2.json"
  ],
- "how": "Read commit 91e2f307 (story.js, tenml.js, pv.js story kind, pv.css, the test). Checked every 'put in' story (practice Level 3 'came', the check that uses it, we3, Order 5) carries alt '+' with altEq 'part + ? = whole'; tried + on we3 at 390: it builds '9 + ? = 16' and asks for the missing part. tenml's sign item now swaps sides half the time. End picture farmers-market-vegetable-stand is in art/ with a catalog row. The test plays story and tenml at 1366 and 390 with misses: 0 fails (2L0's run; my own play of we3 at 390 had no errors).",
+ "how": "Read commit 91e2f307 (story.js, tenml.js, pv.js story kind, pv.css, the test). Checked every 'put in' story (practice Level 3 'came', the check that uses it, we3, Order 5) carries alt '+' with altEq 'part + ? = whole'; tried + on we3 at 390: it builds '9 + ? = 16' and asks for the missing part. tenml's sign item now swaps sides half the time. End picture farmers-market-vegetable-stand is in art/ with a catalog row. The test plays story and tenml at 1366 and 390 with misses: 0 fails; my own run: 4 OK, 0 fails; we3 at 390 by hand, no errors.",
  "lessons": {
   "g1-math/story": {
    "scores": {
