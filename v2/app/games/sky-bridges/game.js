@@ -197,10 +197,18 @@ function choices(it) {
 function check(it) {
   const o = B.choices(it.lv, it.i, 2) || [], p = $('#panel'); if (!o.length) return panel();
   const v = o[Math.floor(Math.random() * o.length)], f = FRIENDS[Math.floor(Math.random() * 4)], nm = f[0].toUpperCase() + f.slice(1);
-  p.innerHTML = '<div class="sk-check"><div class="sk-friend sk-still"><img src="/pics/kabc-' + f + '-think.webp" alt=""><span class="sk-says">I built <b>' + esc(v) + '</b>!</span></div>' +
+  const still = (face, said) => '<div class="sk-check"><div class="sk-friend sk-still" id="ckf"><img src="/pics/kabc-' + f + '-' + face + '.webp" alt=""><span class="sk-says">' + said + '</span></div>';
+  p.innerHTML = still('think', 'I built <b>' + esc(v) + '</b>!') +
     '<div class="sk-cbtn"><button class="sk-beam sk-fits" data-c="fits"><b>It fits</b></button><button class="sk-beam sk-fixit" data-c="fix"><b>Fix it</b></button></div></div>';
-  p.querySelector('[data-c="fits"]').onclick = e => { if (!armed) return; inp = v; const sl = $('#slot'); if (sl) sl.textContent = v; e.currentTarget.classList.add('on'); send(); };
-  p.querySelector('[data-c="fix"]').onclick = () => { if (!armed) return; panel(); banner('Type the right length.'); S.speak('Type the right length.'); };
+  /* It fits: his choice sends the friend's length to THE JUDGE; the buttons go, and the friend's beam is laid (it lands, or falls short, or sticks out) */
+  p.querySelector('[data-c="fits"]').onclick = () => { if (!armed) return; inp = v; const sl = $('#slot'); if (sl) sl.textContent = v;
+    p.innerHTML = still('think', 'Let\u2019s see!') + '</div>'; send(); };
+  /* Fix it (3G re-review): the friend's beam is laid across the gap first, so he SEES it miss; then he types the right length */
+  p.querySelector('[data-c="fix"]').onclick = () => { if (!armed) return; armed = false; const run = R;
+    p.innerHTML = still('think', 'Look at my beam.') + '</div>'; banner('Watch ' + nm + '\u2019s beam.');
+    W.look(Number(v), Number(B.judge(it.lv, it.i, v).right), res => { if (R !== run || cur !== it) return;
+      const say = res === 'short' ? 'Too short! Type the right length.' : res === 'long' ? 'Too long! Type the right length.' : 'It did fit! Type its length.';
+      panel(); armed = true; banner(say); S.speak(say); }); };
   setTimeout(() => { if (armed && cur === it) S.speak(nm + ' built ' + v + '. Does it fit?'); }, 1400);
 }
 /* the storm creeps closer while he thinks (tension, never a loss) */
@@ -240,6 +248,7 @@ function right(it) {
   if (!it.again) { R.right++; R.answers.push(1); R.streak++; R.best = Math.max(R.best, R.streak); }
   R.built++; P.bridges++;
   S.right(spot()); W.cheer(); setTimeout(hud, 460);
+  const ck = $('#ckf'); if (ck) { const im = ck.querySelector('img'); if (im) im.src = im.src.replace('-think', '-happy'); ck.querySelector('.sk-says').innerHTML = '<b>It fits!</b>'; }   /* the friend cheers his right check */
   if (it.secs <= FAST && !it.again && W.grab()) { R.crystals++; P.crystals++; SFX.sparkle(); banner('You caught the crystal!'); } else W.lose();
   const d = W.storm(true); W.storm(true, d + 2.4);
   if (it.beatFuse) { W.storm(true, d + 5); banner('You beat the fuse! The storm falls back!'); }

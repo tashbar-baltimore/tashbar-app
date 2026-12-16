@@ -85,3 +85,8 @@ HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.
    `G2ONLY=g3-math/<p>,... G2SHOTS=<dir> node <runner> v2/tests/g2-math-pv.js` (runner: launch chromium, call the module, print oks/fails);
    `STDAUDIT=<f> STDAUDIT_FAST=1 G2ONLY=... node <runner> v2/tests/g2-math-pv.js`, then `python3 docs/v2-all/program/audit.py <f>` and `mk.py`.
    Merges: data.js conflicts are regenerated with mk.py; LANES and cards keep both sides.
+
+### 2026-12-16 later (2G2)
+- Done: re-reviewed SW-1-FIX (Switch Yard; Needs work, file switch-yard-rev-2g2.json). Fixed 3G's re-review notes on Sky Bridges: Fix it lays the friend's beam first (world.js build(v, r, cb, look) / W.look), It fits clears the buttons, friend cheers on a right check. Test green.
+- Tried and NOT the cause of the light sky band at 1366: sky dome, rainbow ring, the clouds' faint haze (alphaTest), cloud mipmaps. It lives in the sea/cloud group (scene child 4) and drifts with time.
+- Exact next step: SKY-2G2-FIX2 waits for a re-review; meanwhile check the inbox for GAMES-SKY-2, review the oldest unclaimed queue batch, then hunt the sky band (hide the 12 far cloud sprites one at a time with a frozen clock).

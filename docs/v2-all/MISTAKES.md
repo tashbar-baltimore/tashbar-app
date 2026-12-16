@@ -42,3 +42,6 @@ Every reviewer adds a line here when it finds a kind of mistake that is not on t
 18. **Building ahead of reviews.** At most one batch waiting for review per builder. While you wait, review someone else's batch or fix review notes.
 19. **Fixing one unit and not the maker.** A fix that applies to every unit goes in the maker once; then re-test every unit.
 20. **A part that can trap the boy** (BLEND-1: Snowline was mapped as a lesson's game half but never posts 'half-done', so he could never get back to Done). Check: every way into a screen has a way out that the test plays to the end; a test that plays only one game proves nothing about the others.
+21. **One rule taught two ways in one game** (CASE-1: K1 marks "Before Pesach the families ..." wrong for its missing comma, while the fixed copies in C1 and Z1 show "On Tuesday the press ran all night." as right). When a level teaches a rule, search the whole bank for documents that break it, even in levels about something else.
+22. **A WHY card that marks a right word wrong** (CASE-1: a missing comma struck out "Pesach"). Show exactly what is wrong: strike only wrong letters; mark a missing mark with a caret where it goes.
+23. **A "new one of the same kind" re-ask that repeats a question still to come in the run** (CASE-1-FIX). Draw the re-ask only from questions the run does not already hold.
