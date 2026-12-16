@@ -1,0 +1,178 @@
+{
+ "batch": "WS-G1-B-FIX (re-review of g1-words ws6-ws10 after g1-words-b-3l3.json and g1-words-b-rev4.json)",
+ "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of these units, the maker or the fixes; builds Grade 2-5 math)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "supersedes": [
+  "g1-words-b-3l3.json",
+  "g1-words-b-rev4.json"
+ ],
+ "how": "Read ws6-ws10 line by line and the maker's new parts (seg, slowW, nBox, 'Tap one tile.'). Read aloud every misspelling and Who's right? choice a boy sees in Units 1-15 (jom, set, dag, pin, cap, fog, fis, cach, cak, bik, rop, fet, rod, fli, con; hup, sim, sed, nit, mad): none is rude or unkind. Dumped the sound units of all 60 words of Units 6-10 (f·l·a·g, c·a·tch, c·a·k·(e) ...): each matches the teach cards. Checked the ws6 chain lap-clap-clip-slip-slap-flap-flat (one sound each step, every word real) and the sort piles. check-keys.js: 0 fails. Played all five to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails. Looked at the ws6 hook and oops, the ws8 oops, a ws7 sort and a ws9 long/short item at 390.",
+ "lessons": {
+  "g1-words/ws6": {
+   "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of these units, the maker or the fixes; builds Grade 2-5 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed (pictures, kept from REV4: art waits on the kit)",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "oops is 'A green fog can hop.' (frog): fog is a real, kind word; the right option names the missing r: fixed.",
+    "Hook title 'Shmuli and Eli clap!' matches the clap line: fixed."
+   ],
+   "missing": [],
+   "change": [],
+   "upgrade": []
+  },
+  "g1-words/ws7": {
+   "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of these units, the maker or the fixes; builds Grade 2-5 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed (pictures, kept from REV4: art waits on the kit)",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "say-it-slowly by sound units: sh · i · p, f · i · sh, b · a · th (dumped for all 12 words): fixed in the maker.",
+    "teach 2 names soft and buzzy th: fixed."
+   ],
+   "missing": [
+    "The sheep picture (flock-of-sheep-desert) in the sh sort shows mostly red rocks at the small card size at 390px; a boy may not name it 'sheep'. Crop it to the sheep or use a one-sheep picture (MISTAKES 34)."
+   ],
+   "change": [],
+   "upgrade": []
+  },
+  "g1-words/ws8": {
+   "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of these units, the maker or the fixes; builds Grade 2-5 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed (pictures, kept from REV4: art waits on the kit)",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "oops right option 'catch ends in tch, like match.' (true for the word, no 'always'); hint 'Is the a short? Most words then end in tch.'; teach 2 'most often tch' with much, rich, such, which named: fixed.",
+    "much and rich get their own miss why ('one of the few words with ch after a short vowel'): fixed."
+   ],
+   "missing": [],
+   "change": [],
+   "upgrade": []
+  },
+  "g1-words/ws9": {
+   "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of these units, the maker or the fixes; builds Grade 2-5 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed (pictures, kept from REV4: art waits on the kit)",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "oops 'cake needs a magic e for long a.' and hint 'Does the a say its name here? Add the magic e.': fixed (about this word, no 'always')."
+   ],
+   "missing": [],
+   "change": [],
+   "upgrade": []
+  },
+  "g1-words/ws10": {
+   "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of these units, the maker or the fixes; builds Grade 2-5 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed (pictures, kept from REV4: art waits on the kit)",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "oops 'bike needs a magic e for long i.', the same hint, hook title 'dive': fixed."
+   ],
+   "missing": [],
+   "change": [],
+   "upgrade": []
+  }
+ }
+}

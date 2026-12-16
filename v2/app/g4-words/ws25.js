@@ -9,9 +9,9 @@ id: 'g4-ws25', skill: 'I can spell words that end in le.', builds: 'Unit 21: clo
 say: { pickle: 'pick · le', doctor: 'doc · tor', dollar: 'dol · lar', trainer: 'train · er', visit: 'vis · it', little: 'lit · tle', purple: 'pur · ple', people: 'peo · ple (a heart word)', pebble: 'peb · ble', cuddle: 'cud · dle', bubble: 'bub · ble', puddle: 'pud · dle', apple: 'ap · ple',
  trouble: 'trou · ble (ou says short u: learn by look)', marble: 'mar · ble', candle: 'can · dle', freckle: 'freck · le', tickle: 'tick · le', table: 'ta · ble (a says its name)' },
 groups: [
- { bin: 'double letter + le', tap: 'a double letter', words: ['pebble', 'cuddle', 'bubble', 'puddle', 'apple'] },
- { bin: 'ck + le', tap: 'ck before le', words: ['freckle', 'tickle', 'pickle'] },
- { bin: 'no double, no ck', tap: 'no double and no ck', tapSay: 'Tap words with no double and no ck.', words: ['trouble', 'marble', 'candle', 'table'] }
+ { blank: '([a-z])\\1(?=le$)', bin: 'double letter + le', tap: 'a double letter', words: ['pebble', 'cuddle', 'bubble', 'puddle', 'apple'] },
+ { blank: 'ck(?=le$)', bin: 'ck + le', tap: 'ck before le', words: ['freckle', 'tickle', 'pickle'] },
+ { blank: '[^aeiou]{1,2}(?=le$)', bin: 'no double, no ck', tap: 'no double and no ck', tapSay: 'Tap words with no double and no ck.', words: ['trouble', 'marble', 'candle', 'table'] }
 ],
 SENT: {
  pickle: 'I want a ___ with my sandwich.',

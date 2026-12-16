@@ -9,9 +9,9 @@ say: { tapped: 'tap + p + ed (double the p)', ripped: 'rip + p + ed (double the 
  tasted: 'taste, drop the e, + ed', saving: 'save, drop the e, + ing', baking: 'bake, drop the e, + ing', smiled: 'smile, drop the e, + ed',
  jumped: 'jump + ed', rested: 'rest + ed', melting: 'melt + ing', asked: 'ask + ed' },
 groups: [
- { bin: 'double it', tap: 'a doubled letter', words: ['tapped', 'ripped', 'skipping', 'hopping'] },
- { bin: 'drop the e', tap: 'a dropped e', words: ['tasted', 'saving', 'baking', 'smiled'] },
- { bin: 'just add', tap: 'just added', words: ['jumped', 'rested', 'melting', 'asked'] }
+ { blank: '(?<=([a-z]))\\1(?=(?:ed|ing)$)', bin: 'double it', tap: 'a doubled letter', words: ['tapped', 'ripped', 'skipping', 'hopping'] },
+ { blank: '(?=(?:ed|ing)$)', bin: 'drop the e', tap: 'a dropped e', words: ['tasted', 'saving', 'baking', 'smiled'] },
+ { blank: '(?=(?:ed|ing)$)', bin: 'just add', tap: 'just added', words: ['jumped', 'rested', 'melting', 'asked'] }
 ],
 SENT: {
  tapped: 'Someone ___ on the door.', ripped: 'My bag ___ on the fence.', skipping: 'The boys went ___ down the path.', hopping: 'The bunny was ___ in the grass.',

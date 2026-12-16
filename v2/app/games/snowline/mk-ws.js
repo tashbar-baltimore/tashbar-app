@@ -19,8 +19,9 @@ const BLOCK = {   /* 'WS3:fit:word' -> reason (answer-key review 1, 2026-12-16) 
   'G4U10:fit:sickly': 'darkest also fits', 'G4U10:fit:helpful': 'hardly also fits', 'G4U11:fit:turkey': 'bird nearly fits', 'G4U12:fit:kneel': 'climb also fits',
   'G4U16:fit:ripped': 'rested also fits', 'G4U16:fit:smiled': 'jumped also fits', 'G4U17:fit:crying': 'carried also fits', 'G4U25:fit:apple': 'candle also fits',
   'G4U28:fit:sadly': 'unhappily also fits', 'G4U28:fit:happily': 'unhappily also fits',
-  'G5U1:fit:shrug': 'scan also fits', 'G5U6:fit:scrawny': 'stout also fits', 'G5U7:fit:liberties': 'beliefs also fits', 'G5U8:fit:deserved': 'accepted also fits',
-  'G5U14:fit:royal': 'noble also fits', 'G5U20:fit:persistence': 'assistance also fits'
+  'G5U17:fit:unfinished': 'underwater also fits', 'G5U17:fit:discourage': 'misguide also fits', 'G5U17:fit:misguide': 'discourage also fits', 'G5U1:sort:lead': 'two sounds (led, leed)', 'G5U1:sort:dove': 'two sounds (the bird, he dove in)', 'G5U1:read:lead': 'two sounds', 'G5U1:read:dove': 'two sounds', 'G5U1:fit:shrug': 'scan also fits', 'G5U6:fit:scrawny': 'stout also fits', 'G5U7:fit:liberties': 'beliefs also fits', 'G5U8:fit:deserved': 'accepted also fits',
+  'G5U14:fit:royal': 'noble also fits', 'G5U20:fit:persistence': 'assistance also fits',
+  'G1U1:fit:hat': 'cat also fits', 'G1U1:fit:map': 'man also fits', 'G1U1:fit:pan': 'can also fits', 'G1U1:fit:bag': 'can also fits', 'G1U1:fit:cat': 'cap also fits', 'G1U3:fit:top': 'mop also fits', 'G1U4:fit:leg': 'bed also fits', 'G1U4:fit:web': 'bed also fits', 'G1U5:fit:sun': 'bun also fits', 'G1U5:fit:rug': 'bug also fits', 'G1U6:fit:drum': 'plum also fits', 'G1U6:fit:swim': 'spin also fits', 'G1U6:fit:tent': 'nest also fits', 'G1U6:fit:belt': 'tent also fits', 'G1U6:fit:jump': 'clap also fits', 'G1U8:fit:chop': 'chip also fits', 'G1U8:fit:whip': 'chip also fits', 'G1U9:fit:bake': 'make also fits', 'G1U9:fit:cape': 'cake also fits', 'G1U10:fit:hike': 'bike also fits', 'G1U10:fit:lime': 'line also fits'
 };
 const NOTWORD = { sox: 'not the usual spelling of socks', joe: 'a name, not a word' };   /* never a gate, never asked */
 /* the skill code of each unit is the one the lesson seat wrote in the skill map (docs/v2-all/program/program.json): one code joins both halves */
@@ -28,7 +29,7 @@ const PROG = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', '
 const WSG = PROG.subjects.find((x) => /^Word Study/.test(x.name)).grades;
 const codeOf = (g, n) => { const rows = WSG[String(g)] || [], r = rows.find((x) => x.lesson === '/g' + g + '-words/ws' + n + '.html') || rows[n - 1]; if (!r || !r.code) throw new Error('g' + g + ' ws' + n + ': no skill code in program.json'); return r.code; };
 /* the mountains: Level 2 (ids WS1...), Level 4 (ids G4U1...), Level 5 (ids G5U1...): one level per unit of that level's Word Study book */
-const GRADES = [2, 4, 5], units = [];
+const GRADES = [2, 4, 5], units = [];   /* Level 1 is made below (its units call L1U) */
 /* only units the skill map lists with a lesson page (a draft unit joins when its lesson is listed; run this again then) */
 const listed = (g, n) => g === 2 || (WSG[String(g)] || []).some((x) => x.lesson === '/g' + g + '-words/ws' + n + '.html');
 GRADES.forEach((g) => { const dir = path.join(__dirname, '..', '..', 'g' + g + '-words');
@@ -41,7 +42,7 @@ const HOMO = [['medal','metal','meddle'],['desert','dessert'],['pedal','peddle']
 const SAME = {}; HOMO.forEach((g) => g.forEach((w) => { SAME[w] = (SAME[w] || []).concat(g.filter((x) => x !== w)); }));
 const clean = (w) => { const t = String(w).trim().replace(/'/g, '\u2019');   /* plain words, and contractions with their apostrophe (Level 5 Unit 9: doesn’t, I’ve) */
   const x = /^[a-z]+$/i.test(t) || /^[a-z]+\u2019[a-z]+$/i.test(t) ? (/^I(\u2019|$)/.test(t) ? 'I' + t.slice(1).toLowerCase() : t.toLowerCase()) : ''; return NOTWORD[x] ? '' : x; };
-const gate = (t) => String(t).replace(/, | or /g, '/');   /* a sound group on a ski gate: sh, ch or tch -> sh/ch/tch */
+const gate = (t) => String(t).replace(/^a prefix that means /, '').replace(/, | or /g, '/');   /* a short board: 'a prefix that means again' -> again */   /* a sound group on a ski gate: sh, ch or tch -> sh/ch/tch */
 function dist(a, b) {   /* edit distance, with a bonus for the same first and last letters */
   const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i].concat(Array(n).fill(0)));
   for (let j = 1; j <= n; j++) d[0][j] = j;
@@ -78,6 +79,39 @@ units.forEach(({ g, n, U }) => {
   rows.push({ id, g, n, ch: CH(n), skill: codeOf(g, n), lesson: 'g' + g + '-words/ws' + n, name: String(U.skill).replace(/^I can spell /, '').replace(/^words with /, '').replace(/\.$/, ''),
     rule: String(U.sortHint || '').replace(/<[^>]+>/g, ''), ...(Object.keys(long).length ? { long } : {}), sortSay: String(U.sortSay || 'Which sound?'), example: ex, items });
 });
+/* Level 1 (ids G1U1...): the units call L1U (v2/app/g1-words/l1-unit.js), a different shape (words, SENT, pat.sort, v, known).
+   read: each word, the closest Level 1 words as the other gates; sort: Units 2-5 short vowels (with words of the earlier units, so the answer
+   changes), Units 6-10 the lesson's own two sound piles; fit: her sentences; rhyme: the rhyme families of l1-unit.js (RIME). */
+{ const L1 = path.join(__dirname, '..', '..', 'g1-words'), RIME = new Function('return ' + /var RIME = (\[[\s\S]*?\]\]);/.exec(fs.readFileSync(path.join(L1, 'l1-unit.js'), 'utf8'))[1])();
+  const seen1 = [], byV = {};
+  const short = (l) => String(l).split(/[,:]/)[0].replace(/ first$/, '').trim();   /* 'sh, like fish' -> sh; 'blend first: dr, fl' -> blend */
+  for (let n = 1; n <= 40; n++) {
+    const f = path.join(L1, 'ws' + n + '.js'); if (!fs.existsSync(f) || !listed(1, n)) continue;
+    let U = null; new Function('L1U', fs.readFileSync(f, 'utf8'))((u) => { U = u; });
+    const id = 'G1U' + n, words = U.words.map(clean).filter(Boolean), items = [], skip = (k, w) => BLOCK[id + ':' + k + ':' + w];
+    words.forEach((w) => seen1.push(w)); if (U.v && n <= 5) byV[U.v] = words;
+    const pool = Array.from(new Set(seen1));
+    words.forEach((w) => { if (skip('read', w)) return; const dd = nearest(w, pool, 2); if (dd.length === 2) items.push(['read', w].concat(dd)); });
+    if (n <= 5 && U.v && (U.known || []).length) {   /* short vowels: this unit's words and two of each earlier vowel */
+      const vs = (U.known || []).slice(-2).concat(U.v), taps = vs.map((v) => 'short ' + v);
+      vs.forEach((v) => (v === U.v ? words : (byV[v] || []).slice(0, 3)).forEach((w) => { if (!skip('sort', w)) items.push(['sort', w, 'short ' + v].concat(taps.filter((t) => t !== 'short ' + v))); }));
+    } else if (U.pat && U.pat.sort && U.pat.sort.length >= 2) {
+      const piles = U.pat.sort.map((p) => [short(p[0]), p[1].map(clean).filter(Boolean)]), taps = piles.map((p) => p[0]), done = {};
+      piles.forEach(([t, ws]) => ws.forEach((w) => { if (done[w] || skip('sort', w)) return; done[w] = 1; items.push(['sort', w, t].concat(taps.filter((x) => x !== t))); }));
+    }
+    Object.keys(U.SENT || {}).forEach((w0) => { const w = clean(w0), st = String(U.SENT[w0]); if (!w || skip('fit', w) || st.indexOf('___') < 0) return;
+      const dd = nearest(w, words.filter((x) => x !== w), 2); if (dd.length === 2) items.push(['fit', st.replace('___', '_'), w].concat(dd)); });
+    words.forEach((w) => { const fam = RIME.find((r) => r.indexOf(w) > 0); if (!fam || skip('rhyme', w)) return; const tgt = fam[0];
+      const wr = words.filter((x) => fam.indexOf(x) < 0 && x.slice(-2) !== w.slice(-2)).sort((a, b) => dist(w, a) - dist(w, b)).slice(0, 2);
+      if (wr.length === 2) items.push(['rhyme', tgt, w].concat(wr)); });
+    const note = U.teach && U.teach[0] && U.teach[0].note ? String(U.teach[0].note).replace(/<[^>]+>/g, '') : '';
+    const RULE1 = { 6: 'Two sounds side by side at the start make a blend: f and l in flag.', 7: 'Two letters, one sound: sh in ship, th in thin.',
+      8: 'Two letters, one sound: ch in chin. At the end, tch says ch: match.', 9: 'A quiet e at the end makes the a say its name: cape.',
+      10: 'A quiet e at the end makes the i say its name: pine.' };   /* in her teach notes' own words (Units 6-10 have no one-line note) */
+    const tapSay = {}; if (U.pat && U.pat.sort && n > 5) U.pat.sort.forEach((p) => { tapSay[short(p[0])] = String(p[0]).replace(/^blend first: (.*)$/, 'Two sounds blend at the start: $1').replace(/^one sound first: (.*)$/, 'Just one sound at the start: $1').replace(/^./, (c) => c.toUpperCase()) + '.'; });   /* Sh, like fish. */
+    rows.push({ id, g: 1, n, ch: CH(n), skill: codeOf(1, n), lesson: 'g1-words/ws' + n, name: String(U.skill).replace(/^I can (hear, read and spell|read and spell|spell) /, '').replace(/\.$/, ''),
+      rule: note || RULE1[n] || 'Say each sound. Find the letters for each sound.', ...(Object.keys(tapSay).length ? { tapSay } : {}), sortSay: (U.pat && U.pat.sortSay) || 'Which vowel sound?', example: note || RULE1[n] || '', items });
+  } }
 const out = '/* made by mk-ws.js from v2/app/g2-words/wsN.js and g4-words/wsN.js (do not edit by hand): Snowline\'s Word Study levels, one per unit, in unit order */\nwindow.SNOW_WS = ' + JSON.stringify(rows) + ';\n';
 fs.writeFileSync(OUT, out);
 console.log('ws-bank.js: ' + rows.length + ' levels, ' + rows.reduce((a, r) => a + r.items.length, 0) + ' items (' + rows.map((r) => r.id + ' ' + r.items.length).join(', ') + ')');

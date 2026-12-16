@@ -62,3 +62,10 @@ The 3 changes that matter most:
 1. Look (G0, G5): still block figures and a plain world; the only thing between the yard and Pass (waits on GAME-E5-2).
 2. J4: the first wagon's sign keeps the start number (781) after the load becomes 681; show the number as the load changes.
 3. E1: an empty pile still needs a typed 0 before Send works; say it on the pile ('none: type 0').
+
+## The Little Yard: Level 1 rungs (2G, 2026-12-16; review YARD-2 to be asked after YARD-1-FIX)
+| Skill (map code) | Levels | Lessons that open it |
+|---|---|---|
+| MATH.NUM.L02.01 count to 120, by ones and tens | A1 one more, ten more | `g1-math/count20`, `tens1` |
+| MATH.PV.L02.01 tens and ones | A2 build it, A3 load the words, A4 stretch it | `g1-math/tens2`, `tens3`, `tens4`, `pv1` |
+| MATH.OPS.L02.10 add tens and ones | A5 30 + 6 | `g1-math/addt` |

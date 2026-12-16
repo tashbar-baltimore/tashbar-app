@@ -113,8 +113,11 @@
     ['The yeshiva: the shul\'s order, 5 times over.', null, null],
     ['50 bags. Abba uses 2 bags for each of 9 orders. How many are left?', X('−', 50, X('×', 2, 9, 1)), ['(50 − 2) × 9', '50 − (2 + 9)']]
   ], oi = 0, ost = 0;
+  /* one picture per order (art/CATALOG.md) */
+  var OPIC = [['/pics/challah-on-shabbos-tray.webp', 'A big braided challah on a silver tray'], ['/pics/core-math-ops0502-today.webp', 'A grandfather puts rugelach into small boxes'],
+    ['/pics/chocolate-chip-cookies.webp', 'A white bowl full of chocolate chip cookies'], [PIC.scene, PIC.alt], ['/pics/bakery-bread-shelves.webp', 'Bakery shelves full of fresh loaves and rolls']];
   S.push({ id: 'big', sec: 'build', label: 'Friday orders', run: function bigRun(sc) {
-    var o = ORD[oi], story = '<div class="tstory">' + o[0] + '</div>', hd = G4.bigHead(PIC.scene, PIC.alt, 'Five Friday orders.'); window.__big = { ask: true }; STAGE.item();
+    var o = ORD[oi], story = '<div class="tstory">' + o[0] + '</div>', hd = G4.bigHead(OPIC[oi][0], OPIC[oi][1], 'Five Friday orders.'); window.__big = { ask: true }; STAGE.item();
     var next = function (slip) { PV.log.product.push({ who: 'Order ' + (oi + 1), slip: slip }); oi++; ost = 0; if (oi < ORD.length) bigRun(sc); else PV.go(); };
     if (!o[1]) {   /* order 4: 5 × [4 × (18 + 6)]: compare first, then find it */
       if (!ost) {

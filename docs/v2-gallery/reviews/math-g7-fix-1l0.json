@@ -1,14 +1,11 @@
 {
- "batch": "MATH-G7-FIX (re-review)",
- "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons)",
+ "batch": "MATH-G7-FIX (g5-math eq6, expr6) and re-score of pv6a, mul6, div6a, ord6, frac3b, frac3d, col3 (seat 2L)",
+ "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of these lessons)",
  "date": "2026-12-16",
  "kind": "lesson re-review",
- "how": "Read every changed line of eq6.js and expr6.js (shapes, teach, whyOp, FORMS), the pick builders of pv6a/ord6, plan.js rows; play run G2ONLY at 1366 and 390 with misses.",
+ "how": "Read eq6 SHAPE (add, add2, times, sub, sub2), every whyOp, teach2-4, together 4, the five jars; checked each shape's two wrong equations are false for its n and that A op Bv = n in all five (sub2: w - b = n; sub: a + b = n). expr6 FORMS[3]: c <= min(a, b) - 1, so b - c and a - c are at least 1; form() rejects a decoy equal to the right value. G4.tens3 / G4.near3: decoys whole for every caller (pv6a worth p >= 6; mul6 row2 and est multiples of 10); right one shuffled. ord6 first(): four shapes, every result positive. frac3d eq(): seven equal pairs, order flipped half the time; checkSet shuffled. col3 story(): four kinds, the two misleading ones (needs more: take away; left, at first: add) have the right op and whys. Program rows: all seven g5-math rows use page paths and plan.js maps them. Played eq6 and expr6 to Done at 1366 (3 stars) and 390 with misses (2 stars): 4 OK, 0 fails; looked at eq6 teach2 (150 - n = 64 with its bar) and together 4 (91 - n = 61) at 390: clear. Played the seven re-scored lessons at both sizes (result in LANES).",
  "lessons": {
   "g5-math/eq6": {
-   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons)",
-   "date": "2026-12-16",
-   "kind": "lesson",
    "scores": {
     "skill": 4,
     "hook": 4,
@@ -21,21 +18,21 @@
     "mixed": 4,
     "check": 4,
     "walkaway": 4,
-    "pictures": 3,
+    "pictures": 4,
     "words": 4
    },
    "overall": 4,
    "verdict": "Pass",
    "ready": "Ready",
    "wrong_answers": [],
-   "answers": "Teach 2 is now the bar rule: n is a part, whole take away the part you know, shown on n + 37 = 92 and 150 − n = 64; teach 3 n is the whole, add the parts (n − 45 = 38); teach 4 equal parts, divide. Together 4 is w − n = b. Every whyOp gives the bar reason. sub2 shape: n = w − b, right. No sign rule left.",
-   "change": [],
+   "answers": "Every answer right. The bar rule is taught and every whyOp says the bar reason; 150 - n = 64 is a worked card and together 4.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
    "upgrade": []
   },
   "g5-math/expr6": {
-   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons)",
-   "date": "2026-12-16",
-   "kind": "lesson",
    "scores": {
     "skill": 4,
     "hook": 4,
@@ -48,21 +45,21 @@
     "mixed": 4,
     "check": 4,
     "walkaway": 4,
-    "pictures": 3,
+    "pictures": 4,
     "words": 4
    },
    "overall": 4,
    "verdict": "Pass",
    "ready": "Ready",
    "wrong_answers": [],
-   "answers": "FORMS[3] c is at most min(a, b) − 1, so no decoy has a negative difference. PV.run names game yard (Coming soon).",
-   "change": [],
+   "answers": "Every answer right; no negative difference in any decoy.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
    "upgrade": []
   },
   "g5-math/pv6a": {
-   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons)",
-   "date": "2026-12-16",
-   "kind": "lesson",
    "scores": {
     "skill": 4,
     "hook": 4,
@@ -75,21 +72,21 @@
     "mixed": 4,
     "check": 4,
     "walkaway": 4,
-    "pictures": 3,
+    "pictures": 4,
     "words": 4
    },
    "overall": 4,
    "verdict": "Pass",
    "ready": "Ready",
    "wrong_answers": [],
-   "answers": "Picks go through G4.shuf and shufPicks: the right number is no longer always the middle.",
-   "change": [],
+   "answers": "Right number now the smallest, middle or biggest; decoys whole.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
    "upgrade": []
   },
   "g5-math/mul6": {
-   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons)",
-   "date": "2026-12-16",
-   "kind": "lesson",
    "scores": {
     "skill": 4,
     "hook": 4,
@@ -102,21 +99,21 @@
     "mixed": 4,
     "check": 4,
     "walkaway": 4,
-    "pictures": 3,
+    "pictures": 4,
     "words": 4
    },
    "overall": 4,
    "verdict": "Pass",
    "ready": "Ready",
    "wrong_answers": [],
-   "answers": "Same shuffle fix.",
-   "change": [],
+   "answers": "Row 2 and About picks no longer always the middle.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
    "upgrade": []
   },
   "g5-math/div6a": {
-   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons)",
-   "date": "2026-12-16",
-   "kind": "lesson",
    "scores": {
     "skill": 4,
     "hook": 4,
@@ -129,21 +126,21 @@
     "mixed": 4,
     "check": 4,
     "walkaway": 4,
-    "pictures": 3,
+    "pictures": 4,
     "words": 4
    },
    "overall": 4,
    "verdict": "Pass",
    "ready": "Ready",
    "wrong_answers": [],
-   "answers": "Same shuffle fix.",
-   "change": [],
+   "answers": "fit() uses near3; off() just right 1 time in 3.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
    "upgrade": []
   },
   "g5-math/ord6": {
-   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons)",
-   "date": "2026-12-16",
-   "kind": "lesson",
    "scores": {
     "skill": 4,
     "hook": 4,
@@ -156,21 +153,21 @@
     "mixed": 4,
     "check": 4,
     "walkaway": 4,
-    "pictures": 3,
+    "pictures": 4,
     "words": 4
    },
    "overall": 4,
    "verdict": "Pass",
    "ready": "Ready",
    "wrong_answers": [],
-   "answers": "first() is shuffled (G4.shuf) with four shapes; the right sign is in any place.",
-   "change": [],
+   "answers": "first() asks four signs; the right sign changes.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
    "upgrade": []
   },
   "g3-math/frac3b": {
-   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons)",
-   "date": "2026-12-16",
-   "kind": "lesson",
    "scores": {
     "skill": 4,
     "hook": 4,
@@ -183,21 +180,21 @@
     "mixed": 4,
     "check": 4,
     "walkaway": 4,
-    "pictures": 3,
+    "pictures": 4,
     "words": 4
    },
    "overall": 4,
    "verdict": "Pass",
    "ready": "Ready",
    "wrong_answers": [],
-   "answers": "Big moment: five trays (fbar), each shaded to cover the same share; scores 4.",
-   "change": [],
+   "answers": "Big moment five trays, 1/4 = 2/8 inside it.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
    "upgrade": []
   },
   "g3-math/frac3d": {
-   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons)",
-   "date": "2026-12-16",
-   "kind": "lesson",
    "scores": {
     "skill": 4,
     "hook": 4,
@@ -210,21 +207,21 @@
     "mixed": 4,
     "check": 4,
     "walkaway": 4,
-    "pictures": 3,
+    "pictures": 4,
     "words": 4
    },
    "overall": 4,
    "verdict": "Pass",
    "ready": "Ready",
    "wrong_answers": [],
-   "answers": "Check: two names for one share (eq), never the same fraction twice, check set shuffled; scores 4.",
-   "change": [],
+   "answers": "Check has two names for one share, shuffled; '=' not always last.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
    "upgrade": []
   },
   "g3-math/col3": {
-   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons)",
-   "date": "2026-12-16",
-   "kind": "lesson",
    "scores": {
     "skill": 4,
     "hook": 4,
@@ -237,16 +234,23 @@
     "mixed": 4,
     "check": 4,
     "walkaway": 4,
-    "pictures": 3,
+    "pictures": 4,
     "words": 4
    },
    "overall": 4,
    "verdict": "Pass",
    "ready": "Ready",
    "wrong_answers": [],
-   "answers": "Practice and check: story() with add and take-away stories whose words can mislead; scores 4.",
-   "change": [],
+   "answers": "story() has two misleading-word kinds; ops and whys right.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
    "upgrade": []
   }
- }
+ },
+ "notes": [
+  "docs/v2-all/pieces/math.md 'Batch 7' still says eq6 finds n 'with the opposite sign'; change it to the bar rule so no one rebuilds the old rule from the notes.",
+  "program.json has two Level 5 rows on /g5-math/div6b.html ('Divide by 2 digits' and 'Long division by 2 digits', both MATH.OPS.L06.02). If they are one skill, merge the rows; if not, give the first its own lesson."
+ ]
 }

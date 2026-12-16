@@ -9,9 +9,9 @@ say: { gentler: 'gen · tler (ends with er)', founder: 'foun · der (ends with e
  pillar: 'pil · lar (ends with ar)', margin: 'mar · gin (ar)', perform: 'per · form (er, then or)', scissors: 'scis · sors (sc says /s/, ss says /z/, or says /er/)',
  terrible: 'ter · ri · ble', legal: 'le · gal', journal: 'jour · nal', refrigerator: 're · frig · er · a · tor (ends with or)', remainder: 're · main · der (ends with er)', calendar: 'cal · en · dar (ends with ar)' },
 groups: [
- { bin: 'ends with er', tap: 'er at the end', tapSay: 'Tap words that end in er.', words: ['gentler', 'founder', 'danger', 'saucer', 'crater', 'peddler', 'shatter', 'fonder'] },
- { bin: 'ends with or', tap: 'or at the end', tapSay: 'Tap words that end in or.', words: ['director', 'labor', 'error', 'splendor', 'professor', 'governor', 'vapor', 'equator'] },
- { bin: 'ends with ar', tap: 'ar at the end', tapSay: 'Tap words that end in ar.', words: ['pillar', 'calendar'] }
+ { blank: 'er$', bin: 'ends with er', tap: 'er at the end', tapSay: 'Tap words that end in er.', words: ['gentler', 'founder', 'danger', 'saucer', 'crater', 'peddler', 'shatter', 'fonder'] },
+ { blank: 'or$', bin: 'ends with or', tap: 'or at the end', tapSay: 'Tap words that end in or.', words: ['director', 'labor', 'error', 'splendor', 'professor', 'governor', 'vapor', 'equator'] },
+ { blank: 'ar$', bin: 'ends with ar', tap: 'ar at the end', tapSay: 'Tap words that end in ar.', words: ['pillar', 'calendar'] }
 ],
 SENT: {
  gentler: 'Be ___ with the baby.', founder: 'He was the ___ of our yeshiva.', danger: 'A red flag means ___.', saucer: 'Put the cup on a ___.', crater: 'The moon has a deep ___.', peddler: 'The ___ sold pots from his cart.', shatter: 'Glass can ___ if you drop it.', fonder: 'He grew ___ of his new school.',

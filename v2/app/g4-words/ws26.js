@@ -11,9 +11,9 @@ say: { shaken: 'sha · ken (from shake)', widen: 'wi · den (from wide)', frozen
  wagon: 'wag · on', lemon: 'lem · on', dragon: 'drag · on', welcome: 'wel · come', table: 'ta · ble', marble: 'mar · ble', anchor: 'an · chor',
  open: 'o · pen', seven: 'sev · en', chicken: 'chick · en', kitchen: 'kitch · en' },
 groups: [
- { bin: '-en', tap: 'en at the end', words: ['shaken', 'widen', 'frozen', 'golden'] },
- { bin: '-in', tap: 'in at the end', words: ['robin', 'penguin', 'raisin', 'cousin'] },
- { bin: '-on', tap: 'on at the end', words: ['wagon', 'lemon', 'dragon'] }
+ { blank: 'en$', bin: '-en', tap: 'en at the end', words: ['shaken', 'widen', 'frozen', 'golden'] },
+ { blank: 'in$', bin: '-in', tap: 'in at the end', words: ['robin', 'penguin', 'raisin', 'cousin'] },
+ { blank: 'on$', bin: '-on', tap: 'on at the end', words: ['wagon', 'lemon', 'dragon'] }
 ],
 SENT: {
  shaken: 'The bottle was ___ before we opened it.', widen: 'The workers will ___ the road.', frozen: 'The pond was ___ solid.', golden: 'The challah came out ___ brown.',
