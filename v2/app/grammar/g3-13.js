@@ -8,7 +8,7 @@
    Builds on: Level 3, Lesson 12: simple sentences. Engine: gr-unit.js. Story: the backyard campout (g2-camp pages). Seat 3L2. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
-var SC = ['one simple sentence', 'a compound sentence', 'a fragment'], JW = ['and', 'but', 'or'], WJ = 'Which joining word fits best?', SQ = 'Simple or compound?';
+var SC = ['one simple sentence', 'a compound sentence', 'a fragment'], JW = ['and', 'but', 'or'], WJ = 'Which joining word fits best?', SQ = 'What kind of sentence is it?';
 var JN = 'Join them. Use a comma and the joining word.';
 GRU({
   id: 'gr-g3-13', code: 'GRAM.L03.11', game: { game: 'switch-yard', skill: 'GRAM.L03.11' },
@@ -22,7 +22,7 @@ GRU({
     lines: ['<b>Eli slept. Dov and Shmuli made a plan.</b>', 'Two sentences, two different subjects.', 'We can join them into one big sentence!'] },
   hookb: P('Which joins them?', sh('Eli slept. Dov and Shmuli made a plan.'), ['Eli slept, but Dov and Shmuli made a plan.', 'Eli slept Dov and Shmuli made a plan.', 'Eli slept and. Dov and Shmuli made a plan.'], 0, 'A comma and a joining word: <b>Eli slept, but Dov and Shmuli made a plan.</b>', { pay: 'Joined!' }),
   warm: [
-    P('What is it?', sh('Dov and Shmuli shook hands.'), ['a sentence', 'a fragment', 'a question'], 0, 'One subject part, one predicate part: simple.'),
+    P('What is it?', sh('Did Dov and Shmuli shake hands?'), ['a sentence', 'a fragment', 'a question'], 2, 'It asks something. It ends with a question mark: a question.'),
     B('Eli yawned and closed his eyes.', 'Join them into one simple sentence. Build it.', 'One Eli: <b>Eli yawned and closed his eyes.</b>', ['Eli'], { show: sh('Eli yawned. Eli closed his eyes.') })
   ],
   teach: [
@@ -38,7 +38,7 @@ GRU({
   ],
   we: [
     P(WJ, sh('The tent was dark, ___ we were not scared.'), JW, 1, 'Dark, but not scared: a turn. <b>but</b>.', { hint: 'Is it one more thing, a turn, or a choice?' }),
-    W('Simple or compound? Who\'s right?', sh('Shmuli woke up and looked out.'), ['Dovid', 'Compound. It has the word and in it.'], ['Avi', 'Simple. Shmuli is the only subject.'], 1, 'One subject part, Shmuli. It is a simple sentence.', { hint: 'How many subjects?', pay: 'Avi is right!' }),
+    W('What kind is it? Who\'s right?', sh('Shmuli woke up and looked out.'), ['Dovid', 'Compound. It has the word and in it.'], ['Avi', 'Simple. Shmuli is the only subject.'], 1, 'One subject part, Shmuli. It is a simple sentence.', { hint: 'How many subjects?', pay: 'Avi is right!' }),
     B('Dov packed snacks, and Shmuli packed a flashlight.', JN, 'A comma, then and: <b>Dov packed snacks, and Shmuli packed a flashlight.</b>', ['but'], { show: sh('Dov packed snacks. Shmuli packed a flashlight. (and)'), hint: 'The comma goes before and.' }),
     P(WJ, sh('We can eat now, ___ we can eat later.'), JW, 2, 'Now or later: a choice. <b>or</b>.', { hint: 'Is it a choice?' })
   ],
@@ -48,8 +48,8 @@ GRU({
     P(SQ, sh('Dov and Shmuli climbed the hill.'), SC, 0, 'One subject part, Dov and Shmuli. Simple.'),
     P(SQ, sh('Eli hugged Hop and fell asleep.'), SC, 0, 'One subject part, Eli. Simple.'),
     P(SQ, sh('Shmuli was tired, but Dov was wide awake.'), SC, 1, 'Two subjects, Shmuli and Dov, each with its own predicate: compound.'),
-    W('Simple or compound? Who\'s right?', sh('Hop ate a crumb, and the turtle ate a leaf.'), ['Naftali', 'Compound. Hop ate, and the turtle ate.'], ['Chaim', 'Simple. It is about eating the whole time.'], 0, 'Two subjects, Hop and the turtle, each with its own predicate: compound.', { c: ['Avi', 'Simple. The comma makes it one sentence.'] }),
-    P(SQ, sh('Abba smiled and gave us cupcakes.'), SC, 0, 'One subject part, Abba. Simple.')
+    W('What kind is it? Who\'s right?', sh('Hop ate a crumb, and the turtle ate a leaf.'), ['Naftali', 'Compound. Hop ate, and the turtle ate.'], ['Chaim', 'Simple. It is about eating the whole time.'], 0, 'Two subjects, Hop and the turtle, each with its own predicate: compound.', { c: ['Avi', 'Simple. The comma makes it one sentence.'] }),
+    P(SQ, sh('After the long hike.'), SC, 2, 'Who? What happened? It does not say. A fragment.')
   ],
   L2: [
     P(WJ, sh('Dov brought cupcakes, ___ Eli brought milk.'), JW, 0, 'One more thing to bring: <b>and</b>.'),
@@ -81,17 +81,17 @@ GRU({
     why: 'There is no choice here. Cold, then warm: a turn. <b>The tent was cold, but we were warm.</b>', pay: 'Good thinking!',
     fix: B('The tent was cold, but we were warm.', 'Fix it. Build it.', 'A turn: <b>The tent was cold, but we were warm.</b>', ['or']) },
   mixed: [
-    P('What is it?', sh('Up the hill at sunrise.'), ['a sentence', 'a fragment', 'a question'], 1, 'Who? What happened? It does not say. A fragment.'),
+    P('What is it?', sh('Dov and Shmuli shook hands.'), ['a sentence', 'a fragment', 'a question'], 0, 'Who? Dov and Shmuli. What happened? They shook hands. A sentence.'),
     T('Dov grabbed a pole and held it up.', ['grabbed', 'a', 'pole', 'and', 'held', 'it', 'up'], 'Tap every word of the whole predicate.', 'What did Dov do? <b>grabbed a pole and held it up</b>.'),
     P('Which is the main word of the subject?', sh('The soft plaid quilt slipped.'), ['plaid', 'quilt', 'soft'], 1, 'The thing itself is the <b>quilt</b>.')
   ],
   check: [
     P(SQ, sh('Dov read, and Eli drew a picture.'), SC, 1, 'Two subjects, each with its own predicate: compound.'),
-    P(SQ, sh('Shmuli and Dov watched the sunrise.'), SC, 0, 'One subject part: simple.'),
+    P(SQ, sh('Up on the hill at sunrise.'), SC, 2, 'Who? What happened? It does not say. A fragment.'),
     P(WJ, sh('The tent was small, ___ we all fit inside.'), JW, 1, 'Small, but we fit! A turn: <b>but</b>.'),
     P(WJ, sh('Shall we sing, ___ shall we tell a story?'), JW, 2, 'Sing or tell a story: a choice. <b>or</b>.'),
     B('Hop hid, and Eli looked for him.', JN, 'A comma, then and: <b>Hop hid, and Eli looked for him.</b>', ['but'], { show: sh('Hop hid. Eli looked for him. (and)') }),
-    W('Simple or compound? Who\'s right?', sh('Eli laughed and clapped.'), ['Dovid', 'Simple. Eli is the only subject.'], ['Avi', 'Compound. It has two actions in it.'], 0, 'One subject part, Eli. Simple.', { c: ['Chaim', 'Compound. It needs a comma before and.'] }),
+    W('What kind is it? Who\'s right?', sh('Eli laughed and clapped.'), ['Dovid', 'Simple. Eli is the only subject.'], ['Avi', 'Compound. It has two actions in it.'], 0, 'One subject part, Eli. Simple.', { c: ['Chaim', 'Compound. It needs a comma before and.'] }),
     P(WJ, sh('Abba made cocoa, ___ we drank it all.'), JW, 0, 'One more thing that happened: <b>and</b>.'),
     B('Dov wanted to sleep, but Shmuli talked.', JN, 'A comma, then but: <b>Dov wanted to sleep, but Shmuli talked.</b>', ['and'], { show: sh('Dov wanted to sleep. Shmuli talked. (but)') }),
     P(SQ, sh('The birds sang, but Eli kept sleeping.'), SC, 1, 'Two subjects, each with its own predicate: compound.'),
