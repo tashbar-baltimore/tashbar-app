@@ -1,0 +1,35 @@
+/* v2/app/g4-math/g4.js: shared pieces of the Grade 4-5 Math lessons (seat 2L). Each lesson page loads stage.js, pv.js, this file, then its own <id>.js.
+   G4.worked (I do: step by step), G4.big (a number line of text), G4.mixed (mixed review), G4.checkScreen, G4.done, G4.who, G4.shuf. */
+(function () {
+  var G4 = window.G4 = {};
+  G4.big = function (t) { return '<div class="num" style="text-align:center">' + t + '</div>'; };
+  G4.worked = function (sc, title, body, notes, end) {
+    var k = 0;
+    PV.show(sc, STAGE.say(title) + body + '<ul class="steps">' + notes.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>');
+    var mark = function () { var li = PV.$$('.steps li')[k]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
+      if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { PV.fb('ok', end, false); PV.next(); } };
+    mark();
+  };
+  G4.shuf = function (it) { var o = it.opts.map(function (x, i) { return [x, i]; }).sort(function () { return Math.random() - .5; }); it.right = o.map(function (x) { return x[1]; }).indexOf(it.right); it.opts = o.map(function (x) { return x[0]; }); return it; };
+  G4.mixed = function (sc, items) {
+    var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
+    one();
+  };
+  G4.checkScreen = function (S, checkSet, box) {
+    S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {
+      PV.show(sc, STAGE.say('Now <em>on your own</em>. 6 questions. No hints.') + '<p style="font-size:22px">Get 5 right to pass. Take your time.</p>');
+      PV.next('Start', function () { PV.check(sc, checkSet, function (st) { box.stars = st; PV.go(); }); });
+    } });
+  };
+  G4.done = function (S, o, box) {
+    S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
+      PV.show(sc, STAGE.say(o.say) + '<div class="donepic"><img src="' + o.pic + '" alt="' + o.alt + '"><div>' + STAGE.finish(box.stars) + '</div></div>' +
+        '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>' + o.title + '</b></p><div class="product">' +
+        PV.log.product.map(function (p) { return '<div class="slip">' + p.who + '<b>' + p.slip + '</b></div>'; }).join('') + '</div>' +
+        '<div class="home">🏠 <b>At home:</b> ' + o.home + '</div>');
+      window.__pv.done = true;
+    } });
+  };
+  G4.bigHead = function (pic, alt, line) { return { head: '<div class="guide"><img src="' + pic + '" alt="' + alt + '" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">' + line + '</p></div>' }; };
+  G4.oopsShow = function (pic, name, txt) { return '<div class="guide" style="justify-content:center"><img src="' + pic + '" alt="' + name + '" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">' + txt + '</div></div>'; };
+})();
