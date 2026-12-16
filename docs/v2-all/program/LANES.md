@@ -1,18 +1,31 @@
 # Seats for the 2.0 launch (docs/v2-all/program/LAUNCH-PROMPT.md)
 
-One session per seat. To take a seat: write your session name and the date in it, commit, push to `claude/v2-all`, then start. A seat with no commit for 2 hours may be taken over (start at its card's "Next"). Take seats top to bottom; families open in the order of LAUNCH-PROMPT.md section 3.
+**This table is the ONLY claim for 2.0 work (HoS 2026-12-16: "make sure that people aren't doing the same work twice").** The older claim branches (`claude/claim-v2-*`, and `claude/claim-game-*` for the 2.0 copy of a game) no longer give a seat; their sessions are written into the rows below. One session per seat, one seat per session.
 
-| # | Family | Seat | Taken by | Card |
-|---|---|---|---|---|
-| 1L | Sounds and spelling (Word Study Grades 1-5) | lessons | session of 2026-12-15 (Grade 2 Units 1-10 built) | `docs/v2-all/pieces/khaver-core.md` |
-| 1G | Sounds and spelling | game: Snowline, levels follow the Word Study map | session_01BjE2DcKEqmJeEh7ZBP5Ytm, 2026-12-16 | `docs/v2-all/pieces/khaver-core.md` |
-| 1L2 | Sounds and spelling, Grades 4-5 (her Grade 4 book, Words Book 5) | lessons | session_012aQwkz9B1hYghUaQ3RKNTm, 2026-12-16 (was the Sky Bridges builder; Sky Bridges round 2 pushed, seat 2G2 still open with its HANDOFF) | `docs/v2-all/pieces/core-words-45.md` (create it) |
-| 2L | Place value and Facts (Math) | lessons: finish the map Grades 2-5, then lessons | open | `docs/v2-all/pieces/core-math.md` (create it) |
-| 2G | Place value | game: The Builders' Yard | open | `docs/v2-all/pieces/core-math.md` |
-| 2G2 | Facts | game: The Sky Bridges | open | `docs/v2-all/pieces/core-math.md` |
-| 3L | Grammar and Mechanics, Grades 2-6 | lessons (order: `docs/v2-all/khaver-core/sources/grammar-order.md`) | session_0185JPkybiQZSNyHXFoCChjU, 2026-12-16 (took old lane B; works ahead of family order) | `docs/v2-all/pieces/core-grammar.md` (create it) |
-| 3G | Grammar | game: The Switch Yard (move into 2.0 first) | open | `docs/v2-all/pieces/core-grammar.md` |
-| 3G2 | Mechanics | game: The Case Files | open | `docs/v2-all/pieces/core-grammar.md` |
-| 4 | Number line, fractions, decimals | lessons + The Harbour Pilot | opens after families 1-3 | |
-| 5 | Key words | The Word Tower | opens after families 1-3 | |
-| 6 | Placement and routing | build | opens after families 1-3 | |
+**To take a seat:** do the duplicate check (LAUNCH-PROMPT.md section 3b), write your session name and the date in the row, commit, push to `claude/v2-all`, then start. A seat whose last commit (in its folder or card) is over 2 hours old may be taken over: write "taken over from <old session>" and start at its card's "Next". A session that finds its seat taken over does not go back to it: it takes the next open seat.
+
+| # | Family | Seat | Taken by | Folder (only this seat writes here) | Card |
+|---|---|---|---|---|---|
+| 1L | Sounds and spelling, Grades 1-3 | lessons | session_01JPKZXHazkD9sgbrU44M8CZ (Grade 2 Units 1-15 built) | `v2/app/g2-words/ws1`-`ws30` | `docs/v2-all/pieces/khaver-core.md` |
+| 1L2 | Sounds and spelling, Grades 4-5 | lessons | session_012aQwkz9B1hYghUaQ3RKNTm, 2026-12-16 | `v2/app/g4-words/`, `v2/app/g5-words/` | `docs/v2-all/pieces/core-words-45.md` |
+| 1G | Sounds and spelling | game: Snowline | session_01BjE2DcKEqmJeEh7ZBP5Ytm, 2026-12-16 (supersedes claim-v2-snowline of session_01JPKZXHA4JbUQbAHYejfM1E) | `v2/app/games/snowline/` | `docs/v2-all/pieces/snowline.md` + `snowline-HANDOFF.md` |
+| 2L | Place value and Facts (Math) | lessons: Grades 2-3 are BUILT (39 lessons, `v2/app/g2-math`, `g3-math`): only fill gaps the map shows; build Grades 4-5 | open | `v2/app/g4-math/`, `g5-math/` (+ gap lessons in g2/g3) | `docs/v2-all/pieces/math.md` |
+| 2G | Place value | game: The Builders' Yard | session_0185JPkxckPduQExa89L85RN (claim-v2-builders-yard); quiet since 2026-12-15 21:01, may be taken over | `v2/app/games/yard/` | `docs/v2-all/pieces/builders-yard.md` + `builders-yard-HANDOFF.md` |
+| 2G2 | Facts | game: The Sky Bridges | open (its builder moved to 1L2; start at its HANDOFF) | `v2/app/games/sky-bridges/` | `docs/v2-all/pieces/sky-bridges.md` |
+| 3L | Grammar and Mechanics, Grades 2-6 | lessons | session_0185JPkybiQZSNyHXFoCChjU, 2026-12-16 | `v2/app/grammar/` | `docs/v2-all/pieces/core-grammar.md` |
+| 3G | Grammar | game: The Switch Yard | open. FIRST check 1.0's builder (claim-game-G-E3): port the newest 1.0 Switch Yard, never rebuild it | `v2/app/games/switch-yard/` | create `docs/v2-all/pieces/switch-yard.md` |
+| 3G2 | Mechanics | game: The Case Files | session_01BjE2DbGAHSm7jag1UWLUC9 (claim-v2-case-files); quiet since 2026-12-15 19:51, may be taken over | `v2/app/games/case/` | `docs/v2-all/pieces/case-files.md` + `case-files-HANDOFF.md` |
+| 4 | Number line, fractions, decimals | lessons + The Harbour Pilot | opens after families 1-3 | | |
+| 5 | Key words | The Word Tower | opens after families 1-3 | | |
+| 6 | Placement and routing | build | opens after families 1-3 | | |
+
+## Already built: not seats, never rebuilt
+| Piece | Who keeps it | Card |
+|---|---|---|
+| Reading comprehension, Grades 2-8 (the Review Rooms, 48 lessons) | session_01XZmJ1bT8T33afRojZfnMYx | `docs/v2-all/pieces/reading-review-rooms.md` |
+| Writing (2 lessons) | its writing builder | `docs/v2-all/pieces/writing.md` |
+| Grade 2-3 Math (39 lessons) | seat 2L extends them, never rebuilds | `docs/v2-all/pieces/math.md` |
+| Midbar Dash (Kodesh game) | outside the launch; paused (its builder took seat 1G) | `docs/v2-all/pieces/midbar-dash.md` |
+
+## Shared files (more than one seat uses them)
+`v2/app/stage/pv.js`, `pv.css` (the lesson engine), `v2/app/g2-words/ws-unit.js` (the spelling unit maker, used by 1L and 1L2), `v2/app/games/half.js`, `docs/v2-all/program/program.json`, `v2/app/all/index.html`, `docs/v2-all/board/board.json`, `v2/tests/g2-math-pv.js`: add to them, never rewrite another seat's part; after a change to the engine or a maker, re-run every lesson that uses it (`G2ONLY=` with all of them) and write the change in `docs/v2-all/CHANGES.md`.

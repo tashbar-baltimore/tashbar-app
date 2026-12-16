@@ -40,6 +40,15 @@ Each family is worked by a **pair**: a lesson seat and a game seat, at the same 
 
 **Order of families (finish one before opening the next):** 1. Sounds and spelling with Snowline; 2. Place value with The Builders' Yard and Facts with The Sky Bridges; 3. Grammar with The Switch Yard and Mechanics with The Case Files; 4. Number line and fractions with The Harbour Pilot; 5. Key words with The Word Tower; 6. Placement and routing (part 2 of SYSTEM.md) once families 1-3 are complete.
 
+## 3b. The duplicate check (before you take a seat, and at every wake-up)
+
+HoS 2026-12-16: "make sure that people aren't doing the same work twice, whether it be the curriculum or the games."
+1. `git fetch origin claude/v2-all` and read `docs/v2-all/program/LANES.md`. It is the only claim. Take only an open seat, or a seat quiet over 2 hours (last commit in its folder and card: `git log -1 --format=%cd -- <folder> <card>`).
+2. Before building anything, search for it: `git log origin/claude/v2-all --since="3 days ago" --oneline -- <the folder>`, the "Already built" table in LANES.md, and `program.json` (a skill whose `lesson` is set is built). Never build a lesson, a level or a game that exists: extend it.
+3. A game also exists in 1.0 (`src/Game*.js`, claim branches `claude/claim-game-*`, `docs/games/BOARD.md`). The 2.0 seat ports the newest 1.0 version and works only in `v2/app/games/<game>/`; it never builds a second design of the same game. If a 1.0 builder is still working on that game (a commit in the last 2 hours), write in its card what you take and what you leave, and stay out of its 1.0 files.
+4. Write only in your seat's folder and card. Shared files: add, never rewrite (LANES.md, "Shared files").
+5. You were working on 2.0 before this prompt? Find your session in LANES.md. Not there: write yourself into the seat of the work you were doing if it is open; if someone holds it, push what you have, write a line in its card for the holder, and take the next open seat.
+
 ## 4. The lesson seat
 
 Read only: `CLAUDE.md`, `docs/v2-all/SYSTEM.md`, `docs/v2-all/khaver-core/PLAN.md` sections 0-5, `docs/LESSON-STAGE.md`, `v2/app/stage/README.md`, `docs/v2-all/khaver-core/sources/` (Mrs. Khaver's skill orders and word lists).
