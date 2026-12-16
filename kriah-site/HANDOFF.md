@@ -163,4 +163,5 @@ cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --pro
 - Done: round 1, every item in `brain.js` and every memory-picture line (4 made-up words replaced, the Vov+Cholam beat out,
   6 grown-up rule texts made true, one phrase hint). Branch `claude/kriyah-check-brain`.
 - Build the word fixed in PR #1492 (one tile per beat piece; no impossible decoys).
-- NEXT: every child and grown-up screen against PROMPT section 3.
+- Screens checked (CHECK.md round 2); Fix it now for one beat fixed in PR #1493.
+- NEXT: check each new piece other seats publish (FRONT's gate/world/course when it reaches main; LIB, CHUMASH, PRACTICE pull requests) the day it lands; meanwhile take the next open seat (LIB).
