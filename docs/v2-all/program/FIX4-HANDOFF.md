@@ -53,3 +53,7 @@ FIX4 has no quiet builder's findings left. Take the next open item of PROMPT-V5 
 - g2-flour-bag-torn, g2-bench-no-drink, g2-clue-tidy-room: newest inbox copies checked against UPGRADE-B1 (boys only, no text, kosher, modest); originals jpg 1600px, pics webp 1100px; catalog rows filled; art check 0 fails.
 - T-0016 'order' placeholders replaced by pic + alt (bench picture after he answers); T-0044 check now shows the tidy room instead of g1-reads-cover. Not played on the stage (those lessons are the Review Room's copies; the upgrade page needs a republish by its owner).
 - Next: EXTRAS-WOOD (10) and MIDBAR-DASH-9 (13, game paused) still in the inbox; check their seats first.
+
+## FIX4-B: grammar/g3-14 (3L2 quiet) — re-review asked 2026-12-16 23:05 UTC
+- NC third choice now 'it has the comma already' (right in L1 and check); 0 fails; audit 267/273 (rest: reviews not yet done).
+- Next: wait for the FIX4-B re-review; meanwhile review the oldest batch not mine, or bring in pictures. EXTRAS-WOOD cut-* (10) have no written order in the repo and no lesson on this branch: left. MIDBAR-DASH-9: game paused.

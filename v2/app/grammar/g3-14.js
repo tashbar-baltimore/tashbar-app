@@ -7,7 +7,7 @@
    Builds on: Level 3, Lesson 13: compound sentences. Engine: gr-unit.js. Story: the backyard campout (g2-camp pages). Seat 3L2. */
 var B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
-var NC = ['yes, before the joining word', 'yes, just after the joining word', 'no comma'], NQ = 'Does it need a comma?', CB = ['Needs a comma', 'No comma'];
+var NC = ['yes, before the joining word', 'it has the comma already', 'no comma']   /* each is right somewhere (MISTAKES 47; FIX4 for 3L2) */, NQ = 'Does it need a comma?', CB = ['Needs a comma', 'No comma'];
 GRU({
   id: 'gr-g3-14', code: 'MECH.L03.03', game: { game: 'case', skill: 'MECH.L03.03' },
   alt: {},
@@ -42,7 +42,7 @@ GRU({
   ],
   levels: ['Level 1: comma or no comma?', 'Level 2: where does it go?', 'Level 3: build it right'],
   L1: [
-    P(NQ, sh('The sun set and the sky turned pink.'), NC, 0, 'The sun set. The sky turned pink. Two whole sentences: a comma before and.'),
+    P(NQ, sh('The sun set, and the sky turned pink.'), NC, 1, 'The sun set. The sky turned pink. Two whole sentences, and the comma is there before and.'),
     P(NQ, sh('Hop sniffed the crumbs and ate them.'), NC, 2, 'Ate them. Who? It does not say. One subject part: no comma.'),
     P(NQ, sh('Eli wanted to stay up but he fell asleep.'), NC, 0, 'Eli wanted to stay up. He fell asleep. Two whole sentences: a comma before but.'),
     P(NQ, sh('Dov and Eli ate cupcakes.'), NC, 2, 'Dov and Eli is one subject part. No comma.'),
@@ -91,7 +91,7 @@ GRU({
     B('Dov and Eli shook hands.', 'Build it. Does it need a comma?', 'One subject part: no comma.', [','], { show: sh('Dov and Eli shook hands.') }),
     W('Does it need a comma? Who\'s right?', sh('We can sing or we can read.'), ['Dovid', 'Yes. Each side is a whole sentence.'], ['Avi', 'No. Or never takes a comma before it.'], 0, 'We can sing. We can read. A comma before or.', { c: ['Chaim', 'No. It is one short sentence.'] }),
     P('Which one is written right?', '', ['Hop ate a crumb and, slept.', 'Hop ate a crumb, and slept.', 'Hop ate a crumb and slept.'], 2, 'One subject part: no comma. <b>Hop ate a crumb and slept.</b>'),
-    P(NQ, sh('The sun came up and the birds sang.'), NC, 0, 'Two whole sentences: a comma before and.'),
+    P(NQ, sh('The sun came up, and the birds sang.'), NC, 1, 'Two whole sentences, and the comma is there before and.'),
     B('I was cold, but Eli was warm.', 'Build it. Put the comma in.', 'Two whole sentences: a comma before but.', [], { show: sh('I was cold but Eli was warm.') }),
     P(NQ, sh('Shmuli and Dov tiptoed out.'), NC, 2, 'One subject part: no comma.'),
     P('Which one is written right?', '', ['We packed, and Abba drove.', 'We packed and, Abba drove.', 'We, packed and Abba drove.'], 0, 'Two whole sentences: a comma before and. <b>We packed, and Abba drove.</b>'),

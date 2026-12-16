@@ -4768,9 +4768,7 @@
  },
  "grammar/g3-14": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR every choice is right somewhere (MISTAKES 47): \"Does it need a comma?\": \"yes, just after the joining word\" offered 10 times, never right"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -4786,9 +4784,10 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "grammar/g3-15": {
   "exceptions": [],
