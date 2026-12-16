@@ -1,7 +1,7 @@
 /* Kindergarten Shapes 3D kit: the look every game shares (v2/curriculum/k-shapes/MAP.md). */
 :root{ --bg:#F6F1E7; --ink:#1F2A44; --card:#FFFFFF; --line:#E4DCCB; --green:#1E9E5A; --gold:#F5B400; }
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-html,body{ margin:0; height:100%; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; overflow:hidden; user-select:none; -webkit-user-select:none; touch-action:none; }
+html,body{ margin:0; height:100%; background:var(--bg); color:var(--ink); font-family:"Andika",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; overflow:hidden; user-select:none; -webkit-user-select:none; touch-action:none; }
 #view{ position:fixed; inset:0; display:block; width:100%; height:100%; touch-action:none; }
 .hud{ position:fixed; left:0; right:0; top:0; display:grid; grid-template-columns:96px 1fr 96px; justify-items:center; align-items:center; padding:10px 16px; pointer-events:none; }
 .hud > *{ pointer-events:auto; }
@@ -12,7 +12,7 @@ html,body{ margin:0; height:100%; background:var(--bg); color:var(--ink); font-f
 #again svg{ width:40px; height:40px; }
 #again.wait{ opacity:.45; }
 .mid{ display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0; max-width:100%; }
-.gtitle{ font:800 clamp(17px, 2.4vw, 24px)/1.15 system-ui, -apple-system, 'Segoe UI', sans-serif; color:#1F2A44; background:rgba(255,255,255,.88); padding:6px 16px; border-radius:999px; box-shadow:0 4px 14px rgba(31,42,68,.12); white-space:normal; text-align:center; overflow-wrap:break-word; max-width:100%; }   /* a long name wraps on a phone, never "What comes ..." (K-CLARITY-RULES 13) */
+.gtitle{ font:800 clamp(17px, 2.4vw, 24px)/1.15 "Andika",system-ui, -apple-system, 'Segoe UI', sans-serif; color:#1F2A44; background:rgba(255,255,255,.88); padding:6px 16px; border-radius:999px; box-shadow:0 4px 14px rgba(31,42,68,.12); white-space:normal; text-align:center; overflow-wrap:break-word; max-width:100%; }   /* a long name wraps on a phone, never "What comes ..." (K-CLARITY-RULES 13) */
 .dots{ display:flex; gap:7px; background:rgba(255,255,255,.75); padding:8px 12px; border-radius:999px; }
 .dots i{ width:12px; height:12px; border-radius:50%; background:var(--line); display:block; transition:background .3s; }
 .dots i.on{ background:var(--green); }

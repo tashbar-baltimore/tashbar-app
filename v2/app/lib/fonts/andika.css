@@ -1,0 +1,4 @@
+/* Andika (SIL, made for beginning readers; OFL: ANDIKA-OFL.txt): the round a and g (RULES 13, HoS 2026-12-16).
+   Pages that do not use the shared stage link this file and put "Andika" first in their font stacks (seat FIX2). */
+@font-face{font-family:"Andika";font-weight:400;font-display:swap;src:url(andika-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Andika";font-weight:700 900;font-display:swap;src:url(andika-latin-700-normal.woff2) format("woff2")}

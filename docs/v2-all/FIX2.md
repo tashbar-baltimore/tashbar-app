@@ -7,6 +7,14 @@ What was changed, per lesson or game. Each seat adds its own section.
 - Decided: sorts into two bins where he places 4 or more cards, and the math `pairs` kind, are not guessing (all right by chance is 1 in 16 or less): they stay (answers the 3L3 and 2L questions above). A "tap every" needs 4+ cards and 2+ wrong ones.
 - Checks: `node docs/v2-all/program/choices.js -v` (exit 1 on any 2-choice question); play: `G2ONLY=grammar/g2-1,... node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`.
 
+## Rule 13: fonts (seat FIX2, 2026-12-16)
+Checked in a browser (every text element's font): the games and lessons on the shared stage already read in Andika. Changed:
+- The Case Files (`games/case/case.css`): the documents, title, examples, sealed notes and chips were Georgia or system-ui; now Andika.
+- Snowline and The Builders' Yard (`world.js`): the words painted on the gates and wagon boards were Nunito; now Andika, and the bold face loads at start.
+- Quiz Showdown (`games/quiz-show/qs.css`): its own fonts (Trebuchet, Arial Black, Georgia) are now Andika, with its own @font-face.
+- Kindergarten pages (k-abc, k-numbers, k-shapes: 145 files): a shared `v2/app/lib/fonts/andika.css` is linked from every page, and "Andika" is first in every font stack (system-ui, Fredoka, Nunito, Comic Sans).
+- Left: emoji-only buttons (no letters); staff and review pages (`all/`, `program/`, `compare/`); Kodesh pages and Midbar Dash (Hebrew, outside the launch); writing, workbook, `math/*-print` and the old `games/*.html` ports (outside the core launch; same fix when they come in: link `lib/fonts/andika.css`, put Andika first).
+
 ## Level 2 grammar, g2-1 to g2-15 (seat FIX2, session_011aBuQpsJpUt6WAiopfswPi, 2026-12-16; 3L's lessons, 3L was waiting on a re-review)
 
 Rule 12: 92 counted 2-choice questions, each fixed with a real choice (MISTAKES 47: every new choice is right somewhere, or the ask became "tap every"):

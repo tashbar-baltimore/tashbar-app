@@ -74,3 +74,7 @@ Story: Book B4, The Map in Zeidy's Attic (pictures core-c45-b4-ch1-photo, -ch2-m
 - g4-14 GRAM.L04.13 subject-verb agreement (Level 4: compound subjects take the plural: Zeidy and Dovid look; collective nouns from g4-9 take one). Break-test: "There is/are" (leave out), "each of the boys" (leave out), I/you (no -s).
 - g4-15 GRAM.L04.14 main and helping verbs (has, have, had, is, are, was, were, will). Break-test: "is" alone is linking (Lesson 16), so a helping verb item always has a main verb after it; "has" alone is a main verb ("Zeidy has a box").
 Same files and steps as g4-6 to g4-10 (html from g4-4.html, test list, program.json "lesson").
+
+## Note from FIX2 (2026-12-16)
+`node docs/v2-all/program/choices.js -v` lists, for your lessons, the third choices added for rule 12 that are never the answer (MISTAKES 47): make each one right at least once in practice and once in the check, or turn the ask into "tap every ...". Report: `docs/v2-all/CHOICES.md`.
+FIX2 also gave g4-1's big step 1 six lines (3 wrong marks, 3 right), so it is not 3 of 4.

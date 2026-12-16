@@ -64,3 +64,6 @@ Session: session_01BjE2DdT899YcWXEPcMi1ob (PROMPT-V4). Level split: `docs/v2-all
 ## Checks
 `G2ONLY=grammar/g3-1,grammar/g3-2 node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js` (about 40 s a lesson);
 audit: add `STDAUDIT=<file>` then `python3 docs/v2-all/program/audit.py <file>`; `python3 docs/v2-all/program/mk.py`.
+
+## Note from FIX2 (2026-12-16)
+`node docs/v2-all/program/choices.js -v` lists, for your lessons, the third choices added for rule 12 that are never the answer (MISTAKES 47): make each one right at least once in practice and once in the check, or turn the ask into "tap every ...". Report: `docs/v2-all/CHOICES.md`.

@@ -189,7 +189,7 @@ const check = {
     await G.done(G.A.firstTry >= Q.length - 1 ? 'Review week is done. Wonderful!' : 'Good work! Let\'s practice these sounds again.');
     /* the map's help: each missed sound gets a quiet button that opens that letter's own games again */
     const end = document.getElementById('end'); all.slice(0, 3).forEach(c => { const a = document.createElement('a'); a.className = 'btn'; a.href = 'play.html?u=' + ('satp'.includes(c) ? 2 : 3) + '&g=' + c + '-meet';
-      a.setAttribute('aria-label', 'practise this sound again'); a.style.cssText = 'position:relative;width:92px;height:92px;background:radial-gradient(circle at 35% 30%,#FFFFFF,#FFF1C2 60%,#FFD36B);font:800 46px/1 system-ui;color:#1F4FB8;text-decoration:none'; a.textContent = c; end.prepend(a); });
+      a.setAttribute('aria-label', 'practise this sound again'); a.style.cssText = 'position:relative;width:92px;height:92px;background:radial-gradient(circle at 35% 30%,#FFFFFF,#FFF1C2 60%,#FFD36B);font:800 46px/1 "Andika",system-ui;color:#1F4FB8;text-decoration:none'; a.textContent = c; end.prepend(a); });
   }
 };
 
