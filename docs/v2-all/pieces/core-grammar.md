@@ -57,3 +57,15 @@ Batch 3: Grade 2 lessons 11-15 (collective nouns; possessive nouns; commas in a 
 - The HoS's 2.0 REVIEW NOTES: none yet.
 
 - **Rules check (2026-12-16, LAUNCH-PROMPT 4b):** the Core Program page now shows each lesson as MEETS THE RULES or FAILS with the reasons (`docs/v2-all/program/audit.json`, from `audit.py`). Fix this seat's FAILS before building more; the independent review goes in the same batch (`docs/v2-gallery/reviews/`).
+
+## Review GRAM-G2, lessons g2-1 to g2-5, 2026-12-16, by REV1 (session_01BjE2DZ2iqoc2VZDc1hhDvv; did not build them)
+File `docs/v2-gallery/reviews/grammar-g2.json`. All five teach the skill in the right order with one warm story, and every tap, sort and build answer is right, with two exceptions (below).
+**Blocker for all five (and 6-10):** the test kit fails at 1366 and 390: "the Done screen should show 3 things he made, shows 4". LESSONS in `v2/tests/g2-math-pv.js` has `product: 3`, but the Done screen lists his 3 fixed lines plus his own line. Set `product: 4`. Once it passes, g2-1, g2-2 and g2-4 are ready without a new review (their walk-away score of 2 is only for this).
+**Every wrong answer:**
+- g2-3 check, last sort: the why says "Commands: Turn on the lamp. Sweep the floor.", but the cards are "Open the door." and "Sweep the floor." (MISTAKES 5).
+- g2-5 teach 2: "The predicate starts with the action word." breaks on sentences Lesson 2 taught: "Eli can come in." and "Zeidy will eat with us." (the predicate starts at can and will), and on "Eli quickly ran." Say "usually", or name the helper words.
+**The 3 changes that matter most:**
+1. Fix the LESSONS product number (above).
+2. gr-unit.js: pass `builds: C.builds` to PV.run, so "Builds on" shows on the first screen (ws-unit.js does this now). Also, g2-4's builds says Lesson 1, but its warm-ups are Lesson 3.
+3. g2-4 teach 3 uses the word "predicate" before Lesson 5 teaches it. Say "the telling part".
+Next: I review g2-6 to g2-10 the same way.
