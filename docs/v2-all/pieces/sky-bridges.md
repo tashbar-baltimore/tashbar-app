@@ -107,3 +107,7 @@ The 3 changes that matter most: (1) the painted people in (block figures and pai
 - **A new move, "Check the beam"** (bridges 2 and 9, chapter 2 on): a friend says "I built 20!"; he taps It fits (his friend's length goes to THE JUDGE) or Fix it (the keypad opens, he types it). The page still never holds the key. Pressed both buttons in a browser at 390: both land, no errors.
 - Test: a chapter 2+ road must have a check turn with two buttons of 64 px or more; chapter 1 must not. `node v2/tests/sky-bridges.js` all green.
 - **Still open:** the painted people (waits on order GAMES-SKY-2; the 2D friends and the 3D figures still differ); one more new move for later chapters (two gaps at once) is the next game step; the island seam and the sky band at 1366 not touched yet.
+
+## Re-review (3G, fresh reviewer, 2026-12-16): Needs work
+Look 3, correctness 5, excitement 3, fun 4, feel 4. **No wrong answers.** Every small point of review 2 is fixed and seen at 390 and 1366 (builder about 50 px on a phone, title, "Bridge 9 of 20" agrees with the bar, 10 + 8 and 1 × 1 lines). "Check the beam" works both ways and the page never holds the key. Full file: `docs/v2-gallery/reviews/sky-bridges-3g.json`.
+The 3 changes that matter most: (1) the painted people (GAMES-SKY-2); (2) "Check the beam" has no beam: lay the friend's planks across the gap so he sees it land, fall short or stick out; (3) clear the friend panel once he chooses (a right "It fits": the friend cheers).

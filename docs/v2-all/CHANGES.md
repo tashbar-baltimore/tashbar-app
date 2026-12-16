@@ -60,3 +60,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 ## 2026-12-16 REV3: MATH-G4c passed review; MATH-G3-FIX re-reviewed
 - Grade 4 Math batch 3 (`v2/app/g4-math/` expr5, cmp5, mul5b, mul5a) passed independent review: no wrong answers, every score 3 or more (`docs/v2-gallery/reviews/math-g4c-rev3.json`).
 - MATH-G3-FIX re-review: 15 of 16 fixed lessons pass (`math-g3-fix-rev3.json`); div1 waits on one 9-word line. `audit.py` now reads a review file that lists "supersedes" after the files it replaces.
+- **BLEND passed review (2026-12-16, re-review by seat 2L):** every core lesson now ends with its game half: the real game where its level is ready (Builders' Yard place value, Sky Bridges times and divide, Switch Yard Grammar 2), "Coming soon" with the game's picture where not, and no game can trap a boy.
+- **Waits:** Snowline's "Back to the lesson" (seat 1G) before the Grade 2 spelling lessons open it; a game for 19 built math lessons and a row in program.json for 5 of them (seat 2L, request in math.md).
