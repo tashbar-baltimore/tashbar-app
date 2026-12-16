@@ -12,15 +12,16 @@ Session: session_01RmCu9o2AUsN3KcDJWCEzwr, took 2L0 2026-12-16 (PROMPT-V4; was R
 - Game halves: add facts → The Sky Bridges chapter 1 (MATH.OPS.L02.01 / .02; ready). Counting and tens → The Builders' Yard shows "Coming soon" (it has no Level 1 rungs). Orchard Hill (unit1) would fit tens lessons as a half once it takes `?skill=` and posts 'half-done' (a game seat's job, not this seat's).
 - Pictures: the Level 1 cast and story art from `art/` (Shmuli and Eli's snack stand, farm, bakery; g1-*-bg world backdrops). `v2/app/g1-math/art/` files are not in the library, so lessons do not use them.
 
-## Batch L1-MATH-A (5 lessons, building)
-1. `g1-math/add1` Add with counters (MATH.OPS.L02.01) — built, plays to Done at 1366 and 390 (0 fails); self-checked against MISTAKES (fixed: match decoys, oops longest).
-2. `g1-math/addsub` Add and take away within 10, mixed — next.
-3. `g1-math/count20` Count to 20.
-4. `g1-math/tens1` Count by tens to 100.
-5. `g1-math/tens2` Tens and ones: ten bars.
+## Batch L1-MATH-A (5 lessons): in the review queue (LANES.md), 2026-12-16
+1. `g1-math/add1` Add with counters (MATH.OPS.L02.01, Sky Bridges). Snack stand.
+2. `g1-math/addsub` Add or take away within 10 (MATH.OPS.L02.02, Sky Bridges). Zeidy's farm; he reads the sign.
+3. `g1-math/count20` Count to 20 (MATH.NUM.L02.01, Builders' Yard "Coming soon"). Sukkah paper chain; two ten frames; big: count 5 chains, then hang them in order.
+4. `g1-math/tens1` Count by tens to 100 (MATH.NUM.L02.01). Abba's bakery, trays of 10 (`G1M.trays`, the work mat with only the tray bin).
+5. `g1-math/tens2` Tens and ones (MATH.PV.L02.01). Zeidy's figs; work mat trays + ones; one order starts with 12 loose figs (trade).
+All five: Done at 1366 (3 stars) and 390 with misses (0 fails); audit: every rule but the independent review; MISTAKES walked (new 3f: check's first item never the kind the mixed review ends with).
 
 ## Exact next step
-Write `g1-math/addsub.js` + `.html` (take away with tenf '-', then a mix where he reads the sign), add it to LESSONS in `v2/tests/g2-math-pv.js` (product 5), play `G2ONLY=g1-math/addsub`, look at the screens, then the next lesson. When all 5 are done: audit.py + mk.py, the MISTAKES walk, a queue row L1-MATH-A in LANES.md.
+While L1-MATH-A waits (at most one batch waiting): review the oldest open batch in the LANES.md queue that is not mine (PROMPT-V4 section 3; write `docs/v2-gallery/reviews/<batch>-2l0.json`). When L1-MATH-A's review comes back: fix every note, ask for a re-review. Then batch L1-MATH-B from program.json Math grade "1" in order: "Fill in the tens and ones", "Two-digit numbers in expanded form (40 + 7)", "Add whole tens and ones (30 + 6)", "Doubles and doubles + 1", "Place value of a digit" (same pattern: `g1-math/<id>.js` + `.html`, add to LESSONS in `v2/tests/g2-math-pv.js`, half.js line if the game has the rung, program.json lesson + code).
 
 ## How to run the checks
 `G2SHOTS=<dir> STDAUDIT=<file> G2ONLY=g1-math/add1 node docs/v2-gallery/reviews/tools/rev3-runner.js v2/tests/g2-math-pv.js`; `node v2/tests/half.js`; `python3 docs/v2-all/program/audit.py <STDAUDIT file>`; `python3 docs/v2-all/program/mk.py`.
