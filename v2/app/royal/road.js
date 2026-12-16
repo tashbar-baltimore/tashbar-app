@@ -23,10 +23,13 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const dirty=()=>{ dirtyN=Math.max(dirtyN,3); };
  /* ---------- pictures ---------- */
  const loadImg=src=>new Promise(res=>{ const im=new Image(); im.decoding='async'; im.onload=()=>res(im); im.onerror=()=>res(null); im.src=PICS+src+'.webp'; });
+ const LATER=[]; let laterGo=false; const flushLater=()=>{ if(laterGo) return; laterGo=true; LATER.splice(0).forEach(f=>f()); };   /* pictures not needed for the first screen load once he is on the road (fast on Chromebooks) */
+ setTimeout(flushLater,12000);
  function picTex(names,opts){ opts=opts||{}; const c=document.createElement('canvas'); c.width=c.height=4; if(opts.fill){ const x0=c.getContext('2d'); x0.fillStyle=opts.fill; x0.fillRect(0,0,4,4); } const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4;
-  Promise.all(names.map(loadImg)).then(ims=>{ if(ims.some(i=>!i)) return; const w=ims.reduce((a,i)=>a+i.naturalWidth,0), h=ims[0].naturalHeight, k0=opts.crop?opts.crop[0]:0, k1=opts.crop?opts.crop[1]:1, s=Math.min(1,(opts.max||4096)/(w*(k1-k0)));
+  const go=()=>Promise.all(names.map(loadImg)).then(ims=>{ if(ims.some(i=>!i)) return; const w=ims.reduce((a,i)=>a+i.naturalWidth,0), h=ims[0].naturalHeight, k0=opts.crop?opts.crop[0]:0, k1=opts.crop?opts.crop[1]:1, s=Math.min(1,(opts.max||4096)/(w*(k1-k0)));
    c.width=Math.round(w*s*(k1-k0)); c.height=Math.round(h*s); const x=c.getContext('2d'); let at=-k0*w*s; ims.forEach(i=>{ const iw=i.naturalWidth*s; x.drawImage(i,at,0,iw,c.height); at+=iw; });
-   if(opts.draw) opts.draw(x,c); t.dispose(); t.needsUpdate=true; if(opts.onload) opts.onload(c); dirty(); }); return t; }
+   if(opts.draw) opts.draw(x,c); t.dispose(); t.needsUpdate=true; if(opts.onload) opts.onload(c); dirty(); });
+  if(opts.later&&!laterGo) LATER.push(go); else go(); return t; }
  const slices=(b,n)=>Array.from({length:n},(_,i)=>b+'-'+(i+1));
  function canvasTex(w,h,draw,rep){ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),c); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; if(rep){ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rep[0],rep[1]); } return t; }
  const glowTex=canvasTex(128,128,(x)=>{ const g=x.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,'rgba(255,250,225,1)'); g.addColorStop(.35,'rgba(255,226,140,.55)'); g.addColorStop(1,'rgba(255,210,120,0)'); x.fillStyle=g; x.fillRect(0,0,128,128); });
@@ -154,7 +157,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   if(document.fonts&&document.fonts.load) document.fonts.load('700 80px Cinzel').then(()=>m.userData.set(m.userData.text)).catch(()=>{});
   return m; }
  const ROOM={map:'world-r-room-arena',library:'world-r-room-library','@today':'world-r-room-today',bank:'world-r-room-money',profile:'world-r-room-me'};
- function roomTex(n,aspect){ const t=picTex([n],{max:1100}); const k=Math.min(1,aspect/1.5); t.repeat.set(k,1); t.offset.set((1-k)/2,0); return t; }
+ function roomTex(n,aspect){ const t=picTex([n],{max:1100,later:true}); const k=Math.min(1,aspect/1.5); t.repeat.set(k,1); t.offset.set((1-k)/2,0); return t; }
  const doors={}, HNAME={};
  /* ---------- the door names, cut into the marble frieze over each door (HoS 2026-12-13: not "a sign hanging above it"; "carved in the stone").
     The navy key-pattern panel over each door (measured in px of the 4000x2000 world-r-gate) becomes polished marble with the name cut in and
@@ -280,7 +283,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   r.leaves.forEach(L=>{ L.m.visible=on; L.m.material.opacity=on?1:0; const a=o*1.42; L.piv.rotation.y=L.sd*a; const sh=.62+.38*Math.cos(a*.8); L.m.material.color.setRGB(sh,sh*.96,sh*.9); }); }   /* the leaves swing out on their hinges, like real palace doors */
  const WING={staff:{pic:'world-r2-hq',side:1,H:1554,door:[1028,1170,1456],dw:254,name:'HEADQUARTERS',sign:1062},parent:{pic:'world-r2-clubhouse',side:-1,H:1495,door:[1025,1170,1394],dw:212,name:'PARENT CLUBHOUSE',sign:1050}}, BW=26;
  Object.values(WING).forEach(w=>{ const BH=BW*w.H/2048, g=new THREE.Group(); g.position.set(w.side*WX,0,WZ); g.rotation.y=-w.side*Math.PI/2; scene.add(g);
-  const m=new THREE.Mesh(new THREE.PlaneGeometry(BW,BH),new THREE.MeshBasicMaterial({map:picTex(slices(w.pic,2),{max:4096,onload:c=>doorLeaves(w,c)}),transparent:true,alphaTest:.35,toneMapped:false})); m.position.y=BH/2; g.add(m);
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(BW,BH),new THREE.MeshBasicMaterial({map:picTex(slices(w.pic,2),{max:4096,later:true,onload:c=>doorLeaves(w,c)}),transparent:true,alphaTest:.35,toneMapped:false})); m.position.y=BH/2; g.add(m);
   const u=(w.door[0]/2048-.5)*BW, v=(1-(w.door[1]+w.door[2])/2/w.H)*BH; w.dh=(w.door[2]-w.door[1])/w.H*BH;
   w.P=new THREE.Vector3(u,v,0).applyEuler(g.rotation).add(g.position); w.N=new THREE.Vector3(-w.side,0,0); w.BH=BH; w.ww=w.dw/2048*BW;
   /* the door opens (HoS 2026-12-16: "walk all the way into the door, and the door ... open"): two leaves cut from the picture swing in on their
@@ -326,14 +329,14 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const sunL=new THREE.DirectionalLight(0xFFF1D6,2.3); sunL.position.set(-24,34,22); sunL.target.position.set(0,0,GZ+8); scene.add(sunL); scene.add(sunL.target);
  if(!lite){ sunL.castShadow=true; sunL.shadow.mapSize.set(2048,2048); const sc=sunL.shadow.camera; sc.left=-34; sc.right=34; sc.top=34; sc.bottom=-34; sc.near=1; sc.far=120; sunL.shadow.bias=-.0004; sunL.shadow.normalBias=.03; }
  /* ---------- the boy: Ari, painted (dash-run-ari 10 frames) ---------- */
- const sheet=(names,n)=>{ const t=picTex(names,{max:4096}); t.repeat.set(1/n,1); t.anisotropy=1; return {t,n}; };
- const RUN=sheet(slices('dash-run-ari',2),10);
+ const sheet=(names,n,later)=>{ const t=picTex(names,{max:4096,later}); t.repeat.set(1/n,1); t.anisotropy=1; return {t,n}; };
+ const RUN=sheet(slices('dash-run-ari',2),10,true);
  const RUN_H=[148,301,293], MOV_H=[203,301,277];
  /* Ari walking, standing, opening the doors (world-ari-walk 8 frames, world-ari-stand 4, world-ari-door 4; frames 256x450, feet on the bottom) */
  const WALK=sheet(slices('world-r-ari-walk',2),8), STAND=sheet(['world-r-ari-stand'],4), PUSH=sheet(['world-r-ari-door'],4), ARI_H=[256,471,460];
  const BOY_H=1.9;
  /* staff and parents: a grown-up walks instead of Ari (picture order 11: world-r-adult-walk 8 frames 256x496, world-r-adult-stand 4 frames 256x498; [w, frame h, figure h, height]) */
- const AWALK=sheet(slices('world-r-adult-walk',2),8), ASTAND=sheet(['world-r-adult-stand'],4), AW_H=[256,496,482,2.45], AS_H=[256,498,486,2.45];
+ const AWALK=sheet(slices('world-r-adult-walk',2),8,true), ASTAND=sheet(['world-r-adult-stand'],4,true), AW_H=[256,496,482,2.45], AS_H=[256,498,486,2.45];
  const WK=()=>B.role?[AWALK,AW_H]:[WALK,ARI_H], ST=()=>B.role?[ASTAND,AS_H]:[STAND,ARI_H];
  const boyMat=new THREE.MeshBasicMaterial({map:RUN.t,transparent:true,alphaTest:.45,depthWrite:true,fog:false});
  const boy=new THREE.Mesh(new THREE.PlaneGeometry(1,1),boyMat); boy.geometry.translate(0,.5,0); scene.add(boy);
@@ -400,7 +403,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   else if(kind==='done'){ [784,988,1175,1568].forEach((f,i)=>tone(f,i*.07,1.3,.035)); }
   else if(kind==='bad'){ tone(233,0,.28,.05,'triangle'); tone(220,.14,.32,.05,'triangle'); } }catch(e){} }
  function press(d){ const c=coins.find(c=>c.d===d); if(!c) return; lastCoin=c; c.p=1; if(d!=='back') c.spin=1; snd('clink'); dirty(); }
- function codeIn(n,state){ if(codeDone&&state!=='done') return;
+ function codeIn(n,state){ flushLater(); if(codeDone&&state!=='done') return;
   if(state==='bad'){ if(flies.length){ badPend=true; return; } fireBad(); return; }
   if(badPend||badT>0){ afterBad=n; return; }
   const want=lit+flies.length;
@@ -439,7 +442,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  let snap=true;
   function wait(){ coverA=1; zoomK=0; doorOpen=0; B.role=null; B.mode='gate'; B.ph='stand'; B.t=0; B.z=REST+FAR; B.x=0; B.speed=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=0; }); flash=0; snap=true; dropSparks(); lit=0; badT=0; badPend=false; afterBad=null; codeDone=false; coinsGone=false; unlockFx=0; coinG.visible=false; codeLights(0,''); dirty(); }
  function enter(){ if(B.role){ B.x=WING[B.role].side*WSTART; B.z=WZ; } if(B.mode!=='gate'||reduce){ dropSparks(); codeLights(4,'done'); codeDone=true; coverA=0; snap=true; arrive(); return; } B.mode='enter'; B.ph='unlock'; B.ut=0; B.pt=0; B.t=0; B.speed=0; dirty(); }
- function arrive(){ if(B.role){ B.mode='wing'; B.ph='walk'; B.t=0; B.wd=0; B.speed=0; B.x=WING[B.role].side*WSTART; B.z=WZ; B.hx=WING[B.role].side; B.hz=0; B.cb=null; delete WPATH[B.role]; if(B.camIn) snap=true; B.camIn=false; dirty(); return; }
+ function arrive(){ setTimeout(flushLater,1500); if(B.role){ B.mode='wing'; B.ph='walk'; B.t=0; B.wd=0; B.speed=0; B.x=WING[B.role].side*WSTART; B.z=WZ; B.hx=WING[B.role].side; B.hz=0; B.cb=null; delete WPATH[B.role]; if(B.camIn) snap=true; B.camIn=false; dirty(); return; }
   B.mode='arrive'; B.t=0; B.z=REST+(reduce?0:9); B.speed=0; B.x=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=reduce?0:o.open; }); flash=0; dirty(); }
  function runTo(id,cb){ const o=doors[id]; if(!o){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='run'; B.ph='walk'; B.t=0; B.target=o; B.cb=cb; B.speed=1.2; dirty(); }
  let hot=null;

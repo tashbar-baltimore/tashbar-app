@@ -33,3 +33,16 @@ A lesson page works on its own. If it wants the boy's sign-in or to say it is do
 - lesson sends `{tl2: 'done', right, of, passed}` when he finishes; the player closes it and shows his score.
 - lesson sends `{tl2: 'close'}` to close without finishing.
 The player answers only its own lesson frame, and only messages from the same site.
+
+## Games come in the same way (HoS 2026-12-16: "start getting ready to start absorbing curriculum ... and games")
+- A game is a row with `"subject": "Games"` (it shows in the Games room of My Learning) or the subject it teaches (a math game in Math). Add `"kind": "game"` so the list can tell them apart later.
+- It speaks the same three messages (`ready`, `done`, `close`). Money is never set by a game page: only the server pays (1.0 rule: `src/GameCore.js`, 10 cents a right answer, at most $25 a day).
+- Before its row is added: it plays on a Chromebook at 1366x768 and on a phone, with every picture in (`art/`), and an approver has played it.
+
+## Fast on Chromebooks (binding on everything that comes in)
+- Each lesson or game page loads its own files only when it opens (the player is a frame), so nothing it carries slows the Royal Road.
+- Pictures are webp, at most 200 KB and 1100 px wide (art rules); no video autoplay; no library from another website (copy it into the folder).
+- Under 1.5 MB for the first screen of a lesson or game; check with the browser's network panel at "Fast 4G".
+
+## Waiting on 1.0 (not a 2.0 change)
+- Give Work (staff) gives 1.0 lessons today. To give an approved 2.0 lesson to a boy, the server must accept its id in `libApply` (a small 1.0 pull request). Until then, approved 2.0 lessons reach every boy of their grade in My Learning.
