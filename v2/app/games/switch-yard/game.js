@@ -301,6 +301,9 @@
     [].forEach.call(document.querySelectorAll('.sw-line'), function (b) { b.onclick = function () { intro(b.getAttribute('data-lv')); }; });
   }
 
+  /* the platforms' goals (1.0's PLAT): every line fills its trains; some platforms add a goal of their own */
+  var GOAL = { p2: { text: 'Green signal: 5 right in a row.', streak: 5, done: 'Green signal!' }, p3: { text: 'Heavy freight: 8 right in a row.', streak: 8, done: 'Heavy freight on time!' },
+    p4: { text: 'Twin cars: the same word can come back with a new job.' }, p5: { text: 'Empty siding: win back every car you missed.' } };
   /* ---------- 3. before a line: How to do it (the lesson's steps and one worked car) ---------- */
   function intro(lv) {
     var l = B.level(lv), h = B.howTo(lv); R = null; armed = false; $('#card').hidden = true;
@@ -308,7 +311,7 @@
     var levs = B.PAIR[l.op] ? '' : '<div class="sw-tracks">' + B.tracks[l.op].map(function (t) { return '<span style="--c:' + (B.colors[t] || '#2f6fd0') + '">' + esc(B.label(t)) + '</span>'; }).join('') + '</div>';
     ui.innerHTML = '<div class="sw-panel sw-intro"><small>' + esc(chName(l.ch)) + '</small><h1>' + esc(l.name) + '</h1>' + levs +
       '<ol class="sw-steps">' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
-      '<p class="sw-ex"><b>Example:</b> ' + esc(h.example) + '</p>' + go('Start the line') + '</div>';
+      '<p class="sw-ex"><b>Example:</b> ' + esc(h.example) + '</p>' + (GOAL[l.ch] ? '<p class="sw-goal">' + esc(GOAL[l.ch].text) + '</p>' : '') + go('Start the line') + '</div>';
     speak(l.name + '. ' + h.steps.join(' '));
     $('#go').onclick = function () { start(lv); };
   }
@@ -349,9 +352,9 @@
     if (!R) return;
     if (!R.queue.length) return finish();
     var c = R.queue.shift(), it = B.item(c.lv, c.i);
-    cur = { lv: c.lv, i: c.i, it: it, again: !!c.again, review: !!c.review, missed: false }; seq++; S.item(); if (cur.again) S.paid = true;
+    cur = { lv: c.lv, i: c.i, it: it, again: !!c.again, review: !!c.review, twin: !!c.twin, missed: false }; seq++; S.item(); if (cur.again) S.paid = true;
     R.shown++; if (!cur.again) R.fresh++;
-    var tag = cur.again ? 'This car is back' : cur.review ? 'Review car: ' + B.level(c.lv).name : '';
+    var tag = cur.again ? 'This car is back' : cur.twin ? 'Twin car: the same word, a new sentence' : cur.review ? 'Review car: ' + B.level(c.lv).name : '';
     $('#card').innerHTML = (tag ? '<div class="sw-tag">' + esc(tag) + '</div>' : '') + cardHtml(it) + '<div class="sw-ask">' + esc(it.ask) + '</div>';
     levers(false);
     speak(it.say + ' ' + it.ask);
@@ -381,6 +384,14 @@
     if (j.ok) {
       var firstTry = !cur.again && !cur.missed; if (firstTry) R.first++;
       R.streak++; R.best = Math.max(R.best, R.streak); W.streak(R.streak);
+      var g = GOAL[B.level(R.lv).ch]; if (g && g.streak && R.streak === g.streak) setTimeout(function () { S.banner('<b>' + esc(g.done) + '</b>'); }, 700);
+      /* THE JUNCTION'S TWIN CARS (1.0, chapter p4): after a right car, about half the time the same word comes next in another sentence, with another job */
+      var lvl = B.level(it.lv);
+      if (/^J/.test(lvl.id) && lvl.ch === 'p4' && !cur.again && !cur.twin && Math.random() < 0.5) {
+        var w0 = (it.word || '').toLowerCase(), sib = [];
+        for (var si = 0; si < lvl.count; si++) { var o = B.item(it.lv, si); if (!R.used[it.lv + '#' + si] && (o.word || '').toLowerCase() === w0 && B.judge(it.lv, si, '').right !== right) sib.push(si); }
+        if (sib.length) { var tw = sib[Math.floor(Math.random() * sib.length)]; R.used[it.lv + '#' + tw] = 1; R.queue.unshift({ lv: it.lv, i: tw, twin: true }); }
+      }
       S.right(document.querySelector('.sw-lv[data-k="' + k + '"]') || btn);
       var rt = revealText(it, right);
       $('#card').innerHTML = cardHtml(it, rt || null) + '<div class="sw-why ok">' + esc(rv.why) + '</div>';
