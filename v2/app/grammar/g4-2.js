@@ -83,7 +83,7 @@ GRU({
       B('The stars came out.', 'Add a sentence about the night.', 'It has a subject (the stars or the moon) and a predicate (came out).', ['moon', '?'], { to: '*', show: '<p class="spsent">Use both parts: who or what, and what it did.</p>' })
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda answered this. What went wrong?', wrote: 'The simple subject of <b>The big gray rock kept us dry.</b> Yehuda said: <b>gray</b>.',
-    opts: ['Gray is right.', 'Gray tells about the rock. The main word is rock.', 'The simple subject is kept.'], right: 1,
+    opts: ['Gray is right, because it is the first word that tells about the rock.', 'Gray tells about the rock. The main word is rock.', 'The simple subject is kept.'], right: 1,
     why: 'What kept us dry? The <b>rock</b>. Big and gray just tell about it.', pay: 'Rock!',
     fix: P('What is the simple subject?', '<b>The big gray rock kept us dry.</b>', ['gray', 'rock', 'dry'], 1, 'What kept us dry? The <b>rock</b>.') },
   mixed: [
