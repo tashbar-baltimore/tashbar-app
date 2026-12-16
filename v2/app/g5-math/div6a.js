@@ -17,14 +17,17 @@
         why: 'Take a 0 off each: ' + F(a / 10) + ' ÷ ' + t + ' = <b>' + F(a / b) + '</b>. Check: ' + b + ' × ' + F(a / b) + ' = ' + F(a) + '.' }; },
     /* how many b's fit? a 1-digit answer, with a remainder */
     fit: function () { var b = b2(), q = R(2, 9), r = R(0, b - 1), a = b * q + r, right = String(q);
-      return G4.shuf({ kind: 'pick', say: 'How many ' + b + 's fit in ' + a + '?', show: B(a + ' ÷ ' + b), opts: [right, String(q + 1), String(q - 1)], right: 0, n: right, short: b + 's in ' + a,
+      return G4.shuf({ kind: 'pick', say: 'How many ' + b + 's fit in ' + a + '?', show: B(a + ' ÷ ' + b), opts: G4.near3(q, 1).map(String), right: 0, n: right, short: b + 's in ' + a,
         why: b + ' × ' + q + ' = ' + b * q + '. ' + b + ' × ' + (q + 1) + ' = ' + b * (q + 1) + ' is more than ' + a + '. So <b>' + q + '</b>.' }); },
     /* the guess was off: too big or too small? */
-    off: function () { for (;;) { var b = b2(), q = R(3, 8), r = R(0, b - 1), a = b * q + r, big = R(0, 1), g = big ? q + 1 : q - 1;
-      if (g < 1) continue; var right = big ? 'Too big: ' + b + ' × ' + g + ' is more than ' + a : 'Too small: ' + (a - b * g) + ' left is ' + b + ' or more';
-      var wrong = big ? 'Too small: ' + (a - b * (g - 1)) + ' left' : 'Too big: ' + b + ' × ' + g + ' is more than ' + a;
-      return { kind: 'pick', keep: true, say: 'He tried ' + g + ' for ' + a + ' ÷ ' + b + '. Is it right?', show: B(a + ' ÷ ' + b + ': try ' + g), opts: big ? [right, wrong, 'Just right'] : [wrong, right, 'Just right'], right: big ? 0 : 1, n: big ? 'too big' : 'too small', short: g + ' for ' + a + ' ÷ ' + b,
-        why: big ? b + ' × ' + g + ' = ' + b * g + ', more than ' + a + ': <b>too big</b>. Try ' + q + '.' : a + ' − ' + b * g + ' = ' + (a - b * g) + ', and ' + b + ' still fits: <b>too small</b>. Try ' + q + '.' }; } },
+    off: function () { for (;;) { var b = b2(), q = R(3, 8), r = R(0, b - 1), a = b * q + r, c = R(0, 2), g = c === 0 ? q + 1 : c === 1 ? q - 1 : q;   /* sometimes just right (MATH-G6-FIX) */
+      if (g < 1) continue;
+      var opts = ['Too big: ' + b + ' × ' + g + ' is more than ' + a, 'Too small: ' + (a - b * g) + ' left is ' + b + ' or more', 'Just right'];
+      if (c === 0) opts[1] = 'Too small: ' + (a - b * (g - 1)) + ' left';
+      var why = c === 0 ? b + ' × ' + g + ' = ' + b * g + ', more than ' + a + ': <b>too big</b>. Try ' + q + '.'
+        : c === 1 ? a + ' − ' + b * g + ' = ' + (a - b * g) + ', and ' + b + ' still fits: <b>too small</b>. Try ' + q + '.'
+        : b + ' × ' + g + ' = ' + b * g + '. ' + a + ' − ' + b * g + ' = ' + r + ', less than ' + b + ': <b>just right</b>.';
+      return { kind: 'pick', keep: true, say: 'He tried ' + g + ' for ' + a + ' ÷ ' + b + '. Is it right?', show: B(a + ' ÷ ' + b + ': try ' + g), opts: opts, right: c, n: ['too big', 'too small', 'just right'][c], short: g + ' for ' + a + ' ÷ ' + b, why: why }; } },
     qr2: function () { var b = b2(), q = R(2, 9), r = R(1, b - 1), a = b * q + r; return { kind: 'qr', a: a, b: b, q: q, r: r, n: q + ' R ' + r, say: 'Divide ' + a + ' ÷ ' + b + '. What is left?', short: a + ' ÷ ' + b,
       why: b + ' × ' + q + ' = ' + b * q + '. ' + r + ' left: <b>' + q + ' R ' + r + '</b>.' }; },
     long: function () { var b = b2(), q = R(2, 9), a = b * q + R(0, b - 1); return ld(a, b); }

@@ -20,12 +20,12 @@
     worth: function (len) { len = len || R(9, 10); for (;;) { var s = String(spread(len)), i = R(0, len - 7); if (s[i] === '0') continue;
       var d = +s[i], p = len - 1 - i, v = d * Math.pow(10, p), str = F(+s), map = [], c = 0; for (var q = 0; q < str.length; q++) if (str[q] !== ',') map[c++] = q;
       var shown = str.split('').map(function (ch, k) { return k === map[i] ? '<span style="color:#e0452b">' + ch + '</span>' : ch; }).join('');
-      return G4.shuf({ kind: 'pick', say: 'What is the red ' + d + ' worth?', show: B(shown), opts: [F(v), F(v / 10), F(v * 10)], right: 0, n: F(v), short: 'the ' + d + ' in ' + str,
+      return G4.shuf({ kind: 'pick', say: 'What is the red ' + d + ' worth?', show: B(shown), opts: G4.tens3(v, F), right: 0, n: F(v), short: 'the ' + d + ' in ' + str,
         why: 'The red ' + d + ' is in the ' + PV.PLACES10[10 - len + i] + ' place: <b>' + F(v) + '</b>.' }); } },
     pow: function (k) { k = k || R(2, 9); var n = Math.pow(10, k); return { kind: 'pad', n: n, max: 10, say: 'Write ' + P(k) + ' as a number.', show: Q(P(k) + ' = ?'), short: P(k),
       why: P(k) + ' is ' + k + ' tens multiplied: a 1 and ' + k + ' zeros. <b>' + F(n) + '</b>.' }; },
     zeros: function () { var k = R(3, 9), n = Math.pow(10, k), right = P(k);
-      return G4.shuf({ kind: 'pick', say: 'Which is the same as ' + F(n) + '?', show: B(F(n)), opts: [right, P(k - 1), P(k + 1)], right: 0, n: right, short: F(n) + ' as a power',
+      return G4.shuf({ kind: 'pick', say: 'Which is the same as ' + F(n) + '?', show: B(F(n)), opts: G4.near3(k, 2).map(P), right: 0, n: right, short: F(n) + ' as a power',
         why: F(n) + ' has ' + k + ' zeros, so it is <b>' + right + '</b>.' }); },
     mul: function () { var a = PV.pick([R(2, 9), R(12, 99), R(101, 999)]), k = R(2, 6), n = a * Math.pow(10, k); while (n >= 1e10) { k--; n = a * Math.pow(10, k); }
       return { kind: 'pad', n: n, max: 10, say: 'What is ' + F(a) + ' × ' + P(k) + '?', show: Q(F(a) + ' × ' + P(k) + ' = ?'), short: F(a) + ' × ' + P(k),

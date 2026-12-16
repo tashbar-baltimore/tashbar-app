@@ -12,6 +12,16 @@
     mark();
   };
   G4.shuf = function (it) { var o = it.opts.map(function (x, i) { return [x, i]; }).sort(function () { return Math.random() - .5; }); it.right = o.map(function (x) { return x[1]; }).indexOf(it.right); it.opts = o.map(function (x) { return x[0]; }); return it; };
+  /* G4.tens3(v, show, max): the right number and two decoys a place away (÷ 10, × 10, × 100 ...), with the right one at random the smallest,
+     the middle or the biggest of the three, so he cannot pick the middle by habit (MISTAKES 3e). Decoys are whole and at most max. */
+  G4.tens3 = function (v, show, max) { max = max || 1e10;
+    var ways = [[v / 10, v * 10]];
+    if (v * 100 <= max) ways.push([v * 10, v * 100]);
+    if (v % 100 === 0 && v / 100 >= 1) ways.push([v / 10, v / 100]);
+    var w = ways[Math.floor(Math.random() * ways.length)]; return [show(v), show(w[0]), show(w[1])]; };
+  /* G4.near3(q, lo): q and two neighbours, q at random the smallest, middle or biggest (never below lo) */
+  G4.near3 = function (q, lo) { lo = lo == null ? 1 : lo; var ways = [[q - 1, q + 1], [q + 1, q + 2]]; if (q - 2 >= lo) ways.push([q - 1, q - 2]);
+    ways = ways.filter(function (w) { return w[0] >= lo && w[1] >= lo; }); var w = ways[Math.floor(Math.random() * ways.length)]; return [q, w[0], w[1]]; };
   G4.mixed = function (sc, items) {
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
     one();
