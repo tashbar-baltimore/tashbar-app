@@ -8,9 +8,9 @@ id: 'g4-ws14', skill: 'I can spell plurals: s, es and ies.', builds: 'Unit 10: s
 say: { hobbies: 'hobby: change y to i, add es', enemies: 'enemy: change y to i, add es', babies: 'baby: change y to i, add es', supplies: 'supply: change y to i, add es',
  dresses: 'dress + es', boxes: 'box + es', benches: 'bench + es', wishes: 'wish + es', mistakes: 'mistake + s', engines: 'engine + s' },
 groups: [
- { bin: 'just s', tap: 'just s added', words: ['clams', 'mints', 'parents', 'mistakes', 'engines'] },
- { bin: 'just es', tap: 'just es added', words: ['dresses', 'boxes', 'benches', 'wishes'] },
- { bin: 'y to i, add es', tap: 'y changed to i', words: ['hobbies', 'enemies', 'babies', 'supplies'] }
+ { blank: 's$', bin: 'just s', tap: 'just s added', words: ['clams', 'mints', 'parents', 'mistakes', 'engines'] },
+ { blank: 'es$', bin: 'just es', tap: 'just es added', words: ['dresses', 'boxes', 'benches', 'wishes'] },
+ { blank: 'ies$', bin: 'y to i, add es', tap: 'y changed to i', words: ['hobbies', 'enemies', 'babies', 'supplies'] }
 ],
 SENT: {
  clams: 'The ___ hid in their shells.', mints: 'Zeidy keeps ___ in his pocket.', parents: 'My ___ came to the school play.', mistakes: 'Fix your ___ and try again.', engines: 'The fire ___ raced down the street.',
