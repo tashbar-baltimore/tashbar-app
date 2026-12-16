@@ -4,12 +4,12 @@
    New rule: a closed syllable ends with a consonant, so its vowel is most often short. With two consonants in the middle, split between them:
    sum · mer, blan · ket. Hear only one sound in the middle? It is often a double letter (summer). Builds on: Unit 16 (doubling). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws21', skill: 'I can spell words with closed syllables.', teams: 'ow|er|ck',
+id: 'g4-ws21', skill: 'I can spell words with closed syllables.', builds: 'Unit 16: doubling before ed and ing', teams: 'ow|er|ck',
 say: { skipping: 'skip · ping', until: 'un · til', button: 'but · ton', rabbit: 'rab · bit', foggy: 'fog · gy', planner: 'plan · ner', summer: 'sum · mer', traffic: 'traf · fic', blossom: 'blos · som', fossil: 'fos · sil', swallow: 'swal · low',
  blanket: 'blan · ket', plastic: 'plas · tic', welcome: 'wel · come', napkin: 'nap · kin', basket: 'bas · ket' },
 groups: [
- { bin: 'double letter', tap: 'a double letter', words: ['foggy', 'planner', 'summer', 'traffic', 'blossom', 'fossil', 'swallow'] },
- { bin: 'two different', tap: 'no double letter', words: ['blanket', 'plastic', 'welcome', 'napkin', 'basket'] }
+ { blank: '([b-df-hj-np-tv-z])\\1', bin: 'double letter', tap: 'a double letter', words: ['foggy', 'planner', 'summer', 'traffic', 'blossom', 'fossil', 'swallow'] },
+ { blank: '(?<=[aeiou])[^aeiou]{2}(?=[aeiou])', bin: 'two different', tap: 'no double letter', words: ['blanket', 'plastic', 'welcome', 'napkin', 'basket'] }
 ],
 SENT: {
  foggy: 'It was too ___ to see the road.', planner: 'I write my homework in my ___.', summer: 'We go to camp in the ___.', traffic: 'The bus was stuck in ___.', blossom: 'The apple trees ___ in spring.', fossil: 'We found a shell ___ in the rock.', swallow: 'Chew your food before you ___.',
@@ -19,10 +19,10 @@ CLUE: { fossil: 'a shape of a long-ago animal in stone', traffic: 'many cars on 
 RHY: [ ['drummer', ['summer', 'plumber'], ['swimmer', 'basket']], ['soggy', ['foggy', 'froggy'], ['saggy', 'napkin']], ['scanner', ['planner', 'manner'], ['sooner', 'fossil']], ['hollow', ['swallow', 'follow'], ['hallway', 'plastic']], ['fantastic', ['plastic', 'elastic'], ['fanatic', 'basket']] ],
 warm: [ ['caught', 'Eli caught the ball.'], ['small', 'A mouse is small.'] ],
 review: [ ['skipping', 'We went skipping.'], ['enjoy', 'I enjoy learning.'] ],
-heart: [ ['until', 'Wait until I come.'], ['button', 'Push the button.'], ['rabbit', 'A rabbit hopped by.'] ],
+heart: [ ['busy', 'The shop is busy.'], ['been', 'I have been there.'], ['does', 'He does his work.'] ],
 sortSay: 'Sort by the middle letters.', sortHint: 'Clap it. One sound or two in the middle?',
 hook: { label: 'Spring', title: 'The trees <em>blossom</em> after a cold winter.', pic: '/pics/blossoming-tree-on-hill.webp', alt: 'A tree covered with pale pink flowers on a green hill',
- lines: ['Summer is coming soon!', 'blos · som. sum · mer. Clap each part.', 'Short vowel, then a double letter: sum · mer.'] },
+ lines: ['Summer is coming soon!', 'blos · som. sum · mer. Clap each part.', 'Here a short vowel, then a double letter: sum · mer.'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We go to camp in the ___.</p>', opts: ['sumer', 'summer'], right: 1, n: 'summer',
  why: 'sum · mer: the first part ends with m. <b>summer</b>.', pay: 'sum · mer!' },
 teach: [

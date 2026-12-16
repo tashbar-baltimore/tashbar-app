@@ -4,12 +4,12 @@
    New rule: /ü/ (moon) is spelled oo, ew, u or ui (mood, stew, tutor, suits). oo can also say /ů/ (book): crook, wood.
    Her unit also names /ū/ (cute); her text copy shows no /ū/ word, so it waits for her full list. Builds on: Unit 5 (long o). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws18', skill: 'I can spell the oo sounds in moon and book.', teams: 'oo|ew|ui|or|th',
+id: 'g4-ws18', skill: 'I can spell the oo sounds in moon and book.', builds: 'Unit 5: long o many ways', teams: 'oo|ew|ui|or|th',
 say: { suit: 's · ui (says /oo/) · t', tutor: 't · u (says /oo/) · t · or', suits: 's · ui (says /oo/) · t · s', crook: 'c · r · oo (as in book) · k', wood: 'w · oo (as in book) · d', good: 'g · oo (as in book) · d', foot: 'f · oo (as in book) · t' },
 groups: [
- { bin: 'oo, like moon', tap: 'oo like moon', words: ['mood', 'food', 'cool', 'tooth'] },
- { bin: 'ew, u, ui', tap: 'ew, u or ui', words: ['stew', 'grew', 'tutor', 'suits'] },
- { bin: 'oo, like book', tap: 'oo like book', words: ['crook', 'wood', 'good', 'foot'] }
+ { blank: 'oo', bin: 'oo, like moon', tap: 'oo like moon', words: ['mood', 'food', 'cool', 'tooth'] },
+ { blank: 'ew|ui|u', bin: 'ew, u, ui', tap: 'ew, u or ui', words: ['stew', 'grew', 'tutor', 'suits'] },
+ { blank: 'oo', bin: 'oo, like book', tap: 'oo like book', words: ['crook', 'wood', 'good', 'foot'] }
 ],
 SENT: {
  mood: 'Zeidy is in a happy ___ today.', food: 'We brought ___ to the sukkah.', cool: 'The fall air is ___.', tooth: 'My front ___ is loose.',
@@ -28,7 +28,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'At the end of a word, /oo/ is often <b>ew</b>: <b>stew</b>.', pay: 'ew at the end!' },
 teach: [
  { label: 'oo', title: 'Watch me spell <em>mood</em>.', parts: ['m', 'oo', 'd'], notes: ['/m/. Write <b>m</b>.', '/oo/ like moon. Write <b>oo</b>.', '/d/. Write <b>d</b>.'], end: 'mood: m, oo, d.' },
- { label: 'ew', title: 'Now <em>stew</em>.', parts: ['s', 't', 'ew'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', '/oo/ at the very end. Write <b>ew</b>.'], end: 'At the end: ew. stew.' },
+ { label: 'ew', title: 'Now <em>stew</em>.', parts: ['s', 't', 'ew'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', '/oo/ at the very end. Here it is <b>ew</b>.'], end: 'ew is often at the end: stew. (too, zoo and blue are other ways.)' },
  { label: 'book oo', title: 'Now <em>crook</em>.', parts: ['c', 'r', 'oo', 'k'], notes: ['/k/. Write <b>c</b>.', '/r/. Write <b>r</b>.', 'A short /oo/, like book. It is still <b>oo</b>.', '/k/. Write <b>k</b>.'], end: 'crook, like book: oo.' }
 ],
 who: { kind: 'who', say: 'How do you spell "suits"? Who’s right?', show: '<p class="spsent">Abba wears dark ___ on Shabbos.</p>',

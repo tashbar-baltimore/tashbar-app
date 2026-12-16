@@ -4,13 +4,13 @@
    New rule: most words add s. Words ending in s, x, ch or sh add es (dresses, boxes). A word ending in a consonant and y changes y to i and adds es (babies).
    Builds on: Unit 10 (suffixes). Engine: ../g2-words/ws-unit.js. */
 WSU({ pics: { badge: null },   /* here a badge is a prize pin, not the police star in PIC */
-id: 'g4-ws14', skill: 'I can spell plurals: s, es and ies.', teams: 'ss|ch|sh|ar|ie',
+id: 'g4-ws14', skill: 'I can spell plurals: s, es and ies.', builds: 'Unit 10: suffixes', teams: 'ss|ch|sh|ar|ie',
 say: { hobbies: 'hobby: change y to i, add es', enemies: 'enemy: change y to i, add es', babies: 'baby: change y to i, add es', supplies: 'supply: change y to i, add es',
  dresses: 'dress + es', boxes: 'box + es', benches: 'bench + es', wishes: 'wish + es', mistakes: 'mistake + s', engines: 'engine + s' },
 groups: [
- { bin: 'just s', tap: 'just s added', words: ['clams', 'mints', 'parents', 'mistakes', 'engines'] },
- { bin: 'just es', tap: 'just es added', words: ['dresses', 'boxes', 'benches', 'wishes'] },
- { bin: 'y to i, add es', tap: 'y changed to i', words: ['hobbies', 'enemies', 'babies', 'supplies'] }
+ { blank: 's$', bin: 'just s', tap: 'just s added', words: ['clams', 'mints', 'parents', 'mistakes', 'engines'] },
+ { blank: 'es$', bin: 'just es', tap: 'just es added', words: ['dresses', 'boxes', 'benches', 'wishes'] },
+ { blank: 'ies$', bin: 'y to i, add es', tap: 'y changed to i', words: ['hobbies', 'enemies', 'babies', 'supplies'] }
 ],
 SENT: {
  clams: 'The ___ hid in their shells.', mints: 'Zeidy keeps ___ in his pocket.', parents: 'My ___ came to the school play.', mistakes: 'Fix your ___ and try again.', engines: 'The fire ___ raced down the street.',

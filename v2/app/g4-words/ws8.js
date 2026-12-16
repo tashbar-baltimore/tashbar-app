@@ -4,11 +4,11 @@
    New rule: three consonants together at the start, and you hear every one: scr, str, spr, spl, shr, thr (sh and th count as one sound).
    Builds on: Unit 7 (digraphs); Grade 2 Unit 10. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws8', skill: 'I can spell three-letter blends.', teams: 'ie|ew|oa|ay',
+id: 'g4-ws8', skill: 'I can spell three-letter blends.', builds: 'Unit 7: digraphs; Level 2 Unit 10: three-letter blends', teams: 'ie|ew|oa|ay',
 groups: [
- { bin: 'scr, str', tap: 'scr or str', words: ['script', 'screw', 'straps', 'strand'] },
- { bin: 'spr, spl', tap: 'spr or spl', words: ['sprang', 'spray', 'splash', 'split'] },
- { bin: 'shr, thr', tap: 'shr or thr', words: ['shred', 'shriek', 'throb', 'throat'] }
+ { blank: 'scr|str', bin: 'scr, str', tap: 'scr or str', words: ['script', 'screw', 'straps', 'strand'] },
+ { blank: 'spr|spl', bin: 'spr, spl', tap: 'spr or spl', words: ['sprang', 'spray', 'splash', 'split'] },
+ { blank: 'shr|thr', bin: 'shr, thr', tap: 'shr or thr', words: ['shred', 'shriek', 'throb', 'throat'] }
 ],
 SENT: {
  script: 'The sofer writes in a neat ___.', screw: 'Turn the ___ to hold the shelf.', straps: 'Pull the ___ of your backpack tight.', strand: 'A ___ of hair fell on his face.',

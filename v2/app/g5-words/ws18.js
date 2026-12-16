@@ -1,19 +1,19 @@
 /* v2/app/g5-words/ws18.js: Grade 5 Word Study, Unit 18 (Homographs). Code WS.G5.U18.
    SOURCE: Mrs. Khaver's Words Book 5, Unit 18: her skill and all 20 words (contest content protest combat permits rebel present insert desert subject minute compact conduct contract refuse conflict research excuse entrance extract); review unusual rewrap dishonest effect affect.
    New rule: a homograph has one spelling but two meanings, often said two ways: PRES-ent (a gift), pre-SENT (to show). The thing (noun) is usually stressed first; the action (verb) second.
-   The spelling never changes, so learn each word once. Sorted by how the word starts. Builds on: Unit 17. Engine: ../g2-words/ws-unit.js. */
+   The spelling never changes, so learn each word once. Sorted by which part is loud for the meaning on the card (review WS-G5-D: not by its letters). Builds on: Unit 17. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws18', skill: 'I can spell homographs: one spelling, two meanings.', teams: 'con|com|pro|per|re|ex|en|in|ar|er|ur|ct|ch',
+id: 'g5-ws18', skill: 'I can spell homographs: one spelling, two meanings.', builds: 'Unit 17: prefixes', teams: 'con|com|pro|per|re|ex|en|in|ar|er|ur|ct|ch',
 say: { contest: 'con · test', content: 'con · tent', combat: 'com · bat', compact: 'com · pact', conduct: 'con · duct', contract: 'con · tract', conflict: 'con · flict',
  protest: 'pro · test', permits: 'per · mits', present: 'pres · ent (s says /z/)', rebel: 'reb · el', refuse: 're · fuse (one meaning is trash!)', research: 're · search',
  excuse: 'ex · cuse', extract: 'ex · tract', entrance: 'en · trance', insert: 'in · sert',
  desert: 'des · ert (one s: sand; dessert, two s’s, is the sweet)', subject: 'sub · ject', minute: 'min · ute (one meaning: tiny)',
  unusual: 'un + usual', rewrap: 're + wrap (silent w)', dishonest: 'dis + honest (silent h)', effect: 'ef · fect (the result: a noun)', affect: 'af · fect (to change something: a verb)', dessert: 'des · sert (two s’s: the sweet)' },
+cue: { contest: 'a game', combat: 'fighting', conduct: 'how you act', contract: 'a deal', conflict: 'a fight', protest: 'a march', present: 'a gift', rebel: 'a fighter', entrance: 'a door', desert: 'sand', subject: 'a topic', minute: '60 seconds',
+ content: 'happy', permits: 'lets', refuse: 'say no', extract: 'pull out', insert: 'put in', excuse: 'to forgive' },
 groups: [
- { bin: 'con or com', tap: 'con or com at the start', tapSay: 'Tap words that start with con or com.', words: ['contest', 'content', 'combat', 'compact', 'conduct', 'contract', 'conflict'] },
- { bin: 'pro, per, pre or re', tap: 'pro, per, pre or re at the start', tapSay: 'Tap words starting pro, per, pre or re.', words: ['protest', 'permits', 'present', 'rebel', 'refuse', 'research'] },
- { bin: 'ex, en, in', tap: 'ex, en or in at the start', tapSay: 'Tap words starting with ex, en or in.', words: ['excuse', 'extract', 'entrance', 'insert'] },
- { bin: 'd, s, m', tap: 'd, s or m at the start', tapSay: 'Tap words starting with d, s or m.', words: ['desert', 'subject', 'minute'] }
+ { bin: 'first part loud: PRES-ent', tap: 'the first part loud', tapSay: 'Tap words with the first part loud.', words: ['contest', 'combat', 'conduct', 'contract', 'conflict', 'protest', 'present', 'rebel', 'entrance', 'desert', 'subject', 'minute'] },
+ { bin: 'last part loud: pre-SENT', tap: 'the last part loud', tapSay: 'Tap words with the last part loud.', words: ['content', 'permits', 'refuse', 'extract', 'insert'] }
 ],
 SENT: {
  contest: 'Yossi won the spelling ___.', content: 'He was ___ with a simple meal.', combat: 'Soldiers train hard for ___ in battle.', compact: 'The tent folds up small and ___.', conduct: 'Rebbi praised his good ___.', contract: 'Both sides signed the ___.', conflict: 'The two boys solved their ___ calmly.',
@@ -22,11 +22,11 @@ SENT: {
  desert: 'Camels can cross the ___.', subject: 'Math is my favorite ___.', minute: 'Wait one ___, please.'
 },
 CLUE: { compact: 'small and packed tight', conduct: 'the way someone behaves', rebel: 'someone who fights against a ruler', extract: 'to pull out', permits: 'allows', conflict: 'a fight or disagreement' },
-RHY: [ ['effect', ['select', 'neglect'], ['insect', 'extract']], ['dessert', ['alert', 'convert'], ['dresser', 'protest']] ],
+RHY: [ ['effect', ['select', 'neglect'], ['insect', 'extract']], ['dessert', ['alert', 'skirt'], ['dresser', 'protest']], ['confuse', ['refuse', 'excuse'], ['refund', 'extra']], ['tent', ['content', 'event'], ['contest', 'permits']] ],
 warm: [ ['unusual', 'Snow in May is unusual.'], ['rewrap', 'Please rewrap the gift.'] ],
 review: [ ['dishonest', 'Cheating is dishonest.'], ['effect', 'The medicine had a good effect.'] ],
 heart: [ ['affect', 'Noise can affect your sleep.'], ['dessert', 'We had cake for dessert.'] ],
-sortSay: 'Sort by how each word starts.', sortHint: 'Look at the first letters.',
+sortSay: 'Say it with its meaning. Which part is loud?', sortHint: 'A thing: often the first part. An action: often the last.',
 hook: { label: 'The present', title: 'Bubby gave me a <em>present</em>.', pic: '/pics/g2m-gift-box-ribbon.webp', alt: 'A wrapped box tied with a ribbon',
  lines: ['<b>PRES</b> · ent: a gift.', 'pre · <b>SENT</b>: to show something.', 'Same letters, two ways to say it!'] },
 hookb: { kind: 'pick', say: 'Which meaning fits here?', show: '<p class="spsent">Bubby gave me a present.</p>', opts: ['PRES-ent: a gift', 'pre-SENT: to show'], right: 0, n: 'present',

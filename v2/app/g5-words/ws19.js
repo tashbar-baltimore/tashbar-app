@@ -3,15 +3,15 @@
    New rule: /cher/ at the end is usually ture (nature, future). It is cher when the base word ends in ch: ranch, rancher; search, searcher. butcher is the exception: learn it.
    /zher/ at the end is sure (treasure); pressure is sure too, said /sher/. azure is zure. Builds on: Unit 15. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws19', skill: 'I can spell /cher/ and /zher/ endings.', teams: 'ture|sure|zure|cher|tch|ea|ar|ur|oi|ss',
+id: 'g5-ws19', skill: 'I can spell /cher/ and /zher/ endings.', builds: 'Unit 15: /er/ at the end', teams: 'ture|sure|zure|cher|tch|ea|ar|ur|oi|ss',
 say: { rancher: 'ranch + er', searcher: 'search + er', butcher: 'butch · er (learn this one)', stretcher: 'stretch + er (tch)',
  future: 'fu · ture', mixture: 'mix · ture', feature: 'fea · ture', pasture: 'pas · ture', creature: 'crea · ture', lecture: 'lec · ture', gesture: 'ges · ture (g says /j/)', nature: 'na · ture', fracture: 'frac · ture', moisture: 'mois · ture', legislature: 'leg · is · la · ture',
  pressure: 'pres · sure (sure says /sher/)', measure: 'mea · sure (ea says short e; sure says /zher/)', pleasure: 'plea · sure (ea says short e)', treasure: 'trea · sure (ea says short e)', azure: 'a · zure (zure says /zher/)',
  contest: 'con · test', desert: 'des · ert', entrance: 'en · trance', miniature: 'min · i · a · ture', disclosure: 'dis · clo · sure', picture: 'pic · ture' },
 groups: [
- { bin: 'cher (c-h-e-r)', tap: 'the letters cher at the end', tapSay: 'Tap words that end in the letters cher.', words: ['rancher', 'searcher', 'butcher', 'stretcher'] },
- { bin: 'ture', tap: 'the letters ture at the end', tapSay: 'Tap words that end in the letters ture.', words: ['future', 'mixture', 'feature', 'pasture', 'creature', 'lecture', 'gesture', 'nature', 'fracture', 'moisture', 'legislature'] },
- { bin: 'sure or zure', tap: 'sure or zure at the end', tapSay: 'Tap words that end in sure or zure.', words: ['pressure', 'measure', 'pleasure', 'treasure', 'azure'] }
+ { blank: 'cher$', bin: 'cher (c-h-e-r)', tap: 'the letters cher at the end', tapSay: 'Tap words that end in the letters cher.', words: ['rancher', 'searcher', 'butcher', 'stretcher'] },
+ { blank: 'ture$', bin: 'ture', tap: 'the letters ture at the end', tapSay: 'Tap words that end in the letters ture.', words: ['future', 'mixture', 'feature', 'pasture', 'creature', 'lecture', 'gesture', 'nature', 'fracture', 'moisture', 'legislature'] },
+ { blank: 'sure$|zure$', bin: 'sure or zure', tap: 'sure or zure at the end', tapSay: 'Tap words that end in sure or zure.', words: ['pressure', 'measure', 'pleasure', 'treasure', 'azure'] }
 ],
 SENT: {
  rancher: 'The ___ rode out to check his cows.', searcher: 'A ___ found the lost hiker.', butcher: 'We buy kosher meat from the ___.', stretcher: 'They carried him on a ___.',

@@ -3,14 +3,14 @@
    New rule: if the word you know ends in ant, use ance (distant, distance). If it ends in ent, use ence (absent, absence).
    Some action words take ance (attend, attendance; appear, appearance), but others take ence (depend, dependence); if you do not know an ant or ent word, learn the ending. balance, substance and ambulance: learn them. Builds on: Unit 17. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws20', skill: 'I can choose ance or ence.', teams: 'ance|ence|ear|or|ur|ll|ss',
+id: 'g5-ws20', skill: 'I can choose ance or ence.', builds: 'Unit 17: prefixes (parts added to a word)', teams: 'ance|ence|ear|or|ur|ll|ss',
 say: { distance: 'distant → distance', importance: 'important → importance', ignorance: 'ignorant → ignorance', brilliance: 'brilliant → brilliance', radiance: 'radiant → radiance', resistance: 'resistant → resistance', reluctance: 'reluctant → reluctance', hesitance: 'hesitant → hesitance', assistance: 'assist + ance (assistant → assistance)',
  attendance: 'attend + ance', performance: 'perform + ance', disturbance: 'disturb + ance', appearance: 'appear + ance', balance: 'bal · ance (learn it)', substance: 'sub · stance (learn it)', ambulance: 'am · bu · lance (learn it)',
  absence: 'absent → absence', dependence: 'dependent → dependence', residence: 'resident → residence', persistence: 'persistent → persistence',
  creature: 'crea · ture', measure: 'mea · sure', rancher: 'ranch + er', vigilance: 'vigilant → vigilance', inference: 'in · fer · ence (infer + ence)', science: 'sci · ence (sc says /s/)' },
 groups: [
- { bin: 'ance', tap: 'ance at the end', tapSay: 'Tap words that end in ance.', words: ['distance', 'importance', 'ignorance', 'brilliance', 'radiance', 'resistance', 'reluctance', 'hesitance', 'assistance', 'attendance', 'performance', 'disturbance', 'appearance', 'balance', 'substance', 'ambulance'] },
- { bin: 'ence', tap: 'ence at the end', tapSay: 'Tap words that end in ence.', words: ['absence', 'dependence', 'residence', 'persistence'] }
+ { blank: 'ance$', bin: 'ance', tap: 'ance at the end', tapSay: 'Tap words that end in ance.', words: ['distance', 'importance', 'ignorance', 'brilliance', 'radiance', 'resistance', 'reluctance', 'hesitance', 'assistance', 'attendance', 'performance', 'disturbance', 'appearance', 'balance', 'substance', 'ambulance'] },
+ { blank: 'ence$', bin: 'ence', tap: 'ence at the end', tapSay: 'Tap words that end in ence.', words: ['absence', 'dependence', 'residence', 'persistence'] }
 ],
 SENT: {
  distance: 'The ___ to school is two miles.', importance: 'Rebbi spoke about the ___ of davening.', ignorance: 'His mistake came from ___, not from meanness.', brilliance: 'We were amazed by the ___ of the stars.', radiance: 'The ___ of the lamp lit the dark room.', resistance: 'The rusty door gave ___ when we pushed.', reluctance: 'He went to bed with ___.', hesitance: 'After a little ___, he jumped in the pool.', assistance: 'Ask for ___ if you are stuck.',
@@ -36,7 +36,7 @@ who: { kind: 'who', say: 'How do you spell "distance"? Who’s right?', show: '<
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'distence' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'distance' } ], right: 1,
  why: 'distant ends with ant, so <b>distance</b>.', pay: 'Dovid thought of distant!', hint: 'Think of distant.' },
 we3: { w: 'attendance', hint: 'attend, then ance.' },
-par: { who: 'Yehuda', pic: '/pics/andes-mountains.webp', alt: 'Snowy mountains from an airplane',
+par: { who: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', alt: 'Yehuda',
  text: 'An ambulence came for Zeidy. We were glad for the asistance. He lost his balence on the ice. Rebbi noted my absense from class. With persistance I caught up. I learned the importence of helping.',
  fix: [['ambulence', 'ambulance'], ['asistance', 'assistance'], ['balence', 'balance'], ['absense', 'absence'], ['persistance', 'persistence'], ['importence', 'importance']] },
 oops: { say: 'Avi spelled absence as absance. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',

@@ -4,11 +4,11 @@
    New rule: long a has many spellings: a_e (face), ai (rail), ay (clay), eigh (eight), ey (they), and a alone at the end of a syllable (ma-jor).
    Builds on: Unit 1 (short vowels); Grade 2 long a. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws2', say: { ache: 'a · ch (here ch says /k/) + silent e (it makes a say its name)' }, skill: 'I can spell long a six ways.', teams: 'eigh|ai|ay|ey',
+id: 'g4-ws2', say: { ache: 'a · ch (here ch says /k/) + silent e (it makes a say its name)' }, skill: 'I can spell long a six ways.', builds: 'Unit 1: short vowels; Level 2 Unit 11: long a', teams: 'eigh|ai|ay|ey',
 groups: [
- { bin: 'a_e', tap: 'a and silent e', words: ['pale', 'slate', 'face', 'ache', 'gate'] },
- { bin: 'ai, ay', tap: 'ai or ay', words: ['rail', 'drain', 'paint', 'clay', 'tray'] },
- { bin: 'eigh, ey, a', tap: 'eigh, ey or a', words: ['eight', 'weigh', 'they', 'obey', 'major'] }
+ { blank: 'a(?<k>[^aeiou]+)e$', bin: 'a_e', tap: 'a and silent e', words: ['pale', 'slate', 'face', 'ache', 'gate'] },
+ { blank: 'ai|ay', bin: 'ai, ay', tap: 'ai or ay', words: ['rail', 'drain', 'paint', 'clay', 'tray'] },
+ { blank: 'eigh|ey$|a(?=j)', bin: 'eigh, ey, a', tap: 'eigh, ey or a', words: ['eight', 'weigh', 'they', 'obey', 'major'] }
 ],
 SENT: {
  pale: 'He looked ___ when he was sick.', slate: 'The roof is made of gray ___.', face: 'Wash your ___ and hands.', ache: 'My legs ___ after the long hike.', gate: 'Close the ___ so the dog stays in.',
@@ -26,19 +26,19 @@ hook: { label: 'Eight cars', title: 'The old train had <em>eight</em> cars.', pi
 hookb: { kind: 'pick', say: 'Which word says long a?', show: '<p class="spsent">Long a says its name: a, like <b>day</b>.</p>', opts: ['they', 'then'], right: 0, n: 'they',
  why: '<b>they</b>: th · ey. Here ey says long a.', pay: 'ey can say long a!' },
 teach: [
- { label: 'ai', title: 'Watch me spell <em>drain</em>.', parts: ['d', 'r', 'ai', 'n'], notes: ['/d/. Write <b>d</b>.', '/r/. Write <b>r</b>.', 'Long a in the middle. Write <b>ai</b>.', '/n/. Write <b>n</b>.'], end: 'ai in the middle of a word: drain.' },
- { label: 'ay', title: 'Now <em>clay</em>.', parts: ['c', 'l', 'ay'], notes: ['/k/. Write <b>c</b>.', '/l/. Write <b>l</b>.', 'Long a at the end. Write <b>ay</b>.'], end: 'ay at the end of a word: clay.' },
+ { label: 'ai', title: 'Watch me spell <em>drain</em>.', parts: ['d', 'r', 'ai', 'n'], notes: ['/d/. Write <b>d</b>.', '/r/. Write <b>r</b>.', 'Long a in the middle. Here it is <b>ai</b>.', '/n/. Write <b>n</b>.'], end: 'ai is often in the middle of a word: drain.' },
+ { label: 'ay', title: 'Now <em>clay</em>.', parts: ['c', 'l', 'ay'], notes: ['/k/. Write <b>c</b>.', '/l/. Write <b>l</b>.', 'Long a at the end. Here it is <b>ay</b>.'], end: 'ay is often at the end of a word: clay. (they and weigh are other ways.)' },
  { label: 'eigh', title: 'Now <em>eight</em>.', parts: ['eigh', 't'], notes: ['Long a, spelled <b>eigh</b>. Four letters, one sound!', '/t/. Write <b>t</b>.'], end: 'eigh says long a: eight, weigh.' }
 ],
 who: { kind: 'who', say: 'How do you spell "tray"? Who’s right?', show: '<p class="spsent">Ima put the challah on a ___.</p>',
  opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'trai' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'tray' } ], right: 1,
- why: 'Long a at the <b>end</b> of a word is ay: <b>tray</b>.', pay: 'Shmuli put ay at the end!', hint: 'Where is the long a? At the end.' },
-we3: { w: 'paint', hint: 'Long a in the middle: ai.' },
+ why: 'In tray, long a is at the <b>end</b>, so it is ay: <b>tray</b>.', pay: 'Shmuli put ay at the end!', hint: 'Where is the long a? At the end.' },
+we3: { w: 'paint', hint: 'Here long a in the middle is ai.' },
 par: { who: 'Eli', pic: '/pics/b-and-o-steam-locomotive.webp', alt: 'An old steam train',
  text: 'We went to see an old trayn. It had aight cars. I held the rale and climbed up. My face was paile with fear, but thay said it was safe. Abba helped me waigh a big bag of coal.',
  fix: [['trayn', 'train'], ['aight', 'eight'], ['rale', 'rail'], ['paile', 'pale'], ['thay', 'they'], ['waigh', 'weigh']] },
 oops: { say: 'Naftali spelled clay as clai. Why is it wrong?', pic: '/pics/core-f-cast-naftali.webp', alt: 'Naftali',
- wrote: 'Yosef made a cup from <b>clai</b>.', opts: ['Long a at the end of a word is ay.', 'clay needs a silent e.', 'clay is spelled with eigh.'], right: 0, n: 'ay',
- why: 'ai goes in the middle, ay at the end: <b>clay</b>.', pay: 'ay at the end!', w: 'clay' },
+ wrote: 'Yosef made a cup from <b>clai</b>.', opts: ['ai almost never ends a word. Here it is ay.', 'clay needs a silent e.', 'clay is spelled with eigh.'], right: 0, n: 'ay',
+ why: 'ai almost never ends a word. clay ends with ay: <b>clay</b>.', pay: 'ay at the end!', w: 'clay' },
 done: { say: 'I can spell long a six ways!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one. Say which long a spelling it has.' }
 });

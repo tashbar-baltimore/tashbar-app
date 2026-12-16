@@ -4,11 +4,11 @@
    New rule: long i can be i_e (drive), igh (bright), y at the end (pry), i alone before two consonants (climb, child), and eigh (height).
    Builds on: Unit 3 (long e). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws4', skill: 'I can spell long i many ways.', teams: 'eigh|igh|mb',
+id: 'g4-ws4', skill: 'I can spell long i many ways.', builds: 'Unit 3: long e many ways; Level 2 Unit 12: long i', teams: 'eigh|igh|mb',
 groups: [
- { bin: 'i_e', tap: 'i and silent e', words: ['drive', 'pride', 'smile', 'prize'] },
- { bin: 'igh, eigh', tap: 'igh or eigh', words: ['bright', 'flight', 'sight', 'height'] },
- { bin: 'y, i', tap: 'y or i alone', words: ['pry', 'shy', 'reply', 'climb', 'child', 'wild'] }
+ { blank: 'i(?<k>[^aeiou]+)e$', bin: 'i_e', tap: 'i and silent e', words: ['drive', 'pride', 'smile', 'prize'] },
+ { blank: 'eigh|igh', bin: 'igh, eigh', tap: 'igh or eigh', words: ['bright', 'flight', 'sight', 'height'] },
+ { blank: 'y$|i(?=[^aeiou]{2})', bin: 'y, i', tap: 'y or i alone', words: ['pry', 'shy', 'reply', 'climb', 'child', 'wild'] }
 ],
 SENT: {
  drive: 'Abba will ___ us to shul.', pride: 'He felt ___ in his neat work.', smile: 'A ___ makes a friend happy.', prize: 'Moshe won a ___ for his Chumash.',
@@ -17,7 +17,7 @@ SENT: {
 },
 CLUE: { pride: 'a good feeling about what you did', flight: 'a trip in a plane', height: 'how tall something is', pry: 'to force open', reply: 'an answer', shy: 'quiet with new people' },
 RHY: [ ['night', ['bright', 'flight'], ['net', 'smile']], ['ride', ['pride', 'wide'], ['red', 'drive']], ['dry', ['pry', 'shy'], ['day', 'child']], ['while', ['smile', 'mile'], ['mill', 'wild']], ['size', ['prize', 'eyes'], ['sits', 'sight']] ],
-warm: [ ['beach', 'We went to the beach.'], ['honey', 'Dip the apple in honey.'] ],
+warm: [ ['peach', 'Abba cut a ripe peach.'], ['honey', 'Dip the apple in honey.'] ],
 review: [ ['eight', 'Chanukah has eight nights.'], ['concrete', 'The sidewalk is concrete.'] ],
 heart: [ ['eye', 'Close one eye.'], ['buy', 'Let’s buy bread.'], ['island', 'We sailed to an island.'] ],
 sortSay: 'Sort by the long i spelling.', sortHint: 'Look for i_e, igh, eigh, y, or i alone.',
@@ -27,7 +27,7 @@ hookb: { kind: 'pick', say: 'Which word says long i?', show: '<p class="spsent">
  why: '<b>flight</b>: f · l · igh · t. igh says long i.', pay: 'igh says long i!' },
 teach: [
  { label: 'igh', title: 'Watch me spell <em>bright</em>.', parts: ['b', 'r', 'igh', 't'], notes: ['/b/. Write <b>b</b>.', '/r/. Write <b>r</b>.', 'Long i. Write <b>igh</b>. The g and h are quiet.', '/t/. Write <b>t</b>.'], end: 'igh before t: bright, flight, sight.' },
- { label: 'y', title: 'Now <em>reply</em>.', parts: ['r', 'e', 'p', 'l', 'y'], notes: ['/r/. Write <b>r</b>.', 'A quick, soft e. Write <b>e</b>.', '/p/. Write <b>p</b>.', '/l/. Write <b>l</b>.', 'Long i at the end. Write <b>y</b>.'], end: 'y at the end says long i: reply, shy, pry.' },
+ { label: 'y', title: 'Now <em>reply</em>.', parts: ['r', 'e', 'p', 'l', 'y'], notes: ['/r/. Write <b>r</b>.', 'A quick, soft e. Write <b>e</b>.', '/p/. Write <b>p</b>.', '/l/. Write <b>l</b>.', 'Long i at the end. Here it is <b>y</b>.'], end: 'y at the end can say long i: reply, shy, pry. (In happy and baby, y says long e.)' },
  { label: 'i + mb', title: 'Now <em>climb</em>.', parts: ['c', 'l', 'i', 'mb'], notes: ['/k/. Write <b>c</b>.', '/l/. Write <b>l</b>.', 'Long i, all alone. Write <b>i</b>.', '/m/, with a quiet b. Write <b>mb</b>.'], end: 'climb: long i, then mb with a quiet b.' }
 ],
 who: { kind: 'who', say: 'How do you spell "height"? Who’s right?', show: '<p class="spsent">Measure the ___ of the door.</p>',

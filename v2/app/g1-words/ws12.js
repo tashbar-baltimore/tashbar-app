@@ -23,11 +23,11 @@ hook: { label: 'Ding!', title: 'Pita rings the <em>bell</em>!', pic: '/pics/g1-d
 warm: [['cube', 'An ice cube is cold.'], ['home', 'We walk home after school.']],
 teach: [
  { label: 'e', title: 'Watch me spell <em>me</em>.', parts: ['m', 'e'],
-   notes: ['First sound: <b>m</b>.', 'Then <b>e</b>. At the end of a short word, e says its name.'], end: 'm · e. <b>me</b>! Also he and we.' },
+   notes: ['First sound: <b>m</b>.', 'Then <b>e</b>. In me, he and we, e says its name.'], end: 'm · e. <b>me</b>! Also he and we.' },
  { label: 'ee', title: 'Watch me spell <em>bee</em>.', pic: '/pics/kabc-pic-bee.webp', parts: ['b', 'ee'],
    notes: ['First sound: <b>b</b>.', 'Then <b>ee</b>. Two e’s say long e.'], end: 'b · ee. <b>bee</b>!' },
  { label: 'ea', title: 'Watch me spell <em>leaf</em>.', pic: '/pics/px-leaf.webp', parts: ['l', 'ea', 'f'],
-   notes: ['First sound: <b>l</b>.', 'Then <b>ea</b>. e and a say long e too.', 'Last sound: <b>f</b>.'], end: 'l · ea · f. <b>leaf</b>! ee and ea both say long e.' }],
+   notes: ['First sound: <b>l</b>.', 'Then <b>ea</b>. Here e and a say long e too.', 'Last sound: <b>f</b>.'], end: 'l · ea · f. <b>leaf</b>! ee and ea can both say long e.' }],
 who: { kind: 'who', say: 'How do you spell "seed"? Who’s right?',
  opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'seed' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'sed' }], right: 0,
  why: 's · ee · d. Long e in the middle: <b>ee</b>. <b>seed</b>. (sed has a short e.)', pay: 'Shmuli heard the long e!', hint: 'Does the e say its name?' },

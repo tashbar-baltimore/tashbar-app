@@ -63,7 +63,7 @@ GRU({
   L2: [
     P(GRP, '<b>A flock of gulls flew by.</b>', ['flock', 'gulls', 'flew'], 0, 'A <b>flock</b> is a group of birds.'),
     P(GRP, '<b>The fleet of boats came home.</b>', ['boats', 'fleet', 'home'], 1, 'A <b>fleet</b> is a group of boats.'),
-    P(FITG, '<b>A ___ of fish swam under the boat.</b>', ['crew', 'school', 'family'], 1, 'A group of fish is a <b>school</b>.'),
+    P(FITG, '<b>A ___ of fish swam under the boat.</b>', ['crew', 'school', 'herd'], 1, 'A group of fish is a <b>school</b>.'),
     P(FITG, '<b>A ___ of sailors ran the ship.</b>', ['crew', 'herd', 'flock'], 0, 'A group of sailors is a <b>crew</b>.'),
     P('Which verb fits?', '<b>The team ___ ready.</b>', ['is', 'are'], 0, 'A team is one group: <b>is</b>.', { keep: true }),
     P('Which verb fits?', '<b>The flock ___ south every winter.</b>', ['flies', 'fly'], 0, 'A flock is one group: <b>flies</b>, like it flies.', { keep: true })

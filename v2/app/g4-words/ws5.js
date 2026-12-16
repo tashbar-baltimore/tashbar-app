@@ -4,11 +4,11 @@
    New rule: long o can be o_e (chose), oa (load), ow (flow), and o alone before two consonants (bolt, mold, most).
    Builds on: Unit 4 (long i). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws5', skill: 'I can spell long o many ways.', teams: 'oa|ow|qu',
+id: 'g4-ws5', skill: 'I can spell long o many ways.', builds: 'Unit 4: long i many ways; Level 2 Unit 13: long o', teams: 'oa|ow|qu',
 groups: [
- { bin: 'o_e', tap: 'o and silent e', words: ['quote', 'chose', 'mole', 'sole'] },
- { bin: 'oa, ow', tap: 'oa or ow', words: ['groan', 'load', 'coach', 'flow', 'mows'] },
- { bin: 'o + two consonants', tap: 'o alone', words: ['bolt', 'mold', 'most', 'scroll'] }
+ { blank: 'o(?<k>[^aeiou]+)e$', bin: 'o_e', tap: 'o and silent e', words: ['quote', 'chose', 'mole', 'sole'] },
+ { blank: 'oa|ow', bin: 'oa, ow', tap: 'oa or ow', words: ['groan', 'load', 'coach', 'flow', 'mows'] },
+ { blank: 'o(?=[^aeiou]{2})', bin: 'o + two consonants', tap: 'o alone', words: ['bolt', 'mold', 'most', 'scroll'] }
 ],
 SENT: {
  quote: 'Rebbi wrote a ___ from Pirkei Avos on the board.', chose: 'Dovid ___ the red pen.', mole: 'A ___ digs tunnels under the grass.', sole: 'The ___ of my shoe has a hole.',
@@ -26,13 +26,13 @@ hook: { label: 'Snow peak', title: 'Snow lay on the tall <em>slope</em>.', pic: 
 hookb: { kind: 'pick', say: 'Which word says long o?', show: '<p class="spsent">Long o says its name: o, like <b>go</b>.</p>', opts: ['bolt', 'blot'], right: 0, n: 'bolt',
  why: '<b>bolt</b>: o alone before l and t says long o.', pay: 'o before lt says long o!' },
 teach: [
- { label: 'oa', title: 'Watch me spell <em>groan</em>.', parts: ['g', 'r', 'oa', 'n'], notes: ['/g/. Write <b>g</b>.', '/r/. Write <b>r</b>.', 'Long o in the middle. Write <b>oa</b>.', '/n/. Write <b>n</b>.'], end: 'oa in the middle: groan, load, coach.' },
- { label: 'ow', title: 'Now <em>flow</em>.', parts: ['f', 'l', 'ow'], notes: ['/f/. Write <b>f</b>.', '/l/. Write <b>l</b>.', 'Long o at the end. Write <b>ow</b>.'], end: 'ow at the end: flow, mows.' },
+ { label: 'oa', title: 'Watch me spell <em>groan</em>.', parts: ['g', 'r', 'oa', 'n'], notes: ['/g/. Write <b>g</b>.', '/r/. Write <b>r</b>.', 'Long o in the middle. Here it is <b>oa</b>.', '/n/. Write <b>n</b>.'], end: 'oa is often in the middle: groan, load, coach. (mole and bolt are other ways.)' },
+ { label: 'ow', title: 'Now <em>flow</em>.', parts: ['f', 'l', 'ow'], notes: ['/f/. Write <b>f</b>.', '/l/. Write <b>l</b>.', 'Long o at the end. Here it is <b>ow</b>.'], end: 'ow is often at the end: flow, mows. (go and so use just o.)' },
  { label: 'o + ld', title: 'Now <em>mold</em>.', parts: ['m', 'o', 'l', 'd'], notes: ['/m/. Write <b>m</b>.', 'Long o, all alone. Write <b>o</b>.', '/l/. Write <b>l</b>.', '/d/. Write <b>d</b>.'], end: 'o before ld, lt, st often says long o: mold, bolt, most.' }
 ],
 who: { kind: 'who', say: 'How do you spell "load"? Who’s right?', show: '<p class="spsent">Help me ___ the van for the trip.</p>',
  opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'load' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'lowd' } ], right: 0,
- why: 'Long o in the middle is <b>oa</b>: <b>load</b>.', pay: 'Eli put oa in the middle!', hint: 'Long o in the middle of the word.' },
+ why: 'In load, long o in the middle is <b>oa</b>: <b>load</b>.', pay: 'Eli put oa in the middle!', hint: 'Long o in the middle of the word.' },
 we3: { w: 'coach', hint: 'oa, then ch.' },
 par: { who: 'Shmuli', pic: '/pics/alaska-snowy-mountain-forest.webp', alt: 'A snowy mountain',
  text: 'Our coche took us on a trip. We had to lode the van. The river did not flo because of the ice. I chos a seat by the window. The soul of my boot got wet. Then mowst of us were cold!',

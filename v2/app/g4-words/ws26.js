@@ -5,15 +5,15 @@
    wide → widen, gold → golden). Names of things with in or on are learned by look (robin, wagon). Builds on: Unit 24 (er, or, ar endings).
    Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws26', skill: 'I can spell the quiet ending: en, in, on.', teams: 'ui|ai|ou|en|in|on',
+id: 'g4-ws26', skill: 'I can spell the quiet ending: en, in, on.', builds: 'Unit 24: er, or and ar at the end', teams: 'ui|ai|ou|en|in|on',
 say: { shaken: 'sha · ken (from shake)', widen: 'wi · den (from wide)', frozen: 'fro · zen (from freeze)', golden: 'gold · en (from gold)',
  robin: 'rob · in', penguin: 'pen · guin (u says /w/)', raisin: 'rai · sin (s says /z/)', cousin: 'cous · in (ou says short u; s says /z/)',
  wagon: 'wag · on', lemon: 'lem · on', dragon: 'drag · on', welcome: 'wel · come', table: 'ta · ble', marble: 'mar · ble', anchor: 'an · chor',
  open: 'o · pen', seven: 'sev · en', chicken: 'chick · en', kitchen: 'kitch · en' },
 groups: [
- { bin: '-en', tap: 'en at the end', words: ['shaken', 'widen', 'frozen', 'golden'] },
- { bin: '-in', tap: 'in at the end', words: ['robin', 'penguin', 'raisin', 'cousin'] },
- { bin: '-on', tap: 'on at the end', words: ['wagon', 'lemon', 'dragon'] }
+ { blank: 'en$', bin: '-en', tap: 'en at the end', words: ['shaken', 'widen', 'frozen', 'golden'] },
+ { blank: 'in$', bin: '-in', tap: 'in at the end', words: ['robin', 'penguin', 'raisin', 'cousin'] },
+ { blank: 'on$', bin: '-on', tap: 'on at the end', words: ['wagon', 'lemon', 'dragon'] }
 ],
 SENT: {
  shaken: 'The bottle was ___ before we opened it.', widen: 'The workers will ___ the road.', frozen: 'The pond was ___ solid.', golden: 'The challah came out ___ brown.',

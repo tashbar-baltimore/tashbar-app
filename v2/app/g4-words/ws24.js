@@ -4,14 +4,14 @@
    New rule: at the end of a long word, /er/ can be spelled er, or or ar. er is most common; or often means a person who does (actor);
    learn the ar words by look (dollar, polar). Builds on: Unit 11 (er, ir, ur). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws24', skill: 'I can spell er, or and ar at the end.', teams: 'er|or|ar|ch|oll|ell',
+id: 'g4-ws24', skill: 'I can spell er, or and ar at the end.', builds: 'Unit 11: er, ir and ur', teams: 'er|or|ar|ch|oll|ell',
 say: { paper: 'pa · per', blossom: 'blos · som', sugar: 'sug · ar', color: 'col · or', answer: 'an · swer (w is silent)', grocer: 'gro · cer (c says /s/)', danger: 'dan · ger (g says /j/; a says its name)', ladder: 'lad · der', winter: 'win · ter',
  odor: 'o · dor', anchor: 'an · chor (ch says /k/)', doctor: 'doc · tor', actor: 'ac · tor',
  polar: 'po · lar', dollar: 'dol · lar', collar: 'col · lar', cellar: 'cel · lar' },
 groups: [
- { bin: '-er', tap: 'er at the end', words: ['grocer', 'danger', 'ladder', 'winter'] },
- { bin: '-or', tap: 'or at the end', words: ['odor', 'anchor', 'doctor', 'actor'] },
- { bin: '-ar', tap: 'ar at the end', words: ['polar', 'dollar', 'collar', 'cellar'] }
+ { blank: 'er$', bin: '-er', tap: 'er at the end', words: ['grocer', 'danger', 'ladder', 'winter'] },
+ { blank: 'or$', bin: '-or', tap: 'or at the end', words: ['odor', 'anchor', 'doctor', 'actor'] },
+ { blank: 'ar$', bin: '-ar', tap: 'ar at the end', words: ['polar', 'dollar', 'collar', 'cellar'] }
 ],
 SENT: {
  grocer: 'The ___ sold us fresh apples.', danger: 'A red sign means ___.', ladder: 'Abba climbed the ___ to the roof.', winter: 'It snows in the ___.',
@@ -19,7 +19,7 @@ SENT: {
  polar: 'A ___ bear lives in the cold north.', dollar: 'I gave a ___ to tzedakah.', collar: 'Fold your shirt ___ down.', cellar: 'We keep jars in the ___.'
 },
 CLUE: { grocer: 'a person who sells food', odor: 'a smell', anchor: 'a heavy hook that holds a ship still', polar: 'near the North or South Pole', cellar: 'a room under the house', collar: 'the part of a shirt around your neck' },
-RHY: [ ['stranger', ['danger', 'manger'], ['dinner', 'actor']], ['factor', ['actor', 'tractor'], ['fact', 'cellar']], ['holler', ['dollar', 'collar'], ['hollow', 'winter']], ['madder', ['ladder', 'adder'], ['meadow', 'odor']], ['printer', ['winter', 'splinter'], ['print', 'polar']] ],
+RHY: [ ['stranger', ['danger', 'ranger'], ['dinner', 'actor']], ['factor', ['actor', 'tractor'], ['fact', 'cellar']], ['holler', ['dollar', 'collar'], ['hollow', 'winter']], ['madder', ['ladder', 'adder'], ['meadow', 'odor']], ['printer', ['winter', 'splinter'], ['print', 'polar']] ],
 warm: [ ['croak', 'Frogs croak at night.'], ['speed', 'Don’t speed!'] ],
 review: [ ['paper', 'Write on the paper.'], ['blossom', 'The trees blossom.'] ],
 heart: [ ['sugar', 'Add some sugar.'], ['color', 'What color is it?'], ['answer', 'I know the answer.'] ],

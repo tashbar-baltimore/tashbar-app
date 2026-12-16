@@ -4,11 +4,12 @@
    New rule: homophones sound the same (or almost the same) but have different spellings and meanings. Use the meaning to pick the spelling.
    route here is said like root (a way to go). The sort is by meaning: a person, an object, or an idea, action or time. Builds on: Unit 12 (silent letters). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws27', skill: 'I can pick the right homophone.', teams: 'oo|ou|ow|ea|igh|kn|nce|nts|ve',
+id: 'g4-ws27', skill: 'I can pick the right homophone.', builds: 'Unit 12: silent letters', teams: 'oo|ou|ow|ea|igh|kn|nce|nts|ve',
 say: { wagon: 'wag · on', frozen: 'fro · zen', pebble: 'peb · ble', their: 'th · eir (a heart word)', there: 'th · ere (a heart word)', root: 'r · oo · t (part of a plant)', route: 'r · ou · t + silent e (a way to go)', prince: 'p · r · i · n · ce (a king’s son)', prints: 'p · r · i · n · t · s (marks you leave)',
  patience: 'pa · tience (waiting calmly)', patients: 'pa · tients (people a doctor helps)', knight: 'kn · igh · t (a soldier on a horse; k is silent)', night: 'n · igh · t (when it is dark)',
  flour: 'fl · our (for baking)', flower: 'fl · ow · er (it grows)', guest: 'g · ue · s · t (a visitor; u is silent)', guessed: 'guess + ed (made a guess)',
  weave: 'w · ea · v · e (to make cloth)', "we've": 'we + have = we’ve' },
+cue: { route: 'a way to go', prints: 'marks left' },
 groups: [
  { bin: 'names a person', tap: 'person', tapSay: 'Tap every word that names a person.', words: ['prince', 'patients', 'knight', 'guest'] },
  { bin: 'an object', tap: 'object', tapSay: 'Tap every word for something you can touch.', words: ['root', 'prints', 'flour', 'flower'] },
@@ -25,8 +26,10 @@ warm: [ ['wagon', 'Pull the wagon.'], ['frozen', 'The pond is frozen.'] ],
 review: [ ['pebble', 'I found a pebble.'], ['doctor', 'The doctor checked me.'] ],
 heart: [ ["we've", 'We’ve been here before.'], ['their', 'That is their house.'], ['there', 'Put it over there.'] ],
 sortSay: 'Sort by what the word means.', sortHint: 'Read the meaning. A person? A thing?',
-hook: { label: 'Baking', title: 'Ima got <em>flour</em> for the challah.', pic: '/pics/bowl-of-flour.webp', alt: 'A metal bowl full of flour',
- lines: ['A <b>flower</b> grew by the window.', 'flour and flower sound the same.', 'Different meaning, different spelling!'] },
+hook: { label: 'Same sound', title: 'Two words. One sound.', pic: '/pics/bowl-of-flour.webp', alt: 'A metal bowl full of flour',
+ pair: [ { text: 'Ima got <b>flour</b> for the challah.', pic: '/pics/bowl-of-flour.webp', alt: 'A bowl of flour' },
+         { text: 'A <b>flower</b> grew by the window.', pic: '/pics/one-pink-rose-bloom.webp', alt: 'One pink flower' } ],
+ point: 'Flour and flower sound the same. The meaning tells you the spelling.' },
 hookb: { kind: 'pick', say: 'Which word fits?', show: '<p class="spsent">Ima uses ___ to bake challah.</p>', opts: ['flower', 'flour'], right: 1, n: 'flour',
  why: 'You bake with <b>flour</b>. A flower grows.', pay: 'flour, for baking!' },
 teach: [

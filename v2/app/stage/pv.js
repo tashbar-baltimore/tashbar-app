@@ -460,7 +460,7 @@
         gone = {}, seen = 0, padOn = false;
       if (quiet && op === '-') for (var g = ta - tb; g < ta; g++) gone[g] = 1;
       var ngone = function () { return Object.keys(gone).length; };
-      var line = function () { return op === '+' ? (put || !tb ? ta + ' and ' + put + ' more' : 'Tap a box to put one.') : op === '-' ? (ngone() ? ta + ' take away ' + ngone() : 'Tap one to take it away.') : (seen ? 'You counted ' + seen : 'Tap each one as you count.'); };
+      var line = function () { return op === '+' ? (put || !tb ? ta + ' and ' + put + ' more' + (it.miss ? ' make ' + (ta + put) : '') : 'Tap a box to put one.') : op === '-' ? (ngone() ? ta + ' take away ' + ngone() : 'Tap one to take it away.') : (seen ? 'You counted ' + seen : 'Tap each one as you count.'); };
       var drawF = function () {
         var fr = '';
         for (var f = 0; f < cells / 10; f++) {
@@ -474,7 +474,7 @@
         }
         $('#tfw').innerHTML = fr; $('#rl').innerHTML = quiet ? '' : line();
         $$('.tf-cell.tap').forEach(function (b) { b.onclick = function () { var c = +b.dataset.tf;
-          if (op === '+') { if (c < ta + put) put--; else if (put < tb) put++; else { PV.info('That is ' + tb + ' more already.'); return; } }
+          if (op === '+') { if (c < ta + put) put--; else if (put < tb) put++; else { PV.info(it.miss ? 'That makes ' + (ta + tb) + ' already.' : 'That is ' + tb + ' more already.'); return; } }
           if (op === '-') { if (gone[c]) delete gone[c]; else if (ngone() < tb) gone[c] = 1; else { PV.info('You took away ' + tb + ' already.'); return; } }
           if (op === 'n') { seen = Math.max(seen, c + 1); }
           STAGE.tone([[520 + c * 20, .05, .08, 'triangle']]); drawF(); padUp(); }; });
@@ -527,7 +527,7 @@
       var hh = null, mm = null;
       PV.show(sc, head + STAGE.say(it.say || 'What time is it?') + '<div class="ask2"><div>' + PV.clock(it.h, it.m, { ring: it.ring && !quiet }) + '</div><div>' +
         '<div class="tdig" id="td">__:__</div><p class="tlab">Hour</p><div class="tkeys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (v) { return '<button class="key" data-th="' + v + '">' + v + '</button>'; }).join('') + '</div>' +
-        '<p class="tlab">Minutes</p><div class="tkeys">' + [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55].map(function (v) { return '<button class="key" data-tm="' + v + '">' + ('0' + v).slice(-2) + '</button>'; }).join('') + '</div>' +
+        '<p class="tlab">Minutes</p><div class="tkeys">' + (it.mins || [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]).map(function (v) { return '<button class="key" data-tm="' + v + '">' + ('0' + v).slice(-2) + '</button>'; }).join('') + '</div>' +
         '<div style="text-align:right;margin-top:8px"><button class="trade" id="tck" style="font-size:22px;padding:12px 26px">Check</button></div></div></div>');
       var drawD = function () { $('#td').innerHTML = (hh == null ? '__' : hh) + ':' + (mm == null ? '__' : ('0' + mm).slice(-2)); };
       $$('[data-th]').forEach(function (b) { b.onclick = function () { hh = +b.dataset.th; $$('[data-th]').forEach(function (x) { x.classList.toggle('on', x === b); }); drawD(); }; });
@@ -538,7 +538,7 @@
     if (it.kind === 'tset') {   /* set the clock: move the hands to a time */
       var ch = it.sh || 12, cm = it.sm || 0;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div id="ck"></div><div>' +
-        '<div class="tset"><b>Minute hand</b><button class="trade" data-mv="-5">− 5 min</button><button class="trade" data-mv="5">+ 5 min</button></div>' +
+        '<div class="tset"><b>Minute hand</b><button class="trade" data-mv="-' + (it.step || 5) + '">− ' + (it.step || 5) + ' min</button><button class="trade" data-mv="' + (it.step || 5) + '">+ ' + (it.step || 5) + ' min</button></div>' +
         '<div class="tset"><b>Hour hand</b><button class="trade" data-hv="-1">− 1 hour</button><button class="trade" data-hv="1">+ 1 hour</button></div>' +
         '<div style="text-align:right;margin-top:12px"><button class="trade" id="tck" style="font-size:22px;padding:12px 26px">Check</button></div></div></div>');
       var drawC = function () { $('#ck').innerHTML = PV.clock(ch, cm, { ring: !quiet && !it.noRing }); };
@@ -962,7 +962,7 @@
       var pa = it.pics ? '<div class="picbox" style="min-height:0">' + PV.pieces.apply(null, PV.hto(it.a).concat([6])) + '</div>' : '', pb = it.pics ? '<div class="picbox" style="min-height:0">' + PV.pieces.apply(null, PV.hto(it.b).concat([6])) + '</div>' : '';
       PV.show(sc, head + STAGE.say(it.say || 'Tap the right sign.') + '<div class="cmp' + (Math.max(it.a, it.b) >= 10000 ? ' bigs' : '') + '"><div>' + pa + '<b class="num">' + PV.big(it.a) + '</b></div><div class="signs">' + ['<', '=', '>'].map(function (g) { return '<button class="sg" data-g="' + g + '">' + g + '</button>'; }).join('') + '</div><div>' + pb + '<b class="num">' + PV.big(it.b) + '</b></div></div>');
       var want = it.a > it.b ? '>' : it.a < it.b ? '<' : '=';
-      $$('[data-g]').forEach(function (b) { b.onclick = function () { var ok = b.dataset.g === want; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, b.dataset.g, b, PV.whyCmp(it.a, it.b)); }; });
+      $$('[data-g]').forEach(function (b) { b.onclick = function () { var ok = b.dataset.g === want; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, b.dataset.g, b, it.why || PV.whyCmp(it.a, it.b)); }; });
       return;
     }
     if (it.kind === 'rank') {   /* tap the numbers from smallest to biggest */

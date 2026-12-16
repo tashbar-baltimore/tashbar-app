@@ -4,12 +4,12 @@
    New rule: two vowels that work as a team stay in the same syllable: train · er, re · veal, a · float. Never split a team.
    oatmeal has two teams (oa, ea), so it is taught on its own, not sorted. Builds on: Unit 22 (open syllables). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws23', skill: 'I can spell words with vowel teams.', teams: 'ai|ee|ea|oa|er|ve|se|st',
+id: 'g4-ws23', skill: 'I can spell words with vowel teams.', builds: 'Unit 22: open syllables', teams: 'ai|ee|ea|oa|er|ve|se|st',
 say: { tiger: 'ti · ger', beside: 'be · side', foggy: 'fog · gy', trainer: 'train · er (ai stays together)', staircase: 'stair · case (ai stays together)', reveal: 're · veal (ea stays together)', increase: 'in · crease (ea stays together)', afloat: 'a · float (oa stays together)', oatmeal: 'oat · meal (oa and ea)', sleeve: 'sl · ee · v · e' },
 groups: [
- { bin: 'ai', tap: 'ai', words: ['brain', 'trainer', 'staircase', 'paint'] },
- { bin: 'ee, ea', tap: 'ee or ea', words: ['reveal', 'speed', 'increase', 'sleeve'] },
- { bin: 'oa', tap: 'oa', words: ['afloat', 'croak', 'coach', 'toast'] }
+ { blank: 'ai', bin: 'ai', tap: 'ai', words: ['brain', 'trainer', 'staircase', 'paint'] },
+ { blank: 'ee|ea', bin: 'ee, ea', tap: 'ee or ea', words: ['reveal', 'speed', 'increase', 'sleeve'] },
+ { blank: 'oa', bin: 'oa', tap: 'oa', words: ['afloat', 'croak', 'coach', 'toast'] }
 ],
 SENT: {
  brain: 'Your ___ helps you think.', trainer: 'The ___ helped me run faster.', staircase: 'Walk up the ___ slowly.', paint: 'We will ___ the sukkah walls.',
@@ -20,7 +20,7 @@ CLUE: { reveal: 'to show something hidden', increase: 'to make bigger', afloat: 
 RHY: [ ['rain', ['brain', 'train'], ['ran', 'speed']], ['seed', ['speed', 'need'], ['said', 'coach']], ['oak', ['croak', 'soak'], ['ache', 'paint']], ['meal', ['reveal', 'real'], ['mile', 'toast']], ['boast', ['toast', 'coast'], ['best', 'brain']] ],
 warm: [ ['tiger', 'A tiger has stripes.'], ['beside', 'Sit beside me.'] ],
 review: [ ['foggy', 'It was foggy.'], ['laws', 'The Torah has laws.'] ],
-heart: [ ['oatmeal', 'I eat oatmeal for breakfast.'], ['great', 'What a great day!'], ['break', 'Don’t break the cup.'] ],
+heart: [ ['build', 'We build a sukkah.'], ['great', 'What a great day!'], ['break', 'Don’t break the cup.'] ],
 sortSay: 'Sort by the vowel team.', sortHint: 'Find the two vowels side by side.',
 hook: { label: 'The pond', title: 'A frog began to <em>croak</em>.', pic: '/pics/bullfrog.webp', alt: 'A green bullfrog sitting at the edge of a pond',
  lines: ['A leaf stayed <b>afloat</b> on the pond.', 'a · float: the team oa stays together.', 'ai and oa usually sit in the middle of a word.'] },

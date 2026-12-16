@@ -3,7 +3,7 @@
    New rule: find the base word, then add the suffix. Before a suffix that starts with a consonant (ly, ful, ty, ness), keep the whole base: complete + ly, safe + ty, usual + ly (two l's), care + ful + ly.
    Sorted by suffix. Builds on: Unit 20. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws21', skill: 'I can add suffixes to a base word.', teams: 'ly|ion|ous|ic|ful|able|ty|ness',
+id: 'g5-ws21', skill: 'I can add suffixes to a base word.', builds: 'Unit 20: ance and ence', teams: 'ly|ion|ous|ic|ful|able|ty|ness',
 say: { usually: 'usual + ly (so two l’s)', finally: 'final + ly (so two l’s)', apparently: 'apparent + ly', completely: 'complete + ly (keep the e)', eventually: 'eventual + ly (so two l’s)', carefully: 'care + ful + ly (two l’s)',
  serious: 'se · ri · ous (ous says /us/)', furious: 'fu · ri · ous (fury: y to i, + ous)', eruption: 'erupt + ion', direction: 'direct + ion', position: 'po · si · tion', destruction: 'de · struc · tion',
  microscopic: 'mi · cro · scop · ic', allergic: 'al · ler · gic (g says /j/)', scientific: 'sci · en · tif · ic (sc says /s/)',

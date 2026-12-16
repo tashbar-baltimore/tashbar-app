@@ -23,7 +23,7 @@ hook: { label: 'Snow!', title: 'Look out the <em>window</em>!', pic: '/pics/g1-s
 warm: [['tree', 'A bird is in the tree.'], ['eat', 'We eat lunch at noon.']],
 teach: [
  { label: 'o', title: 'Watch me spell <em>go</em>.', parts: ['g', 'o'],
-   notes: ['First sound: <b>g</b>.', 'Then <b>o</b>. At the end of a short word, o says its name.'], end: 'g · o. <b>go</b>! Also no and so.' },
+   notes: ['First sound: <b>g</b>.', 'Then <b>o</b>. In go, no and so, o says its name.'], end: 'g · o. <b>go</b>! Also no and so.' },
  { label: 'oa', title: 'Watch me spell <em>boat</em>.', pic: '/pics/kabc-pic-boat.webp', parts: ['b', 'oa', 't'],
    notes: ['First sound: <b>b</b>.', 'Then <b>oa</b>. o and a say long o.', 'Last sound: <b>t</b>.'], end: 'b · oa · t. <b>boat</b>!' },
  { label: 'ow', title: 'Watch me spell <em>snow</em>.', parts: ['s', 'n', 'ow'],

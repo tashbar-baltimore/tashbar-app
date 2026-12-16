@@ -3,15 +3,15 @@
    New rule: a consonant + le is always the last syllable: ta · ble, sad · dle. A long vowel before it stays open (one consonant); a short vowel needs two consonants (dd, tt, mb, mp).
    /ul/ at the end can also be al or el (royal, label): learn those. terrible (three parts) is spelled in the "We do" step, not sorted. Builds on: Unit 11. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws14', skill: 'I can spell words that end in le, al or el.', teams: 'ea|ee|our|al|el|le',
+id: 'g5-ws14', skill: 'I can spell words that end in le, al or el.', builds: 'Unit 11: open syllables', teams: 'ea|ee|our|al|el|le',
 say: { stable: 'sta · ble (open: long a)', table: 'ta · ble (open: long a)', noble: 'no · ble (open: long o)', beetle: 'bee · tle (ee)', eagle: 'ea · gle (ea)',
  saddle: 'sad · dle (short a: dd)', cattle: 'cat · tle (short a: tt)', stumble: 'stum · ble (short u: mb)', kettle: 'ket · tle (short e: tt)', cripple: 'crip · ple (short i: pp)', sample: 'sam · ple (short a: mp)',
  royal: 'roy · al (ends with al)', hospital: 'hos · pi · tal (ends with al)', legal: 'le · gal (ends with al)', label: 'la · bel (ends with el)', vocal: 'vo · cal (ends with al)', journal: 'jour · nal (our says /er/; ends with al)', medal: 'med · al (ends with al)', several: 'sev · er · al (ends with al)',
  terrible: 'ter · ri · ble', entertain: 'en · ter · tain', encounter: 'en · coun · ter', southern: 'south · ern (ou says short u)', impossible: 'im · pos · si · ble', people: 'peo · ple (eo says long e)', castle: 'cas · tle (silent t)', camel: 'cam · el (ends with el)' },
 groups: [
- { bin: 'long vowel + one consonant + le', tap: 'a long vowel before le', tapSay: 'Tap words with a long vowel before le.', words: ['stable', 'table', 'noble', 'beetle', 'eagle'] },
- { bin: 'short vowel + two consonants + le', tap: 'two consonants before le', tapSay: 'Tap words with two consonants before le.', words: ['saddle', 'cattle', 'stumble', 'kettle', 'cripple', 'sample'] },
- { bin: 'al or el', tap: 'al or el at the end', tapSay: 'Tap words that end in al or el.', words: ['royal', 'hospital', 'legal', 'label', 'vocal', 'journal', 'medal', 'several'] }
+ { blank: '[^aeiou]le$', bin: 'long vowel + one consonant + le', tap: 'a long vowel before le', tapSay: 'Tap words with a long vowel before le.', words: ['stable', 'table', 'noble', 'beetle', 'eagle'] },
+ { blank: '[^aeiou]{2}le$', bin: 'short vowel + two consonants + le', tap: 'two consonants before le', tapSay: 'Tap words with two consonants before le.', words: ['saddle', 'cattle', 'stumble', 'kettle', 'cripple', 'sample'] },
+ { blank: 'al$|el$', bin: 'al or el', tap: 'al or el at the end', tapSay: 'Tap words that end in al or el.', words: ['royal', 'hospital', 'legal', 'label', 'vocal', 'journal', 'medal', 'several'] }
 ],
 SENT: {
  stable: 'The horse sleeps in the ___.', table: 'Set the ___ for Shabbos.', noble: 'Saving the kitten was a ___ deed.', beetle: 'A shiny black ___ crawled by.', eagle: 'The ___ built a nest high up.',

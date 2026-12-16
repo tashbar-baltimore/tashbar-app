@@ -3,15 +3,15 @@
    New rule: a prefix goes in front of a whole word and changes its meaning. Never drop or change a letter: dis + honest = dishonest, mis + spell = misspell.
    un, non, dis = not; re = again; mis = wrongly; under = below; over = too much; sub = under. Builds on: Grade 4 Unit 28. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws17', skill: 'I can add a prefix without changing the word.', teams: 'un|under|re|dis|non|mis|over|sub',
+id: 'g5-ws17', skill: 'I can add a prefix without changing the word.', builds: 'Level 4 Unit 28: prefixes and suffixes', teams: 'un|under|re|dis|non|mis|over|sub',
 say: { unusual: 'un + usual', underwater: 'under + water', unaware: 'un + aware', unfriendly: 'un + friendly', unfinished: 'un + finished', unimportant: 'un + important',
  regain: 're + gain', repaired: 'repair + ed (re is part of repair)', refreeze: 're + freeze', replenish: 're + plenish (to fill again)', reunite: 're + unite', rediscover: 're + discover', rewrap: 're + wrap (silent w)',
  disconnect: 'dis + connect', discourage: 'dis + courage', dishonest: 'dis + honest (silent h)', nonspecific: 'non + specific', misguide: 'mis + guide (silent u)', overwhelm: 'over + whelm', submerge: 'sub + merge',
  listen: 'lis · ten (silent t)', signal: 'sig · nal', fable: 'fa · ble', impatiently: 'im + patient + ly', inaccurate: 'in + accurate', misspell: 'mis + spell (so two s’s)', unnecessary: 'un + necessary (so two n’s)' },
 groups: [
- { bin: 'un, under (not, below)', tap: 'un at the start', tapSay: 'Tap words that start with un.', words: ['unusual', 'underwater', 'unaware', 'unfriendly', 'unfinished', 'unimportant'] },
- { bin: 're (again)', tap: 're at the start', tapSay: 'Tap words that start with re.', words: ['regain', 'repaired', 'refreeze', 'replenish', 'reunite', 'rediscover', 'rewrap'] },
- { bin: 'dis, non, mis, over, sub', tap: 'dis, non, mis, over or sub', tapSay: 'Tap: starts with dis, non, mis, over, sub.', words: ['disconnect', 'discourage', 'dishonest', 'nonspecific', 'misguide', 'overwhelm', 'submerge'] }
+ { bin: 'not, or undo it', tap: 'a prefix that means not or undo', tapSay: 'Tap words whose prefix means not.', words: ['unusual', 'unaware', 'unfriendly', 'unfinished', 'unimportant', 'dishonest', 'nonspecific', 'disconnect', 'discourage'] },
+ { bin: 'again', tap: 'a prefix that means again', tapSay: 'Tap words whose prefix means again.', words: ['regain', 'refreeze', 'replenish', 'reunite', 'rediscover', 'rewrap'] },
+ { bin: 'under, over or wrong', tap: 'a prefix that means under, over or wrong', tapSay: 'Tap: prefix means under, over or wrong.', words: ['underwater', 'submerge', 'overwhelm', 'misguide'] }
 ],
 SENT: {
  unusual: 'Snow in May is ___.', underwater: 'Fish can breathe ___.', unaware: 'He was ___ that we were behind him.', unfriendly: 'The guard dog looked ___.', unfinished: 'He left his homework ___.', unimportant: 'Skip the ___ details.',
@@ -23,9 +23,9 @@ RHY: [ ['regain', ['remain', 'explain'], ['region', 'dishonest']], ['unaware', [
 warm: [ ['listen', 'Please listen to Rebbi.'], ['fable', 'The fable ended with a lesson.'] ],
 review: [ ['inaccurate', 'The old map was inaccurate.'], ['impatiently', 'He waited impatiently for the bus.'] ],
 heart: [],
-sortSay: 'Sort by the prefix.', sortHint: 'Look at the first letters.',
+sortSay: 'Sort by what the prefix means.', sortHint: 'un, dis, non: not. re: again.',
 hook: { label: 'Under the sea', title: 'Fish live <em>underwater</em>.', pic: '/pics/kelp-forest-underwater.webp', alt: 'Tall brown kelp plants growing up through blue-green sea water, with sunlight above',
- lines: ['under + water = <b>underwater</b>.', 'A prefix goes in front of a whole word.', 'Keep every letter of both parts.'] },
+ lines: ['under + water = <b>underwater</b>.', 'Most prefixes go in front of a whole word.', 'Keep every letter of both parts.'] },
 hookb: { kind: 'pick', say: 'How is it built?', show: '<p class="spsent">Fish can breathe ___.</p>', opts: ['under + water', 'und + erwater'], right: 0, n: 'under',
  why: '<b>under + water</b>: a prefix + a whole word.', pay: 'under + water!' },
 teach: [
@@ -37,7 +37,7 @@ who: { kind: 'who', say: 'How do you spell "refreeze"? Who’s right?', show: '<
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'refreeze' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'refreze' } ], right: 0,
  why: 're + freeze: keep the whole word. <b>refreeze</b>.', pay: 'Shmuli kept freeze!', hint: 'Spell freeze first.' },
 we3: { w: 'disconnect', hint: 'dis, then connect.' },
-par: { who: 'Yehuda', pic: '/pics/kelp-forest-underwater.webp', alt: 'Kelp under the sea',
+par: { who: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', alt: 'Yehuda',
  text: 'Abba repaird the old chair. I was unawear he had started. The paint was still unfinnished. He did not want to discurage me. Then I helped him rewrapp a gift. It was not unimportent work.',
  fix: [['repaird', 'repaired'], ['unawear', 'unaware'], ['unfinnished', 'unfinished'], ['discurage', 'discourage'], ['rewrapp', 'rewrap'], ['unimportent', 'unimportant']] },
 oops: { say: 'Avi spelled dishonest as disonest. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',

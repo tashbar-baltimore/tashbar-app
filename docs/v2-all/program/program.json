@@ -11,95 +11,105 @@
       "lesson": "/g1-words/ws1.html",
       "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
       "code": "WS.G1.U01",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Short i",
       "lesson": "/g1-words/ws2.html",
       "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
       "code": "WS.G1.U02",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Short o",
       "lesson": "/g1-words/ws3.html",
       "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
       "code": "WS.G1.U03",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Short e",
       "lesson": "/g1-words/ws4.html",
       "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
       "code": "WS.G1.U04",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Short u",
       "lesson": "/g1-words/ws5.html",
       "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
       "code": "WS.G1.U05",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Blends",
       "lesson": "/g1-words/ws6.html",
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
       "code": "WS.G1.U06",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Digraphs th, sh",
       "lesson": "/g1-words/ws7.html",
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
       "code": "WS.G1.U07",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Digraphs ch, tch, wh, ph",
       "lesson": "/g1-words/ws8.html",
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
       "code": "WS.G1.U08",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Long a (a_e)",
       "lesson": "/g1-words/ws9.html",
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
       "code": "WS.G1.U09",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Long i (i_e)",
       "lesson": "/g1-words/ws10.html",
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
       "code": "WS.G1.U10",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Long o and u (o_e, u_e)",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws11.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U11",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Long e (e, ee, ea)",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws12.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U12",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Long o (o, oa, ow)",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws13.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U13",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Long i (i, y, igh)",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws14.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U14",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "r-controlled vowels",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws15.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U15",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Diphthongs ou, ow, oi, oy",
@@ -844,9 +854,39 @@
       "game": "The Sky Bridges, level C1 Count on and back"
      },
      {
-      "skill": "Tell time on a clock (book 1.4, to read when sent smaller)",
-      "lesson": "",
-      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
+      "skill": "Tell time to the hour and half hour (book 1.4 \"Clocks\"; details when the book comes smaller)",
+      "lesson": "/g1-math/clock.html",
+      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
+      "code": "MATH.MEAS.L02.02",
+      "game": "none yet: no game practices telling time (waits on 2G)"
+     },
+     {
+      "skill": "Make a ten to add (8 + 5 = 10 + 3)",
+      "lesson": "/g1-math/ten.html",
+      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md: book 1.4 adding review) and the Grade 2 practice book order (sources/math-workbooks.md: make a ten after doubles)",
+      "code": "MATH.OPS.L02.05",
+      "game": "The Sky Bridges, make-ten level"
+     },
+     {
+      "skill": "Find the missing number (8 + ? = 13; take away by thinking addition)",
+      "lesson": "/g1-math/miss.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: missing numbers, think addition), between her book 1.2 and Level 2",
+      "code": "MATH.OPS.L02.06",
+      "game": "The Sky Bridges, missing-piece level"
+     },
+     {
+      "skill": "Add three numbers (find a ten or a double first)",
+      "lesson": "/g1-math/add3n.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: add 3 numbers), between her book 1.2 and Level 2",
+      "code": "MATH.OPS.L02.07",
+      "game": "none yet: no game practices adding three numbers (waits on 2G)"
+     },
+     {
+      "skill": "Compare two-digit numbers with >, < and =",
+      "lesson": "/g1-math/cmp.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: compare >, <, =), after her book 1.2 place value",
+      "code": "MATH.PV.L02.02",
+      "game": "The Builders' Yard (Level 1 rungs coming)"
      },
      {
       "skill": "Add and take away review (book 1.4)",
@@ -1594,7 +1634,7 @@
       "skill": "Write and read expressions",
       "lesson": "/g5-math/expr6.html",
       "plan": "/g5-math/expr6.html",
-      "status": "draft: plays to Done at both sizes; review next (MATH-G7)",
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "code": "MATH.OPS.L06.07",
       "game": "The Builders' Yard (level to come)",
@@ -1608,7 +1648,7 @@
       "game": "The Builders' Yard (level to come)",
       "plan": "/g5-math/eq6.html",
       "lesson": "/g5-math/eq6.html",
-      "status": "draft: plays to Done at both sizes; review next (MATH-G7)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Add and subtract unlike fractions",

@@ -1,0 +1,30 @@
+{
+ "batch": "SNOW-2-LOOK (Snowline review 3: painted pines, rocks, Big air boy, FIX3 Final stretch label; Level 4 and 5 answers)",
+ "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of Snowline)",
+ "date": "2026-12-16",
+ "kind": "game look review",
+ "how": "Played Snowline at 1366 and 390 to the end with a bank-judging player (shots at gate 1, gate 9, Big air, Final stretch, end); no page errors. Read a sample of 40 'which word fits', 20 rhyme and 10 sort items from Level 4 and 5 mountains, and every sort item whose word can be said two ways. Ran mk-ws.js to compare the bank with its maker (then put the committed file back; not mine).",
+ "scores": {"look": 4, "correct": 3, "excitement": 4, "fun": 4, "feel": 4, "phone": 3},
+ "overall": 4,
+ "verdict": "Pass with fixes",
+ "seen": [
+  "Painted pines and rocks stand on every slope; no low-poly cones or grey lumps left.",
+  "Big air shows the same painted tucked boy over his shadow; reads well at both sizes.",
+  "FIX3: the 'Final stretch' label near the flag is still there at 16/20; fine, it fades by the flag."
+ ],
+ "wrong_answers": [
+  "G5U1 sort 'lead' in 'short a/e': lead can also be said with long e (lead the way). Use a word with one sound only (bread, head, sweat).",
+  "G5U1 sort 'dove' in 'short u': dove can also be long o (he dove in). Use glove or shove."
+ ],
+ "change": [
+  "Phone (390): the 'Final stretch! Beat the sled to the hollow: 5 clean gates.' banner wraps one word per line and covers the question and the gates. Give it a short phone line, as was done for Big air ('Final stretch! 5 clean gates.').",
+  "1366: the Big air and Final stretch banners (1.6 s) sit over the gate words while the gates are already live. Hold the gates until the banner is gone, or put the banner above the question.",
+  "End card: the '20 in a row! +$1.00' toast covers the summary text (more on the phone). Move the toast or show it before the card.",
+  "ws-bank.js is not current with mk-ws.js: running the maker changes the read decoys in G4U3, G4U7, G4U19, G4U21, G4U22 (e.g. G4U21 ['read','busy','buy','boy']). Run node mk-ws.js, check the new items, commit, so tests/snowline.js does not fail on 'ws-bank.js was not current'."
+ ],
+ "weak_but_ok": [
+  "G5U2 'I will _ with my brother to share.' (plead): the sentence is odd; 'Please do not _ for more candy.' reads more naturally.",
+  "G5U8 'We _ on Zeidy's map.' (relied): fine, but say 'We relied on Zeidy's map to find the way.' for more help."
+ ],
+ "answers": "Every other sampled fit, rhyme and sort item has one right answer and decoys that do not fit."
+}

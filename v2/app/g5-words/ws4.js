@@ -3,7 +3,7 @@
    New rule: /är/ (car) is ar, and once ear (heart). /âr/ (care) is are or ear (fare, swear). /ôr/ (for) is or, ore, oar, our (scorn, swore, aboard, source);
    sword has a silent w. Builds on: Grade 4 Unit 9. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws4', skill: 'I can spell ar, air and or sounds.', teams: 'ear|are|oar|our|ore|ar|or|ch|sh|rc|ce|ge',
+id: 'g5-ws4', skill: 'I can spell ar, air and or sounds.', builds: 'Level 4 Unit 9: ar and or', teams: 'ear|are|oar|our|ore|ar|or|ch|sh|rc|ce|ge',
 say: { fare: 'f · are (are says /air/)', flare: 'f · l · are (are says /air/)', swore: 's · w · ore (ore says /or/)', bruise: 'b · r · ui · s · e (ui says /oo/)', view: 'v · iew (says /yoo/)', bear: 'b · ear (ear says /air/)', wear: 'w · ear (ear says /air/)', four: 'f · our (our says /or/)', heart: 'h · ear · t (ear says /ar/ here)', swear: 's · w · ear (ear says /air/ here)', sword: 's · or · d (w is silent)', source: 's · our · ce (our says /or/, c says /s/)', course: 'c · our · se (our says /or/)',
  coarse: 'c · oar · se (oar says /or/)', aboard: 'a · board (oar says /or/)', scarce: 's · c · ar · ce (ar says /air/ here; ce says /s/)', squares: 's · qu · are · s', force: 'f · or · ce (c says /s/)', barge: 'b · ar · ge (g says /j/)',
  soothe: 's · oo · th · e', prove: 'p · r · o · v · e (o says /oo/)', uproar: 'up · roar' },
@@ -23,8 +23,8 @@ warm: [ ['view', 'What a view!'], ['bruise', 'I have a bruise.'] ],
 review: [ ['prove', 'Can you prove it?'], ['uproar', 'The news caused an uproar.'] ],
 heart: [ ['bear', 'A bear lives in the woods.'], ['wear', 'Wear your coat.'], ['four', 'I have four books.'] ],
 sortSay: 'Sort by the vowel sound.', sortHint: 'Say it. Car, care or for?',
-hook: { label: 'The harbor', title: 'A long <em>barge</em> came into the harbor.', pic: '/pics/g1-harbor-bg.webp', alt: 'A painted turquoise harbor with a wooden dock',
- lines: ['The captain called, “All <b>aboard</b>!”', 'barge: /ar/. aboard: /or/.', 'And the bus <b>fare</b>? /air/!'] },
+hook: { label: 'The harbor', title: 'A long <em>barge</em> came down the river.', pic: '/pics/ws-w-barge.webp', alt: 'A long flat river barge loaded with coal',
+ lines: ['The captain called, “All <b>aboard</b>!”', 'barge: /ar/. aboard: /or/.', 'Each rider paid a <b>fare</b>. /air/!'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">A rose has a sharp ___.</p>', opts: ['thorn', 'thoarn'], right: 0, n: 'thorn',
  why: 'Most /or/ words use just <b>or</b>: <b>thorn</b>, like born.', pay: 'or, like born!' },
 teach: [

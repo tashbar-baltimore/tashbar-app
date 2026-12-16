@@ -3,15 +3,15 @@
    New rule: when two vowels sit side by side but each says its own sound, split between them: ri · ot, po · et. They are not a team.
    Sorted by the vowel pair. Builds on: Unit 11 (open syllables). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws12', skill: 'I can split two vowels that are not a team.', teams: 'er|or|y',
+id: 'g5-ws12', skill: 'I can split two vowels that are not a team.', builds: 'Unit 11: open syllables', teams: 'er|or|y',
 say: { video: 'vid · e · o', ideas: 'i · de · as', rodeo: 'ro · de · o', meteor: 'me · te · or', meander: 'me · an · der', poet: 'po · et',
  riot: 'ri · ot', diary: 'di · a · ry', diet: 'di · et', trial: 'tri · al', piano: 'pi · an · o', radio: 'ra · di · o', patriot: 'pa · tri · ot', diameter: 'di · am · e · ter',
  fluid: 'flu · id', ruin: 'ru · in', cruel: 'cru · el', genuine: 'gen · u · ine (ine says /in/)', casual: 'cas · u · al (s says /zh/)', fuel: 'fu · el',
  recent: 're · cent', closet: 'clos · et', minus: 'mi · nus', situation: 'sit · u · a · tion', variety: 'va · ri · e · ty', create: 'cre · ate', lion: 'li · on' },
 groups: [
- { bin: 'ia, io, ie', tap: 'ia, io or ie', tapSay: 'Tap words with ia, io or ie.', words: ['riot', 'diary', 'diet', 'trial', 'piano', 'radio', 'patriot', 'diameter'] },
- { bin: 'ea, eo, oe', tap: 'ea, eo or oe', tapSay: 'Tap words with ea, eo or oe.', words: ['video', 'ideas', 'rodeo', 'meteor', 'meander', 'poet'] },
- { bin: 'ui, ue, ua', tap: 'ui, ue or ua', tapSay: 'Tap words with ui, ue or ua.', words: ['fluid', 'ruin', 'cruel', 'genuine', 'casual', 'fuel'] }
+ { blank: 'ia|io|ie', bin: 'ia, io, ie', tap: 'ia, io or ie', tapSay: 'Tap words with ia, io or ie.', words: ['riot', 'diary', 'diet', 'trial', 'piano', 'radio', 'patriot', 'diameter'] },
+ { blank: 'ea|eo|oe', bin: 'ea, eo, oe', tap: 'ea, eo or oe', tapSay: 'Tap words with ea, eo or oe.', words: ['video', 'ideas', 'rodeo', 'meteor', 'meander', 'poet'] },
+ { blank: 'ui|ue|ua', bin: 'ui, ue, ua', tap: 'ui, ue or ua', tapSay: 'Tap words with ui, ue or ua.', words: ['fluid', 'ruin', 'cruel', 'genuine', 'casual', 'fuel'] }
 ],
 SENT: {
  riot: 'The angry crowd started a ___.', diary: 'He writes in his ___ every night.', diet: 'Fruit is part of a healthy ___.', trial: 'The judge began the ___.', piano: 'Moshe plays the ___ at the simcha.', radio: 'Tatty heard the news on the ___.', patriot: 'A ___ loves his country.', diameter: 'The ___ goes across the middle of a circle.',

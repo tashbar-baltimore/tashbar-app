@@ -5,7 +5,7 @@
    -ly how, -ion a thing or act, -ed past. Spell each part; change the base only by the rules (happy → happily). Builds on: Units 6, 10, 17.
    Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws28', skill: 'I can spell words with prefixes and suffixes.', teams: 'ea|ie|ion',
+id: 'g4-ws28', skill: 'I can spell words with prefixes and suffixes.', builds: 'Unit 6: prefixes; Unit 10: suffixes; Unit 17: y to i', teams: 'ea|ie|ion',
 say: { route: 'r · ou · t + silent e (a way to go)', flour: 'fl · our (for baking)', carefully: 'care + ful + ly', incorrect: 'in + correct', beautiful: 'beauty: y to i, + ful (a heart word)', different: 'dif · fer · ent', favorite: 'fa · vor · ite (a heart word)', infrequent: 'in + frequent', interstate: 'inter + state', unkind: 'un + kind', interview: 'inter + view',
  action: 'act + ion (ion says /shun/)', happily: 'happy: y to i, + ly', kindly: 'kind + ly', sadly: 'sad + ly',
  unchanged: 'un + change + d (change already ends in e)', reaction: 're + act + ion (ion says /shun/)', unhappily: 'un + happy: y to i, + ly', unkindly: 'un + kind + ly' },
@@ -25,7 +25,7 @@ warm: [ ['route', 'The bus takes a long route.'], ['flour', 'We bake with flour.
 review: [ ['carefully', 'Carry it carefully.'], ['incorrect', 'That answer is incorrect.'] ],
 heart: [ ['beautiful', 'What a beautiful day!'], ['different', 'We have different books.'], ['favorite', 'Shabbos is my favorite day.'] ],
 sortSay: 'Sort by the parts added.', sortHint: 'Find the base word. What was added?',
-hook: { label: 'Road trip', title: 'We drove on the <em>interstate</em>.', pic: '/pics/core-math-frac0401-today.webp', alt: 'Two boys at a bus stop point down a long road lined with bus stops',
+hook: { label: 'Road trip', title: 'We drove on the <em>interstate</em>.', pic: '/pics/ss-hist-license-plates-highway.webp', alt: 'From the back seat of a car on a highway, a boy points ahead while his father drives',
  lines: ['We sang <b>happily</b> the whole way.', 'inter + state. happy → happily.', 'A part before, or a part after!'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The plan stayed ___.</p>', opts: ['unchanged', 'unchangeed'], right: 0, n: 'unchanged',
  why: 'change ends in e, so add just d: <b>unchanged</b>.', pay: 'un + change + d!' },
@@ -38,7 +38,7 @@ who: { kind: 'who', say: 'How do you spell "interview"? Who’s right?', show: '
  opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'interview' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'intervew' } ], right: 0,
  why: 'inter + view. Keep view whole: <b>interview</b>.', pay: 'Eli kept view whole!', hint: 'inter, plus which word?' },
 we3: { w: 'sadly', hint: 'sad, then ly.' },
-par: { who: 'Yossi', pic: '/pics/core-math-frac0401-today.webp', alt: 'Boys at a bus stop by a long road',
+par: { who: 'Yossi', pic: '/pics/ss-hist-license-plates-highway.webp', alt: 'A boy and his father driving on a highway',
  text: 'We drove on the intrestate. Stops were infreqent. We sang happyly. My brother was not unkine to anyone. The plan stayed unchangd. My recation was a big smile.',
  fix: [['intrestate', 'interstate'], ['infreqent', 'infrequent'], ['happyly', 'happily'], ['unkine', 'unkind'], ['unchangd', 'unchanged'], ['recation', 'reaction']] },
 oops: { say: 'Chaim spelled kindly as kindley. Why is it wrong?', pic: '/pics/core-f-cast-chaim.webp', alt: 'Chaim',

@@ -3,13 +3,13 @@
    New rule: a closed syllable ends with a consonant, and its vowel is most often short. With two consonants between vowels, split between them: den · tist, jog · ger.
    If you hear one sound in the middle after a short vowel, it is often a double letter (hollow, summon). Builds on: Grade 4 Unit 21. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws10', skill: 'I can spell words with closed syllables.', teams: 'er|ow|ar|ey|ure|ire',
+id: 'g5-ws10', skill: 'I can spell words with closed syllables.', builds: 'Level 4 Unit 21: closed syllables', teams: 'er|ow|ar|ey|ure|ire',
 say: { jogger: 'jog · ger', flatter: 'flat · ter', hollow: 'hol · low', blizzard: 'bliz · zard', goggles: 'gog · gles', summon: 'sum · mon', kennel: 'ken · nel', valley: 'val · ley', gallop: 'gal · lop',
  dentist: 'den · tist', fifteen: 'fif · teen', submit: 'sub · mit', mustang: 'mus · tang', absent: 'ab · sent', empire: 'em · pire', culture: 'cul · ture', excite: 'ex · cite', fragment: 'frag · ment', vulture: 'vul · ture', pigment: 'pig · ment',
  'won’t': 'will + not = won’t (a special one)', 'shouldn’t': 'should + not = shouldn’t', 'we’re': 'we + are = we’re', clammy: 'clam · my', hammock: 'ham · mock', 'didn’t': 'did + not = didn’t', 'they’re': 'they + are = they’re' },
 groups: [
- { bin: 'double consonant', tap: 'a double middle consonant', tapSay: 'Tap words with a double middle consonant.', words: ['jogger', 'flatter', 'hollow', 'blizzard', 'goggles', 'summon', 'kennel', 'valley', 'gallop'] },
- { bin: 'two different consonants', tap: 'two different middle consonants', tapSay: 'Tap words with two different middle consonants.', words: ['dentist', 'fifteen', 'submit', 'mustang', 'absent', 'empire', 'culture', 'excite', 'fragment', 'vulture', 'pigment'] }
+ { blank: '([b-df-hj-np-tv-z])\\1', bin: 'double consonant', tap: 'a double middle consonant', tapSay: 'Tap words with a double middle consonant.', words: ['jogger', 'flatter', 'hollow', 'blizzard', 'goggles', 'summon', 'kennel', 'valley', 'gallop'] },
+ { blank: '(?<=[aeiou])[^aeiou]{2}(?=[aeiou])', bin: 'two different consonants', tap: 'two different middle consonants', tapSay: 'Tap words with two different middle consonants.', words: ['dentist', 'fifteen', 'submit', 'mustang', 'absent', 'empire', 'culture', 'excite', 'fragment', 'vulture', 'pigment'] }
 ],
 SENT: {
  jogger: 'A ___ ran past our house.', flatter: 'The pancake got ___ when I pressed it.', hollow: 'An owl lives in the ___ tree.', blizzard: 'The ___ closed the schools.', goggles: 'Wear ___ to protect your eyes.', summon: 'Ring the bell to ___ the boys.', kennel: 'The dog sleeps in a ___.', valley: 'A river runs through the ___.', gallop: 'Watch the horses ___ across the field.',
@@ -32,13 +32,13 @@ teach: [
 ],
 who: { kind: 'who', say: 'How do you spell "kennel"? Who’s right?', show: '<p class="spsent">The dog sleeps in a ___.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'kennel' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'kenel' } ], right: 0,
- why: 'ken · nel: short e, then one /n/ sound. Double it: <b>kennel</b>.', pay: 'Shmuli doubled the n!', hint: 'Clap it: ken-nel.' },
+ why: 'ken · nel: here the n is doubled: <b>kennel</b>. Clap it to hear both parts.', pay: 'Shmuli doubled the n!', hint: 'Clap it: ken-nel.' },
 we3: { w: 'dentist', hint: 'den, then tist.' },
 par: { who: 'Yehuda', pic: '/pics/emek-haelah-valley-view.webp', alt: 'A wide valley of fields and hills',
  text: 'We hiked into the valy. I counted fiveteen sheep. A horse began to galop. I found a fragmint of clay. Then a vulcher flew overhead. Two boys were absint that day.',
  fix: [['valy', 'valley'], ['fiveteen', 'fifteen'], ['galop', 'gallop'], ['fragmint', 'fragment'], ['vulcher', 'vulture'], ['absint', 'absent']] },
 oops: { say: 'Avi spelled summon as sumon. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Ring the bell to <b>sumon</b> the boys.', opts: ['sum · mon: short u, so double the m.', 'summon ends with en.', 'summon has a long u.'], right: 0, n: 'mm',
+ wrote: 'Ring the bell to <b>sumon</b> the boys.', opts: ['sum · mon: summon has two m’s.', 'summon ends with en.', 'summon has a long u.'], right: 0, n: 'mm',
  why: 'sum · mon: two m’s. <b>summon</b>.', pay: 'Double the m!', w: 'summon' },
 done: { say: 'I can spell closed syllables!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
 });

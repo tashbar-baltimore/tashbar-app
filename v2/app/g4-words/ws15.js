@@ -4,7 +4,7 @@
    New rule: a compound word is two words joined. Spell each small word just as it is; drop nothing and add nothing (over + do = overdo).
    Builds on: Unit 6 (prefixes: a part added to the start). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws15', skill: 'I can spell compound words.', teams: 'ow|ir|oa|oo|ou|ea|er|sh|ight|ind',
+id: 'g4-ws15', skill: 'I can spell compound words.', builds: 'Unit 6: prefixes (a part added to a word)', teams: 'ow|ir|oa|oo|ou|ea|er|sh|ight|ind',
 say: { fishbowl: 'fish + bowl, keep both whole', campfire: 'camp + fire, keep both whole', railroad: 'rail + road, keep both whole', bedroom: 'bed + room, keep both whole', yourself: 'your + self, keep both whole', lookout: 'look + out, keep both whole', overhead: 'over + head, keep both whole',
  snowstorm: 'snow + storm, keep both whole', blindfold: 'blind + fold, keep both whole', overdo: 'over + do, keep both whole', overnight: 'over + night, keep both whole', overcoat: 'over + coat, keep both whole' , thumbs: 'th · u · m · s (b is silent)', everyone: 'ev · er · y · one' },
 groups: [

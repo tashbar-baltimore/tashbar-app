@@ -3,10 +3,11 @@
    New rule: a short vowel is most often one vowel letter in a closed syllable (stump, batch). Some short vowels hide in other spellings:
    ou in rough and tough, au in laugh, ue in guess, ea in lead (the metal), o_e in dove (the bird). Builds on: Grade 4 Unit 1. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws1', skill: 'I can spell short vowels, even tricky ones.', teams: 'ough|augh|ue|ea|tch|ck|sh|ng|th|ff|ss',
+id: 'g5-ws1', skill: 'I can spell short vowels, even tricky ones.', builds: 'Level 4 Unit 1: short vowels', teams: 'ough|augh|ue|ea|tch|ck|sh|ng|th|ff|ss',
 say: { does: 'd · oe · s (oe says short u)', rough: 'r · ou · gh (ou says short u, gh says /f/)', tough: 't · ou · gh (ou says short u, gh says /f/)', laugh: 'l · au · gh (au says short a, gh says /f/)', guess: 'g · ue · ss (u is silent, e is short)',
  lead: 'l · ea · d (ea says short e, like the metal)', dove: 'd · o · v · e (o says short u; no word ends in v)', sense: 's · e · n · s · e (the e at the end is silent)',
  happily: 'happy: y to i, + ly', unkind: 'un + kind', carefully: 'care + ful + ly' },
+cue: { lead: 'the metal', dove: 'the bird' },
 groups: [
  { bin: 'short u', tap: 'short u', words: ['jut', 'shrug', 'stuff', 'gush', 'stump', 'rough', 'tough', 'dove'] },
  { bin: 'short a or e', tap: 'short a or e', words: ['tenth', 'sense', 'damp', 'scan', 'batch', 'laugh', 'guess', 'lead'] },
@@ -30,7 +31,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
 teach: [
  { label: 'short u', title: 'Watch me spell <em>stump</em>.', parts: ['s', 't', 'u', 'm', 'p'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', 'Short u. One letter: <b>u</b>.', '/m/. Write <b>m</b>.', '/p/. Write <b>p</b>.'], end: 'Most short vowels: one letter. stump.' },
  { label: 'tricky', title: 'Now <em>tough</em>.', parts: ['t', 'ou', 'gh'], notes: ['/t/. Write <b>t</b>.', 'Short u. Here it is <b>ou</b>.', '/f/. Here it is <b>gh</b>.'], end: 'tough, like rough: ough.' },
- { label: 'tricky', title: 'Now <em>guess</em>.', parts: ['g', 'u', 'e', 'ss'], notes: ['/g/. Write <b>g</b>.', 'A silent <b>u</b> keeps the g hard.', 'Short e. Write <b>e</b>.', '/s/ after a short vowel. Write <b>ss</b>.'], end: 'g, silent u, e, ss: guess.' }
+ { label: 'tricky', title: 'Now <em>guess</em>.', parts: ['g', 'u', 'e', 'ss'], notes: ['/g/. Write <b>g</b>.', 'A silent <b>u</b> keeps the g hard.', 'Short e. Write <b>e</b>.', '/s/ at the end, after a short vowel. Here it is <b>ss</b>.'], end: 'g, silent u, e, ss: guess. (bus and yes use one s.)' }
 ],
 who: { kind: 'who', say: 'How do you spell "batch"? Who’s right?', show: '<p class="spsent">Ima baked a ___ of cookies.</p>',
  opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'bach' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'batch' } ], right: 1,

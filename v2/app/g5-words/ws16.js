@@ -3,17 +3,17 @@
    New rule: the soft ending /un/ can be spelled en, an, on or ain; /ul/ can be al, el or le. You cannot hear which, so look at the word and learn it.
    Helpers: a verb made from a noun often adds en (fright, frighten; length, lengthen). Builds on: Units 14-15. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws16', skill: 'I can spell /ul/ and /un/ at the end of a word.', teams: 'oo|ou|ai|ng|gth|sh|ck|tz|zz',
+id: 'g5-ws16', skill: 'I can spell /ul/ and /un/ at the end of a word.', builds: 'Units 14-15: le, al, el and er, or, ar endings', teams: 'oo|ou|ai|ng|gth|sh|ck|tz|zz',
 say: { woolen: 'wool · en (ends with en)', listen: 'lis · ten (silent t; ends with en)', frighten: 'fright + en (igh)', lengthen: 'length + en',
  slogan: 'slo · gan (ends with an)', heron: 'her · on (ends with on)', captain: 'cap · tain (ends with ain)', mountain: 'moun · tain (ends with ain)',
  sandal: 'san · dal (ends with al)', signal: 'sig · nal (g is heard here; ends with al)', global: 'glo · bal (ends with al)', practical: 'prac · ti · cal (ends with al)', bushel: 'bush · el (ends with el)', marvel: 'mar · vel (ends with el)', barrel: 'bar · rel (ends with el)', pretzel: 'pret · zel (ends with el)',
  fable: 'fa · ble (ends with le)', chuckle: 'chuck · le (ck, then le)', angle: 'an · gle (ends with le)', nozzle: 'noz · zle (ends with le)',
  scissors: 'scis · sors (sc says /s/, ss says /z/)', pillar: 'pil · lar', governor: 'gov · er · nor', dungeon: 'dun · geon (geon says /jun/)', salmon: 'sal · mon (silent l)', often: 'of · ten (the t is often silent)' },
 groups: [
- { bin: 'en', tap: 'en at the end', tapSay: 'Tap words that end in en.', words: ['woolen', 'listen', 'frighten', 'lengthen'] },
- { bin: 'an, on, ain', tap: 'an, on or ain at the end', tapSay: 'Tap words that end in an, on, ain.', words: ['slogan', 'heron', 'captain', 'mountain'] },
- { bin: 'al or el', tap: 'al or el at the end', tapSay: 'Tap words that end in al or el.', words: ['sandal', 'signal', 'global', 'practical', 'bushel', 'marvel', 'barrel', 'pretzel'] },
- { bin: 'le', tap: 'le at the end', tapSay: 'Tap words that end in le.', words: ['fable', 'chuckle', 'angle', 'nozzle'] }
+ { blank: 'en$', bin: 'en', tap: 'en at the end', tapSay: 'Tap words that end in en.', words: ['woolen', 'listen', 'frighten', 'lengthen'] },
+ { blank: 'ain$|an$|on$', bin: 'an, on, ain', tap: 'an, on or ain at the end', tapSay: 'Tap words that end in an, on, ain.', words: ['slogan', 'heron', 'captain', 'mountain'] },
+ { blank: 'al$|el$', bin: 'al or el', tap: 'al or el at the end', tapSay: 'Tap words that end in al or el.', words: ['sandal', 'signal', 'global', 'practical', 'bushel', 'marvel', 'barrel', 'pretzel'] },
+ { blank: 'le$', bin: 'le', tap: 'le at the end', tapSay: 'Tap words that end in le.', words: ['fable', 'chuckle', 'angle', 'nozzle'] }
 ],
 SENT: {
  woolen: 'He wore a warm ___ hat.', listen: 'Please ___ when Rebbi speaks.', frighten: 'Loud thunder can ___ a baby.', lengthen: 'The tailor will ___ his pants.',

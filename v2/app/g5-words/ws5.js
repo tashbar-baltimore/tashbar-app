@@ -3,15 +3,15 @@
    New rule: /ûr/ (her) is er, ir or ur; no rule tells which, so learn each by look. After w it is often or (word, work). ear says /ûr/ in learn and yearn.
    Builds on: Grade 4 Unit 11. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws5', skill: 'I can spell every /er/ spelling.', teams: 'ear|er|ir|ur|or|ve|ch|sh|st|ng|qu',
+id: 'g5-ws5', skill: 'I can spell every /er/ spelling.', builds: 'Level 4 Unit 11: er, ir and ur', teams: 'ear|er|ir|ur|or|ve|ch|sh|st|ng|qu',
 say: { were: 'w · ere (said /wer/)', heart: 'h · ear · t (ear says /ar/ here)', source: 's · our · ce (our says /or/)', journey: 'jour · ney (our says /er/)', earth: 'ear · th (ear says /er/)', word: 'w · or · d (after w, or says /er/)', work: 'w · or · k (after w, or says /er/)', learning: 'l · ear · n · ing (ear says /er/)', yearns: 'y · ear · n · s (ear says /er/)',
  midterm: 'mid · term', return: 're · turn', nerve: 'n · er · v · e (no word ends in v)', verse: 'v · er · s · e', swerve: 's · w · er · v · e (no word ends in v)',
  aboard: 'a · board (oar says /or/)', barge: 'b · ar · ge (g says /j/)', scarce: 's · c · ar · ce (said /skairs/)' },
 groups: [
- { bin: 'er', tap: 'er', tapSay: 'Tap words where /er/ is spelled er.', words: ['nerve', 'verse', 'stern', 'midterm', 'swerve'] },
- { bin: 'ir', tap: 'ir', tapSay: 'Tap words where /er/ is spelled ir.', words: ['squirt', 'thirst', 'shirt', 'squirm'] },
- { bin: 'ur', tap: 'ur', tapSay: 'Tap words where /er/ is spelled ur.', words: ['surf', 'lurk', 'spurts', 'lurch', 'blurt', 'spur', 'return'] },
- { bin: 'or, ear', tap: 'or or ear', tapSay: 'Tap words with /er/ spelled or, ear.', words: ['word', 'work', 'learning', 'yearns'] }
+ { blank: 'er', bin: 'er', tap: 'er', tapSay: 'Tap words where /er/ is spelled er.', words: ['nerve', 'verse', 'stern', 'midterm', 'swerve'] },
+ { blank: 'ir', bin: 'ir', tap: 'ir', tapSay: 'Tap words where /er/ is spelled ir.', words: ['squirt', 'thirst', 'shirt', 'squirm'] },
+ { blank: 'ur', bin: 'ur', tap: 'ur', tapSay: 'Tap words where /er/ is spelled ur.', words: ['surf', 'lurk', 'spurts', 'lurch', 'blurt', 'spur', 'return'] },
+ { blank: 'ear|or', bin: 'or, ear', tap: 'or or ear', tapSay: 'Tap words with /er/ spelled or, ear.', words: ['word', 'work', 'learning', 'yearns'] }
 ],
 SENT: {
  nerve: 'A ___ in my tooth hurt.', verse: 'We sang the first ___ of the song.', stern: 'The rebbi gave a ___ look.', midterm: 'We studied hard for the ___ test.', swerve: 'The bike had to ___ around the rock.',

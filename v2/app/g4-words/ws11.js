@@ -4,12 +4,12 @@
    New rule: er, ir and ur all say /er/. No rule tells which one, so we learn each word by its look; after w, or also says /er/ (worse).
    Builds on: Unit 9 (ar and or). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws11', skill: 'I can spell words with er, ir and ur.', teams: 'er|ir|ur|or|ey|le|ea',
-say: { clerk: 'c \u00b7 l \u00b7 er \u00b7 k', worse: 'w · or (after w, or says /er/) · s · e' },
+id: 'g4-ws11', skill: 'I can spell words with er, ir and ur.', builds: 'Unit 9: ar and or', teams: 'er|ir|ur|or|ey|le|ea',
+say: { clerk: 'c \u00b7 l \u00b7 er \u00b7 k', worse: 'w · or (here or says /er/: learn it by heart) · s · e' },
 groups: [
- { bin: 'er', tap: 'er', words: ['herb', 'fern', 'clerk', 'perch'] },
- { bin: 'ir', tap: 'ir', words: ['shirt', 'first', 'bird', 'dirt'] },
- { bin: 'ur', tap: 'ur', words: ['curl', 'turkey', 'turn', 'nurse', 'purple'] }
+ { blank: 'er', bin: 'er', tap: 'er', words: ['herb', 'fern', 'clerk', 'perch'] },
+ { blank: 'ir', bin: 'ir', tap: 'ir', words: ['shirt', 'first', 'bird', 'dirt'] },
+ { blank: 'ur', bin: 'ur', tap: 'ur', words: ['curl', 'turkey', 'turn', 'nurse', 'purple'] }
 ],
 SENT: {
  herb: 'Mint is an ___ that smells fresh.', fern: 'A green ___ grows in the shade.', clerk: 'The ___ put our milk in a bag.', perch: 'The bird sat on its ___, a little bar.',

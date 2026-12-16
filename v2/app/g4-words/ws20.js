@@ -4,13 +4,13 @@
    New rule: /ô/ (as in saw) is spelled aw (straw), au or augh (caught), ough (fought), or a before l (small, halt; in talk and stalk the l is silent).
    Builds on: Unit 19. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws20', skill: 'I can spell aw, augh, ough and al.', teams: 'augh|ough|aw|al|ll|ng|st|lk',
+id: 'g4-ws20', skill: 'I can spell aw, augh, ough and al.', builds: 'Unit 19: oi, oy, ou and ow', teams: 'augh|ough|aw|al|ll|ng|st|lk',
 say: { awe: 'aw + e (a silent e at the end)', caught: 'c · augh (says /aw/) · t', taught: 't · augh (says /aw/) · t', fought: 'f · ough (says /aw/) · t', cough: 'c · ough (says /awf/)',
  stalk: 's · t · al (the l is silent) · k', talking: 't · al (the l is silent) · k · ing', halt: 'h · al · t', small: 's · m · all' },
 groups: [
- { bin: 'aw', tap: 'aw', words: ['straw', 'laws', 'awe', 'draw'] },
- { bin: 'augh, ough', tap: 'augh or ough', words: ['caught', 'taught', 'fought', 'cough'] },
- { bin: 'a before l', tap: 'a before l', words: ['halt', 'stalk', 'talking', 'small'] }
+ { blank: 'aw', bin: 'aw', tap: 'aw', words: ['straw', 'laws', 'awe', 'draw'] },
+ { blank: 'augh|ough', bin: 'augh, ough', tap: 'augh or ough', words: ['caught', 'taught', 'fought', 'cough'] },
+ { blank: 'a(?=l)', bin: 'a before l', tap: 'a before l', words: ['halt', 'stalk', 'talking', 'small'] }
 ],
 SENT: {
  straw: 'Drink your juice with a ___.', laws: 'The Torah has many ___.', awe: 'We looked at the mountains in ___.', draw: 'Can you ___ a map?',
