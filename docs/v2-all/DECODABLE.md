@@ -1,6 +1,6 @@
 # Decodable-words report (made by docs/v2-all/program/decodable.py)
 
-Words a boy must read that use a pattern not yet taught: **92**. In directions (read aloud, lower priority): 132.
+Words a boy must read that use a pattern not yet taught: **0**. In directions (read aloud, lower priority): 133.
 A flag is a word to look at, not always a mistake: a reviewer decides. Fix by swapping in a taught word, or (rarely) by making it a taught heart word.
 
 ## Level 2, Unit 1: 0 words he reads, 13 in directions
@@ -111,27 +111,8 @@ A flag is a word to look at, not always a mistake: a reviewer decides. Fix by sw
 - hears write: silent letter
 - hears wrong: silent letter
 - hears wrote: silent letter
-## Level 2, Unit 12: 20 words he reads, 8 in directions
-- READS **animal**: two or more beats (syllables are Unit 26)
-- READS **animals**: two or more beats (syllables are Unit 26)
-- READS **are**: are, air
-- READS **baby**: long e (ie, ey, y at the end); two or more beats (syllables are Unit 26)
-- READS **beautiful**: aw, au, augh, ough, al; two or more beats (syllables are Unit 26)
-- READS **began**: two or more beats (syllables are Unit 26)
-- READS **below**: two or more beats (syllables are Unit 26)
-- READS **boots**: oo, ui, ould
-- READS **dinner**: two or more beats (syllables are Unit 26)
-- READS **forgot**: two or more beats (syllables are Unit 26)
-- READS **hearing**: eer, ere, ear; ending -ed / -ing / -est (not taught)
-- READS **jacket**: two or more beats (syllables are Unit 26)
-- READS **mountain**: two or more beats (syllables are Unit 26)
-- READS **never**: two or more beats (syllables are Unit 26)
-- READS **opposite**: two or more beats (syllables are Unit 26)
-- READS **shoe**: long o (oe, old, ost)
-- READS **sky**: long e (ie, ey, y at the end)
-- READS **spelled**: ending -ed / -ing / -est (not taught)
-- READS **touch**: short e as ea, short u as ou
-- READS **towel**: two or more beats (syllables are Unit 26)
+## Level 2, Unit 12: 0 words he reads, 9 in directions
+- hears air: are, air
 - hears alone: two or more beats (syllables are Unit 26)
 - hears before: or, ore, oar; two or more beats (syllables are Unit 26)
 - hears letter: two or more beats (syllables are Unit 26)
@@ -140,27 +121,7 @@ A flag is a word to look at, not always a mistake: a reviewer decides. Fix by sw
 - hears write: silent letter
 - hears wrong: silent letter
 - hears wrote: silent letter
-## Level 2, Unit 13: 20 words he reads, 11 in directions
-- READS **about**: two or more beats (syllables are Unit 26)
-- READS **bigger**: two or more beats (syllables are Unit 26)
-- READS **bread**: short e as ea, short u as ou
-- READS **floor**: oo, ui, ould
-- READS **foot**: oo, ui, ould
-- READS **forgot**: two or more beats (syllables are Unit 26)
-- READS **helped**: ending -ed / -ing / -est (not taught)
-- READS **knows**: silent letter
-- READS **room**: oo, ui, ould
-- READS **shoew**: long u (ew, ue)
-- READS **soon**: oo, ui, ould
-- READS **spelled**: ending -ed / -ing / -est (not taught)
-- READS **swimming**: ending -ed / -ing / -est (not taught)
-- READS **taught**: aw, au, augh, ough, al
-- READS **teaching**: ending -ed / -ing / -est (not taught)
-- READS **today**: two or more beats (syllables are Unit 26)
-- READS **touch**: short e as ea, short u as ou
-- READS **water**: two or more beats (syllables are Unit 26)
-- READS **wear**: eer, ere, ear
-- READS **where**: eer, ere, ear
+## Level 2, Unit 13: 0 words he reads, 11 in directions
 - hears alone: two or more beats (syllables are Unit 26)
 - hears before: or, ore, oar; two or more beats (syllables are Unit 26)
 - hears heart: eer, ere, ear
@@ -172,31 +133,7 @@ A flag is a word to look at, not always a mistake: a reviewer decides. Fix by sw
 - hears write: silent letter
 - hears wrong: silent letter
 - hears wrote: silent letter
-## Level 2, Unit 14: 24 words he reads, 7 in directions
-- READS **about**: two or more beats (syllables are Unit 26)
-- READS **away**: aw, au, augh, ough, al; two or more beats (syllables are Unit 26)
-- READS **bony**: two or more beats (syllables are Unit 26)
-- READS **book**: oo, ui, ould
-- READS **care**: are, air
-- READS **doors**: oo, ui, ould
-- READS **forgot**: two or more beats (syllables are Unit 26)
-- READS **honey**: two or more beats (syllables are Unit 26)
-- READS **insect**: two or more beats (syllables are Unit 26)
-- READS **know**: silent letter
-- READS **learn**: eer, ere, ear
-- READS **nead**: short e as ea, short u as ou
-- READS **open**: two or more beats (syllables are Unit 26)
-- READS **pencil**: two or more beats (syllables are Unit 26)
-- READS **poney**: two or more beats (syllables are Unit 26)
-- READS **quene**: long u (ew, ue)
-- READS **read**: short e as ea, short u as ou
-- READS **robber**: two or more beats (syllables are Unit 26)
-- READS **silent**: two or more beats (syllables are Unit 26)
-- READS **small**: aw, au, augh, ough, al
-- READS **spelled**: ending -ed / -ing / -est (not taught)
-- READS **spellings**: two or more beats (syllables are Unit 26)
-- READS **together**: two or more beats (syllables are Unit 26)
-- READS **weather**: short e as ea, short u as ou; two or more beats (syllables are Unit 26)
+## Level 2, Unit 14: 0 words he reads, 7 in directions
 - hears book: oo, ui, ould
 - hears here: eer, ere, ear
 - hears ponee: two or more beats (syllables are Unit 26)
@@ -204,35 +141,7 @@ A flag is a word to look at, not always a mistake: a reviewer decides. Fix by sw
 - hears write: silent letter
 - hears wrong: silent letter
 - hears wrote: silent letter
-## Level 2, Unit 15: 28 words he reads, 9 in directions
-- READS **adorable**: consonant + le; two or more beats (syllables are Unit 26)
-- READS **animals**: two or more beats (syllables are Unit 26)
-- READS **are**: are, air
-- READS **blooms**: oo, ui, ould
-- READS **canteen**: two or more beats (syllables are Unit 26)
-- READS **choose**: oo, ui, ould
-- READS **cooking**: oo, ui, ould; ending -ed / -ing / -est (not taught)
-- READS **food**: oo, ui, ould
-- READS **foods**: oo, ui, ould
-- READS **forgot**: two or more beats (syllables are Unit 26)
-- READS **kitten**: two or more beats (syllables are Unit 26)
-- READS **liked**: ending -ed / -ing / -est (not taught)
-- READS **little**: consonant + le; two or more beats (syllables are Unit 26)
-- READS **menue**: two or more beats (syllables are Unit 26)
-- READS **mewsic**: two or more beats (syllables are Unit 26)
-- READS **number**: two or more beats (syllables are Unit 26)
-- READS **pennies**: two or more beats (syllables are Unit 26)
-- READS **read**: short e as ea, short u as ou
-- READS **science**: silent letter
-- READS **shaped**: ending -ed / -ing / -est (not taught)
-- READS **signals**: two or more beats (syllables are Unit 26)
-- READS **small**: aw, au, augh, ough, al
-- READS **solid**: two or more beats (syllables are Unit 26)
-- READS **sometimes**: two or more beats (syllables are Unit 26)
-- READS **spelled**: ending -ed / -ing / -est (not taught)
-- READS **waited**: ending -ed / -ing / -est (not taught)
-- READS **wall**: aw, au, augh, ough, al
-- READS **where**: eer, ere, ear
+## Level 2, Unit 15: 0 words he reads, 9 in directions
 - hears alone: two or more beats (syllables are Unit 26)
 - hears canteen: two or more beats (syllables are Unit 26)
 - hears mewsic: two or more beats (syllables are Unit 26)
