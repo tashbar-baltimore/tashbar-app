@@ -155,6 +155,9 @@ alone and it tells him if he was right.
   that is not solid yet (at most 2) above the word, with one more first step ("Show the picture and say its line together").
   Two pictures now sit side by side on a laptop too (before, they stacked and pushed the steps off the screen; this also helps
   the look-alike screen). Check: `node kriah-site/tests/play-fixpeg.js [pictures]`.
+- **Rule card in Fix it now** (branch `claude/kriyah-practice-rule`, on top of the above): a slip on a word of a reading-rule step
+  (quiet Sheva, Vav, helper Yud, ...) shows "The rule: ..." as the grown-up's first step. Check: play-fixpeg.js (third case).
+- Also built: Catch uses nekudah pairs (#1498); Which picture? asks nekudos (#1500).
 - **NEXT:** more look-alike drills for the pairs children mix up most (Catch the letter uses only the top pair; add nekudah pairs,
   and a "which one is it?" round from his own mix-ups); then the solo warm-ups that need no recordings. Hear-it-tap-it waits on the
   rebbe's recordings.
