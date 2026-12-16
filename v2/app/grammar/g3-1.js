@@ -10,7 +10,7 @@ var SF = ['Sentence', 'Fragment'], MS = ['Who or what (the subject)', 'What happ
 var fr = function (f, q) { return '<p class="spsent">Fragment: <b>' + f + '</b><br>' + q + '</p>'; };
 GRU({
   id: 'gr-g3-1', code: 'GRAM.L03.01', game: { game: 'switch-yard', skill: 'GRAM.L03.01' },
-  alt: { 'Eli and Shmuli laughed.': ['Shmuli and Eli laughed.'], 'Zeidy said it was yummy.': ['Abba said it was yummy.', 'Shmuli said it was yummy.'] },
+  alt: { 'Eli and Shmuli laughed.': ['Shmuli and Eli laughed.'], 'Zeidy said it was yummy.': ['Abba said it was yummy.', 'Eli said it was yummy.'] },
   skill: 'I can fix a fragment by adding the missing part.',
   builds: 'Level 2, Lesson 1: sentences and fragments',
   photos: [['/pics/g1-cake-p1.webp', 'Shmuli and Abba pour flour and eggs into a big mixing bowl'], ['/pics/g1-cake-p4.webp', 'Hop leaps toward the cake as Shmuli and Abba look on'], ['/pics/g1-cake-p8.webp', 'Zeidy holds up a piece of the flat cake while everyone laughs']],
@@ -71,16 +71,16 @@ GRU({
       B('Hop jumped on it.', 'Who jumped? Hop. Build it.', 'Add the subject: <b>Hop</b> jumped on it.', ['jumping'], { from: 'Jumped on it.', to: 'Hop jumped on it.' }),
       B('The flat cake looked sad.', 'Add what happened. Build it.', 'Add the predicate: The flat cake <b>looked sad</b>.', ['looking'], { from: 'The flat cake.', to: 'The flat cake looked sad.', show: '<p class="spsent">The note says: <b>The flat cake.</b><br>Add: <b>looked sad</b>.</p>' }),
       B('Abba laughed and laughed.', 'Who laughed? Abba. Build it.', 'Add the subject: <b>Abba</b> laughed and laughed.', ['laughing'], { from: 'Laughed and laughed.', to: 'Abba laughed and laughed.' }),
-      B('Zeidy said it was yummy.', 'Who said it? Pick one. Build it.', 'Any of them works: <b>Zeidy said it was yummy.</b>', ['Abba', 'Shmuli'], { to: '*', show: '<p class="spsent">Last line: <b>___ said it was yummy.</b> Pick who.</p>' })
+      B('Zeidy said it was yummy.', 'Who said it? Pick one. Build it.', 'Any of them works: <b>Zeidy said it was yummy.</b>', ['Abba', 'Eli'], { to: '*', show: '<p class="spsent">Last line: <b>___ said it was yummy.</b> Pick who.</p>' })
     ] },
   oops: { who: 'Chaim', say: 'Chaim fixed a fragment. What went wrong?', wrote: 'Fragment: <b>The sweet smell.</b><br>Chaim wrote: <b>The sweet smell of the cake.</b>',
     opts: ['He still did not say what happened.', 'He needs a question mark.', 'He should not start a sentence with the word The.'], right: 0,
     why: 'It is still a fragment. Add a predicate: <b>The sweet smell filled the room.</b>', pay: 'Sharp eyes!',
     fix: B('The sweet smell filled the room.', 'Fix it. Build it.', 'Add what happened: <b>filled the room</b>.', ['filling']) },
   mixed: [
-    P('What kind of sentence is it?', '<p class="spsent"><b>Did Hop eat the cake?</b></p>', ['a statement', 'a question', 'a command', 'an exclamation'], 1, 'It asks something. It is a question.'),
+    P('What kind of sentence is it?', '<p class="spsent"><b>Did Hop eat the cake</b></p>', ['a statement', 'a question', 'a command', 'an exclamation'], 1, 'It asks if Hop ate it. It is a question.'),
     T('Zeidy and Abba ate the flat cake.', ['Zeidy', 'Abba'], 'Tap the two people in the subject.', 'Who ate it? <b>Zeidy</b> and <b>Abba</b>.'),
-    So('Sort: one or more than one?', ['One', 'More than one'], [['egg', 0], ['cakes', 1], ['bowls', 1], ['spoon', 0]], 'These add -s for more than one: <b>cakes, bowls</b>.')
+    P('Which says it in one sentence?', '', ['Eli smiled. Eli waved.', 'Eli smiled and waved.'], 1, 'Say <b>Eli</b> once. Join what he did with and: <b>Eli smiled and waved.</b>')
   ],
   check: [
     So('Sort: sentence or fragment?', SF, [['The oven beeped.', 0], ['A cup of sugar.', 1], ['Hop ran away.', 0], ['Fell off the stool.', 1]], 'Sentences: <b>The oven beeped. Hop ran away.</b>'),

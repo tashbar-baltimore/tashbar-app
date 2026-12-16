@@ -1,6 +1,6 @@
 /* v2/app/grammar/g3-4.js: Grammar Level 3, Lesson 4: Commands (the hidden subject "you"; command or fragment?).
    SOURCE: skill and order from her Grade 3 grammar book (lesson 5, Commands). Our own sentences (her rule).
-   The rules taught: a command tells someone to do something. Its subject is "you", and it is hidden (not written), so a command is a whole sentence.
+   The rules taught: a command tells someone to do something. Its subject is "you", and most of the time it is hidden (not written; "You stay here." writes it), so a command is a whole sentence.
    Most commands start with an action word; "Please" makes one polite. Most end with a period (a strong one can end with !, Lesson 5).
    Command or fragment? "Lick the spoon." tells you to do it now: a command. "Licked the spoon." already happened and says no who: a fragment.
    No action word here has the same past form (cut, put, shut, set, let, hit), so every command / fragment card has one answer.
@@ -14,7 +14,7 @@ GRU({
   id: 'gr-g3-4', code: 'GRAM.L03.03', game: { game: 'switch-yard', skill: 'GRAM.L03.03' },
   alt: { 'Bring the cake to Zeidy.': ['Give the cake to Zeidy.', 'Show the cake to Zeidy.'] },
   skill: 'I can write commands and find the hidden you.',
-  builds: 'Lesson 3: capitals and end marks',
+  builds: 'Level 3, Lesson 3: capitals and end marks',
   photos: [['/pics/g1-cake-p2.webp', 'Shmuli stirs the batter while Abba slides a pan into the oven'], ['/pics/g1-cake-p4.webp', 'Hop leaps toward the cake as Shmuli and Abba look on'], ['/pics/g1-cake-p6.webp', 'Shmuli throws up his arms at the flat cake while Abba laughs']],
   hook: { label: 'Catch Hop!', title: 'Hop is jumping at the cake!',
     pic: '/pics/g1-cake-p4.webp', alt: 'Hop leaps through the air toward the cake as Shmuli and Abba look on',
@@ -29,7 +29,7 @@ GRU({
       steps: [['It tells someone to do something. It is a command.', []], ['Most commands start with an action word: <b>Stir</b>.', [0], 'hB'], ['Most end with a period.', [3], 'hB']],
       end: 'A command tells someone to do something.' },
     { label: 'the hidden you', title: 'The subject is <em>you</em>. It is hidden.', text: 'Please pass the eggs.',
-      steps: [['Who should pass the eggs? <b>You</b>, the one I talk to.', []], ['The subject <b>you</b> is hidden. It is not written.', []], ['<b>Please</b> makes a command polite.', [0], 'hA'], ['The action: <b>pass the eggs</b>.', [1, 2, 3], 'hB']],
+      steps: [['Who should pass the eggs? <b>You</b>, the one I talk to.', []], ['Most of the time, <b>you</b> is not written. It is hidden.', []], ['<b>Please</b> makes a command polite.', [0], 'hA'], ['The action: <b>pass the eggs</b>.', [1, 2, 3], 'hB']],
       end: 'The hidden subject is you. So a command is a whole sentence.' },
     { label: 'command or fragment', title: 'Command or <em>fragment</em>?', text: 'Lick the spoon.',
       steps: [['<b>Licked the spoon.</b> Who licked it? It does not say. A fragment.', []], ['<b>Lick the spoon.</b> It tells you to do it now.', [0], 'hB'], ['The hidden subject is you. It is a command.', [0, 1, 2], 'hA']],
@@ -45,7 +45,7 @@ GRU({
   L1: [
     So('Sort: statement or command?', SC, [['Please sit down.', 1], ['Abba told Eli to sit down.', 0], ['Open the window.', 1], ['The window is open.', 0]], '<b>Abba told Eli to sit down.</b> tells what Abba did. It is a statement.'),
     So('Sort: statement or command?', SC, [['Stir the batter.', 1], ['Shmuli stirs the batter.', 0], ['Pass the sugar.', 1], ['Abba passed the sugar.', 0]], 'Commands: <b>Stir the batter. Pass the sugar.</b>'),
-    P('What kind of sentence is it?', sh('Can you open the door?'), K3, 1, 'It asks, and it ends with a question mark. It is a question.'),
+    P('What kind of sentence is it?', sh('Can you open the door'), K3, 1, 'It asks if you can. It is a question.'),
     P('What kind of sentence is it?', sh('Place the cake on the shelf.'), K3, 2, 'It tells someone to do something. It is a command.'),
     P('What kind of sentence is it?', sh('Hop sat on the shelf.'), K3, 0, 'It tells what Hop did. It is a statement.'),
     W('What kind is it? Who\'s right?', sh('Shmuli will wash the pan.'), ['Avi', 'A command. It has an action word in it: wash.'], ['Naftali', 'A statement. It tells what Shmuli will do.'], 1, 'It tells what Shmuli will do. It is a statement. A command would be <b>Wash the pan.</b>')
@@ -87,7 +87,7 @@ GRU({
   check: [
     So('Sort: statement or command?', SC, [['Close the door.', 1], ['Eli closed the door.', 0], ['Please sit here.', 1], ['Zeidy sat here.', 0]], 'Commands: <b>Close the door. Please sit here.</b>'),
     P('What kind of sentence is it?', sh('Hand me the spoon.'), K3, 2, 'It tells someone to do something. It is a command.'),
-    P('What kind of sentence is it?', sh('Will you hand me the spoon?'), K3, 1, 'It asks, and it ends with a question mark. It is a question.'),
+    P('What kind of sentence is it?', sh('Will you hand me the spoon'), K3, 1, 'It asks if you will. It is a question.'),
     P('Command or fragment?', sh('Spilled the milk.'), CF, 1, 'It already happened, and it does not say who. A fragment.'),
     P('Command or fragment?', sh('Pour the milk.'), CF, 0, 'It tells you to do it now. It is a command.'),
     W('Who is the subject? Who\'s right?', sh('Please feed Hop.'), ['Avi', 'The subject is Hop, the bunny who eats.'], ['Naftali', 'The subject is you. It is hidden.'], 1, 'Who should feed Hop? <b>You</b>. Hop is the one you feed.'),

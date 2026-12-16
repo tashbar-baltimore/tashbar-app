@@ -1,5 +1,5 @@
 /* v2/app/g1-math/count20.js: Level 1 Math, Lesson 3: count to 20 (MATH.NUM.L02.01 counting; her book 1.2: count and color to 20).
-   I can count to 20. Builds on Counting to 10.
+   I can count to 20. Builds on Level K: Ten and Some More.
    Story: Shmuli and Eli make a paper chain for the sukkah. Two ten frames: a full frame is 10, then count on.
    Big moment: five chains: count the links of each, then hang them from shortest to longest. Shared pieces: g4.js, g1m.js. */
 (function () {
@@ -30,7 +30,7 @@
     { name: 'Level 2: 10 and more', n: 4, gen: function (k) { return [I.put, I.pick, I.put, function () { return I.next(true); }][k](); } },
     { name: 'Level 3: just numbers', n: 4, gen: function (k) { return [function () { return I.next(false); }, I.rank, I.pick, function () { return I.next(); }][k](); } }
   ];
-  var checkSet = function () { return [I.cnt(), I.put(), I.next(true), I.pick(), I.rank(), I.teen()]; };
+  var checkSet = function () { return [I.put(), I.cnt(), I.next(true), I.pick(), I.rank(), I.teen()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The paper chain', run: function (sc) {
     PV.show(sc, STAGE.say('A <em>paper chain</em> for the sukkah!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -98,5 +98,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can count to <em>20</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your chains', home: 'count 20 spoons. Make a full 10 first.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-count20', skill: 'I can count to 20.', builds: 'Counting to 10', game: { game: 'yard', skill: 'MATH.NUM.L02.01' }, grower: { label: 'Chain links', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-count20', skill: 'I can count to 20.', builds: 'Level K: Ten and Some More', game: { game: 'yard', skill: 'MATH.NUM.L02.01' }, grower: { label: 'Chain links', slots: 40 }, screens: S }); });
 })();

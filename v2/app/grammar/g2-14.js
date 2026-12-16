@@ -59,7 +59,7 @@ GRU({
     T('Abba filled the tub and smiled.', ['filled', 'smiled'], 'Tap the two action verbs.', 'What did Abba do? He <b>filled</b> and <b>smiled</b>.'),
     T('Shmuli grabbed the ship and ran.', ['grabbed', 'ran'], 'Tap the two action verbs.', 'What did Shmuli do? He <b>grabbed</b> and <b>ran</b>.'),
     T('Hop jumped on and squeaked.', ['jumped', 'squeaked'], 'Tap the two action verbs.', 'What did Hop do? He <b>jumped</b> and <b>squeaked</b>.'),
-    T('The boys shouted and waved.', ['shouted', 'waved'], 'Tap the two action verbs.', 'What did the boys do? They <b>shouted</b> and <b>waved</b>.'),
+    T('Eli and Avi ran and hid.', ['ran', 'hid'], 'Tap the two action verbs.', 'What did Eli and Avi do? They <b>ran</b> and <b>hid</b>. The first and joins two names.'),
     T('Eli wiped his face and laughed.', ['wiped', 'laughed'], 'Tap the two action verbs.', 'What did Eli do? He <b>wiped</b> and <b>laughed</b>.'),
     T('The ship tipped and flipped.', ['tipped', 'flipped'], 'Tap the two action verbs.', 'What did the ship do? It <b>tipped</b> and <b>flipped</b>.')
   ],
@@ -97,7 +97,7 @@ GRU({
     P('Which action verb fits?', 'Abba ___ the tub with water.', ['yellow', 'bunny', 'filled'], 2, 'What did Abba do? He <b>filled</b> the tub.'),
     B('Eli dried the ship.', 'Pick an action verb. Build it.', 'An action verb tells what Eli did: <b>dried</b> or <b>wiped</b>.', ['wiped', 'yard'], { show: S('Eli ___ the ship.') }),
     So('Sort: action verb or not?', AV, [['yard', 1], ['grabbed', 0], ['happy', 1], ['cheered', 0]], 'Action verbs: <b>grabbed, cheered</b>.'),
-    T('The boys ran and hid.', ['ran', 'hid'], 'Tap the two action verbs.', 'What did the boys do? They <b>ran</b> and <b>hid</b>.'),
+    T('Abba laughed and the boys clapped.', ['laughed', 'clapped'], 'Tap the two action verbs.', 'What did Abba do? He <b>laughed</b>. What did the boys do? They <b>clapped</b>.'),
     P('Which word is the action verb?', '<b>Hop slept on a towel.</b>', ['slept', 'towel', 'Hop'], 0, 'What did Hop do? He <b>slept</b>, a quiet action.'),
     P('Which action verb fits?', 'The ship ___ in the tub.', ['bobbed', 'red', 'bush'], 0, 'What did the ship do? It <b>bobbed</b>.'),
     B('Eli rocked the ship.', 'Pick an action verb. Build it.', 'An action verb tells what Eli did: <b>rocked</b> or <b>shook</b>.', ['shook', 'bush'], { show: S('Eli ___ the ship.') }),
