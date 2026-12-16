@@ -89,10 +89,10 @@
       { head: '<div class="guide"><img src="' + PIC.scene + '" alt="' + PIC.alt + '" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Total each order for the board.</p></div>' });
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid wrote 3,425 − 1,862 = 2,443.', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">2,453 ?</div></div>',
+    PV.ask(sc, { kind: 'pick', say: 'Dovid wrote 3,425 − 1,262 = 2,243.', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">2,243 ?</div></div>',
       opts: ['In the tens he did 6 − 2. He had to trade.', 'He added the numbers by mistake.', 'He lined up the places wrong.'], right: 0, n: 'trade in the tens',
-      why: 'Tens: 2 is less than 6. Trade a hundred: 12 − 6 = 6. The answer is 1,563.', pay: 'Top digit first, trade when it is smaller!' }, 'learn', function () {
-      var it = I.sub([3425, 1862]); it.say = 'Fix it. Subtract in columns.'; PV.ask(sc, it, 'learn', PV.go);
+      why: 'Tens: 2 is less than 6. Trade a hundred: 12 − 6 = 6. The answer is 2,163.', pay: 'Top digit first, trade when it is smaller!' }, 'learn', function () {
+      var it = I.sub([3425, 1262]); it.say = 'Fix it. Subtract in columns.'; PV.ask(sc, it, 'learn', PV.go);
     });
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
@@ -100,7 +100,8 @@
       { kind: 'pad', n: 56, say: 'What is 7 × 8?', show: big('7 × 8 = <span style="color:#e0452b">?</span>'), why: '7 × 8 = <b>56</b>.' },
       { kind: 'pad', n: 4090, say: 'Put it together.', show: big('4,000 + 90'), why: '4 thousands, 0 hundreds, 9 tens: <b>4,090</b>.' },
       { kind: 'pad', n: 6, say: 'What is 54 ÷ 9?', show: big('54 ÷ 9 = <span style="color:#e0452b">?</span>'), why: '9 × 6 = 54: <b>6</b>.' },
-      { kind: 'pad', n: 240, say: 'What is 6 × 40?', show: big('6 × 40 = <span style="color:#e0452b">?</span>'), why: '6 × 4 = 24. 24 tens = <b>240</b>.' }
+      { kind: 'pad', n: 240, say: 'What is 6 × 40?', show: big('6 × 40 = <span style="color:#e0452b">?</span>'), why: '6 × 4 = 24. 24 tens = <b>240</b>.' },
+      I.sub()   /* today's skill in the mixed review (MISTAKES 7) */
     ];
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
     one();

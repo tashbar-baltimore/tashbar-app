@@ -96,9 +96,11 @@ function start(id, boss) {
   const run = R; setTimeout(() => { if (R === run) next(); }, 3000);
 }
 /* the case stays on screen while he reads: the clues pinned so far, the place, and now and then a word from Reb Tzvi (CASE-1 review) */
-const TZVI = ['Good eye! The street is brighter now.', 'Ten lanterns! The clue is close.', 'Fifteen! One more push.'];
-function caseStrip(line) { const c = $('#case'); if (!c || !R) return; const n = B.chapters.filter(x => chDone(x.id)).length;
-  c.innerHTML = '<span class="cf-pins">📌 ' + n + ' of ' + B.chapters.length + ' clues</span><span class="cf-pins">' + esc(H.STORY[R.ch][0]) + '</span>' +
+/* every 4 first-try right documents he finds a note for the case (5 in a run): the case grows on screen, not once a chapter (CASE-1-FIX) */
+const NOTE = 4, TZVI = ['A note for the case! Keep reading.', 'Two notes. Someone moved that box.', 'Three notes. The clue is close.', 'Four notes! One more and we pin it.'];
+function caseStrip(line, fresh) { const c = $('#case'); if (!c || !R) return; const n = B.chapters.filter(x => chDone(x.id)).length, got = Math.min(RUN / NOTE, Math.floor(R.right / NOTE));
+  const notes = R.boss ? '' : '<span class="cf-pins cf-notes" aria-label="' + got + ' of ' + RUN / NOTE + ' notes found">🔎 ' + Array.from({ length: RUN / NOTE }, (_, k) => '<i class="' + (k < got ? 'on' : '') + (fresh && k === got - 1 ? ' new' : '') + '"></i>').join('') + '</span>';
+  c.innerHTML = '<span class="cf-pins">📌 ' + n + ' of ' + B.chapters.length + ' clues</span><span class="cf-pins">' + esc(H.STORY[R.ch][0]) + '</span>' + notes +
     (line ? '<span class="cf-tzvi"><b>Reb Tzvi:</b> ' + esc(line) + '</span>' : ''); }
 function hud() { const h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } }
 
@@ -184,7 +186,7 @@ function send(val, el) {
 }
 function right(it, el) {
   if (!it.again) R.right++;
-  if (!it.again && !R.boss && R.right % 5 === 0 && R.right < RUN) { caseStrip(TZVI[R.right / 5 - 1]); W.talk(); }
+  if (!it.again && !R.boss && R.right % NOTE === 0) { caseStrip(TZVI[R.right / NOTE - 1] || '', true); W.talk(); SFX.paper(); }
   else if (!it.again && R.boss) caseStrip(R.right + ' of ' + BOSS_PASS + ' to crack the clue.');
   R.streak++; R.best = Math.max(R.best, R.streak); P.docs++;
   const rv = B.reveal(it.lv, it.i);
