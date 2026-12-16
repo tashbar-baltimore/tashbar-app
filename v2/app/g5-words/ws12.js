@@ -29,7 +29,7 @@ hook: { label: 'The radio', title: 'Split the two vowels.', pic: '/pics/core-c45
          { text: 'Zeidy plays the <b>piano</b>.', pic: '/pics/ws-w-piano.webp', alt: 'A black piano' } ],
  point: 'Ra · di · o and pi · an · o: two vowels sit side by side, but each says its own sound. Split them.' },
 hookb: { kind: 'pick', say: 'Which way do you clap it?', show: '<p class="spsent">The angry crowd started a ___.</p>', opts: ['riot (one part)', 'ri · ot'], right: 1, n: 'io',
- why: '<b>ri · ot</b>: i says its name, then o says its own sound.', pay: 'ri · ot!' },
+ why: '<b>Ri · ot</b>: i says its name, then o says its own sound.', pay: 'ri · ot!' },
 teach: [
  { label: 'i + o', title: 'Watch me spell <em>patriot</em>.', parts: ['pa', 'tri', 'ot'], notes: ['First part: <b>pa</b>. Open, long a.', 'Next: <b>tri</b>. Here i says /ee/.', 'Last: <b>ot</b>. The o starts its own part.'], end: 'pa · tri · ot: patriot.' },
  { label: 'e + o', title: 'Now <em>meteor</em>.', parts: ['me', 'te', 'or'], notes: ['<b>me</b>: long e.', '<b>te</b>: long e again.', '<b>or</b>: the o starts its own part.'], end: 'me · te · or: meteor.' },
@@ -37,13 +37,13 @@ teach: [
 ],
 who: { kind: 'who', say: 'How do you spell "diet"? Who’s right?', show: '<p class="spsent">Fruit is part of a healthy ___.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'diet' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'dyet' } ], right: 0,
- why: 'di · et: two vowels, two parts. <b>diet</b>.', pay: 'Shmuli split the vowels!', hint: 'Clap it: di-et.' },
+ why: 'di · et: two vowels, two parts. <b>Diet</b>.', pay: 'Shmuli split the vowels!', hint: 'Clap it: di-et.' },
 we3: { w: 'piano', hint: 'pi, then an, then o.' },
 par: { who: 'Yehuda', pic: '/pics/core-c45-b2-ch8-wide.webp', alt: 'A ranger with his radio',
  text: 'Last night I wrote in my diery. We saw a metior in the sky. Then we watched a vidio. Zeidy played the piana. It was a ginuine treat. The cold did not ruen it.',
  fix: [['diery', 'diary'], ['metior', 'meteor'], ['vidio', 'video'], ['piana', 'piano'], ['ginuine', 'genuine'], ['ruen', 'ruin']] },
 oops: { say: 'Avi spelled fuel as fule. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'The truck needs more <b>fule</b>.', opts: ['fu · el: two parts, u then e.', 'fuel has a silent e.', 'fuel ends with ul.'], right: 0, n: 'ue',
- why: 'fu · el: <b>fuel</b>.', pay: 'u, then e!', w: 'fuel' },
-done: { say: 'I can split two vowels!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'The truck needs more <b>fule</b>.', opts: ['fu · el: two parts, u then e.', 'Fuel has a silent e.', 'Fuel ends with ul.'], right: 0, n: 'ue',
+ why: 'fu · el: <b>fuel</b>.', pay: 'It is u, then e!', w: 'fuel' },
+done: { say: 'I can split two vowels!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

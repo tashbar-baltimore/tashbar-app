@@ -27,7 +27,7 @@ hook: { label: 'The sukkah', title: 'Adding ion.', pic: '/pics/core-c45-p-sukkah
          { text: 'Each thing they hang is a <b>decoration</b>.' } ],
  point: 'Decorate ends in e. Drop the e, then add ion: decoration.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We hung a new ___ in the sukkah.</p>', opts: ['decorateion', 'decoration'], right: 1, n: 'decoration',
- why: 'decorate: drop the e, add ion. <b>decoration</b>.', pay: 'decoration!' },
+ why: 'Decorate: drop the e, add ion. <b>Decoration</b>.', pay: 'decoration!' },
 teach: [
  { label: 'just add', title: 'Watch me spell <em>election</em>.', parts: ['elect', 'ion'], notes: ['Base word: <b>elect</b>. It ends in t.', 'Just add <b>ion</b>.'], end: 'elect + ion: election.' },
  { label: 'drop e', title: 'Now <em>location</em>.', parts: ['locat', 'ion'], notes: ['Base word: <b>locate</b>. It ends in e.', 'Drop the e. Add <b>ion</b>.'], end: 'locate + ion: location.' },
@@ -35,13 +35,13 @@ teach: [
 ],
 who: { kind: 'who', say: 'How do you spell "discussion"? Who’s right?', show: '<p class="spsent">We had a long ___ about the trip.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'discution' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'discussion' } ], right: 1,
- why: 'discuss + ion: keep the ss. <b>discussion</b>.', pay: 'Dovid kept the base word!', hint: 'Spell discuss first.' },
-we3: { w: 'concentration', hint: 'concentrate: drop the e, add ion.' },
+ why: 'discuss + ion: keep the ss. <b>Discussion</b>.', pay: 'Dovid kept the base word!', hint: 'Spell discuss first.' },
+we3: { w: 'concentration', hint: 'Concentrate: drop the e, add ion.' },
 par: { who: 'Yehuda', pic: '/pics/core-c45-p-sukkah.webp', alt: 'A father and son build a sukkah at night',
  text: 'We built the sukkah in a good locaton. Abba led a discusion about each decorasion. I made an estimetion of the paper chains. Abba made one correcsion. Then we felt exaustion and went to sleep.',
  fix: [['locaton', 'location'], ['discusion', 'discussion'], ['decorasion', 'decoration'], ['estimetion', 'estimation'], ['correcsion', 'correction'], ['exaustion', 'exhaustion']] },
 oops: { say: 'Avi spelled concentration as concentrateion. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Learning takes <b>concentrateion</b>.', opts: ['concentrate: drop the e, then add ion.', 'concentration has a double t.', 'concentration ends in sion.'], right: 0, n: 'e',
- why: 'concentrate + ion: drop the e. <b>concentration</b>.', pay: 'Drop the e!', w: 'concentration' },
-done: { say: 'I can add ion!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'Learning takes <b>concentrateion</b>.', opts: ['Concentrate: drop the e, then add ion.', 'Concentration has a double t.', 'Concentration ends in sion.'], right: 0, n: 'e',
+ why: 'concentrate + ion: drop the e. <b>Concentration</b>.', pay: 'Drop the e!', w: 'concentration' },
+done: { say: 'I can add ion!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

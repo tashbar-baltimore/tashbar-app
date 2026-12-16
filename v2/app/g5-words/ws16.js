@@ -40,13 +40,13 @@ teach: [
 ],
 who: { kind: 'who', say: 'How do you spell "signal"? Who’s right?', show: '<p class="spsent">The coach gave a ___ to start.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'signle' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'signal' } ], right: 1,
- why: 'sig · nal: this one ends with al. <b>signal</b>.', pay: 'Dovid used al!', hint: 'Think of sign + al.' },
-we3: { w: 'lengthen', hint: 'length, then en.' },
+ why: 'sig · nal: this one ends with al. <b>Signal</b>.', pay: 'Dovid used al!', hint: 'Think of sign + al.' },
+we3: { w: 'lengthen', hint: 'Length, then en.' },
 par: { who: 'Yehuda', pic: '/pics/blue-ridge-mountains.webp', alt: 'Rows of mountains',
  text: 'We hiked up a mountin. The captin led the way. We saw a gray herron by a lake. I ate a pretsel. Then my sandle broke. We sat down to lissen to the wind.',
  fix: [['mountin', 'mountain'], ['captin', 'captain'], ['herron', 'heron'], ['pretsel', 'pretzel'], ['sandle', 'sandal'], ['lissen', 'listen']] },
 oops: { say: 'Avi spelled listen as lisen. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Please <b>lisen</b> when Rebbi speaks.', opts: ['listen has a silent t.', 'listen ends with in.', 'listen has a double s.'], right: 0, n: 't',
- why: 'lis · ten: a silent t. <b>listen</b>.', pay: 'Silent t!', w: 'listen' },
-done: { say: 'I can spell /ul/ and /un/ endings!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'Please <b>lisen</b> when Rebbi speaks.', opts: ['Listen has a silent t.', 'Listen ends with in.', 'Listen has a double s.'], right: 0, n: 't',
+ why: 'lis · ten: a silent t. <b>Listen</b>.', pay: 'Silent t!', w: 'listen' },
+done: { say: 'I can spell /ul/ and /un/ endings!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

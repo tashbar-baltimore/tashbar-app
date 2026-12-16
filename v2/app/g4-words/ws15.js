@@ -37,12 +37,12 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "railroad"? Who’s right?', show: '<p class="spsent">The train runs on the ___.</p>',
  opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'railroad' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'railrode' } ], right: 0,
  why: 'rail + road, a road for trains: <b>railroad</b>.', pay: 'Naftali kept road!', hint: 'What two small words make it?' },
-we3: { w: 'campfire', hint: 'camp, then fire.' },
+we3: { w: 'campfire', hint: 'Camp, then fire.' },
 par: { who: 'Yossi', pic: '/pics/read-flu-campfire-niggun.webp', alt: 'Boys singing around a campfire',
  text: 'At camp we sat by the campfyre. Stars shone overhed. I stayed overnite in the cabin. We played a game with a blindfoled. Then I stood on the lookowt. My counselor asked, \u201cDid you make your bed by yourslef?\u201d',
  fix: [['campfyre', 'campfire'], ['overhed', 'overhead'], ['overnite', 'overnight'], ['blindfoled', 'blindfold'], ['lookowt', 'lookout'], ['yourslef', 'yourself']] },
 oops: { say: 'Avi spelled bedroom as bedrom. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Clean up your <b>bedrom</b>.', opts: ['bed + room: keep the whole word room.', 'bedroom has two d’s.', 'bedroom ends with e.'], right: 0, n: 'room',
+ wrote: 'Clean up your <b>bedrom</b>.', opts: ['bed + room: keep the whole word room.', 'Bedroom has two d’s.', 'Bedroom ends with e.'], right: 0, n: 'room',
  why: 'Spell both words whole: bed + room = <b>bedroom</b>.', pay: 'Both words whole!', w: 'bedroom' },
-done: { say: 'I can spell compound words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I can spell compound words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

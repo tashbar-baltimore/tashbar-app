@@ -31,19 +31,19 @@ hook: { label: 'The pasture', title: 'Two endings.', pic: '/pics/brown-white-cow
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The cows graze in the ___.</p>', opts: ['paschur', 'pasture'], right: 1, n: 'ture',
  why: 'pas · ture: /cher/ at the end is <b>ture</b>.', pay: 'pasture!' },
 teach: [
- { label: 'ture', title: 'Watch me spell <em>creature</em>.', parts: ['crea', 'ture'], notes: ['First part: <b>crea</b>. ea says long e.', 'Last part: <b>ture</b>. It says /cher/.'], end: 'crea · ture: creature.' },
+ { label: 'ture', title: 'Watch me spell <em>creature</em>.', parts: ['crea', 'ture'], notes: ['First part: <b>crea</b>. The team ea says long e.', 'Last part: <b>ture</b>. It says /cher/.'], end: 'crea · ture: creature.' },
  { label: 'cher', title: 'Now <em>searcher</em>.', parts: ['search', 'er'], notes: ['Base word: <b>search</b>. It ends in ch.', 'So just add <b>er</b>.'], end: 'search + er: searcher.' },
- { label: 'sure', title: 'Now <em>treasure</em>.', parts: ['trea', 'sure'], notes: ['First part: <b>trea</b>. ea says short e.', 'Last part: <b>sure</b>. It says /zher/.'], end: 'trea · sure: treasure.' }
+ { label: 'sure', title: 'Now <em>treasure</em>.', parts: ['trea', 'sure'], notes: ['First part: <b>trea</b>. The team ea says short e.', 'Last part: <b>sure</b>. It says /zher/.'], end: 'trea · sure: treasure.' }
 ],
 who: { kind: 'who', say: 'How do you spell "rancher"? Who’s right?', show: '<p class="spsent">The ___ rode out to check his cows.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'rancher' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'ranture' } ], right: 0,
- why: 'ranch + er: the base word ends in ch. <b>rancher</b>.', pay: 'Shmuli found ranch!', hint: 'What is the base word?' },
+ why: 'ranch + er: the base word ends in ch. <b>Rancher</b>.', pay: 'Shmuli found ranch!', hint: 'What is the base word?' },
 we3: { w: 'nature', hint: 'na, then ture.' },
 par: { who: 'Yehuda', pic: '/pics/brown-white-cow-field.webp', alt: 'A cow in a field',
  text: 'We visited a ranch. The ranchur showed us the pastur. A strange creeture ran by. It was a plesure to see it. We took pictures of nachure. I will remember it in the fucher.',
  fix: [['ranchur', 'rancher'], ['pastur', 'pasture'], ['creeture', 'creature'], ['plesure', 'pleasure'], ['nachure', 'nature'], ['fucher', 'future']] },
 oops: { say: 'Avi spelled mixture as mixcher. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Stir the cake <b>mixcher</b> well.', opts: ['/cher/ at the end is usually ture.', 'mixture has a long i.', 'mixture ends with sure.'], right: 0, n: 'ture',
+ wrote: 'Stir the cake <b>mixcher</b> well.', opts: ['/cher/ at the end is usually ture.', 'Mixture has a long i.', 'Mixture ends with sure.'], right: 0, n: 'ture',
  why: 'mix · ture: <b>mixture</b>.', pay: 'ture!', w: 'mixture' },
-done: { say: 'I can spell /cher/ and /zher/!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I can spell /cher/ and /zher/!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

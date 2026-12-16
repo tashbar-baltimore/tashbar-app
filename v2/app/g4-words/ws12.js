@@ -29,7 +29,7 @@ hook: { label: 'The barn', title: 'Silent letters.', pic: '/pics/g1-barn-p6.webp
          { text: 'A baby sheep is a <b>lamb</b>.', pic: '/pics/ws-w-lamb.webp', alt: 'A white lamb' } ],
  point: 'In knife you do not hear the k. In lamb you do not hear the b. We still write them.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Tie a ___ in the rope.</p>', opts: ['not', 'knot'], right: 1, n: 'knot',
- why: 'A rope <b>knot</b> has a silent k. not means no.', pay: 'Silent k!' },
+ why: 'A rope <b>knot</b> has a silent k. Not means no.', pay: 'Silent k!' },
 teach: [
  { label: 'kn', title: 'Watch me spell <em>kneel</em>.', parts: ['kn', 'ee', 'l'], notes: ['/n/. But here it is <b>kn</b>. The k is silent.', 'Long e. Write <b>ee</b>.', '/l/. Write <b>l</b>.'], end: 'kn · ee · l: kneel.' },
  { label: 'wr', title: 'Now <em>wrinkle</em>.', parts: ['wr', 'i', 'n', 'k', 'le'], notes: ['/r/. Here it is <b>wr</b>. The w is silent.', 'Short i. Write <b>i</b>.', '/n/. Write <b>n</b>.', '/k/. Write <b>k</b>.', '/ul/ at the end. Write <b>le</b>.'], end: 'wr · in · kle: wrinkle.' },
@@ -37,13 +37,13 @@ teach: [
 ],
 who: { kind: 'who', say: 'How do you spell "answer"? Who’s right?', show: '<p class="spsent">Raise your hand to ___.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'anser' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'answer' } ], right: 1,
- why: '<b>answer</b> has a silent w after s.', pay: 'Chaim kept the silent w!', hint: 'One letter is silent. Which one?' },
+ why: '<b>Answer</b> has a silent w after s.', pay: 'Chaim kept the silent w!', hint: 'One letter is silent. Which one?' },
 we3: { w: 'wrist', hint: 'Silent w, then r, i, s, t.' },
 par: { who: 'Shmuli', pic: '/pics/g1-barn-p6.webp', alt: 'Two boys in the hay by a goat',
  text: 'We heard a nock at the barn door. Zeidy said a baby goat was born. We had to neel in the hay. It looked like a lam. I tied a not in the rope. Then I hurt my rist. I will rite about it.',
  fix: [['nock', 'knock'], ['neel', 'kneel'], ['lam', 'lamb'], ['not', 'knot'], ['rist', 'wrist'], ['rite', 'write']] },
 oops: { say: 'Avi spelled climb as clim. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
  wrote: 'Let’s <b>clim</b> up the hill.', opts: ['climb ends with a silent b after m.', 'climb ends with mm.', 'climb needs a silent e.'], right: 0, n: 'mb',
- why: 'Like lamb and thumb: silent b. <b>climb</b>.', pay: 'Silent b after m!', w: 'climb' },
-done: { say: 'I can spell words with silent letters!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ why: 'Like lamb and thumb: silent b. <b>Climb</b>.', pay: 'Silent b after m!', w: 'climb' },
+done: { say: 'I can spell words with silent letters!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

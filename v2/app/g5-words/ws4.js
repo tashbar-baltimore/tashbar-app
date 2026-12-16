@@ -28,21 +28,21 @@ hook: { label: 'The harbor', title: 'Vowels with r.', pic: '/pics/ws-w-barge.web
          { text: 'Abba sat in a <b>chair</b>.', pic: '/pics/ws-w-chair.webp', alt: 'A wooden kitchen chair' } ],
  point: 'Barge says /ar/, as in car. Chair says /air/, as in care.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">A rose has a sharp ___.</p>', opts: ['thorn', 'thoarn'], right: 0, n: 'thorn',
- why: 'Most /or/ words use just <b>or</b>: <b>thorn</b>, like born.', pay: 'or, like born!' },
+ why: 'Most /or/ words use just <b>or</b>: <b>thorn</b>, like born.', pay: 'It is or, like born!' },
 teach: [
  { label: 'ear = ar', title: 'Watch me spell <em>heart</em>.', parts: ['h', 'ear', 't'], notes: ['/h/. Write <b>h</b>.', '/ar/. Here it is <b>ear</b>. Hear is inside heart!', '/t/. Write <b>t</b>.'], end: 'h + ear + t: heart.' },
- { label: 'are', title: 'Now <em>flare</em>.', parts: ['f', 'l', 'are'], notes: ['/f/. Write <b>f</b>.', '/l/. Write <b>l</b>.', '/air/ at the end. Write <b>are</b>, like care.'], end: 'flare, like care.' },
- { label: 'our', title: 'Now <em>source</em>.', parts: ['s', 'our', 'ce'], notes: ['/s/. Write <b>s</b>.', '/or/. Here it is <b>our</b>, like four.', '/s/ at the end. Write <b>ce</b>.'], end: 'source, like course.' }
+ { label: 'are', title: 'Now <em>flare</em>.', parts: ['f', 'l', 'are'], notes: ['/f/. Write <b>f</b>.', '/l/. Write <b>l</b>.', '/air/ at the end. Write <b>are</b>, like care.'], end: 'Flare, like care.' },
+ { label: 'our', title: 'Now <em>source</em>.', parts: ['s', 'our', 'ce'], notes: ['/s/. Write <b>s</b>.', '/or/. Here it is <b>our</b>, like four.', '/s/ at the end. Write <b>ce</b>.'], end: 'Source, like course.' }
 ],
 who: { kind: 'who', say: 'How do you spell "sword"? Who’s right?', show: '<p class="spsent">The knight held a ___.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'sword' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'sord' } ], right: 0,
- why: '<b>sword</b> has a silent w after s.', pay: 'Shmuli kept the silent w!', hint: 'One letter is silent.' },
+ why: '<b>Sword</b> has a silent w after s.', pay: 'Shmuli kept the silent w!', hint: 'One letter is silent.' },
 we3: { w: 'marsh', hint: 'm, ar, sh.' },
 par: { who: 'Yehuda', pic: '/pics/g1-harbor-bg.webp', alt: 'A painted harbor with a dock',
  text: 'We went abord a boat at the harbor. I paid the fair. We passed a long barj. Then we sailed by a wet mursh. The wind was harsh. Of corse, I held on tight. That trip was the sorce of many stories.',
  fix: [['abord', 'aboard'], ['fair', 'fare'], ['barj', 'barge'], ['mursh', 'marsh'], ['corse', 'course'], ['sorce', 'source']] },
 oops: { say: 'Avi spelled force as forse. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Don’t <b>forse</b> the door open.', opts: ['/s/ at the end is ce here, like source.', 'force has oar.', 'force ends with z.'], right: 0, n: 'ce',
- why: 'f · or · ce: <b>force</b>.', pay: 'ce at the end!', w: 'force' },
-done: { say: 'I can spell ar, air and or!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'Don’t <b>forse</b> the door open.', opts: ['/s/ at the end is ce here, like source.', 'Force has oar.', 'Force ends with z.'], right: 0, n: 'ce',
+ why: 'f · or · ce: <b>force</b>.', pay: 'It is ce at the end!', w: 'force' },
+done: { say: 'I can spell ar, air and or!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });
