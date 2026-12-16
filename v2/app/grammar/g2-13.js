@@ -106,6 +106,6 @@ GRU({
     P('Where does the comma go?', 'August 20 2025', ['August, 20 2025', 'August 20, 2025', 'August 20 2025,'], 1, 'Between the day and the year: <b>August 20, 2025</b>.'),
     B('Hop, Pita, and Eli ran.', 'Build it with commas.', 'Three names: <b>Hop, Pita, and Eli</b>.', ['Hop', 'Pita'], { show: S('Hop Pita and Eli ran.') })
   ],
-  done: { say: 'I can put commas in a list and a date!', pic: '/pics/g1-ding-p8.webp', alt: 'Abba, Zeidy, Shmuli and Eli laugh at the table with challah, apples and carrots',
+  done: { say: 'I can put in the commas!', pic: '/pics/g1-ding-p8.webp', alt: 'Abba, Zeidy, Shmuli and Eli laugh at the table with challah, apples and carrots',
     made: 'The note you fixed', home: 'write three things you need for Shabbos, with commas.' }
 });
