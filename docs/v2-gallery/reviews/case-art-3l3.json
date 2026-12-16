@@ -1,0 +1,45 @@
+{
+ "id": "CASE-ART (The Case Files: the GAME-E4-2 paintings as cut-outs)",
+ "reviewer": "independent (did not build it): session_019CjfB6guMhk3BUEHtjEAQG, seat 3L3",
+ "date": "2026-12-16",
+ "kind": "game",
+ "files": [
+  "v2/app/games/case/world.js (commit 98e1303b)",
+  "art/pics/game-e4-*.webp",
+  "v2/tests/case.js"
+ ],
+ "verdict": "Needs work",
+ "scores": {
+  "look": 3,
+  "correctness": 5,
+  "excitement": 4,
+  "fun": 4,
+  "feel": 4,
+  "skill_is_the_mechanic": 5,
+  "handoff": 4,
+  "never_repetitive": 4
+ },
+ "wrong": [],
+ "checked": [
+  "case.js: bank 536 documents right; 1366 M1 24 documents (2 missed), 390 Q1, X1, F1 with misses: 5 OK, 0 FAIL, no page errors.",
+  "A screenshot at every document of the M1 run (1366) and the 390 runs, and a scratch script that puts the town in c2, c6 and c7 with all 20 lanterns lit, in the walk and end views, at 1366 and 390.",
+  "Each painting against its catalog row: Reb Tzvi (pencil, apron, newspaper), the two boys, the baker with challos, the clerk with a parcel, Reb Ephraim, the tzedakah box. Boys and men only, modest, no text: all fine.",
+  "Code: cut-outs turn to the camera every frame; the c1, c2 and c6 cut-outs leave the faces list when the chapter changes (no leak); gP/bP arm code is guarded, so the old model arms are simply off; the box shows only in c7 with 20 lit."
+ ],
+ "good": [
+  "Market Street (c1): Reb Tzvi and the two boys walk together, feet on the cobbles with a soft shadow, clear of the panel at 1366; at the market the baker stands by the red stall. Much better than the block men.",
+  "Post Office (c2): the clerk stands on the ground by the hall, next to Reb Tzvi and the boys, clear of the panel at 1366."
+ ],
+ "flaws": [
+  "STAND ON THE GROUND, c6 (Records Room, 1366): at the last lantern Reb Tzvi, the boys and Reb Ephraim stand inside the shul's front steps; the steps cut them off at the waist (pl-c6-1366-walk). Move the walk end (or the four figures) forward of the steps, or set their y to the top step.",
+  "STAND ON THE GROUND, c7 (Lantern Bridge, 1366): Reb Tzvi and the boys stand below the bridge deck and show only from the chest up behind its front edge; Reb Ephraim stands on the deck above them, behind a big orange hump in the middle of the bridge (looks like the arch coming through the deck; it was there before this change). Put the walkers on the deck (y about 1.1, like Reb Ephraim) once the walk reaches the bridge, and look at the hump.",
+  "CLEAR OF THE PANEL, 390: with a two-line document and three tiles (W1 'Shmuel shrugged his shoulders.'), the panel's top sits at the people's shoulders at the end of the street; only heads show in c2 and c6 (pl-c2-390-walk, pl-c6-390-walk). With a short document (F1) they show whole. Lift the tall-screen walk camera (or aim lower) so the feet sit above the panel's top on a tall document too.",
+  "Small: the baker stands outside the stalls, beside the red one, not behind a counter; fine, but behind the blue (middle) stall would read as 'the baker at his stall'."
+ ],
+ "change": [
+  "1. c6: the four people stand in front of the steps or on them, not inside them.",
+  "2. c7: Reb Tzvi and the boys walk up onto the bridge deck; check the orange hump.",
+  "3. 390: the people stay above the document panel when the document is two lines (check W1 and Z1)."
+ ],
+ "ship_rule": "Not met: look 3 (people inside the steps and under the bridge deck at the last two places, hidden by the panel at 390 on tall documents). Correctness 5: no wrong answer."
+}
