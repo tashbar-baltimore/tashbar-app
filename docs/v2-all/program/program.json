@@ -896,7 +896,7 @@
       "lesson": "/g2-math/num1.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.OPS.L03.11",
-      "game": "The Sky Bridges (level to come)",
+      "game": "none: odd and even is not a length (the lesson is the whole job)",
       "family": "2. Place value and facts"
      },
      {
@@ -904,7 +904,7 @@
       "lesson": "/g2-math/num2.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.OPS.L03.04",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level R1 Rows of chairs",
       "family": "2. Place value and facts"
      },
      {
@@ -1015,7 +1015,7 @@
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L03.12",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level E1 Equal groups of 2, 5, 10",
       "family": "2. Place value and facts",
       "plan": "/g2-math/times0.html"
      },
@@ -1024,7 +1024,7 @@
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L03.13",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level H1 Fair shares",
       "family": "2. Place value and facts",
       "plan": "/g2-math/share0.html"
      }
@@ -1035,7 +1035,7 @@
       "lesson": "/g3-math/div1.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.OPS.L04.07",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level D0 Share or make groups",
       "family": "2. Place value and facts"
      },
      {
@@ -1097,7 +1097,7 @@
       "lesson": "/g3-math/pat1.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.OPS.L04.10",
-      "game": "The Sky Bridges (level to come)",
+      "game": "none: a pattern rule is not a length (the lesson is the whole job)",
       "family": "2. Place value and facts"
      },
      {
@@ -1327,7 +1327,7 @@
       "plan": "/g4-math/cmp5.html",
       "source": "1.0 ladder (4.OA.A.2)",
       "code": "MATH.OPS.L05.04",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level TA Times as many (the beam is the bar model)",
       "family": "2. Place value and facts"
      },
      {
@@ -1390,7 +1390,7 @@
       "plan": "/g4-math/fact5.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L05.11",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level FP Factor pairs (prime and composite stay in the lesson)",
       "family": "2. Place value and facts"
      },
      {

@@ -51,6 +51,6 @@ HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.
   Test: plays MT at 1366x768 and DZ at 390x844 too.
 ## Next
 1. Look at MT and DZ as a boy (screens), and at the 7-chapter map.
-2. Levels still missing on the map: L04.07 share/groups, L03.12 Grade 2 equal groups, L05.04 times as many, L05.11 factors (ask: are
-   these Sky Bridges levels? they are on the map as "Sky Bridges, level to come").
+2. Done (second batch): R1, E1, H1, D0, TA, FP; every Sky Bridges row on the map now has its level (36). Odd/even and pattern rule
+   are marked "none" in the map. When the lesson seat builds a lesson for one of these codes, it adds the HALF.map line.
 3. Painted cast; fresh review 2; then the HoS look (gate 6).
