@@ -9,9 +9,9 @@ say: { grownup: 'grown · up (ow)', encounter: 'en · coun · ter (ou)', grouchy
  footprint: 'foot · print (oo)', appoint: 'ap · point (oi)', coastal: 'coast · al (oa)', bleachers: 'bleach · ers (ea)', entertain: 'en · ter · tain (ai)', fairground: 'fair · ground (ai, then ou)',
  poet: 'po · et', radio: 'ra · di · o', fuel: 'fu · el', nowadays: 'now · a · days (ow, ay)', distraught: 'dis · traught (augh says /aw/)', taught: 'taught (augh says /aw/)', cough: 'cough (ough says /awf/)' },
 groups: [
- { bin: 'ou, ow, ough', tap: 'ou, ow or ough', tapSay: 'Tap words with ou, ow or ough.', words: ['grownup', 'encounter', 'grouchy', 'boundary', 'doubting', 'southern', 'although', 'roughness'] },
- { bin: 'aw, au, augh', tap: 'aw, au or augh', tapSay: 'Tap words with aw, au or augh.', words: ['flawless', 'lawyer', 'applause', 'faucet', 'caution', 'laughter'] },
- { bin: 'oo, oi, oa, ea, ai', tap: 'oo, oi, oa, ea or ai', tapSay: 'Tap words with oo, oi, oa, ea, ai.', words: ['footprint', 'appoint', 'coastal', 'bleachers', 'entertain'] }
+ { blank: 'ough|ou|ow', bin: 'ou, ow, ough', tap: 'ou, ow or ough', tapSay: 'Tap words with ou, ow or ough.', words: ['grownup', 'encounter', 'grouchy', 'boundary', 'doubting', 'southern', 'although', 'roughness'] },
+ { blank: 'augh|aw|au', bin: 'aw, au, augh', tap: 'aw, au or augh', tapSay: 'Tap words with aw, au or augh.', words: ['flawless', 'lawyer', 'applause', 'faucet', 'caution', 'laughter'] },
+ { blank: 'oo|oi|oa|ea|ai', bin: 'oo, oi, oa, ea, ai', tap: 'oo, oi, oa, ea or ai', tapSay: 'Tap words with oo, oi, oa, ea, ai.', words: ['footprint', 'appoint', 'coastal', 'bleachers', 'entertain'] }
 ],
 SENT: {
  grownup: 'Ask a ___ to light the candles.', encounter: 'On the hike we may ___ a deer.', grouchy: 'He was ___ because he was tired.', boundary: 'The fence marks the ___ of our yard.', doubting: 'Stop ___ yourself; you can do it!', southern: 'Florida is a ___ state.', although: 'We went out, ___ it was cold.', roughness: 'Feel the ___ of the tree bark.',

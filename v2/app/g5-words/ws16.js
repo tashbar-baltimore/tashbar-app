@@ -10,10 +10,10 @@ say: { woolen: 'wool · en (ends with en)', listen: 'lis · ten (silent t; ends 
  fable: 'fa · ble (ends with le)', chuckle: 'chuck · le (ck, then le)', angle: 'an · gle (ends with le)', nozzle: 'noz · zle (ends with le)',
  scissors: 'scis · sors (sc says /s/, ss says /z/)', pillar: 'pil · lar', governor: 'gov · er · nor', dungeon: 'dun · geon (geon says /jun/)', salmon: 'sal · mon (silent l)', often: 'of · ten (the t is often silent)' },
 groups: [
- { bin: 'en', tap: 'en at the end', tapSay: 'Tap words that end in en.', words: ['woolen', 'listen', 'frighten', 'lengthen'] },
- { bin: 'an, on, ain', tap: 'an, on or ain at the end', tapSay: 'Tap words that end in an, on, ain.', words: ['slogan', 'heron', 'captain', 'mountain'] },
- { bin: 'al or el', tap: 'al or el at the end', tapSay: 'Tap words that end in al or el.', words: ['sandal', 'signal', 'global', 'practical', 'bushel', 'marvel', 'barrel', 'pretzel'] },
- { bin: 'le', tap: 'le at the end', tapSay: 'Tap words that end in le.', words: ['fable', 'chuckle', 'angle', 'nozzle'] }
+ { blank: 'en$', bin: 'en', tap: 'en at the end', tapSay: 'Tap words that end in en.', words: ['woolen', 'listen', 'frighten', 'lengthen'] },
+ { blank: 'ain$|an$|on$', bin: 'an, on, ain', tap: 'an, on or ain at the end', tapSay: 'Tap words that end in an, on, ain.', words: ['slogan', 'heron', 'captain', 'mountain'] },
+ { blank: 'al$|el$', bin: 'al or el', tap: 'al or el at the end', tapSay: 'Tap words that end in al or el.', words: ['sandal', 'signal', 'global', 'practical', 'bushel', 'marvel', 'barrel', 'pretzel'] },
+ { blank: 'le$', bin: 'le', tap: 'le at the end', tapSay: 'Tap words that end in le.', words: ['fable', 'chuckle', 'angle', 'nozzle'] }
 ],
 SENT: {
  woolen: 'He wore a warm ___ hat.', listen: 'Please ___ when Rebbi speaks.', frighten: 'Loud thunder can ___ a baby.', lengthen: 'The tailor will ___ his pants.',

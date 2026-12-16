@@ -6,9 +6,9 @@
 WSU({
 id: 'g4-ws7', skill: 'I can spell digraphs: th, wh, ng, ch, tch.', builds: 'Level 2 Unit 9: ch, tch, sh, th, ph, ng and wh', teams: 'oo|ou|ea|ir|ai|er',
 groups: [
- { bin: 'th, wh, ng', tap: 'th, wh or ng', words: ['thirty', 'width', 'whirl', 'whisper', 'bring'] },
- { bin: 'ch', tap: 'ch (no t)', words: ['choose', 'chair', 'touch', 'reach'] },
- { bin: 'tch', tap: 'tch', words: ['pitcher', 'snatch', 'kitchen', 'stretch'] }
+ { blank: 'th|wh|ng', bin: 'th, wh, ng', tap: 'th, wh or ng', words: ['thirty', 'width', 'whirl', 'whisper', 'bring'] },
+ { blank: 'ch', bin: 'ch', tap: 'ch (no t)', words: ['choose', 'chair', 'touch', 'reach'] },
+ { blank: 'tch', bin: 'tch', tap: 'tch', words: ['pitcher', 'snatch', 'kitchen', 'stretch'] }
 ],
 SENT: {
  thirty: 'A month has about ___ days.', width: 'Measure the ___ of the table.', whirl: 'The leaves ___ in the wind.', whisper: 'Please ___ in the library.', bring: 'Please ___ your Chumash to class.',

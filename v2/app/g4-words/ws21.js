@@ -8,8 +8,8 @@ id: 'g4-ws21', skill: 'I can spell words with closed syllables.', builds: 'Unit 
 say: { skipping: 'skip · ping', until: 'un · til', button: 'but · ton', rabbit: 'rab · bit', foggy: 'fog · gy', planner: 'plan · ner', summer: 'sum · mer', traffic: 'traf · fic', blossom: 'blos · som', fossil: 'fos · sil', swallow: 'swal · low',
  blanket: 'blan · ket', plastic: 'plas · tic', welcome: 'wel · come', napkin: 'nap · kin', basket: 'bas · ket' },
 groups: [
- { bin: 'double letter', tap: 'a double letter', words: ['foggy', 'planner', 'summer', 'traffic', 'blossom', 'fossil', 'swallow'] },
- { bin: 'two different', tap: 'no double letter', words: ['blanket', 'plastic', 'welcome', 'napkin', 'basket'] }
+ { blank: '([b-df-hj-np-tv-z])\\1', bin: 'double letter', tap: 'a double letter', words: ['foggy', 'planner', 'summer', 'traffic', 'blossom', 'fossil', 'swallow'] },
+ { blank: '(?<=[aeiou])[^aeiou]{2}(?=[aeiou])', bin: 'two different', tap: 'no double letter', words: ['blanket', 'plastic', 'welcome', 'napkin', 'basket'] }
 ],
 SENT: {
  foggy: 'It was too ___ to see the road.', planner: 'I write my homework in my ___.', summer: 'We go to camp in the ___.', traffic: 'The bus was stuck in ___.', blossom: 'The apple trees ___ in spring.', fossil: 'We found a shell ___ in the rock.', swallow: 'Chew your food before you ___.',

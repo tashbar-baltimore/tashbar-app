@@ -6,9 +6,9 @@
 WSU({
 id: 'g4-ws3', skill: 'I can spell long e many ways.', builds: 'Unit 2: long a six ways; Level 2 Unit 14: long e', teams: 'ee|ea|ey|qu',
 groups: [
- { bin: 'ee, ea', tap: 'ee or ea', words: ['reef', 'sleep', 'speed', 'squeaky', 'peach', 'cheap'] },
- { bin: 'e_e, e', tap: 'e_e or e alone', words: ['these', 'concrete', 'even', 'evening'] },
- { bin: 'ey', tap: 'ey at the end', words: ['honey', 'valley', 'money', 'key'] }
+ { blank: 'ee|ea', bin: 'ee, ea', tap: 'ee or ea', words: ['reef', 'sleep', 'speed', 'squeaky', 'peach', 'cheap'] },
+ { blank: 'e(?<k>[^aeiou]+)e$|^e', bin: 'e_e, e', tap: 'e_e or e alone', words: ['these', 'concrete', 'even', 'evening'] },
+ { blank: 'ey$', bin: 'ey', tap: 'ey at the end', words: ['honey', 'valley', 'money', 'key'] }
 ],
 SENT: {
  reef: 'Fish swim near the ___ in the sea.', sleep: 'Say Shema before you go to ___.', speed: 'Slow down! Watch your ___.', squeaky: 'The old door is ___.', peach: 'Ima cut a ripe ___ for dessert.', cheap: 'The pen was ___, only a dime.',

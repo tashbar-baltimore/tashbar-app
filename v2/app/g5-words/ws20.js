@@ -9,8 +9,8 @@ say: { distance: 'distant → distance', importance: 'important → importance',
  absence: 'absent → absence', dependence: 'dependent → dependence', residence: 'resident → residence', persistence: 'persistent → persistence',
  creature: 'crea · ture', measure: 'mea · sure', rancher: 'ranch + er', vigilance: 'vigilant → vigilance', inference: 'in · fer · ence (infer + ence)', science: 'sci · ence (sc says /s/)' },
 groups: [
- { bin: 'ance', tap: 'ance at the end', tapSay: 'Tap words that end in ance.', words: ['distance', 'importance', 'ignorance', 'brilliance', 'radiance', 'resistance', 'reluctance', 'hesitance', 'assistance', 'attendance', 'performance', 'disturbance', 'appearance', 'balance', 'substance', 'ambulance'] },
- { bin: 'ence', tap: 'ence at the end', tapSay: 'Tap words that end in ence.', words: ['absence', 'dependence', 'residence', 'persistence'] }
+ { blank: 'ance$', bin: 'ance', tap: 'ance at the end', tapSay: 'Tap words that end in ance.', words: ['distance', 'importance', 'ignorance', 'brilliance', 'radiance', 'resistance', 'reluctance', 'hesitance', 'assistance', 'attendance', 'performance', 'disturbance', 'appearance', 'balance', 'substance', 'ambulance'] },
+ { blank: 'ence$', bin: 'ence', tap: 'ence at the end', tapSay: 'Tap words that end in ence.', words: ['absence', 'dependence', 'residence', 'persistence'] }
 ],
 SENT: {
  distance: 'The ___ to school is two miles.', importance: 'Rebbi spoke about the ___ of davening.', ignorance: 'His mistake came from ___, not from meanness.', brilliance: 'We were amazed by the ___ of the stars.', radiance: 'The ___ of the lamp lit the dark room.', resistance: 'The rusty door gave ___ when we pushed.', reluctance: 'He went to bed with ___.', hesitance: 'After a little ___, he jumped in the pool.', assistance: 'Ask for ___ if you are stuck.',

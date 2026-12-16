@@ -7,9 +7,9 @@ WSU({
 id: 'g4-ws18', skill: 'I can spell the oo sounds in moon and book.', builds: 'Unit 5: long o many ways', teams: 'oo|ew|ui|or|th',
 say: { suit: 's · ui (says /oo/) · t', tutor: 't · u (says /oo/) · t · or', suits: 's · ui (says /oo/) · t · s', crook: 'c · r · oo (as in book) · k', wood: 'w · oo (as in book) · d', good: 'g · oo (as in book) · d', foot: 'f · oo (as in book) · t' },
 groups: [
- { bin: 'oo, like moon', tap: 'oo like moon', words: ['mood', 'food', 'cool', 'tooth'] },
- { bin: 'ew, u, ui', tap: 'ew, u or ui', words: ['stew', 'grew', 'tutor', 'suits'] },
- { bin: 'oo, like book', tap: 'oo like book', words: ['crook', 'wood', 'good', 'foot'] }
+ { blank: 'oo', bin: 'oo, like moon', tap: 'oo like moon', words: ['mood', 'food', 'cool', 'tooth'] },
+ { blank: 'ew|ui|u', bin: 'ew, u, ui', tap: 'ew, u or ui', words: ['stew', 'grew', 'tutor', 'suits'] },
+ { blank: 'oo', bin: 'oo, like book', tap: 'oo like book', words: ['crook', 'wood', 'good', 'foot'] }
 ],
 SENT: {
  mood: 'Zeidy is in a happy ___ today.', food: 'We brought ___ to the sukkah.', cool: 'The fall air is ___.', tooth: 'My front ___ is loose.',
