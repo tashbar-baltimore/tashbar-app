@@ -44,3 +44,9 @@ Result: **Needs work** (file `docs/v2-gallery/reviews/g2-words.json`). All 15 re
 3. Rewrite the false rules in ws12 and ws13 (above). Then ask for a re-review in the queue.
 
 Smaller notes, one per unit, are in the review file's `change` lists (for example: the ws1/ws2 hookb emojis; the ws11 clue for break; the ws8 "out of range" sentence; the Fix it spell showing exactly as many boxes as letters).
+
+### Word pictures: switched to a storybook set (2026-12-16, seat ART-PX)
+- HoS looked at the Pixabay drawings: "pretty dumb ... lame. We're used to great pictures." He chose option 1: a matching watercolor storybook set from his image account.
+- Done: `PIC` in `v2/app/g2-words/ws-unit.js` is now empty, so no clip art shows (the mechanism and `cfg.pics` stay). The 63 `px-*` files already in `art/` stay in the library (nothing is deleted without the HoS); the 40 drawings never committed were dropped.
+- Ordered: `docs/art-orders/WS-WORDS-1.md` (152 pictures, `ws-w-<word>.png`), sent as a reply in the WS-KIT-1 email thread.
+- Next: when the pictures arrive, check each against its line, add it to `art/` (original, 800px WebP, catalog row), then fill `PIC` one unit at a time and test with G2ONLY at 1366 and 390.
