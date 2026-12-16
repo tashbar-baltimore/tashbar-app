@@ -1,4 +1,4 @@
-# (Seat REV3 since PROMPT-V4, 2026-12-16; was REV1) REV1 HANDOFF (Review: Word Study and Grammar), session_01BjE2DZ2iqoc2VZDc1hhDvv
+# (Seat REV4 since PROMPT-V4, 2026-12-16; was REV1) REV1 HANDOFF (Review: Word Study and Grammar), session_01BjE2DZ2iqoc2VZDc1hhDvv
 Seat rules: LAUNCH-PROMPT.md VERSION 3 + section 0 step 7. Never review own work (this session built Math g3/g4 lessons for seat 2L: never review MATH-G3, MATH-G4, MATH-G4b).
 
 ## Done

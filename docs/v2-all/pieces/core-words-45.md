@@ -60,7 +60,7 @@ The 3 changes that matter most:
 3. **ws6 and ws10, rules that need "often":** "/k/ after a short vowel: ck" and "/l/ after a short vowel: ll" (picnic, plastic, pal, until): say "at the end of a short word". "Keep the whole base word" (happiness, beautiful, easily): say "most base words".
 ws8 and ws9: every rule holds.
 
-### Review WS-G5 units 1-5 (REV3, 2026-12-16)
+### Review WS-G5 units 1-5 (REV4, 2026-12-16)
 Played to Done at 1366 and 390 (with misses): 10 OK, 0 fails. Every answer checked: **no wrong answers.** All five **Needs work**.
 The 3 changes that matter most:
 1. **Add `builds`** to every g5-words unit (NEVER BEND 3).
