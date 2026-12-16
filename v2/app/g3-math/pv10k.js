@@ -30,8 +30,8 @@
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'The seforim warehouse', run: function (sc) {
-    PV.show(sc, STAGE.say('The <em>seforim warehouse</em> is huge!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Shelf A holds 2,400 seforim.</p><p>Shelf B holds 2,040.</p><p>Are they the same?</p></div></div>');
+    PV.show(sc, STAGE.say('Are they the <em>same</em>?') + '<img src="' + PIC.scene + '" alt="' + PIC.alt + '" style="display:block;max-width:100%;max-height:150px;margin:0 auto 6px;border-radius:12px">' +
+      PV.pair([{ text: 'Shelf A: <b>2,400</b> seforim' }, { text: 'Shelf B: <b>2,040</b> seforim' }], 'Both have a 2 and a 4. Are they the same?', 'The question'));
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The seforim warehouse', run: function (sc) {

@@ -30,9 +30,8 @@
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Load the van', run: function (sc) {
-    PV.show(sc, STAGE.say('Which order is <em>bigger</em>?') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Zaidy packs orders into boxes while the boys watch"><div class="side">' +
-      '<p>Zaidy loads the van. Smallest order first.</p><p>Dovid says <b>298</b> beats <b>312</b>.</p><p>It has a 9 and an 8! Is he right?</p></div></div>');
+    PV.show(sc, STAGE.say('Which order is <em>bigger</em>?') + '<img src="' + PIC.scene + '" alt="Zaidy packs orders into boxes while the boys watch" style="display:block;max-width:100%;max-height:150px;margin:0 auto 6px;border-radius:12px">' +
+      PV.pair([{ text: 'Order 1: <b>298</b>' }, { text: 'Order 2: <b>312</b>' }], 'Dovid says 298 is bigger. It has a 9 and an 8! Is he right?', 'The question'));
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hook2', sec: 'warm', label: 'Load the van', run: function (sc) {

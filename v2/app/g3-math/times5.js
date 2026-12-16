@@ -36,9 +36,8 @@
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'The supply room', run: function (sc) {
-    PV.show(sc, STAGE.say('Rabbi Sasson\'s <em>supply room</em>!') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Boys stack boxes of pencils onto a cart in a school supply room"><div class="side">' +
-      '<p>Pencils come in trays of 10.</p><p>3 × 40, or 4 × 30?</p><p>Which is more?</p></div></div>');
+    PV.show(sc, STAGE.say('Which is <em>more</em>?') + '<img src="' + PIC.scene + '" alt="Boys stack boxes of pencils onto a cart in a school supply room" style="display:block;max-width:100%;max-height:150px;margin:0 auto 6px;border-radius:12px">' +
+      PV.pair([{ text: '<b>3 × 40</b> pencils' }, { text: '<b>4 × 30</b> pencils' }], 'Pencils come in trays of 10. Which is more?', 'The question'));
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The supply room', run: function (sc) {
