@@ -116,5 +116,5 @@
       '<div class="home"><b>At home:</b> share a snack fairly with your brothers.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/chocolate-chip-cookies.webp', 'A white bowl full of chocolate chip cookies'], ['/pics/oatmeal-cookies-on-tray.webp', 'A row of oatmeal cookies on a white tray']], id: 'g2-share0', skill: 'I can share equally so every friend gets the same.', builds: 'g2-math times0 (equal groups) and g2-math num2 (add equal rows)', grower: { label: 'Cookies shared', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/chocolate-chip-cookies.webp', 'A white bowl full of chocolate chip cookies'], ['/pics/oatmeal-cookies-on-tray.webp', 'A row of oatmeal cookies on a white tray']], id: 'g2-share0', skill: 'I can share equally so every friend gets the same.', builds: 'Equal groups, and adding equal rows', grower: { label: 'Cookies shared', slots: 40 }, screens: S }); });
 })();

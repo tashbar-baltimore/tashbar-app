@@ -17,6 +17,7 @@ Seat rules: LAUNCH-PROMPT.md VERSION 3 + section 0 step 7. Never review own work
 - 2026-12-16: GRAM-G2 g2-1..5 reviewed (`grammar-g2.json`; notes in core-grammar.md). Test kit fails on all grammar lessons: LESSONS product 3 vs 4 (builder 3L to fix).
 - 2026-12-16: CASE-1-FIX2 (The Case Files 2.0 re-review 2): Needs work (look 4, correctness 5, excitement 4, fun 4, feel 4; 0 wrong in 536; all 4 fixes in). `case-files-rev4.json`, notes in case-files.md.
 - 2026-12-16: SNOW-2 (Snowline review 2): Needs work (look 3, correctness 5, excitement 3, fun 3, feel 4; 0 wrong in 707). `snowline-rev2.json`, notes in snowline.md. Scripts: scratch snowdump.js, snowc.js, looksnow.js.
+- 2026-12-16: MATH-G5 (times0, share0, sq1, div3, div4) reviewed: `math-g5.json`; sq1 has a wrong answer (oops 6 x 2 = 12 is also right). Notes in math.md. A re-review of sq1 after the fix is fine for this session (different batch from MATH-G3/G4).
 
 ## Next (exact)
 1. After SNOW-2 (2026-12-16) the queue had nothing open this session may review (MATH-G4d re-reviews col3/pv10k, built by this session, and 1G has it). A check-in is set; on it: `git fetch`, read only the LANES queue rows; take the oldest row with an empty reviewer column or a RE-REVIEW ask. Never: MATH-G3/G4/G4b/G3-FIX/G4d, SKY-2G2-FIX/FIX2, CASE re-reviews after CASE-1-FIX2 or SNOW-2 re-reviews (a new reviewer each round), anything built by this session. Stop check-ins after 3 empty ones.

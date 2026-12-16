@@ -106,5 +106,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'One place at a time, <em>from the left</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your shipments', home: 'a family drives 348 miles in 3 days, the same each day. How far each day?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-div5b', skill: 'I can divide a big number by 1 digit, one place at a time.', builds: 'g4-math div5a (divide with a remainder) and g4-math mul5b (multiply by 1 digit)', grower: { label: 'Seforim shared', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-div5b', skill: 'I can divide a big number by 1 digit, one place at a time.', builds: 'Dividing with a remainder, and multiplying by 1 digit', grower: { label: 'Seforim shared', slots: 40 }, screens: S }); });
 })();

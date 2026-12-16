@@ -8,7 +8,7 @@
 - **Its own pull request to main:** none yet.
 - **Open questions:**
   - HOS QUESTION: may a fresh Claude session score the 38 lessons (so the finished ones can show "preview ready")?
-  - HOS QUESTION: the world art kit order (G2M-1 to G2M-30): to which image account address should it be emailed?
+  - Art kit (G2M-1 to G2M-30): the 34 missing files are NEW lines in `docs/art-orders/QUEUE.md` (2026-12-16), so the picture autopilot emails them; no address question left.
 
 - **Her math books absorbed (2026-12-16):** the Math skill map now has Grades 1-8 rows from her own Tashbar books and the Harcourt workbooks she sent (`docs/v2-all/khaver-core/sources/math-her-books.md`, `math-workbooks.md`). Grades 2-3 gaps are marked in the map; Grade 4 is next (seat 2L).
 ## Seat 2L (launch, 2026-12-16): Place value and Facts lessons, session_01BjE2DZ2iqoc2VZDc1hhDvv
@@ -75,6 +75,7 @@
 - **Batch 5 plan (after MATH-G4d passes):** the gap rows in family 2: g2-math times0 (equal groups, x2 x5 x10, MATH.OPS.L03.12), share0 (division as sharing, L03.13), g3-math sq1 (square facts, L04.11), div3 (divide by 1, 2, 5, 10, L04.12), div4 (divide by 9, L04.13).
 - **MATH-G4d passed (1G): every note fixed (above, under the review).**
 - **Batch 5 built (2026-12-16, draft, 0 fails at both sizes):** g2-math times0 (MATH.OPS.L03.12, Sky E1), share0 (L03.13, Sky H1), g3-math sq1 (L04.11, Sky MQ), div3 (L04.12, Sky D1 by L04.02), div4 (L04.13, Sky D9). Every yes/no maker draws both answers (MISTAKES 3d); today's skill in each mixed review; story pictures from the library (no order needed). Review asked: MATH-G5.
+- **While MATH-G5 waits (2026-12-16):** old score-3 notes fixed: div2 inside() every choice now shows the same total (two false facts with it), so he must check the fact; times2 help() and times3 way() show each way with its work, one with a wrong way and one with a wrong sum ("Which has no mistake?"). "Builds on" lines (the boy sees them on the first screen) of batches 3-5 now in kid words, no lesson ids.
 - **Next (this seat):** while MATH-G5 waits: fix notes; review a batch I did not build; then batch 6: the Grade 5 rows of family 2 (pv6a, mul6, div6a, div6b, ord6, expr6, word6).
 - **Earlier next (done):** while MATH-G4d waits: fix notes that come back; review a batch I did not build; AIM FOR misses; art. Batch 5 (after MATH-G4d passes): the next Grade 4 rows in program.json.
 - **Earlier next (done):** while MATH-G4c waits: fix any notes that come back; review a batch I did not build; then batch 4: mul5c, div5a, div5b, word5, fact5 (after MATH-G4c passes).
@@ -182,3 +183,11 @@ Review: `docs/v2-gallery/reviews/math-g4d-1g.json`. Every answer right; 18 Done 
 - div5a `toobig`: always 'No'. Sometimes show a right answer ('Yes').
 - fact5 review1 (96 ÷ 12) repeats div5a review1; use another fact.
 - **Fixed by 2L (2026-12-16), every point:** mul5c `sum` all three choices are 4 parts (one with the ones added, one missing a zero); mul5c big "Row A has 23 trees. Each tree has 14 apples."; div5b teach1-3 now draw the long division as it grows, one step per Show me (`G4.worked` takes one picture per step); div5b `first` starts in the hundreds about half the time; div5a `toobig` is Yes about half the time; fact5 warm-up is 84 ÷ 12. New mistake kinds in MISTAKES.md: 3d (an answer that is always the same) and 26 (a move that hands him the answer and still pays). div5a, div5b, mul5c, fact5: 0 fails at 1366 and 390.
+
+## Review MATH-G5 (REV4, session_01BjE2DZ2iqoc2VZDc1hhDvv, 2026-12-16)
+`docs/v2-gallery/reviews/math-g5.json`. Every generator worked for every value; all 5 play to Done at 1366 and 390 (10 OK, 0 fails).
+- times0: 4, ready for final review. div4: 4, ready for final review.
+- share0: 3 (teach: "left over" is asked in we4, Levels 2-3 and the check but never taught; pictures: every treat drawn as the same cookie, "share 10 pretzels" deals cookies).
+- div3: 3 (teach2 mixes "14 in 2 stacks" with "stacks of 1"; "About how much is 289 + 12?" takes only 300 and names no place; coins drawn as plain circles).
+- **sq1: WRONG ANSWER, fix first.** Oops "Dovid says 6 × 6 = 12. What went wrong?" offers "He added 6 + 6." (key) and "He used 6 × 2." (also 12). Replace "He used 6 × 2." with "He used 6 × 7.".
+The 3 changes that matter most: 1. sq1 oops choice. 2. share0 teach card for left over (7 cookies, 2 boys: 3 each, 1 left over). 3. div3 teach2 one meaning of divide, and "round to the nearest ten first" on 289 + 12.

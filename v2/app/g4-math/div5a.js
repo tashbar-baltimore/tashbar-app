@@ -95,5 +95,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Groups, then <em>what is left</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your packing jobs', home: 'share 25 grapes among 3 people at home. How many each? How many left?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-div5a', skill: 'I can divide and say what is left over, and divide tens and hundreds.', builds: 'g3-math rem3 (deal with a left over) and g4-math fact12 (facts to 12)', grower: { label: 'Bags packed', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-div5a', skill: 'I can divide and say what is left over, and divide tens and hundreds.', builds: 'Dividing with a left over, and facts to 12', grower: { label: 'Bags packed', slots: 40 }, screens: S }); });
 })();

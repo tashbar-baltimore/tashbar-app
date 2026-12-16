@@ -98,5 +98,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Every way in equal rows: <em>factor pairs</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your choir rows', home: 'find every way to put 12 cups in equal rows on the table.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-fact5', skill: 'I can find the factor pairs of a number and tell prime from composite.', builds: 'g4-math fact12 (facts to 12) and g4-math div5a (divide with a remainder)', grower: { label: 'Boys in rows', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-fact5', skill: 'I can find the factor pairs of a number and tell prime from composite.', builds: 'Facts to 12, and dividing with a remainder', grower: { label: 'Boys in rows', slots: 40 }, screens: S }); });
 })();
