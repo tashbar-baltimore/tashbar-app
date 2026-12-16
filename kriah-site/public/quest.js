@@ -59,7 +59,7 @@ function setPhase(ph){ if(!Q) return; Q.W.front.querySelectorAll('.qpath i').for
 function next(){
   if(!Q) return; const s = Q.steps[Q.k++]; if(!s) return;
   const F = Q.W.front, stage = F.querySelector('.qstage'), ad = F.querySelector('.qadult'); ad.hidden = true; ad.innerHTML = ''; delete ad.dataset.done;
-  const old = stage.querySelector('.qcard'); if(old){ old.classList.add('out'); setTimeout(()=>old.remove(), 500); }
+  stage.querySelectorAll('.qcard:not(.out)').forEach(old => { old.classList.add('out'); setTimeout(()=>old.remove(), 500); });   // every card still showing (a quick tap can leave two)
   setPhase(s.ph);
   const first = Q.steps.findIndex(x=>x.ph===s.ph) === Q.k-1;
   if(first) say({review:'First, a warm-up. Read me these!', meet:null, ido:'Watch me first. Listen.', wedo:'Now together with me!', youdo:'Now you! Read it to your grown-up.', words:'Real words! Look what you can read now.', check:'Show me you have it!'}[s.ph] || Q.L.hook);
@@ -133,7 +133,7 @@ function meet(s, stage, ad){
 }
 function twins(s, stage, ad){ const m = s.it; if(!m.twins || !m.twins.length || s.twinsShown) return false; s.twinsShown = true;
   const tw = m.twins[0], other = tw[0]===m.t ? tw[1] : tw[0], N = C().NEK, show = x => N[x] ? (x==='shuruk'?'וּ':'מ'+N[x][0]) : x;
-  stage.querySelectorAll('.qcard').forEach(x=>x.classList.add('out'));
+  stage.querySelectorAll('.qcard:not(.out)').forEach(x=>{ x.classList.add('out'); setTimeout(()=>x.remove(), 500); });
   const nm = x => N[x] ? N[x][1] : (C().NAME[x] || '');   // the boy sees two names; the how-to-tell line is for the grown-up (and the General says it)
   card(stage, `<div class="qtwins"><div><div class="qbig">${heb(show(m.t))}</div><p class="qrule">${esc(nm(m.t))}</p></div><div class="qvs">or</div><div><div class="qbig">${heb(show(other))}</div><p class="qrule">${esc(nm(other))}</p></div></div>`, 'meet');
   say('Look-alikes! ' + tw[2]); ad.innerHTML = `<p class="qwhat">Tell him: ${esc(tw[2])} Point to one, then the other. He says each one. Then mix them up.</p>`; ad.hidden = false;
@@ -147,9 +147,11 @@ function model(s, stage, ad){
   const ps = line || !it.partsSay || it.partsSay.some(x=>/[֐-׿]/.test(x)) ? (line ? String(it.say).split(/\s+/) : (it.partsSay||parts)) : it.partsSay;   // a siddur line: whole, word by word
   const c = card(stage, `<div class="qslide">${heb1 ? parts.map((p,n)=>`<span class="qpart" style="--n:${n};--of:${parts.length}">${heb(p)}</span>`).join('') : ''}</div>
     <div class="qbig ${bigOf(it)} qwhole">${heb(it.show)}</div><p class="qbeats">${ps.map(p=>`<span>${esc(p)}</span>`).join('<i>+</i>')} <i>&rarr;</i> <b>${esc(it.say)}</b></p>${it.mean?`<p class="qmean">${esc(it.mean)}</p>`:''}`, 'model' + (heb1 ? '' : ' nosplit'));
-  say(line ? `Listen: ${it.say}.` : `Listen: ${ps.join(' … ')} … ${it.say}!`);
+  const quiet = !line && ps[0]==='(quiet)';   // Alef or Ayin with its nekudah: nothing to join, only the nekudah talks
+  say(line ? `Listen: ${it.say}.` : quiet ? `Quiet letter! Just: ${it.say}!` : `Listen: ${ps.join(' … ')} … ${it.say}!`);
   setTimeout(() => { if(c.isConnected){ c.classList.add('joined'); snd('choose'); } }, 1500);
-  ad.innerHTML = `<p class="qwhat">Read it to him: <b>${esc(ps.join(' … '))}</b>, then together fast: <b>${esc(it.say)}</b>. He says it after you.</p>`; ad.hidden = false;
+  ad.innerHTML = quiet ? `<p class="qwhat">The letter is quiet. Read it to him: <b>${esc(it.say)}</b>. He says it after you.</p>`
+    : `<p class="qwhat">Read it to him: <b>${esc(ps.join(' … '))}</b>, then together fast: <b>${esc(it.say)}</b>. He says it after you.</p>`; ad.hidden = false;
   go(Q.W.front, 'Next', next, 2200);
 }
 /* we do: read it together (not scored) */

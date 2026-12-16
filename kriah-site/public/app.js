@@ -792,15 +792,15 @@ function treasureTiles(){
   const C=window.KriahCourse, at=(K.S.course&&K.S.course.at)||0, passed=new Set();   // a letter or nekudah whose course lesson he passed shines too
   if(C) C.SEQ.forEach((x,i)=>{ if(i<at) (x.n||[]).forEach(t=>passed.add(/^[a-z]/.test(t)?'N:'+t:'L:'+t)); });
   const T=Game.treasure(K), J=K.S.jewels||{}, solid=id=>Game.SOLID.includes(K.status(id))||J[id]||passed.has(id), have=T.all.filter(i=>solid(i.id)).length;
-  return courseJewels() + `<p>Every letter and nekudah he learns becomes a crown jewel. ${have} of ${T.all.length} shine.${T.words?` Plus ${T.words} jewels from beats and words.`:''}</p>
-   <div class="tiles jewels">${T.all.map(i=>`<button class="tile ${solid(i.id)?'jw':''}" data-peg="${esc(i.id)}" title="${esc(i.say)}"><b>${esc(i.show)}</b><small>${solid(i.id)?'&#9670; jewel':'not yet'}</small></button>`).join('')}</div>`
+  return courseJewels() + `<p>Every letter you learn is a crown jewel. ${have} of ${T.all.length} shine!</p>
+   <div class="tiles jewels">${T.all.map(i=>`<button class="tile ${solid(i.id)?'jw':''}" data-peg="${esc(i.id)}" title="${esc(i.say)}"><b>${esc(i.show)}</b><small>${solid(i.id)?'&#9670;':'&nbsp;'}</small></button>`).join('')}</div>`
 ; }
 /* from the course: each castle he won, and each word he read right twice in a row */
 function courseJewels(){ const C=window.KriahCourse; if(!C) return ''; const at=(K.S.course&&K.S.course.at)||0, h=(K.S.course&&K.S.course.h)||{};
-  const won=C.LANDS.filter((l,u)=>{ const last=C.SEQ.reduce((e,x,i)=>x.u===u?i:e,-1); return at>last; }), ws=Object.keys(h).filter(w=>{ const x=h[w]; return x.length>=2&&x[x.length-1]&&x[x.length-2]; });
+  const won=C.LANDS.filter((l,u)=>{ const last=C.SEQ.reduce((e,x,i)=>x.u===u?i:e,-1); return at>last; }), ws=C.WORDS.filter(w=>{ const x=h[w.show]; return x&&x.length>=2&&x[x.length-1]&&x[x.length-2]; });   // real words only (made-up beats are practice, not treasure), with what each means
   if(!won.length && !ws.length) return '';
   return `<h3 style="margin-top:0">Castles won: ${won.length} of ${C.LANDS.length}</h3>${won.length?`<p>${won.map(l=>'&#127984; '+esc(l.name)).join(' &nbsp; ')}</p>`:''}
-   ${ws.length?`<div class="tiles jewels">${ws.slice(-40).map(w=>`<span class="tile jw"><b><bdi dir="rtl" lang="he">${esc(w)}</bdi></b><small>&#9670; jewel</small></span>`).join('')}</div>`:''}`; }
+   ${ws.length?`<p>Words you can read:</p><div class="tiles jewels words">${ws.slice(-40).map(w=>`<span class="tile jw"><b><bdi dir="rtl" lang="he">${esc(w.show)}</bdi></b><small>${esc(w.mean)}</small></span>`).join('')}</div>`:''}`; }
 
 function keepClip(it, mark){
   Voice.stop().then(c=>{ if(c) return Store.addClip({blob:c.blob, type:c.type, ms:c.ms, item:it.id, say:it.say, step:it.step, mark}); })
