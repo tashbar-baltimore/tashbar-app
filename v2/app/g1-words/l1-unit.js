@@ -43,7 +43,7 @@
   /* Units 6-10 (pattern sorts in each unit file): trash ("garbage can"), mice ("mouse"), slide (a whole playground), dime ("coin") and moth are never sorted or rhymed (MISTAKES 34) */
   var VOW = {
     a: { key: 'apple', words: ['cat', 'cap', 'hat', 'map', 'pan', 'can', 'bag', 'jam', 'bat'], read: ['mat'] },
-    i: { key: 'igloo', words: ['pin', 'fish', 'milk', 'ink'], read: [] },
+    i: { key: 'igloo', words: ['pin', 'fish', 'chicks', 'ink'], read: [] },
     o: { key: 'octopus', words: ['mop', 'pot', 'top', 'box', 'fox', 'lock', 'sock', 'clock'], read: ['dog', 'ox'] },
     e: { key: 'egg', words: ['net', 'bell', 'tent', 'nest', 'belt', 'shell'], read: [] },
     u: { key: 'umbrella', words: ['sun', 'bug', 'cup', 'nut', 'drum', 'truck', 'tub', 'hut', 'plum'], read: ['cub', 'bun', 'duck'] }

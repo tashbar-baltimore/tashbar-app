@@ -13,7 +13,7 @@ SENT: {
  snow: 'We play in the ___.', grow: 'Plants ___ in the sun.', show: 'Please ___ me your picture.', slow: 'A turtle is very ___.'
 },
 pat: { test: /oa|ow|^[^aeiou]+o$/, isLong: /oa|ow|^[^aeiou]+o$|o[^aeiou]e$/, ls: ['short o, like hop', 'long o, like boat'],
- sort: [['long o, like boat', ['boat', 'goat', 'coat', 'toast', 'cone', 'rope']], ['short o, like hop', ['mop', 'pot', 'top', 'box', 'fox', 'lock', 'sock', 'clock']]],
+ sort: [['long o, like boat', ['boat', 'goat', 'coat', 'phone', 'cone', 'rope']], ['short o, like hop', ['mop', 'pot', 'top', 'box', 'fox', 'lock', 'sock', 'clock']]],
  findSay: 'Tap the pictures with long o.', sortSay: 'Sort: long o or short o?',
  near: ['t', 'p', 'm', 'n', 'd', 's', 'l', 'g'],
  other: ['hop', 'pot', 'not', 'got', 'mop', 'rob', 'dot', 'sock'],
