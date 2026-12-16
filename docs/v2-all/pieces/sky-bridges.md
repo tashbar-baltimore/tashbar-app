@@ -61,3 +61,5 @@ answer's size; the beam's planks do. The answer key is still in the page (SKYBAN
 
 ## Open questions
 - None for the HoS. Waiting on: the Grade 2 fact lessons in 2.0 (lesson builders), the 1.0 art orders 10-12.
+
+- **Her fact order (Mrs. Khaver's Books 4-7, read 2026-12-16):** x0, 1, 2, 5, 10 and squares; x4 (double the double); x3 (double plus one more group); x9 (x10 take away a group); x6, 7, 8; then divide by 1, 2, 5, 10, 11, 9. Each family has its own strategy and ends with every family so far mixed. Levels M4-M6 (3, 4, 6) could follow her order (4 before 3) and say her strategy in the help; a squares level and x11 are hers too. `docs/v2-all/khaver-core/sources/math-her-books.md`.
