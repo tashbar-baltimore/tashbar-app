@@ -88,7 +88,7 @@ GRU({
   mixed: [
     P('Where does the comma go?', 'May 8 2026', ['May, 8 2026', 'May 8, 2026', 'May 8 2026,'], 1, 'Between the day and the year: <b>May 8, 2026</b>.'),
     P('Which word needs a mark?', '<b>Elis ships sank.</b>', ['ships', 'Elis', 'sank'], 1, "The ships belong to Eli: <b>Eli's</b>. <b>ships</b> is just more than one."),
-    T('The red ship sank.', ['The', 'red', 'ship'], 'Tap every word of the subject.', 'What sank? <b>The red ship</b>. That is the subject.')
+    T('The red ship sank in the tub.', ['The', 'red', 'ship'], 'Tap every word of the subject.', 'What sank? <b>The red ship</b>. That is the subject.')
   ],
   check: [
     So('Sort: action verb or not?', AV, [['tiptoed', 0], ['bush', 1], ['shouted', 0], ['little', 1]], 'Action verbs: <b>tiptoed, shouted</b>.'),
@@ -102,7 +102,7 @@ GRU({
     P('Which word is the action verb?', '<b>Hop slept on a towel.</b>', ['slept', 'towel', 'Hop'], 0, 'What did Hop do? He <b>slept</b>, a quiet action.'),
     P('Which action verb fits?', 'The ship ___ in the tub.', ['bobbed', 'red', 'bush'], 0, 'What did the ship do? It <b>bobbed</b>.'),
     B('Eli rocked the ship.', 'Pick an action verb. Build it.', 'An action verb tells what Eli did: <b>rocked</b> or <b>shook</b>.', ['shook', 'bush'], { show: S('Eli ___ the ship.') }),
-    T('Abba laughed and clapped.', ['laughed', 'clapped'], 'Tap the two action verbs.', 'What did Abba do? He <b>laughed</b> and <b>clapped</b>.')
+    T('Abba laughed at the joke and clapped.', ['laughed', 'clapped'], 'Tap the two action verbs.', 'What did Abba do? He <b>laughed</b> and <b>clapped</b>.')
   ],
   done: { say: 'I can find action verbs!', pic: '/pics/g1-ship-p8.webp', alt: 'Hop sleeps on a striped towel in the sun while Shmuli and Eli tiptoe away with the ship',
     made: 'The lines you made zoom', home: 'Act out three action verbs at home: jump, clap, wave.' }

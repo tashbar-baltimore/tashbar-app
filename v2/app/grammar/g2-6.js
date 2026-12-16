@@ -46,9 +46,9 @@ GRU({
     P('Which part is the same?', two('Abba baked buns.', 'Abba sold buns.'), SP, 0, 'Both are about <b>Abba</b>. The subject is the same. Join the predicates.'),
     P('Which part is the same?', two('The boys laughed.', 'Zeidy laughed.'), SP, 1, 'Both say <b>laughed</b>. The predicate is the same. Join the subjects.'),
     P('Which part is the same?', two('Shmuli counted coins.', 'Shmuli smiled.'), SP, 0, 'Both are about <b>Shmuli</b>. Join the predicates.'),
-    P('Which part is the same?', two('Eli ate a plum.', 'Abba sold buns.'), SP, 2, 'Nothing is the same: <b>Eli</b> and <b>Abba</b>, <b>ate a plum</b> and <b>sold buns</b>. Do not join them.'),
+    P('Which part is the same?', two('Eli ate a plum.', 'Abba sold buns.'), SP, 2, 'Nothing is the same: <b>Eli</b> and <b>Abba</b>, <b>ate a plum</b> and <b>sold buns</b>. No part can be shared.'),
     W('Who joined them right? Who\'s right?', two('Eli sang.', 'Eli clapped.'), ['Chaim', 'Eli sang and clapped.'], ['Naftali', 'Eli sang. And clapped.'], 0, 'The subject repeats. Say <b>Eli</b> once: <b>Eli sang and clapped.</b>', { c: ['Avi', 'Eli and Eli sang and clapped.'] }),
-    W('Who joined them right? Who\'s right?', two('The buns were warm.', 'The plums were sweet.'), ['Eli', 'Nothing is the same. Keep two sentences.'], ['Shmuli', 'The buns and plums were warm.'], 0, 'Nothing repeats. Shmuli\'s line changes what it says: the plums were sweet, not warm.', { c: ['Avi', 'The buns were warm and sweet.'] })
+    W('Who joined them right? Who\'s right?', two('The buns were warm.', 'The plums were sweet.'), ['Eli', 'Nothing is the same. No part can be shared.'], ['Shmuli', 'The buns and plums were warm.'], 0, 'Nothing repeats, so no part can be shared. Shmuli\'s line changes what it says: the plums were sweet, not warm.', { c: ['Avi', 'The buns were warm and sweet.'] })
   ],
   L2: [
     So('Sort: joined subjects or joined predicates?', JN, [['Eli and Abba sat.', 0], ['Zeidy came and ate.', 1], ['The boys and men waved.', 0], ['Shmuli ran and hid.', 1]], 'Two doers: <b>Eli and Abba, The boys and men</b>. Two actions: <b>came and ate, ran and hid</b>.'),
@@ -94,7 +94,7 @@ GRU({
     W('Who joined them right? Who\'s right?', two('The plums fell.', 'The buns fell.'), ['Dovid', 'The plums and buns fell.'], ['Avi', 'The plums fell and buns.'], 0, 'Join the subjects: <b>The plums and buns fell.</b>', { c: ['Shmuli', 'Plums buns fell.'] }),
     T('Abba washed the cups and dried them.', ['washed', 'dried'], 'Tap the two action words.', 'Abba <b>washed</b> and <b>dried</b>: a joined predicate.'),
     T('Eli and his cousin sold buns.', ['Eli', 'cousin'], 'Tap the two people who sold buns.', '<b>Eli</b> and his <b>cousin</b>: a joined subject.'),
-    P('Which part is the same?', two('The boys cheered.', 'Zeidy smiled.'), SP, 2, 'Nothing is the same: <b>The boys</b> and <b>Zeidy</b>, <b>cheered</b> and <b>smiled</b>. Do not join them.'),
+    P('Which part is the same?', two('The boys cheered.', 'Zeidy smiled.'), SP, 2, 'Nothing is the same: <b>The boys</b> and <b>Zeidy</b>, <b>cheered</b> and <b>smiled</b>. No part can be shared.'),
     B('Eli and Zeidy shared a bun.', 'Join them with and. Build it.', 'Join the subjects: <b>Eli and Zeidy</b>.', ['shared'], { show: two('Eli shared a bun.', 'Zeidy shared a bun.') }),
     W('Who joined them right? Who\'s right?', two('Shmuli counted.', 'Shmuli smiled.'), ['Chaim', 'Shmuli counted and Shmuli smiled.'], ['Naftali', 'Shmuli counted and smiled.'], 1, 'Say <b>Shmuli</b> once: <b>Shmuli counted and smiled.</b>', { c: ['Eli', 'Shmuli counted smiled.'] }),
     So('Sort: joined subjects or joined predicates?', JN, [['Abba and Eli cleaned up.', 0], ['Zeidy sat and rested.', 1], ['The buns and plums ran out.', 0], ['Eli yawned and stretched.', 1]], 'Two doers: <b>Abba and Eli, The buns and plums</b>.')

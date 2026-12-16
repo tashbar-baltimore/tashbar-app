@@ -1168,7 +1168,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     ses: ['Look at the end of the lit word.', 'Does it end in s, x, z, ch or sh? Add -es.', 'Most other nouns: add -s.'],
     cap: ['Read the sentence. Find the lit word.', 'Is it the name of one person, place, day, month or holiday? Proper noun: a capital.', 'Can it be any one, like a park or a boy? Common noun: no capital. Seasons get no capital.'],
     pick: ['Read the sentence with each word in the gap.', 'Which word sounds right and is spelled right?', 'Pull that word.'],
-    kind4: ['Read the words. The end mark is missing.', 'Does it tell? Statement. Does it ask? Question.', 'Does it tell you to do something? Command.', 'Does it show strong feeling, like What a ... or How ... : Exclamation.'],
+    kind4: ['Read the words. The end mark is missing.', 'Does it tell? Statement. Does it ask? Question.', 'Does it tell you to do something? Command.', 'Does it show strong feeling, like What a ... or How ...: then it is an exclamation.'],
     cps: ['Find the verbs. Then ask who did them.', 'Two subjects that share one verb? Compound subject. One subject with two verbs? Compound predicate.', 'An and that joins two things, with one subject and one verb? Not compound.'],
     cmps: ['Read the whole car. The commas are left out.', 'Can you cut it into two sentences, each with its own subject and verb?', 'Yes? Compound sentence. No? Not compound.'],
     plur4: ['Look at the end of the lit word.', 'Ends in s, x, z, ch or sh? Add -es. A consonant and y? -ies. f or fe? Often -ves.', 'A vowel and y, and most other nouns: add -s.'],

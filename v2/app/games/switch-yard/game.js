@@ -497,6 +497,7 @@
     cs.forEach(function (c, k) { var b = document.querySelector('.sw-chip[data-c="' + k + '"]'); if (b) { b.disabled = true; b.classList.add(c.on === c.truth ? 'good' : 'bad'); } });
     var whole = function (c) { return !pair && /^(ask|cmd|kind4|cmps|cap)$/.test(c.it.op) ? revealText(c.it, trackOf(c)) : ''; };   /* the end mark, the comma or the capital comes back */
     cs.forEach(function (c, k) { var w = whole(c), q = document.querySelector('.sw-chip[data-c="' + k + '"] .sw-q'); if (w && q) q.innerHTML = esc(w).replace(/\*([^*]+)\*/, '<mark>$1</mark>'); });
+    if (l.op === 'cmps') { var nt = document.querySelector('#card .sw-note'); if (nt) nt.textContent = '(commas put back)'; }
     var other = function (t) { return tr[0] === t ? tr[1] : tr[0]; };
     cs.forEach(function (c) { if (c.on === c.truth && !c.again) R.first++; });
     if (ok) {

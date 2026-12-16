@@ -59,7 +59,7 @@
     /* WATCH ME: the sentence stays on screen; each "Show me" lights up a part and says the rule for it */
     C.teach.forEach(function (t, i) { S.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Learn: ' + t.label, run: function (sc) {
       var tk = t.text.match(PV.WTOK), k = 0;
-      var gs = tk.map(function (w, j) { return '<span class="gw" data-gi="' + j + '">' + w + '</span>'; }).join(' ').replace(/ (<span class="gw" data-gi="\d+">[.?!,]<)/g, '$1');
+      var gs = tk.map(function (w, j) { return '<span class="gw' + (/^[.?!,]$/.test(w) ? ' gp' : '') + '" data-gi="' + j + '">' + w + '</span>'; }).join(' ').replace(/ (<span class="gw gp" data-gi="\d+">[.?!,]<)/g, '$1');   /* a mark sits right after its word (FIX3-B review: no gap) */
       /* rule 14 (FIX3): with t.vs (the sentence it is compared with), the two sit side by side, numbered, the same size; the steps mark the second */
       PV.show(sc, STAGE.say(t.title) + (t.vs ? '<div class="hpair"><div class="hpc"><p class="gsent"><span class="hpn">1</span>' + t.vs + '</p></div><div class="hpvs" aria-hidden="true">⇄</div><div class="hpc"><p class="gsent"><span class="hpn">2</span>' + gs + '</p></div></div>' : '<p class="gsent">' + gs + '</p>') + '<ul class="steps">' + t.steps.map(function (s) { return '<li>' + s[0] + '</li>'; }).join('') + '</ul>');
       var more = function () { var s = t.steps[k]; (s[1] || []).forEach(function (j) { var g = PV.$$('.gw')[j]; if (g) g.classList.add(s[2] || 'hA'); });

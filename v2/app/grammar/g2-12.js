@@ -45,7 +45,7 @@ GRU({
     So('Which need a mark? Sort.', OM, [['a boys coat', 0], ['the bowls', 1], ['the cats bowl', 0], ['Chaim sees six cups', 1]], "Owners: <b>a boy's coat, the cat's bowl</b>. More than one: <b>bowls, cups</b>."),
     T('Hops carrots are in the cats bowl.', ['Hops', 'cats'], "Tap every owner. Each needs 's.", "The carrots belong to Hop. The bowl belongs to the cat: <b>Hop's</b>, <b>cat's</b>. <b>carrots</b> is just more than one."),
     T('The bakers eggs and Avis plums are on the table.', ['bakers', 'Avis'], "Tap every owner. Each needs 's.", "The eggs belong to the baker, the plums to Avi: <b>baker's</b>, <b>Avi's</b>. <b>eggs</b> and <b>plums</b> are just more than one."),
-    T('The boys ate buns and the cooks cakes.', ['cooks'], "Tap every owner. Each needs 's.", "The cakes belong to the cook: <b>cook's</b>. <b>boys</b>, <b>buns</b> and <b>cakes</b> are just more than one."),
+    T('The boys ate the cooks cakes.', ['cooks'], "Tap every owner. Each needs 's.", "The cakes belong to the cook: <b>cook's</b>. <b>boys</b> and <b>cakes</b> are just more than one."),
     T('The boys ate Abbas peaches and the cooks pears.', ['Abbas', 'cooks'], "Tap every owner. Each needs 's.", "The peaches belong to Abba, the pears to the cook: <b>Abba's</b>, <b>cook's</b>. <b>boys</b>, <b>peaches</b> and <b>pears</b> are just more than one.")
   ],
   L2: [
