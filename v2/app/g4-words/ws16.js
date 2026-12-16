@@ -24,8 +24,10 @@ warm: [ ['railroad', 'The train runs on the railroad.'], ['yourself', 'Did you d
 review: [ ['babies', 'The babies slept.'], ['huge', 'An elephant is huge.'] ],
 heart: [ ['said', 'Abba said yes.'], ['heard', 'I heard a bird.'], ['bought', 'We bought milk.'] ],
 sortSay: 'Sort by how the word changed.', sortHint: 'Tap 🔊. What changed in the base word?',
-hook: { label: 'Baking', title: 'Mendy and Yossi were <em>baking</em> cookies.', pic: '/pics/chocolate-chip-cookies.webp', alt: 'A white bowl full of chocolate chip cookies',
- lines: ['Mendy <b>tasted</b> one. Yossi <b>tapped</b> the pan.', 'taste → tasted: the e was dropped.', 'tap → tapped: the p was doubled.'] },
+hook: { label: 'Baking', title: 'Before you add ed.', pic: '/pics/chocolate-chip-cookies.webp', alt: 'A white bowl full of chocolate chip cookies',
+ pair: [ { text: 'Mendy <b>baked</b> cookies.', pic: '/pics/chocolate-chip-cookies.webp', alt: 'A white bowl full of chocolate chip cookies' },
+         { text: 'The frog <b>hopped</b> away.', pic: '/pics/bullfrog.webp', alt: 'A green bullfrog sitting at the edge of a pond' } ],
+ point: 'Bake ends in e: drop the e, then add ed. Hop has a short vowel and one last consonant: double the p.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The bunny was ___ in the grass.</p>', opts: ['hoping', 'hopping'], right: 1, n: 'hopping',
  why: 'hop has a short o, so double the p: <b>hopping</b>. hoping means wishing!', pay: 'Short vowel: double it!' },
 teach: [

@@ -24,8 +24,10 @@ warm: [ ['recent', 'This is my most recent test.'], ['closet', 'Hang your coat i
 review: [ ['minus', 'Nine minus four is five.'], ['situation', 'Stay calm in a hard situation.'] ],
 heart: [ ['ocean', 'The ocean is deep.'], ['sugar', 'Tea with sugar, please.'], ['island', 'We sailed to an island.'] ],
 sortSay: 'Sort by the two vowels side by side.', sortHint: 'Find the two vowels side by side.',
-hook: { label: 'The radio', title: 'The ranger spoke on his <em>radio</em>.', pic: '/pics/core-c45-b2-ch8-wide.webp', alt: 'A ranger arrives with his radio while a search dog greets a boy',
- lines: ['ra · di · o. Clap it: three parts!', 'The i and the o sit side by side.', 'But each one says its own sound. Split them!'] },
+hook: { label: 'The radio', title: 'Split the two vowels.', pic: '/pics/core-c45-b2-ch8-wide.webp', alt: 'A ranger arrives with his radio while a search dog greets a boy',
+ pair: [ { text: 'The ranger spoke on his <b>radio</b>.', pic: '/pics/ws-w-radio.webp', alt: 'An old wooden radio' },
+         { text: 'Zeidy plays the <b>piano</b>.', pic: '/pics/ws-w-piano.webp', alt: 'A black piano' } ],
+ point: 'Ra · di · o and pi · an · o: two vowels sit side by side, but each says its own sound. Split them.' },
 hookb: { kind: 'pick', say: 'Which way do you clap it?', show: '<p class="spsent">The angry crowd started a ___.</p>', opts: ['riot (one part)', 'ri · ot'], right: 1, n: 'io',
  why: '<b>ri · ot</b>: i says its name, then o says its own sound.', pay: 'ri · ot!' },
 teach: [

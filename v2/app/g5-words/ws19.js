@@ -24,8 +24,10 @@ warm: [ ['contest', 'Yossi won the contest.'], ['entrance', 'Meet me at the entr
 review: [ ['miniature', 'He built a miniature ship.'], ['disclosure', 'The paper had a full disclosure.'] ],
 heart: [],
 sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Does it end in cher, ture or sure?',
-hook: { label: 'The pasture', title: 'The cows graze in the <em>pasture</em>.', pic: '/pics/brown-white-cow-field.webp', alt: 'A brown and white cow standing in a green field',
- lines: ['pas · ture: the end says /cher/.', 'At the end, /cher/ is usually <b>ture</b>.', 'Base word ends in ch? Then cher: rancher.'] },
+hook: { label: 'The pasture', title: 'Two endings.', pic: '/pics/brown-white-cow-field.webp', alt: 'A brown and white cow standing in a green field',
+ pair: [ { text: 'The cows eat in the <b>pasture</b>.' },
+         { text: 'We found a <b>treasure</b>.' } ],
+ point: 'Pasture ends with ture: /cher/. Treasure ends with sure: /zher/.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The cows graze in the ___.</p>', opts: ['paschur', 'pasture'], right: 1, n: 'ture',
  why: 'pas · ture: /cher/ at the end is <b>ture</b>.', pay: 'pasture!' },
 teach: [

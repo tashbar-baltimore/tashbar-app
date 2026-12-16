@@ -21,8 +21,10 @@ warm: [ ['disobey', 'Never disobey your parents.'], ['mistrust', 'Don’t mistru
 review: [ ['preview', 'We saw a preview.'], ['weightlessness', 'Astronauts feel weightlessness.'] ],
 heart: [ ['thoughtlessness', 'Forgive his thoughtlessness.'], ['happiness', 'We wish you happiness.'] ],
 sortSay: 'Sort by the suffix.', sortHint: 'less means without. ness means being.',
-hook: { label: 'The candles', title: 'The candles light up the <em>darkness</em>.', pic: '/pics/chanukah-menorah-candles-lit.webp', alt: 'A Chanukah menorah with candles burning in a dark room',
- lines: ['dark + ness = <b>darkness</b>.', 'The flames are <b>motionless</b>: motion + less.', 'Keep the whole base word. Add the suffix.'] },
+hook: { label: 'The candles', title: 'Two endings: less and ness.', pic: '/pics/chanukah-menorah-candles-lit.webp', alt: 'A Chanukah menorah with candles burning in a dark room',
+ pair: [ { text: 'The candles light up the <b>darkness</b>.' },
+         { text: 'The baby has a <b>toothless</b> smile.' } ],
+ point: 'Dark + ness = darkness. Tooth + less = toothless. Less means without.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">After the guests left, the house had an ___.</p>', opts: ['emptyness', 'emptiness'], right: 1, n: 'i',
  why: 'empty: change y to i, add ness. <b>emptiness</b>.', pay: 'emptiness!' },
 teach: [

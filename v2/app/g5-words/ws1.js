@@ -24,8 +24,10 @@ warm: [ ['happily', 'The boys played happily.'], ['unkind', 'Teasing is unkind.'
 review: [ ['past', 'We walked past the shul.'], ['dock', 'The boat is at the dock.'] ],
 heart: [ ['said', 'Abba said yes.'], ['friend', 'He is my friend.'], ['does', 'He does his homework.'] ],
 sortSay: 'Sort by the vowel sound.', sortHint: 'Say it. Listen to the vowel, not the letters.',
-hook: { label: 'Firewood', title: 'Zeidy split a <em>tough</em> log.', pic: '/pics/axe-splitting-wood.webp', alt: 'An axe blade pushed into a log of wood',
- lines: ['The bark was <b>rough</b>. He sat on a <b>stump</b>.', 'stump, rough, tough: the same short u sound.', 'But rough and tough spell it ou!'] },
+hook: { label: 'Firewood', title: 'Short u, two ways.', pic: '/pics/axe-splitting-wood.webp', alt: 'An axe blade pushed into a log of wood',
+ pair: [ { text: 'Zeidy sat on a <b>stump</b>.', pic: '/pics/ws-w-stump.webp', alt: 'A tree stump' },
+         { text: 'He split a <b>tough</b> log.', pic: '/pics/axe-splitting-wood.webp', alt: 'An axe blade pushed into a log of wood' } ],
+ point: 'Stump and tough both say short u. Short u can be spelled u or ou.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">His joke made us ___.</p>', opts: ['laff', 'laugh'], right: 1, n: 'laugh',
  why: 'Short a, then /f/: <b>laugh</b>. A tricky one!', pay: 'au, then gh!' },
 teach: [

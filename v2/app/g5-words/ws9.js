@@ -24,8 +24,10 @@ warm: [ ['dripping', 'The tap was dripping.'], ['applied', 'He applied to a yesh
 review: [ ['won’t', 'I won’t be late.'], ['aren’t', 'We aren’t ready yet.'] ],
 heart: [ ['answer', 'I know the answer.'], ['ocean', 'The ocean is deep.'], ['there', 'Put it over there.'] ],
 sortSay: 'Hear each word. Which word got short?', sortHint: 'Say the two long words. Which one shrank?',
-hook: { label: 'The crew', title: 'The boys made a plan.', pic: '/pics/core-c45-b1-ch9b.webp', alt: 'A rebbi and six boys lean in together around a table',
- lines: ['“<b>We’ll</b> meet after Mincha,” said Dovid.', '“<b>Don’t</b> be late!” said the rebbi.', 'we will → we’ll. do not → don’t.'] },
+hook: { label: 'The crew', title: 'Two words made short.', pic: '/pics/core-c45-b1-ch9b.webp', alt: 'A rebbi and six boys lean in together around a table',
+ pair: [ { text: '<b>Don’t</b> be late!' },
+         { text: '<b>We’ll</b> meet after Mincha.' } ],
+ point: 'Do not → don’t. We will → we’ll. The mark ’ stands for the letters left out.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">___ coming for Shabbos. (they are)</p>', opts: ['Their', 'They’re'], right: 1, n: 'they’re',
  why: 'they + are = <b>they’re</b>. The ’ takes the place of a.', pay: 'they’re = they are!' },
 teach: [

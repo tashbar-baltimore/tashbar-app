@@ -23,8 +23,10 @@ warm: [ ['creature', 'A turtle is a slow creature.'], ['rancher', 'The rancher r
 review: [ ['vigilance', 'The guard showed great vigilance.'], ['inference', 'Make an inference from the clues.'] ],
 heart: [ ['science', 'We learn science on Tuesday.'] ],
 sortSay: 'Sort by the ending.', sortHint: 'Think: distant or absent? Or learn it.',
-hook: { label: 'Far away', title: 'We flew a long <em>distance</em>.', pic: '/pics/andes-mountains.webp', alt: 'Many snowy mountain peaks in a long range, seen from an airplane',
- lines: ['The mountains were <b>distant</b>.', 'distant ends with ant, so: <b>distance</b>.', 'ant goes to ance. ent goes to ence.'] },
+hook: { label: 'Far away', title: 'Ance or ence?', pic: '/pics/andes-mountains.webp', alt: 'Many snowy mountain peaks in a long range, seen from an airplane',
+ pair: [ { text: 'We flew a long <b>distance</b>.' },
+         { text: 'He waited with <b>patience</b>.' } ],
+ point: 'Distant has ant, so distance has ance. Patient has ent, so patience has ence.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We were amazed by the ___ of the stars.</p>', opts: ['brillience', 'brilliance'], right: 1, n: 'ance',
  why: 'brilliant ends with ant, so <b>brilliance</b>.', pay: 'brilliance!' },
 teach: [

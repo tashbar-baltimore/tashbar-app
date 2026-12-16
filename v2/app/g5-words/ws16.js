@@ -27,8 +27,10 @@ warm: [ ['scissors', 'Cut it with scissors.'], ['pillar', 'A tall pillar holds t
 review: [ ['governor', 'The governor leads the state.'], ['dungeon', 'The prisoner sat in a dark dungeon.'] ],
 heart: [ ['salmon', 'We ate salmon for supper.'], ['often', 'We often go to the park.'] ],
 sortSay: 'Sort by how the ending is spelled.', sortHint: 'Tap 🔊 to hear the ending.',
-hook: { label: 'The mountains', title: 'We climbed a <em>mountain</em>.', pic: '/pics/blue-ridge-mountains.webp', alt: 'Rows of tree-covered mountains, one behind another, under a cloudy sky',
- lines: ['moun · tain. Say the end: /tun/.', 'You hear /un/, but it is spelled <b>ain</b>!', 'Soft endings hide their spelling. Look and learn.'] },
+hook: { label: 'The mountains', title: 'Soft endings.', pic: '/pics/blue-ridge-mountains.webp', alt: 'Rows of tree-covered mountains, one behind another, under a cloudy sky',
+ pair: [ { text: 'We climbed a <b>mountain</b>.', pic: '/pics/ws-w-mountain.webp', alt: 'A tall mountain with snow on top' },
+         { text: 'The horse has a <b>saddle</b>.', pic: '/pics/ws-w-saddle.webp', alt: 'A leather horse saddle' } ],
+ point: 'Moun · tain ends with /un/, spelled ain. Sad · dle ends with /ul/, spelled le. Look, and learn each ending.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We climbed to the top of the ___.</p>', opts: ['mountin', 'mountain'], right: 1, n: 'ain',
  why: 'moun · tain: the end is spelled <b>ain</b>.', pay: 'mountain!' },
 teach: [

@@ -28,8 +28,10 @@ warm: [ ['potatoes', 'We peeled potatoes.'], ['countries', 'Many countries came.
 review: [ ['diaries', 'We write in our diaries.'], ['adoring', 'The adoring crowd cheered.'] ],
 heart: [ ['answer', 'I know the answer.'], ['island', 'We sailed to an island.'], ['ocean', 'The ocean is deep.'] ],
 sortSay: 'Sort by how the base word changed.', sortHint: 'Find the base word. What changed?',
-hook: { label: 'The tap', title: 'Water was <em>dripping</em> from the tap.', pic: '/pics/dripping-tap.webp', alt: 'A tap with drops of water falling from it',
- lines: ['Abba <b>applied</b> a new washer. Then it stopped!', 'drip → dripping. apply → applied.', 'Each base word changed in its own way.'] },
+hook: { label: 'The tap', title: 'Before you add ing.', pic: '/pics/dripping-tap.webp', alt: 'A tap with drops of water falling from it',
+ pair: [ { text: 'Water was <b>dripping</b> from the tap.', pic: '/pics/ws-w-faucet.webp', alt: 'A kitchen faucet with water running' },
+         { text: 'The kettle is <b>boiling</b>.', pic: '/pics/ws-w-kettle.webp', alt: 'A whistling kettle on a stove' } ],
+ point: 'Drip has a short vowel and one last consonant: double the p. Boil has a team: just add ing.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Dark clouds were ___ rain.</p>', opts: ['threatenning', 'threatening'], right: 1, n: 'threatening',
  why: 'THREAT · en: the stress is on threat, not en. So don’t double: <b>threatening</b>.', pay: 'No stress, no double!' },
 teach: [
