@@ -86,3 +86,4 @@ The 3 changes that matter most: (1) fix the two g2-8 rules; (2) fix the g2-7 nou
 | # | Skill | Code | Page | Status |
 |---|---|---|---|---|
 | G4-1 | The four kinds of sentences | GRAM.L04.01 | `/grammar/g4-1.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; audit meets all but review |
+| G4-2 | Complete and simple subjects and predicates | GRAM.L04.02 | `/grammar/g4-2.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; audit meets all but review |
