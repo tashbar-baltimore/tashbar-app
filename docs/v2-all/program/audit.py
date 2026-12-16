@@ -28,6 +28,7 @@ for f, d in _rev_files():
     items = d['lessons'].items() if isinstance(d.get('lessons'), dict) else [(d.get('id', ''), d)]
     for k, v in items:
         sc = [x for x in (v.get('scores') or {}).values() if isinstance(x, (int, float))]
+        if k.startswith('g2-math/'): k = k[8:]   # Level 2 math pages are named bare (add1): one key, so the newest review wins
         REV[k] = {'file': os.path.relpath(f, REPO), 'low': min(sc) if sc else None, 'ready': v.get('ready', '')}
 def review_of(page):
     keys = [page, page.replace('/', '-'), 'g2-' + page, page.split('/')[-1] if page.startswith('g2-math') else None]
