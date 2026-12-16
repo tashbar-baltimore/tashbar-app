@@ -134,8 +134,9 @@ function meet(s, stage, ad){
 function twins(s, stage, ad){ const m = s.it; if(!m.twins || !m.twins.length || s.twinsShown) return false; s.twinsShown = true;
   const tw = m.twins[0], other = tw[0]===m.t ? tw[1] : tw[0], N = C().NEK, show = x => N[x] ? (x==='shuruk'?'וּ':'א'+N[x][0]) : x;
   stage.querySelectorAll('.qcard').forEach(x=>x.classList.add('out'));
-  card(stage, `<div class="qtwins"><div class="qbig">${heb(show(m.t))}</div><div class="qvs">or</div><div class="qbig">${heb(show(other))}</div></div><p class="qrule">${esc(tw[2])}</p>`, 'meet');
-  say('Look-alikes! ' + tw[2]); ad.innerHTML = `<p class="qwhat">Point to one, then the other. He says each one. Then mix them up.</p>`; ad.hidden = false;
+  const nm = x => N[x] ? N[x][1] : (C().NAME[x] || '');   // the boy sees two names; the how-to-tell line is for the grown-up (and the General says it)
+  card(stage, `<div class="qtwins"><div><div class="qbig">${heb(show(m.t))}</div><p class="qrule">${esc(nm(m.t))}</p></div><div class="qvs">or</div><div><div class="qbig">${heb(show(other))}</div><p class="qrule">${esc(nm(other))}</p></div></div>`, 'meet');
+  say('Look-alikes! ' + tw[2]); ad.innerHTML = `<p class="qwhat">Tell him: ${esc(tw[2])} Point to one, then the other. He says each one. Then mix them up.</p>`; ad.hidden = false;
   go(Q.W.front, 'Next', next, 900); return true; }
 
 /* I do: the parts float apart, then slide together into one beat; the grown-up reads the model aloud */

@@ -266,7 +266,9 @@ Work order (each step committed and pushed when it works; the preview updated at
 19. Fixes from looking at lessons 45, 51, 54, 57 at 390: the nekudah memory pictures (abp-nek-*) were never copied
    (tools/site-art.js only matched names followed by ".webp"; it now also matches pegs.js's "pic" names); a one-beat word
    (לֹא) no longer shows a "lo -> lo" join. Readings checked: שֹׁ sho, לֹא lo, מִצְוָה mitz-vaw, חָכְמָה choch-maw.
-NEXT (FRONT seat), exact next step: look at lessons 20-40 at 390 (Fortress Bridge, Nekudos Tower) and fix anything off.
+20. Look-alike cards: the boy sees the two letters with one name under each (Samech / Mem at the end); the how-to-tell
+   line goes to the grown-up bar and the General says it. Looked at lessons 22 and 33 at 390 (חָכָם chaw-chawm right).
+NEXT (FRONT seat), exact next step: look at the Siddur Palace lessons (60-64) at 1366 and fix anything off.
 Waits on: the HoS's look at the preview; the rebbe's recordings.
 Spoken models wait on the rebbe's recordings. Going live waits on the HoS's look at the preview.
 Going live waits on the HoS's look at the preview (no pull request until then).
