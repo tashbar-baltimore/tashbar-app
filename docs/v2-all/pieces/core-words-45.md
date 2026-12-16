@@ -67,3 +67,26 @@ The 3 changes that matter most:
 2. **ws1, false rule:** "/s/ after a short vowel. Write ss." breaks on bus, yes, this, gas. Say "at the end of many short words" and name the exceptions.
 3. **ws2, false rule:** "Long a in the middle. Write ai." breaks on this unit's own paste, shave, great, eight. Say "often ai".
 ws3, ws4, ws5: every rule holds or is tied to its word.
+
+### Review WS-G4 units 11-15 and WS-G5 units 6-10 (REV4, 2026-12-16)
+Played to Done at 1366 and 390 (with misses): 20 OK, 0 fails. Every answer checked: **no wrong answers.** All ten **Needs work** (every one lacks `builds`).
+The 3 changes that matter most:
+1. **Add `builds`** to every unit.
+2. **Grade 5 false rules:** ws6 "/oi/, /ou/, /aw/ inside a word: oi, ou, au" (royal, town, crowd, lawn, and the unit's own dawdle and scrawny); ws7 "consonant before the o: add es" (pianos, photos, solos); ws10 "one /n/ sound: double it" in the Who's right? and Oops (lemon, seven, river, cabin).
+3. **Rules that need "often" or a named exception:** g5 ws8 and g4 ws16 doubling (never double x: fixing, boxing); g4 ws11 "after w, or says /er/" (worn, sword); g4 ws13 "short vowel, then dge" (cabbage, village).
+g4 ws12, ws14, ws15 and g5 ws9: every rule holds.
+
+### Second look, WS-G5 units 1-5 (REV3, 2026-12-16)
+Played again to Done at 1366 and 390: 10 OK, 0 fails; every sort, rhyme, note and blank checked again: no wrong answers. Three more things to fix:
+1. **ws5, a look-only task:** this unit sorts by the *spelling* of /er/, but the sort cards (Together, 3 of the 4 Level 1 items, the spelling test) show the printed word, so he only spots "ir" in "shirt". Show the word with its /er/ part blanked (sh__t, l__rn) and say it, so he has to remember the spelling.
+2. **ws4, opening picture:** g1-harbor-bg has no barge, but the title is "A long barge came into the harbor"; and line 3 jumps to a "bus fare". Use a picture with a barge, or say what the picture shows; say "boat fare".
+3. **ws1, lead and dove with no sentence:** in the sort and the "Tap every word with short a or e" screens he may read "to lead" or "he dove in" and find no pile. Add a cue on those cards (lead (metal), dove (bird)) or keep them to sentence items.
+Small: ws2 "I am eight years old" (a Grade 5 boy is not); ws3 hoof is said both ways (accept both piles or keep it out of sorts); ws4 swore/swear sentences go to the rebbe's check.
+
+### Review WS-G5 units 16-20 (REV3, 2026-12-16)
+Played to Done at 1366 and 390 (with misses): 10 OK, 0 fails. Every pile, rhyme, note fix and blank checked: **no wrong answers.** All five **Needs work** (`docs/v2-gallery/reviews/g5-words-rev3-d.json`).
+The 3 changes that matter most:
+1. **Look-only sorts (all five; also ws5):** the Together sort, 3 of the 4 Level 1 items and the test sort put the *printed* word in a pile named after its own letters ("Look at the last letters"). Blank the spelling part on the card (moun__, dist____, __honest) and say the word, so he has to remember it; in ws17 sort by meaning (not / again / too much), in ws18 by meaning and stress (PRES-ent / pre-SENT), in ws19 by "is there a base word ending in ch?".
+2. **Add `builds`** to every unit (as REV4 said).
+3. **ws17 false rule:** "a prefix goes in front of a whole word", but repaired (repair), replenish (plenish) and overwhelm (whelm) are not; repaired sits in the "re (again)" pile. Name them as words to learn and move repaired out.
+Also: the note pictures in ws17 (kelp, for a note about fixing a chair) and ws20 (the Andes, for an ambulance after a fall) do not match their notes; ws18 has only 2 rhyme sets, and its "convert" is said two ways.

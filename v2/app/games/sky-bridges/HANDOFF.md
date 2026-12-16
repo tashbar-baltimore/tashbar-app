@@ -64,3 +64,15 @@ HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.
 1. When GAMES-SKY-2 arrives: add it to art/ with catalog rows, set PAINT per part (cloth/wool/skin/hair/beard/leather), put the face
    sheets on the heads (one third per mood, swapped by the rig's mood), and the title picture behind the title card.
 2. Fresh review 2 (G8: look, correctness, excitement, fun and feel all 5), fix its findings; then the HoS look (gate 6).
+
+## Seat 2G2, session_01RmCu9rb9hRMJGVfU21fVTS (2026-12-16, PROMPT-V4)
+- Done: the blend lands in the right place (PROMPT-V4 section 4). `?lv=` now takes one level or a list (`?lv=C1,A2,A4`): the game opens the
+  first of them he has not passed. Why: two Math map rows share the code MATH.OPS.L03.03 (Grade 2 adding facts C1-A6, taking-away facts
+  A7-FX), so `?skill=` alone cannot tell them apart; a lesson (or BLEND) names its levels. `?skill=` still opens the first unpassed level of the rung.
+- Test: `v2/tests/sky-bridges.js` now checks every Math map row that names The Sky Bridges (20 rows): its code opens a level and every
+  level it names is real; and a game sent to `ZZ,H1,D0` opens at H1. All green at 1366 and 390.
+- For BLEND (v2/app/stage): open the game with `?skill=<the lesson's code>&from=lesson`, or `?lv=<levels from the map row>&from=lesson`
+  when the map names levels; the game posts 'half-done' when he goes back (games/half.js).
+## Next
+1. Waits on GAMES-SKY-2 (paint for the people, faces, title). When it comes: art/ + catalog rows, PAINT per part, faces on the heads, title picture.
+2. Review 2 asked in LANES (review queue, batch SKY-2G2); while it waits: AIM FOR misses in this seat, then review the oldest batch I did not build.

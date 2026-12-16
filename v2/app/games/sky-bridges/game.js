@@ -327,6 +327,8 @@ addEventListener('keydown', e => {
     inp = ''; String(v).split('').forEach(key); send(); return true; } };
   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
   FROM = q.get('from') === 'lesson' && window.parent !== window;
-  const want = B.level(q.get('lv') || '') || rung.find(l => !passed(l.id)) || rung[0];   /* the first level of his rung he has not built yet */
+  /* ?lv= one level or a list (C1,A2,A4): two map rows can share a skill code (MATH.OPS.L03.03), so a lesson may name its levels (PROMPT-V4 section 4) */
+  const named = (q.get('lv') || '').split(',').map(x => B.level(x.trim())).filter(Boolean), pick = named.length ? named : rung;
+  const want = pick.find(l => !passed(l.id)) || pick[0];   /* the first of his levels he has not built yet */
   if (want) { P.seen = true; save(); start(want.id); } else title();
 })();

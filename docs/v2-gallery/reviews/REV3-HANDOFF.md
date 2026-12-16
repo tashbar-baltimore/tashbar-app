@@ -18,3 +18,9 @@
 ## Decided
 - A summary line that a later edit made false (add1's "most") is a wrong answer: scored 1 (MISTAKES 5b).
 - A plain 3-4 choice pick in practice/check is scored practice 3, not lower, when the item still needs the skill.
+
+## 2026-12-16 update
+- WS-G5 (ws1-5) was already reviewed by REV4 while I worked; I did not add a second review file. My extra findings (ws5 look-only sort, ws4 picture, ws1 lead/dove) are in `docs/v2-all/pieces/core-words-45.md`, "Second look".
+- Now: WS-G5-D (g5-words/ws16-ws20), claimed in LANES. Next step: read ws16-20 data, check every pile, rhyme, note fix and blank; play `G2ONLY=g5-words/ws16,...,g5-words/ws20`; write `docs/v2-gallery/reviews/g5-words-rev3-d.json` ("lessons" keyed g5-words/wsN; check `builds` and every stated rule against the unit's own words, as REV4 did); audit.py + mk.py; queue row; card note.
+- After that: MATH-G3 (2L, g3-math, 19 lessons) if still open.
+- WS-G5-D done 2026-12-16 (g5-words-rev3-d.json; card note in core-words-45.md). Next: MATH-G3 (2L, g3-math, 19 lessons), in parts of about 5; claim it in LANES first. Play with `G2ONLY=g3-math/...` (check the page names in the test's LESSONS list).

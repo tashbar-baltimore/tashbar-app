@@ -74,8 +74,8 @@
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Look across from the top of the bar.', true];
     var d = { s: SETS[1], v: [5, 6, 2, 4], pic: false };
     PV.ask(sc, { kind: 'who', say: 'How many chose Lokshen? Who\'s right?', show: graph(d),
-      opts: [{ name: 'Chaim', say: '7, I counted the lines', pic: PIC.chaim }, { name: 'Avi', say: '6, I read the number', pic: PIC.avi }], right: 1,
-      why: 'Chaim counted the bottom line. Read the number: 6.', pay: 'Avi read the number!' }, 'learn', PV.go);
+      opts: [{ name: 'Chaim', say: '5, I read the bar', pic: PIC.chaim }, { name: 'Avi', say: '6, I read the bar', pic: PIC.avi }], right: 1,
+      why: 'Chaim read the bar next to it. Go to the top of the Lokshen bar, then across: 6.', pay: 'Avi read the number!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find both numbers. Then subtract.', true]; var it = I.more(); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.build(true, 1); PV.ask(sc, it, 'learn', PV.go); } });
@@ -93,7 +93,11 @@
     }, { head: '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy"><p style="margin:0;font-size:20px">Zaidy will drive. Where to?</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'The trip vote', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', act: 'gap', gi: 0, vi: 7, vj: 2, n: 5, say: 'How many more voted Zoo than Boats?', show: graph({ s: SETS[2], v: TV }), why: '7 − 2 = <b>5</b>.', pay: '5 more!' }, 'learn', function () { PV.log.product.push({ who: 'Zoo beat Boats', slip: 'by 5' }); PV.go(); });
+    PV.ask(sc, { kind: 'pad', act: 'gap', gi: 0, vi: 7, vj: 2, n: 5, say: 'How many more voted Zoo than Boats?', show: graph({ s: SETS[2], v: TV }), why: '7 − 2 = <b>5</b>.', pay: '5 more!' }, 'learn', function () { PV.log.product.push({ who: 'Zoo beat Boats', slip: 'by 5' });
+      PV.ask(sc, { kind: 'pad', n: 18, say: 'How many boys voted in all?', show: graph({ s: SETS[2], v: TV }), why: '7 + 4 + 5 + 2 = <b>18</b>.', pay: '18 boys voted!' }, 'learn', function () {
+        PV.ask(sc, { kind: 'pad', n: 1, say: 'How many fewer chose Farm than Park?', show: graph({ s: SETS[2], v: TV }), why: 'Park 5, Farm 4. 5 − 4 = <b>1</b>.', pay: 'Just 1 fewer!' }, 'learn', PV.go);
+      });
+    });
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Apple got 4 votes. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali">' + graph({ s: SETS[1], v: [6, 3, 5, 2] }) + '</div>',

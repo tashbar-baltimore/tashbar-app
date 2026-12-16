@@ -72,17 +72,18 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Not enough ones? Break a tray.', true]; var it = I.chart([61, 24], true); it.say = 'Look at the ones first.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.chart([85, 49]), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var GIVE = [[64, 28, 'Mrs. Levi\'s family'], [90, 45, 'The Cohen family'], [73, 36, 'Rabbi Toledano\'s shul']], gi = 0;
+  /* five boxes that differ: break a tray, across a 0, break a tray, a small one, no break */
+  var GIVE = [[64, 28, 'Mrs. Levi\'s family'], [90, 45, 'The Cohen family'], [73, 36, 'Rabbi Toledano\'s shul'], [52, 17, 'The Abergel family'], [81, 40, 'The Sasson family']], gi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Tomchei Shabbos', run: function bigRun(sc) {
     var o = GIVE[gi], n = o[0] - o[1]; window.__big = { n: n, start: [0, Math.floor(o[0] / 10), o[0] % 10] }; STAGE.item();
-    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Box ' + (gi + 1) + ' of 3. Take out the gift.') + '</div>' +
+    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Box ' + (gi + 1) + ' of ' + GIVE.length + '. Take out the gift.') + '</div>' +
       '<p><span class="slip">' + o[2] + ' gets <b>' + o[1] + '</b> from ' + o[0] + '</span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { bins: [0, 0, 0], brk: true, trade: true, start: [0, Math.floor(o[0] / 10), o[0] % 10], counts: false, check: 'What is left' }, function (v, el) {
       var val = v[1] * 10 + v[2];
       if (val !== n) { STAGE.wrong(el); PV.fb('no', '<span style="display:inline-block;vertical-align:middle">' + PV.pieces(0, v[1], v[2], 4) + '</span> ' + val + ' left? ' + why(o[0], o[1])); return; }
       if (v[0] > 9 || v[1] > 9 || v[2] > 9) { PV.info('Right amount! Now trade 10 for 1.'); return; }
       STAGE.right(el); PV.log.product.push({ who: o[2], slip: o[0] + ' − ' + o[1] + ' = ' + n }); PV.fb('ok', 'Packed! ' + o[1] + ' for ' + o[2] + '. <b>' + n + '</b> left.'); PV.lock();
-      PV.next(gi < 2 ? 'Next box' : 'Next', function () { gi++; if (gi < 3) bigRun(sc); else PV.go(); });
+      PV.next(gi < GIVE.length - 1 ? 'Next box' : 'Next', function () { gi++; if (gi < GIVE.length) bigRun(sc); else PV.go(); });
     });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Tomchei Shabbos', run: function (sc) {
