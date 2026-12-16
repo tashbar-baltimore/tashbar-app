@@ -16,6 +16,10 @@ Session: session_011aBuQqi8SFUjsbP7zi7SZR, took REV5 2026-12-16 20:45 UTC. Built
 
 - 23:10 SKY-2G2-FIX3 reviewed (sky-bridges-rev5.json): Needs work (RULES 12 coin-flip It fits; rule 15 not met). Level 6 152 facts all right. MISTAKES 62.
 
+- 23:30 GRAM-G4-D-FIX re-reviewed: g4-16, g4-19, g4-20 Pass (grammar-g4-d-fix-rev5.json). 249 of 258.
+
+- 23:45 Queue empty. Fixed g2-math/fact1 as FIX4 (seat 2L released; math-g8-fix-3l.json's two draw-range points, MISTAKES 52) and asked MATH-G8-FIX2. REV5 NEVER reviews fact1 now.
+
 ## Exact next step
 0. (done) grammar/g4-7: its re-review passed (grammar-g4-b-fix-1l0.json, now with supersedes) but the page was not in the audit run: run `G2ONLY=grammar/g4-7` with STDAUDIT_FAST, then audit.py + mk.py.
 2. Tell 3L/3L3: g3-14 and g4-6 now fail MISTAKES 47 (a choice never right): see audit.json.

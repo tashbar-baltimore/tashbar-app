@@ -63,7 +63,7 @@ GRU({
     P(FITP, '<b>The ropes were long. Cody cut ___.</b>', ['it', 'him', 'them'], 2, 'Ropes: more than one. <b>Them</b>.'),
     T('Nosson was sick, so they stayed home. The lamp broke, and Dovid fixed him.', ['they', 'him'], TW, 'Nosson: <b>he</b> stayed home. One lamp: fixed <b>it</b>.'),
     P(FITP, '<b>Binyamin read the log. Then ___ put it away.</b>', ['he', 'they', 'it'], 0, 'One boy: <b>he</b>.'),
-    P(FITP, '<b>The door was stuck. We pushed ___.</b>', ['them', 'it', 'him'], 1, 'One door: <b>it</b>.'),
+    P(FITP, '<b>Reb Shimon was cold. We gave ___ a coat.</b>', ['them', 'it', 'him'], 2, 'One man: <b>him</b>.'),
     T('The maps were old, so it tore. Avrumi was cold, so we gave them a coat.', ['it', 'them'], TW, 'Maps: <b>they</b> tore. Avrumi: gave <b>him</b> a coat.')
   ],
   L3: [
