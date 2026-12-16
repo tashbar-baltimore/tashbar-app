@@ -80,3 +80,5 @@ Look 3, correctness 5, excitement 3, fun 3, feel 4; no wrong keys (the 13 change
 2. **The case grows every few documents:** the strip shows 5 case notes per run (🔎 □□□□□); every 4 first-try right documents fills one with a pop and a line from Reb Tzvi ("Two notes. Someone moved that box."); a chapter test still pins the place's clue to the board.
 3. **Words:** a fix document about a mark (C1, K1, K2, T2, E1) now asks "Look at the mark after the glowing word. Stamp the right way to write it."; F118's reason reads "It requests a reply by Friday: polite and exact. Formal."
 - `node v2/tests/case.js`: 0 FAIL.
+4. **The street's houses** are now the shared painted house (`art/models/game-house-2.glb`: lit cross-barred windows, a plank door, a tile roof), sized to each lot and tinted four ways; the code-drawn boxes stay only as a fallback if the model fails to load.
+- **G6 (2026-12-16):** CPU slowed 4x at 1366x768: 10 rounds (M2, S1, A2, C1, U2, K2, T2, E1, W1, Z1) played to the end card with misses, then 1,764 random taps in 5 minutes: 0 errors, nothing wider than the screen.

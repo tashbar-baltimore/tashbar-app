@@ -40,7 +40,7 @@ export async function createTown(canvas) {
   const walkM = mat('granite', 1, 40);
   [-1, 1].forEach(s => { const w = box(2.2, 0.16, LEN + 20, walkM, false); w.position.set(s * 4.6, 0.08, -LEN / 2 + 8); scene.add(w); });
 
-  /* houses on both sides: boxes with plaster or brick, tiled or slate roofs, lit windows */
+  /* houses on both sides: boxes with plaster or brick, tiled or slate roofs, lit windows (shown only if the painted house below fails to load) */
   const walls = [mat('plaster', 2, 1.4), mat('brick', 2, 1.5), mat('plaster', 2, 1.4, { color: 0xf0d9b8 }), mat('sandstone', 2, 1.4)];
   const roofs = [mat('rooftile', 3, 2), mat('slate', 3, 2)];
   const winOn = new THREE.MeshStandardMaterial({ color: 0xffd58a, emissive: 0xffb54a, emissiveIntensity: 1.3, roughness: 0.6 });
@@ -49,7 +49,7 @@ export async function createTown(canvas) {
   function roof(w, d, m) { const g = new THREE.Group(), h = w * 0.42; const sh = new THREE.Shape(); sh.moveTo(-w / 2 - 0.3, 0); sh.lineTo(0, h); sh.lineTo(w / 2 + 0.3, 0); sh.lineTo(-w / 2 - 0.3, 0);
     const geo = new THREE.ExtrudeGeometry(sh, { depth: d + 0.6, bevelEnabled: false }); geo.translate(0, 0, -(d + 0.6) / 2); const r = new THREE.Mesh(geo, m); r.castShadow = true; g.add(r); return g; }
   function house(x, z, side, w, h, d) {
-    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; houses.add(g);
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; g.userData = { w, h, d }; houses.add(g);
     const wm = walls[Math.floor(rr() * walls.length)], body = box(w, h, d, wm); body.position.y = h / 2; g.add(body);
     const rf = roof(w, d, roofs[Math.floor(rr() * roofs.length)]); rf.position.y = h; g.add(rf);
     const ch = box(0.5, 1.4, 0.5, walls[1]); ch.position.set(w * 0.25, h + w * 0.3, -d * 0.2); g.add(ch);
@@ -130,6 +130,17 @@ export async function createTown(canvas) {
   /* pines behind the houses, and two by the river */
   const pr2 = rnd(19); for (let i = 0; i < 26; i++) { const s = i % 2 ? 1 : -1; place(pineS, s * (16 + pr2() * 14), 0, 4 - pr2() * 110, 2.4 + pr2() * 1.6, pr2() * 6); }
   if (house2S) { place(house2S, -14, 0, endZ - 22, 1.6, 0.4); place(house2S, 14, 0, endZ - 24, 1.6, -0.5); }
+  /* the street's houses: the shared painted house (Look A: lit cross-barred windows, a plank door, a tile roof) in place of the code-drawn
+     boxes (CASE-1-FIX review), sized to each lot and tinted four ways so the street is not one house over and over; the boxes stay if it fails to load */
+  if (house2S) {
+    const tints = [0xffffff, 0xf3d6b0, 0xe8c9c0, 0xd9dfe6].map(c => { const m = {}; return { c, m }; });
+    houses.children.forEach((g, i) => { const u = g.userData; if (!u.w) return; const t = tints[i % tints.length];
+      g.children.forEach(c => { c.visible = false; });
+      const o = house2S.clone(true); o.scale.set(u.w / 4, u.h / 4.7, u.d / 4);
+      o.traverse(m => { if (!m.isMesh) return; m.castShadow = true; m.receiveShadow = true;
+        if (m.material && /plaster/.test(m.material.name || '') && t.c !== 0xffffff) { const k = m.material.uuid; if (!t.m[k]) { t.m[k] = m.material.clone(); t.m[k].color.setHex(t.c); } m.material = t.m[k]; } });
+      g.add(o); });
+  }
 
   /* ---------- Reb Tzvi and the boy walk the street together ---------- */
   const guide = place(guideS, 1.3, 0, 3, 1.05, Math.PI), boy = place(boyS, -0.4, 0, 3.4, 0.92, Math.PI);
