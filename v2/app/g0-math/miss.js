@@ -41,9 +41,9 @@
     var it = gapPad(12, 1, 2, 'Which number fell in the water?'); it.pay = '14! It goes between 13 and 15.'; PV.ask(sc, it, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 17, max: 2, say: 'Warm-up! What comes after 16?', show: G1M.big('16, ?'), short: 'after 16', why: 'After 16 comes <b>17</b>.' }, 'learn', PV.go); } });
+    PV.ask(sc, { kind: 'pad', n: 17, max: 2, say: 'Warm-up! What comes right after 16?', show: G1M.big('16, ?'), short: 'after 16', why: 'After 16 comes <b>17</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 11, max: 2, say: 'Warm-up! What comes before 12?', show: G1M.big('?, 12'), short: 'before 12', why: 'Before 12 comes <b>11</b>.' }, 'learn', PV.go); } });
+    PV.ask(sc, { kind: 'pad', n: 11, max: 2, say: 'Warm-up! What comes right before 12?', show: G1M.big('?, 12'), short: 'before 12', why: 'Before 12 comes <b>11</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: look both ways', run: function (sc) {
     G4.worked(sc, 'Find the <em>missing</em> number.', [ROW(15, 1, 5, 2), ROW(15, 1, 5, 2) + G1M.big('16, ?, 18'), ROW(15, 1, 5, 2, true)],
       ['A card is missing.', 'Before it: 16. After it: 18.', 'One step on from 16: 17.'], 'Look at the number before the gap. Count on one.');
@@ -56,7 +56,7 @@
     G4.worked(sc, '<em>Check</em> your number.', [ROW(11, 1, 5, 3), ROW(11, 1, 5, 3, true), G1M.big('11, 12, 13, 14, 15')],
       ['Before the gap: 13. So 14 goes in.', 'Put 14 in the gap.', 'Say the whole row. It counts on!'], 'Put it in. Say the row. Does it count right?');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['What comes after 11?', false];
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['What comes right after 11?', false];
     var it = gapPad(10, 1, 2); it.pay = '12!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Does the row go up or down?', true];
     PV.ask(sc, { kind: 'who', say: 'What is missing? Who\'s right?', show: ROW(20, -1, 5, 2),
@@ -64,7 +64,7 @@
       why: 'The row counts back: 19, <b>18</b>, 17. 20 is already there.', pay: 'Dovid saw it go back!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count back one.', true]; PV.ask(sc, gapPick(18, -1, 1), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['What comes after 14?', true]; PV.ask(sc, gapPad(14, 1, 1), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['What comes right after 14?', true]; PV.ask(sc, gapPad(14, 1, 1), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* put back five cards: 11 to 20 with five gaps, filled one by one */
   var GAPS = [1, 3, 4, 6, 8], gi = 0;
@@ -89,7 +89,7 @@
     G4.mixed(sc, [
       (function () { var it = G1M.count(n, 'How many?', '10 and ' + (n - 10) + ' more make <b>' + n + '</b>.'); it.cells = 20; return it; })(),
       G1M.add(c, b, 'Put ' + b + ' more. How many?'),
-      { kind: 'pad', n: m + 1, max: 2, say: 'What comes after ' + m + '?', show: G1M.big(m + ', ?'), short: 'after ' + m, why: 'After ' + m + ' comes <b>' + (m + 1) + '</b>.' },
+      { kind: 'pad', n: m + 1, max: 2, say: 'What comes right after ' + m + '?', show: G1M.big(m + ', ?'), short: 'after ' + m, why: 'After ' + m + ' comes <b>' + (m + 1) + '</b>.' },
       I.pu()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });

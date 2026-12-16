@@ -25,7 +25,9 @@
   /* still trays of 10 and loose ones (the same pieces as the work mat), opt.lab = write 10, 20, 30 ... under each tray */
   G1M.trays = function (t, o, opt) {
     opt = opt || {}; var out = '<div class="g1-trays" style="--u:13px">';
-    for (var i = 0; i < t; i++) out += '<span class="g1-tray"><i class="pc-t"></i>' + (opt.lab && i < opt.lab ? '<b>' + (i + 1) * 10 + '</b>' : '') + '</span>';
+    /* opt.rolls (Level K, review g0-math-b-rev4): each tray shows its 10 rolls, two rows of 5, so "a tray holds 10" is seen, not told */
+    var TEN = opt.rolls ? '<span class="g1-rtray">' + new Array(11).join('<i class="pc-o"></i>') + '</span>' : '<i class="pc-t"></i>';
+    for (var i = 0; i < t; i++) out += '<span class="g1-tray">' + TEN + (opt.lab && i < opt.lab ? '<b>' + (i + 1) * 10 + '</b>' : '') + '</span>';
     if (o) { out += '<span class="g1-ones">'; for (var k = 0; k < o; k++) out += '<i class="pc-o"></i>'; out += '</span>'; }
     return out + '</div>';
   };

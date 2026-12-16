@@ -35,7 +35,7 @@
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, G1M.add(4, 3, 'Warm-up! Put 3 more. How many?', '4 and 3 make <b>7</b>.'), 'learn', PV.go); } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 8, max: 2, say: 'Warm-up! What comes before 9?', show: BG('?, 9'), short: 'before 9', why: 'Before 9 comes <b>8</b>.' }, 'learn', PV.go); } });
+    PV.ask(sc, { kind: 'pad', n: 8, max: 2, say: 'Warm-up! What comes right before 9?', show: BG('?, 9'), short: 'before 9', why: 'Before 9 comes <b>8</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: take away', run: function (sc) {
     G4.worked(sc, 'Hop takes <em>away</em> 3 plums.', [F(7) + BG('7'), F(7, 0, { x: 3 }) + BG('7 take away 3'), F(7, 0, { x: 3 }) + BG('4 left')],
       ['Shmuli has 7 plums.', 'Hop eats 3. Cross them out.', 'Count the ones left: 4.'], 'Take away: cross out. Count what is left.');

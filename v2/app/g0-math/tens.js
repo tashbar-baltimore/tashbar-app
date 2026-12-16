@@ -4,7 +4,7 @@
    Kinds: trays + pad (how many rolls?), hchart (seq, j = 10, on the hundred chart), pick, who. The mistake taught head-on: by tens, after 50 comes 60, not 51.
    Big moment: fill the bakery window, tray by tray, to 100. Shared pieces: g4.js, g1m.js. */
 (function () {
-  var R = G1M.rnd, BG = G1M.big, T = G1M.trays;
+  var R = G1M.rnd, BG = G1M.big, T = function (t, o, opt) { opt = opt || {}; opt.rolls = true; return G1M.trays(t, o, opt); };   /* every tray shows its 10 rolls */
   var PIC = { scene: '/pics/g1-shabbos-street-bg.webp', alt: 'A quiet stone street in golden light, with a bakery window full of challah rolls under a striped awning',
     cover: '/pics/core-f-cast-abba.webp', coverAlt: 'Abba, a bearded father in a baker\'s apron, holding a braided challah',
     end: '/pics/g1-hop-p8.webp', endAlt: 'Abba holds his hat upside down with Hop the bunny inside it while Shmuli and Dov laugh',
@@ -13,9 +13,10 @@
   var trays = function (t) { t = t || R(2, 9); return { kind: 'pad', n: t * 10, max: 3, say: 'How many rolls? Count by tens.', show: T(t, 0), short: 'trays ' + t, why: 'Count by tens: ' + SAY(t).replace(/(\d+)$/, '<b>$1</b>') + '.' }; };
   var chart = function (s, need, say) { s = s || R(1, 6) * 10; need = need || 3; return { kind: 'hchart', mode: 'seq', max: 100, shown: [s], j: 10, need: need, n: s + 10 * need, line: 'Go one row down each time.',
     say: say || 'Start at ' + s + '. Count on by tens.', short: 'chart tens ' + s + ' ' + need, why: s + ', <b>' + [1, 2, 3, 4, 5].slice(0, need).map(function (k) { return s + 10 * k; }).join(', ') + '</b>. Each ten is one row down.' }; };
-  /* by tens, what comes next? the right one, one more (the slip), and two tens on */
-  var next = function (s) { s = s || R(2, 8) * 10; var opts = [s + 10, s + 1, s + 20].map(String);
-    return G4.shuf({ kind: 'pick', say: 'Count by tens. What comes after ' + s + '?', show: BG(SAY(s / 10).split(', ').slice(-2).join(', ') + ', ?'), opts: opts, right: 0, n: opts[0], short: 'tens after ' + s, why: 'By tens: ' + s + ', <b>' + (s + 10) + '</b>. ' + (s + 1) + ' is counting by ones.' }); };
+  /* by tens, what comes next in the row? the right one, one more (the slip), and two tens on or a step back
+     (review g0-math-b-rev4: 'what comes after 20' let 40 fit too; the row with one blank has one answer; the right one is not always the middle: MISTAKES 3e) */
+  var next = function (s) { s = s || R(2, 8) * 10; var opts = [s + 10, s + 1, (s >= 90 || Math.random() < 0.5) ? s - 10 : s + 20].map(String);
+    return G4.shuf({ kind: 'pick', say: 'Count by tens. What comes next?', show: BG(SAY(s / 10).split(', ').slice(-2).join(', ') + ', ?'), opts: opts, right: 0, n: opts[0], short: 'tens after ' + s, why: 'By tens: ' + s + ', <b>' + (s + 10) + '</b>. ' + (s + 1) + ' is counting by ones.' }); };
   var I = { t: function () { return trays(); }, c: function () { return chart(); }, n: function () { return next(); } };
   var LEVELS = [
     { name: 'Level 1: trays of 10', n: 3, gen: function (k) { return [I.t, I.t, I.c][k](); } },
@@ -35,7 +36,7 @@
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     var it = G1M.count(10, 'Warm-up! A full frame. How many?', 'A full frame is <b>10</b>.'); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 20, max: 2, say: 'Warm-up! What comes after 19?', show: BG('18, 19, ?'), short: 'after 19', why: 'After 19 comes <b>20</b>.' }, 'learn', PV.go); } });
+    PV.ask(sc, { kind: 'pad', n: 20, max: 2, say: 'Warm-up! What comes right after 19?', show: BG('18, 19, ?'), short: 'after 19', why: 'After 19 comes <b>20</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: trays of 10', run: function (sc) {
     G4.worked(sc, 'Count the trays by <em>tens</em>.', [T(1, 0, { lab: 1 }) + BG('10'), T(4, 0, { lab: 4 }) + BG('10, 20, 30, 40'), T(4, 0, { lab: 4 }) + BG('40 rolls')],
       ['One tray: 10.', 'Say a ten for each tray.', '4 trays: 40 rolls.'], 'Say one ten for each tray.');

@@ -1,0 +1,23 @@
+# FIX4 HANDOFF (seat FIX4: fix what reviews found where the builder's seat is quiet)
+
+Session session_01RmCu9o2pvR9DmxC6yCVeWj, from 2026-12-16 22:05 UTC (PROMPT-V5).
+
+## Where it stands
+- FIX4's listed targets (Level 5, Level 2, Level 1 ws1-5 spelling) all pass now. ws25 (`g5-words-e-fix-3g.json`) and fact1 (MATH-G8-FIX2, 3G) have passing re-reviews; audit.json was only stale for them.
+- So FIX4 takes the other review findings whose builders are quiet (2L0 and 1L0 quiet since about 19:00):
+  - g0-math/next, g0-math/tens (`reviews/g0-math-a-rev4.json`, `g0-math-b-rev4.json`), g1-math/shp (`g1-math-f-2l.json`): batch FIX4-A.
+  - g1-words/ws9b (`g1-words-f-rev5.json`, a false rule in teach 1): batch FIX4-B.
+- grammar/g3-14 waits on 3L2 (active). g4-21..25 wait on their review (3L3, active).
+
+## Batch FIX4-A (next, tens, shp)
+- next: every ask says "right after" / "right before" (14 also comes after 12); pick()'s third choice is two steps on one side or the other (the right one is not always the middle, MISTAKES 3e); big step 2 says "Shmuli is on 15. Step back."; same wording in the K and Level 1 warm-ups (count, miss, more, take, tens, add1, count20, tens1).
+- tens: "Count by tens. What comes next?" on the row (s-10, s, ?); third choice s+20 or s-10 (always s-10 at 90). Every Level K tray now shows its 10 rolls (G1M.trays opt.rolls, new `.g1-rtray`; Level 1 keeps the work-mat rod).
+- shp: the dots kind takes `it.shape` 'sq' / 'rect' (stage pv.js; corners like a page, a square also 4 sides the same; a turned square counts; a square counts as a rectangle). Decorations 2 and 4 use it. "square corners" -> "Each corner is like the corner of a page."; colour -> color; new teach4: shapes on dots (one dot a corner, three in a line make one side).
+- Test: G2ONLY=g0-math/next,g0-math/tens,g1-math/shp: 6 OK, 0 fails.
+
+## Exact next step
+Test the wording-only pages and geo1 (dots kind), look at every screen at 390 and 1366 (scale 1), the hundred chart at 390 (tens point 3), section 4 steps, audit these pages, queue re-review FIX4-A in LANES. Then batch FIX4-B (ws9b).
+
+## Decided, and why
+- K trays: opt-in look, so Level 1's reviewed lessons do not change.
+- A square is accepted for "a rectangle sign": it is one (MISTAKES 52: never mark a right answer wrong).

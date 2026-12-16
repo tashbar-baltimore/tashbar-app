@@ -43,7 +43,7 @@
     PV.ask(sc, G1M.count(6, 'Warm-up! How many plums?', 'Count them: 1, 2, 3, 4, 5, 6. <b>6</b>.'), 'learn', PV.go);
   } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 8, max: 2, say: 'Warm-up! What comes after 7?', show: BG('6, 7, ?'), why: '6, 7, <b>8</b>. 8 comes after 7.' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pad', n: 8, max: 2, say: 'Warm-up! What comes right after 7?', show: BG('6, 7, ?'), why: '6, 7, <b>8</b>. 8 comes after 7.' }, 'learn', PV.go);
   } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: put more', run: function (sc) {
     G4.worked(sc, 'Watch me add <em>4 and 3</em>.', [FR(4, 0), FR(4, 3), FR(4, 3, { nums: true }), FR(4, 3, { nums: true }) + BG('7')],
@@ -87,7 +87,7 @@
     var m = R(0, 1);
     G4.mixed(sc, [
       G1M.count(9, 'How many plums? Count them.', 'Count them: <b>9</b>.'),
-      { kind: 'pad', n: 13, max: 2, say: 'What comes after 12?', show: BG('11, 12, ?'), why: '11, 12, <b>13</b>.' },
+      { kind: 'pad', n: 13, max: 2, say: 'What comes right after 12?', show: BG('11, 12, ?'), why: '11, 12, <b>13</b>.' },
       G4.shuf({ kind: 'pick', say: 'Which is the most?', show: '', opts: ['9', '6', String(m ? 4 : 7)], right: 0, n: '9', why: '9 comes after ' + (m ? '6 and 4' : '6 and 7') + '. <b>9</b> is the most.' }),
       I.small()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);

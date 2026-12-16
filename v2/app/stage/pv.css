@@ -389,6 +389,7 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .g1-trays{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-end;margin:8px 0}
 .g1-tray{display:flex;flex-direction:column;align-items:center;gap:4px}
 .g1-tray b{font-size:20px;color:#2c6aad}
+.g1-rtray{display:grid;grid-template-columns:repeat(5,auto);gap:2px;padding:4px;background:#fff8e6;border:2px solid #c98a0e;border-radius:8px}  /* a Level K tray of 10 rolls (G1M.trays opt.rolls) */
 .g1-ones{display:grid;grid-template-columns:repeat(2,auto);gap:4px;align-self:flex-end}
 .tno{display:flex;justify-content:center;align-items:center;gap:10px;margin:12px 0;font-size:26px;font-weight:800}
 .tnb{width:66px;height:66px;border:3px solid #d8c49a;border-radius:12px;background:#fff;font:800 36px system-ui,sans-serif;color:#2b1d0e;cursor:pointer}
