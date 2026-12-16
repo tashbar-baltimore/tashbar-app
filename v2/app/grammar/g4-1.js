@@ -23,8 +23,8 @@ GRU({
     lines: ['Avrumi points up. <b>Look at that cloud.</b>', 'Tzvi Hirsch asks, <b>Is it going to rain?</b>', 'Every sentence has a job.', 'Today: the <b>four kinds</b>.'] },
   hookb: P('Tzvi Hirsch asks, <b>Is it going to rain?</b> What is its job?', '', ['It tells something.', 'It asks something.', 'It gives an order.'], 1, 'It asks something, so it is a <b>question</b>. It ends with <b>?</b>', { pay: 'It asks!' }),
   warm: [
-    P(KIND, '<b>Hold the rope tight.</b>', ['a command', 'an exclamation'], 0, 'It tells someone to do something. It is a <b>command</b>.'),
-    P('Which end mark goes in the blank?', '<b>What a huge cloud that is ___</b>', ['?', '!'], 1, 'It does not ask. It shows strong feeling. It ends with <b>!</b>')
+    P(KIND, '<b>Hold the rope tight.</b>', ['a question', 'a command', 'an exclamation'], 1, 'It tells someone to do something. It is a <b>command</b>.'),
+    P('Which end mark goes in the blank?', '<b>What a huge cloud that is ___</b>', ['.', '?', '!'], 2, 'It does not ask. It shows strong feeling. It ends with <b>!</b>')
   ],
   teach: [
     { label: 'tell and ask', title: 'Some sentences <em>tell</em>. Some <em>ask</em>.', text: 'The cloud is flat on top. Is a storm coming? I wonder if it will rain.',
@@ -40,7 +40,7 @@ GRU({
     { label: 'strong feeling', title: 'Some sentences show <em>strong feeling</em>.', text: 'What a loud crash that was! Get down low!',
       steps: [['An <b>exclamation</b> shows strong feeling. It ends with an exclamation mark.', [0, 1, 2, 3, 4, 5, 6], 'hB'],
         ['It can start with <b>What</b> or <b>How</b>, like a question. But it does not ask anything!', [0], 'hC'],
-        ['A strong command can end with ! too. <b>Get down low!</b> is still a command.', [7, 8, 9, 10], 'hA']],
+        ['A strong command can end with ! Too. <b>Get down low!</b> is still a command.', [7, 8, 9, 10], 'hA']],
       end: 'Four kinds: statement, question, command, exclamation.' }
   ],
   we: [
@@ -60,8 +60,8 @@ GRU({
   ],
   L2: [
     P('Which end mark goes in the blank?', '<b>Where is Reb Akiva ___</b>', ['.', '?', '!'], 1, 'It asks something. It ends with a <b>question mark</b>.'),
-    P('Which end mark goes in the blank?', '<b>How cold the rain is ___</b>', ['!', '?'], 0, 'It does not ask. It shows strong feeling: <b>!</b>'),
-    P('Which end mark goes in the blank?', '<b>I wonder if Reb Akiva can hear us ___</b>', ['?', '.'], 1, 'It tells what Avrumi wonders. It does not ask. Use a <b>period</b>.'),
+    P('Which end mark goes in the blank?', '<b>How cold the rain is ___</b>', ['.', '!', '?'], 1, 'It does not ask. It shows strong feeling: <b>!</b>'),
+    P('Which end mark goes in the blank?', '<b>I wonder if Reb Akiva can hear us ___</b>', ['?', '!', '.'], 2, 'It tells what Avrumi wonders. It does not ask. Use a <b>period</b>.'),
     P('Avrumi says it calmly. Which end mark?', '<b>Sit on your pack ___</b>', ['.', '?', '!'], 0, 'A calm command ends with a <b>period</b>.'),
     B('Can you blow the whistle?', 'Build the question.', 'It asks something. It ends with <b>?</b>', ['.']),
     B('What a long night this will be!', 'Build it. Pick the end mark.', 'It shows strong feeling. It does not ask. It ends with <b>!</b>', ['?'])
@@ -71,7 +71,7 @@ GRU({
     B('Can you see the trail?', 'Turn it into a question.', 'Move <b>can</b> to the front: <b>Can you see the trail?</b>', ['.'], { show: '<p class="spsent">You can see the trail.</p>' }),
     B('Stay with me.', 'Turn it into a command.', 'A command tells him what to do: <b>Stay with me.</b>', ['will', '?'], { show: '<p class="spsent">You will stay with me.</p>' }),
     B('How tall the rock is!', 'Turn it into an exclamation. Start with How.', 'It shows strong feeling and ends with <b>!</b>', ['?'], { show: '<p class="spsent">The rock is very tall.</p>' }),
-    P(KIND, '<b>Tell me where you are ___</b>', ['Question', 'Command'], 1, 'It tells someone to do something. It does not ask. It is a <b>command</b>.'),
+    P(KIND, '<b>Tell me where you are ___</b>', ['Question', 'Statement', 'Command'], 2, 'It tells someone to do something. It does not ask. It is a <b>command</b>.'),
     P('Which one is a question?', '', ['How far we walked', 'How far did we walk', 'We walked so very far'], 1, '<b>How far did we walk?</b> asks something. <b>How far we walked!</b> shows feeling.')
   ],
   big: { label: 'Fix Tzvi Hirsch\'s notebook', pic: '/pics/core-c45-b2-ch5.webp', alt: 'Night under the rock ledge; the boys look up at the stars',
@@ -81,16 +81,16 @@ GRU({
       B('What a night it was!', 'Fix it. Build it with the right mark.', 'It shows strong feeling. It does not ask: <b>!</b>', ['?'], { from: 'What a night it was?', to: 'What a night it was!' }),
       B('Were we scared?', 'Fix it. Build it with the right mark.', '<b>Were we ...</b> asks something: <b>?</b>', ['.'], { from: 'Were we scared.', to: 'Were we scared?' }),
       B('I wonder if anyone heard the whistle.', 'Fix it. Build it with the right mark.', 'It tells what he wonders. It does not ask: a <b>period</b>.', ['?'], { from: 'I wonder if anyone heard the whistle?', to: 'I wonder if anyone heard the whistle.' }),
-      B('Stay where you are.', 'Add a command for a lost hiker.', 'A command tells him what to do. A period or ! both work.', ['?', '!'], { to: '*', show: '<p class="spsent">Tell a lost hiker what to do.</p>' })
+      B('Stay where you are.', 'Add a command for a lost hiker.', 'A command tells him what to do. A period or ! Both work.', ['?', '!'], { to: '*', show: '<p class="spsent">Tell a lost hiker what to do.</p>' })
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>How did Scout find them!</b>',
     opts: ['It asks, so it needs a question mark.', 'It shows strong feeling, so the ! at the end is right.', 'It needs a period.'], right: 0,
     why: '<b>How did Scout find them</b> asks something. It needs <b>?</b>', pay: 'It asks!',
     fix: B('How did Scout find them?', 'Fix it. Build it.', 'It asks something: <b>?</b>', ['!']) },
   mixed: [
-    P('Sentence or fragment?', '<b>Under the big rock.</b>', ['a sentence', 'a fragment'], 1, 'It does not say who did what. It is a <b>fragment</b>.'),
+    P('Sentence or fragment?', '<b>Under the big rock.</b>', ['a sentence', 'a question', 'a fragment'], 2, 'It does not say who did what. It is a <b>fragment</b>.'),
     T('Reb Akiva blew his whistle three times.', ['Reb', 'Akiva'], 'Tap the subject: the naming part.', 'Who blew? <b>Reb Akiva</b>. That is the subject.'),
-    P('One berry, two ___.', '', ['berrys', 'berries'], 1, 'Consonant + y: change y to i and add -es: <b>berries</b>.')
+    P('One berry, two ___.', '', ['berrys', 'berries', 'berryes'], 1, 'Consonant + y: change y to i and add -es: <b>berries</b>.')
   ],
   check: [
     P(KIND, '<b>Watch out for the deer ___</b>', KS, 2, 'It tells someone to do something. It is a <b>command</b>.'),
@@ -98,7 +98,7 @@ GRU({
     P(KIND, '<b>How bright the stars are ___</b>', KS, 3, 'It does not ask. It shows strong feeling. It is an <b>exclamation</b>.'),
     P(KIND, '<b>I wonder where Scout is ___</b>', KS, 0, 'It tells what he wonders. It is a <b>statement</b>.'),
     P('Which end mark goes in the blank?', '<b>Do you have the compass ___</b>', ['.', '!', '?'], 2, 'It asks something: <b>?</b>'),
-    P('Which end mark goes in the blank?', '<b>What a smart dog Scout is ___</b>', ['?', '!'], 1, 'It does not ask. It shows strong feeling: <b>!</b>'),
+    P('Which end mark goes in the blank?', '<b>What a smart dog Scout is ___</b>', ['.', '?', '!'], 2, 'It does not ask. It shows strong feeling: <b>!</b>'),
     B('Is the poncho dry?', 'Turn it into a question.', 'Move <b>is</b> to the front: <b>Is the poncho dry?</b>', ['.'], { show: '<p class="spsent">The poncho is dry.</p>' }),
     B('Hand me the flashlight.', 'Build the command.', 'It tells someone to do something. It ends with a <b>period</b>.', ['?']),
     So('Read each one. What is its job?', KS, [['the ranger has a radio', 0], ['who saw my cap', 1], ['blow the whistle three times', 2], ['what a brave dog', 3]], 'Tells: <b>the ranger has a radio</b>. Asks: <b>who saw</b>. Order: <b>blow the whistle</b>. Feeling: <b>what a brave dog</b>.'),
@@ -107,5 +107,5 @@ GRU({
     P('Which one is an exclamation?', '', ['How tired we are', 'How tired are we', 'We are tired now'], 0, '<b>How tired we are!</b> shows strong feeling. <b>How tired are we?</b> asks.')
   ],
   done: { say: 'I can tell the four kinds of sentences!', pic: '/pics/core-c45-b2-ch10.webp', alt: 'Tzvi Hirsch tells the story at the campfire; the ranger holds up the red cap',
-    made: 'Tzvi Hirsch\'s notebook, fixed', home: 'at supper, say one sentence of each kind.' }
+    made: 'Tzvi Hirsch\'s notebook, fixed', home: 'At supper, say one sentence of each kind.' }
 });

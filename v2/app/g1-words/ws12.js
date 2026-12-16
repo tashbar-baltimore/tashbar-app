@@ -18,7 +18,7 @@ pat: { test: /ee|ea|^[^aeiou]+e$/, isLong: /ee|ea|^[^aeiou]+e$/, ls: ['short e, 
  near: ['t', 'p', 'm', 'n', 'd', 's', 'l', 'b'],
  other: ['bed', 'pet', 'men', 'red', 'ten', 'wet', 'leg', 'net'],
  read: ['bee', 'tree', 'sheep', 'leaf', 'peach'] },
-hook: { label: 'Ding!', title: 'Pita rings the <em>bell</em>!', pic: '/pics/g1-ding-p7.webp', alt: 'Eli points and laughs as Pita the donkey pulls the bell rope with his teeth',
+hook: { label: 'Ding!', title: 'Pita pulls with his <em>teeth</em>!', pic: '/pics/g1-ding-p7.webp', alt: 'Eli points and laughs as Pita the donkey pulls the bell rope with his teeth',
  lines: ['Pita pulls the rope with his <b>teeth</b>.', 'Ding! The bell rings.', 'Say <b>teeth</b>: t, ee, th.', 'The two e’s say <b>long e</b>, its name.'] },
 warm: [['cube', 'An ice cube is cold.'], ['home', 'We walk home after school.']],
 teach: [
