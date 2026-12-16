@@ -999,6 +999,33 @@
       };
       drawB(); return;
     }
+    if (it.kind === 'mcol') {   /* MULTIPLY IN COLUMNS (Grade 4): it.a (2-4 digits) × it.b (1 digit). From the ones: he types the column's total, the digit times b plus what was
+         carried (7 × 6 = 42: writes 2, carries 4); the last column writes its whole total. it._steps = the totals, for the test and the why. */
+      var mD = String(it.a).split('').map(Number), mL = mD.length, mc = 0, mw = [], mcar = [], mk = mL - 1, mbuf = '', mbad = false;
+      it._steps = []; (function () { var c = 0; for (var k = mL - 1; k >= 0; k--) { var t = mD[k] * it.b + c; it._steps.push(String(t)); c = Math.floor(t / 10); } })();
+      PV.show(sc, head + STAGE.say(it.say || ('Multiply ' + PV.fmt(it.a) + ' × ' + it.b + ' in columns.')) + (it.show || '') + '<div id="w"></div>');
+      var drawM = function () {
+        var cells = function (arr, cls) { return '<div class="mrow ' + cls + '"><span></span>' + arr.map(function (x, k) { return '<span class="' + (mk >= 0 && k - 1 === mk ? 'cur' : '') + '">' + (x == null ? '' : x) + '</span>'; }).join('') + '</div>'; };
+        var top = [null].concat(mD), car = [null].concat(mD.map(function (x, k) { return mcar[k] ? mcar[k] : null; })), bot = [null].concat(mD.map(function () { return null; }));
+        bot[bot.length - 1] = it.b;
+        var ans = [null].concat(mD.map(function () { return null; }));
+        mw.forEach(function (v, j) { var k = mL - 1 - j; if (k === 0 && j === mL - 1) { var s2 = String(v); ans[1] = +s2.slice(-1); if (s2.length > 1) ans[0] = +s2.slice(0, -1); } else ans[k + 1] = v % 10; });
+        var last = mk === 0, cur = mk >= 0 ? mD[mk] + ' × ' + it.b + (mc ? ' + ' + mc + ' carried' : '') + ' = <b class="tot">' + (mbuf || '?') + '</b>' : '';
+        $('#w').innerHTML = '<div style="text-align:center"><div class="mcol">' + cells(car, 'mcar') + cells(top, '') + '<div class="mrow mx"><span>×</span>' + bot.map(function (x, k) { return '<span class="' + (mk >= 0 && k - 1 === mk ? 'cur' : '') + '">' + (x == null ? '' : x) + '</span>'; }).join('') + '</div>' + cells(ans, 'mans') + '</div></div>' + (mk < 0 ? '' :
+          '<div class="arun">' + cur + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">' + (last ? 'Check' : 'Write') + '</button></div>');
+        $$('#w [data-k]').forEach(function (bt) { bt.onclick = function () { var kk = bt.dataset.k;
+          if (kk === 'del') { mbuf = mbuf.slice(0, -1); drawM(); return; }
+          if (kk !== 'ck') { if (mbuf.length < 3) mbuf = (mbuf === '0' ? '' : mbuf) + kk; drawM(); return; }
+          if (!mbuf) { PV.info('Type a number first.'); return; }
+          var want = mD[mk] * it.b + mc, v = +mbuf, wh = mD[mk] + ' × ' + it.b + ' = ' + mD[mk] * it.b + (mc ? ', plus ' + mc + ' carried = ' + want : '') + '.';
+          if (v !== want && !quiet) { finish(false, v, bt, wh + (mk ? ' Write ' + want % 10 + ', carry ' + Math.floor(want / 10) + '.' : '')); return; }
+          if (v !== want) { mbad = true; v = want; }
+          mw.push(v); mbuf = '';
+          if (mk === 0) { mk = -1; drawM(); finish(!mbad, mbad ? -1 : it.n, $('.mcol'), it.why || wh); return; }
+          mc = Math.floor(v / 10); if (mk > 0 && mc) mcar[mk - 1] = mc; mk--; STAGE.tone([[560 + 40 * (mL - mk), .05, .08, 'sine']]); drawM(); }; });
+      };
+      drawM(); return;
+    }
     if (it.kind === 'area') {   /* the area model (multiply by 1 digit, Grades 3-4): the number splits into its places; he writes each part's product, then adds the parts. it.a, it.b (1 digit) */
       var ap = String(it.a).split('').map(function (d, i2, arr) { return +d * Math.pow(10, arr.length - 1 - i2); }).filter(function (x) { return x; }), av = [], ai2 = 0, abuf = '', abad = false;
       it._steps = ap.map(function (x) { return String(x * it.b); }).concat([String(it.a * it.b)]);
