@@ -157,11 +157,3 @@ node kriah-site/tests/play-trace.js  # a finger along the road traces the letter
 cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/rules.test.js"
 (the same for tests/storage.test.js and tests/play-cloud.js; needs firebase-tools, @firebase/rules-unit-testing and Java)
 ```
-
-## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
-- Findings, fixes and rebbe questions: `docs/kriah/CHECK.md` (on branch `claude/kriyah-check-brain`, PR #1491).
-- Build the word (this branch, `claude/kriyah-check-build`): one tile per beat piece. A Cholam or Shuruk Vav, a helper Yud after
-  Chirik/Tzeirei and a quiet last א/ה go with the letter before them (טָטוֹר was טָ + ט + וֹ + ר, now טָ + טוֹ + ר). The look-alike
-  decoy never makes a shape that does not exist (a Ches/Hei/Ayin/Alef/Reish with a dot, a final letter at the start).
-  `window.__kriah.piecesOf` lets the test split words the same way.
-- NEXT: every child and grown-up screen against PROMPT section 3.
