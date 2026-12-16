@@ -4,7 +4,7 @@
    "Who is reading with you today?", then down through the light into the courtyard: one golden door (today's reading)
    and four side doors (Warm-up Garden, Library, Treasury, Map Room), each with its plaque hanging on it.
    The world never stands still: a drifting camera, depth that follows the pointer, light rays, sparkles in the air.
-   Pictures: art/kk-*.webp (order KRIAH-GATE-1). Sound: kksound.js. Never compares children. */
+   Pictures: art/kk-*.webp (order KRIAH-GATE-1) and art/kk2-*.webp (KRIAH-GATE-2: the scenes in layers, the doors, gold, jewels, signs, the poses, the arrival). Sound: kksound.js. Never compares children. */
 (function(root){
 "use strict";
 const A = n => 'art/'+n+'.webp';
@@ -15,10 +15,21 @@ const snd = (n, ...a) => { const f = S()[n]; if(f) f(...a); };
 const JEWELS = [[59.9,19.9],[53.2,19.9],[46.5,19.9],[40.0,19.9]];            // the four settings on the gate plate (% of kk-gate-closed), lit right to left like Hebrew
 const DOORS = {read:[41.6,16,17,41], garden:[5.3,45,7.2,25], library:[18.6,49,5.8,21], treasury:[76.1,49,5.9,21], map:[88.3,45,7.4,25]}; // kk-courtyard
 const WHO = [['Abba','Read with Abba'],['Ima','Read with Ima'],['My rebbe','Read with my rebbe'],['A big brother','Read with my big brother'],['A tutor','Read with my tutor'],['Someone else','Read today']];
-const GEN = ['kk-gen-forward','kk-gen-arms','kk-gen-salute','kk-gen-cheer','kk-gen-kneel','kk-gen-crown'];   // the General's poses, one file each, same frame
-const YK = {proud:'kk-yanky-proud', jump:'kk-yanky-jump', amazed:'kk-yanky-amazed', salute:'kk-yanky-salute'};  // Yanky facing us
+const GEN = ['kk2-general-forward','kk2-general-arms','kk2-general-salute','kk2-general-cheer','kk2-general-kneel'];   // the General's poses (order KRIAH-GATE-2), one file each, same frame
+const TALK = 'kk2-general-arms-talk';   // pose 1 with his mouth open: flips while his words appear
+const YK = {proud:'kk2-yanky-proud', jump:'kk2-yanky-cheer', wave:'kk2-yanky-wave', crown:'kk2-yanky-crown'};  // Yanky facing us
+/* the scenes in layers: [picture, depth]. Depth < 0 is far away (moves less, zooms less), > 0 is near the camera (moves and zooms more).
+   'door' is the doorway: the courtyard beyond, and two wooden leaves that swing open in 3D. */
+const LAYERS = {
+  gate: [['kk2-gate-sky',-.8,'sky'],['kk2-gate-far',-.45],['door'],['kk-gate-closed',0,'ground'],['kk2-gate-wall',0],['kk2-gate-road',.05],['kk2-gate-fore-left',1.5,'fore'],['kk2-gate-fore-right',1.5,'fore']],
+  court: [['kk2-court-sky',-.8,'sky'],['kk2-court-back',0],['kk2-court-fountain',.2,'fountain'],['kk2-court-fore',1.4,'fore']]
+};
+const layerPics = kind => (LAYERS[kind]||[]).filter(l=>l[0]!=='door').map(l=>A(l[0])).concat(kind==='gate'?[A('kk2-gate-door-left'),A('kk2-gate-door-right'),A('kk2-gate-beyond')]:[]);
+const layersHTML = kind => (LAYERS[kind]||[]).map(([n,d,c]) => n==='door'
+  ? `<div class="kkdoorway" data-d="-.1"><i class="kkbeyond" style="background-image:url('${A('kk2-gate-beyond')}')"></i><i class="kkleaf l" style="background-image:url('${A('kk2-gate-door-left')}')"></i><i class="kkleaf r" style="background-image:url('${A('kk2-gate-door-right')}')"></i></div>`
+  : `<i class="kklayer ${c||''}" data-d="${d}" style="background-image:url('${A(n)}')"></i>`).join('');
 const STEPS = ['kk-yanky-step-1','kk-yanky-step-2','kk-yanky-step-3','kk-yanky-step-4','kk-yanky-step-5','kk-yanky-step-6','kk-yanky-step-7','kk-yanky-step-8'];  // Yanky walking away
-const FOUNTAINS = {gate:[[8.6,56.5],[91.4,56.5]], court:[[50,61]], garden:[]};   // where water sparkles (% of the picture)
+const FOUNTAINS = {gate:[[8.6,56.5],[91.4,56.5]], court:[[50,51.5]], garden:[]};   // where water sparkles (% of the picture)
 const ease = {inOut: t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2, out: t => 1-Math.pow(1-t,5)};
 
 let host=null, run=null;   // run: the living scene (camera, pointer, sparkles), one at a time
@@ -26,15 +37,30 @@ function close(){ if(run) run.stop(); run=null; if(host) host.remove(); host=nul
 const after = (ms, f) => { const h=host; return setTimeout(() => { if(host && host===h) f(); }, still() ? Math.min(ms, 120) : ms); };
 const load = srcs => Promise.all(srcs.map(s => new Promise(r => { const i=new Image(); i.onload=i.onerror=()=>r(); i.src=s; if(i.decode) i.decode().then(r, r); })));
 
+/* the arrival: once a visit, the camera soars down over the whole kingdom, along the golden road, to the Royal Gate; then through bright light to the gate */
+let arriving=false;
+async function arrival(){
+  let seen=false; try{ seen=!!sessionStorage.getItem('kk:arrived'); sessionStorage.setItem('kk:arrived','1'); }catch(e){}
+  if(seen || still() || host) return;
+  host=document.createElement('div'); host.className='kkstage'; document.body.appendChild(host); document.body.classList.add('inkk');
+  host.setAttribute('role','dialog'); host.setAttribute('aria-label','The Kriyah Kingdom');
+  await Promise.race([load([A('kk2-arrival')]), new Promise(r=>setTimeout(r,2500))]); if(!host) return;
+  load(layerPics('gate'));   // the gate's pictures load while he flies
+  host.innerHTML=`<div class="kkarrive" aria-hidden="true"><i style="background-image:url('${A('kk2-arrival')}')"></i></div>`; snd('ambience', true);
+  host.querySelector('.kkarrive i').animate([{transform:'translateY(2%) scale(1.1)'},{transform:'translateY(0) scale(3.8)'}], {duration:2700, easing:'cubic-bezier(.5,0,.8,.35)', fill:'forwards'});
+  arriving=true; await new Promise(r=>setTimeout(r,2050));
+}
+
 /* the stage: a picture world (scene) the camera moves over, a sparkle layer, and the people and words in front */
 async function mount(kind, pic, label, from){
-  const pics=[A(pic)].concat(GEN.map(A), Object.values(YK).map(A), kind==='gate'?[A('kk-gate-open')].concat(STEPS.map(A)):[]);
+  const lay = !!LAYERS[kind], pics=(lay?layerPics(kind):[A(pic)]).concat(GEN.map(A), [A(TALK)], Object.values(YK).map(A), kind==='gate'?STEPS.map(A):[]);
   if(!host){ host=document.createElement('div'); host.className='kkstage'; document.body.appendChild(host); document.body.classList.add('inkk'); }
-  else { const v=document.createElement('div'); v.className='kkveil '+(from||'dark'); host.appendChild(v); }
+  else { if(arriving) from='white'; const v=document.createElement('div'); v.className='kkveil '+(from||'dark'); host.appendChild(v); }
+  arriving=false;
   await load(pics);
   if(run) run.stop(); Object.keys(host.dataset).forEach(k => delete host.dataset[k]);   // a new scene starts fresh (no "going" or "opened" left from the last one)
   host.setAttribute('role','dialog'); host.setAttribute('aria-label', label);
-  host.innerHTML = `<div class="kkbox"><div class="kkscene ${kind}" style="background-image:url('${A(pic)}')"><i class="kkrays" aria-hidden="true"></i>${(FOUNTAINS[kind]||[]).map(([x,y])=>`<i class="kkspring" style="left:${x}%;top:${y}%"></i>`).join('')}</div></div>
+  host.innerHTML = `<div class="kkbox"><div class="kkscene ${kind}${lay?' layered':''}" ${lay?'':`style="background-image:url('${A(pic)}')"`}>${lay?layersHTML(kind):''}<i class="kkrays" aria-hidden="true"></i>${(FOUNTAINS[kind]||[]).map(([x,y])=>`<i class="kkspring" style="left:${x}%;top:${y}%"></i>`).join('')}</div></div>
     <canvas class="kkfx" aria-hidden="true"></canvas><div class="kkfront"></div><div class="kkveil start ${from||'dark'}"></div>
     <button class="kksnd" data-kk="sound" aria-label="Sound">${root.KriahGame&&root.KriahGame.Sound.muted?'&#128263;':'&#128266;'}</button>`;
   host.querySelector('.kksnd').onclick = e => { const m=root.KriahGame.Sound.toggle(); e.currentTarget.innerHTML=m?'&#128263;':'&#128266;'; snd('ambience', !m); };
@@ -52,6 +78,7 @@ function live(h){
     r.addColorStop(0,'#fff'); r.addColorStop(.25,c); r.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=r; x.fillRect(0,0,64,64); return s; })());
   const size=()=>{ cv.width=innerWidth*dpr; cv.height=innerHeight*dpr; sc.style.fontSize=(box.offsetWidth/100)+'px'; }; size(); addEventListener('resize', size);
   const move=e=>{ ptr.tx=(e.clientX/innerWidth-.5)*2; ptr.ty=(e.clientY/innerHeight-.5)*2; }; addEventListener('pointermove', move);
+  const layers=[...sc.querySelectorAll('[data-d]')].map(el=>({el, d:+el.dataset.d}));
   const springs=[...sc.querySelectorAll('.kkspring')], birds=[]; let nextBird=performance.now()+2500;
   const calm=still();
   // floating golden motes in the air
@@ -62,6 +89,8 @@ function live(h){
     const br = calm?0:Math.sin(t/4200)*.008, dx = calm?0:Math.sin(t/7300)*.4, dy = calm?0:Math.cos(t/9100)*.3;
     sc.style.transform=`translate3d(${cam.x+dx-ptr.x*1.1}%,${cam.y+dy-ptr.y*.7}%,0) scale(${cam.z*(1.04+br)})`;
     front.style.transform=`translate3d(${ptr.x*-10}px,${ptr.y*-6}px,0)`;
+    // true depth: each layer slides with the finger and zooms with the camera by its own amount (near things fast, the sky slow)
+    for(const L of layers){ const s=1+(cam.z-1)*L.d*.55+(calm?0:br*L.d*2); L.el.style.transform=`translate3d(${(-ptr.x*1.6+dx*.6)*L.d}%,${(-ptr.y*.9+dy*.5)*L.d+(cam.y*L.d*.12)}%,0) scale(${s})`; }
     g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,innerWidth,innerHeight);
     if(!calm){ // birds: a small flock now and then, high in the sky, wings beating
       if(t>nextBird){ nextBird=t+9000+Math.random()*9000; const dir=Math.random()<.5?1:-1, y0=innerHeight*(.06+Math.random()*.16), n=3+Math.floor(Math.random()*3);
@@ -94,12 +123,15 @@ function live(h){
 
 /* the General: breathes, slides in, and changes pose by melting from one to the next; his words on a parchment scroll, word by word */
 function guide(front, pose, line, where){
-  front.insertAdjacentHTML('beforeend', `<div class="kkguide ${where||''}"><div class="kkgen-wrap"><img class="kkgen a" src="${A(GEN[pose])}" alt=""><img class="kkgen b" src="${A(GEN[pose])}" alt=""></div>
+  front.insertAdjacentHTML('beforeend', `<div class="kkguide ${where||''}"><div class="kkgen-wrap"><img class="kkgen a" src="${A(GEN[pose])}" alt=""><img class="kkgen b" src="${A(GEN[pose])}" alt=""><img class="kkgen m" src="${A(TALK)}" alt=""></div>
     <div class="kkscroll" aria-live="polite"><p></p></div></div>`);
-  const el=front.querySelector('.kkguide'), a=el.querySelector('.kkgen.a'), b=el.querySelector('.kkgen.b'), p=el.querySelector('.kkscroll p'); let top=a;
-  const say = t => { p.innerHTML = esc(t).split(' ').map((w,i)=>`<span style="animation-delay:${i*70}ms">${w}</span>`).join(' ');
+  const el=front.querySelector('.kkguide'), a=el.querySelector('.kkgen.a'), b=el.querySelector('.kkgen.b'), m=el.querySelector('.kkgen.m'), p=el.querySelector('.kkscroll p'); let top=a, now=pose, mouth=null;
+  const hush = () => { clearTimeout(mouth); mouth=null; m.classList.remove('on'); };
+  const talk = ms => { hush(); if(now!==1 || still()) return; const end=performance.now()+ms;   // open, shut, open... like real speech, then rest with a smile
+    const flip = () => { if(!host || performance.now()>end) return hush(); m.classList.toggle('on'); mouth=setTimeout(flip, m.classList.contains('on') ? 110+Math.random()*90 : 70+Math.random()*80); }; flip(); };
+  const say = t => { talk(String(t).split(' ').length*150+600); p.innerHTML = esc(t).split(' ').map((w,i)=>`<span style="animation-delay:${i*70}ms">${w}</span>`).join(' ');
     p.parentNode.classList.remove('pop'); void p.offsetWidth; p.parentNode.classList.add('pop'); snd('word'); el.classList.remove('talk'); void el.offsetWidth; el.classList.add('talk'); };
-  const pose2 = n => { const under = top===a?b:a; under.src=A(GEN[n]); under.classList.add('on'); top.classList.remove('on'); top=under; };
+  const pose2 = n => { now=n; hush(); const under = top===a?b:a; under.src=A(GEN[n]); under.classList.add('on'); top.classList.remove('on'); top=under; };
   a.classList.add('on'); after(250, () => el.classList.add('in')); after(700, () => say(line));
   return {say, pose:pose2, el};
 }
@@ -117,10 +149,11 @@ const center = el => { const r=el.getBoundingClientRect(); return [r.left+r.widt
 
 /* The gate. o: {name, coins:[{show, pic, name}], fresh, onOpen(reader)} */
 async function gate(o){
+  await arrival();
   const {sc, front} = await mount('gate', 'kk-gate-closed', 'The Royal Gate'); const R=run; let lit=0;
   R.cam.z=1.22; R.cam.y=6; R.fly({z:1,y:0}, 3200, ease.out);   // the camera settles down onto the gate
-  sc.insertAdjacentHTML('beforeend', JEWELS.map(([x,y],i)=>`<i class="kkjewel" data-j="${i}" style="left:${x}%;top:${y}%"><b></b></i>`).join('')
-    + `<div class="kkopen" style="background-image:url('${A('kk-gate-open')}')"></div><img class="kkyanky" src="${A(STEPS[0])}" alt="" aria-hidden="true">`);
+  sc.insertAdjacentHTML('beforeend', JEWELS.map(([x,y],i)=>`<i class="kkjewel" data-j="${i}" style="left:${x}%;top:${y}%;--j:${i}"><b></b></i>`).join('')
+    + `<img class="kkyanky" src="${A(STEPS[0])}" alt="" aria-hidden="true">`);
   const V = root.KriahVoice; let ears = !!(o.mic && V && V.stream);   // with the microphone on, his voice lights each coin
   const G = guide(front, 0, ears ? (o.fresh ? 'Say each letter with me, out loud. Your voice lights it!' : 'Read me these four letters out loud. Your voice opens the gate!')
     : (o.fresh ? 'Say these four letters with me. Then tap each one!' : 'Read me these four letters, and the gate opens!'));
@@ -151,7 +184,7 @@ async function gate(o){
   function fire(b){
     if(b.disabled) return; b.disabled = true; const i = lit++, j = sc.querySelector(`[data-j="${i}"]`), c = o.coins[+b.dataset.c];
     snd('coin', i); const [x1,y1]=center(b), [x2,y2]=center(j), r1=b.getBoundingClientRect(), s=j.getBoundingClientRect().width/r1.width;
-    const fly = document.createElement('div'); fly.className='kkcoin kkfly'; fly.innerHTML=b.innerHTML; Object.assign(fly.style,{left:r1.left+'px',top:r1.top+'px',width:r1.width+'px',height:r1.height+'px'});
+    const fly = document.createElement('div'); fly.className='kkcoin kkfly'; fly.innerHTML=b.innerHTML+'<i class="edge"></i>'; Object.assign(fly.style,{left:r1.left+'px',top:r1.top+'px',width:r1.width+'px',height:r1.height+'px'});
     host.appendChild(fly); b.classList.add('spent'); R.burst(x1, y1, 14, ['#ffd34d','#fff6c8'], 160, .6);
     const lift = Math.min(160, innerHeight*.18), ms = still()?10:780;
     const an = fly.animate([{transform:'translate(0,0) scale(1) rotateY(0deg)'},{transform:`translate(${(x2-x1)*.45}px,${(y2-y1)*.5-lift}px) scale(${(1+s)/2*1.15}) rotateY(540deg)`, offset:.5},
@@ -159,7 +192,7 @@ async function gate(o){
     let tr=true; const trail=()=>{ if(!tr||!host) return; const [x,y]=center(fly); R.trail(x,y); requestAnimationFrame(trail); }; trail();
     an.onfinish = () => { tr=false; fly.remove(); if(!host) return; const [jx,jy]=center(j);
       j.classList.add('on'); j.querySelector('b').innerHTML=`<bdi dir="rtl">${esc(c.show)}</bdi>`; snd('jewel', i);
-      R.burst(jx, jy, 46, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 340, 1.2); sc.style.setProperty('--charge', i+1); Y.hop(); if(i===3) Y.set('amazed');
+      R.burst(jx, jy, 46, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 340, 1.2); sc.style.setProperty('--charge', i+1); Y.hop(); if(i===3) Y.set('crown');
       if(i < 3){ after(350, armNext); return G.say(['Yes! Three more.','Two more. Strong reading!','One more, and the gate opens!'][i]); }
       G.pose(3); G.say('Well done, '+o.name+'! Open the gate!'); front.querySelectorAll('.kkcoins,.kkhelp').forEach(x=>x.classList.add('away'));
       after(1100, () => opened(false)); };
@@ -193,7 +226,7 @@ async function courtyard(o){
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}"><span>${esc(NAME[k][0])}</span><small>${esc(NAME[k][1])}</small></button>`).join('')}</nav>`);
   guide(front, 1, o.line, 'court');
-  buddy(front, 'salute', 'court');
+  buddy(front, 'wave', 'court');
   host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { const d=b.dataset.door; if(host.dataset.going) return;
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
     host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=sc.querySelector(`.kkdoor[data-door="${d}"]`), [l,t,w,h]=DOORS[d];
@@ -217,15 +250,17 @@ async function garden(o){
 
 /* Before the gate, at the front of the kingdom. Not signed in: welcome (o.signin, o.join). Signed in: his shield (o.boys, o.pick, o.add, o.grownups). */
 async function welcome(o){
+  await arrival();
   const {front} = await mount('gate', 'kk-gate-closed', 'Welcome to the Kriyah Kingdom'); const R=run;
   R.cam.z=1.18; R.cam.y=5; R.fly({z:1,y:0}, 3000, ease.out);
   guide(front, 1, 'Welcome to the Kriyah Kingdom! Every child here is royalty.');
-  buddy(front, 'salute');
+  buddy(front, 'wave');
   front.insertAdjacentHTML('beforeend', `<nav class="kkdock always kkfirst" aria-label="Come in"><button class="kkplaque first main" data-kk="signin"><span>Sign in</span><small>I have an account</small></button>
     <button class="kkplaque quiet small" data-kk="join"><span>New here? Bring a reader</span></button></nav>`);
   front.querySelectorAll('[data-kk]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { snd('tap'); close(); (b.dataset.kk==='join'?o.join:o.signin)(); }); });
 }
 async function readers(o){
+  await arrival();
   const {front} = await mount('gate', 'kk-gate-closed', 'Who is reading today?'); const R=run;
   R.cam.z=1.18; R.cam.y=5; R.fly({z:1,y:0}, 3000, ease.out);
   guide(front, 4, 'Who is reading today?');

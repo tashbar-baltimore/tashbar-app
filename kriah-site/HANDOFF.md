@@ -195,3 +195,17 @@ cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --pro
   - Voice Library counter (stats/library, rules + 8 rule checks): the panel on the grown-ups' readers page and a line in the Library room.
 - Checks: play-local 96 ok; play-cloud ok on the emulator (sign-up, mic, agreement, counter); rules 72 ok; play-pegs and play-trace ok. Tests use Chromium's fake microphone.
 - Open: HOS QUESTION about a lawyer reading the agreement. Next: the KRIAH-GATE-2 pictures when they arrive.
+
+## 2026-12-16 KRIAH-GATE-2 pictures in: the front door in layers
+- All 31 pictures checked against the order and in `art/` (originals and app copies, catalog rows filled, `kk2-*`). Their backgrounds were already clear. Edges cleaned and trimmed in code (`scratchpad g2proc.py`: union frame per character, so the poses never jump). Kept for later: `kk2-sparkles` (canvas sparkles are smoother). `kk-gate-open` is no longer used; the open gate is now real doors.
+- Built (gate.js `LAYERS`, site.css "KRIAH-GATE-2" block):
+  - Gate in 8 layers (sky, far hills, the doorway, a strip of the old gate picture as ground, wall, road, two flower banks). Each moves and zooms by its own depth.
+  - The doorway: the sunlit courtyard beyond and two wooden leaves that swing open in 3D, with light pouring through.
+  - Courtyard in 4 layers (sky, back, fountain, flower urns); the door buttons are unchanged.
+  - The arrival: once a visit (sessionStorage `kk:arrived`), a 2-second fly-down over the kingdom to the gate, then a bright flash into the gate.
+  - Real gold coins (with an edge while they spin) and real jewels (ruby, sapphire, emerald, topaz) in the gate's settings.
+  - The parchment scroll for the General's words; gold and blue plaques for the buttons.
+  - The General's new poses. Pose 1 talks: his mouth opens and shuts while the words appear.
+  - Yanky's new poses: wave instead of salute, and the crown with his kippah when the gate's last jewel lights.
+- Fixed on the way: on a phone with no microphone, the three-line help covered the coins; the coins now sit above it.
+- Checks: play-local 96 ok, play-cloud 29 ok (emulator), play-pegs and play-trace ok, art check ok (4,455 files). Looked at 1366x768 and 390x844: the arrival, the gate, a coin flying, the jewels, the doors swinging, who, the courtyard, the welcome.

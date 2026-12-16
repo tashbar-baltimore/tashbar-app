@@ -465,3 +465,50 @@ body.inkk{overflow:hidden}
 .voicelib .sumrow small{display:block}
 .libline{background:#fff4cc;color:#4a3300;border-radius:12px;padding:8px 14px;font-weight:700}
 .kkdock.kkfirst .kkplaque.quiet{background:#1c2340cc;border-color:#ffffff77;color:#fff}
+/* KRIAH-GATE-2: the scenes in layers, doors that swing, real gold and jewels (gate.js LAYERS) */
+.kkscene.layered{background:#9fd3ff}
+.kklayer{position:absolute;inset:0;background-size:100% 100%;transform-origin:50% 42%;will-change:transform;pointer-events:none}
+.kklayer.sky{inset:-12%}
+.kklayer.fore{inset:-3% -4% -6%;z-index:4}
+.kklayer.fountain{inset:auto;left:31.6%;top:49.5%;width:36.8%;height:40.6%;background-size:contain;background-repeat:no-repeat;background-position:50% 100%}
+.kkscene.court .kkdoor{z-index:5}.kkscene .kkjewel{z-index:5}.kkscene img.kkyanky{z-index:3}
+.kkdoorway{position:absolute;left:36.3%;top:29.2%;width:27%;height:53.2%;perspective:60em;transform-origin:50% 60%}
+.kkbeyond{position:absolute;inset:0;background-size:cover;background-position:50% 55%;filter:brightness(.75) saturate(.9);transition:filter 2.4s ease}
+.kkleaf{position:absolute;top:0;width:50%;height:100%;background-size:100% 100%;transition:transform 2.6s cubic-bezier(.55,0,.2,1),filter 2.6s;backface-visibility:visible}
+.kkleaf.l{left:0;transform-origin:0 50%}.kkleaf.r{right:0;transform-origin:100% 50%}
+.kkscene.opening .kkleaf.l{transform:rotateY(100deg);filter:brightness(.55)}
+.kkscene.opening .kkleaf.r{transform:rotateY(-100deg);filter:brightness(.55)}
+.kkscene.opening .kkbeyond{filter:brightness(1.25) saturate(1.1)}
+.kkscene.opening .kkdoorway::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,#fffbe6 0,#fff2c0aa 35%,transparent 75%);opacity:0;animation:kkpour 3s ease-out .4s forwards;pointer-events:none}
+@keyframes kkpour{40%{opacity:1}100%{opacity:.45}}
+/* the jewels: the real stones light in the gate's settings, ruby, sapphire, emerald, topaz */
+.kkjewel.on{background:url(art/kk2-jewels.webp) calc(var(--j) * 33.333%) 50%/400% 100% no-repeat;filter:drop-shadow(0 0 .6em #fff6c8) drop-shadow(0 0 1.4em #ffd34d)}
+.kkjewel.on b{color:#fff;text-shadow:0 0 .25em #000,0 0 .5em #000a}
+/* the coin: real gold, and on its flight it has a thick edge as it spins */
+.kkcoin .face{border:0;background:url(art/kk2-coin.webp) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 12px 14px #000a)}
+.kkcoin:hover .face{box-shadow:none;filter:drop-shadow(0 0 18px #ffe58a) drop-shadow(0 12px 14px #000a)}
+.kkcoin img{inset:19%;width:62%;height:62%}
+.kkfly{transform-style:preserve-3d}
+.kkfly .edge{position:absolute;left:44%;top:1%;width:12%;height:98%;background:url(art/kk2-coin-edge.webp) center/100% 100% no-repeat;transform:rotateY(90deg)}
+/* the General's words on a parchment scroll */
+.kkscroll{background:url(art/kk2-scroll.webp) center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;padding:4.5% 13% 5%;filter:drop-shadow(0 14px 22px #0009)}
+.kkscroll::before{display:none}
+.kkscroll p{text-align:center}
+/* the plaques: royal blue and gold, hanging on their rings */
+.kkplaque:not(.quiet){background:url(art/kk2-plaque-blue.webp) center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;padding:24px 34px 14px;min-height:74px;filter:drop-shadow(0 12px 16px #000a)}
+.kkplaque.first:not(.quiet){background-image:url(art/kk2-plaque-gold.webp);color:#3a2200;text-shadow:0 1px 0 #fff7}
+.kkplaque:not(.quiet):hover{box-shadow:none;filter:drop-shadow(0 0 22px #ffe58a) drop-shadow(0 12px 16px #000a)}
+.kkplaque.chosen:not(.quiet){box-shadow:none;filter:drop-shadow(0 0 34px #fff1b0)}
+/* the General and Yanky in their new frames; the mouth picture sits exactly on top and flips while he talks */
+.kkgen-wrap{aspect-ratio:987/1489;animation:kkbreathe 3.8s ease-in-out infinite;transform-origin:50% 100%}
+.kkgen{animation:none}.kkguide.talk .kkgen.on{animation:none}
+.kkguide.talk .kkgen-wrap{animation:kkbreathe 3.8s ease-in-out infinite,kktalk .5s ease-in-out 3}
+.kkgen.m{transition:none;z-index:1}
+.kkbuddy{aspect-ratio:831/1490}
+/* the arrival */
+.kkarrive{position:absolute;inset:0;overflow:hidden;background:#9fd3ff}
+.kkarrive i{position:absolute;inset:0;background-size:cover;background-position:50% 36%;transform-origin:50.4% 36%;will-change:transform}
+.kklayer.ground{clip-path:inset(80.5% 0 0 0)}   /* the ground in front of the gate, from the whole picture, under the road and the flowers */
+.kkscroll{min-width:min(380px,36vw);padding:1em 15% 1.5em}
+@media (max-width:760px){.kkscroll{min-width:0;padding:.8em 13% 1.1em}}
+@media (max-width:760px){.kkcoins{bottom:calc(2.2vh + 122px)}}   /* on a phone the help can take three lines: the coins sit above it */
