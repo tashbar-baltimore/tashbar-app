@@ -63,3 +63,11 @@ The 3 changes that matter most:
 1. K1 marks a short opening with no comma wrong ("Before Pesach the families ..."), but the fixed copies of C12, C17 and Z16 show "On Tuesday the press ran all night." as right. Keep K1's mistakes to clause openers and long openers, or add the comma to those fixed copies.
 2. WHY card: for a missing mark, don't strike out the word (it says the word was wrong); show a caret or gap where the mark goes.
 3. Put the story on the play screen: the case board's pins, a line from Reb Tzvi between documents, and the people pictures (GAME-E4-1).
+
+## Fixes for review 1 (3G2, session_0185JPkwjujQZgcuURgNaXNs, 2026-12-16)
+1. **One comma rule:** every document whose fixed copy opens with a short phrase now has the comma (M25, M211, M212, M225, C12, C17, C125, W12, Z10, Z16, Z120), in the note and the fixed copy alike, so the game never shows "On Tuesday the press ran all night." as right while K1 marks "Before Pesach the families ..." wrong. Keys unchanged (spot keys are word positions; type keys drop the comma).
+2. **WHY card:** the note strikes only what is wrong (hop~~e~~ing, ~~t~~uesday, clerk~~,~~); a missing mark gets a red caret where it goes (Pesach‸, isn‸t, ‸Where); a word mostly changed is struck whole (~~totally~~).
+3. **The case on the play screen:** a strip under the top bar: "📌 N of 7 clues" and the place; at 5, 10 and 15 lanterns a line from Reb Tzvi; in a chapter test, "N of 9 to crack the clue". The people pictures still wait on GAME-E4-1 (HOS QUESTION above).
+- Small: A222 is now "The four horses' barn"; F118 is now "The council requests a reply by Friday." (plainly formal).
+- **Bug found by the test (it failed before these fixes too):** a missed document's "new one of the same rule" could be a document already later in the run, so he saw it twice. The re-ask now picks only a document the run does not hold.
+- The bank now differs from 1.0's GCF_BANK in these 13 documents (2.0 only).

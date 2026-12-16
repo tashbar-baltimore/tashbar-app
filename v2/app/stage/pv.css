@@ -351,3 +351,7 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 @media (max-width:600px){.mcol{font-size:32px}.mrow span{width:36px}}
 .mrow{min-height:1.25em}.mrow.mcar{min-height:28px}
 #w>.arun{text-align:center;font:800 26px system-ui,sans-serif;margin:6px 0}
+/* kind area2: the 2 x 2 area model */
+.a2top{display:flex;gap:4px;font-weight:800;color:#3550a0}.a2top span{width:44px;flex:none}.a2top small{text-align:center;font-size:18px}
+.a2 .arow{margin-top:4px}
+.a2 .aside{width:44px;flex:none;text-align:center}.a2top small{display:block;flex-basis:0;flex-grow:1}.a2top small.big3{flex-grow:3}.a2 .abox{flex-basis:0 !important}

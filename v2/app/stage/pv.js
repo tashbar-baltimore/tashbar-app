@@ -1029,6 +1029,32 @@
       };
       drawM(); return;
     }
+    if (it.kind === 'area2') {   /* THE AREA MODEL, 2 digits × 2 digits (Grade 4): it.a and it.b split into tens and ones; a 2 × 2 grid of four parts. He writes each part's
+         product (tens × tens first), then adds the four. it._steps = the four products and the total. */
+      var ga = [Math.floor(it.a / 10) * 10, it.a % 10].filter(function (x) { return x; }), gb = [Math.floor(it.b / 10) * 10, it.b % 10].filter(function (x) { return x; }), gp = [], gv = [], gi = 0, gbuf = '', gbad = false;
+      gb.forEach(function (y) { ga.forEach(function (x) { gp.push([x, y]); }); });
+      it._steps = gp.map(function (p) { return String(p[0] * p[1]); }).concat([String(it.a * it.b)]);
+      PV.show(sc, head + STAGE.say(it.say || ('Multiply ' + it.a + ' × ' + it.b + ' in four parts.')) + (it.show || '') + '<div id="w"></div>');
+      var drawG = function () {
+        var h = '<div class="areaw a2">';
+        gb.forEach(function (y, r) { h += '<div class="arow"><span class="aside">' + y + '</span>' + ga.map(function (x, c) { var k = r * ga.length + c;
+          return '<div class="abox' + (k === gi ? ' cur' : '') + '" style="flex:' + (x >= 10 ? 3 : 1) + ';min-height:' + (y >= 10 ? 70 : 44) + 'px"><small>' + x + ' × ' + y + '</small><b>' + (gv[k] != null ? PV.fmt(gv[k]) : k === gi ? (gbuf || '?') : '') + '</b></div>'; }).join('') + '</div>'; });
+        var last = gi >= gp.length;
+        h += '<div class="arun">' + (last ? gv.map(PV.fmt).join(' + ') + ' = <b class="tot">' + (gbuf || '?') + '</b>' : gp[gi][0] + ' × ' + gp[gi][1] + ' = <b class="tot">' + (gbuf || '?') + '</b>') + '</div>';
+        h += '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">' + (last ? 'Check' : 'Write') + '</button></div></div>';
+        $('#w').innerHTML = h;
+        $$('[data-k]', $('#w')).forEach(function (bt) { bt.onclick = function () { var kk = bt.dataset.k;
+          if (kk === 'del') { gbuf = gbuf.slice(0, -1); drawG(); return; }
+          if (kk !== 'ck') { if (gbuf.length < 5) gbuf = (gbuf === '0' ? '' : gbuf) + kk; drawG(); return; }
+          if (!gbuf) { PV.info('Type a number first.'); return; }
+          var want = it._steps[gi], wh = gi < gp.length ? gp[gi][0] + ' × ' + gp[gi][1] + ' = ' + PV.fmt(+want) + '.' : 'Add the four parts: ' + gv.map(PV.fmt).join(' + ') + ' = ' + PV.fmt(+want) + '.';
+          if (gbuf !== want && !quiet) { finish(false, +gbuf, bt, wh); return; }
+          if (gbuf !== want) gbad = true;
+          if (gi < gp.length) { gv[gi] = +want; gbuf = ''; gi++; STAGE.tone([[560 + 50 * gi, .05, .08, 'sine']]); drawG(); return; }
+          finish(!gbad && +gbuf === it.n, +gbuf, bt, it.why || wh); }; });
+      };
+      drawG(); return;
+    }
     if (it.kind === 'area') {   /* the area model (multiply by 1 digit, Grades 3-4): the number splits into its places; he writes each part's product, then adds the parts. it.a, it.b (1 digit) */
       var ap = String(it.a).split('').map(function (d, i2, arr) { return +d * Math.pow(10, arr.length - 1 - i2); }).filter(function (x) { return x; }), av = [], ai2 = 0, abuf = '', abad = false;
       it._steps = ap.map(function (x) { return String(x * it.b); }).concat([String(it.a * it.b)]);

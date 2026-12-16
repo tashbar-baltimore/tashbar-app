@@ -87,14 +87,19 @@ function start(id, boss) {
   R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now() };
   S.mount({ grower: { label: boss ? 'Crack the clue' : 'Lanterns lit', slots: n }, key: 'case' });
   W.setChapter(ch); W.light(0); W.shot('walk');
-  ui.innerHTML = '<div class="cf-run"><div id="hud"></div><div class="cf-desk" id="desk"></div><div class="cf-why" id="why" hidden></div></div>';
-  hud();
+  ui.innerHTML = '<div class="cf-run"><div id="hud"></div><div class="cf-case" id="case"></div><div class="cf-desk" id="desk"></div><div class="cf-why" id="why" hidden></div></div>';
+  hud(); caseStrip();
   const st = H.STORY[ch], lines = boss ? [st[0] + ': crack the clue!', 'Notes from every lesson here. Get ' + BOSS_PASS + ' of ' + BOSS + ' right.'] : [st[0] + '. ' + st[1], 'Today: ' + stop(B.level(id).name)];
   if (FROM === true) { FROM = 'on'; lines.unshift('You learned it in the lesson. Now use it on the case!'); }
   $('#desk').innerHTML = '<div class="cf-intro">' + bubble(lines) + '</div>';
   S.speak(lines.join(' ')); W.talk();
   const run = R; setTimeout(() => { if (R === run) next(); }, 3000);
 }
+/* the case stays on screen while he reads: the clues pinned so far, the place, and now and then a word from Reb Tzvi (CASE-1 review) */
+const TZVI = ['Good eye! The street is brighter now.', 'Ten lanterns! The clue is close.', 'Fifteen! One more push.'];
+function caseStrip(line) { const c = $('#case'); if (!c || !R) return; const n = B.chapters.filter(x => chDone(x.id)).length;
+  c.innerHTML = '<span class="cf-pins">📌 ' + n + ' of ' + B.chapters.length + ' clues</span><span class="cf-pins">' + esc(H.STORY[R.ch][0]) + '</span>' +
+    (line ? '<span class="cf-tzvi"><b>Reb Tzvi:</b> ' + esc(line) + '</span>' : ''); }
 function hud() { const h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } }
 
 function next() {
@@ -179,6 +184,8 @@ function send(val, el) {
 }
 function right(it, el) {
   if (!it.again) R.right++;
+  if (!it.again && !R.boss && R.right % 5 === 0 && R.right < RUN) { caseStrip(TZVI[R.right / 5 - 1]); W.talk(); }
+  else if (!it.again && R.boss) caseStrip(R.right + ' of ' + BOSS_PASS + ' to crack the clue.');
   R.streak++; R.best = Math.max(R.best, R.streak); P.docs++;
   const rv = B.reveal(it.lv, it.i);
   if (rv.at != null && rv.at >= 0 && typeof rv.fixed === 'string') { const w = document.querySelector('.cf-w[data-i="' + rv.at + '"]'); if (w) { w.textContent = words(rv.fixed)[rv.at]; w.classList.add('fixed'); } }
@@ -190,14 +197,23 @@ function right(it, el) {
 function miss(it, el) {
   if (!it.again) { P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
   R.streak = 0; S.wrong(el); W.flicker(); setTimeout(hud, 160);
-  if (!it.again) { const n = B.level(it.lv).count; let j = it.i; for (let t = 0; t < 10 && j === it.i; t++) j = Math.floor(Math.random() * n);   /* at most two more: the same document soon, then a new one of the same rule */
+  if (!it.again) { const n = B.level(it.lv).count, inRun = new Set(R.q.map(x => x.lv + ':' + x.i).concat(R.again.map(a => a.it.lv + ':' + a.it.i)));   /* at most two more: the same document soon, then a new one of the same rule, never one this run already holds */
+    const free = []; for (let x = 0; x < n; x++) if (x !== it.i && !inRun.has(it.lv + ':' + x)) free.push(x); const j = free.length ? free[Math.floor(Math.random() * free.length)] : it.i;
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
   const rv = B.reveal(it.lv, it.i), h = H.howTo(it.lv), w = $('#why'); w.hidden = false;
+  /* the note's wrong word: strike only what is wrong; a missing mark (comma, apostrophe, talking mark) gets a red caret where it goes,
+     so a right word is never struck out (CASE-1 review). A word mostly changed (totally -> completely) is struck whole. */
+  const miss = (x, y) => { let p = 0; while (p < x.length && p < y.length && x[p] === y[p]) p++;
+    let q = 0; while (q < x.length - p && q < y.length - p && x[x.length - 1 - q] === y[y.length - 1 - q]) q++;
+    const mid = x.slice(p, x.length - q);
+    if (!mid) return esc(x.slice(0, p)) + '<span class="caret" aria-label="a mark is missing here">‸</span>' + esc(x.slice(p));
+    if (mid.length * 2 > x.length) return '<s>' + esc(x) + '</s>';
+    return esc(x.slice(0, p)) + '<s>' + esc(mid) + '</s>' + esc(x.slice(x.length - q)); };
   let pic = '';
   if (rv.kind === 'order') pic = '<ol class="cf-sealed">' + rv.fixed.map(p => '<li>' + esc(p) + '</li>').join('') + '</ol>';
   else if (rv.kind === 'pick') pic = '<p class="cf-line">' + esc(rv.shown).replace(/_{2,}/, '<b class="lit">' + esc(rv.right) + '</b>') + (/_{2,}/.test(rv.shown) ? '' : ' → <b class="lit">' + esc(rv.right) + '</b>') + '</p>';
   else if (rv.shown === rv.fixed) pic = '<p class="cf-line"><small>The note: no mistake</small>' + esc(rv.shown) + '</p>';
-  else { const a = words(rv.shown), b = words(rv.fixed); pic = '<p class="cf-line"><small>The note</small>' + a.map((x, i) => x !== b[i] ? '<s>' + esc(x) + '</s>' : esc(x)).join(' ') + '</p>' +
+  else { const a = words(rv.shown), b = words(rv.fixed); pic = '<p class="cf-line"><small>The note</small>' + a.map((x, i) => x !== b[i] ? miss(x, b[i]) : esc(x)).join(' ') + '</p>' +
     '<p class="cf-line"><small>Fixed</small>' + b.map((x, i) => x !== a[i] ? '<b class="lit">' + esc(x) + '</b>' : esc(x)).join(' ') + '</p>'; }
   const head = rv.kind === 'spot' && rv.right === 'ok' ? 'This one was clean!' : 'Not quite.';
   w.innerHTML = '<h3>' + head + '</h3>' + pic + '<p class="cf-because">' + esc(rv.why) + '</p><p class="cf-rem"><b>Remember:</b> ' + esc(h.steps.join(' ')) + '</p>' + go('Got it', 'gotit');

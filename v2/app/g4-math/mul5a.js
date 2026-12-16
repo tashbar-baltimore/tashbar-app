@@ -38,8 +38,8 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Buses to the siyum', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Which fact helps with 30 × 40?', show: B('30 × 40'), opts: ['30 + 40', '3 × 4', '4 + 30'], right: 1, n: '3 × 4',
-      why: '30 × 40 is 3 × 4 = 12, with tens times tens: <b>1,200</b>.', pay: '3 × 4 = 12!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Which is the same as 30 × 40?', show: B('30 × 40'), opts: ['3 × 4 × 10', '3 × 4 × 100', '3 × 40'], right: 1, n: '3 × 4 × 100',
+      why: '30 is 3 tens. 40 is 4 tens. Tens times tens is hundreds: <b>3 × 4 × 100 = 1,200</b>.', pay: '1,200 boys!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 160, say: 'Warm-up! What is 4 × 40?', show: Q('4 × 40 = ?'), why: '4 × 4 = 16. 16 tens = <b>160</b>.', pay: '160!' }, 'learn', PV.go);
@@ -99,5 +99,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'The fact, then <em>count the zeros</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your bus orders', home: 'ask your family: 20 boys bring 30 cards each. How many cards?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-mul5a', skill: 'I can multiply by tens and hundreds, like 30 × 40.', builds: 'Grade 3 times tens (3 × 40 = 12 tens), and Grade 4 multiply by 1 digit', grower: { label: 'Boys on buses', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-mul5a', skill: 'I can multiply by tens and hundreds, like 30 × 40.', builds: 'g3-math times5 (times tens, 3 × 40) and g4-math mul5b (multiply by 1 digit)', grower: { label: 'Boys on buses', slots: 40 }, screens: S }); });
 })();
