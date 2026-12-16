@@ -178,23 +178,29 @@
         svg.appendChild(r); })(k);
       $('#actok').onclick = function () { if (v == null) { PV.info('Tap a line on the graph.'); return; } done(v, $('#actok')); }; }
   };
-  PV.pad = function (host, onCheck, max) {
-    var d = ''; max = max || 4;
+  /* o.neg: a minus key (Level 6 integers: it turns the sign on and off); o.dec: a point key (Level 6 decimals). Both off unless a lesson asks. */
+  PV.signed = function (n) { return n < 0 ? '−' + (-n) : String(n); };
+  PV.pad = function (host, onCheck, max, o) {
+    var d = '', neg = false; max = max || 4; o = o || {};
     var draw = function () {
-      host.innerHTML = '<div class="chartwrap"><div class="padbox' + (d.length > 7 ? ' long' : '') + '">' + (d ? (max > 4 ? PV.fmt(d) : d) : '&nbsp;') + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button data-k="' + k + '">' + k + '</button>'; }).join('') +
+      var shown = d ? (max > 4 && d.indexOf('.') < 0 ? PV.fmt(d) : d) : '';
+      host.innerHTML = '<div class="chartwrap"><div class="padbox' + (d.length > 7 ? ' long' : '') + '">' + ((neg ? '−' : '') + shown || '&nbsp;') + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button data-k="' + k + '">' + k + '</button>'; }).join('') +
+        (o.neg ? '<button data-k="neg" aria-label="minus sign">−</button>' : '') + (o.dec ? '<button data-k="dot" aria-label="decimal point">.</button>' : '') +
         '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">Check</button></div></div>';
       $$('[data-k]', host).forEach(function (b) { b.onclick = function () { var k = b.dataset.k;
-        if (k === 'del') { d = d.slice(0, -1); draw(); return; }
-        if (k === 'ck') { if (!d) { PV.info('Type a number first.'); return; } onCheck(+d, b); return; }
-        if (d.length < max) { d = (d === '0' ? '' : d) + k; draw(); } }; });
+        if (k === 'del') { if (d) d = d.slice(0, -1); else neg = false; draw(); return; }
+        if (k === 'neg') { neg = !neg; draw(); return; }
+        if (k === 'dot') { if (d.indexOf('.') < 0 && d.length < max) { d = (d || '0') + '.'; draw(); } return; }
+        if (k === 'ck') { if (!d || d === '.') { PV.info('Type a number first.'); return; } var v = +d; onCheck(neg ? -v : v, b); return; }
+        if (d.replace('.', '').length < max) { d = (d === '0' ? '' : d) + k; draw(); } }; });
     };
     draw();
   };
 
   /* EXPRESSIONS (kind expr): PV.X(o, a, b, p) makes a part (p = in ( )); PV.xval works it out; PV.xtxt writes it as text */
   PV.X = function (o, a, b, p) { return { o: o, a: a, b: b, p: p === 2 ? 2 : !!p }; };   /* p: true = ( ), 2 = [ ] (Grade 5 brackets) */
-  PV.xval = function (t) { if (typeof t !== 'object') return t; var a = PV.xval(t.a), b = PV.xval(t.b); return t.o === '+' ? a + b : t.o === '−' ? a - b : t.o === '×' ? a * b : a / b; };
-  PV.xtxt = function (t) { if (typeof t !== 'object') return PV.fmt(t); var s = PV.xtxt(t.a) + ' ' + t.o + ' ' + PV.xtxt(t.b); return t.p ? (t.p === 2 ? '[' + s + ']' : '(' + s + ')') : s; };
+  PV.xval = function (t) { if (typeof t !== 'object') return t; var a = PV.xval(t.a), b = PV.xval(t.b); return t.o === '+' ? a + b : t.o === '−' ? a - b : t.o === '×' ? a * b : t.o === '^' ? Math.pow(a, b) : a / b; };
+  PV.xtxt = function (t) { if (typeof t !== 'object') return t < 0 ? '(' + PV.signed(t) + ')' : PV.fmt(t); var s = t.o === '^' ? PV.xtxt(t.a) + '<sup>' + PV.xtxt(t.b) + '</sup>' : PV.xtxt(t.a) + ' ' + t.o + ' ' + PV.xtxt(t.b); return t.p ? (t.p === 2 ? '[' + s + ']' : '(' + s + ')') : s; };
   /* the "why" for a miss: name the place that slipped, in one short line */
   PV.whyNum = function (n, got) {
     if (n === got) return '';
@@ -893,7 +899,15 @@
       $('#dtk').onclick = function () { var bad = false; dp.forEach(function (p, i) { if (PV.line3(dp[(i + dp.length - 1) % dp.length], p, dp[(i + 1) % dp.length])) bad = true; });
         var m = dp.length, cross = false; for (var i = 0; i < m; i++) for (var j = i + 2; j < m; j++) { if (i === 0 && j === m - 1) continue; if (PV.xseg(dp[i], dp[(i + 1) % m], dp[j], dp[(j + 1) % m])) cross = true; }
         if (cross && !bad) { finish(false, m, $('#dtk'), 'The sides cross. Go around the edge. Try again.'); return; }
-        var ok = dp.length === it.n && !bad; finish(ok, dp.length, $('#dtk'), bad && dp.length >= 3 ? 'Three dots in a line make one side. Try again.' : it.why); };
+        var ok = dp.length === it.n && !bad;
+        /* it.shape (g1-math shp, review g1-math-f-2l): 'rect' = 4 corners like the corner of a page; 'sq' = that and 4 sides the same length (a turned square counts) */
+        if (ok && dp.length === 4 && (it.shape === 'rect' || it.shape === 'sq')) {
+          var ed = dp.map(function (p, i) { var q = dp[(i + 1) % 4]; return [q[0] - p[0], q[1] - p[1]]; });
+          var rt = ed.every(function (e, i) { var f = ed[(i + 1) % 4]; return e[0] * f[0] + e[1] * f[1] === 0; });
+          var ln = ed.map(function (e) { return e[0] * e[0] + e[1] * e[1]; });
+          ok = rt && (it.shape === 'rect' || ln.every(function (l) { return l === ln[0]; }));
+        }
+        finish(ok, dp.length, $('#dtk'), bad && dp.length >= 3 ? 'Three dots in a line make one side. Try again.' : it.why); };
       drawD(); return;
     }
     if (it.kind === 'shade') {   /* tap parts to shade them; Check */
@@ -1082,8 +1096,9 @@
         for (var g = 0; g < 20 && typeof t === 'object'; g++) { var p = first(t, 'r'), u = xget(t, p), v = PV.xval(u); out.push([p, String(v)]);
           if (p === 'r') t = v; else xget(t, p.slice(0, -1))[p.slice(-1)] = v; } return out; };
       it._steps = xseq();
-      var xr = function (t, p) { if (typeof t !== 'object') return '<span class="xn">' + PV.fmt(t) + '</span>';
-        var on = xsel === p, inner = xr(t.a, p + 'a') + '<button class="xo' + (on ? ' on' : '') + '" data-xo="' + p + '">' + t.o + '</button>' + xr(t.b, p + 'b');
+      var xr = function (t, p) { if (typeof t !== 'object') return '<span class="xn">' + (t < 0 ? PV.signed(t) : PV.fmt(t)) + '</span>';
+        var on = xsel === p, inner = t.o === '^' && typeof t.b === 'number' ? xr(t.a, p + 'a') + '<button class="xo xpow' + (on ? ' on' : '') + '" data-xo="' + p + '" aria-label="to the power of ' + t.b + '">' + t.b + '</button>'
+          : xr(t.a, p + 'a') + '<button class="xo' + (on ? ' on' : '') + '" data-xo="' + p + '">' + t.o + '</button>' + xr(t.b, p + 'b');
         return '<span class="xg' + (on ? ' on' : '') + '">' + (t.p ? '<span class="xp">' + (t.p === 2 ? '[' : '(') + '</span>' : '') + inner + (t.p ? '<span class="xp">' + (t.p === 2 ? ']' : ')') + '</span>' : '') + '</span>'; };
       PV.show(sc, head + STAGE.say(it.say || 'Work it out, one part at a time.') + (it.show || '') + '<div class="xexp" id="xe"></div><div class="runline" id="rl"></div><div id="w"></div>');
       var drawX = function () {
@@ -1094,9 +1109,9 @@
           if (!xok(u)) { finish(false, 'sign ' + u.o, b, it.whyFirst || ('Do the part in ( ) first. With no ( ), go from left to right. ' + (it.why || ''))); return; }
           STAGE.tone([[620, .05, .08, 'sine']]); xsel = p; drawX();
           PV.pad($('#w'), function (val, el) { var want = PV.xval(u), last = xsel === 'r';
-            if (val !== want) { if (!quiet) { finish(false, val, el, PV.fmt(u.a) + ' ' + u.o + ' ' + PV.fmt(u.b) + ' = ' + PV.fmt(want) + '. ' + (it.why || '')); return; } xbad = true; }
+            if (val !== want) { if (!quiet) { finish(false, val, el, (u.o === '^' ? PV.signed(u.a) + '<sup>' + u.b + '</sup>' : PV.signed(u.a) + ' ' + u.o + ' ' + PV.signed(u.b)) + ' = ' + PV.signed(want) + '. ' + (it.why || '')); return; } xbad = true; }
             if (last) { finish(!xbad && val === it.n, val, el, it.why); return; }
-            xget(xt, xsel.slice(0, -1))[xsel.slice(-1)] = want; xsel = null; STAGE.tone([[700, .05, .08, 'sine']]); drawX(); }, 6); }; });
+            xget(xt, xsel.slice(0, -1))[xsel.slice(-1)] = want; xsel = null; STAGE.tone([[700, .05, .08, 'sine']]); drawX(); }, 6, { neg: it.neg }); }; });
       };
       drawX(); return;
     }
@@ -1331,7 +1346,7 @@
       PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div>' + (it.show || '') + '</div><div id="w"></div></div>');
       /* outside the check, answer by acting on the picture (tap the rows, the clock, the graph) instead of the keypad */
       if (it.act && !quiet && PV.act[it.act]) { PV.act[it.act](it, $('#w'), function (val, el) { finish(val === it.n, val, el, it.why || ('It is <b>' + it.n + '</b>.')); }); return; }
-      PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why || ('It is <b>' + it.n + '</b>.')); }, it.max);
+      PV.pad($('#w'), function (val, el) { finish(Math.abs(val - it.n) < 1e-9, val, el, it.why || ('It is <b>' + PV.signed(it.n) + '</b>.')); }, it.max, { neg: it.neg, dec: it.dec });
       return;
     }
     if (it.kind === 'digits') {   /* tap the digit that is worth it.worth */

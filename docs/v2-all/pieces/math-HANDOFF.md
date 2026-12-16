@@ -57,3 +57,7 @@ Done: MATH-G7 passed (all nine Pass 4); statuses, board, all page, CHANGES lines
 
 ## 2026-12-16 20:26 UTC: seat released (PROMPT-V5)
 session_01BjE2DdVDf7Ezn57MGSHEJY moved to REV4. The next 2L session starts at "MATH-G8 fixed, MATH-G8-FIX asked" above.
+
+## 2L again (session_01BjE2DdVDf7Ezn57MGSHEJY, 2026-12-16 23:20 UTC): Level 6 batch 1
+- Engine done: PV.pad(host, onCheck, max, o): o.neg adds a minus key, o.dec a point key (off unless a pad item sets it.neg / it.dec); the pad kind compares with a 1e-9 tolerance and says negatives with a real minus (PV.signed). The expr kind takes '^' (PV.X('^', 3, 2)): the exponent is a raised button he taps; it.neg gives its keypad a minus key. Regression: ord6, expr5, add1, coins 4 OK.
+- NEXT (exact): write v2/app/g6-math/exp7.js + exp7.html from the design in math.md (ord6.js as template, 3 levels of 6 = 18), register it in program.json (plan /g6-math/exp7.html is set), play it, then prop7, gcf7, int7a, int7b; section 4 checks; ask review as MATH-L6-A.

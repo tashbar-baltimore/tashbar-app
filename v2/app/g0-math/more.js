@@ -41,7 +41,7 @@
     var it = boxes(true); it.pay = 'That box has the most!'; PV.ask(sc, it, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 15, max: 2, say: 'Warm-up! What comes after 14?', show: BG('14, ?'), short: 'after 14', why: 'After 14 comes <b>15</b>.' }, 'learn', PV.go); } });
+    PV.ask(sc, { kind: 'pad', n: 15, max: 2, say: 'Warm-up! What comes right after 14?', show: BG('14, ?'), short: 'after 14', why: 'After 14 comes <b>15</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 12, max: 2, say: 'Warm-up! What number is missing?', show: BG('11, ?, 13'), short: 'gap 11 13', why: '11, <b>12</b>, 13.' }, 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: later is more', run: function (sc) {
@@ -86,7 +86,7 @@
     var n = R(11, 19), m = R(11, 18), g = R(11, 18);
     G4.mixed(sc, [
       (function () { var it = G1M.count(n, 'How many?', '10 and ' + (n - 10) + ' more make <b>' + n + '</b>.'); it.cells = 20; return it; })(),
-      { kind: 'pad', n: m + 1, max: 2, say: 'What comes after ' + m + '?', show: BG(m + ', ?'), short: 'after ' + m, why: 'After ' + m + ' comes <b>' + (m + 1) + '</b>.' },
+      { kind: 'pad', n: m + 1, max: 2, say: 'What comes right after ' + m + '?', show: BG(m + ', ?'), short: 'after ' + m, why: 'After ' + m + ' comes <b>' + (m + 1) + '</b>.' },
       { kind: 'pad', n: g + 1, max: 2, say: 'What number is missing?', show: BG(g + ', ?, ' + (g + 2)), short: 'gap ' + g, why: g + ', <b>' + (g + 1) + '</b>, ' + (g + 2) + '.' },
       I.b()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);

@@ -2,7 +2,7 @@
    I can name a shape by its sides and corners. Builds on Lesson 3 (count and color to 20).
    Story: building the sukkah; the boys find triangles, squares and rectangles in the walls, the mats and the frames.
    Models: the shape itself (trace: tap each side or corner to count it; shapes: tap the one that fits; dots: make a shape on a dot grid).
-   The mistake taught head-on: a turned or skinny triangle is still a triangle (colour, size and turning do not change a shape; sides and corners do).
+   The mistake taught head-on: a turned or skinny triangle is still a triangle (color, size and turning do not change a shape; sides and corners do).
    Big moment: five sukkah decorations built on dots. Shared pieces: g4.js, g1m.js. */
 (function () {
   var R = G1M.rnd, SHP = PV.SHP;
@@ -28,6 +28,18 @@
     return { kind: 'shapes', opts: o, right: o.indexOf(k), say: bySides ? 'Tap the shape with <em>' + n + ' sides</em>.' : 'Tap the <em>' + K[k][1] + '</em>.', short: 'find ' + K[k][1],
       why: 'A ' + K[k][1] + ' has <b>' + n + ' sides</b> and ' + n + ' corners. Count them.' }; };
   var dots = function (n, say) { return { kind: 'dots', n: n, ans: ANS[n], say: say || 'Make a shape with <em>' + n + ' corners</em>.', short: 'make ' + n + ' corners', why: 'Tap exactly <b>' + n + ' dots</b>, not three in a line.' }; };
+  /* a square or a rectangle on dots: the stage checks the corners (like a page) and, for a square, 4 sides the same (review g1-math-f-2l: a 3-by-2 shape was taken as 'a square') */
+  var SQ = [[1, 0], [3, 0], [3, 2], [1, 2]];
+  var dshape = function (k, say) { var it = dots(4, say); it.shape = k;
+    if (k === 'sq') { it.ans = SQ; it.why = 'A <b>square</b>: 4 sides, all the same length. Each corner is like the corner of a page.'; }
+    else it.why = 'A <b>rectangle</b>: 4 sides. Each corner is like the corner of a page.';
+    return it; };
+  /* a still dot grid for teach (the same look as the dots kind): pts joined, dots on the shape red, a dot in a line gold */
+  var DOTS = function (pts, mid) { var h = '<svg class="dotgrid" viewBox="-10 -10 240 160" style="width:100%;height:auto">';
+    if (pts.length > 1) h += '<polygon points="' + pts.map(function (p) { return p[0] * 40 + ',' + p[1] * 40; }).join(' ') + '" fill="rgba(224,160,48,.35)" stroke="#3a2510" stroke-width="3" stroke-linejoin="round"/>';
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 6; c++) { var on = pts.some(function (p) { return p[0] === c && p[1] === r; }), m = mid && mid[0] === c && mid[1] === r;
+      h += '<circle cx="' + c * 40 + '" cy="' + r * 40 + '" r="' + (m ? 11 : on ? 9 : 5) + '" fill="' + (m ? '#f0b429' : on ? '#e0452b' : '#6b5a48') + '"/>'; }
+    return '<div class="partbox" style="max-width:260px;margin:0 auto">' + h + '</svg></div>'; };
   var name = function (k) { var n = K[k][0], opts = [K[k][1]], all = ['triangle', 'square', 'rectangle', 'pentagon', 'hexagon'].filter(function (x) { return x !== K[k][1] && !(K[k][1] === 'square' && x === 'rectangle'); }).sort(function () { return Math.random() - .5; });
     opts.push(all[0], all[1]);
     return G4.shuf({ kind: 'pick', say: 'What shape is it?', show: BIG(k), opts: opts, right: 0, n: K[k][1], short: 'name ' + K[k][1], why: 'Count: ' + n + ' sides, ' + n + ' corners. It is a <b>' + K[k][1] + '</b>.' }); };
@@ -60,11 +72,16 @@
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: four sides', run: function (sc) {
     G4.worked(sc, 'Two shapes with <em>4 sides</em>.', [ROW(['sq']), ROW(['sq', 'rect'])],
-      ['A square: 4 sides, all the same length.', 'A rectangle: 4 sides, two long and two short.'], 'Both have 4 sides and 4 square corners.');
+      ['A square: 4 sides, all the same length.', 'A rectangle: 4 sides, two long and two short.'], 'Both have 4 sides. Each corner is like the corner of a page.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: still a triangle', run: function (sc) {
     G4.worked(sc, 'Turn it. Is it <em>still</em> a triangle?', [ROW(['tri']), ROW(['tri', 'tri2']), ROW(['tri', 'tri2', 'tri3'])],
-      ['A triangle that points up.', 'Turned: still 3 sides, 3 corners.', 'Skinny: still 3 sides, 3 corners.'], 'Turning, size and colour do not change a shape.');
+      ['A triangle that points up.', 'Turned: still 3 sides, 3 corners.', 'Skinny: still 3 sides, 3 corners.'], 'Turning, size and color do not change a shape.');
+  } });
+  /* the dot grid before he first uses it in we4 (review g1-math-f-2l, point 3) */
+  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: shapes on dots', run: function (sc) {
+    G4.worked(sc, 'Make a shape on <em>dots</em>.', [DOTS([[0, 0], [3, 0], [1, 2]]) + G1M.big('3 dots, 3 corners'), DOTS([[0, 0], [2, 0], [4, 0], [2, 2]], [2, 0]) + G1M.big('Still 3 corners'), DOTS([[1, 0], [3, 0], [3, 2], [1, 2]]) + G1M.big('4 dots, 4 corners')],
+      ['Tap one dot for each corner. Then Check.', 'Three dots in a line make one side. The middle dot is not a corner.', 'A square: 4 sides, all the same length.'], 'One dot for each corner. Dots in a line make one side.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap each corner once.', false];
     var it = trace('hex', 'corner'); it.pay = '6 corners! A hexagon.'; PV.ask(sc, it, 'learn', PV.go); } });
@@ -77,10 +94,10 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap 3 dots, not in a line.', true]; PV.ask(sc, dots(3), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five decorations for the sukkah, made on dots */
-  var ORD = [[3, 'a triangle flag'], [4, 'a square picture'], [6, 'a hexagon star box'], [4, 'a rectangle sign'], [5, 'a pentagon lantern']], oi = 0;
+  var ORD = [[3, 'a triangle flag'], [4, 'a square picture', 'sq'], [6, 'a hexagon star box'], [4, 'a rectangle sign', 'rect'], [5, 'a pentagon lantern']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Decorations', run: function bigRun(sc) {
     var o = ORD[oi], hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Five decorations. Make each shape.'); window.__big = { ask: true }; STAGE.item();
-    var it = dots(o[0], (oi + 1) + ': make ' + o[1] + ', ' + o[0] + ' corners.'); it.pay = o[0] + ' corners. Hang it up!';
+    var txt = (oi + 1) + ': make ' + o[1] + ', ' + o[0] + ' corners.', it = o[2] ? dshape(o[2], txt) : dots(o[0], txt); it.pay = o[0] + ' corners. Hang it up!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Decoration ' + (oi + 1), slip: o[1] }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
