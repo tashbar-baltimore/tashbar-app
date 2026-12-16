@@ -41,17 +41,15 @@ What the HoS asked (2026-12-16): "A small button for someone new. A parent, a te
 - HoS: "just say by signing up, you're agreeing ... It should always be recording ... It's not linked ever ... to one kid." No lawyer, no parent-only rule.
 
 ## Making sure the microphone is on, every day
-- **His voice lights the gate.** The General says the four letters. The boy says each one aloud, and a coin glows only when the microphone hears him. So every day starts with a microphone check that he never notices.
-- **If the microphone hears nothing,** the General says: "I can't hear you! Ask your grown-up to turn on the microphone." One tap fixes it, or the picture shows where to tap.
+- **The gate opens with his name** (HoS 2026-12-16: "Just put in your code is easier. There's reading once the thing starts."). He taps his name on the gate, or it opens by itself when he picked his name on the readers' gate.
+- **The microphone is checked when today's lesson starts.** On a signed-in copy, the lesson asks for the microphone before the first card; if it is off, the same "turn on the microphone" screen shows. One tap fixes it.
 - **While he reads,** a small glowing microphone in the corner pulses with his voice. You can see that it is on and that it hears him. It replaces the red dot.
 - **If the microphone goes off in the middle,** practice stops and shows the same message. (Today it just goes silent.)
 
 ## Everyone starts at Alef
-- Every new boy starts at the very first step. There is no choosing a level, whatever anyone says about where he is up to.
-- The checkup still comes first, but now it only sets his pace.
-  - A step he truly knows goes by fast: one short round with every answer right and quick, and the next door opens.
-  - A gap from the beginning shows up, because he has to read every step.
-- A boy who knows a lot finishes the Alef-Beis in a few days. A boy with a hole is caught exactly where it is.
+- Every new boy starts at the very first lesson of the course (COURSE-PLAN.md): the Garden of Sounds, then Kometz with Mem and Shin.
+- A lesson he truly knows goes by fast: the check is 4 of 5 right on the first try, and the next lesson opens.
+- The old checkup is now in the grown-ups' screen only. (Later: a strong checkup may let him skip whole lands.)
 - A bonus: every boy reads every letter aloud, so the library gets every sound from every boy.
 
 ## How you know it's growing: the Voice Library

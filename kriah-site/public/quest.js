@@ -58,7 +58,7 @@ function setPhase(ph){ if(!Q) return; Q.W.front.querySelectorAll('.qpath i').for
 
 function next(){
   if(!Q) return; const s = Q.steps[Q.k++]; if(!s) return;
-  const F = Q.W.front, stage = F.querySelector('.qstage'), ad = F.querySelector('.qadult'); ad.hidden = true; ad.innerHTML = '';
+  const F = Q.W.front, stage = F.querySelector('.qstage'), ad = F.querySelector('.qadult'); ad.hidden = true; ad.innerHTML = ''; delete ad.dataset.done;
   const old = stage.querySelector('.qcard'); if(old){ old.classList.add('out'); setTimeout(()=>old.remove(), 500); }
   setPhase(s.ph);
   const first = Q.steps.findIndex(x=>x.ph===s.ph) === Q.k-1;
@@ -85,7 +85,7 @@ function read(s, stage, ad){
   ad.hidden = false; const t0 = performance.now();
   ad.querySelectorAll('[data-a]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.done) return; ad.dataset.done = '1'; const ok = b.dataset.a==='1';
     if(!it.ear) Q.o.clip(rec, ok ? 'RIGHT' : 'WRONG'); if(it.show && !it.ear) C().mark(Q.o.S, it.show, ok); Q.o.save();
-    const firstTime = !Q.firstTry[id]; Q.firstTry[id] = 1;
+    const fk = (s.score ? 'k:' : '') + id, firstTime = !Q.firstTry[fk]; Q.firstTry[fk] = 1;   // the check counts its own first tries
     if(s.score && firstTime){ Q.total++; if(ok) Q.score++; }
     if(ok){ if(firstTime){ Q.right++; const ch = Q.W.front.querySelector('.qchest b'); ch.textContent = Q.right; ch.parentNode.classList.remove('pop'); void ch.offsetWidth; ch.parentNode.classList.add('pop'); }
       fly(c, true); snd('coin', Q.right); say(cheer(Q.right, performance.now()-t0)); setTimeout(next, 750); }

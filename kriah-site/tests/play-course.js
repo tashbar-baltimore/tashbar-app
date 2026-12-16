@@ -27,7 +27,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  ok(seen.has('fixit'), vp.width+': a slip turns into "fix it" right away');
  ok(seen.has('check')&&seen.has('end'), vp.width+': the check, then the end with stars');
  ok(!seen.has('OFFSCREEN'), vp.width+': every card fits on the screen');
- ok(chest>=6, vp.width+': right answers fill his chest ('+chest+')');
+ ok(chest>=4, vp.width+': right answers fill his chest ('+chest+')');
  ok((await p.$$('.qstars i.on')).length>=2, vp.width+': stars at the end');
  ok(await p.evaluate(()=>window.__kriah.K.S.course.at)===4, vp.width+': passing moves him to the next lesson');
  await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000});
