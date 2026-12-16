@@ -85,9 +85,9 @@ GRU({
     why: '<b>little</b> tells what kind of ship. What did the ship do? It <b>sank</b>.', pay: 'The ship sank!',
     fix: P('Which is the action verb?', '<b>The little ship sank.</b>', ['little', 'ship', 'sank'], 2, 'What did the ship do? It <b>sank</b>.') },
   mixed: [
-    P('Where does the comma go?', 'May 8 2026', ['May, 8 2026', 'May 8, 2026'], 1, 'Between the day and the year: <b>May 8, 2026</b>.'),
+    P('Where does the comma go?', 'May 8 2026', ['May, 8 2026', 'May 8, 2026', 'May 8 2026,'], 1, 'Between the day and the year: <b>May 8, 2026</b>.'),
     P('Which word needs a mark?', '<b>Elis ships sank.</b>', ['ships', 'Elis', 'sank'], 1, "The ships belong to Eli: <b>Eli's</b>. <b>ships</b> is just more than one."),
-    P('Which is the subject?', '<b>The red ship sank.</b>', ['The red ship', 'sank'], 0, 'What sank? <b>The red ship</b>. That is the subject.')
+    T('The red ship sank.', ['The', 'red', 'ship'], 'Tap every word of the subject.', 'What sank? <b>The red ship</b>. That is the subject.')
   ],
   check: [
     So('Sort: action verb or not?', AV, [['tiptoed', 0], ['bush', 1], ['shouted', 0], ['little', 1]], 'Action verbs: <b>tiptoed, shouted</b>.'),

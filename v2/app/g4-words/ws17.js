@@ -25,8 +25,10 @@ warm: [ ['skipping', 'We went skipping home.'], ['saving', 'I am saving my money
 review: [ ['hobbies', 'His hobbies are fun.'], ['knock', 'Knock on the door.'] ],
 heart: [ ['friend', 'My friend helped me.'], ['buy', 'We buy challah on Friday.'], ['says', 'Ima says it is time.'] ],
 sortSay: 'Hear each word. Sort by its ending.', sortHint: 'Compares? Already happened? Tells how?',
-hook: { label: 'Scout', title: 'Scout the dog licked Tzvi Hirsch!', pic: '/pics/core-c45-b2-ch8.webp', alt: 'A search dog licks a boy’s face while a ranger arrives',
- lines: ['He laughed <b>happily</b>. It was the <b>funniest</b> moment of the trip.', 'happy → happily. funny → funniest.', 'The y turned into an i!'] },
+hook: { label: 'Scout', title: 'When y turns to i.', pic: '/pics/core-c45-b2-ch8.webp', alt: 'A search dog licks a boy’s face while a ranger arrives',
+ pair: [ { text: 'He laughed <b>happily</b>.' },
+         { text: 'It was the <b>funniest</b> joke.' } ],
+ point: 'Happy and funny end in a consonant + y. Change the y to i, then add the ending.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">He ___ to my letter.</p>', opts: ['replyed', 'replied'], right: 1, n: 'replied',
  why: 'reply ends in l + y. Change y to i, add ed: <b>replied</b>.', pay: 'y to i!' },
 teach: [

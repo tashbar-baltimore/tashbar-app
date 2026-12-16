@@ -26,8 +26,10 @@ warm: [ ['spring', 'Flowers grow in the spring.'], ['catch', 'Catch the ball.'] 
 review: [ ['black', 'The night was black.'], ['stuck', 'The door is stuck.'] ],
 heart: [ ['friend', 'Chaim is my friend.'], ['said', 'Rebbi said to sit.'], ['again', 'Read it again.'] ],
 sortSay: 'Sort by the vowel sound.', sortHint: 'Say the word. Listen to the vowel sound.',
-hook: { label: 'The long shelf', title: 'Yossi had to <em>build</em> a <em>shelf</em>.', pic: '/pics/core-math-pv0401-today.webp', alt: 'A boy on a step stool looks along a long shelf of seforim',
- lines: ['He found a long board in the <b>gym</b>.', 'gym says short i. But look: it has a <b>y</b>!', '<b>build</b> says short i too. It has <b>ui</b>!'] },
+hook: { label: 'The long shelf', title: 'Short i, a new way.', pic: '/pics/core-math-pv0401-today.webp', alt: 'A boy on a step stool looks along a long shelf of seforim',
+ pair: [ { text: 'We play ball in the <b>gym</b>.' },
+         { text: 'Let’s <b>build</b> a sukkah.' } ],
+ point: 'Gym and build both say short i, like pin. Short i can be spelled y or ui.' },
 hookb: { kind: 'pick', say: 'Which word has a short i sound?', show: '<p class="spsent">Listen for the i in <b>pin</b>.</p>', opts: ['gym', 'game'], right: 0, n: 'gym',
  why: '<b>gym</b>: g · y · m. The y says short i, like pin.', pay: 'y can say short i!' },
 teach: [

@@ -24,8 +24,10 @@ warm: [ ['listen', 'Please listen to Rebbi.'], ['fable', 'The fable ended with a
 review: [ ['inaccurate', 'The old map was inaccurate.'], ['impatiently', 'He waited impatiently for the bus.'] ],
 heart: [],
 sortSay: 'Sort by what the prefix means.', sortHint: 'un, dis, non: not. re: again.',
-hook: { label: 'Under the sea', title: 'Fish live <em>underwater</em>.', pic: '/pics/kelp-forest-underwater.webp', alt: 'Tall brown kelp plants growing up through blue-green sea water, with sunlight above',
- lines: ['under + water = <b>underwater</b>.', 'Most prefixes go in front of a whole word.', 'Keep every letter of both parts.'] },
+hook: { label: 'Under the sea', title: 'A part at the front.', pic: '/pics/kelp-forest-underwater.webp', alt: 'Tall brown kelp plants growing up through blue-green sea water, with sunlight above',
+ pair: [ { text: 'Fish live <b>underwater</b>.' },
+         { text: 'Abba will <b>unlock</b> the gate.' } ],
+ point: 'Under and un are prefixes. Put one in front of the word, and keep every letter of the word.' },
 hookb: { kind: 'pick', say: 'How is it built?', show: '<p class="spsent">Fish can breathe ___.</p>', opts: ['under + water', 'und + erwater'], right: 0, n: 'under',
  why: '<b>under + water</b>: a prefix + a whole word.', pay: 'under + water!' },
 teach: [

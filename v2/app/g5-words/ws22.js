@@ -25,8 +25,10 @@ review: [ ['allergic', 'He is allergic to nuts.'], ['kernel', 'A corn kernel pop
 heart: [ ['colonel', 'The colonel led the army.'] ],
 cue: { peer: 'a boy your age', prey: 'an animal that is hunted', waste: 'to use up for nothing', presents: 'gifts', counsel: 'advice', poll: 'to ask many people' },
 sortSay: 'Sort by what each word means.', sortHint: 'Think of its meaning. The spelling tells you which one.',
-hook: { label: 'The bakery', title: 'The cakes smell so <em>sweet</em>.', pic: '/pics/bakery-bread-shelves.webp', alt: 'Shelves of fresh bread and cakes in a bakery',
- lines: ['<b>sweet</b> and <b>suite</b> sound the same.', 'sweet: a taste. suite: a set of rooms.', 'The sentence tells you which one!'] },
+hook: { label: 'The bakery', title: 'Same sound, two words.', pic: '/pics/bakery-bread-shelves.webp', alt: 'Shelves of fresh bread and cakes in a bakery',
+ pair: [ { text: 'The cake tastes <b>sweet</b>.' },
+         { text: 'We slept in a hotel <b>suite</b>.' } ],
+ point: 'Sweet and suite sound the same. The meaning tells you the spelling.' },
 hookb: { kind: 'pick', say: 'Which word fits?', show: '<p class="spsent">The cake tasted very ___.</p>', opts: ['suite', 'sweet'], right: 1, n: 'ee',
  why: 'A taste: <b>sweet</b>. A suite is rooms.', pay: 'sweet!' },
 teach: [

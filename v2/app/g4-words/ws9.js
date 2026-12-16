@@ -21,8 +21,10 @@ warm: [ ['throat', 'Drink tea for a sore throat.'], ['splash', 'The ducks splash
 review: [ ['kitchen', 'We bake in the kitchen.'], ['incorrect', 'That answer is incorrect.'] ],
 heart: [ ['heart', 'I love you with all my heart.'], ['warm', 'Wear a warm coat.'], ['word', 'Spell the word.'] ],
 sortSay: 'Sort by the vowel and r.', sortHint: 'Listen: car or for?',
-hook: { label: 'Stormy morning', title: 'It was a <em>stormy</em> <em>morning</em>.', pic: '/pics/core-c45-b2-ch3.webp', alt: 'Two boys crouch on their packs in the rain, lightning far off',
- lines: ['A <b>spark</b> of lightning lit the sky.', 'The boys did not <b>argue</b>. They waited.', 'ar and or: the r changes the vowel.'] },
+hook: { label: 'Stormy morning', title: 'The r changes the vowel.', pic: '/pics/core-c45-b2-ch3.webp', alt: 'Two boys crouch on their packs in the rain, lightning far off',
+ pair: [ { text: 'A shofar is a ram’s <b>horn</b>.', pic: '/pics/ws-w-horn.webp', alt: 'A curved ram\'s horn shofar' },
+         { text: 'We sat on a soft <b>carpet</b>.', pic: '/pics/ws-w-carpet.webp', alt: 'A rolled-out red patterned carpet, plain pattern' } ],
+ point: 'Horn has or. Carpet has ar. The r changes the sound of the vowel before it.' },
 hookb: { kind: 'pick', say: 'Which word has ar, like car?', show: '<p class="spsent">ar says /\u00e4r/, like car.</p>', opts: ['spark', 'sport'], right: 0, n: 'spark',
  why: '<b>spark</b>: sp \u00b7 ar \u00b7 k.', pay: 'ar, like car!' },
 teach: [

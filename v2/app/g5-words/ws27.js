@@ -28,8 +28,10 @@ warm: [ ['transport', 'Trucks transport food.'], ['inspect', 'Abba will inspect 
 review: [ ['cereal', 'I eat cereal with milk.'], ['bilingual', 'My cousin is bilingual.'] ],
 heart: [ ['one', 'I have one brother.'], ['two', 'We have two cats.'] ],
 sortSay: 'Sort by the number.', sortHint: 'Tap 🔊. One, two, three, or a hundred?',
-hook: { label: 'The bicycle', title: 'A <em>bicycle</em> has two wheels.', pic: '/pics/bicycle-at-rack.webp', alt: 'A bicycle with orange wheels parked at a bike rack',
- lines: ['bi means two: <b>bicycle</b>.', 'tri means three: <b>tricycle</b>.', 'uni means one: <b>unicycle</b>.'] },
+hook: { label: 'The bicycle', title: 'How many?', pic: '/pics/bicycle-at-rack.webp', alt: 'A bicycle with orange wheels parked at a bike rack',
+ pair: [ { text: 'A <b>bicycle</b> has two wheels.' },
+         { text: 'A <b>tricycle</b> has three wheels.' } ],
+ point: 'Bi means two. Tri means three. The prefix tells you how many.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">I ride my ___ to shul.</p>', opts: ['bycycle', 'bicycle'], right: 1, n: 'bicycle',
  why: 'bi means two: <b>bicycle</b>.', pay: 'bicycle!' },
 teach: [

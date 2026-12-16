@@ -27,6 +27,9 @@
     'g2-math/pv3': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L03.01', does: 'compare and line up loads' },
     'g2-math/times0': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.12', does: 'equal groups of 2, 5 and 10' },
     'g2-math/share0': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.13', does: 'fair shares' },
+    /* Level 2 facts (seat 2L, batch 8): both share MATH.OPS.L03.03, so each names its levels (program.json rows) */
+    'g2-math/fact1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.03', lv: 'C1,A2,A4,A3,A1,A5,A6', does: 'add facts to 20, the fast way' },
+    'g2-math/fact2': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.03', lv: 'A7,S1,S2,FX', does: 'take-away facts and fact families' },
     'g2-math/pv4': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L03.04', does: 'jump 10 or 100 more or less' },
     /* Grade 2 Word Study (Mrs. Khaver's units) -> Snowline (v2/app/games/snowline, one level per unit, ws-bank.js made from the lessons) */
     /* Grade 2 Math, arrays -> The Sky Bridges, level R1 (rows of chairs) */
@@ -176,9 +179,11 @@
       var skill = h.skill || (m && m.game === h.game ? m.skill : '') || (plan && plan.game === h.game ? plan.skill : '');
       var hit = null; Object.keys(MAP).some(function (x) { return MAP[x].game === h.game && MAP[x].skill === skill && (hit = MAP[x]); });
       var G = GAMES[h.game];
-      return { game: h.game, name: G.name, pic: G.pic, alt: G.alt, skill: skill, does: hit ? hit.does : '', ready: !!hit && G.back !== false };
+      /* lv (seat 2L): the lesson's own levels ("C1,A2,A4"), when two lessons share a skill code (sky-bridges reads ?lv=) */
+      var lv = (o && o.lv) || (m && m.game === h.game && m.lv) || '';
+      return { game: h.game, name: G.name, pic: G.pic, alt: G.alt, skill: skill, lv: lv, does: hit ? hit.does : '', ready: !!hit && G.back !== false };
     },
-    url: function (h) { return '/games/' + h.game + '/index.html?skill=' + encodeURIComponent(h.skill) + '&from=lesson'; },
+    url: function (h) { return '/games/' + h.game + '/index.html?skill=' + encodeURIComponent(h.skill) + (h.lv ? '&lv=' + encodeURIComponent(h.lv) : '') + '&from=lesson'; },
     /* opens the game over the lesson; onClose runs when he comes back. Returns false (and runs onClose) when the lesson has no game yet. */
     open: function (k, onClose) {
       var h = k && typeof k === 'object' ? k : this.of(k);   /* k may be a picked half ({ game, name, skill }) */

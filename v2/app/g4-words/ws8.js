@@ -21,8 +21,10 @@ warm: [ ['kitchen', 'We bake in the kitchen.'], ['reach', 'I can\u2019t reach it
 review: [ ['unlock', 'Unlock the door.'], ['whisper', 'Please whisper.'] ],
 heart: [ ['straight', 'Draw a straight line.'], ['shoe', 'Tie your shoe.'], ['thought', 'I thought so.'] ],
 sortSay: 'Sort by the blend.', sortHint: 'Say the first three sounds.',
-hook: { label: 'The river', title: 'A fish <em>sprang</em> out of the river.', pic: '/pics/brown-rushing-river.webp', alt: 'Fast brown water rushing and splashing in a river',
- lines: ['We heard the water <b>splash</b>.', 'A <b>strand</b> of weed floated by.', 's \u00b7 p \u00b7 l: three sounds together!'] },
+hook: { label: 'The river', title: 'Three sounds together.', pic: '/pics/brown-rushing-river.webp', alt: 'Fast brown water rushing and splashing in a river',
+ pair: [ { text: 'Sip it with a <b>straw</b>.', pic: '/pics/ws-w-straw.webp', alt: 'A glass of juice with a bendy straw' },
+         { text: 'The water went <b>splash</b>!', pic: '/pics/px-splash.webp', alt: 'Drops of water falling and splashing, black and white drawing' } ],
+ point: 'Str and spl are three letters with three sounds. Say them fast, together.' },
 hookb: { kind: 'pick', say: 'Which word starts with three sounds?', show: '<p class="spsent">Listen to the start.</p>', opts: ['strand', 'sand'], right: 0, n: 'strand',
  why: '<b>str</b>and: s, t, r. Three sounds.', pay: 'str: three sounds!' },
 teach: [

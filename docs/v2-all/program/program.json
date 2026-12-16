@@ -926,6 +926,20 @@
       "game": "none yet: no game practices coins at Level 1 (waits on 2G)"
      },
      {
+      "skill": "Measure length with cubes (end to end, no gaps); compare lengths",
+      "lesson": "/g1-math/meas.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: measure length), Level 1 skill MATH.MEAS.L02.01; inches and feet stay at Level 2 (g2-math/len1)",
+      "code": "MATH.MEAS.L02.01",
+      "game": "none yet: no game practices measuring at Level 1 (waits on 2G)"
+     },
+     {
+      "skill": "Shape rules: name a shape by its sides and corners (triangle, square, rectangle, pentagon, hexagon)",
+      "lesson": "/g1-math/shp.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: plane shapes, sides and corners), Level 1 skill MATH.GEO.L02.01; polygons stay at Level 2 (g2-math/geo1)",
+      "code": "MATH.GEO.L02.01",
+      "game": "none yet: no game practices shapes at Level 1 (waits on 2G)"
+     },
+     {
       "skill": "Add and take away review (book 1.4)",
       "lesson": "",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
@@ -1093,8 +1107,9 @@
       "family": "2. Place value and facts"
      },
      {
-      "skill": "Facts: count on, doubles, make a ten (gap: no 2.0 lesson yet)",
-      "lesson": "",
+      "skill": "Facts: count on, doubles, make a ten",
+      "lesson": "/g2-math/fact1.html",
+      "status": "draft: plays to Done at both sizes; review next (MATH-G8)",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L03.03",
       "game": "The Sky Bridges, levels C1, A2, A4, A3, A1, A5, A6",
@@ -1102,8 +1117,9 @@
       "note": "strategies are Grade 1 lessons (1.0 MATH.OPS.L02.*); in Grade 2 this is fluency, so the game carries it"
      },
      {
-      "skill": "Facts: count back, think addition, fact families (gap)",
-      "lesson": "",
+      "skill": "Facts: count back, think addition, fact families",
+      "lesson": "/g2-math/fact2.html",
+      "status": "draft: plays to Done at both sizes; review next (MATH-G8)",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L03.03",
       "game": "The Sky Bridges, levels A7, S1, S2, FX",

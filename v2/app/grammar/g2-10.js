@@ -14,9 +14,9 @@ GRU({
   hook: { label: 'The lost tooth', title: 'Shmuli lost a tooth!',
     pic: '/pics/g1-tooth-p1.webp', alt: 'Shmuli wiggles a loose front tooth with his finger while Eli watches',
     lines: ['One <b>tooth</b>. Two... <b>tooths</b>? No!', 'We say two <b>teeth</b>.', 'Today: plurals that <b>change</b>.'] },
-  hookb: P('One tooth, two ___?', '', ['tooths', 'teeth'], 1, 'tooth does not add -s. It changes: <b>teeth</b>.', { pay: 'Teeth!' }),
+  hookb: P('One tooth, two ___?', '', ['tooths', 'teeth', 'teeths'], 1, 'tooth does not add -s. It changes: <b>teeth</b>.', { pay: 'Teeth!' }),
   warm: [
-    P('Add -s or -es?', '<b>dish</b>', ['just -s', 'add -es'], 1, '<b>dish</b> ends in sh: <b>dishes</b>.'),
+    Sp('dishes', 'Spell the word for more than one.', 'Eli dried the ___.', '<b>dish</b> ends in sh. Add -es: <b>dishes</b>.'),
     Sp('lunches', 'Spell the word for more than one.', 'We packed two ___.', '<b>lunch</b> + es = <b>lunches</b>.')
   ],
   teach: [
