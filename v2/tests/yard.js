@@ -1,5 +1,5 @@
 /* 2.0 TEST: The Builders' Yard 2.0 (v2/app/games/yard/), the place-value game, played as a made-up boy.
-   1. The bank: 18 levels in ladder order (A1..A5 The Little Yard, Level 1; B1..J4), every item's key is judged right and a wrong load wrong, every item has its order,
+   1. The bank: 19 levels in ladder order (A1..A6 The Little Yard, Level 1; B1..J4), every item's key is judged right and a wrong load wrong, every item has its order,
       a WHY, a "How to do it", and choices that hold the key; the item on the page never holds its key.
    2. The page: builds v2/, plays a run of B1 at 1366x768 with 2 misses on purpose and the first 4 orders of C2 at 390x844.
       Checks: no page errors; a miss shows the WHY card with "Remember"; the run ends on its end card; one pay (preview) per first-try
@@ -11,7 +11,7 @@ module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'yard');
   const win = {}; const run = f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win);
   run('bank.js'); run('help.js'); const B = win.YARDBANK, H = win.YARDHELP;
-  const want = 'A1 A2 A3 A4 A5 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4';
+  const want = 'A1 A2 A3 A4 A5 A6 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4';
   if (B.levels.map(l => l.id).join(' ') !== want) out.fails.push('Yard bank: levels are ' + B.levels.map(l => l.id).join(' ') + ', want ' + want);
   let n = 0; const bad = [];
   B.levels.forEach((l, k) => {
@@ -26,7 +26,7 @@ module.exports = async function (browser) {
       if (/which|has|stretch|cmp|hop/.test(it.op)) { const ch = H.choices(it).map(String); if (ch.indexOf(String(a)) < 0) bad.push(l.id + '#' + i + ' the key is not among the choices'); }
     }
   });
-  if (bad.length) out.fails.push('Yard bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Yard bank: 18 levels in order, ' + n + ' items checked, keys, judge, help and choices right');
+  if (bad.length) out.fails.push('Yard bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Yard bank: 19 levels in order, ' + n + ' items checked, keys, judge, help and choices right');
   if (!browser) return out;
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2yard-'));
   try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
@@ -86,8 +86,8 @@ module.exports = async function (browser) {
       for (let k = 0; k < n; k++) {
         await pg.waitForFunction(() => window.__yard && window.__yard.state().armed, null, { timeout: 90000 });
         const it = await pg.evaluate(() => window.__yard.state().cur), seq0 = await pg.evaluate(() => window.__yard.state().seq);
-        if (it.op === 'jump') { const d = it.d[1], key = Math.abs(d) === 1 ? 'o' : Math.abs(d) === 10 ? 't' : 'h';
-          await pg.click('.yd-pm[data-k="' + key + '"][data-d="' + (d > 0 ? 1 : -1) + '"]'); }
+        if (it.op === 'jump') { const d = it.d[1], m = Math.abs(d), cnt = { h: Math.floor(m / 100), t: Math.floor(m / 10) % 10, o: m % 10 };   /* 20 more: two beams */
+          for (const key of ['h', 't', 'o']) for (let c = 0; c < cnt[key]; c++) await pg.click('.yd-pm[data-k="' + key + '"][data-d="' + (d > 0 ? 1 : -1) + '"]'); }
         else if (it.op === 'part') { const g = String(it.d[0]).split('').map(Number)[it.d[1]], key = ['h', 't', 'o'][it.d[1]];   /* he loads the missing part */
           for (let j = 0; j < g; j++) await pg.click('.yd-pm[data-k="' + key + '"][data-d="1"]'); }
         else if (it.op === 'join' || it.op === 'place' || it.op === 'build') { const g = it.op === 'build' ? String(it.d[0]).padStart(3, '0').split('').map(Number) : it.d.slice(0, 3);   /* he loads the tens and ones */
@@ -109,7 +109,24 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push('Yard taps ' + lv + ': ' + String(e).slice(0, 200)); }
     await ctx.close();
   }
-  await taps('J3', 3); await taps('E2', 2); await taps('C1', 3); await taps('E1', 3); await taps('J4', 3); await taps('A4', 3); await taps('A1', 4); await taps('A5', 2); await taps('A3', 2); await taps('A2', 2);
+  /* 4. Trades chain (YARD-2: '99 + 1' could not be built): + on blocks at 99 makes 100, − on blocks at 100 makes 99, with the real buttons */
+  { const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    try {
+      await pg.goto('http://v2.test/games/yard/index.html?lv=A1'); await pg.waitForFunction(() => window.__yard && window.__yard.state().armed, null, { timeout: 90000 });
+      await pg.evaluate(() => { const i = window.__yard.inp(); i.h = 0; i.t = 9; i.o = 9; });
+      await pg.click('.yd-pm[data-k="o"][data-d="1"]'); const up = await pg.evaluate(() => { const i = window.__yard.inp(); return [i.h, i.t, i.o].join(''); });
+      await pg.click('.yd-pm[data-k="o"][data-d="-1"]'); const dn = await pg.evaluate(() => { const i = window.__yard.inp(); return [i.h, i.t, i.o].join(''); });
+      if (up !== '100' || dn !== '099') out.fails.push('Yard trades: 99 + 1 gave ' + up + ' and back − 1 gave ' + dn + ', want 100 and 099');
+      else if (errs.length) out.fails.push('Yard trades: page errors: ' + errs.slice(0, 2).join(' | '));
+      else out.oks.push('Yard trades: 99 + 1 = 100 and 100 − 1 = 99 with the block buttons (trades chain)');
+    } catch (e) { out.fails.push('Yard trades: ' + String(e).slice(0, 200)); }
+    await ctx.close(); }
+  await taps('J3', 3); await taps('E2', 2); await taps('C1', 3); await taps('E1', 3); await taps('J4', 3); await taps('A4', 3); await taps('A1', 4); await taps('A5', 2); await taps('A3', 2); await taps('A2', 2); await taps('A6', 3);
   await play(1366, 768, 'B1', 30, [2, 9]);
   await play(390, 844, 'C2', 4, [1]);
   return out;
