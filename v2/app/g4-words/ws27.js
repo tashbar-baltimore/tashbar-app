@@ -21,7 +21,7 @@ SENT: {
  patience: 'Waiting in line takes ___.', weave: 'They ___ baskets from grass.', guessed: 'I ___ the right answer!'
 },
 CLUE: { route: 'a way to get somewhere', patience: 'waiting without getting upset', patients: 'people a doctor takes care of', prints: 'marks left behind', knight: 'a soldier on a horse long ago', flour: 'white powder for baking' },
-RHY: [ ['boot', ['root', 'route'], ['boat', 'guest']], ['since', ['prince', 'wince'], ['sense', 'flour']], ['sour', ['flour', 'flower'], ['sore', 'knight']], ['light', ['knight', 'night'], ['late', 'weave']], ['best', ['guest', 'guessed'], ['beast', 'root']] ],
+RHY: [ ['boot', ['root', 'shoot'], ['boat', 'guest']], ['since', ['prince', 'wince'], ['sense', 'flour']], ['sour', ['flour', 'flower'], ['sore', 'knight']], ['light', ['knight', 'night'], ['late', 'weave']], ['best', ['guest', 'guessed'], ['beast', 'root']] ],
 warm: [ ['wagon', 'Pull the wagon.'], ['frozen', 'The pond is frozen.'] ],
 review: [ ['pebble', 'I found a pebble.'], ['doctor', 'The doctor checked me.'] ],
 heart: [ ["we've", 'We’ve been here before.'], ['their', 'That is their house.'], ['there', 'Put it over there.'] ],

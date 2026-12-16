@@ -20,7 +20,7 @@ RHY: [ ['night', ['bright', 'flight'], ['net', 'smile']], ['ride', ['pride', 'wi
 warm: [ ['peach', 'Abba cut a ripe peach.'], ['honey', 'Dip the apple in honey.'] ],
 review: [ ['eight', 'Chanukah has eight nights.'], ['concrete', 'The sidewalk is concrete.'] ],
 heart: [ ['eye', 'Close one eye.'], ['buy', 'Let’s buy bread.'], ['island', 'We sailed to an island.'] ],
-sortSay: 'Sort by the long i spelling.', sortHint: 'Look for i_e, igh, eigh, y, or i alone.',
+sortSay: 'Sort by the long i spelling.', sortHint: 'Tap 🔊. i_e, igh, eigh, y, or i alone?',
 hook: { label: 'Up high', title: 'The kite flew to a great <em>height</em>.', pic: '/pics/diamond-kite-in-sky.webp', alt: 'A striped kite high in the sky',
  lines: ['The sky was <b>bright</b>.', 'Yossi watched its <b>flight</b> with a <b>smile</b>.', 'height, bright, smile: all long i!'] },
 hookb: { kind: 'pick', say: 'Which word says long i?', show: '<p class="spsent">Long i says its name: i, like <b>kite</b>.</p>', opts: ['flight', 'flit'], right: 0, n: 'flight',

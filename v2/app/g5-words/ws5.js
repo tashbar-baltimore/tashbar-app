@@ -23,7 +23,7 @@ CLUE: { stern: 'strict and serious', lurk: 'to hide and wait', lurch: 'a sudden 
 RHY: [ ['burst', ['thirst', 'first'], ['best', 'surf']], ['dirt', ['shirt', 'blurt'], ['dart', 'nerve']], ['perk', ['lurk', 'work'], ['park', 'spur']], ['curve', ['nerve', 'swerve'], ['carve', 'word']], ['worm', ['squirm', 'term'], ['warm', 'verse']] ],
 warm: [ ['heart', 'Learn it by heart.'], ['source', 'Find the source.'] ],
 review: [ ['aboard', 'All aboard!'], ['barge', 'A barge carried coal.'] ],
-heart: [ ['were', 'We were at shul.'], ['journey', 'The journey was long.'], ['earth', 'The earth goes around the sun.'] ],
+heart: [ ['were', 'We were at shul.'], ['journey', 'The journey was long.'], ['iron', 'The iron gate is heavy.'] ],
 sortSay: 'Sort by the spelling of /er/.', sortHint: 'Picture the word. After w? Try or.',
 hook: { label: 'The beach', title: 'The <em>surf</em> rolled up to the boat.', pic: '/pics/boat-on-tidal-flat.webp', alt: 'A wooden boat resting on the wet sand at the edge of the sea',
  lines: ['We waited for the tide to <b>return</b>.', 'surf, return, <b>shirt</b>, <b>word</b>: one sound, /er/.', 'ur, ir, or: many spellings!'] },

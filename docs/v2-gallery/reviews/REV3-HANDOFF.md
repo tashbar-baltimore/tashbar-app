@@ -48,3 +48,4 @@
 - L1-MATH-C review done (g1-math-c-rev3.json, Pass, all three). MISTAKES 41, 42 added.
 - Exact next step: the newest queue row with no reviewer that I did not build (never YARD-*); between reviews, seat 2G (HANDOFF `docs/v2-all/pieces/builders-yard-HANDOFF.md`).
 - WS-G1-C review done 2026-12-16 (g1-words-rev3-c.json, Pass).
+- FIX2-MATH re-review done (fix2-math-rev3.json, Pass; one decoy in frac3e). A narrow re-review has no per-lesson scores on purpose: a later file replaces a lesson's whole score in audit.py.

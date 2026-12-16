@@ -24,7 +24,7 @@ CLUE: { widen: 'to make wider', shaken: 'moved hard back and forth', raisin: 'a 
 RHY: [ ['taken', ['shaken', 'waken'], ['token', 'robin']], ['spoken', ['token', 'broken'], ['spoke', 'wagon']], ['hidden', ['ridden', 'forbidden'], ['hide', 'lemon']], ['kitten', ['mitten', 'written'], ['kite', 'raisin']], ['button', ['mutton', 'glutton'], ['bitten', 'penguin']] ],
 warm: [ ['table', 'Set the table.'], ['marble', 'He rolled a marble.'] ],
 review: [ ['anchor', 'Drop the anchor.'], ['welcome', 'Welcome, guests!'] ],
-heart: [ ['open', 'Open the door.'], ['seven', 'There are seven days.'], ['chicken', 'We ate chicken.'] ],
+heart: [ ['once', 'I went there once.'], ['seven', 'There are seven days.'], ['two', 'I have two brothers.'] ],
 sortSay: 'Sort by how the word ends.', sortHint: 'Made from another word? Try en.',
 hook: { label: 'Penguins', title: '<em>Penguins</em> live on the <em>frozen</em> ice.', pic: '/pics/emperor-penguins-group.webp', alt: 'A group of emperor penguins standing together on the snow',
  lines: ['pen · guin. fro · zen.', 'Both end with a quiet /un/.', 'But one is in and one is en!'] },

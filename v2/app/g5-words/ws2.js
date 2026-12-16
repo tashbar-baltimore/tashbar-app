@@ -22,7 +22,7 @@ CLUE: { greed: 'wanting too much', plead: 'to beg', prey: 'an animal hunted for 
 RHY: [ ['soak', ['oak', 'yolk'], ['sock', 'prey']], ['sweet', ['greet', 'heat'], ['sweat', 'grind']], ['tray', ['prey', 'stay'], ['tree', 'coach']], ['wave', ['shave', 'brave'], ['wove', 'heap']], ['find', ['grind', 'kind'], ['fund', 'paid']] ],
 warm: [ ['rough', 'The bark is rough.'], ['guess', 'Guess the number.'] ],
 review: [ ['stuff', 'Put your stuff away.'], ['decay', 'Brush so your teeth don’t decay.'] ],
-heart: [ ['great', 'What a great day!'], ['eight', 'My brother is eight years old.'], ['bread', 'Pass the bread.'] ],
+heart: [ ['great', 'What a great day!'], ['ocean', 'The ocean is deep.'], ['sure', 'Are you sure?'] ],
 sortSay: 'Sort by the long vowel sound.', sortHint: 'Say it. Which vowel says its name?',
 hook: { label: 'Breakfast', title: 'Eli cut his egg in half.', pic: '/pics/boiled-egg-cut-in-half-shell.webp', alt: 'Two whole eggs and one boiled egg cut in half',
  lines: ['The <b>yolk</b> was bright yellow.', 'yolk: long o, but no oa, no ow!', 'Long vowels have many spellings.'] },
