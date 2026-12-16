@@ -1,6 +1,6 @@
 # 3L HANDOFF (grammar lessons) — read this first
 
-**Seat:** 3L, session_011aBuQseg82vDqJgzpzMs2u, from 2026-12-16 14:00 UTC (taken over from session_0185JPkybiQZSNyHXFoCChjU, quiet since 03:12).
+**Seat:** 3L, session_01Ub8m74h9axfV2c3gspcyAs from 2026-12-16 18:05 UTC (taken over from session_011aBuQseg82vDqJgzpzMs2u, quiet since 14:50); before that session_011aBuQseg82vDqJgzpzMs2u, from 2026-12-16 14:00 UTC (taken over from session_0185JPkybiQZSNyHXFoCChjU, quiet since 03:12).
 
 ## Done
 - Batch 3 (g2-11 to g2-15) built and tested: 0 fails, audit meets all but review; review GRAM-G2-B asked.
