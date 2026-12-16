@@ -72,12 +72,13 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Hop to a ten. Then hop the rest.', true]; PV.ask(sc, I.hop([29, 65]), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.miss([38, 70]); it.say = 'Count up in your head.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var ORD = [[54, 90, 'The shul'], [35, 72, 'The Levi simcha'], [68, 100, 'Zaidy\'s shiur']], oi = 0;
+  /* five orders that differ: hop to a ten then tens, a hop with ones at both ends, a hop to 100, a short hop that lands on a ten, a long one */
+  var ORD = [[54, 90, 'The shul'], [35, 72, 'The Levi simcha'], [68, 100, 'Zaidy\'s shiur'], [47, 60, 'The Kollel'], [29, 85, 'The school']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Bake the rest', run: function bigRun(sc) {
     var o = ORD[oi], it = I.hop([o[0], o[1]], o[2] + ' needs ' + o[1] + '. We have ' + o[0] + '.');
     it.pay = 'Bake ' + (o[1] - o[0]) + ' more!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[2], slip: o[0] + ' + ' + (o[1] - o[0]) + ' = ' + o[1] }); oi++; if (oi < 3) bigRun(sc); else PV.go(); },
-      { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Order ' + (oi + 1) + ' of 3</p>' });
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[2], slip: o[0] + ' + ' + (o[1] - o[0]) + ' = ' + o[1] }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
+      { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Order ' + (oi + 1) + ' of ' + ORD.length + '</p>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Bake the rest', run: function (sc) {
     PV.ask(sc, { kind: 'sum', n: 73, places: 2, say: 'How many for the first two orders?', show: big('36 + 37'), why: '6 + 7 = 13: trade a tray. 3 + 3 + 1 = 7 tens. <b>73</b>.', pay: '73 more rugelach!' }, 'learn', PV.go);
