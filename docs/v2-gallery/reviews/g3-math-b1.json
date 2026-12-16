@@ -1,0 +1,197 @@
+{
+ "batch": "MATH-G3 part 1 (times1, times2, times3, times4, times5)",
+ "reviewer": "independent (seat 2G2 reviewing while its game waits, session_01RmCu9rb9hRMJGVfU21fVTS; built none of these lessons)",
+ "date": "2026-12-16",
+ "how": "Read every line of the five lesson files; worked every generator by hand for every value it can draw (every pick option against the question, every findall card against its target, every why against its numbers); checked each rule each lesson states against cases that could break it; played all five to Done at 1366 (all right) and 390 (with misses, a failed check gives set B), 0 fails; looked at 4 screens; rules check (audit.json) read. MISTAKES.md read line by line against each lesson.",
+ "lessons": {
+  "g3-math/times1": {
+   "reviewer": "independent (seat 2G2 reviewing while its game waits, session_01RmCu9rb9hRMJGVfU21fVTS; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: dimes k x 10, nickels k x 5 (why: half of k x 10), rows r x c, fact() whys for 0, 1, 2, 10 and 5 (every branch true for every pair easy() can draw: 0-10 with 2-9), build arrays fit max 10 (10 x 3 in the bake sale), Who's right 0 x 8 = 0 (Avi), oops 0 x 6 (one right option), mixed 37 odd, q q d n p = 66, 300 + 50 + 2 = 352, check 6 items pass on 5. No wrong answer.",
+   "missing": [
+    "fact() why for N x 1 says 'One group of N': by the lesson's own rule (3 x 4 = 3 groups of 4) 6 x 1 is 6 groups of 1. Same answer, but the why contradicts teach1 (words 3)",
+    "big: three trays all built the same way, 4 steps (aim 5); a wrong tray only rebuilds (MISTAKES 16)",
+    "builds says 'Arrays, and counting by 5s and 10s': name the lessons (Grade 2 Math num2 rows of the same; money1 counting coins) (MISTAKES 15)"
+   ],
+   "change": [
+    "fact() why for times 1: 'Times 1 keeps the number the same: N.'",
+    "big: make the trays differ (one turned around: 5 rows of 4 after 4 rows of 5, same total), and add a 5th step",
+    "builds: name g2-math num2 and money1"
+   ],
+   "upgrade": [
+    "The pushka fills with the coins he counts"
+   ]
+  },
+  "g3-math/times2": {
+   "reviewer": "independent (seat 2G2 reviewing while its game waits, session_01RmCu9rb9hRMJGVfU21fVTS; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3,
+    "fit": 2,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Needs work (fit 2: the story's numbers do not match)",
+   "answers": "Checked: three() 3c = double + one more, four() double twice, six() 3 x c doubled, fact() picks the right strategy for every pair it draws (6 x 4 uses the times-4 why, 6 x 3 the times-3 why: both true), help(): for 3, 4 and 6 both wrong ways give a different number for every c 4-9 (4 + 2c, 3c, 4c, c + 3 + c), Who's right 4 x 6 = 24, oops 6 x 7 = 13 (added), 9 x 5 = 45, 7 dimes 70, 47 + 36 = 83. No wrong answer.",
+   "missing": [
+    "big: the guide says 'Twenty guests are coming' and he sets 24 rolls, 36 cups and 36 chairs: the story's numbers do not match (MISTAKES 5)",
+    "help() 'Which way helps?' is a plain 3-choice pick in practice levels 2 and 3 and in the check",
+    "her order (Books 4-7 and the Math map row): times 4 before times 3; the lesson teaches 3 first",
+    "pictures: 5 of 14 screens (AIM FOR; audit)"
+   ],
+   "change": [
+    "big: change the guide line to fit the trays (e.g. 'A big Shabbos meal. Set each table.') or make the numbers match 20 guests",
+    "help(): let him tap the two parts on the array (as three()/four() do) instead of picking a sentence; keep at most one pick in the check",
+    "teach times 4 (double, double again) before times 3, as her books and the map do"
+   ],
+   "upgrade": [
+    "The table fills with each tray he sets"
+   ]
+  },
+  "g3-math/times3": {
+   "reviewer": "independent (seat 2G2 reviewing while its game waits, session_01RmCu9rb9hRMJGVfU21fVTS; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 2,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 1,
+   "verdict": "Needs work (a wrong answer: 1)",
+   "answers": "Checked: nine() 10c - c, eight() 4c doubled, seven() 5c + 2c, fact() picks the 7, 8 or 9 strategy for every pair (9 x 8, 7 x 8, 8 x 9 all true), Who's right 9 x 8 = 72, oops 9 x 6 = 51, big 9 x 6, 8 x 4, 7 x 5 and 9 x 9 = 81, mixed 6 x 4, 0 x 9, 7 x 4, 400 - 155 = 245. WRONG: way() with k = 9 and c = 9 (c is drawn 3-9) shows the right way '10 x 9 - 9' AND the decoy '10 x 9 - 9': two identical choices, one of them marked wrong. It can come in practice level 3 (twice) and in the check.",
+   "missing": [
+    "way(): for 9 x 9 the decoy '10 x c - 9' equals the right way (a 1)",
+    "At home says 'show your family the 9s trick on your fingers': the finger trick is never taught (MISTAKES 6); the lesson teaches 10 rows less one row",
+    "way() is a plain 3-choice pick in practice and the check"
+   ],
+   "change": [
+    "way(): draw c from 3-8 for k = 9, or make the 9s decoy '10 x 9 - 10' (and add a test: no two options the same, for every k and c)",
+    "At home: 'Ask someone a 9s fact. Do 10 rows, less one row, out loud.'",
+    "way(): let him tap the rows to take away on the array (act minus) instead of picking a sentence"
+   ],
+   "upgrade": [
+    "The shtenders fill the beis medrash row by row"
+   ]
+  },
+  "g3-math/times4": {
+   "reviewer": "independent (seat 2G2 reviewing while its game waits, session_01RmCu9rb9hRMJGVfU21fVTS; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: apart() 5 rows + the rest for r 6-9, turn() a x b = b x a, easy(): the 3 easy cards (0, 1, 2, 5, 10) never overlap the 3 hard ones (7x6, 8x7, 6x9, 7x7, 8x3), makes(N) for 12, 16, 18, 24, 30, 36, 48: every fact with factors 2-10 that makes N is a find card (at most 4, so none is left out) and no decoy makes N, Who's right 7 x 8 = 56, oops 7 x 6 = 32 (added 2, not 2 rows), mixed 63, 36, 90 cents, 64 even. No wrong answer.",
+   "missing": [
+    "fact() why for any pair without a 9 is only 'Break it apart into easy facts: 42': it does not show the parts, so a miss does not teach (mistakes 3)",
+    "big: 4 steps (aim 5)"
+   ],
+   "change": [
+    "fact() why: show the break, e.g. '5 x 7 = 35. 1 x 7 = 7. 35 + 7 = 42.' (the apart() why already does this)",
+    "big: a 5th box (a number with one fact only, like 49)"
+   ],
+   "upgrade": [
+    "The chart fills in as he finds each fact"
+   ]
+  },
+  "g3-math/times5": {
+   "reviewer": "independent (seat 2G2 reviewing while its game waits, session_01RmCu9rb9hRMJGVfU21fVTS; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: mat() k groups of t trays = kt tens, small() and bare() (the small fact, then the tens), makes(N) for 120 and 240: every a x (t/a)0 with a 2-9 that makes N; the 4th right way left out of find is never a decoy (decoys never make N), Who's right 8 x 50 = 400, oops 6 x 50 = 3,000, big 6 x 50 = 300, 4 x 70 = 280, 9 x 40 = 360, mixed 56 / 7 = 8, 6 x 9 = 54, 452. No wrong answer.",
+   "missing": [
+    "same(): when the two differ, the left one is ALWAYS more ('right is more' is never the answer): after two turns he can answer by position, not by counting tens (MISTAKES 7b); it is in practice twice and the check",
+    "pictures: 4 of 14 screens (AIM FOR; audit)",
+    "big: 4 steps (aim 5)"
+   ],
+   "change": [
+    "same(): swap the sides at random so either can be more",
+    "big: a 4th order that needs a trade (e.g. 8 x 30 = 24 tens: 2 boxes, 4 trays)",
+    "a picture or a mat on the teach screens"
+   ],
+   "upgrade": [
+    "Cartons stack on the cart as he packs"
+   ]
+  }
+ }
+}

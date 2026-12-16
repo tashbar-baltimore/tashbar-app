@@ -83,3 +83,14 @@
   1. word2 story(): no bold clue words in practice, mixed and check, and add word1's "how many more does he need" kind (MISTAKES 7b, the same fix word1 got).
   2. frac1 "What part is shaded?" and num2 "Which adding matches?" are picks in practice and the check (like geo1, pv4): taps that need counting or building.
   3. Small words: num1 big2 why "9 + 1 = 10" should be "5 pairs, 5 + 5 = 10"; frac1 "more parts means smaller pieces" needs "of the same cake"; data1 we2's Chaim mistake; word2's "How many 125" row label.
+
+## Review MATH-G3 part 1: times1-times5 (2026-12-16, session_01RmCu9rb9hRMJGVfU21fVTS from seat 2G2, built none of them)
+File `docs/v2-gallery/reviews/g3-math-b1.json`. All five play to Done at 1366 and 390 with misses, 0 fails.
+- **times1** passes (lowest 3), **times4** passes (lowest 3), **times5** passes (lowest 3).
+- **times2 Needs work** (fit 2): the big moment says "Twenty guests are coming" and he sets 24 rolls, 36 cups and 36 chairs.
+- **times3 Needs work: a WRONG ANSWER (1).** `way()` with k = 9 and c = 9 shows the right way "10 × 9 − 9" and the decoy "10 × 9 − 9": two identical choices, one marked wrong (practice level 3 and the check).
+- **The 3 changes that matter most:**
+  1. times3 `way()`: no decoy may equal the right way (draw c 3-8 for 9s, or decoy "10 × 9 − 10"); add a maker check: no two options the same for every k and c.
+  2. times2: the guide line matches the trays (or the trays match 20 guests); times3 At home names the finger trick, which is never taught: use "10 rows, less one row".
+  3. times5 `same()`: when the two differ the left side is always more; swap sides at random. And the plain "Which way?" picks in times2/times3 practice become taps on the array.
+- Also: times1 why for N × 1 ("One group of N") contradicts "3 × 4 = 3 groups of 4"; times4 `fact()` why shows no parts ("Break it apart into easy facts: 42"); every big moment is 4 steps (aim 5).
