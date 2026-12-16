@@ -210,10 +210,17 @@ async function gate3(o, K){
   const G = guide(front, 0, o.auto ? `Welcome, ${o.name}! The gate opens for you.` : o.fresh ? `Welcome, ${o.name}! Tap your name. The gate opens for you!` : `Welcome back, ${o.name}! Tap your name to come in.`, 'w3');
   front.insertAdjacentHTML('beforeend', `<button class="kkname w3" data-kk="open" aria-label="Open the gate, ${esc(o.name)}"><span>${esc(o.name)}</span><i class="glint"></i></button>`);
   const nm = front.querySelector('.kkname'); nm.onpointerenter = () => snd('hover');
+  // his four jewels sit in the gold settings on the arch and follow them as he walks
+  const jl = host.querySelector('.kkdoors3'); jl.innerHTML = JEWELS.map((j,i)=>`<i class="kkjewel w3" data-j="${i}" style="--j:${i}"><b></b></i>`).join('');
+  const jw = [...jl.querySelectorAll('.kkjewel')];
+  const placeJ = () => { if(!host || W3!==W || host.dataset.w3!=='1' || !jl.isConnected) return; jw.forEach((el,i) => { const q=W.jewelAt(JEWELS[i]); if(!q){ el.style.display='none'; return; }
+      el.style.display=''; el.style.left=q.x+'px'; el.style.top=q.y+'px'; el.style.width=Math.max(14,q.d*.72)+'px'; }); requestAnimationFrame(placeJ); };
+  placeJ();
   tap(nm, () => opened()); if(o.auto) after(2600, () => opened());
   function opened(){ if(!host || host.dataset.opened) return; host.dataset.opened='1'; nm.classList.add('away');
     const [px,py] = center(nm); snd('open'); run.burst(px, py, 140, ['#ffd34d','#fff6c8','#ffffff','#ffe9a8','#9ad7ff'], 620, 1.8, 120);
-    G.pose(3); G.say('Come in!'); W.open();
+    G.pose(3); G.say('Come in!'); jw.forEach((j,i) => after(i*140, () => { j.classList.add('on'); const [jx,jy]=center(j); run.burst(jx, jy, 30, ['#ffd34d','#fff6c8','#9ad7ff'], 260, 1); snd('jewel', i); }));
+    after(700, () => W.open());
     after(1300, () => { G.el.classList.add('away'); snd('enter'); W.through(() => { if(host && W3===W) o.onOpen(WHO[0]); }); });
   }
 }

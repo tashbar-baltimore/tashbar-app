@@ -181,12 +181,14 @@ export function createWorld(THREE, canvas, opts){
   /* screen rectangle of a door (for the real buttons gate.js lays over them) */
   function doorRect(k){ const d=doorW[k]; if(!d) return null; const pts=[[d.x0,d.yB],[d.x1,d.yB],[d.x0,d.yT],[d.x1,d.yT]].map(([x,y])=>{ v.set(x,y,d.z).project(cam); return [(v.x+1)/2*innerWidth, (1-v.y)/2*innerHeight, v.z]; });
     if(pts.some(p=>p[2]>1)) return null; const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]); return {left:Math.min(...xs), top:Math.min(...ys), width:Math.max(...xs)-Math.min(...xs), height:Math.max(...ys)-Math.min(...ys)}; }
+  /* the four gold settings on the gate's arch (gate.js JEWELS, % of the 1100 x 619 picture): where his jewels light */
+  const jewelAt = ([px,py]) => { v.set((px/100*1100-550)/GPX, (492-py/100*619)/GPX, .06).project(cam); return v.z>1 ? null : {x:(v.x+1)/2*innerWidth, y:(1-v.y)/2*innerHeight, d:(1/GPX)*68/(cam.position.z*Math.tan(cam.fov*Math.PI/360))*innerHeight/2}; };
   const gateRect = () => { const pts=[[AX0,0],[AX1,AH]].map(([x,y])=>{ v.set(x,y,0).project(cam); return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]; }); return {left:pts[0][0], top:pts[1][1], width:pts[1][0]-pts[0][0], height:pts[0][1]-pts[1][1]}; };
 
   return {
     ready: Promise.race([Promise.all(waits), new Promise(r=>setTimeout(r,6000))]),
     // he walks up the road to the gate
-    approach(done){ C.pos.set(0,EYE,30); C.look.set(0,3.4,0); walkTo([0,9.5],[0,3.5,0], 6200, done); },
+    approach(done){ C.pos.set(0,EYE,30); C.look.set(0,3.4,0); walkTo([0,11.5],[0,3.9,0], 6200, done); },
     // the gate opens; then he walks through into the courtyard
     open(){ gateTo=1; },
     through(done){ walkTo([0,-1.5],[0,3.6,CZ], 4800, () => { mode='court'; if(done) done(); }); },
@@ -194,7 +196,7 @@ export function createWorld(THREE, canvas, opts){
     // he walks up to a door
     toDoor(k, done){ const d=doorW[k]; if(!d) return done&&done(); const side=d.x<0?-1:1, look=[d.x,(d.yT+d.yB)/2,CZ];   // round the fountain, then up to the door
       walkTo([side*4.2, CZ/2-1], look, 1200, () => walkTo([d.x*.92, CZ+5.2], look, 1300, done)); },
-    doorRect, gateRect,
+    doorRect, gateRect, jewelAt,
     stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); R3.dispose(); }
   };
 }
