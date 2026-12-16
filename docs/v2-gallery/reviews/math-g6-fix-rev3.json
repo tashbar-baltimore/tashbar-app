@@ -1,0 +1,221 @@
+{
+ "batch": "MATH-G6-FIX (re-review of g5-math pv6a, mul6, div6a, div6b, ord6 after the fixes for math-g6-rev3.json)",
+ "reviewer": "independent (seat REV3, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons or fixes)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "supersedes": [
+  "math-g6-rev3.json"
+ ],
+ "how": "Read all five lesson files line by line. Drew every practice level and the check set 400 times in the real page (36,000 items) and recomputed every key with my own script (words to number, place worth, powers of ten, two-row multiplication, estimates, long division, remainders, guess too big or too small, where the answer starts, order of operations): 0 wrong keys, every expr answer a whole number of 1 or more, every keypad answer at most 10 digits. Worked every fixed line and every fixed item by hand. Played all five to Done with the test kit at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails. Looked at pv6a's big moment at 6, 8 and 10 places at 1366 and at 10 places at 390.",
+ "lessons": {
+  "g5-math/pv6a": {
+   "reviewer": "independent (seat REV3, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "10-place chart on one line at 1366 and 390, period names over H T O: fixed.",
+    "Number words right above the chart (7 places and up): fixed.",
+    "10-digit keypad answer fits 390 (test: nothing wider than the screen): fixed."
+   ],
+   "answers": "Every build/worth/pow/zeros/mul/div item recomputed; sky numbers 186,000, 238,900, 93,000,000, 1,000,000,000 (about 32 years), 8,100,000,000; teach 8,100,000,000 and 35 × 10^3; Who's right 10^3 = 1,000; 6 × 10^4 = 60,000; oops 4,006,000,000; mixed 213, 1,058, 480,000, 67,636. No wrong answer.",
+   "missing": [
+    "worth() and zeros(): the right number is always the middle of the three (the decoys are always one ×10 bigger and one ÷10 smaller, or one more and one less), so he can pick the middle without working it out (MISTAKES 3e). worth() is in the check.",
+    "At 6 places (the first sky number) the words still sit far to the left of the chart; at 7 places and up they sit right above it."
+   ],
+   "change": [
+    "worth()/zeros(): let the decoys sometimes both sit above or both below the right one (×10 and ×100, or ÷10 and ÷100), so the right one moves among small, middle and big."
+   ],
+   "upgrade": [
+    "Light up the period being read as the voice reads it."
+   ]
+  },
+  "g5-math/mul6": {
+   "reviewer": "independent (seat REV3, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "row2 ask: 'Row 2 of 345 × 37. It is 345 × 30. What does it make?': fixed."
+   ],
+   "answers": "two2/three/four (n = a × b, rows a × ones and a × tens), row2, est recomputed; hook about 800; 346 × 4 = 1,384; 346 × 20 = 6,920; 346 × 24 = 8,304; 125 × 32 = 4,000; 53 × 24 = 1,272; 218 × 35 = 7,630; halls 864, 2,250, 6,880, 5,760, 32,500; oops 213 × 42 = 8,946 (1,278 = 426 + 852); mixed 4,000,000, 405, 76,123, 7 R 5. No wrong answer.",
+   "missing": [
+    "est() and row2(): the right number is always the middle of the three (the decoys are always one ×10 bigger and one ÷10 smaller, or one more and one less), so he can pick the middle without working it out (MISTAKES 3e). Both are in the check, so 2 of its 6 items can be passed by picking the middle."
+   ],
+   "change": [
+    "est()/row2(): decoys that do not always bracket the right one (for row2: 345 × 3 and 345 × 300 sometimes, a × t × 100 and a × t × 1000 other times; for est: e × 10 and e × 100 or e ÷ 10 and e ÷ 100)."
+   ],
+   "upgrade": [
+    "The hall fills row by row behind the multiplication."
+   ]
+  },
+  "g5-math/div6a": {
+   "reviewer": "independent (seat REV3, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "teach3 'less than what you divide by' (no 'divisor'): fixed.",
+    "Home question asks full buses and boys left: fixed.",
+    "Upgrade: the last trip asks how many vans in all (8): works."
+   ],
+   "answers": "tens/fit/off/qr2/long recomputed; hook about 7; 276 ÷ 4 = 69; 23 × 7 = 161; 2,400 ÷ 60 = 40; 147 ÷ 23 = 6 R 9; 174 ÷ 29 = 6; 3,500 ÷ 70 = 50; 158 ÷ 32 = 4 R 30; 287 ÷ 41 = 7; trips 6 R 9, 6, 8 R 2, 7, 7 R 39 then 8 vans; oops 5 R 29 to 6; mixed 7,704, 52,000, 1,225, 31,625; home 250 ÷ 48 = 5 full, 10 left. No wrong answer.",
+   "missing": [
+    "fit(): the right number is always the middle of the three (the decoys are always one ×10 bigger and one ÷10 smaller, or one more and one less), so he can pick the middle without working it out (MISTAKES 3e) (q − 1, q, q + 1). It is in the check and in the mixed review.",
+    "off(): 'He tried g. Is it right?' is never 'Just right' (too big and too small are half and half), so the answer to 'Is it right?' is always no."
+   ],
+   "change": [
+    "fit(): decoys q + 1 and q + 2 or q − 1 and q − 2 sometimes.",
+    "off(): about one in four, a guess that is just right."
+   ],
+   "upgrade": [
+    "A van fills seat by seat as he multiplies to check."
+   ]
+  },
+  "g5-math/div6b": {
+   "reviewer": "independent (seat REV3, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "teach1 step 2: '86 is about 80. 24 is about 20. 80 ÷ 20 = 4.': fixed.",
+    "Upgrade: packed boxes stack up in the big moment: works."
+   ],
+   "answers": "two/four/zero/first/chk recomputed (first: hundreds 724, tens 476 of 1,200; chk: yes 597, no 603); hook about 40; 147 ÷ 23 = 6 R 9; 36 × 24 = 864; teach 864 ÷ 24 = 36 step by step, 2,460 ÷ 12 = 205, 205 × 12 = 2,460; 928 ÷ 32 = 29; 1,560 ÷ 15 = 104; 1,350 ÷ 18 = 75; orders 36, 75, 205, 51, 62 R 24; oops 1,000 ÷ 25 = 40; mixed 60, 21,801, 305,020,000, 7 R 4. No wrong answer.",
+   "missing": [
+    "The oops 'why' ends 'Check: 25 × 4 = 100.', which checks the wrong answer and may confuse him."
+   ],
+   "change": [
+    "End it 'Check: 25 × 40 = 1,000.'"
+   ],
+   "upgrade": []
+  },
+  "g5-math/ord6": {
+   "reviewer": "independent (seat REV3, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons or fixes)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "par() never below 1 (and first() the same): fixed, lowest par answer 1 in 1,200 draws.",
+    "two() never two equal parts: fixed.",
+    "'an $18 lulav' in the hook and list 1: fixed.",
+    "List 3 'How much change?', list 4 'What does each family pay?': fixed."
+   ],
+   "answers": "md/two/ltr/par/brk/first recomputed (every answer a whole number of 1 or more; two() never two equal parts; par() lowest 1); hook $108 ($900 if you add first); (4 + 3) × 6 = 42; 45 × 12 = 540; 24 ÷ 4 × 2 = 12; 3 × [20 − (4 + 6)] = 30; 7 + 3 × 5 = 22; 36 ÷ 6 × 3 = 18; 2 × [15 − (3 + 4)] = 16; lists $108, $26, $30 change, $29 each, $36 left; oops 20 − 2 × 5 = 10 (90 if you take away first); mixed 42, 8,316, 7, 30. No wrong answer.",
+   "missing": [
+    "first(): the answer is always '× first' (800 of 800 draws): the expression is always a + b × c − d. It is in Level 1 and in the check (MISTAKES 3d)."
+   ],
+   "change": [
+    "first(): draw the expression from a few shapes so each sign is sometimes first: (a + b) × c (+ first), a − b + c (− first), a ÷ b × c (÷ first), a + b × c − d (× first)."
+   ],
+   "upgrade": [
+    "The market table fills item by item behind each shopping list."
+   ]
+  }
+ },
+ "three_changes": [
+  "Middle-of-three decoys in div6a fit, mul6 est and row2, pv6a worth and zeros: make the right number sometimes the smallest or the biggest (fix it once in a shared helper).",
+  "ord6 first(): vary the expression so +, −, ÷ or ( ) is sometimes first.",
+  "div6a off(): sometimes a guess that is just right; div6b oops why: 'Check: 25 × 40 = 1,000.'"
+ ]
+}

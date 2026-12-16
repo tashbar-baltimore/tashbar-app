@@ -6,7 +6,7 @@ var SF = ['Sentence', 'Fragment'], WM = ['who (the naming part)', 'what happened
 GRU({
   id: 'gr-g2-1', code: 'GRAM.L02.01',
   skill: 'I can tell a sentence from a fragment.',
-  builds: 'Grade 1: a capital to start, a period to stop',
+  builds: 'Level 1: a capital to start, a period to stop',
   photos: [['/pics/g1-sukkah-p1.webp', 'Shmuli and Eli hold up a long paper chain'], ['/pics/g1-sukkah-p3.webp', 'Shmuli, Eli and Abba run through the rain with a box'], ['/pics/g1-sukkah-p6.webp', 'Shmuli and Eli point at a rainbow over the sukkah']],
   hook: { label: 'The sukkah note', title: 'Shmuli wrote a note. Something is missing!',
     pic: '/pics/g1-sukkah-p2.webp', alt: 'Shmuli stands on a step stool and hangs a paper chain in the sukkah',

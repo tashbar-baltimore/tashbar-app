@@ -78,3 +78,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Fixed REV3 notes: div3's first two screens have the pushka picture; times0's kiddush trays show real food.
 - Engine: `it.then` on any item: after he gets it right, the next part asks (shade first, then say Yes or No). Fraction lessons frac3a-e now review today's skill and make him shade or count before he picks; frac3d sometimes has equal pans.
 - MATH-G6 review fixed: a Grade 5 order-of-operations item could have a negative answer (now never); the 10-place chart stays on one line with the words above it; long typed answers fit a phone.
+- Grade 5 Math batch 6 passed review (MATH-G6-FIX): billions and powers of ten, multiplying by 2 digits, dividing by tens, long division by 2 digits, order of operations now meet every rule (g5-math pv6a, mul6, div6a, div6b, ord6).
+- Waits on 2L: some practice picks always have the right number in the middle, and one always answers '× first' (scored 3, not blocking; listed on the math card).
