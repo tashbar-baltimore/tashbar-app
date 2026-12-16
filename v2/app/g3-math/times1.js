@@ -109,8 +109,8 @@
       '<div class="donepic"><img src="' + PIC.trays + '" alt="Four boys at a table with plates that each hold the same number of cookies"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your bake sale</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> set the table in rows. Say the times fact.</div>');
+      '<div class="home"><b>At home:</b> set the table in rows. Say the times fact.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-cookies-cooling-rack.webp', 'Cookies cooling on a rack'], ['/pics/g2m-rugelach-plate.webp', 'A plate of rugelach']], id: 'g3-times1', skill: 'I can multiply by 0, 1, 2, 5 and 10.', grower: { label: 'Pushka coins', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-cookies-cooling-rack.webp', 'Cookies cooling on a rack'], ['/pics/g2m-rugelach-plate.webp', 'A plate of rugelach']], id: 'g3-times1', skill: 'I can multiply by 0, 1, 2, 5 and 10.', builds: 'Arrays, and counting by 5s and 10s', grower: { label: 'Pushka coins', slots: 40 }, screens: S }); });
 })();

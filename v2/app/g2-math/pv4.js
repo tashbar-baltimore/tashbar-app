@@ -96,7 +96,7 @@
   S.push({ id: 'big', sec: 'build', label: 'The phone rings', run: function bigRun(sc) {
     var d = CALLS[ci], target = cur + d; window.__big = { n: target, start: H(cur) }; STAGE.item();
     PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Call ' + (ci + 1) + ' of 4: "<em>' + WORD[d] + '</em>, please!"') + '</div>' +
-      '<p><span class="slip">☎️ The order is <b>' + cur + '</b>. Change it.</span></p><div id="w"></div>');
+      '<p><span class="slip">The order is <b>' + cur + '</b>. Change it.</span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { trade: true, brk: true, start: H(cur), check: 'Send it' }, function (v, el) {
       var val = v[0] * 100 + v[1] * 10 + v[2];
       if (val !== target) { STAGE.wrong(el); PV.fb('no', '<span style="display:inline-block;vertical-align:middle">' + PV.pieces(v[0], v[1], v[2], 4) + '</span> That is ' + val + '. ' + jumpWhy(cur, d)); return; }
@@ -137,8 +137,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zaidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your phone orders</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> say a number to Abba. He says 10 more. You say 100 more!</div>');
+      '<div class="home"><b>At home:</b> say a number to Abba. He says 10 more. You say 100 more!</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-pv4', skill: 'I can find 10 or 100 more and less.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-pv4', skill: 'I can find 10 or 100 more and less.', builds: 'Comparing numbers, and 10 more (Grade 1)', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

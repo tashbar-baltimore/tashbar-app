@@ -86,5 +86,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Split it, multiply each part, <em>add</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your library orders', home: 'a pack has 24 pencils. How many in 3 packs? Split 24 first.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g3-mul3', skill: 'I can multiply a big number by one digit, part by part.', grower: { label: 'Chumashim shelved', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g3-mul3', skill: 'I can multiply a big number by one digit, part by part.', builds: 'Times tens, and every fact to 10 × 10', grower: { label: 'Chumashim shelved', slots: 40 }, screens: S }); });
 })();

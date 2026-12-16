@@ -92,12 +92,12 @@
     window.__big = { rank: sorted }; STAGE.item();
     PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Load the van. <em>Smallest</em> order first!') + '</div>' +
       '<div class="cards">' + nums.map(function (n) { return '<button class="card" data-n="' + n + '" style="min-width:150px">' + PV.pieces(H(n)[0], H(n)[1], H(n)[2], 3) + '<b>' + n + '</b></button>'; }).join('') + '</div>' +
-      '<div class="slipline" id="van" style="min-height:90px;background:#f6ead1;border-radius:18px;padding:8px">🚚</div>');
+      '<div class="slipline" id="van" style="min-height:90px;background:#f6ead1;border-radius:18px;padding:8px"></div>');
     PV.$$('[data-n]').forEach(function (b) { b.onclick = function () {
       var n = +b.dataset.n, want = sorted[got.length];
       if (n !== want) { STAGE.wrong(b); PV.fb('no', n + ' is not the smallest left. Try ' + want + '? ' + PV.whyCmp(want, n).replace(/^.*?Look/, 'Look')); return; }
       got.push(n); b.disabled = true; b.classList.add('pick'); STAGE.tone([[500 + got.length * 90, .1, .12, 'sine']]);
-      PV.$('#van').innerHTML = '🚚 ' + got.map(function (x) { return '<span class="sl full" style="display:inline-grid;place-items:center;min-width:90px">' + x + '</span>'; }).join('');
+      PV.$('#van').innerHTML = '' + got.map(function (x) { return '<span class="sl full" style="display:inline-grid;place-items:center;min-width:90px">' + x + '</span>'; }).join('');
       if (got.length === 4) { STAGE.right(b); PV.log.product.push({ who: 'Van loaded', slip: got.join(' &lt; ') }); PV.fb('ok', 'Loaded! ' + got.join(' &lt; ')); PV.next(); }
       else PV.info('Good! Which is smallest now?');
     }; });
@@ -139,8 +139,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Zaidy and the boys with the packed orders"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your van</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> find two prices or page numbers. Which is bigger? Say it with "more than".</div>');
+      '<div class="home"><b>At home:</b> find two prices or page numbers. Which is bigger? Say it with "more than".</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-pv3', skill: 'I can compare numbers with &lt;, = and &gt;.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-pv3', skill: 'I can compare numbers with &lt;, = and &gt;.', builds: 'What each digit is worth', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

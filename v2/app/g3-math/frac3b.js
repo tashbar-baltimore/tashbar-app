@@ -110,8 +110,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Two boys hold up pizza pieces to compare them"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your fair shares</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> fold a paper in half, then again. How many fourths make 1/2?</div>');
+      '<div class="home"><b>At home:</b> fold a paper in half, then again. How many fourths make 1/2?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/cheese-pizza-basil.webp', 'A cheese pizza with basil']], id: 'g3-frac3b', skill: 'I can find equal fractions: the same share with a new name.', grower: { label: 'Fair shares', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/cheese-pizza-basil.webp', 'A cheese pizza with basil']], id: 'g3-frac3b', skill: 'I can find equal fractions: the same share with a new name.', builds: 'Fractions on a number line', grower: { label: 'Fair shares', slots: 40 }, screens: S }); });
 })();

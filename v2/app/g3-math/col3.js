@@ -115,8 +115,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your order board</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> add two prices from a receipt, in columns.</div>');
+      '<div class="home"><b>At home:</b> add two prices from a receipt, in columns.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g3-col3', skill: 'I can add and subtract big numbers in columns.', grower: { label: 'Trays baked', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g3-col3', skill: 'I can add and subtract big numbers in columns.', builds: 'Adding and taking away to 1,000, and numbers to 10,000', grower: { label: 'Trays baked', slots: 40 }, screens: S }); });
 })();

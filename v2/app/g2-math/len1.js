@@ -103,8 +103,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Zaidy and the boys with the packed boxes"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your ribbons</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> measure a spoon and a fork. Which is longer?</div>');
+      '<div class="home"><b>At home:</b> measure a spoon and a fork. Which is longer?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-gift-box-ribbon.webp','A box tied with a ribbon'],['/pics/m2-red-satin-ribbon.webp','A long red satin ribbon']], id: 'g2-len1', skill: 'I can measure length in inches with a ruler.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-gift-box-ribbon.webp','A box tied with a ribbon'],['/pics/m2-red-satin-ribbon.webp','A long red satin ribbon']], id: 'g2-len1', skill: 'I can measure length in inches with a ruler.', builds: 'Counting up on a number line', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

@@ -114,8 +114,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="The class tzedakah pushka"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your tzedakah envelopes</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> count the coins in your pushka with a parent.</div>');
+      '<div class="home"><b>At home:</b> count the coins in your pushka with a parent.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-money1', skill: 'I can count coins: quarters, dimes, nickels and pennies.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-money1', skill: 'I can count coins: quarters, dimes, nickels and pennies.', builds: 'Counting by 5s and 10s', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

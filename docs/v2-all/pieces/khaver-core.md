@@ -50,3 +50,13 @@ Smaller notes, one per unit, are in the review file's `change` lists (for exampl
 - Done: `PIC` in `v2/app/g2-words/ws-unit.js` is now empty, so no clip art shows (the mechanism and `cfg.pics` stay). The 63 `px-*` files already in `art/` stay in the library (nothing is deleted without the HoS); the 40 drawings never committed were dropped.
 - Ordered: `docs/art-orders/WS-WORDS-1.md` (152 pictures, `ws-w-<word>.png`), sent as a reply in the WS-KIT-1 email thread.
 - Next: when the pictures arrive, check each against its line, add it to `art/` (original, 800px WebP, catalog row), then fill `PIC` one unit at a time and test with G2ONLY at 1366 and 390.
+
+## Re-review 3 of WS-G2-A, 2026-12-16, by REV1 (session_01BjE2DZ2iqoc2VZDc1hhDvv)
+Every point of re-review 2 is fixed, and the new world-kit pictures pass the picture rules. **ws1, ws2, ws4, ws5, ws6, ws7, ws11, ws13 and ws14 now MEET THE RULES.** Then I tested every rule the units state against 5 common words (VERSION 3, A.2). Six units still teach a rule that breaks:
+- ws3: "Short vowel, then /s/ at the end? Write ss." breaks on bus, yes, this, us and gas. Say "Often ss".
+- ws8: "g before e says /j/" breaks on get, gear and geese. Say "often". "c before e says /s/" is right.
+- ws9, and ws10 teach 3: "Short vowel, then /ch/ ... tch" breaks on much, such, rich and which. Say "Often tch" and name those four.
+- ws12 teach 3: "i before ld or nd says long i" breaks on wind. Say "often". ws12 Who's right? why: "y at the end says long i" breaks on pony and happy. Say "In a one-part word".
+- ws15 teach 3: "/k/ at the end of a long word: c" breaks on attack and backpack, and "long word" is teacher talk. Say "At the end of a two-part word, /k/ is often c".
+- Not wrong, but worth doing: the ws4-ws7 sort hints say "Silent e at the end? Then a says its name". Add "most often" or name the heart words that break it (have, give, come).
+The rules that held: ck, ll and dge after a short vowel; c before e; ai/oa/ow/y with "often".

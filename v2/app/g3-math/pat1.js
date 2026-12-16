@@ -114,8 +114,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="A hand drops a coin into a blue tzedakah pushka"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your pushka lists</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> make a pattern with coins. Can your family find the rule?</div>');
+      '<div class="home"><b>At home:</b> make a pattern with coins. Can your family find the rule?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-coin-nickel.webp', 'A real nickel']], id: 'g3-pat1', skill: 'I can find the rule in a number pattern and use it.', grower: { label: 'Coins in the pushka', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-coin-nickel.webp', 'A real nickel']], id: 'g3-pat1', skill: 'I can find the rule in a number pattern and use it.', builds: 'Skip counting and the times facts', grower: { label: 'Coins in the pushka', slots: 40 }, screens: S }); });
 })();

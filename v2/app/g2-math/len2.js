@@ -106,8 +106,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Two boys measure a table in a beis medrash"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your bookmarks</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> measure your Chumash in cm.</div>');
+      '<div class="home"><b>At home:</b> measure your Chumash in cm.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-colored-paper-stack.webp','A stack of paper in every color'],['/pics/g2m-green-paper-stack.webp','Sheets of green and yellow paper']], id: 'g2-len2', skill: 'I can measure in centimeters and find how much longer.', grower: { label: 'Bookmark box', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-colored-paper-stack.webp','A stack of paper in every color'],['/pics/g2m-green-paper-stack.webp','Sheets of green and yellow paper']], id: 'g2-len2', skill: 'I can measure in centimeters and find how much longer.', builds: 'Measuring in inches with a ruler', grower: { label: 'Bookmark box', slots: 40 }, screens: S }); });
 })();

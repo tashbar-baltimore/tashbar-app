@@ -107,8 +107,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Two boys at a Shabbos table each hold a piece of kugel"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your kugel answers</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> on Shabbos, which is more: 1/4 of the kugel or 1/8?</div>');
+      '<div class="home"><b>At home:</b> on Shabbos, which is more: 1/4 of the kugel or 1/8?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/potato-kugel-in-oven.webp', 'A potato kugel in the oven']], id: 'g3-frac3d', skill: 'I can compare two fractions with the same top or the same bottom.', grower: { label: 'Kugel pieces', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/potato-kugel-in-oven.webp', 'A potato kugel in the oven']], id: 'g3-frac3d', skill: 'I can compare two fractions with the same top or the same bottom.', builds: 'Equal fractions, and fractions that are wholes', grower: { label: 'Kugel pieces', slots: 40 }, screens: S }); });
 })();

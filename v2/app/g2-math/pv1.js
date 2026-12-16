@@ -131,7 +131,7 @@
   S.push({ id: 'big', sec: 'build', label: 'Pack the order', run: function bigRun(sc) {
     var o = ORDERS[oi]; window.__big = o; STAGE.item();
     PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say(oi === 2 ? 'Zaidy has <em>16 trays</em>. Pack them with the fewest pieces.' : 'Order ' + (oi + 1) + ' of 3. Pack it!') + '</div>' +
-      '<p><span class="slip">🧾 ' + o.who + ': <b>' + o.n + '</b> rugelach</span></p><div id="w"></div>');
+      '<p><span class="slip">' + o.who + ': <b>' + o.n + '</b> rugelach</span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { trade: true, start: o.start, check: 'Send it' }, function (v, el) {
       var val = v[0] * 100 + v[1] * 10 + v[2];
       if (val !== o.n) { STAGE.wrong(el); PV.fb('no', '<span style="display:inline-block;vertical-align:middle">' + PV.pieces(v[0], v[1], v[2], 4) + '</span> The van gets <b>' + val + '</b>. ' + o.who + ' needs ' + o.n + '! ' + PV.whyMat(o.n, v) + ' Fix it.'); return; }
@@ -184,9 +184,9 @@
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your Kiddush order</b></p><div class="product">' +
       PV.log.product.map(function (o) { var a = H(o.n); return '<div class="slip">' + o.who + '<b>' + o.n + '</b>' + PV.pieces(a[0], a[1], a[2], 4) + '</div>'; }).join('') +
       '<div class="slip">In all<b>' + tot + '</b>rugelach packed</div></div>' +
-      '<div class="home">🏠 <b>At home:</b> find a number on a box or a page. Tell Abba its hundreds, tens and ones.</div>');
+      '<div class="home"><b>At home:</b> find a number on a box or a page. Tell Abba its hundreds, tens and ones.</div>');
     window.__pv.done = true;
   } });
   S.forEach(function (s, i) { s.i = i; });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-pv1', skill: 'I can build and read numbers to 999.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-pv1', skill: 'I can build and read numbers to 999.', builds: 'Tens and ones (Grade 1)', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

@@ -75,17 +75,18 @@
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.chart([55, 36]), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var ORD = [[36, 47, 'Bris and Kiddush'], [58, 19, 'Two classes'], [45, 45, 'Shabbos twins']], oi = 0;
+  /* five vans that differ: no trade, a trade, a trade from 17 ones, 10 ones make a tray with 0 left, a trade that brings the trays to 9 */
+  var ORD = [[32, 25, 'Bar mitzvah kiddush'], [36, 47, 'Bris and Kiddush'], [58, 19, 'Two classes'], [45, 45, 'Shabbos twins'], [67, 28, 'Siyum party']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'One van', run: function bigRun(sc) {
     var o = ORD[oi], n = o[0] + o[1]; window.__big = { n: n, start: [0, Math.floor(o[0] / 10), o[0] % 10] }; STAGE.item();
-    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Van ' + (oi + 1) + ' of 3. Add the second order.') + '</div>' +
-      '<p><span class="slip">🧾 ' + o[2] + ': <b>' + o[0] + ' + ' + o[1] + '</b></span></p><div id="w"></div>');
+    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Van ' + (oi + 1) + ' of ' + ORD.length + '. Add the second order.') + '</div>' +
+      '<p><span class="slip">' + o[2] + ': <b>' + o[0] + ' + ' + o[1] + '</b></span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { bins: [0, 1, 1], trade: true, start: [0, Math.floor(o[0] / 10), o[0] % 10], check: 'Send it' }, function (v, el) {
       var val = v[1] * 10 + v[2];
-      if (val !== n) { STAGE.wrong(el); PV.fb('no', '<span style="display:inline-block;vertical-align:middle">' + PV.pieces(0, v[1], v[2], 4) + '</span> The van gets ' + val + '. ' + why(o[0], o[1])); return; }
+      if (val !== n) { STAGE.wrong(el); PV.fb('no', '<span style="display:inline-block;vertical-align:middle">' + PV.pieces(0, v[1], v[2], 4) + '</span> The van gets ' + val + ': ' + (val < n ? (n - val) + ' too few' : (val - n) + ' too many') + '! ' + why(o[0], o[1])); return; }
       if (v[0] > 9 || v[1] > 9 || v[2] > 9) { PV.info('Right amount! Now trade 10 for 1.'); return; }
       STAGE.right(el); PV.log.product.push({ who: o[2], slip: o[0] + ' + ' + o[1] + ' = ' + n }); PV.fb('ok', 'Sent! ' + o[0] + ' + ' + o[1] + ' = <b>' + n + '</b>.'); PV.lock();
-      PV.next(oi < 2 ? 'Next van' : 'Next', function () { oi++; if (oi < 3) bigRun(sc); else PV.go(); });
+      PV.next(oi < ORD.length - 1 ? 'Next van' : 'Next', function () { oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); });
     });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'One van', run: function (sc) {
@@ -104,7 +105,7 @@
       { kind: 'stretch', n: b, say: 'Stretch <em>' + b + '</em>.' },
       { kind: 'sign', a: c, b: c + 10, n: '<', say: 'Tap the right sign.' },
       { kind: 'jump', n: d + 100, say: 'What is <em>100 more</em> than ' + d + '?', show: '<div class="num" style="text-align:center">' + d + ' + 100</div>', why: 'One more box: only the hundreds change. <b>' + (d + 100) + '</b>.' },
-      { kind: 'read', n: c, v: H(c), say: 'How many rugelach? Write the number.' }
+      I.chart(pair(true))
     ];
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2c6aad">Mixed review · ' + (i + 1) + ' of 4</p>' }); };
     one();
@@ -119,8 +120,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Zaidy and the boys with the packed orders"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your vans</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> add the ages of two people in your family. Did you trade?</div>');
+      '<div class="home"><b>At home:</b> add the ages of two people in your family. Did you trade?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-add1', skill: 'I can add 2-digit numbers with a trade.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-add1', skill: 'I can add 2-digit numbers with a trade.', builds: 'Trading 10 ones for a ten, and 10 more', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

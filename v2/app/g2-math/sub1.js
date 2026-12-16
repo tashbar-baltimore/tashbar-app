@@ -76,7 +76,7 @@
   S.push({ id: 'big', sec: 'build', label: 'Tomchei Shabbos', run: function bigRun(sc) {
     var o = GIVE[gi], n = o[0] - o[1]; window.__big = { n: n, start: [0, Math.floor(o[0] / 10), o[0] % 10] }; STAGE.item();
     PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Box ' + (gi + 1) + ' of 3. Take out the gift.') + '</div>' +
-      '<p><span class="slip">🎁 ' + o[2] + ' gets <b>' + o[1] + '</b> from ' + o[0] + '</span></p><div id="w"></div>');
+      '<p><span class="slip">' + o[2] + ' gets <b>' + o[1] + '</b> from ' + o[0] + '</span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { bins: [0, 0, 0], brk: true, trade: true, start: [0, Math.floor(o[0] / 10), o[0] % 10], counts: false, check: 'What is left' }, function (v, el) {
       var val = v[1] * 10 + v[2];
       if (val !== n) { STAGE.wrong(el); PV.fb('no', '<span style="display:inline-block;vertical-align:middle">' + PV.pieces(0, v[1], v[2], 4) + '</span> ' + val + ' left? ' + why(o[0], o[1])); return; }
@@ -117,8 +117,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zaidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your Tomchei Shabbos boxes</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> you have 50 cents and spend 35. How much is left?</div>');
+      '<div class="home"><b>At home:</b> you have 50 cents and spend 35. How much is left?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-sub1', skill: 'I can take away 2-digit numbers with a break.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-sub1', skill: 'I can take away 2-digit numbers with a break.', builds: 'Adding with a trade', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();
