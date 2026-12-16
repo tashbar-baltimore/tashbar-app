@@ -6,6 +6,8 @@
    HALF.map is the one list: add a line here when a lesson or a game level is built. Test: node v2/tests/half.js. */
 (function () {
   var MAP = {
+    /* Level 1 Math (seat 2L0) -> The Sky Bridges, chapter 1 (add and take away facts to 20) */
+    'g1-math/add1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.01', does: 'add facts to 20' },
     /* Grade 2 Math, place value -> The Builders' Yard (v2/app/games/yard, levels by rung in its bank.js) */
     'g2-math/pv1': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L03.02', does: 'build and read 3-digit loads' },
     'g2-math/pv2': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L03.03', does: 'stretch and squeeze loads (expanded form)' },

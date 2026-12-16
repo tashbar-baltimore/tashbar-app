@@ -1,0 +1,181 @@
+{
+ "batch": "GRAM-G3-A (grammar g3-1 to g3-5, seat 3L2)",
+ "reviewer": "independent (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG; built none of these lessons; builds Level 4 grammar)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read all five data files line by line and checked every answer: every sort card against every bin, every pick against every option, every build against its tiles (decoys and other right orders), every tap against its text, every why against its item. Tested each rule against 5 or more sentences that could break it (fragments: Hop hid., The big bowl of sweet batter.; questions: Abba asked who ate the cake., You found it?; commands: You stay here., Please pass the eggs., Licked/Lick; exclamations: How sweet is it? / How sweet it is!, What a mess this is!). Played all five to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails. Looked at g3-1's first screen (Builds on shown), and g3-5's Level 2 'What kind is it?' at 390.",
+ "lessons": {
+  "grammar/g3-1": {
+   "reviewer": "independent (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG; built none of these lessons; builds Level 4 grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "answers": "Every answer right. Every sort card fits one bin; every fragment misses exactly the part the item says; build decoys (licking, being, dripping ...) never make a sentence; alt orders cover the two-name and pick-who builds.",
+   "missing": [
+    "Pictures 3: practice screens are words and tiles; the cake story shows only as a thumbnail there.",
+    "Mixed 3: the plural sort (egg, cakes, bowls, spoon) is done by spotting a final s."
+   ],
+   "change": [],
+   "upgrade": [
+    "The last line 'Shmuli said it was yummy.' sits oddly in a note Shmuli writes as 'I'; drop Shmuli from the pick list or say 'I said'."
+   ]
+  },
+  "grammar/g3-2": {
+   "reviewer": "independent (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG; built none of these lessons; builds Level 4 grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 3,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Needs work: two items he can answer by looks (NEVER BEND 7)",
+   "wrong_answers": [],
+   "answers": "Every answer right (every end mark, every moved word, every built question). No wrong answer.",
+   "missing": [
+    "Check 2 and together 3: 'Which one is a question?' ('Abba asked who ate the cake.' / 'Who ate the cake?', and the check's 'Shmuli asked what Zeidy wants.' / 'What does Zeidy want?'): only one choice ends with ?, so he can pick by the mark alone. Show both without end marks.",
+    "Practice 3: in every tell-or-ask sort the only card that starts with a capital is a statement (Zeidy will come at four, Abba knows who spilled it, Hop knows why it fell): a look cue. Give a question card a name first too (Zeidy, can you come ...) or start no card with a name.",
+    "Teach 3: 'helper word' is used for the is in 'Hop is hungry' and 'The cake was too soft' (a linking verb, not a helper). Level 4 teaches main/helping and linking verbs apart (GRAM.L04.14, L04.16). Say 'a word like is, can or will' instead of calling every one a helper word."
+   ],
+   "change": [
+    "we 4 and check 8: show the two choices without end marks.",
+    "The tell-or-ask sorts: no capital-letter cue.",
+    "Teach 2-3 and the whys: 'a word like is, can, will' (not 'helper word' for is/was/are)."
+   ],
+   "upgrade": [
+    "'Builds on: Lesson 1: fixing fragments' could say 'Level 3, Lesson 1'."
+   ]
+  },
+  "grammar/g3-3": {
+   "reviewer": "independent (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG; built none of these lessons; builds Level 4 grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "answers": "Every answer right. Every tap list holds each word once in its text; every 'written right' pick has exactly one line with all three things right; build decoys (eli, i, hop, .) never make a right line; the pick-who alt list covers every pair.",
+   "missing": [
+    "Pictures 3, as g3-1."
+   ],
+   "change": [],
+   "upgrade": [
+    "Mixed: 'Who joined them right? Who's right?' says the same thing twice; 'Who joined them right?' is enough."
+   ]
+  },
+  "grammar/g3-4": {
+   "reviewer": "independent (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG; built none of these lessons; builds Level 4 grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 2,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Needs work: one rule that is not always true (NEVER BEND 1)",
+   "wrong_answers": [],
+   "answers": "Every answer right: every command/fragment card has one answer (no verbs with the same past form, as the header says), every build decoy (held, washed, got, brought) makes a fragment, the last-step alt list covers give and show.",
+   "missing": [
+    "Teach 2: 'The subject you is hidden. It is not written.' is not always true: 'You stay here.' and 'You go first.' are commands with you written. Say 'Most of the time, you is not written.' (The oops choice 'It needs the word you written at the very start' stays wrong for the recipe.)"
+   ],
+   "change": [
+    "Teach 2 step 2 and the end line: 'Most of the time, you is not written.'"
+   ],
+   "upgrade": [
+    "A picture on the practice screens would pull him in more (pictures 3)."
+   ]
+  },
+  "grammar/g3-5": {
+   "reviewer": "independent (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG; built none of these lessons; builds Level 4 grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Needs work: many items he can answer by the end mark alone (NEVER BEND 7)",
+   "wrong_answers": [],
+   "answers": "Every answer right: every end mark has a how-it-was-said line (one right mark each), every How/What sort card is placed right by word order, the pick-a-word alt list covers good, sweet, soft. No wrong answer.",
+   "missing": [
+    "Practice 2 and check 2: the lesson teaches 'How sweet is it?' asks and 'How sweet it is!' shows feeling by word order, but the picks show the end marks, so the mark gives the answer: together 4 ('Which one is an exclamation?' How fast is Hop? / How fast Hop is!); Level 2 items 1, 2, 3, 5 and the 'How hot the oven is!' Who's right (the ! is on screen); check 4 ('How long the line is!'), 9 ('This oven is so hot!') and 11 ('How tall is the cake?'). Only the sorts (no marks) test it. Show these without end marks (or with ___) and let the word order, or the how-it-was-said line, decide."
+   ],
+   "change": [
+    "Every 'Which one is an exclamation / asks / shows strong feeling' pick and 'What kind is it?': show the sentences without end marks.",
+    "Then re-play: the Level 2 ask-or-feel ladder should be decided by word order only."
+   ],
+   "upgrade": [
+    "A picture on the practice screens (pictures 3)."
+   ]
+  }
+ }
+}
