@@ -1,0 +1,31 @@
+# HANDOFF: seat 3L3, Grammar Level 4 (then Level 5)
+
+**Seat:** 3L3 in `docs/v2-all/program/LANES.md`. Session session_019CjfB6guMhk3BUEHtjEAQG, from 2026-12-16 14:05 UTC, prompt `docs/v2-all/program/PROMPT-V4.md`.
+**Files (only this seat writes them):** `v2/app/grammar/g4-*.js|html`, this HANDOFF. Card: `docs/v2-all/pieces/core-grammar.md` (Level 4 section).
+
+## Done
+- g4-1 Four kinds of sentences (GRAM.L04.01): built, Done at 1366 and 390 (with misses), 0 fails; audit: everything met except the independent review.
+- Maker `gr-unit.js` (3L owns it): two backward-safe additions only: the Grades 4-5 cast pictures in CAST (Avrumi, Tzvi Hirsch, Yehuda, Binyamin) and their names in NAMES (so a name tile keeps its capital).
+
+## Next (exact)
+1. Build g4-2 (GRAM.L04.02 Subjects and predicates: complete and simple subject/predicate), g4-3 (compound subjects and predicates), g4-4 (compound sentences and conjunctions), g4-5 (complex sentences). Same story: Lost on the Ridge Trail (`docs/core-growth/texts/C45/B2-plan.md`), pictures `core-c45-b2-ch*`.
+2. Each: add to `v2/tests/g2-math-pv.js` LESSONS (product 4), set `lesson` in program.json, run the test (below), look at screens, audit, mk.py.
+3. Ask review: one line GRAM-G4-A (g4-1 to g4-5) in LANES review queue. Then, while it waits: review the oldest batch I did not build.
+
+## Decided and why
+- Story world: the Grades 4-5 cast and Book B2 (camp, storm, lost on the trail) so Level 4 boys see their own cast; our own sentences.
+- `builds` in kid words ("Level 3: commands and exclamations"), never a file name (MISTAKES 27).
+- End-mark items never have two right answers: What/How exclamations offer only ? and !; calm commands say "calmly"; sort cards have no end mark so he sorts by meaning (MISTAKES 7c).
+- The notebook step taps whole sentence cards, not inline words: inline taps strike a word that is right (MISTAKES 22).
+- Instructions kept to 8 words (the test checks it for every lesson in this list).
+
+## Open problems / waits on
+- "Builds on" is not shown on the first screen: gr-unit.js does not pass `builds` to PV.run yet (3L is fixing it in the maker, REV1 note).
+- Game half: The Switch Yard has no Level 4 lines yet, so the lesson ends with its "Coming soon" screen (waits on seat 3G).
+
+## How to run the checks
+```
+G2ONLY=grammar/g4-1 [G2SHOTS=<dir>] node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js
+STDAUDIT=<f.json> STDAUDIT_FAST=1 G2ONLY=grammar/g4-1 node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js && python3 docs/v2-all/program/audit.py <f.json>
+python3 docs/v2-all/program/mk.py
+```

@@ -1,6 +1,6 @@
 /* v2/app/grammar/g2-5.js: Grammar Grade 2, Lesson 5: Predicates (the telling part).
    SOURCE: skill and order from her grammar books (Grade 3 book lessons 12 and 14: Predicates, Complete Sentences). Our own sentences (her rule).
-   The rule taught: the predicate tells what the subject does or is. It starts with the action word (or is / was) and runs to the end mark.
+   The rule taught: the predicate tells what the subject does or is. It usually starts with the action word (or is / was; helpers like can and will come first) and runs to the end mark.
    Subject + predicate = a complete sentence. Builds on: Lesson 4, subjects. Engine: gr-unit.js. Story: Shmuli and Eli's sukkah. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var NT = ['Subject (who or what)', 'Predicate (does or is)'];
@@ -21,9 +21,9 @@ GRU({
     { label: 'what he did', title: 'The <em>predicate</em> tells what the subject did.', text: 'Eli shook the wet chairs.',
       steps: [['The subject: <b>Eli</b>.', [0], 'hA'], ['Ask: what did Eli do? <b>shook the wet chairs</b>.', [1, 2, 3, 4], 'hB'], ['That is the <b>predicate</b>, the telling part.', []]],
       end: 'Subject: who. Predicate: what he did.' },
-    { label: 'the action word', title: 'The predicate starts with the <em>action word</em>.', text: 'The hot soup bubbled in the pot.',
+    { label: 'the action word', title: 'The predicate usually starts with the <em>action word</em>.', text: 'The hot soup bubbled in the pot.',
       steps: [['The subject: <b>The hot soup</b>.', [0, 1, 2], 'hA'], ['The action word: <b>bubbled</b>. The predicate starts here.', [3], 'hD'], ['It runs to the end: <b>bubbled in the pot</b>.', [4, 5, 6], 'hB']],
-      end: 'Find the action word. The predicate starts there.' },
+      end: 'Find the action word. The predicate usually starts there.' },
     { label: 'what he is', title: 'Some predicates tell what someone <em>is</em>.', text: 'Zeidy was very happy.',
       steps: [['The subject: <b>Zeidy</b>.', [0], 'hA'], ['No action here. <b>was</b> tells how he is.', [1], 'hD'], ['The predicate: <b>was very happy</b>.', [2, 3], 'hB']],
       end: 'A predicate tells what the subject does, or what it is.' }
