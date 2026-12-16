@@ -32,8 +32,8 @@ GRU({
     { label: 'the hidden you', title: 'The subject is <em>you</em>. It is hidden.', text: 'Please pass the eggs.',
       steps: [['Who should pass the eggs? <b>You</b>, the one I talk to.', []], ['Most of the time, <b>you</b> is not written. It is hidden.', []], ['<b>Please</b> makes a command polite.', [0], 'hA'], ['The action: <b>pass the eggs</b>.', [1, 2, 3], 'hB']],
       end: 'The hidden subject is you. So a command is a whole sentence.' },
-    { label: 'command or fragment', title: 'Command or <em>fragment</em>?', text: 'Lick the spoon.',
-      steps: [['<b>Licked the spoon.</b> Who licked it? It does not say. A fragment.', []], ['<b>Lick the spoon.</b> It tells you to do it now.', [0], 'hB'], ['The hidden subject is you. It is a command.', [0, 1, 2], 'hA']],
+    { label: 'command or fragment', title: 'Command or <em>fragment</em>?', text: 'Lick the spoon.', vs: 'Licked the spoon.',
+      steps: [['Sentence 1: who licked it? It does not say. A fragment.', []], ['Sentence 2 tells you to do it now.', [0], 'hB'], ['The hidden subject is you. It is a command.', [0, 1, 2], 'hA']],
       end: 'Tells you to do it now? A command. Already done, with no who? A fragment.' }
   ],
   we: [

@@ -29,11 +29,11 @@ GRU({
     { label: 'strong feeling', title: 'An <em>exclamation</em> shows strong feeling.', text: 'The cake is so flat!',
       steps: [['Shmuli is very surprised.', []], ['It shows strong feeling. It is an exclamation.', [3, 4], 'hA'], ['An exclamation ends with an exclamation mark.', [5], 'hB']],
       end: 'Strong feeling? End with an exclamation mark.' },
-    { label: 'calm or strong', title: 'The <em>feeling</em> picks the end mark.', text: 'Hop ate the frosting!',
-      steps: [['Abba says it calmly: <b>Hop ate the frosting.</b> A statement.', []], ['Shmuli shouts it in shock:', [0, 1, 2, 3], 'hA'], ['Same words. Strong feeling: an exclamation mark.', [4], 'hB']],
+    { label: 'calm or strong', title: 'The <em>feeling</em> picks the end mark.', text: 'Hop ate the frosting!', vs: 'Hop ate the frosting.',
+      steps: [['Abba says sentence 1 calmly. A statement.', []], ['Shmuli shouts sentence 2 in shock.', [0, 1, 2, 3], 'hA'], ['Same words. Strong feeling: an exclamation mark.', [4], 'hB']],
       end: 'Calm: a period. Strong feeling: an exclamation mark.' },
-    { label: 'How...!', title: '<em>How</em> can ask, or show feeling.', text: 'How sweet the frosting is!',
-      steps: [['<b>How sweet is the frosting?</b> This asks. <b>is</b> comes before the frosting.', []], ['<b>How sweet the frosting is!</b> Here the word <b>is</b> comes at the end.', [4], 'hA'], ['It shows strong feeling. It is an exclamation.', [5], 'hB']],
+    { label: 'How...!', title: '<em>How</em> can ask, or show feeling.', text: 'How sweet the frosting is!', vs: 'How sweet is the frosting?',
+      steps: [['Sentence 1 asks. The word <b>is</b> comes before <b>the frosting</b>.', []], ['In sentence 2, the word <b>is</b> comes at the end.', [4], 'hA'], ['It shows strong feeling. It is an exclamation.', [5], 'hB']],
       end: 'How sweet is it? asks. How sweet it is! shows feeling.' }
   ],
   we: [

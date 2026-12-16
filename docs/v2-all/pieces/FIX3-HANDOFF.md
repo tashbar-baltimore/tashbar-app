@@ -36,6 +36,8 @@ Seat FIX3: session_01Ub8m76eSfsGb8Ae9A7Pv6T, from 2026-12-16 17:30 UTC.
    Other folders (k-numbers, k-shapes, kodesh, writing, math): the 28 flags there are comments, spoken chant halves and sentence
    pieces; nothing to fix.
 12. FIX1-C: 3L claimed it a moment before me; my read is a note on its row (not a review).
+13. **Grammar teach screens (maker):** gr-unit.js puts every teach end line in a 'The point' box; opt-in `vs` (a compared sentence
+   side by side) on the 7 screens that compare two whole sentences (g3-1 x2, g3-2, g3-4, g3-5 x2, g4-6). Review FIX3-B asked.
 
 ## Owners told (only these parts of their files changed)
 - 1L2 (g4-words, g5-words): `hook:` blocks and capitals. 1L / FIX1 (g2-words ws1-15): `hook` and capitals.
@@ -43,7 +45,7 @@ Seat FIX3: session_01Ub8m76eSfsGb8Ae9A7Pv6T, from 2026-12-16 17:30 UTC.
 - 2L (g2-g5 math): 7 openings, home lines, eq6, times0. 2L0 (g1-math): home lines. BLEND (stage): `PV.pair` added, nothing else.
 
 ## Next (exact)
-1. FIX3-A: Pass (3L); its 2 must-fix and 3 small notes fixed and played (10 OK, 0 fails). Reviewed SW-4-FIX (Pass). Next: the next unreviewed batch in the queue (never my own), else item 3.
+1. FIX3-A: Pass (3L); its 2 must-fix and 3 small notes fixed and played (10 OK, 0 fails). Reviewed SW-4-FIX (Pass). Next: FIX3-B waits for review; meanwhile review the next unreviewed batch (never my own); then math teach screens that compare (`worked()` with two models) if any.
 2. While FIX3-A waits: item 3 below.
 3. Reading (Review Rooms, `review-room/lessons/T-*.json`, keeper session_01XZmJ1bT8T33afRojZfnMYx): rule 14 not checked by any script
    yet; extend focus.py to read the JSON lessons, then fix with the keeper.

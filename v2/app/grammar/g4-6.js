@@ -47,8 +47,8 @@ GRU({
     { label: 'a comma is not enough', title: 'A comma <em>alone</em> cannot join them.', text: 'The wind howled, the boat rocked.',
       steps: [['Two sentences again.', [0, 1, 2, 4, 5, 6], 'hA'], ['Only a comma between them. Still a <b>run-on</b>!', [3], 'hD'], ['A comma needs a joining word too: <b>, and</b>.', []]],
       end: 'A comma alone is not enough. Add a joining word too.' },
-    { label: 'two ways to fix it', title: 'Fix it <em>two</em> ways.', text: 'The wind howled. The boat rocked.',
-      steps: [['Way 1: a period, then a capital letter.', [3, 4], 'hD'], ['Way 2: <b>The wind howled, and the boat rocked.</b>', []], ['Both are right. Pick the one that sounds best.', []]],
+    { label: 'two ways to fix it', title: 'Fix it <em>two</em> ways.', text: 'The wind howled, and the boat rocked.', vs: 'The wind howled. The boat rocked.',
+      steps: [['Way 1 (sentence 1): a period, then a capital letter.', []], ['Way 2 (sentence 2): a comma, then a joining word.', [3, 4], 'hD'], ['Both are right. Pick the one that sounds best.', []]],
       end: 'A period and a capital, or a comma and a joining word.' }
   ],
   we: [

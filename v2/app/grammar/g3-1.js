@@ -27,11 +27,11 @@ GRU({
     { label: 'two parts', title: 'A sentence tells a <em>whole</em> thought.', text: 'Shmuli stirred the batter.',
       steps: [['Who? <b>Shmuli</b>. That is the subject.', [0], 'hA'], ['What did he do? <b>stirred the batter</b>. That is the predicate.', [1, 2, 3], 'hB'], ['Both parts are here. It is a sentence.', []]],
       end: 'Most sentences need both parts: who, and what happened.' },
-    { label: 'no subject', title: 'No subject? Add <em>who</em>.', text: 'Hop jumped on the cake.',
-      steps: [['Shmuli wrote: <b>Jumped on the cake.</b> Who jumped? It does not say.', []], ['Add the subject: <b>Hop</b>.', [0], 'hA'], ['Now it is a whole thought.', [1, 2, 3, 4], 'hB']],
+    { label: 'no subject', title: 'No subject? Add <em>who</em>.', text: 'Hop jumped on the cake.', vs: 'Jumped on the cake.',
+      steps: [['Shmuli wrote sentence 1. Who jumped? It does not say.', []], ['Add the subject: <b>Hop</b>.', [0], 'hA'], ['Now it is a whole thought.', [1, 2, 3, 4], 'hB']],
       end: 'No subject? Add who or what.' },
-    { label: 'no predicate', title: 'No predicate? Add <em>what happened</em>.', text: 'The big cake fell flat.',
-      steps: [['Shmuli wrote: <b>The big cake.</b> What about it? It does not say.', []], ['Keep the subject: <b>The big cake</b>.', [0, 1, 2], 'hA'], ['Add the predicate: <b>fell flat</b>.', [3, 4], 'hB']],
+    { label: 'no predicate', title: 'No predicate? Add <em>what happened</em>.', text: 'The big cake fell flat.', vs: 'The big cake.',
+      steps: [['Shmuli wrote sentence 1. What about it? It does not say.', []], ['Keep the subject: <b>The big cake</b>.', [0, 1, 2], 'hA'], ['Add the predicate: <b>fell flat</b>.', [3, 4], 'hB']],
       end: 'No predicate? Add what happened.' }
   ],
   we: [
