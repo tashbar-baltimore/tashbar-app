@@ -21,7 +21,7 @@ GRU({
   game: { game: 'switch-yard', skill: 'GRAM.L04.22' },
   alt: {},
   photos: [['/pics/core-c45-b5-ch11.webp', 'Two boys read the old 1904 logbook'], ['/pics/core-c45-b5-ch8.webp', 'Reb Shimon tells his story; the old logbook on the table'], ['/pics/core-c45-b5-ch5.webp', 'Reb Shimon climbs to the lantern room with a flashlight; the boys watch']],
-  hook: { label: 'Whose is it?', title: 'A short word for <em>who owns it</em>',
+  hook: { label: 'Whose is it?', title: 'A word for <em>who owns it</em>',
     pic: '/pics/core-c45-b5-ch11.webp', alt: 'Two boys read the old 1904 logbook',
     pair: [{ text: '<b>Reb Shimon\'s</b> log is old.' }, { text: '<b>His</b> log is old.' }], point: '<b>His</b> takes the place of <b>Reb Shimon\'s</b>. It tells who owns the log.',
     lines: ['<b>Reb Shimon\'s</b> log is old.', '<b>His</b> log is old.', 'Today: my, his, its, our, their.'] },
@@ -31,7 +31,7 @@ GRU({
     T('He row, and they rests.', ['row', 'rests'], 'Tap every verb that is wrong.', '<b>He rows</b>. <b>They rest</b>.')
   ],
   teach: [
-    { label: 'before a thing', title: '<em>My, his, our, their</em> come before a thing.', text: 'Cody has his lamp, and we have our map.',
+    { label: 'before a thing', title: 'Before a thing: <em>my, our, their</em>', text: 'Cody has his lamp, and we have our map.',
       steps: [['<b>His lamp</b>: the lamp is Cody\'s.', [2, 3], 'hA'], ['<b>Our map</b>: the map is ours.', [8, 9], 'hB'], ['The word tells who owns the thing.', []]],
       end: 'My, his, its, our, their: before a thing.' },
     { label: 'alone', title: '<em>Mine, ours, theirs</em> stand alone.', text: 'The lamp is mine. The boat is theirs.',

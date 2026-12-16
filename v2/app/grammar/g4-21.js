@@ -15,7 +15,7 @@ var PB = 'Build it. Pick the right pronoun.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
   id: 'gr-g4-21', code: 'GRAM.L04.20',
-  skill: 'I can choose I or me, he or him.',
+  skill: 'I can choose between I and me.',
   builds: 'Level 4, Lesson 20: pronouns and the nouns they stand for',
   game: { game: 'switch-yard', skill: 'GRAM.L04.20' },
   alt: {},
@@ -30,10 +30,10 @@ GRU({
     T('Cody had a rope, and he tied it.', ['he', 'it'], 'Tap every pronoun.', 'Pronouns: <b>he</b> and <b>it</b>.')
   ],
   teach: [
-    { label: 'before the verb', title: '<em>I, he, we, they</em> do the action.', text: 'We rowed, and they waved.',
+    { label: 'before the verb', title: '<em>I, he, we, they</em> do it.', text: 'We rowed, and they waved.',
       steps: [['<b>We</b> comes before the verb <b>rowed</b>.', [0, 1], 'hA'], ['<b>They</b> comes before <b>waved</b>.', [4, 5], 'hB'], ['These words do the action.', []]],
       end: 'Before the verb: I, he, we, they.' },
-    { label: 'after the verb', title: '<em>Me, him, us, them</em> get the action.', text: 'Reb Shimon called us and thanked them.',
+    { label: 'after the verb', title: '<em>Me, him, us, them</em> get it.', text: 'Reb Shimon called us and thanked them.',
       steps: [['<b>Us</b> comes after <b>called</b>.', [2, 3], 'hA'], ['<b>Them</b> comes after <b>thanked</b>.', [5, 6], 'hB'], ['These words get the action.', []]],
       end: 'After the verb, or after to, for, with: me, him, us, them.' },
     { label: 'cover one', title: 'Two names? <em>Cover one.</em>', text: 'Cody and I fixed the net.',
@@ -103,6 +103,6 @@ GRU({
     W('Who is right?', '<b>Reb Shimon called Dovid and ___.</b>', ['Nosson', 'I'], ['Binyamin', 'we'], 2, 'Cover <b>Dovid and</b>: <b>called me</b>.', { c: ['Tzvi', 'me'] }),
     P(FIT, '<b>Cody waved to ___.</b>', ['they', 'them', 'he'], 1, 'After to: <b>them</b>.')
   ],
-  done: { say: 'I can choose I or me, he or him!', pic: '/pics/core-c45-b5-ch2.webp', alt: 'The workboat in steep waves; Reb Shimon on the radio',
+  done: { say: 'I can choose between I and me!', pic: '/pics/core-c45-b5-ch2.webp', alt: 'The workboat in steep waves; Reb Shimon on the radio',
     made: 'The thank-you note, fixed', home: 'Say a sentence with a friend\'s name and I. Then with me.' }
 });
