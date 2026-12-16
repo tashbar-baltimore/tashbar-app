@@ -1,0 +1,167 @@
+{
+ "batch": "GRAM-G3-B (grammar g3-6 to g3-10, seat 3L2)",
+ "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons; builds Level 1 math)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read all five data files line by line and checked every answer: every end-mark pick against its how-it-was-said line, every command/exclamation pick (all end in !, so the mark never decides), every sort card against both bins, every tap list against its sentence (each word once, or a capital The that differs from the tapped the), every build against its tiles and decoys (a decoy never makes a right sentence, except where the step says which word to use), every pick option against the rule, every why against its item. Tested the rules against sentences that could break them: strong commands (Grab Hop!, Pet the goat gently!), questions (Is the barn dark? subject after is), long subjects (The mother goat and her baby), helping words (The goat can jump high: can jump high; The mother goat is very gentle: is very gentle), fragments that belong to the next sentence (In the morning. We went home.). Played all five to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails; audit: every rule but the review. Looked at g3-7 Level 1 Who's right at 390 and g3-10's big sort at 1366.",
+ "lessons": {
+  "grammar/g3-6": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons; builds Level 1 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "answers": "Every answer right. Every end-mark item says how it was said (one right mark); every command/exclamation choice ends in !, so the kind is decided by meaning (MISTAKES 32); build decoys (. or !) never fit the how-line; the big step 5 alt list covers feed and hug.",
+   "missing": [
+    "Pictures 3: the barn story shows as a thumbnail on practice and check screens; the screens themselves are words and tiles (as in GRAM-G3-A)."
+   ],
+   "change": [],
+   "upgrade": []
+  },
+  "grammar/g3-7": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons; builds Level 1 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "answers": "Every answer right. Every subject pick has one right part; taps hold each word once; build decoys (jam, table, barn, lantern, corn, hay) never make sense as the subject.",
+   "missing": [
+    "Pictures 3: the barn story shows as a thumbnail on practice and check screens; the screens themselves are words and tiles (as in GRAM-G3-A).",
+    "Practice 3 and check 3: in 'Which is the subject?' picks whose subject is a name, the name is the only choice with a capital letter: L1 'Eli clapped his hands.' (his hands, clapped, Eli), check 2 'Abba carried the basket.' (Abba, the basket, carried), check 11 'Shmuli petted the baby goat.' (the baby goat, petted, Shmuli). He can tap the capital word without asking who did it."
+   ],
+   "change": [
+    "Give those three items a second name, so a capital is in a wrong choice too: 'Eli clapped for Shmuli.', 'Abba carried the basket to Zeidy.', 'Shmuli petted the goat with Eli.'"
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-8": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons; builds Level 1 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "answers": "Every answer right. Every whole-subject tap and pick takes every word that tells who; every main-word pick has one thing itself; joins use and, and the were/was decoy is right for two things.",
+   "missing": [
+    "Pictures 3: the barn story shows as a thumbnail on practice and check screens; the screens themselves are words and tiles (as in GRAM-G3-A)."
+   ],
+   "change": [],
+   "upgrade": []
+  },
+  "grammar/g3-9": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons; builds Level 1 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "answers": "Every answer right. Every fragment pick has one fragment (all parts show their real marks and capitals); every join keeps every word and only drops the middle period; the oops fix keeps the thrown-away part.",
+   "missing": [
+    "Pictures 3: the barn story shows as a thumbnail on practice and check screens; the screens themselves are words and tiles (as in GRAM-G3-A)."
+   ],
+   "change": [],
+   "upgrade": [
+    "'After the party Zeidy rested.' is right, but a comma after a starting phrase is also usual (After the party, Zeidy rested.); the wrong choice 'After the party, rested.' is the only one with a comma, so a boy who knows the comma may doubt the right one. A sentence with the phrase at the end (Zeidy rested after the party.) avoids it."
+   ]
+  },
+  "grammar/g3-10": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons; builds Level 1 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed",
+   "wrong_answers": [],
+   "answers": "Every answer right. Every predicate pick and tap takes every word after the subject, with can or will when it comes before the action; every makes-sense pick has one choice the subject can do; build decoys never fit (can in big step 4 is ruled out by Use will).",
+   "missing": [
+    "Pictures 3: the barn story shows as a thumbnail on practice and check screens; the screens themselves are words and tiles (as in GRAM-G3-A).",
+    "Words 3: the mixed 'Which part is the fragment?' shows 'We sang songs. By the fire.' but the first choice says 'We sang some songs.', words the sentence does not have."
+   ],
+   "change": [
+    "Mixed item 2: make the choice 'We sang songs.' to match the sentence."
+   ],
+   "upgrade": []
+  }
+ }
+}
