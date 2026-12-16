@@ -1,0 +1,56 @@
+{
+ "batch": "L1-MATH-E-FIX (g1-math/story re-review, and the tenml note; seat 2L0)",
+ "reviewer": "independent (seat FIX3, session_01Ub8m76eSfsGb8Ae9A7Pv6T; built none of these lessons; FIX3 changed only story's 'At home' capital earlier)",
+ "date": "2026-12-16",
+ "kind": "lesson re-review",
+ "supersedes": [
+  "g1-math-e-1l2.json"
+ ],
+ "how": "Read commit 91e2f307 (story.js, tenml.js, pv.js story kind, pv.css, the test). Checked every 'put in' story (practice Level 3 'came', the check that uses it, we3, Order 5) carries alt '+' with altEq 'part + ? = whole'; tried + on we3 at 390: it builds '9 + ? = 16' and asks for the missing part. tenml's sign item now swaps sides half the time. End picture farmers-market-vegetable-stand is in art/ with a catalog row. The test plays story and tenml at 1366 and 390 with misses: 0 fails; my own run: 4 OK, 0 fails; we3 at 390 by hand, no errors.",
+ "lessons": {
+  "g1-math/story": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Fixed: + is right on every put-in story and leads to b + ? = a (MISTAKES 52); market end picture; + Add / − Take away on one line at 390. Small: Order 5's pay and why still read '14 − 8 = 6' after he chose + and filled 8 + ? = 14 (show his own sentence, or both); its whyOp 'Left, more, or put in: −' names − only (never shown now, since both signs are right there). Upgrade: 'how many more' can also be solved by adding up (b + ? = a); the same alt would fit it."
+  },
+  "g1-math/tenml": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "The mixed sign item now puts the bigger number first half the time (> or <)."
+  }
+ }
+}

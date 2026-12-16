@@ -53,7 +53,7 @@
       PV.$('#wc').innerHTML = '<div class="chartwrap">' + row(x) + row(y) + '</div>'; };
     draw();
     var more = function () { step++; draw(); var li = PV.$$('.steps li')[step - 1]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
-      if (step < notes.length) PV.next('Show me', more); else { PV.fb('ok', end, false); PV.next(); } };
+      if (step < notes.length) PV.next('Show me', more); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer) */
     PV.next('Show me', more);
   };
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn', run: function (sc) {
