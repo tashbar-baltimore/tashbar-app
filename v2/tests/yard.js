@@ -72,7 +72,7 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push('Yard ' + tag + ': ' + String(e).slice(0, 200)); }
     await ctx.close();
   }
-  /* 3. The skill is the move (2026-12-15): J3 and E2 played with the real +/- buttons (across a 9 or a 0 the pieces trade in front of him), C1 by choosing the bigger wagon */
+  /* 3. The skill is the move (2026-12-15; E1, J4 2026-12-16): J3, E2, E1 (piles) and J4 played with the real +/- buttons (across a 9 or a 0 the pieces trade in front of him), C1 by choosing the bigger wagon */
   async function taps(lv, n) {
     const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
@@ -90,6 +90,10 @@ module.exports = async function (browser) {
           await pg.click('.yd-pm[data-k="' + key + '"][data-d="' + (d > 0 ? 1 : -1) + '"]'); }
         else if (it.op === 'part') { const g = String(it.d[0]).split('').map(Number)[it.d[1]], key = ['h', 't', 'o'][it.d[1]];   /* he loads the missing part */
           for (let j = 0; j < g; j++) await pg.click('.yd-pm[data-k="' + key + '"][data-d="1"]'); }
+        else if (it.op === 'hop') { const k = it.d[1] - it.d[0], key = Math.abs(k) === 1 ? 'o' : Math.abs(k) === 10 ? 't' : 'h';   /* he turns the first load into the second */
+          await pg.click('.yd-pm[data-k="' + key + '"][data-d="' + (k > 0 ? 1 : -1) + '"]'); }
+        else if (it.op === 'stretch') { const g = String(it.d[0]).split('').map(Number);   /* he writes what each pile is worth */
+          for (let j = 0; j < 3; j++) { await pg.click('.yd-pile[data-i="' + j + '"]'); for (const c of String(g[j] * [100, 10, 1][j])) await pg.click('.yd-key[data-k="' + c + '"]'); } }
         else if (it.op === 'cmp') { if (it.d[0] === it.d[1]) await pg.click('#same'); else await pg.keyboard.press(it.d[0] > it.d[1] ? '1' : '2'); }   /* the bigger wagon */
         if (await pg.evaluate(() => { const t = document.querySelector('#trade'); return !!(t && !t.hidden && /ten|one/i.test(t.textContent)); })) trades++;
         if (it.op !== 'cmp') await pg.click('#send');
@@ -103,7 +107,7 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push('Yard taps ' + lv + ': ' + String(e).slice(0, 200)); }
     await ctx.close();
   }
-  await taps('J3', 3); await taps('E2', 2); await taps('C1', 3);
+  await taps('J3', 3); await taps('E2', 2); await taps('C1', 3); await taps('E1', 3); await taps('J4', 3);
   await play(1366, 768, 'B1', 30, [2, 9]);
   await play(390, 844, 'C2', 4, [1]);
   return out;

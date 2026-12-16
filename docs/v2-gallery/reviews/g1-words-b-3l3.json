@@ -1,0 +1,167 @@
+{
+ "batch": "WS-G1-B (g1-words ws6 to ws10, seat 1L0)",
+ "reviewer": "independent (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG; built none of these lessons or the Level 1 maker; builds Level 4 grammar)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read the maker's pattern-mode diff (seg, TWIN guard, udiff for chains, soundU for missing sound and short-or-long) and all five unit files line by line; checked every word against its pattern test, every sort picture against its pile, every chain step, every heart word against the rule it breaks, and every oops misspelling. Ran node v2/app/g1-words/check-keys.js (0 fails). Played all five to Done at 1366 and 390 with misses: 10 OK, 0 fails. Looked at ws6 oops, ws7 a missing-sound item, ws8 together 1 and ws9 a short-or-long item at 390.",
+ "maker": "Pass: pattern mode is sound. Letter teams are one tile, twin spellings never share a screen, a chain step is one unit, and the magic-e step says \"Add magic e\" with its note. One look point: two answer boxes for a one-tile answer.",
+ "lessons": {
+  "g1-words/ws6": {
+   "reviewer": "independent (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG; built none of these lessons or the Level 1 maker; builds Level 4 grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 1,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 1
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "ready": "Needs work: the What went wrong? line shows a slur",
+   "wrong_answers": [],
+   "answers": "Every answer right: every blend word fits the pattern test, every missing-sound gap asks the second sound of a first blend or the first sound of a last blend, every chain step changes, adds or takes away one sound (lap, clap, clip, slip, slap, flap, flat).",
+   "missing": [
+    "Words 1 and What went wrong? 1 (MUST FIX FIRST): the oops shows 'The fag waves in the wind.' (seen on screen at 390). Leaving the l out of flag makes a slur. Use another word: 'A green fog can hop.' (frog without the r), w 'frog', right choice 'A sound is missing: f, r, o, g.'",
+    "Hook 3: the title is 'A new bell!', but bell has no blend; the lesson's word is clap. Make the title about clap."
+   ],
+   "change": [
+    "oops: frog / fog instead of flag / fag (and check every 'missing sound' misspelling in the unit files for a rude word).",
+    "Hook title about clap, not bell.",
+    "Keep the rest: the blend teach cards and the swim/sim Who's right? are clear."
+   ],
+   "upgrade": "A sort of first blends against last blends (frog, flag / nest, belt) would teach that a blend can be at either end."
+  },
+  "g1-words/ws7": {
+   "reviewer": "independent (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG; built none of these lessons or the Level 1 maker; builds Level 4 grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right (sh, th words, the sh-or-s sort, the chain path, bath, math, mash, cash, dash, dish).",
+   "missing": [
+    "Small (maker): the missing-sound question shows two answer boxes when the answer is one tile (sh). Check that two boxes do not make a boy look for two tiles."
+   ],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": "Teach the two th sounds by ear (thin / then) once, since both are in the word list."
+  },
+  "g1-words/ws8": {
+   "reviewer": "independent (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG; built none of these lessons or the Level 1 maker; builds Level 4 grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: tch only after a short vowel (catch, match, patch), much and rich taught as the few that use ch, bench and lunch have a consonant before ch; the twin guard keeps ch out of a tch item and tch out of a ch item.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": "One more ph word than graph (a phone picture is in the library) would make ph feel real."
+  },
+  "g1-words/ws9": {
+   "reviewer": "independent (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG; built none of these lessons or the Level 1 maker; builds Level 4 grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; come and some are kept as heart words, so the magic-e rule holds for every item; the short-or-long item is heard, not read (no word on screen).",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": ""
+  },
+  "g1-words/ws10": {
+   "reviewer": "independent (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG; built none of these lessons or the Level 1 maker; builds Level 4 grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; have and give are heart words; slide and dime are read only, never sorted.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": ""
+  }
+ }
+}

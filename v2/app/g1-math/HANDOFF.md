@@ -25,10 +25,13 @@ All five: Done at 1366 (3 stars) and 390 with misses (0 fails); audit: every rul
 7. `g1-math/tens4` Tens plus ones, 47 = 40 + 7 (MATH.PV.L02.01). Zeidy's garden (g1-ding art). The `stretch` kind with new `it.under: 100` (no hundreds tiles); the robot's wrong slip now uses the first digit that is there. Done at 1366 and 390, 0 fails.
 8. `g1-math/addt` Add tens and ones: 30 + 6, 30 + 20, 34 + 20, 34 + 5 (MATH.OPS.L02.10). Snow day; `G1M.plus` draws two groups with +. Big: a snowball count in a chain. Done at 1366 and 390, 0 fails.
 9. `g1-math/dbl` Doubles and doubles + 1 (MATH.OPS.L02.04, Sky Bridges doubles; half.js line). Toy ship (g1-ship art). Done at 1366 and 390, 0 fails.
-10 next: "Add whole tens and ones (30 + 6)", "Doubles and doubles + 1", "Place value of a digit". (The `digits` kind prints 'tens'/'ones' under the digits: a look cue for Level 1; use a pick instead.)
+10. `g1-math/pv1` What a digit is worth (the underlined digit; MATH.PV.L02.01). Bedtime page hunt (g1-reads art). Done at 1366 and 390, 0 fails. (The `digits` kind prints 'tens'/'ones' under the digits: a look cue for Level 1, so pv1 uses picks.)
+All five built. Not queued yet: L1-MATH-A-FIX waits for its re-review (1L0 is reviewing it), and at most one batch of mine waits.
 
 ## Exact next step
-While L1-MATH-A waits (at most one batch waiting): review the oldest open batch in the LANES.md queue that is not mine (PROMPT-V4 section 3; write `docs/v2-gallery/reviews/<batch>-2l0.json`). When L1-MATH-A's review comes back: fix every note, ask for a re-review. Then batch L1-MATH-B from program.json Math grade "1" in order: "Fill in the tens and ones", "Two-digit numbers in expanded form (40 + 7)", "Add whole tens and ones (30 + 6)", "Doubles and doubles + 1", "Place value of a digit" (same pattern: `g1-math/<id>.js` + `.html`, add to LESSONS in `v2/tests/g2-math-pv.js`, half.js line if the game has the rung, program.json lesson + code).
+1. When L1-MATH-A-FIX's re-review is back: fix any note (re-review again if asked), and when it passes add two lines to `docs/v2-all/CHANGES.md`.
+2. Then for L1-MATH-B: STDAUDIT run of the five + audit.py + mk.py, walk MISTAKES (3e middle-of-three, 3f, 3g colors, 7 mixed has today's skill), then add queue row L1-MATH-B in LANES.md.
+3. Meanwhile: review any open batch in the queue that is not mine; else the next Level 1 lesson from program.json Math grade "1" ("Count back 1, 2 or 3", MATH.OPS.L02.03, Sky Bridges C1) as the first of L1-MATH-C.
 
 ## How to run the checks
 `G2SHOTS=<dir> STDAUDIT=<file> G2ONLY=g1-math/add1 node docs/v2-gallery/reviews/tools/rev3-runner.js v2/tests/g2-math-pv.js`; `node v2/tests/half.js`; `python3 docs/v2-all/program/audit.py <STDAUDIT file>`; `python3 docs/v2-all/program/mk.py`.
