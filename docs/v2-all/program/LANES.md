@@ -39,6 +39,9 @@
 | WS-G2-A | 1L | g2-words/ws1-ws15 (reviewed once 2026-12-16: all Needs work; fixed since: wrong answers, tiles, say-it-slowly, pictures) | 2026-12-16 | | re-review |
 | WS-G4 | 1L2 | g4-words/ws1-ws28 | 2026-12-16 | | |
 | WS-G5 | 1L2 | g5-words/ws1-ws5 | 2026-12-16 | | |
+| WS-G5-B | 1L2 | g5-words/ws6-ws10 (a helper review found no wrong tap/sort answers; its fixes are in; card has scores) | 2026-12-16 | | |
+| WS-G5-C | 1L2 | g5-words/ws11-ws15 (helper review fixes in) | 2026-12-16 | | |
+| WS-G5-D | 1L2 | g5-words/ws16-ws20 (helper review fixes in) | 2026-12-16 | | |
 | GRAM-G2 | 3L | grammar/g2-1 - g2-10 | 2026-12-16 | | |
 | MATH-G2 | 2L | g2-math (22 lessons; 15 have older reviews in docs/v2-gallery/reviews/g2-*.json, 7 have none) | 2026-12-16 | | |
 | MATH-G3 | 2L | g3-math (19 lessons) | 2026-12-16 | | |
