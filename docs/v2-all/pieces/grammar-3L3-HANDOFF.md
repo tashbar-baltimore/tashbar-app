@@ -56,3 +56,12 @@ G2ONLY=grammar/g4-1 [G2SHOTS=<dir>] node docs/v2-all/program/run-test.js $PWD/v2
 STDAUDIT=<f.json> STDAUDIT_FAST=1 G2ONLY=grammar/g4-1 node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js && python3 docs/v2-all/program/audit.py <f.json>
 python3 docs/v2-all/program/mk.py
 ```
+
+## Plan for GRAM-G4-C (g4-11 to g4-15), written while GRAM-G4-B-FIX waits (not built yet)
+Story: Book B4, The Map in Zeidy's Attic (pictures core-c45-b4-ch1-photo, -ch2-map, -ch3-microfilm, -ch4-archive, -ch5-box, -ch6-tape, -cover). 1904 then, today now: good for tenses.
+- g4-11 MECH.L04.01 plurals or possessives (when to use the apostrophe). Rule: an apostrophe only when someone owns something; a plural that owns nothing has none. Break-test: its/it's (leave out: pronouns later), the boys' map vs the boys found maps, years (1900s: no apostrophe; do not use), letters (no). Items: "Which needs an apostrophe?" with the owner in brackets; sort "owns something / just more than one" (cards with no apostrophes shown, MISTAKES 32).
+- g4-12 GRAM.L04.11 action verbs (Level 4: strong verbs; visible and mental actions: thought, wondered). Break-test: a word that is a noun and a verb (map, tape, box): only test it in a sentence ("We map the harbor." / "The map tore."). Never a lone card that can be both.
+- g4-13 GRAM.L04.12 past, present, future. Rule: past -ed or a changed word (found), present now (finds/find), future will + verb. Break-test: irregular past (found, took, wrote) taught as "some change", never an -ed decoy that is a real word (no "leaded"); "(yesterday) / (now) / (tomorrow)" in every blank.
+- g4-14 GRAM.L04.13 subject-verb agreement (Level 4: compound subjects take the plural: Zeidy and Dovid look; collective nouns from g4-9 take one). Break-test: "There is/are" (leave out), "each of the boys" (leave out), I/you (no -s).
+- g4-15 GRAM.L04.14 main and helping verbs (has, have, had, is, are, was, were, will). Break-test: "is" alone is linking (Lesson 16), so a helping verb item always has a main verb after it; "has" alone is a main verb ("Zeidy has a box").
+Same files and steps as g4-6 to g4-10 (html from g4-4.html, test list, program.json "lesson").
