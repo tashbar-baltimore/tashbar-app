@@ -83,7 +83,7 @@
    "answers": "Checked by count: each new third choice is the answer in practice and in the check (e.g. g3-1 'Nothing: it is whole' right in practice line 57 and check line 96; g3-9 'Both are whole.' 2 of 6); no ask names only two kinds.",
    "missing": [],
    "change": [
-    "Small: the one 'What is missing?' in this lesson offers 'Nothing: it is whole' and it is never the answer here; since it appears once, fine to leave, or make it a whole sentence."
+    "Keep as is."
    ],
    "upgrade": []
   },
