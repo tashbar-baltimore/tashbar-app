@@ -9,29 +9,30 @@ const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.starts
 for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await b.newPage({viewport:vp, reducedMotion:'reduce'});p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n').slice(1,3).join(' ')));
  await p.addInitScript(()=>sessionStorage.setItem('kk:arrived','1'));
  await p.goto('http://localhost:'+srv.address().port+'/');await KK.start(p,'parent');await KK.named(p,'Moshe');await KK.passGate(p);
- await p.evaluate(()=>{ window.__kriah.K.S.course={at:3}; });   // Kometz with Mem and Shin: the first letter lesson
+ const LI = vp.width>1000 ? 3 : 14; await p.evaluate(i=>{ window.__kriah.K.S.course={at:i}; }, LI);   // 1366: Kometz with Mem and Shin (the first letter lesson); 390: the Fortress gate (the end of a land)
  await p.click(vp.width>1000?'.kkdoor[data-door=read]':'.kkdock [data-door=read]',{force:true});
  await p.waitForSelector('.qgo.in',{timeout:20000}); ok(/Fortress/i.test(await p.textContent('.qbanner')), vp.width+': the lesson opens in its castle');
- const seen=new Set(); let slipped=false, chest=0;
+ const seen=new Set(); let slipped=false, chest=0, reads=0;
  for(let k=0;k<300;k++){
   const st=await p.evaluate(()=>{const q=document.querySelector('.qcard.in:not(.out):not(.won)'),r=q&&q.getBoundingClientRect();return {cls:q?q.className:'',orb:!!document.querySelector('.qorb:not(.on)'),ok:!!document.querySelector('.qadult:not([hidden]) .qok'),go:document.querySelector('.qgo.in:not([disabled])')?document.querySelector('.qgo').textContent:'',
    fits:!r||(r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight)}});
   st.cls.split(' ').forEach(c=>seen.add(c)); if(!st.fits) seen.add('OFFSCREEN');
   if(st.orb){ for(let i=0;i<3;i++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(60);} await p.waitForTimeout(700); continue; }
-  if(st.ok){ const no=!slipped&&seen.has('model'); await p.click(no?'.qno':'.qok',{force:true}); if(no) slipped=true; await p.waitForTimeout(no?900:850); continue; }
+  if(st.ok){ reads++; const no=!slipped&&reads===3; await p.click(no?'.qno':'.qok',{force:true}); if(no) slipped=true; await p.waitForTimeout(no?900:850); continue; }
   if(st.go){ if(/courtyard/.test(st.go)) break; await p.click('.qgo',{force:true}); await p.waitForTimeout(450); continue; }
   await p.waitForTimeout(250); }
  chest=+(await p.textContent('.qchest b'));
  if(vp.width<1000) await p.screenshot({path:out+'/course-end-'+vp.width+'.png'});
- ok(seen.has('meet')&&seen.has('model'), vp.width+': he meets the new letters and watches them join');
+ if(LI===3) ok(seen.has('meet')&&seen.has('model'), vp.width+': he meets the new letters and watches them join');
+ else ok(!!await p.$('.qcastle.in') && /is yours/.test(await p.textContent('.qcard.end')), vp.width+': the end of a land: the castle opens and it is his');
  ok(seen.has('fixit'), vp.width+': a slip turns into "fix it" right away');
  ok(seen.has('check')&&seen.has('end'), vp.width+': the check, then the end with stars');
  ok(!seen.has('OFFSCREEN'), vp.width+': every card fits on the screen');
  ok(chest>=4, vp.width+': right answers fill his chest ('+chest+')');
  ok((await p.$$('.qstars i.on')).length>=2, vp.width+': stars at the end');
- ok(await p.evaluate(()=>window.__kriah.K.S.course.at)===4, vp.width+': passing moves him to the next lesson');
+ ok(await p.evaluate(()=>window.__kriah.K.S.course.at)===LI+1, vp.width+': passing moves him to the next lesson');
  await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000});
- ok(/Lamed|ל/.test(await p.textContent('.kkdoor[data-door=read]')), vp.width+': the golden door now names the next lesson');
+ ok((LI===3?/Lamed/:/Pasach/).test(await p.textContent('.kkdoor[data-door=read]')), vp.width+': the golden door now names the next lesson');
  if(vp.width>1000){   // finishing a land raises his rank: the courtyard celebrates
   await p.click('.kkdoor[data-door=read]',{force:true}); await p.waitForSelector('.qx',{timeout:20000}); await p.waitForTimeout(800);
   await p.evaluate(()=>{ window.__kriah.K.S.course.at=29; }); await p.click('.qx',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000}); await p.waitForTimeout(2500);

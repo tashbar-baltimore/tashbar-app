@@ -244,5 +244,5 @@ async function land(o){
   const G = guide(front, o.pose==null?1:o.pose, o.line, 'land');
   return {front, sc, R, G, host, tap, center, still, after};
 }
-root.KriahGate = {gate, courtyard, garden, welcome, readers, land, close, WHO, art:A};
+root.KriahGate = {gate, courtyard, garden, welcome, readers, land, close, WHO, art:A, still};
 })(window);
