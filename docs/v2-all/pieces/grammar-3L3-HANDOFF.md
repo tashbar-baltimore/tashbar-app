@@ -53,6 +53,7 @@ All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all 
 3. Then GRAM-G4-G: g4-31.. = the next GRAM.L04 codes in program.json.
 - Decided for G4-F: a no-compare blank always says "very" (a very ___ reader), since "a better reader" is right English too (MISTAKES 61); phrase builds start with a capital (the build caps its first tile, so "a small old key" could never match); g4-30 leaves out fast/hard/late, -ly adjectives and "home" (an adverb too).
 - GRAM-G4-D and GRAM-G4-E passed (REV5, REV4).
+- Done 2026-12-16: reviewed CASE-ART (3G2, `reviews/case-art-3l3.json`): Needs work, look only. Scratch way to see a Case Files place: load the game, then `__case.W.setChapter('c6'); __case.W.light(20); __case.W.shot('walk')`.
 - Tools: `node docs/v2-all/program/gr-check.js v2/app/grammar g4-21` (longest, never-right choices, >8-word asks); teach highlight check: tokens are /[A-Za-z0-9'\u2019]+|[.?!,]/g (periods count).
 3. After G4-D passes: plan GRAM-G4-E (g4-21..g4-25: GRAM.L04.20 subject and object pronouns, and the next codes in program.json).
 - Decided for G4-D: g4-19 "may" always has its meaning in the sentence ("Yes, you may"; "We are not sure. It may"), never "can" for leave; g4-20 uses he, him, it, they, them only, and only the oops (and one check Who's right?) has two boys before "he".
