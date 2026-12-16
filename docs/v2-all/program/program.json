@@ -1093,8 +1093,9 @@
       "family": "2. Place value and facts"
      },
      {
-      "skill": "Facts: count on, doubles, make a ten (gap: no 2.0 lesson yet)",
-      "lesson": "",
+      "skill": "Facts: count on, doubles, make a ten",
+      "lesson": "/g2-math/fact1.html",
+      "status": "draft: plays to Done at both sizes; review next (MATH-G8)",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L03.03",
       "game": "The Sky Bridges, levels C1, A2, A4, A3, A1, A5, A6",
