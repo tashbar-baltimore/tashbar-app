@@ -133,3 +133,4 @@ Next after these: g2-23 I and me (pick I/me with "cover the other name"), g2-24 
 2. The trains pull out of sight (4.6 s, 70 units) and the travellers wave before the end card; the card shows one number ("19 of 19 cars right the first time"): the stage's "15 on the Cars on the trains" is taken off the end card here only.
 3. Wide screens (1000 px and up, landscape): the card stands at the left, 430 px, so the trains, the switch and Reb Yona show while he reads (sw.css). Phone: the card stays at the top (no room at the side). Taps on the cars in the yard (GDIR change 1 proper) still open: after changes 7 and 8.
 - Next: GDIR re-score (ask in LANES), then changes 7 and 8, then batch 5.
+- Test on the final code: node v2/tests/switch-yard.js 23 ok, 0 FAIL (2026-12-17 06:10 UTC).
