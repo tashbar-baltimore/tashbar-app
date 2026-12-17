@@ -18,70 +18,82 @@ Status words: **right** = looked at and right; **fixed** = was wrong, fixed (wha
 - The look-alike buttons showed bare Hebrew letters: now the letter and its sound (names on name cards).
 - On a slip the General kept saying the last cheer ("Fast and right!"): now "Look again."
 - The General's 42 long opening lines (up to 12 words, some explaining rules): now 6 words or fewer, each keeping its clue.
+- "What did he say?" offered look-alikes not yet taught (Kaf and Chaf in the Veis lesson, Pasach for אָ): now only taught ones.
+- "You read" was shuffled by the day: now easy to harder (name or point to it, then by how many letters).
+- Siddur lines were printed twice on the I-do card: now once; the grown-up reads word by word, then smoothly.
 - The 8 nekudah memory pictures' grown-up lines were not steps ("Two fingers make the T. Mouth tall"): now plain steps.
+
+Status 2026-12-17: **all 67 looked at and right** (the Chumash Hall, 62-66, added the same day) at 1366x768 and 390 wide (play-lessons.js: each plays to the end, passes,
+moves on; one gold button; nothing off the screen; no page errors). Waits: the rebbe's questions (HANDOFF "For the rebbe");
+a second eye (REVIEW/CHECK) on the 31 items replaced here.
 
 ## Lesson by lesson
 | # | Lesson | Text read | Played (390 / 1366) | What I saw / fixed / waits |
 |---|---|---|---|---|
-| 0 | Meet Alef, Beis and Kometz | read | 1366 ok | right (lone Kaf beside Beis in 'point to' is decided) |
-| 1 | Meet Veis | read | 1366 ok | fixed (all lessons): fix it on a row glued the words into one; phone layout of fix it and 'What did he say?' |
-| 2 | Meet Gimmel | read | 1366 ok | right |
-| 3 | A letter at the end | read | 1366 ok | right; I do is one beat card (no split) |
-| 4 | Meet Daled | read | 1366 ok | right |
-| 5 | Meet Hei | read | 1366 ok | fixed: הָג/בָּהָג/אָהָג/דָּהָג ('hawg' = hog) |
-| 6 | Meet Vov | read | 1366 ok | fixed: וָהָג |
-| 7 | Meet Zayin | read | 1366 ok | fixed: זָהָג |
-| 8 | Meet Ches | read | 1366 ok | right |
-| 9 | Meet Tes | read | 1366 ok | right |
-| 10 | The Fortress gate | read | 1366 ok | right (Fortress gate: check only) |
-| 11 | Meet Yud | read | 1366 ok | right |
-| 12 | Meet Kaf | read | 1366 ok | right |
-| 13 | Meet Chaf | read | 1366 ok | right |
-| 14 | Meet Chaf at the end | read | 1366 ok | right |
-| 15 | Meet Lamed | read | 1366 ok | right |
-| 16 | Meet Mem | read | 1366 ok | fixed: מָהָג |
-| 17 | Meet Mem at the end | read | 1366 ok | right |
-| 18 | Meet Nun | read | 1366 ok | right |
-| 19 | Meet Nun at the end | read | 1366 ok | right |
-| 20 | Meet Samech | read | 1366 ok | right |
-| 21 | The Bridge gate | read | 1366 ok | right |
-| 22 | Meet Ayin | read | 1366 ok | right |
-| 23 | Meet Pei | read | 1366 ok | right |
-| 24 | Meet Fei | read | 1366 ok | right |
-| 25 | Meet Fei at the end | read | 1366 ok | right |
-| 26 | Meet Tzadik | read | 1366 ok | right |
-| 27 | Meet Tzadik at the end | read | 1366 ok | right |
-| 28 | Meet Kuf | read | 1366 ok | right |
-| 29 | Meet Reish | read | 1366 ok | right |
-| 30 | Meet Shin | read | 1366 ok | right |
-| 31 | Meet Sin | read | 1366 ok | fixed: מָקָשׂ ('kos') |
-| 32 | Meet Tuf | read | 1366 ok | fixed: hook said Tov, lesson says Tuf |
-| 33 | Meet Suf | read | 1366 ok | fixed: hook said Sov/Tov |
-| 34 | The Golden Gate | read | 1366 ok | right |
-| 35 | Meet Pasach | read | 1366 ok | right |
-| 36 | Quiet letters at the end | read | 1366 ok | right |
-| 37 | Meet Chirik | read | 1366 ok | right |
-| 38 | The helper Yud | read | 1366 ok | fixed: הִיח, אִיח (bare ח after ee); rule line named Tzeirei before it is taught and left out Segol |
-| 39 | The Tower door | read | 1366 ok | right |
-| 40 | Meet Segol | read | 1366 ok | fixed: שַׂנֶח (bare ח after eh) |
-| 41 | Meet Tzeirei | read | 1366 ok | right |
-| 42 | The Tower Garden gate | read | 1366 ok | right |
-| 43 | Meet Cholam | read | 1366 ok | right |
-| 44 | Vov with a dot on top | read | 1366 ok | right |
-| 45 | Meet Kubutz | read | 1366 ok | fixed: גָּלֻח (check2) |
-| 46 | Meet Shuruk | read | 1366 ok | fixed: אוּח |
-| 47 | The Tower top | read | 1366 ok | right |
-| 48 | Meet Sheva | read | 1366 ok | right |
-| 49 | The quiet Sheva | read | 1366 ok | right |
-| 50 | Chaf at the end with a Sheva | read | 1366 ok | right |
-| 51 | Across the bridge | read | 1366 ok | right |
-| 52 | Chataf | read | 1366 ok | right |
-| 53 | Pasach at the end | read | 1366 ok | right |
-| 54 | The dot that works twice | read | 1366 ok | right |
-| 55 | Kometz Katan | read | 1366 ok | right |
-| 56 | The Hall of Secrets | read | 1366 ok | right |
-| 57 | Modeh Ani | read | 1366 ok | fixed: the line was printed twice on the I-do card; grown-up reads word by word, then smoothly |
-| 58 | Modeh Ani, part 2 | read | 1366 ok | right |
-| 59 | Mah Tovu | read | 1366 ok | right |
-| 60 | Torah Tziva | read | 1366 ok | right |
-| 61 | The Siddur Palace | read | 1366 ok | right |
+| 0 | Meet Alef, Beis and Kometz | read | 1366 ok, 390 ok | right (lone Kaf beside Beis in 'point to' is decided) |
+| 1 | Meet Veis | read | 1366 ok, 390 ok | fixed (all lessons): fix it on a row glued the words into one; phone layout of fix it and 'What did he say?' |
+| 2 | Meet Gimmel | read | 1366 ok, 390 ok | right |
+| 3 | A letter at the end | read | 1366 ok, 390 ok | right; I do is one beat card (no split) |
+| 4 | Meet Daled | read | 1366 ok, 390 ok | right |
+| 5 | Meet Hei | read | 1366 ok, 390 ok | fixed: הָג/בָּהָג/אָהָג/דָּהָג ('hawg' = hog) |
+| 6 | Meet Vov | read | 1366 ok, 390 ok | fixed: וָהָג |
+| 7 | Meet Zayin | read | 1366 ok, 390 ok | fixed: זָהָג |
+| 8 | Meet Ches | read | 1366 ok, 390 ok | right |
+| 9 | Meet Tes | read | 1366 ok, 390 ok | right |
+| 10 | The Fortress gate | read | 1366 ok, 390 ok | right (Fortress gate: check only) |
+| 11 | Meet Yud | read | 1366 ok, 390 ok | right |
+| 12 | Meet Kaf | read | 1366 ok, 390 ok | right |
+| 13 | Meet Chaf | read | 1366 ok, 390 ok | right |
+| 14 | Meet Chaf at the end | read | 1366 ok, 390 ok | right |
+| 15 | Meet Lamed | read | 1366 ok, 390 ok | right |
+| 16 | Meet Mem | read | 1366 ok, 390 ok | fixed: מָהָג |
+| 17 | Meet Mem at the end | read | 1366 ok, 390 ok | right |
+| 18 | Meet Nun | read | 1366 ok, 390 ok | right |
+| 19 | Meet Nun at the end | read | 1366 ok, 390 ok | right |
+| 20 | Meet Samech | read | 1366 ok, 390 ok | right |
+| 21 | The Bridge gate | read | 1366 ok, 390 ok | right |
+| 22 | Meet Ayin | read | 1366 ok, 390 ok | right |
+| 23 | Meet Pei | read | 1366 ok, 390 ok | right |
+| 24 | Meet Fei | read | 1366 ok, 390 ok | right |
+| 25 | Meet Fei at the end | read | 1366 ok, 390 ok | right |
+| 26 | Meet Tzadik | read | 1366 ok, 390 ok | right |
+| 27 | Meet Tzadik at the end | read | 1366 ok, 390 ok | right |
+| 28 | Meet Kuf | read | 1366 ok, 390 ok | right |
+| 29 | Meet Reish | read | 1366 ok, 390 ok | right |
+| 30 | Meet Shin | read | 1366 ok, 390 ok | right |
+| 31 | Meet Sin | read | 1366 ok, 390 ok | fixed: מָקָשׂ ('kos') |
+| 32 | Meet Tuf | read | 1366 ok, 390 ok | fixed: hook said Tov, lesson says Tuf |
+| 33 | Meet Suf | read | 1366 ok, 390 ok | fixed: hook said Sov/Tov |
+| 34 | The Golden Gate | read | 1366 ok, 390 ok | right |
+| 35 | Meet Pasach | read | 1366 ok, 390 ok | right |
+| 36 | Quiet letters at the end | read | 1366 ok, 390 ok | right |
+| 37 | Meet Chirik | read | 1366 ok, 390 ok | right |
+| 38 | The helper Yud | read | 1366 ok, 390 ok | fixed: הִיח, אִיח (bare ח after ee); rule line named Tzeirei before it is taught and left out Segol |
+| 39 | The Tower door | read | 1366 ok, 390 ok | right |
+| 40 | Meet Segol | read | 1366 ok, 390 ok | fixed: שַׂנֶח (bare ח after eh) |
+| 41 | Meet Tzeirei | read | 1366 ok, 390 ok | right |
+| 42 | The Tower Garden gate | read | 1366 ok, 390 ok | right |
+| 43 | Meet Cholam | read | 1366 ok, 390 ok | right |
+| 44 | Vov with a dot on top | read | 1366 ok, 390 ok | right |
+| 45 | Meet Kubutz | read | 1366 ok, 390 ok | fixed: גָּלֻח (check2) |
+| 46 | Meet Shuruk | read | 1366 ok, 390 ok | fixed: אוּח |
+| 47 | The Tower top | read | 1366 ok, 390 ok | right |
+| 48 | Meet Sheva | read | 1366 ok, 390 ok | right |
+| 49 | The quiet Sheva | read | 1366 ok, 390 ok | right |
+| 50 | Chaf at the end with a Sheva | read | 1366 ok, 390 ok | right |
+| 51 | Across the bridge | read | 1366 ok, 390 ok | right |
+| 52 | Chataf | read | 1366 ok, 390 ok | right |
+| 53 | Pasach at the end | read | 1366 ok, 390 ok | right |
+| 54 | The dot that works twice | read | 1366 ok, 390 ok | right |
+| 55 | Kometz Katan | read | 1366 ok, 390 ok | right |
+| 56 | The Hall of Secrets | read | 1366 ok, 390 ok | right |
+| 57 | Modeh Ani | read | 1366 ok, 390 ok | fixed: the line was printed twice on the I-do card; grown-up reads word by word, then smoothly |
+| 58 | Modeh Ani, part 2 | read | 1366 ok, 390 ok | right |
+| 59 | Mah Tovu | read | 1366 ok, 390 ok | right |
+| 60 | Torah Tziva | read | 1366 ok, 390 ok | right |
+| 61 | The Siddur Palace | read | 1366 ok, 390 ok | right |
+| 62 | Bereishis (1:1-2) | read | 1366 ok, 390 ok | pesukim right letter by letter; maqaf and no-dot cards; joined words now stay on one line |
+| 63 | Day one: light (1:3-5) | read | 1366 ok, 390 ok | right |
+| 64 | Day two: the sky (1:6-8) | read | 1366 ok, 390 ok | right |
+| 65 | Day three: dry land (1:9-10,13) | read | 1366 ok, 390 ok | right; יִקָּווּ for the rebbe |
+| 66 | The Chumash Hall check | read | 1366 ok, 390 ok | right |

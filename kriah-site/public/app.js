@@ -60,7 +60,7 @@ async function openBoy(b){ who = b.name; BID = b.id; BOY = b; if(!Gate) app.inne
   K = Brain(S); front(); }
 /* ---- the front door (gate.js): every day starts at the Royal Gate, then the courtyard ---- */
 const Gate = window.KriahGate;
-function front(){ if(!Gate) return home(); const w=K.S.withToday;
+function front(){ if(window.KriahHeart) KriahHeart.apply(K.S); if(!Gate) return home(); const w=K.S.withToday;
   if(w && w.day===today()) return court();
   const auto = picked; picked = false;   // he already tapped his name on the readers' gate: it opens by itself
   Gate.gate({name:who||'Yanky', fresh:!(window.KriahCourse?KriahCourse.at(K.S):0), auto, onOpen:()=>{ K.S.withToday={day:today(), who:roleWho()}; save(true); court(); }}); }
@@ -70,7 +70,7 @@ function court(){ if(!Gate) return home(); app.innerHTML=''; const w=K.S.withTod
   const cr = courseRank(K).r, rose = cr > (K.S.rank||0); if(rose){ K.S.rank = cr; save(true); }   // a rank from the course is celebrated here; one from practice on the reward screen
   const CL = window.KriahCourse, L = CL.SEQ[CL.at(K.S)], land = CL.LANDS[L.u];
   Gate.courtyard({rank:crown(R.name), read: L.t, rose,
-    line: rose ? `${who||'You'} ${who?'is':'are'} now ${/^[AEIOU]/.test(R.name)?'an':'a'} ${R.name}!` : (window.KriahCourse?KriahCourse.at(K.S):0) ? `Today: ${L.t}. ${land.line}` : 'Your first lesson is ready. Today you start reading!',
+    line: rose ? (window.KriahHeart ? KriahHeart.rankLine(K.S, who||'', R.name) : `${who||'You'} ${who?'is':'are'} now ${/^[AEIOU]/.test(R.name)?'an':'a'} ${R.name}!`) : (window.KriahCourse?KriahCourse.at(K.S):0) ? ((window.KriahHeart && KriahHeart.greet(K.S, today(), who||'')) || `Today: ${L.t}. ${land.line}`) : 'Your first lesson is ready. Today you start reading!',
     onGo: d => { if(d==='read') startCourse(); else if(d==='garden') Gate.garden({onGo:g=>{ if(g==='court') court(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else if(g==='race') race(); else if(g==='listen'){ const E=['clap','first','blend'], n=K.S.earNext||0; K.S.earNext=(n+1)%3; save(true); startCourse(E[n]); } else pegsPage(); }});
       else if(d==='library') room(ROOMS.find(x=>x.id==='library')); else if(d==='treasury') room(ROOMS.find(x=>x.id==='treasury')); else if(d==='map') palace();
       else if(d==='grownups') home(); else startPage().catch(fail); }}); }
@@ -758,9 +758,9 @@ let toastT=null;
 function toast(m){ if(!m) return; let el=document.getElementById('toast'); if(!el){ el=document.createElement('div'); el.id='toast'; el.setAttribute('aria-live','polite'); document.body.appendChild(el); }
   el.className='toast '+m.kind; el.innerHTML=(m.kind==='jewel'?'<span class="tg">&#9670;</span> ':'')+esc(m.text)+(m.show?` <bdi dir="rtl" class="hx">${esc(m.show)}</bdi>`:'');
   el.style.display='block'; clearTimeout(toastT); toastT=setTimeout(()=>{ el.style.display='none'; }, 1800); }
-function homeGame(){ const T=Game.treasure(K), streak=Game.dayStreak(K.S, today()), goal=Game.goalFor(K.S);
-  return `<div class="gamebar"><span>&#127919; Today's quest: <b>${goal} right</b></span><span>&#9670; <b>${T.total}</b> crown ${T.total===1?'jewel':'jewels'}</span>${streak?`<span>&#128293; <b>${streak}</b> ${streak===1?'day':'days in a row'}</span>`:''}
-   <button class="plain snd" data-go="sound">${Game.Sound.muted?'Sound: off':'Sound: on'}</button></div>`; }
+function homeGame(){ const T=Game.treasure(K), HT=window.KriahHeart, came=HT?HT.month(K.S, today()):0, calm=HT&&HT.calm(K.S), goal=Game.goalFor(K.S);   // HEART: days he came this month, never a streak that breaks
+  return `<div class="gamebar"><span>&#127919; Today's quest: <b>${goal} right</b></span><span>&#9670; <b>${T.total}</b> crown ${T.total===1?'jewel':'jewels'}</span>${came?`<span>&#127775; <b>${came}</b> ${came===1?'day':'days'} this month</span>`:''}
+   <button class="plain snd" data-go="sound">${Game.Sound.muted?'Sound: off':'Sound: on'}</button>${HT?`<button class="plain snd" data-go="calm" title="Bigger letters, fewer items">${calm?'Slow and big: on':'Slow and big: off'}</button>`:''}</div>`; }
 /* after a checkup: if he already reads whole lands solidly, the grown-up may start him further along the course (never automatic) */
 let lastWasCheck = false;
 /* THE ONE SYSTEM, placement (docs/kriah/PROMPT.md B3): the checkup walks the course, lesson by lesson (letters, then nekudos,
@@ -843,7 +843,7 @@ function room(r){
      <div class="pegshelf">${met.map(i=>`<button class="pegmini" data-peg="${esc(i.id)}"><span class="pegpic" style="--fade:${fadeOf(i.id)}">${pegFor(i).svg}</span><small>${esc(pegFor(i).name)}</small></button>`).join('')||'<p class="muted">The shelf fills up as he meets letters in practice.</p>'}</div>`; }
   else if(r.id==='trophies'){ const CS=courseStats(), days=[...new Set((K.S.days||[]).map(d=>d.day).concat(CS.days))].sort((a,b)=>a-b); let best=0,run=0; days.forEach((d,i)=>{ run=(i&&d===days[i-1]+1)?run+1:1; best=Math.max(best,run); });
     const cat={}; (K.S.catches||[]).forEach(c=>{ cat[c.pair]=Math.max(cat[c.pair]||0,c.hit); });
-    const T=[['&#127984;','Castles won', CS.won],['&#128220;','Lessons won', CS.lessons],['&#128214;','Words you can read', CS.words],['&#128293;','Days in a row, best', best],   // his lessons first; the practice records once he has one
+    const T=[['&#127984;','Castles won', CS.won],['&#128220;','Lessons won', CS.lessons],['&#128214;','Words you can read', CS.words],['&#127775;','Days you came this month', window.KriahHeart?KriahHeart.month(K.S, today()):0],   // his lessons first; the practice records once he has one
       ...[['&#9733;','Most in a row, right', K.S.bestRun||0],['&#9201;','One-minute race, best', K.S.best||0],['&#127919;','Most right in one day', Math.max(0,...(K.S.days||[]).map(d=>d.right))]].filter(x=>x[2]>0),
       ...Object.entries(cat).map(([p,h])=>['&#10024;',`Caught <bdi dir="rtl" class="hx">${esc(p.split('|')[0])}</bdi>, best`, h])];
     body=`<p>Your own records. Beat them!</p><div class="trophies">${T.map(([ic,l,v])=>`<div class="trophy"><span class="tic">${ic}</span><b>${v}</b><small>${l}</small></div>`).join('')}</div>`; }
@@ -869,7 +869,8 @@ function treasureTiles(){
   const C=window.KriahCourse, at=(window.KriahCourse?KriahCourse.at(K.S):0)||0, passed=new Set();   // a letter or nekudah whose course lesson he passed shines too
   if(C) C.SEQ.forEach((x,i)=>{ if(i<at) (x.n||[]).forEach(t=>passed.add(/^[a-z]/.test(t)?'N:'+t:'L:'+t)); });
   const T=Game.treasure(K), J=K.S.jewels||{}, solid=id=>Game.SOLID.includes(K.status(id))||J[id]||passed.has(id), have=T.all.filter(i=>solid(i.id)).length;
-  return courseJewels() + `<p>Every letter you learn is a crown jewel. ${have} of ${T.all.length} shine!</p>
+  const F=((K.S.heart||{}).found||[]).map(f=>C&&C.WORDS.find(w=>w.show===f.show)).filter(Boolean);   // HEART: the treasure words from his chests
+  return (F.length?`<h3 style="margin-top:0">From your treasure chests</h3><div class="tiles jewels words chestwords">${F.map(w=>`<span class="tile jw"><b><bdi dir="rtl" lang="he">${esc(w.show)}</bdi></b><small>${esc(w.mean)}</small></span>`).join('')}</div>`:'') + courseJewels() + `<p>Every letter you learn is a crown jewel. ${have} of ${T.all.length} shine!</p>
    <div class="tiles jewels">${T.all.map(i=>`<button class="tile ${solid(i.id)?'jw':''}" data-peg="${esc(i.id)}" title="${esc(i.say)}"><b>${esc(i.show)}</b><small>${solid(i.id)?'&#9670;':'&nbsp;'}</small></button>`).join('')}</div>`
 ; }
 /* his course in numbers (the Trophy Hall): castles and lessons won, real words he read right twice, the days he won a lesson */
@@ -888,11 +889,12 @@ function keepClip(it, mark){
     .catch(e=>console.warn('recording not saved', e)); }
 
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if(!g) return; const v = g.dataset.go;
-  if(!['sound','today','check','race','catch','build','pegs'].includes(v)) Stage.off();
+  if(!['sound','calm','today','check','race','catch','build','pegs'].includes(v)) Stage.off();
   if(v==='grownups') return grownups();
   if(v==='treasure') return room(ROOMS[0]);
   if(v==='palace') return palace();
   if(v==='sound'){ const m=Game.Sound.toggle(); g.textContent = m?'Sound: off':'Sound: on'; return; }
+  if(v==='calm' && window.KriahHeart){ const on=!KriahHeart.calm(K.S); KriahHeart.setCalm(K.S, on); save(true); g.textContent = on?'Slow and big: on':'Slow and big: off'; return; }   // HEART: one tap for the grown-up
 
   if(v==='boys'){ Voice.off(); if(RUN&&RUN.stop) RUN.stop(); RUN=null; save(true); boysPage().catch(fail); }
   else if(v==='signout'){ save(true); Store.signOut(); } });

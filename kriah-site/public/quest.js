@@ -8,7 +8,7 @@
 const C = () => root.KriahCourse, GK = () => root.KriahGate, PG = () => root.KriahPegs || {letters:{}, neks:{}, pairs:{}};
 const S = () => root.KriahSound || {}; const snd = (n, ...a) => { const f = S()[n]; if(f) f(...a); };
 const esc = t => String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const heb = t => `<bdi dir="rtl" lang="he">${esc(t)}</bdi>`;
+const heb = t => `<bdi dir="rtl" lang="he">${esc(t).replace(/[^\s]*\u05BE[^\s]*/g, m=>`<span class="qnb">${m}</span>`)}</bdi>`;   // words joined by a maqaf stay on one line (LESSONS)
 const PHASES = [['review','Warm up'],['meet','Meet'],['ido','Watch me'],['wedo','Together'],['youdo','You read'],['words','Real words'],['check','Show me']];
 let Q = null;   // the quest that is running
 /* the lands' pictures (named here in full so tools/site-art.js copies them): kk-garden-open kk-garden-closed kk-fortress-open kk-fortress-closed
@@ -17,9 +17,12 @@ let Q = null;   // the quest that is running
 /* o: {S (his state), day, name, save(now), start(it), clip(it, mark), onDone(result), onStop()} */
 async function play(o){
   const Co = C(), i = o.ear ? 'ear:'+o.ear : Co.next ? Co.next(o.S) : Co.at(o.S), L = Co.lesson(i, o.S, o.day); if(!o.ear && Co.begin) Co.begin(o.S, L.id);   // THE ONE SYSTEM: a repair lesson first when one is due   // a listening game from the Warm-up Garden never moves him on the road if(!L) return o.onStop();
+  const HT = root.KriahHeart; if(HT && !o.ear){   // HEART (heart.js): 3 he already has first, so he starts with "I can"; calm: fewer, bigger
+    const at = typeof i==='number' ? i : Co.at(o.S); L.wins = HT.wins(o.S, o.day, at, L.review||[]); HT.visit(o.S, o.day);
+    if(HT.calm(o.S)){ L.review = (L.review||[]).slice(0, 4); L.youdo = (L.youdo||[]).slice(0, 4); } }
   const land = L.land, open = L.kind!=='check';
-  const W = await GK().land({pic: land.pic + (open ? '-open' : '-closed'), label: L.t, line: L.again ? 'Again today. You can do it!' : L.hook});
-  Q = {o, L, W, i, steps: plan(L), k: 0, right: 0, score: 0, total: 0, firstTry: {}};
+  const lights = roomLights(o.S, L), W = await GK().land({pic: land.pic + (open ? '-open' : '-closed'), label: L.t, line: L.again ? 'Again today. You can do it!' : L.hook, room: {land: land.id, lights: lights.map(x=>x.on)}});
+  Q = {o, L, W, i, steps: plan(L), k: 0, right: 0, score: 0, total: 0, firstTry: {}, lights};
   const F = W.front;
   F.insertAdjacentHTML('beforeend', `
     <div class="qtop"><button class="qx" data-q="stop" aria-label="Stop for now (saved)">&#x2715;</button>
@@ -28,14 +31,46 @@ async function play(o){
     <div class="qbanner"><small>${esc(land.name)}</small><b>${esc(L.t)}</b></div>
     <div class="qstage" aria-live="polite"></div>
     <div class="qadult" hidden></div>`);
+  if(W.room) seat(F);   // indoors: the card rests on the reading stand, the grown-up's strip lies along the bottom edge
   W.tap(F.querySelector('[data-q="stop"]'), () => { snd('tap'); stop(); });
   W.after(2600, () => { const b = F.querySelector('.qbanner'); if(b) b.classList.add('gone'); });
   // one gold "Start" (also the gesture the microphone wants)
   go(F, 'Start', () => next(), 2400);
 }
+/* THE ROOM (WORLD-PLAN 1.3-1.4, seat ROOMS-STAGE): his lights are the land's skills; a skill he ever made SOLID keeps its light lit
+   (read from the one record, S.sys.r, never a second record): 3 right in a row, no help, on 2 days, at any time in his history */
+function everSolid(S, id){ const Y = root.KriahSystem; if(!Y) return false; const T = Y.TUNE, h = Y.hist(S, id).filter(x=>x[3]!=='p');
+  for(let i=T.solidRun-1; i<h.length; i++){ const run = h.slice(i-T.solidRun+1, i+1); if(run.every(x=>x[1] && !x[2]) && new Set(run.map(x=>x[0])).size >= T.solidDays) return true; }
+  return false; }
+function roomLights(S, L){ const Y = root.KriahSystem; if(!Y || L.u==null || L.kind==='ear') return [];
+  return Y.landSkills(L.u).filter((id,n,a)=>a.indexOf(id)===n).map(id => ({id, on: everSolid(S, id)})); }
+function seat(F){ if(!F.querySelector('.qlip')) F.insertAdjacentHTML('beforeend', '<div class="qlip" aria-hidden="true"></div>'); F.classList.add('inroom');
+  icons(F);
+  const put = () => { if(!Q || !Q.W.room) return; const r = Q.W.room.stand(); F.style.setProperty('--standTop', Math.round(r.top)+'px'); F.style.setProperty('--standL', Math.round(r.left)+'px'); F.style.setProperty('--standW', Math.round(r.right-r.left)+'px'); };
+  put(); [400, 1000, 1900].forEach(ms => Q.W.after(ms, put)); addEventListener('resize', put); Q.unseat = () => removeEventListener('resize', put); }
+/* floating icons, not buttons (WORLD-PLAN 5): in the room the way out is a little door and his right answers go into a real chest;
+   objects that float softly, a carved plate with the name under each (drawn in code until the ROOMS-2 sprites come) */
+const ICON = {
+  door: `<svg viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="kid1" x1="0" x2="1"><stop offset="0" stop-color="#8a5226"/><stop offset=".5" stop-color="#b8763a"/><stop offset="1" stop-color="#7a4620"/></linearGradient></defs>
+    <path d="M6 70V30a26 26 0 0 1 52 0v40z" fill="#5a3416"/><path d="M11 70V31a21 21 0 0 1 42 0v39z" fill="url(#kid1)"/><path d="M32 10v60" stroke="#5a3416" stroke-width="2"/>
+    <path d="M11 34h42M11 54h42" stroke="#3a2410" stroke-width="3"/><circle cx="40" cy="45" r="3" fill="#ffd34d"/><path d="M31 12v58" stroke="#ffe7a0" stroke-width="1.2" opacity=".7"/></svg>`,
+  chest: `<svg viewBox="0 0 72 60" aria-hidden="true"><defs><linearGradient id="kic1" x1="0" y1="0" y2="1"><stop offset="0" stop-color="#b8763a"/><stop offset="1" stop-color="#6a3a14"/></linearGradient></defs>
+    <circle cx="24" cy="12" r="6" fill="#ffd34d"/><circle cx="36" cy="8" r="6" fill="#ffe27a"/><circle cx="48" cy="12" r="6" fill="#f2b51e"/>
+    <path d="M6 26a30 14 0 0 1 60 0v6H6z" fill="url(#kic1)" stroke="#e8b84a" stroke-width="2.5"/><rect x="6" y="30" width="60" height="26" rx="3" fill="url(#kic1)" stroke="#e8b84a" stroke-width="2.5"/>
+    <path d="M22 14v42M50 14v42" stroke="#e8b84a" stroke-width="4"/><rect x="31" y="30" width="10" height="11" rx="2" fill="#ffd34d" stroke="#8a5a10"/></svg>`
+};
+function icons(F){ const x = F.querySelector('.qx'), ch = F.querySelector('.qchest'), hov = e => e.addEventListener('pointerenter', () => snd('hover'));
+  if(x && !x.classList.contains('kkicon')){ x.classList.add('kkicon'); x.innerHTML = ICON.door + '<span class="kkplate">Out</span>'; hov(x); }
+  if(ch && !ch.classList.contains('kkicon')){ ch.classList.add('kkicon'); ch.insertAdjacentHTML('afterbegin', ICON.chest); ch.querySelector('b').classList.add('kkplate'); } }
+/* at the end: every light whose skill turned SOLID today flares up, one after another */
+function glow(){ if(!Q || !Q.W.room || !Q.lights.length) return 0; const S = Q.o.S, W = Q.W; let n = 0;
+  Q.lights.forEach((l, i) => { if(l.on || !everSolid(S, l.id)) return; l.on = true; const k = n++;
+    W.after(900 + k*900, () => { if(!Q || !W.room.light(i)) return; snd('jewel', k); const p = W.room.at(i); if(p) W.R.burst(p[0], p[1], 36, ['#ffd34d','#fff6c8','#ffffff'], 260, 1.1); }); });
+  return n; }
 function plan(L){
   const st = []; const add = (ph, type, xs, extra) => (xs||[]).forEach(it => st.push(Object.assign({ph, type, it}, extra||{})));
   (L.teach||[]).forEach(m => st.push({ph:'review', type:'meet', it:m}));   // a look-alike he mixes up: its card first
+  add('review','read', L.wins, {score:false, win:true});   // HEART: first, what he already reads well
   add('review','read', L.review, {score:false});
   if(L.kind==='lesson'){ (L.meet||[]).forEach(m => st.push({ph:'meet', type:'meet', it:m})); add('ido','model', L.ido); add('wedo','together', L.wedo); }
   if(L.kind==='ear'){ add('ido','model', L.ido); add('wedo','together', L.wedo); }
@@ -47,7 +82,7 @@ function plan(L){
   st.push({ph:'end', type:'end'});
   return st;
 }
-function stop(){ if(!Q) return; const o=Q.o; Q=null; try{ root.KriahVoice && root.KriahVoice.cancel(); }catch(e){} o.save(true); GK().close(); o.onStop(); }
+function stop(){ if(!Q) return; if(Q.unseat) Q.unseat(); const o=Q.o; Q=null; try{ root.KriahVoice && root.KriahVoice.cancel(); }catch(e){} o.save(true); GK().close(); o.onStop(); }
 
 /* one floating gold button (the one gold thing on the screen) */
 function go(F, label, fn, delay){ const old = F.querySelector('.qgo'); if(old) old.remove();
@@ -66,9 +101,9 @@ function next(){
   const F = Q.W.front, stage = F.querySelector('.qstage'), ad = F.querySelector('.qadult'); ad.hidden = true; ad.innerHTML = ''; delete ad.dataset.done;
   stage.querySelectorAll('.qcard:not(.out)').forEach(old => { old.classList.add('out'); setTimeout(()=>old.remove(), 500); });   // every card still showing (a quick tap can leave two)
   setPhase(s.ph);
-  const first = Q.steps.findIndex(x=>x.ph===s.ph) === Q.k-1;
-  if(first) say({review:'First, a warm-up. Read me these!', meet:null, ido:'Watch me first. Listen.', wedo:'Now together with me!', youdo:'Now you read!', words:'Real words now!', check:'Show me you have it!'}[s.ph] || Q.L.hook);
-  ({read, meet, model, together, stretch, end})[s.type](s, stage, ad, F); lift(F, null);
+  const first = Q.steps.findIndex(x=>x.ph===s.ph && !x.win===!s.win) === Q.k-1;   // HEART's wins open the warm-up with their own line
+  if(first) say(s.win ? 'You know these. Read them!' : {review:'First, a warm-up. Read me these!', meet:null, ido:'Watch me first. Listen.', wedo:'Now together with me!', youdo:'Now you read!', words:'Real words now!', check:'Show me you have it!'}[s.ph] || Q.L.hook);
+  ({read, meet, model, together, stretch, end, breathe})[s.type](s, stage, ad, F); lift(F, null);
 }
 
 /* ---- the card: it floats in from the sky ---- */
@@ -86,23 +121,24 @@ function read(s, stage, ad){
   const it = s.it, c = card(stage, face(it, true), s.score ? 'check' : ''), id = 'c:' + (it.show || it.ear);
   const rec = {id, show:it.show, say:it.say, step:'course'}; if(!it.ear) Q.o.start(rec);
   const pn = it.real && C().wordPic ? C().wordPic(it) : null, pim = pn ? Object.assign(new Image(), {src:'art/'+pn+'.webp', alt:it.mean||''}) : null;   // his word's picture, shown once he has read it
-  ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear)+'<br>' : ''}${it.kind==='pick' ? `Ask: <b>${esc(it.ask)}</b> He points to ${heb(it.answer)}.` : `He should say: <b>${esc(it.say)}</b>`}</p>
+  ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear)+'<br>' : ''}${it.kind==='pick' ? `Ask: <b>${esc(it.ask)}</b> He points to ${heb(it.answer)}.` : `He should say: <b>${esc(it.say).split(' ').map(w=>`<span class="qnb">${w}</span>`).join(' ')}</b>`}</p>
     <div class="qbtns"><button class="qok" data-a="1">&#10003; Right</button><button class="qno" data-a="0">Not yet</button></div>`;
   ad.hidden = false; const t0 = performance.now();
   ad.querySelectorAll('[data-a]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.done) return; ad.dataset.done = '1'; const ok = b.dataset.a==='1';
     if(!it.ear) Q.o.clip(rec, ok ? 'RIGHT' : 'WRONG'); const ms = performance.now()-t0, tw = !ok && !it.ear && Q.o.twins ? Q.o.twins(it) : []; if(!it.ear && Q.o.record && !tw.length) Q.o.record(it, ok, ms); const mo = {day:Q.o.day, hint:!!s.again, src:s.ph==='review'?'w':'l', kind:it.kind, answer:it.answer, say:it.say, ask:it.ask, mean:it.mean}; if(it.show && !it.ear && (ok || !tw.length)) C().mark(Q.o.S, it.show, ok, mo); Q.o.save();
     const fk = (s.score ? 'k:' : '') + id, firstTime = !Q.firstTry[fk]; Q.firstTry[fk] = 1;   // the check counts its own first tries
+    Q.slipRun = ok ? 0 : (Q.slipRun||0) + 1; if(!ok && Q.slipRun===2 && !Q.breathed && root.KriahHeart && !it.ear){ Q.breathed = 1; Q.steps.splice(Q.k, 0, {ph:s.ph, type:'breathe'}); }   // HEART: a hard moment: breathe with the lantern (once a lesson), after the fix
     if(s.score && firstTime){ Q.total++; if(ok) Q.score++; }
     if(ok){ if(it.mean && !it.ear) c.insertAdjacentHTML('beforeend', `<p class="qmean">${esc(it.mean)}</p>`);   // now he sees what it means
       if(firstTime){ Q.right++; const ch = Q.W.front.querySelector('.qchest b'); ch.textContent = Q.right; ch.parentNode.classList.remove('pop'); void ch.offsetWidth; ch.parentNode.classList.add('pop'); }
       if(pim && pim.complete && pim.naturalWidth){ pim.className = 'qwpic'; c.insertBefore(pim, c.firstChild); c.classList.add('haspic'); snd('word'); say(`${it.mean}!`);
         setTimeout(() => { fly(c, true); snd('coin', Q.right); setTimeout(next, 750); }, 1500); }   // he read it: now he sees what it is
       else { fly(c, true); snd('coin', Q.right); say(cheer(Q.right, performance.now()-t0)); setTimeout(next, 750); } }
-    else if(tw.length){ fly(c, false); say('Look again.');   // which look-alike did he say? (so the gap finder sees a mix-up, not only "not yet")
+    else if(tw.length){ fly(c, false); say('Let\'s look together.');   // which look-alike did he say? (so the gap finder sees a mix-up, not only "not yet")
       ad.innerHTML = `<p class="qwhat">What did he say?</p><div class="qbtns">${tw.map(o=>`<button class="qno" data-tw="${esc(o.code)}">${o.label}</button>`).join('')}<button class="qno" data-tw="">Something else</button></div>`;
       ad.querySelectorAll('[data-tw]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.tw) return; ad.dataset.tw = '1'; Q.o.record(it, false, ms, b.dataset.tw || null); C().mark(Q.o.S, it.show, false, Object.assign({}, mo, {code:b.dataset.tw || null})); Q.o.save(); delete ad.dataset.tw;
         fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); })); }
-    else { fly(c, false); say('Look again.'); fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); } }));
+    else { fly(c, false); say('Let\'s look together.'); fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); } }));
 }
 const cheer = (n, ms) => n%10===0 ? `${n} in a row of gold! Amazing!` : ms<2500 ? ['Yes!','Fast and right!','Strong!','Like a prince!','Beautiful!'][n%5] : ['Right!','Good!','You got it!','Yes, keep going!'][n%4];
 function fly(c, ok){ const R = Q.W.R, r = c.getBoundingClientRect(), x = r.left+r.width/2, y = r.top+r.height/2;
@@ -113,18 +149,32 @@ function fly(c, ok){ const R = Q.W.R, r = c.getBoundingClientRect(), x = r.left+
 /* fix it now (Orton-Gillingham): show it, say it together, he says it alone */
 function fix(it, stage, ad, done){
   const parts = String(it.say||'').split(/[-\s]+/).filter(Boolean), wds = String(it.say||'').split(/\s+/).filter(Boolean),   // a row: separate words, each blended on its own (never glued into one)
-    peg = pegOf(it);
+    pg = pegsOf(it), peg = pg.html;   // memory pictures: a beat shows its letter and its nekudah; a word shows the letter he is not solid on yet
   const rus = it.show ? [...C().skillsOf(it.show, it.kind, it.answer)].filter(id=>id.startsWith('RU:') && C().RULES[id.slice(3)]).sort((a,b)=>C().teachOf(b)-C().teachOf(a)) : [], rule = rus.length ? C().RULES[rus[0].slice(3)] : null;   // the rule first (PRACTICE #1505, now in the course)
   setTimeout(() => { if(!Q) return; stage.querySelectorAll('.qcard').forEach(x=>x.remove());
-    const c = card(stage, `<div class="qbig ${bigOf(it)}">${heb(it.show||'')}</div>${rule ? `<p class="qmean">${esc(rule.hint)}</p>` : ''}${peg ? `<div class="qpeg small">${peg}</div>` : `<p class="qbeats">${wds.map(w=>'<b class="qw">'+w.split('-').map(p=>`<span>${esc(p)}</span>`).join('')+'</b>').join('<i class="qgap"></i>')}</p>`}`, 'fixit');
+    const c = card(stage, `<div class="qbig ${bigOf(it)}">${heb(it.show||'')}</div>${rule ? `<p class="qmean">${esc(rule.hint)}</p>` : ''}${peg ? `<div class="qpeg small">${peg}</div>` : ''}${!peg || pg.weak ? `<p class="qbeats">${wds.map(w=>'<b class="qw">'+w.split('-').map(p=>`<span>${esc(p)}</span>`).join('')+'</b>').join('<i class="qgap"></i>')}</p>` : ''}`, 'fixit');
     say(it.ear ? 'Let\'s do it together. Then you alone!' : parts.length>1 ? 'Slow, beat by beat. Then fast!' : 'Look closely. Say it with me!');
     ad.innerHTML = `${rule ? `<p class="qwhat">The rule: ${esc(rule.line)}</p>` : ''}<ol class="qsteps">${(it.ear ? [`Do it together with him: ${esc(it.say)}.`, 'Now he does it alone.']
       : wds.length>1 ? [`One word at a time: slide your finger under its beats (${esc(wds.join(', '))}), then say that word fast.`, `Together: ${esc(wds.map(w=>'"'+w.replace(/-/g,'')+'"').join(', '))}.`, 'He reads the row alone.']
+      : pg.two ? [`Point to each picture: ${esc(pg.names.join(', then '))}.`, `Slide them together: "${esc(parts.join(''))}".`, 'Cover the pictures. He reads it alone.']
+      : pg.weak ? [`Point to ${esc(pg.weak)} in the word. The picture helps him remember it.`, parts.length>1 ? `Slide your finger under each beat: ${esc(parts.join(' … '))}. Together, fast: "${esc(parts.join(''))}".` : `Say it together: "${esc(it.say)}".`, 'He reads it alone.']
       : parts.length>1 ? [`Slide your finger under each beat: ${esc(parts.join(' … '))}.`, `Together, fast: "${esc(parts.join(''))}".`, 'He reads it alone.']
       : [`Say it together: "${esc(it.say)}".`, peg ? 'Cover the picture. He says it alone.' : 'He says it alone.']).map(x=>`<li>${x}</li>`).join('')}</ol>`;
     ad.hidden = false; delete ad.dataset.done;
     go(Q.W.front, 'Got it', () => { c.classList.add('out'); done(); }, 500); }, 600);
 }
+function pegsOf(it){ const none = {html:pegOf(it)}; if(!it.show || it.ear) return none; const P = PG(), Co = C(), Sy = root.KriahSystem;
+  const sk = [...Co.skillsOf(it.show, it.kind, it.answer)], pic = p => p ? (p.pic ? `<img src="art/${esc(p.pic)}.webp" alt="">` : (p.svg||'')) : '';
+  const beats = sk.filter(id=>id.startsWith('B:'));
+  if(beats.length===1 && beats[0]==='B:'+Co.nfc(it.show)){   // one beat: its letter and its nekudah, side by side
+    const l = sk.find(id=>id.startsWith('L:')), n = sk.filter(id=>id.startsWith('N:')).map(id=>id.slice(2)).map(x=>x==='cholamvav'?'cholam':x).find(x=>P.neks[x]);
+    const pl = l && P.letters[l.slice(2)], pn = n && P.neks[n];
+    if(pl && pn) return {html:`${pic(pl)}<i class="qplus">+</i>${pic(pn)}`, two:true, names:[pl.name, pn.name]};
+    return none; }
+  if(Co.clusters(it.show).length>1 && !/\s/.test(it.show.trim()) && Sy && Q && Q.o.S){   // a word: the first letter in it he is not solid on yet
+    const l = sk.find(id=>id.startsWith('L:') && P.letters[id.slice(2)] && Sy.state(Q.o.S, id)!=='solid'), p = l && P.letters[l.slice(2)];
+    if(p) return {html:`${pic(p)}<span>${esc(p.line||p.name)}</span>`, weak:p.name}; }
+  return none; }
 function pegOf(it){ const P = PG(); if(!it.show) return ''; const cs = C().clusters(it.show); if(cs.length!==1) return '';
   const c = cs[0], id = c.b==='ש' ? (c.m.includes('ׂ')?'שׂ':'שׁ') : ('בכפת'.includes(c.b) && c.m.includes('ּ') ? c.b+'ּ' : c.b), p = P.letters[id];
   return p ? (p.pic ? `<img src="art/${esc(p.pic)}.webp" alt="">` : (p.svg||'')) + `<span>${esc(p.line||'')}</span>` : ''; }
@@ -175,6 +225,16 @@ function stretch(s, stage, ad){ const moves = [['Stand up tall like a guard!','�
   card(stage, `<div class="qbig ear">${m[1]}</div><p class="qname">${esc(m[0])}</p>`, 'stretch'); say('Royal stretch! ' + m[0]); Q.W.G.pose(3);
   setTimeout(() => { if(Q){ Q.W.G.pose(1); go(Q.W.front, 'Next', next, 100); } }, 6000); }
 
+/* HEART: the treasure chest: a real word he can read now, a gift (no Right / Not yet) */
+function treasure(w, stage, ad, r){ stage.querySelectorAll('.qcard').forEach(x => { x.classList.add('out'); setTimeout(()=>x.remove(), 500); });
+  card(stage, `<p class="qname">A treasure word!</p><div class="qbig ${bigOf(w)}">${heb(w.show)}</div><p class="qmean">${esc(w.mean)}</p>`, 'chest'); snd('jewel', 3); say('A treasure word! You can read it!');
+  const R = Q.W.R; R.burst(innerWidth/2, innerHeight*.35, 70, ['#ffd34d','#fff6c8','#ffffff'], 420, 1.4, 80);
+  ad.innerHTML = `<p class="qwhat">He reads it to you: <b>${esc(w.say)}</b> (${esc(w.mean)}). It goes into his treasury.</p>`; ad.hidden = false;
+  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; Q = null; GK().close(); oo.onDone(res); }, 1800); }
+/* HEART: two slips in a row: a calm moment with a breathing lantern; the grown-up gets the words to say (WORLD-PLAN 4.8) */
+function breathe(s, stage, ad){ const B = root.KriahHeart.breathe(Q.o.name);
+  card(stage, `<div class="qlantern" aria-hidden="true"><i></i></div><p class="qname">${esc(B.kid)}</p>`, 'breathe'); say(B.guide);
+  ad.innerHTML = `<p class="qwhat">${esc(B.adult)}</p>`; ad.hidden = false; go(Q.W.front, 'Next', next, B.ms); }
 /* the end: the check decides (80%); a new jewel; the castle opens at the end of a land */
 function end(s, stage, ad){
   const o = Q.o, r = typeof Q.i==='string' && !Q.i.startsWith('rep:') ? {pass:true, next:-1, landDone:false, land:Q.L.land} : C().finish(o.S, Q.i, Q.score, Q.total, o.day); o.save(true); setPhase('end');
@@ -186,12 +246,16 @@ function end(s, stage, ad){
     <p class="qmean">${Q.total ? `${Q.score} of ${Q.total} on the first try` : ''}</p>
     ${(()=>{ const n = root.KriahSystem && !String(Q.i).startsWith('ear:') ? root.KriahSystem.jewelsOn(o.S, o.day).length : 0; return n ? `<p class="qnext">${n} new crown ${n===1?'jewel':'jewels'}!</p>` : ''; })()}
     ${r.pass && nextL ? `<p class="qnext">Next: <b>${esc(nextL.t)}</b></p>` : !r.pass ? '<p class="qnext">Tomorrow we practice this again, and it will get easy.</p>' : ''}`, 'end');
+  { const nl = glow(), ec = [...stage.querySelectorAll('.qcard.end')].pop(); if(nl && ec) ec.insertAdjacentHTML('beforeend', `<p class="qnext">${nl===1 ? 'A new light' : nl+' new lights'} in your room!</p>`); }   // THE ROOM: what he made SOLID lights up
   snd(r.pass ? 'open' : 'jewel', 3);
   const R = Q.W.R; for(let k=0;k<(r.pass?5:2);k++) setTimeout(() => R.burst(innerWidth*(.2+.6*Math.random()), innerHeight*(.25+.3*Math.random()), 60, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 420, 1.4, 80), k*350);
-  say(r.pass ? (r.landDone ? 'The castle opens for you! A whole land of the kingdom!' : `Well done, ${o.name}! A new jewel for your crown.`) : 'I am proud of you. Tomorrow it gets easier!');
+  say(r.pass ? (r.landDone ? 'The castle is yours!' : `Well done, ${o.name}! A new jewel for your crown.`) : 'I am proud of you. Tomorrow it gets easier!');
   if(r.pass && r.landDone){ const pic = r.land.pic + '-open'; const v = document.createElement('div'); v.className = 'qcastle'; v.innerHTML = `<i style="background-image:url('${GK().art(pic)}')"></i>`; (Q.W.sc || Q.W.host).appendChild(v); requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add('in'))); }
-  ad.hidden = true;
-  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; Q = null; GK().close(); oo.onDone(res); }, 1600);
+  const HT = root.KriahHeart, hm = HT && !o.ear && r.pass ? HT.home(Q.L) : null, pr = HT && !o.ear ? HT.praise(o.S, o.day, Q.L, {score:Q.score, total:Q.total, pass:r.pass}) : '';   // HEART: one exact thing to praise; a real line to share at home
+  ad.innerHTML = pr ? `<p class="qwhat qpraise">${esc(pr)}</p>${hm ? `<p class="qwhat qhome">${esc(hm.line)} ${heb(hm.show)}</p>` : ''}` : ''; ad.hidden = !pr;
+  const chest = HT && !o.ear && r.pass && typeof Q.i==='number' ? HT.pass(o.S, o.day, r.landDone) : null; if(chest) o.save(true);   // HEART: every 5th lesson passed, a treasure chest
+  if(chest) return go(Q.W.front, 'Open the chest!', () => treasure(chest, stage, ad, r), 1600);
+  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; if(Q.unseat) Q.unseat(); Q = null; GK().close(); oo.onDone(res); }, 1600);
 }
 
 root.KriahQuest = {play, stop:()=>stop()};

@@ -1,0 +1,106 @@
+/* Kriyah Kingdom: HEART, what brings him back (docs/kriah/WORLD-PLAN.md section 4; HoS 2026-12-17: "Everything has to pull the
+   child in ... even though he might have limitations ... their feelings of worth and value. They want to keep on coming back").
+   Healthy pull only: joy, mastery, belonging, worth. Never fear of losing something, never shame, never comparison with other boys.
+   Built on THE ONE SYSTEM's record (system.js S.sys.r): this file keeps no second record of his reading. It keeps only
+   S.heart = {days:[day...] (the days he came), snap:{day:n} (how many letters and nekudos he read right by that day), calm:bool}.
+   Every line here is made from his own records, so it is always true. Lines a boy sees are short; explanations go to the grown-up.
+   Shared by the site and the tests (Node), like system.js. Nothing here is random: the same boy on the same day gets the same lines. */
+(function(root){
+"use strict";
+const CO = () => root.KriahCourse || (typeof require==='function' ? require('./course.js') : null);
+const SY = () => root.KriahSystem || (typeof require==='function' ? require('./system.js') : null);
+const H = S => { const h = S.heart = S.heart || {}; h.days = h.days || []; h.snap = h.snap || {}; return h; };
+const dateOf = day => new Date(day*864e5);   // app.js today(): whole UTC days since 1970
+const sameMonth = (a, b) => { const x = dateOf(a), y = dateOf(b); return x.getUTCFullYear()===y.getUTCFullYear() && x.getUTCMonth()===y.getUTCMonth(); };
+const hash = s => { let h = 2166136261; for(const ch of String(s)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; return h; };
+
+/* letters and nekudos he reads (right once or solid): the number a boy and a grown-up both understand */
+function reads(S, k){ const Y = SY(), r = (S.sys && S.sys.r) || {}, re = k ? new RegExp('^'+k+':') : /^[LN]:/; return Object.keys(r).filter(id => re.test(id) && ['solid','once'].includes(Y.state(S, id))).length; }
+
+/* a visit (the first lesson screen of the day): note the day once; keep 400 days and 60 snapshots */
+function visit(S, day){ const h = H(S), last = h.days.filter(d => d < day).slice(-1)[0];
+  if(!h.days.includes(day)){ h.days.push(day); if(h.days.length > 400) h.days.splice(0, h.days.length-400); }
+  h.snap[day] = [reads(S, 'L'), reads(S, 'N')]; const ks = Object.keys(h.snap).map(Number).sort((a,b)=>a-b); ks.slice(0, Math.max(0, ks.length-60)).forEach(k => delete h.snap[k]);
+  return {first: last==null, gap: last==null ? 0 : day-last, month: month(S, day)}; }
+/* days he came this month (never "days in a row": a count that cannot break) */
+const month = (S, day) => H(S).days.filter(d => d <= day && sameMonth(d, day)).length;
+
+/* growth, against himself only: letters (then nekudos) he reads now, and a week ago (the newest snapshot 7 or more days old) */
+function growth(S, day){ const h = H(S), old = Object.keys(h.snap).map(Number).filter(d => d <= day-7).sort((a,b)=>b-a)[0], was = old==null ? null : [].concat(h.snap[old]);
+  const L = reads(S, 'L'), N = reads(S, 'N'), k = was && L > was[0] ? 0 : was && N > (was[1]||0) ? 1 : -1;
+  return k<0 ? {now: L+N, before: was ? was[0]+(was[1]||0) : null, up: false} : {what: k ? 'nekudos' : 'letters', now: k ? N : L, before: was[k]||0, up: true}; }
+
+/* 1. Win in the first minute: up to 3 items he has SOLID (else read right last time), read before anything new.
+   Fixed lists only (system.js itemFor); never an item already in today's warm-up; letters and nekudos first, the oldest first. */
+function wins(S, day, at, skip){ const C = CO(), Y = SY(), r = (S.sys && S.sys.r) || {}, taken = new Set((skip||[]).map(it => C.nfc(it.show)));
+  if(!at || !C || !Y) return [];
+  const taught = Object.keys(r).filter(id => { const t = C.teachOf(id); return t>=0 && t<at && !/^PS:/.test(id); });
+  const lastRight = id => { const h = r[id]; return h && h.length && h[h.length-1][1] && !h[h.length-1][2]; };
+  const rank = id => Y.state(S, id)==='solid' ? 0 : Y.state(S, id)==='once' && lastRight(id) ? 1 : 9;
+  const core = id => /^[LN]:/.test(id) ? 0 : 1;
+  const pool = taught.filter(id => rank(id) < 9).sort((a,b) => rank(a)-rank(b) || core(a)-core(b) || (hash(a+'|'+day)-hash(b+'|'+day)));   // the same day: the same three
+  const out = [];
+  for(const id of pool){ if(out.length >= 3) break; const it = Y.itemFor(id, at, day, 'win'); if(!it || taken.has(C.nfc(it.show))) continue;
+    if([...C.skillsOf(it.show, it.kind, it.answer)].some(x => !['solid','once'].includes(Y.state(S, x)))) continue;   // every part of it he has read right
+    taken.add(C.nfc(it.show)); out.push(Object.assign({}, it, {win:true, why:id})); }
+  return out; }
+
+/* 4 and 7. The guide's first line of the day, from his own record: welcome back, yesterday's tricky one, his growth.
+   Short (a boy reads it), warm, and true. null: the land's own line. */
+function greet(S, day, name){ const C = CO(), Y = SY(), h = H(S), past = h.days.filter(d => d < day), last = past[past.length-1];
+  if(last==null || h.days.includes(day)) return null;   // the first visit ever, or back from today's lesson: the land's own line
+  const nm = name ? ', ' + name : '';
+  if(day - last >= 3) return `Welcome back${nm}! Your lights stayed on.`;
+  const r = (S.sys && S.sys.r) || {};
+  const tricky = Object.keys(r).filter(id => /^[LN]:/.test(id) && r[id].some(x => x[0]===last && !x[1] && x[3]!=='p') && Y.state(S, id)!=='solid')
+    .sort((a,b) => C.teachOf(b)-C.teachOf(a))[0];
+  if(tricky) return `${C.skillName(tricky)} was tricky. Not today!`;
+  const g = growth(S, day); if(g.up) return `Last week: ${g.before} ${g.what}. Today: ${g.now}!`;
+  return `Welcome back${nm}!`; }
+
+/* 9. One exact thing for the grown-up to praise (specific praise from the person beside him is worth more than any jewel).
+   L: today's lesson; res: {score, total, pass}. */
+function praise(S, day, L, res){ const C = CO(), Y = SY(), now = (S.sys && S.sys.now && S.sys.now.right) || {};
+  const s0 = L && C.SEQ.find(x => String(x.id)===String(L.id)), nw = ((s0 && s0.teaches) || []).filter(id => now[id] && /^[LNR]/.test(id)).map(id => C.skillName(id));
+  const jw = (S.sys && S.sys.jewels || []).filter(j => j.day===day).map(j => C.skillName(j.id));
+  if(jw.length) return `Tell him: "${jw[0]} is solid now. You read it right 3 times, on 2 days!"`;
+  if(nw.length) return `Tell him: "You read ${nw[0]} on your own today!"`;
+  if(res && res.total && res.score===res.total) return `Tell him: "All ${res.total} right the first time!"`;
+  const g = growth(S, day); if(g.up) return `Tell him: "A week ago you read ${g.before} ${g.what}. Now ${g.now}!"`;
+  if(res && res.total) return `Tell him: "${res.score} right the first time. You kept trying!"`;
+  return 'Tell him one thing he did well today.'; }
+
+/* 10. Reading that matters: a day he read a real siddur line or pasuk, the grown-up gets one line to share at home */
+function home(L){ if(!L || L.kind!=='phrase') return null;
+  const it = [].concat(L.check||[], L.youdo||[], L.ido||[]).find(x => x && x.kind==='line'); if(!it) return null;
+  return {show: it.show, line: `Today he read a real ${/^ch:/.test(String(L.id)) ? 'pasuk from the chumash' : 'line from the siddur'}. Ask him to read it to the family tonight.`}; }
+
+/* 8. Calm: "slow and big" (bigger letters, fewer items, no rush), one tap for the grown-up */
+const calm = S => !!H(S).calm;
+function setCalm(S, on){ H(S).calm = !!on; apply(S); }
+function apply(S){ if(typeof document!=='undefined' && document.body) document.body.classList.toggle('kkcalm', calm(S)); }
+
+/* 8. A hard moment (two slips in a row in a lesson): breathe with the lantern. Never "wrong", never a hurry. */
+function breathe(name){ return {kid:'Breathe in. Breathe out.', guide:'Let\'s rest a moment. Breathe with the lantern.', ms:7000,
+  adult:`A hard moment is normal. Breathe slowly with ${name||'him'}, 3 times, watching the lantern. Then say: "Slow is fine. You are learning this."`}; }
+
+/* 11. A new rank: the guide's line, never the same twice in a row (S.heart.cer remembers the last one) */
+const CER = [(n,r)=>`${n} is now ${r}!`, (n,r)=>`Make way! ${n} is ${r}!`, (n,r)=>`The kingdom cheers: ${n} is ${r}!`];
+function rankLine(S, name, rank){ const h = H(S), a = /^[AEIOU]/.test(rank) ? 'an ' : 'a ', k = ((h.cer==null ? -1 : h.cer) + 1) % CER.length; h.cer = k;
+  return CER[k](name || 'You', a + rank).replace(/^You is/, 'You are'); }
+
+/* 6. An earned surprise: every 5th lesson he passes (not a land's last lesson: the castle opens then), a treasure chest.
+   Inside: a real word he can read now (course.js WORDS: checked real words with their meaning), made only of what he has read
+   right; one he has not found before. It is a gift to read, not a test. Never random: the same record gives the same word.
+   pass(S, day, landDone) is called once when a lesson is passed; it returns the chest's word or null. */
+function pass(S, day, landDone){ const C = CO(), Y = SY(), h = H(S); h.passed = (h.passed||0) + 1; h.found = h.found || [];
+  if(landDone || h.passed % 5) return null;
+  const done = new Set(h.found.map(f => C.nfc(f.show))), good = id => ['solid','once'].includes(Y.state(S, id));
+  const w = C.WORDS.filter(x => x.real && x.mean && !done.has(C.nfc(x.show)) && [...C.skillsOf(x.show)].every(good))
+    .sort((a,b) => [...C.skillsOf(b.show)].length - [...C.skillsOf(a.show)].length)[0];   // the biggest word he can read
+  if(!w) return null; h.found.push({show: w.show, day}); if(h.found.length > 200) h.found.shift();
+  return {show: w.show, say: w.say, mean: w.mean}; }
+
+const API = {pass, breathe, rankLine, visit, month, growth, reads, wins, greet, praise, home, calm, setCalm, apply};
+if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahHeart = API;
+})(typeof self !== 'undefined' ? self : this);
