@@ -93,8 +93,8 @@ WSU({
 [
 "token",
 [
-"open",
-"broken"
+"broken",
+"spoken"
 ],
 [
 "odor",
@@ -204,7 +204,7 @@ WSU({
 "sup. The p closes it. Short u.",
 "per. Write <b>per</b>."
 ],
-"end": "Short u? Close it: two p's."
+"end": "In supper, the p comes twice."
 }
 ],
 "who": {

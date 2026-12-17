@@ -1,0 +1,134 @@
+{
+ "batch": "WS-G2-D-FIX",
+ "supersedes": [
+  "g2-words-d-3l4.json"
+ ],
+ "reviewer": "independent (built none of spelling): session_01BjtXCSEccuT3QHLhqX9By7, seat BLEND, while BLEND-4 waits",
+ "date": "2026-12-17",
+ "how": "Checked every point of g2-words-d-3l4.json against the data, then the two-right test again on every field of ws26-ws30: every wrong card in every pile and in every tap ask (sameGroup and hookAsk in ws-unit.js draw wrong cards from the other piles), every rhyme decoy said aloud, Who's right? (three spellers), oops choices, par fixes read aloud as words, SENT blanks, teach ends as rules (5 words that could break each). decodable.py: Units 26-30 0 words he reads. Play test G2ONLY=g2-words/ws26..ws30: 10 OK, 0 fails at 1366 and 390 with misses. Looked at the ws28 opening and its first tap at 390.",
+ "lessons": {
+  "g2-words/ws26": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Fixed: token rhymes broken, spoken (open out); decoys odor, magnet do not rhyme. Teach 3 ends 'In supper, the p comes twice.' (no longer a rule). Every other rhyme, the sort (by ear, gap between the first two vowels), the three-speller Who's right? and the oops pass."
+   ]
+  },
+  "g2-words/ws27": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [
+    "The tap 'Tap every word with a and silent e.' (group a_e, no tapSay; sameGroup() in practice and the check) takes its wrong cards from the other piles, and tadpole is one: tadpole has an a and a silent e, so a boy who taps it does what the ask says and is marked wrong. The card shows 'tadp?', so the a he sees makes it worse. Fix: give the group a tapSay that names the sound, e.g. 'Tap the words with long a and silent e.' (tad has a short a), or keep tadpole out of that tap. Checked every 'x and silent e' tap in Levels 1-5 Word Study: only this one has a wrong card with that letter and an end e."
+   ],
+   "notes": [
+    "Fixed: ninety and replace are out of the by-ear sort and its taps; ask 'Which vowel goes with silent e?' and hint 'Listen to the part the ? hides.'; teach 3 're. Say it fast.'. Rhymes (late, race, line, ride) and the oops pass."
+   ]
+  },
+  "g2-words/ws28": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 1,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "false_rules": [
+    "Teach 2 still ends 'Short vowel, then one sound? Write it twice.' The candle point is met, but the rule is still false: tickle, pickle, buckle (short vowel, one sound, written ck, not kk), double and trouble (one b), and outside le the words the first review named (cabin, lemon, robin, publish). Fix: 'Short vowel, then one sound before le? Often it comes twice: pad · dle.'"
+   ],
+   "notes": [
+    "Fixed: riddle decoys paddle, bubble (neither rhymes); mid has 'The ___ part of the day is noon.' Sort, taps, Who's right? (midle / middle / middel) and the oops pass."
+   ]
+  },
+  "g2-words/ws29": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 1,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "false_rules": [
+    "Teach 1 ends 'Long a at the end? Write ay.' as a rule, but they, obey and grey end in long a with ey. Fix: 'Long a at the end? Most often ay: away.' (Teach 2 'Inside, it is often ai: explain.' and the hint 'Inside: ai here.' are now right.)"
+   ],
+   "notes": [
+    "Fixed: river is out of the heart words. Sort by place (ay at the end, ai inside), every rhyme decoy, Who's right? and the oops pass."
+   ]
+  },
+  "g2-words/ws30": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Not changed by the fix; the first review's Pass stands, checked again card by card."
+   ]
+  }
+ },
+ "top3": [
+  "1. ws27: 'Tap every word with a and silent e.' can show tadpole as a wrong card, and tadpole has both: name the sound (long a) in a tapSay.",
+  "2. ws28 teach 2: 'Short vowel, then one sound? Write it twice.' is still false (tickle ck, double, trouble): 'before le' and 'often'.",
+  "3. ws29 teach 1: 'Long a at the end? Write ay.' (they, obey): 'Most often ay'."
+ ]
+}

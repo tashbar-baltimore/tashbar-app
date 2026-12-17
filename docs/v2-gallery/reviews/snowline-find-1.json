@@ -1,0 +1,15 @@
+{
+ "batch": "SNOW-FIND-1 (Snowline step 2, RULES 12: two-pile sorts turned into three-gate 'find' questions)",
+ "reviewer": "independent (built none of Snowline): session_01BjtXCQeS2g9USVTr34LuPN, every seat in PROMPT-V6 section 2 taken",
+ "date": "2026-12-17",
+ "kind": "game step review",
+ "how": "Dumped every find item from ws-bank.js (397 items, 72 piles, 33 levels) with its ask, voice line, right word and two wrong gates, and read every one by hand (two-right test, PROMPT-V6 4.2): put each wrong gate into the ask and asked whether a careful grown-up would also call it right. Checked by hand the letter piles where one pile's letters can sit inside the other's (soft c: cage has a hard c only; s not sh: fish, shell, shoe, sheep; a not ar: car, star, scarf; ch vs sh; ends like duck/bell/sink/ring/box), the sound piles (moon/book: could, push, full, flu, new, glue, fruit; long/short first vowel in WS26 and G4U22; open/closed first part in G5U11; one beat vs consonant + le) and the ending piles (ance/ence, less/ness). Read the help.js find code (ask, voice, miss line, steps, Remember). node run-test.js v2/tests/snowline.js: 11 OK, 0 FAIL. Played WS19 myself at 1366 and 390: the Find it board, three gates, and a miss on purpose: miss card 'Cheers has eer.' with You skied / The right gate, the sound line and Remember; no page errors.",
+ "result": "Pass",
+ "wrong_answers": 0,
+ "second_right_answers": 0,
+ "notes": [
+  "1 (small, rule 9 line edit): WS19 asks 'Which word has ear/ere?' on the board and in the voice (no tapSay, no FINDASK line), so the slash is shorthand a weak reader trips on and the voice may read it as 'ear slash ere'. Add FINDASK 'WS19:ear/ere': 'Which word has ear or ere?' in mk-ws.js and re-make ws-bank.js. Look for any other pile name with a slash.",
+  "2 (small, rule 14): on the eer miss card the sound line splits 'ch · ee · r · s'; the pile is eer, so 'ch · eer · s' would put his eye on the point. Optional.",
+  "3 (no change needed): where the other pile is small the same two wrong gates come back often (G1U8B 'ring, swing' four times, WS7 'mule, fuse' / 'use, huge'). Every gate is still a word he must read, so it is not a guess; noted only."
+ ]
+}
