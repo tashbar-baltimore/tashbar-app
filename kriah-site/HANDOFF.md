@@ -159,8 +159,9 @@ alone and it tells him if he was right.
   (quiet Sheva, Vav, helper Yud, ...) shows "The rule: ..." as the grown-up's first step. Check: play-fixpeg.js (third case).
 - **Catch takes turns through his top 3 mix-ups** (#1506, live), letters and nekudos, two rounds each
   (each look-alike once as the one to catch). Check: `node kriah-site/tests/play-catch.js`.
-- Also built: Catch uses nekudah pairs (#1498, live); Which picture? asks nekudos (#1500); GitHub plays every Kriyah screen (#1503, live).
-- **NEXT:** once #1500 is live, Which picture? starts with the letters and nekudos he mixes up; then the solo warm-ups that need no recordings. Hear-it-tap-it waits on the
+- **Which picture? asks nekudos and starts with his mix-ups** (#1500): the letters and nekudos he mixes up come first. Check: `node kriah-site/tests/play-pegnek.js`.
+- Also built: Catch uses nekudah pairs (#1498, live); GitHub plays every Kriyah screen (#1503, live); the rule first in Fix it now (#1505, live).
+- **NEXT:** the solo warm-ups that need no recordings. Hear-it-tap-it waits on the
   rebbe's recordings.
 
 ## Seat CHUMASH (session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
