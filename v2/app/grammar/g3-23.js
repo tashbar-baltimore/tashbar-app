@@ -66,7 +66,7 @@ GRU({
     Sp('sheep', 'Spell the word for more than one.', 'Five ___ ate grass.', '<b>Sheep</b> stays the same.'),
     B('These pants are too long.', 'Build it.', 'Pants: <b>these</b> and <b>are</b>.', ['This', 'is'], { show: sh('___ pants ___ too long.') }),
     Sp('pajamas', 'Spell the word.', 'Eli put on his ___.', '<b>Pajamas</b> always ends in s.'),
-    P('How many nouns are always plural?', sh('pants, sheep, scissors, cup, glasses'), ['2 nouns', '3 nouns', '4 nouns'], 1, 'Pants, scissors and glasses: three. Sheep can be one, so it is not always plural.')
+    P('How many nouns are always plural?', sh('pants, sheep, scissors, cup, pajamas'), ['2 nouns', '3 nouns', '4 nouns'], 1, 'Pants, scissors and pajamas: three. Sheep can be one, so it is not always plural.')
   ],
   big: { label: 'The bedtime note', pic: '/pics/g1-reads-p4.webp', alt: 'Shmuli reads aloud in bed while Eli snuggles beside him, smiling',
     lines: ['<b>Eli wrote a note about bedtime.</b>', 'Four words are wrong. Fix them.'],
@@ -92,7 +92,7 @@ GRU({
     P(FIT, sh('This hat ___ new.'), ['is', 'are', 'were'], 0, 'A hat is one thing, with no two parts: <b>is</b>.'),
     Sp('pants', 'Spell the word.', 'Eli got mud on his ___.', '<b>Pants</b> always ends in s.'),
     W('Which is the plural of sheep? Who\'s right?', sh('Ten ___ ate grass.'), ['Dovid', 'Sheep. It stays the same.'], ['Avi', 'Sheeps. Just add s.'], 0, 'Sheep stays the same: <b>ten sheep</b>.', { c: ['Chaim', 'Shoop. It changes inside.'] }),
-    F(AP, ['glasses', 'hat', 'pajamas', 'sheep', 'scissors'], ['glasses', 'pajamas', 'scissors'], 'Glasses, pajamas and scissors are <b>always plural</b>. Sheep can be one.'),
+    F(AP, ['pants', 'hat', 'pajamas', 'sheep', 'scissors'], ['pants', 'pajamas', 'scissors'], 'Pants, pajamas and scissors are <b>always plural</b>. Sheep can be one.'),
     P(ONE, sh('A moose swam in the lake.'), OM, 0, '<b>A</b> tells you: one moose.'),
     B('My pajamas are soft.', 'Build it.', 'Pajamas: <b>are</b>.', ['is'], { show: sh('My pajamas ___ soft.') }),
     P(FIT, sh('___ cup is full.'), ['These', 'Those', 'This'], 2, 'A cup is one thing: <b>this</b>.'),

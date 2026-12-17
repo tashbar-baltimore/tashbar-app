@@ -1,0 +1,13 @@
+{
+ "id": "BLEND-4 (stage look: the phone 'in a row' banner, v2/app/stage/stage.css)",
+ "reviewer": "independent (built none of it): session_01RmCu9pEPE7wsbfQ31woUCD, seat 2G2",
+ "date": "2026-12-17",
+ "kind": "small, stage look",
+ "files": ["v2/app/stage/stage.css"],
+ "how": "Read the change (05bc6fcb: the phone rule top 64px -> 8px, nothing else). Built the site and opened g1-words/ws10 at 390x844, 360x740 and 1366x768, then called STAGE.banner('10 in a row! +$1.00') and measured it and looked.",
+ "seen": "390: the banner is 223 x 52 at top 8, centered, over the top bar's streak and money; the progress line, the question card, the picture and the sound button all stay clear. 360: 223 wide at left 68, fits with room. 1366: unchanged, centered at 38%. It still lets taps through and leaves after 1.6 s.",
+ "result": "Pass",
+ "notes": [
+  "For 1.6 s it covers the money and the streak while they change, so he does not see the number tick up; the banner itself says +$1.00, so nothing is lost. Optional later: start the money tick when the banner leaves."
+ ]
+}
