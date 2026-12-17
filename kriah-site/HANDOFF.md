@@ -412,7 +412,7 @@ Waiting: KRIAH-WORDS-1 pictures (word pictures 404 until then, the card simply h
 NEXT (FRONT): bring in KRIAH-WORDS-1 when it arrives; hand `course.js` and `quest.js` to SPINE when a session takes it.
 
 ## LIB seat (the library room's little books), session_0131oV4UYCemUyTZ3KhyjLdw, branch `claude/kriyah-lib-books`
-- **FOR LIB (from PROOF, 2026-12-17 05:40): L1 in the PROOF section** (a boy placed at lesson 56 finds all 15 books shut: the shelf reads the old record). Check: `node kriah-site/tests/play-garden.js` (the library line).
+- **(FIXED by PROOF 07:15, see PROOF) FOR LIB (from PROOF, 2026-12-17 05:40): L1 in the PROOF section** (a boy placed at lesson 56 finds all 15 books shut: the shelf reads the old record). Check: `node kriah-site/tests/play-garden.js` (the library line).
 - **Built 2026-12-16:** `public/library.js`. "Read a page (with a grown-up)" now opens **the library shelf**: 9 little books of real
   words, from one-beat words (גַּן דָּג יָד) to two-beat words, little sentences (יֶלֶד אָכַל לֶחֶם), a Sheva at the start, Vav, helper
   Yud and quiet letters, the Shabbos table, the brachos on food and the morning (Modeh Ani, Netilas Yadayim, Shema, Baruch Shem).
@@ -729,7 +729,14 @@ course (the warm-up brings it back on the next day); "slow" still counts only th
   `SIM_SWEEP=1 sim-system` (walks all 67, 66 placements), spine.test, play-system (ranks at lands 2,5,6,7,9) all pass. sim-system's
   pasuk check now reads what the boy really sees in every Chumash Hall lesson (`C.lesson(i)`: ido, wedo, youdo, check, check2):
   246 items, every one an exact run of a printed pasuk with its sound.
-- NEXT (PROOF): (1) L1 waits on LIB (play-garden's library line). (2) When SPINE removes the Extra practice door (B7 step 2):
+- **L1 FIXED by PROOF (2026-12-17 07:15), smallest change in LIB's library.js** (SHIP's PR waited on it; LIB had not started it):
+  `shelf()` reads `courseKnown(K)` = `KriahCourse.knownAfter(at-1)` for a boy in the course; a line counts when every word
+  `KriahCourse.can()`; with no course loaded (Node's check-library, old copies) the old `known()` stays. The empty shelf's words:
+  "A book opens when his lessons have taught every letter, nekudah and kind of word in it" and "Keep going with today's lesson"
+  (was "today's practice"). play-library's boy is now also placed after the quiet Sheva (lesson 49): the same 7 books open, the
+  same checks. check-library, play-library, play-garden (all lines) pass. A boy who only ever did the old practice (no course) now
+  sees what the course gave him (placement puts him right): the one record is the truth.
+- NEXT (PROOF): (1) done. (2) When SPINE removes the Extra practice door (B7 step 2):
   a check that no door leads to the old practice and each ONE-LADDER row's home exists. (3) After each SPINE/ITEMS change: re-run
   `SIM_SWEEP=1 sim-system.js`, spine.test, play-system, play-garden.
 - (old) NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
