@@ -1,0 +1,130 @@
+{
+ "batch": "MATH-L4-B",
+ "reviewer": "3G2 (session_011aBuQs6CkwubUvM79NbfNW, built none of math)",
+ "date": "2026-12-17",
+ "kind": "lesson batch review (13 points of STANDARD.md, two-right test on every generator)",
+ "how": "Read every generator and every hand-made item of dec5, adec5, unit5, area5, plot5 and worked each answer. G2ONLY=<the five> v2/tests/g2-math-pv.js: 10 OK, 0 FAIL (Done at 1366 all right and 390 with misses, money right, check 6 of 6, set B after 4 of 6). Looked at plot5 at 390 and area5 at 1366 on a fresh build.",
+ "lessons": {
+  "g4-math/dec5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every generator worked by hand: worth (digit x place), same (trailing zeros only), compare and rank (as thousandths), the oops and the who. One right answer each; no tie in rank."
+   ]
+  },
+  "g4-math/adec5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Stacks: point, right and left layouts give three different sums, so only the lined-up one is right. Sub never negative, whole always trades, est rounding never lands on .5. Who: Naftali 3.75 right; Avi 1.50 and Chaim 3.30 wrong. Oops 6 - 2.4 = 3.6.",
+    "Hook text 'A dreidel: $2.5? No: $2.50.' reads oddly for a boy; say 'A dreidel costs $2.50.'"
+   ]
+  },
+  "g4-math/unit5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every item worked as big x fact + small: mix keeps the small part below the fact (ft 1-11, lb 1-15, hr/min/m 1-59); cmp worked in the small unit, the ft '10 in a foot' trap never ties; the 'which fact' decoys are facts of other units with different numbers (12, 3, 16, 100, 1,000, 60). Stories never negative. Who: Avi 300.",
+    "Words 3: the big moment 'Two boards. Tap <, = or >.' calls I.cmp(), which can draw pounds, hours or meters: 'Two boards' over '3 hr ? 175 min' makes no sense. Chaim's 'I times by 10' is slang: 'I multiplied by 10.'"
+   ]
+  },
+  "g4-math/area5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "sides() never draws a rectangle where area, perimeter and l + w are equal, so the job picks have one right. Trim pairs all differ in perimeter (20/22, 24/26, 14/16, 18/22, 18/24, 22/26); the turned pair is the same rug and 'The same' is right. Missing sides come from whole sides. Who: Shmuli 20. Oops 16. Looked at 1366: the hook fence pick, rectangle drawn to its lengths, labels clear.",
+    "Small: teach1 frames 1 and 2 are the same picture; frame 2 could show the 4 rows counted."
+   ]
+  },
+  "g4-math/plot5": {
+   "verdict": "Pass, fix first",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Counts, totals, 'taller than' (strictly right of), mode (always one tallest stack), median (odd count, never the mode, never the middle of the line) all worked from the plot. Hook data 12 seedlings, mode 6. Looked at 390: the plot fits, X's stack cleanly.",
+    "Mistakes 3 (two-right test): the oops plot MD (3,4,5,6,7,7,7,8,8) has median 7 AND mode 7. The wrong choice 'He should pick the tallest stack' also gives 7, and so does the fix pad. A boy who takes the mode gets the fix right without the skill.",
+    "Practice 3: data() always puts at least one X on both end ticks, so every range question is 5 (lo+5 - lo). A boy learns '5' instead of tallest minus shortest."
+   ]
+  }
+ },
+ "result": "Pass: 0 wrong answers, no score below 3. Scores of 3: unit5 words, plot5 mistakes and practice (why above).",
+ "top3_for_builder": [
+  "plot5: change MD so the median is not the mode, e.g. c [1,1,1,1,2,3] = 3,4,5,6,7,7,8,8,8 (median 7, mode 8, line middle 5.5); update teach3's list and the oops why.",
+  "plot5: let an end tick be empty sometimes (or pick lo..hi from the data) so the range is not always 5.",
+  "unit5: the 'Two boards' sale must compare lengths only: I.cmp(u) with u = 'ft' or 'm' (and fix adec5's '$2.5? No: $2.50' hook line)."
+ ]
+}
