@@ -70,6 +70,21 @@ function analyze(w){
 
 /* ---------- the books: [Hebrew line, sound of each word (one per word, spaces between), what it means] ---------- */
 const BOOKS = [
+ /* HEART (reading that matters, as soon as he can): the course reads with Kometz from lesson 1, so two books of real Kometz words
+    open long before the others (which need Pasach, lesson 35, and Tzeirei, 41). Every word, sound and meaning is from the
+    checked lists (course.js WORDS, ITEMS' real items); none written new here. */
+ {id:'kometz1', name:'First words', cover:'אָב', lines:[
+  ['אָב דָּג יָד','awv dawg yawd','a father, a fish, a hand'],
+  ['וָו זָז זָהָב','vawv zawz zaw-hawv','a hook, moves, gold'],
+  ['אָדָם יָם חָכָם','aw-dawm yawm chaw-chawm','a person, the sea, wise']]},
+ {id:'kometz2', name:'Kometz words', cover:'הָר', lines:[
+  ['חָלָב לָבָן מָן','chaw-lawv law-vawn mawn','milk, white, the mon in the midbar'],
+  ['עָף קָם דָּן','awf kawm dawn','flies, got up, Dan (a shevet)'],
+  ['הָר נָהָר רָם','hawr naw-hawr rawm','a mountain, a river, high'],
+  ['בָּרָד מָר הָדָר','baw-rawd mawr haw-dawr','hail, bitter, beauty'],
+  ['שָׁם שָׁר רָן','shawm shawr rawn','there, he sings, sings with joy'],
+  ['בָּשָׂר מָשָׁל דָּר','baw-sawr maw-shawl dawr','meat, a mashal, lives'],
+  ['חָתָן שָׁפָן תָּם','chaw-sawn shaw-fawn tawm','a chosson, a rock badger, whole and simple']]},
  {id:'short', name:'Short words', cover:'דָּג', lines:[
   ['גַּן דָּג יָד','gan dawg yawd','garden, fish, hand'],
   ['נֵר עֵץ כַּף','nayr aytz kaf','candle, tree, spoon'],

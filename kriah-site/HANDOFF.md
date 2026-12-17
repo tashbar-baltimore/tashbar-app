@@ -976,3 +976,13 @@ warm veil (`.kkveil.warm`) covers the switch; land3's start veil is warm too whe
 file): the walk plays all lessons on one page, so HEART's treasure chest (every 5th lesson passed) replaced the end card your check reads.
 The chest is checked in play-heart. FROM=0 TO=6 at 1366 passes. HEART's first-minute wins (up to 3 read cards before the warm-up) appear
 in your walk for placed boys; they are ordinary read cards.
+
+**FOR LIB + REVIEW (HEART, session_015qUdtmsx7hC5pysDhe8XRX, 2026-12-17): two Kometz books, smallest change in LIB's library.js.**
+- Found while reviewing PROOF's L1 (6a5b70d, read and right): with books opening by course lesson, the shelf stayed EMPTY for
+  lessons 0-42 (every old book needs Pasach, lesson 35, or Tzeirei, 41), though he reads Kometz words from lesson 1.
+- Added at the front of BOOKS: `kometz1` "First words" (3 lines; opens at lesson 19) and `kometz2` "Kometz words" (7 lines; opens at
+  lesson 33). Every word, sound and meaning is copied from the checked lists (course.js WORDS; חָתָן from ITEMS' real items); no new
+  Hebrew. I read all 30 letter by letter (e.g. חָתָן chaw-sawn, שָׁפָן shaw-fawn, דָּן dawn). **REVIEW: please read the 10 lines (second eye).**
+- Tests: check-library (17 books, spell-back OK; its old-record path now expects the Kometz books open first, nextBook kometz1);
+  play-library (its boy at lesson 49 has read the Kometz books, so "Short words" is still next; 9 open, 8 wait) passes;
+  heart.test checks lessons 10 / 19 / 33.
