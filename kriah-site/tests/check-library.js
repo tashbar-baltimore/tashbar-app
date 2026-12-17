@@ -65,5 +65,11 @@ assert.ok(sh.find(x=>x.b.id==='sukkah').open && !sh.find(x=>x.b.id==='moon').ope
 K.BANK.filter(i=>i.step==='endpasach').slice(0,4).forEach(i=>right(i.id)); sh = Lib.shelf(K);
 assert.ok(sh.find(x=>x.b.id==='moon').open, 'Pasach at the end opens "A happy boy"');
 assert.ok(!sh.find(x=>x.b.id==='adon').open && !sh.find(x=>x.b.id==='shachar').open, 'Adon Olam and the morning brachos wait for whole siddur lines');
+{ /* the one course: a book with a Kometz Katan word opens only after the Kometz Katan lesson (REVIEW 2026-12-17: the Shema book opened one lesson early) */
+  const C = require('../public/course.js'), kat = C.SEQ.findIndex(s=>s.id==='n:katan');
+  Lib.BOOKS.filter(b=>b.lines.some(l=>(l.words||l[0].split(/\s+/)).some(w=>Lib.analyze(w).needs.includes('katan')))).forEach(b=>{
+    const G = C.knownAfter(kat-1), ws = b.lines.flatMap(l=>l.words||l[0].split(/\s+/));
+    const opens = ws.every(w=>Lib.courseReads(C,w,G));
+    if (opens) { fails++; console.log('FAIL', b.id, 'opens before the Kometz Katan lesson'); } }); }
 console.log(fails ? `library: ${fails} problem(s)` : `library: OK (${Lib.BOOKS.length} books, ${words} words, every sound spelled back)`);
 process.exit(fails ? 1 : 0);
