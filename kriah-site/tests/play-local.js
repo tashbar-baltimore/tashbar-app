@@ -139,7 +139,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
       await p.evaluate(()=>{ const g=document.createElement('button'); g.dataset.go='home'; document.getElementById('app').appendChild(g); g.click(); }); await KK.adult(p); }
     // solo: which picture? (peg review; a warm-up, never counted as reading)
     const before2 = await p.evaluate(()=>JSON.stringify(window.__kriah.K.S.items));
-    await p.click('[data-go=court]'); await garden('pegs'); await p.waitForSelector('.pegq, .panel h2');
+    await p.click('[data-go=court]'); await garden('pegs'); await p.waitForSelector('.pegq, .panel h2, [data-g=pegs].kklocked');
     if (await p.$('.pegq')) {
       ok((await p.$$('.pchoice')).length===3, 'he sees a letter and 3 memory pictures');
       let sawLook=false; for (let k=0;k<3 && !(await p.$('.pchoice.right'));k++){ await p.click(`.pchoice:not([disabled]) >> nth=0`); await p.waitForTimeout(150); if(/Look again/.test(await p.textContent('.bhint'))) sawLook=true; }
@@ -147,7 +147,8 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
       await snap('5e-pegs'); await p.waitForTimeout(1800);
       ok(await p.evaluate(b=>JSON.stringify(window.__kriah.K.S.items)===b, before2), 'the picture game never counts as reading');
       await p.click('.pegq [data-go=home]'); await KK.adult(p);
-    } else ok(/Not yet/.test(await p.textContent('.panel h2')), 'which picture? waits until he has met 3 letters');
+    } else { ok(!!(await p.$('[data-g=pegs].kklocked')) || /Not yet/.test(await p.textContent('.panel h2')), 'which picture? waits until he has met 3 letters (its plaque is locked)');
+      if(await p.$('[data-g=pegs].kklocked')){ await p.click('[data-g=court]',{force:true}); await p.waitForTimeout(1500); await KK.adult(p); } }
     await p.click('[data-go=lesson]'); await p.waitForSelector('.qgo.in', {timeout:20000}); await snap('5-today');
     const w = await p.evaluate(()=>document.documentElement.scrollWidth); ok(w <= vp.width, 'no sideways scroll at '+vp.width);
     await p.click('.qx', {force:true}); await p.waitForSelector('.kkdoor', {timeout:15000});

@@ -471,7 +471,7 @@ body.inkk{overflow:hidden}
 .joincard .err{color:#b3261e;font-weight:700}
 .joincard .big{font-size:44px;text-align:center;font-family:'Noto Serif Hebrew',serif;margin:6px 0}
 /* the glowing microphone while he reads (replaces the red dot) */
-.kkmic{--lv:0;align-self:center;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--soft)}
+.kkmic{--lv:0;flex:none;align-self:center;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--soft)}
 .kkmic i{position:relative;width:30px;height:30px;border-radius:50%;background:#d33;display:grid;place-items:center;box-shadow:0 0 calc(4px + var(--lv) * 22px) calc(var(--lv) * 8px) #ff5a5a}
 .kkmic i svg{width:16px;height:16px;fill:#fff}
 .voicelib .big{font-size:28px;font-weight:900}
@@ -822,3 +822,8 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 @keyframes shelfglow{50%{box-shadow:0 0 12px #ffd34d}}
 @media (prefers-reduced-motion:reduce){.myshelf .shelfw,.myshelf .shelfslot.next{animation:none}}
 @media (max-width:480px){.myshelf{gap:5px;padding:6px 4px 8px}.myshelf .shelfw b{font-size:20px}.myshelf .shelfw,.myshelf .shelfslot{min-height:60px}}
+/* the Garden: a game his lessons have not opened yet (gate.js garden, app.js gardenLocked) */
+.kkplaque.kklocked,.kkplaque.kklocked:not(.quiet):hover{filter:grayscale(.75) brightness(.78)}
+.kkplaque.kklocked small{display:block;font-size:13px;color:#fff;line-height:1.1}.kkplaque.kklocked small i{font-style:normal;font-size:15px}
+.kkplaque.kkshake{animation:bshake .35s}
+@media (prefers-reduced-motion:reduce){.kkplaque.kkshake{animation:none}}

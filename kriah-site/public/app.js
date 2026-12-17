@@ -77,7 +77,7 @@ function court(won){ if(!Gate) return home(); app.innerHTML=''; const w=K.S.with
   const heb = lt.length ? lt.map(t => mk && !/^(shuruk|cholamvav)$/.test(nk) ? t+mk : t).join(' ') : mk ? (/^(shuruk|cholamvav)$/.test(nk) ? 'מ'+mk : 'מ'+mk) : '';
   Gate.courtyard({rank:crown(R.name), read: L.t, heb, land: land.id, rose, won:!!won,
     line: rose ? (window.KriahHeart ? KriahHeart.rankLine(K.S, who||'', R.name) : `${who||'You'} ${who?'is':'are'} now ${/^[AEIOU]/.test(R.name)?'an':'a'} ${R.name}!`) : won ? `Great work today${who?', '+who:''}!` : (window.KriahCourse?KriahCourse.at(K.S):0) ? ((window.KriahHeart && KriahHeart.greet(K.S, today(), who||'')) || `Today: ${L.t}. ${land.line}`) : 'Your first lesson is ready. Today you start reading!',
-    onGo: d => { if(d==='read') startCourse(); else if(d==='garden') Gate.garden({onGo:g=>{ if(g==='court') court(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else if(g==='race') race(); else if(g==='trace') tracePage(); else if(g==='listen'){ const E=['clap','first','blend'], n=K.S.earNext||0; K.S.earNext=(n+1)%3; save(true); startCourse(E[n]); } else pegsPage(); }});
+    onGo: d => { if(d==='read') startCourse(); else if(d==='garden') Gate.garden({locked:gardenLocked(), onGo:g=>{ if(g==='court') court(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else if(g==='race') race(); else if(g==='trace') tracePage(); else if(g==='listen'){ const E=['clap','first','blend'], n=K.S.earNext||0; K.S.earNext=(n+1)%3; save(true); startCourse(E[n]); } else pegsPage(); }});
       else if(d==='library'){ roomBack='court'; room(ROOMS.find(x=>x.id==='library')); } else if(d==='treasury'){ roomBack='court'; room(ROOMS.find(x=>x.id==='treasury')); } else if(d==='map') palace();
       else if(d==='grownups') home(); else startPage().catch(fail); }}); }
 const app = document.getElementById('app');
@@ -272,7 +272,10 @@ function catchPair(round){
     return {pair:[a,b].map(k=>k==='shuruk'?'מוּ':'מ'+N[k].m), cue:tw?tw.cue:''}; }
   let pr=top?top.slice(5).split('|'):null;
   if(!pr){ const G=gardenKnown(), met=K.BANK.filter(i=>i.step==='let'&&(G ? gardenShows(G, i.parts[0]||i.show) : K.S.items[i.id]&&K.S.items[i.id].h.length)).map(i=>i.show);
-    for(const c of met){ const o=twinsOf(c).find(x=>met.includes(x.o)); if(o){ pr=[c,o.o]; break; } }
+    // THE ONE SYSTEM: a letter slipping in his record goes first (when he has no mix-up yet)
+    const Cc=window.KriahCourse, Y=window.KriahSystem, weak=c=>{ try{ return !!(Cc&&Y&&K.S.sys) && ['slipping','missed'].includes(Y.state(K.S, Cc.sid(c))); }catch(e){ return false; } };
+    if(G) for(const c of met.filter(weak)){ const o=twinsOf(c).find(x=>met.includes(x.o)); if(o){ pr=[c,o.o]; break; } }   // its look-alike only if taught too
+    if(!pr) for(const c of met){ const o=twinsOf(c).find(x=>met.includes(x.o)); if(o){ pr=[c,o.o]; break; } }
     if(!pr && G) for(const c of met.slice().reverse()){ const o=twinsOf(c)[0]; if(o){ pr=[c,o.o]; break; } } }   // no two taught look-alikes yet: his newest letter that has one, its look-alike only the one not to catch (PROOF)
   pr=pr||['ב','כ']; const tw=twinsOf(pr[0]).find(x=>x.o===pr[1]);
   return {pair:pr, cue:tw?tw.cue:''}; }
@@ -316,6 +319,9 @@ function buildWords(){
 /* a game or page not open yet: the words are for the grown-up; the boy HEARS it (WORLD-PLAN section 8; REVIEW 2026-12-17) */
 /* a game's end, spoken (VOICE: praise he hears, never a sentence he must read; VOICE-LINES game-best, game-3, game-end) */
 const endSay = (stars, nb) => { if(window.KKSay) KKSay.speak(nb ? 'A new best! Well done!' : stars===3 ? 'Three stars! Well done!' : 'Well done! Play again?'); };
+/* the Garden's games his lessons have not opened yet: their plaques look locked, and a tap says "Not yet!" where he is (no dead end) */
+function gardenLocked(){ const t=f=>{ try{ return !!f(); }catch(e){ return false; } };
+  return {build:t(()=>buildWords().length<4), pegs:t(()=>pegRound().pool.length<3), trace:t(()=>!traceList().length), race:t(()=>K.raceItems().length<5)}; }
 function notYet(t){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>${t}</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; if(window.KKSay) KKSay.speak('Not yet! Your lessons open it.'); }
 function buildPage(){
   const ws=buildWords();
@@ -974,7 +980,7 @@ function keepClip(it, mark){
     .catch(e=>console.warn('recording not saved', e)); }
 
 document.addEventListener('click', e => { const t = e.target.closest('[data-shelf]'); if(!t || !window.KriahHeart || !KriahHeart.toShelf) return;   // HEART: his shelf (WORLD-PLAN 4.5)
-  const was = KriahHeart.shelf(K.S).length, now = KriahHeart.toShelf(K.S, t.dataset.shelf, earnedWords().map(w=>w.show)).length; save(true);
+  const have = earnedWords().map(w=>w.show), was = KriahHeart.shelf(K.S, have).length, now = KriahHeart.toShelf(K.S, t.dataset.shelf, have).length; save(true);   // REVIEW: both counts over the same earned words (a stale word never reads as 'full')
   Game.Sound.play(now > was ? 'sfx-coin-1' : 'sfx-pop-1', .6); if(window.KKSay) KKSay.speak(now > was ? 'On your shelf!' : now === was ? 'Your shelf is full. Tap one to take it down.' : 'Taken down.');
   const box = app.querySelector('.myshelf'); if(box) box.outerHTML = shelfHTML(); const on = new Set(shelfWords().map(w=>w.show));
   app.querySelectorAll('.tile[data-shelf]').forEach(b => b.classList.toggle('onshelf', on.has(b.dataset.shelf))); });
@@ -992,5 +998,5 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-go]'
 function fail(e){ app.innerHTML = `<section class="panel"><h2>Something did not load</h2><p>${esc(e&&e.message||e)}</p><div class="row"><button class="gold" onclick="location.reload()">Try again</button></div></section>`; }
 
 Store.onUser(u => { drawAcct(); if(JOIN){ if(u && JOIN.flow[JOIN.i]==='account') JOIN.i++; return joinStep(); } if(!u) welcome(); else if(!BID) startPage().catch(fail); });
-window.__kriah = {get K(){return K;}, RANKS, rankOf: ()=>K&&rankOf(K), Brain, Store, summaryOf: ()=>K&&summaryOf(K), piecesOf, buildWords, pegRound, traceList};
+window.__kriah = {get K(){return K;}, RANKS, rankOf: ()=>K&&rankOf(K), Brain, Store, summaryOf: ()=>K&&summaryOf(K), piecesOf, buildWords, pegRound, traceList, catchPair};
 })();

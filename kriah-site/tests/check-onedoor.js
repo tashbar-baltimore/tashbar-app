@@ -39,7 +39,7 @@ const GAMES = ['catch', 'build', 'pegs', 'listen', 'race', 'trace'];
 GAMES.forEach(g => ok(!new RegExp(`data-go="${g}"`).test(home), `the grown-up page has no second door to the Garden's ${g}`));
 const dock = (gate.match(/aria-label="Games">\$\{\[([^\n]*?)\]\.map/) || [, ''])[1];
 GAMES.forEach(g => ok(dock.includes(`['${g}',`), `the Warm-up Garden has ${g}`));
-const onGo = (app.match(/Gate\.garden\(\{onGo:g=>\{([^\n]*)/) || [, ''])[1];
+const onGo = (app.match(/Gate\.garden\(\{[^\n]*?onGo:g=>\{([^\n]*)/) || [, ''])[1];
 GAMES.filter(g => g !== 'pegs').forEach(g => ok(onGo.includes(`g==='${g}'`), `the Garden's ${g} has its handler in app.js`));
 ok(/else pegsPage\(\)/.test(onGo), "the Garden's Which picture? has its handler in app.js");
 
