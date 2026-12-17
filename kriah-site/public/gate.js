@@ -98,7 +98,8 @@ async function mount(kind, pic, label, from){
 }
 
 /* the living scene: the camera (zoom and position, with tweens), the pointer's depth, a slow breath, and the sparkles */
-function live(h){
+function live(h, o){
+  const indoor = !!(o && o.indoor);   // in a room: still and calm (WORLD-PLAN 1.3): no birds across the ceiling, a little dust in the light
   const box=h.querySelector('.kkbox'), sc=h.querySelector('.kkscene'), front=h.querySelector('.kkfront'), cv=h.querySelector('.kkfx'), g=cv.getContext('2d');
   let walking=0; const cam={z:1,x:0,y:0}, ptr={x:0,y:0,tx:0,ty:0}, parts=[], dpr=Math.min(2,root.devicePixelRatio||1); let tw=null, raf=0, on=true, last=performance.now();
   const glow={}; const dot = c => glow[c] || (glow[c]=(()=>{ const s=document.createElement('canvas'); s.width=s.height=64; const x=s.getContext('2d'), r=x.createRadialGradient(32,32,0,32,32,32);
@@ -109,7 +110,7 @@ function live(h){
   const springs=[...sc.querySelectorAll('.kkspring')], birds=[]; let nextBird=performance.now()+2500;
   const calm=still();
   // floating golden motes in the air
-  if(!calm) for(let i=0;i<46;i++) parts.push({mote:1, x:Math.random()*innerWidth, y:Math.random()*innerHeight, vx:(Math.random()-.5)*8, vy:-4-Math.random()*10, s:2+Math.random()*5, life:1e9, ph:Math.random()*6, c:Math.random()<.7?'#ffe38a':'#ffffff'});
+  if(!calm) for(let i=0;i<(indoor?12:46);i++) parts.push({mote:1, x:Math.random()*innerWidth, y:Math.random()*innerHeight, vx:(Math.random()-.5)*(indoor?4:8), vy:indoor?-1.5-Math.random()*3:-4-Math.random()*10, s:indoor?1.2+Math.random()*1.8:2+Math.random()*5, life:1e9, ph:Math.random()*6, c:Math.random()<.7?'#ffe38a':'#ffffff'});
   function frame(t){ if(!on) return; const dt=Math.min(.05,(t-last)/1000); last=t;
     if(tw){ const k=Math.min(1,(t-tw.t0)/tw.ms), e=tw.e(k); for(const p of ['z','x','y']) cam[p]=tw.a[p]+(tw.b[p]-tw.a[p])*e; if(k>=1){ const d=tw.done; tw=null; if(d) d(); } }
     const k=1-Math.pow(.025,dt); ptr.x+=(ptr.tx-ptr.x)*k; ptr.y+=(ptr.ty-ptr.y)*k;
@@ -121,7 +122,7 @@ function live(h){
     for(const L of layers){ const s=1+(cam.z-1)*L.d*.55+(calm?0:br*L.d*2); L.el.style.transform=`translate3d(${(-ptr.x*1.6+dx*.6)*L.d}%,${(-ptr.y*.9+dy*.5)*L.d+(cam.y*L.d*.12)}%,0) scale(${s})`; }
     g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,innerWidth,innerHeight);
     if(!calm){ // birds: a small flock now and then, high in the sky, wings beating
-      if(t>nextBird){ nextBird=t+9000+Math.random()*9000; const dir=Math.random()<.5?1:-1, y0=innerHeight*(.06+Math.random()*.16), n=3+Math.floor(Math.random()*3);
+      if(t>nextBird && !indoor){ nextBird=t+9000+Math.random()*9000; const dir=Math.random()<.5?1:-1, y0=innerHeight*(.06+Math.random()*.16), n=3+Math.floor(Math.random()*3);
         for(let i=0;i<n;i++) birds.push({x:dir>0?-40-i*28:innerWidth+40+i*28, y:y0+(i%2)*14+i*5, v:dir*(48+Math.random()*10), ph:Math.random()*6, s:5+Math.random()*3}); }
       g.globalCompositeOperation='source-over'; g.strokeStyle='rgba(30,40,70,.55)'; g.lineWidth=1.6; g.lineCap='round';
       for(let i=birds.length-1;i>=0;i--){ const b=birds[i]; b.x+=b.v*dt; b.ph+=dt*9; b.y+=Math.sin(b.ph*.3)*.15; if(b.x<-80||b.x>innerWidth+80){ birds.splice(i,1); continue; }
@@ -343,7 +344,7 @@ async function land3(o, K){
   host.prepend(L.canvas||pre); host.dataset.land3='1'; W3=L;
   const hum = L.stand ? 'room' : 'ambience';   // indoors: the room's own quiet, not the birds outside (WORLD-PLAN 1.2)
   host.querySelector('.kksnd').onclick = e => { const m=root.KriahGame.Sound.toggle(); e.currentTarget.innerHTML=m?'&#128263;':'&#128266;'; snd(hum, !m); };
-  run = live(host); const R=run; snd(hum, true); if(!L.stand) snd('enter');
+  run = live(host, {indoor:!!L.stand}); const R=run; snd(hum, true); if(!L.stand) snd('enter');
   requestAnimationFrame(() => requestAnimationFrame(() => { const v = host && host.querySelector('.kkveil.start'); if(v) v.classList.add('gone'); }));
   after(1400, () => host.querySelectorAll('.kkveil').forEach(v=>v.remove()));
   const front=host.querySelector('.kkfront'), sc=host.querySelector('.kkscene');
