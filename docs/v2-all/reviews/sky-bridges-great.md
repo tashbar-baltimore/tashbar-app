@@ -84,3 +84,15 @@ Next for 2G2, in order: suspense (2), feel (3), story (4, with GAMES-SKY-4's ope
 
 ## Dullest 20 seconds
 A miss: the gap stays open with ghost planks, a big card of four lines covers the gap, he taps "Build it right", types the right number, and waits again. 11 seconds, mostly reading.
+
+# RE-SCORE 2026-12-17 19:40 UTC (REV3, SKY-GDIR-4: graphics, kit GAMES-SKY-5 placed)
+
+Played a whole A2 road (Doubles, 20 bridges, 1 miss) at 1366 and 390 to the payoff; sky-bridges.js all OK. Only graphics was asked; the other nine stay as GDIR scored them at 17:00.
+
+| 1 story | 2 suspense | 3 movement | 4 graphics | 5 feel | 6 mistakes | 7 new | 8 progress | 9 sound | 10 skill |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 |
+
+- **Better:** the painted cottages, pines, rocks, lamp posts, crystal and the painted peak band are in; the payoff painting is striking.
+- **Graphics stays 3:** the shul is still the library 3D model, a flat red-brick box. It sits on a house island next to the painted cottages and, at 390, fills half the play view (seen at bridge 14). Two looks side by side read as unfinished. Under the islands, at 1366 about 40% of the screen is plain white haze with nothing painted in it.
+- **The one change to 4:** a painted shul like the cottages (one kit picture), and a painted cloud sea or far islands in the white below the road. Then graphics is 4 and the game is done.
