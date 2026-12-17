@@ -7,6 +7,15 @@
 const {chromium}=require('playwright'),KK=require('./kk.js'),path=require('path'),http=require('http'),fs=require('fs');
 let bad=0; const ok=(c,m)=>{ console.log((c?'ok   ':'FAIL ')+m); if(!c) bad++; };
 const root=path.join(__dirname,'../public'),art=path.join(__dirname,'../../art');
+// Hebrew words in English letters (REVIEW 2026-12-17): an English machine voice says them wrong, so it never says one. This list is the
+// test's own (not say.js's): every picture word's meaning (quest.js says it aloud) that is a Hebrew word stays silent; English ones speak.
+const HEBEN=/\b(Kriyah|Shabbos|Pesach|Purim|Chanukah|Torah|Siddur|Chumash|sefer|shofar|sukkah|challah|matzah|bimah|midbar|mon|tefillah|Abba|Zaidy|Moshe|Bereishis|Modeh|Shema|mitzvah|bracha)\b/i;
+{ const SAY=require('../public/say.js').KKSay, src=fs.readFileSync(path.join(root,'course.js'),'utf8'), WPIC=eval('('+src.match(/const WPIC = (\{[^;]*\});/)[1]+')');
+  const heb=Object.keys(WPIC).filter(m=>HEBEN.test(m)), en=Object.keys(WPIC).filter(m=>!HEBEN.test(m));
+  const said=heb.filter(m=>SAY.machineOk(m+'!')), mute=en.filter(m=>!SAY.machineOk(m+'!'));
+  ok(heb.length>=10 && !said.length, `the machine never says a Hebrew picture word (${heb.length} silent)${said.length?' (said: '+said.join(', ')+')':''}`);
+  ok(!mute.length, `every English picture word is spoken (${en.length})${mute.length?' (silent: '+mute.join(', ')+')':''}`);
+  const w=SAY.machineOk('Welcome to the Kriyah Kingdom! Every child here is royalty.'); ok(w && !/Kriyah/.test(w), 'the welcome is spoken without the Hebrew word ('+w+')'); }
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.mp3':'audio/mpeg','.json':'application/json'};
 const srv=http.createServer((q,r)=>{ const u=q.url.split('?')[0];
   const f=u.startsWith('/sfx/')?path.join(art,'sounds',path.basename(u)):u.startsWith('/art/')?path.join(art,'pics',path.basename(u)):u.startsWith('/lib/')?path.join(__dirname,'../../web/vendor/three',path.basename(u)):path.join(root,u==='/'?'index.html':u);
@@ -34,7 +43,7 @@ const NAMES=/\b(Alef|Beis|Veis|Gimmel|Daled|Hei|Vov|Zayin|Ches|Tes|Yud|Kaf|Chaf|
     const r=await p.evaluate(()=>({machine:__machine, given:__given, shown:__shown}));
     const missing=r.shown.filter(t=>!r.given.some(g=>g.replace(/\s+/g,' ').trim()===t));
     ok(r.shown.length>=8 && !missing.length, `${W}: every line the General shows (${r.shown.length}) goes to the voice${missing.length?' (not: '+missing.slice(0,3).join(' | ')+')':''}`);
-    const badM=r.machine.filter(t=>/[\u0590-\u05FF]/.test(t) || NAMES.test(t) || /Moshe/.test(t) || /^Listen:/.test(t));
+    const badM=r.machine.filter(t=>/[\u0590-\u05FF]/.test(t) || NAMES.test(t) || /Moshe/.test(t) || /^Listen:/.test(t) || HEBEN.test(t));
     ok(!badM.length, `${W}: the machine voice never says Hebrew, a letter's or nekudah's name, a Hebrew sound or his name${badM.length?' (said: '+badM.slice(0,3).join(' | ')+')':''}`);
     ok(r.machine.length>=5, `${W}: the voice speaks (${r.machine.length} lines)`);
     if(W>1000) ok(r.machine.includes('Library'), `${W}: pointing at a door says its name`);

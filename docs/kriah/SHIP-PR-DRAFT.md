@@ -35,7 +35,7 @@ courtyard, lesson 1, fix it, garden, grown-up card). Preview the HoS looked at: 
 Lessons: LESSONS seat's table (`docs/kriah/LESSONS-LOOK.md`); items: the independent reads by REVIEW/CHECK of `ITEMS-SPELLED.md`.
 
 ## Tests passed
-- `tests/run.js` (spine.test, check-items, check-library, heart.test, check-onedoor, sim-system with the sweep) and every `kriah-site/tests/play-*.js`
+- `tests/run.js` (spine.test, check-items, check-library, heart.test, check-onedoor, check-voice, sim-system with the sweep) and every `kriah-site/tests/play-*.js`
   (GitHub plays them on this PR).
 
 ## Notes: For the rebbe to check (it goes live; he checks after)
