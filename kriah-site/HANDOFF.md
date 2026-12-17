@@ -492,6 +492,12 @@ new picture word to its lesson's lists by hand. Then help PROOF (letter-by-lette
   the start of a word after a word ending in a vowel (תֹהוּ, בֹקֶר); both are in brain.js `pasuk` rule text.
 - **For the rebbe:** הָיְתָה and לָיְלָה (Sheva after a Kometz, no meteg): written "haw-y'saw", "law-y'law" as live; the reader
   keeps them in `NAW` (item-check.js) until he answers.
+- DONE (05:55): every item the system builds by itself (system.js `poolOf`: a lone beat per B: skill, beats per N: skill) read by
+  the independent reader, at every skill's own lesson and at the end: 15 were wrong for a child and are now never built:
+  end letters alone with a nekudah (םָ ןַ ...), lone וֹ וּ וֻ, and lone beats that sound rude in English (פִּ "pee", פֻּ פּוּ
+  "poo", גֵּ "gay"); also גוּ דוּ came out with no dot (the Shuruk dot was taken for a dagesh). `NOT_ALONE` in course-items.js;
+  one line in system.js (SPINE's file, noted in the commit); tests/check-items.js now checks every built item (294) so none
+  can come back. The 12 beat skills left with no items (B:םָ ... B:וֹ B:ווֹ B:ווּ) are exactly the ones SPINE (c) drops.
 - NEXT (ITEMS): BANK items for the chumash skills once SPINE names them; KRIAH-WORDS-1 picture words when FRONT brings them;
   meanwhile a letter-by-letter eye over SPINE's newest repair-lesson items (PROOF's ask).
 
