@@ -1,0 +1,32 @@
+{
+ "batch": "YARD-GDIR-5 (The Builders' Yard: Gate Raising arch, GKIT opening, RULES 17 painted stand-ins, YARD-ART and YARD-K-FIX notes; GDIR re-score of story, suspense and graphics)",
+ "reviewer": "independent (built none of the games): session_011PPoh5VgKPRztGd3BkrBgd, seat REV3",
+ "date": "2026-12-17",
+ "kind": "game step review and GDIR re-score",
+ "version": "22d423bde",
+ "how": "Built 2.0 fresh and played as a boy at scale 1: title and the whole opening at 1366 (shots every 2 s), the Gate Raising at 1366 and 390 (6 orders each with 1 miss, shots 0.4 s, 1.5 s and 4.5 s after each answer), the test's own walk-in and end card at both sizes. yard.js YARD_ONLY=race: 7 OK, 0 FAIL (bank 3661 items, keys, judge, help). Answers worked by hand: 212 - 100 = 112, 13 + 76 = 89, 8 hundreds 3 tens 0 ones = 830, 373 = 300 + 70 + 3, 510 - 1 = 509, 594 = 500 + 90 + 4, 6 hundreds 0 tens 1 one = 601. Money matches the server rule: 9 right $0.90; 10 in a row $2.00.",
+ "scores": {
+  "story": 4,
+  "suspense": 3,
+  "movement": 4,
+  "graphics": 3,
+  "feel": 4,
+  "mistakes": 4,
+  "new": 4,
+  "progress": 4,
+  "sound": 4,
+  "skill": 4
+ },
+ "wrong_answers": [],
+ "step_result": "Pass: every point of the step is in and works (piers stand, an arch stone per right load, gold keystone on the 9th, camera pulls back, the family walks in, the boy waves, end card 'The family is home for Pesach!' with no 'the The'; first Start plays 3 painted scenes with a caption each; painted boy, mountains, cypresses and olive tree).",
+ "result": "Needs work (game): suspense 3 and graphics 3.",
+ "top3_for_builder": [
+  "Suspense 3 to 4: at 1366 the growing arch is out of the picture while he plays: the camera stops at the pier tops and the order card covers the rest (seen 4.5 s after the 1st and 5th right load: only the pier bodies show). Frame the Gate Raising so the whole arch sits below the order card (camera back and higher, or lower the piers in view) and hold on the new stone for a beat after each right load. At 390 it is seen.",
+  "Graphics 3 to 4: the wagons, the crane and treadwheel and the gate frame are still code (plain orange-brown boxes, a flat red wheel); they fill most of every play screen. One kit order (painted ox-cart and wooden treadwheel crane) as the HANDOFF plans.",
+  "Small: at 390 the missing-part order wraps in the middle of the equation ('594 = ? +' then '90 + 4'); keep every equation on one line (as done for '9 \u2212 4 = ?' in Level K), e.g. a smaller font or no break inside the equation."
+ ],
+ "notes": [
+  "Best: the opening (three warm paintings with one short line each) and the walk-in at sunset.",
+  "Seen once at 1366: a shot 500 ms into the opening shows an empty caption band (the crossfade); 2 s later every caption is full. Not a problem."
+ ]
+}
