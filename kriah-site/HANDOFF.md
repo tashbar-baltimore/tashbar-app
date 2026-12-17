@@ -196,7 +196,7 @@ REVIEW for LIB (claude/kriyah-lib-steps, 4 new books, 32 lines): every letter, n
 ## Checks
 ```
 node kriah-site/tests/play-local.js [pictures folder]
-node kriah-site/tests/play-pegs.js   # peg teaching shows for a Veis/Chaf mix-up
+node kriah-site/tests/play-lessonfix.js   # memory pictures in the lesson fix-it; the Veis/Chaf look-alike card first
 node kriah-site/tests/play-trace.js  # a finger along the road traces the letter; off the road does nothing
 node kriah-site/tests/play-garden.js # the Warm-up Garden never counts and shows only what was taught (PROOF)
 cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/rules.test.js"
@@ -583,9 +583,15 @@ What the HoS asked (2026-12-17): "a real system that works and really takes kids
   memory-picture teach screen already lives in the lesson (meet card, look-alike card), so only tests move when the door goes.
 - Done (06:40 UTC): the old practice's picture fix-it is in the lesson (quest.js `pegsOf`: beat = letter + nekudah pictures and
   "slide them together"; word = the picture of his first not-solid letter). New `tests/play-lessonfix.js` (1366, 390; looked at).
-- **NEXT (SPINE)**: B7 step 2 after the HoS looks at the preview: remove "Extra practice" and the grown-up page's game buttons;
-  play-pegs/play-fixpeg test the lesson's meet and fix-it cards instead; play-local's practice part follows. Then the PR.
-  Waiting on FRONT: the preview update from claude/kriyah-system (with the Chumash Hall), the race plaque in the Garden dock.
+- Done (07:30 UTC): **B7 step 2, the fold** (PROMPT 5a; only the PR waits on the HoS look). The grown-up page has no Extra practice
+  and no game buttons (they are in the Warm-up Garden); `data-go=today` opens Today's lesson. The look-alike card in the warm-up
+  now shows the pair he really mixes up first (course.js `out.teach`). A lesson's end saves the weekly snapshot (report "Week by
+  week"). play-pegs.js / play-fixpeg.js retired; play-lessonfix.js (look-alike card, beat and word pictures, the rule) and
+  play-local.js (three real lessons; games via the Garden) replace them. ONE-LADDER.md "Done 2026-12-17 (B7 step 2)".
+- Open: play-cloud.js (emulators only, not in CI) still clicks the old checkup's `[data-a=RIGHT]`; it needs the placement buttons
+  (`.place [data-a="1"]`) and the lesson (`[data-go=lesson]`, quest `.qok`). Not run here (needs the Firebase emulators).
+- **NEXT (SPINE)**: the PR after the HoS looks at the preview (FRONT updates it from claude/kriyah-system). The race's plaque in the
+  Garden (FRONT, gate.js); then the race button leaves the grown-up page.
 
 **REVIEW for SPINE (session_0131oV4TaditbXGoJGTqMutM, 2026-12-17):** two one-line changes in course.js, both plain errors:
 RULES.dagesh `line` said a dot after any nekudah doubles, but after a Sheva it does not (מִדְבָּר, מַלְכָּה, מִקְדָּשׁ, קָרְבָּן,
@@ -994,7 +1000,7 @@ in your walk for placed boys; they are ordinary read cards.
   lessons 0-42 (every old book needs Pasach, lesson 35, or Tzeirei, 41), though he reads Kometz words from lesson 1.
 - Added at the front of BOOKS: `kometz1` "First words" (3 lines; opens at lesson 19) and `kometz2` "Kometz words" (7 lines; opens at
   lesson 33). Every word, sound and meaning is copied from the checked lists (course.js WORDS; חָתָן from ITEMS' real items); no new
-  Hebrew. I read all 30 letter by letter (e.g. חָתָן chaw-sawn, שָׁפָן shaw-fawn, דָּן dawn). **REVIEW: please read the 10 lines (second eye).**
+  Hebrew. I read all 30 letter by letter (e.g. חָתָן chaw-sawn, שָׁפָן shaw-fawn, דָּן dawn). Second eye done (a fresh helper agent, 2026-12-17): all 30 words, sounds, printed-page rules and meanings right, no problems.
 - Tests: check-library (17 books, spell-back OK; its old-record path now expects the Kometz books open first, nextBook kometz1);
   play-library (its boy at lesson 49 has read the Kometz books, so "Short words" is still next; 9 open, 8 wait) passes;
   heart.test checks lessons 10 / 19 / 33.
