@@ -544,6 +544,13 @@ What the HoS asked (2026-12-17): "a real system that works and really takes kids
   nekudah at the end. שָׁלָם "whole" (wrong: שָׁלֵם) -> שָׁפָן "a rock badger" (also in course.js WORDS, where נַהַר became נָהָר
   and פִּי "pee" went). Sounds now avoided: pig, hog, hag, gawt/got (Yiddish for G-d), tzee-gan. Spelling: a Vav with a
   doubling dot now reads "Vov with a dot Kometz" (צִוָּה).
+- **FOR SPINE: finding F4 (no feature lost):** the chumash steps live since 2026-12-16 (CHUMASH seat, #1495 #1496 #1502:
+  `cword` and `pasuk` in brain.js, Bereishis 1:1-10 and 1:13, 33 words, 11 pesukim, Prince = siddur + chumash) are not in the
+  one system: course.js has no chumash lesson or PH-like skill, and ranks are now lands passed, so Prince no longer needs the
+  chumash and nothing leads a boy there. PROMPT B1 puts "each siddur and chumash line" in the one map. Suggested: a ninth land
+  (Chumash) after the Siddur Palace, its words and pesukim as skills (CH:<line>), and Prince = that land passed; ONE-LADDER.md
+  gets a row for the chumash steps first. ITEMS will write its lists from brain.js CWORD/pasuk (already checked mark by mark)
+  as soon as the lesson ids exist. Until then the old steps still work through Extra practice.
 - **For the rebbe (not decided by me):** (1) early made-up beats ending in a sounded Alef: בָּאָ, אָבָאָ, גָּאָ (lessons 1-7);
   (2) "point to" cards in lessons 38 and 41 show a Tzeirei as the look-alike before Tzeirei is taught (a look-alike not yet
   taught is how lesson 1 shows כּ beside בּ); (3) Tuf/Suf (lesson titles) vs Tov/Sov (spelled, answers): one name.
