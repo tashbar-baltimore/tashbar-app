@@ -1,0 +1,30 @@
+{
+ "batch": "GRAM-G3-P-FIX",
+ "reviewer": "3L4 (session_011PPoh7UJmFiAtz1c1pvYL2); built none of Level 3",
+ "date": "2026-12-17",
+ "kind": "re-review",
+ "supersedes": ["grammar-g3-p-rev3.json"],
+ "how": "Read every point of grammar-g3-p-rev3.json against g3-51.js and g3-53.js; two-right test on every build in g3-51 (tiles plus decoy, every order the tiles allow); gr-check; G2ONLY g3-51,g3-53 at 1366 and 390 with misses (4 plays, 0 fails).",
+ "lessons": {
+  "grammar/g3-51": {
+   "verdict": "Needs work",
+   "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 1, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4},
+   "wrong_answers": [
+    "Together item 4 (line 46): 'They held the robot up.' Tiles: They, held, the, robot, up, ., them. 'They held up the robot.' is built from them, is right English, and is marked wrong. There is no alt in g3-51."
+   ],
+   "notes": [
+    "Fixed as asked: L32 'Rabbi Gold held it.', L34 'Abba thanked him.', check7 'Abba helped him.' and the big step 'Rabbi Gold saw it.' now use the decoy 'them'; no second right sentence can be built from them. Every 'Use a pronoun' show bolds the noun to change; the ask says 'Use a pronoun for the bold. Build it.'",
+    "Fix: add alt: { 'They held the robot up.': ['They held up the robot.'] } (gr-unit walks C.alt into every wbuild), or build 'They held up the robot.' with the alt the other way.",
+    "Every other build has one right order (checked each). gr-check 0.21."
+   ]
+  },
+  "grammar/g3-53": {
+   "verdict": "Pass",
+   "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4},
+   "wrong_answers": [],
+   "notes": ["Cupcake note now says 'Shmuli was there too. Change I to we, me to us.' as asked."]
+  }
+ },
+ "result": "Needs work: g3-51 has one wrong answer (together item 4, second right order). Every point of the first review is fixed.",
+ "top3_for_builder": ["g3-51 together item 4: add the alt 'They held up the robot.'", "Then re-run G2ONLY g3-51 and ask a small re-review.", "Search g3-51..55 for other builds with a movable word (up, down, out, in) the same way."]
+}
