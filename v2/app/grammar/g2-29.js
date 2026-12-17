@@ -55,7 +55,7 @@ GRU({
     T('Eli reads slowly now.', ['slowly', 'now'], ADV, '<b>Slowly</b> tells how. <b>Now</b> tells when.', { hint: 'Ask: how? when? where?' }),
     So(SORT, HWW, [['softly', 0], ['soon', 1], ['upstairs', 2], ['quickly', 0], ['later', 1], ['here', 2]], 'How: <b>softly, quickly</b>. When: <b>soon, later</b>. Where: <b>upstairs, here</b>.', { hint: 'Ask each one: how, when or where?' }),
     B('Eli reads slowly.', 'Build it. Tell how Eli reads.', 'How? <b>Slowly</b>.', ['reading'], { hint: 'Start with Eli.' }),
-    W('Who\'s right?', 'Which word tells where? Hop sleeps upstairs tonight.', ['Yossi', 'Tonight. It tells about his sleep.'], ['Naftali', 'Upstairs. It tells where he sleeps.'], 1, 'Where does Hop sleep? <b>Upstairs</b>. Tonight tells when. Sleeps is the action.', { c: ['Dovid', 'Sleeps. It is what Hop does.'], hint: 'Ask: where?', pay: 'Naftali got it!' })
+    W('Who\'s right?', 'Which word tells where? Hop sleeps upstairs tonight.', ['Chaim', 'Tonight. It tells about his sleep.'], ['Naftali', 'Upstairs. It tells where he sleeps.'], 1, 'Where does Hop sleep? <b>Upstairs</b>. Tonight tells when. Sleeps is the action.', { c: ['Dovid', 'Sleeps. It is what Hop does.'], hint: 'Ask: where?', pay: 'Naftali got it!' })
   ],
   levels: ['Level 1: find the adverb', 'Level 2: how, when or where', 'Level 3: build and spell it'],
   L1: [
@@ -69,7 +69,7 @@ GRU({
   L2: [
     So(SORT, HWW, [['gently', 0], ['tonight', 1], ['outside', 2], ['sadly', 0], ['now', 1], ['there', 2]], 'How: <b>gently, sadly</b>. When: <b>tonight, now</b>. Where: <b>outside, there</b>.'),
     P(RIGHT, '', ['Eli asks polite.', 'Eli asks politely.', 'Eli asks politeness.'], 1, 'How does Eli ask? <b>Politely</b>, with -ly.'),
-    W('Who\'s right?', 'Which word tells how? Eli turns the page carefully.', ['Ezra', 'Carefully. It tells how he turns it.'], ['Avi', 'Page. It is what he turns.'], 0, 'How does he turn it? <b>Carefully</b>. Page is a noun. Turns is the action.', { c: ['Shaul', 'Turns. It is the action.'] }),
+    W('Who\'s right?', 'Which word tells how? Eli turns the page carefully.', ['Yehuda', 'Carefully. It tells how he turns it.'], ['Avi', 'Page. It is what he turns.'], 0, 'How does he turn it? <b>Carefully</b>. Page is a noun. Turns is the action.', { c: ['Binyamin', 'Turns. It is the action.'] }),
     P('Which word tells when?', S('Dovid will read later.'), ['Dovid', 'later', 'read'], 1, 'When will he read? <b>Later</b>.'),
     P(RIGHT, '', ['Shmuli reads quiet.', 'Shmuli reads quietness.', 'Shmuli reads quietly.'], 2, 'How does he read? <b>Quietly</b>.'),
     So(SORT, HWW, [['away', 2], ['loudly', 0], ['soon', 1], ['inside', 2], ['quickly', 0], ['today', 1]], 'How: <b>loudly, quickly</b>. When: <b>soon, today</b>. Where: <b>away, inside</b>.')
@@ -108,7 +108,7 @@ GRU({
     So(SORT, HWW, [['softly', 0], ['later', 1], ['here', 2], ['gently', 0], ['tonight', 1], ['upstairs', 2]], 'How: <b>softly, gently</b>. When: <b>later, tonight</b>. Where: <b>here, upstairs</b>.'),
     B('Shmuli reads softly.', 'Build it. Tell how Shmuli reads.', 'How? <b>Softly</b>.', ['soft']),
     P(RIGHT, '', ['Hop hops careful.', 'Hop hops carefully.', 'Hop hops carefulness.'], 1, 'How does Hop hop? <b>Carefully</b>.'),
-    W('Who\'s right?', 'Which word tells when? Eli will read soon.', ['Akiva', 'Read. It is what Eli will do.'], ['Moshe', 'Eli. He is the one who reads.'], 2, 'When will he read? <b>Soon</b>.', { c: ['Dovid', 'Soon. It tells when he will read.'] }),
+    W('Who\'s right?', 'Which word tells when? Eli will read soon.', ['Avrumi', 'Read. It is what Eli will do.'], ['Naftali', 'Eli. He is the one who reads.'], 2, 'When will he read? <b>Soon</b>.', { c: ['Dovid', 'Soon. It tells when he will read.'] }),
     F('Tap every word that tells where.', ['inside', 'slowly', 'there', 'now', 'outside', 'loudly'], ['inside', 'there', 'outside'], 'Where: <b>inside, there, outside</b>.'),
     P('Which word tells how?', S('Naftali claps loudly.'), ['Naftali', 'claps', 'loudly'], 2, 'How does he clap? <b>Loudly</b>.'),
     B('Hop sleeps inside.', 'Build it. Tell where Hop sleeps.', 'Where? <b>Inside</b>.', ['sleeping']),
