@@ -35,8 +35,8 @@
     bar: function () { return solve(any()); },
     /* below zero: solve with the minus key */
     neg: function () { var k = R(0, 1), a = R(3, 9), n, eq;
-      if (k) { n = R(1, a - 1); eq = 'n − ' + a + ' = ' + sg(n - a); return { kind: 'pad', n: n, max: 2, neg: true, say: 'Solve. Add ' + a + ' to both sides.', show: B(eq), short: eq, why: sg(n - a) + ' + ' + a + ' = <b>' + n + '</b>.' }; }
-      n = -R(1, 9); eq = 'n + ' + a + ' = ' + sg(n + a); return { kind: 'pad', n: n, max: 2, neg: true, say: 'Solve. Take ' + a + ' from both sides.', show: B(eq), short: eq, why: sg(n + a) + ' − ' + a + ' = <b>' + sg(n) + '</b>.' }; },
+      if (k) { n = R(1, a - 1); eq = 'n − ' + a + ' = ' + sg(n - a); return { kind: 'pad', n: n, max: 2, neg: true, say: 'Solve. n can be below zero.', show: B(eq), short: eq, why: sg(n - a) + ' + ' + a + ' = <b>' + n + '</b>.' }; }
+      n = -R(1, 9); eq = 'n + ' + a + ' = ' + sg(n + a); return { kind: 'pad', n: n, max: 2, neg: true, say: 'Solve. n can be below zero.', show: B(eq), short: eq, why: sg(n + a) + ' − ' + a + ' = <b>' + sg(n) + '</b>.' }; },
     /* put it back: which value makes it true? (the right one, the wrong-move one, and one more) */
     chk: function () { for (;;) { var s = any(), c = [s.n, s.slip, s.n + (R(0, 1) ? 1 : -1) * R(1, 3)];
       if (new Set(c).size < 3 || c.some(function (v) { return v < 0 || v % 1; })) continue;

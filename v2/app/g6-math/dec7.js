@@ -93,8 +93,8 @@
   /* five price tags at the sale */
   var TAG = [
     ['3 donuts at $1.25 each. What do they cost?', '3 × $1.25', 3.75, '125 × 3 = 375. Two places: <b>$3.75</b>.'],
-    ['Half a kilogram of oil. Oil is $4.80 a kilogram.', '0.5 × $4.80', 2.4, '5 × 48 = 240. Two places: 2.40. That is <b>$2.40</b>.'],
-    ['2.5 kilograms of potatoes at $1.20 a kilogram.', '2.5 × $1.20', 3, '25 × 12 = 300. Two places: 3.00. That is <b>$3</b>.'],
+    ['Half a kilogram of oil. Oil is $4.80 a kilogram.', '0.5 × $4.80', 2.4, '$4.80 is 4.8. 5 × 48 = 240. Two places: 2.40. That is <b>$2.40</b>.'],
+    ['2.5 kilograms of potatoes at $1.20 a kilogram.', '2.5 × $1.20', 3, '$1.20 is 1.2. 25 × 12 = 300. Two places: 3.00. That is <b>$3</b>.'],
     ['Three boys share $7.50 the same. What does each get?', '$7.50 ÷ 3', 2.5, '750 ÷ 3 = 250. Point straight up: 2.50. That is <b>$2.50</b>.'],
     ['4.5 kilograms of flour. Each bag holds 0.75 kilograms. How many bags?', '4.5 ÷ 0.75', 6, 'Move both points two places: 450 ÷ 75 = <b>6</b>.']
   ], ti = 0;

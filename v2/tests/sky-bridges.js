@@ -2,7 +2,7 @@
    1. The bank: 36 levels in the Math facts map's order (C1..DZ); every fact's key is judged right and a wrong number wrong; the item on the page never
       holds its key; every fact has its spoken line, its lesson step (which never says the answer), a WHY line and picture.
    2. The page: builds v2/, plays a whole road of A2 at 1366x768 with 2 misses on purpose (one short beam, one long) to the end card, and
-      the first 4 facts of M4 at 390x844. Checks: no page errors; a miss shows the WHY card with "Remember", then he types the right answer himself; the run ends on its end card;
+      the first 4 facts of M4 at 390x844. Checks: no page errors; a miss falls or tips in the world (rule 15: no WHY card), one short line, then he types the right answer himself; the run ends on its end card;
       one pay (preview) per first-try right fact; the Great Gap's market is reached; no fact twice in a run (re-asks aside); nothing wider
       than the screen; the keys are at least 64 px (G4); a fact comes twice only when its level has fewer facts than the road.
    Run alone: node v2/tests/sky-bridges.js. Returns { fails, oks }. */
@@ -46,7 +46,7 @@ module.exports = async function (browser) {
   try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
   catch (e) { out.fails.push('Sky: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
   const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg' };
-  async function play(w, h, lv, facts, miss) {
+  async function play(w, h, lv, facts, miss, fits) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
     await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
@@ -56,7 +56,7 @@ module.exports = async function (browser) {
     const tag = w + 'x' + h + ' ' + lv;
     try {
       await pg.goto('http://v2.test/games/sky-bridges/index.html?lv=' + lv); await pg.waitForFunction(() => window.__sky, null, { timeout: 90000 });
-      const moves = {}; let missed = 0, sent = 0, sawWhy = false, keyOnPage = false, market = false; const seen = {}, drawn = {}; let twice = false;   /* a fact may come again only once every fact of its level has come */
+      const moves = {}; let missed = 0, sent = 0, sawWhy = false, fitsSeen = false, keyOnPage = false, market = false; const seen = {}, drawn = {}; let twice = false;   /* a fact may come again only once every fact of its level has come */
       for (let k = 0; k < facts; k++) {
         await pg.waitForFunction(() => { const s = window.__sky.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
         const s = await pg.evaluate(() => { const s = window.__sky.state(); return { R: !!s.R, move: s.R && s.R.move, rush: s.R && s.R.rush, cur: s.cur, again: /Again/.test((document.querySelector('.sk-qt small') || {}).textContent || ''), gap: s.world.gap }; });
@@ -75,10 +75,24 @@ module.exports = async function (browser) {
         const v = m === 0 ? Math.max(0, right - 2) + (right < 2 ? 0 : 0) : m === 1 ? right + 3 : right;
         const really = String(v) !== String(right);
         if (really) missed++; sent++;
-        const seq0 = await pg.evaluate(() => window.__sky.state().seq);
+        const seq0 = await pg.evaluate(() => window.__sky.state().seq), fell0 = await pg.evaluate(() => { const w = window.__sky.state().world; return w.drops + w.tips; });
+        if (fits && s.move === 'check') {   /* REV5 (RULES 12): a right It fits is a coin flip, so it pays nothing */
+          const paid0 = await pg.evaluate(() => window.__sky.state().stage.cents), friend = await pg.evaluate(() => (document.querySelector('#ckf .sk-says b') || {}).textContent);
+          await pg.click('#panel [data-c="fits"]'); fitsSeen = true;
+          await pg.waitForFunction(q => !window.__sky.state().R || window.__sky.state().seq !== q || window.__sky.state().armed, seq0, { timeout: 60000 });
+          if (String(friend) === String(right)) { const paid1 = await pg.evaluate(() => window.__sky.state().stage.cents); if (paid1 !== paid0) out.fails.push('Sky ' + tag + ': a right It fits paid ' + (paid1 - paid0) + ' cents (a coin flip, RULES 12)'); }
+          else if (await pg.evaluate(() => window.__sky.state().armed && window.__sky.state().R && window.__sky.state().R.fix)) { missed++; await pg.evaluate(v => window.__sky.answer(v), right); }
+          await pg.waitForFunction(q => !window.__sky.state().R || window.__sky.state().seq !== q, seq0, { timeout: 60000 }); sent++; continue;
+        }
         await pg.evaluate(v => window.__sky.answer(v), v);
-        if (really) { await pg.waitForSelector('#gotit', { timeout: 30000 }); sawWhy = sawWhy || /Remember/.test(await pg.textContent('#why')); await pg.click('#gotit');
-          await pg.waitForFunction(() => window.__sky.state().armed, null, { timeout: 30000 }); await pg.evaluate(v => window.__sky.answer(v), right); }   /* he builds it right himself */
+        if (really) {   /* rule 15: the miss shows itself in the world (a short beam gives way and he drops into the net and climbs back; a long one teeters and slides off), then one short line, and he builds it right himself */
+          await pg.waitForFunction(() => { const s = window.__sky.state(); return s.armed && s.R && s.R.fix; }, null, { timeout: 30000 });
+          const fell = await pg.evaluate(() => { const w = window.__sky.state().world; return w.drops + w.tips; }), whyUp = await pg.evaluate(() => !document.querySelector('#why').hidden), line = await pg.evaluate(() => { const b = document.querySelector('#banner'); return b && !b.hidden ? b.textContent : ''; });
+          if (right > 0 && fell <= fell0) out.fails.push('Sky ' + tag + ': a miss (' + v + ' for ' + right + ') did not fall or tip in the world');
+          if (whyUp) out.fails.push('Sky ' + tag + ': a miss still opens the WHY card over the world');
+          if (!/=/.test(line) || line.split(/\s+/).length > 16) out.fails.push('Sky ' + tag + ': after a miss, want one short line with the fact, got "' + line + '"');
+          sawWhy = true;
+          await pg.evaluate(v => window.__sky.answer(v), right); }   /* he builds it right himself */
         await pg.waitForFunction(q => !window.__sky.state().R || window.__sky.state().seq !== q, seq0, { timeout: 60000 });
       }
       const first = B.level(lv.split(',').find(x => B.level(x)));   /* review 2: from chapter 2 on, the road has a "Check the beam" turn (bridge 2) */
@@ -87,7 +101,8 @@ module.exports = async function (browser) {
       if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) out.fails.push('Sky ' + tag + ': wider than the screen');
       if (keyOnPage) out.fails.push('Sky ' + tag + ': the item on the page holds its key');
       if (twice) out.fails.push('Sky ' + tag + ': a fact came twice in one run while others of its level were unused');
-      if (miss.length && !sawWhy) out.fails.push('Sky ' + tag + ': no WHY card with "Remember" after a miss');
+      if (miss.length && !sawWhy) out.fails.push('Sky ' + tag + ': no miss was played');
+      if (fits && !fitsSeen) out.fails.push('Sky ' + tag + ': no Check the beam turn to tap It fits on');
       if (facts >= 30) {
         await pg.waitForSelector('.sk-endcard', { timeout: 60000 }).catch(() => {});
         if (!await pg.$('.sk-endcard')) out.fails.push('Sky ' + tag + ': the run did not reach its end card');
@@ -102,7 +117,7 @@ module.exports = async function (browser) {
     await ctx.close();
   }
   await play(1366, 768, 'A2', 30, [3, 9]);
-  await play(390, 844, 'M4', 5, [1, 3]);
+  await play(390, 844, 'M4', 5, [3], true);   /* bridge 2 is Check the beam: tap It fits */
   await play(1366, 768, 'MT', 5, [1, 3]);   /* times tens: a plank is a ten (seat 2G2, 2026-12-16) */
   await play(390, 844, 'DZ', 4, [2]);   /* Grade 4: divide to 12 */
   await play(390, 844, 'ZZ,H1,D0', 4, [1]);   /* fair shares, a word card on a phone; a list of levels (?lv=, the blend) opens its first real one */
