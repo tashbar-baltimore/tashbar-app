@@ -12,6 +12,7 @@ Title: `Kriyah Kingdom: one course, Alef to chumash, read in the land's own room
   "worth checking" for the grown-up.
 - Nothing random: every item from fixed, checked lists (`course-items.js`, 62 lessons + BANK); the random maker is gone.
 - One ladder: ranks = lands passed; the race and the Warm-up Garden never count (`docs/kriah/ONE-LADDER.md`: every old door's home).
+- The Warm-up Garden reads the one record (THE WARM-UP GARDEN seat): a new game, Trace it (3 letters, 3 traces each, beside the memory picture); a letter slipping in his record leads Trace it, Which picture?, Build the word and Catch. Never counts. Tests: play-gardentrace, play-pegnek, play-garden.
 - The grown-up's card: place, solid / slipping, tomorrow's warm-up and why, repairs, worth checking.
 - THE WORLD (`docs/kriah/WORLD-PLAN.md`): outside stays alive for walking and choosing; the golden door opens on hinges and he walks
   into his land's room; the lesson rests on the reading stand; one light on the wall per skill of the land, lit when it turns SOLID
