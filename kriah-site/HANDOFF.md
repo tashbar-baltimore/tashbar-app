@@ -915,13 +915,27 @@ DONE (steps 2-4, 2026-12-17 morning):
 - A lit light is remembered in `S.rooms.lit` (the record keeps only 10 tries per skill, so "ever SOLID" can scroll away; crown jewels count too).
 - GLORY: a land he finished shows every light lit; at the end of the land's last lesson the rest light up one by one (no castle picture over the room).
 - `tests/play-room.js` (GitHub plays it): see its header. Passes at both sizes. Frame times (software 3D here): median 17-33 ms.
+DONE (steps 5-7):
+- Phone: the camera aims a little lower on a tall screen, so the stand and card sit higher and the guide with his line fits above the
+  grown-up's strip (fix it at 390 looked at: card, guide line, Got it, the rule and 3 steps all visible). The stand lip spans the card.
+- FEEL E10 (lesson title at 390) done in the room: the title under the top icons, the land's name on one line.
+- GLORY looked at (end of the Letter Fortress): every lantern lights in turn, "Every light in your room is on!".
+- THE PAINTED ROOM is ready (room.js `paint()`): when `public/rooms.json` has the land (spots, stand) and `kk-room-<land>-wait-1/-2`,
+  `-light-off`, `-light-on` load, it replaces the 3D stand-in (which stops drawing): the picture covers the screen (`.kkroompic`, two
+  halves), his lights as sprites on the spots (a land's N skills spread over the 12: spot floor((i+.5)*12/N)), `-glory-1/-2` fades in
+  when every light is on, `-stand-1/-2` lies in front of the card (`.kkroomlip`), the card rests on rooms.json `stand` (x,y,w,h in %).
+  Missing pictures: the stand-in stays. Tried with made-up pictures through a route in my scratch look (none in the repo).
+  `public/rooms.json` starts as `{}`.
+- FOR ROOMS-ART: rooms.json may carry `"size"` per room (a light sprite's width in % of the picture, default 8); after the first room comes
+  in, I set it by eye. FOR ROOMS-WORLD: `.kkicon` / `.kkplate` (site.css, scoped to `.kkfront.inroom`) and the SVG door and chest
+  (quest.js `ICON`) are yours to use for the courtyard icons; widen the selector when you do.
 NEXT (exact):
-1. Look at the end of a land's last lesson in the room (GLORY lighting up) and at a fix-it card on the stand at 390 (tall adult strip).
-2. When KRIAH-ROOMS-1 arrives (ROOMS-ART): the painted room behind the stand (WAITING picture + lit sprites on the order's spots; GLORY
-   picture when the land is done); room.js keeps the stand-in for any room whose picture is not in yet.
-3. Floating icons for the courtyard (library scroll, garden lamp, next-door key, treasury chest, crown, his shield): offer `.kkicon` to
-   ROOMS-WORLD (gate.js is theirs) or build it with their OK.
-4. Chromebook frame time: needs a real Chromebook (HOS QUESTION in the preview note: does the room feel smooth?).
+1. When KRIAH-ROOMS-1 arrives and ROOMS-ART has run room-intake: open each room (scratch look.js I=<first lesson of the land>), set
+   `size`, check the card sits on the stand at both sizes and the spots read well; play-room.js then runs on the painted Fortress room
+   (its light count check uses __kkr.L in both modes).
+2. Floating icons in the courtyard: with ROOMS-WORLD (their gate.js).
+3. Chromebook frame time: needs a real Chromebook (in the HoS preview note: "does the room feel smooth?").
+4. Meanwhile: REVIEW of other seats' work (PROMPT seat 11) or the next open seat.
 For the rebbe to check: the Siddur Palace and Chumash Hall stand-in rooms (shelves of plain gold-spined seforim; the window shows the
 existing `kk-siddur-open` picture; the Chumash Hall a desert dawn drawn in code).
 Waits on: ROOMS-ART's pictures (the stand-in works until then); ROOMS-WORLD for the room's own quiet sound (kksound.js) and walking in through the door.
