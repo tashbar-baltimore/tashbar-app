@@ -46,6 +46,8 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 - `node v2/app/stage/coming-soon.js` remakes COMING-SOON.md (run after mk.py).
 - Notes for game seats: 3G: D1's example says "red tells more about ball" (small first letter, rule 14; D2 had the same), and D1 could add how-many cars (two, three) for g2-26. 2G2: the gem counter shows a 💎 emoji (MISTAKES 10).
 
+- 07:23 UTC: three check-ins (07:03, 07:13, 07:23) with nothing new: half.js 0 fails, no unclaimed review, no PROMPT-V7. Stopped checking (credit rule). Nothing of BLEND's waits for review.
+
 ## Next (exact)
 0. DONE 2026-12-16 16:00: BLEND-2 notes fixed, in queue row SW-4 (one batch): g4-8 now opens PL4 Spell the Plural (not P1); GR.tap sets `mark` (fix when the ask says wrong/mistake; a lesson may pass its own), ws-unit note mark fix. half.js static 0 fails.
 1. DONE 2026-12-16: Snowline posts half-done; `back: false` removed; g2-words ws1-15 open Snowline.
