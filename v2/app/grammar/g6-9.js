@@ -51,13 +51,13 @@ GRU({
   teach: [
     { label: 'present', title: 'Sing and <em>singing</em>', text: 'We sing. We are singing.',
       steps: [['<b>Sing</b> is the present.', [1], 'hA'], ['<b>Singing</b> is the present participle. It needs a helper: <b>are</b>.', [4, 5], 'hB']],
-      end: 'Present: sing. Present participle: singing, with am, is, are, was or were.' },
+      end: 'Present: sing. Present participle: singing, with a helper like is or are.' },
     { label: 'past', title: 'Sang and <em>sung</em>', text: 'We sang. We have sung.',
       steps: [['<b>Sang</b> is the past. It needs no helper.', [1], 'hA'], ['<b>Sung</b> is the past participle. It needs <b>has</b>, <b>have</b> or <b>had</b>.', [4, 5], 'hB']],
       end: 'Past: sang. Past participle: sung, with has, have or had.' },
     { label: 'regular verbs', title: 'Regular <em>verbs</em>', text: 'We painted. We have painted.',
-      steps: [['A regular verb adds <b>-ed</b> for the past.', [1], 'hA'], ['Its past participle looks the same. The helper tells you which.', [4, 5], 'hB']],
-      end: 'Regular verbs add -ed. Irregular verbs change: write, wrote, written.' }
+      steps: [['A regular verb ends in <b>-ed</b> in the past.', [1], 'hA'], ['Its past participle looks the same. The helper tells you which.', [4, 5], 'hB']],
+      end: 'Regular verbs end in -ed in the past. Irregular verbs change: write, wrote, written.' }
   ],
   we: [
     P(FIT, '<b>Akiva has ___ the article.</b>', ['wrote', 'written', 'writing'], 1, 'With <b>has</b>, use the past participle: <b>written</b>.', { hint: 'Has needs the past participle.' }),
@@ -107,7 +107,8 @@ GRU({
     fix: B('The bell has rung.', 'Fix it. Build it.', 'With <b>has</b>: <b>rung</b>.', ['rang']) },
   mixed: [
     P('What is the bold word?', 'Ezra painted the <b>sign</b>.', ['a predicate noun', 'a direct object', 'an indirect object'], 1, 'Painted what? The <b>sign</b>: a direct object.'),
-    P('Which word is the direct object?', '<b>The choir bowed.</b>', ['choir', 'bowed', 'no direct object'], 2, 'Bowed what? Nothing: no direct object.'),
+    P('Which word is the direct object?', '<b>The choir bowed.</b>', ['choir', 'bowed', 'none'], 2, 'Bowed what? Nothing: no direct object.'),
+    P(FIT, '<b>Yesterday, the bell ___ twice.</b>', ['rang', 'rung', 'rings'], 0, 'No helper, in the past: <b>rang</b>.'),
     P('Which word is the indirect object?', '<b>Akiva sent Zeidy a newsletter.</b>', ['Akiva', 'Zeidy', 'newsletter'], 1, 'Sent a newsletter to whom? <b>Zeidy</b>.')
   ],
   check: [
