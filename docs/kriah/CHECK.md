@@ -69,6 +69,11 @@ For: every item a boy reads in the one course has a sound the grown-up can trust
 - Only what was taught, read apart from course.js's `need()`: every lesson's items use only the letters, nekudos, Sheva, Chataf,
   doubling dot, helper Yud and Vav vowels taught by then (67 lessons): right. The printed page over every item: right; the only
   soft starts are תֹהוּ and תְהוֹם after a word ending in a vowel, as the chumash prints them. Both are in check-reader2.js now.
+- Meanings: all 248 in the lessons and the chumash lists and every line of the 23 library books read: right (pesukim, Modeh Ani,
+  Adon Olam, Birchos Hashachar, Shema). FIXED: עָף "it flies" (was "flies", like the insects; its picture is a flying dove), in
+  course.js, the lists and the library.
+- The grown-up's rule lines in course.js, each tried on real words: true. No course item has a dotted letter with a said Sheva
+  (דִּבְּרוּ, מְצַוְּךָ) that the quiet-Sheva line would misread; if one is added, the line needs "not on a dotted letter".
 - FIXED: brain.js's quiet-Sheva rule line now lists Kubutz with the short sounds (שֻׁלְחָן "shool-chawn"), as REVIEW found.
 
 ## Next (in order)

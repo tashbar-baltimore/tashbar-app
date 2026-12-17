@@ -82,6 +82,14 @@ CO.SEQ.forEach((Ls, i) => { (Ls.n || []).forEach(t => taught.add(t)); const it =
     for(const x of needs(o.show)){ let k = x.startsWith('L:') ? x.slice(2) : x;
       if(k === 'sheva2?') k = taught.has('sheva2') ? 'sheva2' : 'sheva';
       if(!taught.has(k)){ tfails++; fails++; console.log('FAIL not taught yet:', Ls.id, part, o.show, 'uses', k); } } } });
+/* The BANK (warm-ups and repairs): each skill's items use only what was taught by the first lesson that teaches that skill. */
+const firstAt = {}; CO.SEQ.forEach((Ls, i) => (Ls.teaches || []).concat(Ls.beats || []).forEach(t => { if(firstAt[t] === undefined) firstAt[t] = i; }));
+for(const [sk, xs] of Object.entries(K.BANK)){ const at = firstAt[sk];
+  if(at === undefined){ fails++; console.log('FAIL bank skill with no lesson:', sk); continue; }
+  const kn = new Set(); CO.SEQ.slice(0, at + 1).forEach(Ls => (Ls.n || []).forEach(t => kn.add(t)));
+  for(const o of xs){ if(o.kind === 'pick' || o.kind === 'name') continue;
+    for(const x of needs(o.show)){ let k = x.startsWith('L:') ? x.slice(2) : x; if(k === 'sheva2?') k = kn.has('sheva2') ? 'sheva2' : 'sheva';
+      if(!kn.has(k)){ fails++; console.log('FAIL bank item not taught yet:', sk, o.show, 'uses', k); } } } }
 /* THE PRINTED PAGE: a word never starts with a soft ב כ פ ת or a plain ג ד (inside a pasuk, after a word that ends in a vowel,
    the chumash prints it soft: allowed there), end letters only at the end, no plain כ מ נ פ צ at the end, no Hei with a nekudah
    at the end. Beats and rows of beats are not words. */
@@ -100,5 +108,5 @@ const FIN = 'ךםןףץ', NOFIN = 'כמנפצ';
         if(c[n-1].b === 'ה' && /[\u05B0-\u05BB]/.test(c[n-1].m) && !c[n-1].m.includes('\u05BC')) bad('a Hei with a nekudah at the end'); }); }
     for(const k in o) walk(o[k], src || k); } })({ITEMS: K.ITEMS, BANK: K.BANK, CHUMASH: K.CHUMASH}, '');
 if(n < 1500){ fails++; console.log('FAIL only', n, 'items read (expected 1,500+)'); }
-console.log(fails ? 'FAIL' : 'ok  ', 'second reader: ' + n + ' items read, ' + picks + ' point-to cards; only what was taught in ' + CO.SEQ.length + ' lessons; the printed page');
+console.log(fails ? 'FAIL' : 'ok  ', 'second reader: ' + n + ' items read, ' + picks + ' point-to cards; only what was taught in ' + CO.SEQ.length + ' lessons and the bank; the printed page');
 process.exit(fails ? 1 : 0);
