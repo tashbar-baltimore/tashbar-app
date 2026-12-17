@@ -65,11 +65,24 @@ function bubble(lines) { return '<div class="yd-say"><img class="yd-guide" src="
 function title() {
   W.shot('title'); W.clearWagons(); W.gateTo(Math.min(18, P.loads)); W.upgrades(gear());
   const first = !P.seen;
-  const lines = first ? ['I am Reb Avraham, the master builder.', 'Families are moving into the new quarter before Pesach.', 'Every house needs stone. The yard is yours: load each order just right.'] : ['Welcome back to your yard!', 'The sites are waiting for their loads.'];
+  const lines = first ? ['I am Reb Avraham, the master builder.'] : ['Welcome back to your yard!', 'The sites are waiting for their loads.'];   /* the story itself is shown (story()), not read here */
   ui.innerHTML = '<div class="yd-title"><img class="yd-titlepic" src="/pics/game-e5-title.webp" alt="A stone yard at golden hour: a timber crane lifts a slab over wagons of stone"><h1>The Builders’ Yard</h1><p class="yd-sub">Build every load just right.</p>' + bubble(lines) +
-    '<div class="yd-pieces">' + [[1, 0, 0, 'a slab = 100'], [0, 1, 0, 'a beam = 10'], [0, 0, 1, 'a block = 1']].map(x => '<figure>' + pic(x[0], x[1], x[2]) + '<figcaption>' + x[3] + '</figcaption></figure>').join('') + '</div>' + go(first ? 'Start' : 'To the plan') + '</div>';
+    '<div class="yd-pieces">' + [[1, 0, 0, 'a slab = 100'], [0, 1, 0, 'a beam = 10'], [0, 0, 1, 'a block = 1']].map(x => '<figure>' + pic(x[0], x[1], x[2]) + '<figcaption>' + x[3] + '</figcaption></figure>').join('') + '</div>' + go(first ? 'Start' : 'To the plan') + (first ? '' : '<button class="yd-plain" id="story">The story</button>') + '</div>';
   S.speak(lines.join(' '));
-  $('#go').onclick = () => { P.seen = true; save(); first ? start(nextLevel().id) : plan(); };
+  $('#go').onclick = () => { P.seen = true; save(); first ? story(() => start(nextLevel().id)) : plan(); };
+  if (!first) $('#story').onclick = () => story(title);
+}
+/* the opening, shown, not read (GREAT-GAMES 1, GDIR change 2): three painted scenes that play by themselves with Reb Avraham's voice, Skip always there (GKIT, seat GSHARED) */
+function story(then) {
+  ui.innerHTML = ''; S.speak(''); MUSIC.play('game-music-city');
+  if (!window.GKIT) return then();
+  GKIT.opening({ title: 'The Builders’ Yard', onDone: then, scenes: [
+    { bg: '/pics/game-e5-title.webp', alt: 'The stone yard at golden hour', line: 'Families are moving to the new quarter before Pesach.',
+      who: [{ pic: '/pics/game-e5-family.webp', alt: 'A father and his son walking to the new quarter', side: 'right', h: 56 }] },
+    { bg: '/pics/game-e5-title.webp', alt: 'The yard, the new quarter on the hill behind it', line: 'Every family needs a house. Every house needs stone.',
+      who: [{ pic: '/pics/game-e5-reb-avraham.webp', alt: 'Reb Avraham, the master builder', side: 'left', flip: true }] },
+    { bg: '/pics/game-e5-title.webp', alt: 'The stone yard, the wagons ready', line: 'The yard is yours. Load every wagon just right!',
+      who: [{ pic: '/pics/game-e5-workers.webp', alt: 'Two stone workers ready to load', side: 'left', h: 58 }, { pic: '/pics/game-e5-mule.webp', alt: 'The mule that pulls the wagon', side: 'right', h: 40 }] }] });
 }
 function pic(h, t, o) { return H.loadSvg(h * 100 + t * 10 + o).replace(/<text[^>]*>[^<]*<\/text>/g, '').replace('width="', 'class="yd-mini" width="'); }
 

@@ -8,7 +8,7 @@
    /pics/game-tex-planks.webp /pics/game-tex-meadow.webp /pics/game-tex-rope.webp /pics/game-tex-gravel.webp /pics/game-tex-granite.webp
    /pics/game-tex-bark.webp /pics/game-tex-brass.webp
    /pics/game-tex-dressed-stone.webp /pics/game-e5-reb-avraham.webp /pics/game-e5-workers.webp /pics/game-e5-family.webp /pics/game-e5-mule.webp /pics/game-far-goldencity-1.webp /pics/game-e5-title.webp
-   /models/game-pine-2.glb /models/game-peak-2.glb /models/game-boy.glb /models/game-guide.glb /models/game-lantern-2.glb */
+   /pics/dash-w1-far-1.webp /pics/dash-w1-far-2.webp /models/game-pine-2.glb /models/game-peak-2.glb /pics/dash-act-yehuda-1.webp /pics/dash-act-yehuda-3.webp /pics/dash-act-yehuda-4.webp /models/game-boy.glb /models/game-guide.glb /models/game-lantern-2.glb */
 if (document.fonts && document.fonts.load) document.fonts.load('900 40px Andika');   /* rule 13 (FIX2): the words on the boards use Andika, the round a and g; load its bold face before the first board */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
@@ -77,10 +77,22 @@ export async function createYard(canvas) {
   function place(src, x, y, z, s, ry) { if (!src) return null; const o = src.clone(true); o.position.set(x, y, z); o.scale.setScalar(s); o.rotation.y = ry || 0; o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); scene.add(o); return o; }
   const r = rnd(11), pines = [];   /* the pines sway in the wind (GREAT-GAMES 3: nothing on screen is still) */
   [[-17, -8], [-21, -2], [-15, -16], [16, -14], [21, -5], [24, 4], [-26, 8], [12, -22], [-9, -24], [28, -18]].map(p => place(pineS, p[0], 0, p[1], 2.2 + r() * 1.6, r() * 6)).filter(Boolean).forEach((o, i) => pines.push({ o, ph: i * 1.7 }));
-  for (let i = 0; i < 9; i++) { const a = -1.1 + i * 0.28, d = 330 + r() * 80; const pk = place(peakS, Math.sin(a) * d, -10, -Math.cos(a) * d, 9 + r() * 7, r() * 6); if (pk) pk.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.color.lerp(new THREE.Color(0xf0d8c0), 0.45); m.castShadow = false; } }); }
+  /* RULES 17: the far mountains are a painted range from the library (dash-w1-far, Midbar Dash order 1), in place of the faceted grey peak models (GDIR: "read like pyramids");
+     five panels on a ring behind the hills, each facing the yard; -1 and -2 join left to right */
+  { const mt = ['/pics/dash-w1-far-1.webp', '/pics/dash-w1-far-2.webp'].map(f => { const t = TL.load(f); t.colorSpace = THREE.SRGBColorSpace; t.repeat.y = 0.74; t.offset.y = 0.26; return t; });   /* only the mountains: the desert floor of the painting is cut off */
+    for (let i = 0; i < 6; i++) { const a = -1.25 + i * 0.5, d = 390, W = 260, H = W / 2;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(W, H * 0.74), new THREE.MeshBasicMaterial({ map: mt[i % 2], transparent: true, alphaTest: 0.04, depthWrite: false, fog: false, color: 0xf4ece4 }));
+      m.position.set(Math.sin(a) * d, 74, -Math.cos(a) * d); m.rotation.y = -a; m.renderOrder = -1; scene.add(m); } }
 
   /* the boy (his yard) by the wagon, the site foreman by the gate who calls the orders */
-  const boy = place(boyS, -1.4, 0, -1.7, 1.0, 0.25), foreman = new THREE.Group();
+  /* RULES 17: the boy is a painted boy from the library (Midbar Dash Order 9, dash-act-yehuda: 4 poses a sheet, cells of 256), in place of the block model game-boy;
+     he stands with a thumbs up, cheers or jumps for joy on a right load, sits and rubs his head, smiling, on a miss (GREAT-GAMES 6: a little funny) */
+  const boy = new THREE.Group(); boy.position.set(-1.4, 0, -1.7); scene.add(boy);
+  const POSE = {}, poseOf = (sheet, k) => { const t = TL.load('/pics/dash-act-yehuda-' + sheet + '.webp'); t.colorSpace = THREE.SRGBColorSpace; t.repeat.x = 0.25; t.offset.x = k * 0.25; return t; };
+  [['idle', 4, 0], ['cheer', 3, 1], ['jump', 3, 2], ['wave', 3, 3], ['oops', 1, 2]].forEach(([n, sh, k]) => { POSE[n] = poseOf(sh, k); });
+  const boyS2 = new THREE.Sprite(new THREE.SpriteMaterial({ map: POSE.idle, transparent: true, alphaTest: 0.08 })); boyS2.center.set(0.5, 0.04); boyS2.scale.set(1.6, 1.6, 1); boy.add(boyS2);
+  let boyPose = 'idle'; const pose = n => { if (boyPose !== n && POSE[n]) { boyPose = n; boyS2.material.map = POSE[n]; boyS2.material.needsUpdate = true; } };
+  const foreman = new THREE.Group();
   foreman.position.set(4.6, 0, -6.5); foreman.add(paint('game-e5-reb-avraham', 2.05, 771 / 1429, true)); scene.add(foreman);   /* Reb Avraham, the master builder (GAME-E5), was a model from boxes */
   const workers = paint('game-e5-workers', 1.95, 1100 / 1194); workers.position.set(-3.6, 0, -7.0); scene.add(workers);
   const family = paint('game-e5-family', 1.9, 1036 / 1398); family.position.set(2.6, 0, -11.4); scene.add(family);   /* the family the new quarter is for, waiting beyond the gate */
@@ -348,7 +360,8 @@ export async function createYard(canvas) {
     laid.forEach(l => { if (l.k < 1) { l.k = Math.min(1, l.k + dt * 2.2); l.m.position.y = l.y + (1 - l.k) * (1 - l.k) * 1.2; } });
     /* the boy and the foreman breathe; a cheer lifts the boy's arms */
     if (boyP.armL && boyP.armR) { const c = cheer > 0 ? 1 : 0; boyP.armL.rotation.z = c ? 2.6 : 0.05 + Math.sin(t * 1.6) * 0.03; boyP.armR.rotation.z = c ? -2.6 : -0.05 - Math.sin(t * 1.6) * 0.03; }
-    if (boy) boy.position.y = cheer > 0 ? Math.abs(Math.sin(t * 9)) * 0.18 : 0;
+    pose(oops > 0 ? 'oops' : cheer > 0 ? (cheerK % 2 ? 'jump' : 'cheer') : walk ? 'wave' : 'idle');
+    boy.position.y = cheer > 0 && boyPose === 'cheer' ? Math.abs(Math.sin(t * 9)) * 0.14 : Math.abs(Math.sin(t * 1.6)) * 0.015;
     if (foreP.armR) foreP.armR.rotation.z = talk > 0 ? -1.2 - Math.sin(t * 6) * 0.3 : -0.08;
     cheer = Math.max(0, cheer - dt); talk = Math.max(0, talk - dt);
     pines.forEach(p => { p.o.rotation.z = (Math.sin(t * 0.9 * (0.6 + wind * 0.4) + p.ph) * 0.03 + Math.sin(t * 2.3 + p.ph) * 0.008) * wind; p.o.rotation.x = Math.cos(t * 0.7 + p.ph) * 0.015 * wind; });
@@ -359,9 +372,9 @@ export async function createYard(canvas) {
     if (walk) { walk.t += raw; const P = walk.path, seg = Math.min(P.length - 2, Math.floor(walk.t / walk.leg)), f = Math.min(1, walk.t / walk.leg - seg);   /* the family walks in through the new arch */
       family.position.x = P[seg][0] + (P[seg + 1][0] - P[seg][0]) * f; family.position.z = P[seg][1] + (P[seg + 1][1] - P[seg][1]) * f;
       family.position.y = (Math.abs(family.position.z + 9) < 1.3 ? 0.4 : 0) + (walk.t < walk.leg * (P.length - 1) ? Math.abs(Math.sin(walk.t * 7)) * 0.07 : 0);   /* up over the gate's footing */ workers.position.y = Math.abs(Math.sin(t * 8)) * 0.12;
-      if (Math.random() < raw * 6) emit(DU, family.position.x, 0.05, family.position.z, 2, 0.5, 0.3); }
+      if (Math.random() < raw * 6) emit(DU, family.position.x, 0.05, family.position.z, 2, 0.5, 0.3);
+      if (Math.random() < raw * 10) emit(GL, 0, 0.4 + COURSES * SH + 2.6, -8.1, 3, 1.4, 1.6); }   /* the gold keystone glints over them */
     if (foreman) { foreman.scale.setScalar(talk > 0 ? 1 + Math.abs(Math.sin(t * 5)) * 0.03 : 1); foreman.rotation.y += ((talk > 0 ? -0.9 : -0.5 + Math.sin(t * 0.4) * 0.25) - foreman.rotation.y) * Math.min(1, dt * 3); foreman.position.y = Math.abs(Math.sin(t * 1.2)) * 0.015; }   /* he looks about, turns to the wagon when he calls an order */
-    if (boy && cheer <= 0) boy.rotation.y = 0.25 + Math.sin(t * 0.5) * 0.18;
     /* a miss: the boy scratches his head, the foreman shakes his (GREAT-GAMES 6: a little funny, never shaming) */
     if (oops > 0) { oops = Math.max(0, oops - raw); const o = Math.min(1, oops * 2);
       if (boyP.armR) boyP.armR.rotation.z = -2.7 * o + (-0.05) * (1 - o); if (boyP.head) boyP.head.rotation.z = 0.25 * o + Math.sin(t * 18) * 0.04 * o;
@@ -376,7 +389,7 @@ export async function createYard(canvas) {
     if (dt > 1 / 22) slowT += dt; else slowT = Math.max(0, slowT - dt * 0.5);
     if (slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); if (pr <= 0.9) renderer.shadowMap.enabled = false; resize(); slowT = 0; }
   }
-  let walk = null, oops = 0, gearLan = false, duskK = 0, wind = 1, find = null, DAY = DAYS.B, cheer = 0, talk = 0, kick = 0, SFX_FALL = () => {};
+  let cheerK = 0, walk = null, oops = 0, gearLan = false, duskK = 0, wind = 1, find = null, DAY = DAYS.B, cheer = 0, talk = 0, kick = 0, SFX_FALL = () => {};
   requestAnimationFrame(loop);
 
   const proj = new THREE.Vector3();
@@ -402,7 +415,7 @@ export async function createYard(canvas) {
     keyIn() { return slots === LINTEL ? false : laid.length >= slots.length; },
     walkIn() { family.position.set(1.2, 0, -12.6); walk = { t: 0, leg: 1.5, path: [[1.2, -12.6], [0, -10.6], [0, -7.4], [0.9, -5.6]] }; },
     lay(gold, key) { const i = laid.length; if (i >= slots.length) return; if (slots !== LINTEL && i === slots.length - 1) { if (!key) return; gold = true; }   /* the keystone only on the winning load, always gold */ const m = setStone(i, gold); const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
-    cheer() { cheer = 1.4; }, oops() { oops = 1.6; }, talk() { talk = 2.2; }, kick(k) { kick = k || 0.35; },   /* a small camera kick when a stone lands (GREAT-GAMES 5) */
+    cheer() { cheer = 1.4; cheerK++; }, oops() { oops = 1.6; }, talk() { talk = 2.2; }, kick(k) { kick = k || 0.35; },   /* a small camera kick when a stone lands (GREAT-GAMES 5) */
     upgrades(u) { awning.visible = !!u.awning; gearLan = !!u.lanterns; lanterns.forEach(l => l.visible = gearLan || duskK > 0.5); hoistSpeed = u.fast ? 1.6 : 1; capM.color.set(u.gold ? 0xffd66b : 0xffe9a8); },
     /* where a wagon is on the screen (taps, sparks, coins) */
     screenOf(i) { const w = wagons[i]; if (!w) return null; w.g.getWorldPosition(proj); proj.y += 1.6; proj.project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (proj.x + 1) / 2 * r.width, y: r.top + (1 - proj.y) / 2 * r.height }; },
