@@ -834,7 +834,13 @@ What it is for (one line): a boy who struggled walks in, feels he belongs, succe
 For: a boy who struggles walks in, feels he belongs in a marvelous world, and every door and camera move feels real and calm.
 Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRONT keeps the art and KRIAH-WORDS-1).
 - 06:00 DONE the rough-edge list `kriah-site/FEEL.md` (E1-E12, owners W/S/A).
-- NEXT: E1 the courtyard doors on hinges (leaves cut from the painted palace, arch mask, warm light inside, the camera glides through), then E2/E3 in and out, E4 the 300 ms freeze.
+- 06:20 DONE E1-E3 (88de540): the five courtyard doors are cut out of the palace picture (world.js DOOR: pixel outlines measured on kk2-court-back; an
+  alpha mask makes the holes, the leaves use the same picture by texture coordinates, so nothing looks different until they move), hang on hinges and
+  swing inward; a warm lit box behind each, light on the floor; toDoor(k) is ONE eased move along a curve (glide()), the door opens at 48%, he is
+  through at 84% (then a warm veil); fromDoor(k): back to the courtyard he walks out of the same door (gate.js wentIn, 3 hours) and it shuts behind
+  him; taps work while he walks out. kksound door(open). play-local passes.
+  When ROOMS-2 door leaves arrive (ROOMS-ART): swap the leaf material map to the new leaf pictures in the `D.leaves` block; keep the hinge maths.
+- NEXT: E5 the General (not on a column, not in the sky), E6 the gate at 390, E4 the ~300 ms freeze at the switch to the room, then a play test `tests/play-doors.js`.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
 **FOR HEART (REVIEW, session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17, read dab2248 heart.js + its app.js/quest.js hooks; heart.test passes):**
