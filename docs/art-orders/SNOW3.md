@@ -1,4 +1,4 @@
-# Order SNOW3 (2026-12-17) · status: DONE 2026-12-17 06:40 UTC, all 4 checked and in `art/` by seat ART (seat 1G places them). SENT 2026-12-17 by email from the school account to the HoS's image account (seat 1G), Gmail thread 1a28238536e42495
+# Order SNOW3 (2026-12-17) · status: DONE 2026-12-17 06:02 UTC, all 4 checked and in `art/` by seat ART (seat 1G places them). SENT 2026-12-17 by email from the school account to the HoS's image account (seat 1G), Gmail thread 1a28238536e42495
 
 For: **Snowline 2.0** (`v2/app/games/snowline/`), seat 1G. RULES 17 (HoS 2026-12-17): every person and thing in a game is a real picture;
 code draws only movement, light, effects, the words he reads, kit buttons, and 3D shapes covered by real-picture textures.
