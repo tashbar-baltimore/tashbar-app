@@ -1,0 +1,45 @@
+/* Kriyah Kingdom: the General's voice (WORLD-PLAN section 8, HoS 2026-12-17: the child never has to read English).
+   Every line the General says to the child is spoken aloud:
+   - a recorded line (art/sounds/kk-say-<id>.mp3, listed in kriah-site/VOICE-LINES.md) when it exists;
+   - until then the browser's own English voice, as a stand-in.
+   Hebrew is never made by a machine: a line that names a letter or a nekudah, or holds Hebrew letters,
+   waits for its recording (the grown-up beside him says it meanwhile), and his name is left out of the
+   machine voice (it mispronounces names). Honours the site's Sound on/off (KriahGame.Sound.muted). */
+(function(root){
+"use strict";
+// lines already recorded: id -> exact words (fill in as recordings arrive; site-art copies kk-say-* files)
+const REC = {};
+const HEB = /[\u0590-\u05FF]/;
+const NEK = ['Kometz','Pasach','Chirik','Segol','Tzeirei','Cholam','Kubutz','Shuruk','Sheva','Chataf','Dagesh','Nekudah','Nekudos','Alef-Beis','Aleph-Beis'];
+let names = null, child = '', last = '', lastHeb = false, voice = null, cur = null;
+const muted = () => root.KriahGame && root.KriahGame.Sound && root.KriahGame.Sound.muted;
+const syn = () => root.speechSynthesis && root.SpeechSynthesisUtterance ? root.speechSynthesis : null;
+const norm = t => String(t||'').replace(/\s+/g,' ').trim();
+const hebNames = () => { if(names) return names; const C = root.KriahCourse, ws = new Set(NEK);
+  if(C && C.NAME) Object.values(C.NAME).forEach(n => String(n).split(/[\s,]+/).forEach(w => { if(/^[A-Z]/.test(w)) ws.add(w); }));
+  ['Ches','Tes','Shin','Sin','Suf','Tuf','Reish','Ayin','Kuf','Tzadi','Fei','Pei','Nun','Mem','Lamed','Samech','Yud','Kaf','Chaf','Vov','Hei','Daled','Gimmel','Veis','Beis','Alef','Zayin'].forEach(w => ws.add(w));
+  if(!C) return new RegExp('\\b('+[...ws].join('|')+')\\b');
+  return names = new RegExp('\\b('+[...ws].join('|')+')\\b'); };
+function pick(){ const s = syn(); if(!s) return null; const vs = s.getVoices().filter(v => /^en/i.test(v.lang)); if(!vs.length) return null;
+  for(const re of [/UK English Male/i, /Daniel/i, /\bDavid\b/i, /\bGuy\b/i, /\bAlex\b/i, /\bMale\b/i, /en-US/i, /en-GB/i])
+    { const v = vs.find(v => re.test(v.name) || re.test(v.lang)); if(v) return v; }
+  return vs[0]; }
+if(syn()) { try { voice = pick(); root.speechSynthesis.onvoiceschanged = () => { voice = pick(); }; } catch(e){} }
+const idOf = t => Object.keys(REC).find(k => REC[k] === t);
+// what the machine voice may say: nothing Hebrew, no letter or nekudah names, not his name
+function machineOk(t){ if(HEB.test(t) || hebNames().test(t)) return null;
+  let s = t; if(child) s = s.replace(new RegExp(',?\\s*\\b'+child.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b,?','g'), ' ');
+  s = norm(s.replace(/\s+([!?.,])/g,'$1').replace(/^[,!\s]+/,'')); return /[a-z]/i.test(s) ? s : null; }
+const Say = {
+  name(n){ child = norm(n); },
+  stop(){ try { if(cur){ cur.pause(); cur = null; } const s = syn(); if(s) s.cancel(); } catch(e){} },
+  /* speak a line to the child; returns 'rec', 'machine' or '' (not spoken: muted, Hebrew, or no voice here) */
+  speak(t, heb){ t = norm(t); if(!t) return ''; last = t; lastHeb = !!heb; this.stop(); if(muted()) return '';
+    const id = idOf(t); if(id){ try { cur = new Audio('sfx/kk-say-'+id+'.mp3'); cur.play().catch(()=>{}); return 'rec'; } catch(e){} }
+    const s = syn(), m = heb ? null : machineOk(t); if(!s || !m) return '';
+    try { const u = new SpeechSynthesisUtterance(m); if(voice) u.voice = voice; u.lang = (voice && voice.lang) || 'en-US'; u.rate = .92; u.pitch = .95; s.speak(u); return 'machine'; } catch(e){ return ''; } },
+  again(){ return last ? this.speak(last, lastHeb) : ''; },
+  last(){ return last; },
+  machineOk };
+root.KKSay = Say;
+})(typeof self !== "undefined" ? self : this);
