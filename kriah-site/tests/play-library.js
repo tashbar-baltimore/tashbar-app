@@ -26,7 +26,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  await p.waitForSelector('.library .shelf');
  ok(await p.$$eval('button.gold',x=>x.length)===1, vp.width+': one gold button on the shelf');
  ok((await p.textContent('button.gold')).includes('Short words'), vp.width+': the gold button opens "Short words"');
- ok(await p.$$eval('.book.open',x=>x.length)===9 && await p.$$eval('.book.locked',x=>x.length)===8, vp.width+': 9 books open (the two Kometz books read), 8 wait');
+ ok(await p.$$eval('.book.open',x=>x.length)===10 && await p.$$eval('.book.locked',x=>x.length)===13, vp.width+': 10 books open at lesson 49 (the two Kometz books read; "Many things" too: every word is taught by then), 13 wait');
  await p.screenshot({path:out+'/library-shelf-'+vp.width+'.png',fullPage:true});
  await p.click('.book.locked',{force:true}); ok(!!await p.$('.library .shelf'), vp.width+': a locked book does not open');
  await p.click('button.gold'); await p.waitForSelector('.readbook');
