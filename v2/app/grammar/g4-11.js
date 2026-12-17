@@ -47,7 +47,7 @@ GRU({
     T('Zeidys box had two of Yehudas maps.', ['Zeidys', 'Yehudas'], NEEDT, 'Owners: <b>Zeidy\'s</b> box, <b>Yehuda\'s</b> maps. <b>Maps</b> owns nothing.', { hint: 'Which word owns the next word?' }),
     P(FITS, '<b>Yehuda found three ___ in the box.</b>', ['photo\'s', 'photos', 'photos\''], 1, 'The photos own nothing. Just more than one: <b>photos</b>.', { hint: 'Do the photos own something?' }),
     B('The boys\' questions filled two pages.', FIXB, 'Many boys own the questions: <b>boys\'</b>. <b>Pages</b> owns nothing.', ['boys', 'pages\''], { show: S('(Many boys asked them.) The boys questions filled two pages.'), hint: 'Which word owns the next word?' }),
-    W('Who is right?', '<b>Two ___ were in the attic.</b>', ['Nosson', 'boxes'], ['Tzvi Hirsch', 'box\'s'], 0, 'The boxes own nothing: <b>boxes</b>, no mark.', { c: ['Dovid', 'boxes\''], pay: 'Nosson got it!' })
+    W('Who is right?', '<b>Two ___ were in the attic.</b>', ['Binyamin', 'boxes'], ['Tzvi Hirsch', 'box\'s'], 0, 'The boxes own nothing: <b>boxes</b>, no mark.', { c: ['Dovid', 'boxes\''], pay: 'Binyamin got it!' })
   ],
   levels: ['Level 1: find the owner', 'Level 2: pick the right word', 'Level 3: build it right'],
   L1: [
@@ -103,7 +103,7 @@ GRU({
     P(FITS, '<b>Three ___ rang at once.</b>', ['phone\'s', 'phones\'', 'phones'], 2, 'The phones own nothing: <b>phones</b>.'),
     So(SORT, BINS, [['Avrumis pencil', 0], ['two pencils', 2], ['the three sailors boat', 1], ['three boats', 2]], 'One owner: <b>Avrumi\'s</b>. Many owners: <b>sailors\'</b>. Owns nothing: <b>pencils, boats</b>.'),
     B('The boxes were dusty.', FIXB, 'The boxes own nothing: <b>boxes</b>, no mark.', ['box\'s', 'boxes\''], { show: S('The box\'s were dusty.') }),
-    W('Who is right?', '<b>One boy: the ___ hat</b>', ['Yehuda', 'boy\'s'], ['Nosson', 'boys\''], 0, 'One owner: <b>boy\'s</b>.', { c: ['Dovid', 'boys'] }),
+    W('Who is right?', '<b>One boy: the ___ hat</b>', ['Yehuda', 'boy\'s'], ['Avrumi', 'boys\''], 0, 'One owner: <b>boy\'s</b>.', { c: ['Dovid', 'boys'] }),
     P(FITS, '<b>The ___ pages were torn.</b> (one book)', ['books', 'book\'s', 'books\''], 1, 'One book owns the pages: <b>book\'s</b>.')
   ],
   done: { say: 'I know when to add the mark!', pic: '/pics/core-c45-b4-ch6-tape.webp', alt: 'Two boys tape the key back under the box in the attic',

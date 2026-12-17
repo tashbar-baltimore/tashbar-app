@@ -48,7 +48,7 @@ GRU({
     P(MEANS, '<b>Nosson can row the boat.</b>', M4, 0, '<b>Can</b>: he is able to row.', { keep: true, hint: 'Is it a rule, or is he able?' }),
     T('Cody can swim, and we must wait.', ['can', 'must'], HT, 'Helpers: <b>can</b> swim, <b>must</b> wait.', { hint: 'Find can, may or must.' }),
     B('Avrumi can climb the stairs.', MB, 'Can plus the plain verb: <b>can climb</b>.', ['climbs', 'climbed'], { show: S('Avrumi ___ the stairs. (can, climb)'), hint: 'No -s after can.' }),
-    W('Who is right?', '<b>Cody can ___ the boat.</b>', ['Nosson', 'steer'], ['Dovid', 'steers'], 0, 'After can, the plain verb: <b>can steer</b>.', { c: ['Yehuda', 'steered'], pay: 'Nosson got it!' })
+    W('Who is right?', '<b>Cody can ___ the boat.</b>', ['Dovid', 'steer'], ['Avrumi', 'steers'], 0, 'After can, the plain verb: <b>can steer</b>.', { c: ['Yehuda', 'steered'], pay: 'Dovid got it!' })
   ],
   levels: ['Level 1: what does it mean?', 'Level 2: pick and fix', 'Level 3: build it with a helper'],
   L1: [
@@ -98,13 +98,13 @@ GRU({
     T('Nosson can row, and we may rest.', ['can', 'may'], HT, 'Helpers: <b>can</b> row, <b>may</b> rest.'),
     B('Dovid can tie the rope.', MB, '<b>Can tie</b>: no -s.', ['ties', 'tied'], { show: S('Dovid ___ the rope. (can, tie)') }),
     P(FITM, '<b>It is the rule. We ___ stay off the rocks.</b>', ['may', 'must', 'can'], 1, 'A rule: <b>must</b>.'),
-    W('Who is right?', '<b>Everyone must ___ a vest.</b>', ['Avrumi', 'wears'], ['Binyamin', 'wear'], 1, 'After must, the plain verb: <b>wear</b>.', { c: ['Tzvi', 'wore'] }),
+    W('Who is right?', '<b>Everyone must ___ a vest.</b>', ['Avrumi', 'wears'], ['Binyamin', 'wear'], 1, 'After must, the plain verb: <b>wear</b>.', { c: ['Tzvi Hirsch', 'wore'] }),
     P(MEANS, '<b>It may be foggy tomorrow.</b>', M4, 3, '<b>May</b> here: maybe. It might happen.', { keep: true }),
     T('Cody must ties the boat, and I can helps.', ['ties', 'helps'], TW, 'No -s after a helper: <b>must tie</b>, <b>can help</b>.'),
     P(MEANS, '<b>Binyamin can swim far.</b>', M4, 0, '<b>Can</b>: he is able to.', { keep: true }),
     P(FITM, '<b>We are not sure. The boat ___ come late.</b>', ['may', 'must', 'can'], 0, 'Not sure: maybe. <b>May</b>.'),
     B('The boys must wait here.', MB, '<b>Must wait</b>: no -s.', ['waits', 'waited'], { show: S('The boys ___ here. (must, wait)') }),
-    W('Who is right?', '<b>You may ___ the fog bell.</b>', ['Yehuda', 'ring'], ['Nosson', 'rings'], 0, 'After may, the plain verb: <b>ring</b>.', { c: ['Dovid', 'rang'] }),
+    W('Who is right?', '<b>You may ___ the fog bell.</b>', ['Yehuda', 'ring'], ['Avrumi', 'rings'], 0, 'After may, the plain verb: <b>ring</b>.', { c: ['Dovid', 'rang'] }),
     P(MEANS, '<b>Yes, you may take a lamp.</b>', M4, 2, '<b>May</b> here: he is allowed to.', { keep: true })
   ],
   done: { say: 'I can use can, may and must!', pic: '/pics/core-c45-b5-ch9.webp', alt: 'Captain Turner shakes hands with the boys; Cody beside him',

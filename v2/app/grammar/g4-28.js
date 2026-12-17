@@ -46,7 +46,7 @@ GRU({
     P(FIT, '<b>The map is ___ than the photo.</b>', ['more useful', 'usefuller', 'most useful'], 0, 'Two things, a long word: <b>more useful</b>.', { hint: 'How many things? Is it long?' }),
     T('The box is more older than the key, and the map is the most biggest.', ['more', 'most'], TW, 'Never both: <b>older</b>, <b>the biggest</b>.', { hint: 'Look for both at once.' }),
     B('The trip was more exciting than the game.', CB, 'Two things: <b>more exciting</b>.', ['most', 'excitinger'], { show: S('The trip was ___ ___ than the game. (exciting)'), hint: 'Two things, a long word.' }),
-    W('Who is right?', '<b>Of all the rooms, the attic was the ___.</b>', ['Nosson', 'more dangerous'], ['Dovid', 'most dangerous'], 1, 'Of all, a long word: <b>most dangerous</b>.', { c: ['Avrumi', 'dangerousest'], pay: 'Dovid got it!' })
+    W('Who is right?', '<b>Of all the rooms, the attic was the ___.</b>', ['Tzvi Hirsch', 'more dangerous'], ['Dovid', 'most dangerous'], 1, 'Of all, a long word: <b>most dangerous</b>.', { c: ['Avrumi', 'dangerousest'], pay: 'Dovid got it!' })
   ],
   levels: ['Level 1: more or most?', 'Level 2: -er, or more?', 'Level 3: build it'],
   L1: [
@@ -96,13 +96,13 @@ GRU({
     T('The key was the most smallest clue, and the map was more bigger.', ['most', 'more'], TW, 'Never both: <b>smallest</b>, <b>bigger</b>.'),
     B('This is the most famous map of all.', CB, 'Of all: <b>most famous</b>.', ['more', 'famousest'], { show: S('This is the ___ ___ map of all. (famous)') }),
     P(FIT, '<b>The hall is ___ than the attic.</b>', ['more cold', 'colder', 'more colder'], 1, 'Cold is short: <b>colder</b>.'),
-    W('Who is right?', '<b>The photo is ___ than the letter.</b>', ['Tzvi', 'most interesting'], ['Binyamin', 'interestinger'], 2, 'Two things, a long word: <b>more interesting</b>.', { c: ['Yehuda', 'more interesting'] }),
+    W('Who is right?', '<b>The photo is ___ than the letter.</b>', ['Avrumi', 'most interesting'], ['Binyamin', 'interestinger'], 2, 'Two things, a long word: <b>more interesting</b>.', { c: ['Yehuda', 'more interesting'] }),
     P(FIT, '<b>Of all the boys, Nosson is the ___.</b>', ['more helpful', 'most helpful', 'helpfullest'], 1, 'Of all: <b>most helpful</b>.'),
     T('The cellar is more darker than the attic, and it is the most coldest room.', ['more', 'most'], TW, 'Never both: <b>darker</b>, <b>the coldest</b>.'),
     P(FIT, '<b>This chair is the ___ of the three.</b>', ['comfortablest', 'more comfortable', 'most comfortable'], 2, 'Of the three: <b>most comfortable</b>.'),
     B('The map is more useful than the photo.', CB, 'Two things: <b>more useful</b>.', ['most', 'usefuller'], { show: S('The map is ___ ___ than the photo. (useful)') }),
     P(FIT, '<b>The second trip was ___ than the first.</b>', ['most exciting', 'more exciting', 'excitinger'], 1, 'Two trips: <b>more exciting</b>.'),
-    W('Who is right?', '<b>Yehuda is the ___ boy of all.</b>', ['Nosson', 'tallest'], ['Avrumi', 'most tallest'], 0, 'Tall is short: <b>tallest</b>. Never both.', { c: ['Dovid', 'most tall'] }),
+    W('Who is right?', '<b>Yehuda is the ___ boy of all.</b>', ['Tzvi Hirsch', 'tallest'], ['Avrumi', 'most tallest'], 0, 'Tall is short: <b>tallest</b>. Never both.', { c: ['Dovid', 'most tall'] }),
     P(FIT, '<b>Of all the clues, the key is the ___.</b>', ['most useful', 'more useful', 'usefullest'], 0, 'Of all: <b>most useful</b>.')
   ],
   done: { say: 'I can compare with more and most!', pic: '/pics/core-c45-b4-ch5-box.webp', alt: 'After Havdalah, Zeidy gives the box back to Yehuda',
