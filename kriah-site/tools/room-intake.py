@@ -184,7 +184,7 @@ def main():
             p = fit(im, 1024, 320); save_orig(name, p, report); save_pic(name, p, report); continue
         p = fit(im, 1024, 1024); save_orig(name, p, report); save_pic(name, p.resize((512, 512), Image.LANCZOS), report)
     with open(ROOMS_JSON, 'w') as f:
-        f.write('{\n' + ',\n'.join('  ' + json.dumps(k) + ': ' + json.dumps(rooms[k], separators=(',', ':')) for k in sorted(rooms)) + '\n}\n')
+        f.write('{}\n' if not rooms else '{\n' + ',\n'.join('  ' + json.dumps(k) + ': ' + json.dumps(rooms[k], separators=(',', ':')) for k in sorted(rooms)) + '\n}\n')
     if sheet:                                   # check pictures: the room with its spots numbered and the stand box
         for land, r in rooms.items():
             base = got.get('kk-room-' + land + '-wait')
