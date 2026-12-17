@@ -3375,14 +3375,14 @@
     "5": [
      {
       "skill": "Sentences",
-      "lesson": "",
+      "lesson": "/grammar/g5-1.html",
       "source": "her Grade 5 grammar book, lesson 1",
       "code": "GRAM.L05.01",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commands and exclamations",
-      "lesson": "",
+      "lesson": "/grammar/g5-2.html",
       "source": "her Grade 5 grammar book, lesson 2-3 (book lessons joined: the review lesson goes to the game)",
       "code": "GRAM.L05.02",
       "game": "The Switch Yard (level to come)"
