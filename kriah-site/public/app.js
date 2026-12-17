@@ -185,6 +185,9 @@ function fixIt(it, code, done){
   else if(it.step==='beat' && peg(it.parts[0]) && peg(it.neks[0]) && (window.KriahBrain.L[it.parts[0]]||{}).v){ const a=peg(it.parts[0]), b=peg(it.neks[0]);   // (a quiet letter, like אָ, is said as its nekudah alone: the word steps below)   // one beat: the letter's picture and the nekudah's picture, then slide them together
     kid=`<div class="pegrow">${[a,b].map(p=>`<div class="pegcard"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`).join('')}</div><div class="big word fixword">${esc(it.show)}</div>`;
     steps=[`Point to the letter's picture: "${esc(a.name)}, ${esc(a.sound)}." Then the nekudah's: "${esc(b.name)}, ${esc(b.sound)}."`, `Slide them together with him, no stop: "${esc(it.say)}".`, `He reads it alone.`]; }
+  else if(it.step==='beat' && !(window.KriahBrain.L[it.parts[0]]||{}).v){ const b=peg(it.neks[0]);   // a quiet letter (אָ, עִ): only its nekudah is said
+    kid=(b?`<div class="pegcard solo"><div class="pegpic">${b.svg}</div><p class="pegline">${heb(b.line)}</p></div>`:'')+`<div class="big word fixword">${esc(it.show)}</div>`;
+    steps=[`This letter is quiet. Only the nekudah is said: "${esc(it.say)}".`, `Say it together.`, `He reads it alone.`]; }
   else { const beats=String(it.say||'').split(/[-\s]+/).filter(Boolean), line=LINEY.includes(it.step), mean=!!STEP[it.step].mean;
     // a word: the memory picture of a letter or nekudah in it that is not solid yet (at most 2), above the word
     const weak = mean||line ? [] : [...new Set(it.parts)].filter(c=>peg(c)&&['NEW','LEARNING'].includes(K.status('L:'+c))).concat([...new Set(it.neks)].filter(k=>peg(k)&&K.ITEM['N:'+k]&&['NEW','LEARNING'].includes(K.status('N:'+k)))).slice(0,2).map(peg);
@@ -310,17 +313,22 @@ function mixedPage(){
     document.getElementById('pmore').onclick=mixedPage; }; }
 /* Which picture? Solo peg review: a letter he has met shows big; he taps its memory picture from three (look-alikes first).
    It strengthens the letter-picture-sound link; a computer can check it without listening, so it never counts as reading. */
-function pegRound(){
-  const met=K.BANK.filter(i=>i.step==='let'&&K.S.items[i.id]&&K.S.items[i.id].h.length&&pegFor(i));
+function pegRound(){   // letters and nekudos he has met; a nekudah is asked among nekudos, a letter among letters
+  const met=K.BANK.filter(i=>['let','nek'].includes(i.step)&&K.S.items[i.id]&&K.S.items[i.id].h.length&&pegFor(i));
   const seen=new Set(), uniq=met.filter(i=>{ const k=pegFor(i).name; if(seen.has(k)) return false; seen.add(k); return true; });
   const mix=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
-  return {pool:uniq, qs:mix(uniq.slice()).slice(0,8)}; }
+  const L=uniq.filter(i=>i.step==='let'), Nk=uniq.filter(i=>i.step==='nek'), ok=xs=>xs.length>=3?xs:[];
+  // the letters and nekudos he mixes up (from his practice) come first, so the round works on them
+  const mixL=new Set(), mixN=new Set(); Object.values(K.S.items||{}).forEach(s=>(s.h||[]).forEach(x=>{ const m=/^(N?)TWIN:(.+)$/.exec(x.code||''); if(m) m[2].split('|').forEach(k=>(m[1]?mixN:mixL).add(k)); }));
+  const isMix=i=>i.step==='nek'?mixN.has(i.neks[0]):mixL.has(i.parts[0]||i.show), first=xs=>mix(xs.filter(isMix)).concat(mix(xs.filter(i=>!isMix(i))));
+  const nq=ok(Nk).length?Math.min(3,Nk.length):0, pick=first(ok(L)).slice(0,8-nq).concat(first(ok(Nk)).slice(0,nq)), qs=first(pick);
+  return {pool:ok(L).concat(ok(Nk)), L, Nk, qs}; }
 function pegsPage(){
   const R=pegRound(); Stage.off();
   if(R.pool.length<3){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>Which picture? opens once ${name()} has met 3 letters. Do today's practice first.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
   let n=0, clean=0; Stage.on(); Stage.setCount(0);
-  const one=()=>{ const it=R.qs[n], P=pegFor(it), tw=twinsOf(it.parts[0]||it.show).map(t=>t.o);
-    const others=R.pool.filter(x=>pegFor(x).name!==P.name), near=others.filter(x=>tw.includes(x.parts[0]||x.show));
+  const one=()=>{ const it=R.qs[n], P=pegFor(it), nek=it.step==='nek', tw=(nek?ntwinsOf(it.neks[0]):twinsOf(it.parts[0]||it.show)).map(t=>t.o);
+    const others=(nek?R.Nk:R.L).filter(x=>pegFor(x).name!==P.name), near=others.filter(x=>tw.includes(nek?x.neks[0]:(x.parts[0]||x.show)));
     const pick=near.concat(others.filter(x=>!near.includes(x)).sort(()=>Math.random()-.5)).slice(0,2);
     const ch=[it].concat(pick).sort(()=>Math.random()-.5); let slip=false;
     app.innerHTML=`<section class="panel run pegq"><div class="hud"><div class="top"><span>Which picture?</span><span>${n+1} of ${R.qs.length}</span></div></div>
