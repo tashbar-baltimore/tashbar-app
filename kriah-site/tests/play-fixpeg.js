@@ -1,3 +1,4 @@
+const KK=require('./kk.js');
 /* Fix it now with memory pictures (node kriah-site/tests/play-fixpeg.js [pictures folder]):
    in daily practice a slip on a beat shows the letter's and the nekudah's memory pictures, then "slide them together";
    a slip on a word with a letter he is not solid on yet shows that letter's picture above the word. */
@@ -6,10 +7,10 @@ let bad=0; const ok=(c,m)=>{ console.log(c?'ok  ':'FAIL',m); if(!c) bad++; };
 const root=path.join(__dirname,'../public'),art=path.join(__dirname,'../../art/sounds'),out=process.argv[2]||process.env.OUT||require('os').tmpdir();
 const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.startsWith('/sfx/')?path.join(art,path.basename(u)):u.startsWith('/art/')?path.join(art,'../pics',path.basename(u)):path.join(root,u==='/'?'index.html':u);
   fs.readFile(f,(e,d)=>{ if(e){r.writeHead(404);return r.end();} r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.html')?'text/html':f.endsWith('.webp')?'image/webp':f.endsWith('.png')?'image/png':'application/octet-stream'}); r.end(d); }); });
-(async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch(),errs=[];
+(async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}),errs=[];
 for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await b.newPage({viewport:vp});p.on('pageerror',e=>errs.push(e.message));
  await p.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
- await p.goto('http://localhost:'+srv.address().port+'/'); await p.waitForSelector('#bn'); await p.fill('#bn','Moshe'); await p.click('#addb');
+ await p.goto('http://localhost:'+srv.address().port+'/'); await KK.start(p,'parent'); await KK.named(p,'Moshe');
  await p.waitForFunction(()=>window.__kriah&&window.__kriah.K);
  // he knows his letters, nekudos and most beats; he is done with the checkup
  await p.evaluate(()=>{ const K=window.__kriah.K, d0=Math.floor(Date.now()/864e5)-9; K.S.checkupDone=true;

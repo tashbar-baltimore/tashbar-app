@@ -1,0 +1,21 @@
+# Kriyah Kingdom: one door, one ladder (THE ONE SYSTEM, PROMPT B7)
+
+Every old door into reading, and where it lives in the one system. A row gets its new home **before** the old door is removed
+(one-door rule). SPINE seat keeps this table.
+
+| Old door or feature | Built by | New home | State |
+|---|---|---|---|
+| The checkup (K.checkup sections, "Start the checkup") | first build | Placement that walks the course (`placePage()` in app.js, `system.js` place*). Same button, "Start the checkup". | Moved 2026-12-17 |
+| "Start him at <land>" after the checkup (`skipTarget`, `LAND_NEEDS`) | FRONT | The end of placement: "Start him at <lesson>", the grown-up confirms. | Moved 2026-12-17 (old code unreachable; delete with the step below) |
+| Ranks by steps (`RANKS[i].steps`, `K.stepDone`) | first build | Ranks = lands of the course passed (`courseRank`, `RANK_LAND`); a rank once earned stays. | Moved 2026-12-17 |
+| "Today's practice" (gold on the grown-up page) | first build, PRACTICE | Gold is now "Today's lesson" (the course: warm-up, then the lesson). The old practice is "Extra practice (does not move him on)" until its parts below are inside the lesson. | Gold moved 2026-12-17 |
+| Fix it now: show it, say it together, he says it alone | first build, PRACTICE #1497 | The lesson's fix-it card (quest.js `fix()`) already does the three steps and shows the memory picture. | In the course |
+| Fix it now: the rule first (#1505) | PRACTICE | quest.js `fix()`: an item with a reading rule shows the rule's line first. | NEXT (SPINE) |
+| The missed one comes back later in the same practice | first build | quest.js re-reads a slipped item two cards later (with a hint: it does not count toward solid). | In the course |
+| A break every 8 answers | first build | quest.js "Royal stretch" in every lesson of 5+ items. | In the course |
+| Crown jewels for what became solid | first build | Treasury and Library already shine for lessons passed; jewels for skills that became SOLID (system.js) | NEXT (SPINE) |
+| Spaced review of old items (brain.js boxes) | first build | The warm-up: slipping skills, then right-once skills, oldest first (system.js `warmup`). | Moved 2026-12-17 |
+| The gap map (K.holes) | first build | Stays for grown-ups; the "In the course" card on it shows the one record (solid / right once / slipping, tomorrow and why). | Both 2026-12-17 |
+| One-minute race | first build | A game; never counts as reading (no record). Goes into the Warm-up Garden: FRONT adds `['race','One-minute race']` to the garden dock in gate.js (app.js handles `race`). | Never counts 2026-12-17; Garden plaque waits on FRONT |
+| Catch the letter, Build the word, Which picture? | PRACTICE, CHECK | The Warm-up Garden (boy's door). The grown-up page buttons go when Today's practice goes. | Already in the Garden |
+| Catch's look-alike pairs (his top mix-ups) | PRACTICE #1506 | Fed from his mix-ups; next: from system.js slipping look-alikes. | NEXT (SPINE, with PRACTICE) |

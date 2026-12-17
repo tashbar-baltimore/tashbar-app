@@ -161,9 +161,8 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     for (let n=0; n<200 && await p.$('.place .big'); n++) await p.click('.place [data-a="1"]');
     await p.waitForSelector('.placeend'); ok(!!await p.$('#placego') && !!await p.$('#place0') && await p.evaluate(()=>((__kriah.K.S.course||{}).at||0)===0), 'after an all-right checkup the grown-up is offered a later start, and nothing moved by itself');
     await p.click('#place0'); await p.waitForSelector('.kkdoor', {timeout:20000}); ok(await p.evaluate(()=>((__kriah.K.S.course||{}).at||0)===0), 'the grown-up may start him at the first lesson instead');
-    // over the next days he reads every item of the first three ranks right again (the sure rounds); then a practice shows the new-rank crown
-    await p.evaluate(()=>{ const K=__kriah.K, d=Math.floor(Date.now()/864e5); const steps=['ear','let','nek','beat','two','closed','sheva','long','siddur'];
-      K.BANK.filter(i=>steps.includes(i.step)).forEach(i=>{ K.record(i.id,true,null,300,d-2,'today'); K.record(i.id,true,null,300,d-1,'today'); }); });
+    // THE ONE SYSTEM, one ladder: a rank is lands of the course passed. Placed past the Bridge of Beats, his next practice shows the new-rank crown
+    await p.evaluate(()=>{ const C=KriahCourse; KriahSystem.placeApply(__kriah.K.S, C.SEQ.findIndex(s=>s.u===7), Math.floor(Date.now()/864e5)-1); });
     await KK.adult(p); await p.click('[data-go=today]');
     for (let n=0; n<400; n++) { if (await p.$('#mbgo')) { await p.click('#mbgo'); continue; } if (await p.$('#fixdone')) { await p.click('#fixdone'); continue; } if (await p.$('#tdone')) { await p.click('#tdone'); continue; } if (!await p.$('[data-a=RIGHT]')) break; await p.click('[data-a=RIGHT]'); }
     await p.waitForSelector('.reward'); const rose = await p.$('.newrank'); ok(!!rose, 'a strong reader who read every step sees the new-rank crown');
@@ -172,7 +171,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     // the palace: a Captain of the Guard has 4 rooms open, 2 locked; a locked one says how far; an open one opens
     await p.click('[data-go=palace]'); await p.waitForSelector('.rooms');
     ok((await p.$$('.room.open')).length===4 && (await p.$$('.room.locked')).length===2, 'the palace: each rank opens a room (4 open, 2 locked for a Captain of the Guard)');
-    await p.click('.room.locked'); ok(/opens when .* steps? to go/.test(await p.textContent('#toast')), 'a locked room says how many steps until it opens');
+    await p.click('.room.locked'); ok(/opens when .* lessons? to go/.test(await p.textContent('#toast')), 'a locked room says how many lessons until it opens');
     await p.click('[data-room=study]'); await p.waitForSelector('.road'); ok((await p.$$('.road li')).length===9 && (await p.$$('.road li.now')).length===1, 'the Study Hall shows the road of the course: 9 lands, one "now"');
     await snap('6b-study'); await p.click('[data-go=palace]');
     await p.click('[data-go=home], [data-go=court]'); await KK.adult(p); await p.click('[data-go=boys]'); await p.waitForSelector('.rank');
