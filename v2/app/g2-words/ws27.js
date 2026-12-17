@@ -3,6 +3,7 @@
    Changes: her heart words alone, beside and round follow the rules (a · lone, be · side, ou as in Unit 21), so none is taught as a heart word.
    Builds on: Unit 26 (parts). New rule: in a long word, spell one part at a time; a part with a silent e works just as it did in a short word (tad · pole, side · walk), and nine keeps its e in ninety.
    The sort is by ear: every card is gapped from the vowel of its silent-e part to the end (tadp?, s?), and he hears long a, long i, or long o / long e.
+   ninety and replace are kept out of the sort and its taps (review WS-G2-D, MISTAKES 53): each has a second vowel sound (the y of ninety, the re of replace) that could send it to another pile. They are spelled (sentence, teach, the note).
    Engine: ws-unit.js. Code: WS.G2.U27. */
 WSU({
 "id": "g2-ws27",
@@ -22,7 +23,6 @@ WSU({
 "blank": "a(?<k>[^aeiou]+)e",
 "words": [
 "state",
-"replace",
 "face"
 ]
 },
@@ -32,7 +32,6 @@ WSU({
 "blank": "i(?<k>[^aeiou]+)e",
 "words": [
 "nine",
-"ninety",
 "side",
 "sidewalk",
 "outside"
@@ -134,8 +133,8 @@ WSU({
 ]
 ],
 "heart": [],
-"sortSay": "Tap 🔊 to hear it. Which long vowel?",
-"sortHint": "Long a, long i, or long o or e?",
+"sortSay": "Tap 🔊. Which vowel goes with silent e?",
+"sortHint": "Listen to the part the ? hides.",
 "hook": {
 "label": "The pond",
 "title": "Tadpole and sidewalk.",
@@ -199,7 +198,7 @@ WSU({
 "place"
 ],
 "notes": [
-"re. Open: e says its name.",
+"re. Say it fast.",
 "place. Silent e: a says its name."
 ],
 "end": "re + place = replace."
