@@ -49,6 +49,9 @@ const landDone = (S, u) => { const Co = C(), at = Co.at(S), s = Co.SEQ[at]; retu
 function roomLights(S, L){ const Y = root.KriahSystem; if(!Y || L.u==null || L.kind==='ear') return []; const lit = litOf(S), all = landDone(S, L.u);
   return Y.landSkills(L.u).filter((id,n,a)=>a.indexOf(id)===n).map(id => { const on = all || lit.includes(id) || everSolid(S, id) || jewel(S, id); if(on && !lit.includes(id)) lit.push(id); return {id, on}; }); }
 function seat(F){ if(!F.querySelector('.qlip')) F.insertAdjacentHTML('beforeend', '<div class="qlip" aria-hidden="true"></div>'); F.classList.add('inroom');
+  const rm = Q.W.room;   // the painted room (when its pictures are in): its picture right above the 3D canvas, its stand lip in front of the card
+  if(rm.layer && !rm.layer.isConnected){ const cv = Q.W.host.querySelector('canvas.kk3d'); if(cv) cv.after(rm.layer); else Q.W.host.prepend(rm.layer); }
+  if(rm.lip && !rm.lip.isConnected){ F.appendChild(rm.lip); F.classList.add('painted'); }
   icons(F);
   const put = () => { if(!Q || !Q.W.room) return; const r = Q.W.room.stand(); F.style.setProperty('--standTop', Math.round(r.top)+'px'); F.style.setProperty('--standL', Math.round(r.left)+'px'); F.style.setProperty('--standW', Math.round(r.right-r.left)+'px'); };
   put(); [400, 1000, 1900].forEach(ms => Q.W.after(ms, put)); addEventListener('resize', put); Q.unseat = () => removeEventListener('resize', put); }
