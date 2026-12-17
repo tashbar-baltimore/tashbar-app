@@ -874,6 +874,9 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
     words: the end-Hei rule is for words, so right.
   - DONE 23:20 (sandbox clock): all 67 replayed at 390 and 1366: every one plays to the end, 0 failures, 0 page errors; pictures of every
     land looked at, items read mark by mark. Written in docs/kriah/LESSONS-LOOK.md ("Replay on the pre-live system").
+  - REVIEW (not the writer): 39f26d9 (a boy from the live site opens placement, never Alef) and 46f7ea7 ("Where does he start?"
+    after sign-up; the microphone card's אַ = U+05D0 U+05B7, "ah": right). Both merged into one placement `done` (deletes fromOld,
+    then front()): right. play-fromold and play-start pass at 390, 0 page errors. No findings.
   - NEXT: each painted room ROOMS-ART brings in (Tower and later): FROM/TO that land's lessons at 390 and 1366 and look at the cards on
     its stand (fit()); each new lesson the day it lands; when the HoS's feedback names a lesson, FEEDBACK first.
 ## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
