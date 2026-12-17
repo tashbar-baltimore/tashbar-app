@@ -57,8 +57,8 @@ export async function createYard(canvas) {
   const load = u => new Promise(res => gl.load(u, g => res(g.scene), undefined, () => res(null)));
   const [pineS, peakS, boyS, guideS, lanS] = await Promise.all(['/models/game-pine-2.glb', '/models/game-peak-2.glb', '/models/game-boy.glb', '/models/game-guide.glb', '/models/game-lantern-2.glb'].map(load));
   function place(src, x, y, z, s, ry) { if (!src) return null; const o = src.clone(true); o.position.set(x, y, z); o.scale.setScalar(s); o.rotation.y = ry || 0; o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); scene.add(o); return o; }
-  const r = rnd(11);
-  [[-17, -8], [-21, -2], [-15, -16], [16, -14], [21, -5], [24, 4], [-26, 8], [12, -22], [-9, -24], [28, -18]].forEach(p => place(pineS, p[0], 0, p[1], 2.2 + r() * 1.6, r() * 6));
+  const r = rnd(11), pines = [];   /* the pines sway in the wind (GREAT-GAMES 3: nothing on screen is still) */
+  [[-17, -8], [-21, -2], [-15, -16], [16, -14], [21, -5], [24, 4], [-26, 8], [12, -22], [-9, -24], [28, -18]].map(p => place(pineS, p[0], 0, p[1], 2.2 + r() * 1.6, r() * 6)).filter(Boolean).forEach((o, i) => pines.push({ o, ph: i * 1.7 }));
   for (let i = 0; i < 9; i++) { const a = -1.1 + i * 0.28, d = 330 + r() * 80; const pk = place(peakS, Math.sin(a) * d, -10, -Math.cos(a) * d, 9 + r() * 7, r() * 6); if (pk) pk.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.color.lerp(new THREE.Color(0xf0d8c0), 0.45); m.castShadow = false; } }); }
 
   /* the boy (his yard) by the wagon, the site foreman by the gate who calls the orders */
@@ -319,6 +319,10 @@ export async function createYard(canvas) {
     if (boy) boy.position.y = cheer > 0 ? Math.abs(Math.sin(t * 9)) * 0.18 : 0;
     if (foreP.armR) foreP.armR.rotation.z = talk > 0 ? -1.2 - Math.sin(t * 6) * 0.3 : -0.08;
     cheer = Math.max(0, cheer - dt); talk = Math.max(0, talk - dt);
+    pines.forEach(p => { p.o.rotation.z = Math.sin(t * 0.9 + p.ph) * 0.03 + Math.sin(t * 2.3 + p.ph) * 0.008; p.o.rotation.x = Math.cos(t * 0.7 + p.ph) * 0.015; });
+    if (foreman) { foreman.rotation.y += ((talk > 0 ? -0.9 : -0.5 + Math.sin(t * 0.4) * 0.25) - foreman.rotation.y) * Math.min(1, dt * 3); foreman.position.y = Math.abs(Math.sin(t * 1.2)) * 0.015; }   /* he looks about, turns to the wagon when he calls an order */
+    if (boy && cheer <= 0) boy.rotation.y = 0.25 + Math.sin(t * 0.5) * 0.18;
+    if (Math.random() < dt * 2) emit(DU, -4 + Math.random() * 10, 0.05, -2 + Math.random() * 4, 2, 0.6, 0.3);   /* yard dust drifts */
     stepPool(DU, dt, 0.4); stepPool(GL, dt, 5);
     /* camera eases to its shot */
     cam.pos.lerp(cam.tp, Math.min(1, raw * 2)); cam.look.lerp(cam.tl, Math.min(1, raw * 2.4));
@@ -332,6 +336,7 @@ export async function createYard(canvas) {
 
   const proj = new THREE.Vector3();
   return {
+    follow() { cam.pos.x -= 5; cam.pos.z += 1.5; },   /* the camera rides in with the wagon (GREAT-GAMES 3: varied camera) */
     shot, wagonsIn, setLoad, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
     stones() { return laid.length; },
     lay(gold) { const i = laid.length; if (i >= slots.length) return; const m = setStone(i, gold); const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },

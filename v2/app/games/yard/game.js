@@ -158,6 +158,7 @@ function next() {
   else if (op === 'order') { if (d.every((x, i) => !i || Number(d[i - 1]) <= Number(x))) d.push(d.shift());   /* never already in order (YARD-R15): he must see them roll into line */
     W.wagonsIn(d.slice(), d.slice()); }
   W.shot(op === 'order' || op === 'has' ? 'wide' : 'wagon');
+  if (seq % 3 === 0 && op !== 'order' && op !== 'has') W.follow();
   panel(it);
   armed = true;
 }
