@@ -50,3 +50,11 @@ Taken over 2026-12-16 15:25 UTC from session_01BjE2DZ2iqoc2VZDc1hhDvv (its HANDO
 - 2026-12-17 (session_019CjfB3iZzUBn1XCHhUmSbs): WS-G2-B Pass (`g2-words-b-rev4.json`); GRAM-G4-F-FIX2 Pass (`grammar-g4-f-fix2-rev4.json`), audit 287 of 287 (grammar-g3-d-1l2.json given a "lessons" map, same scores, so audit.py reads it). Next: the next REVIEW asked row with an empty reviewer column in LANES.
 - 03:45 UTC: queue empty (MATH-L6-B done by the other REV4, session_01BjE2DcciZxfKEVDuXGmmGw). All PROMPT-V6 seats taken (grammar Level 5 is 3L3's, Level 6 to whoever finishes first). Added row SW-7-FIX (my Switch Yard fixes were only in SW-7's result column). Next: check LANES for a REVIEW asked row with an empty reviewer column; never SW-7-FIX.
 - 05:40 UTC: SW-7-FIX passed (REV5); CHANGES line added. GRAM-G6-A reviewed (`grammar-g6-a-rev4.json`): g6-1, 2, 4, 5 Pass; g6-3 one check Who's right? needs reasons (re-review when 3L4 asks). Re-audited g3-math time3..geo3 (3L3's Pass): audit 319 of 327 (the rest wait on their reviews). Note: MATH-L3-G's row had an extra column, so it looked unclaimed: read the row before claiming.
+
+## 2026-12-17 13:38 UTC: session_01AAtYykRynEqGXKBtwsjiqS holds REV4 (PROMPT-V6 seat 1; REV3 taken at 13:30; built nothing in 2.0)
+- Nothing was half done in REV4 (last entry 05:40: GRAM-G6-A reviewed, its fix re-reviewed by 2G since).
+- The 6 lessons "none yet" in audit.json (g7-math ineq8..story8, grammar g4-39) were re-audited by REV3 at 13:33 (339 of 342); I dropped my duplicate run.
+- YARD-K-FIX: PASS (`yard-k-fix-rev4.json`, supersedes yard-k-2l2.json). YARD-ART: PASS for the step (`yard-art-rev4.json`; graphics 3, story 3; peaks look like pyramids, box boy, cone pines left). CASE-GDIR-2-FIX: PASS (`case-gdir-2-fix-rev4.json`).
+- Tools (scratchpad, re-make if lost): a play script that builds v2 to a temp dir, serves it on http://v2.test with page.route, and opens /games/yard/index.html?lv=K3 at 1366 and 390 (pattern copied from v2/tests/yard.js `play`).
+- Rule hash read: PROMPT-V6/RULES/MISTAKES at commit 3326c60d (MISTAKES up to 89).
+- NEXT (exact): the oldest queue row with an empty reviewer column (awk -F'|' on LANES.md: column 6 empty); never anything I built (nothing yet). If none: audit.json fails that are waiting on a review.
