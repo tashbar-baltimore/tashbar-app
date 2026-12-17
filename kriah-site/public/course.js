@@ -15,7 +15,7 @@ const SOF = {'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'};
 const RULES = {   // the reading rules, in a boy's words (what the General says), with an example
   closed:   {name:'A letter at the end', hint:'Last letter closes it', line:'A letter with no nekudah at the end closes the beat. מָשָׁל says "maw-shawl".', ex:'מָשָׁל'},
   quiet:    {name:'Quiet letters at the end', hint:'Quiet at the end', line:'An Alef or Hei at the end with no nekudah is quiet. מָה says "maw".', ex:'מָה'},
-  yud:      {name:'The helper Yud', hint:'Yud just helps', line:'A Yud with no nekudah after Chirik or Tzeirei is quiet. It only helps: מִי says "mee".', ex:'מִי'},
+  yud:      {name:'The helper Yud', hint:'Yud just helps', line:'A Yud with no nekudah after Chirik is quiet. It only helps: מִי says "mee". (Later the same after Tzeirei and Segol: בֵּית "bays", לְפָנֶיךָ "l\'faw-ne-chaw".)', ex:'מִי'},
   sheva:    {name:'Sheva at the start', hint:'A tiny quick sound', line:'A Sheva at the start is a tiny quick sound: שְׁמַע says "sh\'ma".', ex:'שְׁמַע'},
   sheva2:   {name:'The quiet Sheva', hint:'Sheva stops the beat', line:'A Sheva in the middle, after a short sound, closes the beat: מִצְוָה says "mitz-vaw".', ex:'מִצְוָה'},
   chataf:   {name:'Chataf', hint:'A quick short sound', line:'Two dots next to a nekudah: say that nekudah, very quick. אֲנִי says "a-nee".', ex:'אֲנִי'},
