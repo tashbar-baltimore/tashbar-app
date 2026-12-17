@@ -1,6 +1,6 @@
 # Kindergarten Kriyah (the K path of Hebrew-reading games): great-game score, first look (GDIR, RULES 16)
 
-**Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 06:05 UTC. Never built any of it.
+**Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 03:39 UTC. Never built any of it.
 **Version:** `claude/v2-all` at a7b29809. **How:** a new boy at 1366x768 and 390x844: the path (`/k-kriyah/`), then its first stop, "Mendy's first day" (`play.html?g=u1g0`), tapping as a 5-year-old would. **This is a sample of the first stop only**; the path has many game kinds (feel, sorter, hunt, detective, mistake, mastery, bonus) that a full score must play. Next round GDIR plays one stop of each kind.
 
 | # | Ingredient | Score | Why |
