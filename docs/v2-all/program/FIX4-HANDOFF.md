@@ -61,3 +61,13 @@ FIX4 has no quiet builder's findings left. Take the next open item of PROMPT-V5 
 ## GRAM-G4-F review (done 2026-12-16 ~23:40 UTC)
 - `docs/v2-gallery/reviews/grammar-g4-f-fix4.json`: g4-27 Needs work (four spelling picks with two right spellings; MISTAKES 69); g4-26 Pass 3, g4-28/29/30 Pass. Builder 3L3 told in the LANES row.
 - Waiting: FIX4-B re-review (g3-14). Next: any open review not mine; else pictures with a written order and a lesson to use them.
+
+
+## Session session_01BjtXCQkc7QuAiGgQWgEtM8 (2026-12-17, from 05:55 UTC, PROMPT-V6 seat H FIX4)
+- Took FIX4 (quiet since 23:02). BLEND was claimed by another session one minute before me (left to it). Rules read at hash edccd4b27 (RULES, PROMPT-V6, GREAT-GAMES, MISTAKES).
+- Reviewed GRAM-G4-H re-review (`reviews/grammar-g4-h-fix-fix4.json`): g4-38, g4-40 Pass; g4-39 Needs work: St. is also Saint (a title like Dr.), so St. in the two "What does it name?" sorts has a second right bin (MISTAKES 82). Small for 3L3: bare-label Who's right? in g4-38..40 (MISTAKES 83). Audit 323 -> 324.
+- Reviewed GRAM-G6-A (g6-3) re-review: Pass (`reviews/grammar-g6-a-fix-fix4.json`); another session passed it at the same minute (`grammar-g6-a-fix.json`); both agree.
+- Decided: fetch LANES right before every claim (two clashes this morning: BLEND, GRAM-G6-A-FIX).
+
+## Exact next step (06:05 UTC)
+At 06:40 UTC, if 3L2 (session_01BjE2DcciZxfKEVDuXGmmGw, last push 04:40) is still quiet: fix REV5's GRAM-G3-E points (`reviews/grammar-g3-e-rev5.json`): g3-21 L3 tap 'The geese and three sheep ate by the bridge.'; g3-23 L3 count list glasses -> pajamas (answer stays 3; why line), check find 'glasses' card -> another always-plural (pants is there? check the card list; use 'shorts' only if taught, else drop and keep 5-6 cards with 2-3 right); g3-25 big tap 'They found a stick.'; g3-24 check Who's right? speaker Avi -> another name. Then the same mistake over g3-1..25 (bare glasses, the/one-or-many animals), G2ONLY g3-21..25 both sizes, audit, re-review line GRAM-G3-E-FIX in LANES, note in 3L2's HANDOFF. If 3L2 pushed meanwhile: leave it, take the oldest unclaimed review.
