@@ -743,18 +743,6 @@ function homeGame(){ const T=Game.treasure(K), streak=Game.dayStreak(K.S, today(
    <button class="plain snd" data-go="sound">${Game.Sound.muted?'Sound: off':'Sound: on'}</button></div>`; }
 /* after a checkup: if he already reads whole lands solidly, the grown-up may start him further along the course (never automatic) */
 let lastWasCheck = false;
-const LAND_NEEDS = [['let'], ['let'], ['let'], ['nek'], ['nek'], ['nek'], ['sheva','sheva2','long'], ['chataf','dagesh','endpasach','katan'], ['siddur','phrase','line']];   // by land of the course (2026-12-17 order); the checkup reads every letter and every nekudah, but only samples the rules, so the letter lands need 'let' and the nekudos lands 'nek'
-function skipTarget(){ const C=window.KriahCourse; if(!C) return null; const cur=C.SEQ[C.at(K.S)].u; let u=0;
-  // a step is strong when it is done, or when he read at least 4 of its items and every one he read was right the last time (the checkup itself counts)
-  const strong = st => { if(K.stepDone(st)) return true; const xs = K.BANK.filter(i=>i.step===st), seen = xs.filter(i=>K.S.items[i.id]&&K.S.items[i.id].h.length);
-    return seen.length >= Math.min(4, xs.length) && seen.length >= xs.length*.6 && seen.every(i=>{ const h=K.S.items[i.id].h; return h[h.length-1].ok; }); };
-  while(u<8){ const need = (LAND_NEEDS[u] || LAND_NEEDS[0]).filter(st=>K.BANK.some(i=>i.step===st)); if(!need.length || !need.every(strong)) break; u++; }
-  if(u<=cur) return null; const i = C.SEQ.findIndex(x=>x.u===u); return i<0 ? null : {i, land:C.LANDS[u].name}; }
-function skipOffer(){ if(!lastWasCheck) return ''; lastWasCheck = false; const t = skipTarget(); if(!t) return '';
-  setTimeout(() => { const b = document.getElementById('skipgo'); if(b) b.onclick = () => { const C=window.KriahCourse; K.S.course = K.S.course || {}; K.S.course.at = t.i; save(true);
-    b.closest('.skipbox').innerHTML = `<p>Done. ${name()} starts at <b>${esc(t.land)}</b>.</p>`; }; });
-  return `<div class="skipbox panel" style="margin-top:12px"><p><b>For the grown-up:</b> the checkup shows ${name()} already reads the lands before <b>${esc(t.land)}</b> solidly. Start him there?</p>
-   <button id="skipgo">Start him at ${esc(t.land)}</button></div>`; }
 /* THE ONE SYSTEM, placement (docs/kriah/PROMPT.md B3): the checkup walks the course, lesson by lesson (letters, then nekudos,
    then each rule with 4 words, then the siddur lines); a section stops after 3 misses. He starts at the first lesson with something
    he did not read right; what comes before counts as "read right once" and comes back in his warm-ups until it is solid.
@@ -802,7 +790,7 @@ function reward(r){
     <li>&#9733; ${r.newBest?`New best: <b>${r.bestRun} in a row!</b>`:`Best run today: ${r.bestRun} in a row`}</li>
     ${r.jewels.length?`<li>&#9670; <b>${r.jewels.length} new crown ${r.jewels.length===1?'jewel':'jewels'}:</b> ${r.jewels.slice(0,12).map(id=>`<bdi dir="rtl" class="hx">${esc(K.ITEM[id].show)}</bdi>`).join(' &nbsp; ')}${r.jewels.length>12?` and ${r.jewels.length-12} more`:''}</li>`:''}
     ${r.streak>1?`<li>&#128293; ${r.streak} days in a row</li>`:''}</ul>
-   <p>${crown(R.name)}</p>${nx}${skipOffer()}
+   <p>${crown(R.name)}</p>${nx}
    <div class="row"><button class="gold" data-go="court">Done</button><button data-go="palace">The palace</button><button data-go="map">Gap map</button></div></section>`;
 }
 /* The palace: each new rank opens a new room (2.0 Kingdom art). His own progress only, never other children. */

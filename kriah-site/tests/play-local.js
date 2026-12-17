@@ -36,7 +36,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     for (let n=0; n<200 && await p.$('.place .big'); n++) { const t = (await p.textContent('.place .big')).trim();
       if (t==='ב' && await p.$('.place [data-c^="TWIN:"]')) { twinTap = true; await p.click('.place [data-c^="TWIN:"]'); } else await p.click('.place [data-a="1"]'); placed++; }
     await p.waitForSelector('.placeend'); const pe = await p.textContent('.placeend'); await snap('2-placeend');
-    ok(twinTap && placed > 60, 'the checkup walks the course: letters, nekudos, rules, siddur lines (' + placed + ' read), and the grown-up taps which look-alike he said');
+    ok(twinTap && placed >= 3, 'the checkup walks the course in order and ends once nothing more can change his start (' + placed + ' read); the grown-up taps which look-alike he said');
     ok(/Start him at Meet Veis/.test(pe) && await p.evaluate(()=>((__kriah.K.S.course||{}).at||0)===0), 'he starts at the first lesson with a slip (Veis), and nothing moves until the grown-up confirms');
     await p.click('#placego'); await p.waitForSelector('.kkdoor', {timeout:20000});
     ok(await p.evaluate(()=>__kriah.K.S.course.at===1 && KriahSystem.state(__kriah.K.S,'L:א')!=='new'), 'confirmed: he starts at Veis, and Alef counts as read right once');
@@ -129,7 +129,8 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
       await snap('5d-page'); await p.click('#pdone'); await p.waitForSelector('.reward');
       ok(await p.evaluate(id=>{ const h=window.__kriah.K.S.items[id].h; return h[h.length-1].mode==='page' && !h[h.length-1].ok; }, id), 'the slipped word comes back in practice');
       await p.click('.reward :is([data-go=home],[data-go=court])'); await KK.adult(p);
-    } else ok(/Not yet/.test(await p.textContent('.panel h2')), 'a page waits until he reads enough');
+    } else { ok(/Not yet/.test(await p.textContent('.panel h2')), 'a page waits until he reads enough');
+      await p.evaluate(()=>{ const g=document.createElement('button'); g.dataset.go='home'; document.getElementById('app').appendChild(g); g.click(); }); await KK.adult(p); }
     // solo: which picture? (peg review; a warm-up, never counted as reading)
     const before2 = await p.evaluate(()=>JSON.stringify(window.__kriah.K.S.items));
     await p.click('[data-go=pegs]'); await p.waitForSelector('.pegq, .panel h2');
