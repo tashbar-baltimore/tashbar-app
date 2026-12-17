@@ -113,3 +113,13 @@ HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.
    (already in art/, docs/art-orders/GAMES-SKY-2.md line 1): nothing to bring in. Review the oldest unclaimed queue row.
 2. Then the weakest GREAT-GAMES score first: story 3 -> a shown opening (camera flies over the cut-off villages, the broken old bridge,
    Reb Ezra's voice line, 3 short lines), and a chapter line on the map that moves the story on.
+## Stand-ins (RULES 17, 2026-12-17): drawn in code or not painted for this game, each on order
+| Stand-in | Where | Order |
+|---|---|---|
+| the boy, Reb Ezra, the finale villagers: figures built from capsules and spheres (GAMES-SKY-2 paint and faces on them) | `world.js` person(), pose() | GAMES-SKY-4 items 1-3 |
+| the plank cart (boxes and cylinders) | `world.js` cart | GAMES-SKY-4 item 4 |
+| pines, rocks (shared library models game-pine-2, game-rock-2) | `world.js` landmark(), island() | GAMES-SKY-4 items 5-6 |
+| no story opening shown (read in a card) | `game.js` title | GAMES-SKY-4 items 7-9 |
+| kept, allowed by RULES 17 (3D shapes under painted textures): islands, spires, planks, ropes, the safety net and ladder, market stalls, mill, well | | none needed |
+| still library models, not painted for this game: houses, gate, lanterns, crystal, eagle, snowy peaks | | next kit if the reviewer or GDIR asks; HOS QUESTION: may shared library models painted for the games sprint stay? |
+Order GAMES-SKY-4 sent 2026-12-17 (Gmail thread 1a2820f7b2d07891), `docs/art-orders/GAMES-SKY-4.md`. The game is not done while this list has rows.
