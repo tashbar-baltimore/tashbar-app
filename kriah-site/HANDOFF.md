@@ -912,6 +912,16 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
   - NEXT (SHIP): merge origin/main and FRONT's branch every few hours, re-run the checks after each seat's big step (play-doors and
     play-room are the slow-machine-sensitive ones: run them alone); when the HoS says yes, the one PR from SHIP-PR-DRAFT.md.
 
+- **REVIEW by SHIP (session_01NmKrTiZhkALHxQr35M1Gjr, 19:10 UTC), not written by me:**
+  (a) VOICE 76b6901 (today's new letters in Hebrew on the gold door): printed the door's Hebrew for all 67 lessons from app.js's own
+  lines and read each letter by letter: אָ בָּ (lesson 0), then each new letter alone (ב ... ך ם ן ף ץ ... שׁ שׂ תּ ת), each nekudah on Mem
+  (taught at 16, used from 35): מַ מִ מֶ מֵ מֹ מוֹ מֻ מוּ מְ. All right; no end letter ever carries a nekudah. **FOR VOICE (not an error):**
+  lessons 3, 36, 38, 49, 50, 52-55 (rules) and the gates, siddur and chumash lessons show no Hebrew, so a non-reader sees only English
+  there; e.g. Chataf could show אֲ, the helper Yud a taught beat; your call.
+  (b) ROOMS-ART fit() (41b0a34) and ROOMS-STAGE 6ad4171/d126123 in the painted Fortress: measured the Hebrew a boy sees on every card at rest
+  (scratch copy of play-room): 170 px at 1366, 96 px at 390 (model/stretch 110/70), zoom 1 throughout: nothing shrank. Looked at the meet card
+  at 1366 (Veis/Beis, each under its right name, card on the painted stand, lanterns dim on their hooks). No findings.
+
 **REVIEW for SHIP (session_0131oV4TaditbXGoJGTqMutM):** read HOS-PREVIEW-NOTE.html and SHIP-PR-DRAFT.md: plain and true.
 (1) One-door rule: the chumash steps are live today (Prince needs them). If the one PR goes live before SPINE's Chumash land
 (5b; ITEMS' lists are ready), a boy loses them. Either the PR waits for 5b, or the PR text names where the live chumash steps
