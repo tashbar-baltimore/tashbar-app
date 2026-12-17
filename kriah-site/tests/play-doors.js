@@ -45,6 +45,13 @@ const srv=http.createServer((q,r)=>{ const u=q.url.split('?')[0];
   { const p=await b.newPage({viewport:{width:1366,height:768}}); p.on('pageerror',e=>errs.push('rank: '+e.message)); await p.route(/fonts\.(googleapis|gstatic)/, r=>r.abort());
     await p.addInitScript(()=>sessionStorage.setItem('kk:arrived','1'));
     await p.goto(url); await KK.start(p,'parent'); await KK.named(p,'Moshe'); await KK.passGate(p);
+    // out of the door with a lesson done (WORLD-PLAN 1.5): the people ahead of him stop and turn to him for a moment
+    await p.evaluate(()=>{ KriahGate.close(); KriahGate.courtyard({rank:'', read:'Meet Alef', won:true, line:'Well read!', onGo:()=>{}}); });
+    await p.waitForTimeout(1800);
+    const held=await p.evaluate(()=>__kkw.people.filter(P=>P.hold>0).length);
+    ok(held>=1, 'a lesson done: people near him stop and turn to him ('+held+')');
+    await p.waitForTimeout(3500);
+    ok(await p.evaluate(()=>__kkw.people.every(P=>!(P.hold>0))), 'then they go on their way');
     const n0=await p.evaluate(()=>__kkw.people.length);
     await p.evaluate(()=>{ KriahGate.close(); KriahGate.courtyard({rank:'', read:'Meet Alef', rose:true, line:'Moshe is now a Gatekeeper!', onGo:()=>{}}); });
     await p.waitForTimeout(7000);

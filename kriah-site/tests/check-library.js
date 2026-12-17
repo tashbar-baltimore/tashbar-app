@@ -65,11 +65,14 @@ assert.ok(sh.find(x=>x.b.id==='sukkah').open && !sh.find(x=>x.b.id==='moon').ope
 K.BANK.filter(i=>i.step==='endpasach').slice(0,4).forEach(i=>right(i.id)); sh = Lib.shelf(K);
 assert.ok(sh.find(x=>x.b.id==='moon').open, 'Pasach at the end opens "A happy boy"');
 assert.ok(!sh.find(x=>x.b.id==='adon').open && !sh.find(x=>x.b.id==='shachar').open, 'Adon Olam and the morning brachos wait for whole siddur lines');
-{ /* the one course: a book with a Kometz Katan word opens only after the Kometz Katan lesson (REVIEW 2026-12-17: the Shema book opened one lesson early) */
-  const C = require('../public/course.js'), kat = C.SEQ.findIndex(s=>s.id==='n:katan');
-  Lib.BOOKS.filter(b=>b.lines.some(l=>(l.words||l[0].split(/\s+/)).some(w=>Lib.analyze(w).needs.includes('katan')))).forEach(b=>{
-    const G = C.knownAfter(kat-1), ws = b.lines.flatMap(l=>l.words||l[0].split(/\s+/));
-    const opens = ws.every(w=>Lib.courseReads(C,w,G));
-    if (opens) { fails++; console.log('FAIL', b.id, 'opens before the Kometz Katan lesson'); } }); }
+{ /* THE ONE SYSTEM (REVIEW 2026-12-17): the shelf a boy sees on each course lesson. A book with a Kometz Katan word waits for the Kometz Katan
+     lesson; a siddur book (ה׳, ָיו, whole lines) waits until a Siddur Palace lesson is behind him (the course alone reads ה׳ as a plain Hei). */
+  const C = require('../public/course.js'), kat = C.SEQ.findIndex(s=>s.id==='n:katan'), ph = C.SEQ.findIndex(s=>/^ph:/.test(s.id));
+  const when = id => { for (let at=1; at<=C.SEQ.length; at++) if (Lib.shelfAt(C, at).find(x=>x.b.id===id).open) return at; return -1; };
+  ['brachos','morning','adon','shachar','shema'].forEach(id=>{ const at=when(id); if (!(at > ph)) { fails++; console.log('FAIL', id, 'opens at lesson', at, '(the Siddur Palace starts at', ph+')'); } });
+  Lib.BOOKS.filter(b=>b.L.some(l=>l.words.some(w=>Lib.analyze(w).needs.includes('katan')))).forEach(b=>{ const at=when(b.id), x=at>0&&Lib.shelfAt(C,at).find(x=>x.b.id===b.id);
+    if (x && at <= kat+1 && x.lines.some(l=>l.words.some(w=>Lib.analyze(w).needs.includes('katan')))) { fails++; console.log('FAIL', b.id, 'shows a Kometz Katan word before its lesson'); } });
+  ['kometz1','short','garden','many','sukkah'].forEach(id=>{ const at=when(id); if (!(at > 0 && at <= ph)) { fails++; console.log('FAIL', id, 'opens at', at); } });
+  console.log('  course shelf:', Lib.BOOKS.map(b=>b.id+'@'+when(b.id)).join(' ')); }
 console.log(fails ? `library: ${fails} problem(s)` : `library: OK (${Lib.BOOKS.length} books, ${words} words, every sound spelled back)`);
 process.exit(fails ? 1 : 0);
