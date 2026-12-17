@@ -278,7 +278,7 @@ export function createWorld(THREE, canvas, opts){
   return {canvas: cv,
     ready: Promise.race([Promise.all(waits), new Promise(r=>setTimeout(r,6000))]),
     // he walks up the road to the gate
-    approach(done){ C.pos.set(0,EYE,30); C.look.set(0,3.4,0); walkTo([0,11.5],[0,3.9,0], 6200, done); },
+    approach(done){ const tall=innerWidth<innerHeight; C.pos.set(0,EYE,30); C.look.set(0,3.4,0); walkTo([0,tall?8.2:11.5],[0,tall?5.2:3.9,0], 6200, done); },   // a phone held upright comes closer and looks up: the gate fills the screen, not the sky (FEEL E6)
     // the gate opens; then he walks through into the courtyard
     open(){ gateTo=1; },
     through(done){ walkTo([0,-1.5],[0,3.6,CZ], 4800, () => { mode='court'; if(done) done(); }); },

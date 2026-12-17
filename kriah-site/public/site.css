@@ -406,7 +406,8 @@ body.inkk{overflow:hidden}
  .kkguide{top:56px;bottom:auto;max-width:96vw}.kkgen-wrap{height:27vh}.kkscroll{margin-top:2vh;padding:10px 14px}.kkscroll p{font-size:16px}
  .kkwho{grid-template-columns:repeat(2,1fr)}.kkhelp{white-space:normal;text-align:center;width:92vw;border-radius:16px}
  .kkdock .kkplaque{flex:1 1 42vw}.kkdock .main{flex-basis:90vw}
- .kktop .rank small,.kktop .rank .pips{display:none}.kktop .kkglass{padding:4px 10px;font-size:13px;white-space:nowrap}}
+ .kktop .rank small,.kktop .rank .pips{display:none}.kktop .kkglass{padding:4px 10px;font-size:13px;white-space:nowrap}
+ .kktop{flex-wrap:wrap;row-gap:6px;padding-right:58px}.kktop .rank{flex:none;font-size:12px;padding:2px 8px}.kktop .kkglass{padding:4px 8px;font-size:12px}}   /* his whole rank name, never cut (FEEL E9) */
 @media (prefers-reduced-motion:reduce){.kkstage *,.kkstage *::before,.kkstage *::after{animation:none!important;transition:none!important}.kkrays{display:none}}
 /* audit 2: Yanky beside the boy, the General talking, water, ripples, coins leaning to the finger */
 .kkguide.talk .kkgen.on{animation:kkbreathe 3.8s ease-in-out infinite,kktalk .5s ease-in-out 3}
@@ -613,6 +614,15 @@ body.inkk{overflow:hidden}
 .kkscroll::after{content:"";position:absolute;left:-10px;top:24px;border:11px solid transparent;border-right-color:#fffdf8;border-left:0}
 .kkscroll p{text-align:left;font-size:clamp(16px,1.5vw,21px)}
 .kkguide.court .kkscroll{margin-top:2vh}
+/* the General in the 3D courtyard stands on the floor, never on a column or in the sky (FEEL E5); his words above his head; on a phone, his face in a medallion */
+@media (min-width:761px){.kkguide.court.w3{top:auto;bottom:0;flex-direction:column-reverse;align-items:flex-start;gap:12px;max-width:min(270px,19vw)}
+ .kkguide.court.w3 .kkgen-wrap{height:min(48vh,420px);margin:0}.kkguide.court.w3 .kkscroll{margin:0 0 0 1vw}
+ .kkguide.court.w3 .kkscroll::before{left:30px;top:auto;bottom:-14px;border:13px solid transparent;border-top-color:#e8c878;border-bottom:0}
+ .kkguide.court.w3 .kkscroll::after{left:32px;top:auto;bottom:-10px;border:11px solid transparent;border-top-color:#fffdf8;border-bottom:0}}
+@media (max-width:760px){.kkguide.court.w3{align-items:center;left:3vw}
+ .kkguide.court.w3 .kkgen-wrap{height:64px;width:64px;aspect-ratio:auto;border-radius:50%;overflow:hidden;border:3px solid #e8c878;background:radial-gradient(circle at 50% 30%,#fff8e6,#efcd86);box-shadow:0 4px 12px #0006;margin-right:10px}
+ .kkguide.court.w3 .kkgen{inset:auto;left:50%;top:3px;width:auto;height:330%;transform:translateX(-50%)}
+ .kkguide.court.w3 .kkscroll{margin-top:0}}
 @media (max-width:760px){.kkscroll{max-width:58vw;padding:8px 12px}.kkscroll p{font-size:15px}}
 .qtop{right:84px}
 .qpad{display:block;margin:0 auto;width:clamp(150px,16vw,200px);aspect-ratio:1;min-height:0;border-radius:50%;border:4px solid #e2bf6a;background:radial-gradient(circle at 40% 30%,#fff,#f3e3bb);font-size:clamp(70px,8vw,100px);cursor:pointer;padding:0;transition:transform .12s}
