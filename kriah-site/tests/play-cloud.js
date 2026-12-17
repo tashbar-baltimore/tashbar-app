@@ -22,7 +22,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   await KK.place(P);   // THE ONE SYSTEM placement: all right, then the grown-up starts him at the first lesson
   await P.waitForTimeout(2500);
   await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]', {force:true}); await KK.adult(P); await P.waitForSelector('[data-go=check], [data-go=lesson]');
-  ok(await P.evaluate(()=>Object.keys(window.__kriah.K.S.items).length) >= 10, 'his answers were saved on the server and came back');
+  ok(await P.evaluate(()=>{ const S=window.__kriah.K.S; return Object.keys((S.sys||{}).r||{}).length >= 10 && !!S.course; }), 'his answers were saved on the server and came back (the one record per skill, and his place in the course)');
   await P.click('[data-go=boys]'); await P.waitForSelector('[data-join]'); await P.fill('[data-code]', 'WRONG2'); await P.click('[data-join]');
   await P.waitForFunction(()=>/not found/.test(document.getElementById('err2').textContent)); ok(true, 'a wrong code is refused kindly');
   await P.fill('[data-code]', code); await P.click('[data-join]'); await P.waitForSelector('[data-leave]');
@@ -36,7 +36,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   const les = await R.textContent('.lessonbox');
   ok(/I do/.test(les) && /We do/.test(les) && /You do/.test(les) && /Moshe/.test(les) && /Veis has a floor/.test(les), 'the rebbe gets a ready 5-minute lesson for the group: I do, we do, you do, with each boy\'s turn');
   ok((await R.$$('.lessonbox .pegcard')).length === 2 && (await R.$$('.lessonbox .lcard')).length >= 8, 'the lesson shows both memory pictures and cards to read');
-  await R.click('[data-cboy]'); await KK.adult(R); await R.waitForSelector('[data-go=check]'); ok(true, 'rebbe can practice with him');
+  await R.click('[data-cboy]'); await KK.adult(R); await R.waitForSelector('[data-go=check], [data-go=lesson]'); ok(true, 'rebbe can practice with him');   // his checkup is saved, so: Today's lesson
   // every practice is recorded; recordings carry no name (read here with the emulator's admin key)
   await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]', {force:true}); await KK.adult(P); await P.click('[data-go=lesson]');
   await P.waitForSelector('.qgo.in', {timeout:20000}); let sawDot = false;   // today's lesson (the course), with his voice recorded
@@ -53,7 +53,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   const docs = res.documents || []; ok(docs.length >= 2, docs.length+' recordings saved on the server');
   const keys = [...new Set(docs.flatMap(d=>Object.keys(d.fields)))].sort().join(',');
   ok(keys === 'at,item,mark,ms,path,say,step,type', 'recordings carry no name, account or class ('+keys+')');
-  ok(docs.some(d=>d.fields.mark.stringValue==='STUCK'), 'the adult\'s tap is saved with the recording');
+  ok(docs.some(d=>d.fields.mark.stringValue==='WRONG') && docs.some(d=>d.fields.mark.stringValue==='RIGHT'), 'the adult\'s tap is saved with the recording (Right / Not yet)');   // the course's two taps (the old practice had STUCK)
   const X = await open(); await account(X, 'other@example.com'); ok(!/Moshe/.test(await X.textContent('#app')), 'another parent does not see him');
   // a tutor or the other parent joins with a code the parent makes
   await P.goto(P.url().split('#')[0]); await P.waitForSelector('.kkdock [data-kk=grownups], .kktop [data-kk=grownups]'); await P.click('[data-kk=grownups]', {force:true}); await P.waitForSelector('[data-share]'); await P.click('[data-share]');
@@ -87,4 +87,4 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   await X.click('[data-go=signout]'); await X.waitForSelector('.kkdock [data-kk=signin]'); ok(true, 'sign out goes back to the welcome gate');
   ok(errs.length===0, 'no page errors '+errs.join(' | '));
   await b.close(); srv.close();
-})().catch(e=>{ console.log('FAIL', e.message.split('\n')[0]); process.exit(1); });
+})().catch(e=>{ console.log('FAIL', e.message.split('\n')[0], ((e.stack||'').match(/play-cloud\.js:\d+/)||[''])[0]); process.exit(1); });

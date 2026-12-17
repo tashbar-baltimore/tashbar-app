@@ -788,6 +788,11 @@ body.kkcalm .qcard{transition-duration:.9s}body.kkcalm .qbanner{animation-durati
 .kkscroll .kkear{position:absolute;right:-10px;bottom:-10px;width:30px;height:30px;border-radius:50%;background:#d9b45a radial-gradient(circle at 40% 50%,#fffdf4 0 4px,transparent 5px);box-shadow:0 2px 6px #0004}
 .kkscroll .kkear::before,.kkscroll .kkear::after{content:"";position:absolute;top:50%;left:50%;border:2px solid #fffdf4;border-left:0;border-top-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:translate(-30%,-50%)}
 .kkscroll .kkear::before{width:10px;height:12px}.kkscroll .kkear::after{width:18px;height:20px;transform:translate(-40%,-50%)}
+#kkear{position:fixed;z-index:21;right:14px;bottom:14px;width:54px;height:54px;padding:0;border-radius:50%;border:3px solid #fffdf4;cursor:pointer;background:#d9b45a radial-gradient(circle at 40% 50%,#fffdf4 0 6px,transparent 7px);box-shadow:0 4px 12px #0005}   /* the ear on a screen with no General (VOICE) */
+#kkear[hidden]{display:none}
+body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the ear */
+#kkear::before,#kkear::after{content:"";position:absolute;top:50%;left:50%;border:3px solid #fffdf4;border-left:0;border-top-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:translate(-30%,-50%)}
+#kkear::before{width:16px;height:20px}#kkear::after{width:28px;height:32px;transform:translate(-40%,-50%)}
 .kkplaque .kkshield.onplaque{display:block;margin:0 auto 4px;background-repeat:no-repeat;filter:drop-shadow(0 3px 4px #0005)}
 /* the demonstration hand (Stage.demo): shows a non-reader what to do */
 .kkhand{position:fixed;z-index:60;font-size:44px;line-height:1;pointer-events:auto;opacity:0;transition:left .55s cubic-bezier(.45,0,.25,1),top .55s cubic-bezier(.45,0,.25,1),opacity .3s,transform .15s;filter:drop-shadow(0 0 10px #ffd34d) drop-shadow(0 4px 6px #0006);cursor:pointer}
