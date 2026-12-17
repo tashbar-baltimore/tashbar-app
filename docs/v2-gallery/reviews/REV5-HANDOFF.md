@@ -50,6 +50,6 @@ Session: session_011aBuQqi8SFUjsbP7zi7SZR, took REV5 2026-12-16 20:45 UTC. Built
 
 ## 2026-12-17 22:55 (session_01NmKrTiFS9VaB1h7DrdHx4t took REV5; built nothing in 2.0; rules read at e6051767e)
 - REV3 and REV4 were taken at 22:45-22:55 (GRAM-G6-D-FIX is REV3's). The queue had no other open row, so REV5 took the drafts PROMPT-V6 section 1 lists as waiting only for review: GRAM-G3-Q (g3-56..60, built by 3L).
-- Done 23:25: GRAM-G3-Q reviewed (grammar-g3-q-rev5.json): g3-56 Pass; g3-57..60 Needs work, 0 wrong answers. Audit 382 -> 383 of 392.
+- Done 22:52: GRAM-G3-Q reviewed (grammar-g3-q-rev5.json): g3-56 Pass; g3-57..60 Needs work, 0 wrong answers. Audit 382 -> 383 of 392.
 - whocheck.js: now also counts FACES (a name with no CAST picture shows Dovid's), per level '(faces)' windows and ONE FACE per lesson. It also flags g2-22 and g3-20 (one face right 3 times; both passed earlier): tell their seats (3L, 3L2). MISTAKES 98.
 - Exact next step: fetch; review any LANES row with an empty reviewer or a RE-REVIEW ask (I may re-review GRAM-G3-Q-FIX, GRAM-G5-A-FIX, never anything REV5 built). Else audit.json lessons with no review.
