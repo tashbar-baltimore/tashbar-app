@@ -1,0 +1,42 @@
+{
+ "id": "SNOW-SLOPES-1 (Snowline: slopes for 28 new Word Study levels)",
+ "batch": "SNOW-SLOPES-1",
+ "reviewer": "independent (did not build it): session_019CjfB6guMhk3BUEHtjEAQG, seat REV5",
+ "date": "2026-12-17",
+ "kind": "game",
+ "files": [
+  "v2/app/games/snowline/mk-ws.js, ws-bank.js (commits 489a6f61, c2abe543)",
+  "v2/app/games/half.js",
+  "v2/tests/snowline.js"
+ ],
+ "verdict": "Needs work: 4 wrong answers (3 fits with a second right answer; WS23 built from the old Unit 23 lists)",
+ "scores": {
+  "look": 4,
+  "correctness": 1,
+  "excitement": 4,
+  "fun": 4,
+  "feel": 4
+ },
+ "wrong": [
+  "G5U25 fit 'My _ was close to the real answer.' = estimation; the gate conclusion is also right English ('My conclusion was close to the real answer'). BLOCK it or change the sentence ('I guessed. My _ was close.').",
+  "G5U28 fit 'We took a _ chair to the park.' = collapsible; comfortable is also right. BLOCK, or 'We folded up the _ chair and took it to the park.'",
+  "G1U15 fit 'The jam is in a _.' = jar; car is also right English. BLOCK, or 'Put the jam in a glass _.'",
+  "WS23 (and WS24): ws-bank.js was made before the WS-G2-C fix (2314b84d) and still holds the old Unit 23 items: room in the by-ear sort (moon pile; room is also said with the sound in book: a second right answer, MISTAKES 72), the rhyme boom = room, read items room/boom, and 'The _ ran off with the cash.' with room as a gate; WS24 still has the old sought sentence. Re-run node v2/app/games/snowline/mk-ws.js (I ran it to a scratch copy: it drops those 6 items and adds 2) and commit the new ws-bank.js."
+ ],
+ "checked": [
+  "All 1,317 items of the 28 new levels read by me (WS16-WS25, G5U21-G5U28, G1U5B, 8B, 8C, 9B, G1U11-G1U16): 335 fits (each gate put in the sentence), 339 sort cards (each card against each pile), 91 rhymes (each decoy against the cue), 552 reads (every gate pair through the CMU pronouncing dictionary for a same-sound gate: only for/fur, through the quick unstressed for; the voice says for on its own, so fine; and G5U22 by hand: no homophone partner is ever a gate).",
+  "node v2/tests/snowline.js: 11 ok, 0 FAIL (Level 1, 4, 5 mountains and the bank, 1366 24 gates with 2 misses, 390 5 gates with a miss, mound bump/steer, How to do it over the miss card).",
+  "Looked at the look links from the lesson: WS.G2.U19 at 1366 and 390 (fit and sort gates readable, ask on top, nothing covered), WS.G5.U22, WS.G1.U08B at 390 (opens G1U8B; the LANES text says G1U8B, the code is WS.G1.U08B)."
+ ],
+ "flaws": [
+  "Borderline fits a careful grown-up could call right (BLOCK or tighten the sentence): WS18 'We play in the _.' (port); WS24 'Take a _ and then go on.' (ball); G5U21 'The coach was _ about the cheating.' (forgetful); G5U24 'We felt _ when Zeidy left.' (fearless), 'It was _ to skate on thin ice.' (fearless); G5U25 'After the long hike, we felt _.' (confusion), 'The new boy made a good _.' (correction); G5U26 'We _ some fruit from far away.' (inspect); G5U28 'It is _ to want everything now.' (unbelievable); G1U5B 'Hop is on Abba's _.' (duck); G1U9B 'Abba hit the _.' (tail); G1U12 'We are on the same _.' (leaf), 'I ate a sweet _.' (leaf); G1U13 'The _ floats on the lake.' (coat), 'A bus is on the _.' (boat); G1U16 'I gave a _ for tzedakah.' (cow).",
+  "G1U16 sort pile 'ow' holds cloud and mouse (spelled ou): name the pile by its sound ('/ow/ as in cow') so a Level 1 reader does not take it as letters.",
+  "Known, not this batch: two-gate sorts (WS19, G1 sorts) still break RULES 12; the HANDOFF already plans it."
+ ],
+ "change": [
+  "1. BLOCK or rewrite the three fits with a second right answer (G5U25 estimation, G5U28 collapsible, G1U15 jar).",
+  "2. Re-run mk-ws.js so WS23/WS24 follow the fixed Unit 23/24 lessons, and commit ws-bank.js.",
+  "3. Go down the borderline list (BLOCK is quickest), and rename the G1U16 ow pile."
+ ],
+ "ship_rule": "Not met: correctness 1 (wrong answers)."
+}
