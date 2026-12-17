@@ -237,7 +237,7 @@ export function update(dt) {
       const thr = w.style === 'ledges' ? 0.7 : Math.max(3.2, P.speed * 0.42), wy = w.grp.position.y;
       if (P.lock < 0 && dist < thr && P.fall <= 0) {
         const lane = laneOf(P.x), d = doorAt(w, lane); P.lock = lane; P.lane = lane; R.passN = (R.passN || 0) + 1;
-        if (d && d.right) { d.target = 1.75; w.cleared = true; w.passX = w.style ? null : LANES[lane]; AU.creak(); doorLight.position.set(LANES[lane], wy + 2.0, w.z + WT / 2 + 1.2); doorLight.intensity = w.spec.night ? 40 : 14;
+        if (d && d.right) { d.target = 1.75; w.cleared = true; w.passX = w.style ? null : LANES[lane]; AU.creak(); AU.sfx('sfx-whoosh-2', 0.7); doorLight.position.set(LANES[lane], wy + 2.0, w.z + WT / 2 + 1.2); doorLight.intensity = w.spec.night ? 40 : 14;
           goldBurst(new THREE.Vector3(LANES[lane], wy + (w.style === 'ledges' ? 3.4 : w.style === 'flags' ? 3.2 : 1.6), w.z + WT / 2 + 0.3), w.spec.night ? 1.8 : R.streak >= 4 ? 1.25 : 1);
           if (w.spec.night) { d.blaze = 1; AU.blaze(); } if (w.style === 'flags') { d.wave = 1; AU.chime(); } if (H0.right) H0.right(w, d); }
         else if (w.style === 'ledges') { P.fallKind = 'splash'; P.fall = 2.6; P.fallWall = w; P.sv = P.speed * 0.45; P.vy = Math.min(P.vy, 1.5); P.wet = false; AU.creak();
@@ -249,7 +249,7 @@ export function update(dt) {
       if (!w.cleared && P.z < front + 0.55 && !P.fallKind) P.z = front + 0.55;
     }
     if (P.lock >= 0) { const lw = R.walls.find((q) => Math.abs(q.z - P.z) < 14); if (!lw || P.z < lw.z - WT) P.lock = -1; }
-    if (P.wrongPending) { P.wrongT -= dt; if (P.wrongT <= 0) { const { w: ww, d } = P.wrongPending; P.wrongPending = null; ww.tried = d; P.fall = 1.5; P.fallWall = ww; P.knock = 12; P.speed = 0; P.hitGround = false; shake(0.6); AU.thud(); AU.sand();
+    if (P.wrongPending) { P.wrongT -= dt; if (P.wrongT <= 0) { const { w: ww, d } = P.wrongPending; P.wrongPending = null; ww.tried = d; P.fall = 1.5; P.fallWall = ww; P.knock = 12; P.speed = 0; P.hitGround = false; shake(0.6); AU.thud(); AU.sfx('sfx-thunk', 0.6); AU.sand();
       sandPuff(new THREE.Vector3(LANES[d.lane], 0.5, ww.z + WT / 2 + 0.6), 18, 1.2);
       /* RULES 15: a sandy dead end: sand pours out of the wrong doorway after him */
       const sp = new THREE.Vector3(LANES[d.lane], ww.grp.position.y + DH * 0.45, ww.z + WT / 2 + 0.4); sandPuff(sp, R.reduce ? 10 : 30, 1.7, new THREE.Color(1, 0.84, 0.6)); d.thud = 0.5; } }

@@ -120,3 +120,10 @@ Built grammar lessons still on "Coming soon" (42 at 04:30, minus the 5 mapped in
 4. **CT2 Contractions with Not** (GRAM.L02.20 g2-21; op pick, 3 spellings: isn't / is'nt / isnt). Two-right test: only one spelling is right; won't left out (g2-21 header); can't = cannot (two letters gone: "the missing letters").
 5. **PN2 Which Pronoun?** (GRAM.L02.21 g2-22; op pick: he / it / they for the lit naming part). Two-right test: never "you" as a choice (it can stand for anyone spoken to); never Pita (catalog says his and her); a group of boys: they, one boy: he, a thing or an animal: it.
 Next after these: g2-23 I and me (pick I/me with "cover the other name"), g2-24 my/his/our/their (MISTAKES 64: the sentence must pin the owner, e.g. "Eli and Avi lost ___ ball. It was their ball."), g4-24 their/there/they're, g4-35 to/too/two, g4-27..29 comparing (-er/-est, more/most, better/best).
+
+## 2026-12-17 05:30 UTC: GAME-E3-3 pictures in (3G, session_01BjE2DbHdq1jJrG7tKy1qQ7)
+- All three arrived in the Tashbar Art Inbox and match the order: game-e3-signalman, game-e3-wagon-back, game-e3-engine-back. In art/pics (webp, under 150 KB) and art/originals (PNG under 1.5 MB), stray see-through specks cleaned, catalog rows filled, order marked DONE.
+- In the game (game.js): the boy at the levers is the signalman picture (game-boy model only if it fails to load); `dress()` puts the painted engine at the head of each train (the drawn engine is hidden, its smokestack still gives the steam) and an empty painted wagon on every slot (its own painted rails cut off; the drawn deck hides while the wagon is empty and comes back when a word car couples on, the wagon picture hides then).
+- Looked at 1366 and 390: engines and rows of wagons read clearly, Reb Yona and the travellers in front of them. Not yet looked at: a 4-track line (engine height = 0.95 x track spacing, wagons 0.45 x).
+- Code stand-ins left for RULES 17: none from GAME-E3-3; the word cars are plates on the drawn deck (they carry the words).
+- Next: as above (SW-GDIR-1 review; then changes 7 and 8; then batch 5).

@@ -20,7 +20,7 @@
   var LEVELS = [
     { name: 'Level 1: take them away', n: 3, gen: function (k) { return [I.t, I.t, I.m][k](); } },
     { name: 'Level 2: the − sign', n: 3, gen: function (k) { return [I.m, I.s, I.t][k](); } },
-    { name: 'Level 3: just look', n: 3, gen: function (k) { return [I.s, I.m, I.m][k](); } }
+    { name: 'Level 3: use the − sign', n: 3, gen: function (k) { return [I.s, I.m, I.m][k](); } }
   ];
   var checkSet = function () { return [I.s(), I.t(), I.m(), I.t(), I.s(), I.m()]; };
   var S = [], box = { stars: 1 };

@@ -12,9 +12,11 @@
 ## Done
 - g6-1 (four kinds of sentences; subject and predicate): test 0 fails at 1366 and 390 with misses; looked at as a boy at 1366.
 - g6-2 (fragments and run-ons): test 0 fails at 1366 and 390 with misses.
+- g6-3 (compound subjects, predicates, sentences): test 0 fails at 1366 and 390 with misses.
+- g6-4 (common, proper, collective, compound nouns): test 0 fails at 1366 and 390 with misses.
 
 ## Next (exact)
-1. Build g6-3 (compound subjects, predicates, sentences), g6-4 (common, proper, collective, compound nouns), g6-5 (possessive nouns and appositives), each with its file header (rules, breakers, two-right test) like g6-1.
+1. Build g6-5 (possessive nouns and appositives), each with its file header (rules, breakers, two-right test) like g6-1.
 2. Batch steps (PROMPT-V6 section 4) on g6-1..5, then ask review GRAM-G6-A in LANES.
 
 ## Checks
