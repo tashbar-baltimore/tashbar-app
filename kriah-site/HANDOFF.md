@@ -590,6 +590,10 @@ move to course lessons, PROMPT seat 9), (b) the live chumash steps cword/pasuk (
 ready in course-items.js CHUMASH), (c) tracing (teachPeg in Extra practice; it also opens from the memory-picture shelf, app.js
 ~849, so that is its home), (d) "Read a page" (app.js ~829). Please add them before the Extra practice door goes.
 Also read and found right: pegs.js keyword for every letter (32) and nekudah; brain.js KATAN, PHRASE, LINES.
+REVIEW (course.js KATAN, one line): KATAN knew only כָּל and חָכְמָה, so אָזְנַיִם, קָרְבָּן, חָפְשִׁי, חָדְשִׁי (lesson 55's words)
+counted as lesson-49 words: a slip on them blamed Sheva, not the Kometz Katan, and fix-it showed the Sheva rule (seen at L58,
+"אָזְנַיִם גְּדוֹלוֹת"). KATAN now = the reader's list; check-items fails if they drift apart. Played lessons 55-61 at 390 (LESSONS
+gets the table rows): all pass, 3 stars; siddur model, check and Kometz Katan meet cards look right.
 
 ## PROOF (THE ONE SYSTEM, PROMPT B10), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
 - `tests/sim-system.js` (in tests/run.js, ~6 s): made-up boys walk all 62 lessons the way the app plays them. Its checks do not
