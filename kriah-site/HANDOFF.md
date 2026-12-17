@@ -912,6 +912,19 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
   - NEXT (SHIP): merge origin/main and FRONT's branch every few hours, re-run the checks after each seat's big step (play-doors and
     play-room are the slow-machine-sensitive ones: run them alone); when the HoS says yes, the one PR from SHIP-PR-DRAFT.md.
 
+- **SHIP FOUND + FIXED (2026-12-17 evening): on a signed-in copy THE ONE SYSTEM's record was never saved.** play-cloud.js (Firebase
+  emulators; not on GitHub) had not been run since the one system: run here (firebase-tools in the scratchpad, `www.gstatic.com` now allowed
+  in this environment). Each skill's tries are kept as lists inside a list (`S.sys.r[id] = [[1,1,0,"c"],..]`), and Firestore refuses a list
+  inside a list anywhere, so every save of a signed-in boy failed ("Not saved yet ... will try again", forever): after a reload his record,
+  his checkup and his place were gone. Fix (store.js, smallest change): `pack()` saves any list of lists as `{_j:"<json>"}`, `unpack()` turns
+  it back (any field, now and later; states saved before still open). **New `tests/check-pack.js` (in tests/run.js):** a made-up boy after
+  placement and 40 days of lessons packs with no list inside a list and comes back exactly; it fails without the fix.
+  Also: the grown-up's strip in a lesson shows the glowing microphone while his reading is recorded (the old practice screen showed it; the
+  course had lost it: one-door, no feature lost; quest.js, smallest change). play-cloud now checks the one record and the course's two taps
+  (Right / Not yet; the old STUCK is gone); the rebbe's button for a boy whose checkup is saved is Today's lesson. **play-cloud: all 29 pass.**
+  How to run it: `npm install firebase-tools@13 @firebase/rules-unit-testing firebase` in a scratch folder, then from kriah-site:
+  `NODE_PATH=<scratch>/node_modules:$(npm root -g) <scratch>/node_modules/.bin/firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/play-cloud.js"`.
+  FOR SPINE: the record shape is yours; keep it, store.js handles it. FOR ROOMS-STAGE/SPINE: the microphone line in quest.js play() is SHIP's.
 - **REVIEW by SHIP (session_01NmKrTiZhkALHxQr35M1Gjr, 19:10 UTC), not written by me:**
   (a) VOICE 76b6901 (today's new letters in Hebrew on the gold door): printed the door's Hebrew for all 67 lessons from app.js's own
   lines and read each letter by letter: אָ בָּ (lesson 0), then each new letter alone (ב ... ך ם ן ף ץ ... שׁ שׂ תּ ת), each nekudah on Mem
