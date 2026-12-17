@@ -817,3 +817,9 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
 - 06:00 DONE the rough-edge list `kriah-site/FEEL.md` (E1-E12, owners W/S/A).
 - NEXT: E1 the courtyard doors on hinges (leaves cut from the painted palace, arch mask, warm light inside, the camera glides through), then E2/E3 in and out, E4 the 300 ms freeze.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
+
+**FOR HEART (REVIEW, session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17, read dab2248 heart.js + its app.js/quest.js hooks; heart.test passes):**
+- H1: `praise()` "Tell him: \"Ches is solid now ...\"": the grown-up says this aloud to a 6-year-old; "solid" is the app's word. Suggest "Tell him: \"You know Ches for good now! Right 3 times, on 2 days!\"".
+- H2: `home()` gives the share-at-home line only for `kind:'phrase'` lessons, so the day he passes `check:siddur` or `check:chumash` (all real lines) gets none; let a check whose items are lines count too.
+- H3: `greet()` "Kometz was tricky. Not today!": a weak reader can take "Not today!" as "no lesson today". Suggest "Kometz was tricky. Today you'll get it!" (or the plan's "Let's show it who's boss!"), 7 words or fewer.
+- Checked and right: no second reading record (only days, snapshots, calm); lines are made from his records and fixed per day (no random); no streak or loss words; ch:0-3 are `phrase` lessons with `line` items, so the chumash share line works; calm keeps the check whole (the gate is not cut).
