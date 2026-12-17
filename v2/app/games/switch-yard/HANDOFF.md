@@ -150,3 +150,8 @@ Next after these: g2-23 I and me (pick I/me with "cover the other name"), g2-24 
   - Looked at 390: the whistle bar on the last car of N1 (passed).
 - Tests: story 23 ok 0 FAIL; suspense 23 ok 0 FAIL (2026-12-17 07:20 UTC). REVIEW asked: SW-GDIR-2 (GDIR re-score). Review gate: no new game step until it comes back. Removed a duplicate SW-GDIR-1 row a merge had made.
 - Next (exact), after SW-GDIR-2: fix its points; then the chapter finale line (the last line of each chapter is the "boss": 15 cars, the express engine pulls in at the head of the yard, the whistle race on its last cut even the first time? NO: never a race on a line he is still learning (GREAT-GAMES 2); instead the boss line's last cut is the express itself: the wagons he fills are coupled to the express and it leaves with the families waving); then GDIR change 7 (feel: the next car rolls in while the last leaves, a camera kick on the switch) and 8 (a twist every 3-5 lines: a guest engine driver, a car with two answers to split); then batch 5 lines.
+
+## 2026-12-17 07:45 UTC: SW-GDIR-2 Pass (0 wrong); its 3 story notes fixed
+- q4 is now after Shabbos ("Shabbos is over. The Night Express takes the families back home."), so the chapters run forward; p4 names a family (the Levi family changes trains); p3 is fresh challah going to town before Shabbos. The chapter finale's gold light stays off on q4 (night).
+- Rules read to hash 5ac8fd788 (MISTAKES 87-89: rhyme, letter asks, plurals; none touch the Switch Yard lines).
+- Next (exact): the chapter finale line (see the plan above), then GDIR changes 7 and 8, asking GDIR to re-score after each.

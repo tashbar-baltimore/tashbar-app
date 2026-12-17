@@ -407,9 +407,9 @@
     q4: { text: 'Night run: golden cars, the siding, and the night express at 8 in a row.', streak: 8, done: 'The night express is through!', gold: true, siding: true } };
   /* the story of each chapter (GDIR 1): who is waiting for these trains; Reb Yona says it before every line */
   var STORY = { p1: 'These families packed their Shabbos food. Fill their trains!', p2: 'The market is closing. The shoppers need to get home.',
-    p3: 'Crates of flour for the Shabbos challah must go out today.', p4: 'Here two tracks meet. Read each car with care!',
+    p3: 'Crates of fresh challah must get to town before Shabbos.', p4: 'The Levi family changes trains here. Read each car with care!',
     p5: 'The clock is moving. These are the last trains of the day.', q1: 'Boys from the yeshiva are going home for Shabbos.',
-    q2: 'A family is moving to a new home. Their things must get there before Shabbos.', q4: 'It is Thursday night. The Night Express takes families home early for Shabbos.' };
+    q2: 'A family is moving to a new home. Their things must get there before Shabbos.', q4: 'Shabbos is over. The Night Express takes the families back home.' };
   function goal() { return R ? GOAL[B.level(R.lv).ch] || {} : {}; }
   function sidingOn() { return R && (B.level(R.lv).ch === 'p5' || !!goal().siding); }
   /* ---------- 3. before a line: How to do it (the lesson's steps and one worked car) ---------- */
