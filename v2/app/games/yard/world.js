@@ -265,9 +265,10 @@ export async function createYard(canvas) {
 
   /* ---------- the lift: hook down to a wagon, up, slew to the gate, the stone set ---------- */
   let lift = null, t = 0, last = performance.now(), slowT = 0, hoistSpeed = 1;
-  function liftTo(wi, onDone) {
-    const w = wagons[wi]; if (!w || !w.load) { if (onDone) onDone(); return; }
-    lift = { w, stage: 0, k: 0, onDone };
+  function liftTo(wi, onDone, onLifted) {   /* onLifted: the load is off the wagon (the next order may roll in while the crane swings) */
+    if (lift) { const p = lift; lift = null; if (p.ld) sling.remove(p.ld); if (p.onLifted) p.onLifted(); if (p.onDone) p.onDone(); }   /* a quick boy: the last stone is laid at once */
+    const w = wagons[wi]; if (!w || !w.load) { if (onLifted) onLifted(); if (onDone) onDone(); return; }
+    lift = { w, stage: 0, k: 0, onDone, onLifted };
   }
   function setStone(i, gold) {
     const s = slots[i]; if (!s) return null; const m = box(s.w, s.h, s.d, gold ? capM : stoneM); m.position.set(s.x, s.y + 1.2, 0); gateG.add(m); laid.push({ m, y: s.y, k: 0 }); dust(s.x, s.y + 0.2, -9 + 1, 16); return m;
@@ -305,7 +306,7 @@ export async function createYard(canvas) {
       L.k += dt * sp;
       const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
       if (L.stage === 0) { const e = ease(L.k / 0.8); crn.slewA += (to.a - crn.slewA) * e; crn.arm += (to.arm - crn.arm) * e; crn.drop = 3 + e * 4.6; if (L.k > 0.9) { L.stage = 1; L.k = 0; const ld = w.load; w.g.userData.cargo.remove(ld); w.load = null; ld.position.set(-0.6 * ld.scale.x * (ld.userData.w || 1) / 1.2, -1.15, 0); sling.add(ld); L.ld = ld; dust(wp.x, 0.9, wp.z, 10); } }
-      else if (L.stage === 1) { const e = ease(L.k / 0.7); crn.drop = 7.6 - e * 5.4; if (L.k > 0.75) { L.stage = 2; L.k = 0; L.a0 = crn.slewA; L.r0 = crn.arm; } }
+      else if (L.stage === 1) { const e = ease(L.k / 0.7); crn.drop = 7.6 - e * 5.4; if (L.k > 0.75) { L.stage = 2; L.k = 0; L.a0 = crn.slewA; L.r0 = crn.arm; if (L.onLifted) { const f = L.onLifted; L.onLifted = null; f(); } } }
       else if (L.stage === 2) { const e = ease(L.k / 0.9); crn.slewA = L.a0 + (gate.a - L.a0) * e; crn.arm = L.r0 + (gate.arm - L.r0) * e; if (L.k > 0.95) { L.stage = 3; L.k = 0; } }
       else if (L.stage === 3) { const e = ease(L.k / 0.5); crn.drop = 2.2 + e * 1.2; if (L.k > 0.55) { sling.remove(L.ld); const done = L.onDone; lift = null; if (done) done(); } }
       wheel.rotation.z += dt * 3 * sp;
@@ -321,12 +322,12 @@ export async function createYard(canvas) {
     stepPool(DU, dt, 0.4); stepPool(GL, dt, 5);
     /* camera eases to its shot */
     cam.pos.lerp(cam.tp, Math.min(1, raw * 2)); cam.look.lerp(cam.tl, Math.min(1, raw * 2.4));
-    camera.position.copy(cam.pos); camera.lookAt(cam.look); sky.position.copy(camera.position);
+    camera.position.copy(cam.pos); if (kick > 0) { kick = Math.max(0, kick - raw); const a = kick * 0.5; camera.position.x += Math.sin(t * 70) * a * 0.12; camera.position.y += Math.cos(t * 55) * a * 0.1; } camera.lookAt(cam.look); sky.position.copy(camera.position);
     renderer.render(scene, camera);
     if (dt > 1 / 22) slowT += dt; else slowT = Math.max(0, slowT - dt * 0.5);
     if (slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); if (pr <= 0.9) renderer.shadowMap.enabled = false; resize(); slowT = 0; }
   }
-  let cheer = 0, talk = 0, SFX_FALL = () => {};
+  let cheer = 0, talk = 0, kick = 0, SFX_FALL = () => {};
   requestAnimationFrame(loop);
 
   const proj = new THREE.Vector3();
@@ -334,7 +335,7 @@ export async function createYard(canvas) {
     shot, wagonsIn, setLoad, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
     stones() { return laid.length; },
     lay(gold) { const i = laid.length; if (i >= slots.length) return; const m = setStone(i, gold); const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
-    cheer() { cheer = 1.4; }, talk() { talk = 2.2; },
+    cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, kick(k) { kick = k || 0.35; },   /* a small camera kick when a stone lands (GREAT-GAMES 5) */
     upgrades(u) { awning.visible = !!u.awning; lanterns.forEach(l => l.visible = !!u.lanterns); hoistSpeed = u.fast ? 1.6 : 1; capM.color.set(u.gold ? 0xffd66b : 0xffe9a8); },
     /* where a wagon is on the screen (taps, sparks, coins) */
     screenOf(i) { const w = wagons[i]; if (!w) return null; w.g.getWorldPosition(proj); proj.y += 1.6; proj.project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (proj.x + 1) / 2 * r.width, y: r.top + (1 - proj.y) / 2 * r.height }; },
