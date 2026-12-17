@@ -43,7 +43,7 @@
     lights for each letter he now knows for good. Out the door: the courtyard cheers him.
 12. **Finish a land** (for a fast try, use the strong reader from 8). *Should:* the land's gate check; when passed, the room
     shines in full and a new rank ceremony plays (it can be skipped with one tap).
-13. **Next day / the warm-up.** Come back the next day. *Should:* "Welcome back"; the lesson opens with a few things he already
+13. **Next day / the warm-up.** Come back the next day. *Should:* the General greets him from his own record: "Welcome back!", or, if something slipped yesterday, its name ("Ches was tricky. Today you'll get it!"); the lesson opens with a few things he already
     knows (a win in the first minute); what he slipped on comes back in his warm-up.
 14. **The Warm-up Garden.** *Should:* Catch the letter, Build the word, Which picture?, Trace it, the one-minute race, each using
     only letters he was taught; a game he is not ready for looks locked ("Not yet"). Games never count as reading.
