@@ -82,3 +82,4 @@
 - 17:20 DASH-GDIR-1-FIX2 re-review: Pass (midbar-dash-gdir-1-fix2-rev3.json). Lesson: always build 2.0 fresh before a look (a stale dist showed the old pill). Play script: scratchpad case/dash.js. Next: SNOW-GDIR-1-FIX if still open, else the oldest open queue row I did not build.
 - 17:45 SNOW-GDIR-1-FIX re-review: Pass (snowline-gdir-1-fix-rev3.json). Script: scratchpad case/snow.js. Next: CASE-MOVE if still open, else the oldest open queue row I did not build.
 - GRAM-G2-F done 2026-12-17 18:30 (grammar-g2-f-rev3.json, Pass, all 4s; audit 350 of 350). Told 3L the must-fix: Who's right? names with no cast picture all show Dovid's face (g2-26, 27, 29, 30; also g3-24, g4-6..30 for 3L2/3L3). Next: the oldest open queue row I did not build (scan LANES rows after line 56 with c[5] empty).
+- 19:20: no review rows open. Added SHARED FACE to whocheck.js (31 grammar lessons); told 3L, 3L2, 3L3 in LANES. Next: re-check the queue; re-review any fix the same day.
