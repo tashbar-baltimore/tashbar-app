@@ -45,7 +45,7 @@ GRU({
     P(WT, '', ['A drone in the fog', 'A Drone in the Fog', 'A Drone In The Fog'], 1, 'Big words get capitals, small words stay small: <b>A Drone in the Fog</b>.', { hint: 'In and the are small words.' }),
     T('lost on ridge trail', ['lost', 'ridge', 'trail'], TC, 'First and big words: <b>Lost on Ridge Trail</b>.', { hint: 'On is a small word.' }),
     P('Which word stays small?', '<b>Scout Finds a Cap</b>', ['Finds', 'a', 'Cap'], 1, '<b>a</b> is a small word inside the title.'),
-    W('Who is right?', '<b>Which title is right?</b>', ['Yehuda', 'A Night on the Ledge'], ['Dovid', 'A Night On The Ledge'], 0, 'On and the stay small: <b>A Night on the Ledge</b>.', { c: ['Avrumi', 'a night on the ledge'], pay: 'Yehuda got it!' })
+    W('Who is right?', '<b>Which title is right?</b>', ['Yehuda', 'A Night on the Ledge<br>On and the are small words.'], ['Dovid', 'A Night On The Ledge<br>Every word gets a capital.'], 0, 'On and the stay small: <b>A Night on the Ledge</b>. Not every word gets a capital, and a title is not all small.', { c: ['Avrumi', 'a night on the ledge<br>A title needs no capitals.'], pay: 'Yehuda got it!' })
   ],
   levels: ['Level 1: which title is right?', 'Level 2: tap the capitals', 'Level 3: build the title'],
   L1: [
@@ -99,7 +99,7 @@ GRU({
     P('Which word stays small?', '<b>The Boys of Bunk Daled</b>', ['Boys', 'of', 'Bunk'], 1, '<b>of</b> is a small word inside the title.'),
     B('The White Stone Arrow', BT, 'Every word here is big.', ['white'], { show: S('the white stone arrow') }),
     B('Rain on the Mountain', BT, 'On and the stay small.', ['On'], { show: S('rain on the mountain') }),
-    W('Who is right?', '<b>Which title is right?</b>', ['Dovid', 'Home For Shabbos'], ['Yehuda', 'Home for Shabbos'], 1, 'For stays small: <b>Home for Shabbos</b>.', { c: ['Binyamin', 'home for Shabbos'] }),
+    W('Who is right?', '<b>Which title is right?</b>', ['Dovid', 'Home For Shabbos<br>For is a big word.'], ['Yehuda', 'Home for Shabbos<br>For is a small word.'], 1, 'For stays small: <b>Home for Shabbos</b>. The first word, Home, still gets a capital.', { c: ['Binyamin', 'home for Shabbos<br>Only names get capitals.'] }),
     P(WT, '', ['A Dog Named Scout', 'A dog named Scout', 'a Dog Named Scout'], 0, '<b>A Dog Named Scout</b>.'),
     T('the ranger and the dog', ['ranger', 'dog'], 'Tap the 2 big words after the first.', 'Big words: <b>Ranger, Dog</b>.'),
     B('A Map of Ridge Trail', BT, 'A is first; of stays small.', ['Of'], { show: S('a map of ridge trail') })

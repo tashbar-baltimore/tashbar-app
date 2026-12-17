@@ -47,7 +47,7 @@ GRU({
     P(SW, '<b>Doctor</b>', ['dr.', 'Dr.', 'Do'], 1, 'A capital and a period: <b>Dr.</b>', { hint: 'A capital, then a period.' }),
     P('What does Ave. stand for?', '', ['Avenue', 'Avrumi', 'Away'], 0, '<b>Ave.</b> is Avenue.'),
     So('What does it name?', ['a person', 'a street', 'a day or month'], [['Mr.', 0], ['Ave.', 1], ['Rd.', 1], ['Fri.', 2], ['Oct.', 2], ['Wed.', 2]], 'A person: <b>Mr.</b> Streets: <b>Ave., Rd.</b> Days and months: <b>Fri., Oct., Wed.</b>'),
-    W('Who is right?', '<b>Which is the short way to write Wednesday?</b>', ['Yehuda', 'Wed.'], ['Dovid', 'wed.'], 0, 'A capital and a period: <b>Wed.</b>', { c: ['Avrumi', 'Wed'], pay: 'Yehuda got it!' })
+    W('Who is right?', '<b>Which is the short way to write Wednesday?</b>', ['Yehuda', 'Wed.<br>A capital and a period.'], ['Dovid', 'wed.<br>A short form needs no capital.'], 0, 'A capital and a period: <b>Wed.</b> A day\'s short form keeps its capital and ends with a period.', { c: ['Avrumi', 'Wed<br>It needs no period.'], pay: 'Yehuda got it!' })
   ],
   levels: ['Level 1: the short way', 'Level 2: what does it stand for?', 'Level 3: write it right'],
   L1: [
@@ -101,7 +101,7 @@ GRU({
     So('What does it name?', ['a person', 'a street', 'a day or month'], [['Mr.', 0], ['Rd.', 1], ['Jan.', 2]], 'A person: <b>Mr.</b> A street: <b>Rd.</b> A month: <b>Jan.</b>'),
     B('Mr. Gold came on Fri. to camp.', BA, 'Mister is <b>Mr.</b>, Friday is <b>Fri.</b>', ['fri'], { show: S('Mister Gold came on Friday to camp.') }),
     P(WR, '', ['We live on Elm st.', 'We live on Elm St.', 'We live on elm St.'], 1, 'Elm is a name; Street is <b>St.</b>'),
-    W('Who is right?', '<b>Which is the short way to write October?</b>', ['Dovid', 'oct.'], ['Yehuda', 'Oct'], 2, 'A capital and a period: <b>Oct.</b>', { c: ['Avrumi', 'Oct.'] }),
+    W('Who is right?', '<b>Which is the short way to write October?</b>', ['Dovid', 'oct.<br>A short form needs no capital.'], ['Yehuda', 'Oct<br>It needs no period.'], 2, 'A capital and a period: <b>Oct.</b> A month keeps its capital, and a short form ends with a period.', { c: ['Avrumi', 'Oct.<br>A capital and a period.'] }),
     B('Dr. Katz has a dog.', BA, 'Doctor is <b>Dr.</b>', [','], { show: S('Doctor Katz has a dog.') }),
     P(WR, '', ['The trip ends on sun. at noon.', 'The trip ends on Sun at noon.', 'The trip ends on Sun. at noon.'], 2, 'Sunday is <b>Sun.</b>'),
     P('What does Dec. stand for?', '', ['December', 'Deck', 'Dear'], 0, '<b>Dec.</b> is December.')
