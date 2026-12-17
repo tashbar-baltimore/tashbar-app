@@ -91,7 +91,26 @@ function title() {
     guide(first ? ['Pinewood Hollow is snowed in, a week before Chanukah.', 'Ski the right gates. Every right gate plants a pole, and the sleds follow your line.'] : ['Welcome back, skier!', 'The sleds are waiting for your line.']) +
     '<img class="sl-sled" src="/pics/snow-sled.webp" alt="the supply sled">' + go(first ? 'Start' : 'To the mountain') + '</div>';
   S.speak(first ? 'Pinewood Hollow is snowed in, a week before Chanukah. Ski the right gates. Every right gate plants a pole, and the sleds follow your line.' : 'Welcome back, skier! The sleds are waiting for your line.');
-  $('#go').onclick = () => { P.seen = true; save(); first ? start(nextLevel().id) : map(); };
+  $('#go').onclick = () => { P.seen = true; save(); first ? story(() => start(nextLevel().id)) : map(); };
+}
+/* GDIR change 2 (reviews/snowline-great.md): the story SHOWN in three painted scenes (GKIT.opening), not read off a card */
+const NOSSON = { pic: '/pics/snow-nosson.webp', alt: 'Reb Nosson, the patrol chief', side: 'left', h: 58 };
+const SLED = { pic: '/pics/snow-sled.webp', alt: 'the supply sled and its horses', side: 'right', h: 34 };
+const SKIER = { pic: '/pics/snow-skier-back.webp', alt: 'you, the skier', side: 'right', h: 46 };
+function story(then) {
+  if (!window.GKIT || !GKIT.opening) return then();
+  S.speak(''); ui.innerHTML = '';
+  GKIT.opening({ title: 'Snowline',
+    scenes: [
+      { bg: '/pics/snow-village-dusk.webp', alt: 'Pinewood Hollow at dusk, deep in snow', line: 'Pinewood Hollow is snowed in, a week before Chanukah.' },
+      { bg: '/pics/snow-map-mountain.webp', alt: 'the mountain road, buried in snow', line: 'The supply sleds cannot find the road down the mountain.', who: [SLED], focus: { x: 50, y: 92, zoom: 1.1 } },
+      { bg: '/pics/snow-village-dusk.webp', alt: 'the slope above the village', line: 'Reb Nosson says: ski the right gates. The sleds will follow!', who: [NOSSON, SKIER], focus: { x: 40, y: 78, zoom: 1.5 }, ground: 4 }],
+    onDone: then });
+}
+/* the end of a marked slope or a won race SHOWN (GKIT.payoff): the village, Reb Nosson and the sled cheer; then the run card */
+function payoff(stars, line, then) {
+  if (!window.GKIT || !GKIT.payoff) return then();
+  GKIT.payoff({ bg: '/pics/snow-village-dusk.webp', alt: 'Pinewood Hollow, its windows lit', who: [NOSSON, SLED], line: line, stars: stars, go: 'Next', jingle: 'game-jingle-summit', onDone: then });
 }
 
 /* ---------- 2. the mountain (the trail map) ---------- */
@@ -337,18 +356,23 @@ function finish() {
       (CHALLENGE[r.ch] ? '<p class="sl-chal' + (r.chDone ? ' done' : '') + '">' + (r.chDone ? '✓ Slope challenge done: ' : 'Slope challenge, next time: ') + esc(CHALLENGE[r.ch][0]) + '</p>' : '');
     say = pass ? 'Slope marked! The sleds can follow your line.' : 'Good run! Get ' + PASS + ' right to mark it. Ski it again!';
   }
-  save(); K.sound(win ? (r.race ? 'game-jingle-summit' : 'game-jingle-chapter') : 'game-sfx-soft-miss', 0.6);   /* the end of a run: a fanfare when the slope is marked or the race won */
+  save();
+  const card = () => endCard(r, html, say, win);
+  if (win) { ui.innerHTML = ''; payoff(r.race ? 3 : (P.lv[r.lv] || {}).stars || 2, r.race ? 'You won the race! The sleds are on their way.' : 'Slope marked! The sleds can follow your line.', card); }
+  else { K.sound('game-sfx-soft-miss', 0.6); card(); }
+}
+function endCard(r, html, say, win) {
   if (FROM && !r.race) {   /* opened by a lesson (games/half.js): the gold button takes him back to the lesson's Done and stars */
     ui.innerHTML = '<div class="sl-end"><div class="sl-endcard">' + html + (win ? '<div class="sl-sledrun"><img src="/pics/snow-sled.webp" alt="the supply sled climbing your line"></div>' : '') +
       '<div class="sl-endbtns">' + go('Back to the lesson') + '<button class="sl-plain" id="again">' + (win ? 'Ski on' : 'Ski it again') + '</button></div></div></div>';
-    S.speak(say);
+    if (!win) S.speak(say);   /* a win already said its line in the payoff */
     $('#go').onclick = backToLesson;
     $('#again').onclick = () => win ? start((nextLevel() || B.level(r.lv)).id) : start(r.lv);
     return;
   }
   ui.innerHTML = '<div class="sl-end"><div class="sl-endcard">' + html + (win ? '<div class="sl-sledrun"><img src="/pics/snow-sled.webp" alt="the supply sled climbing your line"></div>' : '') +
     '<div class="sl-endbtns">' + go(win ? 'Next' : 'Ski it again') + '<button class="sl-plain" id="tomap">The mountain</button></div></div></div>';
-  S.speak(say);
+  if (!win) S.speak(say);   /* a win already said its line in the payoff */
   $('#go').onclick = () => { if (!win) return r.race ? start(r.ch, true) : start(r.lv); const c = chOf((nextLevel() || {}).ch); return passedIn(c.id) && !P.races[c.id] ? map() : start(nextLevel().id); };
   $('#tomap').onclick = map;
 }
