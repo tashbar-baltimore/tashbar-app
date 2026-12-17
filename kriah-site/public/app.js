@@ -832,16 +832,17 @@ function reward(r){
 }
 /* The palace: each new rank opens a new room (2.0 Kingdom art). His own progress only, never other children. */
 const ROOMS = [
-  {id:'treasury', rank:0, name:'The Treasury',  pic:'ycw-k-vault',     what:'Your crown jewels'},
-  {id:'library',  rank:1, name:'The Library',   pic:'ycw-k-library',   what:'Memory pictures. Trace a letter'},
-  {id:'trophies', rank:2, name:'The Trophy Hall', pic:'ycw-k-trophies', what:'Your best records'},
-  {id:'study',    rank:3, name:'The Study Hall', pic:'ycw-k-hall',     what:'The road to Kriyah master'},
-  {id:'light',    rank:4, name:'The Hall of Light', pic:'ycw-k-gate-hall', one:true, what:'The reading rules you know'},
-  {id:'summit',   rank:5, name:'The Summit',    pic:'ycw-k-summit',    what:'The crown of the Prince'}];
+  {id:'treasury', rank:0, name:'The Treasury',  pic:'ycw-k-vault',     what:'Your crown jewels', say:'Your treasure! Every letter you know shines.'},
+  {id:'library',  rank:1, name:'The Library',   pic:'ycw-k-library',   what:'Memory pictures. Trace a letter', say:'Your library! Tap a picture to see it big.'},
+  {id:'trophies', rank:2, name:'The Trophy Hall', pic:'ycw-k-trophies', what:'Your best records', say:'Your trophies! Can you beat them?'},
+  {id:'study',    rank:3, name:'The Study Hall', pic:'ycw-k-hall',     what:'The road to Kriyah master', say:'Your road! Every land you finish lights up.'},
+  {id:'light',    rank:4, name:'The Hall of Light', pic:'ycw-k-gate-hall', one:true, what:'The reading rules you know', say:'The rules you know shine gold!'},
+  {id:'summit',   rank:5, name:'The Summit',    pic:'ycw-k-summit',    what:'The crown of the Prince', say:'The top! The whole kingdom is proud of you!'}];
 const roomPic = (r, part) => r.one ? `art/${r.pic}.webp` : `art/${r.pic}-${part||2}.webp`;
 let roomBack='palace';   // a room opened from its courtyard door goes back to the courtyard; from the palace, to the palace (REVIEW)
 function palace(){ roomBack='palace';
   const R=rankOf(K); Stage.on(); document.body.classList.add('inpalace'); if(scrollY>0) scrollTo(0,0);
+  if(window.KKSay) KKSay.speak('Your palace! A new room opens with each rank.');   // a boy who cannot read hears where he is (VOICE, WORLD-PLAN 8)
   app.innerHTML=`<section class="palace"><div class="phead"><h2>${name()}'s palace</h2><p>${crown(R.name)} Each new rank opens a new room.</p></div>
    <div class="rooms">${ROOMS.map(r=>{ const open=R.i>=r.rank;
      return `<button class="room ${open?'open':'locked'}" data-room="${r.id}"><img src="${roomPic(r)}" alt="" loading="lazy"><span class="rname">${esc(r.name)}</span>
@@ -853,6 +854,7 @@ function palace(){ roomBack='palace';
     room(r); }); }
 function room(r){
   Stage.on(); document.body.classList.add('inpalace'); Game.Sound.play('sfx-chest', .6); if(scrollY>0) scrollTo(0,0);
+  if(window.KKSay && r.say) KKSay.speak(r.say);   // a boy who cannot read hears where he is (VOICE, WORLD-PLAN 8)
   const bg = r.one ? `<img src="${roomPic(r)}" alt="">` : [1,2,3].map(n=>`<img src="${roomPic(r,n)}" alt="">`).join('');
   let body='';
   if(r.id==='treasury') body=treasureTiles();

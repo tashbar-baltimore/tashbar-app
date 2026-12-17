@@ -54,6 +54,11 @@ const NAMES=/\b(Alef|Beis|Veis|Gimmel|Daled|Hei|Vov|Zayin|Ches|Tes|Yud|Kaf|Chaf|
     await p.goto(url); await p.waitForSelector('[data-boy], .kkname, .kkdoor',{timeout:20000}); if(await p.$('[data-boy]')) await p.click('[data-boy]',{force:true}); await KK.passGate(p); await KK.garden(p,'catch'); await p.waitForSelector('.crownbox');
     ok(await p.waitForSelector('.kkhand.on',{timeout:4000}).then(()=>true,()=>false), `${W}: Catch the letter opens with the hand that shows what to catch`);
     await p.waitForTimeout(3500); ok((await p.$$('.orb')).length>0, `${W}: then the game starts`);
+    // walking into the Treasury and into My palace, he hears where he is (VOICE: they were all words)
+    for(const [d,re] of [['treasury',/^Your treasure!/],['map',/^Your palace!/]]){
+      await p.goto(url); await p.waitForSelector('[data-boy], .kkname, .kkdoor',{timeout:20000}); if(await p.$('[data-boy]')) await p.click('[data-boy]',{force:true}); await KK.passGate(p); await p.waitForTimeout(2500);
+      await p.click(W>1000?`.kkdoor[data-door=${d}]`:`.kkdock [data-door=${d}]`,{force:true}); await p.waitForSelector(d==='map'?'.palace':'.roomview',{timeout:20000}); await p.waitForTimeout(300);
+      const t=await p.evaluate(()=>KKSay.last()); ok(re.test(t), `${W}: walking into the ${d==='map'?'palace':d} he hears where he is (${t})`); }
     // "Who is reading today?": he finds himself by his shield
     await p.evaluate(async()=>{ const K=__kriah.K; KriahHeart.setShield(K.S,'lion'); const bs=await __kriah.Store.boys(); await __kriah.Store.putSummary(bs[0].id, __kriah.summaryOf()); await __kriah.Store.putState(bs[0].id, K.S); });
     await p.goto(url); await p.waitForSelector('[data-boy]',{timeout:20000});

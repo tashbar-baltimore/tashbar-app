@@ -27,6 +27,13 @@ Record the words exactly. A line written with `{...}` is recorded in parts (the 
 | garden | Warm up your eyes and ears! These games are just for you. |
 | court-first | Your first lesson is ready. Today you start reading! |
 | not-yet | Not yet! Your lessons open it. |
+| palace | Your palace! A new room opens with each rank. |
+| room-treasury | Your treasure! Every letter you know shines. |
+| room-library | Your library! Tap a picture to see it big. |
+| room-trophies | Your trophies! Can you beat them? |
+| room-study | Your road! Every land you finish lights up. |
+| room-light | The rules you know shine gold! |
+| room-summit | The top! The whole kingdom is proud of you! |
 
 ### In a lesson (`quest.js`)
 | id | Words |
