@@ -85,6 +85,11 @@ module.exports = async function (browser) {
       if (keyOnPage) out.fails.push('Case ' + tag + ': the item on the page holds its key');
       if (twice) out.fails.push('Case ' + tag + ': the same document came twice in one run');
       if (small) out.fails.push('Case ' + tag + ': a tap target under 64px: ' + small);
+      /* GDIR change 2: the street has its music (a library loop, not made-up tones), and it opens up as lanterns light */
+      if (lv === 'M1') { const sd = await pg.evaluate(() => window.__case.snd ? window.__case.snd() : null);
+        if (!sd || sd.want !== 'mus-silly-think' && sd.want !== 'mus-rock-think' && sd.want !== null) out.fails.push('Case ' + tag + ': no street music asked (' + JSON.stringify(sd) + ')');
+        else if (!sd.loaded.includes('mus-silly-think') || !sd.loaded.includes('sfx-thunk')) out.fails.push('Case ' + tag + ': library sounds did not load: ' + JSON.stringify(sd.loaded));
+        else out.oks.push('Case ' + tag + ': library music and sounds load (' + sd.loaded.length + ')'); }
       if (miss.length && !sawWhy) out.fails.push('Case ' + tag + ': How to do it after a miss has no full card with "Remember"');
       if (docs >= 30) {
         await pg.waitForSelector('.cf-endcard', { timeout: 60000 }).catch(() => {});
