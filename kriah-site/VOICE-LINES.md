@@ -58,6 +58,7 @@ Record the words exactly. A line written with `{...}` is recorded in parts (the 
 - The memory-picture lines ("Name. Thing. sound!", `pegs.js`) with "Say it 3 times!".
 - "Listen: {sound}!", "Quiet letter! Just: {sound}!", the look-alike lines, and "{letter}: yours for good!" / "read it to light it!" / "coming soon!" in the rooms.
 - The lesson titles with letter names ("Meet Alef, Beis and Kometz").
+- A picture word's meaning when it is a Hebrew word (`quest.js` says the meaning aloud when its picture shows): the mon in the midbar, challah, matzah, Abba, Zaidy, the bimah, a sefer, Shabbos, Pesach, Torah, a shofar, a sukkah, Purim, the midbar, Chanukah, tefillah. Any line with a Hebrew word in English letters (`HEBW` in `say.js`) waits for its recording; only "Kriyah" in the welcome is left out, so the machine says "Welcome to the Kingdom!".
 
 ### Lines made from his own record (`heart.js`); record the fixed parts, the parts in braces are filled in
 | id | Words |

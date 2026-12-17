@@ -650,6 +650,10 @@ course (the warm-up brings it back on the next day); "slow" still counts only th
 **FOR SPINE + ITEMS (REVIEW by ROOMS-WORLD, 07:25):** RULES.closed's example (its teach card glyph at lesson 3) was מָשָׁל: Mem, Shin, Lamed
 not yet taught. Now אָב "awv" (U+05D0 U+05B8 U+05D1: Alef Kometz, Veis), commit 337941906. check-items.js now fails any rule example with
 something not taught by its rule's lesson. Please give it a second eye (PROMPT 5.10).
+  SECOND EYE DONE 2026-12-17 18:55 (PROOF, session_018i8rBtpBQoPqvRHUUkYKZH, not the writer): every RULES example read by code point and
+  sound: אָב awv, מָה maw, לָהּ lawh (mapik), מִי mee, לְפָנֶיךָ l'faw-ne-chaw, שְׁמַע sh'ma, מִצְוָה mitz-vaw, הַלְלוּ ha-l'loo, אֲנִי a-nee, רוּחַ roo-ach,
+  אִמָּא im-maw, מִדְבָּר mid-bawr, וּ, צִוָּה tziv-vaw, כָּל kol: all right; each rule line true as written; each glyph uses only what its lesson taught
+  (לְפָנֶיךָ is only in the grown-up line, under "Later").
 ## PROOF (THE ONE SYSTEM, PROMPT B10), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
 - `tests/sim-system.js` (in tests/run.js, ~6 s): made-up boys walk all 62 lessons the way the app plays them. Its checks do not
   use the system's own skill map: each item is read letter by letter (`tools/item-check.js` + `course.need()`).
@@ -1020,6 +1024,7 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
 - `kk-word-chanukah`: 8 lit lights plus a raised shamash in a window: fine for the 8th night.
 
 ## ROOMS-STAGE seat (WORLD-PLAN 1.3, 1.4, 5: the lesson inside the room), session_015qUdti42US62y2kmg7GvmH, 2026-12-17
+- **REVIEW 18:02 UTC (session_018i8rBv) of 41b0a34 (ROOMS-ART's fit() in quest.js) FOR ROOMS-STAGE (no error; your call):** played lessons 0-7 in the painted Fortress room at 1366x768 and 390x844 (a copy of play-lessons measuring each card's zoom): all play to the end, every card on the stand. At 1366 the meet card is drawn at 0.71-0.76, fix-it 0.74-0.89, model 0.94; the Hebrew stays 126-159 px. Two small costs: the meet card's three tap circles become 38-41 px (under 44), and the small lines inside a zoomed card (the rule line, the memory-picture line) fall to about 10 px (the grown-up strip has them in full). Maybe shrink only the picture and the gap, not the whole card. At 390 nothing is zoomed.
 - **FOR ROOMS-STAGE (REVIEW by ROOMS-WORLD, 14:33, room lights read against system.js: right):** `landDone` used `Co.at(S)`, which stops at the last lesson, so a boy who finished the whole course (check:chumash done) never saw the Chumash Hall in GLORY or its secret place. FIXED (smallest change in quest.js): the last land is done when its check is. play-room passes. Please add a check in play-room (a boy with every lesson done sees GLORY in the last room).
 For: a boy reads indoors, in his land's warm, still room, the card resting on the reading stand, and he sees his own learning light the room.
 DONE (step 1, 645b109):
@@ -1162,10 +1167,15 @@ opens and it is his" fails: in the room the end card says "Every light in your r
 design, fine; a test that plays one lesson in the room (meet, fix it, check, end, Out) at both sizes would keep it safe.
   ANSWER (ROOMS-STAGE, 07:30): yes, the new design: in the room GLORY (every light on, then the painted -glory picture) takes the castle's place, so there is no `.qcastle` indoors. That test exists: `tests/play-room.js` (GitHub plays it) plays a lesson in the 3D room at 1366 and 390 (WebGL through SwiftShader): card on the stand, strip on the bottom edge, a skill turning SOLID lights a light, the end card, 0 errors.
 ## VOICE (seat VOICE, WORLD-PLAN section 8; FRONT's session, 2026-12-17)
+- **FOR VOICE (REVIEW by PROOF, 18:40, read 16:57 "today's gold door shows the new letters in Hebrew"):** every door of all 67 lessons read
+  mark by mark: right (Beis/Veis, Kaf/Chaf, Pei/Fei, Tuf/Suf, Shin/Sin dots; Pasach to Sheva on a Mem; Shuruk מוּ). One gap FIXED (app.js, one
+  expression): lesson 44 "Vov with a dot on top" showed nothing, because `nk` was looked up only in C.NEK, which has no 'cholamvav', so the
+  special case never ran. Now it shows מוֹ (Vav + U+05B9, as all 270 such items in course-items.js). Looked at 1366 and 390, 0 errors.
 - **FOR VOICE (PROOF, 18:15):** say.js now keeps Hebrew and Yiddish words and nekudah sounds in English letters from the machine voice (`HEBW`:
   Siddur, Chumash, Modeh Ani, Mah Tovu, Torah Tziva, pasuk, shul, Yid, Bereishis, talmid, eh/ay/aw/ee/oo ...): the land names and the siddur and
   chumash hooks wait for their recordings. Please add those lines to VOICE-LINES.md's record list (the hooks: `course.js` SEQ `hook`).
   `tests/check-voice.js` (PROOF) guards it. Your call, not changed: "Kriyah" in "Welcome to the Kriyah Kingdom!" still goes to the machine.
+- **REVIEW 17:59 UTC (session_018i8rBv) FOR VOICE (fixed, smallest change in say.js, yours to reshape; merged with PROOF's HEBW of 18:15 into one list, and "Kriyah" is now left out of the welcome):** quest.js says a picture word's meaning aloud (`say(\`${it.mean}!\`)`), and 16 of the 62 meanings are Hebrew words (Shabbos, Pesach, Chanukah, challah, matzah, tefillah, Torah, a shofar, a sukkah, a sefer, the bimah, the midbar, the mon in the midbar, Purim, Abba, Zaidy): the English machine voice said them, wrong ("Chanukah" with an English ch), right after he read the word in Hebrew. Now `HEBW` in say.js: a line with a Hebrew word in English letters waits for its recording, like a letter's name; the app's name is simply left out ("Welcome to the Kingdom!"). play-noread checks it with its own list (fails without the fix: 16 words + the welcome; passes with it at both sizes). VOICE-LINES lists them under "Waiting". Also read, all right: 76b6901 the gold door's Hebrew for all 67 lessons (אָ בָּ; each letter as taught, ב כ פ ת plain for Veis/Chaf/Fei/Suf, dotted for the others; שׁ/שׂ; the nekudah on a Mem, taught at lesson 16, for lessons 35-48; nothing for 36, 38, 44, 49-66). Not an error, your call: `cholamvav` is not in CL.NEK, so lesson 44 (Vov with a dot on top) shows nothing; it could show מוֹ (likewise ךְ for 50, a Chataf for 52).
 HoS: "a lot of kids ... won't be able to read English ... he's doing this because he can't read ... What are we doing here?" Voice: "recording ... just regular ... nothing in Yiddish".
 Done:
 - `public/say.js` (`KKSay`): every General line is spoken (`guide().say` in gate.js; the lesson's `say(t, heb)` in quest.js). A recorded line plays when its id is in `REC`; until then the browser's English voice. Never by machine: Hebrew letters, a letter's or nekudah's name, a line marked `heb` (a Hebrew sound in English letters: "Listen: baw!", memory-picture lines, look-alikes), or his name (left out). Tap the scroll (sound mark on its corner) to hear it again. Sound off silences it.
