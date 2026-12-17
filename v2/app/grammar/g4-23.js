@@ -15,7 +15,7 @@ var OWN = 'Tap every word that tells who owns.';
 var PB = 'Build it. Use the right word.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g4-23', code: 'GRAM.L04.22',
+  id: 'gr-g4-23', shufPicks: true, code: 'GRAM.L04.22',
   skill: 'I can use my, his, our and their.',
   builds: 'Level 4, Lesson 11: apostrophe or plain plural',
   game: { game: 'switch-yard', skill: 'GRAM.L04.22' },

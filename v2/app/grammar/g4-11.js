@@ -17,7 +17,7 @@ var NEEDT = 'Tap every word that needs an apostrophe.';
 var FIXB = 'Fix the marks. Build it.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g4-11', code: 'MECH.L04.01',
+  id: 'gr-g4-11', shufPicks: true, code: 'MECH.L04.01',
   skill: 'I can tell when a word needs an apostrophe.',
   builds: 'Level 4, Lesson 10: possessive nouns',
   game: { game: 'case', skill: 'MECH.L04.01' },
