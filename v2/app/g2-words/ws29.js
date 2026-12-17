@@ -186,7 +186,7 @@ WSU({
 "a. Open: say it fast.",
 "way. Long a at the end: <b>ay</b>."
 ],
-"end": "Long a at the end? Write ay."
+"end": "Long a at the end? Most often ay: away."
 },
 {
 "label": "ai",
