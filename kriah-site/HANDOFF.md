@@ -801,10 +801,10 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
      A session on another account cannot republish SHIP's artifact: make a new one the same way and write its link here.
   4. Update the note's "Still waiting" (edit_version on the note) and write the new version here.
 - Checks run here, all pass: every play-*.js (except play-cloud), spine.test, check-items, check-library, `SIM_SWEEP=1` sim-system.
-- 06:45 full run of every screen test on 0cd26f8: all pass except **play-garden** (PROOF's new test; its failures are PROOF's findings,
-  by design): FOR PRACTICE G1-G4 (garden games show letters not yet taught; "Which picture?" says "Not yet" to a boy in the course) and
-  FOR LIB L1 (a placed boy finds every book shut). **The PR waits on those two fixes as well as the HoS's look.** play-lessons: 124 lesson
-  walks pass (~45 min in one go; ~11 min per GitHub piece).
+- 06:45 full run of every screen test: all pass except **play-garden** (PROOF's test; its failures are findings, by design). G1-G4
+  (garden) were fixed by PROOF at 06:22; **L1 (LIB: a placed boy finds every book shut; books must open by course lesson) is open**,
+  LIB is on it (`claude/kriyah-lib-steps`). **The PR waits on L1 and the HoS's look.** play-lessons: 124 lesson walks pass
+  (~45 min in one go; ~11 min per GitHub piece).
 - **NEXT (SHIP):** wait for the HoS's look (HOS QUESTION below); meanwhile merge origin/main every few hours and after each seat's big
   step, re-run the checks, update the preview. When he says yes: open the one PR `claude/kriyah-system` -> main (pictures, what was
   checked, "For the rebbe to check" from the rebbe list in PROMPT section 4 and every seat's notes), then play the live site.
