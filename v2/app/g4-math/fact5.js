@@ -4,7 +4,7 @@
    `sort` (prime or composite). Big moment: five choir sizes, every way to stand in equal rows. Part two: The Sky Bridges, level FP. Shared pieces: g4.js. */
 (function () {
   var R = PV.rnd, B = G4.big;
-  var PIC = { scene: '/pics/lang-mech7-choir-concert.webp', alt: 'A boys\' choir in white shirts sings on a small stage at a school Chanukah concert', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/lang-mech7-choir-concert.webp', alt: 'A boys\' choir in white shirts sings on a small stage at a school Chanukah concert', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var shuf = function (a) { return a.slice().sort(function () { return Math.random() - .5; }); };
   var pairs = function (n) { var o = []; for (var a = 1; a * a <= n; a++) if (n % a === 0) o.push([a, n / a]); return o; };
   var isPrime = function (n) { return n > 1 && pairs(n).length === 1; };
@@ -67,8 +67,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Try 1, 2, 3, 4 and 6 rows.', false]; var it = I.rows(18); it.pay = 'Every way for 18!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Look for a second factor pair.', true];
     PV.ask(sc, { kind: 'who', say: 'Is 21 prime? Who\'s right?', show: B('21'),
-      opts: [{ name: 'Dovid', say: 'No: 21 = 3 × 7', pic: PIC.dovid }, { name: 'Chaim', say: 'Yes: 21 is odd', pic: PIC.chaim }], right: 0,
-      why: '21 = 1 × 21 and 3 × 7. Two pairs: <b>composite</b>. Odd does not mean prime.', pay: 'Dovid found 3 × 7!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: 'Yes: 21 is odd', pic: PIC.dovid }, { name: 'Chaim', say: 'No: 21 = 3 × 7', pic: PIC.chaim }, { name: 'Eli', say: 'Yes: 2 and 5 do not go into 21', pic: PIC.eli }], right: 1,
+      why: '21 = 1 × 21 and 3 × 7. Two pairs: <b>composite</b>. Odd does not mean prime, and 3 goes into 21.', pay: 'Chaim found 3 × 7!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count by 4s.', true]; PV.ask(sc, I.mult(4), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Prime: only 1 × itself.', true]; PV.ask(sc, I.sort(), 'learn', PV.go); } });

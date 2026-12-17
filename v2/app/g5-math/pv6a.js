@@ -5,7 +5,7 @@
 (function () {
   var R = PV.rnd, F = PV.fmt, B = G4.big;
   var PIC = { scene: '/pics/big-dipper-and-north-star.webp', alt: 'A night sky full of bright stars above rocky mountains', crowd: '/pics/core-math-pv0502-today.webp', crowdAlt: 'Two boys look out from a balcony at a huge crowd filling a stadium for a siyum',
-    chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+    chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var P = function (k) { return '10<sup>' + k + '</sup>'; };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
   /* number words to the billions: each period read like a small number, then its name */
@@ -76,8 +76,8 @@
       why: 'Two hundred thirty-eight million, nine hundred thousand is <b>238,900,000</b>.' }; it.pay = '238,900,000!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['The exponent counts the tens.', true];
     PV.ask(sc, { kind: 'who', say: 'What is ' + P(3) + '? Who\'s right?', show: B(P(3)),
-      opts: [{ name: 'Dovid', say: '30', pic: PIC.dovid }, { name: 'Chaim', say: '1,000', pic: PIC.chaim }], right: 1,
-      why: P(3) + ' is 10 × 10 × 10 = <b>1,000</b>. Dovid did 10 × 3.', pay: 'Chaim is right!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '1,000', pic: PIC.dovid }, { name: 'Chaim', say: '30', pic: PIC.chaim }, { name: 'Eli', say: '100', pic: PIC.eli }], right: 0,
+      why: P(3) + ' is 10 × 10 × 10 = <b>1,000</b>. Chaim did 10 × 3. Eli stopped at 10 × 10.', pay: 'Dovid is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Four zeros join the 6.', true];
     PV.ask(sc, { kind: 'pad', n: 60000, max: 10, say: 'What is 6 × ' + P(4) + '?', show: Q('6 × ' + P(4) + ' = ?'), short: '6 × ' + P(4), why: P(4) + ' is 10,000. 6 × 10,000 = <b>60,000</b>.', pay: '60,000!' }, 'learn', PV.go); } });
