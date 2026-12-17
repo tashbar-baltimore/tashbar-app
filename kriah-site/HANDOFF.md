@@ -859,6 +859,15 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
   word whole. For the rebbe: יִקָּווּ (double Vav) and הָיְתָה/לָיְלָה said "haw-y'saw"/"law-y'law".
 - NEXT: check each new lesson SPINE/CHUMASH add the day it lands (FROM=<n> node kriah-site/tests/play-lessons.js, read the
   dump, look at the sheets, add its row to LESSONS-LOOK.md). play-lessons.js into GitHub's tests only if SHIP wants it.
+- **23:02 UTC: LESSONS taken over by session_011PPoh2wn7ryzmSmxkXxMRT** (quiet since 08:10). For: the pre-live goal (2): every lesson
+  plays right in today's painted rooms. Step A: replay all 67 with play-lessons.js at 390 and 1366 on today's branch (rooms, voice, fit()).
+  - 23:20 FIXED (2f424e8 area): lesson 0's Kometz meet card printed מָ (Mem, taught in lesson 16); now אָ (U+05D0 U+05B8, both taught
+    in lesson 0). course.js meet(): carrier Mem only once Mem is known; lessons 35-48 unchanged (checked: מַ מִ מֶ מֵ מֹ מֻ מְ). The Kometz
+    memory picture (school poster, abp-nek-kometz) still shows Mem: the poster's own way, kept.
+  - Looked at: 0-7 at 390, 0-16 at 1366 (Fortress and Bridge rooms): right. Rows of single beats with הָ (e.g. בָּ הָ גָּ) are beats, not
+    words: the end-Hei rule is for words, so right.
+  - NEXT: finish looking at 17-66 at both sizes (OUT=<scratch> SIZES=390 node kriah-site/tests/play-lessons.js; ~1.5 min a lesson with
+    two running), then add a dated line to docs/kriah/LESSONS-LOOK.md.
 ## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
 - **2026-12-17 19:50 UTC (session_011PPoh4DA7eJxjHHFkHx1ne took over CHECK):** a second, separate reader
   (`tests/check-reader2.js`, in tests/run.js) read all 1,840 course/BANK/chumash items: all agree; Kometz Katan words, the 89
