@@ -1006,6 +1006,8 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
     emulators)": Java 21, one npm install (playwright + firebase-tools@13 + firebase@10.14.1 + rules-unit-testing), then play-cloud,
     rules.test, storage.test each under `firebase emulators:exec`. Here: play-cloud 29, rules and storage checks all pass. It runs on the
     one pull request (it changes kriah-site/). If it is slow or flaky there, look at that part first.
+  - REVIEW by SHIP (23:40 UTC) of cdd3298 (LESSONS, lesson 0's Kometz card): printed every nekudah meet glyph over all 67 lessons by code
+    point: lesson 0 אָ (05D0 05B8, Alef taught that lesson); 35-48 on Mem (taught at 16): מַ מִ מֶ מֵ מֹ מֻ מְ and וּ (05D5 05BC). Right.
   - NEXT (SHIP): when #1512 and #1513 are in, open the newest kriyah-prelive run, sign up as a new parent on the pre-live link at 390 and
     1366 (goal 1) and walk PRELIVE-TEST.md A-D; anything wrong goes to its seat's notes. Then merge origin/main into
     claude/kriyah-system (it carries the live library/brachos fixes) and re-run the checks.
