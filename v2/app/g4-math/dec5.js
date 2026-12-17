@@ -27,8 +27,8 @@
       td = function (i) { return '<td style="padding:2px 8px;font-size:1.5em;font-weight:800;border:2px solid #3a2510;background:' + (i === hi ? '#ffe08a' : '#fffdf5') + '">' + d[i] + '</td>'; };
     return '<div style="text-align:center"><table style="margin:0 auto;border-collapse:collapse;text-align:center"><tr>' + th(0) + '<th></th>' + th(1) + th(2) + th(3) + '</tr><tr>' +
       td(0) + '<td style="font-size:1.6em;font-weight:900;padding:0 2px">.</td>' + td(1) + td(2) + td(3) + '</tr></table></div>'; };
-  /* three different digits after the point, none 0, and a ones digit 0-3 */
-  var num = function () { var d = mix([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3); return R(0, 3) * 1000 + d[0] * 100 + d[1] * 10 + d[2]; };
+  /* three different digits after the point, none 0, and a different ones digit 0-3 */
+  var num = function () { var d = mix([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3), o = PV.pick([0, 1, 2, 3].filter(function (x) { return d.indexOf(x) < 0; })); return o * 1000 + d[0] * 100 + d[1] * 10 + d[2]; };   /* four different digits: 'the 3' is one place (chkl4b) */
   var I = {
     /* write the number on the chart */
     write: function (t) { t = t || num(); var o = Math.floor(t / 1000);

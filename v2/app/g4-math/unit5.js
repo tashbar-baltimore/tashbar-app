@@ -58,7 +58,8 @@
     /* a two-step story: change, then add or take away */
     story: function (k) { k = k || PV.pick(['cut', 'join']); var a = R(3, 6), b = R(1, 11), c = R(2, 9), L = a * 12 + b, n = k === 'cut' ? L - c : L + c;
       var say = k === 'cut' ? 'A board is ' + two('ft', a, b) + '. He saws off ' + c + ' in. How many inches now?' : 'A rope is ' + two('ft', a, b) + '. He ties on ' + c + ' in more. How many inches now?';
-      return { kind: 'pad', n: n, max: 3, say: say, short: 'story ' + k + ' ' + two('ft', a, b),
+      var sp = say.lastIndexOf('. ');
+      return { kind: 'pad', n: n, max: 3, say: say.slice(sp + 2), show: '<div class="tstory">' + say.slice(0, sp + 1) + '</div>', short: 'story ' + k + ' ' + two('ft', a, b),
         why: a + ' ft = ' + a * 12 + ' in, + ' + b + ' = ' + L + ' in. ' + (k === 'cut' ? 'Sawed off: ' + L + ' − ' + c : 'Tied on: ' + L + ' + ' + c) + ' = <b>' + n + '</b>.' }; }
   };
   var LEVELS = [
@@ -70,7 +71,7 @@
   var S = [], bx = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The sukkah order', run: function (sc) {
     PV.show(sc, STAGE.say('The sukkah plan says <em>inches</em>.') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>The store sells boards in feet.</p><p>Is a 6 ft board long enough?</p><p>The plan needs 70 inches.</p></div></div>');
+      '<p>The plan needs 70 inches.</p><p>The store sells boards in feet.</p><p>Is a 6 ft board long enough?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The sukkah order', run: function (sc) {

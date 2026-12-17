@@ -62,7 +62,8 @@
       else if (k === 'change') { a = R(10, 20) * 100; b = R(201, a - 101); s = a - b; say = 'He pays ' + usd(a) + ' for a ' + usd(b) + ' ' + w + '. What change?'; why = 'Change is what is left: take away. ' + usd(a) + ' − ' + usd(b) + ' = <b>' + usd(s) + '</b>.'; }
       else if (k === 'more') { if (a <= b) { var t = a; a = b; b = t; } if (a === b) a += 37; s = a - b; say = 'A ' + w + ' is ' + usd(a) + '. A ball is ' + usd(b) + '. How much more is the ' + w + '?'; why = 'Find the gap between them: take away. ' + usd(a) + ' − ' + usd(b) + ' = <b>' + usd(s) + '</b>.'; }
       else { s = a + b; say = 'He spent ' + usd(b) + '. He has ' + usd(a) + ' left. How much at first?'; why = 'What he spent and what is left make what he had: add. ' + usd(b) + ' + ' + usd(a) + ' = <b>' + usd(s) + '</b>.'; }
-      return { kind: 'pad', n: s / 100, max: 4, dec: true, say: say, short: 'story ' + k, why: why }; },
+      var sp = say.lastIndexOf('. ');
+      return { kind: 'pad', n: s / 100, max: 4, dec: true, say: say.slice(sp + 2), show: '<div class="tstory">' + say.slice(0, sp + 1) + '</div>', short: 'story ' + k, why: why }; },
     /* estimate: round each to the nearest whole, then add */
     est: function () { var t1 = PV.pick([1, 2, 3, 4, 6, 7, 8, 9]), t2 = PV.pick([1, 2, 3, 4, 6, 7, 8, 9]), a = R(2, 8) * 100 + t1 * 10, b = R(1, 6) * 100 + t2 * 10,
         ra = Math.round(a / 100), rb = Math.round(b / 100);

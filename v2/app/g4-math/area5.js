@@ -48,10 +48,10 @@
         why: 'Two widths: ' + w + ' + ' + w + ' = ' + 2 * w + '. ' + P + ' − ' + 2 * w + ' = ' + 2 * l + ' for two lengths. Half: <b>' + l + '</b>.' }; },
     /* two rugs, the same area: which needs more trim */
     trim: function () { var ps = PV.pick([[24, [4, 6], [3, 8]], [36, [6, 6], [4, 9]], [12, [3, 4], [2, 6]], [18, [3, 6], [2, 9]], [20, [4, 5], [2, 10]], [30, [5, 6], [3, 10]]]),
-        a = ps[1], b = ps[2], Pa = 2 * (a[0] + a[1]), Pb = 2 * (b[0] + b[1]), more = Pa > Pb ? a : b;
+        turn = !R(0, 3), a = turn ? ps[2] : ps[1], b = turn ? [ps[2][1], ps[2][0]] : ps[2], Pa = 2 * (a[0] + a[1]), Pb = 2 * (b[0] + b[1]), more = Pa > Pb ? a : b;
       return { kind: 'pick', say: 'Both rugs are ' + ps[0] + ' square feet. Which needs more trim?', show: '<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">' + rect(a[0], a[1], { small: true }) + rect(b[0], b[1], { small: true }) + '</div>',
-        opts: [more[0] + ' by ' + more[1], (more === a ? b : a)[0] + ' by ' + (more === a ? b : a)[1], 'The same'], right: 0, n: more.join(' by '), short: 'trim ' + ps[0],
-        why: a.join(' by ') + ': ' + Pa + ' ft around. ' + b.join(' by ') + ': ' + Pb + ' ft around. Same area, different perimeter: <b>' + more.join(' by ') + '</b>.' }; }
+        opts: [a.join(' by '), b.join(' by '), 'The same'], right: Pa === Pb ? 2 : Pa > Pb ? 0 : 1, n: Pa === Pb ? 'the same' : more.join(' by '), short: 'trim ' + ps[0],
+        why: Pa === Pb ? 'It is the same rug, turned: ' + Pa + ' ft around each. <b>The same</b>.' : a.join(' by ') + ': ' + Pa + ' ft around. ' + b.join(' by ') + ': ' + Pb + ' ft around. Same area, different perimeter: <b>' + more.join(' by ') + '</b>.' }; }
   };
   var LEVELS = [
     { name: 'Level 1: area and perimeter', n: 6, gen: function (k) { return [I.area, I.peri, I.area, I.peri, I.job, I.area][k](); } },
@@ -118,9 +118,9 @@
     G4.mixed(sc, [
       { kind: 'pad', n: 40, max: 2, say: 'Change it all to inches.', show: B('3 ft 4 in = ' + Q + ' in'), short: '3 ft 4 in', why: '3 × 12 = 36. 36 + 4 = <b>40</b>.' },
       { kind: 'pad', n: 2.75, max: 3, dec: true, say: 'Take away.', show: B('4.5 − 1.75 = ' + Q), short: '4.5 − 1.75', why: '4.50 − 1.75 = <b>2.75</b>.' },
-      I.peri(),   /* today's skill in the mixed review (MISTAKES 7) */
-      { kind: 'pick', say: 'Which is not equal to 2/3?', opts: ['3/4', '4/6', '6/9'], right: 0, n: '3/4', short: 'not 2/3', why: '4/6 and 6/9 multiply 2/3 by 2 and 3. <b>3/4</b> adds 1 to each.' },
-      I.area()
+      I.area(),   /* today's skill in the mixed review (MISTAKES 7) */
+      I.peri(),
+      { kind: 'pick', say: 'Which is not equal to 2/3?', opts: ['3/4', '4/6', '6/9'], right: 0, n: '3/4', short: 'not 2/3', why: '4/6 and 6/9 multiply 2/3 by 2 and 3. <b>3/4</b> adds 1 to each.' }
     ]);
   } });
   G4.checkScreen(S, checkSet, bx);
