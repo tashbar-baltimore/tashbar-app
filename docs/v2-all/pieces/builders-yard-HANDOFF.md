@@ -63,4 +63,16 @@ Review 2026-12-15 (`docs/v2-all/reviews/builders-yard.md`, 8 must-fix). Done sin
 - Self-score (GREAT-GAMES, builder's own, not a review): 1 story 2 (waits on art), 2 suspense 3, 3 movement 4, 4 graphics 2 (waits on art), 5 feel 4, 6 mistakes 4, 7 new 3, 8 progress 4, 9 sound 4, 10 skill 4. Weakest without art: 7 something new (a guest or twist every 3-5 levels) and 2 suspense (a rising stretch per chapter).
 - Also done: GDIR 7 (each chapter a different day: A morning, B golden afternoon, E noon, C windy, J late afternoon; a lost tool glints once a run, tap to find, 'Lost tools found' on the plan), GDIR 2 (the last loads: the driving music and 'The last loads! The families are coming.'), GDIR 6 (the boy and foreman react to a miss). yard.js caught two things, both fixed: the fall and the crane ran on capped frame time (MISTAKES 29: now real time in small steps); after a miss the new order of the same job could be one already waiting in the run (now never).
 - Tests 2026-12-17: `node v2/tests/yard.js` 17 OK, 0 FAIL; `node v2/tests/half.js` all pass. Re-review asked: YARD-R15-FIX in LANES. MISTAKES 70 added.
+- Random tapping (own check, not a review): 4 min at 1366 on B1 and 3 min at 390 on C2: no page errors, nothing wider; it found a trap (How to do it over a miss card replaced it, and its Got it only closed: stuck). Fixed (afterMiss), yard.js now presses it; re-run 17 OK, 0 FAIL (04:24 UTC).
 - EXACT NEXT STEP: one batch waits (YARD-R15-FIX). While it waits: review the oldest unclaimed batch I did not build (REV queue in LANES), and look for the GAME-E5-2/3 paintings in the Art Inbox (none by 2026-12-17 04:00 UTC). When YARD-R15-FIX comes back: fix every point. Then the story (waits on the family painting) and YARD-3 (planned above: A6 Compare, The Quarry c2 to 9,999).
+
+## YARD-K (planned 2026-12-17 by 2G while YARD-R15-FIX waits; not built: one batch waits at a time)
+BLEND's note: the 13 Kindergarten lessons (g0-math) end with no game half. The Yard fits five of them with blocks and beams only, reusing 1.0 kinds and their answer rules (as The Little Yard does: no new judge), numbers to 20 (tens to 100), slabs hidden, chapter c00 "The Tiny Yard" before c0:
+| Level | Kind (as) | Items | K lesson (code) |
+|---|---|---|---|
+| K1 Count the blocks | build (B1) | 1-10, blocks only; some spoken | count (MATH.NUM.L01.02) |
+| K2 Ten and some more | build (B1) | 11-20: one beam and blocks; some spoken | teen (MATH.NUM.L01.03) |
+| K3 Make a beam | hop (J4) | start k blocks (1-9), make 10: the jump is +(10-k); ten blocks trade into a beam in front of him | ten (MATH.OPS.L01.04) |
+| K4 Put together, take away | jump (J1/J2 signs: check how 1.0 writes a take-away jump first) | a + b and a - b within 10, blocks only | join, take (MATH.OPS.L01.02) |
+| K5 Count by tens | jump (J1) | 10, 20 ... 90, +10 each, beams only | tens (MATH.NUM.L01.05) |
+Before building: the order words must be read aloud (Kindergarten: every order spoken, the number shown big, few words); MISTAKES 66 (no 'after' with two answers: the jump kinds have one sum); trades below 20 only ('Ten blocks make one beam!'); HALF.map lines for the five codes; `yard.js` bank check takes 24 levels. Review: YARD-K, after YARD-R15-FIX comes back.

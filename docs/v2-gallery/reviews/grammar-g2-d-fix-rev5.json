@@ -1,0 +1,123 @@
+{
+ "batch": "GRAM-G2-D-FIX (grammar g2-21 .. g2-25, re-review)",
+ "reviewer": "independent (built none of Level 2 grammar): session_019CjfB6guMhk3BUEHtjEAQG, seat REV5",
+ "date": "2026-12-17",
+ "kind": "lesson re-review",
+ "supersedes": [
+  "grammar-g2-d-2g2.json"
+ ],
+ "how": "Read every point of grammar-g2-d-2g2.json against the files; two-right test on the g2-24 big note and its builds and on the g2-22 barn note; printed every teach highlight from PV.WTOK; played g2-21..25 to Done at 1366 and 390 with misses: 10 OK, 0 fails.",
+ "lessons": {
+  "grammar/g2-21": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Warm-up 'Eli are' wording fixed."
+  },
+  "grammar/g2-22": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Barn note kept as built, and I agree with 3L: each sentence's verb already fits the right pronoun, the tap asks for the four wrong pronouns (They, We, It, He; I is right), so the tap has one answer, and the fix tiles hold only pronouns. 2G2's version would let 'He is warm' be right English."
+  },
+  "grammar/g2-23": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "'I is for the one who does it' and the point line read plainly."
+  },
+  "grammar/g2-24": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Big note now names the owners: 'Shmuli has a red ship. It is their ship.' (his), 'Eli has a duck. It is our duck.' (his), 'Shmuli and Eli have a tub. It is his tub.' (their): only one owner word fits each. Teach lines have no quote marks; highlights land on My duck, his ship, Our tub, their tub."
+  },
+  "grammar/g2-25": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Teach lines without quote marks; 'We're means we are.' kept, fine."
+  }
+ },
+ "also": "0 wrong answers. No change needed."
+}

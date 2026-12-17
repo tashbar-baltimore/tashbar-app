@@ -36,11 +36,11 @@
 | G4-28 | More and most | GRAM.L04.27 | `/grammar/g4-28.html` | REVIEWED: Pass (GRAM-G4-F-FIX, REV4) |
 | G4-29 | Good, better, best; bad, worse, worst | GRAM.L04.28 | `/grammar/g4-29.html` | REVIEWED: Pass (GRAM-G4-F-FIX, REV4) |
 | G4-30 | Adverbs: how, when, where | GRAM.L04.29 | `/grammar/g4-30.html` | REVIEWED: Pass (GRAM-G4-F-FIX2, REV4) |
-| G4-31 | Adverbs that compare | GRAM.L04.30 | `/grammar/g4-31.html` | built 2026-12-17, REVIEW asked (GRAM-G4-G) |
-| G4-32 | One no-word (negatives) | GRAM.L04.31 | `/grammar/g4-32.html` | built 2026-12-17, REVIEW asked (GRAM-G4-G) |
-| G4-33 | Prepositions and phrases | GRAM.L04.32 | `/grammar/g4-33.html` | built 2026-12-17, REVIEW asked (GRAM-G4-G) |
-| G4-34 | Joining sentences | GRAM.L04.33 | `/grammar/g4-34.html` | built 2026-12-17, REVIEW asked (GRAM-G4-G) |
-| G4-35 | to, too, two | GRAM.L04.34 | `/grammar/g4-35.html` | built 2026-12-17, REVIEW asked (GRAM-G4-G) |
+| G4-31 | Adverbs that compare | GRAM.L04.30 | `/grammar/g4-31.html` | REVIEWED: Pass (GRAM-G4-G, 2G2); notes fixed |
+| G4-32 | One no-word (negatives) | GRAM.L04.31 | `/grammar/g4-32.html` | REVIEWED: Pass (GRAM-G4-G, 2G2); notes fixed |
+| G4-33 | Prepositions and phrases | GRAM.L04.32 | `/grammar/g4-33.html` | REVIEWED: Pass (GRAM-G4-G, 2G2); notes fixed |
+| G4-34 | Joining sentences | GRAM.L04.33 | `/grammar/g4-34.html` | REVIEWED: Pass (GRAM-G4-G, 2G2); notes fixed |
+| G4-35 | to, too, two | GRAM.L04.34 | `/grammar/g4-35.html` | REVIEWED: Pass (GRAM-G4-G, 2G2); notes fixed |
 
 All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all MEET THE RULES. Its 3 points fixed: g4-1 L1 now mixes a find (tap every command) and a build into the kind picks, and the cap item says 'calmly'; g4-4 oops decoy names dog (was already fixed); g4-5 L2 wrong words that cannot fit (but). Re-tested 0 fails.
 
@@ -53,6 +53,8 @@ All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all 
 - Maker `gr-unit.js` (3L owns it): two backward-safe additions only: the Grades 4-5 cast pictures in CAST (Avrumi, Tzvi Hirsch, Yehuda, Binyamin) and their names in NAMES (so a name tile keeps its capital).
 
 ## Next (exact)
+- 2026-12-17 (later): GRAM-G4-H (g4-36..40) BUILT and REVIEW asked in LANES. Checks: gr-check clean (never-right choices fixed by making each right once or replacing repeats), choices.js/focus.py clean, play test 10 OK 0 fails at 1366/390, screens looked at, audit 302 kept (the five fail only the review). Decided: a build's first tile is auto-capitalized by gr-unit.js, so letter/date builds test the comma; capitals are tested by picks. NEXT (exact): while GRAM-G4-H waits, review the oldest open batch not mine in LANES; then when it returns fix every point; then Level 5 grammar plan (GRAM.L05.* in program.json order, files g5-*, pictures from a Book B set other than B2).
+- 2026-12-17 06:00 UTC: GRAM-G4-G PASSED (2G2, `reviews/grammar-g4-g-2g2.json`, all 4s and 3s, no wrong answers); every note fixed, 0 fails, audit all five meet every rule; MISTAKES 75-76. NEXT (exact): build GRAM-G4-H g4-36 (MECH.L04.02 commas) to g4-40 from the plan below, Book B2 pictures.
 - 2026-12-17 05:10 UTC (session_01Ub8m78DS5MB3LdA7co1pj1): GRAM-G4-F-FIX2 passed (g4-30 done). GRAM-G4-G (g4-31..35) BUILT and REVIEW asked in LANES. WHILE IT WAITS (review gate): no new lessons; review the oldest open batch I did not build, or fix notes. WHEN IT COMES BACK: fix every point, MISTAKES.md for new kinds, look for the same in g4-1..35. THEN: GRAM-G4-H = the 5 Level 4 mechanics codes in program.json order: MECH.L04.02 commas (introductory words, direct address, series), MECH.L04.03 quotation marks and dialogue, MECH.L04.04 titles, MECH.L04.05 abbreviations, MECH.L04.06 letters (greeting, closing, commas) as g4-36..40; then Level 5 grammar (`g5-*`, GRAM.L05.* in program.json order). Pictures: reuse a Book B set, not B1 twice in a row (B2 or B5).
 - Decided for G4-G: Book B1 for all five; -ly words that have a short -er form people say (slower, quicker, louder, quieter, neater, softer) left out of g4-31 picks; 'early' left out (ends in -ly, takes -er); g4-32 'one sentence, one no-word' kept true by splitting two-part sentences; g4-33 phrase decoys made longer than the right phrase (gr-check had 14 of 24 longest); g4-34 never asks and vs but vs so; g4-35 no blank after came (came to = woke up); Nosson has no cast picture (shows Dovid's), so he is never a Who's right? speaker.
 0. DONE 03:55: g4-30 fixed (quiet / quietly / quietness), 0 fails at 1366 and 390, audit 276 kept; GRAM-G4-F-FIX2 re-review asked; maker note passed to 3L. WHILE IT WAITS (review gate): review the oldest open batch I did not build, then GRAM-G4-G as planned below once FIX2 passes.
@@ -142,3 +144,11 @@ FIX2 also gave g4-1's big step 1 six lines (3 wrong marks, 3 right), so it is no
 - g4-20: every teach highlight is one token off (the period is a token): teach 1 him = 8; teach 2 they = 6, them = 8; teach 3 It = 5. 'Who does it stand for' decoys must come from the sentences (no The stairs, The deep sea, The big boat). Oops fix: add 'Nosson and Cody ran. Nosson fell.' to alt.
 - g4-19 (Pass): teach 3 'May rain' = [7, 8]; meaning choices 'Able to.' / 'Has to.' / 'Allowed to.' / 'Might happen.'
 - g4-17, g4-18 Pass.
+
+## Plan for GRAM-G5-A (g5-1 to g5-5, Level 5 opens), after GRAM-G4-H passes (pictures: Book B5, the lighthouse, `core-c45-b5-*`; not B2 twice in a row)
+Level 5 goes one step past Level 4: every lesson names its Level 4 lesson in `builds` and asks for the next step, never the same task again.
+- g5-1 Sentences (GRAM.L05.01): subject + predicate + a whole thought; fix a fragment by adding the missing part. Break-tests: a command ("Ring the bell.") IS a sentence, so it is never a fragment decoy; "Because the fog came." is a fragment; no answer that is a sentence in two ways.
+- g5-2 Commands and exclamations (GRAM.L05.02): four kinds and their end marks. Break-tests: a strong command with ! is a command and an exclamation, so never ask the kind of one; questions without a question word ("Is the boat late?") included.
+- g5-3 Subjects and predicates (GRAM.L05.03): complete subject vs simple subject (the one main word), complete vs simple predicate. Break-tests: no compound subjects yet, no "There is", no questions; the simple subject is never inside a phrase ("One of the boys").
+- g5-4 Compound subjects and predicates (GRAM.L05.04): two subjects or two verbs joined with and/or. Break-tests: "The boys climbed, and Reb Shimon watched." is a compound SENTENCE, never offered as a compound predicate; verb agreement with "or" left out.
+- g5-5 Commas (MECH.L05.01): past g4-36: after an opening phrase ("At sunset, ..."), before a tag question ("It is cold, isn't it?"), direct address in the middle. Break-tests: a short opening phrase may skip the comma, so only phrases of 4+ words are asked; the last series comma is right both ways (alt); no quotes in builds (MISTAKES 74).

@@ -46,7 +46,7 @@
       "lesson": "/g1-words/ws5b.html",
       "source": "Mrs. Khaver Phonics practice 1 packet (her order: double endings, then digraphs, then -ng; words our own, same pattern)",
       "code": "WS.G1.U05B",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Blends",
@@ -74,14 +74,14 @@
       "lesson": "/g1-words/ws8b.html",
       "source": "Mrs. Khaver Phonics practice 1 packet (her order: double endings, then digraphs, then -ng; words our own, same pattern)",
       "code": "WS.G1.U08B",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "x, qu, zz",
       "lesson": "/g1-words/ws8c.html",
       "source": "Mrs. Khaver Phonics practice 1 packet (her order: after -ng, the less common letters j, v, w, x, y, z, -zz, qu; words our own, same pattern)",
       "code": "WS.G1.U08C",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Long a (a_e)",
@@ -95,7 +95,7 @@
       "lesson": "/g1-words/ws9b.html",
       "source": "Mrs. Khaver Phonics practice 1 packet (her order: first vowel teams ai, oo; words our own, same pattern)",
       "code": "WS.G1.U09B",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Long i (i_e)",
@@ -1507,7 +1507,9 @@
       "skill": "Time to the minute, elapsed time",
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g3-math/time3.html",
+      "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
      },
      {
       "skill": "Multiply 2- and 3-digit by 1-digit",
@@ -1533,25 +1535,33 @@
       "skill": "Lines, angles, polygons, triangles, quadrilaterals",
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g3-math/geo3.html",
+      "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
      },
      {
       "skill": "Perimeter",
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g3-math/per3.html",
+      "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
      },
      {
       "skill": "Length, capacity, weight: change units",
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g3-math/unit3.html",
+      "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
      },
      {
       "skill": "Tenths and hundredths; money as decimals",
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g3-math/dec3.html",
+      "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
      }
     ],
     "4": [
@@ -2455,14 +2465,14 @@
       "lesson": "/grammar/g3-1.html",
       "source": "her Grade 3 grammar book, lesson 1, 4",
       "code": "GRAM.L03.01",
-      "game": "The Switch Yard (Level 3 line to come: sentence or fragment)"
+      "game": "The Switch Yard, line S1 Sentence or Fragment"
      },
      {
       "skill": "Statements and questions",
       "lesson": "/grammar/g3-2.html",
       "source": "her Grade 3 grammar book, lesson 2",
       "code": "GRAM.L03.02",
-      "game": "The Switch Yard (Level 3 line to come: tell or ask)"
+      "game": "The Switch Yard, line S2 Tell or Ask"
      },
      {
       "skill": "Capitals and end marks",
@@ -2511,7 +2521,7 @@
       "lesson": "/grammar/g3-9.html",
       "source": "her Grade 3 grammar book, lesson 11",
       "code": "GRAM.L03.07",
-      "game": "The Switch Yard (Level 3 line to come: fix the fragment)"
+      "game": "The Switch Yard, line S1 Sentence or Fragment"
      },
      {
       "skill": "Predicates",
@@ -2539,7 +2549,7 @@
       "lesson": "/grammar/g3-13.html",
       "source": "her Grade 3 grammar book, lesson 16",
       "code": "GRAM.L03.11",
-      "game": "The Switch Yard (Level 3 line to come: simple or compound)"
+      "game": "The Switch Yard, line CS4 Compound Sentences"
      },
      {
       "skill": "Punctuating simple and compound sentences",
@@ -2592,35 +2602,35 @@
      },
      {
       "skill": "Irregular plurals and collective nouns",
-      "lesson": "",
+      "lesson": "/grammar/g3-21.html",
       "source": "her Grade 3 grammar book, lesson 25-26 (two book lessons: the second, a review, goes to the game)",
       "code": "GRAM.L03.16",
       "game": "The Switch Yard, line P2 Irregular Plurals (from 1.0)"
      },
      {
       "skill": "Spelling plural nouns",
-      "lesson": "",
+      "lesson": "/grammar/g3-22.html",
       "source": "her Grade 3 grammar book, lesson 27",
       "code": "GRAM.L03.17",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Special nouns",
-      "lesson": "",
+      "lesson": "/grammar/g3-23.html",
       "source": "her Grade 3 grammar book, lesson 28",
       "code": "GRAM.L03.18",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commas",
-      "lesson": "",
+      "lesson": "/grammar/g3-24.html",
       "source": "her Grade 3 grammar book, lesson 29",
       "code": "MECH.L03.06",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Combining sentences",
-      "lesson": "",
+      "lesson": "/grammar/g3-25.html",
       "source": "her Grade 3 grammar book, lesson 30",
       "code": "GRAM.L03.19",
       "game": "The Switch Yard (level to come)"
@@ -3108,7 +3118,7 @@
       "lesson": "/grammar/g4-22.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.21",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line V14 Verbs for Now"
      },
      {
       "skill": "Possessive pronouns",
@@ -3196,35 +3206,35 @@
      },
      {
       "skill": "Commas: introductory words, direct address, series",
-      "lesson": "",
+      "lesson": "/grammar/g4-36.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "MECH.L04.02",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Quotation marks and dialogue",
-      "lesson": "",
+      "lesson": "/grammar/g4-37.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "MECH.L04.03",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Titles",
-      "lesson": "",
+      "lesson": "/grammar/g4-38.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "MECH.L04.04",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Abbreviations",
-      "lesson": "",
+      "lesson": "/grammar/g4-39.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "MECH.L04.05",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Letters: greeting, closing, commas",
-      "lesson": "",
+      "lesson": "/grammar/g4-40.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "MECH.L04.06",
       "game": "The Case Files (level to come)"

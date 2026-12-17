@@ -55,7 +55,7 @@ const MUSIC = (function () {
 })();
 
 const $ = s => document.querySelector(s), ui = $('#ui');
-let W = null, R = null, cur = null, armed = false, seq = 0, inp = null;
+let W = null, R = null, cur = null, armed = false, seq = 0, inp = null, afterMiss = null;
 S.mount({ grower: { label: 'Gate stones', slots: RUN }, key: 'yard' });
 function go(label, id, dis) { return '<button class="st-go" id="' + (id || 'go') + '"' + (dis ? ' disabled' : '') + '>' + esc(label) + '</button>'; }
 function bubble(lines) { return '<div class="yd-bubble">' + lines.map(l => '<p>' + esc(l) + '</p>').join('') + '</div>'; }
@@ -129,7 +129,7 @@ const RUSH_MS = 25000;   /* a rush order: beat the bell (25 seconds) for a gold 
 function hud() { $('#hud').innerHTML = S.hud(); S.wire(); }
 
 function next() {
-  if (!R || !$('#why')) return;
+  afterMiss = null; if (!R || !$('#why')) return;
   $('#why').hidden = true; $('#panel').style.visibility = $('#card').style.visibility = '';
   let it = null, again = false;
   const due = R.again.findIndex(a => a.at <= R.k);
@@ -316,14 +316,14 @@ function miss(it, el) {
     w.innerHTML = '<div class="yd-whyrow"><div class="yd-whytext"><div class="yd-whypic">' + H.why(it, a) + '</div><h3>' + esc(said) + esc(H.missSay(it, a)) + '</h3></div></div>' + go('Got it', 'gotit');
     S.speak(said + H.missSay(it, a));
   }
-  const run = R; let gone = false; const on = () => { if (gone || R !== run) return; gone = true; next(); };
-  $('#gotit').onclick = on;
+  const run = R; let gone = false; const on = () => { if (gone || R !== run) return; gone = true; afterMiss = null; next(); };
+  $('#gotit').onclick = on; afterMiss = on;   /* How to do it over a miss must still move him on (MISTAKES 20) */
   save();
 }
 function howTo(it) {
   const h = H.howTo(it), w = $('#why'); w.hidden = false; $('#panel').style.visibility = 'hidden';
   w.classList.remove('yd-short'); w.innerHTML = '<h3>How to do it</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="yd-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
-  S.speak(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; $('#panel').style.visibility = ''; };
+  S.speak(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; $('#panel').style.visibility = ''; if (afterMiss) afterMiss(); };
 }
 function spot(i) { const d = document.createElement('div'), sp = W.screenOf(Math.max(0, i)) || { x: innerWidth / 2, y: innerHeight / 2 }; d.style.cssText = 'position:fixed;width:2px;height:2px;left:' + sp.x + 'px;top:' + sp.y + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); return d; }
 
