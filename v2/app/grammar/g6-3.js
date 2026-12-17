@@ -90,7 +90,7 @@ GRU({
     P(RIGHT, '', ['The boys sang, and swayed.', 'The boys sang and swayed.', 'The boys, sang and swayed.'], 1, 'One subject, two predicates: <b>no comma</b>.'),
     P(RIGHT, '', ['The choir bowed, and the fathers cheered.', 'The choir bowed and, the fathers cheered.', 'The choir, bowed and the fathers cheered.'], 0, 'Two sentences: the comma comes before <b>and</b>.'),
     T('The boys sang and swayed.', ['sang', 'swayed'], V2, 'One subject, two verbs: <b>sang</b> and <b>swayed</b>.'),
-    F('Tap every line that needs a comma.', ['The boys sang and the fathers clapped.', 'The boys sang and clapped.', 'It was late but nobody left.', 'Ezra and Akiva sang.'], ['The boys sang and the fathers clapped.', 'It was late but nobody left.'], 'Two sentences need a comma before the joining word. The other two have one subject.'),
+    F('Tap every line that needs a comma.', ['The boys sang and the fathers clapped.', 'The boys sang and clapped.', 'It was late but nobody left.', 'Ezra and Akiva sang.'], ['The boys sang and the fathers clapped.', 'It was late but nobody left.'], 'Two sentences need a comma before the joining word. The other two are not two sentences, so they need no comma.'),
     P(HAS, '<b>Akiva set up chairs and handed out programs.</b>', C3, 1, 'One subject, two predicates: a <b>compound predicate</b>.'),
     P(HAS, '<b>The menorah glowed, and the boys sang.</b>', C3, 2, 'Two sentences joined: a <b>compound sentence</b>.'),
     P(RIGHT, '', ['Ezra, and Akiva sang.', 'Ezra and Akiva sang.', 'Ezra and, Akiva sang.'], 1, 'Two subjects joined by <b>and</b>: no comma.')

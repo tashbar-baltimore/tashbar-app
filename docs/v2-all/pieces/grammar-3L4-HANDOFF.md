@@ -10,14 +10,14 @@
 - **Game:** program.json says "The Switch Yard (level to come)": the stage shows Coming soon; 3G adds the Level 6 lines.
 
 ## Done
-- g6-1 (four kinds of sentences; subject and predicate): test 0 fails at 1366 and 390 with misses; looked at as a boy at 1366.
-- g6-2 (fragments and run-ons): test 0 fails at 1366 and 390 with misses.
-- g6-3 (compound subjects, predicates, sentences): test 0 fails at 1366 and 390 with misses.
-- g6-4 (common, proper, collective, compound nouns): test 0 fails at 1366 and 390 with misses.
+- g6-1..g6-5 built (kinds of sentences; fragments and run-ons; compound parts; kinds of nouns; possessives and appositives). Test 0 fails at 1366 and 390 with misses; looked at as a boy (1366: g6-1 all screens; 390: openings, big moments, Done). gr-check clean, focus.py clean, audit 309 -> 309 (the five meet all but the review).
+- Two-right pass by a helper: 7 points, all fixed (did decoys, g6-2 fragment rule, g6-3 why, alts, appositive builds start with We, teach highlights). MISTAKES 79-80 added.
+- Review GRAM-G6-A asked in LANES (2026-12-17).
 
 ## Next (exact)
-1. Build g6-5 (possessive nouns and appositives), each with its file header (rules, breakers, two-right test) like g6-1.
-2. Batch steps (PROMPT-V6 section 4) on g6-1..5, then ask review GRAM-G6-A in LANES.
+1. While GRAM-G6-A waits: do NOT build g6-6. Review the oldest unclaimed batch I did not build (LANES review queue), or fix notes.
+2. When it comes back: fix every point, add new kinds to MISTAKES.md, check g6-1..5 for the same mistake, re-run gr-check + test + audit + mk.py, two lines in docs/v2-all/CHANGES.md.
+3. Then batch 2: g6-6 direct and indirect objects, g6-7 transitive and intransitive, g6-8 linking verbs (predicate nouns and adjectives), g6-9 principal parts, g6-10 perfect tenses (program.json Grammar grade 6 rows 6-10). Plan each rule against 5 breaking words first (MISTAKES 61: tense choices that are also right).
 
 ## Checks
 - `node docs/v2-all/program/gr-check.js v2/app/grammar g6-1 g6-2 ...`

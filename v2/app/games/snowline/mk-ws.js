@@ -10,6 +10,26 @@ const fs = require('fs'), path = require('path');
 const OUT = path.join(__dirname, 'ws-bank.js');
 const CH = (n) => 'c' + Math.min(8, Math.ceil(n / 4));   /* 4 units a slope: units 1-4 slope 1 ... units 29-30 slope 8 */
 const BLOCK = {
+  /* SNOW-SLOPES-1 review (REV5, 2026-12-17): second right answers and borderline fits */
+  'G5U25:fit:estimation': 'conclusion also fits (my conclusion was close)',
+  'G5U28:fit:collapsible': 'comfortable also fits (a comfortable chair)',
+  'G1U15:fit:jar': 'car also fits (the jam is in a car)',
+  'WS18:fit:park': 'port also fits (we play in the port)',
+  'WS24:fit:pause': 'ball also fits (take a ball)',
+  'G5U21:fit:furious': 'forgetful also fits',
+  'G5U24:fit:sadness': 'fearless also fits',
+  'G5U24:fit:foolishness': 'fearless also fits',
+  'G5U25:fit:exhaustion': 'confusion also fits',
+  'G5U25:fit:impression': 'correction also fits',
+  'G5U26:fit:import': 'inspect also fits',
+  'G5U28:fit:unreasonable': 'unbelievable also fits',
+  'G1U5B:fit:back': 'duck also fits (a toy duck)',
+  'G1U9B:fit:nail': 'tail also fits',
+  'G1U12:fit:team': 'leaf also fits',
+  'G1U12:fit:peach': 'leaf is a near fit',
+  'G1U13:fit:boat': 'coat also floats',
+  'G1U13:fit:road': 'a bus on a boat',
+  'G1U16:fit:coin': 'a cow can be given',
   /* two-right test, 1G (session_01RmCu9rTXJiqNb2AiF6bhbF) 2026-12-17: each wrong gate put in the sentence or pile; these had a second right answer */
   'WS17:fit:first': 'hurt also fits (Dovid was hurt in line)',
   'WS17:fit:shirt': 'churn also fits (a clean white churn)',
@@ -160,13 +180,15 @@ units.forEach(({ g, n, U }) => {
    changes), Units 6-10 the lesson's own two sound piles; fit: her sentences; rhyme: the rhyme families of l1-unit.js (RIME). */
 { const L1 = path.join(__dirname, '..', '..', 'g1-words'), RIME = new Function('return ' + /var RIME = (\[[\s\S]*?\]\]);/.exec(fs.readFileSync(path.join(L1, 'l1-unit.js'), 'utf8'))[1])();
   const seen1 = [], byV = {};
-  const short = (l) => String(l).split(/[,:]/)[0].replace(/ first$/, '').trim();   /* 'sh, like fish' -> sh; 'blend first: dr, fl' -> blend */
+  const PILE = { 'G1U16:ow': 'ow (cow)' };   /* REV5 2026-12-17: cloud and mouse sit in this pile, so it is named by its sound, not its letters (short, to read on a phone gate) */
+  let pileId = '';
+  const short = (l) => { const t = String(l).split(/[,:]/)[0].replace(/ first$/, '').trim(); return PILE[pileId + ':' + t] || t; };   /* 'sh, like fish' -> sh; 'blend first: dr, fl' -> blend */
   /* the units in the skill map's order, with her packet units between them: 5, 5b, 6 ... 8, 8b, 8c, 9, 9b ... 16, 16b (1L0's ask; 1G 2026-12-17) */
   const L1N = (WSG['1'] || []).map((r) => /\/g1-words\/ws(\d+[bc]?)\.html$/.exec(r.lesson || '')).filter(Boolean).map((m) => m[1]);
   for (const nm of L1N) { const n = parseInt(nm, 10);
     const f = path.join(L1, 'ws' + nm + '.js'); if (!fs.existsSync(f)) continue;
     let U = null; new Function('L1U', fs.readFileSync(f, 'utf8'))((u) => { U = u; });
-    const id = 'G1U' + nm.toUpperCase(), words = U.words.map(clean).filter(Boolean), items = [], skip = (k, w) => BLOCK[id + ':' + k + ':' + w];
+    const id = 'G1U' + nm.toUpperCase(); pileId = id; const words = U.words.map(clean).filter(Boolean), items = [], skip = (k, w) => BLOCK[id + ':' + k + ':' + w];
     words.forEach((w) => seen1.push(w)); if (U.v && n <= 5) byV[U.v] = words;
     const pool = Array.from(new Set(seen1));
     words.forEach((w) => { if (skip('read', w)) return; const dd = nearest(w, pool, 2); if (dd.length === 2) items.push(['read', w].concat(dd)); });
