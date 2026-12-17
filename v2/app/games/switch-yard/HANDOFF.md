@@ -127,3 +127,9 @@ Next after these: g2-23 I and me (pick I/me with "cover the other name"), g2-24 
 - Looked at 1366 and 390: engines and rows of wagons read clearly, Reb Yona and the travellers in front of them. Not yet looked at: a 4-track line (engine height = 0.95 x track spacing, wagons 0.45 x).
 - Code stand-ins left for RULES 17: none from GAME-E3-3; the word cars are plates on the drawn deck (they carry the words).
 - Next: as above (SW-GDIR-1 review; then changes 7 and 8; then batch 5).
+
+## 2026-12-17 06:00 UTC: SW-GDIR-1 review (2G2: Pass, 3 changes) fixed
+1. Phone: during a miss the camera follows the wrong car (`follow`, `pan` in game.js), so the car, its tip and its words stay in view; back to centre when it is done. Looked at 390: the tipped car's words are readable.
+2. The trains pull out of sight (4.6 s, 70 units) and the travellers wave before the end card; the card shows one number ("19 of 19 cars right the first time"): the stage's "15 on the Cars on the trains" is taken off the end card here only.
+3. Wide screens (1000 px and up, landscape): the card stands at the left, 430 px, so the trains, the switch and Reb Yona show while he reads (sw.css). Phone: the card stays at the top (no room at the side). Taps on the cars in the yard (GDIR change 1 proper) still open: after changes 7 and 8.
+- Next: GDIR re-score (ask in LANES), then changes 7 and 8, then batch 5.
