@@ -182,6 +182,9 @@ function fixIt(it, code, done){
   else if(it.step==='beat' && peg(it.parts[0]) && peg(it.neks[0]) && (window.KriahBrain.L[it.parts[0]]||{}).v){ const a=peg(it.parts[0]), b=peg(it.neks[0]);   // (a quiet letter, like אָ, is said as its nekudah alone: the word steps below)   // one beat: the letter's picture and the nekudah's picture, then slide them together
     kid=`<div class="pegrow">${[a,b].map(p=>`<div class="pegcard"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`).join('')}</div><div class="big word fixword">${esc(it.show)}</div>`;
     steps=[`Point to the letter's picture: "${esc(a.name)}, ${esc(a.sound)}." Then the nekudah's: "${esc(b.name)}, ${esc(b.sound)}."`, `Slide them together with him, no stop: "${esc(it.say)}".`, `He reads it alone.`]; }
+  else if(it.step==='beat' && !(window.KriahBrain.L[it.parts[0]]||{}).v){ const b=peg(it.neks[0]);   // a quiet letter (אָ, עִ): only its nekudah is said
+    kid=(b?`<div class="pegcard solo"><div class="pegpic">${b.svg}</div><p class="pegline">${heb(b.line)}</p></div>`:'')+`<div class="big word fixword">${esc(it.show)}</div>`;
+    steps=[`This letter is quiet. Only the nekudah is said: "${esc(it.say)}".`, `Say it together.`, `He reads it alone.`]; }
   else { const beats=String(it.say||'').split(/[-\s]+/).filter(Boolean), line=LINEY.includes(it.step), mean=!!STEP[it.step].mean;
     // a word: the memory picture of a letter or nekudah in it that is not solid yet (at most 2), above the word
     const weak = mean||line ? [] : [...new Set(it.parts)].filter(c=>peg(c)&&['NEW','LEARNING'].includes(K.status('L:'+c))).concat([...new Set(it.neks)].filter(k=>peg(k)&&K.ITEM['N:'+k]&&['NEW','LEARNING'].includes(K.status('N:'+k)))).slice(0,2).map(peg);
