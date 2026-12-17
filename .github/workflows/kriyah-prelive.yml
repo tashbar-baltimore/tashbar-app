@@ -1,0 +1,71 @@
+name: kriyah-prelive
+# KRIYAH KINGDOM PRE-LIVE LINK (HoS 2026-12-17: "create this thing live because we have to really play this ... a pre-live link").
+# Every 30 minutes, if branch claude/kriyah-system changed, build kriah-site/public from it exactly as the kriyah workflow
+# builds the live site, and put it on ONE fixed preview channel ("prelive") of the Kriyah Kingdom site.
+# The live site https://kriyah-kingdom.web.app is never changed by this. The pre-live copy saves on each device only
+# (config.js stays empty), so testing there never touches the real boys' records.
+on:
+  schedule: [{ cron: '22,52 * * * *' }]
+  workflow_dispatch: {}
+concurrency: { group: kriyah-prelive, cancel-in-progress: false }
+permissions:
+  contents: read
+  id-token: write
+env:
+  PROJECT: tashbar-learning-live
+  SITE: kriyah-kingdom
+  BRANCH: claude/kriyah-system
+  WIF_PROVIDER: projects/594290752127/locations/global/workloadIdentityPools/github/providers/tashbar-app
+  DEPLOY_SA: github-deploy@tashbar-learning-live.iam.gserviceaccount.com
+jobs:
+  prelive:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - name: Has the branch changed since the last pre-live copy?
+        id: sha
+        run: echo "sha=$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: done
+        with: { path: .prelive-done, key: 'kriyah-prelive-${{ steps.sha.outputs.sha }}', lookup-only: true }
+      - name: Decide
+        id: go
+        run: |
+          if [ -z '${{ steps.sha.outputs.sha }}' ]; then echo "::warning::Branch $BRANCH not found."; echo "run=no" >> "$GITHUB_OUTPUT"
+          elif [ '${{ steps.done.outputs.cache-hit }}' = true ] && [ '${{ github.event_name }}' = schedule ]; then
+            echo "The pre-live link already shows ${{ steps.sha.outputs.sha }}."; echo "run=no" >> "$GITHUB_OUTPUT"
+          else echo "run=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.go.outputs.run == 'yes'
+        with: { ref: '${{ steps.sha.outputs.sha }}', path: kk, fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        if: steps.go.outputs.run == 'yes'
+        with: { node-version: 22 }
+      - name: Build the site from the branch (pictures and sounds from the shared art library)
+        if: steps.go.outputs.run == 'yes'
+        run: |
+          cd kk && node kriah-site/tools/site-art.js
+          printf '/* Pre-live copy: saves on this device only. */\nwindow.KRIAH_FIREBASE = null;\n' > kriah-site/public/config.js
+      - name: Sign in to Google (keyless, short-lived)
+        if: steps.go.outputs.run == 'yes'
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.WIF_PROVIDER }}
+          service_account: ${{ env.DEPLOY_SA }}
+          token_format: access_token
+      - name: Put it on the pre-live link (the live site is not changed)
+        if: steps.go.outputs.run == 'yes'
+        env: { TOKEN: '${{ steps.auth.outputs.access_token }}' }
+        run: |
+          umask 077; printf '%s' "$TOKEN" > "$RUNNER_TEMP/fbtok"
+          PUBLISH_DIR=kk/kriah-site/public V2_LINK_FILE="$RUNNER_TEMP/link" python3 .github/scripts/publish-v2.py "$PROJECT" "$SITE" "$RUNNER_TEMP/fbtok" prelive "Kriyah Kingdom pre-live (${{ steps.sha.outputs.sha }})"
+          rm -f "$RUNNER_TEMP/fbtok"
+          echo "KRIYAH PRE-LIVE LINK: $(cat "$RUNNER_TEMP/link")" | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir -p .prelive-done
+      - uses: actions/cache/save@v4
+        if: steps.go.outputs.run == 'yes' && steps.done.outputs.cache-hit != 'true'
+        with: { path: .prelive-done, key: 'kriyah-prelive-${{ steps.sha.outputs.sha }}' }
