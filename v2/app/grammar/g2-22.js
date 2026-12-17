@@ -36,11 +36,11 @@ GRU({
     { label: 'they', title: 'More than one: <em>they</em>.', text: 'The boys look. They smile.',
       steps: [['The noun: <b>the boys</b>, more than one.', [1], 'hA'], ['<b>They</b> takes their place.', [4], 'hD']],
       end: 'More than one: they.' },
-    { label: 'I and we', title: 'Me: <em>I</em>. Me and others: <em>we</em>.', text: 'Eli said, "I see a goat." The boys said, "We see it too!"',
-      steps: [['Eli talks about Eli: <b>I</b>.', [0, 3], 'hA'], ['The boys talk about all of them: <b>we</b>.', [9, 12], 'hB']],
+    { label: 'I and we', title: 'Me: <em>I</em>. Me and others: <em>we</em>.', text: 'I see a goat. We see it too!',
+      steps: [['Talk about just you: <b>I</b>.', [0], 'hA'], ['Talk about you and others: <b>we</b>.', [5], 'hB']],
       end: 'Talk about yourself: I. You and others: we.' },
-    { label: 'you', title: 'The one you talk to: <em>you</em>.', text: 'Zeidy said to Eli, "You can pet the goat."',
-      steps: [['Zeidy talks to <b>Eli</b>.', [3], 'hA'], ['So he says <b>you</b>.', [5], 'hD']],
+    { label: 'you', title: 'The one you talk to: <em>you</em>.', text: 'Eli, you can pet the goat.',
+      steps: [['Zeidy talks to <b>Eli</b>.', [0], 'hA'], ['So he says <b>you</b>.', [2], 'hD']],
       end: 'Say you to the one you talk to.' }
   ],
   we: [

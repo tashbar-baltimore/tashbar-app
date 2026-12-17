@@ -165,12 +165,12 @@
     /* HoS 2026-12-16: "can a kid just tap one, and then if it's wrong, taps the other one ... How do we know that he knows it?"
        A two-choice opening can be guessed, so it becomes "tap every word with ..." from up to 6 of the unit's words
        (up to 3 right, 3 from the other bins); he must find all of them and no others. */
-    /* Who's right? with a third speller (RULES 12, MISTAKES 56): who.c is a second, different misspelling; a cast boy not already on the screen says it, in a random place */
+    /* Who's right? with a third speller (RULES 12, MISTAKES 56): who.c is a second, different misspelling; a cast boy not already on the screen says it, in a random place; a boy with a thinking pose first, so the three cards match (WS-G2-A-WHO, REV5) */
     var whoAsk = function () {
       var w = C.who; if (!w || !w.c || w.opts.length > 2) return w;
-      var used = w.opts.map(function (o) { return o.name; }), name = ['Naftali', 'Chaim', 'Eli', 'Avi', 'Shmuli', 'Dovid'].filter(function (x) { return used.indexOf(x) < 0; })[0];
+      var used = w.opts.map(function (o) { return o.name; }), name = ['Chaim', 'Avi', 'Dovid', 'Naftali', 'Eli', 'Shmuli'].filter(function (x) { return used.indexOf(x) < 0; })[0];
       var opts = w.opts.slice(), at = Math.floor(Math.random() * 3), right = w.right;
-      opts.splice(at, 0, { name: name, pic: '/pics/core-f-cast-' + name.toLowerCase() + '.webp', say: w.c }); if (at <= right) right++;
+      opts.splice(at, 0, { name: name, pic: ({ Chaim: '/pics/ws-pose-chaim-think.webp', Avi: '/pics/ws-pose-avi-think.webp', Dovid: '/pics/ws-pose-dovid-think.webp' })[name] || '/pics/core-f-cast-' + name.toLowerCase() + '.webp', say: w.c }); if (at <= right) right++;
       var o = {}; for (var k in w) o[k] = w[k]; o.opts = opts; o.right = right; return o;
     };
     var hookAsk = function () {

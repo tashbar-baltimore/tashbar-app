@@ -7,6 +7,9 @@ WSU({
 "id": "g2-ws24",
 "skill": "I can spell /aw/ with aw, au, augh, ough, al and all.",
 "builds": "Unit 23: the sounds in moon and book",
+"cue": {
+"taught": "Rebbe taught us"
+},
 "say": {
 "sauce": "s · au · c · e (the e makes c say /s/)",
 "pause": "p · au · s · e (the s says /z/, the e is silent)"
@@ -69,14 +72,15 @@ WSU({
 "taught": "Rebbe ___ us a new song.",
 "chalk": "Write on the board with ___.",
 "walk": "We ___ to shul.",
-"sought": "He ___ the lost dog all day."
+"sought": "He ___ the lost dog. He did not stop until he found it."
 },
 "CLUE": {
 "pause": "a short stop",
 "jaw": "the part of your face that chews",
 "chalk": "you write on a board with it",
 "small": "not big",
-"paw": "the foot of a cat or dog"
+"paw": "the foot of a cat or dog",
+"sought": "went to find"
 },
 "RHY": [
 [

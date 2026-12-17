@@ -76,7 +76,7 @@ GRU({
       T('We followed the leaves up the stairs. Dovid climbed fastest than Nosson. Binyamin stepped carefullier than Tzvi.', ['fastest', 'carefullier'], 'Tap the 2 wrong words.', '<b>Fastest</b> is for three or more. <b>Carefullier</b> is not a word.', { pay: 'Found both!' }),
       B('Dovid climbed faster than Nosson.', 'Fix the line. Build it.', 'Two boys: <b>faster</b> than.', ['fastest'], { from: 'Dovid climbed fastest than Nosson.', to: '*', alt: ['Nosson climbed faster than Dovid.'] }),
       B('Binyamin stepped more carefully than Tzvi.', 'Fix the line. Build it.', 'An -ly word: <b>more carefully</b>.', ['carefullier'], { from: 'Binyamin stepped carefullier than Tzvi.', to: '*', alt: ['Tzvi stepped more carefully than Binyamin.'] }),
-      B('Yehuda climbed the fastest of all.', 'Add a line. Who was first of all?', 'Of all: <b>fastest</b>.', ['faster'], { to: 'Yehuda climbed the fastest of all.', show: S('Yehuda climbed the ___ of all. (fast)') }),
+      B('Yehuda climbed the fastest of all.', 'Add a line. Who climbed the fastest?', 'Of all: <b>fastest</b>.', ['faster'], { to: 'Yehuda climbed the fastest of all.', show: S('Yehuda climbed the ___ of all. (fast)') }),
       B('Avrumi climbed the most carefully of all.', 'Add a line. Use most.', 'Of all, an -ly word: <b>most carefully</b>.', ['more'], { to: 'Avrumi climbed the most carefully of all.', show: S('Avrumi climbed the ___ of all. (carefully)') })
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>Avrumi ran more faster than Dovid.</b>',
