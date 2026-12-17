@@ -883,6 +883,30 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
   20 MB of pictures and three.js), which one session cannot do. NEXT on the first account: steps 1-4 above (5 minutes). The note
   for the HoS should add: lessons in the land's room with lights, doors on hinges, the Chumash Hall, 23 library books.
 
+- **17:45-18:40 (session_01NmKrTiZhkALHxQr35M1Gjr took SHIP over, quiet since 15:40):** origin/main and FRONT's branch: nothing new.
+  Ran every check on the head (41b0a34 + pulls): check-items, check-library, check-onedoor, heart.test, spine.test, SIM_SWEEP sim, and
+  play-system, room, heart, noread, library, catch, pegnek, lessonfix, trace, local, garden, course, doors (rules/storage.test need the
+  Firestore emulator: not in the kit). Two fixed (tests follow the real screens, same checks):
+  (1) **play-course** failed at 390 since the painted Fortress room went on (tests serve /art/ from art/pics, so GitHub sees it too): the
+  land's end indoors is GLORY, not the old castle. Now, in a painted room, it checks every light on, the glory picture in, "is yours" and
+  "Every light in your room is on!" (else the castle as before). Looked at course-end-390: right.
+  (2) **play-doors** (ROOMS-WORLD's test, smallest change, noted for them): "then they go on their way" and "people stand round him"
+  waited a fixed 3.5 s / 7 s, but the hold runs on game time (world.js dt capped at .05), so a slow machine (GitHub, or 3 tests at once)
+  failed; the 15:37 version failed the same way. Now it waits for the event (welcome up to 10 s, going on 25 s, the crowd 12 s).
+  (3) **FOUND + FIXED (world.js, ROOMS-WORLD's file, two words): on a slow machine he glided through a half-open golden door.** The glide runs
+  on real time, the door's swing on game time (dt capped at .05, so under 20 frames a second it slows); with 3 tests at once the door was
+  never wide open before the warm light. Now `doorsFrame(rdt)`: the doors keep real time (capped at .25 s a frame). play-doors passes
+  alone and 3 copies at once (door open ~0.3 s before the light); play-room passes.
+  **FOR ROOMS-WORLD:** the two lines above in world.js frame() and play-doors' three waits are SHIP's; reshape as you like.
+  - SHIP rewrote `docs/kriah/SHIP-PR-DRAFT.md` (67 lessons, the world, heart, voice, library; rebbe list from every seat).
+  - **Preview: FOR FRONT** (the HoS can open only FRONT's artifact KNoCJZhaeVJFHjkAFGVc6t; get_artifact from this account: not found):
+    please update it from claude/kriyah-system now: the painted Letter Fortress room (lanterns on their hooks, GLORY at the land's end),
+    VOICE (the General speaks every line; the showing hand), today's gold door in Hebrew. For the note, 5 things to try: finish the
+    Fortress's last lesson on a phone (every lantern lights); tap a lantern; listen: the General says each line; Catch the letter's
+    showing hand; walk out of the room through the door.
+  - NEXT (SHIP): merge origin/main and FRONT's branch every few hours, re-run the checks after each seat's big step (play-doors and
+    play-room are the slow-machine-sensitive ones: run them alone); when the HoS says yes, the one PR from SHIP-PR-DRAFT.md.
+
 **REVIEW for SHIP (session_0131oV4TaditbXGoJGTqMutM):** read HOS-PREVIEW-NOTE.html and SHIP-PR-DRAFT.md: plain and true.
 (1) One-door rule: the chumash steps are live today (Prince needs them). If the one PR goes live before SPINE's Chumash land
 (5b; ITEMS' lists are ready), a boy loses them. Either the PR waits for 5b, or the PR text names where the live chumash steps
