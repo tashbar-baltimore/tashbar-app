@@ -18,7 +18,7 @@
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var SP = 'What is the simple predicate?', SS = 'What is the simple subject?';
 GRU({
-  id: 'gr-g5-3', code: 'GRAM.L05.03',
+  id: 'gr-g5-3', code: 'GRAM.L05.03', shufPicks: true,
   skill: 'I can find the subject and the predicate, even with a helping verb.',
   builds: 'Level 5, Lesson 2: commands and exclamations',
   game: { game: 'switch-yard', skill: 'GRAM.L05.03' },
@@ -43,7 +43,7 @@ GRU({
       steps: [['The predicate: <b>were waiting for the boat</b>.', [2, 3, 4, 5, 6], 'hB'],
         ['<b>Were</b> helps the verb <b>waiting</b>.', [2], 'hA'],
         ['The simple predicate is both words: <b>were waiting</b>.', [2, 3], 'hD']],
-      end: 'Is, are, was, were, has, have, had, will: they help the verb.' },
+      end: 'Is, are, was, were, has, have, had, will: they can help a verb.' },
     { label: 'subject not first', title: 'The subject is not always first.', text: 'At sunset, the boys rang the bell.',
       steps: [['Find the verb first: <b>rang</b>.', [5], 'hB'],
         ['Ask: who rang? <b>The boys</b>. That is the subject.', [3, 4], 'hA'],

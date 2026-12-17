@@ -1,7 +1,7 @@
 /* v2/app/grammar/g3-57.js: Grammar Level 3, Lesson 57: Possessive pronouns (GRAM.L03.43).
    SOURCE: skill and order from her Grade 3 grammar book (lesson 74, Possessive Pronouns). Our own sentences.
    The rules taught: a possessive pronoun tells who owns something: my, your, his, its, our, their.
-   One owner: my, your, his, its. More than one: our, their. A possessive pronoun never has an apostrophe (its sail).
+   One owner: my, his, its. More than one: our, their. Your can be one or more. A possessive pronoun never has an apostrophe (its sail).
    Break-tested: her is left out (boys-only cast); it's is never a choice (Lesson 60); your can be one or more, so it is never asked
    as one or more; a word that ends in 's (Shmuli's) is a noun that owns, not a pronoun, and is never called one.
    Two-right test (MISTAKES 64): every owner blank names its owner in a note that gives the meaning, never the word ('(It is Eli's.)',
@@ -35,7 +35,7 @@ GRU({
       end: 'A possessive pronoun tells who owns it.' },
     { label: 'their', title: 'Two owners: <em>their</em>.', text: 'Shmuli and Eli have a tub. Their tub is big.',
       steps: [['The owners: <b>Shmuli and Eli</b>.', [0, 1, 2], 'hA'], ['<b>Their</b> tub belongs to both.', [7, 8], 'hD']],
-      end: 'One owner: my, your, his, its. More than one: our, their.' },
+      end: 'One owner: my, his, its. More than one: our, their. Your can be one or more.' },
     { label: 'its', title: 'Its: no apostrophe.', text: 'The ship tipped. Its sail got wet.',
       steps: [['The owner: <b>the ship</b>.', [0, 1], 'hA'], ['<b>Its</b> sail: no apostrophe.', [4, 5], 'hD']],
       end: 'A possessive pronoun never has an apostrophe.' }

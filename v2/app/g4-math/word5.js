@@ -5,7 +5,7 @@
    Big moment: five trip jobs, each divided and then answered. Shared pieces: g4.js. */
 (function () {
   var R = PV.rnd, B = G4.big;
-  var PIC = { scene: '/pics/core-math-ops0505-today.webp', alt: 'A rebbe with a clipboard watches boys climb into vans, two boys waving from the last van', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-ops0505-today.webp', alt: 'A rebbe with a clipboard watches boys climb into vans, two boys waving from the last van', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   /* story makers: kind up (one more is needed), down (only full ones), left (the remainder is the answer) */
   var T = {
     up: [function (a, b) { return [a + ' boys go on the trip. A van holds ' + b + '.', 'How many vans are needed?', 'vans']; },
@@ -67,7 +67,7 @@
     var s = mk('up', 34, 8, 1); PV.ask(sc, { kind: 'pick', say: s.ask, show: '<div class="tstory">' + s.story + '</div>' + B('34 ÷ 8 = 4 R 2'), opts: s.opts, right: s.right, n: s.opts[s.right], why: s.why }, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Can he buy part of a ticket?', true];
     PV.ask(sc, { kind: 'who', say: 'Shimon has $20. A ticket costs $6. How many?', show: B('20 ÷ 6 = 3 R 2'),
-      opts: [{ name: 'Dovid', say: '4 tickets: round up', pic: PIC.dovid }, { name: 'Chaim', say: '3 tickets: $2 is not enough', pic: PIC.chaim }], right: 1,
+      opts: [{ name: 'Dovid', say: '4 tickets: round up', pic: PIC.dovid }, { name: 'Chaim', say: '2 tickets: $2 is left', pic: PIC.chaim }, { name: 'Eli', say: '3 tickets: $2 is not enough', pic: PIC.eli }], right: 2,
       why: '3 tickets cost $18. The $2 left cannot buy a ticket: <b>3 tickets</b>.', pay: 'Only full tickets!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The question asks who is left.', true];

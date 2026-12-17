@@ -37,8 +37,8 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The shul library', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'About how many chumashim?', show: B('4 × 23'), opts: ['About 9', 'About 90', 'About 900'], right: 1, n: 'about 90',
-      why: '23 is about 20. 4 × 20 = 80. So <b>about 90</b>, a bit more than 80.', pay: 'About 90!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'About how many chumashim?', show: B('4 × 23'), opts: ['About 8', 'About 80', 'About 800'], right: 1, n: 'about 80',
+      why: '23 is about 20. 4 × 20 = <b>80</b>. So about 80.', pay: 'About 80!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 240, say: 'Warm-up! What is 6 × 40?', show: B('6 × 40 = <span style="color:#e0452b">?</span>'), why: '6 × 4 = 24. 24 tens = <b>240</b>.', pay: '240!' }, 'learn', PV.go);
@@ -69,7 +69,7 @@
       why: '4 × 5 = 20: write 0, carry 2. 2 × 5 = 10, plus 2 = 12. <b>120</b>. Dovid wrote 20 in one column. Eli forgot the carried 2.', pay: 'Chaim carried the 2!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Only one digit fits in a column.', true]; PV.ask(sc, I.carry(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Ones, then tens, then hundreds.', true]; PV.ask(sc, I.col(126, 4), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Ones, then tens, then hundreds.', true]; PV.ask(sc, I.col(117, 4), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var ORD = [[34, 7, 'Chumashim'], [126, 4, 'Siddurim'], [45, 8, 'Tehillim'], [208, 3, 'Haggados'], [67, 9, 'Machzorim']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Library orders', run: function bigRun(sc) {
