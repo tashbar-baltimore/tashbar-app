@@ -295,7 +295,7 @@ async function garden(o){
     R.cam.z=1.25; R.cam.x=-5; R.fly({z:1,x:0}, 2600, ease.out); snd('enter');
     guide(front, 2, 'Warm up your eyes and ears! These games are just for you.'); }
   buddy(front, 'jump', 'garden');
-  front.insertAdjacentHTML('beforeend', `<nav class="kkdock always" aria-label="Games">${[['catch','Catch the letter'],['build','Build the word'],['pegs','Which picture?'],['listen','Listening game'],['court','Back to the courtyard']].map(([g,t],i)=>
+  front.insertAdjacentHTML('beforeend', `<nav class="kkdock always" aria-label="Games">${[['catch','Catch the letter'],['build','Build the word'],['pegs','Which picture?'],['listen','Listening game'],['race','One-minute race'],['court','Back to the courtyard']].map(([g,t],i)=>
     `<button class="kkplaque ${g==='court'?'quiet':''}" style="--i:${i}" data-g="${g}"><span>${t}</span></button>`).join('')}</nav>`);
   front.querySelectorAll('[data-g]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { if(host.dataset.going) return; host.dataset.going='1'; snd('choose');
     const v=document.createElement('i'); v.className='kkveil white'; host.appendChild(v); after(380, () => { close(); o.onGo(b.dataset.g); }); }); });

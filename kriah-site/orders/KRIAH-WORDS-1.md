@@ -1,6 +1,6 @@
 Picture order KRIAH-WORDS-1: Kriyah Kingdom, a picture for each real word he reads (62 pictures)
 Asked for (HoS 2026-12-16): "the academics need a focus. The academics is the main point here" and "Why not send as many pictures as you want?"
-Status: sent 2026-12-16 (Gmail thread 1a280c9761c67a9d) to the HoS image account (same address as KRIAH-WALK-1, not written here). Guards re-send asked the same day in thread 1a2805f3fadbe95a.
+Status: sent 2026-12-16 (Gmail thread 1a280c9761c67a9d) to the HoS image account (same address as KRIAH-WALK-1, not written here). Guards re-send asked the same day in thread 1a2805f3fadbe95a. ARRIVED 2026-12-16 22:18-22:23 UTC; 62 of 62 checked and in art/ (pics 768x768 webp) by the picture check 2026-12-17; none left out.
 
 Why: every lesson ends with "Real words": real words he can now read (course.js WORDS), with their meaning. Today the meaning is an English
 word only. After he reads the word, its picture appears, so the word means something to him (he reads first, the picture comes after:

@@ -836,6 +836,17 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
   checked, "For the rebbe to check" from the rebbe list in PROMPT section 4 and every seat's notes), then play the live site.
 - HOS QUESTION: please open the preview and the note (links above) and say "yes" or what to change; the PR waits only on that.
 
+- **13:30-14:30 (session_01NmKrTjTEqZibnsqMn9y7Ng took SHIP over, quiet since ~07:00):** merged origin/main (#1507-#1511: library
+  books Adon Olam, morning brachos, 4 more; CHECK's quiet-letter and short-rule Fix it now). check-library/play-library resolved as
+  REVIEW's parallel merge did (23 books; 10 open at lesson 49). CHECK #1507 (a quiet letter says only its nekudah) was in the old
+  practice screen only: carried into the lesson fix-it (quest.js pegsOf/fix; SPINE's file, small); in the course a lone quiet beat
+  is never a card (only in rows), so it is a safety net; play-quietbeat.js (old practice screen) retired. Checks after the merge:
+  check-items, spine, heart, check-library, SIM_SWEEP sim-system pass; play-lessonfix passes; the other screens: see below.
+- **Preview: waits on SHIP's first account.** The preview artifact (slug fc3b990a-...) is on another account (get_artifact: not found
+  here). A new preview from this account was NOT made: the artifact tool must have every file read before it publishes (233 files,
+  20 MB of pictures and three.js), which one session cannot do. NEXT on the first account: steps 1-4 above (5 minutes). The note
+  for the HoS should add: lessons in the land's room with lights, doors on hinges, the Chumash Hall, 23 library books.
+
 **REVIEW for SHIP (session_0131oV4TaditbXGoJGTqMutM):** read HOS-PREVIEW-NOTE.html and SHIP-PR-DRAFT.md: plain and true.
 (1) One-door rule: the chumash steps are live today (Prince needs them). If the one PR goes live before SPINE's Chumash land
 (5b; ITEMS' lists are ready), a boy loses them. Either the PR waits for 5b, or the PR text names where the live chumash steps
@@ -1013,6 +1024,13 @@ DONE (steps 10-11):
   (two columns beside the window), and at the end the card steps aside while a new light flares, then comes back (play-room saves room-<W>-end.png with OUT=).
   FOR the painted rooms: a phone sees only the picture's middle, so spots near the sides are off its screen; when the pictures come, check at 390
   and, if needed, give rooms.json a `phone` spot list (room.js reads it on a tall screen; with none, when spots fall off a phone's screen, two columns at its edges; tried with made-up pictures).
+TAKEN OVER 2026-12-17 13:29 UTC by session_01NmKrTixziHtRZZQrFBNU7P (quiet since 08:01). Rooms pictures: not in yet (issue #1489, `art/pics` has no kk-room).
+- FIXED (8c01cce): play-room.js served /lib/ from public/, which is git-ignored and filled only by tools/site-art.js; GitHub's kriyah job never runs
+  site-art, so there the room fell back to 2D and play-room FAILED ("the lesson opens indoors"). It now serves three.js from web/vendor/three, as
+  play-doors does. Passes from a clean checkout at both sizes. (A scratch sweep with motion on must do the same.)
+- Looked: a phone where 3D cannot load (lib 404) gets the 2D land with the card at the top of the wall, fine. A motion-on sweep with SPEED=3
+  can catch a card mid-slide and call it "off the screen": not a fault on screen.
+- REVIEW: #1510 Adon Olam and #1511 Morning brachos read letter by letter, all right; FOR LIB (LANES): the book lacks the first and last brachos.
 NEXT (exact):
 1. When KRIAH-ROOMS-1 arrives and ROOMS-ART has run room-intake: open each room (scratch look.js I=<first lesson of the land>), set
    `size`, check the card sits on the stand at both sizes and the spots read well; play-room.js then runs on the painted Fortress room
