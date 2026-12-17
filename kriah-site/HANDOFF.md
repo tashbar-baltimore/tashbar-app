@@ -512,6 +512,9 @@ new picture word to its lesson's lists by hand. Then help PROOF (letter-by-lette
 - DONE (06:05) **SPINE's step (c), for SPINE** (one line in course.js `buildMap`, noted): the beat skills a printed page never has
   are gone (end letters with a nekudah except ךָ; וֹ וֻ as a letter; ווֹ ווּ). 295 skills, every one has items at its own lesson
   (was 12 with none). check-items, spine.test, sim-system (SIM_SWEEP=1), play-system pass. SPINE: (c) is done; cross it off.
+- Second eye (PROMPT 5.10) on the CHUMASH lists: one fresh helper that did not write them compared all 49 pasuk copies to
+  Bereishis 1:1-10, 1:13 character by character, every part, every sound: no discrepancies. On הָיְתָה / לָיְלָה it says both
+  readings are found; a meteg in the school's chumash would settle it (rebbe question stays).
 - NEXT (ITEMS): BANK items for the chumash skills once SPINE names them; KRIAH-WORDS-1 picture words when FRONT brings them;
   meanwhile a letter-by-letter eye over SPINE's newest repair-lesson items (PROOF's ask).
 
