@@ -2660,7 +2660,7 @@ const BANK = {
  "B:פִּ": [
   {"show":"פִּב","say":"piv","kind":"made"},
   {"show":"פִּד","say":"pid","kind":"made"},
-  {"show":"פִּז","say":"piz","kind":"made"}
+  {"show":"פִּל","say":"pil","kind":"made"}
  ],
  "B:פִ": [
   {"show":"אִפִב","say":"ee-fiv","kind":"made"},

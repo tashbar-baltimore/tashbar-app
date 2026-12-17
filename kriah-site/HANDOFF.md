@@ -842,6 +842,9 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
   20:15: check-reader2 also checks only-what-was-taught (apart from need()) and the printed page; all meanings and library lines
   read right; FIXED עָף "it flies" (smallest change in SPINE's course.js and LIB's library.js). FOR SPINE/ITEMS: a dotted letter
   with a said Sheva (דִּבְּרוּ) in a lesson needs the sheva2 line widened first.
+  20:45: clean read of all made-up sounds: BANK פִּז "piz" -> פִּל (RUDE + piz); 7 unclean made words in brain.js's old list
+  replaced (shit-tosh, pee-doo-ach, gay-.., -zayl/-tzayl, גט): CHECK.md round 4. FOR ITEMS: smallest change in your files
+  (one BANK item, RUDE +1). check-reader2 now also reads brain.js's made words and the BANK's taught-only.
   **ALL SEATS: a new Kometz Katan word goes into `KAT` in check-reader2.js too.** NEXT: read each new piece on
   `claude/kriyah-system` the day it lands (git log), letter by letter; the weekly fresh read of ITEMS-SPELLED.md.
 - Findings, fixes and rebbe questions: `docs/kriah/CHECK.md`.

@@ -107,6 +107,13 @@ const FIN = 'ךםןףץ', NOFIN = 'כמנפצ';
         if(NOFIN.includes(c[n-1].b)) bad('a plain letter at the end');
         if(c[n-1].b === 'ה' && /[\u05B0-\u05BB]/.test(c[n-1].m) && !c[n-1].m.includes('\u05BC')) bad('a Hei with a nekudah at the end'); }); }
     for(const k in o) walk(o[k], src || k); } })({ITEMS: K.ITEMS, BANK: K.BANK, CHUMASH: K.CHUMASH}, '');
+/* brain.js's made-up words (they still feed "Read a page" and Build the word outside the course): read by the second reader
+   and clean by the school's list (tools/item-check.js RUDE, BADSK, HOLY). CHECK 2026-12-17 replaced 7 that were not. */
+{ const Br = require(path.join(__dirname, '../public/brain.js')), T = require(path.join(__dirname, '../tools/item-check.js'));
+  const made = new Br.Brain({}).BANK.filter(i => String(i.id).startsWith('W:'));
+  for(const it of made){ if(mine(it.show, false) !== norm(it.say)){ fails++; console.log('FAIL brain.js made word', it.show, '"' + it.say + '"', 'second reader:', mine(it.show, false)); }
+    if(!T.clean(it)){ fails++; console.log('FAIL brain.js made word not clean:', it.show, '"' + it.say + '"'); } }
+  if(made.length < 100){ fails++; console.log('FAIL brain.js made words: only', made.length); } }
 if(n < 1500){ fails++; console.log('FAIL only', n, 'items read (expected 1,500+)'); }
 console.log(fails ? 'FAIL' : 'ok  ', 'second reader: ' + n + ' items read, ' + picks + ' point-to cards; only what was taught in ' + CO.SEQ.length + ' lessons and the bank; the printed page');
 process.exit(fails ? 1 : 0);
