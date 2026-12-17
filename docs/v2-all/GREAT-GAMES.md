@@ -69,6 +69,7 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | The Builders' Yard RE-SCORE (2026-12-17 03:34, 3f38c14d) | 2 | 3 | 4 | 2 | 4 | 4 | 4 | 4 | 4 | 4 | no | `reviews/builders-yard-great.md` |
 | The Builders' Yard (2026-12-17, 27950503) | 2 | 2 | 3 | 2 | 3 | 4 | 3 | 4 | 2 | 4 | no | `reviews/builders-yard-great.md` |
+| The Sky Bridges RE-SCORE (2026-12-17 17:00, 6d8ecb6dc, SKY-GDIR-3: GKIT opening and payoff, quicker walk) | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | no (graphics waits on GAMES-SKY-5) | `reviews/sky-bridges-great.md` |
 | The Sky Bridges RE-SCORE (2026-12-17 14:55, 1d83326b, story opening and finale in) | 4 | 4 | 4 | 3 | 3 | 4 | 4 | 4 | 4 | 4 | no | `reviews/sky-bridges-great.md` |
 | The Sky Bridges RE-SCORE (2026-12-17 03:42, 92517f1b, rule 15 in) | 3 | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 4 | 4 | no | `reviews/sky-bridges-great.md` |
 | The Sky Bridges (2026-12-17, 4724c86d, before 2G2's rule-15 upgrade) | 3 | 3 | 3 | 3 | 3 | 2 | 4 | 4 | 4 | 4 | no | `reviews/sky-bridges-great.md` |
