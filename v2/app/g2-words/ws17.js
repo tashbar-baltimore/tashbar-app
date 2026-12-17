@@ -168,7 +168,7 @@ WSU({
 "sortHint": "Think of the word. Is it er, ir, ur or or?",
 "hook": {
 "label": "On the farm",
-"title": "Her, bird, fur: one sound.",
+"title": "Shirt, herd: one sound.",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park with a big tree and a bench",
 "pair": [

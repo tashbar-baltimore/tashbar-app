@@ -16,10 +16,12 @@ Session session_019CjfB6DGCuJjAeUUC4VjGr, 2026-12-17 (PROMPT-V6 seat 5).
 - When a tap ask could catch another pile's word by its letters (store has o-r, roar has a-r), the group has a `tapSay` that names it exactly (MISTAKES 62).
 - Until WS-KIT-2 arrives, the openings use the kit backgrounds (`ws-bg-*`).
 
+- WS-G2-B: Pass (REV4, `docs/v2-gallery/reviews/g2-words-b-rev4.json`), 0 wrong; notes fixed 2026-12-17; Units 16-20 meet every rule (audit 282 of 287).
+- Kept "Zaidy" (the WS-KIT cast name, Units 1-20); HOS QUESTION: Zaidy or Zeidy for the whole app?
+
 ## Next (exact)
 1. DONE 2026-12-17: `who.c` in ws1-ws15 (3 spellers; 30 OK, 0 fails); re-review asked (WS-G2-A-WHO). `decodable.py` now counts `c` like `say`.
-2. While WS-G2-B waits (review gate: build nothing new): review the oldest batch I did not build, or bring in pictures that came back (WS-KIT-2 if it was sent).
-3. When WS-G2-B comes back: fix every point, then Units 21-25 (ou/ow, oy/oi, variant vowels, aw/au/al, short ea/ou/y), same way.
+2. Units 21-25 (batch WS-G2-C), now being built (ou/ow, oy/oi, variant vowels, aw/au/al, short ea/ou/y), same way.
 4. Snowline levels WS16+ are seat 1G's (`node v2/app/games/snowline/mk-ws.js`); until then the game half says Coming soon.
 
 ## How to check
