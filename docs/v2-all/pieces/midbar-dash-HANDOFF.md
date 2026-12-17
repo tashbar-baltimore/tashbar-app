@@ -9,21 +9,23 @@ Work list: GDIR's review `docs/v2-all/reviews/midbar-dash-great.md` (scores 4 3 
 
 3. **Suspense (GDIR change 3, 2026-12-17):** the storm builds on screen as its meter fills: the sky darkens to dust, a warm haze thickens, short sand streaks blow across (scene.js final pass, uniform uHaze = R.storm; play.js sets it; off in calm mode). Each right door already lowers R.storm, so the sky clears. Looked at storm 0.1, 0.5, 0.9 at 1366 and 0.9 at 390: doors and their letters stay readable.
 4. **Sound (GDIR change 4, 2026-12-17):** recorded music from the library: W1 and W5 game-music-city, W2 mus-rock-board, W3 game-music-play, W4 mus-gameshow-board, W6 and calm runs game-music-kingdom, the Great Gate game-music-boss (audio.js REC, recStart, boss; main.js phase change). A whoosh (sfx-whoosh-2) through a right door, a thunk (sfx-thunk) on a wrong one, game-jingle-start at the run start, game-jingle-chapter at the end. The frame asks for them at boot (`clips`); the host page fetches them from /sounds/ (index.html SOUNDS, which also makes the 2.0 build copy them). The code tune plays only until a recording arrives. Checked: all 11 arrive, W1 run plays game-music-city, no errors (not heard: the test browser has no speakers).
+5. **Stand-ins, textures (RULES 17, 2026-12-17):** library textures replace the code ones as soon as they arrive (scene.js realTextures, groundTex; main.js TEXPICS asked with the basic pictures; data.js ART; build.js ships game-tex-*): walls game-tex-sandstone (also its bump), wood and dark wood game-tex-planks, water game-tex-water, gorge rock game-tex-canyon, rope game-tex-rope, the ground game-tex-sand tinted to each world's sand colour. The code ones stay only as a fallback while loading. Looked at W1.1, W2.1, W3.1, W5.1 at 1366: no errors.
 
 ## Next (exact)
-5. **Stand-ins (RULES 17):** swap the code textures for library ones (below).
+5b. **Rule 12 (NEVER BEND):** "Which group?" gates with only 2 doors (W5.1 Birchos Hashachar: 2 bins). Fix before anything else.
+5c. Stand-ins left: lanterns, chest, water jar, cave mouth, rocks/boulder built from shapes (search the library; else one kit order, model `docs/art-orders/GAME-E5-3.md`).
 6. **Feel (change 5):** doors at least 60 px wide on a phone before he must choose (the zoom from 2026-12-16 gives ~90 px; measure).
 Then ask GDIR to re-score (line in the review queue in LANES.md).
 
 ## Stand-ins (RULES 17: code-drawn, to be replaced)
 | What | Where in code | Picture to use |
 |---|---|---|
-| Stone of the door walls (and its bump) | scene.js stoneCanvas -> T.wallMat, T.gildMat | library `game-tex-sandstone` (or `goldstone`) |
-| Wood of planks, posts, doors' frames | scene.js woodCanvas -> T.woodMat; T.darkWood (plain colour) | library `game-tex-planks`; dark wood: `game-tex-bark` or planks tinted |
-| Water (pools, springs) | scene.js rippleCanvas -> T.waterMat | library `game-tex-water` |
-| Gorge rock | scene.js rockCanvas -> T.rockTex | library `game-tex-canyon` |
-| Sand ground | scene.js sandCanvas (per world colour) | library `game-tex-sand` |
-| Rope of the bridge | T.rope (plain colour) | library `game-tex-rope` |
+| DONE 2026-12-17: Stone of the door walls (and its bump) | scene.js stoneCanvas -> T.wallMat, T.gildMat | library `game-tex-sandstone` (or `goldstone`) |
+| DONE: Wood of planks, posts, doors' frames | scene.js woodCanvas -> T.woodMat; T.darkWood (plain colour) | library `game-tex-planks`; dark wood: `game-tex-bark` or planks tinted |
+| DONE: Water (pools, springs) | scene.js rippleCanvas -> T.waterMat | library `game-tex-water` |
+| DONE: Gorge rock | scene.js rockCanvas -> T.rockTex | library `game-tex-canyon` |
+| DONE: Sand ground | scene.js sandCanvas (per world colour) | library `game-tex-sand` |
+| DONE: Rope of the bridge | T.rope (plain colour) | library `game-tex-rope` |
 | Sky when no picture | scene.js skyCanvas (fallback only; worlds have sky pictures) | keep as fallback |
 | Lanterns (box + cone + ring), the chest (boxes), the water jar (lathe), the cave mouth, rocks and boulder (lumpy shapes) | moments.js 24, 37, 157-164; play.js 154-166 | library first (search: lantern, chest, jar, rock); else the game's kit order |
 | A boy built from capsules | play.js codeBoy | only when the runner pictures are missing (never in the built game); remove when Order 9 is in |
