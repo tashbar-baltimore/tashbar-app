@@ -4,7 +4,7 @@
    Big moment: put the jars in order, three rounds. Shared pieces: g4.js. */
 (function () {
   var R = PV.rnd, F = PV.fmt, B = G4.big;
-  var PIC = { scene: '/pics/core-math-alg0501-today.webp', alt: 'A boy drops a coin into the next of a row of jars that each hold a little more', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-alg0501-today.webp', alt: 'A boy drops a coin into the next of a row of jars that each hold a little more', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var near = function (n, k) { var s = String(n).split(''), L = s.length, q = R(1, Math.min(k || 4, L - 1)); var d = +s[q], e = R(0, 9); while (e === d) e = R(0, 9); s[q] = String(e); return +s.join(''); };
   var six = function () { return R(100000, 999999); }, five = function () { return R(10000, 99999); };
   var I = {
@@ -54,8 +54,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Go left to right until a digit differs.', false]; var it = I.sign([352481, 352418]); it.pay = '352,481 > 352,418!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count the digits first.', true];
     PV.ask(sc, { kind: 'who', say: '89,999 or 102,000: which is more?', show: B('89,999 &nbsp; or &nbsp; 102,000'),
-      opts: [{ name: 'Dovid', say: '89,999. It starts with an 8.', pic: PIC.dovid }, { name: 'Chaim', say: '102,000. It has more digits.', pic: PIC.chaim }], right: 1,
-      why: '102,000 has 6 digits; 89,999 has 5. <b>102,000</b> is more.', pay: 'Chaim counted the digits!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '89,999. It starts with an 8.', pic: PIC.dovid }, { name: 'Chaim', say: '102,000. It has more digits.', pic: PIC.chaim }, { name: 'Eli', say: '89,999. It has more 9s.', pic: PIC.eli }], right: 1,
+      why: '102,000 has 6 digits; 89,999 has 5. <b>102,000</b> is more. Count the digits first, not the 9s.', pay: 'Chaim counted the digits!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the first place that differs.', true]; PV.ask(sc, I.rank(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Check each one against the target.', true]; PV.ask(sc, I.more(), 'learn', PV.go); } });

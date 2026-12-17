@@ -6,7 +6,7 @@
    Kinds: pick, expr (pv.js), pad, who. Shared pieces: ../g4-math/g4.js. Part two: The Builders' Yard (level to come: "Coming soon"). */
 (function () {
   var R = PV.rnd, F = PV.fmt, B = G4.big, X = PV.X, T = PV.xtxt, V = PV.xval;
-  var PIC = { scene: '/pics/core-c45-p-bakery.webp', alt: 'Friday morning in a kosher bakery', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-c45-p-bakery.webp', alt: 'Friday morning in a kosher bakery', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var RULE = 'The order: ( ) first. Then × and ÷, from the left. Then + and −, from the left.';
   var ex = function (t, say, why) { return { kind: 'expr', t: t, n: V(t), say: say || 'Work it out. Tap the sign to do first.', short: T(t), why: why || T(t) + ' = <b>' + F(V(t)) + '</b>.', whyFirst: RULE }; };
   var lab = function (w) { return '<span style="font-size:.55em;color:#7a6a55">' + w + ': </span>'; };
@@ -98,8 +98,8 @@
     var it = I.write(0); it.pay = 'You wrote it!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Look at what is done to the sum.', true];
     PV.ask(sc, { kind: 'who', say: 'Compare the top to the sum. Who\'s right?', show: B(lab('Top') + '4 × (329 + 58)') + B(lab('Sum') + '329 + 58'),
-      opts: [{ name: 'Dovid', say: 'It is 4 more.', pic: PIC.dovid }, { name: 'Chaim', say: 'It is 4 times as big.', pic: PIC.chaim }], right: 1,
-      why: '4 × the sum is 4 groups of it: <b>4 times as big</b>. 4 more would be (329 + 58) + 4.', pay: 'Chaim did not even work it out!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: 'It is 4 times as big.', pic: PIC.dovid }, { name: 'Chaim', say: 'It is 4 more.', pic: PIC.chaim }, { name: 'Eli', say: 'It is the same. Same numbers.', pic: PIC.eli }], right: 0,
+      why: '4 × the sum is 4 groups of it: <b>4 times as big</b>. 4 more would be (329 + 58) + 4. Eli saw the same numbers, but not the 4 ×.', pay: 'Dovid did not even work it out!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Read the ( ) as one thing.', true]; PV.ask(sc, I.read(2), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is it groups of the sum, or the sum and a bit?', true]; PV.ask(sc, I.cmp(), 'learn', PV.go); } });
