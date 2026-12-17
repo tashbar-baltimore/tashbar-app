@@ -113,7 +113,7 @@
       { kind: 'pad', n: -9, max: 2, neg: true, say: 'Subtract. Add the opposite.', show: B(sg(-4) + ' − 5 = ' + Q), short: sg(-4) + ' − 5', why: sg(-4) + ' + ' + p(-5) + ' = <b>' + sg(-9) + '</b>.' },
       { kind: 'pad', n: 6, max: 2, say: 'What is the GCF of 18 and 24?', show: B('GCF of 18 and 24 = ' + Q), short: 'GCF 18, 24', why: '18 = 6 × 3. 24 = 6 × 4. <b>6</b>.' },
       { kind: 'expr', t: X('+', 4, X('×', X('^', 2, 3), 2)), n: 20, say: 'Power, then ×, then +.', short: '4 + 2³ × 2', why: '2<sup>3</sup> = 8. 8 × 2 = 16. 4 + 16 = <b>20</b>.' },
-      { kind: 'area', a: 73, b: 6, n: 438, say: 'Split 73. Work out 6 × 73.', short: '6 × 73', why: '6 × 70 = 420. 6 × 3 = 18. Add: <b>438</b>.' },
+      { kind: 'mcol', a: 73, b: 6, n: 438, say: 'Multiply in columns.', short: '73 × 6', why: '3 × 6 = 18: write 8, carry 1. 7 × 6 + 1 = 43. <b>438</b>.' },
       I.mul()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });

@@ -34,7 +34,7 @@ if (only) {
     html = html.replace(JSON.stringify(k) + ':' + JSON.stringify(assets[k]) + ',', '').replace(',' + JSON.stringify(k) + ':' + JSON.stringify(assets[k]), '');
   }
   html = html.replace(/<script id="qs-bank">[\s\S]*?<\/script>\s*/, '');
-  html = html.replace('<script id="qs-main">', () => `<script id="qs-only">window.QS_ONLY = (window.QS_BOARDS || []).find(b => b.id === ${JSON.stringify(only)});</script>\n<script id="qs-main">`);
+  html = html.replace('<script id="qs-main">', () => `<script id="qs-only">window.QS_ONLY = (window.QS_BOARDS || []).find(b => b.id === ${JSON.stringify(only)}); window.QS_JUST_PLAY = true;</script>\n<script id="qs-main">`);
 }
 fs.writeFileSync(out, html);
 console.log(out, (fs.statSync(out).size / 1048576).toFixed(1) + ' MB,', Object.keys(assets).length, 'files inside');

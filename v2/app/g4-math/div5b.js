@@ -98,7 +98,7 @@
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
       { kind: 'qr', a: 53, b: 6, q: 8, r: 5, n: '8 R 5', say: 'Divide 53 ÷ 6. What is left?', short: '53 ÷ 6', why: '6 × 8 = 48. 5 left: <b>8 R 5</b>.' },
-      { kind: 'area2', a: 31, b: 24, n: 744, say: 'Multiply 31 × 24 in four parts.', short: '31 × 24', why: '600 + 20 + 120 + 4 = <b>744</b>.' },
+      { kind: 'mul2', a: 31, b: 24, n: 744, say: 'Multiply 31 × 24.', short: '31 × 24', why: 'Row 1: 31 × 4 = 124. Row 2: 31 × 20 = 620. Add: <b>744</b>.' },
       { kind: 'pad', n: 800, say: 'What is 5,600 ÷ 7?', show: Q('5,600 ÷ 7 = ?'), why: '56 hundreds ÷ 7 = 8 hundreds: <b>800</b>.' },
       { kind: 'mcol', a: 1209, b: 8, n: 9672, say: 'Multiply in columns. Start at the ones.', short: '1,209 × 8', why: '9 × 8 = 72. 0 × 8 + 7 = 7. 2 × 8 = 16. 1 × 8 + 1 = 9. <b>9,672</b>.' },
       I.rem3()   /* today's skill in the mixed review (MISTAKES 7) */
