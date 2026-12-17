@@ -10,8 +10,7 @@
    /pics/game-tex-plaster.webp /pics/game-tex-rooftile.webp /pics/game-tex-water.webp /pics/game-tex-goldstone.webp
    /pics/ycb-cloud-1.webp /pics/ycb-cloud-2.webp /pics/ycb-cloud-3.webp /pics/ycb-cloud-4.webp /pics/game-cloudsea-1.webp /pics/game-cloudsea-2.webp
    /pics/game-falls-2.webp /pics/game-tex-brick.webp
-   /models/game-peak-snow-2.glb /models/game-lantern-2.glb
-   /models/game-house-2.glb /models/game-shul-2.glb /models/game-crystal.glb /models/game-eagle.glb */
+   /models/game-shul-2.glb (GAMES-SKY-5 replaced the library peaks, lanterns, houses, crystal and eagle with painted cut-outs) */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
 
@@ -69,6 +68,13 @@ export async function createSky(canvas) {
   const PINE_H = [321, 321, 216], ROCK_W = [322, 240, 194];
   function pinePanel(h, i) { const s = h / PINE_H[i], p = cellPanel(PINES, 3, i, s, 366, 366, 25); const g = new THREE.Group(); g.add(p); g.add(blob(h * 0.28)); return g; }
   function rockPanel(w, i) { const s = w / ROCK_W[i], p = cellPanel(ROCKS, 3, i, s, 366, 366, 26); const g = new THREE.Group(); g.add(p); return g; }
+  /* GAMES-SKY-5 (RULES 17): the village houses, the lamp posts, the crystal, the eagle and the far peaks are painted cut-outs (no library models left) */
+  const HOUSES = '/pics/game-sky-houses.webp', LAMPS = '/pics/game-sky-lamps.webp', CRYS = '/pics/game-sky-crystal.webp', EAG1 = '/pics/game-sky-eagle-1.webp', EAG2 = '/pics/game-sky-eagle-2.webp', PEAKS = '/pics/game-sky-peaks.webp';
+  let houseN = 0;
+  function housePanel(h, i) { if (i == null) i = houseN++ % 3; const p = cellPanel(HOUSES, 3, i, h / 305, 366, 366, 17); const g = new THREE.Group(); g.add(p); g.add(blob(h * 1.0)); return g; }
+  /* a lamp post: cell 1 dark, cell 2 lit; g.userData.lit(true) swaps in the lit lantern */
+  function lampPanel(h, lit) { const s = h / 468, off = cellPanel(LAMPS, 2, 0, s, 512, 512, 23), on = cellPanel(LAMPS, 2, 1, s, 512, 512, 23), g = new THREE.Group();
+    g.add(off); g.add(on); g.add(blob(h * 0.22)); g.userData.lit = v => { on.visible = !!v; off.visible = !v; }; g.userData.lit(lit); return g; }
 
   /* ---------- sky and light: a gold morning that turns to evening as the road nears the market ---------- */
   const DAY = { top: new THREE.Color(0x3d7fd0), hor: new THREE.Color(0xcfe8fb), glow: new THREE.Color(0xfff0c8), fog: new THREE.Color(0xd8ecfa), sun: new THREE.Color(0xfff0d0), hemi: new THREE.Color(0xdbeaff) };
@@ -107,7 +113,7 @@ export async function createSky(canvas) {
   /* ---------- the shared models ---------- */
   const gl = new GLTFLoader(), MODELS = {};
   const load = u => new Promise(res => gl.load('/models/' + u + '.glb', g => res(g.scene), undefined, () => res(null)));
-  await Promise.all(['game-peak-snow-2', 'game-lantern-2', 'game-house-2', 'game-shul-2', 'game-crystal', 'game-eagle'].map(async n => { MODELS[n] = await load(n); }));
+  await Promise.all(['game-shul-2'].map(async n => { MODELS[n] = await load(n); }));
   /* a model at height h (its own proportions kept) */
   function model(n, h, shadow) { const src = MODELS[n]; if (!src) return new THREE.Group(); const o = src.clone(true);
     const b = new THREE.Box3().setFromObject(o), sz = b.getSize(new THREE.Vector3()); o.scale.setScalar(h / Math.max(0.01, sz.y));
@@ -115,7 +121,11 @@ export async function createSky(canvas) {
 
   /* far snowy peaks in the haze */
   const rp = rnd(19);
-  for (let i = 0; i < 10; i++) { const pk = model('game-peak-snow-2', 70 + rp() * 70, false); pk.position.set(-200 + i * 70 + rp() * 30, -55, -460 - rp() * 160); pk.rotation.y = rp() * 6; scene.add(pk); }
+  /* a painted band (game-sky-peaks), two rows of it, in the haze; it keeps pace with the camera like the far islands, so the range never runs out */
+  const peaks = new THREE.Group(); scene.add(peaks);
+  [[0, -470, 1, 0xdfe9f6], [520, -500, 0.8, 0xe8eef8], [-520, -500, 0.85, 0xe8eef8], [1040, -470, 1, 0xdfe9f6], [-1040, -470, 1, 0xdfe9f6]].forEach(([x, z, k, tint]) => {
+    const m = new THREE.MeshBasicMaterial({ map: TL.load(PEAKS), transparent: true, alphaTest: 0.05, depthWrite: false, fog: false, color: tint }); m.map.colorSpace = THREE.SRGBColorSpace; m.userData.base = new THREE.Color(tint); cutMats.push(m);
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(1100 * 0.6 * k, 275 * 0.6 * k), m); p.position.set(x * 0.6, -100 + 40 * k, z); p.renderOrder = -8; peaks.add(p); });
 
   /* ---------- islands ---------- */
   const meadowM = mat('meadow', 3, 1), soilM = mat('trail', 3, 1), rockM = mat('cliffrock', 3, 2), graniteM = mat('granite', 2, 4);
@@ -146,11 +156,11 @@ export async function createSky(canvas) {
   function pine(h) { const p = pinePanel(h, Math.floor(Math.random() * 3)); p.userData.ph = Math.random() * 6; sway.push(p); if (sway.length > 60) sway.shift(); return p; }
   function landmark(isl, kind, r) {
     const sh = -(isl.userData.len || 9) * 0.2, add = (o, x, z, ry) => { o.position.set(x + sh, 0, z); o.rotation.y = ry || 0; isl.add(o); grow(o); return o; };
-    if (kind === 'house') { add(model('game-house-2', 2.9), 0.6, -1.0, 0.35); add(pine(3.6), -1.9, -1.3); }
+    if (kind === 'house') { add(housePanel(2.9), 0.6, -1.0); add(pine(3.6), -1.9, -1.3); }
     else if (kind === 'shul') { add(model('game-shul-2', 3.0), 0.4, -1.2, -0.3); add(pine(3.4), -2.1, -1.3); }   /* SKY-GDIR-2 (RULES 17): the code-built mill and well are gone; library model and painted cut-outs only */
     else if (kind === 'rocks') { add(rockPanel(1.3, 1), -0.9, -0.9); add(rockPanel(0.9, 0), 0.7, -0.6); add(pine(3.8), 1.7, -1.5); add(pine(3.0), -2.1, -1.4); }
     else if (kind === 'grove') { add(pine(3.4), -1.6, -1.3); add(pine(4.4), 0.2, -1.7); add(pine(3.0), 1.9, -1.2); add(rockPanel(1.1, 0), -0.6, -0.5); add(rockPanel(0.8, 2), 1.1, -0.4); }   /* the code-drawn stone gate looked out of place (HoS 2026-12-17): a grove of painted pines and rocks */
-    else if (kind === 'lamps') { add(model('game-lantern-2', 1.7), -1.2, -0.8); add(model('game-lantern-2', 1.7), 1.2, -0.8); add(pine(3.8), 0, -1.6); }
+    else if (kind === 'lamps') { add(lampPanel(1.9, false), -1.2, -0.8); add(lampPanel(1.9, false), 1.2, -0.8); add(pine(3.8), 0, -1.6); }
     else { add(pine(3.6), -1, -1.2); add(pine(2.8), 1.4, -0.9); }
   }
   /* nothing pops in: a new piece grows in over a quarter second */
@@ -160,7 +170,7 @@ export async function createSky(canvas) {
   /* the background: islands far off and in the middle depths, never in the band where he aims */
   const back = new THREE.Group(); scene.add(back); const rb = rnd(5);
   for (let i = 0; i < 9; i++) { const len = 9 + rb() * 12, isl = island(len, 7, 100 + i, true); isl.position.set(-60 + i * 34 + rb() * 14, -26 + rb() * 6, -110 - rb() * 120); isl.scale.setScalar(0.8 + rb() * 0.7);
-    if (rb() < 0.6) { const h = rb() < 0.5 ? model('game-house-2', 3, false) : pinePanel(3, Math.floor(rb() * 3)); h.position.set(0, 0, -1); isl.add(h); } back.add(isl); }
+    if (rb() < 0.6) { const h = rb() < 0.5 ? housePanel(3, Math.floor(rb() * 3)) : pinePanel(3, Math.floor(rb() * 3)); h.position.set(0, 0, -1); isl.add(h); } back.add(isl); }
 
   /* ---------- the road: near island, the gap, the far landing ---------- */
   const road = new THREE.Group(); scene.add(road);
@@ -204,7 +214,9 @@ export async function createSky(canvas) {
 
   /* ---------- a new gap. Its width comes from a range, never from the answer; for a whole the card shows (7 + ? = 10, 11 − 8, 24 ÷ 6)
      the plank size is the whole's, so the part he knows already lies there as a stub ---------- */
-  const crystal = model('game-crystal', 0.9); crystal.visible = false; scene.add(crystal);
+  const crystal = new THREE.Group(), crysCalm = cellPanel(CRYS, 2, 0, 0.9 / 417, 512, 512, 48), crysShine = cellPanel(CRYS, 2, 1, 0.9 / 417, 512, 512, 48);
+  crysShine.visible = false; crystal.add(crysCalm); crystal.add(crysShine); crystal.visible = false; scene.add(crystal);
+  const crysFade = o => [crysCalm, crysShine].forEach(p => { p.material.opacity = o; });
   function newGap(it, kind) {
     const a = it.a, b = it.b, op = it.op, r = Math.random;
     const w = (kind === 'spire' ? 4.2 + r() * 1.6 : 5.2 + r() * 2.6) * (camera.aspect < 0.8 ? 0.72 : 1);   /* a phone gets shorter gaps, so the builder and his beam fill the screen (review 2) */
@@ -215,7 +227,7 @@ export async function createSky(canvas) {
     farX = edge + w + far.userData.len / 2; far.position.set(farX + 4, -1.5, 0); road.add(far); slideT = 0;
     if (kind === 'market') market(far); else if (kind !== 'spire') { islN++; landmark(far, SETTINGS[islN % SETTINGS.length]); }
     if (stub > 0 && gap.u) { gap.stubG = beamOf(stub, () => BLUE, gap.u); gap.stubG.position.set(edge, 0, 0); road.add(gap.stubG); }
-    crystal.visible = !!wantCrystal; crystal.position.set(edge + w / 2, 1.5, 0.2); crystal.userData = { k: 0, s0: crystal.userData.s0 || crystal.scale.x }; crystal.scale.setScalar(crystal.userData.s0);
+    crystal.visible = !!wantCrystal; crystal.position.set(edge + w / 2, 1.5, 0.2); crystal.userData = { k: 0, s0: crystal.userData.s0 || crystal.scale.x }; crystal.scale.setScalar(crystal.userData.s0); crysFade(1); crysShine.visible = false; crysCalm.visible = true;
     mist.position.set(edge + w / 2, -5.6, 0.5); buildSafety(edge, w);
     return gap;
   }
@@ -224,14 +236,14 @@ export async function createSky(canvas) {
   const lamps = [];
   function market(isl) {
     const len = isl.userData.len;
-    const h1 = model('game-house-2', 3.1); h1.position.set(-3.2, 0, -1.3); h1.rotation.y = 0.3; isl.add(h1);
-    const h2 = model('game-house-2', 2.6); h2.position.set(3.6, 0, -1.4); h2.rotation.y = -0.4; isl.add(h2);
+    const h1 = housePanel(3.1, 0); h1.position.set(-3.2, 0, -1.3); isl.add(h1);
+    const h2 = housePanel(2.6, 2); h2.position.set(3.6, 0, -1.4); isl.add(h2);
     [[-0.6, GOLD], [1.6, BLUE]].forEach(([x, c]) => { const aw = mesh(new THREE.BoxGeometry(1.7, 0.08, 0.9), plankMat(c)); aw.position.set(x, 1.45, -0.6); aw.rotation.x = 0.25; isl.add(aw);
       [-0.75, 0.75].forEach(dx => { const p = mesh(new THREE.BoxGeometry(0.08, 1.45, 0.08), planks); p.position.set(x + dx, 0.72, -0.25); isl.add(p); });
       const tb = mesh(new THREE.BoxGeometry(1.5, 0.12, 0.6), planks); tb.position.set(x, 0.78, -0.5); isl.add(tb); });
     lamps.length = 0;
-    for (let i = 0; i < 8; i++) { const l = model('game-lantern-2', 1.3); l.position.set(-len / 2 + 1 + i * (len - 2) / 7, 0, 1.4); isl.add(l);
-      const glow = sprite('/pics/game-tex-goldstone.webp', 0.01, 0.01); glow.material = glowMat.clone(); glow.position.set(0, 1.25, 0); glow.scale.set(1.6, 1.6, 1); glow.visible = false; l.add(glow); lamps.push(glow); }
+    for (let i = 0; i < 8; i++) { const l = lampPanel(1.45, false); l.position.set(-len / 2 + 1 + i * (len - 2) / 7, 0, 1.4); isl.add(l);
+      const glow = sprite('/pics/game-tex-goldstone.webp', 0.01, 0.01); glow.material = glowMat.clone(); glow.position.set(0, 1.25, 0); glow.scale.set(1.6, 1.6, 1); glow.visible = false; glow.userData.post = l; l.add(glow); lamps.push(glow); }
     const fm = new THREE.MeshBasicMaterial({ map: tex('/pics/game-falls-2.webp', 1, 5), transparent: true, depthWrite: false, side: THREE.DoubleSide, opacity: 0.95 });
     const fw = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 30), fm); fw.position.set(len * 0.25, -15, 2.25); isl.add(fw); falls = fm.map;
   }
@@ -423,7 +435,8 @@ export async function createSky(canvas) {
   function stepPool(P, dt, grav) { for (let i = 0; i < P.n; i++) { if (P.l[i] <= 0) { P.p[i * 3 + 1] = -999; continue; } P.l[i] -= dt; P.v[i * 3 + 1] -= grav * dt; P.p[i * 3] += P.v[i * 3] * dt; P.p[i * 3 + 1] += P.v[i * 3 + 1] * dt; P.p[i * 3 + 2] += P.v[i * 3 + 2] * dt; } P.g.attributes.position.needsUpdate = true; }
 
   /* ---------- the eagle (gear) and the rainbow (the finale) ---------- */
-  const eagle = model('game-eagle', 1.2); eagle.visible = false; scene.add(eagle);
+  const eagle = new THREE.Group(), eagleF = [[EAG1, 0], [EAG1, 1], [EAG2, 0], [EAG2, 1]].map(([f, i]) => { const p = cellPanel(f, 2, i, 1.9 / 420, 512, 512, 0); p.position.y = -1.9 * 256 / 420 + 0.0; p.visible = false; eagle.add(p); return p; });
+  eagleF[1].visible = true; eagle.visible = false; scene.add(eagle);
   const rainbow = (() => { const c = document.createElement('canvas'); c.width = 8; c.height = 128; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128);
     ['#ff5a4a', '#ff9a3a', '#ffe04a', '#5ad06a', '#4aa0ff', '#7a5aff'].forEach((col, i) => g.addColorStop(i / 5, col)); x.fillStyle = g; x.fillRect(0, 0, 8, 128);
     const m = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, fog: false });
@@ -518,8 +531,8 @@ export async function createSky(canvas) {
     cheer = Math.max(0, cheer - dt); talk = Math.max(0, talk - dt); shiver = Math.max(0, shiver - dt);
     /* the crystal over the gap bobs and turns; taken, it flies to the boy */
     if (crystal.visible) { const c = crystal.userData; if (c.take) { c.k += dt * 1.6; crystal.position.lerp(new THREE.Vector3(boyX, 1.6, 0.4), Math.min(1, dt * 6)); crystal.scale.multiplyScalar(0.97); if (c.k > 1) { crystal.visible = false; crystal.scale.setScalar(crystal.userData.s0 || 1); } }
-      else if (c.lose) { c.k += dt; crystal.position.y += dt * 2.5; crystal.material && (crystal.material.opacity = 1 - c.k); if (c.k > 1.2) crystal.visible = false; }
-      else { crystal.position.y = 1.5 + Math.sin(t * 2) * 0.15; crystal.rotation.y += dt * 1.5; if (t % 0.3 < dt) emit(CR, crystal.position.x, crystal.position.y, crystal.position.z, 2, 0.5, 0.6); } }
+      else if (c.lose) { c.k += dt; crystal.position.y += dt * 2.5; crysFade(Math.max(0, 1 - c.k)); if (c.k > 1.2) crystal.visible = false; }
+      else { crystal.position.y = 1.5 + Math.sin(t * 2) * 0.15; const tw = Math.sin(t * 5.5) > 0.55; crysShine.visible = tw; crysCalm.visible = !tw; crystal.scale.setScalar((crystal.userData.s0 || 1) * (1 + Math.sin(t * 3) * 0.05)); if (t % 0.3 < dt) emit(CR, crystal.position.x, crystal.position.y, crystal.position.z, 2, 0.5, 0.6); } }
     /* the storm */
     if (stormOn) { const tx = boyX - stormD; storm.position.x += (tx - storm.position.x) * Math.min(1, raw * 1.5); storm.position.y = 0; storm.visible = true;
       const r = storm.userData.rain, p = r.geometry.attributes.position; for (let i = 0; i < p.count; i += 2) { let y = p.getY(i) - raw * 14, y2 = p.getY(i + 1) - raw * 14; if (y < -7) { y += 12; y2 += 12; } p.setY(i, y); p.setY(i + 1, y2); } p.needsUpdate = true;
@@ -547,7 +560,8 @@ export async function createSky(canvas) {
     clouds.forEach(c => { c.position.x += c.userData.v * dt; if (c.position.x > camera.position.x + 260) c.position.x -= 520; });
     seaM.map.offset.x += dt * 0.004; if (falls) falls.offset.y += dt * 0.6;
     for (let i = grows.length - 1; i >= 0; i--) { const g = grows[i]; g.t += raw * 4; g.o.scale.copy(g.s).multiplyScalar(Math.max(0.001, ease(g.t))); if (g.t >= 1) grows.splice(i, 1); }
-    if (eagle.visible) { const a = t * 0.5; eagle.position.set(boyX + 3 + Math.cos(a) * 7, 5 + Math.sin(t) * 0.6, -3 + Math.sin(a) * 4); eagle.rotation.y = -a; eagle.rotation.z = 0.3; }
+    if (eagle.visible) { const a = t * 0.5; eagle.position.set(boyX + 3 + Math.cos(a) * 7, 5 + Math.sin(t) * 0.6, -3 + Math.sin(a) * 4); eagle.scale.x = Math.sin(a) < 0 ? 1 : -1;   /* the painting faces right: flip it when it flies left */
+      const fr = Math.floor(t * 6) % 6, cell = [0, 1, 2, 1, 1, 1][fr]; eagleF.forEach((p, i) => { p.visible = i === cell; }); }
     if (rainbow.material.opacity > 0 && rainbow.material.opacity < 0.55) rainbow.material.opacity += dt * 0.25;
     walkers.forEach(w => { w.k += raw * w.v; let x = w.x0 + Math.max(0, w.k) * 2.2, done = false; if (far && x > far.position.x - 1 + w.end) { x = far.position.x - 1 + w.end; done = true; }
       w.o.position.x = x; w.o.position.y = deckY(x); w.o.rotation.y += ((done ? 0.3 : Math.PI / 2) - w.o.rotation.y) * Math.min(1, dt * 5); pose(w.o, done ? 'cheer' : w.k > 0 ? 'walk' : 'idle', t + w.x0, dt, w.k * 6 * 1.8 + w.x0); });
@@ -559,6 +573,7 @@ export async function createSky(canvas) {
     skyBack.position.set(camera.position.x, camera.position.y + 250, camera.position.z - 1800); backU.k.value = duskT; backU.storm.value = near; backU.night.value = nightT; backU.bolt.value = nightT * Math.max(0, flashT) * 3.2;
     seaG.position.x = camera.position.x * 0.9;
     back.position.x = camera.position.x * 0.6;
+    peaks.position.x = camera.position.x * 0.92;
     renderer.render(scene, camera);
     if (dt > 1 / 22) slowT += dt; else slowT = Math.max(0, slowT - dt * 0.5);
     if (slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); if (pr <= 0.9) renderer.shadowMap.enabled = false; resize(); renderer.render(scene, camera); slowT = 0; }   /* SKY-R15 review: a resize clears the canvas; draw again at once so no frame shows an empty sky */
@@ -577,7 +592,7 @@ export async function createSky(canvas) {
     if (!railsOn && !lampsOn) return;
     if (railsOn) [-0.7, 0.7].forEach(z => { const r = mesh(new THREE.CylinderGeometry(0.035, 0.035, len, 6), ropeM, false); r.rotation.z = Math.PI / 2; r.position.set(len / 2, 0.75, z); g.add(r);
       for (let x = 0; x <= len + 0.01; x += Math.max(0.8, len / 6)) { const p = mesh(new THREE.BoxGeometry(0.07, 0.8, 0.07), planks, false); p.position.set(x, 0.4, z); g.add(p); } });
-    if (lampsOn) { const l = model('game-lantern-2', 1.1); l.position.set(len, 0.15, 0.85); g.add(l); const gl2 = new THREE.Sprite(glowMat.clone()); gl2.scale.set(1.4, 1.4, 1); gl2.position.set(len, 1.2, 0.85); g.add(gl2); }
+    if (lampsOn) { const l = lampPanel(1.25, true); l.position.set(len, 0.15, 0.85); g.add(l); const gl2 = new THREE.Sprite(glowMat.clone()); gl2.scale.set(1.4, 1.4, 1); gl2.position.set(len, 1.2, 0.85); g.add(gl2); }
   }
 
   startRoad(); resize(); shot('title');
@@ -603,7 +618,7 @@ export async function createSky(canvas) {
     upgrades(u) { railsOn = !!u.rails; lampsOn = !!u.lamps; countSpeed = u.fast ? 1.7 : 1; eagle.visible = !!u.eagle; goldBeams = !!u.gold; },
     /* the finale: the market's lamps light, one for each crystal; the villagers cross his road; a rainbow over the Great Gap */
     finale(nLamps) {
-      lamps.forEach((l, i) => setTimeout(() => { l.visible = i < Math.max(1, nLamps); if (l.visible) SND.chime(); }, 300 + i * 260));
+      lamps.forEach((l, i) => setTimeout(() => { l.visible = i < Math.max(1, nLamps); if (l.userData.post) l.userData.post.userData.lit(l.visible); if (l.visible) SND.chime(); }, 300 + i * 260));
       rainbow.position.set(far ? far.position.x - 8 : boyX, -6, -14); rainbow.material.opacity = 0.01;
       [0, 1, 2, 3].forEach(i => { const o = villagerFig(i); o.rotation.y = Math.PI / 2; o.position.set(boyX - 14 - i * 2.2, 0, 0.2 - (i % 2) * 0.9); scene.add(o); walkers.push({ o, x0: o.position.x, k: -i * 0.25, v: 1.2, end: 3 + i * 1.3 }); });
       emit(GL, boyX, 1, 0.5, 120, 6, 6); cheer = 3;
