@@ -6,12 +6,13 @@ R = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.j
 d = json.load(open(os.path.join(R, 'program.json')))
 rr = json.load(open(os.path.join(REPO, 'review-room/lessons/index.json')))
 for s in d['subjects']:
-    if s['grades'] == 'auto:review-room':
-        g = {}
+    if s['grades'] == 'auto:review-room' or s.get('reviewroom'):
+        # RD 2026-12-17: her reading ladder (program.json) first, then the Reading Review Rooms, Level by Level
+        g = {k: list(v) for k, v in s['grades'].items()} if isinstance(s['grades'], dict) else {}
         for x in rr:
             if str(x.get('subject', '')).lower().startswith('read'):
                 g.setdefault(str(x['grade']), []).append({'skill': x['title'], 'lesson': '/board/', 'source': 'Reading Review Room ' + x['job'], 'status': x.get('lessonStatus', '')})
-        s['grades'] = dict(sorted(g.items()))
+        s['grades'] = dict(sorted(g.items(), key=lambda kv: int(kv[0]) if str(kv[0]).isdigit() else 99))
 games, seen = [], set()
 for subj in json.load(open(os.path.join(R, '..', 'board', 'board.json'))):
     for t in subj['strands']:
