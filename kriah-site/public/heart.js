@@ -117,6 +117,13 @@ function chooser(S, o){ const d = document.createElement('div'); d.className = '
   d.querySelectorAll('[data-sh]').forEach(b => b.onclick = () => { setShield(S, b.dataset.sh); d.remove(); if(o.picked) o.picked(b.dataset.sh); });
   return d; }
 
-const API = {SHIELDS, shield, setShield, shieldArt, chooser, pass, breathe, rankLine, visit, month, growth, reads, wins, greet, praise, home, calm, setCalm, apply};
+/* 6. The secret place in a land's room (order kriah-site/orders/KRIAH-HEART-1.md): open once every lesson of land u is passed.
+   The first time he walks in after that, the guide points it out. For ROOMS-STAGE (room.js): show kk-room-<name>-secret then. */
+function secret(S, u){ const C = CO(), done = (S.course && S.course.done) || {}, ls = C.SEQ.filter(x => x.u===u);
+  if(!ls.length || done[ls[ls.length-1].id]==null) return null;
+  const h = H(S); h.secrets = h.secrets || []; const first = !h.secrets.includes(u); if(first) h.secrets.push(u);
+  return {open: true, first, line: first ? 'Look! A secret door, just for you!' : null}; }
+
+const API = {secret, SHIELDS, shield, setShield, shieldArt, chooser, pass, breathe, rankLine, visit, month, growth, reads, wins, greet, praise, home, calm, setCalm, apply};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahHeart = API;
 })(typeof self !== 'undefined' ? self : this);
