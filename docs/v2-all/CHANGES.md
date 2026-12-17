@@ -170,3 +170,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Waits: 102 built lessons still end on "Coming soon" until their game has a line (Yard 41, Switch Yard 37, Case Files 13, Sky Bridges 10, Snowline 1: `v2/app/stage/COMING-SOON.md`); the Level 3 lessons with "none yet" wait on a game for time, shapes, perimeter, units and money.
 - 2026-12-17 BLEND: on phones the "10 in a row! +$1.00" banner now sits on the top bar, over the streak and money it announces, not on the question (BLEND-4 passed, 2G2). Every lesson on the shared stage gets it.
 - Waits: nothing. Optional later (2G2's note): start the money tick when the banner leaves, so he sees the number go up.
+- 2026-12-17 BLEND: at 10 in a row the money jar now goes up with a bump when the banner leaves, so the boy sees his $1.00 land (BLEND-5 passed, FIX4); the real total never changes. Every stage lesson gets it.
+- Waits: nothing.
