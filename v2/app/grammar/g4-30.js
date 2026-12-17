@@ -44,7 +44,7 @@ GRU({
     P(HOW, '<b>Nosson closed the door quietly.</b>', ['closed', 'door', 'quietly'], 2, '<b>Quietly</b> tells how he closed it.', { hint: 'Ask: how did he close it?' }),
     P('Which word tells when?', '<b>We will open the box soon.</b>', ['soon', 'open', 'box'], 0, '<b>Soon</b> tells when we will open it.', { hint: 'Ask: when?' }),
     So('Sort the adverbs.', ['How', 'When', 'Where'], [['slowly', 0], ['quietly', 0], ['today', 1], ['later', 1], ['outside', 2], ['upstairs', 2]], 'How: <b>slowly, quietly</b>. When: <b>today, later</b>. Where: <b>outside, upstairs</b>.'),
-    W('Who is right?', '<b>Avrumi ran upstairs.</b> Which word tells where?', ['Tzvi', 'ran'], ['Binyamin', 'Avrumi'], 2, '<b>Upstairs</b> tells where he ran.', { c: ['Dovid', 'upstairs'], pay: 'Dovid got it!' })
+    W('Who is right?', '<b>Avrumi ran upstairs.</b> Which word tells where?', ['Tzvi Hirsch', 'ran'], ['Binyamin', 'Avrumi'], 2, '<b>Upstairs</b> tells where he ran.', { c: ['Dovid', 'upstairs'], pay: 'Dovid got it!' })
   ],
   levels: ['Level 1: tells how', 'Level 2: when and where', 'Level 3: build it'],
   L1: [
@@ -96,7 +96,7 @@ GRU({
     T('Avrumi ran outside and shouted loudly.', ['outside', 'loudly'], 'Tap the 2 adverbs.', '<b>Outside</b>: where. <b>Loudly</b>: how.'),
     B('Zeidy spoke softly.', AB, 'How he spoke: <b>softly</b>.', ['soft'], { show: S('Zeidy spoke ___. (soft + -ly)') }),
     P(FIT, '<b>The baby is sleeping. Walk ___.</b>', ['quiet', 'quietly', 'quietness'], 1, 'How to walk: <b>quietly</b>.'),
-    W('Who is right?', '<b>Later we read the map.</b> Which word tells when?', ['Nosson', 'Later'], ['Yehuda', 'map'], 0, '<b>Later</b> tells when.', { c: ['Dovid', 'read'] }),
+    W('Who is right?', '<b>Later we read the map.</b> Which word tells when?', ['Avrumi', 'Later'], ['Yehuda', 'map'], 0, '<b>Later</b> tells when.', { c: ['Dovid', 'read'] }),
     So('How, when or where?', ['How', 'When', 'Where'], [['quickly', 0], ['today', 1], ['here', 2]], 'How: <b>quickly</b>. When: <b>today</b>. Where: <b>here</b>.'),
     B('Tomorrow we will go to the shul.', AB, 'When: <b>tomorrow</b>.', ['yesterday'], { show: S('___ we will go to the shul. (when?)') }),
     P(HOW, '<b>Binyamin answered politely.</b>', ['Binyamin', 'answered', 'politely'], 2, '<b>Politely</b> tells how he answered.'),

@@ -51,7 +51,7 @@ GRU({
     So(SRT, CP, [['glen avenue', 0], ['street', 1], ['sukkos', 0], ['holiday', 1]], 'Proper: <b>Glen Avenue, Sukkos</b>. Common: <b>street, holiday</b>.', { hint: 'Is it one special name?' }),
     T('We met rabbi feldman on glen avenue.', ['rabbi', 'feldman', 'glen', 'avenue'], NEED, 'One special person and one special street: <b>Rabbi Feldman</b>, <b>Glen Avenue</b>.', { hint: 'Find the special names.' }),
     B('Nosson saw Rabbi Feldman on Tuesday.', PICK, 'A special person and a special day get capitals: <b>Rabbi Feldman</b>, <b>Tuesday</b>.', ['rabbi', 'tuesday'], { show: S('nosson saw rabbi feldman on tuesday.'), hint: 'Which words are special names?' }),
-    W('Who is right?', '<b>The leaves fell in the fall.</b>', ['Nosson', 'fall needs a capital letter: Fall.'], ['Yehuda', 'fall is a season. It stays small.'], 1, 'Seasons are common nouns. <b>fall</b> stays small.', { c: ['Avrumi', 'leaves needs a capital letter: Leaves.'], hint: 'Is fall a special name?', pay: 'Yehuda got it!' })
+    W('Who is right?', '<b>The leaves fell in the fall.</b>', ['Tzvi Hirsch', 'fall needs a capital letter: Fall.'], ['Yehuda', 'fall is a season. It stays small.'], 1, 'Seasons are common nouns. <b>fall</b> stays small.', { c: ['Avrumi', 'leaves needs a capital letter: Leaves.'], hint: 'Is fall a special name?', pay: 'Yehuda got it!' })
   ],
   levels: ['Level 1: common or proper?', 'Level 2: tap the words written wrong', 'Level 3: build it with capitals'],
   L1: [
@@ -101,7 +101,7 @@ GRU({
     P(CAP, '<b>The boys hid the notebook on friday.</b>', ['notebook', 'friday', 'boys'], 1, '<b>Friday</b> is a special day.'),
     T('On thursday yehuda read to the class.', ['thursday', 'yehuda'], NEED, 'A day and a name: <b>Thursday</b>, <b>Yehuda</b>.'),
     B('Avrumi was born in Israel.', PICK, 'One special place: <b>Israel</b>.', ['israel'], { show: S('Avrumi was born in israel.') }),
-    W('Who is right?', '<b>The leaves turn red in autumn.</b>', ['Binyamin', 'autumn is a season. It stays small.'], ['Dovid', 'autumn needs a capital letter: Autumn.'], 0, 'Seasons are common nouns. <b>autumn</b> stays small.', { c: ['Nosson', 'leaves needs a capital letter: Leaves.'] }),
+    W('Who is right?', '<b>The leaves turn red in autumn.</b>', ['Binyamin', 'autumn is a season. It stays small.'], ['Dovid', 'autumn needs a capital letter: Autumn.'], 0, 'Seasons are common nouns. <b>autumn</b> stays small.', { c: ['Avrumi', 'leaves needs a capital letter: Leaves.'] }),
     P(RIGHT, '', ['We saw Rabbi Feldman in the Summer.', 'We saw Rabbi Feldman in the summer.', 'We saw rabbi Feldman in the summer.'], 1, '<b>Rabbi Feldman</b> gets capitals. <b>summer</b> is a season: small.'),
     So(SRT, CP, [['monday', 0], ['month', 1], ['yehuda', 0], ['boy', 1]], 'Proper: <b>Monday, Yehuda</b>. Common: <b>month, boy</b>.'),
     P(CAP, '<b>The custodian locked up on monday.</b>', ['custodian', 'monday', 'locked'], 1, '<b>Monday</b> is a special day. <b>custodian</b> is common.'),

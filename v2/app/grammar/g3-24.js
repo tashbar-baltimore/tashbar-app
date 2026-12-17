@@ -56,7 +56,7 @@ GRU({
   L2: [
     P('Which closing is written right?', '', ['Your friend,', 'Your, friend', ',Your friend'], 0, 'The comma comes after the closing: <b>Your friend,</b>'),
     P('Which place is written right?', '', ['Denver Colorado,', 'Denver, Colorado', ',Denver Colorado'], 1, 'Between the city and the state: <b>Denver, Colorado</b>.'),
-    W('Where does the comma go? Who\'s right?', 'Dear Avi', ['Naftali', 'After Dear.'], ['Chaim', 'After Avi.'], 1, 'After the whole greeting: <b>Dear Avi,</b>', { c: ['Shimon', 'No comma. It is just two words.'] }),
+    W('Where does the comma go? Who\'s right?', 'Dear Avi', ['Naftali', 'After Dear.'], ['Chaim', 'After Avi.'], 1, 'After the whole greeting: <b>Dear Avi,</b>', { c: ['Eli', 'No comma. It is just two words.'] }),
     F(OK, ['Love,', 'Dear Abba,', 'Dear, Zeidy', 'Denver, Colorado', 'Austin Texas'], ['Love,', 'Dear Abba,', 'Denver, Colorado'], '<b>Love,</b> and <b>Dear Abba,</b> have the comma at the end. <b>Denver, Colorado</b> has it between.'),
     P('Which list is written right?', '', ['stamps pens, and paper', 'stamps, pens, and paper', 'stamps, pens and, paper'], 1, 'A comma after each thing but the last: <b>stamps, pens, and paper</b>.'),
     P(WH, 'May 4 2026', ['May, 4 2026', 'May 4 2026,', 'May 4, 2026'], 2, 'Between the day and the year: <b>May 4, 2026</b>.')
@@ -92,7 +92,7 @@ GRU({
     P(WH, 'Austin Texas', ['Austin, Texas', 'Austin Texas,', ',Austin Texas'], 0, 'Between the city and the state: <b>Austin, Texas</b>.'),
     P(PART, sh('Love,'), LP, 1, 'It says goodbye. It is <b>the closing</b>.'),
     B('Dear Naftali,', 'Build the greeting.', 'After the greeting: <b>Dear Naftali,</b>', [','], { show: S('Dear Naftali') }),
-    W('Where does the comma go? Who\'s right?', 'Your friend Avi', ['Dovid', 'After friend.'], ['Shimon', 'After Your.'], 0, 'After the closing: <b>Your friend, Avi</b>', { c: ['Chaim', 'No comma at all.'] }),
+    W('Where does the comma go? Who\'s right?', 'Your friend Avi', ['Dovid', 'After friend.'], ['Shmuli', 'After Your.'], 0, 'After the closing: <b>Your friend, Avi</b>', { c: ['Chaim', 'No comma at all.'] }),
     F(OK, ['Dear Chaim,', 'Love, Avi', 'Dear, Abba', 'Austin Texas'], ['Dear Chaim,', 'Love, Avi'], '<b>Dear Chaim,</b> and <b>Love, Avi</b>. Austin needs a comma: <b>Austin, Texas</b>.'),
     P(WH, 'June 9 2026', ['June, 9 2026', 'June 9, 2026', 'June 9 2026,'], 1, 'Between the day and the year: <b>June 9, 2026</b>.'),
     B('Abba flew to Denver, Colorado.', 'Build it with a comma.', 'City, comma, state: <b>Denver, Colorado</b>.', [','], { show: S('Abba flew to Denver Colorado.') }),

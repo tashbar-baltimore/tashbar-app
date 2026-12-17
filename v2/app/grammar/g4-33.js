@@ -98,7 +98,7 @@ GRU({
     P(PH, '<b>Binyamin sat near the window.</b>', ['near the window', 'near the', 'Binyamin sat near the'], 0, 'From the preposition to its noun: <b>near the window</b>.'),
     P('Which word shows when?', '<b>We played ball after supper.</b>', ['played', 'after', 'ball'], 1, '<b>After</b> shows when.'),
     B('The ruler was behind the radiator.', AP, 'Where: <b>behind the radiator</b>.', ['on'], { show: S('The ruler was ___. (where? at the back of the radiator)') }),
-    W('Who is right?', '<b>Yehuda walked across the hall.</b> Which is the whole phrase?', ['Yehuda', 'across the'], ['Dovid', 'across the hall'], 1, 'To its noun: <b>across the hall</b>.', { c: ['Avrumi', 'walked across'] }),
+    W('Who is right?', '<b>Yehuda walked across the hall.</b> Which is the whole phrase?', ['Tzvi Hirsch', 'across the'], ['Dovid', 'across the hall'], 1, 'To its noun: <b>across the hall</b>.', { c: ['Avrumi', 'walked across'] }),
     P(PR, '<b>Avrumi waited before Mincha.</b>', ['waited', 'before', 'Mincha'], 1, '<b>Before</b> shows when.'),
     T('Before recess the esrog was on the desk.', ['Before', 'on'], TP, '<b>Before</b>: when. <b>On</b>: where.'),
     B('Dovid hid behind the door.', AP, 'Where: <b>behind the door</b>.', ['under'], { show: S('Dovid hid ___. (where? at the back of the door)') }),

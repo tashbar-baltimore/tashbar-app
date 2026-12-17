@@ -50,7 +50,7 @@ GRU({
     P('Where does the comma go?', '<b>Yes we can go.</b>', ['after Yes', 'after we', 'after can'], 0, 'Yes opens it: <b>Yes, we can go.</b>', { hint: 'Which word opens the sentence?' }),
     P(NC, '', ['Tzvi ran up the hill.', 'Tzvi run up the hill!', 'Tzvi ran up there.'], 1, 'We talk to Tzvi: <b>Tzvi, run up the hill!</b>', { hint: 'In which one do we talk to Tzvi?' }),
     So('Why the comma?', ['yes, no, well', 'talking to him', 'a list'], [['Yes, we can.', 0], ['Avrumi, look!', 1], ['We saw a deer, a hawk and a fox.', 2], ['Well, it is late.', 0], ['Come here, Tzvi.', 1], ['We ate bread, eggs and plums.', 2]], 'After yes or well: <b>Yes, Well</b>. Talking to him: <b>Avrumi, Tzvi</b>. A list: <b>deer, hawk, fox</b>.'),
-    W('Who is right?', '<b>Which one is right?</b>', ['Yehuda', 'Avrumi, come here.'], ['Dovid', 'Avrumi come, here.'], 0, 'We talk to Avrumi: <b>Avrumi, come here.</b>', { c: ['Binyamin', 'Avrumi, come, here.'], pay: 'Yehuda got it!' })
+    W('Who is right?', '<b>Which one is right?</b>', ['Tzvi Hirsch', 'Avrumi, come here.'], ['Dovid', 'Avrumi come, here.'], 0, 'We talk to Avrumi: <b>Avrumi, come here.</b>', { c: ['Binyamin', 'Avrumi, come, here.'], pay: 'Tzvi Hirsch got it!' })
   ],
   levels: ['Level 1: which one needs a comma?', 'Level 2: where does it go?', 'Level 3: build it'],
   L1: [

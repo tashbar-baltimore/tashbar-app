@@ -2762,35 +2762,35 @@
      },
      {
       "skill": "Singular possessive nouns",
-      "lesson": "",
+      "lesson": "/grammar/g3-26.html",
       "source": "her Grade 3 grammar book, lesson 31",
       "code": "GRAM.L03.20",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Plural possessive nouns",
-      "lesson": "",
+      "lesson": "/grammar/g3-27.html",
       "source": "her Grade 3 grammar book, lesson 32",
       "code": "GRAM.L03.21",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Apostrophes in possessive nouns",
-      "lesson": "",
+      "lesson": "/grammar/g3-28.html",
       "source": "her Grade 3 grammar book, lesson 33-34 (two book lessons: the second, a review, goes to the game)",
       "code": "MECH.L03.07",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Verbs",
-      "lesson": "",
+      "lesson": "/grammar/g3-29.html",
       "source": "her Grade 3 grammar book, lesson 35",
       "code": "GRAM.L03.22",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Action verbs",
-      "lesson": "",
+      "lesson": "/grammar/g3-30.html",
       "source": "her Grade 3 grammar book, lesson 36",
       "code": "GRAM.L03.23",
       "game": "The Switch Yard, line N4 Action Words 3 (from 1.0)"
@@ -3375,14 +3375,14 @@
     "5": [
      {
       "skill": "Sentences",
-      "lesson": "",
+      "lesson": "/grammar/g5-1.html",
       "source": "her Grade 5 grammar book, lesson 1",
       "code": "GRAM.L05.01",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commands and exclamations",
-      "lesson": "",
+      "lesson": "/grammar/g5-2.html",
       "source": "her Grade 5 grammar book, lesson 2-3 (book lessons joined: the review lesson goes to the game)",
       "code": "GRAM.L05.02",
       "game": "The Switch Yard (level to come)"
