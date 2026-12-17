@@ -13,7 +13,7 @@
     paid: false, miss: false, mute: false, silent: false, ac: null, last: null, fresh: false,
     mount: function (o) {
       o = o || {}; if (o.grower) { S.slots = o.grower.slots || 40; S.label = o.grower.label || S.label; }
-      S.key = o.key || location.pathname; S.filled = S.cents = S.streak = S.bestStreak = S.firstTry = S.items = S.bonuses = 0; S.misses = [];
+      S.key = o.key || location.pathname; S.filled = S.cents = S.streak = S.bestStreak = S.firstTry = S.items = S.bonuses = S.held = 0; S.misses = [];
       document.body.classList.add('st');
       document.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('button,[data-tap]'); if (b) S.last = b; }, true);
       if (window.speechSynthesis) { try { speechSynthesis.getVoices(); } catch (e) {} }
@@ -41,7 +41,7 @@
     hud: function () {
       return '<div class="st-hud"><div class="st-grow"><b>' + S.label + '</b>' + S.tray() + '<span>' + S.filled + ' of ' + S.slots + '</span></div>' +
         '<div class="st-streak' + (S.streak >= 3 ? ' hot' : '') + '"><b>' + S.streak + '</b><span>in a row</span></div>' +
-        '<div class="st-jar" id="st-jar"><b>$' + (S.cents / 100).toFixed(2) + '</b><span>earned' + (S.rates.preview ? '<em class="st-preview">preview</em>' : '') + '</span></div>' +
+        '<div class="st-jar' + (S.jarUp ? ' up' : '') + '" id="st-jar"><b>$' + ((S.cents - (S.held || 0)) / 100).toFixed(2) + '</b><span>earned' + (S.rates.preview ? '<em class="st-preview">preview</em>' : '') + '</span></div>' +
         '<button class="st-mute" id="st-mute" aria-label="' + (S.mute ? 'Sound on' : 'Sound off') + '">' + (S.mute ? '🔇' : '🔊') + '</button></div>';
     },
     frame: function (sec, label, step, steps) {
@@ -78,7 +78,10 @@
       S.paid = true; S.firstTry++; S.streak++; if (S.streak > S.bestStreak) S.bestStreak = S.streak; S.cents += S.rates.right;
       if (S.filled < S.slots) { S.filled++; S.fresh = true; }
       S.coin(el); setTimeout(function () { S.tone([[1568, .08, .12, 'sine'], [2093, .14, .12, 'sine']]); }, 250);
-      if (S.streak % 10 === 0) { S.cents += S.rates.streak; S.bonuses++; var n = S.streak; setTimeout(function () { S.banner('<b>' + n + ' in a row!</b> +$' + (S.rates.streak / 100).toFixed(2)); S.tone([[523, .1], [659, .1], [784, .1], [1047, .3]]); }, 400); }
+      if (S.streak % 10 === 0) { var bonus = S.rates.streak; S.cents += bonus; S.bonuses++; S.held = (S.held || 0) + bonus; var n = S.streak;
+        /* the jar shows the bonus when the banner leaves (400 ms + 1.6 s), so he sees it go up (BLEND-4 note, 2G2); S.cents is the real total */
+        setTimeout(function () { S.held = Math.max(0, (S.held || 0) - bonus); S.jarUp = true; S.redraw(); S.jarUp = false; }, 2050);
+        setTimeout(function () { S.banner('<b>' + n + ' in a row!</b> +$' + (S.rates.streak / 100).toFixed(2)); S.tone([[523, .1], [659, .1], [784, .1], [1047, .3]]); }, 400); }
       setTimeout(S.redraw, 420);
     },
     wrong: function (el) {

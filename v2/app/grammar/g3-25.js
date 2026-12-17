@@ -22,7 +22,7 @@ GRU({
     'Eli wore a hat, a scarf, and mittens.': ['Eli wore a hat, a scarf and mittens.'],
     'Chaim and Avi threw snow.': ['Avi and Chaim threw snow.'],
     'Shmuli and Eli dug.': ['Eli and Shmuli dug.'],
-    'They found a plum and sticks.': ['They found sticks and a plum.'],
+    'They found a plum and a stick.': ['They found a stick and a plum.'],
     'Chaim and Avi came.': ['Avi and Chaim came.'],
     'Abba and Zeidy laughed.': ['Zeidy and Abba laughed.'],
     'Abba and Zeidy shoveled snow.': ['Zeidy and Abba shoveled snow.'],
@@ -87,9 +87,9 @@ GRU({
   big: { label: 'The snow day note', pic: '/pics/g1-snow-p8.webp', alt: 'Hop the bunny perches on the snowman\'s face like a nose while Shmuli and Eli laugh and point',
     lines: ['<b>Shmuli wrote a note about the snow day.</b>', 'It says things two times. Make it shorter.'],
     steps: [
-      T('Shmuli dug. Eli dug. They found a plum. They found sticks. Chaim came. Avi came. Abba laughed. Zeidy laughed.', ['Shmuli', 'Eli', 'plum', 'sticks', 'Chaim', 'Avi', 'Abba', 'Zeidy'], 'Tap the 8 words that are different.', '<b>Shmuli, Eli; plum, sticks; Chaim, Avi; Abba, Zeidy.</b> Join each pair with and.', { pay: 'All eight!' }),
+      T('Shmuli dug. Eli dug. They found a plum. They found a stick. Chaim came. Avi came. Abba laughed. Zeidy laughed.', ['Shmuli', 'Eli', 'plum', 'stick', 'Chaim', 'Avi', 'Abba', 'Zeidy'], 'Tap the 8 words that are different.', '<b>Shmuli, Eli; plum, stick; Chaim, Avi; Abba, Zeidy.</b> Join each pair with and.', { pay: 'All eight!' }),
       B('Shmuli and Eli dug.', 'Join the first two.', 'Same action: <b>Shmuli and Eli dug.</b>', ['dug'], { from: 'Shmuli dug. Eli dug.', to: 'Shmuli and Eli dug.' }),
-      B('They found a plum and sticks.', 'Join the next two.', 'Same doer: <b>They found a plum and sticks.</b>', ['found'], { from: 'They found a plum. They found sticks.', to: 'They found a plum and sticks.' }),
+      B('They found a plum and a stick.', 'Join the next two.', 'Same doer: <b>They found a plum and a stick.</b>', ['found'], { from: 'They found a plum. They found a stick.', to: 'They found a plum and a stick.' }),
       B('Chaim and Avi came.', 'Join the next two.', 'Same action: <b>Chaim and Avi came.</b>', ['came'], { from: 'Chaim came. Avi came.', to: 'Chaim and Avi came.' }),
       B('Abba and Zeidy laughed.', 'Join the last two.', 'Same action: <b>Abba and Zeidy laughed.</b>', ['laughed'], { from: 'Abba laughed. Zeidy laughed.', to: 'Abba and Zeidy laughed.' })
     ] },
