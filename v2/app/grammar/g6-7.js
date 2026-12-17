@@ -15,7 +15,7 @@
    Builds on: Level 6, Lesson 6 (direct objects). Engine: gr-unit.js (C.per 5). */
 var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who, F = GR.find;
 var DOQ = 'Which word is the direct object?';
-var NONE = 'no direct object';
+var NONE = 'none';
 var HAST = 'Which sentence has a transitive verb?';
 var HASI = 'Which sentence has an intransitive verb?';
 var MKT = 'Which ending makes it transitive?';
@@ -99,6 +99,7 @@ GRU({
   mixed: [
     P('Which word is the indirect object?', '<b>Ezra gave the boys programs.</b>', ['Ezra', 'boys', 'programs'], 1, 'Gave programs to whom? The <b>boys</b>.'),
     P('Which one is a run-on?', '', ['The rain fell, we stayed inside.', 'The rain fell, so we stayed inside.', 'The rain fell.'], 0, 'Two sentences with only a comma: a <b>run-on</b>.'),
+    P(HASI, '', ['Ezra rang the bell.', 'The bell rang.', 'Akiva fixed the bell.'], 1, 'Rang what? Nothing: <b>The bell rang.</b>'),
     P('Which noun is a compound noun?', '<b>The raincoats hung in the hall.</b>', ['raincoats', 'hall', 'hung'], 0, '<b>Rain</b> + <b>coats</b>: a compound noun.')
   ],
   check: [
