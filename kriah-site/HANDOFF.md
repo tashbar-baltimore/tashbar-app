@@ -736,6 +736,10 @@ course (the warm-up brings it back on the next day); "slow" still counts only th
   (was "today's practice"). play-library's boy is now also placed after the quiet Sheva (lesson 49): the same 7 books open, the
   same checks. check-library, play-library, play-garden (all lines) pass. A boy who only ever did the old practice (no course) now
   sees what the course gave him (placement puts him right): the one record is the truth.
+- 2026-12-17 07:00: the sweep (SIM_SWEEP=1) skipped 6 skills in silence (PS:6-10, PS:13: the pesukim of days two and three),
+  because the walk stopped the day the course ended, before a forgotten pasuk could slip. Now a boy forgotten after the course
+  keeps coming 14 more days: all 62 skills are found again within 3 days and repaired (the warm-ups after the course work), and
+  a skill never read again fails the sim. The sim prints "sweep: N skills forgotten and found again".
 - NEXT (PROOF): (1) done. (2) When SPINE removes the Extra practice door (B7 step 2):
   a check that no door leads to the old practice and each ONE-LADDER row's home exists. (3) After each SPINE/ITEMS change: re-run
   `SIM_SWEEP=1 sim-system.js`, spine.test, play-system, play-garden.
