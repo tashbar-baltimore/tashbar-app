@@ -10,10 +10,8 @@
    /pics/game-tex-plaster.webp /pics/game-tex-rooftile.webp /pics/game-tex-water.webp /pics/game-tex-goldstone.webp
    /pics/ycb-cloud-1.webp /pics/ycb-cloud-2.webp /pics/ycb-cloud-3.webp /pics/ycb-cloud-4.webp /pics/game-cloudsea-1.webp /pics/game-cloudsea-2.webp
    /pics/game-falls-2.webp /pics/game-tex-brick.webp
-   /pics/game-tex-skin.webp /pics/game-tex-hair.webp /pics/game-tex-beard.webp /pics/game-tex-cloth-white.webp /pics/game-tex-cloth-dark.webp
-   /pics/game-tex-wool-black.webp /pics/game-tex-leather.webp /pics/game-face-boy.webp /pics/game-face-guide.webp
-   /models/game-pine-2.glb /models/game-peak-snow-2.glb /models/game-lantern-2.glb
-   /models/game-house-2.glb /models/game-gate-2.glb /models/game-crystal.glb /models/game-eagle.glb /models/game-rock-2.glb */
+   /models/game-peak-snow-2.glb /models/game-lantern-2.glb
+   /models/game-house-2.glb /models/game-gate-2.glb /models/game-crystal.glb /models/game-eagle.glb */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
 
@@ -35,6 +33,42 @@ export async function createSky(canvas) {
   function sprite(file, w, h, o) { if (!TX[file]) { TX[file] = TL.load(file); TX[file].colorSpace = THREE.SRGBColorSpace; }
     const s = new THREE.Sprite(new THREE.SpriteMaterial(Object.assign({ map: TX[file], transparent: true, depthWrite: false }, o || {}))); s.scale.set(w, h, 1); return s; }
 
+  /* ---------- painted cut-outs (RULES 17; order GAMES-SKY-4, HoS image account): every person, the cart, the pines and the rocks
+     are painted pictures on flat panels that always face the camera. Code only moves them (pose by mood, walk bob, sway). ---------- */
+  THREE.Cache.enabled = true;   /* one download per sheet, however many cells use it */
+  function cellTex(file, n, i) { const key = file + '#' + n + '#' + i; if (TX[key]) return TX[key];
+    const t = TL.load(file); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, maxA); t.repeat.set(1 / n, 1); t.offset.set(i / n, 0); return (TX[key] = t); }
+  /* one cell of a sheet as a panel: cw x ch pixels at s world units a pixel, its bottom at y = 0 less the cell's empty foot rows */
+  function cellPanel(file, n, i, s, cw, ch, foot, tint) {
+    const g = new THREE.PlaneGeometry(cw * s, ch * s); g.translate(0, ch * s / 2 - foot * s, 0);
+    const m = new THREE.MeshBasicMaterial({ map: cellTex(file, n, i), transparent: true, alphaTest: 0.1, side: THREE.DoubleSide, color: tint || 0xffffff });
+    const x = new THREE.Mesh(g, m); x.castShadow = false; x.receiveShadow = false; return x; }
+  const blobG = new THREE.CircleGeometry(0.5, 20), blobM = new THREE.MeshBasicMaterial({ color: 0x1a2410, transparent: true, opacity: 0.22, depthWrite: false });
+  function blob(w) { const b = new THREE.Mesh(blobG, blobM); b.rotation.x = -Math.PI / 2; b.scale.set(w, w * 0.45, 1); b.position.y = 0.02; return b; }
+  /* a person: frames = { name: [file, cells, index] }, pick(mood, ph) names the frame. h = the stand frame's height in world units */
+  function figure(o) {
+    const root = new THREE.Group(), pivot = new THREE.Group(); root.add(pivot); root.add(blob(o.h * 0.42));
+    const s = o.h / o.px, panels = {};
+    for (const k in o.frames) { const [f, n, i] = o.frames[k]; const p = cellPanel(f, n, i, s, 256, 512, o.foot || 24); p.visible = false; pivot.add(p); panels[k] = p; }
+    root.userData.rig = { cut: true, pivot, panels, cur: null, pick: o.pick, tilt: 0, ph0: Math.random() * 7 };
+    return root;
+  }
+  const BOY1 = '/pics/game-sky-boy-sheet-1.webp', BOY2 = '/pics/game-sky-boy-sheet-2.webp', GD1 = '/pics/game-sky-guide-sheet-1.webp', GD2 = '/pics/game-sky-guide-sheet-2.webp';
+  const VIL1 = '/pics/game-sky-villagers-1.webp', VIL2 = '/pics/game-sky-villagers-2.webp';
+  const step2 = ph => Math.sin(ph) > 0 ? 'walk1' : 'walk2';
+  function boyFig() { return figure({ h: 1.45, px: 394, frames: { stand: [BOY1, 4, 0], walk1: [BOY1, 4, 1], walk2: [BOY1, 4, 2], think: [BOY1, 4, 3], cheer: [BOY2, 4, 0], oops: [BOY2, 4, 1], climb: [BOY2, 4, 2] },
+    pick: (m, ph) => m === 'walk' ? step2(ph) : m === 'think' || m === 'cheer' || m === 'oops' || m === 'climb' ? m : 'stand' }); }
+  function guideFig() { return figure({ h: 1.8, px: 255, frames: { stand: [GD1, 3, 0], walk1: [GD1, 3, 1], walk2: [GD1, 3, 2], point: [GD2, 3, 0], clap: [GD2, 3, 1], kneel: [GD2, 3, 2] },
+    pick: (m, ph) => m === 'walk' ? step2(ph) : m === 'point' ? 'point' : m === 'cheer' ? 'clap' : m === 'kneel' ? 'kneel' : 'stand' }); }
+  /* the four villagers of the finale: a young father, a boy of about 7, an older man in a black hat, a young man with glasses (walk, wave) */
+  function villagerFig(k) { const f = k < 2 ? VIL1 : VIL2, j = (k % 2) * 2, px = [365, 365, 374, 374][k], h = [1.75, 1.75, 1.8, 1.75][k];
+    return figure({ h, px, foot: 26, frames: { walk: [f, 4, j], wave: [f, 4, j + 1] }, pick: m => m === 'cheer' ? 'wave' : 'walk' }); }
+  /* the cart (loaded), a pine, a rock */
+  const CART = '/pics/game-sky-cart.webp', PINES = '/pics/game-sky-pines.webp', ROCKS = '/pics/game-sky-rocks.webp';
+  const PINE_H = [321, 321, 216], ROCK_W = [322, 240, 194];
+  function pinePanel(h, i) { const s = h / PINE_H[i], p = cellPanel(PINES, 3, i, s, 366, 366, 25); const g = new THREE.Group(); g.add(p); g.add(blob(h * 0.28)); return g; }
+  function rockPanel(w, i) { const s = w / ROCK_W[i], p = cellPanel(ROCKS, 3, i, s, 366, 366, 26); const g = new THREE.Group(); g.add(p); return g; }
+
   /* ---------- sky and light: a gold morning that turns to evening as the road nears the market ---------- */
   const DAY = { top: new THREE.Color(0x3d7fd0), hor: new THREE.Color(0xcfe8fb), glow: new THREE.Color(0xfff0c8), fog: new THREE.Color(0xd8ecfa), sun: new THREE.Color(0xfff0d0), hemi: new THREE.Color(0xdbeaff) };
   const EVE = { top: new THREE.Color(0x4a4f9a), hor: new THREE.Color(0xffc48a), glow: new THREE.Color(0xffa860), fog: new THREE.Color(0xf6c9a0), sun: new THREE.Color(0xffb070), hemi: new THREE.Color(0xffd2b0) };
@@ -44,6 +78,14 @@ export async function createSky(canvas) {
     vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader: 'uniform vec3 top; uniform vec3 hor; uniform vec3 glow; uniform vec3 sunDir; varying vec3 vP; void main(){ float h = clamp(vP.y * 1.4 + 0.08, 0.0, 1.0); vec3 c = mix(hor, top, pow(h, 0.55)); float s = max(dot(vP, sunDir), 0.0); c += glow * (pow(s, 90.0) * 1.4 + pow(s, 6.0) * 0.35); if (vP.y < 0.0) c = mix(c, hor * 1.02, clamp(-vP.y * 3.0, 0.0, 1.0)); gl_FragColor = vec4(c, 1.0); }' }));
   sky.renderOrder = -10; scene.add(sky);
+  /* the painted sky (art: game-sky-day-1, game-sky-gold-1, game-sky-dusk-1): a far backdrop square to the camera, in front of the gradient dome;
+     it moves from day to gold to dusk as the road nears the market (k 0..1), and the storm darkens it */
+  const skyPic = f => { const t = TL.load(f); t.colorSpace = THREE.SRGBColorSpace; return t; };
+  const backU = { a: { value: skyPic('/pics/game-sky-day-1.webp') }, b: { value: skyPic('/pics/game-sky-gold-1.webp') }, c: { value: skyPic('/pics/game-sky-dusk-1.webp') }, k: { value: 0 }, storm: { value: 0 } };
+  const skyBack = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.ShaderMaterial({ uniforms: backU, depthWrite: false, depthTest: false, fog: false,
+    vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'uniform sampler2D a; uniform sampler2D b; uniform sampler2D c; uniform float k; uniform float storm; varying vec2 vU; void main(){ vec3 x = texture2D(a, vU).rgb, y = texture2D(b, vU).rgb, z = texture2D(c, vU).rgb; vec3 col = k < 0.5 ? mix(x, y, k * 2.0) : mix(y, z, k * 2.0 - 1.0); col = mix(col, col * vec3(0.55, 0.58, 0.68), storm); gl_FragColor = vec4(pow(col, vec3(1.0 / 2.2)), 1.0); }' }));
+  skyBack.renderOrder = -9; skyBack.frustumCulled = false; scene.add(skyBack);
   scene.fog = new THREE.Fog(DAY.fog.clone(), 70, 520);
   const hemi = new THREE.HemisphereLight(DAY.hemi.clone(), 0x9a8a70, 1.2); scene.add(hemi);
   const sun = new THREE.DirectionalLight(DAY.sun.clone(), 2.7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
@@ -63,7 +105,7 @@ export async function createSky(canvas) {
   /* ---------- the shared models ---------- */
   const gl = new GLTFLoader(), MODELS = {};
   const load = u => new Promise(res => gl.load('/models/' + u + '.glb', g => res(g.scene), undefined, () => res(null)));
-  await Promise.all(['game-pine-2', 'game-peak-snow-2', 'game-lantern-2', 'game-house-2', 'game-gate-2', 'game-crystal', 'game-eagle', 'game-rock-2'].map(async n => { MODELS[n] = await load(n); }));
+  await Promise.all(['game-peak-snow-2', 'game-lantern-2', 'game-house-2', 'game-gate-2', 'game-crystal', 'game-eagle'].map(async n => { MODELS[n] = await load(n); }));
   /* a model at height h (its own proportions kept) */
   function model(n, h, shadow) { const src = MODELS[n]; if (!src) return new THREE.Group(); const o = src.clone(true);
     const b = new THREE.Box3().setFromObject(o), sz = b.getSize(new THREE.Vector3()); o.scale.setScalar(h / Math.max(0.01, sz.y));
@@ -85,21 +127,21 @@ export async function createSky(canvas) {
     cg.computeVertexNormals();
     const under = mesh(cg, rockM, !far), dpt = Math.max(3, len * 0.7) * (0.75 + r() * 0.6); under.rotation.x = Math.PI; under.scale.set(sx, dpt, sz); under.position.y = -2 - dpt / 2; g.add(under);
     /* rocks on the rim and hanging roots of grass */
-    if (!far) for (let i = 0; i < 3; i++) { const rk = model('game-rock-2', 0.5 + r() * 0.5); rk.position.set((r() - 0.5) * (len - 2), 0, sz * 0.6 + r() * 0.3); rk.rotation.y = r() * 6; g.add(rk); }
+    if (!far) for (let i = 0; i < 3; i++) { const rk = rockPanel(1.5 * (0.5 + r() * 0.5), Math.floor(r() * 3)); rk.position.set((r() - 0.5) * (len - 2), 0, sz * 0.6 + r() * 0.3); g.add(rk); }
     g.userData.len = len; return g;
   }
   /* a rock spire: the middle landing of a two-part span and the Great Gap's piers */
   function spire(seed) { const g = new THREE.Group(), r = rnd(seed);
     const cap = mesh(new THREE.CylinderGeometry(1.25, 1.1, 0.5, 16), meadowM); cap.position.y = -0.25; g.add(cap);
     const col = mesh(new THREE.CylinderGeometry(1.1, 0.12, 12, 14), graniteM); col.position.y = -6.5; col.rotation.z = (r() - 0.5) * 0.05; g.add(col);
-    const rk = model('game-rock-2', 0.6); rk.position.set(0.5, 0, -0.6); g.add(rk);
+    const rk = rockPanel(1.5 * (0.6), Math.floor(Math.random() * 3)); rk.position.set(0.5, 0, -0.6); g.add(rk);
     g.userData.len = 2.4; g.userData.spire = true; return g; }
 
   /* landmarks, so every island is a different place: a house, a mill, a well, a stone gate, lamps */
   const plaster = mat('plaster', 2, 2), roof = mat('rooftile', 2, 1), planks = mat('planks', 1, 2), water = mat('water', 1, 1);
   const sails = [];
   const sway = [];   /* GDIR movement: the island pines sway in the wind */
-  function pine(h) { const p = model('game-pine-2', h); p.userData.ph = Math.random() * 6; sway.push(p); if (sway.length > 60) sway.shift(); return p; }
+  function pine(h) { const p = pinePanel(h, Math.floor(Math.random() * 3)); p.userData.ph = Math.random() * 6; sway.push(p); if (sway.length > 60) sway.shift(); return p; }
   function landmark(isl, kind, r) {
     const sh = -(isl.userData.len || 9) * 0.2, add = (o, x, z, ry) => { o.position.set(x + sh, 0, z); o.rotation.y = ry || 0; isl.add(o); grow(o); return o; };
     if (kind === 'house') { add(model('game-house-2', 2.9), 0.6, -1.0, 0.35); add(pine(3.6), -1.9, -1.3); }
@@ -123,7 +165,7 @@ export async function createSky(canvas) {
   /* the background: islands far off and in the middle depths, never in the band where he aims */
   const back = new THREE.Group(); scene.add(back); const rb = rnd(5);
   for (let i = 0; i < 9; i++) { const len = 9 + rb() * 12, isl = island(len, 7, 100 + i, true); isl.position.set(-60 + i * 34 + rb() * 14, -26 + rb() * 6, -110 - rb() * 120); isl.scale.setScalar(0.8 + rb() * 0.7);
-    if (rb() < 0.6) { const h = model(rb() < 0.5 ? 'game-house-2' : 'game-pine-2', 3, false); h.position.set(0, 0, -1); isl.add(h); } back.add(isl); }
+    if (rb() < 0.6) { const h = rb() < 0.5 ? model('game-house-2', 3, false) : pinePanel(3, Math.floor(rb() * 3)); h.position.set(0, 0, -1); isl.add(h); } back.add(isl); }
 
   /* ---------- the road: near island, the gap, the far landing ---------- */
   const road = new THREE.Group(); scene.add(road);
@@ -139,98 +181,29 @@ export async function createSky(canvas) {
   /* the builder's cart: a low wooden cart stacked with blue and gold planks, rolled to each new edge */
   const lac = T('lacquer', 0.5, 1);
   const plankMat = c => new THREE.MeshStandardMaterial({ color: c, map: lac, roughness: 0.5, metalness: 0.05, emissive: c, emissiveIntensity: 0.06 });
-  const cart = new THREE.Group(), cwheels = [];
-  { const bed = mesh(new THREE.BoxGeometry(1.9, 0.2, 1.1), planks); bed.position.set(0, 0.6, 0); cart.add(bed);
-    for (let k = 0; k < 3; k++) { const p = mesh(new THREE.BoxGeometry(1.8 - k * 0.14, 0.15, 0.9), plankMat(k % 2 ? GOLD : BLUE)); p.position.set(0, 0.78 + k * 0.16, 0); cart.add(p); }
-    const h = mesh(new THREE.BoxGeometry(0.9, 0.09, 0.09), planks); h.position.set(-1.25, 0.82, 0); h.rotation.z = -0.35; cart.add(h);
-    [-0.6, 0.6].forEach(z => { const w = mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.12, 18), planks); w.rotation.x = Math.PI / 2; w.position.set(0, 0.33, z); cart.add(w); cwheels.push(w); }); }
+  const cart = new THREE.Group(), cwheels = [];   /* the painted cart (GAMES-SKY-4), its handle toward the boy */
+  { const p = cellPanel(CART, 2, 0, 2.1 / 452, 512, 512, 35); p.scale.x = -1; cart.add(p); cart.add(blob(1.9)); }
   cart.position.z = -1.55;
 
   /* the boy, Reb Ezra the bridge master, and the villagers who follow the road */
-  /* ---------- the people: rounded, painted-toy figures with faces, built here and moved by a rig (walk, think, cheer, oops, shrug, point).
-     Every figure faces +z; parts: body (the hips), head, armL/armR (shoulders), legL/legR (hips) ---------- */
-  /* PAINT: what is painted on the people, from order GAMES-SKY-2 (art/CATALOG.md): cloth, wool, skin, hair, beard and leather
-     textures, each tinted by the part's colour (art bible, Look A, rule 2: the shape is built here, what he sees on it is painted) */
-  const PAINT = { cloth: 'cloth-white', pants: 'cloth-dark', coat: 'wool-black', skin: 'skin', hair: 'hair', beard: 'beard', shoes: 'leather', plain: 'plaster' };
-  const SM = {}; const sm = (c, r, kind) => { const key = c + ':' + (r || 0.7) + ':' + (kind || 'cloth');
-    return SM[key] || (SM[key] = new THREE.MeshStandardMaterial({ color: c, map: T(PAINT[kind || 'cloth'], 1, 1), roughness: r || 0.7 })); };
-  /* a light colour for the dark textures (trousers, kippahs) so the tint keeps its brightness */
-  const lift = (c, k) => new THREE.Color(c).lerp(new THREE.Color(0xffffff), k).getHex();
-  const light = c => { const x = new THREE.Color(c); return x.r * 0.3 + x.g * 0.59 + x.b * 0.11 > 0.45; };
-  const SKIN = 0xffffff, SKIN2 = 0xf3e2d6;
-  const cap = (r, l, c, kind) => mesh(new THREE.CapsuleGeometry(r, l, 6, 12), sm(c, 0.7, kind));
-  const ball = (r, c, w, h, kind) => mesh(new THREE.SphereGeometry(r, 20, 14, 0, w || Math.PI * 2, 0, h || Math.PI), sm(c, 0.7, kind));
-  /* the face: a painted face sheet from order GAMES-SKY-2 (three faces side by side) laid on the front of the head; the mood picks the third.
-     Boy: happy, thinking, "oh!". Guide: warm smile, eager, proud. */
-  const FACES = {};
-  function face(head, R, o) {
-    const file = '/pics/game-face-' + (o.hat ? 'guide' : 'boy') + '.webp';
-    const t = TL.load(file); t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(1 / 3, 1); FACES[file] = (FACES[file] || 0) + 1;   /* one texture per figure (its own third); the browser loads the file once */
-    const w = 1.05, g = new THREE.SphereGeometry(R * 1.012, 20, 14, Math.PI / 2 - w / 2, w, 1.08, 1.03);
-    const m = mesh(g, new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: 0.08, roughness: 0.75, depthWrite: false }));
-    m.castShadow = false; m.renderOrder = 2; head.add(m);
-    const smile = new THREE.Object3D(), oh = new THREE.Object3D();   /* kept for the rig: visible flags pick the face */
-    let cur = -1; const pick = mood => { const i = o.hat ? (mood === 'point' ? 1 : mood === 'cheer' ? 2 : 0)
-      : (mood === 'oops' ? 2 : mood === 'think' || mood === 'shrug' ? 1 : 0); if (i !== cur) { cur = i; t.offset.x = i / 3; } };
-    pick('idle'); return { smile, oh, f: m, pick };
-  }
-  function person(o) {
-    const H = o.h || 1.5, k = H / 1.5, root = new THREE.Group(), body = new THREE.Group(); root.add(body);
-    const hip = 0.52 * k; body.position.y = hip;
-    const legL = new THREE.Group(), legR = new THREE.Group();
-    [[legL, 1], [legR, -1]].forEach(([g, s]) => { g.position.set(s * 0.085 * k, 0, 0); body.add(g);
-      const l = cap(0.075 * k, 0.3 * k, lift(o.pants, 0.55), 'pants'); l.position.y = -0.22 * k; g.add(l);
-      const sh = ball(0.085 * k, o.shoes || 0xc8a890, 0, 0, 'shoes'); sh.scale.set(1, 0.6, 1.5); sh.position.set(0, -0.47 * k, 0.04 * k); g.add(sh); });
-    const coat = o.coat;
-    const tor = coat ? mesh(new THREE.CylinderGeometry(0.17 * k, 0.27 * k, 0.72 * k, 18), sm(lift(coat, 0.75), 0.85, 'coat')) : cap(0.17 * k, 0.2 * k, o.shirt);
-    tor.position.y = coat ? 0.18 * k : 0.22 * k; body.add(tor);
-    if (!coat) { const b = mesh(new THREE.CylinderGeometry(0.172 * k, 0.172 * k, 0.07 * k, 18), sm(lift(o.pants, 0.55), 0.7, 'pants')); b.position.y = 0.03 * k; body.add(b);
-      [-1, 1].forEach(s => { for (let j = 0; j < 2; j++) { const tz = mesh(new THREE.CylinderGeometry(0.008 * k, 0.008 * k, 0.24 * k, 4), sm(0xf8f6ee)); tz.position.set(s * (0.16 + j * 0.02) * k, -0.1 * k, (j ? 0.03 : -0.02) * k); body.add(tz); } }); }
-    else { const col = mesh(new THREE.CylinderGeometry(0.09 * k, 0.12 * k, 0.08 * k, 14), sm(0xf8f6ee)); col.position.y = 0.55 * k; body.add(col); }
-    const sy = (coat ? 0.48 : 0.4) * k, armL = new THREE.Group(), armR = new THREE.Group();
-    [[armL, 1], [armR, -1]].forEach(([g, s]) => { g.position.set(s * (coat ? 0.22 : 0.2) * k, sy, 0); body.add(g);
-      const a = coat ? mesh(new THREE.CapsuleGeometry(0.055 * k, 0.24 * k, 6, 12), sm(lift(coat, 0.75), 0.85, 'coat')) : cap(0.055 * k, 0.24 * k, o.shirt); a.position.y = -0.16 * k; g.add(a);
-      const hd = ball(0.055 * k, SKIN, 0, 0, 'skin'); hd.position.y = -0.36 * k; g.add(hd); });
-    const head = new THREE.Group(); head.position.y = sy + 0.05 * k; body.add(head);
-    const R = (coat ? 0.19 : 0.23) * k, hs = ball(R, SKIN, 0, 0, 'skin'); hs.position.y = R; head.add(hs);
-    [-1, 1].forEach(s => { const e = ball(R * 0.22, SKIN2, 0, 0, 'skin'); e.position.set(s * R * 0.95, R, 0); head.add(e); });
-    const hc = o.hair || 0x3a2416, hair = light(hc) ? ball(R * 1.06, lift(hc, 0.3), Math.PI * 2, Math.PI * 0.55, 'beard') : ball(R * 1.06, lift(hc, 0.6), Math.PI * 2, Math.PI * 0.55, 'hair'); hair.position.y = R; hair.rotation.x = -0.35; head.add(hair);
-    const F = face(hs, R, o); hs.userData.face = F;
-    if (o.hat) { const br = mesh(new THREE.CylinderGeometry(R * 1.55, R * 1.55, 0.03 * k, 24), sm(lift(0x16161a, 0.75), 0.5, 'coat')); br.position.y = R * 1.75; head.add(br);
-      const cr = mesh(new THREE.CylinderGeometry(R * 0.95, R * 1.0, R * 0.8, 24), sm(lift(0x16161a, 0.75), 0.5, 'coat')); cr.position.y = R * 2.15; head.add(cr);
-      const bd = ball(R * 0.72, 0xffffff, Math.PI * 2, Math.PI, 'beard'); bd.scale.set(1.0, 1.05, 0.72); bd.position.set(0, -R * 0.98, R * 0.42); head.add(bd);   /* the beard hangs below the painted smile */
-      [-1, 1].forEach(s => { const g = mesh(new THREE.TorusGeometry(R * 0.2, R * 0.025, 6, 16), sm(0x8a6a3a, 0.4, 'plain')); g.position.set(s * R * 0.36, R * 1.1, R * 0.98); hs.parent.add(g); }); }
-    else { const kp = ball(R * 0.62, lift(o.kippah || 0x23366e, 0.5), Math.PI * 2, Math.PI * 0.3, 'pants'); kp.position.y = R * 1.42; kp.rotation.x = -0.25; head.add(kp); }
-    root.userData.rig = { body, head, armL, armR, legL, legR, F, k, hip, a: { lx: 0, rx: 0, lz: 0, rz: 0, hx: 0, hz: 0, hy: 0, bx: 0 } };
-    root.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = false; } });
-    return root;
-  }
-  /* the rig: each mood sets target angles, and the figure eases to them (no snapping); a walk swings arms and legs */
-  function pose(F, mood, t, dt, ph) {
-    const g = F.userData.rig, a = g.a, T = { lx: 0, rx: 0, lz: 0.08, rz: -0.08, hx: 0, hz: 0, hy: 0, bx: 0 }; let bob = 0, legs = 0;
-    if (mood === 'walk') { const s = Math.sin(ph); legs = s * 0.65; T.lx = -s * 0.6; T.rx = s * 0.6; T.bx = 0.08; bob = Math.abs(Math.cos(ph)) * 0.05; }
-    else if (mood === 'cheer') { T.lz = 2.7; T.rz = -2.7; T.hx = -0.2; bob = Math.abs(Math.sin(t * 9)) * 0.22; }
-    else if (mood === 'oops') { T.lx = -2.5; T.rx = -2.5; T.lz = 0.9; T.rz = -0.9; T.hx = 0.25; T.hy = Math.sin(t * 13) * 0.35; T.bx = 0.15; }
-    else if (mood === 'shrug') { T.lz = 0.9; T.rz = -0.9; T.lx = -0.6; T.rx = -0.6; T.hz = Math.sin(t * 3) * 0.15; }
-    else if (mood === 'think') { T.rx = -2.3; T.rz = 0.55; T.hz = 0.14; T.hx = -0.08; T.lz = 0.12; legs = Math.max(0, Math.sin(t * 5)) * 0.12; }
-    else if (mood === 'climb') { const s = Math.sin(t * 8); T.lx = -2.7 + s * 0.45; T.rx = -2.7 - s * 0.45; T.lz = 0.15; T.rz = -0.15; legs = s * 0.55; T.hx = -0.2; }
-    else if (mood === 'point') { T.rx = -1.45; T.rz = -0.35; T.hx = Math.sin(t * 5) * 0.1; T.hy = -0.3; }
-    else { T.lz = 0.1 + Math.sin(t * 1.7) * 0.04; T.rz = -0.1 - Math.sin(t * 1.7) * 0.04; T.hy = Math.sin(t * 0.6) * 0.25; T.hz = Math.sin(t * 0.9) * 0.05;
-      /* SKY-R15 note (people stand still between moves): every 7 s or so a small life move, different for each person (t is offset per person) */
-      const c = (t % 7.3) / 7.3;
-      if (c < 0.1) { const k = Math.sin(c / 0.1 * Math.PI); T.bx = -0.06 * k; T.hz = 0.12 * k; bob = 0.04 * k; legs = 0.18 * k; }   /* shifts his weight */
-      else if (c > 0.42 && c < 0.56) { const k = Math.sin((c - 0.42) / 0.14 * Math.PI); T.rx = -2.5 * k; T.rz = 0.35 * k; T.hx = -0.15 * k; T.hy = 0.35 * k; }   /* shades his eyes and looks across the gap */
-      else if (c > 0.78 && c < 0.84) bob = Math.abs(Math.sin((c - 0.78) / 0.06 * Math.PI)) * 0.1; }   /* a little bounce on his toes */
-    const e = Math.min(1, dt * 11); for (const n in T) a[n] += (T[n] - a[n]) * e;
-    g.armL.rotation.set(a.lx, 0, a.lz); g.armR.rotation.set(a.rx, 0, a.rz);
-    g.legL.rotation.x = mood === 'think' ? 0 : legs; g.legR.rotation.x = mood === 'think' ? -legs : -legs;
-    g.head.rotation.set(a.hx, a.hy, a.hz); g.body.rotation.x = a.bx;
-    const br = mood === 'walk' ? 0 : Math.sin(t * 2.2) * 0.012; g.body.scale.set(1 - br, 1 + br, 1 - br);
-    g.body.position.y = g.hip + bob;
-    g.F.smile.visible = mood !== 'oops'; g.F.oh.visible = mood === 'oops'; if (g.F.pick) g.F.pick(mood);
+  /* ---------- the people: painted cut-outs (GAMES-SKY-4: the boy, Reb Ezra, four villagers); figure() above builds them, poseCut() moves them ---------- */
+  /* a painted cut-out's pose: the mood picks the painted frame; code adds only the bob, a lean and the small life moves */
+  function poseCut(F, g, mood, t, dt, ph) {
+    const fr = g.pick(mood, ph); let bob = 0, tilt = 0;
+    if (mood === 'walk') { bob = Math.abs(Math.sin(ph)) * 0.05; tilt = Math.sin(ph) * 0.025; }
+    else if (mood === 'cheer') bob = Math.abs(Math.sin(t * 9)) * 0.18;
+    else if (mood === 'oops') tilt = Math.sin(t * 13) * 0.05;
+    else if (mood === 'climb') bob = Math.sin(t * 8) * 0.04;
+    else { const c = ((t + g.ph0) % 7.3) / 7.3;   /* every 7 s or so: shift the weight, or a little bounce on the toes */
+      if (c < 0.1) tilt = Math.sin(c / 0.1 * Math.PI) * 0.06; else if (c > 0.78 && c < 0.84) bob = Math.abs(Math.sin((c - 0.78) / 0.06 * Math.PI)) * 0.1; }
+    if (g.cur !== fr && g.panels[fr]) { if (g.cur) g.panels[g.cur].visible = false; g.panels[fr].visible = true; g.cur = fr; }
+    g.tilt += (tilt - g.tilt) * Math.min(1, dt * 12);
+    const flip = Math.sin(F.rotation.y) < -0.2 ? -1 : 1, br = mood === 'walk' ? 0 : Math.sin(t * 2.2) * 0.012;
+    g.pivot.rotation.set(0, Math.atan2(camera.position.x - F.position.x, camera.position.z - F.position.z) - F.rotation.y, g.tilt * flip);   /* always square to the camera */ g.pivot.scale.set(flip * (1 - br), 1 + br, 1); g.pivot.position.y = bob;
     return bob;
   }
-  const boy = person({ shirt: 0x5f8a3e, pants: 0x2c3140, hair: 0x2a1a10, kippah: 0x2b4a9a }), guide = person({ h: 1.8, coat: 0x1c1c22, pants: 0x1c1c22, hair: 0xe9e5dc, hat: true });
+  function pose(F, mood, t, dt, ph) { return poseCut(F, F.userData.rig, mood, t, dt, ph); }
+  const boy = boyFig(), guide = guideFig();   /* painted (GAMES-SKY-4) */
   scene.add(boy); scene.add(guide);
   let boyX = -1.6, guideX = -4.2, cartX = -0.9, walk = null, cheer = 0, talk = 0, shiver = 0, oops = 0, shrug = 0, waiting = false, hop = 0;
 
@@ -532,7 +505,7 @@ export async function createSky(canvas) {
       cartX = boyX + 0.75; shot('cross');
       if (walk.k >= 1.15) { const W = walk; walk = null; arrive(); W.onDone && W.onDone(); } }
     const ph = t * 11, bm = drop ? drop.mood : walk ? 'walk' : cheer > 0 ? 'cheer' : oops > 0 ? 'oops' : shrug > 0 ? 'shrug' : waiting ? 'think' : 'idle';
-    pose(boy, bm, t, dt, ph); pose(guide, walk && walk.k > 0.15 && walk.k < 1.12 ? 'walk' : talk > 0 ? 'point' : 'idle', t + 1.3, dt, ph + 1.2);
+    pose(boy, bm, t, dt, ph); pose(guide, walk && walk.k > 0.15 && walk.k < 1.12 ? 'walk' : drop && (drop.ph === 'climb' || drop.ph === 'net') ? 'kneel' : talk > 0 ? 'point' : 'idle', t + 1.3, dt, ph + 1.2);   /* Reb Ezra kneels at the top of the ladder to help him up */
     hop = Math.max(0, hop - dt * 2.6); const hy = Math.sin(Math.min(1, hop / 0.6) * Math.PI) * 0.5 * (hop > 0 ? 1 : 0);
     if (drop) { boy.position.set(drop.x, drop.y, 0.2); boy.rotation.y += (drop.face - boy.rotation.y) * Math.min(1, dt * 10); }
     else { boy.position.set(boyX + (oops > 0 ? -Math.min(0.5, (1.6 - oops) * 1.2) : 0), deckY(boyX) + hy, 0.2);
@@ -574,6 +547,7 @@ export async function createSky(canvas) {
     camera.position.copy(cam.pos); camera.lookAt(cam.look);
     if (shake > 0.002) { camera.position.x += (Math.random() - 0.5) * shake; camera.position.y += (Math.random() - 0.5) * shake; shake *= Math.exp(-dt * 9); }
     sky.position.copy(camera.position);
+    skyBack.position.set(camera.position.x, camera.position.y + 250, camera.position.z - 1800); backU.k.value = duskT; backU.storm.value = near;
     seaG.position.x = camera.position.x * 0.9;
     back.position.x = camera.position.x * 0.6;
     renderer.render(scene, camera);
@@ -623,7 +597,7 @@ export async function createSky(canvas) {
       rainbow.position.set(far ? far.position.x - 8 : boyX, -6, -14); rainbow.material.opacity = 0.01;
       const who = [{ h: 1.8, coat: 0x2a2630, pants: 0x1c1c22, hair: 0x5a4030, hat: true }, { shirt: 0x3b6fc4, pants: 0x2c3140, kippah: 0x1d2a55 }, { h: 1.75, coat: 0x23262e, pants: 0x1c1c22, hair: 0x9a8a7a, hat: true },
         { shirt: 0xe08a2e, pants: 0x3a3226, hair: 0xb07a3a, kippah: 0x2b4a9a }, { h: 1.25, shirt: 0x7a4ab0, pants: 0x2c3140, hair: 0x2a1a10, kippah: 0x6a2a2a }];
-      who.forEach((n, i) => { const o = person(n); o.rotation.y = Math.PI / 2; o.position.set(boyX - 14 - i * 2.2, 0, 0.2 - (i % 2) * 0.9); scene.add(o); walkers.push({ o, x0: o.position.x, k: -i * 0.25, v: 1.2, end: 3 + i * 1.3 }); });
+      who.slice(0, 4).forEach((n, i) => { const o = villagerFig(i); o.rotation.y = Math.PI / 2; o.position.set(boyX - 14 - i * 2.2, 0, 0.2 - (i % 2) * 0.9); scene.add(o); walkers.push({ o, x0: o.position.x, k: -i * 0.25, v: 1.2, end: 3 + i * 1.3 }); });
       emit(GL, boyX, 1, 0.5, 120, 6, 6); cheer = 3;
     },
     sounds(s) { Object.assign(SND, s); },
