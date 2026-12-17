@@ -226,3 +226,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Waits on: Level 6 Lessons 11-34 and the mechanics rows (3L4 builds 11-15 next); the Switch Yard's Level 6 lines (3G), so the game half shows Coming soon.
 - 2026-12-17 3L (session_011aBuQq8pxJ112VC7cdHzdV): GRAM-G3-P: g3-52..55 passed (REV3). g3-51 fixed (builds bold the noun to change; decoys that built a second right sentence replaced) and g3-53's note made plainer; re-review asked as GRAM-G3-P-FIX.
 - 2026-12-17 20:15 UTC (REV3, GRAM-G6-C): Grammar Level 6 Lessons 11-15 (progressive forms; lie/lay, sit/set, rise/raise; subject and object pronouns; antecedents; its/it's and the other sound-alikes) meet every rule.
+- 2026-12-17 3L (session_011aBuQq8pxJ112VC7cdHzdV): g3-51 accepts 'They held up the robot.' too (3L4 re-review); GRAM-G3-P-FIX2 asked.

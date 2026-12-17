@@ -16,6 +16,7 @@ var BOLD = 'Which pronoun takes the place of the bold?', TP = 'Tap every pronoun
 var HIT = ['He', 'It', 'They'];
 GRU({
   id: 'gr-g3-51', code: 'GRAM.L03.37', game: { game: 'switch-yard', skill: 'GRAM.L03.37' },
+  alt: { 'They held the robot up.': ['They held up the robot.'] },   /* 3L4 re-review: the particle may come before the noun */
   skill: 'I can use a pronoun in place of a noun.',
   builds: 'Level 3, Lesson 15: nouns',
   photos: [['/pics/g2-robot-c2p2.webp', 'Shmuli and Dov build a robot rabbit from a tin can and paper cups while Hop watches'], ['/pics/g2-robot-c3p1.webp', 'In class Shmuli holds up the basket with the robot rabbit as Dov and Rabbi Gold watch'], ['/pics/g2-robot-c3p4.webp', 'The boys clap while Rabbi Gold smiles and holds Hop and Shmuli hugs the robot rabbit']],
