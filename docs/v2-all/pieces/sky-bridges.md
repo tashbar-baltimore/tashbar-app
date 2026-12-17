@@ -1,6 +1,6 @@
 # Piece: The Sky Bridges 2.0 (math facts game; row G-E1G)
 
-> **RULES 17 (HoS 2026-12-17): every picture in this game is painted for it by the HoS's image account; code draws only movement, light and effects. List every code-drawn stand-in in the HANDOFF and send one kit order the same day.**
+> **RULES 17 (HoS 2026-12-17): every picture in this game is a real picture: our art library first, then Pixabay, then an order from the HoS's image account (the main cast and story pictures). Code draws only movement, light and effects. List every code-drawn stand-in in the HANDOFF and replace it.**
 >
 > **RULES 16 (HoS 2026-12-17): this game must be a great game.** It scores 4+ on every ingredient of `docs/v2-all/GREAT-GAMES.md` (story, suspense and a finale, movement, painted graphics, feel, dramatic mistakes, something new, progress, sound and music, the skill as the action). Score it before each review; lift the weakest first.
 
@@ -175,3 +175,9 @@ The HoS's note at the top of this card, and REV5's two musts (`reviews/sky-bridg
 3. **Feel (5):** about 2 s from a landing to the next fact (was 4.5-5.5 s); a firmer landing (longer freeze, bigger camera kick); a streak sound that climbs one step with every right answer in a row.
 4. **Story (1) and graphics (4):** wait on order GAMES-SKY-4 (sent 2026-12-17: the painted boy, Reb Ezra, villagers, cart, pines, rocks, and the 3-picture opening).
 5. **Movement (3):** the windmill sails turn twice as fast; every island pine sways in the wind (harder in a gust). Birds wait: no painting made for this game yet (next kit).
+
+## SKY-R15 review fixed (2026-12-17, seat 2G2)
+1L passed rule 15 with 3 small changes; all three done:
+1. **Blank frame mid-fall:** the slow-computer helper lowers the picture sharpness and resizes the canvas, which clears it; it now draws again at once, so no frame is empty sky (`world.js`, the `slowT` line).
+2. **Card jumping during the fix:** could not make it happen (a watcher on the card and banner over 9 s, three misses, saw no change), so both doors are shut: `next()` does nothing while he builds it right, and a passing banner cannot replace the miss line then. The test now watches the fix screen for 1.5 s after every miss and fails if it changes.
+3. **Long-miss outline too faint:** the right length is now plank by plank, 0.62 strong with a gold and a dark edge, and the glow sits behind it (the pulse no longer fades it to 0.2). Seen at 1366: "0 + 6" shows six gold planks across the gap.

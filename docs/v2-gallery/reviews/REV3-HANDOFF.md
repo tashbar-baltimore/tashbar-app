@@ -56,6 +56,7 @@
 - Done: WS-G5-F re-review, Pass (g5-words-f-rev3.json).
 - Pictures note for the 3G2 holder: the six GAME-E4-2 files in the Art Inbox (Reb Tzvi, Reb Ephraim, baker, clerk, the two boys, tzedakah box) were checked by REV3 against GAME-E4-1/-2 in docs/art-orders/GAME-ART.md: all six match and keep the picture rules. 3G2 brings them in (not REV3).
 - Next: work audit.json (no review: grammar g4-21..25, claimed by 3G); re-check low scores when builders ask (fact1, g0-math/next, tens, g1-math/shp, g1-words/ws9b, g5-words/ws25).
+- 2026-12-17 04:10 UTC: 3 empty check-ins in a row (everything reviewed or claimed; low scores g2-words ws23, ws24, grammar g2-24, g4-27 wait on builders). Check-ins stopped. Next session: run the python queue scan and take the oldest open REVIEW or RE-REVIEW row that is not Case Files.
 - 2026-12-17 01:30 UTC: SW-7 reviewed, Needs work small (switch-yard-sw7-rev3.json): PG4 crew car. Re-review when 3G asks.
 - 23:45 UTC: MATH-L6-A2 re-review done, Pass (math-l6-a2-rev3.json). Checker for Level 6 kinds: scratchpad mk/chk7.py.
 - 21:50 UTC: queue and audit.json all reviewed or claimed (GRAM-G4-E and MATH-G8-FIX2 by 3G; SW-6 by 2G; YARD-R15 by 1L2). Low scores wait on builders: g0-math/next, tens, g1-math/shp, g1-words/ws9b. Next: take the next RE-REVIEW or REVIEW row with an empty reviewer cell (check with python, column 5).

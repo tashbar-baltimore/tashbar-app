@@ -180,9 +180,7 @@ WSU({
 "alt": "A home kitchen table with apple slices, milk and a notebook",
 "pair": [
 {
-"text": "Cut it with a <b>knife</b>.",
-"pic": "/pics/ws-w-knife.webp",
-"alt": "A knife"
+"text": "Cut it with a <b>knife</b>."
 },
 {
 "text": "Pick up the <b>crumb</b>."

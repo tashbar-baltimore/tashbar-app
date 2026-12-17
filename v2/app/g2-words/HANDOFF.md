@@ -22,7 +22,9 @@ Session session_019CjfB6DGCuJjAeUUC4VjGr, 2026-12-17 (PROMPT-V6 seat 5).
 ## Next (exact)
 1. DONE 2026-12-17: `who.c` in ws1-ws15 (3 spellers; 30 OK, 0 fails); re-review asked (WS-G2-A-WHO). `decodable.py` now counts `c` like `say`.
 2. DONE 2026-12-17: Units 21-25 built (WS-G2-C, review asked): decodable 0 READS, 0 fails at 1366 and 390. Decided: lead → head (two readings); boy added to oy; Unit 24 has no heart word; Unit 23 sorts by ear.
-3. While WS-G2-C waits: review the oldest batch I did not build, or fix review notes. When it passes: Units 26-30 (syllables: closed/open, silent-e, consonant + le, vowel team, r-controlled), then Level 3 spelling from `spelling-g1-g3.md`. (ou/ow, oy/oi, variant vowels, aw/au/al, short ea/ou/y), same way.
+2b. DONE 2026-12-17: WS-G2-C came back (3L): ws21/22/25 Pass, ws23/24 Needs work (room said two ways; taught card sounds like taut). All points fixed (room out of every by-ear ask; cue on taught; sought clue; teach-3 ends; one-sided hook pictures removed, also in ws16/ws17). Re-review asked: WS-G2-C-FIX. Reviewed SKY-R15 for 2G2 (`docs/v2-gallery/reviews/sky-bridges-r15-1l.json`).
+2c. DONE 2026-12-17: WS-G2-A-WHO passed (REV5). Its two optional notes done: the ll hint in ws1/ws2 says 'll'; the third speller is now Chaim with his thinking pose (maker `ws-unit.js` whoAsk: a boy with a pose first, pose paths written out in full so build.js copies them). Looked at ws2 Who's right? at 390: three matching poses.
+3. While WS-G2-C-FIX waits: review the oldest batch I did not build, or fix review notes. When it passes: Units 26-30 (syllables: closed/open, silent-e, consonant + le, vowel team, r-controlled), then Level 3 spelling from `spelling-g1-g3.md`. (ou/ow, oy/oi, variant vowels, aw/au/al, short ea/ou/y), same way.
 4. Snowline levels WS16+ are seat 1G's (`node v2/app/games/snowline/mk-ws.js`); until then the game half says Coming soon.
 
 ## How to check

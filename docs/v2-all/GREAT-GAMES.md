@@ -25,7 +25,7 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
 4. **Painted, striking graphics.**
    - A real world with depth, light and weather, the way a good animated film looks.
    - The same cast in every picture.
-   - Every picture is a painting made for this game by the HoS's image account (RULES 17). Code draws only movement, light and effects.
+   - Every picture is a real picture (RULES 17): from our library first, then Pixabay, then an order from the HoS's image account (the main cast and story pictures). Code draws only movement, light and effects.
    - A game with a code-drawn person, building or prop scores at most 2 here.
    - Every piece shows at a glance what it is (rule 15).
 5. **Feel: every tap answers at once** (GOOD-GAMES section 2).

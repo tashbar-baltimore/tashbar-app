@@ -148,9 +148,7 @@ WSU({
 "alt": "A sunny park with a big tree and a bench",
 "pair": [
 {
-"text": "A dark <b>cloud</b>.",
-"pic": "/pics/ws-w-cloud.webp",
-"alt": "A cloud"
+"text": "A dark <b>cloud</b>."
 },
 {
 "text": "A <b>clown</b> on Purim."
@@ -219,7 +217,7 @@ WSU({
 "/ow/. In shout it is <b>ou</b>.",
 "/t/. Write <b>t</b>."
 ],
-"end": "The ou says /ow/: shout."
+"end": "In shout, ou says /ow/."
 }
 ],
 "who": {

@@ -1,0 +1,30 @@
+{
+"batch": "YARD-R15-FIX: The Builders' Yard, every point of YARD-R15 (builders-yard-r15-1l2.json) plus GDIR's code-only changes, by seat 2G",
+"reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of the Yard)",
+"date": "2026-12-17",
+"kind": "game re-review (RULES 15)",
+"how": "Built v2 and opened /games/yard/ in Chromium: B1 at 1366x768 and 390x844, C2 at 390, J1 at 1366; three orders each, two sent wrong on purpose (one too many beams and two blocks short; two blocks short; C2 sent in reverse), screens at the order, 1.5 s and 3.5 s after the miss. 0 page errors. Every short line matched the load sent (B1 285 sent 293: '1 beam too many, 2 blocks missing.'; B1 315 sent 313: '2 blocks missing.'; B1 920 sent 930: '1 beam too many.'; J1 372-10 sent 370: '1 beam too many, 2 blocks missing.'; C2: 'Smallest first: 426, 462, 624, 642.').",
+"points": {
+"1 missing pieces cannot be seen": "Fixed. A bright dashed marker with the block and '+2' sits on the wagon where the pieces go, at 1366 and at 390; the phone shot holds the whole wagon.",
+"2 values not readable": "Fixed. Each slab shows its own 100; tags 100, 10 and 1 hang over the piles; a fallen beam lands with its 10 the right way round.",
+"3 buttons '1 blocks'": "Fixed. 'slab 100', 'beam 10', 'block 1', each with its piece icon.",
+"smaller: spoken order printed in words": "Fixed. B1 at 390 shows 'Listen!' only.",
+"smaller: faint box behind J1 card": "Fixed. Not seen; the load's number now hangs on the wagon's side (372).",
+"smaller: C2 already in order": "Fixed in the draws seen (426 624 642 462; 960 690 906 609; 246 426 462 264); after a miss the wagons roll into order with 1: 2: 3: 4: on them.",
+"smaller: label cut": "Fixed. 'SPOKEN ORDER' and 'ORDER' read whole."
+},
+"wrong_answers": [],
+"scores": {
+"note 1, pieces at a glance": 4,
+"note 2, a wrong load shows itself": 4,
+"note 3, taps and read-it kinds": 4,
+"look": 4,
+"correctness": 5
+},
+"verdict": "Pass (0 wrong answers). Every point of YARD-R15 is fixed.",
+"small_changes": [
+"At 1366 on a miss with blocks short, the '+2' marker covers the block pile's '1' tag (B1 285 sent 293: the 1 tag peeks out under it at 1.5 s, gone at 3.5 s). Move the marker up or to the side of the tag.",
+"A fallen beam shows a faint second '10' just under the first (the back face's number showing through the thin beam), at 1366 and 390. Hide the back number on a fallen piece."
+],
+"test": "pending"
+}
