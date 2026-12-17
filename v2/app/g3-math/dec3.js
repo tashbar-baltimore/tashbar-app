@@ -24,7 +24,7 @@
   var hk = function () { for (;;) { var k = R(11, 98); if (k % 10 && Math.floor(k / 10) !== k % 10) return k; } };   /* two different digits, never a whole tenth */
   var I = {
     /* shade tenths on a tray (two trays for more than 1) */
-    shade: function (big) { var k = tk();
+    shade: function (big) { var k = R(2, 9); /* never 1: a miss on 'Shade 0.1' left nothing shaded and stalled the play test (MATH-L3-G note) */
       return { kind: 'trays', w: big ? 2 : 1, b: 10, n: big ? 10 + k : k, say: 'Shade <em>' + (big ? '1.' : '0.') + k + '</em>.', short: 'shade ' + (big ? '1.' : '0.') + k,
         why: (big ? '1.' + k + ' is 1 whole tray and ' + k + ' tenths: shade all of tray 1, then ' + k + '.' : '0.' + k + ' is ' + k + ' tenths: shade <b>' + k + '</b> of the 10.') }; },
     /* read the square: the point in the wrong place, or the digits swapped */
@@ -58,7 +58,7 @@
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The canteen board', run: function (sc) {
     PV.show(sc, STAGE.say('The canteen board is <em>empty</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>The prices must go up.</p><p>Prices use a point: $0.45.</p><p>What does the point mean?</p></div></div>');
+      '<p>The prices must go up.</p><p>Prices use a point: $3.50.</p><p>What does the point mean?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The canteen board', run: function (sc) {
@@ -100,7 +100,7 @@
   var BOARD = [
     ['Pretzel', function () { var it = I.cents(0, 45); it.say = 'Pretzel: 45 cents. Write it for the board.'; return it; }],
     ['Muffin', function () { var it = I.cents(1, 25); it.say = 'Muffin: 1 dollar 25 cents. Write it.'; return it; }],
-    ['Bagel', function () { var it = I.cents(2, 5); it.say = 'Bagel: 2 dollars 5 cents. Careful!'; return it; }],
+    ['Bagel', function () { var it = I.cents(3, 8); it.say = 'Bagel: 3 dollars 8 cents. Careful!'; return it; }],
     ['Juice', function () { var it = I.cents(0, 80); it.say = 'Juice: 80 cents. Write it for the board.'; return it; }],
     ['Pay', function () { var it = I.pay(45); it.say = 'Buy the pretzel. Make <em>$0.45</em> with coins.'; return it; }]
   ], bi = 0;
