@@ -42,7 +42,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  if(tw){ ok(/Veis/.test(await p.textContent('.qcard.in .qtwins')) && /Chaf/.test(await p.textContent('.qcard.in .qtwins')), vp.width+': it names Veis and Chaf'); await p.waitForTimeout(500); await p.screenshot({path:out+'/lessonfix-twins-'+vp.width+'.png'}); }
  await leave(p);
  // 1. a beat (one letter with its nekudah)
- let g=await play(p, vp, 45, s=>{ const C=KriahCourse, sk=[...C.skillsOf(s,'beat')]; return sk.filter(x=>x.startsWith('B:')).length===1 && sk.includes('B:'+C.nfc(s)); });
+ let g=await play(p, vp, 45, s=>{ const C=KriahCourse, sk=[...C.skillsOf(s,'beat')]; return sk.filter(x=>x.startsWith('B:')).length===1 && sk.includes('B:'+C.nfc(s)) && !'אע'.includes(s[0]); });
  ok(!!g, vp.width+': slipped on a beat in a lesson'+(g?' ('+g.show+')':''));
  if(g){ ok(g.pics===2 && g.plus, vp.width+': its fix-it shows 2 memory pictures, letter + nekudah (got '+g.pics+')');
    ok(/Slide them together/.test(g.steps), vp.width+': then "slide them together"'); ok(g.fits, vp.width+': the fix-it card fits');
