@@ -57,7 +57,7 @@ const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.starts
     if(st.ad && st.ad.t < st.bottom-2) probs.add('the grown-up strip covers the card');
     if(!shot && out && /\bcheck\b/.test(st.cls)){ shot=true; await p.screenshot({path:`${out}/room-${W}.png`}); } }
    if(st.golds>1) probs.add('two gold buttons');
-   if(/\bend\b/.test(st.cls)){ await p.waitForTimeout(3500); end=await p.evaluate(()=>({t:document.querySelector('.qcard.end').textContent, lit:window.__kkr.L.filter(l=>l.on).length, kept:(window.__kriah.K.S.rooms||{}).lit||[]})); if(process.env.VERBOSE) console.log(end); break; }
+   if(/\bend\b/.test(st.cls)){ if(out){ await p.waitForTimeout(900); await p.screenshot({path:`${out}/room-${W}-end.png`}); } await p.waitForTimeout(out ? 2600 : 3500); end=await p.evaluate(()=>({t:document.querySelector('.qcard.end').textContent, lit:window.__kkr.L.filter(l=>l.on).length, kept:(window.__kriah.K.S.rooms||{}).lit||[]})); if(process.env.VERBOSE) console.log(end); break; }
    if(st.orb){ for(let k=0;k<3;k++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(60);} await p.waitForTimeout(700); continue; }
    if(st.okb){ await p.click('.qadult .qok',{force:true}); await p.waitForTimeout(1500); continue; }
    if(st.go){ await p.click('.qgo',{force:true}); await p.waitForTimeout(1500); continue; }

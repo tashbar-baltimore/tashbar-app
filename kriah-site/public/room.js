@@ -143,6 +143,7 @@ export function createRoom(THREE, canvas, opts){
     // first on the back wall, in a column each side of the window (seen on every screen), from low to high, left and right in turn;
     // then along the side walls toward him
     const cx = WW + (tall ? .5 : 1.15), rows = [1.75, 2.55, 3.35, 4.15];
+    if(tall){ const R = Math.ceil(N/2), lo = 1.45, hi = 4.25; for(let i=0;i<N;i++){ const r = Math.floor(i/2); out.push({p:[(i%2 ? 1 : -1)*cx, R>1 ? lo + r*(hi-lo)/(R-1) : 2.6, BZ+.25], wall:1}); } return out; }   // a phone: every light on the back wall (the side walls are off its screen)
     for(let i=0;i<N && i<8;i++) out.push({p:[(i%2 ? 1 : -1)*cx, rows[Math.floor(i/2)], BZ+.25], wall:1});
     const side = N-8; for(let i=0;i<side;i++){ const s=(i%2 ? 1 : -1), k=Math.floor(i/2), n=Math.ceil(side/2); out.push({p:[s*(RW-.25), 2.6+(k%2)*.4, BZ+1.2+(k+.5)/n*3.6], wall:s<0?0:3}); }
     return out; })();
