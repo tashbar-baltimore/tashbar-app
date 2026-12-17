@@ -198,5 +198,6 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 
 - 2026-12-17, 3G2 The Case Files: the last 3 notes of a run are the big clue, in a darkening street with one lantern and tense music (CASE-SUSP passed, REV3).
 - Next: the walkers jog as his streak climbs (CASE-MOVE, waits for review); then sound and something new in each chapter.
+
 - 2026-12-17, 2G The Builders' Yard: The Tiny Yard (Level K, K1-K5) meets every point (YARD-K-FIX passed, REV4); the GAME-E5 paintings are in the yard: Reb Avraham, the workers, the family, the mule, the title painting, the painted Golden City (YARD-ART passed, REV4).
 - Waits: the Gate Raising arch and the family walking in, the 3-picture opening (GKIT), the painted mountains and boy (YARD-GDIR-5 asked); right half of the Golden City waits on a HoS answer (golden dome); wagons, crane and cone pines are still code (no painted ones in the library).
