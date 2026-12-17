@@ -786,3 +786,7 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
 are until then; please check with SPINE. (2) For the rebbe, add: a Pasach closed by a Yud is now written "ai" for the grown-up
 (vai-hee, vai-yo-mer, v'kai-yawm; "ay" stays the Tzeirei sound); the doubling dot is written doubled in the course lists
 (hash-shaw-ma-yim) but not in brain.js's pesukim or some library lines (one way, his choice).
+REVIEW later: (1) is settled: SPINE's Chumash Hall (055d8cf) is in. REVIEW read it: course.js PESUKIM = brain.js PASUK mark for mark
+(all 11), every sound matches the reader, the two meet rules (maqaf; a soft ב כ פ ת can start a word) are true; lessons 62-66
+played at 390, 3 stars, meet and check cards look right; check-items, spine, sim (sweep) pass at 67 lessons. The "I do" of a
+chumash lesson models only its first pasuk (the others are read together in parts first): fine, noted for LESSONS.
