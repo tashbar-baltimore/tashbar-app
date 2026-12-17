@@ -1505,12 +1505,12 @@
      },
      {
       "skill": "Time to the minute, elapsed time",
-      "lesson": "",
+      "lesson": "/g3-math/time3.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g3-math/time3.html",
       "game": "none yet: no game practices telling time (waits on a game for it)",
-      "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L3-G)"
      },
      {
       "skill": "Multiply 2- and 3-digit by 1-digit",
@@ -1534,39 +1534,39 @@
      },
      {
       "skill": "Lines, angles, polygons, triangles, quadrilaterals",
-      "lesson": "",
+      "lesson": "/g3-math/geo3.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g3-math/geo3.html",
       "game": "none yet: no game practices shapes (waits on a game for it)",
-      "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L3-G)"
      },
      {
       "skill": "Perimeter",
-      "lesson": "",
+      "lesson": "/g3-math/per3.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g3-math/per3.html",
       "game": "none yet: no game practices perimeter (waits on a game for it)",
-      "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L3-G)"
      },
      {
       "skill": "Length, capacity, weight: change units",
-      "lesson": "",
+      "lesson": "/g3-math/unit3.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g3-math/unit3.html",
       "game": "none yet: no game practices units of measure (waits on a game for it)",
-      "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L3-G)"
      },
      {
       "skill": "Tenths and hundredths; money as decimals",
-      "lesson": "",
+      "lesson": "/g3-math/dec3.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g3-math/dec3.html",
       "game": "none yet: no game practices tenths and money (waits on a game for it)",
-      "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L3-G)"
      }
     ],
     "4": [
@@ -1930,43 +1930,43 @@
     "6": [
      {
       "skill": "Exponents and order of operations",
-      "lesson": "",
+      "lesson": "/g6-math/exp7.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L07.03",
       "plan": "/g6-math/exp7.html",
       "game": "The Sky Bridges, level X7",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: Level 6 batch 1 (2L), passed review (MATH-L6-A2)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L6-A2)"
      },
      {
       "skill": "Properties of numbers",
-      "lesson": "",
+      "lesson": "/g6-math/prop7.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.ALG.L07.05",
       "plan": "/g6-math/prop7.html",
       "game": "The Sky Bridges, level P7",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: Level 6 batch 1 (2L), passed review (MATH-L6-A2)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L6-A2)"
      },
      {
       "skill": "Multiply and divide decimals",
-      "lesson": "",
+      "lesson": "/g6-math/dec7.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L07.02",
       "plan": "/g6-math/dec7.html",
       "game": "The Builders' Yard (level to come)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: Level 6 batch 2 (2L), passed review (MATH-L6-B)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L6-B)"
      },
      {
       "skill": "Prime factorization, GCF and LCM",
-      "lesson": "",
+      "lesson": "/g6-math/gcf7.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.NUM.L07.02",
       "plan": "/g6-math/gcf7.html",
       "game": "The Builders' Yard (level to come)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: Level 6 batch 1 (2L), passed review (MATH-L6-A2)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L6-A2)"
      },
      {
       "skill": "Fractions, decimals and percents",
@@ -1980,53 +1980,53 @@
      },
      {
       "skill": "Multiply and divide fractions and mixed numbers",
-      "lesson": "",
+      "lesson": "/g6-math/frac7.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.FRAC.L07.01",
       "plan": "/g6-math/frac7.html",
       "game": "The Sky Bridges (level to come)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: Level 6 batch 2 (2L), passed review (MATH-L6-B)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L6-B)"
      },
      {
       "skill": "Integers: compare, order, add, subtract",
-      "lesson": "",
+      "lesson": "/g6-math/int7a.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.NUM.L07.01",
       "plan": "/g6-math/int7a.html",
       "game": "The Sky Bridges, level I7",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: Level 6 batch 1 (2L), passed review (MATH-L6-A2)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L6-A2)"
      },
      {
       "skill": "Integers: multiply and divide",
-      "lesson": "",
+      "lesson": "/g6-math/int7b.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.NUM.L08.02",
       "plan": "/g6-math/int7b.html",
       "game": "The Sky Bridges, level I8",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: Level 6 batch 1 (2L), passed review (MATH-L6-A2)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L6-A2)"
      },
      {
       "skill": "Write and evaluate expressions; square roots",
-      "lesson": "",
+      "lesson": "/g6-math/expr7.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.ALG.L07.04",
       "plan": "/g6-math/expr7.html",
       "game": "The Sky Bridges, level V7",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: Level 6 batch 2 (2L), passed review (MATH-L6-B)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L6-B)"
      },
      {
       "skill": "Solve one-step equations",
-      "lesson": "",
+      "lesson": "/g6-math/eq7.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.ALG.L07.06",
       "plan": "/g6-math/eq7.html",
       "game": "The Sky Bridges, level Q7",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: Level 6 batch 2 (2L), passed review (MATH-L6-B)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L6-B)"
      },
      {
       "skill": "Ratios and rates; scale drawings and maps",
