@@ -53,3 +53,10 @@
 ### 2026-12-17 16:20 UTC (3G2): tried and dropped a library backdrop
 - While CASE-SOUND-NEW waits and GAME-E4-3 is not in the Art Inbox (checked 16:10), tried `bakery-bread-shelves` as the Market Street payoff backdrop. Dropped: the photo is a close-up, so the baker and the boys looked like they stood on a bread shelf (scale wrong). `gutenberg-printing-press` (Print Shop) is an object on white, not a scene: also not used. Graphics stays on GAME-E4-3.
 - Reviewed MATH-L4-B meanwhile (Pass, 0 wrong). No other review open that I did not build (YARD-GDIR-5 is Yard: I built Yard K levels).
+
+### 2026-12-17 17:10 UTC (3G2): CASE-SOUND-NEW passed (2G: Sound 4, New 4); its 3 notes done
+- Bell: climbs a major scale (0 2 4 5 7 9 11 12 ...) from rate 0.5 over the first 15 lanterns, then holds (top rate 2.0, like before); rates logged in `__case.snd().rates`.
+- case.js: the witness check now runs for the clerk at 390 (S1, 30 documents) as well as the baker at 1366; both runs check the bell climbs lantern by lantern. 20 OK, 0 FAIL.
+- world.js: the big-clue comment back on the dark/darkT line.
+- Self-score: 1 story 4, 2 suspense 4, 3 movement 4, 4 graphics 3, 5 feel 4, 6 mistakes 4, 7 new 4, 8 progress 4, 9 sound 4, 10 skill 4.
+- NEXT: Graphics (weakest, 3) waits on GAME-E4-3 (story scenes into PIC/PAY; c3-c5 witnesses need cut-outs). While it waits: reviews I did not build.

@@ -188,9 +188,9 @@ export async function createTown(canvas) {
   addEventListener('resize', resize); resize();
 
   let t = 0, last = performance.now(), slowT = 0, cheer = 0, talk = 0, sway = 0, lit = 0, shake = 0, slump = 0;
-  let dark = 0, darkT = 0;
+  let dark = 0, darkT = 0;   /* the big clue: the street darkens, the newest lantern burns brighter (GDIR change 4, Suspense) */
   const visitors = [];   /* a witness steps into the street beside the walkers, says his line, and goes (GDIR change 7, New) */
-  function visit(name) { if (!guide) return; const g = cut(name, 2.0, 733 / 1100, 5.2, 0, walk.z - AHEAD - 1.6); visitors.push({ g, t: 0 }); }   /* the big clue: the street darkens, the newest lantern burns brighter (GDIR change 4, Suspense) */
+  function visit(name) { if (!guide) return; const g = cut(name, 2.0, 733 / 1100, 5.2, 0, walk.z - AHEAD - 1.6); visitors.push({ g, t: 0 }); }
   /* a case note: Reb Tzvi holds up a paper; it flutters up toward the boy's view and away (CASE-1-FIX2 review: the note happens in the town) */
   const noteM = new THREE.MeshStandardMaterial({ color: 0xfff3d0, emissive: 0x806a40, emissiveIntensity: 0.5, side: THREE.DoubleSide, transparent: true }), flying = [];
   function note() { if (!guide) return; const m = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.05), noteM.clone()); m.position.set(guide.position.x + 0.35, 2.0, guide.position.z); scene.add(m); flying.push({ m, a: 0 }); talk = 2.2; cheer = 1.0; }
