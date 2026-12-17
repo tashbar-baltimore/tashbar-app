@@ -1,0 +1,15 @@
+{
+ "batch": "SW-GDIR-2 (The Switch Yard: story and suspense, PROMPT-V6 2A)",
+ "reviewer": "independent (built none of the Switch Yard): session_01BjtXCQeS2g9USVTr34LuPN, no seat open",
+ "date": "2026-12-17",
+ "kind": "game step review",
+ "how": "Read the story and suspense diffs (0450e1785, 71db6df58: game.js opening/setDusk/STORY/stretch/beat/end card, sw.css). No new cars or answers in bank.js, so no new two-right items; checked the shown cut 'Tap every car that is not a whole sentence' (Played ball all day., My little brother. are the only fragments). Played it myself in a fresh build at 1366 and 390: the fly-in with 'Tap to skip', the title (Reb Yona: Friday, home before Shabbos, a train leaves when full), the Sentence Line intro with its story bubble, a passed line (S1) whose last cut shows 'Beat the express whistle!' with the bar filling, and the end card ('16 of 16 ... beat the whistle: 1 of 1', 'The families are on their way home.'). No page errors. node v2/tests/switch-yard.js: 23 ok, 0 FAIL (misses at 390 on 21 lines, the lesson handoff at 1366, 30 s of random taps).",
+ "result": "Pass",
+ "wrong_answers": 0,
+ "notes": [
+  "1 (story, matters most): the chapters run q1, q2, p1 Morning ... p5 'These are the last trains of the day', and a chapter's end says every family will be home before Shabbos; then q4 says 'It is Thursday night.' The story goes back in time. Make q4 after Shabbos, which fits a night train: 'Shabbos is over. The Night Express takes families back home.' (and its end line: 'Every family is home after Shabbos').",
+  "2 (story): p4 'Here two tracks meet. Read each car with care!' is the one chapter line that says nothing about who is waiting. Give it a family, e.g. 'Two trains meet here. Grandparents are coming for Shabbos.'",
+  "3 (small, true to life): p3 'Crates of flour for the Shabbos challah must go out today.' On Friday the challah is already baked at home; 'Fresh challah from the bakery must go out today.' fits Friday.",
+  "Also seen (not this step; for GDIR's graphics score): in the fly-in at 1366 the station front sits on a flat orange ground with plain block houses and dark slots; the painted stand-ins listed in the HANDOFF are what show here."
+ ]
+}
