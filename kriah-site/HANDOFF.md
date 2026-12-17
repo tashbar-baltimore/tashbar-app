@@ -650,6 +650,10 @@ course (the warm-up brings it back on the next day); "slow" still counts only th
 **FOR SPINE + ITEMS (REVIEW by ROOMS-WORLD, 07:25):** RULES.closed's example (its teach card glyph at lesson 3) was מָשָׁל: Mem, Shin, Lamed
 not yet taught. Now אָב "awv" (U+05D0 U+05B8 U+05D1: Alef Kometz, Veis), commit 337941906. check-items.js now fails any rule example with
 something not taught by its rule's lesson. Please give it a second eye (PROMPT 5.10).
+  SECOND EYE DONE 2026-12-17 18:55 (PROOF, session_018i8rBtpBQoPqvRHUUkYKZH, not the writer): every RULES example read by code point and
+  sound: אָב awv, מָה maw, לָהּ lawh (mapik), מִי mee, לְפָנֶיךָ l'faw-ne-chaw, שְׁמַע sh'ma, מִצְוָה mitz-vaw, הַלְלוּ ha-l'loo, אֲנִי a-nee, רוּחַ roo-ach,
+  אִמָּא im-maw, מִדְבָּר mid-bawr, וּ, צִוָּה tziv-vaw, כָּל kol: all right; each rule line true as written; each glyph uses only what its lesson taught
+  (לְפָנֶיךָ is only in the grown-up line, under "Later").
 ## PROOF (THE ONE SYSTEM, PROMPT B10), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
 - `tests/sim-system.js` (in tests/run.js, ~6 s): made-up boys walk all 62 lessons the way the app plays them. Its checks do not
   use the system's own skill map: each item is read letter by letter (`tools/item-check.js` + `course.need()`).
