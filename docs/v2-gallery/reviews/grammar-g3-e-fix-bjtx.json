@@ -1,0 +1,127 @@
+{
+ "batch": "GRAM-G3-E-FIX (grammar g3-21 .. g3-25, re-review)",
+ "reviewer": "independent (built no grammar): session_01BjtXCTDPUBxtw94zNRwtEq",
+ "date": "2026-12-17",
+ "kind": "lesson review",
+ "supersedes": [
+  "grammar-g3-e-rev5.json"
+ ],
+ "how": "Read every item of g3-21 and g3-23 again with the two-right test (each wrong choice put into its sentence; every sort card against every bin; every tap word against the ask). For g3-24 and g3-25 read FIX4's diff (c4bd2fc4a) and tested each changed item; REV5 had tested the rest and nothing else changed. Counted who is right in every Who's right? of g3-21..25 (MISTAKES 85). Played g3-21..25 with STDAUDIT (results in the LANES row).",
+ "lessons": {
+  "grammar/g3-21": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Fixed: L3 tap 'The geese and three sheep ate by the bridge.' Three pins sheep as more than one, and bridge is one. Every group-word pick has one fit (herd for cows, swarm for bees, bunch for grapes, flock for geese, team, class); the sort puts deer with 'stays the same' only, and deer is never a pick (deers). Builds and spells right."
+  },
+  "grammar/g3-22": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Not changed; keeps REV5's pass."
+  },
+  "grammar/g3-23": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Fixed: L3 count 'pants, sheep, scissors, cup, pajamas' is 3 (sheep can be one); the check find (pants, hat, pajamas, sheep, scissors) has 3 right. No bare glasses is left where a drinking glass could fit: put on to read, his glasses on his nose, and the glasses on the table/shelf are plural either way, and were is never offered beside are. Every is/are/was/were and this/these pick has one fit."
+  },
+  "grammar/g3-24": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Fixed: the check Who's right? on 'Your friend Avi' now has Shimon, not Avi, as a speaker."
+  },
+  "grammar/g3-25": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Fixed: 'They found a plum. They found a stick.' Only the nouns differ now, so the 8-word tap is exact; the build accepts both orders (alt). Big raised to 4."
+  }
+ },
+ "result": "Pass: all five lessons, 0 wrong answers, no score below 4.",
+ "notes": [
+  "MISTAKES 85 (added after this batch): across g3-21..25 Avi is right 4 times, Dovid 5 and Chaim 4 of 15; the first Who's right? of g3-21, 22 and 23 is Avi's. Nobody is right in all of them, so it passes; the next unit can mix the first speaker more.",
+  "g3-23 mixed: 'You cannot touch fun. It is a feeling.' Fun is not quite a feeling; 'Fun is something you have, not something you touch' would be truer. It is small and not an answer, so it is not counted."
+ ]
+}
