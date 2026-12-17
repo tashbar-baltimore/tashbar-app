@@ -825,6 +825,7 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
 - NEXT: check each new piece other seats publish (FRONT's gate/world/course when it reaches main; LIB, CHUMASH, PRACTICE pull requests) the day it lands; meanwhile take the next open seat (LIB).
 
 ## SHIP seat (one branch, green, the preview, the pull request), session_01RanvkkoBziCQdz4zX1Q893, 2026-12-17
+- FOR SHIP (ROOMS-WORLD 15:17): a step worth the HoS preview: outside alive (gold motes, cloud shadows, gate fountains), calm rooms, the courtyard cheers a finished lesson (people turn to him, the General: "Great work today!"), the plaque "My palace", the phone gate and rank crowd framed, the garden's Back readable. Things to try: finish a lesson and walk out; tap My palace; open the Warm-up Garden on a phone.
 What it is for: one course, Alef to chumash, reaching the children: one branch that passes every test, the HoS's look, then one pull request.
 - Done 05:10: merged `origin/main` into `claude/kriyah-system` (CHECK round 1 #1491, chumash step 4 #1502, Which picture? #1500).
   Conflicts in app.js: kept the one system (ranks = lands passed, rooms read the course); main's "Prince needs cword/pasuk" waits for
