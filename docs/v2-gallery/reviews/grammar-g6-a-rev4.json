@@ -1,0 +1,121 @@
+{
+ "batch": "GRAM-G6-A (grammar g6-1 .. g6-5)",
+ "reviewer": "independent (built none of the grammar): session_019CjfB3iZzUBn1XCHhUmSbs, seat REV4",
+ "date": "2026-12-17",
+ "kind": "lesson review",
+ "how": "Read every item of all five lesson files; two-right test (PROMPT-V6 4.2) on every pick, tap, find, sort, build (with its alt list) and Who's right?: each wrong choice put into the sentence and asked whether a careful grown-up would also call it right; every sort word checked against every bin. G2ONLY: Done at 1366 and at 390 with misses, 0 fails; choices.js longest run of one right position 2-6 (no 2-choice counted questions); focus.py: nothing for g6; looked at the g6-3 and g6-5 openings at 390 (picture, I can line, builds-on line, pair cards).",
+ "verdict": "g6-1, g6-2, g6-4, g6-5 Pass. g6-3 Needs work (small): one check Who's right? has no reasons. 0 wrong answers, 0 second right answers.",
+ "top3": [
+  "g6-3 check Who's right?: give each boy a reason (rule: Who's right? gives reasons).",
+  "g6-1 / g6-2 / g6-5 Who's right? items are good models: each wrong boy says a believable reason.",
+  "Nothing else: the file-header breaker lists match the items."
+ ],
+ "lessons": {
+  "grammar/g6-1": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "verdict": "Pass",
+   "notes": [
+    "Two-right test on every pick, tap, build, sort and Who's right?: one right answer each. Told-about questions keep the past or a fixed verb (cost, starts), so no tense tile is also right; 'do' in the Yehuda build makes wrong English."
+   ]
+  },
+  "grammar/g6-2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "verdict": "Pass",
+   "notes": [
+    "Every 'Which fix is right?' has one right line; 'so' is never a decoy where it fits; builds that can be turned round are in alt. Commands taught as whole sentences (hidden you) in we, L1 and the check."
+   ]
+  },
+  "grammar/g6-3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "verdict": "Needs work (small, one item)",
+   "notes": [
+    "FIX: check Who's right? 'Ezra and Akiva sang. What does it have?' gives three bare labels (compound predicate / compound sentence / compound subject) with no reasons: it plays as a 3-choice guess, not a Who's right? (PROMPT-V6 section 4: Who's right? gives a reason). Give each boy his reason, e.g. Avrumi 'A compound predicate. It has two verbs.', Yehuda 'A compound sentence. It has and.', Binyamin 'A compound subject. Two boys share sang.'",
+    "Otherwise every answer right: no item has two compound kinds; every comma choice has one right line; alt has every turned-round join."
+   ]
+  },
+  "grammar/g6-4": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "verdict": "Pass",
+   "notes": [
+    "'Common' is only offered beside proper nouns; seasons trap taught and checked; every 'Tap the N' count matches the sentence; sorts: every word fits only its bin."
+   ]
+  },
+  "grammar/g6-5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "verdict": "Pass",
+   "notes": [
+    "Every possessive blank names how many own it first; boy's / boys' / boys and man's / men's / men each right somewhere; appositive builds take the turned-round order."
+   ]
+  }
+ }
+}

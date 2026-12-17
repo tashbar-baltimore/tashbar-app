@@ -214,13 +214,15 @@ function showOnPaper(it, rv) {
   if (rv.kind === 'order') { const s = $('#seal'); if (!s) return; s.classList.add('bad');
     setTimeout(() => { s.classList.remove('bad'); s.classList.add('fixed'); s.innerHTML = rv.fixed.map((p, k) => '<li style="animation-delay:' + (k * 0.12) + 's">' + esc(p) + '</li>').join(''); }, 1100); return; }
   document.querySelectorAll('.cf-stamp').forEach(b => { if (same(b.dataset.a, rv.right)) b.classList.add('right'); });
-  if (rv.kind === 'pick') { const g = $('#gap'); if (g) { g.classList.add('bad'); setTimeout(() => { g.classList.remove('bad'); g.textContent = rv.right; g.classList.add('fixed', 'pop'); }, 1100); } return; }
+  /* HIS stamp goes on the note first, struck in red, then the right one in gold (CASE-GDIR-1 review: what he did and the fix, in one place) */
+  const his = typeof it.sent === 'string' && (it.kind === 'pick' || it.kind === 'fix') && !same(it.sent, rv.right) ? it.sent : null;
+  if (rv.kind === 'pick') { const g = $('#gap'); if (g) { g.classList.add('bad'); if (his) g.innerHTML = strike(his, rv.right); setTimeout(() => { g.classList.remove('bad'); g.textContent = rv.right; g.classList.add('fixed', 'pop'); }, 1100); } return; }
   const a = words(rv.shown), b = words(rv.fixed);
   if (rv.shown === rv.fixed) { const p = $('#paper'); if (p) p.classList.add('clean'); return; }   /* it was clean: the paper glows clean, the Clean stamp glows */
   const els = [...document.querySelectorAll('#paper .cf-w')];
   if (a.length !== b.length) { const p = $('#paper .cf-text'); if (p) setTimeout(() => { p.innerHTML = esc(rv.fixed); p.classList.add('fixed'); }, 1100); return; }
   if (it.kind === 'multi') { const want = new Set(String(rv.right).split(',').map(Number)); inp.picks.forEach(k => { if (!want.has(k) && els[k]) els[k].classList.add('no'); }); }
-  a.forEach((x, k) => { if (x === b[k] || !els[k]) return; const e = els[k]; e.classList.remove('glow', 'on', 'no'); e.classList.add('bad'); e.innerHTML = strike(x, b[k]);
+  a.forEach((x, k) => { if (x === b[k] || !els[k]) return; const e = els[k]; e.classList.remove('glow', 'on', 'no'); e.classList.add('bad'); e.innerHTML = strike(his && k === it.glow ? his : x, b[k]);
     setTimeout(() => { e.classList.remove('bad'); e.textContent = b[k]; e.classList.add('fixed', 'pop'); }, 1100); });
 }
 function whyCard(it, rv) {   /* the full card, behind "How to do it" after a miss: the note, the fixed note, the rule */
@@ -249,7 +251,7 @@ function miss(it, el) {
     /* the line and Next take the tools' place, so the desk does not grow over Reb Tzvi and the boys (they shake their heads there);
        a pick with no gap on the note keeps the right stamp, glowing, at the front of the line: it is the fix he must see */
     const t = $('#tools'), keep = rv.kind === 'pick' && !/_{2,}/.test(rv.shown), a = document.createElement('div');
-    a.className = 'cf-after'; a.innerHTML = (keep ? '<span class="cf-stamp right" aria-label="The right one">' + esc(rv.right) + '</span>' : '') + '<p class="cf-short">' + esc(rv.why.charAt(0).toUpperCase() + rv.why.slice(1)) + '</p>' + go('Next', 'gotit');
+    a.className = 'cf-after'; a.innerHTML = (keep && his ? '<span class="cf-stamp cf-was" aria-label="Your stamp"><s>' + esc(his) + '</s></span>' : '') + (keep ? '<span class="cf-stamp right" aria-label="The right one">' + esc(rv.right) + '</span>' : '') + '<p class="cf-short">' + esc(rv.why.charAt(0).toUpperCase() + rv.why.slice(1)) + '</p>' + go('Next', 'gotit');
     if (t) t.replaceWith(a); else d.appendChild(a);
     S.speak(rv.why.replace(/[“”"]/g, ''));
     let gone = false; $('#gotit').onclick = () => { if (gone || R !== run) return; gone = true; next(); }; }, 1600);
