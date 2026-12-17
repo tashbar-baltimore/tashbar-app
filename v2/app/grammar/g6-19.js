@@ -68,7 +68,7 @@ GRU({
     F('Tap every proper adjective.', ['Israeli', 'warm', 'Canadian', 'tall'], ['Israeli', 'Canadian'], '<b>Israeli</b> and <b>Canadian</b> come from names of places.'),
     P(TELL, S('Akiva read the <b>next</b> letter.'), ['which one', 'what kind', 'how many'], 0, '<b>Next</b> tells which letter.'),
     T('Akiva sent an Israeli stamp.', ['Israeli'], 'Tap the proper adjective.', '<b>Israeli</b> comes from Israel.'),
-    F('Tap every article.', ['a', 'warm', 'the', 'an'], ['a', 'the', 'an'], 'The articles are <b>a, an, the</b>.'),
+    F('Tap every article.', ['a', 'warm', 'soft', 'the'], ['a', 'the'], '<b>A</b> and <b>the</b> are articles. Warm and soft tell what kind.'),
     F(RIGHT, ['a useful gift', 'an useful gift', 'an old coat', 'a old coat'], ['a useful gift', 'an old coat'], 'Useful starts with a you sound: <b>a</b>. Old starts with a vowel sound: <b>an</b>.')
   ],
   L3: [
