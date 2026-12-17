@@ -47,6 +47,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]) for(const [at,
   const shoot = async () => { if(!shot){ shot=true; await p.screenshot({path:path.join(out,'garden-'+g+'-'+vp.width+'-'+at+'.png')}); } };
   let s = await look();
   if(/Not yet/.test(s.txt)){ seen[g+(gi===1?' (round 2)':'')]='says "Not yet": '+s.txt.replace(/\s+/g,' ').slice(0,160); await shoot(); golds[g]=gmax;
+   ok(/^Not yet!/.test(await p.evaluate(()=>window.KKSay?KKSay.last():'')), tag+': '+g+' "Not yet" is spoken to him (a boy who cannot read)');
    const back=await p.$('[data-go=home]'); if(!back) dead.push(g); else { await back.click({force:true}); await p.waitForTimeout(900); } continue; }
   if(g==='catch'){ for(let k=0;k<12;k++){ await p.evaluate(()=>{ const o=document.querySelector('.orb:not([data-done])'); if(o) o.click(); }); await look(); if(k===4) await shoot(); await p.waitForTimeout(400); }
    await p.click('.cfoot [data-go=home]',{force:true}); }

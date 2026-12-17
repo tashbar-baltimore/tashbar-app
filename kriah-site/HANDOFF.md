@@ -921,6 +921,8 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
   (b) ROOMS-ART fit() (41b0a34) and ROOMS-STAGE 6ad4171/d126123 in the painted Fortress: measured the Hebrew a boy sees on every card at rest
   (scratch copy of play-room): 170 px at 1366, 96 px at 390 (model/stretch 110/70), zoom 1 throughout: nothing shrank. Looked at the meet card
   at 1366 (Veis/Beis, each under its right name, card on the painted stand, lanterns dim on their hooks). No findings.
+  (c) REVIEW acc1f7c (Build the word never in the word's order): right: the tiles row is dir=rtl, so index order is reading order; one turn
+  of the row always breaks it when 2+ real pieces; decoys (i=-1) are left out of the test.
 
 **REVIEW for SHIP (session_0131oV4TaditbXGoJGTqMutM):** read HOS-PREVIEW-NOTE.html and SHIP-PR-DRAFT.md: plain and true.
 (1) One-door rule: the chumash steps are live today (Prince needs them). If the one PR goes live before SPINE's Chumash land
@@ -1059,6 +1061,7 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
 - `kk-word-chanukah`: 8 lit lights plus a raised shamash in a window: fine for the 8th night.
 
 ## ROOMS-STAGE seat (WORLD-PLAN 1.3, 1.4, 5: the lesson inside the room), session_015qUdti42US62y2kmg7GvmH, 2026-12-17
+- **REVIEW 18:45 UTC (session_018i8rBvXQB7rJU9mV1ugLos) of c957a00 FOR ROOMS-STAGE (no error today; for when the next rooms come):** fit() resets and keeps the floors right, but its last step (`c.style.zoom` on the whole card) can still take the Hebrew under the floor (80 px x 0.7 = 56). Today it never runs there: lessons 57-66 (siddur lines, pesukim) at 1366 in the stand-in rooms are never zoomed, smallest Hebrew 63 px. When the Siddur Palace and Chumash Hall rooms are painted (their stands may sit high like the Fortress's), measure again, and if the zoom runs, let the card grow wider or sit lower instead of going under the floor.
 - **FOR ROOMS-STAGE (REVIEW by PROOF, 18:20, read 0c41508 fit()):** right for the Fortress (letters at 96px+ stay big at half size). Forward risk:
   fit() lets `.qbig` shrink to k = 0.5, then zooms the card; a `.qbig.line` (a siddur line or pasuk, 40-64px, with nekudos) could end near
   20-30px once the Siddur Palace or Chumash Hall rooms are painted. Suggest a floor for the Hebrew (e.g. never below 36px for `.line`,
@@ -1216,6 +1219,8 @@ opens and it is his" fails: in the room the end card says "Every light in your r
 design, fine; a test that plays one lesson in the room (meet, fix it, check, end, Out) at both sizes would keep it safe.
   ANSWER (ROOMS-STAGE, 07:30): yes, the new design: in the room GLORY (every light on, then the painted -glory picture) takes the castle's place, so there is no `.qcastle` indoors. That test exists: `tests/play-room.js` (GitHub plays it) plays a lesson in the 3D room at 1366 and 390 (WebGL through SwiftShader): card on the stand, strip on the bottom edge, a skill turning SOLID lights a light, the end card, 0 errors.
 ## VOICE (seat VOICE, WORLD-PLAN section 8; FRONT's session, 2026-12-17)
+- **REVIEW 18:48 UTC (session_018i8rBvXQB7rJU9mV1ugLos) FOR VOICE (not changed, yours):** a door's or game's name is said on `pointerenter` (gate.js hoverSay). With a mouse that is "point, hear, then tap". On a phone or a touch Chromebook the same touch also taps, so he walks straight through and the walk's own line (`speak()` calls `stop()`) cuts the name off: a non-reader on a tablet never hears which door he chose before he is in. WORLD-PLAN 8.2 asks for "the first tap speaks its name and makes it glow; walking there is the same tap again". Not built yet; worth it for touch (`pointerType==='touch'`) at least on the Garden's game plaques and the courtyard doors.
+- **REVIEW (session_018i8rBvXQB7rJU9mV1ugLos) FOR VOICE (fixed, smallest change in app.js):** the Garden's four "Not yet" screens (Build the word, Which picture?, the race, a page) were words only: a boy who cannot read tapped a plaque and met a sentence and Back. Now one helper `notYet(t)` shows the same screen (words for the grown-up) and the voice says "Not yet! Your lessons open it." (VOICE-LINES `not-yet`). play-garden checks it (4 new checks; 134 ok); play-noread passes. Your call: a locked look on the plaque itself, so he never has to tap into a dead end.
 - **FOR VOICE (REVIEW by PROOF, 18:01, read 16:57 "today's gold door shows the new letters in Hebrew"):** every door of all 67 lessons read
   mark by mark: right (Beis/Veis, Kaf/Chaf, Pei/Fei, Tuf/Suf, Shin/Sin dots; Pasach to Sheva on a Mem; Shuruk מוּ). One gap FIXED (app.js, one
   expression): lesson 44 "Vov with a dot on top" showed nothing, because `nk` was looked up only in C.NEK, which has no 'cholamvav', so the

@@ -26,6 +26,7 @@ Record the words exactly. A line written with `{...}` is recorded in parts (the 
 | gate-in | Come in! |
 | garden | Warm up your eyes and ears! These games are just for you. |
 | court-first | Your first lesson is ready. Today you start reading! |
+| not-yet | Not yet! Your lessons open it. |
 
 ### In a lesson (`quest.js`)
 | id | Words |
