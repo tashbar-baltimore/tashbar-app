@@ -1240,7 +1240,7 @@ TAKEN OVER 2026-12-17 17:42 UTC by session_01NmKrTkgs9m7smg2gJqerBL (quiet since
   window (rooms.json `phone`, 12 points on an arc just inside the rim) and a little smaller there (new rooms.json `phoneSize`, room.js), not a grid
   floating in the sky; `secret` 23 (the balcony nook): on a phone the room glides to it. Looked at L14 at 390 and the glide. play-room (both secret
   glides), play-lessons 11-21 at 390 pass. (כָּךָ הָ on L14 read mark by mark: Kaf+dagesh+Kometz, final Chaf+Kometz, Hei+Kometz: "kaw-chaw haw", right.)
-- REVIEW 21:40 (check-in) of 4f718b5 (ROOMS-ART: the Golden Gate room, letters3, with phone list and secret): looked at L25 check at 390 (jewels
+- REVIEW 21:39 (check-in) of 4f718b5 (ROOMS-ART: the Golden Gate room, letters3, with phone list and secret): looked at L25 check at 390 (jewels
   arc round the doorway, dark until lit; card on the stand) and the phone glide (the nook with the chest shows at the left edge: the nook sits near
   the picture's edge, the glide stops at the picture's edge; fine). play-lessons 22-34 at 390, play-room (three secret glides), check-items pass. No finding.
   play-room now checks the glide for every room with a `secret` in rooms.json (fails without look()). A whole lesson in a finished land's room with its secret is still untested (FOR PROOF).
