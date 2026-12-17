@@ -63,7 +63,7 @@ GRU({
     P(COLL, '<b>The choir sang for the fathers that night.</b>', ['fathers', 'choir', 'night'], 1, '<b>Choir</b> names a group as one thing. <b>Fathers</b> names many people.', { hint: 'Which word names a group as one thing?' }),
     T('Yisroel left his notebook in the hallway.', ['notebook', 'hallway'], 'Tap the 2 compound nouns.', 'Note + book: <b>notebook</b>. Hall + way: <b>hallway</b>.', { hint: 'Look for two words in one.' }),
     T('Last winter we flew to florida in december.', ['florida', 'december'], CAP, '<b>Florida</b> and <b>December</b> are special names. <b>Winter</b> stays small.', { hint: 'Seasons stay small.' }),
-    W('Who is right?', '<b>We collect coats every winter.</b> Does winter need a capital?', ['Avrumi', 'Yes. It is a special time.'], ['Yehuda', 'No. Seasons are common nouns.'], 1, 'Seasons are common nouns: <b>winter</b> stays small.', { c: ['Binyamin', 'Yes. Every noun needs a capital.'], pay: 'Yehuda got it!' })
+    W('Who is right?', '<b>We collect coats every winter.</b> Does winter need a capital?', ['Yehuda', 'Yes. It is a special time.'], ['Avrumi', 'No. Seasons are common nouns.'], 1, 'Seasons are common nouns: <b>winter</b> stays small.', { c: ['Binyamin', 'Yes. Every noun needs a capital.'], pay: 'Avrumi got it!' })
   ],
   levels: ['Level 1: collective and compound', 'Level 2: capitals', 'Level 3: find them all'],
   L1: [
@@ -88,7 +88,7 @@ GRU({
     T('The audience clapped when the choir bowed.', ['audience', 'choir'], 'Tap the 2 collective nouns.', '<b>Audience</b> and <b>choir</b> each name a group as one thing.'),
     T('Akiva found a flashlight and a raincoat in the bedroom.', ['flashlight', 'raincoat', 'bedroom'], 'Tap the 3 compound nouns.', 'Flash + light, rain + coat, bed + room.'),
     So('Sort the nouns.', BINS, [['choir', 0], ['family', 0], ['raincoat', 1], ['notebook', 1], ['table', 2], ['stage', 2]], 'Collective: <b>choir, family</b>. Compound: <b>raincoat, notebook</b>. Neither: <b>table, stage</b>.'),
-    W('Who is right?', '<b>Our class won the coat drive.</b> Is class a collective noun?', ['Avrumi', 'Yes. It names a group of boys as one.'], ['Yehuda', 'No. It names one boy.'], 0, '<b>Class</b> names a group of boys as one thing.', { c: ['Binyamin', 'No. It is two words in one.'] }),
+    W('Who is right?', '<b>Our class won the coat drive.</b> Is class a collective noun?', ['Yehuda', 'Yes. It names a group of boys as one.'], ['Avrumi', 'No. It names one boy.'], 0, '<b>Class</b> names a group of boys as one thing.', { c: ['Binyamin', 'No. It is two words in one.'] }),
     T('My grandfather built a bookshelf for the hallway.', ['grandfather', 'bookshelf', 'hallway'], 'Tap the 3 compound nouns.', 'Grand + father, book + shelf, hall + way.'),
     P(WR, '', ['Our Choir sang on Chanukah.', 'Our choir sang on chanukah.', 'Our choir sang on Chanukah.'], 2, 'A capital for <b>Chanukah</b>. <b>Choir</b> stays small.')
   ],
