@@ -26,5 +26,5 @@
 "At 1366 on a miss with blocks short, the '+2' marker covers the block pile's '1' tag (B1 285 sent 293: the 1 tag peeks out under it at 1.5 s, gone at 3.5 s). Move the marker up or to the side of the tag.",
 "A fallen beam shows a faint second '10' just under the first (the back face's number showing through the thin beam), at 1366 and 390. Hide the back number on a fallen piece."
 ],
-"test": "pending"
+"test": "node v2/tests/yard.js run by 2L on this branch (with the build): 17 OK, 0 FAIL."
 }
