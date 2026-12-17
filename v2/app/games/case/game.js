@@ -30,7 +30,7 @@ const SFX = (function () {
   function A() { if (S.mute) return null; try { S.ac = S.ac || new (window.AudioContext || window.webkitAudioContext)(); if (S.ac.state === 'suspended') S.ac.resume(); return S.ac; } catch (e) { return null; } }
   function thud(f, dur, vol) { const a = A(); if (!a) return; const b = a.createBuffer(1, a.sampleRate * dur, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
     const s = a.createBufferSource(); s.buffer = b; const fl = a.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = f; const g = a.createGain(); g.gain.value = vol; s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(); }
-  return { ac: A, stamp() { if (!SND.play('sfx-thunk', 0.55)) thud(520, 0.18, 0.7); }, tap() { thud(2400, 0.04, 0.25); }, paper() { if (!SND.play('sfx-paper-1', 0.3)) thud(5000, 0.12, 0.12); }, lamp(n) { const st = Math.min(n || 0, 19); if (!SND.play('sfx-bell-2', 0.32, 0.7 * Math.pow(2, st / 12))) S.tone([[880, .08, .07], [1320, .14, .06]]); },   /* each lantern rings one step higher: the street climbs as he lights it, 20 steps for 20 lanterns (GDIR Sound) */
+  return { ac: A, stamp() { if (!SND.play('sfx-thunk', 0.55)) thud(520, 0.18, 0.7); }, tap() { thud(2400, 0.04, 0.25); }, paper() { if (!SND.play('sfx-paper-1', 0.3)) thud(5000, 0.12, 0.12); }, lamp(n) { const i = Math.min(n || 0, 14), st = 12 * Math.floor(i / 7) + [0, 2, 4, 5, 7, 9, 11][i % 7], rate = 0.5 * Math.pow(2, st / 12); SND.rates.push(+rate.toFixed(3)); if (!SND.play('sfx-bell-2', 0.32, rate)) S.tone([[880, .08, .07], [1320, .14, .06]]); },   /* each lantern rings one step higher: the street climbs as he lights it, 20 steps for 20 lanterns (GDIR Sound) */
     fizzle() { thud(900, 0.45, 0.3); SND.play('game-sfx-soft-miss', 0.5); setTimeout(() => SND.play('game-sfx-wind', 0.35), 250); } };   /* a miss: a soft puff and two falling notes, a little funny */
 })();
 
@@ -59,7 +59,8 @@ const SND = (function () {
   document.addEventListener('visibilitychange', () => { const a = SFX.ac(); if (a && !S.mute) { if (document.hidden) a.suspend(); else a.resume(); } });
   ['sfx-thunk', 'sfx-whoosh-2', 'game-sfx-page', 'game-sfx-soft-miss', 'game-sfx-wind'].forEach(n => setTimeout(() => get(n), 50));
   function preload() { SOUNDS.forEach(u => get(u.slice(8, -4))); }
-  return { play, music, tension, get, preload, state: () => ({ want, playing: !!mus, open, loaded: Object.keys(buf).filter(k => buf[k]) }) };
+  const rates = [];   /* the bell's rate at each lantern, for the test */
+  return { play, music, tension, get, preload, rates, state: () => ({ want, playing: !!mus, open, rates: rates.slice(-30), loaded: Object.keys(buf).filter(k => buf[k]) }) };
 })();
 const $ = s => document.querySelector(s), ui = $('#ui');
 let W = null, R = null, cur = null, armed = false, seq = 0, inp = null;

@@ -93,7 +93,7 @@ module.exports = async function (browser) {
         if (!s.R) break;
         keyOnPage = keyOnPage || /"right"|"fixed"/.test(JSON.stringify(await pg.evaluate(() => window.__case.state().cur)));
         pace = Math.max(pace, await pg.evaluate(() => window.__case.W.paceNow()));
-        if (await pg.evaluate(() => window.__case.W.visitors() > 0 && /The baker/.test((document.querySelector('#case') || {}).textContent || ''))) witness = true;
+        if (await pg.evaluate(lv => window.__case.W.visitors() > 0 && (lv === 'S1' ? /The clerk/ : /The baker/).test((document.querySelector('#case') || {}).textContent || ''), lv)) witness = true;
         if (await pg.evaluate(() => /big clue/.test((document.querySelector('.cf-dochead small') || {}).textContent || ''))) { await pg.waitForTimeout(1500); big = Math.max(big, await pg.evaluate(() => window.__case.W.darkness())); }
         const id = s.cur.lv + ':' + s.cur.i; if (!s.again && seen[id]) twice = true; seen[id] = 1;
         small = small || await pg.evaluate(() => { const b = [...document.querySelectorAll('.cf-doc button:not(:disabled), .cf-hear, .cf-how')].find(b => b.getBoundingClientRect().height < 63.5); return b ? b.className + ' ' + Math.round(b.getBoundingClientRect().height) + 'px' : ''; });
@@ -120,7 +120,9 @@ module.exports = async function (browser) {
         else if (!sd.loaded.includes('mus-silly-think') || !sd.loaded.includes('sfx-thunk')) out.fails.push('Case ' + tag + ': library sounds did not load: ' + JSON.stringify(sd.loaded));
         else out.oks.push('Case ' + tag + ': library music and sounds load (' + sd.loaded.length + ')'); }
       if (miss.length && !sawWhy) out.fails.push('Case ' + tag + ': How to do it after a miss has no full card with "Remember"');
-      if (docs >= 30 && lv === 'M1') { if (witness) out.oks.push('Case ' + tag + ': the baker steps into the street at the second case note, with his line'); else out.fails.push('Case ' + tag + ': no witness at the second case note'); }
+      if (docs >= 30) { const wn = lv === 'S1' ? 'the clerk' : 'the baker'; if (witness) out.oks.push('Case ' + tag + ': ' + wn + ' steps into the street at the second case note, with his line'); else out.fails.push('Case ' + tag + ': no witness (' + wn + ') at the second case note'); }
+      if (docs >= 30) { const rt = (await pg.evaluate(() => window.__case.snd().rates)) || [], up = rt.length >= 3 && rt.slice(0, 3).every((v, i) => !i || v > rt[i - 1]);   /* the first lanterns of a run ring higher and higher */
+        if (up) out.oks.push('Case ' + tag + ': the bell climbs with each lantern (' + rt.slice(0, 4).join(', ') + ')'); else out.fails.push('Case ' + tag + ': the bell does not climb lantern by lantern (' + rt.slice(0, 6).join(', ') + ')'); }
       if (docs >= 30 && !(pace > 1.5)) out.fails.push('Case ' + tag + ': the walkers never speed up with his streak (pace ' + pace + ')'); else if (docs >= 30) out.oks.push('Case ' + tag + ': the walkers speed up with his streak (pace up to ' + pace.toFixed(2) + ')');
       if (docs >= 30) { if (big < 0.5) out.fails.push('Case ' + tag + ': the last 3 notes are not the big clue (darkness ' + big.toFixed(2) + ')'); else out.oks.push('Case ' + tag + ': the last 3 notes are the big clue (the street darkens to ' + big.toFixed(2) + ')'); }
       if (docs >= 30) {
@@ -143,6 +145,7 @@ module.exports = async function (browser) {
   }
   await opening(1366, 768); await opening(390, 844);
   await play(1366, 768, 'M1', 30, [2, 9]);
+  await play(390, 844, 'S1', 30, [3]);   /* the clerk at the Post Office, at phone size */
   await play(390, 844, 'Q1', 5, [1]);
   await play(390, 844, 'X1', 4, [0]);
   await play(390, 844, 'F1', 6, [0]);
