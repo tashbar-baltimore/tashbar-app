@@ -354,7 +354,9 @@
      "/g5-math/div6b.html",
      "/g5-math/ord6.html",
      "/g5-math/expr6.html",
-     "/g5-math/eq6.html"
+     "/g5-math/eq6.html",
+     "/g4-math/dec5.html",
+     "/g4-math/adec5.html"
     ],
     "games": [
      {
@@ -426,7 +428,9 @@
      "/g3-math/time3.html",
      "/g3-math/per3.html",
      "/g3-math/unit3.html",
-     "/g3-math/dec3.html"
+     "/g3-math/dec3.html",
+     "/g4-math/unit5.html",
+     "/g4-math/area5.html"
     ],
     "games": [
      {
@@ -448,7 +452,8 @@
      "/g2-math/data1.html",
      "/g3-math/geo3.html",
      "/g4-math/ang5.html",
-     "/g4-math/shp5.html"
+     "/g4-math/shp5.html",
+     "/g4-math/plot5.html"
     ],
     "games": [
      {

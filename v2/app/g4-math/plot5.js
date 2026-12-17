@@ -21,7 +21,8 @@
   var modeOf = function (d) { var m = Math.max.apply(null, d.c); return d.c.filter(function (k) { return k === m; }).length === 1 ? d.lo + d.c.indexOf(m) : null; };
   var medOf = function (d) { var l = list(d); return l.length % 2 ? l[(l.length - 1) / 2] : null; };
   /* o.odd: an odd number of seedlings, the median not the mode and not the middle of the line (lo + 2.5 rounds to lo + 2 or lo + 3) */
-  var data = function (o) { o = o || {}; for (;;) { var lo = R(3, 8), c = [0, 0, 0, 0, 0, 0].map(function (_, i) { return R(i === 0 || i === 5 ? 1 : 0, 4); }), d = { lo: lo, c: c }, n = sum(c);
+  var data = function (o) { o = o || {}; for (;;) { var lo = R(3, 8), c = [0, 0, 0, 0, 0, 0].map(function (_, i) { return R(0, i === 0 || i === 5 ? 3 : 4); }), d = { lo: lo, c: c }, n = sum(c), L = list(d);
+      if (!L.length || L[L.length - 1] - L[0] < 3) continue;
       if (n < 7 || n > 13 || modeOf(d) == null) continue;
       if (o.odd) { var md = medOf(d); if (md == null || md === modeOf(d) || md === lo + 2 || md === lo + 3) continue; }
       return d; } };
@@ -87,9 +88,9 @@
     G4.worked(sc, 'The <em>mode</em> and the <em>range</em>.', [plot(HD), B('mode: 6 cm'), B('9 − 4 = 5 cm')],
       ['Find the tallest stack.', 'The most common height is the mode.', 'Range: tallest minus shortest.'], 'Mode <b>6 cm</b>. Range <b>5 cm</b>.');
   } });
-  var MD = { lo: 3, c: [1, 1, 1, 1, 3, 2] };   /* 9 seedlings: 3, 4, 5, 6, 7, 7, 7, 8, 8; median 7; the line's middle is 5.5 */
+  var MD = { lo: 3, c: [1, 1, 1, 1, 2, 3] };   /* 9 seedlings: 3, 4, 5, 6, 7, 7, 8, 8, 8; median 7, mode 8 (never the same: 3G2); the line's middle is 5.5 */
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: the median', run: function (sc) {
-    G4.worked(sc, 'The <em>median</em>: the middle seedling.', [plot(MD), B('3, 4, 5, 6, <b>7</b>, 7, 7, 8, 8'), B('median: 7 cm')],
+    G4.worked(sc, 'The <em>median</em>: the middle seedling.', [plot(MD), B('3, 4, 5, 6, <b>7</b>, 7, 8, 8, 8'), B('median: 7 cm')],
       ['Nine seedlings.', 'Line them up. 4 on each side.', 'Not the middle of the line!'], 'The middle <b>seedling</b>: 7 cm.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count only the X\'s to the right.', true]; PV.ask(sc, I.taller(), 'learn', PV.go); } });
@@ -116,7 +117,7 @@
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid says the median is 5.5. What went wrong?', show: G4.oopsShow(PIC.dovid, 'Dovid', 'The middle of 3 to 8 is 5.5 ?') + plot(MD),
       opts: ['He took the middle of the line. Use the middle seedling.', 'He should pick the tallest stack.', 'He should add all the heights.'], right: 0, n: 'middle of the line',
-      why: 'The median is the middle seedling, not the middle of the line: 3, 4, 5, 6, <b>7</b>, 7, 7, 8, 8.', pay: 'The middle seedling!' }, 'learn', function () {
+      why: 'The median is the middle seedling, not the middle of the line: 3, 4, 5, 6, <b>7</b>, 7, 8, 8, 8.', pay: 'The middle seedling!' }, 'learn', function () {
       PV.ask(sc, { kind: 'pad', n: 7, max: 1, say: 'Fix it. What is the median?', show: plot(MD), short: 'median of 9', why: '4 on each side of the 5th seedling: <b>7 cm</b>.' }, 'learn', PV.go);
     });
   } });

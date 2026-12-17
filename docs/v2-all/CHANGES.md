@@ -206,3 +206,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 
 - 2026-12-17, 3G2 The Case Files: Reb Tzvi and the boys jog up the street as his streak climbs (CASE-MOVE passed, GDIR).
 - Next: the lantern bells and the witnesses (CASE-SOUND-NEW, waits for review); the town's pictures wait on GAME-E4-3.
+- 2026-12-17, 2L Level 4 Math: five more lessons passed review (MATH-L4-B, 3G2, every answer right): decimals to thousandths (dec5), adding and taking away decimals (adec5), changing big units to small (unit5), area and perimeter rules (area5), line plots with mode, median and range (plot5); 3G2's 4 notes fixed; linked on the board and the all-lessons page (Grade 4 Math: 26).
+- Waits: nothing. Next: the last two Level 4 lessons (numbers below zero, the coordinate grid).
