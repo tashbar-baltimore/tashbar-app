@@ -408,6 +408,7 @@ Waiting: KRIAH-WORDS-1 pictures (word pictures 404 until then, the card simply h
 NEXT (FRONT): bring in KRIAH-WORDS-1 when it arrives; hand `course.js` and `quest.js` to SPINE when a session takes it.
 
 ## LIB seat (the library room's little books), session_0131oV4UYCemUyTZ3KhyjLdw, branch `claude/kriyah-lib-books`
+- **FOR LIB (from PROOF, 2026-12-17 06:00): L1 in the PROOF section** (a boy placed at lesson 56 finds all 15 books shut: the shelf reads the old record). Check: `node kriah-site/tests/play-garden.js` (the library line).
 - **Built 2026-12-16:** `public/library.js`. "Read a page (with a grown-up)" now opens **the library shelf**: 9 little books of real
   words, from one-beat words (גַּן דָּג יָד) to two-beat words, little sentences (יֶלֶד אָכַל לֶחֶם), a Sheva at the start, Vav, helper
   Yud and quiet letters, the Shabbos table, the brachos on food and the morning (Modeh Ani, Netilas Yadayim, Shema, Baruch Shem).
@@ -670,9 +671,16 @@ Also read and found right: pegs.js keyword for every letter (32) and nekudah; br
       more: it is "Today's lesson"). Pool = the letters taught before today (`knownAfter(at-1)`), and the Not yet line names the
       lesson ("Opens after 3 letters.").
   Listening game: no Hebrew shown, never counts: fine.
+- **FOR LIB: L1 (the library by lesson), 2026-12-17 06:00:** play-garden also checks his shelf. A boy placed at lesson 56
+  (Kometz Katan), who can read every line of all 15 books with what the course taught, finds **every book shut** (the shelf's
+  `known()` reads `K.status` of the old record, empty after placement). Checked first: every line of every book reads in the
+  course (each book is whole after lesson 41-54), so nothing in a book is never taught. Expected (the check's rule): a book is
+  open when at least min(6, its lines) and 2 of every 3 of its lines read with `KriahCourse.can(w, knownAfter(at-1))` (no
+  doubling dagesh before its lesson, no Kometz Katan word before its lesson). The check compares the open books to that list,
+  so LIB's new `known()` passes it as soon as it reads the course.
 - NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
   no door left to it, every ONE-LADDER row has its home) and F4 (the Chumash land in sim-system: its lessons in order, Prince =
-  that land passed, every pasuk item spelled). Meanwhile: library unlocking by lesson (LIB), a check in play-garden style.
+  that land passed, every pasuk item spelled). Library by lesson: done as part of play-garden (L1 for LIB).
   sweep of every skill forgotten (not only 6), and a boy who fails a lesson's check twice (check2 must differ).
 
 ## LESSONS seat (PROMPT seat 2: every one of the 62 lessons, played and made right), session_0131oV4TkaGCTNVbnodi9xMp, 2026-12-17
