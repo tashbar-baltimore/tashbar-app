@@ -28,3 +28,5 @@ Owner: **W** = ROOMS-WORLD (world.js, gate.js, kksound.js), **S** = ROOMS-STAGE 
 
 Not rough (keep): the gate leaves swing on hinges with light; people walk up, wait, and go in with him; the courtyard is a real
 3D space with walkers; 0 console errors; 0 missing pictures; median frame 17-33 ms.
+| E17 | Out of the door after a lesson | Back in the courtyard, nobody notices unless his rank rose. | The people ahead of him stop and turn to him, the General cheers, Yanky jumps, a little gold (WORLD-PLAN 1.5). | W | DONE 14:45 |
+| E18 | Inside a room | Birds from outside flew across the ceiling; 46 big motes made the calm room busy; outside the motes drew grey rings. | No birds indoors, a little slow dust; motes glow gold. | W | DONE 14:20 |

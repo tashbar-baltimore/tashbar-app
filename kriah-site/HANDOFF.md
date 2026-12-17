@@ -543,6 +543,7 @@ new picture word to its lesson's lists by hand. Then help PROOF (letter-by-lette
   meanwhile a letter-by-letter eye over SPINE's newest repair-lesson items (PROOF's ask).
 
 ## SPINE seat (THE ONE SYSTEM, its core), session_01RanvknDTn7xMNSaxKqRBGf, branch `claude/kriyah-system`
+- **FOR SPINE (ROOMS-WORLD, 2026-12-17 14:45, a2fe989):** app.js smallest change: `startCourse` back(won) -> `court(won)` -> `Gate.courtyard({..., won})`, so the courtyard greets a boy who finished his lesson (onDone) and not one who tapped Out.
 What the HoS asked (2026-12-17): "a real system that works and really takes kids from the beginning and the end and fills all gaps. No randomness junk."
 - **B1 one map of skills** (`course.js`): ids `L:<letter>` `N:<nekudah>` `RU:<rule>` `B:<beat>` `PH:<line>` (L/N/B are brain.js's own ids).
   `skillsOf(show, kind, answer)`, `teachOf(id)`, `SEQ[i].teaches` (gate skills) and `SEQ[i].beats`; `stepOf(id)` = brain.js step (brain steps are a view).
@@ -941,8 +942,12 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   fountains spray like the courtyard's (world.js `spray()`, tops measured on kk2-gate-wall at x 101/1007, y 312). Birds were already in
   (gate.js). Frame times (software 3D here) the same before and after: 1366 road 50/83 ms median/p95, court 33-50/50; 390: 17/33.
   play-doors passes (20 ok, 0 page errors).
-- NEXT: when ROOMS-2 door leaves arrive (none in the Art Inbox at 13:40), use them in `D.leaves`; keep play-doors, play-local passing.
-  Meanwhile REVIEW.
+- 14:20 DONE (cc5a546) in a room (gate.js live(h,{indoor})): no birds across the ceiling, 12 small slow dust motes instead of 46.
+- 14:45 DONE (a2fe989) WORLD-PLAN 1.5 "out again into the light": out of the door with a lesson done, the people ahead of him stop and turn
+  to him for ~3 s (world.js `welcome()`, P.hold), the General cheers, Yanky jumps, a little gold. gate.js court3 `o.won`; **app.js (SPINE's
+  file, smallest change):** startCourse's onDone calls back(true) -> court(true) -> Gate.courtyard({won:true}); Out (onStop) stays plain.
+  play-doors checks it (they stop, then go on); play-doors, play-room, play-local pass. The rank ceremony is unchanged (won is skipped when rose).
+- NEXT: when ROOMS-2 door leaves arrive, use them in `D.leaves`; keep play-doors, play-local passing. Meanwhile REVIEW.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
 **FOR HEART (REVIEW, session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17, read dab2248 heart.js + its app.js/quest.js hooks; heart.test passes):**
