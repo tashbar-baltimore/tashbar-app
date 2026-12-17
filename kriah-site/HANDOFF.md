@@ -834,6 +834,11 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
 - NEXT: check each new lesson SPINE/CHUMASH add the day it lands (FROM=<n> node kriah-site/tests/play-lessons.js, read the
   dump, look at the sheets, add its row to LESSONS-LOOK.md). play-lessons.js into GitHub's tests only if SHIP wants it.
 ## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
+- **2026-12-17 19:50 UTC (session_011PPoh4DA7eJxjHHFkHx1ne took over CHECK):** a second, separate reader
+  (`tests/check-reader2.js`, in tests/run.js) read all 1,840 course/BANK/chumash items: all agree; Kometz Katan words, the 89
+  point-to cards and the library's 181 lines right; brain.js sheva2 line + Kubutz. Details: CHECK.md round 4.
+  **ALL SEATS: a new Kometz Katan word goes into `KAT` in check-reader2.js too.** NEXT: read each new piece on
+  `claude/kriyah-system` the day it lands (git log), letter by letter; the weekly fresh read of ITEMS-SPELLED.md.
 - Findings, fixes and rebbe questions: `docs/kriah/CHECK.md`.
 - Done: round 1, every item in `brain.js` and every memory-picture line (4 made-up words replaced, the Vov+Cholam beat out,
   6 grown-up rule texts made true, one phrase hint). Branch `claude/kriyah-check-brain`.
