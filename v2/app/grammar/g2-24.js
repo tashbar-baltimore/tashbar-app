@@ -29,16 +29,16 @@ GRU({
     P('Which word needs a mark?', '<b>Elis duck is yellow.</b>', ['duck', 'Elis', 'yellow'], 1, 'The duck belongs to Eli: <b>Eli\'s</b>.')
   ],
   teach: [
-    { label: 'my', title: 'I own it: <em>my</em>.', text: 'Eli said, "My duck can swim."',
-      steps: [['Eli talks about his own duck.', [0], 'hA'], ['So he says <b>my</b> duck.', [3, 4], 'hD']],
+    { label: 'my', title: 'I own it: <em>my</em>.', text: 'I have a duck. My duck can swim.',
+      steps: [['The one talking has a duck: <b>I</b> have.', [0], 'hA'], ['So: <b>my</b> duck.', [5, 6], 'hD']],
       end: 'My: the one talking owns it.' },
     { label: 'his', title: 'He owns it: <em>his</em>.', text: 'Shmuli has a ship. It is his ship.',
       steps: [['The owner: <b>Shmuli</b>, one boy.', [0], 'hA'], ['So: <b>his</b> ship.', [7, 8], 'hD']],
       end: 'His: one boy or man owns it.' },
-    { label: 'our', title: 'We own it: <em>our</em>.', text: 'The boys said, "Our tub is full!"',
-      steps: [['The boys talk about the tub they own.', [1], 'hA'], ['So they say <b>our</b> tub.', [4, 5], 'hD']],
+    { label: 'our', title: 'We own it: <em>our</em>.', text: 'We have a tub. Our tub is full!',
+      steps: [['The ones talking have a tub: <b>we</b> have.', [0], 'hA'], ['So: <b>our</b> tub.', [5, 6], 'hD']],
       end: 'Our: the ones talking own it.' },
-    { label: 'their', title: 'They own it: <em>their</em>.', text: 'Shmuli and Eli fill the tub. It is their tub.',
+    { label: 'their', title: 'They own it: <em>their</em>.', text: 'Shmuli and Eli have a tub. It is their tub.',
       steps: [['The owners: <b>Shmuli and Eli</b>.', [0, 1, 2], 'hA'], ['So: <b>their</b> tub.', [9, 10], 'hD']],
       end: 'Their: more than one owns it.' }
   ],
@@ -74,13 +74,13 @@ GRU({
     B('Eli dries his duck.', OWN, 'It belongs to Eli: <b>his</b>.', ['my'], { show: S('Eli dries ___ duck. (It belongs to Eli.)') })
   ],
   big: { label: 'Fix Dovid\'s ship note', pic: '/pics/g1-ship-p5.webp', alt: 'Shmuli puts a toy fish and Eli puts a yellow duck on the little red ship in the tub while Hop watches',
-    lines: ['<b>Dovid\'s ship note:</b>', 'Shmuli has a red ship. It is their ship. Eli has a duck. It is our duck. Shmuli and Eli fill a tub. It is his tub.'],
+    lines: ['<b>Dovid\'s ship note:</b>', 'Shmuli has a red ship. It is their ship. Eli has a duck. It is our duck. Shmuli and Eli have a tub. It is his tub.'],
     steps: [
-      T('Shmuli has a red ship. It is their ship. Eli has a duck. It is our duck. Shmuli and Eli fill a tub. It is his tub.', ['their', 'our', 'his'], 'Three owner words are wrong. Tap them.', 'Fix: <b>his</b> ship (Shmuli), <b>his</b> duck (Eli), <b>their</b> tub (both boys).', { pay: 'You found all three!' }),
+      T('Shmuli has a red ship. It is their ship. Eli has a duck. It is our duck. Shmuli and Eli have a tub. It is his tub.', ['their', 'our', 'his'], 'Three owner words are wrong. Tap them.', 'Fix: <b>his</b> ship (Shmuli), <b>his</b> duck (Eli), <b>their</b> tub (both boys).', { pay: 'You found all three!' }),
       B('It is his ship.', 'Fix it. Build it right.', 'Shmuli owns it: <b>his</b>.', ['their'], { from: 'It is their ship.', to: 'It is his ship.' }),
       B('It is his duck.', 'Fix it. Build it right.', 'Eli owns it: <b>his</b>.', ['our'], { from: 'It is our duck.', to: 'It is his duck.' }),
       B('It is their tub.', 'Fix it. Build it right.', 'Both boys own it: <b>their</b>.', ['his'], { from: 'It is his tub.', to: 'It is their tub.' }),
-      B('Hop jumps in their tub.', 'Write the end. Pick the owner word.', 'Both boys own it: <b>their</b>.', ['his'], { show: S('Hop jumps in ___ tub. (It belongs to Shmuli and Eli.)') })
+      B('Hop jumps in their tub.', 'Write the end. Pick the owner word.', 'Both boys own it: <b>their</b>.', ['his'], { show: S('Hop jumps in ___ tub. (It belongs to Shmuli and Eli.)'), from: 'Hop jumps in ___ tub.', to: 'Hop jumps in their tub.' })
     ] },
   oops: { who: 'Naftali', say: 'Naftali wrote this. What went wrong?', wrote: 'Naftali wrote: <b>Eli and Shmuli love his tub.</b> (It belongs to both boys.)',
     opts: ['Nothing is wrong.', 'Both boys own it: their tub.', 'The one talking owns it: my tub.'], right: 1,
