@@ -14,7 +14,7 @@ const HEB = /[\u0590-\u05FF]/;
 // "Show me eh and ay!"; a picture word's meaning, which quest.js says aloud: "Chanukah", "challah"): a machine says them wrong, so such
 // a line waits for its recording (PROOF 2026-12-17, tests/check-voice.js; REVIEW 2026-12-17, tests/play-noread.js). The app's own name
 // is the one word simply left out ("Welcome to the Kingdom!").
-const HEBW = /\b(siddur|chumash|modeh|ani|mah|tovu|torah|tziva|pasuk|pesukim|shul|yid|bereishis|talmid|hashem|shema|brachos|bracha|daven\w*|eh|ay|aw|ee|oo|Kriyah|Kriah|Shabbos|Pesach|Purim|Chanukah|Sukkos|Shavuos|Rosh|Kippur|sefer|sefarim|shofar|sukkah|challah|matzah|bimah|midbar|mon|tefillah|tefillin|tallis|tzitzis|menorah|kiddush|havdalah|mitzvah|mitzvos|Abba|Zaidy|Bubby|Ima|Moshe|Moshiach|Mishnah|Minchah|neshamah|tzaddik|chosson|yarmulke|shevet|mashal|rebbe|kodesh|Mikdash|Hamikdash|Yom|Tov)\b/i;
+const HEBW = /\b(nekudah|nekudos|siddur|chumash|modeh|ani|mah|tovu|torah|tziva|pasuk|pesukim|shul|yid|bereishis|talmid|hashem|shema|brachos|bracha|daven\w*|eh|ay|aw|ee|oo|Kriyah|Kriah|Shabbos|Pesach|Purim|Chanukah|Sukkos|Shavuos|Rosh|Kippur|sefer|sefarim|shofar|sukkah|challah|matzah|bimah|midbar|mon|tefillah|tefillin|tallis|tzitzis|menorah|kiddush|havdalah|mitzvah|mitzvos|Abba|Zaidy|Bubby|Ima|Moshe|Moshiach|Mishnah|Minchah|neshamah|tzaddik|chosson|yarmulke|shevet|mashal|rebbe|kodesh|Mikdash|Hamikdash|Yom|Tov)\b/i;
 const NEK = ['Kometz','Pasach','Chirik','Segol','Tzeirei','Cholam','Kubutz','Shuruk','Sheva','Chataf','Dagesh','Nekudah','Nekudos','Alef-Beis','Aleph-Beis'];
 let names = null, child = '', last = '', lastHeb = false, lbl = '', lblT = 0, voice = null, cur = null;
 const muted = () => root.KriahGame && root.KriahGame.Sound && root.KriahGame.Sound.muted;
