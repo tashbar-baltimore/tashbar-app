@@ -10,7 +10,7 @@ const CONS = {'א':'','ב':'v','ג':'g','ד':'d','ה':'h','ו':'v','ז':'z','ח'
 const HARD = {'ב':'b','כ':'k','ך':'k','פ':'p','ף':'p','ת':'t'};
 function clusters(w){ const out=[]; for(const ch of w.normalize('NFC')){ if(isLet(ch)) out.push({b:ch, m:''}); else if(out.length && ch>='\u0591' && ch<='\u05C7') out[out.length-1].m+=ch; } return out; }
 /* spell(word): "Beis Kometz, Alef Kometz" */
-function spell(text){ return text.split(/\s+/).filter(Boolean).map(w=>clusters(w).map(c=>{ const dot=c.m.includes('\u05BC');
+function spell(text){ return text.split(/[\s\u05BE]+/).filter(Boolean).map(w=>clusters(w).map(c=>{ const dot=c.m.includes('\u05BC');
   let n = c.b==='ש' ? (c.m.includes('\u05C2')?'Sin':'Shin') : (dot && DOTTED[c.b]) ? DOTTED[c.b] : NAMES[c.b];
   if(c.b==='ו' && dot && !/[\u05B0-\u05BB]/.test(c.m)) return 'Shuruk (Vov with a dot inside)';
   if(c.b==='ו' && c.m.includes('\u05B9') && !/[\u05B0-\u05B8\u05BB]/.test(c.m)) return 'Cholam (Vov with a dot on top)';
@@ -41,7 +41,7 @@ function soundWord(w, katan){
     const dbl = dot && i>0 && (c.b!=='ו' || vm) && c.b!=='ה' && prev && prev.v && prev.v!=='\u05B0' && !prev.na;
     let v = vm, na=false;
     if(vm==='\u05B0'){ if(last || (c.b==='ך')) { v=null; }
-      else if(i===0 || (prev && prev.close) || dbl) na=true;
+      else if(i===0 || (prev && prev.close) || dbl || (i===1 && shur(cs[0])) || NAW.has(w.normalize('NFC'))) na=true;   /* after the opening וּ ("and") the Sheva is said: וּבְכָל oo-v'chol */
       else v=null; }
     U.push({c:cons, v: na?'\u05B0':v, na, dbl, close: vm==='\u05B0' && !na});
   }
@@ -61,7 +61,12 @@ function soundWord(w, katan){
     if(b.ai) vs='ai';
     return b.on+vs+b.coda; }).join('-');
 }
-function sound(text, opt){ return text.split(/\s+/).filter(Boolean).map(w=>soundWord(w, (opt&&opt.katan) || KATW.has(w.normalize('NFC')))).join(' '); }
+/* words joined by a maqaf (־) are read together: each is sounded by itself, joined with a dash (עַל־פְּנֵי al-p'nay) */
+function sound(text, opt){ return text.split(/\s+/).filter(Boolean).map(w=>w.split('\u05BE').filter(Boolean).map(x=>soundWord(x, (opt&&opt.katan) || KATW.has(x.normalize('NFC')))).join('-')).join(' '); }
+/* REBBE QUESTION (2026-12-17): a Sheva after a Kometz with no meteg mark. The live chumash step (CHUMASH seat, checked mark by
+   mark) reads these two with the Sheva said ("haw-y'saw", "law-y'law"); the plain rule would close the beat ("hawy-saw"). One
+   reading everywhere, as live, until the rebbe answers. */
+const NAW = new Set(['הָיְתָה','לָיְלָה'].map(w=>w.normalize('NFC')));
 const KATW = new Set(['כָּל','חָכְמָה','קָרְבָּן','אָזְנַיִם','חָפְשִׁי','חָדְשִׁי'].map(w=>w.normalize('NFC')));
 /* compare a written sound with the worked-out one (case, and "ah"/"a" and "eh"/"e" at the end of a beat, are alike) */
 const norm = s => String(s).toLowerCase().replace(/’/g,"'").replace(/\b(ah)\b/g,'a').replace(/ah(?=-|\s|$)/g,'a').replace(/eh(?=-|\s|$)/g,'e').trim();
@@ -72,7 +77,9 @@ const BADSK = /יה|^מבי?ש$|^אל$|^אלה|^אלק|שד|ישו|צלב|כומ
 const RUDE = /^(pee|pi|pis|pish|piss|poo|poos|pooz|pood|poog|poot|poop|fag|feg|fug|fat|shag|sod|pig|hog|hag|gawt|got|tzeegan|tzigan|nig|nigg|gays|gayz|booz|booze|boog|kik|shmeg|pu|poots|pootz|putz|potz|pawtz|kak|kaw?k|kok|kaka|kaki|drek|shit|sheet|shis|shmuk|shmok|tuch|tooch|toosh|tush|koos|kus|kos|fak|fuk|fook|fawk|dik|deek|dick|bich|beech|bitch|kum|koom|coon|koon|gay|rayp|ded|dayd|kawkaw|hor|hore|shays|shais|shik|id-?yot|da-?fook|man-?yak|sex|seks|zib|zeen|zin|dam|dawm|damn|hel|as|aws|ass|azz|bum|but|butt|boob|tit|teet|gawd|god|nawtzee|natzee|nee?g|kayk|goy|geez|jeez|gees|yech|yuk|yak|ich|ick|kil|keel|dai|dye|gun|dum|stoo|fart|cha-?raw|zo-?naw|ta-?chas|tem-?bel|ma-?yak)$/;
 const HOLY = /yaw-?vay|yah-?ve|ye-?ho|a-?do-?nai|e-?lo-?h|e-?lo-?k|sha-?dai|ay-?l$|^ayl/;
 const skel = s => s.replace(/[^א-ת ]/g,'').replace(/[ךםןףץ]/g,c=>({'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'})[c]);
-const rude = say => { const w = String(say).toLowerCase().replace(/[^a-z' -]/g,''); return RUDE.test(w.replace(/[-' ]/g,'')) || w.split(/[-' ]+/).some(x=>RUDE.test(x)); };
+const rude1 = w => RUDE.test(w.replace(/[-' ]/g,'')) || w.split(/[-' ]+/).some(x=>RUDE.test(x));
+/* "aw" is said like the o in "hog", so each sound is also heard that way (הָג "hawg" = hog) */
+const rude = say => { const w = String(say).toLowerCase().replace(/[^a-z' -]/g,''); return rude1(w) || rude1(w.replace(/aw/g,'o')); };
 const clean = it => !skel(it.show).split(/\s+/).some(x=>BADSK.test(x)) && !rude(it.say) && !String(it.say).toLowerCase().split(' ').some(x=>HOLY.test(x.replace(/'/g,'')));
 const NAME_DIVINE = /יהוה|יהו|אלהים|אלוה|אדני|שדי|צבאות/;   // never, in any item (the school writes ה׳ and אלקים)
 const shur = c => c.b==='ו' && c.m.includes('\u05BC') && !/[\u05B0-\u05BB]/.test(c.m);
