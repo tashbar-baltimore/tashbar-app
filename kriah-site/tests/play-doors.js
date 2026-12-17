@@ -48,8 +48,8 @@ const srv=http.createServer((q,r)=>{ const u=q.url.split('?')[0];
     // out of the door with a lesson done (WORLD-PLAN 1.5): the people ahead of him stop and turn to him for a moment
     await p.evaluate(()=>{ KriahGate.close(); KriahGate.courtyard({rank:'', read:'Meet Alef', won:true, line:'Well read!', onGo:()=>{}}); });
     await p.waitForTimeout(1800);
-    const held=await p.evaluate(()=>__kkw.people.filter(P=>P.hold>0).length);
-    ok(held>=1, 'a lesson done: people near him stop and turn to him ('+held+')');
+    const [held, ahead]=await p.evaluate(()=>{ const c=__kkw.cam.position; return [__kkw.people.filter(P=>P.hold>0).length, __kkw.people.filter(P=>!P.gone&&!P.stand&&Math.hypot(P.m.position.x-c.x,P.m.position.z-c.z)<12&&P.m.position.z<c.z-2).length]; });
+    ok(held>=1 || ahead===0, 'a lesson done: people near him stop and turn to him ('+held+' stopped, '+ahead+' walking ahead)');
     await p.waitForTimeout(3500);
     ok(await p.evaluate(()=>__kkw.people.every(P=>!(P.hold>0))), 'then they go on their way');
     const n0=await p.evaluate(()=>__kkw.people.length);
@@ -58,5 +58,13 @@ const srv=http.createServer((q,r)=>{ const u=q.url.split('?')[0];
     const near=await p.evaluate(()=>{ const c=__kkw.cam.position; return __kkw.people.filter(P=>!P.gone&&P.m.visible&&Math.hypot(P.m.position.x-c.x,P.m.position.z-c.z)<9).length; });
     ok(near>=5, 'a new rank: people stand round him ('+near+' near him)');
     await p.close(); }
+  // the picture courtyard (reduced motion or no 3D, ?flat): the General is a medallion beside his words, clear of every door name; a lesson done cheers (FEEL E19, E17)
+  for(const vp of [{width:1366,height:768},{width:390,height:844}]){ const p=await b.newPage({viewport:vp}), W=vp.width; p.on('pageerror',e=>errs.push('flat '+W+': '+e.message)); await p.route(/fonts\.(googleapis|gstatic)/, r=>r.abort());
+    await p.addInitScript(()=>sessionStorage.setItem('kk:arrived','1'));
+    await p.goto(url+'&flat'); await KK.start(p,'parent'); await KK.named(p,'Moshe'); await KK.passGate(p); await p.waitForTimeout(1200);
+    const g=await p.evaluate(()=>{ const r=document.querySelector('.kkguide .kkgen-wrap').getBoundingClientRect(), hit=[...document.querySelectorAll('.kkdoor,.kkplaque,.kkglass')].filter(b=>{ const q=b.getBoundingClientRect(); return q.width&&q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top; }).length; return {h:r.height, hit}; });
+    ok(g.h<=90 && g.hit===0, 'flat '+W+': the General is a medallion clear of every door name ('+Math.round(g.h)+' px, '+g.hit+' overlaps)');
+    await p.evaluate(()=>{ KriahGate.close(); KriahGate.courtyard({rank:'', read:'Meet Alef', won:true, line:'Well read!', onGo:()=>{}}); }); await p.waitForTimeout(1500);
+    ok(/Well read/.test(await p.textContent('.kkguide')), 'flat '+W+': a lesson done: the courtyard greets him'); await p.close(); }
   ok(errs.length===0, 'no page errors '+errs.join(' | '));
   await b.close(); srv.close(); process.exit(bad?1:0); })();

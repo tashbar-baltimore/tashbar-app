@@ -956,6 +956,9 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   to him for ~3 s (world.js `welcome()`, P.hold), the General cheers, Yanky jumps, a little gold. gate.js court3 `o.won`; **app.js (SPINE's
   file, smallest change):** startCourse's onDone calls back(true) -> court(true) -> Gate.courtyard({won:true}); Out (onStop) stays plain.
   play-doors checks it (they stop, then go on); play-doors, play-room, play-local pass. The rank ceremony is unchanged (won is skipped when rose).
+- 15:30 DONE E19: the picture courtyard (?flat, reduced motion, no WebGL): the General was standing on top of the wall; now a medallion beside his
+  words at every size (site.css `.kkguide.court:not(.w3)`), and a lesson done cheers there too (gate.js courtyard o.won). play-doors checks both sizes.
+  REVIEW 15:00-15:10: second eye on LESSONS' 31 items (right); palace/Map findings R1-R3 FOR SPINE + ROOMS-STAGE (HANDOFF SPINE).
 - NEXT: when ROOMS-2 door leaves arrive, use them in `D.leaves`; keep play-doors, play-local passing. Meanwhile REVIEW.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
