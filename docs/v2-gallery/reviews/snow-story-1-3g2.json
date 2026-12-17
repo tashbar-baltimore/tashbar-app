@@ -1,0 +1,28 @@
+{
+ "batch": "SNOW-STORY-1",
+ "reviewer": "3G2 (session_011aBuQs6CkwubUvM79NbfNW, built none of Snowline)",
+ "date": "2026-12-17",
+ "kind": "game step review (GDIR change 9 sound, change 2 story, change 4 suspense)",
+ "how": "node v2/tests/snowline.js (19 ok, 0 fail). My own play script on a fresh build and a fresh profile at 1366x768 and 390x844: the title, Start, the three opening scenes (2 s into each), a whole slope of 22 gates answered by the page's own judge with one miss on purpose at gate 4, a frame of the final stretch, the payoff. No page errors at either size. Sound not heard (headless): the test's check that every named sound is in the build was read.",
+ "verdict": "Pass for the step, 0 wrong answers",
+ "seen": [
+  "Opening: scene 1 the snowed-in village at dusk with the title and 'Pinewood Hollow is snowed in, a week before Chanukah.'; scene 2 the supply sled; scene 3 Reb Nosson and the skier above the village, 'Reb Nosson says: ski the right gates. The sleds will follow!'. Skip and the dots at the top; each line 12 words or fewer; GKIT.warnings empty.",
+  "A miss (gate 4, 'cat' for 'can'; at 390 'will' for 'wag'): the skier tumbles in the snow in front of him, the card shows the sentence, his gate struck, the right gate, How to do it and Ski on.",
+  "Final stretch: the bar says Final stretch with the sled on it; the painted sled races beside him in the world (right of the skier at 1366).",
+  "Payoff: the village, Reb Nosson with his pole, the sled, sparks, three stars, 'Slope marked! The sleds can follow your line.', Next."
+ ],
+ "two_right": "Every gate I saw has one right answer: 'Which word has short a?' wag / him / fix; 'Listen. Which gate says it?' him / hit / hat (one is said); the sentence gates (The dog can wag: wag, not will; can, not cat).",
+ "picture_rules": "Men and boys only (Reb Nosson, the skier); horses and a covered sled; no words in any picture; no other religions' symbols.",
+ "scores_for_this_step": {
+  "1 story and goal": "4 (shown in three paintings and a cheering payoff; scene 2 is weak, below)",
+  "2 suspense": "4 at 1366 (the sled races beside him), 3 at 390 (the sled is cut off at the right edge)",
+  "9 sound": "not heard; every action names a recorded sound and the build has them (test)"
+ },
+ "changes": [
+  "1: Opening scene 2 is a pale pink-white sky with the sled floating in the air (no ground, no road), at both sizes; at 390 it is almost empty. Use a painting with the snowy road (or the village painting cropped low) so the sled stands on snow; or order one in the next kit (RULES 17).",
+  "2: The title card still tells the whole story in text (Pinewood Hollow is snowed in... Every right gate plants a pole...) just before the opening shows it. On a first visit show only the name, the line under it and Start (the Case Files did this), so the story is shown once, not read then shown.",
+  "3: At 390 in the final stretch the sled is half off the right edge of the screen, so the race is hard to see on a phone; bring it in closer to the skier at 390 (or a little behind him, in view)."
+ ],
+ "wrong_answers": [],
+ "test": "node v2/tests/snowline.js: 19 ok, 0 fail"
+}
