@@ -18,7 +18,10 @@ const HEBEN=/\b(Kriyah|Shabbos|Pesach|Purim|Chanukah|Torah|Siddur|Chumash|sefer|
   const w=SAY.machineOk('Welcome to the Kriyah Kingdom! Every child here is royalty.'); ok(w && !/Kriyah/.test(w), 'the welcome is spoken without the Hebrew word ('+w+')'); 
   // a boy whose name is also a Hebrew word on the list (Moshe): his lines are still spoken, without his name, and the ceremony says "You are"
   SAY.name('Moshe'); const wd=SAY.machineOk('Well done, Moshe! A new jewel for your crown.'), rk=SAY.machineOk('Make way! Moshe is a Knight!'); SAY.name('');
-  ok(wd==='Well done! A new jewel for your crown.' && rk==='Make way! You are a Knight!', `a boy named Moshe still hears his lines (${wd} / ${rk})`); }
+  ok(wd==='Well done! A new jewel for your crown.' && rk==='Make way! You are a Knight!', `a boy named Moshe still hears his lines (${wd} / ${rk})`);
+  // a name typed in Hebrew letters (משה): \b never saw it, so every line with his name was silent (REVIEW 2026-12-17)
+  SAY.name('משה'); const hw=SAY.machineOk('Welcome back, משה! Tap the gold sign.'), hp=SAY.machineOk("משה's palace"); SAY.name('');
+  ok(hw==='Welcome back! Tap the gold sign.' && hp==='Your palace', `a name typed in Hebrew is left out, the line still spoken (${hw} / ${hp})`); }
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.mp3':'audio/mpeg','.json':'application/json'};
 const srv=http.createServer((q,r)=>{ const u=q.url.split('?')[0];
   const f=u.startsWith('/sfx/')?path.join(art,'sounds',path.basename(u)):u.startsWith('/art/')?path.join(art,'pics',path.basename(u)):u.startsWith('/lib/')?path.join(__dirname,'../../web/vendor/three',path.basename(u)):path.join(root,u==='/'?'index.html':u);
@@ -58,6 +61,17 @@ const NAMES=/\b(Alef|Beis|Veis|Gimmel|Daled|Hei|Vov|Zayin|Ches|Tes|Yud|Kaf|Chaf|
     await p.evaluate(async()=>{ const K=__kriah.K; KriahHeart.setShield(K.S,'lion'); const bs=await __kriah.Store.boys(); await __kriah.Store.putSummary(bs[0].id, __kriah.summaryOf()); await __kriah.Store.putState(bs[0].id, K.S); });
     await p.goto(url); await p.waitForSelector('[data-boy]',{timeout:20000});
     ok(!!await p.$('[data-boy] .kkshield'), `${W}: his own shield is on his button at "Who is reading today?"`);
+    // on a touch screen the first tap on a door says its name and makes it glow; the same tap again goes (WORLD-PLAN 8.2)
+    const touch=sel=>p.evaluate(s=>{ const e=[...document.querySelectorAll(s)].find(x=>x.offsetParent) || document.querySelector(s); const r=e.getBoundingClientRect();
+      e.dispatchEvent(new PointerEvent('pointerdown',{pointerType:'touch',bubbles:true,cancelable:true,button:0,clientX:r.x+r.width/2,clientY:r.y+r.height/2})); }, sel);
+    await p.click('[data-boy]',{force:true}); await KK.passGate(p); await p.waitForTimeout(2500); await p.evaluate(()=>{ __machine.length=0; });
+    const gsel=W>1000?'.kkdoor[data-door=garden]':'.kkdock [data-door=garden]';
+    await touch(gsel); await p.waitForTimeout(700);
+    const t1=await p.evaluate(s=>({arm:!!document.querySelector(s+'.kkarm'), going:!!document.querySelector('[data-going]'), said:__machine.slice()}), gsel);
+    ok(t1.arm && !t1.going && t1.said.includes('Garden'), `${W}: touch: the first tap on the Garden door says "Garden" and makes it glow; he stays (${JSON.stringify(t1)})`);
+    await touch(gsel); ok(await p.waitForSelector('[data-g]',{timeout:8000}).then(()=>true,()=>false), `${W}: touch: the same door tapped again takes him into the Garden`);
+    await touch('[data-g=catch]'); await p.waitForTimeout(500); ok(!!await p.$('[data-g=catch].kkarm') && !await p.$('.crownbox'), `${W}: touch: a garden game's first tap says its name and glows`);
+    await touch('[data-g=catch]'); ok(await p.waitForSelector('.crownbox',{timeout:8000}).then(()=>true,()=>false), `${W}: touch: the second tap starts the game`);
     await p.close(); }
   ok(!errs.length, 'no page errors'+(errs.length?' ('+errs.slice(0,3).join(' | ')+')':''));
   await b.close(); srv.close(); process.exit(bad?1:0); })();
