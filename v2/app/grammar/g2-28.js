@@ -33,7 +33,7 @@ GRU({
   teach: [
     { label: '-er', title: 'Add <em>-er</em> to compare two.', text: 'Pita is slower than Hop.',
       steps: [['Two animals: <b>Pita</b> and <b>Hop</b>.', [0, 4], 'hA'], ['Slow + er: <b>slower</b>.', [2], 'hB'], ['<b>Than</b> is the clue: two.', [3], 'hD']],
-      end: 'Two? Add -er.' },
+      end: 'Two? Add -er to most short words.' },
     { label: '-est', title: 'Add <em>-est</em> for three or more.', text: 'Hop is the smallest of all.',
       steps: [['Small + est: <b>smallest</b>.', [3], 'hB'], ['<b>Of all</b> is the clue: three or more.', [4, 5], 'hD']],
       end: 'Three or more? Add -est.' },
@@ -87,7 +87,7 @@ GRU({
     fix: B('Pita is the slowest of all.', 'Fix it. Build it right.', 'Of all: <b>slowest</b>.', ['slower']) },
   mixed: [
     P(RIGHT, '', ['Eli ate a apple.', 'Eli ate an apple.', 'Eli ate an apples.'], 1, 'Apple starts with a: <b>an apple</b>.'),
-    P('Which word tells what kind?', S('Pita ate a ripe fig.'), ['picked', 'ripe', 'fig'], 1, 'What kind of fig? <b>Ripe</b>.'),
+    P('Which word tells what kind?', S('Pita ate a ripe fig.'), ['Pita', 'ripe', 'fig'], 1, 'What kind of fig? <b>Ripe</b>.'),
     P('Which short word means the same?', S('I am in the mud.'), ['we\'re', 'I\'m', 'he\'s'], 1, 'I am: <b>I\'m</b>.'),
     P('What can take the place of the bold?', S('<b>Zeidy</b> pulls the rope.'), ['He', 'They', 'It'], 0, 'One man: <b>he</b>.')
   ],

@@ -30,9 +30,9 @@ GRU({
     P('Which word tells where?', S('Abba looks outside.'), ['Abba', 'looks', 'outside'], 2, 'Where does Abba look? <b>Outside</b>.')
   ],
   teach: [
-    { label: 'in', title: 'A preposition tells <em>where</em>.', text: 'The tooth is in the jam.',
+    { label: 'in', title: 'A preposition can tell <em>where</em>.', text: 'The tooth is in the jam.',
       steps: [['Where is the tooth? <b>In the jam</b>.', [3, 4, 5], 'hA'], ['<b>In</b> is the preposition.', [3], 'hB']],
-      end: 'A preposition tells where.' },
+      end: 'These prepositions tell where: in, on, under, by, behind.' },
     { label: 'on, under', title: '<em>On</em> and <em>under</em>.', text: 'The toast is on the plate. Hop is under the chair.',
       steps: [['<b>On</b>: on top of the plate.', [3], 'hA'], ['<b>Under</b>: below the chair.', [9], 'hB']],
       end: 'on the plate, under the chair' },
