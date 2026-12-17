@@ -1171,7 +1171,7 @@ TAKEN OVER 2026-12-17 17:42 UTC by session_01NmKrTkgs9m7smg2gJqerBL (quiet since
   play-room now checks the glide for every room with a `secret` in rooms.json (fails without look()). A whole lesson in a finished land's room with its secret is still untested (FOR PROOF).
 - play-room: new check, a boy with every lesson done sees the last room (chumash) in GLORY, every light on (fails without 9b6bc25's landDone fix). Passes at both sizes.
 NEXT (exact):
-1. Each new room as it arrives (ROOMS-ART runs room-intake): open it at both sizes; check `size` against its GLORY side by side; give it a `phone` list (the Fortress one is the model: 3 rows of 4 above the card, in the 37-63 % band a 390 phone sees); play-room. When KRIAH-ROOMS-1 arrives and ROOMS-ART has run room-intake: open each room (scratch look.js I=<first lesson of the land>), set
+1. Each new room as it arrives (ROOMS-ART runs room-intake): run play-lessons for its land at both sizes (FROM/TO; the Fortress passes); for the Siddur Palace and Chumash Hall check that fit()'s last-resort zoom never runs (it would take the Hebrew under its floor; REVIEW 0a91242): if it does, let the card sit lower or grow wider; open it at both sizes; check `size` against its GLORY side by side; give it a `phone` list (the Fortress one is the model: 3 rows of 4 above the card, in the 37-63 % band a 390 phone sees); play-room. When KRIAH-ROOMS-1 arrives and ROOMS-ART has run room-intake: open each room (scratch look.js I=<first lesson of the land>), set
    `size`, check the card sits on the stand at both sizes and the spots read well; play-room.js then runs on the painted Fortress room
    (its light count check uses __kkr.L in both modes).
 2. Floating icons in the courtyard: with ROOMS-WORLD (their gate.js).
