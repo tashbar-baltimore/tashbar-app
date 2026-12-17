@@ -38,6 +38,7 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 - half.js failed: grammar/g2-26 (GRAM.L02.25) is built and The Switch Yard D1 lists it in `also`. Mapped ('describing words: what kind'). D1 has no how-many cars: note for 3G below.
 - mk.py: Level 3 and Level 6 math rows kept their built page only under `plan` (empty `lesson`), so 14 built lessons had no rules check, no Core Program link and no game half. mk.py now uses `plan` as the lesson when the page exists and status starts "built". Then expr7 (V7) and eq7 (Q7) showed as ready Sky Bridges rungs: mapped. The 5 Level 3 rows (time3, geo3, per3, unit3, dec3) got `none yet: ...` (no game practices them). frac7 stays "(game to find)": Finish.
 - Looked (scale 1, 1366 and 390): eq7 → FIND X bridge with the keypad; expr7 → LETTERS AND ROOTS; g2-26 → THE MARKET LINE, Describing Words 1; dec3 → Finish. 0 page errors. half.js 0 FAIL. Review BLEND-3 asked.
+- half.js listed no g7/g8 math: added. frac7, prop8, scale8, pct8 had '(game to find)': picked 'The Sky Bridges (level to come)' (most Level 7 rows name it; typed multiply/divide answers), so the boy sees the Coming soon card. 2L/2L2 may change it in program.json; then run mk.py.
 - Notes for game seats: 3G: D1's example says "red tells more about ball" (small first letter, rule 14; D2 had the same), and D1 could add how-many cars (two, three) for g2-26. 2G2: the gem counter shows a 💎 emoji (MISTAKES 10).
 
 ## Next (exact)
