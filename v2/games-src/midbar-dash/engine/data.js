@@ -316,6 +316,9 @@
     'dash-w1-sky': 2, 'dash-w1-far': 2, 'dash-w1-mid': 2, 'dash-w1-near': 2, 'dash-w2-sky': 2, 'dash-w2-far': 2, 'dash-w2-mid': 2, 'dash-w2-near': 2,
     'dash-yehuda-sheet': 2, 'dash-ari-sheet': 2, 'dash-mendel-sheet': 2, 'dash-tzvi-sheet': 2, 'dash-path': 1,
     /* order 2 (2026-11-30): run cycles and moves of each runner, plaques, props, light, clouds, Zeidy Shlomo, the map markers, the stone tablet */
+    /* order 9 (2026-12-16): a 16-frame run, turning views (6 frames left, 6 right) and 16 action poses for each runner, Zeidy's 4 poses; 256 px cells, one ground line */
+    'dash-run16-yehuda': 4, 'dash-run16-ari': 4, 'dash-run16-mendel': 4, 'dash-run16-tzvi': 4, 'dash-turn-yehuda': 4, 'dash-turn-ari': 4, 'dash-turn-mendel': 4, 'dash-turn-tzvi': 4,
+    'dash-act-yehuda': 4, 'dash-act-ari': 4, 'dash-act-mendel': 4, 'dash-act-tzvi': 4, 'dash-act-zeidy': 2,
     'dash-run-yehuda': 2, 'dash-run-ari': 2, 'dash-run-mendel': 2, 'dash-run-tzvi': 2, 'dash-moves-yehuda': 2, 'dash-moves-ari': 2, 'dash-moves-mendel': 2, 'dash-moves-tzvi': 2,
     'dash-plaques': 2, 'dash-markers': 2, 'dash-fx': 2, 'dash-sky-fx': 2, 'dash-zeidy': 2, 'dash-props-oasis': 2, 'dash-props-canyon': 2, 'dash-tablet': 1,
     /* order 3 (2026-11-30): dunes, World 3's gorge and plank bridge, bridge and camp props, the stars, light streaks (the banner waits: see the picture orders) */

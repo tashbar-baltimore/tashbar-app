@@ -5,9 +5,11 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { LANE, LANES, clamp, lerp, smooth, rnd, cv, tex, T, V, scene, camera, sun, doorLight, finalPass, bloom, billboard, faceCam, spawn, goldBurst, sandPuff, partsTick, partsClear,
   envTick, propsTick, groundY, picMesh, rockPick, PIC, buildCamp, campClear, addExtra, theme, sunScreen, COLLAPSE, dropAt, leapAt, nightApply } from './scene.js';
 import { momentsReset, momentsTick, owns, lampDraw, finCam, buildFlags, buildRidges, buildLedges, buildGap, onSlope, waterY } from './moments.js';
-import { joined } from './art.js';
+import { joined, whenAll } from './art.js';
 import { AU } from './audio.js';
 
+/* order 9 sheets: [cell width, cell height, the tallest boy's usual height] in pixels (Tzvi, the smallest, stays smaller), and the ground line, 18 px above the cell's bottom */
+const N9 = [256, 256, 210], G9 = 18 / 256;
 export const DW = 2.15, DH = 3.2, WH = 4.7, WT = 1.5, BOY_H = 1.75;
 export const HEB = "'MD3Heb','Frank Ruhl Libre','Noto Serif Hebrew',serif", LAT = "'Andika','Trebuchet MS','Segoe UI',system-ui,Arial,sans-serif";
 export const P = { x: 0, z: 0, y: 0, vy: 0, lane: 1, speed: 0, lean: 0, fall: 0, fallWall: null, knock: 0, land: 0, takeoff: 0, air: false, lock: -1, stumble: 0, dist: 0, step: 0 };
@@ -17,33 +19,28 @@ const input = { left: 0, right: 0, jump: 0 };
 export function steer(d) { if (d < 0) input.left = 1; else if (d > 0) input.right = 1; else input.jump = 1; }
 
 /* ---------------- the boy, his camel, his friends ---------------- */
-let boy = null, boyShadow = null, fallback = null, camel = null, rider = null, BT = {};
+let boy = null, boyShadow = null, camel = null, rider = null, BT = {};
 function sheet(base, n) { const j = joined(base); if (!j) return null; const t = tex(j); t.repeat.set(1 / n, 1); return { t, n, fw: j.width / n, fh: j.height }; }
 export function setRunner(id, D) {
-  const sh = D.sheets[id] || D.sheets.ari; BT = { run: sheet('dash-run-' + id, 10), moves: sheet('dash-moves-' + id, 6), ride: sheet('dash-ride-' + id, 2), camel: sheet('dash-camel-run', 6), runH: sh.run, movesH: sh.moves, rideH: (D.ride || {})[id], camelH: (D.ride || {}).camel };
+  const sh = D.sheets[id] || D.sheets.ari; BT = { run16: sheet('dash-run16-' + id, 16), turn: sheet('dash-turn-' + id, 12), act: sheet('dash-act-' + id, 16), run: sheet('dash-run-' + id, 10), moves: sheet('dash-moves-' + id, 6), ride: sheet('dash-ride-' + id, 2), camel: sheet('dash-camel-run', 6), runH: sh.run, movesH: sh.moves, rideH: (D.ride || {})[id], camelH: (D.ride || {}).camel };
   if (!boy) { boy = billboard(T.glow, 1, 1, { color: 0xffffff, fog: false }); boy.material.alphaTest = 0.4;
     boyShadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: T.blob, transparent: true, depthWrite: false, color: 0x2a1405, opacity: 0.8 })); scene.add(boyShadow);
     camel = billboard(T.glow, 1, 1, { color: 0xfff6ea }); rider = billboard(T.glow, 1, 1, { color: 0xffffff, fog: false }); camel.visible = rider.visible = false; }
   if (BT.camel) { camel.material.map = BT.camel.t; camel.customDepthMaterial.map = BT.camel.t; camel.material.needsUpdate = camel.customDepthMaterial.needsUpdate = true; }
   if (BT.ride) { rider.material.map = BT.ride.t; rider.customDepthMaterial.map = BT.ride.t; rider.material.needsUpdate = rider.customDepthMaterial.needsUpdate = true; }
-  boy.visible = !!BT.run; if (!BT.run) { if (!fallback) fallback = codeBoy(); fallback.visible = true; } else if (fallback) fallback.visible = false;
+  boy.visible = !!BT.run;
+  /* RULES 17: never a boy drawn in code; while his pictures are still coming he is not shown, and he steps in the moment they arrive */
+  if (!(BT.run16 && BT.turn && BT.act) && !setRunner.wait) { setRunner.wait = 1; whenAll(['dash-run16-' + id, 'dash-turn-' + id, 'dash-act-' + id, 'dash-run-' + id, 'dash-moves-' + id], 20000).then(() => { setRunner.wait = 0; if (pics9(id) || joined('dash-run-' + id)) setRunner(id, D); }); }
 }
-/* drawn in code when the runner's pictures are not here (a plain preview): a boy with a white shirt, dark trousers and a kippah */
-function codeBoy() {
-  const g = new THREE.Group(), skin = new THREE.MeshStandardMaterial({ color: 0xf0c49a, roughness: 0.7 }), shirt = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 }), dark = new THREE.MeshStandardMaterial({ color: 0x2b2b3a, roughness: 0.8 });
-  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.5, 4, 8), shirt); torso.position.y = 1.05; const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 10), skin); head.position.y = 1.6;
-  const kip = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 6, 0, Math.PI * 2, 0, 1.0), dark); kip.position.y = 1.7;
-  const legs = [-1, 1].map((s) => { const l = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, 0.55, 3, 6).translate(0, -0.32, 0), dark); l.position.set(s * 0.13, 0.75, 0); g.add(l); return l; });
-  const arms = [-1, 1].map((s) => { const a = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.45, 3, 6).translate(0, -0.25, 0), shirt); a.position.set(s * 0.36, 1.3, 0); g.add(a); return a; });
-  g.add(torso, head, kip); g.traverse((m) => { if (m.isMesh) m.castShadow = true; }); g.legs = legs; g.arms = arms; scene.add(g); return g;
-}
+const pics9 = (id) => joined('dash-run16-' + id) && joined('dash-turn-' + id) && joined('dash-act-' + id);
 export function setFriends(ids) {
   R.friends.forEach((f) => scene.remove(f.m)); R.friends = [];
-  ids.forEach((id, i) => { const s = sheet('dash-run-' + id, 10); if (!s) return; const m = billboard(s.t, 1, 1, { color: 0xffffff }); R.friends.push({ id, m, s, side: i % 2 ? 1 : -1, row: Math.floor(i / 2), ph: 0.31 * (i + 1) }); });
+  ids.forEach((id, i) => { const n9 = !!joined('dash-run16-' + id), s = n9 ? sheet('dash-run16-' + id, 16) : sheet('dash-run-' + id, 10); if (!s) return; const m = billboard(s.t, 1, 1, { color: 0xffffff }); R.friends.push({ id, m, s, n9, side: i % 2 ? 1 : -1, row: Math.floor(i / 2), ph: 0.31 * (i + 1) }); });
 }
 
 /* a friend (or anyone in the caravan) cheering toward us: the last of his six moves */
-export function cheerSprite(id, D) { const s = sheet('dash-moves-' + id, 6), hh = D.sheets[id] && D.sheets[id].moves; if (!s || !hh) return null; s.t.offset.x = 5 / 6;
+export function cheerSprite(id, D) { const a9 = sheet('dash-act-' + id, 16); if (a9) { a9.t.offset.x = 9 / 16; const bh = BOY_H * N9[1] / N9[2], m = billboard(a9.t, bh, 1, { color: 0xffffff }); m.geometry = m.geometry.clone().translate(0, -G9, 0); return m; }
+  const s = sheet('dash-moves-' + id, 6), hh = D.sheets[id] && D.sheets[id].moves; if (!s || !hh) return null; s.t.offset.x = 5 / 6;
   const bh = BOY_H * hh[1] / hh[2], m = billboard(s.t, bh, hh[0] / hh[1], { color: 0xffffff }); return m; }
 
 /* ---------------- walls with doors ---------------- */
@@ -70,8 +67,6 @@ export function fitText(x, s, cx, cy, maxW, maxH, he, col) {
 export function doorCanvas(c, gold, glow) { const W = 384, Hh = 576, k = cv(W, Hh), x = k.getContext('2d'); plaque(x, W, Hh, gold ? 1 : glow ? 2 : 0, 110, 96);
   const gr = x.createRadialGradient(W / 2, Hh * 0.48, 20, W / 2, Hh * 0.48, 220); gr.addColorStop(0, 'rgba(255,240,205,.5)'); gr.addColorStop(1, 'rgba(255,240,205,0)'); x.fillStyle = gr; x.fillRect(0, 0, W, Hh);
   if (c.he) fitText(x, c.he, W / 2, Hh * 0.47, W * 0.76, Hh * 0.46, true, gold ? '#5b2c00' : '#3d2208');
-  else if (c.icon) { x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `150px 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif`; x.fillText(c.icon, W / 2, Hh * 0.31);
-    fitText(x, c.label || '', W / 2, Hh * 0.66, W * 0.78, Hh * 0.36, false, gold ? '#5b2c00' : '#3a1f06'); }
   else fitText(x, c.label || '', W / 2, Hh * 0.5, W * 0.76, Hh * 0.62, false, gold ? '#5b2c00' : '#3a1f06');
   return k; }
 export function signCanvas(pr, gold) { const W = 1024, Hh = 400, c = cv(W, Hh), x = c.getContext('2d'); plaque(x, W, Hh, 1, 110, 120);
@@ -323,12 +318,26 @@ export function draw(dt, rdt) {
     else if (R.mode === 'title' && BT.moves) { s = BT.moves; hh = BT.movesH; frame = 5; sy = 1 + (R.reduce ? 0 : Math.abs(Math.sin(t * 3)) * 0.02); }
     else if (P.speed < 0.5) frame = R.fin ? 0 : 0;
     else { frame = Math.floor(P.dist / 0.55) % 10; if (P.stumble > 0) rot = Math.sin(P.stumble * 20) * 0.15; }
+    let gnd = 0;
+    if (BT.run16 && BT.turn && BT.act) {   /* order 9: the 16-frame run, real turning views and action poses (256 px cells, one ground line) */
+      const st = P.speed < 0.5 ? 0 : Math.floor(P.dist / 0.34) % 16, A = BT.act, tf = 1.5 - P.fall; hh = N9; gnd = G9;
+      if (s === BT.run) { s = BT.run16; frame = P.fallKind === 'splash' ? Math.floor(t * 10) % 16 : st; }
+      else if (frame === 0 || frame === 1) { s = BT.turn; frame = (st % 6) + frame * 6; rot *= 0.3; }          /* leaning into a lane change */
+      else if (frame === 2 || (frame === 3 && P.air && !(P.fall > 0))) { s = BT.run16; frame = 6; }          /* take-off and in the air: the highest stride */
+      else if (frame === 3) { s = A; frame = 1; rot = 0; }                                                     /* knocked back by a wall, or into the water */
+      else if (frame === 4) { rot = P.fallKind === 'sand' ? rot * 0.3 : 0; sy = 1; sx = 1;
+        if (P.fallKind === 'sand') { s = A; frame = 0; }                                                       /* sliding through the sand */
+        else if (P.fall > 0 && P.fallWall) { s = A; frame = tf > 1.12 ? 3 : 2; }                               /* sits up, dazed, then gets up */
+        else if (P.fall > 0) { s = A; frame = 2; }
+        else if (P.land > 0) { s = A; frame = 15; }                                                            /* lands, knees bent */
+        else { s = BT.run16; frame = st; } }
+      else if (frame === 5) { s = A; frame = R.finPose === 'cheer' ? 10 : 9; }                                 /* cheering to us; jumping for joy at the finish */
+    }
     if (boy.material.map !== s.t) { boy.material.map = s.t; boy.customDepthMaterial.map = s.t; boy.material.needsUpdate = boy.customDepthMaterial.needsUpdate = true; }
     frameOf(s, frame); const bh = BOY_H * hh[1] / hh[2]; boy.scale.set(bh * hh[0] / hh[1] * sx, bh * sy, 1);
-    boy.position.set(P.x, P.y + fallY + (R.on && !P.air && P.fall <= 0 && !reduce ? Math.abs(Math.sin(t * 15)) * 0.04 : 0), P.z);
+    boy.position.set(P.x, P.y - bh * sy * gnd + fallY + (R.on && !P.air && P.fall <= 0 && !reduce ? Math.abs(Math.sin(t * 15)) * 0.04 : 0), P.z);
     boy.rotation.set(0, 0, 0); boy.rotation.y = Math.atan2(camera.position.x - P.x, camera.position.z - P.z) * (R.finPose ? 1 : 0.6); boy.rotateZ(rot); boy.visible = !R.ride;
-  } else if (fallback) { fallback.position.set(P.x, P.y, P.z); fallback.rotation.y = Math.PI; const k = P.speed > 0.5 ? Math.sin(P.dist * 2.8) : 0; fallback.legs[0].rotation.x = k * 0.8; fallback.legs[1].rotation.x = -k * 0.8; fallback.arms[0].rotation.x = -k * 0.7; fallback.arms[1].rotation.x = k * 0.7;
-    fallback.rotation.z = P.fall > 0 && P.fallWall ? 1.2 * Math.sin(Math.PI * clamp((1.5 - P.fall) / 1.5, 0, 1)) : 0; fallback.visible = !R.ride; }
+  }
   /* the camel ride: the camel runs, he rides on top */
   const riding = R.ride && BT.camel && BT.ride; camel.visible = rider.visible = !!riding;
   if (riding) { const ch = BT.camelH, H2 = 2.7, cf = Math.floor(P.dist / 0.9) % 6; frameOf(BT.camel, cf); camel.scale.set(H2 * ch[1] / ch[2] * ch[0] / ch[1], H2 * ch[1] / ch[2], 1); camel.position.set(P.x, P.y + (reduce ? 0 : Math.abs(Math.sin(t * 9)) * 0.06), P.z);
@@ -337,8 +346,8 @@ export function draw(dt, rdt) {
   if (R.rideCheer > 0) R.rideCheer -= dt;
   boyShadow.position.set(P.x, groundY(P.x, P.z, t) + 0.03, P.z); const ss = Math.max(0.3, 1.0 - (P.y - groundY(P.x, P.z, t)) * 0.25) * (riding ? 1.6 : 1); boyShadow.scale.set(1.1 * ss, 1, 0.6 * ss * (riding ? 1.5 : 1));
   /* his freed friends run beside him, outside the lanes */
-  R.friends.forEach((f) => { const z = P.z - 2.2 - f.row * 2.4, x = f.side * (R.friendsClose ? 1.3 + f.row * 0.4 : 4.5), sh = BOY_H * 1.03, fr = Math.floor((P.dist / 0.55) + f.ph * 10) % 10; f.m.material.map.offset.x = (R.mode === 'title' ? 0 : fr) / 10;
-    f.m.scale.set(sh * f.s.fw / f.s.fh, sh, 1); f.m.position.set(x, groundY(x, z, t), z); faceCam(f.m, 0.6); });
+  R.friends.forEach((f) => { const z = P.z - 2.2 - f.row * 2.4, x = f.side * (R.friendsClose ? 1.3 + f.row * 0.4 : 4.5), sh = f.n9 ? BOY_H * N9[1] / N9[2] : BOY_H * 1.03, fn = f.s.n, fr = Math.floor((P.dist / (f.n9 ? 0.34 : 0.55)) + f.ph * fn) % fn; f.m.material.map.offset.x = (R.mode === 'title' ? 0 : fr) / fn;
+    f.m.scale.set(sh * f.s.fw / f.s.fh, sh, 1); f.m.position.set(x, groundY(x, z, t) - (f.n9 ? sh * G9 : 0), z); faceCam(f.m, 0.6); });
   R.orbs.forEach((o) => { if (o.got) return; o.s.position.y = o.y + groundY(o.x, o.z, t) + Math.sin(t * 3 + o.ph) * 0.12; });
   R.chests.forEach((c) => { c.g.glowS.material.opacity = 0.5 + 0.3 * Math.sin(t * 5); c.g.position.y = groundY(c.g.position.x, c.z, t); });
   R.rocks.forEach((r) => { r.grp.position.y = groundY(r.x, r.z, t); });

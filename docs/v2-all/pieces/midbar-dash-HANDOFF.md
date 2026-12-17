@@ -14,7 +14,16 @@ Work list: GDIR's review `docs/v2-all/reviews/midbar-dash-great.md` (scores 4 3 
    Known: a miss on the second word shows the first word's "How to do it" card (only if he taps it); the answer is recorded for the first word.
 7. **Stand-ins, props (RULES 17, 2026-12-17):** library pictures stand in the world (scene.js picMesh, rockPick, PIC): the rock he jumps is his world's own rock picture (rolling in the dunes); the chests are the dash-treasure chest; Zeidy's lantern (W4 finale) and the lamp he carries are the dash-treasure brass lantern, on a rock picture; the W5 water jars are the clay jar from dash-props-camp; the spring's big rock is the world's rock picture. The shapes stay only while a picture has not arrived. Test hooks MD3.rockHere(lane), MD3.chestsHere(). Looked at W1.1 (rock, chests), W4 lantern finale, W5 water finale at 1366: no errors.
 
+## Taken over 2026-12-17 08:55 UTC by session_01BjtXCQeS2g9USVTr34LuPN (GAME5 quiet since 05:12; this session also holds 2G, whose two reviews wait)
+10. **DASH-GDIR-1 review fixes (2L0's `docs/v2-gallery/reviews/midbar-dash-gdir-1-2l0.json`), 2026-12-17:**
+   (1) RULES 17, the runner: Order 9 is in. The boy runs on the 16-frame stride (`dash-run16-<boy>`), leans into a lane change with the real turning views (`dash-turn-<boy>`: 6 frames left, 6 right), and every moment uses the action poses (`dash-act-<boy>`: slides through sand (pose 1), knocked back by a wall (2), sits up dazed rubbing his head (3), gets up (4), lands knees bent (16), cheers on the title and the end (10), jumps for joy at the finish (11)). His freed friends run on the 16-frame stride; a cheering friend in the moments is pose 10. play.js N9/G9: 256 px cells, the tallest boy 210 px (Tzvi stays smaller, as drawn), feet 18 px above the cell bottom. The old order-2 sheets stay only as a fallback while the new ones load. **The capsule boy (codeBoy) is gone:** while his pictures are still coming he is not shown, and he steps in when they arrive (setRunner waits for them).
+   (2) MISTAKES 10: every emoji is out of the game (56): door groups show their words only (RULE_ICON empty, the emoji-font branch removed from doorCanvas), world badges are the world's picture or nothing (WICON empty), pops, banners, pills and title buttons are words only, stars are words ("2 stars", "No stars yet"), the sign of a listen gate says "Listen!", the sound button is a drawn speaker (SVG, like the kit's icons).
+   Looked at 1366x768 and 390x844: title (Ari cheering), the run from behind, a lane change left and right (side views), a wrong door (he sits up rubbing his head, "That is ג."), no errors. There is no Midbar Dash test file in v2/tests; the play script is in this session's scratchpad (it follows "How to check" below).
+   Re-review asked: DASH-GDIR-1-FIX in LANES.md.
+   Open: on the phone, during the close-in on the doors (change 8) the boy is below the bottom edge (he is seen again after the wall); GDIR may want him kept in view. Zeidy's 4 new poses (`dash-act-zeidy`) are in art/ but the camp still uses the order-2 Zeidy.
+
 ## Next (exact)
+0. When DASH-GDIR-1-FIX comes back: fix every point; then GDIR re-scores Graphics. While it waits: 5c below (library first), then Zeidy's new poses in the camp.
 5c. Stand-ins left (search the library; else one kit order, model `docs/art-orders/GAME-E5-3.md`): the bridge's lantern posts (scene.js ~372, instanced cylinders + glowing boxes; the library has a lantern post in dash-props-bridge), the cave mouth and the rolling boulder of the boulder moment (moments.js ~37, lumpy), the Great Gate pieces drawn as boxes when no gate picture (moments.js ~68-76, 145-147), code rockMat rocks elsewhere in moments.
 8. **Feel (GDIR change 5, 2026-12-17):** measured at 390 (MD3.doorPx): before, doors were 15-33 px until 1.8 s before the wall; now the phone close-in starts earlier (play.js zk: from 4.0 s to 3.0 s of travel), doors 92-115 px from about 2.3 s before. 1366 unchanged (52-100 px in the last 1.5 s).
 9. **Review asked 2026-12-17:** DASH-GDIR-1 in the LANES.md review queue. Self-score: 4 4 4 4 4 4 4 4 4 4 (feel not measured on a Chromebook).
@@ -32,7 +41,7 @@ While DASH-GDIR-1 waits (review gate: no new game step): the stand-ins in 5c tha
 | DONE: Rope of the bridge | T.rope (plain colour) | library `game-tex-rope` |
 | Sky when no picture | scene.js skyCanvas (fallback only; worlds have sky pictures) | keep as fallback |
 | DONE 2026-12-17 except bridge lantern posts, cave mouth, boulder: Lanterns (box + cone + ring), the chest (boxes), the water jar (lathe), the cave mouth, rocks and boulder (lumpy shapes) | moments.js 24, 37, 157-164; play.js 154-166 | library first (search: lantern, chest, jar, rock); else the game's kit order |
-| A boy built from capsules | play.js codeBoy | only when the runner pictures are missing (never in the built game); remove when Order 9 is in |
+| DONE 2026-12-17: A boy built from capsules | removed | Order 9 runners |
 | Waterfall streaks, glows, sparks, rings, puffs | scene.js fallCanvas, T.spark/glow/ring/puff/mist | light and effects: allowed |
 
 ## Decided, and why
