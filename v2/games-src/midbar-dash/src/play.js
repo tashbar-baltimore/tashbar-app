@@ -359,7 +359,7 @@ export function draw(dt, rdt) {
     if (R.look > 0 && !reduce) { const k = smooth(0, 0.5, R.look); want.set(lerp(want.x, P.x + 3.4, k), lerp(want.y, base + 7.5, k), lerp(want.z, P.z + 33, k)); camLook.set(lerp(camLook.x, P.x, k), lerp(camLook.y, base + 1.2, k), lerp(camLook.z, P.z - 3, k)); }
     /* phone (2.0): about 2 s before a wall the camera closes in on its doors, so each door is big enough to read and tap (90px+); it lets go ~1 s before */
     { const zw = port && !reduce && R.zoomOn !== false && !R.look ? curWall() : null; let zk = 0;
-      if (zw && !zw.cleared && !zw.style && P.fall <= 0) { const zd = P.z - (zw.z + WT / 2), sp = Math.max(6, P.speed); zk = smooth(sp * 3.0, sp * 2.3, zd) * smooth(4, 12, zd); R.zWall = zw; }
+      if (zw && !zw.cleared && !zw.style && P.fall <= 0) { const zd = P.z - (zw.z + WT / 2), sp = Math.max(6, P.speed); zk = smooth(sp * 4.0, sp * 3.0, zd) * smooth(4, 12, zd);   /* GDIR 2026-12-17 feel: about 3 s to read the doors at 60 px or more */ R.zWall = zw; }
       R.zoom = lerp(R.zoom || 0, zk, 1 - Math.exp(-rdt * 8));
       /* the "Find the door" card steps aside to the corner once the wall is close, so it never covers the gold sign */
       { const cw = curWall(), cd = cw && !cw.cleared ? P.z - (cw.z + WT / 2) : 1e9, near = cd < Math.max(6, P.speed) * 3.0 && cd > -2;
@@ -384,3 +384,7 @@ export function draw(dt, rdt) {
   bloom.strength = 0.55 + R.gold * 0.8 + (R.mode === 'end' ? 0.3 : 0);
 }
 export { laneOf, input };
+/* for the tests: how wide each door of the wall ahead looks on screen (px), and how far it is */
+export function doorPx() { const w = curWall(); if (!w || !w.doors) return null; const W = innerWidth, y = w.grp.position.y + DH / 2, z = w.z + WT / 2;
+  const px = (x) => { const v = new THREE.Vector3(x, y, z).project(camera); return (v.x + 1) / 2 * W; };
+  return { dist: Math.round(P.z - z), sp: Math.round(P.speed), w: w.doors.map((d) => Math.round(Math.abs(px(LANES[d.lane] + DW / 2) - px(LANES[d.lane] - DW / 2)))) }; }
