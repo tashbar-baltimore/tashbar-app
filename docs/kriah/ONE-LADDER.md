@@ -20,5 +20,12 @@ Every old door into reading, and where it lives in the one system. A row gets it
 | Catch the letter, Build the word, Which picture? | PRACTICE, CHECK | The Warm-up Garden (boy's door). The grown-up page buttons go when Today's practice goes. | Already in the Garden |
 | Catch's look-alike pairs (his top mix-ups) | PRACTICE #1506 | Fed from his mix-ups in practice and in his lessons (`S.sys.mix`, the look-alikes the grown-up tapped). | In the course 2026-12-17 |
 | The chumash steps (brain.js `cword` Chumash words, `pasuk` Whole pesukim: Bereishis 1:1-10, 1:13) and "Prince = siddur + chumash" | CHUMASH seat (#1495, #1496, #1502) | The Chumash Hall, land 10 of the course (course.js `PESUKIM`, lessons `ch:0`-`ch:3` by day + `check:chumash`, skills `PS:<pasuk>`, lists in course-items.js `CHUMASH`; placement's last section reads one pasuk per lesson). Prince = the Chumash Hall passed (`RANK_LAND`). The brain.js steps stay for Extra practice until that door goes; new pesukim go into both. | In the course 2026-12-17 |
+| The library shelf: little books opened by brain.js steps | LIB | The Library room in the palace. Books open by course lessons passed (LIB's move, PROMPT seat 9); until then they open by the old steps and never count toward the course. | Home named 2026-12-17; LIB moves it |
+| Tracing a letter (teachPeg's "Trace it", Extra practice) | PRACTICE | The Library's memory-picture shelf (app.js `room('library')`: tap a letter, see it big, trace it). Already there; the Extra-practice copy goes with that door. | Home exists |
+| "Read a page (with a grown-up)" | LIB | Stays in the Library room (one gold button there). Reading a whole page is practice with a grown-up, not a lesson: it records nothing in the course record. | Home exists |
 
-**Left before the Extra practice door goes (B7 step 2):** the memory-picture teach screen for a look-alike before he reads it (play-pegs, play-fixpeg test it in the old practice) needs its place in the lesson (quest.js meet/fix), with those tests moved to the lesson.
+**Left before the Extra practice door goes (B7 step 2):** nothing a boy needs. The memory-picture teach screen already lives in
+the lesson: every new letter or nekudah opens with its meet card (quest.js `meet()`: the memory picture, its story, "say it 3
+times"), and a look-alike he mixes up comes back with its two-picture card first (`L.teach`). Only the tests move: play-pegs and
+play-fixpeg still test the old practice's teachPeg screen; when the door goes, they test the lesson's meet and fix-it cards. Removal
+waits for the HoS look at the preview.
