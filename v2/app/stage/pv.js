@@ -577,10 +577,11 @@
       var ch = it.sh || 12, cm = it.sm || 0;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div id="ck"></div><div>' +
         '<div class="tset"><b>' + (it.names ? it.names[0] : 'Minute hand') + '</b><button class="trade" data-mv="-' + (it.step || 5) + '">− ' + (it.step === 30 ? 'half hour' : (it.step || 5) + ' min') + '</button><button class="trade" data-mv="' + (it.step || 5) + '">+ ' + (it.step === 30 ? 'half hour' : (it.step || 5) + ' min') + '</button></div>' +
+        (it.fine ? '<div class="tset"><b>' + (it.names ? it.names[0] : 'Minute hand') + '</b><button class="trade" data-mf="-1">− 1 min</button><button class="trade" data-mf="1">+ 1 min</button></div>' : '') +   /* it.fine: a row of 1-minute steps (time to the minute, Level 3) */
         '<div class="tset"><b>' + (it.names ? it.names[1] : 'Hour hand') + '</b><button class="trade" data-hv="-1">− 1 hour</button><button class="trade" data-hv="1">+ 1 hour</button></div>' +
         '<div style="text-align:right;margin-top:12px"><button class="trade" id="tck" style="font-size:22px;padding:12px 26px">Check</button></div></div></div>');
       var drawC = function () { $('#ck').innerHTML = PV.clock(ch, cm, { ring: !quiet && !it.noRing }); };
-      $$('[data-mv]').forEach(function (b) { b.onclick = function () { cm += +b.dataset.mv; if (cm >= 60) { cm -= 60; ch = ch % 12 + 1; } if (cm < 0) { cm += 60; ch = ch === 1 ? 12 : ch - 1; } STAGE.tone([[600, .03, .05, 'sine']]); drawC(); }; });
+      $$('[data-mv],[data-mf]').forEach(function (b) { b.onclick = function () { cm += +(b.dataset.mv || b.dataset.mf); if (cm >= 60) { cm -= 60; ch = ch % 12 + 1; } if (cm < 0) { cm += 60; ch = ch === 1 ? 12 : ch - 1; } STAGE.tone([[600, .03, .05, 'sine']]); drawC(); }; });
       $$('[data-hv]').forEach(function (b) { b.onclick = function () { ch = ((ch - 1 + +b.dataset.hv + 12) % 12) + 1; STAGE.tone([[450, .04, .06, 'sine']]); drawC(); }; });
       $('#tck').onclick = function () { finish(ch === it.h && cm === it.m, PV.tstr(ch, cm), $('#tck'), it.why || ('The clock shows ' + PV.tstr(ch, cm) + '. We need ' + PV.tstr(it.h, it.m) + '.')); };
       drawC(); return;
