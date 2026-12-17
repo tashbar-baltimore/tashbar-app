@@ -22,6 +22,8 @@ function pace(dt, size){ const S=SH; S.acc=(S.acc||0)+dt; S.n=(S.n||0)+1; if(S.a
 function cleanup(scene){ const keep=new Set([...TEXC.values()].map(e=>e.t)), T=new Set();
   scene.traverse(o=>{ if(o.geometry) o.geometry.dispose(); [].concat(o.material||[]).forEach(m=>{ for(const k in m){ const v=m[k]; if(v&&v.isTexture) T.add(v); } m.dispose(); }); });
   T.forEach(t=>{ if(!keep.has(t)) t.dispose(); }); }
+// the lesson rooms (room.js, seat ROOMS-STAGE) share the same renderer, pacing and picture cache
+export const kit = {shared, attach, pace, cleanup, TEXC};
 // a walker's frame is chosen by the plane's own texture coordinates: one copy of each sheet on the graphics card, never re-sent
 function frameUV(m, nf, f, flip){ const k=nf*100+f*2+(flip<0?1:0); if(m.userData.fk===k) return; m.userData.fk=k;
   const uv=m.geometry.attributes.uv, a=(flip<0?f+1:f)/nf, b=(flip<0?f:f+1)/nf; uv.setX(0,a); uv.setX(1,b); uv.setX(2,a); uv.setX(3,b); uv.needsUpdate=true; }

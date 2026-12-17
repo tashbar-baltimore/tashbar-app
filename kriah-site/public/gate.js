@@ -43,7 +43,8 @@ let W3=null, W3P=null;
 const world3 = () => W3P || (W3P = (async () => { try{
   if(still() || /[?&]flat\b/.test(location.search)) return null;
   const c=document.createElement('canvas'); if(!(c.getContext('webgl2')||c.getContext('webgl'))) return null;
-  const [T, M] = await Promise.all([import('./lib/three.module.min.js'), import('./world.js')]); return {T, M};
+  const [T, M] = await Promise.all([import('./lib/three.module.min.js'), import('./world.js')]);
+  const Rm = await import('./room.js').catch(e => (console.warn('rooms off:', e && e.message), null)); return {T, M, Rm};   // the lesson rooms (room.js, seat ROOMS-STAGE)
 } catch(e){ console.warn('3D walk off:', e && e.message); return null; } })());
 async function mount3(K, at, label){
   if(W3 && host && host.dataset.w3) return {front: host.querySelector('.kkfront'), reuse:true};
@@ -326,7 +327,8 @@ async function land3(o, K){
   else { host=document.createElement('div'); host.className='kkstage'; document.body.appendChild(host); document.body.classList.add('inkk'); }
   if(W3){ W3.stop(); W3=null; } if(run) run.stop(); Object.keys(host.dataset).forEach(k => delete host.dataset[k]);
   const pre=document.createElement('canvas'); pre.className='kk3d';
-  const L = K.M.createLand(K.T, pre, {pic:o.pic, indoor:INDOOR.test(o.pic), art:'art/', onStep:()=>snd('step'), debug:/[?&]debug\b/.test(location.search)});
+  const dbg=/[?&]debug\b/.test(location.search), L = (o.room && K.Rm && (() => { try{ return K.Rm.createRoom(K.T, pre, Object.assign({art:'art/', debug:dbg}, o.room)); } catch(e){ console.warn('room off:', e && e.message); return null; } })())   // a lesson: indoors, in this land's room (room.js); the walk if it cannot be built
+    || K.M.createLand(K.T, pre, {pic:o.pic, indoor:INDOOR.test(o.pic), art:'art/', onStep:()=>snd('step'), debug:dbg});
   await Promise.all([L.ready, load(GEN.map(A).concat([A(TALK)]))]); if(!host){ L.stop(); return null; }
   host.setAttribute('role','dialog'); host.setAttribute('aria-label', o.label);
   host.innerHTML = `<div class="kkbox w3"><div class="kkscene"></div></div><canvas class="kkfx" aria-hidden="true"></canvas><div class="kkfront"></div><div class="kkveil start ${o.from||(wentIn?'warm':'white')}"></div>
@@ -338,7 +340,7 @@ async function land3(o, K){
   after(1400, () => host.querySelectorAll('.kkveil').forEach(v=>v.remove()));
   const front=host.querySelector('.kkfront'), sc=host.querySelector('.kkscene');
   const G = guide(front, o.pose==null?1:o.pose, o.line, 'land');
-  return {front, sc, R, G, host, tap, center, still, after, step:k=>{ if(W3===L) L.step(k); }};
+  return {front, sc, R, G, host, tap, center, still, after, step:k=>{ if(W3===L) L.step(k); }, room: L.stand ? L : null};
 }
 async function land(o){
   const K = await world3(); if(K && K.M.createLand){ const r = await land3(o, K); if(r) return r; }
