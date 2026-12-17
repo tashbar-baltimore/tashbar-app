@@ -73,3 +73,4 @@
 - Rules read at d77c8c69e.
 - 13:55 audit 333 -> 339: MATH-L7-B (math-l7-b-rev3.json, Pass) was never re-audited; g4-39's Pass (grammar-g4-h-fix3.json) was not read because it gives scores at the top ("scores": {"g4-39": {...}}). audit.py now reads that form (bare g<N>-<n> keys mean grammar/). Re-ran the six pages: 6 OK, 0 fails at 1366.
 - Left: g2-words ws27-29 wait on 1L fixing BLEND's WS-G2-D-FIX notes (one wrong answer in ws27).
+- 14:45 SW-GDIR-4 reviewed (`switch-yard-gdir-4.json`): step Pass, 0 wrong; game Needs work (3,3,3,3,3,3,4,4,4,3). Scorecard section and GREAT-GAMES row written. Play script: scratchpad sw/play.js (RUNS=1366:S2,390:S4 MISS=1; handles cut and lever turns). Next: fill the queue row result once `node v2/tests/switch-yard.js` finishes (takes >10 min here), then YARD-ART, then DASH-GDIR-1-FIX (unclaimed at 14:00).
