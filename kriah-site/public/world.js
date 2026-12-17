@@ -124,6 +124,48 @@ export function createWorld(THREE, canvas, opts){
   const doorW = {}; for(const [k,[l,t,w,h]] of Object.entries(DOORS)){
     const x0=(l/100*1100-550)/CPX, x1=((l+w)/100*1100-550)/CPX, yT=(455-t/100*619)/CPX, yB=Math.max(0,(455-(t+h)/100*619)/CPX);
     doorW[k] = {x0, x1, yT, yB, x:(x0+x1)/2, z:CZ+.05}; }
+  /* REAL DOORS (WORLD-PLAN 1.2; FEEL.md E1): every painted door is cut out of the palace front and hung on hinges, so it swings
+     inward and warm light spills out. Until the door-leaf pictures of KRIAH-ROOMS-2 come, each leaf is the painted door itself
+     (the same pixels: nothing looks different until it moves). DOOR: [left, right, arch top, where the arch meets the sides, foot]
+     in pixels of the 1100 x 619 picture, measured on kk2-court-back. */
+  const DOOR = {read:[460,640,105,180,354], garden:[58,133,282,320,432], library:[206,269,301,337,432], treasury:[840,900,301,334,432], map:[976,1052,282,322,436]};
+  const PX = (px,py) => [(px-550)/CPX, (455-py)/CPX];
+  const archPath = (x, [l,r,top,sh,foot], g) => { const cx=(l+r)/2, rx=(r-l)/2-g, ry=sh-top-g; x.beginPath(); x.moveTo(l+g,foot); x.lineTo(l+g,sh);
+    x.ellipse(cx, sh, rx, ry, 0, Math.PI, 2*Math.PI); x.lineTo(r-g,foot); x.closePath(); };
+  const maskT = inside => { const c=document.createElement('canvas'); c.width=1100; c.height=455; const x=c.getContext('2d');
+    x.fillStyle=inside?'#000':'#fff'; x.fillRect(0,0,1100,455); x.fillStyle=inside?'#fff':'#000';
+    for(const k in DOOR){ archPath(x, DOOR[k], inside?0:1.5); x.fill(); } const t=new THREE.CanvasTexture(c); return t; };
+  front.material.alphaMap = maskT(false); front.material.needsUpdate = true;          // holes where the doors are
+  const leafMask = maskT(true);
+  const glowT = (a, b) => { const c=document.createElement('canvas'); c.width=c.height=128; const x=c.getContext('2d'), g=x.createRadialGradient(64,64,0,64,64,64);
+    g.addColorStop(0,a); g.addColorStop(1,b); x.fillStyle=g; x.fillRect(0,0,128,128); return new THREE.CanvasTexture(c); };
+  const warmT = glowT('rgba(255,247,220,1)','rgba(255,170,60,0)'), innerT = (() => { const c=document.createElement('canvas'); c.width=64; c.height=256; const x=c.getContext('2d'), g=x.createLinearGradient(0,0,0,256);
+    g.addColorStop(0,'#6e3a10'); g.addColorStop(.5,'#d98f32'); g.addColorStop(1,'#ffe3a0'); x.fillStyle=g; x.fillRect(0,0,64,256); return new THREE.CanvasTexture(c); })();
+  const doors = {};
+  for(const k in DOOR){ const [l,r,top,sh,foot]=DOOR[k], [x0,yT]=PX(l,top), [x1,yB]=PX(r,foot), w=x1-x0, h=yT-yB, half=w/2, D={k, a:0, to:0, x0, x1, yT, yB, w, h};
+    // the warm room beyond: a bright light deep inside, and the doorway's own glow
+    const inner = new THREE.Mesh(new THREE.BoxGeometry(w*1.4, h*1.1, 3.4), new THREE.MeshBasicMaterial({map:innerT, toneMapped:false, fog:false, side:THREE.BackSide}));
+    inner.position.set((x0+x1)/2, yB+h*.55-.02, CZ-1.72); scene.add(inner);
+    const hot = new THREE.Mesh(new THREE.PlaneGeometry(w*1.6, h*1.3), new THREE.MeshBasicMaterial({map:warmT, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, toneMapped:false, fog:false, opacity:0}));
+    hot.position.set((x0+x1)/2, yB+h*.45, CZ-1.2); scene.add(hot);
+    // the wall's thickness at the sides of the opening
+    { const jh=PX(0,sh)[1]-yB; [x0, x1].forEach(xx => { const j=new THREE.Mesh(new THREE.PlaneGeometry(.5, jh), new THREE.MeshBasicMaterial({color:0xE9DCC4, toneMapped:false, side:THREE.DoubleSide}));
+      j.rotation.y=Math.PI/2; j.position.set(xx, yB+jh/2, CZ-.25); scene.add(j); }); }
+    // light on the floor in front, when it opens
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(w*2.4, w*2.2), new THREE.MeshBasicMaterial({map:warmT, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, toneMapped:false, opacity:0}));
+    pool.rotation.x=-Math.PI/2; pool.position.set((x0+x1)/2, .03, CZ+w*.9); scene.add(pool);
+    // the two leaves, each turning on its hinge at the outer edge; texture coordinates pick the painted door out of the palace picture
+    D.leaves = [-1,1].map(side => { const g=new THREE.Group(); g.position.set(side<0?x0:x1, yB, CZ+.01); scene.add(g);
+      const geo=new THREE.PlaneGeometry(half, h), u0=(side<0?l:(l+r)/2)/1100, u1=(side<0?(l+r)/2:r)/1100, v0=(455-foot)/455, v1=(455-top)/455, uv=geo.attributes.uv;
+      uv.setXY(0,u0,v1); uv.setXY(1,u1,v1); uv.setXY(2,u0,v0); uv.setXY(3,u1,v0); uv.needsUpdate=true;
+      const m=new THREE.Mesh(geo, new THREE.MeshBasicMaterial({map:front.material.map, alphaMap:leafMask, transparent:true, alphaTest:.3, toneMapped:false, side:THREE.DoubleSide}));
+      m.position.set(-side*half/2, h/2, 0); g.add(m); g.userData.side=side; return g; });
+    Object.assign(D, {hot, pool}); doors[k]=D; }
+  function doorsFrame(dt){ for(const k in doors){ const D=doors[k]; if(D.a===D.to) continue;
+      const opening = D.to>D.a; D.a += Math.sign(D.to-D.a)*Math.min(Math.abs(D.to-D.a), dt/(opening?1.15:.9)); const e=opening ? 1-Math.pow(1-D.a,3) : D.a*D.a*(3-2*D.a);
+      D.leaves.forEach(g => { g.rotation.y = g.userData.side<0 ? e*1.62 : -e*1.62; }); D.hot.material.opacity=e*.6; D.pool.material.opacity=e*.6;
+      if(D.a===D.to && D.done){ const f=D.done; D.done=null; f(); } } }
+  function swing(k, open, done){ const D=doors[k]; if(!D) return done&&done(); D.to=open?1:0; D.done=done||null; if(opts.onDoor) opts.onDoor(open); }
   const fountain = prop('kk2-court-fountain', 0, CZ/2-1, 2.3, 1100/688, {fixed:true});
   // water: drops of light leap from the fountain's top and fall
   const dropG = new THREE.BufferGeometry(), DN=lite?120:260, dp=new Float32Array(DN*3), dv=new Float32Array(DN*3);
@@ -136,7 +178,7 @@ export function createWorld(THREE, canvas, opts){
 
   /* ---------- people: boys, fathers and a rebbe walking up the road, through the gate, across the courtyard and to the doors ---------- */
   const SHEET = castSheets(tex, slices);
-  const people = []; if(opts.debug) window.__kkw = {people, cam, THREE, get SHEET(){ return SHEET; }};
+  const people = []; if(opts.debug) window.__kkw = {people, cam, THREE, doors, swing, get SHEET(){ return SHEET; }};
   function person(kind, path, o){ o=o||{}; const b=castBody(THREE, SHEET, kind, (o.scale||1)*(.94+Math.random()*.12)), m=b.m; scene.add(m);
     const sh=shadow(0,0,b.h*.5);
     const P=Object.assign(b, {kind, sh, path:path.map(p=>new THREE.Vector3(p[0],0,p[1])), i:1, dist:Math.random()*3, speed:(o.speed||1.25)*(.9+Math.random()*.2), wait:o.wait||null, fade:o.fade!==false, a:0, gone:false, stand:!!o.stand, t:Math.random()*10, near:o.near});
@@ -169,6 +211,9 @@ export function createWorld(THREE, canvas, opts){
   const C = {pos:new THREE.Vector3(0,EYE,mode==='road'?30:-5), look:new THREE.Vector3(0,3.2,mode==='road'?0:CZ), tw:null, walking:0, dist:0, sway:0};
   if(mode==='court'){ C.pos.z=-1.5; }
   const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+  // one eased move along a smooth path (no stop half-way, no cut): pts [[x,y,z],...]; look: a point, or {yaw:[from,to], y} to turn smoothly; at: [[k, fn]] fired once on the way
+  function glide(pts, look, ms, done, at){ const curve=new THREE.CatmullRomCurve3([C.pos.clone(), ...pts.map(q=>new THREE.Vector3(q[0],q[1],q[2]))], false, 'centripetal');
+    C.tw={curve, la:C.look.clone(), lb:look.yaw?null:new THREE.Vector3(...look), yaw:look.yaw||null, ly:look.y, t0:performance.now(), ms, done, at:(at||[]).slice()}; }
   function walkTo(p, look, ms, done){ C.tw={a:C.pos.clone(), b:new THREE.Vector3(p[0],EYE,p[1]), la:C.look.clone(), lb:new THREE.Vector3(...look), t0:performance.now(), ms, done}; }
   const ptr={x:0,y:0,tx:0,ty:0}; const move=e=>{ ptr.tx=(e.clientX/innerWidth-.5)*2; ptr.ty=(e.clientY/innerHeight-.5)*2; }; addEventListener('pointermove', move);
   function size(){ const w=innerWidth, h=innerHeight; R3.setSize(w,h,false); cam.aspect=w/h;
@@ -179,7 +224,10 @@ export function createWorld(THREE, canvas, opts){
   let on=true, raf=0, last=performance.now(); const v=new THREE.Vector3(), tmp=new THREE.Vector3();
   function frame(t){ if(!on) return; raf=requestAnimationFrame(frame); const dt=Math.min(.05,(t-last)/1000); last=t; pace(dt, size);
     // camera
-    if(C.tw){ const k=Math.min(1,(t-C.tw.t0)/C.tw.ms), e=ease(k), before=C.pos.clone(); C.pos.lerpVectors(C.tw.a, C.tw.b, e); C.look.lerpVectors(C.tw.la, C.tw.lb, e); C.dist+=C.pos.distanceTo(before); C.walking=Math.min(1,C.walking+dt*3);
+    if(C.tw){ const k=Math.max(0,Math.min(1,(t-C.tw.t0)/C.tw.ms)), e=ease(k), before=C.pos.clone(), T=C.tw;
+      if(T.curve){ C.pos.copy(T.curve.getPointAt(e)); if(T.yaw){ const y=T.yaw[0]+(T.yaw[1]-T.yaw[0])*e; C.look.set(C.pos.x+Math.sin(y)*20, T.ly, C.pos.z+Math.cos(y)*20); } else C.look.lerpVectors(T.la, T.lb, Math.min(1,e*1.3));
+        while(T.at.length && k>=T.at[0][0]) T.at.shift()[1](); }
+      else { C.pos.lerpVectors(T.a, T.b, e); C.look.lerpVectors(T.la, T.lb, e); } C.dist+=C.pos.distanceTo(before); C.walking=Math.min(1,C.walking+dt*3);
       if(k>=1){ const d=C.tw.done; C.tw=null; if(d) d(); } }
     else C.walking=Math.max(0,C.walking-dt*2.5);
     { const st=Math.floor(C.dist/0.72); if(st!==C.step){ C.step=st; if(C.walking>.5 && opts.onStep) opts.onStep(); } }   // a footstep each step
@@ -189,6 +237,7 @@ export function createWorld(THREE, canvas, opts){
     // the gate's leaves swing in
     if(gateK!==gateTo){ gateK+=Math.sign(gateTo-gateK)*Math.min(Math.abs(gateTo-gateK), dt/2.1); }
     const g=ease(gateK); leafL.rotation.y=g*1.75; leafR.rotation.y=-g*1.75; glow.intensity=g*6;
+    doorsFrame(dt);
     // painted pieces turn to face him
     for(const m of turners){ m.rotation.y=Math.atan2(cam.position.x-m.position.x, cam.position.z-m.position.z)*.6; }
     // water
@@ -229,14 +278,20 @@ export function createWorld(THREE, canvas, opts){
   return {canvas: cv,
     ready: Promise.race([Promise.all(waits), new Promise(r=>setTimeout(r,6000))]),
     // he walks up the road to the gate
-    approach(done){ C.pos.set(0,EYE,30); C.look.set(0,3.4,0); walkTo([0,11.5],[0,3.9,0], 6200, done); },
+    approach(done){ const tall=innerWidth<innerHeight; C.pos.set(0,EYE,30); C.look.set(0,3.4,0); walkTo([0,tall?8.2:11.5],[0,tall?5.2:3.9,0], 6200, done); },   // a phone held upright comes closer and looks up: the gate fills the screen, not the sky (FEEL E6)
     // the gate opens; then he walks through into the courtyard
     open(){ gateTo=1; },
     through(done){ walkTo([0,-1.5],[0,3.6,CZ], 4800, () => { mode='court'; if(done) done(); }); },
     court(){ mode='court'; gateTo=1; gateK=1; C.pos.set(0,EYE,-1.5); C.look.set(0,3.6,CZ); },
     // he walks up to a door
-    toDoor(k, done){ const d=doorW[k]; if(!d) return done&&done(); const side=d.x<0?-1:1, look=[d.x,(d.yT+d.yB)/2,CZ];   // round the fountain, then up to the door
-      walkTo([side*4.2, CZ/2-1], look, 1200, () => walkTo([d.x*.92, CZ+5.2], look, 1300, done)); },
+    // he walks up to a door; it swings open as he comes; he glides through it into the warm light (one move). onIn() when he is through
+    toDoor(k, done){ const d=doorW[k], D=doors[k]; if(!d||!D) return done&&done(); for(const o in doors) if(o!==k && doors[o].to) swing(o, false); const side=k==='read'?(Math.random()<.5?-1:1):d.x<0?-1:1, yIn=D.yB+EYE;
+      glide([[side*4.2, EYE, CZ/2-1], [d.x*.9, EYE, CZ+6.5], [d.x, yIn, CZ+1.1], [d.x, yIn, CZ-2.6]], [d.x, yIn+.3, CZ-9], 3600, null, [[.48, () => swing(k, true)], [.84, () => done && done()]]); },
+    // back out of a door into the courtyard: he starts in the open doorway, walks out into the light and turns to the palace; the door closes behind him
+    fromDoor(k, done){ const D=doors[k]; if(!D) return this.court();
+      mode='court'; gateTo=1; gateK=1; const x=(D.x0+D.x1)/2, yIn=D.yB+EYE; D.a=.999; D.to=1;
+      C.pos.set(x, yIn, CZ-1.6); C.look.set(x, EYE, 20); const s=x<0?1:x>0?-1:(Math.random()<.5?-1:1);
+      glide([[x, yIn, CZ+1.2], [x*.7+s*2.5, EYE, CZ+8], [0, EYE, -1.5]], {yaw:[0, Math.PI*s], y:3.0}, 3400, done, [[.42, () => swing(k, false)]]); },
     doorRect, gateRect, jewelAt,
     stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); cleanup(scene); }
   };

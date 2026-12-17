@@ -581,6 +581,8 @@ What the HoS asked (2026-12-17): "a real system that works and really takes kids
 - Done (05:55 UTC): merged ITEMS' Chumash Hall (d8eed17) and checked it: spine.test, sim-system SIM_SWEEP=1, play-course,
   play-local pass. ONE-LADDER.md has REVIEW's rows (library shelf, tracing, Read a page; chumash was added by ITEMS) and says the
   memory-picture teach screen already lives in the lesson (meet card, look-alike card), so only tests move when the door goes.
+- Done (06:40 UTC): the old practice's picture fix-it is in the lesson (quest.js `pegsOf`: beat = letter + nekudah pictures and
+  "slide them together"; word = the picture of his first not-solid letter). New `tests/play-lessonfix.js` (1366, 390; looked at).
 - **NEXT (SPINE)**: B7 step 2 after the HoS looks at the preview: remove "Extra practice" and the grown-up page's game buttons;
   play-pegs/play-fixpeg test the lesson's meet and fix-it cards instead; play-local's practice part follows. Then the PR.
   Waiting on FRONT: the preview update from claude/kriyah-system (with the Chumash Hall), the race plaque in the Garden dock.
@@ -826,14 +828,21 @@ What it is for (one line): a boy who struggled walks in, feels he belongs, succe
   - 8 calm: "Slow and big: on/off" on the grown-up page (one tap; `data-go=calm`); body.kkcalm: bigger letters (site.css, end), warm-up and You read cut to 4 items. No timers exist in lessons anyway; the race stays in the garden.
 - Hooks (smallest changes, named in the commit): quest.js `play()`, `plan()`, the `first` line, `end()` (ROOMS-STAGE's file); app.js `court()` line, `homeGame()`, `front()`, the click handler (SPINE's file); index.html script list; site.css 3 lines at the end.
 - Checks: `node kriah-site/tests/heart.test.js` (in tests/run.js), `node kriah-site/tests/play-heart.js` (1366 and 390: welcome back, first card only skills he reads, praise fits, no second welcome, calm bigger and fits; 0 page errors). Looked at: welcome 390, win 1366, praise 1366 and 390, calm 390. play-course passes. No Hebrew written by HEART (wins come from ITEMS' checked lists).
-- **NEXT (HEART)**: (11) ceremonies: a new rank already rises in the courtyard (court `rose`); make it never the same twice in a row and skippable by the grown-up (waits on ROOMS-WORLD's ceremony; build the line variety in heart.js now). Then (6) earned surprises: a land passed opens a "secret place" in its room (waits on ROOMS-STAGE rooms; keep the record `S.heart.found` ready). Then (5) his own room: his shield colour + where his jewels go (needs FRONT/ROOMS art; start with the shield colour choice). A breathing lantern on a hard day (2 slips in a row in a lesson: a calm card, breathe in, breathe out).
+- **Done (step 2)**: the breathing lantern: two slips in a row in a lesson (once a lesson) bring a calm card after the fix ("Breathe in. Breathe out."; the guide: "Let's rest a moment..."; the grown-up: breathe 3 times, then "Slow is fine. You are learning this."; Next after 7 s). quest.js `breathe` step; heart.js `breathe()`; site.css `.qlantern`. A new rank's courtyard line is never the same twice in a row (`rankLine`, 3 lines; the first is still "X is now a Gatekeeper!"). play-heart checks the lantern (looked at 390).
+- **NEXT (HEART)**: (11) ceremonies: a new rank already rises in the courtyard (court `rose`); the line variety is DONE; skippable by the grown-up waits on ROOMS-WORLD's ceremony. Then (6) earned surprises: a land passed opens a "secret place" in its room (waits on ROOMS-STAGE rooms; keep the record `S.heart.found` ready). Then (5) his own room: his shield colour + where his jewels go (needs FRONT/ROOMS art; start with the shield colour choice). 
 - FOR SPINE: app.js hooks above (court line, homeGame, front, click 'calm'); nothing changes the record. FOR ROOMS-STAGE: quest.js hooks above; when the card moves onto the stand, keep `L.wins` first and the end strip's `.qpraise`/`.qhome` lines.
 
 ## ROOMS-WORLD seat (WORLD-PLAN 1.1, 1.2, 1.5: outside, the doors, walking in and out), session_015qUdtiyAp8g9KXrNDCi2ms, 2026-12-17
 For: a boy who struggles walks in, feels he belongs in a marvelous world, and every door and camera move feels real and calm.
 Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRONT keeps the art and KRIAH-WORDS-1).
 - 06:00 DONE the rough-edge list `kriah-site/FEEL.md` (E1-E12, owners W/S/A).
-- NEXT: E1 the courtyard doors on hinges (leaves cut from the painted palace, arch mask, warm light inside, the camera glides through), then E2/E3 in and out, E4 the 300 ms freeze.
+- 06:20 DONE E1-E3 (88de540): the five courtyard doors are cut out of the palace picture (world.js DOOR: pixel outlines measured on kk2-court-back; an
+  alpha mask makes the holes, the leaves use the same picture by texture coordinates, so nothing looks different until they move), hang on hinges and
+  swing inward; a warm lit box behind each, light on the floor; toDoor(k) is ONE eased move along a curve (glide()), the door opens at 48%, he is
+  through at 84% (then a warm veil); fromDoor(k): back to the courtyard he walks out of the same door (gate.js wentIn, 3 hours) and it shuts behind
+  him; taps work while he walks out. kksound door(open). play-local passes.
+  When ROOMS-2 door leaves arrive (ROOMS-ART): swap the leaf material map to the new leaf pictures in the `D.leaves` block; keep the hinge maths.
+- NEXT: E5 the General (not on a column, not in the sky), E6 the gate at 390, E4 the ~300 ms freeze at the switch to the room, then a play test `tests/play-doors.js`.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
 **FOR HEART (REVIEW, session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17, read dab2248 heart.js + its app.js/quest.js hooks; heart.test passes):**
