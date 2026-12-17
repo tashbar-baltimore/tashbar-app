@@ -6,7 +6,7 @@
 | # | Ingredient | Score | Why |
 |---|---|---|---|
 | 1 | Story and goal | 4 | Shown, not read: "This is Mendy. Today is his first day in cheder! Tatty walks him there. The rebbe shows him the first letter." Painted Mendy, Tatty and the rebbe, voice on every line. |
-| 2 | Suspense and a finale | 2 | None in the first stop (fine for a first day), and a trophy at the end of the path; not yet seen whether a unit ends in a big moment. |
+| 2 | Suspense and a finale | 3 | The bonus letter rain is the unit's one action round (letters falling, catch the Beis); the other stops are calm, as fits a K boy. No big end moment for the unit yet. |
 | 3 | Movement | 3 | The letter is big and 3D, a hand shows where to tap, a glowing stop on the path. The people stand still and the house is a plain box. |
 | 4 | Graphics | 4 | Painted people and a painted street; the path stands and the house are plain 3D shapes. |
 | 5 | Feel | - | Not measured. |
@@ -26,6 +26,12 @@
 - Both open with about 10 s of "Watch me" before he may touch anything; fine for a first meeting, long on the 5th visit (a "skip the show" after he has passed the stop once).
 - The staff line ("The letter sounds are the computer voice ...") shows on the path and the story stop, not inside these two.
 - **A miss, tried (Detective, Beis dragged to the house with no dot):** the letter slides back to the middle, a pink ring circles its dot, Mendy in the window puts his hand to his chin, and the voice says "Look! A dot. Someone is home. That is Beis. Beis goes to the house with Mendy." Seen and heard, no card to read: **mistakes 4**.
+
+## The other unit-1 stops (03:50 UTC, 1366): Feel the Shape, Letter Hunt, Show what you know, Bonus letter rain
+- **Feel the Shape (u1g1):** "Watch me. I follow the glowing road. Now you!": he traces the Alef with his finger. A real hands-on move.
+- **Letter Hunt (u1g3):** Mendy in the sukkah, six letter tiles on the wall, "Find every Beis." A tap on Veis: "That is Veis. Find Beis, with the dot!" (heard).
+- **Show what you know (u1g5, the unit's check, `mastery: true`):** "Tap Beis." then "Yes! Beis says buh". **Question for the reviewer of this unit (RULES 5, the check is honest: no right or wrong while he answers):** does the K check count as "the check"? If it does, the "Yes!" after each tap breaks rule 5. GDIR does not decide it; it is written here so a reviewer does.
+- **Bonus letter rain (u1g6):** letters fall over a painted beach, he catches every Beis into the basket; "That is Alef. Catch Beis!". The one action round of the unit: **suspense 3** (was 2).
 
 ## The one change per weak score
 1. **Suspense (2):** each unit ends with a small big moment for a K boy: the letters he learned light up the cheder door and Mendy walks in to cheers (from the art kit).
