@@ -6,8 +6,8 @@
    Left out on purpose: words that are prepositions only with a noun after them (inside, outside, up, down) are never asked alone;
    to before a verb (to see); before and after joining two sentences (after we ate). Every sentence he taps in has no
    other preposition than the ones he must find (no of, to, at, for, with, from), so "tap the 2" is always exactly 2.
-   Builds: the phrase is given in brackets; the decoy tile is a wrong form of its noun (radiators), never another preposition,
-   so a second right sentence cannot be built. A phrase that can move to the front has that order in alt.
+   Builds (GRAM-G4-G review): the brackets give the meaning (where? at the back of the radiator), never the phrase, and the decoy
+   tile is a preposition that the meaning rules out (under), so he chooses the preposition by meaning. A phrase that can move to the front has that order in alt.
    Builds on: Level 4, Lesson 32: one no-word.
    Engine: gr-unit.js. Story: Book B1, The Missing Esrog (Dovid slides a ruler behind the radiator). */
 var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who;
@@ -67,21 +67,21 @@ GRU({
     P('Which word shows when?', '<b>We went home after recess.</b>', ['home', 'after', 'went'], 1, '<b>After</b> shows when.')
   ],
   L3: [
-    B('The box sat on the desk.', AP, 'Where: <b>on the desk</b>.', ['desks'], { show: S('The box sat ___. (on the desk)') }),
-    B('Dovid looked behind the radiator.', AP, 'Where: <b>behind the radiator</b>.', ['radiators'], { show: S('Dovid looked ___. (behind the radiator)') }),
-    B('We ate lunch after recess.', AP, 'When: <b>after recess</b>.', ['lunches'], { show: S('We ate lunch ___. (after recess)'), alt: ['After recess we ate lunch.'] }),
-    B('The leaves were on the stairs.', AP, 'Where: <b>on the stairs</b>.', ['stair'], { show: S('The leaves were ___. (on the stairs)') }),
-    B('Avrumi sat near the window.', AP, 'Where: <b>near the window</b>.', ['windows'], { show: S('Avrumi sat ___. (near the window)') }),
-    B('We met in the hall before lunch.', 'Build it. Add both phrases.', 'Where: <b>in the hall</b>. When: <b>before lunch</b>.', ['halls'], { show: S('We met ___ ___. (in the hall) (before lunch)'), alt: ['Before lunch we met in the hall.', 'We met before lunch in the hall.'] })
+    B('The box sat on the desk.', AP, 'Where: <b>on the desk</b>.', ['under'], { show: S('The box sat ___. (where? on top of the desk)') }),
+    B('Dovid looked behind the radiator.', AP, 'Where: <b>behind the radiator</b>.', ['under'], { show: S('Dovid looked ___. (where? at the back of the radiator)') }),
+    B('We ate lunch after recess.', AP, 'When: <b>after recess</b>.', ['before'], { show: S('We ate lunch ___. (when? once recess was over)'), alt: ['After recess we ate lunch.'] }),
+    B('The leaves were on the stairs.', AP, 'Where: <b>on the stairs</b>.', ['under'], { show: S('The leaves were ___. (where? lying on the steps)') }),
+    B('Avrumi sat near the window.', AP, 'Where: <b>near the window</b>.', ['behind'], { show: S('Avrumi sat ___. (where? close to the window)') }),
+    B('We met in the hall before lunch.', 'Build it. Add both phrases.', 'Where: <b>in the hall</b>. When: <b>before lunch</b>.', ['after'], { show: S('We met ___ ___. (where? inside the hall) (when? earlier than lunch)'), alt: ['Before lunch we met in the hall.', 'We met before lunch in the hall.'] })
   ],
   big: { label: 'The clue trail', pic: '/pics/core-c45-b1-ch7.webp', alt: 'The boys look at Avrumi\'s drawing of an esrog with one dark dot',
     lines: ['<b>Nosson\'s clue trail:</b>', 'The esrog was in the silver box. After recess the box was empty. Leaves were on the stairs. A paper was behind the radiator.'],
     steps: [
       T('The esrog was in the silver box. After recess the box was empty. Leaves were on the stairs. A paper was behind the radiator.', ['in', 'After', 'on', 'behind'], 'Tap the 4 prepositions.', 'Where: <b>in, on, behind</b>. When: <b>After</b>.', { pay: 'All four!' }),
-      B('A tiny bag was under the desk.', 'Add a clue. Where was the bag?', 'Where: <b>under the desk</b>.', ['desks'], { to: '*', show: S('A tiny bag was ___. (under the desk)') }),
-      B('The dot was near the stem.', 'Add a clue. Where was the dot?', 'Where: <b>near the stem</b>.', ['stems'], { to: '*', show: S('The dot was ___. (near the stem)') }),
-      B('The boys waited near the office.', 'Add a clue. Where did they wait?', 'Where: <b>near the office</b>.', ['offices'], { to: '*', show: S('The boys waited ___. (near the office)') }),
-      B('After lunch we walked into the office.', 'Add the last clue. Use both phrases.', 'When: <b>after lunch</b>. Where: <b>into the office</b>.', ['offices'], { to: '*', alt: ['We walked into the office after lunch.'], show: S('___ we walked ___. (after lunch) (into the office)') })
+      B('A tiny bag was under the desk.', 'Add a clue. Where was the bag?', 'Where: <b>under the desk</b>.', ['on'], { to: '*', show: S('A tiny bag was ___. (where? below the desk)') }),
+      B('The dot was near the stem.', 'Add a clue. Where was the dot?', 'Where: <b>near the stem</b>.', ['behind'], { to: '*', show: S('The dot was ___. (where? close to the stem)') }),
+      B('The boys waited near the office.', 'Add a clue. Where did they wait?', 'Where: <b>near the office</b>.', ['in'], { to: '*', show: S('The boys waited ___. (where? close to the office)') }),
+      B('After lunch we walked into the office.', 'Add the last clue. Use both phrases.', 'When: <b>after lunch</b>. Where: <b>into the office</b>.', ['before'], { to: '*', alt: ['We walked into the office after lunch.'], show: S('___ we walked ___. (when? once lunch was over) (where? inside the office)') })
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>Dovid found a paper the radiator behind.</b>',
     opts: ['The preposition goes first: behind the radiator.', 'Take out the word paper.', 'Nothing is wrong with it.'], right: 0,
@@ -97,14 +97,14 @@ GRU({
     T('The note was in the box behind the door.', ['in', 'behind'], TP, '<b>In</b> and <b>behind</b> show where.'),
     P(PH, '<b>Binyamin sat near the window.</b>', ['near the window', 'near the', 'Binyamin sat near the'], 0, 'From the preposition to its noun: <b>near the window</b>.'),
     P('Which word shows when?', '<b>We played ball after supper.</b>', ['played', 'after', 'ball'], 1, '<b>After</b> shows when.'),
-    B('The ruler was behind the radiator.', AP, 'Where: <b>behind the radiator</b>.', ['radiators'], { show: S('The ruler was ___. (behind the radiator)') }),
+    B('The ruler was behind the radiator.', AP, 'Where: <b>behind the radiator</b>.', ['on'], { show: S('The ruler was ___. (where? at the back of the radiator)') }),
     W('Who is right?', '<b>Yehuda walked across the hall.</b> Which is the whole phrase?', ['Yehuda', 'across the'], ['Dovid', 'across the hall'], 1, 'To its noun: <b>across the hall</b>.', { c: ['Avrumi', 'walked across'] }),
     P(PR, '<b>Avrumi waited before Mincha.</b>', ['waited', 'before', 'Mincha'], 1, '<b>Before</b> shows when.'),
     T('Before recess the esrog was on the desk.', ['Before', 'on'], TP, '<b>Before</b>: when. <b>On</b>: where.'),
-    B('Dovid hid behind the door.', AP, 'Where: <b>behind the door</b>.', ['doors'], { show: S('Dovid hid ___. (behind the door)') }),
+    B('Dovid hid behind the door.', AP, 'Where: <b>behind the door</b>.', ['under'], { show: S('Dovid hid ___. (where? at the back of the door)') }),
     P(PH, '<b>The drawing was in Avrumi\'s notebook.</b>', ['in Avrumi\'s notebook', 'in Avrumi\'s', 'the drawing was in Avrumi\'s'], 0, 'From the preposition to its noun: <b>in Avrumi\'s notebook</b>.'),
     P('Which word shows where?', '<b>The boys sat around the table.</b>', ['sat', 'around', 'table'], 1, '<b>Around</b> shows where.'),
-    B('After lunch we met in the hall.', 'Build it. Add both phrases.', 'When: <b>after lunch</b>. Where: <b>in the hall</b>.', ['halls'], { show: S('___ we met ___. (after lunch) (in the hall)'), alt: ['We met in the hall after lunch.', 'We met after lunch in the hall.'] })
+    B('After lunch we met in the hall.', 'Build it. Add both phrases.', 'When: <b>after lunch</b>. Where: <b>in the hall</b>.', ['before'], { show: S('___ we met ___. (when? once lunch was over) (where? inside the hall)'), alt: ['We met in the hall after lunch.', 'We met after lunch in the hall.'] })
   ],
   done: { say: 'I can find prepositions!', pic: '/pics/core-c45-b1-ch8.webp', alt: 'The boys bring a notebook, a drawing and a tiny bag to the Rav\'s office',
     made: 'Nosson\'s clue trail', home: 'Tell where three things are in your room.' }
