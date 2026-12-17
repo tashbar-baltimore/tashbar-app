@@ -84,7 +84,7 @@
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
-      { kind: 'area', a: 32, b: 4, n: 128, say: 'Multiply part by part.', show: B('4 × 32'), why: '4 × 30 + 4 × 2 = 120 + 8 = <b>128</b>.' },
+      { kind: 'mcol', a: 32, b: 4, n: 128, say: 'Multiply in columns.', short: '32 × 4', why: '2 × 4 = 8: write 8. 3 × 4 = 12. <b>128</b>.' },
       { kind: 'pad', n: 8, say: 'What is 56 ÷ 7?', show: B('56 ÷ 7 = <span style="color:#e0452b">?</span>'), why: '7 × 8 = 56: <b>8</b>.' },
       { kind: 'col', op: '−', a: 5203, b: 1476, n: 3727, say: 'Subtract in columns.', why: '5,203 − 1,476 = <b>3,727</b>.' },
       { kind: 'pad', n: 90, say: 'What is 3 × 30?', show: B('3 × 30 = <span style="color:#e0452b">?</span>'), why: '3 × 3 = 9. 9 tens = <b>90</b>.' },

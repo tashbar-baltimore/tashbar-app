@@ -102,7 +102,7 @@
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
       { kind: 'ldiv', a: 852, b: 4, n: 213, r: 0, say: 'Divide 852 ÷ 4. Start on the left.', short: '852 ÷ 4', why: '8 ÷ 4 = 2. 5 ÷ 4 = 1, 1 left. 12 ÷ 4 = 3. <b>213</b>.' },
-      { kind: 'area2', a: 46, b: 23, n: 1058, say: 'Multiply 46 × 23 in four parts.', short: '46 × 23', why: '800 + 120 + 120 + 18 = <b>1,058</b>.' },
+      { kind: 'mul2', a: 46, b: 23, n: 1058, say: 'Multiply 46 × 23.', short: '46 × 23', why: 'Row 1: 46 × 3 = 138. Row 2: 46 × 20 = 920. Add: <b>1,058</b>.' },
       { kind: 'pad', n: 480000, max: 7, say: 'What is 600 × 800?', show: Q('600 × 800 = ?'), why: '6 × 8 = 48, then four zeros: <b>480,000</b>.' },
       { kind: 'col', a: 70004, b: 2368, op: '-', n: 67636, say: 'Take away in columns.', short: '70,004 − 2,368', why: 'Trade across the zeros: <b>67,636</b>.' },
       I.mul()   /* today's skill in the mixed review (MISTAKES 7) */

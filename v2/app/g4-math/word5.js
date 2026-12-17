@@ -94,7 +94,7 @@
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
       { kind: 'ldiv', a: 714, b: 7, n: 102, r: 0, say: 'Divide 714 ÷ 7. Start on the left.', short: '714 ÷ 7', why: '7 ÷ 7 = 1. 1 ÷ 7: 0. 14 ÷ 7 = 2. <b>102</b>.' },
-      { kind: 'area2', a: 42, b: 15, n: 630, say: 'Multiply 42 × 15 in four parts.', short: '42 × 15', why: '400 + 20 + 200 + 10 = <b>630</b>.' },
+      { kind: 'mul2', a: 42, b: 15, n: 630, say: 'Multiply 42 × 15.', short: '42 × 15', why: 'Row 1: 42 × 5 = 210. Row 2: 42 × 10 = 420. Add: <b>630</b>.' },
       { kind: 'barq', rows: [['Eli', ['n'], ''], ['Avi', ['n', 'n', 'n'], 27]], op: '÷', a: 27, b: 3, n: 9, say: 'Avi has 27. That is 3 times Eli. Find n.', short: '27 is 3 times n', why: '27 ÷ 3 = <b>9</b>.' },
       { kind: 'pad', n: 600, say: 'What is 4,200 ÷ 7?', show: B('4,200 ÷ 7 = ?'), why: '42 hundreds ÷ 7 = 6 hundreds: <b>600</b>.' },
       I.solve()   /* today's skill in the mixed review (MISTAKES 7) */

@@ -91,7 +91,7 @@
     G4.mixed(sc, [
       { kind: 'ldiv', a: 456, b: 6, n: 76, r: 0, say: 'Divide 456 ÷ 6. Start on the left.', short: '456 ÷ 6', why: '45 ÷ 6 = 7, 3 left. 36 ÷ 6 = 6. <b>76</b>.' },
       { kind: 'pick', say: 'How many vans are needed?', show: '<div class="tstory">29 boys go. A van holds 6.</div>' + B('29 ÷ 6 = 4 R 5'), opts: ['5 vans', '4 vans', '6 vans'], right: 0, n: '5 vans', why: '4 vans hold 24. 5 boys need one more: <b>5 vans</b>.' },
-      { kind: 'area2', a: 26, b: 17, n: 442, say: 'Multiply 26 × 17 in four parts.', short: '26 × 17', why: '200 + 60 + 140 + 42 = <b>442</b>.' },
+      { kind: 'mul2', a: 26, b: 17, n: 442, say: 'Multiply 26 × 17.', short: '26 × 17', why: 'Row 1: 26 × 7 = 182. Row 2: 26 × 10 = 260. Add: <b>442</b>.' },
       { kind: 'pad', n: 132, say: 'What is 12 × 11?', show: B('12 × 11 = ?'), why: '12 × 10 = 120. 12 × 1 = 12. <b>132</b>.' },
       I.rows(PV.pick([12, 20, 28]))   /* today's skill in the mixed review (MISTAKES 7) */
     ]);

@@ -86,7 +86,7 @@
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
-      { kind: 'area2', a: 24, b: 13, n: 312, say: 'Multiply 24 × 13 in four parts.', short: '24 × 13', why: '200 + 40 + 60 + 12 = <b>312</b>.' },
+      { kind: 'mul2', a: 24, b: 13, n: 312, say: 'Multiply 24 × 13.', short: '24 × 13', why: 'Row 1: 24 × 3 = 72. Row 2: 24 × 10 = 240. Add: <b>312</b>.' },
       { kind: 'pad', n: 3500, max: 6, say: 'What is 50 × 70?', show: Q('50 × 70 = ?'), why: '5 × 7 = 35. Tens times tens: <b>3,500</b>.' },
       { kind: 'mcol', a: 418, b: 7, n: 2926, say: 'Multiply in columns. Start at the ones.', short: '418 × 7', why: '8 × 7 = 56. 1 × 7 + 5 = 12. 4 × 7 + 1 = 29. <b>2,926</b>.' },
       { kind: 'pad', n: 11, say: 'What is 121 ÷ 11?', show: Q('121 ÷ 11 = ?'), why: '11 × 11 = 121: <b>11</b>.' },
