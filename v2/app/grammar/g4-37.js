@@ -95,7 +95,7 @@ GRU({
   ],
   check: [
     T('I am cold, said Avrumi.', ['I', 'am', 'cold'], 'Tap the words Avrumi said.', 'His words: <b>“I am cold,” said Avrumi.</b>'),
-    P(IN, '<b>Get the poncho, said Tzvi.</b>', ['Get the poncho', 'said Tzvi', 'poncho, said'], 0, 'His words: <b>“Get the poncho,” said Tzvi.</b>'),
+    P('Which words tell who is talking?', '<b>Get the poncho, said Tzvi.</b>', ['Get the poncho', 'said Tzvi', 'poncho, said'], 1, 'These words stay outside: <b>“Get the poncho,” said Tzvi.</b>'),
     P(WM, '<b>“The fog is thick___” said Dovid.</b>', MK, 0, 'Said comes after: a comma.'),
     P(WM, '<b>Reb Akiva said, “Everyone is here___”</b>', MK, 1, 'Said came first: a period.'),
     P(WM, '<b>“Did you hear that___” asked Avrumi.</b>', MK, 2, 'He asks: a question mark.'),
@@ -105,7 +105,7 @@ GRU({
     So('Who is talking?', ['said first', 'said after', 'no one talks'], [['Dovid said, “Go.”', 0], ['“Go,” said Dovid.', 1], ['Dovid went home.', 2]], 'Said first, said after, and no marks when no one talks.'),
     T('Tzvi said, My cap is wet.', ['My', 'cap', 'is', 'wet'], 'Tap the words Tzvi said.', 'His words: <b>Tzvi said, “My cap is wet.”</b>'),
     P(WR, '', ['“We are safe” said Tzvi.', '“We are safe,” said Tzvi.', 'We are “safe,” said Tzvi.'], 1, '<b>“We are safe,” said Tzvi.</b>'),
-    P(IN, '<b>Where is Scout? asked Avrumi.</b>', ['Where is Scout?', 'asked Avrumi', 'Where is'], 0, 'His words: <b>“Where is Scout?” asked Avrumi.</b>')
+    P('Which words tell who is talking?', '<b>Where is Scout? asked Avrumi.</b>', ['Where is Scout?', 'asked Avrumi', 'Where is'], 1, 'These words stay outside: <b>“Where is Scout?” asked Avrumi.</b>')
   ],
   done: { say: 'I can write what someone says!', pic: '/pics/core-c45-b2-ch2.webp', alt: 'Tzvi Hirsch slides down a slope after his red cap in the rain',
     made: 'Avrumi\'s story, with every mark in', home: 'Write one thing your Abba said today. Use the marks.' }
