@@ -783,3 +783,9 @@ body.kkcalm .qcard{transition-duration:.9s}body.kkcalm .qbanner{animation-durati
 .kkscroll .kkear::before,.kkscroll .kkear::after{content:"";position:absolute;top:50%;left:50%;border:2px solid #fffdf4;border-left:0;border-top-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:translate(-30%,-50%)}
 .kkscroll .kkear::before{width:10px;height:12px}.kkscroll .kkear::after{width:18px;height:20px;transform:translate(-40%,-50%)}
 .kkplaque .kkshield.onplaque{display:block;margin:0 auto 4px;background-repeat:no-repeat;filter:drop-shadow(0 3px 4px #0005)}
+/* the demonstration hand (Stage.demo): shows a non-reader what to do */
+.kkhand{position:fixed;z-index:60;font-size:44px;line-height:1;pointer-events:auto;opacity:0;transition:left .55s cubic-bezier(.45,0,.25,1),top .55s cubic-bezier(.45,0,.25,1),opacity .3s,transform .15s;filter:drop-shadow(0 0 10px #ffd34d) drop-shadow(0 4px 6px #0006);cursor:pointer}
+.kkhand.on{opacity:1}.kkhand.tap{transform:scale(.82) translateY(-6px)}
+.kkshown{animation:kkshown 1s ease-in-out infinite;border-radius:14px;box-shadow:0 0 0 4px #ffd34d,0 0 24px #ffd34d}
+@keyframes kkshown{50%{transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.kkhand{transition:opacity .3s}.kkshown{animation:none}}
