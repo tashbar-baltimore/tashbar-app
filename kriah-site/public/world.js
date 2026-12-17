@@ -310,9 +310,10 @@ export function createWorld(THREE, canvas, opts){
     // a new rank (WORLD-PLAN 1.5, 4.11): people come from all sides, stand round him in a half circle facing him and cheer, then go on their way (about 11 s)
     ceremony(v){ const c=new THREE.Vector3(); cam.getWorldDirection(c); c.y=0; c.normalize(); const n=lite?7:10, base=Math.atan2(c.x,c.z), ring=[], spots=[];
       // two ways to stand, never the same twice in a row (gate.js picks): a half circle round him; an aisle of honour toward the golden door
+      const hh=Math.atan(Math.tan(cam.fov*Math.PI/360)*cam.aspect);   // half the width he sees: on an upright phone the circle and the aisle close in, so he sees them
       for(let i=0;i<n;i++){ const f=-1+2*i/(n-1);
-        if(v===1){ const side=i%2?1:-1, row=Math.floor(i/2); spots.push([C.pos.x+side*(2.1+Math.random()*.3), C.pos.z-3.6-row*1.9]); }
-        else { const a=base+f*.6, r=6.2+(i%2)*1.6; spots.push([C.pos.x+Math.sin(a)*r, C.pos.z+Math.cos(a)*r]); } }
+        if(v===1){ const side=i%2?1:-1, row=Math.floor(i/2), d=(cam.aspect<1?6.2:3.6)+row*1.9; spots.push([C.pos.x+side*Math.max(.95, Math.min(2.1, d*Math.tan(hh)*.85)+Math.random()*.3), C.pos.z-d]); }
+        else { const a=base+f*Math.min(.6, hh*.85), r=6.2+(i%2)*1.6; spots.push([C.pos.x+Math.sin(a)*r, C.pos.z+Math.cos(a)*r]); } }
       spots.forEach(([x,z]) => { const s=x<C.pos.x?-1:1; const P=person(kinds(), [[x+s*rnd(7,11), z+rnd(-4,2)], [x, z]], {}); P.fade=false; P.speed*=1.5; ring.push(P); });
       setTimeout(() => ring.forEach(P => { if(P.gone||!on) return; const s=P.m.position.x<C.pos.x?-1:1; P.path.push(new THREE.Vector3(P.m.position.x+s*rnd(8,12), 0, P.m.position.z+rnd(-6,-2))); P.fade=true; }), 9000); },
     /* out of the door with a lesson done (WORLD-PLAN 1.5): the people near him stop, turn to him and smile for a moment, then go on */
