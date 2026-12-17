@@ -247,9 +247,8 @@ function next(){ if(RUN && RUN.n%8===0 && RUN.i<RUN.q.length){ const b=Stage.bre
 /* THE ONE SYSTEM feeds the Warm-up Garden (PROOF G1-G4): only letters, nekudos and words the course taught before today
    (a new boy: his first lesson's). null = no course loaded: the old ways. */
 function gardenKnown(){ const C=window.KriahCourse; return C&&C.knownAfter ? C.knownAfter(Math.max(0,C.at(K.S)-1)) : null; }
-const bareOf = x => String(x).normalize('NFD').replace(/[\u05BC\u05C1\u05C2]/g,'');
 function gardenShows(G, x){ if(!G) return true; x=String(x);   // a lone letter shape (a Catch orb), or a beat or word read with only what was taught
-  return /[\u05B0-\u05BB]/.test(x) ? window.KriahCourse.can(x, G) : [...G].some(k=>k===x || bareOf(k)===bareOf(x)); }
+  return /[\u05B0-\u05BB]/.test(x) ? window.KriahCourse.can(x, G) : [...G].some(k=>k.normalize('NFC')===x.normalize('NFC')); }   // REVIEW: the dot counts (Shin is not Sin, Kaf is not Chaf: brain.js keeps them apart)
 function catchPair(round){
   const cnt={}; Object.values(K.S.items||{}).forEach(s=>(s.h||[]).forEach(x=>{ if(x.code&&/^N?TWIN:/.test(x.code)) cnt[x.code]=(cnt[x.code]||0)+1; }));
   Object.entries((K.S.sys||{}).mix||{}).forEach(([c,n])=>{ cnt[c]=(cnt[c]||0)+n; });   // and the mix-ups the grown-up tapped in his lessons (THE ONE SYSTEM)

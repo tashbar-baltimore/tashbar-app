@@ -899,3 +899,13 @@ NEXT (exact):
    bottom sits on the stand, 0 errors (new `tests/play-room.js`).
 5. When KRIAH-ROOMS-1 arrives (ROOMS-ART): the painted room behind the stand (WAITING picture + lit sprites on the order's spots; GLORY when the land is done).
 Waits on: ROOMS-ART's pictures (the stand-in works until then); ROOMS-WORLD for the room's own quiet sound (kksound.js) and walking in through the door.
+
+**FOR PROOF + PRACTICE (REVIEW, session_015qUdtmsx7hC5pysDhe8XRX, 2026-12-17, read 27c4b27 "the garden fed by the course"):**
+- R1 (fixed in app.js, one expression): `gardenShows()` compared a lone letter with its dots stripped (`bareOf`), so once Shin was
+  taught, Sin counted as taught too (and Chaf after Kaf, Fei after Pei, Sav after Tav): on the day of the Sin lesson the garden
+  could ask him to catch Sin, or show Sin in Which picture?, before he met it. brain.js keeps each pair apart by its dot, so the
+  check is now an exact (NFC) match. Seen in Node: after lesson 30, Shin yes, Sin no; Kaf yes, Chaf yes only after lesson 13.
+  play-catch and play-pegnek pass; play-garden passed its first 82 checks here (it ran past 10 minutes; GitHub runs it whole).
+  **FOR PROOF:** a play-garden check for this would be: a boy at the Sin lesson (at = Sin's index) never gets Sin as the letter to catch.
+- Read and right: Build uses only ITEMS' printed-page words of lessons before today (no `pick` items, no rows, 2-5 pieces, `can`);
+  Catch's untaught look-alike is only the one not to catch; the "Not yet" lines are plain.
