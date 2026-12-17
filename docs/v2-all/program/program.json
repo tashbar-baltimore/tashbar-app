@@ -2455,14 +2455,14 @@
       "lesson": "/grammar/g3-1.html",
       "source": "her Grade 3 grammar book, lesson 1, 4",
       "code": "GRAM.L03.01",
-      "game": "The Switch Yard (Level 3 line to come: sentence or fragment)"
+      "game": "The Switch Yard, line S1 Sentence or Fragment"
      },
      {
       "skill": "Statements and questions",
       "lesson": "/grammar/g3-2.html",
       "source": "her Grade 3 grammar book, lesson 2",
       "code": "GRAM.L03.02",
-      "game": "The Switch Yard (Level 3 line to come: tell or ask)"
+      "game": "The Switch Yard, line S2 Tell or Ask"
      },
      {
       "skill": "Capitals and end marks",
@@ -2511,7 +2511,7 @@
       "lesson": "/grammar/g3-9.html",
       "source": "her Grade 3 grammar book, lesson 11",
       "code": "GRAM.L03.07",
-      "game": "The Switch Yard (Level 3 line to come: fix the fragment)"
+      "game": "The Switch Yard, line S1 Sentence or Fragment"
      },
      {
       "skill": "Predicates",
@@ -2539,7 +2539,7 @@
       "lesson": "/grammar/g3-13.html",
       "source": "her Grade 3 grammar book, lesson 16",
       "code": "GRAM.L03.11",
-      "game": "The Switch Yard (Level 3 line to come: simple or compound)"
+      "game": "The Switch Yard, line CS4 Compound Sentences"
      },
      {
       "skill": "Punctuating simple and compound sentences",
@@ -2592,28 +2592,28 @@
      },
      {
       "skill": "Irregular plurals and collective nouns",
-      "lesson": "",
+      "lesson": "/grammar/g3-21.html",
       "source": "her Grade 3 grammar book, lesson 25-26 (two book lessons: the second, a review, goes to the game)",
       "code": "GRAM.L03.16",
       "game": "The Switch Yard, line P2 Irregular Plurals (from 1.0)"
      },
      {
       "skill": "Spelling plural nouns",
-      "lesson": "",
+      "lesson": "/grammar/g3-22.html",
       "source": "her Grade 3 grammar book, lesson 27",
       "code": "GRAM.L03.17",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Special nouns",
-      "lesson": "",
+      "lesson": "/grammar/g3-23.html",
       "source": "her Grade 3 grammar book, lesson 28",
       "code": "GRAM.L03.18",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commas",
-      "lesson": "",
+      "lesson": "/grammar/g3-24.html",
       "source": "her Grade 3 grammar book, lesson 29",
       "code": "MECH.L03.06",
       "game": "The Case Files (level to come)"
@@ -3108,7 +3108,7 @@
       "lesson": "/grammar/g4-22.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.21",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line V14 Verbs for Now"
      },
      {
       "skill": "Possessive pronouns",

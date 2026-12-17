@@ -164,7 +164,7 @@ export async function createWorld(canvas, opt) {
   placePeaks();
 
   /* fence line (avalanche fence): posts and slats on both banks, made once, they stream like props */
-  const fenceMat = new THREE.MeshStandardMaterial({ color: 0x6b4a2e, roughness: 0.9 });
+  const fenceMat = new THREE.MeshStandardMaterial({ map: tex('/pics/game-tex-planks.webp'), color: 0xd9c2a6, roughness: 0.9 });   /* RULES 17: painted planks, not a plain colour (1G 2026-12-17) */
   const fence = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 1.5, 6), fenceMat, 30); fence.frustumCulled = false; scene.add(fence);
 
   /* ---------- the skier (the painted boy from behind) and his shadow ---------- */
@@ -247,12 +247,12 @@ export async function createWorld(canvas, opt) {
   }
 
   /* snow mounds to steer around, between gates (a bump costs speed, never money): one may sit behind the gate he chose */
-  const moundGeo = new THREE.SphereGeometry(1, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), moundMat = new THREE.MeshStandardMaterial({ color: 0xf4f8ff, roughness: 0.85 });
+  const moundGeo = new THREE.SphereGeometry(1, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), moundMat = new THREE.MeshStandardMaterial({ map: T.snow, color: 0xffffff, roughness: 0.85 });   /* RULES 17: the painted snow */
   const mounds = []; let onBump = null, onJump = null;
   function addMound(x, s) { const m = new THREE.Mesh(moundGeo, moundMat); m.scale.set(1.25, 0.75, 1.1); scene.add(m); const o = { m, x, s, done: false }; mounds.push(o); return o; }
   function clearMounds() { mounds.splice(0).forEach(o => scene.remove(o.m)); }
   /* a jump ramp (earned by clean gates): a snow wedge rising away from him, a striped pole each side; ride over it and he flies */
-  const rampGeo = new THREE.BoxGeometry(2.4, 0.18, 3.6); rampGeo.translate(0, 0, 0); const rampMat = new THREE.MeshStandardMaterial({ color: 0x5f9cff, emissive: 0x1d4fa8, emissiveIntensity: 0.35, roughness: 0.6 });   /* a blue kicker he sees from far off (re-review: the ramp was hard to see) */
+  const rampGeo = new THREE.BoxGeometry(2.4, 0.18, 3.6); rampGeo.translate(0, 0, 0); const rampMat = new THREE.MeshStandardMaterial({ map: tex('/pics/game-tex-planks.webp', 2), color: 0xffffff, emissive: 0x1d4fa8, emissiveIntensity: 0.15, roughness: 0.6 });   /* RULES 17: painted planks; a faint blue glow keeps it seen */   /* a blue kicker he sees from far off (re-review: the ramp was hard to see) */
   function addRamp(x, s) { const g = new THREE.Group(), w = new THREE.Mesh(rampGeo, rampMat); w.rotation.x = 0.32; w.position.y = 0.45; g.add(w);
     [-1.35, 1.35].forEach((dx, k) => { const p = new THREE.Mesh(poleGeo, poleMats[k]); p.position.x = dx; p.scale.y = 0.9; g.add(p); });
     scene.add(g); const o = { m: g, x, s, done: false, ramp: true }; mounds.push(o); return o; }
