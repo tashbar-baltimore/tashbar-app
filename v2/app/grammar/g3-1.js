@@ -9,7 +9,7 @@ var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var SF = ['Sentence', 'Fragment'], MS = ['Who or what (the subject)', 'What happened (predicate)'], MS3 = ['Who or what (the subject)', 'What happened (predicate)', 'Nothing: it is whole'];
 var fr = function (f, q) { return '<p class="spsent">Fragment: <b>' + f + '</b><br>' + q + '</p>'; };
 GRU({
-  id: 'gr-g3-1', code: 'GRAM.L03.01', game: { game: 'switch-yard', skill: 'GRAM.L03.01' },
+  id: 'gr-g3-1', shufPicks: true, code: 'GRAM.L03.01', game: { game: 'switch-yard', skill: 'GRAM.L03.01' },
   alt: { 'Eli and Shmuli laughed.': ['Shmuli and Eli laughed.'], 'Zeidy said it was yummy.': ['Abba said it was yummy.', 'Eli said it was yummy.'] },
   skill: 'I can fix a fragment by adding the missing part.',
   builds: 'Level 2, Lesson 1: sentences and fragments',

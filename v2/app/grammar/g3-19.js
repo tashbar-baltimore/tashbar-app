@@ -11,7 +11,7 @@ var YS = ['Change y to i, add es', 'Just add s'], YD = ['Just add s', 'Change y 
 var BP = 'Build it. Use the plural.', SPL = 'Spell the word for more than one.', TP = 'Tap every plural noun.', FY = 'Tap every word that changes y to i.';
 var PL = function (w) { return 'Which is the plural of ' + w + '?'; }, DO = function (w) { return 'What do you do to make ' + w + ' plural?'; };
 GRU({
-  id: 'gr-g3-19', code: 'GRAM.L03.15', game: { game: 'switch-yard', skill: 'GRAM.L03.15' },
+  id: 'gr-g3-19', shufPicks: true, code: 'GRAM.L03.15', game: { game: 'switch-yard', skill: 'GRAM.L03.15' },
   alt: { 'Put candies on top.': ['Put cherries on top.', 'Put berries on top.'] },
   skill: 'I can spell plurals of nouns that end in y.',
   builds: 'Level 3, Lesson 18: singular and plural nouns',
@@ -38,7 +38,7 @@ GRU({
   ],
   we: [
     So('Which way makes it plural?', YS, [['bunny', 0], ['tray', 1], ['cherry', 0], ['key', 1]], 'N and r come before y: bunnies, cherries. A and e are vowels: trays, keys.', { hint: 'Look at the letter before y.' }),
-    W('How do you make puppy plural? Who\'s right?', sh('Our neighbor has two ___.'), ['Dovid', 'Puppys. Just add s.'], ['Naftali', 'Puppies. P is before y, so change y to i.'], 1, 'P is not a vowel. Change y to i, add es: <b>puppies</b>.', { hint: 'What letter is before the y?', pay: 'Naftali is right!' }),
+    W('How do you make puppy plural? Who\'s right?', sh('Our neighbor has two ___.'), ['Naftali', 'Puppys. Just add s.'], ['Dovid', 'Puppies. P is before y, so change y to i.'], 1, 'P is not a vowel. Change y to i, add es: <b>puppies</b>.', { hint: 'What letter is before the y?', pay: 'Dovid is right!' }),
     Sp('berries', SPL, 'Abba put ___ on the cupcakes.', 'Berry: r before y. Change y to i, add es: <b>berries</b>.', { hint: 'berr, then i, then es.' }),
     P(PL('day'), '', ['daies', 'days', 'dayes'], 1, 'Day: a before y. Just add s: <b>days</b>.', { hint: 'Is the letter before y a vowel?' })
   ],

@@ -6,14 +6,14 @@
    sentence, where they are things ("Eli made a big splash": the verb is made), which is the point of Level 3; helping verbs (is sailing,
    can see) wait for Lesson 44: no sentence here has two verb words in a row; no "to sail" (to + verb); no have/got/felt/looked/seemed
    (they can be either kind, Lesson 30); compound predicates (ran and jumped) have both verbs right in a "Tap every verb" ask.
-   Two-right test: each pick sentence has exactly one verb; each tap line has exactly the verbs it names; build decoys make wrong English
+   Two-right test: each pick sentence has exactly one verb; each tap line has exactly the verbs it names; build decoys make wrong English (big steps: thing words only, never a describing word or a verb, GRAM-G3-F note: 'red ship', 'wet ship', 'big ship' were second right lines)
    (The ship splash across, The ship red over), never a second right sentence.
    Builds on: Level 3, Lesson 10 (predicates). Engine: gr-unit.js. Story: The Little Red Ship (g1-ship pages). Seat 3L2. */
 var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
 var VB = 'Which word is the verb?', TV = 'Tap every verb.', SN = 'Which one is a sentence?';
 GRU({
-  id: 'gr-g3-29', code: 'GRAM.L03.22', game: { game: 'switch-yard', skill: 'GRAM.L03.22' },
+  id: 'gr-g3-29', shufPicks: true, code: 'GRAM.L03.22', game: { game: 'switch-yard', skill: 'GRAM.L03.22' },
   alt: {},
   skill: 'I can find the verb in a sentence.',
   builds: 'Level 3, Lesson 10: predicates',
@@ -65,7 +65,7 @@ GRU({
     P(VB, sh('Hop took a long nap.'), ['took', 'nap', 'long'], 0, '<b>Took</b> tells what Hop did. Here nap is a thing: a long nap.'),
     P(VB, sh('The splash soaked Hop.'), ['splash', 'soaked', 'Hop'], 1, '<b>Soaked</b> tells what the splash did. The splash is the subject.'),
     P(SN, '', ['A wet bunny on a towel.', 'Hop slept on a towel.', 'The towel in the sun.'], 1, 'It has a verb: <b>slept</b> tells what Hop did.'),
-    B('Hop slept on a towel.', 'Build it. Add the verb.', '<b>Slept</b> is the verb: <b>Hop slept on a towel.</b>', ['wet', 'sunny'], { show: sh('Hop ___ on a towel.') }),
+    B('Hop slept on a towel.', 'Build it. Add the verb.', '<b>Slept</b> is the verb: <b>Hop slept on a towel.</b>', ['cups', 'Shmuli'], { show: sh('Hop ___ on a towel.') }),
     T('Shmuli waved. Hop was sleepy.', ['waved', 'was'], TV, '<b>Waved</b> tells what Shmuli did. <b>Was</b> tells what Hop was.'),
     P(VB, sh('Eli gave Hop a hug.'), ['hug', 'gave', 'Hop'], 1, '<b>Gave</b> tells what Eli did. Here hug is a thing he gave.')
   ],
@@ -73,10 +73,10 @@ GRU({
     lines: ['<b>Eli wrote the ship story.</b>', 'Some lines lost their verbs. Put them back.'],
     steps: [
       T('Abba carried the tub. Shmuli held the ship.', ['carried', 'held'], 'Tap the 2 verbs Eli kept.', '<b>Carried</b> and <b>held</b>.', { pay: 'Both!' }),
-      B('The ship zoomed across the tub.', 'Add a verb. What did the ship do?', '<b>Zoomed</b> tells what the ship did.', ['splash', 'red'], { from: 'The ship ___ across the tub.', to: 'The ship zoomed across the tub.' }),
-      B('Hop jumped onto the ship.', 'Add a verb. What did Hop do?', '<b>Jumped</b> tells what Hop did.', ['wet', 'towel'], { from: 'Hop ___ onto the ship.', to: 'Hop jumped onto the ship.' }),
-      B('The ship tipped over.', 'Add a verb. What did the ship do?', '<b>Tipped</b> tells what the ship did.', ['big', 'water'], { from: 'The ship ___ over.', to: 'The ship tipped over.' }),
-      B('Everyone was wet!', 'Add a verb that tells what everyone is.', '<b>Was</b> tells what everyone was.', ['splash', 'towel'], { from: 'Everyone ___ wet!', to: 'Everyone was wet!' })
+      B('The ship zoomed across the tub.', 'Add a verb. What did the ship do?', '<b>Zoomed</b> tells what the ship did.', ['towel', 'Abba'], { from: 'The ship ___ across the tub.', to: 'The ship zoomed across the tub.' }),
+      B('Hop jumped onto the ship.', 'Add a verb. What did Hop do?', '<b>Jumped</b> tells what Hop did.', ['soap', 'towel'], { from: 'Hop ___ onto the ship.', to: 'Hop jumped onto the ship.' }),
+      B('The ship tipped over.', 'Add a verb. What did the ship do?', '<b>Tipped</b> tells what the ship did.', ['soap', 'towel'], { from: 'The ship ___ over.', to: 'The ship tipped over.' }),
+      B('Everyone was wet!', 'Add a verb that tells what everyone is.', '<b>Was</b> tells what everyone was.', ['cups', 'towel'], { from: 'Everyone ___ wet!', to: 'Everyone was wet!' })
     ] },
   oops: { who: 'Chaim', say: 'Chaim wrote a sentence. What went wrong?', wrote: '<b>The little red ship in the tub.</b>',
     opts: ['It has no verb. It needs one.', 'Ship needs a capital letter.', 'Tub needs an s: tubs.'], right: 0,
@@ -95,7 +95,7 @@ GRU({
     P(SN, '', ['The fish on the ship.', 'The fish fell off.', 'A yellow duck.'], 1, 'It has a verb: <b>fell</b>.'),
     P(VB, sh('The boys were happy.'), ['were', 'boys', 'happy'], 0, '<b>Were</b> tells what the boys were.'),
     T('Abba laughed and clapped.', ['laughed', 'clapped'], TV, 'Abba did two things: <b>laughed</b> and <b>clapped</b>.'),
-    B('The duck sat on the ship.', 'Build it. Add the verb.', '<b>Sat</b> tells what the duck did.', ['yellow', 'water'], { show: sh('The duck ___ on the ship.') }),
+    B('The duck sat on the ship.', 'Build it. Add the verb.', '<b>Sat</b> tells what the duck did.', ['cups', 'Eli'], { show: sh('The duck ___ on the ship.') }),
     P(VB, sh('Eli gave a big yawn.'), ['yawn', 'gave', 'big'], 1, '<b>Gave</b> tells what Eli did. Here yawn is a thing.'),
     P(VB, sh('The ship sank.'), ['The', 'ship', 'sank'], 2, '<b>Sank</b> tells what the ship did.'),
     T('The tub was full. Abba smiled.', ['was', 'smiled'], TV, '<b>Was</b> and <b>smiled</b>.'),

@@ -52,6 +52,9 @@ for f, d in _rev_files():
     for k, v in items:
         sc = [x for x in (v.get('scores') or {}).values() if isinstance(x, (int, float))]
         if k.startswith('g2-math/'): k = k[8:]   # Level 2 math pages are named bare (add1): one key, so the newest review wins
+        # a narrow "Pass (changed items)" with no scores keeps the earlier review's scores (2026-12-17, 2L: rules18-math-3l3.json
+        # dropped div5a, div5b, fact5, word5 to "lowest score None"); with no earlier review it still counts as not scored (MISTAKES 31)
+        if not sc and k in REV and str(v.get('verdict', '')).lower().startswith('pass') and not v.get('wrong_answers'): continue
         REV[k] = {'file': os.path.relpath(f, REPO), 'low': min(sc) if sc else None, 'ready': v.get('ready', '')}
 def review_of(page):
     keys = [page, page.replace('/', '-'), 'g2-' + page, page.split('/')[-1] if page.startswith('g2-math') else None]
