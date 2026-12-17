@@ -6,7 +6,7 @@
 "use strict";
 const D = {D3:146.83,A3:220,D4:293.66,Fs4:369.99,A4:440,B4:493.88,D5:587.33,E5:659.25,Fs5:739.99,A5:880,B5:987.77,D6:1174.66,E6:1318.51,Fs6:1479.98,A6:1760};
 const PENTA = [D.D5,D.E5,D.Fs5,D.A5,D.B5,D.D6,D.E6,D.Fs6,D.A6];
-let ctx=null, out=null, wet=null, amb=null, ambOn=false, birdT=null, padT=null;
+let ctx=null, out=null, wet=null, amb=null, ambOn=false, birdT=null, padT=null, rm=null, rmOn=false, crT=null, rpT=null;
 const muted = () => root.KriahGame && root.KriahGame.Sound.muted;
 function boot(){
   if(ctx) { if(ctx.state==='suspended') ctx.resume(); return ctx; }
@@ -64,10 +64,27 @@ function ambience(on){
   let k=0; const pad=()=>{ if(!ambOn) return; if(!muted()) swell(CH[k++%4], now(), 9, .012); padT=setTimeout(pad, 8000); }; pad();
 }
 
+/* the room's own quiet (WORLD-PLAN 1.2: the door closes and the outside sound fades to the room's quiet): a low warm hush, a fire's soft crackle now and then, a slow chord far away */
+function roomTone(on){
+  if(on===rmOn) return; rmOn=on;
+  if(!on){ if(rm){ const a=rm; a.g.gain.setTargetAtTime(0.0001, now(), .5); setTimeout(()=>{ try{ a.s.stop(); }catch(e){} }, 1500); rm=null; } clearTimeout(crT); clearTimeout(rpT); return; }
+  if(!boot() || muted()) { rmOn=false; return; }
+  const s=ctx.createBufferSource(), lp=ctx.createBiquadFilter(), g=ctx.createGain(); s.buffer=noise(4); s.loop=true;
+  lp.type='lowpass'; lp.frequency.value=320; g.gain.setValueAtTime(0.0001,now()); g.gain.exponentialRampToValueAtTime(.03, now()+2.5);
+  s.connect(lp); lp.connect(g); g.connect(out); s.start(); rm={s,g};
+  const crackle=()=>{ if(!rmOn) return; if(!muted()){ const t=now(), b=ctx.createBufferSource(), bp=ctx.createBiquadFilter(), gg=ctx.createGain(); b.buffer=noise(.04);
+      bp.type='bandpass'; bp.frequency.value=1800+Math.random()*2200; bp.Q.value=2; env(gg,t,.002,.012+Math.random()*.012,.03); b.connect(bp); bp.connect(gg); route(gg,.7,.3); b.start(t); }
+    crT=setTimeout(crackle, 90+Math.random()*(Math.random()<.2?1400:380)); };
+  crT=setTimeout(crackle, 800);
+  const CH=[[D.D3*2,D.A3*2,D.D4*1.5],[D.D4,D.Fs4,D.A4]];
+  let k=0; const pad=()=>{ if(!rmOn) return; if(!muted()) swell(CH[k++%2], now(), 10, .007); rpT=setTimeout(pad, 11000); }; rpT=setTimeout(pad, 1500);
+}
+
 const safe = f => function(){ if(muted() || !boot()) return; try{ f.apply(null, arguments); }catch(e){} };
 root.KriahSound = {
   boot,
   ambience: on => { try{ ambience(on); }catch(e){} },
+  room: on => { try{ roomTone(on); }catch(e){} },
   tap:   safe(() => harp(D.A5, 0, .08)),
   hover: safe(() => bell(D.D6*2, 0, .012, .4)),
   coin:  safe(i => { bell(PENTA[[0,2,3,5][i%4]], 0, .2); shimmer(now()+.05, 4, .035); air(now(), 900, 4000, .6, .05); }),

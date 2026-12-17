@@ -724,7 +724,7 @@ body.kkcalm .qcard{transition-duration:.9s}body.kkcalm .qbanner{animation-durati
 @media (max-width:760px){.kkshields .shieldgrid{grid-template-columns:repeat(3,1fr)}}
 .kkshields{display:grid;place-items:center;background:#0b1e3dcc}
 /* floating icons (WORLD-PLAN 5): an object floating in the scene with a carved plate under it; 48 px or more to tap; a glow on hover */
-.kkfront.inroom .kkicon{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px;min-height:56px;cursor:pointer;
+.kkfront.inroom .kkicon{all:unset;pointer-events:auto;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px;min-height:56px;cursor:pointer;
  animation:kkfloat 4.2s ease-in-out infinite;filter:drop-shadow(0 8px 10px #0009);transition:filter .25s,transform .2s}
 .kkfront.inroom .kkicon svg{width:52px;height:auto;display:block}
 .kkfront.inroom .kkicon:hover,.kkfront.inroom .kkicon:focus-visible{filter:drop-shadow(0 8px 10px #0009) drop-shadow(0 0 14px #ffd34dcc)}

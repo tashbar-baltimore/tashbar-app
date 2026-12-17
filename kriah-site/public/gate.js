@@ -33,7 +33,7 @@ const FOUNTAINS = {gate:[[8.6,56.5],[91.4,56.5]], court:[[50,51.5]], garden:[]};
 const ease = {inOut: t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2, out: t => 1-Math.pow(1-t,5)};
 
 let host=null, run=null, wentIn=null;   // wentIn: the door he went through, so he comes back out of it   // run: the living scene (camera, pointer, sparkles), one at a time
-function close(){ if(W3){ W3.stop(); W3=null; } if(run) run.stop(); run=null; if(host) host.remove(); host=null; document.body.classList.remove('inkk'); snd('ambience', false); }
+function close(){ if(W3){ W3.stop(); W3=null; } if(run) run.stop(); run=null; if(host) host.remove(); host=null; document.body.classList.remove('inkk'); snd('ambience', false); snd('room', false); }
 const after = (ms, f) => { const h=host; return setTimeout(() => { if(host && host===h) f(); }, still() ? Math.min(ms, 120) : ms); };
 const load = srcs => Promise.all(srcs.map(s => new Promise(r => { const i=new Image(); i.onload=i.onerror=()=>r(); i.src=s; if(i.decode) i.decode().then(r, r); })));
 
@@ -334,8 +334,9 @@ async function land3(o, K){
   host.innerHTML = `<div class="kkbox w3"><div class="kkscene"></div></div><canvas class="kkfx" aria-hidden="true"></canvas><div class="kkfront"></div><div class="kkveil start ${o.from||(wentIn?'warm':'white')}"></div>
     <button class="kksnd" data-kk="sound" aria-label="Sound">${root.KriahGame&&root.KriahGame.Sound.muted?'&#128263;':'&#128266;'}</button>`;
   host.prepend(L.canvas||pre); host.dataset.land3='1'; W3=L;
-  host.querySelector('.kksnd').onclick = e => { const m=root.KriahGame.Sound.toggle(); e.currentTarget.innerHTML=m?'&#128263;':'&#128266;'; snd('ambience', !m); };
-  run = live(host); const R=run; snd('ambience', true); snd('enter');
+  const hum = L.stand ? 'room' : 'ambience';   // indoors: the room's own quiet, not the birds outside (WORLD-PLAN 1.2)
+  host.querySelector('.kksnd').onclick = e => { const m=root.KriahGame.Sound.toggle(); e.currentTarget.innerHTML=m?'&#128263;':'&#128266;'; snd(hum, !m); };
+  run = live(host); const R=run; snd(hum, true); if(!L.stand) snd('enter');
   requestAnimationFrame(() => requestAnimationFrame(() => { const v = host && host.querySelector('.kkveil.start'); if(v) v.classList.add('gone'); }));
   after(1400, () => host.querySelectorAll('.kkveil').forEach(v=>v.remove()));
   const front=host.querySelector('.kkfront'), sc=host.querySelector('.kkscene');

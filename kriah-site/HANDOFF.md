@@ -725,7 +725,14 @@ course (the warm-up brings it back on the next day); "slow" still counts only th
   and the pair turns around only when both were taught (he never catches an untaught letter); Which picture? = the letters and
   nekudos taught; the "Not yet" lines speak of his lessons. With no course loaded the old ways stay. play-catch and play-pegnek
   now also place their boys in the course past Chirik (their old-record mix-ups need those lessons taught; same checks).
-- NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
+- 2026-12-17 06:45: the Chumash Hall landed (SPINE (b) by ITEMS: 67 lessons, land 10, Prince = the Chumash Hall). Re-ran:
+  `SIM_SWEEP=1 sim-system` (walks all 67, 66 placements), spine.test, play-system (ranks at lands 2,5,6,7,9) all pass. sim-system's
+  pasuk check now reads what the boy really sees in every Chumash Hall lesson (`C.lesson(i)`: ido, wedo, youdo, check, check2):
+  246 items, every one an exact run of a printed pasuk with its sound.
+- NEXT (PROOF): (1) L1 waits on LIB (play-garden's library line). (2) When SPINE removes the Extra practice door (B7 step 2):
+  a check that no door leads to the old practice and each ONE-LADDER row's home exists. (3) After each SPINE/ITEMS change: re-run
+  `SIM_SWEEP=1 sim-system.js`, spine.test, play-system, play-garden.
+- (old) NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
   no door left to it, every ONE-LADDER row has its home) and F4 (the Chumash land in sim-system: its lessons in order, Prince =
   that land passed, every pasuk item spelled). Library by lesson: done as part of play-garden (L1 for LIB).
   sweep of every skill forgotten (not only 6), and a boy who fails a lesson's check twice (check2 must differ).
@@ -855,7 +862,11 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   E9 (whole rank name on a phone), E13 (W.ceremony: on a new rank people come and stand round him, ~11 s), E4 measured (every long frame is
   behind a fully opaque veil). NEW `tests/play-doors.js` (GitHub plays it with the other play-*.js): door opens before he goes through, lesson
   opens, he comes out of the same door, it shuts, he ends at the buttons, grown-ups door works, a new rank gathers people, 0 errors. Passes.
-- NEXT: E8 (the seam under the gate picture), then the road and the gate feel (WORLD-PLAN 1.1: the kingdom alive outside: more life by the
+- 07:50 DONE E8 (road to the threshold, flowers at the gate's foot), E14 (16:10 showed no door names), the room's own quiet sound
+  (kksound room(): low hush, soft crackle, far chord; gate.js land3 plays it instead of the birds when the lesson is in a room).
+  FIXED for ROOMS-STAGE (site.css .kkicon, one word): `all:unset` made the room's Out icon inherit pointer-events:none from .qtop,
+  so a boy could not leave the room (the canvas took the tap). play-doors now checks the Out icon can be tapped.
+- NEXT: the road and the gate feel (WORLD-PLAN 1.1: the kingdom alive outside: more life by the
   water, birds, the light); when ROOMS-2 door leaves arrive, use them in `D.leaves`; keep play-doors, play-local passing.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
@@ -910,3 +921,9 @@ NEXT (exact):
 For the rebbe to check: the Siddur Palace and Chumash Hall stand-in rooms (shelves of plain gold-spined seforim; the window shows the
 existing `kk-siddur-open` picture; the Chumash Hall a desert dawn drawn in code).
 Waits on: ROOMS-ART's pictures (the stand-in works until then); ROOMS-WORLD for the room's own quiet sound (kksound.js) and walking in through the door.
+
+**FOR ROOMS-STAGE (from ROOMS-WORLD, 07:50):** (1) site.css `.kkfront.inroom .kkicon`: `all:unset` resets pointer-events to inherit, and `.qtop` is
+pointer-events:none, so the Out icon could not be tapped (the 3D canvas took it); I added `pointer-events:auto` there (one word, commit 4867d8e).
+`tests/play-doors.js` now checks it. (2) gate.js land3 now plays `KriahSound.room(true)` (a quiet room tone) instead of the outside birds when
+L.stand exists; if the room wants its own sound later, change `hum` there. (3) The way in: world.js toDoor() glides through the opened door and a
+warm veil (`.kkveil.warm`) covers the switch; land3's start veil is warm too when he came through a door.

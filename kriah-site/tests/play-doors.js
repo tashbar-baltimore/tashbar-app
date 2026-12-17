@@ -26,6 +26,8 @@ const srv=http.createServer((q,r)=>{ const u=q.url.split('?')[0];
       if(openAt===null && s.a>.9) openAt=Date.now()-t0; if(s.v) veilAt=Date.now()-t0; await p.waitForTimeout(50); }
     ok(openAt!==null && veilAt!==null && openAt<=veilAt, W+': the golden door swings wide open before he goes through ('+openAt+' ms), then warm light ('+veilAt+' ms)');
     await p.waitForSelector('.qtop',{timeout:20000}); ok(true, W+': the lesson opens behind the door');
+    await p.waitForTimeout(1500);
+    ok(await p.evaluate(()=>{ const b=document.querySelector('[data-q=stop]'), r=b.getBoundingClientRect(), e=document.elementFromPoint(r.left+r.width/2, r.top+r.height/2); return !!e && b.contains(e); }), W+': his way out of the room is a button he can really tap (nothing lies over it)');
     // back out: he starts in the open doorway, the door shuts behind him, he ends facing the palace in the middle of the courtyard
     await p.click('[data-q=stop]',{force:true});
     await p.waitForFunction(()=>window.__kkw&&__kkw.doors&&document.querySelector('.kkdoor'),null,{timeout:25000});
