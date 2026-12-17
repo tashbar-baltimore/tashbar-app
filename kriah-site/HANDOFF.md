@@ -1,7 +1,7 @@
 # Kriyah Kingdom: handoff (updated 2026-12-15)
 
-> **PRE-LIVE (tonight's goal, HoS 2026-12-17): the link** is in the summary of the newest "kriyah-prelive" run (GitHub, Actions;
-> pull request #1512); it shows `claude/kriyah-system` within 30 minutes. **Its own test database** `kriyah-test`, so sign-in and
+> **PRE-LIVE (tonight's goal, HoS 2026-12-17): the link https://kriyah-kingdom--prelive-z7g0icw6.web.app** (#1512 merged; first run
+> 2026-12-17 23:45 UTC passed; the address of the 'prelive' channel stays the same; every run's summary repeats it); it shows `claude/kriyah-system` within 30 minutes. **Its own test database** `kriyah-test`, so sign-in and
 > onboarding can be tried without real boys: pull request #1513. **The HoS's test list: `docs/kriah/PRELIVE-TEST.md`** (25 things
 > to try, each with what should happen). His changes: `docs/kriah/FEEDBACK.md` (seat FEEDBACK).
 

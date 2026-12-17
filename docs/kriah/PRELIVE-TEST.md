@@ -1,7 +1,7 @@
 # Kriyah Kingdom: the pre-live test list (for the HoS)
 
 **Where:** the pre-live link. GitHub, Actions, "kriyah-prelive", the newest run: the link is in its summary
-(`https://kriyah-kingdom--prelive-....web.app`). It shows the newest work within about 30 minutes. The live site is not changed.
+(**https://kriyah-kingdom--prelive-z7g0icw6.web.app**). It shows the newest work within about 30 minutes. The live site is not changed.
 
 **Saving:** once pull request #1513 is in, the pre-live copy has its own test database. You can make real accounts there
 (any email and password); nothing touches the real boys. Before that, it saves on the device only, and items 13 to 19 wait.
