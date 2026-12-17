@@ -18,8 +18,8 @@ let Q = null;   // the quest that is running
 async function play(o){
   const Co = C(), i = o.ear ? 'ear:'+o.ear : Co.next ? Co.next(o.S) : Co.at(o.S), L = Co.lesson(i, o.S, o.day); if(!o.ear && Co.begin) Co.begin(o.S, L.id);   // THE ONE SYSTEM: a repair lesson first when one is due   // a listening game from the Warm-up Garden never moves him on the road if(!L) return o.onStop();
   const land = L.land, open = L.kind!=='check';
-  const W = await GK().land({pic: land.pic + (open ? '-open' : '-closed'), label: L.t, line: L.again ? 'Again today. You can do it!' : L.hook});
-  Q = {o, L, W, i, steps: plan(L), k: 0, right: 0, score: 0, total: 0, firstTry: {}};
+  const lights = roomLights(o.S, L), W = await GK().land({pic: land.pic + (open ? '-open' : '-closed'), label: L.t, line: L.again ? 'Again today. You can do it!' : L.hook, room: {land: land.id, lights: lights.map(x=>x.on)}});
+  Q = {o, L, W, i, steps: plan(L), k: 0, right: 0, score: 0, total: 0, firstTry: {}, lights};
   const F = W.front;
   F.insertAdjacentHTML('beforeend', `
     <div class="qtop"><button class="qx" data-q="stop" aria-label="Stop for now (saved)">&#x2715;</button>
@@ -28,11 +28,27 @@ async function play(o){
     <div class="qbanner"><small>${esc(land.name)}</small><b>${esc(L.t)}</b></div>
     <div class="qstage" aria-live="polite"></div>
     <div class="qadult" hidden></div>`);
+  if(W.room) seat(F);   // indoors: the card rests on the reading stand, the grown-up's strip lies along the bottom edge
   W.tap(F.querySelector('[data-q="stop"]'), () => { snd('tap'); stop(); });
   W.after(2600, () => { const b = F.querySelector('.qbanner'); if(b) b.classList.add('gone'); });
   // one gold "Start" (also the gesture the microphone wants)
   go(F, 'Start', () => next(), 2400);
 }
+/* THE ROOM (WORLD-PLAN 1.3-1.4, seat ROOMS-STAGE): his lights are the land's skills; a skill he ever made SOLID keeps its light lit
+   (read from the one record, S.sys.r, never a second record): 3 right in a row, no help, on 2 days, at any time in his history */
+function everSolid(S, id){ const Y = root.KriahSystem; if(!Y) return false; const T = Y.TUNE, h = Y.hist(S, id).filter(x=>x[3]!=='p');
+  for(let i=T.solidRun-1; i<h.length; i++){ const run = h.slice(i-T.solidRun+1, i+1); if(run.every(x=>x[1] && !x[2]) && new Set(run.map(x=>x[0])).size >= T.solidDays) return true; }
+  return false; }
+function roomLights(S, L){ const Y = root.KriahSystem; if(!Y || L.u==null || L.kind==='ear') return [];
+  return Y.landSkills(L.u).filter((id,n,a)=>a.indexOf(id)===n).map(id => ({id, on: everSolid(S, id)})); }
+function seat(F){ if(!F.querySelector('.qlip')) F.insertAdjacentHTML('beforeend', '<div class="qlip" aria-hidden="true"></div>'); F.classList.add('inroom');
+  const put = () => { if(!Q || !Q.W.room) return; const r = Q.W.room.stand(); F.style.setProperty('--standTop', Math.round(r.top)+'px'); F.style.setProperty('--standL', Math.round(r.left)+'px'); F.style.setProperty('--standW', Math.round(r.right-r.left)+'px'); };
+  put(); [400, 1000, 1900].forEach(ms => Q.W.after(ms, put)); addEventListener('resize', put); Q.unseat = () => removeEventListener('resize', put); }
+/* at the end: every light whose skill turned SOLID today flares up, one after another */
+function glow(){ if(!Q || !Q.W.room || !Q.lights.length) return 0; const S = Q.o.S, W = Q.W; let n = 0;
+  Q.lights.forEach((l, i) => { if(l.on || !everSolid(S, l.id)) return; l.on = true; const k = n++;
+    W.after(900 + k*900, () => { if(!Q || !W.room.light(i)) return; snd('jewel', k); const p = W.room.at(i); if(p) W.R.burst(p[0], p[1], 36, ['#ffd34d','#fff6c8','#ffffff'], 260, 1.1); }); });
+  return n; }
 function plan(L){
   const st = []; const add = (ph, type, xs, extra) => (xs||[]).forEach(it => st.push(Object.assign({ph, type, it}, extra||{})));
   (L.teach||[]).forEach(m => st.push({ph:'review', type:'meet', it:m}));   // a look-alike he mixes up: its card first
@@ -47,7 +63,7 @@ function plan(L){
   st.push({ph:'end', type:'end'});
   return st;
 }
-function stop(){ if(!Q) return; const o=Q.o; Q=null; try{ root.KriahVoice && root.KriahVoice.cancel(); }catch(e){} o.save(true); GK().close(); o.onStop(); }
+function stop(){ if(!Q) return; if(Q.unseat) Q.unseat(); const o=Q.o; Q=null; try{ root.KriahVoice && root.KriahVoice.cancel(); }catch(e){} o.save(true); GK().close(); o.onStop(); }
 
 /* one floating gold button (the one gold thing on the screen) */
 function go(F, label, fn, delay){ const old = F.querySelector('.qgo'); if(old) old.remove();
@@ -186,12 +202,13 @@ function end(s, stage, ad){
     <p class="qmean">${Q.total ? `${Q.score} of ${Q.total} on the first try` : ''}</p>
     ${(()=>{ const n = root.KriahSystem && !String(Q.i).startsWith('ear:') ? root.KriahSystem.jewelsOn(o.S, o.day).length : 0; return n ? `<p class="qnext">${n} new crown ${n===1?'jewel':'jewels'}!</p>` : ''; })()}
     ${r.pass && nextL ? `<p class="qnext">Next: <b>${esc(nextL.t)}</b></p>` : !r.pass ? '<p class="qnext">Tomorrow we practice this again, and it will get easy.</p>' : ''}`, 'end');
+  { const nl = glow(), ec = [...stage.querySelectorAll('.qcard.end')].pop(); if(nl && ec) ec.insertAdjacentHTML('beforeend', `<p class="qnext">${nl===1 ? 'A new light' : nl+' new lights'} in your room!</p>`); }   // THE ROOM: what he made SOLID lights up
   snd(r.pass ? 'open' : 'jewel', 3);
   const R = Q.W.R; for(let k=0;k<(r.pass?5:2);k++) setTimeout(() => R.burst(innerWidth*(.2+.6*Math.random()), innerHeight*(.25+.3*Math.random()), 60, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 420, 1.4, 80), k*350);
   say(r.pass ? (r.landDone ? 'The castle opens for you! A whole land of the kingdom!' : `Well done, ${o.name}! A new jewel for your crown.`) : 'I am proud of you. Tomorrow it gets easier!');
   if(r.pass && r.landDone){ const pic = r.land.pic + '-open'; const v = document.createElement('div'); v.className = 'qcastle'; v.innerHTML = `<i style="background-image:url('${GK().art(pic)}')"></i>`; (Q.W.sc || Q.W.host).appendChild(v); requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add('in'))); }
   ad.hidden = true;
-  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; Q = null; GK().close(); oo.onDone(res); }, 1600);
+  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; if(Q.unseat) Q.unseat(); Q = null; GK().close(); oo.onDone(res); }, 1600);
 }
 
 root.KriahQuest = {play, stop:()=>stop()};

@@ -1,0 +1,210 @@
+/* Kriyah Kingdom: THE ROOM (WORLD-PLAN 1.3, 1.4; seat ROOMS-STAGE). HoS 2026-12-17: "everything has to be thrilling ... It really is
+   another world". Reading happens indoors: a warm, still, astonishing room for each land. Nobody walks past. In the middle stands the
+   reading stand, and his card rests on it (quest.js puts the card where stand() says). Round the walls hang the land's lights, one per
+   skill of the land: a skill he has made SOLID lights one, and it stays lit. The room grows warmer as it fills. The outside shows softly
+   through the window.
+   This is the STAND-IN, built in code, until the painted rooms of order KRIAH-ROOMS-1 arrive (seat ROOMS-ART): same layout (one-point
+   view, the stand in the exact middle, plain floor at the bottom), so the pictures can replace the walls without moving anything.
+   No letters, words or numbers anywhere; no people; plain round or six-pointed stars only.
+   createRoom(THREE, canvas, {land, lights:[true|false ...], art, debug}) -> {canvas, ready, stand(), light(i), at(i), stop()} */
+import {kit} from './world.js';
+
+/* each land's room (WORLD-PLAN section 3): wall and floor colours, what shows through the window, what his light is, one feature */
+const ROOMS = {
+  garden:   {wall:[70,110,92],  trim:0x2e5a4a, floor:'stone', view:'kk-garden-open',   light:'blossom', glow:0xfff0a0, feature:'plants', mood:0x1d3a3a},
+  fortress: {wall:[150,128,104],trim:0x5a4028, floor:'wood',  view:'world-r2-skyline', light:'lantern', glow:0xffc65a, feature:'hearth', mood:0x2b1d14},
+  fortress2:{wall:[128,136,146],trim:0x3c4652, floor:'glass', view:'kk-bridge-open',   light:'orb',     glow:0xcfeeff, feature:'water',  mood:0x16222e},
+  letters3: {wall:[176,128,60], trim:0x6a4216, floor:'wood',  view:'kk-gate-open',     light:'jewel',   glow:0xffe08a, feature:'alcoves',mood:0x2e1c08},
+  tower:    {wall:[64,70,108],  trim:0x2a2c50, floor:'wood',  view:'night',            light:'star',    glow:0xfff6d0, feature:'dome',   mood:0x0c1026},
+  tower2:   {wall:[120,132,104],trim:0x44523a, floor:'stone', view:'kk-tower-open',    light:'blossom', glow:0xffd0e0, feature:'plants', mood:0x1c2a1c},
+  tower3:   {wall:[212,206,196],trim:0x8a8070, floor:'stone', view:'world-r2-skyline', light:'banner',  glow:0xffe7a0, feature:'arches', mood:0x2a2a38},
+  bridge:   {wall:[132,92,58],  trim:0x4a2c14, floor:'wood',  view:'world-r2-skyline', light:'lamp',    glow:0xffc070, feature:'beams',  mood:0x24160a},
+  secrets:  {wall:[96,70,52],   trim:0x3a2414, floor:'wood',  view:'kk-secrets-open',  light:'key',     glow:0xffd98a, feature:'books',  mood:0x1a1008},
+  siddur:   {wall:[196,170,130],trim:0x6a4a26, floor:'marble',view:'kk-siddur-open',   light:'sefer',   glow:0xffe2a0, feature:'books',  mood:0x2a1c0c},
+  chumash:  {wall:[188,150,110],trim:0x5c3a1c, floor:'stone', view:'dawn',             light:'star',    glow:0xfff2c8, feature:'table',  mood:0x2a1a12}
+};
+export const roomOf = id => ROOMS[id] ? id : (String(id||'').startsWith('ear') ? 'garden' : 'fortress');
+
+export function createRoom(THREE, canvas, opts){
+  opts = opts || {};
+  const ART = opts.art || 'art/', key = roomOf(opts.land), K = ROOMS[key];
+  const small = Math.min(innerWidth, innerHeight) < 600, lite = small || (navigator.hardwareConcurrency||4) <= 4;
+  const SH = kit.shared(THREE, lite), R3 = SH.R, cv = kit.attach(canvas);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(K.mood);
+  const cam = new THREE.PerspectiveCamera(50, 1, .05, 120);
+  const waits = [], made = [];
+  const col = (rgb, k) => new THREE.Color(`rgb(${rgb.map(v=>Math.round(Math.min(255,v*(k||1)))).join(',')})`);
+  const basic = (o) => new THREE.MeshBasicMaterial(Object.assign({toneMapped:false}, o));
+  const lamb = (o) => new THREE.MeshLambertMaterial(o);   // walls, floor and stand take the room's light (the fire, the shaft, his lights)
+  const plane = (w, h, m) => new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
+  const box = (w, h, d, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+  // a texture drawn in code (stone, wood, glow): made once, freed with the scene
+  function ctex(w, h, draw, rep){ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'), w, h);
+    const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; if(rep){ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); } made.push(t); return t; }
+  function pic(names, o){ o=o||{}; const c=document.createElement('canvas'); c.width=c.height=2; const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; made.push(t);
+    const ld = n => new Promise(r => { const i=new Image(); i.decoding='async'; i.onload=()=>r(i); i.onerror=()=>r(null); i.src=ART+n+'.webp'; });
+    waits.push(Promise.all(names.map(ld)).then(ims => { if(ims.some(i=>!i)) return; const tw=ims.reduce((a,i)=>a+i.naturalWidth,0), s=Math.min(1,(o.max||3000)/tw);
+      c.width=Math.round(tw*s); c.height=Math.round(ims[0].naturalHeight*s); const x=c.getContext('2d'); let at=0; ims.forEach(i=>{ const w=i.naturalWidth*s; x.drawImage(i,at,0,w,i.naturalHeight*s); at+=w; });
+      t.dispose(); t.needsUpdate=true; }));
+    return t; }
+  let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;   // the same room every visit (nothing random a child sees change)
+  const glowT = ctex(128, 128, (x,w,h) => { const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(.18,'rgba(255,255,255,.75)'); g.addColorStop(.5,'rgba(255,255,255,.18)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,w,h); });
+  const glowM = (color, op) => new THREE.SpriteMaterial({map:glowT, color, transparent:true, opacity:op==null?1:op, depthWrite:false, blending:THREE.AdditiveBlending, toneMapped:false});
+
+  /* ---- the room: 12 wide, 5.2 high; the back wall at z -6 with a tall arched window; he stands at z 3.6 ---- */
+  const RW=6, H=5.2, BZ=-3.9, FZ=7.5;
+  const stoneT = ctex(512, 512, (x,w,h) => { const b=K.wall.map(n=>Math.min(255,n*1.15)); x.fillStyle=`rgb(${b})`; x.fillRect(0,0,w,h);
+    for(let r=0;r<8;r++) for(let c=-1;c<5;c++){ const bw=w/4, bh=h/8, ox=(r%2)*bw/2, v=.82+rnd()*.3;
+      x.fillStyle=`rgb(${b.map(n=>Math.round(n*v)).join(',')})`; x.fillRect(c*bw+ox+3, r*bh+3, bw-6, bh-6);
+      x.fillStyle='rgba(255,240,210,.08)'; x.fillRect(c*bw+ox+3, r*bh+3, bw-6, 4); }
+    for(let n=0;n<1400;n++){ x.fillStyle=`rgba(0,0,0,${rnd()*.06})`; x.fillRect(rnd()*w, rnd()*h, 2, 2); } }, [3, 1.6]);
+  const woodT = ctex(512, 512, (x,w,h) => { const base=[122,78,42]; for(let i=0;i<8;i++){ const v=.8+rnd()*.35; x.fillStyle=`rgb(${base.map(n=>Math.round(n*v)).join(',')})`; x.fillRect(i*w/8,0,w/8,h);
+      x.fillStyle='rgba(0,0,0,.35)'; x.fillRect(i*w/8,0,2,h); for(let k=0;k<26;k++){ x.fillStyle=`rgba(40,20,5,${rnd()*.18})`; x.fillRect(i*w/8+rnd()*w/8, 0, 1+rnd()*2, h); }
+      x.fillStyle='rgba(0,0,0,.3)'; x.fillRect(i*w/8, rnd()*h, w/8, 2); } }, [6, 6]);
+  const marbleT = ctex(512, 512, (x,w,h) => { x.fillStyle='#e8dcc6'; x.fillRect(0,0,w,h); for(let i=0;i<2;i++) for(let j=0;j<2;j++){ x.fillStyle=(i+j)%2?'#d9c7a6':'#efe5d2'; x.fillRect(i*w/2+2,j*h/2+2,w/2-4,h/2-4); }
+      x.strokeStyle='rgba(150,120,80,.25)'; for(let n=0;n<22;n++){ x.beginPath(); let px=rnd()*w, py=rnd()*h; x.moveTo(px,py); for(let k=0;k<6;k++){ px+=rnd()*60-30; py+=rnd()*60-30; x.lineTo(px,py); } x.stroke(); } }, [8, 8]);
+  const stoneFloorT = ctex(512, 512, (x,w,h) => { x.fillStyle='#6b6258'; x.fillRect(0,0,w,h); for(let i=0;i<4;i++) for(let j=0;j<4;j++){ const v=.85+rnd()*.3; x.fillStyle=`rgb(${[150,140,124].map(n=>Math.round(n*v)).join(',')})`; x.fillRect(i*w/4+3,j*h/4+3,w/4-6,h/4-6); } }, [7, 7]);
+  const wallM = lamb({map:stoneT});
+  const floorT = K.floor==='wood' ? woodT : K.floor==='marble' ? marbleT : stoneFloorT;
+  const floorM = lamb({map:floorT});
+  const floor = plane(RW*2, FZ-BZ, floorM); floor.rotation.x=-Math.PI/2; floor.position.set(0,0,(FZ+BZ)/2); scene.add(floor);
+  if(K.floor==='glass'){ const g = plane(2.6, 3.4, basic({color:0x7fd0ff, transparent:true, opacity:.28})); g.rotation.x=-Math.PI/2; g.position.set(0,.01,-2.6); scene.add(g); }
+  const ceil = plane(RW*2, FZ-BZ, basic({color:new THREE.Color(K.trim).multiplyScalar(.55)})); ceil.rotation.x=Math.PI/2; ceil.position.set(0,H,(FZ+BZ)/2); scene.add(ceil);
+  for(let z=BZ+1; z<FZ; z+=2.2){ const b=box(RW*2, .26, .34, basic({color:new THREE.Color(K.trim).multiplyScalar(.8)})); b.position.set(0,H-.13,z); scene.add(b); }
+  // the back wall with its window: an arch 3.6 wide, sill at 1.25, top at 4.65
+  const WW=3.4, WS=1.05, WC=3.2;
+  { const s = new THREE.Shape(); s.moveTo(-RW,0); s.lineTo(RW,0); s.lineTo(RW,H); s.lineTo(-RW,H); s.lineTo(-RW,0);
+    const hole = new THREE.Path(); hole.moveTo(-WW,WS); hole.lineTo(WW,WS); hole.lineTo(WW,WC); hole.absellipse(0,WC,WW,1.5,0,Math.PI,false); hole.lineTo(-WW,WS); s.holes.push(hole);
+    const g = new THREE.ShapeGeometry(s, 24), uv=g.attributes.uv, p=g.attributes.position; for(let i=0;i<uv.count;i++) uv.setXY(i, p.getX(i)/4, p.getY(i)/3.2);
+    const m = new THREE.Mesh(g, wallM); m.position.z=BZ; scene.add(m);
+    const sill = box(WW*2+.5, .16, .5, basic({color:K.trim})); sill.position.set(0, WS-.08, BZ+.12); scene.add(sill);
+    const frameM = basic({color:new THREE.Color(K.trim).multiplyScalar(.7)});
+    [[0, (WS+WC+1.5)/2, .07, WC+1.5-WS], [-WW/2, (WS+WC+1.2)/2, .05, WC+1.2-WS], [WW/2, (WS+WC+1.2)/2, .05, WC+1.2-WS], [0, WC-.2, WW*2, .07]].forEach(([x,y,w,h]) => { const b=box(w,h,.08,frameM); b.position.set(x,y,BZ+.02); scene.add(b); });
+    // what is outside: the land's picture, a night sky of stars, or a desert dawn
+    const VZ=BZ-6, VW=20, VH=11.2;
+    let viewM;
+    if(K.view==='night' || K.view==='dawn'){ const night = K.view==='night';
+      viewM = basic({map:ctex(512, 512, (x,w,h) => { const g=x.createLinearGradient(0,0,0,h); if(night){ g.addColorStop(0,'#050a24'); g.addColorStop(.7,'#1a2458'); g.addColorStop(1,'#33306a'); }
+        else { g.addColorStop(0,'#3a4a8a'); g.addColorStop(.55,'#f0a070'); g.addColorStop(.75,'#ffd8a0'); g.addColorStop(.76,'#8a5a3a'); g.addColorStop(1,'#5a3a28'); }
+        x.fillStyle=g; x.fillRect(0,0,w,h); if(!night){ x.fillStyle='#6a4430'; x.beginPath(); x.moveTo(0,h*.78); for(let i=0;i<=8;i++) x.lineTo(i*w/8, h*(.62+rnd()*.14)); x.lineTo(w,h); x.lineTo(0,h); x.fill(); }
+        for(let n=0;n<(night?260:40);n++){ x.fillStyle=`rgba(255,255,240,${(night?.3:.15)+rnd()*.6})`; x.beginPath(); x.arc(rnd()*w, rnd()*h*(night?.85:.4), rnd()*1.4+.3, 0, 7); x.fill(); } })}); }
+    else viewM = basic({map:pic(K.view==='world-r2-skyline' ? ['world-r2-skyline-1','world-r2-skyline-2'] : [K.view], {max:2400})});
+    const view = plane(VW, VH, viewM); view.position.set(0, WC-.2, VZ); scene.add(view);
+    const veil = plane(WW*2, WC+1.5-WS, basic({color:0xffffff, transparent:true, opacity:.08, depthWrite:false})); veil.position.set(0,(WS+WC+1.5)/2,BZ-.01); scene.add(veil);   // a soft pane of glass
+  }
+  // the side walls, with a low wooden wainscot
+  [-1,1].forEach(s => { const g=plane(FZ-BZ, H, wallM); g.rotation.y=-s*Math.PI/2; g.position.set(s*RW, H/2, (FZ+BZ)/2); scene.add(g);
+    const w=plane(FZ-BZ, .9, lamb({map:woodT, color:0xb08860})); w.rotation.y=-s*Math.PI/2; w.position.set(s*(RW-.01), .45, (FZ+BZ)/2); scene.add(w); });
+  { const w=plane(RW*2, .9, lamb({map:woodT, color:0xb08860})); w.position.set(0,.45,BZ+.01); scene.add(w); }
+  // a round rug under the stand
+  { const rug = new THREE.Mesh(new THREE.CircleGeometry(2.1, 48), basic({map:ctex(256,256,(x,w,h)=>{ const c=w/2; [[c,'#5a1e1e'],[c*.92,'#c9a24a'],[c*.86,'#7a2a26'],[c*.6,'#8e3a2e'],[c*.56,'#c9a24a'],[c*.52,'#7a2a26']].forEach(([r,f])=>{ x.fillStyle=f; x.beginPath(); x.arc(c,c,r,0,7); x.fill(); }); })}));
+    rug.rotation.x=-Math.PI/2; rug.position.set(0,.012,.7); scene.add(rug); }
+
+  /* ---- the reading stand (a carved oak shtender) in the exact middle; his card rests on its top ---- */
+  const SZ=.5, ST=.82, SW=1.9;
+  const oakT = ctex(256, 256, (x,w,h) => { x.fillStyle='#7a4a22'; x.fillRect(0,0,w,h); for(let k=0;k<60;k++){ x.fillStyle=`rgba(40,18,4,${.08+rnd()*.15})`; x.fillRect(0, rnd()*h, w, 1+rnd()*2); }
+    x.strokeStyle='rgba(255,210,140,.35)'; x.lineWidth=6; x.strokeRect(22,22,w-44,h-44); x.strokeStyle='rgba(30,12,2,.45)'; x.lineWidth=3; x.strokeRect(30,30,w-60,h-60); });
+  const oak = lamb({map:oakT});
+  { const front = box(SW*.82, ST-.06, .08, oak); front.position.set(0,(ST-.06)/2,SZ+.24); scene.add(front);
+    const top = box(SW, .07, .62, lamb({color:0x8a5428})); top.position.set(0, ST, SZ); top.rotation.x=.28; scene.add(top);
+    const base = box(SW*.9, .09, .7, lamb({color:0x4a2a10})); base.position.set(0,.045,SZ); scene.add(base);
+    const shade = new THREE.Mesh(new THREE.CircleGeometry(1.1, 32), basic({color:0x000000, transparent:true, opacity:.35, depthWrite:false})); shade.rotation.x=-Math.PI/2; shade.position.set(0,.02,SZ+.1); shade.scale.set(1,.55,1); scene.add(shade); }
+  // the shaft of gold light from above, onto the stand
+  const shaft = plane(2.4, H, basic({map:ctex(64, 256, (x,w,h) => { const g=x.createLinearGradient(0,0,0,h); g.addColorStop(0,'rgba(255,236,170,.0)'); g.addColorStop(.15,'rgba(255,236,170,.35)'); g.addColorStop(1,'rgba(255,236,170,0)'); x.fillStyle=g; x.fillRect(0,0,w,h);
+    const s=x.createLinearGradient(0,0,w,0); s.addColorStop(0,'rgba(0,0,0,1)'); s.addColorStop(.5,'rgba(0,0,0,0)'); s.addColorStop(1,'rgba(0,0,0,1)'); x.globalCompositeOperation='destination-out'; x.fillStyle=s; x.fillRect(0,0,w,h); }),
+    transparent:true, depthWrite:false, blending:THREE.AdditiveBlending}));
+  shaft.position.set(0, H/2+.3, SZ-.3); scene.add(shaft);
+  const pool = new THREE.Sprite(glowM(0xffe4a0, .55)); pool.position.set(0, ST+.2, SZ-.1); pool.scale.set(3.2, 2.2, 1); scene.add(pool);
+
+  /* ---- the room's light: a soft fill, warm gold from above onto the stand, the window's daylight, and his lights (brighter as they fill) ---- */
+  const amb = new THREE.HemisphereLight(0xffe8c8, new THREE.Color(K.mood).multiplyScalar(3), 1.1); scene.add(amb);
+  const sun = new THREE.PointLight(0xffe0a0, 10, 10, 1.1); sun.position.set(0, 3.6, SZ+.4); scene.add(sun);
+  const win = new THREE.PointLight(K.view==='night' ? 0x8090ff : 0xdfe8ff, 6, 12, 1.2); win.position.set(0, 3, BZ+1.2); scene.add(win);
+  const wallL = [-1,1].map(s => { const p = new THREE.PointLight(K.glow, 0, 10, 1.2); p.position.set(s*(RW-1.2), 2.8, -2.4); scene.add(p); return p; });
+  const hearthL = K.feature==='hearth' ? (() => { const p = new THREE.PointLight(0xff8a3a, 9, 8, 1.3); p.position.set(RW-.9, .9, -2.7); scene.add(p); return p; })() : null;
+  /* ---- one feature that makes the room this land's ---- */
+  const flick = [];
+  if(K.feature==='hearth'){ const s=1, z=-2.7; const arch=plane(1.5, 1.4, basic({color:0x120804})); arch.rotation.y=-Math.PI/2; arch.position.set(s*(RW-.02), .7, z); scene.add(arch);
+    const mantle=box(.3, .14, 2, basic({color:0x5a3e28})); mantle.position.set(s*(RW-.15), 1.48, z); scene.add(mantle);
+    const fire=new THREE.Sprite(glowM(0xff8a2a, .95)); fire.position.set(s*(RW-.45), .45, z); fire.scale.set(1.6,1.2,1); scene.add(fire); flick.push(fire);
+    const fire2=new THREE.Sprite(glowM(0xffd060, .8)); fire2.position.set(s*(RW-.5), .3, z); fire2.scale.set(.8,.6,1); scene.add(fire2); flick.push(fire2); }
+  if(K.feature==='books'){ const spT = ctex(512, 256, (x,w,h) => { x.fillStyle='#2a1608'; x.fillRect(0,0,w,h); for(let r=0;r<3;r++){ let at=6; while(at<w-10){ const bw=10+rnd()*14, bh=h/3-24-rnd()*14;
+        x.fillStyle=['#5a1a14','#1e2c4a','#24401e','#4a2a10','#3a1438'][Math.floor(rnd()*5)]; x.fillRect(at, r*h/3+(h/3-8-bh), bw, bh);
+        x.fillStyle='#d9b45a'; x.fillRect(at+2, r*h/3+(h/3-8-bh)+8, bw-4, 3); x.fillRect(at+2, r*h/3+h/3-22, bw-4, 3); at+=bw+2; }   // plain gold bands on the spines: no writing
+        x.fillStyle='#6a4020'; x.fillRect(0, r*h/3+h/3-8, w, 8); } });
+    [-1,1].forEach(s => { const sh=plane(5.2, 2.6, basic({map:spT})); sh.rotation.y=-s*Math.PI/2; sh.position.set(s*(RW-.03), 2.3, -2.6); scene.add(sh); }); }
+  if(K.feature==='plants' || K.feature==='water'){ for(let n=0;n<6;n++){ const s=n%2?1:-1, z=-5+n*.9; const leaf=new THREE.Sprite(glowM(K.feature==='water'?0x6ab0ff:0x5fbf6a, .25)); leaf.position.set(s*(RW-.8), .6+rnd()*.8, z); leaf.scale.set(1.6,1.6,1); scene.add(leaf); } }
+  if(K.feature==='alcoves' || K.feature==='arches'){ [-1,1].forEach(s => [-4.2,-1.4].forEach(z => { const a=plane(1.4, 2.4, basic({color:K.feature==='arches'?0xbfd8ff:new THREE.Color(K.trim).multiplyScalar(.5)})); a.rotation.y=-s*Math.PI/2; a.position.set(s*(RW-.02), 2.1, z); scene.add(a); })); }
+  if(K.feature==='table'){ const t=box(3.2, .1, 1, basic({color:0x6a4020})); t.position.set(0,.8,-4.2); scene.add(t); }
+
+  /* ---- his lights: one per skill of the land, round the walls (stars: in the sky through the window) ---- */
+  const lit = (opts.lights||[]).slice(), N = lit.length, L = [];
+  const spots = (() => { const out = [];
+    if(K.light==='star'){ for(let i=0;i<N;i++){ const a=(i+.5)/N; out.push({p:[(a-.5)*2*WW*1.05, WC+.25+Math.sin(i*2.1)*.55+(i%2)*.35, BZ-.6], sky:true}); } return out; }
+    // a path along the left wall, the back wall (beside the window) and the right wall
+    const seg = [[[-RW+.25, 2.6, 1.6],[-RW+.25, 2.6, BZ+.6]], [[-RW+.5, 2.6, BZ+.25],[-WW-.4, 2.6, BZ+.25]], [[WW+.4, 2.6, BZ+.25],[RW-.5, 2.6, BZ+.25]], [[RW-.25, 2.6, BZ+.6],[RW-.25, 2.6, 1.6]]];
+    const len = seg.map(([a,b]) => Math.hypot(b[0]-a[0], b[2]-a[2])), tot = len.reduce((a,b)=>a+b,0);
+    for(let i=0;i<N;i++){ let d=(i+.5)/N*tot, k=0; while(k<3 && d>len[k]){ d-=len[k]; k++; } const [a,b]=seg[k], f=Math.min(1,d/len[k]);
+      out.push({p:[a[0]+(b[0]-a[0])*f, 2.45+((i%2)?.35:0), a[2]+(b[2]-a[2])*f], wall:k}); }
+    return out; })();
+  const gold = basic({color:0xa8843a});
+  const JEWEL = [0xff4a5a, 0x3ad07a, 0x4a8aff, 0xffc93a, 0xc05aff, 0x3ad0d0];
+  spots.forEach((s, i) => { const g = new THREE.Group(); g.position.set(...s.p); if(s.wall!=null) g.rotation.y = s.wall===0 ? Math.PI/2 : s.wall===3 ? -Math.PI/2 : 0; scene.add(g);
+    const kind = K.light; let body = null, onC = new THREE.Color(K.glow), offC = new THREE.Color(0x5a4a38);
+    if(kind==='lantern' || kind==='lamp'){ const hook=box(.04,.32,.04,gold); hook.position.y=.32; g.add(hook); body=new THREE.Mesh(new THREE.CylinderGeometry(.11,.13,.3,6), basic({color:offC})); g.add(body);
+      const cap=new THREE.Mesh(new THREE.ConeGeometry(.15,.14,6), gold); cap.position.y=.22; g.add(cap); }
+    else if(kind==='orb'){ const ch=box(.015,.6,.015,gold); ch.position.y=.4; g.add(ch); body=new THREE.Mesh(new THREE.SphereGeometry(.14,16,12), basic({color:0x2a3440})); g.add(body); }
+    else if(kind==='jewel'){ const set=new THREE.Mesh(new THREE.CircleGeometry(.2,6), gold); g.add(set); body=new THREE.Mesh(new THREE.OctahedronGeometry(.13), basic({color:0x403830})); body.position.z=.06; g.add(body); onC=new THREE.Color(JEWEL[i%JEWEL.length]); }
+    else if(kind==='blossom'){ const st=box(.03,.5,.03,basic({color:0x3a6a2a})); st.position.y=-.3; g.add(st); body=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8), basic({color:0x4a6a3a})); g.add(body); }
+    else if(kind==='banner'){ const pole=box(.7,.04,.04,gold); pole.position.y=.5; g.add(pole); body=plane(.56,1,basic({color:i%2?0x1e2c6a:0xc9a23a, side:THREE.DoubleSide})); body.geometry.translate(0,-.5,0); body.position.y=.48; body.position.z=.03; g.add(body); onC=new THREE.Color(i%2?0x2a3c9a:0xffd34d); offC=onC.clone(); }
+    else if(kind==='key'){ const board=plane(.5,.6,basic({color:0x3a2210})); g.add(board); body=new THREE.Mesh(new THREE.TorusGeometry(.08,.025,6,16), basic({color:0x2a1a0a})); body.position.set(0,.1,.03); g.add(body);
+      const stem=box(.03,.26,.03,body.material); stem.position.set(0,-.08,.03); g.add(stem); }
+    else if(kind==='sefer'){ const shelf=box(.6,.04,.26,basic({color:0x5a3418})); shelf.position.y=-.2; g.add(shelf); body=box(.12,.36,.24,basic({color:0x5a1a14})); g.add(body); onC=new THREE.Color(0xd9b45a); offC=new THREE.Color(0x2a1a10); }
+    else if(kind==='star'){ body=null; }
+    const halo = new THREE.Sprite(glowM(kind==='star' ? K.glow : onC, 0)); halo.scale.setScalar(kind==='star' ? .7 : 1.1); g.add(halo); if(body) halo.position.z = .12;
+    const dot = kind==='star' ? new THREE.Sprite(glowM(0xffffff, .12)) : null; if(dot){ dot.scale.setScalar(.12); g.add(dot); }
+    if(kind==='banner') body.scale.y = .15;   // a rolled-up banner: it unfurls when lit
+    if(kind==='sefer') body.scale.set(1,1,1), body.visible = false;   // an empty spot on his shelf
+    L.push({g, body, halo, dot, kind, onC, offC, on:false, t:0, burst:0});
+  });
+  function setOn(l, v, k){ l.on = v; const a = v ? 1 : 0;   // k: 0..1 of the way lit
+    if(l.body){ if(l.kind==='banner') l.body.scale.y = .15 + .85*k; else if(l.kind==='sefer'){ l.body.visible = k>0; l.body.scale.y = Math.max(.05,k); l.body.material.color.copy(l.offC).lerp(l.onC, k*.4); }
+      else l.body.material.color.copy(l.offC).lerp(l.onC, k); }
+    l.halo.material.opacity = (l.kind==='banner'||l.kind==='sefer' ? .35 : .9) * k + (l.kind==='sefer' ? 0 : .07);   // even unlit, a faint glint: a light waiting for him if(l.dot){ l.dot.material.opacity = .12 + .88*k; l.dot.scale.setScalar(.12 + .1*k); }
+    void a; }
+  L.forEach((l, i) => { setOn(l, !!lit[i], lit[i] ? 1 : 0); });
+  const warm = () => L.length ? L.filter(l=>l.on).length / L.length : 0;
+  function tint(){ const w = warm(); wallL.forEach(p => p.intensity = 1.5 + 9*w); amb.intensity = .5 + .25*w; pool.material.opacity = .4 + .3*w; }
+  tint();
+
+  /* ---- the camera: a 7-year-old's eyes, straight on, still; only a slow breath and a little look toward the pointer ---- */
+  const EYE=1.18; let CZ=3.7;   // on a phone (tall screen) he stands further back, so the walls and his lights show beside the stand
+  const ptr={x:0,y:0,tx:0,ty:0}; const move=e=>{ ptr.tx=(e.clientX/innerWidth-.5)*2; ptr.ty=(e.clientY/innerHeight-.5)*2; }; addEventListener('pointermove', move);
+  function size(){ const w=innerWidth, h=innerHeight; R3.setSize(w,h,false); cam.aspect=w/h; CZ = cam.aspect<1 ? 6.2 : 3.7; cam.fov = cam.aspect<1 ? 70 : Math.min(62, Math.max(46, 2*Math.atan(Math.tan(30*Math.PI/180)/cam.aspect*1.6)*180/Math.PI)); cam.updateProjectionMatrix(); }
+  size(); addEventListener('resize', size);
+  const look = new THREE.Vector3(), v = new THREE.Vector3();
+  let on=true, raf=0, last=performance.now(), t0=last;
+  function frame(t){ if(!on) return; raf=requestAnimationFrame(frame); const dt=Math.min(.05,(t-last)/1000); last=t; kit.pace(dt, size);
+    ptr.x+=(ptr.tx-ptr.x)*Math.min(1,dt*2); ptr.y+=(ptr.ty-ptr.y)*Math.min(1,dt*2);
+    const intro = Math.min(1, (t-t0)/1800), e = 1-Math.pow(1-intro, 3);   // the first moment: a soft settle toward the stand
+    cam.position.set(Math.sin(t/6000)*.05 + ptr.x*.08, EYE + Math.sin(t/3200)*.012, CZ + (1-e)*1.1);
+    look.set(ptr.x*.35, 2.2 - ptr.y*.12, BZ); cam.lookAt(look);
+    if(hearthL) hearthL.intensity = 8 + 2.5*Math.sin(t/97) + 1.5*Math.sin(t/41);
+    flick.forEach((f,n) => { const k = .85 + .15*Math.sin(t/(90+n*37)) + .08*Math.sin(t/53+n); f.material.opacity = Math.min(1, .75*k); f.scale.y = (n?.6:1.2)*k; });
+    for(const l of L){ if(l.burst>0){ l.burst = Math.max(0, l.burst-dt/1.4); const k = 1-l.burst; setOn(l, true, Math.min(1, k*1.4)); l.halo.scale.setScalar((l.kind==='star'?.7:1.1)*(1 + 1.6*Math.sin(Math.min(1,k)*Math.PI))); if(!l.burst) l.halo.scale.setScalar(l.kind==='star'?.7:1.1); }
+      else if(l.on){ l.t += dt; l.halo.material.opacity = (l.kind==='banner'||l.kind==='sefer' ? .3 : .78) + .12*Math.sin(l.t*1.7 + l.g.position.x); } }
+    R3.render(scene, cam); }
+  raf=requestAnimationFrame(frame);
+  // where the stand's top is on the screen (quest.js rests the card there, and its lip in front)
+  function stand(){ cam.updateMatrixWorld(); const ps = [[-SW/2, ST+.04, SZ+.28], [SW/2, ST+.04, SZ+.28], [0, .02, SZ+.3]].map(p => { v.set(...p).project(cam); return [(v.x+1)/2*innerWidth, (1-v.y)/2*innerHeight]; });
+    return {left:ps[0][0], right:ps[1][0], top:(ps[0][1]+ps[1][1])/2, floor:ps[2][1]}; }
+  // light one more (it was dark; he made the skill SOLID): it flares up, the room grows a little warmer
+  function light(i){ const l = L[i]; if(!l || l.on) return false; l.on = true; l.burst = 1; tint(); return true; }
+  function at(i){ const l = L[i]; if(!l) return null; l.g.getWorldPosition(v); v.project(cam); return [(v.x+1)/2*innerWidth, (1-v.y)/2*innerHeight]; }
+  if(opts.debug) window.__kkr = {L, cam, K, key};
+  return {canvas: cv, room: key,
+    ready: Promise.race([Promise.all(waits), new Promise(r=>setTimeout(r,6000))]),
+    stand, light, at, lights: () => L.map(l=>l.on), step(){},
+    stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); kit.cleanup(scene); made.forEach(t=>t.dispose()); }
+  };
+}
