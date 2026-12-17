@@ -50,7 +50,7 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 2. When 2L fills `game`/`code` in program.json for the 19 math lessons: run `mk.py` (plan.js) and `node v2/tests/half.js`.
 3. When a game adds a level whose lesson is built: add the line to `HALF.map` (the test fails until it is there).
 4. Between those: review the oldest unreviewed queue batch (never my own).
-5. NOW (2026-12-17 06:17 UTC): BLEND-3 waits for review (claimed by session_01BjtXCTDPUBxtw94zNRwtEq). When it comes back: fix every point, then ask BLEND-4 (the phone banner move in stage.css). Meanwhile: run half.js after each new built lesson lands (g2-27..30 have no Switch Yard rung yet; g7-math lessons have "(game to find)"), and review the oldest unclaimed queue batch.
+5. NOW (2026-12-17 06:17 UTC): BLEND-3 waits for review (claimed by session_01BjtXCTDPUBxtw94zNRwtEq). BLEND-3 PASSED 06:28 UTC (`blend-3-bjtx.json`; its notes are for 3G and 2G2, listed below); CHANGES lines written. BLEND-4 (the phone banner) asked 06:32 UTC: waits for review. Next after it: run half.js when new lessons or game lines land; map them. Meanwhile: run half.js after each new built lesson lands (g2-27..30 have no Switch Yard rung yet; g7-math lessons have "(game to find)"), and review the oldest unclaimed queue batch.
 
 ## Decided (and why)
 - Readiness comes only from `HALF.map` (the test checks each line against the game's bank), so the stage never loads a game's bank.
