@@ -136,8 +136,12 @@ export async function createYard(canvas) {
   const crane = new THREE.Group(); crane.position.set(-6.2, 0, -4.6); scene.add(crane);
   const mast = box(0.45, 9, 0.45, plank); mast.position.y = 4.5; crane.add(mast);
   [-1, 1].forEach(s => { const st = box(0.22, 5, 0.22, plank); st.position.set(s * 0.9, 2.2, 0); st.rotation.z = s * 0.35; crane.add(st); });
-  const wheel = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.13, 10, 28), plank); wheel.position.set(0, 1.5, 0.9); wheel.castShadow = true; crane.add(wheel);
-  for (let i = 0; i < 8; i++) { const sp = box(0.08, 2.7, 0.08, plank); sp.position.copy(wheel.position); sp.rotation.z = i * Math.PI / 8; crane.add(sp); }
+  /* the treadwheel: the painted spoked wheel (game-wheel-wagon) on both faces of a wide drum; it turns while the crane hoists */
+  const twPic = TL.load('/pics/game-wheel-wagon.webp'); twPic.colorSpace = THREE.SRGBColorSpace;
+  const twFace = new THREE.MeshStandardMaterial({ map: twPic, emissiveMap: twPic, emissive: 0x806040, transparent: true, alphaTest: 0.4, roughness: 0.85, side: THREE.DoubleSide });
+  const wheel = new THREE.Group(); wheel.position.set(0, 1.5, 0.9); crane.add(wheel);
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 0.8, 28, 1, true), plank); drum.rotation.x = Math.PI / 2; drum.castShadow = true; wheel.add(drum);
+  [-0.4, 0.4].forEach(z => { const f = new THREE.Mesh(new THREE.CircleGeometry(1.4, 32), twFace); f.position.z = z; wheel.add(f); });
   const slew = new THREE.Group(); slew.position.y = 8.8; crane.add(slew);
   const boom = box(9.5, 0.35, 0.35, plank); boom.position.x = 3.7; slew.add(boom);
   const ropeM = new THREE.MeshStandardMaterial({ map: tex('rope', 1, 6), roughness: 1 });
