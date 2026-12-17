@@ -56,6 +56,14 @@ There are two kinds of rules:
 15. **Games: a mistake is seen, not read (HoS 2026-12-16: "the mistake somehow should be visible, not like a whole written text of why the mistake is wrong").** In every game a wrong answer shows its consequence in the game's world (the wall topples, the bridge falls short and the walkers drop into the net and climb back up, the wagon tips), and what was missing or extra is visible (a glowing outline of the right answer). Dramatic and a little funny, never frightening or hurt. At most one short line of words after it. And every piece he handles shows at a glance what it is (its own shape, colour and value written on it).
 16. **Games are a great game, not a quiz with pictures (HoS 2026-12-17: "another level of exciting ... the graphics, movement and story, action and suspense, all the ingredients of a great game").** Every 2.0 game scores 4 or more on each of the 10 ingredients in `docs/v2-all/GREAT-GAMES.md`: story and goal, suspense and a big finale, movement everywhere, painted graphics, instant feel, dramatic harmless mistakes, something new every few levels, progress he keeps, sound and music, and the skill as the action. A game below 4 on any one is not done.
 
+17. **Game art is painted for that game, never drawn in code (HoS 2026-12-17: "all of the art should be custom made by the ChatGPT account, painted for each cause, and they can be emailed to our picture account").** Every character, person, animal, building, vehicle, prop, background, texture and title picture in a game is a painting made for that game by the HoS's image account. It is ordered by email as one numbered kit per game (`docs/art-orders/`), checked against its order and the picture rules, and put in `art/` with its catalog row. Code may draw only:
+   - movement, light, particles, glows and outlines;
+   - the numbers, letters and words he reads;
+   - buttons from the kit;
+   - 3D shapes covered by painted textures.
+
+   Never people or things built from circles, boxes or default 3D shapes. A code-drawn stand-in is allowed only while its painting is on order: it is listed under "Stand-ins" in the game's HANDOFF with its order number, the order goes out the same day, and a game with a stand-in is not done.
+
 ## AIM FOR (a shortfall needs a written reason the reviewer accepts)
 | Target | Number |
 |---|---|
@@ -81,5 +89,5 @@ A NEVER BEND rule has no exceptions. The checker never accepts one, even if some
 
 ## How it is checked
 - **Automatically:** `audit.py` (LAUNCH-PROMPT.md 4b). It plays each lesson and shows MEETS THE RULES or FAILS on the Core Program page. A part that is missing entirely breaks NEVER BEND 3. A part that is there but below its number misses an AIM FOR target.
-- **By the reviewer:** rules 1, 2, 7, 8, 11, 12 and 14 (games: 15 and 16, the scorecard), the appeal, and the exceptions (rule 11 with `decodable.py`'s list in hand).
+- **By the reviewer:** rules 1, 2, 7, 8, 11, 12 and 14 (games: 15, 16 the scorecard, 17 painted art), the appeal, and the exceptions (rule 11 with `decodable.py`'s list in hand).
 - **Fix it once:** a problem in many lessons is fixed in the lesson maker or the stage. It is logged in `docs/v2-all/CHANGES.md`, and every lesson using it is checked again.

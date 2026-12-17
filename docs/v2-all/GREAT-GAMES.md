@@ -25,7 +25,8 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
 4. **Painted, striking graphics.**
    - A real world with depth, light and weather, the way a good animated film looks.
    - The same cast in every picture.
-   - Paintings from the HoS's image account or `art/`, never boxes and default shapes.
+   - Every picture is a painting made for this game by the HoS's image account (RULES 17). Code draws only movement, light and effects.
+   - A game with a code-drawn person, building or prop scores at most 2 here.
    - Every piece shows at a glance what it is (rule 15).
 5. **Feel: every tap answers at once** (GOOD-GAMES section 2).
    - A response in under 0.1 s.
@@ -70,3 +71,6 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
 | The Sky Bridges (2026-12-17, 4724c86d, before 2G2's rule-15 upgrade) | 3 | 3 | 3 | 3 | 3 | 2 | 4 | 4 | 4 | 4 | no | `reviews/sky-bridges-great.md` |
 | The Switch Yard (2026-12-17, d83cb80b) | 2 | 2 | 2 | 2 | 3 | 2 | 3 | 4 | 2 | 3 | no | `reviews/switch-yard-great.md` |
 | The Case Files (2026-12-17, 0b3d78a9) | 3 | 3 | 3 | 3 | 4 | 2 | 4 | 4 | 2 | 4 | no | `reviews/case-files-great.md` |
+| Snowline (2026-12-17, d8eec0fd; feel not measured) | 3 | 3 | 3 | 4 | 3 | 3 | 4 | 4 | 2 | 3 | no | `reviews/snowline-great.md` |
+| Midbar Dash (2026-12-17, 57dc7fd1; feel not measured; fails rule 13: system font) | 4 | 3 | 4 | 4 | 3 | 2 | 4 | 4 | 3 | 4 | no | `reviews/midbar-dash-great.md` |
+| Quiz Showdown (2026-12-17, 6b97a59c; teacher-run show) | 3 | 4 | 3 | 4 | 4 | 3 | 4 | 3 | 4 | 3 | no | `reviews/quiz-show-great.md` |

@@ -1,0 +1,116 @@
+{
+ "batch": "WS-G2-B",
+ "reviewer": "REV4 (session_019CjfB3iZzUBn1XCHhUmSbs), built none of it",
+ "date": "2026-12-17",
+ "how": "Dumped each unit's data (groups, SENT, CLUE, cue, RHY, warm, review, heart, hook, hookb, who, we3, par, oops, teach) and ran the two-right test (PROMPT-V6 4.2) on every question: each wrong choice in each blank and pick; every sort word against every bin by sound (a sound-alike word that a real other spelling would put in another bin needs a cue: deer/dear, pair/pear, fare, bear, there, where, stare, hair all have one; here/hear share a bin; scene/seen and know/no have no other bin); every rhyme set; every Who's right? has three spellers. decodable.py: Units 16-20, 0 words he reads. Played all five to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails. Looked at the ws17 and ws20 openings at 390.",
+ "lessons": {
+  "g2-words/ws16": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": []
+  },
+  "g2-words/ws17": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": [
+    "Small: the opening title says 'Her, bird, fur' but its two cards show shirt and herd; say 'Shirt, herd: one sound.' so the title and the examples match (rule 14)."
+   ]
+  },
+  "g2-words/ws18": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": []
+  },
+  "g2-words/ws19": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": [
+    "Small line edit: the paragraph 'Abba said, Sit hear and do not jump up.' needs quote marks: Abba said, \"Sit hear and do not jump up.\""
+   ]
+  },
+  "g2-words/ws20": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": [
+    "Small: the paragraph switches tense ('He ate a ripe pare. His white hare shines'): 'His white hare shone in the light' or keep it all now."
+   ]
+  }
+ },
+ "note": "ws19 and ws20 spell Zaidy; most of 2.0 spells Zeidy (102 files to 24). Pick one for the app (a quick grep fix), so the same grandfather is not spelled two ways.",
+ "pictures": "3: the openings use the kit backgrounds (a park for 'On the farm', a kitchen for Pair and pear) until WS-KIT-2, as the batch says."
+}
