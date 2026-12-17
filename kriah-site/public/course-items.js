@@ -144,7 +144,7 @@ const ITEMS = {
     {"show":"אָגָב","say":"aw-gawv","kind":"made"},
     {"show":"גָּב","say":"gawv","kind":"made"},
     {"show":"גָּאָב","say":"gaw-awv","kind":"made"},
-    {"show":"בָּאָג","say":"baw-awg","kind":"made"},
+    {"show":"גָּבָב","say":"gaw-vawv","kind":"made"},
     {"show":"אָגָג","say":"aw-gawg","kind":"made"},
     {"show":"בָּב","say":"bawv","kind":"made"}
   ],
@@ -218,16 +218,16 @@ const ITEMS = {
     {"show":"הָבָ","say":"haw-vaw","kind":"made"},
     {"show":"הָגָ","say":"haw-gaw","kind":"made"},
     {"show":"ח   ה","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
-    {"show":"הָג","say":"hawg","kind":"made"},
-    {"show": "בָּהָג", "say": "baw-hawg", "kind": "made"}
+    {"show":"הָד","say":"hawd","kind":"made"},
+    {"show": "גָּהָד", "say": "gaw-hawd", "kind": "made"}
   ],
   check2: [
     {"show":"הָב","say":"hawv","kind":"made"},
     {"show":"גָּהָב","say":"gaw-hawv","kind":"made"},
-    {"show": "אָהָג", "say": "aw-hawg", "kind": "made"},
+    {"show": "בָּהָב", "say": "baw-hawv", "kind": "made"},
     {"show":"הָדָג","say":"haw-dawg","kind":"made"},
     {"show":"הָגָב","say":"haw-gawv","kind":"made"},
-    {"show":"דָּהָג","say":"daw-hawg","kind":"made"}
+    {"show":"דָּהָד","say":"daw-hawd","kind":"made"}
   ],
  },
  "n:ו": {
@@ -252,7 +252,7 @@ const ITEMS = {
   ],
   check: [
     {"show":"בָּוָג","say":"baw-vawg","kind":"made"},
-    {"show":"וָהָג","say":"vaw-hawg","kind":"made"},
+    {"show":"גָּוָד","say":"gaw-vawd","kind":"made"},
     {"show":"אָוָג","say":"aw-vawg","kind":"made"},
     {"show":"ז   ו","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
     {"show":"וָג","say":"vawg","kind":"made"},
@@ -298,7 +298,7 @@ const ITEMS = {
   ],
   check2: [
     {"show":"זָוָ","say":"zaw-vaw","kind":"made"},
-    {"show":"זָהָג","say":"zaw-hawg","kind":"made"},
+    {"show":"זָהָד","say":"zaw-hawd","kind":"made"},
     {"show":"גָּז","say":"gawz","kind":"made"},
     {"show":"בָּוָז","say":"baw-vawz","kind":"made"},
     {"show":"גָּוָז","say":"gaw-vawz","kind":"made"},
@@ -612,7 +612,7 @@ const ITEMS = {
   ],
   check: [
     {"show":"מָטָב","say":"maw-tawv","kind":"made"},
-    {"show":"מָהָג","say":"maw-hawg","kind":"made"},
+    {"show":"מָזָג","say":"maw-zawg","kind":"made"},
     {"show":"מָחָג","say":"maw-chawg","kind":"made"},
     {"show":"ט   מ","say":"Mem","kind":"pick","ask":"Which one is Mem?","answer":"מ"},
     {"show":"מָדָל","say":"maw-dawl","kind":"made"},
@@ -1162,7 +1162,7 @@ const ITEMS = {
     {"show":"קָשָׂף","say":"kaw-sawf","kind":"made"},
     {"show":"שׁ   שׂ","say":"Sin","kind":"pick","ask":"Which one is Sin?","answer":"שׂ"},
     {"show":"הָבָשׂ","say":"haw-vaws","kind":"made"},
-    {"show":"מָקָשׂ","say":"maw-kaws","kind":"made"}
+    {"show":"מָשָׂג","say":"maw-sawg","kind":"made"}
   ],
   check2: [
     {"show":"נָשָׂל","say":"naw-sawl","kind":"made"},
@@ -1403,15 +1403,15 @@ const ITEMS = {
   wedo: [
     {"show":"אִישׁ","say":"eesh","kind":"real","mean":"a man"},
     {"show":"צִי","say":"tzee","kind":"made"},
-    {"show":"הִיח","say":"heech","kind":"made"}
+    {"show":"הִיד","say":"heed","kind":"made"}
   ],
   youdo: [
     {"show":"גִּיל","say":"geel","kind":"real","mean":"joy"},
     {"show":"דִּין","say":"deen","kind":"real","mean":"a law"},
     {"show":"כִּי","say":"kee","kind":"real","mean":"because"},
     {"show":"סִיף","say":"seef","kind":"made"},
-    {"show":"הִיח  אָ  רָ","say":"heech aw raw","kind":"row"},
-    {"show":"שָׂ  הִ  אִיח","say":"saw hee eech","kind":"row"},
+    {"show":"הִיד  אָ  רָ","say":"heed aw raw","kind":"row"},
+    {"show":"שָׂ  הִ  אִיט","say":"saw hee eet","kind":"row"},
     {"show":"שִׂיף  הָ  דִּ","say":"seef haw dee","kind":"row"},
     {"show":"תָּ  לִיץ  מִ","say":"taw leetz mee","kind":"row"}
   ],
@@ -1482,7 +1482,7 @@ const ITEMS = {
     {"show":"גֶּשֶׁם","say":"ge-shem","kind":"real","mean":"rain"},
     {"show":"תָּמֶף","say":"taw-mef","kind":"made"},
     {"show":"פֶּכַק","say":"pe-chak","kind":"made"},
-    {"show":"שַׂנֶח","say":"sa-nech","kind":"made"},
+    {"show":"שַׂנֶט","say":"sa-net","kind":"made"},
     {"show":"בֶּ   בֵּ","say":"beh","kind":"pick","ask":"Which one says \"beh\"?","answer":"בֶּ"},
     {"show":"שִׁ  אֶ  רֶ","say":"shee eh reh","kind":"row"}
   ],
@@ -1520,7 +1520,7 @@ const ITEMS = {
     {"show":"עֵץ","say":"aytz","kind":"real","mean":"a tree"},
     {"show":"עִשֵׁם","say":"ee-shaym","kind":"made"},
     {"show":"שֶׁכֵז","say":"she-chayz","kind":"made"},
-    {"show":"מֵבִשׁ","say":"may-vish","kind":"made"},
+    {"show":"מֵלִב","say":"may-liv","kind":"made"},
     {"show":"בֵּ   בֶּ","say":"bay","kind":"pick","ask":"Which one says \"bay\"?","answer":"בֵּ"},
     {"show":"עֵ  צָ  סֵ","say":"ay tzaw say","kind":"row"}
   ],
@@ -1682,7 +1682,7 @@ const ITEMS = {
     {"show":"עִהֻף","say":"ee-hoof","kind":"made"},
     {"show":"לָתֻץ","say":"law-sootz","kind":"made"},
     {"show":"תֹּמֻן","say":"to-moon","kind":"made"},
-    {"show":"גָּלֻח","say":"gaw-looch","kind":"made"},
+    {"show":"גָּלֻט","say":"gaw-loot","kind":"made"},
     {"show":"בָּתֻן","say":"baw-soon","kind":"made"},
     {"show":"הִשֻׂז","say":"hee-sooz","kind":"made"}
   ],
@@ -1712,7 +1712,7 @@ const ITEMS = {
     {"show":"שׁוּם","say":"shoom","kind":"real","mean":"garlic"},
     {"show":"שׁוּק","say":"shook","kind":"real","mean":"a market"},
     {"show":"תּוּת","say":"toos","kind":"real","mean":"a strawberry"},
-    {"show":"אוּח","say":"ooch","kind":"made"},
+    {"show":"אוּט","say":"oot","kind":"made"},
     {"show":"אוּלָם","say":"oo-lawm","kind":"real","mean":"a hall"},
     {"show":"פּוּרִים","say":"Poo-reem","kind":"real","mean":"Purim"}
   ],
@@ -2590,7 +2590,7 @@ const BANK = {
   {"show":"אִגִ","say":"ee-gee","kind":"made"},
   {"show":"גִּב","say":"giv","kind":"made"},
   {"show":"גִּז","say":"giz","kind":"made"},
-  {"show":"גִּח","say":"gich","kind":"made"}
+  {"show":"גִּט","say":"git","kind":"made"}
  ],
  "B:דִ": [
   {"show":"אִדִ","say":"ee-dee","kind":"made"},
@@ -2720,7 +2720,7 @@ const BANK = {
   {"show":"אִבֶג","say":"ee-veg","kind":"made"},
   {"show":"אִבֶד","say":"ee-ved","kind":"made"},
   {"show":"אִבֶז","say":"ee-vez","kind":"made"},
-  {"show":"אִבֶח","say":"ee-vech","kind":"made"}
+  {"show":"אִבֶט","say":"ee-vet","kind":"made"}
  ],
  "B:דֶ": [
   {"show":"דֶּב","say":"dev","kind":"made"},
@@ -2775,7 +2775,7 @@ const BANK = {
  "B:נֶ": [
   {"show":"נֶב","say":"nev","kind":"made"},
   {"show":"נֶז","say":"nez","kind":"made"},
-  {"show":"נֶח","say":"nech","kind":"made"}
+  {"show":"נֶט","say":"net","kind":"made"}
  ],
  "B:סֶ": [
   {"show":"סֶב","say":"sev","kind":"made"},
@@ -2795,7 +2795,6 @@ const BANK = {
   {"show":"אִפֶב","say":"ee-fev","kind":"made"},
   {"show":"אִפֶד","say":"ee-fed","kind":"made"},
   {"show":"אִפֶז","say":"ee-fez","kind":"made"},
-  {"show":"אִפֶח","say":"ee-fech","kind":"made"},
   {"show":"אִפֶט","say":"ee-fet","kind":"made"}
  ],
  "B:צֶ": [
@@ -2830,7 +2829,7 @@ const BANK = {
   {"show":"אִתֶג","say":"ee-seg","kind":"made"},
   {"show":"אִתֶד","say":"ee-sed","kind":"made"},
   {"show":"אִתֶז","say":"ee-sez","kind":"made"},
-  {"show":"אִתֶח","say":"ee-sech","kind":"made"}
+  {"show":"אִתֶט","say":"ee-set","kind":"made"}
  ],
  "B:אֵ": [
   {"show":"אֵב","say":"ayv","kind":"made"},
@@ -2850,7 +2849,7 @@ const BANK = {
  "B:גֵ": [
   {"show":"גֵּב","say":"gayv","kind":"made"},
   {"show":"גֵּג","say":"gayg","kind":"made"},
-  {"show":"גֵּח","say":"gaych","kind":"made"}
+  {"show":"גֵּן","say":"gayn","kind":"made"}
  ],
  "B:דֵ": [
   {"show":"אִדֵ","say":"ee-day","kind":"made"},
@@ -2978,7 +2977,7 @@ const BANK = {
   {"show":"אִגֹ","say":"ee-go","kind":"made"},
   {"show":"גֹּב","say":"gov","kind":"made"},
   {"show":"גֹּז","say":"goz","kind":"made"},
-  {"show":"גֹּח","say":"goch","kind":"made"}
+  {"show":"גֹּל","say":"gol","kind":"made"}
  ],
  "B:דֹ": [
   {"show":"אִדֹ","say":"ee-do","kind":"made"},
@@ -2994,7 +2993,7 @@ const BANK = {
   {"show":"אִזֹ","say":"ee-zo","kind":"made"},
   {"show":"זֹג","say":"zog","kind":"made"},
   {"show":"זֹד","say":"zod","kind":"made"},
-  {"show":"זֹח","say":"zoch","kind":"made"}
+  {"show":"זֹל","say":"zol","kind":"made"}
  ],
  "B:חֹ": [
   {"show":"אִחֹ","say":"ee-cho","kind":"made"},
@@ -3226,7 +3225,7 @@ const BANK = {
   {"show":"אִתוֹב","say":"ee-sov","kind":"made"},
   {"show":"אִתוֹג","say":"ee-sog","kind":"made"},
   {"show":"אִתוֹז","say":"ee-soz","kind":"made"},
-  {"show":"אִתוֹח","say":"ee-soch","kind":"made"}
+  {"show":"אִתוֹט","say":"ee-sot","kind":"made"}
  ],
  "B:אֻ": [
   {"show":"אֻב","say":"oov","kind":"made"},
@@ -3237,7 +3236,7 @@ const BANK = {
  "B:בֻּ": [
   {"show":"בֻּב","say":"boov","kind":"made"},
   {"show":"בֻּד","say":"bood","kind":"made"},
-  {"show":"בֻּח","say":"booch","kind":"made"},
+  {"show":"בֻּל","say":"bool","kind":"made"},
   {"show":"בֻּט","say":"boot","kind":"made"}
  ],
  "B:בֻ": [
@@ -3245,7 +3244,7 @@ const BANK = {
   {"show":"אִבֻג","say":"ee-voog","kind":"made"},
   {"show":"אִבֻד","say":"ee-vood","kind":"made"},
   {"show":"אִבֻז","say":"ee-vooz","kind":"made"},
-  {"show":"אִבֻח","say":"ee-vooch","kind":"made"}
+  {"show":"אִבֻט","say":"ee-voot","kind":"made"}
  ],
  "B:גֻ": [
   {"show":"גֻּב","say":"goov","kind":"made"},
@@ -3296,7 +3295,7 @@ const BANK = {
   {"show":"אִכֻג","say":"ee-choog","kind":"made"},
   {"show":"אִכֻד","say":"ee-chood","kind":"made"},
   {"show":"אִכֻז","say":"ee-chooz","kind":"made"},
-  {"show":"אִכֻח","say":"ee-chooch","kind":"made"}
+  {"show":"אִכֻט","say":"ee-choot","kind":"made"}
  ],
  "B:לֻ": [
   {"show":"לֻב","say":"loov","kind":"made"},
@@ -3307,7 +3306,7 @@ const BANK = {
   {"show":"נֻב","say":"noov","kind":"made"},
   {"show":"נֻג","say":"noog","kind":"made"},
   {"show":"נֻז","say":"nooz","kind":"made"},
-  {"show":"נֻח","say":"nooch","kind":"made"}
+  {"show":"נֻט","say":"noot","kind":"made"}
  ],
  "B:סֻ": [
   {"show":"סֻב","say":"soov","kind":"made"},
@@ -3323,7 +3322,7 @@ const BANK = {
  ],
  "B:פֻּ": [
   {"show":"פֻּב","say":"poov","kind":"made"},
-  {"show":"פֻּח","say":"pooch","kind":"made"},
+  {"show":"פֻּר","say":"poor","kind":"made"},
   {"show":"פֻּל","say":"pool","kind":"made"},
   {"show":"פֻּם","say":"poom","kind":"made"}
  ],
@@ -3332,7 +3331,7 @@ const BANK = {
   {"show":"אִפֻג","say":"ee-foog","kind":"made"},
   {"show":"אִפֻד","say":"ee-food","kind":"made"},
   {"show":"אִפֻז","say":"ee-fooz","kind":"made"},
-  {"show":"אִפֻח","say":"ee-fooch","kind":"made"}
+  {"show":"אִפֻט","say":"ee-foot","kind":"made"}
  ],
  "B:צֻ": [
   {"show":"צֻב","say":"tzoov","kind":"made"},
@@ -3375,7 +3374,7 @@ const BANK = {
  "B:בּוּ": [
   {"show":"בּוּב","say":"boov","kind":"made"},
   {"show":"בּוּד","say":"bood","kind":"made"},
-  {"show":"בּוּח","say":"booch","kind":"made"},
+  {"show":"בּוּל","say":"bool","kind":"made"},
   {"show":"בּוּט","say":"boot","kind":"made"}
  ],
  "B:בוּ": [
@@ -3463,7 +3462,7 @@ const BANK = {
  ],
  "B:פּוּ": [
   {"show":"פּוּב","say":"poov","kind":"made"},
-  {"show":"פּוּח","say":"pooch","kind":"made"},
+  {"show":"פּוּם","say":"poom","kind":"made"},
   {"show":"פּוּל","say":"pool","kind":"made"}
  ],
  "B:פוּ": [
