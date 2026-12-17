@@ -877,6 +877,10 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
   - REVIEW (not the writer): 39f26d9 (a boy from the live site opens placement, never Alef) and 46f7ea7 ("Where does he start?"
     after sign-up; the microphone card's אַ = U+05D0 U+05B7, "ah": right). Both merged into one placement `done` (deletes fromOld,
     then front()): right. play-fromold and play-start pass at 390, 0 page errors. No findings.
+  - **FOR SHIP (REVIEW of PRELIVE-TEST.md, two smallest changes in your file):** item 6: a Not yet on the first placement card ends it
+    at once and starts him at Alef (system.js placeItem cuts every item at or after his first miss: 1 card asked), not "after a few
+    misses"; item 13: the next day's greeting names yesterday's tricky letter when there was one (heart.js greet). Items 7 and 8
+    checked in Node: letters only -> Meet Pasach (35); all right -> the Chumash Hall (66). Item 10's breathe card: quest.js 170, right.
   - NEXT: each painted room ROOMS-ART brings in (Tower and later): FROM/TO that land's lessons at 390 and 1366 and look at the cards on
     its stand (fit()); each new lesson the day it lands; when the HoS's feedback names a lesson, FEEDBACK first.
 ## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
