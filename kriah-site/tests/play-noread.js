@@ -1,0 +1,51 @@
+// THE NO-READING TEST (WORLD-PLAN section 8, HoS 2026-12-17: "a 4 or 5 or 6-year-old kid ... who can't read ... probably can't read English either").
+// A made-up boy, at Chromebook and phone size: the gate, the courtyard, a lesson (through its end), Catch the letter, and "Who is reading today?".
+// Checks: every line the General shows him is also handed to the voice (say.js); the machine voice never says Hebrew,
+// a letter's or a nekudah's name, or his name; the voice speaks; pointing at a door says its name; a first game opens
+// with the hand that shows what to do; on "Who is reading today?" his shield is on his button; 0 page errors.
+// Run: node kriah-site/tests/play-noread.js
+const {chromium}=require('playwright'),KK=require('./kk.js'),path=require('path'),http=require('http'),fs=require('fs');
+let bad=0; const ok=(c,m)=>{ console.log((c?'ok   ':'FAIL ')+m); if(!c) bad++; };
+const root=path.join(__dirname,'../public'),art=path.join(__dirname,'../../art');
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.mp3':'audio/mpeg','.json':'application/json'};
+const srv=http.createServer((q,r)=>{ const u=q.url.split('?')[0];
+  const f=u.startsWith('/sfx/')?path.join(art,'sounds',path.basename(u)):u.startsWith('/art/')?path.join(art,'pics',path.basename(u)):u.startsWith('/lib/')?path.join(__dirname,'../../web/vendor/three',path.basename(u)):path.join(root,u==='/'?'index.html':u);
+  if(!fs.existsSync(f)){ r.writeHead(404); return r.end(); } r.writeHead(200,{'content-type':types[path.extname(f)]||'text/plain'}); fs.createReadStream(f).pipe(r); });
+const NAMES=/\b(Alef|Beis|Veis|Gimmel|Daled|Hei|Vov|Zayin|Ches|Tes|Yud|Kaf|Chaf|Lamed|Mem|Nun|Samech|Ayin|Pei|Fei|Tzadi|Kuf|Reish|Shin|Sin|Tuf|Suf|Kometz|Pasach|Chirik|Segol|Tzeirei|Cholam|Kubutz|Shuruk|Sheva|Chataf|Dagesh)\b/;
+(async()=>{ await new Promise(r=>srv.listen(0,r)); const url='http://localhost:'+srv.address().port+'/?debug';
+  const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}), errs=[];
+  for(const vp of [{width:1366,height:768},{width:390,height:844}]){ const p=await b.newPage({viewport:vp}); const W=vp.width;
+    p.on('pageerror',e=>errs.push(W+': '+e.message)); await p.route(/fonts\.(googleapis|gstatic)/, r=>r.abort());
+    await p.addInitScript(()=>{ sessionStorage.setItem('kk:arrived','1'); window.__machine=[]; window.__given=[]; window.__shown=[];
+      const sp=speechSynthesis.speak.bind(speechSynthesis); speechSynthesis.speak=u=>{ __machine.push(u.text); try{ sp(u); }catch(e){} };
+      let S; Object.defineProperty(window,'KKSay',{configurable:true, get:()=>S, set:v=>{ S=v; const f=v.speak.bind(v); v.speak=(t,h)=>{ __given.push(String(t)); return f(t,h); }; }});
+      setInterval(()=>{ document.querySelectorAll('.kkscroll p').forEach(e=>{ const t=e.textContent.replace(/\s+/g,' ').trim(); if(t && !__shown.includes(t)) __shown.push(t); }); }, 80); });
+    await p.goto(url); await KK.start(p,'parent'); await KK.named(p,'Moshe'); await KK.passGate(p); await p.waitForTimeout(2500);
+    if(W>1000){ await p.hover('.kkdoor[data-door=library]',{force:true}); await p.waitForTimeout(400); }
+    // today's lesson, through to its end card
+    await p.click(W>1000?'.kkdoor[data-door=read]':'.kkdock [data-door=read]',{force:true}); await p.waitForSelector('.qgo.in',{timeout:30000});
+    for(let n=0;n<220;n++){ const st=await p.evaluate(()=>({end:!!document.querySelector('.qcard.end'), orb:!!document.querySelector('.qorb:not(.on)'), okb:!!document.querySelector('.qadult:not([hidden]) .qok'), go:!!document.querySelector('.qgo.in:not([disabled])')}));
+      if(st.end) break;
+      if(st.orb){ for(let k=0;k<3;k++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(60);} await p.waitForTimeout(500); continue; }
+      if(st.okb){ await p.click('.qadult .qok',{force:true}); await p.waitForTimeout(900); continue; }
+      if(st.go){ await p.click('.qgo',{force:true}); await p.waitForTimeout(900); continue; }
+      await p.waitForTimeout(300); }
+    await p.waitForTimeout(1500);
+    const r=await p.evaluate(()=>({machine:__machine, given:__given, shown:__shown}));
+    const missing=r.shown.filter(t=>!r.given.some(g=>g.replace(/\s+/g,' ').trim()===t));
+    ok(r.shown.length>=8 && !missing.length, `${W}: every line the General shows (${r.shown.length}) goes to the voice${missing.length?' (not: '+missing.slice(0,3).join(' | ')+')':''}`);
+    const badM=r.machine.filter(t=>/[\u0590-\u05FF]/.test(t) || NAMES.test(t) || /Moshe/.test(t) || /^Listen:/.test(t));
+    ok(!badM.length, `${W}: the machine voice never says Hebrew, a letter's or nekudah's name, a Hebrew sound or his name${badM.length?' (said: '+badM.slice(0,3).join(' | ')+')':''}`);
+    ok(r.machine.length>=5, `${W}: the voice speaks (${r.machine.length} lines)`);
+    if(W>1000) ok(r.machine.includes('Library'), `${W}: pointing at a door says its name`);
+    // Catch the letter, his first round: the hand shows him what to do
+    await p.goto(url); await p.waitForSelector('[data-boy], .kkname, .kkdoor',{timeout:20000}); if(await p.$('[data-boy]')) await p.click('[data-boy]',{force:true}); await KK.passGate(p); await KK.garden(p,'catch'); await p.waitForSelector('.crownbox');
+    ok(await p.waitForSelector('.kkhand.on',{timeout:4000}).then(()=>true,()=>false), `${W}: Catch the letter opens with the hand that shows what to catch`);
+    await p.waitForTimeout(3500); ok((await p.$$('.orb')).length>0, `${W}: then the game starts`);
+    // "Who is reading today?": he finds himself by his shield
+    await p.evaluate(async()=>{ const K=__kriah.K; KriahHeart.setShield(K.S,'lion'); const bs=await __kriah.Store.boys(); await __kriah.Store.putSummary(bs[0].id, __kriah.summaryOf()); await __kriah.Store.putState(bs[0].id, K.S); });
+    await p.goto(url); await p.waitForSelector('[data-boy]',{timeout:20000});
+    ok(!!await p.$('[data-boy] .kkshield'), `${W}: his own shield is on his button at "Who is reading today?"`);
+    await p.close(); }
+  ok(!errs.length, 'no page errors'+(errs.length?' ('+errs.slice(0,3).join(' | ')+')':''));
+  await b.close(); srv.close(); process.exit(bad?1:0); })();
