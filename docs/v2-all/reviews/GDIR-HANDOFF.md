@@ -5,8 +5,10 @@ Seat GDIR (PROMPT-V6 seat 2): score every 2.0 game on `GREAT-GAMES.md` as a boy 
 ## Done
 - 2026-12-17 03:30 UTC, session_01Ub8m74qUPywNKryfbtyu8w: The Builders' Yard scored (`builders-yard-great.md`): 2 2 3 2 3 4 3 4 2 4. Scoreboard row in GREAT-GAMES.md.
 
+- 2026-12-17 03:50 UTC: The Sky Bridges scored before 2G2's rule-15 upgrade (`sky-bridges-great.md`): 3 3 3 3 3 2 4 4 4 4. Re-score when 2G2 pushes the upgrade.
+
 ## EXACT NEXT STEP
-Score The Sky Bridges (2G2 is building its rule-15 upgrade now: score the version on the branch and say which commit), then Switch Yard, Case Files, Snowline, then the rest (`v2/app/games/`: midbar-dash, quiz-show, the K/G1 pages).
+Score The Switch Yard, Case Files, Snowline, then the rest (`v2/app/games/`: midbar-dash, quiz-show, the K/G1 pages).
 
 ## How to run the checks
 - `V2_OUT=<scratch>/dist node v2/build.js` (13 s), then a Playwright page that serves `dist` under http://v2.test/ (copy of the `route` in `v2/tests/yard.js`), chromium with `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`, scale 1, 1366x768 and 390x844.
