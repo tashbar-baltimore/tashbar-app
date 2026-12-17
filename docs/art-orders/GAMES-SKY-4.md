@@ -1,4 +1,4 @@
-# Order GAMES-SKY-4 (2026-12-17) · status: SENT 2026-12-17 by email from the school account to the HoS's image account (seat 2G2), Gmail thread 1a2820f7b2d07891
+# Order GAMES-SKY-4 (2026-12-17) · status: ALL 9 RECEIVED 2026-12-17 04:38 UTC, checked and in art/ (picture check; sheets split in halves -1/-2 for the 1,100 px limit, cut-out edges cleaned); was SENT 2026-12-17 (seat 2G2), Gmail thread 1a2820f7b2d07891
 
 For: **The Sky Bridges 2.0** (`v2/app/games/sky-bridges/`), seat 2G2. RULES 17 (HoS 2026-12-17): every person and thing in a game is a
 painting made for that game; code draws only movement, light and effects. Today the boy, Reb Ezra and the villagers are figures built in code
