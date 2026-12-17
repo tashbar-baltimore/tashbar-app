@@ -3,6 +3,7 @@
 (function(){
 "use strict";
 const {Brain, STEPS, STEP, HOLES, N, twinsOf, ntwinsOf, key} = window.KriahBrain;
+const LINEY = ['phrase','line','pasuk'];   // read as a whole line: shown in the line size, marked by mistakes
 const Store = window.KriahStore, Voice = window.KriahVoice, Game = window.KriahGame, Stage = window.KriahStage;
 const today = () => { const d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5); };
 let who = '', BID = null, K = null, saveT = null, BOY = null;
@@ -111,11 +112,11 @@ function show(){
  if(step.teach && (step.teach.both||[step.id]).some(id=>pegFor(K.ITEM[id]))){ return teachPeg(step, pct, sec); }
  if(step.teach){ const both=(step.teach.both||[step.id]).map(id=>K.ITEM[id]);
   app.innerHTML=`<section class="panel teach flash"><div class="bar"><i style="width:${pct}%"></i></div><div class="top"><span>${esc(sec)}</span><span>Teach first (not scored)</span></div>
-   <div class="big ${both.length>2||STEP[both[0].step].mean||!['let','nek','beat'].includes(both[0].step)?'word':''} ${both[0].step==='line'||both[0].step==='phrase'?'line':''}">${both.map(i=>esc(i.show)).join('&nbsp;&nbsp;&nbsp;')}</div>
+   <div class="big ${both.length>2||STEP[both[0].step].mean||!['let','nek','beat'].includes(both[0].step)?'word':''} ${LINEY.includes(both[0].step)?'line':''}">${both.map(i=>esc(i.show)).join('&nbsp;&nbsp;&nbsp;')}</div>
    <p class="should">${both.map(i=>'<b dir="rtl">'+esc(i.show)+'</b> = '+esc(i.say)).join(' &nbsp;·&nbsp; ')}</p>
    <p class="say">${esc(step.teach.cue||'')}</p><div class="row" style="justify-content:center"><button class="gold" id="tdone">Done, go on</button></div></section>`;
   Voice.cancel(); document.getElementById('tdone').onclick=()=>{ step.teach=null; show(); }; return; }
- const sp=STEP[it.step], isMean=!!sp.mean, isLine=it.step==='line', isWord=!['let','nek','beat','ear'].includes(it.step), isEar=it.step==='ear';
+ const sp=STEP[it.step], isMean=!!sp.mean, isLine=it.step==='line'||it.step==='pasuk', isWord=!['let','nek','beat','ear'].includes(it.step), isEar=it.step==='ear';
  // what went wrong, in plain words, with an example from this very item
  const pairs = xs => [...new Map(xs.map(([a,b])=>[[a,b].sort().join('|'),a+' / '+b])).values()].slice(0,2).join(', ');
  const tw = it.parts ? pairs(it.parts.flatMap(p=>twinsOf(p).map(x=>[p,x.o]))) : '';
@@ -180,7 +181,7 @@ function fixIt(it, code, done){
   else if(it.step==='beat' && peg(it.parts[0]) && peg(it.neks[0]) && (window.KriahBrain.L[it.parts[0]]||{}).v){ const a=peg(it.parts[0]), b=peg(it.neks[0]);   // (a quiet letter, like אָ, is said as its nekudah alone: the word steps below)   // one beat: the letter's picture and the nekudah's picture, then slide them together
     kid=`<div class="pegrow">${[a,b].map(p=>`<div class="pegcard"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`).join('')}</div><div class="big word fixword">${esc(it.show)}</div>`;
     steps=[`Point to the letter's picture: "${esc(a.name)}, ${esc(a.sound)}." Then the nekudah's: "${esc(b.name)}, ${esc(b.sound)}."`, `Slide them together with him, no stop: "${esc(it.say)}".`, `He reads it alone.`]; }
-  else { const beats=String(it.say||'').split(/[-\s]+/).filter(Boolean), line=it.step==='line'||it.step==='phrase', mean=!!STEP[it.step].mean;
+  else { const beats=String(it.say||'').split(/[-\s]+/).filter(Boolean), line=LINEY.includes(it.step), mean=!!STEP[it.step].mean;
     // a word: the memory picture of a letter or nekudah in it that is not solid yet (at most 2), above the word
     const weak = mean||line ? [] : [...new Set(it.parts)].filter(c=>peg(c)&&['NEW','LEARNING'].includes(K.status('L:'+c))).concat([...new Set(it.neks)].filter(k=>peg(k)&&K.ITEM['N:'+k]&&['NEW','LEARNING'].includes(K.status('N:'+k)))).slice(0,2).map(peg);
     kid=(weak.length?`<div class="pegrow">${weak.map(p=>`<div class="pegcard mini"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`).join('')}</div>`:'')+`<div class="big ${line?'line':'word'} fixword">${esc(it.show)}</div>`;
@@ -332,7 +333,7 @@ function race(){
  let i=0,right=0,left=60,t0=performance.now(),tick; const day=today(); Stage.on(); Stage.setCount(0);
  const draw=()=>{ const it=K.ITEM[ids[i%ids.length]];
   app.innerHTML=`<section class="panel run"><div class="hud"><div class="top"><span>One-minute race</span><span>${right} right</span></div><div class="timer">${left}</div></div>
-   <div class="kid"><div class="big ${it.step==='line'||it.step==='phrase'?'line':['let','nek','beat'].includes(it.step)?'':'word'}">${esc(it.show)}</div></div>
+   <div class="kid"><div class="big ${LINEY.includes(it.step)?'line':['let','nek','beat'].includes(it.step)?'':'word'}">${esc(it.show)}</div></div>
    <div class="adult"><p class="should">He should say: <b>${esc(it.say)}</b></p><div class="answers"><button class="ok" id="r1">Right</button><button class="no" id="r0">Wrong</button></div></div></section>`;
   Stage.enter(app.querySelector('.kid .big'), false);
   t0=performance.now(); document.getElementById('r1').onclick=()=>go(true,it); document.getElementById('r0').onclick=()=>go(false,it); };
