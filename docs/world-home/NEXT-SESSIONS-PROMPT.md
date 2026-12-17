@@ -35,3 +35,8 @@ Make a table of each daily job and its taps, from Home: staff give work, give a 
   - in "lite" mode on a slow Chromebook, a lower picture size.
   Check frame time on a throttled CPU (4x).
 - Final sweep: play as a boy, crew boy, locked boy, staff and parent at both sizes. Fix anything that looks off. Update the audit doc and the preview, and tell the HoS in one line what changed.
+
+## Done on 2026-12-17 (do not redo)
+- Session 1 step 4 (the walk): long walk the first time each day, short walk after, any tap goes in. Order 12 re-sent once (forwarded with the reference sheets); steps 1-3 wait on its pictures in the Art Inbox.
+- Session 2: "Find a boy" in Headquarters; the taps table is in AUDIT-2026-12-16b.md. Canteen Office uses the staff sign-in in 2.0; its 1.0 server half is `docs/world-home/patch-1.0-canteen-office.diff` (apply on main in its own pull request when the HoS says yes).
+- Next: Session 1 steps 1-3 when the pictures land; then Session 3.
