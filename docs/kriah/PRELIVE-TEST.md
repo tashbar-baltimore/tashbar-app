@@ -39,10 +39,12 @@
    the reading stand; the grown-up's two buttons (Right / Not yet) are at the bottom. Order: warm-up, I do, we do, you do, check.
 10. **A wrong answer.** Tap "Not yet" twice. *Should:* a fix-it card and the memory picture for that exact mistake; after two slips,
     a calm "breathe" card. Never a sad sound, never "wrong".
-11. **Finish the lesson.** *Should:* stars, a short line for the grown-up (what he read on his own), and a lantern in the room
-    lights for each letter he now knows for good. Out the door: the courtyard cheers him.
-12. **Finish a land** (for a fast try, use the strong reader from 8). *Should:* the land's gate check; when passed, the room
-    shines in full and a new rank ceremony plays (it can be skipped with one tap).
+11. **Finish the lesson.** *Should:* stars, a short line for the grown-up (what he read on his own). Out the door: the courtyard cheers him.
+    A light in the room comes on for each letter he knows for good (right 3 times in a row, on 2 different days), so the
+    first lights come on from his second day, not after his very first lesson.
+12. **Finish a land** (for a fast try, use the strong reader from 8). *Should:* the land's gate check; when passed, "The castle is yours!" and the
+    room shines in full. A new rank (and its ceremony, skipped with one tap) comes only with some lands: Gatekeeper after
+    the whole Alef-Beis (the third land), then Palace Guard, Captain, Advisor, Prince. The first land gives no rank.
 13. **Next day / the warm-up.** Come back the next day. *Should:* the General greets him from his own record: "Welcome back!", or, if something slipped yesterday, its name ("Ches was tricky. Today you'll get it!"); the lesson opens with a few things he already
     knows (a win in the first minute); what he slipped on comes back in his warm-up.
 14. **The Warm-up Garden.** *Should:* Catch the letter, Build the word, Which picture?, Trace it, the one-minute race, each using
@@ -50,7 +52,8 @@
 15. **The Library.** *Should:* only books he can read are open (every letter and nekudah in them taught); the grown-up taps a word he
     slips on.
 16. **The Treasury and My palace.** *Should:* his jewels (letters and nekudos he knows for good), his shield, his shelf of words;
-    each palace room opens with a rank, a locked one says how many lessons until it opens.
+    each palace room opens with a rank (the Library and the Treasury are always open: they have their own doors), and a locked
+    one says which rank opens it.
 
 ## D. The grown-ups
 
