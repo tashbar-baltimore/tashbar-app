@@ -10,6 +10,10 @@
 // lines already recorded: id -> exact words (fill in as recordings arrive; site-art copies kk-say-* files)
 const REC = {};
 const HEB = /[\u0590-\u05FF]/;
+// Hebrew words written in English letters (a picture word's meaning, a place, a sefer): an English machine voice says them wrong
+// ("Chanukah" with an English ch), so a line with one waits for its recording, like a letter's name. The app's own name is the one
+// word simply left out ("Welcome to the Kingdom!"). REVIEW 2026-12-17 (for VOICE): quest.js says a picture word's meaning aloud.
+const HEBW = /\b(Kriyah|Shabbos|Pesach|Purim|Chanukah|Sukkos|Shavuos|Rosh|Kippur|Torah|Chumash|Siddur|sefer|sefarim|shofar|sukkah|challah|matzah|bimah|midbar|mon|tefillah|tefillin|tallis|tzitzis|menorah|kiddush|havdalah|bracha|brachos|mitzvah|mitzvos|Hashem|Abba|Zaidy|Bubby|Ima|Moshe|Moshiach|Mishnah|Minchah|neshamah|tzaddik|chosson|yarmulke|shevet|mashal|pasuk|pesukim|Modeh|Shema|Tovu|Tziva|Bereishis|rebbe|kodesh|daven|davening|shul|Mikdash|Hamikdash|Yom|Tov|Kriah)\b/i;
 const NEK = ['Kometz','Pasach','Chirik','Segol','Tzeirei','Cholam','Kubutz','Shuruk','Sheva','Chataf','Dagesh','Nekudah','Nekudos','Alef-Beis','Aleph-Beis'];
 let names = null, child = '', last = '', lastHeb = false, lbl = '', lblT = 0, voice = null, cur = null;
 const muted = () => root.KriahGame && root.KriahGame.Sound && root.KriahGame.Sound.muted;
@@ -27,7 +31,7 @@ function pick(){ const s = syn(); if(!s) return null; const vs = s.getVoices().f
 if(syn()) { try { voice = pick(); root.speechSynthesis.onvoiceschanged = () => { voice = pick(); }; } catch(e){} }
 const idOf = t => Object.keys(REC).find(k => REC[k] === t);
 // what the machine voice may say: nothing Hebrew, no letter or nekudah names, not his name
-function machineOk(t){ if(HEB.test(t) || hebNames().test(t)) return null;
+function machineOk(t){ t = String(t).replace(/\s*\bKriyah\b/g, ''); if(HEB.test(t) || hebNames().test(t) || HEBW.test(t)) return null;
   let s = t; if(child) s = s.replace(new RegExp(',?\\s*\\b'+child.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b,?','g'), ' ');
   s = norm(s.replace(/\s+([!?.,])/g,'$1').replace(/^[,!\s]+/,'')); return /[a-z]/i.test(s) ? s : null; }
 const Say = {
