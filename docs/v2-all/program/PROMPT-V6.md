@@ -58,7 +58,9 @@ Before you take one, apply the duplicate check: a seat with a push in the last 2
 
 **F. Reviews.** REV3, REV4, REV5: every new batch the day it is asked, with the two-right test.
 
-**G. Then:**
+**G. ART:** bring every picture that has arrived into `art/` (section 6). The GAME-E5-3 paintings for the Builders' Yard come first. Then any open seat.
+
+**H. Then:**
 - 1L0 and 2L0: Levels K-1 (her new files go to her drop folder: `khaver-core/sources/other-material.md`, end);
 - BLEND;
 - FIX4.
@@ -160,6 +162,18 @@ When a review comes back:
   - Pictures that come back arrive in the Drive folder "Tashbar Art Inbox" (link in CLAUDE.md, art rule d); issue #1489 lists each arrival and whose it is. Look there before you re-order.
   - Never draw pictures in code.
   - Check every picture against its order and the picture rules: boys and men only, kosher food, no words in pictures.
+- **Stay in line with new rules (realign, HoS 2026-12-17).** Rules are added while you work.
+  - **At the start of every batch,** run `git log -1 --format=%h -- docs/v2-all/RULES.md docs/v2-all/program/PROMPT-V6.md docs/v2-all/GREAT-GAMES.md docs/v2-all/MISTAKES.md`.
+  - **If it changed since your last read,** read only the diff (`git diff <old>..HEAD -- <those files>`) and follow it from this batch on. Write the hash you read in your HANDOFF.
+  - **If a new version of this prompt appears** (PROMPT-V7 or later), finish your current step and switch to it.
+- **Pictures that arrive go in the same day (seat ART).** The ART seat:
+  - watches the Art Inbox and issue #1489;
+  - checks each arrival against its order and the picture rules;
+  - puts it in `art/` with its catalog row;
+  - writes one line in the seat row of the game or lesson it is for.
+
+  The seat that ordered it places it in the game. A picture never waits more than a day in the inbox.
+- **"Done" means seen.** No game step or lesson batch is called done from test results alone. The builder looks at the screens at 1366 and 390 (scale 1) and writes one line: what a boy sees that is new.
 - **When credits come back, or a new session gets this prompt:** read your HANDOFF and `git log`, and start at the exact next step. Never redo, never re-decide.
 - **Save credits:**
   - Read only the lines you need.
