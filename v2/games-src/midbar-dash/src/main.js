@@ -261,10 +261,10 @@ function nextGate(gap) {
   RC.cur = G; const parts = G.parts || [{ choices: G.choices }], z0 = P.z - (gap || (RC.esc ? GAPS[RC.esc.kind] || 34 : 62)), gold = G.phase === 'gold' || G.phase === 'boss', boss = G.phase === 'boss';
   const great = boss && +RC.wid.slice(1) <= 3 ? +RC.wid.slice(1) : 0;
   const shuffle = !RC.esc && !RC.place && !RC.focus && !RC.fix && !G.glow && G.step >= 3 && !G.parts && G.choices.length === 3 && rnd() < 0.4;
-  G.walls = parts.map((pt, k) => { const w = makeWall({ z: z0 - k * (RC.esc && RC.esc.kind === 'leap' ? 34 : 26), choices: pt.choices.map((c) => ({ id: c.id, he: c.he, label: c.label, icon: G.kind === 'rule' ? RULE_ICON[c.label] || '' : '', right: c.right })), prompt: k === 0 ? promptOf(G) : { text: 'Piece ' + (k + 1) }, glow: G.glow, gold, boss, great: k === 0 && !(RC.esc && STYLE[RC.esc.kind]) ? great : 0, shuffle,
+  G.walls = parts.map((pt, k) => { const w = makeWall({ z: z0 - k * (RC.esc && RC.esc.kind === 'leap' ? 34 : 26), choices: pt.choices.map((c) => ({ id: c.id, he: c.he, label: c.label, icon: G.kind === 'rule' ? RULE_ICON[c.label] || '' : '', right: c.right })), prompt: pt.prompt || (k === 0 ? promptOf(G) : { text: 'Piece ' + (k + 1) }), glow: G.glow, gold, boss, great: k === 0 && !(RC.esc && STYLE[RC.esc.kind]) ? great : 0, shuffle,
     style: RC.esc ? STYLE[RC.esc.kind] : undefined, night: !!(RC.esc && RC.esc.kind === 'night') });
     w.G = G; w.part = k; w.magnet = !!G.magnet; return w; });
-  if (G.parts) G.walls.forEach((w, k) => { if (k) w.spec.prompt = promptOf(G); });
+  if (G.parts) G.walls.forEach((w, k) => { if (k && !parts[k].prompt) w.spec.prompt = promptOf(G); });
   /* he has not moved since the last gate: a rock lands in his lane, so standing still never pays */
   if (!RC.focus && !RC.fix && !RC.place && RC.n >= 1 && P.lane === RC.lastLane && z0 + 24 < P.z - 8) rock(z0 + 24, P.lane);
   RC.lastLane = P.lane; G.built = '';
@@ -283,15 +283,18 @@ const RULE_ICON = { 'Ah sneaks in first': '🐾', 'Has a sneaky ah': '🐾', 'Ah
   'Vav says vo': '🗣️', 'Says vo': '🗣️', 'Vav says only oh': '⭕', 'Says only oh': '⭕', 'Hat for the letter before': '👈', 'Hat for the Shin or Sin': '🎩',
   'A trick at the end': '⚠️', 'No trick at the end': '✅', 'On the hand': '💪', 'Between the eyes': '👀', 'On the door': '🚪', 'Up high': '⬆️', 'Down low': '⬇️',
   'Up in the sky': '☁️', 'Down on land': '⛰️', 'Water': '💧', 'Heaven': '☁️', 'Day one': '1️⃣', 'Day two': '2️⃣', 'Day three': '3️⃣' };
+function sayDoors(w) { say('Which group? ' + w.doors.slice().sort((a, b) => a.lane - b.lane).map((d) => SIDE[d.lane] + ' door: ' + d.c.label + '.').join(' ')); }
 const HOOKS = {
   near(w) { if (w.part === 0) findShow(w.G);
     /* "Which group?" doors carry English rules a weak reader may not read: the guide reads each door, left to right */
-    if (w.part === 0 && w.G.kind === 'rule') say('Which group? ' + w.doors.slice().sort((a, b) => a.lane - b.lane).map((d) => SIDE[d.lane] + ' door: ' + d.c.label + '.').join(' ')); },
+    if (w.part === 0 && w.G.kind === 'rule') sayDoors(w); },
   wait(kind) { const d = document.createElement('div'); d.id = 'go'; d.innerHTML = K.main('Go', 'data-m3="go"'); if (!document.getElementById('go')) UI.appendChild(d); const line = kind === 'first' ? (S.touch ? T.firstGoTouch : T.firstGo) : T.focusGo; tip(line); if (kind === 'first') say(line); },
   go() { const g = document.getElementById('go'); if (g) g.remove(); },
   right(w, d) { const G = w.G; if (!RC) return; G.built = (G.built || '') + (G.parts ? (G.built && D.items[G.item].kind === 'order' ? ' ' : '') + String(d.c.he || '').replace('◌', '') : '');
-    if (G.parts) builtShow(G.built);
-    if (G.parts && w.part < G.walls.length - 1) { AU.chime(); return; }
+    if (G.parts && G.kind !== 'rule') builtShow(G.built);
+    if (G.parts && w.part < G.walls.length - 1) { AU.chime();
+      /* the double sort gate: through the first wall, the second word comes up */
+      if (G.kind === 'rule') { const nx = G.walls[w.part + 1]; findShow({ kind: 'rule', prompt: nx.spec.prompt }); sayDoors(nx); } return; }
     if (G.answered) { LOG.push({ k: 'through', item: G.item }); AU.chime(); pop('✔️ ' + T.gotThrough); RC.lastMiss = true; tip(''); findHide(); afterGate(true, true); return; }
     answer(G, true, w.helped, d.c.id, w); },
   wrong(w, d) { const G = w.G; if (!RC) return; RC.combo = 0; if (R.ride) { R.ride = false; pop('🐪 ' + T.rideMiss); }

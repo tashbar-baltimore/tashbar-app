@@ -1,0 +1,159 @@
+{
+ "batch": "GRAM-G4-H (grammar g4-36 commas, g4-37 quotation marks, g4-38 titles, g4-39 short forms, g4-40 friendly letters: Grammar Level 4, Lessons 36-40)",
+ "reviewer": "independent (seat 2L0, session_01Ub8m77CfucazecRnTjQSGv; built none of grammar)",
+ "date": "2026-12-17",
+ "kind": "lesson",
+ "how": "Read all five lessons line by line (hook, hookb, warm, teach and its highlight indices against PV.WTOK tokens, we, L1-L3, big, oops, mixed, check). Two-right test on every question: each wrong choice put into the sentence and asked 'would a careful grown-up say this is also right?' Checked rules 1, 2, 7, 8, 11-14 and MISTAKES 3, 6, 47, 56, 61-69, 74. Played to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails. Looked at g4-37 teach 1 and g4-40 big step 1 at 390.",
+ "lessons": {
+  "grammar/g4-36": {
+   "reviewer": "independent (seat 2L0, session_01Ub8m77CfucazecRnTjQSGv; built none of grammar)",
+   "date": "2026-12-17",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "missing": [],
+   "change": "Small: the big step's tap says 'Tap each word that needs a comma.' over 'a map a poncho and a rope'; a boy who writes the comma before and may tap poncho. Say 'must have a comma' (as L2's pick does) so poncho is plainly not asked."
+  },
+  "grammar/g4-37": {
+   "reviewer": "independent (seat 2L0, session_01Ub8m77CfucazecRnTjQSGv; built none of grammar)",
+   "date": "2026-12-17",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "missing": [],
+   "change": "None needed. No end mark that is also right (the said-after picks offer , . ? only, and ? is right only on asked-questions)."
+  },
+  "grammar/g4-38": {
+   "reviewer": "independent (seat 2L0, session_01Ub8m77CfucazecRnTjQSGv; built none of grammar)",
+   "date": "2026-12-17",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 1,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "ready": "Fix the one item, then ready",
+   "wrong_answers": [
+    "Mixed review 1: 'Avrumi said, “The rain stopped___”' offers . ? ! with . right; 'Avrumi said, “The rain stopped!”' is also right (he can be glad), so ! is a second right answer (MISTAKES 61-69, two-right test)."
+   ],
+   "missing": [
+    "Fix the mixed item: offer , . ? (as g4-37's MK does) or make the words a plain fact that cannot be an exclamation in that place; a pick with ! next to . on a telling sentence always has two answers."
+   ],
+   "change": "Fix the mixed item (must). The rest is right: every title follows the taught small-word list, the alt orders in L3 and the big step cover the swapped builds."
+  },
+  "grammar/g4-39": {
+   "reviewer": "independent (seat 2L0, session_01Ub8m77CfucazecRnTjQSGv; built none of grammar)",
+   "date": "2026-12-17",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "ready": "Fix the Dr. item, then ready",
+   "wrong_answers": [
+    "L2: 'What does Dr. stand for?' with nothing shown offers Drive, Doctor, Dovid. Dr. is also the short way to write Drive (a street: Oak Dr.), and the lesson itself teaches street short forms on the next screen, so Drive is a second right answer."
+   ],
+   "missing": [
+    "(1) Fix the Dr. item: show it with a person ('<b>Dr. Katz</b> came.') or swap the Drive decoy for a word Dr. never stands for (Dream). (2) The header says every 'short way' ask says 'with its period', but SW is 'Which is the short way to write it?' while 'Mr', 'Wed', 'Nov', 'Fri' (no period) are the decoys; British books write them that way. Say 'Which is the short way, with its period?' or add the period rule to the hookb why. (3) The header says no sentence ends with a short form, but the check's 'We live on Elm St.' does: it is right English, so keep it, but fix the header."
+   ],
+   "change": "Fix 1 (must), then 2 and 3."
+  },
+  "grammar/g4-40": {
+   "reviewer": "independent (seat 2L0, session_01Ub8m77CfucazecRnTjQSGv; built none of grammar)",
+   "date": "2026-12-17",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Fix the one item, then ready",
+   "wrong_answers": [],
+   "missing": [
+    "L2 asks 'Where does the comma go? Sunday July 12' (after Sunday), but no teach screen shows a comma after a day name; the date card teaches only month, day, comma, year (MISTAKES 6: a skill used before it is taught). Add a fourth step to the date card ('A day name first? A comma after it: Sunday, July 12.') or drop the item."
+   ],
+   "change": "Fix the Sunday item (teach it or drop it). The rest is right: every closing has 2+ words so only the first-word capital decides it; the date choices never offer the other order."
+  }
+ }
+}
