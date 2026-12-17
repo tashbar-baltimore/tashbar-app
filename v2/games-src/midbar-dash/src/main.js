@@ -5,7 +5,7 @@
 // No line written or spoken to the boy is longer than 12 words (T below; tests/lib/midbar3d.js checks it).
 import * as THREE from 'three';
 import { initScene, resize, setQuality, setWorld, realTextures, V, renderer, composer, THEMES, LANE, rnd, COLLAPSE, theme } from './scene.js';
-import { P, R, steer, begin, titleMode, campView, hintRight, update, draw, makeWall, orbRibbon, rock, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT } from './play.js';
+import { doorPx, P, R, steer, begin, titleMode, campView, hintRight, update, draw, makeWall, orbRibbon, rock, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT } from './play.js';
 import { AU } from './audio.js';
 import { chaseStart, chaseGate, chaseEnd, slideStart, slideEnd, nightStart, nightEnd, finaleStart, herdStart, hawkStart, eventsInfo } from './moments.js';
 import { artInit, ask, gotPic, whenAll, pics, joined, crop, cropUrl } from './art.js';
@@ -518,4 +518,4 @@ window.MD3 = { S, R, P, T, V, AU, events: () => eventsInfo(), get RC() { return 
   auto(on, plan) { TEST.auto = on; TEST.autoPlan = plan || ''; }, fixed(on, steps) { TEST.fixed = !!on; TEST.steps = steps || 1; }, quality: (q) => setQuality(q),
   ride() { R.ride = true; if (RC) { RC.combo = 4; hud(); } }, storm(v) { R.storm = v; }, escape() { if (RC) { RC.n = Math.max(RC.n, Math.floor(RC.total * 0.45)); RC.total = Math.max(RC.total, 8); } },
   moment(k) { TEST.moment = k || ''; }, finale() { TEST.finale = true; if (RC && !RC.arriving) { RC.src.next = () => null; finishRun(); } },
-  wall: () => curWall(), rockHere: (l) => rock(P.z - 22, l == null ? P.lane : l), chestsHere: () => chests(P.z - 22, [{ he: 'בָּ', right: true }, { he: 'גָ' }, { he: 'דָ' }]), log: LOG, lowres(on) { V.scale = on ? 0.3 : Math.min(window.devicePixelRatio || 1, 1.25); resize(); }, screen: () => S.screen, info: () => JSON.stringify(renderer.info.render) };
+  wall: () => curWall(), doorPx: () => doorPx(), rockHere: (l) => rock(P.z - 22, l == null ? P.lane : l), chestsHere: () => chests(P.z - 22, [{ he: 'בָּ', right: true }, { he: 'גָ' }, { he: 'דָ' }]), log: LOG, lowres(on) { V.scale = on ? 0.3 : Math.min(window.devicePixelRatio || 1, 1.25); resize(); }, screen: () => S.screen, info: () => JSON.stringify(renderer.info.render) };

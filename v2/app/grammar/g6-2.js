@@ -52,7 +52,7 @@ GRU({
   teach: [
     { label: 'no subject', title: 'A fragment: who <em>did</em> it?', text: 'Carried the chairs in from the rain.',
       steps: [['<b>Carried</b> is a verb.', [0], 'hA'], ['But who carried them? The sentence never says.', []], ['No subject, so it is a <b>fragment</b>.', []]],
-      end: 'A fragment is missing a subject or a predicate. It is not a whole thought.' },
+      end: 'A fragment is not a whole thought. It may be missing a subject or a predicate.' },
     { label: 'a part that needs more', title: 'A part that <em>needs more</em>', text: 'Because the roof was leaking.',
       steps: [['<b>Because</b> makes you wait for more.', [0], 'hA'], ['What happened because the roof was leaking? It does not say.', [1, 2, 3, 4], 'hB'], ['Alone, it is a <b>fragment</b>.', []]],
       end: 'A part such as <b>because the roof was leaking</b> needs more. Alone, it is a fragment.' },

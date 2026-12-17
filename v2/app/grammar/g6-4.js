@@ -30,7 +30,8 @@ GRU({
   builds: 'Level 4, Lessons 7 and 9: common, proper and collective nouns',
   game: { game: 'switch-yard', skill: 'GRAM.L06.04' },
   alt: {   /* other right orders (MISTAKES 65) */
-    'Bring a warm raincoat or a sweatshirt.': ['Bring a warm sweatshirt or a raincoat.'],
+    'Bring a warm raincoat or a sweatshirt.': ['Bring a warm sweatshirt or a raincoat.', 'Bring a raincoat or a warm sweatshirt.', 'Bring a sweatshirt or a warm raincoat.'],
+    'Our class will hold a coat drive in December.': ['In December our class will hold a coat drive.', 'In December, our class will hold a coat drive.'],
     'Every winter we visit Baltimore.': ['We visit Baltimore every winter.'],
     'Our choir will sing at the sale.': ['Our class will sing at the sale.'] },
   photos: [['/pics/lang-mech7-coat-rack.webp', 'A boy holds up a warm coat from the rack'], ['/pics/lang-use7-rain-hall.webp', 'Boys carry chairs in from the rain at the book sale']],

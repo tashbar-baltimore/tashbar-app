@@ -1,0 +1,303 @@
+{
+ "batch": "L1-MATH-F-FIX (re-review)",
+ "reviewer": "3G2 (session_01Ub8m77bDEiYczKpH9zZQQu), built none of Level K-1 math",
+ "date": "2026-12-17",
+ "kind": "lesson",
+ "supersedes": [
+  "g1-math-f-2l.json (coins, half, graph)",
+  "g0-math-a-rev4.json (teen, more, join)",
+  "g0-math-b-rev4.json (take, parts, which)",
+  "g0-math-c-rev4.json (where)",
+  "fix4-a-3g.json (next)"
+ ],
+ "how": "Read every point of g1-math-f-2l.json and the small notes of g0-math-a/b/c-rev4.json and fix4-a-3g.json against the diffs of 7610cc40 and f1c34271 and the generators (coins one/more/same/SAME, half size, next pick, where place/where/mixed). Two-right test on every changed item (each decoy put into the ask; worked every SAME pair and the next() edges 1, 19, 20 by hand). Played all 11 to Done: G2ONLY on v2/tests/g2-math-pv.js, 22 OK, 0 fails (1366 all right, 3 stars; 390 with misses, 2 stars). Looked at the coins handfuls and the uncut cake at 390.",
+ "verdict": "Pass: every asked point is fixed; 0 wrong answers. One engine-wide point for every math lesson: the two-person Who's right? (RULES 12), to fix once in pv.js.",
+ "lessons": {
+  "g1-math/coins": {
+   "verdict": "Pass",
+   "overall": 3,
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "wrong_answers": [],
+   "answers_checked": "one(): the coin shows with no price tag (bare(): the <span> and the aria value gone; the dime still reads as a dime by its picture). more(): k=0 means Shmuli more, ties broken by a penny on Eli, so exactly one name is right; \"They have the same\" is right only in same() (practice Level 2 and the check), so each of the 3 choices is right at least once (MISTAKES 47). SAME: all 6 pairs worked by hand (10=10, 10=10, 20=20, 15=15, 12=12, 25=25), different coins on each side (MISTAKES 32), sides swap at random. Handfuls labelled Shmuli and Eli over the coins, the same words in the choices; stacked at 390 the names still fit.",
+   "change": [
+    "The Together \"Who's right?\" is two people and one tap (pv.js kind who, line ~1015: no reason tap). RULES 12 / MISTAKES 56: a counted two-person Who's right? needs a third person or a \"Why is he right?\" pick. It is in every math lesson (one per lesson, from the engine), so it is fixed once in pv.js, not here; scored together 3 for now."
+   ]
+  },
+  "g1-math/half": {
+   "verdict": "Pass",
+   "overall": 3,
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "wrong_answers": [],
+   "answers_checked": "size(): one uncut cake drawn, the three asks (most: One whole cake; same as two quarters: One half; least: One quarter) each answered by knowing, not by reading shaded parts; each choice is right once.",
+   "change": [
+    "The Together \"Who's right?\" is two people and one tap (pv.js kind who, line ~1015: no reason tap). RULES 12 / MISTAKES 56: a counted two-person Who's right? needs a third person or a \"Why is he right?\" pick. It is in every math lesson (one per lesson, from the engine), so it is fixed once in pv.js, not here; scored together 3 for now. Small: the cake is a plain white circle; a cake picture from art/ would make \"One cake\" clear."
+   ]
+  },
+  "g1-math/graph": {
+   "verdict": "Pass",
+   "overall": 3,
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "wrong_answers": [],
+   "answers_checked": "Dovid's line now \"Plums has the tallest column.\" (a whole sentence); Eli's 6 - 3 = 3 is the right answer.",
+   "change": [
+    "The Together \"Who's right?\" is two people and one tap (pv.js kind who, line ~1015: no reason tap). RULES 12 / MISTAKES 56: a counted two-person Who's right? needs a third person or a \"Why is he right?\" pick. It is in every math lesson (one per lesson, from the engine), so it is fixed once in pv.js, not here; scored together 3 for now."
+   ]
+  },
+  "g0-math/teen": {
+   "verdict": "Pass",
+   "overall": 3,
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "wrong_answers": [],
+   "answers_checked": "teach 3 title \"From 11 to 20.\" matches its three frames (11, 19, 20).",
+   "change": [
+    "The Together \"Who's right?\" is two people and one tap (pv.js kind who, line ~1015: no reason tap). RULES 12 / MISTAKES 56: a counted two-person Who's right? needs a third person or a \"Why is he right?\" pick. It is in every math lesson (one per lesson, from the engine), so it is fixed once in pv.js, not here; scored together 3 for now."
+   ]
+  },
+  "g0-math/next": {
+   "verdict": "Pass",
+   "overall": 3,
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "wrong_answers": [],
+   "answers_checked": "pick(n, j): right n+j; other way n-j, or n+3j when n-j would pass 20 (only \"right before 20\": 19 right, 17, 18); third choice n+-2j reflected inside 20. Worked n=19 and 20 both ways and n=1: three different numbers every time, only one right after / right before (MISTAKES 66).",
+   "change": [
+    "The Together \"Who's right?\" is two people and one tap (pv.js kind who, line ~1015: no reason tap). RULES 12 / MISTAKES 56: a counted two-person Who's right? needs a third person or a \"Why is he right?\" pick. It is in every math lesson (one per lesson, from the engine), so it is fixed once in pv.js, not here; scored together 3 for now."
+   ]
+  },
+  "g0-math/more": {
+   "verdict": "Pass",
+   "overall": 3,
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "wrong_answers": [],
+   "answers_checked": "we2: 8 and 11 each labelled over its frame, side by side, \"Earlier is less\" in the point. 11 is more: one right.",
+   "change": [
+    "The Together \"Who's right?\" is two people and one tap (pv.js kind who, line ~1015: no reason tap). RULES 12 / MISTAKES 56: a counted two-person Who's right? needs a third person or a \"Why is he right?\" pick. It is in every math lesson (one per lesson, from the engine), so it is fixed once in pv.js, not here; scored together 3 for now. (we2 is itself a two-person who.)"
+   ]
+  },
+  "g0-math/join": {
+   "verdict": "Pass",
+   "overall": 3,
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "wrong_answers": [],
+   "answers_checked": "\"counted one of them two times\" in the why and the oops choice; 6 is right; the other two oops choices are wrong.",
+   "change": [
+    "The Together \"Who's right?\" is two people and one tap (pv.js kind who, line ~1015: no reason tap). RULES 12 / MISTAKES 56: a counted two-person Who's right? needs a third person or a \"Why is he right?\" pick. It is in every math lesson (one per lesson, from the engine), so it is fixed once in pv.js, not here; scored together 3 for now."
+   ]
+  },
+  "g0-math/take": {
+   "verdict": "Pass",
+   "overall": 3,
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "wrong_answers": [],
+   "answers_checked": "Level 3 named \"use the − sign\" matches its items (I.s, I.m).",
+   "change": [
+    "The Together \"Who's right?\" is two people and one tap (pv.js kind who, line ~1015: no reason tap). RULES 12 / MISTAKES 56: a counted two-person Who's right? needs a third person or a \"Why is he right?\" pick. It is in every math lesson (one per lesson, from the engine), so it is fixed once in pv.js, not here; scored together 3 for now."
+   ]
+  },
+  "g0-math/parts": {
+   "verdict": "Pass",
+   "overall": 3,
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "wrong_answers": [],
+   "answers_checked": "\"1 is out\" / \"N are out\" by count; the rest n-a is the one answer.",
+   "change": [
+    "The Together \"Who's right?\" is two people and one tap (pv.js kind who, line ~1015: no reason tap). RULES 12 / MISTAKES 56: a counted two-person Who's right? needs a third person or a \"Why is he right?\" pick. It is in every math lesson (one per lesson, from the engine), so it is fixed once in pv.js, not here; scored together 3 for now."
+   ]
+  },
+  "g0-math/which": {
+   "verdict": "Pass",
+   "overall": 3,
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "wrong_answers": [],
+   "answers_checked": "Practice levels \"stories 1\" / \"stories 2\" no longer name the answer kind (each mixes join and take).",
+   "change": [
+    "The Together \"Who's right?\" is two people and one tap (pv.js kind who, line ~1015: no reason tap). RULES 12 / MISTAKES 56: a counted two-person Who's right? needs a third person or a \"Why is he right?\" pick. It is in every math lesson (one per lesson, from the engine), so it is fixed once in pv.js, not here; scored together 3 for now."
+   ]
+  },
+  "g0-math/where": {
+   "verdict": "Pass",
+   "overall": 3,
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "wrong_answers": [],
+   "answers_checked": "Each choice word has its arrow (↑ above, ↓ below, ↔ beside, → between ←). place(): above 1, below 7, beside 3 or 5 (same shelf as red at 4), between same-shelf only and never offered with beside (blue between two reds is beside them too). Mixed review ends on below/beside/between, never above, which the check opens with (MISTAKES 3f).",
+   "change": [
+    "The Together \"Who's right?\" is two people and one tap (pv.js kind who, line ~1015: no reason tap). RULES 12 / MISTAKES 56: a counted two-person Who's right? needs a third person or a \"Why is he right?\" pick. It is in every math lesson (one per lesson, from the engine), so it is fixed once in pv.js, not here; scored together 3 for now. (we2 is itself a two-person who: Dovid \"Beside red.\" / Eli \"Above red.\")"
+   ]
+  }
+ }
+}
