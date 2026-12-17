@@ -101,7 +101,7 @@ GRU({
     B('Rain on the Mountain', BT, 'On and the stay small.', ['On'], { show: S('rain on the mountain') }),
     W('Who is right?', '<b>Which title is right?</b>', ['Dovid', 'Home For Shabbos'], ['Yehuda', 'Home for Shabbos'], 1, 'For stays small: <b>Home for Shabbos</b>.', { c: ['Binyamin', 'home for Shabbos'] }),
     P(WT, '', ['A Dog Named Scout', 'A dog named Scout', 'a Dog Named Scout'], 0, '<b>A Dog Named Scout</b>.'),
-    T('the ranger and the dog', ['ranger', 'dog'], 'Tap the 2 big words.', 'Big words: <b>Ranger, Dog</b>.'),
+    T('the ranger and the dog', ['ranger', 'dog'], 'Tap the 2 big words after the first.', 'Big words: <b>Ranger, Dog</b>.'),
     B('A Map of Ridge Trail', BT, 'A is first; of stays small.', ['Of'], { show: S('a map of ridge trail') })
   ],
   done: { say: 'I can write a title!', pic: '/pics/core-c45-b2-cover.webp', alt: 'Two boys on a mountain rock at dawn, an orange poncho, a white stone arrow',
