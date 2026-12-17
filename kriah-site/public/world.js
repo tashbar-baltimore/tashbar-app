@@ -204,7 +204,7 @@ export function createWorld(THREE, canvas, opts){
   [[-3.1,CZ/2+3.6],[-2.3,CZ/2+3.9],[2.6,CZ/2+3.9],[3.4,CZ/2+3.5]].forEach(([x,z]) => person(kinds(), [[x,z],[x,z]], {stand:true}));
   // the two guards of the Royal Gate stand on either side of the arch (only frame 3 of their sheets: the one with his kippah)
   ['left','right'].forEach((side,i) => { const s=i?1:-1, g=tex(['kk-guard-'+side],{max:1024});
-    const h=1.95, H=h*512/440, m=plane(H*.5, H, flat(g)); m.geometry.translate(0,H/2-h*17/440,0); frameUV(m, 4, 2, 1); m.position.set(s*(LW+1.25), 0, .7); scene.add(m); turners.push(m); shadow(s*(LW+1.25)+.15,.75,1); });
+    const h=1.95, H=h*512/440, m=plane(H*.5, H, flat(g)); m.geometry.translate(0,H/2-h*17/440,0); frameUV(m, 4, 2, 1); m.position.set(s*(LW+1.25), 0, .7); m.userData.full=true; scene.add(m); turners.push(m); shadow(s*(LW+1.25)+.15,.75,1); });
 
   /* ---------- the camera: his own eyes ---------- */
   const EYE=1.38;
@@ -239,7 +239,7 @@ export function createWorld(THREE, canvas, opts){
     const g=ease(gateK); leafL.rotation.y=g*1.75; leafR.rotation.y=-g*1.75; glow.intensity=g*6;
     doorsFrame(dt);
     // painted pieces turn to face him
-    for(const m of turners){ m.rotation.y=Math.atan2(cam.position.x-m.position.x, cam.position.z-m.position.z)*.6; }
+    for(const m of turners){ m.rotation.y=Math.atan2(cam.position.x-m.position.x, cam.position.z-m.position.z)*(m.userData.full?1:.6); }   // people (the guards) face him fully, never a thin side view
     // water
     for(let i=0;i<DN;i++){ dv[i*3+1]-=9.8*dt*.55; dp[i*3]+=dv[i*3]*dt; dp[i*3+1]+=dv[i*3+1]*dt; dp[i*3+2]+=dv[i*3+2]*dt; if(dp[i*3+1]<1.1) resetDrop(i); }
     dropG.attributes.position.needsUpdate=true;
@@ -259,7 +259,7 @@ export function createWorld(THREE, canvas, opts){
       if(!P.gone) P.a=Math.min(1,P.a+dt*1.5);
       castPose(P, cam, walking ? P.dir : null);
       // walkers behind him (between him and the camera's back) never show; fade near and far
-      const dz=cam.position.z-P.m.position.z, behind = dz < 1.8, near=Math.max(0,Math.min(1,(dz-1.8)/1.4));   // never a giant see-through head: he only sees people 2 m or more ahead
+      const dz=cam.position.z-P.m.position.z, behind = dz < 1.8, near=Math.max(0,Math.min(1,(dz-1.8)/.5));   // a short fade: never a half see-through man walking beside him (FEEL E7)   // never a giant see-through head: he only sees people 2 m or more ahead
       P.mat.opacity=P.a*(behind?0:near); P.mat.transparent=true; P.m.visible=P.mat.opacity>.02;
       P.sh.position.set(P.m.position.x+.15, .03, P.m.position.z+.05); P.sh.material=shadeM; P.sh.visible=P.m.visible;
       if(P.gone){ castFree(P); scene.remove(P.m); scene.remove(P.sh); people.splice(n,1); }
@@ -292,6 +292,11 @@ export function createWorld(THREE, canvas, opts){
       mode='court'; gateTo=1; gateK=1; const x=(D.x0+D.x1)/2, yIn=D.yB+EYE; D.a=.999; D.to=1;
       C.pos.set(x, yIn, CZ-1.6); C.look.set(x, EYE, 20); const s=x<0?1:x>0?-1:(Math.random()<.5?-1:1);
       glide([[x, yIn, CZ+1.2], [x*.7+s*2.5, EYE, CZ+8], [0, EYE, -1.5]], {yaw:[0, Math.PI*s], y:3.0}, 3400, done, [[.42, () => swing(k, false)]]); },
+    // a new rank (WORLD-PLAN 1.5, 4.11): people come from all sides, stand round him in a half circle facing him and cheer, then go on their way (about 11 s)
+    ceremony(){ const c=new THREE.Vector3(); cam.getWorldDirection(c); c.y=0; c.normalize(); const n=lite?7:10, base=Math.atan2(c.x,c.z), ring=[];
+      for(let i=0;i<n;i++){ const a=base+(-1+2*i/(n-1))*.6, r=6.2+(i%2)*1.6, x=C.pos.x+Math.sin(a)*r, z=C.pos.z+Math.cos(a)*r, s=Math.sin(a-base)<0?-1:1;
+        const P=person(kinds(), [[x+s*rnd(7,11), z+rnd(-4,2)], [x, z]], {}); P.fade=false; P.speed*=1.5; ring.push(P); }
+      setTimeout(() => ring.forEach(P => { if(P.gone||!on) return; const s=P.m.position.x<C.pos.x?-1:1; P.path.push(new THREE.Vector3(P.m.position.x+s*rnd(8,12), 0, P.m.position.z+rnd(-6,-2))); P.fade=true; }), 9000); },
     doorRect, gateRect, jewelAt,
     stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); cleanup(scene); }
   };
