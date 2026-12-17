@@ -1,0 +1,128 @@
+{
+ "batch": "MATH-L4-A",
+ "reviewer": "independent (built none of Level 4 math): session_011PPoh5VgKPRztGd3BkrBgd, seat REV3",
+ "date": "2026-12-17",
+ "kind": "review",
+ "how": "Read every generator, teach, Who's right?, big moment, oops and mixed item of the five lessons and worked each key by hand from what the screen shows (shp5: every side, corner, parallel pair and fold line recomputed from the drawn points). Two-right test on every pick, tap and Who's right? (each decoy put in). Builder's checker N=100: 21,000 items, 0 bad. Play G2ONLY=g4-math/ang5,shp5,efr5,mix5,afr5: 10 OK, 0 fails at 1366 and 390 with misses; looked at the protractor Who's right? and a practice reading at 390. Who's right? rotates across the batch (Eli, Naftali, Shmuli, Avi, Chaim: MISTAKES 85). MISTAKES 78-92 gone down.",
+ "lessons": {
+  "g4-math/ang5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every protractor item worked from the drawing: the outside row reads 180 − (ray angle), so a left-0 ray at 180 − d reads d; decoys are the other row and ten off, never 90 (both rows say 90). Kinds 10-85 acute, 90, 95-175 obtuse, 180 straight. Join and part sums by hand. Tap: 2 acute, 2 obtuse and a 90 (neither). Mixed: 456 × 3 = 1,368; 9 + 6 + 9 + 6 = 30; 47,620 to 48,000.",
+    "Small (code only): I.tap builds a value x it never uses."
+   ]
+  },
+  "g4-math/shp5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every shape recomputed from its points: side lengths match the cm labels to scale (rhombus 60/60, parallelogram 70:52 = 4:3, trapezoid 40:60:80, kite 48:71, iso 60:80, scalene 90:60:75, 3-4-5, obtuse 90:45:60), corners (rhombus 120/60, obtuse 117°, iso apex 44°), parallel pairs and fold lines (square 4, rectangle 2, rhombus 2 diagonals, isosceles trapezoid 1, kite 1, equilateral 3, regular hexagon 6, parallelogram and scalene 0). Name decoys are never a name the shape also has; equilateral is never offered for sides.",
+    "Note: the scalene triangle's top corner is about 82°, close to square; it is used only for sides and symmetry, never for 'what kind of corner'. Keep it out of angle items."
+   ]
+  },
+  "g4-math/efr5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Missing top and bottom, the not-equal pick (traps checked by cross-multiplying, the two real ones differ), compare signs from the screen's own numbers (a1 × b2 vs a2 × b1, MISTAKES 86), half items never exactly a half, tap cards by value. Who's right: Avi 11 (added 9), Chaim 2, Shmuli 8.",
+    "Small: the big-moment 'Table 3. Which share is bigger?' uses I.cmp(), which can draw two equal shares (a2 = a1 × k); = is a choice, but the ask then has no bigger share. Say 'Compare the shares. Tap <, = or >.'"
+   ]
+  },
+  "g4-math/mix5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "To fraction, wholes, to mixed (decoys: one whole more or less, two more, swapped top, the other part; every decoy a different value), the line, the tap (an equal-value swap such as 2 and 2/b is filtered out by value). Who's right: Avi 2 and 3/4, Eli swapped, Chaim 1 and 1/4. Mixed: 2/3 = 12/18; kite 1 line; 80 + 45 = 125."
+   ]
+  },
+  "g4-math/afr5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Add, take away, break apart, the pick (the add-the-bottoms and take-away decoys deduped by value: 3/5 + 1/5 makes 2/5 equal to 4/10, so 5/5 comes in), shade past 1, mixed sums without regrouping, regroup to a fraction first, cup stories worked from their words (every sum under 1 cup). Mixed: 9/4 fills 2 trays; 3/4 = 9/12."
+   ]
+  }
+ },
+ "result": "Pass, all five: 0 wrong answers, 0 second right answers.",
+ "top3_for_builder": [
+  "efr5 Table 3: an ask that fits equal shares",
+  "shp5: keep the scalene triangle out of any angle item (its top corner is about 82°)",
+  "ang5: drop the unused x in I.tap"
+ ]
+}
