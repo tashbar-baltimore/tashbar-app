@@ -4,6 +4,7 @@
 "use strict";
 const {Brain, STEPS, STEP, HOLES, N, twinsOf, ntwinsOf, key} = window.KriahBrain;
 const LINEY = ['phrase','line','pasuk'];   // read as a whole line: shown in the line size, marked by mistakes
+const escH = t => esc(t).replace(/\u05BE/g, '\u05BE\u2060');   // words joined by a Makaf never break onto two lines
 const Store = window.KriahStore, Voice = window.KriahVoice, Game = window.KriahGame, Stage = window.KriahStage;
 const today = () => { const d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5); };
 let who = '', BID = null, K = null, saveT = null, BOY = null;
@@ -15,7 +16,7 @@ const RANKS = [
   {name:'Palace Guard',  steps:['beat','two','closed'],          why:'puts sounds together'},
   {name:'Captain of the Guard', steps:['sheva','long','siddur'],        why:'reads whole words'},
   {name:'Royal Advisor', steps:['sheva2','vav','yud','quiet','chataf','dagesh','endpasach','katan'], why:'knows the reading rules'},
-  {name:'Prince of the Kingdom', steps:['phrase','line'],                why:'reads the siddur smoothly'}];
+  {name:'Prince of the Kingdom', steps:['phrase','line','cword','pasuk'], why:'reads the siddur and the chumash smoothly'}];
 function rankOf(K){ let r = 0; for(let i=1;i<RANKS.length;i++){ if(RANKS[i].steps.every(s=>K.stepDone(s))) r=i; else break; }
   r = Math.max(r, K.S.rank||0);   // a rank once earned stays
   const nx = RANKS[r+1], left = nx ? RANKS.slice(1,r+2).flatMap(x=>x.steps).filter(s=>!K.stepDone(s)).length : 0;
@@ -136,7 +137,7 @@ function show(){
      L('BLEND','Sounded it out, could not put it together','He said each beat but not the whole word.'),
      L('STUCK','Stuck, or did not try','He could not start.')];
  app.innerHTML=`<section class="panel run"><div class="hud"><div class="bar"><i style="width:${pct}%"></i></div><div class="top"><span>${esc(sec)}</span><span>${RUN.n+1} of ${RUN.total}</span></div>${questLine()}</div>
-  <div class="kid">${isEar?`<p class="say">${esc(it.ear)}</p>`:`<div class="big ${isLine||it.step==='phrase'?'line':isWord?'word':''}">${esc(it.show)}</div>`}</div>
+  <div class="kid">${isEar?`<p class="say">${esc(it.ear)}</p>`:`<div class="big ${isLine||it.step==='phrase'?'line':isWord?'word':''}">${escH(it.show)}</div>`}</div>
   <div class="adult">${isEar?`<p class="should">He should say: <b>${esc(it.say)}</b></p>`
    :`<p class="should">${isMean?(it.step==='m4'?'Ask: what are the 3 root letters, and what is it about? He should say: ':'Ask: what does it mean? He should say: '):isLine?'Read the whole line: ':'He should say: '}<b>${esc(it.say)}</b></p>`}
   <div class="answers"><button class="ok" data-a="RIGHT">${isLine?'Smooth, no mistakes':'Right'}</button>${isEar?'':`<button class="slow" data-a="SLOW">Right, but slow<small>He had to stop and think.</small></button>`}${slips.filter(Boolean).map(([c,l,x])=>`<button class="no" data-a="${c}">${esc(l)}<small>${heb(x)}</small></button>`).join('')}</div>
@@ -184,7 +185,7 @@ function fixIt(it, code, done){
   else { const beats=String(it.say||'').split(/[-\s]+/).filter(Boolean), line=LINEY.includes(it.step), mean=!!STEP[it.step].mean;
     // a word: the memory picture of a letter or nekudah in it that is not solid yet (at most 2), above the word
     const weak = mean||line ? [] : [...new Set(it.parts)].filter(c=>peg(c)&&['NEW','LEARNING'].includes(K.status('L:'+c))).concat([...new Set(it.neks)].filter(k=>peg(k)&&K.ITEM['N:'+k]&&['NEW','LEARNING'].includes(K.status('N:'+k)))).slice(0,2).map(peg);
-    kid=(weak.length?`<div class="pegrow">${weak.map(p=>`<div class="pegcard mini"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`).join('')}</div>`:'')+`<div class="big ${line?'line':'word'} fixword">${esc(it.show)}</div>`;
+    kid=(weak.length?`<div class="pegrow">${weak.map(p=>`<div class="pegcard mini"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`).join('')}</div>`:'')+`<div class="big ${line?'line':'word'} fixword">${escH(it.show)}</div>`;
     steps = mean ? [`Tell him: "${esc(it.say)}."`, `Say it together once.`, `Ask again. He says it alone.`]
       : line ? [`Read it to him once, slowly, pointing under each word.`, `Read it together.`, `He reads it alone. Your finger stays under the words.`]
       : code==='GUESS' ? [`Cover the word. Uncover one beat at a time, right to left.`, `He says each beat as it appears: ${esc(beats.join(' … '))}.`, `Then the whole word, fast: "${esc(beats.join(''))}".`]
@@ -340,7 +341,7 @@ function race(){
  let i=0,right=0,left=60,t0=performance.now(),tick; const day=today(); Stage.on(); Stage.setCount(0);
  const draw=()=>{ const it=K.ITEM[ids[i%ids.length]];
   app.innerHTML=`<section class="panel run"><div class="hud"><div class="top"><span>One-minute race</span><span>${right} right</span></div><div class="timer">${left}</div></div>
-   <div class="kid"><div class="big ${LINEY.includes(it.step)?'line':['let','nek','beat'].includes(it.step)?'':'word'}">${esc(it.show)}</div></div>
+   <div class="kid"><div class="big ${LINEY.includes(it.step)?'line':['let','nek','beat'].includes(it.step)?'':'word'}">${escH(it.show)}</div></div>
    <div class="adult"><p class="should">He should say: <b>${esc(it.say)}</b></p><div class="answers"><button class="ok" id="r1">Right</button><button class="no" id="r0">Wrong</button></div></div></section>`;
   Stage.enter(app.querySelector('.kid .big'), false);
   t0=performance.now(); document.getElementById('r1').onclick=()=>go(true,it); document.getElementById('r0').onclick=()=>go(false,it); };
@@ -622,7 +623,7 @@ function room(r){
       return `<li class="${d?'done':now?'now':''}"><span>${d?'&#10004;':now?'&#9654;':''}</span>${esc(s.name)}</li>`; }).join('')}</ol>`; }
   else if(r.id==='light'){ const xs=STEPS.filter(s=>RANKS[4].steps.includes(s.id));
     body=`<p>The reading rules. Each one he knows is a gold seal.</p><div class="seals">${xs.map(s=>`<div class="seal ${K.stepDone(s.id)?'on':''}"><i>&#10022;</i><small>${esc(s.name)}</small></div>`).join('')}</div>`; }
-  else if(r.id==='summit'){ body=`<div class="bigcrown">&#9819;</div><h3>${name()}, Prince of the Kingdom</h3><p>He reads the siddur smoothly. The whole kingdom is proud of him.</p>`; }
+  else if(r.id==='summit'){ body=`<div class="bigcrown">&#9819;</div><h3>${name()}, Prince of the Kingdom</h3><p>He reads the siddur and the chumash smoothly. The whole kingdom is proud of him.</p>`; }
   app.innerHTML=`<section class="roomview"><div class="roombg ${r.one?'one':''}">${bg}</div><div class="roomcard"><h2>${esc(r.name)}</h2>${body}
     <div class="row"><button class="gold" data-go="palace">Back to the palace</button></div></div></section>`;
   app.querySelectorAll('[data-peg]').forEach(b=>b.onclick=()=>{ const it=K.ITEM[b.dataset.peg]; if(!it) return; const p=pegFor(it); if(!p) return;

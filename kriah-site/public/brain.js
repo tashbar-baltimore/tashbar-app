@@ -88,16 +88,26 @@ const PHRASE = [['מוֹדֶה אֲנִי','mo-deh a-nee'],['מֶלֶךְ חַי
 const LINES = [['מוֹדֶה אֲנִי לְפָנֶיךָ מֶלֶךְ חַי וְקַיָּם','Modeh Ani, first half'],['שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה רַבָּה אֱמוּנָתֶךָ','Modeh Ani, second half'],
  ['שְׁמַע יִשְׂרָאֵל ה׳ אֱלֹקֵינוּ ה׳ אֶחָד','Shema, first line'],['בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד','Baruch Shem'],
  ['וְאָהַבְתָּ אֵת ה׳ אֱלֹקֶיךָ בְּכָל לְבָבְךָ וּבְכָל נַפְשְׁךָ וּבְכָל מְאֹדֶךָ',"V'ahavta, first line"],['תּוֹרָה צִוָּה לָנוּ מֹשֶׁה מוֹרָשָׁה קְהִלַּת יַעֲקֹב','Torah Tziva']];
-const CWORD = [ // chumash words, Bereishis 1:1-5 (Ashkenazi; checked mark by mark; the Name is never written)
+const CWORD = [ // chumash words, Bereishis 1:1-13 (Ashkenazi; checked mark by mark; the Name is never written)
  ['בְּרֵאשִׁית',"b'ray-shees"],['בָּרָא','baw-raw'],['הַשָּׁמַיִם','ha-shaw-ma-yim'],['וְהָאָרֶץ',"v'haw-aw-retz"],['וְחֹשֶׁךְ',"v'cho-shech"],['פְּנֵי',"p'nay"],
  ['וְרוּחַ',"v'roo-ach"],['מְרַחֶפֶת',"m'ra-che-fes"],['הַמָּיִם','ha-maw-yim'],['וַיֹּאמֶר','vai-yo-mer'],['יְהִי',"y'hee"],['וַיְהִי','vai-hee'],
- ['וַיַּרְא','vai-yar'],['הָאוֹר','haw-or'],['וַיַּבְדֵּל','vai-yav-dayl'],['וּבֵין','oo-vayn'],['וַיִּקְרָא','vai-yik-raw'],['עֶרֶב','e-rev']];
-const PASUK = [ // Bereishis 1:1-5, as printed (pausal forms kept); אֱלֹקִים, never the Name
+ ['וַיַּרְא','vai-yar'],['הָאוֹר','haw-or'],['וַיַּבְדֵּל','vai-yav-dayl'],['וּבֵין','oo-vayn'],['וַיִּקְרָא','vai-yik-raw'],['עֶרֶב','e-rev'],
+ // Bereishis 1:6-8 (the second day)
+ ['רָקִיעַ','raw-kee-a'],['בְּתוֹךְ',"b'soch"],['וִיהִי','vee-hee'],['מַבְדִּיל','mav-deel'],['וַיַּעַשׂ','vai-ya-as'],['מִתַּחַת','mi-ta-chas'],['מֵעַל','may-al'],['שֵׁנִי','shay-nee'],
+ // Bereishis 1:9-10 and 1:13 (the third day)
+ ['יִקָּווּ','yi-kaw-voo'],['מָקוֹם','maw-kom'],['וְתֵרָאֶה',"v'say-raw-eh"],['הַיַּבָּשָׁה','ha-ya-baw-shaw'],['וּלְמִקְוֵה',"oo-l'mik-vay"],['יַמִּים','ya-meem'],['שְׁלִישִׁי',"sh'lee-shee"]];
+const PASUK = [ // Bereishis 1:1-10 and 1:13 (1:11-12 wait: is it פְּרִי or פְרִי after עֹשֶׂה? checked against a printed chumash first), as printed (pausal forms kept); אֱלֹקִים, never the Name
  ['בְּרֵאשִׁית בָּרָא אֱלֹקִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ',"Bereishis 1:1: b'ray-shees baw-raw e-lo-keem ays ha-shaw-ma-yim v'ays haw-aw-retz"],
  ['וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹקִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם',"Bereishis 1:2: v'haw-aw-retz haw-y'saw so-hoo vaw-vo-hoo v'cho-shech al-p'nay s'hom v'roo-ach e-lo-keem m'ra-che-fes al-p'nay ha-maw-yim"],
  ['וַיֹּאמֶר אֱלֹקִים יְהִי אוֹר וַיְהִי־אוֹר',"Bereishis 1:3: vai-yo-mer e-lo-keem y'hee or vai-hee-or"],
  ['וַיַּרְא אֱלֹקִים אֶת־הָאוֹר כִּי־טוֹב וַיַּבְדֵּל אֱלֹקִים בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ',"Bereishis 1:4: vai-yar e-lo-keem es-haw-or kee-tov vai-yav-dayl e-lo-keem bayn haw-or oo-vayn ha-cho-shech"],
- ['וַיִּקְרָא אֱלֹקִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד',"Bereishis 1:5: vai-yik-raw e-lo-keem law-or yom v'la-cho-shech kaw-raw law-y'law vai-hee-e-rev vai-hee-vo-ker yom e-chawd"]];
+ ['וַיִּקְרָא אֱלֹקִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד',"Bereishis 1:5: vai-yik-raw e-lo-keem law-or yom v'la-cho-shech kaw-raw law-y'law vai-hee-e-rev vai-hee-vo-ker yom e-chawd"],
+ ['וַיֹּאמֶר אֱלֹקִים יְהִי רָקִיעַ בְּתוֹךְ הַמָּיִם וִיהִי מַבְדִּיל בֵּין מַיִם לָמָיִם',"Bereishis 1:6: vai-yo-mer e-lo-keem y'hee raw-kee-a b'soch ha-maw-yim vee-hee mav-deel bayn ma-yim law-maw-yim"],
+ ['וַיַּעַשׂ אֱלֹקִים אֶת־הָרָקִיעַ וַיַּבְדֵּל בֵּין הַמַּיִם אֲשֶׁר מִתַּחַת לָרָקִיעַ וּבֵין הַמַּיִם אֲשֶׁר מֵעַל לָרָקִיעַ וַיְהִי־כֵן',"Bereishis 1:7: vai-ya-as e-lo-keem es-haw-raw-kee-a vai-yav-dayl bayn ha-ma-yim a-sher mi-ta-chas law-raw-kee-a oo-vayn ha-ma-yim a-sher may-al law-raw-kee-a vai-hee-chayn"],
+ ['וַיִּקְרָא אֱלֹקִים לָרָקִיעַ שָׁמָיִם וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שֵׁנִי',"Bereishis 1:8: vai-yik-raw e-lo-keem law-raw-kee-a shaw-maw-yim vai-hee-e-rev vai-hee-vo-ker yom shay-nee"],
+ ['וַיֹּאמֶר אֱלֹקִים יִקָּווּ הַמַּיִם מִתַּחַת הַשָּׁמַיִם אֶל־מָקוֹם אֶחָד וְתֵרָאֶה הַיַּבָּשָׁה וַיְהִי־כֵן',"Bereishis 1:9: vai-yo-mer e-lo-keem yi-kaw-voo ha-ma-yim mi-ta-chas ha-shaw-ma-yim el-maw-kom e-chawd v'say-raw-eh ha-ya-baw-shaw vai-hee-chayn"],
+ ['וַיִּקְרָא אֱלֹקִים לַיַּבָּשָׁה אֶרֶץ וּלְמִקְוֵה הַמַּיִם קָרָא יַמִּים וַיַּרְא אֱלֹקִים כִּי־טוֹב',"Bereishis 1:10: vai-yik-raw e-lo-keem la-ya-baw-shaw e-retz oo-l'mik-vay ha-ma-yim kaw-raw ya-meem vai-yar e-lo-keem kee-tov"],
+ ['וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שְׁלִישִׁי',"Bereishis 1:13: vai-hee-e-rev vai-hee-vo-ker yom sh'lee-shee"]];
 const MEAN1 = [['בָּרוּךְ','blessed'],['אַתָּה','You'],['מֶלֶךְ','king'],['עוֹלָם','world'],['אֲשֶׁר','who, that'],['שָׁלוֹם','peace'],['תּוֹרָה','Torah, teaching'],['מִצְוָה','commandment, mitzvah'],
  ['לֵב','heart'],['יוֹם','day'],['לַיְלָה','night'],['בֹּקֶר','morning'],['לֶחֶם','bread'],['פְּרִי','fruit'],['עֵץ','tree'],['אֶרֶץ','land, earth'],['שָׁמַיִם','heaven, sky'],['מַיִם','water'],
  ['אוֹר','light'],['טוֹב','good'],['גָּדוֹל','great, big'],['קָדוֹשׁ','holy'],['אֶחָד','one'],['כָּל','all, every'],['עַם','nation, people'],['אָב','father'],['בֵּן','son'],['יָד','hand'],
@@ -227,7 +237,7 @@ function Brain(S){
    {name:'Hearing sounds (no page)',items:by('ear').map(i=>i.id)},
    {name:'Letter + nekudah',need:['let','nek'],items:shuffle(by('beat').filter(i=>i.parts.some(p=>twinsOf(p).length)||['kometz','pasach','segol','tzeirei'].includes(i.neks[0]))).slice(0,12).map(i=>i.id)},
    {name:'Words',need:['beat'],items:shuffle([...by('two').slice(0,4),...by('closed').slice(0,4),...by('sheva').slice(0,4),...by('long').slice(0,3),...shuffle(by('siddur')).slice(0,8)]).map(i=>i.id)},
-   {name:'Reading rules and siddur lines',need:['long','siddur'],items:[...['sheva2','vav','yud','quiet','chataf','dagesh','endpasach','katan'].map(s=>shuffle(by(s))[0]),...shuffle(by('phrase')).slice(0,2),by('line')[0]].map(i=>i.id)},
+   {name:'Reading rules, siddur and chumash',need:['long','siddur'],items:[...['sheva2','vav','yud','quiet','chataf','dagesh','endpasach','katan'].map(s=>shuffle(by(s))[0]),...shuffle(by('phrase')).slice(0,2),by('line')[0],...shuffle(by('cword')).slice(0,2),by('pasuk')[0]].map(i=>i.id)},
    {name:'Meaning',need:['siddur'],items:[...shuffle(by('m1')).slice(0,6),...shuffle(by('m2')).slice(0,2),...shuffle(by('m3')).slice(0,2)].map(i=>i.id)}];
  }
  function sectionOk(steps){ return steps.every(s=>{ const h=BANK.filter(i=>i.step===s).flatMap(i=>recent(i.id)); return h.length && h.filter(x=>x.ok).length/h.length>=.55; }); }
