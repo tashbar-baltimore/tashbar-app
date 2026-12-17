@@ -797,6 +797,8 @@ REVIEW later: (1) is settled: SPINE's Chumash Hall (055d8cf) is in. REVIEW read 
 (all 11), every sound matches the reader, the two meet rules (maqaf; a soft ב כ פ ת can start a word) are true; lessons 62-66
 played at 390, 3 stars, meet and check cards look right; check-items, spine, sim (sweep) pass at 67 lessons. The "I do" of a
 chumash lesson models only its first pasuk (the others are read together in parts first): fine, noted for LESSONS.
+REVIEW also read: heart.js (every line a boy or parent sees: short, warm, true; "solid" told as 3 right on 2 days, as system.js
+counts it), ROOMS-2 picture order (follows the picture rules: no people, no writing, no cross shapes, a scroll with no handles).
 
 ## ROOMS-ART seat (the rooms' pictures, WORLD-PLAN section 3), session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17
 For: the rooms a boy reads in, lit skill by skill (one course, Alef to chumash, nothing random).
