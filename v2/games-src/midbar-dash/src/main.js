@@ -125,7 +125,7 @@ function campBuild() { const nx = campNext(); if (!nx || lightLeft() < nx.cost) 
 
 /* ---------------- boot ---------------- */
 const TEXPICS = ['game-tex-sandstone', 'game-tex-planks', 'game-tex-water', 'game-tex-canyon', 'game-tex-sand', 'game-tex-rope'];   /* RULES 17: real textures from the library */
-function basicPics(rn) { return TEXPICS.concat(['dash-gazelle-run', 'dash-hawk-fly', 'dash-plaques', 'dash-door-rooms', 'dash-camel-run', 'dash-ride-' + rn, 'dash-zeidy', 'dash-stars'].concat(RUNNERS.map((id) => 'dash-run-' + id), RUNNERS.map((id) => 'dash-moves-' + id))); }
+function basicPics(rn) { return TEXPICS.concat(['dash-treasure', 'dash-props-camp', 'dash-props-oasis', 'dash-gazelle-run', 'dash-hawk-fly', 'dash-plaques', 'dash-door-rooms', 'dash-camel-run', 'dash-ride-' + rn, 'dash-zeidy', 'dash-stars'].concat(RUNNERS.map((id) => 'dash-run-' + id), RUNNERS.map((id) => 'dash-moves-' + id))); }
 function worldPics(wid) { const th = THEMES[wid], keys = { dunes: ['oasis'], springs: ['bridge', 'oasis'], camp: ['camp', 'oasis'] }[th.props] || [th.props], out = [th.sky, th.far, th.mid, th.dunes, th.path, 'dash-open-' + wid.toLowerCase()];
   keys.forEach((k) => (D.props[k] || []).forEach((p) => out.push(p.pic))); D.props.oasis.slice(0, 3).forEach((p) => out.push(p.pic)); D.props.camp.slice(0, 2).forEach((p) => out.push(p.pic)); if (+wid.slice(1) <= 3) out.push('dash-great-gate-' + wid.slice(1));
   return out.filter((x, i, a) => x && a.indexOf(x) === i && D.art[x]); }
@@ -518,4 +518,4 @@ window.MD3 = { S, R, P, T, V, AU, events: () => eventsInfo(), get RC() { return 
   auto(on, plan) { TEST.auto = on; TEST.autoPlan = plan || ''; }, fixed(on, steps) { TEST.fixed = !!on; TEST.steps = steps || 1; }, quality: (q) => setQuality(q),
   ride() { R.ride = true; if (RC) { RC.combo = 4; hud(); } }, storm(v) { R.storm = v; }, escape() { if (RC) { RC.n = Math.max(RC.n, Math.floor(RC.total * 0.45)); RC.total = Math.max(RC.total, 8); } },
   moment(k) { TEST.moment = k || ''; }, finale() { TEST.finale = true; if (RC && !RC.arriving) { RC.src.next = () => null; finishRun(); } },
-  wall: () => curWall(), log: LOG, lowres(on) { V.scale = on ? 0.3 : Math.min(window.devicePixelRatio || 1, 1.25); resize(); }, screen: () => S.screen, info: () => JSON.stringify(renderer.info.render) };
+  wall: () => curWall(), rockHere: (l) => rock(P.z - 22, l == null ? P.lane : l), chestsHere: () => chests(P.z - 22, [{ he: 'בָּ', right: true }, { he: 'גָ' }, { he: 'דָ' }]), log: LOG, lowres(on) { V.scale = on ? 0.3 : Math.min(window.devicePixelRatio || 1, 1.25); resize(); }, screen: () => S.screen, info: () => JSON.stringify(renderer.info.render) };

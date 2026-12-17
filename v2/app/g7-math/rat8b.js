@@ -20,7 +20,12 @@
   var frac = function () { for (;;) { var d = R(2, 9), n = R(1, d - 1); if (gcd(n, d) === 1) return [n * sgn(), d]; } };
   /* the right fraction first, then two slips, all with different values; null if they clash */
   var three = function (list) { var vals = [], out = []; list.forEach(function (c) { var v = c[0] / c[1]; if (vals.every(function (w) { return Math.abs(w - v) > 1e-9; })) { vals.push(v); out.push(F(c[0], c[1])); } });
-    return out.length >= 3 ? [out[0]].concat(mix(out.slice(1)).slice(0, 2)) : null; };
+    if (out.length < 3) return null;
+    /* MISTAKES 3e: aim the right one at a random place (smallest, middle, biggest) among the three, when the slips allow it */
+    var want = R(0, 2), idx = [], i, j; for (i = 1; i < out.length; i++) for (j = i + 1; j < out.length; j++) idx.push([i, j]);
+    idx = mix(idx); var rank = function (pr) { return [vals[pr[0]], vals[pr[1]]].filter(function (v) { return v < vals[0]; }).length; };
+    var hit = idx.filter(function (pr) { return rank(pr) === want; })[0] || idx[0];
+    return [out[0], out[hit[0]], out[hit[1]]]; };
   var SIGN = ['positive', 'negative', 'zero'];
   var I = {
     /* the sign first: positive, negative or zero (a zero factor about 1 time in 5) */
@@ -40,12 +45,12 @@
       return { kind: 'pad', n: q, max: 3, neg: true, dec: true, say: 'Divide. The sign first.', show: B(show + ' = ' + Q), short: show,
         why: ((q > 0) ? 'Same signs: plus. ' : 'Different signs: minus. ') + 'Move both points: ' + Math.abs(a) + ' ÷ ' + Math.abs(b) + ' = <b>' + sg(q) + '</b>.' }; } },
     /* multiply fractions with signs (slips: the other sign; divided instead) */
-    fmul: function () { for (;;) { var x = frac(), y = frac(), o = three([[x[0] * y[0], x[1] * y[1]], [-x[0] * y[0], x[1] * y[1]], [x[0] * y[1], x[1] * y[0]], [x[0] + y[0], x[1] + y[1]]]); if (!o) continue;
+    fmul: function () { for (;;) { var x = frac(), y = frac(), o = three([[x[0] * y[0], x[1] * y[1]], [-x[0] * y[0], x[1] * y[1]], [x[0] * y[1], x[1] * y[0]], [-x[0] * y[1], x[1] * y[0]], [x[0] + y[0], x[1] + y[1]], [x[0] * y[0], x[1] + y[1]]]); if (!o) continue;
       var show = F(x[0], x[1]) + ' × ' + p(F(y[0], y[1]));
       return G4.shuf({ kind: 'pick', say: 'Multiply. The sign first.', show: B(show + ' = ' + Q), opts: o, right: 0, n: o[0], short: show,
         why: ((x[0] > 0) === (y[0] > 0) ? 'Same signs: plus. ' : 'Different signs: minus. ') + 'Tops: ' + Math.abs(x[0] * y[0]) + '. Bottoms: ' + x[1] * y[1] + '. So <b>' + o[0] + '</b>.' }); } },
     /* divide fractions with signs (slips: did not flip; the other sign) */
-    fdiv: function () { for (;;) { var x = frac(), y = frac(), o = three([[x[0] * y[1], x[1] * y[0]], [x[0] * y[0], x[1] * y[1]], [-x[0] * y[1], x[1] * y[0]]]); if (!o) continue;
+    fdiv: function () { for (;;) { var x = frac(), y = frac(), o = three([[x[0] * y[1], x[1] * y[0]], [x[0] * y[0], x[1] * y[1]], [-x[0] * y[1], x[1] * y[0]], [-x[0] * y[0], x[1] * y[1]], [x[1] * y[0], x[0] * y[1]]]); if (!o) continue;
       var show = F(x[0], x[1]) + ' ÷ ' + p(F(y[0], y[1]));
       return G4.shuf({ kind: 'pick', say: 'Divide. Flip the second, then multiply.', show: B(show + ' = ' + Q), opts: o, right: 0, n: o[0], short: show,
         why: ((x[0] > 0) === (y[0] > 0) ? 'Same signs: plus. ' : 'Different signs: minus. ') + 'Flip ' + F(Math.abs(y[0]), y[1]) + ' to ' + F(y[1], Math.abs(y[0])) + ' and multiply: <b>' + o[0] + '</b>.' }); } },

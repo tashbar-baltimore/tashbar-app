@@ -123,6 +123,14 @@ export function realTextures() {
   const rp = joined('game-tex-rope'); if (rp) { const t = tex(rp); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 60); t.rotation = Math.PI / 2; T.rope.map = t; T.rope.color.set(0xffffff); T.rope.needsUpdate = true; }
   const sd = joined('game-tex-sand'); T.sandPic = sd ? { c: sd, m: meanRGB(sd) } : null;
 }
+/* a library picture standing in the world (RULES 17): a cut from a picture sheet on a plane, its feet on the ground; null while the picture is not here */
+const PICM = {}; let SD = null;   /* the game's data, kept from setWorld */
+export function picMesh(pic, box, h, col) { const key = pic + ':' + box.join(','); let t = PICM[key];
+  if (!t) { const c = crop(pic, box); if (!c) return null; t = PICM[key] = { t: tex(c), a: c.width / c.height }; }
+  const m = billboard(t.t, h, t.a, { color: col || theme.prop }); scene.remove(m); return m; }
+/* the rock he jumps on this world's path: the world's own rock picture */
+export function rockPick() { if (!SD) return null; const key = theme.props, list = (SD.props[PROP_SETS[key] || key] || []).filter((p) => p.rock); return list[0] || SD.props.oasis.find((p) => p.rock); }
+export const PIC = { chest: ['dash-treasure', [43, 74, 438, 382]], lantern: ['dash-treasure', [1161, 29, 231, 455]], jar: ['dash-props-camp', [157, 129, 191, 205]] };
 /* the ground: the library sand picture tinted to this world's sand colour (code-made sand only while it has not arrived) */
 function groundTex(rgb) { const P = T.sandPic; if (!P || !P.m) return { t: tex(sandCanvas(rgb)), col: null };
   const t = tex(P.c), f = (i) => Math.min(1.6, (rgb[i] || P.m[i]) / Math.max(1, P.m[i])); return { t, col: new THREE.Color(f(0), f(1), f(2)) }; }
@@ -346,7 +354,7 @@ function clearWorld() { COLLAPSE.on = false; COLLAPSE.z = 1e9; FX.slide = null; 
   [...chunks, ...layers, ...extra, ...kinds.map((k) => k.mesh), ...water, ...ropes, ...lglow, ...mist].forEach((m) => { scene.remove(m); if (m.geometry && m.geometry !== T.planeGeo) m.geometry.dispose(); });
   kinds.forEach((k) => k.tex.dispose()); chunks.length = layers.length = 0; extra = []; kinds = []; items = []; planks = posts = lanterns = null; ropes = []; water = []; lglow = []; mist = []; if (pathMesh) { scene.remove(pathMesh); pathMesh = null; }
 }
-export function setWorld(w, D) {
+export function setWorld(w, D) { SD = D;
   clearWorld(); wid = w; theme = THEMES[w] || THEMES.W1; seed = 4242 + w.charCodeAt(1) * 31;
   scene.background = new THREE.Color(theme.bg); scene.fog.color.set(theme.fog); scene.fog.near = theme.fogN; scene.fog.far = theme.fogF;
   sun.color.set(theme.sun); sun.intensity = theme.sunI; hemi.color.set(theme.hemi[0]); hemi.groundColor.set(theme.hemi[1]); hemi.intensity = theme.hemi[2];
