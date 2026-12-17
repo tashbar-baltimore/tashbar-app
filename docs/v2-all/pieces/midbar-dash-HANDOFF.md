@@ -1,0 +1,37 @@
+# HANDOFF: Midbar Dash, seat GAME5 (PROMPT-V6)
+
+Seat GAME5, session_011aBuQqkM8mkJz2PV7gqw6a, from 2026-12-17 04:45 UTC. Older history: `v2/games-src/midbar-dash/HANDOFF.md` and the card `midbar-dash.md`.
+Work list: GDIR's review `docs/v2-all/reviews/midbar-dash-great.md` (scores 4 3 4 4 3 2 4 4 3 4, fails rule 13), in its order.
+
+## Done
+1. **Rule 13 (2026-12-17):** Andika everywhere: the page (`src/index.html` body and `.m3-pop`), every canvas word (play.js `LAT`), loaded before the run starts (main.js fonts), the host page's preview label. Files copied into the game's `vendor/` by build.js (the frame is sealed, so it cannot read /lib/fonts). Looked at 1366 and 390: round a and g on the title, cards, buttons.
+2. **Mistakes (GDIR change 2, 2026-12-17):** a wrong door is a sandy dead end: sand pours out of the doorway after him (play.js wrongPending), he is thrown back and sprawls in a puff of sand (already there), rings of light pulse out of the right door until he runs through it (play.js doorsTick, d.hint). No card: one short line at the bottom, "That is ג." (or "Run to the glowing door!" for word doors), and a quiet "How to do it" that opens the old card only if he asks (main.js missShow, missHide, data-m3="howopen"). The guide says the tip aloud. The run goes on by itself. Played at 1366 and 390 (auto plan WRW...): miss seen, run resumes, through the right door, line gone; no page errors.
+
+## Next (exact)
+3. **Suspense (GDIR change 3):** show the storm on screen: sand blowing in from the edges and the sky darkening as the storm meter (R.storm) fills; it clears with each right door. Find where R.storm is drawn (scene.js / play.js finalPass) and lift it.
+4. **Sound (change 4):** recorded music per world from `art/sounds/` (game-music-*), a whoosh through a right door, a soft thud on a wrong one.
+5. **Stand-ins (RULES 17):** swap the code textures for library ones (below).
+6. **Feel (change 5):** doors at least 60 px wide on a phone before he must choose (the zoom from 2026-12-16 gives ~90 px; measure).
+Then ask GDIR to re-score (line in the review queue in LANES.md).
+
+## Stand-ins (RULES 17: code-drawn, to be replaced)
+| What | Where in code | Picture to use |
+|---|---|---|
+| Stone of the door walls (and its bump) | scene.js stoneCanvas -> T.wallMat, T.gildMat | library `game-tex-sandstone` (or `goldstone`) |
+| Wood of planks, posts, doors' frames | scene.js woodCanvas -> T.woodMat; T.darkWood (plain colour) | library `game-tex-planks`; dark wood: `game-tex-bark` or planks tinted |
+| Water (pools, springs) | scene.js rippleCanvas -> T.waterMat | library `game-tex-water` |
+| Gorge rock | scene.js rockCanvas -> T.rockTex | library `game-tex-canyon` |
+| Sand ground | scene.js sandCanvas (per world colour) | library `game-tex-sand` |
+| Rope of the bridge | T.rope (plain colour) | library `game-tex-rope` |
+| Sky when no picture | scene.js skyCanvas (fallback only; worlds have sky pictures) | keep as fallback |
+| Lanterns (box + cone + ring), the chest (boxes), the water jar (lathe), the cave mouth, rocks and boulder (lumpy shapes) | moments.js 24, 37, 157-164; play.js 154-166 | library first (search: lantern, chest, jar, rock); else the game's kit order |
+| A boy built from capsules | play.js codeBoy | only when the runner pictures are missing (never in the built game); remove when Order 9 is in |
+| Waterfall streaks, glows, sparks, rings, puffs | scene.js fallCanvas, T.spark/glow/ring/puff/mist | light and effects: allowed |
+
+## Decided, and why
+- Font files are copied into the game (not linked) because play.html runs in a sealed frame.
+- The miss line is one line plus a quiet button (rule 15: at most one short line); the full "How to do it" card stays reachable, because the meet card's teaching is still worth having when he asks.
+
+## How to check
+- `cd v2/games-src/midbar-dash && npm install --ignore-scripts` once; `node v2/games-src/midbar-dash/build.js`; `V2_OUT=<dir> node v2/build.js`; serve `<dir>` with `Access-Control-Allow-Origin: *`.
+- Playwright: open `/games/midbar-dash/`, take the `play.html` frame, `MD3.auto(true,'WRWRRR')`, click Play, click every `.tlk-main` until `MD3.R.on && !MD3.R.paused`; watch `#miss` and `MD3.P.fall`.
