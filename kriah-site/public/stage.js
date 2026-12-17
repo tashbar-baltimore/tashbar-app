@@ -108,10 +108,10 @@ const Stage = {
      A wrong tap shows him which letter it was (no buzzer). It trains telling the two apart by shape. */
   /* show, don't write: a glowing hand moves to each target in turn, taps it (a ring), and the General's voice says the line (say.js) */
   demo(steps, done, ok){ const h=document.createElement('div'); h.className='kkhand'; h.setAttribute('aria-hidden','true'); h.textContent='\u{1F446}'; document.body.appendChild(h);
-    let k=0; const fin=()=>{ h.remove(); done(); };
+    let k=0; const fin=()=>{ h.remove(); done(); }, all=steps.map(s=>s[1]).filter(Boolean).join(' ');
     const next=()=>{ if(ok && !ok()) return h.remove(); if(k>=steps.length) return fin(); const [el, line]=steps[k++]; if(!el) return next(); const m=rectMid(el);
       h.style.left=(m.x-18)+'px'; h.style.top=(m.y+m.h/2+6)+'px'; h.classList.add('on'); el.classList.add('kkshown');
-      if(line && window.KKSay) KKSay.label(line);
+      if(line && window.KKSay) KKSay.label(line, all);
       setTimeout(()=>{ h.classList.add('tap'); sparks(m.x, m.y, 6, ['#ffd34d','#fff6c8']); }, 650);
       setTimeout(()=>{ h.classList.remove('tap'); el.classList.remove('kkshown'); next(); }, still()?1300:1500); };
     h.addEventListener('click', fin); setTimeout(next, 250); },

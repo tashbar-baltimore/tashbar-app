@@ -47,8 +47,9 @@ const Say = {
     const id = idOf(t); if(id){ try { cur = new Audio('sfx/kk-say-'+id+'.mp3'); cur.play().catch(()=>{}); return 'rec'; } catch(e){} }
     const s = syn(), m = heb ? null : machineOk(t); if(!s || !m) return '';
     try { const u = new SpeechSynthesisUtterance(m); if(voice) u.voice = voice; u.lang = (voice && voice.lang) || 'en-US'; u.rate = .92; u.pitch = .95; s.speak(u); return 'machine'; } catch(e){ return ''; } },
-  /* a place's name, said when he points at it (a door, a game): does not replace the General's last line */
-  label(t){ t = norm(t); const now = Date.now(); if(!t || (t === lbl && now - lblT < 1500)) return ''; lbl = t; lblT = now;
+  /* a place's name, said when he points at it (a door, a game): does not replace the General's last line.
+     keep: the showing hand's whole instruction, which the ear then says again (he may have missed it) */
+  label(t, keep){ t = norm(t); const now = Date.now(); if(keep){ last = norm(keep); lastHeb = false; } if(!t || (t === lbl && now - lblT < 1500)) return ''; lbl = t; lblT = now;
     if(muted()) return ''; const s = syn(), m = machineOk(t); if(!s || !m) return '';
     try { s.cancel(); const u = new SpeechSynthesisUtterance(m); if(voice) u.voice = voice; u.lang = (voice && voice.lang) || 'en-US'; u.rate = .95; s.speak(u); return 'machine'; } catch(e){ return ''; } },
   again(){ return last ? this.speak(last, lastHeb) : ''; },
