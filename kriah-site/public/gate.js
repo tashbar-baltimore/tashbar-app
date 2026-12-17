@@ -280,6 +280,9 @@ async function courtyard(o){
   if(o.rose){   // a new rank: the whole courtyard celebrates (HoS: the castle ceremony on a new rank)
     after(1600, () => { snd('open'); for(let k=0;k<6;k++) after(k*380, () => { R.burst(innerWidth*(.15+.7*Math.random()), innerHeight*(.15+.35*Math.random()), 70, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 440, 1.5, 90); });
       Y.hop(); after(1000, () => Y.set('crown')); }); }
+  else if(o.won) after(600, () => { if(!host || run!==R) return; G.pose(3); Y.hop(); snd('jewel');   // a lesson done: the General cheers, as in 3D (WORLD-PLAN 1.5)
+    for(let k=0;k<3;k++) after(k*300, () => R.burst(innerWidth*(.3+.4*Math.random()), innerHeight*(.2+.25*Math.random()), 40, ['#ffd34d','#fff6c8','#ffffff'], 380, 1.3, 90));
+    after(2600, () => { if(run===R) G.pose(1); }); });
   host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { const d=b.dataset.door; if(host.dataset.going) return;
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
     host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=sc.querySelector(`.kkdoor[data-door="${d}"]`), [l,t,w,h]=DOORS[d];

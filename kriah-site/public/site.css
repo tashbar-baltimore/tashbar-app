@@ -624,6 +624,11 @@ body.inkk{overflow:hidden}
  .kkguide.court.w3 .kkgen-wrap{height:64px;width:64px;aspect-ratio:auto;border-radius:50%;overflow:hidden;border:3px solid #e8c878;background:radial-gradient(circle at 50% 30%,#fff8e6,#efcd86);box-shadow:0 4px 12px #0006;margin-right:10px}
  .kkguide.court.w3 .kkgen{inset:auto;left:50%;top:3px;width:auto;height:330%;transform:translateX(-50%)}
  .kkguide.court.w3 .kkscroll{margin-top:0}}
+/* the picture courtyard (reduced motion, no 3D): the General stood on top of the wall; there the doors fill both edges, so he is a medallion beside his words at every size (ROOMS-WORLD, FEEL E19) */
+.kkguide.court:not(.w3){align-items:center;left:2vw;top:64px}
+.kkguide.court:not(.w3) .kkgen-wrap{height:72px;width:72px;aspect-ratio:auto;border-radius:50%;overflow:hidden;border:3px solid #e8c878;background:radial-gradient(circle at 50% 30%,#fff8e6,#efcd86);box-shadow:0 4px 12px #0006;margin-right:10px;animation:none}
+.kkguide.court:not(.w3) .kkgen{inset:auto;left:50%;top:3px;width:auto;height:330%;transform:translateX(-50%)}
+.kkguide.court:not(.w3) .kkscroll{margin-top:0}
 @media (max-width:760px){.kkscroll{max-width:58vw;padding:8px 12px}.kkscroll p{font-size:15px}}
 .qtop{right:84px}
 .qpad{display:block;margin:0 auto;width:clamp(150px,16vw,200px);aspect-ratio:1;min-height:0;border-radius:50%;border:4px solid #e2bf6a;background:radial-gradient(circle at 40% 30%,#fff,#f3e3bb);font-size:clamp(70px,8vw,100px);cursor:pointer;padding:0;transition:transform .12s}
