@@ -1,0 +1,31 @@
+{
+ "batch": "SKY-GDIR-5-PART (The Sky Bridges: painted cumulus under the road; graphics re-score, first half of SKY-GDIR-4's one change)",
+ "reviewer": "independent (built none of the games): session_018i8rBvUyK3ggNF77eCW9yY, seat REV3",
+ "date": "2026-12-17",
+ "kind": "game step re-score (graphics only)",
+ "version": "21b402775",
+ "how": "Built 2.0 fresh; opened A2 at 1366x768 and 390x844 (scale 1) and looked at the road armed, then with W.dusk(1) and W.night(true) (the boss road's Storm Gate). 0 page errors at both sizes. Read world.js: 20 ycb-cloud sprites (library art) in a middle layer under the gap, unfogged, tinted by time of day.",
+ "scores": {
+  "story": 4,
+  "suspense": 4,
+  "movement": 4,
+  "graphics": 3,
+  "feel": 4,
+  "mistakes": 4,
+  "new": 4,
+  "progress": 4,
+  "sound": 4,
+  "skill": 4
+ },
+ "wrong_answers": [],
+ "step_result": "Pass: the drop under the road is now painted, shaded cumulus at 1366 and 390, in day, dusk and night; the plain white haze no longer fills the gap.",
+ "result": "Graphics stays 3 until the shul half is in: the red-brick building on the far island is still a code model (order GAMES-SKY-6). The rest of the scores are SKY-GDIR-4's, kept.",
+ "top3_for_builder": [
+  "Place GAMES-SKY-6 (the shul) when it comes; then ask the full SKY-GDIR-5.",
+  "Small: at night (Storm Gate) the haze behind the clouds stays pale while the sky goes dark; tint the fog/haze with the night like the clouds.",
+  "Nothing else from this step."
+ ],
+ "notes": [
+  "The clouds read as real depth under the bridge at both sizes; the boy, the cart and the rebbe still stand out against them."
+ ]
+}
