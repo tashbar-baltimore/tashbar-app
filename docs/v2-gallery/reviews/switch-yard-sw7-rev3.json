@@ -46,5 +46,5 @@
   "Cody is the name on 10 of the 60 PG4, CM4 and PR4 cars; spread the names wider (Avi, Mendy, Dovid, Shmuli).",
   "None else needed."
  ],
- "not_checked": "the full switch-yard.js run was still going when this was written; the builder reports 23 ok, 0 FAIL."
+ "not_checked": "none: node v2/tests/switch-yard.js run by REV3: 23 ok, 0 FAIL."
 }
