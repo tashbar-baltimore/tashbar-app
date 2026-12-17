@@ -21,7 +21,7 @@ GRU({
     pic: '/pics/g1-hop-p1.webp', alt: 'Shmuli sits on a flour sack in the bakery, hugging Hop the bunny and smiling',
     pair: [{ text: '<b>I am</b> in the bakery.' }, { text: '<b>I\'m</b> in the bakery.' }], point: 'I\'m means I am. The mark takes the place of the a.',
     lines: ['<b>I am in the bakery.</b>', '<b>I\'m in the bakery.</b>', 'Today: I\'m, he\'s, we\'re.'] },
-  hookb: P('Which word means I am?', '', ['he\'s', 'I\'m', 'we\'re'], 1, '<b>I\'m</b> is I + am.', { pay: 'I\'m is I am!' }),
+  hookb: P('Which short word means the same?', S('I am in the bakery.'), ['he\'s', 'I\'m', 'we\'re'], 1, '<b>I\'m</b> is I + am.', { pay: 'I\'m is I am!' }),
   warm: [
     P('Which word means do not?', S('We do not see the hat.'), ['didn\'t', 'doesn\'t', 'don\'t'], 2, 'Do not: <b>don\'t</b>.'),
     P('What can take the place of the bold?', S('<b>Abba</b> looks for the hat.'), ['It', 'He', 'They'], 1, 'One man: <b>he</b>.')
@@ -42,15 +42,15 @@ GRU({
   ],
   we: [
     F('Tap every word that is spelled right.', ['I\'m', 'Im', 'he\'s', 'hes', 'we\'re', 'wer\'e'], ['I\'m', 'he\'s', 'we\'re'], 'The mark goes where the letter went out: <b>I\'m, he\'s, we\'re</b>.', { hint: 'Which letter went out?' }),
-    P('Which word means he is?', S('He is in the bakery.'), ['I\'m', 'he\'s', 'we\'re'], 1, 'He is: <b>he\'s</b>.', { hint: 'Find he in the word.' }),
+    P('Which short word means the same?', S('He is in the bakery.'), ['I\'m', 'he\'s', 'we\'re'], 1, 'He is: <b>he\'s</b>.', { hint: 'Find he in the word.' }),
     B('We\'re in the bakery.', SHORT, 'We are: <b>we\'re</b>.', ['were'], { show: S('We are in the bakery.'), hint: 'Which one has the mark?' }),
     W('Who\'s right?', 'Say it short: I am sad.', ['Avi', 'Im sad.'], ['Chaim', 'I\'m sad.'], 1, 'I am: <b>I\'m</b>, with the mark.', { c: ['Dovid', 'I\'am sad.'], hint: 'Which letter goes out?', pay: 'Chaim got it!' })
   ],
   levels: ['Level 1: which words?', 'Level 2: pick the right one', 'Level 3: build and spell it'],
   L1: [
-    P('Which word means we are?', S('We are in the bakery.'), ['were', 'we\'re', 'he\'s'], 1, 'We are: <b>we\'re</b>. Were has no mark: it is for before.'),
+    P('Which short word means the same?', S('We are in the bakery.'), ['were', 'we\'re', 'he\'s'], 1, 'We are: <b>we\'re</b>. Were has no mark: it is for before.'),
     F('Tap every word that is spelled right.', ['he\'s', 'he\'is', 'I\'m', 'I\'am', 'we\'re', 'w\'ere'], ['he\'s', 'I\'m', 'we\'re'], 'One letter goes out: <b>he\'s, I\'m, we\'re</b>.'),
-    P('Which word means I am?', S('I am looking for the hat.'), ['he\'s', 'we\'re', 'I\'m'], 2, 'I am: <b>I\'m</b>.'),
+    P('Which short word means the same?', S('I am looking for the hat.'), ['he\'s', 'we\'re', 'I\'m'], 2, 'I am: <b>I\'m</b>.'),
     So('We\'re or were? Sort.', WW, [['___ in the bakery now.', 0], ['Yesterday we ___ sad.', 1], ['Now ___ happy!', 0], ['Last night the rolls ___ hot.', 1]], 'Now, we are: <b>we\'re</b>. Before: <b>were</b>.'),
     P('What does he\'s mean here?', S('He\'s in the bakery.'), ['he is', 'I am', 'we are'], 0, '<b>He\'s</b> is he + is.'),
     F('Tap every one that is right.', ['I\'m sad', 'I\'am sad', 'He\'s sad', 'He\'is sad', 'We\'re sad', 'We\'r sad'], ['I\'m sad', 'He\'s sad', 'We\'re sad'], 'One letter goes out: <b>I\'m, He\'s, We\'re</b>.')
@@ -87,16 +87,16 @@ GRU({
   mixed: [
     P('Which word fits?', S('Abba looks for ___ hat. (It belongs to Abba.)'), ['their', 'his', 'my'], 1, 'One man owns it: <b>his</b>.'),
     P(RIGHT, '', ['Dov and me laugh.', 'Me and Dov laugh.', 'Dov and I laugh.'], 2, 'Take away Dov: <b>I</b> laugh.'),
-    P('Which word means we are?', S('We are happy.'), ['we\'re', 'were', 'I\'m'], 0, 'We are: <b>we\'re</b>.'),
+    P('Which short word means the same?', S('We are happy.'), ['we\'re', 'were', 'I\'m'], 0, 'We are: <b>we\'re</b>.'),
     F('Tap every word that is spelled right.', ['isn\'t', 'is\'nt', 'can\'t', 'ca\'nt', 'don\'t', 'do\'nt'], ['isn\'t', 'can\'t', 'don\'t'], 'The mark goes where the letters went out.')
   ],
   check: [
-    P('Which word means I am?', S('I am in the bakery.'), ['we\'re', 'I\'m', 'he\'s'], 1, 'I am: <b>I\'m</b>.'),
+    P('Which short word means the same?', S('I am in the bakery.'), ['we\'re', 'I\'m', 'he\'s'], 1, 'I am: <b>I\'m</b>.'),
     F('Tap every word that is spelled right.', ['we\'re', 'wer\'e', 'I\'m', 'Im', 'he\'s', 'hes'], ['we\'re', 'I\'m', 'he\'s'], 'One letter goes out: <b>we\'re, I\'m, he\'s</b>.'),
     B('He\'s in the bakery.', SHORT, 'He is: <b>he\'s</b>.', ['hes'], { show: S('He is in the bakery.') }),
     W('Who\'s right?', 'Say it short: I am happy.', ['Avi', 'I\'am happy.'], ['Dovid', 'I\'m happy.'], 1, 'I am: <b>I\'m</b>. The a goes out.', { c: ['Chaim', 'Im happy.'] }),
     So('We\'re or were? Sort.', WW, [['___ in the bakery now.', 0], ['Last week we ___ here.', 1], ['Now ___ at home.', 0], ['Yesterday the rolls ___ hot.', 1]], 'Now, we are: <b>we\'re</b>. Before: <b>were</b>.'),
-    P('Which word means he is?', S('He is looking for the hat.'), ['he\'s', 'I\'m', 'we\'re'], 0, 'He is: <b>he\'s</b>.'),
+    P('Which short word means the same?', S('He is looking for the hat.'), ['he\'s', 'I\'m', 'we\'re'], 0, 'He is: <b>he\'s</b>.'),
     GR.spell('I\'m', 'Spell the short way of I am.', 'Now ___ happy.', 'I am: <b>I\'m</b>. The a goes out.', { tiles: ['m', 'I', '\'', 'a'], boxes: 4 }),
     P('Which word fits?', S('Last night we ___ in the bakery.'), ['we\'re', 'were', 'he\'s'], 1, 'Last night is before: <b>were</b>.'),
     B('We\'re looking for the hat.', SHORT, 'We are: <b>we\'re</b>.', ['were'], { show: S('We are looking for the hat.') }),

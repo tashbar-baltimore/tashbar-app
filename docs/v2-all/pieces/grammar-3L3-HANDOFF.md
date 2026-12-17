@@ -35,7 +35,12 @@
 | G4-27 | -er and -est | GRAM.L04.26 | `/grammar/g4-27.html` | REVIEWED: Pass (GRAM-G4-F-FIX, REV4) |
 | G4-28 | More and most | GRAM.L04.27 | `/grammar/g4-28.html` | REVIEWED: Pass (GRAM-G4-F-FIX, REV4) |
 | G4-29 | Good, better, best; bad, worse, worst | GRAM.L04.28 | `/grammar/g4-29.html` | REVIEWED: Pass (GRAM-G4-F-FIX, REV4) |
-| G4-30 | Adverbs: how, when, where | GRAM.L04.29 | `/grammar/g4-30.html` | quieter (a second right answer, REV4) fixed: quiet / quietly / quietness; RE-REVIEW asked (GRAM-G4-F-FIX2) |
+| G4-30 | Adverbs: how, when, where | GRAM.L04.29 | `/grammar/g4-30.html` | REVIEWED: Pass (GRAM-G4-F-FIX2, REV4) |
+| G4-31 | Adverbs that compare | GRAM.L04.30 | `/grammar/g4-31.html` | built 2026-12-17, REVIEW asked (GRAM-G4-G) |
+| G4-32 | One no-word (negatives) | GRAM.L04.31 | `/grammar/g4-32.html` | built 2026-12-17, REVIEW asked (GRAM-G4-G) |
+| G4-33 | Prepositions and phrases | GRAM.L04.32 | `/grammar/g4-33.html` | built 2026-12-17, REVIEW asked (GRAM-G4-G) |
+| G4-34 | Joining sentences | GRAM.L04.33 | `/grammar/g4-34.html` | built 2026-12-17, REVIEW asked (GRAM-G4-G) |
+| G4-35 | to, too, two | GRAM.L04.34 | `/grammar/g4-35.html` | built 2026-12-17, REVIEW asked (GRAM-G4-G) |
 
 All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all MEET THE RULES. Its 3 points fixed: g4-1 L1 now mixes a find (tap every command) and a build into the kind picks, and the cap item says 'calmly'; g4-4 oops decoy names dog (was already fixed); g4-5 L2 wrong words that cannot fit (but). Re-tested 0 fails.
 
@@ -48,6 +53,8 @@ All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all 
 - Maker `gr-unit.js` (3L owns it): two backward-safe additions only: the Grades 4-5 cast pictures in CAST (Avrumi, Tzvi Hirsch, Yehuda, Binyamin) and their names in NAMES (so a name tile keeps its capital).
 
 ## Next (exact)
+- 2026-12-17 05:10 UTC (session_01Ub8m78DS5MB3LdA7co1pj1): GRAM-G4-F-FIX2 passed (g4-30 done). GRAM-G4-G (g4-31..35) BUILT and REVIEW asked in LANES. WHILE IT WAITS (review gate): no new lessons; review the oldest open batch I did not build, or fix notes. WHEN IT COMES BACK: fix every point, MISTAKES.md for new kinds, look for the same in g4-1..35. THEN: GRAM-G4-H = the 5 Level 4 mechanics codes in program.json order: MECH.L04.02 commas (introductory words, direct address, series), MECH.L04.03 quotation marks and dialogue, MECH.L04.04 titles, MECH.L04.05 abbreviations, MECH.L04.06 letters (greeting, closing, commas) as g4-36..40; then Level 5 grammar (`g5-*`, GRAM.L05.* in program.json order). Pictures: reuse a Book B set, not B1 twice in a row (B2 or B5).
+- Decided for G4-G: Book B1 for all five; -ly words that have a short -er form people say (slower, quicker, louder, quieter, neater, softer) left out of g4-31 picks; 'early' left out (ends in -ly, takes -er); g4-32 'one sentence, one no-word' kept true by splitting two-part sentences; g4-33 phrase decoys made longer than the right phrase (gr-check had 14 of 24 longest); g4-34 never asks and vs but vs so; g4-35 no blank after came (came to = woke up); Nosson has no cast picture (shows Dovid's), so he is never a Who's right? speaker.
 0. DONE 03:55: g4-30 fixed (quiet / quietly / quietness), 0 fails at 1366 and 390, audit 276 kept; GRAM-G4-F-FIX2 re-review asked; maker note passed to 3L. WHILE IT WAITS (review gate): review the oldest open batch I did not build, then GRAM-G4-G as planned below once FIX2 passes.
    Before: 2026-12-17 03:40 UTC: session_01Ub8m78DS5MB3LdA7co1pj1 holds 3L3 (PROMPT-V6). GRAM-G4-F-FIX came back (REV4, `reviews/grammar-g4-f-fix-rev4.json`): g4-26..29 Pass; g4-30 one second right answer (quieter). Now: fix g4-30, re-review line, then build GRAM-G4-G (plan below) while it waits? No: the review gate allows one waiting batch, so G4-G is built only after the g4-30 fix passes, or the fix goes with G4-G as one batch.
 1. GRAM-G4-F reviewed by FIX4 (g4-27 wrong answers: spelling picks with two right spellings; g4-26 noun-first third choices). All fixed; GRAM-G4-F-FIX asks for the re-review. Before: GRAM-G4-F (g4-26..30) built 2026-12-16: 0 fails at 1366 and 390 (with misses), gr-check clean, screens looked at; REVIEW asked in LANES. While it waits (PROMPT-V5): no new lessons; review the oldest batch I did not build (MATH-L6-A was open), or fix review notes.
@@ -62,6 +69,13 @@ All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all 
 - Done 2026-12-16: GRAM-G4-C small notes fixed (3L2 review: Pass).
 - Done 2026-12-16: GRAM-G4-B-FIX passed (1L0); rules 12 and 14 on g4-1..g4-10 (`docs/v2-all/FIX2.md`); the grammar maker's opening takes hook.pair + hook.point (FIX3 since added the point box and t.vs to the teach screens).
 - Done before: reviewed GRAM-G3-A, GRAM-G2-B (MISTAKES 36), WS-G1-B, YARD-1-FIX.
+
+## Plan for GRAM-G4-H (g4-36 to g4-40, Level 4 mechanics), after GRAM-G4-G passes (pictures: Book B2 or B5, not B1)
+- g4-36 MECH.L04.02 commas: after Yes, No, Well, First (introductory words); when you speak to someone (Dovid, come here. / Come here, Dovid.); between things in a list. Break-test: the comma before 'and' in a list is right both ways (eggs, milk and bread / eggs, milk, and bread): never ask about it, and every list build has both in alt; a short opening phrase (After lunch we ate.) may go without a comma: only the one-word openers are asked; 'Dovid come here' vs 'Dovid, come here' only where he is spoken to (not 'Dovid came here').
+- g4-37 MECH.L04.03 quotation marks: the marks go around the words said; a comma inside before 'said'; the first word said gets a capital; ? and ! inside. Break-test: 'Dovid said, "Come."' and '"Come," said Dovid.' and '"Come," Dovid said.' are all right: builds carry every order in alt; never ask where 'said' goes; no quote inside a quote.
+- g4-38 MECH.L04.04 titles: capital on the first word, the last word and every big word; small words (a, an, the, and, of, in, to) stay small inside. Break-test: italics or underline (typed vs handwritten) never asked; 'is', 'are' and short verbs are big words (the rule says words that are not a, an, the, and, of, in, to, on, for); only our own made-up titles of books and songs.
+- g4-39 MECH.L04.05 abbreviations: Mr., Dr., St., Ave., Rd., days (Mon., Tues.) and months (Jan., Feb.) take a capital and a period. Break-test: 'Tues.' and 'Tue.' both said: days asked only as Mon., Wed., Fri., Sun.; May, June, July have no short form (never asked); 'Mrs.' left out (the cast is boys and men).
+- g4-40 MECH.L04.06 letters: the greeting (Dear Zeidy,) and the closing (Your grandson,) each end with a comma; only the first word of the closing gets a capital. Break-test: a business-letter colon (Dear Sir:) never asked; 'Love,' and 'Thank you,' are one-word or short closings; the date line (March 3, 2026) has its own comma (taught once, never as a two-way guess).
 
 ## Plan for GRAM-G4-G (g4-31 to g4-35), after GRAM-G4-F-FIX passes (pictures: reuse a Book B book's set, not B4 or B5 twice in a row)
 - g4-31 GRAM.L04.30 adverbs that compare: faster/fastest (short), more quickly/most quickly (-ly). Break-test: no "quicker" (both said); fast/hard/late only as adverbs after a verb; well, better, best said once, never "weller".

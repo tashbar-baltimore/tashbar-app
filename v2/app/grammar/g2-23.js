@@ -82,7 +82,7 @@ GRU({
       B('Abba and I made a cake.', 'Fix it. Build it right.', 'Take away Abba: <b>I</b> made.', ['me'], { from: 'Abba and me made a cake.', to: 'Abba and I made a cake.' }),
       B('Hop jumped at Abba and me.', 'Fix it. Build it right.', 'Take away Abba: at <b>me</b>.', ['I'], { from: 'Hop jumped at Abba and I.', to: 'Hop jumped at Abba and me.' }),
       B('Abba and I looked at the flat cake.', 'Fix it. Build it right.', 'Take away Abba: <b>I</b> looked.', ['Me'], { from: 'Me and Abba looked at the flat cake.', to: 'Abba and I looked at the flat cake.' }),
-      B('Zeidy laughed with Abba and me.', 'Write the end. Pick I or me.', 'Take away Abba: with <b>me</b>.', ['I'], { show: S('Zeidy laughed with Abba and ___.') })
+      B('Zeidy laughed with Abba and me.', 'Write the end. Pick I or me.', 'Take away Abba: with <b>me</b>.', ['I'], { show: S('Zeidy laughed with Abba and ___.'), from: 'Zeidy laughed with Abba and ___.', to: 'Zeidy laughed with Abba and me.' })
     ] },
   oops: { who: 'Naftali', say: 'Naftali wrote this. What went wrong?', wrote: 'Naftali wrote: <b>Me and Eli ate the cake.</b>',
     opts: ['Nothing is wrong.', 'Take away Eli: I ate. So: Eli and I.', 'It needs me at the end: Eli ate the cake me.'], right: 1,
