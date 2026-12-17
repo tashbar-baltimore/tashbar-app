@@ -15,3 +15,6 @@
 - **K-1 phonics** ("CVC words" packet, 132 pages: for each short vowel, say it, then first sound, middle sound, last sound, missing sounds, then mixed; "Phonics practice 1", 100 pages: letters a-z and capitals, short vowels in the middle with rhymes, -ck, -ff, -ll, -ss, ch, sh, th, -ng, then j, v, w, x, y, z, zz, qu, alphabetical order, ai, oo ...): their order is in the Grade 1 Word Study rows (`phonics-k1.md`). "Long I worksheets plus review" was over the size limit.
 - **Sent again in parts (2026-12-16) and read:** Book 4 (4.1a-4.3b), Book 6 (6a, 6b), Pre-Algebra (parts 1a and 2).
 - **Still too big (over 12 MB), to be sent again in parts:** Grade 1 books 1.3 and 1.4; Preschool Math; Kindergarten Student 1; Long I worksheets; Long U + review; the Grade 3 spelling book (from before). Long O is a Drive link (to be shared or attached).
+
+## Her one drop folder (2026-12-17)
+The HoS's Drive folder "Mrs. Khaver's Curriculum (drop everything here)" (id `1LKtPWiSM5CIaO4xNhhYZcgaiWjLaAPQv`, shared only with her) is where she now drags everything: the Math Builders lessons (her 77 MB zip of 2026-12-16 was too big to open), Math 1.3, 1.4, KG Student 1, Preschool Math, and anything else. Check it before asking her for a file again. Read the files there; never copy her files or publisher pages into this public repository.
