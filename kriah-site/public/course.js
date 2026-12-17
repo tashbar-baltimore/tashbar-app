@@ -320,8 +320,11 @@ const fixed = id => { const I = IT(); return I ? (I.of ? I.of(id) : (I.ITEMS||{}
 function useFixed(out, F, s, C, R){ const back = ((C.tries||{})[s.id]||0) % 2 === 1;
   if(F.ido && F.ido.length) out.ido = F.ido.slice();   // the guide's models: fixed too, printed-page (ITEMS; PROOF found בָ and גָ made here)
   if(F.wedo && F.wedo.length) out.wedo = F.wedo.slice();
-  if(F.youdo && F.youdo.length){ out.youdo = shuffle(F.youdo, R); out.words = []; }
+  if(F.youdo && F.youdo.length){ out.youdo = easyFirst(F.youdo); out.words = []; }   // you do grows from easy to harder (LESSONS seat): never shuffled
   const ck = back && F.check2 && F.check2.length ? F.check2 : F.check; if(ck && ck.length) out.check = shuffle(ck, R); }
+/* easy to harder: say the letter's name or point to it, then by how many letters he reads (a row counts one more); ties keep ITEMS' order */
+const easyFirst = xs => xs.map((x,k)=>[x,k]).sort((a,b)=>lvl(a[0])-lvl(b[0]) || a[1]-b[1]).map(a=>a[0]);
+const lvl = x => x.kind==='name' || x.kind==='pick' ? 0 : (String(x.show).match(/[א-ת]/g)||[]).length + (x.kind==='row' ? 1 : 0);
 /* a repair lesson (PROMPT B5): the lesson that teaches a skill that slipped 3 times in a row, with only that skill and its look-alikes */
 function repairLesson(id, S, day){ const Y = SY(), t = teachOf(id), s = SEQ[t]; if(!s) return null; const R = rng('rep|'+id+'|'+day), tok = id.slice(id.indexOf(':')+1);
   const twin = LOOK[tok] ? [sid(LOOK[tok])] : TWINS.filter(x=>x[0]===tok||x[1]===tok).map(x=>sid(x[0]===tok?x[1]:x[0])), pool = Y.poolFor(id, t+1);
