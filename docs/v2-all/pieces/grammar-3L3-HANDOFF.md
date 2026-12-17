@@ -48,6 +48,7 @@ All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all 
 - Maker `gr-unit.js` (3L owns it): two backward-safe additions only: the Grades 4-5 cast pictures in CAST (Avrumi, Tzvi Hirsch, Yehuda, Binyamin) and their names in NAMES (so a name tile keeps its capital).
 
 ## Next (exact)
+0. 2026-12-17 03:40 UTC: session_01Ub8m78DS5MB3LdA7co1pj1 holds 3L3 (PROMPT-V6). GRAM-G4-F-FIX came back (REV4, `reviews/grammar-g4-f-fix-rev4.json`): g4-26..29 Pass; g4-30 one second right answer (quieter). Now: fix g4-30, re-review line, then build GRAM-G4-G (plan below) while it waits? No: the review gate allows one waiting batch, so G4-G is built only after the g4-30 fix passes, or the fix goes with G4-G as one batch.
 1. GRAM-G4-F reviewed by FIX4 (g4-27 wrong answers: spelling picks with two right spellings; g4-26 noun-first third choices). All fixed; GRAM-G4-F-FIX asks for the re-review. Before: GRAM-G4-F (g4-26..30) built 2026-12-16: 0 fails at 1366 and 390 (with misses), gr-check clean, screens looked at; REVIEW asked in LANES. While it waits (PROMPT-V5): no new lessons; review the oldest batch I did not build (MATH-L6-A was open), or fix review notes.
 2. When G4-F comes back: fix every point, add new kinds of mistake to MISTAKES.md, check g4-1..25 for the same.
 3. Then GRAM-G4-G: g4-31.. = the next GRAM.L04 codes in program.json.
