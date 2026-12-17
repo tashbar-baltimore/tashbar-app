@@ -8,7 +8,7 @@
     M3: ['Say each word slowly.', 'Does every word look right?', 'Silent e, ai, oa and sh are good clues.'],
     S1: ['Who is it about?', 'What did he do?', 'Both: a whole thought. One missing: not whole yet. Two thoughts with no mark: run-on.'],
     A1: ['Find two words pushed together, like do not.', 'The apostrophe goes where letters are left out.', 'do not = don\'t.'],
-    A2: ['Who owns it?', 'One owner: add \'s.', 'Many owners that end in s: add only \'.'],
+    A2: ['Who owns it?', 'One owner: add \'s.', 'Many owners that end in s: add only \'.', 'No apostrophe: more than one, and nobody owns anything.'],
     C1: ['Is there a list of 3 or more?', 'A comma goes after each thing in the list,', 'but not before and.'],
     Q1: ['Are these his exact words?', 'Exact words go inside talking marks: one before his first word, one after his last.', '"Said that" tells about it: no talking marks.'],
     U1: ['to: toward a place.', 'too: also, or more than enough.', 'two: the number 2.'],
@@ -61,6 +61,8 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ask(it) { if (it.kind === 'multi' && it.lv === 'Q1') return ASK_LV.Q1m; if (it.kind === 'multi' && it.lv === 'T1') return ASK_LV.T1;
     if (it.kind === 'fix' && MARK_FIX.test(it.lv)) return 'Look at the mark after the glowing word. Stamp the right way to write it.';   /* the word is right; its mark is missing or wrong (CASE-1-FIX) */
+    if (it.kind === 'pick' && it.lv === 'Q1') return (it.tiles || []).indexOf('Add talking marks') >= 0 ? 'What should you do with talking marks?' : 'Who is talking?';   /* three choices each (rule 4) */
+    if (it.kind === 'pick' && it.lv === 'A2') return 'Who owns it?';
     if (it.kind === 'pick' && ASK_LV[it.lv]) return ASK_LV[it.lv]; if (it.kind === 'pick' && it.lv === 'M1') return 'Which mark ends it?'; return ASK[it.kind] || ''; }
   /* what the document says, for his ears (the blank is read as "blank") */
   function sayDoc(it) { return String(it.text).replace(/_{2,}/g, ' blank ').replace(/[“”"]/g, '').replace(/—/g, ', '); }

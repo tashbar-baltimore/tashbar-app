@@ -120,6 +120,7 @@ export async function createTown(canvas) {
   const boat = place(boatS, -9, -0.6, -4, 1.2, 0.6, river);
   /* chapter 7: Reb Ephraim waits on the bridge; the missing box shows when the last lantern is lit */
   cut('reb-ephraim', 2.05, 733 / 1100, 1.75, 1.1, -1.4, river); const tbox = cut('tzedakah-box', 0.8, 1, 0.8, 1.1, -0.9, river); tbox.visible = false;
+  const boxGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.85 })); boxGlow.scale.set(2.2, 2.2, 1); boxGlow.position.y = 0.45; tbox.add(boxGlow);   /* the found box glows, so it reads from the end view (CASE-ART3 note) */
   const PLACES = {
     c1: () => { [[-3.5, 0, '#b8442f'], [0, -1.6, '#2f6ea8'], [3.5, 0, '#3f8a4a']].forEach(s => placeG.add(stall(s[0], s[1], s[2]))); cut('baker', 2.0, 733 / 1100, -4.6, 0, 0.2, placeG); },
     c2: () => { const h = hall(9, 5.5, 6, brickM, slateM); h.position.z = -4; placeG.add(h); const bx = box(0.7, 1.2, 0.5, new THREE.MeshStandardMaterial({ color: 0xb02a22, roughness: 0.5 })); bx.position.set(3.2, 0.6, -0.4); placeG.add(bx);  cut('clerk', 2.0, 733 / 1100, -3.6, 0, 0.8, placeG); },
@@ -209,7 +210,7 @@ export async function createTown(canvas) {
       f.m.rotation.z = Math.sin(f.a * 6) * 0.4; f.m.rotation.y += dt * 2; f.m.material.opacity = k < 0.7 ? 1 : Math.max(0, 1 - (k - 0.7) / 0.3);
       if (k >= 1) { scene.remove(f.m); f.m.geometry.dispose(); f.m.material.dispose(); flying.splice(i, 1); } }
     for (let i = 0; i < SP.n; i++) { if (SP.l[i] <= 0) { SP.p[i * 3 + 1] = -99; continue; } SP.l[i] -= dt; SP.v[i * 3 + 1] -= 4 * dt; SP.p[i * 3] += SP.v[i * 3] * dt; SP.p[i * 3 + 1] += SP.v[i * 3 + 1] * dt; SP.p[i * 3 + 2] += SP.v[i * 3 + 2] * dt; } SP.g.attributes.position.needsUpdate = true;
-    if (tbox) tbox.visible = chapter === 'c7' && lit >= N;
+    if (tbox) tbox.visible = chapter === 'c7' && lit >= N; if (tbox && tbox.visible) boxGlow.material.opacity = 0.6 + Math.sin(t * 2.5) * 0.25;
     if (guide) guide.userData.fig.rotation.z = talk > 0 ? Math.sin(t * 6) * 0.03 : 0;
     aim(); cam.pos.lerp(cam.tp, Math.min(1, raw * 1.8)); cam.look.lerp(cam.tl, Math.min(1, raw * 2.2));
     camera.position.copy(cam.pos); if (sway > 0) camera.position.x += Math.sin(t * 22) * 0.08 * sway; camera.lookAt(cam.look);
