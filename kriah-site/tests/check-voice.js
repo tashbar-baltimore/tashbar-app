@@ -10,11 +10,11 @@ const S = self.KKSay;
 let fails = 0, n = 0; const ok = (c, m) => { n++; if(!c){ fails++; console.log('FAIL', m); } };
 // Hebrew a boy hears in the course, written in English letters, and the nekudah sounds (kodesh words: siddur and chumash lessons)
 const HEBREW = ['Siddur','Chumash','Modeh','Ani','Mah','Tovu','Torah','Tziva','pasuk','pesukim','shul','Yid','Bereishis','talmid','Hashem','Shema',
-  'bracha','brachos','daven','davening','Alef','Beis','Kometz','Pasach','Chirik','Segol','Tzeirei','Cholam','Kubutz','Shuruk','Sheva','Dagesh',
+  'bracha','brachos','daven','davening','nekudah','nekudos','Alef','Beis','Kometz','Pasach','Chirik','Segol','Tzeirei','Cholam','Kubutz','Shuruk','Sheva','Dagesh',
   'eh','ay','aw','ee','oo'];
 const hebIn = t => HEBREW.filter(w => new RegExp('\\b' + w + '\\b', 'i').test(t));
 const lines = [];
-C.LANDS.forEach(L => lines.push(['land', L.name]));
+C.LANDS.forEach(L => { lines.push(['land', L.name]); if(L.line) lines.push(['land line', L.line]); });   // the courtyard says "Today: {title}. {land line}" (VOICE)
 C.SEQ.forEach(s => { lines.push(['title ' + s.id, s.t]); if(s.hook) lines.push(['hook ' + s.id, s.hook]); });
 let silent = 0, spoken = 0;
 for(const [where, t] of lines){ if(!t) continue; const m = S.machineOk(String(t)), h = hebIn(String(t)) , heb = /[\u0590-\u05FF]/.test(t);

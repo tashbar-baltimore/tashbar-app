@@ -14,7 +14,7 @@ const HEB = /[\u0590-\u05FF]/;
 // "Show me eh and ay!"; a picture word's meaning, which quest.js says aloud: "Chanukah", "challah"): a machine says them wrong, so such
 // a line waits for its recording (PROOF 2026-12-17, tests/check-voice.js; REVIEW 2026-12-17, tests/play-noread.js). The app's own name
 // is the one word simply left out ("Welcome to the Kingdom!").
-const HEBW = /\b(siddur|chumash|modeh|ani|mah|tovu|torah|tziva|pasuk|pesukim|shul|yid|bereishis|talmid|hashem|shema|brachos|bracha|daven\w*|eh|ay|aw|ee|oo|Kriyah|Kriah|Shabbos|Pesach|Purim|Chanukah|Sukkos|Shavuos|Rosh|Kippur|sefer|sefarim|shofar|sukkah|challah|matzah|bimah|midbar|mon|tefillah|tefillin|tallis|tzitzis|menorah|kiddush|havdalah|mitzvah|mitzvos|Abba|Zaidy|Bubby|Ima|Moshe|Moshiach|Mishnah|Minchah|neshamah|tzaddik|chosson|yarmulke|shevet|mashal|rebbe|kodesh|Mikdash|Hamikdash|Yom|Tov)\b/i;
+const HEBW = /\b(nekudah|nekudos|siddur|chumash|modeh|ani|mah|tovu|torah|tziva|pasuk|pesukim|shul|yid|bereishis|talmid|hashem|shema|brachos|bracha|daven\w*|eh|ay|aw|ee|oo|Kriyah|Kriah|Shabbos|Pesach|Purim|Chanukah|Sukkos|Shavuos|Rosh|Kippur|sefer|sefarim|shofar|sukkah|challah|matzah|bimah|midbar|mon|tefillah|tefillin|tallis|tzitzis|menorah|kiddush|havdalah|mitzvah|mitzvos|Abba|Zaidy|Bubby|Ima|Moshe|Moshiach|Mishnah|Minchah|neshamah|tzaddik|chosson|yarmulke|shevet|mashal|rebbe|kodesh|Mikdash|Hamikdash|Yom|Tov)\b/i;
 const NEK = ['Kometz','Pasach','Chirik','Segol','Tzeirei','Cholam','Kubutz','Shuruk','Sheva','Chataf','Dagesh','Nekudah','Nekudos','Alef-Beis','Aleph-Beis'];
 let names = null, child = '', last = '', lastHeb = false, lbl = '', lblT = 0, voice = null, cur = null;
 const muted = () => root.KriahGame && root.KriahGame.Sound && root.KriahGame.Sound.muted;
@@ -32,8 +32,12 @@ function pick(){ const s = syn(); if(!s) return null; const vs = s.getVoices().f
 if(syn()) { try { voice = pick(); root.speechSynthesis.onvoiceschanged = () => { voice = pick(); }; } catch(e){} }
 const idOf = t => Object.keys(REC).find(k => REC[k] === t);
 // what the machine voice may say: nothing Hebrew, no letter or nekudah names, not his name
-function machineOk(t){ t = String(t).replace(/\s*\bKriyah\b/g, ''); if(HEB.test(t) || HEBW.test(t) || hebNames().test(t)) return null;
-  let s = t; if(child) s = s.replace(new RegExp(',?\\s*\\b'+child.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b,?','g'), ' ');
+function machineOk(t){ t = String(t).replace(/\s*\bKriyah\b/g, '');
+  // his name first (never said by the machine), then the checks: a boy named Moshe still hears "Well done!"; his name may be typed in English or in Hebrew (משה): edges that see any letter, not \b (which sees only a-z) (REVIEW 2026-12-17)
+  let s = t; if(child){ const c = child.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), A = '(?<![\\p{L}\\p{M}])', Z = '(?![\\p{L}\\p{M}])';
+    s = s.replace(new RegExp(A+c+'\'s'+Z,'gu'), 'your').replace(new RegExp(A+c+' is'+Z,'gu'), 'you are').replace(/(^|[.!?]\s+)(you are|your)/g, (m, a, w) => a+w[0].toUpperCase()+w.slice(1));   // "Moshe is now a Knight!": "You are now a Knight!"; "Moshe's palace": "Your palace"
+    s = s.replace(new RegExp(',?\\s*'+A+c+Z+',?','gu'), ' '); }
+  if(HEB.test(s) || HEBW.test(s) || hebNames().test(s)) return null;
   s = norm(s.replace(/\s+([!?.,])/g,'$1').replace(/^[,!\s]+/,'')); return /[a-z]/i.test(s) ? s : null; }
 const Say = {
   name(n){ child = norm(n); },

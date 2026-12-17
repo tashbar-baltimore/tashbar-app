@@ -117,6 +117,17 @@ function chooser(S, o){ const d = document.createElement('div'); d.className = '
   d.querySelectorAll('[data-sh]').forEach(b => b.onclick = () => { setShield(S, b.dataset.sh); d.remove(); if(o.picked) o.picked(b.dataset.sh); });
   return d; }
 
+/* 5. His own shelf (WORLD-PLAN 4.5: "he chooses where things go"): in his Treasury he taps words he earned (his chest words and the
+   real words he read right twice) to put up to 5 on his shelf, in the order he chose; a tap on the shelf takes one down. Only words
+   from course.js WORDS (checked lists), never a word he has not earned (the caller passes what he has). */
+const SHELF = 5;
+const shelf = (S, have) => { const C = CO(), h = H(S), ok = have ? new Set(have.map(w => C.nfc(w))) : null;
+  return (h.shelf || []).filter(w => !ok || ok.has(C.nfc(w))); };
+function toShelf(S, show, have){ const C = CO(), h = H(S), w = C.nfc(show); h.shelf = shelf(S, have).map(x => C.nfc(x));
+  if(!C.WORDS.some(x => C.nfc(x.show)===w) || (have && !have.some(x => C.nfc(x)===w))) return h.shelf;   // only a real, earned word
+  const i = h.shelf.indexOf(w); if(i>=0) h.shelf.splice(i, 1); else if(h.shelf.length < SHELF) h.shelf.push(w);
+  return h.shelf; }
+
 /* 6. The secret place in a land's room (order kriah-site/orders/KRIAH-HEART-1.md): open once every lesson of land u is passed.
    The first time he walks in after that, the guide points it out. For ROOMS-STAGE (room.js): show kk-room-<name>-secret then. */
 function secret(S, u){ const C = CO(), done = (S.course && S.course.done) || {}, ls = C.SEQ.filter(x => x.u===u);
@@ -124,6 +135,6 @@ function secret(S, u){ const C = CO(), done = (S.course && S.course.done) || {},
   const h = H(S); h.secrets = h.secrets || []; const first = !h.secrets.includes(u); if(first) h.secrets.push(u);
   return {open: true, first, line: first ? 'Look! A secret door, just for you!' : null}; }
 
-const API = {secret, SHIELDS, shield, setShield, shieldArt, chooser, pass, breathe, rankLine, visit, month, growth, reads, wins, greet, praise, home, calm, setCalm, apply};
+const API = {secret, SHELF, shelf, toShelf, SHIELDS, shield, setShield, shieldArt, chooser, pass, breathe, rankLine, visit, month, growth, reads, wins, greet, praise, home, calm, setCalm, apply};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahHeart = API;
 })(typeof self !== 'undefined' ? self : this);

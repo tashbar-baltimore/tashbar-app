@@ -116,4 +116,7 @@ Object.keys(I).forEach(id=>{ if(!SEQ.some(s=>s.id===id)) fail(id,'','','a list f
 // a rule's example word is shown big on its teach card: only what was taught by the lesson that teaches the rule (REVIEW, ROOMS-WORLD: closed's מָשָׁל came 20 letters early)
 Object.entries(C.RULES).forEach(([t,R])=>{ const i=C.SEQ.findIndex(L=>(L.n||[]).includes(t)); if(i<0||!R.ex) return; const K=C.knownBefore(i+1), miss=[...C.need(R.ex)].filter(x=>!K.has(x));
   if(miss.length) fail('course.js','RULES.'+t,{show:R.ex,say:''},'its example uses what is not taught by lesson '+i+': '+miss.join(' ')); });
+// the rebbe's list (ITEMS-SPELLED.md) spells back every item as it is now (REVIEW 2026-12-17)
+try { require('child_process').execFileSync(process.execPath, [__dirname+'/../tools/spell-items.js','--check'], {stdio:'pipe'}); }
+catch(e){ bad++; console.log(String(e.stdout||'').trim() || 'FAIL ITEMS-SPELLED.md check did not run'); }
 if(bad){ console.log(bad+' problems'); process.exit(1); } console.log('ok   chumash lists (ahead of the land): '+Object.keys(CH).length+' lessons'); console.log('ok   every item list: '+SEQ.length+' lessons, whole, taught-only, printed-page, sounded, clean; bank: '+Object.keys(BANK).length+' skills, '+Object.values(BANK).flat().length+' items');

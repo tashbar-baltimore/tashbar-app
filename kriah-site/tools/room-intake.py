@@ -165,10 +165,12 @@ def fitted(land, r, glory, wait, on, report):
             cx, cy = int(x / 100 * 2048), int(y / 100 * 1152)
             y0, y1 = max(0, cy - 40), cy + 160; t += np.abs(A[y0:y1, max(0, cx - 45):cx + 45] - G[y0:y1, max(0, cx - 45):cx + 45]).mean()
         return t / len(sp)
-    best = min((err(s, d), s, d) for s in [2.5 + k / 4 for k in range(31)] for d in [-1 + k / 4 for k in range(29)])
+    best = min((err(s, d), s, d) for s in [2.5 + k / 4 for k in range(31)] for d in [-8 + k / 4 for k in range(57)])
     _, s, d = best
     r['size'] = s; r['spots'] = [[x, round(y + d, 1)] for x, y in sp]
     report.append(land + ': lights fitted to GLORY: size ' + str(s) + ' %, hung ' + str(d) + ' % below the dots (error ' + str(round(best[0], 1)) + ')')
+    if best[0] > 15:   # the lit sprite does not look like GLORY's own light (Fortress Bridge: a solid glowing globe vs a clear one): measure by eye
+        report.append('  ' + land + ': LOOK BY EYE: the fit is poor (error over 15); lay the lit sprite on GLORY and set size and spots by hand')
     return True
 
 

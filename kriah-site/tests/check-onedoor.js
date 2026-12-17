@@ -2,7 +2,7 @@
 // 1. Every row of docs/kriah/ONE-LADDER.md names a new home, and every piece of code that home names (`placePage()`, `S.sys.mix`,
 //    `room('library')`, `['race','One-minute race']`, a file) really exists in kriah-site/public.
 // 2. The old practice door is gone: no "Extra practice" anywhere in the site, no route to it.
-// 3. The grown-up page has no second door to a Warm-up Garden game (Catch, Build, Which picture?, the listening game, the race):
+// 3. The grown-up page has no second door to a Warm-up Garden game (Catch, Build, Which picture?, the listening game, the race, Trace it):
 //    each lives in the Garden only, and every Garden game has its handler in app.js.
 //   node kriah-site/tests/check-onedoor.js
 const fs = require('fs'), path = require('path');
@@ -35,7 +35,7 @@ ok(!/data-go="(practice|extra|today)"[^>]*>\s*(Today's practice|Extra)/i.test(al
 // 3. the grown-up page: no second door to a Garden game; every Garden game has its handler
 const home = (app.match(/<button class="gold" data-go="lesson">Today's lesson<\/button>[^`]*`/) || [''])[0];
 ok(home, "the grown-up page's buttons are found (Today's lesson, gold)");
-const GAMES = ['catch', 'build', 'pegs', 'listen', 'race'];
+const GAMES = ['catch', 'build', 'pegs', 'listen', 'race', 'trace'];
 GAMES.forEach(g => ok(!new RegExp(`data-go="${g}"`).test(home), `the grown-up page has no second door to the Garden's ${g}`));
 const dock = (gate.match(/aria-label="Games">\$\{\[([^\n]*?)\]\.map/) || [, ''])[1];
 GAMES.forEach(g => ok(dock.includes(`['${g}',`), `the Warm-up Garden has ${g}`));
