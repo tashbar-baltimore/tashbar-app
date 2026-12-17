@@ -304,6 +304,7 @@ async function courtyard(o){
 
 /* The Warm-up Garden: games he plays alone. They never count as his reading. */
 async function garden(o){
+  const LK = o.locked || {};   // games his lessons have not opened yet (app.js gardenLocked)
   // the Warm-up Garden is a place he walks into, like the rest of the kingdom (3D, the garden painting all round); the picture scene when 3D is off
   const K = await world3(), L3 = K && K.M.createLand ? await land3({pic:'kk-warmup-garden', label:'The Warm-up Garden', pose:2, line:'Warm up your eyes and ears! These games are just for you.'}, K) : null;
   let front;
@@ -313,8 +314,11 @@ async function garden(o){
     guide(front, 2, 'Warm up your eyes and ears! These games are just for you.'); }
   buddy(front, 'jump', 'garden');
   front.insertAdjacentHTML('beforeend', `<nav class="kkdock always" aria-label="Games">${[['catch','Catch the letter'],['build','Build the word'],['pegs','Which picture?'],['trace','Trace it'],['listen','Listening game'],['race','One-minute race'],['court','Back to the courtyard']].map(([g,t],i)=>
-    `<button class="kkplaque ${g==='court'?'quiet':''}" style="--i:${i}" data-g="${g}"><span>${t}</span></button>`).join('')}</nav>`);
-  armed = ''; front.querySelectorAll('[data-g]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; go(b, b.dataset.g, () => { if(host.dataset.going) return; host.dataset.going='1'; snd('choose');
+    `<button class="kkplaque ${g==='court'?'quiet':''} ${LK[g]?'kklocked':''}" style="--i:${i}" data-g="${g}"><span>${t}</span>${LK[g]?'<small><i aria-hidden="true">&#128274;</i> Not yet</small>':''}</button>`).join('')}</nav>`);
+  armed = ''; front.querySelectorAll('[data-g]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); };
+    // a game his lessons have not opened: it stays here, shakes, and the General says "Not yet!" (VOICE-LINES not-yet)
+    if(LK[b.dataset.g]) return tap(b, () => { armed = ''; snd('tap'); b.classList.remove('kkshake'); void b.offsetWidth; b.classList.add('kkshake'); if(root.KKSay) KKSay.speak('Not yet! Your lessons open it.'); });
+    go(b, b.dataset.g, () => { if(host.dataset.going) return; host.dataset.going='1'; snd('choose');
     const v=document.createElement('i'); v.className='kkveil white'; host.appendChild(v); after(380, () => { close(); o.onGo(b.dataset.g); }); }); });
 }
 

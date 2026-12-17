@@ -29,7 +29,7 @@ function coursePool(){ if(CPOOL) return CPOOL; const C = lib('KriahCourse'), I =
 /* the items the group reads: 6 together, then 6 more for turns */
 function itemsFor(h, KN){
   const C = KN && lib('KriahCourse'), ok = i => !C || !i.show || C.can(i.show, KN);
-  const pool = (id, words) => { const xs = step(id).filter(ok); if(!C || !['beat','two','closed'].includes(id)) return xs; const have = new Set(xs.map(i=>i.show.normalize('NFC')));
+  const pool = (id, words) => { const xs = C && ['two','closed'].includes(id) ? [] : step(id).filter(ok);   /* made-up words only from the course's frozen, checked lists (the old brain.js list has open short endings like רִתִ) */ if(!C || !['beat','two','closed'].includes(id)) return xs; const have = new Set(xs.map(i=>i.show.normalize('NFC')));
     return xs.concat(coursePool().filter(i => ok(i) && !have.has(i.show.normalize('NFC')) && (id==='beat' ? words || i.n===1 || i.kind!=='made' : id==='two' && i.kind==='made' && i.n>1))); };
   const sd = seedOf(h.type + (h.where||'') + (h.a||'') + (h.item||'') + (h.step||''));
   let a = [];

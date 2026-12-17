@@ -45,6 +45,10 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]) for(const [at,
     return {t, golds:[...document.querySelectorAll('.gold, .qgo.in')].filter(x=>x.offsetParent).length, txt:(document.querySelector('#app')||document.body).innerText.slice(0,300)}; }, g);
     s.t.forEach(x=>x.split(/\s+/).forEach(w=>{ if(/[א-ת]/.test(w)) heb.add(w.replace(/[^\u05B0-\u05EA]/g,'')); })); gmax=Math.max(gmax,s.golds); return s; };
   const shoot = async () => { if(!shot){ shot=true; await p.screenshot({path:path.join(out,'garden-'+g+'-'+vp.width+'-'+at+'.png')}); } };
+  // a game his lessons have not opened: its plaque is locked; a tap says "Not yet!" and he stays in the Garden (no dead end)
+  if(await p.$('[data-g='+g+'].kklocked')){ seen[g+(gi===1?' (round 2)':'')]='is locked: Not yet'; await shoot();
+   ok(/^Not yet!/.test(await p.evaluate(()=>window.KKSay?KKSay.last():'')) && !!(await p.$('[data-g=court]')), tag+': '+g+' is locked: a tap says "Not yet" aloud and he stays in the Garden');
+   await p.click('[data-g=court]',{force:true}); await p.waitForTimeout(1500); continue; }
   let s = await look();
   if(/Not yet/.test(s.txt)){ seen[g+(gi===1?' (round 2)':'')]='says "Not yet": '+s.txt.replace(/\s+/g,' ').slice(0,160); await shoot(); golds[g]=gmax;
    ok(/^Not yet!/.test(await p.evaluate(()=>window.KKSay?KKSay.last():'')), tag+': '+g+' "Not yet" is spoken to him (a boy who cannot read)');
