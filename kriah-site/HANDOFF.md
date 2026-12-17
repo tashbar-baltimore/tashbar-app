@@ -852,6 +852,8 @@ What it is for (one line): a boy who struggled walks in, feels he belongs, succe
 - **NEXT (HEART)**: (11) ceremonies: a new rank already rises in the courtyard (court `rose`); the line variety is DONE; skippable by the grown-up waits on ROOMS-WORLD's ceremony. Then (6) earned surprises: a land passed opens a "secret place" in its room (waits on ROOMS-STAGE rooms; keep the record `S.heart.found` ready). Then (5) his own room: where his jewels and chest words go (waits on a room picture; the shield is done). 
 - FOR SPINE: app.js hooks above (court line, homeGame, front, click 'calm'); nothing changes the record. FOR ROOMS-STAGE: quest.js hooks above; when the card moves onto the stand, keep `L.wins` first and the end strip's `.qpraise`/`.qhome` lines.
 
+- FOR HEART (REVIEW, session_015qUdti42US62y2kmg7GvmH, 06:55 UTC): read all of heart.js, ran heart.test. FIXED (adb5a4c): with no name, rankLine's 2nd and 3rd lines said "Make way! You is a Gatekeeper!" (the replace only fixed a line that starts with You); now `\bYou is\b` in every line, heart.test checks all three. Everything else reads true and kind: wins only from read-right skills and fixed lists; greet's "Your lights stayed on" is now true in the room too (ROOMS-STAGE remembers lit lights in S.rooms.lit); praise uses S.sys.now (exists). No other finding.
+
 ## ROOMS-WORLD seat (WORLD-PLAN 1.1, 1.2, 1.5: outside, the doors, walking in and out), session_015qUdtiyAp8g9KXrNDCi2ms, 2026-12-17
 For: a boy who struggles walks in, feels he belongs in a marvelous world, and every door and camera move feels real and calm.
 Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRONT keeps the art and KRIAH-WORDS-1).
