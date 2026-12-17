@@ -416,3 +416,37 @@ NEXT (FRONT): bring in KRIAH-WORDS-1 when it arrives; hand `course.js` and `ques
 - **A whole siddur page:** book 15, Shema: Veahavta (the first paragraph, 10 lines, kodesh). The analyzer learned a Yud before וּ
   (וְהָיוּ) and an Alef before וֹ (לְאוֹת); two Shevas in a row ask for the top step. 15 books, 314 words.
 - **NEXT:** pictures beside the early books' words when FRONT's KRIAH-WORDS-1 pictures arrive (waits on the pictures).
+
+## ITEMS (THE ONE SYSTEM, PROMPT B6 + B9), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
+Done (branch `claude/kriyah-system`):
+- `public/course-items.js` (window.KriahItems; `LESSONS` = `ITEMS`, the name SPINE's `system.js` reads): a fixed list for
+  every one of the 62 lessons: wedo, youdo (8+), check (6+, none from his you-do), check2 (a second set of 6+, none from the
+  first check, for when the lesson comes back). Siddur lessons: 4+ (the lines and their parts). 1,404 items in all.
+- Item kinds: beat, made (made-up word), real (real word + meaning), row (beats or words in a row, read one by one, like a
+  cheder chart), name (say the letter's name), pick ("Which one is Beis?": `ask`, `answer`, the look-alike beside it; a
+  look-alike not yet taught appears ONLY here, as the one he must not pick), part / line (siddur).
+- Printed-page rules everywhere: בּ כּ פּ תּ and גּ דּ with their dot at the start; no soft ב כ פ ת at the start; no dotted
+  letter after a nekudah before the doubling-dot lesson; end letters only at the end; no bare ך (rebbe question); Kubutz
+  only in a closed beat; no two beats side by side that sound alike (אָעָ, vaw-vawz); no Sheva under א ה ע ח at the start;
+  made-up words never spell a holy name, another religion, or anything unpleasant, and never sound rude (English, Hebrew,
+  Yiddish: lists in `tools/item-check.js`).
+- Lessons 1-3 (Alef-Beis-Kometz, Veis, Gimmel), the final Chaf and the Kometz Katan are written by hand; the rest were
+  proposed by `tools/draft-course-items.js` and then read item by item (fixes: a few unpleasant or confusing items out,
+  `נַהַר` -> `נָהָר`, `פִּי` left out (sounds like an English word), 40 more checked real words).
+- `tools/item-check.js`: an independent reader (spell back letter by letter, and the Ashkenazi sound). It agrees with all
+  140 course WORDS and the siddur lines.
+- `tests/check-items.js` (in `tests/run.js`): every lesson has its lists; every item uses only what was taught by then
+  (doubling dot and Kometz Katan included); printed-page rules; the written sound = the worked-out sound; clean; every new
+  thing of the lesson is read in his you-do and in both checks.
+- `ITEMS-SPELLED.md` (from `node kriah-site/tools/spell-items.js`): every item spelled back, for the rebbe.
+Change items BY HAND in `public/course-items.js`, then run `node kriah-site/tests/check-items.js` and
+`node kriah-site/tools/spell-items.js`. Never re-run the draft maker (it would throw away the hand checks).
+Found for SPINE / CHECK (course.js, not mine to change):
+- `need()`/`can()` do not know the doubling dot or the Kometz Katan, so `can('אַבָּא', K)` is true before lesson 55
+  (`dagesh`) and `חָכְמָה` reads as plain Kometz + Sheva before `katan` unless it is in KATAN. course-items.js gates both
+  (test: `readable()` in tests/check-items.js); `poolFor()` in system.js should too (or use `skillsOf` for them).
+- WORDS `נַהַר` "na-har" is not a word: a river is `נָהָר` "naw-hawr". WORDS `פִּי` "pee" (my mouth): children laugh.
+- NAME says Tuf / Suf for תּ / ת, but the lesson hooks say Tov / Sov. One name for both (rebbe's choice).
+- Once SPINE reads every lesson from course-items.js, `made()` and `rulePattern()` in course.js can be deleted (PROMPT B6).
+NEXT (ITEMS): KRIAH-WORDS-1 pictures: when they arrive, their words are already `real` items with meanings (WPIC); add any
+new picture word to its lesson's lists by hand. Then help PROOF (letter-by-letter eye over SPINE's repair-lesson items).
