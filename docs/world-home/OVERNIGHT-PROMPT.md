@@ -42,3 +42,12 @@ When everything is done: one line in HANDOFF for the HoS saying what changed and
 
 ## HANDOFF
 - 2026-12-17 (session stoic-archimedes): parents now walk as the husband-and-wife couple (order 12) all the way to the Parent Clubhouse. The Canteen Crew door has its own icon. Looked at both sizes; the 2.0 and art checks pass. Next: job 1.
+- 2026-12-17 night, jobs 1-4 (first pass, done and looked at, 1366x768 and 390x844):
+  - **The cause:** the palace front is one painting (world-r2-gate, 3072 px) with flat lemon gold and soft cream marble. The library caps each picture at 1100 px and 200 KB.
+  - **New picture world-r3-gate** (6 slices of 512x3072, made by `tools/world-gate-hd.py` from world-r2-gate; the old one is left as it is). Gold re-toned to deep antique gilt, and the coloured key blocks over the arches are now gilt. The marble is now crisp white with fine grey veins. Everything is sharpened.
+  - **Shine:** `world-r3-gate-s` (a gold map) plus a thin polished-metal layer in road.js (`shineM`), with relief worked out from the painting (`gateRelief`; skipped on lite). Kept soft (opacity .35, env .25): at full strength it turned the whole front yellow.
+  - **Doors:** loaded at full size (max 2048) and toned to deep oxblood walnut (`LEAFM` colour 0x8C6656), not candy red.
+  - **Name plates:** white polished marble with grey veins, deep gilt letters, one size for all five, always one line (`plateSize`).
+  - Checks: v2check passes; the art check runs on push.
+- Next: job 1 depth (a dark reveal inside each doorway; 3D brass handles); job 6 speed (measure the sign-in size and frame time); job 7 sweep (all five roles, rooms); job 8 the look page.
+

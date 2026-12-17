@@ -1,7 +1,7 @@
 /* Tashbar Learning 2.0: THE ROYAL ROAD, the 3D entrance and home (three.js 0.160, our own copy in ../lib/).
    HoS 2026-12-10: "this is going to be the 2.0 sign in for the 2.0 app". Built first as a 1.0 preview (src/ShWorld.html); this is 2.0's own copy.
    Art from the shared library (art/), named here so v2/build.js copies it:
-   /pics/world-r2-gate-1.webp /pics/world-r2-gate-2.webp /pics/world-r2-gate-3.webp /pics/world-r2-gate-4.webp /pics/world-signin-bg-1.webp /pics/world-signin-bg-2.webp /pics/world-r2-skyline-1.webp /pics/world-r2-skyline-2.webp /pics/world-r2-skyline-3.webp /pics/world-r2-skyline-4.webp /pics/world-r2-column.webp /pics/world-r2-fountain.webp
+   /pics/world-r3-gate-1.webp /pics/world-r3-gate-2.webp /pics/world-r3-gate-3.webp /pics/world-r3-gate-4.webp /pics/world-r3-gate-5.webp /pics/world-r3-gate-6.webp /pics/world-r3-gate-s.webp /pics/world-signin-bg-1.webp /pics/world-signin-bg-2.webp /pics/world-r2-skyline-1.webp /pics/world-r2-skyline-2.webp /pics/world-r2-skyline-3.webp /pics/world-r2-skyline-4.webp /pics/world-r2-column.webp /pics/world-r2-fountain.webp
    /pics/world-r-door-l.webp /pics/world-r-door-r.webp /pics/world-r-room-today.webp /pics/world-r-room-arena.webp /pics/world-r-room-library.webp /pics/world-r-room-money.webp /pics/world-r-room-me.webp
    /pics/world-lawn.webp /pics/world-r-avenue.webp /pics/world-r-plaza-1.webp /pics/world-r-plaza-2.webp
    /pics/world-r-cypress.webp /pics/world-r-topiary-cone.webp
@@ -104,9 +104,21 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const size=id=>({lw:DOOR[id].lw,lh:DOOR[id].lh});      /* one door leaf: width, height */
  const archTop=id=>size(id).lh;
  /* the palace front (world-r-gate, 4 slices of 4000x2000): its doorways are empty, the doors and rooms are set in behind */
- { const t=picTex(slices('world-r2-gate',4),{max:4096,draw:(x,c)=>{ gateCv={x,c,t}; goldKeys(); Object.keys(carved).forEach(id=>carve(id,carved[id])); tashbarGate(); if(document.fonts&&document.fonts.load) document.fonts.load('700 40px Cinzel').then(()=>{ Object.keys(carved).forEach(id=>carve(id,carved[id])); tashbarGate(); dirty(); }).catch(()=>{}); },onload:()=>{ painted=true; codeBits.forEach(m=>m.visible=false); }});
+ { const t=picTex(slices('world-r3-gate',6),{max:4096,draw:(x,c)=>{ gateCv={x,c,t}; goldKeys(); setTimeout(()=>gateRelief(c),0); Object.keys(carved).forEach(id=>carve(id,carved[id])); tashbarGate(); if(document.fonts&&document.fonts.load) document.fonts.load('700 40px Cinzel').then(()=>{ Object.keys(carved).forEach(id=>carve(id,carved[id])); tashbarGate(); dirty(); }).catch(()=>{}); },onload:()=>{ painted=true; codeBits.forEach(m=>m.visible=false); }});
    const m=new THREE.Mesh(new THREE.PlaneGeometry(4096*GS,GH*GS),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,toneMapped:false}));
    m.position.set(0,GH/2*GS,.06); gate.add(m); }
+ /* the shine (HoS 2026-12-17: "shiny, beautiful, sharp marble"; the gold over the doors looked cheap): a thin layer of polished metal over the
+    painting, only where world-r3-gate-s says there is gold (bright) or polished marble (faint). It reflects the sky and catches the sun, and the
+    reflections slide as he walks up, so the gold reads as real metal, not paint. The carving relief (a normal map) is worked out from the
+    painting itself once it has loaded (gateRelief). Lite Chromebooks skip the relief and keep the reflections. */
+ const shineM=new THREE.MeshStandardMaterial({color:0xC9A055,metalness:1,roughness:.28,envMapIntensity:.25,alphaMap:picTex(['world-r3-gate-s'],{max:512,later:true}),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.35});
+ { const m=new THREE.Mesh(new THREE.PlaneGeometry(4096*GS,GH*GS),shineM); m.position.set(0,GH/2*GS,.065); m.renderOrder=1; gate.add(m); }
+ function gateRelief(c){ if(lite||shineM.normalMap) return; const N=1024, cv=document.createElement('canvas'); cv.width=cv.height=N; const x=cv.getContext('2d'); x.drawImage(c,0,0,N,N);
+  const src=x.getImageData(0,0,N,N), d=src.data, hgt=new Float32Array(N*N); for(let i=0;i<N*N;i++) hgt[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;
+  const out=x.createImageData(N,N), o=out.data, k=2.2; for(let y=0;y<N;y++) for(let i=0;i<N;i++){ const at=(a,b)=>hgt[Math.min(N-1,Math.max(0,b))*N+Math.min(N-1,Math.max(0,a))];
+   const dx=(at(i+1,y-1)+2*at(i+1,y)+at(i+1,y+1)-at(i-1,y-1)-2*at(i-1,y)-at(i-1,y+1))*k, dy=(at(i-1,y+1)+2*at(i,y+1)+at(i+1,y+1)-at(i-1,y-1)-2*at(i,y-1)-at(i+1,y-1))*k;
+   const l=Math.hypot(dx,dy,1), p=(y*N+i)*4; o[p]=(-dx/l*.5+.5)*255; o[p+1]=(dy/l*.5+.5)*255; o[p+2]=(1/l*.5+.5)*255; o[p+3]=255; }
+  x.putImageData(out,0,0); const t=new THREE.CanvasTexture(cv); shineM.normalMap=t; shineM.normalScale.set(.9,.9); shineM.needsUpdate=true; try{ dirty(); }catch(e){} }
  /* the brightest gold on the palace (px of world-r2-gate) twinkles */
  [[554,3096],[901,2020],[3225,2038],[244,3191],[1446,2880],[2280,2952],[636,2830],[3539,3035],[2611,1766],[3277,2852],[3556,3250],[3866,3193],[2454,2231],[1578,2229],[1799,2310],[2420,1483],[2454,2523],[1578,2450],[1986,2704],[2818,2899],[343,1005],[2218,1954],[2051,194],[1884,1953],[1813,2953],[1621,2675],[2440,1107],[3011,1952],[2725,2057],[3512,2258],[1547,1768],[696,2055],[441,2420],[1306,2059],[2097,2229],[3658,1537],[2610,2828],[3813,1307],[1338,2357],[2150,595],[421,1538],[915,2356],[1374,2566],[2985,2175],[2109,2460],[1688,1095],[3879,1556],[3737,2007]]
   .forEach(([px,py])=>glint(gate,(px-2048)*GS,(GH-py)*GS,.16,1.1+Math.random()*.8));
@@ -133,7 +145,12 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   /* the outer stile darker, a long soft gleam of varnish */
   const e=x.createLinearGradient(0,0,512,0); e.addColorStop(side<0?0:1,'rgba(0,0,0,.35)'); e.addColorStop(.15,'rgba(0,0,0,0)'); e.addColorStop(side<0?1:0,'rgba(0,0,0,0)'); x.fillStyle=e; x.fillRect(0,0,512,1024);
   const v=x.createLinearGradient(0,0,512,0); v.addColorStop(.25,'rgba(255,220,190,0)'); v.addColorStop(.38,'rgba(255,220,190,.10)'); v.addColorStop(.5,'rgba(255,220,190,0)'); x.fillStyle=v; x.fillRect(0,0,512,1024); }); }
- const leafL=picTex(['world-r-door-l'],{max:1024,fill:'#5A1E12'}), leafR=picTex(['world-r-door-r'],{max:1024,fill:'#5A1E12'}), LEAFM=t=>new THREE.MeshStandardMaterial({map:t,roughness:.3,metalness:.05,envMapIntensity:1.1}), WOOD=new THREE.MeshStandardMaterial({color:0x34120A,roughness:.4});
+ const leafL=picTex(['world-r-door-l'],{max:2048,fill:'#5A1E12'}), leafR=picTex(['world-r-door-r'],{max:2048,fill:'#5A1E12'}), LEAFM=t=>new THREE.MeshStandardMaterial({map:t,color:0x8C6656,roughness:.26,metalness:.05,envMapIntensity:1.2})   /* deep oxblood walnut, not candy red (HoS 2026-12-17) */, WOOD=new THREE.MeshStandardMaterial({color:0x34120A,roughness:.4});
+ const REVEAL=canvasTex(256,512,(x)=>{ x.clearRect(0,0,256,512);
+  let g=x.createLinearGradient(0,0,0,150); g.addColorStop(0,'rgba(18,8,2,.62)'); g.addColorStop(1,'rgba(18,8,2,0)'); x.fillStyle=g; x.fillRect(0,0,256,150);
+  g=x.createLinearGradient(0,0,34,0); g.addColorStop(0,'rgba(18,8,2,.5)'); g.addColorStop(1,'rgba(18,8,2,0)'); x.fillStyle=g; x.fillRect(0,0,34,512);
+  g=x.createLinearGradient(256,0,222,0); g.addColorStop(0,'rgba(18,8,2,.5)'); g.addColorStop(1,'rgba(18,8,2,0)'); x.fillStyle=g; x.fillRect(222,0,34,512);
+  g=x.createLinearGradient(124,0,132,0); g.addColorStop(0,'rgba(18,8,2,0)'); g.addColorStop(.5,'rgba(18,8,2,.45)'); g.addColorStop(1,'rgba(18,8,2,0)'); x.fillStyle=g; x.fillRect(124,0,8,512); });   /* top, sides, and the seam where the two leaves meet */
  function fanTex(css){ return canvasTex(512,256,(x)=>{ x.fillStyle='#E2B65A'; x.fillRect(0,0,512,256); const g=x.createRadialGradient(256,256,10,256,256,256); g.addColorStop(0,'#FFF6D6'); g.addColorStop(.6,'#F2C45A'); g.addColorStop(1,'#B4842E'); x.fillStyle=g; x.beginPath(); x.arc(256,256,256,Math.PI,0); x.fill();
   for(let i=0;i<13;i++){ const a=Math.PI+(i+.5)/13*Math.PI; x.strokeStyle='rgba(120,80,20,.55)'; x.lineWidth=4; x.beginPath(); x.moveTo(256,256); x.lineTo(256+Math.cos(a)*250,256+Math.sin(a)*250); x.stroke(); }
   x.fillStyle=css; x.beginPath(); x.arc(256,256,70,Math.PI,0); x.fill(); x.strokeStyle='#F2C45A'; x.lineWidth=10; x.beginPath(); x.arc(256,256,70,Math.PI,0); x.stroke(); x.beginPath(); x.arc(256,256,250,Math.PI,0); x.stroke(); }); }
@@ -165,10 +182,10 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const FRIEZE={map:[[595,1038]],library:[[1209,1586]],'@today':[[1761,2331]],bank:[[2505,2892]],profile:[[3060,3497]]}, FZ=[3093,3209];   /* the blank marble bands over the doors, px of the 4096 world-r2-gate */
  let gateCv=null; const carved={};
  function marble(x,x0,y0,w,h,seed){ let r=Math.floor(seed*7919)%233280; const rnd=()=>((r=(r*9301+49297)%233280)/233280);
-  let g=x.createLinearGradient(0,y0,0,y0+h); g.addColorStop(0,'#F3E9DA'); g.addColorStop(1,'#E7D8C3'); x.fillStyle=g; x.fillRect(x0,y0,w,h);
+  let g=x.createLinearGradient(0,y0,0,y0+h); g.addColorStop(0,'#FBFAF7'); g.addColorStop(.55,'#F2F0EC'); g.addColorStop(1,'#E6E3DD'); x.fillStyle=g; x.fillRect(x0,y0,w,h);
   x.save(); x.beginPath(); x.rect(x0,y0,w,h); x.clip();
-  for(let i=0;i<w*h/26;i++){ x.fillStyle=rnd()<.5?`rgba(150,122,95,${.04+rnd()*.06})`:`rgba(255,253,248,${.05+rnd()*.08})`; x.fillRect(x0+rnd()*w,y0+rnd()*h,1+rnd()*2.5,1); }
-  x.lineCap='round'; for(let i=0;i<Math.max(2,Math.round(w/70));i++){ x.strokeStyle=`rgba(160,136,112,${.16+rnd()*.16})`; x.lineWidth=.5+rnd()*1.2; x.beginPath(); let px=x0+rnd()*w, py=y0-3; x.moveTo(px,py); for(let k=0;k<3;k++){ const nx=px+(rnd()-.35)*h*1.4, ny=py+h*.4; x.quadraticCurveTo(px+(rnd()-.5)*h,py+h*.2,nx,ny); px=nx; py=ny; } x.stroke(); }
+  for(let i=0;i<w*h/26;i++){ x.fillStyle=rnd()<.5?`rgba(120,120,125,${.03+rnd()*.05})`:`rgba(255,253,248,${.05+rnd()*.08})`; x.fillRect(x0+rnd()*w,y0+rnd()*h,1+rnd()*2.5,1); }
+  x.lineCap='round'; for(let i=0;i<Math.max(2,Math.round(w/70));i++){ x.strokeStyle=`rgba(118,120,128,${.18+rnd()*.18})`; x.lineWidth=.5+rnd()*1.2; x.beginPath(); let px=x0+rnd()*w, py=y0-3; x.moveTo(px,py); for(let k=0;k<3;k++){ const nx=px+(rnd()-.35)*h*1.4, ny=py+h*.4; x.quadraticCurveTo(px+(rnd()-.5)*h,py+h*.2,nx,ny); px=nx; py=ny; } x.stroke(); }
   g=x.createLinearGradient(0,y0,0,y0+7); g.addColorStop(0,'rgba(95,68,40,.42)'); g.addColorStop(1,'rgba(95,68,40,0)'); x.fillStyle=g; x.fillRect(x0,y0,w,7);
   g=x.createLinearGradient(x0,0,x0+6,0); g.addColorStop(0,'rgba(95,68,40,.3)'); g.addColorStop(1,'rgba(95,68,40,0)'); x.fillStyle=g; x.fillRect(x0,y0,6,h);
   g=x.createLinearGradient(0,y0+h-5,0,y0+h); g.addColorStop(0,'rgba(255,255,250,0)'); g.addColorStop(1,'rgba(255,255,250,.75)'); x.fillStyle=g; x.fillRect(x0,y0+h-5,w,5);
@@ -176,8 +193,8 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  function cutText(x,t,cx,cy,f){ x.textAlign='center'; x.textBaseline='middle'; x.font=`700 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(f*.1)+'px';
   x.fillStyle='rgba(255,253,244,.95)'; x.fillText(t,cx,cy+Math.max(1,f*.05));      /* the lit lower wall of the cut */
   x.fillStyle='rgba(30,16,2,.98)'; x.fillText(t,cx,cy-Math.max(1.6,f*.08));         /* the shaded upper wall */
-  const g=x.createLinearGradient(0,cy-f*.5,0,cy+f*.5); g.addColorStop(0,'#3A2206'); g.addColorStop(.45,'#6A440E'); g.addColorStop(.8,'#9A6A1C'); g.addColorStop(1,'#C9922E');   /* deep-cut, dark bronze: reads from across the plaza */ x.fillStyle=g; x.fillText(t,cx,cy); x.letterSpacing='0px'; }
- function carveIn(x,t,x0,y0,w,h){ const fit=(s,f)=>{ x.font=`700 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(f*.1)+'px'; const m=x.measureText(s).width; x.letterSpacing='0px'; return m; };
+  const g=x.createLinearGradient(0,cy-f*.5,0,cy+f*.5); g.addColorStop(0,'#2E1A04'); g.addColorStop(.4,'#6E4610'); g.addColorStop(.75,'#9E6C1C'); g.addColorStop(1,'#D09A3A');   /* deep-cut, dark bronze: reads from across the plaza */ x.fillStyle=g; x.fillText(t,cx,cy); x.letterSpacing='0px'; }
+ function carveIn(x,t,x0,y0,w,h,F){ if(F){ cutText(x,t,x0+w/2,y0+h*.54,F); return; } const fit=(s,f)=>{ x.font=`700 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(f*.1)+'px'; const m=x.measureText(s).width; x.letterSpacing='0px'; return m; };
   let f=Math.round(h*.72); while(fit(t,f)>w*.92&&f>8) f--;
   if(f>=h*.4||t.indexOf(' ')<0){ cutText(x,t,x0+w/2,y0+h*.54,f); return; }
   const ws=t.split(' '); let best=1,bd=1e9; for(let i=1;i<ws.length;i++){ const d=Math.abs(ws.slice(0,i).join(' ').length-ws.slice(i).join(' ').length); if(d<bd){ bd=d; best=i; } }
@@ -192,13 +209,21 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   x.strokeStyle=goldG(x,0,y0,0,y0+h); x.lineWidth=Math.max(1.5,h*.05); x.beginPath(); x.moveTo(x0,y0+x.lineWidth/2); x.lineTo(x0+w,y0+x.lineWidth/2); x.moveTo(x0,y0+h-x.lineWidth/2); x.lineTo(x0+w,y0+h-x.lineWidth/2); x.stroke(); }
  function goldKeys(){ if(!gateCv) return; const {x,c}=gateCv, k=c.width/4096; Object.keys(GM).forEach(id=>{ const cx=GM[id][0], x0=Math.round((cx-90)*k), y0=Math.round(3200*k), w=Math.round(180*k), h=Math.round(190*k);
    const im=x.getImageData(x0,y0,w,h), d=im.data; for(let o=0;o<d.length;o+=4){ const r=d[o], g=d[o+1], b=d[o+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b); if(mx-mn<70) continue;
-    const gold=r>=g&&g>=b&&(g-b)>(r-g)*.6; if(gold) continue; const L=(r*.3+g*.59+b*.11)/255, v=.55+L*.9; d[o]=Math.min(255,236*v); d[o+1]=Math.min(255,178*v); d[o+2]=Math.min(255,62*v); }
+    const gold=r>=g&&g>=b&&(g-b)>(r-g)*.6; if(gold) continue; const L=(r*.3+g*.59+b*.11)/255, v=.55+L*.9; d[o]=Math.min(255,212*v); d[o+1]=Math.min(255,150*v); d[o+2]=Math.min(255,52*v); }
    x.putImageData(im,x0,y0); }); }   /* the red, blue, green and purple keystones in the picture looked cheap (HoS 2026-12-14) */
  function tashbarGate(){ if(!gateCv) return; const {x,c}=gateCv, k=c.width/4096; tashbarBand(x,1696*k,1982*k,708*k,76*k,11,true); gateCv.t.needsUpdate=true; }
+ let plateF=0;
+ /* one letter size for every door name, the largest at which each fits its band on one line (HoS 2026-12-17: the plates looked cheap; "MY LIBRARY" broke onto two lines) */
+ function plateSize(x,k){ const h=(FZ[1]-FZ[0])*k; let f=Math.round(h*.68); const fit=(s,ff)=>{ x.font=`700 ${ff}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(ff*.1)+'px'; const m=x.measureText(s).width; x.letterSpacing='0px'; return m; };
+  Object.keys(carved).forEach(id=>{ const segs=FRIEZE[id]; if(!segs) return; const t=String(carved[id]||'').toUpperCase(); if(!t) return;
+   if(segs.length===2){ const ws=t.split(' '); if(ws.length<2) return; let best=1,bd=1e9; for(let i=1;i<ws.length;i++){ const d=Math.abs(ws.slice(0,i).join(' ').length-ws.slice(i).join(' ').length); if(d<bd){ bd=d; best=i; } } [ws.slice(0,best).join(' '),ws.slice(best).join(' ')].forEach((p,i)=>{ const w=(segs[i][1]-segs[i][0])*k; while(fit(p,f)>w*.93&&f>8) f--; }); return; }
+   const w=(segs[0][1]-segs[0][0])*k; while(fit(t,f)>w*.93&&f>8) f--; });
+  return f; }
  function carve(id,title){ carved[id]=title; if(!gateCv) return; const {x,c}=gateCv, k=c.width/4096, segs=FRIEZE[id]; if(!segs) return;
   const t=String(title||'').toUpperCase(); let parts=[t];
   if(segs.length===2){ const ws=t.split(' '); if(ws.length>1){ let best=1,bd=1e9; for(let i=1;i<ws.length;i++){ const d=Math.abs(ws.slice(0,i).join(' ').length-ws.slice(i).join(' ').length); if(d<bd){ bd=d; best=i; } } parts=[ws.slice(0,best).join(' '),ws.slice(best).join(' ')]; } else parts=[t,'★']; }
-  segs.forEach((sg,i)=>{ const x0=sg[0]*k, w=(sg[1]-sg[0])*k, y0=FZ[0]*k, h=(FZ[1]-FZ[0])*k; marble(x,x0,y0,w,h,i+1+id.length*3); if(parts[i]==='★') return; if(parts[i]) carveIn(x,parts[i],x0,y0,w,h); });
+  const F=plateSize(x,k); if(F!==plateF){ plateF=F; Object.keys(carved).forEach(o=>{ if(o!==id) carve(o,carved[o]); }); }
+  segs.forEach((sg,i)=>{ const x0=sg[0]*k, w=(sg[1]-sg[0])*k, y0=FZ[0]*k, h=(FZ[1]-FZ[0])*k; marble(x,x0,y0,w,h,i+1+id.length*3); if(parts[i]==='★') return; if(parts[i]) carveIn(x,parts[i],x0,y0,w,h,F); });
   gateCv.t.needsUpdate=true; try{ dirty(); }catch(e){} }
  function goldTablets(x,c){ const k=c.width/4096; Object.keys(GM).forEach(id=>{ const g=GM[id], w=g[4]*k*1.12, h=w/3.6, x0=Math.round(g[0]*k-w/2), y0=Math.round(g[3]*k-h/2);
    const im=x.getImageData(x0,y0,Math.round(w),Math.round(h)), d=im.data, W=im.width, H=im.height;
@@ -219,6 +244,10 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   const mk=(tex,side)=>{ const piv=new THREE.Group(); piv.position.set(side*s.lw,0,-.03); g.add(piv); const m=new THREE.Mesh(new THREE.BoxGeometry(s.lw,s.lh,.12),[WOOD,WOOD,WOOD,WOOD,LEAFM(tex),LEAFM(tex)]);
    m.position.set(-side*s.lw/2,s.lh/2,0); m.castShadow=true; piv.add(m); return piv; };
   const L=mk(leafL,-1), Rr=mk(leafR,1);
+  /* the doorway's depth (HoS 2026-12-17: the doors looked cheap, stuck on): a soft shadow falls from the stone onto the top and sides of the
+     closed leaves, so they sit deep in the wall. It fades as they open. */
+  const rev=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*2,s.lh),new THREE.MeshBasicMaterial({map:REVEAL,transparent:true,depthWrite:false,toneMapped:false}));
+  rev.position.set(0,s.lh/2,.04); rev.renderOrder=2; g.add(rev);
   /* gold arch frame */
   const arc=new THREE.Mesh(new THREE.TorusGeometry(s.lw+.12,.14,10,40,Math.PI),GOLD); arc.position.set(0,s.lh,.04); g.add(arc);
   [-1,1].forEach(k=>{ const sd=new THREE.Mesh(new THREE.BoxGeometry(.26,s.lh,.3),GOLD); sd.position.set(k*(s.lw+.12),s.lh/2,.04); sd.userData.side=1; g.add(sd); });
@@ -228,7 +257,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   const st=new THREE.Mesh(new THREE.BoxGeometry(s.lw*2+1.2,.18,.9),MARBLE); st.position.set(0,.09,.45); st.receiveShadow=true; g.add(st);
   [arc,keyG,st].concat(g.children.filter(c=>c.userData.side)).forEach(m=>{ codeBits.push(m); if(painted) m.visible=false; });
   const plate={userData:{set:tt=>carve(id,tt)}}; carve(id,id==='@today'?'My Learning':(HNAME[id]||id));
-  g.userData.id=id; const o={id,g,L,R:Rr,glow,inside:[tun,room,fl],open:0,want:0,x,s,css,plate,rcy:RH/2,rw:RW,rh:RH}; doors[id]=o; return o; }
+  g.userData.id=id; const o={id,g,L,R:Rr,glow,rev,inside:[tun,room,fl],open:0,want:0,x,s,css,plate,rcy:RH/2,rw:RW,rh:RH}; doors[id]=o; return o; }
  let rattle=0;
  function codeLights(n,state){ const pl=ENTD.plate; if(!pl||(codeDone&&state!=='done')) return; pl.userData.paint((x,W,H)=>{ x.clearRect(0,0,W,H); const r=H*.24, gap=W*.17, y=H*.52;
   for(let i=0;i<4;i++){ const cx=W/2+(i-1.5)*gap; x.beginPath(); x.arc(cx,y,r,0,TAU);
@@ -512,7 +541,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   /* the doors swing, glow */
   rattle=Math.max(0,rattle-dt*2.2); layoutCover(t); layoutDoors(); layoutSun(t);
   const walkingIn=B.mode==="run"||B.mode==="gone"; Object.values(doors).forEach(o=>{ const inV=!walkingIn||B.target===o; o.inside.forEach(m=>m.visible=inV);   /* the rooms are wider than their doorways: only his room is there while he walks in */
-  const w=o.want?1:0; o.open+=(w-o.open)*Math.min(1,dt*(w?2.2:3)); const a=ease(Math.min(1,o.open))*1.45; o.L.rotation.y=a; o.R.rotation.y=-a;
+  const w=o.want?1:0; o.open+=(w-o.open)*Math.min(1,dt*(w?2.2:3)); const a=ease(Math.min(1,o.open))*1.45; o.L.rotation.y=a; o.R.rotation.y=-a; o.rev.material.opacity=Math.max(0,1-o.open*4);
    const g=o.id===hot&&B.mode==='ready'?.35+Math.sin(t*3)*.08:0; o.glow.material.opacity+=(g-o.glow.material.opacity)*(1-Math.exp(-dt*8)); });
   /* the camera runs behind him */
   const restDist=tall?31:26.5, restH=tall?3.6:2.4, lookY=tall?9:10;   /* low and looking up: the palace soars over the doors */
