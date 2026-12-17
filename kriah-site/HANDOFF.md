@@ -868,6 +868,10 @@ For: the rooms a boy reads in, lit skill by skill (one course, Alef to chumash, 
 - Where arrivals show up: the image account replies in the two Gmail threads on the 14@ account (1a2828e1c4101d1e, 1a282900c9732ed9) with the PNGs attached; the Drive Art Inbox is not searchable from that account. Any seat on another account: look in the Drive folder and issue #1489 for `kk-room-`, `kk-door-`, `kk-icon-` names. A check-in is scheduled ~3 h after sending (09:00 UTC).
 - Then: look in the Drive "Tashbar Art Inbox" and issue #1489 every few hours; check each arrival against its order and the picture rules (no letters, no crosses, no five-pointed stars, no people in rooms); bring in with catalog rows (`node tools/art-catalog.js`).
 - Waits on: the image account's pictures (ROOMS-1 Fortress room first).
+- 13:30 UTC taken over by session_018i8rBuEXdwz9rsSEfYnjD8 (quiet since 08:01). Looked: nothing from KRIAH-ROOMS-1/-2 yet (Drive Art Inbox search for kk-room/kk-door/kk-icon: none; #1489: none; the 1k account's Gmail: none; the 14 account's threads cannot be read from 1k).
+- DONE 13:45: KRIAH-HEART-1 (the 10 secret places) SENT from the 1k account (Gmail thread 1a28436e269f16e9), asking that each be made after its GLORY room. Arrivals of HEART-1 may come as replies in that thread (1k account) or in the Art Inbox.
+- DONE 13:40 (for SHIP, before SHIP's new taker showed on the board): merged origin/main #1507-#1511 into claude/kriyah-system (7563583): play-local kept the branch side; check-library both sides' books (23 books, OK); play-library now 10 open / 13 wait at lesson 49 (main's 'Many things' opens by the course: helper Yud is land 3). check-items, spine.test, check-library, play-library pass.
+- NEXT (ROOMS-ART): when pictures come, room-intake (above). Until then: REVIEW.
 
 ## HEART seat (WORLD-PLAN section 4: what brings him back), session_015qUdtmsx7hC5pysDhe8XRX, 2026-12-17, branch `claude/kriyah-system`
 What it is for (one line): a boy who struggled walks in, feels he belongs, succeeds within a minute and wants to come back tomorrow, made only from his own record, never fear, shame or comparison.
