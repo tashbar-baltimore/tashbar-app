@@ -6,7 +6,7 @@
    THE SKILL IS THE MOVE: the lever he pulls IS the word's job. A right car couples on; a wrong one bumps to a stop before the wrong train, the
    switch is thrown the right way, the WHY card says why in kid words with "How to do it", and the car comes back 2 later (no pay), with a
    fresh car of the same kind later. No timer.
-   The painted models from the library (named so v2/build.js copies them): /models/game-guide.glb /models/game-boy.glb /models/game-house-2.glb
+   The painted pictures /pics/game-e3-signalman.webp /pics/game-e3-wagon-back.webp /pics/game-e3-engine-back.webp; the painted models from the library (named so v2/build.js copies them): /models/game-guide.glb /models/game-boy.glb /models/game-house-2.glb
    /models/game-pine-2.glb /models/game-lantern-2.glb (Reb Yona, the signalman, the town; review 1: "use the painted set").
    THE HANDOFF (games/half.js): ?skill=<code>&from=lesson opens the first line of his rung he has not passed; the end card's gold button is
    "Back to the lesson" (postMessage 'half-done'). ?lv=<id> opens a line. Money: the stage shows the server's rates as PREVIEW only. */
@@ -95,7 +95,12 @@
     var engImg = null; (function () { var i = new Image(); i.onload = function () { engImg = i; }; i.src = '/pics/game-e3-engine.webp'; })();
     var trav = null, wave = 0; (function () { var tImg = new Image(); tImg.onload = function () { trav = St.cutout(tImg, 2.0); scene.add(trav); place0(); }; tImg.src = '/pics/game-e3-travellers.webp'; })();
     /* the boy: the signalman at the lever frame, his back to us, looking down the yard */
-    St.model('game-boy').then(function (o) { if (!o) return; o.scale.setScalar(1.0); o.rotation.y = Math.PI * 0.85; boy = o; scene.add(o); place0(); });
+    (function () { var bImg = new Image(); bImg.onload = function () { boy = St.cutout(bImg, 2.1); scene.add(boy); place0(); };
+      bImg.onerror = function () { St.model('game-boy').then(function (o) { if (!o) return; o.scale.setScalar(1.0); o.rotation.y = Math.PI * 0.85; boy = o; scene.add(o); place0(); }); }; bImg.src = '/pics/game-e3-signalman.webp'; })();
+    /* the painted wagon and engine seen from behind; the wagon's own painted rails are cut off, the yard has rails */
+    var wagCv = null, engBack = null;
+    (function () { var i = new Image(); i.onload = function () { var h = Math.round(i.height * 0.78), c = document.createElement('canvas'); c.width = i.width; c.height = h; c.getContext('2d').drawImage(i, 0, 0, i.width, h, 0, 0, i.width, h); wagCv = c; dress(); }; i.src = '/pics/game-e3-wagon-back.webp'; })();
+    (function () { var i = new Image(); i.onload = function () { engBack = i; dress(); }; i.src = '/pics/game-e3-engine-back.webp'; })();
     /* the painted town near the yard: houses, pines and the platform lanterns from the shared library (the far city stays instanced) */
     Promise.all(['game-house-2', 'game-pine-2'].map(function (id) { return St.model(id); })).then(function (m) {
       var hs = m[0], pn = m[1], sd = 11;
@@ -122,6 +127,15 @@
     function branch(k) { var x = LINE[k]; return [SW.clone(), new T.Vector3(x * 0.18, 0, SW.z - 1.6), new T.Vector3(x * 0.78, 0, SW.z - 3.6), new T.Vector3(x, 0, SW.z - 5.2), new T.Vector3(x, 0, Z0 - SLOTS * STEP - 8)]; }
     function routeTo(k, zEnd) { var b = branch(k); b[b.length - 1] = new T.Vector3(LINE[k], 0, zEnd); return new T.CatmullRomCurve3([IN0.clone(), WAIT.clone()].concat(b), false, 'centripetal'); }
     function uOf(curve, pt) { var best = 0, bd = 1e9; for (var i = 0; i <= 300; i++) { var p = curve.getPointAt(i / 300), dd = p.distanceToSquared(pt); if (dd < bd) { bd = dd; best = i / 300; } } return best; }
+    /* put the painted engine and the empty painted wagons on every train (when the pictures are in; the drawn ones stay as the fallback) */
+    function dress() {
+      var sp = LINE.length > 1 ? Math.abs(LINE[1] - LINE[0]) : 5;
+      TRAIN.forEach(function (tr, k) {
+        if (engBack && !tr.engPic) { var eh = Math.min(3.4, sp * 0.95); tr.engPic = St.cutout(engBack, eh); tr.engPic.position.set(0, 0, k * 0.05); tr.eng.add(tr.engPic);
+          tr.eng.children.forEach(function (o) { if (o !== tr.engPic) o.visible = false; }); }
+        if (wagCv) tr.slots.forEach(function (sl, i) { if (sl.wag) return; sl.wag = St.cutout(wagCv, Math.min(1.5, sp * 0.45)); sl.wag.position.set(0, 0.05, 0); sl.g.add(sl.wag); if (i < tr.next) sl.wag.visible = false; else sl.deck.visible = sl.band.visible = false; });
+      });
+    }
     function setTracks(colors) {
       if (Y) { scene.remove(Y); Y.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); }
       Y = new T.Group(); scene.add(Y); var n = colors.length, sp = spacing(n), sleepers = [];
@@ -184,12 +198,12 @@
           var wg = new T.Group(); wg.position.z = Z0 - si * STEP; g.add(wg);
           var deck = St.mesh(new T.BoxGeometry(1.5, 0.26, 2.15), 'wood', 1, 1, { tint: '#9a7448' }); deck.position.y = 0.7; wg.add(deck);
           var band2 = new T.Mesh(new T.BoxGeometry(1.52, 0.12, 2.17), St.mat('plaster', 1, 1, { tint: '#8a7a62', rough: 0.8 })); band2.position.y = 0.88; wg.add(band2);
-          tr.slots.push({ g: wg, band: band2, z: Z0 - si * STEP });
+          tr.slots.push({ g: wg, band: band2, deck: deck, z: Z0 - si * STEP });
         }
         tr.slots.reverse();   /* fill from the engine end, so each car rolls up to the one before it */
-        TRAIN.push(tr);
+        tr.eng = eng; TRAIN.push(tr);
       });
-      place0(); fit();
+      dress(); place0(); fit();
     }
     function place0() {   /* Reb Yona and the clock at the front of the platform he sees first */
       var n = LINE.length, px = n ? (n === 2 ? 0 : (LINE[0] + LINE[1]) / 2) : 0;
@@ -260,7 +274,7 @@
         var R = routeTo(k, slot.z + (over ? 1.4 : 0)), u0 = uOf(R, c.car.position);
         tween(0.85, function (t) { placeOn(c.car, R, u0 + (1 - u0) * easeOut(t)); }, function () {
           sfx('game-sfx-couple', 0.6);
-          if (over) { scene.remove(c.car); } else { tr.g.attach(c.car); c.car.position.set(0, 0.55, slot.z); c.car.rotation.y = 0; c.car.scale.setScalar(0.92); c.car.userData.holder.visible = false;
+          if (over) { scene.remove(c.car); } else { tr.g.attach(c.car); if (slot.wag) slot.wag.visible = false; slot.deck.visible = slot.band.visible = true; c.car.position.set(0, 0.55, slot.z); c.car.rotation.y = 0; c.car.scale.setScalar(0.92); c.car.userData.holder.visible = false;
             slot.band.material.color.set(COLS[k]); slot.band.material.emissive.set(COLS[k]); slot.band.material.emissiveIntensity = 0.4; }
           for (var i = 0; i < 7; i++) puff(new T.Vector3(LINE[k] + (Math.random() - 0.5) * 1.2, 1.0, slot.z + 1.1), '#ffe2a0', 0.3, 0.5, 1.0);
           if (streakN === 3 || streakN === 10) { puff(tr.stack.getWorldPosition(new T.Vector3()).setY(3.6), '#ffffff', 0.9, 1.8, 2.0); toot(392 + k * 51); }
