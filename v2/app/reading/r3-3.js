@@ -67,7 +67,7 @@ GRU({
     P('What is in the hay?', CH[3], ['an animal', 'a toy', 'a lamp'], 0, 'It goes <b>maa, maa</b>: an animal.'),
     P('What time of day is it?', 'Zeidy lifts a lamp. The sky is black. Stars shine.', ['night', 'noon', 'lunch time'], 0, 'A black sky and stars: it is <b>night</b>.'),
     W(RT, 'Zeidy winks. “Come and see what is in the barn!” Does Zeidy know what is in the barn?', ['Avi', 'Yes. He winks and says come and see.'], ['Naftali', 'No. The barn is dark.'], 0, 'He winks and says <b>come and see</b>. He knows.', { c: ['Binyamin', 'No. He is afraid too.'], pay: 'Avi got it!' }),
-    P('Is the little goat old or new?', CH[4], ['just born', 'one year old', 'very old'], 0, 'Tiny and <b>still wet</b>: just born.'),
+    P('How old is the little goat?', CH[4], ['just born', 'one year old', 'very old'], 0, 'Tiny and <b>still wet</b>: just born.'),
     P('How do the boys feel at the end?', CH[6], ['happy', 'afraid', 'cross'], 0, 'They <b>laugh</b>. They are happy.')
   ],
   L3: [
