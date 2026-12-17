@@ -574,7 +574,7 @@ RULES.dagesh `line` said a dot after any nekudah doubles, but after a Sheva it d
 מִשְׁכְּנֹתֶיךָ are all in the course); the live brain.js rule names this, so the course line now does too. PHRASES line 189:
 וְקַיָּם "v'kai-yawm" (was "kay", the Tzeirei sound). Read and found true: every TWINS look-alike hint and the other RULES lines.
 REVIEW also (quest.js `fix`, one expression): for a row of separate words the grown-up's step 2 said "Together, fast:
-"awggawawvgawv"" (the whole row glued into one blob); now the words stay apart ("awg gawawv gawv"). Seen at L54, 390 wide.
+"awggawawvgawv"" (the whole row glued into one blob); LESSONS fixed it at the same time (one word at a time); theirs kept. Seen at L54, 390 wide.
 
 ## PROOF (THE ONE SYSTEM, PROMPT B10), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
 - `tests/sim-system.js` (in tests/run.js, ~6 s): made-up boys walk all 62 lessons the way the app plays them. Its checks do not
