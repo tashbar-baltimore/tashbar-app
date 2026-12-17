@@ -97,3 +97,4 @@ body canvas{transition:filter 2.5s ease}
 .sw-whistle.go i{width:100%;transition:width var(--t) linear}
 .sw-whistle.won i{background:#7fd88f;width:100%;transition:none}.sw-whistle.blew i{background:#d9c4a0}
 @media (prefers-reduced-motion: reduce){.sw-whistle.go i{transition:none;width:0}}
+body.sw-rain canvas{filter:brightness(.82) saturate(.75) contrast(1.05)}

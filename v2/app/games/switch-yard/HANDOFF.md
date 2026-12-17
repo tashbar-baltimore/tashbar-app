@@ -162,3 +162,6 @@ Next after these: g2-23 I and me (pick I/me with "cover the other name"), g2-24 
 ## 2026-12-17 09:05 UTC: SW-GDIR-3 Pass (0 wrong); its 2 notes fixed
 - The Night Express finale card says "Every family on the Night Express is home!" (not before Shabbos); a finale intro shows one goal line ("Chapter finale: more cars! " + the chapter goal). Looked at HH2 at 390.
 - Next (exact): GDIR change 8 (a twist every 3-5 lines), then batch 5 lines.
+- SW-GDIR-3 fixes: test 23 ok, 0 FAIL.
+- GDIR change 8 (something new) built: weather twists by place in a chapter (`twist()`): the 2nd line of every 4 has morning fog (the far yard and station hazy), the 4th a rain shower (falling streaks, a grey filter); never on a finale line. The intro says "Twist: morning fog!" / "Twist: a rain shower!" in the one goal line. Looked at S2 (fog) and S4 (rain) at 1366 and 390. Test running.
+- Next (exact): test; ask GDIR to re-score "new" and feel (SW-GDIR-4); then batch 5 lines (plan above).

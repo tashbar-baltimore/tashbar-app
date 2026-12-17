@@ -49,7 +49,7 @@
     var T = St.THREE, scene = St.scene, cam = St.camera, tall = innerWidth / innerHeight < 1;
     var m4 = new T.Matrix4(), q = new T.Quaternion(), e3 = new T.Euler(), v1 = new T.Vector3();
     var SW = new T.Vector3(0, 0, 0.6), IN0 = new T.Vector3(0, 0, 30), WAIT = new T.Vector3(0, 0, 2.2), Z0 = -3.4, STEP = 2.45, SLOTS = 7;
-    var anim = [], steam = [], pan = 0, panTo = 0, follow = null, camKick = 0, streakN = 0, talking = 0, hop = 0;
+    var anim = [], steam = [], rain = null, pan = 0, panTo = 0, follow = null, camKick = 0, streakN = 0, talking = 0, hop = 0;
     function tween(dur, fn, then) { anim.push({ t: 0, d: Math.max(0.01, reduce ? Math.min(dur, 0.25) : dur), fn: fn, then: then }); }
 
     /* the painted gold sky on the kit's dome (1.0: GAME-ART items 21-24) */
@@ -258,6 +258,15 @@
         addEventListener('pointerdown', end);
         tween(5.2, function (t) { if (fin) return; var e = ease(t); cam.position.lerpVectors(from, to, e); cam.lookAt(lk.lerpVectors(lf, lt, e)); }, end);
       },
+      /* something new (GDIR 8): weather on some lines: morning fog over the far yard, or a rain shower (the words stay on the card and the near cars) */
+      setWeather: function (w) {
+        if (scene.fog) { scene.fog.near = w === 'fog' ? 18 : 90; scene.fog.far = w === 'fog' ? 95 : 420; }
+        if (w === 'rain' && !rain) { var n = 1800, pos = new Float32Array(n * 6); for (var i = 0; i < n; i++) { var x = (Math.random() - 0.5) * 60, y = Math.random() * 20, z = -45 + Math.random() * 45;
+            pos.set([x, y, z, x + 0.06, y + 0.7, z], i * 6); }
+          var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3));
+          rain = new T.LineSegments(g, new T.LineBasicMaterial({ color: '#e4eef8', transparent: true, opacity: 0.55 })); scene.add(rain); }
+        if (rain) rain.visible = w === 'rain'; document.body.classList.toggle('sw-rain', w === 'rain');
+      },
       /* the finale of a chapter: the late Friday light turns gold as the last trains leave */
       setDusk: function (on) {
         api.setNight(false); document.body.classList.toggle('sw-dusk', !!on); if (!on) return; var d = api._day;
@@ -353,6 +362,7 @@
       if (follow) panTo = follow.position.x * 0.85;
       if (camKick > 0 || Math.abs(panTo - pan) > 0.001) { camKick = Math.max(0, camKick - dt); pan += (panTo - pan) * Math.min(1, dt * 6);
         cam.position.set(camBase.x + pan + Math.sin(time * 60) * camKick * 0.12, camBase.y, camBase.z); cam.lookAt(v1.set(look.x + pan, look.y, look.z)); }
+      if (rain && rain.visible && !reduce) { var rp = rain.geometry.attributes.position; for (var ri = 0; ri < rp.count; ri += 2) { var ry = rp.getY(ri) - dt * 24; if (ry < 0) ry += 20; rp.setY(ri, ry); rp.setY(ri + 1, ry + 0.7); } rp.needsUpdate = true; }
       lampMat.emissiveIntensity = 0.9 + (Math.sin(time * 2.4) * 0.5 + 0.5) * 0.6;
     });
     setTracks(['#2f6fd0', '#e0662f']);
@@ -418,15 +428,20 @@
     var l = B.level(lv), h = B.howTo(lv); R = null; armed = false; $('#card').hidden = true;
     if (W && W.setTracks) W.setTracks(colorsOf(lv));
     if (W && W.setNight) W.setNight(l.ch === 'q4');
+    if (W && W.setWeather) W.setWeather(twist(lv));
     var levs = B.PAIR[l.op] ? '' : '<div class="sw-tracks">' + B.tracks[l.op].map(function (t) { return '<span style="--c:' + (B.colors[t] || '#2f6fd0') + '">' + esc(B.label(t)) + '</span>'; }).join('') + '</div>';
     ui.innerHTML = '<div class="sw-panel sw-intro"><small>' + esc(chName(l.ch)) + '</small><h1>' + esc(l.name) + '</h1>' + (STORY[l.ch] ? bubble([STORY[l.ch]]) : '') + levs +
       '<ol class="sw-steps">' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
-      '<p class="sw-ex"><b>Example:</b> <q class="sw-exs">' + esc(h.exSent) + (/^(ask|cmd|kind4)$/.test(l.op) ? '<span class="sw-endbox" aria-label="end mark missing"></span>' : '') + '</q> ' + esc(h.exRest) + '</p>' + (boss(lv) || GOAL[l.ch] ? '<p class="sw-goal">' + (boss(lv) ? 'Chapter finale: more cars! ' : '') + esc(GOAL[l.ch] ? GOAL[l.ch].text : 'Fill every train.') + '</p>' : '')   /* one goal line (SW-GDIR-3) */ + go('Start the line') + '</div>';
+      '<p class="sw-ex"><b>Example:</b> <q class="sw-exs">' + esc(h.exSent) + (/^(ask|cmd|kind4)$/.test(l.op) ? '<span class="sw-endbox" aria-label="end mark missing"></span>' : '') + '</q> ' + esc(h.exRest) + '</p>' + (function () { var g = [boss(lv) ? 'Chapter finale: more cars!' : '', twist(lv) ? TWIST[twist(lv)] : '', GOAL[l.ch] ? GOAL[l.ch].text : ''].filter(Boolean).join(' '); return g ? '<p class="sw-goal">' + esc(g) + '</p>' : ''; })()   /* one goal line (SW-GDIR-3) */ + go('Start the line') + '</div>';
     speak((STORY[l.ch] ? STORY[l.ch] + ' ' : '') + l.name + '. ' + h.steps.join(' '));
     $('#go').onclick = function () { start(lv); };
   }
 
   /* the chapter finale (GDIR 2, the "boss"): the last line of every chapter has more cars, and the Express comes for its trains */
+  function twist(lv) {   /* GDIR 8: in a chapter, the 2nd line of every 4 has fog and the 4th rain (never on a finale line) */
+    var l = B.level(lv), ls = B.levels.filter(function (o) { return o.ch === l.ch; }), i = ls.map(function (o) { return o.id; }).indexOf(lv);
+    if (boss(lv) || i < 0) return ''; return i % 4 === 1 ? 'fog' : i % 4 === 3 ? 'rain' : ''; }
+  var TWIST = { fog: 'Twist: morning fog!', rain: 'Twist: a rain shower!' };
   function boss(lv) { var l = B.level(lv), ls = B.levels.filter(function (o) { return o.ch === l.ch; }); return ls.length > 1 && ls[ls.length - 1].id === lv; }
   function runOf(lv) { var l = B.level(lv), cut = !!B.PAIR[l.op] || B.tracks[l.op].length === 2; return cut ? (boss(lv) ? 20 : 15) : (boss(lv) ? 15 : RUN); }
   /* ---------- 4. a line: RUN cars, a little review from lines he passed, a miss comes back ---------- */
@@ -449,6 +464,7 @@
     var l = B.level(lv); if (!l) return map(); try { if (MUS.a) MUS.a.playbackRate = 1; } catch (e) {}
     if (W && W.setTracks) W.setTracks(colorsOf(lv));
     if (W && W.setNight) W.setNight(l.ch === 'q4');
+    if (W && W.setWeather) W.setWeather(twist(lv));
     S.slots = runOf(lv);   /* a cut line fills 15 cars, 5 at a time; a chapter finale has more */
     if (boss(lv)) setTimeout(function () { if (!R || R.lv !== lv) return; if (W && W.express) W.express(); S.banner('<b>Chapter finale!</b> The Express is coming.'); }, 1500);
     S.filled = 0; S.fresh = false;   /* a new line: the cars on the trains start again (the money and the best streak go on) */
