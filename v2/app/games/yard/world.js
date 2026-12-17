@@ -8,7 +8,7 @@
    /pics/game-tex-planks.webp /pics/game-tex-meadow.webp /pics/game-tex-rope.webp /pics/game-tex-gravel.webp /pics/game-tex-granite.webp
    /pics/game-tex-bark.webp /pics/game-tex-brass.webp
    /pics/game-tex-dressed-stone.webp /pics/game-e5-reb-avraham.webp /pics/game-e5-workers.webp /pics/game-e5-family.webp /pics/game-e5-mule.webp /pics/game-far-goldencity-1.webp /pics/game-e5-title.webp
-   /pics/dash-w1-far-1.webp /pics/dash-w1-far-2.webp /models/game-pine-2.glb /models/game-peak-2.glb /pics/game-tree-cypress-1.webp /pics/game-tree-cypress-2.webp /pics/game-tree-olive.webp /pics/dash-act-yehuda-1.webp /pics/dash-act-yehuda-3.webp /pics/dash-act-yehuda-4.webp /models/game-boy.glb /models/game-guide.glb /models/game-lantern-2.glb */
+   /pics/dash-w1-far-1.webp /pics/dash-w1-far-2.webp /models/game-pine-2.glb /models/game-peak-2.glb /pics/game-wheel-wagon.webp /pics/game-tree-cypress-1.webp /pics/game-tree-cypress-2.webp /pics/game-tree-olive.webp /pics/dash-act-yehuda-1.webp /pics/dash-act-yehuda-3.webp /pics/dash-act-yehuda-4.webp /models/game-boy.glb /models/game-guide.glb /models/game-lantern-2.glb */
 if (document.fonts && document.fonts.load) document.fonts.load('900 40px Andika');   /* rule 13 (FIX2): the words on the boards use Andika, the round a and g; load its bold face before the first board */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
@@ -136,8 +136,12 @@ export async function createYard(canvas) {
   const crane = new THREE.Group(); crane.position.set(-6.2, 0, -4.6); scene.add(crane);
   const mast = box(0.45, 9, 0.45, plank); mast.position.y = 4.5; crane.add(mast);
   [-1, 1].forEach(s => { const st = box(0.22, 5, 0.22, plank); st.position.set(s * 0.9, 2.2, 0); st.rotation.z = s * 0.35; crane.add(st); });
-  const wheel = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.13, 10, 28), plank); wheel.position.set(0, 1.5, 0.9); wheel.castShadow = true; crane.add(wheel);
-  for (let i = 0; i < 8; i++) { const sp = box(0.08, 2.7, 0.08, plank); sp.position.copy(wheel.position); sp.rotation.z = i * Math.PI / 8; crane.add(sp); }
+  /* the treadwheel: the painted spoked wheel (game-wheel-wagon) on both faces of a wide drum; it turns while the crane hoists */
+  const twPic = TL.load('/pics/game-wheel-wagon.webp'); twPic.colorSpace = THREE.SRGBColorSpace;
+  const twFace = new THREE.MeshStandardMaterial({ map: twPic, emissiveMap: twPic, emissive: 0x806040, transparent: true, alphaTest: 0.4, roughness: 0.85, side: THREE.DoubleSide });
+  const wheel = new THREE.Group(); wheel.position.set(0, 1.5, 0.9); crane.add(wheel);
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 0.8, 28, 1, true), plank); drum.rotation.x = Math.PI / 2; drum.castShadow = true; wheel.add(drum);
+  [-0.4, 0.4].forEach(z => { const f = new THREE.Mesh(new THREE.CircleGeometry(1.4, 32), twFace); f.position.z = z; wheel.add(f); });
   const slew = new THREE.Group(); slew.position.y = 8.8; crane.add(slew);
   const boom = box(9.5, 0.35, 0.35, plank); boom.position.x = 3.7; slew.add(boom);
   const ropeM = new THREE.MeshStandardMaterial({ map: tex('rope', 1, 6), roughness: 1 });
@@ -244,13 +248,16 @@ export async function createYard(canvas) {
   }
 
   /* ---------- the wagons ---------- */
+  /* RULES 17: the wagon wheels show a real spoked wooden wheel (Pixabay, game-wheel-wagon) on both faces, see-through between the spokes; the tread stays iron */
+  const wheelPic = TL.load('/pics/game-wheel-wagon.webp'); wheelPic.colorSpace = THREE.SRGBColorSpace;
+  const wheelFace = new THREE.MeshStandardMaterial({ map: wheelPic, emissiveMap: wheelPic, emissive: 0x806040, transparent: true, alphaTest: 0.4, roughness: 0.85, side: THREE.DoubleSide });
   const wheelM = mat('planks', 1, 1), ironM = new THREE.MeshStandardMaterial({ color: 0x3a3530, roughness: 0.6, metalness: 0.5 });
   function makeWagon(len) {
     const w = new THREE.Group(), bedL = len || 4.6;
     const bed = box(bedL, 0.18, 1.5, plank); bed.position.y = 0.75; w.add(bed);
     [-1, 1].forEach(s => { const side = box(bedL, 0.32, 0.08, plank); side.position.set(0, 0.98, s * 0.73); w.add(side); });
     [-1, 1].forEach(s => { const end = box(0.08, 0.32, 1.5, plank); end.position.set(s * bedL / 2, 0.98, 0); w.add(end); });
-    [[-bedL / 2 + 0.6, 1], [-bedL / 2 + 0.6, -1], [bedL / 2 - 0.6, 1], [bedL / 2 - 0.6, -1]].forEach(p => { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.12, 20), wheelM); wh.rotation.x = Math.PI / 2; wh.position.set(p[0], 0.5, p[1] * 0.85); wh.castShadow = true; w.add(wh);
+    [[-bedL / 2 + 0.6, 1], [-bedL / 2 + 0.6, -1], [bedL / 2 - 0.6, 1], [bedL / 2 - 0.6, -1]].forEach(p => { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.12, 20, 1, true), ironM); const face = new THREE.Mesh(new THREE.CircleGeometry(0.5, 28), wheelFace); face.rotation.x = -Math.PI / 2; face.position.y = 0.062; wh.add(face); const back = face.clone(); back.position.y = -0.062; back.rotation.x = Math.PI / 2; wh.add(back); wh.rotation.x = Math.PI / 2; wh.position.set(p[0], 0.5, p[1] * 0.85); wh.castShadow = true; w.add(wh);
       const rim = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.04, 6, 20), ironM); rim.position.copy(wh.position); w.add(rim); w.userData.wheels = (w.userData.wheels || []).concat([wh, rim]); });
     const shaft = box(1.6, 0.08, 0.08, plank); shaft.position.set(-bedL / 2 - 0.8, 0.8, 0); w.add(shaft);
     const cargo = new THREE.Group(); cargo.position.set(-bedL / 2 + 0.25, 0.84, 0); w.add(cargo); w.userData.cargo = cargo; w.userData.len = bedL;
