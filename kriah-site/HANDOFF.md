@@ -155,10 +155,12 @@ alone and it tells him if he was right.
   that is not solid yet (at most 2) above the word, with one more first step ("Show the picture and say its line together").
   Two pictures now sit side by side on a laptop too (before, they stacked and pushed the steps off the screen; this also helps
   the look-alike screen). Check: `node kriah-site/tests/play-fixpeg.js [pictures]`.
-- **Catch takes turns through his top 3 mix-ups** (branch `claude/kriyah-practice-mixups`), letters and nekudos, two rounds each
+- **Rule card in Fix it now** (branch `claude/kriyah-practice-rule`, #1505): a slip on a word of a reading-rule step
+  (quiet Sheva, Vav, helper Yud, ...) shows "The rule: ..." as the grown-up's first step. Check: play-fixpeg.js (third case).
+- **Catch takes turns through his top 3 mix-ups** (#1506, live), letters and nekudos, two rounds each
   (each look-alike once as the one to catch). Check: `node kriah-site/tests/play-catch.js`.
-- **NEXT:** more look-alike drills for the pairs children mix up most (Catch the letter uses only the top pair; add nekudah pairs,
-  and a "which one is it?" round from his own mix-ups); then the solo warm-ups that need no recordings. Hear-it-tap-it waits on the
+- Also built: Catch uses nekudah pairs (#1498, live); Which picture? asks nekudos (#1500); GitHub plays every Kriyah screen (#1503, live).
+- **NEXT:** once #1500 is live, Which picture? starts with the letters and nekudos he mixes up; then the solo warm-ups that need no recordings. Hear-it-tap-it waits on the
   rebbe's recordings.
 
 ## Seat CHUMASH (session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
@@ -169,8 +171,14 @@ alone and it tells him if he was right.
 - Step 2 built (branch `claude/kriyah-chumash-pasuk`, on top of step 1): `pasuk` "Whole pesukim", Bereishis 1:1-5 as printed (בֹקֶר and
   תְהוֹם with no dot, pausal הַמָּיִם, לָיְלָה). The grown-up's line gives the pasuk's name and its sounds. Screens treat a pasuk like a
   siddur line (`LINEY` in app.js: line size, marked by mistakes, line steps in Fix it now).
-- NEXT: more of the first parsha (Bereishis 1:6-13 words and pesukim) as step 3; then the chumash steps join the top rank
-  (app.js RANKS: "reads the siddur and the chumash smoothly") and one chumash word joins the checkup's last reading section.
+- Step 2b (branch `claude/kriyah-chumash-rank`, on top of step 2): the top rank is now "reads the siddur and the chumash smoothly"
+  (Prince needs phrase, line, cword, pasuk); the checkup's last reading section has 2 chumash words and the first pasuk.
+- Step 3 (branch `claude/kriyah-chumash-day2`, on top of 2b): Bereishis 1:6-8, 8 more Chumash words and 3 more pesukim (pausal
+  הַמָּיִם in 1:6, שָׁמָיִם in 1:8; כֵן with no dot after וַיְהִי־).
+- Step 4 (branch `claude/kriyah-chumash-day3`, on top of step 3): Bereishis 1:9-10 and 1:13, 7 more words (33) and 3 more pesukim (11).
+  1:11-12 WAIT: in עֹשֶׂה פְּרִי (1:11) and עֹשֶׂה־פְּרִי (1:12), does the פ keep its dot after a word ending in ה? Check against a printed
+  chumash (or the rebbe) before adding them; never guess a dot.
+- NEXT: Bereishis 1:14-19 (the fourth day) only where every mark is certain; otherwise the next seat in order (PRACTICE).
 
 ## Checks
 ```
@@ -206,3 +214,11 @@ cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --pro
 - **A whole siddur page:** book 15, Shema: Veahavta (the first paragraph, 10 lines, kodesh). The analyzer learned a Yud before וּ
   (וְהָיוּ) and an Alef before וֹ (לְאוֹת); two Shevas in a row ask for the top step. 15 books, 314 words.
 - **NEXT:** pictures beside the early books' words when FRONT's KRIAH-WORDS-1 pictures arrive (waits on the pictures).
+
+## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
+- Findings, fixes and rebbe questions: `docs/kriah/CHECK.md`.
+- Done: round 1, every item in `brain.js` and every memory-picture line (4 made-up words replaced, the Vov+Cholam beat out,
+  6 grown-up rule texts made true, one phrase hint). Branch `claude/kriyah-check-brain`.
+- Build the word fixed in PR #1492 (one tile per beat piece; no impossible decoys).
+- Screens checked (CHECK.md round 2); Fix it now for one beat fixed in PR #1493.
+- NEXT: check each new piece other seats publish (FRONT's gate/world/course when it reaches main; LIB, CHUMASH, PRACTICE pull requests) the day it lands; meanwhile take the next open seat (LIB).
