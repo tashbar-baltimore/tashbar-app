@@ -17,7 +17,7 @@ var WR = 'Which one is right?';
 var BA = 'Build it. Use the short way.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g4-39', code: 'MECH.L04.05',
+  id: 'gr-g4-39', shufPicks: true, code: 'MECH.L04.05',
   skill: 'I can write short forms: Mr., Dr., Jan.',
   builds: 'Level 4, Lesson 38: titles',
   game: { game: 'switch-yard', skill: 'MECH.L04.05' },

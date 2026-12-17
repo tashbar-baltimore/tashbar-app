@@ -5,7 +5,7 @@
 (function () {
   var R = PV.rnd, F = PV.fmt, B = G4.big;
   var PIC = { scene: '/pics/core-math-ops0502-today.webp', alt: 'A grandfather puts rugelach from a tray into small boxes for his grandsons', plate: '/pics/g2m-rugelach-plate.webp', plateAlt: 'A plate of rugelach',
-    chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+    chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
   var ld = function (a, b, say) { var q = Math.floor(a / b), r = a % b; return { kind: 'ldiv', a: a, b: b, n: q, r: r, say: say || 'Divide ' + F(a) + ' ÷ ' + b + '.', short: F(a) + ' ÷ ' + b,
     why: F(a) + ' ÷ ' + b + ' = <b>' + F(q) + (r ? ' R ' + r : '') + '</b>. Check: ' + b + ' × ' + F(q) + (r ? ' + ' + r : '') + ' = ' + F(a) + '.' }; };
@@ -75,8 +75,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['9 is less than 32. Use 92.', false]; var it = ld(928, 32); it.pay = '29!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Check: answer × 15.', true];
     PV.ask(sc, { kind: 'who', say: 'What is 1,560 ÷ 15? Who\'s right?', show: B('1,560 ÷ 15'),
-      opts: [{ name: 'Dovid', say: '14', pic: PIC.dovid }, { name: 'Chaim', say: '104', pic: PIC.chaim }], right: 1,
-      why: '15 ÷ 15 = 1. 6 ÷ 15: none, write 0. 60 ÷ 15 = 4. <b>104</b>. Check: 104 × 15 = 1,560.', pay: 'Chaim kept the 0!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '104: 6 is too small, so write 0.', pic: PIC.dovid }, { name: 'Chaim', say: '14: 15 into 15, then into 60.', pic: PIC.chaim }, { name: 'Eli', say: '140: 1, then 4, then a 0.', pic: PIC.eli }], right: 0,
+      why: '15 ÷ 15 = 1. 6 ÷ 15: none, write 0. 60 ÷ 15 = 4. <b>104</b>. Check: 104 × 15 = 1,560. The 0 goes where 6 was too small.', pay: 'Dovid kept the 0!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['How many 18s fit in 135?', true]; PV.ask(sc, ld(1350, 18), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Multiply to check.', true]; PV.ask(sc, I.chk(), 'learn', PV.go); } });

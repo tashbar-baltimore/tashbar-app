@@ -18,7 +18,7 @@ var PER = 'Fix it with a period and capital.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var YNP = function (show, right, why) { return P(RO, '<b>' + show + '</b>', ['A run-on', 'A fragment', 'Written right'], right === 'f' ? 1 : right ? 2 : 0, why, { keep: true }); };
 GRU({
-  id: 'gr-g4-6', code: 'GRAM.L04.06',
+  id: 'gr-g4-6', shufPicks: true, code: 'GRAM.L04.06',
   skill: 'I can find a run-on sentence and fix it.',
   builds: 'Level 4, Lesson 4: compound sentences',
   game: { game: 'switch-yard', skill: 'GRAM.L04.06' },
@@ -72,7 +72,7 @@ GRU({
     P(FIX, '<b>Captain Turner called we answered.</b>', ['Captain Turner called. we answered.', 'Captain Turner called. We answered.', 'Captain Turner called, we answered.'], 1, 'A period, and the next sentence starts with a capital: <b>We</b>.'),
     P(JW, '<b>We can stay up ___ we can go to bed.</b>', ['but', 'or', 'because'], 1, 'A choice: stay up, or go to bed. Use <b>, or</b>.'),
     P(JW, '<b>The light was far away ___ Dovid saw it.</b>', ['but', 'or', 'so'], 0, 'Far away, yet he saw it: something surprising. Use <b>, but</b>.'),
-    W('Who fixed it right?', '<b>Binyamin rang the bell the boat turned.</b>', ['Dovid', 'Binyamin rang the bell, the boat turned.'], ['Avrumi', 'Binyamin rang the bell. The boat turned.'], 1, 'A comma alone is not enough. Avrumi used a period and a capital.', { c: ['Yehuda', 'Binyamin rang. The bell the boat turned.'] })
+    W('Who fixed it right?', '<b>Binyamin rang the bell the boat turned.</b>', ['Avrumi', 'Binyamin rang the bell, the boat turned.'], ['Dovid', 'Binyamin rang the bell. The boat turned.'], 1, 'A comma alone is not enough. Dovid used a period and a capital.', { c: ['Yehuda', 'Binyamin rang. The bell the boat turned.'] })
   ],
   L3: [
     B('The waves were high. We stayed below.', PER, 'A period after <b>high</b>. <b>We</b> starts the next sentence.', ['we'], { show: S('The waves were high we stayed below.') }),

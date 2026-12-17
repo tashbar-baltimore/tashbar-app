@@ -4,7 +4,7 @@
    Big moment: three weeks on the fund board: how much is still needed. Shared pieces: g4.js. */
 (function () {
   var R = PV.rnd, F = PV.fmt, B = G4.big;
-  var PIC = { scene: '/pics/core-math-pv0501-today.webp', alt: 'Two boys look up at a tall fundraising board shaped like a thermometer outside a shul being built', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-pv0501-today.webp', alt: 'Two boys look up at a tall fundraising board shaped like a thermometer outside a shul being built', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var zeroTop = function () { for (;;) { var k = R(5, 6), s = String(R(1, 9)); for (var i = 1; i < k; i++) s += (i < k - 1 && R(0, 2)) ? '0' : String(R(0, 9)); var a = +s; if ((s.match(/0/g) || []).length < 2 || s[k - 2] !== '0' || a % 10 === 9) continue;
       var b = R(Math.floor(a / 10), a - 1); if (b % 10 > a % 10) return [a, b]; } };
   var plain = function () { for (;;) { var a = R(20000, 999999), b = R(10000, a - 1000); var t = 0, x = a, y = b; while (y) { if (x % 10 < y % 10) t++; x = Math.floor(x / 10); y = Math.floor(y / 10); } if (t >= 2) return [a, b]; } };
@@ -58,8 +58,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Ones: 2 is less than 6. Tap Trade. It goes left past the zeros.', false]; var it = I.sub([50002, 18456]); it.pay = '31,546!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['What happens to each 0?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 3,000 − 1? Who\'s right?', show: B('3,000 − 1'),
-      opts: [{ name: 'Dovid', say: '2,000. The 3 becomes a 2.', pic: PIC.dovid }, { name: 'Chaim', say: '2,999. Each 0 becomes 9.', pic: PIC.chaim }], right: 1,
-      why: 'Trade across the zeros: 2 9 9 10. Then 10 − 1 = 9: <b>2,999</b>.', pay: 'Chaim turned the zeros into 9s!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '2,000. The 3 becomes a 2.', pic: PIC.dovid }, { name: 'Chaim', say: '2,099. Two 0s become 9.', pic: PIC.chaim }, { name: 'Eli', say: '2,999. Each 0 becomes 9.', pic: PIC.eli }], right: 2,
+      why: 'Trade across the zeros: 2 9 9 10. Then 10 − 1 = 9: <b>2,999</b>. Every 0 becomes 9, not only two.', pay: 'Eli turned the zeros into 9s!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the first digit that is not 0.', true]; PV.ask(sc, I.nines(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Answer + the number taken away.', true]; PV.ask(sc, I.back(), 'learn', PV.go); } });

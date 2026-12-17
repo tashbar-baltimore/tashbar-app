@@ -16,7 +16,7 @@ var TW = 'Tap every verb that is wrong.';
 var PB = 'Build it. Use the past verb.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g4-18', code: 'GRAM.L04.17',
+  id: 'gr-g4-18', shufPicks: true, code: 'GRAM.L04.17',
   skill: 'I can use past verbs that change.',
   builds: 'Level 4, Lesson 13: past, present and future',
   game: { game: 'switch-yard', skill: 'GRAM.L04.17' },
@@ -96,7 +96,7 @@ GRU({
     T('Cody catched a fish and bringed it home.', ['catched', 'bringed'], TW, 'They change: <b>caught</b> and <b>brought</b>.'),
     F(CHG, ['run', 'help', 'swim', 'open', 'take'], ['run', 'swim', 'take'], 'They change: <b>ran, swam, took</b>. Help and open just add -ed.'),
     B('Reb Shimon told the boys a story.', PB, 'Tell changes: <b>told</b>.', ['telled', 'tells'], { show: S('(last night) Reb Shimon ___ the boys a story. (tell)') }),
-    W('Who is right?', '<b>Yesterday, Nosson ___ about the light.</b> (think)', ['Avrumi', 'thinked'], ['Binyamin', 'thought'], 1, 'Think changes: <b>thought</b>.', { c: ['Dovid', 'thinks'] }),
+    W('Who is right?', '<b>Yesterday, Nosson ___ about the light.</b> (think)', ['Binyamin', 'thinked'], ['Avrumi', 'thought'], 1, 'Think changes: <b>thought</b>.', { c: ['Dovid', 'thinks'] }),
     P(PAST, '<b>Last night, we ___ fish.</b> (eat)', ['ate', 'eated', 'eatted'], 0, 'Eat changes: <b>ate</b>.'),
     T('We sanged and runned to the bell.', ['sanged', 'runned'], TW, 'They change: <b>sang</b> and <b>ran</b>.'),
     P(PAST, '<b>Last week, the crew ___ a big net.</b> (bring)', ['brang', 'bringed', 'brought'], 2, 'Bring changes: <b>brought</b>.'),

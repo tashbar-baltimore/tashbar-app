@@ -4,7 +4,7 @@
    Big moment: count three sections of the crowd from their tickets on the discs. Shared pieces: g4.js. */
 (function () {
   var R = PV.rnd, F = PV.fmt, B = G4.big;
-  var PIC = { scene: '/pics/core-math-pv0502-today.webp', alt: 'Two boys look out from a balcony at a huge crowd filling a stadium for a siyum', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-pv0502-today.webp', alt: 'Two boys look out from a balcony at a huge crowd filling a stadium for a siyum', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var PL = PV.PLACES7.slice(1);
   var num = function (k, z) { k = k || R(5, 6); var s = String(R(1, 9)); for (var i = 1; i < k; i++) s += R(0, 9); if (z) { var a = s.split(''); a[R(1, k - 1)] = '0'; a[R(1, k - 1)] = '0'; s = a.join(''); } return +s; };
   var parts = function (n) { var s = String(n); return s.split('').map(function (d, i) { return +d * Math.pow(10, s.length - 1 - i); }).filter(function (x) { return x; }); };
@@ -59,8 +59,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['3 ten thousands, 4 thousands, 2 hundreds, 5 ones.', false]; var it = I.discs(34205); it.pay = '34,205!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Read the group left of the comma.', true];
     PV.ask(sc, { kind: 'who', say: 'How do we read 305,060? Who\'s right?', show: B('305,060'),
-      opts: [{ name: 'Dovid', say: 'Thirty-five thousand sixty', pic: PIC.dovid }, { name: 'Chaim', say: 'Three hundred five thousand, sixty', pic: PIC.chaim }], right: 1,
-      why: 'The left group is 305: <b>three hundred five thousand</b>, then sixty.', pay: 'Chaim read the whole group!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: 'Three hundred five thousand, sixty', pic: PIC.dovid }, { name: 'Chaim', say: 'Thirty-five thousand sixty', pic: PIC.chaim }, { name: 'Eli', say: 'Three hundred five thousand, six hundred', pic: PIC.eli }], right: 0,
+      why: 'The left group is 305: <b>three hundred five thousand</b>, then sixty. The 6 is in the tens: sixty, not six hundred.', pay: 'Dovid read the whole group!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['After the comma: always 3 digits.', true]; PV.ask(sc, I.words(470008), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Name each place from the right: ones, tens, hundreds ...', true]; PV.ask(sc, I.worth(), 'learn', PV.go); } });

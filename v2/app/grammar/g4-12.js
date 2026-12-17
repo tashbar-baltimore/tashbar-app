@@ -17,7 +17,7 @@ var B3 = ['Action you can see', 'Action inside', 'Not a verb'];
 var STRONG = 'Build it with a stronger verb.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g4-12', code: 'GRAM.L04.11',
+  id: 'gr-g4-12', shufPicks: true, code: 'GRAM.L04.11',
   skill: 'I can find action verbs, even ones you cannot see.',
   builds: 'Level 4, Lesson 2: subjects and predicates',
   game: { game: 'switch-yard', skill: 'GRAM.L04.11' },

@@ -5,7 +5,7 @@
 (function () {
   var R = PV.rnd, F = PV.fmt, B = G4.big;
   var PIC = { scene: '/pics/core-math-ops0505-today.webp', alt: 'A rebbe with a clipboard watches boys climb into vans, two boys waving from the last van', crowd: '/pics/core-math-num0501-today.webp', crowdAlt: 'Boys set up folding chairs in equal rows in a simcha hall',
-    chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+    chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
   var ld = function (a, b, say) { var q = Math.floor(a / b), r = a % b; return { kind: 'ldiv', a: a, b: b, n: q, r: r, say: say || 'Divide ' + F(a) + ' ÷ ' + b + '.', short: F(a) + ' ÷ ' + b,
     why: F(a) + ' ÷ ' + b + ' = <b>' + F(q) + (r ? ' R ' + r : '') + '</b>. Check: ' + b + ' × ' + q + (r ? ' + ' + r : '') + ' = ' + F(a) + '.' }; };
@@ -70,8 +70,8 @@
     var it = { kind: 'pad', n: 50, max: 5, say: 'What is 3,500 ÷ 70?', show: Q('3,500 ÷ 70 = ?'), why: '350 ÷ 7 = <b>50</b>. Check: 70 × 50 = 3,500.', pay: '50!' }; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Try 32 × 5. Is it too big?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 158 ÷ 32? Who\'s right?', show: B('158 ÷ 32'),
-      opts: [{ name: 'Dovid', say: '5', pic: PIC.dovid }, { name: 'Chaim', say: '4 R 30', pic: PIC.chaim }], right: 1,
-      why: '32 × 5 = 160, more than 158: too big. 32 × 4 = 128. 30 left: <b>4 R 30</b>.', pay: 'Chaim checked!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '5: 30 goes into 150 five times.', pic: PIC.dovid }, { name: 'Chaim', say: '4 R 20: 158 − 128 = 20.', pic: PIC.chaim }, { name: 'Eli', say: '4 R 30: 32 × 4 = 128.', pic: PIC.eli }], right: 2,
+      why: '32 × 5 = 160, more than 158: too big. 32 × 4 = 128. 158 − 128 = 30: <b>4 R 30</b>. Chaim took away wrong.', pay: 'Eli checked!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round 41 to 40. 28 ÷ 4?', true]; PV.ask(sc, ld(287, 41), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times the guess. Too big? Too small?', true]; PV.ask(sc, I.off(), 'learn', PV.go); } });

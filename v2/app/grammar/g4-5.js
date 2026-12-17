@@ -15,7 +15,7 @@ var CC = 'What kind of sentence is it?', CX = ['simple', 'compound', 'complex'];
 var PART = 'Tap the part that cannot stand alone.';
 var ALONE = ['A sentence', 'Cannot stand alone'];
 GRU({
-  id: 'gr-g4-5', code: 'GRAM.L04.05',
+  id: 'gr-g4-5', shufPicks: true, code: 'GRAM.L04.05',
   skill: 'I can write complex sentences with because, when, if and until.',
   builds: 'Level 4, Lesson 4: compound sentences',
   game: { game: 'switch-yard', skill: 'GRAM.L04.05' },

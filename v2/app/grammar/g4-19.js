@@ -18,7 +18,7 @@ var FITM = 'Which helper fits?';
 var MB = 'Build it. Helper first, then the verb.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g4-19', code: 'GRAM.L04.18',
+  id: 'gr-g4-19', shufPicks: true, code: 'GRAM.L04.18',
   skill: 'I can use can, may and must.',
   builds: 'Level 4, Lesson 15: main and helping verbs',
   game: { game: 'switch-yard', skill: 'GRAM.L04.18' },

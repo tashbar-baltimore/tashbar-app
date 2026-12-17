@@ -4,7 +4,7 @@
    Big moment: five kugel orders, each a bar model he reads, picks the sign for and works out. Part two: The Sky Bridges, level TA. Shared pieces: g4.js. */
 (function () {
   var R = PV.rnd, B = G4.big;
-  var PIC = { scene: '/pics/core-math-ops0504-today.webp', alt: 'Boys compare one kugel pan on one side with a row of kugel pans on the other', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-ops0504-today.webp', alt: 'Boys compare one kugel pan on one side with a row of kugel pans on the other', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
   var NM = [['Eli', 'Avi'], ['Shloimy', 'Mendy'], ['Yossi', 'Baruch'], ['Dovi', 'Akiva'], ['Zevi', 'Hillel']];
   var rep = function (v, k) { var a = []; for (var i = 0; i < k; i++) a.push(v); return a; };
@@ -69,8 +69,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['5 same boxes of 7. Which sign?', false]; var it = I.big(5, 7, ['Shloimy', 'Mendy']); it.pay = '35!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Times as many: how many boxes?', true];
     PV.ask(sc, { kind: 'who', say: 'Zevi has 5. Hillel has 4 times as many. Who\'s right?', show: B('4 times as many as 5'),
-      opts: [{ name: 'Dovid', say: '4 × 5 = 20', pic: PIC.dovid }, { name: 'Chaim', say: '5 + 4 = 9', pic: PIC.chaim }], right: 0,
-      why: '4 times as many is 4 boxes of 5: 4 × 5 = <b>20</b>. 5 + 4 is "4 more".', pay: 'Dovid made 4 boxes!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '4 × 5 = 20: four 5s', pic: PIC.dovid }, { name: 'Chaim', say: '5 + 4 = 9', pic: PIC.chaim }, { name: 'Eli', say: '4 + 4 + 4 + 4 = 16', pic: PIC.eli }], right: 0,
+      why: '4 times as many is 4 boxes of 5: 4 × 5 = <b>20</b>. 5 + 4 is "4 more". Eli made groups of 4, not of 5.', pay: 'Dovid made 4 boxes!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['24 in 3 same boxes. One box is?', true]; PV.ask(sc, I.small(3, 8, ['Zevi', 'Hillel']), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['How many 6s make 42?', true];
