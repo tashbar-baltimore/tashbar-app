@@ -24,7 +24,7 @@ GRU({
   ],
   teach: [
     { label: 'no -ed', title: 'Some verbs <em>change</em>.', text: 'Yesterday the boys ran to the bell.',
-      steps: [['When? <b>Yesterday</b>. Before.', [0], 'hC'], ['Run does not add -ed. It changes: <b>ran</b>.', [3], 'hD']],
+      steps: [['When? <b>Yesterday</b>. Before.', [0], 'hA'], ['Run does not add -ed. It changes: <b>ran</b>.', [3], 'hD']],
       end: 'Never runned. Run changes to ran.' },
     { label: 'went and saw', title: 'See: <em>saw</em>. Go: <em>went</em>.', text: 'Eli saw Pita and went to Zeidy.',
       steps: [['See changes to <b>saw</b>.', [1], 'hA'], ['Go changes to <b>went</b>.', [4], 'hB']],
@@ -64,7 +64,7 @@ GRU({
     GR.spell('went', 'Spell the past verb.', 'Yesterday Eli ___ to Zeidy.', 'Go changes to <b>went</b>.'),
     GR.spell('saw', 'Spell the past verb.', 'Yesterday Shmuli ___ the bell.', 'See changes to <b>saw</b>.')
   ],
-  big: { label: 'Fix Eli\'s bell story', pic: '/pics/g1-ding-p7.webp', alt: 'Eli points and laughs as Pita pulls the bell rope with his teeth, making the bell ring',
+  big: { label: 'Fix Eli\'s bell story', pic: '/pics/g1-ding-p7.webp', alt: 'Eli points and laughs as Pita pulls the bell rope with its teeth, making the bell ring',
     lines: ['<b>Eli\'s bell story:</b>', 'Yesterday we runned to the bell. We seed no one. I goed to Zeidy. Then Pita comed and rang it!'],
     steps: [
       T('Yesterday we runned to the bell. We seed no one. I goed to Zeidy. Then Pita comed and rang it!', ['runned', 'seed', 'goed', 'comed'], 'Four verbs are wrong. Tap them.', 'These verbs change. Fix: <b>ran, saw, went, came</b>. Rang is right!', { pay: 'You found all four!' }),

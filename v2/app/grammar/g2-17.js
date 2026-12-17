@@ -23,13 +23,13 @@ GRU({
   ],
   teach: [
     { label: 'not yet', title: 'Not yet? Use <em>will</em>.', text: 'Tomorrow Eli will read to Hop.',
-      steps: [['When? <b>Tomorrow</b>. Not yet.', [0], 'hC'], ['The word <b>will</b> tells: not yet.', [2], 'hB'], ['The action word: <b>read</b>.', [3], 'hD']],
+      steps: [['When? <b>Tomorrow</b>. Not yet.', [0], 'hA'], ['The word <b>will</b> tells: not yet.', [2], 'hB'], ['The action word: <b>read</b>.', [3], 'hD']],
       end: 'Will + an action word: it has not happened yet.' },
     { label: 'no -s', title: 'After <em>will</em>: no -s.', text: 'Shmuli will help, and Eli will read.',
       steps: [['<b>Will help</b>, not will helps.', [1, 2], 'hA'], ['<b>Will read</b>, not will reads.', [6, 7], 'hD'], ['After will, the action word has no -s, no -ed.', [2, 7], 'hB']],
       end: 'Will read. Will help. Will jump. Never will reads.' },
     { label: 'three times', title: 'Before, now, <em>not yet</em>.', text: 'Yesterday Eli looked. Now he reads. Tomorrow he will read.',
-      steps: [['Before: <b>looked</b>, with -ed.', [0, 2], 'hC'], ['Now: <b>reads</b>, with -s.', [4, 6], 'hA'], ['Not yet: <b>will read</b>.', [8, 10, 11], 'hD']],
+      steps: [['Before: <b>looked</b>, with -ed.', [0, 2], 'hB'], ['Now: <b>reads</b>, with -s.', [4, 6], 'hA'], ['Not yet: <b>will read</b>.', [8, 10, 11], 'hD']],
       end: 'Will is one way to tell what has not happened yet.' }
   ],
   we: [
@@ -50,7 +50,7 @@ GRU({
   L2: [
     F('Tap every verb that fits.', ['will open', 'opens', 'opened', 'will hold', 'holds', 'held'], ['will open', 'will hold'], 'Tomorrow is not yet: <b>will open, will hold</b>.', { show: S('Tomorrow Abba ___ the book.') }),
     F('Tap every verb that fits.', ['will get', 'gets', 'got', 'will pick', 'picks', 'picked'], ['will get', 'will pick'], 'Next week is not yet: <b>will get, will pick</b>.', { show: S('Next week the boys ___ a new book.') }),
-    F('Tap every verb that fits.', ['talked', 'will talk', 'talks', 'looked', 'will look', 'looks'], ['talked', 'looked'], 'Last night already happened: <b>talked, looked</b>.', { show: S('Last night Eli ___ at Hop.') }),
+    F('Tap every verb that fits.', ['smiled', 'will smile', 'smiles', 'looked', 'will look', 'looks'], ['smiled', 'looked'], 'Last night already happened: <b>smiled, looked</b>.', { show: S('Last night Eli ___ at Hop.') }),
     P('Which one has not happened yet?', '', ['Eli thanks Shmuli.', 'Eli thanked Shmuli.', 'Eli will thank Shmuli.'], 2, '<b>Will thank</b>: it has not happened yet.'),
     P('Which is right?', 'Tomorrow Hop ___ on the bed.', ['will jumps', 'will jump', 'will jumped'], 1, 'After will, no -s, no -ed: <b>will jump</b>.'),
     F('Tap every verb that fits.', ['holds', 'will hold', 'held', 'opens', 'opened', 'will open'], ['holds', 'opens'], 'Now: one boy, so -s. <b>holds, opens</b>.', { show: S('Now Eli ___ the book.') })

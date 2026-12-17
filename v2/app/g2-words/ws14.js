@@ -240,6 +240,7 @@ WSU({
 "say": "ponee"
 }
 ],
+"c": "ponie",
 "right": 0,
 "why": "Long e at the end of a two-part word is often <b>y</b>. <b>pony</b>.",
 "pay": "Dovid used y at the end!",
