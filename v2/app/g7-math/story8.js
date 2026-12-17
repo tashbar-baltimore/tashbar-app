@@ -95,7 +95,7 @@
       ['The sea is zero.', 'Yerushalayim is 750 m above the sea.', 'The Kinneret is 210 m below the sea.', 'The Yam HaMelach is even lower.'], 'Above the sea is plus. Below the sea is minus.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: the change', run: function (sc) {
-    G4.worked(sc, 'The change is <em>end − start</em>.', steps(['750 m to −430 m', '−430 − 750', '= −1,180', 'down 1,180 m']),
+    G4.worked(sc, 'The change is <em>end − start</em>.', steps(['750 m to −430 m', '−430 − 750', '= −1,180', 'Down 1,180 m']),
       ['The bus starts at 750 m. It ends at −430 m.', 'End take away start.', 'It is −1,180.', 'Minus means it went down 1,180 m.'], 'Change = end − start. Minus means down.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: how far apart', run: function (sc) {
@@ -111,8 +111,8 @@
       why: 'Across first: left 4 is −4. Then up 3. <b>(−4, 3)</b>.' }), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Bigger − smaller. Taking a minus away adds.', true];
     PV.ask(sc, { kind: 'who', say: 'From −210 m to 750 m: who\'s right?', show: Bs('−210 m to 750 m'),
-      opts: [{ name: 'Avrumi', say: '540 m', pic: PIC.avrumi }, { name: 'Binyamin', say: '960 m', pic: PIC.binyamin }, { name: 'Yehuda', say: '−960 m', pic: PIC.yehuda }], right: 1,
-      why: '750 − (−210) = 750 + 210 = <b>960 m</b>. Avrumi took 210 away. Yehuda said minus, but how far is never below zero.', pay: 'Binyamin is right!' }, 'learn', PV.go);
+      opts: [{ name: 'Avrumi', say: '540 m. 750 − 210.', pic: PIC.avrumi }, { name: 'Binyamin', say: '−960 m. −210 − 750.', pic: PIC.binyamin }, { name: 'Yehuda', say: '960 m. 750 + 210.', pic: PIC.yehuda }], right: 2,
+      why: '750 − (−210) = 750 + 210 = <b>960 m</b>. Avrumi took 210 away. Binyamin said minus, but how far is never below zero.', pay: 'Yehuda is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Colder is down. Warmer is up.', true]; PV.ask(sc, I.temp(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the squares between them.', true]; PV.ask(sc, I.dist(), 'learn', PV.go); } });

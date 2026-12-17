@@ -16,7 +16,7 @@
 - Reviewed for others: SNOW-SLOPES-1-FIX (Pass), WS-G2-D (Needs work: 3 wrong answers, 2 false rules; `docs/v2-gallery/reviews/g2-words-d-3l4.json`).
 
 ## Next (exact)
-1. While the GRAM-G6-A re-review waits: do NOT build g6-6. Review the oldest unclaimed batch I did not build (LANES review queue), or fix notes.
+1. GRAM-G6-A PASSED (re-review FIX4 and another, 2026-12-17); CHANGES.md lines written. Realign read at 2bce9bf86 (MISTAKES 85-86): Who's right? winners rotated in g6-1..5 (Avrumi 4, Yehuda 4, Binyamin 3; 8 OK 0 fails). NOW: build batch 2 below; rotate the right person (no one right twice in a lesson). Review the oldest unclaimed batch I did not build (LANES review queue), or fix notes.
 2. When it passes: fix every point, add new kinds to MISTAKES.md, check g6-1..5 for the same mistake, re-run gr-check + test + audit + mk.py, two lines in docs/v2-all/CHANGES.md.
 3. Then batch 2: g6-6 direct and indirect objects, g6-7 transitive and intransitive, g6-8 linking verbs (predicate nouns and adjectives), g6-9 principal parts, g6-10 perfect tenses (program.json Grammar grade 6 rows 6-10). Plan each rule against 5 breaking words first (MISTAKES 61: tense choices that are also right).
 

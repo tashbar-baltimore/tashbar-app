@@ -1,0 +1,120 @@
+{
+ "batch": "MATH-L7-B",
+ "reviewer": "independent: REV3, session_01RmCu9rTXJiqNb2AiF6bhbF (built none of Level 7 math)",
+ "date": "2026-12-17",
+ "kind": "lesson",
+ "how": "Read every generator, fixed screen and big-moment list of story8, ineq8, prop8, scale8, pct8 and did the two-right test by hand on every choice set and generator range. Played all five with G2ONLY at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails; looked at the grid, number line, table and map-trip screens at 390.",
+ "lessons": {
+  "g7-math/story8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right. far: bigger minus smaller, the four places in height order (Har Meron 1,200, Yerushalayim 750, Kinneret −210, Yam HaMelach −430, all 'about' and close to real); temp, owe, dive pads; pt: the pair, the pair turned round (x ≠ y) and one sign flipped, never two the same; quad never on an axis; dist on one line. Big legs: −1,180, 220, 1,410, −450, −960, each with the start − end slip and a sign slip. Who's right: 960, reasons named. Looked at the grid at 390: point A and the axes read clearly."
+  },
+  "g7-math/ineq8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right. next: three different n-coefficients, only (a − c)n is left; line: three of the four signs; solve: right set, flipped set (or not flipped), and a wrong edge, three different solution sets; fit checked by value (exactly one true); story: floor for 'at most', ceiling for 'at least'. Big bus questions 7, 8, 8, 7, 7 all right. Oops −2n < 8 so n > −4 right. The known one (the true number is smallest for < and biggest for >) is in the ask and is fair: two of the three are on the wrong side."
+  },
+  "g7-math/prop8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right. rate in cents; buy: three different prices for one, the first cheapest; solve whole; prop checks every option against every row by value; k; story (flour for challahs). Big shop compares: $0.65, $0.39, $3.30, $0.23, $0.70, each cheapest by a few cents and the other two worked by hand. Who's right: $7.00; Yehuda's $2.52 is the upside-down slip."
+  },
+  "g7-math/scale8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right. real × scale, map ÷ scale; sf and side whole or halves; area choices: k × k, never equal to a slip (checked k = 2..5 on all three branches, the k = 2 clash of 2k and k × k is excluded). Big trips: 250 m, 4.5 cm, 750 m, 3.5 cm, 150 m, with × / ÷ / + slips. Oops: area × 9, fix 72."
+  },
+  "g7-math/pct8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right. of (tenths), what, whole, chg (a drop is minus), sale, dir (divide by the start; dividing by the new price gives a different number, and the wrong direction). Big bakery prices: +25, −20, +50, −25, +30 (checked in JS: no float tails such as 30.000000000000004). Who's right: up 25%, Binyamin divided by the new price."
+  }
+ },
+ "also": "Pass: no wrong answer, no score below 3, nothing to fix."
+}

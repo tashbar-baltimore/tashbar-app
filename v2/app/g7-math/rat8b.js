@@ -104,8 +104,8 @@
     PV.ask(sc, { kind: 'pick', say: 'Is the answer positive, negative or zero?', show: B('−2.5 × (−0.4)'), opts: SIGN.slice(), right: 0, n: 'positive', short: 'sign of −2.5 × −0.4', why: 'Same signs: <b>positive</b>. It is 1.', pay: 'Positive!' }, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['The sign first. Then 1/2 of 4.', true];
     PV.ask(sc, { kind: 'who', say: 'What is −1/2 × (−4)? Who\'s right?', show: B('−1/2 × (−4)'),
-      opts: [{ name: 'Avrumi', say: '−2', pic: PIC.avrumi }, { name: 'Binyamin', say: '2', pic: PIC.binyamin }, { name: 'Yehuda', say: '1/8', pic: PIC.yehuda }], right: 1,
-      why: 'Same signs: plus. Half of 4 is 2: <b>2</b>. Avrumi kept the minus. Yehuda divided 1/2 by 4.', pay: 'Binyamin is right!' }, 'learn', PV.go);
+      opts: [{ name: 'Avrumi', say: '−2. Two minuses make a minus.', pic: PIC.avrumi }, { name: 'Binyamin', say: '1/8. I shared 1/2 by 4.', pic: PIC.binyamin }, { name: 'Yehuda', say: '2. Minus times minus is plus.', pic: PIC.yehuda }], right: 2,
+      why: 'Same signs: plus. Half of 4 is 2: <b>2</b>. Avrumi kept the minus. Binyamin divided 1/2 by 4.', pay: 'Yehuda is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The sign first. Then count the places.', true]; PV.ask(sc, I.mul(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The sign first. Then tops and bottoms.', true]; PV.ask(sc, I.fmul(), 'learn', PV.go); } });

@@ -27,6 +27,11 @@ for s in d['subjects']:
             l = str(k.get('lesson') or '').strip()
             if l and not l.endswith('.html') and re.fullmatch(r'/?[\w-]+/[\w-]+', l) and os.path.exists(os.path.join(REPO, 'v2/app', l.strip('/') + '.html')):
                 k['lesson'] = '/' + l.strip('/') + '.html'
+            # A built row that names its page only under `plan` (Level 3 and Level 6 math, 2026-12-17: 14 built lessons had no rules check,
+            # no link and no game half): its plan page is its lesson once the page exists and the status says built.
+            pl = str(k.get('plan') or '').strip()
+            if not l and pl.endswith('.html') and str(k.get('status', '')).startswith('built') and os.path.exists(os.path.join(REPO, 'v2/app', pl.strip('/'))):
+                k['lesson'] = '/' + pl.strip('/')
 # THE RULES CHECK (audit.py): each built lesson shows MEETS THE RULES or what it still fails
 ap = os.path.join(R, 'audit.json')
 AUD = json.load(open(ap)) if os.path.exists(ap) else {}
