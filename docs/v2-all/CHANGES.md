@@ -184,3 +184,6 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 
 - 2026-12-17, 3G2 The Case Files: every sound now reaches the live site (named in full, preloaded at the first tap); review CASE-GDIR-2-FIX passed (REV4).
 - Next: the story shown at the start and a cheering payoff at each win (CASE-GKIT, waits for review); then suspense.
+
+- 2026-12-17, GSHARED: the shared game parts are in the stage for every game (`v2/app/stage/game-kit.js`, `GKIT`): a 3-picture opening that plays itself with a voice line and Skip, the miss in one short line, recorded music and sounds, and the payoff shown with the story's people; reviews GSHARED-1 and GSHARED-1-FIX passed (REV5, 2G2).
+- Waits: each game seat switches its game to it (`docs/v2-all/program/GSHARED.md`); Sky Bridges and Case Files have begun.

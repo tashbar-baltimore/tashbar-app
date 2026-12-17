@@ -64,7 +64,7 @@
   .gk-who{max-width:50%;bottom:var(--gk-g,22%);--gk-k:.72}.gk-n3 .gk-who,.gk-n4 .gk-who{--gk-k:.55}
   .gk-who.gk-left{left:calc(1% + var(--gk-j,0) * 26%)}.gk-who.gk-right{right:calc(1% + var(--gk-j,0) * 26%)}
   .gk-miss{flex-direction:column;align-items:stretch;gap:10px;padding:12px}.gk-missline{text-align:center}.gk-missgo{justify-content:center}
-  .gk-payscene .gk-who{bottom:var(--gk-g,28%)}.gk-stars{font-size:38px}
+  .gk-payscene .gk-who{bottom:var(--gk-g,19%)}.gk-stars{font-size:38px}
 }
 /* a boy whose device asks for less motion: nothing pans, hops or falls */
 .gk-still .gk-open *,.gk-still .gk-pay *,.gk-still .gk-miss{animation:none!important;transition:none!important}
