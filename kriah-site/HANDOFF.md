@@ -484,7 +484,18 @@ What the HoS asked (2026-12-17): "a real system that works and really takes kids
   forgets-Kometz repaired; same items twice; placement; solid/slipping numbers), `play-course.js`, `play-local.js` (placement screens).
 - **For CHECK** (not mine): play-local "no tile is a lone Cholam/Shuruk Vav" fails now and then: Build the word picks a random word, and in
   מִצְוֹת-like words the Vov with Cholam after a Sheva is a real beat ("vos"); the check (or piecesOf) should allow it.
-- **NEXT (SPINE)**: B7 one ladder: rankOf = lands passed only; grown-up home's gold = Today's lesson; Today's practice and the race fold
+- **B7 step 1 (done)**: ranks = lands passed only (`rankOf`); grown-up gold = "Today's lesson" (the course); old practice = "Extra practice
+  (does not move him on)"; the race never records; garden plaque `race` handled in app.js (FRONT adds the plaque). Every old door and its
+  home: `docs/kriah/ONE-LADDER.md`. Tests: `KK.place(p)` taps through placement; play-pegs passes.
+- **FOR FRONT (merging main into lucid-gates)**: play-catch, play-fixpeg, play-library (from main) fail on this branch: they now sign up
+  with KK.start/KK.named, but Catch has no `.catch [data-go=home]` on FRONT's screens, and fixpeg/library wait for `[data-go=today]`
+  on a page that is not the grown-up page. play-local, play-course, play-pegs, play-trace pass.
+- **PROOF F1-F3 fixed (2026-12-17)**: blame = the skill his recent slips share, minus each time he read it right since (`blame()`);
+  a word slipped on with no look-alike tapped comes back in the next warm-up (`Y.retry`, max 3, 3 days); just-missed skills come back the
+  next day; a beat is repaired through its newer letter or nekudah (`coreOf`), only if items exist; a repair failed twice stops, becomes
+  `S.sys.signs` (shown to the grown-up next: NEXT) and rests 7 days. `SIM_SWEEP=1 node kriah-site/tests/sim-system.js` passes (was 21 fails).
+- Done: "Worth checking" line on the grown-up card (signs); the lesson fix-it shows the newest rule first (hint for him, the rule line for the grown-up).
+- **NEXT (SPINE)**: B7 step 2: rankOf = lands passed only; grown-up home's gold = Today's lesson; Today's practice and the race fold
   into the course (race -> Warm-up Garden, never counts); PRACTICE's rule-first Fix it now into quest fix(); a row for each old door in
   `docs/kriah/ONE-LADDER.md` before removal; play-local follows. Then the preview for the HoS (FRONT's notes: how to update the artifact).
 

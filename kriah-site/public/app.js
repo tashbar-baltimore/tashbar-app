@@ -21,10 +21,9 @@ const RANK_LAND = [null, 2, 5, 6, 7, 8];   // Gatekeeper: the Golden Gate (the w
 function courseRank(K){ const C = window.KriahCourse; if(!C) return {r:0, left:0}; const at = (window.KriahCourse?KriahCourse.at(K.S):0) || 0, endOf = u => C.SEQ.reduce((e,x,i)=>x.u===u?i:e, -1);
   let r = 0; for(let i=1;i<RANK_LAND.length;i++){ if(at > endOf(RANK_LAND[i])) r = i; else break; }
   return {r, left: RANK_LAND[r+1]!=null ? endOf(RANK_LAND[r+1]) + 1 - at : 0}; }
-function rankOf(K){ let r = 0; for(let i=1;i<RANKS.length;i++){ if(RANKS[i].steps.every(s=>K.stepDone(s))) r=i; else break; }
-  const c = courseRank(K), byCourse = c.r >= r; r = Math.max(r, c.r, K.S.rank||0);   // a rank once earned stays
-  const nx = RANKS[r+1], left = !nx ? 0 : byCourse ? c.left : RANKS.slice(1,r+2).flatMap(x=>x.steps).filter(s=>!K.stepDone(s)).length;
-  return {i:r, name:RANKS[r].name, next:nx?nx.name:null, left, unit: byCourse ? 'lesson' : 'step'}; }
+function rankOf(K){   // THE ONE SYSTEM, one ladder (PROMPT B7): a rank is lands of the course passed, nothing else (a rank once earned stays)
+  const c = courseRank(K), r = Math.max(c.r, K.S.rank||0), nx = RANKS[r+1];
+  return {i:r, name:RANKS[r].name, next:nx?nx.name:null, left: !nx ? 0 : c.r>=r ? c.left : 0, unit:'lesson'}; }
 /* the rank badge always shows where he is on the ladder, so a child sees which rank is higher */
 const crown = n => { const i=Math.max(0,RANKS.findIndex(r=>r.name===n));
   return `<span class="rank" title="Rank ${i+1} of ${RANKS.length}">&#9819; ${esc(n)} <span class="pips" aria-label="rank ${i+1} of ${RANKS.length}">${RANKS.map((r,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</span><small>${i+1} of ${RANKS.length}</small></span>`; };
@@ -71,7 +70,7 @@ function court(){ if(!Gate) return home(); app.innerHTML=''; const w=K.S.withTod
   const CL = window.KriahCourse, L = CL.SEQ[CL.at(K.S)], land = CL.LANDS[L.u];
   Gate.courtyard({rank:crown(R.name), read: L.t, rose,
     line: rose ? `${who||'You'} ${who?'is':'are'} now ${/^[AEIOU]/.test(R.name)?'an':'a'} ${R.name}!` : (window.KriahCourse?KriahCourse.at(K.S):0) ? `Today: ${L.t}. ${land.line}` : 'Your first lesson is ready. Today you start reading!',
-    onGo: d => { if(d==='read') startCourse(); else if(d==='garden') Gate.garden({onGo:g=>{ if(g==='court') court(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else if(g==='listen'){ const E=['clap','first','blend'], n=K.S.earNext||0; K.S.earNext=(n+1)%3; save(true); startCourse(E[n]); } else pegsPage(); }});
+    onGo: d => { if(d==='read') startCourse(); else if(d==='garden') Gate.garden({onGo:g=>{ if(g==='court') court(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else if(g==='race') race(); else if(g==='listen'){ const E=['clap','first','blend'], n=K.S.earNext||0; K.S.earNext=(n+1)%3; save(true); startCourse(E[n]); } else pegsPage(); }});
       else if(d==='library') room(ROOMS.find(x=>x.id==='library')); else if(d==='treasury') room(ROOMS.find(x=>x.id==='treasury')); else if(d==='map') palace();
       else if(d==='grownups') home(); else startPage().catch(fail); }}); }
 const app = document.getElementById('app');
@@ -85,7 +84,7 @@ function home(){
   <h2>${done?'Ready for today':'Start with the checkup'}</h2>
   <p class="muted">${done?'About 10 minutes. It mixes review, his top problem, and a little new.':'About 10 minutes. It is also his first practice: it only decides where to start.'}</p>
   ${done?homeGame():''}
-  <div class="row">${done?`<button class="gold" data-go="today">Today's practice</button><button data-go="palace">The palace</button><button data-go="race">One-minute race</button><button data-go="catch">Catch the letter (he can play alone)</button><button data-go="build">Build the word (alone)</button><button data-go="pegs">Which picture? (alone)</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
+  <div class="row">${done?`<button class="gold" data-go="lesson">Today's lesson</button><button data-go="today">Extra practice (does not move him on)</button><button data-go="palace">The palace</button><button data-go="race">One-minute race</button><button data-go="catch">Catch the letter (he can play alone)</button><button data-go="build">Build the word (alone)</button><button data-go="pegs">Which picture? (alone)</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
   ${done&&H[0]?`<p style="margin-top:14px"><b>Working on now:</b> ${esc(H[0].t)} (${esc(H[0].where)})</p>`:''}
  </section>
  <section class="panel"><h3 style="margin-top:0">How it works</h3><ol class="how">
@@ -383,7 +382,7 @@ function race(){
    <div class="adult"><p class="should">He should say: <b>${esc(it.say)}</b></p><div class="answers"><button class="ok" id="r1">Right</button><button class="no" id="r0">Wrong</button></div></div></section>`;
   Stage.enter(app.querySelector('.kid .big'), false);
   t0=performance.now(); document.getElementById('r1').onclick=()=>go(true,it); document.getElementById('r0').onclick=()=>go(false,it); };
- const go=(ok,it)=>{ const ms=Math.round(performance.now()-t0), el=app.querySelector('.kid .big'); K.record(it.id,ok,ok?null:'WRONG',ms,day,'race'); if(ok){ right++; Stage.right(el, true); Game.Sound.play('sfx-coin-1'); } else Stage.wrong(el); i++; draw(); };
+ const go=(ok,it)=>{ const ms=Math.round(performance.now()-t0), el=app.querySelector('.kid .big'); /* the race is a game: it never counts as reading (THE ONE SYSTEM B7) */ if(ok){ right++; Stage.right(el, true); Game.Sound.play('sfx-coin-1'); } else Stage.wrong(el); i++; draw(); };
  const end=()=>{ clearInterval(tick); Stage.off(); const best=K.S.best||0, nb=right>best; K.S.races=(K.S.races||[]).concat([{day,right}]).slice(-30); if(nb) K.S.best=right; save();
   app.innerHTML=`<section class="panel"><h2>${right} right in one minute${nb?' — a new best!':''}</h2><p class="muted">Best so far: ${Math.max(best,right)}. Last races: ${K.S.races.slice(-7).map(r=>r.right).join(', ')}</p><div class="row"><button class="gold" data-go="home">Done</button><button data-go="race">Race again</button></div></section>`; };
  tick=setInterval(()=>{ left--; const el=app.querySelector('.timer'); if(el) el.textContent=left; if(left<=0) end(); },1000); RUN={race:true,stop:()=>clearInterval(tick)}; draw();
@@ -413,6 +412,7 @@ function courseCard(){ const C=window.KriahCourse, Y=window.KriahSystem, S=K.S.c
    ${v.repair?`<p><b>Repair lesson next:</b> ${nm(v.repair.id)} slipped 3 times in a row, so he goes back to the lesson that teaches it, then straight back here.</p>`:''}
    ${v.slipping.length?`<p>Slipping now: ${v.slipping.slice(0,8).map(nm).join(', ')}.</p>`:'<p class="muted">Nothing is slipping right now.</p>'}
    ${v.tomorrow.length?`<p>Comes back in tomorrow's warm-up:</p><ul class="tomorrow">${v.tomorrow.map(t=>`<li><bdi dir="rtl" lang="he" class="slip">${esc(t.show)}</bdi> ${esc(t.why)}</li>`).join('')}</ul>`:''}
+   ${v.signs.length?`<p><b>Worth checking:</b> ${v.signs.map(x=>nm(x.id)).join(', ')} did not hold after 2 repair lessons. Read it with him slowly for a week; if it still slips, ask his rebbe.</p>`:''}
    ${v.reps.length?`<p>Repair lessons: ${v.reps.map(r=>`${nm(r.id)} (${ago(r.day)}${r.pass?'':', again tomorrow'})`).join('; ')}.</p>`:''}</section>`; }
 function map(justDone){
  const R=rankOf(K), rose = justDone && R.i > (K.S.rank||0); if(R.i > (K.S.rank||0)){ K.S.rank=R.i; save(true); }
@@ -434,7 +434,7 @@ function map(justDone){
 }
 app.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(!g) return; const v=g.dataset.go; Voice.cancel(); Stage.off();
  if(RUN&&RUN.stop) RUN.stop(); RUN=null;
- if(v==='home'||v==='court') court(); else if(v==='adult') home(); else if(v==='check') (K.S.introSeen||K.S.checkupDone ? placePage() : firstTime(placePage)); else if(v==='today') startRun('today'); else if(v==='map') map(); else if(v==='race') race(); else if(v==='catch') catchPage(); else if(v==='build') buildPage(); else if(v==='page') pagePage(); else if(v==='pegs') pegsPage();
+ if(v==='home'||v==='court') court(); else if(v==='adult') home(); else if(v==='check') (K.S.introSeen||K.S.checkupDone ? placePage() : firstTime(placePage)); else if(v==='lesson') startCourse(); else if(v==='today') startRun('today'); else if(v==='map') map(); else if(v==='race') race(); else if(v==='catch') catchPage(); else if(v==='build') buildPage(); else if(v==='page') pagePage(); else if(v==='pegs') pegsPage();
  else if(v==='send'){ map(); const t=summary(), box=document.getElementById('sendbox');
   box.innerHTML='<div class="ask" style="background:transparent;border:2px solid var(--line)"><b>Copy this into an email to his rebbe.</b><textarea id="sumtext" readonly style="width:100%;min-height:220px;margin-top:8px;font:15px/1.45 Nunito,system-ui,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></textarea><div class="row"><button id="copysum" class="gold">Copy</button></div></div>';
   document.getElementById('sumtext').value=t; box.scrollIntoView({block:'start'});

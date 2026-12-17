@@ -23,4 +23,9 @@ async function named(p, name, shot){
   await p.waitForSelector('#bn'); await p.fill('#bn', name); await p.click('[data-grade="1"]'); if (shot) await shot('0b-name'); await p.click('#addb');
   await mic(p, shot); await p.waitForSelector('.kkname, .kkdoor', {timeout:20000});
 }
-module.exports = {passGate, adult, start, mic, named};
+// THE ONE SYSTEM placement (the checkup walks the course): he reads all right, the grown-up starts him at the first lesson; ends on the grown-up page
+async function place(p){
+  await p.waitForSelector('.place .big'); for (let n=0; n<200 && await p.$('.place .big'); n++) await p.click('.place [data-a="1"]');
+  await p.waitForSelector('#place0'); await p.click('#place0'); await adult(p);
+}
+module.exports = {passGate, adult, start, mic, named, place};

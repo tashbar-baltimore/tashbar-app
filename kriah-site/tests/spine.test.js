@@ -74,7 +74,7 @@ const w = C.lesson(C.next(K.S), K.S, 2).review; ok(w.length>0 && w.length<=Y.TUN
 /* 6. solid and slipping, by the numbers */
 const T = {}; [[1,1],[1,1],[2,1]].forEach(([d,r]) => Y.recordItem(T, 'בָּ', !!r, {day:d})); ok(Y.state(T,'B:בָּ')==='solid', 'right 3 times on 2 days is not solid');
 const U = {}; [[1,1],[1,1],[1,1]].forEach(([d,r]) => Y.recordItem(U, 'בָּ', !!r, {day:d})); ok(Y.state(U,'B:בָּ')==='once', 'right 3 times on 1 day is solid');
-const W = {}; [[1,1],[2,0],[3,1],[4,0]].forEach(([d,r]) => Y.recordItem(W, 'בָּ', !!r, {day:d})); ok(Y.state(W,'B:בָּ')==='slipping', '2 of the last 4 wrong is not slipping');
+const W = {}; [[1,1],[2,0],[3,1],[4,0]].forEach(([d,r]) => Y.recordItem(W, 'בּ', !!r, {day:d, kind:'name'})); ok(Y.state(W,'L:בּ')==='slipping', '2 of the last 4 wrong is not slipping');
 
 if(process.env.SPINE_DEBUG){ console.log(Bm.repairs, Bm.miss, Bm.back, Bm.log.filter(x=>x.endsWith("-")).join(" ")); console.log(Bf.repairs, Bf.miss, Bf.back, Bf.log.filter(x=>x.endsWith("-")).join(" ")); }
 console.log(fails ? `${fails} FAIL` : 'spine: all passed', `(never-errs ${A.log.length} days; mixer ${Bm.log.length} days, ${Bm.repairs.length} repairs; forgets-Kometz ${Bf.log.length} days, ${Bf.repairs.length} repairs)`);
