@@ -30,6 +30,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
     try { var u = new SpeechSynthesisUtterance(String(m.text || '')); u.lang = 'en-US'; u.rate = 0.95; u.onend = done; u.onerror = done; speechSynthesis.cancel(); speechSynthesis.speak(u); }
     catch (e) { setTimeout(done, 600); }
   }
+  var SOUNDS = {"game-music-city": "/sounds/game-music-city.mp3", "mus-rock-board": "/sounds/mus-rock-board.mp3", "game-music-play": "/sounds/game-music-play.mp3", "mus-gameshow-board": "/sounds/mus-gameshow-board.mp3", "game-music-kingdom": "/sounds/game-music-kingdom.mp3", "game-music-boss": "/sounds/game-music-boss.mp3", "sfx-whoosh-2": "/sounds/sfx-whoosh-2.mp3", "sfx-thunk": "/sounds/sfx-thunk.mp3", "game-jingle-start": "/sounds/game-jingle-start.mp3", "game-jingle-chapter": "/sounds/game-jingle-chapter.mp3", "game-sfx-sparkle": "/sounds/game-sfx-sparkle.mp3"};   /* the 2.0 build copies each named file from art/sounds */
   window.addEventListener('message', function (e) {
     if (e.source !== f.contentWindow) return; var m = e.data; if (!m || m.dash !== 1) return;
     if (m.t === 'hello') { (window.MD_DATA ? window.MD_DATA.worlds : []).forEach(function (w) { w.levels.forEach(function (l) { boy.lv[l.id] = 4; }); }); send({ t: 'init', p: boy, test: true, sound: true, reduce: matchMedia('(prefers-reduced-motion: reduce)').matches, focus: false, grade: '3', mastered: [] }); }
@@ -37,7 +38,10 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
       var u = window.MD_PICS[n]; if (!u) return send({ t: 'pic', name: n, buf: null });
       fetch(u).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (b) { send({ t: 'pic', name: n, buf: b }, b ? [b] : []); }, function () { send({ t: 'pic', name: n, buf: null }); });
     });
-    else if (m.t === 'clips') (m.names || []).forEach(function (n) { send({ t: 'clip', name: n, buf: null }); });   /* the rebbe's recordings are not in yet */
+    else if (m.t === 'clips') (m.names || []).forEach(function (n) {   /* music and sounds from the shared library; the rebbe's Hebrew recordings are not in yet */
+      var u = SOUNDS[n]; if (!u) return send({ t: 'clip', name: n, buf: null });
+      fetch(u).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (b) { send({ t: 'clip', name: n, buf: b }, b ? [b] : []); }, function () { send({ t: 'clip', name: n, buf: null }); });
+    });
     else if (m.t === 'say') say(m);
     else if (m.t === 'save') boy = m.p;   /* kept only while this page is open */
     else if (m.t === 'close') { if (history.length > 1) history.back(); else location.href = '/'; }

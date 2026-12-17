@@ -65,7 +65,7 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the marks.', false]; PV.ask(sc, read(), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['How many more is the gap.', true];
     PV.ask(sc, { kind: 'who', say: 'How many more plums than rolls?', show: G(D1),
-      opts: [{ name: 'Dovid', say: '6. Plums is the tallest.', pic: PIC.dovid }, { name: 'Eli', say: '3. 6 − 3 = 3.', pic: PIC.eli }], right: 1,
+      opts: [{ name: 'Dovid', say: '6. Plums has the tallest column.', pic: PIC.dovid }, { name: 'Eli', say: '3. 6 − 3 = 3.', pic: PIC.eli }], right: 1,
       why: 'Plums 6, rolls 3. The gap is 6 − 3 = <b>3</b>. 6 is how many plums, not how many more.', pay: 'Find the gap!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the shortest column.', true]; PV.ask(sc, most(true), 'learn', PV.go); } });

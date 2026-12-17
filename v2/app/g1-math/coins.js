@@ -17,19 +17,24 @@
     var cs = []; for (var i = 0; i < d; i++) cs.push('d'); for (i = 0; i < n; i++) cs.push('n'); for (i = 0; i < p; i++) cs.push('p'); return cs; };
   var count = function (cs, say) { var t = sum(cs); return { kind: 'count', coins: cs, n: t, say: say || 'How much money? Count on.', short: cs.join('') + ' = ' + t, why: 'Biggest first: ' + runs(cs) + '. <b>' + t + '¢</b>.' }; };
   var pay = function (n, say) { var f = PV.fewest(n); return { kind: 'pay', bank: BANK, n: n, say: say || 'Make <em>' + n + '¢</em>.', short: 'make ' + n, why: 'One way: ' + f.map(function (c) { return CV[c] + '¢'; }).join(' + ') + ' = <b>' + n + '¢</b>.' }; };
+  /* the coin with no price tag: the worth is what he must know (L1-MATH-F review) */
+  var bare = function (c) { return PV.coin(c).replace(/<span>[^<]*<\/span>/, '').replace(/ aria-label="[^"]*"/, ' aria-label="a ' + CN[c] + '"'); };
   /* how much is one coin worth? (each coin is the answer in practice and the check: MISTAKES 47) */
-  var one = function (c) { return { kind: 'pad', n: CV[c], max: 2, say: 'How many cents is a ' + CN[c] + '?', show: '<div class="coins" style="pointer-events:none">' + PV.coin(c) + '</div>', short: CN[c],
+  var one = function (c) { return { kind: 'pad', n: CV[c], max: 2, say: 'How many cents is a ' + CN[c] + '?', show: '<div class="coins" style="pointer-events:none">' + bare(c) + '</div>', short: CN[c],
     why: 'A ' + CN[c] + ' is <b>' + CV[c] + '¢</b>.' }; };
-  /* which is more? two handfuls, or the same */
+  /* which is more? two handfuls, named (at 390 they stack top and bottom, so never 'left' and 'right': L1-MATH-F review) */
+  var OPTS = ['Shmuli', 'Eli', 'They have the same'];
+  var two = function (a, b) { var g = function (who, cs) { return '<div class="g1-hand"><i>' + who + '</i><div class="coins" style="pointer-events:none">' + cs.map(function (c) { return PV.coin(c); }).join('') + '</div></div>'; };
+    return '<div class="g1-sum">' + g('Shmuli', a) + '<b>or</b>' + g('Eli', b) + '</div>'; };
   var more = function (k) { var a = hand(3), b = hand(3), x = sum(a), y = sum(b); if (x === y) b.push('p'), y++;
     if ((k === 0) !== (x > y)) { var tc = a; a = b; b = tc; tc = x; x = y; y = tc; }
-    var opts = ['The left one', 'The right one', 'They are the same'];
-    return { kind: 'pick', keep: true, say: 'Which has more money?', show: '<div class="g1-sum"><div class="coins" style="pointer-events:none">' + a.map(function (c) { return PV.coin(c); }).join('') + '</div><b>or</b><div class="coins" style="pointer-events:none">' + b.map(function (c) { return PV.coin(c); }).join('') + '</div></div>',
-      opts: opts, right: k, n: opts[k], short: x + '¢ or ' + y + '¢', why: 'The left is ' + x + '¢. The right is ' + y + '¢. <b>' + opts[k] + '</b> has more.' }; };
-  var same = function () { var a = ['n', 'n'], b = ['d']; if (R(0, 1)) { a = ['n', 'p', 'p', 'p', 'p', 'p']; b = ['d']; }
-    var opts = ['The left one', 'The right one', 'They are the same'];
-    return { kind: 'pick', keep: true, say: 'Which has more money?', show: '<div class="g1-sum"><div class="coins" style="pointer-events:none">' + a.map(function (c) { return PV.coin(c); }).join('') + '</div><b>or</b><div class="coins" style="pointer-events:none">' + b.map(function (c) { return PV.coin(c); }).join('') + '</div></div>',
-      opts: opts, right: 2, n: opts[2], short: 'same 10', why: 'Both are 10¢. <b>They are the same</b>.' }; };
+    return { kind: 'pick', keep: true, say: 'Who has more money?', show: two(a, b),
+      opts: OPTS, right: k, n: OPTS[k], short: x + '¢ or ' + y + '¢', why: 'Shmuli has ' + x + '¢. Eli has ' + y + '¢. <b>' + OPTS[k] + '</b> has more.' }; };
+  /* the same amount, made with different coins (never two copies of one handful: MISTAKES 32); a few shapes, so it is never one look-up */
+  var SAME = [[['n', 'n'], ['d']], [['n', 'p', 'p', 'p', 'p', 'p'], ['d']], [['d', 'd'], ['n', 'n', 'n', 'n']], [['d', 'n'], ['n', 'n', 'n']], [['d', 'p', 'p'], ['n', 'n', 'p', 'p']], [['d', 'd', 'n'], ['d', 'n', 'n', 'n']]];
+  var same = function () { var s = SAME[R(0, SAME.length - 1)], a = s[0], b = s[1]; if (R(0, 1)) { a = s[1]; b = s[0]; } var x = sum(a);
+    return { kind: 'pick', keep: true, say: 'Who has more money?', show: two(a, b),
+      opts: OPTS, right: 2, n: OPTS[2], short: 'same ' + x, why: 'Shmuli has ' + x + '¢. Eli has ' + x + '¢. <b>They have the same</b>.' }; };
   var I = { c1: function () { return count(hand(2)); }, c2: function () { return count(hand(4)); }, p1: function () { return pay(R(6, 19)); }, p2: function () { return pay(R(21, 49)); },
     m: function () { return more(R(0, 1)); }, s: same, o: function () { return one(BANK[R(0, 2)]); } };
   var LEVELS = [
@@ -73,7 +78,7 @@
       why: '3 pennies are 3¢. A nickel is 5¢. <b>The nickel</b> is more money.', pay: 'Count cents, not coins!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['2 dimes make 20. Then 3 pennies.', true]; PV.ask(sc, pay(23), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count each side.', true]; PV.ask(sc, same(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count Shmuli\'s coins. Then count Eli\'s.', true]; PV.ask(sc, same(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five bakery orders: he pays each one */
   var ORD = [['a roll', 12], ['rugelach', 25], ['a cookie', 17], ['a challah', 43], ['a muffin', 31]], oi = 0;
