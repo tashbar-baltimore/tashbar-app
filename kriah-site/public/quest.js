@@ -117,7 +117,7 @@ function fix(it, stage, ad, done){
     const c = card(stage, `<div class="qbig ${bigOf(it)}">${heb(it.show||'')}</div>${rule ? `<p class="qmean">${esc(rule.hint)}</p>` : ''}${peg ? `<div class="qpeg small">${peg}</div>` : `<p class="qbeats">${parts.map(p=>`<span>${esc(p)}</span>`).join('')}</p>`}`, 'fixit');
     say(it.ear ? 'Let\'s do it together. Then you alone!' : parts.length>1 ? 'Slow, beat by beat. Then fast!' : 'Look closely. Say it with me!');
     ad.innerHTML = `${rule ? `<p class="qwhat">The rule: ${esc(rule.line)}</p>` : ''}<ol class="qsteps">${(it.ear ? [`Do it together with him: ${esc(it.say)}.`, 'Now he does it alone.']
-      : parts.length>1 ? [`Slide your finger under each beat: ${esc(parts.join(' … '))}.`, `Together, fast: "${esc(parts.join(''))}".`, 'He reads it alone.']
+      : parts.length>1 ? [`Slide your finger under each beat: ${esc(parts.join(' … '))}.`, `Together, fast: "${esc(String(it.say).replace(/-/g,''))}".`, 'He reads it alone.']
       : [`Say it together: "${esc(it.say)}".`, 'Cover the picture. He says it alone.']).map(x=>`<li>${x}</li>`).join('')}</ol>`;
     ad.hidden = false; delete ad.dataset.done;
     go(Q.W.front, 'Got it', () => { c.classList.add('out'); done(); }, 500); }, 600);
