@@ -168,3 +168,10 @@ The HoS's note at the top of this card, and REV5's two musts (`reviews/sky-bridg
 - **RULES 12 (REV5 must):** a right "It fits" in Check the beam no longer pays or counts (the beam lands, the friend cheers, "It fits! Good eye."); only Fix it with the typed length pays. **Who's right?** now has three friends, not two (a two-person Who's right? that pays is a coin flip: MISTAKES 56).
 - Why the boy falls alone: Reb Ezra waits at the top of the ladder and points him back up; an older man in a coat and hat dropping into a net is not the dignified, gentle picture the HoS asked for.
 - **Checked:** `node v2/tests/sky-bridges.js` all green; it now fails if a miss does not fall or tip in the world, if a WHY card opens over the world, if the line after a miss is not one short line with the fact, or if a right It fits pays. Looked as a boy at 1366 (A6 short and long) and 390 (M4 short and long), frame by frame.
+
+## GDIR's changes taken (`docs/v2-all/reviews/sky-bridges-great.md`, 2026-12-17, seat 2G2)
+1. **Mistakes (6):** done above ('Rule 15 built').
+2. **Suspense (2):** the fuse runs only on a road of a level he has passed once. On his first road of a skill, bridges 11-13 are the storm stretch without a timer: "The storm is close! Keep building!", wind, gusts, the boss music. The test fails if the fuse runs on a first road.
+3. **Feel (5):** about 2 s from a landing to the next fact (was 4.5-5.5 s); a firmer landing (longer freeze, bigger camera kick); a streak sound that climbs one step with every right answer in a row.
+4. **Story (1) and graphics (4):** wait on order GAMES-SKY-4 (sent 2026-12-17: the painted boy, Reb Ezra, villagers, cart, pines, rocks, and the 3-picture opening).
+5. **Movement (3):** the windmill sails turn twice as fast; every island pine sways in the wind (harder in a gust). Birds wait: no painting made for this game yet (next kit).
