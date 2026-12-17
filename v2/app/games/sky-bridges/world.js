@@ -11,7 +11,7 @@
    /pics/ycb-cloud-1.webp /pics/ycb-cloud-2.webp /pics/ycb-cloud-3.webp /pics/ycb-cloud-4.webp /pics/game-cloudsea-1.webp /pics/game-cloudsea-2.webp
    /pics/game-falls-2.webp /pics/game-tex-brick.webp
    /models/game-peak-snow-2.glb /models/game-lantern-2.glb
-   /models/game-house-2.glb /models/game-gate-2.glb /models/game-crystal.glb /models/game-eagle.glb */
+   /models/game-house-2.glb /models/game-crystal.glb /models/game-eagle.glb */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
 
@@ -39,9 +39,10 @@ export async function createSky(canvas) {
   function cellTex(file, n, i) { const key = file + '#' + n + '#' + i; if (TX[key]) return TX[key];
     const t = TL.load(file); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, maxA); t.repeat.set(1 / n, 1); t.offset.set(i / n, 0); return (TX[key] = t); }
   /* one cell of a sheet as a panel: cw x ch pixels at s world units a pixel, its bottom at y = 0 less the cell's empty foot rows */
+  const cutMats = [];   /* the painted cut-outs are unlit: night tints them by hand */
   function cellPanel(file, n, i, s, cw, ch, foot, tint) {
     const g = new THREE.PlaneGeometry(cw * s, ch * s); g.translate(0, ch * s / 2 - foot * s, 0);
-    const m = new THREE.MeshBasicMaterial({ map: cellTex(file, n, i), transparent: true, alphaTest: 0.1, side: THREE.DoubleSide, color: tint || 0xffffff });
+    const m = new THREE.MeshBasicMaterial({ map: cellTex(file, n, i), transparent: true, alphaTest: 0.1, side: THREE.DoubleSide, color: tint || 0xffffff }); m.userData.base = new THREE.Color(tint || 0xffffff); cutMats.push(m);
     const x = new THREE.Mesh(g, m); x.castShadow = false; x.receiveShadow = false; return x; }
   const blobG = new THREE.CircleGeometry(0.5, 20), blobM = new THREE.MeshBasicMaterial({ color: 0x1a2410, transparent: true, opacity: 0.22, depthWrite: false });
   function blob(w) { const b = new THREE.Mesh(blobG, blobM); b.rotation.x = -Math.PI / 2; b.scale.set(w, w * 0.45, 1); b.position.y = 0.02; return b; }
@@ -74,6 +75,7 @@ export async function createSky(canvas) {
   const EVE = { top: new THREE.Color(0x4a4f9a), hor: new THREE.Color(0xffc48a), glow: new THREE.Color(0xffa860), fog: new THREE.Color(0xf6c9a0), sun: new THREE.Color(0xffb070), hemi: new THREE.Color(0xffd2b0) };
   const STORM = { top: new THREE.Color(0x3a4658), hor: new THREE.Color(0x9aa8b8) };
   const skyU = { top: { value: DAY.top.clone() }, hor: { value: DAY.hor.clone() }, glow: { value: DAY.glow.clone() }, sunDir: { value: new THREE.Vector3(0.45, 0.25, -0.86).normalize() } };
+  const NIGHT = { top: new THREE.Color(0x0b1430), hor: new THREE.Color(0x2b3558), fog: new THREE.Color(0x26304e), hemi: new THREE.Color(0x8fa0d8), sea: new THREE.Color(0x4a5574), bolt: new THREE.Color(0xdfe6ff), cut: new THREE.Color(0x5a6488) };   /* THE STORM GATE */
   const sky = new THREE.Mesh(new THREE.SphereGeometry(2000, 32, 16), new THREE.ShaderMaterial({ uniforms: skyU, side: THREE.BackSide, depthWrite: false, fog: false,
     vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader: 'uniform vec3 top; uniform vec3 hor; uniform vec3 glow; uniform vec3 sunDir; varying vec3 vP; void main(){ float h = clamp(vP.y * 1.4 + 0.08, 0.0, 1.0); vec3 c = mix(hor, top, pow(h, 0.55)); float s = max(dot(vP, sunDir), 0.0); c += glow * (pow(s, 90.0) * 1.4 + pow(s, 6.0) * 0.35); if (vP.y < 0.0) c = mix(c, hor * 1.02, clamp(-vP.y * 3.0, 0.0, 1.0)); gl_FragColor = vec4(c, 1.0); }' }));
@@ -81,10 +83,10 @@ export async function createSky(canvas) {
   /* the painted sky (art: game-sky-day-1, game-sky-gold-1, game-sky-dusk-1): a far backdrop square to the camera, in front of the gradient dome;
      it moves from day to gold to dusk as the road nears the market (k 0..1), and the storm darkens it */
   const skyPic = f => { const t = TL.load(f); t.colorSpace = THREE.SRGBColorSpace; return t; };
-  const backU = { a: { value: skyPic('/pics/game-sky-day-1.webp') }, b: { value: skyPic('/pics/game-sky-gold-1.webp') }, c: { value: skyPic('/pics/game-sky-dusk-1.webp') }, k: { value: 0 }, storm: { value: 0 } };
+  const backU = { a: { value: skyPic('/pics/game-sky-day-1.webp') }, b: { value: skyPic('/pics/game-sky-gold-1.webp') }, c: { value: skyPic('/pics/game-sky-dusk-1.webp') }, d: { value: skyPic('/pics/game-sky-night-1.webp') }, e: { value: skyPic('/pics/lightning.webp') }, bolt: { value: 0 }, k: { value: 0 }, storm: { value: 0 }, night: { value: 0 } };
   const skyBack = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.ShaderMaterial({ uniforms: backU, depthWrite: false, depthTest: false, fog: false,
     vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: 'uniform sampler2D a; uniform sampler2D b; uniform sampler2D c; uniform float k; uniform float storm; varying vec2 vU; void main(){ vec3 x = texture2D(a, vU).rgb, y = texture2D(b, vU).rgb, z = texture2D(c, vU).rgb; vec3 col = k < 0.5 ? mix(x, y, k * 2.0) : mix(y, z, k * 2.0 - 1.0); col = mix(col, col * vec3(0.55, 0.58, 0.68), storm); gl_FragColor = vec4(pow(col, vec3(1.0 / 2.2)), 1.0); }' }));
+    fragmentShader: 'uniform sampler2D a; uniform sampler2D b; uniform sampler2D c; uniform sampler2D d; uniform sampler2D e; uniform float bolt; uniform float k; uniform float storm; uniform float night; varying vec2 vU; void main(){ vec3 x = texture2D(a, vU).rgb, y = texture2D(b, vU).rgb, z = texture2D(c, vU).rgb; vec3 col = k < 0.5 ? mix(x, y, k * 2.0) : mix(y, z, k * 2.0 - 1.0); col = mix(col, texture2D(d, vU).rgb, night); col = mix(col, texture2D(e, vU).rgb * 1.3, bolt); col = mix(col, col * vec3(0.55, 0.58, 0.68), storm); gl_FragColor = vec4(pow(col, vec3(1.0 / 2.2)), 1.0); }' }));
   skyBack.renderOrder = -9; skyBack.frustumCulled = false; scene.add(skyBack);
   scene.fog = new THREE.Fog(DAY.fog.clone(), 70, 520);
   const hemi = new THREE.HemisphereLight(DAY.hemi.clone(), 0x9a8a70, 1.2); scene.add(hemi);
@@ -105,7 +107,7 @@ export async function createSky(canvas) {
   /* ---------- the shared models ---------- */
   const gl = new GLTFLoader(), MODELS = {};
   const load = u => new Promise(res => gl.load('/models/' + u + '.glb', g => res(g.scene), undefined, () => res(null)));
-  await Promise.all(['game-peak-snow-2', 'game-lantern-2', 'game-house-2', 'game-gate-2', 'game-crystal', 'game-eagle'].map(async n => { MODELS[n] = await load(n); }));
+  await Promise.all(['game-peak-snow-2', 'game-lantern-2', 'game-house-2', 'game-crystal', 'game-eagle'].map(async n => { MODELS[n] = await load(n); }));
   /* a model at height h (its own proportions kept) */
   function model(n, h, shadow) { const src = MODELS[n]; if (!src) return new THREE.Group(); const o = src.clone(true);
     const b = new THREE.Box3().setFromObject(o), sz = b.getSize(new THREE.Vector3()); o.scale.setScalar(h / Math.max(0.01, sz.y));
@@ -137,7 +139,7 @@ export async function createSky(canvas) {
     const rk = rockPanel(1.5 * (0.6), Math.floor(Math.random() * 3)); rk.position.set(0.5, 0, -0.6); g.add(rk);
     g.userData.len = 2.4; g.userData.spire = true; return g; }
 
-  /* landmarks, so every island is a different place: a house, a mill, a well, a stone gate, lamps */
+  /* landmarks, so every island is a different place: a house, a mill, a well, a grove, lamps */
   const plaster = mat('plaster', 2, 2), roof = mat('rooftile', 2, 1), planks = mat('planks', 1, 2), water = mat('water', 1, 1);
   const sails = [];
   const sway = [];   /* GDIR movement: the island pines sway in the wind */
@@ -154,7 +156,7 @@ export async function createSky(canvas) {
       const wat = mesh(new THREE.CircleGeometry(0.58, 20), water); wat.rotation.x = -Math.PI / 2; wat.position.y = 0.5; w.add(wat);
       [-0.55, 0.55].forEach(dx => { const p = mesh(new THREE.BoxGeometry(0.1, 1.5, 0.1), planks); p.position.set(dx, 1.05, 0); w.add(p); });
       const rf = mesh(new THREE.BoxGeometry(1.5, 0.08, 0.9), roof); rf.position.y = 1.85; w.add(rf); add(w, -0.4, -0.9); add(pine(3.4), 1.8, -1.4); }
-    else if (kind === 'gate') { add(model('game-gate-2', 2.7), 0.3, -1.0); add(pine(3.0), -2.1, -1.2); add(pine(3.8), 2.3, -1.5); }
+    else if (kind === 'grove') { add(pine(3.4), -1.6, -1.3); add(pine(4.4), 0.2, -1.7); add(pine(3.0), 1.9, -1.2); add(rockPanel(1.1, 0), -0.6, -0.5); add(rockPanel(0.8, 2), 1.1, -0.4); }   /* the code-drawn stone gate looked out of place (HoS 2026-12-17): a grove of painted pines and rocks */
     else if (kind === 'lamps') { add(model('game-lantern-2', 1.7), -1.2, -0.8); add(model('game-lantern-2', 1.7), 1.2, -0.8); add(pine(3.8), 0, -1.6); }
     else { add(pine(3.6), -1, -1.2); add(pine(2.8), 1.4, -0.9); }
   }
@@ -170,7 +172,7 @@ export async function createSky(canvas) {
   /* ---------- the road: near island, the gap, the far landing ---------- */
   const road = new THREE.Group(); scene.add(road);
   let islands = [], edge = 0, far = null, farX = 0, gap = null, islN = 0;
-  const SETTINGS = ['house', 'mill', 'well', 'gate', 'lamps', 'house', 'well', 'mill', 'gate', 'lamps'];
+  const SETTINGS = ['house', 'mill', 'well', 'grove', 'lamps', 'house', 'well', 'mill', 'grove', 'lamps'];
   function startRoad() {
     while (road.children.length) road.remove(road.children[0]);
     bridges.length = 0; spans.length = 0; islands = []; edge = 0; far = null; gap = null; islN = 0;
@@ -295,7 +297,8 @@ export async function createSky(canvas) {
   }
   /* the safety net under every gap and the rope ladder up the near cliff (HoS 2026-12-16, rule 15: "the people can fall off the bridge ...
      and then have to climb back up"): a short beam gives way, he drops into the net, bounces, dusts off and climbs back. Never hurt. */
-  const NET_Y = -2.6, safety = new THREE.Group(); scene.add(safety); let net = null;
+  const NET_Y = -2.6, safety = new THREE.Group(); scene.add(safety); let net = null, netS = 0, netOn = false;   /* HoS 2026-12-17: the little net hanging under every gap looked silly: it stays folded away and snaps open only to catch him */
+  safety.visible = false;
   function netAt(x) { if (!net) return NET_Y; const u = (x - net.x0) / net.len; return NET_Y - (u <= 0 || u >= 1 ? 0 : (0.3 + net.amp) * Math.sin(Math.PI * u)); }
   function buildSafety(x0, len) {
     while (safety.children.length) { const c = safety.children[0]; safety.remove(c); if (c.geometry && c.geometry !== rungG && c.geometry !== tieG) c.geometry.dispose(); }
@@ -322,6 +325,7 @@ export async function createSky(canvas) {
     const D = drop, J = D.J; D.k += raw; const go = ph => { D.ph = ph; D.k = 0; };
     if (D.ph === 'out') { const e = ease(Math.min(1, D.k / D.dur)); D.x = D.xa + (D.xb - D.xa) * e; D.y = 0; D.mood = 'walk'; D.face = Math.PI / 2; if (D.k >= D.dur) { go('creak'); SND.creak(); } }
     else if (D.ph === 'creak') { D.mood = 'oops'; D.face = 0.4; J.g.rotation.z = -D.k * 0.12 + Math.sin(D.k * 46) * 0.015; D.y = Math.min(0, (D.x - J.x0) * Math.sin(J.g.rotation.z));
+      if (D.k > 0.15 && !netOn) { netOn = true; SND.creak(); }
       if (D.k >= 0.5) { go('fall'); fallJob = { g: J.g, k: 0.25 }; SND.fall(); shake = 0.25; D.vy = 2.2; J.onFall && J.onFall('short'); } }
     else if (D.ph === 'fall') { D.vy -= 15 * raw; D.y += D.vy * raw; D.x += 0.5 * raw; D.mood = 'oops';
       const ny = netAt(D.x); if (D.y <= ny) { D.y = ny; net.k = 0; net.amp0 = 0.6; go('bounce'); SND.boing(); emit(DU, D.x, ny, 0.3, 14, 2, 1);
@@ -331,7 +335,7 @@ export async function createSky(canvas) {
     else if (D.ph === 'net') { const e = ease(Math.min(1, D.k / D.dn)); D.x = D.xn + (D.xl - D.xn) * e; D.y = netAt(D.x); D.mood = 'walk'; D.face = -Math.PI / 2; if (D.k >= D.dn) go('climb'); }
     else if (D.ph === 'climb') { const e = Math.min(1, D.k / 1.25), y0 = netAt(D.xl); D.x = D.xl; D.y = y0 + (0.02 - y0) * e; D.mood = 'climb'; D.face = -Math.PI / 2; if (D.k >= 1.25) { go('home'); talk = 1.2; } }
     else if (D.ph === 'home') { const e = ease(Math.min(1, D.k / 0.6)); D.x = D.xl + (D.xa - D.xl) * e; D.y = deckY(D.x); D.mood = D.k < 0.6 ? 'walk' : 'shrug'; D.face = D.k < 0.6 ? -Math.PI / 2 : 0.45;
-      if (D.k >= 1.1) { drop = null; shrug = 0.6; shot('gap'); J.onDone('short'); } }
+      if (D.k >= 1.1) { drop = null; netOn = false; shrug = 0.6; shot('gap'); J.onDone('short'); } }
   }
   /* a long beam: it sticks out past the far rim with its extra planks red, teeters on the rim, and slides off into the cloud */
   function startTip(J) { tip = { J, k: 0, rim: J.x0 + J.need, vy: 0 }; tips++; shrug = 3; shot('rim'); J.onFall && J.onFall('long'); }
@@ -412,7 +416,7 @@ export async function createSky(canvas) {
   const rainM = new THREE.LineBasicMaterial({ color: 0x9fb4cc, transparent: true, opacity: 0.5 });
   { const pts = []; const rr = rnd(9); for (let i = 0; i < 160; i++) { const x = -10 + rr() * 10, y = -7 + rr() * 12, z = -1 + rr() * 4; pts.push(x, y, z, x - 0.25, y - 1.1, z); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); const rain = new THREE.LineSegments(g, rainM); storm.add(rain); storm.userData.rain = rain; }
-  let stormD = 8, stormOn = false, flashT = 0, gust = 0;
+  let stormD = 8, stormOn = false, flashT = 0, gust = 0, nightOn = false, nightT = 0, boltT = 3;
   const flash = new THREE.PointLight(0xdfe8ff, 0, 60); scene.add(flash);
 
   /* ---------- particles: dust, gold sparkle, crystal light ---------- */
@@ -498,6 +502,7 @@ export async function createSky(canvas) {
     if (fallJob) { fallJob.k += dt; const g = fallJob.g; g.rotation.z = -Math.min(1.3, fallJob.k * fallJob.k * 2.2); g.position.y = -Math.max(0, fallJob.k - 0.35) * Math.max(0, fallJob.k - 0.35) * 18;
       if (fallJob.k > 0.5 && !fallJob.boom) { fallJob.boom = true; shake = 0.4; }
       if (fallJob.k > 1.6) { road.remove(g); if (gap && gap.beam === g) gap.beam = null; fallJob = null; } }
+    netS += ((netOn ? 1 : 0) - netS) * Math.min(1, dt * (netOn ? 9 : 3)); safety.visible = netS > 0.02; safety.scale.set(1, 1, Math.max(0.02, netS)); safety.position.z = 0.23 * (1 - netS);
     if (drop) stepDrop(raw); if (tip) stepTip(raw); stepNet(dt);
     if (hollow.children.length) { hollow.userData.t += dt; const pulse = 0.65 + 0.35 * Math.sin(hollow.userData.t * 5); hollow.children.forEach(c => { const o = c.userData.o; if (c.isSprite) c.material.opacity = (o || 0.75) * pulse; else if (c.material && c.material.opacity < 1 && !c.isLineSegments) c.material.opacity = o ? o * (0.8 + 0.2 * pulse) : 0.2 + 0.18 * pulse; }); }
     /* the walk across */
@@ -530,7 +535,14 @@ export async function createSky(canvas) {
     const near = stormOn ? Math.max(0, Math.min(1, (6 - stormD) / 4)) * 0.45 + (darkT > 0 ? 0.3 : 0) : 0;
     skyU.top.value.copy(DAY.top).lerp(EVE.top, duskT).lerp(STORM.top, near); skyU.hor.value.copy(DAY.hor).lerp(EVE.hor, duskT).lerp(STORM.hor, near * 0.7); skyU.glow.value.copy(DAY.glow).lerp(EVE.glow, duskT);
     scene.fog.color.copy(DAY.fog).lerp(EVE.fog, duskT); sun.color.copy(DAY.sun).lerp(EVE.sun, duskT); hemi.color.copy(DAY.hemi).lerp(EVE.hemi, duskT);
-    sun.intensity = 2.7 - near * 1.2; skyU.sunDir.value.set(0.45, 0.25 - duskT * 0.17, -0.86).normalize();
+    nightT += ((nightOn ? 1 : 0) - nightT) * Math.min(1, dt * 0.7);   /* THE STORM GATE: night falls, lightning now and then */
+    if (nightT > 0.002) { const bl = Math.max(0, flashT) * 2.4 * nightT;   /* night tints the sky, fog and cloud sea; a bolt lights them for a blink */
+      skyU.top.value.lerp(NIGHT.top, nightT); skyU.hor.value.lerp(NIGHT.hor, nightT); scene.fog.color.lerp(NIGHT.fog, nightT * 0.85).lerp(NIGHT.bolt, bl); hemi.color.lerp(NIGHT.hemi, nightT);
+      seaM.color.setRGB(1, 1, 1).lerp(NIGHT.sea, nightT * 0.8).lerp(NIGHT.bolt, bl); seaFill.material.color.set(0xf4efe6).lerp(NIGHT.sea, nightT * 0.85).lerp(NIGHT.bolt, bl);
+      cutMats.forEach(m => m.color.copy(m.userData.base).lerp(NIGHT.cut, nightT * 0.55).lerp(NIGHT.bolt, bl * 0.5)); }
+    else if (nightT > 0) { nightT = 0; seaM.color.setRGB(1, 1, 1); seaFill.material.color.set(0xf4efe6); cutMats.forEach(m => m.color.copy(m.userData.base)); }
+    if (nightOn) { boltT -= dt; if (boltT <= 0) { boltT = 3.5 + Math.random() * 3; flashT = 0.25; SND.thunder(); } }
+    sun.intensity = (2.7 - near * 1.2) * (1 - nightT * 0.6); hemi.intensity = 1.2 * (1 - nightT * 0.5); skyU.sunDir.value.set(0.45, 0.25 - duskT * 0.17, -0.86).normalize();
     sun.position.set(boyX + 14, 22 - duskT * 12, 12); sun.target.position.set(boyX + 4, 0, 0);
     /* lamps, sails, clouds, falls, growing pieces, the eagle, the rainbow, the walkers */
     sails.forEach(s => s.rotation.z -= dt * 1.7);
@@ -547,7 +559,7 @@ export async function createSky(canvas) {
     camera.position.copy(cam.pos); camera.lookAt(cam.look);
     if (shake > 0.002) { camera.position.x += (Math.random() - 0.5) * shake; camera.position.y += (Math.random() - 0.5) * shake; shake *= Math.exp(-dt * 9); }
     sky.position.copy(camera.position);
-    skyBack.position.set(camera.position.x, camera.position.y + 250, camera.position.z - 1800); backU.k.value = duskT; backU.storm.value = near;
+    skyBack.position.set(camera.position.x, camera.position.y + 250, camera.position.z - 1800); backU.k.value = duskT; backU.storm.value = near; backU.night.value = nightT; backU.bolt.value = nightT * Math.max(0, flashT) * 3.2;
     seaG.position.x = camera.position.x * 0.9;
     back.position.x = camera.position.x * 0.6;
     renderer.render(scene, camera);
@@ -576,13 +588,14 @@ export async function createSky(canvas) {
   const proj = new THREE.Vector3();
   return {
     shot, newGap, build, fix, cross, look: (v, r, cb) => build(v, r, cb, true),
-    reset() { walk = null; job = null; fallJob = null; drop = null; tip = null; startRoad();   /* a new road: the old road's walk or beam never lands on it (G6) */ stormOn = false; stormD = 9; dusk = 0; gust = 0; rainbow.material.opacity = 0; walkers.forEach(w => scene.remove(w.o)); walkers.length = 0; crystal.visible = false; while (hollow.children.length) hollow.remove(hollow.children[0]); },
+    reset() { walk = null; job = null; fallJob = null; drop = null; tip = null; nightOn = false; netOn = false; startRoad();   /* a new road: the old road's walk or beam never lands on it (G6) */ stormOn = false; stormD = 9; dusk = 0; gust = 0; rainbow.material.opacity = 0; walkers.forEach(w => scene.remove(w.o)); walkers.length = 0; crystal.visible = false; while (hollow.children.length) hollow.remove(hollow.children[0]); },
     gap() { return gap && { w: gap.w, kind: gap.kind, whole: gap.whole, stub: gap.stub }; },
     set band(v) { band = v; if (shotKind === 'gap' || shotKind === 'cross') shot(shotKind); }, get band() { return band; },
     /* the storm: on/off, how far behind him (2 close .. 10 far) */
     storm(on, d) { stormOn = on; if (d != null) stormD = Math.max(1.6, Math.min(12, d)); return stormD; },
     surge() { stormD = 2.6; flashT = 0.25; darkT = 1.5; gust = 3; SND.thunder(); },
     flash() { flashT = 0.25; SND.thunder(); },
+    night(on) { nightOn = !!on; boltT = 2.5; },
     gust(n) { gust = n; }, gustStep() { if (gust > 0) gust--; return gust; },
     dusk(k) { dusk = Math.max(0, Math.min(1, k)); },
     /* the crystal over the next gap (a fast right answer takes it) */

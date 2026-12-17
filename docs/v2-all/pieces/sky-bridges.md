@@ -187,3 +187,7 @@ The HoS's note at the top of this card, and REV5's two musts (`reviews/sky-bridg
 - **Painted people:** the boy, Reb Ezra and the four finale villagers are now the painted sheets, on panels that always face the camera. The mood picks the pose: he walks (two steps), thinks while you type, cheers, says "oops" as the beam gives way, climbs the rope ladder; Reb Ezra walks, points, claps, and **kneels at the top of the ladder to help him up**. Code adds only the bob, a lean and small life moves.
 - **Painted cart, pines and rocks** in place of the box cart, cone pines and grey rocks.
 - **Story opening (GREAT-GAMES 1):** before his first road, three painted pictures, one spoken line each ("Last night a big storm broke the sky bridges." / "The villages are cut off. Our friends are calling us!" / "Take the cart, bridge builder. Your answer is your beam!"), the picture drifting in; on a phone each picture is framed on its people. "Watch the story" on the title brings it back.
+
+## 2026-12-17: THE STORM GATE; gate and net fixed (seat 2G2)
+- The last level of each chapter ends in THE STORM GATE: its last 4 bridges at night (game-sky-night-1), lightning (lightning.webp) every few seconds, wind and boss music. No timer (GREAT-GAMES 2).
+- HoS look: "the gate looks dumb ... that little net looks dumb". The code-drawn stone gate is replaced by a grove of painted pines and rocks; the safety net and ladder stay hidden and snap open only when a short beam gives way.
