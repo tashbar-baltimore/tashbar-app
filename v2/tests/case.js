@@ -33,6 +33,11 @@ module.exports = async function (browser) {
       if (it.kind === 'spot' && a !== 'ok' && !(Number(a) < it.text.split(' ').length)) bad.push(l.id + '#' + i + ' spot key off the page');
     }
   });
+  {   /* CASE-GDIR-2 review: the build copies only sounds written out in full, so every sound the game plays must be named '/sounds/<name>.mp3' */
+    const src = fs.readFileSync(path.join(R, 'v2', 'app', 'games', 'case', 'game.js'), 'utf8'), full = new Set((src.match(/\/sounds\/([a-z0-9-]+)\.mp3/g) || []).map(x => x.slice(8, -4)));
+    const used = new Set(); src.replace(/SND\.(?:play|music)\('([a-z0-9-]+)'/g, (m, n) => used.add(n)); src.replace(/'(mus-[a-z0-9-]+)'/g, (m, n) => used.add(n));
+    const miss = [...used].filter(n => !full.has(n) || !fs.existsSync(path.join(R, 'art', 'sounds', n + '.mp3')));
+    if (miss.length) out.fails.push('Case sounds: not named in full or not in art/sounds: ' + miss.join(', ')); else out.oks.push('Case sounds: all ' + used.size + ' sounds are named in full and in art/sounds (the build copies them)'); }
   if (bad.length) out.fails.push('Case bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Case bank: 21 levels in order, all ' + n + ' documents: keys, judge, tiles, blocks, parts and reasons right');
   if (!browser) return out;
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2case-'));

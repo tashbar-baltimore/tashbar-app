@@ -37,6 +37,9 @@ const SFX = (function () {
 /* GDIR change 2 (Sound, RULES 16-17): real sounds from the shared library (art/sounds, served at /sounds), never only made-up tones.
    The street has its own music: a sneaky tiptoe tune (mus-silly-think) that starts muffled and opens up, a little faster, as the lanterns
    light (the case gets closer); a chapter test plays tense guitars (mus-rock-think); the case closed plays the big winner music. */
+/* Every sound the game plays, named in full: the build copies only '/sounds/<name>.mp3' written out like this (CASE-GDIR-2 review), and they are all fetched at the first tap so none plays late. */
+const SOUNDS = ['/sounds/sfx-thunk.mp3', '/sounds/sfx-paper-1.mp3', '/sounds/game-sfx-soft-miss.mp3', '/sounds/game-sfx-wind.mp3', '/sounds/mus-rock-think.mp3', '/sounds/mus-silly-think.mp3',
+  '/sounds/game-sfx-page.mp3', '/sounds/sfx-whoosh-2.mp3', '/sounds/mus-win-epic.mp3', '/sounds/game-jingle-chapter.mp3', '/sounds/game-sfx-sparkle.mp3'];
 const SND = (function () {
   const buf = {}, busy = {};
   function get(n) { const a = SFX.ac(); if (!a) return null; if (buf[n] || busy[n]) return buf[n] || null;
@@ -55,7 +58,8 @@ const SND = (function () {
   setInterval(() => { if (mus) mus.g.gain.setTargetAtTime(S.mute ? 0 : mus.vol, mus.a.currentTime, 0.1); }, 300);
   document.addEventListener('visibilitychange', () => { const a = SFX.ac(); if (a && !S.mute) { if (document.hidden) a.suspend(); else a.resume(); } });
   ['sfx-thunk', 'sfx-whoosh-2', 'game-sfx-page', 'game-sfx-soft-miss', 'game-sfx-wind'].forEach(n => setTimeout(() => get(n), 50));
-  return { play, music, tension, get, state: () => ({ want, playing: !!mus, open, loaded: Object.keys(buf).filter(k => buf[k]) }) };
+  function preload() { SOUNDS.forEach(u => get(u.slice(8, -4))); }
+  return { play, music, tension, get, preload, state: () => ({ want, playing: !!mus, open, loaded: Object.keys(buf).filter(k => buf[k]) }) };
 })();
 const $ = s => document.querySelector(s), ui = $('#ui');
 let W = null, R = null, cur = null, armed = false, seq = 0, inp = null;
@@ -111,7 +115,7 @@ function start(id, boss) {
   R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now() };
   S.mount({ grower: { label: boss ? 'Crack the clue' : 'Lanterns lit', slots: n }, key: 'case' });
   W.setChapter(ch); W.light(0); W.shot('walk');
-  SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
+  SND.preload(); SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
   ui.innerHTML = '<div class="cf-run"><div id="hud"></div><div class="cf-case" id="case"></div><div class="cf-desk" id="desk"></div><div class="cf-why" id="why" hidden></div></div>';
   hud(); caseStrip();
   const st = H.STORY[ch], lines = boss ? [st[0] + ': crack the clue!', 'Notes from every lesson here. Get ' + BOSS_PASS + ' of ' + BOSS + ' right.'] : [st[0] + '. ' + st[1], 'Today: ' + stop(B.level(id).name)];
