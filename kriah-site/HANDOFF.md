@@ -150,6 +150,7 @@ alone and it tells him if he was right.
 - Privacy wording on the sign-in screen checked by whoever handles the school's notices.
 
 ## PRACTICE seat (better teaching inside practice), session_0131oV4UYCemUyTZ3KhyjLdw, branch `claude/kriyah-practice-hints`
+- **FOR PRACTICE (from PROOF, 2026-12-17 05:40): G1-G4 in the PROOF section** (Build the word and Catch show letters and nekudos not yet taught; 31 Build words not in printed-page form; Which picture? never opens for a course boy). Check: `node kriah-site/tests/play-garden.js`.
 - **Built 2026-12-16: memory pictures in "Fix it now" for beats and words.** A slip on a beat (בָּ) shows the letter's and the
   nekudah's memory pictures side by side, then "slide them together"; a slip on a word shows the picture of a letter or nekudah in it
   that is not solid yet (at most 2) above the word, with one more first step ("Show the picture and say its line together").
@@ -179,6 +180,7 @@ alone and it tells him if he was right.
 node kriah-site/tests/play-local.js [pictures folder]
 node kriah-site/tests/play-pegs.js   # peg teaching shows for a Veis/Chaf mix-up
 node kriah-site/tests/play-trace.js  # a finger along the road traces the letter; off the road does nothing
+node kriah-site/tests/play-garden.js # the Warm-up Garden never counts and shows only what was taught (PROOF)
 cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/rules.test.js"
 (the same for tests/storage.test.js and tests/play-cloud.js; needs firebase-tools, @firebase/rules-unit-testing and Java)
 ```
@@ -555,4 +557,34 @@ What the HoS asked (2026-12-17): "a real system that works and really takes kids
   (2) "point to" cards in lessons 38 and 41 show a Tzeirei as the look-alike before Tzeirei is taught (a look-alike not yet
   taught is how lesson 1 shows כּ beside בּ); (3) Tuf/Suf (lesson titles) vs Tov/Sov (spelled, answers): one name.
 - (done) NEXT (PROOF): when SPINE lands B7 (one ladder), add to sim-system: ranks = lands passed, the race never counts. Then a
+
+### PROOF, session_01RanvkpfaxAA9EMr9mQwXQt (took the seat 2026-12-17 05:08 UTC)
+- Baseline 05:10: `SIM_SWEEP=1 sim-system.js` and `play-system.js` pass on `claude/kriyah-system` (nothing new from SPINE since 04:35).
+- **New check `tests/play-garden.js`** (THE WARM-UP GARDEN under the one system; ~3 min; 1366 and 390): three boys (a new boy at
+  lesson 1, a boy placed at Kaf, a boy placed at the Nekudos Tower) open the garden and play Catch (both rounds: round 2 turns the
+  pair around), Build the word, Which picture? and the Listening game. Proves: the games never change his one record (`S.sys`),
+  his place in the course or his rank (PASSES); every letter and nekudah a game shows was taught before today (Catch: the letter
+  he catches; the one NOT to catch may be its untaught look-alike, as in a "point to" card); a "Not yet" speaks of what exists
+  and has a way back; one gold button at a time; no page errors. It FAILS today, on purpose (it must pass before the PR; GitHub
+  runs every play-*.js), with these findings:
+- **FOR PRACTICE: G1-G4 (the garden is still fed by the old brain.js record, not the one record):**
+  G1. **Build the word shows what he was never taught.** A new boy at lesson 1 (Alef, Beis, Kometz) gets כָּמֻ (Kaf, Mem,
+      Kubutz); a boy at the Nekudos Tower (only Kometz so far) gets שֵׁפַ סַגָ כֶּזֹ (Tzeirei, Pasach, Segol, Cholam).
+      `buildWords()` reads `K.status` of brain.js steps and, with nothing there and `checkupDone`, falls back to step 'two'.
+  G2. **Build the word uses 31 brain.js words that are not in printed-page form** (of 150 it can pick; check: the `printed()`
+      rule of check-items.js over brain.js BANK, steps in BUILD_STEPS): ending in a plain מ פ כ צ (פֻּמֻ שֵׁפַ כָּמֻ לֻכָ כֵּצִ),
+      ג ד with no dot at the start (גִטֶ דָק דֹץ דָס גְלִק גֹכֶדַב דָוִב גִיתִד דִישֹׁץ גֵילַס גִיזֵס דֹמָא דֻרָא גֻפֶה גַזָּם גַסֻּת
+      דַסִיעַ גֵבוּחַ גִטוּחַ גֹזוֹחַ), and a bare ך at the end (rebbe question: לְבֶך גֻגֻתָך טֵידֻך מֵירֶך אֱרֻך גִנִּך).
+      Suggested fix for G1+G2 together: Build's words = ITEMS' checked lists (`course-items.js`: the lessons before today, and
+      BANK items whose skills are all taught, `KriahCourse.can(w, knownAfter(at-1))`), 2-5 pieces; never brain.js BANK.
+  G3. **Catch round 2 asks a boy at Kaf to catch Chaf (כ), not yet taught** ("Catch every כ not ב"). The fallback pair ב/כ
+      (and his mix-up pairs) turn around every other round; turn around only when both letters were taught before today.
+  G4. **Which picture? never opens for a boy who came through placement or the course:** "Which picture? opens once Moshe has
+      met 3 letters. Do today's practice first." (`pegRound()` pool from the old record; "today's practice" is not a door any
+      more: it is "Today's lesson"). Pool = the letters taught before today (`knownAfter(at-1)`), and the Not yet line names the
+      lesson ("Opens after 3 letters.").
+  Listening game: no Hebrew shown, never counts: fine.
+- NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
+  no door left to it, every ONE-LADDER row has its home) and F4 (the Chumash land in sim-system: its lessons in order, Prince =
+  that land passed, every pasuk item spelled). Meanwhile: library unlocking by lesson (LIB), a check in play-garden style.
   sweep of every skill forgotten (not only 6), and a boy who fails a lesson's check twice (check2 must differ).
