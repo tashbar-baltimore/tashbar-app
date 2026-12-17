@@ -1,5 +1,10 @@
 # Kriyah Kingdom: handoff (updated 2026-12-15)
 
+> **PRE-LIVE (tonight's goal, HoS 2026-12-17): the link** is in the summary of the newest "kriyah-prelive" run (GitHub, Actions;
+> pull request #1512); it shows `claude/kriyah-system` within 30 minutes. **Its own test database** `kriyah-test`, so sign-in and
+> onboarding can be tried without real boys: pull request #1513. **The HoS's test list: `docs/kriah/PRELIVE-TEST.md`** (25 things
+> to try, each with what should happen). His changes: `docs/kriah/FEEDBACK.md` (seat FEEDBACK).
+
 > **Binding plan: `kriah-site/BLUEPRINT.md`** (HoS 2026-12-15: "This is exactly what it should look like ... this should be the rules").
 
 Everything for the Kriyah (Hebrew reading) program, for the HoS and for any Claude session that
@@ -955,6 +960,17 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
   - NEXT (SHIP): merge origin/main and FRONT's branch every few hours, re-run the checks after each seat's big step (play-doors and
     play-room are the slow-machine-sensitive ones: run them alone); when the HoS says yes, the one PR from SHIP-PR-DRAFT.md.
 
+- **SHIP taken over 2026-12-17 22:55 UTC by session_01RHWB46P1Zous5PqdB8KtfM** (quiet since 19:40), for TONIGHT'S GOAL.
+  - DONE (goal 5): pull request #1513 (on top of #1512, branch `claude/beautiful-newton-3hogf7`): the pre-live workflow makes Firestore
+    database `kriyah-test` (us-east4) once, puts in the branch's `firestore.rules`, writes the pre-live config.js from the web app
+    "Kriyah Kingdom" with `database: "kriyah-test"` and no recordings bucket, and after publishing allows the pre-live address to
+    sign in. It refuses the name `kriyah`; if anything is not ready the copy goes up device-only, as before (the run summary says which).
+    Why one test database and no bucket: sign-in and saving must be tried for real without touching real boys or recordings.
+  - DONE (goal 6): `docs/kriah/PRELIVE-TEST.md`, 25 things to try, written from play-local (run here at 1366 and 390, all pass, pictures
+    looked at) and play-cloud's steps; linked at the top of this file.
+  - NEXT (SHIP): when #1512 and #1513 are in, open the newest kriyah-prelive run, sign up as a new parent on the pre-live link at 390 and
+    1366 (goal 1) and walk PRELIVE-TEST.md A-D; anything wrong goes to its seat's notes. Then merge origin/main into
+    claude/kriyah-system (it carries the live library/brachos fixes) and re-run the checks.
 - **SHIP FOUND + FIXED (2026-12-17 evening): on a signed-in copy THE ONE SYSTEM's record was never saved.** play-cloud.js (Firebase
   emulators; not on GitHub) had not been run since the one system: run here (firebase-tools in the scratchpad, `www.gstatic.com` now allowed
   in this environment). Each skill's tries are kept as lists inside a list (`S.sys.r[id] = [[1,1,0,"c"],..]`), and Firestore refuses a list
