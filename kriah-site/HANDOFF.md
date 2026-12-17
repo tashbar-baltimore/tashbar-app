@@ -1002,6 +1002,10 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
     no boys and a class or school, the heading is "Add a boy", Add is plain, and the gold is "Open the class" (else "Open the school");
     play-cloud at 390 (29 pass, one gold each: rebbe 'Open the class', principal 'Open the school', looked at), play-local, check-onedoor pass. Google sign-in on the pre-live address works only if Google is turned on in Firebase
     (the kriyah run says so); email and password always work, and the Google button then says to use them (no dead end).
+  - 23:35 UTC: **play-cloud now runs on GitHub** (REVIEW's 20:23 finding): test.yml's Kriyah job has a 7th part "signed in (Firebase
+    emulators)": Java 21, one npm install (playwright + firebase-tools@13 + firebase@10.14.1 + rules-unit-testing), then play-cloud,
+    rules.test, storage.test each under `firebase emulators:exec`. Here: play-cloud 29, rules and storage checks all pass. It runs on the
+    one pull request (it changes kriah-site/). If it is slow or flaky there, look at that part first.
   - NEXT (SHIP): when #1512 and #1513 are in, open the newest kriyah-prelive run, sign up as a new parent on the pre-live link at 390 and
     1366 (goal 1) and walk PRELIVE-TEST.md A-D; anything wrong goes to its seat's notes. Then merge origin/main into
     claude/kriyah-system (it carries the live library/brachos fixes) and re-run the checks.
