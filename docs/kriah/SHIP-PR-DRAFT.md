@@ -3,16 +3,25 @@
 Opened only after the HoS has looked at the preview and said yes (PROMPT section 4). Refresh the lists below from every seat's
 HANDOFF notes on the day it is opened; the headings follow `.github/pull_request_template.md`.
 
-Title: `Kriyah Kingdom: one course, Alef to Siddur (THE ONE SYSTEM)`
+Title: `Kriyah Kingdom: one course, Alef to chumash, read in the land's own room (THE ONE SYSTEM + THE WORLD)`
 
 ## What changed
-- One map of 62 lessons in 9 lands (`course.js`), each naming the skills it teaches; one record per skill (`system.js`): solid, slipping.
+- One map of 67 lessons in 10 lands (the Chumash Hall last: Bereishis 1:1-10 and 1:13, Prince = that land passed) (`course.js`), each naming the skills it teaches; one record per skill (`system.js`): solid, slipping.
 - Placement walks the course; each day a warm-up (his slipping skills first) then his lesson (review, I do, we do, you do, check).
 - Gates: 90% and every new skill read right; a skill slipping 3 times brings a short repair lesson; a repair failing twice becomes
   "worth checking" for the grown-up.
 - Nothing random: every item from fixed, checked lists (`course-items.js`, 62 lessons + BANK); the random maker is gone.
 - One ladder: ranks = lands passed; the race and the Warm-up Garden never count (`docs/kriah/ONE-LADDER.md`: every old door's home).
 - The grown-up's card: place, solid / slipping, tomorrow's warm-up and why, repairs, worth checking.
+- THE WORLD (`docs/kriah/WORLD-PLAN.md`): outside stays alive for walking and choosing; the golden door opens on hinges and he walks
+  into his land's room; the lesson rests on the reading stand; one light on the wall per skill of the land, lit when it turns SOLID
+  (`room.js`, `quest.js`); GLORY when a land is done. The Letter Fortress is a painted room (KRIAH-ROOMS-1); the other lands keep
+  the 3D stand-in room until their pictures come (it switches by itself, `rooms.json`).
+- HEART (`heart.js`): first-minute wins, the guide who remembers, welcome back, Slow and big, his own shield, a treasure chest every 5th lesson,
+  a secret place in a finished land (KRIAH-HEART-1, Fortress in).
+- VOICE (`say.js`): the General speaks every line to the child (the browser's voice until the recordings come; never Hebrew by machine);
+  the showing hand in the first games; shields on the readers' buttons; `tests/play-noread.js`.
+- The library: 23 books, opening by course lesson (`library.js shelfAt`), the siddur books after the Siddur Palace's first lesson.
 
 ## Why
 HoS 2026-12-17: "I need the kk to have a real system that works and really takes kids from the beginning and the end and fills all
@@ -20,13 +29,13 @@ gaps. No randomness junk." and "Why doesn't it start with aleph beis the first l
 
 ## Seen as a boy (required for anything students see)
 Pictures at 1366x768 and 390 wide from LESSONS (`docs/kriah/LESSONS-LOOK.md`), PROOF (play-system, play-garden) and SHIP (gate,
-courtyard, lesson 1, fix it, garden, grown-up card). Preview the HoS looked at: https://claude.ai/artifact/Y9WmvWQaSRvQmMbADpwpRa
+courtyard, lesson 1, fix it, garden, grown-up card). Preview the HoS looked at: https://claude.ai/artifact/KNoCJZhaeVJFHjkAFGVc6t (FRONT's account; the older one, Y9WmvWQaSRvQmMbADpwpRa, is retired)
 
 ## Quality score table
 Lessons: LESSONS seat's table (`docs/kriah/LESSONS-LOOK.md`); items: the independent reads by REVIEW/CHECK of `ITEMS-SPELLED.md`.
 
 ## Tests passed
-- `tests/run.js` (spine.test, check-items, check-library, sim-system with the sweep) and every `kriah-site/tests/play-*.js`
+- `tests/run.js` (spine.test, check-items, check-library, heart.test, check-onedoor, sim-system with the sweep) and every `kriah-site/tests/play-*.js`
   (GitHub plays them on this PR).
 
 ## Notes: For the rebbe to check (it goes live; he checks after)
@@ -41,3 +50,8 @@ Lessons: LESSONS seat's table (`docs/kriah/LESSONS-LOOK.md`); items: the indepen
   Which way the school says it.
 - Kometz Katan in וּבְשָׁכְבְּךָ ("oo-v'shoch-b'chaw"); the library's books 7-9 and their meanings.
 - Every siddur and chumash word and meaning in the course: `kriah-site/ITEMS-SPELLED.md` spells each back, letter by letter.
+- יִקָּווּ (double Vav) as read in the Chumash Hall.
+- A Pasach closed by a Yud is written "ai" for the grown-up (vai-hee, vai-yo-mer, v'kai-yawm; "ay" stays the Tzeirei sound).
+- The Morning brachos book starts at שֶׁלֹּא עָשַׂנִי גּוֹי: add the first bracha (the rooster's understanding) and the last (removing sleep) from a printed siddur (two REVIEW notes word the first one differently: the printed siddur decides), or name it "13 of the morning brachos".
+- The Siddur Palace and Chumash Hall rooms (shelves of plain gold-spined seforim; the window views), and the word picture `kk-word-bimah`
+  (pointed windows with a rayed roundel; shows an aron kodesh): re-order with round-topped windows if he says no.
