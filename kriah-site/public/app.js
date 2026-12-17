@@ -838,6 +838,11 @@ const ROOMS = [
   {id:'study',    rank:3, name:'The Study Hall', pic:'ycw-k-hall',     what:'The road to Kriyah master'},
   {id:'light',    rank:4, name:'The Hall of Light', pic:'ycw-k-gate-hall', one:true, what:'The reading rules you know'},
   {id:'summit',   rank:5, name:'The Summit',    pic:'ycw-k-summit',    what:'The crown of the Prince'}];
+/* what the General says on walking into each room (VOICE: the child never has to read English; VOICE-LINES 'room-*') */
+const ROOMSAY = {treasury:'Your treasure! Every letter you learn shines here.', library:'Your library! Tap a picture to see it big.',
+  trophies:'Your trophies! Can you beat your best?', study:'Your road! Every land you finish lights up.', light:'The Hall of Light! Every rule you know is a gold seal.',
+  summit:'The Summit! The whole kingdom is proud of you!', palace:'Your palace! Each new rank opens a new room.', locked:'Not yet! A new rank opens it.'};
+const roomSay = k => { if(window.KKSay && ROOMSAY[k]) KKSay.speak(ROOMSAY[k]); };
 const roomPic = (r, part) => r.one ? `art/${r.pic}.webp` : `art/${r.pic}-${part||2}.webp`;
 let roomBack='palace';   // a room opened from its courtyard door goes back to the courtyard; from the palace, to the palace (REVIEW)
 function palace(){ roomBack='palace';
@@ -847,8 +852,9 @@ function palace(){ roomBack='palace';
      return `<button class="room ${open?'open':'locked'}" data-room="${r.id}"><img src="${roomPic(r)}" alt="" loading="lazy"><span class="rname">${esc(r.name)}</span>
        <small>${open?esc(r.what):'Opens for a '+esc(RANKS[r.rank].name)}</small>${open?'':'<i class="lock" aria-hidden="true">&#128274;</i>'}</button>`; }).join('')}</div>
    <div class="row" style="justify-content:center"><button class="gold" data-go="court">Back to the courtyard</button></div></section>`;
+  roomSay('palace');
   app.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{ const r=ROOMS.find(x=>x.id===b.dataset.room);
-    if(R.i<r.rank){ Game.Sound.play('sfx-pop-1');
+    if(R.i<r.rank){ Game.Sound.play('sfx-pop-1'); roomSay('locked');
       return toast({kind:'run', text:`${r.name} opens when ${who||'he'} is a ${RANKS[r.rank].name}`+(r.rank===R.i+1&&R.left?`: ${R.left} ${R.unit}${R.left===1?'':'s'} to go.`:'.')}); }
     room(r); }); }
 function room(r){
@@ -874,6 +880,7 @@ function room(r){
   else if(r.id==='summit'){ body=`<div class="bigcrown">&#9819;</div><h3>${name()}, Prince of the Kingdom</h3><p>You read the Siddur smoothly. The whole kingdom is proud of you!</p>`; }
   app.innerHTML=`<section class="roomview"><div class="roombg ${r.one?'one':''}">${bg}</div><div class="roomcard"><h2>${esc(r.name)}</h2>${body}
     <div class="row"><button ${r.id==='library'?'':'class="gold" '}data-go="${roomBack}">${roomBack==='court'?'Back to the courtyard':'Back to the palace'}</button></div></div></section>`;   // one gold button: in the Library it is Read a page
+  roomSay(r.id);
   if(r.id==='library') Store.library().then(L => { const c=app.querySelector('.roomcard h2'); if(!L||!c) return; const wk=(L.weeks||{})['w'+Math.floor(Date.now()/6048e5)]||0;
     if(wk) c.insertAdjacentHTML('afterend', `<p class="libline">This week the kingdom read <b>${wk.toLocaleString()}</b> words aloud. ${name()}'s voice is on the shelf too.</p>`); }, ()=>{});
   app.querySelectorAll('[data-peg]').forEach(b=>b.onclick=()=>{ const it=K.ITEM[b.dataset.peg]; if(!it) return; const p=pegFor(it); if(!p) return;
