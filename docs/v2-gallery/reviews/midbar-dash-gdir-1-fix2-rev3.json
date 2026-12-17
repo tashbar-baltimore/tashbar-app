@@ -1,0 +1,26 @@
+{
+ "batch": "DASH-GDIR-1-FIX2 (Midbar Dash: every point of midbar-dash-gdir-1-fix-rev5.json)",
+ "reviewer": "independent (built none of the games): session_011PPoh5VgKPRztGd3BkrBgd, seat REV3",
+ "date": "2026-12-17",
+ "kind": "game re-review",
+ "version": "2165c78c",
+ "supersedes": [
+  "midbar-dash-gdir-1-fix-rev5.json"
+ ],
+ "how": "Read the fix (540c043c7): main.js cheerImg crops move 10 of dash-act-<id>; basicPics loads every boy's act sheet; play.js cheerSprite returns nothing rather than the old sheet. No source file crops dash-moves any more (the names stay only in the picture list). Built 2.0 fresh (V2_OUT, node v2/build.js; a stale build of mine still showed 'Your runner', so check a fresh build) and played /games/midbar-dash/ at 1366 and 390, scale 1: the title, then W1.1 with MD3.auto(true,'WRWRRR') through the story and the new-letter cards to the wrong door. No page errors.",
+ "verdict": "Pass",
+ "wrong_answers": [],
+ "points": {
+  "(1) one drawing of each boy": "Met. On the title the four cards are the Order 9 boys from their act sheets; Ari's card (green shirt, khaki pants) matches the big Ari above it; on a miss the same Ari sits up rubbing his head. The Great Gate friend was not reached in this run; the code path (cheerSprite) has no old-sheet fallback left.",
+  "(2) 390": "Met. The pill says 'Picked' and fits; the sound button sits below the panel, clear of 'Calm run'; the miss bar reads 'That is בּ.' with How to do it on one line. The door close-in note was the builder's own and was not reached.",
+  "rule 15": "A miss is seen at both sizes: the boy sprawls and sits up, the right door glows, one short line."
+ },
+ "notes": [
+  "Stand-ins still listed by the builder (lantern posts, cave mouth, boulder, Great Gate pieces without a picture) keep the game short of RULES 17; not this fix's points."
+ ],
+ "top3_for_builder": [
+  "Nothing to fix from this step",
+  "Next: the stand-in pictures (RULES 17)",
+  "Ask GDIR for the Graphics re-score"
+ ]
+}

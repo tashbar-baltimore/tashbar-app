@@ -139,7 +139,7 @@ function start(id, boss) {
   R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now() };
   S.mount({ grower: { label: boss ? 'Crack the clue' : 'Lanterns lit', slots: n }, key: 'case' });
   W.setChapter(ch); W.light(0); W.shot('walk');
-  SND.preload(); W.dark(0); SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
+  SND.preload(); W.dark(0); W.pace(0); SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
   ui.innerHTML = '<div class="cf-run"><div id="hud"></div><div class="cf-case" id="case"></div><div class="cf-desk" id="desk"></div><div class="cf-why" id="why" hidden></div></div>';
   hud(); caseStrip();
   const st = H.STORY[ch], lines = boss ? [st[0] + ': crack the clue!', 'Notes from every lesson here. Get ' + BOSS_PASS + ' of ' + BOSS + ' right.'] : [st[0] + '. ' + st[1], 'Today: ' + stop(B.level(id).name)];
@@ -170,9 +170,9 @@ function next() {
   /* GDIR change 4, Suspense: the last 3 notes of a run are the big clue: the street darkens, one lantern burns, the music turns tense */
   if (!again && !R.big && R.q.length >= 6 && R.k === R.q.length - 2) { R.big = true; W.dark(1); S.banner('<b>The big clue!</b> Last 3 notes.'); if (!R.boss) SND.music('mus-rock-think', 0.24); SND.tension(1); }
   it.again = again; cur = it; seq++; S.item(); if (again) S.paid = true; SFX.paper();
-  const L = B.level(it.lv), tag = again ? 'Again' : R.big ? 'The big clue: ' + (R.q.length - R.k + 1) + ' left' : it.review ? 'Review: ' + L.name : R.boss ? L.name : '', ask = H.ask(it);
+  const L = B.level(it.lv), left = R.q.length - R.k + R.again.length + 1, tag = R.big ? 'The big clue: ' + left + ' left' : again ? 'Again' : it.review ? 'Review: ' + L.name : R.boss ? L.name : '', ask = H.ask(it);
   inp = { kind: it.kind, picks: [], v: [] };
-  $('#desk').innerHTML = '<div class="cf-doc"><div class="cf-dochead"><small>' + esc(tag) + '</small><span class="cf-ask">' + esc(ask) + '</span>' +
+  $('#desk').innerHTML = '<div class="cf-doc"><div class="cf-dochead"><small' + (R.big ? ' class="cf-big"' : '') + '>' + esc(tag) + '</small><span class="cf-ask">' + esc(ask) + '</span>' +
     '<button class="cf-hear" id="hear" aria-label="Hear it again"><svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><path d="M8 18h8l11-9v30l-11-9H8z" fill="#7a2a00"/><path d="M33 16c3 2 5 5 5 8s-2 6-5 8M37 10c5 3 8 8 8 14s-3 11-8 14" stroke="#7a2a00" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button><button class="cf-how" id="how">How to do it</button></div>' +
     '<div class="cf-paper' + (it.kind === 'order' ? ' cf-letter' : '') + '" id="paper">' + paper(it) + '</div><div class="cf-tools" id="tools">' + tools(it) + '</div></div>';
   wire(it);
@@ -244,7 +244,7 @@ function right(it, el) {
   if (!it.again) R.right++;
   if (!it.again && !R.boss && R.right % NOTE === 0) { caseStrip(TZVI[R.right / NOTE - 1] || '', true); W.note(); SND.play('game-sfx-page', 0.6); }
   else if (!it.again && R.boss) caseStrip(R.right + ' of ' + BOSS_PASS + ' to crack the clue.');
-  R.streak++; R.best = Math.max(R.best, R.streak); P.docs++;
+  R.streak++; R.best = Math.max(R.best, R.streak); P.docs++; W.pace(R.streak);   /* the walkers speed up with his streak; 5 in a row and they jog */
   const rv = B.reveal(it.lv, it.i);
   if (rv.at != null && rv.at >= 0 && typeof rv.fixed === 'string') { const w = document.querySelector('.cf-w[data-i="' + rv.at + '"]'); if (w) { w.textContent = words(rv.fixed)[rv.at]; w.classList.add('fixed'); } }
   if (it.kind === 'pick') { const g = $('#gap'); if (g) { g.textContent = rv.right; g.classList.add('fixed'); } }
@@ -293,7 +293,7 @@ function whyCard(it, rv) {   /* the full card, behind "How to do it" after a mis
 }
 function miss(it, el) {
   if (!it.again) { P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
-  R.streak = 0; S.wrong(el); W.miss(); SFX.fizzle(); setTimeout(hud, 160);
+  R.streak = 0; W.pace(0); S.wrong(el); W.miss(); SFX.fizzle(); setTimeout(hud, 160);
   if (!it.again) { const n = B.level(it.lv).count, inRun = new Set(R.q.map(x => x.lv + ':' + x.i).concat(R.again.map(a => a.it.lv + ':' + a.it.i)));   /* at most two more: the same document soon, then a new one of the same rule, never one this run already holds */
     const free = []; for (let x = 0; x < n; x++) if (x !== it.i && !inRun.has(it.lv + ':' + x)) free.push(x); const j = free.length ? free[Math.floor(Math.random() * free.length)] : it.i;
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }

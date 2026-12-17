@@ -159,7 +159,31 @@ module.exports = async function (browser) {
       else out.oks.push('Yard K3 at 390: no beam buttons, his ' + k + ' blocks stay; only blocks on make the beam');
     } catch (e) { out.fails.push('Yard K3: ' + String(e).slice(0, 200)); }
     await ctx.close(); }
-  if (process.env.YARD_ONLY === 'race') { await race(1366, 768, [3]); await race(390, 844, []); return out; }   /* only the Gate Raising */
+  /* 5. The opening is shown, not read (GDIR change 2, GKIT): a first-time Start plays 3 painted scenes by themselves, then the first level starts */
+  async function opening(w, h) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = w + 'x' + h + ' opening';
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { window.GKIT_SPEED = 2; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    try {
+      await pg.goto('http://v2.test/games/yard/index.html'); await pg.waitForSelector('.yd-title #go', { timeout: 60000 });
+      await pg.evaluate(() => { window.__seen = []; setInterval(() => { const o = window.GKIT && GKIT.state.opening; if (o && o.scene >= 0 && window.__seen.indexOf(o.scene) < 0) window.__seen.push(o.scene); }, 40); });   /* counted in the page: a busy test machine is slow */
+      await pg.click('#go');
+      await pg.waitForSelector('.gk-open .gk-scene.on', { timeout: 15000 });
+      const t0 = Date.now(), f0 = out.fails.length;
+      if (process.env.YARD_SHOT) { await pg.waitForTimeout(500); await pg.screenshot({ path: process.env.YARD_SHOT + '-' + w + '-opening.png' }); }
+      while (Date.now() - t0 < 40000) { if (await pg.evaluate(() => window.__yard.state().R)) break; await pg.waitForTimeout(150); }
+      const seen = await pg.evaluate(() => window.__seen.length); if (seen < 3) out.fails.push('Yard ' + tag + ': the opening showed ' + seen + ' of 3 scenes');
+      if (!await pg.evaluate(() => window.__yard.state().R)) out.fails.push('Yard ' + tag + ': the first level did not start after the opening');
+      if (await pg.evaluate(() => GKIT.warnings.length)) out.fails.push('Yard ' + tag + ': GKIT warnings: ' + await pg.evaluate(() => GKIT.warnings.join(' | ')));
+      if (errs.length) out.fails.push('Yard ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
+      else if (out.fails.length === f0) out.oks.push('Yard ' + tag + ': Start plays the 3 painted scenes by themselves, then the first level');
+    } catch (e) { out.fails.push('Yard ' + tag + ': ' + String(e).slice(0, 200)); }
+    await ctx.close();
+  }
+  if (process.env.YARD_ONLY === 'race') { await opening(1366, 768); await opening(390, 844); await race(1366, 768, [3]); await race(390, 844, []); return out; }   /* only the Gate Raising */
   await taps('J3', 3); await taps('E2', 2); await taps('C1', 3); await taps('E1', 3); await taps('J4', 3); await taps('A4', 3); await taps('A1', 4); await taps('A5', 2); await taps('A3', 2); await taps('A2', 2); await taps('A6', 3);
   await taps('K3', 3); await taps('K4', 3); await taps('K2', 2);   /* The Tiny Yard (YARD-K) */
   /* 4. The Gate Raising (GDIR suspense, 2026-12-17): the piers stand, each right load sets an arch stone, the 9th first-try right the gold keystone;
@@ -203,6 +227,7 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push('Yard ' + tag + ': ' + String(e).slice(0, 200)); }
     await ctx.close();
   }
+  await opening(1366, 768);
   await race(1366, 768, [3]);
   await race(390, 844, []);
   await play(1366, 768, 'B1', 30, [2, 9]);

@@ -7,6 +7,7 @@
    Pictures named here (so v2/build.js copies them): /pics/game-tex-snow.webp /pics/game-tex-ice.webp /pics/game-tex-granite.webp
    /pics/game-tex-bark.webp /pics/game-tex-meadow.webp /pics/game-tex-brass.webp /pics/game-tex-planks.webp
    /pics/snow-skier-back.webp /pics/snow-skier-left.webp /pics/snow-skier-right.webp
+   /pics/snow-gate-board.webp /pics/snow-gate-poles.webp /pics/snow-gate-flags.webp (order SNOW3: the gates are painted, RULES 17)
    /models/game-pine-snow-2.glb /models/game-peak-snow-2.glb /models/game-rock-2.glb /models/game-lantern-2.glb */
 if (document.fonts && document.fonts.load) document.fonts.load('900 40px Andika');   /* rule 13 (FIX2): the words on the boards use Andika, the round a and g; load its bold face before the first board */
 import * as THREE from '../../lib/three.module.min.js';
@@ -201,12 +202,23 @@ export async function createWorld(canvas, opt) {
     glV[i * 3] = Math.cos(a) * b; glV[i * 3 + 1] = 2 + Math.random() * 4; glV[i * 3 + 2] = Math.sin(a) * b; glL[i] = 0.9 + Math.random() * 0.5; } }
 
   /* ---------- the gates: two striped poles and a painted board with the word ---------- */
-  function stripeTex(c1) { const c = document.createElement('canvas'); c.width = 16; c.height = 128; const x = c.getContext('2d'); for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#ffffff' : c1; x.fillRect(0, i * 16, 16, 16); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
-  const poleGeo = new THREE.CylinderGeometry(0.07, 0.08, 3.4, 10); poleGeo.translate(0, 1.7, 0);
-  const poleMats = [new THREE.MeshStandardMaterial({ map: stripeTex('#d8342a'), roughness: 0.5 }), new THREE.MeshStandardMaterial({ map: stripeTex('#2457c5'), roughness: 0.5 })];
+  /* RULES 17 (order SNOW3): the poles and flags are the painted pictures, each cut from its cell and standing as a board that faces him,
+     like the painted pines (they load with the title, long before the first gate) */
+  function cell(url, n, k) { const t = texL.load(url); t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(1 / n, 1); t.offset.set(k / n, 0); t.anisotropy = 4; return t; }
+  const poleGeo = new THREE.PlaneGeometry(0.85, 3.4); poleGeo.translate(0, 1.7, 0);   /* a 256 x 1024 cell: the pole stands in its middle */
+  const poleMats = [0, 1].map(k => new THREE.MeshBasicMaterial({ map: cell('/pics/snow-gate-poles.webp', 2, k), transparent: true, alphaTest: 0.35, side: THREE.DoubleSide }));
+  const flagTex = [0, 1].map(k => cell('/pics/snow-gate-flags.webp', 2, k));
+  const boardImg = new Image(); boardImg.src = '/pics/snow-gate-board.webp';   /* the painted board; the word is written on it below */
   const BW = 3.5, BH = 1.3;
   function boardTex(word, state) {
-    const c = document.createElement('canvas'); c.width = 768; c.height = 270; const x = c.getContext('2d');
+    const c = document.createElement('canvas'); c.width = 768; c.height = 288; const x = c.getContext('2d');
+    if (boardImg.complete && boardImg.naturalWidth) {   /* the painted board (SNOW3 item 2): snow on top, the word on its pale face */
+      x.drawImage(boardImg, 0, 0, 768, 288);
+      if (state) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = state === 'right' ? 'rgba(255,196,40,.5)' : 'rgba(95,95,105,.5)'; x.fillRect(0, 0, 768, 288); x.globalCompositeOperation = 'source-over'; }
+      let fs = 150; x.font = '800 ' + fs + 'px Andika, "Trebuchet MS", system-ui, sans-serif'; while (x.measureText(word).width > 600 && fs > 56) { fs -= 6; x.font = '800 ' + fs + 'px Andika, "Trebuchet MS", system-ui, sans-serif'; }
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = state === 'dim' ? '#4a443c' : '#2b1d10'; x.fillText(word, 384, 166);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+    }
     const r = 38; x.beginPath(); x.moveTo(r, 8); x.arcTo(760, 8, 760, 262, r); x.arcTo(760, 262, 8, 262, r); x.arcTo(8, 262, 8, 8, r); x.arcTo(8, 8, 760, 8, r); x.closePath();
     const g = x.createLinearGradient(0, 0, 0, 270);
     if (state === 'right') { g.addColorStop(0, '#ffe07a'); g.addColorStop(1, '#e0a72a'); } else if (state === 'dim') { g.addColorStop(0, '#c9c2b4'); g.addColorStop(1, '#a9a194'); }
@@ -219,7 +231,7 @@ export async function createWorld(canvas, opt) {
   }
   let G = null;   /* the set of gates now on the slope */
   const planted = [];
-  const flagGeo = new THREE.PlaneGeometry(0.7, 0.45); flagGeo.translate(0.35, 0, 0);
+  const flagGeo = new THREE.PlaneGeometry(0.75, 0.75); flagGeo.translate(0.3, 0, 0);   /* a square cell: the pennant blows to the right */
   let goldPoles = false, lanternsOn = false;
   function lanesFor(n) { return n === 2 ? [-2.6, 2.6] : n === 3 ? [-4.1, 0, 4.1] : [-5.4, -1.8, 1.8, 5.4]; }
   function spawnGates(words) {
@@ -238,10 +250,11 @@ export async function createWorld(canvas, opt) {
     return G;
   }
   function clearGates() { if (!G) return; scene.remove(G.grp); G.gates.forEach(g => { g.bm.map.dispose(); g.bm.dispose(); g.board.geometry.dispose(); }); G = null; }
-  function plantPole(x, s) {
-    const mat = new THREE.MeshStandardMaterial({ color: goldPoles ? 0xf2b630 : 0x2a62d6, roughness: 0.4, metalness: goldPoles ? 0.5 : 0.1 });
-    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.2, 8), mat); p.geometry.translate(0, 1.1, 0);
-    const f = new THREE.Mesh(flagGeo, new THREE.MeshStandardMaterial({ color: goldPoles ? 0xffd54a : 0x3d7cff, side: THREE.DoubleSide, roughness: 0.6 })); f.position.y = 1.95; p.add(f);
+  const plantGeo = new THREE.PlaneGeometry(0.55, 2.2); plantGeo.translate(0, 1.1, 0);
+  function plantPole(x, s) {   /* the painted pole and flag (SNOW3 items 3, 4): blue, or the red one warmed to gold on a golden run */
+    const k = goldPoles ? 0 : 1, tint = goldPoles ? 0xffd27a : 0xffffff;
+    const p = new THREE.Mesh(plantGeo, new THREE.MeshBasicMaterial({ map: poleMats[k].map, color: tint, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide }));
+    const f = new THREE.Mesh(flagGeo, new THREE.MeshBasicMaterial({ map: flagTex[k], color: tint, transparent: true, alphaTest: 0.3, side: THREE.DoubleSide })); f.position.set(-0.05, 1.85, 0.01); p.add(f);
     const o = { m: p, x, s, t: 0 }; scene.add(p); planted.push(o); while (planted.length > 24) { const d = planted.shift(); scene.remove(d.m); }
     return o;
   }
