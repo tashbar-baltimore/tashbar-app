@@ -46,7 +46,7 @@
       "lesson": "/g1-words/ws5b.html",
       "source": "Mrs. Khaver Phonics practice 1 packet (her order: double endings, then digraphs, then -ng; words our own, same pattern)",
       "code": "WS.G1.U05B",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Blends",
@@ -74,14 +74,14 @@
       "lesson": "/g1-words/ws8b.html",
       "source": "Mrs. Khaver Phonics practice 1 packet (her order: double endings, then digraphs, then -ng; words our own, same pattern)",
       "code": "WS.G1.U08B",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "x, qu, zz",
       "lesson": "/g1-words/ws8c.html",
       "source": "Mrs. Khaver Phonics practice 1 packet (her order: after -ng, the less common letters j, v, w, x, y, z, -zz, qu; words our own, same pattern)",
       "code": "WS.G1.U08C",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Long a (a_e)",
@@ -95,7 +95,7 @@
       "lesson": "/g1-words/ws9b.html",
       "source": "Mrs. Khaver Phonics practice 1 packet (her order: first vowel teams ai, oo; words our own, same pattern)",
       "code": "WS.G1.U09B",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Long i (i_e)",
@@ -2592,7 +2592,7 @@
      },
      {
       "skill": "Irregular plurals and collective nouns",
-      "lesson": "",
+      "lesson": "/grammar/g3-21.html",
       "source": "her Grade 3 grammar book, lesson 25-26 (two book lessons: the second, a review, goes to the game)",
       "code": "GRAM.L03.16",
       "game": "The Switch Yard, line P2 Irregular Plurals (from 1.0)"
@@ -3196,35 +3196,35 @@
      },
      {
       "skill": "Commas: introductory words, direct address, series",
-      "lesson": "",
+      "lesson": "/grammar/g4-36.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "MECH.L04.02",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Quotation marks and dialogue",
-      "lesson": "",
+      "lesson": "/grammar/g4-37.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "MECH.L04.03",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Titles",
-      "lesson": "",
+      "lesson": "/grammar/g4-38.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "MECH.L04.04",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Abbreviations",
-      "lesson": "",
+      "lesson": "/grammar/g4-39.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "MECH.L04.05",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Letters: greeting, closing, commas",
-      "lesson": "",
+      "lesson": "/grammar/g4-40.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "MECH.L04.06",
       "game": "The Case Files (level to come)"
