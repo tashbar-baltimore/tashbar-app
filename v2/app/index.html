@@ -1233,13 +1233,21 @@ function enterWing(a) {
  adult = a; boy = null; document.body.classList.add('adult'); $('#signin-ui').hidden = true; $('#home').hidden = false; $('#money').hidden = true;
  $('#hi').textContent = hello(); $('#who').textContent = String(a.name || '').trim().split(/\s+/)[0] || 'Welcome';
  const w = WINGS[a.kind]; $('.halls').innerHTML = `<div class="tag wingtag" data-door="@wing"><button type="button" class="doorway" data-wing aria-label="Enter ${esc(w.name)}"><span class="dglow"></span><span class="dplaque">Enter<span class="dname"> ${esc(w.name)}</span></span></button></div>`;
- if (road) { road.wing(a.kind, () => goWing()); if (road.mode === 'gate') road.enter(); else road.arrive(); }   /* he walks up, the door opens and he goes straight in (HoS 2026-12-16); back Home, the door waits with its ENTER plaque */
+ /* the first time today on this computer: the long walk past the palace; later today: a short walk from his own walkway; any tap goes straight in (HoS 2026-12-17) */
+ let long = false; try { const k = 'tl2-walk-' + a.kind, d = ymd(new Date()); long = localStorage.getItem(k) !== d; localStorage.setItem(k, d); } catch (e) {}
+ if (road) { road.wing(a.kind, () => goWing(), long); if (road.mode === 'gate') road.enter(); else road.arrive(); skipWalk(); }   /* he walks up, the door opens and he goes straight in (HoS 2026-12-16); back Home, the door waits with its ENTER plaque */
 }
-function goWing() {
- if (busy || !adult) return; const w = WINGS[adult.kind];
- const open = () => { busy = false; closePage(); const p = document.createElement('section'); p.className = 'page'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', w.name); openRoom(w, p); };
- if (!road || matchMedia('(prefers-reduced-motion: reduce)').matches) { open(); return; }
- busy = true; setTimeout(() => { if (busy) open(); }, 9000); road.enterWing(open);
+let wingNow = null;
+function skipWalk() {   /* a tap or a key during his walk takes him straight into his room */
+ const off = () => { document.removeEventListener('pointerdown', go, true); document.removeEventListener('keydown', go, true); };
+ const go = e => { if (!adult || document.querySelector('.page')) { off(); return; } if (e.target.closest && e.target.closest('#out')) return; off(); e.preventDefault(); if (wingNow) wingNow(); else goWing(true); };
+ setTimeout(() => { if (!adult || document.querySelector('.page')) return; document.addEventListener('pointerdown', go, true); document.addEventListener('keydown', go, true); }, 400);
+}
+function goWing(now) {
+ if (busy || !adult || document.querySelector(".page")) return; const w = WINGS[adult.kind];
+ let done = false; const open = () => { if (done) return; done = true; wingNow = null; busy = false; closePage(); const p = document.createElement('section'); p.className = 'page'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', w.name); openRoom(w, p); };
+ if (now || !road || matchMedia('(prefers-reduced-motion: reduce)').matches) { open(); return; }
+ busy = true; wingNow = open; setTimeout(open, 9000); road.enterWing(open);
 }
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-wing]')) goWing(); });
 
