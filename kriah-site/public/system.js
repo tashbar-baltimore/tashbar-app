@@ -25,7 +25,9 @@ const TUNE = {
   blameDays: 7,    // a slip with no look-alike tapped: the skill shared by his slips of the last 7 days ...
   blameKeep: 12,   //   ... (at most 12 of them) takes the blame
   repairTries: 2,  // a repair lesson failed twice: stop, tell the grown-up (a sign worth checking) ...
-  repairRest: 7    //   ... and no repair of that skill for 7 days
+  repairRest: 7,   //   ... and no repair of that skill for 7 days
+  retryMax: 3,     // a word he slipped on (no look-alike tapped) comes back in the next warm-up, at most 3 of them ...
+  retryDays: 3     //   ... for up to 3 days
 };
 
 /* ---------- the record: S.sys.r[skill] = [[day, ok, hint, src], ...] ----------
@@ -54,7 +56,9 @@ function recordItem(S, show, ok, o){ o = o || {}; const C = CO(), day = o.day||0
   let hit = ids; const Y = sys(S);
   if(!ok){ const named = codeSkills(o.code).filter(id=>ids.includes(id));
     hit = named.length ? named : [blame(S, ids, day)];
-    if(!named.length){ Y.miss = (Y.miss||[]).concat([{d:day, ids}]).filter(m=>day-m.d <= TUNE.blameDays).slice(-TUNE.blameKeep); } }
+    if(!named.length){ Y.miss = (Y.miss||[]).concat([{d:day, ids}]).filter(m=>day-m.d <= TUNE.blameDays).slice(-TUNE.blameKeep);
+      if(o.src!=='c' && !(Y.retry||[]).some(x=>x.show===show)) Y.retry = (Y.retry||[]).concat([{show, say:o.say, kind:o.kind, answer:o.answer, ask:o.ask, mean:o.mean, d:day}]).slice(-TUNE.retryMax); } }   // the same word comes back tomorrow: a second slip shows what the trouble is
+  if(ok && Y.retry && !o.hint) Y.retry = Y.retry.filter(x=>x.show!==show || x.d===day);
   hit.forEach(id => push(S, id, day, ok, o.hint, o.src));
   if(Y.now && ok && !o.hint) ids.forEach(id => { Y.now.right[id] = 1; });
   if(!ok && o.src!=='c') hit.forEach(id => repairCheck(S, id, day));
@@ -109,6 +113,8 @@ function warmup(S, day, at){ const C = CO(), r = sys(S).r, lastDay = id => { con
   const lastWrong = id => { const h=r[id]; return h&&h.length&&!h[h.length-1][1] ? 0 : 1; };   // just missed: back the very next day
   const soft = taught.filter(id=>['once','missed'].includes(state(S,id))).sort((a,b)=>lastWrong(a)-lastWrong(b) || beat(a)-beat(b) || lastDay(a)-lastDay(b) || C.teachOf(a)-C.teachOf(b));
   const out = [], seen = new Set();
+  (sys(S).retry||[]).filter(x=>x.d < day && day-x.d <= TUNE.retryDays && [...C.skillsOf(x.show, x.kind, x.answer)].every(id=>{ const t=C.teachOf(id); return t>=0 && t<at; })).slice(0, TUNE.retryMax).forEach(x => {
+    const ids = [...C.skillsOf(x.show, x.kind, x.answer)]; seen.add(x.show); out.push(Object.assign({}, x, {say:x.say||C.sayOf(x.show), why:blame(S, ids, day), again:true})); });   // yesterday's slips, the same words
   for(const id of slip.concat(soft)){ if(out.length>=TUNE.warmMax) break; if(out.some(it=>C.skillsOf(it.show, it.kind, it.answer).has(id))) continue;   // one item can warm up more than one skill
     const it = itemFor(id, at, day); if(it && !seen.has(it.show)){ seen.add(it.show); out.push(Object.assign({}, it, {why:id})); } }
   return out; }
