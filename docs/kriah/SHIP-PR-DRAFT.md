@@ -8,6 +8,8 @@ Title: `Kriyah Kingdom: one course, Alef to chumash, read in the land's own room
 ## What changed
 - One map of 67 lessons in 10 lands (the Chumash Hall last: Bereishis 1:1-10 and 1:13, Prince = that land passed) (`course.js`), each naming the skills it teaches; one record per skill (`system.js`): solid, slipping.
 - A boy who already practiced on the live site is never sent back to Alef: his golden door and the grown-up's one gold button ("Find his place") open placement first (`fromOld()`, `tests/play-fromold.js`).
+- A new family starts alone: sign-up ends with "Where does he start?" (just starting: lesson 1; reads some Hebrew: the checkup first, then his gate).
+- The parent's card shows his week (read on N of 7 days) and one thing to do at home; the rebbe and principal count a boy as started once he passed a lesson.
 - Placement walks the course; each day a warm-up (his slipping skills first) then his lesson (review, I do, we do, you do, check).
 - Gates: 90% and every new skill read right; a skill slipping 3 times brings a short repair lesson; a repair failing twice becomes
   "worth checking" for the grown-up.
