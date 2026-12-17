@@ -1201,8 +1201,11 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
 - 23:37 DONE (goal 3, rebbe and principal): "begun" = a checkup or a course lesson passed (app.js `begun`); before, a boy with 30
   lessons and no checkup was "Checkup not done yet" in his rebbe's class and "just started" on the principal's page. "Moving up" also
   counts course lessons (report.js snapshot keeps `lessons`). play-cloud 29 pass.
-- NEXT (ROOMS-WORLD): when #1512/#1513 are in, play the pre-live link itself as a new family (account, where he starts, first lesson) at
-  390 and 1366; the principal's page at 390 (its table is wide: check it scrolls inside its box). The door leaves when they come.
+- 23:55 REVIEW (session_01RHWB48, not written by me): 3bf3df3 (PRELIVE-TEST 13 names the real greeting), 1f9871a (My palace never
+  shows Library/Treasury locked), 932c4fd (staff page gold; kept at my merge): right. Checked: a Google popup sign-up and an added second
+  boy both reach "Where does he start?" (Store.onUser resumes JOIN; the adding flow has 'start'). The principal's wide table scrolls in its box.
+- NEXT (ROOMS-WORLD): the pre-live address (kriyah-kingdom--prelive-*.web.app) is not on these sessions' network list, so it cannot be
+  played from here: the local and emulator runs are the same code. When the HoS sends changes, seat FEEDBACK. The door leaves when they come.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
 **FOR HEART (REVIEW, session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17, read dab2248 heart.js + its app.js/quest.js hooks; heart.test passes):**
