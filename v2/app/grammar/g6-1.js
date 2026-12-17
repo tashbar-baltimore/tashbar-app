@@ -14,7 +14,7 @@
      (will fold) and verbs with up (held up): no simple-predicate item has either.
    TWO-RIGHT TEST (PROMPT-V6 4.2): every kind item was read with each other kind; no item is a strong command with !, no
      item hides its end mark (MISTAKES 50), and every 'asked ... ' line keeps the past so no tense decoy is also right
-     ('where the tape is' is right English, so 'is' is never a tile); build decoys are wrong English ('did', '?', 'should').
+     ('where the tape is' is right English, so 'is' is never a tile); build decoys are wrong English ('?', 'should'); 'did' is never a tile ('Ezra did ask who made it.' is right English).
    Builds on: Level 4, Lessons 1 and 2 (four kinds of sentences; subjects and predicates). Engine: gr-unit.js (C.per 5: 15 in practice). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var KIND = 'What kind of sentence is it?';
@@ -88,9 +88,9 @@ GRU({
   ],
   L3: [
     B('Fold the blankets.', MC, 'A command starts with the verb: <b>Fold the blankets.</b>', ['should', 'folded'], { show: S('You should fold the blankets.') }),
-    B('Ezra asked who made the sign.', TQ, 'It tells what he asked: <b>Ezra asked who made the sign.</b>', ['?', 'did'], { show: S('Ezra asked: Who made the sign?') }),
+    B('Ezra asked who made the sign.', TQ, 'It tells what he asked: <b>Ezra asked who made the sign.</b>', ['?'], { show: S('Ezra asked: Who made the sign?') }),
     B('Put the hats on the top shelf.', MC, 'A command starts with the verb: <b>Put the hats on the top shelf.</b>', ['should', 'puts'], { show: S('You should put the hats on the top shelf.') }),
-    B('Menachem asked if the sale was over.', TQ, 'It tells what he asked: <b>Menachem asked if the sale was over.</b>', ['?', 'did'], { show: S('Menachem asked: Is the sale over?') }),
+    B('Menachem asked if the sale was over.', TQ, 'It tells what he asked: <b>Menachem asked if the sale was over.</b>', ['?'], { show: S('Menachem asked: Is the sale over?') }),
     B('The rebbe asked us to fold the blankets.', 'Tell what the rebbe said. Use a period.', 'It tells what he said: <b>The rebbe asked us to fold the blankets.</b>', ['?', 'folds'], { show: S('The rebbe said: Fold the blankets.') }),
     B('Yehuda asked how much the scarves cost.', TQ, 'It tells what he asked: <b>Yehuda asked how much the scarves cost.</b>', ['?', 'do'], { show: S('Yehuda asked: How much do the scarves cost?') })
   ],
@@ -106,7 +106,7 @@ GRU({
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>Avrumi asked where the scarves were?</b>',
     opts: ['It tells about a question. It needs a period.', 'It asks a question. The ? is right.', 'It is a command. It needs a !.'], right: 0,
     why: 'It tells what Avrumi asked: <b>Avrumi asked where the scarves were.</b>', pay: 'A statement!',
-    fix: B('Avrumi asked where the scarves were.', 'Fix it. Build it.', 'It tells what he asked, so it ends with a period.', ['?', 'did']) },
+    fix: B('Avrumi asked where the scarves were.', 'Fix it. Build it.', 'It tells what he asked, so it ends with a period.', ['?']) },
   mixed: [
     P('Which word is a proper noun?', '<b>We held the sale on Sunday.</b>', ['sale', 'Sunday', 'held'], 1, '<b>Sunday</b> names one day. It has a capital.'),
     P('Which word fits?', '<b>Ezra and Yisroel ___ the sign last night.</b>', ['makes', 'is making', 'made'], 2, 'Last night is past: <b>made</b>.'),
@@ -122,7 +122,7 @@ GRU({
     P(SP, '<b>The boys in the lobby counted the money.</b>', ['money', 'lobby', 'counted'], 2, 'The verb is <b>counted</b>.'),
     T('Rabbi Rosen thanked every boy at the sale.', ['thanked', 'every', 'boy', 'at', 'the', 'sale'], CP, 'What did he do? <b>thanked every boy at the sale</b>.'),
     B('Hang the scarves on the rack.', MC, 'A command starts with the verb: <b>Hang the scarves on the rack.</b>', ['should', 'hangs'], { show: S('You should hang the scarves on the rack.') }),
-    B('Menachem asked if the coats were warm.', TQ, 'It tells what he asked: <b>Menachem asked if the coats were warm.</b>', ['?', 'did'], { show: S('Menachem asked: Are the coats warm?') }),
+    B('Menachem asked if the coats were warm.', TQ, 'It tells what he asked: <b>Menachem asked if the coats were warm.</b>', ['?'], { show: S('Menachem asked: Are the coats warm?') }),
     W('Who is right?', '<b>The rebbe told us to hang the coats.</b> What kind is it?', ['Avrumi', 'A command. It says hang.'], ['Yehuda', 'A statement. It tells what he said.'], 1, 'It tells what the rebbe said: a <b>statement</b>.', { c: ['Binyamin', 'A question. It asks for help.'] }),
     So('Sort by kind.', KB, [['Ezra asked who baked it.', 0], ['Who baked it?', 1], ['Bake it tonight.', 2], ['What a cake!', 3]], 'Tells: <b>Ezra asked who baked it.</b> Asks: <b>Who baked it?</b> Command: <b>Bake it tonight.</b> Strong feeling: <b>What a cake!</b>')
   ],
