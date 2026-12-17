@@ -249,7 +249,23 @@
     var api = {
       flat: false, setTracks: setTracks, toot: toot,
       /* SW-4 review: the Night Express runs at night: dark sky with stars, moonlight, the fog of the evening; other platforms by day */
+      /* the story (GDIR 1): the opening flies from the station down to the lever frame while Reb Yona speaks; tap to skip */
+      opening: function (done) {
+        var from = new T.Vector3(0, 24, -52), to = camBase.clone(), lf = new T.Vector3(0, 4, -60), lt = look.clone(), fin = false, lk = new T.Vector3();
+        function end() { if (fin) return; fin = true; removeEventListener('pointerdown', end); fit(); if (done) done(); }
+        if (reduce) return end();
+        addEventListener('pointerdown', end);
+        tween(5.2, function (t) { if (fin) return; var e = ease(t); cam.position.lerpVectors(from, to, e); cam.lookAt(lk.lerpVectors(lf, lt, e)); }, end);
+      },
+      /* the finale of a chapter: the late Friday light turns gold as the last trains leave */
+      setDusk: function (on) {
+        api.setNight(false); document.body.classList.toggle('sw-dusk', !!on); if (!on) return; var d = api._day;
+        d.lights.forEach(function (x) { x[0].color.copy(new T.Color(x[0].isDirectionalLight ? '#ffc078' : '#ffd8a8')); });
+        if (scene.fog && d.fog) scene.fog.color.copy(new T.Color('#f2b06a'));
+        if (St.skyDome) St.skyDome.material.color.set('#ffc98a');
+      },
       setNight: function (on) {
+        document.body.classList.remove('sw-dusk');
         if (!api._day) { var lights = []; scene.traverse(function (o) { if (o.isLight) lights.push(o); });
           api._day = { lights: lights.map(function (o) { return [o, o.intensity, o.color.clone()]; }), fog: scene.fog && scene.fog.color.clone(), exp: St.renderer.toneMappingExposure }; }
         var d = api._day;
@@ -355,13 +371,16 @@
   function stars(id) { var n = (P.lv[id] || {}).stars || 0; return '<span class="sw-stars" aria-label="' + n + ' stars">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= n ? 'on' : '') + '">★</i>'; }).join('') + '</span>'; }
 
   /* ---------- 1. the opening: Reb Yona needs a signalman ---------- */
+  var opened = false;
   function title() { music(false);
     R = null; armed = false; $('#card').hidden = true; $('#levers').innerHTML = '';
-    var first = !P.seen, lines = first ? ['Good morning! I am Reb Yona, the stationmaster.', 'Families are waiting to go home. The trains leave at 8 o\'clock, when they are full.', 'Read each word car. Send it to the right train!']
-      : ['Welcome back, signalman!', 'The trains are waiting.'];
-    ui.innerHTML = '<div class="sw-panel sw-title"><h1>The Switch Yard</h1><p class="sw-sub">Read the car. Pull the lever.</p>' + bubble(lines) + go(first ? 'Start' : 'To the station') + '</div>';
+    var first = !P.seen, lines = first ? ['Good morning! I am Reb Yona, the stationmaster.', 'It is Friday. Families must get home before Shabbos.', 'A train leaves when it is full. Read each word car and send it to the right train!']
+      : ['Welcome back, signalman!', 'More families need to get home before Shabbos.'];
+    function panel() { if (R) return; ui.innerHTML = '<div class="sw-panel sw-title"><h1>The Switch Yard</h1><p class="sw-sub">Read the car. Pull the lever.</p>' + bubble(lines) + go(first ? 'Start' : 'To the station') + '</div>';
+      $('#go').onclick = function () { P.seen = true; save(); if (first) intro(nextLevel().id); else map(); }; }
     speak(lines.join(' '));
-    $('#go').onclick = function () { P.seen = true; save(); if (first) intro(nextLevel().id); else map(); };
+    if (W && W.opening && !opened) { opened = true; ui.innerHTML = '<div class="sw-skip">Tap to skip</div>'; W.opening(panel); return; }
+    panel();
   }
 
   /* ---------- 2. the station: every line, by platform ---------- */
@@ -386,6 +405,11 @@
     q2: { text: 'Golden cars: get them right the first time. Missed cars wait on the siding: win them back.', gold: true, siding: true },
     /* the Level 4 lines (seat 3G, 2026-12-16): golden cars, the siding, and the night express at 8 in a row */
     q4: { text: 'Night run: golden cars, the siding, and the night express at 8 in a row.', streak: 8, done: 'The night express is through!', gold: true, siding: true } };
+  /* the story of each chapter (GDIR 1): who is waiting for these trains; Reb Yona says it before every line */
+  var STORY = { p1: 'These families packed their Shabbos food. Fill their trains!', p2: 'The market is closing. The shoppers need to get home.',
+    p3: 'Crates of flour for the Shabbos challah must go out today.', p4: 'Here two tracks meet. Read each car with care!',
+    p5: 'The clock is moving. These are the last trains of the day.', q1: 'Boys from the yeshiva are going home for Shabbos.',
+    q2: 'A family is moving to a new home. Their things must get there before Shabbos.', q4: 'It is Thursday night. The Night Express takes families home early for Shabbos.' };
   function goal() { return R ? GOAL[B.level(R.lv).ch] || {} : {}; }
   function sidingOn() { return R && (B.level(R.lv).ch === 'p5' || !!goal().siding); }
   /* ---------- 3. before a line: How to do it (the lesson's steps and one worked car) ---------- */
@@ -394,10 +418,10 @@
     if (W && W.setTracks) W.setTracks(colorsOf(lv));
     if (W && W.setNight) W.setNight(l.ch === 'q4');
     var levs = B.PAIR[l.op] ? '' : '<div class="sw-tracks">' + B.tracks[l.op].map(function (t) { return '<span style="--c:' + (B.colors[t] || '#2f6fd0') + '">' + esc(B.label(t)) + '</span>'; }).join('') + '</div>';
-    ui.innerHTML = '<div class="sw-panel sw-intro"><small>' + esc(chName(l.ch)) + '</small><h1>' + esc(l.name) + '</h1>' + levs +
+    ui.innerHTML = '<div class="sw-panel sw-intro"><small>' + esc(chName(l.ch)) + '</small><h1>' + esc(l.name) + '</h1>' + (STORY[l.ch] ? bubble([STORY[l.ch]]) : '') + levs +
       '<ol class="sw-steps">' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
       '<p class="sw-ex"><b>Example:</b> <q class="sw-exs">' + esc(h.exSent) + (/^(ask|cmd|kind4)$/.test(l.op) ? '<span class="sw-endbox" aria-label="end mark missing"></span>' : '') + '</q> ' + esc(h.exRest) + '</p>' + (GOAL[l.ch] ? '<p class="sw-goal">' + esc(GOAL[l.ch].text) + '</p>' : '') + go('Start the line') + '</div>';
-    speak(l.name + '. ' + h.steps.join(' '));
+    speak((STORY[l.ch] ? STORY[l.ch] + ' ' : '') + l.name + '. ' + h.steps.join(' '));
     $('#go').onclick = function () { start(lv); };
   }
 
@@ -652,12 +676,14 @@
     P.lv[r.lv] = { pass: !!(old.pass || pass), best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st) }; save();
     $('#card').innerHTML = '<div class="sw-q">' + (pass ? 'All aboard! On\u00a0time.' : 'The trains are loaded.') + '</div>';
     speak(pass ? 'All aboard! The trains leave on time!' : 'The trains are loaded. Try the line again to get more right the first time.');
-    music(false); if (pass) { S.banner('<b>All aboard!</b> On time!'); W.signal('#2fbf4f'); W.cheer(); sfx('game-jingle-summit', 0.7); }
+    var chLs = B.levels.filter(function (o) { return o.ch === l.ch; }), chEnd = pass && chLs[chLs.length - 1].id === r.lv;   /* the chapter's last line: its finale */
+    music(false); if (pass) { S.banner(chEnd ? '<b>' + esc(chName(l.ch)) + ': every train is out!</b>' : '<b>All aboard!</b> On time!'); W.signal('#2fbf4f'); W.cheer(); sfx('game-jingle-summit', 0.7); }
+    if (chEnd && W.setDusk && l.ch !== 'q4') W.setDusk(true);
     W.leave(function () {
       $('#card').hidden = true;
       var html = '<h2>' + (pass ? 'On time!' : 'Good work, signalman!') + '</h2>' + S.finish(st).replace(/ · <b>\d+<\/b> on the [^<·]*/, '') +   /* one number on the card: the cars right */
         '<p class="sw-res">' + ok + ' of ' + n + ' cars right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + (r.golds ? ' · golden cars: ' + r.gold + ' of ' + r.golds : '') + '</p>' +
-        '<p class="sw-res2">' + (pass ? esc(l.name) + ': done.' : 'Get ' + Math.ceil(PASS * n) + ' of ' + n + ' right the first time to finish the line.') + '</p>';
+        '<p class="sw-res2">' + (chEnd ? 'Every family on ' + esc(chName(l.ch)) + ' will be home before Shabbos!' : pass ? 'The families are on their way home. ' + esc(l.name) + ': done.' : 'Get ' + Math.ceil(PASS * n) + ' of ' + n + ' right the first time to finish the line.') + '</p>';
       var nx = B.rung(l.skill).filter(function (o) { return !passed(o.id); })[0];
       if (FROM) {
         ui.innerHTML = '<div class="sw-panel sw-end">' + html + '<div class="sw-btns">' + go('Back to the lesson') + plainBtn(pass ? 'Play on' : 'Try again', 'again') + '</div></div>';

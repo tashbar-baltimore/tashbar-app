@@ -134,3 +134,13 @@ Next after these: g2-23 I and me (pick I/me with "cover the other name"), g2-24 
 3. Wide screens (1000 px and up, landscape): the card stands at the left, 430 px, so the trains, the switch and Reb Yona show while he reads (sw.css). Phone: the card stays at the top (no room at the side). Taps on the cars in the yard (GDIR change 1 proper) still open: after changes 7 and 8.
 - Next: GDIR re-score (ask in LANES), then changes 7 and 8, then batch 5.
 - Test on the final code: node v2/tests/switch-yard.js 23 ok, 0 FAIL (2026-12-17 06:10 UTC).
+
+## 2026-12-17 06:40 UTC: realign (PROMPT-V6 sections 1, 2, 5, 6; RULES 16, 17), hash read 2bce9bf86
+- Seat 3G stays on the Switch Yard (section 2A): story, suspense, then the other low scores, GDIR re-score after each step. Batch 5 (new lines) waits until the game is at 4s.
+- Story step built (GDIR 1):
+  - Opening: on the title, the camera flies from above the station down the yard to the lever frame (5 s, tap to skip, none with reduced motion) while Reb Yona speaks: "It is Friday. Families must get home before Shabbos. A train leaves when it is full."
+  - Chapters: one story line each (`STORY` in game.js: who is waiting for these trains), in Reb Yona's bubble and voice before every line. Decided: the Night Express is Thursday night (a Friday-night train would be Shabbos).
+  - Each run: the end card says the families are on their way home. Chapter finale (the chapter's last line passed): banner "<chapter>: every train is out!", the late Friday light turns gold (`setDusk`, a warm filter on the 3D view), card: "Every family on <chapter> will be home before Shabbos!"
+  - Looked at 1366: the fly-in, the title, the chapter line on the intro, the gold light.
+- Stand-ins (RULES 17) still drawn in code: the lever frame and levers, the switch blades and rails, the island platforms and canopies, the signal post, the clock on its post, the word cars (plates that carry the words), the far city blocks, hills. The cars carry text, so they stay plates. Next kit (GAME-E3-4) only if GDIR lists them.
+- Next (exact): run the test (in progress), then the suspense step (GDIR 2): a big final line in every chapter (the chapter's last line: more cars, the express races the clock in practice only) and the clock's last minutes building; then ask GDIR to re-score story + suspense.
