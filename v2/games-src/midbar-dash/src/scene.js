@@ -36,11 +36,11 @@ export const V = { q: 2, scale: 1, t: 0 };
 export let renderer, scene, camera, composer, bloom, finalPass, sun, hemi, doorLight, lampLight, theme = THEMES.W1, wid = 'W1';
 export const T = {};   // shared textures and materials
 const FinalShader = {
-  uniforms: { tDiffuse: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uTime: { value: 0 }, uStorm: { value: 0 }, uSun: { value: new THREE.Vector3(0.3, 0.6, 1) }, uFocus: { value: 0.42 },
+  uniforms: { tDiffuse: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uTime: { value: 0 }, uStorm: { value: 0 }, uHaze: { value: 0 }, uSun: { value: new THREE.Vector3(0.3, 0.6, 1) }, uFocus: { value: 0.42 },
     uExposure: { value: 1.0 }, uGold: { value: 0 }, uDark: { value: 0 }, uNight: { value: 0 }, uLamp: { value: new THREE.Vector2(0.5, 0.35) }, uDof: { value: 1 }, uTint: { value: new THREE.Vector3(1.03, 1, 0.95) }, uRay: { value: 0.45 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
   fragmentShader: `
-    uniform sampler2D tDiffuse; uniform vec2 uRes, uLamp; uniform float uTime, uStorm, uFocus, uExposure, uGold, uDark, uDof, uRay, uNight; uniform vec3 uSun, uTint; varying vec2 vUv;
+    uniform sampler2D tDiffuse; uniform vec2 uRes, uLamp; uniform float uTime, uStorm, uHaze, uFocus, uExposure, uGold, uDark, uDof, uRay, uNight; uniform vec3 uSun, uTint; varying vec2 vUv;
     float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
     float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
     float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 4; i++){ v += a*noise(p); p = p*2.03 + 7.1; a *= 0.5; } return v; }
@@ -67,6 +67,12 @@ const FinalShader = {
         float grains = step(0.992, hash(floor(sp * vec2(90.0, 300.0) + vec2(uTime * 160.0, uTime * 25.0)))) * smoothstep(0.1, 0.6, m);
         sand *= 0.75 + fbm(sp * 1.6 + vec2(uTime * 0.5, -uTime * 0.2)) * 0.5;
         col = mix(col, sand, m * 0.96) + vec3(0.5, 0.35, 0.18) * grains; }
+      /* RULES 16 suspense: the storm builds on screen as its meter fills (the sky darkens, dust thickens, sand streaks blow across); each right door clears it */
+      if (uHaze > 0.01) { float top = smoothstep(0.35, 0.95, uv.y); col = mix(col, col * vec3(0.46, 0.36, 0.30), uHaze * 0.8 * top);
+        col = mix(col, vec3(0.62, 0.44, 0.27), uHaze * 0.14);
+        vec2 q = uv * vec2(uRes.x / uRes.y, 1.0); float gx = q.x * 9.0 - uTime * 7.0 + hash(vec2(floor(q.y * 200.0), 3.0)) * 9.0;
+        float sk = hash(vec2(floor(gx), floor(q.y * 200.0))), taper = sin(fract(gx) * 3.14159);
+        float streak = step(0.993 - uHaze * 0.02, sk) * taper * taper * (0.35 + 0.65 * abs(uv.x - 0.5) * 2.0); col += vec3(0.50, 0.37, 0.20) * streak * uHaze * 0.55; }
       if (uNight > 0.001) { vec2 lp = (uv - uLamp) * vec2(uRes.x / uRes.y, 1.0); float pool = 1.0 - smoothstep(0.12, 0.8, length(lp));
         col *= mix(1.0, 0.3 + 0.7 * pool, uNight); col += vec3(0.015, 0.02, 0.05) * uNight * (1.0 - pool); }
       vec2 q = uv - 0.5; col *= 1.0 - dot(q, q) * 0.55; col = mix(col, vec3(0.03, 0.02, 0.02), uDark);
@@ -105,6 +111,21 @@ export function setQuality(q) {
   const ms = q >= 2 ? 2048 : 1024; if (sun.shadow.mapSize.x !== ms) { sun.shadow.mapSize.set(ms, ms); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
   renderer.shadowMap.type = q >= 1 ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
 }
+
+/* ---------------- real textures (RULES 17): library pictures replace the code-made ones as soon as they are here ---------------- */
+function meanRGB(c) { try { const k = cv(1, 1), x = k.getContext('2d'); x.drawImage(c, 0, 0, 1, 1); const d = x.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2]]; } catch (e) { return null; } }
+export function realTextures() {
+  const put = (t, b) => { const j = t && joined(b); if (!j) return null; t.image = j; t.needsUpdate = true; return j; };
+  const st = put(T.wallMat.map, 'game-tex-sandstone'); if (st) put(T.wallMat.bumpMap, 'game-tex-sandstone');
+  const wd = put(T.woodTex, 'game-tex-planks'); if (wd) { const t = tex(wd); t.wrapS = t.wrapT = THREE.RepeatWrapping; T.darkWood.map = t; T.darkWood.color.set(0x8a5a38); T.darkWood.needsUpdate = true; T.woodMat.color.set(0xe0b890); }
+  if (put(T.ripple, 'game-tex-water')) T.waterMat.color.set(0xd8f6ff);
+  put(T.rockTex, 'game-tex-canyon');
+  const rp = joined('game-tex-rope'); if (rp) { const t = tex(rp); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 60); t.rotation = Math.PI / 2; T.rope.map = t; T.rope.color.set(0xffffff); T.rope.needsUpdate = true; }
+  const sd = joined('game-tex-sand'); T.sandPic = sd ? { c: sd, m: meanRGB(sd) } : null;
+}
+/* the ground: the library sand picture tinted to this world's sand colour (code-made sand only while it has not arrived) */
+function groundTex(rgb) { const P = T.sandPic; if (!P || !P.m) return { t: tex(sandCanvas(rgb)), col: null };
+  const t = tex(P.c), f = (i) => Math.min(1.6, (rgb[i] || P.m[i]) / Math.max(1, P.m[i])); return { t, col: new THREE.Color(f(0), f(1), f(2)) }; }
 
 /* ---------------- textures made in code ---------------- */
 function radial(stops, s = 128) { const c = cv(s, s), x = c.getContext('2d'), g = x.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2); stops.forEach((st) => g.addColorStop(st[0], st[1])); x.fillStyle = g; x.fillRect(0, 0, s, s); return c; }
@@ -331,9 +352,9 @@ export function setWorld(w, D) {
   sun.color.set(theme.sun); sun.intensity = theme.sunI; hemi.color.set(theme.hemi[0]); hemi.groundColor.set(theme.hemi[1]); hemi.intensity = theme.hemi[2];
   T.wallMat.color.set(theme.wall); finalPass.uniforms.uTint.value.set(...theme.tint); finalPass.uniforms.uRay.value = w === 'W6' ? 0.25 : 0.45;
   T.sunDir = new THREE.Vector3(theme.sunAz, theme.sunEl, -1).normalize(); T.lightDir = new THREE.Vector3(-0.85, Math.max(0.3, theme.sunEl + 0.18), 0.18).normalize();
-  const sand = tex(sandCanvas(theme.sand)); sand.wrapS = sand.wrapT = THREE.RepeatWrapping;
+  const gt = groundTex(theme.sand), sand = gt.t; sand.wrapS = sand.wrapT = THREE.RepeatWrapping;
   if (groundMat) { if (groundMat.map) groundMat.map.dispose(); groundMat.dispose(); }
-  groundMat = new THREE.MeshLambertMaterial({ map: sand, vertexColors: true });
+  groundMat = new THREE.MeshLambertMaterial({ map: sand, vertexColors: true }); if (gt.col) groundMat.color.copy(gt.col);
   for (let i = 0; i < CH_N; i++) { const m = makeChunk(); fillChunk(m, 20 - i * CH_LEN); chunks.push(m); }
   /* the backdrop */
   const pic = (b) => { const j = b && joined(b); return j ? tex(j) : null; };

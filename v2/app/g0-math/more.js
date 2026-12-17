@@ -46,7 +46,7 @@
     PV.ask(sc, { kind: 'pad', n: 12, max: 2, say: 'Warm-up! What number is missing?', show: BG('11, ?, 13'), short: 'gap 11 13', why: '11, <b>12</b>, 13.' }, 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: later is more', run: function (sc) {
     G4.worked(sc, 'Which is <em>more</em>: 16 or 13?', [PATH(11, 18, [13, 16]), PATH(11, 18, [16]) + BG('16'), BG('16 is more')],
-      ['Find 13 and 16 on the path.', '16 comes later.', 'Later on the path is more.'], 'Later on the path is more. Sooner is less.');
+      ['Find 13 and 16 on the path.', '16 comes later.', 'Later on the path is more.'], 'Later on the path is more. Earlier is less.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: the full ten', run: function (sc) {
     G4.worked(sc, 'Which is more: <em>9</em> or <em>12</em>?', [F(9) + BG('9'), F(12) + BG('12'), BG('12 is more')],
@@ -59,7 +59,7 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which comes last on the path?', false];
     var it = big3([15, 18, 12]); it.pay = '18!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Does it have a full ten?', true];
-    PV.ask(sc, { kind: 'who', say: '8 or 11: which is more? Who\'s right?', show: F(8) + F(11),
+    PV.ask(sc, { kind: 'who', say: '8 or 11: which is more? Who\'s right?', show: '<div class="g1-sum"><div class="g1-hand"><i>8</i>' + F(8) + '</div><b>or</b><div class="g1-hand"><i>11</i>' + F(11) + '</div></div>',
       opts: [{ name: 'Dovid', say: '11 is more.', pic: PIC.dovid }, { name: 'Eli', say: '8 is more.', pic: PIC.eli }], right: 0,
       why: '11 is a full ten and 1 more. 8 is not even a full ten. <b>11</b> is more.', pay: 'Dovid saw the full ten!' }, 'learn', PV.go);
   } });

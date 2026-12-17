@@ -38,3 +38,4 @@ Session: session_011aBuQqi8SFUjsbP7zi7SZR, took REV5 2026-12-16 20:45 UTC. Built
 - Switch Yard: the whole `v2/tests/switch-yard.js` runs over 10 minutes; `NOBROWSER=1` checks the bank in seconds; for a small re-review, a scratch copy with only the changed lines in the 390 list does.
 - Exact next step: fetch, review any LANES row with an empty reviewer or a RE-REVIEW ask (not g4-1..30 work).
 - GRAM-G4-H (g4-36..40) reviewed: Needs work, g4-39 Dr./Drive two-right (pick and sorts); 3L3 to fix, then a RE-REVIEW by anyone but its builder (I may re-review: I built none of 36-40).
+- GRAM-G3-E (g3-21..25) reviewed: Needs work, 3 wrong answers (g3-21 sheep tap, g3-23 bare glasses x2); 3L2 to fix, then a RE-REVIEW (I may do it).

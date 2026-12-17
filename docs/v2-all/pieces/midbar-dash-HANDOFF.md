@@ -1,0 +1,41 @@
+# HANDOFF: Midbar Dash, seat GAME5 (PROMPT-V6)
+
+Seat GAME5, session_011aBuQqkM8mkJz2PV7gqw6a, from 2026-12-17 04:45 UTC. Older history: `v2/games-src/midbar-dash/HANDOFF.md` and the card `midbar-dash.md`.
+Work list: GDIR's review `docs/v2-all/reviews/midbar-dash-great.md` (scores 4 3 4 4 3 2 4 4 3 4, fails rule 13), in its order.
+
+## Done
+1. **Rule 13 (2026-12-17):** Andika everywhere: the page (`src/index.html` body and `.m3-pop`), every canvas word (play.js `LAT`), loaded before the run starts (main.js fonts), the host page's preview label. Files copied into the game's `vendor/` by build.js (the frame is sealed, so it cannot read /lib/fonts). Looked at 1366 and 390: round a and g on the title, cards, buttons.
+2. **Mistakes (GDIR change 2, 2026-12-17):** a wrong door is a sandy dead end: sand pours out of the doorway after him (play.js wrongPending), he is thrown back and sprawls in a puff of sand (already there), rings of light pulse out of the right door until he runs through it (play.js doorsTick, d.hint). No card: one short line at the bottom, "That is ג." (or "Run to the glowing door!" for word doors), and a quiet "How to do it" that opens the old card only if he asks (main.js missShow, missHide, data-m3="howopen"). The guide says the tip aloud. The run goes on by itself. Played at 1366 and 390 (auto plan WRW...): miss seen, run resumes, through the right door, line gone; no page errors.
+
+3. **Suspense (GDIR change 3, 2026-12-17):** the storm builds on screen as its meter fills: the sky darkens to dust, a warm haze thickens, short sand streaks blow across (scene.js final pass, uniform uHaze = R.storm; play.js sets it; off in calm mode). Each right door already lowers R.storm, so the sky clears. Looked at storm 0.1, 0.5, 0.9 at 1366 and 0.9 at 390: doors and their letters stay readable.
+4. **Sound (GDIR change 4, 2026-12-17):** recorded music from the library: W1 and W5 game-music-city, W2 mus-rock-board, W3 game-music-play, W4 mus-gameshow-board, W6 and calm runs game-music-kingdom, the Great Gate game-music-boss (audio.js REC, recStart, boss; main.js phase change). A whoosh (sfx-whoosh-2) through a right door, a thunk (sfx-thunk) on a wrong one, game-jingle-start at the run start, game-jingle-chapter at the end. The frame asks for them at boot (`clips`); the host page fetches them from /sounds/ (index.html SOUNDS, which also makes the 2.0 build copy them). The code tune plays only until a recording arrives. Checked: all 11 arrive, W1 run plays game-music-city, no errors (not heard: the test browser has no speakers).
+5. **Stand-ins, textures (RULES 17, 2026-12-17):** library textures replace the code ones as soon as they arrive (scene.js realTextures, groundTex; main.js TEXPICS asked with the basic pictures; data.js ART; build.js ships game-tex-*): walls game-tex-sandstone (also its bump), wood and dark wood game-tex-planks, water game-tex-water, gorge rock game-tex-canyon, rope game-tex-rope, the ground game-tex-sand tinted to each world's sand colour. The code ones stay only as a fallback while loading. Looked at W1.1, W2.1, W3.1, W5.1 at 1366: no errors.
+6. **Rule 12 (NEVER BEND, 2026-12-17):** no counting gate has only 2 doors. (a) A sort with 2 groups (136 of 166 rule items, Worlds 4-5) is a double gate: a second word from the same sort on the next wall, with its own sign; the find card and the guide switch to it once he is through the first wall; it counts as right only when both are right (learn.js gate: g.partner, g.parts with a prompt each; main.js makeWall prompt per part, right(), sayDoors). (b) Calm runs and the easier gate after misses now use 3 doors too (learn.js n = 3). (c) A gate that would have under 3 doors (Patach in W2.2, only 2 nekudos known) is skipped and practiced inside its syllables, as Kometz already was (learn.js next, bad). Builds keep 2-3 pieces a step (he builds the answer). Checked with a simulation of every level, 6 runs each, plain and calm: kinds hear:3, name:3, mean:3, rule:3, rule double 2-2, builds; no 2-door gate left. Played W4.1 at 1366: sign and card match on both walls, no errors.
+   Known: a miss on the second word shows the first word's "How to do it" card (only if he taps it); the answer is recorded for the first word.
+
+## Next (exact)
+5c. Stand-ins left: lanterns, chest, water jar, cave mouth, rocks/boulder built from shapes (search the library; else one kit order, model `docs/art-orders/GAME-E5-3.md`).
+6. **Feel (change 5):** doors at least 60 px wide on a phone before he must choose (the zoom from 2026-12-16 gives ~90 px; measure).
+Then ask GDIR to re-score (line in the review queue in LANES.md).
+
+## Stand-ins (RULES 17: code-drawn, to be replaced)
+| What | Where in code | Picture to use |
+|---|---|---|
+| DONE 2026-12-17: Stone of the door walls (and its bump) | scene.js stoneCanvas -> T.wallMat, T.gildMat | library `game-tex-sandstone` (or `goldstone`) |
+| DONE: Wood of planks, posts, doors' frames | scene.js woodCanvas -> T.woodMat; T.darkWood (plain colour) | library `game-tex-planks`; dark wood: `game-tex-bark` or planks tinted |
+| DONE: Water (pools, springs) | scene.js rippleCanvas -> T.waterMat | library `game-tex-water` |
+| DONE: Gorge rock | scene.js rockCanvas -> T.rockTex | library `game-tex-canyon` |
+| DONE: Sand ground | scene.js sandCanvas (per world colour) | library `game-tex-sand` |
+| DONE: Rope of the bridge | T.rope (plain colour) | library `game-tex-rope` |
+| Sky when no picture | scene.js skyCanvas (fallback only; worlds have sky pictures) | keep as fallback |
+| Lanterns (box + cone + ring), the chest (boxes), the water jar (lathe), the cave mouth, rocks and boulder (lumpy shapes) | moments.js 24, 37, 157-164; play.js 154-166 | library first (search: lantern, chest, jar, rock); else the game's kit order |
+| A boy built from capsules | play.js codeBoy | only when the runner pictures are missing (never in the built game); remove when Order 9 is in |
+| Waterfall streaks, glows, sparks, rings, puffs | scene.js fallCanvas, T.spark/glow/ring/puff/mist | light and effects: allowed |
+
+## Decided, and why
+- Font files are copied into the game (not linked) because play.html runs in a sealed frame.
+- The miss line is one line plus a quiet button (rule 15: at most one short line); the full "How to do it" card stays reachable, because the meet card's teaching is still worth having when he asks.
+
+## How to check
+- `cd v2/games-src/midbar-dash && npm install --ignore-scripts` once; `node v2/games-src/midbar-dash/build.js`; `V2_OUT=<dir> node v2/build.js`; serve `<dir>` with `Access-Control-Allow-Origin: *`.
+- Playwright: open `/games/midbar-dash/`, take the `play.html` frame, `MD3.auto(true,'WRWRRR')`, click Play, click every `.tlk-main` until `MD3.R.on && !MD3.R.paused`; watch `#miss` and `MD3.P.fall`.

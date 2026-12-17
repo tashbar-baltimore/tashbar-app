@@ -71,9 +71,10 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
 | The Builders' Yard (2026-12-17, 27950503) | 2 | 2 | 3 | 2 | 3 | 4 | 3 | 4 | 2 | 4 | no | `reviews/builders-yard-great.md` |
 | The Sky Bridges RE-SCORE (2026-12-17 03:42, 92517f1b, rule 15 in) | 3 | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 4 | 4 | no | `reviews/sky-bridges-great.md` |
 | The Sky Bridges (2026-12-17, 4724c86d, before 2G2's rule-15 upgrade) | 3 | 3 | 3 | 3 | 3 | 2 | 4 | 4 | 4 | 4 | no | `reviews/sky-bridges-great.md` |
+| The Switch Yard RE-SCORE (2026-12-17 04:55, 905c6224) | 3 | 2 | 3 | 3 | 3 | 2 | 3 | 4 | 4 | 3 | no | `reviews/switch-yard-great.md` |
 | The Switch Yard (2026-12-17, d83cb80b) | 2 | 2 | 2 | 2 | 3 | 2 | 3 | 4 | 2 | 3 | no | `reviews/switch-yard-great.md` |
 | The Case Files (2026-12-17, 0b3d78a9) | 3 | 3 | 3 | 3 | 4 | 2 | 4 | 4 | 2 | 4 | no | `reviews/case-files-great.md` |
 | Snowline (2026-12-17, d8eec0fd; feel not measured) | 3 | 3 | 3 | 4 | 3 | 3 | 4 | 4 | 2 | 3 | no | `reviews/snowline-great.md` |
-| Midbar Dash (2026-12-17, 57dc7fd1; feel not measured; fails rule 13: system font) | 4 | 3 | 4 | 4 | 3 | 2 | 4 | 4 | 3 | 4 | no | `reviews/midbar-dash-great.md` |
+| Midbar Dash (2026-12-17, 57dc7fd1; feel not measured; rule 13 fixed 04:42) | 4 | 3 | 4 | 4 | 3 | 2 | 4 | 4 | 3 | 4 | no | `reviews/midbar-dash-great.md` |
 | Quiz Showdown (2026-12-17, 6b97a59c; teacher-run show) | 3 | 4 | 3 | 4 | 4 | 3 | 4 | 3 | 4 | 3 | no | `reviews/quiz-show-great.md` |
 | Kindergarten Kriyah, first stop only (2026-12-17, a7b29809; feel not measured; app words on screen; rule 13 font) | 4 | 3 | 3 | 4 | - | 4 | 4 | 4 | 3 | 4 | no | `reviews/k-kriyah-great.md` |

@@ -12,7 +12,7 @@
     dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var why = function (n, a) { return n + ' is ' + a + ' and <b>' + (n - a) + '</b>. ' + a + ' and ' + (n - a) + ' make ' + n + '.'; };
   /* he puts the hiding part, then writes how many he put */
-  var hide = function (n, a, say) { if (!n) { n = R(4, 10); a = R(1, n - 1); } var it = G1M.add(a, n - a, say || n + ' in all. ' + a + ' are out. Put the rest.', why(n, a));
+  var hide = function (n, a, say) { if (!n) { n = R(4, 10); a = R(1, n - 1); } var it = G1M.add(a, n - a, say || n + ' in all. ' + a + (a === 1 ? ' is' : ' are') + ' out. Put the rest.', why(n, a));
     it.n = n - a; it.cue = n + ' is ' + a + ' and ?'; it.qsay = n + ' in all. How many are hiding?'; it.miss = false; it.short = 'hide ' + n + ' ' + a; return it; };
   var part = function (n, a) { if (!n) { n = R(4, 10); a = R(1, n - 1); } return { kind: 'pad', n: n - a, max: 2, say: 'What is the other part?', show: F(a) + BG(n + ' is ' + a + ' and ?'), short: n + ' is ' + a + ' and', why: why(n, a) }; };
   /* tap every way to make n: 3 right pairs among 6 cards */
