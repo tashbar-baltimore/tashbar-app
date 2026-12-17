@@ -72,6 +72,12 @@ const NAMES=/\b(Alef|Beis|Veis|Gimmel|Daled|Hei|Vov|Zayin|Ches|Tes|Yud|Kaf|Chaf|
     await touch(gsel); ok(await p.waitForSelector('[data-g]',{timeout:8000}).then(()=>true,()=>false), `${W}: touch: the same door tapped again takes him into the Garden`);
     await touch('[data-g=catch]'); await p.waitForTimeout(500); ok(!!await p.$('[data-g=catch].kkarm') && !await p.$('.crownbox'), `${W}: touch: a garden game's first tap says its name and glows`);
     await touch('[data-g=catch]'); ok(await p.waitForSelector('.crownbox',{timeout:8000}).then(()=>true,()=>false), `${W}: touch: the second tap starts the game`);
+    // walking into the Treasury, My palace and the Library: the General says where he is (VOICE-LINES room-*)
+    for(const [d,want] of [['treasury','Your treasure!'],['map','Your palace!'],['library','Your library!']]){
+      await p.goto(url); await p.waitForSelector('[data-boy], .kkdoor',{timeout:20000}); if(await p.$('[data-boy]')) await p.click('[data-boy]',{force:true}); await KK.passGate(p); await p.waitForTimeout(2500);
+      await p.evaluate(()=>{ __given.length=0; __machine.length=0; }); await p.click(W>1000?`.kkdoor[data-door=${d}]`:`.kkdock [data-door=${d}]`,{force:true});
+      const got=await p.waitForFunction(w=>__given.some(t=>t.startsWith(w)) && __machine.some(t=>t.startsWith(w)), want, {timeout:10000}).then(()=>true,()=>false);
+      ok(got, `${W}: walking into ${d} the General says "${want} ..." aloud`); }
     await p.close(); }
   ok(!errs.length, 'no page errors'+(errs.length?' ('+errs.slice(0,3).join(' | ')+')':''));
   await b.close(); srv.close(); process.exit(bad?1:0); })();

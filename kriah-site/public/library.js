@@ -79,7 +79,7 @@ const BOOKS = [
   ['אָדָם יָם חָכָם','aw-dawm yawm chaw-chawm','a person, the sea, wise']]},
  {id:'kometz2', name:'Kometz words', cover:'הָר', lines:[
   ['חָלָב לָבָן מָן','chaw-lawv law-vawn mawn','milk, white, the mon in the midbar'],
-  ['עָף קָם דָּן','awf kawm dawn','flies, got up, Dan (a shevet)'],
+  ['עָף קָם דָּן','awf kawm dawn','it flies, got up, Dan (a shevet)'],
   ['הָר נָהָר רָם','hawr naw-hawr rawm','a mountain, a river, high'],
   ['בָּרָד מָר הָדָר','baw-rawd mawr haw-dawr','hail, bitter, beauty'],
   ['שָׁם שָׁר רָן','shawm shawr rawn','there, he sings, sings with joy'],
