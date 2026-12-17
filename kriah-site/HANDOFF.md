@@ -974,6 +974,9 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   words at every size (site.css `.kkguide.court:not(.w3)`), and a lesson done cheers there too (gate.js courtyard o.won). play-doors checks both sizes.
   REVIEW 14:03-14:05: second eye on LESSONS' 31 items (right); palace/Map findings R1-R3 FOR SPINE + ROOMS-STAGE (HANDOFF SPINE).
 - 14:23 DONE E20: the garden's "Back to the courtyard" readable (site.css .kkplaque.quiet: dark glass, white words); play-garden passes.
+- 14:38 DONE E21: on an upright phone the new-rank crowd fits the narrow view (world.js ceremony). Measured: the first screen shows in 1.9 s
+  on a 10 Mbps line (biggest: course-items.js 172 KB, kk-courtyard 167 KB; under WORLD-PLAN 6's 4 s). Times in these notes are UTC from `date -u`
+  (the 13:50-16:25 times first written here were guesses, corrected to the commit times).
 - NEXT: when ROOMS-2 door leaves arrive, use them in `D.leaves`; keep play-doors, play-local passing. Meanwhile REVIEW.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
