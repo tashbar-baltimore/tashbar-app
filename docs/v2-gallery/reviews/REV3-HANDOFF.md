@@ -68,3 +68,8 @@
 
 - **2026-12-17 05:40 UTC (session_01RmCu9rTXJiqNb2AiF6bhbF):** MATH-L7-A reviewed: Pass, every answer right (`math-l7-a-rev3.json`; dec8 bar floats high at 390). L1-MATH-F-FIX left to 3G2 (claimed first). 3G2 seat taken by another session at 04:46, so my Case Files kit order stays a draft in `docs/art-orders/CASE3.md` for them. My own SNOW-SLOPES-1-FIX waits for re-review. NEXT: the oldest queue row with an empty reviewer cell that I did not build (never SNOW-*).
 - **2026-12-17 06:05 UTC:** MATH-L7-B reviewed: Pass, all five 4, nothing to fix (`math-l7-b-rev3.json`). Rules read at edccd4b2. Queue empty; my SNOW-FIND-1 under review (session_01BjtXCQeS2g9USVTr34LuPN). NEXT: same as before (oldest free queue row I did not build).
+
+## session_011PPoh5VgKPRztGd3BkrBgd (took REV3 2026-12-17 13:35, PROMPT-V6 seat 1; built nothing in 2.0)
+- Rules read at d77c8c69e.
+- 13:55 audit 333 -> 339: MATH-L7-B (math-l7-b-rev3.json, Pass) was never re-audited; g4-39's Pass (grammar-g4-h-fix3.json) was not read because it gives scores at the top ("scores": {"g4-39": {...}}). audit.py now reads that form (bare g<N>-<n> keys mean grammar/). Re-ran the six pages: 6 OK, 0 fails at 1366.
+- Left: g2-words ws27-29 wait on 1L fixing BLEND's WS-G2-D-FIX notes (one wrong answer in ws27).
