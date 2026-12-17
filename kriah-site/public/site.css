@@ -172,6 +172,10 @@ body.inrun #app>.panel.run{background:transparent;box-shadow:none;padding:0}
 /* Fix it now (after a mistake) */
 .run.fix .kid .pegcard{background:#fffdf6;border-radius:24px;box-shadow:0 0 40px 10px #fff3c4cc;padding:10px 16px;color:#1b2440}
 .run.fix .kid .pegrow{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.run.fix .kid .pegrow:has(.pegcard + .pegcard){flex-wrap:nowrap}.run.fix .kid .pegrow .pegcard + .pegcard, .run.fix .kid .pegrow .pegcard:has(+ .pegcard){flex:0 1 auto}
+.run.fix .kid .pegrow:has(.pegcard + .pegcard) .pegpic{width:min(34vw,190px)}
+.run.fix .kid .pegrow:has(.pegcard + .pegcard) .pegline{font-size:clamp(15px,2.2vw,22px)}
+.run.fix .kid .pegcard.mini .pegpic{width:min(34vw,170px)}
 .run.fix .kid .pegcard.solo{max-width:360px}
 .run.fix .kid .pegpic{width:min(42vw,240px)}
 .run.fix .kid .muted{color:#4d5a70}
@@ -648,3 +652,14 @@ body.inkk{overflow:hidden}
 .panel.course{margin:14px 0;text-align:left}.panel.course .lands{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
 .panel.course .lands li{padding:4px 10px;border-radius:12px;background:#f3ead6;font-size:14px}.panel.course .lands li.ok{background:#dff1d8}.panel.course .lands li.now{background:#ffe9a8;outline:2px solid #e0b43a}
 .panel.course .slip{display:inline-block;font:700 24px 'Frank Ruhl Libre','David Libre',serif;margin:0 6px}
+/* the library: little books (library.js) */
+.library .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:16px 0}
+.book{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border-radius:14px;background:#fffdf6;border:2px solid #eadfc8;color:inherit;box-shadow:none;min-height:0}
+.book .bcover{font:600 clamp(30px,4vw,40px) 'Noto Serif Hebrew',serif;line-height:1.3}
+.book .bname{font-weight:700;font-size:15px;text-align:center}
+.book small{font-size:13px;color:#7a6a4a}
+.book.next{border-color:#d4a017;box-shadow:0 0 0 3px rgba(212,160,23,.25)}
+.book.locked{opacity:.5;filter:grayscale(.6)}
+.readbook h2 small{font-size:14px;font-weight:400}
+.readbook .sayline{font-size:15px;color:#5d4f33;margin:-2px 0 10px;line-height:1.4}
+.readbook .sayline i{color:#8a7a5a}

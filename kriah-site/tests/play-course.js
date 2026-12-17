@@ -9,7 +9,7 @@ const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.starts
 for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await b.newPage({viewport:vp, reducedMotion:'reduce'});p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n').slice(1,3).join(' ')));
  await p.addInitScript(()=>sessionStorage.setItem('kk:arrived','1'));
  await p.goto('http://localhost:'+srv.address().port+'/');await KK.start(p,'parent');await KK.named(p,'Moshe');await KK.passGate(p);
- const LI = vp.width>1000 ? 0 : 10; await p.evaluate(i=>{ window.__kriah.K.S.course={at:i, v:2}; }, LI);   // 1366: Alef, Beis and Kometz (the first lesson); 390: the Fortress gate (the end of a land)
+ const LI = vp.width>1000 ? 0 : 10; await p.evaluate(i=>{ window.__kriah.K.S.course={at:0, v:2}; if(i) KriahSystem.placeApply(window.__kriah.K.S, i, 1); }, LI);   // placed there (THE ONE SYSTEM: what comes before counts as read right once)   // 1366: Alef, Beis and Kometz (the first lesson); 390: the Fortress gate (the end of a land)
  await p.click(vp.width>1000?'.kkdoor[data-door=read]':'.kkdock [data-door=read]',{force:true});
  await p.waitForSelector('.qgo.in',{timeout:20000}); ok(/Fortress/i.test(await p.textContent('.qbanner')), vp.width+': the lesson opens in its castle');
  const seen=new Set(); let slipped=false, twin='', slips=0, chest=0, reads=0;
@@ -33,6 +33,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  ok((await p.$$('.qstars i.on')).length>=2, vp.width+': stars at the end');
  ok(await p.evaluate(()=>Object.values(window.__kriah.K.S.items).some(x=>x.h.some(h=>h.mode==='course'))), vp.width+': his lesson answers reach the gap finder');
  if(twin) ok(await p.evaluate(c=>Object.values(window.__kriah.K.S.items).some(x=>x.h.some(h=>h.code===c)), twin), vp.width+': the grown-up taps which look-alike he said, and the gap finder has it ('+twin+')');
+ ok(await p.evaluate(()=>{ const r=(window.__kriah.K.S.sys||{}).r||{}; return Object.values(r).some(h=>h.some(x=>x[3]==='l')); }), vp.width+': every read goes into his one record per skill (THE ONE SYSTEM)');
  ok(await p.evaluate(()=>window.__kriah.K.S.course.at)===LI+1, vp.width+': passing moves him to the next lesson');
  await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000});
  ok((LI===0?/Veis/:/Yud/).test(await p.textContent('.kkdoor[data-door=read]')), vp.width+': the golden door now names the next lesson');

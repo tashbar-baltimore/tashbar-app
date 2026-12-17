@@ -98,7 +98,8 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     const before = await p.evaluate(()=>JSON.stringify(window.__kriah.K.S.items));
     await p.click('[data-go=build]'); await p.waitForSelector('.build .btile, .panel h2');
     if (await p.$('.build')) {
-      const want = await p.evaluate(()=>document.querySelector('.build .big').textContent.match(/[\u05D0-\u05EA][\u0591-\u05C7]*/g));
+      const want = await p.evaluate(()=>window.__kriah.piecesOf(document.querySelector('.build .big').textContent));
+      ok(!(await p.$$eval('.btile', bs=>bs.some(b=>/^[\u05D5\u05D9][\u05B9\u05BC]?$/.test(b.textContent)))), 'no tile is a lone Cholam/Shuruk Vav or helper Yud: it goes with its beat');
       const wrong = await p.$$eval('.btile', (bs,w)=>bs.findIndex(b=>!w.includes(b.textContent)), want);
       if (wrong>=0) { await p.click(`.btile >> nth=${wrong}`); ok(/Look again/.test(await p.textContent('.bhint')), 'a look-alike piece gets "Look again" with the clue'); }
       for (const w of want) await p.click(`.btile:not(.used):text-is("${w}")`);
@@ -109,6 +110,8 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     } else ok(false, 'build the word did not open');
     // the library room's page: words made only of what he reads right; a slip comes back in practice
     await p.evaluate(()=>{ const b=document.createElement('button'); b.dataset.go='page'; document.getElementById('app').appendChild(b); b.click(); });
+    // the library shelf comes first (library.js, its own test: play-library.js); "A mixed page" is the page tested here
+    await p.waitForSelector('.library, .readpage, .panel h2'); if (await p.$('.library')) { ok(!!(await p.$('.library .shelf')), 'the library shelf shows'); await p.click('#lmix'); }
     await p.waitForSelector('.readpage, .panel h2');
     if (await p.$('.readpage')) {
       const n = (await p.$$('.pw')).length; ok(n>=12, 'a page of '+n+' words he can read');

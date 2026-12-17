@@ -39,6 +39,9 @@ const STEPS = [ // the ladder; t = seconds that count as fast (includes your tap
  // smooth reading
  {id:'phrase',name:'Siddur phrases',t:7,rule:'Read the words together in one breath, the way we say them, not word ... by ... word.',tip:'Read the phrase to him once smoothly; he reads it after you; then alone.'},
  {id:'line',name:'Whole siddur lines',t:16,rule:'Read the whole line smoothly, with a finger under the words, right to left.',tip:'Read the line three times in a row. Each time should be smoother.'},
+ // chumash: the top of the ladder (Bereishis, the first parsha)
+ {id:'cword',name:'Chumash words',t:6,rule:'Chumash words are longer. Read them beat by beat, right to left, then say the whole word. A Vav with a Pasach at the start, then a letter with a dot: say that letter twice. וַיֹּאמֶר says "vai-yo-mer". וַתֹּאמֶר says "vat-to-mer".',tip:'Cover the word. Uncover one beat at a time; he reads each one. Then he reads the whole word.'},
+ {id:'pasuk',name:'Whole pesukim',t:20,rule:'Read the whole pasuk smoothly, with a finger under the words. Words joined by a little line (־) are read together. A ב, כ, פ or ת with no dot is soft, even at the start of a word: וַיְהִי־בֹקֶר says "vai-hee vo-ker", תֹהוּ says "so-hoo".',tip:'Read the pasuk to him once, smoothly. He reads it with you. Then he reads it alone, three times, each time smoother.'},
  // meaning: it opens once he reads siddur words well, and runs alongside the reading rules
  {id:'m1',name:'Meaning: common siddur words',t:5,mean:1,rule:'Every word we say means something. He reads the word, then says what it means.',tip:'Five words at a time. Say each word with its meaning, then quiz him in mixed order.'},
  {id:'m2',name:'Meaning: letters on the front',t:6,mean:1,rule:'A little letter on the front adds a word: וְ and, הַ the, בְּ in or with, לְ to, מִ from, שֶׁ that. Cover the front letter, read the word, then add its meaning.',tip:'Cover the front letter with your finger: "What does the word mean? Now what does the front add?"'},
@@ -85,6 +88,16 @@ const PHRASE = [['מוֹדֶה אֲנִי','mo-deh a-nee'],['מֶלֶךְ חַי
 const LINES = [['מוֹדֶה אֲנִי לְפָנֶיךָ מֶלֶךְ חַי וְקַיָּם','Modeh Ani, first half'],['שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה רַבָּה אֱמוּנָתֶךָ','Modeh Ani, second half'],
  ['שְׁמַע יִשְׂרָאֵל ה׳ אֱלֹקֵינוּ ה׳ אֶחָד','Shema, first line'],['בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד','Baruch Shem'],
  ['וְאָהַבְתָּ אֵת ה׳ אֱלֹקֶיךָ בְּכָל לְבָבְךָ וּבְכָל נַפְשְׁךָ וּבְכָל מְאֹדֶךָ',"V'ahavta, first line"],['תּוֹרָה צִוָּה לָנוּ מֹשֶׁה מוֹרָשָׁה קְהִלַּת יַעֲקֹב','Torah Tziva']];
+const CWORD = [ // chumash words, Bereishis 1:1-5 (Ashkenazi; checked mark by mark; the Name is never written)
+ ['בְּרֵאשִׁית',"b'ray-shees"],['בָּרָא','baw-raw'],['הַשָּׁמַיִם','ha-shaw-ma-yim'],['וְהָאָרֶץ',"v'haw-aw-retz"],['וְחֹשֶׁךְ',"v'cho-shech"],['פְּנֵי',"p'nay"],
+ ['וְרוּחַ',"v'roo-ach"],['מְרַחֶפֶת',"m'ra-che-fes"],['הַמָּיִם','ha-maw-yim'],['וַיֹּאמֶר','vai-yo-mer'],['יְהִי',"y'hee"],['וַיְהִי','vai-hee'],
+ ['וַיַּרְא','vai-yar'],['הָאוֹר','haw-or'],['וַיַּבְדֵּל','vai-yav-dayl'],['וּבֵין','oo-vayn'],['וַיִּקְרָא','vai-yik-raw'],['עֶרֶב','e-rev']];
+const PASUK = [ // Bereishis 1:1-5, as printed (pausal forms kept); אֱלֹקִים, never the Name
+ ['בְּרֵאשִׁית בָּרָא אֱלֹקִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ',"Bereishis 1:1: b'ray-shees baw-raw e-lo-keem ays ha-shaw-ma-yim v'ays haw-aw-retz"],
+ ['וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹקִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם',"Bereishis 1:2: v'haw-aw-retz haw-y'saw so-hoo vaw-vo-hoo v'cho-shech al-p'nay s'hom v'roo-ach e-lo-keem m'ra-che-fes al-p'nay ha-maw-yim"],
+ ['וַיֹּאמֶר אֱלֹקִים יְהִי אוֹר וַיְהִי־אוֹר',"Bereishis 1:3: vai-yo-mer e-lo-keem y'hee or vai-hee-or"],
+ ['וַיַּרְא אֱלֹקִים אֶת־הָאוֹר כִּי־טוֹב וַיַּבְדֵּל אֱלֹקִים בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ',"Bereishis 1:4: vai-yar e-lo-keem es-haw-or kee-tov vai-yav-dayl e-lo-keem bayn haw-or oo-vayn ha-cho-shech"],
+ ['וַיִּקְרָא אֱלֹקִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד',"Bereishis 1:5: vai-yik-raw e-lo-keem law-or yom v'la-cho-shech kaw-raw law-y'law vai-hee-e-rev vai-hee-vo-ker yom e-chawd"]];
 const MEAN1 = [['בָּרוּךְ','blessed'],['אַתָּה','You'],['מֶלֶךְ','king'],['עוֹלָם','world'],['אֲשֶׁר','who, that'],['שָׁלוֹם','peace'],['תּוֹרָה','Torah, teaching'],['מִצְוָה','commandment, mitzvah'],
  ['לֵב','heart'],['יוֹם','day'],['לַיְלָה','night'],['בֹּקֶר','morning'],['לֶחֶם','bread'],['פְּרִי','fruit'],['עֵץ','tree'],['אֶרֶץ','land, earth'],['שָׁמַיִם','heaven, sky'],['מַיִם','water'],
  ['אוֹר','light'],['טוֹב','good'],['גָּדוֹל','great, big'],['קָדוֹשׁ','holy'],['אֶחָד','one'],['כָּל','all, every'],['עַם','nation, people'],['אָב','father'],['בֵּן','son'],['יָד','hand'],
@@ -119,6 +132,8 @@ function buildBank(saved){
    made[s].forEach(w=>B.push({id:'W:'+s+':'+w.show,step:s,show:w.show,say:w.say,parts:w.parts,neks:w.neks,real:false})); });
  KATAN.forEach(([w,x])=>B.push({id:'K:'+w,step:'katan',show:w,say:x,parts:[],neks:[]}));
  PHRASE.forEach(([w,x])=>B.push({id:'P:'+w,step:'phrase',show:w,say:x,parts:[],neks:[]}));
+ CWORD.forEach(([w,x])=>B.push({id:'C:'+w,step:'cword',show:w,say:x,parts:[],neks:[]}));
+ PASUK.forEach(([w,x])=>B.push({id:'PS:'+w,step:'pasuk',show:w,say:x,parts:[],neks:[],t:2+1.6*w.split(/[ ־]/).length}));
  LINES.forEach(([w,x])=>B.push({id:'LN:'+w,step:'line',show:w,say:x,parts:[],neks:[],t:2+1.6*w.split(' ').length}));
  [['m1',MEAN1],['m2',MEAN2],['m3',MEAN3],['m4',MEAN4]].forEach(([s,xs])=>xs.forEach(([w,x])=>B.push({id:s+':'+w,step:s,show:w,say:x,parts:[],neks:[]})));
  return B;

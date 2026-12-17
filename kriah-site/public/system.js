@@ -1,0 +1,160 @@
+/* Kriyah Kingdom: THE ONE SYSTEM (docs/kriah/PROMPT.md, section B; HoS 2026-12-17: "a real system that works and really
+   takes kids from the beginning and the end and fills all gaps. No randomness junk.")
+   course.js owns the map of skills (skillsOf, teachOf, SEQ[i].teaches) and the lessons. This file owns:
+   - one record per skill per boy (S.sys.r), and the two words that decide what he does next: SOLID and SLIPPING;
+   - the daily order: a warm-up of his slipping skills, then skills read right once but not yet solid (oldest first), then his lesson;
+   - the gates (a lesson, a land) and the repair lesson (a skill that slips 3 times in a row);
+   - placement that walks the course (letters, nekudos, rules) and stops a section after 3 misses.
+   Nothing here is random: the same boy on the same day gets the same items. Shared by the site and the tests (Node). */
+(function(root){
+"use strict";
+const CO = () => root.KriahCourse || (typeof require==='function' ? require('./course.js') : null);
+
+/* ---------- the numbers, in one place (tune here only) ---------- */
+const TUNE = {
+  solidRun: 3,     // SOLID: right the last 3 times ...
+  solidDays: 2,    //        ... on at least 2 different days, with no hint
+  slipLast: 4,     // SLIPPING: of his last 4 tries ...
+  slipMiss: 2,     //           ... 2 were wrong
+  keep: 10,        // tries kept per skill
+  warmMax: 8,      // items in a warm-up, at most
+  lessonPass: .9,  // a lesson's check: 90% right on the first try
+  repairRun: 3,    // a skill wrong 3 times in a row sends him to its repair lesson
+  placeStop: 3,    // placement stops a section after 3 misses
+  ruleItems: 4     // placement reads at least 4 items for each rule
+};
+
+/* ---------- the record: S.sys.r[skill] = [[day, ok, hint, src], ...] ----------
+   src: 'l' lesson, 'w' warm-up, 'r' repair, 'c' checkup (read in placement), 'p' placed (counted right once, not read) */
+const sys = S => { const Y = S.sys = S.sys || {}; Y.r = Y.r || {}; Y.reps = Y.reps || []; return Y; };
+const hist = (S, id) => sys(S).r[id] || [];
+function state(S, id){ const h = hist(S, id); if(!h.length) return 'new';
+  const read = h.filter(x=>x[3]!=='p'), last = read.slice(-TUNE.slipLast);
+  if(last.filter(x=>!x[1]).length >= TUNE.slipMiss) return 'slipping';
+  const run = read.slice(-TUNE.solidRun);
+  if(run.length===TUNE.solidRun && run.every(x=>x[1] && !x[2]) && new Set(run.map(x=>x[0])).size >= TUNE.solidDays) return 'solid';
+  return h.some(x=>x[1]) ? 'once' : 'missed'; }
+const WORDS = {solid:'solid', once:'right once', slipping:'slipping', missed:'not yet', new:'not met yet'};
+function push(S, id, day, ok, hint, src){ const r = sys(S).r, h = r[id] = r[id] || []; h.push([day, ok?1:0, hint?1:0, src||'l']); if(h.length>TUNE.keep) h.splice(0, h.length-TUNE.keep); }
+const missRun = (S, id) => { let n=0; const h=hist(S,id).filter(x=>x[3]!=='p'); for(let k=h.length-1;k>=0 && !h[k][1];k--) n++; return n; };
+
+/* a code the grown-up tapped (TWIN:בּ|כּ, NTWIN:kometz|pasach) names the skills he mixed up */
+function codeSkills(code){ const m = /^(N?TWIN):(.+)\|(.+)$/.exec(code||''); if(!m) return []; const C = CO();
+  return [m[2], m[3]].map(t => m[1]==='NTWIN' ? 'N:'+t : C.sid(t)).filter(Boolean); }
+
+/* one item read: a right answer counts for every skill in it; a slip counts against the skills the grown-up named
+   (a look-alike code), else against the newest skills in it that are not solid (the lesson that taught them came last),
+   else against the newest ones. A skill that was really the trouble keeps collecting the misses (the look-alike codes name it).
+   o: {day, hint (read right only after "fix it"), code, src, kind} */
+function recordItem(S, show, ok, o){ o = o || {}; const C = CO(), day = o.day||0, ids = [...C.skillsOf(show, o.kind)]; if(!ids.length) return [];
+  let hit = ids;
+  if(!ok){ const named = codeSkills(o.code).filter(id=>ids.includes(id)), weak = ids.filter(id=>state(S,id)!=='solid');
+    const newest = xs => { const top = Math.max(...xs.map(C.teachOf)); return xs.filter(id=>C.teachOf(id)===top); };
+    hit = named.length ? named : weak.length ? newest(weak) : newest(ids); }
+  hit.forEach(id => push(S, id, day, ok, o.hint, o.src));
+  const Y = sys(S); if(Y.now && ok && !o.hint) ids.forEach(id => { Y.now.right[id] = 1; });
+  if(!ok && o.src!=='c') hit.forEach(id => repairCheck(S, id, day));
+  return hit; }
+
+/* ---------- the repair lesson (PROMPT B5) ---------- */
+function repairCheck(S, id, day){ const Y = sys(S), C = CO(), t = C.teachOf(id); if(t<0 || missRun(S, id) < TUNE.repairRun) return;
+  const at = C.at(S); if(t >= at) return;   // a skill of today's lesson: the lesson itself is its repair
+  if(Y.repair && Y.repair.id===id) return; if(!Y.repair) Y.repair = {id, lesson:t, back:at, day}; }
+const repairDue = S => sys(S).repair || null;
+function repairDone(S, day, pass){ const Y = sys(S), r = Y.repair; if(!r) return; Y.reps.push({id:r.id, day, pass:!!pass}); if(Y.reps.length>30) Y.reps.shift(); if(pass) Y.repair = null; }
+
+/* ---------- items for one skill: fixed, checked lists only (never the random maker) ----------
+   Sources, in order: ITEMS' lists for each lesson (course-items.js, window.KriahItems), the course's checked real words,
+   the siddur lines, then the plain beat or the letter's name. Only items whose every skill was taught before lesson `at`. */
+const LISTS = () => root.KriahItems || (typeof require==='function' ? (()=>{ try{ return require('./course-items.js'); }catch(e){ return null; } })() : null);
+function poolFor(id, at){ const C = CO(), out = [], seen = new Set(), ok = it => [...C.skillsOf(it.show, it.kind)].every(x=>{ const t=C.teachOf(x); return t>=0 && t<at; });
+  const add = it => { if(!it || !it.show || seen.has(C.nfc(it.show))) return; if(!C.skillsOf(it.show, it.kind).has(id) || !ok(it)) return; seen.add(C.nfc(it.show)); out.push(it); };
+  const I = LISTS(); if(I && I.LESSONS) C.SEQ.slice(0, at).forEach(s => { const L = I.LESSONS[s.id]; if(L) ['youdo','check'].forEach(k => (L[k]||[]).forEach(add)); });
+  C.WORDS.forEach(add); C.PHRASES.forEach(add); C.MORE.forEach(add);
+  const k = id.slice(0, id.indexOf(':')), x = id.slice(id.indexOf(':')+1);
+  // a beat alone is read like the start of a word, so it follows the printed page: גּ דּ with their dot; a soft ב כ פ ת never starts one (only inside a word)
+  const c0 = C.clusters(x)[0]; if(k==='B' && !('בכפת'.includes(c0.b) && !c0.m.includes('\u05BC'))){ const b = /^[גד]/.test(x) ? x[0]+'\u05BC'+x.slice(1) : x; add({show:C.nfc(b), say:C.sayOf(b), kind:'beat'}); }
+  if(k==='L'){ add({show:x, say:C.NAME[x], kind:'name'}); }
+  if(k==='N'){ ['מ','שׁ','ל','בּ','א'].forEach(c => { const b = x==='shuruk' ? c+'וּ' : x==='cholamvav' ? c+'וֹ' : C.NEK[x] ? c+C.NEK[x][0] : null; if(b) add({show:b, say:C.sayOf(b), kind:'beat'}); }); }
+  return out; }
+const hash = s => { let h = 2166136261; for(const ch of String(s)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; return h; };
+const itemFor = (id, at, day, salt) => { const p = poolFor(id, at); return p.length ? p[hash(id+'|'+day+'|'+(salt||''))%p.length] : null; };
+
+/* ---------- the warm-up (PROMPT B4a): his slipping skills, then those read right once but not yet solid, oldest first ---------- */
+function warmup(S, day, at){ const C = CO(), r = sys(S).r, lastDay = id => { const h=r[id]; return h&&h.length ? h[h.length-1][0] : 0; };
+  const taught = Object.keys(r).filter(id => { const t = C.teachOf(id); return t>=0 && t<at; });
+  const slip = taught.filter(id=>state(S,id)==='slipping').sort((a,b)=>lastDay(a)-lastDay(b) || C.teachOf(a)-C.teachOf(b));
+  const beat = id => id.startsWith('B:') ? 1 : 0;   // letters, nekudos, rules and lines first; the beats after them
+  const soft = taught.filter(id=>['once','missed'].includes(state(S,id))).sort((a,b)=>beat(a)-beat(b) || lastDay(a)-lastDay(b) || C.teachOf(a)-C.teachOf(b));
+  const out = [], seen = new Set();
+  for(const id of slip.concat(soft)){ if(out.length>=TUNE.warmMax) break; if(out.some(it=>C.skillsOf(it.show, it.kind).has(id))) continue;   // one item can warm up more than one skill
+    const it = itemFor(id, at, day); if(it && !seen.has(it.show)){ seen.add(it.show); out.push(Object.assign({}, it, {why:id})); } }
+  return out; }
+/* one line for the grown-up: why each skill comes back tomorrow */
+function why(S, id){ const s = state(S, id), C = CO(); return C.skillName(id) + ': ' + (s==='slipping' ? 'slipped twice lately' : s==='missed' ? 'not yet right' : 'right once, needs 2 more days to be solid'); }
+
+/* ---------- the day (PROMPT B4): (a) warm-up, (b) his lesson (or a repair lesson first), (c) nothing else that counts ---------- */
+function today(S, day){ const C = CO(), r = repairDue(S), at = C.at(S);
+  return {repair: r, lesson: r ? 'rep:'+r.id : at, warm: warmup(S, day, r ? r.lesson : at),
+    line: r ? `Today: a short repair of ${C.skillName(r.id)}, then back to ${C.SEQ[r.back].t}.` : `Today: a warm-up, then ${C.SEQ[at].t}.`}; }
+
+/* the lesson being read now: which of its skills he read right (the gate needs every new one) */
+function begin(S, id){ sys(S).now = {id:String(id), right:{}}; }
+/* ---------- the gates (PROMPT B5) ---------- */
+function lessonGate(S, i, score, total){ const C = CO(), s = C.SEQ[i], Y = sys(S), now = Y.now && Y.now.id===String(s.id) ? Y.now : {right:{}};
+  const pct = total ? score/total : 1, missing = (s.teaches||[]).filter(id => !now.right[id]);
+  return {pass: pct >= TUNE.lessonPass && !missing.length, pct, missing}; }
+function landSkills(u){ const C = CO(); return C.SEQ.filter(s=>s.u===u).flatMap(s=>s.teaches||[]); }
+function landGate(S, u){ const weak = landSkills(u).filter(id => !['solid','once'].includes(state(S, id))); return {pass: !weak.length, weak}; }
+
+/* ---------- placement (PROMPT B3): walk the course, a section at a time ---------- */
+function placeSections(){ const C = CO(), SEQ = C.SEQ, lastLetter = SEQ.reduce((m,s,i)=>s.u<=2 && s.n ? i : m, 0), out = [];
+  const known = i => C.knownAfter(i), canAt = (w, i) => C.can(w, known(i));
+  // letters, in course order: each letter by its name and sound (the closed-beat rule goes with the rules)
+  out.push({id:'letters', name:'Letters', items: SEQ.filter(s=>s.u<=2 && s.n && s.n.some(t=>C.NAME[t])).flatMap(s => s.n.filter(t=>C.NAME[t]).map(t => ({lesson:s.i, skill:C.sid(t), show:t, say:C.NAME[t]+' — '+(C.V[t]||'quiet'), kind:'name'})))});
+  // nekudos: each one in two beats (with letters he has met by then) and a real word
+  const nekL = SEQ.filter(s=>s.n && s.teaches.some(id=>id.startsWith('N:')));
+  out.push({id:'nekudos', name:'Nekudos', items: nekL.flatMap(s => { const id = s.teaches.find(x=>x.startsWith('N:')), t = id.slice(2), at = Math.max(s.i, lastLetter)+1;
+    const beats = ['מ','שׁ'].map(c => t==='shuruk' ? c+'וּ' : t==='cholamvav' ? c+'וֹ' : c+C.NEK[t][0]).map(b => ({show:b, say:C.sayOf(b), kind:'beat'}));
+    const word = C.WORDS.filter(w=>C.skillsOf(w.show).has(id) && canAt(w.show, Math.max(s.i, lastLetter))).sort((a,b)=>a.show.length-b.show.length)[0];
+    return beats.concat(word?[word]:[]).filter(it=>C.can(it.show, known(at-1))).map(it => Object.assign({lesson:s.i, skill:id}, it)); })});
+  // rules: at least 4 real words each, only letters and nekudos that come before the rule (or the whole Alef-Beis)
+  const ruleL = SEQ.filter(s=>s.n && s.teaches.some(id=>id.startsWith('RU:')));
+  out.push({id:'rules', name:'Reading rules', items: ruleL.flatMap(s => { const id = s.teaches.find(x=>x.startsWith('RU:')), i = Math.max(s.i, lastLetter);
+    const pool = C.WORDS.filter(w=>C.skillsOf(w.show).has(id) && canAt(w.show, i)).sort((a,b)=>a.show.length-b.show.length || (a.show<b.show?-1:1));
+    return pool.slice(0, Math.max(TUNE.ruleItems, 4)).map(w => Object.assign({lesson:s.i, skill:id}, w)); })});
+  out.push({id:'siddur', name:'Siddur lines', items: SEQ.filter(s=>s.phrase!=null).map(s => Object.assign({lesson:s.i, skill:'PH:'+s.phrase}, C.PHRASES[s.phrase]))});
+  return out; }
+/* a placement run: P = {si, k, miss:{section:n}, res:[{lesson, skill, ok}], done} */
+function placeStart(){ return {si:0, k:0, miss:{}, res:[], done:false}; }
+function placeItem(P){ const secs = placeSections(); while(P.si < secs.length){ const sec = secs[P.si];
+    if(P.k < sec.items.length && (P.miss[sec.id]||0) < TUNE.placeStop) return Object.assign({sec:sec.id, secName:sec.name}, sec.items[P.k]);
+    if((P.miss[sec.id]||0) >= TUNE.placeStop){ P.stopped = sec.id; P.done = true; return null; }   // a section stopped: what comes after it waits for the lessons
+    P.si++; P.k = 0; }
+  P.done = true; return null; }
+function placeAnswer(S, P, ok, day, code){ const it = placeItem(P); if(!it) return null; P.res.push({lesson:it.lesson, skill:it.skill, ok:!!ok});
+  if(!ok) P.miss[it.sec] = (P.miss[it.sec]||0) + 1; P.k++;
+  recordItem(S, it.show, ok, {day, src:'c', code, kind:it.kind});
+  return placeItem(P); }
+/* where he starts: the first lesson with a skill he did not read right (a stopped section: its first miss) */
+function placeResult(P){ const C = CO(), miss = P.res.filter(x=>!x.ok).map(x=>x.lesson);
+  let start = miss.length ? Math.min(...miss) : null;
+  if(start==null){ const lastRead = P.res.length ? Math.max(...P.res.map(x=>x.lesson)) : -1; start = P.done && !P.stopped && lastRead>=0 ? C.SEQ.length-1 : lastRead+1; }
+  return {start, lesson:C.SEQ[start], misses:P.res.filter(x=>!x.ok).map(x=>x.skill)}; }
+/* the grown-up confirmed: every skill taught before the start counts as right once (it comes back in warm-ups until solid) */
+function placeApply(S, start, day){ const C = CO(), Y = sys(S); C.at(S); const Cs = S.course;   // C.at sets up (and carries over) his course record first
+  C.SEQ.slice(0, start).forEach(s => { (s.teaches||[]).concat(s.beats||[]).forEach(id => { if(!hist(S,id).length) push(S, id, day, 1, 0, 'p'); }); if(Cs.done[s.id]==null) Cs.done[s.id] = day; });
+  Cs.at = start; Y.placed = {day, start}; }
+
+/* ---------- what the grown-up sees (PROMPT B8) ---------- */
+function view(S){ const C = CO(), at = C.at(S), Y = sys(S), counts = {solid:0, once:0, slipping:0, missed:0};
+  const lands = C.LANDS.map((L,u) => { const ids = landSkills(u), st = ids.map(id=>state(S,id)); return {u, name:L.name, of:ids.length, solid:st.filter(x=>x==='solid').length, once:st.filter(x=>x==='once').length, slipping:st.filter(x=>x==='slipping'||x==='missed').length}; });
+  Object.keys(Y.r).forEach(id => { const s = state(S, id); if(counts[s]!=null) counts[s]++; });
+  const slipping = Object.keys(Y.r).filter(id=>['slipping','missed'].includes(state(S,id))), soft = Object.keys(Y.r).filter(id=>state(S,id)==='once');
+  const t = today(S, 'view');
+  return {at, lesson:C.SEQ[at], land:C.LANDS[C.SEQ[at].u], lands, counts, slipping, soft, tomorrow:t.warm.map(it=>({show:it.show, why:why(S, it.why)})), repair:Y.repair, reps:Y.reps.slice(-5), line:t.line}; }
+
+const API = {TUNE, WORDS, state, recordItem, warmup, why, today, begin, lessonGate, landGate, landSkills, repairDue, repairDone, poolFor, itemFor,
+  placeSections, placeStart, placeItem, placeAnswer, placeResult, placeApply, view, hist};
+if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahSystem = API;
+})(typeof self !== 'undefined' ? self : this);
