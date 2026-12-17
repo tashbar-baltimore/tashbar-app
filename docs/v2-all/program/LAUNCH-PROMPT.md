@@ -1,4 +1,4 @@
-> **NEWEST PROMPT: `docs/v2-all/program/PROMPT-V5.md` (HoS 2026-12-16 evening). Start there; it wins over this page.**
+> **NEWEST PROMPT: `docs/v2-all/program/PROMPT-V6.md` (HoS 2026-12-17). Start there; it wins over this page.**
 
 # LAUNCH PROMPT: get the 2.0 core to the finish line (HoS 2026-12-16)
 

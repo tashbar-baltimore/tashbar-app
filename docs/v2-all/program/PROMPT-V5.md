@@ -1,3 +1,5 @@
+> **NEWEST PROMPT: `docs/v2-all/program/PROMPT-V6.md` (HoS 2026-12-17). Start there; it wins over this page.**
+
 # 2.0 BUILDER PROMPT, VERSION 5 (HoS 2026-12-16 evening, the newest: it wins over every older prompt)
 
 **What the HoS asked, in his words:** "I want work done right the first time." And earlier today: "I can't be fixing mistakes ... the things that matter most should not be neglected ... Don't make it so tight also that the work can't flow quickly."
