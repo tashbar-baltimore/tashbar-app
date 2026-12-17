@@ -12,11 +12,14 @@ Work list: GDIR's review `docs/v2-all/reviews/midbar-dash-great.md` (scores 4 3 
 5. **Stand-ins, textures (RULES 17, 2026-12-17):** library textures replace the code ones as soon as they arrive (scene.js realTextures, groundTex; main.js TEXPICS asked with the basic pictures; data.js ART; build.js ships game-tex-*): walls game-tex-sandstone (also its bump), wood and dark wood game-tex-planks, water game-tex-water, gorge rock game-tex-canyon, rope game-tex-rope, the ground game-tex-sand tinted to each world's sand colour. The code ones stay only as a fallback while loading. Looked at W1.1, W2.1, W3.1, W5.1 at 1366: no errors.
 6. **Rule 12 (NEVER BEND, 2026-12-17):** no counting gate has only 2 doors. (a) A sort with 2 groups (136 of 166 rule items, Worlds 4-5) is a double gate: a second word from the same sort on the next wall, with its own sign; the find card and the guide switch to it once he is through the first wall; it counts as right only when both are right (learn.js gate: g.partner, g.parts with a prompt each; main.js makeWall prompt per part, right(), sayDoors). (b) Calm runs and the easier gate after misses now use 3 doors too (learn.js n = 3). (c) A gate that would have under 3 doors (Patach in W2.2, only 2 nekudos known) is skipped and practiced inside its syllables, as Kometz already was (learn.js next, bad). Builds keep 2-3 pieces a step (he builds the answer). Checked with a simulation of every level, 6 runs each, plain and calm: kinds hear:3, name:3, mean:3, rule:3, rule double 2-2, builds; no 2-door gate left. Played W4.1 at 1366: sign and card match on both walls, no errors.
    Known: a miss on the second word shows the first word's "How to do it" card (only if he taps it); the answer is recorded for the first word.
+7. **Stand-ins, props (RULES 17, 2026-12-17):** library pictures stand in the world (scene.js picMesh, rockPick, PIC): the rock he jumps is his world's own rock picture (rolling in the dunes); the chests are the dash-treasure chest; Zeidy's lantern (W4 finale) and the lamp he carries are the dash-treasure brass lantern, on a rock picture; the W5 water jars are the clay jar from dash-props-camp; the spring's big rock is the world's rock picture. The shapes stay only while a picture has not arrived. Test hooks MD3.rockHere(lane), MD3.chestsHere(). Looked at W1.1 (rock, chests), W4 lantern finale, W5 water finale at 1366: no errors.
 
 ## Next (exact)
-5c. Stand-ins left: lanterns, chest, water jar, cave mouth, rocks/boulder built from shapes (search the library; else one kit order, model `docs/art-orders/GAME-E5-3.md`).
-6. **Feel (change 5):** doors at least 60 px wide on a phone before he must choose (the zoom from 2026-12-16 gives ~90 px; measure).
-Then ask GDIR to re-score (line in the review queue in LANES.md).
+5c. Stand-ins left (search the library; else one kit order, model `docs/art-orders/GAME-E5-3.md`): the bridge's lantern posts (scene.js ~372, instanced cylinders + glowing boxes; the library has a lantern post in dash-props-bridge), the cave mouth and the rolling boulder of the boulder moment (moments.js ~37, lumpy), the Great Gate pieces drawn as boxes when no gate picture (moments.js ~68-76, 145-147), code rockMat rocks elsewhere in moments.
+8. **Feel (GDIR change 5, 2026-12-17):** measured at 390 (MD3.doorPx): before, doors were 15-33 px until 1.8 s before the wall; now the phone close-in starts earlier (play.js zk: from 4.0 s to 3.0 s of travel), doors 92-115 px from about 2.3 s before. 1366 unchanged (52-100 px in the last 1.5 s).
+9. **Review asked 2026-12-17:** DASH-GDIR-1 in the LANES.md review queue. Self-score: 4 4 4 4 4 4 4 4 4 4 (feel not measured on a Chromebook).
+
+While DASH-GDIR-1 waits (review gate: no new game step): the stand-ins in 5c that the library can cover (bridge lantern posts from dash-props-bridge), then review the oldest batch I did not build, then bring in pictures that came back.
 
 ## Stand-ins (RULES 17: code-drawn, to be replaced)
 | What | Where in code | Picture to use |
@@ -28,7 +31,7 @@ Then ask GDIR to re-score (line in the review queue in LANES.md).
 | DONE: Sand ground | scene.js sandCanvas (per world colour) | library `game-tex-sand` |
 | DONE: Rope of the bridge | T.rope (plain colour) | library `game-tex-rope` |
 | Sky when no picture | scene.js skyCanvas (fallback only; worlds have sky pictures) | keep as fallback |
-| Lanterns (box + cone + ring), the chest (boxes), the water jar (lathe), the cave mouth, rocks and boulder (lumpy shapes) | moments.js 24, 37, 157-164; play.js 154-166 | library first (search: lantern, chest, jar, rock); else the game's kit order |
+| DONE 2026-12-17 except bridge lantern posts, cave mouth, boulder: Lanterns (box + cone + ring), the chest (boxes), the water jar (lathe), the cave mouth, rocks and boulder (lumpy shapes) | moments.js 24, 37, 157-164; play.js 154-166 | library first (search: lantern, chest, jar, rock); else the game's kit order |
 | A boy built from capsules | play.js codeBoy | only when the runner pictures are missing (never in the built game); remove when Order 9 is in |
 | Waterfall streaks, glows, sparks, rings, puffs | scene.js fallCanvas, T.spark/glow/ring/puff/mist | light and effects: allowed |
 

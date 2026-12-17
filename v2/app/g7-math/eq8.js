@@ -48,7 +48,7 @@
     solve: function (ks) { return solvePad(draw(pickOf(ks || ['A', 'B', 'C', 'D', 'E']))); },
     neg: function () { return solvePad(draw(pickOf(['A', 'B', 'C', 'D', 'E']), true), 'Solve. n can be below zero.'); },
     /* which n makes it true? the right one, the wrong-way one and one near it */
-    chk: function () { for (;;) { var s = draw(pickOf(['A', 'B', 'C', 'D', 'E'])), c = [s.n, s.slip, s.n + (R(0, 1) ? 1 : -1) * R(1, 3)];
+    chk: function () { for (;;) { var s = draw(pickOf(['A', 'B', 'C', 'D', 'E'])), c = [s.n, s.slip, s.n + (s.slip < s.n || R(0, 1) ? -1 : 1) * R(1, 3)];   /* MISTAKES 3e: when the slip is smaller, the near one is too, so n is sometimes the biggest */
       if (new Set(c).size < 3 || c.some(function (v) { return v < 0 || v % 1 || v > 999; })) continue;
       return G4.shuf({ kind: 'pick', say: 'Which n makes it true? Put each back.', show: B(s.eq), opts: c.map(function (v) { return 'n = ' + v; }), right: 0, n: 'n = ' + s.n, short: 'check ' + s.eq,
         why: 'Put ' + s.n + ' in: ' + s.put(s.n) + '. <b>True</b>. The others do not make it true.' }); } },

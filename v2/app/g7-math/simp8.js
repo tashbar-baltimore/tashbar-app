@@ -55,7 +55,7 @@
     { name: 'Level 2: like terms', n: 6, gen: function (k) { return [function () { return I.like(); }, function () { return I.like(true); }, I.miss, function () { return I.like(); }, function () { return I.share(); }, function () { return I.like(true); }][k](); } },
     { name: 'Level 3: both, and below zero', n: 6, gen: function (k) { return [I.full, function () { return I.share(true); }, I.full, function () { return I.like(true, true); }, I.full, function () { return I.share(true); }][k](); } }
   ];
-  var checkSet = function () { return [I.share(), I.miss(), I.like(), I.full(), I.share(true), I.like(true, true)]; };
+  var checkSet = function () { return [I.miss(), I.share(), I.like(), I.full(), I.share(true), I.like(true, true)]; };   /* not I.share first: the mixed review ends with it (MISTAKES 3f) */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Packing for the trip', run: function (sc) {
     PV.show(sc, STAGE.say('Pack the bags for the <em>trip</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
