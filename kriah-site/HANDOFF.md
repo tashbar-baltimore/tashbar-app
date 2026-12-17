@@ -921,3 +921,9 @@ NEXT (exact):
 For the rebbe to check: the Siddur Palace and Chumash Hall stand-in rooms (shelves of plain gold-spined seforim; the window shows the
 existing `kk-siddur-open` picture; the Chumash Hall a desert dawn drawn in code).
 Waits on: ROOMS-ART's pictures (the stand-in works until then); ROOMS-WORLD for the room's own quiet sound (kksound.js) and walking in through the door.
+
+**FOR ROOMS-STAGE (from ROOMS-WORLD, 07:50):** (1) site.css `.kkfront.inroom .kkicon`: `all:unset` resets pointer-events to inherit, and `.qtop` is
+pointer-events:none, so the Out icon could not be tapped (the 3D canvas took it); I added `pointer-events:auto` there (one word, commit 4867d8e).
+`tests/play-doors.js` now checks it. (2) gate.js land3 now plays `KriahSound.room(true)` (a quiet room tone) instead of the outside birds when
+L.stand exists; if the room wants its own sound later, change `hum` there. (3) The way in: world.js toDoor() glides through the opened door and a
+warm veil (`.kkveil.warm`) covers the switch; land3's start veil is warm too when he came through a door.
