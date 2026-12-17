@@ -48,13 +48,15 @@ const srv=http.createServer((q,r)=>{ const u=q.url.split('?')[0];
     // out of the door with a lesson done (WORLD-PLAN 1.5): the people ahead of him stop and turn to him for a moment
     await p.evaluate(()=>{ KriahGate.close(); KriahGate.courtyard({rank:'', read:'Meet Alef', won:true, line:'Well read!', onGo:()=>{}}); });
     await p.waitForTimeout(1800);
+    await p.waitForFunction(()=>{ const c=__kkw.cam.position; return __kkw.people.some(P=>P.hold>0) || !__kkw.people.some(P=>!P.gone&&!P.stand&&Math.hypot(P.m.position.x-c.x,P.m.position.z-c.z)<12&&P.m.position.z<c.z-2); },null,{timeout:10000,polling:50}).catch(()=>{});   // a slow machine builds the courtyard later (welcome() comes 500 ms after it)
     const [held, ahead]=await p.evaluate(()=>{ const c=__kkw.cam.position; return [__kkw.people.filter(P=>P.hold>0).length, __kkw.people.filter(P=>!P.gone&&!P.stand&&Math.hypot(P.m.position.x-c.x,P.m.position.z-c.z)<12&&P.m.position.z<c.z-2).length]; });
     ok(held>=1 || ahead===0, 'a lesson done: people near him stop and turn to him ('+held+' stopped, '+ahead+' walking ahead)');
-    await p.waitForTimeout(3500);
+    await p.waitForFunction(()=>__kkw.people.every(P=>!(P.hold>0)),null,{timeout:25000}).catch(()=>{});   // the hold runs on game time (dt capped at .05): a slow machine's frames make it longer in real seconds
     ok(await p.evaluate(()=>__kkw.people.every(P=>!(P.hold>0))), 'then they go on their way');
     const n0=await p.evaluate(()=>__kkw.people.length);
     await p.evaluate(()=>{ KriahGate.close(); KriahGate.courtyard({rank:'', read:'Meet Alef', rose:true, line:'Moshe is now a Gatekeeper!', onGo:()=>{}}); });
     await p.waitForTimeout(7000);
+    await p.waitForFunction(()=>{ const c=__kkw.cam.position; return __kkw.people.filter(P=>!P.gone&&P.m.visible&&Math.hypot(P.m.position.x-c.x,P.m.position.z-c.z)<9).length>=5; },null,{timeout:12000}).catch(()=>{});   // game time, as above
     const near=await p.evaluate(()=>{ const c=__kkw.cam.position; return __kkw.people.filter(P=>!P.gone&&P.m.visible&&Math.hypot(P.m.position.x-c.x,P.m.position.z-c.z)<9).length; });
     ok(near>=5, 'a new rank: people stand round him ('+near+' near him)');
     await p.close(); }

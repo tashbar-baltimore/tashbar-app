@@ -18,20 +18,20 @@ const taughtBy = i => { const K=C.knownAfter(i); return w => String(w).split(/\s
   return C.can(x,K) && !(T.DOUBLE(x)&&!K.has('dagesh')); }); };
 const land = s => { const L=C.LANDS[s.u]; return L && (L.name||L.t||String(L)); };
 const PH = C.SEQ.findIndex(s=>/^ph:/.test(s.id));   // a siddur word or book (ה׳, ָיו, phrase/line books) waits until a Siddur Palace lesson is behind him (REVIEW 2026-12-17)
-const BOYS = [[0,'at his first lesson'], [C.SEQ.findIndex(s=>s.id==='n:כּ'),'placed at Kaf'], [C.SEQ.findIndex(s=>/Tower/i.test(land(s)||'')),'placed at the Nekudos Tower'], [55,'placed at lesson 56'], [PH+1,'placed after Modeh Ani']];
+const BOYS = [[0,'at his first lesson'], [C.SEQ.findIndex(s=>s.id==='n:כּ'),'placed at Kaf'], [C.SEQ.findIndex(s=>s.id==='n:שׂ'),'placed at Sin, mixing Shin and Sin','TWIN:שׁ|שׂ'], [C.SEQ.findIndex(s=>/Tower/i.test(land(s)||'')),'placed at the Nekudos Tower'], [55,'placed at lesson 56'], [PH+1,'placed after Modeh Ani']];
 // THE LIBRARY BY LESSON (LIB, PROMPT seat 9): a book opens when enough of its lines read with only what the course taught before today
 // (the shelf's own rule: at least 6 lines, or all of a short book, and 2 lines of every 3), never by the old record
 const readsAt = i => { const K=C.knownAfter(i); return w => (w==='ה׳' ? i>=PH : C.can(w,K)) && !(T.DOUBLE(w)&&!K.has('dagesh')) && !((T.KAT.has(w)||LIB.analyze(w).needs.includes('katan'))&&!K.has('katan')); };
 const lineAt = i => { const r=readsAt(i); return l => (i>=PH || !l.needs.some(s=>['siddur','line','phrase'].includes(s))) && l.words.every(r); };
 const shouldOpen = i => LIB.BOOKS.filter(b=>{ const r=lineAt(i), n=b.L.filter(r).length; return n>=Math.min(LIB.MIN_LINES,b.L.length) && n*3>=b.L.length*2; }).map(b=>b.id);
 (async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}),errs=[];
-for(const vp of [{width:1366,height:768},{width:390,height:844}]) for(const [at,who] of BOYS){
+for(const vp of [{width:1366,height:768},{width:390,height:844}]) for(const [at,who,mix] of BOYS){
  if(at<0){ ok(false, 'no lesson for the boy '+who); continue; }
  const tag=vp.width+' '+who+' ('+C.SEQ[at].t+')', taught=taughtBy(Math.max(0,at-1));   // a new boy at lesson 1: only lesson 1's own letters
  const p=await b.newPage({viewport:vp, reducedMotion:'reduce'}); p.on('pageerror',e=>errs.push(e.message));
  await p.addInitScript(()=>sessionStorage.setItem('kk:arrived','1'));
  await p.goto('http://localhost:'+srv.address().port+'/'); await KK.start(p,'parent'); await KK.named(p,'Moshe');
- await p.evaluate(at=>{ const S=window.__kriah.K.S; S.course={at:0, v:2}; if(at>0) KriahSystem.placeApply(S, at, 1); S.checkupDone=true; }, at);
+ await p.evaluate(([at,mix])=>{ const S=window.__kriah.K.S; S.course={at:0, v:2}; if(at>0) KriahSystem.placeApply(S, at, 1); S.checkupDone=true; if(mix){ S.sys.mix={}; S.sys.mix[mix]=5; } }, [at,mix]);   // mix: his own mix-up, so Catch uses that pair
  await KK.passGate(p);
  const snap = () => p.evaluate(()=>{ const S=window.__kriah.K.S; return JSON.stringify([S.sys||null, S.course, window.__kriah.rankOf().i]); });
  const before = await snap(), door = vp.width>1000 ? '.kkdoor[data-door=garden]' : '.kkdock [data-door=garden]';

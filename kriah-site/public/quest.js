@@ -33,7 +33,7 @@ async function play(o){
     <div class="qadult" hidden></div>`);
   if(W.room) seat(F);   // indoors: the card rests on the reading stand, the grown-up's strip lies along the bottom edge
   if(W.room) lamps(F);   // before he starts: he can tap any light and hear what it is
-  if(W.room && W.room.secret && HT && HT.secret){ const sc = HT.secret(o.S, L.u); if(sc && sc.line) W.after(2700, () => say(sc.line)); }   // HEART's secret place: shown, the first time the guide points to it
+  if(W.room && W.room.secret && HT && HT.secret){ const sc = HT.secret(o.S, L.u); if(sc && sc.line) W.after(2700, () => { say(sc.line); if(W.room.look && W.room.look(4500)){ F.classList.add('secretpeek'); W.after(4500, () => F.classList.remove('secretpeek')); } }); }   /* a phone: the room glides to the secret place while the guide points to it */   // HEART's secret place: shown, the first time the guide points to it
   W.tap(F.querySelector('[data-q="stop"]'), () => { snd('tap'); stop(); });
   W.after(2600, () => { const b = F.querySelector('.qbanner'); if(b) b.classList.add('gone'); });
   // one gold "Start" (also the gesture the microphone wants)
@@ -135,8 +135,16 @@ function next(){
 /* in a room a card must fit between the top of the screen and the stand it rests on (a painted stand can sit high: the Letter
    Fortress's is at 52% of a 1366x768 screen); a card too tall is drawn smaller, never pushed off the top (ROOMS-ART, for ROOMS-STAGE) */
 function fit(c){ const F = c.closest('.kkfront.inroom'); if(!F || !c.isConnected) return; c.style.zoom = '';
+  c.querySelectorAll('[data-fit]').forEach(e => { e.style.fontSize = e.style.width = ''; delete e.dataset.fit; });
   const top = parseFloat(getComputedStyle(F).getPropertyValue('--standTop')) || innerHeight*.72, room = top - 70 - 6, h = c.offsetHeight;
-  if(h > room && room > 120) c.style.zoom = (room / h).toFixed(3); }
+  if(h <= room || room <= 120) return;
+  // first the picture gives way, then the big Hebrew down to a floor it never goes below (a siddur line or pasuk with its nekudos stays
+  // readable: line 36 px, word 56 px, letter 80 px; PROOF a22fa0e): the tap circles and the small lines keep their size (REVIEW dc04216)
+  const shrink = sel => { const big = [...c.querySelectorAll(sel)].filter(e => e.offsetHeight > 0), ex = c.offsetHeight - room; if(!big.length || ex <= 0) return;
+    const rs = big.map(e => e.getBoundingClientRect()), z = parseFloat(getComputedStyle(c).zoom) || 1, H = (Math.max(...rs.map(r => r.bottom)) - Math.min(...rs.map(r => r.top))) / z, k = Math.max(.5, (H - ex) / H);
+    big.forEach(e => { e.dataset.fit = 1; if(e.classList.contains('qbig')){ const f = parseFloat(getComputedStyle(e).fontSize), m = e.classList.contains('line') ? 36 : e.classList.contains('word') ? 56 : 80; e.style.fontSize = Math.max(Math.min(f, m), f * k).toFixed(1) + 'px'; } else e.style.width = (e.offsetWidth * k).toFixed(1) + 'px'; }); };
+  shrink('.qposter,.qsvg'); shrink('.qbig');
+  const h2 = c.offsetHeight; if(h2 > room) c.style.zoom = (room / h2).toFixed(3); }   // still too tall: the whole card, a little
 function card(stage, inner, cls){ const c = document.createElement('div'); c.className = 'qcard ' + (cls||''); c.innerHTML = inner; stage.appendChild(c);
   fit(c); c.querySelectorAll('img').forEach(i => i.addEventListener('load', () => fit(c), {once: true}));
   requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('in'))); snd('word');

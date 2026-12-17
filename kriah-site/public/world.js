@@ -253,7 +253,7 @@ export function createWorld(THREE, canvas, opts){
 
   /* ---------- the frame ---------- */
   let on=true, raf=0, last=performance.now(); const v=new THREE.Vector3(), tmp=new THREE.Vector3();
-  function frame(t){ if(!on) return; raf=requestAnimationFrame(frame); const dt=Math.min(.05,(t-last)/1000); last=t; pace(dt, size);
+  function frame(t){ if(!on) return; raf=requestAnimationFrame(frame); const dt=Math.min(.05,(t-last)/1000), rdt=Math.min(.25,(t-last)/1000); last=t; pace(dt, size);
     // camera
     if(C.tw){ const k=Math.max(0,Math.min(1,(t-C.tw.t0)/C.tw.ms)), e=ease(k), before=C.pos.clone(), T=C.tw;
       if(T.curve){ C.pos.copy(T.curve.getPointAt(e)); if(T.yaw){ const y=T.yaw[0]+(T.yaw[1]-T.yaw[0])*e; C.look.set(C.pos.x+Math.sin(y)*20, T.ly, C.pos.z+Math.cos(y)*20); } else C.look.lerpVectors(T.la, T.lb, Math.min(1,e*1.3));
@@ -268,7 +268,7 @@ export function createWorld(THREE, canvas, opts){
     // the gate's leaves swing in
     if(gateK!==gateTo){ gateK+=Math.sign(gateTo-gateK)*Math.min(Math.abs(gateTo-gateK), dt/2.1); }
     const g=ease(gateK); leafL.rotation.y=g*1.75; leafR.rotation.y=-g*1.75; glow.intensity=g*6;
-    doorsFrame(dt);
+    doorsFrame(rdt);   // the doors keep real time, like his glide through them: on a slow machine he never walks through a half-open door
     if(!still){ cloudT.offset.x+=dt*.011; cloudT.offset.y-=dt*.006; }   // about 1.5 m a second, a light breeze
     // painted pieces turn to face him
     for(const m of turners){ m.rotation.y=Math.atan2(cam.position.x-m.position.x, cam.position.z-m.position.z)*(m.userData.full?1:.6); }   // people (the guards) face him fully, never a thin side view
