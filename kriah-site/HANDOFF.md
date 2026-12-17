@@ -786,3 +786,10 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
 are until then; please check with SPINE. (2) For the rebbe, add: a Pasach closed by a Yud is now written "ai" for the grown-up
 (vai-hee, vai-yo-mer, v'kai-yawm; "ay" stays the Tzeirei sound); the doubling dot is written doubled in the course lists
 (hash-shaw-ma-yim) but not in brain.js's pesukim or some library lines (one way, his choice).
+
+## ROOMS-WORLD seat (WORLD-PLAN 1.1, 1.2, 1.5: outside, the doors, walking in and out), session_015qUdtiyAp8g9KXrNDCi2ms, 2026-12-17
+For: a boy who struggles walks in, feels he belongs in a marvelous world, and every door and camera move feels real and calm.
+Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRONT keeps the art and KRIAH-WORDS-1).
+- 06:00 DONE the rough-edge list `kriah-site/FEEL.md` (E1-E12, owners W/S/A).
+- NEXT: E1 the courtyard doors on hinges (leaves cut from the painted palace, arch mask, warm light inside, the camera glides through), then E2/E3 in and out, E4 the 300 ms freeze.
+- Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
