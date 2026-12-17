@@ -17,7 +17,7 @@
 | 9 | Sound and music | 3 | A music loop for each world, wind, footsteps, doors, all made in code (thin next to recorded music). Mute always there. |
 | 10 | The skill is the action | 4 | He reads the sign and runs through the door that says it: reading is the move. |
 
-**Also, rule 13 (never bend):** the game's own font is the system font (`system-ui`, Segoe UI, Roboto): the curly printed a and g ("Say it with me!", "Let's go!"). RULES 13: a game with its own font uses Andika (`v2/app/lib/fonts/`).
+**Rule 13: FIXED 04:42 (GAME5), checked by GDIR 04:57: the game page now uses Andika.** Was: the game's own font is the system font (`system-ui`, Segoe UI, Roboto): the curly printed a and g ("Say it with me!", "Let's go!"). RULES 13: a game with its own font uses Andika (`v2/app/lib/fonts/`).
 
 **Not done:** 4 scores below 4 (2, 5, 6, 9) and rule 13.
 
