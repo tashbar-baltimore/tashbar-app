@@ -15,7 +15,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  // he knows his letters, nekudos and most beats; he is done with the checkup
  await p.evaluate(()=>{ const K=window.__kriah.K, d0=Math.floor(Date.now()/864e5)-9; K.S.checkupDone=true;
    K.BANK.filter(i=>['let','nek','beat'].includes(i.step)&&!(i.step==='beat'&&i.parts[0]==='ל')).forEach(i=>{ for(let k=0;k<3;k++) K.record(i.id,true,null,600,d0+k*3,'today'); }); });
- await p.evaluate(()=>{ const g=document.createElement('button'); g.dataset.go='home'; document.getElementById('app').appendChild(g); g.click(); }); await p.waitForSelector('[data-go=today]'); await p.click('[data-go=today]');
+ await KK.adult(p); await p.waitForSelector('[data-go=today]'); /* the grown-up's page, where Extra practice is */ await p.click('[data-go=today]');
  let beat=false, word=false;
  for(let n=0;n<200 && !(beat&&word);n++){
    if(await p.$('#mbgo')){ await p.click('#mbgo'); continue; } if(await p.$('#tdone')){ await p.click('#tdone'); continue; }

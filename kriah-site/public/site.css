@@ -663,3 +663,5 @@ body.inkk{overflow:hidden}
 .readbook h2 small{font-size:14px;font-weight:400}
 .readbook .sayline{font-size:15px;color:#5d4f33;margin:-2px 0 10px;line-height:1.4}
 .readbook .sayline i{color:#8a7a5a}
+/* Fix it now on a phone (SHIP 2026-12-17): the rule line made the steps long, so the gold button fell below the screen at 390x844; the word and the steps are smaller there */
+@media (max-width:520px){ .run.fix .kid .big{font-size:clamp(60px,15vw,96px);padding:4px 30px 0;border-radius:32px} .run.fix .fixsteps{font-size:15px;line-height:1.35} .run.fix .fixsteps li{margin:2px 0} }
