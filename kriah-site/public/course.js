@@ -275,6 +275,9 @@ function lesson(i, S, day){
   const s = typeof i==='string' ? EARS.find(e=>e.id===i) : SEQ[i]; if(!s) return null; if(typeof i==='string') i = 0; const C = S && S.course || {}, seed = s.id+'|'+day+'|'+((C.tries||{})[s.id]||0), R = rng(seed);
   const K0 = knownBefore(i), K = knownAfter(i), out = {i, id:s.id, t:s.t, hook:s.hook, land:s.ear?EARLAND:LANDS[s.u], u:s.u, again:!!((C.tries||{})[s.id])};
   out.review = s.ear||i===0 ? [] : S && SY() ? SY().warmup(S, day, i) : review(S, K0, R, 5);   // THE ONE SYSTEM: his slipping skills, then those not yet solid
+  // a letter or nekudah he keeps mixing up comes back with its look-alike card first (the memory pictures, as the old practice did)
+  out.teach = []; if(S && S.sys && out.review.length){ const mix = S.sys.mix||{}, ids = out.review.map(x=>x.why).filter(id=>/^[LN]:/.test(id||'') && SY().state(S, id)==='slipping');
+    for(const id of ids){ const tok = id.slice(2), m = meet(tok, K0); if(m.twins && m.twins.length && Object.keys(mix).some(c=>c.split(/[:|]/).includes(tok))){ out.teach.push(m); break; } } }
   if(s.ear){ const xs = shuffle(EAR[s.ear], R); out.kind='ear'; out.ido=[xs[0]]; out.wedo=xs.slice(1,3); out.youdo=xs.slice(3,8); out.check=xs.slice(8,10).concat(xs.slice(3,4)); out.words=[]; return out; }
   if(s.phrase!=null){ const p = PHRASES[s.phrase], m = MORE[s.phrase]; out.kind='phrase';
     // each word of the line with its own sound (the line's show and say have the same number of words)

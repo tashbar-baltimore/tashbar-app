@@ -41,7 +41,8 @@ function state(S, id){ const h = hist(S, id); if(!h.length) return 'new';
   if(run.length===TUNE.solidRun && run.every(x=>x[1] && !x[2]) && new Set(run.map(x=>x[0])).size >= TUNE.solidDays) return 'solid';
   return h.some(x=>x[1]) ? 'once' : 'missed'; }
 const WORDS = {solid:'solid', once:'right once', slipping:'slipping', missed:'not yet', new:'not met yet'};
-function push(S, id, day, ok, hint, src){ const r = sys(S).r, h = r[id] = r[id] || []; h.push([day, ok?1:0, hint?1:0, src||'l']); if(h.length>TUNE.keep) h.splice(0, h.length-TUNE.keep); }
+function push(S, id, day, ok, hint, src){ const Y = sys(S), r = Y.r, h = r[id] = r[id] || [], was = state(S, id); h.push([day, ok?1:0, hint?1:0, src||'l']); if(h.length>TUNE.keep) h.splice(0, h.length-TUNE.keep);
+  if(was!=='solid' && /^[LN]:/.test(id) && state(S, id)==='solid' && !(Y.jewels||[]).some(j=>j.id===id)) Y.jewels = (Y.jewels||[]).concat([{id, day}]); }   // a letter or nekudah turned SOLID: a crown jewel (blueprint)
 const missRun = (S, id) => { let n=0; const h=hist(S,id).filter(x=>x[3]!=='p'); for(let k=h.length-1;k>=0 && !h[k][1];k--) n++; return n; };
 
 /* a code the grown-up tapped (TWIN:בּ|כּ, NTWIN:kometz|pasach) names the skills he mixed up */
@@ -55,7 +56,7 @@ function codeSkills(code){ const m = /^(N?TWIN):(.+)\|(.+)$/.exec(code||''); if(
 function recordItem(S, show, ok, o){ o = o || {}; const C = CO(), day = o.day||0, ids = [...C.skillsOf(show, o.kind, o.answer)]; if(!ids.length) return [];
   let hit = ids; const Y = sys(S);
   if(!ok){ const named = codeSkills(o.code).filter(id=>ids.includes(id));
-    hit = named.length ? named : [blame(S, ids, day)];
+    hit = named.length ? named : [blame(S, ids, day)]; if(named.length){ (Y.mix = Y.mix || {})[o.code] = (Y.mix[o.code]||0) + 1; }   // his mix-ups, for Catch the letter
     if(!named.length){ Y.miss = (Y.miss||[]).concat([{d:day, ids}]).filter(m=>day-m.d <= TUNE.blameDays).slice(-TUNE.blameKeep);
       if(o.src!=='c' && !(Y.retry||[]).some(x=>x.show===show)) Y.retry = (Y.retry||[]).concat([{show, say:o.say, kind:o.kind, answer:o.answer, ask:o.ask, mean:o.mean, d:day}]).slice(-TUNE.retryMax); } }   // the same word comes back tomorrow: a second slip shows what the trouble is
   if(ok && Y.retry && !o.hint) Y.retry = Y.retry.filter(x=>x.show!==show || x.d===day);
@@ -188,7 +189,8 @@ function view(S){ const C = CO(), at = C.at(S), Y = sys(S), counts = {solid:0, o
   const t = today(S, 'view');
   return {at, lesson:C.SEQ[at], land:C.LANDS[C.SEQ[at].u], lands, counts, slipping, soft, tomorrow:t.warm.map(it=>({show:it.show, why:why(S, it.why)})), repair:Y.repair, reps:Y.reps.slice(-5), signs:(Y.signs||[]).slice(-3), line:t.line}; }
 
-const API = {TUNE, WORDS, state, recordItem, warmup, why, today, begin, lessonGate, landGate, landSkills, repairDue, repairDone, poolFor, itemFor,
+const jewelsOn = (S, day) => (sys(S).jewels||[]).filter(j=>j.day===day);
+const API = {jewelsOn, TUNE, WORDS, state, recordItem, warmup, why, today, begin, lessonGate, landGate, landSkills, repairDue, repairDone, poolFor, itemFor,
   placeSections, placeStart, placeItem, placeAnswer, placeResult, placeApply, view, hist};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahSystem = API;
 })(typeof self !== 'undefined' ? self : this);

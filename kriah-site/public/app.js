@@ -243,6 +243,7 @@ function next(){ if(RUN && RUN.n%8===0 && RUN.i<RUN.q.length){ const b=Stage.bre
    It takes the pair he mixes up most (letters or nekudos, from his practice), else a pair of letters he has met. It is not counted as reading. */
 function catchPair(round){
   const cnt={}; Object.values(K.S.items||{}).forEach(s=>(s.h||[]).forEach(x=>{ if(x.code&&/^N?TWIN:/.test(x.code)) cnt[x.code]=(cnt[x.code]||0)+1; }));
+  Object.entries((K.S.sys||{}).mix||{}).forEach(([c,n])=>{ cnt[c]=(cnt[c]||0)+n; });   // and the mix-ups the grown-up tapped in his lessons (THE ONE SYSTEM)
   // his top 3 mix-ups take turns, two rounds each (each look-alike once as the one to catch)
   const tops=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(e=>e[0]).filter(c=>{ const [a,b]=c.replace(/^N?TWIN:/,'').split('|');
     return c.startsWith('NTWIN:') ? N[a]&&N[b] : twinsOf(a).some(x=>x.o===b); }).slice(0,3);
