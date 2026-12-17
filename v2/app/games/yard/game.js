@@ -36,7 +36,7 @@ const SMALL = id => /^A[2356]$/.test(id || '');   /* numbers below 100: no slabs
 /* sounds of the yard: recorded files from art/sounds (GREAT-GAMES 9: never made in code). Named here so v2/build.js copies them:
    /sounds/game-sfx-stone-2.mp3 /sounds/game-sfx-stone-3.mp3 /sounds/sfx-thunk.mp3 /sounds/sfx-bump-1.mp3 /sounds/sfx-place-1.mp3 /sounds/sfx-drop-1.mp3
    /sounds/game-sfx-carve.mp3 /sounds/game-sfx-lever.mp3 /sounds/sfx-streak-1.mp3 /sounds/sfx-streak-2.mp3 /sounds/sfx-streak-3.mp3 /sounds/sfx-streak-4.mp3
-   /sounds/sfx-streak-5.mp3 /sounds/game-jingle-summit.mp3; music: /sounds/game-music-city.mp3 /sounds/game-music-boss.mp3 */
+   /sounds/sfx-streak-5.mp3 /sounds/game-jingle-summit.mp3 /sounds/game-sfx-crystal.mp3; music: /sounds/game-music-city.mp3 /sounds/game-music-boss.mp3 */
 const SFX = (function () {
   const C = {};
   function p(n, v) { if (S.mute) return; try { const a = (C[n] = C[n] || new Audio('/sounds/' + n + '.mp3')).cloneNode(); a.volume = v == null ? 0.7 : v; a.play().catch(() => {}); } catch (e) {} }
@@ -95,7 +95,7 @@ function plan() {
   ui.innerHTML = '<div class="yd-planpage"><div class="yd-plancol">' + svg + '</div><div class="yd-side">' +
     bubble([race ? 'Every site is built. Now raise the gate!' : 'Next order: ' + SITES[nx.id] + '.']) +
     '<div class="yd-next"><small>' + esc(race ? 'The big day' : nx.id) + '</small><b>' + esc(race ? 'The Gate Raising' : nx.name.split(': ')[1] || nx.name) + '</b><span>' + P.loads + ' loads sent</span></div>' +
-    go(race ? 'Raise the gate!' : 'Start the order') + '<h3>Your yard</h3><ul class="yd-gear">' + gearL + '</ul></div></div>';
+    go(race ? 'Raise the gate!' : 'Start the order') + '<h3>Your yard</h3><ul class="yd-gear">' + gearL + (P.finds ? '<li class="on"><b>Lost tools found</b><span>' + P.finds + '</span></li>' : '') + '</ul></div></div>';
   S.speak(race ? 'Every site is built. Now raise the gate!' : 'Next order: ' + SITES[nx.id] + '.');
   $('#go').onclick = () => race ? start(null, true) : start(nx.id);
   ui.querySelectorAll('.yd-site').forEach(g => { g.onclick = g.onkeydown = e => { if (e.type === 'keydown' && e.key !== 'Enter') return; const id = g.dataset.lv, k = LD.findIndex(l => l.id === id); if (passed(id) || k === 0 || passed(LD[k - 1].id) || id === nx.id) start(id); }; });
@@ -113,8 +113,8 @@ function pickRun(lv, race) {
   return q.slice(0, RUN);
 }
 function start(id, race) {
-  MUSIC.play(race ? 'game-music-boss' : 'game-music-city');
-  R = { lv: id, race: !!race, practice: !!(id && passed(id)), q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [] };
+  MUSIC.play(race ? 'game-music-boss' : 'game-music-city'); if (W) { W.day(race ? 'B' : id.charAt(0)); W.dusk(race ? 0.35 : 0); W.glint(false); }
+  R = { lv: id, race: !!race, practice: !!(id && passed(id)), glintAt: race ? -1 : 6 + Math.floor(Math.random() * 7), q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [] };
   S.mount({ grower: { label: race ? 'The Gate Raising' : 'Gate stones', slots: race ? RACE : RUN }, key: 'yard' });
   W.gateTo(0); W.quarterTo(0); W.upgrades(gear()); W.shot('wagon'); W.clearWagons();
   ui.innerHTML = '<div class="yd-run"><div id="hud"></div><div class="yd-card" id="card"></div><div class="yd-panel" id="panel"></div><div class="yd-trade" id="trade" hidden></div><div class="yd-why" id="why" hidden></div></div>';
@@ -158,6 +158,8 @@ function next() {
   else if (op === 'order') { if (d.every((x, i) => !i || Number(d[i - 1]) <= Number(x))) d.push(d.shift());   /* never already in order (YARD-R15): he must see them roll into line */
     W.wagonsIn(d.slice(), d.slice()); }
   W.shot(op === 'order' || op === 'has' ? 'wide' : 'wagon');
+  if (seq % 3 === 0 && op !== 'order' && op !== 'has') W.follow();
+  if (R.k === R.glintAt) W.glint(true); else if (R.k === R.glintAt + 3) W.glint(false);   /* a lost tool glints for three orders */
   panel(it);
   armed = true;
 }
@@ -274,7 +276,7 @@ function right(it, el) {
   const lane = proofLane(it), run = R; SFX.creak();
   /* GREAT-GAMES 5 (GDIR): an ordinary stone does not stop him: the crane takes the load and the next wagon rolls in while it swings; the camera goes to the gate only for the big stones (gold, a new house, halfway, the Gate Raising) */
   const gold = it.rush && performance.now() - it.t0 < RUSH_MS, nS = W.stones() + 1, big = R.race || gold || nS % 4 === 0 || nS === 10;
-  const lay = () => { W.lay((R.race && R.right >= RACE_PASS) || gold); SFX.stone(big); W.kick(big ? 0.45 : 0.25); };
+  const lay = () => { W.lay((R.race && R.right >= RACE_PASS) || gold); SFX.stone(big); if (R.race) W.dusk(0.35 + 0.65 * Math.min(1, R.right / RACE_PASS)); W.kick(big ? 0.45 : 0.25); };
   if (!big) { setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden';
       W.liftTo(lane, () => { if (R !== run) return; lay(); W.quarterTo(Math.floor(W.stones() / 4)); }, () => setTimeout(() => { if (R === run) next(); }, 120)); }, 250); save(); return; }
   setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden'; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; lay();
@@ -364,6 +366,7 @@ function finish() {
 
 /* ---------- input: tap a wagon (has, order), keys ---------- */
 $('#world').addEventListener('pointerdown', e => {
+  if (W && W.findAt(e.clientX, e.clientY)) { const tools = ['hammer', 'saw', 'chisel', 'mallet', 'rope']; P.finds = (P.finds || 0) + 1; SFX.jingle('game-sfx-crystal'); tradeSay('You found the lost ' + tools[(P.finds - 1) % tools.length] + '!'); save(); return; }
   if (!armed || !cur) return; const i = W.wagonAt(e.clientX, e.clientY); if (i < 0) return;
   if (cur.op === 'has') send(String(cur.d[2 + i]), null);
   else if (cur.op === 'cmp') send(i === 0 ? (cur.d[0] === cur.d[1] ? '<' : '>') : '<', null);

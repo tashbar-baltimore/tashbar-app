@@ -10,6 +10,8 @@ Session: session_01Ub8m76eSfsGb8Ae9A7Pv6T from 2026-12-16 20:10 UTC (took over f
   - g3-5 GRAM.L03.04 exclamations: calm or strong (every end-mark item says how it is said); How...? and How...!; the four kinds.
   - program.json `lesson` + `game` lines for the five codes; mk.py run.
 
+## 2026-12-17 04:35 UTC: session_01BjE2DcciZxfKEVDuXGmmGw holds 3L2 (PROMPT-V6; came from REV4, reviewed GRAM-G4-F-FIX and MATH-L6-B; never reviews g3 grammar it builds)
+
 ## Next (exact)
 0. GRAM-G3-AB-FIX2 **passed** (1L2, `grammar-g3-ab-fix2-1l2.json`; all fifteen, 0 wrong). Its small note done: g3-4 mixed now has 'What is missing?' with each of the three choices right once (Slid off the table. / The big wooden spoon fell.).
 1. GRAM-G3-C **passed** (2L0, `grammar-g3-c-2l0.json`); its small notes are done (g3-12 teach 3 shows two joined sentences; g3-15 'Pick where Hop sleeps', hookb 'name things'). CHANGES lines written.

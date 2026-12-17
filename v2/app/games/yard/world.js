@@ -32,6 +32,13 @@ export async function createYard(canvas) {
     vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader: 'uniform vec3 top; uniform vec3 hor; uniform vec3 glow; uniform vec3 sunDir; varying vec3 vP; void main(){ float h = max(vP.y, 0.0); vec3 c = mix(hor, top, pow(h, 0.5)); float s = max(dot(vP, sunDir), 0.0); c += glow * (pow(s, 80.0) * 1.2 + pow(s, 5.0) * 0.25); gl_FragColor = vec4(c, 1.0); }' }));
   scene.add(sky);
+  const DAYS = {
+    A: { top: 0x6f9fd8, hor: 0xffd9c8, glow: 0xffc8a0, sx: -0.7, sy: 0.12, sun: 0xffd0a8, si: 2.0, hi: 1.05, fog: 0xf3ddd2, wind: 0.6 },   /* early morning */
+    B: { top: 0x4f7fc4, hor: 0xf6dcb4, glow: 0xffd79a, sx: 0.55, sy: 0.22, sun: 0xffe2b0, si: 2.6, hi: 1.15, fog: 0xf0dcc0, wind: 1 },     /* golden afternoon */
+    E: { top: 0x3f86e0, hor: 0xd8ecff, glow: 0xfff4d0, sx: 0.2, sy: 0.75, sun: 0xfff6e6, si: 2.9, hi: 1.25, fog: 0xe6eef6, wind: 0.8 },   /* bright noon */
+    C: { top: 0x6f88a8, hor: 0xdfe4e6, glow: 0xf0ead8, sx: 0.4, sy: 0.4, sun: 0xf2eee6, si: 2.0, hi: 1.3, fog: 0xdfe3e4, wind: 2.6 },     /* a windy day */
+    J: { top: 0x4a6fb6, hor: 0xffcf9a, glow: 0xffb873, sx: 0.75, sy: 0.14, sun: 0xffc98a, si: 2.4, hi: 1.05, fog: 0xf2cfa8, wind: 1.2 },  /* late afternoon */
+    dusk: { top: 0x2c3f86, hor: 0xff9a5c, glow: 0xffb060, sx: 0.55, sy: 0.05, sun: 0xff9d52, si: 1.7, hi: 0.8, fog: 0xe7a07a, wind: 0.7 } };
   scene.fog = new THREE.Fog(0xf0dcc0, 60, 420);
   const hemi = new THREE.HemisphereLight(0xdbe6ff, 0xa88a62, 1.15); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffe2b0, 2.6); sun.position.set(18, 22, -10); sun.castShadow = true;
@@ -57,8 +64,8 @@ export async function createYard(canvas) {
   const load = u => new Promise(res => gl.load(u, g => res(g.scene), undefined, () => res(null)));
   const [pineS, peakS, boyS, guideS, lanS] = await Promise.all(['/models/game-pine-2.glb', '/models/game-peak-2.glb', '/models/game-boy.glb', '/models/game-guide.glb', '/models/game-lantern-2.glb'].map(load));
   function place(src, x, y, z, s, ry) { if (!src) return null; const o = src.clone(true); o.position.set(x, y, z); o.scale.setScalar(s); o.rotation.y = ry || 0; o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); scene.add(o); return o; }
-  const r = rnd(11);
-  [[-17, -8], [-21, -2], [-15, -16], [16, -14], [21, -5], [24, 4], [-26, 8], [12, -22], [-9, -24], [28, -18]].forEach(p => place(pineS, p[0], 0, p[1], 2.2 + r() * 1.6, r() * 6));
+  const r = rnd(11), pines = [];   /* the pines sway in the wind (GREAT-GAMES 3: nothing on screen is still) */
+  [[-17, -8], [-21, -2], [-15, -16], [16, -14], [21, -5], [24, 4], [-26, 8], [12, -22], [-9, -24], [28, -18]].map(p => place(pineS, p[0], 0, p[1], 2.2 + r() * 1.6, r() * 6)).filter(Boolean).forEach((o, i) => pines.push({ o, ph: i * 1.7 }));
   for (let i = 0; i < 9; i++) { const a = -1.1 + i * 0.28, d = 330 + r() * 80; const pk = place(peakS, Math.sin(a) * d, -10, -Math.cos(a) * d, 9 + r() * 7, r() * 6); if (pk) pk.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.color.lerp(new THREE.Color(0xf0d8c0), 0.45); m.castShadow = false; } }); }
 
   /* the boy (his yard) by the wagon, the site foreman by the gate who calls the orders */
@@ -319,6 +326,13 @@ export async function createYard(canvas) {
     if (boy) boy.position.y = cheer > 0 ? Math.abs(Math.sin(t * 9)) * 0.18 : 0;
     if (foreP.armR) foreP.armR.rotation.z = talk > 0 ? -1.2 - Math.sin(t * 6) * 0.3 : -0.08;
     cheer = Math.max(0, cheer - dt); talk = Math.max(0, talk - dt);
+    pines.forEach(p => { p.o.rotation.z = (Math.sin(t * 0.9 * (0.6 + wind * 0.4) + p.ph) * 0.03 + Math.sin(t * 2.3 + p.ph) * 0.008) * wind; p.o.rotation.x = Math.cos(t * 0.7 + p.ph) * 0.015 * wind; });
+    if (find && !find.ok && find.t > 1.2) { for (let k = 0; k < 40; k++) { proj.set(find.x, 0.2, find.z); proj.project(camera);   /* keep it where he can see it: on screen, above the panel, clear of the order card */
+        if (Math.abs(proj.x) < 0.8 && proj.y > -0.3 && proj.y < 0.35) break; find.x = -6 + Math.random() * 12; find.z = -3 + Math.random() * 6; } find.ok = true; }
+    if (find) { find.t += dt; if (Math.random() < dt * 14) emit(GL, find.x, 0.15, find.z, 4, 0.5, 2.2); }   /* the lost tool glints */
+    if (foreman) { foreman.rotation.y += ((talk > 0 ? -0.9 : -0.5 + Math.sin(t * 0.4) * 0.25) - foreman.rotation.y) * Math.min(1, dt * 3); foreman.position.y = Math.abs(Math.sin(t * 1.2)) * 0.015; }   /* he looks about, turns to the wagon when he calls an order */
+    if (boy && cheer <= 0) boy.rotation.y = 0.25 + Math.sin(t * 0.5) * 0.18;
+    if (Math.random() < dt * 2) emit(DU, -4 + Math.random() * 10, 0.05, -2 + Math.random() * 4, 2, 0.6, 0.3);   /* yard dust drifts */
     stepPool(DU, dt, 0.4); stepPool(GL, dt, 5);
     /* camera eases to its shot */
     cam.pos.lerp(cam.tp, Math.min(1, raw * 2)); cam.look.lerp(cam.tl, Math.min(1, raw * 2.4));
@@ -327,16 +341,29 @@ export async function createYard(canvas) {
     if (dt > 1 / 22) slowT += dt; else slowT = Math.max(0, slowT - dt * 0.5);
     if (slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); if (pr <= 0.9) renderer.shadowMap.enabled = false; resize(); slowT = 0; }
   }
-  let cheer = 0, talk = 0, kick = 0, SFX_FALL = () => {};
+  let gearLan = false, duskK = 0, wind = 1, find = null, DAY = DAYS.B, cheer = 0, talk = 0, kick = 0, SFX_FALL = () => {};
   requestAnimationFrame(loop);
 
   const proj = new THREE.Vector3();
   return {
+    /* The Gate Raising looks like a different day (GREAT-GAMES 2): Erev Pesach, the sun going down; k = 0..1 how far the gate is raised: the sky deepens to sunset as he works */
+    /* GREAT-GAMES 7: each chapter is a different day in the yard (A early morning, B golden afternoon, E bright noon, C a windy day, J late afternoon),
+       and the Gate Raising is Erev Pesach at sunset: dusk(k), k = 0..1 how far the gate is raised */
+    day(name) { DAY = DAYS[name] || DAYS.B; this.dusk(duskK); },
+    dusk(k) { const D = DAYS.dusk, b = DAY, c = (x, y) => new THREE.Color(x).lerp(new THREE.Color(y), k);
+      skyU.top.value.copy(c(b.top, D.top)); skyU.hor.value.copy(c(b.hor, D.hor)); skyU.glow.value.copy(c(b.glow, D.glow));
+      skyU.sunDir.value.set(b.sx, b.sy + (D.sy - b.sy) * k, -0.8).normalize(); sun.color.copy(c(b.sun, D.sun)); sun.intensity = b.si + (D.si - b.si) * k;
+      hemi.intensity = b.hi + (D.hi - b.hi) * k; scene.fog.color.copy(c(b.fog, D.fog)); wind = b.wind + (D.wind - b.wind) * k; duskK = k; lanterns.forEach(l => l.visible = gearLan || k > 0.5); },
+    /* a lost tool glints somewhere in the yard once a run; a tap finds it (GREAT-GAMES 7: a surprise) */
+    glint(on) { find = on ? { x: (Math.random() < 0.5 ? -1 : 1) * (3.4 + Math.random() * 2.4), z: -0.6 - Math.random() * 2.2, t: 0 } : null;   /* beside the wagon, above the panel */ },
+    findAt(cx, cy) { if (!find) return false; proj.set(find.x, 0.2, find.z); proj.project(camera); const r = canvas.getBoundingClientRect(), x = r.left + (proj.x + 1) / 2 * r.width, y = r.top + (1 - proj.y) / 2 * r.height;
+      if (Math.hypot(x - cx, y - cy) > 48) return false; sparkle(find.x, 0.2, find.z); find = null; return true; },
+    follow() { cam.pos.x -= 5; cam.pos.z += 1.5; },   /* the camera rides in with the wagon (GREAT-GAMES 3: varied camera) */
     shot, wagonsIn, setLoad, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
     stones() { return laid.length; },
     lay(gold) { const i = laid.length; if (i >= slots.length) return; const m = setStone(i, gold); const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
     cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, kick(k) { kick = k || 0.35; },   /* a small camera kick when a stone lands (GREAT-GAMES 5) */
-    upgrades(u) { awning.visible = !!u.awning; lanterns.forEach(l => l.visible = !!u.lanterns); hoistSpeed = u.fast ? 1.6 : 1; capM.color.set(u.gold ? 0xffd66b : 0xffe9a8); },
+    upgrades(u) { awning.visible = !!u.awning; gearLan = !!u.lanterns; lanterns.forEach(l => l.visible = gearLan || duskK > 0.5); hoistSpeed = u.fast ? 1.6 : 1; capM.color.set(u.gold ? 0xffd66b : 0xffe9a8); },
     /* where a wagon is on the screen (taps, sparks, coins) */
     screenOf(i) { const w = wagons[i]; if (!w) return null; w.g.getWorldPosition(proj); proj.y += 1.6; proj.project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (proj.x + 1) / 2 * r.width, y: r.top + (1 - proj.y) / 2 * r.height }; },
     wagonAt(cx, cy) { let best = -1, bd = 1e9; wagons.forEach((w, i) => { const s = this.screenOf(i); const d = Math.abs(s.x - cx) + (cy == null ? 0 : Math.abs(s.y - cy)); if (d < bd) { bd = d; best = i; } }); return best; },
