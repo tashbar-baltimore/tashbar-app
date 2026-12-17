@@ -47,7 +47,7 @@ WSU({
 "dead": "The plant is ___. It got no rain.",
 "ahead": "Go ___. I will catch up.",
 "head": "Put a hat on your ___.",
-"thread": "Zaidy can mend the coat with ___.",
+"thread": "Zeidy can mend the coat with ___.",
 "bread": "We eat ___ with jam.",
 "breath": "Take a deep ___.",
 "touch": "Do not ___ the hot pan.",
@@ -253,8 +253,8 @@ WSU({
 "par": {
 "who": "Chaim",
 "pic": "/pics/ws-bg-workshop.webp",
-"alt": "Zaidy's watchmaker bench with tools and a lamp",
-"text": "Zaidy let me help in his shop. He put his lamp by my hed. He went ahed to fix a watch. I had to hold my breth so I did not bump it! Then we had bred and jam. I got milk on the black cloth. Zaidy said, \"Do not tuch it. It will dry.\" Then I ran off to the gim.",
+"alt": "Zeidy's watchmaker bench with tools and a lamp",
+"text": "Zeidy let me help in his shop. He put his lamp by my hed. He went ahed to fix a watch. I had to hold my breth so I did not bump it! Then we had bred and jam. I got milk on the black cloth. Zeidy said, \"Do not tuch it. It will dry.\" Then I ran off to the gim.",
 "fix": [
 [
 "hed",

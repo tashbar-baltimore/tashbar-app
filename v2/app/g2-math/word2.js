@@ -34,12 +34,12 @@
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'A busy week', run: function (sc) {
     PV.show(sc, STAGE.say('A <em>busy</em> week at the bakery!') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Zaidy packs rugelach into boxes while the boys watch"><div class="side">' +
-      '<p>Zaidy has <b>346</b> rugelach.</p><p>He bakes <b>275</b> more.</p><p>Add or take away?</p></div></div>');
+      '<div class="scene"><img src="' + PIC.scene + '" alt="Zeidy packs rugelach into boxes while the boys watch"><div class="side">' +
+      '<p>Zeidy has <b>346</b> rugelach.</p><p>He bakes <b>275</b> more.</p><p>Add or take away?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'A busy week', run: function (sc) {
-    PV.ask(sc, { kind: 'story', pic: PIC.zaidy, lines: ['Zaidy has 346 rugelach.', 'He bakes 275 more.', 'How many <b>in all</b>?'], op: '+', a: 346, b: 275, n: 621,
+    PV.ask(sc, { kind: 'story', pic: PIC.zaidy, lines: ['Zeidy has 346 rugelach.', 'He bakes 275 more.', 'How many <b>in all</b>?'], op: '+', a: 346, b: 275, n: 621,
       whyOp: 'He baked more: <b>add</b>. 346 + 275 = 621.', why: '6 + 5 = 11: trade. 1 + 4 + 7 = 12: trade. 1 + 3 + 2 = 6. <b>621</b>.', pay: '621 rugelach!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
@@ -83,16 +83,16 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = story('join', true); it.say = 'Read it. Then tap add or take away.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: he makes his own story (start, what happens, how many), then solves it. Twice: once adding, once taking away. */
-  var ROWS = [['Zaidy has', [240, 315, 480], ' rugelach.'], ['', ['bakes', 'gives away'], ''], ['', [125, 160, 208], ' more.']], made = 0, firstOp = null;
+  var ROWS = [['Zeidy has', [240, 315, 480], ' rugelach.'], ['', ['bakes', 'gives away'], ''], ['', [125, 160, 208], ' more.']], made = 0, firstOp = null;
   S.push({ id: 'big', sec: 'build', label: 'Make a story', run: function bigRun(sc) {
     var pick = [null, firstOp ? (firstOp === '+' ? 1 : 0) : null, null]; window.__big = { make: true, fixed: !!firstOp }; STAGE.item();
     var row = function (r, i) { return '<div class="mkrow"><b>' + (i === 0 ? 'Start' : i === 1 ? 'Then he' : 'This many') + '</b>' + ROWS[r][1].map(function (v, j) { return '<button class="pk' + (pick[r] === j ? ' pick' : '') + '" data-m' + r + '="' + j + '"' + (r === 1 && firstOp ? ' disabled' : '') + '>' + v + '</button>'; }).join('') + '</div>'; };
-    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say(made ? 'Now make a story the other way.' : 'Make your own story. Then solve it!') + '</div>' +
+    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zeidy">' + STAGE.say(made ? 'Now make a story the other way.' : 'Make your own story. Then solve it!') + '</div>' +
       '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Story ' + (made + 1) + ' of 2</p><div id="mk">' + [0, 1, 2].map(function (r) { return row(r, r); }).join('') + '</div><div id="w"></div>');
     var tryDone = function () {
       if (pick.indexOf(null) >= 0) return;
       var a = ROWS[0][1][pick[0]], op = pick[1] === 0 ? '+' : '-', b = ROWS[2][1][pick[2]], n = op === '+' ? a + b : a - b;
-      var lines = ['Zaidy has ' + a + ' rugelach.', op === '+' ? 'He bakes ' + b + ' more.' : 'He gives ' + b + ' away.', op === '+' ? 'How many <b>in all</b>?' : 'How many are <b>left</b>?'];
+      var lines = ['Zeidy has ' + a + ' rugelach.', op === '+' ? 'He bakes ' + b + ' more.' : 'He gives ' + b + ' away.', op === '+' ? 'How many <b>in all</b>?' : 'How many are <b>left</b>?'];
       PV.$$('#mk button').forEach(function (x) { x.disabled = true; });
       PV.$('#w').innerHTML = '<div class="story"><div>' + lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div><div class="num" style="text-align:center">' + a + (op === '+' ? ' + ' : ' − ') + b + ' = ?</div><div id="w2"></div>';
       window.__ai = { kind: 'pad', n: n, story: lines.join(' ') };
@@ -144,7 +144,7 @@
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('I can solve <em>big</em> number stories!') +
-      '<div class="donepic"><img src="' + PIC.scene + '" alt="Zaidy and the boys with the packed orders"><div>' + STAGE.finish(stars) + '</div></div>' +
+      '<div class="donepic"><img src="' + PIC.scene + '" alt="Zeidy and the boys with the packed orders"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your own stories</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
       '<div class="home"><b>At home:</b> tell your family one of your stories. Can they solve it?</div>');

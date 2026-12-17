@@ -90,7 +90,7 @@
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Our graph', slip: '4 bars' });
       var w = { kind: 'pick', say: 'Which trip won?', show: graph({ s: SETS[2], v: TV }), opts: TC, right: 0, n: 'Zoo', why: 'Tallest bar: <b>Zoo</b> with 7.', pay: 'Chol Hamoed at the zoo!' };
       PV.ask(sc, w, 'learn', function () { PV.log.product.push({ who: 'Winner', slip: 'Zoo' }); PV.go(); });
-    }, { head: '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy"><p style="margin:0;font-size:20px">Zaidy will drive. Where to?</p></div>' });
+    }, { head: '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zeidy"><p style="margin:0;font-size:20px">Zeidy will drive. Where to?</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'The trip vote', run: function (sc) {
     PV.ask(sc, { kind: 'pad', act: 'gap', gi: 0, vi: 7, vj: 2, n: 5, say: 'How many more voted Zoo than Boats?', show: graph({ s: SETS[2], v: TV }), why: '7 − 2 = <b>5</b>.', pay: '5 more!' }, 'learn', function () { PV.log.product.push({ who: 'Zoo beat Boats', slip: 'by 5' });

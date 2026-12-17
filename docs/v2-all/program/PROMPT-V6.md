@@ -153,6 +153,7 @@ When a review comes back:
 - **Push at least every 20 minutes.**
 - **When something is not ready:** write "waits on ..." in your HANDOFF and take the next item from section 2.
 - **A question only the HoS can answer:** one line, "HOS QUESTION: ...", in your HANDOFF and seat row, then keep working.
+- **Pick it yourself (HoS 2026-12-17: "you can always pick ... It doesn't matter").** A choice between two fine options (a spelling of a name, a wording, a small look) is not a HoS question: pick the one most of the app already uses, write it in your HANDOFF, and go on. Ask him only what you truly cannot decide.
 - **Pictures:**
   - Search `art/CATALOG.md` first.
   - Order only whole kits, from the HoS's image account by email (`docs/art-orders/`).
