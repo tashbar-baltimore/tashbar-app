@@ -5,26 +5,35 @@ His decisions, in his words: "Retell it in our words. Same story." "Don't leave 
 
 ## Sources (read with the Canva connector; the text is NOT copied into this project)
 - Canva design DAGPtD-_Plc, "Our Sages Showed the Way Volume One - Pages 159-162", 145 pages (letter size). Each story is cut into parts of about 150-250 words; after each part a page of questions.
-  Read so far: pages 1-97. Pages 98-145 still to read (read-design with page_indices, about 40 pages a call).
+  Read: all 145 pages.
 - Canva design DAFSfNTEwkw, "Rhyming Words - Reading Comprehension", 10 pages (the canva.link the HoS pasted opens this one).
 
-## Stories found (pages 1-50)
-| # | Story | From (published book: retell, never copy) | Parts | Measured level (Flesch-Kincaid grade, sample) | Lexile estimate | Our Level |
-|---|---|---|---|---|---|---|
-| 1 | All Because of Maaser: two neighbors' wheat disappears; mice; Rabi Pinchas ben Yair hears the mice: the wheat is not me'usar; a second town's wells dry up for the same reason. Ends with a compare-and-contrast page (two circles). Source: Dmai perek 1 (Yerushalmi). | In Our Father's Ways vol 2, 119-125 (M. Gerlitz) | 4 + compare | 4.4 | about 700L | 4 |
-| 2 | Tzedakah With Honor: an orphan boy, a kind man who helped him; grown up, he helps the man back through two servants and a diamond, so the man keeps his honor. | Our Sages Showed the Way vol 1, 159-162 | 3 | (text on pictures; not measured yet) | about 700-800L | 4 |
-| 3 | The Miraculous Escape: the cruel ruler of Chaleb, false witnesses, the gallows, the jewel bribe, the empty grave; the wife asks to remarry; R' Refael Shlomo Laniado rules she is an agunah (no witness to the death); years later the man returns. | Taryag Tales vol 2, 162-165 (M. Frankel) | 6 | 8.9 | about 1000L | 6 |
-| 4 | The Golden Wine: Yankel hides his dowry money in a wine jug; it disappears; the merchant denies it; the Noda B'Yehudah raises yayin nesech, and the merchant confesses; he must return it and add to the dowry. | Taryag Tales vol 2, 278-286 (M. Frankel) | 12 | 6.1 | about 850L | 5 |
-| 5 | The Lucky Harmonica: Tali (Naftali), the laundress's son, cheers everyone with his harmonica; the Nazis come; his signal tune gathers the children; the forest cave; potatoes, farmers; the wagon to the Hungarian border; an "underground railroad" that saved hundreds; partisans; he lives in Eretz Yisroel now. Ends with a summary page and "write about another time in Jewish history". | Galuth Melodies vol 3, 128-134 (G. Kranzler) | 8 + summary | 9.7 (very long sentences) | about 1050L | 6 |
-| 6 | The Doctors' Challenge (a play in 8 scenes): Saladin's jealous chief physician challenges the Rambam to a poison contest; the Rambam's antidote; the sealed jar; the prisoner dies of fear; the Sultan tastes it: sugar. Teaches reading a play (characters, stage directions), then a sequence page. | (no book named; retell all the same) | 4 | 6.8 | about 900L | 5 |
-| 7 | His Majesty, King Izates: the voice to King Monoboz; Izates raised far away; Chananya teaches him Torah; the bris; the nobles plot; King Ahia's war; the Parthian king turns back after Izates's tefillah; Queen Helen in Yerushalayim in the famine; Monoboz's treasures in Heaven (Bava Basra 11a). Map page (find Iraq), crossword with story 6. | (Josephus and Bava Basra 11a) | 5 + crossword | 9.0 | about 1000L | 6 |
-| 8 | Rabbi Haim Ben Attar, the Ohr Hachaim: Morocco, the family from Spain, his grandfather; goldsmith who worked only till he earned the week's needs; refuses the Sultan's wedding dress; thrown to the lions, who bow; he says Tehillim (continues past page 97). Map page (Spain, Morocco, Mediterranean). | (history; retell) | 3+ (still reading) | 8.4 | about 1000L | 6 |
+## All 13 stories (pages 1-145, the whole book) and the Level each goes into
+Level rule (one rule, every story): measure the book's own text (Flesch-Kincaid grade of 400-2000 words), turn it into a Lexile range with the usual bands, and put the story in that Level:
+FK under 5 = about 650-780L = Level 4; 5 to 6.5 = 740-880L = Level 5; 6.5 to 7.5 = 830-960L = Level 6; 7.5 to 8.5 = 925-1010L = Level 7; 8.5 and up = 970-1070L+ = Level 8.
+The retelling is written at that same Level (sentence length and the hard words its questions teach), then measured again; the number goes in the lesson header. A true Lexile number needs the Lexile Analyzer (lexile.com, free account); these are estimates.
 
-How the level was measured: average words per sentence and syllables per word of a ~180-word sample of each story (Flesch-Kincaid grade), turned into a Lexile range with the usual grade bands (Grade 4: 640-780L, 5: 740-880L, 6: 830-960L, 7-8: 925-1070L). A true Lexile measure needs the Lexile Analyzer (lexile.com, free account); this is an estimate, done again for every story.
-Rule for every retelling: write it at the Level its measure gives (same length of sentences and the same hard words the questions teach), then measure the retelling again and say the number in the lesson header.
+| # | Story (pages) | Source | Parts | Book's text measured | Lexile estimate | Level |
+|---|---|---|---|---|---|---|
+| 1 | All Because of Maaser (1-9): two neighbors' wheat vanishes; hundreds of mice; Rabi Pinchas ben Yair hears them: the wheat is not me'usar; a second town's wells dry up for the same reason. Compare page (two circles). | In Our Father's Ways vol 2, 119-125 (M. Gerlitz); Yerushalmi Dmai 1 | 4 + compare | 4.4 | about 700L | 4 |
+| 2 | Tzedakah With Honor (10-15): an orphan boy and the kind man who helped him; grown up, he repays him with two servants and a diamond so the man keeps his honor. | Our Sages Showed the Way vol 1, 159-162 | 3 | text is on pictures, measure when retold | about 700-800L | 4 |
+| 3 | The Miraculous Escape (16-29): the cruel ruler of Chaleb, false witnesses, the gallows, the jewel bribe, the empty grave; the wife asks to remarry; R' Refael Shlomo Laniado rules she is an agunah; years later the man comes home. | Taryag Tales vol 2, 162-165 (M. Frankel) | 6 | 8.9 | about 1000L | 8 |
+| 4 | The Golden Wine (30-54): Yankel hides his dowry money in a wine jug; it is gone; the merchant denies it; the Noda B'Yehudah raises yayin nesech; the merchant confesses and adds to the dowry. Summary page (characters, setting, problem, solution), word box sentences. | Taryag Tales vol 2, 278-286 (M. Frankel) | 12 + summary | 6.1 | about 850L | 5 |
+| 5 | The Lucky Harmonica (55-74): Tali (Naftali), the laundress's son, and his harmonica; the Nazis come; his signal tune gathers the children; the forest cave; the wagon to the Hungarian border; hundreds saved; partisans; he lives in Eretz Yisroel. Summary page; "write about another time in Jewish history". | Galuth Melodies vol 3, 128-134 (G. Kranzler) | 8 + summary | 9.7 | about 1050L | 8 |
+| 6 | The Doctors' Challenge, a play (75-83): Saladin's jealous chief physician and the Rambam's poison contest; the antidote; the sealed jar; the prisoner dies of fear; the Sultan tastes it: sugar. Sequence page. | no book named | 4 + sequence | 6.8 | about 900L | 6 |
+| 7 | His Majesty, King Izates (84-95): Izates raised far away; Chananya teaches him Torah; the bris; the nobles plot; King Ahia's war; the Parthian king turns back after his tefillah; Queen Helen and the famine in Yerushalayim; treasures in Heaven. Map (Iraq), crossword with story 6. | Bava Basra 11a and history | 5 + crossword | 9.0 | about 1000L | 8 |
+| 8 | Rabbi Haim Ben Attar, the Ohr Hachaim (96-109): Morocco, the family from Spain, his grandfather; works only till the week's needs are earned; refuses the Sultan's wedding dress; three days with the lions; the Sultan's apology; aliyah with 30 students; his first Yom Kippur in Yerushalayim; the Baal Shem Tov: "the light from the West"; the bulldozer at his kever. Maps. | history | 6 + maps | 9.2 | about 1050L | 8 |
+| 9 | Why the Besht Laughed (110-117): the Besht laughs three times at the Friday night meal; the trip to Koznitz; Shabsi the bookbinder and his wife: no money for Shabbos, the silver buttons of her wedding dress, they dance; the blessing; their son, the Koznitzer Maggid. | Chassidic story | 4 | 6.1 | about 850L | 5 |
+| 10 | The Four Captives (118-125): pirates (a short information text first); four great rabbanim of Bavel captured by Ibn Rumahis; sold in Alexandria, Tunisia, Cordoba; each becomes a leader; Torah moves to Spain, Egypt, North Africa. Timeline (put 8 in order), map. | history (Sefer HaKabbalah) | 4 + timeline + map | 11.5 | about 1150L | 8 |
+| 11 | Kamtza and Bar Kamtza (126-133): the invitation to the wrong man; he is thrown out while the guests stay quiet; revenge; the calf with a blemish; the Churban. Paragraph to write (choose a question). | Gittin 55b-56a | 4 + paragraph | 9.5 | about 1050L | 8 |
+| 12 | Rabbi Akiva and the Fox, a play (134-139): the decree against Torah; Pappus ben Yehudah; the fox and the fish; Torah is our water; Rabbi Akiva's five students. | Brachos 61b | 2 | 7.4 | about 950L | 6 |
+| 13 | The Sealed Letter (140-145): Don Yitzchak Abarbanel, the jealous ministers, his "small" list of wealth; the stolen secrets; the letter to the brickmaker's furnace; the bris on the way; the worker's confession; "what I gave to tzedakah is truly mine"; Tisha b'Av 1492, he leaves Spain. Crossword. | history | 7 + crossword | 8.4 | about 1000L | 7 |
+
+By Level: Level 4: stories 1, 2. Level 5: 4, 9. Level 6: 6, 12. Level 7: 13. Level 8: 3, 5, 7, 8, 10, 11.
+Order inside a Level follows the skill ladder below (a story whose questions need a higher rung comes later).
 
 ## The skill ladder these pages teach (one on top of the next)
-(also in pages 51-97: define from context; summarize with characters, setting, problem, solution; sequence words first, next, finally; reading a play; explain a quote; find a place on a map; a crossword of the story's words; write three sentences with words from the word box)
+(also in the book: define from context; summarize with characters, setting, problem, solution; sequence words first, next, finally; reading a play; explain a quote; find a place on a map; a crossword of the story's words; write three sentences with words from the word box)
 1. Find a detail: who, what, where, when; answer in a complete sentence.
 2. A word's meaning from the sentence around it ("What do you think culprit means?").
 3. Pick the right meaning of a hard word (precarious, priceless, dissenting, irrefutable, imposter, merchant, tampering, peered vs glanced).
@@ -42,6 +51,6 @@ Each page: two families, 4 words each, "Draw a picture of a word on the list", "
 Fits Level 1 Word Study, which already has Short a, i, o, e, u, ng/nk, and Long a (a_e): add these families as rhyming practice inside those units (1L seat), with our own sentences; a word list is not a copyright problem.
 
 ## Next steps (for whichever session takes this)
-1. Read Canva pages 51-145 (stories, parts, question kinds); add each story to the table above with its measured level.
+1. (done) The whole book is read and every story placed.
 2. Retell story 1 (Maaser, Level 4) in our own words, every part kept; measure it; build the first lesson; ask review.
-3. Then stories 2, 4, 3 in Level order. Nothing is left out (gallows and agunah stay, told plainly in our words). Kodesh: never write the Divine Name (use Hashem); a rebbe reviews after it is live.
+3. Then the rest Level by Level (4, 5, 6, 7, 8). Nothing is left out (gallows and agunah stay, told plainly in our words). Kodesh: never write the Divine Name (use Hashem); a rebbe reviews after it is live.
