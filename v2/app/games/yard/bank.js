@@ -130,7 +130,7 @@ var GC_GAMES = {};
    on numbers up to 120. No new answer rule is written here. */
 (function (Y) {
   function range(a, b) { var o = []; for (var i = a; i <= b; i++) o.push(i); return o; }
-  var NUM = 'MATH.NUM.L02.01', PV = 'MATH.PV.L02.01', ADD = 'MATH.OPS.L02.10';
+  var NUM = 'MATH.NUM.L02.01', PV = 'MATH.PV.L02.01', ADD = 'MATH.OPS.L02.10', CMP2 = 'MATH.PV.L02.02';
   var C0 = [
     { id: 'A1', ch: 'c0', op: 'jump', as: 'J1', skill: NUM, name: 'Count On: one more, ten more', items: function () {   /* 1 more up to 120; 10 more on whole tens and on numbers to 100 */
       var o = []; range(1, 119).forEach(function (n) { o.push([n, 1]); }); range(1, 10).forEach(function (t) { o.push([t * 10, 10]); }); range(11, 89).forEach(function (n) { if (n % 10) o.push([n, 10]); }); return o; } },
@@ -139,7 +139,17 @@ var GC_GAMES = {};
     { id: 'A4', ch: 'c0', op: 'stretch', as: 'E1', skill: PV, name: 'Tens and Ones: stretch it', items: function () { return range(11, 99).filter(function (n) { return n % 10; }).map(function (n) { return [n]; }); } },
     { id: 'A5', ch: 'c0', op: 'join', as: 'E3', skill: ADD, name: 'Add Tens and Ones', items: function () { var o = []; range(1, 9).forEach(function (t) { range(1, 9).forEach(function (u) { o.push([0, t, u]); }); }); return o; } },
     { id: 'A6', ch: 'c0', op: 'jump', as: 'J1', skill: ADD, name: 'Add On: 34 + 20, 34 + 5', items: function () {   /* a 2-digit load and whole tens or a few ones, no trade, sum below 100 (her Lesson 8) */
-      var o = []; range(11, 89).forEach(function (n) { var t = Math.floor(n / 10), u = n % 10; range(1, 8 - t + 1).forEach(function (k) { if (t + k <= 9) o.push([n, k * 10]); }); range(1, 9 - u).forEach(function (k) { if (n % 3 === k % 3) o.push([n, k]); }); }); return o; } }
+      var o = []; range(11, 89).forEach(function (n) { var t = Math.floor(n / 10), u = n % 10; range(1, 8 - t + 1).forEach(function (k) { if (t + k <= 9) o.push([n, k * 10]); }); range(1, 9 - u).forEach(function (k) { if (n % 3 === k % 3) o.push([n, k]); }); }); return o; } },
+    { id: 'A7', ch: 'c0', op: 'cmp', as: 'C1', skill: CMP2, name: 'Compare two loads: >, < or =', items: function () {   /* 2-digit loads, tens first, then ones (her Lesson 16, g1-math/cmp) */
+      var o = [];
+      range(10, 99).forEach(function (n) { var t = Math.floor(n / 10), u = n % 10;
+        if (u && u !== t) o.push([n, u * 10 + t]);                       /* the same digits swapped: 47, 74 */
+        if (n % 3 === 0) o.push([n, t * 10 + (u + 4) % 10]);              /* only the ones differ: 56, 59 */
+        if (n % 7 === 3) o.push([n, n]);                                  /* the same load: = */
+        if (u >= 7 && t <= 8) { var x = (t + 1) * 10 + (u - 7); o.push(n % 2 ? [n, x] : [x, n]); }   /* across a ten: 29, 32 (and 32, 29) */
+      });
+      o.push([29, 32], [47, 74], [52, 52], [56, 59], [61, 58]);          /* the lesson's own */
+      var seen = {}; return o.filter(function (x) { var k = x.join(','); if (seen[k]) return false; seen[k] = 1; return true; }); } }
   ];
   var AS = {}; C0.forEach(function (l) { AS[l.id] = l.as; });
   Array.prototype.unshift.apply(Y.levels, C0);
@@ -147,7 +157,7 @@ var GC_GAMES = {};
   var ans = Y.answer, shw = Y.show;
   Y.answer = function (lv, d) { return ans(AS[lv] || lv, d); };
   Y.show = function (lv, d) { return shw(AS[lv] || lv, d); };
-  Y.masters[NUM] = ['A1']; Y.masters[PV] = ['A2', 'A3', 'A4']; Y.masters[ADD] = ['A5', 'A6'];
+  Y.masters[NUM] = ['A1']; Y.masters[PV] = ['A2', 'A3', 'A4']; Y.masters[ADD] = ['A5', 'A6']; Y.masters[CMP2] = ['A7'];
 })(GC_GAMES.yard);
 /* 2.0 (2026-12-17, seat 2G, YARD-K): chapter c00, The Tiny Yard: the Kindergarten rungs the Level K math lessons open (g0-math count, teen, ten, join, take, tens).
    Blocks and beams only, numbers to 20 (tens to 90). K1, K2, K4, K5 use 1.0's own kinds and answer rules (AS). K3 (make ten) is played as 1.0's

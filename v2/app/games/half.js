@@ -25,6 +25,7 @@
     'g1-math/tens4': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L02.01', does: 'build tens and ones' },
     'g1-math/pv1': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L02.01', does: 'build tens and ones' },
     'g1-math/addt': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L02.10', does: 'add tens and ones' },
+    'g1-math/cmp': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L02.02', does: 'compare two numbers' },
     'g1-math/miss': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.06', does: 'missing numbers' },
     'g1-math/ten': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.05', does: 'make a ten' },
     'g1-math/cback': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.03', does: 'count on and back' },
