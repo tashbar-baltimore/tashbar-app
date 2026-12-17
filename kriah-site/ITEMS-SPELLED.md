@@ -194,7 +194,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | אָגָב | aw-gawv | Alef Kometz, Gimmel Kometz, Veis | made-up |
 | גָּב | gawv | Gimmel with a dot Kometz, Veis | made-up |
 | גָּאָב | gaw-awv | Gimmel with a dot Kometz, Alef Kometz, Veis | made-up |
-| בָּאָג | baw-awg | Beis Kometz, Alef Kometz, Gimmel | made-up |
+| גָּבָב | gaw-vawv | Gimmel with a dot Kometz, Veis Kometz, Veis | made-up |
 | אָגָג | aw-gawg | Alef Kometz, Gimmel Kometz, Gimmel | made-up |
 | בָּב | bawv | Beis Kometz, Veis | made-up |
 
@@ -298,8 +298,8 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | הָבָ | haw-vaw | Hei Kometz, Veis Kometz | made-up |
 | הָגָ | haw-gaw | Hei Kometz, Gimmel Kometz | made-up |
 | ח · ה | Hei | answer: Hei (Which one is Hei?) | point to |
-| הָג | hawg | Hei Kometz, Gimmel | made-up |
-| בָּהָג | baw-hawg | Beis Kometz, Hei Kometz, Gimmel | made-up |
+| הָד | hawd | Hei Kometz, Daled | made-up |
+| גָּהָד | gaw-hawd | Gimmel with a dot Kometz, Hei Kometz, Daled | made-up |
 
 **Second check**
 
@@ -307,10 +307,10 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 |---|---|---|---|
 | הָב | hawv | Hei Kometz, Veis | made-up |
 | גָּהָב | gaw-hawv | Gimmel with a dot Kometz, Hei Kometz, Veis | made-up |
-| אָהָג | aw-hawg | Alef Kometz, Hei Kometz, Gimmel | made-up |
+| בָּהָב | baw-hawv | Beis Kometz, Hei Kometz, Veis | made-up |
 | הָדָג | haw-dawg | Hei Kometz, Daled Kometz, Gimmel | made-up |
 | הָגָב | haw-gawv | Hei Kometz, Gimmel Kometz, Veis | made-up |
-| דָּהָג | daw-hawg | Daled with a dot Kometz, Hei Kometz, Gimmel | made-up |
+| דָּהָד | daw-hawd | Daled with a dot Kometz, Hei Kometz, Daled | made-up |
 
 ## 7. Meet Vov (`n:ו`)
 
@@ -347,7 +347,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
 | בָּוָג | baw-vawg | Beis Kometz, Vov Kometz, Gimmel | made-up |
-| וָהָג | vaw-hawg | Vov Kometz, Hei Kometz, Gimmel | made-up |
+| גָּוָד | gaw-vawd | Gimmel with a dot Kometz, Vov Kometz, Daled | made-up |
 | אָוָג | aw-vawg | Alef Kometz, Vov Kometz, Gimmel | made-up |
 | ז · ו | Vov | answer: Vov (Which one is Vov?) | point to |
 | וָג | vawg | Vov Kometz, Gimmel | made-up |
@@ -411,7 +411,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
 | זָוָ | zaw-vaw | Zayin Kometz, Vov Kometz | made-up |
-| זָהָג | zaw-hawg | Zayin Kometz, Hei Kometz, Gimmel | made-up |
+| זָהָד | zaw-hawd | Zayin Kometz, Hei Kometz, Daled | made-up |
 | גָּז | gawz | Gimmel with a dot Kometz, Zayin | made-up |
 | בָּוָז | baw-vawz | Beis Kometz, Vov Kometz, Zayin | made-up |
 | גָּוָז | gaw-vawz | Gimmel with a dot Kometz, Vov Kometz, Zayin | made-up |
@@ -848,7 +848,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
 | מָטָב | maw-tawv | Mem Kometz, Tes Kometz, Veis | made-up |
-| מָהָג | maw-hawg | Mem Kometz, Hei Kometz, Gimmel | made-up |
+| מָזָג | maw-zawg | Mem Kometz, Zayin Kometz, Gimmel | made-up |
 | מָחָג | maw-chawg | Mem Kometz, Ches Kometz, Gimmel | made-up |
 | ט · מ | Mem | answer: Mem (Which one is Mem?) | point to |
 | מָדָל | maw-dawl | Mem Kometz, Daled Kometz, Lamed | made-up |
@@ -1614,7 +1614,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | קָשָׂף | kaw-sawf | Kuf Kometz, Sin Kometz, Fei sofis | made-up |
 | שׁ · שׂ | Sin | answer: Sin (Which one is Sin?) | point to |
 | הָבָשׂ | haw-vaws | Hei Kometz, Veis Kometz, Sin | made-up |
-| מָקָשׂ | maw-kaws | Mem Kometz, Kuf Kometz, Sin | made-up |
+| מָשָׂג | maw-sawg | Mem Kometz, Sin Kometz, Gimmel | made-up |
 
 **Second check**
 
@@ -1945,7 +1945,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 |---|---|---|---|
 | אִישׁ | eesh (a man) | Alef Chirik, Yud, Shin | real word |
 | צִי | tzee | Tzadik Chirik, Yud | made-up |
-| הִיח | heech | Hei Chirik, Yud, Ches | made-up |
+| הִיד | heed | Hei Chirik, Yud, Daled | made-up |
 
 **You do**
 
@@ -1955,8 +1955,8 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | דִּין | deen (a law) | Daled with a dot Chirik, Yud, Nun sofis | real word |
 | כִּי | kee (because) | Kaf Chirik, Yud | real word |
 | סִיף | seef | Samech Chirik, Yud, Fei sofis | made-up |
-| הִיח · אָ · רָ | heech aw raw | Hei Chirik, Yud, Ches / Alef Kometz / Reish Kometz | row |
-| שָׂ · הִ · אִיח | saw hee eech | Sin Kometz / Hei Chirik / Alef Chirik, Yud, Ches | row |
+| הִיד · אָ · רָ | heed aw raw | Hei Chirik, Yud, Daled / Alef Kometz / Reish Kometz | row |
+| שָׂ · הִ · אִיט | saw hee eet | Sin Kometz / Hei Chirik / Alef Chirik, Yud, Tes | row |
 | שִׂיף · הָ · דִּ | seef haw dee | Sin Chirik, Yud, Fei sofis / Hei Kometz / Daled with a dot Chirik | row |
 | תָּ · לִיץ · מִ | taw leetz mee | Tov Kometz / Lamed Chirik, Yud, Tzadik sofis / Mem Chirik | row |
 
@@ -2048,7 +2048,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | גֶּשֶׁם | ge-shem (rain) | Gimmel with a dot Segol, Shin Segol, Mem sofis | real word |
 | תָּמֶף | taw-mef | Tov Kometz, Mem Segol, Fei sofis | made-up |
 | פֶּכַק | pe-chak | Pei Segol, Chaf Pasach, Kuf | made-up |
-| שַׂנֶח | sa-nech | Sin Pasach, Nun Segol, Ches | made-up |
+| שַׂנֶט | sa-net | Sin Pasach, Nun Segol, Tes | made-up |
 | בֶּ · בֵּ | beh | answer: Beis Segol (Which one says "beh"?) | point to |
 | שִׁ · אֶ · רֶ | shee eh reh | Shin Chirik / Alef Segol / Reish Segol | row |
 
@@ -2101,7 +2101,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | עֵץ | aytz (a tree) | Ayin Tzeirei, Tzadik sofis | real word |
 | עִשֵׁם | ee-shaym | Ayin Chirik, Shin Tzeirei, Mem sofis | made-up |
 | שֶׁכֵז | she-chayz | Shin Segol, Chaf Tzeirei, Zayin | made-up |
-| מֵבִשׁ | may-vish | Mem Tzeirei, Veis Chirik, Shin | made-up |
+| מֵלִב | may-liv | Mem Tzeirei, Lamed Chirik, Veis | made-up |
 | בֵּ · בֶּ | bay | answer: Beis Tzeirei (Which one says "bay"?) | point to |
 | עֵ · צָ · סֵ | ay tzaw say | Ayin Tzeirei / Tzadik Kometz / Samech Tzeirei | row |
 
@@ -2320,7 +2320,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | עִהֻף | ee-hoof | Ayin Chirik, Hei Kubutz, Fei sofis | made-up |
 | לָתֻץ | law-sootz | Lamed Kometz, Sov Kubutz, Tzadik sofis | made-up |
 | תֹּמֻן | to-moon | Tov Cholam, Mem Kubutz, Nun sofis | made-up |
-| גָּלֻח | gaw-looch | Gimmel with a dot Kometz, Lamed Kubutz, Ches | made-up |
+| גָּלֻט | gaw-loot | Gimmel with a dot Kometz, Lamed Kubutz, Tes | made-up |
 | בָּתֻן | baw-soon | Beis Kometz, Sov Kubutz, Nun sofis | made-up |
 | הִשֻׂז | hee-sooz | Hei Chirik, Sin Kubutz, Zayin | made-up |
 
@@ -2362,7 +2362,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | שׁוּם | shoom (garlic) | Shin, Shuruk (Vov with a dot inside), Mem sofis | real word |
 | שׁוּק | shook (a market) | Shin, Shuruk (Vov with a dot inside), Kuf | real word |
 | תּוּת | toos (a strawberry) | Tov, Shuruk (Vov with a dot inside), Sov | real word |
-| אוּח | ooch | Alef, Shuruk (Vov with a dot inside), Ches | made-up |
+| אוּט | oot | Alef, Shuruk (Vov with a dot inside), Tes | made-up |
 | אוּלָם | oo-lawm (a hall) | Alef, Shuruk (Vov with a dot inside), Lamed Kometz, Mem sofis | real word |
 | פּוּרִים | Poo-reem (Purim) | Pei, Shuruk (Vov with a dot inside), Reish Chirik, Yud, Mem sofis | real word |
 
@@ -3072,6 +3072,170 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | מִשְׁכְּנֹתֶיךָ · יִשְׂרָאֵל | mish-k'no-se-chaw yis-raw-ayl (your homes, Yisrael) | Mem Chirik, Shin Sheva, Kaf Sheva, Nun Cholam, Sov Segol, Yud, Chaf sofis Kometz / Yud Chirik, Sin Sheva, Reish Kometz, Alef Tzeirei, Lamed | siddur line |
 | תּוֹרָה · צִוָּה · לָנוּ · מֹשֶׁה | to-raw tziv-vaw law-noo mo-sheh (Moshe commanded us the Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei / Tzadik Chirik, Vov with a dot Kometz, Hei / Lamed Kometz, Nun, Shuruk (Vov with a dot inside) / Mem Cholam, Shin Segol, Hei | siddur line |
 
+## The Chumash land (written ahead; Bereishis 1:1-10 and 1:13, as printed)
+
+Kodesh: for the rebbe to check. A part that starts with a soft ב כ פ ת keeps the word before it, as the page has it. Rebbe question: הָיְתָה and לָיְלָה are written with the Sheva said ("haw-y'saw", "law-y'law"), as the live chumash step reads them; the plain rule (no meteg) would close the beat ("hawy-saw").
+
+### `ch:0`
+
+| List | He sees | Sounds | Spelled | Kind |
+|---|---|---|---|---|
+| wedo | בְּרֵאשִׁית בָּרָא אֱלֹקִים | b'ray-shees baw-raw e-lo-keem | Beis Sheva, Reish Tzeirei, Alef, Shin Chirik, Yud, Sov / Beis Kometz, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis | chumash |
+| wedo | אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ | ays hash-shaw-ma-yim v'ays haw-aw-retz | Alef Tzeirei, Sov / Hei Pasach, Shin with a dot Kometz, Mem Pasach, Yud Chirik, Mem sofis / Vov Sheva, Alef Tzeirei, Sov / Hei Kometz, Alef Kometz, Reish Segol, Tzadik sofis | chumash |
+| youdo | בְּרֵאשִׁית | b'ray-shees | Beis Sheva, Reish Tzeirei, Alef, Shin Chirik, Yud, Sov | chumash |
+| youdo | בָּרָא | baw-raw | Beis Kometz, Reish Kometz, Alef | chumash |
+| youdo | אֱלֹקִים | e-lo-keem | Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis | chumash |
+| youdo | הַשָּׁמַיִם | hash-shaw-ma-yim | Hei Pasach, Shin with a dot Kometz, Mem Pasach, Yud Chirik, Mem sofis | chumash |
+| youdo | וְאֵת הָאָרֶץ | v'ays haw-aw-retz | Vov Sheva, Alef Tzeirei, Sov / Hei Kometz, Alef Kometz, Reish Segol, Tzadik sofis | chumash |
+| youdo | בְּרֵאשִׁית בָּרָא אֱלֹקִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ | b'ray-shees baw-raw e-lo-keem ays hash-shaw-ma-yim v'ays haw-aw-retz (Bereishis 1:1) | Beis Sheva, Reish Tzeirei, Alef, Shin Chirik, Yud, Sov / Beis Kometz, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Alef Tzeirei, Sov / Hei Pasach, Shin with a dot Kometz, Mem Pasach, Yud Chirik, Mem sofis / Vov Sheva, Alef Tzeirei, Sov / Hei Kometz, Alef Kometz, Reish Segol, Tzadik sofis | pasuk |
+| youdo | וְהָאָרֶץ | v'haw-aw-retz | Vov Sheva, Hei Kometz, Alef Kometz, Reish Segol, Tzadik sofis | chumash |
+| youdo | הָיְתָה תֹהוּ | haw-y'saw so-hoo | Hei Kometz, Yud Sheva, Sov Kometz, Hei / Sov Cholam, Hei, Shuruk (Vov with a dot inside) | chumash |
+| youdo | וָבֹהוּ | vaw-vo-hoo | Vov Kometz, Veis Cholam, Hei, Shuruk (Vov with a dot inside) | chumash |
+| youdo | וְחֹשֶׁךְ | v'cho-shech | Vov Sheva, Ches Cholam, Shin Segol, Chaf sofis Sheva | chumash |
+| youdo | עַל־פְּנֵי תְהוֹם | al-p'nay s'hom | Ayin Pasach, Lamed / Pei Sheva, Nun Tzeirei, Yud / Sov Sheva, Hei, Cholam (Vov with a dot on top), Mem sofis | chumash |
+| youdo | וְרוּחַ אֱלֹקִים | v'roo-ach e-lo-keem | Vov Sheva, Reish, Shuruk (Vov with a dot inside), Ches Pasach / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis | chumash |
+| youdo | מְרַחֶפֶת | m'ra-che-fes | Mem Sheva, Reish Pasach, Ches Segol, Fei Segol, Sov | chumash |
+| youdo | עַל־פְּנֵי הַמָּיִם | al-p'nay ham-maw-yim | Ayin Pasach, Lamed / Pei Sheva, Nun Tzeirei, Yud / Hei Pasach, Mem with a dot Kometz, Yud Chirik, Mem sofis | chumash |
+| youdo | וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹקִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם | v'haw-aw-retz haw-y'saw so-hoo vaw-vo-hoo v'cho-shech al-p'nay s'hom v'roo-ach e-lo-keem m'ra-che-fes al-p'nay ham-maw-yim (Bereishis 1:2) | Vov Sheva, Hei Kometz, Alef Kometz, Reish Segol, Tzadik sofis / Hei Kometz, Yud Sheva, Sov Kometz, Hei / Sov Cholam, Hei, Shuruk (Vov with a dot inside) / Vov Kometz, Veis Cholam, Hei, Shuruk (Vov with a dot inside) / Vov Sheva, Ches Cholam, Shin Segol, Chaf sofis Sheva / Ayin Pasach, Lamed / Pei Sheva, Nun Tzeirei, Yud / Sov Sheva, Hei, Cholam (Vov with a dot on top), Mem sofis / Vov Sheva, Reish, Shuruk (Vov with a dot inside), Ches Pasach / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Mem Sheva, Reish Pasach, Ches Segol, Fei Segol, Sov / Ayin Pasach, Lamed / Pei Sheva, Nun Tzeirei, Yud / Hei Pasach, Mem with a dot Kometz, Yud Chirik, Mem sofis | pasuk |
+| check | בְּרֵאשִׁית בָּרָא אֱלֹקִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ | b'ray-shees baw-raw e-lo-keem ays hash-shaw-ma-yim v'ays haw-aw-retz (Bereishis 1:1) | Beis Sheva, Reish Tzeirei, Alef, Shin Chirik, Yud, Sov / Beis Kometz, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Alef Tzeirei, Sov / Hei Pasach, Shin with a dot Kometz, Mem Pasach, Yud Chirik, Mem sofis / Vov Sheva, Alef Tzeirei, Sov / Hei Kometz, Alef Kometz, Reish Segol, Tzadik sofis | pasuk |
+| check | וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹקִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם | v'haw-aw-retz haw-y'saw so-hoo vaw-vo-hoo v'cho-shech al-p'nay s'hom v'roo-ach e-lo-keem m'ra-che-fes al-p'nay ham-maw-yim (Bereishis 1:2) | Vov Sheva, Hei Kometz, Alef Kometz, Reish Segol, Tzadik sofis / Hei Kometz, Yud Sheva, Sov Kometz, Hei / Sov Cholam, Hei, Shuruk (Vov with a dot inside) / Vov Kometz, Veis Cholam, Hei, Shuruk (Vov with a dot inside) / Vov Sheva, Ches Cholam, Shin Segol, Chaf sofis Sheva / Ayin Pasach, Lamed / Pei Sheva, Nun Tzeirei, Yud / Sov Sheva, Hei, Cholam (Vov with a dot on top), Mem sofis / Vov Sheva, Reish, Shuruk (Vov with a dot inside), Ches Pasach / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Mem Sheva, Reish Pasach, Ches Segol, Fei Segol, Sov / Ayin Pasach, Lamed / Pei Sheva, Nun Tzeirei, Yud / Hei Pasach, Mem with a dot Kometz, Yud Chirik, Mem sofis | pasuk |
+| check | בְּרֵאשִׁית | b'ray-shees | Beis Sheva, Reish Tzeirei, Alef, Shin Chirik, Yud, Sov | chumash |
+| check | וָבֹהוּ | vaw-vo-hoo | Vov Kometz, Veis Cholam, Hei, Shuruk (Vov with a dot inside) | chumash |
+| check | מְרַחֶפֶת | m'ra-che-fes | Mem Sheva, Reish Pasach, Ches Segol, Fei Segol, Sov | chumash |
+| check | עַל־פְּנֵי תְהוֹם | al-p'nay s'hom | Ayin Pasach, Lamed / Pei Sheva, Nun Tzeirei, Yud / Sov Sheva, Hei, Cholam (Vov with a dot on top), Mem sofis | chumash |
+| check2 | וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹקִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם | v'haw-aw-retz haw-y'saw so-hoo vaw-vo-hoo v'cho-shech al-p'nay s'hom v'roo-ach e-lo-keem m'ra-che-fes al-p'nay ham-maw-yim (Bereishis 1:2) | Vov Sheva, Hei Kometz, Alef Kometz, Reish Segol, Tzadik sofis / Hei Kometz, Yud Sheva, Sov Kometz, Hei / Sov Cholam, Hei, Shuruk (Vov with a dot inside) / Vov Kometz, Veis Cholam, Hei, Shuruk (Vov with a dot inside) / Vov Sheva, Ches Cholam, Shin Segol, Chaf sofis Sheva / Ayin Pasach, Lamed / Pei Sheva, Nun Tzeirei, Yud / Sov Sheva, Hei, Cholam (Vov with a dot on top), Mem sofis / Vov Sheva, Reish, Shuruk (Vov with a dot inside), Ches Pasach / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Mem Sheva, Reish Pasach, Ches Segol, Fei Segol, Sov / Ayin Pasach, Lamed / Pei Sheva, Nun Tzeirei, Yud / Hei Pasach, Mem with a dot Kometz, Yud Chirik, Mem sofis | pasuk |
+| check2 | בְּרֵאשִׁית בָּרָא אֱלֹקִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ | b'ray-shees baw-raw e-lo-keem ays hash-shaw-ma-yim v'ays haw-aw-retz (Bereishis 1:1) | Beis Sheva, Reish Tzeirei, Alef, Shin Chirik, Yud, Sov / Beis Kometz, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Alef Tzeirei, Sov / Hei Pasach, Shin with a dot Kometz, Mem Pasach, Yud Chirik, Mem sofis / Vov Sheva, Alef Tzeirei, Sov / Hei Kometz, Alef Kometz, Reish Segol, Tzadik sofis | pasuk |
+| check2 | הַשָּׁמַיִם | hash-shaw-ma-yim | Hei Pasach, Shin with a dot Kometz, Mem Pasach, Yud Chirik, Mem sofis | chumash |
+| check2 | וְחֹשֶׁךְ | v'cho-shech | Vov Sheva, Ches Cholam, Shin Segol, Chaf sofis Sheva | chumash |
+| check2 | וְרוּחַ אֱלֹקִים | v'roo-ach e-lo-keem | Vov Sheva, Reish, Shuruk (Vov with a dot inside), Ches Pasach / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis | chumash |
+| check2 | הָיְתָה תֹהוּ | haw-y'saw so-hoo | Hei Kometz, Yud Sheva, Sov Kometz, Hei / Sov Cholam, Hei, Shuruk (Vov with a dot inside) | chumash |
+
+### `ch:1`
+
+| List | He sees | Sounds | Spelled | Kind |
+|---|---|---|---|---|
+| wedo | וַיֹּאמֶר אֱלֹקִים | vay-yo-mer e-lo-keem | Vov Pasach, Yud with a dot Cholam, Alef, Mem Segol, Reish / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis | chumash |
+| wedo | יְהִי אוֹר וַיְהִי־אוֹר | y'hee or vay-hee-or | Yud Sheva, Hei Chirik, Yud / Alef, Cholam (Vov with a dot on top), Reish / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Alef, Cholam (Vov with a dot on top), Reish | chumash |
+| youdo | וַיֹּאמֶר | vay-yo-mer | Vov Pasach, Yud with a dot Cholam, Alef, Mem Segol, Reish | chumash |
+| youdo | יְהִי אוֹר | y'hee or | Yud Sheva, Hei Chirik, Yud / Alef, Cholam (Vov with a dot on top), Reish | chumash |
+| youdo | וַיְהִי־אוֹר | vay-hee-or | Vov Pasach, Yud Sheva, Hei Chirik, Yud / Alef, Cholam (Vov with a dot on top), Reish | chumash |
+| youdo | וַיֹּאמֶר אֱלֹקִים יְהִי אוֹר וַיְהִי־אוֹר | vay-yo-mer e-lo-keem y'hee or vay-hee-or (Bereishis 1:3) | Vov Pasach, Yud with a dot Cholam, Alef, Mem Segol, Reish / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Yud Sheva, Hei Chirik, Yud / Alef, Cholam (Vov with a dot on top), Reish / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Alef, Cholam (Vov with a dot on top), Reish | pasuk |
+| youdo | וַיַּרְא | vay-yar | Vov Pasach, Yud with a dot Pasach, Reish Sheva, Alef | chumash |
+| youdo | אֶת־הָאוֹר | es-haw-or | Alef Segol, Sov / Hei Kometz, Alef, Cholam (Vov with a dot on top), Reish | chumash |
+| youdo | כִּי־טוֹב | kee-tov | Kaf Chirik, Yud / Tes, Cholam (Vov with a dot on top), Veis | chumash |
+| youdo | וַיַּבְדֵּל | vay-yav-dayl | Vov Pasach, Yud with a dot Pasach, Veis Sheva, Daled with a dot Tzeirei, Lamed | chumash |
+| youdo | וּבֵין הַחֹשֶׁךְ | oo-vayn ha-cho-shech | Shuruk (Vov with a dot inside), Veis Tzeirei, Yud, Nun sofis / Hei Pasach, Ches Cholam, Shin Segol, Chaf sofis Sheva | chumash |
+| youdo | וַיַּרְא אֱלֹקִים אֶת־הָאוֹר כִּי־טוֹב וַיַּבְדֵּל אֱלֹקִים בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ | vay-yar e-lo-keem es-haw-or kee-tov vay-yav-dayl e-lo-keem bayn haw-or oo-vayn ha-cho-shech (Bereishis 1:4) | Vov Pasach, Yud with a dot Pasach, Reish Sheva, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Alef Segol, Sov / Hei Kometz, Alef, Cholam (Vov with a dot on top), Reish / Kaf Chirik, Yud / Tes, Cholam (Vov with a dot on top), Veis / Vov Pasach, Yud with a dot Pasach, Veis Sheva, Daled with a dot Tzeirei, Lamed / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Beis Tzeirei, Yud, Nun sofis / Hei Kometz, Alef, Cholam (Vov with a dot on top), Reish / Shuruk (Vov with a dot inside), Veis Tzeirei, Yud, Nun sofis / Hei Pasach, Ches Cholam, Shin Segol, Chaf sofis Sheva | pasuk |
+| youdo | וַיִּקְרָא | vay-yik-raw | Vov Pasach, Yud with a dot Chirik, Kuf Sheva, Reish Kometz, Alef | chumash |
+| youdo | לָאוֹר יוֹם | law-or yom | Lamed Kometz, Alef, Cholam (Vov with a dot on top), Reish / Yud, Cholam (Vov with a dot on top), Mem sofis | chumash |
+| youdo | וְלַחֹשֶׁךְ | v'la-cho-shech | Vov Sheva, Lamed Pasach, Ches Cholam, Shin Segol, Chaf sofis Sheva | chumash |
+| youdo | קָרָא לָיְלָה | kaw-raw law-y'law | Kuf Kometz, Reish Kometz, Alef / Lamed Kometz, Yud Sheva, Lamed Kometz, Hei | chumash |
+| youdo | וַיְהִי־עֶרֶב | vay-hee-e-rev | Vov Pasach, Yud Sheva, Hei Chirik, Yud / Ayin Segol, Reish Segol, Veis | chumash |
+| youdo | וַיְהִי־בֹקֶר | vay-hee-vo-ker | Vov Pasach, Yud Sheva, Hei Chirik, Yud / Veis Cholam, Kuf Segol, Reish | chumash |
+| youdo | יוֹם אֶחָד | yom e-chawd | Yud, Cholam (Vov with a dot on top), Mem sofis / Alef Segol, Ches Kometz, Daled | chumash |
+| youdo | וַיִּקְרָא אֱלֹקִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד | vay-yik-raw e-lo-keem law-or yom v'la-cho-shech kaw-raw law-y'law vay-hee-e-rev vay-hee-vo-ker yom e-chawd (Bereishis 1:5) | Vov Pasach, Yud with a dot Chirik, Kuf Sheva, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Lamed Kometz, Alef, Cholam (Vov with a dot on top), Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Vov Sheva, Lamed Pasach, Ches Cholam, Shin Segol, Chaf sofis Sheva / Kuf Kometz, Reish Kometz, Alef / Lamed Kometz, Yud Sheva, Lamed Kometz, Hei / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Ayin Segol, Reish Segol, Veis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Veis Cholam, Kuf Segol, Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Alef Segol, Ches Kometz, Daled | pasuk |
+| check | וַיֹּאמֶר אֱלֹקִים יְהִי אוֹר וַיְהִי־אוֹר | vay-yo-mer e-lo-keem y'hee or vay-hee-or (Bereishis 1:3) | Vov Pasach, Yud with a dot Cholam, Alef, Mem Segol, Reish / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Yud Sheva, Hei Chirik, Yud / Alef, Cholam (Vov with a dot on top), Reish / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Alef, Cholam (Vov with a dot on top), Reish | pasuk |
+| check | וַיַּרְא אֱלֹקִים אֶת־הָאוֹר כִּי־טוֹב וַיַּבְדֵּל אֱלֹקִים בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ | vay-yar e-lo-keem es-haw-or kee-tov vay-yav-dayl e-lo-keem bayn haw-or oo-vayn ha-cho-shech (Bereishis 1:4) | Vov Pasach, Yud with a dot Pasach, Reish Sheva, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Alef Segol, Sov / Hei Kometz, Alef, Cholam (Vov with a dot on top), Reish / Kaf Chirik, Yud / Tes, Cholam (Vov with a dot on top), Veis / Vov Pasach, Yud with a dot Pasach, Veis Sheva, Daled with a dot Tzeirei, Lamed / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Beis Tzeirei, Yud, Nun sofis / Hei Kometz, Alef, Cholam (Vov with a dot on top), Reish / Shuruk (Vov with a dot inside), Veis Tzeirei, Yud, Nun sofis / Hei Pasach, Ches Cholam, Shin Segol, Chaf sofis Sheva | pasuk |
+| check | וַיִּקְרָא אֱלֹקִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד | vay-yik-raw e-lo-keem law-or yom v'la-cho-shech kaw-raw law-y'law vay-hee-e-rev vay-hee-vo-ker yom e-chawd (Bereishis 1:5) | Vov Pasach, Yud with a dot Chirik, Kuf Sheva, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Lamed Kometz, Alef, Cholam (Vov with a dot on top), Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Vov Sheva, Lamed Pasach, Ches Cholam, Shin Segol, Chaf sofis Sheva / Kuf Kometz, Reish Kometz, Alef / Lamed Kometz, Yud Sheva, Lamed Kometz, Hei / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Ayin Segol, Reish Segol, Veis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Veis Cholam, Kuf Segol, Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Alef Segol, Ches Kometz, Daled | pasuk |
+| check | וַיַּבְדֵּל | vay-yav-dayl | Vov Pasach, Yud with a dot Pasach, Veis Sheva, Daled with a dot Tzeirei, Lamed | chumash |
+| check | וַיְהִי־בֹקֶר | vay-hee-vo-ker | Vov Pasach, Yud Sheva, Hei Chirik, Yud / Veis Cholam, Kuf Segol, Reish | chumash |
+| check | וְלַחֹשֶׁךְ | v'la-cho-shech | Vov Sheva, Lamed Pasach, Ches Cholam, Shin Segol, Chaf sofis Sheva | chumash |
+| check2 | וַיִּקְרָא אֱלֹקִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד | vay-yik-raw e-lo-keem law-or yom v'la-cho-shech kaw-raw law-y'law vay-hee-e-rev vay-hee-vo-ker yom e-chawd (Bereishis 1:5) | Vov Pasach, Yud with a dot Chirik, Kuf Sheva, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Lamed Kometz, Alef, Cholam (Vov with a dot on top), Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Vov Sheva, Lamed Pasach, Ches Cholam, Shin Segol, Chaf sofis Sheva / Kuf Kometz, Reish Kometz, Alef / Lamed Kometz, Yud Sheva, Lamed Kometz, Hei / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Ayin Segol, Reish Segol, Veis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Veis Cholam, Kuf Segol, Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Alef Segol, Ches Kometz, Daled | pasuk |
+| check2 | וַיֹּאמֶר אֱלֹקִים יְהִי אוֹר וַיְהִי־אוֹר | vay-yo-mer e-lo-keem y'hee or vay-hee-or (Bereishis 1:3) | Vov Pasach, Yud with a dot Cholam, Alef, Mem Segol, Reish / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Yud Sheva, Hei Chirik, Yud / Alef, Cholam (Vov with a dot on top), Reish / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Alef, Cholam (Vov with a dot on top), Reish | pasuk |
+| check2 | וַיַּרְא אֱלֹקִים אֶת־הָאוֹר כִּי־טוֹב וַיַּבְדֵּל אֱלֹקִים בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ | vay-yar e-lo-keem es-haw-or kee-tov vay-yav-dayl e-lo-keem bayn haw-or oo-vayn ha-cho-shech (Bereishis 1:4) | Vov Pasach, Yud with a dot Pasach, Reish Sheva, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Alef Segol, Sov / Hei Kometz, Alef, Cholam (Vov with a dot on top), Reish / Kaf Chirik, Yud / Tes, Cholam (Vov with a dot on top), Veis / Vov Pasach, Yud with a dot Pasach, Veis Sheva, Daled with a dot Tzeirei, Lamed / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Beis Tzeirei, Yud, Nun sofis / Hei Kometz, Alef, Cholam (Vov with a dot on top), Reish / Shuruk (Vov with a dot inside), Veis Tzeirei, Yud, Nun sofis / Hei Pasach, Ches Cholam, Shin Segol, Chaf sofis Sheva | pasuk |
+| check2 | וַיִּקְרָא | vay-yik-raw | Vov Pasach, Yud with a dot Chirik, Kuf Sheva, Reish Kometz, Alef | chumash |
+| check2 | כִּי־טוֹב | kee-tov | Kaf Chirik, Yud / Tes, Cholam (Vov with a dot on top), Veis | chumash |
+| check2 | קָרָא לָיְלָה | kaw-raw law-y'law | Kuf Kometz, Reish Kometz, Alef / Lamed Kometz, Yud Sheva, Lamed Kometz, Hei | chumash |
+
+### `ch:2`
+
+| List | He sees | Sounds | Spelled | Kind |
+|---|---|---|---|---|
+| wedo | יְהִי רָקִיעַ | y'hee raw-kee-a | Yud Sheva, Hei Chirik, Yud / Reish Kometz, Kuf Chirik, Yud, Ayin Pasach | chumash |
+| wedo | בְּתוֹךְ הַמָּיִם | b'soch ham-maw-yim | Beis Sheva, Sov, Cholam (Vov with a dot on top), Chaf sofis Sheva / Hei Pasach, Mem with a dot Kometz, Yud Chirik, Mem sofis | chumash |
+| youdo | רָקִיעַ | raw-kee-a | Reish Kometz, Kuf Chirik, Yud, Ayin Pasach | chumash |
+| youdo | בְּתוֹךְ | b'soch | Beis Sheva, Sov, Cholam (Vov with a dot on top), Chaf sofis Sheva | chumash |
+| youdo | וִיהִי | vee-hee | Vov Chirik, Yud, Hei Chirik, Yud | chumash |
+| youdo | מַבְדִּיל | mav-deel | Mem Pasach, Veis Sheva, Daled with a dot Chirik, Yud, Lamed | chumash |
+| youdo | בֵּין מַיִם לָמָיִם | bayn ma-yim law-maw-yim | Beis Tzeirei, Yud, Nun sofis / Mem Pasach, Yud Chirik, Mem sofis / Lamed Kometz, Mem Kometz, Yud Chirik, Mem sofis | chumash |
+| youdo | וַיֹּאמֶר אֱלֹקִים יְהִי רָקִיעַ בְּתוֹךְ הַמָּיִם וִיהִי מַבְדִּיל בֵּין מַיִם לָמָיִם | vay-yo-mer e-lo-keem y'hee raw-kee-a b'soch ham-maw-yim vee-hee mav-deel bayn ma-yim law-maw-yim (Bereishis 1:6) | Vov Pasach, Yud with a dot Cholam, Alef, Mem Segol, Reish / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Yud Sheva, Hei Chirik, Yud / Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Beis Sheva, Sov, Cholam (Vov with a dot on top), Chaf sofis Sheva / Hei Pasach, Mem with a dot Kometz, Yud Chirik, Mem sofis / Vov Chirik, Yud, Hei Chirik, Yud / Mem Pasach, Veis Sheva, Daled with a dot Chirik, Yud, Lamed / Beis Tzeirei, Yud, Nun sofis / Mem Pasach, Yud Chirik, Mem sofis / Lamed Kometz, Mem Kometz, Yud Chirik, Mem sofis | pasuk |
+| youdo | וַיַּעַשׂ | vay-ya-as | Vov Pasach, Yud with a dot Pasach, Ayin Pasach, Sin | chumash |
+| youdo | אֶת־הָרָקִיעַ | es-haw-raw-kee-a | Alef Segol, Sov / Hei Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach | chumash |
+| youdo | אֲשֶׁר | a-sher | Alef Chataf Pasach, Shin Segol, Reish | chumash |
+| youdo | מִתַּחַת | mit-ta-chas | Mem Chirik, Tov Pasach, Ches Pasach, Sov | chumash |
+| youdo | לָרָקִיעַ | law-raw-kee-a | Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach | chumash |
+| youdo | מֵעַל | may-al | Mem Tzeirei, Ayin Pasach, Lamed | chumash |
+| youdo | וַיְהִי־כֵן | vay-hee-chayn | Vov Pasach, Yud Sheva, Hei Chirik, Yud / Chaf Tzeirei, Nun sofis | chumash |
+| youdo | וַיַּעַשׂ אֱלֹקִים אֶת־הָרָקִיעַ וַיַּבְדֵּל בֵּין הַמַּיִם אֲשֶׁר מִתַּחַת לָרָקִיעַ וּבֵין הַמַּיִם אֲשֶׁר מֵעַל לָרָקִיעַ וַיְהִי־כֵן | vay-ya-as e-lo-keem es-haw-raw-kee-a vay-yav-dayl bayn ham-ma-yim a-sher mit-ta-chas law-raw-kee-a oo-vayn ham-ma-yim a-sher may-al law-raw-kee-a vay-hee-chayn (Bereishis 1:7) | Vov Pasach, Yud with a dot Pasach, Ayin Pasach, Sin / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Alef Segol, Sov / Hei Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Vov Pasach, Yud with a dot Pasach, Veis Sheva, Daled with a dot Tzeirei, Lamed / Beis Tzeirei, Yud, Nun sofis / Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis / Alef Chataf Pasach, Shin Segol, Reish / Mem Chirik, Tov Pasach, Ches Pasach, Sov / Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Shuruk (Vov with a dot inside), Veis Tzeirei, Yud, Nun sofis / Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis / Alef Chataf Pasach, Shin Segol, Reish / Mem Tzeirei, Ayin Pasach, Lamed / Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Chaf Tzeirei, Nun sofis | pasuk |
+| youdo | שָׁמָיִם | shaw-maw-yim | Shin Kometz, Mem Kometz, Yud Chirik, Mem sofis | chumash |
+| youdo | יוֹם שֵׁנִי | yom shay-nee | Yud, Cholam (Vov with a dot on top), Mem sofis / Shin Tzeirei, Nun Chirik, Yud | chumash |
+| youdo | וַיִּקְרָא אֱלֹקִים לָרָקִיעַ שָׁמָיִם וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שֵׁנִי | vay-yik-raw e-lo-keem law-raw-kee-a shaw-maw-yim vay-hee-e-rev vay-hee-vo-ker yom shay-nee (Bereishis 1:8) | Vov Pasach, Yud with a dot Chirik, Kuf Sheva, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Shin Kometz, Mem Kometz, Yud Chirik, Mem sofis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Ayin Segol, Reish Segol, Veis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Veis Cholam, Kuf Segol, Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Shin Tzeirei, Nun Chirik, Yud | pasuk |
+| check | וַיֹּאמֶר אֱלֹקִים יְהִי רָקִיעַ בְּתוֹךְ הַמָּיִם וִיהִי מַבְדִּיל בֵּין מַיִם לָמָיִם | vay-yo-mer e-lo-keem y'hee raw-kee-a b'soch ham-maw-yim vee-hee mav-deel bayn ma-yim law-maw-yim (Bereishis 1:6) | Vov Pasach, Yud with a dot Cholam, Alef, Mem Segol, Reish / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Yud Sheva, Hei Chirik, Yud / Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Beis Sheva, Sov, Cholam (Vov with a dot on top), Chaf sofis Sheva / Hei Pasach, Mem with a dot Kometz, Yud Chirik, Mem sofis / Vov Chirik, Yud, Hei Chirik, Yud / Mem Pasach, Veis Sheva, Daled with a dot Chirik, Yud, Lamed / Beis Tzeirei, Yud, Nun sofis / Mem Pasach, Yud Chirik, Mem sofis / Lamed Kometz, Mem Kometz, Yud Chirik, Mem sofis | pasuk |
+| check | וַיַּעַשׂ אֱלֹקִים אֶת־הָרָקִיעַ וַיַּבְדֵּל בֵּין הַמַּיִם אֲשֶׁר מִתַּחַת לָרָקִיעַ וּבֵין הַמַּיִם אֲשֶׁר מֵעַל לָרָקִיעַ וַיְהִי־כֵן | vay-ya-as e-lo-keem es-haw-raw-kee-a vay-yav-dayl bayn ham-ma-yim a-sher mit-ta-chas law-raw-kee-a oo-vayn ham-ma-yim a-sher may-al law-raw-kee-a vay-hee-chayn (Bereishis 1:7) | Vov Pasach, Yud with a dot Pasach, Ayin Pasach, Sin / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Alef Segol, Sov / Hei Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Vov Pasach, Yud with a dot Pasach, Veis Sheva, Daled with a dot Tzeirei, Lamed / Beis Tzeirei, Yud, Nun sofis / Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis / Alef Chataf Pasach, Shin Segol, Reish / Mem Chirik, Tov Pasach, Ches Pasach, Sov / Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Shuruk (Vov with a dot inside), Veis Tzeirei, Yud, Nun sofis / Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis / Alef Chataf Pasach, Shin Segol, Reish / Mem Tzeirei, Ayin Pasach, Lamed / Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Chaf Tzeirei, Nun sofis | pasuk |
+| check | וַיִּקְרָא אֱלֹקִים לָרָקִיעַ שָׁמָיִם וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שֵׁנִי | vay-yik-raw e-lo-keem law-raw-kee-a shaw-maw-yim vay-hee-e-rev vay-hee-vo-ker yom shay-nee (Bereishis 1:8) | Vov Pasach, Yud with a dot Chirik, Kuf Sheva, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Shin Kometz, Mem Kometz, Yud Chirik, Mem sofis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Ayin Segol, Reish Segol, Veis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Veis Cholam, Kuf Segol, Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Shin Tzeirei, Nun Chirik, Yud | pasuk |
+| check | מַבְדִּיל | mav-deel | Mem Pasach, Veis Sheva, Daled with a dot Chirik, Yud, Lamed | chumash |
+| check | מִתַּחַת | mit-ta-chas | Mem Chirik, Tov Pasach, Ches Pasach, Sov | chumash |
+| check | יוֹם שֵׁנִי | yom shay-nee | Yud, Cholam (Vov with a dot on top), Mem sofis / Shin Tzeirei, Nun Chirik, Yud | chumash |
+| check2 | וַיִּקְרָא אֱלֹקִים לָרָקִיעַ שָׁמָיִם וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שֵׁנִי | vay-yik-raw e-lo-keem law-raw-kee-a shaw-maw-yim vay-hee-e-rev vay-hee-vo-ker yom shay-nee (Bereishis 1:8) | Vov Pasach, Yud with a dot Chirik, Kuf Sheva, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Shin Kometz, Mem Kometz, Yud Chirik, Mem sofis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Ayin Segol, Reish Segol, Veis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Veis Cholam, Kuf Segol, Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Shin Tzeirei, Nun Chirik, Yud | pasuk |
+| check2 | וַיֹּאמֶר אֱלֹקִים יְהִי רָקִיעַ בְּתוֹךְ הַמָּיִם וִיהִי מַבְדִּיל בֵּין מַיִם לָמָיִם | vay-yo-mer e-lo-keem y'hee raw-kee-a b'soch ham-maw-yim vee-hee mav-deel bayn ma-yim law-maw-yim (Bereishis 1:6) | Vov Pasach, Yud with a dot Cholam, Alef, Mem Segol, Reish / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Yud Sheva, Hei Chirik, Yud / Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Beis Sheva, Sov, Cholam (Vov with a dot on top), Chaf sofis Sheva / Hei Pasach, Mem with a dot Kometz, Yud Chirik, Mem sofis / Vov Chirik, Yud, Hei Chirik, Yud / Mem Pasach, Veis Sheva, Daled with a dot Chirik, Yud, Lamed / Beis Tzeirei, Yud, Nun sofis / Mem Pasach, Yud Chirik, Mem sofis / Lamed Kometz, Mem Kometz, Yud Chirik, Mem sofis | pasuk |
+| check2 | וַיַּעַשׂ אֱלֹקִים אֶת־הָרָקִיעַ וַיַּבְדֵּל בֵּין הַמַּיִם אֲשֶׁר מִתַּחַת לָרָקִיעַ וּבֵין הַמַּיִם אֲשֶׁר מֵעַל לָרָקִיעַ וַיְהִי־כֵן | vay-ya-as e-lo-keem es-haw-raw-kee-a vay-yav-dayl bayn ham-ma-yim a-sher mit-ta-chas law-raw-kee-a oo-vayn ham-ma-yim a-sher may-al law-raw-kee-a vay-hee-chayn (Bereishis 1:7) | Vov Pasach, Yud with a dot Pasach, Ayin Pasach, Sin / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Alef Segol, Sov / Hei Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Vov Pasach, Yud with a dot Pasach, Veis Sheva, Daled with a dot Tzeirei, Lamed / Beis Tzeirei, Yud, Nun sofis / Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis / Alef Chataf Pasach, Shin Segol, Reish / Mem Chirik, Tov Pasach, Ches Pasach, Sov / Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Shuruk (Vov with a dot inside), Veis Tzeirei, Yud, Nun sofis / Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis / Alef Chataf Pasach, Shin Segol, Reish / Mem Tzeirei, Ayin Pasach, Lamed / Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Chaf Tzeirei, Nun sofis | pasuk |
+| check2 | וַיַּעַשׂ | vay-ya-as | Vov Pasach, Yud with a dot Pasach, Ayin Pasach, Sin | chumash |
+| check2 | מֵעַל | may-al | Mem Tzeirei, Ayin Pasach, Lamed | chumash |
+| check2 | לָרָקִיעַ | law-raw-kee-a | Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach | chumash |
+
+### `ch:3`
+
+| List | He sees | Sounds | Spelled | Kind |
+|---|---|---|---|---|
+| wedo | יִקָּווּ הַמַּיִם | yik-kaw-voo ham-ma-yim | Yud Chirik, Kuf with a dot Kometz, Vov, Shuruk (Vov with a dot inside) / Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis | chumash |
+| wedo | אֶל־מָקוֹם אֶחָד | el-maw-kom e-chawd | Alef Segol, Lamed / Mem Kometz, Kuf, Cholam (Vov with a dot on top), Mem sofis / Alef Segol, Ches Kometz, Daled | chumash |
+| youdo | יִקָּווּ | yik-kaw-voo | Yud Chirik, Kuf with a dot Kometz, Vov, Shuruk (Vov with a dot inside) | chumash |
+| youdo | הַמַּיִם | ham-ma-yim | Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis | chumash |
+| youdo | אֶל־מָקוֹם | el-maw-kom | Alef Segol, Lamed / Mem Kometz, Kuf, Cholam (Vov with a dot on top), Mem sofis | chumash |
+| youdo | וְתֵרָאֶה | v'say-raw-eh | Vov Sheva, Sov Tzeirei, Reish Kometz, Alef Segol, Hei | chumash |
+| youdo | הַיַּבָּשָׁה | hay-yab-baw-shaw | Hei Pasach, Yud with a dot Pasach, Beis Kometz, Shin Kometz, Hei | chumash |
+| youdo | וַיֹּאמֶר אֱלֹקִים יִקָּווּ הַמַּיִם מִתַּחַת הַשָּׁמַיִם אֶל־מָקוֹם אֶחָד וְתֵרָאֶה הַיַּבָּשָׁה וַיְהִי־כֵן | vay-yo-mer e-lo-keem yik-kaw-voo ham-ma-yim mit-ta-chas hash-shaw-ma-yim el-maw-kom e-chawd v'say-raw-eh hay-yab-baw-shaw vay-hee-chayn (Bereishis 1:9) | Vov Pasach, Yud with a dot Cholam, Alef, Mem Segol, Reish / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Yud Chirik, Kuf with a dot Kometz, Vov, Shuruk (Vov with a dot inside) / Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis / Mem Chirik, Tov Pasach, Ches Pasach, Sov / Hei Pasach, Shin with a dot Kometz, Mem Pasach, Yud Chirik, Mem sofis / Alef Segol, Lamed / Mem Kometz, Kuf, Cholam (Vov with a dot on top), Mem sofis / Alef Segol, Ches Kometz, Daled / Vov Sheva, Sov Tzeirei, Reish Kometz, Alef Segol, Hei / Hei Pasach, Yud with a dot Pasach, Beis Kometz, Shin Kometz, Hei / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Chaf Tzeirei, Nun sofis | pasuk |
+| youdo | לַיַּבָּשָׁה | lay-yab-baw-shaw | Lamed Pasach, Yud with a dot Pasach, Beis Kometz, Shin Kometz, Hei | chumash |
+| youdo | אֶרֶץ | e-retz | Alef Segol, Reish Segol, Tzadik sofis | chumash |
+| youdo | וּלְמִקְוֵה | oo-l'mik-vay | Shuruk (Vov with a dot inside), Lamed Sheva, Mem Chirik, Kuf Sheva, Vov Tzeirei, Hei | chumash |
+| youdo | יַמִּים | yam-meem | Yud Pasach, Mem with a dot Chirik, Yud, Mem sofis | chumash |
+| youdo | וַיִּקְרָא אֱלֹקִים לַיַּבָּשָׁה אֶרֶץ וּלְמִקְוֵה הַמַּיִם קָרָא יַמִּים וַיַּרְא אֱלֹקִים כִּי־טוֹב | vay-yik-raw e-lo-keem lay-yab-baw-shaw e-retz oo-l'mik-vay ham-ma-yim kaw-raw yam-meem vay-yar e-lo-keem kee-tov (Bereishis 1:10) | Vov Pasach, Yud with a dot Chirik, Kuf Sheva, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Lamed Pasach, Yud with a dot Pasach, Beis Kometz, Shin Kometz, Hei / Alef Segol, Reish Segol, Tzadik sofis / Shuruk (Vov with a dot inside), Lamed Sheva, Mem Chirik, Kuf Sheva, Vov Tzeirei, Hei / Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis / Kuf Kometz, Reish Kometz, Alef / Yud Pasach, Mem with a dot Chirik, Yud, Mem sofis / Vov Pasach, Yud with a dot Pasach, Reish Sheva, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Kaf Chirik, Yud / Tes, Cholam (Vov with a dot on top), Veis | pasuk |
+| youdo | יוֹם שְׁלִישִׁי | yom sh'lee-shee | Yud, Cholam (Vov with a dot on top), Mem sofis / Shin Sheva, Lamed Chirik, Yud, Shin Chirik, Yud | chumash |
+| youdo | וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שְׁלִישִׁי | vay-hee-e-rev vay-hee-vo-ker yom sh'lee-shee (Bereishis 1:13) | Vov Pasach, Yud Sheva, Hei Chirik, Yud / Ayin Segol, Reish Segol, Veis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Veis Cholam, Kuf Segol, Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Shin Sheva, Lamed Chirik, Yud, Shin Chirik, Yud | pasuk |
+| check | וַיֹּאמֶר אֱלֹקִים יִקָּווּ הַמַּיִם מִתַּחַת הַשָּׁמַיִם אֶל־מָקוֹם אֶחָד וְתֵרָאֶה הַיַּבָּשָׁה וַיְהִי־כֵן | vay-yo-mer e-lo-keem yik-kaw-voo ham-ma-yim mit-ta-chas hash-shaw-ma-yim el-maw-kom e-chawd v'say-raw-eh hay-yab-baw-shaw vay-hee-chayn (Bereishis 1:9) | Vov Pasach, Yud with a dot Cholam, Alef, Mem Segol, Reish / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Yud Chirik, Kuf with a dot Kometz, Vov, Shuruk (Vov with a dot inside) / Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis / Mem Chirik, Tov Pasach, Ches Pasach, Sov / Hei Pasach, Shin with a dot Kometz, Mem Pasach, Yud Chirik, Mem sofis / Alef Segol, Lamed / Mem Kometz, Kuf, Cholam (Vov with a dot on top), Mem sofis / Alef Segol, Ches Kometz, Daled / Vov Sheva, Sov Tzeirei, Reish Kometz, Alef Segol, Hei / Hei Pasach, Yud with a dot Pasach, Beis Kometz, Shin Kometz, Hei / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Chaf Tzeirei, Nun sofis | pasuk |
+| check | וַיִּקְרָא אֱלֹקִים לַיַּבָּשָׁה אֶרֶץ וּלְמִקְוֵה הַמַּיִם קָרָא יַמִּים וַיַּרְא אֱלֹקִים כִּי־טוֹב | vay-yik-raw e-lo-keem lay-yab-baw-shaw e-retz oo-l'mik-vay ham-ma-yim kaw-raw yam-meem vay-yar e-lo-keem kee-tov (Bereishis 1:10) | Vov Pasach, Yud with a dot Chirik, Kuf Sheva, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Lamed Pasach, Yud with a dot Pasach, Beis Kometz, Shin Kometz, Hei / Alef Segol, Reish Segol, Tzadik sofis / Shuruk (Vov with a dot inside), Lamed Sheva, Mem Chirik, Kuf Sheva, Vov Tzeirei, Hei / Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis / Kuf Kometz, Reish Kometz, Alef / Yud Pasach, Mem with a dot Chirik, Yud, Mem sofis / Vov Pasach, Yud with a dot Pasach, Reish Sheva, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Kaf Chirik, Yud / Tes, Cholam (Vov with a dot on top), Veis | pasuk |
+| check | וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שְׁלִישִׁי | vay-hee-e-rev vay-hee-vo-ker yom sh'lee-shee (Bereishis 1:13) | Vov Pasach, Yud Sheva, Hei Chirik, Yud / Ayin Segol, Reish Segol, Veis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Veis Cholam, Kuf Segol, Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Shin Sheva, Lamed Chirik, Yud, Shin Chirik, Yud | pasuk |
+| check | יִקָּווּ | yik-kaw-voo | Yud Chirik, Kuf with a dot Kometz, Vov, Shuruk (Vov with a dot inside) | chumash |
+| check | וְתֵרָאֶה | v'say-raw-eh | Vov Sheva, Sov Tzeirei, Reish Kometz, Alef Segol, Hei | chumash |
+| check | וּלְמִקְוֵה | oo-l'mik-vay | Shuruk (Vov with a dot inside), Lamed Sheva, Mem Chirik, Kuf Sheva, Vov Tzeirei, Hei | chumash |
+| check2 | וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שְׁלִישִׁי | vay-hee-e-rev vay-hee-vo-ker yom sh'lee-shee (Bereishis 1:13) | Vov Pasach, Yud Sheva, Hei Chirik, Yud / Ayin Segol, Reish Segol, Veis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Veis Cholam, Kuf Segol, Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Shin Sheva, Lamed Chirik, Yud, Shin Chirik, Yud | pasuk |
+| check2 | וַיֹּאמֶר אֱלֹקִים יִקָּווּ הַמַּיִם מִתַּחַת הַשָּׁמַיִם אֶל־מָקוֹם אֶחָד וְתֵרָאֶה הַיַּבָּשָׁה וַיְהִי־כֵן | vay-yo-mer e-lo-keem yik-kaw-voo ham-ma-yim mit-ta-chas hash-shaw-ma-yim el-maw-kom e-chawd v'say-raw-eh hay-yab-baw-shaw vay-hee-chayn (Bereishis 1:9) | Vov Pasach, Yud with a dot Cholam, Alef, Mem Segol, Reish / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Yud Chirik, Kuf with a dot Kometz, Vov, Shuruk (Vov with a dot inside) / Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis / Mem Chirik, Tov Pasach, Ches Pasach, Sov / Hei Pasach, Shin with a dot Kometz, Mem Pasach, Yud Chirik, Mem sofis / Alef Segol, Lamed / Mem Kometz, Kuf, Cholam (Vov with a dot on top), Mem sofis / Alef Segol, Ches Kometz, Daled / Vov Sheva, Sov Tzeirei, Reish Kometz, Alef Segol, Hei / Hei Pasach, Yud with a dot Pasach, Beis Kometz, Shin Kometz, Hei / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Chaf Tzeirei, Nun sofis | pasuk |
+| check2 | וַיִּקְרָא אֱלֹקִים לַיַּבָּשָׁה אֶרֶץ וּלְמִקְוֵה הַמַּיִם קָרָא יַמִּים וַיַּרְא אֱלֹקִים כִּי־טוֹב | vay-yik-raw e-lo-keem lay-yab-baw-shaw e-retz oo-l'mik-vay ham-ma-yim kaw-raw yam-meem vay-yar e-lo-keem kee-tov (Bereishis 1:10) | Vov Pasach, Yud with a dot Chirik, Kuf Sheva, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Lamed Pasach, Yud with a dot Pasach, Beis Kometz, Shin Kometz, Hei / Alef Segol, Reish Segol, Tzadik sofis / Shuruk (Vov with a dot inside), Lamed Sheva, Mem Chirik, Kuf Sheva, Vov Tzeirei, Hei / Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis / Kuf Kometz, Reish Kometz, Alef / Yud Pasach, Mem with a dot Chirik, Yud, Mem sofis / Vov Pasach, Yud with a dot Pasach, Reish Sheva, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Kaf Chirik, Yud / Tes, Cholam (Vov with a dot on top), Veis | pasuk |
+| check2 | הַיַּבָּשָׁה | hay-yab-baw-shaw | Hei Pasach, Yud with a dot Pasach, Beis Kometz, Shin Kometz, Hei | chumash |
+| check2 | יַמִּים | yam-meem | Yud Pasach, Mem with a dot Chirik, Yud, Mem sofis | chumash |
+| check2 | יוֹם שְׁלִישִׁי | yom sh'lee-shee | Yud, Cholam (Vov with a dot on top), Mem sofis / Shin Sheva, Lamed Chirik, Yud, Shin Chirik, Yud | chumash |
+
+### `check:chumash`
+
+| List | He sees | Sounds | Spelled | Kind |
+|---|---|---|---|---|
+| youdo | בְּרֵאשִׁית בָּרָא אֱלֹקִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ | b'ray-shees baw-raw e-lo-keem ays hash-shaw-ma-yim v'ays haw-aw-retz (Bereishis 1:1) | Beis Sheva, Reish Tzeirei, Alef, Shin Chirik, Yud, Sov / Beis Kometz, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Alef Tzeirei, Sov / Hei Pasach, Shin with a dot Kometz, Mem Pasach, Yud Chirik, Mem sofis / Vov Sheva, Alef Tzeirei, Sov / Hei Kometz, Alef Kometz, Reish Segol, Tzadik sofis | pasuk |
+| youdo | וַיֹּאמֶר אֱלֹקִים יְהִי אוֹר וַיְהִי־אוֹר | vay-yo-mer e-lo-keem y'hee or vay-hee-or (Bereishis 1:3) | Vov Pasach, Yud with a dot Cholam, Alef, Mem Segol, Reish / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Yud Sheva, Hei Chirik, Yud / Alef, Cholam (Vov with a dot on top), Reish / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Alef, Cholam (Vov with a dot on top), Reish | pasuk |
+| youdo | וַיֹּאמֶר אֱלֹקִים יְהִי רָקִיעַ בְּתוֹךְ הַמָּיִם וִיהִי מַבְדִּיל בֵּין מַיִם לָמָיִם | vay-yo-mer e-lo-keem y'hee raw-kee-a b'soch ham-maw-yim vee-hee mav-deel bayn ma-yim law-maw-yim (Bereishis 1:6) | Vov Pasach, Yud with a dot Cholam, Alef, Mem Segol, Reish / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Yud Sheva, Hei Chirik, Yud / Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Beis Sheva, Sov, Cholam (Vov with a dot on top), Chaf sofis Sheva / Hei Pasach, Mem with a dot Kometz, Yud Chirik, Mem sofis / Vov Chirik, Yud, Hei Chirik, Yud / Mem Pasach, Veis Sheva, Daled with a dot Chirik, Yud, Lamed / Beis Tzeirei, Yud, Nun sofis / Mem Pasach, Yud Chirik, Mem sofis / Lamed Kometz, Mem Kometz, Yud Chirik, Mem sofis | pasuk |
+| youdo | וַיֹּאמֶר אֱלֹקִים יִקָּווּ הַמַּיִם מִתַּחַת הַשָּׁמַיִם אֶל־מָקוֹם אֶחָד וְתֵרָאֶה הַיַּבָּשָׁה וַיְהִי־כֵן | vay-yo-mer e-lo-keem yik-kaw-voo ham-ma-yim mit-ta-chas hash-shaw-ma-yim el-maw-kom e-chawd v'say-raw-eh hay-yab-baw-shaw vay-hee-chayn (Bereishis 1:9) | Vov Pasach, Yud with a dot Cholam, Alef, Mem Segol, Reish / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Yud Chirik, Kuf with a dot Kometz, Vov, Shuruk (Vov with a dot inside) / Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis / Mem Chirik, Tov Pasach, Ches Pasach, Sov / Hei Pasach, Shin with a dot Kometz, Mem Pasach, Yud Chirik, Mem sofis / Alef Segol, Lamed / Mem Kometz, Kuf, Cholam (Vov with a dot on top), Mem sofis / Alef Segol, Ches Kometz, Daled / Vov Sheva, Sov Tzeirei, Reish Kometz, Alef Segol, Hei / Hei Pasach, Yud with a dot Pasach, Beis Kometz, Shin Kometz, Hei / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Chaf Tzeirei, Nun sofis | pasuk |
+| youdo | וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹקִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם | v'haw-aw-retz haw-y'saw so-hoo vaw-vo-hoo v'cho-shech al-p'nay s'hom v'roo-ach e-lo-keem m'ra-che-fes al-p'nay ham-maw-yim (Bereishis 1:2) | Vov Sheva, Hei Kometz, Alef Kometz, Reish Segol, Tzadik sofis / Hei Kometz, Yud Sheva, Sov Kometz, Hei / Sov Cholam, Hei, Shuruk (Vov with a dot inside) / Vov Kometz, Veis Cholam, Hei, Shuruk (Vov with a dot inside) / Vov Sheva, Ches Cholam, Shin Segol, Chaf sofis Sheva / Ayin Pasach, Lamed / Pei Sheva, Nun Tzeirei, Yud / Sov Sheva, Hei, Cholam (Vov with a dot on top), Mem sofis / Vov Sheva, Reish, Shuruk (Vov with a dot inside), Ches Pasach / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Mem Sheva, Reish Pasach, Ches Segol, Fei Segol, Sov / Ayin Pasach, Lamed / Pei Sheva, Nun Tzeirei, Yud / Hei Pasach, Mem with a dot Kometz, Yud Chirik, Mem sofis | pasuk |
+| youdo | וַיִּקְרָא אֱלֹקִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד | vay-yik-raw e-lo-keem law-or yom v'la-cho-shech kaw-raw law-y'law vay-hee-e-rev vay-hee-vo-ker yom e-chawd (Bereishis 1:5) | Vov Pasach, Yud with a dot Chirik, Kuf Sheva, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Lamed Kometz, Alef, Cholam (Vov with a dot on top), Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Vov Sheva, Lamed Pasach, Ches Cholam, Shin Segol, Chaf sofis Sheva / Kuf Kometz, Reish Kometz, Alef / Lamed Kometz, Yud Sheva, Lamed Kometz, Hei / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Ayin Segol, Reish Segol, Veis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Veis Cholam, Kuf Segol, Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Alef Segol, Ches Kometz, Daled | pasuk |
+| youdo | וַיִּקְרָא אֱלֹקִים לָרָקִיעַ שָׁמָיִם וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שֵׁנִי | vay-yik-raw e-lo-keem law-raw-kee-a shaw-maw-yim vay-hee-e-rev vay-hee-vo-ker yom shay-nee (Bereishis 1:8) | Vov Pasach, Yud with a dot Chirik, Kuf Sheva, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Shin Kometz, Mem Kometz, Yud Chirik, Mem sofis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Ayin Segol, Reish Segol, Veis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Veis Cholam, Kuf Segol, Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Shin Tzeirei, Nun Chirik, Yud | pasuk |
+| youdo | וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שְׁלִישִׁי | vay-hee-e-rev vay-hee-vo-ker yom sh'lee-shee (Bereishis 1:13) | Vov Pasach, Yud Sheva, Hei Chirik, Yud / Ayin Segol, Reish Segol, Veis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Veis Cholam, Kuf Segol, Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Shin Sheva, Lamed Chirik, Yud, Shin Chirik, Yud | pasuk |
+| check | בְּרֵאשִׁית בָּרָא אֱלֹקִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ | b'ray-shees baw-raw e-lo-keem ays hash-shaw-ma-yim v'ays haw-aw-retz (Bereishis 1:1) | Beis Sheva, Reish Tzeirei, Alef, Shin Chirik, Yud, Sov / Beis Kometz, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Alef Tzeirei, Sov / Hei Pasach, Shin with a dot Kometz, Mem Pasach, Yud Chirik, Mem sofis / Vov Sheva, Alef Tzeirei, Sov / Hei Kometz, Alef Kometz, Reish Segol, Tzadik sofis | pasuk |
+| check | וַיַּרְא אֱלֹקִים אֶת־הָאוֹר כִּי־טוֹב וַיַּבְדֵּל אֱלֹקִים בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ | vay-yar e-lo-keem es-haw-or kee-tov vay-yav-dayl e-lo-keem bayn haw-or oo-vayn ha-cho-shech (Bereishis 1:4) | Vov Pasach, Yud with a dot Pasach, Reish Sheva, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Alef Segol, Sov / Hei Kometz, Alef, Cholam (Vov with a dot on top), Reish / Kaf Chirik, Yud / Tes, Cholam (Vov with a dot on top), Veis / Vov Pasach, Yud with a dot Pasach, Veis Sheva, Daled with a dot Tzeirei, Lamed / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Beis Tzeirei, Yud, Nun sofis / Hei Kometz, Alef, Cholam (Vov with a dot on top), Reish / Shuruk (Vov with a dot inside), Veis Tzeirei, Yud, Nun sofis / Hei Pasach, Ches Cholam, Shin Segol, Chaf sofis Sheva | pasuk |
+| check | וַיַּעַשׂ אֱלֹקִים אֶת־הָרָקִיעַ וַיַּבְדֵּל בֵּין הַמַּיִם אֲשֶׁר מִתַּחַת לָרָקִיעַ וּבֵין הַמַּיִם אֲשֶׁר מֵעַל לָרָקִיעַ וַיְהִי־כֵן | vay-ya-as e-lo-keem es-haw-raw-kee-a vay-yav-dayl bayn ham-ma-yim a-sher mit-ta-chas law-raw-kee-a oo-vayn ham-ma-yim a-sher may-al law-raw-kee-a vay-hee-chayn (Bereishis 1:7) | Vov Pasach, Yud with a dot Pasach, Ayin Pasach, Sin / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Alef Segol, Sov / Hei Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Vov Pasach, Yud with a dot Pasach, Veis Sheva, Daled with a dot Tzeirei, Lamed / Beis Tzeirei, Yud, Nun sofis / Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis / Alef Chataf Pasach, Shin Segol, Reish / Mem Chirik, Tov Pasach, Ches Pasach, Sov / Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Shuruk (Vov with a dot inside), Veis Tzeirei, Yud, Nun sofis / Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis / Alef Chataf Pasach, Shin Segol, Reish / Mem Tzeirei, Ayin Pasach, Lamed / Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Chaf Tzeirei, Nun sofis | pasuk |
+| check | וַיִּקְרָא אֱלֹקִים לַיַּבָּשָׁה אֶרֶץ וּלְמִקְוֵה הַמַּיִם קָרָא יַמִּים וַיַּרְא אֱלֹקִים כִּי־טוֹב | vay-yik-raw e-lo-keem lay-yab-baw-shaw e-retz oo-l'mik-vay ham-ma-yim kaw-raw yam-meem vay-yar e-lo-keem kee-tov (Bereishis 1:10) | Vov Pasach, Yud with a dot Chirik, Kuf Sheva, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Lamed Pasach, Yud with a dot Pasach, Beis Kometz, Shin Kometz, Hei / Alef Segol, Reish Segol, Tzadik sofis / Shuruk (Vov with a dot inside), Lamed Sheva, Mem Chirik, Kuf Sheva, Vov Tzeirei, Hei / Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis / Kuf Kometz, Reish Kometz, Alef / Yud Pasach, Mem with a dot Chirik, Yud, Mem sofis / Vov Pasach, Yud with a dot Pasach, Reish Sheva, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Kaf Chirik, Yud / Tes, Cholam (Vov with a dot on top), Veis | pasuk |
+| check2 | וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹקִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם | v'haw-aw-retz haw-y'saw so-hoo vaw-vo-hoo v'cho-shech al-p'nay s'hom v'roo-ach e-lo-keem m'ra-che-fes al-p'nay ham-maw-yim (Bereishis 1:2) | Vov Sheva, Hei Kometz, Alef Kometz, Reish Segol, Tzadik sofis / Hei Kometz, Yud Sheva, Sov Kometz, Hei / Sov Cholam, Hei, Shuruk (Vov with a dot inside) / Vov Kometz, Veis Cholam, Hei, Shuruk (Vov with a dot inside) / Vov Sheva, Ches Cholam, Shin Segol, Chaf sofis Sheva / Ayin Pasach, Lamed / Pei Sheva, Nun Tzeirei, Yud / Sov Sheva, Hei, Cholam (Vov with a dot on top), Mem sofis / Vov Sheva, Reish, Shuruk (Vov with a dot inside), Ches Pasach / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Mem Sheva, Reish Pasach, Ches Segol, Fei Segol, Sov / Ayin Pasach, Lamed / Pei Sheva, Nun Tzeirei, Yud / Hei Pasach, Mem with a dot Kometz, Yud Chirik, Mem sofis | pasuk |
+| check2 | וַיִּקְרָא אֱלֹקִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד | vay-yik-raw e-lo-keem law-or yom v'la-cho-shech kaw-raw law-y'law vay-hee-e-rev vay-hee-vo-ker yom e-chawd (Bereishis 1:5) | Vov Pasach, Yud with a dot Chirik, Kuf Sheva, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Lamed Kometz, Alef, Cholam (Vov with a dot on top), Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Vov Sheva, Lamed Pasach, Ches Cholam, Shin Segol, Chaf sofis Sheva / Kuf Kometz, Reish Kometz, Alef / Lamed Kometz, Yud Sheva, Lamed Kometz, Hei / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Ayin Segol, Reish Segol, Veis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Veis Cholam, Kuf Segol, Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Alef Segol, Ches Kometz, Daled | pasuk |
+| check2 | וַיִּקְרָא אֱלֹקִים לָרָקִיעַ שָׁמָיִם וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שֵׁנִי | vay-yik-raw e-lo-keem law-raw-kee-a shaw-maw-yim vay-hee-e-rev vay-hee-vo-ker yom shay-nee (Bereishis 1:8) | Vov Pasach, Yud with a dot Chirik, Kuf Sheva, Reish Kometz, Alef / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Lamed Kometz, Reish Kometz, Kuf Chirik, Yud, Ayin Pasach / Shin Kometz, Mem Kometz, Yud Chirik, Mem sofis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Ayin Segol, Reish Segol, Veis / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Veis Cholam, Kuf Segol, Reish / Yud, Cholam (Vov with a dot on top), Mem sofis / Shin Tzeirei, Nun Chirik, Yud | pasuk |
+| check2 | וַיֹּאמֶר אֱלֹקִים יִקָּווּ הַמַּיִם מִתַּחַת הַשָּׁמַיִם אֶל־מָקוֹם אֶחָד וְתֵרָאֶה הַיַּבָּשָׁה וַיְהִי־כֵן | vay-yo-mer e-lo-keem yik-kaw-voo ham-ma-yim mit-ta-chas hash-shaw-ma-yim el-maw-kom e-chawd v'say-raw-eh hay-yab-baw-shaw vay-hee-chayn (Bereishis 1:9) | Vov Pasach, Yud with a dot Cholam, Alef, Mem Segol, Reish / Alef Chataf Segol, Lamed Cholam, Kuf Chirik, Yud, Mem sofis / Yud Chirik, Kuf with a dot Kometz, Vov, Shuruk (Vov with a dot inside) / Hei Pasach, Mem with a dot Pasach, Yud Chirik, Mem sofis / Mem Chirik, Tov Pasach, Ches Pasach, Sov / Hei Pasach, Shin with a dot Kometz, Mem Pasach, Yud Chirik, Mem sofis / Alef Segol, Lamed / Mem Kometz, Kuf, Cholam (Vov with a dot on top), Mem sofis / Alef Segol, Ches Kometz, Daled / Vov Sheva, Sov Tzeirei, Reish Kometz, Alef Segol, Hei / Hei Pasach, Yud with a dot Pasach, Beis Kometz, Shin Kometz, Hei / Vov Pasach, Yud Sheva, Hei Chirik, Yud / Chaf Tzeirei, Nun sofis | pasuk |
+
 ## The bank (warm-ups and repair lessons)
 
 Extra items for skills that the lessons read fewer than 4 times. Each uses only what was taught by that skill's lesson.
@@ -3170,7 +3334,7 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:גִ | אִגִ | ee-gee | Alef Chirik, Gimmel Chirik | made-up |
 | B:גִ | גִּב | giv | Gimmel with a dot Chirik, Veis | made-up |
 | B:גִ | גִּז | giz | Gimmel with a dot Chirik, Zayin | made-up |
-| B:גִ | גִּח | gich | Gimmel with a dot Chirik, Ches | made-up |
+| B:גִ | גִּט | git | Gimmel with a dot Chirik, Tes | made-up |
 | B:דִ | אִדִ | ee-dee | Alef Chirik, Daled Chirik | made-up |
 | B:דִ | דִּב | div | Daled with a dot Chirik, Veis | made-up |
 | B:דִ | דִּג | dig | Daled with a dot Chirik, Gimmel | made-up |
@@ -3250,7 +3414,7 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:בֶ | אִבֶג | ee-veg | Alef Chirik, Veis Segol, Gimmel | made-up |
 | B:בֶ | אִבֶד | ee-ved | Alef Chirik, Veis Segol, Daled | made-up |
 | B:בֶ | אִבֶז | ee-vez | Alef Chirik, Veis Segol, Zayin | made-up |
-| B:בֶ | אִבֶח | ee-vech | Alef Chirik, Veis Segol, Ches | made-up |
+| B:בֶ | אִבֶט | ee-vet | Alef Chirik, Veis Segol, Tes | made-up |
 | B:דֶ | דֶּב | dev | Daled with a dot Segol, Veis | made-up |
 | B:דֶ | דֶּג | deg | Daled with a dot Segol, Gimmel | made-up |
 | B:הֶ | הֶב | hev | Hei Segol, Veis | made-up |
@@ -3283,7 +3447,7 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:מֶ | מֶג | meg | Mem Segol, Gimmel | made-up |
 | B:נֶ | נֶב | nev | Nun Segol, Veis | made-up |
 | B:נֶ | נֶז | nez | Nun Segol, Zayin | made-up |
-| B:נֶ | נֶח | nech | Nun Segol, Ches | made-up |
+| B:נֶ | נֶט | net | Nun Segol, Tes | made-up |
 | B:סֶ | סֶב | sev | Samech Segol, Veis | made-up |
 | B:סֶ | סֶג | seg | Samech Segol, Gimmel | made-up |
 | B:סֶ | סֶד | sed | Samech Segol, Daled | made-up |
@@ -3295,7 +3459,6 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:פֶ | אִפֶב | ee-fev | Alef Chirik, Fei Segol, Veis | made-up |
 | B:פֶ | אִפֶד | ee-fed | Alef Chirik, Fei Segol, Daled | made-up |
 | B:פֶ | אִפֶז | ee-fez | Alef Chirik, Fei Segol, Zayin | made-up |
-| B:פֶ | אִפֶח | ee-fech | Alef Chirik, Fei Segol, Ches | made-up |
 | B:פֶ | אִפֶט | ee-fet | Alef Chirik, Fei Segol, Tes | made-up |
 | B:צֶ | צֶב | tzev | Tzadik Segol, Veis | made-up |
 | B:צֶ | צֶג | tzeg | Tzadik Segol, Gimmel | made-up |
@@ -3318,7 +3481,7 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:תֶ | אִתֶג | ee-seg | Alef Chirik, Sov Segol, Gimmel | made-up |
 | B:תֶ | אִתֶד | ee-sed | Alef Chirik, Sov Segol, Daled | made-up |
 | B:תֶ | אִתֶז | ee-sez | Alef Chirik, Sov Segol, Zayin | made-up |
-| B:תֶ | אִתֶח | ee-sech | Alef Chirik, Sov Segol, Ches | made-up |
+| B:תֶ | אִתֶט | ee-set | Alef Chirik, Sov Segol, Tes | made-up |
 | B:אֵ | אֵב | ayv | Alef Tzeirei, Veis | made-up |
 | B:אֵ | אֵג | ayg | Alef Tzeirei, Gimmel | made-up |
 | B:בֵּ | בֵּב | bayv | Beis Tzeirei, Veis | made-up |
@@ -3330,7 +3493,7 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:בֵ | אִבֵז | ee-vayz | Alef Chirik, Veis Tzeirei, Zayin | made-up |
 | B:גֵ | גֵּב | gayv | Gimmel with a dot Tzeirei, Veis | made-up |
 | B:גֵ | גֵּג | gayg | Gimmel with a dot Tzeirei, Gimmel | made-up |
-| B:גֵ | גֵּח | gaych | Gimmel with a dot Tzeirei, Ches | made-up |
+| B:גֵ | גֵּן | gayn | Gimmel with a dot Tzeirei, Nun sofis | made-up |
 | B:דֵ | אִדֵ | ee-day | Alef Chirik, Daled Tzeirei | made-up |
 | B:דֵ | דֵּב | dayv | Daled with a dot Tzeirei, Veis | made-up |
 | B:דֵ | דֵּג | dayg | Daled with a dot Tzeirei, Gimmel | made-up |
@@ -3410,7 +3573,7 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:גֹ | אִגֹ | ee-go | Alef Chirik, Gimmel Cholam | made-up |
 | B:גֹ | גֹּב | gov | Gimmel with a dot Cholam, Veis | made-up |
 | B:גֹ | גֹּז | goz | Gimmel with a dot Cholam, Zayin | made-up |
-| B:גֹ | גֹּח | goch | Gimmel with a dot Cholam, Ches | made-up |
+| B:גֹ | גֹּל | gol | Gimmel with a dot Cholam, Lamed | made-up |
 | B:דֹ | אִדֹ | ee-do | Alef Chirik, Daled Cholam | made-up |
 | B:דֹ | דֹּב | dov | Daled with a dot Cholam, Veis | made-up |
 | B:דֹ | דֹּג | dog | Daled with a dot Cholam, Gimmel | made-up |
@@ -3420,7 +3583,7 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:זֹ | אִזֹ | ee-zo | Alef Chirik, Zayin Cholam | made-up |
 | B:זֹ | זֹג | zog | Zayin Cholam, Gimmel | made-up |
 | B:זֹ | זֹד | zod | Zayin Cholam, Daled | made-up |
-| B:זֹ | זֹח | zoch | Zayin Cholam, Ches | made-up |
+| B:זֹ | זֹל | zol | Zayin Cholam, Lamed | made-up |
 | B:חֹ | אִחֹ | ee-cho | Alef Chirik, Ches Cholam | made-up |
 | B:חֹ | חֹב | chov | Ches Cholam, Veis | made-up |
 | B:חֹ | חֹג | chog | Ches Cholam, Gimmel | made-up |
@@ -3566,20 +3729,20 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:תוֹ | אִתוֹב | ee-sov | Alef Chirik, Sov, Cholam (Vov with a dot on top), Veis | made-up |
 | B:תוֹ | אִתוֹג | ee-sog | Alef Chirik, Sov, Cholam (Vov with a dot on top), Gimmel | made-up |
 | B:תוֹ | אִתוֹז | ee-soz | Alef Chirik, Sov, Cholam (Vov with a dot on top), Zayin | made-up |
-| B:תוֹ | אִתוֹח | ee-soch | Alef Chirik, Sov, Cholam (Vov with a dot on top), Ches | made-up |
+| B:תוֹ | אִתוֹט | ee-sot | Alef Chirik, Sov, Cholam (Vov with a dot on top), Tes | made-up |
 | B:אֻ | אֻב | oov | Alef Kubutz, Veis | made-up |
 | B:אֻ | אֻג | oog | Alef Kubutz, Gimmel | made-up |
 | B:אֻ | אֻד | ood | Alef Kubutz, Daled | made-up |
 | B:אֻ | אֻז | ooz | Alef Kubutz, Zayin | made-up |
 | B:בֻּ | בֻּב | boov | Beis Kubutz, Veis | made-up |
 | B:בֻּ | בֻּד | bood | Beis Kubutz, Daled | made-up |
-| B:בֻּ | בֻּח | booch | Beis Kubutz, Ches | made-up |
+| B:בֻּ | בֻּל | bool | Beis Kubutz, Lamed | made-up |
 | B:בֻּ | בֻּט | boot | Beis Kubutz, Tes | made-up |
 | B:בֻ | אִבֻב | ee-voov | Alef Chirik, Veis Kubutz, Veis | made-up |
 | B:בֻ | אִבֻג | ee-voog | Alef Chirik, Veis Kubutz, Gimmel | made-up |
 | B:בֻ | אִבֻד | ee-vood | Alef Chirik, Veis Kubutz, Daled | made-up |
 | B:בֻ | אִבֻז | ee-vooz | Alef Chirik, Veis Kubutz, Zayin | made-up |
-| B:בֻ | אִבֻח | ee-vooch | Alef Chirik, Veis Kubutz, Ches | made-up |
+| B:בֻ | אִבֻט | ee-voot | Alef Chirik, Veis Kubutz, Tes | made-up |
 | B:גֻ | גֻּב | goov | Gimmel with a dot Kubutz, Veis | made-up |
 | B:גֻ | גֻּג | goog | Gimmel with a dot Kubutz, Gimmel | made-up |
 | B:גֻ | גֻּז | gooz | Gimmel with a dot Kubutz, Zayin | made-up |
@@ -3612,14 +3775,14 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:כֻ | אִכֻג | ee-choog | Alef Chirik, Chaf Kubutz, Gimmel | made-up |
 | B:כֻ | אִכֻד | ee-chood | Alef Chirik, Chaf Kubutz, Daled | made-up |
 | B:כֻ | אִכֻז | ee-chooz | Alef Chirik, Chaf Kubutz, Zayin | made-up |
-| B:כֻ | אִכֻח | ee-chooch | Alef Chirik, Chaf Kubutz, Ches | made-up |
+| B:כֻ | אִכֻט | ee-choot | Alef Chirik, Chaf Kubutz, Tes | made-up |
 | B:לֻ | לֻב | loov | Lamed Kubutz, Veis | made-up |
 | B:לֻ | לֻג | loog | Lamed Kubutz, Gimmel | made-up |
 | B:לֻ | לֻד | lood | Lamed Kubutz, Daled | made-up |
 | B:נֻ | נֻב | noov | Nun Kubutz, Veis | made-up |
 | B:נֻ | נֻג | noog | Nun Kubutz, Gimmel | made-up |
 | B:נֻ | נֻז | nooz | Nun Kubutz, Zayin | made-up |
-| B:נֻ | נֻח | nooch | Nun Kubutz, Ches | made-up |
+| B:נֻ | נֻט | noot | Nun Kubutz, Tes | made-up |
 | B:סֻ | סֻב | soov | Samech Kubutz, Veis | made-up |
 | B:סֻ | סֻג | soog | Samech Kubutz, Gimmel | made-up |
 | B:סֻ | סֻד | sood | Samech Kubutz, Daled | made-up |
@@ -3629,14 +3792,14 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:עֻ | עֻד | ood | Ayin Kubutz, Daled | made-up |
 | B:עֻ | עֻז | ooz | Ayin Kubutz, Zayin | made-up |
 | B:פֻּ | פֻּב | poov | Pei Kubutz, Veis | made-up |
-| B:פֻּ | פֻּח | pooch | Pei Kubutz, Ches | made-up |
+| B:פֻּ | פֻּר | poor | Pei Kubutz, Reish | made-up |
 | B:פֻּ | פֻּל | pool | Pei Kubutz, Lamed | made-up |
 | B:פֻּ | פֻּם | poom | Pei Kubutz, Mem sofis | made-up |
 | B:פֻ | אִפֻב | ee-foov | Alef Chirik, Fei Kubutz, Veis | made-up |
 | B:פֻ | אִפֻג | ee-foog | Alef Chirik, Fei Kubutz, Gimmel | made-up |
 | B:פֻ | אִפֻד | ee-food | Alef Chirik, Fei Kubutz, Daled | made-up |
 | B:פֻ | אִפֻז | ee-fooz | Alef Chirik, Fei Kubutz, Zayin | made-up |
-| B:פֻ | אִפֻח | ee-fooch | Alef Chirik, Fei Kubutz, Ches | made-up |
+| B:פֻ | אִפֻט | ee-foot | Alef Chirik, Fei Kubutz, Tes | made-up |
 | B:צֻ | צֻב | tzoov | Tzadik Kubutz, Veis | made-up |
 | B:צֻ | צֻג | tzoog | Tzadik Kubutz, Gimmel | made-up |
 | B:צֻ | צֻד | tzood | Tzadik Kubutz, Daled | made-up |
@@ -3663,7 +3826,7 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:תֻ | אִתֻד | ee-sood | Alef Chirik, Sov Kubutz, Daled | made-up |
 | B:בּוּ | בּוּב | boov | Beis, Shuruk (Vov with a dot inside), Veis | made-up |
 | B:בּוּ | בּוּד | bood | Beis, Shuruk (Vov with a dot inside), Daled | made-up |
-| B:בּוּ | בּוּח | booch | Beis, Shuruk (Vov with a dot inside), Ches | made-up |
+| B:בּוּ | בּוּל | bool | Beis, Shuruk (Vov with a dot inside), Lamed | made-up |
 | B:בּוּ | בּוּט | boot | Beis, Shuruk (Vov with a dot inside), Tes | made-up |
 | B:בוּ | אִבוּ | ee-voo | Alef Chirik, Veis, Shuruk (Vov with a dot inside) | made-up |
 | B:בוּ | אִבוּב | ee-voov | Alef Chirik, Veis, Shuruk (Vov with a dot inside), Veis | made-up |
@@ -3719,7 +3882,7 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:עוּ | עוּד | ood | Ayin, Shuruk (Vov with a dot inside), Daled | made-up |
 | B:עוּ | עוּז | ooz | Ayin, Shuruk (Vov with a dot inside), Zayin | made-up |
 | B:פּוּ | פּוּב | poov | Pei, Shuruk (Vov with a dot inside), Veis | made-up |
-| B:פּוּ | פּוּח | pooch | Pei, Shuruk (Vov with a dot inside), Ches | made-up |
+| B:פּוּ | פּוּם | poom | Pei, Shuruk (Vov with a dot inside), Mem sofis | made-up |
 | B:פּוּ | פּוּל | pool | Pei, Shuruk (Vov with a dot inside), Lamed | made-up |
 | B:פוּ | אִפוּ | ee-foo | Alef Chirik, Fei, Shuruk (Vov with a dot inside) | made-up |
 | B:פוּ | אִפוּב | ee-foov | Alef Chirik, Fei, Shuruk (Vov with a dot inside), Veis | made-up |

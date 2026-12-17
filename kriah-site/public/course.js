@@ -64,7 +64,7 @@ const can = (word, K) => { for(const t of need(word)) if(!K.has(t)) return false
 const LANDS = [   // HoS 2026-12-17: "Why doesn't it start with Aleph Beis the first level ... and grow": the Alef-Beis in order, each letter read with Kometz the day he meets it
   {id:'fortress',name:'The Letter Fortress',   pic:'kk-fortress', line:'Alef, Beis and on! Every letter reads with Kometz.'},
   {id:'fortress2',name:'The Fortress Bridge',  pic:'kk-bridge',   line:'Yud to Samech: the middle of the Alef-Beis.'},
-  {id:'letters3', name:'The Golden Gate',      pic:'kk-gate',     line:'Ayin to Sov: the end of the Alef-Beis!'},
+  {id:'letters3', name:'The Golden Gate',      pic:'kk-gate',     line:'Ayin to Suf: the end of the Alef-Beis!'},
   {id:'tower',   name:'The Nekudos Tower',     pic:'kk-tower',    line:'Every floor of the tower is a new nekudah.'},
   {id:'tower2',  name:'The Tower Garden',      pic:'kk-tower',    line:'Segol and Tzeirei: eh and ay.'},
   {id:'tower3',  name:'The Tower Top',         pic:'kk-tower',    line:'Cholam and the two Oo sounds.'},
@@ -105,7 +105,7 @@ const SEQ = [
   L(1, 'ן',   'Nun at the end stands up straight and tall.'),
   L(1, 'ס',   'Samech is round all around. s!'),
   {u:1, check:true, t:'The Bridge gate', hook:'Cross the bridge: read me all of these!'},
-  // 2 The Golden Gate: Ayin to Sov
+  // 2 The Golden Gate: Ayin to Suf
   L(2, 'ע',   'Ayin makes no sound. Only its nekudah talks.'),
   L(2, 'פּ',  'Pei has a mouth with a dot in it: p!'),
   L(2, 'פ',   'Fei is Pei without the dot: f!'),
@@ -116,8 +116,8 @@ const SEQ = [
   L(2, 'ר',   'Reish is round. Daled has a corner. r!'),
   L(2, 'שׁ',  'Shin has three heads and a dot on the right: sh!'),
   L(2, 'שׂ',  'Sin has its dot on the left side: s!'),
-  L(2, 'תּ',  'Tov has two legs and a dot inside. t!'),
-  L(2, 'ת',   'Sov is Tov without the dot: s!'),
+  L(2, 'תּ',  'Tuf has two legs and a dot inside. t!'),
+  L(2, 'ת',   'Suf is Tuf without the dot: s!'),
   {u:2, check:true, t:'The Golden Gate', hook:'The whole Alef-Beis! Read it, and the gate opens!'},
   // 3 The Nekudos Tower: Pasach, Chirik and the helper Yud
   L(3, 'pasach', 'Pasach is a flat line: ah. Kometz has a little T: aw.'),
