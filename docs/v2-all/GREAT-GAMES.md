@@ -79,6 +79,7 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
 | The Case Files (2026-12-17, 0b3d78a9) | 3 | 3 | 3 | 3 | 4 | 2 | 4 | 4 | 2 | 4 | no | `reviews/case-files-great.md` |
 | Snowline RE-SCORE (2026-12-17 15:45, 1042eb5d5, GDIR change 1 in) | 3 | 3 | 3 | 4 | 3 | 3 | 4 | 4 | 2 | 3 | no | `reviews/snowline-great.md` |
 | Snowline (2026-12-17, d8eec0fd; feel not measured) | 3 | 3 | 3 | 4 | 3 | 3 | 4 | 4 | 2 | 3 | no | `reviews/snowline-great.md` |
+| Midbar Dash RE-SCORE (2026-12-17 16:25, d4d649f8f, Order 9 boys in) | 4 | 3 | 4 | 4 | 3 | 4 | 4 | 4 | 3 | 4 | no | `reviews/midbar-dash-great.md` |
 | Midbar Dash (2026-12-17, 57dc7fd1; feel not measured; rule 13 fixed 04:42) | 4 | 3 | 4 | 4 | 3 | 2 | 4 | 4 | 3 | 4 | no | `reviews/midbar-dash-great.md` |
 | Quiz Showdown (2026-12-17, 6b97a59c; teacher-run show) | 3 | 4 | 3 | 4 | 4 | 3 | 4 | 3 | 4 | 3 | no | `reviews/quiz-show-great.md` |
 | Kindergarten Kriyah, first stop only (2026-12-17, a7b29809; feel not measured; app words on screen; rule 13 font) | 4 | 3 | 3 | 4 | - | 4 | 4 | 4 | 3 | 4 | no | `reviews/k-kriyah-great.md` |
