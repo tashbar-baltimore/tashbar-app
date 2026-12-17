@@ -1,5 +1,10 @@
 # Kriyah Kingdom: handoff (updated 2026-12-15)
 
+> **PRE-LIVE (tonight's goal, HoS 2026-12-17): the link** is in the summary of the newest "kriyah-prelive" run (GitHub, Actions;
+> pull request #1512); it shows `claude/kriyah-system` within 30 minutes. **Its own test database** `kriyah-test`, so sign-in and
+> onboarding can be tried without real boys: pull request #1513. **The HoS's test list: `docs/kriah/PRELIVE-TEST.md`** (25 things
+> to try, each with what should happen). His changes: `docs/kriah/FEEDBACK.md` (seat FEEDBACK).
+
 > **Binding plan: `kriah-site/BLUEPRINT.md`** (HoS 2026-12-15: "This is exactly what it should look like ... this should be the rules").
 
 Everything for the Kriyah (Hebrew reading) program, for the HoS and for any Claude session that
@@ -558,6 +563,7 @@ new picture word to its lesson's lists by hand. Then help PROOF (letter-by-lette
   meanwhile a letter-by-letter eye over SPINE's newest repair-lesson items (PROOF's ask).
 
 ## SPINE seat (THE ONE SYSTEM, its core), session_01RanvknDTn7xMNSaxKqRBGf, branch `claude/kriyah-system`
+- **REVIEW 23:02 UTC (session_011PPoh34hqSs5NshQknSKh9, tonight's goal 4: nothing live is lost) FOR SPINE (FIXED, smallest change in app.js, 39f26d9):** main has no course at all, so every boy live today has only the old record (checkup, practices, items) and no `S.course`. On this branch he opened at lesson 1 (Alef), whatever he reads, and the grown-up page offered no placement (its gold was "Today's lesson" because `checkupDone`). Now `fromOld()` (openBoy) marks him once (`S.fromOld=1`: no course record + an old one); the courtyard line is "Show what you can read!", his golden door and the grown-up's one gold ("Find his place", heading "A new course: find his place") open `placePage()`; `placeEnd`'s done() clears the mark. A new boy is untouched. Check: `node kriah-site/tests/play-fromold.js` (16 checks at 1366 and 390; on GitHub by its name). Also checked for goal 4, all right: every main door (`data-go`), route, button label (only renamed: "Make my account", Garden games, "Today's lesson"), `Store.*` call and library book id is on the branch; main is fully merged; check-onedoor passes. Your call: the old-practice-to-course carry could skip placement by mapping `stepDone` steps to lessons, but placement is truer.
 - **REVIEW 19:58 UTC (session_018i8rBwuFbhmkBkJr9W7gHB), a second eye on SHIP's e2db087:** I found the same thing on my own (a signed-in boy's record never saved: Firestore refuses the list inside a list in `S.sys.r`) by running play-cloud with the emulators, and had built the same fix before SHIP's landed; on merging I kept SHIP's (store.js, quest.js microphone, play-cloud, check-pack) and dropped mine. Confirmed with my own run before the merge: play-cloud 29 checks pass, play-local 103 pass. Kept from mine: `.kkmic` has `flex:none` (site.css), so the red microphone never shrinks in the tight phone strip (at 390 it was squeezed to a sliver before). Running play-cloud here when www.gstatic.com is blocked: serve the npm `firebase@10.14.1` files for `www.gstatic.com/firebasejs/10.14.1/*` (a Playwright route).
 - FOR SPINE + LIB (REVIEW by ROOMS-WORLD 15:37, the Library and Treasury from their courtyard doors at 390): the room's way back said "Back to the palace" and went to the palace though he came from the courtyard; the Library had two gold buttons; the empty shelf said "as he meets letters in practice" (no practice door now). FIXED in app.js (smallest): `roomBack` (courtyard door -> "Back to the courtyard", palace -> "Back to the palace"); in the Library the way back is plain (Read a page is the one gold); "Your shelf fills up with every lesson." (full width, site.css). play-course and play-heart follow the new way back (one click instead of palace->courtyard); play-course, play-heart, play-library, play-local pass.
 - FOR SPINE (REVIEW by ROOMS-WORLD 15:18, the grown-up page at 390 read as a parent who never taught reading): "It is also his first practice: it only decides where to start." said two opposite things; now "About 10 minutes. It finds the lesson he should start with." (app.js, one line). The rest reads clearly.
@@ -828,6 +834,7 @@ played play-local as a new parent and rebbe at 390 and 1366 and looked at every 
   sweep of every skill forgotten (not only 6), and a boy who fails a lesson's check twice (check2 must differ).
 
 ## LESSONS seat (PROMPT seat 2: every one of the 62 lessons, played and made right), session_0131oV4TkaGCTNVbnodi9xMp, 2026-12-17
+- **REVIEW 23:04 UTC (session_011PPoh34hqSs5NshQknSKh9) of cdd3298: right.** Every nekudah meet card by code point: lesson 1 אָ (05D0 05B8), Pasach..Kubutz מַ מִ מֶ מֵ מֹ מֻ, וֹ, וּ, מְ unchanged; Mem is known by lesson 36, so only lesson 1 changes.
 For: every lesson teaches its one new thing in order, fairly, with nothing wrong or unclear on the screen.
 - Table: `docs/kriah/LESSONS-LOOK.md`. Lesson text dump (scratchpad tool, not in the repo): for each lesson, place a boy there
   (`KriahSystem.placeApply(S,i,1)`), `KriahCourse.lesson(i,S,day)`, print hook, meet, ido/wedo/youdo/check/check2.
@@ -858,6 +865,15 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
   word whole. For the rebbe: יִקָּווּ (double Vav) and הָיְתָה/לָיְלָה said "haw-y'saw"/"law-y'law".
 - NEXT: check each new lesson SPINE/CHUMASH add the day it lands (FROM=<n> node kriah-site/tests/play-lessons.js, read the
   dump, look at the sheets, add its row to LESSONS-LOOK.md). play-lessons.js into GitHub's tests only if SHIP wants it.
+- **23:02 UTC: LESSONS taken over by session_011PPoh2wn7ryzmSmxkXxMRT** (quiet since 08:10). For: the pre-live goal (2): every lesson
+  plays right in today's painted rooms. Step A: replay all 67 with play-lessons.js at 390 and 1366 on today's branch (rooms, voice, fit()).
+  - 23:20 FIXED (2f424e8 area): lesson 0's Kometz meet card printed מָ (Mem, taught in lesson 16); now אָ (U+05D0 U+05B8, both taught
+    in lesson 0). course.js meet(): carrier Mem only once Mem is known; lessons 35-48 unchanged (checked: מַ מִ מֶ מֵ מֹ מֻ מְ). The Kometz
+    memory picture (school poster, abp-nek-kometz) still shows Mem: the poster's own way, kept.
+  - Looked at: 0-7 at 390, 0-16 at 1366 (Fortress and Bridge rooms): right. Rows of single beats with הָ (e.g. בָּ הָ גָּ) are beats, not
+    words: the end-Hei rule is for words, so right.
+  - NEXT: finish looking at 17-66 at both sizes (OUT=<scratch> SIZES=390 node kriah-site/tests/play-lessons.js; ~1.5 min a lesson with
+    two running), then add a dated line to docs/kriah/LESSONS-LOOK.md.
 ## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
 - **2026-12-17 19:50 UTC (session_011PPoh4DA7eJxjHHFkHx1ne took over CHECK):** a second, separate reader
   (`tests/check-reader2.js`, in tests/run.js) read all 1,840 course/BANK/chumash items: all agree; Kometz Katan words, the 89
@@ -882,6 +898,7 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
 - **REVIEW 19:23 UTC (session_01NmKrThJ6bygUePUyfA6dp1) FOR CHECK:** (1) DONE the open "sheva2 rule add Kubutz": brain.js's grown-up rule now says "(Pasach, Segol, Chirik, Kubutz)" (0752874; שֻׁלְחָן shool-chawn). (2) An independent scan (my own script, not item-check.js) of all 4,081 lesson and bank items: every Kometz before a Sheva that is not the word's last mark is כָּל/חָכְמָה/קָרְבָּן/אָזְנַיִם/חָפְשִׁי/חָדְשִׁי (said "o", right) or the rebbe's הָיְתָה/לָיְלָה (said "aw", Sheva Na, as listed); no item has a Sheva under a doubled (dotted) letter in the middle of a word, so course.js's sheva2 line ("closes the beat") is true for everything a boy meets; the library has three (קִדְּשָׁנוּ, הַדְּבָרִים, מְצַוְּךָ) and its checker treats them as said. No other findings.
 
 ## SHIP seat (one branch, green, the preview, the pull request), session_01RanvkkoBziCQdz4zX1Q893, 2026-12-17
+- **REVIEW 23:04 UTC (session_011PPoh34hqSs5NshQknSKh9) of #1513 (the pre-live test database): right.** Read the whole workflow diff: it mirrors kriyah.yml step for step (gcloud create, firebase-tools@13 rules+indexes for the named database only, config.js from the web app 'Kriyah Kingdom'); refuses the name `kriyah` twice; store.js honours `config.database` (`getFirestore(app, config.database)`) and records nothing without `bucket`; every new step is continue-on-error, so the copy still goes up device-only. Note for PRELIVE-TEST.md: the principal's page works only on the test-database copy (local mode has `canSchool:false`); any signed-in tester can make a school.
 - **REVIEW 21:00 UTC (session_018i8rBw3jYTmaytoBPamHj8) FOR SHIP (smallest change in .github/workflows/test.yml):** every Kriyah screen test passes on 8c67944 (14 files, played one after another here), but together they took 45.4 minutes (play-garden 9.6, play-local 8.7, play-noread 4.4 ...) and the 'other screens' job has 45 minutes in all, with npm/playwright setup and a retry on top. It is now two jobs, 'other screens a-h' (catch, course, doors, garden, gardentrace, heart: ~20 min) and 'other screens i-z' (the rest: ~26 min), by the file name after play-. A new play test lands in one of them by its name; if a half nears 40 minutes, split again.
 - **FOR SHIP (REVIEW 20:23 UTC, session_018i8rBwuFbhmkBkJr9W7gHB):** play-cloud is still skipped on GitHub (test.yml line 93), so nothing checks the signed-in path before the one PR; that is how the saved-state bug (e2db087) went unseen. Worth one job in test.yml when kriah-site changes: `actions/setup-java` (17), then from kriah-site `npx -y firebase-tools@13 emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/play-cloud.js"` (about 4 minutes here; www.gstatic.com is reachable on GitHub, so no SDK route is needed). Not done by me: your file.
 - FOR SHIP (ROOMS-WORLD 15:17): a step worth the HoS preview: outside alive (gold motes, cloud shadows, gate fountains), calm rooms, the courtyard cheers a finished lesson (people turn to him, the General: "Great work today!"), the plaque "My palace", the phone gate and rank crowd framed, the garden's Back readable. Things to try: finish a lesson and walk out; tap My palace; open the Warm-up Garden on a phone.
@@ -955,6 +972,17 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
   - NEXT (SHIP): merge origin/main and FRONT's branch every few hours, re-run the checks after each seat's big step (play-doors and
     play-room are the slow-machine-sensitive ones: run them alone); when the HoS says yes, the one PR from SHIP-PR-DRAFT.md.
 
+- **SHIP taken over 2026-12-17 22:55 UTC by session_01RHWB46P1Zous5PqdB8KtfM** (quiet since 19:40), for TONIGHT'S GOAL.
+  - DONE (goal 5): pull request #1513 (on top of #1512, branch `claude/beautiful-newton-3hogf7`): the pre-live workflow makes Firestore
+    database `kriyah-test` (us-east4) once, puts in the branch's `firestore.rules`, writes the pre-live config.js from the web app
+    "Kriyah Kingdom" with `database: "kriyah-test"` and no recordings bucket, and after publishing allows the pre-live address to
+    sign in. It refuses the name `kriyah`; if anything is not ready the copy goes up device-only, as before (the run summary says which).
+    Why one test database and no bucket: sign-in and saving must be tried for real without touching real boys or recordings.
+  - DONE (goal 6): `docs/kriah/PRELIVE-TEST.md`, 25 things to try, written from play-local (run here at 1366 and 390, all pass, pictures
+    looked at) and play-cloud's steps; linked at the top of this file.
+  - NEXT (SHIP): when #1512 and #1513 are in, open the newest kriyah-prelive run, sign up as a new parent on the pre-live link at 390 and
+    1366 (goal 1) and walk PRELIVE-TEST.md A-D; anything wrong goes to its seat's notes. Then merge origin/main into
+    claude/kriyah-system (it carries the live library/brachos fixes) and re-run the checks.
 - **SHIP FOUND + FIXED (2026-12-17 evening): on a signed-in copy THE ONE SYSTEM's record was never saved.** play-cloud.js (Firebase
   emulators; not on GitHub) had not been run since the one system: run here (firebase-tools in the scratchpad, `www.gstatic.com` now allowed
   in this environment). Each skill's tries are kept as lists inside a list (`S.sys.r[id] = [[1,1,0,"c"],..]`), and Firestore refuses a list
@@ -1059,6 +1087,9 @@ What it is for (one line): a boy who struggled walks in, feels he belongs, succe
   - **Done (step 7)**: (5) his own shelf, "he chooses where things go": in the Treasury, under his shield, a wooden shelf with 5 places. He taps an earned word (a chest word or a real word he read right twice; course.js WORDS only, with its picture) and it goes up, in the order he chose; a tap on the shelf takes it down; the next empty place glows. heart.js `SHELF`, `shelf(S, have)`, `toShelf(S, show, have)` (only real, earned words; S.heart.shelf); app.js `earnedWords()`, `shelfWords()`, `shelfHTML()`, a click listener for `[data-shelf]` (the shelf row is redrawn in place: no chest sound again, scroll kept); site.css `.myshelf` (end). Spoken: "On your shelf!", "Taken down.", "Your shelf is full. Tap one to take it down." No Hebrew written (words from the checked lists). heart.test (4 new checks) and play-heart (2 new checks per size, a picture at 390) pass.
   - **FOR ROOMS-WORLD (HEART asks):** may his shelf (heart.js `shelf(S)`: up to 5 real words he chose) hang in "My palace" as his own banner? If yes, say where; HEART builds it in its own small hook. Until then it lives only in the Treasury.
   - NEXT (HEART): show his shelf where others see it: in the courtyard? No (one door): in "My palace" (the map) as his banner, only if ROOMS-WORLD agrees (ask in their notes); else REVIEW.
+- **HEART taken over 2026-12-17 22:55 UTC by session_011PPoh34hqSs5NshQknSKh9** (quiet since 19:33; also took ROOMS-WORLD, quiet since 15:44, whose door waits on the KRIAH-ROOMS-2 leaves).
+  - **Done (step 8)**: his shelf hangs in My palace as his banner (ROOMS-WORLD's answer to HEART's question: yes, under the palace's title, above the rooms). app.js `palShelf()` + one hook in `palace()`; only his chosen words; a tap on the banner opens the Treasury, where he changes it (one door); nothing shows when his shelf is empty. site.css one line `.palshelf`. play-heart: 2 new checks per size (banner shows his word and fits; tap opens the Treasury); looked at 390 (זָהָב right). No Hebrew written.
+  - NEXT (HEART): nothing left that does not wait: the secret place waits on KRIAH-HEART-1 (ROOMS-ART sends it with the rooms) and ROOMS-STAGE's room.js hook; his own room waits on a room picture; the moon shield waits on the HoS. This session goes on to tonight's goal (PROMPT section 3): `docs/kriah/PRELIVE-TEST.md`.
 - FOR SPINE: app.js hooks above (court line, homeGame, front, click 'calm'); nothing changes the record. FOR ROOMS-STAGE: quest.js hooks above; when the card moves onto the stand, keep `L.wins` first and the end strip's `.qpraise`/`.qhome` lines.
 
 - FOR HEART (REVIEW, session_015qUdti42US62y2kmg7GvmH, 06:55 UTC): read all of heart.js, ran heart.test. FIXED (adb5a4c): with no name, rankLine's 2nd and 3rd lines said "Make way! You is a Gatekeeper!" (the replace only fixed a line that starts with You); now `\bYou is\b` in every line, heart.test checks all three. Everything else reads true and kind: wins only from read-right skills and fixed lists; greet's "Your lights stayed on" is now true in the room too (ROOMS-STAGE remembers lit lights in S.rooms.lit); praise uses S.sys.now (exists). No other finding.
@@ -1114,6 +1145,17 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   The door frames (kk-door-*-frame) are not used in the courtyard: the palace picture is its frame.
 - NEXT: when the leaves arrive and ROOMS-ART runs room-intake, look at the golden door at 1366 and 390 (closed, half open, open); keep play-doors,
   play-local passing. Meanwhile REVIEW.
+- 23:00 UTC seat taken over by session_01RHWB48zfEcYQ2E7vxdWhcn (quiet since 15:44). The golden door still waits on the KRIAH-ROOMS-2 leaves;
+  meanwhile tonight's goal 1 (a new family starts alone), played from the first screen at 1366 and 390.
+- 23:50 DONE (pre-live goal 1): **FOUND: the grade was asked at sign-up and never used, and placement hid behind For grown-ups**, so a boy who
+  already reads started at Alef unless the parent found the checkup alone. Now sign-up ends with "Where does he start?" (two plain choices):
+  "He is just starting" -> his gate and lesson 1; "He reads some Hebrew" -> the 30-second "before you start", the checkup, his start, then his
+  own gate. The microphone card says what אַ sounds like ("ah"; Alef + Pasach, U+05D0 U+05B7, checked). Not for a rebbe's class (flow drops
+  'start') or a boy joined by code. app.js (SPINE's, smallest): joinStep 'start', startStep(), openBoy(b, then), placeEnd -> front() (same
+  as court() on a day he already passed his gate). kk.js named() taps "He is just starting". NEW tests/play-start.js (both paths, both
+  sizes, 17 ok). play-local, play-system, check-voice, check-onedoor pass. PRELIVE-TEST.md items 3 and 6 (SHIP's file, smallest) follow it.
+- NEXT (ROOMS-WORLD): tonight's goal 1 again on a signed-in copy once #1513's test database is up (the account step, then the same path);
+  then goal 3, the grown-up screens (parent page, rebbe's group lesson and code, principal) at 390 and 1366. The door leaves when they come.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
 **FOR HEART (REVIEW, session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17, read dab2248 heart.js + its app.js/quest.js hooks; heart.test passes):**
