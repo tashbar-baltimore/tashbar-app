@@ -18,7 +18,7 @@ var EM3 = ['.', '?', '!'];
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, ctx = function (w, s) { return '<p class="spsent">' + w + '<br><b>' + s + '</b></p>'; };
 var WM = 'Which end mark fits?', LW = 'Tap the last word of each sentence.', WE = 'Where does the first sentence end?', KH = 'What kind is it? The end mark is hidden.';
 GRU({
-  id: 'gr-g3-20', code: 'MECH.L03.05', game: { game: 'case', skill: 'MECH.L03.05' },
+  id: 'gr-g3-20', shufPicks: true, code: 'MECH.L03.05', game: { game: 'case', skill: 'MECH.L03.05' },
   alt: {},
   skill: 'I can end every kind of sentence with the right mark.',
   builds: 'Level 3, Lesson 6: commands and exclamations',
