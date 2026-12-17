@@ -95,7 +95,7 @@
     ['Pretzels: 3 pounds. How many ounces?', F[4], 3, 'down', 'Pretzels'],
     ['The table cloth is 4 yards. How many feet?', F[1], 4, 'down', 'Cloth'],
     ['Grape juice: 6 pints. How many quarts?', F[3], 3, 'up', 'Grape juice'],
-    ['The urn cord is 3 feet. How many inches?', F[0], 3, 'down', 'Cord']
+    ['The urn cord is 4 feet. How many inches?', F[0], 4, 'down', 'Cord']
   ], li = 0;
   S.push({ id: 'big', sec: 'build', label: 'The kiddush list', run: function bigRun(sc) {
     var o = LIST[li], it = I[o[3]](o[1], o[2]), hd = G4.bigHead(PIC.scene, PIC.alt, 'The kiddush list: five things to change.'); window.__big = { ask: true }; STAGE.item();

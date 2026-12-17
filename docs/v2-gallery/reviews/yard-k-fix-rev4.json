@@ -1,0 +1,33 @@
+{
+ "id": "YARD-K-FIX (The Builders' Yard 2.0, The Tiny Yard K1-K5: re-review of the three YARD-K points)",
+ "reviewer": "independent (never built in the yard): session_01AAtYykRynEqGXKBtwsjiqS, seat REV4",
+ "date": "2026-12-17",
+ "kind": "game re-review",
+ "supersedes": [
+  "yard-k-2l2.json"
+ ],
+ "files": [
+  "v2/app/games/yard/game.js",
+  "v2/app/games/yard/world.js",
+  "v2/tests/yard.js"
+ ],
+ "how": "Read game.js change() (K3 guard), the K3 panel filter and the Level K relabel line. My own play script on a fresh v2 build at 1366x768 and 390x844 (scale 1): ?lv=K3 (the order; the buttons on the panel; a digit key pressed; one block on and Send to make a miss, or two over when he starts at 9; a frame 1.5 s after), ?lv=K4 (two blocks moved, then a look at the wagon's sign). node v2/tests/yard.js run on the same commit (result below). Sound not heard (headless).",
+ "verdict": "Pass: all three points fixed, 0 wrong answers",
+ "points": {
+  "1 (must): K3 cannot be won by the swap": "Fixed. The K3 panel has only the block − and + (no beam row); − stops at his start (8 stays 8, 5 stays 5); a digit key does nothing; the only way to 10 is blocks on until they trade. Test 4b plays the swap at 390.",
+  "2: the sign covers the blocks at 390": "Fixed. The sign sits on the wagon's side between the wheels; the blocks show above it at 390 and 1366.",
+  "3: the sign shows the start number": "Fixed. K4 at 390 after two blocks moved: three blocks on the wagon, the sign says 3. K3 miss: the sign says what he sent (6, 9), the '+4' / '+1' marker glows over the gap, the line is one short line ('4 blocks missing.')."
+ },
+ "two_right_test": "K3 '<k> and ? make 10': one missing number; every other load (one short, one or two over) is judged wrong in the bank for all 9 orders (my node check). K4 a + b within 10: one sum; removing his start and loading the sum in one go is still the sum he worked out (not a free shortcut like K3's beam).",
+ "small_notes": [
+  "At 390 the K3 blocks are small (about 8 px each): a Kindergarten boy counts them. If the camera can come closer on Level K at 390, do it.",
+  "K4 '5 + 4 =' wraps its ? slot onto the next line at 390; the order reads better on one line.",
+  "The code-drawn boy (grey box shirt) stands beside the wagon over the sign's left edge at 390 in K3 after a miss: a stand-in (RULES 17), already in the HANDOFF list."
+ ],
+ "scores": {
+  "correctness": 5,
+  "rule 15 miss seen": 4,
+  "feel": 4
+ },
+ "test": "node v2/tests/yard.js on commit 76e4fa199 (yard files): 21 ok, 0 FAIL (bank 2,630 items; K3 at 390 swap blocked; B1 24 loads at 1366, C2 and J1 at 390 with misses)."
+}

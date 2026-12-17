@@ -93,7 +93,7 @@
     function () { return I.later([9, 15], 40, 'Oil the gears. Start 9:15. It takes 40 minutes. Set the end.'); },
     function () { return I.long([9, 55], 25, 'Fix the long hand: 9:55 to 10:20. How many minutes?'); },
     function () { return I.long([12, 10], 35, 'Lunch: 12:10 to 12:45. How many minutes?'); },
-    function () { return I.later([1, 35], 50, 'Paint the clock face. Start 1:35. It takes 50 minutes.'); },
+    function () { return I.later([1, 35], 50, 'Paint the clock face. Start 1:35. It takes 50 minutes. Set the end.'); },
     function () { return I.set([4, 48], 'Mincha is at 4:48. Set the tower clock.'); }
   ], ji = 0;
   S.push({ id: 'big', sec: 'build', label: 'Zeidy\'s jobs', run: function bigRun(sc) {
