@@ -19,7 +19,7 @@
     while (rem && seen[rem] == null && ds.length < 20) { seen[rem] = ds.length; rem *= 10; ds.push(Math.floor(rem / b)); rem %= b; }
     if (!rem) return { n: ds.join(''), r: '' };
     return { n: ds.slice(0, seen[rem]).join(''), r: ds.slice(seen[rem]).join('') }; };
-  var OV = function (t) { return '<span style="text-decoration:overline;text-decoration-thickness:3px">' + t + '</span>'; };
+  var OV = function (t) { return '<span style="display:inline-block;border-top:3px solid currentColor;line-height:0.95;padding-top:1px">' + t + '</span>'; };
   var show = function (d) { return '0.' + d.n + (d.r ? OV(d.r) : ''); };   /* 0.1 with a bar over 6 */
   var val = function (d) { var n = d.n.length, v = d.n ? +d.n / Math.pow(10, n) : 0; if (d.r) v += +d.r / ((Math.pow(10, d.r.length) - 1) * Math.pow(10, n)); return v; };
   var coprime = function (b) { var a; do { a = R(1, b - 1); } while (gcd(a, b) !== 1); return a; };
