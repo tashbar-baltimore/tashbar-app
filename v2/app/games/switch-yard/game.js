@@ -454,6 +454,7 @@
     'Thing': [YW + 'is a thing.', 'thing'], 'Idea': [YW + 'is an idea.', 'idea'],
     'Compound sentence': ['Tap every compound sentence.', 'compound sentence'], 'Not compound': ['Tap every sentence that is not compound.', 'not compound'],
     'Compound': ['Tap every compound sentence.', 'compound'], 'Complex': ['Tap every complex sentence.', 'complex'],
+    'Linking verb': [YW + 'is a linking verb.', 'linking verb'], 'Helping verb': [YW + 'is a helping verb.', 'helping verb'],
     'Correct': ['Tap every sentence that is correct.', 'correct'], 'Run-on': ['Tap every run-on.', 'run-on']
   };
   function trackAsk(label) { return CUT_ASK[label] || ['Tap every car for ' + label + '.', label]; }

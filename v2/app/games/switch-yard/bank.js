@@ -1131,6 +1131,116 @@ var SW_NEW = {
     ['The workers _ the roof.', 'fix', 'The workers are more than one: no -s.', 'fixes'],
     ['He _ the bus.', 'misses', 'He is one. Miss ends in s: add -es. He misses.', 'miss']
   ],
+  HV4: [   /* GRAM.L04.14 main and helping verbs (grammar/g4-15): helpers has, have, had, is, are, was, were, will, can, always with a main verb after; the other lever is the main verb. not is never a verb. */
+    ['Zeidy has kept the box for years.', 'has', 'Kept is the action. Has comes before it and helps.', 'kept'],
+    ['The boys have found the map.', 'have', 'Found is the action. Have helps it. Boys is not a verb: it tells who.', 'boys'],
+    ['Yehuda is climbing the ladder.', 'is', 'Climbing is the action. Is comes before it and helps.', 'climbing'],
+    ['The crew will find the old shul.', 'will', 'Find is the action. Will helps it. Crew is not a verb: it tells who.', 'crew'],
+    ['Nosson can read the old map.', 'can', 'Read is the action. Can comes before it and helps.', 'read'],
+    ['The boys were searching the attic.', 'were', 'Searching is the action. Were helps it. Boys is not a verb: it tells who.', 'boys'],
+    ['Zeidy had hidden the key.', 'had', 'Hidden is the action. Had comes before it and helps.', 'hidden'],
+    ['We are carrying the box down.', 'are', 'Carrying is the action. Are helps it. We is not a verb: it tells who.', 'We'],
+    ['Tzvi was holding the lamp.', 'was', 'Holding is the action. Was comes before it and helps.', 'holding'],
+    ['The boys will not open it yet.', 'will', 'Open is the action. Will helps it. Boys is not a verb: it tells who. Not is not a verb.', 'boys'],
+    ['Yehuda has not seen the key.', 'has', 'Seen is the action. Has comes before it and helps. Not is not a verb.', 'seen'],
+    ['The crew can carry the chest.', 'can', 'Carry is the action. Can helps it. Crew is not a verb: it tells who.', 'crew'],
+    ['The boys have cleaned the attic.', 'have', 'Cleaned is the action. Have comes before it and helps.', 'cleaned'],
+    ['Zeidy is telling a story.', 'is', 'Telling is the action. Is helps it. Zeidy is not a verb: it tells who.', 'Zeidy'],
+    ['Avi was sweeping the floor.', 'was', 'Sweeping is the action. Was comes before it and helps.', 'sweeping'],
+    ['The boys are looking for clues.', 'are', 'Looking is the action. Are helps it. Boys is not a verb: it tells who.', 'boys'],
+    ['We will meet Zeidy at noon.', 'will', 'Meet is the action. Will comes before it and helps.', 'meet'],
+    ['Nosson had packed the lunch.', 'had', 'Packed is the action. Had helps it. Nosson is not a verb: it tells who.', 'Nosson'],
+    ['Mendy can lift the chest.', 'can', 'Lift is the action. Can comes before it and helps.', 'lift'],
+    ['The boys were not sleeping.', 'were', 'Sleeping is the action. Were helps it. Boys is not a verb: it tells who. Not is not a verb.', 'boys']
+  ],
+  PG4: [   /* GRAM.L04.15 progressive verbs (grammar/g4-16): am/is/are + -ing now, was/were + -ing before, will be + -ing later; every car says when; the helper matches the subject. */
+    ['Right now, Reb Shimon _ climbing the stairs.', 'is', 'Right now, one: is.', 'was'],
+    ['Right now, the boys _ eating supper.', 'are', 'Right now, more than one: are.', 'is'],
+    ['Right now, I _ holding the lamp.', 'am', 'Right now, I: am.', 'is'],
+    ['Last night, Cody _ waving the light.', 'was', 'Last night, one: was.', 'is'],
+    ['Last night, the boys _ watching the sea.', 'were', 'Last night, more than one: were.', 'are'],
+    ['Tomorrow, we _ be sailing home.', 'will', 'Later: will be + -ing.', 'were'],
+    ['Right now, the wind _ blowing hard.', 'is', 'Right now, one: is.', 'are'],
+    ['Yesterday, the gulls _ flying low.', 'were', 'Yesterday, more than one: were.', 'are'],
+    ['Right now, the waves _ crashing.', 'are', 'Right now, more than one: are.', 'were'],
+    ['Last night, I _ sleeping on the floor.', 'was', 'Last night, I: was.', 'am'],
+    ['Right now, Nosson _ ringing the bell.', 'is', 'Right now, one: is.', 'were'],
+    ['Yesterday, Reb Shimon _ fixing the lamp.', 'was', 'Yesterday, one: was.', 'is'],
+    ['Tomorrow, the boys _ be rowing out.', 'will', 'Later: will be + -ing.', 'are'],
+    ['Right now, we _ waiting for the boat.', 'are', 'Right now, we: are.', 'was'],
+    ['Last week, the crew _ painting the tower.', 'were', 'Last week, a crew of men: were.', 'are'],
+    ['Right now, the light _ shining.', 'is', 'Right now, one: is.', 'was'],
+    ['Last night, the boat _ rocking.', 'was', 'Last night, one: was.', 'were'],
+    ['Right now, I _ reading the log.', 'am', 'Right now, I: am.', 'are'],
+    ['Yesterday, Tzvi and Cody _ fishing.', 'were', 'Yesterday, two boys: were.', 'was'],
+    ['Tomorrow, Reb Shimon _ be cooking.', 'will', 'Later: will be + -ing.', 'is']
+  ],
+  LV4: [   /* GRAM.L04.16 linking or helping (grammar/g4-17): am, is, are, was, were; an -ing verb after it: helping; no -ing, a word that names or tells about the subject: linking. No place after is; no seem/feel/look. */
+    ['The sea *was* calm.', 'Linking verb', 'No -ing verb after it: it links. Calm tells about the sea.'],
+    ['The boys *were* eating.', 'Helping verb', 'Eating comes after it: it helps.'],
+    ['Reb Shimon *is* a keeper.', 'Linking verb', 'No -ing verb after it: it links. A keeper names Reb Shimon.'],
+    ['Reb Shimon *is* climbing.', 'Helping verb', 'Climbing comes after it: it helps.'],
+    ['The boys *were* tired.', 'Linking verb', 'No -ing verb after it: it links. Tired tells about the boys.'],
+    ['I *am* waiting.', 'Helping verb', 'Waiting comes after it: it helps.'],
+    ['I *am* hungry.', 'Linking verb', 'No -ing verb after it: it links. Hungry tells about me.'],
+    ['The wind *was* blowing.', 'Helping verb', 'Blowing comes after it: it helps.'],
+    ['The night *was* dark.', 'Linking verb', 'No -ing verb after it: it links. Dark tells about the night.'],
+    ['The gulls *are* flying.', 'Helping verb', 'Flying comes after it: it helps.'],
+    ['The waves *are* huge.', 'Linking verb', 'No -ing verb after it: it links. Huge tells about the waves.'],
+    ['Cody *was* waving.', 'Helping verb', 'Waving comes after it: it helps.'],
+    ['The lamp *is* bright.', 'Linking verb', 'No -ing verb after it: it links. Bright tells about the lamp.'],
+    ['We *are* rowing.', 'Helping verb', 'Rowing comes after it: it helps.'],
+    ['Cody *was* a brave boy.', 'Linking verb', 'No -ing verb after it: it links. A brave boy names Cody.'],
+    ['The waves *were* crashing.', 'Helping verb', 'Crashing comes after it: it helps.'],
+    ['We *are* friends.', 'Linking verb', 'No -ing verb after it: it links. Friends names us.'],
+    ['The light *is* shining.', 'Helping verb', 'Shining comes after it: it helps.'],
+    ['The fog *was* thick.', 'Linking verb', 'No -ing verb after it: it links. Thick tells about the fog.'],
+    ['Nosson *was* sleeping.', 'Helping verb', 'Sleeping comes after it: it helps.']
+  ],
+  CM4: [   /* GRAM.L04.18 can, may, must (grammar/g4-19): every car says why (a rule, able, not sure, allowed); never can for asking leave; after them the plain verb. */
+    ['It is the rule. Everyone _ wear a vest.', 'must', 'A rule: must.', 'may'],
+    ['Cody is strong. He _ lift the box.', 'can', 'He is able to: can.', 'must'],
+    ['We are not sure. It _ rain later.', 'may', 'Not sure, maybe: may.', 'must'],
+    ['Reb Shimon said yes. You _ ring the bell.', 'may', 'You are allowed to: may.', 'must'],
+    ['It is the rule. We _ stay off the rocks.', 'must', 'A rule: must.', 'may'],
+    ['Tzvi knows how to swim. He _ swim far.', 'can', 'He is able to: can.', 'must'],
+    ['We are not sure. The boat _ be late.', 'may', 'Not sure, maybe: may.', 'must'],
+    ['It is a rule. The lamp _ stay on all night.', 'must', 'A rule: must.', 'may'],
+    ['Nosson can _ the boat.', 'steer', 'After can: the plain verb, no -s.', 'steers'],
+    ['You must _ your vest.', 'wear', 'After must: the plain verb, no -s.', 'wears'],
+    ['It may _ tonight.', 'snow', 'After may: the plain verb, no -ed.', 'snowed'],
+    ['Cody can _ the knot.', 'tie', 'After can: the plain verb, no -ed.', 'tied'],
+    ['Avi is tall. He _ reach the shelf.', 'can', 'He is able to: can.', 'must'],
+    ['We are not sure. Zeidy _ come today.', 'may', 'Not sure, maybe: may.', 'must'],
+    ['It is the rule. Boys _ hold the rail.', 'must', 'A rule: must.', 'may'],
+    ['Reb Shimon said it is fine. You _ use the flashlight.', 'may', 'You are allowed to: may.', 'must'],
+    ['The boys must _ home by six.', 'be', 'After must: the plain verb: be.', 'are'],
+    ['Dovid can _ the bell.', 'ring', 'After can: the plain verb, no -s.', 'rings'],
+    ['We are not sure. The fog _ lift soon.', 'may', 'Not sure, maybe: may.', 'must'],
+    ['It is the rule. Every boat _ have a light.', 'must', 'A rule: must.', 'may']
+  ],
+  PR4: [   /* GRAM.L04.20 I or me, he or him (grammar/g4-21): before the verb I, he, we, they; after the verb or to, for, with: me, him, us, them; two names: cover one. No you, it, she, her. */
+    ['Cody and _ rowed the boat.', 'I', 'Cover Cody and: I rowed.', 'me'],
+    ['Reb Shimon thanked Cody and _.', 'me', 'Cover Cody and: thanked me.', 'I'],
+    ['_ waved from the shore.', 'They', 'Before the verb: They.', 'Them'],
+    ['The captain gave _ a map.', 'us', 'After gave: us.', 'we'],
+    ['Dovid and _ found a shell.', 'he', 'Cover Dovid and: he found.', 'him'],
+    ['The boys helped _.', 'him', 'After helped: him.', 'he'],
+    ['_ lit the lamp.', 'We', 'Before the verb: We.', 'Us'],
+    ['Reb Shimon called _ in.', 'them', 'After called: them.', 'they'],
+    ['Nosson and _ ran to the dock.', 'I', 'Cover Nosson and: I ran.', 'me'],
+    ['The gulls watched Tzvi and _.', 'me', 'Cover Tzvi and: watched me.', 'I'],
+    ['_ and Avi fished all day.', 'He', 'Cover and Avi: He fished.', 'Him'],
+    ['The waves rocked _.', 'us', 'After rocked: us.', 'we'],
+    ['The captain waved to _.', 'them', 'After to: them.', 'they'],
+    ['_ rang the fog bell.', 'We', 'Before the verb: We.', 'Us'],
+    ['Zeidy gave Mendy and _ a gift.', 'him', 'Cover Mendy and: gave him.', 'he'],
+    ['After the storm, _ went home.', 'we', 'Before went: we.', 'us'],
+    ['Reb Shimon found _ on the rocks.', 'him', 'After found: him.', 'he'],
+    ['Cody sat with _.', 'me', 'After with: me.', 'I'],
+    ['_ saw a green light.', 'They', 'Before the verb: They.', 'Them'],
+    ['The light saved Cody and _.', 'me', 'Cover Cody and: saved me.', 'I']
+  ],
   PO4: [   /* GRAM.L04.10 possessive nouns (grammar/g4-10): the owner count comes first (One cat: / Two cats:); one owner adds 's, many with s add an apostrophe, a plural with no s adds 's. */
     ['One cat: the _ tail is long.', "cat's", "One owner: add 's. The cat's tail.", "cats'"],
     ['One boy: the _ coat is wet.', "boy's", "One owner: add 's. The boy's coat.", "boys'"],
@@ -1315,7 +1425,12 @@ var SW_LEVELS = [
   {id: "PL4", ch: "q4", op: "plur4", skill: "GRAM.L04.08", name: "Spell the Plural"},
   {id: "PL9", ch: "q4", op: "pick", skill: "GRAM.L04.09", name: "Plurals and Groups"},
   {id: "PO4", ch: "q4", op: "pick", skill: "GRAM.L04.10", name: "Who Owns It?"},
-  {id: "AG4", ch: "q4", op: "pick", skill: "GRAM.L04.13", name: "The Crew Agrees"}
+  {id: "AG4", ch: "q4", op: "pick", skill: "GRAM.L04.13", name: "The Crew Agrees"},
+  {id: "HV4", ch: "q4", op: "find", skill: "GRAM.L04.14", name: "Helping Verbs"},
+  {id: "PG4", ch: "q4", op: "pick", skill: "GRAM.L04.15", name: "Going On Now"},
+  {id: "LV4", ch: "q4", op: "lnk", skill: "GRAM.L04.16", name: "Link or Help?"},
+  {id: "CM4", ch: "q4", op: "pick", skill: "GRAM.L04.18", name: "Can, May, Must"},
+  {id: "PR4", ch: "q4", op: "pick", skill: "GRAM.L04.20", name: "I or Me?"}
 ];
 var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Noun Line"},{id: "p1",name: "The Morning Line"},{id: "p2",name: "The Market Line"},{id: "p3",name: "The Freight Line"},{id: "p4",name: "The Junction"},{id: "p5",name: "The Clock Line"},{id: "q4",name: "The Night Express"}];
 (function () {
@@ -1325,14 +1440,14 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'], pos4: ['Noun', 'Verb', 'Describing', 'Adverb'],
     frag: ['Sentence', 'Fragment'], ask: ['Statement', 'Question'], cmd: ['Command', 'Exclamation'], part: ['Naming part', 'Telling part'],
     join: ['Naming parts', 'Telling parts'], ses: ['-s', '-es'], cap: ['Common noun', 'Proper noun'],
-    kind4: ['Statement', 'Question', 'Command', 'Exclamation'], cps: ['Compound subject', 'Compound predicate', 'Not compound'], cmps: ['Compound sentence', 'Not compound'], cxc: ['Compound', 'Complex'], plur4: ['-s', '-es', '-ies', '-ves'], run: ['Correct', 'Run-on'] };
+    kind4: ['Statement', 'Question', 'Command', 'Exclamation'], cps: ['Compound subject', 'Compound predicate', 'Not compound'], cmps: ['Compound sentence', 'Not compound'], cxc: ['Compound', 'Complex'], lnk: ['Linking verb', 'Helping verb'], plur4: ['-s', '-es', '-ies', '-ves'], run: ['Correct', 'Run-on'] };
   var PAIR = { agr: 1, form: 1, find: 1, pick: 1 };
   /* kid words on the levers (1.0 gate 2 review: "as the lesson says"; the 2.0 lessons say noun and action word) */
   var NAME = { Noun: 'Noun', Verb: 'Action word', Describing: 'Describing word' };
   var COL = { Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
     One: '#2f6fd0', Many: '#7a5ad0', 'One thing': '#2f6fd0', Group: '#2f9e57', 'What kind': '#2f9e57', How: '#d9891f', Idea: '#7a5ad0', Right: '#2f9e57', Mistake: '#b0413e', Adverb: '#d9891f',
     Sentence: '#2f9e57', Fragment: '#b0413e', Statement: '#2f6fd0', Question: '#7a5ad0', Command: '#e0662f', Exclamation: '#d9a21f', 'Naming part': '#2f6fd0', 'Telling part': '#e0662f',
-    'Naming parts': '#2f6fd0', 'Telling parts': '#e0662f', '-s': '#2f6fd0', '-es': '#7a5ad0', '-ies': '#2f9e57', '-ves': '#d9891f', Correct: '#2f9e57', 'Run-on': '#d0451b', 'Common noun': '#2f9e57', 'Proper noun': '#7a5ad0',
+    'Naming parts': '#2f6fd0', 'Telling parts': '#e0662f', '-s': '#2f6fd0', '-es': '#7a5ad0', '-ies': '#2f9e57', '-ves': '#d9891f', Correct: '#2f9e57', 'Run-on': '#d0451b', 'Linking verb': '#2f6fd0', 'Helping verb': '#d9891f', 'Common noun': '#2f9e57', 'Proper noun': '#7a5ad0',
     'Compound subject': '#2f6fd0', 'Compound predicate': '#e0662f', 'Not compound': '#8a8172', 'Compound sentence': '#7a5ad0', Compound: '#2f6fd0', Complex: '#2f9e57' };
   var PCOL = ['#2f6fd0', '#7a5ad0'];
   /* 1.0's reasons (src/GameSwitchUI.html on claude/work-game-G-E3-1), for the 1.0 items that carry no why of their own */
@@ -1373,7 +1488,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?', fix: 'The right past, or a mistake?', agr: 'Which word fits?', form: 'Which word fits?',
     find: 'Which word is the action?', pos4: 'What job does it do here?', frag: 'Is it a whole sentence?', ask: 'Does it tell or ask?', cmd: 'Command or exclamation?',
     part: 'Who or what? Or what they did?', join: 'Which parts do you join with and?', ses: 'More than one: add -s or -es?', cap: 'Common noun or proper noun?', pick: 'Which word fits?',
-    kind4: 'What kind of sentence is it?', cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?', run: 'Correct, or a run-on?' };
+    kind4: 'What kind of sentence is it?', cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?', run: 'Correct, or a run-on?', lnk: 'Does the yellow verb link or help?' };
   /* How to do it: 1.0's steps for its kinds; the 2.0 kinds in the lessons' words */
   var STEPS = {
     ppt: ['Read the sentence. Find the lit word.', 'Is it someone? Person. Somewhere you can go? Place.', 'Anything else you can see or hold? Thing.'],
@@ -1401,11 +1516,16 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     kind4: ['Read the words. The end mark is missing.', 'Does it tell? Statement. Does it ask? Question.', 'Does it tell you to do something? Command.', 'Does it show strong feeling, like What a ... or How ...: then it is an exclamation.'],
     cps: ['Find the verbs. Then ask who did them.', 'Two subjects that share one verb? Compound subject. One subject with two verbs? Compound predicate.', 'An and that joins two things, with one subject and one verb? Not compound.'],
     cmps: ['Read the whole car. The commas are left out.', 'Can you cut it into two sentences, each with its own subject and verb?', 'Yes? Compound sentence. No? Not compound.'],
+    lnk: ['Look right after the yellow verb.', 'An -ing verb comes next? It helps: were eating.', 'A word that names or tells about the subject? It links: the sea was calm.'],
     run: ['Read it all. Find each part that could stand alone.', 'Two sentences with no mark between, or only a comma? Run-on.', 'A period between them, or a comma with a joining word (and, but, or)? Correct.'],
     plur4: ['Look at the end of the lit word.', 'Ends in s, x, z, ch or sh? Add -es. A consonant and y? -ies. f or fe? Often -ves.', 'A vowel and y, and most other nouns: add -s.'],
     cxc: ['Read both parts.', 'Can each part stand alone? Compound.', 'Does one part start with a word like when, because, if or after, and not stand alone? Complex.']
   };
   var STEPS_LV = {
+    HV4: ['Find the action: the main verb.', 'The helper comes right before it: has, have, had, is, are, was, were, will, can.', 'Not is not a verb. Skip it.'],
+    PG4: ['Find when: right now, last night, tomorrow?', 'Now: am, is, are. Before: was, were. Later: will be.', 'Then match: one, more than one, or I.'],
+    CM4: ['Read why: a rule? able? not sure? allowed?', 'A rule: must. Able: can. Not sure or allowed: may.', 'After can, may, must: the plain verb.'],
+    PR4: ['Is it before the verb, or after it?', 'Before: I, he, we, they. After, or after to, for, with: me, him, us, them.', 'Two names? Cover one and say it alone.'],
     W17: ['Find will.', 'The action word right after will is plain.', 'No -s and no -ed: will bake.'],
     IS2: ['Find who or what.', 'One? is (now) or was (before).', 'More than one? are (now) or were (before).'],
     HH2: ['Find who has it.', 'One, like Abba or Hop? has. More than one, or I or you? have.', 'Before, like yesterday? had, for everyone.'],
@@ -1420,7 +1540,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     SS4: ['Find the verb first.', 'Ask: who or what did it? That is the complete subject.', 'Its main word is the simple subject, not a describing word.'],
     O12: ['Read the sentence. Does something belong to someone?', 'Yes? Add the owner\'s mark: Eli\'s hat.', 'Just more than one? No mark: two cakes.']
   };
-  var ASK_LV = { Y3: 'Which word is spelled right?', SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
+  var ASK_LV = { HV4: 'Which word is the helping verb?', Y3: 'Which word is spelled right?', SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
 
   var L = SW_LEVELS, C = SW_CHAPTERS, BY = {};
   L.forEach(function (l, n) { l.n = n; l.items = (OLD[l.id] || NEW[l.id]); l.count = l.items.length; l.kind = l.id.charAt(0) === 'J' && l.ch === 'p4' && l.op !== 'pos4' ? 'J' : l.op; BY[l.id] = l; });
