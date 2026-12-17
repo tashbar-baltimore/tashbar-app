@@ -150,6 +150,7 @@ alone and it tells him if he was right.
 - Privacy wording on the sign-in screen checked by whoever handles the school's notices.
 
 ## PRACTICE seat (better teaching inside practice), session_0131oV4UYCemUyTZ3KhyjLdw, branch `claude/kriyah-practice-hints`
+- **FOR PRACTICE (from PROOF, 2026-12-17 05:40): G1-G4 in the PROOF section** (Build the word and Catch show letters and nekudos not yet taught; 31 Build words not in printed-page form; Which picture? never opens for a course boy). Check: `node kriah-site/tests/play-garden.js`.
 - **Built 2026-12-16: memory pictures in "Fix it now" for beats and words.** A slip on a beat (בָּ) shows the letter's and the
   nekudah's memory pictures side by side, then "slide them together"; a slip on a word shows the picture of a letter or nekudah in it
   that is not solid yet (at most 2) above the word, with one more first step ("Show the picture and say its line together").
@@ -193,6 +194,7 @@ Kometz in הָיְתָה, לָיְלָה is written "haw-y'saw", "law-y'law" (Sh
 node kriah-site/tests/play-local.js [pictures folder]
 node kriah-site/tests/play-pegs.js   # peg teaching shows for a Veis/Chaf mix-up
 node kriah-site/tests/play-trace.js  # a finger along the road traces the letter; off the road does nothing
+node kriah-site/tests/play-garden.js # the Warm-up Garden never counts and shows only what was taught (PROOF)
 cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/rules.test.js"
 (the same for tests/storage.test.js and tests/play-cloud.js; needs firebase-tools, @firebase/rules-unit-testing and Java)
 ```
@@ -641,6 +643,36 @@ Also read and found right: pegs.js keyword for every letter (32) and nekudah; br
   (2) "point to" cards in lessons 38 and 41 show a Tzeirei as the look-alike before Tzeirei is taught (a look-alike not yet
   taught is how lesson 1 shows כּ beside בּ); (3) Tuf/Suf (lesson titles) vs Tov/Sov (spelled, answers): one name.
 - (done) NEXT (PROOF): when SPINE lands B7 (one ladder), add to sim-system: ranks = lands passed, the race never counts. Then a
+
+### PROOF, session_01RanvkpfaxAA9EMr9mQwXQt (took the seat 2026-12-17 05:08 UTC)
+- Baseline 05:10: `SIM_SWEEP=1 sim-system.js` and `play-system.js` pass on `claude/kriyah-system` (nothing new from SPINE since 04:35).
+- **New check `tests/play-garden.js`** (THE WARM-UP GARDEN under the one system; ~3 min; 1366 and 390): three boys (a new boy at
+  lesson 1, a boy placed at Kaf, a boy placed at the Nekudos Tower) open the garden and play Catch (both rounds: round 2 turns the
+  pair around), Build the word, Which picture? and the Listening game. Proves: the games never change his one record (`S.sys`),
+  his place in the course or his rank (PASSES); every letter and nekudah a game shows was taught before today (Catch: the letter
+  he catches; the one NOT to catch may be its untaught look-alike, as in a "point to" card); a "Not yet" speaks of what exists
+  and has a way back; one gold button at a time; no page errors. It FAILS today, on purpose (it must pass before the PR; GitHub
+  runs every play-*.js), with these findings:
+- **FOR PRACTICE: G1-G4 (the garden is still fed by the old brain.js record, not the one record):**
+  G1. **Build the word shows what he was never taught.** A new boy at lesson 1 (Alef, Beis, Kometz) gets כָּמֻ (Kaf, Mem,
+      Kubutz); a boy at the Nekudos Tower (only Kometz so far) gets שֵׁפַ סַגָ כֶּזֹ (Tzeirei, Pasach, Segol, Cholam).
+      `buildWords()` reads `K.status` of brain.js steps and, with nothing there and `checkupDone`, falls back to step 'two'.
+  G2. **Build the word uses 31 brain.js words that are not in printed-page form** (of 150 it can pick; check: the `printed()`
+      rule of check-items.js over brain.js BANK, steps in BUILD_STEPS): ending in a plain מ פ כ צ (פֻּמֻ שֵׁפַ כָּמֻ לֻכָ כֵּצִ),
+      ג ד with no dot at the start (גִטֶ דָק דֹץ דָס גְלִק גֹכֶדַב דָוִב גִיתִד דִישֹׁץ גֵילַס גִיזֵס דֹמָא דֻרָא גֻפֶה גַזָּם גַסֻּת
+      דַסִיעַ גֵבוּחַ גִטוּחַ גֹזוֹחַ), and a bare ך at the end (rebbe question: לְבֶך גֻגֻתָך טֵידֻך מֵירֶך אֱרֻך גִנִּך).
+      Suggested fix for G1+G2 together: Build's words = ITEMS' checked lists (`course-items.js`: the lessons before today, and
+      BANK items whose skills are all taught, `KriahCourse.can(w, knownAfter(at-1))`), 2-5 pieces; never brain.js BANK.
+  G3. **Catch round 2 asks a boy at Kaf to catch Chaf (כ), not yet taught** ("Catch every כ not ב"). The fallback pair ב/כ
+      (and his mix-up pairs) turn around every other round; turn around only when both letters were taught before today.
+  G4. **Which picture? never opens for a boy who came through placement or the course:** "Which picture? opens once Moshe has
+      met 3 letters. Do today's practice first." (`pegRound()` pool from the old record; "today's practice" is not a door any
+      more: it is "Today's lesson"). Pool = the letters taught before today (`knownAfter(at-1)`), and the Not yet line names the
+      lesson ("Opens after 3 letters.").
+  Listening game: no Hebrew shown, never counts: fine.
+- NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
+  no door left to it, every ONE-LADDER row has its home) and F4 (the Chumash land in sim-system: its lessons in order, Prince =
+  that land passed, every pasuk item spelled). Meanwhile: library unlocking by lesson (LIB), a check in play-garden style.
   sweep of every skill forgotten (not only 6), and a boy who fails a lesson's check twice (check2 must differ).
 
 ## LESSONS seat (PROMPT seat 2: every one of the 62 lessons, played and made right), session_0131oV4TkaGCTNVbnodi9xMp, 2026-12-17
@@ -673,3 +705,29 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
 - Build the word fixed in PR #1492 (one tile per beat piece; no impossible decoys).
 - Screens checked (CHECK.md round 2); Fix it now for one beat fixed in PR #1493.
 - NEXT: check each new piece other seats publish (FRONT's gate/world/course when it reaches main; LIB, CHUMASH, PRACTICE pull requests) the day it lands; meanwhile take the next open seat (LIB).
+
+## SHIP seat (one branch, green, the preview, the pull request), session_01RanvkkoBziCQdz4zX1Q893, 2026-12-17
+What it is for: one course, Alef to chumash, reaching the children: one branch that passes every test, the HoS's look, then one pull request.
+- Done 05:10: merged `origin/main` into `claude/kriyah-system` (CHECK round 1 #1491, chumash step 4 #1502, Which picture? #1500).
+  Conflicts in app.js: kept the one system (ranks = lands passed, rooms read the course); main's "Prince needs cword/pasuk" waits for
+  SPINE's Chumash land (5b). `claude/lucid-gates-yf8of1` had nothing new (fully inside the branch).
+- Done: the 4 failing screen tests follow the real screens now, same checks: play-catch and play-pegnek go courtyard -> Garden ->
+  plaque (`KK.garden(p, g)` in tests/kk.js), play-library goes courtyard Library door -> "Read a page", play-fixpeg opens Extra practice
+  from the grown-up page (`KK.adult`). Found and fixed (PRACTICE's screen, phone CSS only): Fix it now with a rule line pushed the gold
+  button below a 390x844 screen (site.css, `@media (max-width:520px)`); looked at the picture after.
+- GitHub already plays every `kriah-site/tests/play-*.js` on a pull request that changes kriah-site (test.yml, PRACTICE #1503), and
+  tests/run.js runs spine.test, check-items, check-library and sim-system (sweep). Nothing to add.
+- **The HoS preview** (artifact on SHIP's account): https://claude.ai/artifact/Y9WmvWQaSRvQmMbADpwpRa (slug fc3b990a-f6e5-4ee3-853c-f3c2fbd4ea4d,
+  version 1797485394-8fe0). Looked at in the real viewer: loads, pictures in, no errors. The note for the HoS (what changed, 5 things to
+  try, what waits): https://claude.ai/artifact/HXeTw1yuzUPHogNiEEh4u5 (slug 85d99eb0-2931-4911-8f83-8cda4eb45c28), copy in `docs/kriah/HOS-PREVIEW-NOTE.html`.
+  **How to update the preview (5 minutes):**
+  1. `git pull`; `node kriah-site/tools/site-art.js` (copies art into public/, never committed)
+  2. `node kriah-site/tools/preview-files.js <scratchpad>/preview > <scratchpad>/files.json` (a device-only copy + the files list)
+  3. artifacts `get_artifact` on the slug above for the live version; `publish_files` with slug, base_version, mode "replace", files = that JSON.
+     A session on another account cannot republish SHIP's artifact: make a new one the same way and write its link here.
+  4. Update the note's "Still waiting" (edit_version on the note) and write the new version here.
+- Checks run here, all pass: every play-*.js (except play-cloud), spine.test, check-items, check-library, `SIM_SWEEP=1` sim-system.
+- **NEXT (SHIP):** wait for the HoS's look (HOS QUESTION below); meanwhile merge origin/main every few hours and after each seat's big
+  step, re-run the checks, update the preview. When he says yes: open the one PR `claude/kriyah-system` -> main (pictures, what was
+  checked, "For the rebbe to check" from the rebbe list in PROMPT section 4 and every seat's notes), then play the live site.
+- HOS QUESTION: please open the preview and the note (links above) and say "yes" or what to change; the PR waits only on that.
