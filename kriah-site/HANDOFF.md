@@ -1162,6 +1162,9 @@ TAKEN OVER 2026-12-17 17:42 UTC by session_01NmKrTkgs9m7smg2gJqerBL (quiet since
   tap circles 54 px, the small lines 30 px, the Hebrew 161 px, card bottom on the stand. play-room, play-course pass.
 - DONE: lit and unlit lights could not be told apart on the bright painted wall (site.css): an unlit one is now dim iron, a lit one glows. Looked at 390 and 1366.
 - DONE (PROOF a22fa0e): fit() now lets the picture give way first, then the big Hebrew, never below 36 px for a line, 56 for a word, 80 for a letter; zoom only after that. play-room passes; lesson 0 meet card unchanged.
+- FOUND + FIXED (play-lessons L9 'Meet Tes' failed at 1366 every run, also before my fit() change): after a right answer the read card gains
+  its word picture and meaning (וָו, "a hook"), grows upward from the painted stand and went 113 px off the top: it was never fitted again.
+  Now quest.js fits it after the reveal, and the word picture (`.qwpic`) gives way first. play-lessons 0-10 (the whole Letter Fortress) pass at 1366 and 390.
   play-room now checks the glide for every room with a `secret` in rooms.json (fails without look()). A whole lesson in a finished land's room with its secret is still untested (FOR PROOF).
 - play-room: new check, a boy with every lesson done sees the last room (chumash) in GLORY, every light on (fails without 9b6bc25's landDone fix). Passes at both sizes.
 NEXT (exact):
