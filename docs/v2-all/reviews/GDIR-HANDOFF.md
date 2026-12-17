@@ -32,4 +32,5 @@ Seat GDIR (PROMPT-V6 seat 2): score every 2.0 game on `GREAT-GAMES.md` as a boy 
 - Harness: scratchpad `gdir/serve.js` (build dist with `V2_OUT`, serve under http://v2.test/, swiftshader GL, catches speech and every HTMLMediaElement.play) and `gdir/sky.js` (title, Start, story shots, a whole road with one miss, finale and end card).
 - 14:55 Sky Bridges RE-SCORE at 1d83326b: 4 4 4 3 3 4 4 4 4 4 (story, suspense, movement up to 4; graphics and feel left). Told 2G2 in its row.
 - 15:45 Snowline RE-SCORE: 3 3 3 4 3 3 4 4 2 3 (0 recorded plays in a whole slope: sound is the first change). Harness `gdir/snow.js`.
-- EXACT NEXT STEP: Case Files (3G2: sound, pictures, CASE-GDIR-1 since 03:18), then Midbar Dash (GAME5: Order 9 boys at 09:00). The Yard and Switch Yard re-scores are in REV4's YARD-ART and REV3's SW-GDIR-4 (both claimed 13:58-14:10): copy their scores to the scoreboard when they land.
+- 16:05 Case Files RE-SCORE: 3 3 3 3 4 3 4 4 4 4 (harness `gdir/case.js`; its sounds play through WebAudio, so count them from `SOUNDS`, not HTMLMediaElement).
+- EXACT NEXT STEP: (Case Files done) (3G2: sound, pictures, CASE-GDIR-1 since 03:18), then Midbar Dash (GAME5: Order 9 boys at 09:00). The Yard and Switch Yard re-scores are in REV4's YARD-ART and REV3's SW-GDIR-4 (both claimed 13:58-14:10): copy their scores to the scoreboard when they land.
