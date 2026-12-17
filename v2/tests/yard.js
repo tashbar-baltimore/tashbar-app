@@ -137,6 +137,28 @@ module.exports = async function (browser) {
       else out.oks.push('Yard trades: 99 + 1 = 100 and 100 − 1 = 99 with the block buttons (trades chain)');
     } catch (e) { out.fails.push('Yard trades: ' + String(e).slice(0, 200)); }
     await ctx.close(); }
+  /* 4b. K3 make ten cannot be won without counting on (YARD-K review, MISTAKES 67): no beam buttons, and his k blocks cannot come off */
+  { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    try {
+      await pg.goto('http://v2.test/games/yard/index.html?lv=K3'); await pg.waitForFunction(() => window.__yard && window.__yard.state().armed, null, { timeout: 90000 });
+      const it = await pg.evaluate(() => window.__yard.state().cur), k = Number(it.d[0]);
+      const beams = await pg.$$('.yd-pm[data-k="t"]');
+      for (let c = 0; c < k + 1; c++) { const b = await pg.$('.yd-pm[data-k="o"][data-d="-1"]'); if (b) await b.click(); }
+      const after = await pg.evaluate(() => { const i = window.__yard.inp(); return i.t * 10 + i.o; });
+      await pg.click('.yd-pm[data-k="o"][data-d="1"]');
+      const one = await pg.evaluate(() => { const i = window.__yard.inp(); return i.t * 10 + i.o; });
+      if (beams.length) out.fails.push('Yard K3: a beam button is on the panel (the beam swap wins without counting on)');
+      else if (after !== k) out.fails.push('Yard K3: his ' + k + ' blocks could be taken off (load ' + after + ')');
+      else if (one !== k + 1) out.fails.push('Yard K3: one block on gave ' + one + ', want ' + (k + 1));
+      else if (errs.length) out.fails.push('Yard K3: page errors: ' + errs.slice(0, 2).join(' | '));
+      else out.oks.push('Yard K3 at 390: no beam buttons, his ' + k + ' blocks stay; only blocks on make the beam');
+    } catch (e) { out.fails.push('Yard K3: ' + String(e).slice(0, 200)); }
+    await ctx.close(); }
   await taps('J3', 3); await taps('E2', 2); await taps('C1', 3); await taps('E1', 3); await taps('J4', 3); await taps('A4', 3); await taps('A1', 4); await taps('A5', 2); await taps('A3', 2); await taps('A2', 2); await taps('A6', 3);
   await taps('K3', 3); await taps('K4', 3); await taps('K2', 2);   /* The Tiny Yard (YARD-K) */
   await play(1366, 768, 'B1', 30, [2, 9]);

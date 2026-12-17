@@ -128,3 +128,12 @@ body.st{background:#f0dcc0;overflow:hidden;height:100vh}
 .yd-pname b,.yd-pname small{color:inherit}
 /* YARD-R15: the label over a spoken order is never cut by the Listen! box */
 .yd-qt small{position:relative;z-index:1;margin-bottom:3px}.tly-ear{display:inline-block;line-height:1.15}
+
+/* GAME-E5 (RULES 17): the title painting and Reb Avraham beside every line he says (mirrored: his square reads like a 7 otherwise) */
+.yd-titlepic{display:block;width:100%;max-height:150px;object-fit:cover;border-radius:18px;margin:0 0 12px}
+.yd-say{display:flex;gap:10px;align-items:flex-end;text-align:left}
+.yd-say .yd-bubble{flex:1}
+.yd-bubble small{display:block;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#9a5a1c}
+.yd-guide{width:78px;height:auto;flex:none;transform:scaleX(-1)}
+@media (max-width:600px){.yd-titlepic{max-height:110px}.yd-guide{width:52px}.yd-title{padding:16px 14px 20px}.yd-title .yd-pieces{gap:4px}.yd-title .yd-pieces figure{flex:1 1 0;min-width:0}.yd-title .yd-pieces svg{max-width:100%}.yd-title .yd-pieces figcaption{font-size:15px}}
+@media (max-height:800px) and (min-width:601px){.yd-title{padding-top:16px}.yd-title h1{font-size:54px}.yd-title .yd-pieces{margin:8px 0}}

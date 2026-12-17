@@ -7,6 +7,7 @@
    Pictures named here (so v2/build.js copies them): /pics/game-tex-cobble.webp /pics/game-tex-goldstone.webp /pics/game-tex-sandstone.webp
    /pics/game-tex-planks.webp /pics/game-tex-meadow.webp /pics/game-tex-rope.webp /pics/game-tex-gravel.webp /pics/game-tex-granite.webp
    /pics/game-tex-bark.webp /pics/game-tex-brass.webp
+   /pics/game-tex-dressed-stone.webp /pics/game-e5-reb-avraham.webp /pics/game-e5-workers.webp /pics/game-e5-family.webp /pics/game-e5-mule.webp /pics/game-far-goldencity-1.webp /pics/game-e5-title.webp
    /models/game-pine-2.glb /models/game-peak-2.glb /models/game-boy.glb /models/game-guide.glb /models/game-lantern-2.glb */
 if (document.fonts && document.fonts.load) document.fonts.load('900 40px Andika');   /* rule 13 (FIX2): the words on the boards use Andika, the round a and g; load its bold face before the first board */
 import * as THREE from '../../lib/three.module.min.js';
@@ -24,6 +25,9 @@ export async function createYard(canvas) {
   const TL = new THREE.TextureLoader(), maxA = renderer.capabilities.getMaxAnisotropy();
   function tex(name, rx, ry) { const t = TL.load('/pics/game-tex-' + name + '.webp'); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, maxA); t.repeat.set(rx || 1, ry || rx || 1); return t; }
   const mat = (name, rx, ry, o) => new THREE.MeshStandardMaterial(Object.assign({ map: tex(name, rx, ry), roughness: 0.88, metalness: 0 }, o || {}));
+  /* a painted cut-out from art/ (GAME-E5): stands on its feet, always faces him; mirror: the picture turned left-right */
+  function paint(file, h, aspect, mirror) { const t = TL.load('/pics/' + file + '.webp'); t.colorSpace = THREE.SRGBColorSpace; if (mirror) { t.wrapS = THREE.RepeatWrapping; t.repeat.x = -1; t.offset.x = 1; }
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.08 })); sp.center.set(0.5, 0); sp.scale.set(h * aspect, h, 1); return sp; }
   function box(w, h, d, m, cast) { const x = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); x.castShadow = cast !== false; x.receiveShadow = true; return x; }
 
   /* ---------- sky and light: late golden afternoon ---------- */
@@ -59,6 +63,12 @@ export async function createYard(canvas) {
   for (let i = -24; i <= 24; i++) { const c = box(1.2, 1.2, 2.6, gold, false); c.position.set(i * 2.3, 7.6, 0); city.add(c); }
   const dome = new THREE.Mesh(new THREE.SphereGeometry(7, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat('goldstone', 3)); dome.position.set(-20, 12, -14); city.add(dome);
   const cityHouses = rnd(3); for (let i = 0; i < 26; i++) { const w = 4 + cityHouses() * 6, h = 4 + cityHouses() * 8, b = box(w, h, 5, goldT, false); b.position.set(-55 + cityHouses() * 110, h / 2, -6 - cityHouses() * 22); city.add(b); }
+  /* RULES 17: the painted Golden City (GAME-E5, far layer) in place of the boxes; the right half (-2) waits on a HoS answer, so -1 is shown twice, the second turned left-right */
+  { city.children.forEach(c => { c.visible = false; });
+    const ct = TL.load('/pics/game-far-goldencity-1.webp'); ct.colorSpace = THREE.SRGBColorSpace;
+    const ct2 = ct.clone(); ct2.wrapS = THREE.RepeatWrapping; ct2.repeat.x = -1; ct2.offset.x = 1; ct2.needsUpdate = true;
+    [[ct, -57], [ct2, 57]].forEach(([t, x]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(116, 116 * 208 / 1024), new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.05, depthWrite: false, fog: false }));
+      m.position.set(x, 116 * 208 / 1024 / 2 - 4, 0); city.add(m); }); }
 
   /* ---------- the shared models ---------- */
   const gl = new GLTFLoader();
@@ -70,7 +80,11 @@ export async function createYard(canvas) {
   for (let i = 0; i < 9; i++) { const a = -1.1 + i * 0.28, d = 330 + r() * 80; const pk = place(peakS, Math.sin(a) * d, -10, -Math.cos(a) * d, 9 + r() * 7, r() * 6); if (pk) pk.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.color.lerp(new THREE.Color(0xf0d8c0), 0.45); m.castShadow = false; } }); }
 
   /* the boy (his yard) by the wagon, the site foreman by the gate who calls the orders */
-  const boy = place(boyS, -1.4, 0, -1.7, 1.0, 0.25), foreman = place(guideS, 4.6, 0, -6.5, 1.05, -0.5);
+  const boy = place(boyS, -1.4, 0, -1.7, 1.0, 0.25), foreman = new THREE.Group();
+  foreman.position.set(4.6, 0, -6.5); foreman.add(paint('game-e5-reb-avraham', 2.05, 771 / 1429, true)); scene.add(foreman);   /* Reb Avraham, the master builder (GAME-E5), was a model from boxes */
+  const workers = paint('game-e5-workers', 1.95, 1100 / 1194); workers.position.set(-3.6, 0, -7.0); scene.add(workers);
+  const family = paint('game-e5-family', 1.9, 1036 / 1398); family.position.set(2.6, 0, -11.4); scene.add(family);   /* the family the new quarter is for, waiting beyond the gate */
+  const mule = paint('game-e5-mule', 1.55, 997 / 921, true); mule.position.set(-11.5, 0, -1.2); scene.add(mule);
   const parts = o => { const p = {}; if (o) o.traverse(m => { if (m.name) p[m.name] = m; }); return p; };
   const boyP = parts(boy), foreP = parts(foreman);
 
@@ -85,7 +99,7 @@ export async function createYard(canvas) {
       g.position.set(x, 0, z); g.scale.y = 0.001; g.visible = false; scene.add(g); quarter.push({ g, on: false, s: 0, x, z }); }); }
   function quarterTo(n) { quarter.forEach((q, i) => { const was = q.on; q.on = i < n; if (q.on) { q.g.visible = true; if (!was) dust(q.x, 0.3, q.z, 40); } }); }
   const gateG = new THREE.Group(); gateG.position.set(0, 0, -9); scene.add(gateG);
-  const stoneM = mat('goldstone', 1, 1), stoneTop = new THREE.MeshStandardMaterial({ map: tex('goldstone', 1), color: 0xffe9a8, roughness: 0.6, metalness: 0.15, emissive: 0x332200 });
+  const stoneM = mat('dressed-stone', 1, 1), stoneTop = new THREE.MeshStandardMaterial({ map: tex('goldstone', 1), color: 0xffe9a8, roughness: 0.6, metalness: 0.15, emissive: 0x332200 });
   const footing = box(9, 0.4, 2.6, mat('sandstone', 4, 1)); footing.position.y = 0.2; gateG.add(footing);
   const COURSES = 9, SW = 1.5, SH = 0.62;
   const slots = [];   /* 20 stones: 9 courses x 2 piers, then the 2 lintel halves */
@@ -247,7 +261,7 @@ export async function createYard(canvas) {
     const L = makeLoad(n || 0, mark, want), s = scale || w.scale || 1; w.scale = s; L.scale.setScalar(s); const room = w.g.userData.len - 0.5; if (L.userData.w * s > room) L.scale.x = room / L.userData.w; cg.add(L); w.load = L;
     L.userData.tags.forEach(t => t.scale.set(t.userData.base[0] / L.scale.x, t.userData.base[1] / L.scale.y, 1));
   }
-  function relabel(i, text, hot) { const w = wagons[i]; if (!w || !w.board) return; const sc = w.board.scale.clone(), y = w.board.position.y; w.g.remove(w.board); w.board = board(text, hot); w.board.scale.copy(sc); w.board.position.set(0, y, 0); w.g.add(w.board); }
+  function relabel(i, text, hot) { const w = wagons[i]; if (!w || !w.board) return; const sc = w.board.scale.clone(), at = w.board.position.clone(); w.g.remove(w.board); w.board = board(text, hot); w.board.scale.copy(sc); w.board.position.copy(at);   /* YARD-K review: keep the sign where it hung (it was moved onto the load) */ w.g.add(w.board); }
 
   /* ---------- particles: dust and gold sparkle ---------- */
   function dotTex(rgb) { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); const g = x.createRadialGradient(16, 16, 0, 16, 16, 15); g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); }
@@ -334,7 +348,8 @@ export async function createYard(canvas) {
     if (find && !find.ok && find.t > 1.2) { for (let k = 0; k < 40; k++) { proj.set(find.x, 0.2, find.z); proj.project(camera);   /* keep it where he can see it: on screen, above the panel, clear of the order card */
         if (Math.abs(proj.x) < 0.8 && proj.y > -0.3 && proj.y < 0.35) break; find.x = -6 + Math.random() * 12; find.z = -3 + Math.random() * 6; } find.ok = true; }
     if (find) { find.t += dt; if (Math.random() < dt * 14) emit(GL, find.x, 0.15, find.z, 4, 0.5, 2.2); }   /* the lost tool glints */
-    if (foreman) { foreman.rotation.y += ((talk > 0 ? -0.9 : -0.5 + Math.sin(t * 0.4) * 0.25) - foreman.rotation.y) * Math.min(1, dt * 3); foreman.position.y = Math.abs(Math.sin(t * 1.2)) * 0.015; }   /* he looks about, turns to the wagon when he calls an order */
+    workers.position.y = Math.abs(Math.sin(t * 1.6)) * 0.04; family.position.y = Math.abs(Math.sin(t * 0.9 + 1)) * 0.03; mule.scale.y = 1.55 * (1 + Math.sin(t * 1.1) * 0.012);   /* the painted people breathe and shift (GREAT-GAMES 3) */
+    if (foreman) { foreman.scale.setScalar(talk > 0 ? 1 + Math.abs(Math.sin(t * 5)) * 0.03 : 1); foreman.rotation.y += ((talk > 0 ? -0.9 : -0.5 + Math.sin(t * 0.4) * 0.25) - foreman.rotation.y) * Math.min(1, dt * 3); foreman.position.y = Math.abs(Math.sin(t * 1.2)) * 0.015; }   /* he looks about, turns to the wagon when he calls an order */
     if (boy && cheer <= 0) boy.rotation.y = 0.25 + Math.sin(t * 0.5) * 0.18;
     /* a miss: the boy scratches his head, the foreman shakes his (GREAT-GAMES 6: a little funny, never shaming) */
     if (oops > 0) { oops = Math.max(0, oops - raw); const o = Math.min(1, oops * 2);

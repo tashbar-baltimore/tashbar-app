@@ -59,14 +59,14 @@ const $ = s => document.querySelector(s), ui = $('#ui');
 let W = null, R = null, cur = null, armed = false, seq = 0, inp = null, afterMiss = null;
 S.mount({ grower: { label: 'Gate stones', slots: RUN }, key: 'yard' });
 function go(label, id, dis) { return '<button class="st-go" id="' + (id || 'go') + '"' + (dis ? ' disabled' : '') + '>' + esc(label) + '</button>'; }
-function bubble(lines) { return '<div class="yd-bubble">' + lines.map(l => '<p>' + esc(l) + '</p>').join('') + '</div>'; }
+function bubble(lines) { return '<div class="yd-say"><img class="yd-guide" src="/pics/game-e5-reb-avraham.webp" alt="Reb Avraham, the master builder"><div class="yd-bubble"><small>Reb Avraham</small>' + lines.map(l => '<p>' + esc(l) + '</p>').join('') + '</div></div>'; }   /* the guide who speaks (GAME-E5): his painting beside every line he says */
 
 /* ---------- 1. the opening ---------- */
 function title() {
   W.shot('title'); W.clearWagons(); W.gateTo(Math.min(18, P.loads)); W.upgrades(gear());
   const first = !P.seen;
-  const lines = first ? ['Families are moving into the new quarter before Pesach.', 'Every house needs stone. The yard is yours: load each order just right.'] : ['Welcome back to your yard!', 'The sites are waiting for their loads.'];
-  ui.innerHTML = '<div class="yd-title"><h1>The Builders’ Yard</h1><p class="yd-sub">Build every load just right.</p>' + bubble(lines) +
+  const lines = first ? ['I am Reb Avraham, the master builder.', 'Families are moving into the new quarter before Pesach.', 'Every house needs stone. The yard is yours: load each order just right.'] : ['Welcome back to your yard!', 'The sites are waiting for their loads.'];
+  ui.innerHTML = '<div class="yd-title"><img class="yd-titlepic" src="/pics/game-e5-title.webp" alt="A stone yard at golden hour: a timber crane lifts a slab over wagons of stone"><h1>The Builders’ Yard</h1><p class="yd-sub">Build every load just right.</p>' + bubble(lines) +
     '<div class="yd-pieces">' + [[1, 0, 0, 'a slab = 100'], [0, 1, 0, 'a beam = 10'], [0, 0, 1, 'a block = 1']].map(x => '<figure>' + pic(x[0], x[1], x[2]) + '<figcaption>' + x[3] + '</figcaption></figure>').join('') + '</div>' + go(first ? 'Start' : 'To the plan') + '</div>';
   S.speak(lines.join(' '));
   $('#go').onclick = () => { P.seen = true; save(); first ? start(nextLevel().id) : plan(); };
@@ -127,7 +127,7 @@ function start(id, race) {
   const run = R; setTimeout(() => { if (R === run) next(); }, 3200);
 }
 const RUSH_MS = 25000;   /* a rush order: beat the bell (25 seconds) for a gold stone; late is still right */
-function hud() { $('#hud').innerHTML = S.hud(); S.wire(); }
+function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud(); S.wire(); }   /* a late timer (after a miss or a load) may come when the run's screen is already gone */
 
 function next() {
   afterMiss = null; if (!R || !$('#why')) return;
@@ -173,7 +173,7 @@ function panel(it) {
   if (op === 'jump' || op === 'hop') { const g = dig(it.d[0]); inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = Number(it.d[0]); }
   if (op === 'part') { const g = dig(it.d[0]); g[it.d[1]] = 0; inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = inp.known = g[0] * 100 + g[1] * 10 + g[2]; }
   if (op === 'build' || op === 'place' || op === 'join' || op === 'jump' || op === 'hop' || op === 'part') {
-    p.innerHTML = '<div class="yd-pegs">' + [['Slabs', 'hundreds', 'h'], ['Beams', 'tens', 't'], ['Blocks', 'ones', 'o']].filter(r => !(SMALL(it.lv) && r[2] === 'h')).map(r =>
+    p.innerHTML = '<div class="yd-pegs">' + [['Slabs', 'hundreds', 'h'], ['Beams', 'tens', 't'], ['Blocks', 'ones', 'o']].filter(r => !(SMALL(it.lv) && r[2] === 'h') && !(it.lv === 'K3' && r[2] === 't'))   /* K3 (YARD-K review): no beam row: the beam comes only from ten blocks */.map(r =>
       '<div class="yd-peg yd-k' + r[2] + '" data-k="' + r[2] + '"><button class="yd-pname" data-k="' + r[2] + '" aria-label="' + r[0] + ': ' + VALSAY[r[2]] + ' each"><i class="yd-ico yd-' + r[2] + '"></i><small>' + r[0].toLowerCase().slice(0, -1) + '</small><b>' + VALN[r[2]] + '</b></button><button class="yd-pm" data-k="' + r[2] + '" data-d="-1" aria-label="One less ' + r[0] + '">−</button><span class="yd-tally" id="tal-' + r[2] + '"></span><button class="yd-pm" data-k="' + r[2] + '" data-d="1" aria-label="One more ' + r[0] + '">+</button></div>').join('') + '</div>' + go('Send the load', 'send', true);
     p.querySelectorAll('.yd-pm').forEach(b => b.onclick = () => { if (armed) change(b.dataset.k, +b.dataset.d); });
     p.querySelectorAll('.yd-pname').forEach(b => b.onclick = () => S.speak(VALSAY[b.dataset.k]));   /* tap the piece's name: it says its value */
@@ -209,7 +209,9 @@ function panel(it) {
 /* one piece on or off the wagon. Past 9 or below 0 the pieces trade, in front of him: that trade is the skill */
 const VALN = { h: '100', t: '10', o: '1' }, VALSAY = { h: 'one hundred', t: 'ten', o: 'one' };
 const UP = { o: 't', t: 'h' }, DOWN = { t: 'o', h: 't' }, NAME = { h: 'slab', t: 'beam', o: 'block' };
-function change(k, d) {   /* trades chain like real pieces: 99 + 1 (ten blocks make a beam, then ten beams make a slab), 100 - 1 (a slab breaks, then a beam) (YARD-2) */
+function change(k, d) {
+  if (cur && cur.lv === 'K3' && (k !== 'o' || (d < 0 && inp.t * 10 + inp.o <= inp.start))) return;   /* make ten (YARD-K review, MISTAKES 67): his k blocks stay; he only puts blocks on until ten trade into a beam */
+  /* trades chain like real pieces: 99 + 1 (ten blocks make a beam, then ten beams make a slab), 100 - 1 (a slab breaks, then a beam) (YARD-2) */
   if (d > 0 && inp[k] === 9) {
     const chain = []; let j = k; while (j && inp[j] === 9) { chain.push(j); j = UP[j]; }
     if (!j || (SMALL(cur && cur.lv) && j === 'h')) return;
@@ -226,7 +228,7 @@ function change(k, d) {   /* trades chain like real pieces: 99 + 1 (ten blocks m
 function tradeSay(t) { S.speak(t); const c = $('#trade'); if (c) { c.textContent = t; c.hidden = false; clearTimeout(c._t); c._t = setTimeout(() => { c.hidden = true; }, 2200); } }
 function tally() {
   ['h', 't', 'o'].forEach(k => { const n = inp[k], el = $('#tal-' + k); if (el) el.innerHTML = n ? ('<i class="yd-ico yd-' + k + '"></i>').repeat(n) : '<em>none</em>'; });
-  const n = inp.h * 100 + inp.t * 10 + inp.o; W.setLoad(0, n); if (inp.op === 'hop') W.relabel(0, String(n));   /* J4: his sign shows the load he has now (YARD-1-FIX) */ const s = $('#send'); if (s) s.disabled = inp.start !== undefined ? n === inp.start && inp.op !== 'part' : !n;   /* E2: a missing part can be 0 (101 = 100 + ? + 1): he sends the load as it is */
+  const n = inp.h * 100 + inp.t * 10 + inp.o; W.setLoad(0, n); if (inp.op === 'hop' || (cur && /^K/.test(cur.lv) && inp.start !== undefined)) W.relabel(0, String(n));   /* Level K (YARD-K review): the sign says what is on the wagon now */   /* J4: his sign shows the load he has now (YARD-1-FIX) */ const s = $('#send'); if (s) s.disabled = inp.start !== undefined ? n === inp.start && inp.op !== 'part' : !n;   /* E2: a missing part can be 0 (101 = 100 + ? + 1): he sends the load as it is */
 }
 function pileAt(i) { inp.at = i; document.querySelectorAll('.yd-pile').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); }
 function key(k) {
