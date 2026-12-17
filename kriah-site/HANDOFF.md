@@ -945,6 +945,7 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
   (Right / Not yet; the old STUCK is gone); the rebbe's button for a boy whose checkup is saved is Today's lesson. **play-cloud: all 29 pass.**
   How to run it: `npm install firebase-tools@13 @firebase/rules-unit-testing firebase` in a scratch folder, then from kriah-site:
   `NODE_PATH=<scratch>/node_modules:$(npm root -g) <scratch>/node_modules/.bin/firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/play-cloud.js"`.
+  Also on the emulators: rules.test.js + storage.test.js (privacy rules): all 80 pass.
   FOR SPINE: the record shape is yours; keep it, store.js handles it. FOR ROOMS-STAGE/SPINE: the microphone line in quest.js play() is SHIP's.
 - **REVIEW by SHIP (session_01NmKrTiZhkALHxQr35M1Gjr, 19:10 UTC), not written by me:**
   (a) VOICE 76b6901 (today's new letters in Hebrew on the gold door): printed the door's Hebrew for all 67 lessons from app.js's own
