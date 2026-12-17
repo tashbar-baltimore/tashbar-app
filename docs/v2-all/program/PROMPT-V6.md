@@ -52,6 +52,8 @@ When you take a seat:
 
 Never redo what is done; never re-decide what was decided. If two of you land on one seat, the later one takes the next seat in the list.
 
+**Every seat (HoS 2026-12-17):** read your row in `khaver-core/sources/canva.md`, "Use it now" (what Mrs. Khaver's Canva gives your seat: Torah Math word problems, her grammar order, the Rabbit Rule, the engineering stations, the detective stories). Use it in your next step; do not restart.
+
 **Take the first open seat in this order:**
 
 1. **2L: traditional math (RULES 18), then the missing math.**

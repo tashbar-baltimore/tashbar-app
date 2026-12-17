@@ -8,6 +8,34 @@ Mrs. Khaver's Canva account was read on 2026-12-17. The account holds about 1,00
 
 Each section lists what she made or chose, then **2.0:** what a builder does with it. A builder who needs the page itself writes "HOS QUESTION: Canva design <id>" and keeps working.
 
+## HoS decisions on this file (2026-12-17)
+- **Use anything in her Canva account** for 2.0: her pages, her workbooks, her pictures. (Still keep other publishers' pages and anything with real students' names out of this public repository.)
+- **Not so strict.** Her content guidelines (section 1) are the direction, not a hard gate. A builder uses judgment.
+- **Kodesh is later.** Section 11 waits; the work now is the core general skills.
+- **Talking animals:** prefer talking people. An animal may be a normal game character; just not many of them, and no fuss about it.
+
+## Use it now: what each seat of PROMPT-V6 takes from here
+Only the core general skills on the board today. Each line names the design to read; read it with the Canva connector (`read-design`) if you need the page.
+
+| Seat | Take from Canva | Design(s) |
+|---|---|---|
+| **2L, 2L2 math (RULES 18)** | Word problems from Torah Math (ages of the Avos, the parim of Sukkos, shaah zmanis, Yocheved 210-80): plain, traditional, show-your-work; use them as the frum-life word problems in Levels 3-6 | DAG4Wz_EX5o, DAFIBPnvBEQ |
+| 2L | Subtraction with regrouping: her "Ones House / Tens House" words as the I-do script | DAGS0XcNXTQ |
+| 2L, 2L2 | Long division: Divide, Multiply, Subtract, Bring down, Repeat; check by multiplying | DAG1-D8y7lk, DAG1-CNnodo |
+| **2L0 K-1 math** | Time: o'clock, then half past; read the clock, write the digital time; clock bingo as the game | DAG428Ubfec, DAG4286A8qk, DAG42-Rz2p4 |
+| 2L0 | Skip-count path by 2s (times-table readiness); her K sheets for the rung list only | DAF0ol39ZMA, DAG7ErYXZKs |
+| **3L, 3L2, 3L3, 3L4 grammar** | Her Gr 3-4 order (capitals and end marks; to/too/two; nouns; see/sea, here/hear; proper nouns; where/wear/were; proofread a paragraph; friendly letter; adjectives; singular then plural possessives; contractions; proofreading marks; prepositional phrases). Her sentences carry the parsha and the season. | DAFMmknH_nw |
+| grammar | Homophone review that grows lesson by lesson (where/were/wear, to/too/two, see/sea, write/right, here/hear, week/weak, for/four, one/won, not/knot) as the mixed review | DAFpCY5WR_s |
+| grammar | Expanding sentences (who, what, where, when, why); adjectives: "the bicycle, the new bicycle, the new, silver bicycle" | DAGWMFiw5Xw, DAFMmknH_nw |
+| **1L spelling** | Rabbit Rule (2 syllables, short first vowel, one consonant sound between: double it); syllables first ("a beat in a word"); ee/ea chosen in frum sentences; long-a spellings sort | DAF1XCNnhRM, DAHJXFXEKOI, DAGfTzmRNIA, DAF4Oo8XsE0 |
+| **3G2 Case Files** (capitals, punctuation, usage) | Her proofreading paragraphs: about 25 mistakes, "I found __ / 25", circle then fix. And her detective stories, where the clue is frum knowledge (rain on Chol Hamoed, so nobody ate in the sukkah): a ready story for the game | DAHKBwCJ-pQ, DAFpFsEFbg8 |
+| **2G Builders' Yard** | Her 12 engineering stations (load-bearing walls, floor on joists, roof truss: triangle beats square, arch, cantilever, foundation on sand, crane with a pulley): story, suspense and a big final build; things that hold or fall | DAHQ2rZBk_k |
+| **2G2 Sky Bridges** (facts) | Speed Test parts one and two: a timed round in two parts | DAF2BNdbWC4 |
+| **Every game** (story, people who react) | People, not animals, as the main characters; frum names and places from her maps workbook (the wedding hall, the hospital visit, the train to a chasuna) | DAHMCERG6jI |
+| **REV3-5, every builder** | Her test-taking card for check rounds (read, read again, cross out what is surely wrong, then choose); and her own draft had a wrong answer set (312 / 6): work every answer | DAHBgC0pQI0 |
+
+**Next, once the seats above are done (not now):** reading units in the *Reaching Higher* shape (section 4); the writing ladder and her prompt bank (section 7); the maps ladder (section 10); science from the Animals workbook (section 9). Kodesh last.
+
 ---
 
 ## 1. The content code (binding on every 2.0 text, picture and task)
@@ -408,8 +436,7 @@ Other pieces from it:
 - Certificates of achievement. One set holds real students' names, so it is not copied here (DAFmdjkKQik). **2.0 idea:** an end-of-unit certificate "for growth" from the teacher.
 - Copyrighted scans: *The Spanish Treasure*, *Journal of Yonah*, Miss Giraffe, education.com, k5learning, and the Scholastic map pages. Ideas only.
 
-## 13. Open questions for the HoS
-
-- HOS QUESTION: may 2.0 use the Rebbe Packet (DAGOad6pZL4) for a Chumash and Gemara ladder?
-- HOS QUESTION: may 2.0 use the 2026 Maps and Geography Workbook and Animals workbook pages directly, or only their order?
-- HOS QUESTION: her ELA guidelines play down animals and anthropomorphism. Is a boy guide (not a talking animal) the rule for every 2.0 guide and game mascot?
+## 13. The HoS's answers (2026-12-17)
+- Rebbe Packet and Kodesh ladder: later; not now.
+- Her workbook pages: use anything from her Canva account.
+- Talking animals: prefer people; an animal may be a normal game character, not many, no fuss.

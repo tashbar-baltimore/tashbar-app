@@ -83,6 +83,7 @@ For each clash between her book and our rules, the better option for the boy win
 3. Word problems, graphs, stories: no technology, movies, secular books, or liberal agendas (feminism, evolution, climate, sustainability and the like). Science adds the Niflaos HaBorei content code.
 4. After each set of lessons: 3 passes (edit, line edit, proofread) before the next set.
 5. Grammar: use the books' skills and order, never their sentences.
+6. **From her Canva account (HoS 2026-12-17):** anything there may be used; her content guidelines are the direction, not a hard gate; prefer talking people to talking animals (an animal may be a normal game character, not many); Kodesh later. What each seat takes now: `sources/canva.md`, "Use it now".
 
 ## 5. Math: her 2.0 version, decided
 Her research paper (M2) is the plan for the math ladder from Grade 3 to Grade 8. Its 6 open questions, decided (best judgment, per the HoS):
