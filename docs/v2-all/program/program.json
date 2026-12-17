@@ -312,35 +312,35 @@
      },
      {
       "skill": "ou, ow",
-      "lesson": "",
+      "lesson": "/g2-words/ws21.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U21",
       "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "oy, oi",
-      "lesson": "",
+      "lesson": "/g2-words/ws22.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U22",
       "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "variant vowels (oo, ew, ue, ui)",
-      "lesson": "",
+      "lesson": "/g2-words/ws23.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U23",
       "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "a, aw, au, augh, al, ough",
-      "lesson": "",
+      "lesson": "/g2-words/ws24.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U24",
       "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "ea, ou, y as short vowels",
-      "lesson": "",
+      "lesson": "/g2-words/ws25.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U25",
       "ladder": "READ.PHON.L03.03"
@@ -1931,7 +1931,7 @@
       "plan": "/g6-math/dec7.html",
       "game": "The Builders' Yard (level to come)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: Level 6 batch 2 (2L), waits review (MATH-L6-B)"
+      "status": "built: Level 6 batch 2 (2L), passed review (MATH-L6-B)"
      },
      {
       "skill": "Prime factorization, GCF and LCM",
@@ -1961,7 +1961,7 @@
       "plan": "/g6-math/frac7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: Level 6 batch 2 (2L), waits review (MATH-L6-B)"
+      "status": "built: Level 6 batch 2 (2L), passed review (MATH-L6-B)"
      },
      {
       "skill": "Integers: compare, order, add, subtract",
@@ -1991,7 +1991,7 @@
       "plan": "/g6-math/expr7.html",
       "game": "The Sky Bridges, level V7",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: Level 6 batch 2 (2L), waits review (MATH-L6-B)"
+      "status": "built: Level 6 batch 2 (2L), passed review (MATH-L6-B)"
      },
      {
       "skill": "Solve one-step equations",
@@ -2001,7 +2001,7 @@
       "plan": "/g6-math/eq7.html",
       "game": "The Sky Bridges, level Q7",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: Level 6 batch 2 (2L), waits review (MATH-L6-B)"
+      "status": "built: Level 6 batch 2 (2L), passed review (MATH-L6-B)"
      },
      {
       "skill": "Ratios and rates; scale drawings and maps",
@@ -2349,35 +2349,35 @@
      },
      {
       "skill": "Contractions with not",
-      "lesson": "",
+      "lesson": "/grammar/g2-21.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.20",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronouns (I, you, he, it, we, they)",
-      "lesson": "",
+      "lesson": "/grammar/g2-22.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.21",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "I and me",
-      "lesson": "",
+      "lesson": "/grammar/g2-23.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.22",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Possessive pronouns (my, his, our, their)",
-      "lesson": "",
+      "lesson": "/grammar/g2-24.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.23",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Contractions with pronouns (I'm, he's, we're)",
-      "lesson": "",
+      "lesson": "/grammar/g2-25.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.24",
       "game": "The Switch Yard (level to come)"

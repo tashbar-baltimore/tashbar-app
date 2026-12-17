@@ -228,6 +228,7 @@ WSU({
 "say": "will"
 }
 ],
+"c": "wel",
 "right": 1,
 "why": "Short i, then l at the end: write <b>ll</b>. <b>will</b>.",
 "pay": "Avi used the ll rule!",

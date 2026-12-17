@@ -98,21 +98,23 @@ export async function createSky(canvas) {
   /* landmarks, so every island is a different place: a house, a mill, a well, a stone gate, lamps */
   const plaster = mat('plaster', 2, 2), roof = mat('rooftile', 2, 1), planks = mat('planks', 1, 2), water = mat('water', 1, 1);
   const sails = [];
+  const sway = [];   /* GDIR movement: the island pines sway in the wind */
+  function pine(h) { const p = model('game-pine-2', h); p.userData.ph = Math.random() * 6; sway.push(p); if (sway.length > 60) sway.shift(); return p; }
   function landmark(isl, kind, r) {
     const sh = -(isl.userData.len || 9) * 0.2, add = (o, x, z, ry) => { o.position.set(x + sh, 0, z); o.rotation.y = ry || 0; isl.add(o); grow(o); return o; };
-    if (kind === 'house') { add(model('game-house-2', 2.9), 0.6, -1.0, 0.35); add(model('game-pine-2', 3.6), -1.9, -1.3); }
+    if (kind === 'house') { add(model('game-house-2', 2.9), 0.6, -1.0, 0.35); add(pine(3.6), -1.9, -1.3); }
     else if (kind === 'mill') { const m = new THREE.Group(), tw = mesh(new THREE.CylinderGeometry(0.62, 0.9, 3.1, 18), plaster); tw.position.y = 1.55; m.add(tw);
       const cp = mesh(new THREE.ConeGeometry(0.88, 1.1, 18), roof); cp.position.y = 3.65; m.add(cp);
       const s = new THREE.Group(); s.position.set(0, 3.0, 0.95); for (let k = 0; k < 4; k++) { const a = new THREE.Group(); a.rotation.z = k * Math.PI / 2; const sp = mesh(new THREE.BoxGeometry(0.12, 2.3, 0.08), planks); sp.position.y = 1.15; a.add(sp);
         const cl = mesh(new THREE.BoxGeometry(0.55, 1.6, 0.04), plaster); cl.position.set(0.32, 1.35, 0); a.add(cl); s.add(a); } m.add(s); sails.push(s);
-      m.scale.setScalar(0.8); add(m, 0.8, -1.4); add(model('game-pine-2', 3.2), -2, -1.2); }
+      m.scale.setScalar(0.8); add(m, 0.8, -1.4); add(pine(3.2), -2, -1.2); }
     else if (kind === 'well') { const w = new THREE.Group(), ring = mesh(new THREE.CylinderGeometry(0.62, 0.66, 0.75, 20, 1, true), graniteM); ring.position.y = 0.37; w.add(ring);
       const wat = mesh(new THREE.CircleGeometry(0.58, 20), water); wat.rotation.x = -Math.PI / 2; wat.position.y = 0.5; w.add(wat);
       [-0.55, 0.55].forEach(dx => { const p = mesh(new THREE.BoxGeometry(0.1, 1.5, 0.1), planks); p.position.set(dx, 1.05, 0); w.add(p); });
-      const rf = mesh(new THREE.BoxGeometry(1.5, 0.08, 0.9), roof); rf.position.y = 1.85; w.add(rf); add(w, -0.4, -0.9); add(model('game-pine-2', 3.4), 1.8, -1.4); }
-    else if (kind === 'gate') { add(model('game-gate-2', 2.7), 0.3, -1.0); add(model('game-pine-2', 3.0), -2.1, -1.2); add(model('game-pine-2', 3.8), 2.3, -1.5); }
-    else if (kind === 'lamps') { add(model('game-lantern-2', 1.7), -1.2, -0.8); add(model('game-lantern-2', 1.7), 1.2, -0.8); add(model('game-pine-2', 3.8), 0, -1.6); }
-    else { add(model('game-pine-2', 3.6), -1, -1.2); add(model('game-pine-2', 2.8), 1.4, -0.9); }
+      const rf = mesh(new THREE.BoxGeometry(1.5, 0.08, 0.9), roof); rf.position.y = 1.85; w.add(rf); add(w, -0.4, -0.9); add(pine(3.4), 1.8, -1.4); }
+    else if (kind === 'gate') { add(model('game-gate-2', 2.7), 0.3, -1.0); add(pine(3.0), -2.1, -1.2); add(pine(3.8), 2.3, -1.5); }
+    else if (kind === 'lamps') { add(model('game-lantern-2', 1.7), -1.2, -0.8); add(model('game-lantern-2', 1.7), 1.2, -0.8); add(pine(3.8), 0, -1.6); }
+    else { add(pine(3.6), -1, -1.2); add(pine(2.8), 1.4, -0.9); }
   }
   /* nothing pops in: a new piece grows in over a quarter second */
   const grows = [];
@@ -211,6 +213,7 @@ export async function createSky(canvas) {
     else if (mood === 'oops') { T.lx = -2.5; T.rx = -2.5; T.lz = 0.9; T.rz = -0.9; T.hx = 0.25; T.hy = Math.sin(t * 13) * 0.35; T.bx = 0.15; }
     else if (mood === 'shrug') { T.lz = 0.9; T.rz = -0.9; T.lx = -0.6; T.rx = -0.6; T.hz = Math.sin(t * 3) * 0.15; }
     else if (mood === 'think') { T.rx = -2.3; T.rz = 0.55; T.hz = 0.14; T.hx = -0.08; T.lz = 0.12; legs = Math.max(0, Math.sin(t * 5)) * 0.12; }
+    else if (mood === 'climb') { const s = Math.sin(t * 8); T.lx = -2.7 + s * 0.45; T.rx = -2.7 - s * 0.45; T.lz = 0.15; T.rz = -0.15; legs = s * 0.55; T.hx = -0.2; }
     else if (mood === 'point') { T.rx = -1.45; T.rz = -0.35; T.hx = Math.sin(t * 5) * 0.1; T.hy = -0.3; }
     else { T.lz = 0.1 + Math.sin(t * 1.7) * 0.04; T.rz = -0.1 - Math.sin(t * 1.7) * 0.04; T.hy = Math.sin(t * 0.6) * 0.25; T.hz = Math.sin(t * 0.9) * 0.05; }
     const e = Math.min(1, dt * 11); for (const n in T) a[n] += (T[n] - a[n]) * e;
@@ -240,7 +243,7 @@ export async function createSky(canvas) {
     if (kind === 'market') market(far); else if (kind !== 'spire') { islN++; landmark(far, SETTINGS[islN % SETTINGS.length]); }
     if (stub > 0 && gap.u) { gap.stubG = beamOf(stub, () => BLUE, gap.u); gap.stubG.position.set(edge, 0, 0); road.add(gap.stubG); }
     crystal.visible = !!wantCrystal; crystal.position.set(edge + w / 2, 1.5, 0.2); crystal.userData = { k: 0, s0: crystal.userData.s0 || crystal.scale.x }; crystal.scale.setScalar(crystal.userData.s0);
-    mist.position.set(edge + w / 2, -3.4, 0.5);
+    mist.position.set(edge + w / 2, -5.6, 0.5); buildSafety(edge, w);
     return gap;
   }
   let wantCrystal = false, slideT = 1;
@@ -302,6 +305,66 @@ export async function createSky(canvas) {
   /* the red frame round the extra planks of a long beam */
   function showExtra(x0, n, u) { while (hollow.children.length) hollow.remove(hollow.children[0]);
     const gs = new THREE.Sprite(glowMat.clone()); gs.material.color.set(0xff3a2a); gs.scale.set(n * u + 1.4, 1.8, 1); gs.position.set(x0 + n * u / 2, 0.1, 0.9); hollow.add(gs); hollow.userData.t = 0; }
+  /* the right length, after a miss (HoS 2026-12-16, rule 15): the whole right beam as a glowing gold outline in the card's colours,
+     so he sees what was missing or extra (gold outline = look here; red stays for wrong: MISTAKES 59) */
+  function showRight(x0, n, u, colour) {
+    while (hollow.children.length) hollow.remove(hollow.children[0]);
+    for (let j = 0; j < Math.min(n, 120); j++) { const m = new THREE.MeshStandardMaterial({ color: colour(j), transparent: true, opacity: 0.3, depthWrite: false, emissive: colour(j), emissiveIntensity: 0.6 });
+      const p = new THREE.Mesh(plankG, m); p.scale.x = u * 0.9; p.position.set(x0 + (j + 0.5) * u, 0, 0); hollow.add(p);
+      if (n <= 60) { const e = new THREE.LineSegments(edgeG, new THREE.LineBasicMaterial({ color: 0xffd24a })); e.scale.x = u * 0.9; e.position.copy(p.position); hollow.add(e); } }
+    const gs = new THREE.Sprite(glowMat.clone()); gs.material.color.set(0xffc860); gs.scale.set(n * u + 1.6, 2, 1); gs.position.set(x0 + n * u / 2, 0.1, 0.9); hollow.add(gs); hollow.userData.t = 0;
+  }
+  /* the safety net under every gap and the rope ladder up the near cliff (HoS 2026-12-16, rule 15: "the people can fall off the bridge ...
+     and then have to climb back up"): a short beam gives way, he drops into the net, bounces, dusts off and climbs back. Never hurt. */
+  const NET_Y = -2.6, safety = new THREE.Group(); scene.add(safety); let net = null;
+  function netAt(x) { if (!net) return NET_Y; const u = (x - net.x0) / net.len; return NET_Y - (u <= 0 || u >= 1 ? 0 : (0.3 + net.amp) * Math.sin(Math.PI * u)); }
+  function buildSafety(x0, len) {
+    while (safety.children.length) { const c = safety.children[0]; safety.remove(c); if (c.geometry && c.geometry !== rungG && c.geometry !== tieG) c.geometry.dispose(); }
+    net = { x0: x0 + 0.05, len: Math.max(0.5, len - 0.1), amp: 0, amp0: 0, k: 9, ropes: [], cross: [] };
+    for (let z = -0.9; z <= 1.36; z += 0.45) net.ropes.push(ropeAlong(safety, net.x0, net.len, NET_Y, z, 0.028, ropeBind));
+    for (let x = net.x0 + 0.4; x < net.x0 + net.len - 0.2; x += 0.45) { const c = mesh(rungG, ropeBind, false); c.scale.set(0.45, 2.3 / 0.55, 0.45); c.rotation.x = Math.PI / 2; c.position.set(x, NET_Y, 0.23); safety.add(c); net.cross.push(c); }
+    [net.x0, net.x0 + net.len].forEach(x => [-0.9, 1.35].forEach(z => { const t = mesh(tieG, ropeBind, false); t.position.set(x, NET_Y / 2, z); safety.add(t); }));
+    /* the ladder: two ropes and wooden rungs down the near cliff */
+    [-0.05, 0.5].forEach(z => { const r = mesh(tieG, ropeBind, false); r.scale.y = 1.1; r.position.set(x0 + 0.14, NET_Y / 2 - 0.15, z); safety.add(r); });
+    for (let y = -0.25; y > NET_Y; y -= 0.32) { const g = mesh(rungG, planks, false); g.rotation.x = Math.PI / 2; g.position.set(x0 + 0.14, y, 0.22); safety.add(g); }
+    stepNet(0);
+  }
+  const rungG = new THREE.CylinderGeometry(0.04, 0.04, 0.55, 6), tieG = new THREE.CylinderGeometry(0.03, 0.03, -NET_Y, 5);
+  function stepNet(dt) { if (!net) return; if (net.k > 3 && dt) return; net.k += dt; net.amp = net.amp0 * Math.exp(-3 * net.k) * Math.cos(13 * net.k);
+    net.ropes.forEach(r => { const a = r.geo.attributes.position; for (let i = 0; i < a.count; i++) a.array[i * 3 + 1] = netAt(r.base[i * 3]) + (r.base[i * 3 + 1] - NET_Y); a.needsUpdate = true; });
+    net.cross.forEach(c => c.position.y = netAt(c.position.x)); }
+  let drop = null, tip = null, drops = 0, tips = 0;
+  /* a short beam: he walks out to its end, it creaks and gives way, he drops into the net, bounces, walks to the ladder and climbs home */
+  function startDrop(J) {
+    const end = J.x0 + J.n * J.u, xb = Math.max(edge + 0.25, end - 0.3);
+    drop = { J, ph: 'out', k: 0, xa: boyX, xb, x: boyX, y: deckY(boyX), dur: Math.max(0.6, (xb - boyX) / 3.4), mood: 'walk', face: Math.PI / 2, vy: 0 };
+    oops = 0; shrug = 0; drops++; shot('react'); SND.step(); }
+  function stepDrop(raw) {
+    const D = drop, J = D.J; D.k += raw; const go = ph => { D.ph = ph; D.k = 0; };
+    if (D.ph === 'out') { const e = ease(Math.min(1, D.k / D.dur)); D.x = D.xa + (D.xb - D.xa) * e; D.y = 0; D.mood = 'walk'; D.face = Math.PI / 2; if (D.k >= D.dur) { go('creak'); SND.creak(); } }
+    else if (D.ph === 'creak') { D.mood = 'oops'; D.face = 0.4; J.g.rotation.z = -D.k * 0.12 + Math.sin(D.k * 46) * 0.015; D.y = Math.min(0, (D.x - J.x0) * Math.sin(J.g.rotation.z));
+      if (D.k >= 0.5) { go('fall'); fallJob = { g: J.g, k: 0.25 }; SND.fall(); shake = 0.25; D.vy = 2.2; J.onFall && J.onFall('short'); } }
+    else if (D.ph === 'fall') { D.vy -= 15 * raw; D.y += D.vy * raw; D.x += 0.5 * raw; D.mood = 'oops';
+      const ny = netAt(D.x); if (D.y <= ny) { D.y = ny; net.k = 0; net.amp0 = 0.6; go('bounce'); SND.boing(); emit(DU, D.x, ny, 0.3, 14, 2, 1);
+        showRight(J.x0, Math.round(J.need / J.u), J.u, j => J.colour(j) === RED ? GOLD : J.colour(j)); } }
+    else if (D.ph === 'bounce') { D.y = netAt(D.x) + Math.max(0, Math.sin(D.k * 10)) * 0.45 * Math.exp(-D.k * 3.5); D.mood = D.k < 0.55 ? 'oops' : 'shrug'; D.face = 0.4;
+      if (D.k >= 1.05) { go('net'); D.xn = D.x; D.xl = edge + 0.42; D.dn = Math.max(0.35, (D.xn - D.xl) / 3); } }
+    else if (D.ph === 'net') { const e = ease(Math.min(1, D.k / D.dn)); D.x = D.xn + (D.xl - D.xn) * e; D.y = netAt(D.x); D.mood = 'walk'; D.face = -Math.PI / 2; if (D.k >= D.dn) go('climb'); }
+    else if (D.ph === 'climb') { const e = Math.min(1, D.k / 1.25), y0 = netAt(D.xl); D.x = D.xl; D.y = y0 + (0.02 - y0) * e; D.mood = 'climb'; D.face = -Math.PI / 2; if (D.k >= 1.25) { go('home'); talk = 1.2; } }
+    else if (D.ph === 'home') { const e = ease(Math.min(1, D.k / 0.6)); D.x = D.xl + (D.xa - D.xl) * e; D.y = deckY(D.x); D.mood = D.k < 0.6 ? 'walk' : 'shrug'; D.face = D.k < 0.6 ? -Math.PI / 2 : 0.45;
+      if (D.k >= 1.1) { drop = null; shrug = 0.6; shot('gap'); J.onDone('short'); } }
+  }
+  /* a long beam: it sticks out past the far rim with its extra planks red, teeters on the rim, and slides off into the cloud */
+  function startTip(J) { tip = { J, k: 0, rim: J.x0 + J.need, vy: 0 }; tips++; shrug = 3; shot('rim'); J.onFall && J.onFall('long'); }
+  function stepTip(raw) {
+    const T = tip, J = T.J, g = J.g; T.k += raw;
+    if (T.k < 1.7) { const th = -(0.07 + 0.09 * Math.sin(T.k * 7)) * Math.min(1, T.k * 2.5), d = J.x0 - T.rim;   /* the heavy far end dips, the near end lifts off the cart */
+      g.rotation.z = th; g.position.x = T.rim + Math.cos(th) * d; g.position.y = Math.sin(th) * d; if ((T.k > 0.2 && T.k - raw <= 0.2) || (T.k > 1.1 && T.k - raw <= 1.1)) SND.creak(); }
+    else { if (!T.gone) { T.gone = true; while (hollow.children.length) hollow.remove(hollow.children[0]); SND.fall(); shake = 0.2; }
+      T.vy -= 16 * raw; g.position.y += T.vy * raw; g.position.x -= 0.6 * raw; g.rotation.z += raw * 0.5;
+      if (T.k > 2.1 && !T.shown) { T.shown = true; showRight(J.x0, Math.round(J.need / J.u), J.u, j => J.colour(j) === RED ? GOLD : J.colour(j)); }
+      if (T.k > 3.0) { road.remove(g); if (gap && gap.beam === g) gap.beam = null; tip = null; shot('gap'); J.onDone('long'); } }
+  }
   const bridges = [];   /* beams laid: rails and lamps follow the gear */
   /* a laid span hangs like a real rope bridge: it drops in, sags, bounces and settles; the boy, the guide and the cart walk on the curve */
   const spans = [], ropeBind = new THREE.MeshStandardMaterial({ color: 0xffffff, map: T('rope', 1, 1), roughness: 1 });
@@ -329,7 +392,7 @@ export async function createSky(canvas) {
   let job = null, countSpeed = 1, ticker = null;
   /* v: what he typed; r: THE JUDGE's answer; onDone(kind) kind = 'land' | 'short' | 'long' */
   /* look = true: the friend's beam in "Check the beam" (3G re-review): laid across the gap so the boy sees it reach, fall short or stick out; it never falls and is not a bridge */
-  function build(v, r, onDone, look) {
+  function build(v, r, onDone, look, onFall) {
     if (!gap) return;   /* no gap open (a road just reset): nothing to build on */
     let it = gap.it; const w = gap.w; v = Math.max(0, Math.floor(Number(v) || 0)); r = Number(r);
     const same = v === r, U = it.unit || 1;
@@ -349,7 +412,7 @@ export async function createSky(canvas) {
     const right = it.op === '÷' ? Number(r) * it.b : (gap.whole ? gap.whole - start : r), len = shown * u, need = gap.whole ? (gap.whole - start) * u : w;
     const res = Math.abs(len - need) < 1e-6 && same ? 'land' : len < need - 1e-6 ? 'short' : same ? 'land' : 'long';
     const dur = Math.min(1.05, 0.06 * shown + 0.15) / countSpeed;
-    job = { kind: 'count', g, n: shown, k: 0, dur, res, onDone, u, x0, right, need, colour: cf, v, look: !!look };
+    job = { kind: 'count', g, n: shown, k: 0, dur, res, onDone, onFall, u, x0, right, need, colour: cf, v, look: !!look };
     tick(true);
   }
   /* after a miss, the right beam: laid quickly with its true colours */
@@ -405,6 +468,8 @@ export async function createSky(canvas) {
     if (kind === 'title') { cam.tp.set(-12, 6, 22); cam.tl.set(4, 0.5, -6); }
     else if (kind === 'gap' && gap) frame(gap.x0 + gap.w / 2 - (tall ? 1.1 : 0.8), gap.w + (tall ? 3.4 : 11), band - 0.5);
     else if (kind === 'cross') frame(boyX + 3, tall ? 10 : 16, band - 0.5);
+    else if (kind === 'react' && gap) { const cx = gap.x0 + Math.min(gap.w * 0.45, 3) - (tall ? 0.2 : 0); frame(cx, tall ? 6.4 : 10, 0); cam.tp.y = 1.1 + cam.tp.z * 0.06; cam.tl.y = tall ? -1.0 : -0.8; }
+    else if (kind === 'rim' && gap) { frame(gap.x0 + gap.w * 0.7, tall ? 7.5 : 12, 0); cam.tp.y = 1.4 + cam.tp.z * 0.06; cam.tl.y = tall ? -0.6 : -0.3; }
     else if (kind === 'wide') frame(edge + 4, tall ? 22 : 34, 0.05);
     else if (kind === 'finale' && far) { cam.tp.set(far.position.x - 4, 7, 24); cam.tl.set(far.position.x + 1, 2.5, 0); }
   }
@@ -412,7 +477,7 @@ export async function createSky(canvas) {
   addEventListener('resize', resize);
 
   /* ---------- sounds of the world (made in code; the game may also play recorded ones) ---------- */
-  const SND = { tick() {}, thunk() {}, fall() {}, thunder() {}, chime() {} };
+  const SND = { tick() {}, thunk() {}, fall() {}, thunder() {}, chime() {}, step() {}, creak() {}, boing() {} };
 
   /* ---------- the loop ---------- */
   let t = 0, last = performance.now(), slowT = 0, dusk = 0, duskT = 0, darkT = 0;
@@ -439,9 +504,9 @@ export async function createSky(canvas) {
           else if (J.res === 'long') showExtra(J.x0 + J.need, Math.round((J.n * J.u - J.need) / J.u), J.u); SND.thunk(); J.onDone(J.res); }
         else if (J.res === 'land') { SND.thunk(); emit(DU, gap.x0 + gap.w, 0.1, 0.5, 18, 2, 1); emit(GL, gap.x0 + gap.w / 2, 0.4, 0.5, 40, 3, 3);
           bridges.push(J.g); if (gap.stubG) bridges.push(gap.stubG); railsFor(J.g, J.x0, J.n * J.u); hang([J.g, gap.stubG], gap.x0, gap.w);
-          hitStop = 0.09; shake = 0.28; hop = 0.6; J.onDone('land'); }
-        else if (J.res === 'short') { const miss = Math.round((J.need - J.n * J.u) / J.u); showHollow(J.x0 + J.n * J.u, miss, J.u, j => J.colour(J.n + j) === RED ? GOLD : J.colour(J.n + j)); fallJob = { g: J.g, k: 0 }; SND.fall(); oops = 1.7; shake = 0.12; J.onDone('short'); }
-        else { const extra = Math.round((J.n * J.u - J.need) / J.u); showExtra(J.x0 + J.need, extra, J.u); J.g.rotation.z = 0.0; SND.thunk(); shrug = 1.5; shake = 0.15; J.onDone('long'); }
+          hitStop = 0.12; shake = 0.38; hop = 0.6; J.onDone('land'); }
+        else if (J.res === 'short') { SND.thunk(); startDrop(J); }   /* rule 15: he walks out on it and it gives way (no glowing count yet: he sees the gap) */
+        else { const extra = Math.round((J.n * J.u - J.need) / J.u); showExtra(J.x0 + J.need, extra, J.u); J.g.rotation.z = 0.0; SND.thunk(); shake = 0.15; startTip(J); }
       }
     } else if (job && job.kind === 'zero') {
       job.k += raw; const e = ease(job.k / 0.9); if (far) { far.position.x = farX - gap.w * e; }
@@ -454,16 +519,18 @@ export async function createSky(canvas) {
     if (fallJob) { fallJob.k += dt; const g = fallJob.g; g.rotation.z = -Math.min(1.3, fallJob.k * fallJob.k * 2.2); g.position.y = -Math.max(0, fallJob.k - 0.35) * Math.max(0, fallJob.k - 0.35) * 18;
       if (fallJob.k > 0.5 && !fallJob.boom) { fallJob.boom = true; shake = 0.4; }
       if (fallJob.k > 1.6) { road.remove(g); if (gap && gap.beam === g) gap.beam = null; fallJob = null; } }
+    if (drop) stepDrop(raw); if (tip) stepTip(raw); stepNet(dt);
     if (hollow.children.length) { hollow.userData.t += dt; const pulse = 0.65 + 0.35 * Math.sin(hollow.userData.t * 5); hollow.children.forEach(c => { if (c.isSprite) c.material.opacity = 0.75 * pulse; else if (c.material && c.material.opacity < 1 && !c.isLineSegments) c.material.opacity = 0.2 + 0.18 * pulse; }); }
     /* the walk across */
     if (walk) { walk.k += raw / (Math.max(1.1, (walk.x1 - walk.x0) / 5.5)); const e = ease(walk.k); boyX = walk.x0 + (walk.x1 - walk.x0) * e; guideX = walk.g0 + (walk.x1 - 2.6 - walk.g0) * ease(walk.k - 0.15);
       cartX = boyX + 0.75; shot('cross');
       if (walk.k >= 1.15) { const W = walk; walk = null; arrive(); W.onDone && W.onDone(); } }
-    const ph = t * 11, bm = walk ? 'walk' : cheer > 0 ? 'cheer' : oops > 0 ? 'oops' : shrug > 0 ? 'shrug' : waiting ? 'think' : 'idle';
+    const ph = t * 11, bm = drop ? drop.mood : walk ? 'walk' : cheer > 0 ? 'cheer' : oops > 0 ? 'oops' : shrug > 0 ? 'shrug' : waiting ? 'think' : 'idle';
     pose(boy, bm, t, dt, ph); pose(guide, walk && walk.k > 0.15 && walk.k < 1.12 ? 'walk' : talk > 0 ? 'point' : 'idle', t + 1.3, dt, ph + 1.2);
     hop = Math.max(0, hop - dt * 2.6); const hy = Math.sin(Math.min(1, hop / 0.6) * Math.PI) * 0.5 * (hop > 0 ? 1 : 0);
-    boy.position.set(boyX + (oops > 0 ? -Math.min(0.5, (1.6 - oops) * 1.2) : 0), deckY(boyX) + hy, 0.2);
-    boy.rotation.y += ((walk ? Math.PI / 2 : bm === 'think' ? 0.75 : 0.45) - boy.rotation.y) * Math.min(1, dt * 8) + (shiver > 0 ? Math.sin(t * 50) * 0.05 : 0);
+    if (drop) { boy.position.set(drop.x, drop.y, 0.2); boy.rotation.y += (drop.face - boy.rotation.y) * Math.min(1, dt * 10); }
+    else { boy.position.set(boyX + (oops > 0 ? -Math.min(0.5, (1.6 - oops) * 1.2) : 0), deckY(boyX) + hy, 0.2);
+    boy.rotation.y += ((walk ? Math.PI / 2 : bm === 'think' ? 0.75 : 0.45) - boy.rotation.y) * Math.min(1, dt * 8) + (shiver > 0 ? Math.sin(t * 50) * 0.05 : 0); }
     guide.position.set(guideX, deckY(guideX), -0.6); guide.rotation.y += ((walk && walk.k < 1.12 ? Math.PI / 2 : 0.6) - guide.rotation.y) * Math.min(1, dt * 6);
     cart.position.x = cartX; cart.position.y = deckY(cartX); cwheels.forEach(w => w.rotation.y = -cartX / 0.33);
     oops = Math.max(0, oops - dt); shrug = Math.max(0, shrug - dt);
@@ -487,7 +554,8 @@ export async function createSky(canvas) {
     sun.intensity = 2.7 - near * 1.2; skyU.sunDir.value.set(0.45, 0.25 - duskT * 0.17, -0.86).normalize();
     sun.position.set(boyX + 14, 22 - duskT * 12, 12); sun.target.position.set(boyX + 4, 0, 0);
     /* lamps, sails, clouds, falls, growing pieces, the eagle, the rainbow, the walkers */
-    sails.forEach(s => s.rotation.z -= dt * 0.8);
+    sails.forEach(s => s.rotation.z -= dt * 1.7);
+    sway.forEach(p => { p.rotation.z = Math.sin(t * 1.4 + p.userData.ph) * 0.035 + Math.sin(t * 3.1 + p.userData.ph) * 0.01 + (gust > 0 ? Math.sin(t * 6) * 0.05 : 0); p.rotation.x = Math.sin(t * 1.1 + p.userData.ph) * 0.02; });
     clouds.forEach(c => { c.position.x += c.userData.v * dt; if (c.position.x > camera.position.x + 260) c.position.x -= 520; });
     seaM.map.offset.x += dt * 0.004; if (falls) falls.offset.y += dt * 0.6;
     for (let i = grows.length - 1; i >= 0; i--) { const g = grows[i]; g.t += raw * 4; g.o.scale.copy(g.s).multiplyScalar(Math.max(0.001, ease(g.t))); if (g.t >= 1) grows.splice(i, 1); }
@@ -528,7 +596,7 @@ export async function createSky(canvas) {
   const proj = new THREE.Vector3();
   return {
     shot, newGap, build, fix, cross, look: (v, r, cb) => build(v, r, cb, true),
-    reset() { walk = null; job = null; fallJob = null; startRoad();   /* a new road: the old road's walk or beam never lands on it (G6) */ stormOn = false; stormD = 9; dusk = 0; gust = 0; rainbow.material.opacity = 0; walkers.forEach(w => scene.remove(w.o)); walkers.length = 0; crystal.visible = false; while (hollow.children.length) hollow.remove(hollow.children[0]); },
+    reset() { walk = null; job = null; fallJob = null; drop = null; tip = null; startRoad();   /* a new road: the old road's walk or beam never lands on it (G6) */ stormOn = false; stormD = 9; dusk = 0; gust = 0; rainbow.material.opacity = 0; walkers.forEach(w => scene.remove(w.o)); walkers.length = 0; crystal.visible = false; while (hollow.children.length) hollow.remove(hollow.children[0]); },
     gap() { return gap && { w: gap.w, kind: gap.kind, whole: gap.whole, stub: gap.stub }; },
     set band(v) { band = v; if (shotKind === 'gap' || shotKind === 'cross') shot(shotKind); }, get band() { return band; },
     /* the storm: on/off, how far behind him (2 close .. 10 far) */
@@ -555,7 +623,7 @@ export async function createSky(canvas) {
     sounds(s) { Object.assign(SND, s); },
     screenOf(what) { let p; if (what === 'boy') p = new THREE.Vector3(boyX, 1.8, 0); else if (gap) p = new THREE.Vector3(gap.x0 + gap.w, 0.3, 0); else p = new THREE.Vector3(boyX + 2, 1, 0);
       proj.copy(p).project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (proj.x + 1) / 2 * r.width, y: r.top + (1 - proj.y) / 2 * r.height }; },
-    busy() { return !!(job || walk || fallJob); },
-    stats() { return { pr, edge, boyX, stormD, gap: gap && { w: gap.w, kind: gap.kind }, bridges: bridges.length, calls: renderer.info.render.calls }; }
+    busy() { return !!(job || walk || fallJob || drop || tip); },
+    stats() { return { pr, edge, boyX, stormD, drops, tips, dropPh: drop && drop.ph, gap: gap && { w: gap.w, kind: gap.kind }, bridges: bridges.length, calls: renderer.info.render.calls }; }
   };
 }

@@ -20,13 +20,13 @@ GRU({
   ],
   teach: [
     { label: 'a statement', title: 'Some sentences <em>tell</em>.', text: 'The sukkah is wet.',
-      steps: [['It <b>tells</b> something. It is a <b>statement</b>.', [0, 1, 2, 3], 'hA'], ['A statement ends with a <b>period</b>.', [4], 'hC']],
+      steps: [['It <b>tells</b> something. It is a <b>statement</b>.', [0, 1, 2, 3], 'hA'], ['A statement ends with a <b>period</b>.', [4], 'hB']],
       end: 'Tells something? End with a period.' },
     { label: 'a question', title: 'Some sentences <em>ask</em>.', text: 'Is the sukkah wet?',
-      steps: [['It <b>asks</b> something. It is a <b>question</b>.', [0, 1, 2, 3], 'hB'], ['A question ends with a <b>question mark</b>.', [4], 'hC'], ['Questions often start with <b>who, what, where, when, why, how</b>.', []]],
+      steps: [['It <b>asks</b> something. It is a <b>question</b>.', [0, 1, 2, 3], 'hB'], ['A question ends with a <b>question mark</b>.', [4], 'hA'], ['Questions often start with <b>who, what, where, when, why, how</b>.', []]],
       end: 'Asks something? End with a question mark.' },
     { label: 'turn it around', title: 'Turn a statement into a <em>question</em>.', text: 'Can Eli come in?',
-      steps: [['The statement was: Eli can come in.', []], ['Move <b>can</b> to the front.', [0], 'hD'], ['Now it asks. End with a question mark!', [4], 'hC']],
+      steps: [['The statement was: Eli can come in.', []], ['Move <b>can</b> to the front.', [0], 'hD'], ['Now it asks. End with a question mark!', [4], 'hA']],
       end: 'Move is, are, can or will to the front. Now it asks.' }
   ],
   we: [
