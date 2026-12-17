@@ -214,3 +214,11 @@ cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --pro
 - **A whole siddur page:** book 15, Shema: Veahavta (the first paragraph, 10 lines, kodesh). The analyzer learned a Yud before וּ
   (וְהָיוּ) and an Alef before וֹ (לְאוֹת); two Shevas in a row ask for the top step. 15 books, 314 words.
 - **NEXT:** pictures beside the early books' words when FRONT's KRIAH-WORDS-1 pictures arrive (waits on the pictures).
+
+## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
+- Findings, fixes and rebbe questions: `docs/kriah/CHECK.md`.
+- Done: round 1, every item in `brain.js` and every memory-picture line (4 made-up words replaced, the Vov+Cholam beat out,
+  6 grown-up rule texts made true, one phrase hint). Branch `claude/kriyah-check-brain`.
+- Build the word fixed in PR #1492 (one tile per beat piece; no impossible decoys).
+- Screens checked (CHECK.md round 2); Fix it now for one beat fixed in PR #1493.
+- NEXT: check each new piece other seats publish (FRONT's gate/world/course when it reaches main; LIB, CHUMASH, PRACTICE pull requests) the day it lands; meanwhile take the next open seat (LIB).
