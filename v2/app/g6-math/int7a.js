@@ -115,7 +115,7 @@
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
       { kind: 'pad', n: 18, max: 2, say: 'What is the LCM of 6 and 9?', show: B('LCM of 6 and 9 = ' + Q), short: 'LCM 6, 9', why: 'Count by 9s: 9, 18. 6 goes into 18: <b>18</b>.' },
-      { kind: 'area', a: 46, b: 8, n: 368, say: 'Split 46. Work out 8 × 46.', short: '8 × 46', why: '8 × 40 = 320. 8 × 6 = 48. Add: <b>368</b>.' },
+      { kind: 'mcol', a: 46, b: 8, n: 368, say: 'Multiply in columns.', short: '46 × 8', why: '6 × 8 = 48: write 8, carry 4. 4 × 8 + 4 = 36. <b>368</b>.' },
       { kind: 'expr', t: PV.X('−', PV.X('^', 3, 3), 7), n: 20, say: 'Power first.', short: '3³ − 7', why: '3<sup>3</sup> = 27. 27 − 7 = <b>20</b>.' },
       { kind: 'ldiv', a: 735, b: 21, n: 35, r: 0, say: 'Divide 735 ÷ 21.', short: '735 ÷ 21', why: '73 ÷ 21: 3. 73 − 63 = 10. 105 ÷ 21 = 5. <b>35</b>.' },
       I.add()   /* today's skill in the mixed review (MISTAKES 7) */

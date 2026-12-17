@@ -47,7 +47,7 @@ GRU({
     T('The boys were climbing the stairs.', ['were', 'climbing'], BOTH, 'Helper: <b>were</b>. Main verb: <b>climbing</b>.', { hint: 'Which word comes before the action?' }),
     P(MAIN, '<b>Avrumi has drawn a map.</b>', ['Avrumi', 'has', 'drawn'], 2, '<b>Drawn</b> tells the action. <b>Has</b> helps.', { hint: 'Which word tells the action?' }),
     B('Zeidy has kept the box.', ADDH, 'One person: <b>has</b>.', ['have', 'is'], { show: S('Zeidy ___ kept the box. (has or have)'), hint: 'Zeidy is one person.' }),
-    W('Who is right?', '<b>The crew will visit the shul.</b> Which is the main verb?', ['Nosson', 'visit'], ['Dovid', 'will'], 0, '<b>Will</b> helps. <b>Visit</b> is the action.', { c: ['Yehuda', 'shul'], pay: 'Nosson got it!' })
+    W('Who is right?', '<b>The crew will visit the shul.</b> Which is the main verb?', ['Avrumi', 'visit'], ['Dovid', 'will'], 0, '<b>Will</b> helps. <b>Visit</b> is the action.', { c: ['Yehuda', 'shul'], pay: 'Avrumi got it!' })
   ],
   levels: ['Level 1: find the helper', 'Level 2: helper or main verb?', 'Level 3: add the helper'],
   L1: [
@@ -102,7 +102,7 @@ GRU({
     T('The crew will check the docks.', ['will', 'check'], BOTH, 'Helper: <b>will</b>. Main verb: <b>check</b>.'),
     P(MAIN, '<b>Avrumi has not finished the notebook.</b>', ['finished', 'not', 'notebook'], 0, '<b>Finished</b> tells the action. <b>Not</b> is not a verb.'),
     B('The boys are reading the paper.', ADDH, 'Many boys, now: <b>are</b>.', ['is', 'was'], { show: S('The boys ___ reading the paper. (is or are)') }),
-    W('Who is right?', '<b>The boys were laughing.</b> Which is the main verb?', ['Yehuda', 'were'], ['Nosson', 'laughing'], 1, '<b>Laughing</b> tells the action. <b>Were</b> helps.', { c: ['Dovid', 'boys'] }),
+    W('Who is right?', '<b>The boys were laughing.</b> Which is the main verb?', ['Yehuda', 'were'], ['Avrumi', 'laughing'], 1, '<b>Laughing</b> tells the action. <b>Were</b> helps.', { c: ['Dovid', 'boys'] }),
     T('Dovid can carry the lamp.', ['can', 'carry'], BOTH, 'Helper: <b>can</b>. Main verb: <b>carry</b>.'),
     P(WHELP, '<b>The archivist had opened the book.</b>', ['opened', 'had', 'book'], 1, '<b>Had</b> helps. <b>Opened</b> is the main verb.')
   ],

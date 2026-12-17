@@ -47,7 +47,7 @@ GRU({
     P(STF, '<b>Cody climbed the stairs to the lamp. He waved to us.</b>', ['Cody', 'The stairs', 'The lamp'], 0, '<b>He</b> stands for <b>Cody</b>.', { keep: true, hint: 'Find the boy named first.' }),
     T('The boys ran, and Reb Shimon called them.', ['boys', 'them'], 'Tap the pronoun and its noun.', '<b>Them</b> stands for <b>the boys</b>.', { hint: 'Find them. Who is it?' }),
     B('The lamp was bright. It lit the sea.', PB, 'The lamp is one thing: <b>it</b>.', ['They', 'He'], { show: S('The lamp was bright. ___ lit the sea.'), hint: 'One thing: it.' }),
-    W('Who is right?', '<b>The waves were big. ___ hit the boat.</b>', ['Binyamin', 'It'], ['Yehuda', 'They'], 1, 'Waves: more than one. <b>They</b>.', { c: ['Tzvi', 'He'], pay: 'Yehuda got it!' })
+    W('Who is right?', '<b>The waves were big. ___ hit the boat.</b>', ['Binyamin', 'It'], ['Yehuda', 'They'], 1, 'Waves: more than one. <b>They</b>.', { c: ['Avrumi', 'He'], pay: 'Yehuda got it!' })
   ],
   levels: ['Level 1: find the noun', 'Level 2: pick and fix', 'Level 3: build it with a pronoun'],
   L1: [
@@ -103,7 +103,7 @@ GRU({
     P(STF, '<b>Tzvi found a shell on the sand. He kept it.</b>', ['The shell', 'Tzvi', 'The sand'], 1, '<b>He</b>: one boy, <b>Tzvi</b>.', { keep: true }),
     P(FITP, '<b>The waves were high. ___ hit the rocks.</b>', ['They', 'It', 'He'], 0, 'Waves: more than one. <b>They</b>.'),
     B('Yehuda had a map. He read it.', PB, 'Yehuda: <b>he</b>. One map: <b>it</b>.', ['They', 'them'], { show: S('Yehuda had a map. ___ read ___.') }),
-    W('Who is right?', '<b>Cody and Dovid ran. Then Dovid fell.</b>', ['Nosson', 'It is clear.'], ['Avrumi', 'Say he fell.'], 0, 'Two boys: naming <b>Dovid</b> makes it clear.', { c: ['Tzvi', 'Say they fell.'] }),
+    W('Who is right?', '<b>Cody and Dovid ran. Then Dovid fell.</b>', ['Tzvi Hirsch', 'It is clear.'], ['Avrumi', 'Say he fell.'], 0, 'Two boys: naming <b>Dovid</b> makes it clear.', { c: ['Yehuda', 'Say they fell.'] }),
     P(STF, '<b>The fog was thick on the water. It hid the light.</b>', ['The fog', 'The light', 'The water'], 0, '<b>It</b>: one thing, <b>the fog</b>.', { keep: true })
   ],
   done: { say: 'I can match a pronoun to its noun!', pic: '/pics/core-c45-b5-ch1.webp', alt: 'The workboat and the lighthouse on iron legs',

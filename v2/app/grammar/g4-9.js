@@ -50,7 +50,7 @@ GRU({
     So('Sort: does the word change?', CS, [['man', 0], ['fish', 1], ['tooth', 0], ['sheep', 1]], 'Changes: <b>men, teeth</b>. Stays the same: <b>fish, sheep</b>.', { hint: 'Say two of them out loud.' }),
     P(pl('mouse'), '', ['mouses', 'mice', 'mices'], 1, '<b>Mouse</b> changes to <b>mice</b>. No -s.', { hint: 'Say: two little ...' }),
     B('Three geese flew over the boat.', PL1, '<b>Goose</b> changes to <b>geese</b>.', ['gooses'], { show: S('Three (goose) flew over the boat.'), hint: 'It changes like foot and feet.' }),
-    W('Who is right?', '<b>The crew ___ ready.</b>', ['Nosson', 'is'], ['Dovid', 'are'], 0, 'A crew is one group: <b>The crew is ready.</b>', { c: ['Yehuda', 'be'], hint: 'Is a crew one group?', pay: 'Nosson got it!' })
+    W('Who is right?', '<b>The crew ___ ready.</b>', ['Avrumi', 'is'], ['Dovid', 'are'], 0, 'A crew is one group: <b>The crew is ready.</b>', { c: ['Yehuda', 'be'], hint: 'Is a crew one group?', pay: 'Avrumi got it!' })
   ],
   levels: ['Level 1: plurals that change', 'Level 2: group nouns', 'Level 3: build it right'],
   L1: [
@@ -59,7 +59,7 @@ GRU({
     P(pl('child'), '', ['childs', 'childrens', 'children'], 2, '<b>Child</b> changes to <b>children</b>. It is already plural: no -s.'),
     P(pl('foot'), '', ['feet', 'foots', 'feets'], 0, '<b>Foot</b> changes to <b>feet</b>.'),
     P(pl('sheep'), '', ['sheeps', 'sheep', 'sheepies'], 1, '<b>Sheep</b> stays the same: one sheep, ten <b>sheep</b>.'),
-    W('Who is right?', '<b>We saw five ___ in the woods.</b>', ['Yehuda', 'deers'], ['Binyamin', 'deer'], 1, '<b>Deer</b> stays the same: five <b>deer</b>.', { c: ['Nosson', 'deeres'] })
+    W('Who is right?', '<b>We saw five ___ in the woods.</b>', ['Yehuda', 'deers'], ['Binyamin', 'deer'], 1, '<b>Deer</b> stays the same: five <b>deer</b>.', { c: ['Avrumi', 'deeres'] })
   ],
   L2: [
     P(GRP, '<b>A flock of gulls flew by.</b>', ['flock', 'gulls', 'flew'], 0, 'A <b>flock</b> is a group of birds.'),

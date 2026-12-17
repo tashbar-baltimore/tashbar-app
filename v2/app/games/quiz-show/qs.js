@@ -414,14 +414,14 @@ function gameTitle(b){
       <div class="logo"><div class="logo-top">${esc(b.title.top)}</div><div class="logo-main" style="${b.title.main.length > 9 ? 'font-size:clamp(40px,' + Math.max(5, 90 / b.title.main.length).toFixed(1) + 'vw,150px)' : ''}">${esc(b.title.main)}</div><div class="logo-sub">★ ${esc(b.title.sub)} ★</div></div>
       <div class="btn-row"><button class="btn gold big" id="bNew">▶ NEW GAME</button>${canCont ? '<button class="btn big" id="bCont">↻ CONTINUE GAME</button>' : ''}</div>
       ${b.tagline ? `<p class="tagline">${esc(b.tagline)}</p>` : ''}
-      <div class="btn-row">${window.QS_ONLY ? '' : '<button class="btn sm ghost" id="bAll">◀ All games</button>'}<button class="btn sm ghost" id="bEdit">✏️ Change this game</button><button class="btn sm ghost" id="bCred">Credits</button></div>
+      <div class="btn-row">${window.QS_ONLY ? '' : '<button class="btn sm ghost" id="bAll">◀ All games</button>'}${window.QS_JUST_PLAY ? '' : '<button class="btn sm ghost" id="bEdit">✏️ Change this game</button>'}<button class="btn sm ghost" id="bCred">Credits</button></div>
     </div></div>`;
   if (b.logo) { const e = $('#emblem'); const im = new Image(); im.onload = () => { e.innerHTML = ''; im.style.cssText = 'width:100%;height:100%;object-fit:cover'; im.alt = ''; e.appendChild(im); }; im.src = pic(b.logo); }
   const startMusic = () => music(MUSIC[b.music || 'gameshow'].board || '', .5);
   startMusic(); document.addEventListener('pointerdown', startMusic, {once:true});
   $('#bNew').onclick = () => { SFX.select(); setup(); };
   if ($('#bAll')) $('#bAll').onclick = () => pickGame(b.id.startsWith('my-') ? 'mine' : 'ready');
-  $('#bEdit').onclick = () => window.QSM.edit(b.id.startsWith('my-') && myGames().some(x => x.id === b.id) ? JSON.parse(JSON.stringify(b)) : window.QSM.copyOf(b));
+  if ($('#bEdit')) $('#bEdit').onclick = () => window.QSM.edit(b.id.startsWith('my-') && myGames().some(x => x.id === b.id) ? JSON.parse(JSON.stringify(b)) : window.QSM.copyOf(b));
   $('#bCred').onclick = credits;
   if ($('#bCont')) $('#bCont').onclick = () => { S = saved; G = S.board; SFX.select(); stopMusic(); applyLook(S.theme, G.bg); board(false); };
   focusBtn('#bNew');
@@ -789,5 +789,8 @@ document.addEventListener('pointerdown', () => actx(), {once:true});
 window.QS = {$, $$, esc, money, shuffle, store, THEMES, MUSIC, COLORS, pic, picInto, applyLook, music, stopMusic, play, SFX, toast,
   home, pickGame, gameTitle, credits, closeOv, showOv, myGames, setMyGames, builtIn, findGame, gameName, nRows, nCats, valueOf};
 updateTop();
+/* ?game=<id> opens one ready-made game straight away, for a link sent to a teacher (HoS 2026-12-17: "a normal link") */
+const wantGame = new URLSearchParams(location.search).get('game');
+if (wantGame && !window.QS_ONLY) { const b = builtIn().find(x => x.id === wantGame); if (b) { window.QS_ONLY = b; window.QS_JUST_PLAY = true; } }
 document.addEventListener('DOMContentLoaded', () => { if (window.QSM && window.QSM.init) window.QSM.init(); home(); });
 })();

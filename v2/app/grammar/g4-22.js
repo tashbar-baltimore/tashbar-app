@@ -44,7 +44,7 @@ GRU({
     P(FIT, '<b>He ___ the lamp.</b>', ['light', 'lights', 'lighting'], 1, '<b>He</b>: add -s. <b>He lights</b>.', { hint: 'He: add -s.' }),
     T('They sings, and he hum.', ['sings', 'hum'], TW, '<b>They sing</b>. <b>He hums</b>.', { hint: 'Check each pronoun.' }),
     B('We were tired.', MB, '<b>We</b>: <b>were</b>.', ['was'], { show: S('We ___ tired. (was or were)'), hint: 'We is more than one.' }),
-    W('Who is right?', '<b>It ___ every night.</b>', ['Nosson', 'ring'], ['Dovid', 'rings'], 1, '<b>It</b>: add -s. <b>It rings</b>.', { c: ['Avrumi', 'ringing'], pay: 'Dovid got it!' })
+    W('Who is right?', '<b>It ___ every night.</b>', ['Tzvi Hirsch', 'ring'], ['Dovid', 'rings'], 1, '<b>It</b>: add -s. <b>It rings</b>.', { c: ['Avrumi', 'ringing'], pay: 'Dovid got it!' })
   ],
   levels: ['Level 1: add -s or not', 'Level 2: is, are, was, were, has, have', 'Level 3: build and fix'],
   L1: [
@@ -94,13 +94,13 @@ GRU({
     T('We has a lamp, and it shine.', ['has', 'shine'], TW, '<b>We have</b> a lamp. <b>It shines</b>.'),
     B('They rest on the rocks.', MB, '<b>They</b>: no -s. <b>They rest</b>.', ['rests'], { show: S('They ___ on the rocks. (rest)') }),
     P(FIT, '<b>We ___ hungry.</b>', ['am', 'is', 'are'], 2, '<b>We are</b>.'),
-    W('Who is right?', '<b>He ___ the fog bell.</b>', ['Yehuda', 'ring'], ['Tzvi', 'ringing'], 2, '<b>He</b>: add -s. <b>He rings</b>.', { c: ['Binyamin', 'rings'] }),
+    W('Who is right?', '<b>He ___ the fog bell.</b>', ['Yehuda', 'ring'], ['Avrumi', 'ringing'], 2, '<b>He</b>: add -s. <b>He rings</b>.', { c: ['Binyamin', 'rings'] }),
     P(FIT, '<b>Last night, they ___ awake.</b>', ['was', 'were', 'is'], 1, '<b>They were</b>.'),
     T('He watch the sea, and I sees a gull.', ['watch', 'sees'], TW, '<b>He watches</b>. <b>I see</b>.'),
     P(FIT, '<b>It ___ late.</b>', ['are', 'am', 'is'], 2, '<b>It is</b>.'),
     B('He has a map.', MB, '<b>He has</b>.', ['have'], { show: S('He ___ a map. (has or have)') }),
     P(FIT, '<b>I ___ the stairs.</b>', ['climb', 'climbs', 'climbing'], 0, '<b>I</b>: no -s. <b>I climb</b>.'),
-    W('Who is right?', '<b>We ___ tired.</b>', ['Nosson', 'was'], ['Avrumi', 'were'], 1, '<b>We were</b>.', { c: ['Dovid', 'is'] }),
+    W('Who is right?', '<b>We ___ tired.</b>', ['Tzvi Hirsch', 'was'], ['Avrumi', 'were'], 1, '<b>We were</b>.', { c: ['Dovid', 'is'] }),
     P(FIT, '<b>It ___ in the dark.</b>', ['glow', 'glows', 'glowing'], 1, '<b>It</b>: add -s. <b>It glows</b>.')
   ],
   done: { say: 'I can match the verb to the pronoun!', pic: '/pics/core-c45-b5-ch12.webp', alt: 'A boy rings the fog bell at sunset',

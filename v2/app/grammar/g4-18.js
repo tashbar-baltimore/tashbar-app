@@ -46,7 +46,7 @@ GRU({
     P(PAST, '<b>Yesterday, we ___ to the dock.</b> (swim)', ['swimmed', 'swam', 'swammed'], 1, 'Swim changes in the past: <b>swam</b>.', { hint: 'Say each one aloud.' }),
     F(CHG, ['sing', 'jump', 'bring', 'look', 'catch'], ['sing', 'bring', 'catch'], 'They change: <b>sang, brought, caught</b>. Jump and look just add -ed.', { hint: 'Say each one with yesterday.' }),
     B('Cody caught a big fish.', PB, 'Catch changes: <b>caught</b>.', ['catched', 'catches'], { show: S('(yesterday) Cody ___ a big fish. (catch)'), hint: 'Catch becomes caught.' }),
-    W('Who is right?', '<b>Last night we ___ zemiros.</b> (sing)', ['Nosson', 'sang'], ['Dovid', 'sanged'], 0, 'Sing changes: <b>sang</b>. No -ed.', { c: ['Yehuda', 'sing'], pay: 'Nosson got it!' })
+    W('Who is right?', '<b>Last night we ___ zemiros.</b> (sing)', ['Tzvi Hirsch', 'sang'], ['Dovid', 'sanged'], 0, 'Sing changes: <b>sang</b>. No -ed.', { c: ['Yehuda', 'sing'], pay: 'Tzvi Hirsch got it!' })
   ],
   levels: ['Level 1: pick the past verb', 'Level 2: find the ones that change', 'Level 3: build it in the past'],
   L1: [
@@ -102,7 +102,7 @@ GRU({
     P(PAST, '<b>Last week, the crew ___ a big net.</b> (bring)', ['brang', 'bringed', 'brought'], 2, 'Bring changes: <b>brought</b>.'),
     F(CHG, ['eat', 'look', 'write', 'think', 'call'], ['eat', 'write', 'think'], 'They change: <b>ate, wrote, thought</b>. Look and call just add -ed.'),
     B('The boys swam to the boat.', PB, 'Swim changes: <b>swam</b>.', ['swimmed', 'swim'], { show: S('(yesterday) The boys ___ to the boat. (swim)') }),
-    W('Who is right?', '<b>Last week, Avrumi ___ a letter.</b> (write)', ['Yehuda', 'wrote'], ['Tzvi Hirsch', 'writed'], 0, 'Write changes: <b>wrote</b>.', { c: ['Nosson', 'writes'] }),
+    W('Who is right?', '<b>Last week, Avrumi ___ a letter.</b> (write)', ['Yehuda', 'wrote'], ['Tzvi Hirsch', 'writed'], 0, 'Write changes: <b>wrote</b>.', { c: ['Binyamin', 'writes'] }),
     B('We took the lamp upstairs.', PB, 'Take changes: <b>took</b>.', ['taked', 'take'], { show: S('(yesterday) We ___ the lamp upstairs. (take)') })
   ],
   done: { say: 'I know past verbs that change!', pic: '/pics/core-c45-b5-ch3.webp', alt: 'Reb Shimon lights the Shabbos candles in the lighthouse',

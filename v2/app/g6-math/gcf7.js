@@ -70,7 +70,7 @@
     PV.ask(sc, { kind: 'pad', n: 8, max: 2, say: 'Warm-up! A factor pair.', show: B('7 × <span style="color:#e0452b">?</span> = 56'), short: '7 × ? = 56', why: '7 × <b>8</b> = 56.' }, 'learn', PV.go);
   } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    var it = { kind: 'area', a: 34, b: 6, n: 204, say: 'Warm-up! Split 34. Work out 6 × 34.', short: '6 × 34', why: '6 × 30 = 180. 6 × 4 = 24. Add: <b>204</b>.' }; PV.ask(sc, it, 'learn', PV.go);
+    var it = { kind: 'mcol', a: 34, b: 6, n: 204, say: 'Warm-up! Multiply in columns.', short: '34 × 6', why: '4 × 6 = 24: write 4, carry 2. 3 × 6 + 2 = 20. <b>204</b>.' }; PV.ask(sc, it, 'learn', PV.go);
   } });
   var steps = function (list) { return list.map(function (s) { return B(s); }); };
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: prime numbers', run: function (sc) {
@@ -127,7 +127,7 @@
     G4.mixed(sc, [
       { kind: 'ldiv', a: 864, b: 32, n: 27, r: 0, say: 'Divide 864 ÷ 32.', short: '864 ÷ 32', why: '86 ÷ 32: 2. 86 − 64 = 22. 224 ÷ 32 = 7. <b>27</b>.' },
       { kind: 'expr', t: PV.X('×', 3, PV.X('^', 4, 2)), n: 48, say: 'Power first.', short: '3 × 4²', why: '4<sup>2</sup> = 16. 3 × 16 = <b>48</b>.' },
-      { kind: 'area', a: 58, b: 7, n: 406, say: 'Split 58. Work out 7 × 58.', short: '7 × 58', why: '7 × 50 = 350. 7 × 8 = 56. Add: <b>406</b>.' },
+      { kind: 'mcol', a: 58, b: 7, n: 406, say: 'Multiply in columns.', short: '58 × 7', why: '8 × 7 = 56: write 6, carry 5. 5 × 7 + 5 = 40. <b>406</b>.' },
       { kind: 'mul2', a: 46, b: 23, n: 1058, say: 'Multiply 46 × 23.', short: '46 × 23', why: '46 × 3 = 138. 46 × 20 = 920. Add: <b>1,058</b>.' },
       I.gcf()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
