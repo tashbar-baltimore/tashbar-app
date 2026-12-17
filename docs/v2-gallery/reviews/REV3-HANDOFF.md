@@ -60,3 +60,8 @@
 - 2026-12-17 01:30 UTC: SW-7 reviewed, Needs work small (switch-yard-sw7-rev3.json): PG4 crew car. Re-review when 3G asks.
 - 23:45 UTC: MATH-L6-A2 re-review done, Pass (math-l6-a2-rev3.json). Checker for Level 6 kinds: scratchpad mk/chk7.py.
 - 21:50 UTC: queue and audit.json all reviewed or claimed (GRAM-G4-E and MATH-G8-FIX2 by 3G; SW-6 by 2G; YARD-R15 by 1L2). Low scores wait on builders: g0-math/next, tens, g1-math/shp, g1-words/ws9b. Next: take the next RE-REVIEW or REVIEW row with an empty reviewer cell (check with python, column 5).
+
+## session_01RmCu9rTXJiqNb2AiF6bhbF (took REV3 2026-12-17 03:35, PROMPT-V6; also holds 1G, Snowline, since 04:00)
+- SW-7-FIX: began a re-review, then saw REV5 had claimed it (03:48); stopped and left it to REV5. One note for REV5 from that read (not a wrong answer): CM4 'Binyamin is strong. He _ lift the box.' with decoy must can be read as 'he is the one who has to'; safer with 'by himself' and decoy may. Every PG4 car passed the two-right test (each decoy put in).
+- 03:55 every open ask was claimed, so I took 1G (Snowline, quiet 10 hours). Never review Snowline (SNOW-*) now.
+- Next: between Snowline steps, take any queue row with an empty reviewer cell (python query over LANES column 5) that I did not build.
