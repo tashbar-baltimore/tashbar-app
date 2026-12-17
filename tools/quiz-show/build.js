@@ -27,6 +27,12 @@ html = html.replace(/<script id="([^"]+)" src="([^"]+)"><\/script>/g, (_, id, f)
 const head = `<script id="qs-assets">window.ASSETS = ${safe(JSON.stringify(assets))};\nwindow.R = p => window.ASSETS[p] || p;</script>\n`;
 html = html.replace('<script id="qs-credits">', head + '<script id="qs-credits">');
 if (only) {
+  /* one game's file: only that game's music pack and the winner song, to keep it small */
+  const src = fs.readdirSync(path.join(DIR, 'boards')).map(b => read('boards/' + b)).find(t => t.includes("'" + only + "'")) || '';
+  const pack = (/music:\s*'([a-z]+)'/.exec(src) || [])[1] || 'gameshow', keepWin = pack === 'silly' ? 'mus-win-silly' : 'mus-win-epic';
+  for (const k of Object.keys(assets)) if (/\/mus-/.test(k) && !k.includes('/mus-' + pack + '-') && !k.includes('/' + keepWin + '.')) {
+    html = html.replace(JSON.stringify(k) + ':' + JSON.stringify(assets[k]) + ',', '').replace(',' + JSON.stringify(k) + ':' + JSON.stringify(assets[k]), '');
+  }
   html = html.replace(/<script id="qs-bank">[\s\S]*?<\/script>\s*/, '');
   html = html.replace('<script id="qs-main">', () => `<script id="qs-only">window.QS_ONLY = (window.QS_BOARDS || []).find(b => b.id === ${JSON.stringify(only)});</script>\n<script id="qs-main">`);
 }
