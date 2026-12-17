@@ -39,6 +39,7 @@ for(let i=0;i<SEQ.length;i++){ const s=SEQ[i], L=I[s.id], K=knownAfter(i);
     const want = T.sound(x.show, {katan:T.KAT.has(x.show)});
     if(!T.same(want, x.say)) fail(s.id,k,x,'sounds like "'+want+'"');
     if(x.kind!=='real' && x.kind!=='line' && x.kind!=='part' && !T.clean(x)) fail(s.id,k,x,'a made-up item that is not clean');
+    if(x.kind==='made' || x.kind==='row') x.say.split(' ').forEach((w,j,ws)=>{ const b=w.split('-').map(y=>y.replace(/[^aeiouw]+$/,'')); if(b.some((y,q)=>q>0 && y===b[q-1]) || (j>0 && w===ws[j-1])) fail(s.id,k,x,'two beats that sound alike side by side'); });
     if(x.kind==='real' && !x.mean) fail(s.id,k,x,'a real word needs its meaning');
   }
   // every new thing of the lesson is read in his you-do and in each check

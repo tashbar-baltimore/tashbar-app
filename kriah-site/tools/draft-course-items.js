@@ -27,8 +27,8 @@ const EXTRA = [
 const KAT = new Set(['כָּל','חָכְמָה','קָרְבָּן','אָזְנַיִם','חָפְשִׁי','חָדְשִׁי']);
 const ALLREAL = WORDS.filter(w=>w.show!=='נַהַר' && w.show!=='פִּי').concat(EXTRA.filter(x=>!WORDS.some(w=>w.show===x.show)));   // נַהַר: the word is נָהָר; פִּי sounds like an English word children laugh at
 /* never: a holy name by chance, another religion, an unpleasant word (letters), or a sound that is rude in English, Hebrew or Yiddish */
-const BADSK = /יה|^אל$|^אלה|^אלק|שדי|ישו|צלב|כומר|מסגד|^מת$|מות|^דם$|^רע$|חרא|זונ|זין|^כוס$|תחת|פוץ|שמוק|קקי|חזיר|נבל|^גד$|^זב$|^נד|צרע|חטא|טמא|עונ|כרת|קבר|הרג|רצח|גנב|נאפ|זנה|פסל|^בעל$|עשתר|מניאק|^קומ$/;
-const RUDE = /^(pee|pi|pis|pish|piss|poo|poop|pu|poots|pootz|putz|potz|pawtz|kak|kaw?k|kok|kaka|kaki|drek|shit|sheet|shis|shmuk|shmok|tuch|tooch|toosh|tush|koos|kus|kos|fak|fuk|fook|fawk|dik|deek|dick|bich|beech|bitch|kum|koom|coon|koon|gay|rayp|ded|dayd|kawkaw|hor|hore|shays|shais|shik|id-?yot|da-?fook|man-?yak|sex|seks|zib|zeen|zin|dam|dawm|damn|hel|as|aws|ass|azz|bum|but|butt|boob|tit|teet|gawd|god|nawtzee|natzee|nee?g|kayk|goy|yech|yuk|yak|ich|ick|kil|keel|dai|dye|gun|dum|stoo|fart|cha-?raw|zo-?naw|ta-?chas|tem-?bel|ma-?yak)$/;
+const BADSK = /יה|^אל$|^אלה|^אלק|שד|ישו|צלב|כומר|מסגד|^מת$|מות|^דם$|^רע$|חרא|זונ|זין|^כוס$|תחת|פוץ|שמוק|קקי|חזיר|נבל|^גד$|^זב$|^נד|צרע|חטא|טמא|עונ|כרת|קבר|הרג|רצח|גנב|נאפ|זנה|פסל|^בעל$|עשתר|מניאק|^קומ$/;
+const RUDE = /^(pee|pi|pis|pish|piss|poo|poop|pu|poots|pootz|putz|potz|pawtz|kak|kaw?k|kok|kaka|kaki|drek|shit|sheet|shis|shmuk|shmok|tuch|tooch|toosh|tush|koos|kus|kos|fak|fuk|fook|fawk|dik|deek|dick|bich|beech|bitch|kum|koom|coon|koon|gay|rayp|ded|dayd|kawkaw|hor|hore|shays|shais|shik|id-?yot|da-?fook|man-?yak|sex|seks|zib|zeen|zin|dam|dawm|damn|hel|as|aws|ass|azz|bum|but|butt|boob|tit|teet|gawd|god|nawtzee|natzee|nee?g|kayk|goy|geez|jeez|gees|yech|yuk|yak|ich|ick|kil|keel|dai|dye|gun|dum|stoo|fart|cha-?raw|zo-?naw|ta-?chas|tem-?bel|ma-?yak)$/;
 const rude = say => { const w = say.toLowerCase().replace(/[^a-z' -]/g,''); return RUDE.test(w.replace(/[-' ]/g,'')) || w.split(/[-' ]+/).some(x=>RUDE.test(x)); };
 const skel = s => s.replace(/[^א-ת ]/g,'').replace(/[ךםןףץ]/g,c=>({'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'})[c]);
 const HOLY = /yaw-?vay|yah-?ve|ye-?ho|a-?do-?nai|e-?lo-?h|e-?lo-?k|sha-?dai|ay-?l$|^ayl/;
@@ -45,14 +45,15 @@ function endForm(id, K){ if(FIN.has(id)) return id==='ך' ? null : id; if(id==='
 function beat(form, v){ if(v==='shuruk') return form+'וּ'; if(v==='cholamvav') return form+'וֹ'; return form+MARK[v]; }
 const n = s => s.normalize('NFC');
 /* lone beats and made-up words */
-function sameAdj(say){ const b=say.split(/[- ]/); for(let i=1;i<b.length;i++) if(b[i]===b[i-1]) return true; return false; }
+function sameAdj(say){ const b=say.split(/[- ]/); for(let i=1;i<b.length;i++) if(b[i]===b[i-1]) return true; return say.split(' ').some(w=>{ const xs=w.split('-').map(x=>x.replace(/[^aeiouw]+$/,'')); return xs.some((x,i)=>i>0 && x===xs[i-1]); }); }   // never the same beat twice, or two beats that sound alike (vaw-vawz, chaw-chawv)
 const SILENT = new Set(['א','ע']);
 function items(K){
   const lets = [...K].filter(x=>NAME[x]), vows = ['kometz','pasach','segol','tzeirei','chirik','cholam','kubutz'].filter(v=>K.has(v)).concat(K.has('shuruk')?['shuruk']:[], K.has('cholamvav')?['cholamvav']:[]);
   const out = [];
   const push = (show, kind) => { show=n(show); if(/[\u05B4\u05B5\u05B6]\u05D9[\u05B0-\u05BB]/.test(show.normalize('NFD').replace(/\u05BC/g,''))) return;   /* a voweled Yud right after ee/ay/eh looks like the helper Yud */
+    if(/\u05B9\u05D5/.test(show.normalize('NFD').replace(/[\u05BC\u05C1\u05C2]/g,''))) return;   /* a Vov right after a Cholam looks like a Vov with a dot on top */
     const it={show, say:T.sound(show), kind}; if(!can(show,K) || !clean(it) || sameAdj(it.say)) return; out.push(it); };
-  const vowOK = (v,id) => !((v==='shuruk'||v==='cholamvav'||v==='cholam') && id==='ו');
+  const vowOK = (v,id) => !((v==='shuruk'||v==='cholamvav'||v==='cholam'||v==='kubutz') && id==='ו');
   for(const a of lets){ const f=startForm(a); if(!f) continue;
     for(const v of vows){ if(!vowOK(v,a)) continue; push(beat(f,v),'beat');
       if(K.has('closed')) for(const z of lets){ const e=endForm(z,K); if(!e || v==='cholamvav' && false) continue; push(beat(f,v)+e,'made'); }
@@ -67,12 +68,12 @@ function items(K){
     if(K.has('quiet')) ['kometz','pasach'].filter(v=>K.has(v)).forEach(v=>{ push(beat(f,v)+'ה','rule:quiet'); if(v==='kometz'){ push(beat(f,v)+'א','rule:quiet');
       for(const b of lets){ const g=midForm(b); if(g && !SILENT.has(b)) push(beat(f,'kometz')+beat(g,v)+'ה','rule:quiet'); } } });
     if(K.has('yud') && K.has('chirik') && a!=='י'){ push(f+'\u05B4י','rule:yud'); for(const z of lets){ const e=endForm(z,K); if(e && e!=='י') push(f+'\u05B4י'+e,'rule:yud'); } }
-    if(K.has('sheva') && !'אהעוי'.includes(a)) for(const b of lets){ const g=midForm(b); if(!g || b===a) continue; longV.forEach(v=>{ push(f+'\u05B0'+beat(g,v),'rule:sheva'); for(const z of lets){ const e=endForm(z,K); if(e) push(f+'\u05B0'+beat(g,v)+e,'rule:sheva'); } }); }
+    if(K.has('sheva') && !'אהעחוי'.includes(a)) for(const b of lets){ const g=midForm(b); if(!g || b===a) continue; longV.forEach(v=>{ push(f+'\u05B0'+beat(g,v),'rule:sheva'); for(const z of lets){ const e=endForm(z,K); if(e) push(f+'\u05B0'+beat(g,v)+e,'rule:sheva'); } }); }
     if(K.has('sheva2')) shortV.forEach(v=>{ for(const b of lets){ if('אהעוי'.includes(b) || FIN.has(b) || HARDL.has(b)) continue; for(const c2 of lets){ const h=hardMid(c2); if(!h || SILENT.has(c2) || c2==='ו') continue; longV.forEach(w=>push(beat(f,v)+b+'\u05B0'+beat(h,w),'rule:sheva2')); } } });
     if(K.has('kaf-sheva')) [...longV, ...shortV.filter(v=>v!=='kubutz')].forEach(v=>{ if(a==='כּ') return; for(const b of lets){ const g=midForm(b); if(g && !SILENT.has(b) && b!=='כ') push(beat(f,'kometz')+beat(g,v)+'ךְ','rule:kaf-sheva'); } });
-    if(K.has('endpasach')) ['tzeirei','cholam','shuruk'].filter(v=>K.has(v)).forEach(v=>['ח','ע'].forEach(g=>push(beat(f,v)+g+'\u05B7','rule:endpasach')));
+    if(K.has('endpasach') && a!=='ו') ['tzeirei','cholam','shuruk'].filter(v=>K.has(v)).forEach(v=>['ח','ע'].forEach(g=>push(beat(f,v)+g+'\u05B7','rule:endpasach')));
   }
-  if(K.has('chataf')) [['א','\u05B2'],['ע','\u05B2'],['ח','\u05B2'],['א','\u05B1']].forEach(([g,mk])=>{ for(const b of lets){ const m2=midForm(b); if(!m2 || SILENT.has(b)) continue; longV.forEach(v=>push(g+mk+beat(m2,v),'rule:chataf')); } });
+  if(K.has('chataf')) [['א','\u05B2'],['ע','\u05B2'],['ח','\u05B2'],['א','\u05B1']].forEach(([g,mk])=>{ for(const b of lets){ const m2=midForm(b); if(!m2 || SILENT.has(b) || (mk==='\u05B1' && b==='ה')) continue; longV.forEach(v=>push(g+mk+beat(m2,v),'rule:chataf')); } });
   return out;
 }
 module.exports = {EXTRA, ALLREAL, KAT, items, clean, rude};
@@ -131,7 +132,7 @@ const HAND = {   // lessons with too few letters for a generator: written by han
    wedo:[H('אָ','beat'), H('בָּ','beat'), H('בָּאָ','made')],
    youdo:[H('בָּ  אָ','row'), H('אָ  בָּ','row'), H('בָּ  אָ  בָּ','row'), H('אָ  בָּ  אָ','row'), H('בָּאָ  בָּ','row'), {show:'א', say:'Alef', kind:'name'}, {show:'בּ', say:'Beis', kind:'name'}, PK('בּ','כּ','Beis')],
    check:[H('אָ  בָּאָ','row'), H('בָּ  בָּאָ','row'), PK('כּ','בּ','Beis'), PK('א','בּ','Alef'), PS('אָ','בָּ','בָּ'), PS('בָּ','אָ','אָ')],
-   check2:[H('בָּאָ  אָ','row'), H('בָּאָ  בָּאָ','row'), PK('בּ','א','Beis'), PK('בּ','כּ','Beis'), PS('בָּ','אָ','בָּ'), H('בָּ  בָּ  אָ','row')] },
+   check2:[H('בָּאָ  אָ','row'), H('אָ  בָּאָ  בָּ','row'), PK('בּ','א','Beis'), PK('בּ','כּ','Beis'), PS('בָּ','אָ','בָּ'), H('בָּ  אָ  בָּאָ','row')] },
  'n:ב': {
    wedo:[H('בָּבָ','made'), H('אָבָ','made'), {show:'בּ   ב', say:'Beis, Veis', kind:'name'}],
    youdo:[H('בָּבָ','made'), H('אָבָ','made'), H('בָּאָבָ','made'), H('בָּבָאָ','made'), H('אָבָאָ','made'), {show:'ב', say:'Veis', kind:'name'}, PK('ב','בּ','Veis'), H('בָּ  אָבָ','row')],
@@ -140,8 +141,8 @@ const HAND = {   // lessons with too few letters for a generator: written by han
  'n:ך': {
    wedo:[H('גָּךָ','made'), H('הָךָ','made'), H('בָּאָךָ','made')],
    youdo:[H('זָךָ','made'), H('טָבָךָ','made'), H('יָדָךָ','made'), H('חָגָךָ','made'), H('דָּבָךָ','made'), {show:'ך', say:'Chaf at the end', kind:'name'}, PK('ך','ן','Chaf at the end'), H('כָּ  גָּךָ','row')],
-   check:[H('אָחָךָ','made'), H('וָזָךָ','made'), H('בָּגָךָ','made'), H('כָּךָ  הָ','row'), PK('ד','ך','Chaf at the end'), {show:'ך', say:'Chaf at the end', kind:'name'}],
-   check2:[H('הָבָךָ','made'), H('יָטָךָ','made'), H('גָּאָךָ','made'), H('טָ  חָךָ','row'), PK('ן','ך','Chaf at the end'), H('גָּבָךָ  כָּ','row')] },
+   check:[H('אָזָךָ','made'), H('וָזָךָ','made'), H('בָּגָךָ','made'), H('כָּךָ  הָ','row'), PK('ד','ך','Chaf at the end'), {show:'ך', say:'Chaf at the end', kind:'name'}],
+   check2:[H('הָבָךָ','made'), H('יָטָךָ','made'), H('גָּאָךָ','made'), H('טָ  זָךָ','row'), PK('ן','ך','Chaf at the end'), H('גָּבָךָ  כָּ','row')] },
  'n:katan': {   // the Kometz Katan is only in real words; rows put it beside a plain Kometz so he must tell them apart
    wedo:[H('כָּל','real',{mean:'all'}), H('חָכְמָה','real',{mean:'wisdom'}), H('כָּל  שָׁם','row')],
    youdo:[H('קָרְבָּן','real',{mean:'a korban'}), H('אָזְנַיִם','real',{mean:'ears'}), H('חָפְשִׁי','real',{mean:'free'}), H('כָּל  יוֹם','row'), H('כָּל  שָׁנָה','row'), H('חָכְמָה  טוֹבָה','row'), H('קָרְבָּן  חָדָשׁ','row'), H('שָׁלוֹם  כָּל','row')],
@@ -193,7 +194,7 @@ if(require.main===module && process.argv[2]==='write'){ const O=build(), fs=requ
 const ITEMS = {\n`;
   for(const [id,L] of Object.entries(O)){ js += ` ${JSON.stringify(id)}: {\n`; for(const k of ['wedo','youdo','check','check2']) js += `  ${k}: [\n${L[k].map(x=>'  '+line(x)).join(',\n')}\n  ],\n`; js += ' },\n'; }
   js += `};
-const API = {ITEMS, of: id => ITEMS[id] || null};
+const API = {ITEMS, LESSONS: ITEMS, of: id => ITEMS[id] || null};   // LESSONS: the name SPINE's system.js reads
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahItems = API;
 })(typeof self !== 'undefined' ? self : this);
 `;
