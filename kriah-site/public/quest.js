@@ -72,7 +72,7 @@ function next(){
   setPhase(s.ph);
   const first = Q.steps.findIndex(x=>x.ph===s.ph && !x.win===!s.win) === Q.k-1;   // HEART's wins open the warm-up with their own line
   if(first) say(s.win ? 'You know these. Read them!' : {review:'First, a warm-up. Read me these!', meet:null, ido:'Watch me first. Listen.', wedo:'Now together with me!', youdo:'Now you read!', words:'Real words now!', check:'Show me you have it!'}[s.ph] || Q.L.hook);
-  ({read, meet, model, together, stretch, end})[s.type](s, stage, ad, F); lift(F, null);
+  ({read, meet, model, together, stretch, end, breathe})[s.type](s, stage, ad, F); lift(F, null);
 }
 
 /* ---- the card: it floats in from the sky ---- */
@@ -96,6 +96,7 @@ function read(s, stage, ad){
   ad.querySelectorAll('[data-a]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.done) return; ad.dataset.done = '1'; const ok = b.dataset.a==='1';
     if(!it.ear) Q.o.clip(rec, ok ? 'RIGHT' : 'WRONG'); const ms = performance.now()-t0, tw = !ok && !it.ear && Q.o.twins ? Q.o.twins(it) : []; if(!it.ear && Q.o.record && !tw.length) Q.o.record(it, ok, ms); const mo = {day:Q.o.day, hint:!!s.again, src:s.ph==='review'?'w':'l', kind:it.kind, answer:it.answer, say:it.say, ask:it.ask, mean:it.mean}; if(it.show && !it.ear && (ok || !tw.length)) C().mark(Q.o.S, it.show, ok, mo); Q.o.save();
     const fk = (s.score ? 'k:' : '') + id, firstTime = !Q.firstTry[fk]; Q.firstTry[fk] = 1;   // the check counts its own first tries
+    Q.slipRun = ok ? 0 : (Q.slipRun||0) + 1; if(!ok && Q.slipRun===2 && !Q.breathed && root.KriahHeart && !it.ear){ Q.breathed = 1; Q.steps.splice(Q.k, 0, {ph:s.ph, type:'breathe'}); }   // HEART: a hard moment: breathe with the lantern (once a lesson), after the fix
     if(s.score && firstTime){ Q.total++; if(ok) Q.score++; }
     if(ok){ if(it.mean && !it.ear) c.insertAdjacentHTML('beforeend', `<p class="qmean">${esc(it.mean)}</p>`);   // now he sees what it means
       if(firstTime){ Q.right++; const ch = Q.W.front.querySelector('.qchest b'); ch.textContent = Q.right; ch.parentNode.classList.remove('pop'); void ch.offsetWidth; ch.parentNode.classList.add('pop'); }
@@ -179,6 +180,10 @@ function stretch(s, stage, ad){ const moves = [['Stand up tall like a guard!','ð
   card(stage, `<div class="qbig ear">${m[1]}</div><p class="qname">${esc(m[0])}</p>`, 'stretch'); say('Royal stretch! ' + m[0]); Q.W.G.pose(3);
   setTimeout(() => { if(Q){ Q.W.G.pose(1); go(Q.W.front, 'Next', next, 100); } }, 6000); }
 
+/* HEART: two slips in a row: a calm moment with a breathing lantern; the grown-up gets the words to say (WORLD-PLAN 4.8) */
+function breathe(s, stage, ad){ const B = root.KriahHeart.breathe(Q.o.name);
+  card(stage, `<div class="qlantern" aria-hidden="true"><i></i></div><p class="qname">${esc(B.kid)}</p>`, 'breathe'); say(B.guide);
+  ad.innerHTML = `<p class="qwhat">${esc(B.adult)}</p>`; ad.hidden = false; go(Q.W.front, 'Next', next, B.ms); }
 /* the end: the check decides (80%); a new jewel; the castle opens at the end of a land */
 function end(s, stage, ad){
   const o = Q.o, r = typeof Q.i==='string' && !Q.i.startsWith('rep:') ? {pass:true, next:-1, landDone:false, land:Q.L.land} : C().finish(o.S, Q.i, Q.score, Q.total, o.day); o.save(true); setPhase('end');

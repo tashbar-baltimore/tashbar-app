@@ -681,3 +681,5 @@ body.kkcalm .qbig{font-size:clamp(120px,16vw,210px)}body.kkcalm .qbig.word{font-
 @media (max-width:760px){body.kkcalm .qbig{font-size:118px}body.kkcalm .qbig.word{font-size:78px}body.kkcalm .qbig.line{font-size:40px}}
 body.kkcalm .qcard{transition-duration:.9s}body.kkcalm .qbanner{animation-duration:1.6s}
 .qadult .qpraise{flex-basis:100%;text-align:center}.qadult .qhome{flex-basis:100%;text-align:center;font-weight:700}
+.qcard.breathe .qlantern{width:120px;height:120px;margin:6px auto 10px;border-radius:50%;background:radial-gradient(circle,#fff6c8 0,#ffd34d 38%,rgba(255,180,60,.25) 66%,transparent 72%);animation:kkbreathe 7s ease-in-out infinite}
+@keyframes kkbreathe{0%,100%{transform:scale(.7);opacity:.75}45%{transform:scale(1.15);opacity:1}}

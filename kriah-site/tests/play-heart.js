@@ -1,7 +1,7 @@
 // HEART (public/heart.js, WORLD-PLAN section 4) on the real screens, at Chromebook and phone size.
 // A boy who has read before comes back after missed days: the guide welcomes him back; his lesson opens with 3 he already
 // reads ("You know these"), then the warm-up and the lesson; the end shows the grown-up one exact thing to praise; the grown-up
-// page shows days this month (never a streak) and "Slow and big", which makes the letters bigger in the next lesson.
+// page shows days this month (two slips in a row bring a breathing lantern; a new rank's line is never the same twice) (never a streak) and "Slow and big", which makes the letters bigger in the next lesson.
 const {chromium}=require('playwright'),KK=require('./kk.js'),path=require('path'),http=require('http'),fs=require('fs');
 let bad=0; const ok=(c,m)=>{ console.log((c?'ok   ':'FAIL ')+m); if(!c) bad++; };
 const root=path.join(__dirname,'../public'),art=path.join(__dirname,'../../art/sounds'),out=process.env.OUT||require('os').tmpdir();
@@ -25,15 +25,18 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  const first=await p.evaluate(()=>{ const q=document.querySelector('.qcard.in:not(.out)'); return q?q.textContent.trim():''; });
  ok(await p.evaluate(f=>{ const S=window.__kriah.K.S, C=KriahCourse, Y=KriahSystem; return [...C.skillsOf(f)].length>0 && [...C.skillsOf(f)].every(id=>['solid','once'].includes(Y.state(S,id))); }, first), W+': the first card is made only of skills he reads ('+first+')');
  await p.screenshot({path:out+'/heart-win-'+W+'.png'});
- let ends=false;
+ let ends=false, reads=0, breathed=false;
  for(let k=0;k<300;k++){
   const st=await p.evaluate(()=>({orb:!!document.querySelector('.qorb:not(.on)'),ok:!!document.querySelector('.qadult:not([hidden]) .qok'),go:(document.querySelector('.qgo.in:not(.gone):not([disabled])')||{}).textContent||'',end:!!document.querySelector('.qcard.end')}));
   if(st.orb){ for(let i=0;i<3;i++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(60);} await p.waitForTimeout(700); continue; }
   if(st.end && /courtyard/.test(st.go)){ ends=true; break; }
-  if(st.ok){ await p.click('.qok',{force:true}); await p.waitForTimeout(900); continue; }
+  if(await p.$('.qcard.breathe.in:not(.out)') && !breathed){ breathed=true; await p.waitForTimeout(1500); await p.screenshot({path:out+'/heart-breathe-'+W+'.png'}); }
+  const tw=await p.$('[data-tw]'); if(tw){ await p.click('[data-tw=""]',{force:true}); await p.waitForTimeout(900); continue; }
+  if(st.ok){ reads++; await p.click(reads===5||reads===6?'.qno':'.qok',{force:true}); await p.waitForTimeout(900); continue; }
   if(st.go){ await p.click('.qgo',{force:true}); await p.waitForTimeout(450); continue; }
   await p.waitForTimeout(250); }
  ok(ends, W+': the lesson plays to its end');
+ ok(breathed, W+': two slips in a row bring the breathing lantern (once)');
  const pr=await p.evaluate(()=>{ const e=document.querySelector('.qadult:not([hidden]) .qpraise'), r=e&&e.getBoundingClientRect(); return e?{t:e.textContent, fits:r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight}:null; });
  ok(pr && /^Tell him: ".+"$/.test(pr.t) && pr.fits, W+': the grown-up sees one exact thing to praise ('+(pr&&pr.t)+')');
  await p.screenshot({path:out+'/heart-praise-'+W+'.png'});
