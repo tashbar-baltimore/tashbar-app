@@ -93,7 +93,7 @@ GRU({
     T('Avi took Elis cup and Shmulis plate.', ['Elis', 'Shmulis'], NM, 'Eli owns the cup. Shmuli owns the plate: <b>Eli\'s</b>, <b>Shmuli\'s</b>.'),
     P('Which word fits? (one bunny)', sh('The ___ ears are long.'), ['bunny\'s', 'bunnys', 'bunnies'], 0, 'One bunny has the ears: <b>bunny\'s</b>.'),
     B('Chaim\'s kite flew high.', BW, 'Chaim owns the kite: <b>Chaim\'s kite</b>.', ['Chaims'], { show: sh('The kite belongs to Chaim. It flew high.') }),
-    W('How do you write it? Who\'s right?', sh('The pen belongs to one goat.'), ['Shmuli', 'The goats pen. The s shows the owner.'], ['Naftali', 'The goat\'s pen. One owner gets \'s.'], 1, 'One goat owns the pen: <b>the goat\'s pen</b>.', { c: ['Dovid', 'The goats\' pen. The mark goes last.'] }),
+    W('How do you write it? Who\'s right?', sh('The pen belongs to one goat.'), ['Naftali', 'The goats pen. The s shows the owner.'], ['Shmuli', 'The goat\'s pen. One owner gets \'s.'], 1, 'One goat owns the pen: <b>the goat\'s pen</b>.', { c: ['Dovid', 'The goats\' pen. The mark goes last.'] }),
     P('What does the \'s in Eli\'s tell you?', sh('Eli\'s boots are wet.'), ['There are two Elis.', 'Eli owns the boots.', 'Eli is wet.'], 1, 'The \'s shows an owner: Eli has the boots.'),
     P('Which word needs \'s?', sh('Two boys sat on Zeidys bench.'), ['boys', 'Zeidys', 'bench'], 1, 'Zeidy owns the bench: <b>Zeidy\'s</b>. Boys is more than one.'),
     P('One cat has a bed. Which is right?', '', ['the cats bed', 'the cats\' bed', 'the cat\'s bed'], 2, 'One cat: <b>the cat\'s bed</b>.'),

@@ -4,25 +4,26 @@
    lesson data, never by the text on the button, so no answer can change. Seat 3L2. */
 (function () {
   var st = document.createElement('style');
-  st.textContent = '.apo{color:#b5541c;font-weight:700;font-size:1.35em;line-height:0;padding:0 .04em;position:relative;top:.06em}';
+  st.textContent = 'tl-apw{white-space:nowrap}tl-apo{color:#b5541c;font-weight:700;font-size:1.35em;line-height:0;padding:0 .04em;position:relative;top:.06em}';
   document.head.appendChild(st);
   var RX = /([A-Za-z])['\u2019]/;
   function wrap(root) {
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, todo = [];
     while ((n = w.nextNode())) {
       var p = n.parentNode;
-      if (!p || /^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.nodeName) || (p.classList && p.classList.contains('apo'))) continue;
+      if (!p || /^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.nodeName) || (p.closest && p.closest('tl-apo, tl-apw, #nav, .st-go, .st-top, header'))) continue;   /* never the kit's own buttons (BUTTON-SYSTEM) */
       if (RX.test(n.nodeValue)) todo.push(n);
     }
-    todo.forEach(function (t) {
-      var f = document.createDocumentFragment(), parts = t.nodeValue.split(/(['\u2019])/);
-      parts.forEach(function (s, i) {
-        if (s === "'" || s === '\u2019') {
-          var prev = parts[i - 1] || '';
-          if (/[A-Za-z]$/.test(prev)) { var sp = document.createElement('span'); sp.className = 'apo'; sp.textContent = '\u2019'; f.appendChild(sp); return; }
-        }
-        if (s) f.appendChild(document.createTextNode(s));
-      });
+    todo.forEach(function (t) {   /* word + mark + its end mark stay on one line: <tl-apw>boys<tl-apo>’</tl-apo>.</tl-apw> (custom tags: the point box styles every span as its label) */
+      var f = document.createDocumentFragment(), rx = /([A-Za-z]+)['\u2019]([A-Za-z]*[.,!?]*)/g, v = t.nodeValue, last = 0, m;
+      while ((m = rx.exec(v))) {
+        if (m.index > last) f.appendChild(document.createTextNode(v.slice(last, m.index)));
+        var w = document.createElement('tl-apw'); w.appendChild(document.createTextNode(m[1]));
+        var sp = document.createElement('tl-apo'); sp.textContent = '\u2019'; w.appendChild(sp);
+        if (m[2]) w.appendChild(document.createTextNode(m[2]));
+        f.appendChild(w); last = rx.lastIndex;
+      }
+      if (last < v.length) f.appendChild(document.createTextNode(v.slice(last)));
       t.parentNode.replaceChild(f, t);
     });
   }

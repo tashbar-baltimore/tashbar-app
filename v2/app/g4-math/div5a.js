@@ -4,7 +4,7 @@
    Big moment: five packing jobs, each a division with a remainder. Shared pieces: g4.js. */
 (function () {
   var R = PV.rnd, B = G4.big, F = PV.fmt;
-  var PIC = { scene: '/pics/lang-gram-purim-bags.webp', alt: 'Boys in simple Purim costumes fill colorful mishloach manos bags with hamantaschen, clementines and juice boxes', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/lang-gram-purim-bags.webp', alt: 'Boys in simple Purim costumes fill colorful mishloach manos bags with hamantaschen, clementines and juice boxes', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
   var trio = function () { var b = R(3, 9), q = R(5, 12), r = R(1, b - 1); return { a: q * b + r, b: b, q: q, r: r }; };
   var I = {
@@ -62,8 +62,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which 6s fact is close to 39, not over?', false]; var it = I.rem({ a: 39, b: 6, q: 6, r: 3 }); it.pay = '6 R 3!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Can the left over make one more group?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 30 ÷ 4? Who\'s right?', show: B('30 ÷ 4'),
-      opts: [{ name: 'Dovid', say: '7 R 2', pic: PIC.dovid }, { name: 'Chaim', say: '6 R 6', pic: PIC.chaim }], right: 0,
-      why: '6 R 6 leaves 6, and 6 holds one more 4. 4 × 7 = 28, 30 − 28 = 2: <b>7 R 2</b>.', pay: 'Dovid filled every group!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '6 R 6', pic: PIC.dovid }, { name: 'Chaim', say: '7 R 1', pic: PIC.chaim }, { name: 'Eli', say: '7 R 2', pic: PIC.eli }], right: 2,
+      why: '6 R 6 leaves 6, and 6 holds one more 4. 4 × 7 = 28, 30 − 28 = 2: <b>7 R 2</b>. Chaim took away wrong.', pay: 'Eli filled every group!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['350 is 35 tens.', true];
     PV.ask(sc, { kind: 'pad', n: 70, say: 'What is 350 ÷ 5?', show: Q('350 ÷ 5 = ?'), why: '35 tens ÷ 5 = 7 tens: <b>70</b>.' }, 'learn', PV.go); } });

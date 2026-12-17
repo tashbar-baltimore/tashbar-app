@@ -4,7 +4,7 @@
    he writes what is left, the next digit comes down; a place where it does not fit gets a 0. Big moment: five shipments. Shared pieces: g4.js. */
 (function () {
   var R = PV.rnd, B = G4.big, F = PV.fmt;
-  var PIC = { scene: '/pics/core-math-ops0401-today.webp', alt: 'Two boys point at chumashim standing in neat rows on a long bookshelf', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-ops0401-today.webp', alt: 'Two boys point at chumashim standing in neat rows on a long bookshelf', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
   var ld = function (a, b, say) { var q = Math.floor(a / b), r = a % b; return { kind: 'ldiv', a: a, b: b, n: q, r: r, say: say || 'Divide ' + F(a) + ' ÷ ' + b + '. Start on the left.', short: F(a) + ' ÷ ' + b,
     why: F(a) + ' ÷ ' + b + ' = <b>' + F(q) + (r ? ' R ' + r : '') + '</b>. Check: ' + F(q) + ' × ' + b + (r ? ' + ' + r : '') + ' = ' + F(a) + '.' }; };
@@ -74,8 +74,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['How many 3s fit in 8?', false]; var it = ld(84, 3); it.pay = '28!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Check: answer × 4.', true];
     PV.ask(sc, { kind: 'who', say: 'What is 812 ÷ 4? Who\'s right?', show: B('812 ÷ 4'),
-      opts: [{ name: 'Dovid', say: '23', pic: PIC.dovid }, { name: 'Chaim', say: '203', pic: PIC.chaim }], right: 1,
-      why: '8 ÷ 4 = 2. 1 ÷ 4: none, write 0. 12 ÷ 4 = 3. <b>203</b>. Check: 203 × 4 = 812. (23 × 4 = 92.)', pay: 'Chaim kept the 0!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '203', pic: PIC.dovid }, { name: 'Chaim', say: '23', pic: PIC.chaim }, { name: 'Eli', say: '230', pic: PIC.eli }], right: 0,
+      why: '8 ÷ 4 = 2. 1 ÷ 4: none, write 0. 12 ÷ 4 = 3. <b>203</b>. Check: 203 × 4 = 812. (23 × 4 = 92. 230 × 4 = 920.)', pay: 'Dovid kept the 0 in its place!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['1 is less than 5. Use 13.', true]; PV.ask(sc, ld(137, 5), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['After the 4, how many 7s in 2?', true]; PV.ask(sc, ld(2821, 7), 'learn', PV.go); } });
