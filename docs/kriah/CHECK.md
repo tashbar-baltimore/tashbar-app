@@ -49,12 +49,17 @@ Noted, small, not changed: the look-alike clue for ח/ת says "Suf has a foot" a
   Dots after a prefix are right (בְּגַן, וְדָג, וְכֶסֶף with no dot). Small, not wrong: "shab-baws" there and "shab-bos" in the siddur words;
   "baw-rooch" there and "baw-ruch" in brain.js (one spelling of the sounds would be kinder to a parent). FIXED in #1491: brain.js now writes "shab-baws" and "baw-rooch" too.
 - PRACTICE #1498 (Catch with a nekudah pair) and #1500 (Which picture? with nekudos): the pairs show under a plain Mem (מָ / מַ, מוּ for Shuruk), right.
-- PRACTICE #1497 (memory pictures in Fix it now): right, except the quiet-letter beat above.
+- PRACTICE #1497 (memory pictures in Fix it now): right, except the quiet-letter beat above (fixed in #1507).
+- LIB #1504 (live 2026-12-17), 6 more books and Shema: Veahavta: every word read mark by mark with its sound and meaning. No errors.
+  Shema matches the siddur (בַדֶּרֶךְ with no dot after וּבְלֶכְתְּךָ; נַפְשְׁךָ naf-sh'chaw, the second of two Shevas said).
+  One difference for the rebbe (below): the book reads לְבָבְךָ "l'vawv-chaw", brain.js's phrase "l'vaw-v'chaw".
+- Test note for PRACTICE: `tests/play-local.js` "Fix it now" counts exactly 3 steps, but since #1497 a word with a letter not yet solid
+  gets 4 (the picture step first). It fails about 1 run in 7 locally (main too); GitHub's Kriyah step retries once. Count 3 or 4.
 
 ## Next (in order)
 1. Check every new piece other seats publish, the day it reaches main (FRONT: gate, world, course; LIB; CHUMASH; PRACTICE).
 
 ## For the rebbe to check
-- Row 12: בְּכָל לְבָבְךָ read l'vaw-v'chaw (said Sheva). If the school reads it l'vawv-chaw, say so and it goes back.
+- Row 12: בְּכָל לְבָבְךָ read l'vaw-v'chaw (said Sheva) in brain.js, but l'vawv-chaw (quiet Sheva) in the library's Shema book. Pick one; both places change to it.
 - Rows 6-11: the six rule texts (grown-up screens only).
 - Row 13: is "Sheva. Two dots. Shh!" right for a boy who first meets the Sheva at the start of a word (said quickly)? If not, the line becomes "Sheva. Two dots. Quick!" and the picture is re-ordered.
