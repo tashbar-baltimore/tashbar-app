@@ -7,15 +7,16 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function rnd(n) { return Math.floor(Math.random() * n); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function dig(n) { n = Number(n); return [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10]; }
+  function dig(n) { n = Number(n); return [Math.floor(n / 100) % 10, Math.floor(n / 10) % 10, n % 10]; }   /* hundreds mod 10: The Quarry has thousands */
   var PLACE = ['hundreds', 'tens', 'ones'], ONE = ['hundred', 'ten', 'one'], WORTH = [100, 10, 1];
   var PIECE = ['slab', 'beam', 'block'], PIECES = ['slabs', 'beams', 'blocks'];
-  var OPS = { K1: 'build', K2: 'build', K3: 'hop', K4: 'jump', K5: 'jump', A1: 'jump', A2: 'build', A3: 'place', A4: 'stretch', A5: 'join', A6: 'jump', A7: 'cmp', A8: 'jump', A9: 'jump', B1: 'build', B2: 'place', B3: 'which', B4: 'has', E1: 'stretch', E2: 'part', E3: 'join', C1: 'cmp', C2: 'order', J1: 'jump', J2: 'jump', J3: 'jump', J4: 'hop', D1: 'jump', D2: 'jump', D3: 'jump', D4: 'jump' };
+  var OPS = { K1: 'build', K2: 'build', K3: 'hop', K4: 'jump', K5: 'jump', A1: 'jump', A2: 'build', A3: 'place', A4: 'stretch', A5: 'join', A6: 'jump', A7: 'cmp', A8: 'jump', A9: 'jump', B1: 'build', B2: 'place', B3: 'which', B4: 'has', E1: 'stretch', E2: 'part', E3: 'join', C1: 'cmp', C2: 'order', J1: 'jump', J2: 'jump', J3: 'jump', J4: 'hop', D1: 'jump', D2: 'jump', D3: 'jump', D4: 'jump', Q1: 'build', Q2: 'cmp', Q3: 'jump' };
   function opOf(lv) { return OPS[lv] || ''; }
   /* numbers in words, for the voice ("nine hundred eighty-seven") */
   var U1 = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
   var T1 = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
   function words(n) { n = Number(n); if (n < 20) return U1[n]; if (n < 100) return T1[Math.floor(n / 10)] + (n % 10 ? '-' + U1[n % 10] : '');
+    if (n >= 1000) return U1[Math.floor(n / 1000)] + ' thousand' + (n % 1000 ? ' ' + words(n % 1000) : '');   /* The Quarry, to 9,999 */
     return U1[Math.floor(n / 100)] + ' hundred' + (n % 100 ? ' ' + words(n % 100) : ''); }
   function count(n, i) { return n + ' ' + (n === 1 ? ONE[i] : PLACE[i]); }
   function parts(n) { var d = dig(n); return d.map(function (x, i) { return x * WORTH[i]; }).filter(function (x) { return x; }); }
@@ -74,7 +75,8 @@
   }
   function missSay(it, a) {
     var op = opOf(it.lv), d = it.d;
-    if (op === 'build' || op === 'place' || op === 'join') return a + ' is ' + placeWords(dig(a), true) + '.';
+    if (op === 'build' || op === 'place' || op === 'join') { var th = Math.floor(Number(a) / 1000), rest = Number(a) % 1000;   /* The Quarry: the thousands first */
+      return a + ' is ' + (th ? th + ' thousand' + (th > 1 ? 's' : '') + (rest ? ', ' : '') : '') + (rest || !th ? placeWords(dig(a), true) : '') + '.'; }
     if (op === 'which') return 'The ' + String(d[0]).charAt(d[1]) + ' is in the ' + a + ' place.';
     if (op === 'has') return a + ' has ' + d[1] + ' in the ' + PLACE[d[0]] + '.';
     if (op === 'stretch') return d[0] + ' = ' + a + '.';
@@ -101,6 +103,11 @@
     jump: [['Which piece moves? Block 1, beam 10, slab 100.', 'More: put one on. Less: take one off.', 'Ten blocks make one beam.', 'One beam breaks into ten blocks.'], '463 + 10 = 473. 295 + 10 = 305.'],
     hop: [['Find the digit that changed.', 'Its place says the piece: block, beam, slab.', 'Bigger? Put one on. Smaller? Take one off.'], '624 into 524: take off one slab. -100.']
   };
+  var HOWQ = {   /* The Quarry (to 9,999): the cube is a thousand */
+    build: [['Thousands digit: that many cubes.', 'Then slabs, beams, blocks.', 'A zero? None of that piece.'], 'Build 3,045: 3 cubes, 0 slabs, 4 beams, 5 blocks.'],
+    cmp: [['Thousands first. More cubes wins.', 'Same cubes? Look at the slabs.', 'Then beams, then blocks.'], '4,120 > 3,980: 4 thousands beats 3 thousands.'],
+    jump: [['Which piece moves? Cube 1000, slab 100.', 'More: put one on. Less: take one off.', 'Ten slabs make a cube. A cube breaks into ten slabs.'], '2,950 + 100 = 3,050. 6,400 − 1000 = 5,400.']
+  };
   var HOWD = {   /* The Stone Yard, adding and subtracting (D1-D4): the pieces trade as real ones do */
     add: [['Put on the slabs, beams and blocks of the second number.', 'Ten blocks? They snap into a beam.', 'Ten beams? They make a slab.'], '47 + 38: 7 beams, 15 blocks, so 1 beam more: 85.'],
     sub: [['Take off the slabs, beams and blocks of the second number.', 'Not enough blocks? Break a beam into ten.', 'Not enough beams? Break a slab.'], '52 − 27: break a beam, then 25 are left.']
@@ -122,22 +129,26 @@
     jump: [['Plus: put on blocks.', 'Minus: take blocks off.', 'Count what is on the wagon.'], '5 + 2 = 7. 5 − 2 = 3.'],
     tens: [['Ten more: put on one beam.', 'Count the beams by tens.'], '30 + 10 = 40.']
   };
-  function howTo(it) { var h = (it.lv === 'K5' && HOW0.tens) || (/^K/.test(it.lv) && HOW0[opOf(it.lv)]) || (it.lv === 'A6' && HOW1.addon) || (it.lv === 'A8' && HOW1.tenml) || (it.lv === 'A9' && HOW1.takt) || (/^D[13]$/.test(it.lv) && HOWD.add) || (/^D[24]$/.test(it.lv) && HOWD.sub) || (/^A/.test(it.lv) && HOW1[opOf(it.lv)]) || HOW[opOf(it.lv)] || HOW.build, st = h[0];
+  function howTo(it) { var h = (it.lv === 'K5' && HOW0.tens) || (/^K/.test(it.lv) && HOW0[opOf(it.lv)]) || (it.lv === 'A6' && HOW1.addon) || (it.lv === 'A8' && HOW1.tenml) || (it.lv === 'A9' && HOW1.takt) || (/^D[13]$/.test(it.lv) && HOWD.add) || (/^D[24]$/.test(it.lv) && HOWD.sub) || (/^Q/.test(it.lv) && HOWQ[opOf(it.lv)]) || (/^A/.test(it.lv) && HOW1[opOf(it.lv)]) || HOW[opOf(it.lv)] || HOW.build, st = h[0];
     if (it.lv === 'A1' && Math.abs(Number(it.d[1])) === 10) st = [st[1], st[0], st[2]];   /* Remember names the piece this order moves */
     return { steps: st, example: h[1] }; }
   function loadSvg(n, mark) {
-    var d = dig(n), x = n < 100 ? 34 : 4, s = '', u = 6, g = 1, i, j, k;   /* below 100 the tens label needs room on the left */
+    var d = dig(n), x = n < 100 ? 34 : 4, s = '', u = 6, g = 1, i, j, k, th = Math.floor(n / 1000), x0 = x;   /* below 100 the tens label needs room on the left */
     function sq(x0, y0, col) { return '<rect x="' + x0 + '" y="' + y0 + '" width="' + (u - g) + '" height="' + (u - g) + '" fill="' + col + '"/>'; }
     var cols = ['#c8432f', '#2f6ea8', '#f2b632'], edge = ['#7a2416', '#173f66', '#9a6a08']   /* RULES 15: slab red, beam blue, block yellow, as in the yard */, top = 6, H = 10 * u, groups = [];
+    for (i = 0; i < th; i++) { var cx0 = x + i * 20, cs = 10 * u - g;   /* The Quarry: a cube of 1000, drawn as a box with its top and side */
+      s += '<path d="M' + (cx0 + 8) + ' ' + (top - 6 + 6) + ' l8 -8 h' + cs + ' l-8 8 z" fill="#8fb15a" stroke="#33461a" stroke-width="1.2"/><path d="M' + (cx0 + 8 + cs) + ' ' + top + ' l8 -8 v' + cs + ' l-8 8 z" fill="#557230" stroke="#33461a" stroke-width="1.2"/><rect x="' + (cx0 + 8) + '" y="' + top + '" width="' + cs + '" height="' + cs + '" fill="#6b8f3a" stroke="#33461a" stroke-width="1.2"/>'; }
+    var xt = x; if (th) { x += (th - 1) * 20 + 10 * u + 24; }
     for (i = 0; i < d[0]; i++) { var t = ''; for (j = 0; j < 10; j++) for (k = 0; k < 10; k++) t += sq(x + k * u, top + j * u, cols[0]); s += '<g>' + t + '<rect x="' + x + '" y="' + top + '" width="' + (10 * u - g) + '" height="' + (H - g) + '" fill="none" stroke="' + edge[0] + '" stroke-width="1.2"/></g>'; x += 10 * u + 4; }
-    groups.push([n < 100 ? 34 : 4, x]); var x1 = x + (d[0] ? 6 : 0); x = x1;
+    groups.push([th ? xt + (th - 1) * 20 + 10 * u + 24 : n < 100 ? 34 : 4, x]); var x1 = x + (d[0] ? 6 : 0); x = x1;
     for (i = 0; i < d[1]; i++) { var b = ''; for (j = 0; j < 10; j++) b += sq(x, top + j * u, cols[1]); s += b + '<rect x="' + x + '" y="' + top + '" width="' + (u - g) + '" height="' + (H - g) + '" fill="none" stroke="' + edge[1] + '" stroke-width="1.2"/>'; x += u + 3; }
     groups.push([x1, x]); var x2 = x + (d[1] ? 6 : 0); x = x2;
     for (i = 0; i < d[2]; i++) { s += sq(x, top + H - u, cols[2]) + '<rect x="' + x + '" y="' + (top + H - u) + '" width="' + (u - g) + '" height="' + (u - g) + '" fill="none" stroke="' + edge[2] + '" stroke-width="1.2"/>'; x += u + 3; }
     groups.push([x2, x]); var w = Math.max(x + 34, 120), lab = '';
-    [0, 1, 2].forEach(function (p) { if (p === 0 && n < 100) return; var gx = groups[p], cx = d[p] ? (gx[0] + gx[1]) / 2 : gx[0] + 8, on = mark && mark.indexOf(p) >= 0;
+    if (th) lab += '<text x="' + (xt + 8 + ((th - 1) * 20 + 10 * u) / 2) + '" y="' + (top + H + 15) + '" text-anchor="middle" font-size="15" font-weight="600" fill="#3a2a14">' + th + ' thousand' + (th > 1 ? 's' : '') + '</text>';
+    [0, 1, 2].forEach(function (p) { if (p === 0 && n < 100) return; if (th && !d[p]) return;   /* The Quarry: a zero place has no pile and no label (no labels on top of each other) */ var gx = groups[p], cx = d[p] ? (gx[0] + gx[1]) / 2 : gx[0] + 8, on = mark && mark.indexOf(p) >= 0;
       lab += '<text x="' + cx + '" y="' + (top + H + 15 + (p === 1 ? 17 : 0)) + '" text-anchor="middle" font-size="15" font-weight="' + (on ? 800 : 600) + '" fill="' + (on ? '#b3460c' : '#3a2a14') + '">' + d[p] + ' ' + (d[p] === 1 ? ONE[p] : PLACE[p]) + '</text>'; });
-    return '<svg class="tly-why" viewBox="0 0 ' + w + ' ' + (top + H + 40) + '" width="' + Math.min(360, w * 1.15) + '" role="img" aria-label="' + esc(n + ': ' + placeWords(d)) + '">' + s + lab + '</svg>';
+    return '<svg class="tly-why" viewBox="0 0 ' + w + ' ' + (top + H + 40) + '" width="' + Math.min(360, w * 1.15) + '" role="img" aria-label="' + esc(n + ': ' + (th ? th + ' thousand' + (th > 1 ? 's' : '') + ', ' : '') + placeWords(d)) + '">' + s + lab + '</svg>';
   }
   function why(it, a) {
     var op = opOf(it.lv), d = it.d;

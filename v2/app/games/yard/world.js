@@ -170,10 +170,10 @@ export async function createYard(canvas) {
   /* RULES 15 (HoS 2026-12-16: "the student knows right away which thing they push is the hundreds, is the tens, and ones"): each piece has
      its own shape, its own colour (slab red, beam blue, block yellow: the same on the buttons, the tallies and every picture) and its value
      painted big on it ("100", "10", "1"). The slab shows its 10 x 10 grid, the beam its 10 cells. */
-  const KC = { slab: { fill: '#c8432f', ink: '#ffffff', side: 0xa83a28 }, beam: { fill: '#2f6ea8', ink: '#ffffff', side: 0x25588a }, block: { fill: '#f2b632', ink: '#3a2400', side: 0xd59a1c } };
-  const VAL = { slab: '100', beam: '10', block: '1' };
+  const KC = { slab: { fill: '#c8432f', ink: '#ffffff', side: 0xa83a28 }, beam: { fill: '#2f6ea8', ink: '#ffffff', side: 0x25588a }, block: { fill: '#f2b632', ink: '#3a2400', side: 0xd59a1c }, cube: { fill: '#6b8f3a', ink: '#ffffff', side: 0x557230 } };   /* cube: the thousand (The Quarry, YARD-3) */
+  const VAL = { slab: '100', beam: '10', block: '1', cube: '1000' };
   function pieceTex(kind, glow, plain) {
-    const nx = kind === 'slab' ? 10 : 1, ny = kind === 'block' ? 1 : 10, u = kind === 'slab' ? 26 : 64, c = document.createElement('canvas'); c.width = nx * u; c.height = ny * u; const x = c.getContext('2d');
+    const nx = kind === 'slab' || kind === 'cube' ? 10 : 1, ny = kind === 'block' ? 1 : 10, u = kind === 'slab' || kind === 'cube' ? 26 : 64, c = document.createElement('canvas'); c.width = nx * u; c.height = ny * u; const x = c.getContext('2d');
     x.fillStyle = KC[kind].fill;   /* a wrong piece keeps its colour (it is still a beam); it glows red */ x.fillRect(0, 0, c.width, c.height);
     try { if (goldImg.complete && goldImg.naturalWidth) { x.globalAlpha = 0.22; x.drawImage(goldImg, 0, 0, c.width, c.height); x.globalAlpha = 1; } } catch (e) {}
     if (kind !== 'block') for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 2; x.strokeRect(i * u + 1, j * u + 1, u - 2, u - 2); }
@@ -182,6 +182,7 @@ export async function createYard(canvas) {
     if (!plain) { x.save();
       /* YARD-R15: the slabs fan, so only each slab's right edge shows: the 100 sits in that strip, near the top, on every slab */
       if (kind === 'slab') { x.translate(c.width - 46, 34); x.font = '900 46px Andika, "Trebuchet MS", sans-serif'; }
+      else if (kind === 'cube') { x.translate(c.width / 2, c.height / 2); x.font = '900 74px Andika, "Trebuchet MS", sans-serif'; }   /* the cube: 1000 big on every face */
       else { x.translate(c.width / 2, c.height / 2); if (kind === 'beam') { x.rotate(-Math.PI / 2); x.font = '900 60px Andika, "Trebuchet MS", sans-serif'; } else x.font = '900 52px Andika, "Trebuchet MS", sans-serif'; }
       x.strokeText(VAL[kind], 0, 4); x.fillText(VAL[kind], 0, 4); x.restore(); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
@@ -189,14 +190,14 @@ export async function createYard(canvas) {
   const PM = {};
   function pieceMats(glow) { const k = glow ? 'g' : 'n'; if (PM[k]) return PM[k];
     const em = {}, M = o => new THREE.MeshStandardMaterial(Object.assign(o, { roughness: 0.75 }, em));
-    PM[k] = { slab: M({ map: pieceTex('slab', glow) }), beam: M({ map: pieceTex('beam', glow) }), block: M({ map: pieceTex('block', glow) }),
+    PM[k] = { slab: M({ map: pieceTex('slab', glow) }), beam: M({ map: pieceTex('beam', glow) }), block: M({ map: pieceTex('block', glow) }), cube: M({ map: pieceTex('cube', glow) }),
       pslab: M({ map: pieceTex('slab', glow, true) }), pbeam: M({ map: pieceTex('beam', glow, true) }),   /* back faces: no number, so a fallen piece never shows it mirrored */
       sslab: M({ color: KC.slab.side }), sbeam: M({ color: KC.beam.side }), sblock: M({ color: KC.block.side }) };
     return PM[k]; }
   goldImg.onload = () => { delete PM.n; delete PM.g; };
   const U = 0.12;   /* one block = 12 cm, so a slab is 1.2 m square */
-  const geo = { slab: new THREE.BoxGeometry(10 * U, 10 * U, U), beam: new THREE.BoxGeometry(U, 10 * U, U), block: new THREE.BoxGeometry(U, U, U) };
-  function piece(kind, glow) { const m = pieceMats(glow), sd = m['s' + kind]; const faces = kind === 'block' ? [m.block, m.block, m.block, m.block, m.block, m.block] : [sd, sd, sd, sd, m[kind], m['p' + kind]]; if (kind === 'beam') { faces[0] = m.pbeam; faces[1] = m.pbeam; }   /* the number only on the front face: a fallen beam never shows a second 10 (YARD-R15-FIX) */ const o = new THREE.Mesh(geo[kind], faces); o.castShadow = true; o.receiveShadow = true; o.userData.kind = kind;
+  const geo = { cube: new THREE.BoxGeometry(10 * U, 10 * U, 10 * U), slab: new THREE.BoxGeometry(10 * U, 10 * U, U), beam: new THREE.BoxGeometry(U, 10 * U, U), block: new THREE.BoxGeometry(U, U, U) };
+  function piece(kind, glow) { const m = pieceMats(glow), sd = m['s' + kind]; const faces = kind === 'cube' ? [m.cube, m.cube, m.cube, m.cube, m.cube, m.cube] : kind === 'block' ? [m.block, m.block, m.block, m.block, m.block, m.block] : [sd, sd, sd, sd, m[kind], m['p' + kind]]; if (kind === 'beam') { faces[0] = m.pbeam; faces[1] = m.pbeam; }   /* the number only on the front face: a fallen beam never shows a second 10 (YARD-R15-FIX) */ const o = new THREE.Mesh(geo[kind], faces); o.castShadow = true; o.receiveShadow = true; o.userData.kind = kind;
     if (glow === 'wrong') { const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo[kind]), new THREE.LineBasicMaterial({ color: 0xff1a1a })); e.scale.setScalar(1.04); o.add(e); }   /* red outline: wrong, an extra piece (MISTAKES 59) */
     if (glow) { const h = new THREE.Mesh(geo[kind], new THREE.MeshBasicMaterial({ color: glow === 'wrong' ? 0xff3020 : 0xffe14a, transparent: true, opacity: glow === 'wrong' ? 0.35 : 0.5, depthWrite: false, side: THREE.BackSide })); h.scale.set(1.35, 1.08, 1.35); o.add(h); }   /* gold halo: look here; the piece keeps its colour */
     return o; }
@@ -216,19 +217,24 @@ export async function createYard(canvas) {
     if (miss) x.setLineDash([22, 12]); x.beginPath(); x.roundRect(8, 8, w - 16, 104, 30); x.fill(); x.stroke(); x.setLineDash([]);
     let tx = w / 2;
     if (miss) { /* the missing piece drawn small, then +n */ x.fillStyle = KC[kind].fill; x.strokeStyle = '#2b1d10'; x.lineWidth = 3;
-      if (kind === 'slab') { x.fillRect(30, 26, 68, 68); x.strokeRect(30, 26, 68, 68); } else if (kind === 'beam') { x.fillRect(54, 22, 20, 76); x.strokeRect(54, 22, 20, 76); } else { x.fillRect(48, 44, 32, 32); x.strokeRect(48, 44, 32, 32); }
+      if (kind === 'slab' || kind === 'cube') { x.fillRect(30, 26, 68, 68); x.strokeRect(30, 26, 68, 68); if (kind === 'cube') { x.strokeRect(42, 38, 44, 44); } } else if (kind === 'beam') { x.fillRect(54, 22, 20, 76); x.strokeRect(54, 22, 20, 76); } else { x.fillRect(48, 44, 32, 32); x.strokeRect(48, 44, 32, 32); }
       tx = 196; }
     x.fillStyle = miss ? '#2b1d10' : KC[kind].ink; x.font = '900 ' + (miss ? 80 : 84) + 'px Andika, "Trebuchet MS", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, tx, 66);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; TAGT[key] = t; return t; }
   function tag(kind, text, miss) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tagTex(kind, text, miss), depthTest: false, sizeAttenuation: !miss }));
     s.renderOrder = miss ? 12 : 10; s.userData.base = miss ? [0.125, 0.05] : [0.5, 0.3]; s.scale.set(s.userData.base[0], s.userData.base[1], 1); return s; }
   /* a load: slabs fanned on edge, beams standing, blocks in a row; returns the group and its width */
+  let QQ = false;
   let BIG = 0;   /* Level K: bigger pieces, beams lying down (W.big) */
   function makeLoad(n, mark, want) {   /* want: the right load; then a place with too many has its extras marked to tumble off, too few has ghosts */
-    const d = dig(n), r = want == null ? d : Array.isArray(want) ? want : dig(want), g = new THREE.Group(), fx = []; let x = 0;
+    const d = dig(n), r = want == null ? d : Array.isArray(want) ? want.slice() : dig(want), g = new THREE.Group(), fx = []; let x = 0;
+    d[3] = Math.floor((Number(n) || 0) / 1000); if (want != null) r[3] = Array.isArray(want) ? want[3] || 0 : Math.floor((Number(want) || 0) / 1000);   /* the thousands (The Quarry): cubes, three to a stack */
     const put = (kind, p, i, glow) => { const real = i < d[p], o = real ? piece(kind, (want != null && i >= r[p]) ? 'wrong' : glow ? 'look' : false) : ghost(kind); g.add(o);
       if (!real) fx.push({ o, k: 'ghost' }); else if (want != null && i >= r[p]) fx.push({ o, k: 'fall', t: -0.7 - (i - r[p]) * 0.18 }); return o; };
     const cnt = p => Math.max(d[p], r[p]), span = [], tags = [];
+    span[3] = [x];
+    for (let i = 0; i < cnt(3); i++) { const p = put('cube', 3, i, mark && mark[3]); p.position.set(x + Math.floor(i / 3) * (10 * U + 0.06) + 5 * U, 5 * U + (i % 3) * (10 * U + 0.02), 0); }
+    if (cnt(3)) x += Math.ceil(cnt(3) / 3) * (10 * U + 0.06); span[3][1] = x; if (cnt(3)) x += 0.3;
     span[0] = [x];
     for (let i = 0; i < cnt(0); i++) { const p = put('slab', 0, i, mark && mark[0]); p.position.set(x + 5 * U, 5 * U, -i * 0.05); p.rotation.y = -0.28; x += 0.42; }   /* each slab's red edge and 100 show: two slabs read as two */
     span[0][1] = x + (cnt(0) ? 10 * U - 0.42 : 0); if (cnt(0)) x += 0.85;   /* the last slab's right edge is at x + 0.78 */
@@ -239,10 +245,10 @@ export async function createYard(canvas) {
     span[2] = [x];
     for (let i = 0; i < cnt(2); i++) { const p = put('block', 2, i, mark && mark[2]); p.position.set(x + U / 2, U / 2, 0); x += U + 0.05; }
     span[2][1] = x;
-    ['slab', 'beam', 'block'].forEach((kind, p) => { if (!cnt(p)) return; const mid = (span[p][0] + span[p][1]) / 2;
-      const keep = want == null ? d[p] : Math.min(d[p], r[p]); if (keep) { const t = tag(kind, VAL[kind]);   /* a tag over the pieces that stay, clear of a +n marker (YARD-R15-FIX) */ const km = kind === 'slab' || want == null || (BIG && kind === 'beam') ? mid : span[p][0] + keep * (U + 0.05) / 2; t.position.set(km, kind === 'block' ? (want != null && r[p] > d[p] ? 0.72 : 0.5) : BIG && kind === 'beam' ? cnt(1) * (U + 0.03) + 0.3 : 10 * U + 0.3, 0.1); g.add(t); tags.push(t); }
+    [['cube', 3], ['slab', 0], ['beam', 1], ['block', 2]].forEach(([kind, p]) => { if (!cnt(p)) return; const mid = (span[p][0] + span[p][1]) / 2;
+      const keep = want == null ? d[p] : Math.min(d[p], r[p]); if (keep) { const t = tag(kind, VAL[kind]);   /* a tag over the pieces that stay, clear of a +n marker (YARD-R15-FIX) */ const km = kind === 'slab' || kind === 'cube' || want == null || (BIG && kind === 'beam') ? mid : span[p][0] + keep * (U + 0.05) / 2; t.position.set(km, kind === 'cube' ? Math.min(3, cnt(3)) * (10 * U + 0.02) + 0.3 : kind === 'block' ? (want != null && r[p] > d[p] ? 0.72 : 0.5) : BIG && kind === 'beam' ? cnt(1) * (U + 0.03) + 0.3 : 10 * U + 0.3, 0.1); g.add(t); tags.push(t); }
       if (want != null && r[p] > d[p]) {   /* missing: a bright marker over the outlines, the piece and +n (RULES 15: what is missing is seen) */
-        const gx = kind === 'slab' ? span[p][1] - 0.3 : span[p][0] + (d[p] + (r[p] - d[p]) / 2) * (U + 0.05);
+        const gx = kind === 'cube' ? span[p][1] - 5 * U : kind === 'slab' ? span[p][1] - 0.3 : span[p][0] + (d[p] + (r[p] - d[p]) / 2) * (U + 0.05);
         const m = tag(kind, '+' + (r[p] - d[p]), true); m.position.set(BIG && kind === 'beam' ? mid : gx, kind === 'block' ? 0.3 : BIG && kind === 'beam' ? U / 2 + d[p] * (U + 0.03) : 5 * U, 0.35);   /* on the outline itself, in front */ m.userData.y0 = m.position.y; g.add(m); tags.push(m); fx.push({ o: m, k: 'mark' }); } });
     g.userData.w = x; g.userData.fx = fx; g.userData.tags = tags; return g;
   }
@@ -277,7 +283,7 @@ export async function createYard(canvas) {
   const tallNow = () => camera.aspect < 0.8;
   /* bring wagons in: nums = their loads (null = empty, he builds it); labels = boards (or none) */
   function wagonsIn(nums, labels) {
-    clearWagons(); const tl = tallNow() && TALL[nums.length], xs = LANE[nums.length] || LANE[1], len = tl ? 3.0 : nums.length >= 3 ? 3.4 : 4.6;
+    clearWagons(); const tl = tallNow() && TALL[nums.length], xs = LANE[nums.length] || LANE[1], len = QQ && nums.length === 1 ? 7 : tl ? 3.0 : nums.length >= 3 ? 3.4 : 4.6;   /* The Quarry: one long wagon for four piles */
     nums.forEach((n, i) => { const g = makeWagon(len), w = { g, n: null, load: null, x: (tl ? tl[i][0] : xs[i]) - 26, tx: tl ? tl[i][0] : xs[i], z: tl ? tl[i][1] : nums.length > 1 ? -0.4 : 0.6 };
       g.position.set(w.x, 0, w.z); wagons.push(w); setLoad(i, n, null, (len < 4 ? 0.72 : 1) * (BIG || 1));   /* Level K: bigger pieces he can count (YARD-K) */
       if (labels && labels[i] != null) { w.board = board(String(labels[i])); w.board.position.set(0, 0.5, 0.85);   /* YARD-R15: the number sign hangs on the wagon's side, clear of the order card and the pile tags */ if (tl) { w.board.scale.set(2.4, 1.05, 1); } g.add(w.board); } });
@@ -286,7 +292,8 @@ export async function createYard(canvas) {
   function setLoad(i, n, mark, scale, want) {
     const w = wagons[i]; if (!w) return; const cg = w.g.userData.cargo; if (w.load) cg.remove(w.load); w.n = n; w.tip = 0; w.g.rotation.x = 0; if (scale) w.scale = scale;   /* an empty wagon keeps its scale for the load he puts on */
     if ((n == null || n === 0) && !want) { w.load = null; return; }
-    const L = makeLoad(n || 0, mark, want), s = scale || w.scale || 1; w.scale = s; L.scale.setScalar(s); const room = w.g.userData.len - 0.5; if (L.userData.w * s > room) L.scale.x = room / L.userData.w; cg.add(L); w.load = L;
+    const L = makeLoad(n || 0, mark, want), s = scale || w.scale || 1; w.scale = s; L.scale.setScalar(s); const room = w.g.userData.len - 0.5; if (QQ) L.scale.setScalar(Math.min(s, 0.62, room / L.userData.w));   /* The Quarry: smaller all over, never squeezed (a cube stays a cube), three cubes high fit under the order */
+    else if (L.userData.w * s > room) L.scale.x = room / L.userData.w;   /* The Quarry: smaller all over, never squeezed (a cube stays a cube) */ cg.add(L); w.load = L;
     L.userData.tags.forEach(t => t.scale.set(t.userData.base[0] / L.scale.x, t.userData.base[1] / L.scale.y, 1));
   }
   function relabel(i, text, hot) { const w = wagons[i]; if (!w || !w.board) return; const sc = w.board.scale.clone(), at = w.board.position.clone(); w.g.remove(w.board); w.board = board(text, hot); w.board.scale.copy(sc); w.board.position.copy(at);   /* YARD-K review: keep the sign where it hung (it was moved onto the load) */ w.g.add(w.board); }
@@ -306,6 +313,7 @@ export async function createYard(canvas) {
   function shot(kind) {
     const tall = camera.aspect < 0.8;
     if ((kind === 'wagon' || kind === 'wide') && tall && wagons.length > 1) { cam.tp.set(0, 13.5, 11.5); cam.tl.set(0, 0.3, 0.3); }
+    else if (kind === 'wagon' && tall && QQ) { cam.tp.set(0.6, 6.2, 15.5); cam.tl.set(0.6, -3.2, -0.8); }
     else if (kind === 'wagon' && tall && BIG >= 2) { cam.tp.set(0.3, 4.3, 9.6); cam.tl.set(0.3, 0.9, -0.8); }   /* Level K on a phone: closer, so he can count the blocks (YARD-K-FIX note) */
     else if (kind === 'wagon') { cam.tp.set(0.3, tall ? 5.6 : 4.4, tall ? 13 : 10.2); cam.tl.set(0.3, tall ? 0.8 : 1.1, -0.8); }
     else if (kind === 'wide') { cam.tp.set(0, tall ? 11 : 6.2, tall ? 27 : 14.5); cam.tl.set(0, tall ? 1.6 : 2.2, -4); }
@@ -409,7 +417,8 @@ export async function createYard(canvas) {
     /* GREAT-GAMES 7: each chapter is a different day in the yard (A early morning, B golden afternoon, E bright noon, C a windy day, J late afternoon),
        and the Gate Raising is Erev Pesach at sunset: dusk(k), k = 0..1 how far the gate is raised */
     day(name) { DAY = DAYS[name] || DAYS.B; this.dusk(duskK); },
-    big(k) { BIG = k || 0; },   /* Level K: the load's scale (0: normal) */
+    big(k) { BIG = k || 0; },
+    quarry(on) { QQ = !!on; },   /* The Quarry: on a phone the wagon sits higher, clear of the four-piece panel */   /* Level K: the load's scale (0: normal) */
     dusk(k) { const D = DAYS.dusk, b = DAY, c = (x, y) => new THREE.Color(x).lerp(new THREE.Color(y), k);
       skyU.top.value.copy(c(b.top, D.top)); skyU.hor.value.copy(c(b.hor, D.hor)); skyU.glow.value.copy(c(b.glow, D.glow));
       skyU.sunDir.value.set(b.sx, b.sy + (D.sy - b.sy) * k, -0.8).normalize(); sun.color.copy(c(b.sun, D.sun)); sun.intensity = b.si + (D.si - b.si) * k;

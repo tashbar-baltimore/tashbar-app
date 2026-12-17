@@ -11,7 +11,7 @@ module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'yard');
   const win = {}; const run = f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win);
   run('bank.js'); run('help.js'); const B = win.YARDBANK, H = win.YARDHELP;
-  const want = 'K1 K2 K3 K4 K5 A1 A2 A3 A4 A5 A6 A7 A8 A9 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D3 D4';
+  const want = 'K1 K2 K3 K4 K5 A1 A2 A3 A4 A5 A6 A7 A8 A9 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D3 D4 Q1 Q2 Q3';
   if (B.levels.map(l => l.id).join(' ') !== want) out.fails.push('Yard bank: levels are ' + B.levels.map(l => l.id).join(' ') + ', want ' + want);
   let n = 0; const bad = [];
   B.levels.forEach((l, k) => {
@@ -97,12 +97,12 @@ module.exports = async function (browser) {
       for (let k = 0; k < n; k++) {
         await pg.waitForFunction(() => window.__yard && window.__yard.state().armed, null, { timeout: 90000 });
         const it = await pg.evaluate(() => window.__yard.state().cur), seq0 = await pg.evaluate(() => window.__yard.state().seq);
-        if (it.op === 'jump') { const d = it.d[1], m = Math.abs(d), cnt = { h: Math.floor(m / 100), t: Math.floor(m / 10) % 10, o: m % 10 };   /* 20 more: two beams */
-          for (const key of ['h', 't', 'o']) for (let c = 0; c < cnt[key]; c++) await pg.click('.yd-pm[data-k="' + key + '"][data-d="' + (d > 0 ? 1 : -1) + '"]'); }
+        if (it.op === 'jump') { const d = it.d[1], m = Math.abs(d), cnt = { m: Math.floor(m / 1000), h: Math.floor(m / 100) % 10, t: Math.floor(m / 10) % 10, o: m % 10 };   /* 20 more: two beams */
+          for (const key of ['m', 'h', 't', 'o']) for (let c = 0; c < cnt[key]; c++) await pg.click('.yd-pm[data-k="' + key + '"][data-d="' + (d > 0 ? 1 : -1) + '"]'); }
         else if (it.op === 'part') { const g = String(it.d[0]).split('').map(Number)[it.d[1]], key = ['h', 't', 'o'][it.d[1]];   /* he loads the missing part */
           for (let j = 0; j < g; j++) await pg.click('.yd-pm[data-k="' + key + '"][data-d="1"]'); }
-        else if (it.op === 'join' || it.op === 'place' || it.op === 'build') { const g = it.op === 'build' ? String(it.d[0]).padStart(3, '0').split('').map(Number) : it.d.slice(0, 3);   /* he loads the tens and ones */
-          for (let j = 0; j < 3; j++) for (let c = 0; c < g[j]; c++) await pg.click('.yd-pm[data-k="' + ['h', 't', 'o'][j] + '"][data-d="1"]'); }
+        else if (it.op === 'join' || it.op === 'place' || it.op === 'build') { const g = it.op === 'build' ? String(it.d[0]).padStart(3, '0').split('').map(Number) : it.d.slice(0, 3), ks = g.length === 4 ? ['m', 'h', 't', 'o'] : ['h', 't', 'o'];   /* he loads the tens and ones (The Quarry: the cubes first) */
+          for (let j = 0; j < g.length; j++) for (let c = 0; c < g[j]; c++) await pg.click('.yd-pm[data-k="' + ks[j] + '"][data-d="1"]'); }
         else if (it.op === 'hop') { const k = it.d[1] - it.d[0], key = it.lv === 'K3' || Math.abs(k) === 1 ? 'o' : Math.abs(k) === 10 ? 't' : 'h';   /* he turns the first load into the second */
           for (let c = 0; c < (it.lv === 'K3' ? k : 1); c++) await pg.click('.yd-pm[data-k="' + key + '"][data-d="' + (k > 0 ? 1 : -1) + '"]'); }   /* K3 make ten: a block at a time until the beam */
         else if (it.op === 'stretch') { const g = String(it.d[0]).padStart(3, '0').split('').map(Number);   /* he writes what each pile is worth */
@@ -185,7 +185,7 @@ module.exports = async function (browser) {
   }
   if (/^taps:/.test(process.env.YARD_ONLY || '')) { for (const lv of process.env.YARD_ONLY.slice(5).split(',')) await taps(lv, 3); return out; }   /* YARD_ONLY=taps:A8,A6: the bank and only those levels, played with the buttons */
   if (process.env.YARD_ONLY === 'race') { await opening(1366, 768); await opening(390, 844); await race(1366, 768, [3]); await race(390, 844, []); return out; }   /* only the Gate Raising */
-  await taps('J3', 3); await taps('E2', 2); await taps('C1', 3); await taps('E1', 3); await taps('J4', 3); await taps('A4', 3); await taps('A1', 4); await taps('A5', 2); await taps('A3', 2); await taps('A2', 2); await taps('A6', 3); await taps('A7', 3); await taps('A8', 3); await taps('A9', 2); await taps('D1', 3); await taps('D2', 3); await taps('D3', 2); await taps('D4', 3);
+  await taps('J3', 3); await taps('E2', 2); await taps('C1', 3); await taps('E1', 3); await taps('J4', 3); await taps('A4', 3); await taps('A1', 4); await taps('A5', 2); await taps('A3', 2); await taps('A2', 2); await taps('A6', 3); await taps('A7', 3); await taps('A8', 3); await taps('A9', 2); await taps('D1', 3); await taps('D2', 3); await taps('D3', 2); await taps('D4', 3); await taps('Q1', 2); await taps('Q2', 3); await taps('Q3', 3);
   await taps('K3', 3); await taps('K4', 3); await taps('K2', 2);   /* The Tiny Yard (YARD-K) */
   /* 4. The Gate Raising (GDIR suspense, 2026-12-17): the piers stand, each right load sets an arch stone, the 9th first-try right the gold keystone;
         a win shows the family walking in through the gate (Skip only), then the end card */
