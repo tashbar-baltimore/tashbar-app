@@ -1,0 +1,30 @@
+{
+ "batch": "GSHARED-1 (the shared game parts: v2/app/stage/game-kit.js + game-kit.css, model page game-kit-demo.html, test v2/tests/game-kit.js, how-to docs/v2-all/program/GSHARED.md)",
+ "reviewer": "REV5 (session_011PPoh74ckDL4oHk2WTkzqE; built none of the stage or the games)",
+ "date": "2026-12-17",
+ "kind": "stage part (game kit)",
+ "how": "Read game-kit.js and game-kit.css line by line, and stage.js speak(). Ran `node v2/tests/game-kit.js` (1366 and 390 OK). Built 2.0 (V2_OUT) and opened /stage/game-kit-demo.html at 1366x768 and 390x844 (scale 1): the opening (scene 2), a miss at rest (1.5 s), the payoff (2.5 s), and read the computed size and place of every payoff person.",
+ "verdict": "Needs work",
+ "wrong_answers": [],
+ "rules": {
+  "13 round a and g": "Pass: Andika on the opening line, the miss bar and the payoff card.",
+  "15 a miss is seen": "Pass for the kit's part: one line ('2 beams missing.'), How to do it, one gold Got it; the bar sits at the bottom, opaque and clear at rest at both sizes (the test's own picture caught it mid-slide). The world's own consequence stays each game's job, as the how-to says.",
+  "16 great game ingredients": "Story shown (1), payoff shown (6), sound and music (9): the parts are there and play by themselves; Skip works.",
+  "17 real pictures": "Pass: the kit only places and moves /pics/ pictures (it warns on any other path), and draws only light, sparks and the stars as a glyph.",
+  "1 line limits": "Pass: the 12/10/12-word checks warn and the test fails on a warning."
+ },
+ "findings": [
+  "BUG (must): Skip does not stop the voice. finish() and the payoff's close() call S.speak(''), but STAGE.speak returns before speechSynthesis.cancel() when the line is empty (stage.js 32: `if (S.mute || !window.speechSynthesis || !t) return;`). So a boy who taps Skip still hears the rest of the scene's line over the game's first spoken line, and the payoff line keeps talking after Next.",
+  "BUG (must, phone): the phone size of the payoff people never applies. people() writes --gk-h inline on every picture (p.h || 62), so `.gk-payscene .gk-who{--gk-h:52%}` and the 700px rule `--gk-h:40%` lose. At 390 each person is 422 px tall (half the screen) with feet 36% up (304 px): in the model the four people stand on top of the loaded wagon and the stones, overlapping each other (MISTAKES 25, a figure standing inside a prop).",
+  "SHOULD: the model opening uses one painting (game-e5-title) for all three scenes, so the '3-picture opening' a boy sees is one picture three times; every game seat will copy the model. Warn in check() when two scenes share a bg, and say 'three different paintings' in GSHARED.md (the handoff explains the Yard has only one full painting; then order or pick two more, or let a scene zoom into a part of the one painting on purpose).",
+  "SMALL: the payoff has no way to say where the ground is in a painting; a `ground` option (feet line in % from the bottom, per payoff and per scene) would let each game stand its people on its own floor instead of a fixed 30% / 36%.",
+  "SMALL: the miss bar adds a gold Got it; a game screen that keeps its own gold button visible during a miss shows two gold buttons. Say in GSHARED.md to hide or grey the game's gold button while GKIT.miss is open."
+ ],
+ "scores": {"correctness": 3, "look": 4, "feel": 4, "fit for every game": 3},
+ "changes": [
+  "(1) Stop the voice on Skip and on Next: in the kit call `window.speechSynthesis && speechSynthesis.cancel()` where it now calls S.speak('') (or make STAGE.speak('') cancel; that is stage code every lesson uses, so then re-run the stage tests). Add to the test: after Skip, speechSynthesis.speaking is false (or STAGE.speak was not left mid-line).",
+  "(2) Let the CSS size win on phones: write --gk-h inline only when the game gives h (or give the 700px rule a factor, e.g. calc(var(--gk-h) * .7)); look at the payoff at 390 with 2 and with 4 people; nobody stands on a prop. Add a 390 check to the test that no two payoff people overlap by more than a third.",
+  "(3) The model and the how-to: three different paintings (warn on a repeated bg), a `ground` option, and the one-gold-button note for the miss."
+ ],
+ "note": "No wrong answers (the kit has none). The parts work and look right at 1366; fix the two bugs and the model, then re-review."
+}

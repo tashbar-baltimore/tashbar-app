@@ -22,7 +22,7 @@
     pts.forEach(function (p, i) { var q = pts[(i + 1) % n], a = X(p), b = X(q), dx = q[0] - p[0], dy = q[1] - p[1], L = Math.sqrt(dx * dx + dy * dy), nx = dy / L, ny = -dx / L, mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
       if ((mx + nx - cx) * (mx + nx - cx) + (my + ny - cy) * (my + ny - cy) < (mx - nx - cx) * (mx - nx - cx) + (my - ny - cy) * (my - ny - cy)) { nx = -nx; ny = -ny; }
       if (o.hi && i < o.hi) h += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#e0452b" stroke-width="7" stroke-linecap="round"/>';
-      var ox = mx + nx * 22 / U, oy = my + ny * 22 / U; if (ox > 0 && ox < W && oy > 0 && oy < H) { nx = -nx; ny = -ny; }   /* a side inside a notch: its label goes inside the shape, so two notch labels never meet */
+      var ox = mx + nx * 22 / U, oy = my + ny * 22 / U; if (!o.out && ox > 0 && ox < W && oy > 0 && oy < H) { nx = -nx; ny = -ny; }   /* a side inside a notch: its label goes inside the shape, so two notch labels never meet */
       if (labs[i] != null) { var m = X([mx, my]); h += '<text x="' + (m[0] + nx * 22) + '" y="' + (m[1] + ny * 22 + 7) + '" font-size="20" font-weight="800" text-anchor="middle" fill="' + (o.hi && i < o.hi ? '#e0452b' : '#2c3e50') + '">' + labs[i] + '</text>'; } });
     return h + '</svg>'; };
   var box = function (svg) { return '<div style="text-align:center">' + svg + '</div>'; };
@@ -37,8 +37,10 @@
     two: function (d) { d = d || wh(); var w = d[0], h = d[1];
       return { kind: 'pad', n: 2 * (w + h), max: 2, say: 'Opposite sides match. How much string goes around?', show: box(draw(rectP(w, h), [w + FT, h + FT, null, null])), short: w + ' by ' + h + ', two labels', why: w + ' and ' + h + ' come twice. ' + sum([w, h, w, h]) }; },
     /* a triangle with three lengths */
-    tri: function () { for (;;) { var a = R(4, 9), b = R(3, 8), c = R(3, 8); if (a < b + c && b < a + c && c < a + b && a !== b && b !== c) break; }
-      return { kind: 'pad', n: a + b + c, max: 2, say: 'A garden with 3 sides. How much string?', show: box(draw([[0, 5], [8, 5], [3, 0]], [a + FT, b + FT, c + FT])), short: 'triangle ' + a + ', ' + b + ', ' + c, why: sum([a, b, c]) }; },
+    tri: function () { for (;;) { var a = R(4, 9), b = R(3, 8), c = R(3, 8); if (a < b + c && b < a + c && c < a + b && a !== b && b !== c && a >= b && a >= c) break; }
+      /* drawn to its own lengths (review MATH-L3-G): the longest side on the bottom, the top corner where b and c meet */
+      var tx = (a * a + c * c - b * b) / (2 * a), th = Math.sqrt(c * c - tx * tx);
+      return { kind: 'pad', n: a + b + c, max: 2, say: 'A garden with 3 sides. How much string?', show: box(draw([[0, th], [a, th], [tx, 0]], [a + FT, b + FT, c + FT], { out: true })), short: 'triangle ' + a + ', ' + b + ', ' + c, why: sum([a, b, c]) }; },
     /* an L-shaped garden: 6 sides, all labeled */
     ell: function () { var W = R(7, 9), H = R(6, 8), a = R(3, W - 4), b = R(3, H - 3), p = [[0, 0], [W, 0], [W, H - b], [W - a, H - b], [W - a, H], [0, H]], L = [W, H - b, a, b, W - a, H];
       return { kind: 'pad', n: 2 * (W + H), max: 2, say: 'This garden has 6 sides. Add them all.', show: box(draw(p, L.map(function (x) { return x + FT; }))), short: 'L-shape', why: sum(L) }; },
