@@ -1,0 +1,130 @@
+{
+ "batch": "GRAM-G6-D",
+ "reviewer": "3G2 (session_011aBuQs6CkwubUvM79NbfNW, built none of grammar)",
+ "date": "2026-12-17",
+ "kind": "lesson batch review (13 points of STANDARD.md, two-right test on every item)",
+ "how": "Read every item of g6-16 .. g6-20 and worked each answer; counted the right index of every GR.pick; read gr-unit.js and pv.js (pick shuffles only with L.shufPicks, which grammar never sets). G2ONLY=the five: 10 OK, 0 FAIL at 1366 and 390 with misses.",
+ "lessons": {
+  "grammar/g6-16": {
+   "verdict": "Pass (fix the order)",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every item checked: one-pronouns (everyone, each, nobody, someone, neither) singular, both/few/many/several plural, all/some/most follow the noun after of; the tense choices never give a second right (Nobody ___ late: was/were/are). Who: Yehuda, Avrumi (check).",
+    "Practice 3, check 3: the right answer is the first button in 17 of 27 picks. The grammar engine shows pick choices in the order written (gr-unit.js passes no shufPicks; only the Who's right? and the oops are shuffled)."
+   ]
+  },
+  "grammar/g6-17": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every answer is right: reflexive vs intensive by 'take it out'; I/me by covering the other name; hisself/theirselves only in lines to fix; the alt orders cover 'I and Akiva' and the intensive at the end. Who: Binyamin, Yehuda (check).",
+    "Practice 2, check 2: the right answer is the FIRST button in 19 of 20 picks, all 7 check picks included. A boy who taps the first button passes without the skill (MISTAKES 3c). The grammar engine shows pick choices in the order written (gr-unit.js passes no shufPicks; only the Who's right? and the oops are shuffled)."
+   ]
+  },
+  "grammar/g6-18": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every answer is right: who/whom by he/him and after to/for/with; whose for the owner, which to choose one; near/far pinned by 'here', 'way over there', 'across the street'. Who: Avrumi, Binyamin (check).",
+    "Practice 2, check 2: the right answer is the first button in all 23 picks. The grammar engine shows pick choices in the order written (gr-unit.js passes no shufPicks; only the Who's right? and the oops are shuffled).",
+    "Small: L2 'I know ___ hat this is' and check 'Do you know ___ coat this is?' use whose before a noun (not a pronoun there) in a pronoun lesson."
+   ]
+  },
+  "grammar/g6-19": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every answer is right: what kind / which one / how many each pinned by the bold word; a/an by sound (hour, honest, uniform, useful, one-day); proper adjectives from place names. Who: Yehuda, Avrumi (check).",
+    "Practice 2, check 2: all 12 'What does the bold word tell?' picks have the right answer first. The grammar engine shows pick choices in the order written (gr-unit.js passes no shufPicks; only the Who's right? and the oops are shuffled)."
+   ]
+  },
+  "grammar/g6-20": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every answer is right: each pick offers one word's three forms (warm, warmer, warmest), each right somewhere, and the clue decides (as ... as, than, of all / of the three); special forms and y-to-i, double g, never 'more' with -er. The fixed order base/-er/-est is fine here: position tells nothing without the clue. Who: Binyamin, Yehuda (check)."
+   ]
+  }
+ },
+ "result": "Needs work: 0 wrong answers, but g6-17, g6-18, g6-19 score 2 on practice and check because the right pick is (almost) always the first button.",
+ "top3_for_builder": [
+  "g6-17, g6-18, g6-19 (and g6-16): put the right answer in different places (or have GRU pass shufPicks: true to PV.run so pv.js shuffles picks of 3+; keep g6-20's form order with keep:true). Right first now: g6-16 17/27, g6-17 19/20, g6-18 23/23, g6-19 12/12.",
+  "Add a check to gr-check (or obquality) that fails a lesson whose picks have the right answer in one place more than half the time, so it cannot come back.",
+  "g6-18: 'whose' before a noun ('I know ___ hat this is') is not an interrogative pronoun; ask 'Whose is this hat?' instead."
+ ]
+}
