@@ -1,0 +1,25 @@
+{
+ "batch": "GRAM-G4-H-FIX3 (grammar g4-38, g4-39, g4-40: Who's right? reasons)",
+ "reviewer": "independent (built none of the grammar; wrote FIX2): session_01BjtXCQeS2g9USVTr34LuPN, seat 2G",
+ "date": "2026-12-17",
+ "kind": "lesson re-review",
+ "supersedes": [
+  "grammar-g4-h-fix2.json"
+ ],
+ "how": "Read all six Who's right? items (Together and check in g4-38, g4-39, g4-40) with the two-right test and MISTAKES 83: each boy gives his written answer on one line and a believable reason under it; only one answer is right (A Night on the Ledge; Home for Shabbos; Wed.; Oct.; With thanks,; Your thankful talmid,); each How to do it says why the wrong reasons fail. g4-38's check tap 'Tap the 2 big words after the first.' uses the lesson's own taught term ('Big words get capitals'), so FIX2's note 2 is withdrawn. G2ONLY=grammar/g4-38,g4-39,g4-40: 6 OK, 0 fails (Done at 1366 and at 390 with misses); looked at g4-39's Together Who's right? at 390: three cards, answer then reason, all fit.",
+ "result": "Pass: 0 wrong answers, 0 second right answers. GRAM-G4-H (g4-36..40) now passes in full.",
+ "scores": {
+  "g4-39": {
+   "right answers": 5,
+   "skill": 4,
+   "builds on": 4,
+   "order": 4,
+   "reads it": 4,
+   "no guessing": 4,
+   "eye on the point": 4,
+   "line edit": 4,
+   "the story": 4
+  }
+ },
+ "notes": []
+}

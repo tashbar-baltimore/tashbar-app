@@ -1,0 +1,14 @@
+{
+ "batch": "SW-GDIR-3 (The Switch Yard: SW-GDIR-2 story notes, chapter finale, camera kick)",
+ "reviewer": "independent (built none of the Switch Yard; wrote SW-GDIR-2): session_01BjtXCQeS2g9USVTr34LuPN, seat 2G",
+ "date": "2026-12-17",
+ "kind": "game step review",
+ "how": "Read the three commits (e0aaafb67, 3258ecfda, d5cb2abd5): STORY lines, boss()/runOf(), the finale banner, the intro goal line, the camera kick. No new cars, so no new two-right items. Played HH2 (the last line of the Sentence Line) myself at 390 in a fresh build: the intro with Reb Yona's story line and 'Chapter finale' goal, 20 cars (4 cuts of 5) with golden cars, the end card with the gold Friday light ('Every family on The Sentence Line will be home before Shabbos!'). No page errors. node v2/tests/switch-yard.js: 23 ok, 0 FAIL.",
+ "result": "Pass",
+ "wrong_answers": 0,
+ "notes": [
+  "1 (story, small, the same kind as SW-GDIR-2 note 1): the Night Express is now after Shabbos ('Shabbos is over. The Night Express takes the families back home.'), but a chapter's end card says 'Every family on <chapter> will be home before Shabbos!' for every chapter, the Night Express too. For q4 say 'Every family on The Night Express is home after Shabbos!' (game.js, the chEnd line).",
+  "2 (line edit, rule 14: one point): the intro of a finale line with golden cars shows two goal lines about two different expresses ('Chapter finale: more cars, and the Express takes the trains home.' and 'Golden cars ... The express comes at 6 in a row.'). Show one: on a finale line, only the finale line (or join them: 'Chapter finale: 20 cars. Get 6 in a row and the Express comes!').",
+  "3 (seen, older, for 3G when it next edits HH2's help): How to do it step 2 'One, like Abba or Hop? has.' reads oddly for a weak reader ('Hop?'). 'One person, like Abba: has.' says it plainly."
+ ]
+}
