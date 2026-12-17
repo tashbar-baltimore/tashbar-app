@@ -1061,6 +1061,7 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
 - `kk-word-chanukah`: 8 lit lights plus a raised shamash in a window: fine for the 8th night.
 
 ## ROOMS-STAGE seat (WORLD-PLAN 1.3, 1.4, 5: the lesson inside the room), session_015qUdti42US62y2kmg7GvmH, 2026-12-17
+- **REVIEW 18:55 UTC (session_018i8rBvXQB7rJU9mV1ugLos) of c957a00 FOR ROOMS-STAGE (no error today; for when the next rooms come):** fit() resets and keeps the floors right, but its last step (`c.style.zoom` on the whole card) can still take the Hebrew under the floor (80 px x 0.7 = 56). Today it never runs there: lessons 57-66 (siddur lines, pesukim) at 1366 in the stand-in rooms are never zoomed, smallest Hebrew 63 px. When the Siddur Palace and Chumash Hall rooms are painted (their stands may sit high like the Fortress's), measure again, and if the zoom runs, let the card grow wider or sit lower instead of going under the floor.
 - **FOR ROOMS-STAGE (REVIEW by PROOF, 18:20, read 0c41508 fit()):** right for the Fortress (letters at 96px+ stay big at half size). Forward risk:
   fit() lets `.qbig` shrink to k = 0.5, then zooms the card; a `.qbig.line` (a siddur line or pasuk, 40-64px, with nekudos) could end near
   20-30px once the Siddur Palace or Chumash Hall rooms are painted. Suggest a floor for the Hebrew (e.g. never below 36px for `.line`,
