@@ -1,0 +1,15 @@
+{
+ "batch": "GRAM-G4-H-FIX2 (grammar g4-39, with the g4-38 check tap)",
+ "reviewer": "independent (built none of the grammar, did not write the last review): session_01BjtXCQeS2g9USVTr34LuPN",
+ "date": "2026-12-17",
+ "kind": "lesson re-review",
+ "supersedes": ["grammar-g4-h-fix-fix4.json"],
+ "how": "Read every item of g4-39 again with the two-right test, MISTAKES 82 on every short form (Mr., Dr., St., Ave., Rd., Mon., Wed., Fri., Sun., Jan., Feb., Oct., Nov., Dec.) and MISTAKES 83 on every Who's right?. The three sorts now hold only Mr., Ave., Rd. and days and months, each with one meaning (Jan. with a period is only January; Wed. only Wednesday); St. is asked only as Street (Oak St., Elm St., 'What does St. stand for?' with Street, Stone, Stop: Saint is no choice); Dr. only next to a name. G2ONLY=grammar/g4-38,grammar/g4-39: Done at 1366 (3 stars) and at 390 with misses (2 stars), 4 OK, 0 fails; looked at the Together sort at 390 (six cards, three bins, all fit).",
+ "result": "Pass: 0 wrong answers, 0 second right answers; the St. point is fixed. Two small points from the last review are still open.",
+ "scores": { "g4-39": { "right answers": 5, "skill": 4, "builds on": 4, "order": 4, "reads it": 4, "no guessing": 3, "eye on the point": 4, "line edit": 4, "the story": 4 }, "g4-38": "Pass (not re-scored; see note 2)" },
+ "notes": [
+  "1 (still open from grammar-g4-h-fix-fix4.json, MISTAKES 83): g4-39's two Who's right? (Wednesday in Together, October in the check) and g4-38's and g4-40's two each still give bare answers ('Wed.' / 'wed.' / 'Wed'), so each plays as a 3-choice pick. Give each boy a reason: 'Wed. A capital and a period.' / 'wed. A day needs no capital.' / 'Wed No period at the end.' This is why no guessing scores 3.",
+  "2 (line edit, g4-38 check): 'Tap the 2 big words after the first.' A weak reader may take 'big' to mean long (ranger is long, dog is not). Say what to look for: 'This is a title. Tap the 2 words after the first that get a capital.'",
+  "3 (small, the header's own note): SW 'Which is the short way to write it?' does not say 'with its period', though the header says every ask does. Every answer is still right for a Level 4 boy in America (Mr without a period is British), so no change is needed; fix the header line so it says what the lesson does."
+ ]
+}
