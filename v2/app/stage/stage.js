@@ -59,7 +59,7 @@
     burst: function (el) {
       if (!el || !el.getBoundingClientRect) return; var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       for (var i = 0; i < 14; i++) { var s = document.createElement('i'); s.className = 'st-spark'; var a = i / 14 * 6.283, d = 60 + Math.random() * 50;
-        s.style.left = cx + 'px'; s.style.top = cy + 'px'; s.style.setProperty('--dx', Math.cos(a) * d + 'px'); s.style.setProperty('--dy', Math.sin(a) * d + 'px');
+        s.style.left = cx + 'px'; s.style.top = cy + 'px'; var dx = Math.max(4 - cx, Math.min(innerWidth - 14 - cx, Math.cos(a) * d)); s.style.setProperty('--dx', dx + 'px');   /* a spark never leaves the screen (a phone scrolled sideways, 2L 2026-12-17) */ s.style.setProperty('--dy', Math.sin(a) * d + 'px');
         s.style.background = ['#f5b800', '#2e9e4f', '#ff7a3d', '#4aa3ff'][i % 4]; document.body.appendChild(s); (function (s) { setTimeout(function () { s.remove(); }, 700); })(s); }
     },
     coin: function (from) {

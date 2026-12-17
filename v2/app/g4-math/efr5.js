@@ -101,7 +101,7 @@
   var ORD = [
     ['Table 1', function () { var it = I.cover([3, 4, 12]); it.say = 'Table 1 had 3/4 of a pizza. Now it is cut in 12. Shade the same.'; return it; }],
     ['Table 2', function () { var it = I.top(); it.say = 'Table 2. Find the missing top.'; return it; }],
-    ['Table 3', function () { var it = I.cmp(); it.say = 'Table 3. Which share is bigger? Tap <, = or >.'; return it; }],
+    ['Table 3', function () { var it = I.cmp(); while (it.n === '=') it = I.cmp(); it.say = 'Table 3. Which share is bigger? Tap <, = or >.'; return it; }],
     ['Table 4', function () { var it = I.not(); return it; }],
     ['Table 5', function () { var it = I.bot(); it.say = 'Table 5. Find the missing bottom.'; return it; }]
   ], oi = 0;

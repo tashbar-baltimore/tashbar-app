@@ -61,8 +61,7 @@
     part: function () { var w = 10 * R(9, 16), a = 5 * R(4, w / 5 - 4), b = w - a;
       return { kind: 'pad', n: b, max: 3, say: 'The whole angle is ' + w + '°. How big is the ? part?', show: two(a, b, a + '°', '?'), short: w + '° − ' + a + '°', why: 'Whole minus the part: ' + w + ' − ' + a + ' = <b>' + b + '°</b>.' }; },
     /* tap every obtuse (or acute) angle: 5 cards, always a 90 among them (it is neither) */
-    tap: function (want) { want = want || PV.pick(['obtuse', 'acute']); var ob = [95, 110, 120, 135, 150, 165], ac = [20, 35, 45, 60, 75, 85], A = mix(ac).slice(0, 2), O = mix(ob).slice(0, 2), x = want === 'obtuse' ? PV.pick(ac) : PV.pick(ob);
-      while (A.indexOf(x) >= 0 || O.indexOf(x) >= 0) x = want === 'obtuse' ? PV.pick(ac) : PV.pick(ob);
+    tap: function (want) { want = want || PV.pick(['obtuse', 'acute']); var ob = [95, 110, 120, 135, 150, 165], ac = [20, 35, 45, 60, 75, 85], A = mix(ac).slice(0, 2), O = mix(ob).slice(0, 2);
       var ds = mix(A.concat(O, [90])), card = function (d) { return ang(d, d + '°', 150); }, find = want === 'obtuse' ? O : A;
       return { kind: 'findall', say: 'Tap every <em>' + want + '</em> angle.', cards: ds.map(card), find: ds.filter(function (d) { return find.indexOf(d) >= 0; }).map(card), n: find.join('°, ') + '°', short: 'tap ' + want,
         why: (want === 'obtuse' ? 'More than 90°: ' : 'Less than 90°: ') + find.join('° and ') + '°. 90° is right, not ' + want + '.' }; }
