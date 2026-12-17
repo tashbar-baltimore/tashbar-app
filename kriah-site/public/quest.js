@@ -45,8 +45,23 @@ function everSolid(S, id){ const Y = root.KriahSystem; if(!Y) return false; cons
 function roomLights(S, L){ const Y = root.KriahSystem; if(!Y || L.u==null || L.kind==='ear') return [];
   return Y.landSkills(L.u).filter((id,n,a)=>a.indexOf(id)===n).map(id => ({id, on: everSolid(S, id)})); }
 function seat(F){ if(!F.querySelector('.qlip')) F.insertAdjacentHTML('beforeend', '<div class="qlip" aria-hidden="true"></div>'); F.classList.add('inroom');
+  icons(F);
   const put = () => { if(!Q || !Q.W.room) return; const r = Q.W.room.stand(); F.style.setProperty('--standTop', Math.round(r.top)+'px'); F.style.setProperty('--standL', Math.round(r.left)+'px'); F.style.setProperty('--standW', Math.round(r.right-r.left)+'px'); };
   put(); [400, 1000, 1900].forEach(ms => Q.W.after(ms, put)); addEventListener('resize', put); Q.unseat = () => removeEventListener('resize', put); }
+/* floating icons, not buttons (WORLD-PLAN 5): in the room the way out is a little door and his right answers go into a real chest;
+   objects that float softly, a carved plate with the name under each (drawn in code until the ROOMS-2 sprites come) */
+const ICON = {
+  door: `<svg viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="kid1" x1="0" x2="1"><stop offset="0" stop-color="#8a5226"/><stop offset=".5" stop-color="#b8763a"/><stop offset="1" stop-color="#7a4620"/></linearGradient></defs>
+    <path d="M6 70V30a26 26 0 0 1 52 0v40z" fill="#5a3416"/><path d="M11 70V31a21 21 0 0 1 42 0v39z" fill="url(#kid1)"/><path d="M32 10v60" stroke="#5a3416" stroke-width="2"/>
+    <path d="M11 34h42M11 54h42" stroke="#3a2410" stroke-width="3"/><circle cx="40" cy="45" r="3" fill="#ffd34d"/><path d="M31 12v58" stroke="#ffe7a0" stroke-width="1.2" opacity=".7"/></svg>`,
+  chest: `<svg viewBox="0 0 72 60" aria-hidden="true"><defs><linearGradient id="kic1" x1="0" y1="0" y2="1"><stop offset="0" stop-color="#b8763a"/><stop offset="1" stop-color="#6a3a14"/></linearGradient></defs>
+    <circle cx="24" cy="12" r="6" fill="#ffd34d"/><circle cx="36" cy="8" r="6" fill="#ffe27a"/><circle cx="48" cy="12" r="6" fill="#f2b51e"/>
+    <path d="M6 26a30 14 0 0 1 60 0v6H6z" fill="url(#kic1)" stroke="#e8b84a" stroke-width="2.5"/><rect x="6" y="30" width="60" height="26" rx="3" fill="url(#kic1)" stroke="#e8b84a" stroke-width="2.5"/>
+    <path d="M22 14v42M50 14v42" stroke="#e8b84a" stroke-width="4"/><rect x="31" y="30" width="10" height="11" rx="2" fill="#ffd34d" stroke="#8a5a10"/></svg>`
+};
+function icons(F){ const x = F.querySelector('.qx'), ch = F.querySelector('.qchest'), hov = e => e.addEventListener('pointerenter', () => snd('hover'));
+  if(x && !x.classList.contains('kkicon')){ x.classList.add('kkicon'); x.innerHTML = ICON.door + '<span class="kkplate">Out</span>'; hov(x); }
+  if(ch && !ch.classList.contains('kkicon')){ ch.classList.add('kkicon'); ch.insertAdjacentHTML('afterbegin', ICON.chest); ch.querySelector('b').classList.add('kkplate'); } }
 /* at the end: every light whose skill turned SOLID today flares up, one after another */
 function glow(){ if(!Q || !Q.W.room || !Q.lights.length) return 0; const S = Q.o.S, W = Q.W; let n = 0;
   Q.lights.forEach((l, i) => { if(l.on || !everSolid(S, l.id)) return; l.on = true; const k = n++;
