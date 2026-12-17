@@ -6,14 +6,14 @@
    word, MISTAKES 69): the ask is 'Which word fits?'; it's = it has (it's been) is never used.
    Two-right test: every blank is pinned by the sentence itself (a noun right after it: its/their/your; a verb word or -ing or an
    adjective right after it: it's/they're/you're); the third choice (it, they, you) is wrong English in every blank here.
-   Who's right?: Ezra (we), Menachem (L2), Shimon (check).
+   Who's right?: Tzvi Hirsch (we), Avrumi (L2), Yehuda (check).
    Builds on: Level 3, Lesson 57 (possessive pronouns) and Lesson 59 (contractions). Story: Shmuli's Story (g2-story). Seat 3L. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
 var WW = 'Which word fits?', TC = 'Tap every contraction.', FB = 'Fix it. Build it.', RT = 'Which one is right? Who\'s right?';
 var BINS = ['two words joined', 'tells whose', 'noun'];
 GRU({
-  id: 'gr-g3-60', code: 'GRAM.L03.46', game: { game: 'switch-yard', skill: 'GRAM.L03.46' },
+  id: 'gr-g3-60', code: 'GRAM.L03.46', shufPicks: true, game: { game: 'switch-yard', skill: 'GRAM.L03.46' },
   alt: {},
   skill: 'I can pick it\'s or its.',
   builds: 'Level 3, Lesson 59: contractions with pronouns',
@@ -29,18 +29,18 @@ GRU({
   ],
   teach: [
     { label: 'it\'s', title: 'Say <em>it is</em>.', text: 'It\'s a good book. It is a good book.',
-      steps: [['<b>It\'s</b> in the blank.', [0], 'hA'], ['Say <b>it is</b>. It makes sense: use it\'s.', [5, 6], 'hD']],
+      steps: [['Look at <b>it\'s</b>.', [0], 'hA'], ['Say <b>it is</b>. It makes sense: use it\'s.', [5, 6], 'hD']],
       end: 'If it is makes sense, write it\'s.' },
     { label: 'its', title: '<em>Its</em> tells whose.', text: 'The book lost its cover.',
       steps: [['Say it is: lost it is cover? <b>No.</b>', [3], 'hA'], ['<b>Its cover</b>: the book\'s cover.', [3, 4], 'hD']],
       end: 'Its, their, your tell whose. No apostrophe.' },
     { label: 'they\'re', title: 'They\'re or <em>their</em>?', text: 'They\'re writing. Their pencils are sharp.',
       steps: [['<b>They\'re</b> writing: they are writing.', [0, 1], 'hA'], ['<b>Their</b> pencils: whose pencils.', [3, 4], 'hD']],
-      end: 'They\'re = they are. You\'re = you are.' }
+      end: 'They\'re = they are. Their tells whose.' }
   ],
   we: [
     P(WW, S('The bunny hid ___ nose in the basket.'), ['it\'s', 'its', 'you\'re'], 1, 'It is nose? No. Whose nose: <b>its</b>.', { hint: 'Say it is in the blank.' }),
-    W(RT, S('Rabbi Gold says, "___ a good writer, Shmuli."'), ['Chaim', 'Your. It is about Shmuli.'], ['Naftali', 'You. It is short.'], 2, 'You are a good writer: <b>You\'re</b>.', { c: ['Ezra', 'You\'re. You are a good writer.'], hint: 'Say you are in the blank.', pay: 'Ezra got it!' }),
+    W(RT, S('Rabbi Gold says, "___ a good writer, Shmuli."'), ['Chaim', 'Your. It is about Shmuli.'], ['Naftali', 'You. It is short.'], 2, 'You are a good writer: <b>You\'re</b>.', { c: ['Tzvi Hirsch', 'You\'re. You are a good writer.'], hint: 'Say you are in the blank.', pay: 'Tzvi Hirsch got it!' }),
     T('It\'s a story. Its pages are white.', ['It\'s'], TC, 'It is: <b>It\'s</b>. Its pages: whose pages.', { hint: 'Which one means it is?' }),
     B('They\'re writing books.', FB, 'They are writing: <b>They\'re writing books.</b>', ['their'], { show: fixit('Their writing books.'), hint: 'Say they are in the blank.' })
   ],
@@ -57,7 +57,7 @@ GRU({
     P(WW, S('Look, ___ raining!'), ['its', 'your', 'it\'s'], 2, 'It is raining: <b>it\'s</b>.'),
     P(WW, S('Eli and Dov sharpened ___ pencils.'), ['they\'re', 'their', 'you\'re'], 1, 'Whose pencils: <b>their</b>.'),
     P(WW, S('Shmuli, ___ story is funny!'), ['you\'re', 'they\'re', 'your'], 2, 'Whose story: <b>your</b>.'),
-    W(RT, S('The boys are done. ___ reading now.'), ['Menachem', 'They\'re. They are reading.'], ['Chaim', 'Their. It is the boys.'], 0, 'They are reading: <b>They\'re</b>.', { c: ['Binyamin', 'They. It is short.'], pay: 'Menachem got it!' }),
+    W(RT, S('The boys are done. ___ reading now.'), ['Avrumi', 'They\'re. They are reading.'], ['Chaim', 'Their. It is the boys.'], 0, 'They are reading: <b>They\'re</b>.', { c: ['Binyamin', 'They. It is short.'], pay: 'Avrumi got it!' }),
     P(WW, S('The bus in the picture lost ___ wheel.'), ['you\'re', 'its', 'it\'s'], 1, 'Whose wheel: <b>its</b>.'),
     P(WW, S('Shaul, ___ a great artist!'), ['you\'re', 'your', 'its'], 0, 'You are an artist: <b>you\'re</b>.')
   ],
@@ -78,7 +78,7 @@ GRU({
       B('They\'re happy.', 'Fix the next one.', 'They are: <b>They\'re happy.</b>', ['their'], { from: 'Eli and Dov read it. Their happy.', to: 'They\'re happy.' }),
       B('Their faces are smiling.', 'Fix the last one.', 'Whose faces: <b>Their faces are smiling.</b>', ['they\'re'], { from: 'They\'re faces are smiling.', to: 'Their faces are smiling.' })
     ] },
-  oops: { who: 'Akiva', say: 'Akiva wrote about the book. What went wrong?', wrote: 'The book lost <b>it\'s</b> cover.',
+  oops: { who: 'Dovid', say: 'Dovid wrote about the book. What went wrong?', wrote: 'The book lost <b>it\'s</b> cover.',
     opts: ['Its tells whose: no apostrophe.', 'Book needs a capital.', 'Lost needs an s.'], right: 0,
     why: 'It is cover makes no sense: <b>The book lost its cover.</b>', pay: 'Its!',
     fix: B('The book lost its cover.', FB, 'Whose cover: <b>The book lost its cover.</b>', ['it\'s'], { show: fixit('The book lost it\'s cover.') }) },
@@ -93,7 +93,7 @@ GRU({
     P(WW, S('The boys say ___ writing a play.'), ['their', 'they\'re', 'its'], 1, 'They are writing: <b>they\'re</b>.'),
     B('Your book is done.', FB, 'Whose book: <b>Your book is done.</b>', ['you\'re'], { show: fixit('You\'re book is done.') }),
     P(WW, S('The robot lost ___ arm.'), ['it\'s', 'they\'re', 'its'], 2, 'Whose arm: <b>its</b>.'),
-    W(RT, S('Shaul, ___ picture is great!'), ['Shimon', 'Your. Whose picture? Shaul\'s.'], ['Naftali', 'You\'re. It is about Shaul.'], 0, 'Whose picture: <b>your</b>.', { c: ['Avi', 'You. It is short.'] }),
+    W(RT, S('Shaul, ___ picture is great!'), ['Yehuda', 'Your. Whose picture? Shaul\'s.'], ['Naftali', 'You\'re. It is about Shaul.'], 0, 'Whose picture: <b>your</b>.', { c: ['Avi', 'You. It is short.'] }),
     So('Sort the words.', BINS, [['they\'re', 0], ['it\'s', 0], ['your', 1], ['its', 1], ['pencil', 2], ['desk', 2]], 'Two words joined: <b>they\'re, it\'s</b>. Tells whose: <b>your, its</b>. Nouns: <b>pencil, desk</b>.'),
     P(WW, S('___ cover has a hawk on it.'), ['It\'s', 'Its', 'They\'re'], 1, 'Whose cover: <b>Its</b>.'),
     B('They\'re at the table.', FB, 'They are: <b>They\'re at the table.</b>', ['their'], { show: fixit('Their at the table.') }),
