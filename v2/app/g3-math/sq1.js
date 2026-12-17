@@ -4,7 +4,7 @@
    `pad`. Big moment: five boards of different sizes. Part two: The Sky Bridges, level MQ. */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/chess-pieces-on-board.webp', alt: 'Chess pieces standing on a chess board', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/chess-pieces-on-board.webp', alt: 'Chess pieces standing on a chess board', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var A = function (r, c) { return '<div class="partshow">' + PV.toks(0, { r: r, c: c }) + '</div>'; };
   var big = function (t) { return '<div class="num" style="text-align:center">' + t + '</div>'; };
   var shuf = function (a) { return a.sort(function () { return Math.random() - .5; }); };
@@ -70,8 +70,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['5 rows, and 5 in each row.', false]; var it = I.build(5); it.pay = '5 × 5 = 25!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['How many 7s are in 7 × 8?', true];
     PV.ask(sc, { kind: 'who', say: '7 × 7 = 49. What is 7 × 8? Who\'s right?', show: big('7 × 7 = 49<br>7 × 8 = ?'),
-      opts: [{ name: 'Chaim', say: '49 + 1 = 50', pic: PIC.chaim }, { name: 'Avi', say: '49 + 7 = 56', pic: PIC.avi }], right: 1,
-      why: '7 × 8 is one more 7, not one more 1: 49 + 7 = <b>56</b>.', pay: 'Avi added one more 7!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '49 + 7 = 56', pic: PIC.avi }, { name: 'Chaim', say: '49 + 1 = 50', pic: PIC.chaim }, { name: 'Eli', say: '49 + 8 = 57', pic: PIC.eli }], right: 0,
+      why: '7 × 8 is one more 7, not one more 1: 49 + 7 = <b>56</b>. Eli added 8, but one more 7 is 7.', pay: 'Avi added one more 7!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which number, times itself, is 81?', true]; var it = I.root(9); it.pay = '9 × 9 = 81!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same rows and columns.', true]; PV.ask(sc, I.shape(), 'learn', PV.go); } });

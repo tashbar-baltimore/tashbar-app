@@ -4,7 +4,7 @@
    (count up by stacks until the total), `pad`. Big moment: five piles of coins, each stacked a different way. Part two: The Sky Bridges, level D1. */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/math-ops-class-pushka.webp', alt: 'A rebbe holds the class tzedakah pushka while boys drop in coins', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/math-ops-class-pushka.webp', alt: 'A rebbe holds the class tzedakah pushka while boys drop in coins', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var A = function (r, c) { return '<div class="partshow">' + PV.toks(0, { r: r, c: c }) + '</div>'; };
   /* coin stacks (MATH-G5 note): every counter is a penny, and each row starts with the coin it is worth */
   /* a picture over the coin screens (REV3, MATH-G5-FIX: hookb and we1 were words only) */
@@ -74,8 +74,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count up by 5s to 45.', false]; var it = I.up(5, 9); it.pay = '9 stacks!'; PV.ask(sc, it, 'learn', PV.go, HEAD('Now the nickels from the pushka.')); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Stacks of 1: how many stacks?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 9 ÷ 1? Who\'s right?', show: big('9 ÷ 1'),
-      opts: [{ name: 'Chaim', say: '1, because of the 1', pic: PIC.chaim }, { name: 'Avi', say: '9, one in each stack', pic: PIC.avi }], right: 1,
-      why: '9 in stacks of 1 makes 9 stacks. 9 ÷ 1 = <b>9</b>.', pay: 'Avi is right!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '9, one in each stack', pic: PIC.avi }, { name: 'Chaim', say: '1, because of the 1', pic: PIC.chaim }, { name: 'Eli', say: '0, nothing is left', pic: PIC.eli }], right: 0,
+      why: '9 in stacks of 1 makes 9 stacks. 9 ÷ 1 = <b>9</b>. Eli mixed it up with take away.', pay: 'Avi is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times and divide, with 2, 8 and 16.', true]; PV.ask(sc, I.fam(2, 8), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Take off the 0.', true]; var it = I.fact(10); PV.ask(sc, it, 'learn', PV.go); } });

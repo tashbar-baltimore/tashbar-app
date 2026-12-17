@@ -4,7 +4,7 @@
    Big moment: total three Friday orders on the order board; a wrong column shows what he got. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd, F = PV.fmt;
-  var PIC = { scene: '/pics/core-c45-p-bakery.webp', alt: 'Friday morning in a kosher bakery', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-c45-p-bakery.webp', alt: 'Friday morning in a kosher bakery', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var big = function (t) { return '<div class="num" style="text-align:center">' + t + '</div>'; };
   var nz = function (k) { var s = ''; for (var i = 0; i < k; i++) s += R(i ? 1 : 1, 9); return +s; };
   var carries = function (a, b) { var c = 0; while (a || b) { if (a % 10 + b % 10 > 9) c++; a = Math.floor(a / 10); b = Math.floor(b / 10); } return c; };
@@ -82,8 +82,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Ones first. 7 + 5 = 12: type 12.', false]; var it = I.add([2467, 1385]); it.pay = '3,852!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Can you take 8 from 3?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 503 − 268? Who\'s right?', show: big('503 − 268'),
-      opts: [{ name: 'Dovid', say: '365. I took the small digit from the big one.', pic: PIC.dovid }, { name: 'Chaim', say: '235. I traded when the top was smaller.', pic: PIC.chaim }], right: 1,
-      why: 'The top digit always goes first. 3 is less than 8, so trade: <b>235</b>.', pay: 'Chaim traded!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '365. I took the small digit from the big one.', pic: PIC.dovid }, { name: 'Chaim', say: '235. I traded when the top was smaller.', pic: PIC.chaim }, { name: 'Eli', say: '245. I traded, but kept the 0.', pic: PIC.eli }], right: 1,
+      why: 'The top digit always goes first. 3 is less than 8, so trade: <b>235</b>. Eli forgot the 0 becomes 9.', pay: 'Chaim traded!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Top smaller? Tap Trade first.', true]; var it = I.sub([6421, 2753]); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Add the answer to the number taken away.', true]; PV.ask(sc, I.back(), 'learn', PV.go); } });
