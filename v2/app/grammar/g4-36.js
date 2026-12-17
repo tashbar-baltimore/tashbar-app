@@ -62,12 +62,12 @@ GRU({
     P(WR, '', ['We saw a fox a deer, and a hawk.', 'We saw a fox, a deer and a hawk.', 'We saw, a fox, a deer and a hawk.'], 1, 'A list: <b>a fox, a deer and a hawk</b>.')
   ],
   L2: [
-    P('Where does the comma go?', '<b>No we are not lost.</b>', ['after No', 'after we', 'after not'], 0, 'No opens it: <b>No, we are not lost.</b>'),
+    P('Where does the comma go?', '<b>No we are not lost.</b>', ['after No', 'after are', 'after not'], 0, 'No opens it: <b>No, we are not lost.</b>'),
     P('Where does the comma go?', '<b>Look at the sky Tzvi.</b>', ['after Look', 'after sky', 'after the'], 1, 'We talk to Tzvi: <b>Look at the sky, Tzvi.</b>'),
-    T('Yes Avrumi I see it.', ['Yes', 'Avrumi'], 'Tap the 2 words that need a comma after.', '<b>Yes, Avrumi, I see it.</b>'),
-    P('Where does the comma go?', '<b>Well the rain stopped.</b>', ['after Well', 'after rain', 'after the'], 0, 'Well opens it: <b>Well, the rain stopped.</b>'),
+    T('Yes Avrumi I see it.', ['Yes', 'Avrumi'], 'Tap each word that needs a comma.', '<b>Yes, Avrumi, I see it.</b>'),
+    P('Where does the comma go?', '<b>Well the rain stopped.</b>', ['after Well', 'after rain', 'after stopped'], 0, 'Well opens it: <b>Well, the rain stopped.</b>'),
     P('Where must a comma go?', '<b>We have bread cheese and water.</b>', ['after bread', 'after have', 'after We'], 0, 'A list: <b>bread, cheese and water</b>.'),
-    T('No Tzvi the trail is this way.', ['No', 'Tzvi'], 'Tap the 2 words that need a comma after.', '<b>No, Tzvi, the trail is this way.</b>')
+    T('No Tzvi the trail is this way.', ['No', 'Tzvi'], 'Tap each word that needs a comma.', '<b>No, Tzvi, the trail is this way.</b>')
   ],
   L3: [
     B('Yes, we can go.', CB, 'Yes opens it: a comma after <b>Yes</b>.', [','], { show: S('Yes we can go.') }),
@@ -80,7 +80,7 @@ GRU({
   big: { label: 'Fix the trail notes', pic: '/pics/core-c45-b2-ch4.webp', alt: 'Everything from their packs laid out on a poncho',
     lines: ['<b>Tzvi Hirsch\'s trail notes:</b>', 'Yes we are lost. Avrumi look at the cloud. We have a map a poncho and a rope.'],
     steps: [
-      T('Yes we are lost. Avrumi look at the cloud. We have a map a poncho and a rope.', ['Yes', 'Avrumi', 'map'], 'Tap the 3 words that must have a comma after.', '<b>Yes</b> opens it. We talk to <b>Avrumi</b>. A list: <b>map</b>, then poncho.', { pay: 'All three!' }),
+      T('Yes we are lost. Avrumi look at the cloud. We have a map a poncho and a rope.', ['Yes', 'Avrumi', 'map'], 'Tap each word that needs a comma.', '<b>Yes</b> opens it. We talk to <b>Avrumi</b>. A list: <b>map</b>, then poncho.', { pay: 'All three!' }),
       B('Yes, we are lost.', 'Fix the first line. Build it.', 'Yes opens it: <b>Yes, we are lost.</b>', [','], { from: 'Yes we are lost.', to: '*' }),
       B('Avrumi, look at the cloud.', 'Fix the next line. Build it.', 'We talk to Avrumi: <b>Avrumi, look at the cloud.</b>', [','], { from: 'Avrumi look at the cloud.', to: '*' }),
       LB('We have', 'a map', 'a poncho', 'a rope', 'Fix the list. Build it.', 'A list: commas between the things.', { from: 'We have a map a poncho and a rope.', to: '*' }),
@@ -91,7 +91,7 @@ GRU({
     why: 'Tzvi is the one who ran: <b>Tzvi ran up the hill.</b>', pay: 'No comma!',
     fix: B('Tzvi ran up the hill.', 'Fix it. Build it.', 'Tzvi did it. We do not talk to him.', [',']) },
   mixed: [
-    P('Which word fits?', '<b>Avrumi wants a turn ___.</b>', ['to', 'too', 'two'], 1, 'Also: <b>too</b>.'),
+    P('Which word fits?', '<b>Avrumi walked ___ the tent.</b>', ['to', 'too', 'two'], 0, 'Toward the tent: <b>to</b>.'),
     P('Which joins them best?', '<b>Tzvi slid. Tzvi fell.</b>', ['Tzvi slid, Tzvi fell.', 'Tzvi slid and fell.', 'Tzvi and slid fell.'], 1, 'Say Tzvi once: <b>Tzvi slid and fell.</b>'),
     P('Which word is the preposition?', '<b>The cap was under a rock.</b>', ['cap', 'under', 'rock'], 1, '<b>Under</b> shows where.')
   ],
@@ -100,7 +100,7 @@ GRU({
     P(NC, '', ['Avrumi is wet.', 'Avrumi stay here.', 'Avrumi stayed here.'], 1, 'We talk to Avrumi: <b>Avrumi, stay here.</b>'),
     P(WR, '', ['We need rope tape, and a cup.', 'We need, rope, tape and a cup.', 'We need rope, tape and a cup.'], 2, 'A list: <b>rope, tape and a cup</b>.'),
     P('Where does the comma go?', '<b>Well it is dark now.</b>', ['after Well', 'after it', 'after dark'], 0, 'Well opens it: <b>Well, it is dark now.</b>'),
-    T('No Avrumi we stay here.', ['No', 'Avrumi'], 'Tap the 2 words that need a comma after.', '<b>No, Avrumi, we stay here.</b>'),
+    T('No Avrumi we stay here.', ['No', 'Avrumi'], 'Tap each word that needs a comma.', '<b>No, Avrumi, we stay here.</b>'),
     So('Why the comma?', ['yes, no, well', 'talking to him', 'a list'], [['No, we are not.', 0], ['Tzvi, wake up!', 1], ['We had a cap, a map and a cup.', 2]], '<b>No</b> opens it. We talk to <b>Tzvi</b>. A list.'),
     B('Yes, the drone is here.', CB, 'Yes opens it: a comma after <b>Yes</b>.', [','], { show: S('Yes the drone is here.') }),
     B('Look up, Tzvi.', CB, 'We talk to Tzvi: a comma before his name.', [','], { show: S('Look up Tzvi.') }),

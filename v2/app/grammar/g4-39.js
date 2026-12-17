@@ -91,7 +91,7 @@ GRU({
     P('Which one needs a comma?', '', ['Yes we found it.', 'We found it.', 'We found it here.'], 0, 'Yes opens it: <b>Yes, we found it.</b>')
   ],
   check: [
-    P(SW, '<b>Mister</b>', ['Mr', 'Mr.', 'mr.'], 1, 'A capital and a period: <b>Mr.</b>'),
+    P(SW, '<b>Wednesday</b>', ['Wed', 'Wed.', 'wed.'], 1, 'A capital and a period: <b>Wed.</b>'),
     P(SW, '<b>Avenue</b>', ['Ave.', 'ave.', 'Av'], 0, 'A capital and a period: <b>Ave.</b>'),
     P(SW, '<b>November</b>', ['Nov', 'nov.', 'Nov.'], 2, 'A capital and a period: <b>Nov.</b>'),
     P('What does Rd. stand for?', '', ['Road', 'Red', 'Ready'], 0, '<b>Rd.</b> is Road.'),
