@@ -22,9 +22,9 @@ GRU({
     pic: '/pics/g2-cup-p2.webp', alt: 'Eli runs in and stops at the kitchen bench, mouth open: the plate has five cupcakes and one empty spot',
     pair: [{ text: '<b>He</b> ate a cupcake.' }, { text: '<b>They</b> ate a cupcake.' }], point: 'He stands for one. They stands for more than one.',
     lines: ['<b>One cupcake is gone!</b>', 'Did <b>he</b> eat it, or did <b>they</b>?', 'Today: singular and plural pronouns.'] },
-  hookb: P(PL, '', ['he', 'they', 'it'], 1, '<b>They</b> stands for more than one.', { pay: 'They is plural!' }),
+  hookb: P(PL, '', ['they', 'it', 'he'], 0, '<b>They</b> stands for more than one.', { pay: 'They is plural!' }),
   warm: [
-    P('Which pronoun matches?', S('The plate was full. ___ had six cupcakes.'), ['He', 'It', 'They'], 1, 'A plate is a thing: <b>It</b> had six cupcakes.'),
+    P('Which pronoun matches?', S('The plate was full. ___ had six cupcakes.'), ['They', 'He', 'It'], 2, 'A plate is a thing: <b>It</b> had six cupcakes.'),
     P('Which word is plural?', '', ['cake', 'plates', 'bench'], 1, '<b>Plates</b> is more than one.')
   ],
   teach: [
@@ -39,7 +39,7 @@ GRU({
       end: 'You can stand for one, or for more than one.' }
   ],
   we: [
-    P('Which bold pronoun is plural?', S('<b>He</b> saw <b>them</b> by <b>it</b>.'), ['He', 'them', 'it'], 1, '<b>Them</b> is more than one. He and it are one.', { hint: 'Which one means more than one?' }),
+    P('Which bold pronoun is plural?', S('<b>He</b> saw <b>them</b> by <b>it</b>.'), ['it', 'He', 'them'], 2, '<b>Them</b> is more than one. He and it are one.', { hint: 'Which one means more than one?' }),
     W(SP, S('Abba gave <b>us</b> a plate.'), ['Naftali', 'Plural. Us means me and others.'], ['Dovid', 'Singular. Abba is one man.'], 0, '<b>Us</b> is me and others: plural. Abba is not the bold word.', { c: ['Chaim', 'Singular. A plate is one thing.'], hint: 'Read only the bold word.', pay: 'Naftali got it!' }),
     T('We saw him. He saw us.', ['We', 'us'], 'Tap every plural pronoun.', 'Plural: <b>We</b> and <b>us</b>. Him and He are one.', { hint: 'Find the ones that mean more than one.' }),
     B('They ate a cupcake.', 'Make he plural. Build it.', 'More than one: <b>They ate a cupcake.</b>', ['them'], { show: S('<b>He</b> ate a cupcake.'), hint: 'He for more than one: they.' })
@@ -48,10 +48,10 @@ GRU({
   L1: [
     So('Sort the pronouns.', BINS, [['he', 0], ['they', 1], ['it', 0], ['us', 1], ['you', 2], ['me', 0]], 'One: <b>he, it, me</b>. More than one: <b>they, us</b>. One or more: <b>you</b>.'),
     T('I asked them. They told me.', ['I', 'me'], 'Tap every singular pronoun.', 'Singular: <b>I</b> and <b>me</b>. Them and They are more than one.'),
-    P(PL, '', ['me', 'we', 'him'], 1, '<b>We</b> is more than one.'),
+    P(PL, '', ['we', 'him', 'me'], 0, '<b>We</b> is more than one.'),
     T('We found it. They found him.', ['We', 'They'], 'Tap every plural pronoun.', 'Plural: <b>We</b> and <b>They</b>.'),
-    P(SG, '', ['they', 'we', 'him'], 2, '<b>Him</b> is one.'),
-    P(PL, '', ['it', 'I', 'them'], 2, '<b>Them</b> is more than one.')
+    P(SG, '', ['we', 'him', 'they'], 1, '<b>Him</b> is one.'),
+    P(PL, '', ['them', 'it', 'I'], 0, '<b>Them</b> is more than one.')
   ],
   L2: [
     B('We found a trail.', 'Make I plural. Build it.', 'More than one: <b>We found a trail.</b>', ['us'], { show: S('<b>I</b> found a trail.') }),
@@ -62,12 +62,12 @@ GRU({
     B('Abba saw it.', 'Now it is one plate. Build it.', 'One thing: <b>Abba saw it.</b>', ['they'], { show: S('Abba saw <b>them</b>.') })
   ],
   L3: [
-    P(FT, S('Eli and I ran in. ___ looked at the plate.'), ['We', 'They', 'He'], 0, 'Eli and I: <b>We</b> looked at the plate.'),
-    P(FT, S('Abba smiled at Eli and me. He called ___ both.'), ['us', 'them', 'him'], 0, 'Eli and me: He called <b>us</b> both.'),
-    P(FT, S('The cupcakes were pink. ___ were sweet.'), ['It', 'They', 'He'], 1, 'The cupcakes are more than one: <b>They</b> were sweet.'),
-    P(FT, S('Shmuli and Eli asked Abba. ___ told them.'), ['They', 'He', 'We'], 1, 'Abba is one man: <b>He</b> told them.'),
-    P(FT, S('Zeidy got a cupcake. Abba gave ___ to him.'), ['it', 'them', 'us'], 0, 'One cupcake: Abba gave <b>it</b> to him.'),
-    P(FT, S('Eli and I asked. Abba told ___.'), ['we', 'they', 'us'], 2, 'Eli and me: Abba told <b>us</b>.')
+    P(FT, S('Eli and I ran in. ___ looked at the plate.'), ['They', 'He', 'We'], 2, 'Eli and I: <b>We</b> looked at the plate.'),
+    P(FT, S('Abba smiled at Eli and me. He called ___ both.'), ['him', 'us', 'them'], 1, 'Eli and me: He called <b>us</b> both.'),
+    P(FT, S('The cupcakes were pink. ___ were sweet.'), ['He', 'It', 'They'], 2, 'The cupcakes are more than one: <b>They</b> were sweet.'),
+    P(FT, S('Shmuli and Eli asked Abba. ___ told them.'), ['He', 'We', 'They'], 0, 'Abba is one man: <b>He</b> told them.'),
+    P(FT, S('Zeidy got a cupcake. Abba gave ___ to him.'), ['us', 'it', 'them'], 1, 'One cupcake: Abba gave <b>it</b> to him.'),
+    P(FT, S('Eli and I asked. Abba told ___.'), ['us', 'we', 'they'], 0, 'Eli and me: Abba told <b>us</b>.')
   ],
   big: { label: 'The cupcake note', pic: '/pics/g2-cup-p9.webp', alt: 'Abba walks into the kitchen holding a small plate with one pink cupcake as Eli and Shmuli turn to look',
     lines: ['<b>Eli wrote about the cupcakes.</b>', 'Shmuli was with him the whole time. Make each pronoun plural.'],
@@ -83,10 +83,10 @@ GRU({
     why: 'One cupcake is singular: <b>He gave it to Zeidy.</b>', pay: 'It!',
     fix: B('He gave it to Zeidy.', 'Fix it. Build it.', 'One cupcake: <b>He gave it to Zeidy.</b>', ['them'], { show: fixit('Abba made one cupcake. He gave them to Zeidy.') }) },
   mixed: [
-    P('Which pronoun matches?', S('The bench was long. ___ was by the wall.'), ['He', 'It', 'They'], 1, 'A bench is a thing: <b>It</b> was by the wall.'),
+    P('Which pronoun matches?', S('The bench was long. ___ was by the wall.'), ['They', 'He', 'It'], 2, 'A bench is a thing: <b>It</b> was by the wall.'),
     P('Which is the plural of cherry?', '', ['cherrys', 'cherries', 'cherryes'], 1, 'Change y to i and add es: <b>cherries</b>.'),
-    P('Where does the comma go?', 'Dear Zeidy', ['Dear, Zeidy', 'Dear Zeidy,', ',Dear Zeidy'], 1, 'After the greeting: <b>Dear Zeidy,</b>'),
-    P(PL, '', ['him', 'me', 'them'], 2, '<b>Them</b> is more than one.')
+    P('Where does the comma go?', 'Dear Zeidy', [',Dear Zeidy', 'Dear, Zeidy', 'Dear Zeidy,'], 2, 'After the greeting: <b>Dear Zeidy,</b>'),
+    P(PL, '', ['them', 'him', 'me'], 0, '<b>Them</b> is more than one.')
   ],
   check: [
     So('Sort the pronouns.', BINS, [['I', 0], ['we', 1], ['him', 0], ['them', 1], ['you', 2], ['it', 0]], 'One: <b>I, him, it</b>. More than one: <b>we, them</b>. One or more: <b>you</b>.'),
@@ -97,9 +97,9 @@ GRU({
     P(FT, S('Shmuli and I sat. Abba sat with ___.'), ['us', 'we', 'they'], 0, 'Shmuli and me: Abba sat with <b>us</b>.'),
     B('Zeidy thanked them.', 'Make him plural. Build it.', 'More than one: <b>Zeidy thanked them.</b>', ['they'], { show: S('Zeidy thanked <b>him</b>.') }),
     T('We met them.', ['We', 'them'], 'Tap every plural pronoun.', 'Plural: <b>We</b> and <b>them</b>.'),
-    P(FT, S('The drips were pink. ___ led to the den.'), ['It', 'They', 'He'], 1, 'The drips are more than one: <b>They</b> led to the den.'),
+    P(FT, S('The drips were pink. ___ led to the den.'), ['He', 'It', 'They'], 2, 'The drips are more than one: <b>They</b> led to the den.'),
     P(SG, '', ['we', 'me', 'they'], 1, '<b>Me</b> is one.'),
-    P(FT, S('Eli and I looked. ___ found Hop.'), ['We', 'They', 'He'], 0, 'Eli and I: <b>We</b> found Hop.'),
+    P(FT, S('Eli and I looked. ___ found Hop.'), ['They', 'He', 'We'], 2, 'Eli and I: <b>We</b> found Hop.'),
     B('Abba saw us.', 'Make me plural. Build it.', 'More than one: <b>Abba saw us.</b>', ['we'], { show: S('Abba saw <b>me</b>.') })
   ],
   done: { say: 'I can tell singular and plural pronouns!', pic: '/pics/g2-cup-p10.webp', alt: 'Abba holds a small plate with one pink cupcake and points toward the hallway as Eli and Shmuli look up, surprised and happy',
