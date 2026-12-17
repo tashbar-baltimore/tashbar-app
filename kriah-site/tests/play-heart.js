@@ -74,6 +74,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  const ps=await p.evaluate(()=>{ const s=document.querySelector('.palshelf'), r=s&&s.getBoundingClientRect(); return s?{w:(s.querySelector('b')||{}).textContent, n:s.querySelectorAll('.shelfw').length, fits:r.left>=0&&r.right<=innerWidth+1}:null; });
  ok(ps && ps.n===1 && ps.w===cw.w && ps.fits, W+': My palace shows his shelf as his banner (his word, fits)');
  if(W<1000) await p.screenshot({path:out+'/heart-palace-'+W+'.png'});
+ ok(!await p.$('.palace .room.locked[data-room=library]') && !await p.$('.palace .room.locked[data-room=treasury]'), W+': My palace never shows the Library or the Treasury locked (each has its own courtyard door)');
  await p.click('.palshelf'); ok(await p.waitForSelector('.roomcard .myshelf',{timeout:8000}).then(()=>true,()=>false), W+': a tap on the banner opens the Treasury');
  await p.click('.roomcard [data-go=palace]'); await p.waitForSelector('.palace',{timeout:8000}); await p.click('.palace [data-go=court]'); await p.waitForSelector('.kkdoor',{timeout:15000}); await p.waitForTimeout(1500);
  // the grown-up turns on "Slow and big": the next lesson's letters are bigger

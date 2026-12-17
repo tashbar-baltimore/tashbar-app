@@ -917,13 +917,13 @@ let roomBack='palace';   // a room opened from its courtyard door goes back to t
 function palace(){ roomBack='palace';
   const R=rankOf(K); Stage.on(); document.body.classList.add('inpalace'); if(scrollY>0) scrollTo(0,0);
   app.innerHTML=`<section class="palace"><div class="phead"><h2>${name()}'s palace</h2><p>${crown(R.name)} Each new rank opens a new room.</p></div>${palShelf()}
-   <div class="rooms">${ROOMS.map(r=>{ const open=R.i>=r.rank;
+   <div class="rooms">${ROOMS.map(r=>{ const open=R.i>=r.rank || r.id==='library' || r.id==='treasury';   /* a room with its own courtyard door is his already: never shown locked here (REVIEW R1) */
      return `<button class="room ${open?'open':'locked'}" data-room="${r.id}"><img src="${roomPic(r)}" alt="" loading="lazy"><span class="rname">${esc(r.name)}</span>
        <small>${open?esc(r.what):'Opens for a '+esc(RANKS[r.rank].name)}</small>${open?'':'<i class="lock" aria-hidden="true">&#128274;</i>'}</button>`; }).join('')}</div>
    <div class="row" style="justify-content:center"><button class="gold" data-go="court">Back to the courtyard</button></div></section>`;
   roomSay('palace');
   app.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{ const r=ROOMS.find(x=>x.id===b.dataset.room);
-    if(R.i<r.rank){ Game.Sound.play('sfx-pop-1'); roomSay('locked');
+    if(R.i<r.rank && r.id!=='library' && r.id!=='treasury'){ Game.Sound.play('sfx-pop-1'); roomSay('locked');
       return toast({kind:'run', text:`${r.name} opens when ${who||'he'} is a ${RANKS[r.rank].name}`+(r.rank===R.i+1&&R.left?`: ${R.left} ${R.unit}${R.left===1?'':'s'} to go.`:'.')}); }
     room(r); }); }
 /* HEART: his shelf hangs in his palace as his own banner (WORLD-PLAN 4.5; ROOMS-WORLD agreed 22:55). Only his chosen words; a tap opens the Treasury, where he changes it (one door). */
