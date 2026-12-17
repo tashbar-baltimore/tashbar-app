@@ -13,7 +13,7 @@ const NEK = {kometz:['ָ','Kometz','aw','aw'], pasach:['ַ','Pasach','ah','a'], 
 const MARK2NEK = {'ָ':'kometz','ַ':'pasach','ֶ':'segol','ֵ':'tzeirei','ִ':'chirik','ֹ':'cholam','ֺ':'cholam','ֻ':'kubutz','ְ':'sheva','ֱ':'chataf','ֲ':'chataf','ֳ':'chataf'};
 const SOF = {'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'};
 const RULES = {   // the reading rules, in a boy's words (what the General says), with an example
-  closed:   {name:'A letter at the end', hint:'Last letter closes it', line:'A letter with no nekudah at the end closes the beat. מָשָׁל says "maw-shawl".', ex:'מָשָׁל'},
+  closed:   {name:'A letter at the end', hint:'Last letter closes it', line:'A letter with no nekudah at the end closes the beat. אָב says "awv".', ex:'אָב'},   // only letters taught by lesson 3 (Alef, Veis, Kometz)
   quiet:    {name:'Quiet letters at the end', hint:'Quiet at the end', line:'An Alef or Hei at the end with no nekudah is quiet. מָה says "maw". A Hei with a dot inside (הּ) says "h": לָהּ says "lawh".', ex:'מָה'},
   yud:      {name:'The helper Yud', hint:'Yud just helps', line:'A Yud with no nekudah after Chirik or Tzeirei is quiet. It only helps: מִי says "mee". Later, after Segol too: לְפָנֶיךָ says "l\'faw-ne-chaw".', ex:'מִי'},
   sheva:    {name:'Sheva at the start', hint:'A tiny quick sound', line:'A Sheva at the start is a tiny quick sound: שְׁמַע says "sh\'ma".', ex:'שְׁמַע'},
@@ -308,7 +308,8 @@ function lesson(i, S, day){
   out.review = s.ear||i===0 ? [] : S && SY() ? SY().warmup(S, day, i) : review(S, K0, R, 5);   // THE ONE SYSTEM: his slipping skills, then those not yet solid
   // a letter or nekudah he keeps mixing up comes back with its look-alike card first (the memory pictures, as the old practice did)
   out.teach = []; if(S && S.sys && out.review.length){ const mix = S.sys.mix||{}, ids = out.review.map(x=>x.why).filter(id=>/^[LN]:/.test(id||'') && SY().state(S, id)==='slipping');
-    for(const id of ids){ const tok = id.slice(2), m = meet(tok, K0); if(m.twins && m.twins.length && Object.keys(mix).some(c=>c.split(/[:|]/).includes(tok))){ out.teach.push(m); break; } } }
+    for(const id of ids){ const tok = id.slice(2), m = meet(tok, K0); const codes = Object.keys(mix).map(c=>c.split(/[:|]/)).filter(c=>c.includes(tok)), hit = x => codes.some(c=>c.includes(x[0]) && c.includes(x[1]));
+      if(m.twins && m.twins.length && codes.length){ out.teach.push(Object.assign({}, m, {twins: m.twins.filter(hit).concat(m.twins.filter(x=>!hit(x)))})); break; } } }   // the pair he really mixes up comes first (when he has met both)
   if(s.ear){ const xs = shuffle(EAR[s.ear], R); out.kind='ear'; out.ido=[xs[0]]; out.wedo=xs.slice(1,3); out.youdo=xs.slice(3,8); out.check=xs.slice(8,10).concat(xs.slice(3,4)); out.words=[]; return out; }
   if(s.phrase!=null){ const p = PHRASES[s.phrase], m = MORE[s.phrase]; out.kind='phrase';
     // each word of the line with its own sound (the line's show and say have the same number of words)

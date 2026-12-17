@@ -329,7 +329,7 @@ async function readers(o){
 const INDOOR = /kk-(secrets|siddur)/;
 async function land3(o, K){
   if(host){ const v=document.createElement('div'); v.className='kkveil '+(o.from||(wentIn?'warm':'white')); host.appendChild(v); }
-  else { host=document.createElement('div'); host.className='kkstage'; document.body.appendChild(host); document.body.classList.add('inkk'); }
+  else { host=document.createElement('div'); host.className='kkstage'; host.innerHTML=`<div class="kkveil ${o.from||'white'}" style="animation:none;opacity:1"></div>`; document.body.appendChild(host); document.body.classList.add('inkk'); }   // the door's light stays on while the room loads (no bare page between: ROOMS-STAGE)
   if(W3){ W3.stop(); W3=null; } if(run) run.stop(); Object.keys(host.dataset).forEach(k => delete host.dataset[k]);
   const pre=document.createElement('canvas'); pre.className='kk3d';
   const dbg=/[?&]debug\b/.test(location.search), L = (o.room && K.Rm && (() => { try{ return K.Rm.createRoom(K.T, pre, Object.assign({art:'art/', debug:dbg}, o.room)); } catch(e){ console.warn('room off:', e && e.message); return null; } })())   // a lesson: indoors, in this land's room (room.js); the walk if it cannot be built
@@ -350,6 +350,8 @@ async function land3(o, K){
 }
 async function land(o){
   const K = await world3(); if(K && K.M.createLand){ const r = await land3(o, K); if(r) return r; }
+  if(o.room){ const Rm = await import('./room.js').catch(() => null), P = Rm && Rm.paintedRoom ? Rm.paintedRoom(Object.assign({art:'art/', debug:/[?&]debug\b/.test(location.search)}, o.room)) : null;   // no 3D: the painted room, when its pictures are in (ROOMS-STAGE)
+    if(P && await P.ready){ const r = await land3(o, {Rm:{createRoom:() => P}, M:{}}); if(r) return r; } }
   const {sc, front} = await mount('land', o.pic, o.label, o.from||(wentIn?'warm':'white')); const R=run;
   R.cam.z=1.3; R.cam.y=-5; R.fly({z:1.04,y:0}, 5200, ease.out); snd('enter');
   const G = guide(front, o.pose==null?1:o.pose, o.line, 'land');

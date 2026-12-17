@@ -30,6 +30,17 @@ const leave = async p => { await p.click('.qx',{force:true}).catch(()=>{}); awai
 for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await b.newPage({viewport:vp, reducedMotion:'reduce'});p.on('pageerror',e=>errs.push(e.message));
  await p.addInitScript(()=>sessionStorage.setItem('kk:arrived','1'));
  await p.goto('http://localhost:'+srv.address().port+'/');await KK.start(p,'parent');await KK.named(p,'Moshe');await KK.passGate(p);
+ // 0. a look-alike he mixes up (Veis read as Chaf on two days): its two-picture card comes before he reads (was the old practice's teach screen)
+ await p.evaluate(()=>{ const S=window.__kriah.K.S, Y=KriahSystem, d=Math.floor(Date.now()/864e5); S.course={at:0, v:2}; S.sys={}; Y.placeApply(S, 20, d-3);
+   Y.recordItem(S,'ב',false,{day:d-2,kind:'name',code:'TWIN:ב|כ'}); Y.recordItem(S,'ב',false,{day:d-1,kind:'name',code:'TWIN:ב|כ'}); });
+ await p.click(vp.width>1000?'.kkdoor[data-door=read]':'.kkdock [data-door=read]',{force:true}); await p.waitForSelector('.qgo.in',{timeout:20000});
+ let tw=false, read=false;
+ for(let k=0;k<60 && !tw && !read;k++){ tw=!!await p.$('.qcard.in .qtwins'); if(tw) break; read=!!await p.$('.qadult:not([hidden]) .qok'); if(read) break;
+   if(await p.$('.qorb:not(.on)')){ for(let i=0;i<3;i++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(60);} await p.waitForTimeout(700); continue; }
+   if(await p.$('.qgo.in')){ await p.click('.qgo',{force:true}); await p.waitForTimeout(450); continue; } await p.waitForTimeout(250); }
+ ok(tw, vp.width+': Veis slipping and mixed with Chaf: the lesson opens with the Veis / Chaf look-alike card, before he reads');
+ if(tw){ ok(/Veis/.test(await p.textContent('.qcard.in .qtwins')) && /Chaf/.test(await p.textContent('.qcard.in .qtwins')), vp.width+': it names Veis and Chaf'); await p.waitForTimeout(500); await p.screenshot({path:out+'/lessonfix-twins-'+vp.width+'.png'}); }
+ await leave(p);
  // 1. a beat (one letter with its nekudah)
  let g=await play(p, vp, 45, s=>{ const C=KriahCourse, sk=[...C.skillsOf(s,'beat')]; return sk.filter(x=>x.startsWith('B:')).length===1 && sk.includes('B:'+C.nfc(s)); });
  ok(!!g, vp.width+': slipped on a beat in a lesson'+(g?' ('+g.show+')':''));

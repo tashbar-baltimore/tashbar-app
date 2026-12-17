@@ -72,7 +72,7 @@ export function createRoom(THREE, canvas, opts){
   const ceil = plane(RW*2, FZ-BZ, basic({color:new THREE.Color(K.trim).multiplyScalar(.55)})); ceil.rotation.x=Math.PI/2; ceil.position.set(0,H,(FZ+BZ)/2); scene.add(ceil);
   for(let z=BZ+1; z<FZ; z+=2.2){ const b=box(RW*2, .26, .34, basic({color:new THREE.Color(K.trim).multiplyScalar(.8)})); b.position.set(0,H-.13,z); scene.add(b); }
   // the back wall with its window: an arch 3.6 wide, sill at 1.25, top at 4.65
-  const tall = innerWidth < innerHeight, WW = tall ? 2.2 : 3.4, WS=1.05, WC=3.2;   // a phone sees less of the back wall: a narrower window, his lights beside it
+  const tall = innerWidth < innerHeight, WW = tall ? 1.85 : 3.4, WS=1.05, WC=3.2;   // a phone sees less of the back wall: a narrower window, his lights beside it
   { const s = new THREE.Shape(); s.moveTo(-RW,0); s.lineTo(RW,0); s.lineTo(RW,H); s.lineTo(-RW,H); s.lineTo(-RW,0);
     const hole = new THREE.Path(); hole.moveTo(-WW,WS); hole.lineTo(WW,WS); hole.lineTo(WW,WC); hole.absellipse(0,WC,WW,1.5,0,Math.PI,false); hole.lineTo(-WW,WS); s.holes.push(hole);
     const g = new THREE.ShapeGeometry(s, 24), uv=g.attributes.uv, p=g.attributes.position; for(let i=0;i<uv.count;i++) uv.setXY(i, p.getX(i)/4, p.getY(i)/3.2);
@@ -142,7 +142,7 @@ export function createRoom(THREE, canvas, opts){
     if(K.light==='star'){ for(let i=0;i<N;i++){ const a=(i+.5)/N; out.push({p:[(a-.5)*2*WW*1.05, WC+.25+Math.sin(i*2.1)*.55+(i%2)*.35, BZ-.6], sky:true}); } return out; }
     // first on the back wall, in a column each side of the window (seen on every screen), from low to high, left and right in turn;
     // then along the side walls toward him
-    const cx = WW + (tall ? .62 : 1.15), rows = [1.75, 2.55, 3.35, 4.15];
+    const cx = WW + (tall ? .5 : 1.15), rows = [1.75, 2.55, 3.35, 4.15];
     for(let i=0;i<N && i<8;i++) out.push({p:[(i%2 ? 1 : -1)*cx, rows[Math.floor(i/2)], BZ+.25], wall:1});
     const side = N-8; for(let i=0;i<side;i++){ const s=(i%2 ? 1 : -1), k=Math.floor(i/2), n=Math.ceil(side/2); out.push({p:[s*(RW-.25), 2.6+(k%2)*.4, BZ+1.2+(k+.5)/n*3.6], wall:s<0?0:3}); }
     return out; })();
@@ -200,7 +200,7 @@ export function createRoom(THREE, canvas, opts){
   // light one more (it was dark; he made the skill SOLID): it flares up, the room grows a little warmer
   function light(i){ const l = L[i]; if(!l || l.on) return false; l.on = true; l.burst = 1; tint(); return true; }
   function at(i){ const l = L[i]; if(!l) return null; l.g.getWorldPosition(v); v.project(cam); return [(v.x+1)/2*innerWidth, (1-v.y)/2*innerHeight]; }
-  if(opts.debug) window.__kkr = {L, cam, K, key};
+  if(opts.debug) window.__kkr = {L, cam, K, key, at:i=>at(i)};
   const api = {canvas: cv, room: key, layer: null, lip: null, painted: false,
     stand, light, at, lights: () => L.map(l=>l.on), step(){},
     stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); kit.cleanup(scene); made.forEach(t=>t.dispose()); if(api.unpaint) api.unpaint(); } };
@@ -210,6 +210,13 @@ export function createRoom(THREE, canvas, opts){
   api.ready = Promise.race([Promise.all(waits.concat([pp])), new Promise(r=>setTimeout(r,6000))]);
   return api;
 }
+
+/* the painted room alone, with no 3D (reduced motion, or a device without WebGL): ready resolves true when its pictures are in */
+export function paintedRoom(opts){ opts = opts || {}; const lit = (opts.lights||[]).slice(), key = roomOf(opts.land); let P = null;
+  const api = {canvas: document.createElement('div'), room: key, painted: true, layer: null, lip: null, step(){}, stop(){ if(P) P.unpaint(); }};
+  api.canvas.className = 'kk3d';
+  api.ready = paint(key, lit, opts.art || 'art/').then(p => { P = p; if(p){ Object.assign(api, p); if(opts.debug) window.__kkr = {L: p.L, key, painted: true}; } return !!p; });
+  return api; }
 
 /* ---- the painted room: the WAITING picture (or GLORY when every light is on) as two sharp halves, his lights as sprites on the spots
    measured from the order's -spots picture (rooms.json, % of the 2048x1152 picture), the stand lip picture in front of the card.
