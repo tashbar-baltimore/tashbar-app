@@ -130,7 +130,7 @@ var GC_GAMES = {};
    on numbers up to 120. No new answer rule is written here. */
 (function (Y) {
   function range(a, b) { var o = []; for (var i = a; i <= b; i++) o.push(i); return o; }
-  var NUM = 'MATH.NUM.L02.01', PV = 'MATH.PV.L02.01', ADD = 'MATH.OPS.L02.10', CMP2 = 'MATH.PV.L02.02', TML = 'MATH.PV.L02.03';
+  var NUM = 'MATH.NUM.L02.01', PV = 'MATH.PV.L02.01', ADD = 'MATH.OPS.L02.10', CMP2 = 'MATH.PV.L02.02', TML = 'MATH.PV.L02.03', TKT = 'MATH.OPS.L02.11';
   var C0 = [
     { id: 'A1', ch: 'c0', op: 'jump', as: 'J1', skill: NUM, name: 'Count On: one more, ten more', items: function () {   /* 1 more up to 120; 10 more on whole tens and on numbers to 100 */
       var o = []; range(1, 119).forEach(function (n) { o.push([n, 1]); }); range(1, 10).forEach(function (t) { o.push([t * 10, 10]); }); range(11, 89).forEach(function (n) { if (n % 10) o.push([n, 10]); }); return o; } },
@@ -151,7 +151,9 @@ var GC_GAMES = {};
       o.push([29, 32], [47, 74], [52, 52], [56, 59], [61, 58]);          /* the lesson's own */
       var seen = {}; return o.filter(function (x) { var k = x.join(','); if (seen[k]) return false; seen[k] = 1; return true; }); } },
     { id: 'A8', ch: 'c0', op: 'jump', as: 'J1', skill: TML, name: 'Ten more, ten less', items: function () {   /* put on or take off one beam; the blocks stay (her Lesson 17, g1-math/tenml) */
-      var o = []; range(10, 99).forEach(function (n) { if (n <= 89) o.push([n, 10]); if (n >= 20) o.push([n, -10]); }); return o; } }
+      var o = []; range(10, 99).forEach(function (n) { if (n <= 89) o.push([n, 10]); if (n >= 20) o.push([n, -10]); }); return o; } },
+    { id: 'A9', ch: 'c0', op: 'jump', as: 'J1', skill: TKT, name: 'Take away tens: 70 − 30, 56 − 20', items: function () {   /* take off beams; the blocks stay (her Lesson 18, g1-math/takt) */
+      var o = []; range(20, 99).forEach(function (n) { range(1, Math.floor(n / 10) - (n % 10 ? 0 : 1)).forEach(function (k) { if ((n + k) % 3 === 0 || n % 10 === 0) o.push([n, -10 * k]); }); }); return o; } }
   ];
   var AS = {}; C0.forEach(function (l) { AS[l.id] = l.as; });
   Array.prototype.unshift.apply(Y.levels, C0);
@@ -159,7 +161,7 @@ var GC_GAMES = {};
   var ans = Y.answer, shw = Y.show;
   Y.answer = function (lv, d) { return ans(AS[lv] || lv, d); };
   Y.show = function (lv, d) { return shw(AS[lv] || lv, d); };
-  Y.masters[NUM] = ['A1']; Y.masters[PV] = ['A2', 'A3', 'A4']; Y.masters[ADD] = ['A5', 'A6']; Y.masters[CMP2] = ['A7']; Y.masters[TML] = ['A8'];
+  Y.masters[NUM] = ['A1']; Y.masters[PV] = ['A2', 'A3', 'A4']; Y.masters[ADD] = ['A5', 'A6']; Y.masters[CMP2] = ['A7']; Y.masters[TML] = ['A8']; Y.masters[TKT] = ['A9'];
 })(GC_GAMES.yard);
 /* 2.0 (2026-12-17, seat 2G, YARD-K): chapter c00, The Tiny Yard: the Kindergarten rungs the Level K math lessons open (g0-math count, teen, ten, join, take, tens).
    Blocks and beams only, numbers to 20 (tens to 90). K1, K2, K4, K5 use 1.0's own kinds and answer rules (AS). K3 (make ten) is played as 1.0's
@@ -183,6 +185,30 @@ var GC_GAMES = {};
   Y.answer = function (lv, d) { if (lv === 'K3') return d[1] - d[0] > 0 ? '+' + (d[1] - d[0]) : null; return ans(AS[lv] || lv, d); };
   Y.show = function (lv, d) { if (lv === 'K3') return d[0] + ' and what make ' + d[1] + '?'; return shw(AS[lv] || lv, d); };
   Y.masters[CNT] = ['K1']; Y.masters[TEEN] = ['K2']; Y.masters[TEN] = ['K3']; Y.masters[JT] = ['K4']; Y.masters[TENS] = ['K5'];
+})(GC_GAMES.yard);
+/* 2.0 (2026-12-17, seat 2G, YARD-3): the Grade 2 adding and subtracting rungs (g2-math add1, sub1, add4, sub2) in The Stone Yard (chapter c1).
+   The wagon comes in with the first number; he puts on (or takes off) the second number's slabs, beams and blocks, and the pieces trade
+   as real ones do (ten blocks snap into a beam, a beam breaks into ten blocks), so the regrouping is what he does with his hands.
+   1.0's own "jump" kind and rule (J1: the answer is a + b); no new answer rule. */
+(function (Y) {
+  function range(a, b, st) { var o = []; for (var i = a; i <= b; i += (st || 1)) o.push(i); return o; }
+  var A100 = 'MATH.OPS.L03.01', S100 = 'MATH.OPS.L03.07', A1K = 'MATH.OPS.L03.02', S1K = 'MATH.OPS.L03.09';
+  var D = [
+    { id: 'D1', ch: 'c1', op: 'jump', as: 'J1', skill: A100, name: 'Add within 100: 47 + 38', items: function () {   /* two 2-digit numbers, most with ten blocks to trade */
+      var o = []; range(11, 89).forEach(function (a) { range(11, 89).forEach(function (b) { if (a + b <= 100 && b % 10 && (a * 7 + b * 3) % 11 === 0) o.push([a, b]); }); }); return o; } },
+    { id: 'D2', ch: 'c1', op: 'jump', as: 'J1', skill: S100, name: 'Subtract within 100: 52 − 27', items: function () {   /* most break a beam into ten blocks */
+      var o = []; range(21, 100).forEach(function (a) { range(11, a - 1).forEach(function (b) { if (b % 10 && (a * 5 + b * 3) % 13 === 0) o.push([a, -b]); }); }); return o; } },
+    { id: 'D3', ch: 'c1', op: 'jump', as: 'J1', skill: A1K, name: 'Add within 1,000: 456 + 278', items: function () {
+      var o = []; range(101, 899, 37).forEach(function (a) { range(19, 899, 41).forEach(function (b) { if (a + b <= 999) o.push([a, b]); }); }); o.push([456, 278], [199, 1], [390, 210]); return o; } },
+    { id: 'D4', ch: 'c1', op: 'jump', as: 'J1', skill: S1K, name: 'Subtract within 1,000: 403 − 157', items: function () {   /* across zeros: a slab breaks into beams, a beam into blocks */
+      var o = []; range(200, 1000, 37).forEach(function (a) { range(19, a - 1, 43).forEach(function (b) { o.push([a, -b]); }); }); o.push([403, -157], [300, -1], [500, -123]); return o; } }
+  ];
+  var AS = {}; D.forEach(function (l) { AS[l.id] = l.as; });
+  Array.prototype.push.apply(Y.levels, D);
+  var ans = Y.answer, shw = Y.show;
+  Y.answer = function (lv, d) { return ans(AS[lv] || lv, d); };
+  Y.show = function (lv, d) { return shw(AS[lv] || lv, d); };
+  Y.masters[A100] = ['D1']; Y.masters[S100] = ['D2']; Y.masters[A1K] = ['D3']; Y.masters[S1K] = ['D4'];
 })(GC_GAMES.yard);
 var Y = GC_GAMES.yard, BY = {}, ITEMS = {};
 Y.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
