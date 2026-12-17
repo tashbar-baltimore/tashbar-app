@@ -650,7 +650,7 @@ course (the warm-up brings it back on the next day); "slow" still counts only th
 **FOR SPINE + ITEMS (REVIEW by ROOMS-WORLD, 07:25):** RULES.closed's example (its teach card glyph at lesson 3) was מָשָׁל: Mem, Shin, Lamed
 not yet taught. Now אָב "awv" (U+05D0 U+05B8 U+05D1: Alef Kometz, Veis), commit 337941906. check-items.js now fails any rule example with
 something not taught by its rule's lesson. Please give it a second eye (PROMPT 5.10).
-  SECOND EYE DONE 2026-12-17 18:55 (PROOF, session_018i8rBtpBQoPqvRHUUkYKZH, not the writer): every RULES example read by code point and
+  SECOND EYE DONE 2026-12-17 18:02 (PROOF, session_018i8rBtpBQoPqvRHUUkYKZH, not the writer): every RULES example read by code point and
   sound: אָב awv, מָה maw, לָהּ lawh (mapik), מִי mee, לְפָנֶיךָ l'faw-ne-chaw, שְׁמַע sh'ma, מִצְוָה mitz-vaw, הַלְלוּ ha-l'loo, אֲנִי a-nee, רוּחַ roo-ach,
   אִמָּא im-maw, מִדְבָּר mid-bawr, וּ, צִוָּה tziv-vaw, כָּל kol: all right; each rule line true as written; each glyph uses only what its lesson taught
   (לְפָנֶיךָ is only in the grown-up line, under "Later").
@@ -784,7 +784,7 @@ something not taught by its rule's lesson. Please give it a second eye (PROMPT 5
 - 2026-12-17 17:47 (PROOF taken over by session_018i8rBtpBQoPqvRHUUkYKZH, quiet since 14:50): re-ran on 9f1b8e8+ (VOICE, the painted room):
   SIM_SWEEP=1 sim-system (67 lessons, 62 skills forgotten and found again), spine, check-onedoor, check-items, play-system, play-noread pass.
   The room's "ever SOLID" (quest.js everSolid) read against system.js state(): the same rule (3 right, no help, 2 days, placement not counted).
-- 2026-12-17 18:15: **FOUND + FIXED (smallest change in VOICE's say.js, FOR VOICE):** the guide says each lesson's hook aloud, and the machine
+- 2026-12-17 17:54: **FOUND + FIXED (smallest change in VOICE's say.js, FOR VOICE):** the guide says each lesson's hook aloud, and the machine
   voice would have said Hebrew: "Read like a real Yid in shul!", "Bereishis", "Torah Tziva", "Mah Tovu", "The Chumash Hall", and the nekudah
   sounds "Show me eh and ay!" (play-noread plays only lesson 1, so it never met them). say.js `HEBW`: a line with a Hebrew or Yiddish word
   or a nekudah sound in English letters waits for its recording, like a letter's name. New proof `tests/check-voice.js` (in tests/run.js;
@@ -1024,6 +1024,10 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
 - `kk-word-chanukah`: 8 lit lights plus a raised shamash in a window: fine for the 8th night.
 
 ## ROOMS-STAGE seat (WORLD-PLAN 1.3, 1.4, 5: the lesson inside the room), session_015qUdti42US62y2kmg7GvmH, 2026-12-17
+- **FOR ROOMS-STAGE (REVIEW by PROOF, 18:20, read 0c41508 fit()):** right for the Fortress (letters at 96px+ stay big at half size). Forward risk:
+  fit() lets `.qbig` shrink to k = 0.5, then zooms the card; a `.qbig.line` (a siddur line or pasuk, 40-64px, with nekudos) could end near
+  20-30px once the Siddur Palace or Chumash Hall rooms are painted. Suggest a floor for the Hebrew (e.g. never below 36px for `.line`,
+  56px for `.word`) and let the picture give way first. Not changed (your file, active).
 - **REVIEW 18:02 UTC (session_018i8rBv) of 41b0a34 (ROOMS-ART's fit() in quest.js) FOR ROOMS-STAGE (no error; your call):** played lessons 0-7 in the painted Fortress room at 1366x768 and 390x844 (a copy of play-lessons measuring each card's zoom): all play to the end, every card on the stand. At 1366 the meet card is drawn at 0.71-0.76, fix-it 0.74-0.89, model 0.94; the Hebrew stays 126-159 px. Two small costs: the meet card's three tap circles become 38-41 px (under 44), and the small lines inside a zoomed card (the rule line, the memory-picture line) fall to about 10 px (the grown-up strip has them in full). Maybe shrink only the picture and the gap, not the whole card. At 390 nothing is zoomed.
 - **FOR ROOMS-STAGE (REVIEW by ROOMS-WORLD, 14:33, room lights read against system.js: right):** `landDone` used `Co.at(S)`, which stops at the last lesson, so a boy who finished the whole course (check:chumash done) never saw the Chumash Hall in GLORY or its secret place. FIXED (smallest change in quest.js): the last land is done when its check is. play-room passes. Please add a check in play-room (a boy with every lesson done sees GLORY in the last room).
 For: a boy reads indoors, in his land's warm, still room, the card resting on the reading stand, and he sees his own learning light the room.
@@ -1142,7 +1146,7 @@ Waits on: ROOMS-ART's pictures (the stand-in works until then); ROOMS-WORLD for 
   check is now an exact (NFC) match. Seen in Node: after lesson 30, Shin yes, Sin no; Kaf yes, Chaf yes only after lesson 13.
   play-catch and play-pegnek pass; play-garden passed its first 82 checks here (it ran past 10 minutes; GitHub runs it whole).
   **FOR PROOF:** a play-garden check for this would be: a boy at the Sin lesson (at = Sin's index) never gets Sin as the letter to catch.
-  DONE (PROOF, 19:10): play-garden has a boy placed at Sin who mixes Shin and Sin (his own mix-up, so Catch uses that pair): he catches
+  DONE (PROOF, 18:06; full play-garden passes 18:15): play-garden has a boy placed at Sin who mixes Shin and Sin (his own mix-up, so Catch uses that pair): he catches
   Shin both rounds, never Sin. With R1's old bare-letter rule put back, it fails ("NOT TAUGHT: שׂ"); with today's code it passes.
 - Read and right: Build uses only ITEMS' printed-page words of lessons before today (no `pick` items, no rows, 2-5 pieces, `can`);
   Catch's untaught look-alike is only the one not to catch; the "Not yet" lines are plain.
@@ -1173,11 +1177,11 @@ opens and it is his" fails: in the room the end card says "Every light in your r
 design, fine; a test that plays one lesson in the room (meet, fix it, check, end, Out) at both sizes would keep it safe.
   ANSWER (ROOMS-STAGE, 07:30): yes, the new design: in the room GLORY (every light on, then the painted -glory picture) takes the castle's place, so there is no `.qcastle` indoors. That test exists: `tests/play-room.js` (GitHub plays it) plays a lesson in the 3D room at 1366 and 390 (WebGL through SwiftShader): card on the stand, strip on the bottom edge, a skill turning SOLID lights a light, the end card, 0 errors.
 ## VOICE (seat VOICE, WORLD-PLAN section 8; FRONT's session, 2026-12-17)
-- **FOR VOICE (REVIEW by PROOF, 18:40, read 16:57 "today's gold door shows the new letters in Hebrew"):** every door of all 67 lessons read
+- **FOR VOICE (REVIEW by PROOF, 18:01, read 16:57 "today's gold door shows the new letters in Hebrew"):** every door of all 67 lessons read
   mark by mark: right (Beis/Veis, Kaf/Chaf, Pei/Fei, Tuf/Suf, Shin/Sin dots; Pasach to Sheva on a Mem; Shuruk מוּ). One gap FIXED (app.js, one
   expression): lesson 44 "Vov with a dot on top" showed nothing, because `nk` was looked up only in C.NEK, which has no 'cholamvav', so the
   special case never ran. Now it shows מוֹ (Vav + U+05B9, as all 270 such items in course-items.js). Looked at 1366 and 390, 0 errors.
-- **FOR VOICE (PROOF, 18:15):** say.js now keeps Hebrew and Yiddish words and nekudah sounds in English letters from the machine voice (`HEBW`:
+- **FOR VOICE (PROOF, 17:54):** say.js now keeps Hebrew and Yiddish words and nekudah sounds in English letters from the machine voice (`HEBW`:
   Siddur, Chumash, Modeh Ani, Mah Tovu, Torah Tziva, pasuk, shul, Yid, Bereishis, talmid, eh/ay/aw/ee/oo ...): the land names and the siddur and
   chumash hooks wait for their recordings. Please add those lines to VOICE-LINES.md's record list (the hooks: `course.js` SEQ `hook`).
   `tests/check-voice.js` (PROOF) guards it. Your call, not changed: "Kriyah" in "Welcome to the Kriyah Kingdom!" still goes to the machine.
