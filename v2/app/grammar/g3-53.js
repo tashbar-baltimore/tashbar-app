@@ -92,7 +92,7 @@ GRU({
     So('Sort the pronouns.', BINS, [['I', 0], ['we', 1], ['him', 0], ['them', 1], ['you', 2], ['it', 0]], 'One: <b>I, him, it</b>. More than one: <b>we, them</b>. One or more: <b>you</b>.'),
     T('They gave it to me.', ['it', 'me'], 'Tap every singular pronoun.', 'Singular: <b>it</b> and <b>me</b>. They is more than one.'),
     B('We looked under the bench.', 'Make I plural. Build it.', 'More than one: <b>We looked under the bench.</b>', ['us'], { show: S('<b>I</b> looked under the bench.') }),
-    P(SG, '', ['us', 'he', 'they'], 1, '<b>He</b> is one.'),
+    P(SG, '', ['us', 'he', 'them'], 1, '<b>He</b> is one.'),
     W(SP, S('Abba told <b>them</b> a secret.'), ['Chaim', 'Singular. Abba is one man.'], ['Dovid', 'Plural. Them is more than one.'], 1, '<b>Them</b> is more than one: plural.', { c: ['Avi', 'Singular. A secret is one thing.'] }),
     P(FT, S('Shmuli and I sat. Abba sat with ___.'), ['us', 'we', 'they'], 0, 'Shmuli and me: Abba sat with <b>us</b>.'),
     B('Zeidy thanked them.', 'Make him plural. Build it.', 'More than one: <b>Zeidy thanked them.</b>', ['they'], { show: S('Zeidy thanked <b>him</b>.') }),
