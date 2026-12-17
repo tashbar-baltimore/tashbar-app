@@ -1,5 +1,5 @@
 /* v2/app/g5-math/mul6.js: Grade 5 Math, multiply multi-digit numbers the standard way (MATH.OPS.L06.01 on the map; 5.NBT.B.5).
-   I can multiply a big number by a 2-digit number in two rows. Builds on g4-math mul5b (multiply by 1 digit) and mul5c (the area model, 2 digits by 2 digits).
+   I can multiply a big number by a 2-digit number in two rows. Builds on g4-math mul5b (multiply by 1 digit) and mul5c (2 digits by 2 digits, two rows).
    Story: the boys set up the hall for a big siyum, row by row. New kind `mul2` (pv.js): row 1 is the number times the ones digit, row 2 times the tens
    (a 0 holds the ones place), then he adds the rows. Big moment: five halls of chairs. Shared pieces: g4.js. */
 (function () {
