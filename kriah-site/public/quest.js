@@ -52,8 +52,12 @@ function stop(){ if(!Q) return; const o=Q.o; Q=null; try{ root.KriahVoice && roo
 /* one floating gold button (the one gold thing on the screen) */
 function go(F, label, fn, delay){ const old = F.querySelector('.qgo'); if(old) old.remove();
   const b = document.createElement('button'); b.className = 'qgo'; b.innerHTML = `<span>${esc(label)}</span>`; F.appendChild(b);
-  setTimeout(() => b.classList.add('in'), delay||200); Q.W.tap(b, () => { if(b.disabled) return; b.disabled = true; snd('tap'); b.classList.add('gone'); setTimeout(()=>b.remove(), 400); fn(); }); return b; }
+  setTimeout(() => { lift(F, b); b.classList.add('in'); }, delay||200); Q.W.tap(b, () => { if(b.disabled) return; b.disabled = true; snd('tap'); b.classList.add('gone'); setTimeout(()=>b.remove(), 400); fn(); }); return b; }
 const say = t => { if(t && Q) Q.W.G.say(t); };
+/* on a phone the grown-up's panel can be tall (fix it: the rule and 3 steps): the gold button and the General stand just above it, never on it */
+function lift(F, b){ const ad = F.querySelector('.qadult:not([hidden])'), g = F.querySelector('.kkguide'); if(innerWidth > 760) return;
+  const up = ad ? Math.ceil(innerHeight - ad.getBoundingClientRect().top + 12) : 0;
+  if(b) b.style.bottom = up > 128 ? up + 'px' : ''; if(g) g.style.bottom = up > 118 ? up + 'px' : ''; }
 function setPhase(ph){ if(!Q) return; Q.W.front.querySelectorAll('.qpath i').forEach(x => { x.classList.toggle('on', x.dataset.ph===ph); });
   const all=[...Q.W.front.querySelectorAll('.qpath i')], at=all.findIndex(x=>x.dataset.ph===ph); all.forEach((x,n)=>x.classList.toggle('done', n<at)); }
 
@@ -64,7 +68,7 @@ function next(){
   setPhase(s.ph);
   const first = Q.steps.findIndex(x=>x.ph===s.ph) === Q.k-1;
   if(first) say({review:'First, a warm-up. Read me these!', meet:null, ido:'Watch me first. Listen.', wedo:'Now together with me!', youdo:'Now you! Read it to your grown-up.', words:'Real words! Look what you can read now.', check:'Show me you have it!'}[s.ph] || Q.L.hook);
-  ({read, meet, model, together, stretch, end})[s.type](s, stage, ad, F);
+  ({read, meet, model, together, stretch, end})[s.type](s, stage, ad, F); lift(F, null);
 }
 
 /* ---- the card: it floats in from the sky ---- */
@@ -93,11 +97,11 @@ function read(s, stage, ad){
       if(pim && pim.complete && pim.naturalWidth){ pim.className = 'qwpic'; c.insertBefore(pim, c.firstChild); c.classList.add('haspic'); snd('word'); say(`${it.mean}!`);
         setTimeout(() => { fly(c, true); snd('coin', Q.right); setTimeout(next, 750); }, 1500); }   // he read it: now he sees what it is
       else { fly(c, true); snd('coin', Q.right); say(cheer(Q.right, performance.now()-t0)); setTimeout(next, 750); } }
-    else if(tw.length){ fly(c, false);   // which look-alike did he say? (so the gap finder sees a mix-up, not only "not yet")
+    else if(tw.length){ fly(c, false); say('Look again.');   // which look-alike did he say? (so the gap finder sees a mix-up, not only "not yet")
       ad.innerHTML = `<p class="qwhat">What did he say?</p><div class="qbtns">${tw.map(o=>`<button class="qno" data-tw="${esc(o.code)}">${o.label}</button>`).join('')}<button class="qno" data-tw="">Something else</button></div>`;
       ad.querySelectorAll('[data-tw]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.tw) return; ad.dataset.tw = '1'; Q.o.record(it, false, ms, b.dataset.tw || null); C().mark(Q.o.S, it.show, false, Object.assign({}, mo, {code:b.dataset.tw || null})); Q.o.save(); delete ad.dataset.tw;
         fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); })); }
-    else { fly(c, false); fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); } }));
+    else { fly(c, false); say('Look again.'); fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); } }));
 }
 const cheer = (n, ms) => n%10===0 ? `${n} in a row of gold! Amazing!` : ms<2500 ? ['Yes!','Fast and right!','Strong!','Like a prince!','Beautiful!'][n%5] : ['Right!','Good!','You got it!','Yes, keep going!'][n%4];
 function fly(c, ok){ const R = Q.W.R, r = c.getBoundingClientRect(), x = r.left+r.width/2, y = r.top+r.height/2;

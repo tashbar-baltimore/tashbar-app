@@ -509,6 +509,12 @@ new picture word to its lesson's lists by hand. Then help PROOF (letter-by-lette
   "poo", גֵּ "gay"); also גוּ דוּ came out with no dot (the Shuruk dot was taken for a dagesh). `NOT_ALONE` in course-items.js;
   one line in system.js (SPINE's file, noted in the commit); tests/check-items.js now checks every built item (294) so none
   can come back. The 12 beat skills left with no items (B:םָ ... B:וֹ B:ווֹ B:ווּ) are exactly the ones SPINE (c) drops.
+- DONE (06:05) **SPINE's step (c), for SPINE** (one line in course.js `buildMap`, noted): the beat skills a printed page never has
+  are gone (end letters with a nekudah except ךָ; וֹ וֻ as a letter; ווֹ ווּ). 295 skills, every one has items at its own lesson
+  (was 12 with none). check-items, spine.test, sim-system (SIM_SWEEP=1), play-system pass. SPINE: (c) is done; cross it off.
+- Second eye (PROMPT 5.10) on the CHUMASH lists: one fresh helper that did not write them compared all 49 pasuk copies to
+  Bereishis 1:1-10, 1:13 character by character, every part, every sound: no discrepancies. On הָיְתָה / לָיְלָה it says both
+  readings are found; a meteg in the school's chumash would settle it (rebbe question stays).
 - NEXT (ITEMS): BANK items for the chumash skills once SPINE names them; KRIAH-WORDS-1 picture words when FRONT brings them;
   meanwhile a letter-by-letter eye over SPINE's newest repair-lesson items (PROOF's ask).
 
@@ -620,8 +626,15 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
   "hawg" = hog (8 items), "boog", "kos"; Tuf/Suf hooks. New checks in check-items.js (bare ח/ע at the end) and item-check.js
   (every sound also heard with aw as o). ITEMS' files touched (seat open; ITEMS' rules followed; check-items, spell-items,
   spine, sim-system with SIM_SWEEP pass). **FOR REVIEW/CHECK (second eye):** read the 31 changed items (git log, "LESSONS").
-- NEXT: `kriah-site/tests/play-lessons.js` (walks every lesson at 390 and 1366, a picture of each kind of screen), then look
-  at the pictures lesson by lesson and fill the table.
+- Done (step 2): `kriah-site/tests/play-lessons.js` (FROM/TO/SIZES/OUT/SPEED; page timers 3x faster): every lesson from the
+  golden door to the end, one slip, checks one gold button, fits, Hebrew not cut, a grown-up line on every card, no dead end,
+  he passes, the course moves on; writes OUT/guide-lines.txt (every line the General says, with its lessons). ~15 s a lesson.
+  Fixed from the first pictures: on a phone the fix-it steps were squeezed into 2 columns under the gold button, and the
+  "What did he say?" buttons ran off the screen (site.css block "LESSONS seat"; quest.js `lift()` puts the gold button and
+  the General above the grown-up's panel); those buttons now show the letter and its sound ("כּ k"; names on name cards) so a
+  grown-up who reads no Hebrew can tap (app.js `twins`, SPINE's file, one line); on a slip the General says "Look again."
+  instead of the last cheer (quest.js); the 8 nekudah memory pictures' grown-up lines are plain steps (pegs.js + make-pegs.js).
+- NEXT: the full run's pictures (all 62 x 2 sizes), lesson by lesson, filling docs/kriah/LESSONS-LOOK.md.
 ## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
 - Findings, fixes and rebbe questions: `docs/kriah/CHECK.md`.
 - Done: round 1, every item in `brain.js` and every memory-picture line (4 made-up words replaced, the Vov+Cholam beat out,
