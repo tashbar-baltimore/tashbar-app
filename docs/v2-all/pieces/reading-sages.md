@@ -52,5 +52,6 @@ Fits Level 1 Word Study, which already has Short a, i, o, e, u, ng/nk, and Long 
 
 ## Next steps (for whichever session takes this)
 1. (done) The whole book is read and every story placed.
-2. Retell story 1 (Maaser, Level 4) in our own words, every part kept; measure it; build the first lesson; ask review.
+2. (done) Story 1 retold: `reading-sages/01-maaser.md` (measured Level 4). Next: build it as a Review Room lesson (`review-room/`, format v4 'story-case', `review-room/build-kit/BUILDER-TASK.md`), ask review.
+2b. Retell the next stories the same way, one file each in `reading-sages/` (NN-name.md: parts, words it teaches, measured level).
 3. Then the rest Level by Level (4, 5, 6, 7, 8). Nothing is left out (gallows and agunah stay, told plainly in our words). Kodesh: never write the Divine Name (use Hashem); a rebbe reviews after it is live.

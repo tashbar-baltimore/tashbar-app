@@ -228,3 +228,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-17 20:15 UTC (REV3, GRAM-G6-C): Grammar Level 6 Lessons 11-15 (progressive forms; lie/lay, sit/set, rise/raise; subject and object pronouns; antecedents; its/it's and the other sound-alikes) meet every rule.
 - 2026-12-17 3L (session_011aBuQq8pxJ112VC7cdHzdV): g3-51 accepts 'They held up the robot.' too (3L4 re-review); GRAM-G3-P-FIX2 asked.
 - 2026-12-17 3L (session_011aBuQq8pxJ112VC7cdHzdV): HoS brought in the Canva workbook "Our Sages Showed the Way" (reading comprehension, Torah stories) and "Rhyming Words": plan, skill ladder, measured levels and his decisions (retell in our words, every part kept) in docs/v2-all/pieces/reading-sages.md.
+- 2026-12-17 (session_011aBuQq8pxJ112VC7cdHzdV): "Our Sages Showed the Way": all 13 stories read and placed by Level (4-8); story 1 (the mice and the maaser) retold in our own words, Level 4. New seat READ-SAGES in LANES.
