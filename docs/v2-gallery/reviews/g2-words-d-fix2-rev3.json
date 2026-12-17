@@ -1,0 +1,86 @@
+{
+ "batch": "WS-G2-D-FIX2",
+ "supersedes": [
+  "g2-words-d-fix-blend.json"
+ ],
+ "reviewer": "independent (built none of spelling): session_011PPoh5VgKPRztGd3BkrBgd, seat REV3",
+ "date": "2026-12-17",
+ "kind": "re-review",
+ "how": "Read the fix (57bea01b6) and every point of g2-words-d-fix-blend.json against ws27-29 data. Two-right test again on every field of ws27-29: every wrong card in every tap ask read word for word against the ask (MISTAKES 88), every rhyme decoy said aloud, Who's right? (three spellers), oops choices, par fixes, SENT blanks, every teach end tried as a rule against 5 words (tickle, double, cabin: 'often' and 'before le' hold; they, obey: 'most often ay' holds; 'Inside, it is often ai' holds: cake, eight). Snowline WS29 rule and example match. decodable.py: Units 27-29 0 words he reads. Play G2ONLY=g2-words/ws27..ws29 to Done at 1366 and 390 with misses (see the queue row). MISTAKES 78-91 gone down line by line.",
+ "lessons": {
+  "g2-words/ws27": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Fixed: 'Tap words with long a and silent e.' Its wrong cards (nine, side, sidewalk, outside, tadpole, these) have no long a.",
+    "Small (MISTAKES 88, not a wrong answer): the o/e tap still names letters, 'Tap the words with o_e or e_e.', and outside (an o in out, a silent e in side) is one of its wrong cards. o_e means o, one letter, e, so it is not true of outside; still, name the sound as the a tap now does: 'Tap words with long o or long e and silent e.'"
+   ]
+  },
+  "g2-words/ws28": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Fixed: teach 2 ends 'Short vowel, then one sound before le? Often it comes twice: pad · dle.' True with often (tickle, double)."
+   ]
+  },
+  "g2-words/ws29": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Fixed: 'Long a at the end? Most often ay: away.' (they, obey), the hook cue and the sort hint 'ay here' / 'ai here'."
+   ]
+  }
+ },
+ "result": "Pass, 0 wrong answers, 0 second right answers. One must-fix for the whole of Level 2 Units 16-30 (not a wrong answer, scored together 3): MISTAKES 85.",
+ "must_fix": "MISTAKES 85: Avi is the right speller in the Who's right? of every unit from ws16 to ws30 (15 in a row; ws1-15 alternate Avi and Dovid). A boy learns 'tap Avi'. Rotate who is right (no one right more than twice in five): swap the names of the two who.opts in about half of ws16-30 (Dovid right with the right spelling, Avi with the misspelling), keeping the pose pictures with their names. A check for ws-unit.js: count who is right across each 5 units.",
+ "top3_for_builder": [
+  "Rotate who is right in ws16-30 (MISTAKES 85)",
+  "ws27: name the sound in the o/e tap",
+  "Nothing else: ws27-29 meet every rule"
+ ]
+}

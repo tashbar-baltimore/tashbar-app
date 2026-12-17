@@ -187,3 +187,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 
 - 2026-12-17, GSHARED: the shared game parts are in the stage for every game (`v2/app/stage/game-kit.js`, `GKIT`): a 3-picture opening that plays itself with a voice line and Skip, the miss in one short line, recorded music and sounds, and the payoff shown with the story's people; reviews GSHARED-1 and GSHARED-1-FIX passed (REV5, 2G2).
 - Waits: each game seat switches its game to it (`docs/v2-all/program/GSHARED.md`); Sky Bridges and Case Files have begun.
+- 2026-12-17 15:25 UTC (REV3, WS-G2-D-FIX2): Level 2 spelling Units 26-30 now meet every rule (ws27-29 passed re-review, 0 wrong answers); all of Level 2 spelling (Units 1-30) meets the rules.
+- Waits: 1L/FIX4 to rotate who is right in the Who's right? of ws16-30 (Avi right in all 15, MISTAKES 85) and name the sound in ws27's o/e tap.

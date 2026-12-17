@@ -40,3 +40,4 @@ Session session_019CjfB6DGCuJjAeUUC4VjGr, 2026-12-17 (PROMPT-V6 seat 5).
 - Re-review WS-G2-D-FIX2 asked by FIX4 (not by REV5 or me).
 - Note for whoever reviews: ws1 'Short vowel, then l at the end: ll.' (pal, gal) and ws3 '/k/ at the end: ck.' (yak) may want "most often".
 - NEXT (exact): wait for WS-G2-D-FIX2; then Level 3 spelling (her `spelling-g1-g3.md`), Units 30-31 first if program.json has them. 1L is free for a session with no review seat.
+- 15:20 UTC: WS-G2-D-FIX2 PASSED (REV3): Level 2 Units 1-30 all meet the rules. No Unit 31 in program.json. Level 3 spelling waits on her Grade 3 book (PLAN.md S3, too big; not in this account's Drive: searched 'spelling' titles). HOS QUESTION in the 1L row. 1L released.
