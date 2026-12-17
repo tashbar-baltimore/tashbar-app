@@ -34,5 +34,8 @@ Seat ART: every picture that arrives (Art Inbox, issue #1489, the HoS's email re
 - Title: crop instead of leaving it out, because the rest of the painting matches its order exactly and the temple sits in a strip at the very top.
 - Golden City 2: leave out instead of crop, because the dome is in the middle of the strip and a crop would cut the palace in half.
 
+## Check-ins
+- 06:14 UTC: all 2.0 arrivals in; every PROMPT-V6 seat and every review batch taken or claimed. Scheduled check-in 07:15 UTC (trig_01PFwJurEGs1mXW999t239av): Art Inbox + #1489, GAME-E4-3 first. Stop after 3 check-ins with nothing new.
+
 ## EXACT NEXT STEP
 Every 2.0 order arrived so far is in `art/` (06:13). Still out: GAME-E4-3 (Case Files, sent 2026-12-17), GAMES-SKY-1 `ycw-k-*` (1.0 Sky world from 2026-12-10, superseded by GAMES-SKY-2/4: left alone). Check the open orders (`grep -l SENT docs/art-orders/*.md`) against the Art Inbox (`search_files` with parentId, newest first) every hour; bring in what arrives for a 2.0 seat. Between checks, take the next open seat in PROMPT-V6 section 2 H (1L0/2L0, BLEND, FIX4) or a review.
