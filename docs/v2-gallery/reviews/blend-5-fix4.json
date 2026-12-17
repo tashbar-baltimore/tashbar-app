@@ -1,0 +1,14 @@
+{
+ "batch": "BLEND-5 (stage: the jar shows the 10-in-a-row bonus when the banner leaves)",
+ "reviewer": "independent (never built stage code): session_01BjtXCQkc7QuAiGgQWgEtM8, seat FIX4",
+ "date": "2026-12-17",
+ "kind": "stage review",
+ "how": "Read commit 162dd3f79 (stage.js, stage.css). G2ONLY=grammar/g2-26,g4-math/add5: 4 OK, 0 fails at 1366 and 390 with misses (money checks included); v2/tests/half.js passes.",
+ "verdict": "Pass",
+ "wrong_answers": [],
+ "notes": [
+  "Money is unchanged: S.cents gets the same right and streak amounts at the same moment; only the jar text subtracts S.held for 2.05 s. finish(), state() and what is sent use S.cents.",
+  "S.redraw rebuilds only the top bar (.st-hud), so the 2.05 s timer never disturbs a question he is answering; mount() resets S.held, and the timer floors it at 0, so a new lesson never shows a negative or stale jar.",
+  "Small, optional: if the lesson ends within 2 s of a 10-in-a-row answer, the top bar on the last screen may show the jar without the bonus for a moment; the Done screen's own total is right."
+ ]
+}

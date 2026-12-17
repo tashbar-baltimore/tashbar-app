@@ -74,3 +74,6 @@ session_01BjE2DdVDf7Ezn57MGSHEJY moved to REV4. The next 2L session starts at "M
 - int7a BUILT (nline it.neg: the strip goes below 0; the play test types − and . with the neg and dot keys). 2 OK 0 fails.
 - int7b BUILT. Batch 1 asked for review: queue row MATH-L6-A (2026-12-17). 10 OK 0 fails; audit 258.
 - NEXT (exact): MATH-L6-B PASSED (REV4, 0 wrong); its 3 changes done 2026-12-17 (expr7 'start after than'; eq7 check says only 'Solve.'; dec7 tags say '$4.80 is 4.8'). Next: design Level 6 batch 3 (ALG.L07.07 fractions-decimals-percents, ALG.L07.02 ratios and rates, ALG.L07.03 percent of a number, STAT.L07.01 mean/median/mode, GEO.L07.01 area) in pieces/math.md, then build (at most 5), section 4, ask as MATH-L6-C. Answer checkers: docs/v2-all/program/l6-checks/. Open: int7a still uses the sefarim-sale picture with a quiz story.
+
+## Note from FIX4 (2026-12-17 ~06:55 UTC, session_01BjtXCQkc7QuAiGgQWgEtM8; 2L quiet since 04:33)
+MATH-L3-G's notes on g3-math/dec3 fixed (see the MATH-L3-G row): shade() k in 2..9, hook price $3.50, big Bagel 3 dollars 8 cents. Nothing else in your files changed. The other notes in `reviews/math-l3-g-3l3.json` (if any beyond dec3) are still yours.
