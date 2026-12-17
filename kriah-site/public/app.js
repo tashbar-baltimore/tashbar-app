@@ -134,7 +134,8 @@ async function startCourse(ear){
   const record = (it, ok, ms, code) => { const id = byShow[norm(it.show)]; if(id) K.record(id, ok, ok?null:(code||'WRONG'), Math.round(ms), today(), 'course'); };
   const twins = it => { const i = K.ITEM[byShow[norm(it.show)]] || (() => { const ids = [...KriahCourse.skillsOf(it.show, it.kind, it.answer)];   // the look-alikes he might have said, in the checkup's words
       return {parts: ids.filter(x=>x.startsWith('L:')).map(x=>x.slice(2)), neks: ids.filter(x=>x.startsWith('N:')).map(x=>x.slice(2)).filter(k=>N[k])}; })();   // an item not in the checkup's bank: its letters and nekudos from the course's map
-    return i.parts.flatMap(p=>twinsOf(p).map(t=>({code:'TWIN:'+key(p,t.o), label:esc(t.o)}))).concat(i.neks.flatMap(k=>ntwinsOf(k).map(t=>({code:'NTWIN:'+key(k,t.o), label:esc(N[t.o].n)})))).slice(0,3); };   // the same item in the checkup's bank: the gap finder sees it
+    const lab = o => `<bdi dir="rtl" lang="he">${esc(o)}</bdi> <small>${esc(it.kind==='name'||it.kind==='pick' ? (KriahCourse.NAME[o]||'') : (KriahCourse.V[o]||''))}</small>`;   // the letter and what it says, so a grown-up who reads no Hebrew can tap it (LESSONS)
+    return i.parts.flatMap(p=>twinsOf(p).map(t=>({code:'TWIN:'+key(p,t.o), label:lab(t.o)}))).concat(i.neks.flatMap(k=>ntwinsOf(k).map(t=>({code:'NTWIN:'+key(k,t.o), label:esc(N[t.o].n)})))).slice(0,3); };   // the same item in the checkup's bank: the gap finder sees it
   window.KriahQuest.play({ear, S:K.S, day:today(), name:who||'', record, twins, save:n=>save(n), start:it=>Voice.start(it), clip:(it,m)=>keepClip(it,m), onDone:back, onStop:back});
 }
 function nextSection(){ // checkup: move on, skipping a section whose foundation was mostly wrong
