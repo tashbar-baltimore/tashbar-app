@@ -9,6 +9,8 @@ Seat GDIR (PROMPT-V6 seat 2): score every 2.0 game on `GREAT-GAMES.md` as a boy 
 
 ## EXACT NEXT STEP
 Score The Switch Yard, Case Files, Snowline, then the rest (`v2/app/games/`: midbar-dash, quiz-show, the K/G1 pages).
+2. Write the across-the-games note (every game: no music but Sky Bridges; every miss is a card to read; every opening is a card): one shared fix in the stage is cheaper than 6 (a shared music player in `v2/app/stage/`, a shared miss toast of one line), for BLEND or the game seats.
+3. Re-score each game after its builder pushes an upgrade (watch `git log -- v2/app/games/<game>`).
 
 ## How to run the checks
 - `V2_OUT=<scratch>/dist node v2/build.js` (13 s), then a Playwright page that serves `dist` under http://v2.test/ (copy of the `route` in `v2/tests/yard.js`), chromium with `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`, scale 1, 1366x768 and 390x844.
