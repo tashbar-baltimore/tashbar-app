@@ -4,7 +4,7 @@
    Big moment: set three Seder tables by counting up, then prove 32 ÷ 8 = 4 with every fact that shows it. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/seder-plate-simanim.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/seder-plate-simanim.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var A = function (r, c) { return '<div class="partshow">' + PV.toks(0, { r: r, c: c }) + '</div>'; };
   var shuf = function (a) { return a.sort(function () { return Math.random() - .5; }); };
   var I = {
@@ -67,8 +67,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Stop when you reach 35.', false]; var it = I.up(5, 7, 'matzah crackers'); it.say = '35 crackers, 5 on a plate. How many plates?'; it.pay = '7 plates!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Which times fact has 6 and 24?', true];
     PV.ask(sc, { kind: 'who', say: '24 ÷ 6 = ? Who\'s right?', show: '<div class="num" style="text-align:center">24 ÷ 6</div>',
-      opts: [{ name: 'Naftali', say: '18, because 24 − 6', pic: PIC.naftali }, { name: 'Avi', say: '4, because 6 × 4 = 24', pic: PIC.avi }], right: 1,
-      why: 'Divide asks 6 times what: <b>4</b>.', pay: 'Avi asked a times question!' }, 'learn', PV.go);
+      opts: [{ name: 'Naftali', say: '18, because 24 − 6', pic: PIC.naftali }, { name: 'Eli', say: '3, because 6 × 3 = 18', pic: PIC.eli }, { name: 'Avi', say: '4, because 6 × 4 = 24', pic: PIC.avi }], right: 2,
+      why: 'Divide asks 6 times what: <b>4</b>. Eli: 6 × 3 makes 18, not 24.', pay: 'Avi asked a times question!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count up by the first number.', true]; var it = I.torn(); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the fact with both numbers.', true]; PV.ask(sc, I.inside(), 'learn', PV.go); } });

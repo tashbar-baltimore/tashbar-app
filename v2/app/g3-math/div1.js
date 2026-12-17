@@ -5,7 +5,7 @@
    Big moment: three different packing jobs (deal, bags, every fair way). Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd, CK = '/pics/chocolate-chip-cookie-one.webp';
-  var PIC = { scene: '/pics/core-math-ops0407-today.webp', bench: '/pics/core-math-ops0409-today.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-ops0407-today.webp', bench: '/pics/core-math-ops0409-today.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var BOYS = ['Ezra', 'Chaim', 'Avi', 'Dovid', 'Moshe', 'Yosef'];
   var shuf = function (a) { return a.sort(function () { return Math.random() - .5; }); };
   var I = {
@@ -69,8 +69,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One to each boy. Then go around again.', false]; var it = I.share(4, 3); it.pay = '12 ÷ 4 = 3!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Check with times.', true];
     PV.ask(sc, { kind: 'who', say: '15 cookies, 3 boys. Who\'s right?', show: '<div class="num" style="text-align:center">15 ÷ 3</div>',
-      opts: [{ name: 'Chaim', say: '3 each', pic: PIC.chaim }, { name: 'Avi', say: '5 each', pic: PIC.avi }], right: 1,
-      why: '3 boys × 5 each = 15. <b>5 each</b>.', pay: 'Avi checked with times!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '5 each', pic: PIC.avi }, { name: 'Chaim', say: '3 each', pic: PIC.chaim }, { name: 'Eli', say: '12 each', pic: PIC.eli }], right: 0,
+      why: '3 boys × 5 each = 15. <b>5 each</b>. Chaim used the number of boys. Eli took away 3.', pay: 'Avi checked with times!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the pile. Count the full bags.', true]; var it = I.bags(4, 4); it.pay = '16 ÷ 4 = 4 bags!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Do we know the boys, or the bag size?', true]; PV.ask(sc, I.kind(), 'learn', PV.go); } });

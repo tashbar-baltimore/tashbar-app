@@ -4,7 +4,7 @@
    Big moment: cut and serve three honey cakes; a wrong cut says what he made. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/core-math-frac0402-today.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', chaim: '/pics/core-f-cast-chaim.webp' };
+  var PIC = { scene: '/pics/core-math-frac0402-today.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', chaim: '/pics/core-f-cast-chaim.webp', eli: '/pics/core-f-cast-eli.webp' };
   var turn = 0;
   var strip = function (w, a) { return '<div class="fbars"><div class="fbrow"><div class="fbar mine">' + w.map(function (x, i) { return '<span class="fbp' + (i < (a || 0) ? ' on' : '') + '" style="flex:' + x + '"></span>'; }).join('') + '</div></div></div>'; };
   var I = {
@@ -65,8 +65,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap More until there are 4.', false]; var it = I.cut(4, 3); it.pay = '3/4 of the cake!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['What does the bottom count?', true];
     PV.ask(sc, { kind: 'who', say: 'What fraction is shaded? Who\'s right?', show: strip([1, 1, 1, 1, 1], 2),
-      opts: [{ name: 'Avi', say: '2/3: 2 shaded, 3 not', pic: PIC.avi }, { name: 'Chaim', say: '2/5: 5 parts in all', pic: PIC.chaim }], right: 1,
-      why: 'The bottom counts <b>all</b> the parts: 5. <b>2/5</b>.', pay: 'Chaim counted all the parts!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '2/3: 2 shaded, 3 not', pic: PIC.avi }, { name: 'Eli', say: '3/5: 3 parts not shaded', pic: PIC.eli }, { name: 'Chaim', say: '2/5: 5 parts in all', pic: PIC.chaim }], right: 2,
+      why: 'The bottom counts <b>all</b> the parts: 5. <b>2/5</b>. Eli counted the parts not shaded.', pay: 'Chaim counted all the parts!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Are all the pieces the same size?', true]; PV.ask(sc, I.fair(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Cut first. Then shade.', true]; PV.ask(sc, I.cut(6), 'learn', PV.go); } });

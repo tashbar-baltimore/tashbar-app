@@ -4,7 +4,7 @@
    Big moment: pack three supply orders on the mat; a wrong pack shows what he packed. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/core-math-ops0408-today.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-ops0408-today.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var shuf = function (a) { return a.sort(function () { return Math.random() - .5; }); };
   var I = {
     mat: function (k, t) { k = k || R(2, 6); t = t || R(2, 5); var n = k * t * 10; return { kind: 'build', n: n, bins: [1, 1, 0], say: k + ' × ' + t * 10 + ': ' + k + ' groups of ' + t + ' trays.', short: k + ' × ' + t * 10,
@@ -72,8 +72,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put out 4 trays, 4 times. Then trade.', false]; var it = I.mat(4, 4); it.pay = '16 tens = 160!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Do the small fact first.', true];
     PV.ask(sc, { kind: 'who', say: 'What is 8 × 50? Who\'s right?', show: '<div class="num" style="text-align:center">8 × 50</div>',
-      opts: [{ name: 'Dovid', say: '4,000, because 8 × 5 = 40', pic: PIC.dovid }, { name: 'Chaim', say: '400: 40 tens', pic: PIC.chaim }], right: 1,
-      why: '8 × 5 = 40. 40 tens = <b>400</b>.', pay: 'Chaim counted the tens once!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '4,000, because 8 × 5 = 40', pic: PIC.dovid }, { name: 'Eli', say: '40: 8 × 5', pic: PIC.eli }, { name: 'Chaim', say: '400: 40 tens', pic: PIC.chaim }], right: 2,
+      why: '8 × 5 = 40. 40 tens = <b>400</b>. Eli left out the tens.', pay: 'Chaim counted the tens once!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The small fact is under it.', true]; PV.ask(sc, I.small(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the tens on each side.', true]; PV.ask(sc, I.same(), 'learn', PV.go); } });

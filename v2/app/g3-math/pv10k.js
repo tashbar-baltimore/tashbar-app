@@ -4,7 +4,7 @@
    Big moment: stock three shelves from the truck's slips, trading 10 hundreds for a thousand. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd, F = PV.fmt;
-  var PIC = { scene: '/pics/core-math-pv0401-today.webp', alt: 'A boy on a step stool looks along a very long shelf of seforim', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-pv0401-today.webp', alt: 'A boy on a step stool looks along a very long shelf of seforim', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var num = function (z) { var n = R(1, 9) * 1000 + R(0, 9) * 100 + R(0, 9) * 10 + R(0, 9); if (z) { var a = String(n).split(''); a[R(1, 3)] = '0'; n = +a.join(''); } return n; };
   var parts = function (n) { var a = String(n).split('').map(Number), v = [1000, 100, 10, 1]; return a.map(function (d, i) { return d * v[i]; }).filter(function (x) { return x; }); };
   var PL = ['thousands', 'hundreds', 'tens', 'ones'];
@@ -67,8 +67,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Two 1,000 discs, four 100 discs, five 1 discs.', false]; var it = I.discs(2405); it.pay = '2,405 on the mat!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Which place is the 5 in?', true];
     PV.ask(sc, { kind: 'who', say: 'How do we read 3,050? Who\'s right?', show: big('3,050'),
-      opts: [{ name: 'Dovid', say: 'Three thousand five hundred', pic: PIC.dovid }, { name: 'Chaim', say: 'Three thousand fifty', pic: PIC.chaim }], right: 1,
-      why: 'The 5 is in the tens: 50. <b>Three thousand fifty</b>.', pay: 'Chaim read each place!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: 'Three thousand five hundred', pic: PIC.dovid }, { name: 'Eli', say: 'Thirty fifty', pic: PIC.eli }, { name: 'Chaim', say: 'Three thousand fifty', pic: PIC.chaim }], right: 2,
+      why: 'The 5 is in the tens: 50. <b>Three thousand fifty</b>. Eli lost the thousands.', pay: 'Chaim read each place!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Say each place out loud first.', true]; PV.ask(sc, I.worth(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Empty place? Write 0.', true]; PV.ask(sc, I.words(7009), 'learn', PV.go); } });

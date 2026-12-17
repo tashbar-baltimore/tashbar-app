@@ -4,7 +4,7 @@
    Story: Rebbe's facts chart on the shelf of chumashim. Big moment (new kind `findall`): find every fact that makes 24, 36, 48. */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/core-math-ops0401-today.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/core-math-ops0401-today.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var A = function (r, c) { return '<div class="partshow">' + PV.toks(0, { r: r, c: c }) + '</div>'; };
   var shuf = function (a) { return a.sort(function () { return Math.random() - .5; }); };
   var I = {
@@ -67,8 +67,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the 5 blue rows first.', false]; var it = I.apart(6, 8); it.pay = '6 × 8 = 48!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Times is groups, not plus.', true];
     PV.ask(sc, { kind: 'who', say: 'What is 7 × 8? Who\'s right?', show: A(7, 8),
-      opts: [{ name: 'Dovid', say: '7 + 8 = 15', pic: PIC.dovid }, { name: 'Chaim', say: '5 × 8 = 40, 2 × 8 = 16: 56', pic: PIC.chaim }], right: 1,
-      why: 'Break it apart: 40 + 16 = <b>56</b>.', pay: 'Chaim broke it apart!' }, 'learn', PV.go);
+      opts: [{ name: 'Chaim', say: '5 × 8 = 40, 2 × 8 = 16: 56', pic: PIC.chaim }, { name: 'Dovid', say: '7 + 8 = 15', pic: PIC.dovid }, { name: 'Eli', say: '5 × 8 = 40, 2 × 8 = 16: 46', pic: PIC.eli }], right: 0,
+      why: 'Break it apart: 40 + 16 = <b>56</b>. Eli added 40 + 16 wrong.', pay: 'Chaim broke it apart!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Turn it around.', true]; PV.ask(sc, I.turn(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look for 0, 1, 2, 5 or 10.', true]; PV.ask(sc, I.easy(), 'learn', PV.go); } });

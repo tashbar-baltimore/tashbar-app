@@ -4,7 +4,7 @@
    Big moment: cover three sukkah floors; a wrong count says how many he covered. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/core-math-meas0401-today.webp', avi: '/pics/core-f-cast-avi.webp', chaim: '/pics/core-f-cast-chaim.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/core-math-meas0401-today.webp', avi: '/pics/core-f-cast-avi.webp', chaim: '/pics/core-f-cast-chaim.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var turn = 0;
   var rect = function (r, c) { var a = []; for (var i = 0; i < r; i++) for (var j = 0; j < c; j++) a.push(i + ',' + j); return { rows: r, cols: c, cells: a }; };
   var ell = function (r, c, cr, cc) { var a = []; for (var i = 0; i < r; i++) for (var j = 0; j < c; j++) if (!(i < cr && j >= c - cc)) a.push(i + ',' + j); return { rows: r, cols: c, cells: a }; };   /* a rectangle with its top-right corner cut out */
@@ -69,8 +69,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Go row by row.', false]; var it = I.cover(rect(3, 4)); it.pay = '12 square units!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count every square, not the sides.', true];
     PV.ask(sc, { kind: 'who', say: '3 rows of 4 squares. Who\'s right?', show: grid(rect(3, 4), true),
-      opts: [{ name: 'Avi', say: '7: 3 + 4', pic: PIC.avi }, { name: 'Chaim', say: '12: every square', pic: PIC.chaim }], right: 1,
-      why: 'Area counts every square: <b>12</b>. 3 + 4 only counts two sides.', pay: 'Chaim counted every square!' }, 'learn', PV.go);
+      opts: [{ name: 'Chaim', say: '12: every square', pic: PIC.chaim }, { name: 'Avi', say: '7: 3 + 4', pic: PIC.avi }, { name: 'Eli', say: '14: all the way around', pic: PIC.eli }], right: 0,
+      why: 'Area counts every square: <b>12</b>. 3 + 4 only counts two sides. 14 is around the edge, not inside.', pay: 'Chaim counted every square!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count each floor first.', true]; PV.ask(sc, I.bigger(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The corner is not floor.', true]; PV.ask(sc, I.cover(ell(3, 5, 1, 2)), 'learn', PV.go); } });
