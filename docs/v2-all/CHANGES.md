@@ -178,3 +178,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Waits: nothing; 3L builds Lessons 31-33 (and/but, quotation marks, book titles) next.
 - 2026-12-17 FIX4 (3L3 quiet): Level 4 grammar Lessons 36-40 (commas, quotation marks, titles, short forms, letters) now meet every rule: Dr. and St. (also Drive, Saint) are out of every sort, a told sentence after "said" takes one end mark, and every Who's right? shows each boy's answer and his reason (GRAM-G4-H-FIX3 passed, 0 wrong).
 - Waits: nothing; 3L3's next Level 4/5 batch as its HANDOFF says.
+- 2026-12-17 day: PROMPT-V6 sections 1-2 for a fresh morning (every seat taken over from its HANDOFF, finish the half-done first); reviews first; 2L links the 9 Level 6 math lessons; seat GSHARED builds the shared game parts once; game seats never wait for a re-score; section 4: work answers from the screen, vary who's right, re-test after every fix.

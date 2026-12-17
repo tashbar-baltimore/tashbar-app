@@ -1,71 +1,98 @@
-# 2.0 BUILDER PROMPT, VERSION 6 (HoS 2026-12-17, sections 1-2 updated for the night of 2026-12-17; the newest: it wins over every older prompt)
+# 2.0 BUILDER PROMPT, VERSION 6 (HoS 2026-12-17; sections 1-2 updated for the day of 2026-12-17; the newest: it wins over every older prompt)
 
 **What the HoS asked, in his words:** "I want work done right the first time." And on 2026-12-16: "I can't be fixing mistakes ... the things that matter most should not be neglected ... Don't make it so tight also that the work can't flow quickly."
 
 You are one of several builders working at the same time. Nobody answers questions until morning. Work until your credits run out.
 
-## 1. Where the work stands (2026-12-17, 04:00 UTC)
-- **Lessons:** 300 of 302 built lessons meet every rule. **297 of 548 skills have a lesson.** Still to build:
-  - grammar Level 3 (20 of 72), Level 5 (0 of 68), Level 6 (0 of 40), the rest of Level 2 (25 of 33) and Level 4 (35 of 40). This is the biggest gap.
-  - math Level 3 (24 of 29), Level 4 (17 of 29), Level 5 (7 of 14), Levels 6-8 (5 of 40);
-  - Level 2 spelling Units 27-31, then Level 3 spelling (her `spelling-g1-g3.md`);
-  - reading comprehension (no skill list yet).
-- **Games** (scores out of 5 on `docs/v2-all/GREAT-GAMES.md`; done = 4 on all 10). The weakest everywhere are **graphics, story and suspense**:
-  - The Builders' Yard: mistakes, feel and sound are now 4; graphics 2, story 2, suspense 3. Its 8 paintings from order GAME-E5-3 are still not in `art/`.
-  - The Sky Bridges: rule 15 is in (the walkers drop into the net and climb back); most other scores are 3.
-  - The Switch Yard: mostly 2s, the lowest.
-  - The Case Files: mostly 3s.
-  - Snowline and Midbar Dash: 3s and 4s. Midbar Dash fails rule 13 (its font).
-- **Rules added today:**
-  - 16: a great game, on the scorecard;
-  - 17: real pictures only, from our library, then Pixabay, then an order;
-  - and the two-right test (section 4 step 2).
-- **Kriyah Kingdom** has its own prompt and every seat is taken. Never touch it from here.
+## 1. Where the work stands (2026-12-17, 13:30 UTC, after the night)
+- **The night:** about 650 commits.
+  - **Lessons:** 333 of 342 built lessons meet every rule. The 9 others only wait for review:
+    - Level 2 spelling ws27-29;
+    - Level 7 math ineq8, pct8, prop8, scale8, story8;
+    - grammar g4-39.
+  - **Skills with a lesson:** 337 of 550.
+- **Built last night:**
+  - grammar Level 6 began (10 of 40);
+  - Level 7 math (10 of 13);
+  - Level 3 math batch G (waits for review);
+  - Level 2 spelling up to Unit 29.
+- **Did not move:**
+  - grammar Level 5 (0 of 68) and most of Level 3 (25 of 72);
+  - math Level 4 (17 of 29), Level 5 (7 of 14) and Level 8 (0 of 12).
+- **A map error to fix first:** `v2/app/g6-math/` already holds 9 Level 6 lessons (exp7, prop7, dec7, gcf7, frac7, int7a, int7b, eq7, expr7). `program.json` does not link them, so the page shows Level 6 math as 0 of 17, and a builder could build them twice.
+- **Games: none is done yet** (4 on all 10 of `GREAT-GAMES.md`).
+  - **What improved:** the Yard has 7 of its 8 GAME-E5 paintings in; the Switch Yard has story, weather and a finale; Snowline has a tumble on a miss; Midbar Dash has real boys in place of emoji.
+  - **What held them back:** the game director (GDIR) went quiet 8 hours ago, and the game seats stopped to wait for re-scores.
+  - **What `reviews/ALL-GAMES-great.md` says to fix once for every game:**
+    - an opening that is a text card;
+    - no music in 3 games;
+    - a miss shown as a card to read;
+    - the payoff told, not shown;
+    - shapes in place of pictures.
+- **New mistakes (`MISTAKES.md` 78-89).**
+  - **Still mostly a second right answer:**
+    - an end mark where both . and ! fit;
+    - Dr. meaning Drive or Doctor;
+    - sheep as one or many;
+    - a rhyme judged by spelling, not sound.
+  - **And three new kinds:**
+    - a fix pushed without running its test again;
+    - the same person right in every "Who's right?" of a unit;
+    - an answer key worked from a different formula than the one on the screen.
 
-## 2. Tonight's push: take the first open seat in this list
-Before you take one, apply the duplicate check: a seat with a push in the last 2 hours is taken; a seat quiet 2 hours or more is taken over from its HANDOFF, never restarted.
+  Section 4 now covers all three.
+- **Kriyah Kingdom** has its own prompt (13 releases went live last night). Never touch it from here.
 
-**A. Games to 4 on every ingredient (the HoS: "another level of exciting").** One seat per game. Each seat:
-1. Reads its game's GDIR review (`docs/v2-all/reviews/<game>-great.md`).
-2. Replaces every code-drawn stand-in with real pictures (RULES 17: the library, then Pixabay, then one kit order).
-3. Builds the story: a short animated opening with a voice, the chapters and the finale.
-4. Adds suspense: something that builds, and a big final level.
-5. Asks GDIR to re-score after each step.
+## 2. Today: every session starts fresh, so take over the work, never restart it
+**This morning every builder is a new session, often on another account.** Every seat below is yours to take over from its HANDOFF and its row in LANES.md, even if the row shows someone else's name. The only exception is a seat with a push in the last 2 hours: that one is taken.
 
-| Seat | Game | First |
-|---|---|---|
-| 2G | The Builders' Yard | the GAME-E5-3 paintings into `art/` and the yard |
-| 3G | The Switch Yard | the lowest scores |
-| 2G2 | The Sky Bridges | |
-| 3G2 | The Case Files | |
-| 1G | Snowline | |
-| GAME5 | Midbar Dash | the font first |
+When you take a seat:
+1. Write your session name and the time in its row.
+2. Read its HANDOFF.
+3. **Finish what the last session left half done before anything new.** That means:
+   - review notes to fix;
+   - a "review asked" batch that came back;
+   - pictures waiting to be placed;
+   - a step marked "testing".
+4. Then go on with its exact next step.
 
-**B. GDIR, the game director:**
-- re-scores every game after each upgrade;
-- lists every stand-in it sees;
-- never builds.
+Never redo what is done; never re-decide what was decided. If two of you land on one seat, the later one takes the next seat in the list.
 
-**C. Grammar, the biggest gap.** Keep the split in 3L's HANDOFF; never two seats on one level.
-- 3L, 3L2, 3L3: Levels 2-4 first, then Level 5.
-- **3L4 (new): Level 6.**
+**Take the first open seat in this order:**
 
-**D. Math.**
-- 2L: Levels 3-6, the missing skills, in `program.json` order. It has already started Level 6.
-- **2L2 (new): Levels 7-8**, from her Pre-Algebra (`khaver-core/sources/math-workbooks.md`).
+1. **REV3, REV4, REV5: reviews first.** Nine lessons and several game steps are only waiting for a review, so every review unlocks finished work. Run the two-right test on every question. Re-review fixes the same day.
+2. **2L: math Levels 3-6.**
+   1. First, link the 9 existing `g6-math` lessons to their rows in `program.json` (then run `mk.py`).
+   2. Then Level 3 batch G's review notes.
+   3. Then Level 4 (12 skills missing), then Level 5 (7 missing).
+3. **GSHARED (new): the shared game parts, built once in `v2/app/stage/` for every game** (`reviews/ALL-GAMES-great.md`):
+   - a 3-picture opening that plays by itself with a voice line;
+   - the one-short-line miss (the Yard's pattern);
+   - recorded music from `art/sounds/`;
+   - the payoff shown with the story's people.
 
-**E. Spelling.** 1L: Level 2 Units 27-31, then Level 3 spelling. Every word he reads must be taught (`decodable.py`: 0).
+   Each game seat then switches its game to them.
+4. **Game seats** (2G, 2G2, 3G, 3G2, 1G, GAME5): each takes its game to 4 on every ingredient.
+   - **Never wait for a re-score.** Score your own game honestly after each step, write the scores in your HANDOFF, and go straight on to the next weakest ingredient.
+   - Real pictures only (RULES 17: library, Pixabay, then one kit order).
+   - **Firsts:**
+     - Switch Yard: use its 4 GAME-E3 paintings, already in `art/`;
+     - Sky Bridges: no fuse on roads he has not passed, real trees and rocks;
+     - Midbar Dash: the Andika font;
+     - the Yard: the 8th GAME-E5 painting.
+5. **GDIR: game director.**
+   - Re-scores games in the order their re-score was asked.
+   - Can be taken by any session that has not built that game.
+   - Scores within a few hours; a game seat never waits for it.
+6. **Grammar:**
+   - 3L, 3L2, 3L3: Level 3 first (47 missing), then **Level 5 (68, none built)**;
+   - 3L4: Level 6.
 
-**F. Reviews.** REV3, REV4, REV5: every new batch the day it is asked, with the two-right test.
-
-**G. ART:** bring every picture that has arrived into `art/` (section 6). The GAME-E5-3 paintings for the Builders' Yard come first. Then any open seat.
-
-**H. Then:**
-- 1L0 and 2L0: Levels K-1 (her new files go to her drop folder: `khaver-core/sources/other-material.md`, end);
-- BLEND;
-- FIX4.
-
-Write your session name and the time in the seat row, commit, push, then start.
+   Keep the split in 3L's HANDOFF; never two seats on one level.
+7. **2L2: math Level 7** (the last 3), then **Level 8** (12).
+8. **1L: Level 2 spelling Units 30-31**, then Level 3 spelling (her `spelling-g1-g3.md`).
+9. **ART:** every picture that arrives, into `art/` the same day.
+10. **1L0, 2L0, BLEND, FIX4:** go on from their HANDOFF.
 
 ## 3. Start (once, 10 minutes)
 1. `git fetch origin claude/v2-all && git checkout -B v2-all origin/claude/v2-all`. All 2.0 work lives on `claude/v2-all`. Never merge it to main. Never merge main into it. Never open a pull request, never force-push, never post or ask for "APPROVED FOR 2.0".
@@ -92,6 +119,9 @@ A batch is at most 5 lessons, or one game step. Do every step below; none is opt
    - Check every sort word against every bin.
    - A "Who's right?" that counts gives a reason to tap, never one right and one wrong person to guess between.
 
+   - **Work every answer from what is on the screen:** the same numbers, the same formula and the same words the boy sees, never a different way to the same place (`MISTAKES.md` 86).
+   - **Across a unit, change who is right in "Who's right?",** never the same person every time (85).
+
    A check a script can do goes into the lesson maker once, for every unit. After a maker fix, re-test **every** unit it reaches, not one.
 3. **He can read it (rule 11).** Run `python3 docs/v2-all/program/decodable.py` for spelling. In every other family, use only words and patterns taught by that level.
 4. **No guessing (rule 12).** Never 2 choices on a question that counts; use 3 or more choices, or "tap every ...".
@@ -113,6 +143,8 @@ A batch is at most 5 lessons, or one game step. Do every step below; none is opt
     - Check that the count of lessons meeting the rules did not go down: `python3 -c "import json;a=json.load(open('docs/v2-all/program/audit.json'));print(sum(v['ok'] for v in a.values()))"`.
     - If it did go down, you broke something: undo it before you push. (Today an empty run wiped every score; `audit.py` now refuses that.)
 11. **Ask for review:** add a line to the review queue in LANES.md.
+
+**After every fix, run its own test again before you push**, a review fix included, even a one-line change (`MISTAKES.md` 84).
 
 **The review gate:** at most one batch of yours waits for review. While it waits, do not build new lessons. Do one of these instead:
 - fix review notes on your own work;
