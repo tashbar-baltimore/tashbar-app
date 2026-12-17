@@ -61,7 +61,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
    if(vp.width===390){ await p.screenshot({path:path.join(out,'system-card-390.png')}); } } }
 
  if(vp.width===1366){   // ONE LADDER (PROMPT B7): a rank is lands of the course passed, nothing else; a rank once earned stays; the race never counts
-  const LANDS=[2,5,6,7,8], endOf=u=>C.SEQ.reduce((e,x,i)=>x.u===u?i:e,-1);
+  const LANDS=[2,5,6,7,9], endOf=u=>C.SEQ.reduce((e,x,i)=>x.u===u?i:e,-1);
   const rk = await p.evaluate(([LANDS,ends])=>{ const K=window.__kriah.K, S=K.S, keep=JSON.stringify(S), out=[];
     LANDS.forEach((u,j)=>{ S.rank=0; S.course.at=ends[j]; const a=window.__kriah.rankOf().i; S.course.at=ends[j]+1; const b=window.__kriah.rankOf().i; out.push([u,a,b]); });
     S.rank=3; S.course.at=0; const kept=window.__kriah.rankOf().i; Object.assign(S, JSON.parse(keep)); return {out, kept}; }, [LANDS, LANDS.map(endOf)]);

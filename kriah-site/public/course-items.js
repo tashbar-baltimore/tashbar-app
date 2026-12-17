@@ -3512,6 +3512,7 @@ const BANK = {
    A printed page never has an end letter alone with a nekudah or a lone וֹ; and a few lone beats sound rude in English (the RUDE list
    in tools/item-check.js). They are still read inside words (the lists and the BANK). tests/check-items.js keeps this list whole. */
 const NOT_ALONE = ['ךָ','םָ','ןָ','ףָ','ץָ','ךַ','םַ','ןַ','ףַ','ץַ','וֹ','וּ','וֻ','פִּ','פֻּ','פּוּ','גֵּ'].map(w=>w.normalize('NFC'));
+Object.assign(ITEMS, CHUMASH);   // the Chumash Hall's lessons (course.js land 9) read these like every other lesson
 const API = {ITEMS, BANK, CHUMASH, NOT_ALONE, LESSONS: ITEMS, of: id => ITEMS[id] || null};   // LESSONS: the name SPINE's system.js reads
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahItems = API;
 })(typeof self !== 'undefined' ? self : this);

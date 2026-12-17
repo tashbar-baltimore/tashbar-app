@@ -39,7 +39,7 @@ function plan(L){
   add('review','read', L.review, {score:false});
   if(L.kind==='lesson'){ (L.meet||[]).forEach(m => st.push({ph:'meet', type:'meet', it:m})); add('ido','model', L.ido); add('wedo','together', L.wedo); }
   if(L.kind==='ear'){ add('ido','model', L.ido); add('wedo','together', L.wedo); }
-  if(L.kind==='phrase'){ add('ido','model', L.ido); add('wedo','together', L.wedo); }
+  if(L.kind==='phrase'){ (L.meet||[]).forEach(m => st.push({ph:'meet', type:'meet', it:m})); add('ido','model', L.ido); add('wedo','together', L.wedo); }
   add('youdo','read', L.youdo, {score:false});
   if((L.youdo||[]).length >= 5) st.push({ph:'youdo', type:'stretch'});
   add('words','read', L.words, {score:false});

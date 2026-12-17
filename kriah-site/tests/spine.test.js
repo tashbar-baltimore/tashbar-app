@@ -30,7 +30,7 @@ function day(B, d){ const plan = C.next(B.S), L = C.lesson(plan, B.S, d); if(!L)
   B.log.push(`${d}:${L.id}:${score}/${total}:${res.pass?'P':'-'}`); return res; }
 const usesOnly = (it, upTo) => [...C.skillsOf(it.show, it.kind, it.answer)].every(id => { const t = C.teachOf(id); return t >= 0 && t < upTo; });
 const run = (B, days) => { for(let d=1; d<=days && !finished(B); d++) day(B, d); return B; };
-function finished(B){ return  !!(B.S.course && B.S.course.done && B.S.course.done['check:siddur'] != null); }
+function finished(B){ return  !!(B.S.course && B.S.course.done && B.S.course.done[C.SEQ[C.SEQ.length-1].id] != null); }
 
 /* 1. the map: every lesson but a gate teaches something; every skill taught has one lesson; every taught skill is read in its lesson */
 C.SEQ.forEach(s => { if(!s.check) ok((s.teaches||[]).length, `${s.id} teaches no skill`); (s.teaches||[]).forEach(id => ok(C.teachOf(id)===s.i, `${id} is taught in two lessons`)); });

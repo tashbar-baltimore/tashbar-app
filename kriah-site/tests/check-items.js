@@ -23,7 +23,7 @@ function printed(w){   // a word as a printed page writes it
   return why; }
 for(let i=0;i<SEQ.length;i++){ const s=SEQ[i], L=I[s.id], K=knownAfter(i);
   if(!L){ fail(s.id,'','','no list'); continue; }
-  const siddur = s.u===8, need8 = siddur ? 4 : 8, need6 = siddur ? 4 : 6;
+  const siddur = s.u>=8, need8 = siddur ? 4 : 8, need6 = siddur ? 4 : 6;
   if(L.youdo.length<need8) fail(s.id,'youdo',null,'only '+L.youdo.length+' you-do items');
   if(L.check.length<need6) fail(s.id,'check',null,'only '+L.check.length+' check items');
   if(L.check2.length<need6) fail(s.id,'check2',null,'only '+L.check2.length+' second-check items');
@@ -47,6 +47,9 @@ for(let i=0;i<SEQ.length;i++){ const s=SEQ[i], L=I[s.id], K=knownAfter(i);
     if(x.kind==='made' || x.kind==='row') x.say.split(' ').forEach((w,j,ws)=>{ const b=w.split('-').map(y=>y.replace(/[^aeiouw]+$/,'')); if(b.some((y,q)=>q>0 && y===b[q-1]) || (j>0 && w===ws[j-1])) fail(s.id,k,x,'two beats that sound alike side by side'); });
     if(x.kind==='real' && !x.mean) fail(s.id,k,x,'a real word needs its meaning');
   }
+  // a chumash lesson: each of its pesukim, whole and exactly as course.js PESUKIM has it, in his you-do and in each check
+  for(const n of (s.ps||[])){ const P = C.PESUKIM.find(p=>p.n===n); if(!P){ fail(s.id,'',null,'no pasuk 1:'+n+' in course.js'); continue; }
+    for(const k of ['youdo','check','check2']) if(!L[k].some(x=>x.kind==='line' && C.nfc(x.show)===C.nfc(P.show) && T.same(x.say,P.say))) fail(s.id,k,null,'never reads Bereishis 1:'+n+' whole (as course.js has it)'); }
   // every new thing of the lesson is read in his you-do and in each check
   for(const t of (s.n||[])){ const uses = x => x.kind==='name'||x.kind==='pick' ? false : words(x.show).some(w=>t==='dagesh'?T.DOUBLE(w):t==='katan'?T.KAT.has(w):need(w).has(t));
     for(const k of ['youdo','check','check2']) if(!L[k].some(uses)) fail(s.id,k,null,'never reads the new '+t); }
@@ -105,7 +108,7 @@ const CH = require('../public/course-items.js').CHUMASH || {};
       why.forEach(w=>fail(id,'built@'+at,x,w)); } }
   console.log('ok   items the system builds itself: '+built+' checked'); }
 // the course's own words and siddur lines (course.js WORDS, PHRASES, MORE: warm-ups and repairs read them) sound as the reader works out
-C.WORDS.concat(C.PHRASES, C.MORE).forEach(x=>{ const want = T.sound(x.show, {katan:T.KAT.has(x.show)}); if(!T.same(want, x.say)) fail('course.js','words',x,'sounds like "'+want+'"');
+C.WORDS.concat(C.PHRASES, C.MORE, C.PESUKIM).forEach(x=>{ const want = T.sound(x.show, {katan:T.KAT.has(x.show)}); if(!T.same(want, x.say)) fail('course.js','words',x,'sounds like "'+want+'"');
   if(T.NAME_DIVINE.test(T.skel(x.show).replace(/ /g,''))) fail('course.js','words',x,'a holy name'); });
 // every Kometz Katan word the reader knows (T.KAT) is one the course knows too, so the system counts it for the Kometz Katan lesson (REVIEW)
 [...T.KAT].forEach(w=>{ if(!C.skillsOf(w,'real').has('RU:katan')) fail('course.js','KATAN',{show:w,say:''},'a Kometz Katan word course.js KATAN does not know'); });

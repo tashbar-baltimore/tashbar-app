@@ -605,6 +605,21 @@ agree on all 2,706 words in the lists. **FOR PROOF:** with KATAN whole, the swee
 (day 62) and the run stopped at "course done", so "came back" was never seen; the sweep now gives a boy up to 4 days after the
 course (the warm-up brings it back on the next day); "slow" still counts only the course days. Full sweep passes.
 
+**SPINE step (b), THE CHUMASH HALL (built by the ITEMS seat, session_01RanvknUyS4hM674v2J7bYD, 2026-12-17; SPINE quiet since 04:23 UTC):**
+- course.js: LANDS[9] "The Chumash Hall" (picture: the Siddur Palace's until FRONT has one: **FOR FRONT** a castle/hall picture
+  `kk-chumash-open/closed`, then change `pic`); SEQ `ch:0` Bereishis (1:1-2), `ch:1` Day one (1:3-5), `ch:2` Day two (1:6-8),
+  `ch:3` Day three (1:9-10, 1:13), `check:chumash`; `PESUKIM` (same text as brain.js PASUK); skills `PS:<pasuk>` (skillsOf,
+  skillName "Bereishis 1:n", stepOf `pasuk`); `lesson()` builds them from ITEMS' `CHUMASH` lists (course-items.js now does
+  `Object.assign(ITEMS, CHUMASH)`); `ch:0` meets two rule cards (`CHUMASH_MEET`: the maqaf; a ב כ פ ת with no dot at the start
+  reads soft); quest.js `plan()` shows a phrase lesson's meet cards.
+- system.js: placement's last section "Chumash pesukim" (the first pasuk of each chumash lesson). app.js: `RANK_LAND` Prince = land 9.
+- Tests: check-items (67 lessons; each chumash lesson reads its pesukim whole as course.js has them), spine.test and sim-system
+  (done = the last lesson, not check:siddur), play-system (ranks: land 9), play-lessons 62-66 at 1366 and 390 (looked at: the
+  maqaf card, pasuk 1:1 at 390; every card fits; 3 stars; 0 page errors), play-lessons' meet rule allows chumash lessons 1-3.
+- docs/kriah/ONE-LADDER.md: the chumash steps' row (their home is the Chumash Hall).
+- Next for this land: BANK items per `PS:` skill are not needed (each pasuk is read in its lessons; warm-ups use those lines);
+  more pesukim only from a printed chumash (CHUMASH seat), added to brain.js PASUK, course.js PESUKIM and course-items CHUMASH.
+
 ## PROOF (THE ONE SYSTEM, PROMPT B10), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
 - `tests/sim-system.js` (in tests/run.js, ~6 s): made-up boys walk all 62 lessons the way the app plays them. Its checks do not
   use the system's own skill map: each item is read letter by letter (`tools/item-check.js` + `course.need()`).
@@ -691,6 +706,13 @@ course (the warm-up brings it back on the next day); "slow" still counts only th
   open when at least min(6, its lines) and 2 of every 3 of its lines read with `KriahCourse.can(w, knownAfter(at-1))` (no
   doubling dagesh before its lesson, no Kometz Katan word before its lesson). The check compares the open books to that list,
   so LIB's new `known()` passes it as soon as it reads the course.
+- **Independent eye on ITEMS' chumash lists (written ahead for the Chumash land), 2026-12-17 06:15:** all 135 items (`CHUMASH`
+  in course-items.js: ch:0 ... check:chumash) are exact runs of words of the live pesukim (brain.js `PASUK`, checked mark by mark
+  against the printed page): every letter, nekudah, dagesh and maqaf. Sounds: word for word the pasuk's, except that ITEMS spells
+  a doubling dagesh doubled (ham-ma-yim, hash-shaw-ma-yim, yik-kaw-voo, hai-yab-baw-shaw) where brain.js writes ha-ma-yim: the
+  same reading. FOR ITEMS/SPINE: once the Chumash land replaces the old chumash step, a grown-up sees only ITEMS' spelling (it
+  matches lesson 52's "a dot that doubles"); until then the two places write it two ways (not wrong). Now a lasting check in
+  `sim-system.js` (exact run of a pasuk; same sound but for the doubling spelling).
 - NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
   no door left to it, every ONE-LADDER row has its home) and F4 (the Chumash land in sim-system: its lessons in order, Prince =
   that land passed, every pasuk item spelled). Library by lesson: done as part of play-garden (L1 for LIB).

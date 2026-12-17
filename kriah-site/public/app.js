@@ -16,9 +16,9 @@ const RANKS = [
   {name:'Palace Guard',  steps:['beat','two','closed'],          why:'puts sounds together'},
   {name:'Captain of the Guard', steps:['sheva','long','siddur'],        why:'reads whole words'},
   {name:'Royal Advisor', steps:['sheva2','vav','yud','quiet','chataf','dagesh','endpasach','katan'], why:'knows the reading rules'},
-  {name:'Prince of the Kingdom', steps:['phrase','line'],                why:'reads the siddur smoothly'}];
+  {name:'Prince of the Kingdom', steps:['phrase','line'],                why:'reads the siddur and the chumash smoothly'}];
 /* the course (course.js) also gives ranks: each rank is a land finished (lessons, not checkup steps) */
-const RANK_LAND = [null, 2, 5, 6, 7, 8];   // Gatekeeper: the Golden Gate (the whole Alef-Beis); Palace Guard: every nekudah; Captain: the Bridge (long words); Advisor: the Secret Rooms; Prince: the Siddur Hall
+const RANK_LAND = [null, 2, 5, 6, 7, 9];   /* PROMPT 5b: Prince = the Chumash Hall passed (the siddur and the chumash, smoothly) */   // Gatekeeper: the Golden Gate (the whole Alef-Beis); Palace Guard: every nekudah; Captain: the Bridge (long words); Advisor: the Secret Rooms; Prince: the Siddur Hall
 function courseRank(K){ const C = window.KriahCourse; if(!C) return {r:0, left:0}; const at = Math.max(C.at(K.S)||0, (K.S.course&&K.S.course.at)||0),   /* at() stops at the last lesson; after the last land is passed course.at is past it (PROOF: else no boy ever became Prince) */ endOf = u => C.SEQ.reduce((e,x,i)=>x.u===u?i:e, -1);
   let r = 0; for(let i=1;i<RANK_LAND.length;i++){ if(at > endOf(RANK_LAND[i])) r = i; else break; }
   return {r, left: RANK_LAND[r+1]!=null ? endOf(RANK_LAND[r+1]) + 1 - at : 0}; }

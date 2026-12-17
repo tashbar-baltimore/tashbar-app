@@ -157,6 +157,7 @@ function placeSectionsOf(){ const C = CO(), SEQ = C.SEQ, lastLetter = SEQ.reduce
     const pool = C.WORDS.filter(w=>C.skillsOf(w.show).has(id) && canAt(w.show, i)).sort((a,b)=>a.show.length-b.show.length || (a.show<b.show?-1:1));
     return pool.slice(0, Math.max(TUNE.ruleItems, 4)).map(w => Object.assign({lesson:s.i, skill:id}, w)); })});
   out.push({id:'siddur', name:'Siddur lines', items: SEQ.filter(s=>s.phrase!=null).map(s => Object.assign({lesson:s.i, skill:'PH:'+s.phrase}, C.PHRASES[s.phrase]))});
+  out.push({id:'chumash', name:'Chumash pesukim', items: SEQ.filter(s=>s.chumash!=null).map(s => Object.assign({lesson:s.i, skill:'PS:'+s.ps[0], kind:'line'}, C.PESUKIM.find(p=>p.n===s.ps[0])))});   // PROMPT 5b: the first pasuk of each chumash lesson
   return out; }
 /* a placement run: P = {si, k, miss:{section:n}, res:[{lesson, skill, ok}], done} */
 function placeStart(){ return {si:0, k:0, miss:{}, res:[], done:false}; }
