@@ -36,7 +36,7 @@ GRU({
     lines: ['<b>The sukkah is ready. Then it rains!</b>', 'What do you think of that?', 'Today: give a reason from the story.'] },
   hookb: P('What do the boys make?', CH[0], ['a paper chain', 'a sukkah roof', 'a cake'], 0, 'It says: they make <b>a long paper chain</b>.', { pay: 'A chain!' }),
   warm: [
-    P('How does he feel?', 'Dovid yawns and rubs his eyes.', ['sleepy', 'angry', 'glad'], 0, 'He yawns: he is <b>sleepy</b>.'),
+    P('How does he feel?', 'Dovid yawns and rubs his eyes.', ['sleepy', 'grumpy', 'afraid'], 0, 'He yawns: he is <b>sleepy</b>.'),
     P('Why do they run to the house?', CH[2], ['It rains hard.', 'It is time for bed.', 'Zeidy calls them.'], 0, 'It says: <b>Then it rains hard!</b>')
   ],
   teach: [
@@ -51,45 +51,45 @@ GRU({
       end: 'A reason must be true, and it must fit.' }
   ],
   we: [
-    P('Shmuli thinks Eli helps a lot. ' + RF, '', ['He holds the end of the chain.', 'He has red mittens.', 'He likes soup.'], 0, 'It is in the story, and it fits: <b>He holds the end of the chain.</b>', { hint: 'What does Eli do in the sukkah?' }),
+    P('Shmuli thinks Eli helps a lot. ' + RF, '', ['He holds the end of the chain.', 'He has red mittens on his two hands.', 'He likes to eat hot soup at lunch.'], 0, 'It is in the story, and it fits: <b>He holds the end of the chain.</b>', { hint: 'What does Eli do in the sukkah?' }),
     W(RT, 'Eli folds his arms. “I want to eat in the sukkah!” Eli is upset. Who gives a reason from the story?', ['Dovid', 'He folds his arms. He wants the sukkah.'], ['Yehuda', 'He does not like soup.'], 0, 'It is in the story: he <b>folds his arms</b> and wants the sukkah.', { c: ['Binyamin', 'He is sleepy. It is late.'], hint: 'Find it in the words.', pay: 'Dovid got it!' }),
     T('Eli folds his arms. He wants the sukkah.', ['folds', 'arms'], 'Why do you think Eli is upset? Tap 2 words.', 'He <b>folds</b> his <b>arms</b>. That shows it.', { hint: 'What does he do?' }),
-    P('The day ends well. ' + RF, '', ['They eat soup in the sukkah.', 'It rains hard.', 'Eli folds his arms.'], 0, 'At the end, <b>they eat soup in the sukkah</b>.', { hint: 'Look at the end.' })
+    P('The day ends well. ' + RF, '', ['They eat soup in the sukkah.', 'It rains hard and the boys get wet.', 'Eli folds his arms and will not eat.'], 0, 'At the end, <b>they eat soup in the sukkah</b>.', { hint: 'Look at the end.' })
   ],
   levels: ['Level 1: which reason fits?', 'Level 2: a reason from the story', 'Level 3: the best answer'],
   L1: [
-    P('Dov is kind. ' + RF, '', ['He helps his little brother.', 'He has a red hat.', 'He is tall.'], 0, 'Kind means he helps: <b>He helps his little brother.</b>'),
-    P('The soup is good. ' + RF, '', ['It is hot and tasty.', 'It is in a pot.', 'It is lunch time.'], 0, '<b>It is hot and tasty.</b> That shows it is good.'),
-    P('Hop is a funny bunny. ' + RF, '', ['He sits in a boot.', 'He is brown.', 'He has two ears.'], 0, 'A bunny in a boot is funny: <b>He sits in a boot.</b>'),
+    P('Dov is kind. ' + RF, '', ['He helps his little brother.', 'He has a red hat on his head.', 'He is tall for a boy his age.'], 0, 'Kind means he helps: <b>He helps his little brother.</b>'),
+    P('The soup is good. ' + RF, '', ['It is hot and tasty.', 'It sits in a big pot on the stove.', 'It is time to eat lunch now.'], 0, '<b>It is hot and tasty.</b> That shows it is good.'),
+    P('Hop is a funny bunny. ' + RF, '', ['He sits in a boot.', 'He is brown and has soft fur.', 'He has two long ears on his head.'], 0, 'A bunny in a boot is funny: <b>He sits in a boot.</b>'),
     P('The sukkah is nice. ' + RF, '', ['It has a red and green chain.', 'It is in the yard.', 'It has a door.'], 0, '<b>It has a red and green chain.</b> That makes it nice.'),
-    P('Shmuli is brave. ' + RF, '', ['He stands on a high stool.', 'He has a kippah.', 'He eats soup.'], 0, '<b>He stands on a high stool.</b> That takes a brave boy.'),
-    P('Abba is a good abba. ' + RF, '', ['He keeps the boys dry.', 'He has a box.', 'He is in the house.'], 0, '<b>He keeps the boys dry.</b> That shows he cares.')
+    P('Shmuli is brave. ' + RF, '', ['He stands on a high stool.', 'He has a blue kippah on his head.', 'He eats his soup with a big spoon.'], 0, '<b>He stands on a high stool.</b> That takes a brave boy.'),
+    P('Abba is a good abba. ' + RF, '', ['He keeps the boys dry.', 'He has a big box in his hands.', 'He is in the house with Zeidy.'], 0, '<b>He keeps the boys dry.</b> That shows he cares.')
   ],
   L2: [
     P('Shmuli works hard. ' + RS, CH[1], ['He hangs the chain in the sukkah.', 'He makes the soup.', 'He cleans the yard.'], 0, 'It says: <b>He hangs the chain in the sukkah.</b>'),
-    P('Eli wants the sukkah. ' + RS, CH[3], ['He says he wants to eat in it.', 'He likes the rain.', 'He has a boot.'], 0, 'He says: <b>I want to eat in the sukkah!</b>'),
+    P('Eli wants the sukkah. ' + RS, CH[3], ['He says he wants to eat in it.', 'He says he likes it when it rains hard.', 'He has a boot.'], 0, 'He says: <b>I want to eat in the sukkah!</b>'),
     P('Abba knows the halacha. ' + RS, CH[4], ['He says we may eat inside in hard rain.', 'He has a pot.', 'He likes the house.'], 0, 'He says: <b>When it rains this hard, we may eat inside.</b>'),
     W(RT, 'So they eat in the house. Hop sits in a boot by the door. Hop does not like rain. Who gives a reason from the story?', ['Binyamin', 'He sits in a boot by the door.'], ['Naftali', 'Bunnies like carrots.'], 0, 'It is in the story: <b>Hop sits in a boot by the door.</b>', { c: ['Chaim', 'He is a brown bunny.'], pay: 'Binyamin got it!' }),
     P('The end is happy. ' + RS, CH[7], ['They all laugh.', 'A drop of rain lands.', 'It is lunch time.'], 0, 'It says: <b>They all laugh.</b>'),
-    P('The boys love Sukkos. ' + RS, CH[6], ['They run out to the sukkah.', 'The rain stops.', 'The sky is gray.'], 0, 'It says: <b>The boys run out.</b> They love the sukkah.')
+    P('The boys love Sukkos. ' + RS, CH[6], ['They run out to the sukkah.', 'The sky is gray and full of rain.', 'The sky is gray.'], 0, 'It says: <b>The boys run out.</b> They love the sukkah.')
   ],
   L3: [
-    P('Is Eli a good helper? ' + BA, '', ['Yes. He holds the end of the chain.', 'Yes. He has a nice kippah.', 'No. He is little.'], 0, 'Yes, and the reason is in the story: <b>he holds the end of the chain</b>.'),
-    P('Was it right to eat inside? ' + BA, '', ['Yes. Abba says we may in hard rain.', 'Yes. The house is big.', 'No. Soup is for the sukkah.'], 0, 'Yes: <b>Abba says we may eat inside in hard rain.</b>'),
+    P('Is Eli a good helper? ' + BA, '', ['Yes. He holds the end of the chain.', 'Yes. He has a nice new kippah on his head.', 'No. He is too little to help.'], 0, 'Yes, and the reason is in the story: <b>he holds the end of the chain</b>.'),
+    P('Was it right to eat inside? ' + BA, '', ['Yes. Abba says we may in hard rain.', 'Yes. The house is big and warm and dry.', 'No. Soup is for the sukkah.'], 0, 'Yes: <b>Abba says we may eat inside in hard rain.</b>'),
     P('Does Eli love the sukkah? ' + BA, '', ['Yes. He wants to eat in it.', 'Yes. It is red.', 'No. He runs into the house.'], 0, 'Yes: <b>he wants to eat in it</b>, even in the rain.'),
-    P('Is Hop afraid of rain? ' + BA, '', ['Yes. He hides in a boot.', 'Yes. He is little.', 'No. He likes to swim.'], 0, 'Yes: <b>he hides in a boot</b>.'),
-    P('Is Shmuli happy at the end? ' + BA, '', ['Yes. They all laugh in the sukkah.', 'Yes. He has a stool.', 'No. A drop of rain lands.'], 0, 'Yes: <b>they all laugh in the sukkah</b>.'),
+    P('Is Hop afraid of rain? ' + BA, '', ['Yes. He hides in a boot.', 'Yes. He is a little bunny with soft fur.', 'No. He likes to swim.'], 0, 'Yes: <b>he hides in a boot</b>.'),
+    P('Is Shmuli happy at the end? ' + BA, '', ['Yes. They all laugh in the sukkah.', 'Yes. He has a stool to stand on in the sukkah.', 'No. A drop of rain lands.'], 0, 'Yes: <b>they all laugh in the sukkah</b>.'),
     P('Does Abba care for the boys? ' + BA, '', ['Yes. He keeps them dry.', 'Yes. He is tall.', 'No. He makes them wait.'], 0, 'Yes: <b>he keeps them dry</b>.')
   ],
   big: { label: 'My opinion card', pic: '/pics/g1-sukkah-p7.webp', alt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah with challah, chicken and salads on the table',
     lines: ['<b>Make an opinion card for Rain on Sukkos.</b>', 'Then pick where, were or wear.'],
     steps: [
-      P('What do you think of Eli?', '', ['He is a good helper.', 'He is lazy.', 'He is mean.'], 0, 'He helps with the chain: <b>a good helper</b>.', { to: 'I think Eli is a good helper.' }),
-      P('Why? Pick a reason from the story.', '', ['He holds the end of the chain.', 'He has red mittens.', 'He likes soup.'], 0, '<b>He holds the end of the chain.</b>', { to: 'He holds the end of the chain.' }),
+      P('What do you think of Eli?', '', ['He is a good helper.', 'He is lazy and will not help.', 'He is mean.'], 0, 'He helps with the chain: <b>a good helper</b>.', { to: 'I think Eli is a good helper.' }),
+      P('Why? Pick a reason from the story.', '', ['He holds the end of the chain.', 'He has red mittens on his two hands.', 'He likes to eat hot soup.'], 0, '<b>He holds the end of the chain.</b>', { to: 'He holds the end of the chain.' }),
       P('What do you think of Abba?', '', ['He knows what to do.', 'He does not care.', 'He is afraid of rain.'], 0, 'He knows the halacha: <b>he knows what to do</b>.', { to: 'I think Abba knows what to do.' }),
       P('Why? Pick a reason from the story.', '', ['He says we may eat inside in hard rain.', 'He has a box.', 'He is tall.'], 0, '<b>He says we may eat inside in hard rain.</b>', { to: 'He knows the halacha about rain.' }),
       P(WF, 'Eli will ___ his boots.', ['wear', 'where', 'were'], 0, 'You put on clothes: <b>wear</b>. Eli will wear his boots.'),
-      P(WF, '___ is the sukkah?', ['Where', 'Wear', 'Were'], 0, 'It asks about a place: <b>Where</b> is the sukkah?')
+      P(WF, 'Abba asks ___ the chain is.', ['where', 'wear', 'were'], 0, 'It asks about a place: <b>where</b>. Abba asks where the chain is.')
     ] },
   oops: { who: 'Chaim', say: 'Chaim gave a reason. What went wrong?', wrote: 'Eli is a good helper. He has <b>red mittens</b>.',
     opts: ['That reason does not fit. Use one from the story.', 'Helper needs a capital.', 'Eli needs an s.'], right: 0,
@@ -102,17 +102,17 @@ GRU({
     P('Why can they go back out?', CH[6], ['The rain stops.', 'Abba is done.', 'Hop runs out.'], 0, 'It says: <b>Then the rain stops!</b>')
   ],
   check: [
-    P('Eli is a good helper. ' + RF, '', ['He holds the end of the chain.', 'He likes red.', 'He has a kippah.'], 0, '<b>He holds the end of the chain.</b>'),
+    P('Eli is a good helper. ' + RF, '', ['He holds the end of the chain.', 'He likes the color red a lot.', 'He has a blue kippah on his head.'], 0, '<b>He holds the end of the chain.</b>'),
     P('The sukkah is nice. ' + RS, CH[0], ['It has a red and green chain.', 'It has a blue door.', 'It is very big.'], 0, 'It says: a <b>red and green</b> chain.'),
     P('Does Eli want to eat inside? ' + BA, '', ['No. He wants to eat in the sukkah.', 'Yes. He likes the house.', 'No. He is not hungry.'], 0, 'No: <b>he wants to eat in the sukkah</b>.'),
-    P('Hop wants to stay dry. ' + RS, CH[5], ['He sits in a boot by the door.', 'He has soft fur.', 'He eats a carrot.'], 0, 'It says: <b>Hop sits in a boot by the door.</b>'),
+    P('Hop wants to stay dry. ' + RS, CH[5], ['He sits in a boot by the door.', 'He has soft fur and two long ears.', 'He eats a carrot.'], 0, 'It says: <b>Hop sits in a boot by the door.</b>'),
     W(RT, 'Abba says, “When it rains this hard, we may eat inside.” Abba is wise. Who gives a reason from the story?', ['Chaim', 'He knows we may eat inside in hard rain.'], ['Yehuda', 'He has a big pot.'], 0, 'It is in the story: <b>we may eat inside in hard rain</b>.', { c: ['Avi', 'He is the abba.'] }),
-    P('Shmuli is happy at the end. ' + RF, '', ['He sees a rainbow.', 'He is wet.', 'He has a stool.'], 0, '<b>He sees a rainbow.</b> That makes him happy.'),
+    P('Shmuli is happy at the end. ' + RF, '', ['He sees a rainbow.', 'He is wet from the rain.', 'He has a stool.'], 0, '<b>He sees a rainbow.</b> That makes him happy.'),
     T('Eli folds his arms. He wants the sukkah.', ['folds', 'arms'], 'Why do you think Eli is upset? Tap 2 words.', 'He <b>folds</b> his <b>arms</b>.'),
-    P('Is the rain a problem at lunch? ' + BA, '', ['Yes. They can not eat in the sukkah.', 'Yes. Rain is gray.', 'No. It is sunny.'], 0, 'Yes: <b>they can not eat in the sukkah</b> then.'),
+    P('Is the rain a problem at lunch? ' + BA, '', ['Yes. They can not eat in the sukkah.', 'Yes. The rain is gray and the sky is gray too.', 'No. It is sunny.'], 0, 'Yes: <b>they can not eat in the sukkah</b> then.'),
     P(WF, 'I ___ a coat in the rain.', ['wear', 'where', 'were'], 0, 'You put on a coat: <b>wear</b>.'),
-    P('Does Zeidy like the sukkah? ' + BA, '', ['Yes. He eats soup there and laughs.', 'Yes. He is old.', 'No. It rains on him.'], 0, 'Yes: <b>he eats soup there and laughs</b>.'),
-    P('Shmuli works hard. ' + RF, '', ['He hangs the chain from a stool.', 'He has glasses.', 'He likes rain.'], 0, '<b>He hangs the chain from a stool.</b>'),
+    P('Does Zeidy like the sukkah? ' + BA, '', ['Yes. He eats soup there and laughs.', 'Yes. He is old and has a long white beard.', 'No. It rains on him.'], 0, 'Yes: <b>he eats soup there and laughs</b>.'),
+    P('Shmuli works hard. ' + RF, '', ['He hangs the chain from a stool.', 'He has new glasses on his nose today.', 'He likes to play in the rain.'], 0, '<b>He hangs the chain from a stool.</b>'),
     P('Where does Hop sit?', CH[5], ['in a boot', 'in the sukkah', 'on the stool'], 0, 'It says: <b>in a boot</b> by the door.')
   ],
   done: { say: 'I can say what I think, and why!', pic: '/pics/g1-sukkah-p8.webp', alt: 'Eli laughs with his hands out as a drop of rain splashes on his kippah in the sukkah while Abba, Shmuli and Zeidy laugh',
