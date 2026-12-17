@@ -72,7 +72,7 @@ export function createRoom(THREE, canvas, opts){
   const ceil = plane(RW*2, FZ-BZ, basic({color:new THREE.Color(K.trim).multiplyScalar(.55)})); ceil.rotation.x=Math.PI/2; ceil.position.set(0,H,(FZ+BZ)/2); scene.add(ceil);
   for(let z=BZ+1; z<FZ; z+=2.2){ const b=box(RW*2, .26, .34, basic({color:new THREE.Color(K.trim).multiplyScalar(.8)})); b.position.set(0,H-.13,z); scene.add(b); }
   // the back wall with its window: an arch 3.6 wide, sill at 1.25, top at 4.65
-  const WW=3.4, WS=1.05, WC=3.2;
+  const tall = innerWidth < innerHeight, WW = tall ? 2.2 : 3.4, WS=1.05, WC=3.2;   // a phone sees less of the back wall: a narrower window, his lights beside it
   { const s = new THREE.Shape(); s.moveTo(-RW,0); s.lineTo(RW,0); s.lineTo(RW,H); s.lineTo(-RW,H); s.lineTo(-RW,0);
     const hole = new THREE.Path(); hole.moveTo(-WW,WS); hole.lineTo(WW,WS); hole.lineTo(WW,WC); hole.absellipse(0,WC,WW,1.5,0,Math.PI,false); hole.lineTo(-WW,WS); s.holes.push(hole);
     const g = new THREE.ShapeGeometry(s, 24), uv=g.attributes.uv, p=g.attributes.position; for(let i=0;i<uv.count;i++) uv.setXY(i, p.getX(i)/4, p.getY(i)/3.2);
@@ -134,18 +134,17 @@ export function createRoom(THREE, canvas, opts){
         x.fillStyle='#6a4020'; x.fillRect(0, r*h/3+h/3-8, w, 8); } });
     [-1,1].forEach(s => { const sh=plane(5.2, 2.6, basic({map:spT})); sh.rotation.y=-s*Math.PI/2; sh.position.set(s*(RW-.03), 2.3, -2.6); scene.add(sh); }); }
   if(K.feature==='plants' || K.feature==='water'){ for(let n=0;n<6;n++){ const s=n%2?1:-1, z=-5+n*.9; const leaf=new THREE.Sprite(glowM(K.feature==='water'?0x6ab0ff:0x5fbf6a, .25)); leaf.position.set(s*(RW-.8), .6+rnd()*.8, z); leaf.scale.set(1.6,1.6,1); scene.add(leaf); } }
-  if(K.feature==='alcoves' || K.feature==='arches'){ [-1,1].forEach(s => [-4.2,-1.4].forEach(z => { const a=plane(1.4, 2.4, basic({color:K.feature==='arches'?0xbfd8ff:new THREE.Color(K.trim).multiplyScalar(.5)})); a.rotation.y=-s*Math.PI/2; a.position.set(s*(RW-.02), 2.1, z); scene.add(a); })); }
   if(K.feature==='table'){ const t=box(3.2, .1, 1, basic({color:0x6a4020})); t.position.set(0,.8,-4.2); scene.add(t); }
 
   /* ---- his lights: one per skill of the land, round the walls (stars: in the sky through the window) ---- */
   const lit = (opts.lights||[]).slice(), N = lit.length, L = [];
   const spots = (() => { const out = [];
     if(K.light==='star'){ for(let i=0;i<N;i++){ const a=(i+.5)/N; out.push({p:[(a-.5)*2*WW*1.05, WC+.25+Math.sin(i*2.1)*.55+(i%2)*.35, BZ-.6], sky:true}); } return out; }
-    // a path along the left wall, the back wall (beside the window) and the right wall
-    const seg = [[[-RW+.25, 2.6, 1.6],[-RW+.25, 2.6, BZ+.6]], [[-RW+.5, 2.6, BZ+.25],[-WW-.4, 2.6, BZ+.25]], [[WW+.4, 2.6, BZ+.25],[RW-.5, 2.6, BZ+.25]], [[RW-.25, 2.6, BZ+.6],[RW-.25, 2.6, 1.6]]];
-    const len = seg.map(([a,b]) => Math.hypot(b[0]-a[0], b[2]-a[2])), tot = len.reduce((a,b)=>a+b,0);
-    for(let i=0;i<N;i++){ let d=(i+.5)/N*tot, k=0; while(k<3 && d>len[k]){ d-=len[k]; k++; } const [a,b]=seg[k], f=Math.min(1,d/len[k]);
-      out.push({p:[a[0]+(b[0]-a[0])*f, 2.45+((i%2)?.35:0), a[2]+(b[2]-a[2])*f], wall:k}); }
+    // first on the back wall, in a column each side of the window (seen on every screen), from low to high, left and right in turn;
+    // then along the side walls toward him
+    const cx = WW + (tall ? .62 : 1.15), rows = [1.75, 2.55, 3.35, 4.15];
+    for(let i=0;i<N && i<8;i++) out.push({p:[(i%2 ? 1 : -1)*cx, rows[Math.floor(i/2)], BZ+.25], wall:1});
+    const side = N-8; for(let i=0;i<side;i++){ const s=(i%2 ? 1 : -1), k=Math.floor(i/2), n=Math.ceil(side/2); out.push({p:[s*(RW-.25), 2.6+(k%2)*.4, BZ+1.2+(k+.5)/n*3.6], wall:s<0?0:3}); }
     return out; })();
   const gold = basic({color:0xa8843a});
   const JEWEL = [0xff4a5a, 0x3ad07a, 0x4a8aff, 0xffc93a, 0xc05aff, 0x3ad0d0];
