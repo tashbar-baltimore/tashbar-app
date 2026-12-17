@@ -169,6 +169,7 @@
     'grammar/g2-15': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.14', does: 'verbs for now: runs or run' },
     'grammar/g2-16': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.15', does: 'past, now or later: walked, walk, will walk' },
     'grammar/g2-20': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.19', does: 'verbs that change for the past: went, saw' },
+    'grammar/g2-26': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.25', does: 'describing words: what kind' },
     /* Level 4 grammar (seat 3L3) -> The Switch Yard's Night Express (seat 3G, 2026-12-16); g4-8 -> PL4 Spell the Plural */
     'grammar/g4-1': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.01', does: 'the four kinds of sentences' },
     'grammar/g4-2': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.02', does: 'find the simple subject' },
@@ -211,6 +212,8 @@
     'g6-math/prop7': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L07.05', does: 'swap, group and share to work it out fast' },
     'g6-math/int7a': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L07.01', does: 'add and take away negatives' },
     'g6-math/int7b': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L08.02', does: 'times and divide negatives' },
+    'g6-math/expr7': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L07.04', does: 'letters and square roots' },
+    'g6-math/eq7': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L07.06', does: 'find x: one-step equations' },
     /* Grade 4 Math (seat 2L) -> The Sky Bridges, chapter 7 */
     'g4-math/fact12': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.12', does: 'times and divide facts to 12' },
     'g4-math/cmp5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.04', does: 'times as many' },
