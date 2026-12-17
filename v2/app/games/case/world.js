@@ -111,7 +111,7 @@ export async function createTown(canvas) {
   const waterT = tex('water', 12, 3), water = new THREE.Mesh(new THREE.PlaneGeometry(200, 16), new THREE.MeshStandardMaterial({ map: waterT, color: 0x5a6fa0, roughness: 0.25, metalness: 0.2 }));
   water.rotation.x = -Math.PI / 2; water.position.set(0, -0.6, -6); river.add(water);
   const bridge = new THREE.Group(); river.add(bridge);
-  { const arch = new THREE.Mesh(new THREE.TorusGeometry(8, 0.9, 10, 40, Math.PI), sandM); arch.rotation.y = Math.PI / 2; arch.scale.set(1, 0.26, 1); arch.position.set(0, -0.6, -6); arch.castShadow = true; bridge.add(arch);
+  { const arch = new THREE.Mesh(new THREE.TorusGeometry(8, 0.9, 10, 40, Math.PI), sandM); arch.rotation.y = Math.PI / 2; arch.scale.set(1, 0.26, 1); arch.position.set(0, -1.4, -6);   /* its top stays under the deck (CASE-ART review: an orange hump) */ arch.castShadow = true; bridge.add(arch);
     const deck = box(5, 0.4, 17, mat('cobble', 2, 6)); deck.position.set(0, 0.9, -6); bridge.add(deck);
     [-1, 1].forEach(s => { const rail = box(0.3, 0.8, 17, sandM); rail.position.set(s * 2.6, 1.5, -6); bridge.add(rail); }); }
   const bridgeLamps = [];
@@ -128,7 +128,7 @@ export async function createTown(canvas) {
       const face = new THREE.Mesh(new THREE.CircleGeometry(1.1, 32), new THREE.MeshStandardMaterial({ color: 0xfff1cf, emissive: 0xffd88a, emissiveIntensity: 0.7 })); face.position.set(0, 10.5, -4.48); placeG.add(face);
       const cap = new THREE.Mesh(new THREE.ConeGeometry(2.3, 2.6, 4), slateM); cap.rotation.y = Math.PI / 4; cap.position.set(0, 14.3, -6); placeG.add(cap); },
     c5: () => { const h = hall(11, 6, 7, brickM, tileM); h.position.z = -4; placeG.add(h); for (let i = 0; i < 4; i++) { const st = box(0.9, 0.18 * (i + 1), 0.7, new THREE.MeshStandardMaterial({ color: 0xf3ead6 })); st.position.set(-3 + i * 1.1, 0.09 * (i + 1), 0.2); placeG.add(st); } },
-    c6: () => { if (shulS) place(shulS, 0, 0, -6, 2.2, 0, placeG); else { const h = hall(12, 6, 8, sandM, slateM); h.position.z = -6; placeG.add(h); } cut('reb-ephraim', 2.05, 733 / 1100, 2.6, 0, 1.2, placeG); },
+    c6: () => { if (shulS) place(shulS, 0, 0, -13, 2.2, 0, placeG); else { const h = hall(12, 6, 8, sandM, slateM); h.position.z = -13; placeG.add(h); } cut('reb-ephraim', 2.05, 733 / 1100, 2.6, 0, -2, placeG); },
     c7: () => {}
   };
   let chapter = null;
@@ -171,7 +171,7 @@ export async function createTown(canvas) {
   function aim() {
     const tall = camera.aspect < 0.8, z = walk.z;
     if (mode === 'title') { cam.tp.set(-2.2, 4.4, z + 9); cam.tl.set(0.6, 2.6, z - 14); }
-    else if (mode === 'walk') { cam.tp.set(0.4, tall ? 3.6 : 2.7, z + (tall ? 7.5 : 5.2)); cam.tl.set(0, tall ? 1.6 : 2.1, z - 9); }
+    else if (mode === 'walk') { cam.tp.set(0.4, tall ? 3.6 : 2.7, z + (tall ? 7.5 : 5.2)); cam.tl.set(0, tall ? -0.6 : 2.1, z - 9);   /* tall screens: the people sit higher, clear of a two-line document (CASE-ART review) */ }
     else if (mode === 'end') { cam.tp.set(0, 5.5, endZ + 26); cam.tl.set(0, 3.5, endZ - 4); }
     else if (mode === 'map') { cam.tp.set(10, 22, z + 6); cam.tl.set(0, 0, z - 30); }
   }
@@ -195,8 +195,9 @@ export async function createTown(canvas) {
     /* the two walk to the lantern */
     walk.z += (walk.tz - walk.z) * Math.min(1, raw * 1.6); const moving = Math.abs(walk.tz - walk.z) > 0.05;
     /* the two walk ahead of the camera, far enough up the street to stand above the document panel (CASE-1-FIX review: Reb Tzvi was only a hat behind it) */
-    if (guide) { guide.position.z = walk.z - AHEAD - 0.4; guide.position.y = moving ? Math.abs(Math.sin(t * 7)) * 0.05 : 0; }
-    if (boy) { boy.position.z = walk.z - AHEAD; boy.position.y = cheer > 0 ? Math.abs(Math.sin(t * 9)) * 0.2 : moving ? Math.abs(Math.sin(t * 8 + 1)) * 0.06 : 0; }
+    const deckY = z => chapter === 'c7' && z < endZ + 4.6 ? 1.1 : 0;   /* on the Lantern Bridge they walk on its deck (CASE-ART review) */
+    if (guide) { guide.position.z = walk.z - AHEAD - 0.4; guide.position.y = deckY(guide.position.z) + (moving ? Math.abs(Math.sin(t * 7)) * 0.05 : 0); }
+    if (boy) { boy.position.z = walk.z - AHEAD; boy.position.y = deckY(boy.position.z) + (cheer > 0 ? Math.abs(Math.sin(t * 9)) * 0.2 : moving ? Math.abs(Math.sin(t * 8 + 1)) * 0.06 : 0); }
     if (bP.armL && bP.armR) { const c = cheer > 0; bP.armL.rotation.z = c ? 2.6 : 0.05 + Math.sin(t * 1.6) * 0.03; bP.armR.rotation.z = c ? -2.6 : -0.05 - Math.sin(t * 1.6) * 0.03; }
     if (gP.armR) gP.armR.rotation.z = talk > 0 ? -1.2 - Math.sin(t * 6) * 0.3 : -0.08;
     cheer = Math.max(0, cheer - dt); talk = Math.max(0, talk - dt); sway = Math.max(0, sway - dt);
