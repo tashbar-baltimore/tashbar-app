@@ -126,5 +126,6 @@
   "g6-17, g6-18, g6-19 (and g6-16): put the right answer in different places (or have GRU pass shufPicks: true to PV.run so pv.js shuffles picks of 3+; keep g6-20's form order with keep:true). Right first now: g6-16 17/27, g6-17 19/20, g6-18 23/23, g6-19 12/12.",
   "Add a check to gr-check (or obquality) that fails a lesson whose picks have the right answer in one place more than half the time, so it cannot come back.",
   "g6-18: 'whose' before a noun ('I know ___ hat this is') is not an interrogative pronoun; ask 'Whose is this hat?' instead."
- ]
+ ],
+ "seen_elsewhere": "Scan of every grammar lesson with 8+ picks (regex on GR.pick right index): 27 put the right answer in one place in over 60% of picks, most in the middle: g2-10 6/8, g2-13 12/19, g2-18 5/8, g2-19 7/9, g2-21 10/16, g2-22 12/17, g2-25 13/20, g2-26 12/19, g2-27 15/18, g2-28 12/19, g3-1 6/8, g3-12 7/10, g3-15 10/16, g3-16 8/13, g3-19 9/14, g4-6 9/14, g4-7 9/12, g4-12 9/14, g4-14 9/14, g4-19 7/10, g4-35 6/8 (first), g5-1 10/16, g6-11 13/17, and this batch. One engine fix covers all of them: GRU passes shufPicks:true to PV.run (pv.js already shuffles picks of 3+ and keeps it.keep ones), with keep:true on picks whose order means something (g6-20 forms, Yes/No)."
 }
