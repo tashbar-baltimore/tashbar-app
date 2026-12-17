@@ -772,6 +772,7 @@ something not taught by its rule's lesson. Please give it a second eye (PROMPT 5
   is gone (ONE-LADDER row updated); grown-up lines that sent him to "today's practice" / "the daily practice" (no such button now) say
   "today's lesson"; **FOR LIB:** after Read a page, "These come back in tomorrow's practice" was not true (page taps go to the old
   record only; the warm-up reads S.sys), now "Read these with him again soon:". Looked at the grown-up page at 390. play-local, spine pass.
+- 2026-12-17 14:55: on f3a6ab7 SIM_SWEEP=1 sim-system passes (67 lessons, 62 skills forgotten and found again, 66 placements, 246 chumash items), spine, check-onedoor, play-local pass.
 - NEXT (PROOF, exact): (3) after each SPINE/ITEMS change re-run `SIM_SWEEP=1 sim-system.js`, spine.test, play-system, play-garden, check-onedoor.
   When LIB/SPINE decide page taps feed the one record, change the page line back and add a check.
 - NEXT (PROOF): (1) done. (2) When SPINE removes the Extra practice door (B7 step 2):
