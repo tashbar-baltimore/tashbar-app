@@ -230,7 +230,13 @@ function catchPage(){
 /* Build the word: solo. He puts the pieces (each letter with its nekudah) in order, right to left, to match the word.
    A computer can check it without listening, so it is a warm-up only: it never counts as reading and never moves him up. */
 const BUILD_STEPS=['two','closed','sheva','long','vav','yud','quiet','chataf','dagesh','endpasach','katan'];
-const piecesOf = w => w.match(/[א-ת][֑-ׇ]*/g) || [];
+// one tile per beat piece: a Cholam or Shuruk Vav, a helper Yud after Chirik/Tzeirei, and a quiet last א or ה
+// go with the letter before them (טָטוֹר is טָ + טוֹ + ר, not טָ + ט + וֹ + ר)
+const piecesOf = w => { const raw=w.match(/[א-ת][֑-ׇ]*/g)||[], out=[], hasNek=p=>/[\u05B0-\u05BB\u05C7]/.test(p.slice(1));
+  raw.forEach((p,i)=>{ const prev=out[out.length-1];
+    const join = prev && ((/^\u05D5[\u05B9\u05BC]$/.test(p) && !hasNek(prev)) || (p==='\u05D9' && /[\u05B4\u05B5]/.test(prev)) || (i===raw.length-1 && /^[אה]$/.test(p) && hasNek(prev)));
+    if(join) out[out.length-1]=prev+p; else out.push(p); });
+  return out; };
 function buildWords(){
   const known=new Set(K.BANK.filter(i=>BUILD_STEPS.includes(i.step)&&['RIGHT','FAST','KEPT'].includes(K.status(i.id))).map(i=>i.step));
   if(!known.size && K.S.checkupDone) known.add('two');
@@ -243,7 +249,7 @@ function buildPage(){
   let n=0, miss=0, clean=0; Stage.on(); Stage.setCount(0);
   const one=()=>{ const w=ws[n], ps=piecesOf(w.show), tw=twinsOf(ps[0][0])[0];
     // one look-alike piece is mixed in, so he has to look closely
-    const decoy=tw?tw.o+ps[0].slice(1):null, tiles=ps.map((p,i)=>({p,i})).concat(decoy&&!ps.includes(decoy)?[{p:decoy,i:-1}]:[]);
+    const dm=ps[0].slice(1), decoy=tw&&!/[ךםןףץ]/.test(tw.o)?tw.o.charAt(0)+(/[אהחער]/.test(tw.o)?dm.replace(/\u05BC/g,''):dm):null, /* never a shape that does not exist: a Ches with a dot, a final letter first */  tiles=ps.map((p,i)=>({p,i})).concat(decoy&&!ps.includes(decoy)?[{p:decoy,i:-1}]:[]);
     for(let i=tiles.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [tiles[i],tiles[j]]=[tiles[j],tiles[i]]; }
     let at=0, slip=false;
     app.innerHTML=`<section class="panel run build"><div class="hud"><div class="top"><span>Build the word</span><span>${n+1} of ${ws.length}</span></div></div>
@@ -646,5 +652,5 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-go]'
 function fail(e){ app.innerHTML = `<section class="panel"><h2>Something did not load</h2><p>${esc(e&&e.message||e)}</p><div class="row"><button class="gold" onclick="location.reload()">Try again</button></div></section>`; }
 
 Store.onUser(u => { drawAcct(); if(!u) signIn(); else if(!BID) boysPage().catch(fail); });
-window.__kriah = {get K(){return K;}, RANKS, rankOf: ()=>K&&rankOf(K), Brain, Store, summaryOf: ()=>K&&summaryOf(K)};
+window.__kriah = {get K(){return K;}, RANKS, rankOf: ()=>K&&rankOf(K), Brain, Store, summaryOf: ()=>K&&summaryOf(K), piecesOf};
 })();
