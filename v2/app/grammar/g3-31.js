@@ -61,7 +61,7 @@ GRU({
     P(WR, '', ['Eli asked, “Where is Pita?”', 'Eli asked, “where is Pita?”', 'Eli asked, “Where is Pita”?'], 0, 'A capital first, and the ? inside: <b>Eli asked, “Where is Pita?”</b>'),
     W('Is it written right? Who\'s right?', sh('The bell rings at 5:15.'), ['Chaim', 'Right. The hour, a colon, the minutes.'], ['Avi', 'Wrong. It should say 15:5.'], 0, 'The hour comes first: <b>5:15</b>.', { c: ['Naftali', 'Wrong. A time needs a comma: 5,15.'] }),
     P(WR, '', ['Shmuli said, “I hear it!”', 'Shmuli said, “I hear it”!', 'Shmuli said “I hear it!”'], 0, 'A comma, and the ! inside: <b>Shmuli said, “I hear it!”</b>'),
-    So('What does it need?', BINS, [['Pita came at 6 15.', 1], ['Zeidy said, Pita rang it.', 0], ['Pita is a goat.', 2], ['Zeidy said that Pita rang it.', 2]], 'Marks: his own words. A colon: the time 6:15. Nothing: not his own words, or no one talks.'),
+    So('What does it need?', BINS, [['Pita came at 6 15.', 1], ['Zeidy said, Pita rang it.', 0], ['Pita is a donkey.', 2], ['Zeidy said that Pita rang it.', 2]], 'Marks: his own words. A colon: the time 6:15. Nothing: not his own words, or no one talks.'),
     P(WR, '', ['We eat at 7;15.', 'We eat at 715.', 'We eat at 7:15.'], 2, 'The hour, a colon, the minutes: <b>7:15</b>.')
   ],
   L3: [
@@ -87,7 +87,7 @@ GRU({
     fix: P('Fix it. Which one is right?', fixit('Abba said “We eat at 6:15.”'), ['Abba said, “We eat at 615.”', 'Abba said, “We eat at 6:15.”', '“Abba said, We eat at 6:15.”'], 1, 'Comma, marks, colon: <b>Abba said, “We eat at 6:15.”</b>', { to: 'Abba said, “We eat at 6:15.”' }) },
   mixed: [
     P('Which word is the action verb?', sh('Pita pulled the rope.'), ['Pita', 'pulled', 'rope'], 1, '<b>Pulled</b> tells what Pita did.'),
-    P('Where does the mark go? (one goat)', sh('the goats rope'), ['goat\'s', 'goats\'', 'no mark'], 0, 'One goat: <b>goat\'s</b>.'),
+    P('Where does the mark go? (one donkey)', sh('the donkeys rope'), ['donkey\'s', 'donkeys\'', 'no mark'], 0, 'One donkey: <b>donkey\'s</b>.'),
     P('Where does the comma go?', sh('Baltimore Maryland'), ['Baltimore, Maryland', 'Baltimore Mary, land', ', Baltimore Maryland'], 0, 'A comma between the city and the state: <b>Baltimore, Maryland</b>.'),
     P('Which word is the verb?', sh('The bell was loud.'), ['bell', 'loud', 'was'], 2, '<b>Was</b> tells what the bell was.')
   ],
@@ -95,7 +95,7 @@ GRU({
     P(IN, sh('Eli said, The bell is shiny.'), ['Eli said', 'The bell is shiny.', 'said, The'], 1, 'His words: <b>Eli said, “The bell is shiny.”</b>'),
     P(TM, '<p class="spsent">It is <b>eight thirty</b>.</p>', ['830', '8;30', '8:30'], 2, 'The hour, a colon, the minutes: <b>8:30</b>.'),
     P(WR, '', ['Zeidy asked “Is Pita in the barn?”', 'Zeidy asked, “Is Pita in the barn?”', 'Zeidy asked, “is Pita in the barn?”'], 1, 'A comma after asked, and a capital: <b>Zeidy asked, “Is Pita in the barn?”</b>'),
-    T('Abba said, Pita is a good goat.', ['Pita', 'is', 'a', 'good', 'goat'], 'Tap the words Abba said.', 'His words: <b>Abba said, “Pita is a good goat.”</b>'),
+    T('Abba said, Pita is a good donkey.', ['Pita', 'is', 'a', 'good', 'donkey'], 'Tap the words Abba said.', 'His words: <b>Abba said, “Pita is a good donkey.”</b>'),
     So('What does it need?', BINS, [['Eli said, I like the bell.', 0], ['Come at 2 45.', 1], ['The bell is on a post.', 2]], 'Marks: his own words. A colon: the time 2:45. Nothing: no one talks.'),
     W('Which one is right? Who\'s right?', '', ['Avi', 'Shmuli said, “I can ring it”. The period goes last.'], ['Dovid', 'Shmuli said “I can ring it.” No comma is needed.'], 2, 'A comma after said, and the period inside: <b>Shmuli said, “I can ring it.”</b>', { c: ['Chaim', 'Shmuli said, “I can ring it.” Comma, then marks.'] }),
     P('Which one says ten fifteen?', '', ['10:15', '1:015', '15:10'], 0, 'Ten is the hour. Fifteen is the minutes: <b>10:15</b>.'),
