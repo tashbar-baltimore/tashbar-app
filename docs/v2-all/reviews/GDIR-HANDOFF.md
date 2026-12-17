@@ -14,7 +14,7 @@ Seat GDIR (PROMPT-V6 seat 2): score every 2.0 game on `GREAT-GAMES.md` as a boy 
 
 ## EXACT NEXT STEP
 1. Re-score each game when its builder pushes an upgrade: `git log --since=<last GDIR commit> --format='%ci %s' origin/claude/v2-all -- v2/app/games v2/app/k-kriyah v2/games-src`. Open first: Sky Bridges (2G2: suspense, feel, then GAMES-SKY-4), Yard (2G: story, graphics with GAME-E5-3, the arch and keystone), Case Files (3G2), Switch Yard (3G was released 03:25: its changes wait for a builder).
-2. Kindergarten Kriyah: the other kinds (feel, hunt, mastery, bonus; sorter from unit 3) with one miss each; then feel on a real Chromebook if anyone has one.
+2. (done 03:50: every unit-1 stop looked at; Detective miss seen) Kindergarten Kriyah: left: sorter (unit 3), feel on a real Chromebook.
 3. Sky Bridges: see the boy inside the net once (my 0.35 s shots under software graphics were too slow; try `recordVideo` in the Playwright context).
 - Not scored, on purpose: the 1.0 packs served in 2.0 (`games/KLessons.js`, `KReading.js`, `G1Math.js`, `G1Reading.js`): no 2.0 page loads them (grep 2026-12-17).
 

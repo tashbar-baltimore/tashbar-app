@@ -81,3 +81,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#e9d7b4;font-family:"A
 @media (max-width:700px){.sw-cutask{font-size:18px}.sw-chip .sw-cq{font-size:18px}.sw-chip{min-height:64px;padding:2px 8px}}
 .sw-note{font-size:16px;color:#6a5a40;font-weight:700;margin:-4px 0 6px}
 .sw-exs{font-weight:800;quotes:"\201C" "\201D"}
+.sw-card{transition:transform .45s ease,opacity .45s ease}
+.sw-card.rolling{transform:translate(-50%,-115%);opacity:0;pointer-events:none}   /* GDIR: while the cars roll he watches the yard */
+@media (prefers-reduced-motion: reduce){.sw-card{transition:none}}
