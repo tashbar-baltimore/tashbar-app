@@ -11,7 +11,7 @@
 const REC = {};
 const HEB = /[\u0590-\u05FF]/;
 const NEK = ['Kometz','Pasach','Chirik','Segol','Tzeirei','Cholam','Kubutz','Shuruk','Sheva','Chataf','Dagesh','Nekudah','Nekudos','Alef-Beis','Aleph-Beis'];
-let names = null, child = '', last = '', lastHeb = false, voice = null, cur = null;
+let names = null, child = '', last = '', lastHeb = false, lbl = '', lblT = 0, voice = null, cur = null;
 const muted = () => root.KriahGame && root.KriahGame.Sound && root.KriahGame.Sound.muted;
 const syn = () => root.speechSynthesis && root.SpeechSynthesisUtterance ? root.speechSynthesis : null;
 const norm = t => String(t||'').replace(/\s+/g,' ').trim();
@@ -38,6 +38,10 @@ const Say = {
     const id = idOf(t); if(id){ try { cur = new Audio('sfx/kk-say-'+id+'.mp3'); cur.play().catch(()=>{}); return 'rec'; } catch(e){} }
     const s = syn(), m = heb ? null : machineOk(t); if(!s || !m) return '';
     try { const u = new SpeechSynthesisUtterance(m); if(voice) u.voice = voice; u.lang = (voice && voice.lang) || 'en-US'; u.rate = .92; u.pitch = .95; s.speak(u); return 'machine'; } catch(e){ return ''; } },
+  /* a place's name, said when he points at it (a door, a game): does not replace the General's last line */
+  label(t){ t = norm(t); const now = Date.now(); if(!t || (t === lbl && now - lblT < 1500)) return ''; lbl = t; lblT = now;
+    if(muted()) return ''; const s = syn(), m = machineOk(t); if(!s || !m) return '';
+    try { s.cancel(); const u = new SpeechSynthesisUtterance(m); if(voice) u.voice = voice; u.lang = (voice && voice.lang) || 'en-US'; u.rate = .95; s.speak(u); return 'machine'; } catch(e){ return ''; } },
   again(){ return last ? this.speak(last, lastHeb) : ''; },
   last(){ return last; },
   machineOk };

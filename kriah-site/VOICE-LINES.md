@@ -59,5 +59,21 @@ Record the words exactly. A line written with `{...}` is recorded in parts (the 
 - "Listen: {sound}!", "Quiet letter! Just: {sound}!", the look-alike lines, and "{letter}: yours for good!" / "read it to light it!" / "coming soon!" in the rooms.
 - The lesson titles with letter names ("Meet Alef, Beis and Kometz").
 
+### Lines made from his own record (`heart.js`); record the fixed parts, the parts in braces are filled in
+| id | Words |
+|---|---|
+| back-long | Welcome back! Your lights stayed on. |
+| back | Welcome back! |
+| tricky | {letter} was tricky. Today you'll get it! (waits for the rebbe's letter names) |
+| growth | Last week: {number} {letters / nekudos}. Today: {number}! (record "Last week", "Today", the numbers 1 to 60, "letters", "nekudos") |
+| rank-1 | {name} is now {rank}! (record each rank name; his name is never said by the machine) |
+| rank-2 | Make way! {name} is {rank}! |
+| rank-3 | The kingdom cheers: {name} is {rank}! |
+| secret | Look! A secret door, just for you! |
+| breathe | Breathe in. Breathe out. |
+
+### Names of places (said when he points at them, `KKSay.label`)
+Today's lesson! · Warm-up Garden · Library · Treasury · Map · For grown-ups · Add a reader · Catch the letter · Build the word · Which picture? · Listening game · One-minute race · Back to the courtyard
+
 ### Still to list (next step of VOICE)
-The lines in `heart.js` (welcome back, the guide remembers, rank lines, secret places, praise), `room.js` and the garden games' directions. Each gets an id here and its shortest warm form.
+`room.js` lines and each garden game's own directions (with its 3-second demonstration).

@@ -255,7 +255,7 @@ async function court3(o, K){
     after(back ? 1900 : 500, () => { if(W3!==W || !host) return; if(W.welcome) W.welcome(); G.pose(3); Y.hop(); snd('jewel');
       for(let k=0;k<3;k++) after(k*300, () => run.burst(innerWidth*(.3+.4*Math.random()), innerHeight*(.2+.25*Math.random()), 40, ['#ffd34d','#fff6c8','#ffffff'], 380, 1.3, 90));
       after(2600, () => { if(W3===W) G.pose(1); }); }); }
-  host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { const d=b.dataset.door; if(host.dataset.going) return;
+  host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; tap(b, () => { const d=b.dataset.door; if(host.dataset.going) return;
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
     host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=layer.querySelector(`.kkdoor[data-door="${d}"]`);
     if(door){ const [x,y]=center(door); run.burst(x,y,60,['#ffd34d','#fff6c8','#fff'],380,1.2); door.classList.add('chosen'); }
@@ -285,7 +285,7 @@ async function courtyard(o){
   else if(o.won) after(600, () => { if(!host || run!==R) return; G.pose(3); Y.hop(); snd('jewel');   // a lesson done: the General cheers, as in 3D (WORLD-PLAN 1.5)
     for(let k=0;k<3;k++) after(k*300, () => R.burst(innerWidth*(.3+.4*Math.random()), innerHeight*(.2+.25*Math.random()), 40, ['#ffd34d','#fff6c8','#ffffff'], 380, 1.3, 90));
     after(2600, () => { if(run===R) G.pose(1); }); });
-  host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { const d=b.dataset.door; if(host.dataset.going) return;
+  host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; tap(b, () => { const d=b.dataset.door; if(host.dataset.going) return;
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
     host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=sc.querySelector(`.kkdoor[data-door="${d}"]`), [l,t,w,h]=DOORS[d];
     if(door){ const [x,y]=center(door); R.burst(x,y,60,['#ffd34d','#fff6c8','#fff'],380,1.2); door.classList.add('chosen'); }
@@ -306,7 +306,7 @@ async function garden(o){
   buddy(front, 'jump', 'garden');
   front.insertAdjacentHTML('beforeend', `<nav class="kkdock always" aria-label="Games">${[['catch','Catch the letter'],['build','Build the word'],['pegs','Which picture?'],['listen','Listening game'],['race','One-minute race'],['court','Back to the courtyard']].map(([g,t],i)=>
     `<button class="kkplaque ${g==='court'?'quiet':''}" style="--i:${i}" data-g="${g}"><span>${t}</span></button>`).join('')}</nav>`);
-  front.querySelectorAll('[data-g]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { if(host.dataset.going) return; host.dataset.going='1'; snd('choose');
+  front.querySelectorAll('[data-g]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; tap(b, () => { if(host.dataset.going) return; host.dataset.going='1'; snd('choose');
     const v=document.createElement('i'); v.className='kkveil white'; host.appendChild(v); after(380, () => { close(); o.onGo(b.dataset.g); }); }); });
 }
 
@@ -319,8 +319,10 @@ async function welcome(o){
   buddy(front, 'wave');
   front.insertAdjacentHTML('beforeend', `<nav class="kkdock always kkfirst" aria-label="Come in"><button class="kkplaque first main" data-kk="signin"><span>Sign in</span><small>I have an account</small></button>
     <button class="kkplaque quiet small" data-kk="join"><span>New here? Bring a reader</span></button></nav>`);
-  front.querySelectorAll('[data-kk]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { snd('tap'); close(); (b.dataset.kk==='join'?o.join:o.signin)(); }); });
+  front.querySelectorAll('[data-kk]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; tap(b, () => { snd('tap'); close(); (b.dataset.kk==='join'?o.join:o.signin)(); }); });
 }
+/* pointing at a place says its name (WORLD-PLAN section 8); today's door says what it is, not the lesson's letter names */
+const hoverSay = b => { if(!root.KKSay) return; const d = b.dataset || {}; const t = d.door==='read' ? "Today's lesson!" : d.door==='grownups' || d.kk==='grownups' ? 'For grown-ups' : d.kk==='add' ? 'Add a reader' : (b.querySelector('span') || b).textContent; KKSay.label(t); };
 /* a non-reader finds himself by his own shield (WORLD-PLAN section 8): the shield he chose, on his button */
 const shieldOf = k => { const H=root.KriahHeart, x = H && k && H.SHIELDS.find(s => s[0]===k); return x ? H.shieldArt(x, 'onplaque', 64).replace('style="', `style="background-image:url('${A('kk-shields')}');`) : ''; };
 async function readers(o){
@@ -332,7 +334,7 @@ async function readers(o){
   front.insertAdjacentHTML('beforeend', `<div class="kktop"><span class="grow"></span><button class="kkglass" data-kk="grownups">For grown-ups</button></div>
     <nav class="kkdock always kkfirst" aria-label="Readers">${o.boys.map((b,i)=>`<button class="kkplaque ${i?'':'first main'}" style="--i:${i}" data-boy="${esc(b.id)}">${shieldOf(b.shield)}<span>${esc(b.name)}</span>${b.rank||b.land?`<small>${esc([b.rank, b.land].filter(Boolean).join(' · '))}</small>`:''}</button>`).join('')}
     <button class="kkplaque quiet small" style="--i:${o.boys.length}" data-kk="add"><span>Add a reader</span></button></nav>`);
-  host.querySelectorAll('[data-boy],[data-kk="add"],[data-kk="grownups"]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { if(host.dataset.going) return;
+  host.querySelectorAll('[data-boy],[data-kk="add"],[data-kk="grownups"]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; tap(b, () => { if(host.dataset.going) return;
     if(!b.dataset.boy){ snd('tap'); close(); return (b.dataset.kk==='add'?o.add:o.grownups)(); }
     host.dataset.going='1'; snd('choose'); const [x,y]=center(b); R.burst(x,y,30,['#ffd34d','#fff'],260,.9); b.classList.add('chosen'); o.pick(b.dataset.boy); }); });
 }
