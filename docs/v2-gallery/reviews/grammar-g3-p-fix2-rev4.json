@@ -1,0 +1,8 @@
+{"batch": "GRAM-G3-P-FIX2", "reviewer": "REV4 (session_01AAtYykVoTtPGdMA7W8bENQ); built none of Level 3", "date": "2026-12-17", "kind": "re-review", "supersedes": ["grammar-g3-p-fix-3l4.json"],
+ "how": "Read the 3L4 point against g3-51.js; two-right test on every build in g3-51 again (every tile, decoy included, every order; tiles shown small when it.low); G2ONLY grammar/g3-51 at 1366 and 390 with misses: 2 OK, 0 FAIL.",
+ "lessons": {"grammar/g3-51": {"verdict": "Needs work",
+  "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 1, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4},
+  "wrong_answers": ["Oops fix (line 86): 'Then he taped them on.' The build is low (tiles shown small), so 'then' and 'he' look alike. 'He then taped them on.' is built from them, is right English, fixes the pronoun as asked, and is marked wrong. No alt for it."],
+  "notes": ["Fixed as asked: together item 4 now accepts 'They held up the robot.' (alt).",
+   "Fix: add to alt: 'Then he taped them on.': ['He then taped them on.', 'He taped them on then.'] (the second is plain spoken English too).",
+   "Every other build has one right order or only a different-meaning order ('The button pressed him.', 'Hop fed us.', 'It held Rabbi Gold.'): fine."]}}}

@@ -34,6 +34,11 @@
     RB: [['Multiply or divide the numbers.', 'Two negatives make a positive. Dividing by 1/2 is times 2.'], ['Example: (\u22120.5) \u00d7 (\u22128) = 4.', 'Example: (\u22123) \u00f7 (\u22121/2) = 3 \u00d7 2 = 6.']],
     S8: [['Times everything in the brackets.', 'Put like terms together: x with x, numbers with numbers.'], ['Example: 2(x + 5) = 2x + 10.', 'Example: 3x + 4x = 7x.']],
     E8: [['Undo the plus or minus first, on both sides.', 'Then undo the times or divide.'], ['Example: 2x + 1 = 9. Take 1: 2x = 8. Divide by 2: x = 4.', 'Example: x \u00f7 2 + 1 = 6. Take 1: x \u00f7 2 = 5. Times 2: x = 10.']],
+    NS: [['Below zero is negative. Write each number with its sign.', 'Up or warmer: add. Down or colder: take away. Taking away a negative is adding.'], ['Example: \u22122\u00b0 at night, 6\u00b0 at noon. 6 \u2212 (\u22122) = 6 + 2 = 8.', 'Example: a diver at \u221210 m comes up 3 m: \u221210 + 3 = \u22127.']],
+    IQ: [['x on both sides: take the smaller x from both sides first.', 'Then undo the plus or minus, then the times. For > or <, find the edge, then the next whole number past it.'], ['Example: 4x + 1 = 2x + 9. Take 2x: 2x + 1 = 9. Take 1: 2x = 8. x = 4.', 'Example: x + 2 > 5. Take 2: x > 3. The smallest whole x is 4.']],
+    PR: [['Find the rate for one: divide.', 'A proportion: find what the first number was times by, and times the other by the same.'], ['Example: 4 pens cost $12. One costs 12 \u00f7 4 = $3.', 'Example: 2 : 3 = 10 : ?. 2 \u00d7 5 = 10, so 3 \u00d7 5 = 15.']],
+    SC: [['The scale says what 1 unit on the drawing stands for.', 'Drawing to real: times by the scale. Real to drawing: divide.'], ['Example: 1 cm = 2 km. 6 cm = 6 \u00d7 2 = 12 km.', 'Example: 1 cm = 3 m. A 15 m wall: 15 \u00f7 3 = 5 cm.']],
+    PC: [['Percent means out of 100: 30% = 0.30.', 'Percent of change: the change divided by the old price.'], ['Example: 30% of 20 = 0.30 \u00d7 20 = 6.', 'Example: $20 to $22. The change is 2. 2 \u00f7 20 = 0.10 = 10%.']],
     Q7: [['Do the opposite to both sides.', 'Check: put your answer back in.'], ['Example: x + 3 = 10. Take 3 from both sides: x = 7.', 'Example: 2x = 18. Divide both sides by 2: x = 9.']] };
   function steps(it) {
     if (it.op === 'ex') return (EXS[it.lv] || [['Work it out one step at a time.', 'Check your answer.']])[0];
