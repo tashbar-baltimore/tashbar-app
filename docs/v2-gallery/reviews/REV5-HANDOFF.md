@@ -32,3 +32,8 @@ Session: session_011aBuQqi8SFUjsbP7zi7SZR, took REV5 2026-12-16 20:45 UTC. Built
 ## 2026-12-16 late check
 - Queue: only MATH-G8-FIX2 open (REV5 fixed fact1, so another reviewer takes it). g4-6 now passes the audit; g3-14 still fails MISTAKES 47 ("yes, just after the joining word" never right) — 3L2 is active and its HANDOFF line 71 already names the fix.
 - Exact next step for whoever sits REV5: fetch, look at the LANES review queue for a row with an empty reviewer or a RE-REVIEW ask (never MATH-G8-FIX2 for this session), review it as in section 4.
+
+## 2026-12-17 (session_019CjfB6guMhk3BUEHtjEAQG took REV5 at 03:40; it built grammar g4-1..30 as 3L3, so it never reviews those)
+- Done: WS-G2-A-WHO Pass (g2-words-a-who-rev5.json), SW-7-FIX Pass (switch-yard-sw7-fix-rev5.json), GRAM-G2-D-FIX Pass (grammar-g2-d-fix-rev5.json, supersedes 2G2's; audit 294 -> 295 of 302).
+- Switch Yard: the whole `v2/tests/switch-yard.js` runs over 10 minutes; `NOBROWSER=1` checks the bank in seconds; for a small re-review, a scratch copy with only the changed lines in the 390 list does.
+- Exact next step: fetch, review any LANES row with an empty reviewer or a RE-REVIEW ask (not g4-1..30 work).
