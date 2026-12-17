@@ -377,7 +377,7 @@ export function draw(dt, rdt) {
   lampDraw(); nightApply(R.night || 0, P.x, P.y, P.z); if (R.night > 0.001) { const lp = new THREE.Vector3(P.x, P.y + 1.0, P.z).project(camera); finalPass.uniforms.uLamp.value.set(lp.x * 0.5 + 0.5, lp.y * 0.5 + 0.5); }
   sun.target.position.set(P.x, P.y, P.z - 18); sun.position.copy(sun.target.position).addScaledVector(T.lightDir, 80);
   const sc = sunScreen(), u = finalPass.uniforms; u.uSun.value.set(sc.x * 0.5 + 0.5, sc.y * 0.5 + 0.5, sc.z < 1 ? 1 - R.dip * 0.9 : 0); u.uTime.value = t;
-  u.uStorm.value = R.mode === 'run' ? smooth(0.1, 0.9, R.storm) * (port ? 0.45 : 0.75) : 0;   /* lighter: the path and doors stay clear, most of all on a phone */ u.uGold.value = R.gold * 0.3; u.uDark.value = Math.max(R.dark, (R.fade || 0) * 0.95); u.uFocus.value = port ? 0.36 : 0.40;
+  u.uStorm.value = R.mode === 'run' ? smooth(0.1, 0.9, R.storm) * (port ? 0.45 : 0.75) : 0; u.uHaze.value = R.mode === 'run' && !R.reduce ? smooth(0.05, 0.95, R.storm) : 0;   /* lighter: the path and doors stay clear, most of all on a phone */ u.uGold.value = R.gold * 0.3; u.uDark.value = Math.max(R.dark, (R.fade || 0) * 0.95); u.uFocus.value = port ? 0.36 : 0.40;
   bloom.strength = 0.55 + R.gold * 0.8 + (R.mode === 'end' ? 0.3 : 0);
 }
 export { laneOf, input };
