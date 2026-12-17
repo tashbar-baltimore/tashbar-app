@@ -858,7 +858,8 @@ function treasureTiles(){
   if(C) C.SEQ.forEach((x,i)=>{ if(i<at) (x.n||[]).forEach(t=>passed.add(/^[a-z]/.test(t)?'N:'+t:'L:'+t)); });
   const T=Game.treasure(K), J=K.S.jewels||{}, solid=id=>Game.SOLID.includes(K.status(id))||J[id]||passed.has(id), have=T.all.filter(i=>solid(i.id)).length;
   const F=((K.S.heart||{}).found||[]).map(f=>C&&C.WORDS.find(w=>w.show===f.show)).filter(Boolean);   // HEART: the treasure words from his chests
-  return (F.length?`<h3 style="margin-top:0">From your treasure chests</h3><div class="tiles jewels words chestwords">${F.map(w=>`<span class="tile jw"><b><bdi dir="rtl" lang="he">${esc(w.show)}</bdi></b><small>${esc(w.mean)}</small></span>`).join('')}</div>`:'') + courseJewels() + `<p>Every letter you learn is a crown jewel. ${have} of ${T.all.length} shine!</p>
+  const HT=window.KriahHeart, sh=HT&&HT.shield(K.S), shTop=HT?`<div class="myshield"><button class="plain" data-go="shield" aria-label="${sh?'Your shield. Tap to change it':'Choose your shield'}">${HT.shieldArt(sh, sh?'':'blank')}</button><b>${sh?'Your shield':'Choose your shield!'}</b></div>`:'';   // HEART: his own shield
+  return shTop + (F.length?`<h3 style="margin-top:0">From your treasure chests</h3><div class="tiles jewels words chestwords">${F.map(w=>`<span class="tile jw"><b><bdi dir="rtl" lang="he">${esc(w.show)}</bdi></b><small>${esc(w.mean)}</small></span>`).join('')}</div>`:'') + courseJewels() + `<p>Every letter you learn is a crown jewel. ${have} of ${T.all.length} shine!</p>
    <div class="tiles jewels">${T.all.map(i=>`<button class="tile ${solid(i.id)?'jw':''}" data-peg="${esc(i.id)}" title="${esc(i.say)}"><b>${esc(i.show)}</b><small>${solid(i.id)?'&#9670;':'&nbsp;'}</small></button>`).join('')}</div>`
 ; }
 /* his course in numbers (the Trophy Hall): castles and lessons won, real words he read right twice, the days he won a lesson */
@@ -877,11 +878,12 @@ function keepClip(it, mark){
     .catch(e=>console.warn('recording not saved', e)); }
 
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if(!g) return; const v = g.dataset.go;
-  if(!['sound','calm','today','check','race','catch','build','pegs'].includes(v)) Stage.off();
+  if(!['sound','calm','shield','today','check','race','catch','build','pegs'].includes(v)) Stage.off();
   if(v==='grownups') return grownups();
   if(v==='treasure') return room(ROOMS[0]);
   if(v==='palace') return palace();
   if(v==='sound'){ const m=Game.Sound.toggle(); g.textContent = m?'Sound: off':'Sound: on'; return; }
+  if(v==='shield' && window.KriahHeart){ KriahHeart.chooser(K.S, {art:'art/kk-shields.webp', picked:()=>{ save(true); Game.Sound.play('sfx-chest', .6); room(ROOMS.find(x=>x.id==='treasury')); }}); return; }   // HEART: he chooses his shield
   if(v==='calm' && window.KriahHeart){ const on=!KriahHeart.calm(K.S); KriahHeart.setCalm(K.S, on); save(true); g.textContent = on?'Slow and big: on':'Slow and big: off'; return; }   // HEART: one tap for the grown-up
 
   if(v==='boys'){ Voice.off(); if(RUN&&RUN.stop) RUN.stop(); RUN=null; save(true); boysPage().catch(fail); }

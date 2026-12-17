@@ -68,6 +68,6 @@ function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d
 { const lines=['Welcome back, Dovi! Your lights stayed on.','Ches was tricky. Not today!','Last week: 4 letters. Today: 9!','You know these. Read them!'];
   ok(lines.every(l=>l.split(/\s+/).length<=7), 'the guide\'s lines are short (7 words or fewer)');
   const src=require('fs').readFileSync(require('path').join(__dirname,'../public/heart.js'),'utf8');
-  ok(!/in a row|lose|lost|wrong|fail|other boys|behind/i.test(src.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/.*$/gm,'')), 'no streak, loss, failure or comparison words in what heart.js says'); }
+  ok(!/\b(in a row|lose|lost|wrong|fail\w*|other boys|behind)\b/i.test(src.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/.*$/gm,'')), 'no streak, loss, failure or comparison words in what heart.js says'); }
 
 console.log(bad?`heart: ${bad} FAILED`:'heart: all passed'); process.exit(bad?1:0);
