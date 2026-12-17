@@ -786,6 +786,7 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
 are until then; please check with SPINE. (2) For the rebbe, add: a Pasach closed by a Yud is now written "ai" for the grown-up
 (vai-hee, vai-yo-mer, v'kai-yawm; "ay" stays the Tzeirei sound); the doubling dot is written doubled in the course lists
 (hash-shaw-ma-yim) but not in brain.js's pesukim or some library lines (one way, his choice).
+<<<<<<< HEAD
 
 ## ROOMS-ART seat (the rooms' pictures, WORLD-PLAN section 3), session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17
 For: the rooms a boy reads in, lit skill by skill (one course, Alef to chumash, nothing random).
@@ -795,3 +796,9 @@ For: the rooms a boy reads in, lit skill by skill (one course, Alef to chumash, 
 - NEXT: (1) `tools/room-spots.js`: read each `kk-room-*-spots.png`, find the red dots, write `public/rooms.json` ({land: {spots:[[x%,y%]...], stand:[...]}}) for ROOMS-STAGE; (2) a green-screen (#00FF00, magenta for tower2's door) to transparent step for arrivals that are not transparent; (3) teach `tools/site-art.js` to copy `kk-room-*`, `kk-door-*`, `kk-icon-*`.
 - Then: look in the Drive "Tashbar Art Inbox" and issue #1489 every few hours; check each arrival against its order and the picture rules (no letters, no crosses, no five-pointed stars, no people in rooms); bring in with catalog rows (`node tools/art-catalog.js`).
 - Waits on: the image account's pictures (ROOMS-1 Fortress room first).
+=======
+REVIEW later: (1) is settled: SPINE's Chumash Hall (055d8cf) is in. REVIEW read it: course.js PESUKIM = brain.js PASUK mark for mark
+(all 11), every sound matches the reader, the two meet rules (maqaf; a soft ב כ פ ת can start a word) are true; lessons 62-66
+played at 390, 3 stars, meet and check cards look right; check-items, spine, sim (sweep) pass at 67 lessons. The "I do" of a
+chumash lesson models only its first pasuk (the others are read together in parts first): fine, noted for LESSONS.
+>>>>>>> f4bd214eaf6f5a478574e154703ec8a11ae91522
