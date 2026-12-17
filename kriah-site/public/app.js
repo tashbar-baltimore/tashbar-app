@@ -3,6 +3,7 @@
 (function(){
 "use strict";
 const {Brain, STEPS, STEP, HOLES, N, twinsOf, ntwinsOf, key} = window.KriahBrain;
+const LINEY = ['phrase','line','pasuk'];   // read as a whole line: shown in the line size, marked by mistakes
 const Store = window.KriahStore, Voice = window.KriahVoice, Game = window.KriahGame, Stage = window.KriahStage;
 const today = () => { const d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5); };
 let who = '', BID = null, K = null, saveT = null, BOY = null;
@@ -111,11 +112,11 @@ function show(){
  if(step.teach && (step.teach.both||[step.id]).some(id=>pegFor(K.ITEM[id]))){ return teachPeg(step, pct, sec); }
  if(step.teach){ const both=(step.teach.both||[step.id]).map(id=>K.ITEM[id]);
   app.innerHTML=`<section class="panel teach flash"><div class="bar"><i style="width:${pct}%"></i></div><div class="top"><span>${esc(sec)}</span><span>Teach first (not scored)</span></div>
-   <div class="big ${both.length>2||STEP[both[0].step].mean||!['let','nek','beat'].includes(both[0].step)?'word':''} ${both[0].step==='line'||both[0].step==='phrase'?'line':''}">${both.map(i=>esc(i.show)).join('&nbsp;&nbsp;&nbsp;')}</div>
+   <div class="big ${both.length>2||STEP[both[0].step].mean||!['let','nek','beat'].includes(both[0].step)?'word':''} ${LINEY.includes(both[0].step)?'line':''}">${both.map(i=>esc(i.show)).join('&nbsp;&nbsp;&nbsp;')}</div>
    <p class="should">${both.map(i=>'<b dir="rtl">'+esc(i.show)+'</b> = '+esc(i.say)).join(' &nbsp;·&nbsp; ')}</p>
    <p class="say">${esc(step.teach.cue||'')}</p><div class="row" style="justify-content:center"><button class="gold" id="tdone">Done, go on</button></div></section>`;
   Voice.cancel(); document.getElementById('tdone').onclick=()=>{ step.teach=null; show(); }; return; }
- const sp=STEP[it.step], isMean=!!sp.mean, isLine=it.step==='line', isWord=!['let','nek','beat','ear'].includes(it.step), isEar=it.step==='ear';
+ const sp=STEP[it.step], isMean=!!sp.mean, isLine=it.step==='line'||it.step==='pasuk', isWord=!['let','nek','beat','ear'].includes(it.step), isEar=it.step==='ear';
  // what went wrong, in plain words, with an example from this very item
  const pairs = xs => [...new Map(xs.map(([a,b])=>[[a,b].sort().join('|'),a+' / '+b])).values()].slice(0,2).join(', ');
  const tw = it.parts ? pairs(it.parts.flatMap(p=>twinsOf(p).map(x=>[p,x.o]))) : '';
@@ -183,7 +184,7 @@ function fixIt(it, code, done){
   else if(it.step==='beat' && !(window.KriahBrain.L[it.parts[0]]||{}).v){ const b=peg(it.neks[0]);   // a quiet letter (אָ, עִ): only its nekudah is said
     kid=(b?`<div class="pegcard solo"><div class="pegpic">${b.svg}</div><p class="pegline">${heb(b.line)}</p></div>`:'')+`<div class="big word fixword">${esc(it.show)}</div>`;
     steps=[`This letter is quiet. Only the nekudah is said: "${esc(it.say)}".`, `Say it together.`, `He reads it alone.`]; }
-  else { const beats=String(it.say||'').split(/[-\s]+/).filter(Boolean), line=it.step==='line'||it.step==='phrase', mean=!!STEP[it.step].mean;
+  else { const beats=String(it.say||'').split(/[-\s]+/).filter(Boolean), line=LINEY.includes(it.step), mean=!!STEP[it.step].mean;
     // a word: the memory picture of a letter or nekudah in it that is not solid yet (at most 2), above the word
     const weak = mean||line ? [] : [...new Set(it.parts)].filter(c=>peg(c)&&['NEW','LEARNING'].includes(K.status('L:'+c))).concat([...new Set(it.neks)].filter(k=>peg(k)&&K.ITEM['N:'+k]&&['NEW','LEARNING'].includes(K.status('N:'+k)))).slice(0,2).map(peg);
     kid=(weak.length?`<div class="pegrow">${weak.map(p=>`<div class="pegcard mini"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`).join('')}</div>`:'')+`<div class="big ${line?'line':'word'} fixword">${esc(it.show)}</div>`;
@@ -204,18 +205,21 @@ function fixIt(it, code, done){
 function next(){ if(RUN && RUN.n%8===0 && RUN.i<RUN.q.length){ const b=Stage.breakTime(RUN.n/8, ()=>{ if(RUN) show(); }); RUN.stop=b.stop; return; } show(); }
 /* Catch the letter: solo, because it trains telling two look-alikes apart by their shape; nobody needs to hear him.
    It takes the pair he mixes up most (letters or nekudos, from his practice), else a pair of letters he has met. It is not counted as reading. */
-function catchPair(){
+function catchPair(round){
   const cnt={}; Object.values(K.S.items||{}).forEach(s=>(s.h||[]).forEach(x=>{ if(x.code&&/^N?TWIN:/.test(x.code)) cnt[x.code]=(cnt[x.code]||0)+1; }));
-  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
-  if(top && top[0].startsWith('NTWIN:')){ const [a,b]=top[0].slice(6).split('|'), tw=ntwinsOf(a).find(x=>x.o===b);   // a nekudah pair: shown under a plain Mem (מָ, מַ)
-    if(N[a]&&N[b]) return {pair:[a,b].map(k=>k==='shuruk'?'מוּ':'מ'+N[k].m), cue:tw?tw.cue:''}; }
-  let pr=top&&top[0].startsWith('TWIN:')?top[0].slice(5).split('|'):null;
+  // his top 3 mix-ups take turns, two rounds each (each look-alike once as the one to catch)
+  const tops=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(e=>e[0]).filter(c=>{ const [a,b]=c.replace(/^N?TWIN:/,'').split('|');
+    return c.startsWith('NTWIN:') ? N[a]&&N[b] : twinsOf(a).some(x=>x.o===b); }).slice(0,3);
+  const top=tops.length ? tops[Math.floor((round||0)/2)%tops.length] : null;
+  if(top && top.startsWith('NTWIN:')){ const [a,b]=top.slice(6).split('|'), tw=ntwinsOf(a).find(x=>x.o===b);   // a nekudah pair: shown under a plain Mem (מָ, מַ)
+    return {pair:[a,b].map(k=>k==='shuruk'?'מוּ':'מ'+N[k].m), cue:tw?tw.cue:''}; }
+  let pr=top?top.slice(5).split('|'):null;
   if(!pr){ const met=K.BANK.filter(i=>i.step==='let'&&K.S.items[i.id]&&K.S.items[i.id].h.length).map(i=>i.show);
     for(const c of met){ const o=twinsOf(c).find(x=>met.includes(x.o)); if(o){ pr=[c,o.o]; break; } } }
   pr=pr||['ב','כ']; const tw=twinsOf(pr[0]).find(x=>x.o===pr[1]);
   return {pair:pr, cue:tw?tw.cue:''}; }
 function catchPage(){
-  const P=catchPair(), round=(K.S.catches||[]).length, pair=round%2?[P.pair[1],P.pair[0]]:P.pair;
+  const round=(K.S.catches||[]).length, P=catchPair(round), pair=round%2?[P.pair[1],P.pair[0]]:P.pair;
   const g=Stage.catchGame(app, pair, P.cue, r=>{
     const day=today(), best=Math.max(0,...(K.S.catches||[]).filter(c=>c.pair===pair.join('|')).map(c=>c.hit)), nb=r.hit>best;
     K.S.catches=(K.S.catches||[]).concat([{day,pair:pair.join('|'),hit:r.hit,miss:r.miss,lost:r.lost}]).slice(-40); save();
@@ -332,7 +336,7 @@ function race(){
  let i=0,right=0,left=60,t0=performance.now(),tick; const day=today(); Stage.on(); Stage.setCount(0);
  const draw=()=>{ const it=K.ITEM[ids[i%ids.length]];
   app.innerHTML=`<section class="panel run"><div class="hud"><div class="top"><span>One-minute race</span><span>${right} right</span></div><div class="timer">${left}</div></div>
-   <div class="kid"><div class="big ${it.step==='line'||it.step==='phrase'?'line':['let','nek','beat'].includes(it.step)?'':'word'}">${esc(it.show)}</div></div>
+   <div class="kid"><div class="big ${LINEY.includes(it.step)?'line':['let','nek','beat'].includes(it.step)?'':'word'}">${esc(it.show)}</div></div>
    <div class="adult"><p class="should">He should say: <b>${esc(it.say)}</b></p><div class="answers"><button class="ok" id="r1">Right</button><button class="no" id="r0">Wrong</button></div></div></section>`;
   Stage.enter(app.querySelector('.kid .big'), false);
   t0=performance.now(); document.getElementById('r1').onclick=()=>go(true,it); document.getElementById('r0').onclick=()=>go(false,it); };
