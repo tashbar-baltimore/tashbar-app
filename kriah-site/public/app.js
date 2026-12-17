@@ -60,7 +60,10 @@ function setSaved(ok, e){ const el=document.getElementById('saved'); if(el) el.t
 addEventListener('pagehide', ()=>{ if(saveT){ clearTimeout(saveT); save(true); } });
 async function openBoy(b){ who = b.name; if(window.KKSay) KKSay.name(b.name); BID = b.id; BOY = b; if(!Gate) app.innerHTML = '<section class="panel"><p>Opening...</p></section>';
   const [S] = await Promise.all([Store.getState(b.id), Voice.supported() ? Voice.enable() : null]);   // the microphone: his voice lights the gate (nothing is saved by it)
-  K = Brain(S); front(); }
+  K = Brain(S); fromOld(); front(); }
+/* a boy who practiced on the site before the course (live until the one system): no course record, but an old one. He is not sent back to Alef:
+   his golden door and the grown-up's gold button open placement ("Find his place") until it ends (REVIEW, tonight's goal 4: nothing live is lost). */
+function fromOld(){ const S=K.S; if(!S.course && !S.fromOld && (S.checkupDone || (S.sessions||0)>0 || Object.keys(S.items||{}).length)){ S.fromOld=1; save(true); } }
 /* ---- the front door (gate.js): every day starts at the Royal Gate, then the courtyard ---- */
 const Gate = window.KriahGate;
 function front(){ if(window.KriahHeart) KriahHeart.apply(K.S); if(!Gate) return home(); const w=K.S.withToday;
@@ -76,8 +79,8 @@ function court(won){ if(!Gate) return home(); app.innerHTML=''; const w=K.S.with
   const nk = (L.n||[]).find(t => CL.NEK[t] || t==='cholamvav'), mk = nk ? (nk==='shuruk' ? 'וּ' : nk==='cholamvav' ? 'וֹ' : CL.NEK[nk][0]) : '', lt = (L.n||[]).filter(t => CL.NAME[t]);
   const heb = lt.length ? lt.map(t => mk && !/^(shuruk|cholamvav)$/.test(nk) ? t+mk : t).join(' ') : mk ? (/^(shuruk|cholamvav)$/.test(nk) ? 'מ'+mk : 'מ'+mk) : '';
   Gate.courtyard({rank:crown(R.name), read: L.t, heb, land: land.id, rose, won:!!won,
-    line: rose ? (window.KriahHeart ? KriahHeart.rankLine(K.S, who||'', R.name) : `${who||'You'} ${who?'is':'are'} now ${/^[AEIOU]/.test(R.name)?'an':'a'} ${R.name}!`) : won ? `Great work today${who?', '+who:''}!` : (window.KriahCourse?KriahCourse.at(K.S):0) ? ((window.KriahHeart && KriahHeart.greet(K.S, today(), who||'')) || `Today: ${L.t}. ${land.line}`) : 'Your first lesson is ready. Today you start reading!',
-    onGo: d => { if(d==='read') startCourse(); else if(d==='garden') Gate.garden({locked:gardenLocked(), onGo:g=>{ if(g==='court') court(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else if(g==='race') race(); else if(g==='trace') tracePage(); else if(g==='listen'){ const E=['clap','first','blend'], n=K.S.earNext||0; K.S.earNext=(n+1)%3; save(true); startCourse(E[n]); } else pegsPage(); }});
+    line: rose ? (window.KriahHeart ? KriahHeart.rankLine(K.S, who||'', R.name) : `${who||'You'} ${who?'is':'are'} now ${/^[AEIOU]/.test(R.name)?'an':'a'} ${R.name}!`) : won ? `Great work today${who?', '+who:''}!` : K.S.fromOld ? 'Show what you can read!' : (window.KriahCourse?KriahCourse.at(K.S):0) ? ((window.KriahHeart && KriahHeart.greet(K.S, today(), who||'')) || `Today: ${L.t}. ${land.line}`) : 'Your first lesson is ready. Today you start reading!',
+    onGo: d => { if(d==='read') (K.S.fromOld ? placePage() : startCourse()); else if(d==='garden') Gate.garden({locked:gardenLocked(), onGo:g=>{ if(g==='court') court(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else if(g==='race') race(); else if(g==='trace') tracePage(); else if(g==='listen'){ const E=['clap','first','blend'], n=K.S.earNext||0; K.S.earNext=(n+1)%3; save(true); startCourse(E[n]); } else pegsPage(); }});
       else if(d==='library'){ roomBack='court'; room(ROOMS.find(x=>x.id==='library')); } else if(d==='treasury'){ roomBack='court'; room(ROOMS.find(x=>x.id==='treasury')); } else if(d==='map') palace();
       else if(d==='grownups') home(); else startPage().catch(fail); }}); }
 const app = document.getElementById('app');
@@ -88,10 +91,10 @@ function home(){
  const H = K.holes(), done = K.S.checkupDone;
  app.innerHTML = `<section class="panel">
   ${(()=>{ const R=rankOf(K); return `<p style="margin:0 0 8px">${crown(R.name)}${R.next&&done?` <span class="muted">Next rank: <b>${esc(R.next)}</b>, ${R.left} ${R.unit||'step'}${R.left===1?'':'s'} to go</span>`:''}</p>`; })()}
-  <h2>${done?'Ready for today':'Start with the checkup'}</h2>
-  <p class="muted">${done?'About 10 minutes: a warm-up of what slipped, then his next lesson.':'About 10 minutes. It finds the lesson he should start with.'}</p>
+  <h2>${K.S.fromOld?'A new course: find his place':done?'Ready for today':'Start with the checkup'}</h2>
+  <p class="muted">${K.S.fromOld?`${who?name():'He'} practiced here before. A short checkup (about 10 minutes) finds where he starts, so he never goes back to the beginning.`:done?'About 10 minutes: a warm-up of what slipped, then his next lesson.':'About 10 minutes. It finds the lesson he should start with.'}</p>
   ${done?homeGame():''}
-  <div class="row">${done?`<button class="gold" data-go="lesson">Today's lesson</button><button data-go="palace">The palace</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
+  <div class="row">${K.S.fromOld?`<button class="gold" data-go="check">Find his place</button>`:done?`<button class="gold" data-go="lesson">Today's lesson</button><button data-go="palace">The palace</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
   ${done&&H[0]?`<p style="margin-top:14px"><b>Working on now:</b> ${esc(H[0].t)} (${esc(H[0].where)})</p>`:''}
  </section>
  <section class="panel"><h3 style="margin-top:0">How it works</h3><ol class="how">
@@ -861,7 +864,7 @@ function placeEnd(P){ const Y=window.KriahSystem, C=window.KriahCourse, r=Y.plac
     <p>He read <b>${right} of ${P.res.length}</b> right.${r.misses.length?` He slipped on: ${[...new Set(r.misses)].slice(0,6).map(id=>esc(C.skillName(id))).join(', ')}.`:''}</p>
     <p>Start him at <b>${esc(L.t)}</b> (${esc(land.name)}, lesson ${r.start+1} of ${C.SEQ.length}). Everything before it comes back in his warm-ups until it is solid.</p>
     <div class="row"><button class="gold" id="placego">Start him at ${esc(L.t)}</button>${r.start?`<button id="place0">Start at the first lesson</button>`:''}</div></section>`;
-  const done=(i)=>{ if(i) Y.placeApply(K.S, i, today()); save(true); court(); };
+  const done=(i)=>{ if(i) Y.placeApply(K.S, i, today()); delete K.S.fromOld; save(true); court(); };
   document.getElementById('placego').onclick=()=>done(r.start); const z=document.getElementById('place0'); if(z) z.onclick=()=>done(0); }
 /* the gap map names the course lesson that teaches what the gap is about (grown-ups only) */
 function courseFor(h){ const C=window.KriahCourse; if(!C) return ''; const toks=[h.a,h.b,h.step].filter(Boolean);
@@ -900,7 +903,7 @@ const roomPic = (r, part) => r.one ? `art/${r.pic}.webp` : `art/${r.pic}-${part|
 let roomBack='palace';   // a room opened from its courtyard door goes back to the courtyard; from the palace, to the palace (REVIEW)
 function palace(){ roomBack='palace';
   const R=rankOf(K); Stage.on(); document.body.classList.add('inpalace'); if(scrollY>0) scrollTo(0,0);
-  app.innerHTML=`<section class="palace"><div class="phead"><h2>${name()}'s palace</h2><p>${crown(R.name)} Each new rank opens a new room.</p></div>
+  app.innerHTML=`<section class="palace"><div class="phead"><h2>${name()}'s palace</h2><p>${crown(R.name)} Each new rank opens a new room.</p></div>${palShelf()}
    <div class="rooms">${ROOMS.map(r=>{ const open=R.i>=r.rank;
      return `<button class="room ${open?'open':'locked'}" data-room="${r.id}"><img src="${roomPic(r)}" alt="" loading="lazy"><span class="rname">${esc(r.name)}</span>
        <small>${open?esc(r.what):'Opens for a '+esc(RANKS[r.rank].name)}</small>${open?'':'<i class="lock" aria-hidden="true">&#128274;</i>'}</button>`; }).join('')}</div>
@@ -910,6 +913,10 @@ function palace(){ roomBack='palace';
     if(R.i<r.rank){ Game.Sound.play('sfx-pop-1'); roomSay('locked');
       return toast({kind:'run', text:`${r.name} opens when ${who||'he'} is a ${RANKS[r.rank].name}`+(r.rank===R.i+1&&R.left?`: ${R.left} ${R.unit}${R.left===1?'':'s'} to go.`:'.')}); }
     room(r); }); }
+/* HEART: his shelf hangs in his palace as his own banner (WORLD-PLAN 4.5; ROOMS-WORLD agreed 22:55). Only his chosen words; a tap opens the Treasury, where he changes it (one door). */
+function palShelf(){ const C=window.KriahCourse, sf=shelfWords(); if(!sf.length) return '';
+  const pic=w=>C.wordPic&&C.wordPic(w)?`<img src="art/${C.wordPic(w)}.webp" alt="" onerror="this.remove()">`:'';
+  return `<button class="myshelf palshelf" data-room="treasury" aria-label="Your shelf">${sf.map(w=>`<span class="shelfw">${pic(w)}<b><bdi dir="rtl" lang="he">${esc(w.show)}</bdi></b></span>`).join('')}</button>`; }
 function room(r){
   Stage.on(); document.body.classList.add('inpalace'); Game.Sound.play('sfx-chest', .6); if(scrollY>0) scrollTo(0,0);
   const bg = r.one ? `<img src="${roomPic(r)}" alt="">` : [1,2,3].map(n=>`<img src="${roomPic(r,n)}" alt="">`).join('');
