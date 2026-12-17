@@ -17,6 +17,7 @@ var MT = 'Which pronoun matches?', FB = 'Fix the bold. Build it.', RT = 'Which o
 var HIT = ['He', 'It', 'They'], OBJ = ['him', 'it', 'them'], BINS = ['he or him', 'it', 'they or them'];
 GRU({
   id: 'gr-g3-52', code: 'GRAM.L03.38', game: { game: 'switch-yard', skill: 'GRAM.L03.38' },
+  alt: { 'Abba and I watched.': ['I and Abba watched.'] },
   skill: 'I can pick the pronoun that matches its noun.',
   builds: 'Level 3, Lesson 51: pronouns',
   photos: [['/pics/g2-badge-c1p3.webp', 'Shmuli, Dov and Shaul walk over an old stone bridge by a creek'], ['/pics/g2-badge-c2p3b.webp', 'Dov stretches his arm down toward the gold badge on the ledge as Shmuli and Eli watch'], ['/pics/g2-badge-c3p3.webp', 'Shmuli scoops up the gold badge with the net on a stick while the boys and men cheer']],
@@ -44,7 +45,7 @@ GRU({
     P(MT, S('Shaul had an idea. ___ drew it.'), HIT, 0, 'Shaul is one boy: <b>He</b> drew it.', { hint: 'Who had the idea?' }),
     W('Which pronoun matches? Who\'s right?', S('Dov and Shaul looked down. ___ both saw the badge.'), ['Avrumi', 'They. Two boys looked down.'], ['Chaim', 'He. Dov saw it first.'], 0, 'Two boys, both: <b>They</b> both saw the badge.', { c: ['Naftali', 'It. The badge is one thing.'], hint: 'Who looked down? One, or more?', pay: 'Avrumi got it!' }),
     T('Shaul made a net. Dov held it.', ['net', 'it'], 'Tap the pronoun and its noun.', '<b>It</b> stands for the <b>net</b>.', { hint: 'What did Dov hold?' }),
-    P(RT, '', ['Dov and i ran.', 'Dov and I ran.', 'Dov and me ran.'], 1, 'I is always a capital: <b>Dov and I ran.</b>', { hint: 'Look at the word I.' })
+    P(RT, '', ['Dov and I ran.', 'Dov and me ran.', 'Dov and i ran.'], 0, 'I is always a capital: <b>Dov and I ran.</b>', { hint: 'Look at the word I.' })
   ],
   levels: ['Level 1: one or more?', 'Level 2: the pronoun that matches', 'Level 3: fix the pronoun'],
   L1: [
@@ -53,7 +54,7 @@ GRU({
     P(MT, S('Rabbi Gold came. ___ looked down.'), HIT, 0, 'Rabbi Gold is one man: <b>He</b> looked down.'),
     T('Abba and Zeidy came. They helped.', ['Abba', 'Zeidy', 'They'], 'Tap the pronoun and its two nouns.', '<b>They</b> stands for <b>Abba</b> and <b>Zeidy</b>.'),
     P(MT, S('The boys ran. ___ were fast.'), HIT, 2, 'The boys are more than one: <b>They</b> were fast.'),
-    P(RT, '', ['Can i help?', 'Can I help?', 'Can me help?'], 1, 'I is always a capital: <b>Can I help?</b>')
+    P(RT, '', ['Can me help?', 'Can i help?', 'Can I help?'], 2, 'I is always a capital: <b>Can I help?</b>')
   ],
   L2: [
     P(MT, S('The badge fell. Dov saw ___ fall.'), OBJ, 1, 'The badge is a thing: Dov saw <b>it</b> fall.'),
@@ -85,8 +86,8 @@ GRU({
     why: 'The boys are more than one: <b>They saw the badge.</b>', pay: 'They!',
     fix: B('They saw the badge.', 'Fix it. Build it.', 'More than one: <b>They saw the badge.</b>', ['he'], { show: fixit('The boys looked down. He saw the badge.') }) },
   mixed: [
-    P('Which is the plural of man?', '', ['mans', 'men', 'manes'], 1, 'Man changes: <b>men</b>.'),
-    P('Where does the comma go?', 'Baltimore Maryland', ['Baltimore Maryland,', 'Baltimore, Maryland', ',Baltimore Maryland'], 1, 'Between the city and the state: <b>Baltimore, Maryland</b>.'),
+    P('Which is the plural of man?', '', ['manes', 'mans', 'men'], 2, 'Man changes: <b>men</b>.'),
+    P('Where does the comma go?', 'Baltimore Maryland', ['Baltimore, Maryland', ',Baltimore Maryland', 'Baltimore Maryland,'], 0, 'Between the city and the state: <b>Baltimore, Maryland</b>.'),
     P('Which pronoun takes the place of the bold?', S('<b>Abba and Zeidy</b> smiled.'), HIT, 2, 'Two men: <b>they</b>.'),
     P(MT, S('The net was wet. ___ dripped.'), HIT, 1, 'A net is a thing: <b>It</b> dripped.')
   ],
@@ -95,7 +96,7 @@ GRU({
     P(MT, S('The water was cold. ___ ran fast.'), HIT, 1, 'Water is a thing: <b>It</b> ran fast.'),
     W('Which pronoun matches? Who\'s right?', S('Abba and Zeidy came. ___ both cheered.'), ['Naftali', 'He. Abba cheered first.'], ['Avi', 'It. The crowd is one.'], 2, 'Two men, both: <b>They</b> both cheered.', { c: ['Yehuda', 'They. Two men came.'] }),
     B('It fell.', FB, 'The badge is one thing: <b>It fell.</b>', ['they'], { show: S('The badge slipped. <b>They</b> fell.') }),
-    P(RT, '', ['Eli and i sang.', 'Eli and me sang.', 'Eli and I sang.'], 2, 'I is always a capital: <b>Eli and I sang.</b>'),
+    P(RT, '', ['Eli and me sang.', 'Eli and I sang.', 'Eli and i sang.'], 1, 'I is always a capital: <b>Eli and I sang.</b>'),
     P(MT, S('Shmuli was sad. Dov hugged ___.'), OBJ, 0, 'Shmuli is one boy: Dov hugged <b>him</b>.'),
     T('Abba made tea. Eli drank it.', ['tea', 'it'], 'Tap the pronoun and its noun.', '<b>It</b> stands for the <b>tea</b>.'),
     B('They found a frog.', FB, 'The boys are more than one: <b>They found a frog.</b>', ['he'], { show: S('The boys looked. <b>He</b> found a frog.') }),

@@ -1,0 +1,123 @@
+{
+ "batch": "GRAM-G6-B (grammar g6-6 .. g6-10)",
+ "reviewer": "independent (built none of Level 6): session_01AAtYymbH9hP9MDBkmDMw4e, seat 3L2 (while its own GRAM-G3-F waits)",
+ "date": "2026-12-17",
+ "kind": "lesson review",
+ "how": "Read every item of all five lesson files; two-right test (PROMPT-V6 4.2) on every pick, tap, find, sort, build (with its alt list and its decoy tiles) and Who's right?: each wrong choice put into the sentence and asked whether a careful grown-up would also call it right; every build checked for a second right order the tiles can make; teach highlights counted against PV.WTOK tokens (MISTAKES 46); MISTAKES 61 (tense choices), 76 (brackets that give the words), 79 (helper decoys), 80 (turned-round builds), 83 and 85 (Who's right? reasons and rotation). G2ONLY g6-6..10 at 1366 and 390 with misses 10 OK, 0 FAIL.",
+ "verdict": "g6-6, g6-8, g6-9, g6-10 Pass. g6-7 Needs work: its big moment steps 2-4 give the words to place in brackets with no decoy tile (MISTAKES 76), so he copies. 0 wrong answers, 0 second right answers in the whole batch.",
+ "top3": [
+  "g6-7 big moment, steps 2-4 ('The boys carried ___. (the chairs)', 'Rabbi Rosen thanked ___. (the choir)', 'The choir sang ___. (a new song)'): the brackets hand him the exact words and there is no decoy, so the build is copying (MISTAKES 76, RULES 7). Give the meaning, not the words (a question: 'Carried what? Something to sit on.'), and add one decoy that tells how, when or where ('inside', 'loudly', 'at noon'), so he must choose the direct object over it: the skill of the lesson.",
+  "Warm-up labels: g6-6's second warm-up is appositives (Lesson 5) under 'Warm-up: Level 6, Lesson 1'; g6-9 builds says 'Lesson 7: action verbs' (Lesson 7 is transitive and intransitive) while its warm-ups are Lesson 8's linking verbs and predicate nouns. Name the lesson the warm-ups come from (g6-9: 'Level 6, Lesson 8: linking verbs').",
+  "Who's right? reasons that no boy would believe (MISTAKES 83): g6-7 Together Yehuda 'Yes. Every verb is transitive.' and check Yehuda 'No. Read is never transitive.'; give a believable wrong reason ('Yes. All night comes right after fell.')."
+ ],
+ "lessons": {
+  "grammar/g6-6": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "verdict": "Pass",
+   "notes": [
+    "Two-right test: every 'What job does the bold word do?' sentence has one subject, one verb and at most one object of each kind; every 'Which one has an indirect object?' has one line without to/for (the others: 'gave the coat away', 'sent a card home', 'gave a speech'); the builds can also make the to/for line, but the ask ('Build it with an indirect object') rules it out; the oops fix lists both right fixes in alt; the 'Pick hat or coat' line lists all four orders. Small: the second warm-up (appositives) is Lesson 5, not the Lesson 1 named on the warm-up label."
+   ]
+  },
+  "grammar/g6-7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 3,
+    "pictures": 3,
+    "words": 4
+   },
+   "verdict": "Needs work",
+   "notes": [
+    "No wrong answer: every 'Which ending makes it transitive / intransitive?' has one ending of the kind asked (the others tell how, when or where, or are objects); every F 'Tap every sentence with a ... verb' has exactly the two lines named; 'The hall grew dark' is only a wrong choice for transitive.",
+    "Big moment steps 2-4 are copying: the brackets give the words '(the chairs)', '(the choir)', '(a new song)' and the extra list is empty (MISTAKES 76). Step 5 (pick boys or choir) is fine. Fix as in top3.",
+    "Together Who's right? Yehuda 'Yes. Every verb is transitive.' is not a believable reason (MISTAKES 83); same in the check ('Read is never transitive'). The oops fix ('Akiva rang the bell.', no decoy, no show) is a 4-tile copy: give it a decoy (twice)."
+   ]
+  },
+  "grammar/g6-8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "verdict": "Pass",
+   "notes": [
+    "Two-right test: every 'Which one uses X as a linking verb / action' has one line of the kind (the plant grew by the window and Akiva turned around are actions without objects: good decoys); the builds' decoys thanked / took make a line the ask rules out ('Add a linking verb', 'Add a predicate noun'); the turned-round staff-page lines are in alt and start with Our / The (MISTAKES 80). The is/was test is taught and used in every why."
+   ]
+  },
+  "grammar/g6-9": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "verdict": "Pass",
+   "notes": [
+    "Two-right test: every 'Which word fits?' has a helper (has, have, had, are, were) or a past time word (Yesterday, Last night, Last week) that allows one form; no 'ringed' or 'singed' style decoy; every 'Fix the verb' build with a helper also accepts the simple past without it (alt), and the two without a helper ('Menachem took', 'The choir sang') have no has tile. Small: builds says 'Lesson 7: action verbs'; Lesson 7 is transitive and intransitive, and the warm-ups are from Lesson 8."
+   ]
+  },
+  "grammar/g6-10": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "verdict": "Pass",
+   "notes": [
+    "Two-right test: every 'Which words fit?' offers the three perfects only (no simple past beside a perfect: MISTAKES 61) and its clue allows one: a past event after it (rang, went out, came in, started) for had, a time to come (By next Friday) for will have, Look! / still is for has. The 'By Sunday we will have mailed it' alt starts with By, so the line capitalizes the first tile (MISTAKES 80). Teach highlights match the tokens (had finished; the snow began; By Sunday; will have mailed)."
+   ]
+  }
+ },
+ "game": "Not reviewed here (the Switch Yard Level 6 lines are seat 3G's)."
+}
