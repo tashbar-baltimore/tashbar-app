@@ -15,7 +15,10 @@ const HEBEN=/\b(Kriyah|Shabbos|Pesach|Purim|Chanukah|Torah|Siddur|Chumash|sefer|
   const said=heb.filter(m=>SAY.machineOk(m+'!')), mute=en.filter(m=>!SAY.machineOk(m+'!'));
   ok(heb.length>=10 && !said.length, `the machine never says a Hebrew picture word (${heb.length} silent)${said.length?' (said: '+said.join(', ')+')':''}`);
   ok(!mute.length, `every English picture word is spoken (${en.length})${mute.length?' (silent: '+mute.join(', ')+')':''}`);
-  const w=SAY.machineOk('Welcome to the Kriyah Kingdom! Every child here is royalty.'); ok(w && !/Kriyah/.test(w), 'the welcome is spoken without the Hebrew word ('+w+')'); }
+  const w=SAY.machineOk('Welcome to the Kriyah Kingdom! Every child here is royalty.'); ok(w && !/Kriyah/.test(w), 'the welcome is spoken without the Hebrew word ('+w+')'); 
+  // a boy whose name is also a Hebrew word on the list (Moshe): his lines are still spoken, without his name, and the ceremony says "You are"
+  SAY.name('Moshe'); const wd=SAY.machineOk('Well done, Moshe! A new jewel for your crown.'), rk=SAY.machineOk('Make way! Moshe is a Knight!'); SAY.name('');
+  ok(wd==='Well done! A new jewel for your crown.' && rk==='Make way! You are a Knight!', `a boy named Moshe still hears his lines (${wd} / ${rk})`); }
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.mp3':'audio/mpeg','.json':'application/json'};
 const srv=http.createServer((q,r)=>{ const u=q.url.split('?')[0];
   const f=u.startsWith('/sfx/')?path.join(art,'sounds',path.basename(u)):u.startsWith('/art/')?path.join(art,'pics',path.basename(u)):u.startsWith('/lib/')?path.join(__dirname,'../../web/vendor/three',path.basename(u)):path.join(root,u==='/'?'index.html':u);

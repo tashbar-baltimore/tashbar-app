@@ -32,8 +32,11 @@ function pick(){ const s = syn(); if(!s) return null; const vs = s.getVoices().f
 if(syn()) { try { voice = pick(); root.speechSynthesis.onvoiceschanged = () => { voice = pick(); }; } catch(e){} }
 const idOf = t => Object.keys(REC).find(k => REC[k] === t);
 // what the machine voice may say: nothing Hebrew, no letter or nekudah names, not his name
-function machineOk(t){ t = String(t).replace(/\s*\bKriyah\b/g, ''); if(HEB.test(t) || HEBW.test(t) || hebNames().test(t)) return null;
-  let s = t; if(child) s = s.replace(new RegExp(',?\\s*\\b'+child.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b,?','g'), ' ');
+function machineOk(t){ t = String(t).replace(/\s*\bKriyah\b/g, '');
+  // his name first (never said by the machine), then the checks: a boy named Moshe still hears "Well done!" (REVIEW 2026-12-17)
+  let s = t; if(child){ const c = child.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); s = s.replace(new RegExp('\\b'+c+' is\\b','g'), 'you are').replace(/(^|[.!?]\s+)you are/g, (m, a) => a+'You are'); }   // "Moshe is now a Knight!": "You are now a Knight!"
+  if(child) s = s.replace(new RegExp(',?\\s*\\b'+child.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b,?','g'), ' ');
+  if(HEB.test(s) || HEBW.test(s) || hebNames().test(s)) return null;
   s = norm(s.replace(/\s+([!?.,])/g,'$1').replace(/^[,!\s]+/,'')); return /[a-z]/i.test(s) ? s : null; }
 const Say = {
   name(n){ child = norm(n); },
