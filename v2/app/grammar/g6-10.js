@@ -46,7 +46,7 @@ GRU({
   teach: [
     { label: 'present perfect', title: 'The present <em>perfect</em>', text: 'We have finished the newsletter.',
       steps: [['<b>Have</b> plus a past participle: <b>finished</b>.', [1, 2], 'hA'], ['It is done now. This is the present perfect.', [], 'hB']],
-      end: 'Present perfect: has or have plus the past participle. It is done by now.' },
+      end: 'Present perfect: has or have plus the past participle. It is done by now, or still true.' },
     { label: 'past perfect', title: 'The past <em>perfect</em>', text: 'We had finished before the snow began.',
       steps: [['<b>Had finished</b> came first.', [1, 2], 'hA'], ['<b>The snow began</b> came second.', [4, 5, 6], 'hB']],
       end: 'Past perfect: had plus the past participle. It happened before another past event.' },
@@ -71,11 +71,11 @@ GRU({
     T('Ezra has finished the article.', ['has', 'finished'], 'Tap the 2 words of the present perfect.', '<b>Has finished</b>: has plus a past participle.')
   ],
   L2: [
-    P(FIT, '<b>By next week, Akiva ___ ten pages.</b>', ['will have written', 'had written', 'has written'], 0, '<b>By next week</b> is still to come: <b>will have written</b>.'),
+    T('By next week, Akiva will have written ten pages.', ['will', 'have', 'written'], 'Tap the 3 words of the future perfect.', '<b>Will have written</b>: will have plus a past participle.'),
     P(FIT, '<b>The choir ___ before the lights went out.</b>', ['has sung', 'had sung', 'will have sung'], 1, 'The lights <b>went out</b>: past. The singing came first: <b>had sung</b>.'),
     P(FIT, '<b>Look! Menachem ___ the last picture.</b>', ['has taken', 'had taken', 'will have taken'], 0, '<b>Look!</b> It is done now: <b>has taken</b>.'),
     P(FIT, '<b>When we came in, the boys ___ the chairs.</b>', ['have set up', 'had set up', 'will have set up'], 1, 'We <b>came in</b>: past. The chairs came first: <b>had set up</b>.'),
-    P(FIT, '<b>By tonight, we ___ every box.</b>', ['have packed', 'had packed', 'will have packed'], 2, '<b>By tonight</b> is still to come: <b>will have packed</b>.'),
+    T('By tonight, we will have packed every box.', ['will', 'have', 'packed'], 'Tap the 3 words of the future perfect.', '<b>Will have packed</b>: will have plus a past participle.'),
     P(FIT, '<b>Ezra ___ the editor since September. He still is.</b>', ['has been', 'had been', 'will have been'], 0, 'He <b>still is</b>: <b>has been</b>.'),
     P(FIT, '<b>Before the snow started, we ___ home.</b>', ['had walked', 'have walked', 'will have walked'], 0, 'The snow <b>started</b>: past. The walk came first: <b>had walked</b>.')
   ],
@@ -102,6 +102,7 @@ GRU({
     fix: B('We will have finished by tomorrow.', 'Fix it. Build it.', '<b>Will have</b> + finished: done by tomorrow.', ['had']) },
   mixed: [
     P('Which part is the bold verb?', 'The boys <b>went</b> home.', ['the past', 'the past participle', 'the present'], 0, 'No helper: <b>went</b> is the past.'),
+    P(FIT, '<b>When the bell rang, Ezra ___ the article.</b>', ['has finished', 'had finished', 'will have finished'], 1, 'The bell <b>rang</b>: past. The article came first: <b>had finished</b>.'),
     P('Which word is the linking verb?', '<b>The pages looked neat.</b>', ['pages', 'looked', 'neat'], 1, '<b>Looked</b> links pages to neat.'),
     P('Which sentence has a transitive verb?', '', ['The snow fell.', 'Ezra shoveled the snow.', 'The wind blew hard.'], 1, 'Shoveled what? <b>The snow</b>.')
   ],
