@@ -67,7 +67,9 @@ function repairDone(S, day, pass){ const Y = sys(S), r = Y.repair; if(!r) return
    Sources, in order: ITEMS' lists for each lesson (course-items.js, window.KriahItems), the course's checked real words,
    the siddur lines, then the plain beat or the letter's name. Only items whose every skill was taught before lesson `at`. */
 const LISTS = () => root.KriahItems || (typeof require==='function' ? (()=>{ try{ return require('./course-items.js'); }catch(e){ return null; } })() : null);
-function poolFor(id, at){ const C = CO(), out = [], seen = new Set(), ok = it => [...C.skillsOf(it.show, it.kind, it.answer)].every(x=>{ const t=C.teachOf(x); return t>=0 && t<at; });
+const POOL = {};   // the lists are fixed, so a skill's pool at a lesson never changes: work it out once (PROOF: warm-ups were 30 ms each)
+function poolFor(id, at){ const key = id+'|'+at; return POOL[key] || (POOL[key] = poolOf(id, at)); }
+function poolOf(id, at){ const C = CO(), out = [], seen = new Set(), ok = it => [...C.skillsOf(it.show, it.kind, it.answer)].every(x=>{ const t=C.teachOf(x); return t>=0 && t<at; });
   const add = it => { if(!it || !it.show || seen.has(C.nfc(it.show))) return; if(!C.skillsOf(it.show, it.kind, it.answer).has(id) || !ok(it)) return; seen.add(C.nfc(it.show)); out.push(it); };
   const I = LISTS(), LL = I && (I.ITEMS || I.LESSONS); if(LL) C.SEQ.slice(0, at).forEach(s => { const L = LL[s.id]; if(L) ['youdo','check','check2'].forEach(k => (L[k]||[]).forEach(add)); });
   C.WORDS.forEach(add); C.PHRASES.forEach(add); C.MORE.forEach(add);
@@ -108,7 +110,10 @@ function landSkills(u){ const C = CO(); return C.SEQ.filter(s=>s.u===u).flatMap(
 function landGate(S, u){ const weak = landSkills(u).filter(id => !['solid','once'].includes(state(S, id))); return {pass: !weak.length, weak}; }
 
 /* ---------- placement (PROMPT B3): walk the course, a section at a time ---------- */
-function placeSections(){ const C = CO(), SEQ = C.SEQ, lastLetter = SEQ.reduce((m,s,i)=>s.u<=2 && s.n ? i : m, 0), out = [];
+let PSEC = null;
+const needsUpTo = it => it.upTo != null ? it.upTo : (it.upTo = Math.max(it.lesson, ...[...CO().skillsOf(it.show, it.kind, it.answer)].map(x=>CO().teachOf(x))));   // the last lesson an item needs
+function placeSections(){ return PSEC || (PSEC = placeSectionsOf()); }   // fixed: worked out once
+function placeSectionsOf(){ const C = CO(), SEQ = C.SEQ, lastLetter = SEQ.reduce((m,s,i)=>s.u<=2 && s.n ? i : m, 0), out = [];
   const known = i => C.knownAfter(i), canAt = (w, i) => C.can(w, known(i));
   // letters, in course order: each letter by its name and sound (the closed-beat rule goes with the rules)
   out.push({id:'letters', name:'Letters', items: SEQ.filter(s=>s.u<=2 && s.n && s.n.some(t=>C.NAME[t])).flatMap(s => s.n.filter(t=>C.NAME[t]).map(t => ({lesson:s.i, skill:C.sid(t), show:t, say:C.NAME[t]+' — '+(C.V[t]||'quiet'), kind:'name'})))});
@@ -127,9 +132,11 @@ function placeSections(){ const C = CO(), SEQ = C.SEQ, lastLetter = SEQ.reduce((
   return out; }
 /* a placement run: P = {si, k, miss:{section:n}, res:[{lesson, skill, ok}], done} */
 function placeStart(){ return {si:0, k:0, miss:{}, res:[], done:false}; }
-function placeItem(P){ const secs = placeSections(); while(P.si < secs.length){ const sec = secs[P.si];
-    if(P.k < sec.items.length && (P.miss[sec.id]||0) < TUNE.placeStop) return Object.assign({sec:sec.id, secName:sec.name}, sec.items[P.k]);
-    if((P.miss[sec.id]||0) >= TUNE.placeStop){ P.stopped = sec.id; P.done = true; return null; }   // a section stopped: what comes after it waits for the lessons
+function placeItem(P){ const secs = placeSections(), miss = P.res.filter(x=>!x.ok).map(x=>x.lesson), cut = miss.length ? Math.min(...miss) : Infinity;
+  while(P.si < secs.length){ const sec = secs[P.si];
+    if((P.miss[sec.id]||0) >= TUNE.placeStop){ P.stopped = P.stopped || sec.id; P.si++; P.k = 0; continue; }   // a section stopped after 3 misses: on to the next section
+    while(P.k < sec.items.length && needsUpTo(sec.items[P.k]) >= cut) P.k++;   // only items made wholly of what comes before his first miss still tell us something (a rule like the closed beat sits among the letters: PROOF)
+    if(P.k < sec.items.length) return Object.assign({sec:sec.id, secName:sec.name}, sec.items[P.k]);
     P.si++; P.k = 0; }
   P.done = true; return null; }
 function placeAnswer(S, P, ok, day, code){ const it = placeItem(P); if(!it) return null; P.res.push({lesson:it.lesson, skill:it.skill, ok:!!ok});

@@ -4,7 +4,7 @@
 const C = require('../public/course.js'), I = require('../public/course-items.js').ITEMS, T = require('../tools/item-check.js');
 const {SEQ, need, can, knownAfter} = C;
 let bad = 0; const fail = (id, k, x, why) => { bad++; if(bad<=80) console.log('FAIL', id, k, x ? JSON.stringify(x.show)+' '+JSON.stringify(x.say) : '', '-', why); };
-const LISTS = ['wedo','youdo','check','check2'];
+const LISTS = ['ido','wedo','youdo','check','check2'];
 const words = s => s.split(/\s+/).filter(Boolean);
 const NAMES = new Set(Object.values(C.NAME));
 function readable(w, K){ if(!can(w, K)) return false; if(T.DOUBLE(w) && !K.has('dagesh')) return false; if(T.KAT.has(w) && !K.has('katan')) return false; return true; }
@@ -23,10 +23,10 @@ for(let i=0;i<SEQ.length;i++){ const s=SEQ[i], L=I[s.id], K=knownAfter(i);
   if(L.check.length<need6) fail(s.id,'check',null,'only '+L.check.length+' check items');
   if(L.check2.length<need6) fail(s.id,'check2',null,'only '+L.check2.length+' second-check items');
   const key = x => x.show+'|'+(x.ask||'');
-  for(const k of LISTS){ const seen=new Set(); for(const x of L[k]){ if(seen.has(key(x))) fail(s.id,k,x,'twice in one list'); seen.add(key(x)); } }
+  for(const k of LISTS){ const seen=new Set(); for(const x of L[k]||[]){ if(seen.has(key(x))) fail(s.id,k,x,'twice in one list'); seen.add(key(x)); } }
   if(!siddur){ const yd=new Set(L.youdo.map(key)); L.check.forEach(x=>{ if(yd.has(key(x)) && x.kind!=='name') fail(s.id,'check',x,'also in his you-do'); });
     const c1=new Set(L.check.map(key)); L.check2.forEach(x=>{ if(c1.has(key(x)) && x.kind!=='name') fail(s.id,'check2',x,'also in the first check'); }); }
-  for(const k of LISTS) for(const x of L[k]){
+  for(const k of LISTS) for(const x of L[k]||[]){
     if(!x.show || !x.say || !x.kind) { fail(s.id,k,x,'missing show/say/kind'); continue; }
     if(T.NAME_DIVINE.test(T.skel(x.show).replace(/ /g,''))) fail(s.id,k,x,'a holy name');
     if(x.kind==='name'){ x.show.split(/\s+/).forEach(c=>{ if(!K.has(c)) fail(s.id,k,x,'name of a letter not yet taught'); }); continue; }

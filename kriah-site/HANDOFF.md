@@ -482,3 +482,35 @@ What the HoS asked (2026-12-17): "a real system that works and really takes kids
 - **NEXT (SPINE)**: B7 step 2: rankOf = lands passed only; grown-up home's gold = Today's lesson; Today's practice and the race fold
   into the course (race -> Warm-up Garden, never counts); PRACTICE's rule-first Fix it now into quest fix(); a row for each old door in
   `docs/kriah/ONE-LADDER.md` before removal; play-local follows. Then the preview for the HoS (FRONT's notes: how to update the artifact).
+
+## PROOF (THE ONE SYSTEM, PROMPT B10), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
+- `tests/sim-system.js` (in tests/run.js, ~6 s): made-up boys walk all 62 lessons the way the app plays them. Its checks do not
+  use the system's own skill map: each item is read letter by letter (`tools/item-check.js` + `course.need()`).
+  Proves: no item before its lesson (warm-ups: only before today); printed-page forms; every lesson item is from ITEMS' list
+  (ido, wedo, youdo, check, check2); every new thing is in the check; 9 look-alike boys (בּ/כּ ד/ר ה/ח ו/ז ג/נ ט/מ שׁ/שׂ ב/כ ס/ם)
+  and 6 forgetting boys (Kometz, Pasach, Segol, Chirik, quiet Sheva, Cholam): the gap is back within 3 days, repaired, and he
+  finishes; placement from every one of the 61 starting points lands on the first lesson he cannot do; a boy placed at the
+  Nekudos Tower walks to the end; two runs give the same items day by day.
+- What it found, fixed on this branch: (1) placement stopped everything after 3 misses in the letters, so the rules that sit
+  among the letters (the closed beat, quiet letters, the helper Yud) were never asked: a boy missing only the closed beat
+  was placed past it. Now a stopped section moves on, asking only items made wholly of lessons before his first miss
+  (`placeItem` in system.js). (2) The guide's model beats were made in code: בָ כָ פָ תָ alone and גָ דָ with no dot.
+  Now every lesson has a fixed `ido` list in course-items.js (useFixed reads it). (3) Warm-up pools and the placement
+  sections are worked out once (`POOL`, `PSEC` in system.js): the walk went from 100 s to 6 s.
+- `tests/play-system.js` (screens, 1366 and 390): a boy placed at Kaf whose Beis slipped 3 times: the repair lesson comes
+  first, uses only letters taught before Kaf, then he is straight back at Kaf, where a "point to" card tells the grown-up
+  what to ask; one gold button at a time; no page errors.
+- Also in sim-system: a boy who fails a lesson's check (ג, ל, Pasach, quiet Sheva) gets a check of new items (check2) when it
+  comes back, then passes.
+- **FOR SPINE: findings F1-F3** (the sweep `SIM_SWEEP=1 node kriah-site/tests/sim-system.js`: every skill forgotten 3 days
+  after its lesson, the grown-up tapping "Something else"; ~15 s; 21 of 53 skills fail today; it must pass before the PR):
+  F1. Blame: with no look-alike tapped, the slip goes to the item's newest not-solid skill, often a beat (B:מֵ, B:פּוּ) or
+      the look-alike Vov (N:cholamvav when Cholam is forgotten), not the letter, nekudah or rule he actually forgot. The
+      skill shared by his recent misses should take the blame (e.g. 3 misses that all have Tzeirei -> N:tzeirei).
+  F2. A repair lesson he fails comes back every day forever (rep:N:cholamvav 0/4 for 150 days). After 2 failed repairs:
+      move the blame (F1), or go on and tell the grown-up (a "sign worth checking"), never a loop.
+  F3. Empty repair lessons: rep:B:בַ has 0 items (a soft Beis cannot stand alone on a printed page, so poolFor finds no
+      item). A beat skill that cannot start a word needs items where it sits inside a word (אָבַ ...), or its repair
+      should be its letter's (L:ב) and nekudah's.
+- NEXT (PROOF): when SPINE lands B7 (one ladder), add to sim-system: ranks = lands passed, the race never counts. Then a
+  sweep of every skill forgotten (not only 6), and a boy who fails a lesson's check twice (check2 must differ).

@@ -315,6 +315,7 @@ function lesson(i, S, day){
 const IT = () => root.KriahItems || (typeof require==='function' ? (()=>{ try{ return require('./course-items.js'); }catch(e){ return null; } })() : null);
 const fixed = id => { const I = IT(); return I ? (I.of ? I.of(id) : (I.ITEMS||{})[id]) || null : null; };
 function useFixed(out, F, s, C, R){ const back = ((C.tries||{})[s.id]||0) % 2 === 1;
+  if(F.ido && F.ido.length) out.ido = F.ido.slice();   // the guide's models: fixed too, printed-page (ITEMS; PROOF found בָ and גָ made here)
   if(F.wedo && F.wedo.length) out.wedo = F.wedo.slice();
   if(F.youdo && F.youdo.length){ out.youdo = shuffle(F.youdo, R); out.words = []; }
   const ck = back && F.check2 && F.check2.length ? F.check2 : F.check; if(ck && ck.length) out.check = shuffle(ck, R); }
