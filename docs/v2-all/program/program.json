@@ -1933,31 +1933,51 @@
       "skill": "Add and subtract unlike fractions",
       "lesson": "",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g5-math/ufr6.html",
+      "code": "MATH.FRAC.L06.01",
+      "game": "The Builders' Yard (level to come)",
+      "status": "built: Level 5 batch A (2L), waits for review (MATH-L5-A)"
      },
      {
       "skill": "Multiply fractions",
       "lesson": "",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g5-math/mfr6.html",
+      "code": "MATH.FRAC.L06.02",
+      "game": "The Builders' Yard (level to come)",
+      "status": "built: Level 5 batch A (2L), waits for review (MATH-L5-A)"
      },
      {
       "skill": "Divide a fraction by a whole number and a whole by a fraction",
       "lesson": "",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g5-math/dfr6.html",
+      "code": "MATH.FRAC.L06.03",
+      "game": "The Builders' Yard (level to come)",
+      "status": "built: Level 5 batch A (2L), waits for review (MATH-L5-A)"
      },
      {
       "skill": "Decimals: multiply and divide",
       "lesson": "",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g5-math/mdec6.html",
+      "code": "MATH.FRAC.L06.04",
+      "game": "The Builders' Yard (level to come)",
+      "status": "built: Level 5 batch A (2L), waits for review (MATH-L5-A)"
      },
      {
       "skill": "Volume of prisms",
       "lesson": "",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g5-math/vol6.html",
+      "code": "MATH.MEAS.L06.01",
+      "game": "The Builders' Yard (level to come)",
+      "status": "built: Level 5 batch A (2L), waits for review (MATH-L5-A)"
      },
      {
       "skill": "Coordinate plane: plot points and patterns",
@@ -3897,35 +3917,35 @@
      },
      {
       "skill": "Compound sentences and conjunctions",
-      "lesson": "",
+      "lesson": "/grammar/g5-6.html",
       "source": "her Grade 5 grammar book, lesson 7",
       "code": "GRAM.L05.05",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Run-on sentences",
-      "lesson": "",
+      "lesson": "/grammar/g5-7.html",
       "source": "her Grade 5 grammar book, lesson 8",
       "code": "GRAM.L05.06",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Punctuation in compound sentences",
-      "lesson": "",
+      "lesson": "/grammar/g5-8.html",
       "source": "her Grade 5 grammar book, lesson 9-10 (book lessons joined: the review lesson goes to the game)",
       "code": "MECH.L05.02",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Sentence combining",
-      "lesson": "",
+      "lesson": "/grammar/g5-9.html",
       "source": "her Grade 5 grammar book, lesson 11",
       "code": "GRAM.L05.07",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Complex sentences",
-      "lesson": "",
+      "lesson": "/grammar/g5-10.html",
       "source": "her Grade 5 grammar book, lesson 12",
       "code": "GRAM.L05.08",
       "game": "The Switch Yard (level to come)"
