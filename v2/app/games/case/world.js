@@ -71,7 +71,7 @@ export async function createTown(canvas) {
   function place(src, x, y, z, s, ry, parent) { if (!src) return null; const o = src.clone(true); o.position.set(x, y, z); o.scale.setScalar(s); o.rotation.y = ry || 0; o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); (parent || scene).add(o); return o; }
   /* the painted people (GAME-E4-2): a flat cut-out that turns to face the camera, a soft shadow at its feet (no 3D stand-in men, art bible rule 7) */
   const faces = [], shadowT = (function () { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 0, 32, 32, 31); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
-  function cut(name, h, aspect, x, y, z, parent) { const t = TL.load('/pics/game-e4-' + name + '.webp'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxA;
+  function cut(name, h, aspect, x, y, z, parent) { const t = TL.load(name.charAt(0) === '/' ? name : '/pics/game-e4-' + name + '.webp');   /* a full path: a library picture (RULES 17) */ t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxA;
     const g = new THREE.Group(), w = h * aspect, m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, color: 0xece2d2, transparent: true, alphaTest: 0.1 }));
     m.geometry.translate(0, h / 2, 0); g.add(m);
     const sh = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.9, w * 0.35), new THREE.MeshBasicMaterial({ map: shadowT, transparent: true, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.02; g.add(sh);
@@ -123,11 +123,15 @@ export async function createTown(canvas) {
   const boxGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.85 })); boxGlow.scale.set(2.2, 2.2, 1); boxGlow.position.y = 0.45; tbox.add(boxGlow);   /* the found box glows, so it reads from the end view (CASE-ART3 note) */
   const PLACES = {
     c1: () => { [[-3.5, 0, '#b8442f'], [0, -1.6, '#2f6ea8'], [3.5, 0, '#3f8a4a']].forEach(s => placeG.add(stall(s[0], s[1], s[2]))); cut('baker', 2.0, 733 / 1100, -4.6, 0, 0.2, placeG); },
-    c2: () => { const h = hall(9, 5.5, 6, brickM, slateM); h.position.z = -4; placeG.add(h); const bx = box(0.7, 1.2, 0.5, new THREE.MeshStandardMaterial({ color: 0xb02a22, roughness: 0.5 })); bx.position.set(3.2, 0.6, -0.4); placeG.add(bx);  cut('clerk', 2.0, 733 / 1100, -3.6, 0, 0.8, placeG); },
+    c2: () => { const h = hall(9, 5.5, 6, brickM, slateM); h.position.z = -4; placeG.add(h); cut('/pics/kabc-pic-mailbox.webp', 1.5, 1, 3.2, 0, -0.4, placeG);   /* the post box: the library's painted mailbox, not a red box (RULES 17) */  cut('clerk', 2.0, 733 / 1100, -3.6, 0, 0.8, placeG); },
     c3: () => { const h = hall(10, 7.5, 7, plasterM, tileM); h.position.z = -4; placeG.add(h); const press = box(1.4, 1.6, 1, brassM); press.position.set(-3.2, 0.8, 0); placeG.add(press); },
-    c4: () => { const h = hall(14, 7, 8, sandM, slateM); h.position.z = -6; placeG.add(h); const tw = box(3, 13, 3, sandM); tw.position.set(0, 6.5, -6); placeG.add(tw);
-      const face = new THREE.Mesh(new THREE.CircleGeometry(1.1, 32), new THREE.MeshStandardMaterial({ color: 0xfff1cf, emissive: 0xffd88a, emissiveIntensity: 0.7 })); face.position.set(0, 10.5, -4.48); placeG.add(face);
-      const cap = new THREE.Mesh(new THREE.ConeGeometry(2.3, 2.6, 4), slateM); cap.rotation.y = Math.PI / 4; cap.position.set(0, 14.3, -6); placeG.add(cap); },
+    c4: () => { const h = hall(14, 7, 8, sandM, slateM); h.position.z = -6; placeG.add(h); const tw = box(3, 17, 3, sandM); tw.position.set(0, 8.5, -6);   /* tall enough that the clock clears the hall's roof */ placeG.add(tw);
+      /* the clock face: the library's painted clock (kabc-pic-clock-nohands, RULES 17); code turns its two hands */
+      const ct = TL.load('/pics/kabc-pic-clock-nohands.webp'); ct.colorSpace = THREE.SRGBColorSpace;
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshStandardMaterial({ map: ct, transparent: true, alphaTest: 0.1, emissive: 0xffd88a, emissiveMap: ct, emissiveIntensity: 0.45 })); face.position.set(0, 14.6, -4.47); placeG.add(face);
+      const handM = new THREE.MeshBasicMaterial({ color: 0x2a1a0a });
+      [[0.07, 0.62], [0.05, 0.9]].forEach((d, k) => { const hg = new THREE.Group(), hm = new THREE.Mesh(new THREE.PlaneGeometry(d[0], d[1]), handM); hm.position.y = d[1] / 2 - 0.06; hg.add(hm); hg.position.set(0, 14.6, -4.44); hg.userData.clockHand = k ? 12 : 1; placeG.add(hg); });
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(2.3, 2.6, 4), slateM); cap.rotation.y = Math.PI / 4; cap.position.set(0, 18.3, -6); placeG.add(cap); },
     c5: () => { const h = hall(11, 6, 7, brickM, tileM); h.position.z = -4; placeG.add(h); for (let i = 0; i < 4; i++) { const st = box(0.9, 0.18 * (i + 1), 0.7, new THREE.MeshStandardMaterial({ color: 0xf3ead6 })); st.position.set(-3 + i * 1.1, 0.09 * (i + 1), 0.2); placeG.add(st); } },
     c6: () => { if (shulS) place(shulS, 0, 0, -13, 2.2, 0, placeG); else { const h = hall(12, 6, 8, sandM, slateM); h.position.z = -13; placeG.add(h); } cut('reb-ephraim', 2.05, 733 / 1100, 2.6, 0, -2, placeG); },
     c7: () => {}
@@ -163,9 +167,9 @@ export async function createTown(canvas) {
   const SP = (function () { const n = 120, p = new Float32Array(n * 3), v = new Float32Array(n * 3), l = new Float32Array(n), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
     const pts = new THREE.Points(g, new THREE.PointsMaterial({ map: glowT, size: 0.35, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); pts.frustumCulled = false; scene.add(pts); return { p, v, l, g, n, i: 0 }; })();
   /* ---------- smoke: grey, slow, when a miss puffs the next lantern out (RULES 15) ---------- */
-  const SM = (function () { const n = 60, p = new Float32Array(n * 3), v = new Float32Array(n * 3), l = new Float32Array(n), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
-    const pts = new THREE.Points(g, new THREE.PointsMaterial({ map: glowT, size: 0.7, color: 0x8a8a92, transparent: true, opacity: 0.85, depthWrite: false })); pts.frustumCulled = false; scene.add(pts); return { p, v, l, g, n, i: 0 }; })();
-  function puff(x, y, z) { for (let j = 0; j < 24; j++) { const i = SM.i++ % SM.n; SM.p[i * 3] = x + (Math.random() - 0.5) * 0.3; SM.p[i * 3 + 1] = y; SM.p[i * 3 + 2] = z + (Math.random() - 0.5) * 0.3; SM.v[i * 3] = (Math.random() - 0.5) * 0.9; SM.v[i * 3 + 1] = 0.6 + Math.random() * 0.9; SM.v[i * 3 + 2] = (Math.random() - 0.5) * 0.9; SM.l[i] = 1.2 + Math.random() * 0.8; } }
+  const SM = (function () { const n = 80, p = new Float32Array(n * 3), v = new Float32Array(n * 3), l = new Float32Array(n), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+    const pts = new THREE.Points(g, new THREE.PointsMaterial({ map: glowT, size: 1.0, color: 0x8a8a92, transparent: true, opacity: 0.85, depthWrite: false })); pts.frustumCulled = false; scene.add(pts); return { p, v, l, g, n, i: 0 }; })();
+  function puff(x, y, z) { for (let j = 0; j < 40; j++) { const i = SM.i++ % SM.n; SM.p[i * 3] = x + (Math.random() - 0.5) * 0.3; SM.p[i * 3 + 1] = y; SM.p[i * 3 + 2] = z + (Math.random() - 0.5) * 0.3; SM.v[i * 3] = (Math.random() - 0.5) * 0.9; SM.v[i * 3 + 1] = 0.6 + Math.random() * 0.9; SM.v[i * 3 + 2] = (Math.random() - 0.5) * 0.9; SM.l[i] = 1.2 + Math.random() * 0.8; } }
   function sparkle(x, y, z) { for (let j = 0; j < 40; j++) { const i = SP.i++ % SP.n; SP.p[i * 3] = x; SP.p[i * 3 + 1] = y; SP.p[i * 3 + 2] = z; SP.v[i * 3] = (Math.random() - 0.5) * 3; SP.v[i * 3 + 1] = Math.random() * 3.5; SP.v[i * 3 + 2] = (Math.random() - 0.5) * 3; SP.l[i] = 0.6 + Math.random() * 0.6; } }
 
   /* ---------- the camera ---------- */
@@ -189,7 +193,8 @@ export async function createTown(canvas) {
   function note() { if (!guide) return; const m = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.05), noteM.clone()); m.position.set(guide.position.x + 0.35, 2.0, guide.position.z); scene.add(m); flying.push({ m, a: 0 }); talk = 2.2; cheer = 1.0; }
   /* a miss: the false note is torn from the boy's hand and blows away up the street, tumbling (RULES 15: the mistake is seen in the town) */
   const falseM = new THREE.MeshStandardMaterial({ color: 0xf2d8c8, emissive: 0x7a2a1a, emissiveIntensity: 0.35, side: THREE.DoubleSide, transparent: true });
-  function blow() { if (!boy) return; const m = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.9), falseM.clone()); m.position.set(boy.position.x + 0.3, 1.4, boy.position.z + 0.6); scene.add(m); flying.push({ m, a: 0, blow: true }); }
+  /* it starts big, in front of the walkers (between them and the camera), so the eye catches it, then blows away past them (CASE-GDIR-1 review) */
+  function blow() { if (!boy) return; const m = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.4), falseM.clone()); m.position.set(boy.position.x + 0.8, 2.2, boy.position.z + 5); scene.add(m); flying.push({ m, a: 0, blow: true, z0: m.position.z }); }
   function loop(now) {
     requestAnimationFrame(loop);
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; t += dt;
@@ -200,6 +205,7 @@ export async function createTown(canvas) {
     const on = lanterns.filter(L => L.want > 0); LIGHTS.forEach((l, i) => { const L = on[on.length - 1 - i]; if (L) { l.position.set(L.x, 3.1, L.z); l.intensity = 9 * L.on; } else l.intensity = 0; });
     bridgeLamps.forEach((c, i) => { c.material.emissiveIntensity += ((chapter === 'c7' && lit >= N ? 2.4 : chapter === 'c7' ? 0.15 : 0) - c.material.emissiveIntensity) * Math.min(1, raw * 2); });
     waterT.offset.x += dt * 0.01;
+    placeG.children.forEach(o => { if (o.userData.clockHand) o.rotation.z = -t * 0.05 * o.userData.clockHand - (o.userData.clockHand === 1 ? 1.2 : 0); });
     /* the two walk to the lantern */
     walk.z += (walk.tz - walk.z) * Math.min(1, raw * 1.6); const moving = Math.abs(walk.tz - walk.z) > 0.05;
     /* the two walk ahead of the camera, far enough up the street to stand above the document panel (CASE-1-FIX review: Reb Tzvi was only a hat behind it) */
@@ -213,7 +219,7 @@ export async function createTown(canvas) {
     if (gP.armR) gP.armR.rotation.z = talk > 0 ? -1.2 - Math.sin(t * 6) * 0.3 : -0.08;
     cheer = Math.max(0, cheer - dt); talk = Math.max(0, talk - dt); sway = Math.max(0, sway - dt); shake = Math.max(0, shake - dt); slump = Math.max(0, slump - dt);
     for (let i = flying.length - 1; i >= 0; i--) { const f = flying[i]; f.a += dt; const k = f.a / 2.2;
-      if (f.blow) { f.m.position.y = 1.4 + Math.sin(f.a * 2.2) * 0.9 + f.a * 0.5; f.m.position.z -= dt * 6.5; f.m.position.x += Math.sin(f.a * 4) * dt * 2.2; f.m.rotation.x += dt * 5; }
+      if (f.blow) { f.m.position.y = 2.2 + Math.sin(f.a * 2.2) * 0.9 + f.a * 0.5; f.m.position.z -= dt * (f.a < 0.35 ? 1 : 7.5); f.m.position.x += Math.sin(f.a * 4) * dt * 2.2; f.m.rotation.x += dt * 5; }
       else if (k < 0.3) f.m.position.y = 2.0 + k * 1.5; else { f.m.position.y += dt * 1.4; f.m.position.z += dt * 5; f.m.position.x += Math.sin(f.a * 5) * dt; }
       f.m.rotation.z = Math.sin(f.a * 6) * 0.4; f.m.rotation.y += dt * 2; f.m.material.opacity = k < 0.7 ? 1 : Math.max(0, 1 - (k - 0.7) / 0.3);
       if (k >= 1) { scene.remove(f.m); f.m.geometry.dispose(); f.m.material.dispose(); flying.splice(i, 1); } }
@@ -221,7 +227,8 @@ export async function createTown(canvas) {
     for (let i = 0; i < SM.n; i++) { if (SM.l[i] <= 0) { SM.p[i * 3 + 1] = -99; continue; } SM.l[i] -= dt; SM.p[i * 3] += SM.v[i * 3] * dt; SM.p[i * 3 + 1] += SM.v[i * 3 + 1] * dt; SM.p[i * 3 + 2] += SM.v[i * 3 + 2] * dt; SM.v[i * 3] *= 0.98; SM.v[i * 3 + 2] *= 0.98; } SM.g.attributes.position.needsUpdate = true;
     if (tbox) tbox.visible = chapter === 'c7' && lit >= N; if (tbox && tbox.visible) boxGlow.material.opacity = 0.6 + Math.sin(t * 2.5) * 0.25;
     /* Reb Tzvi shakes his head at a miss: a quick side-to-side tilt; the boy's shoulders drop for a moment */
-    if (guide) guide.userData.fig.rotation.z = shake > 0 ? Math.sin(t * 17) * 0.09 * Math.min(1, shake) : talk > 0 ? Math.sin(t * 6) * 0.03 : 0;
+    /* a clear head shake: three swings side to side, the figure tilts and steps a little each way */
+    if (guide) { const sh = shake > 0 ? Math.sin(t * 15) * Math.min(1, shake) : 0; guide.userData.fig.rotation.z = shake > 0 ? sh * 0.17 : talk > 0 ? Math.sin(t * 6) * 0.03 : 0; guide.userData.fig.position.x = sh * 0.12; }
     if (boy && slump > 0) boy.position.y -= 0.12 * Math.min(1, slump * 2);
     aim(); cam.pos.lerp(cam.tp, Math.min(1, raw * 1.8)); cam.look.lerp(cam.tl, Math.min(1, raw * 2.2));
     camera.position.copy(cam.pos); if (sway > 0) camera.position.x += Math.sin(t * 22) * 0.08 * sway; camera.lookAt(cam.look);
@@ -243,7 +250,8 @@ export async function createTown(canvas) {
     flicker() { const L = lanterns[Math.max(0, lit - 1)]; if (L) L.flick = 1.1; sway = 0.6; },
     /* a miss in the town (RULES 15): the lantern he was walking to puffs out in smoke, the newest one sputters, the false note blows
        away up the street, Reb Tzvi shakes his head and the boy's shoulders drop. Funny, never frightening; nothing he has is lost. */
-    miss() { const L = lanterns[Math.min(N - 1, lit)], P = lanterns[Math.max(0, lit - 1)]; if (L) { puff(L.x, 3.2, L.z); if (L.want === 0) L.on = 0.9; L.flick = 0.8; }   /* it flares, sputters and goes out */ if (P && lit) P.flick = 1.4;
+    /* the lantern that puffs out is the one by the walkers, where his eye is (CASE-GDIR-1 review), never a lit one */
+    miss() { let L = null; if (guide) lanterns.forEach((q, k) => { if (k >= lit && (!L || Math.abs(q.z - guide.position.z) < Math.abs(L.z - guide.position.z))) L = q; }); L = L || lanterns[Math.min(N - 1, lit)]; const P = lanterns[Math.max(0, lit - 1)]; if (L) { puff(L.x, 3.2, L.z); if (L.want === 0) L.on = 0.9; L.flick = 0.8; }   /* it flares, sputters and goes out */ if (P && lit) P.flick = 1.4;
       blow(); shake = 1.3; slump = 0.9; sway = 0.5; },
     cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, note,
     stats() { return { pr, lit, chapter }; }

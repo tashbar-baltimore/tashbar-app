@@ -21,7 +21,9 @@ module.exports = async function (browser) {
   if (wsl.map(l => l.id).join(' ') !== units.map(n => 'WS' + n).join(' ')) out.fails.push('Snowline: Word Study levels ' + wsl.map(l => l.id).join(' ') + ' do not follow the units ' + units.join(' '));
   wsl.forEach((l, k) => { if (l.n !== k) out.fails.push(l.id + ' is not before the Grade 3 rungs'); if (l.skill !== 'WS.G2.U' + String(l.id.slice(2)).padStart(2, '0')) out.fails.push(l.id + ' skill code ' + l.skill + ' is not the map code');
     if (!fs.existsSync(path.join(R, 'v2', 'app', l.lesson + '.html'))) out.fails.push(l.id + ' has no lesson page ' + l.lesson);
-    ['read', 'sort', 'fit', 'rhyme'].forEach(k2 => { if (!l.items.some(d => d[0] === k2)) out.fails.push(l.id + ' has no ' + k2 + ' items'); }); });
+    ['read', 'sort', 'fit', 'rhyme'].forEach(k2 => { if (!l.items.some(d => d[0] === k2 || (k2 === 'sort' && d[0] === 'find'))) out.fails.push(l.id + ' has no ' + k2 + ' items'); });
+    /* RULES 12: never two gates; a find (a two-pile sort turned around) has three different words, and its two wrong words are sorted into another pile by the unit */
+    l.items.forEach((d, i) => { if ((d[0] === 'sort' || d[0] === 'find') && new Set(d.slice(2, 5)).size < 3) out.fails.push(l.id + '#' + i + ' ' + d[0] + ' has fewer than 3 gates'); }); });
   if (B.levels.length !== wsl.length) out.fails.push('Snowline bank: ' + B.levels.length + ' levels, want ' + wsl.length + ' (one per Word Study unit)');
   let n = 0, bad = [];
   B.levels.forEach((l, k) => {
@@ -46,8 +48,8 @@ module.exports = async function (browser) {
     if (B4.mountain !== G || !u4.length || B4.levels.map(l => l.id).join(' ') !== u4.map(n => 'G' + G + 'U' + n).join(' ')) out.fails.push('Snowline Level ' + G + ': levels ' + B4.levels.map(l => l.id).join(' ') + ' do not follow the units');
     let n4 = 0; const bad4 = [];
     B4.levels.forEach(l => { if (l.skill !== 'WS.G' + G + '.U' + String(l.id.slice(3)).replace(/^\d+/, d => d.padStart(2, '0'))) bad4.push(l.id + ' code ' + l.skill); if (!fs.existsSync(path.join(R, 'v2', 'app', l.lesson + '.html'))) bad4.push(l.id + ' no lesson page');
-      (G === 1 ? ['read', 'fit'] : ['read', 'sort', 'fit', 'rhyme']).filter(k2 => !(k2 === 'sort' && NOSORT[l.id])).forEach(k2 => { if (!l.items.some(d => d[0] === k2)) bad4.push(l.id + ' has no ' + k2); });   /* Level 1: Unit 1 has one vowel (no sort); some units have one rhyme family */
-      if (G === 1 && !l.items.some(d => d[0] === 'sort' || d[0] === 'rhyme')) bad4.push(l.id + ' has neither sort nor rhyme');
+      (G === 1 ? ['read', 'fit'] : ['read', 'sort', 'fit', 'rhyme']).filter(k2 => !(k2 === 'sort' && NOSORT[l.id])).forEach(k2 => { if (!l.items.some(d => d[0] === k2 || (k2 === 'sort' && d[0] === 'find'))) bad4.push(l.id + ' has no ' + k2); });   /* Level 1: Unit 1 has one vowel (no sort); some units have one rhyme family */
+      if (G === 1 && !l.items.some(d => d[0] === 'sort' || d[0] === 'find' || d[0] === 'rhyme')) bad4.push(l.id + ' has neither sort nor rhyme');
       l.items.forEach((d, i) => { n4++; const it = B4.item(l.id, i), a = B4.judge(l.id, i, '').right;
         if (it.gates.indexOf(a) < 0 || new Set(it.gates).size !== it.gates.length || it.gates.length < 2) bad4.push(l.id + '#' + i + ' gates');
         const p = H.prompt(it); if (!p.say || !H.remember(it, a) || !H.missSay(it, a) || !H.howTo(it).steps.length) bad4.push(l.id + '#' + i + ' help'); }); });

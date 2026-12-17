@@ -300,3 +300,4 @@ Same story (the Chanukah sefarim sale: prices with cents, recipes for the latkes
 
 ## Level 7 Math, seat 2L2 (session_019CjfB5C9Czo8Lgnvr7EfFc, 2026-12-17)
 Map: 13 Level 7 rows in program.json (Pre-Algebra chapters 1-7; chapters 1-2 are already Level 6). Batch 1 BUILT, review asked (MATH-L7-A): g7-math rat8a, rat8b, dec8, simp8, eq8, the class trip to the Yam HaMelach. Plan, decisions and checks: `v2/app/g7-math/HANDOFF.md`.
+- **Games (2026-12-17):** rat8a, rat8b, story8, simp8, eq8, ineq8 -> The Sky Bridges (level to come: Sky Bridges chapter c8 has I8 for MATH.NUM.L08.02; Level 7 needs levels at NUM.L08.01/03/05, ALG.L08.03-05: seat 2G2); dec8 -> The Builders' Yard (level to come: NUM.L08.04, seat 2G); prop8, scale8, pct8 stay "(game to find)" for BLEND (ratios, scale, percent).

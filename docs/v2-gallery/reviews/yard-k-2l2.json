@@ -1,0 +1,43 @@
+{
+ "id": "YARD-K (The Builders' Yard 2.0: chapter c00, The Tiny Yard, Levels K1-K5)",
+ "reviewer": "independent (built none of it): session_019CjfB5C9Czo8Lgnvr7EfFc, seat 2L2",
+ "date": "2026-12-17",
+ "kind": "game",
+ "files": [
+  "v2/app/games/yard/bank.js",
+  "v2/app/games/yard/game.js",
+  "v2/app/games/yard/help.js",
+  "v2/app/games/half.js"
+ ],
+ "how": "Read bank.js c00 (K1-K5 items, answer and show rules) and help.js (orders, miss lines, How to do it for Level K). My own play script on a fresh v2 build: ?lv=K1..K5 at 1366x768 and 390x844, the opening order, a wrong load on purpose (one block short, or one too many), Send, a frame 1.5 s after; then a K3 load made the other way (all blocks off, one beam on) to see how it is judged. node v2/tests/yard.js run as well (result below). Sound not heard (headless).",
+ "verdict": "Needs work: 1 must-fix (a way that skips the skill is paid in every K3 order), 2 changes",
+ "wrong": [
+  "K3 'Make a beam: 7 and ? make 10.': taking all 7 blocks off and putting one beam on is judged RIGHT and paid (load 0 hundreds, 1 ten, 0 ones; first-try pay 0 -> 1). The same two moves win every K3 order (1 and ?, 2 and ?, ... 9 and ?), so a boy can collect the money without ever counting on to 10. MISTAKES 67 (a build checked by its count, not by the way the ask names: '7 and what make 10' means blocks put on to the 7). Fix: in K3 keep the 7 on the wagon (block − stops at the start) and the beam buttons off; the only way to 10 is blocks on, one at a time, until they trade. Then play this way in v2/tests/yard.js: it must be judged wrong (or not be possible)."
+ ],
+ "changes": [
+  "1 (must, above): K3 cannot be won by swapping the blocks for a beam.",
+  "2: At 390 the white number plate under the K3 wagon covers its blocks (the '7' and the '9' plates sit right on top of them; frames K3-390 order and miss). In make-ten he must see and count the blocks he has; move the plate below the wheels or make it smaller at 390, as at 1366 where the blocks show above it.",
+  "3: The plate shows the start number after the load changes and after a miss (K4 '7 − 4': three blocks on the wagon, the plate still says 7; at 1366 '2 + 4' shows 2 over 5 blocks). A Kindergarten boy reads the plate as 'what is on the wagon'. Show what is on it now, or no number while he loads."
+ ],
+ "checked_and_fine": [
+  "Rule 15: every miss I made shows in the yard first: a big bright '+1' marker over the missing block (K1, K2, K3, K4 at 1366 and 390), extra blocks fall off (K1 two too many), then one short line ('1 block missing.', '2 blocks too many.'). Nothing covers the spot.",
+  "Two-right test on the data: K1 and K2 builds have one count each; K3 '<k> and ? make 10' has one missing number (10 − k, k 1-9); K4 a + b and a − b within 10 (b < a, so never 0 left, never a minus answer); K5 t × 10 + 10 for t 1-8: one sum each; the K5 wagon cannot go past 9 beams, so a slab never appears in Level K. No 'after' asks (MISTAKES 66).",
+  "Rule 12: every move is a build on the wagon with + and − for beams and blocks: never a two-way pick.",
+  "Rule 11 (Level K): every order is spoken (help.js say lines: 'seven and what make ten? Put on blocks to make a beam.'), the number is the biggest thing on the order card, How to do it lines are 8 words or fewer.",
+  "K4 take-away is shown as '7 − 4 =' with the tag '4 less' (never '+ −4').",
+  "half.js: g0-math count, teen, ten, join, take, tens open K1-K5 (the lesson half)."
+ ],
+ "scores": {
+  "games/yard K1": { "teaching": 4, "words": 4, "appeal": 3, "every answer right": 4 },
+  "games/yard K2": { "teaching": 4, "words": 4, "appeal": 3, "every answer right": 4 },
+  "games/yard K3": { "teaching": 2, "words": 4, "appeal": 3, "every answer right": 2, "why": "the beam swap is paid as right (change 1); the plate hides the blocks at 390 (change 2)" },
+  "games/yard K4": { "teaching": 3, "words": 4, "appeal": 3, "every answer right": 4, "why": "the plate keeps the start number under a changed load (change 3)" },
+  "games/yard K5": { "teaching": 4, "words": 4, "appeal": 3, "every answer right": 4 }
+ },
+ "rule17_stand_ins_seen": "The people (the boy at the wagon, the foreman) are still built from boxes in code, as in the rest of the yard; GDIR lists them for the whole game (RULES 17). Not new in this step.",
+ "three_that_matter": [
+  "K3: the beam swap wins every order without the skill (must fix, MISTAKES 67).",
+  "K3 at 390: the plate covers the blocks he must count.",
+  "The plate shows the start, not what is on the wagon."
+ ]
+}

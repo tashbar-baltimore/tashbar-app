@@ -357,35 +357,35 @@
      },
      {
       "skill": "closed and open syllables",
-      "lesson": "",
+      "lesson": "/g2-words/ws26.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U26",
       "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "VCe syllables",
-      "lesson": "",
+      "lesson": "/g2-words/ws27.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U27",
       "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "consonant + le",
-      "lesson": "",
+      "lesson": "/g2-words/ws28.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U28",
       "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "vowel team syllables",
-      "lesson": "",
+      "lesson": "/g2-words/ws29.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U29",
       "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "r-controlled syllables",
-      "lesson": "",
+      "lesson": "/g2-words/ws30.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U30",
       "ladder": "READ.PHON.L03.01"
@@ -1509,6 +1509,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g3-math/time3.html",
+      "game": "none yet: no game practices telling time (waits on a game for it)",
       "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
      },
      {
@@ -1537,6 +1538,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g3-math/geo3.html",
+      "game": "none yet: no game practices shapes (waits on a game for it)",
       "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
      },
      {
@@ -1545,6 +1547,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g3-math/per3.html",
+      "game": "none yet: no game practices perimeter (waits on a game for it)",
       "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
      },
      {
@@ -1553,6 +1556,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g3-math/unit3.html",
+      "game": "none yet: no game practices units of measure (waits on a game for it)",
       "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
      },
      {
@@ -1561,6 +1565,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g3-math/dec3.html",
+      "game": "none yet: no game practices tenths and money (waits on a game for it)",
       "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
      }
     ],
@@ -1979,7 +1984,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.FRAC.L07.01",
       "plan": "/g6-math/frac7.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges (level to come)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
       "status": "built: Level 6 batch 2 (2L), passed review (MATH-L6-B)"
      },
@@ -2101,9 +2106,9 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L08.01",
       "plan": "/g7-math/rat8a.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges (level to come)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "built: Level 7 batch 1 (2L2), review asked (MATH-L7-A)"
+      "status": "passed review (MATH-L7-A, REV3): meets every rule"
      },
      {
       "skill": "Rational numbers: multiply and divide",
@@ -2111,9 +2116,9 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L08.03",
       "plan": "/g7-math/rat8b.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges (level to come)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "built: Level 7 batch 1 (2L2), review asked (MATH-L7-A)"
+      "status": "passed review (MATH-L7-A, REV3): meets every rule"
      },
      {
       "skill": "Fractions as decimals that end or repeat",
@@ -2121,9 +2126,9 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L08.04",
       "plan": "/g7-math/dec8.html",
-      "game": "(game to find)",
+      "game": "The Builders' Yard (level to come)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "built: Level 7 batch 1 (2L2), review asked (MATH-L7-A)"
+      "status": "passed review (MATH-L7-A, REV3): meets every rule"
      },
      {
       "skill": "Distributive property; combine like terms to simplify",
@@ -2131,9 +2136,9 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L08.03",
       "plan": "/g7-math/simp8.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges (level to come)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "built: Level 7 batch 1 (2L2), review asked (MATH-L7-A)"
+      "status": "passed review (MATH-L7-A, REV3): meets every rule"
      },
      {
       "skill": "Two-step equations; write equations",
@@ -2141,59 +2146,59 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L08.04",
       "plan": "/g7-math/eq8.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges (level to come)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "built: Level 7 batch 1 (2L2), review asked (MATH-L7-A)"
+      "status": "passed review (MATH-L7-A, REV3): meets every rule"
      },
      {
       "skill": "Rational number stories (four quadrants, below sea level)",
-      "lesson": "",
+      "lesson": "/g7-math/story8.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L08.05",
       "plan": "/g7-math/story8.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges (level to come)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "planned: Level 7 batch 2 (2L2)"
+      "status": "built: Level 7 batch 2 (2L2), review asked (MATH-L7-B)"
      },
      {
       "skill": "Variables on each side; inequalities",
-      "lesson": "",
+      "lesson": "/g7-math/ineq8.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L08.05",
       "plan": "/g7-math/ineq8.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges (level to come)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "planned: Level 7 batch 2 (2L2)"
+      "status": "built: Level 7 batch 2 (2L2), review asked (MATH-L7-B)"
      },
      {
       "skill": "Ratios, unit rates, proportions; proportional relationships",
-      "lesson": "",
+      "lesson": "/g7-math/prop8.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L08.01",
       "plan": "/g7-math/prop8.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges (level to come)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "planned: Level 7 batch 2 (2L2)"
+      "status": "built: Level 7 batch 2 (2L2), review asked (MATH-L7-B)"
      },
      {
       "skill": "Scale drawings, similar figures",
-      "lesson": "",
+      "lesson": "/g7-math/scale8.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.GEO.L08.01",
       "plan": "/g7-math/scale8.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges (level to come)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "planned: Level 7 batch 2 (2L2)"
+      "status": "built: Level 7 batch 2 (2L2), review asked (MATH-L7-B)"
      },
      {
       "skill": "Percent: proportion, equation, percent of change",
-      "lesson": "",
+      "lesson": "/g7-math/pct8.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L08.02",
       "plan": "/g7-math/pct8.html",
-      "game": "(game to find)",
+      "game": "The Sky Bridges (level to come)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "planned: Level 7 batch 2 (2L2)"
+      "status": "built: Level 7 batch 2 (2L2), review asked (MATH-L7-B)"
      },
      {
       "skill": "Simple interest (rebbe checks: ribbis)",

@@ -1,0 +1,39 @@
+{
+ "batch": "GRAM-G6-A re-review (grammar g6-3, one check item)",
+ "reviewer": "independent (built no grammar): session_01BjtXCQkc7QuAiGgQWgEtM8, seat FIX4",
+ "date": "2026-12-17",
+ "kind": "lesson re-review",
+ "supersedes": [
+  "grammar-g6-a-rev4.json"
+ ],
+ "how": "Read the fixed check Who's right? and the lesson's other Who's right? (Together) against MISTAKES 83 and the two-right test; G2ONLY=grammar/g6-3: Done at 1366 and at 390 with misses, 2 OK, 0 fails. Only g6-3 is scored here; g6-1, g6-2, g6-4, g6-5 keep REV4's Pass.",
+ "lessons": {
+  "grammar/g6-3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixed": "Check 'Ezra and Akiva sang. What does it have?': each boy now gives a believable reason (Avrumi 'A compound predicate. It has and in it.', Yehuda 'A compound sentence. Two names are joined.', Binyamin 'A compound subject. Two boys share sang.'); the How to do it says why each wrong reason fails. Only Binyamin is right. The Together Who's right? already gave reasons.",
+   "notes": "Small, no change needed now: 'Tap every line that needs a comma' uses short joins ('The boys sang and the fathers clapped.'); some style books let very short joins skip the comma, but the lesson teaches the school rule and the two lines with one subject are plainly no-comma, so one right set stands."
+  }
+ },
+ "result": "g6-3 Pass, 0 wrong answers.",
+ "top3_for_builder": [
+  "None needed for g6-3."
+ ]
+}

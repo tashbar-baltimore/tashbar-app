@@ -30,10 +30,33 @@ const SFX = (function () {
   function A() { if (S.mute) return null; try { S.ac = S.ac || new (window.AudioContext || window.webkitAudioContext)(); if (S.ac.state === 'suspended') S.ac.resume(); return S.ac; } catch (e) { return null; } }
   function thud(f, dur, vol) { const a = A(); if (!a) return; const b = a.createBuffer(1, a.sampleRate * dur, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
     const s = a.createBufferSource(); s.buffer = b; const fl = a.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = f; const g = a.createGain(); g.gain.value = vol; s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(); }
-  return { stamp() { thud(520, 0.18, 0.7); }, tap() { thud(2400, 0.04, 0.25); }, paper() { thud(5000, 0.12, 0.12); }, lamp() { S.tone([[880, .08, .07], [1320, .14, .06]]); },
-    fizzle() { thud(900, 0.45, 0.35); S.tone([[330, .12, .06], [247, .22, .05]]); } };   /* a miss: a soft puff and two falling notes, a little funny */
+  return { ac: A, stamp() { if (!SND.play('sfx-thunk', 0.55)) thud(520, 0.18, 0.7); }, tap() { thud(2400, 0.04, 0.25); }, paper() { if (!SND.play('sfx-paper-1', 0.3)) thud(5000, 0.12, 0.12); }, lamp() { S.tone([[880, .08, .07], [1320, .14, .06]]); },
+    fizzle() { thud(900, 0.45, 0.3); SND.play('game-sfx-soft-miss', 0.5); setTimeout(() => SND.play('game-sfx-wind', 0.35), 250); } };   /* a miss: a soft puff and two falling notes, a little funny */
 })();
 
+/* GDIR change 2 (Sound, RULES 16-17): real sounds from the shared library (art/sounds, served at /sounds), never only made-up tones.
+   The street has its own music: a sneaky tiptoe tune (mus-silly-think) that starts muffled and opens up, a little faster, as the lanterns
+   light (the case gets closer); a chapter test plays tense guitars (mus-rock-think); the case closed plays the big winner music. */
+const SND = (function () {
+  const buf = {}, busy = {};
+  function get(n) { const a = SFX.ac(); if (!a) return null; if (buf[n] || busy[n]) return buf[n] || null;
+    busy[n] = fetch('/sounds/' + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => a.decodeAudioData(b)).then(d => { buf[n] = d; }, () => { buf[n] = null; }); return null; }
+  function play(n, vol, rate) { const a = SFX.ac(); if (!a) return false; const b = get(n); if (!b) { if (busy[n] && buf[n] === undefined) busy[n].then(() => buf[n] && play(n, vol, rate)); return buf[n] === undefined; }
+    const s = a.createBufferSource(), g = a.createGain(); s.buffer = b; s.playbackRate.value = rate || 1; g.gain.value = vol || 0.5; s.connect(g); g.connect(a.destination); s.start(); return true; }
+  let mus = null, want = null, open = 0;
+  function music(n, vol, loop) { want = n; if (mus) { const m = mus; mus = null; try { m.g.gain.setTargetAtTime(0, m.a.currentTime, 0.25); m.s.stop(m.a.currentTime + 1.2); } catch (e) {} }
+    if (!n) return; const a = SFX.ac(); if (!a) return; const b = get(n);
+    if (!b) { if (busy[n]) busy[n].then(() => { if (want === n && !mus) music(n, vol, loop); }); return; }
+    const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; s.loop = loop !== false; f.type = 'lowpass'; f.frequency.value = 900 + open * 7000;
+    s.playbackRate.value = 0.97 + open * 0.08; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(a.destination); s.start();
+    mus = { a, s, f, g, vol: vol || 0.3 }; g.gain.setTargetAtTime(S.mute ? 0 : mus.vol, a.currentTime, 0.4); }
+  /* k from 0 to 1: how close the case is in this run */
+  function tension(k) { open = Math.max(0, Math.min(1, k)); if (!mus) return; const t = mus.a.currentTime; mus.f.frequency.setTargetAtTime(900 + open * 7000, t, 0.5); mus.s.playbackRate.setTargetAtTime(0.97 + open * 0.08, t, 0.8); }
+  setInterval(() => { if (mus) mus.g.gain.setTargetAtTime(S.mute ? 0 : mus.vol, mus.a.currentTime, 0.1); }, 300);
+  document.addEventListener('visibilitychange', () => { const a = SFX.ac(); if (a && !S.mute) { if (document.hidden) a.suspend(); else a.resume(); } });
+  ['sfx-thunk', 'sfx-whoosh-2', 'game-sfx-page', 'game-sfx-soft-miss', 'game-sfx-wind'].forEach(n => setTimeout(() => get(n), 50));
+  return { play, music, tension, get, state: () => ({ want, playing: !!mus, open, loaded: Object.keys(buf).filter(k => buf[k]) }) };
+})();
 const $ = s => document.querySelector(s), ui = $('#ui');
 let W = null, R = null, cur = null, armed = false, seq = 0, inp = null;
 S.mount({ grower: { label: 'Lanterns lit', slots: RUN }, key: 'case' });
@@ -88,6 +111,7 @@ function start(id, boss) {
   R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now() };
   S.mount({ grower: { label: boss ? 'Crack the clue' : 'Lanterns lit', slots: n }, key: 'case' });
   W.setChapter(ch); W.light(0); W.shot('walk');
+  SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
   ui.innerHTML = '<div class="cf-run"><div id="hud"></div><div class="cf-case" id="case"></div><div class="cf-desk" id="desk"></div><div class="cf-why" id="why" hidden></div></div>';
   hud(); caseStrip();
   const st = H.STORY[ch], lines = boss ? [st[0] + ': crack the clue!', 'Notes from every lesson here. Get ' + BOSS_PASS + ' of ' + BOSS + ' right.'] : [st[0] + '. ' + st[1], 'Today: ' + stop(B.level(id).name)];
@@ -188,13 +212,13 @@ function send(val, el) {
 }
 function right(it, el) {
   if (!it.again) R.right++;
-  if (!it.again && !R.boss && R.right % NOTE === 0) { caseStrip(TZVI[R.right / NOTE - 1] || '', true); W.note(); SFX.paper(); }
+  if (!it.again && !R.boss && R.right % NOTE === 0) { caseStrip(TZVI[R.right / NOTE - 1] || '', true); W.note(); SND.play('game-sfx-page', 0.6); }
   else if (!it.again && R.boss) caseStrip(R.right + ' of ' + BOSS_PASS + ' to crack the clue.');
   R.streak++; R.best = Math.max(R.best, R.streak); P.docs++;
   const rv = B.reveal(it.lv, it.i);
   if (rv.at != null && rv.at >= 0 && typeof rv.fixed === 'string') { const w = document.querySelector('.cf-w[data-i="' + rv.at + '"]'); if (w) { w.textContent = words(rv.fixed)[rv.at]; w.classList.add('fixed'); } }
   if (it.kind === 'pick') { const g = $('#gap'); if (g) { g.textContent = rv.right; g.classList.add('fixed'); } }
-  S.right(el || $('#paper')); SFX.lamp(); W.light(Math.min(R.boss ? BOSS : RUN, W.lit() + 1), true); W.cheer(); setTimeout(hud, 460);
+  S.right(el || $('#paper')); SFX.lamp(); SND.play('sfx-whoosh-2', 0.3, 1.25); SND.tension(R.right / (R.boss ? BOSS : RUN)); W.light(Math.min(R.boss ? BOSS : RUN, W.lit() + 1), true); W.cheer(); setTimeout(hud, 460);
   const run = R; setTimeout(() => { if (R === run) next(); }, 1100);
   save();
 }
@@ -210,17 +234,20 @@ const same = (a, b) => String(a).replace(/[’‘]/g, "'").replace(/[“”]/g, 
 /* RULES 15 (GDIR 2026-12-17, change 1): a miss is SEEN, on the note itself and in the street, never a card over the street.
    On the note: the mistake flashes red (struck, or a caret where a mark is missing), then turns into the right one, glowing gold;
    the right stamp gets a glowing outline; a letter's parts slide into the right order. In the street: W.miss(). Then one short line. */
+const hisStamp = (it, rv) => typeof it.sent === 'string' && (it.kind === 'pick' || it.kind === 'fix') && !same(it.sent, rv.right) ? it.sent : null;
 function showOnPaper(it, rv) {
   if (rv.kind === 'order') { const s = $('#seal'); if (!s) return; s.classList.add('bad');
     setTimeout(() => { s.classList.remove('bad'); s.classList.add('fixed'); s.innerHTML = rv.fixed.map((p, k) => '<li style="animation-delay:' + (k * 0.12) + 's">' + esc(p) + '</li>').join(''); }, 1100); return; }
   document.querySelectorAll('.cf-stamp').forEach(b => { if (same(b.dataset.a, rv.right)) b.classList.add('right'); });
-  if (rv.kind === 'pick') { const g = $('#gap'); if (g) { g.classList.add('bad'); setTimeout(() => { g.classList.remove('bad'); g.textContent = rv.right; g.classList.add('fixed', 'pop'); }, 1100); } return; }
+  /* HIS stamp goes on the note first, struck in red, then the right one in gold (CASE-GDIR-1 review: what he did and the fix, in one place) */
+  const his = hisStamp(it, rv);
+  if (rv.kind === 'pick') { const g = $('#gap'); if (g) { g.classList.add('bad'); if (his) g.innerHTML = strike(his, rv.right); setTimeout(() => { g.classList.remove('bad'); g.textContent = rv.right; g.classList.add('fixed', 'pop'); }, 1100); } return; }
   const a = words(rv.shown), b = words(rv.fixed);
   if (rv.shown === rv.fixed) { const p = $('#paper'); if (p) p.classList.add('clean'); return; }   /* it was clean: the paper glows clean, the Clean stamp glows */
   const els = [...document.querySelectorAll('#paper .cf-w')];
   if (a.length !== b.length) { const p = $('#paper .cf-text'); if (p) setTimeout(() => { p.innerHTML = esc(rv.fixed); p.classList.add('fixed'); }, 1100); return; }
   if (it.kind === 'multi') { const want = new Set(String(rv.right).split(',').map(Number)); inp.picks.forEach(k => { if (!want.has(k) && els[k]) els[k].classList.add('no'); }); }
-  a.forEach((x, k) => { if (x === b[k] || !els[k]) return; const e = els[k]; e.classList.remove('glow', 'on', 'no'); e.classList.add('bad'); e.innerHTML = strike(x, b[k]);
+  a.forEach((x, k) => { if (x === b[k] || !els[k]) return; const e = els[k]; e.classList.remove('glow', 'on', 'no'); e.classList.add('bad'); e.innerHTML = strike(his && k === it.glow ? his : x, b[k]);
     setTimeout(() => { e.classList.remove('bad'); e.textContent = b[k]; e.classList.add('fixed', 'pop'); }, 1100); });
 }
 function whyCard(it, rv) {   /* the full card, behind "How to do it" after a miss: the note, the fixed note, the rule */
@@ -248,8 +275,8 @@ function miss(it, el) {
   setTimeout(() => { if (R !== run || seq !== my || !d) return;
     /* the line and Next take the tools' place, so the desk does not grow over Reb Tzvi and the boys (they shake their heads there);
        a pick with no gap on the note keeps the right stamp, glowing, at the front of the line: it is the fix he must see */
-    const t = $('#tools'), keep = rv.kind === 'pick' && !/_{2,}/.test(rv.shown), a = document.createElement('div');
-    a.className = 'cf-after'; a.innerHTML = (keep ? '<span class="cf-stamp right" aria-label="The right one">' + esc(rv.right) + '</span>' : '') + '<p class="cf-short">' + esc(rv.why.charAt(0).toUpperCase() + rv.why.slice(1)) + '</p>' + go('Next', 'gotit');
+    const t = $('#tools'), keep = rv.kind === 'pick' && !/_{2,}/.test(rv.shown), his = hisStamp(it, rv), a = document.createElement('div');
+    a.className = 'cf-after'; a.innerHTML = (keep && his ? '<span class="cf-stamp cf-was" aria-label="Your stamp"><s>' + esc(his) + '</s></span>' : '') + (keep ? '<span class="cf-stamp right" aria-label="The right one">' + esc(rv.right) + '</span>' : '') + '<p class="cf-short">' + esc(rv.why.charAt(0).toUpperCase() + rv.why.slice(1)) + '</p>' + go('Next', 'gotit');
     if (t) t.replaceWith(a); else d.appendChild(a);
     S.speak(rv.why.replace(/[“”"]/g, ''));
     let gone = false; $('#gotit').onclick = () => { if (gone || R !== run) return; gone = true; next(); }; }, 1600);
@@ -263,7 +290,7 @@ function howTo(it) {
 
 /* ---------- 4. the end of a run ---------- */
 let FROM = false;   /* true: opened by a lesson (games/half.js); 'on' after the bridge line */
-function backToLesson() { try { S.speak(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
+function backToLesson() { SND.music(null); try { S.speak(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
 function finish() {
   const r = R; R = null; cur = null; armed = false;
   const ok = r.right; let html, say, win;
@@ -284,6 +311,10 @@ function finish() {
     say = pass ? 'Notes read!' + (opens ? ' Now crack the clue!' : '') : 'Good work! Get ' + PASS + ' right to pass. Try again!';
   }
   save(); W.light(r.boss ? (win ? 20 : W.lit()) : W.lit()); W.shot('end');
+  /* the finale sting: the case closed plays the big winner music; a clue found, the chapter jingle; a level passed, a sparkle */
+  const closedNow = r.boss && win && r.ch === 'c7';
+  SND.music(closedNow ? 'mus-win-epic' : null, 0.4, false);
+  if (!closedNow && win) SND.play(r.boss ? 'game-jingle-chapter' : 'game-sfx-sparkle', 0.55);
   const again = () => r.boss ? start(null, r.boss) : start(r.lv);
   if (FROM) {
     ui.innerHTML = '<div class="cf-end"><div class="cf-endcard">' + html + '<div class="cf-endbtns">' + go('Back to the lesson') + '<button class="cf-plain" id="toboard">' + (win ? 'Play on' : 'Try again') + '</button></div></div></div>';
@@ -303,7 +334,7 @@ addEventListener('keydown', e => {
 
 (async function () {
   W = await createTown($('#world'));
-  window.__case = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, kind: cur.kind }, armed, P, stage: S.state() }), send, sendNow, start, board, title, block, part, inp: () => inp };
+  window.__case = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, kind: cur.kind }, armed, P, stage: S.state() }), send, sendNow, start, board, title, block, part, inp: () => inp, snd: () => SND.state() };
   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
   FROM = q.get('from') === 'lesson' && window.parent !== window;
   const want = B.level(q.get('lv') || '') || rung.find(l => !(P.lv[l.id] || {}).pass) || rung[0];

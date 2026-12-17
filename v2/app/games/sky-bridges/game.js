@@ -65,6 +65,22 @@ function go(label, id, dis) { return '<button class="st-go" id="' + (id || 'go')
 function bubble(lines) { return '<div class="sk-bubble">' + lines.map(l => '<p>' + esc(l) + '</p>').join('') + '</div>'; }
 
 /* ---------- 1. the opening ---------- */
+/* the story (GREAT-GAMES 1; order GAMES-SKY-4 items 7-9): three painted pictures, one spoken line each, before his first road.
+   The picture drifts in slowly; Next (or 6 s) moves on. A boy who has seen it gets it again from the title (Watch the story). */
+const STORY = [['/pics/game-sky-open-1.webp', 'Last night a big storm broke the sky bridges.', 'A storm at dusk snaps the bridges between the floating villages', 50],
+  ['/pics/game-sky-open-2.webp', 'The villages are cut off. Our friends are calling us!', 'Villagers on a far island wave across the empty gap', 96],
+  ['/pics/game-sky-open-3.webp', 'Take the cart, bridge builder. Your answer is your beam!', 'Reb Ezra points across the gap while the boy grips the plank cart', 12]];   /* the number: where a tall phone screen looks (left %) */
+function story(then) {
+  let k = 0, t = 0;
+  const show = () => { clearTimeout(t); if (k >= STORY.length) return then();
+    const [pic, line, alt, fx] = STORY[k];
+    ui.innerHTML = '<div class="sk-story" style="--pic:url(' + pic + ');--fx:' + fx + '%"><div class="sk-storypic" role="img" aria-label="' + esc(alt) + '"></div>' +
+      '<div class="sk-storycap">' + bubble([line]) + go(k < STORY.length - 1 ? 'Next' : 'Let\u2019s build!', 'storynext') + '</div></div>';
+    S.speak(line); if (k === 0) SFX.wind();
+    const nx = () => { k++; show(); };
+    $('#storynext').onclick = nx; t = setTimeout(() => { if ($('#storynext')) nx(); }, 6500); };
+  show();
+}
 function title() {
   W.reset(); W.upgrades(gear()); W.shot('title');
   const first = !P.seen;
@@ -73,7 +89,8 @@ function title() {
   ui.innerHTML = '<div class="sk-titlebg" style="background-image:url(/pics/game-sky-title.webp)"></div><div class="sk-title"><h1>The Sky Bridges</h1><p class="sk-sub">Your answer is your beam.</p>' + bubble(lines) +
     '<div class="sk-show">' + beamPic(3, 4) + '<span>3 + 4 = 7: a beam of 7 planks</span></div>' + go(first ? 'Start' : 'To the map') + '</div>';
   S.speak(lines.join(' '));
-  $('#go').onclick = () => { P.seen = true; save(); SFX.start(); first ? start(nextLevel().id) : map(); };
+  $('#go').onclick = () => { P.seen = true; save(); SFX.start(); first ? story(() => start(nextLevel().id)) : map(); };
+  if (!first) { const b = document.createElement('button'); b.className = 'sk-again'; b.textContent = 'Watch the story'; b.onclick = () => story(title); $('.sk-title').appendChild(b); }
 }
 function beamPic(a, b) { let o = '', x = 4; for (let i = 0; i < a + b; i++) { o += '<rect x="' + x + '" y="6" width="26" height="22" rx="4" fill="' + (i < a ? H.BLUE : H.GOLD) + '" stroke="#3a2a14" stroke-width="2"/>'; x += 30; }
   return '<svg viewBox="0 0 ' + (x + 4) + ' 34" width="' + (x + 4) + '" aria-hidden="true">' + o + '</svg>'; }
@@ -132,6 +149,9 @@ function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<
 const left = () => R.q.length - R.k + R.again.length;   /* bridges still to build after the one on screen */
 function banner(text, stay) { const b = $('#banner'); if (!b || (R && R.fix && !stay && b.dataset.stay)) return; b.dataset.stay = stay ? '1' : ''; b.textContent = text; b.hidden = false; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); clearTimeout(banner.t); if (!stay) banner.t = setTimeout(() => { b.hidden = true; }, 2600); }
 
+/* the chapter's last level is its boss road (GREAT-GAMES 2: a big final level that feels different): THE STORM GATE, its last bridges at night
+   in lightning and wind. No timer comes with it: the fuse stays only on roads he has passed. */
+function bossRoad() { const L = B.level(R.lv), ch = B.levels.filter(l => l.ch === L.ch); return ch.length > 1 && ch[ch.length - 1].id === L.id; }
 function next() {
   if (!R || !$('#why') || R.fix) return;   /* SKY-R15 review: nothing re-deals the card while he builds it right */
   $('#why').hidden = true;
@@ -157,7 +177,8 @@ function next() {
   if (n === 10 && !R.surged) { R.surged = true; W.surge(); SFX.wind(); banner('The storm is coming! Build fast!'); }
   else if (n === 11 && R.rush) { banner('STORM RUN! Beat the fuse three times!'); SFX.page(); MUSIC.play('game-music-boss'); }
   else if (n === 11 && R.gale) { banner('The storm is close! Keep building!'); SFX.wind(); W.gust(3); MUSIC.play('game-music-boss'); }
-  else if (rest === 2) { banner('The Great Gap! Three beams to the market!'); SFX.page(); MUSIC.play('game-music-boss'); }
+  else if (rest === 4 && bossRoad() && !R.gate) { R.gate = true; W.night(true); banner('THE STORM GATE! Night falls on the last bridges of the chapter!'); W.flash(); SFX.wind(); W.gust(4); MUSIC.play('game-music-boss'); }
+  else if (rest === 2) { banner(R.gate ? 'Through the storm: three beams to the market!' : 'The Great Gap! Three beams to the market!'); SFX.page(); MUSIC.play('game-music-boss'); }
   else if (R.move === 'who') { banner('Who’s right? Tap the friend with the right beam.'); }
   else if (R.move === 'pick') { banner('Pick the beam that fits!'); }
   else if (R.move === 'check') { banner('Check the beam! Does it fit?'); }

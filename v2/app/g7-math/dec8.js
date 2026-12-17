@@ -19,7 +19,7 @@
     while (rem && seen[rem] == null && ds.length < 20) { seen[rem] = ds.length; rem *= 10; ds.push(Math.floor(rem / b)); rem %= b; }
     if (!rem) return { n: ds.join(''), r: '' };
     return { n: ds.slice(0, seen[rem]).join(''), r: ds.slice(seen[rem]).join('') }; };
-  var OV = function (t) { return '<span style="text-decoration:overline;text-decoration-thickness:3px">' + t + '</span>'; };
+  var OV = function (t) { return '<span style="display:inline-block;border-top:3px solid currentColor;line-height:0.95;padding-top:1px">' + t + '</span>'; };
   var show = function (d) { return '0.' + d.n + (d.r ? OV(d.r) : ''); };   /* 0.1 with a bar over 6 */
   var val = function (d) { var n = d.n.length, v = d.n ? +d.n / Math.pow(10, n) : 0; if (d.r) v += +d.r / ((Math.pow(10, d.r.length) - 1) * Math.pow(10, n)); return v; };
   var coprime = function (b) { var a; do { a = R(1, b - 1); } while (gcd(a, b) !== 1); return a; };
@@ -99,8 +99,8 @@
     PV.ask(sc, { kind: 'pad', n: 0.4, max: 3, dec: true, say: 'Write it as a decimal.', show: B('2/5 = ' + Q), short: '2/5', why: '20 ÷ 5 = 4: <b>0.4</b>.', pay: '0.4!' }, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Does a remainder come back?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 1/3 as a decimal? Who\'s right?', show: B('1/3'),
-      opts: [{ name: 'Avrumi', say: '0.3', pic: PIC.avrumi }, { name: 'Binyamin', say: '0.' + OV('3'), pic: PIC.binyamin }, { name: 'Yehuda', say: '0.13', pic: PIC.yehuda }], right: 1,
-      why: '1 ÷ 3 = 0.333... forever: <b>0.' + OV('3') + '</b>. Avrumi stopped too soon: 0.3 is 3/10. Yehuda wrote the 1 and the 3 as digits.', pay: 'Binyamin drew the bar!' }, 'learn', PV.go);
+      opts: [{ name: 'Avrumi', say: '0.' + OV('3') + '. The 3s never stop.', pic: PIC.avrumi }, { name: 'Binyamin', say: '0.3. 1 ÷ 3 is 0.3.', pic: PIC.binyamin }, { name: 'Yehuda', say: '0.13. A 1 and a 3.', pic: PIC.yehuda }], right: 0,
+      why: '1 ÷ 3 = 0.333... forever: <b>0.' + OV('3') + '</b>. Binyamin stopped too soon: 0.3 is 3/10. Yehuda wrote the 1 and the 3 as digits.', pay: 'Avrumi drew the bar!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Simplest form first. Then look at the bottom.', true]; PV.ask(sc, I.ends(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Divide until a remainder comes back.', true]; PV.ask(sc, I.bar(), 'learn', PV.go); } });

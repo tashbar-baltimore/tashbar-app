@@ -182,3 +182,12 @@ The HoS's note at the top of this card, and REV5's two musts (`reviews/sky-bridg
 2. **Card jumping during the fix:** could not make it happen (a watcher on the card and banner over 9 s, three misses, saw no change), so both doors are shut: `next()` does nothing while he builds it right, and a passing banner cannot replace the miss line then. The test now watches the fix screen for 1.5 s after every miss and fails if it changes.
 3. **Long-miss outline too faint:** the right length is now plank by plank, 0.62 strong with a gold and a dark edge, and the glow sits behind it (the pulse no longer fades it to 0.2). Seen at 1366: "0 + 6" shows six gold planks across the gap.
 4. **People stand still (1L's GREAT-GAMES note):** while they wait, the boy, Reb Ezra and the villagers now make a small life move every 7 s or so, each at his own time: shift weight, shade the eyes and look across the gap, a little bounce (`world.js`, `pose` idle). Sky test 10 OK.
+
+## GAMES-SKY-4 placed (2026-12-17, seat 2G2; PROMPT-V6 section 2A steps 2-3)
+- **Painted people:** the boy, Reb Ezra and the four finale villagers are now the painted sheets, on panels that always face the camera. The mood picks the pose: he walks (two steps), thinks while you type, cheers, says "oops" as the beam gives way, climbs the rope ladder; Reb Ezra walks, points, claps, and **kneels at the top of the ladder to help him up**. Code adds only the bob, a lean and small life moves.
+- **Painted cart, pines and rocks** in place of the box cart, cone pines and grey rocks.
+- **Story opening (GREAT-GAMES 1):** before his first road, three painted pictures, one spoken line each ("Last night a big storm broke the sky bridges." / "The villages are cut off. Our friends are calling us!" / "Take the cart, bridge builder. Your answer is your beam!"), the picture drifting in; on a phone each picture is framed on its people. "Watch the story" on the title brings it back.
+
+## 2026-12-17: THE STORM GATE; gate and net fixed (seat 2G2)
+- The last level of each chapter ends in THE STORM GATE: its last 4 bridges at night (game-sky-night-1), lightning (lightning.webp) every few seconds, wind and boss music. No timer (GREAT-GAMES 2).
+- HoS look: "the gate looks dumb ... that little net looks dumb". The code-drawn stone gate is replaced by a grove of painted pines and rocks; the safety net and ladder stay hidden and snap open only when a short beam gives way.

@@ -51,7 +51,7 @@
       if (out.length < 3 || new Set(out).size < out.length) continue; out = [out[0]].concat(mix(out.slice(1)).slice(0, 2));
       var shw = F(n1, d1) + (minus ? ' − ' : ' + ') + p(F(n2, d2));
       return G4.shuf({ kind: 'pick', say: minus ? 'Subtract. Add the opposite.' : 'Add. Make the bottoms the same.', show: B(shw + ' = ' + Q), opts: out, right: 0, n: out[0], short: shw,
-        why: (d1 === d2 ? '' : 'In ' + L + 'ths: ' + sg(a) + '/' + L + (minus ? ' − ' : ' + ') + p(sg(b) + '/' + L) + '. ') + (minus ? 'Add the opposite. ' : '') + 'The tops: ' + sg(a) + ' + ' + p(sg(s * b)) + ' = ' + sg(r) + '. So <b>' + out[0] + '</b>.' }); } }
+        why: (RegExp('/' + L + '$').test(F(n1, d1)) && RegExp('/' + L + '$').test(F(n2, d2)) ? '' : 'In ' + L + 'ths: ' + sg(a) + '/' + L + (minus ? ' − ' : ' + ') + p(sg(b) + '/' + L) + '. ') + (minus ? 'Add the opposite. ' : '') + 'The tops: ' + sg(a) + ' + ' + p(sg(s * b)) + ' = ' + sg(r) + '. So <b>' + out[0] + '</b>.' }); } }
   };
   var LEVELS = [
     { name: 'Level 1: decimals below zero', n: 6, gen: function (k) { return [I.most, I.add, I.most, I.add, I.far, I.add][k](); } },
@@ -96,8 +96,8 @@
     PV.ask(sc, { kind: 'pad', n: 1.5, max: 4, neg: true, dec: true, say: 'Add. Use − for below zero.', show: B('−1.5 + 3 = ' + Q), short: '−1.5 + 3', why: '3 − 1.5 = 1.5. The 3 is bigger, and it is plus: <b>1.5</b>.', pay: '1.5!' }, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Different signs: take the smaller size away.', true];
     PV.ask(sc, { kind: 'who', say: 'What is −2.5 + 4? Who\'s right?', show: B('−2.5 + 4'),
-      opts: [{ name: 'Avrumi', say: '−6.5', pic: PIC.avrumi }, { name: 'Binyamin', say: '1.5', pic: PIC.binyamin }, { name: 'Yehuda', say: '−1.5', pic: PIC.yehuda }], right: 1,
-      why: 'Different signs: 4 − 2.5 = 1.5. The 4 is bigger and plus: <b>1.5</b>. Avrumi added the sizes. Yehuda kept the wrong sign.', pay: 'Binyamin is right!' }, 'learn', PV.go);
+      opts: [{ name: 'Avrumi', say: '1.5. 4 − 2.5, and the 4 wins.', pic: PIC.avrumi }, { name: 'Binyamin', say: '−6.5. I added the sizes.', pic: PIC.binyamin }, { name: 'Yehuda', say: '−1.5. I kept the minus.', pic: PIC.yehuda }], right: 0,
+      why: 'Different signs: 4 − 2.5 = 1.5. The 4 is bigger and plus: <b>1.5</b>. Binyamin added the sizes. Yehuda kept the wrong sign.', pay: 'Avrumi is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Change − to + the opposite.', true]; PV.ask(sc, I.same(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same bottoms first.', true]; PV.ask(sc, I.frac(), 'learn', PV.go); } });

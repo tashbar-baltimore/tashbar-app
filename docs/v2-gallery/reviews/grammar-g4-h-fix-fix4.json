@@ -1,0 +1,90 @@
+{
+ "batch": "GRAM-G4-H re-review (grammar g4-38, g4-39, g4-40 after 3L3's fixes)",
+ "reviewer": "independent (built no grammar): session_01BjtXCQkc7QuAiGgQWgEtM8, seat FIX4",
+ "date": "2026-12-17",
+ "kind": "lesson re-review",
+ "supersedes": [
+  "grammar-g4-h-rev5.json",
+  "grammar-g4-h-2l0.json"
+ ],
+ "how": "Read every item of g4-38, g4-39, g4-40 again with the two-right test (each wrong choice put in: would a careful grown-up call it right?), MISTAKES 82 (a short form with two meanings) on every short form and MISTAKES 83 (bare-label Who's right?) on every Who's right?. G2ONLY=grammar/g4-38,g4-39,g4-40: Done at 1366 and at 390 with misses, 6 OK, 0 fails; looked at g4-39 at 390 (hook, Together, Level 1, the ranger's note builds). Only these three lessons are scored here; g4-36 and g4-37 keep REV5's Pass.",
+ "lessons": {
+  "grammar/g4-38": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixed": "Mixed 1 'Avrumi said, “The rain stopped___”' now offers . ? , (no !): only the period fits after 'said' and a told sentence; the third quote item makes the comma right once.",
+   "notes": "Every answer right. To fix (small, no wrong answer): (1) MISTAKES 83: the Together and check Who's right? give bare titles ('A Night on the Ledge' / 'A Night On The Ledge' / 'a night on the ledge'; 'Home For Shabbos' ...): it plays as a 3-choice pick. Give each boy a reason ('A Night on the Ledge. On and the are small words.' / 'A Night On The Ledge. Every word gets a capital.' / 'a night on the ledge. A title has no capitals.'). (2) Still open from REV5: the check tap 'the ranger and the dog' asks 'Tap the 2 big words.', and the first 'the' gets a capital too; ask 'Tap the 2 big words after the first.' or use a title that starts with a big word."
+  },
+  "grammar/g4-39": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "ready": "Not ready",
+   "wrong_answers": [
+    "The Together sort and the Level 2 sort ('What does it name?' a person / a street / a day or month) have the card 'St.' under 'a street'. St. is also the short way to write Saint, a title before a name just like Dr. and Mr., so by the lesson's own sort (titles go under 'a person') a careful grown-up can put it under 'a person' too: the same mistake as Dr./Drive (MISTAKES 82). Fix: take St. out of both sorts (use Ave. or Rd., which have one meaning) and keep St. only where a street name pins it ('Oak St.', 'Elm St.', 'What does St. stand for? Street / Stone / Stop', where Saint is not a choice)."
+   ],
+   "fixed": "L2 'In Dr. Katz, what does Dr. stand for?' (Drive is no longer right); Dr. is out of all three sorts; the header note on 'We live on Elm St.' now matches the item.",
+   "notes": "Everything else right; the builds work at 390 (the maker lower-cases the first tile, so the build checks the period, and the pick and tap items check the capital). Also MISTAKES 83: the Together and check Who's right? give bare short forms (Wed. / wed. / Wed; oct. / Oct / Oct.); give each boy a reason ('Wed. A capital and a period.', 'wed. A day needs no capital.', 'Wed. No period at the end.')."
+  },
+  "grammar/g4-40": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixed": "L2 'Sunday July 12' (a comma never taught) is now 'Your friend Avrumi: where does the comma go?' (after friend, the closing comma, taught).",
+   "notes": "Every answer right. To fix (small): MISTAKES 83, the Together and check Who's right? give bare closings ('With thanks,' / 'With Thanks,' / 'With thanks.'; 'Your Thankful Talmid,' ...): give each boy a reason ('With thanks, Only the first word gets a capital.' / 'With Thanks, Every word gets a capital.' / 'With thanks. A closing ends with a period.')."
+  }
+ },
+ "result": "g4-38 and g4-40 Pass (every answer right; the Who's right? reasons are a small fix). g4-39 Needs work: one more short form with two meanings (St. is also Saint) in two sorts.",
+ "top3_for_builder": [
+  "g4-39: take St. out of the Together sort and the Level 2 sort (St. is also Saint, a title like Dr.); MISTAKES 82 again.",
+  "g4-38, g4-39, g4-40: every Who's right? (Together and check) gives each boy a believable reason (MISTAKES 83); look for the same in g4-1..37.",
+  "g4-38 check tap: 'Tap the 2 big words after the first.' (the first 'the' gets a capital too)."
+ ]
+}
