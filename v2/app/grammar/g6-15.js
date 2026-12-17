@@ -19,7 +19,7 @@ var CONQ = 'Tap every contraction.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
   id: 'gr-g6-15', code: 'GRAM.L06.15', per: 5,
-  skill: 'I can choose its, it\'s, your or you\'re.',
+  skill: 'I can choose the right possessive or contraction.',
   builds: 'Level 6, Lesson 14: pronouns and antecedents',
   game: { game: 'switch-yard', skill: 'GRAM.L06.15' },
   alt: { 'It\'s blue and soft.': ['It\'s soft and blue.'] },
@@ -105,12 +105,12 @@ GRU({
     B('You\'re on the list.', FIXW, '<b>You are</b> on the list: <b>You\'re</b>.', ['your'], { show: S('Your on the list.') }),
     P(FIT, '<b>Is this ___ glove, Yisroel?</b>', ['you\'re', 'your', 'its'], 1, 'Whose glove: <b>your</b>.'),
     P(FIT, '<b>Stack the chairs over ___.</b>', ['they\'re', 'their', 'there'], 2, 'A place: <b>there</b>.'),
-    W('Who is right?', '<b>___ turn is it?</b> Which fits?', ['Avrumi', 'Who\'s. It asks about a person.'], ['Yehuda', 'Your. It is your turn.'], 2, 'Who is turn? No. <b>Whose</b> turn is it?', { c: ['Binyamin', 'Whose. Who is turn? No.'] }),
+    W('Who is right?', '<b>___ turn is it?</b> Which fits?', ['Avrumi', 'Who\'s. It asks about a person.'], ['Yehuda', 'Your. It is your turn.'], 2, 'It asks who owns the turn: <b>Whose</b> turn is it?', { c: ['Binyamin', 'Whose. It asks who owns the turn.'] }),
     B('The fathers parked their cars.', FIXW, 'Whose cars: <b>their</b>.', ['there'], { show: S('The fathers parked there cars.') }),
     P(FIT, '<b>___ coming to help?</b>', ['Whose', 'Who\'s', 'Its'], 1, '<b>Who is</b> coming: <b>Who\'s</b>.'),
     P(FIT, '<b>The sled is old. ___ rope is too short.</b>', ['Its', 'It\'s', 'Whose'], 0, 'It is rope? No. Whose rope: <b>Its</b>.'),
     B('Is this your sled?', FIXW, 'Whose sled: <b>your</b>.', ['you\'re'], { show: S('Is this you\'re sled?') })
   ],
-  done: { say: 'I can choose its, it\'s, your or you\'re!', pic: '/pics/lang-mech7-coat-rack.webp', alt: 'A boy holds up a warm coat from the rack',
+  done: { say: 'I can choose the right possessive or contraction!', pic: '/pics/lang-mech7-coat-rack.webp', alt: 'A boy holds up a warm coat from the rack',
     made: 'Yisroel\'s lost and found notice, fixed', home: 'Write it\'s and its in two sentences.' }
 });
