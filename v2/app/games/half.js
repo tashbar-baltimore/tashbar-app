@@ -168,6 +168,7 @@
     'grammar/g2-17': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.16', does: 'future with will: will bake, not will bakes' },
     'grammar/g2-18': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.17', does: 'is, are, was or were' },
     'grammar/g2-19': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.18', does: 'has, have or had' },
+    'grammar/g3-21': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.16', does: 'plurals that change: men, feet, geese' },
     'grammar/g3-19': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.15', does: 'plurals of y words: bunnies or trays' },
     'grammar/g4-14': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.13', does: 'the verb agrees: sings or sing' },
     'grammar/g4-15': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.14', does: 'find the helping verb' },

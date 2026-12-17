@@ -156,7 +156,7 @@ export async function createYard(canvas) {
   goldImg.onload = () => { delete PM.n; delete PM.g; };
   const U = 0.12;   /* one block = 12 cm, so a slab is 1.2 m square */
   const geo = { slab: new THREE.BoxGeometry(10 * U, 10 * U, U), beam: new THREE.BoxGeometry(U, 10 * U, U), block: new THREE.BoxGeometry(U, U, U) };
-  function piece(kind, glow) { const m = pieceMats(glow), sd = m['s' + kind]; const faces = kind === 'block' ? [m.block, m.block, m.block, m.block, m.block, m.block] : [sd, sd, sd, sd, m[kind], m['p' + kind]]; if (kind === 'beam') { faces[0] = m.beam; faces[1] = m.pbeam; } const o = new THREE.Mesh(geo[kind], faces); o.castShadow = true; o.receiveShadow = true; o.userData.kind = kind;
+  function piece(kind, glow) { const m = pieceMats(glow), sd = m['s' + kind]; const faces = kind === 'block' ? [m.block, m.block, m.block, m.block, m.block, m.block] : [sd, sd, sd, sd, m[kind], m['p' + kind]]; if (kind === 'beam') { faces[0] = m.pbeam; faces[1] = m.pbeam; }   /* the number only on the front face: a fallen beam never shows a second 10 (YARD-R15-FIX) */ const o = new THREE.Mesh(geo[kind], faces); o.castShadow = true; o.receiveShadow = true; o.userData.kind = kind;
     if (glow === 'wrong') { const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo[kind]), new THREE.LineBasicMaterial({ color: 0xff1a1a })); e.scale.setScalar(1.04); o.add(e); }   /* red outline: wrong, an extra piece (MISTAKES 59) */
     if (glow) { const h = new THREE.Mesh(geo[kind], new THREE.MeshBasicMaterial({ color: glow === 'wrong' ? 0xff3020 : 0xffe14a, transparent: true, opacity: glow === 'wrong' ? 0.35 : 0.5, depthWrite: false, side: THREE.BackSide })); h.scale.set(1.35, 1.08, 1.35); o.add(h); }   /* gold halo: look here; the piece keeps its colour */
     return o; }
@@ -198,10 +198,10 @@ export async function createYard(canvas) {
     for (let i = 0; i < cnt(2); i++) { const p = put('block', 2, i, mark && mark[2]); p.position.set(x + U / 2, U / 2, 0); x += U + 0.05; }
     span[2][1] = x;
     ['slab', 'beam', 'block'].forEach((kind, p) => { if (!cnt(p)) return; const mid = (span[p][0] + span[p][1]) / 2;
-      if (want == null ? d[p] : Math.min(d[p], r[p])) { const t = tag(kind, VAL[kind]);   /* a tag over the pieces that stay */ t.position.set(mid, kind === 'block' ? 0.5 : 10 * U + 0.3, 0.1); g.add(t); tags.push(t); }
+      const keep = want == null ? d[p] : Math.min(d[p], r[p]); if (keep) { const t = tag(kind, VAL[kind]);   /* a tag over the pieces that stay, clear of a +n marker (YARD-R15-FIX) */ const km = kind === 'slab' || want == null ? mid : span[p][0] + keep * (U + 0.05) / 2; t.position.set(km, kind === 'block' ? (want != null && r[p] > d[p] ? 0.72 : 0.5) : 10 * U + 0.3, 0.1); g.add(t); tags.push(t); }
       if (want != null && r[p] > d[p]) {   /* missing: a bright marker over the outlines, the piece and +n (RULES 15: what is missing is seen) */
         const gx = kind === 'slab' ? span[p][1] - 0.3 : span[p][0] + (d[p] + (r[p] - d[p]) / 2) * (U + 0.05);
-        const m = tag(kind, '+' + (r[p] - d[p]), true); m.position.set(gx, kind === 'block' ? 0.55 : 5 * U, 0.35);   /* on the outline itself, in front */ m.userData.y0 = m.position.y; g.add(m); tags.push(m); fx.push({ o: m, k: 'mark' }); } });
+        const m = tag(kind, '+' + (r[p] - d[p]), true); m.position.set(gx, kind === 'block' ? 0.3 : 5 * U, 0.35);   /* on the outline itself, in front */ m.userData.y0 = m.position.y; g.add(m); tags.push(m); fx.push({ o: m, k: 'mark' }); } });
     g.userData.w = x; g.userData.fx = fx; g.userData.tags = tags; return g;
   }
 

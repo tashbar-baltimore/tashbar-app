@@ -1,0 +1,114 @@
+{
+ "batch": "WS-G2-C-FIX (Level 2 spelling Units 21-25, re-review)",
+ "reviewer": "independent (built none of Level 2 spelling): session_019CjfB6guMhk3BUEHtjEAQG, seat REV5",
+ "date": "2026-12-17",
+ "supersedes": [
+  "g2-words-c-3l.json"
+ ],
+ "how": "Read every point of g2-words-c-3l.json against the files (diff 2314b84d); two-right test on every room and taught item left; the maker's cue code (ws-unit.js 123-124); decodable.py (Units 16, 17, 21-25: 0 words he reads); played ws16, ws17, ws21-ws25 to Done at 1366 and 390 with misses: 14 OK, 0 fails; looked at the ws24 sort and aw tap (taught cue shows) and the ws21 opening at 390.",
+ "lessons": {
+  "g2-words/ws21": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": "Teach 3 end now 'In shout, ou says /ow/.'; hook pair is words on both sides."
+  },
+  "g2-words/ws22": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": "Teach 3 end now 'In moist, oi says /oi/.'; hook pair words on both sides."
+  },
+  "g2-words/ws23": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": "room is out of the moon pile and the by-ear sort and taps; it is still a wrong choice in two rhymes (tune: June, moon; pull: full), where it rhymes under neither way of saying it (m, not n or l), so no second right answer. Spelled in its sentence, teach and the note."
+  },
+  "g2-words/ws24": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": "taught carries the cue (Rebbe taught us) on its card in the sort and the aw tap, so taut is out; sought: clue 'went to find', sentence 'He ___ the lost dog. He did not stop until he found it.'"
+  },
+  "g2-words/ws25": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": "Unchanged; Pass stands."
+  }
+ },
+ "top3": [
+  "None needed. Small: 'went to find' for sought could be 'looked for' (closer meaning)."
+ ]
+}
