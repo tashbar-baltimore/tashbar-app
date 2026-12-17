@@ -1180,24 +1180,24 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   play-local passing. Meanwhile REVIEW.
 - 23:00 UTC seat taken over by session_01RHWB48zfEcYQ2E7vxdWhcn (quiet since 15:44). The golden door still waits on the KRIAH-ROOMS-2 leaves;
   meanwhile tonight's goal 1 (a new family starts alone), played from the first screen at 1366 and 390.
-- 23:50 DONE (pre-live goal 1): **FOUND: the grade was asked at sign-up and never used, and placement hid behind For grown-ups**, so a boy who
+- 23:07 DONE (pre-live goal 1): **FOUND: the grade was asked at sign-up and never used, and placement hid behind For grown-ups**, so a boy who
   already reads started at Alef unless the parent found the checkup alone. Now sign-up ends with "Where does he start?" (two plain choices):
   "He is just starting" -> his gate and lesson 1; "He reads some Hebrew" -> the 30-second "before you start", the checkup, his start, then his
   own gate. The microphone card says what אַ sounds like ("ah"; Alef + Pasach, U+05D0 U+05B7, checked). Not for a rebbe's class (flow drops
   'start') or a boy joined by code. app.js (SPINE's, smallest): joinStep 'start', startStep(), openBoy(b, then), placeEnd -> front() (same
   as court() on a day he already passed his gate). kk.js named() taps "He is just starting". NEW tests/play-start.js (both paths, both
   sizes, 17 ok). play-local, play-system, check-voice, check-onedoor pass. PRELIVE-TEST.md items 3 and 6 (SHIP's file, smallest) follow it.
-- 00:30 DONE (pre-live goal 3, the parent): BLUEPRINT "one card per child: his rank, his minutes this week, one thing to do at home this
+- 23:28 DONE (pre-live goal 3, the parent): BLUEPRINT "one card per child: his rank, his minutes this week, one thing to do at home this
   week". The card had rank and today's lesson only. Now also "This week: read on N of 7 days." (heart days; minutes are not recorded
   anywhere, so days, which is true) and "At home: <his top gap>. What to look for: <cue> <its 2 minutes>". summaryOf week/home (app.js,
   smallest); play-local checks it. HOS QUESTION (only if he wants minutes, not days): none asked; days chosen because they are true today.
   FOR SPINE: brain.js tonight for the race says "One-minute race (the button on the first page)": the race is in the Garden now.
-- 00:50 play-cloud (emulators) on the head with the start step: all 29 pass. **How, when www.gstatic.com is blocked** (it is in these
+- 23:35 play-cloud (emulators) on the head with the start step: all 29 pass. **How, when www.gstatic.com is blocked** (it is in these
   sessions; the site loads Firebase from there): `npm install firebase-tools@13 @firebase/rules-unit-testing firebase@10.14.1` in a scratch
   folder, copy play-cloud.js to a scratch name in tests/, and after its `fonts` route add
   `await p.route(/www\.gstatic\.com\/firebasejs\//, r=>r.fulfill({path:'<scratch>/node_modules/firebase/'+r.request().url().split('/').pop(), contentType:'text/javascript'}));`
   then run it as SHIP's notes say; delete the copy after. (The 404s it prints are art this test server does not serve.)
-- 01:10 DONE (goal 3, rebbe and principal): "begun" = a checkup or a course lesson passed (app.js `begun`); before, a boy with 30
+- 23:37 DONE (goal 3, rebbe and principal): "begun" = a checkup or a course lesson passed (app.js `begun`); before, a boy with 30
   lessons and no checkup was "Checkup not done yet" in his rebbe's class and "just started" on the principal's page. "Moving up" also
   counts course lessons (report.js snapshot keeps `lessons`). play-cloud 29 pass.
 - NEXT (ROOMS-WORLD): when #1512/#1513 are in, play the pre-live link itself as a new family (account, where he starts, first lesson) at
