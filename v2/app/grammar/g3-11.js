@@ -37,7 +37,7 @@ GRU({
   ],
   we: [
     T('Eli hugged his blanket and smiled.', ['hugged', 'his', 'blanket', 'and', 'smiled'], TP, 'What did Eli do? <b>hugged his blanket and smiled</b>.', { hint: 'Find the subject. Take every word after it.' }),
-    W('Which joins them right? Who\'s right?', sh('Dov grabbed a pole. Dov held it up.'), ['Dovid', 'Dov grabbed a pole and held it up.'], ['Avi', 'Dov grabbed a pole, Dov held it up.'], 0, 'Same subject: say Dov once and join with and. <b>Dov grabbed a pole and held it up.</b>', { hint: 'Say Dov only once.', pay: 'Dovid is right!' }),
+    W('Which joins them right? Who\'s right?', sh('Dov grabbed a pole. Dov held it up.'), ['Naftali', 'Dov grabbed a pole and held it up.'], ['Avi', 'Dov grabbed a pole, Dov held it up.'], 0, 'Same subject: say Dov once and join with and. <b>Dov grabbed a pole and held it up.</b>', { hint: 'Say Dov only once.', pay: 'Naftali is right!' }),
     P('How many predicates?', sh('The tent flopped and fell down.'), OM, 1, 'The tent did two things: <b>flopped</b> and <b>fell down</b>.', { hint: 'How many things did the tent do?' }),
     B('Shmuli packed a flashlight and zipped his bag.', JN, 'One Shmuli, two predicates: <b>Shmuli packed a flashlight and zipped his bag.</b>', ['Shmuli'], { show: sh('Shmuli packed a flashlight. Shmuli zipped his bag.'), hint: 'Say Shmuli once. Use and.' })
   ],

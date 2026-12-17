@@ -45,7 +45,7 @@ GRU({
   ],
   we: [
     P(WM, ctx('Eli whispers:', 'Is that a bear'), EM3, 1, 'Eli asks something. A question gets a question mark, even in a whisper.', { hint: 'Does it ask?' }),
-    W('Where does the first sentence end? Who\'s right?', sh('the stairs creaked something was coming'), ['Dovid', 'After creaked. That is one whole thought.'], ['Avi', 'After something. That is where it stops.'], 0, '<b>The stairs creaked.</b> is one whole thought. <b>Something was coming.</b> is the next.', { c: ['Chaim', 'After coming. It is all one sentence.'], hint: 'Say it. Where does one thought stop?', pay: 'Dovid is right!' }),
+    W('Where does the first sentence end? Who\'s right?', sh('the stairs creaked something was coming'), ['Chaim', 'After creaked. That is one whole thought.'], ['Avi', 'After something. That is where it stops.'], 0, '<b>The stairs creaked.</b> is one whole thought. <b>Something was coming.</b> is the next.', { c: ['Dovid', 'After coming. It is all one sentence.'], hint: 'Say it. Where does one thought stop?', pay: 'Chaim is right!' }),
     T('the hall was dark a big shape came up the stairs', ['dark', 'stairs'], LW, 'Two whole thoughts: <b>The hall was dark. A big shape came up the stairs.</b>', { hint: 'Where does the first thought stop?' }),
     B('Is the shape coming up?', 'Eli asks. Build it.', 'It asks: <b>Is the shape coming up?</b>', ['.', '!'], { show: ctx('Eli asks softly:', 'is the shape coming up'), hint: 'Does it ask?' })
   ],

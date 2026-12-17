@@ -38,7 +38,7 @@ GRU({
   ],
   we: [
     So('Sort the parts.', MS, [['Shmuli and Eli', 0], ['packed and left', 1], ['the boys', 0], ['laughed at Hop', 1]], 'Subject parts: <b>Shmuli and Eli, the boys</b>.', { hint: 'Who? Or what did they do?' }),
-    W('Simple or not? Who\'s right?', sh('Dov and Eli ate cupcakes.'), ['Dovid', 'Not simple. It has two boys in it, Dov and Eli.'], ['Avi', 'Simple. Dov and Eli is one subject part.'], 1, 'Two names, one subject part, one predicate part: a simple sentence.', { hint: 'Count the parts, not the names.', pay: 'Avi is right!' }),
+    W('Simple or not? Who\'s right?', sh('Dov and Eli ate cupcakes.'), ['Dovid', 'Not simple. It has two boys in it, Dov and Eli.'], ['Chaim', 'Simple. Dov and Eli is one subject part.'], 1, 'Two names, one subject part, one predicate part: a simple sentence.', { hint: 'Count the parts, not the names.', pay: 'Chaim is right!' }),
     T('Dov and his Abba fixed the tent.', ['Dov', 'and', 'his', 'Abba'], TS, 'Who fixed it? <b>Dov and his Abba</b>.', { hint: 'Who fixed it? Take every word.' }),
     P(WK, sh('Eli hugged Hop and fell asleep.'), K3, 0, 'One subject part, Eli. One predicate part, hugged Hop and fell asleep. Simple.', { hint: 'Who? What did he do?' })
   ],

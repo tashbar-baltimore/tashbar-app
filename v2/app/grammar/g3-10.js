@@ -37,7 +37,7 @@ GRU({
   ],
   we: [
     T('The donkey wore a party hat.', ['wore', 'a', 'party', 'hat'], TP, 'What did the donkey do? <b>wore a party hat</b>.', { hint: 'Find the subject first. Then take the rest.' }),
-    W('Where does the predicate start? Who\'s right?', sh('Zeidy will light the lantern.'), ['Dovid', 'At light. It is the action word.'], ['Avi', 'At will. It helps the action.'], 1, 'Will helps the action. The predicate is <b>will light the lantern</b>.', { hint: 'Is there a helping word?', pay: 'Avi is right!' }),
+    W('Where does the predicate start? Who\'s right?', sh('Zeidy will light the lantern.'), ['Avi', 'At light. It is the action word.'], ['Dovid', 'At will. It helps the action.'], 1, 'Will helps the action. The predicate is <b>will light the lantern</b>.', { hint: 'Is there a helping word?', pay: 'Dovid is right!' }),
     T('The hay was soft and warm.', ['was', 'soft', 'and', 'warm'], TP, 'What was the hay? <b>was soft and warm</b>.', { hint: 'What was the hay?' }),
     B('The hungry goats ate the corn.', 'Give the hungry goats a predicate. Build it.', 'What did they do? <b>ate the corn</b>.', ['barn'], { show: sh('The hungry goats ___.'), hint: 'What can hungry goats do?' })
   ],

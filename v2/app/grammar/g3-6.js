@@ -37,7 +37,7 @@ GRU({
   ],
   we: [
     P(WM, ctx('Zeidy says it softly:', 'Come into the barn'), EM3, 0, 'Zeidy says it softly. A calm command: a period.', { hint: 'How does Zeidy say it?' }),
-    W('Which end mark? Who\'s right?', ctx('Eli yells fast:', 'Grab Hop'), ['Dovid', 'A period. It is a command.'], ['Avi', 'An exclamation mark. It is a strong command.'], 1, 'Eli yells it fast. A strong command ends with an exclamation mark: <b>Grab Hop!</b>', { hint: 'How does Eli say it?', pay: 'Avi is right!' }),
+    W('Which end mark? Who\'s right?', ctx('Eli yells fast:', 'Grab Hop'), ['Avi', 'A period. It is a command.'], ['Dovid', 'An exclamation mark. It is a strong command.'], 1, 'Eli yells it fast. A strong command ends with an exclamation mark: <b>Grab Hop!</b>', { hint: 'How does Eli say it?', pay: 'Dovid is right!' }),
     P(CQ, sh('Hold on tight!'), CE, 0, 'It tells you to do something. It is a strong command.', { hint: 'Does it tell you to do something?' }),
     B('Close the gate!', 'Eli shouts. Build the strong command.', 'Eli shouts it: <b>Close the gate!</b>', ['.'], { show: ctx('Eli shouts:', 'close the gate'), hint: 'He shouts. Which end mark?' })
   ],

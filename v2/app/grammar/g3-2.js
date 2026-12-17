@@ -37,7 +37,7 @@ GRU({
   ],
   we: [
     P('What is it?', sh('Hop sat in the sack'), ['It tells: a statement.', 'It asks: a question.', 'It is a fragment.'], 0, 'It tells where Hop sat. A statement ends with a period.', { hint: 'Read it. Does it ask something?' }),
-    W('Which end mark? Who\'s right?', sh('Where did Hop go ___'), ['Dovid', 'It needs a period at the end.'], ['Avi', 'It needs a question mark.'], 1, 'It asks where Hop went. It needs a question mark: <b>Where did Hop go?</b>', { hint: 'Does it ask?', pay: 'Avi is right!' }),
+    W('Which end mark? Who\'s right?', sh('Where did Hop go ___'), ['Avi', 'It needs a period at the end.'], ['Dovid', 'It needs a question mark.'], 1, 'It asks where Hop went. It needs a question mark: <b>Where did Hop go?</b>', { hint: 'Does it ask?', pay: 'Dovid is right!' }),
     B('Is the oven hot?', Q, 'Move <b>is</b> to the front. End with a question mark.', ['.'], { show: st('The oven is hot.'), hint: 'Move is to the front first.' }),
     P('Which one asks? The end marks are hidden.', '', ['Abba asked who ate the cake', 'Who ate the cake', 'Abba knows who ate the cake'], 1, '<b>Abba asked who ate the cake.</b> tells what Abba did: a statement. <b>Who ate the cake?</b> asks.', { hint: 'Which one asks you something?' })
   ],
