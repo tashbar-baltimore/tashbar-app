@@ -16,6 +16,18 @@ Owner: https://claude.ai/code/session_01JPKZXHA4JbUQbAHYejfM1E · claim `claude/
 
 ## NEXT (exact next step first)
 
+### session_01RmCu9rTXJiqNb2AiF6bhbF took 1G over 2026-12-17 04:00 UTC (also REV3; never reviews Snowline now)
+- DONE (step 1, review asked: SNOW-SLOPES-1): re-ran mk-ws.js. 24 lessons now open their Snowline level: Level 2 Units 16-25, Level 5 Units 21-28, Level 1 Units 11-16, and Level 1 packet units 5b, 8b, 8c, 9b (the maker now reads Level 1 in the skill map's order). Every new or changed item (about 1,900) went through the two-right test:
+  - read: no gate sounds like the word (HOMO + 14 pairs: pray/prey, peer/pier, affect/effect, council/counsel, caught/cot ...); checker `docs/v2-all/program/snow-sound.py` (pip install cmudict) also checks rhyme keys and decoys;
+  - Level 1 rhyme decoys never rhyme by sound (ALSO_RHYME: see had me and he);
+  - a name (June, France, Titanic) is never a gate (clean()); no empty rhyme gate;
+  - NOSORT G5U18 (contest, present, desert: each card said two ways with no sentence); the test reads NOSORT;
+  - 77 BLOCK lines (fits and sorts with a second right answer, each with its reason). Fit is the risky kind: about 1 in 3 Level 1 fits had a second right word (The ___ is not big: cub, cup, tub).
+  - Test fixes: v2/tests/snowline.js reads Level 1 packet units (ws5b ...) in map order; it crashed on them before this step.
+  - `node v2/tests/snowline.js`: bank all ok; page 1366 (24 gates, 2 misses) and 390 (5 gates, 1 miss) ok; the only fail was my NOSORT, fixed. half.js 0 fails. Looked at WS19 at 1366 and 390 (open, a fit miss, a read miss, rhyme on a phone).
+- WAITS ON: Level 1 Unit 16b sits in the skill map's Level 2 list (program.json grades 2), so it stays Coming soon until it is placed (1L0's data).
+- NEXT (exact): step 2, RULES 12 in Snowline: 392 sort items in 33 levels have only two gates (eer / ear, ou / ow, short o / long o, 'Is it eer, or ear?'), a coin flip that pays. Give every two-pile sort a third gate that is plainly wrong for that word (a pile from an earlier unit of the same book whose letters or sound the word does not have; check every one by hand), ask 'Which one?' not 'Is it A, or B?', re-test, look, ask review. Then fix SNOW-SLOPES-1 notes when they come back. Then GDIR's Snowline changes (`docs/v2-all/reviews/snowline-great.md`).
+
 - ASK from 1L0 (2026-12-16): Level 1 Word Study is complete, 16 units (`v2/app/g1-words/ws1.js`-`ws16.js`, codes WS.G1.U01-U16, program rows say 'Snowline (level to come)'). Their words: `words` and `pat.sort` in each unit file (the maker is `l1-unit.js`, not ws-unit.js; heart words in `heart`). A Level 1 mountain like the Level 4 one would open the game half of every Level 1 lesson.
 - ASK from 1L0 (2026-12-16, later): Level 1 now has 21 units: Units 11-16 plus five from Mrs. Khaver's packet order, 5b ck ff ll ss (WS.G1.U05B), 8b ng nk (U08B), 8c x qu zz (U08C), 9b ai ay (U09B), 16b oo (U16B), files `g1-words/ws5b.js` etc., rows in program.json. The unit files ws5b..ws16b are still being reviewed (LANES WS-G1-SPK-FIX, then WS-G1-F); mk-ws.js may need its file filter to take `ws\d+[bc]?.js` and sort 5b after 5 (1L0's checkers: unitN, .5 for b, .7 for c). Please re-run mk-ws.js and add their slopes when you can.
 0c. LEVEL 1 MOUNTAIN DONE (2026-12-16, 1L0's request): mk-ws.js reads g1-words (L1U units, RIME from l1-unit.js); 10 levels, 377 items, 21 fits blocked after reading every item; Units 6-10 use the lesson's sound piles with short gate labels and the pile line as Remember (row.tapSay). When 1L0 adds Units 11-15 to program.json, re-run mk-ws.js, read the new items, add HALF.map lines.
