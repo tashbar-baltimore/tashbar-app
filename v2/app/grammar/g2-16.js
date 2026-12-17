@@ -24,13 +24,13 @@ GRU({
   ],
   teach: [
     { label: 'already happened', title: 'Already happened? Add <em>-ed</em>.', text: 'Yesterday Pita rolled in the mud.',
-      steps: [['When? <b>Yesterday</b>. It is over.', [0], 'hC'], ['What did Pita do? Pita <b>rolled</b>.', [2], 'hD'], ['Roll + <b>-ed</b> = <b>rolled</b>.', [2], 'hB']],
+      steps: [['When? <b>Yesterday</b>. It is over.', [0], 'hA'], ['What did Pita do? Pita <b>rolled</b>.', [2], 'hD'], ['Roll + <b>-ed</b> = <b>rolled</b>.', [2], 'hB']],
       end: 'It already happened: most verbs add -ed.' },
     { label: 'three sounds', title: 'Hear <em>d, t</em> or <em>id</em>. Write -ed.', text: 'Eli pulled, Zeidy laughed, and Pita rested.',
-      steps: [['<b>Pulled</b> ends with a /d/ sound.', [1], 'hA'], ['<b>Laughed</b> ends with a /t/ sound.', [4], 'hB'], ['<b>Rested</b> ends with /id/.', [8], 'hC'], ['All three are spelled <b>-ed</b>.', [1, 4, 8], 'hD']],
+      steps: [['<b>Pulled</b> ends with a /d/ sound.', [1], 'hA'], ['<b>Laughed</b> ends with a /t/ sound.', [4], 'hB'], ['<b>Rested</b> ends with /id/.', [8], 'hD'], ['All three are spelled <b>-ed</b>.', [1, 4, 8], 'hD']],
       end: 'You may hear d, t or id. You always write -ed.' },
     { label: 'now or before', title: 'Now, or <em>before</em>?', text: 'Now Pita rests. Last night Pita rested.',
-      steps: [['Now: <b>rests</b>.', [2], 'hA'], ['Last night: <b>rested</b>.', [7], 'hD'], ['The time words tell you: <b>now</b> or <b>last night</b>.', [0, 4, 5], 'hC']],
+      steps: [['Now: <b>rests</b>.', [2], 'hA'], ['Last night: <b>rested</b>.', [7], 'hD'], ['The time words tell you: <b>now</b> or <b>last night</b>.', [0, 4, 5], 'hB']],
       end: 'Most verbs add -ed for the past. Some verbs change instead: that comes in Lesson 20.' }
   ],
   we: [
@@ -54,7 +54,7 @@ GRU({
     F('Tap every verb that fits.', ['rests', 'rested', 'rolls', 'rolled', 'sits', 'sat'], ['rests', 'rolls', 'sits'], 'Now: one donkey, so -s. <b>rests, rolls, sits</b>.', { show: S('Now Pita ___ in the mud.') }),
     F('Tap every verb that fits.', ['painted', 'paints', 'cleaned', 'cleans', 'fixed', 'fixes'], ['painted', 'cleaned', 'fixed'], 'Last week is over: <b>painted, cleaned, fixed</b>.', { show: S('Last week Zeidy ___ the barn.') }),
     P('Which one already happened?', '', ['Eli kicks the ball.', 'Eli will kick the ball.', 'Eli kicked the ball.'], 2, '<b>Kicked</b> ends in -ed: it already happened.'),
-    P('Which is spelled right?', 'Pita ___ out of the mud.', ['jumpt', 'jumped', 'jumpd'], 1, 'You may hear /t/, but you write -ed: <b>jumped</b>.')
+    P('Which is spelled right?', 'Pita ___ out of the mud.', ['jumpt', 'jumped', 'jumpted'], 1, 'You may hear /t/, but you write -ed: <b>jumped</b>.')
   ],
   L3: [
     B('Yesterday Pita rolled in the mud.', 'Build it. Pick the right verb.', 'Yesterday is over: <b>rolled</b>.', ['rolls'], { show: S('Yesterday Pita ___ in the mud.') }),
@@ -73,10 +73,10 @@ GRU({
       B('Eli helped too.', 'Fix it. Build it right.', 'You hear /t/. You write -ed: <b>helped</b>.', ['helpt'], { from: 'Eli helpt too.', to: 'Eli helped too.' }),
       B('Then Pita jumped out!', 'Fix it. Build it right.', 'It already happened: <b>jumped</b>.', ['jump'], { from: 'Then Pita jump out!', to: 'Then Pita jumped out!' })
     ] },
-  oops: { who: 'Naftali', say: 'Naftali wrote this. What went wrong?', wrote: 'Naftali wrote: <b>Pita jumpt in the mud.</b>',
-    opts: ['Nothing is wrong.', 'He hears /t/, but he must write -ed: jumped.', 'He needs -s: jumps.'], right: 1,
-    why: 'You may hear /t/. You always write <b>-ed</b>: <b>jumped</b>.', pay: 'Jumped with -ed!',
-    fix: B('Pita jumped in the mud.', 'Fix it. Build it right.', 'Write -ed: <b>jumped</b>.', ['jumpt']) },
+  oops: { who: 'Naftali', say: 'Naftali wrote this. What went wrong?', wrote: 'Naftali wrote: <b>Yesterday Pita jumpt in the mud.</b>',
+    opts: ['Nothing is wrong.', 'You hear /t/, but you write -ed: jumped.', 'He needs -s at the end of the verb: jumps.'], right: 1,
+    why: 'Yesterday is over. In <b>jumped</b> you hear /t/, but you write <b>-ed</b>.', pay: 'Jumped with -ed!',
+    fix: B('Yesterday Pita jumped in the mud.', 'Fix it. Build it right.', 'Write -ed: <b>jumped</b>.', ['jumpt']) },
   mixed: [
     P('Which word is the action verb?', '<b>Eli pointed at Pita.</b>', ['Pita', 'pointed', 'Eli'], 1, 'What did Eli do? He <b>pointed</b>.'),
     P('Which word needs a mark?', '<b>Zeidys donkey is muddy.</b>', ['donkey', 'Zeidys', 'muddy'], 1, "The donkey belongs to Zeidy: <b>Zeidy's</b>."),
@@ -88,7 +88,7 @@ GRU({
     B('Last night Pita rested in the barn.', 'Build it. Pick the right verb.', 'Last night is over: <b>rested</b>.', ['rests'], { show: S('Last night Pita ___ in the barn.') }),
     W('Who\'s right?', 'Last night the boys ___.', ['Dovid', 'The boys yell.'], ['Avi', 'The boys yelled.'], 1, 'Last night is over: <b>yelled</b>.', { c: ['Naftali', 'The boys yellt.'] }),
     F('Tap every time word for the past.', ['last night', 'next week', 'yesterday', 'tomorrow', 'now', 'last week'], ['last night', 'yesterday', 'last week'], 'These tell about before: <b>last night, yesterday, last week</b>.'),
-    P('Which is spelled right?', 'Zeidy ___ at Pita.', ['laught', 'laughed', 'laughd'], 1, 'You hear /t/. You write -ed: <b>laughed</b>.'),
+    P('Which is spelled right?', 'Zeidy ___ at Pita.', ['laught', 'laughed', 'laughted'], 1, 'You hear /t/. You write -ed: <b>laughed</b>.'),
     F('Tap every verb that fits.', ['walks', 'walked', 'played', 'plays', 'jumped', 'jumps'], ['walked', 'played', 'jumped'], 'Last week is over: <b>walked, played, jumped</b>.', { show: S('Last week Eli ___ at the farm.') }),
     B('Yesterday Zeidy fixed the gate.', 'Build it. Pick the right verb.', 'Yesterday is over: <b>fixed</b>.', ['fixes'], { show: S('Yesterday Zeidy ___ the gate.') }),
     F('Tap every verb that fits.', ['splashes', 'splashed', 'rolls', 'rolled', 'sniffs', 'sniffed'], ['splashes', 'rolls', 'sniffs'], 'Now: one donkey, so -s. <b>splashes, rolls, sniffs</b>.', { show: S('Now Pita ___ in the mud.') }),

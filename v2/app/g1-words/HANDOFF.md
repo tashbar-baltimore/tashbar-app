@@ -93,3 +93,8 @@ check-keys now also fails any sort, find or rhyme card that is not sort-safe. Th
 - ws8c Pass: swap the ox card (looks like a bull; rare word) for six or wax; opening "Lift the lid!" but the box is open.
 - ws16b Pass: the broom card shows only leaves on the card; use another picture or leave broom out.
 - ws1-ws5 re-scored Pass after the middle-sound fix (`g1-words-spk-rescore-rev5.json`).
+
+## 2026-12-17 (session_01BjE2DbHdq1jJrG7tKy1qQ7, PROMPT-V6 seat 8)
+- REV5 small notes done: ws16b broom card out (the photo shows only leaves; 3 oo pictures left, check-keys 0); ws8c opening line "Quick, Dov! Get a bit!" (the box is open). ox kept in ws8c: art/ has no six or wax picture and the x pile needs 3 for "tap 3 of 6". Order six and wax with the next Level 1 picture kit. ws8c, ws16b: 4 OK 0 fails; check-read 0; audit count unchanged.
+- WAITS ON: Sun Fun and My Short Vowel Book text. Not found in Drive (search by title and full text) or Gmail from this account; her drop folder is shared only with her. HOS QUESTION (also in the LANES row): share them with the builders' account.
+- Exact next step when they come: Level 1 reading lessons in Sun Fun's order (PLAN.md section 6: short vowels, silent e by vowel, review, digraphs), her stories word for word, on the l1-unit stage; check-read on every story line.
