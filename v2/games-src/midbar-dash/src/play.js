@@ -40,8 +40,7 @@ export function setFriends(ids) {
 
 /* a friend (or anyone in the caravan) cheering toward us: the last of his six moves */
 export function cheerSprite(id, D) { const a9 = sheet('dash-act-' + id, 16); if (a9) { a9.t.offset.x = 9 / 16; const bh = BOY_H * N9[1] / N9[2], m = billboard(a9.t, bh, 1, { color: 0xffffff }); m.geometry = m.geometry.clone().translate(0, -G9, 0); return m; }
-  const s = sheet('dash-moves-' + id, 6), hh = D.sheets[id] && D.sheets[id].moves; if (!s || !hh) return null; s.t.offset.x = 5 / 6;
-  const bh = BOY_H * hh[1] / hh[2], m = billboard(s.t, bh, hh[0] / hh[1], { color: 0xffffff }); return m; }
+  return null; }   /* never the old dash-moves drawing (REV5, art rule f): every act sheet is loaded before the title (main.js basicPics) */
 
 /* ---------------- walls with doors ---------------- */
 function boxUV(g, ox, oy, oz, scale) { const p = g.attributes.position, n = g.attributes.normal, uv = g.attributes.uv;
