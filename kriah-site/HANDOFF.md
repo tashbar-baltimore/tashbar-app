@@ -155,6 +155,8 @@ alone and it tells him if he was right.
   that is not solid yet (at most 2) above the word, with one more first step ("Show the picture and say its line together").
   Two pictures now sit side by side on a laptop too (before, they stacked and pushed the steps off the screen; this also helps
   the look-alike screen). Check: `node kriah-site/tests/play-fixpeg.js [pictures]`.
+- **Catch takes turns through his top 3 mix-ups** (branch `claude/kriyah-practice-mixups`), letters and nekudos, two rounds each
+  (each look-alike once as the one to catch). Check: `node kriah-site/tests/play-catch.js`.
 - **NEXT:** more look-alike drills for the pairs children mix up most (Catch the letter uses only the top pair; add nekudah pairs,
   and a "which one is it?" round from his own mix-ups); then the solo warm-ups that need no recordings. Hear-it-tap-it waits on the
   rebbe's recordings.
@@ -203,5 +205,10 @@ cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --pro
   everywhere else (the books write "shab-baws"); REAL writes בָּרוּךְ "baw-ruch" (Shuruk is "oo": the books write "baw-rooch").
   Doubled letters: the sounds show doubling where it reads naturally (shab-baws, ab-baw, kid-doosh) and follow brain.js after הַ/וְ
   (ha-gaw-fen, ha-mo-tzee, v'ka-yawm); a rebbe may want one way.
-- **NEXT:** more books at each level (the first levels need the most), pictures for the early books' words (FRONT's KRIAH-WORDS-1
-  pictures, when they arrive, can show beside a word), then real siddur pages (whole brachos, Ashrei) as the top shelf grows.
+- **2026-12-16, second batch (branch `claude/kriyah-lib-more`, after #1494):** 5 more books, 14 in all: More short words (דֹּב צָב חֵץ),
+  Crown and king (כֶּתֶר מֶלֶךְ זָקֵן), A wise king (little sentences), In the palace (a quiet Sheva in the middle: מִגְדָּל, אַרְמוֹן,
+  מִשְׁפָּחָה), Good words (בֹּקֶר טוֹב, תּוֹדָה רַבָּה, מַזָּל טוֹב, חַג שָׂמֵחַ, רְפוּאָה שְׁלֵמָה). The checker now knows the end Pasach.
+  Decided: Kubutz is written "oo" like everywhere in brain.js (שֻׁלְחָן "shool-chawn"); חֹל left out (sand or weekday without its Vav).
+- **A whole siddur page:** book 15, Shema: Veahavta (the first paragraph, 10 lines, kodesh). The analyzer learned a Yud before וּ
+  (וְהָיוּ) and an Alef before וֹ (לְאוֹת); two Shevas in a row ask for the top step. 15 books, 314 words.
+- **NEXT:** pictures beside the early books' words when FRONT's KRIAH-WORDS-1 pictures arrive (waits on the pictures).

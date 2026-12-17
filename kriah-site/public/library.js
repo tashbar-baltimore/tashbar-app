@@ -31,11 +31,12 @@ function analyze(w){
     if(c.b==='ו' && (c.m.includes(M.cholam2) || vow==='cholam')){ vow='cholam'; needs.add('vav'); needs.add('line'); }   // the letter Vov saying "vo" (מִצְוֹת)
     if(c.b==='ו' && dag && !vow) throw new Error('Unclear Vav in '+w);
     // quiet helpers: Yud after a nekudah; Alef or Hei with nothing under them
-    if(c.b==='י' && !vow && !dag && i>0 && !prevBare){ c.quiet=true; needs.add('yud');
+    const nx=C[i+1], vavVowel = nx && nx.b==='ו' && (nx.m===M.dag || nx.m===M.cholam);         // יוּ, יוֹ: the Yud is a letter
+    if(c.b==='י' && !vow && !dag && i>0 && !prevBare && !vavVowel){ c.quiet=true; needs.add('yud');
       if(!['chirik','tzeirei','segol'].includes(lastVow)) needs.add('phrase');              // "ai" as in חַי
       if(C[i+1] && C[i+1].b==='ו' && !C[i+1].m){ needs.add('line'); C[i+1].skip=true; } // ָיו says "awv"
       return; }
-    if('אה'.includes(c.b) && !vow && !dag && i>0){ c.quiet=true; needs.add('quiet'); if(!last) needs.add('line'); letters.push(c.b); return; }
+    if('אה'.includes(c.b) && !vow && !dag && i>0 && !vavVowel){ c.quiet=true; needs.add('quiet'); if(!last) needs.add('line'); letters.push(c.b); return; }
     if(c.b==='ה' && dag && last) needs.add('line');                                     // Mappik
     // the letter itself
     let id=c.b; if('בכפת'.includes(c.b)) id = dag ? c.b+M.dag : c.b;
@@ -49,6 +50,7 @@ function analyze(w){
     if(vow==='sheva'){
       if(i===0) needs.add('sheva');
       else if(last){ if(c.b!=='ך') needs.add('line'); }
+      else if(prev.m.includes(M.sheva)){ needs.add('sheva2'); needs.add('line'); }          // two Shevas in a row: the second is said
       else if(dag){ needs.add('dagesh'); needs.add('sheva2'); }
       else if(SHORTV.includes(lastVow)){ needs.add('sheva2'); c.shevaQuiet=true; }
       else { needs.add('sheva2'); needs.add('line'); if(lastVow==='kometz') needs.add('katan'); }
@@ -77,6 +79,13 @@ const BOOKS = [
   ['אָב עַם רַק','awv am rak','father, nation, only'],
   ['דַּף פַּח חַד','daf pach chad','page, can, sharp'],
   ['טַל שַׁק כֵּן','tal shak kayn','dew, sack, yes']]},
+ {id:'short2', name:'More short words', cover:'דֹּב', lines:[
+  ['דֹּב צָב חֵץ','dov tzawv chaytz','bear, turtle, arrow'],
+  ['חֹק חֹם קֹר','chok chom kor','a law, heat, cold'],
+  ['נֵס פַּךְ תֹּף','nays pach tof','miracle, jug, drum'],
+  ['שָׁם מָן עֵד','shawm mawn ayd','there, manna, witness'],
+  ['שֵׁן אַף גַּב','shayn af gav','tooth, nose, back'],
+  ['גַּל רַב חֵן','gal rav chayn','wave, rabbi, grace']]},
  {id:'two', name:'Two beats', cover:'סֵפֶר', lines:[
   ['דָּבָר זָהָב לָבָן','daw-vawr zaw-hawv law-vawn','thing, gold, white'],
   ['חָלָב גָּמָל נָהָר','chaw-lawv gaw-mawl naw-hawr','milk, camel, river'],
@@ -86,6 +95,13 @@ const BOOKS = [
   ['כָּתַב אָכַל שָׁמַר','kaw-sav aw-chal shaw-mar','wrote, ate, guarded'],
   ['מַיִם עָנָן חָתָן','ma-yim aw-nawn chaw-sawn','water, cloud, groom'],
   ['אֶרֶץ בֶּגֶד גֶּפֶן','e-retz be-ged ge-fen','land, clothing, vine']]},
+ {id:'two2', name:'Crown and king', cover:'כֶּתֶר', lines:[
+  ['כֶּתֶר מֶלֶךְ זָקֵן','ke-ser me-lech zaw-kayn','crown, king, old man'],
+  ['בֹּקֶר עֶרֶב חֶדֶר','bo-ker e-rev che-der','morning, evening, cheder'],
+  ['קָטָן חָכָם יָשָׁר','kaw-tawn chaw-chawm yaw-shawr','small, wise, honest'],
+  ['דֶּרֶךְ קֶשֶׁת פֶּרַח','de-rech ke-shes pe-rach','road, rainbow, flower'],
+  ['אֹהֶל כֹּהֵן חָמֵץ','o-hel ko-hayn chaw-maytz','tent, kohen, chametz'],
+  ['עַיִן אֹזֶן זָנָב','a-yin o-zen zaw-nawv','eye, ear, tail']]},
  {id:'boy', name:'A boy ate bread', cover:'לֶחֶם', lines:[
   ['יֶלֶד אָכַל לֶחֶם','ye-led aw-chal le-chem','A boy ate bread.'],
   ['יֶלֶד לָקַח סֵפֶר','ye-led law-kach say-fer','A boy took a book.'],
@@ -95,6 +111,15 @@ const BOOKS = [
   ['חָלָב לָבָן','chaw-lawv law-vawn','White milk.'],
   ['עָנָן לָבָן','aw-nawn law-vawn','A white cloud.'],
   ['גֶּשֶׁם רַב','ge-shem rav','A lot of rain.']]},
+ {id:'king', name:'A wise king', cover:'מֶלֶךְ', lines:[
+  ['מֶלֶךְ חָכָם','me-lech chaw-chawm','A wise king.'],
+  ['כֶּתֶר זָהָב','ke-ser zaw-hawv','A crown of gold.'],
+  ['מֶלֶךְ הָלַךְ','me-lech haw-lach','A king walked.'],
+  ['זָקֵן יָשַׁב','zaw-kayn yaw-shav','An old man sat.'],
+  ['יֶלֶד קָטָן','ye-led kaw-tawn','A small boy.'],
+  ['פֶּרַח לָבָן','pe-rach law-vawn','A white flower.'],
+  ['כֹּהֵן זָקֵן','ko-hayn zaw-kayn','An old kohen.'],
+  ['חֶדֶר קָטָן','che-der kaw-tawn','A small room.']]},
  {id:'garden', name:'In the garden', cover:'גַּן', lines:[
   ['יֶלֶד בְּגַן',"ye-led b'gan",'A boy in a garden.'],
   ['דָּג בְּמַיִם',"dawg b'ma-yim",'A fish in water.'],
@@ -122,6 +147,24 @@ const BOOKS = [
   ['דִּירָה גְּדוֹלָה',"dee-raw g'do-law",'A big home.'],
   ['בֵּיצָה לְבָנָה',"bay-tzaw l'vaw-naw",'A white egg.'],
   ['שָׂדֶה יָפֶה','saw-deh yaw-feh','A pretty field.']]},
+ {id:'palace', name:'In the palace', cover:'מִגְדָּל', lines:[
+  ['מִגְדָּל גָּדוֹל','mig-dawl gaw-dol','A big tower.'],
+  ['אַרְמוֹן מֶלֶךְ','ar-mon me-lech','A king\'s palace.'],
+  ['שֻׁלְחָן אָרֹךְ','shool-chawn aw-roch','A long table.'],
+  ['בַּקְבּוּק מַיִם','bak-book ma-yim','A bottle of water.'],
+  ['מַחְבֶּרֶת לְבָנָה',"mach-be-res l'vaw-naw",'A white notebook.'],
+  ['שִׂמְחָה גְּדוֹלָה',"sim-chaw g'do-law",'A great joy.'],
+  ['מִשְׁפָּחָה טוֹבָה','mish-paw-chaw to-vaw','A good family.'],
+  ['מִצְוָה גְּדוֹלָה',"mitz-vaw g'do-law",'A great mitzvah.']]},
+ {id:'say', name:'Good words', cover:'תּוֹדָה', lines:[
+  ['בֹּקֶר טוֹב','bo-ker tov','Good morning.'],
+  ['עֶרֶב טוֹב','e-rev tov','Good evening.'],
+  ['אֲנִי יֶלֶד','a-nee ye-led','I am a boy.'],
+  ['תּוֹדָה רַבָּה','to-daw rab-baw','Thank you very much.'],
+  ['מַזָּל טוֹב','maz-zawl tov','Mazal tov.'],
+  ['שָׁנָה טוֹבָה',"shaw-naw to-vaw",'A good year.'],
+  ['חַג שָׂמֵחַ','chag saw-may-ach','A happy Yom Tov.'],
+  ['רְפוּאָה שְׁלֵמָה',"r'foo-aw sh'lay-maw",'A full recovery (get well).']]},
  {id:'shabbos', name:'Shabbos table', cover:'נֵר', kodesh:true, lines:[
   ['שַׁבָּת שָׁלוֹם','shab-baws shaw-lom','Good Shabbos.'],
   ['נֵרוֹת שַׁבָּת','nay-ros shab-baws','Shabbos candles.'],
@@ -148,6 +191,17 @@ const BOOKS = [
   ['וְצִוָּנוּ עַל נְטִילַת יָדָיִם',"v'tzi-vaw-noo al n'tee-las yaw-daw-yim",'and told us to wash our hands.'],
   ['שְׁמַע יִשְׂרָאֵל ה׳ אֱלֹקֵינוּ ה׳ אֶחָד',"sh'ma yis-raw-ayl (Hashem) e-lo-kay-noo (Hashem) e-chawd",'Hear, Yisrael: Hashem is our G-d, Hashem is One.'],
   ['בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד',"baw-rooch shaym k'vod mal-choo-so l'o-lawm vaw-ed",'Blessed is the Name of the glory of His kingdom forever and ever.']]},
+ {id:'shema', name:'Shema: Veahavta', cover:'שְׁמַע', kodesh:true, needs:['line'], lines:[
+  ['וְאָהַבְתָּ אֵת ה׳ אֱלֹקֶיךָ',"v'aw-hav-taw ays (Hashem) e-lo-ke-chaw",'Love Hashem, your G-d,'],
+  ['בְּכָל לְבָבְךָ וּבְכָל נַפְשְׁךָ וּבְכָל מְאֹדֶךָ',"b'chol l'vawv-chaw oo-v'chol naf-sh'chaw oo-v'chol m'o-de-chaw",'with all your heart, all your soul and all you have.'],
+  ['וְהָיוּ הַדְּבָרִים הָאֵלֶּה',"v'haw-yoo ha-d'vaw-reem haw-ay-leh",'These words'],
+  ['אֲשֶׁר אָנֹכִי מְצַוְּךָ הַיּוֹם עַל לְבָבֶךָ',"a-sher aw-no-chee m'tza-v'chaw ha-yom al l'vaw-ve-chaw",'that I command you today shall be on your heart.'],
+  ['וְשִׁנַּנְתָּם לְבָנֶיךָ וְדִבַּרְתָּ בָּם',"v'shi-nan-tawm l'vaw-ne-chaw v'di-bar-taw bawm",'Teach them to your children and speak of them'],
+  ['בְּשִׁבְתְּךָ בְּבֵיתֶךָ וּבְלֶכְתְּךָ בַדֶּרֶךְ',"b'shiv-t'chaw b'vay-se-chaw oo-v'lech-t'chaw va-de-rech",'when you sit at home and when you walk on the way,'],
+  ['וּבְשָׁכְבְּךָ וּבְקוּמֶךָ',"oo-v'shawch-b'chaw oo-v'koo-me-chaw",'when you lie down and when you get up.'],
+  ['וּקְשַׁרְתָּם לְאוֹת עַל יָדֶךָ',"oo-k'shar-tawm l'os al yaw-de-chaw",'Tie them as a sign on your hand,'],
+  ['וְהָיוּ לְטֹטָפֹת בֵּין עֵינֶיךָ',"v'haw-yoo l'to-taw-fos bayn ay-ne-chaw",'and they shall be tefillin between your eyes.'],
+  ['וּכְתַבְתָּם עַל מְזֻזוֹת בֵּיתֶךָ וּבִשְׁעָרֶיךָ',"oo-ch'sav-tawm al m'zoo-zos bay-se-chaw oo-vish-aw-re-chaw",'Write them on the mezuzos of your house and your gates.']]},
 ];
 const PER_PAGE = 4, MIN_LINES = 6;
 // what each line needs, worked out once
@@ -213,6 +267,6 @@ function read(ctx,x){
     app.querySelector('#bshelf').onclick=()=>open(ctx); }
   page(); }
 
-const API = {analyze, clusters, BOOKS, known, canRead, shelf, nextBook, open, MIN_LINES};
+const API = {analyze, clusters, BOOKS, KATAN_WORDS, known, canRead, shelf, nextBook, open, MIN_LINES};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahLibrary = API;
 })(typeof self !== 'undefined' ? self : this);
