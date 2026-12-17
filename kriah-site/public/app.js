@@ -207,6 +207,9 @@ function show(){
 /* Fix it now (Orton-Gillingham correction: show it, say it together, he says it alone), right after a mistake.
    The child sees the memory picture (or the word in its beats); the grown-up gets 3 short steps.
    In today's practice the same one comes back once, a few later, so he shows he has it. */
+/* the rule in Fix it now: whole sentences up to about 170 letters (the rule and its example; the exceptions stay on the rule card),
+   so the steps and the gold button fit on a phone */
+const ruleShort = r => { const ss=r.split(/(?<=[.!?]"?)\s+/); let out=ss[0]; for(const x of ss.slice(1)){ if((out+' '+x).length>170) break; out+=' '+x; } return out; };
 function fixIt(it, code, done){
   if(!it || it.step==='ear' || !RUN || RUN.kind!=='today'){ return done(); }   // the checkup only finds where he is; fixing is for daily practice
   const peg=c=>PEGS&&(PEGS.letters[c]?Object.assign({key:c},PEGS.letters[c]):PEGS.neks[c]?Object.assign({key:c},PEGS.neks[c]):null);
@@ -222,6 +225,9 @@ function fixIt(it, code, done){
   else if(it.step==='beat' && peg(it.parts[0]) && peg(it.neks[0]) && (window.KriahBrain.L[it.parts[0]]||{}).v){ const a=peg(it.parts[0]), b=peg(it.neks[0]);   // (a quiet letter, like אָ, is said as its nekudah alone: the word steps below)   // one beat: the letter's picture and the nekudah's picture, then slide them together
     kid=`<div class="pegrow">${[a,b].map(p=>`<div class="pegcard"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`).join('')}</div><div class="big word fixword">${esc(it.show)}</div>`;
     steps=[`Point to the letter's picture: "${esc(a.name)}, ${esc(a.sound)}." Then the nekudah's: "${esc(b.name)}, ${esc(b.sound)}."`, `Slide them together with him, no stop: "${esc(it.say)}".`, `He reads it alone.`]; }
+  else if(it.step==='beat' && !(window.KriahBrain.L[it.parts[0]]||{}).v){ const b=peg(it.neks[0]);   // a quiet letter (אָ, עִ): only its nekudah is said
+    kid=(b?`<div class="pegcard solo"><div class="pegpic">${b.svg}</div><p class="pegline">${heb(b.line)}</p></div>`:'')+`<div class="big word fixword">${esc(it.show)}</div>`;
+    steps=[`This letter is quiet. Only the nekudah is said: "${esc(it.say)}".`, `Say it together.`, `He reads it alone.`]; }
   else { const beats=String(it.say||'').split(/[-\s]+/).filter(Boolean), line=LINEY.includes(it.step), mean=!!STEP[it.step].mean;
     // a word: the memory picture of a letter or nekudah in it that is not solid yet (at most 2), above the word
     const weak = mean||line ? [] : [...new Set(it.parts)].filter(c=>peg(c)&&['NEW','LEARNING'].includes(K.status('L:'+c))).concat([...new Set(it.neks)].filter(k=>peg(k)&&K.ITEM['N:'+k]&&['NEW','LEARNING'].includes(K.status('N:'+k)))).slice(0,2).map(peg);
@@ -231,7 +237,7 @@ function fixIt(it, code, done){
       : code==='GUESS' ? [`Cover the word. Uncover one beat at a time, right to left.`, `He says each beat as it appears: ${esc(beats.join(' … '))}.`, `Then the whole word, fast: "${esc(beats.join(''))}".`]
       : code==='ORDER' ? [`Point under the first beat (on the right). He says only that one.`, `Move your finger left, beat by beat: ${esc(beats.join(' … '))}.`, `Then the whole word: "${esc(beats.join(''))}".`]
       : [`Say each beat with him, your finger sliding under it: ${esc(beats.join(' … '))}.`, `Slide them together, don't stop: "${esc(beats.join(''))}".`, `He reads the whole word alone.`];
-    if(STEP[it.step].rule && !mean && !line) steps.unshift(`The rule: ${heb(STEP[it.step].rule)}`);   // a reading-rule step: the rule first (taught outright, OG)
+    if(STEP[it.step].rule && !mean && !line) steps.unshift(`The rule: ${heb(ruleShort(STEP[it.step].rule))}`);   // a reading-rule step: the rule first (taught outright, OG)
     if(weak.length && !mean && !line) steps.unshift(`Show the picture${weak.length>1?'s':''} and say ${weak.length>1?'each':'its'} line together: ${weak.map(p=>`"${esc(p.name)}, ${esc(p.sound)}"`).join(', ')}.`); }
   { RUN.again=RUN.again||{}; if(!RUN.again[it.id]){ RUN.again[it.id]=1; RUN.q.splice(Math.min(RUN.q.length, RUN.i+4), 0, {id:it.id, why:'Again: show you have it'}); RUN.total++; } }
   app.innerHTML=`<section class="panel run fix"><div class="hud"><div class="top"><span>${title}</span><span>Not scored</span></div></div>

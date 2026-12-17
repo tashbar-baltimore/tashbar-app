@@ -437,6 +437,7 @@ NEXT (FRONT): bring in KRIAH-WORDS-1 when it arrives; hand `course.js` and `ques
 - **A whole siddur page:** book 15, Shema: Veahavta (the first paragraph, 10 lines, kodesh). The analyzer learned a Yud before וּ
   (וְהָיוּ) and an Alef before וֹ (לְאוֹת); two Shevas in a row ask for the top step. 15 books, 314 words.
 - **NEXT:** pictures beside the early books' words when FRONT's KRIAH-WORDS-1 pictures arrive (waits on the pictures).
+- 2026-12-17: two more books (branch `claude/kriyah-lib-steps`): "Many things" (opens with the helper Yud: plurals, שְׁנֵי, בַּיִת) and "Good friends" (opens with Chataf: אֲנִי, חֲבֵרִים, אֱמֶת). "In the sukkah" (opens with A dot that works twice) and "A happy boy" (opens with Pasach at the end). 19 books, 387 words; the checker reads a doubled sh/ch/ts as one sound. Adon Olam (branch `claude/kriyah-lib-adon`, kodesh, first 8 half-lines, opens with whole siddur lines; for the rebbe to check). Morning brachos (branch `claude/kriyah-lib-shachar`, kodesh, the opening of a bracha and 13 Birchos HaShachar endings in siddur order). The checker now spells a Kometz before a quiet Sheva as "o" (the dot in the ב ג ד כ פ ת after the Sheva shows it is quiet: צָרְכִּי "tzor-ki"); that found וּבְשָׁכְבְּךָ in Shema said "shawch", now "shoch". NEXT: more siddur pages; not Mah Tovu until the rebbe answers its dagesh question.
 
 **REVIEW for LIB (session_0131oV4TaditbXGoJGTqMutM, 2026-12-17):** a second eye read all 15 books (117 lines) letter by letter:
 every letter, nekudah, dagesh and siddur text right. One sound fixed on claude/kriyah-system: Shema וּבְשָׁכְבְּךָ is a Kometz
@@ -867,6 +868,11 @@ For: the rooms a boy reads in, lit skill by skill (one course, Alef to chumash, 
 - Where arrivals show up: the image account replies in the two Gmail threads on the 14@ account (1a2828e1c4101d1e, 1a282900c9732ed9) with the PNGs attached; the Drive Art Inbox is not searchable from that account. Any seat on another account: look in the Drive folder and issue #1489 for `kk-room-`, `kk-door-`, `kk-icon-` names. A check-in is scheduled ~3 h after sending (09:00 UTC).
 - Then: look in the Drive "Tashbar Art Inbox" and issue #1489 every few hours; check each arrival against its order and the picture rules (no letters, no crosses, no five-pointed stars, no people in rooms); bring in with catalog rows (`node tools/art-catalog.js`).
 - Waits on: the image account's pictures (ROOMS-1 Fortress room first).
+- 13:30 UTC taken over by session_018i8rBuEXdwz9rsSEfYnjD8 (quiet since 08:01). Looked: nothing from KRIAH-ROOMS-1/-2 yet (Drive Art Inbox search for kk-room/kk-door/kk-icon: none; #1489: none; the 1k account's Gmail: none; the 14 account's threads cannot be read from 1k).
+- DONE 13:45: KRIAH-HEART-1 (the 10 secret places) SENT from the 1k account (Gmail thread 1a28436e269f16e9), asking that each be made after its GLORY room. Arrivals of HEART-1 may come as replies in that thread (1k account) or in the Art Inbox.
+- DONE 13:40 (for SHIP, before SHIP's new taker showed on the board): merged origin/main #1507-#1511 into claude/kriyah-system (7563583): play-local kept the branch side; check-library both sides' books (23 books, OK); play-library now 10 open / 13 wait at lesson 49 (main's 'Many things' opens by the course: helper Yud is land 3). check-items, spine.test, check-library, play-library pass.
+- NEXT (ROOMS-ART): when pictures come, room-intake (above). Until then: REVIEW.
+- REVIEW 13:55 (session_018i8rBu) **FOR LIB (fixed, smallest change in library.js):** under the course gate the Shema book opened at lesson 54, before the Kometz Katan lesson (55): the course's KATAN list has only its item words, not בְּכָל, וּבְכָל, וּבְשָׁכְבְּךָ, צָרְכִּי (and לְבָבְךָ, which library.js counts as Kometz-before-Sheva: rebbe question in CHECK). Now `courseReads()` also waits for 'katan' when library's own analyze() says so; Shema, Adon Olam and Morning brachos open after lesson 55. check-library tests it (fails without the fix). play-library, check-library pass.
 
 ## HEART seat (WORLD-PLAN section 4: what brings him back), session_015qUdtmsx7hC5pysDhe8XRX, 2026-12-17, branch `claude/kriyah-system`
 What it is for (one line): a boy who struggled walks in, feels he belongs, succeeds within a minute and wants to come back tomorrow, made only from his own record, never fear, shame or comparison.
@@ -913,8 +919,15 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   fallback), E16 the new-rank ceremony (General kneels then cheers; W.ceremony(v): half circle or aisle of honour, alternating via
   localStorage kk:cere; ~11 s; nothing waits on it). **FOR HEART:** the ceremony is in (court3 `o.rose`); "skippable by the grown-up" is met
   because no door or button waits on it; your crown/praise lines can hook in there (gate.js court3, the `if(o.rose)` block).
-- NEXT: the road and the gate feel (WORLD-PLAN 1.1: the kingdom alive outside: more life by the
-  water, birds, the light); when ROOMS-2 door leaves arrive, use them in `D.leaves`; keep play-doors, play-local passing.
+- 13:30 UTC seat taken over by session_018i8rBsNbWGqD9z6pSVr2Zf (quiet since 07:25).
+- 13:50 DONE (3c0af92) WORLD-PLAN 1.1, the kingdom alive outside: the floating motes glow gold (gate.js dot(): the glow faded to black,
+  which drew grey rings like dust on the sky; it now fades to the same colour, see-through, for any colour code); soft cloud shadows
+  drift over the lawn, road and courtyard (world.js `clouds`: one see-through plane, still under reduced motion); the gate's two painted
+  fountains spray like the courtyard's (world.js `spray()`, tops measured on kk2-gate-wall at x 101/1007, y 312). Birds were already in
+  (gate.js). Frame times (software 3D here) the same before and after: 1366 road 50/83 ms median/p95, court 33-50/50; 390: 17/33.
+  play-doors passes (20 ok, 0 page errors).
+- NEXT: when ROOMS-2 door leaves arrive (none in the Art Inbox at 13:40), use them in `D.leaves`; keep play-doors, play-local passing.
+  Meanwhile REVIEW.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
 **FOR HEART (REVIEW, session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17, read dab2248 heart.js + its app.js/quest.js hooks; heart.test passes):**
