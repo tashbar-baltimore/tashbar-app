@@ -1,6 +1,6 @@
 # The Royal Road: picture order 12, the parents walking together (2026-12-16)
 
-Sent by email to the HoS image account (address not written here) on 2026-12-16. Status: **SENT**, waiting for the files.
+Sent by email to the HoS image account (address not written here) on 2026-12-16; re-sent from the HoS mailbox 2026-12-17 as WORLD-12. Status: **ARRIVED** 2026-12-17 04:34-04:38 UTC, all 3 checked against this order (she is dressed as ordered; side by side, not touching) and brought into `art/` by the picture check: `world-r-parents-walk-1..4` (2 frames of 384 x 512 each, quarters so each stays under 1,100 px), `world-r-parents-stand-1..2` (2 frames each), `ycb-ic-crew` (512 x 512); catalog rows carry the rule (g) note. Next: PWALK = sheet(slices("world-r-parents-walk",4),8,true), PSTAND = sheet(slices("world-r-parents-stand",2),4,true) in `v2/app/royal/road.js`, and CREW_ROOM.
 
 Asked for (HoS 2026-12-16): "When a parent puts in the code, I would love for it to be two parents together, a man and a lady ... very modest, walking together, not holding hands ... just walking together."
 
