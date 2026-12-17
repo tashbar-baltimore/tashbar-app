@@ -9,7 +9,7 @@ Played again at 1366 (B1) and 390 (J1), 7 orders each, 2 misses. Heard (counted)
 | 2 | 3 | 4 | 2 | 4 | 4 | 4 | 4 | 4 | 4 |
 
 - **Up:** movement 4 (pines sway, the foreman turns to call, dust, varied camera), feel 4 (fast loop, streak sound), new 4 (a different day per chapter), sound 4 (real music that fills with the streak, a boss loop).
-- **Suspense stays 3** until seen: the sunset Gate Raising with lanterns and boss music and "The last loads!" are in the code; GDIR has not reached them in play. Next round: open the Gate Raising directly (set `P` in localStorage) and look.
+- **Suspense 3, seen 05:45 UTC** (all sites set as passed in his saved place, then The Gate Raising played, 10 of 10): the sky is sunset, lanterns on the pillars, boss music, the streak climbs to 9. But the gate never becomes a gate: two pillars of stone, no arch and no keystone, and the payoff is a sentence on the end card ("The families walk through the new gate into their quarter!") that nobody walks. **The one change:** the last load sets the keystone in an arch over the two pillars, the camera pulls back, and the families (GAME-E5-3) walk through under the lanterns before the end card. Small: the end card says "10 on the The Gate Raising" (a doubled "the").
 - **Still below 4:** story 2 (change 2 below: the opening scene and the family at the gate), graphics 2 (change 1: GAME-E5-3, now also RULES 17), suspense 3.
 
 ---
