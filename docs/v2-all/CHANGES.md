@@ -181,3 +181,6 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-17 day: PROMPT-V6 sections 1-2 for a fresh morning (every seat taken over from its HANDOFF, finish the half-done first); reviews first; 2L links the 9 Level 6 math lessons; seat GSHARED builds the shared game parts once; game seats never wait for a re-score; section 4: work answers from the screen, vary who's right, re-test after every fix.
 - 2026-12-17 2L: Level 3 math time3, per3, unit3, dec3, geo3 and Level 6 math exp7, prop7, dec7, gcf7, frac7, int7a, int7b, expr7, eq7 (all passed review) are linked in program.json, the board and the all page; the last MATH-L3-G notes are fixed (per3 triangles drawn to their own lengths).
 - Waits: nothing; 2L builds Level 4 math next (12 skills missing, 5 a batch).
+
+- 2026-12-17, 3G2 The Case Files: every sound now reaches the live site (named in full, preloaded at the first tap); review CASE-GDIR-2-FIX passed (REV4).
+- Next: the story shown at the start and a cheering payoff at each win (CASE-GKIT, waits for review); then suspense.
