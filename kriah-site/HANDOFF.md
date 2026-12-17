@@ -659,7 +659,13 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
   the General above the grown-up's panel); those buttons now show the letter and its sound ("כּ k"; names on name cards) so a
   grown-up who reads no Hebrew can tap (app.js `twins`, SPINE's file, one line); on a slip the General says "Look again."
   instead of the last cheer (quest.js); the 8 nekudah memory pictures' grown-up lines are plain steps (pegs.js + make-pegs.js).
-- NEXT: the full run's pictures (all 62 x 2 sizes), lesson by lesson, filling docs/kriah/LESSONS-LOOK.md.
+- Done (step 3, from the 1366 pictures of lessons 0-43): fix it on a ROW of words told the grown-up to read the whole row
+  "together, fast" as one glued word (bawbawvawawvaw): now one word at a time, chips grouped by word (quest.js fix()); a real
+  word's English meaning showed under it on you-read and check cards before he read it (a give-away): now it shows with his
+  right answer (quest.js face(it, later)); "Cover the picture" only when there is one. Meet, model, check, fix-it cards 0-43
+  at 1366 looked at: right.
+- NEXT: lessons 44-61 at 1366, then all 62 at 390 (the full run's 390 half uses the new code), then the guide-lines list
+  (OUT/guide-lines.txt) for 2-4-word game hints; fill docs/kriah/LESSONS-LOOK.md.
 ## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
 - Findings, fixes and rebbe questions: `docs/kriah/CHECK.md`.
 - Done: round 1, every item in `brain.js` and every memory-picture line (4 made-up words replaced, the Vov+Cholam beat out,
