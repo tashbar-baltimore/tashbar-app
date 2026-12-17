@@ -51,6 +51,13 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  ok(!/Welcome back/.test(await p.textContent('.kkguide')), W+': back from the lesson, no second welcome');
  await door(p,'treasury'); await p.waitForSelector('.tiles.jewels',{timeout:15000});
  ok((await p.textContent('#app')).includes(cw.w) && !!await p.$('.chestwords'), W+': the chest word is in his Treasury');
+ ok(/Choose your shield/.test(await p.textContent('.myshield')), W+': the Treasury invites him to choose his shield');
+ await p.click('.myshield [data-go=shield]'); await p.waitForSelector('.kkshields .shieldbtn',{timeout:5000});
+ const nsh=(await p.$$('.kkshields .shieldbtn')).length, shFits=await p.evaluate(()=>{ const r=document.querySelector('.kkshields .tracecard').getBoundingClientRect(); return r.top>=0&&r.bottom<=innerHeight&&r.right<=innerWidth+1; });
+ ok(nsh===11 && shFits && !await p.$('[data-sh=moon]'), W+': 11 shields to choose from, all on the screen (the moon waits for its creator)');
+ await p.screenshot({path:out+'/heart-shields-'+W+'.png'});
+ await p.click('[data-sh=eagle]'); await p.waitForSelector('.myshield',{timeout:8000});
+ ok(/eagle/.test(await p.getAttribute('.myshield .kkshield','aria-label')) && await p.evaluate(()=>window.__kriah.K.S.heart.shield)==='eagle', W+': he picked the eagle: it is his shield now');
  if(W<1000) await p.screenshot({path:out+'/heart-treasury-'+W+'.png'});
  await p.click('[data-go=palace]'); await p.click('[data-go=court]'); await p.waitForSelector('.kkdoor',{timeout:15000}); await p.waitForTimeout(1500);
  // the grown-up turns on "Slow and big": the next lesson's letters are bigger

@@ -80,7 +80,7 @@ export function createWorld(THREE, canvas, opts){
     m.position.y=40; scene.add(m); }
   const lawn = new THREE.Mesh(new THREE.CircleGeometry(178,48), new THREE.MeshBasicMaterial({map:tex(['world-lawn'],{max:768, fill:'#5BA332', rep:[60,60]}), toneMapped:false}));
   lawn.rotation.x=-Math.PI/2; scene.add(lawn);
-  const ROAD_W=6.4, ROAD_Z0=1, ROAD_Z1=70;
+  const ROAD_W=6.4, ROAD_Z0=.5, ROAD_Z1=70;   // the road runs right up to the gate's threshold: no strip of lawn under the gate (FEEL E8)
   const road = plane(ROAD_W, ROAD_Z1-ROAD_Z0, new THREE.MeshBasicMaterial({map:tex(['world-r-avenue'],{max:768, fill:'#EFE4D0', rep:[1,(ROAD_Z1-ROAD_Z0)/ROAD_W]}), toneMapped:false}));
   road.rotation.x=-Math.PI/2; road.position.set(0,.01,(ROAD_Z0+ROAD_Z1)/2); scene.add(road);
   const CZ=-30, CW=28;                                   // the courtyard: from the gate (z 0) back to the palace front (z -30), 28 wide
@@ -94,6 +94,7 @@ export function createWorld(THREE, canvas, opts){
   for(let z=8; z<ROAD_Z1; z+=7) [-1,1].forEach(s => { prop('world-r-cypress', s*(ROAD_W/2+2.4), z, 6.2, 360/2048); });
   for(let z=5; z<ROAD_Z1; z+=10.5) [-1,1].forEach(s => strip(slices('world-r-flowerbed',3), s*(ROAD_W/2+.9), z+5.25, 10.5, 1.0, s*Math.PI/2));
   [-1,1].forEach(s => { prop('world-r2-column', s*(ROAD_W/2+.5), 4.2, 5.2, 420/2026); });
+  [-1,1].forEach(s => strip(slices('world-r-flowerbed',3), s*(ROAD_W/2+3.6), .35, 6.4, .9, 0));   // flowers along the foot of the gate wall hide the seam where the picture meets the ground
   // the courtyard's sides: hedges, cypresses and columns, so it is a garden room
   [-1,1].forEach(s => { for(let z=-2; z>CZ+1; z-=9.5) strip(slices('world-r-hedge',3), s*(CW/2-.4), z-4.75, 9.5, 2.4, -s*Math.PI/2);
     for(let z=-4; z>CZ+2; z-=6.5) prop('world-r-topiary-cone', s*(CW/2-2.2), z, 2.8, 640/1522);
