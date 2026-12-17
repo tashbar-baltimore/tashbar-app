@@ -1038,6 +1038,8 @@ TAKEN OVER 2026-12-17 13:29 UTC by session_01NmKrTixziHtRZZQrFBNU7P (quiet since
   play-doors does. Passes from a clean checkout at both sizes. (A scratch sweep with motion on must do the same.)
 - Looked: a phone where 3D cannot load (lib 404) gets the 2D land with the card at the top of the wall, fine. A motion-on sweep with SPEED=3
   can catch a card mid-slide and call it "off the screen": not a fault on screen.
+- FIXED (6b87cc8): play-room failed 1 run in 2 here ("a card not on the stand (meet: bottom 583, stand 568)"): it measured a card still rising
+  from behind the lip. Now it measures only a card at rest (no running transition) and needs 5+ such measures (10 at each size here).
 - 3D sweep DONE: lessons 0-36 at 390 in the real 3D room (motion on, SwiftShader, three.js from web/vendor) all play to 3 stars, every check
   passes; with lessons 37-66 (earlier) every lesson has now played in the room at both sizes. Looked at L9 fix it and L21 check at 390: right.
 - REVIEW: #1510 Adon Olam and #1511 Morning brachos read letter by letter, all right; FOR LIB (LANES): the book lacks the first and last brachos.
