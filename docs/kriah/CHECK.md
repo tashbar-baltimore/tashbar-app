@@ -66,6 +66,21 @@ For: every item a boy reads in the one course has a sound the grown-up can trust
 - The 89 point-to cards: each shows two different things, one of them its answer, and asks by the right name or sound. Right.
 - The library's 181 lines read again by the same second reader: right. One style difference (not an error): the lessons write a
   doubled letter twice ("ham-maw-yim", "tziv-vaw"), the library once ("ha-yom", "v'tzi-vaw-noo"). FOR LIB/ITEMS: one way for both.
+- Only what was taught, read apart from course.js's `need()`: every lesson's items use only the letters, nekudos, Sheva, Chataf,
+  doubling dot, helper Yud and Vav vowels taught by then (67 lessons): right. The printed page over every item: right; the only
+  soft starts are תֹהוּ and תְהוֹם after a word ending in a vowel, as the chumash prints them. Both are in check-reader2.js now.
+- Meanings: all 248 in the lessons and the chumash lists and every line of the 23 library books read: right (pesukim, Modeh Ani,
+  Adon Olam, Birchos Hashachar, Shema). FIXED: עָף "it flies" (was "flies", like the insects; its picture is a flying dove), in
+  course.js, the lists and the library.
+- The grown-up's rule lines in course.js, each tried on real words: true. No course item has a dotted letter with a said Sheva
+  (דִּבְּרוּ, מְצַוְּךָ) that the quiet-Sheva line would misread; if one is added, the line needs "not on a dotted letter".
+- Clean and kind, a fresh read of all 1,235 made-up sounds in the lessons and the BANK: one near-miss, פִּז "piz" (BANK B:פִּ),
+  now פִּל "pil"; "piz" added to RUDE (never taken from). brain.js's own made-up list (it still feeds "Read a page" and Build the
+  word outside the course) had 7 the list bars: שִׁטֹּשׁ "shit-tosh", פִּדוּחַ "pee-doo-ach", גֵבוּחַ "gay-voo-ach", גֵילַס "gay-las",
+  סֶטְזֵל "set-zayl" and כַּשְׁצֵל "kash-tzayl" (end like a Divine Name), גִטֶ (skeleton גט). Now כִּטֹּשׁ, כִּדוּחַ, דֵבוּחַ, דֵילַס,
+  סֶטְזֵם, כַּשְׁצֵם, גִסֶ (same step, same nekudos, read letter by letter). check-reader2 reads brain.js's made words too.
+- course.js's own WORDS (139), PHRASES, MORE and PESUKIM read by the second reader: right; now in check-reader2. All 67 lesson
+  titles and hooks read for letter facts: right. LIB's "FOR CHECK" (a Kometz before a quiet Sheva) done over the course lists.
 - FIXED: brain.js's quiet-Sheva rule line now lists Kubutz with the short sounds (שֻׁלְחָן "shool-chawn"), as REVIEW found.
 
 ## Next (in order)

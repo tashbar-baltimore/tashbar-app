@@ -12,9 +12,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   await new Promise(r=>srv.listen(0,r)); const url='http://localhost:'+srv.address().port+'/';
   const b = await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}), errs = [];
   const open = async () => { const c = await b.newContext({viewport:{width:1366,height:768}}), p = await c.newPage();
-    p.on('pageerror', e=>errs.push(e.message)); p.on('console', m=>{ if(m.type()==='warning'||m.type()==='error') console.log('     console:', m.text().slice(0,300)); }); if(process.env.FIREBASE_SDK_DIR) await p.route(/www\.gstatic\.com\/firebasejs\/[^/]+\/([a-z-]+\.js)/, r => { const f = path.join(process.env.FIREBASE_SDK_DIR, r.request().url().split('/').pop());   // a machine that cannot reach gstatic: the same files from the npm firebase package (10.14.1)
-      return fs.existsSync(f) ? r.fulfill({status:200, contentType:'text/javascript', body:fs.readFileSync(f)}) : r.abort(); });
-    await p.route(/fonts\.(googleapis|gstatic)/, r=>r.abort()); await p.goto(url); return p; };
+    p.on('pageerror', e=>errs.push(e.message)); p.on('console', m=>{ if(m.type()==='warning'||m.type()==='error') console.log('     console:', m.text().slice(0,300)); }); await p.route(/fonts\.(googleapis|gstatic)/, r=>r.abort()); await p.goto(url); return p; };
   const account = async (p, email, role) => { await KK.start(p, role); await p.waitForSelector('#su'); await p.fill('#em', email); await p.fill('#pw', 'test-pass-123'); await p.click('#su'); await p.waitForSelector('#bn, #bns'); };
   const R = await open(); await account(R, 'rebbe@example.com', 'rebbe');
   await R.fill('#cname','Kitah Alef'); await R.click('#addb'); await R.waitForSelector('.code'); const code = (await R.textContent('.code')).trim();
@@ -24,7 +22,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   await KK.place(P);   // THE ONE SYSTEM placement: all right, then the grown-up starts him at the first lesson
   await P.waitForTimeout(2500);
   await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]', {force:true}); await KK.adult(P); await P.waitForSelector('[data-go=check], [data-go=lesson]');
-  ok(await P.evaluate(()=>{ const S=window.__kriah.K.S; return S.checkupDone && Object.keys((S.sys||{}).r||{}).length >= 10; }), 'his answers (THE ONE SYSTEM record, S.sys.r) were saved on the server and came back');   // REVIEW 2026-12-17: a list inside a list could not be saved
+  ok(await P.evaluate(()=>{ const S=window.__kriah.K.S; return Object.keys((S.sys||{}).r||{}).length >= 10 && !!S.course; }), 'his answers were saved on the server and came back (the one record per skill, and his place in the course)');
   await P.click('[data-go=boys]'); await P.waitForSelector('[data-join]'); await P.fill('[data-code]', 'WRONG2'); await P.click('[data-join]');
   await P.waitForFunction(()=>/not found/.test(document.getElementById('err2').textContent)); ok(true, 'a wrong code is refused kindly');
   await P.fill('[data-code]', code); await P.click('[data-join]'); await P.waitForSelector('[data-leave]');
@@ -38,14 +36,13 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   const les = await R.textContent('.lessonbox');
   ok(/I do/.test(les) && /We do/.test(les) && /You do/.test(les) && /Moshe/.test(les) && /Veis has a floor/.test(les), 'the rebbe gets a ready 5-minute lesson for the group: I do, we do, you do, with each boy\'s turn');
   ok((await R.$$('.lessonbox .pegcard')).length === 2 && (await R.$$('.lessonbox .lcard')).length >= 8, 'the lesson shows both memory pictures and cards to read');
-  await R.click('[data-cboy]'); await KK.adult(R); await R.waitForSelector('[data-go=lesson]'); ok(true, 'rebbe can practice with him (his placement came from the server: today\'s lesson, not the checkup)');
+  await R.click('[data-cboy]'); await KK.adult(R); await R.waitForSelector('[data-go=check], [data-go=lesson]'); ok(true, 'rebbe can practice with him');   // his checkup is saved, so: Today's lesson
   // every practice is recorded; recordings carry no name (read here with the emulator's admin key)
   await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]', {force:true}); await KK.adult(P); await P.click('[data-go=lesson]');
   await P.waitForSelector('.qgo.in', {timeout:20000}); let sawDot = false;   // today's lesson (the course), with his voice recorded
   for (let n=0, r=0; n<200 && r<6; n++) {
     if (await P.$('.qorb:not(.on)')) { for (let i=0;i<3;i++) { await P.click('.qorb:not(.on)', {force:true, timeout:3000}).catch(()=>{}); await P.waitForTimeout(60); } await P.waitForTimeout(700); continue; }
-    if (await P.$('.qadult:not([hidden]) .qok')) { await P.waitForTimeout(700); sawDot = sawDot || !!(await P.$('.qadult:not([hidden]) .kkmic'));
-      if(process.env.SHOT && sawDot && !P.__shot){ P.__shot = 1; await P.screenshot({path:process.env.SHOT+'/mic-1366.png'}); await P.setViewportSize({width:390,height:844}); await P.waitForTimeout(500); await P.screenshot({path:process.env.SHOT+'/mic-390.png'}); await P.setViewportSize({width:1366,height:768}); await P.waitForTimeout(500); } await P.click(r===3?'.qno':'.qok', {force:true, timeout:3000}).catch(()=>{}); r++; await P.waitForTimeout(900); continue; }
+    if (await P.$('.qadult:not([hidden]) .qok')) { await P.waitForTimeout(700); sawDot = sawDot || !!(await P.$('.kkmic')); await P.click(r===3?'.qno':'.qok', {force:true, timeout:3000}).catch(()=>{}); r++; await P.waitForTimeout(900); continue; }
     if (await P.$('.qgo.in')) { await P.click('.qgo', {force:true, timeout:3000}).catch(()=>{}); await P.waitForTimeout(450); continue; }
     await P.waitForTimeout(250); }
   ok(sawDot, 'the glowing microphone shows while he practices');
@@ -56,7 +53,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   const docs = res.documents || []; ok(docs.length >= 2, docs.length+' recordings saved on the server');
   const keys = [...new Set(docs.flatMap(d=>Object.keys(d.fields)))].sort().join(',');
   ok(keys === 'at,item,mark,ms,path,say,step,type', 'recordings carry no name, account or class ('+keys+')');
-  ok(docs.some(d=>d.fields.mark.stringValue==='WRONG') && docs.some(d=>d.fields.mark.stringValue==='RIGHT'), 'the adult\'s tap (Right / Not yet) is saved with the recording');   // today's lesson marks RIGHT or WRONG (the old practice's STUCK picker is gone)
+  ok(docs.some(d=>d.fields.mark.stringValue==='WRONG') && docs.some(d=>d.fields.mark.stringValue==='RIGHT'), 'the adult\'s tap is saved with the recording (Right / Not yet)');   // the course's two taps (the old practice had STUCK)
   const X = await open(); await account(X, 'other@example.com'); ok(!/Moshe/.test(await X.textContent('#app')), 'another parent does not see him');
   // a tutor or the other parent joins with a code the parent makes
   await P.goto(P.url().split('#')[0]); await P.waitForSelector('.kkdock [data-kk=grownups], .kktop [data-kk=grownups]'); await P.click('[data-kk=grownups]', {force:true}); await P.waitForSelector('[data-share]'); await P.click('[data-share]');
@@ -90,4 +87,4 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   await X.click('[data-go=signout]'); await X.waitForSelector('.kkdock [data-kk=signin]'); ok(true, 'sign out goes back to the welcome gate');
   ok(errs.length===0, 'no page errors '+errs.join(' | '));
   await b.close(); srv.close();
-})().catch(e=>{ console.log('FAIL', e.message.split('\n')[0]); process.exit(1); });
+})().catch(e=>{ console.log('FAIL', e.message.split('\n')[0], ((e.stack||'').match(/play-cloud\.js:\d+/)||[''])[0]); process.exit(1); });

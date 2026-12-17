@@ -1271,13 +1271,13 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
 | בָּף | bawf | Beis Kometz, Fei sofis | made-up |
-| עָף | awf (flies) | Ayin Kometz, Fei sofis | real word |
+| עָף | awf (it flies) | Ayin Kometz, Fei sofis | real word |
 
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| עָף | awf (flies) | Ayin Kometz, Fei sofis | real word |
+| עָף | awf (it flies) | Ayin Kometz, Fei sofis | real word |
 | הָמָף | haw-mawf | Hei Kometz, Mem Kometz, Fei sofis | made-up |
 | אָגָף | aw-gawf | Alef Kometz, Gimmel Kometz, Fei sofis | made-up |
 
@@ -1763,7 +1763,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| עָף | awf (flies) | Ayin Kometz, Fei sofis | real word |
+| עָף | awf (it flies) | Ayin Kometz, Fei sofis | real word |
 | דָּר | dawr (lives) | Daled with a dot Kometz, Reish | real word |
 | רָעָב | raw-awv (hungry) | Reish Kometz, Ayin Kometz, Veis | real word |
 | נָחָשׁ | naw-chawsh (a snake) | Nun Kometz, Ches Kometz, Shin | real word |
@@ -3616,7 +3616,7 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:עִ | עִד | id | Ayin Chirik, Daled | made-up |
 | B:פִּ | פִּב | piv | Pei Chirik, Veis | made-up |
 | B:פִּ | פִּד | pid | Pei Chirik, Daled | made-up |
-| B:פִּ | פִּז | piz | Pei Chirik, Zayin | made-up |
+| B:פִּ | פִּל | pil | Pei Chirik, Lamed | made-up |
 | B:פִ | אִפִב | ee-fiv | Alef Chirik, Fei Chirik, Veis | made-up |
 | B:פִ | אִפִג | ee-fig | Alef Chirik, Fei Chirik, Gimmel | made-up |
 | B:פִ | אִפִד | ee-fid | Alef Chirik, Fei Chirik, Daled | made-up |

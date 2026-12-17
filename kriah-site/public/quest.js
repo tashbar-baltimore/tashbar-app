@@ -106,6 +106,7 @@ function plan(L){
   st.push({ph:'end', type:'end'});
   return st;
 }
+const MICSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1a7 7 0 0 0 6-6.9z"/></svg>';   // the same microphone as app.js
 function stop(){ if(!Q) return; if(Q.unseat) Q.unseat(); if(Q.lampT) clearInterval(Q.lampT); const o=Q.o; Q=null; try{ root.KriahVoice && root.KriahVoice.cancel(); }catch(e){} o.save(true); GK().close(); o.onStop(); }
 
 /* one floating gold button (the one gold thing on the screen) */
@@ -161,9 +162,8 @@ function read(s, stage, ad){
   const rec = {id, show:it.show, say:it.say, step:'course'}; if(!it.ear) Q.o.start(rec);
   const pn = it.real && C().wordPic ? C().wordPic(it) : null, pim = pn ? Object.assign(new Image(), {src:'art/'+pn+'.webp', alt:it.mean||''}) : null;   // his word's picture, shown once he has read it
   ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear)+'<br>' : ''}${it.kind==='pick' ? `Ask: <b>${esc(it.ask)}</b> He points to ${heb(it.answer)}.` : `He should say: <b>${esc(it.say).split(' ').map(w=>`<span class="qnb">${w}</span>`).join(' ')}</b>`}</p>
-    <div class="qbtns"><button class="qok" data-a="1">&#10003; Right</button><button class="qno" data-a="0">Not yet</button></div>${Q.o.mic && !it.ear ? Q.o.mic : ''}`;
-  { const m = ad.querySelector('.kkmic'); if(m && root.KriahVoice) root.KriahVoice.pulse(m); }   // the glowing microphone while his reading is recorded (signed-in copy, agreed at sign-up; it was lost when lessons moved here: REVIEW 2026-12-17, play-cloud)
-  ad.hidden = false; const t0 = performance.now();
+    <div class="qbtns"><button class="qok" data-a="1">&#10003; Right</button><button class="qno" data-a="0">Not yet</button></div>${!it.ear && root.KriahVoice && root.KriahVoice.on ? `<span class="kkmic" title="The microphone is on. His reading is saved with no name."><i>${MICSVG}</i></span>` : ''}`;
+  ad.hidden = false; const t0 = performance.now(); { const mic = ad.querySelector('.kkmic'); if(mic) root.KriahVoice.pulse(mic); }   // the grown-up sees the microphone is on (as the old practice screen showed; SHIP)
   ad.querySelectorAll('[data-a]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.done) return; ad.dataset.done = '1'; const ok = b.dataset.a==='1';
     if(!it.ear) Q.o.clip(rec, ok ? 'RIGHT' : 'WRONG'); const ms = performance.now()-t0, tw = !ok && !it.ear && Q.o.twins ? Q.o.twins(it) : []; if(!it.ear && Q.o.record && !tw.length) Q.o.record(it, ok, ms); const mo = {day:Q.o.day, hint:!!s.again, src:s.ph==='review'?'w':'l', kind:it.kind, answer:it.answer, say:it.say, ask:it.ask, mean:it.mean}; if(it.show && !it.ear && (ok || !tw.length)) C().mark(Q.o.S, it.show, ok, mo); Q.o.save();
     const fk = (s.score ? 'k:' : '') + id, firstTime = !Q.firstTry[fk]; Q.firstTry[fk] = 1;   // the check counts its own first tries

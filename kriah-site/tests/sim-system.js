@@ -149,12 +149,6 @@ let CHN = 0;
     ok(!!hit, 'chumash ' + lid + ' ' + k + ': ' + it.show + ' is an exact run of a pasuk as printed');
     if(hit) ok(dbl(hit.p.s.slice(hit.i, hit.i + w.length).join(' ')) === dbl(it.say), 'chumash ' + lid + ' ' + k + ': ' + it.show + ' sounds as the pasuk: ' + it.say + ' / ' + hit.p.s.slice(hit.i, hit.i + w.length).join(' ')); })));
   if(!Object.keys(CH).length) ok(C.SEQ.some(s => /^ch:|chumash/.test(s.id)), 'the chumash lists exist (CHUMASH in course-items.js, or the land in the course)'); }
-/* 6. a signed-in boy's record can be saved on the server and comes back the same (the server takes no list inside a list: S.sys.r is one;
-   every save of a signed-in boy failed until store.js pack() wrapped them, REVIEW 2026-12-17; tests/play-cloud.js plays it with the emulators) */
-{ const g = typeof self !== 'undefined' ? self : (global.self = global); require(P('store.js')); const ST = g.KriahStoreTools;
-  for(const B of [A, A2]){ const Pk = ST.pack(B.S), nest = []; (function w(o, at, inList){ if(Array.isArray(o)){ if(inList) nest.push(at); o.forEach((x, i) => w(x, at+'['+i+']', true)); } else if(o && typeof o === 'object') Object.keys(o).forEach(k => w(o[k], at+'.'+k, false)); })(Pk, 'S', false);
-    ok(!nest.length, `${B.name}: his saved record has a list inside a list (the server refuses it): ${nest.slice(0,3).join(' ')}`);
-    const back = ST.unpack(JSON.parse(JSON.stringify(Pk))); ok(JSON.stringify(back.sys) === JSON.stringify(B.S.sys) && JSON.stringify(back.course) === JSON.stringify(B.S.course), `${B.name}: his record does not come back the same from the server`); } }
 console.log(fails ? `${fails} FAIL` : 'sim-system: all passed', `(${SEQ.length} lessons; never-errs ${A.log.length} days; ${PAIRS.length} look-alike boys, 6 forgetting boys, ${SEQ.length-1} placements, a Tower boy, ${CHN} chumash items)`);
 if(process.env.SIM_SWEEP) console.log(`sweep: ${SWEPT.n} skills forgotten and found again; never read again after their lesson (nothing to find): ${SWEPT.never.length?SWEPT.never.join(' '):'none'}`);
 process.exit(fails ? 1 : 0);

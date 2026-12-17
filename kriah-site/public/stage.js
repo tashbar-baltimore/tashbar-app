@@ -10,7 +10,7 @@ const A = n => 'art/'+n+'.webp';
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const snd = n => { try{ window.KriahGame.Sound.play(n); }catch(e){} };
-let root, chest, chestN, count=0;
+let root, chest, chestN, ear, count=0;
 
 function mount(){
   if(root) return;
@@ -22,6 +22,9 @@ function mount(){
   chest = document.createElement('div'); chest.id='chest'; chest.hidden=true;
   chest.innerHTML = `<img src="${A('ycw-k-chest')}" alt=""><b>0</b>`; chest.title='Read right today';
   document.body.appendChild(chest); chestN = chest.querySelector('b');
+  // the ear (VOICE, WORLD-PLAN 8.1): on a screen with no General (a garden game, a palace room) he taps it to hear the last line again
+  ear = document.createElement('button'); ear.id='kkear'; ear.type='button'; ear.hidden=true; ear.setAttribute('aria-label','Say it again'); ear.title='Say it again';
+  ear.addEventListener('click', e => { e.stopPropagation(); if(window.KKSay) KKSay.again(); }); document.body.appendChild(ear);
 }
 function rectMid(el){ const r=el.getBoundingClientRect(); return {x:r.left+r.width/2, y:r.top+r.height/2, w:r.width, h:r.height}; }
 function sparks(x, y, n, colors){
@@ -49,8 +52,8 @@ const MOVES = [
 ];
 
 const Stage = {
-  on(){ mount(); document.body.classList.add('inrun'); root.hidden=false; chest.hidden=false; },
-  off(){ document.body.classList.remove('inrun','inpalace'); if(root){ root.hidden=true; chest.hidden=true; } document.querySelectorAll('.stageover').forEach(x=>x.remove()); },
+  on(){ mount(); document.body.classList.add('inrun'); root.hidden=false; chest.hidden=false; ear.hidden=!window.KKSay; },
+  off(){ document.body.classList.remove('inrun','inpalace'); if(root){ root.hidden=true; chest.hidden=true; ear.hidden=true; } document.querySelectorAll('.stageover').forEach(x=>x.remove()); },
   setCount(n){ mount(); count=n; chestN.textContent=n; },
   /* the item arrives: from the heavens, or (new to him) bursting up out of the mountain */
   enter(bigEl, fresh){

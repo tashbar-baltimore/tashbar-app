@@ -385,7 +385,7 @@ body.inkk{overflow:hidden}
 .kkdoor::before{content:"";position:absolute;inset:-6%;border-radius:inherit;background:radial-gradient(ellipse at 50% 60%,#fff3b0aa,#ffd34d33 50%,transparent 72%);opacity:0;transition:opacity .4s;mix-blend-mode:screen}
 .kkdoor:hover::before,.kkdoor:focus-visible::before,.kkdoor.chosen::before,.kkdoor.kkarm::before{opacity:1}
 /* touch: the first tap says the place's name and makes it glow; the same tap again goes (gate.js go(), WORLD-PLAN 8.2) */
-.kkplaque.kkarm{transform:translateY(-5px) scale(1.06);box-shadow:0 0 38px 10px #ffe58acc,0 16px 34px #000a}
+.kkplaque.kkarm{transform:translateY(-6px) scale(1.07);box-shadow:0 0 0 4px #fff6c8,0 0 46px 16px #ffe58a,0 16px 34px #000a}
 .kkplaque.kkobjb.kkarm{box-shadow:none;filter:drop-shadow(0 0 26px #ffe58a)}
 .kkdoorlight{position:absolute;left:38%;top:8%;width:24%;height:56%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 55%,#fff6c8aa,#ffd34d44 40%,transparent 70%);animation:kkpulse 3.2s ease-in-out infinite alternate}
 @keyframes kkpulse{from{opacity:.45}to{opacity:1}}
@@ -512,6 +512,7 @@ body.inkk{overflow:hidden}
 .kkplaque.first:not(.quiet){background-image:url(art/kk2-plaque-gold.webp);color:#3a2200;text-shadow:0 1px 0 #fff7}
 .kkplaque:not(.quiet):hover{box-shadow:none;filter:drop-shadow(0 0 22px #ffe58a) drop-shadow(0 12px 16px #000a)}
 .kkplaque.chosen:not(.quiet){box-shadow:none;filter:drop-shadow(0 0 34px #fff1b0)}
+.kkplaque.kkarm:not(.quiet){box-shadow:none;filter:brightness(1.18) drop-shadow(0 0 16px #fff6c8) drop-shadow(0 0 30px #ffd34d)}   /* touch: the first tap makes it glow (gate.js go()) */
 /* the General and Yanky in their new frames; the mouth picture sits exactly on top and flips while he talks */
 .kkgen-wrap{aspect-ratio:987/1489;animation:kkbreathe 3.8s ease-in-out infinite;transform-origin:50% 100%}
 .kkgen{animation:none}.kkguide.talk .kkgen.on{animation:none}
@@ -612,7 +613,6 @@ body.inkk{overflow:hidden}
  .qbig{font-size:96px}.qbig.word{font-size:64px}.qbig.line{font-size:34px}.qbig.glyph{font-size:110px}
  .qposter{width:110px}.qgo{right:50%;transform:translateX(50%) scale(.8);bottom:auto;top:auto}.qgo.in{transform:translateX(50%)}
  .qgo{bottom:120px}.qadult{bottom:8px;padding:8px 10px}.qwhat{font-size:14px}
- .qadult .kkmic{font-size:0;gap:0}   /* a phone: the red microphone alone (REVIEW 2026-12-17) */
 }
 @media (prefers-reduced-motion:reduce){.qcard.in,.qgo.in{animation:none}.qcard{transition:opacity .3s}}
 /* HoS 2026-12-16: the long scroll "cuts into the page and into the water": the General now talks in a small floating bubble by his head */
@@ -788,6 +788,11 @@ body.kkcalm .qcard{transition-duration:.9s}body.kkcalm .qbanner{animation-durati
 .kkscroll .kkear{position:absolute;right:-10px;bottom:-10px;width:30px;height:30px;border-radius:50%;background:#d9b45a radial-gradient(circle at 40% 50%,#fffdf4 0 4px,transparent 5px);box-shadow:0 2px 6px #0004}
 .kkscroll .kkear::before,.kkscroll .kkear::after{content:"";position:absolute;top:50%;left:50%;border:2px solid #fffdf4;border-left:0;border-top-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:translate(-30%,-50%)}
 .kkscroll .kkear::before{width:10px;height:12px}.kkscroll .kkear::after{width:18px;height:20px;transform:translate(-40%,-50%)}
+#kkear{position:fixed;z-index:21;right:14px;bottom:14px;width:54px;height:54px;padding:0;border-radius:50%;border:3px solid #fffdf4;cursor:pointer;background:#d9b45a radial-gradient(circle at 40% 50%,#fffdf4 0 6px,transparent 7px);box-shadow:0 4px 12px #0005}   /* the ear on a screen with no General (VOICE) */
+#kkear[hidden]{display:none}
+body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the ear */
+#kkear::before,#kkear::after{content:"";position:absolute;top:50%;left:50%;border:3px solid #fffdf4;border-left:0;border-top-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:translate(-30%,-50%)}
+#kkear::before{width:16px;height:20px}#kkear::after{width:28px;height:32px;transform:translate(-40%,-50%)}
 .kkplaque .kkshield.onplaque{display:block;margin:0 auto 4px;background-repeat:no-repeat;filter:drop-shadow(0 3px 4px #0005)}
 /* the demonstration hand (Stage.demo): shows a non-reader what to do */
 .kkhand{position:fixed;z-index:60;font-size:44px;line-height:1;pointer-events:auto;opacity:0;transition:left .55s cubic-bezier(.45,0,.25,1),top .55s cubic-bezier(.45,0,.25,1),opacity .3s,transform .15s;filter:drop-shadow(0 0 10px #ffd34d) drop-shadow(0 4px 6px #0006);cursor:pointer}
@@ -799,3 +804,21 @@ body.kkcalm .qcard{transition-duration:.9s}body.kkcalm .qbanner{animation-durati
 .kkhang .kkheb,.kkplaque .kkheb{display:block;font-family:"Frank Ruhl Libre","Noto Serif Hebrew","Times New Roman",serif;font-size:1.6em;line-height:1.15;font-weight:700;letter-spacing:.12em;color:#2a1a00}
 .kkgold .kkhang .kkheb + b{font-size:.6em}
 .kkplaque .kkheb + span{font-size:.8em}
+/* Trace it (the Warm-up Garden): the memory picture beside the letter he traces */
+.traceq .trrow2{display:flex;align-items:center;justify-content:center;gap:14px;background:#fffdf6;border-radius:24px;padding:10px;max-width:760px;margin:0 auto}
+.traceq .trrow2 .pegpic{flex:0 0 auto;width:min(26vw,170px);height:min(26vw,170px);display:block}.traceq .trrow2 .pegpic svg{width:100%;height:100%;display:block}
+.traceq .trbox{flex:1 1 auto;min-width:0;max-width:420px}.traceq .tracesvg{height:min(46vh,360px)}
+.traceq .bhint{text-align:center;min-height:1.4em;color:#1b2a4a;background:rgba(255,255,255,.9);border-radius:12px;padding:8px 14px;width:fit-content;max-width:100%;margin:0 auto;font-weight:600}
+@media (max-width:560px){.traceq .trrow2{flex-direction:column;gap:6px}.traceq .trrow2 .pegpic{width:96px;height:96px}.traceq .tracesvg{height:min(40vh,300px)}}
+.trdone{font-size:clamp(48px,10vw,84px);text-align:center;margin:6px 0 12px}
+/* HEART: his shelf in the Treasury (WORLD-PLAN 4.5): 5 places on a wooden shelf; the next empty place glows softly */
+.myshelf{display:flex;gap:8px;justify-content:center;align-items:flex-end;direction:rtl;margin:4px 0 16px;padding:8px 8px 10px;border-bottom:10px solid #8a5a2b;border-radius:6px;background:linear-gradient(#fff8e6,#f6e3bb);box-shadow:0 6px 10px rgba(60,30,0,.25)}
+.myshelf .shelfw,.myshelf .shelfslot{flex:1 1 0;max-width:120px;min-width:0;min-height:72px;border-radius:12px}
+.myshelf .shelfw{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:4px;background:#fff;border:2px solid #e0b84a;animation:shelfin .35s ease-out}
+.myshelf .shelfw img{width:100%;max-width:64px;aspect-ratio:1;object-fit:contain}.myshelf .shelfw b{font-size:26px;white-space:nowrap}
+.myshelf .shelfslot{display:block;border:2px dashed #c9a86a;opacity:.6}.myshelf .shelfslot.next{opacity:1;animation:shelfglow 1.6s ease-in-out infinite}
+.tile.onshelf{outline:3px solid #e0b84a;outline-offset:-3px}
+@keyframes shelfin{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shelfglow{50%{box-shadow:0 0 12px #ffd34d}}
+@media (prefers-reduced-motion:reduce){.myshelf .shelfw,.myshelf .shelfslot.next{animation:none}}
+@media (max-width:480px){.myshelf{gap:5px;padding:6px 4px 8px}.myshelf .shelfw b{font-size:20px}.myshelf .shelfw,.myshelf .shelfslot{min-height:60px}}
