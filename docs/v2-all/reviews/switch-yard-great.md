@@ -1,6 +1,6 @@
 # The Switch Yard: great-game score (GDIR, RULES 16)
 
-**Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 04:05 UTC. Never built any of this game.
+**Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 03:16 UTC. Never built any of this game.
 **Version played:** `claude/v2-all` at d83cb80b.
 **How:** built 2.0, played as a boy at 1366x768 and 390x844 from the title (a new boy: Reb Yona's opening, then the first line, "Sentence or Fragment"), 9 turns each with 2 misses on purpose. Speech caught; sounds counted (made-up tones, **no music file played**). Waits between turns (8-28 s) were under software graphics here: **measure on a Chromebook** before trusting them.
 

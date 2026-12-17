@@ -15,7 +15,7 @@ GRU({
   photos: [['/pics/g1-hop-p1.webp', 'Shmuli sits on a flour sack hugging Hop the bunny'], ['/pics/g1-hop-p5.webp', 'Shmuli and Dov open a box of rugelach while Abba searches his pockets'], ['/pics/g1-hop-p8.webp', 'Abba holds his hat upside down with Hop inside while Shmuli and Dov laugh']],
   hook: { label: 'In the bakery', title: 'Has, or have?',
     pic: '/pics/g1-hop-p1.webp', alt: 'Shmuli sits on a flour sack in the bakery, hugging Hop the bunny and smiling',
-    pair: [{ text: 'Shmuli <b>has</b> a bunny.' }, { text: 'The boys <b>have</b> a bunny.' }], point: 'One: has. More than one, I and you: have. Before: had.',
+    pair: [{ text: 'Shmuli <b>has</b> a bunny.' }, { text: 'The boys <b>have</b> a bunny.' }], point: 'Use has for one. Use have for more, and for I and you.',
     lines: ['<b>Shmuli has a bunny.</b>', '<b>The boys have a bunny.</b>', 'Today: has, have, had.'] },
   hookb: P('Which one is right?', '', ['Abba have a hat.', 'Abba has a hat.', 'Abba haves a hat.'], 1, 'Abba is one: <b>has</b>.', { pay: 'Abba has a hat!' }),
   warm: [
@@ -27,11 +27,14 @@ GRU({
       steps: [['One boy: <b>has</b>.', [0, 1], 'hA'], ['More than one boy: <b>have</b>.', [6, 7], 'hD']],
       end: 'One: has. More than one: have.' },
     { label: 'I and you', title: '<em>I</em> and <em>you</em>: have.', text: 'I have a hat. You have a bag.',
-      steps: [['With <b>I</b>: have.', [0, 1], 'hB'], ['With <b>you</b>: have.', [5, 6], 'hC']],
+      steps: [['With <b>I</b>: have.', [0, 1], 'hB'], ['With <b>you</b>: have.', [5, 6], 'hA']],
       end: 'I have. You have. Never I has.' },
-    { label: 'had', title: 'Before: <em>had</em>, for all.', text: 'Yesterday Abba had a hat. Now Hop has jumped in!',
-      steps: [['Before, for one or more: <b>had</b>.', [0, 2], 'hC'], ['<b>Has</b> can help a verb: <b>has jumped</b>.', [8, 9], 'hD']],
-      end: 'Had is for before. Has and have can help a verb.' }
+    { label: 'had', title: 'Before: <em>had</em>, for all.', text: 'Yesterday Abba had a hat.',
+      steps: [['When? <b>Yesterday</b>. Before.', [0], 'hA'], ['Before, for one or more: <b>had</b>.', [2], 'hD']],
+      end: 'Had is for before, for one or more.' },
+    { label: 'has helps', title: '<em>Has</em> can help a verb.', text: 'Now Hop has jumped in the hat.',
+      steps: [['The action verb: <b>jumped</b>.', [3], 'hA'], ['<b>Has</b> helps it: <b>has jumped</b>.', [2, 3], 'hD']],
+      end: 'Has and have can help a verb.' }
   ],
   we: [
     F('Tap every one that is right.', ['Abba has', 'Abba have', 'the boys have', 'the boys has', 'Hop has', 'Hop have'], ['Abba has', 'the boys have', 'Hop has'], 'One: has. More than one: have.', { hint: 'One, or more than one?' }),

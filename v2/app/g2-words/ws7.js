@@ -237,6 +237,7 @@ WSU({
 "say": "us"
 }
 ],
+"c": "uze",
 "right": 0,
 "why": "Long u: add a silent <b>e</b>. <b>use</b>.",
 "pay": "Dovid added the silent e!",

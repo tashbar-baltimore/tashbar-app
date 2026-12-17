@@ -232,6 +232,7 @@ WSU({
 "say": "hay"
 }
 ],
+"c": "hae",
 "right": 1,
 "why": "Long a at the end is most often <b>ay</b>. <b>hay</b>.",
 "pay": "Avi used ay at the end!",

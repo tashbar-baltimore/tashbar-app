@@ -63,7 +63,7 @@
   var steps = function (list) { return list.map(function (s) { return B(s); }); };
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: a letter for a number', run: function (sc) {
     G4.worked(sc, 'A <em>letter</em> stands for a number.', steps(['"5 more than n"', 'n + 5', '"4 less than n"', 'n − 4']),
-      ['5 more than n.', 'Start with n. Add 5.', '4 less than n.', 'Start with n. Take 4. Not 4 − n!'], 'Start with the letter. Then do what the words say.');
+      ['5 more than n.', 'Start with n. Add 5.', '4 less than n.', 'Start after "than": n. Take 4. Not 4 − n!'], 'Less than: start with what comes after "than".');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: 3n means 3 × n', run: function (sc) {
     G4.worked(sc, 'A number next to a letter <em>multiplies</em>.', steps(['3n', '3 × n', 'n = 4: 3 × 4 = 12']),
@@ -111,6 +111,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'Start with the letter. Then <em>put the number in</em>.', pic: PIC.scene, alt: PIC.alt, title: 'Your price rule', home: 'Make a price rule for a lemonade stand. Work out 3 orders.' }, box);
+  G4.done(S, { say: 'Less than: start after <em>than</em>. Then put the number in.', pic: PIC.scene, alt: PIC.alt, title: 'Your price rule', home: 'Make a price rule for a lemonade stand. Work out 3 orders.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-expr7', skill: 'I can write an expression and work it out.', builds: 'Writing steps as one expression, and powers', grower: { label: 'Orders filled', slots: 40 }, screens: S }); });
 })();
