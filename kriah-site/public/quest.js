@@ -33,7 +33,7 @@ async function play(o){
     <div class="qadult" hidden></div>`);
   if(W.room) seat(F);   // indoors: the card rests on the reading stand, the grown-up's strip lies along the bottom edge
   if(W.room) lamps(F);   // before he starts: he can tap any light and hear what it is
-  if(W.room && W.room.secret && HT && HT.secret){ const sc = HT.secret(o.S, L.u); if(sc && sc.line) W.after(2700, () => say(sc.line)); }   // HEART's secret place: shown, the first time the guide points to it
+  if(W.room && W.room.secret && HT && HT.secret){ const sc = HT.secret(o.S, L.u); if(sc && sc.line) W.after(2700, () => { say(sc.line); if(W.room.look && W.room.look(4500)){ F.classList.add('secretpeek'); W.after(4500, () => F.classList.remove('secretpeek')); } }); }   /* a phone: the room glides to the secret place while the guide points to it */   // HEART's secret place: shown, the first time the guide points to it
   W.tap(F.querySelector('[data-q="stop"]'), () => { snd('tap'); stop(); });
   W.after(2600, () => { const b = F.querySelector('.qbanner'); if(b) b.classList.add('gone'); });
   // one gold "Start" (also the gesture the microphone wants)
