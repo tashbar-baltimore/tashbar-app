@@ -201,10 +201,13 @@ function fixIt(it, code, done){
 /* every 8 answers he gets up and moves (kids with gaps and ADHD do not sit still long), then the next one comes down */
 function next(){ if(RUN && RUN.n%8===0 && RUN.i<RUN.q.length){ const b=Stage.breakTime(RUN.n/8, ()=>{ if(RUN) show(); }); RUN.stop=b.stop; return; } show(); }
 /* Catch the letter: solo, because it trains telling two look-alikes apart by their shape; nobody needs to hear him.
-   It takes the pair he mixes up most (from his practice), else a pair of letters he has met. It is not counted as reading. */
+   It takes the pair he mixes up most (letters or nekudos, from his practice), else a pair of letters he has met. It is not counted as reading. */
 function catchPair(){
-  const cnt={}; Object.values(K.S.items||{}).forEach(s=>(s.h||[]).forEach(x=>{ if(x.code&&x.code.startsWith('TWIN:')){ const k=x.code.slice(5); cnt[k]=(cnt[k]||0)+1; } }));
-  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]; let pr=top?top[0].split('|'):null;
+  const cnt={}; Object.values(K.S.items||{}).forEach(s=>(s.h||[]).forEach(x=>{ if(x.code&&/^N?TWIN:/.test(x.code)) cnt[x.code]=(cnt[x.code]||0)+1; }));
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+  if(top && top[0].startsWith('NTWIN:')){ const [a,b]=top[0].slice(6).split('|'), tw=ntwinsOf(a).find(x=>x.o===b);   // a nekudah pair: shown under a plain Mem (מָ, מַ)
+    if(N[a]&&N[b]) return {pair:[a,b].map(k=>k==='shuruk'?'מוּ':'מ'+N[k].m), cue:tw?tw.cue:''}; }
+  let pr=top&&top[0].startsWith('TWIN:')?top[0].slice(5).split('|'):null;
   if(!pr){ const met=K.BANK.filter(i=>i.step==='let'&&K.S.items[i.id]&&K.S.items[i.id].h.length).map(i=>i.show);
     for(const c of met){ const o=twinsOf(c).find(x=>met.includes(x.o)); if(o){ pr=[c,o.o]; break; } } }
   pr=pr||['ב','כ']; const tw=twinsOf(pr[0]).find(x=>x.o===pr[1]);
@@ -270,7 +273,10 @@ function pageWords(){
   const xs=K.BANK.filter(i=>steps.has(i.step)&&(good(i.id)||(i.parts.length&&i.parts.every(x=>L.has(x))&&i.neks.every(x=>Nk.has(x)))));
   for(let i=xs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [xs[i],xs[j]]=[xs[j],xs[i]]; }
   return xs.slice(0,16); }
-function pagePage(){
+/* The library: little books he can really read (library.js); "A mixed page" is the page below. */
+function pagePage(){ if(!window.KriahLibrary) return mixedPage(); Stage.off(); if(scrollY>0) scrollTo(0,0);
+  KriahLibrary.open({app, K, name, esc, save, today, play:n=>Game.Sound.play(n), mixed:mixedPage, back:home}); }
+function mixedPage(){
   const ws=pageWords(); Stage.off();
   if(ws.length<12){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>A page opens once ${name()} reads enough letters and nekudos right. Keep going with today's practice.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
   const slip=new Set(), lines=[0,1,2,3].map(r=>ws.slice(r*4,r*4+4)).filter(l=>l.length);
@@ -286,7 +292,8 @@ function pagePage(){
      <h2>${name()} read a whole page: ${ws.length} words!</h2>
      <ul class="won"><li>${clean} read with no slip.</li><li>Pages read so far: ${K.S.pages.length}</li>
      ${slip.size?`<li>These come back in tomorrow's practice: <bdi dir="rtl" class="hx">${ws.filter(w=>slip.has(w.id)).map(w=>esc(w.show)).join('  ')}</bdi></li>`:''}</ul>
-     <div class="row"><button class="gold" data-go="page">Another page</button><button data-go="home">Back</button></div></section>`; }; }
+     <div class="row"><button class="gold" id="pmore">Another page</button><button data-go="home">Back</button></div></section>`;
+    document.getElementById('pmore').onclick=mixedPage; }; }
 /* Which picture? Solo peg review: a letter he has met shows big; he taps its memory picture from three (look-alikes first).
    It strengthens the letter-picture-sound link; a computer can check it without listening, so it never counts as reading. */
 function pegRound(){

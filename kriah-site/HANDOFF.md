@@ -157,10 +157,18 @@ alone and it tells him if he was right.
   the look-alike screen). Check: `node kriah-site/tests/play-fixpeg.js [pictures]`.
 - **Rule card in Fix it now** (branch `claude/kriyah-practice-rule`, on top of the above): a slip on a word of a reading-rule step
   (quiet Sheva, Vav, helper Yud, ...) shows "The rule: ..." as the grown-up's first step. Check: play-fixpeg.js (third case).
-- Also built: Catch uses nekudah pairs (#1498); Which picture? asks nekudos (#1500).
-- **NEXT:** more look-alike drills for the pairs children mix up most (Catch the letter uses only the top pair; add nekudah pairs,
-  and a "which one is it?" round from his own mix-ups); then the solo warm-ups that need no recordings. Hear-it-tap-it waits on the
+- Also built: Catch uses nekudah pairs (#1498, live); Which picture? asks nekudos (#1500); GitHub plays every Kriyah screen (#1503, live).
+- **NEXT:** a "which one is it?" round from his own mix-ups (letters and nekudos); then the solo warm-ups that need no recordings. Hear-it-tap-it waits on the
   rebbe's recordings.
+
+## Seat CHUMASH (session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
+- The ladder goes on after "Whole siddur lines" with chumash steps from Bereishis (the first parsha), in `brain.js` like the siddur steps.
+- Step 1 built (branch `claude/kriyah-chumash-words`): `cword` "Chumash words", 18 words from Bereishis 1:1-5, each checked mark by mark
+  (pausal forms kept as printed: הַמָּיִם "ha-maw-yim"); one rule for the grown-up: וַ + a letter with a dot says that letter twice
+  (וַיֹּאמֶר vai-yo-mer, וַתֹּאמֶר vat-to-mer). Never the Name: the pesukim use אֱלֹקִים.
+- NEXT: step 2 `pasuk`, whole pesukim Bereishis 1:1-5 (line items, the name of the pasuk as the grown-up's line), then the rest of
+  the first parsha's words; then add the chumash steps to the top rank ("reads the siddur and the chumash smoothly"; app.js RANKS)
+  and one chumash word to the checkup's last reading section.
 
 ## Checks
 ```
@@ -170,3 +178,24 @@ node kriah-site/tests/play-trace.js  # a finger along the road traces the letter
 cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/rules.test.js"
 (the same for tests/storage.test.js and tests/play-cloud.js; needs firebase-tools, @firebase/rules-unit-testing and Java)
 ```
+
+## LIB seat (the library room's little books), session_0131oV4UYCemUyTZ3KhyjLdw, branch `claude/kriyah-lib-books`
+- **Built 2026-12-16:** `public/library.js`. "Read a page (with a grown-up)" now opens **the library shelf**: 9 little books of real
+  words, from one-beat words (גַּן דָּג יָד) to two-beat words, little sentences (יֶלֶד אָכַל לֶחֶם), a Sheva at the start, Vav, helper
+  Yud and quiet letters, the Shabbos table, the brachos on food and the morning (Modeh Ani, Netilas Yadayim, Shema, Baruch Shem).
+  Each line opens only when every letter, nekudah and kind of word in it is one he already reads right (same test as the page);
+  a book opens with 6+ of its lines (and 2/3 of them). One gold button: the next book. The grown-up taps slips, can show
+  "How it sounds" (each word's sound and what the line means) and reads page by page; the end gives stars, saves `S.books`,
+  and names the words to read again tomorrow (a slipped siddur word also comes back in practice). The old page is "A mixed page".
+- **How a word is read:** `analyze(word)` reads it mark by mark and asks for MORE when unsure (a Vav saying "vo", a Sheva after a
+  long nekudah, an "ai" Yud: the top steps). Never less.
+- **Checks:** `node kriah-site/tests/check-library.js` (every word read mark by mark, its sound spelled back Ashkenazi and compared,
+  no Divine Name, books open in order; also in GitHub's static checks via `tests/run.js`), `node kriah-site/tests/play-library.js [pictures]`
+  (shelf, read, slip, sounds, save, at 1366 and 390). The full check table: `docs/kriah/LIBRARY-CHECK.md`.
+- **For the rebbe to check:** books 7-9 (Shabbos table, brachos on food, the morning) and their meanings.
+- **For the CHECK seat (found while checking, not mine to change):** brain.js REAL writes שַׁבָּת "shab-bos" though Kometz is "aw"
+  everywhere else (the books write "shab-baws"); REAL writes בָּרוּךְ "baw-ruch" (Shuruk is "oo": the books write "baw-rooch").
+  Doubled letters: the sounds show doubling where it reads naturally (shab-baws, ab-baw, kid-doosh) and follow brain.js after הַ/וְ
+  (ha-gaw-fen, ha-mo-tzee, v'ka-yawm); a rebbe may want one way.
+- **NEXT:** more books at each level (the first levels need the most), pictures for the early books' words (FRONT's KRIAH-WORDS-1
+  pictures, when they arrive, can show beside a word), then real siddur pages (whole brachos, Ashrei) as the top shelf grows.

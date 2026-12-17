@@ -22,6 +22,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       lane: ${{ steps.pick.outputs.lane }}
+      kriyah: ${{ steps.pick.outputs.kriyah }}
     steps:
       - id: pick
         env: { GH_TOKEN: '${{ github.token }}', REPO: '${{ github.repository }}', PR: '${{ github.event.pull_request.number }}' }
@@ -31,6 +32,8 @@ jobs:
             if grep -q '^keser/' <<<"$files" && ! grep -Eqv '^(keser|art)/' <<<"$files"; then lane=keser;
             elif ! grep -Eqv '^(web|tools|docs|art)/' <<<"$files"; then lane=quick; fi
           fi
+          kriyah=no; if [ -n "$PR" ] && grep -q '^kriah-site/' <<<"${files:-}"; then kriyah=yes; fi   # Kriyah Kingdom's screens are played when it changes
+          echo "kriyah=$kriyah" >> "$GITHUB_OUTPUT"
           echo "lane: $lane"; echo "lane=$lane" >> "$GITHUB_OUTPUT"
   # The kit runs in 3 parts, each on its own machine at the same time (2 parts reached the 60-minute limit, 2026-12-03). Every part runs every check; the lessons that are
   # played start to finish (the sampled lessons and every One Bite bite) are shared out between the parts (PART in tests/run.js).
@@ -54,6 +57,18 @@ jobs:
         run: node tests/run.js
         env:
           PART: ${{ matrix.part }}/3
+      # Kriyah Kingdom (kriah-site/) is its own site: tests/run.js does not play it. When a pull request changes it, part 1 also plays
+      # every screen test in kriah-site/tests (play-*.js, made-up boys only; play-cloud.js needs the Firebase emulators and is left out).
+      # One retry each, because practice draws items at random.
+      - name: Play Kriyah Kingdom's screens (only when kriah-site/ changes)
+        if: matrix.part == 1 && needs.scope.outputs.kriyah == 'yes'
+        run: |
+          fail=0
+          for f in kriah-site/tests/play-*.js; do
+            [ "$f" = kriah-site/tests/play-cloud.js ] && continue
+            echo "::group::$f"; if node "$f" || node "$f"; then echo "ok $f"; else echo "FAIL $f"; fail=1; fi; echo "::endgroup::"
+          done
+          exit $fail
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'test-report-part-${{ matrix.part }}', path: tests/out/ }
