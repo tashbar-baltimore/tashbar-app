@@ -70,7 +70,7 @@ GRU({
     B('Zeidy is older than Shmuli.', 'Build it.', 'Than: <b>older</b>.', ['oldest'], { show: S('Zeidy is old. Shmuli is young.') }),
     GR.spell('softest', 'Spell the word that compares.', 'The hay is the ___ of all.', 'Of all: soft + est, <b>softest</b>.', { tiles: ['s', 'o', 'f', 't', 'e', 's', 't', 'r'], boxes: 8 }),
     B('The rope is longer than the stick.', 'Build it.', 'Than: <b>longer</b>.', ['longest'], { show: S('The rope is long. The stick is short.') }),
-    GR.spell('taller', 'Spell the word that compares.', 'Pita is ___ than Hop.', 'Than: tall + er, <b>taller</b>.', { tiles: ['t', 'a', 'l', 'l', 'e', 'r', 's', 'i'], boxes: 8 })
+    GR.spell('taller', 'Spell the word that compares.', 'Pita is ___ than Hop.', 'Than: tall + er, <b>taller</b>.', { tiles: ['t', 'a', 'l', 'l', 'e', 'r', 'o', 'u'], boxes: 8 })
   ],
   big: { label: 'Fix Eli\'s mud note', pic: '/pics/g1-pita-p6.webp', alt: 'Pita the donkey leaps out of the mud toward Eli and his fig, splashing mud on a surprised Shmuli, while Hop watches from a hay bale',
     lines: ['<b>Eli\'s mud note:</b>', 'Pita is the slower of all. This puddle is deepest than that one. Hop is small than Pita. Zeidy is the old of all.'],

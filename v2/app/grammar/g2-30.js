@@ -71,8 +71,8 @@ GRU({
     B('The tooth was in the jam.', 'Build it.', 'Inside: <b>in</b> the jam.', ['jams'], { show: S('Where was the tooth? Inside the jam.') }),
     B('The toast is on the plate.', 'Build it.', 'On top: <b>on</b> the plate.', ['plates'], { show: S('Where is the toast? On top of the plate.') }),
     B('Eli sits by Shmuli.', 'Build it.', 'Next to: <b>by</b>.', ['sitting'], { show: S('Where does Eli sit? Next to Shmuli.') }),
-    GR.spell('under', 'Spell the preposition.', 'Hop is ___ the chair.', 'Below: <b>under</b>.', { tiles: ['u', 'n', 'd', 'e', 'r', 'o'], boxes: 6 }),
-    GR.spell('behind', 'Spell the preposition.', 'Hop is ___ the jar.', 'In back of: <b>behind</b>.', { tiles: ['b', 'e', 'h', 'i', 'n', 'd', 'a', 'o'], boxes: 8 })
+    GR.spell('under', 'Spell the preposition.', 'Hop is ___ the chair. (Hop is below it.)', 'Below: <b>under</b>.', { tiles: ['u', 'n', 'd', 'e', 'r', 'o'], boxes: 6 }),
+    GR.spell('behind', 'Spell the preposition.', 'Hop is ___ the jar. (Hop is in back of it.)', 'In back of: <b>behind</b>.', { tiles: ['b', 'e', 'h', 'i', 'n', 'd', 'a', 'o'], boxes: 8 })
   ],
   big: { label: 'Fix Eli\'s tooth note', pic: '/pics/g1-tooth-p5.webp', alt: 'Shmuli crawls on the floor under the table, Abba lifts the tablecloth and Eli peers into a cup, all searching, while Hop\'s eyes show from under a chair',
     lines: ['<b>What really happened:</b> Hop hid below the chair. The tooth was inside the jam. The toast was on top of the plate. Hop sat inside Abba\'s pocket.', '<b>Eli\'s tooth note:</b>', 'Hop hid on the chair. The tooth was under the jam. The toast was in the plate. Hop sat behind Abba\'s pocket.'],
@@ -106,7 +106,7 @@ GRU({
     B('The tooth was in the jam.', 'Build it.', 'Inside: <b>in</b> the jam.', ['jams'], { show: S('Where was the tooth? Inside the jam.') }),
     P('Which word is a preposition?', S('Abba looked under the cloth.'), ['looked', 'under', 'cloth'], 1, '<b>Under</b> the cloth: it tells where.'),
     P(FITS, S('Eli stands ___ Abba. (He is next to Abba.)'), ['behind', 'by', 'in'], 1, 'Next to: <b>by</b>.'),
-    GR.spell('under', 'Spell the preposition.', 'Shmuli looks ___ the table.', 'Below: <b>under</b>.', { tiles: ['u', 'n', 'd', 'e', 'r', 'a'], boxes: 6 })
+    GR.spell('under', 'Spell the preposition.', 'Shmuli looks ___ the table. (He looks below it.)', 'Below: <b>under</b>.', { tiles: ['u', 'n', 'd', 'e', 'r', 'a'], boxes: 6 })
   ],
   done: { say: 'I can use five words that tell where!', pic: '/pics/g1-tooth-p8.webp', alt: 'Shmuli grins with a gap in his front teeth and holds up the tiny tooth on his fingertip while Eli and Abba laugh and Hop peeks from Abba\'s apron pocket',
     made: 'Eli\'s tooth note you fixed', home: 'Hide a toy. Say where it is: under, behind, in.' }

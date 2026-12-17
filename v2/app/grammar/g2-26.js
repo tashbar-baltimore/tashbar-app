@@ -67,7 +67,7 @@ GRU({
     B('Pita ate two ripe figs.', 'Build it.', '<b>Two ripe figs</b>.', ['ran']),
     B('Hop hid in tall grass.', 'Build it.', 'What kind of grass? <b>Tall</b>.', ['tree']),
     B('We saw a blue truck.', 'Build it. Blue goes before truck.', 'A <b>blue truck</b>.', ['sat']),
-    GR.spell('soft', 'Spell the adjective.', 'Hop sat on ___ hay.', 'What kind of hay? <b>Soft</b>.', { tiles: ['f', 's', 't', 'o', 'a', 'e'], boxes: 6 }),
+    GR.spell('soft', 'Spell the adjective.', 'Hop sat on ___ hay.', 'What kind of hay? <b>Soft</b>.', { tiles: ['f', 's', 't', 'o', 'u', 'e'], boxes: 6 }),
     B('Zeidy has five brown hens.', 'Build it.', '<b>Five brown hens</b>: how many, then what kind.', ['sat']),
     GR.spell('three', 'Spell the word that tells how many.', 'Eli picked ___ figs.', 'How many figs? <b>Three</b>.', { tiles: ['r', 't', 'e', 'h', 'e', 'a'], boxes: 6 })
   ],
