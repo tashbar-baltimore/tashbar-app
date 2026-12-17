@@ -15,6 +15,14 @@
   var B = window.SWBANK, S = window.STAGE, $ = function (s) { return document.querySelector(s); };
   var KEY = 'switch2', RUN = 12, REVIEW = 2, PASS = 0.8, FONT = "Andika, 'Trebuchet MS', system-ui, sans-serif";   /* NEVER BEND 13: the round a and g, on the word plates too */
   if (document.fonts && document.fonts.load) document.fonts.load('700 40px Andika');
+  /* recorded sounds from art/sounds (GDIR change 6; named so v2/build.js copies them): /sounds/game-sfx-couple.mp3 /sounds/game-sfx-lever.mp3
+     /sounds/game-sfx-rails.mp3 /sounds/sfx-bump-1.mp3 /sounds/game-jingle-summit.mp3; music: /sounds/game-music-play.mp3 */
+  var SND = {};
+  function sfx(n, v) { if (S.mute) return; try { var a = (SND[n] = SND[n] || new Audio('/sounds/' + n + '.mp3')).cloneNode(); a.volume = v == null ? 0.7 : v; var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+  var MUS = { a: null, on: false };
+  function music(on) { MUS.on = !!on; try { if (!MUS.a) { MUS.a = new Audio('/sounds/game-music-play.mp3'); MUS.a.loop = true; MUS.a.volume = 0.32; }
+    if (MUS.on && !S.mute) { var pr = MUS.a.play(); if (pr && pr.catch) pr.catch(function () {}); } else MUS.a.pause(); } catch (e) {} }
+  setInterval(function () { if (MUS.a && MUS.on) { if (S.mute && !MUS.a.paused) MUS.a.pause(); else if (!S.mute && MUS.a.paused) music(true); } }, 800);   /* the mute button stops the music too */
   var reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function ease(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
@@ -105,7 +113,7 @@
     var handMat = St.mat('slate', 1, 1, { tint: '#2a1c0c', rough: 0.6 });
     var hH = new T.Mesh(new T.BoxGeometry(0.06, 0.36, 0.03), handMat); hH.geometry.translate(0, 0.16, 0); hH.position.z = 0.06; clock.add(hH);
     var hM = new T.Mesh(new T.BoxGeometry(0.04, 0.52, 0.03), handMat); hM.geometry.translate(0, 0.24, 0); hM.position.z = 0.08; clock.add(hM);
-    hH.rotation.z = -Math.PI * 2 * (7 / 12); hM.rotation.z = -Math.PI * 2 * (45 / 60);
+    hH.rotation.z = -Math.PI * 2 * (7 / 12); hM.rotation.z = 0;
     var lampMat = St.mat('plaster', 1, 1, { tint: '#ffd27a', rough: 0.4 }); lampMat.emissive.set('#ffb02e'); lampMat.emissiveIntensity = 1.2;
 
     /* ---------- the yard for a line: n tracks, a train on each, the switch, the levers, the island platforms ---------- */
@@ -218,7 +226,7 @@
       var target = LINE.length ? -Math.atan2(LINE[k], 6) * 0.9 : 0;
       tween(slow ? 0.35 : 0.08, function (t) { blade.rotation.y += (target - blade.rotation.y) * ease(t); });
       var L = LEVER[k]; if (L) tween(0.12, function (t) { L.arm.rotation.x = 0.45 - 0.9 * ease(t); }, function () { tween(0.6, function (t) { L.arm.rotation.x = -0.45 + 0.9 * ease(t); }); });
-      lampMat.color.set(COLS[k]); lampMat.emissive.set(COLS[k]);
+      lampMat.color.set(COLS[k]); lampMat.emissive.set(COLS[k]); sfx('game-sfx-lever', 0.5);
     }
     function toot(f) { if (S.mute) return; try { var ac = S.ac || (S.ac = new (window.AudioContext || window.webkitAudioContext)()), t = ac.currentTime, g = ac.createGain(); g.connect(ac.destination);
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.07, t + 0.06); g.gain.setValueAtTime(0.07, t + 0.55); g.gain.linearRampToValueAtTime(0, t + 0.75);
@@ -244,13 +252,14 @@
       /* a car rolls in to wait before the switch; done() when it stands there (the levers wake then) */
       arrive: function (word, secs, done, gold) {
         var car = makeCar(word, gold), r0 = routeTo(0, -10), uw = uOf(r0, WAIT); cur = { car: car, r0: r0 };
-        placeOn(car, r0, 0); tween(Math.max(0.5, secs), function (t) { placeOn(car, r0, uw * easeOut(t)); }, done);
+        placeOn(car, r0, 0); sfx('game-sfx-rails', 0.35); tween(Math.max(0.5, secs), function (t) { placeOn(car, r0, uw * easeOut(t)); }, done);
       },
       right: function (k, done) {
         var c = cur; cur = null; if (!c) { if (done) done(); return; } throwSwitch(k);
         var tr = TRAIN[k], slot = tr.slots[Math.min(tr.next, SLOTS - 1)], over = tr.next >= SLOTS; tr.next++;
         var R = routeTo(k, slot.z + (over ? 1.4 : 0)), u0 = uOf(R, c.car.position);
         tween(0.85, function (t) { placeOn(c.car, R, u0 + (1 - u0) * easeOut(t)); }, function () {
+          sfx('game-sfx-couple', 0.6);
           if (over) { scene.remove(c.car); } else { tr.g.attach(c.car); c.car.position.set(0, 0.55, slot.z); c.car.rotation.y = 0; c.car.scale.setScalar(0.92); c.car.userData.holder.visible = false;
             slot.band.material.color.set(COLS[k]); slot.band.material.emissive.set(COLS[k]); slot.band.material.emissiveIntensity = 0.4; }
           for (var i = 0; i < 7; i++) puff(new T.Vector3(LINE[k] + (Math.random() - 0.5) * 1.2, 1.0, slot.z + 1.1), '#ffe2a0', 0.3, 0.5, 1.0);
@@ -263,7 +272,7 @@
         var c = cur; cur = null; if (!c) { if (done) done(); return; } throwSwitch(k);
         var Rw = routeTo(k, Z0 + 1.2), uw = uOf(Rw, c.car.position);
         tween(0.5, function (t) { placeOn(c.car, Rw, uw + (1 - uw) * easeIn(t)); }, function () {
-          camKick = 0.3; S.tone([[110, .16, .25, 'square'], [70, .2, .2, 'square']]);   /* GDIR change 2: it hits the buffer, tips and spills its load */
+          camKick = 0.3; sfx('sfx-bump-1', 0.9); S.tone([[110, .16, .25, 'square'], [70, .2, .2, 'square']]);   /* GDIR change 2: it hits the buffer, tips and spills its load */
           var bp = c.car.position.clone(), sd = LINE[k] >= 0 ? -1 : 1;
           for (var i = 0; i < 10; i++) puff(new T.Vector3(bp.x + (Math.random() - 0.5) * 1.4, 0.5 + Math.random() * 0.6, bp.z - 1.0), '#b07a44', 0.45, 0.9, 0.6);
           tween(0.35, function (t) { c.car.rotation.z = sd * 0.55 * easeOut(t); }, function () { setTimeout(function () {
@@ -302,7 +311,9 @@
       for (var i = anim.length - 1; i >= 0; i--) { var a = anim[i]; a.t += dt; var k = Math.min(1, a.t / a.d); a.fn(k); if (k >= 1) { anim.splice(i, 1); if (a.then) a.then(); } }
       for (var j = steam.length - 1; j >= 0; j--) { var p = steam[j]; p.t += dt; var f = p.t / p.life; p.s.position.y += p.up * dt; p.s.scale.setScalar(p.grow * (0.4 + f)); p.s.material.opacity = 0.9 * (1 - f); if (f >= 1) { scene.remove(p.s); p.s.material.dispose(); steam.splice(j, 1); } }
       TRAIN.forEach(function (tr) { if (Math.random() < dt * (0.5 + streakN * 0.3)) puff(tr.stack.getWorldPosition(v1).setY(3.5), '#f4f1ea', 0.5, 1.8, 1.4); });   /* a streak puffs more steam */
-      hM.rotation.z -= dt * (0.05 + streakN * 0.12); hH.rotation.z -= dt * (0.004 + streakN * 0.01);   /* and runs the clock */
+      /* GDIR change 4: the station clock moves only as he fills the trains: 7 o'clock at the start, 8 o'clock (the trains leave) when they are full; never a timer on him */
+      var fill = S.slots ? Math.min(1, (S.filled || 0) / S.slots) : 0, tm = -Math.PI * 2 * fill, th = -Math.PI * 2 * (7 + fill) / 12;
+      hM.rotation.z += (tm - hM.rotation.z) * Math.min(1, dt * 3); hH.rotation.z += (th - hH.rotation.z) * Math.min(1, dt * 3);
       scene.children.forEach(function (o) { if (o.userData && o.userData.car) o.userData.holder.rotation.y = -o.rotation.y; });   /* the word always faces the boy */
       talking = Math.max(0, talking - dt); if (yona) yona.position.y = yBase + (talking > 0 ? Math.abs(Math.sin(time * 6)) * 0.05 : 0);
       if (trav) { wave = Math.max(0, wave - dt); trav.position.y = 0.92 + (wave > 0 ? Math.abs(Math.sin(time * 7)) * 0.12 : 0); }
@@ -327,9 +338,9 @@
   function stars(id) { var n = (P.lv[id] || {}).stars || 0; return '<span class="sw-stars" aria-label="' + n + ' stars">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= n ? 'on' : '') + '">★</i>'; }).join('') + '</span>'; }
 
   /* ---------- 1. the opening: Reb Yona needs a signalman ---------- */
-  function title() {
+  function title() { music(false);
     R = null; armed = false; $('#card').hidden = true; $('#levers').innerHTML = '';
-    var first = !P.seen, lines = first ? ['Good morning! I am Reb Yona, the stationmaster.', 'Word cars come in all day. Read each car and pull the right lever. Send it to the right train!']
+    var first = !P.seen, lines = first ? ['Good morning! I am Reb Yona, the stationmaster.', 'Families are waiting to go home. The trains leave at 8 o\'clock, when they are full.', 'Read each word car. Send it to the right train!']
       : ['Welcome back, signalman!', 'The trains are waiting.'];
     ui.innerHTML = '<div class="sw-panel sw-title"><h1>The Switch Yard</h1><p class="sw-sub">Read the car. Pull the lever.</p>' + bubble(lines) + go(first ? 'Start' : 'To the station') + '</div>';
     speak(lines.join(' '));
@@ -337,7 +348,7 @@
   }
 
   /* ---------- 2. the station: every line, by platform ---------- */
-  function map() {
+  function map() { music(false);
     R = null; armed = false; $('#card').hidden = true; $('#levers').innerHTML = ''; speak('');
     var nx = nextLevel();
     var html = B.chapters.map(function (c) {
@@ -393,12 +404,11 @@
     var l = B.level(lv); if (!l) return map();
     if (W && W.setTracks) W.setTracks(colorsOf(lv));
     if (W && W.setNight) W.setNight(l.ch === 'q4');
-    if (W && W.setNight) W.setNight(l.ch === 'q4');
     S.slots = B.PAIR[l.op] || B.tracks[l.op].length === 2 ? 15 : RUN;   /* a cut line fills 15 cars, 5 at a time */
     S.filled = 0; S.fresh = false;   /* a new line: the cars on the trains start again (the money and the best streak go on) */
     R = { lv: lv, queue: deal(lv), shown: 0, first: 0, fresh: 0, best: 0, streak: 0, seen: {}, used: {}, golds: 0, gold: 0 };
     R.queue.forEach(function (c) { R.used[c.lv + '#' + c.i] = 1; });
-    ui.innerHTML = ''; $('#card').hidden = false; hud(); next();
+    ui.innerHTML = ''; $('#card').hidden = false; hud(); music(true); next();
   }
   var cur = null;
   function cardHtml(it, revealed) {
@@ -625,7 +635,7 @@
     P.lv[r.lv] = { pass: !!(old.pass || pass), best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st) }; save();
     $('#card').innerHTML = '<div class="sw-q">' + (pass ? 'All aboard! On\u00a0time.' : 'The trains are loaded.') + '</div>';
     speak(pass ? 'All aboard! The trains leave on time!' : 'The trains are loaded. Try the line again to get more right the first time.');
-    if (pass) { S.banner('<b>All aboard!</b> On time!'); W.signal('#2fbf4f'); W.cheer(); }
+    music(false); if (pass) { S.banner('<b>All aboard!</b> On time!'); W.signal('#2fbf4f'); W.cheer(); sfx('game-jingle-summit', 0.7); }
     W.leave(function () {
       $('#card').hidden = true;
       var html = '<h2>' + (pass ? 'On time!' : 'Good work, signalman!') + '</h2>' + S.finish(st) +
