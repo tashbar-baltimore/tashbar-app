@@ -1,0 +1,37 @@
+{
+ "id": "CASE-3CH (The Case Files: no two-choice documents)",
+ "reviewer": "independent (did not build it): session_019CjfB6guMhk3BUEHtjEAQG, seat 3L3",
+ "date": "2026-12-17",
+ "kind": "game",
+ "files": [
+  "v2/app/games/case/bank.js, help.js, world.js (commit 589d212f)",
+  "v2/tests/case.js"
+ ],
+ "verdict": "Pass",
+ "scores": {
+  "look": 4,
+  "correctness": 5,
+  "excitement": 4,
+  "fun": 4,
+  "feel": 4,
+  "skill_is_the_mechanic": 5,
+  "handoff": 4,
+  "never_repetitive": 4
+ },
+ "wrong": [],
+ "checked": [
+  "Every new or changed document in the diff, read by me from the sentence, not the key: M1 21 spot documents (16 wrong marks, 5 Clean; Will Avi help us look? is a right Clean), A2 'No owner' (The boys ran..., The two teams met...), Q1 22-33 (talking-marks and who-is-talking picks), U2 'there' as the third stamp (never right English in those blanks), P1 period documents (6, 17), F1 16-21 formal-letter fixes. 0 wrong keys.",
+  "case.js with a screenshot per document at 390: Q1, A2, P1, U2, F1, M1, 12 documents each, 0 errors; the bank check: 536 documents, every pick and fix with 3+ stamps.",
+  "Looked at every three-stamp row at 390: they wrap two and one, each stamp is 64px or more, nothing runs off the screen, the ask stays above the document."
+ ],
+ "flaws": [
+  "Words: 'Keep its marks' reads oddly to a weak reader (whose marks?). 'Keep the marks' or 'Marks are right' says it plainly.",
+  "U2: 'there' as the third stamp in a your/you're or its/it's blank is never close; a boy strikes it at a glance after two documents. It meets the rule (it is right in U2 1 and 8), but 'their' in the your/you're blanks would make him think (Is this ___ hat? your / you're / their: their is right English only if the hat is theirs; so keep 'there')."
+ ],
+ "change": [
+  "1. 'Keep its marks' to 'Keep the marks'.",
+  "2. Optional: give U2's third stamp a closer look later (see the second point).",
+  "3. None needed for correctness."
+ ],
+ "ship_rule": "Correctness 5, no wrong answers; look, excitement, fun and feel 4 as before (unchanged by this batch)."
+}
