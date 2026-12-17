@@ -17,6 +17,7 @@ GRU({
   id: 'gr-g2-24', code: 'GRAM.L02.23',
   skill: 'I can use my, his, our and their.',
   builds: 'Lesson 12: owners with \'s',
+  alt: { 'Eli and Shmuli fill their tub.': ['Shmuli and Eli fill their tub.'], 'Eli and Shmuli love their tub.': ['Shmuli and Eli love their tub.'] },
   photos: [['/pics/g1-ship-p2.webp', 'Shmuli holds up a little red toy ship'], ['/pics/g1-ship-p4.webp', 'The ship zooms across the tub while the boys cheer'], ['/pics/g1-ship-p8.webp', 'Hop sleeps on a towel while the boys tiptoe away with the ship']],
   hook: { label: 'The red ship', title: 'Shmuli\'s, or his?',
     pic: '/pics/g1-ship-p2.webp', alt: 'Shmuli proudly holds up a little red toy sailboat while Hop peeks out from a bush',
