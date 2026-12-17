@@ -4,7 +4,7 @@
    `pad`. Big moment: five groups of guests, each seated on benches of 9. Part two: The Sky Bridges, level D9. */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/core-math-ops0401-today.webp', alt: 'Two boys point at chumashim standing in neat rows on a long bookshelf', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-ops0401-today.webp', alt: 'Two boys point at chumashim standing in neat rows on a long bookshelf', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var A = function (r, c) { return '<div class="partshow">' + PV.toks(0, { r: r, c: c }) + '</div>'; };
   var big = function (t) { return '<div class="num" style="text-align:center">' + t + '</div>'; };
   var shuf = function (a) { return a.sort(function () { return Math.random() - .5; }); };
@@ -69,8 +69,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count up by 9s to 45.', false]; var it = I.up(5); it.pay = '5 shelves!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Check with 9 times your answer.', true];
     PV.ask(sc, { kind: 'who', say: 'What is 72 ÷ 9? Who\'s right?', show: big('72 ÷ 9'),
-      opts: [{ name: 'Chaim', say: '7, the tens digit', pic: PIC.chaim }, { name: 'Avi', say: '8, one more than 7', pic: PIC.avi }], right: 1,
-      why: '9 × 7 = 63. 9 × 8 = 72. One more than the tens digit: <b>8</b>.', pay: 'Avi added the 1!' }, 'learn', PV.go);
+      opts: [{ name: 'Chaim', say: '7, the tens digit', pic: PIC.chaim }, { name: 'Eli', say: '9, the same as 9', pic: PIC.eli }, { name: 'Avi', say: '8, one more than 7', pic: PIC.avi }], right: 2,
+      why: '9 × 7 = 63. 9 × 8 = 72. One more than the tens digit: <b>8</b>. 9 × 9 = 81, too much.', pay: 'Avi added the 1!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Add the digits of each number.', true]; PV.ask(sc, I.which(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Two times facts, two divide facts.', true]; PV.ask(sc, I.fam(6), 'learn', PV.go); } });

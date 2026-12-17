@@ -3,7 +3,7 @@
    Story: the class pushka (real dimes and nickels), then trays for the bake sale. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/math-ops-class-pushka.webp', trays: '/pics/core-math-ops0402-today.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/math-ops-class-pushka.webp', trays: '/pics/core-math-ops0402-today.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var A = function (r, c) { return '<div class="partshow">' + PV.toks(0, { r: r, c: c }) + '</div>'; };
   var rep = function (c, k) { var a = []; for (var i = 0; i < k; i++) a.push(c); return a; };
   var I = {
@@ -64,8 +64,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['2 rows. 6 in each row.', false]; var it = I.build(2, 6); it.pay = '2 × 6 = 12!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['How many groups are there?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 0 × 8? Who\'s right?', show: '<div class="num" style="text-align:center">0 × 8</div>',
-      opts: [{ name: 'Chaim', say: '8, because 8 is there', pic: PIC.chaim }, { name: 'Avi', say: '0. No groups at all', pic: PIC.avi }], right: 1,
-      why: 'Zero groups of 8 is nothing: <b>0</b>.', pay: 'Avi is right!' }, 'learn', PV.go);
+      opts: [{ name: 'Eli', say: '1, because 0 is something', pic: PIC.eli }, { name: 'Chaim', say: '8, because 8 is there', pic: PIC.chaim }, { name: 'Avi', say: '0. No groups at all', pic: PIC.avi }], right: 2,
+      why: 'Zero groups of 8 is nothing: <b>0</b>. Eli thought 0 groups still makes 1.', pay: 'Avi is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count by 5s as you tap.', true]; var it = I.nickels(7, 7); it.pay = '7 × 5 = 35¢!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.rows(4, 5); it.pay = '4 × 5 = 20!'; PV.ask(sc, it, 'learn', PV.go); } });
