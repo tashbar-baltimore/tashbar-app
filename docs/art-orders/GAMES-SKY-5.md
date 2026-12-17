@@ -1,4 +1,4 @@
-# Order GAMES-SKY-5 (2026-12-17) · status: SENT 2026-12-17 ~07:00 UTC (seat 2G2), Gmail thread 1a282b8bb0c7a566
+# Order GAMES-SKY-5 (2026-12-17) · status: ALL 5 RECEIVED 2026-12-17 13:22 UTC, brought into art/ by the picture check (game-sky-houses, -lamps, -crystal, -eagle-1/-2, -peaks); sent ~07:00 UTC (seat 2G2), Gmail thread 1a282b8bb0c7a566
 
 For: **The Sky Bridges 2.0** (`v2/app/games/sky-bridges/`), seat 2G2. RULES 17: every person and thing in a game is a real picture;
 code draws only movement, light and effects, and 3D shapes covered by real-picture textures. After GAMES-SKY-4 the last stand-ins are

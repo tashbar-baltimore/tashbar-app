@@ -152,7 +152,7 @@ function start(id, boss) {
 /* every 4 first-try right documents he finds a note for the case (5 in a run): the case grows on screen, not once a chapter (CASE-1-FIX) */
 /* a witness per place who has a picture; Town Hall, the Herald and the Print Shop get theirs when GAME-E4-3 brings the townsmen */
 const WITNESS = { c1: ['baker', 'The baker', 'I saw something at dawn. Keep reading!'], c2: ['clerk', 'The clerk', 'A letter came this morning. Keep reading!'] };
-const NOTE = 4, TZVI = ['A note for the case! Five notes finish this street.', 'Two notes. Someone moved that box.', 'Three notes. The clue is close.', 'Four notes! One more and the street is done.'];
+const NOTE = 4, TZVI = ['A note for the case! Five notes finish this street.', 'Two notes. Someone moved that box.', 'Three notes. The clue is close.', 'Four notes! One more case note finishes the street.'];
 function caseStrip(line, fresh, who) { const c = $('#case'); if (!c || !R) return; const n = B.chapters.filter(x => chDone(x.id)).length, got = Math.min(RUN / NOTE, Math.floor(R.right / NOTE));
   /* one chip, one goal (CASE-1-FIX2 review): the run's notes lead to the place's clue; the clues found so far ride along */
   const notes = R.boss ? '' : ' · <b>Case notes ' + got + ' of ' + RUN / NOTE + '</b> ' + Array.from({ length: RUN / NOTE }, (_, k) => '<i class="' + (k < got ? 'on' : '') + (fresh && k === got - 1 ? ' new' : '') + '"></i>').join('');

@@ -377,7 +377,10 @@
      "/g3-math/frac3a.html",
      "/g3-math/frac3b.html",
      "/g3-math/frac3c.html",
-     "/g3-math/frac3d.html"
+     "/g3-math/frac3d.html",
+     "/g4-math/efr5.html",
+     "/g4-math/mix5.html",
+     "/g4-math/afr5.html"
     ],
     "games": [
      {
@@ -443,7 +446,9 @@
     "lessons": [
      "/g2-math/geo1.html",
      "/g2-math/data1.html",
-     "/g3-math/geo3.html"
+     "/g3-math/geo3.html",
+     "/g4-math/ang5.html",
+     "/g4-math/shp5.html"
     ],
     "games": [
      {

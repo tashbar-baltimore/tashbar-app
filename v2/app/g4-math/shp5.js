@@ -24,6 +24,7 @@
     kite: { p: [[50, 4], [76, 44], [50, 110], [24, 44]], L: ['2 cm', '3 cm', '3 cm', '2 cm'], RA: [], sym: [[[50, -6], [50, 116]]], pp: 0, name: 'kite' },   /* top corner about 66°: no square corner anywhere */
     eq: { p: [[15, 82], [85, 82], [50, 21]], L: ['5 cm', '5 cm', '5 cm'], RA: [], sym: [[[50, 12], [50, 90]], [[85, 82], [24, 47]], [[15, 82], [76, 47]]], ang: 0 },
     iso: { p: [[20, 88], [80, 88], [50, 14]], L: ['3 cm', '4 cm', '4 cm'], RA: [], sym: [[[50, 6], [50, 96]]], ang: 0, side: 1 },
+    /* sca: its top corner is about 82°, so it stays out of every angle item (REV3, MATH-L4-A) */
     sca: { p: [[5, 85], [95, 85], [61, 35]], L: ['6 cm', '4 cm', '5 cm'], RA: [], sym: [], side: 2 },
     r345: { p: [[15, 85], [95, 85], [15, 25]], L: ['4 cm', '5 cm', '3 cm'], RA: [0], sym: [], ang: 1, side: 2 },
     obt: { p: [[5, 85], [95, 85], [59, 58]], L: ['6 cm', '3 cm', '4 cm'], RA: [], sym: [], ang: 2, side: 2 },
