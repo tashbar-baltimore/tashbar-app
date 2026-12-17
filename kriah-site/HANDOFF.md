@@ -987,7 +987,8 @@ DONE (steps 10-11):
   that picture replaces GLORY, and the first time `KriahHeart.secret(S,u).line` is said ("Look! A secret door, just for you!").
   Tried with made-up pictures (1366); the line is only said when the picture is really shown. FOR ROOMS-ART: the secret pictures come
   in split like GLORY (-secret-1/-2).
-- 3D sweep lessons 0-40 at 1366 and 37-40 at 390: every lesson plays to 3 stars in the room (41-56 running).
+- 3D sweep (motion on, software WebGL): lessons 0-66 at 1366 and 37-66 at 390 play to 3 stars in the room, every card on the stand (0-36 at 390 running).
+- A still room (after the settle, no flare, pointer at rest) draws about 30 pictures a second, so a slow Chromebook has time for the card's own movement.
 - Phone (390) looked at in four lands: the card covered every light and 4 were off the screen. Now on a tall screen all his lights are on the back wall
   (two columns beside the window), and at the end the card steps aside while a new light flares, then comes back (play-room saves room-<W>-end.png with OUT=).
   FOR the painted rooms: a phone sees only the picture's middle, so spots near the sides are off its screen; when the pictures come, check at 390

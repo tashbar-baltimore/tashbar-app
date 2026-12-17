@@ -193,8 +193,9 @@ export function createRoom(THREE, canvas, opts){
     flick.forEach((f,n) => { const k = .85 + .15*Math.sin(t/(90+n*37)) + .08*Math.sin(t/53+n); f.material.opacity = Math.min(1, .75*k); f.scale.y = (n?.6:1.2)*k; });
     for(const l of L){ if(l.burst>0){ l.burst = Math.max(0, l.burst-dt/1.4); const k = 1-l.burst; setOn(l, true, Math.min(1, k*1.4)); l.halo.scale.setScalar((l.kind==='star'?.7:1.1)*(1 + 1.6*Math.sin(Math.min(1,k)*Math.PI))); if(!l.burst) l.halo.scale.setScalar(l.kind==='star'?.7:1.1); }
       else if(l.on){ l.t += dt; l.halo.material.opacity = (l.kind==='banner'||l.kind==='sefer' ? .3 : .78) + .12*Math.sin(l.t*1.7 + l.g.position.x); } }
-    R3.render(scene, cam); }
-  raf=requestAnimationFrame(frame);
+    const still = intro >= 1 && Math.abs(ptr.tx-ptr.x) + Math.abs(ptr.ty-ptr.y) < .004 && !L.some(l => l.burst > 0);   // a still room: about 30 pictures a second leave a slow Chromebook time for the card
+    if(!still || t - drawn >= 30){ drawn = t; R3.render(scene, cam); } }
+  let drawn = 0; raf=requestAnimationFrame(frame);
   // where the stand's top is on the screen (quest.js rests the card there, and its lip in front)
   function stand(){ cam.updateMatrixWorld(); const ps = [[-SW/2, ST+.04, SZ+.28], [SW/2, ST+.04, SZ+.28], [0, .02, SZ+.3]].map(p => { v.set(...p).project(cam); return [(v.x+1)/2*innerWidth, (1-v.y)/2*innerHeight]; });
     return {left:ps[0][0], right:ps[1][0], top:(ps[0][1]+ps[1][1])/2, floor:ps[2][1]}; }
