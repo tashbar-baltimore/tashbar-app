@@ -49,7 +49,7 @@ GRU({
     T('The lamp was bright, and the boys were happy.', ['was', 'were'], LINKT, '<b>Was</b> links the lamp to bright. <b>Were</b> links the boys to happy.', { hint: 'Which words show no action?' }),
     P('Which word tells about Cody?', '<b>Cody is brave.</b>', ['is', 'Cody', 'brave'], 2, '<b>Is</b> links Cody to <b>brave</b>.', { hint: 'What is Cody?' }),
     So(SORTL, B3L, [['The sea was calm.', 0], ['The boys were rowing.', 1], ['Cody rowed the boat.', 2], ['I am tired.', 0]], 'Links: <b>was calm, am tired</b>. Helps: <b>were rowing</b>. Action: <b>rowed</b>.', { hint: 'Is there an -ing verb after it?' }),
-    W('Who is right?', '<b>The boys were tired.</b>', ['Nosson', 'Were links boys to tired.'], ['Dovid', 'Were helps an action.'], 0, 'No -ing verb after it: <b>were</b> links the boys to <b>tired</b>.', { c: ['Yehuda', 'Tired is the action.'], pay: 'Nosson got it!' })
+    W('Who is right?', '<b>The boys were tired.</b>', ['Binyamin', 'Were links boys to tired.'], ['Dovid', 'Were helps an action.'], 0, 'No -ing verb after it: <b>were</b> links the boys to <b>tired</b>.', { c: ['Yehuda', 'Tired is the action.'], pay: 'Binyamin got it!' })
   ],
   levels: ['Level 1: find the linking verbs', 'Level 2: link, help, or action?', 'Level 3: build it with a link'],
   L1: [
@@ -105,7 +105,7 @@ GRU({
     P(DOES, '<b>The boys were singing.</b>', D3, 1, 'An -ing verb after it: <b>were</b> helps <b>singing</b>.', { keep: true }),
     P(DOES, '<b>The boys sang.</b>', D3, 2, '<b>Sang</b> is an action.', { keep: true }),
     B('I am a good sailor.', LB, 'With I: <b>am</b>.', ['is', 'are'], { show: S('(now) I ___ a good sailor.') }),
-    W('Who is right?', '<b>The lamp was bright.</b>', ['Yehuda', 'Was links lamp to bright.'], ['Tzvi Hirsch', 'Bright is the action.'], 0, 'No action here: <b>was</b> links the lamp to <b>bright</b>.', { c: ['Nosson', 'Was helps an -ing verb.'] }),
+    W('Who is right?', '<b>The lamp was bright.</b>', ['Yehuda', 'Was links lamp to bright.'], ['Tzvi Hirsch', 'Bright is the action.'], 0, 'No action here: <b>was</b> links the lamp to <b>bright</b>.', { c: ['Avrumi', 'Was helps an -ing verb.'] }),
     B('Reb Shimon is a kind man.', LB, 'One man, now: <b>is</b>.', ['are', 'were'], { show: S('(now) Reb Shimon ___ a kind man.') })
   ],
   done: { say: 'I can find linking verbs!', pic: '/pics/core-c45-b5-ch4.webp', alt: 'The Shabbos meal and zemiros in the lighthouse',

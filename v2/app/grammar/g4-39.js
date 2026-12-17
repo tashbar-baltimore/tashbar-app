@@ -47,7 +47,7 @@ GRU({
     P(SW, '<b>Doctor</b>', ['dr.', 'Dr.', 'Do'], 1, 'A capital and a period: <b>Dr.</b>', { hint: 'A capital, then a period.' }),
     P('What does Ave. stand for?', '', ['Avenue', 'Avrumi', 'Away'], 0, '<b>Ave.</b> is Avenue.'),
     So('What does it name?', ['a person', 'a street', 'a day or month'], [['Mr.', 0], ['Ave.', 1], ['Rd.', 1], ['Fri.', 2], ['Oct.', 2], ['Wed.', 2]], 'A person: <b>Mr.</b> Streets: <b>Ave., Rd.</b> Days and months: <b>Fri., Oct., Wed.</b>'),
-    W('Who is right?', '<b>Which is the short way to write Wednesday?</b>', ['Yehuda', 'Wed.<br>A capital and a period.'], ['Dovid', 'wed.<br>A short form needs no capital.'], 0, 'A capital and a period: <b>Wed.</b> A day\'s short form keeps its capital and ends with a period.', { c: ['Avrumi', 'Wed<br>It needs no period.'], pay: 'Yehuda got it!' })
+    W('Who is right?', '<b>Which is the short way to write Wednesday?</b>', ['Avrumi', 'Wed.<br>A capital and a period.'], ['Dovid', 'wed.<br>A short form needs no capital.'], 0, 'A capital and a period: <b>Wed.</b> A day\'s short form keeps its capital and ends with a period.', { c: ['Tzvi Hirsch', 'Wed<br>It needs no period.'], pay: 'Avrumi got it!' })
   ],
   levels: ['Level 1: the short way', 'Level 2: what does it stand for?', 'Level 3: write it right'],
   L1: [

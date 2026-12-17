@@ -43,7 +43,7 @@ GRU({
     P(FIT, '<b>Dovid jumped ___ than Nosson.</b>', ['high', 'higher', 'highest'], 1, 'Two boys and than: <b>higher</b>.', { hint: 'Two boys. Look for than.' }),
     P(FIT, '<b>Of all the boys, Binyamin worked the ___.</b>', ['hard', 'harder', 'hardest'], 2, 'Of all: <b>hardest</b>.', { hint: 'Of all means more than two.' }),
     T('Dovid ran faster than Nosson, but Avrumi ran the fastest.', ['faster', 'fastest'], TC, '<b>Faster</b>: two boys. <b>Fastest</b>: of all.'),
-    W('Who is right?', '<b>Avrumi ran ___ than Tzvi.</b> Which word fits?', ['Yehuda', 'fastest'], ['Dovid', 'more fast'], 2, 'Two boys: <b>faster</b>.', { c: ['Avrumi', 'faster'], pay: 'Avrumi got it!' })
+    W('Who is right?', '<b>Avrumi ran ___ than Tzvi.</b> Which word fits?', ['Yehuda', 'fastest'], ['Dovid', 'more fast'], 2, 'Two boys: <b>faster</b>.', { c: ['Binyamin', 'faster'], pay: 'Binyamin got it!' })
   ],
   levels: ['Level 1: -er and -est', 'Level 2: more and most', 'Level 3: build it'],
   L1: [

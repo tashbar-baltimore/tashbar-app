@@ -45,7 +45,7 @@ GRU({
     P(FIT, '<b>___ rowing home now.</b>', ['Their', 'There', 'They\'re'], 2, 'They are rowing: <b>They\'re</b>.', { hint: 'Does they are fit?' }),
     T('They\'re boat is big, and there sitting in it.', ['They\'re', 'there'], TW, '<b>Their</b> boat: they own it. <b>They\'re</b> sitting: they are.', { hint: 'Test each one.' }),
     B('Their lamp is bright.', PB, 'They own the lamp: <b>Their</b>.', ['There', 'They\'re'], { show: S('___ lamp is bright. (their, there, they\'re)'), hint: 'Who owns the lamp?' }),
-    W('Who is right?', '<b>Look over ___!</b>', ['Nosson', 'their'], ['Dovid', 'there'], 1, 'A place: <b>there</b>.', { c: ['Avrumi', 'they\'re'], pay: 'Dovid got it!' })
+    W('Who is right?', '<b>Look over ___!</b>', ['Tzvi Hirsch', 'their'], ['Dovid', 'there'], 1, 'A place: <b>there</b>.', { c: ['Avrumi', 'they\'re'], pay: 'Dovid got it!' })
   ],
   levels: ['Level 1: test each one', 'Level 2: two in a line', 'Level 3: build and fix'],
   L1: [
@@ -95,13 +95,13 @@ GRU({
     T('Their coming now, and there boat is fast.', ['Their', 'there'], TW, '<b>They\'re</b> coming: they are. <b>Their</b> boat: they own it.'),
     B('Wait over there.', PB, 'A place: <b>there</b>.', ['their', 'they\'re'], { show: S('Wait over ___. (their, there, they\'re)') }),
     P(FIT, '<b>I know ___ hungry.</b>', T3, 2, 'They are hungry: <b>they\'re</b>.'),
-    W('Who is right?', '<b>___ is a crab on the rock.</b>', ['Yehuda', 'Their'], ['Binyamin', 'They\'re'], 2, '<b>There is</b> starts the line.', { c: ['Tzvi', 'There'] }),
+    W('Who is right?', '<b>___ is a crab on the rock.</b>', ['Yehuda', 'Their'], ['Binyamin', 'They\'re'], 2, '<b>There is</b> starts the line.', { c: ['Avrumi', 'There'] }),
     P(FIT, '<b>We left the bags ___.</b>', T3, 1, 'A place: <b>there</b>.'),
     T('They\'re map is old, and their looking at it.', ['They\'re', 'their'], TW, '<b>Their</b> map: they own it. <b>They\'re</b> looking: they are.'),
     P(FIT, '<b>The men tied ___ boats.</b>', T3, 0, 'They own the boats: <b>their</b>.'),
     B('They\'re sitting by the fire.', PB, 'They are sitting: <b>They\'re</b>.', ['Their', 'There'], { show: S('___ sitting by the fire. (their, there, they\'re)') }),
     P(FIT, '<b>___ boat is the fastest.</b>', ['They\'re', 'There', 'Their'], 2, 'They own the boat: <b>Their</b> boat.'),
-    W('Who is right?', '<b>The boys say ___ ready.</b>', ['Nosson', 'they\'re'], ['Avrumi', 'their'], 0, 'They are ready: <b>they\'re</b>.', { c: ['Dovid', 'there'] }),
+    W('Who is right?', '<b>The boys say ___ ready.</b>', ['Tzvi Hirsch', 'they\'re'], ['Avrumi', 'their'], 0, 'They are ready: <b>they\'re</b>.', { c: ['Dovid', 'there'] }),
     P(FIT, '<b>The crew put ___ charts away.</b>', T3, 0, 'They own the charts: <b>their</b>.')
   ],
   done: { say: 'I can choose their, there or they\'re!', pic: '/pics/core-c45-b5-cover.webp', alt: 'A screwpile lighthouse in a stormy bay at night',
