@@ -578,9 +578,12 @@ What the HoS asked (2026-12-17): "a real system that works and really takes kids
   mix-ups tapped in lessons (`S.sys.mix`); a slipping letter he mixes up comes back with its look-alike card first (`L.teach`, quest
   plan); the old skip offer code (skipTarget, LAND_NEEDS) deleted. play-local follows PROOF's shorter placement (it ends once nothing
   can change his start). Not looked at as pictures yet: the warm-up look-alike card (it is FRONT's look-alike card, already looked at).
-- **NEXT (SPINE)**: B7 step 2: rankOf = lands passed only; grown-up home's gold = Today's lesson; Today's practice and the race fold
-  into the course (race -> Warm-up Garden, never counts); PRACTICE's rule-first Fix it now into quest fix(); a row for each old door in
-  `docs/kriah/ONE-LADDER.md` before removal; play-local follows. Then the preview for the HoS (FRONT's notes: how to update the artifact).
+- Done (05:55 UTC): merged ITEMS' Chumash Hall (d8eed17) and checked it: spine.test, sim-system SIM_SWEEP=1, play-course,
+  play-local pass. ONE-LADDER.md has REVIEW's rows (library shelf, tracing, Read a page; chumash was added by ITEMS) and says the
+  memory-picture teach screen already lives in the lesson (meet card, look-alike card), so only tests move when the door goes.
+- **NEXT (SPINE)**: B7 step 2 after the HoS looks at the preview: remove "Extra practice" and the grown-up page's game buttons;
+  play-pegs/play-fixpeg test the lesson's meet and fix-it cards instead; play-local's practice part follows. Then the PR.
+  Waiting on FRONT: the preview update from claude/kriyah-system (with the Chumash Hall), the race plaque in the Garden dock.
 
 **REVIEW for SPINE (session_0131oV4TaditbXGoJGTqMutM, 2026-12-17):** two one-line changes in course.js, both plain errors:
 RULES.dagesh `line` said a dot after any nekudah doubles, but after a Sheva it does not (מִדְבָּר, מַלְכָּה, מִקְדָּשׁ, קָרְבָּן,
