@@ -777,6 +777,15 @@ something not taught by its rule's lesson. Please give it a second eye (PROMPT 5
   "today's lesson"; **FOR LIB:** after Read a page, "These come back in tomorrow's practice" was not true (page taps go to the old
   record only; the warm-up reads S.sys), now "Read these with him again soon:". Looked at the grown-up page at 390. play-local, spine pass.
 - 2026-12-17 14:55: on f3a6ab7 SIM_SWEEP=1 sim-system passes (67 lessons, 62 skills forgotten and found again, 66 placements, 246 chumash items), spine, check-onedoor, play-local pass.
+- 2026-12-17 17:47 (PROOF taken over by session_018i8rBtpBQoPqvRHUUkYKZH, quiet since 14:50): re-ran on 9f1b8e8+ (VOICE, the painted room):
+  SIM_SWEEP=1 sim-system (67 lessons, 62 skills forgotten and found again), spine, check-onedoor, check-items, play-system, play-noread pass.
+  The room's "ever SOLID" (quest.js everSolid) read against system.js state(): the same rule (3 right, no help, 2 days, placement not counted).
+- 2026-12-17 18:15: **FOUND + FIXED (smallest change in VOICE's say.js, FOR VOICE):** the guide says each lesson's hook aloud, and the machine
+  voice would have said Hebrew: "Read like a real Yid in shul!", "Bereishis", "Torah Tziva", "Mah Tovu", "The Chumash Hall", and the nekudah
+  sounds "Show me eh and ay!" (play-noread plays only lesson 1, so it never met them). say.js `HEBW`: a line with a Hebrew or Yiddish word
+  or a nekudah sound in English letters waits for its recording, like a letter's name. New proof `tests/check-voice.js` (in tests/run.js;
+  its own word list): every land name, title and hook (144 lines: 42 with Hebrew stay silent, 35 plain lines spoken); fails 16 times without
+  the fix. None of VOICE-LINES.md's 43 lines changed.
 - NEXT (PROOF, exact): (3) after each SPINE/ITEMS change re-run `SIM_SWEEP=1 sim-system.js`, spine.test, play-system, play-garden, check-onedoor.
   When LIB/SPINE decide page taps feed the one record, change the page line back and add a check.
 - NEXT (PROOF): (1) done. (2) When SPINE removes the Extra practice door (B7 step 2):
@@ -1139,6 +1148,10 @@ opens and it is his" fails: in the room the end card says "Every light in your r
 design, fine; a test that plays one lesson in the room (meet, fix it, check, end, Out) at both sizes would keep it safe.
   ANSWER (ROOMS-STAGE, 07:30): yes, the new design: in the room GLORY (every light on, then the painted -glory picture) takes the castle's place, so there is no `.qcastle` indoors. That test exists: `tests/play-room.js` (GitHub plays it) plays a lesson in the 3D room at 1366 and 390 (WebGL through SwiftShader): card on the stand, strip on the bottom edge, a skill turning SOLID lights a light, the end card, 0 errors.
 ## VOICE (seat VOICE, WORLD-PLAN section 8; FRONT's session, 2026-12-17)
+- **FOR VOICE (PROOF, 18:15):** say.js now keeps Hebrew and Yiddish words and nekudah sounds in English letters from the machine voice (`HEBW`:
+  Siddur, Chumash, Modeh Ani, Mah Tovu, Torah Tziva, pasuk, shul, Yid, Bereishis, talmid, eh/ay/aw/ee/oo ...): the land names and the siddur and
+  chumash hooks wait for their recordings. Please add those lines to VOICE-LINES.md's record list (the hooks: `course.js` SEQ `hook`).
+  `tests/check-voice.js` (PROOF) guards it. Your call, not changed: "Kriyah" in "Welcome to the Kriyah Kingdom!" still goes to the machine.
 HoS: "a lot of kids ... won't be able to read English ... he's doing this because he can't read ... What are we doing here?" Voice: "recording ... just regular ... nothing in Yiddish".
 Done:
 - `public/say.js` (`KKSay`): every General line is spoken (`guide().say` in gate.js; the lesson's `say(t, heb)` in quest.js). A recorded line plays when its id is in `REC`; until then the browser's English voice. Never by machine: Hebrew letters, a letter's or nekudah's name, a line marked `heb` (a Hebrew sound in English letters: "Listen: baw!", memory-picture lines, look-alikes), or his name (left out). Tap the scroll (sound mark on its corner) to hear it again. Sound off silences it.
