@@ -94,15 +94,18 @@ for(const [id, code] of [['N:kometz','NTWIN:kometz|pasach'],['N:pasach','NTWIN:k
 
 /* 4c. EVERY skill, forgotten: three days after its lesson he starts misreading it (the grown-up taps "Something else"), until it is repaired.
    Run with SIM_SWEEP=1 (tests/run.js does): every skill forgotten must be found within 3 days and repaired. */
+const SWEPT = {n:0, never:[]};
 if(process.env.SIM_SWEEP){ const skills = [...new Set(SEQ.flatMap(s=>s.teaches||[]))].filter(id=>!/^PH:/.test(id)), slow = [];
   for(const id of skills){ const from = C.teachOf(id)+4;
     const B = run(boy('Forgets '+id, {slip:(x, d, B) => x===id && d>=from && !B.fix ? '?' : null, fixed:(x, d, B) => { if(x===id || (/^B:/.test(x) && C.skillsOf(x.slice(2)).has(id))) B.fix = 1; }}), 200, {quiet:true});   // a repair of a beat (מֵ) also re-teaches its letter and nekudah
-    if(B.miss[id]==null){ continue; }   // never read again after its lesson: nothing to find (the check below catches a skill that is never read)
+    if(B.miss[id]==null){ const d0 = B.log.length; for(let d=d0+1; d<=d0+14 && B.miss[id]==null; d++) day(B, d, {quiet:true}); }   // forgotten after the course ended: he keeps coming; his warm-ups must find it
+    if(B.miss[id]==null){ SWEPT.never.push(id); continue; } SWEPT.n++;   // never read again after its lesson: nothing to find (the check below catches a skill that is never read)
     const days0 = B.log.length; for(let d=days0+1; d<=days0+4 && B.back[id]==null; d++) day(B, d, {quiet:true});   // a slip in the very last lesson: the warm-ups after the course still find it (REVIEW)
     ok(B.back[id]!=null && B.back[id]-B.miss[id] <= 3, `forgets ${id}: slipped day ${B.miss[id]}, came back day ${B.back[id]}`, 'sweepback'+id);
     ok(done(B), `forgets ${id}: never finished (${B.log.slice(-2).join(' ')}; repairs ${B.repairs.map(r=>r.id).join(',')})`, 'sweepdone'+id);
     if(days0 > SEQ.length+12) slow.push(id+' '+days0); }
-  ok(!slow.length, 'a forgotten skill cost more than 12 extra days: ' + slow.join(', ')); }
+  ok(!slow.length, 'a forgotten skill cost more than 12 extra days: ' + slow.join(', '));
+  ok(!SWEPT.never.length, 'a skill never read again after its lesson, even 14 days after the course (a gap nothing would find): ' + SWEPT.never.join(' ')); }
 /* 4d. a boy who fails a lesson's check twice: the second time it comes back the check is new items (check2), then he passes */
 for(const id of ['n:ג','n:ל','n:pasach','n:sheva2']){ const k = SEQ.findIndex(s=>s.id===id), checks = [];
   const B = boy('Fails '+id+' twice', {slip:(x, d, B) => (B.tries||0) < 2 && (SEQ[k].teaches||[]).includes(x) && B.inCheck ? '?' : null});
@@ -147,4 +150,5 @@ let CHN = 0;
     if(hit) ok(dbl(hit.p.s.slice(hit.i, hit.i + w.length).join(' ')) === dbl(it.say), 'chumash ' + lid + ' ' + k + ': ' + it.show + ' sounds as the pasuk: ' + it.say + ' / ' + hit.p.s.slice(hit.i, hit.i + w.length).join(' ')); })));
   if(!Object.keys(CH).length) ok(C.SEQ.some(s => /^ch:|chumash/.test(s.id)), 'the chumash lists exist (CHUMASH in course-items.js, or the land in the course)'); }
 console.log(fails ? `${fails} FAIL` : 'sim-system: all passed', `(${SEQ.length} lessons; never-errs ${A.log.length} days; ${PAIRS.length} look-alike boys, 6 forgetting boys, ${SEQ.length-1} placements, a Tower boy, ${CHN} chumash items)`);
+if(process.env.SIM_SWEEP) console.log(`sweep: ${SWEPT.n} skills forgotten and found again; never read again after their lesson (nothing to find): ${SWEPT.never.length?SWEPT.never.join(' '):'none'}`);
 process.exit(fails ? 1 : 0);
