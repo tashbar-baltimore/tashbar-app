@@ -1,0 +1,106 @@
+{
+ "batch": "GRAM-G5-A-FIX",
+ "reviewer": "REV3 (session_018i8rBvUyK3ggNF77eCW9yY, built none of grammar Level 5)",
+ "date": "2026-12-17",
+ "kind": "re-review",
+ "supersedes": [
+  "grammar-g5-a-rev4.json"
+ ],
+ "how": "Read the fix commit fec3693ca line by line against grammar-g5-a-rev4.json; two-right test on every changed item (each decoy tile tried in every order, each new alt checked against its ask); dumped every g5-3 pick to check the shuffle; gr-check g5-1..5 clean of place issues. G2ONLY g5-1..5: 10 OK, 0 FAIL at 1366 and 390 with misses; looked at the g5-4 big moment at 1366.",
+ "lessons": {
+  "grammar/g5-1": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Big step 3 decoy is now 'stairs': no tile order joins it ('because the stairs was broken' is not English; no 'were' or second 'the'), and with no comma tile the piece cannot go first. 'Close the heavy door.' reads only as a command."
+   ]
+  },
+  "grammar/g5-2": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "L3-2 and L3-4 ask 'Make it an exclamation with What a.': 'It is a big wave!' no longer meets the ask; 'What a big wave is it?' ends wrong. Teach 4 'Most commands start with the action word.' is true (Please ..., Do not ...). The two new alts ('It is windy up here!', 'That was a long climb!') sit on 'Fix it' builds whose ask names only the mark, so taking them is right."
+   ]
+  },
+  "grammar/g5-3": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Teach 2 'they can help a verb' is true. shufPicks on: every pick's choices are words from the sentence or kinds (no place word), so moving them is safe; gr-check clean."
+   ]
+  },
+  "grammar/g5-4": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Big moment now shows core-c45-b5-ch4, the Shabbos meal in the lighthouse, and the report has no melacha (set the table, served soup, sang zemiros). Agreement step 'set / sets' with two boys: only set fits. Small (maker, already in core-grammar-HANDOFF): the report shows in the notes panel and again as the tap cards."
+   ]
+  }
+ },
+ "result": "Pass: 0 wrong answers; every point of REV4's review fixed.",
+ "top3_for_builder": [
+  "Nothing to fix in this batch.",
+  "Maker (3L/gr-unit.js, known): a tap big moment shows the notes and the same lines as tap cards; show them once.",
+  "Keep 'Make it ... with What a.' style asks wherever a build could end in more than one right sentence."
+ ]
+}
