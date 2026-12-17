@@ -1,0 +1,132 @@
+{
+ "batch": "GRAM-G5-A",
+ "reviewer": "REV4 (session_01AAtYykVoTtPGdMA7W8bENQ); built none of grammar Level 5",
+ "date": "2026-12-17",
+ "kind": "two-right test on every item of the data (hook, warm, teach token lists, we, L1-L3, big, oops, mixed, check), each wrong choice and each build's tiles tried for a second right sentence (pv.js wbuild takes only the exact line or alt; unused tiles are allowed, it.low capitalizes whatever tile goes first); played G2ONLY=grammar/g5-1..5 (5 OK, 0 FAIL) and looked at the 1366 screens; whocheck: g4 and g5 0 windows, 0 shared faces; the g4 re-look: g4-4 'Avrumi hiked down the hill.' = nothing, g4-5 'The rain stopped at dawn.' = simple, both right.",
+ "lessons": {
+  "grammar/g5-1": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "big step 3 'Join the piece to the sentence before it.': the decoy tile 'broke' builds 'Reb Shimon waved a flag because the radio broke.', a right sentence, marked wrong (MISTAKES 79). Use a decoy that cannot join (e.g. 'breaks' does not fit with the past story either, but simplest: 'when', or a misspelling 'brokn')."
+   ],
+   "notes": [
+    "Every other item passes: KM's three choices are each right in practice and the check; every fragment has a past verb, every command a present one.",
+    "Small: L1-4 'Shut the heavy door.': shut is also past tense, so a boy may read it as a no-subject piece; 'Close the heavy door.' is plain."
+   ]
+  },
+  "grammar/g5-2": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "L3-2 and L3-4 'Turn it into an exclamation.' (tiles What a big wave it is ! ? the): 'It is a big wave!' and 'It is a tall lighthouse!' build from the same tiles and are exclamations by the lesson's own rule ('often starts with What or How'), marked wrong. Say the start in the ask: 'Turn it into an exclamation. Start with What a.'"
+   ],
+   "notes": [
+    "teach 4 end line 'A command starts with the action word.' is not true as said (teach 1: Please ..., Do not ...): write 'Start the command with the action word.'",
+    "Every end-mark pick names how it is said; no plain . next to ! without a cue. Sorts by word order only: clean."
+   ]
+  },
+  "grammar/g5-3": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "teach 2 end line 'Is, are, was, were, has, have, had, will: they help the verb.' is not always true (The lamp is bright: is is the verb). Write 'They can help a verb.'",
+    "Simple-predicate choices (verb, verb with helper, whole predicate): only one fits every time; opening parts never asked with the complete predicate."
+   ]
+  },
+  "grammar/g5-4": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every join lists both orders in alt; agreement blanks all 'now'; WCO 'nothing' right in practice and the check.",
+    "Pictures 3: the big moment 'Dovid's report on Shabbos at the lighthouse' shows core-c45-b5-ch10, the crew in a bakery back room (MISTAKES 12); use ch7 or ch4 (the lighthouse)."
+   ]
+  },
+  "grammar/g5-5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every name-in-the-middle build lists the start and end orders in alt; every 'Does X need commas?' says who talks to whom; no Wow! choice, no list items. Apostrophes stay in their word (PV.WTOK), so 'isn't it?' lights right on teach 2."
+   ]
+  }
+ },
+ "result": "g5-3, g5-4, g5-5 Pass. g5-1 and g5-2 Needs work: one two-right each (a build whose tiles make another right sentence). g4 re-look Pass (names, rotation, MISTAKES 47 items).",
+ "top3_for_builder": [
+  "g5-2 L3-2, L3-4: name the start in the ask ('Start with What a.'), or 'It is a big wave!' is a second right build.",
+  "g5-1 big step 3: drop the 'broke' decoy (it builds 'because the radio broke', right English).",
+  "Rule lines: g5-2 teach 4 end, g5-3 teach 2 end (helpers 'can' help); g5-4 big picture from the lighthouse, not the bakery."
+ ]
+}
