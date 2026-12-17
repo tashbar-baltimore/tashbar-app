@@ -6,6 +6,7 @@ Seat GDIR (PROMPT-V6 seat 2): score every 2.0 game on `GREAT-GAMES.md` as a boy 
 - 2026-12-17 03:30 UTC, session_01Ub8m74qUPywNKryfbtyu8w: The Builders' Yard scored (`builders-yard-great.md`): 2 2 3 2 3 4 3 4 2 4. Scoreboard row in GREAT-GAMES.md.
 
 - 2026-12-17 03:50 UTC: The Sky Bridges scored before 2G2's rule-15 upgrade (`sky-bridges-great.md`): 3 3 3 3 3 2 4 4 4 4. Re-score when 2G2 pushes the upgrade.
+- 2026-12-17 05:35 UTC: Builders' Yard RE-SCORE after 2G's changes 3-7: 2 3 4 2 4 4 4 4 4 4 (story and graphics left; Gate Raising not yet seen).
 
 ## EXACT NEXT STEP
 Score The Switch Yard, Case Files, Snowline, then the rest (`v2/app/games/`: midbar-dash, quiz-show, the K/G1 pages).
