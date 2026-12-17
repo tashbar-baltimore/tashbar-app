@@ -49,5 +49,9 @@ When everything is done: one line in HANDOFF for the HoS saying what changed and
   - **Doors:** loaded at full size (max 2048) and toned to deep oxblood walnut (`LEAFM` colour 0x8C6656), not candy red.
   - **Name plates:** white polished marble with grey veins, deep gilt letters, one size for all five, always one line (`plateSize`).
   - Checks: v2check passes; the art check runs on push.
-- Next: job 1 depth (a dark reveal inside each doorway; 3D brass handles); job 6 speed (measure the sign-in size and frame time); job 7 sweep (all five roles, rooms); job 8 the look page.
+- Job 1 depth: a soft shadow inside each doorway (`REVEAL`, fades as the doors open).
+- Job 6 speed: the first screen went from 4.52 MB to 1.72 MB. The palace and garden (`BEHIND`) load 2.5 s after the first frame or on his first digit; rooms still wait for the code. Total after 8 s: 4.52 MB, as before. Frame time cannot be measured here: the test computer draws in software, with no graphics chip (150 ms a frame at 4x either way). Measure it on a real Chromebook.
+- Job 7 sweep (1366x768): boy, crew boy, staff and parent go through the gate with no page errors. The crew boy, staff and parent reach their rooms (My Room, Headquarters, Parent Clubhouse). The preview boy 1111 is "in class", so only Start opens; the other doors stay shut. This was the same before tonight's work (checked against the earlier road.js).
+- Job 8: a private look page, "Royal Road palace front: before and after" (artifact 27c177e8-2e04-4d28-87da-24819f69816e, owner only; the owner shares it from claude.ai). No note was put on #1479, because nobody else can open a private page.
+- Open: 3D brass handles on the doors (job 1, optional); the "Preview: made-up names" strip covers the hall title on phones (preview only, job 7).
 

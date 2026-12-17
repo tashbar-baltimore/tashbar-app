@@ -23,13 +23,15 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const dirty=()=>{ dirtyN=Math.max(dirtyN,3); };
  /* ---------- pictures ---------- */
  const loadImg=src=>new Promise(res=>{ const im=new Image(); im.decoding='async'; im.onload=()=>res(im); im.onerror=()=>res(null); im.src=PICS+src+'.webp'; });
- const LATER=[]; let laterGo=false; const flushLater=()=>{ if(laterGo) return; laterGo=true; LATER.splice(0).forEach(f=>f()); };   /* pictures not needed for the first screen load once he is on the road (fast on Chromebooks) */
+ const LATER=[], SCENE=[]; let laterGo=false, sceneGo=false; const flushScene=()=>{ if(sceneGo) return; sceneGo=true; SCENE.splice(0).forEach(f=>f()); }; const flushLater=()=>{ flushScene(); if(laterGo) return; laterGo=true; LATER.splice(0).forEach(f=>f()); }; requestAnimationFrame(()=>setTimeout(flushScene,2500));   /* SCENE: the palace and garden behind the sign-in painting, soon after the first screen; LATER: rooms and the rest, once he types */   /* pictures not needed for the first screen load once he is on the road (fast on Chromebooks) */
  setTimeout(flushLater,12000);
  function picTex(names,opts){ opts=opts||{}; const c=document.createElement('canvas'); c.width=c.height=4; if(opts.fill){ const x0=c.getContext('2d'); x0.fillStyle=opts.fill; x0.fillRect(0,0,4,4); } const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4;
   const go=()=>Promise.all(names.map(loadImg)).then(ims=>{ if(ims.some(i=>!i)) return; const w=ims.reduce((a,i)=>a+i.naturalWidth,0), h=ims[0].naturalHeight, k0=opts.crop?opts.crop[0]:0, k1=opts.crop?opts.crop[1]:1, s=Math.min(1,(opts.max||4096)/(w*(k1-k0)));
    c.width=Math.round(w*s*(k1-k0)); c.height=Math.round(h*s); const x=c.getContext('2d'); let at=-k0*w*s; ims.forEach(i=>{ const iw=i.naturalWidth*s; x.drawImage(i,at,0,iw,c.height); at+=iw; });
    if(opts.draw) opts.draw(x,c); t.dispose(); t.needsUpdate=true; if(opts.onload) opts.onload(c); dirty(); });
-  if(opts.later&&!laterGo) LATER.push(go); else go(); return t; }
+  if(opts.later&&!laterGo) LATER.push(go); else if(opts.later===undefined&&names.some(n=>BEHIND.test(n))&&!sceneGo) SCENE.push(go); else go(); return t; }
+ /* the palace, lawns and garden sit behind the sign-in painting, so they load after the first screen (speed goal: under 3 MB before he sees it) */
+ const BEHIND=/^world-(r3-gate|r2-gate|r2-fountain|r2-column|r-topiary|r-cypress|r-flowerbed|r-hedge|r-balustrade|r-plaza|r-avenue|lawn|r2-skyline|r-door)/;
  const slices=(b,n)=>Array.from({length:n},(_,i)=>b+'-'+(i+1));
  function canvasTex(w,h,draw,rep){ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),c); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; if(rep){ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rep[0],rep[1]); } return t; }
  const glowTex=canvasTex(128,128,(x)=>{ const g=x.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,'rgba(255,250,225,1)'); g.addColorStop(.35,'rgba(255,226,140,.55)'); g.addColorStop(1,'rgba(255,210,120,0)'); x.fillStyle=g; x.fillRect(0,0,128,128); });
