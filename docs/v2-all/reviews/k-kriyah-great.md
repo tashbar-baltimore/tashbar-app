@@ -6,7 +6,7 @@
 | # | Ingredient | Score | Why |
 |---|---|---|---|
 | 1 | Story and goal | 4 | Shown, not read: "This is Mendy. Today is his first day in cheder! Tatty walks him there. The rebbe shows him the first letter." Painted Mendy, Tatty and the rebbe, voice on every line. |
-| 2 | Suspense and a finale | 3 | None in the first stop (fine for a first day), and a trophy at the end of the path; not yet seen whether a unit ends in a big moment. |
+| 2 | Suspense and a finale | 3 | The bonus letter rain is the unit's one action round (letters falling, catch the Beis); the other stops are calm, as fits a K boy. No big end moment for the unit yet. |
 | 3 | Movement | 3 | The letter is big and 3D, a hand shows where to tap, a glowing stop on the path. The people stand still and the house is a plain box. |
 | 4 | Graphics | 4 | Painted people and a painted street; the path stands and the house are plain 3D shapes. |
 | 5 | Feel | - | Not measured. |
