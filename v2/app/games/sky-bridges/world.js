@@ -454,7 +454,9 @@ export async function createSky(canvas) {
     else if (kind === 'react' && gap) { const cx = gap.x0 + Math.min(gap.w * 0.45, 3) - (tall ? 0.2 : 0); frame(cx, tall ? 6.4 : 10, 0); cam.tp.y = 1.1 + cam.tp.z * 0.06; cam.tl.y = tall ? -1.0 : -0.8; }
     else if (kind === 'rim' && gap) { frame(gap.x0 + gap.w * 0.7, tall ? 7.5 : 12, 0); cam.tp.y = 1.4 + cam.tp.z * 0.06; cam.tl.y = tall ? -0.6 : -0.3; }
     else if (kind === 'wide') frame(edge + 4, tall ? 22 : 34, 0.05);
-    else if (kind === 'finale' && far) { cam.tp.set(far.position.x - 4, 7, 24); cam.tl.set(far.position.x + 1, 2.5, 0); }
+    else if (kind === 'finale') { const mk = far || islands[islands.length - 1]; if (!mk) return;   /* he has landed by now, so the market is the last island, not `far` (the finale shot never ran before 2026-12-17) */
+      if (tall) { frame(boyX - 4, 7, 0); cam.tp.y = 2.4 + cam.tp.z * 0.08; cam.tl.y = 1.2; }   /* a phone: close on him and the villagers coming to cheer */
+      else { cam.tp.set(mk.position.x - 4, 7, 24); cam.tl.set(mk.position.x + 1, 2.5, 0); } }
   }
   function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = camera.aspect < 0.8 ? 58 : 40; camera.updateProjectionMatrix(); shot(shotKind); }
   addEventListener('resize', resize);
@@ -608,9 +610,7 @@ export async function createSky(canvas) {
     finale(nLamps) {
       lamps.forEach((l, i) => setTimeout(() => { l.visible = i < Math.max(1, nLamps); if (l.visible) SND.chime(); }, 300 + i * 260));
       rainbow.position.set(far ? far.position.x - 8 : boyX, -6, -14); rainbow.material.opacity = 0.01;
-      const who = [{ h: 1.8, coat: 0x2a2630, pants: 0x1c1c22, hair: 0x5a4030, hat: true }, { shirt: 0x3b6fc4, pants: 0x2c3140, kippah: 0x1d2a55 }, { h: 1.75, coat: 0x23262e, pants: 0x1c1c22, hair: 0x9a8a7a, hat: true },
-        { shirt: 0xe08a2e, pants: 0x3a3226, hair: 0xb07a3a, kippah: 0x2b4a9a }, { h: 1.25, shirt: 0x7a4ab0, pants: 0x2c3140, hair: 0x2a1a10, kippah: 0x6a2a2a }];
-      who.slice(0, 4).forEach((n, i) => { const o = villagerFig(i); o.rotation.y = Math.PI / 2; o.position.set(boyX - 14 - i * 2.2, 0, 0.2 - (i % 2) * 0.9); scene.add(o); walkers.push({ o, x0: o.position.x, k: -i * 0.25, v: 1.2, end: 3 + i * 1.3 }); });
+      [0, 1, 2, 3].forEach(i => { const o = villagerFig(i); o.rotation.y = Math.PI / 2; o.position.set(boyX - 14 - i * 2.2, 0, 0.2 - (i % 2) * 0.9); scene.add(o); walkers.push({ o, x0: o.position.x, k: -i * 0.25, v: 1.2, end: 3 + i * 1.3 }); });
       emit(GL, boyX, 1, 0.5, 120, 6, 6); cheer = 3;
     },
     sounds(s) { Object.assign(SND, s); },
