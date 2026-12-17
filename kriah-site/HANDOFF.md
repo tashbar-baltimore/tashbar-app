@@ -746,9 +746,12 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
   hooks; phase lines in quest.js); siddur lines not printed twice on I do, grown-up reads word by word then smoothly;
   "you read" grows easy to harder (course.js useFixed `easyFirst`, was shuffled by the day); "What did he say?" offers only
   look-alikes already taught (app.js twins: it offered Kaf/Chaf in the Veis lesson, Pasach for אָ).
-- NEXT: lessons 35-61 at 390 (run: FROM=35 SIZES=390 OUT=<scratch> node kriah-site/tests/play-lessons.js; ~25 min, run it
-  in the background with a long timeout), look at the sheets (meet, model, fixit, whatdidhesay, check, end), finish the table.
-  Then: play-lessons.js into GitHub's Kriyah screen tests only if SHIP wants it (it takes ~30 min for both sizes; FROM/TO).
+- Done (step 5): 35-61 at 390; the Chumash Hall (62-66) read letter by letter against Bereishis 1:1-10,13 (every word,
+  nekudah and dagesh right; אֱלֹקִים for the Name) and played at both sizes. Fixed: words joined by a maqaf (כִּי־טוֹב) broke
+  over two lines on a phone (quest.js heb() keeps them together, site.css .qnb); the grown-up's "He should say" keeps each
+  word whole. For the rebbe: יִקָּווּ (double Vav) and הָיְתָה/לָיְלָה said "haw-y'saw"/"law-y'law".
+- NEXT: check each new lesson SPINE/CHUMASH add the day it lands (FROM=<n> node kriah-site/tests/play-lessons.js, read the
+  dump, look at the sheets, add its row to LESSONS-LOOK.md). play-lessons.js into GitHub's tests only if SHIP wants it.
 ## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
 - Findings, fixes and rebbe questions: `docs/kriah/CHECK.md`.
 - Done: round 1, every item in `brain.js` and every memory-picture line (4 made-up words replaced, the Vov+Cholam beat out,

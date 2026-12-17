@@ -23,7 +23,7 @@ Status words: **right** = looked at and right; **fixed** = was wrong, fixed (wha
 - Siddur lines were printed twice on the I-do card: now once; the grown-up reads word by word, then smoothly.
 - The 8 nekudah memory pictures' grown-up lines were not steps ("Two fingers make the T. Mouth tall"): now plain steps.
 
-Status 2026-12-17: **all 62 looked at and right** at 1366x768 and 390 wide (play-lessons.js: each plays to the end, passes,
+Status 2026-12-17: **all 67 looked at and right** (the Chumash Hall, 62-66, added the same day) at 1366x768 and 390 wide (play-lessons.js: each plays to the end, passes,
 moves on; one gold button; nothing off the screen; no page errors). Waits: the rebbe's questions (HANDOFF "For the rebbe");
 a second eye (REVIEW/CHECK) on the 31 items replaced here.
 
@@ -92,3 +92,8 @@ a second eye (REVIEW/CHECK) on the 31 items replaced here.
 | 59 | Mah Tovu | read | 1366 ok, 390 ok | right |
 | 60 | Torah Tziva | read | 1366 ok, 390 ok | right |
 | 61 | The Siddur Palace | read | 1366 ok, 390 ok | right |
+| 62 | Bereishis (1:1-2) | read | 1366 ok, 390 ok | pesukim right letter by letter; maqaf and no-dot cards; joined words now stay on one line |
+| 63 | Day one: light (1:3-5) | read | 1366 ok, 390 ok | right |
+| 64 | Day two: the sky (1:6-8) | read | 1366 ok, 390 ok | right |
+| 65 | Day three: dry land (1:9-10,13) | read | 1366 ok, 390 ok | right; יִקָּווּ for the rebbe |
+| 66 | The Chumash Hall check | read | 1366 ok, 390 ok | right |

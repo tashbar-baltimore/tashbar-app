@@ -8,7 +8,7 @@
 const C = () => root.KriahCourse, GK = () => root.KriahGate, PG = () => root.KriahPegs || {letters:{}, neks:{}, pairs:{}};
 const S = () => root.KriahSound || {}; const snd = (n, ...a) => { const f = S()[n]; if(f) f(...a); };
 const esc = t => String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const heb = t => `<bdi dir="rtl" lang="he">${esc(t)}</bdi>`;
+const heb = t => `<bdi dir="rtl" lang="he">${esc(t).replace(/[^\s]*\u05BE[^\s]*/g, m=>`<span class="qnb">${m}</span>`)}</bdi>`;   // words joined by a maqaf stay on one line (LESSONS)
 const PHASES = [['review','Warm up'],['meet','Meet'],['ido','Watch me'],['wedo','Together'],['youdo','You read'],['words','Real words'],['check','Show me']];
 let Q = null;   // the quest that is running
 /* the lands' pictures (named here in full so tools/site-art.js copies them): kk-garden-open kk-garden-closed kk-fortress-open kk-fortress-closed
@@ -90,7 +90,7 @@ function read(s, stage, ad){
   const it = s.it, c = card(stage, face(it, true), s.score ? 'check' : ''), id = 'c:' + (it.show || it.ear);
   const rec = {id, show:it.show, say:it.say, step:'course'}; if(!it.ear) Q.o.start(rec);
   const pn = it.real && C().wordPic ? C().wordPic(it) : null, pim = pn ? Object.assign(new Image(), {src:'art/'+pn+'.webp', alt:it.mean||''}) : null;   // his word's picture, shown once he has read it
-  ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear)+'<br>' : ''}${it.kind==='pick' ? `Ask: <b>${esc(it.ask)}</b> He points to ${heb(it.answer)}.` : `He should say: <b>${esc(it.say)}</b>`}</p>
+  ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear)+'<br>' : ''}${it.kind==='pick' ? `Ask: <b>${esc(it.ask)}</b> He points to ${heb(it.answer)}.` : `He should say: <b>${esc(it.say).split(' ').map(w=>`<span class="qnb">${w}</span>`).join(' ')}</b>`}</p>
     <div class="qbtns"><button class="qok" data-a="1">&#10003; Right</button><button class="qno" data-a="0">Not yet</button></div>`;
   ad.hidden = false; const t0 = performance.now();
   ad.querySelectorAll('[data-a]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.done) return; ad.dataset.done = '1'; const ok = b.dataset.a==='1';
