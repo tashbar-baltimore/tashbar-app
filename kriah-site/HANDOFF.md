@@ -494,5 +494,17 @@ What the HoS asked (2026-12-17): "a real system that works and really takes kids
 - `tests/play-system.js` (screens, 1366 and 390): a boy placed at Kaf whose Beis slipped 3 times: the repair lesson comes
   first, uses only letters taught before Kaf, then he is straight back at Kaf, where a "point to" card tells the grown-up
   what to ask; one gold button at a time; no page errors.
+- Also in sim-system: a boy who fails a lesson's check (ג, ל, Pasach, quiet Sheva) gets a check of new items (check2) when it
+  comes back, then passes.
+- **FOR SPINE: findings F1-F3** (the sweep `SIM_SWEEP=1 node kriah-site/tests/sim-system.js`: every skill forgotten 3 days
+  after its lesson, the grown-up tapping "Something else"; ~15 s; 21 of 53 skills fail today; it must pass before the PR):
+  F1. Blame: with no look-alike tapped, the slip goes to the item's newest not-solid skill, often a beat (B:מֵ, B:פּוּ) or
+      the look-alike Vov (N:cholamvav when Cholam is forgotten), not the letter, nekudah or rule he actually forgot. The
+      skill shared by his recent misses should take the blame (e.g. 3 misses that all have Tzeirei -> N:tzeirei).
+  F2. A repair lesson he fails comes back every day forever (rep:N:cholamvav 0/4 for 150 days). After 2 failed repairs:
+      move the blame (F1), or go on and tell the grown-up (a "sign worth checking"), never a loop.
+  F3. Empty repair lessons: rep:B:בַ has 0 items (a soft Beis cannot stand alone on a printed page, so poolFor finds no
+      item). A beat skill that cannot start a word needs items where it sits inside a word (אָבַ ...), or its repair
+      should be its letter's (L:ב) and nekudah's.
 - NEXT (PROOF): when SPINE lands B7 (one ladder), add to sim-system: ranks = lands passed, the race never counts. Then a
   sweep of every skill forgotten (not only 6), and a boy who fails a lesson's check twice (check2 must differ).

@@ -92,6 +92,25 @@ for(const [id, code] of [['N:kometz','NTWIN:kometz|pasach'],['N:pasach','NTWIN:k
   ok(B.back[id]!=null && B.back[id]-B.miss[id] <= 3, `${B.name}: slipped day ${B.miss[id]}, came back day ${B.back[id]}`);
   ok(done(B), `${B.name}: did not finish (${B.log.slice(-3).join(' ')})`); }
 
+/* 4c. EVERY skill, forgotten: three days after its lesson he starts misreading it (the grown-up taps "Something else"), until it is repaired.
+   A TARGET for SPINE (HANDOFF 'PROOF', findings F1-F3): run with SIM_SWEEP=1; it must pass before the pull request. */
+if(process.env.SIM_SWEEP){ const skills = [...new Set(SEQ.flatMap(s=>s.teaches||[]))].filter(id=>!/^PH:/.test(id)), slow = [];
+  for(const id of skills){ const from = C.teachOf(id)+4;
+    const B = run(boy('Forgets '+id, {slip:(x, d, B) => x===id && d>=from && !B.fix ? '?' : null, fixed:(x, d, B) => { if(x===id || (/^B:/.test(x) && C.skillsOf(x.slice(2)).has(id))) B.fix = 1; }}), 200, {quiet:true});   // a repair of a beat (מֵ) also re-teaches its letter and nekudah
+    if(B.miss[id]==null){ continue; }   // never read again after its lesson: nothing to find (the check below catches a skill that is never read)
+    ok(B.back[id]!=null && B.back[id]-B.miss[id] <= 3, `forgets ${id}: slipped day ${B.miss[id]}, came back day ${B.back[id]}`, 'sweepback'+id);
+    ok(done(B), `forgets ${id}: never finished (${B.log.slice(-2).join(' ')}; repairs ${B.repairs.map(r=>r.id).join(',')})`, 'sweepdone'+id);
+    if(B.log.length > SEQ.length+12) slow.push(id+' '+B.log.length); }
+  ok(!slow.length, 'a forgotten skill cost more than 12 extra days: ' + slow.join(', ')); }
+/* 4d. a boy who fails a lesson's check twice: the second time it comes back the check is new items (check2), then he passes */
+for(const id of ['n:ג','n:ל','n:pasach','n:sheva2']){ const k = SEQ.findIndex(s=>s.id===id), checks = [];
+  const B = boy('Fails '+id+' twice', {slip:(x, d, B) => (B.tries||0) < 2 && (SEQ[k].teaches||[]).includes(x) && B.inCheck ? '?' : null});
+  Y.placeApply(B.S, k, 1); SEQ.slice(0,k).forEach(s => (s.teaches||[]).concat(s.beats||[]).forEach(x => B.knows.add(x)));
+  for(let d=2; d<12 && C.at(B.S)===k; d++){ const L = C.lesson(C.next(B.S), B.S, d); checks.push((L.check||[]).map(x=>x.show+'|'+(x.ask||'')).sort().join(',')); B.inCheck = true; const r = day(B, d, {quiet:true}); B.inCheck = false; if(!r.pass) B.tries = (B.tries||0)+1; }
+  ok(C.at(B.S) > k, `${B.name}: never passed (${B.log.join(' ')})`);
+  const c0 = new Set(checks[0].split(',')), same = checks.length>=2 ? checks[1].split(',').filter(x=>c0.has(x)) : ['(only one check)'];
+  ok(!same.length, `${B.name}: the check that came back repeats ${same.length} item(s): ${same.slice(0,3).join(' ')}`); }
+
 /* 5. placement, from every point on the road: a boy who knows exactly what the lessons before k teach */
 for(let k=1; k<SEQ.length; k++){ const knows = new Set(SEQ.slice(0,k).flatMap(s=>(s.teaches||[]).concat(s.beats||[])));
   const S = {}, Pl = Y.placeStart(); let it = Y.placeItem(Pl), n = 0;
