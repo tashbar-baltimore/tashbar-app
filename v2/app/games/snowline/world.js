@@ -249,6 +249,7 @@ export async function createWorld(canvas, opt) {
   /* snow mounds to steer around, between gates (a bump costs speed, never money): one may sit behind the gate he chose */
   const moundGeo = new THREE.SphereGeometry(1, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), moundMat = new THREE.MeshStandardMaterial({ map: T.snow, color: 0xffffff, roughness: 0.85 });   /* RULES 17: the painted snow */
   const mounds = []; let onBump = null, onJump = null;
+  const bank = new THREE.Mesh(moundGeo, new THREE.MeshStandardMaterial({ map: T.snow, color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.45, roughness: 0.9 })); bank.visible = false; bank.renderOrder = 4; scene.add(bank);   /* the snowbank he tumbles into (painted snow texture) */
   function addMound(x, s) { const m = new THREE.Mesh(moundGeo, moundMat); m.scale.set(1.25, 0.75, 1.1); scene.add(m); const o = { m, x, s, done: false }; mounds.push(o); return o; }
   function clearMounds() { mounds.splice(0).forEach(o => scene.remove(o.m)); }
   /* a jump ramp (earned by clean gates): a snow wedge rising away from him, a striped pole each side; ride over it and he flies */
@@ -295,7 +296,12 @@ export async function createWorld(canvas, opt) {
     const gy = H(st.x, Tr); skier.scale.set(hgt * asp, hgt, 1); skier.position.set(st.x, gy + hgt / 2 - 0.05 + Math.sin(st.t * 7) * 0.015, 0);
     if (st.air > 0) { const k0 = st.air; st.air = Math.max(0, st.air - dt / 1.35); const ph = 1 - st.air; skier.position.y += Math.sin(ph * Math.PI) * 1.6; skier.rotation.z = Math.sin(ph * Math.PI * 2) * 0.16;
       if (k0 > 0 && st.air === 0) puff(st.x, gy, 0, 30, 1.3, 0); }
-    if (st.stumble > 0) { st.stumble = Math.max(0, st.stumble - dt * 0.9); const k = st.stumble; skier.rotation.z = Math.sin(k * 14) * 0.5 * k; skier.position.y -= 0.35 * Math.sin(k * Math.PI); } else if (!(st.air > 0)) skier.rotation.z = 0;
+    if (st.tumble > 0) { st.tumble = Math.max(0, st.tumble - dt / 2.2); const ph = 1 - st.tumble, side = st.x > 0 ? -1 : 1;
+      const tip = ph < 0.25 ? ph / 0.25 : ph < 0.75 ? 1 : 1 - (ph - 0.75) / 0.25, e = tip * tip * (3 - 2 * tip);   /* over, a moment in the bank, back up */
+      skier.rotation.z = side * 1.6 * e; skier.position.y -= 0.3 * e; skier.position.x += side * 0.3 * e;
+      const b = Math.min(1, ph / 0.2) * (ph > 0.85 ? 1 - (ph - 0.85) / 0.15 : 1); bank.position.set(st.x + side * 0.75, gy - 0.1, -0.15); bank.scale.set(1.1 * b, 0.45 * b, 0.7 * b); bank.visible = b > 0.02;
+      if (ph > 0.24 && ph < 0.28 && !st.tumbled) { st.tumbled = true; puff(st.x + side * 0.4, gy + 0.4, 0, 34, 1.8, 0); } if (st.tumble === 0) { st.tumbled = false; bank.visible = false; skier.rotation.z = 0; } }
+    else if (st.stumble > 0) { st.stumble = Math.max(0, st.stumble - dt * 0.9); const k = st.stumble; skier.rotation.z = Math.sin(k * 14) * 0.5 * k; skier.position.y -= 0.35 * Math.sin(k * Math.PI); } else if (!(st.air > 0)) skier.rotation.z = 0;
     { const up = st.air > 0 ? Math.sin((1 - st.air) * Math.PI) : 0; const sz = 0.2 - up * 1.1; shadow.position.set(st.x + 0.1, H(st.x + 0.1, Tr - sz) + 0.06, sz); shadow.scale.set(1 - up * 0.2, 1 - up * 0.45, 1); shadow.material.map = up > 0.05 ? airBlob : groundBlob; }   /* in the air his shadow stays on the snow: the gap shows the jump */
     if (Math.abs(st.vx) > 1.2 && st.speed > 3 && Math.random() < 0.6) puff(st.x, gy, 0.5, 2, 0.6, -Math.sign(st.vx));
     /* tracks */
@@ -309,12 +315,12 @@ export async function createWorld(canvas, opt) {
     if (G) {
       const z = -(G.s - Tr), d = G.s - Tr; G.grp.position.z = z;
       G.gates.forEach(g => { g.g.position.y = H(g.x, G.s); g.g.visible = d > -3;   /* gone before the camera reaches it */ if (M.night && G.right < 0) { const b = Math.max(0.25, Math.min(1, 2.2 - d / 30));   /* the lantern run: each board glows in as he comes near, readable when he may choose */ g.bm.color.setScalar(b); } });
-      if (G.ok === false && G.right >= 0) { const g = G.gates[G.right]; const k = 1 + Math.sin(st.t * 10) * 0.06; g.board.scale.set(k, k, 1); }
+      if (G.ok === false && G.right >= 0) { const g = G.gates[G.right]; const k = 1 + Math.abs(Math.sin(st.t * 9)) * 0.16; g.board.scale.set(k, k, 1); }
       if (onNear && !G.near && d < (camera.aspect < 0.8 ? 30 : 36)) { G.near = true; onNear(); }   /* a phone zooms in on far gates, so they read from 30 m */
       if (!G.passed && G.chosen >= 0 && d < 0.4) {
         G.passed = true; const g = G.gates[G.chosen];
         if (G.ok) { plantPole(g.x + BW / 2 + 0.3, G.s - 0.2); puff(st.x, gy, 0, 26, 1.4, 0); sparkle(g.x, gy + 2.6, z); }
-        else { puff(st.x, gy, 0, 40, 1.6, 0); st.stumble = 1; }   /* a miss: a real tumble in a burst of snow */
+        else { puff(st.x, gy, 0, 70, 2.2, 0); st.tumble = 1; st.speed *= 0.3; bank.visible = true; bank.scale.set(0.2, 0.1, 0.2); }   /* GDIR 1: a miss: he tumbles into a soft snowbank (painted snow), skis up, then gets up */
         if (onPass) onPass(G.ok);
       }
       if (d < -14 && G.passed) clearGates();
