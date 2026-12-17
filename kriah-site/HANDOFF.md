@@ -1118,6 +1118,9 @@ TAKEN OVER 2026-12-17 17:42 UTC by session_01NmKrTkgs9m7smg2gJqerBL (quiet since
   of it while the guide says "Look! A secret door, just for you!". Now (room.js `look()`, rooms.json fortress `secret`: 30.5, the nook's middle in %
   of the picture): on a tall screen the room glides to the secret place for 4.5 s while the guide says it (the card and Start fade), then back.
   Looked at 390: the nook, cushions and telescope fill the screen. FOR ROOMS-ART: each new room's -secret needs its `secret` x in rooms.json (by eye).
+- DONE (REVIEW dc04216, ROOMS-ART's fit() reshaped): a card too tall for the space above a painted stand now first makes only its picture and
+  its big Hebrew smaller (to half at most); the whole card is zoomed only if that is not enough. Looked at 1366, lesson 0 meet card: no zoom,
+  tap circles 54 px, the small lines 30 px, the Hebrew 161 px, card bottom on the stand. play-room, play-course pass.
   FOR PROOF: no test reaches a finished land's room with its secret picture (a repair lesson in a finished land); worth one in play-room.
 - play-room: new check, a boy with every lesson done sees the last room (chumash) in GLORY, every light on (fails without 9b6bc25's landDone fix). Passes at both sizes.
 NEXT (exact):
