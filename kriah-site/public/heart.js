@@ -54,7 +54,7 @@ function greet(S, day, name){ const C = CO(), Y = SY(), h = H(S), past = h.days.
   const r = (S.sys && S.sys.r) || {};
   const tricky = Object.keys(r).filter(id => /^[LN]:/.test(id) && r[id].some(x => x[0]===last && !x[1] && x[3]!=='p') && Y.state(S, id)!=='solid')
     .sort((a,b) => C.teachOf(b)-C.teachOf(a))[0];
-  if(tricky) return `${C.skillName(tricky)} was tricky. Not today!`;
+  if(tricky) return `${C.skillName(tricky)} was tricky. Today you'll get it!`;
   const g = growth(S, day); if(g.up) return `Last week: ${g.before} ${g.what}. Today: ${g.now}!`;
   return `Welcome back${nm}!`; }
 
@@ -63,7 +63,7 @@ function greet(S, day, name){ const C = CO(), Y = SY(), h = H(S), past = h.days.
 function praise(S, day, L, res){ const C = CO(), Y = SY(), now = (S.sys && S.sys.now && S.sys.now.right) || {};
   const s0 = L && C.SEQ.find(x => String(x.id)===String(L.id)), nw = ((s0 && s0.teaches) || []).filter(id => now[id] && /^[LNR]/.test(id)).map(id => C.skillName(id));
   const jw = (S.sys && S.sys.jewels || []).filter(j => j.day===day).map(j => C.skillName(j.id));
-  if(jw.length) return `Tell him: "${jw[0]} is solid now. You read it right 3 times, on 2 days!"`;
+  if(jw.length) return `Tell him: "You know ${jw[0]} for good now! Right 3 times, on 2 days!"`;
   if(nw.length) return `Tell him: "You read ${nw[0]} on your own today!"`;
   if(res && res.total && res.score===res.total) return `Tell him: "All ${res.total} right the first time!"`;
   const g = growth(S, day); if(g.up) return `Tell him: "A week ago you read ${g.before} ${g.what}. Now ${g.now}!"`;
@@ -71,9 +71,9 @@ function praise(S, day, L, res){ const C = CO(), Y = SY(), now = (S.sys && S.sys
   return 'Tell him one thing he did well today.'; }
 
 /* 10. Reading that matters: a day he read a real siddur line or pasuk, the grown-up gets one line to share at home */
-function home(L){ if(!L || L.kind!=='phrase') return null;
+function home(L){ if(!L) return null;   // a siddur or chumash lesson, or the land check made of real lines (REVIEW H2)
   const it = [].concat(L.check||[], L.youdo||[], L.ido||[]).find(x => x && x.kind==='line'); if(!it) return null;
-  return {show: it.show, line: `Today he read a real ${/^ch:/.test(String(L.id)) ? 'pasuk from the chumash' : 'line from the siddur'}. Ask him to read it to the family tonight.`}; }
+  return {show: it.show, line: `Today he read a real ${/^ch:|chumash/.test(String(L.id)) ? 'pasuk from the chumash' : 'line from the siddur'}. Ask him to read it to the family tonight.`}; }
 
 /* 8. Calm: "slow and big" (bigger letters, fewer items, no rush), one tap for the grown-up */
 const calm = S => !!H(S).calm;
