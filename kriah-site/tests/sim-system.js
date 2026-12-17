@@ -98,9 +98,10 @@ if(process.env.SIM_SWEEP){ const skills = [...new Set(SEQ.flatMap(s=>s.teaches||
   for(const id of skills){ const from = C.teachOf(id)+4;
     const B = run(boy('Forgets '+id, {slip:(x, d, B) => x===id && d>=from && !B.fix ? '?' : null, fixed:(x, d, B) => { if(x===id || (/^B:/.test(x) && C.skillsOf(x.slice(2)).has(id))) B.fix = 1; }}), 200, {quiet:true});   // a repair of a beat (מֵ) also re-teaches its letter and nekudah
     if(B.miss[id]==null){ continue; }   // never read again after its lesson: nothing to find (the check below catches a skill that is never read)
+    const days0 = B.log.length; for(let d=days0+1; d<=days0+4 && B.back[id]==null; d++) day(B, d, {quiet:true});   // a slip in the very last lesson: the warm-ups after the course still find it (REVIEW)
     ok(B.back[id]!=null && B.back[id]-B.miss[id] <= 3, `forgets ${id}: slipped day ${B.miss[id]}, came back day ${B.back[id]}`, 'sweepback'+id);
     ok(done(B), `forgets ${id}: never finished (${B.log.slice(-2).join(' ')}; repairs ${B.repairs.map(r=>r.id).join(',')})`, 'sweepdone'+id);
-    if(B.log.length > SEQ.length+12) slow.push(id+' '+B.log.length); }
+    if(days0 > SEQ.length+12) slow.push(id+' '+days0); }
   ok(!slow.length, 'a forgotten skill cost more than 12 extra days: ' + slow.join(', ')); }
 /* 4d. a boy who fails a lesson's check twice: the second time it comes back the check is new items (check2), then he passes */
 for(const id of ['n:ג','n:ל','n:pasach','n:sheva2']){ const k = SEQ.findIndex(s=>s.id===id), checks = [];

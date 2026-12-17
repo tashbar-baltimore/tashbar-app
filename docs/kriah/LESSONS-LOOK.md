@@ -11,6 +11,15 @@ Status words: **right** = looked at and right; **fixed** = was wrong, fixed (wha
 - **"aw" is said like the o in "hog"**: הָג "hawg" sounds like "hog" (a pig), in 8 items (הָג, בָּהָג, אָהָג, דָּהָג, וָהָג, זָהָג, מָהָג); בָּאָג "baw-awg" = "boog"; מָקָשׂ "maw-kaws" = "kos". Replaced; `item-check.js` now also hears every sound with aw said as o.
 - **Tuf/Suf in one lesson, Tov/Sov in its hook**: the hooks of lessons 32 and 33 and the Golden Gate line now say Tuf/Suf like the lesson's own name and answers. Which name the school uses stays a question for the rebbe (HANDOFF, "For the rebbe").
 
+## Found on every lesson's screens (fixed 2026-12-17)
+- Fix it on a row of words told the grown-up to read the row "together, fast" as one glued word: now one word at a time.
+- A real word's English meaning showed under it before he read it (check cards too): now it shows with his right answer.
+- Phone: fix-it steps squeezed into 2 columns under the gold button; look-alike buttons off the screen: fixed.
+- The look-alike buttons showed bare Hebrew letters: now the letter and its sound (names on name cards).
+- On a slip the General kept saying the last cheer ("Fast and right!"): now "Look again."
+- The General's 42 long opening lines (up to 12 words, some explaining rules): now 6 words or fewer, each keeping its clue.
+- The 8 nekudah memory pictures' grown-up lines were not steps ("Two fingers make the T. Mouth tall"): now plain steps.
+
 ## Lesson by lesson
 | # | Lesson | Text read | Played (390 / 1366) | What I saw / fixed / waits |
 |---|---|---|---|---|
@@ -47,32 +56,32 @@ Status words: **right** = looked at and right; **fixed** = was wrong, fixed (wha
 | 30 | Meet Shin | read | 1366 ok | right |
 | 31 | Meet Sin | read | 1366 ok | fixed: מָקָשׂ ('kos') |
 | 32 | Meet Tuf | read | 1366 ok | fixed: hook said Tov, lesson says Tuf |
-| 33 | Meet Suf | read | not yet | fixed: hook said Sov/Tov |
-| 34 | The Golden Gate | read | not yet |  |
-| 35 | Meet Pasach | read | not yet |  |
-| 36 | Quiet letters at the end | read | not yet |  |
-| 37 | Meet Chirik | read | not yet |  |
-| 38 | The helper Yud | read | not yet | fixed: הִיח, אִיח (bare ח after ee); rule line named Tzeirei before it is taught and left out Segol |
-| 39 | The Tower door | read | not yet |  |
-| 40 | Meet Segol | read | not yet | fixed: שַׂנֶח (bare ח after eh) |
-| 41 | Meet Tzeirei | read | not yet |  |
-| 42 | The Tower Garden gate | read | not yet |  |
-| 43 | Meet Cholam | read | not yet |  |
-| 44 | Vov with a dot on top | read | not yet |  |
-| 45 | Meet Kubutz | read | not yet | fixed: גָּלֻח (check2) |
-| 46 | Meet Shuruk | read | not yet | fixed: אוּח |
-| 47 | The Tower top | read | not yet |  |
-| 48 | Meet Sheva | read | not yet |  |
-| 49 | The quiet Sheva | read | not yet |  |
-| 50 | Chaf at the end with a Sheva | read | not yet |  |
-| 51 | Across the bridge | read | not yet |  |
-| 52 | Chataf | read | not yet |  |
-| 53 | Pasach at the end | read | not yet |  |
-| 54 | The dot that works twice | read | not yet |  |
-| 55 | Kometz Katan | read | not yet |  |
-| 56 | The Hall of Secrets | read | not yet |  |
-| 57 | Modeh Ani | read | not yet |  |
-| 58 | Modeh Ani, part 2 | read | not yet |  |
-| 59 | Mah Tovu | read | not yet |  |
-| 60 | Torah Tziva | read | not yet |  |
-| 61 | The Siddur Palace | read | not yet |  |
+| 33 | Meet Suf | read | 1366 ok | fixed: hook said Sov/Tov |
+| 34 | The Golden Gate | read | 1366 ok | right |
+| 35 | Meet Pasach | read | 1366 ok | right |
+| 36 | Quiet letters at the end | read | 1366 ok | right |
+| 37 | Meet Chirik | read | 1366 ok | right |
+| 38 | The helper Yud | read | 1366 ok | fixed: הִיח, אִיח (bare ח after ee); rule line named Tzeirei before it is taught and left out Segol |
+| 39 | The Tower door | read | 1366 ok | right |
+| 40 | Meet Segol | read | 1366 ok | fixed: שַׂנֶח (bare ח after eh) |
+| 41 | Meet Tzeirei | read | 1366 ok | right |
+| 42 | The Tower Garden gate | read | 1366 ok | right |
+| 43 | Meet Cholam | read | 1366 ok | right |
+| 44 | Vov with a dot on top | read | 1366 ok | right |
+| 45 | Meet Kubutz | read | 1366 ok | fixed: גָּלֻח (check2) |
+| 46 | Meet Shuruk | read | 1366 ok | fixed: אוּח |
+| 47 | The Tower top | read | 1366 ok | right |
+| 48 | Meet Sheva | read | 1366 ok | right |
+| 49 | The quiet Sheva | read | 1366 ok | right |
+| 50 | Chaf at the end with a Sheva | read | 1366 ok | right |
+| 51 | Across the bridge | read | 1366 ok | right |
+| 52 | Chataf | read | 1366 ok | right |
+| 53 | Pasach at the end | read | 1366 ok | right |
+| 54 | The dot that works twice | read | 1366 ok | right |
+| 55 | Kometz Katan | read | 1366 ok | right |
+| 56 | The Hall of Secrets | read | 1366 ok | right |
+| 57 | Modeh Ani | read | 1366 ok | fixed: the line was printed twice on the I-do card; grown-up reads word by word, then smoothly |
+| 58 | Modeh Ani, part 2 | read | 1366 ok | right |
+| 59 | Mah Tovu | read | 1366 ok | right |
+| 60 | Torah Tziva | read | 1366 ok | right |
+| 61 | The Siddur Palace | read | 1366 ok | right |

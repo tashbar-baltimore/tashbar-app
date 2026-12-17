@@ -23,7 +23,7 @@ const RULES = {   // the reading rules, in a boy's words (what the General says)
   dagesh:   {name:'The dot that works twice', hint:'The dot works twice', line:'A dot right after a nekudah closes one beat and starts the next: אִמָּא says "im-maw". After a Sheva it does not: מִדְבָּר says "mid-bawr". A dot in a Vav with no nekudah is a Shuruk (וּ); צִוָּה says "tziv-vaw".', ex:'אִמָּא'},
   katan:    {name:'Kometz Katan', hint:'Short Kometz says o', line:'In some words the Kometz is short and says "o": כָּל says "kol".', ex:'כָּל'}
 };
-const KATAN = new Set(['כָּל','חָכְמָה']);
+const KATAN = new Set(['כָּל','חָכְמָה','קָרְבָּן','אָזְנַיִם','חָפְשִׁי','חָדְשִׁי'].map(w=>w.normalize('NFC')));   // every Kometz Katan word in the lists (= KATW in tools/item-check.js) (REVIEW)
 const BAD = /יה|אל(?![א-ת])|^אֵל|שד[י]/;   // never make a holy name by chance in a made-up beat
 /* never a made-up word that sounds like something rude in English, Hebrew or Yiddish (checked on each beat and on the whole word) */
 const RUDE = /^(pee|pi|pis|pish|piss|poo|poop|pu|kak|ka-?ka|kaki|drek|dreck|shit|sheet|shmuk|shmok|putz|potz|pots|koos|kus|kos|fak|fuk|fook|dik|deek|dick|sex|seks|tuch|tooch|toosh|zib|zeeb|nawt-?zee|na-?tzee|dam|damn|dawm|hel|ass|as|azz|bum|but|butt)$/;
@@ -215,7 +215,7 @@ const sofOf = c => SOF[c] || c;
 /* (the random maker made() was removed 2026-12-17, THE ONE SYSTEM B6: every item comes from ITEMS' checked lists in course-items.js) */
 function rng(seed){ let s = 0; for(const ch of String(seed)) s = (s*31 + ch.charCodeAt(0)) >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t>>>15, t|1); t ^= t + Math.imul(t ^ t>>>7, t|61); return ((t ^ t>>>14) >>> 0) / 4294967296; }; }
 const shuffle = (a, R) => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(R()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
-const DOUBLE = w => { const cs=clusters(w); return cs.some((c,i)=>i>0 && c.m.includes('\u05BC') && c.b!=='ו' && vowelOf(cs[i-1].m) && vowelOf(cs[i-1].m)!=='sheva'); };
+const DOUBLE = w => { const cs=clusters(w); return cs.some((c,i)=>i>0 && c.m.includes('\u05BC') && !(c.b==='ו' && !vowelOf(c.m)) && c.b!=='ה' && vowelOf(cs[i-1].m) && vowelOf(cs[i-1].m)!=='sheva'); };
 const uses = (it, t) => t==='dagesh' ? DOUBLE(it.show) : need(it.show).has(t);
 
 /* ---------- THE ONE SYSTEM, part 1: one map of skills (docs/kriah/PROMPT.md B1) ----------
@@ -320,8 +320,11 @@ const fixed = id => { const I = IT(); return I ? (I.of ? I.of(id) : (I.ITEMS||{}
 function useFixed(out, F, s, C, R){ const back = ((C.tries||{})[s.id]||0) % 2 === 1;
   if(F.ido && F.ido.length) out.ido = F.ido.slice();   // the guide's models: fixed too, printed-page (ITEMS; PROOF found בָ and גָ made here)
   if(F.wedo && F.wedo.length) out.wedo = F.wedo.slice();
-  if(F.youdo && F.youdo.length){ out.youdo = shuffle(F.youdo, R); out.words = []; }
+  if(F.youdo && F.youdo.length){ out.youdo = easyFirst(F.youdo); out.words = []; }   // you do grows from easy to harder (LESSONS seat): never shuffled
   const ck = back && F.check2 && F.check2.length ? F.check2 : F.check; if(ck && ck.length) out.check = shuffle(ck, R); }
+/* easy to harder: say the letter's name or point to it, then by how many letters he reads (a row counts one more); ties keep ITEMS' order */
+const easyFirst = xs => xs.map((x,k)=>[x,k]).sort((a,b)=>lvl(a[0])-lvl(b[0]) || a[1]-b[1]).map(a=>a[0]);
+const lvl = x => x.kind==='name' || x.kind==='pick' ? 0 : (String(x.show).match(/[א-ת]/g)||[]).length + (x.kind==='row' ? 1 : 0);
 /* a repair lesson (PROMPT B5): the lesson that teaches a skill that slipped 3 times in a row, with only that skill and its look-alikes */
 function repairLesson(id, S, day){ const Y = SY(), t = teachOf(id), s = SEQ[t]; if(!s) return null; const R = rng('rep|'+id+'|'+day), tok = id.slice(id.indexOf(':')+1);
   const twin = LOOK[tok] ? [sid(LOOK[tok])] : TWINS.filter(x=>x[0]===tok||x[1]===tok).map(x=>sid(x[0]===tok?x[1]:x[0])), pool = Y.poolFor(id, t+1);
