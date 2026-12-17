@@ -331,17 +331,22 @@ export async function createYard(canvas) {
     if (dt > 1 / 22) slowT += dt; else slowT = Math.max(0, slowT - dt * 0.5);
     if (slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); if (pr <= 0.9) renderer.shadowMap.enabled = false; resize(); slowT = 0; }
   }
-  let cheer = 0, talk = 0, kick = 0, SFX_FALL = () => {};
+  let gearLan = false, duskK = 0, cheer = 0, talk = 0, kick = 0, SFX_FALL = () => {};
   requestAnimationFrame(loop);
 
   const proj = new THREE.Vector3();
   return {
+    /* The Gate Raising looks like a different day (GREAT-GAMES 2): Erev Pesach, the sun going down; k = 0..1 how far the gate is raised: the sky deepens to sunset as he works */
+    dusk(k) { const D = { top: new THREE.Color(0x2c3f86), hor: new THREE.Color(0xff9a5c), glow: new THREE.Color(0xffb060) };
+      skyU.top.value.set(0x4f7fc4).lerp(D.top, k); skyU.hor.value.set(0xf6dcb4).lerp(D.hor, k); skyU.glow.value.set(0xffd79a).lerp(D.glow, k);
+      skyU.sunDir.value.set(0.55, 0.22 - 0.17 * k, -0.8).normalize(); sun.color.set(0xffe2b0).lerp(new THREE.Color(0xff9d52), k); sun.intensity = 2.6 - 0.9 * k;
+      hemi.intensity = 1.15 - 0.35 * k; scene.fog.color.set(0xf0dcc0).lerp(new THREE.Color(0xe7a07a), k); duskK = k; lanterns.forEach(l => l.visible = gearLan || k > 0.5); },
     follow() { cam.pos.x -= 5; cam.pos.z += 1.5; },   /* the camera rides in with the wagon (GREAT-GAMES 3: varied camera) */
     shot, wagonsIn, setLoad, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
     stones() { return laid.length; },
     lay(gold) { const i = laid.length; if (i >= slots.length) return; const m = setStone(i, gold); const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
     cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, kick(k) { kick = k || 0.35; },   /* a small camera kick when a stone lands (GREAT-GAMES 5) */
-    upgrades(u) { awning.visible = !!u.awning; lanterns.forEach(l => l.visible = !!u.lanterns); hoistSpeed = u.fast ? 1.6 : 1; capM.color.set(u.gold ? 0xffd66b : 0xffe9a8); },
+    upgrades(u) { awning.visible = !!u.awning; gearLan = !!u.lanterns; lanterns.forEach(l => l.visible = gearLan || duskK > 0.5); hoistSpeed = u.fast ? 1.6 : 1; capM.color.set(u.gold ? 0xffd66b : 0xffe9a8); },
     /* where a wagon is on the screen (taps, sparks, coins) */
     screenOf(i) { const w = wagons[i]; if (!w) return null; w.g.getWorldPosition(proj); proj.y += 1.6; proj.project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (proj.x + 1) / 2 * r.width, y: r.top + (1 - proj.y) / 2 * r.height }; },
     wagonAt(cx, cy) { let best = -1, bd = 1e9; wagons.forEach((w, i) => { const s = this.screenOf(i); const d = Math.abs(s.x - cx) + (cy == null ? 0 : Math.abs(s.y - cy)); if (d < bd) { bd = d; best = i; } }); return best; },
