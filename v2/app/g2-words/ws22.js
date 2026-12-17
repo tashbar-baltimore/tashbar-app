@@ -153,9 +153,7 @@ WSU({
 "alt": "A sunny park with a big tree and a bench",
 "pair": [
 {
-"text": "I found a <b>coin</b>.",
-"pic": "/pics/ws-w-coin.webp",
-"alt": "A coin"
+"text": "I found a <b>coin</b>."
 },
 {
 "text": "A new <b>toy</b> truck."
@@ -220,7 +218,7 @@ WSU({
 "/s/. Write <b>s</b>.",
 "/t/. Write <b>t</b>."
 ],
-"end": "The oi says /oi/: moist."
+"end": "In moist, oi says /oi/."
 }
 ],
 "who": {
