@@ -1864,9 +1864,7 @@
  },
  "g2-words/ws26": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words-d-3l4.json: lowest score 1"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -1882,14 +1880,15 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g2-words/ws27": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words-d-3l4.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words-d-fix-blend.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -1913,7 +1912,7 @@
  "g2-words/ws28": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words-d-3l4.json: lowest score 1"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words-d-fix-blend.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -1937,7 +1936,7 @@
  "g2-words/ws29": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words-d-3l4.json: lowest score 1"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words-d-fix-blend.json: lowest score 1"
   ],
   "meets": [
    "a hook",
