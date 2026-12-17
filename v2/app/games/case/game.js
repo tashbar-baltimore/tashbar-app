@@ -30,7 +30,7 @@ const SFX = (function () {
   function A() { if (S.mute) return null; try { S.ac = S.ac || new (window.AudioContext || window.webkitAudioContext)(); if (S.ac.state === 'suspended') S.ac.resume(); return S.ac; } catch (e) { return null; } }
   function thud(f, dur, vol) { const a = A(); if (!a) return; const b = a.createBuffer(1, a.sampleRate * dur, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
     const s = a.createBufferSource(); s.buffer = b; const fl = a.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = f; const g = a.createGain(); g.gain.value = vol; s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(); }
-  return { ac: A, stamp() { if (!SND.play('sfx-thunk', 0.55)) thud(520, 0.18, 0.7); }, tap() { thud(2400, 0.04, 0.25); }, paper() { if (!SND.play('sfx-paper-1', 0.3)) thud(5000, 0.12, 0.12); }, lamp() { S.tone([[880, .08, .07], [1320, .14, .06]]); },
+  return { ac: A, stamp() { if (!SND.play('sfx-thunk', 0.55)) thud(520, 0.18, 0.7); }, tap() { thud(2400, 0.04, 0.25); }, paper() { if (!SND.play('sfx-paper-1', 0.3)) thud(5000, 0.12, 0.12); }, lamp(n) { const st = Math.min(n || 0, 19); if (!SND.play('sfx-bell-2', 0.32, 0.7 * Math.pow(2, st / 12))) S.tone([[880, .08, .07], [1320, .14, .06]]); },   /* each lantern rings one step higher: the street climbs as he lights it, 20 steps for 20 lanterns (GDIR Sound) */
     fizzle() { thud(900, 0.45, 0.3); SND.play('game-sfx-soft-miss', 0.5); setTimeout(() => SND.play('game-sfx-wind', 0.35), 250); } };   /* a miss: a soft puff and two falling notes, a little funny */
 })();
 
@@ -39,7 +39,7 @@ const SFX = (function () {
    light (the case gets closer); a chapter test plays tense guitars (mus-rock-think); the case closed plays the big winner music. */
 /* Every sound the game plays, named in full: the build copies only '/sounds/<name>.mp3' written out like this (CASE-GDIR-2 review), and they are all fetched at the first tap so none plays late. */
 const SOUNDS = ['/sounds/sfx-thunk.mp3', '/sounds/sfx-paper-1.mp3', '/sounds/game-sfx-soft-miss.mp3', '/sounds/game-sfx-wind.mp3', '/sounds/mus-rock-think.mp3', '/sounds/mus-silly-think.mp3',
-  '/sounds/game-sfx-page.mp3', '/sounds/sfx-whoosh-2.mp3', '/sounds/mus-win-epic.mp3', '/sounds/game-jingle-chapter.mp3', '/sounds/game-sfx-sparkle.mp3'];
+  '/sounds/game-sfx-page.mp3', '/sounds/sfx-whoosh-2.mp3', '/sounds/mus-win-epic.mp3', '/sounds/game-jingle-chapter.mp3', '/sounds/game-sfx-sparkle.mp3', '/sounds/sfx-bell-2.mp3'];
 const SND = (function () {
   const buf = {}, busy = {};
   function get(n) { const a = SFX.ac(); if (!a) return null; if (buf[n] || busy[n]) return buf[n] || null;
@@ -248,7 +248,7 @@ function right(it, el) {
   const rv = B.reveal(it.lv, it.i);
   if (rv.at != null && rv.at >= 0 && typeof rv.fixed === 'string') { const w = document.querySelector('.cf-w[data-i="' + rv.at + '"]'); if (w) { w.textContent = words(rv.fixed)[rv.at]; w.classList.add('fixed'); } }
   if (it.kind === 'pick') { const g = $('#gap'); if (g) { g.textContent = rv.right; g.classList.add('fixed'); } }
-  S.right(el || $('#paper')); SFX.lamp(); SND.play('sfx-whoosh-2', 0.3, 1.25); SND.tension(R.big ? 1 : R.right / (R.boss ? BOSS : RUN)); W.light(Math.min(R.boss ? BOSS : RUN, W.lit() + 1), true); W.cheer(); setTimeout(hud, 460);
+  S.right(el || $('#paper')); SFX.lamp(W.lit()); SND.play('sfx-whoosh-2', 0.22, 1.25); SND.tension(R.big ? 1 : R.right / (R.boss ? BOSS : RUN)); W.light(Math.min(R.boss ? BOSS : RUN, W.lit() + 1), true); W.cheer(); setTimeout(hud, 460);
   const run = R; setTimeout(() => { if (R === run) next(); }, 1100);
   save();
 }
