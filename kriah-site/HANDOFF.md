@@ -977,6 +977,7 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
 - 14:38 DONE E21: on an upright phone the new-rank crowd fits the narrow view (world.js ceremony). Measured: the first screen shows in 1.9 s
   on a 10 Mbps line (biggest: course-items.js 172 KB, kk-courtyard 167 KB; under WORLD-PLAN 6's 4 s). Times in these notes are UTC from `date -u`
   (the 13:50-16:25 times first written here were guesses, corrected to the commit times).
+- 14:42 DONE E6 again: on an upright phone he looks a little lower at the gate (approach look y 5.2 -> 4.5): the doors fill the screen, less empty sky.
 - NEXT: when ROOMS-2 door leaves arrive, use them in `D.leaves`; keep play-doors, play-local passing. Meanwhile REVIEW.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
