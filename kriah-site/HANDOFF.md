@@ -746,9 +746,12 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
   hooks; phase lines in quest.js); siddur lines not printed twice on I do, grown-up reads word by word then smoothly;
   "you read" grows easy to harder (course.js useFixed `easyFirst`, was shuffled by the day); "What did he say?" offers only
   look-alikes already taught (app.js twins: it offered Kaf/Chaf in the Veis lesson, Pasach for אָ).
-- NEXT: lessons 35-61 at 390 (run: FROM=35 SIZES=390 OUT=<scratch> node kriah-site/tests/play-lessons.js; ~25 min, run it
-  in the background with a long timeout), look at the sheets (meet, model, fixit, whatdidhesay, check, end), finish the table.
-  Then: play-lessons.js into GitHub's Kriyah screen tests only if SHIP wants it (it takes ~30 min for both sizes; FROM/TO).
+- Done (step 5): 35-61 at 390; the Chumash Hall (62-66) read letter by letter against Bereishis 1:1-10,13 (every word,
+  nekudah and dagesh right; אֱלֹקִים for the Name) and played at both sizes. Fixed: words joined by a maqaf (כִּי־טוֹב) broke
+  over two lines on a phone (quest.js heb() keeps them together, site.css .qnb); the grown-up's "He should say" keeps each
+  word whole. For the rebbe: יִקָּווּ (double Vav) and הָיְתָה/לָיְלָה said "haw-y'saw"/"law-y'law".
+- NEXT: check each new lesson SPINE/CHUMASH add the day it lands (FROM=<n> node kriah-site/tests/play-lessons.js, read the
+  dump, look at the sheets, add its row to LESSONS-LOOK.md). play-lessons.js into GitHub's tests only if SHIP wants it.
 ## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
 - Findings, fixes and rebbe questions: `docs/kriah/CHECK.md`.
 - Done: round 1, every item in `brain.js` and every memory-picture line (4 made-up words replaced, the Vov+Cholam beat out,
@@ -844,3 +847,32 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
 - Every WPIC meaning in course.js has its `kk-word-*` picture and every picture has a meaning (62 = 62). Each shows its word plainly; no writing seen (sefer, Torah mantle, tefillah's open book: no letters at this size); crowns (king, Purim) have jewelled points, no crosses; boys and men only; kosher food; `flies` = עָף (a verb), and the picture is a dove flying: right.
 - Worth a look (not a block): `kk-word-bimah` has pointed Gothic windows with a small rayed roundel at the top of each pane (a church-like window style; the order rules say no church shapes). It also shows an aron kodesh, so it goes on "For the rebbe to check". If either says no: re-order with "plain round-topped windows".
 - `kk-word-chanukah`: 8 lit lights plus a raised shamash in a window: fine for the 8th night.
+
+## ROOMS-STAGE seat (WORLD-PLAN 1.3, 1.4, 5: the lesson inside the room), session_015qUdti42US62y2kmg7GvmH, 2026-12-17
+For: a boy reads indoors, in his land's warm, still room, the card resting on the reading stand, and he sees his own learning light the room.
+DONE (step 1, 645b109):
+- `public/room.js` (new, mine): `createRoom(THREE, canvas, {land, lights})`, a 3D STAND-IN room per land, built in code (no pictures needed):
+  stone/wood/marble walls and floor, a wide arched window onto the land (its `kk-*-open` picture, the skyline, a night sky or a desert dawn),
+  a carved oak stand in the exact middle with a shaft of gold light, a rug, one feature per land (hearth, bookshelves with plain gold spines,
+  alcoves, arches, plants, a long table). Camera: a 7-year-old's eye height, straight on, still (a slow breath; a little look toward the pointer);
+  on a tall phone screen he stands further back. Same renderer/pacing as the walk (`kit` from world.js). ROOMS table at the top = each land's look.
+- Lights: one per skill of the land (`KriahSystem.landSkills(u)`), lit when the skill was EVER SOLID in the one record (quest.js `everSolid`: 3 right
+  in a row, no help, on 2 days, anywhere in his history; no second record). Kinds per land: lantern, orb, jewel, star (in the sky through the window),
+  blossom, banner, lamp, key, sefer. The room grows warmer as it fills. At the end of a lesson, each light whose skill turned SOLID flares up with a
+  jewel sound and a burst; the end card says "A new light in your room!".
+- quest.js: `seat(F)` rests the card on the stand (room.stand() gives the stand's top on screen; CSS vars --standTop/--standL/--standW; a wooden
+  lip `.qlip` in front), the card is still (no bobbing) and rises from behind the lip; the grown-up's strip `.qadult` lies along the very bottom edge.
+  Ear (listening) lessons: the garden room with no lights.
+- Small changes in ROOMS-WORLD's files (noted here for them): world.js exports `kit` (shared renderer, attach, pace, cleanup, TEXC); gate.js world3
+  also imports room.js, land3 opens the room when `o.room` is given (and falls back to the walk if the room throws), returns `room`.
+- Tests use reduced motion (the 2D scene), so the room is not in them; my look: scratchpad look.js (I=lesson W=1366|390 SEED=js) at both sizes.
+NEXT (exact):
+1. Look at every land's room (I = first lesson of each land: fortress 1, fortress2, letters3, tower, tower2, tower3, bridge, secrets, siddur, chumash,
+   and an ear lesson) at 1366 and 390; fix what looks wrong.
+2. On a phone the side walls (and their lights) are out of view: put the lights where the phone sees them (above the window / both sides of it).
+3. Floating icons (WORLD-PLAN 5): `.kkicon` objects (bobbing, carved-plate name, 48px+, glow on hover, soft tap sound); in the room: the way out and
+   his chest; offer the same to ROOMS-WORLD for the courtyard.
+4. Frame time in the room (median and worst, like HANDOFF "3D fix"); a test that opens a lesson in 3D (no reduced motion) and checks the card's
+   bottom sits on the stand, 0 errors (new `tests/play-room.js`).
+5. When KRIAH-ROOMS-1 arrives (ROOMS-ART): the painted room behind the stand (WAITING picture + lit sprites on the order's spots; GLORY when the land is done).
+Waits on: ROOMS-ART's pictures (the stand-in works until then); ROOMS-WORLD for the room's own quiet sound (kksound.js) and walking in through the door.
