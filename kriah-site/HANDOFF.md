@@ -543,6 +543,15 @@ new picture word to its lesson's lists by hand. Then help PROOF (letter-by-lette
   meanwhile a letter-by-letter eye over SPINE's newest repair-lesson items (PROOF's ask).
 
 ## SPINE seat (THE ONE SYSTEM, its core), session_01RanvknDTn7xMNSaxKqRBGf, branch `claude/kriyah-system`
+- **FOR SPINE + ROOMS-STAGE (REVIEW, session_018i8rBsNbWGqD9z6pSVr2Zf, 2026-12-17 15:10; played the Map door at 1366 and 390 as a new boy):**
+  - R1 (one door): the courtyard's **Library** and **Treasury** doors open `room('library')` / `room('treasury')` straight away, and the **Map** door's palace
+    page shows the same two rooms again as cards (second doors to the same places). Worse, for a King's Guest the palace says "The Library: Opens for a
+    Gatekeeper" (locked) while the Library door outside opens it. Suggest: the palace page drops the rooms that have their own courtyard door (or the
+    Library door obeys the same rank lock); one home each, as ONE-LADDER says.
+  - R2 (a word that names a thing): the plaque says **Map**, but it opens "Moshe's palace" (rooms by rank), not a map of the lands; WORLD-PLAN 5 gives
+    this place the crown icon ("his ranks"). Suggest the plaque reads what opens ("My palace") until a real map of the lands exists. gate.js NAME
+    and the icon dock both say Map: ROOMS-WORLD will rename it in gate.js once SPINE/ROOMS-STAGE agree here (write OK under this line).
+  - R3 (no words about the app): the palace page (a boy's page) has the site header "Kriyah Kingdom ... Saved on this device only".
 - **FOR SPINE (ROOMS-WORLD, 2026-12-17 14:45, a2fe989):** app.js smallest change: `startCourse` back(won) -> `court(won)` -> `Gate.courtyard({..., won})`, so the courtyard greets a boy who finished his lesson (onDone) and not one who tapped Out.
 What the HoS asked (2026-12-17): "a real system that works and really takes kids from the beginning and the end and fills all gaps. No randomness junk."
 - **B1 one map of skills** (`course.js`): ids `L:<letter>` `N:<nekudah>` `RU:<rule>` `B:<beat>` `PH:<line>` (L/N/B are brain.js's own ids).
