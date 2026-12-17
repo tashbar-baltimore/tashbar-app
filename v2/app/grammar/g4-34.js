@@ -4,6 +4,7 @@
    - Same doer, two actions: say his name once and join the actions with and (Dovid ran and hid).
    - Same action, two doers: join the doers with and (Yehuda and Nosson looked).
    - Two whole ideas: a comma, then and or but (The box was there, but the esrog was gone).
+   Every comma + and/but item joins two different doers, so it never clashes with the same-doer rule (GRAM-G4-G review).
    Two-right test: there is never a pick between and, but and so (and is often right too); every "Which joins them best?"
    has one right join and two that break a rule (a name said twice, a missing comma, a comma after the joining word, words out of order).
    "What do the two share?" offers the same doer / the same action / two different ideas, and each is right in practice and in the check;
@@ -54,7 +55,7 @@ GRU({
   L1: [
     P(BJ, '<b>Binyamin sat down. Binyamin opened his notebook.</b>', ['Binyamin sat down and opened his notebook.', 'Binyamin sat down, Binyamin opened his notebook.', 'Binyamin and sat down opened his notebook.'], 0, 'Say Binyamin once: <b>Binyamin sat down and opened his notebook.</b>'),
     P(BJ, '<b>Yehuda saw the leaves. Dovid saw the leaves.</b>', ['Yehuda saw and Dovid the leaves.', 'Yehuda and Dovid saw the leaves.', 'Yehuda, Dovid saw the leaves.'], 1, 'Same action: <b>Yehuda and Dovid saw the leaves.</b>'),
-    P(BJ, '<b>The rebbe looked. He did not find it.</b>', ['The rebbe looked but, he did not find it.', 'The rebbe looked he did not find it.', 'The rebbe looked, but he did not find it.'], 2, 'A comma, then but: <b>The rebbe looked, but he did not find it.</b>'),
+    P(BJ, '<b>The rebbe looked. The esrog was gone.</b>', ['The rebbe looked but, the esrog was gone.', 'The rebbe looked the esrog was gone.', 'The rebbe looked, but the esrog was gone.'], 2, 'A comma, then but: <b>The rebbe looked, but the esrog was gone.</b>'),
     P(BJ, '<b>Avrumi drew the esrog. Avrumi showed the rebbe.</b>', ['Avrumi drew the esrog and showed the rebbe.', 'Avrumi drew the esrog, showed the rebbe Avrumi.', 'Avrumi drew and the esrog showed the rebbe.'], 0, 'Say Avrumi once: <b>Avrumi drew the esrog and showed the rebbe.</b>'),
     P(BJ, '<b>Nosson wrote the list. Tzvi wrote the list.</b>', ['Nosson wrote and Tzvi the list.', 'Nosson and Tzvi wrote the list.', 'Nosson, Tzvi wrote, the list.'], 1, 'Same action: <b>Nosson and Tzvi wrote the list.</b>'),
     P(BJ, '<b>It was windy. We stayed in the sukkah.</b>', ['It was windy, but we stayed in the sukkah.', 'It was windy but, we stayed in the sukkah.', 'It was windy we stayed in the sukkah.'], 0, 'A comma, then but: <b>It was windy, but we stayed in the sukkah.</b>')
@@ -96,7 +97,7 @@ GRU({
   check: [
     P(BJ, '<b>Avrumi read. Avrumi smiled.</b>', ['Avrumi read, Avrumi smiled.', 'Avrumi read and smiled.', 'Avrumi and read smiled.'], 1, 'Say Avrumi once: <b>Avrumi read and smiled.</b>'),
     P(BJ, '<b>Dovid sang. Tzvi sang.</b>', ['Dovid and Tzvi sang.', 'Dovid sang and Tzvi.', 'Dovid, Tzvi, sang.'], 0, 'Same action: <b>Dovid and Tzvi sang.</b>'),
-    P(BJ, '<b>We looked. We found nothing.</b>', ['We looked but, we found nothing.', 'We looked we found nothing.', 'We looked, but we found nothing.'], 2, 'A comma, then but: <b>We looked, but we found nothing.</b>'),
+    P(BJ, '<b>We looked. The box was empty.</b>', ['We looked but, the box was empty.', 'We looked the box was empty.', 'We looked, but the box was empty.'], 2, 'A comma, then but: <b>We looked, but the box was empty.</b>'),
     P(SH, '<b>Nosson ran. Nosson jumped.</b>', SO, 0, 'Nosson did both: <b>the same doer</b>.'),
     P(SH, '<b>Yehuda sat. Binyamin sat.</b>', SO, 1, 'Both sat: <b>the same action</b>.'),
     P(SH, '<b>The wind blew. The boys ate.</b>', SO, 2, 'Not the same doer, not the same action: <b>two different ideas</b>.'),

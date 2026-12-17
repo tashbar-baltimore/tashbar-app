@@ -232,7 +232,7 @@ WSU({
 "right": 1,
 "why": "Short i, then l at the end: write <b>ll</b>. <b>will</b>.",
 "pay": "Avi used the ll rule!",
-"hint": "Short vowel, then l at the end."
+"hint": "Short vowel, then l at the end: ll."
 },
 "we3": {
 "w": "fix",

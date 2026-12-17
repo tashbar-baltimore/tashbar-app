@@ -2,6 +2,7 @@
    SOURCE: Mrs. Khaver's Grade 2 spelling book, Unit 23 (variant vowels): her word list (room flu June new glue fruit crook could full push), review words (point coin) and heart words.
    Changes from the book: her heart word "strong" follows the rules and is left out (MISTAKES 2). Builds on: Unit 15: long u with ew and ue.
    The sort is by ear (the sound in moon or the sound in book), so no letters are hidden: oo and u are in both piles, and the letters do not give the pile away.
+   "room" is said two ways (with the sound in moon or in book), so it is spelled (sentence, teach, the note) but kept out of every sort, tap and rhyme by ear (review WS-G2-C, MISTAKES 72).
    Engine: ws-unit.js. Code: WS.G2.U23. */
 WSU({
 "id": "g2-ws23",
@@ -12,7 +13,6 @@ WSU({
 "bin": "the sound in moon",
 "tap": "the sound in moon",
 "words": [
-"room",
 "flu",
 "June",
 "new",
@@ -61,17 +61,6 @@ WSU({
 ],
 [
 "full",
-"push"
-]
-],
-[
-"boom",
-[
-"room"
-],
-[
-"June",
-"crook",
 "push"
 ]
 ],
