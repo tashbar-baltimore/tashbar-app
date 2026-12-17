@@ -1,6 +1,6 @@
 /* v2/app/grammar/g2-23.js: Grammar Level 2, Lesson 23: I and me (GRAM.L02.22).
    SOURCE: skill and order from her grammar books (Grade 2 map row 22). Our own sentences (her rule).
-   The rule taught: I does the action. Me comes after the action (helps me, looks at me).
+   The rule taught: I is for the one who does it. Me comes after the action (helps me, looks at me).
    The test: take away the other name and listen (Abba and I made: I made; at Abba and me: at me).
    Checked against breaking words: "It is I / It was me", "than I / than me", "Me too" are never used;
    the polite order (Abba and I, not I and Abba) is NOT taught as a rule and "I and Abba" is never a wrong choice,
@@ -23,17 +23,17 @@ GRU({
   photos: [['/pics/g1-cake-p1.webp', 'Shmuli and Abba pour flour and eggs into a bowl'], ['/pics/g1-cake-p4.webp', 'Hop leaps toward the cake'], ['/pics/g1-cake-p8.webp', 'Zeidy, Shmuli and Abba laugh over the flat cake']],
   hook: { label: 'In the bakery', title: 'I, or me?',
     pic: '/pics/g1-cake-p1.webp', alt: 'Shmuli and Abba pour flour and eggs into a big mixing bowl in the bakery, with Hop peeking out of a flour sack',
-    pair: [{ text: '<b>I</b> bake a cake.' }, { text: 'Abba helps <b>me</b>.' }], point: 'I does the action. Me comes after the action.',
+    pair: [{ text: '<b>I</b> bake a cake.' }, { text: 'Abba helps <b>me</b>.' }], point: 'Use I for the one who does it. Use me after the action.',
     lines: ['<b>I bake a cake.</b>', '<b>Abba helps me.</b>', 'Today: I and me.'] },
-  hookb: P(RIGHT, '', ['Me bake a cake.', 'I bake a cake.', 'I bakes a cake.'], 1, '<b>I</b> does the action: I bake.', { pay: 'I bake!' }),
+  hookb: P(RIGHT, '', ['Me bake a cake.', 'I bake a cake.', 'I bakes a cake.'], 1, '<b>I</b> is for the one who does it: I bake.', { pay: 'I bake!' }),
   warm: [
     So('He, it or they? Sort.', ['he', 'it', 'they'], [['Abba', 0], ['the oven', 1], ['the eggs', 2], ['Zeidy', 0]], 'One man: <b>he</b>. One thing: <b>it</b>. More than one: <b>they</b>.'),
     F('Tap every pronoun.', ['I', 'cake', 'we', 'oven', 'they', 'Hop'], ['I', 'we', 'they'], 'Pronouns: <b>I, we, they</b>.')
   ],
   teach: [
-    { label: 'I', title: '<em>I</em> does the action.', text: 'I stir the batter.',
+    { label: 'I', title: '<em>I</em>: the one who does it.', text: 'I stir the batter.',
       steps: [['Who stirs? <b>I</b> do.', [0], 'hA'], ['The action: <b>stir</b>.', [1], 'hD']],
-      end: 'Use I for the one who does the action.' },
+      end: 'Use I for the one who does it.' },
     { label: 'me', title: '<em>Me</em> comes after the action.', text: 'Abba helps me.',
       steps: [['The action: <b>helps</b>.', [1], 'hA'], ['Who gets the help? <b>Me</b>.', [2], 'hD']],
       end: 'Me comes after the action: helps me, looks at me.' },
@@ -45,7 +45,7 @@ GRU({
       end: 'After the action: Abba and me.' }
   ],
   we: [
-    So('I or me? Sort.', IM, [['___ stir the batter.', 0], ['Abba helps ___.', 1], ['Hop looks at ___.', 1], ['Abba and ___ bake.', 0]], 'I does the action. Me comes after it.', { hint: 'Who does the action?' }),
+    So('I or me? Sort.', IM, [['___ stir the batter.', 0], ['Abba helps ___.', 1], ['Hop looks at ___.', 1], ['Abba and ___ bake.', 0]], 'I is for the one who does it. Me comes after the action.', { hint: 'Who does the action?' }),
     P(RIGHT, '', ['Abba and me made a cake.', 'Me and Abba made a cake.', 'Abba and I made a cake.'], 2, 'Take away Abba: <b>I made</b> a cake.', { hint: 'Take away Abba. Then listen.' }),
     B('Abba gave me a spoon.', 'Build it. Pick I or me.', 'After the action: <b>me</b>.', ['I'], { show: S('Abba gave ___ a spoon.'), hint: 'Abba gave it to who?' }),
     W('Who\'s right?', 'Hop jumped at ___.', ['Avi', 'Hop jumped at I.'], ['Chaim', 'Hop jumped at me.'], 1, 'After the action: <b>me</b>.', { c: ['Dovid', 'Hop jumped at Shmuli and I.'], hint: 'Take away the other name.', pay: 'Chaim got it!' })
@@ -53,11 +53,11 @@ GRU({
   levels: ['Level 1: I or me?', 'Level 2: take away the other name', 'Level 3: build it right'],
   L1: [
     F('Tap every one that is right.', ['I stir', 'Me stir', 'Abba helps me', 'Abba helps I', 'Hop sees me', 'Hop sees I'], ['I stir', 'Abba helps me', 'Hop sees me'], 'I stir. Abba helps <b>me</b>. Hop sees <b>me</b>.'),
-    P(RIGHT, '', ['I put the cake on the table.', 'Me put the cake on the table.', 'Me puts the cake on the table.'], 0, '<b>I</b> does the action: I put.'),
+    P(RIGHT, '', ['I put the cake on the table.', 'Me put the cake on the table.', 'Me puts the cake on the table.'], 0, '<b>I</b> is for the one who does it: I put.'),
     So('I or me? Sort.', IM, [['Abba smiles at ___.', 1], ['___ mix the eggs.', 0], ['___ see the oven.', 0], ['Zeidy hugs ___.', 1]], 'I: <b>I mix, I see</b>. Me: <b>smiles at me, hugs me</b>.'),
     P(RIGHT, '', ['Hop looked at I.', 'Hop looked at me.', 'Hop looked at my.'], 1, 'After the action: <b>me</b>.'),
     F('Tap every one that is right.', ['I laugh', 'Me laugh', 'Zeidy hugs me', 'Zeidy hugs I', 'I see Hop', 'Me see Hop'], ['I laugh', 'Zeidy hugs me', 'I see Hop'], '<b>I</b> laugh. Zeidy hugs <b>me</b>. <b>I</b> see Hop.'),
-    T('Abba and I bake. Hop looks at me.', ['I', 'me'], 'Tap every pronoun.', '<b>I</b> does the action. <b>Me</b> comes after it.')
+    T('Abba and I bake. Hop looks at me.', ['I', 'me'], 'Tap every pronoun.', '<b>I</b> is for the one who does it. <b>Me</b> comes after the action.')
   ],
   L2: [
     P(RIGHT, '', ['Me and Abba bake.', 'Abba and I bake.', 'Abba and me bake.'], 1, 'Take away Abba: <b>I</b> bake.'),
@@ -73,7 +73,7 @@ GRU({
     B('Zeidy gave me a big hug.', 'Build it. Pick I or me.', 'After the action: <b>me</b>.', ['I'], { show: S('Zeidy gave ___ a big hug.') }),
     B('Eli and I ate the cake.', 'Build it. Pick I or me.', 'Take away Eli: <b>I</b> ate.', ['me'], { show: S('Eli and ___ ate the cake.') }),
     B('Abba looked at Eli and me.', 'Build it. Pick I or me.', 'Take away Eli: at <b>me</b>.', ['I'], { show: S('Abba looked at Eli and ___.') }),
-    B('I see Zeidy at the door.', 'Build it. Pick I or me.', '<b>I</b> does the action: I see.', ['Me'], { show: S('___ see Zeidy at the door.') })
+    B('I see Zeidy at the door.', 'Build it. Pick I or me.', '<b>I</b> is for the one who does it: I see.', ['Me'], { show: S('___ see Zeidy at the door.') })
   ],
   big: { label: 'Fix Shmuli\'s cake note', pic: '/pics/g1-cake-p6.webp', alt: 'Shmuli throws up his arms at the flat cake while Abba laughs behind his hand and Hop peeks out from under the tablecloth',
     lines: ['<b>Shmuli\'s cake note:</b>', 'Abba and me made a cake. Hop jumped at Abba and I. Me and Abba looked at the flat cake.'],
@@ -95,16 +95,16 @@ GRU({
     P('Which verb fits?', 'Yesterday Abba ___ a cake.', ['maked', 'made', 'makes'], 1, 'Make changes to <b>made</b>.')
   ],
   check: [
-    P(RIGHT, '', ['Me mix the eggs.', 'I mixes the eggs.', 'I mix the eggs.'], 2, '<b>I</b> does the action: I mix.'),
+    P(RIGHT, '', ['Me mix the eggs.', 'I mixes the eggs.', 'I mix the eggs.'], 2, '<b>I</b> is for the one who does it: I mix.'),
     F('Tap every one that is right.', ['Abba helps me', 'Abba helps I', 'I stir', 'Me stir', 'Zeidy sees me', 'Zeidy sees I'], ['Abba helps me', 'I stir', 'Zeidy sees me'], 'I stir. Abba helps <b>me</b>. Zeidy sees <b>me</b>.'),
     B('Abba and I mixed the eggs.', 'Build it. Pick I or me.', 'Take away Abba: <b>I</b> mixed.', ['me'], { show: S('Abba and ___ mixed the eggs.') }),
-    So('I or me? Sort.', IM, [['Abba waves at ___.', 1], ['___ eat the cake.', 0], ['Eli and ___ stir.', 0], ['Zeidy hugs Eli and ___.', 1]], 'I does the action. Me comes after it.'),
+    So('I or me? Sort.', IM, [['Abba waves at ___.', 1], ['___ eat the cake.', 0], ['Eli and ___ stir.', 0], ['Zeidy hugs Eli and ___.', 1]], 'I is for the one who does it. Me comes after the action.'),
     W('Who\'s right?', '___ ate the flat cake.', ['Avi', 'Me and Eli ate the flat cake.'], ['Chaim', 'Eli and I ate the flat cake.'], 1, 'Take away Eli: <b>I</b> ate.', { c: ['Dovid', 'Eli and me ate the flat cake.'] }),
     P(RIGHT, '', ['Zeidy smiled at Eli and me.', 'Zeidy smiled at Eli and I.', 'Zeidy smiled at I and Eli.'], 0, 'Take away Eli: smiled at <b>me</b>.'),
     F('Tap every one that fits.', ['Eli and I', 'Eli and me', 'Abba and I', 'Me and Abba', 'Abba and me', 'Me and Eli'], ['Eli and I', 'Abba and I'], 'They do the action: <b>Eli and I, Abba and I</b>.', { show: S('___ ran to the oven.') }),
     B('Hop looked at Eli and me.', 'Build it. Pick I or me.', 'Take away Eli: at <b>me</b>.', ['I'], { show: S('Hop looked at Eli and ___.') }),
-    P(RIGHT, '', ['Me see the flat cake.', 'I see the flat cake.', 'I sees the flat cake.'], 1, '<b>I</b> does the action: I see.'),
-    T('Eli and I laugh. Zeidy smiles at me.', ['I', 'me'], 'Tap every pronoun.', '<b>I</b> does the action. <b>Me</b> comes after it.'),
+    P(RIGHT, '', ['Me see the flat cake.', 'I see the flat cake.', 'I sees the flat cake.'], 1, '<b>I</b> is for the one who does it: I see.'),
+    T('Eli and I laugh. Zeidy smiles at me.', ['I', 'me'], 'Tap every pronoun.', '<b>I</b> is for the one who does it. <b>Me</b> comes after the action.'),
     P(RIGHT, '', ['Abba gave Eli and I a spoon.', 'Abba gave I a spoon.', 'Abba gave Eli and me a spoon.'], 2, 'Take away Eli: gave <b>me</b> a spoon.'),
     W('Who\'s right?', 'Zeidy came to see ___.', ['Naftali', 'Zeidy came to see Abba and I.'], ['Avi', 'Zeidy came to see Abba and me.'], 1, 'Take away Abba: to see <b>me</b>.', { c: ['Dovid', 'Zeidy came to see I.'] })
   ],

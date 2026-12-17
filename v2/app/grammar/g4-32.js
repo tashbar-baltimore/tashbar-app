@@ -83,7 +83,7 @@ GRU({
       B('Yehuda didn\'t see anything.', 'Fix line 1. Use one no-word.', 'Didn\'t is the no-word: <b>anything</b>.', ['nothing'], { from: 'Yehuda didn\'t see nothing.', to: '*', alt: ['Yehuda didn\'t see.'] }),
       B('We can\'t find it anywhere.', 'Fix line 3. Use one no-word.', 'Can\'t is the no-word: <b>anywhere</b>.', ['nowhere'], { from: 'We can\'t find it nowhere.', to: '*', alt: ['We can\'t find it.'] }),
       B('Nobody saw the esrog.', 'Add a line. Start with nobody.', 'One no-word: <b>Nobody saw the esrog.</b>', ['didn\'t'], { to: '*', show: S('___ saw the esrog. (no one at all)') }),
-      B('We never gave up.', 'Add a line. Use never.', 'One no-word: <b>never</b>.', ['nothing'], { to: '*', show: S('We ___ gave up. (not ever)') })
+      B('We never gave up.', 'Add a line. Use never.', 'One no-word: <b>never</b>.', ['ever'], { to: '*', show: S('We ___ gave up. (not ever)') })
     ] },
   oops: { who: 'Avrumi', say: 'Avrumi wrote this. What went wrong?', wrote: 'Avrumi wrote: <b>We didn\'t find nothing.</b>',
     opts: ['Two no-words. Use anything.', 'Use nobody, not nothing.', 'Nothing is wrong with it.'], right: 0,

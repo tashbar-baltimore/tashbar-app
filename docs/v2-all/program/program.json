@@ -109,42 +109,42 @@
       "lesson": "/g1-words/ws11.html",
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
       "code": "WS.G1.U11",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Long e (e, ee, ea)",
       "lesson": "/g1-words/ws12.html",
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
       "code": "WS.G1.U12",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Long o (o, oa, ow)",
       "lesson": "/g1-words/ws13.html",
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
       "code": "WS.G1.U13",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Long i (i, y, igh)",
       "lesson": "/g1-words/ws14.html",
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
       "code": "WS.G1.U14",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "r-controlled vowels",
       "lesson": "/g1-words/ws15.html",
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
       "code": "WS.G1.U15",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      },
      {
       "skill": "Diphthongs ou, ow, oi, oy",
       "lesson": "/g1-words/ws16.html",
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
       "code": "WS.G1.U16",
-      "game": "Snowline (level to come)"
+      "game": "Snowline"
      }
     ],
     "2": [
@@ -280,70 +280,80 @@
       "lesson": "/g2-words/ws16.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U16",
-      "ladder": "READ.PHON.L03.03"
+      "ladder": "READ.PHON.L03.03",
+      "game": "Snowline"
      },
      {
       "skill": "r-controlled er, ir, ur, or",
       "lesson": "/g2-words/ws17.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U17",
-      "ladder": "READ.PHON.L03.02"
+      "ladder": "READ.PHON.L03.02",
+      "game": "Snowline"
      },
      {
       "skill": "or, ore, oar, ar",
       "lesson": "/g2-words/ws18.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U18",
-      "ladder": "READ.PHON.L03.02"
+      "ladder": "READ.PHON.L03.02",
+      "game": "Snowline"
      },
      {
       "skill": "eer, ere, ear",
       "lesson": "/g2-words/ws19.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U19",
-      "ladder": "READ.PHON.L03.02"
+      "ladder": "READ.PHON.L03.02",
+      "game": "Snowline"
      },
      {
       "skill": "are, air, ear, ere",
       "lesson": "/g2-words/ws20.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U20",
-      "ladder": "READ.PHON.L03.02"
+      "ladder": "READ.PHON.L03.02",
+      "game": "Snowline"
      },
      {
       "skill": "ou, ow",
       "lesson": "/g2-words/ws21.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U21",
-      "ladder": "READ.LV.L03.01"
+      "ladder": "READ.LV.L03.01",
+      "game": "Snowline"
      },
      {
       "skill": "oy, oi",
       "lesson": "/g2-words/ws22.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U22",
-      "ladder": "READ.LV.L03.01"
+      "ladder": "READ.LV.L03.01",
+      "game": "Snowline"
      },
      {
       "skill": "variant vowels (oo, ew, ue, ui)",
       "lesson": "/g2-words/ws23.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U23",
-      "ladder": "READ.LV.L03.01"
+      "ladder": "READ.LV.L03.01",
+      "game": "Snowline"
      },
      {
       "skill": "a, aw, au, augh, al, ough",
       "lesson": "/g2-words/ws24.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U24",
-      "ladder": "READ.LV.L03.01"
+      "ladder": "READ.LV.L03.01",
+      "game": "Snowline"
      },
      {
       "skill": "ea, ou, y as short vowels",
       "lesson": "/g2-words/ws25.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U25",
-      "ladder": "READ.PHON.L03.03"
+      "ladder": "READ.PHON.L03.03",
+      "game": "Snowline"
      },
      {
       "skill": "closed and open syllables",
@@ -732,56 +742,56 @@
       "lesson": "/g5-words/ws21.html",
       "source": "Mrs. Khaver Words Book 5, Unit 21",
       "code": "WS.G5.U21",
-      "game": "Snowline (level to add)"
+      "game": "Snowline"
      },
      {
       "skill": "Homophones",
       "lesson": "/g5-words/ws22.html",
       "source": "Mrs. Khaver Words Book 5, Unit 22",
       "code": "WS.G5.U22",
-      "game": "Snowline (level to add)"
+      "game": "Snowline"
      },
      {
       "skill": "Prefixes",
       "lesson": "/g5-words/ws23.html",
       "source": "Mrs. Khaver Words Book 5, Unit 23",
       "code": "WS.G5.U23",
-      "game": "Snowline (level to add)"
+      "game": "Snowline"
      },
      {
       "skill": "Suffixes -less and -ness",
       "lesson": "/g5-words/ws24.html",
       "source": "Mrs. Khaver Words Book 5, Unit 24",
       "code": "WS.G5.U24",
-      "game": "Snowline (level to add)"
+      "game": "Snowline"
      },
      {
       "skill": "Suffix -ion",
       "lesson": "/g5-words/ws25.html",
       "source": "Mrs. Khaver Words Book 5, Unit 25",
       "code": "WS.G5.U25",
-      "game": "Snowline (level to add)"
+      "game": "Snowline"
      },
      {
       "skill": "Words with Latin Roots",
       "lesson": "/g5-words/ws26.html",
       "source": "Mrs. Khaver Words Book 5, Unit 26",
       "code": "WS.G5.U26",
-      "game": "Snowline (level to add)"
+      "game": "Snowline"
      },
      {
       "skill": "Number Prefixes uni-, bi-, tri-, cent-",
       "lesson": "/g5-words/ws27.html",
       "source": "Mrs. Khaver Words Book 5, Unit 27",
       "code": "WS.G5.U27",
-      "game": "Snowline (level to add)"
+      "game": "Snowline"
      },
      {
       "skill": "Suffixes -ible and -able",
       "lesson": "/g5-words/ws28.html",
       "source": "Mrs. Khaver Words Book 5, Unit 28",
       "code": "WS.G5.U28",
-      "game": "Snowline (level to add)"
+      "game": "Snowline"
      }
     ],
     "6": [
