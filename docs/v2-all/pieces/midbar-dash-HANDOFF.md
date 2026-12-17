@@ -16,8 +16,10 @@ Work list: GDIR's review `docs/v2-all/reviews/midbar-dash-great.md` (scores 4 3 
 
 ## Next (exact)
 5c. Stand-ins left (search the library; else one kit order, model `docs/art-orders/GAME-E5-3.md`): the bridge's lantern posts (scene.js ~372, instanced cylinders + glowing boxes; the library has a lantern post in dash-props-bridge), the cave mouth and the rolling boulder of the boulder moment (moments.js ~37, lumpy), the Great Gate pieces drawn as boxes when no gate picture (moments.js ~68-76, 145-147), code rockMat rocks elsewhere in moments.
-6. **Feel (change 5):** doors at least 60 px wide on a phone before he must choose (the zoom from 2026-12-16 gives ~90 px; measure).
-Then ask GDIR to re-score (line in the review queue in LANES.md).
+8. **Feel (GDIR change 5, 2026-12-17):** measured at 390 (MD3.doorPx): before, doors were 15-33 px until 1.8 s before the wall; now the phone close-in starts earlier (play.js zk: from 4.0 s to 3.0 s of travel), doors 92-115 px from about 2.3 s before. 1366 unchanged (52-100 px in the last 1.5 s).
+9. **Review asked 2026-12-17:** DASH-GDIR-1 in the LANES.md review queue. Self-score: 4 4 4 4 4 4 4 4 4 4 (feel not measured on a Chromebook).
+
+While DASH-GDIR-1 waits (review gate: no new game step): the stand-ins in 5c that the library can cover (bridge lantern posts from dash-props-bridge), then review the oldest batch I did not build, then bring in pictures that came back.
 
 ## Stand-ins (RULES 17: code-drawn, to be replaced)
 | What | Where in code | Picture to use |
