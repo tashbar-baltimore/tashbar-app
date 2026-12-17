@@ -68,13 +68,27 @@ export const AU = {
   cricket() { for (let i = 0; i < 3; i++) this.tone(4200 + Math.random() * 300, i * 0.06, 0.04, 0.012, 'sine'); },
   /* a recorded clip (the rebbe's voice), if it is here */
   clip(name) { const b = this.BUF[name]; if (!b || !this.ctx || this.muted) return false; try { const s = this.ctx.createBufferSource(); s.buffer = b; s.connect(this.master); s.start(); return true; } catch (e) { return false; } },
-  decode(name, buf) { this.init(); if (!this.ctx) return; try { const p = this.ctx.decodeAudioData(buf, (b) => { this.BUF[name] = b; }, () => {}); if (p && p.catch) p.catch(() => {}); } catch (e) { /* missing */ } },
+  decode(name, buf) { this.init(); if (!this.ctx) return; try { const p = this.ctx.decodeAudioData(buf, (b) => { this.BUF[name] = b; if (this.on && !this.recSrc && name === this.REC[this.calm ? 'calm' : this.wid] && this.recStart(this.calm ? 'calm' : this.wid) && this.timer) { clearInterval(this.timer); this.timer = null; } }, () => {}); if (p && p.catch) p.catch(() => {}); } catch (e) { /* missing */ } },
   /* MUSIC: each world its own tune (pad, bass, soft drum, melody); the Gold Rush and the Great Gate lift the key and the beat */
   TUNES: { W1: { base: 130.8, beat: 0.42, sc: [0, 2, 4, 7, 9, 12, 9, 7], ch: [0, 0, 5, 7] }, W2: { base: 146.8, beat: 0.38, sc: [0, 3, 5, 7, 10, 12, 10, 7], ch: [0, 0, 5, 3] },
     W3: { base: 123.5, beat: 0.4, sc: [0, 2, 5, 7, 9, 12, 9, 5], ch: [0, 5, 7, 5] }, W4: { base: 138.6, beat: 0.4, sc: [0, 2, 3, 7, 8, 12, 8, 7], ch: [0, 0, 8, 7] },
     W5: { base: 155.6, beat: 0.44, sc: [0, 2, 4, 7, 11, 12, 11, 7], ch: [0, 5, 0, 7] }, W6: { base: 116.5, beat: 0.48, sc: [0, 2, 4, 7, 9, 12, 14, 12], ch: [0, 9, 5, 7] } },
-  play(wid, calm) { this.init(); this.wid = wid || 'W1'; this.calm = !!calm; if (!this.ctx || this.on) return; this.on = true; this.step = 0; this.next = this.ctx.currentTime + 0.1; this.timer = setInterval(() => this.sched(), 120); },
-  stop() { this.on = false; if (this.timer) { clearInterval(this.timer); this.timer = null; } },
+  /* RECORDED MUSIC (GDIR 2026-12-17, RULES 16 sound): each world plays a real recorded loop from the shared library (art/sounds), the Great Gate
+     its own driving loop; the tune made in code above plays only while a recording has not arrived. Door and finale sounds are recordings too. */
+  REC: { W1: 'game-music-city', W2: 'mus-rock-board', W3: 'game-music-play', W4: 'mus-gameshow-board', W5: 'game-music-city', W6: 'game-music-kingdom', boss: 'game-music-boss', calm: 'game-music-kingdom' },
+  SFX: ['sfx-whoosh-2', 'sfx-thunk', 'game-jingle-start', 'game-jingle-chapter', 'game-sfx-sparkle'],
+  want() { const o = this.SFX.slice(); Object.keys(this.REC).forEach((k) => { if (o.indexOf(this.REC[k]) < 0) o.push(this.REC[k]); }); return o; },
+  sfx(name, vol) { const b = this.BUF[name]; if (!b || !this.ctx || this.muted) return false; try { const s = this.ctx.createBufferSource(), g = this.ctx.createGain(); g.gain.value = vol || 0.6; s.buffer = b; s.connect(g); g.connect(this.fx); s.start(); return true; } catch (e) { return false; } },
+  recStart(key) { const name = this.REC[key], b = this.BUF[name]; if (!b || !this.ctx) return false; if (this.recName === name && this.recSrc) return true; this.recStop(0.6);
+    try { const c = this.ctx, s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.loop = true; g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(key === 'calm' ? 0.22 : 0.3, c.currentTime + 1.2);
+      s.connect(g); g.connect(this.master); s.start(); this.recSrc = s; this.recG = g; this.recName = name; return true; } catch (e) { return false; } },
+  recStop(fade) { const s = this.recSrc, g = this.recG; this.recSrc = null; this.recName = null; if (!s || !this.ctx) return; const t = this.ctx.currentTime, f = fade || 0.4;
+    try { g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + f); s.stop(t + f + 0.05); } catch (e) { /* fine */ } },
+  /* the boss loop for the Great Gate; back to the world's loop after */
+  boss(on) { if (!this.on) return; if (!this.recStart(on ? 'boss' : this.calm ? 'calm' : this.wid)) return; if (this.timer) { clearInterval(this.timer); this.timer = null; } },
+  play(wid, calm) { this.init(); this.wid = wid || 'W1'; this.calm = !!calm; if (!this.ctx || this.on) return; this.on = true;
+    if (this.recStart(calm ? 'calm' : this.wid)) return; this.step = 0; this.next = this.ctx.currentTime + 0.1; this.timer = setInterval(() => this.sched(), 120); },
+  stop() { this.on = false; this.recStop(0.8); if (this.timer) { clearInterval(this.timer); this.timer = null; } },
   sched() { const c = this.ctx; if (!c) return; const T = this.TUNES[this.wid] || this.TUNES.W1, calm = this.calm, gold = this.gold, beat = (calm ? 0.62 : T.beat) * (gold ? 0.86 : 1), up = gold ? 2 : 0, m = this.music;
     while (this.next < c.currentTime + 0.3) { const k = this.step % 32, root = T.ch[Math.floor(k / 8) % 4] + up, at = this.next - c.currentTime, r = Math.pow(2, root / 12);
       if (k % 8 === 0) [0, 4, 7].forEach((st) => this.tone(T.base * Math.pow(2, (root + st) / 12), at, beat * 7.5, 0.15, 'sine', m));

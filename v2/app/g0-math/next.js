@@ -22,7 +22,8 @@
   /* which comes right before / right after? the right one, the other way, and two steps on one side or the other
      (so the right one is the middle half the time and the end half the time: MISTAKES 3e) */
   var pick = function (n, j) { var x = Math.random() < 0.5 ? n + 2 * j : n - 2 * j; if (x > 20) x = 2 * n - x;   /* never past the 20 stones (fix4-a-3g note) */
-    var opts = [n + j, n - j, x].map(String);
+    var o = n - j > 20 ? n + 3 * j : n - j;   /* never a number past the 20 stones as the other-way choice (fix4-a-3g note: 21 for 'right before 20') */
+    var opts = [n + j, o, x].map(String);
     return G4.shuf({ kind: 'pick', say: 'Which comes right ' + (j > 0 ? 'after ' : 'before ') + n + '?', show: BG(String(n)), opts: opts, right: 0, n: opts[0], short: (j > 0 ? 'which after ' : 'which before ') + n, why: j > 0 ? whyA(n) : whyB(n) }); };
   /* count on: tap the next 3 */
   var on3 = function (n) { return { kind: 'hchart', mode: 'seq', max: 20, shown: [n], j: 1, need: 3, n: n + 3, line: 'Tap the next 3.', say: 'Start at ' + n + '. Tap the next 3 numbers.', short: 'next 3 from ' + n, why: n + ', <b>' + (n + 1) + ', ' + (n + 2) + ', ' + (n + 3) + '</b>.' }; };
