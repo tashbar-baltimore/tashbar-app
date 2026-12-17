@@ -57,6 +57,7 @@ module.exports = async function (browser) {
         if (m) { await pg.waitForSelector('#gotit', { timeout: 30000 });
           const load = /build|place|join|jump|part|hop/.test(s.cur.op), txt = (await pg.textContent('#why')).replace('Got it', '').trim();
           if (load) { await pg.waitForTimeout(3500); const fx = await pg.evaluate(() => window.__yard.W.missFx());
+            if (fx.ghosts && !fx.marks) out.fails.push('Yard ' + tag + ': missing pieces (' + s.cur.lv + ') have no bright +n marker over them (YARD-R15)');
             if (!(fx.ghosts + fx.extras)) out.fails.push('Yard ' + tag + ': a wrong load (' + s.cur.lv + ') shows no ghost and no extra piece');
             else if (fx.fallen < fx.extras) out.fails.push('Yard ' + tag + ': extra pieces did not fall off (' + fx.fallen + ' of ' + fx.extras + ')');
           }
