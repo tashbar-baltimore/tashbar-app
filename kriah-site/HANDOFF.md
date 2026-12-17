@@ -1187,6 +1187,11 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   anywhere, so days, which is true) and "At home: <his top gap>. What to look for: <cue> <its 2 minutes>". summaryOf week/home (app.js,
   smallest); play-local checks it. HOS QUESTION (only if he wants minutes, not days): none asked; days chosen because they are true today.
   FOR SPINE: brain.js tonight for the race says "One-minute race (the button on the first page)": the race is in the Garden now.
+- 00:50 play-cloud (emulators) on the head with the start step: all 29 pass. **How, when www.gstatic.com is blocked** (it is in these
+  sessions; the site loads Firebase from there): `npm install firebase-tools@13 @firebase/rules-unit-testing firebase@10.14.1` in a scratch
+  folder, copy play-cloud.js to a scratch name in tests/, and after its `fonts` route add
+  `await p.route(/www\.gstatic\.com\/firebasejs\//, r=>r.fulfill({path:'<scratch>/node_modules/firebase/'+r.request().url().split('/').pop(), contentType:'text/javascript'}));`
+  then run it as SHIP's notes say; delete the copy after. (The 404s it prints are art this test server does not serve.)
 - NEXT (ROOMS-WORLD): tonight's goal 1 again on a signed-in copy once #1513's test database is up (the account step, then the same path);
   then goal 3, the grown-up screens (parent page, rebbe's group lesson and code, principal) at 390 and 1366. The door leaves when they come.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
