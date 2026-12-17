@@ -16,6 +16,8 @@ esbuild.buildSync({ entryPoints: [path.join(HERE, 'src', 'main.js')], bundle: tr
   outfile: path.join(OUT, 'game.js'), banner: { js: '/* Midbar Dash (2.0), built by v2/games-src/midbar-dash/build.js (do not edit here). Includes three.js ' + three + ' (MIT, vendor/three-LICENSE.txt). */' } });
 ['data.js', 'learn.js'].forEach((f) => fs.copyFileSync(path.join(HERE, 'engine', f), path.join(OUT, f)));
 ['frank-ruhl-libre-hebrew-700.woff2', 'frank-ruhl-libre-OFL.txt'].forEach((f) => fs.copyFileSync(path.join(HERE, 'engine', 'vendor', f), path.join(OUT, 'vendor', f)));
+/* Andika, the round a and g (RULES 13), from the shared stage's fonts */
+['andika-latin-400-normal.woff2', 'andika-latin-700-normal.woff2', 'ANDIKA-OFL.txt'].forEach((f) => fs.copyFileSync(path.join(ROOT, 'v2', 'app', 'lib', 'fonts', f), path.join(OUT, 'vendor', f)));
 fs.writeFileSync(path.join(OUT, 'vendor', 'three-LICENSE.txt'), 'three.js ' + three + ' (https://threejs.org), bundled inside game.js.\n\n' + fs.readFileSync(path.join(HERE, 'node_modules', 'three', 'LICENSE'), 'utf8'));
 /* the button kit, from the one kit (src/UiKit.html), so the game's buttons are the app's buttons */
 const t = fs.readFileSync(path.join(ROOT, 'src', 'UiKit.html'), 'utf8'), css = (/<style[^>]*>([\s\S]*?)<\/style>/.exec(t) || [])[1], js = (/<script>([\s\S]*?)<\/script>/.exec(t) || [])[1];

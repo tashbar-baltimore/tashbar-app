@@ -251,7 +251,7 @@ WSU({
 "who": "Avi",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park with a big tree and a bench",
-"text": "Zaidy and I dug in the soyl. I found an old coyn! Zaidy said, \"What joi!\" Then he let me hold the rake. My hands got moyst and black. A bug made a big noyse, and I let out a shout. At the end, Zaidy gave me a toi rake to keep.",
+"text": "Zeidy and I dug in the soyl. I found an old coyn! Zeidy said, \"What joi!\" Then he let me hold the rake. My hands got moyst and black. A bug made a big noyse, and I let out a shout. At the end, Zeidy gave me a toi rake to keep.",
 "fix": [
 [
 "soyl",

@@ -8,8 +8,10 @@
      Runs inside the app's sealed frame (sandbox: scripts only). Loads nothing from outside: three.js (MIT) is inside game.js, Frank Ruhl Libre (OFL) is in vendor/, both with their licences.
      data.js and learn.js are exact copies of web/games/midbar-dash/ (the same learning engine). __V__ becomes the version at site build time. -->
 <style>
+@font-face{font-family:'Andika';src:url(vendor/andika-latin-400-normal.woff2?v=__V__) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'Andika';src:url(vendor/andika-latin-700-normal.woff2?v=__V__) format('woff2');font-weight:700 900;font-display:block}
 @font-face{font-family:'MD3Heb';src:url(vendor/frank-ruhl-libre-hebrew-700.woff2?v=__V__) format('woff2');font-weight:700;font-display:block;unicode-range:U+0590-05FF,U+FB1D-FB4F}
-html,body{margin:0;height:100%;overflow:hidden;background:#F2B978;font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif;color:#1E1B4B;-webkit-user-select:none;user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#F2B978;font-family:'Andika',system-ui,'Segoe UI',Roboto,Arial,sans-serif;color:#1E1B4B;-webkit-user-select:none;user-select:none;touch-action:none}
 #stage{position:fixed;inset:0}#stage canvas{display:block;width:100%;height:100%}
 #ui{position:fixed;inset:0;pointer-events:none}#ui>*{pointer-events:auto}#ui>#hud,#ui>#find,#ui>#tip,#ui>#praise,#ui>.m3-pop,#ui>.m3-banner,#ui>.m3-fly,#ui>#built{pointer-events:none}
 .he{font-family:'MD3Heb','Frank Ruhl Libre','Noto Serif Hebrew',serif;font-weight:700;direction:rtl;unicode-bidi:isolate}

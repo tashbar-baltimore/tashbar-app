@@ -1,6 +1,6 @@
 /* v2/app/g2-math/pv4.js: Grade 2 Math, Place Value, Lesson 4 (from 1.0 MATH.PV.L03.04, the boy's fourth place-value lesson).
    I can find 10 more, 10 less, 100 more and 100 less, even across a hundred. Builds on Lessons 1-3 and Grade 1 "ten more".
-   Story: the phone keeps ringing: "10 more, please!" Zaidy changes the order by a tray or a box. Same order of parts as Lesson 1. */
+   Story: the phone keeps ringing: "10 more, please!" Zeidy changes the order by a tray or a box. Same order of parts as Lesson 1. */
 (function () {
   var R = PV.rnd, P = PV.pick, H = PV.hto;
   var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', avi: '/pics/core-f-cast-avi.webp', chaim: '/pics/core-f-cast-chaim.webp', naftali: '/pics/core-f-cast-naftali.webp' };
@@ -32,8 +32,8 @@
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'The phone rings', run: function (sc) {
     PV.show(sc, STAGE.say('Ring, ring! <em>10 more</em>, please!') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Dovid and Zaidy take a tray out of the oven"><div class="side">' +
-      '<p>Zaidy packed <b>347</b> for a bris.</p><p>Then the phone rings. "10 more, please!"</p><p>Can you change it fast?</p></div></div>');
+      '<div class="scene"><img src="' + PIC.scene + '" alt="Dovid and Zeidy take a tray out of the oven"><div class="side">' +
+      '<p>Zeidy packed <b>347</b> for a bris.</p><p>Then the phone rings. "10 more, please!"</p><p>Can you change it fast?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hook2', sec: 'warm', label: 'The phone rings', run: function (sc) {
@@ -95,7 +95,7 @@
   var CALLS = [10, 10, -100, -10], ci = 0, cur = 285;
   S.push({ id: 'big', sec: 'build', label: 'The phone rings', run: function bigRun(sc) {
     var d = CALLS[ci], target = cur + d; window.__big = { n: target, start: H(cur) }; STAGE.item();
-    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Call ' + (ci + 1) + ' of 4: "<em>' + WORD[d] + '</em>, please!"') + '</div>' +
+    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zeidy">' + STAGE.say('Call ' + (ci + 1) + ' of 4: "<em>' + WORD[d] + '</em>, please!"') + '</div>' +
       '<p><span class="slip">The order is <b>' + cur + '</b>. Change it.</span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { trade: true, brk: true, start: H(cur), check: 'Send it' }, function (v, el) {
       var val = v[0] * 100 + v[1] * 10 + v[2];
@@ -134,7 +134,7 @@
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('I can jump by <em>10</em> and <em>100</em>!') +
-      '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zaidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
+      '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zeidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your phone orders</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
       '<div class="home"><b>At home:</b> say a number to Abba. He says 10 more. You say 100 more!</div>');

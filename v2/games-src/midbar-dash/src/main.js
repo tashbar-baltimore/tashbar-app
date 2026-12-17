@@ -133,7 +133,7 @@ async function boot() {
   try { initScene(STAGE); } catch (e) { UI.innerHTML = '<div class="m3-scr"><div class="m3-card"><p class="m3-line">This computer cannot show the 3D game.</p>' + K.main(WORDS.close || 'Close', 'data-m3="close"') + '</div></div>'; post({ t: 'fail', why: 'webgl' }); return; }
   AU.mute(!S.sound); S.rn = S.p.rn || 'ari'; R.reduce = S.reduce;
   const lid = LE.current(S.p), wid = worldOf(lid);
-  const fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 64px MD3Heb', 'בָּ'), document.fonts.ready]).catch(() => {}) : Promise.resolve();
+  const fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 64px MD3Heb', 'בָּ'), document.fonts.load('700 64px Andika', 'ag'), document.fonts.load('400 20px Andika', 'ag'), document.fonts.ready]).catch(() => {}) : Promise.resolve();
   await Promise.all([fonts, S.stand ? null : whenAll(basicPics(S.rn).concat(worldPics(wid)), 6000)]);
   await goWorld(wid); setRunner(S.rn, D); setFriends(freed());
   resize(); document.body.classList.add('ready'); requestAnimationFrame(frame); title();

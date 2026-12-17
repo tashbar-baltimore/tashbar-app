@@ -77,7 +77,7 @@
     PV.ask(sc, { kind: 'pad', n: 7, say: 'Akiva has 42. Dovi has 6. How many times as many?', show: Q('42 = ? × 6'), why: '42 ÷ 6 = <b>7</b>. 7 times as many.' }, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five kugel orders: [who bakes less, who bakes more, k, one box, find the big (1) or the small (0)] */
-  var ORD = [['The Cohens', 'The caterer', 4, 3, 1], ['Bubby', 'The shul', 6, 4, 1], ['Mrs. Katz', 'The caterer', 3, 8, 0], ['The Levys', 'The hall', 5, 6, 0], ['Zaidy', 'The yeshiva', 9, 4, 1]], oi = 0;
+  var ORD = [['The Cohens', 'The caterer', 4, 3, 1], ['Bubby', 'The shul', 6, 4, 1], ['Mrs. Katz', 'The caterer', 3, 8, 0], ['The Levys', 'The hall', 5, 6, 0], ['Zeidy', 'The yeshiva', 9, 4, 1]], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Kugel orders', run: function bigRun(sc) {
     var o = ORD[oi], nm = [o[0], o[1]]; window.__big = { ask: true }; STAGE.item();
     var it = o[4] ? I.big(o[2], o[3], nm) : I.small(o[2], o[3], nm);
