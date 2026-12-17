@@ -6,10 +6,11 @@ Preview: artifact `ed0bf4a0-faf5-4c92-b161-ec63a067e6e7` (republish after each s
 
 ## Where things stand (2026-12-17)
 Done and in the preview: staff/parent door walk-in (doors swing, steady camera), sign-in coins with clear numbers, Canteen Crew door on the boys' side, counter hands over waiting orders, Give Work/Today remember the class, faster first screen.
-Open: picture order 12 (parents walking together, parents standing, Canteen Crew icon). The HoS's picture account says all pictures came in, but nothing reached the 2.0i mailbox (the order 12 thread has no reply) and the 2.0i Drive account cannot see them. Most likely they went to the picture account's own Drive "Art Inbox" (not shared with 2.0i) or to another address.
+Pictures (HoS 2026-12-17: "look in the folder on 1489 first"): every picture the image account makes lands in the Drive folder "Tashbar Art Inbox" (id `1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W`), and issue tashbar-baltimore/tashbar-app#1489 says every 3 hours what arrived and whose it is. Look there first, then email.
+Open: picture order 12 (parents walking, parents standing, Canteen Crew icon). On 2026-12-17 it was not in the Art Inbox yet (said so on #1489). The gold-framed "C.._P.._N.." history pictures there are not ours.
 
 ## Session 1: pictures and the grown-ups' walk
-1. Get the order 12 files. Look in Gmail (`from:` the picture account, last 7 days, any subject) and Drive (`world-r-parents`, `ycb-ic-crew`). If not found, ask the HoS in ONE line to share the Art Inbox folder with the 2.0i account or forward the files.
+1. Get the order 12 files from the Art Inbox (search the folder for `world-r-parents` and `ycb-ic-crew`; read #1489). If they are still not there, re-send order 12 to the image account once, then go on with step 4 and come back to it.
 2. Check each picture against PICTURE-ORDER-12.md and the art rules (modest; husband and wife side by side, not touching; hair covered; no text). The woman is the HoS's own request: write the rule (g) exception in the catalog row. Add original + webp (≤200 KB, ≤1100 px) + catalog row (`node tools/art-catalog.js`).
 3. Parents: when `B.role==='parent'`, use the couple sheets (PWALK 8 frames, PSTAND 4 frames) instead of the single man. Staff stay the man. Crew icon: `CREW_ROOM` in `v2/app/index.html` gets `/pics/ycb-ic-crew.webp`.
 4. The walk (HoS 2026-12-17: "it's pretty cool that they walk past the main building and they walk to their building ... could be it's annoying for staff who do it many times a day"):
