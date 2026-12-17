@@ -438,7 +438,7 @@ function setup(){
     <h3>LOOK</h3>
     <div class="themes" id="thm">${THEMES.map(t => `<button class="theme-card ${t.id === pick.theme ? 'on' : ''}" data-t="${t.id}"><div class="sw">${t.sw.map(c => `<i style="background:${c}"></i>`).join('')}</div><div class="tn">${t.name}</div></button>`).join('')}</div>
     <h3>MUSIC</h3>
-    <div class="music-row" id="mus">${Object.keys(MUSIC).map(k => `<button class="chip ${k === pick.pack ? 'on' : ''}" data-m="${k}"><span class="emoji">${MUSIC[k].emoji}</span> ${MUSIC[k].name}</button>`).join('')}</div>
+    <div class="music-row" id="mus">${Object.keys(MUSIC).filter(k => !MUSIC[k].board || !window.ASSETS || window.ASSETS[SOUNDS[MUSIC[k].board]]).map(k => `<button class="chip ${k === pick.pack ? 'on' : ''}" data-m="${k}"><span class="emoji">${MUSIC[k].emoji}</span> ${MUSIC[k].name}</button>`).join('')}</div>
     <h3>SHOW SETTINGS</h3>
     <div class="set-row"><span>Thinking timer</span><div class="chips" id="tmr">${[0,20,30,45,60].map(t => `<button class="chip ${st.timer === t ? 'on' : ''}" data-t="${t}">${t ? t + ' sec' : 'Off'}</button>`).join('')}</div></div>
     <div class="set-row"><span>Hidden bonus squares</span><div class="chips" id="bon">${[0,1,2].map(n => `<button class="chip ${st.bonus === n ? 'on' : ''}" data-b="${n}">${n || 'None'}</button>`).join('')}</div></div>

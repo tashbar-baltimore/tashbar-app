@@ -878,7 +878,7 @@
        he taps one crossing to put his dot there (a new tap moves it), then Check. Right when his dot is at it.at = [x, y]. Nothing else uses this kind. */
       var M = it.max || 10, cs = 30, ox = 30, oy = 10, at = null, gx = function (x) { return ox + x * cs; }, gy = function (y) { return oy + (M - y) * cs; };
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="partbox" id="plb"></div><div class="hopbtns"><button class="trade" id="plk">Check</button></div>');
-      var drawP = function () { var h = '<svg viewBox="0 0 ' + (ox + M * cs + 16) + ' ' + (oy + M * cs + 34) + '" style="width:' + (ox + M * cs + 16) + 'px;max-width:90vw;height:auto;touch-action:manipulation" role="img" aria-label="a grid">';
+      var drawP = function () { var h = '<svg viewBox="0 0 ' + (ox + M * cs + 16) + ' ' + (oy + M * cs + 34) + '" style="width:460px;max-width:90vw;max-height:62vh;height:auto;touch-action:manipulation" role="img" aria-label="a grid">';
         for (var i = 0; i <= M; i++) { h += '<line x1="' + gx(i) + '" y1="' + gy(0) + '" x2="' + gx(i) + '" y2="' + gy(M) + '" stroke="' + (i ? '#e2d3b6' : '#3a2510') + '" stroke-width="' + (i ? 1.2 : 2.5) + '"/>' +
           '<line x1="' + gx(0) + '" y1="' + gy(i) + '" x2="' + gx(M) + '" y2="' + gy(i) + '" stroke="' + (i ? '#e2d3b6' : '#3a2510') + '" stroke-width="' + (i ? 1.2 : 2.5) + '"/>' +
           '<text x="' + gx(i) + '" y="' + (gy(0) + 22) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#2a1a08">' + i + '</text>' + (i ? '<text x="' + (ox - 10) + '" y="' + (gy(i) + 5) + '" text-anchor="end" font-size="14" font-weight="800" fill="#2a1a08">' + i + '</text>' : ''); }

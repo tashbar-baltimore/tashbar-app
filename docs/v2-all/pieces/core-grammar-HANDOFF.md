@@ -18,6 +18,8 @@
 ## Level split
 As written in `core-grammar.md` "Level split": 3L Level 2 and the maker `gr-unit.js`; 3L2 Level 3; 3L3 Level 4 then 5. Level 6: whoever finishes first writes it in the card first.
 
+- **Level 3 split (PROMPT-V6, 2026-12-17 17:50, session_01AAtYymbH9hP9MDBkmDMw4e in 3L2):** file g3-N is program.json Level 3 row N. **3L2 builds rows 26-50** (g3-26..g3-50: possessives, verbs, quotes, abbreviations, titles, contractions, complex sentences, irregular verbs). **3L builds rows 51-72** (g3-51..g3-72: pronouns, adjectives, articles, adverbs, prepositions, commas). Neither writes in the other's g3 files. 3L's first lesson (g3-51 pronouns) may name a 3L2 lesson in `builds` before it exists.
+
 ## Next (exact)
 -7. 2026-12-17 17:45 UTC (session_011aBuQq8pxJ112VC7cdHzdV, PROMPT-V6 afternoon round; took 3L over, quiet since 14:51). GRAM-G2-F PASSED (REV3, `reviews/grammar-g2-f-rev3.json`, all 4s). Its must-fix DONE: every Who's right? in g2-26..30 now uses only names with a CAST picture (Shimon, Shaul, Yossi, Akiva, Moshe, Ezra swapped item by item for Avrumi, Yehuda, Binyamin, Naftali, Chaim, Dovid, Avi; never Eli or Shmuli, who are in the story lines; each item's why and pay renamed with its person; 'Moshe sings softly.' in g2-29 is a sentence, not a person, so it stays). whocheck: Level 2 0 windows, no SHARED FACE in g2. Its two small notes DONE: g2-33 we0 hint 'The words for and the are on the list.'; g2-33 warm0 asks CAP ('Tap every word that needs a capital.'). Rules read at b0487e420.
    LEVEL 3 SPLIT (written in `core-grammar.md`): 3L2 rows 26-50 (g3-26..g3-50), 3L rows 51-72 (g3-51 pronouns .. g3-72 commas after introductory words).

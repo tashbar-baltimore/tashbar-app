@@ -1841,21 +1841,21 @@
      },
      {
       "skill": "Negative numbers on a thermometer",
-      "lesson": "",
+      "lesson": "/g4-math/neg5.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g4-math/neg5.html",
       "game": "(game to find)",
-      "status": "built: Level 4 batch C (2L), testing; review next (MATH-L4-C)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-c-3g2.json); HoS look on the panel next (MATH-L4-C)"
      },
      {
       "skill": "The coordinate grid",
-      "lesson": "",
+      "lesson": "/g4-math/grid5.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g4-math/grid5.html",
       "game": "(game to find)",
-      "status": "built: Level 4 batch C (2L), testing; review next (MATH-L4-C)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-c-3g2.json); HoS look on the panel next (MATH-L4-C)"
      }
     ],
     "5": [
