@@ -1,6 +1,6 @@
 /* v2/app/g2-math/add2.js: Grade 2 Math, Unit 2 (add and subtract within 100), Lesson 3, from 1.0 MATH.OPS (Grade 2 count up / missing addend).
    I can count up to find how far apart two numbers are. Builds on Unit 2 Lesson 2 (take away with a break) and PV Lesson 4 (10 more).
-   Story: Zaidy needs 80 rugelach for the Kiddush. He has 47. How many more? Same order of parts as every lesson (STANDARD.md). */
+   Story: Zeidy needs 80 rugelach for the Kiddush. He has 47. How many more? Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd;
   var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
@@ -28,13 +28,13 @@
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'More for the Kiddush', run: function (sc) {
-    PV.show(sc, STAGE.say('Zaidy needs <em>80</em> rugelach.') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Dovid and Zaidy take a tray out of the oven"><div class="side">' +
-      '<p>The Kiddush needs <b>80</b> rugelach.</p><p>Zaidy has <b>47</b>.</p><p>How many more should he bake?</p></div></div>');
+    PV.show(sc, STAGE.say('Zeidy needs <em>80</em> rugelach.') +
+      '<div class="scene"><img src="' + PIC.scene + '" alt="Dovid and Zeidy take a tray out of the oven"><div class="side">' +
+      '<p>The Kiddush needs <b>80</b> rugelach.</p><p>Zeidy has <b>47</b>.</p><p>How many more should he bake?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'More for the Kiddush', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Does Zaidy have enough?', show: '<div class="order">Needs 80 · Has 47</div>', opts: ['No, he needs more.', 'Yes, just enough.', 'Yes, he has extra.'], keep: true, right: 0, n: 'needs more', why: '47 is less than 80. He needs more. How many more? Let\'s learn!', pay: 'He needs more!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Does Zeidy have enough?', show: '<div class="order">Needs 80 · Has 47</div>', opts: ['No, he needs more.', 'Yes, just enough.', 'Yes, he has extra.'], keep: true, right: 0, n: 'needs more', why: '47 is less than 80. He needs more. How many more? Let\'s learn!', pay: 'He needs more!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'jump', n: 67, places: 2, say: 'Warm-up! What is <em>10 more</em> than 57?', show: big('57 + 10'), why: 'One more tray: 5 tens become 6. <b>67</b>.', pay: 'One hop of ten: 67.' }, 'learn', PV.go);
@@ -73,7 +73,7 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.miss([38, 70]); it.say = 'Count up in your head.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five orders that differ: hop to a ten then tens, a hop with ones at both ends, a hop to 100, a short hop that lands on a ten, a long one */
-  var ORD = [[54, 90, 'The shul'], [35, 72, 'The Levi simcha'], [68, 100, 'Zaidy\'s shiur'], [47, 60, 'The Kollel'], [29, 85, 'The school']], oi = 0;
+  var ORD = [[54, 90, 'The shul'], [35, 72, 'The Levi simcha'], [68, 100, 'Zeidy\'s shiur'], [47, 60, 'The Kollel'], [29, 85, 'The school']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Bake the rest', run: function bigRun(sc) {
     var o = ORD[oi], it = I.hop([o[0], o[1]], o[2] + ' needs ' + o[1] + '. We have ' + o[0] + '.');
     it.pay = 'Bake ' + (o[1] - o[0]) + ' more!';
@@ -110,7 +110,7 @@
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('I can <em>count up</em> to find how far!') +
-      '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zaidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
+      '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zeidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your baking orders</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
       '<div class="home"><b>At home:</b> you read 45 pages. The book has 70. How many are left?</div>');

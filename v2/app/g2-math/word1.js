@@ -35,13 +35,13 @@
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Kiddush in shul', run: function (sc) {
     PV.show(sc, STAGE.say('Help set up the <em>Kiddush</em>!') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Dovid and Zaidy take a tray out of the oven"><div class="side">' +
-      '<p>Zaidy has <b>36</b> cups.</p><p>The gabbai brings <b>25</b> more.</p><p>Do we add or take away?</p></div></div>');
+      '<div class="scene"><img src="' + PIC.scene + '" alt="Dovid and Zeidy take a tray out of the oven"><div class="side">' +
+      '<p>Zeidy has <b>36</b> cups.</p><p>The gabbai brings <b>25</b> more.</p><p>Do we add or take away?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Kiddush in shul', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'How many cups does Zaidy have first?', show: '<div class="story"><img src="' + PIC.zaidy + '" alt="Zaidy"><div><p>Zaidy has 36 cups.</p><p>The gabbai brings 25 more.</p></div></div>',
-      opts: ['36 cups', '25 cups', '61 cups'], right: 0, n: '36', why: 'Zaidy has <b>36</b> first. The 25 come later. Add or take away? Let\'s learn!', pay: '36 first. Then 25 more come.' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'How many cups does Zeidy have first?', show: '<div class="story"><img src="' + PIC.zaidy + '" alt="Zeidy"><div><p>Zeidy has 36 cups.</p><p>The gabbai brings 25 more.</p></div></div>',
+      opts: ['36 cups', '25 cups', '61 cups'], right: 0, n: '36', why: 'Zeidy has <b>36</b> first. The 25 come later. Add or take away? Let\'s learn!', pay: '36 first. Then 25 more come.' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'diff', n: 26, places: 2, say: 'Warm-up! Take away.', show: big('54 − 28'), why: '4 take 8? Break a tray: 14 − 8 = 6. 4 − 2 = 2 tens. <b>26</b>.', pay: 'You broke a tray: 26.' }, 'learn', PV.go);
@@ -63,7 +63,7 @@
       ['"In all" puts them together.', '"More" came. So we add.', '24 + 13 = <b>37</b> chairs.'], 'In all, more came: add.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: take away', run: function (sc) {
-    worked(sc, 'Now a different story.', ['Zaidy has 50 rugelach.', 'The boys eat 18.', 'How many are left?'], ['left', 'eat 18', ''],
+    worked(sc, 'Now a different story.', ['Zeidy has 50 rugelach.', 'The boys eat 18.', 'How many are left?'], ['left', 'eat 18', ''],
       ['"Left" means some went away.', 'The boys ate 18. So take away.', '50 − 18 = <b>32</b> left.'], 'Some went away: take away.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: how many more', run: function (sc) {
@@ -88,11 +88,11 @@
     ['Dovid needs 50 cups. He has 36. How many more does he need?', '-', 'He has some. Find the rest he needs: <b>take away</b>.', 50, 36],
     ['Avi has 18 chairs. Eli brings 12. How many chairs now?', '+', 'Eli brings chairs: the pile grows. <b>Add</b>.', 18, 12],
     ['There were 40 napkins. The boys used 15. How many now?', '-', 'The boys used some: the pile gets smaller. <b>Take away</b>.', 40, 15],
-    ['Zaidy baked 24 rugelach. Then he baked 30. How many altogether?', '+', 'Two batches go together. <b>Add</b>.', 24, 30],
+    ['Zeidy baked 24 rugelach. Then he baked 30. How many altogether?', '+', 'Two batches go together. <b>Add</b>.', 24, 30],
     ['Chaim had 25 pretzels. Now he has 17. How many did he eat?', '-', 'The pile got smaller. Find what is gone: <b>take away</b>.', 25, 17]];
   S.push({ id: 'big', sec: 'build', label: 'Sort the stories', run: function (sc) {
     var sel = -1, left = CARDS.length; window.__big = { sort: CARDS.map(function (c) { return c[1]; }) }; STAGE.item();
-    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Tap a card. Then tap its pile.') + '</div>' +
+    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zeidy">' + STAGE.say('Tap a card. Then tap its pile.') + '</div>' +
       '<div class="sortcards">' + CARDS.map(function (c, i) { return '<button class="card" data-s="' + i + '">' + c[0] + '</button>'; }).join('') + '</div>' +
       '<div class="sortbins"><button class="bin" data-b="+"><b>+ Add</b><span></span></button><button class="bin" data-b="-"><b>− Take away</b><span></span></button></div>');
     PV.$$('[data-s]').forEach(function (b) { b.onclick = function () { PV.$$('[data-s]').forEach(function (x) { x.classList.remove('pick'); }); sel = +b.dataset.s; b.classList.add('pick'); }; });
@@ -144,11 +144,11 @@
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     var add = PV.log.product.filter(function (o) { return o.who === 'Add'; }), sub = PV.log.product.filter(function (o) { return o.who !== 'Add'; });
     PV.show(sc, STAGE.say('I can read a story and <em>choose</em>!') +
-      '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zaidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
+      '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zeidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your sorted stories</b></p><div class="product">' +
       '<div class="slip">+ Add<b>' + add.map(function (o) { return o.slip; }).join('<br>') + '</b></div><div class="slip">− Take away<b>' + sub.map(function (o) { return o.slip; }).join('<br>') + '</b></div></div>' +
       '<div class="home"><b>At home:</b> make up an add story and a take-away story for your family.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach','rugelach'],['/pics/cn-food-pretzel.webp','A big soft pretzel','pretzel'], ['/pics/core-f-l0306-today.webp', 'A boy and Zaidy take a tray from the oven']], id: 'g2-word1', skill: 'I can tell if a story needs add or take away.', builds: 'Adding, taking away and counting up to 100', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach','rugelach'],['/pics/cn-food-pretzel.webp','A big soft pretzel','pretzel'], ['/pics/core-f-l0306-today.webp', 'A boy and Zeidy take a tray from the oven']], id: 'g2-word1', skill: 'I can tell if a story needs add or take away.', builds: 'Adding, taking away and counting up to 100', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

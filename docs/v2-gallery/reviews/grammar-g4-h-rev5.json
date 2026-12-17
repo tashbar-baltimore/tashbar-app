@@ -1,0 +1,128 @@
+{
+ "batch": "GRAM-G4-H (grammar g4-36 .. g4-40)",
+ "reviewer": "independent (built Level 4 grammar g4-1..30 only, none of g4-36..40): session_019CjfB6guMhk3BUEHtjEAQG, seat REV5",
+ "date": "2026-12-17",
+ "kind": "lesson review",
+ "how": "Read every item of g4-36..40 with the two-right test (each wrong choice put in: would a careful grown-up call it right?); gr-check (no never-right flags; longest reads 0.26); played g4-36..40 to Done at 1366 and 390 with misses: 10 OK, 0 fails.",
+ "lessons": {
+  "grammar/g4-36": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every comma answer checked: yes/no/well, the name he talks to, the lists (every order kept in alt). Teach highlights print right ([3,6,9], [4], [0], [1])."
+  },
+  "grammar/g4-37": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "All answers right. Words 3: teach 3 title 'Said after? End his words with a comma.' is 8 words (rule 14: 6 or fewer), e.g. 'Said after? A comma.' Practice 3: the sort asks 'Who is talking?' but its bins are 'said first / said after / no one talks'; ask 'Where is said?'."
+  },
+  "grammar/g4-38": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "All answers right; builds carry the swapped-order alts. Check 3: the check tap 'the ranger and the dog' asks for 'the 2 big words', but the first 'the' also gets a capital (the lesson's own first-word rule), so a boy who taps it is half right; ask 'Tap the 2 big words after the first.' or use a title that starts with a big word."
+  },
+  "grammar/g4-39": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "ready": "Not ready",
+   "wrong_answers": [
+    "L2 'What does Dr. stand for?' offers Drive, Doctor, Dovid: Dr. is also the short way to write Drive (a street), so Drive is a second right answer. Fix: change Drive to a word that is not a short form of Dr. (e.g. Drum), or ask 'In Dr. Katz, what does Dr. stand for?'.",
+    "The three sorts (we, L2, check) put the card 'Dr.' under 'a person', but with the bins 'a person / a street', Dr. (Drive) fits 'a street' too. Fix: make the card 'Dr. Katz' (and 'Mr. Gold') or drop Dr. from the sorts."
+   ],
+   "notes": "Everything else right (days and months asked only where there is one short form, teach highlights right). Note: the file says a sentence that ends with a short form is never used, but the check has 'We live on Elm St.'; it is right English, so keep it or change the file's note."
+  },
+  "grammar/g4-40": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "All answers right; greeting, closing and date taught clearly. Practice 3: L2 'Sunday July 12: where does the comma go?' asks the comma after a day name, which teach never shows; add it to teach 3 or swap the item for a month-day-year one."
+  }
+ },
+ "result": "Needs work: g4-39 has 2 wrong answers (Dr. also means Drive). g4-36, 37, 38, 40 pass.",
+ "top3_for_builder": [
+  "g4-39: Dr. is also Drive; change the 'Drive' choice and the 'Dr.' sort cards (use 'Dr. Katz').",
+  "g4-37: teach 3 title to 6 words or fewer; sort ask 'Where is said?'.",
+  "g4-38 check tap: the first 'the' also gets a capital; ask for the big words after the first, and g4-40: teach the comma after a day name or drop that item."
+ ]
+}

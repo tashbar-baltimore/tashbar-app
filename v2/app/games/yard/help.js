@@ -10,7 +10,7 @@
   function dig(n) { n = Number(n); return [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10]; }
   var PLACE = ['hundreds', 'tens', 'ones'], ONE = ['hundred', 'ten', 'one'], WORTH = [100, 10, 1];
   var PIECE = ['slab', 'beam', 'block'], PIECES = ['slabs', 'beams', 'blocks'];
-  var OPS = { A1: 'jump', A2: 'build', A3: 'place', A4: 'stretch', A5: 'join', A6: 'jump', B1: 'build', B2: 'place', B3: 'which', B4: 'has', E1: 'stretch', E2: 'part', E3: 'join', C1: 'cmp', C2: 'order', J1: 'jump', J2: 'jump', J3: 'jump', J4: 'hop' };
+  var OPS = { K1: 'build', K2: 'build', K3: 'hop', K4: 'jump', K5: 'jump', A1: 'jump', A2: 'build', A3: 'place', A4: 'stretch', A5: 'join', A6: 'jump', B1: 'build', B2: 'place', B3: 'which', B4: 'has', E1: 'stretch', E2: 'part', E3: 'join', C1: 'cmp', C2: 'order', J1: 'jump', J2: 'jump', J3: 'jump', J4: 'hop' };
   function opOf(lv) { return OPS[lv] || ''; }
   /* numbers in words, for the voice ("nine hundred eighty-seven") */
   var U1 = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
@@ -68,6 +68,7 @@
     if (op === 'cmp') return { html: 'Which is bigger: <b>' + d[0] + '</b> or <b>' + d[1] + '</b>?{in}', say: 'Which load is bigger, ' + words(d[0]) + ' or ' + words(d[1]) + '? Or are they the same?', tag: 'Compare the loads' };
     if (op === 'order') return { html: 'Line up the loads, smallest first.{in}', say: 'Tap the loads from smallest to biggest.', tag: 'Line them up', long: true };
     if (op === 'jump') { var k = Number(d[1]); return { html: '<b>' + n + '</b> ' + (k > 0 ? '+' : '−') + ' ' + Math.abs(k) + ' = {in}', say: words(n) + (k > 0 ? ' plus ' : ' minus ') + words(Math.abs(k)) + '?', tag: Math.abs(k) + (k > 0 ? ' more' : ' less') }; }
+    if (it.lv === 'K3') return { html: '<b>' + d[0] + '</b> and {in} make <b>10</b>.', say: words(d[0]) + ' and what make ten? Put on blocks to make a beam.', tag: 'Make a beam' };
     if (op === 'hop') return { html: 'Turn <b>' + d[0] + '</b> into <b>' + d[1] + '</b>.{in}', say: 'Turn ' + words(d[0]) + ' into ' + words(d[1]) + '. Which piece moves?', tag: 'Which jump?' };
     return { text: String(d.join(' ')), say: '' };
   }
@@ -81,6 +82,7 @@
     if (op === 'cmp') return d[0] + (a === '<' ? ' is less than ' : a === '>' ? ' is more than ' : ' is the same as ') + d[1] + '.';
     if (op === 'order') return 'Smallest first: ' + a + '.';
     if (op === 'jump') return d[0] + (d[1] > 0 ? ' plus ' : ' minus ') + Math.abs(d[1]) + ' is ' + a + '.';
+    if (it.lv === 'K3') return d[0] + ' and ' + (d[1] - d[0]) + ' make 10.';
     if (op === 'hop') return d[0] + ' into ' + d[1] + ' is ' + a + '.';
     return '';
   }
@@ -107,7 +109,13 @@
     join: [['30 means 3 beams.', '6 means 6 blocks.', 'Then send the load.'], '30 + 6 = 36.'],
     addon: [['Adding tens? Put on beams.', 'Adding ones? Put on blocks.', 'Then send the load.'], '34 + 20 = 54. 34 + 5 = 39.']
   };
-  function howTo(it) { var h = (it.lv === 'A6' && HOW1.addon) || (/^A/.test(it.lv) && HOW1[opOf(it.lv)]) || HOW[opOf(it.lv)] || HOW.build, st = h[0];
+  var HOW0 = {   /* Level K (The Tiny Yard, numbers to 20): few words, one step at a time */
+    build: [['Put on one block for each.', 'Ten blocks? They make one beam.', 'Then send it.'], 'Build 13: 1 beam, 3 blocks.'],
+    hop: [['Put on one block at a time.', 'Count on as you put them on.', 'Stop when they make a beam.'], '6 and 4 make 10.'],
+    jump: [['Plus: put on blocks.', 'Minus: take blocks off.', 'Count what is on the wagon.'], '5 + 2 = 7. 5 − 2 = 3.'],
+    tens: [['Ten more: put on one beam.', 'Count the beams by tens.'], '30 + 10 = 40.']
+  };
+  function howTo(it) { var h = (it.lv === 'K5' && HOW0.tens) || (/^K/.test(it.lv) && HOW0[opOf(it.lv)]) || (it.lv === 'A6' && HOW1.addon) || (/^A/.test(it.lv) && HOW1[opOf(it.lv)]) || HOW[opOf(it.lv)] || HOW.build, st = h[0];
     if (it.lv === 'A1' && Math.abs(Number(it.d[1])) === 10) st = [st[1], st[0], st[2]];   /* Remember names the piece this order moves */
     return { steps: st, example: h[1] }; }
   function loadSvg(n, mark) {

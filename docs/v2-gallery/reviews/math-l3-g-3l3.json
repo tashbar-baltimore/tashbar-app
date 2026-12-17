@@ -1,0 +1,120 @@
+{
+ "batch": "MATH-L3-G (Level 3 math time3, per3, unit3, dec3, geo3; seat 2L)",
+ "reviewer": "independent (seat 3L3, session_01Ub8m78DS5MB3LdA7co1pj1; built none of math; reviewing while GRAM-G4-H waits)",
+ "date": "2026-12-17",
+ "kind": "lesson review",
+ "how": "Read all five lesson files line by line; worked every generator for a second right answer (read, trap, cmp, know, tap sets) and every fixed item by hand; checked the shapes' right angles and equal sides from their points. Played all five to Done at 1366 and 390 with misses: first run 9 OK, 2 FAIL (dec3 390 stalls at 'Shade 0.1'), second run of dec3 2 OK. Looked at 390: per3 teach 2-3, geo3 together and big, time3 teach 3 and together 3; 1366: per3 big.",
+ "lessons": {
+  "g3-math/time3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right: read() choices off by 5 or the wrong hour, never two right; later/long never land on the hour; big jobs 9:55, 25, 35, 2:25, 4:48 all right; Who's right has 3 people with reasons. Tiny: big job 4 'Paint the clock face. Start 1:35. It takes 50 minutes.' has no ask; add 'Set the end.' like job 1."
+  },
+  "g3-math/per3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right: wh() keeps area, half-perimeter and perimeter apart, so trap() never has two right; which() 6x4 and 7x3 need 20, 5x4 (area 20) is the trap; miss() asks the side that is really the short one; corn L 9+3+4+3+5+6=30. Pictures 3: tri() always draws the same triangle (bottom 8, two slants about 5.8) but labels it with random lengths, so 'bottom 4 ft, slant 8 ft' can show; scale the drawing to the labels or keep the labels in the drawing's order (long side on the bottom)."
+  },
+  "g3-math/unit3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right: tables, big to small, small to big, compare (< = > from k*f +d/0/-d, one right), the kiddush list (8 quarts, 48 ounces, 12 feet, 3 quarts, 36 inches). Tiny: the oops fix 'Change 3 feet to inches' repeats big step 5 (the urn cord, 3 feet); use another number (4 feet)."
+  },
+  "g3-math/dec3": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass, fix the flaky practice item",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right (read: 0.k vs k/10 as whole and tenths vs swapped digits; cents always 2 places; 2.05 vs 2.5 different values). Hook 3: the opening screen says 'Prices use a point: $0.45.' and the very next question asks how to write 45 cents with $0.45 as a choice: the answer is shown first; use another price on the opening screen (e.g. $1.25). MUST FIX (gate): the play test failed once in two runs at 390: practice item 'Shade 0.1' (tk() gave 1) stalls the miss run, since a miss with nothing shaded is treated as 'Tap pieces to shade them' and not as a wrong answer; let shade() use 2..9, or let the tray count 0 shaded as a miss. Also the bagel item (2 dollars 5 cents) comes twice (big step 3 and the oops fix)."
+  },
+  "g3-math/geo3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right, checked from the points: rtrap right angles at corners 0 and 3, house at 2 and 3, rtri and rtri2 one each, otri obtuse, rhombus sides all 60 units and no right angle; tapRA = square + rectangle, tapEq = square + rhombus; name() never asks for a square. Good: the oops makes the square a rectangle and the fix taps both."
+  }
+ },
+ "also": "Top 3: (1) dec3: 'Shade 0.1' stalls the miss test about 1 run in 9 (gate); use 2..9 or count 0 shaded as a miss. (2) dec3 opening screen shows $0.45 before asking it. (3) per3 triangle drawn the same whatever its labels."
+}

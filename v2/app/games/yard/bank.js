@@ -149,6 +149,29 @@ var GC_GAMES = {};
   Y.show = function (lv, d) { return shw(AS[lv] || lv, d); };
   Y.masters[NUM] = ['A1']; Y.masters[PV] = ['A2', 'A3', 'A4']; Y.masters[ADD] = ['A5', 'A6'];
 })(GC_GAMES.yard);
+/* 2.0 (2026-12-17, seat 2G, YARD-K): chapter c00, The Tiny Yard: the Kindergarten rungs the Level K math lessons open (g0-math count, teen, ten, join, take, tens).
+   Blocks and beams only, numbers to 20 (tens to 90). K1, K2, K4, K5 use 1.0's own kinds and answer rules (AS). K3 (make ten) is played as 1.0's
+   "which jump?" kind (J4: he puts blocks on until the wagon holds a beam, and the jump is read from what he did), but 1.0's rule takes only
+   jumps of 1, 10 and 100, so K3 has the one small rule of its own: the jump from k to 10 is +(10 - k). */
+(function (Y) {
+  function range(a, b) { var o = []; for (var i = a; i <= b; i++) o.push(i); return o; }
+  var CNT = 'MATH.NUM.L01.02', TEEN = 'MATH.NUM.L01.03', TEN = 'MATH.OPS.L01.04', JT = 'MATH.OPS.L01.02', TENS = 'MATH.NUM.L01.05';
+  var C00 = [
+    { id: 'K1', ch: 'c00', op: 'build', as: 'B1', skill: CNT, name: 'Count the blocks: 1 to 10', items: function () { return range(1, 10).map(function (n) { return [n]; }); } },
+    { id: 'K2', ch: 'c00', op: 'build', as: 'B1', skill: TEEN, name: 'Ten and some more: 11 to 20', items: function () { return range(11, 20).map(function (n) { return [n]; }); } },
+    { id: 'K3', ch: 'c00', op: 'hop', as: 'K3', skill: TEN, name: 'Make a beam: what makes 10?', items: function () { return range(1, 9).map(function (k) { return [k, 10]; }); } },
+    { id: 'K4', ch: 'c00', op: 'jump', as: 'J1', skill: JT, name: 'Put together, take away', items: function () {   /* within 10: a + b, and a - b (1.0 writes a take-away jump as a minus number) */
+      var o = []; range(1, 9).forEach(function (a) { range(1, 10 - a).forEach(function (b) { o.push([a, b]); }); range(1, a).forEach(function (b) { if (b < a) o.push([a, -b]); }); }); return o; } },
+    { id: 'K5', ch: 'c00', op: 'jump', as: 'J1', skill: TENS, name: 'Count by tens', items: function () { return range(1, 8).map(function (t) { return [t * 10, 10]; }); } }
+  ];
+  var AS = {}; C00.forEach(function (l) { AS[l.id] = l.as; });
+  Array.prototype.unshift.apply(Y.levels, C00);
+  Y.chapters.unshift({ id: 'c00', name: 'The Tiny Yard' });
+  var ans = Y.answer, shw = Y.show;
+  Y.answer = function (lv, d) { if (lv === 'K3') return d[1] - d[0] > 0 ? '+' + (d[1] - d[0]) : null; return ans(AS[lv] || lv, d); };
+  Y.show = function (lv, d) { if (lv === 'K3') return d[0] + ' and what make ' + d[1] + '?'; return shw(AS[lv] || lv, d); };
+  Y.masters[CNT] = ['K1']; Y.masters[TEEN] = ['K2']; Y.masters[TEN] = ['K3']; Y.masters[JT] = ['K4']; Y.masters[TENS] = ['K5'];
+})(GC_GAMES.yard);
 var Y = GC_GAMES.yard, BY = {}, ITEMS = {};
 Y.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
 function items(id) { return ITEMS[id] || (ITEMS[id] = BY[id].items()); }

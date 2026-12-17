@@ -132,8 +132,9 @@ async function boot() {
   if (S.reduce) document.body.classList.add('m3-calm');
   try { initScene(STAGE); } catch (e) { UI.innerHTML = '<div class="m3-scr"><div class="m3-card"><p class="m3-line">This computer cannot show the 3D game.</p>' + K.main(WORDS.close || 'Close', 'data-m3="close"') + '</div></div>'; post({ t: 'fail', why: 'webgl' }); return; }
   AU.mute(!S.sound); S.rn = S.p.rn || 'ari'; R.reduce = S.reduce;
+  post({ t: 'clips', names: AU.want() });   /* the recorded music and sounds from the shared library (art/sounds) */
   const lid = LE.current(S.p), wid = worldOf(lid);
-  const fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 64px MD3Heb', 'בָּ'), document.fonts.ready]).catch(() => {}) : Promise.resolve();
+  const fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 64px MD3Heb', 'בָּ'), document.fonts.load('700 64px Andika', 'ag'), document.fonts.load('400 20px Andika', 'ag'), document.fonts.ready]).catch(() => {}) : Promise.resolve();
   await Promise.all([fonts, S.stand ? null : whenAll(basicPics(S.rn).concat(worldPics(wid)), 6000)]);
   await goWorld(wid); setRunner(S.rn, D); setFriends(freed());
   resize(); document.body.classList.add('ready'); requestAnimationFrame(frame); title();
@@ -220,7 +221,7 @@ async function runScene(o) {
   RC = { o, src: o.place || o.run, lid, wid, n: 0, total: o.run ? o.run.plan.queue.length : 14, pts: 0, combo: 0, best: 0, phase: '', learned: [], missed: [], seals: 0, okN: 0, esc: null, escDone: false, chestDue: false, ended: false,
     place: !!o.place, fix: !!o.fix, daily: !!o.daily, focus, stormOn, boss: !!(lv && lv.boss), seenKind: {}, cur: null, lastLane: -1, quick: 0 };
   begin({ focus, reduce: S.reduce, hooks: HOOKS, base: o.fix ? 9 : 13.5 }); R.paused = true; R.storm = stormOn ? 0.12 : 0;
-  AU.play(wid, focus); AU.gold = false;
+  AU.play(wid, focus); AU.gold = false; AU.sfx('game-jingle-start', 0.5);
   const go = () => { R.paused = false; screen(hudHtml(), 'run'); hud(); const m = mission(); if (m) { banner(m); say(m); } nextGate(52); };
   RC.met = o.run && !o.fix ? o.run.plan.meet.slice() : []; RC.wrongAll = [];   /* 2.0: "Today you freed" = only what he read right, with no miss this run */
   if (o.run && o.run.plan.meet.length) { meet(o.run.plan.meet, go); } else go();
@@ -252,7 +253,7 @@ function nextGate(gap) {
   if (!x) return finishRun();
   if (x.reteach) { R.paused = true; say(T.reteach); return meet([x.reteach], () => { screen(hudHtml(), 'run'); hud(); R.paused = false; nextGate(40); }, 'Again'); }
   const G = x.gate, ph = G.phase === 'warm' ? T.warm : G.phase === 'gold' ? T.gold : G.phase === 'boss' ? T.boss : G.phase === 'daily' ? T.daily : G.phase === 'fix' ? T.fix : RC.place ? '' : 'Run';
-  if (ph !== RC.phase) { RC.phase = ph; hud(); if (ph === T.gold || ph === T.boss) { const r = rescueOf(RC.wid); banner(ph === T.boss ? (r.who ? 'Free ' + r.name + '!' : T.boss) : ph, 1); AU.goldRush(); AU.gold = true; R.gold = 0.6; RC.pend = x; return nextGate(70); } }
+  if (ph !== RC.phase) { RC.phase = ph; hud(); AU.boss(ph === T.boss); if (ph === T.gold || ph === T.boss) { const r = rescueOf(RC.wid); banner(ph === T.boss ? (r.who ? 'Free ' + r.name + '!' : T.boss) : ph, 1); AU.goldRush(); AU.gold = true; R.gold = 0.6; RC.pend = x; return nextGate(70); } }
   if (!RC.escDone && !RC.esc && ((RC.stormOn && ph === 'Run' && RC.total >= 8 && RC.n >= Math.floor(RC.total * 0.45) && !RC.daily) || (TEST.moment && RC.n >= 1 && !RC.place))) return momentStart(x);   /* THE BIG MOMENT */
   if (RC.n === 1 && RC.stormOn && !S.p.st1) { S.p.st1 = 1; tip(T.storm1); say(T.storm1); }
   RC.cur = G; const parts = G.parts || [{ choices: G.choices }], z0 = P.z - (gap || (RC.esc ? GAPS[RC.esc.kind] || 34 : 62)), gold = G.phase === 'gold' || G.phase === 'boss', boss = G.phase === 'boss';
@@ -319,11 +320,11 @@ function answer(G, ok, helped, pick, w) {
     if (!RC.focus && !RC.fix && !RC.place && RC.combo >= 3 && !RC.esc && rnd() < 0.35) RC.chestDue = true;
     praise(RC.combo); }
   else { R.streak = 0; RC.combo = 0; if (RC.wrongAll.indexOf(G.item) < 0) RC.wrongAll.push(G.item); const li = RC.learned.indexOf(G.item); if (li >= 0) RC.learned.splice(li, 1); if (RC.missed.indexOf(G.item) < 0 && RC.missed.length < 4) RC.missed.push(G.item);
-    if (res && res.card && !RC.place) setTimeout(() => { if (RC && !RC.ended) howTo(res.card, G, (G.choices || []).find((c) => c.id === pick)); }, 1150); }
+    if (res && res.card && !RC.place) setTimeout(() => { if (RC && !RC.ended) missShow(res.card, G, (G.choices || []).find((c) => c.id === pick)); }, 750); }
   save(); hud(); if (ok) { tip(''); findHide(); afterGate(ok, false); }
 }
 /* the way on after a gate is passed: the escape's count, then the next gate, with light, rocks or a chest between */
-function afterGate(ok, second) {
+function afterGate(ok, second) { missHide();
   if (!RC) return; let gap = RC.esc ? GAPS[RC.esc.kind] || 34 : 62;
   if (RC.esc && !second) { RC.esc.done++; if (ok) RC.esc.ok++; }
   else if (RC.esc && second) RC.esc.done++;
@@ -357,7 +358,7 @@ function finishRun() { if (!RC || RC.arriving) return; RC.arriving = true; findH
     join: () => { if (r.who) setFriends(freed().filter((id) => id !== r.who).concat(r.who)); } },
   () => { LOG.push({ k: 'finale', kind, ev: 'end' }); if (RC !== rc) return; if (kind === 'camp') { R.ended = true; endRun(); } else arrive(P.z - 40, D, campBuilt(), campNext()); }); }
 function endRun() {
-  const rc = RC; if (!rc) return; R.mode = 'end'; R.on = false; R.endT = 0; R.gold = 0.9; AU.fanfare(); AU.windOff(); findHide(); tip('');
+  const rc = RC; if (!rc) return; R.mode = 'end'; R.on = false; R.endT = 0; R.gold = 0.9; if (!AU.sfx('game-jingle-chapter', 0.7)) AU.fanfare(); AU.windOff(); findHide(); tip('');
   if (rc.place) { rc.src.finish(); save(); const lid = LE.current(S.p); setTimeout(() => { screen('<div class="m3-scr"><div class="m3-card"><p class="m3-line">' + E(T.placed) + '</p><div class="m3-row">' + K.pill('subj', worldObj(worldOf(lid)).name + ' · ' + D.level(lid).title) + '</div><div class="m3-row">' + (playable(lid) ? K.main(WORDS.start || 'Start', 'data-m3="play"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + '</div></div>' + toolsHtml() + '</div>', 'placed'); say(T.placed); }, 1500); RC = null; return; }
   const fin = rc.src.finish(Date.now()), lt0 = S.p.lt || 0; S.p.lt = Math.min(99999, lt0 + rc.pts); S.p.bs = S.p.bs || {};
   const rec = !fin.daily && !fin.fix && rc.best >= 3 && rc.best > (S.p.bs[rc.lid] | 0); if (rec) S.p.bs[rc.lid] = rc.best;
@@ -415,6 +416,14 @@ function banner(t, big) { const el = document.createElement('div'); el.className
 function flyRead(h) { const el = document.createElement('div'); el.className = 'm3-fly he'; el.dir = 'rtl'; el.textContent = h; el.style.left = '50%'; el.style.top = '45%'; UI.appendChild(el);
   const to = document.getElementById('m3-light'), r = to && to.getBoundingClientRect(); requestAnimationFrame(() => { el.style.transform = r ? 'translate(' + (r.left + r.width / 2 - innerWidth / 2) + 'px,' + (r.top - innerHeight * 0.45) + 'px) scale(.4)' : ''; el.style.opacity = '0.2'; }); setTimeout(() => el.remove(), 800); }
 function builtShow(t) { let b = document.getElementById('built'); if (!b) { b = document.createElement('div'); b.id = 'built'; b.className = 'he'; b.dir = 'rtl'; UI.appendChild(b); } b.textContent = t; setTimeout(() => { if (RC && RC.cur && RC.cur.answered) b.remove(); }, 1800); }
+/* a miss (RULES 15: seen, not read): he bounced off a sandy dead end; one short line, the guide says the tip aloud,
+   the right door glows, and the run goes on. "How to do it" (the full card) only if he asks for it. */
+const MISS = {};
+function missShow(c, G, picked) { LOG.push({ k: 'miss', item: c.item }); missHide(); MISS.c = c; MISS.G = G; MISS.p = picked;
+  const d = document.createElement('div'); d.id = 'miss'; d.setAttribute('role', 'status');
+  d.innerHTML = '<p>' + (picked && picked.he ? 'That is ' + he(picked.he) + '.' : E(T.findGlow0)) + '</p>' + K.quiet('How to do it', 'data-m3="howopen"');
+  UI.appendChild(d); tip(''); if (c.clip) AU.clip(c.clip); else say(c.line); }
+function missHide() { const m = document.getElementById('miss'); if (m) m.remove(); }
 /* "How to do it": the run waits; the sound big with what to notice glowing, one short line; Try again */
 function howTo(c, G, picked) { LOG.push({ k: 'howto', item: c.item }); const old = document.getElementById('howto'); if (old) old.remove(); R.paused = true; const d = document.createElement('div'); d.id = 'howto'; d.className = 'm3-card m3-tablet'; d.setAttribute('role', 'dialog');
   const bare = String(c.he || '').replace(/[֑-ׇ]/g, ''), ord = String(c.he || '').indexOf(' · ') > 0 ? c.he.split(' · ') : null, para = bare.replace(/[^א-ת]/g, '').length > 9;
@@ -446,6 +455,7 @@ UI.addEventListener('click', (e) => { const b = e.target.closest && e.target.clo
   if (a === 'story') { const g = S.storyGo; S.storyGo = null; if (g) g(); return; }
   if (a === 'next') { if (S.meetNext) S.meetNext(); return; }
   if (a === 'hearit') { AU.clip(b.getAttribute('data-clip')); return; }
+  if (a === 'howopen') { missHide(); if (MISS.c) howTo(MISS.c, MISS.G, MISS.p); return; }
   if (a === 'howto') { const d = document.getElementById('howto'); if (d) d.remove(); R.paused = false; return; }
   if (a === 'go') { steer(0); return; }
   if (a === 'close') return post({ t: 'close' });
@@ -499,7 +509,7 @@ function autopilot() {
 addEventListener('resize', () => { if (renderer) resize(); });
 
 /* ---------------- for the tests and the preview (made-up boys only) ---------------- */
-window.MD3 = { S, R, P, T, V, events: () => eventsInfo(), get RC() { return RC; }, D, LE, title, worlds, levels, startLevel, startFix, startDaily, startPlace, meetNext: () => S.meetNext && S.meetNext(),
+window.MD3 = { S, R, P, T, V, AU, events: () => eventsInfo(), get RC() { return RC; }, D, LE, title, worlds, levels, startLevel, startFix, startDaily, startPlace, meetNext: () => S.meetNext && S.meetNext(),
   auto(on, plan) { TEST.auto = on; TEST.autoPlan = plan || ''; }, fixed(on, steps) { TEST.fixed = !!on; TEST.steps = steps || 1; }, quality: (q) => setQuality(q),
   ride() { R.ride = true; if (RC) { RC.combo = 4; hud(); } }, storm(v) { R.storm = v; }, escape() { if (RC) { RC.n = Math.max(RC.n, Math.floor(RC.total * 0.45)); RC.total = Math.max(RC.total, 8); } },
   moment(k) { TEST.moment = k || ''; }, finale() { TEST.finale = true; if (RC && !RC.arriving) { RC.src.next = () => null; finishRun(); } },

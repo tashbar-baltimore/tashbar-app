@@ -6,7 +6,7 @@
 (function () {
   var R = G1M.rnd, BG = G1M.big;
   var PIC = { scene: '/pics/g1-art-studio-bg.webp', alt: 'A sunny art studio with big arched windows, an easel, paint jars, and shelves of jugs, bowls and wooden blocks',
-    cover: '/pics/core-f-cast-zaidy.webp', coverAlt: 'Zaidy, a smiling grandfather with a white beard, black hat and apron',
+    cover: '/pics/core-f-cast-zaidy.webp', coverAlt: 'Zeidy, a smiling grandfather with a white beard, black hat and apron',
     end: '/pics/g1-snack-p7.webp', endAlt: 'A crowd of laughing boys pet Hop and share plums and challah at the stand while Abba, Zeidy and Pita laugh along',
     dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   /* positions in % of the box (4:3) */

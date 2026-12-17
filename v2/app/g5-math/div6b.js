@@ -1,6 +1,6 @@
 /* v2/app/g5-math/div6b.js: Grade 5 Math, long division by a 2-digit number (MATH.OPS.L06.02 on the map; 5.NBT.B.6).
    I can do long division by a 2-digit number, one place at a time. Builds on g5-math div6a (guess each digit with tens) and g4-math div5b (long division by 1 digit).
-   Story: before Purim, Zaidy's bakery packs boxes of the same size. The long division (ldiv) goes place by place from the left; each digit is a guess
+   Story: before Purim, Zeidy's bakery packs boxes of the same size. The long division (ldiv) goes place by place from the left; each digit is a guess
    with tens, checked by times. Big moment: five bakery orders. Shared pieces: g4.js. */
 (function () {
   var R = PV.rnd, F = PV.fmt, B = G4.big;
@@ -33,12 +33,12 @@
   ];
   var checkSet = function () { return [I.two(), I.first(), I.four(), I.zero(), I.chk(), I.two()]; };
   var S = [], box = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'Zaidy\'s bakery', run: function (sc) {
-    PV.show(sc, STAGE.say('Purim is coming. <em>Zaidy</em> is baking!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
+  S.push({ id: 'hook', sec: 'warm', label: 'Zeidy\'s bakery', run: function (sc) {
+    PV.show(sc, STAGE.say('Purim is coming. <em>Zeidy</em> is baking!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
       '<p>He baked 864 rugelach.</p><p>A box holds 24.</p><p>How many boxes can he fill?</p></div></div>');
     PV.next('Let\'s see');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Zaidy\'s bakery', run: function (sc) {
+  S.push({ id: 'hookb', sec: 'warm', label: 'Zeidy\'s bakery', run: function (sc) {
     PV.ask(sc, { kind: 'pick', keep: true, say: 'About how many boxes?', show: B('864 ÷ 24'), opts: ['About 4', 'About 40', 'About 400'], right: 1, n: 'about 40',
       why: '24 is about 20. 800 ÷ 20 = 40. So <b>about 40</b>.', pay: 'About 40!' }, 'learn', PV.go);
   } });
@@ -85,7 +85,7 @@
   var ORD = [['Rugelach', 864, 24], ['Mandelbroit', 1350, 18], ['Hamantaschen', 2460, 12], ['Babka slices', 1785, 35], ['Cookies', 3000, 48]], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Pack the orders', run: function bigRun(sc) {
     var o = ORD[oi], q = Math.floor(o[1] / o[2]), r = o[1] % o[2]; window.__big = { ask: true }; STAGE.item();
-    var it = ld(o[1], o[2], o[0] + ': ' + F(o[1]) + ', ' + o[2] + ' a box.'); it.pay = q + ' boxes' + (r ? ', ' + r + ' left for Zaidy' : '') + '!';
+    var it = ld(o[1], o[2], o[0] + ': ' + F(o[1]) + ', ' + o[2] + ' a box.'); it.pay = q + ' boxes' + (r ? ', ' + r + ' left for Zeidy' : '') + '!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: F(o[1]) + ' ÷ ' + o[2] + ' = ' + q + (r ? ' R ' + r : '') }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
       G4.bigHead(PIC.scene, PIC.alt, 'Five orders for Purim. Box them up.' + (oi ? '<br>' + new Array(oi + 1).join('<span style="display:inline-block;width:26px;height:20px;margin:4px 3px 0 0;background:#c08a4a;border:2px solid #6b4520;border-radius:3px;box-shadow:inset 0 -6px 0 #a5713a" title="a packed order"></span>') + ' <b>' + oi + ' packed</b>' : '')));   /* review upgrade: the packed boxes stack up */
   } });
