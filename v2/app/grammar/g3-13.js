@@ -38,7 +38,7 @@ GRU({
   ],
   we: [
     P(WJ, sh('The tent was dark, ___ we were not scared.'), JW, 1, 'Dark, but not scared: a turn. <b>but</b>.', { hint: 'Is it one more thing, a turn, or a choice?' }),
-    W('What kind is it? Who\'s right?', sh('Shmuli woke up and looked out.'), ['Dovid', 'Compound. It has the word and in it.'], ['Avi', 'Simple. Shmuli is the only subject.'], 1, 'One subject part, Shmuli. It is a simple sentence.', { hint: 'How many subjects?', pay: 'Avi is right!' }),
+    W('What kind is it? Who\'s right?', sh('Shmuli woke up and looked out.'), ['Avi', 'Compound. It has the word and in it.'], ['Dovid', 'Simple. Shmuli is the only subject.'], 1, 'One subject part, Shmuli. It is a simple sentence.', { hint: 'How many subjects?', pay: 'Dovid is right!' }),
     B('Dov packed snacks, and Shmuli packed a flashlight.', JN, 'A comma, then and: <b>Dov packed snacks, and Shmuli packed a flashlight.</b>', ['but'], { show: sh('Dov packed snacks. Shmuli packed a flashlight. (and)'), hint: 'The comma goes before and.' }),
     P(WJ, sh('We can eat now, ___ we can eat later.'), JW, 2, 'Now or later: a choice. <b>or</b>.', { hint: 'Is it a choice?' })
   ],

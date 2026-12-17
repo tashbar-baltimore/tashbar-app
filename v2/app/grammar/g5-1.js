@@ -64,7 +64,7 @@ GRU({
     P('Which one is a whole sentence?', '', ['The loud fog horn.', 'Blew twice in the night.', 'The fog horn blew twice.'], 2, '<b>The fog horn blew twice.</b> It says what (the horn) and what it did (blew).'),
     F('Tap every whole sentence.', ['The waves were high', 'Up the narrow stairs', 'Reb Shimon lit the lamp', 'Because the radio broke', 'Dovid held the rail'], ['The waves were high', 'Reb Shimon lit the lamp', 'Dovid held the rail'], 'Whole: <b>The waves were high. Reb Shimon lit the lamp. Dovid held the rail.</b> The other two are pieces.'),
     P('Which one is a fragment?', '', ['Cody waved from the dock.', 'Waved from the dock.', 'We waved back.'], 1, 'Who waved? <b>Waved from the dock</b> has no subject.'),
-    P('Which one is a whole sentence?', '', ['Shut the heavy door.', 'The heavy door by the stairs.', 'When the heavy door shut.'], 0, '<b>Shut the heavy door.</b> is a command. Its subject, you, is not said. It is whole.'),
+    P('Which one is a whole sentence?', '', ['Close the heavy door.', 'The heavy door by the stairs.', 'When the heavy door shut.'], 0, '<b>Close the heavy door.</b> is a command. Its subject, you, is not said. It is whole.'),
     F('Tap every fragment.', ['After the storm', 'The storm ended', 'Look at the sky', 'The bright red sky', 'We ate supper'], ['After the storm', 'The bright red sky'], 'Pieces: <b>After the storm</b>, <b>The bright red sky</b>. <b>Look at the sky</b> is a command. It is whole.'),
     P('Which one is a whole sentence?', '', ['Because Yehuda was tired.', 'Yehuda was tired.', 'Tired after the long trip.'], 1, '<b>Yehuda was tired.</b> It has who and what, and it is whole.')
   ],
@@ -89,7 +89,7 @@ GRU({
     steps: [
       GR.find('Tap the 3 fragments.', ['We sailed out at noon.', 'Rocked in the big waves.', 'Reb Shimon waved a flag.', 'Because the radio was broken.', 'We carried the bags up.', 'The iron stairs.'], ['Rocked in the big waves.', 'Because the radio was broken.', 'The iron stairs.'], 'Pieces: <b>Rocked in the big waves.</b> (no subject) <b>Because the radio was broken.</b> (not whole) <b>The iron stairs.</b> (no predicate)', { pay: 'You found all three!' }),
       B('We rocked in the big waves.', 'Fix it. Add who: We.', 'Now it says who rocked: <b>We rocked in the big waves.</b>', ['because'], { from: 'Rocked in the big waves.', to: 'We rocked in the big waves.' }),
-      B('Reb Shimon waved a flag because the radio was broken.', 'Join the piece to the sentence before it.', 'Why did he wave a flag? <b>Because the radio was broken.</b> Now it is whole.', ['broke'], { from: 'Because the radio was broken.', to: 'Reb Shimon waved a flag because the radio was broken.' }),
+      B('Reb Shimon waved a flag because the radio was broken.', 'Join the piece to the sentence before it.', 'Why did he wave a flag? <b>Because the radio was broken.</b> Now it is whole.', ['stairs'], { from: 'Because the radio was broken.', to: 'Reb Shimon waved a flag because the radio was broken.' }),
       B('We climbed the iron stairs.', 'Fix it. Add who did what: We climbed.', 'Now it has who (we) and what we did (climbed): <b>We climbed the iron stairs.</b>', ['because'], { from: 'The iron stairs.', to: 'We climbed the iron stairs.' }),
       B('We ate supper in the lighthouse.', 'Add one whole sentence about Friday night.', 'It has who (we), what we did (ate supper), and it is whole.', ['because', 'when'], { to: '*', show: '<p class="spsent">Tell what you did on Friday night.</p>' })
     ] },

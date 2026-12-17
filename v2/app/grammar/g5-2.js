@@ -20,7 +20,7 @@ GRU({
   skill: 'I can write commands and exclamations and end them right.',
   builds: 'Level 5, Lesson 1: sentences and fragments',
   game: { game: 'switch-yard', skill: 'GRAM.L05.02' },
-  alt: { 'What a big wave it is!': ['What a big wave!'], 'What a tall lighthouse it is!': ['What a tall lighthouse!'], 'Do not touch the lamp.': ['Do not touch the lamp!'] },
+  alt: { 'What a big wave it is!': ['What a big wave!'], 'What a tall lighthouse it is!': ['What a tall lighthouse!'], 'Do not touch the lamp.': ['Do not touch the lamp!'], 'How windy it is up here!': ['It is windy up here!'], 'What a long climb that was!': ['That was a long climb!'] },
   photos: [['/pics/core-c45-b5-ch2.webp', 'The workboat in steep waves; Reb Shimon on the radio'], ['/pics/core-c45-b5-ch5.webp', 'Reb Shimon climbs to the lantern room'], ['/pics/core-c45-b5-ch6.webp', 'The boys spot a tiny green boat light']],
   hook: { label: 'Steep waves', title: 'An order, or a feeling?',
     pic: '/pics/core-c45-b5-ch2.webp', alt: 'The workboat in steep waves; Reb Shimon talks on the radio',
@@ -51,7 +51,7 @@ GRU({
       steps: [['<b>You will close the hatch.</b> It tells what you will do.', [0, 1, 2, 3, 4], 'hA'],
         ['Take away <b>You will</b>. Start with the action word.', [0, 1], 'hB'],
         ['<b>Close the hatch.</b> Now it is a command.', [6, 7, 8, 9], 'hD']],
-      end: 'A command starts with the action word.' }
+      end: 'Most commands start with the action word.' }
   ],
   we: [
     W('Who is right? Tzvi Hirsch shouts it. <b>Grab the rope ___</b>', '', ['Avrumi', '.<br>A command ends with a period.'], ['Binyamin', '!<br>A shouted command shows strong feeling.'], 1, 'He shouts it, so it shows strong feeling. It is still a command, and it ends with <b>!</b>', { c: ['Dovid', '?<br>He wants someone to grab it.'], hint: 'How does he say it?', pay: 'Binyamin got it!' }),
@@ -78,9 +78,9 @@ GRU({
   ],
   L3: [
     B('Close the window.', 'Turn it into a command.', 'Take away <b>You will</b>: <b>Close the window.</b>', ['You', 'will'], { show: '<p class="spsent">You will close the window.</p>' }),
-    B('What a big wave it is!', 'Turn it into an exclamation.', 'Start with <b>What a</b> and end with <b>!</b>', ['?', 'the'], { show: '<p class="spsent">The wave is very big.</p>' }),
+    B('What a big wave it is!', 'Make it an exclamation with What a.', 'Start with <b>What a</b> and end with <b>!</b>', ['?', 'the'], { show: '<p class="spsent">The wave is very big.</p>' }),
     B('Sweep the floor.', 'Turn it into a command.', 'Take away <b>You will</b>: <b>Sweep the floor.</b>', ['You', 'will'], { show: '<p class="spsent">You will sweep the floor.</p>' }),
-    B('What a tall lighthouse it is!', 'Turn it into an exclamation.', 'Start with <b>What a</b> and end with <b>!</b>', ['?', 'the'], { show: '<p class="spsent">The lighthouse is very tall.</p>' }),
+    B('What a tall lighthouse it is!', 'Make it an exclamation with What a.', 'Start with <b>What a</b> and end with <b>!</b>', ['?', 'the'], { show: '<p class="spsent">The lighthouse is very tall.</p>' }),
     P('Which one is a command?', '', ['You will stack the wood.', 'Stack the wood by the stove.', 'Who stacked the wood?'], 1, '<b>Stack the wood ...</b> starts with the action word. It tells you what to do.'),
     P('Which one is an exclamation?', '', ['How cold the water is!', 'How cold is the water?', 'The water is cold today.'], 0, '<b>How cold the water is!</b> shows feeling. <b>How cold is the water?</b> asks.')
   ],

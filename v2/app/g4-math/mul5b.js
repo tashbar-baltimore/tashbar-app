@@ -5,7 +5,7 @@
    it writes one digit and carries the rest. Estimate first, so he knows the answer's size. Big moment: five supply-room orders. Shared pieces: g4.js. */
 (function () {
   var R = PV.rnd, B = G4.big, F = PV.fmt;
-  var PIC = { scene: '/pics/core-math-ops0408-today.webp', alt: 'Boys stack boxes of pencils onto a cart in a school supply room', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-ops0408-today.webp', alt: 'Boys stack boxes of pencils onto a cart in a school supply room', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
   var num = function (d) { var lo = Math.pow(10, d - 1); return R(lo, lo * 10 - 1); };
   var steps = function (a, b) { var D = String(a).split('').map(Number), c = 0, out = []; for (var k = D.length - 1; k >= 0; k--) { var t = D[k] * b + c; out.push(D[k] + ' × ' + b + (c ? ' + ' + c : '') + ' = ' + t); c = Math.floor(t / 10); } return out.join('. '); };
@@ -61,8 +61,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Ones first: 7 × 5. Write one digit, carry the rest.', false]; var it = I.col(237, 5); it.pay = '1,185!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Did the carried 5 get added?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 48 × 7? Who\'s right?', show: B('48 × 7'),
-      opts: [{ name: 'Dovid', say: '8 × 7 = 56, 4 × 7 = 28: 286', pic: PIC.dovid }, { name: 'Chaim', say: '56: write 6, carry 5. 28 + 5 = 33: 336', pic: PIC.chaim }], right: 1,
-      why: 'The 5 tens carried must be added: 28 + 5 = 33. <b>336</b>. Check: 50 × 7 = 350, close.', pay: 'Chaim added the carry!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '8 × 7 = 56, 4 × 7 = 28: 286', pic: PIC.dovid }, { name: 'Chaim', say: '56: write 6, carry 5. 28 + 5 = 33: 336', pic: PIC.chaim }, { name: 'Eli', say: '56: write 6, carry 5. 4 + 5 = 9, 9 × 7 = 63: 636', pic: PIC.eli }], right: 1,
+      why: 'The 5 tens carried must be added: 28 + 5 = 33. <b>336</b>. Add the carry after you multiply, not before: Eli did 9 × 7. Check: 50 × 7 = 350, close.', pay: 'Chaim added the carry!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round 3,092 to 3,000. Times 6.', true]; var it = { kind: 'pick', say: 'About how much is 3,092 × 6?', show: B('3,092 × 6'), opts: ['1,800', '18,000', '180,000'], right: 1, n: '18,000', why: '3,092 is about 3,000. 3,000 × 6 = <b>18,000</b>.' }; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A 0 in the hundreds: 0 × 6 is 0, plus the carry.', true]; PV.ask(sc, I.col(3092, 6), 'learn', PV.go); } });
@@ -76,7 +76,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '305 × 4 = 1,200 ?'),
-      opts: ['He added 305 + 4.', 'He lost the 5 × 4.', 'Nothing. It is right.'], right: 1, n: 'lost the ones',
+      opts: ['He added 305 + 4.', 'He forgot the carried 2.', 'Nothing. It is right.'], right: 1, n: 'forgot the carry',
       why: '5 × 4 = 20: write 0, carry 2. 0 × 4 + 2 = 2. 3 × 4 = 12. 305 × 4 = 1,220.', pay: 'Every column counts!' }, 'learn', function () {
       var it = I.col(305, 4); it.say = 'Fix it. Multiply 305 × 4.'; PV.ask(sc, it, 'learn', PV.go);
     });
