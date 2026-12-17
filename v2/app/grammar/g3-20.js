@@ -101,7 +101,7 @@ GRU({
     P(KH, sh('what a soft bear this is'), ['a question', 'an exclamation', 'a command'], 1, 'It does not ask, and it tells no one to do anything. It shows strong feeling: an exclamation.'),
     B('Are you awake?', 'Eli whispers. Build it.', 'It asks: <b>Are you awake?</b>', ['.', '!'], { show: ctx('Eli whispers:', 'are you awake') }),
     W('Which end mark? Who\'s right?', ctx('Shmuli shouts in fear:', 'Get Abba'), ['Dovid', 'A period. It is a command.'], ['Avi', 'A question mark. He needs help.'], 2, 'Shmuli shouts it in fear. A strong command ends with an exclamation mark: <b>Get Abba!</b>', { c: ['Chaim', 'An exclamation mark. He shouts it in fear.'] }),
-    P(WE, sh('Abba turned on the light Eli started to laugh'), ['after Eli', 'after on', 'after light'], 2, '<b>Abba turned on the light.</b> is a whole thought. <b>Eli started to laugh.</b> is the next.'),
+    P(WE, sh('Abba turned on the light Eli started to laugh'), ['after Eli', 'after the', 'after light'], 2, '<b>Abba turned on the light.</b> is a whole thought. <b>Eli started to laugh.</b> is the next.'),
     B('How big the bear is!', 'Shmuli is amazed. Build it.', 'Strong feeling: <b>How big the bear is!</b>', ['.', '?'], { show: ctx('Shmuli is amazed:', 'how big the bear is') }),
     P(KH, sh('give the bear a hug'), ['an exclamation', 'a command', 'a question'], 1, 'It tells someone what to do: a command.'),
     B('Go back to sleep.', 'Abba says it softly. Build it.', 'Said softly: a calm command, <b>Go back to sleep.</b>', ['!', '?'], { show: ctx('Abba says it softly:', 'go back to sleep') }),
