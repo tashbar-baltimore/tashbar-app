@@ -52,7 +52,7 @@
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count each one once.', true];
     PV.ask(sc, { kind: 'who', say: '4 and 2. How many? Who\'s right?', show: F(4, 2),
       opts: [{ name: 'Dovid', say: 'It is 6.', pic: PIC.dovid }, { name: 'Eli', say: 'It is 7.', pic: PIC.eli }], right: 0,
-      why: 'Count each one once: 1, 2, 3, 4, 5, <b>6</b>. Eli counted one two times.', pay: 'Dovid counted each one once!' }, 'learn', PV.go);
+      why: 'Count each one once: 1, 2, 3, 4, 5, <b>6</b>. Eli counted one of them two times.', pay: 'Dovid counted each one once!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put 3 more. Count them all.', true]; PV.ask(sc, join(4, 3), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One more is the next number.', true]; PV.ask(sc, one(7), 'learn', PV.go); } });
@@ -66,7 +66,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Eli counted. What went wrong?', show: F(3, 2) + G4.oopsShow(PIC.eli, 'Eli', '3 + 2 = 6'),
-      opts: ['He counted one two times.', 'Nothing. It is right.', 'He forgot the 2.'], right: 0, n: 'counted twice',
+      opts: ['He counted one of them two times.', 'Nothing. It is right.', 'He forgot the 2.'], right: 0, n: 'counted twice',
       why: 'Count each one once: <b>5</b>.', pay: 'Each one once!' }, 'learn', function () {
       PV.ask(sc, plus(3, 2), 'learn', PV.go);
     });
