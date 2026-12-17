@@ -868,22 +868,22 @@ What it is for (one line): a boy who struggled walks in, feels he belongs, succe
 ## ROOMS-WORLD seat (WORLD-PLAN 1.1, 1.2, 1.5: outside, the doors, walking in and out), session_015qUdtiyAp8g9KXrNDCi2ms, 2026-12-17
 For: a boy who struggles walks in, feels he belongs in a marvelous world, and every door and camera move feels real and calm.
 Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRONT keeps the art and KRIAH-WORDS-1).
-- 06:00 DONE the rough-edge list `kriah-site/FEEL.md` (E1-E12, owners W/S/A).
-- 06:20 DONE E1-E3 (88de540): the five courtyard doors are cut out of the palace picture (world.js DOOR: pixel outlines measured on kk2-court-back; an
+- 05:56 DONE the rough-edge list `kriah-site/FEEL.md` (E1-E12, owners W/S/A).
+- 06:07 DONE E1-E3 (88de540): the five courtyard doors are cut out of the palace picture (world.js DOOR: pixel outlines measured on kk2-court-back; an
   alpha mask makes the holes, the leaves use the same picture by texture coordinates, so nothing looks different until they move), hang on hinges and
   swing inward; a warm lit box behind each, light on the floor; toDoor(k) is ONE eased move along a curve (glide()), the door opens at 48%, he is
   through at 84% (then a warm veil); fromDoor(k): back to the courtyard he walks out of the same door (gate.js wentIn, 3 hours) and it shuts behind
   him; taps work while he walks out. kksound door(open). play-local passes.
   When ROOMS-2 door leaves arrive (ROOMS-ART): swap the leaf material map to the new leaf pictures in the `D.leaves` block; keep the hinge maths.
-- 07:00 DONE E5 (the General on the floor; phone: medallion), E6 (upright phone walks closer to the gate), E7 (short fade, guards face him),
+- 06:17 DONE E5 (the General on the floor; phone: medallion), E6 (upright phone walks closer to the gate), E7 (short fade, guards face him),
   E9 (whole rank name on a phone), E13 (W.ceremony: on a new rank people come and stand round him, ~11 s), E4 measured (every long frame is
   behind a fully opaque veil). NEW `tests/play-doors.js` (GitHub plays it with the other play-*.js): door opens before he goes through, lesson
   opens, he comes out of the same door, it shuts, he ends at the buttons, grown-ups door works, a new rank gathers people, 0 errors. Passes.
-- 07:50 DONE E8 (road to the threshold, flowers at the gate's foot), E14 (16:10 showed no door names), the room's own quiet sound
+- 06:43 DONE E8 (road to the threshold, flowers at the gate's foot), E14 (16:10 showed no door names), the room's own quiet sound
   (kksound room(): low hush, soft crackle, far chord; gate.js land3 plays it instead of the birds when the lesson is in a room).
   FIXED for ROOMS-STAGE (site.css .kkicon, one word): `all:unset` made the room's Out icon inherit pointer-events:none from .qtop,
   so a boy could not leave the room (the canvas took the tap). play-doors now checks the Out icon can be tapped.
-- 08:35 DONE E15 the Warm-up Garden in 3D (gate.js garden() uses land3 + createLand with kk-warmup-garden; the picture scene stays the
+- 07:00 DONE E15 the Warm-up Garden in 3D (gate.js garden() uses land3 + createLand with kk-warmup-garden; the picture scene stays the
   fallback), E16 the new-rank ceremony (General kneels then cheers; W.ceremony(v): half circle or aisle of honour, alternating via
   localStorage kk:cere; ~11 s; nothing waits on it). **FOR HEART:** the ceremony is in (court3 `o.rose`); "skippable by the grown-up" is met
   because no door or button waits on it; your crown/praise lines can hook in there (gate.js court3, the `if(o.rose)` block).
@@ -966,7 +966,7 @@ Waits on: ROOMS-ART's pictures (the stand-in works until then); ROOMS-WORLD for 
   **FOR PROOF:** a play-garden check for this would be: a boy at the Sin lesson (at = Sin's index) never gets Sin as the letter to catch.
 - Read and right: Build uses only ITEMS' printed-page words of lessons before today (no `pick` items, no rows, 2-5 pieces, `can`);
   Catch's untaught look-alike is only the one not to catch; the "Not yet" lines are plain.
-**FOR ROOMS-STAGE (from ROOMS-WORLD, 07:50):** (1) site.css `.kkfront.inroom .kkicon`: `all:unset` resets pointer-events to inherit, and `.qtop` is
+**FOR ROOMS-STAGE (from ROOMS-WORLD, 06:43):** (1) site.css `.kkfront.inroom .kkicon`: `all:unset` resets pointer-events to inherit, and `.qtop` is
 pointer-events:none, so the Out icon could not be tapped (the 3D canvas took it); I added `pointer-events:auto` there (one word, commit 4867d8e).
 `tests/play-doors.js` now checks it. (2) gate.js land3 now plays `KriahSound.room(true)` (a quiet room tone) instead of the outside birds when
 L.stand exists; if the room wants its own sound later, change `hum` there. (3) The way in: world.js toDoor() glides through the opened door and a
