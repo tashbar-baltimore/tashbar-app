@@ -177,9 +177,9 @@ export function createRoom(THREE, canvas, opts){
   tint();
 
   /* ---- the camera: a 7-year-old's eyes, straight on, still; only a slow breath and a little look toward the pointer ---- */
-  const EYE=1.18; let CZ=3.7;   // on a phone (tall screen) he stands further back, so the walls and his lights show beside the stand
+  const EYE=1.18; let CZ=3.7, aimY=2.2;   // on a phone (tall screen) he stands further back, so the walls and his lights show beside the stand
   const ptr={x:0,y:0,tx:0,ty:0}; const move=e=>{ ptr.tx=(e.clientX/innerWidth-.5)*2; ptr.ty=(e.clientY/innerHeight-.5)*2; }; addEventListener('pointermove', move);
-  function size(){ const w=innerWidth, h=innerHeight; R3.setSize(w,h,false); cam.aspect=w/h; CZ = cam.aspect<1 ? 6.2 : 3.7; cam.fov = cam.aspect<1 ? 70 : Math.min(62, Math.max(46, 2*Math.atan(Math.tan(30*Math.PI/180)/cam.aspect*1.6)*180/Math.PI)); cam.updateProjectionMatrix(); }
+  function size(){ const w=innerWidth, h=innerHeight; R3.setSize(w,h,false); cam.aspect=w/h; CZ = cam.aspect<1 ? 6.2 : 3.7; aimY = cam.aspect<1 ? 1.2 : 2.2;   /* a phone looks a little lower: the stand sits higher, room for the guide and the grown-up's strip below */ cam.fov = cam.aspect<1 ? 70 : Math.min(62, Math.max(46, 2*Math.atan(Math.tan(30*Math.PI/180)/cam.aspect*1.6)*180/Math.PI)); cam.updateProjectionMatrix(); }
   size(); addEventListener('resize', size);
   const look = new THREE.Vector3(), v = new THREE.Vector3();
   let on=true, raf=0, last=performance.now(), t0=last;
@@ -187,7 +187,7 @@ export function createRoom(THREE, canvas, opts){
     ptr.x+=(ptr.tx-ptr.x)*Math.min(1,dt*2); ptr.y+=(ptr.ty-ptr.y)*Math.min(1,dt*2);
     const intro = Math.min(1, (t-t0)/1800), e = 1-Math.pow(1-intro, 3);   // the first moment: a soft settle toward the stand
     cam.position.set(Math.sin(t/6000)*.05 + ptr.x*.08, EYE + Math.sin(t/3200)*.012, CZ + (1-e)*1.1);
-    look.set(ptr.x*.35, 2.2 - ptr.y*.12, BZ); cam.lookAt(look);
+    look.set(ptr.x*.35, aimY - ptr.y*.12, BZ); cam.lookAt(look);
     if(hearthL) hearthL.intensity = 8 + 2.5*Math.sin(t/97) + 1.5*Math.sin(t/41);
     flick.forEach((f,n) => { const k = .85 + .15*Math.sin(t/(90+n*37)) + .08*Math.sin(t/53+n); f.material.opacity = Math.min(1, .75*k); f.scale.y = (n?.6:1.2)*k; });
     for(const l of L){ if(l.burst>0){ l.burst = Math.max(0, l.burst-dt/1.4); const k = 1-l.burst; setOn(l, true, Math.min(1, k*1.4)); l.halo.scale.setScalar((l.kind==='star'?.7:1.1)*(1 + 1.6*Math.sin(Math.min(1,k)*Math.PI))); if(!l.burst) l.halo.scale.setScalar(l.kind==='star'?.7:1.1); }
