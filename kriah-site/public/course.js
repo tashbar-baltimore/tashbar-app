@@ -275,7 +275,7 @@ const teachOf = id => { if(TEACH[id]!=null) return TEACH[id]; if(id.startsWith('
 function buildMap(){ SEQ.forEach((s,i)=>{ s.teaches = (s.n||[]).map(sid).filter(Boolean).concat(s.phrase!=null?['PH:'+s.phrase]:[]); s.teaches.forEach(id=>{ if(TEACH[id]==null) TEACH[id]=i; }); s.beats = []; });
   LETTERS.forEach(c=>VOWELS.concat(['cholamvav']).forEach(v=>{ if('ךםןףץ'.includes(c) && v!=='kometz' && v!=='pasach') return; const b = beatOf(c, v), id='B:'+nfc(b.show), i=teachOf(id); if(SEQ[i] && !SEQ[i].beats.includes(id)) SEQ[i].beats.push(id); })); }
 const skillName = id => { const [k,x] = [id.slice(0,id.indexOf(':')), id.slice(id.indexOf(':')+1)];
-  return k==='L' ? NAME[x]||x : k==='N' ? (x==='cholamvav'?'Vov with a dot on top':NEK[x]?NEK[x][1]:x) : k==='RU' ? (RULES[x]?RULES[x].name:x==='kaf-sheva'?'Chaf at the end with a Sheva':x) : k==='PH' ? (PHRASES[+x]?PHRASES[+x].show:'') : x; };
+  return k==='L' ? NAME[x]||x : k==='N' ? (x==='cholamvav'?'Vov with a dot on top':NEK[x]?NEK[x][1]:x) : k==='RU' ? (RULES[x]?RULES[x].name:x==='kaf-sheva'?'Chaf at the end with a Sheva':x) : k==='PH' ? (PHRASES[+x]?PHRASES[+x].show:'') : k==='B' ? (()=>{ const cs=clusters(x), l=lid(cs[0]), vv=cs[1] ? (cs[1].m.includes('\u05BC')?'shuruk':'cholamvav') : vowelOf(cs[0].m); return (NAME[l]||l)+' with '+(vv==='cholamvav'?'Cholam':NEK[vv]?NEK[vv][1]:vv); })() : x; };
 /* the step of the old checkup ladder (brain.js) a skill belongs to: brain.js steps are a view of this one map */
 const stepOf = id => { const [k,x] = [id.slice(0,id.indexOf(':')), id.slice(id.indexOf(':')+1)];
   return k==='L' ? 'let' : k==='N' ? (x==='cholamvav'||x==='shuruk' ? 'vav' : 'nek') : k==='B' ? 'beat' : k==='PH' ? 'phrase' : x==='kaf-sheva' ? 'long' : x; };

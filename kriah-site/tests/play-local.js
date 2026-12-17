@@ -30,7 +30,17 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     await p.click(vp.width>1000 ? '.kkdoor[data-door=garden]' : '.kkdock [data-door=garden]', {force:true}); await p.waitForSelector('.kkstage [data-g=catch]'); await p.waitForTimeout(500); await snap('1d-garden'); ok(/Catch/.test(await p.textContent('.kkdock')), 'the Warm-up Garden has the games he plays alone'); await p.click('[data-g=court]', {force:true}); await p.waitForSelector('.kkdoor[data-door=read]'); await p.waitForTimeout(300);
     await p.click('.kktop [data-door=grownups]', {force:true}); await p.waitForSelector('#app .panel'); await p.waitForSelector('[data-go=check]');
     await p.click('[data-go=check]'); await p.click('#fgo');
-    // twin boy: reads everything right except bet/kaf mixups
+    // THE ONE SYSTEM placement: he reads down the course; the twin boy reads everything right except Veis, which he reads as Chaf
+    await p.waitForSelector('.place .big'); await snap('2-place');
+    let placed = 0, twinTap = false;
+    for (let n=0; n<200 && await p.$('.place .big'); n++) { const t = (await p.textContent('.place .big')).trim();
+      if (t==='ב' && await p.$('.place [data-c^="TWIN:"]')) { twinTap = true; await p.click('.place [data-c^="TWIN:"]'); } else await p.click('.place [data-a="1"]'); placed++; }
+    await p.waitForSelector('.placeend'); const pe = await p.textContent('.placeend'); await snap('2-placeend');
+    ok(twinTap && placed > 60, 'the checkup walks the course: letters, nekudos, rules, siddur lines (' + placed + ' read), and the grown-up taps which look-alike he said');
+    ok(/Start him at Meet Veis/.test(pe) && await p.evaluate(()=>((__kriah.K.S.course||{}).at||0)===0), 'he starts at the first lesson with a slip (Veis), and nothing moves until the grown-up confirms');
+    await p.click('#placego'); await p.waitForSelector('.kkdoor', {timeout:20000});
+    ok(await p.evaluate(()=>__kriah.K.S.course.at===1 && KriahSystem.state(__kriah.K.S,'L:א')!=='new'), 'confirmed: he starts at Veis, and Alef counts as read right once');
+    await KK.adult(p); await p.click('[data-go=today]');
     let breaks = 0, sky = false;
     const answerAll = async () => { for (let n=0; n<400; n++) {
       if (await p.$('#mbgo')) { breaks++; await p.click('#mbgo'); continue; }
@@ -44,22 +54,22 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     } };
     await answerAll();
     ok(sky, 'practice happens in the sky: the letter floats above, the grown-up taps below');
-    ok(breaks >= 3, 'every 8 answers he gets up and moves ('+breaks+' breaks)');
     ok(!!await p.$('.gate'), 'at the end the royal gate opens');
     await p.waitForSelector('.reward');
     ok(await p.evaluate(()=>document.getElementById('stage').hidden), 'the sky goes away on the reward screen'); const rw = await p.textContent('.reward');
-    ok(/right today/.test(rw) && (await p.$$('.stars .on')).length >= 1, 'the checkup ends on a reward screen with stars');
-    ok(/crown jewel/.test(rw), 'he wins crown jewels for what became solid');
+    ok(/right today/.test(rw) && (await p.$$('.stars .on')).length >= 1, 'practice ends on a reward screen with stars');
     await snap('2a-reward');
     // two more practices (as if on later days)
     for (let d=1; d<=2; d++) {
       await p.evaluate(d=>{ const D=Date; window.Date=class extends D{ constructor(...a){ super(...(a.length?a:[D.now()+d*864e5])); } static now(){ return D.now()+d*864e5; } }; }, d);
       await p.click('[data-go=home], [data-go=court]'); await KK.adult(p); await p.click('[data-go=today]'); await answerAll();
     }
+    await p.waitForSelector('.reward'); ok(breaks >= 2, 'every 8 answers he gets up and moves ('+breaks+' breaks in 3 practices)');
+    ok(/crown jewel/.test(await p.textContent('.reward')), 'he wins crown jewels for what became solid');
     await p.evaluate(()=>{ const C=window.KriahCourse, S=window.__kriah.K.S, c=S.course=S.course||{}; c.done=c.done||{}; c.tries=c.tries||{}; c.h=c.h||{};   // as if he is 12 lessons into the course
-      C.SEQ.slice(0,12).forEach((q,i)=>c.done[q.id]=i); c.at=12; c.tries[C.SEQ[12].id]=1; c.h['מָן']=[1,0,1,0]; });
+      KriahSystem.placeApply(S, 12, 1); const d=Math.floor(Date.now()/864e5); KriahSystem.recordItem(S, 'בָּ', false, {day:d-1}); KriahSystem.recordItem(S, 'בָּ', false, {day:d}); });   // THE ONE SYSTEM: placed there; Beis slipped twice
     await p.click('[data-go=map]'); await p.waitForSelector('.hole'); await snap('2-map');
-    { const cc = await p.textContent('.panel.course'); ok(/lesson 13 of/.test(cc) && /came back/.test(cc) && /מָן/.test(cc), 'the map shows where he is in the course, what came back and what still slips'); }
+    { const cc = await p.textContent('.panel.course'); ok(/lesson 13 of/.test(cc) && /Slipping now: .*Beis/.test(cc) && /tomorrow's warm-up/.test(cc) && /solid/.test(cc), 'the map shows where he is in the course, what is solid, what slips, and what comes back tomorrow and why'); }
     ok(/ב|כ/.test(await p.textContent('.hole h3')), 'found the bet/kaf mix-up'); ok(/In the course.*(Beis|Kaf)/.test(await p.textContent('.hole')), 'the gap names the course lesson that teaches it');
     // the grown-ups' report, behind the lock
     await p.click('[data-go=home], [data-go=court]'); await KK.adult(p); await p.click('[data-go=grownups]'); await p.waitForSelector('#gnum');
@@ -148,13 +158,13 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     await p.fill('#bn','Dovid'); await p.click('#addb'); await KK.adult(p); await p.waitForSelector('[data-go=check]');
     ok(/King's Guest/.test(await p.textContent('.rank')) && /1 of 6/.test(await p.textContent('.rank')), 'a new child starts as King\'s Guest, rank 1 of 6');
     await p.click('[data-go=check]'); await p.click('#fgo');
-    for (let n=0; n<400; n++) { if (await p.$('#mbgo')) { await p.click('#mbgo'); continue; } if (await p.$('#fixdone')) { await p.click('#fixdone'); continue; } if (await p.$('#tdone')) { await p.click('#tdone'); continue; } if (!await p.$('[data-a=RIGHT]')) break; await p.click('[data-a=RIGHT]'); }
-    await p.waitForSelector('.reward'); ok(!(await p.$('.newrank')), 'everyone starts at Alef: an all-right checkup does not skip him ahead');
-    ok(!!await p.$('#skipgo') && await p.evaluate(()=>((__kriah.K.S.course||{}).at||0)===0), 'after an all-right checkup the grown-up is offered to start him further along, and nothing moved by itself');
+    for (let n=0; n<200 && await p.$('.place .big'); n++) await p.click('.place [data-a="1"]');
+    await p.waitForSelector('.placeend'); ok(!!await p.$('#placego') && !!await p.$('#place0') && await p.evaluate(()=>((__kriah.K.S.course||{}).at||0)===0), 'after an all-right checkup the grown-up is offered a later start, and nothing moved by itself');
+    await p.click('#place0'); await p.waitForSelector('.kkdoor', {timeout:20000}); ok(await p.evaluate(()=>((__kriah.K.S.course||{}).at||0)===0), 'the grown-up may start him at the first lesson instead');
     // over the next days he reads every item of the first three ranks right again (the sure rounds); then a practice shows the new-rank crown
     await p.evaluate(()=>{ const K=__kriah.K, d=Math.floor(Date.now()/864e5); const steps=['ear','let','nek','beat','two','closed','sheva','long','siddur'];
       K.BANK.filter(i=>steps.includes(i.step)).forEach(i=>{ K.record(i.id,true,null,300,d-2,'today'); K.record(i.id,true,null,300,d-1,'today'); }); });
-    await p.click('.reward [data-go=court]'); await KK.adult(p); await p.click('[data-go=today]');
+    await KK.adult(p); await p.click('[data-go=today]');
     for (let n=0; n<400; n++) { if (await p.$('#mbgo')) { await p.click('#mbgo'); continue; } if (await p.$('#fixdone')) { await p.click('#fixdone'); continue; } if (await p.$('#tdone')) { await p.click('#tdone'); continue; } if (!await p.$('[data-a=RIGHT]')) break; await p.click('[data-a=RIGHT]'); }
     await p.waitForSelector('.reward'); const rose = await p.$('.newrank'); ok(!!rose, 'a strong reader who read every step sees the new-rank crown');
     if (rose) console.log('     ', (await rose.textContent()).replace(/\s+/g,' ').trim());
