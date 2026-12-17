@@ -1030,6 +1030,8 @@ TAKEN OVER 2026-12-17 13:29 UTC by session_01NmKrTixziHtRZZQrFBNU7P (quiet since
   play-doors does. Passes from a clean checkout at both sizes. (A scratch sweep with motion on must do the same.)
 - Looked: a phone where 3D cannot load (lib 404) gets the 2D land with the card at the top of the wall, fine. A motion-on sweep with SPEED=3
   can catch a card mid-slide and call it "off the screen": not a fault on screen.
+- 3D sweep DONE: lessons 0-36 at 390 in the real 3D room (motion on, SwiftShader, three.js from web/vendor) all play to 3 stars, every check
+  passes; with lessons 37-66 (earlier) every lesson has now played in the room at both sizes. Looked at L9 fix it and L21 check at 390: right.
 - REVIEW: #1510 Adon Olam and #1511 Morning brachos read letter by letter, all right; FOR LIB (LANES): the book lacks the first and last brachos.
 NEXT (exact):
 1. When KRIAH-ROOMS-1 arrives and ROOMS-ART has run room-intake: open each room (scratch look.js I=<first lesson of the land>), set
