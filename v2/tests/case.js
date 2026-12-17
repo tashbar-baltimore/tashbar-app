@@ -35,7 +35,7 @@ module.exports = async function (browser) {
   });
   {   /* CASE-GDIR-2 review: the build copies only sounds written out in full, so every sound the game plays must be named '/sounds/<name>.mp3' */
     const src = fs.readFileSync(path.join(R, 'v2', 'app', 'games', 'case', 'game.js'), 'utf8'), full = new Set((src.match(/\/sounds\/([a-z0-9-]+)\.mp3/g) || []).map(x => x.slice(8, -4)));
-    const used = new Set(); src.replace(/SND\.(?:play|music)\('([a-z0-9-]+)'/g, (m, n) => used.add(n)); src.replace(/'(mus-[a-z0-9-]+)'/g, (m, n) => used.add(n));
+    const used = new Set(); src.replace(/'([a-z0-9-]+)'/g, (m, n) => { if (/^(sfx|mus|game-sfx|game-jingle|game-music)-/.test(n)) used.add(n); });   /* every quoted sound name, a ternary's too (CASE-GDIR-2-FIX note) */
     const miss = [...used].filter(n => !full.has(n) || !fs.existsSync(path.join(R, 'art', 'sounds', n + '.mp3')));
     if (miss.length) out.fails.push('Case sounds: not named in full or not in art/sounds: ' + miss.join(', ')); else out.oks.push('Case sounds: all ' + used.size + ' sounds are named in full and in art/sounds (the build copies them)'); }
   if (bad.length) out.fails.push('Case bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Case bank: 21 levels in order, all ' + n + ' documents: keys, judge, tiles, blocks, parts and reasons right');
@@ -55,6 +55,27 @@ module.exports = async function (browser) {
     if (it.kind === 'multi') { const ix = a.split(',').map(Number), tap = m ? ix.slice(0, -1).concat(ix.length > 1 ? [] : [ix[0] === 0 ? 1 : 0]) : ix; for (const i of tap) await pg.click('.cf-w[data-i="' + i + '"]'); return pg.click('#send'); }
     if (it.kind === 'order') { const ps = a.split(' | '); if (m) ps.reverse(); for (const p of ps) await pg.click('.cf-part[data-i="' + it.parts.indexOf(p) + '"]'); return pg.click('#send'); }
   }
+  async function opening(w, h) {   /* GSHARED: the first visit opens with the story shown (3 paintings, a voice line each), then the first note */
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { window.GKIT_SPEED = 20; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    try {
+      await pg.goto('http://v2.test/games/case/index.html'); await pg.waitForFunction(() => window.__case && document.querySelector('#go'), null, { timeout: 60000 });
+      await pg.click('#go'); await pg.waitForFunction(() => window.GKIT && GKIT.state.opening && GKIT.state.opening.scene >= 0, null, { timeout: 20000 });
+      const pics = await pg.evaluate(() => [...document.querySelectorAll('img')].filter(i => i.closest('[class^="gk-"]')).map(i => i.naturalWidth));
+      await pg.waitForFunction(() => window.__case.state().armed, null, { timeout: 90000 });
+      const st = await pg.evaluate(() => ({ o: GKIT.state.opening, w: GKIT.warnings }));
+      if (!st.o.done || st.o.of !== 3) out.fails.push('Case opening ' + w + ': ' + JSON.stringify(st.o));
+      else if (st.w.length) out.fails.push('Case opening ' + w + ': kit warnings: ' + st.w.join('; '));
+      else if (!pics.length || pics.some(x => !x)) out.fails.push('Case opening ' + w + ': pictures missing (' + pics.join(',') + ')');
+      else if (errs.length) out.fails.push('Case opening ' + w + ': page errors: ' + errs.slice(0, 2).join(' | '));
+      else out.oks.push('Case opening ' + w + ': 3 paintings play by themselves, then the first note');
+    } catch (e) { out.fails.push('Case opening ' + w + ': ' + String(e).slice(0, 200)); }
+    await ctx.close();
+  }
   async function play(w, h, lv, docs, miss) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
@@ -65,12 +86,13 @@ module.exports = async function (browser) {
     const tag = w + 'x' + h + ' ' + lv;
     try {
       await pg.goto('http://v2.test/games/case/index.html?lv=' + lv); await pg.waitForFunction(() => window.__case, null, { timeout: 60000 });
-      let missed = 0, sent = 0, sawWhy = false, keyOnPage = false, small = ''; const seen = {}; let twice = false;
+      let big = 0, missed = 0, sent = 0, sawWhy = false, keyOnPage = false, small = ''; const seen = {}; let twice = false;
       for (let k = 0; k < docs; k++) {
         await pg.waitForFunction(() => { const s = window.__case.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
         const s = await pg.evaluate(() => { const s = window.__case.state(); return { R: !!s.R, cur: s.cur, again: /Again/.test((document.querySelector('.cf-dochead small') || {}).textContent || ''), seq: s.seq }; });
         if (!s.R) break;
         keyOnPage = keyOnPage || /"right"|"fixed"/.test(JSON.stringify(await pg.evaluate(() => window.__case.state().cur)));
+        if (await pg.evaluate(() => /big clue/.test((document.querySelector('.cf-dochead small') || {}).textContent || ''))) { await pg.waitForTimeout(1500); big = Math.max(big, await pg.evaluate(() => window.__case.W.darkness())); }
         const id = s.cur.lv + ':' + s.cur.i; if (!s.again && seen[id]) twice = true; seen[id] = 1;
         small = small || await pg.evaluate(() => { const b = [...document.querySelectorAll('.cf-doc button:not(:disabled), .cf-hear, .cf-how')].find(b => b.getBoundingClientRect().height < 63.5); return b ? b.className + ' ' + Math.round(b.getBoundingClientRect().height) + 'px' : ''; });
         const m = !s.again && miss.indexOf(k) >= 0; if (m) missed++; sent++;
@@ -96,8 +118,15 @@ module.exports = async function (browser) {
         else if (!sd.loaded.includes('mus-silly-think') || !sd.loaded.includes('sfx-thunk')) out.fails.push('Case ' + tag + ': library sounds did not load: ' + JSON.stringify(sd.loaded));
         else out.oks.push('Case ' + tag + ': library music and sounds load (' + sd.loaded.length + ')'); }
       if (miss.length && !sawWhy) out.fails.push('Case ' + tag + ': How to do it after a miss has no full card with "Remember"');
+      if (docs >= 30) { if (big < 0.5) out.fails.push('Case ' + tag + ': the last 3 notes are not the big clue (darkness ' + big.toFixed(2) + ')'); else out.oks.push('Case ' + tag + ': the last 3 notes are the big clue (the street darkens to ' + big.toFixed(2) + ')'); }
       if (docs >= 30) {
-        await pg.waitForSelector('.cf-endcard', { timeout: 60000 }).catch(() => {});
+        await pg.waitForSelector('.gk-payok, .cf-endcard', { timeout: 60000 }).catch(() => {});
+        if (20 - missed >= 16) {   /* GSHARED: a passed run shows the payoff first: the place, its people cheering, the stars, one line */
+          const py = await pg.evaluate(() => { const r = document.querySelector('.gk-pay'); return r && { imgs: [...r.querySelectorAll('img')].map(i => i.naturalWidth), line: (r.querySelector('.gk-payline') || {}).textContent || '' }; });
+          if (!py) out.fails.push('Case ' + tag + ': a passed run shows no payoff');
+          else if (py.imgs.length < 3 || py.imgs.some(x => !x)) out.fails.push('Case ' + tag + ': payoff pictures missing (' + py.imgs.join(',') + ')');
+          else out.oks.push('Case ' + tag + ': the payoff shows the place and ' + (py.imgs.length - 1) + ' people: "' + py.line + '"');
+          if (py) await pg.click('.gk-payok'); await pg.waitForSelector('.cf-endcard', { timeout: 30000 }).catch(() => {}); }
         if (!await pg.$('.cf-endcard')) out.fails.push('Case ' + tag + ': the run did not reach its end card');
         const st = await pg.evaluate(() => window.__case.state().stage);
         if (st.firstTry !== 20 - missed) out.fails.push('Case ' + tag + ': paid ' + st.firstTry + ' first-try documents, want ' + (20 - missed));
@@ -108,6 +137,7 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push('Case ' + tag + ': ' + String(e).slice(0, 200)); }
     await ctx.close();
   }
+  await opening(1366, 768); await opening(390, 844);
   await play(1366, 768, 'M1', 30, [2, 9]);
   await play(390, 844, 'Q1', 5, [1]);
   await play(390, 844, 'X1', 4, [0]);

@@ -181,3 +181,16 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-17 day: PROMPT-V6 sections 1-2 for a fresh morning (every seat taken over from its HANDOFF, finish the half-done first); reviews first; 2L links the 9 Level 6 math lessons; seat GSHARED builds the shared game parts once; game seats never wait for a re-score; section 4: work answers from the screen, vary who's right, re-test after every fix.
 - 2026-12-17 2L: Level 3 math time3, per3, unit3, dec3, geo3 and Level 6 math exp7, prop7, dec7, gcf7, frac7, int7a, int7b, expr7, eq7 (all passed review) are linked in program.json, the board and the all page; the last MATH-L3-G notes are fixed (per3 triangles drawn to their own lengths).
 - Waits: nothing; 2L builds Level 4 math next (12 skills missing, 5 a batch).
+
+- 2026-12-17, 3G2 The Case Files: every sound now reaches the live site (named in full, preloaded at the first tap); review CASE-GDIR-2-FIX passed (REV4).
+- Next: the story shown at the start and a cheering payoff at each win (CASE-GKIT, waits for review); then suspense.
+
+- 2026-12-17, GSHARED: the shared game parts are in the stage for every game (`v2/app/stage/game-kit.js`, `GKIT`): a 3-picture opening that plays itself with a voice line and Skip, the miss in one short line, recorded music and sounds, and the payoff shown with the story's people; reviews GSHARED-1 and GSHARED-1-FIX passed (REV5, 2G2).
+- Waits: each game seat switches its game to it (`docs/v2-all/program/GSHARED.md`); Sky Bridges and Case Files have begun.
+- 2026-12-17 15:25 UTC (REV3, WS-G2-D-FIX2): Level 2 spelling Units 26-30 now meet every rule (ws27-29 passed re-review, 0 wrong answers); all of Level 2 spelling (Units 1-30) meets the rules.
+- Waits: 1L/FIX4 to rotate who is right in the Who's right? of ws16-30 (Avi right in all 15, MISTAKES 85) and name the sound in ws27's o/e tap.
+- 2026-12-17 16:05 UTC (REV3, MATH-L4-A): Level 4 math ang5, shp5, efr5, mix5, afr5 meet every rule (review Pass, 0 wrong answers); all 347 built lessons meet every rule.
+- Waits: nothing for these five; three small notes for 2L's next edit (efr5 equal-share ask, shp5 scalene in angle items, ang5 unused code).
+
+- 2026-12-17, 3G2 The Case Files: the story is shown in three paintings at the start, and Reb Tzvi's town cheers at every win (CASE-GKIT passed, REV4).
+- Next: the big clue (the last 3 notes in a darkening street), waits for review as CASE-SUSP; story pictures wait on GAME-E4-3.

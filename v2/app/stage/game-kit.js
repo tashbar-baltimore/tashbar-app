@@ -54,29 +54,40 @@
     }, 120);
     return function () { gone = true; clearInterval(iv); };
   }
+  /* stop the voice now (REV5 GSHARED-1: STAGE.speak('') returns before it cancels, so Skip and Next left the line talking) */
+  function hush() { try { S.speak(''); if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
+  K.hush = hush;
+  /* the people of a scene: side by side on each side, never on top of each other; h (their height, % of the screen) only when the
+     game gives it, so the phone size in game-kit.css wins otherwise; 3 or more people stand smaller (REV5 GSHARED-1) */
   function people(list, cls) {
+    var at = { left: 0, right: 0, center: 0 };
     return (list || []).map(function (p, i) {
-      var side = p.side || (i % 2 ? 'right' : 'left');
-      return '<img class="gk-who gk-' + side + (p.flip ? ' gk-flip' : '') + ' ' + (cls || '') + '" style="--gk-h:' + (p.h || 62) + '%;--gk-d:' + (i * 0.35).toFixed(2) + 's" src="' + esc(pic(p.pic)) + '" alt="' + esc(p.alt || '') + '">';
+      var side = p.side || (i % 2 ? 'right' : 'left'), j = at[side]++;
+      return '<img class="gk-who gk-' + side + (p.flip ? ' gk-flip' : '') + ' ' + (cls || '') + '" style="' + (p.h ? '--gk-h:' + p.h + '%;' : '') + '--gk-j:' + j + ';--gk-d:' + (i * 0.35).toFixed(2) + 's" src="' + esc(pic(p.pic)) + '" alt="' + esc(p.alt || '') + '">';
     }).join('');
   }
 
   /* ---------- 1. the opening: GKIT.opening({ title, scenes: [{ bg, alt, line, who: [{ pic, alt, side, h, flip }] }] x3, music, onDone })
      It plays by itself: each painted scene slowly pans, its people step in and move, the guide's voice says its one line, and the next
      scene follows when the voice is done. Skip is always there. Call it from your Start button (that tap lets the browser play sound). */
+  /* ground: where the people's feet stand, % up from the bottom of the painting's screen (each painting has its own floor);
+     focus: { x, y, zoom } shows one part of a painting (x, y in % of the picture), so one painting can give a close scene on purpose */
+  function frame(o) { var f = o.focus || null;
+    return (o.ground != null ? '--gk-g:' + o.ground + '%;' : '') + (f ? '--gk-ox:' + (f.x == null ? 50 : f.x) + '%;--gk-oy:' + (f.y == null ? 50 : f.y) + '%;--gk-z:' + (f.zoom || 1.6) + ';' : ''); }
   K.opening = function (o) {
     o = o || {}; var sc = (o.scenes || []).slice(0, 3); if (sc.length < 3) K.warnings.push('opening has ' + sc.length + ' scenes (want 3)');
-    sc.forEach(function (s) { check('opening', s.line); pic(s.bg); });
+    sc.forEach(function (s, i) { check('opening', s.line); pic(s.bg);
+      for (var j = 0; j < i; j++) if (sc[j].bg === s.bg && !s.focus && !sc[j].focus) K.warnings.push('opening scenes ' + (j + 1) + ' and ' + (i + 1) + ' show the same painting the same way (use 3 different paintings, or focus on a part)'); });
     var root = document.createElement('div'); root.className = 'gk-open'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', o.title || 'The story');
     root.innerHTML = sc.map(function (s, i) {
-      return '<figure class="gk-scene" data-i="' + i + '"><img class="gk-bg" src="' + esc(pic(s.bg)) + '" alt="' + esc(s.alt || '') + '">' + people(s.who) +
+      return '<figure class="gk-scene gk-n' + Math.min(4, (s.who || []).length) + '" data-i="' + i + '" style="' + frame(s) + '"><img class="gk-bg" src="' + esc(pic(s.bg)) + '" alt="' + esc(s.alt || '') + '">' + people(s.who) +
         '<figcaption class="gk-line">' + (i === 0 && o.title ? '<b class="gk-title">' + esc(o.title) + '</b>' : '') + '<span>' + esc(s.line) + '</span></figcaption></figure>';
     }).join('') + '<div class="gk-dots">' + sc.map(function (s, i) { return '<i data-i="' + i + '"></i>'; }).join('') + '</div>' +
       '<button class="gk-skip" type="button">Skip</button>';
     document.body.appendChild(root);
     var i = -1, stop = null, ended = false, st = K.state.opening = { scene: -1, of: sc.length, done: false, skipped: false };
     if (o.music) K.music.play(o.music);
-    function finish(skipped) { if (ended) return; ended = true; if (stop) stop(); st.done = true; st.skipped = !!skipped; S.speak('');
+    function finish(skipped) { if (ended) return; ended = true; if (stop) stop(); st.done = true; st.skipped = !!skipped; hush();
       root.classList.add('gk-out'); setTimeout(function () { root.remove(); if (o.onDone) o.onDone({ skipped: !!skipped }); }, still ? 0 : 450); }
     function show(n) {
       if (ended) return; if (n >= sc.length) return finish(false);
@@ -102,7 +113,7 @@
       '<button class="st-go gk-gotit" type="button">' + esc(o.go || 'Got it') + '</button></div>';
     host.appendChild(bar); K.sound(o.sound || 'game-sfx-soft-miss', 0.55); S.speak(o.line); K.music.level(0);
     var gone = false, h = {
-      close: function (quiet) { if (gone) return; gone = true; st.open = false; bar.remove(); openMiss = null; if (!quiet && o.onGo) o.onGo(); }
+      close: function (quiet) { if (gone) return; gone = true; st.open = false; hush(); bar.remove(); openMiss = null; if (!quiet && o.onGo) o.onGo(); }
     };
     bar.querySelector('.gk-gotit').onclick = function () { h.close(false); };
     var hw = bar.querySelector('.gk-how'); if (hw) hw.onclick = function () { st.how = true; o.howTo(h); };
@@ -119,12 +130,12 @@
     var root = document.createElement('div'), stars = Math.max(0, Math.min(3, o.stars == null ? 3 : o.stars)), st = K.state.payoff = { line: o.line, stars: stars, open: true };
     root.className = 'gk-pay'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', o.line || 'Well done');
     var sparks = ''; if (!still) for (var j = 0; j < 26; j++) sparks += '<i style="left:' + (4 + Math.random() * 92).toFixed(1) + '%;--gk-d:' + (Math.random() * 1.6).toFixed(2) + 's;--gk-x:' + ((Math.random() - 0.5) * 80).toFixed(0) + 'px;--gk-c:' + ['#ffd54a', '#fff3b0', '#ffb74d', '#ffffff'][j % 4] + '"></i>';
-    root.innerHTML = '<div class="gk-payscene"><img class="gk-bg" src="' + esc(pic(o.bg)) + '" alt="' + esc(o.alt || '') + '">' + people(o.who, 'gk-cheer') + '<div class="gk-sparks">' + sparks + '</div></div>' +
+    root.innerHTML = '<div class="gk-payscene gk-n' + Math.min(4, (o.who || []).length) + '" style="' + frame(o) + '"><img class="gk-bg" src="' + esc(pic(o.bg)) + '" alt="' + esc(o.alt || '') + '">' + people(o.who, 'gk-cheer') + '<div class="gk-sparks">' + sparks + '</div></div>' +
       '<div class="gk-paycard"><div class="gk-stars" aria-label="' + stars + ' of 3 stars">' + [0, 1, 2].map(function (k) { return '<b class="' + (k < stars ? 'on' : '') + '" style="--gk-d:' + (0.5 + k * 0.35) + 's">★</b>'; }).join('') + '</div>' +
       '<p class="gk-payline">' + esc(o.line) + '</p><button class="st-go gk-payok" type="button">' + esc(o.go || 'Next') + '</button></div>';
     document.body.appendChild(root);
     K.sound(o.jingle || 'game-jingle-summit', 0.7); S.speak(o.line);
-    var gone = false; function close() { if (gone) return; gone = true; st.open = false; S.speak(''); root.remove(); if (o.onDone) o.onDone(); }
+    var gone = false; function close() { if (gone) return; gone = true; st.open = false; hush(); root.remove(); if (o.onDone) o.onDone(); }
     root.querySelector('.gk-payok').onclick = close;
     return { close: close, el: root };
   };

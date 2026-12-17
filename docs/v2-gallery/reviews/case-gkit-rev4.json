@@ -1,0 +1,28 @@
+{
+ "batch": "CASE-GKIT",
+ "reviewer": "REV4 (session_01AAtYykRynEqGXKBtwsjiqS, built none of the Case Files or the stage)",
+ "date": "2026-12-17",
+ "kind": "game step review",
+ "files": [
+  "v2/app/games/case/game.js (story, payoff, PIC/WHO/PAY)",
+  "v2/tests/case.js"
+ ],
+ "how": "Read story(), payoff() and the title change in game.js (commit b84399ed5). Played with fresh storage on a fresh build at 1366x768 and 390x844 (scale 1): the opening at real speed (the test runs it 20x faster), a frame of each of the 3 scenes; then M1 played to its end at both sizes (22-24 documents, misses on purpose) and the payoff seen 1.5 s after it opens. All 10 pictures it names are in art/pics. node v2/tests/case.js unchanged: see 'test'. Sound not heard (headless).",
+ "verdict": "Pass for the step, 0 wrong answers (no new questions; every line he reads is 12 words or fewer)",
+ "seen": [
+  "Opening scene 1 (the shul, 'Two weeks before Pesach, the shul's tzedakah box is gone!'): Avi and Dov point at the empty wall; the title 'The Case Files' over the line. Scene 2 (a street, 'Reb Tzvi of the Herald reads every note in town.'): Reb Tzvi with his paper. Scene 3 (the town square, 'One wrong mark can fool everyone. Help us find it!'): Reb Tzvi and the boys together. Three different paintings, each stays at least 2.6 s, dots and Skip at the top, the line in a dark band at the bottom that covers no one at 390.",
+  "After the opening: the first note of M1 on the street, with Reb Tzvi and the boys in the street ahead (no read-out story card any more).",
+  "Payoff after a passed M1 run (1366 and 390): the market painting, the baker with challos and the two boys cheering, falling sparks, stars (2 at 1366 with 2 misses, 3 at 390 with 1), 'Notes read! They go up on the case board.', one gold Next. At 390 the people are big and none is cut off."
+ ],
+ "picture_rules": "Men and boys only, modest; kosher (challah); no words in any picture (Reb Tzvi's paper shows only grey lines); the shul's aron with a plain curtain, no symbols of other religions.",
+ "scores_for_this_step": {
+  "1 story and goal": "4 (GDIR 3 on 5ec74831d): the goal is shown in three paintings with the people, not read, and the place's people react when he wins",
+  "8 progress": "4, unchanged"
+ },
+ "small_notes": [
+  "Scene 1 says the box is gone but never shows it: when GAME-E4-3 arrives, a picture of the empty shelf (or the box in the hands of Reb Ephraim before it went missing) would make 'gone' land for the youngest readers.",
+  "The miss staying the Case Files' own one line on the note is accepted (the note itself is where the mistake shows; RULES 15)."
+ ],
+ "wrong_answers": [],
+ "test": "node v2/tests/case.js on b84399ed5, unchanged: 10 OK, 0 FAIL (opening at 1366 and 390; payoff at 1366; 536 documents)."
+}

@@ -53,7 +53,8 @@
         why: mt(w, a, b) + ' = ' + N + '/' + b + '. ' + N + ' − ' + c + ' = ' + n + '. <b>' + n + '/' + b + '</b>.' }; },
     /* a cup story, worked from its words */
     story: function (what) { var T = { sugar: 8, oil: 4, water: 3, honey: 8 }, w = what || PV.pick(Object.keys(T)), t = [w, T[w]], b = t[1], add = R(0, 1), a = add ? R(1, b - 2) : R(2, b - 1), c = add ? R(1, b - 1 - a) : R(1, a - 1), n = add ? a + c : a - c;   /* in all stays under 1 cup */
-      return { kind: 'pad', n: n, max: 2, say: add ? 'Avi pours ' + a + '/' + b + ' cup of ' + t[0] + '. Then ' + c + '/' + b + ' cup more. How much in all?' : 'The cup has ' + a + '/' + b + ' cup of ' + t[0] + '. Avi uses ' + c + '/' + b + ' cup. How much is left?',
+      return { kind: 'pad', n: n, max: 2, say: add ? PV.pick(['Avi pours ' + a + '/' + b + ' cup of ' + t[0] + '. Then ' + c + '/' + b + ' cup more. How much in all?', 'The bowl has ' + a + '/' + b + ' cup of ' + t[0] + '. Avi adds ' + c + '/' + b + ' cup. How much now?'])
+          : PV.pick(['The cup has ' + a + '/' + b + ' cup of ' + t[0] + '. Avi uses ' + c + '/' + b + ' cup. How much is left?', 'The cup has ' + a + '/' + b + ' cup of ' + t[0] + '. Avi pours out ' + c + '/' + b + ' cup. How much now?']),
         show: big('?/' + b + ' cup'), short: (add ? a + '/' + b + ' + ' + c + '/' + b : a + '/' + b + ' − ' + c + '/' + b) + ' cup',
         why: (add ? a + ' + ' + c : a + ' − ' + c) + ' = ' + n + ' pieces: <b>' + n + '/' + b + ' cup</b>.' }; }
   };
@@ -77,7 +78,7 @@
     PV.ask(sc, { kind: 'pad', n: 11, max: 2, say: 'Warm-up! Change it to a fraction.', show: big(mn(2, 3, 4) + ' = ?/4'), short: '2 and 3/4', why: '2 × 4 = 8. 8 + 3 = <b>11</b>. 11/4.' }, 'learn', PV.go);
   } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'fcmp', bare: true, a1: 1, b1: 2, a2: 3, b2: 8, say: 'Warm-up! Compare. Tap <, = or >.', short: '1/2 ? 3/8', why: '1/2 = 4/8, and 4/8 is more than 3/8. <b>1/2 &gt; 3/8</b>.' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'fcmp', bare: true, a1: 1, b1: 2, a2: 3, b2: 8, n: '>', say: 'Warm-up! Compare. Tap <, = or >.', short: '1/2 ? 3/8', why: '1/2 = 4/8, and 4/8 is more than 3/8. <b>1/2 &gt; 3/8</b>.' }, 'learn', PV.go);
   } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: add', run: function (sc) {
     G4.worked(sc, 'Add <em>2/8 + 3/8</em>.', [bars([[2, 8], [3, 8]]), bars([[2, 8], [3, 8]]), bars([[5, 8]])],
@@ -100,7 +101,7 @@
     PV.ask(sc, { kind: 'who', say: '3/8 + 2/8 = ? Who\'s right?', show: bars([[3, 8], [2, 8]]),
       opts: [{ name: 'Avi', say: '5/16', pic: PIC.avi }, { name: 'Chaim', say: '5/8', pic: PIC.chaim }, { name: 'Eli', say: '1/8', pic: PIC.eli }], right: 1,
       why: '3 eighths and 2 more eighths: <b>5/8</b>. Avi added the bottoms too. Eli took away.', pay: 'Chaim kept the eighths!' }, 'learn', PV.go); } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['In all: add. Left: take away.', true]; PV.ask(sc, I.story(), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Does the cup get more or less?', true]; PV.ask(sc, I.story(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Wholes with wholes, pieces with pieces.', true]; PV.ask(sc, I.mixAdd(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five steps of the recipe */

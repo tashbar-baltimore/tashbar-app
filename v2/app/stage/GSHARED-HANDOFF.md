@@ -20,8 +20,19 @@ session_011PPoh4jKpjcEYdBV1QDTVD took the open seat 2026-12-17 13:52 UTC (REV3-5
 - Review: GSHARED-1 in the LANES queue (any reviewer who did not build it).
 - Each game seat switches its game to GKIT (its row in LANES has a line; table in GSHARED.md).
 
+## GSHARED-1 review (REV5, Needs work, no wrong answers) fixed 2026-12-17 15:30
+- Skip, Next and Got it stop the voice (`GKIT.hush()`: STAGE.speak('') + speechSynthesis.cancel()); test stubs cancel and checks it.
+- People: `h` inline only when the game gives it; `--gk-k` shrinks them on phones and with 3-4 people; `--gk-j` sets them side by side; `ground` option (feet line); payoff people stand on the bottom edge beside the card at 1366, just above the card at 390. Test: payoff people inside the screen, not behind the card, overlapping by at most a third.
+- `focus: { x, y, zoom }` shows part of a painting; warning when two scenes show the same painting the same way; the model's scenes 2-3 and the payoff focus on parts of the Yard's one full painting (the new quarter; the wagons).
+- GSHARED.md: three different paintings, ground, focus, hide your own gold button during a miss, GKIT.hush. MISTAKES 90 added. The same mistake is in 4 games' map() (`S.speak('')` in case, sky-bridges, snowline, yard): the seats see it in MISTAKES 90 (not my files).
+- Looked at 1366 and 390: the opening's scene 2 shows the walled quarter on the hill with the father and son; the payoff shows the quarter, the family and the workers in the foreground beside the card.
+
+## GSHARED-1-FIX: PASS (2G2, 0 wrong) 2026-12-17 16:30
+- Its small note fixed: on phones the payoff people stand with their feet just behind the card's top edge (ground 19%), so they read as standing in front, never floating; the test allows a person's lower third behind the card. Kit test OK at both sizes; looked at 390.
+- CHANGES.md lines written.
+
 ## Exact next step
-1. When GSHARED-1 comes back: fix every point, run `node v2/tests/game-kit.js` again, ask the re-review.
+1. Nothing waits on GSHARED. Help game seats switch to GKIT only through their own seats (take a quiet seat over properly); answer kit questions in GSHARED.md.
 2. While it waits (no new building): help a quiet game seat switch to GKIT only if its seat is quiet 2+ hours (take that seat over properly first), or review the oldest batch you did not build.
 
 ## How to run the checks

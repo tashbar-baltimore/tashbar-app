@@ -34,3 +34,10 @@ Session session_019CjfB6DGCuJjAeUUC4VjGr, 2026-12-17 (PROMPT-V6 seat 5).
 - `python3 docs/v2-all/program/decodable.py` (0 READS for each unit).
 - `G2ONLY=g2-words/ws16,... node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js` (FAILS 0).
 - Audit: `STDAUDIT=<file> STDAUDIT_FAST=1 G2ONLY=... node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`, then `python3 docs/v2-all/program/audit.py <file>`, then `python3 docs/v2-all/program/mk.py`; the count of lessons meeting every rule must not go down.
+
+## 2026-12-17 14:45 UTC: session_01AAtYykRynEqGXKBtwsjiqS (REV4) took 1L at 14:30
+- The WS-G2-D-FIX points were already fixed by REV5 as FIX4 at 14:02 (same wording); my identical fix merged into theirs, nothing extra. Checked after: G2ONLY ws27-29 0 fails at 1366 and 390, decodable 0, snowline.js 11 OK.
+- Re-review WS-G2-D-FIX2 asked by FIX4 (not by REV5 or me).
+- Note for whoever reviews: ws1 'Short vowel, then l at the end: ll.' (pal, gal) and ws3 '/k/ at the end: ck.' (yak) may want "most often".
+- NEXT (exact): wait for WS-G2-D-FIX2; then Level 3 spelling (her `spelling-g1-g3.md`), Units 30-31 first if program.json has them. 1L is free for a session with no review seat.
+- 15:20 UTC: WS-G2-D-FIX2 PASSED (REV3): Level 2 Units 1-30 all meet the rules. No Unit 31 in program.json. Level 3 spelling waits on her Grade 3 book (PLAN.md S3, too big; not in this account's Drive: searched 'spelling' titles). HOS QUESTION in the 1L row. 1L released.

@@ -2004,7 +2004,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.FRAC.L07.01",
       "plan": "/g6-math/frac7.html",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level F7",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L6-B)"
      },
@@ -2126,7 +2126,7 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L08.01",
       "plan": "/g7-math/rat8a.html",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level RA",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
       "status": "passed review (MATH-L7-A, REV3): meets every rule"
      },
@@ -2136,7 +2136,7 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L08.03",
       "plan": "/g7-math/rat8b.html",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level RB",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
       "status": "passed review (MATH-L7-A, REV3): meets every rule"
      },
@@ -2156,7 +2156,7 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L08.03",
       "plan": "/g7-math/simp8.html",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level S8",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
       "status": "passed review (MATH-L7-A, REV3): meets every rule"
      },
@@ -2166,7 +2166,7 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L08.04",
       "plan": "/g7-math/eq8.html",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level E8",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
       "status": "passed review (MATH-L7-A, REV3): meets every rule"
      },
@@ -2539,21 +2539,21 @@
      },
      {
       "skill": "Compound sentences with and, but",
-      "lesson": "",
+      "lesson": "/grammar/g2-31.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.30",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Quotation marks for what someone says",
-      "lesson": "",
+      "lesson": "/grammar/g2-32.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "MECH.L02.02",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Titles of books",
-      "lesson": "",
+      "lesson": "/grammar/g2-33.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "MECH.L02.03",
       "game": "The Case Files (level to come)"

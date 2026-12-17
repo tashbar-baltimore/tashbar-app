@@ -20,11 +20,12 @@ GKIT.opening({ title: 'The Builders’ Yard', music: 'game-music-city',
 ```
 - Call it from your Start button: that tap lets the browser play the voice and music.
 - It plays by itself: each painting slowly pans, its people step in and move, the voice says the line, and the next scene comes when the voice is done. Skip is always there.
-- `bg` must be a full painting (a far layer such as `game-far-goldencity-1` is a thin strip and leaves empty sky). `who` are cut-outs with a clear background (your cast).
+- **Three different paintings** (REV5 GSHARED-1). `bg` must be a full painting (a far layer such as `game-far-goldencity-1` is a thin strip and leaves empty sky). If your game has only one full painting today, show a part of it on purpose with `focus: { x, y, zoom }` (x, y in % of the picture), as the model does, and order two more in your kit; `GKIT.warnings` flags the same painting shown the same way twice.
+- `who` are cut-outs with a clear background (your cast). They stand on the scene's `ground` (feet line, % up from the bottom of the screen; default 13% in the opening, the bottom edge beside the card in the payoff on wide screens, just above the card on phones). Pick a ground where the painting has a floor: nobody stands on a wagon, a wall or in the air (MISTAKES 25). Give `h` (% of the screen) only when you must; the phone size then still shrinks it.
 - Show it the first time; after that, go straight to your map (keep a "Watch the story" button on the map if you like).
 
 ## 2. The miss in one short line (RULES 15, GREAT-GAMES 6)
-First show the mistake in your world (the wall tips, the car rolls back, the fix glows). Then:
+First show the mistake in your world (the wall tips, the car rolls back, the fix glows). Then hide or grey your own gold button while the bar is open (one gold button per screen: the bar brings its gold Got it). Then:
 ```js
 GKIT.miss({ line: '2 beams missing.', howTo: function (m) { showYourSteps(); }, onGo: function () { next(); } });
 ```
@@ -42,10 +43,13 @@ Loops in `art/sounds/` today: `game-music-city`, `game-music-play`, `game-music-
 
 ## 4. The payoff, shown (GREAT-GAMES 1 and 8)
 ```js
-GKIT.payoff({ bg: '/pics/<the place>.webp', alt: '...', who: [{ pic: '/pics/<the people>.webp', alt: '...', side: 'left' }, ...],
+GKIT.payoff({ bg: '/pics/<the place>.webp', focus: { x: 80, y: 0, zoom: 2 }, ground: 3, alt: '...', who: [{ pic: '/pics/<the people>.webp', alt: '...', side: 'left' }, ...],
   line: 'The families have homes before Pesach. Well done!', stars: 3, go: 'Next', onDone: function () { toMap(); } });
 ```
 The place he worked on, the people the story is about walking in and cheering, sparks of light, the stars he won, one voice line (at most 12 words), one gold button. Use it at the end of every run; at the finale, use your biggest painting.
+
+## Stopping the voice
+`STAGE.speak('')` does not stop a line that is talking (it returns before it cancels). Skip, Next and Got it in the kit call `GKIT.hush()`, which also cancels; use it in your game where you mean "quiet now" (MISTAKES 90).
 
 ## What the kit never does
 - Draw a person or a thing (RULES 17): it only moves your pictures and adds light and sparks.

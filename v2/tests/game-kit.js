@@ -6,6 +6,8 @@
       bottom half; "Got it" closes it and moves on.
    3. The payoff: the painted place, its people (pictures loaded), 3 stars, one line, one gold button that closes it.
    4. Music: with the stage muted, no loop plays.
+   Skip and Next stop the voice (speechSynthesis.cancel); the payoff people sit inside the screen, above the card, overlapping
+   each other by at most a third.
    5. Every tap target at least 48px tall; nothing wider than the screen; no page errors; GKIT.warnings is empty.
    Run alone: node v2/tests/game-kit.js (G2SHOTS=<dir> keeps a picture of each part). Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
@@ -24,7 +26,7 @@ module.exports = async function (browser) {
     const tag = 'Game kit ' + w + 'x' + h, bad = [];
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
-    await pg.addInitScript(() => { window.GKIT_SPEED = 6; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.HTMLMediaElement.prototype.play = function () { return Promise.resolve(); }; });
+    await pg.addInitScript(() => { window.GKIT_SPEED = 6; window.__cancel = 0; if (window.speechSynthesis) { window.speechSynthesis.speak = () => {}; window.speechSynthesis.cancel = () => { window.__cancel++; }; } window.HTMLMediaElement.prototype.play = function () { return Promise.resolve(); }; });
     await pg.route('**/*', r => { const u = new URL(r.request().url());
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
       return r.abort(); });
@@ -48,7 +50,8 @@ module.exports = async function (browser) {
       const font = await pg.$eval('.gk-scene.on .gk-line', e => getComputedStyle(e).fontFamily);
       if (!/Andika/.test(font)) bad.push('opening line font is ' + font + ' (RULES 13: Andika)');
       (await small('.gk-skip')).forEach(x => bad.push('Skip button ' + x));
-      await pg.click('.gk-skip'); await pg.waitForTimeout(700);
+      const c0 = await pg.evaluate(() => window.__cancel); await pg.click('.gk-skip'); await pg.waitForTimeout(700);
+      if (await pg.evaluate(() => window.__cancel) <= c0) bad.push('Skip did not stop the voice');
       if (await pg.$('.gk-open') || !(await pg.evaluate(() => GKIT.state.opening.skipped))) bad.push('Skip did not end the opening');
       /* 2. the miss: one short line */
       await pg.click('#d-miss'); await pg.waitForSelector('.gk-miss');
@@ -67,7 +70,15 @@ module.exports = async function (browser) {
       if (await wide()) bad.push('the page is wider than the screen');
       if (shots) await pg.screenshot({ path: path.join(shots, 'gk-pay-' + w + '.png') });
       (await small('.gk-payok')).forEach(x => bad.push('payoff button ' + x));
+      /* the people stand side by side inside the screen, never a third on top of each other, and above the card */
+      const ppl = await pg.$$eval('.gk-pay .gk-who', els => els.map(e => { const r = e.getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; }));
+      const card = await pg.$eval('.gk-paycard', e => { const r = e.getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; });
+      ppl.forEach((a, i) => { if (a[0] < -1 || a[1] > w + 1) bad.push('a payoff person is cut off at the edge');
+        const ox = Math.min(a[1], card[1]) - Math.max(a[0], card[0]), oy = Math.min(a[3], card[3]) - Math.max(a[2], card[2]); if (ox > (a[1] - a[0]) * 0.12 && oy > (a[3] - a[2]) * 0.3) bad.push('a payoff person stands behind the card');
+        ppl.slice(i + 1).forEach(b => { const o = Math.min(a[1], b[1]) - Math.max(a[0], b[0]); if (o > Math.min(a[1] - a[0], b[1] - b[0]) / 3) bad.push('two payoff people overlap by more than a third'); }); });
+      const c1 = await pg.evaluate(() => window.__cancel);
       await pg.click('.gk-payok'); if (await pg.$('.gk-pay')) bad.push('the payoff button did not close it');
+      if (await pg.evaluate(() => window.__cancel) <= c1) bad.push('Next on the payoff did not stop the voice');
       /* 4. music stays quiet when muted */
       const mu = await pg.evaluate(() => { STAGE.mute = true; GKIT.music.play('game-music-play'); const n = GKIT.music.now(); STAGE.mute = false; GKIT.music.stop(); return n; });
       if (mu) bad.push('music played while muted');

@@ -286,7 +286,7 @@ function right(it) {
 function afterLand() {
   const run = R, kind = W.gap() && W.gap().kind;
   setTimeout(() => { if (R !== run) return; SFX.step(); W.cross(() => { if (R !== run) return;
-    if (kind === 'market') return finale(); setTimeout(() => { if (R === run) next(); }, 120); }); }, 300);   /* GDIR feel: about 2 s from landing to the next fact */
+    if (kind === 'market') return finale(); next(); }, kind !== 'market'); }, 220);   /* GDIR feel: the next fact comes up half way over (about 1 s from landing) */
 }
 /* the moment the beam gives way (or teeters): the miss counts, the fact comes back later; no words yet: he watches it happen (rule 15) */
 function missNow(it) {
