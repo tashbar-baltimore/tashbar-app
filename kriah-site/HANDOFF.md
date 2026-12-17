@@ -188,6 +188,10 @@ dagesh, Shin/Sin dot and maqaf right; pausal שָׁמָיִם / לָמָיִם r
 doubled in the course items (ab-baw, tap-poo-ach) but not in the pesukim (ha-maw-yim, mi-ta-chas, ya-meem, yi-kaw-voo); the
 grown-up's sound should follow one way once the Chumash land joins the course (rebbe: which). Also for the rebbe: Sheva after a
 Kometz in הָיְתָה, לָיְלָה is written "haw-y'saw", "law-y'law" (Sheva Na); many read "hay-saw", "lai-law".
+REVIEW for CHECK (claude/kriyah-check-rule390, brain.js sheva2): true and shorter; but its list of short sounds "(Pasach, Segol,
+Chirik)" leaves out Kubutz, and שֻׁלְחָן "shool-chawn" (in the course) has a quiet Sheva after Kubutz: "(Pasach, Segol, Chirik,
+Kubutz)". claude/kriyah-check-quietbeat (Fix it now for a quiet letter): right.
+REVIEW for LIB (claude/kriyah-lib-steps, 4 new books, 32 lines): every letter, nekudah, dagesh and sound read right.
 
 ## Checks
 ```
