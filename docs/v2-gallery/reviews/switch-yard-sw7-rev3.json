@@ -1,0 +1,50 @@
+{
+ "id": "SW-7 (The Switch Yard 2.0, batch 4: HV4, PG4, LV4, CM4, PR4)",
+ "batch": "SW-7",
+ "reviewer": "independent (did not build it): session_0185JPkwjujQZgcuURgNaXNs, seat REV3",
+ "date": "2026-12-17",
+ "kind": "game",
+ "files": [
+  "v2/app/games/switch-yard/bank.js"
+ ],
+ "verdict": "Needs work (small): one wrong car in PG4; HV4, LV4, CM4, PR4 Pass",
+ "scores": {
+  "look": 4,
+  "correctness": 1,
+  "excitement": 4,
+  "fun": 4,
+  "feel": 4
+ },
+ "lines": {
+  "HV4": {
+   "verdict": "Pass",
+   "note": "20 cars right: every key is the helper (has, have, had, is, are, was, were, will, can); the other lever is the main verb or the subject; not is never offered as a verb."
+  },
+  "PG4": {
+   "verdict": "Needs work (one wrong car)",
+   "note": "19 cars right. 'Last week, the crew _ painting the tower.' keys were ('a crew of men: were'). The game teaches the opposite on its own lines: bank.js 259 'Crew is one group, so: crew has', 1118 'A crew is one group: add -es', and grammar/g4-15 'The crew is looking'. As a cut, the car 'the crew were painting' is judged right. Key was (decoy were or are), why 'Last week, a crew is one group: was.' Or change the subject to 'the men'."
+  },
+  "LV4": {
+   "verdict": "Pass",
+   "note": "20 cars right: an -ing verb after am/is/are/was/were helps; a word that names or tells about the subject links. The new 'tap every linking verb' card reads clearly at 1366."
+  },
+  "CM4": {
+   "verdict": "Pass",
+   "note": "20 cars right: every car says why (a rule, able, not sure, allowed); never can for asking leave; after can/may/must the plain verb (be, not are)."
+  },
+  "PR4": {
+   "verdict": "Pass",
+   "note": "20 cars right: before the verb I, he, we, they; after the verb or to, with: me, him, us, them; every two-name car can be covered."
+  }
+ },
+ "wrong": [
+  "PG4: 'Last week, the crew _ painting the tower.' keyed were; crew is one group in this game and its lessons: was."
+ ],
+ "checked": "all 100 cars of the five lines read by hand against the lesson rules (grammar g4-15, 16, 17, 19, 21); looked at LV4 (1366), PG4 (390) and HV4 (1366) as the game deals them.",
+ "change": [
+  "Fix the PG4 crew car (was, or 'the men were').",
+  "Cody is the name on 10 of the 60 PG4, CM4 and PR4 cars; spread the names wider (Avi, Mendy, Dovid, Shmuli).",
+  "None else needed."
+ ],
+ "not_checked": "the full switch-yard.js run was still going when this was written; the builder reports 23 ok, 0 FAIL."
+}
