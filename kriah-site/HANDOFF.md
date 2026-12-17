@@ -669,7 +669,7 @@ played play-local as a new parent and rebbe at 390 and 1366 and looked at every 
 (2) the gap map's "Each step" panel listed the 25 old brain.js steps, all "not tried yet" after 12 lessons: removed (the course card above it shows every land). The Letters/Nekudos tiles stay.
 (3) the rebbe's class page said "Step: <old step> · 0 practices": now "Today: <lesson> · N lessons done" (the summary carries `at` and `lessons`; older summaries show the old words).
 (4) **the rebbe's 5-minute group lesson (lesson.js) printed beats with nekudos not yet taught** (a Veis/Beis group at Meet Kaf read בֶ בֵּ בוּ בֻּ, only Kometz taught). Now every card can be read with KriahCourse.knownBefore(the earliest lesson in the group), filled from the checked course lists (course-items.js ITEMS + BANK); a twin card has the letter anywhere and never its look-alike too. `tests/check-grouplesson.js` (in tests/run.js) checks every lesson x every gap kind (26,245 cards). I read the cards shown at Meet Kaf letter by letter: אָב בָּוָז גָּהָב בָּא גָּבָב בָּיָג וָגָב בָּדָז גָּבָד בָּדָ דָּבָח בָּגָא: right.
-Not changed: the rebbe's plain-text summary ("Send to his rebbe") still lists the old steps he tried (only tried ones, numbers true) — FOR SPINE: say the course there instead when you next touch it.
+(5) the plain text "Send to his rebbe" dropped its old "Each step" list (it already names his course lesson).
 
 ## PROOF (THE ONE SYSTEM, PROMPT B10), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
 - `tests/sim-system.js` (in tests/run.js, ~6 s): made-up boys walk all 62 lessons the way the app plays them. Its checks do not

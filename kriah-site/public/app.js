@@ -481,12 +481,9 @@ function race(){
 function summary(){
  const H=K.holes(), st=id=>K.status(id), lines=[];
  lines.push('Kriyah Kingdom: '+(who||'my son')+' ('+new Date().toLocaleDateString()+')'); lines.push('Rank: '+rankOf(K).name); { const C=window.KriahCourse; if(C){ const L=C.SEQ[C.at(K.S)]; lines.push('In the course: '+L.t+' ('+C.LANDS[L.u].name+'), lesson '+(C.at(K.S)+1)+' of '+C.SEQ.length); } }
- lines.push('Practice sessions: '+(K.S.sessions||0)+(K.S.best?'. Best one-minute race: '+K.S.best:''));
+ lines.push('Lessons done: '+Object.keys((K.S.course||{}).done||{}).length+(K.S.best?'. Best one-minute race (a game, never counted): '+K.S.best:''));
  lines.push(''); lines.push(H.length?'What it found:':'What it found: no clear gap yet.');
  H.slice(0,3).forEach((h,n)=>{ lines.push((n+1)+'. '+h.t+(h.where?' ('+h.where+')':'')+': '+h.ev); if(h.cue) lines.push('   What to look for: '+h.cue); lines.push('   What it means: '+h.means); });
- lines.push(''); lines.push('Each step (right and quick / tried):');
- STEPS.forEach(sp=>{ const xs=K.BANK.filter(i=>i.step===sp.id&&K.S.items[i.id]&&K.S.items[i.id].h.length); if(!xs.length) return;
-  const g=xs.filter(i=>['FAST','KEPT'].includes(st(i.id))).length; lines.push('- '+sp.name+': '+g+' / '+xs.length+(K.S.placed&&K.S.placed[sp.id]?' (placed by the checkup)':'')); });
  const weak=K.BANK.filter(i=>['let','nek'].includes(i.step)&&['LEARNING','RIGHT'].includes(st(i.id))).map(i=>i.show);
  if(weak.length) { lines.push(''); lines.push('Letters and nekudos not solid yet: '+weak.join('  ')); }
  lines.push(''); lines.push('Does this match what you see when he reads? (Please answer when you reply.)');
