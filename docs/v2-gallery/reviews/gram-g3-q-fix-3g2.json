@@ -1,0 +1,23 @@
+{
+ "batch": "GRAM-G3-Q-FIX",
+ "reviewer": "3G2 (session_011aBuQs6CkwubUvM79NbfNW, built none of grammar, not REV5)",
+ "date": "2026-12-17",
+ "kind": "re-review of REV5's grammar-g3-q-rev5.json",
+ "how": "Checked each of REV5's points in the code; whocheck.js; right-index count of every pick; G2ONLY=grammar/g3-56..60: 10 OK, 0 FAIL at 1366 and 390 with misses.",
+ "points": {
+  "1 faces": "Done. Who's right? right answers: g3-58 Avi, Yehuda, Avrumi; g3-59 Avrumi, Yehuda, Tzvi Hirsch; g3-60 Tzvi Hirsch, Avrumi, Yehuda; oops Tzvi Hirsch, Dovid, Dovid; each why and pay names the right boy. whocheck g3 (faces): g3-56 dovid, 57 yehuda, 58 avi, 59 avrumi, 60 tzvi, no BREAKS, no ONE FACE.",
+  "2 true rules": "Done. g3-57 teach 2 end: 'Your can be one or more.'; g3-59 teach 1 end: 'These contractions join a pronoun and a verb.'",
+  "3 g3-59 wording": "Done: 'takes the place of a' (they're), 'of h and a' (we've), 'of w and i' (I'll); L2-1 'Eli says: ___ found a clue! (I have)'.",
+  "4 g3-60": "Done: shufPicks: true (gr-unit.js now passes C.shufPicks to PV.run); teach 1 'Look at it's.'; teach 3 end 'They're = they are. Their tells whose.'",
+  "5 g3-56": "Done: hook point 'He or it, now: the action word ends in -s.'"
+ },
+ "right_positions": "g3-56 0:7 1:6 2:7; g3-57 7/7/7; g3-58 8/9/3; g3-59 8/9/4; g3-60 shuffled. No pattern a boy can use.",
+ "result": "Pass: every REV5 point done; 0 wrong answers; scores now 4 on the points REV5 marked 2 or 3 (teach, together, practice, check, pictures, words).",
+ "scores_after": {
+  "grammar/g3-56": "Pass",
+  "grammar/g3-57": "Pass (teach 4)",
+  "grammar/g3-58": "Pass (together 4, pictures 4)",
+  "grammar/g3-59": "Pass (teach 4, together 4, practice 4, pictures 4, words 4)",
+  "grammar/g3-60": "Pass (teach 4, together 4, practice 4, check 4, pictures 4, words 4)"
+ }
+}

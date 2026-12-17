@@ -109,6 +109,12 @@ export async function createSky(canvas) {
   for (let i = 0; i < 26; i++) { const k = 1 + (i % 4), far = i < 12, s = far ? 60 + rc() * 70 : 14 + rc() * 16;
     const c = sprite('/pics/ycb-cloud-' + k + '.webp', s, s * 0.6, { fog: true, opacity: far ? 0.95 : 0.85 });
     c.position.set(-120 + rc() * 420, far ? -30 + rc() * 40 : -14 - rc() * 16, far ? -260 - rc() * 200 : -6 - rc() * 50); c.userData.v = 0.4 + rc() * 0.8; seaG.add(c); clouds.push(c); }
+  /* SKY-GDIR-4 (graphics 3 -> 4): under the road the pale cloud sea read as ~40% plain white haze at 1366. A middle layer of the shaded painted
+     cumulus (ycb-cloud) now billows up under the gap, out of the fog, so the drop below the road is painted clouds with light and shadow. */
+  const rm = rnd(11), midMats = [], midC = new THREE.Color();
+  for (let i = 0; i < 20; i++) { const k = 1 + (i % 4), s = 38 + rm() * 34;
+    const c = sprite('/pics/ycb-cloud-' + k + '.webp', s, s * 0.6, { fog: false, opacity: 1 });
+    c.position.set(-80 + i * 21 + rm() * 14, -40 - rm() * 14, -55 - rm() * 70); c.userData.v = 0.3 + rm() * 0.5; seaG.add(c); clouds.push(c); midMats.push(c.material); }
 
   /* ---------- the shared models ---------- */
   const gl = new GLTFLoader(), MODELS = {};
@@ -551,6 +557,7 @@ export async function createSky(canvas) {
       seaM.color.setRGB(1, 1, 1).lerp(NIGHT.sea, nightT * 0.8).lerp(NIGHT.bolt, bl); seaFill.material.color.set(0xf4efe6).lerp(NIGHT.sea, nightT * 0.85).lerp(NIGHT.bolt, bl);
       cutMats.forEach(m => m.color.copy(m.userData.base).lerp(NIGHT.cut, nightT * 0.55).lerp(NIGHT.bolt, bl * 0.5)); }
     else if (nightT > 0) { nightT = 0; seaM.color.setRGB(1, 1, 1); seaFill.material.color.set(0xf4efe6); cutMats.forEach(m => m.color.copy(m.userData.base)); }
+    midC.setRGB(1, 1, 1).lerp(EVE.fog, duskT * 0.5); if (nightT > 0.002) midC.lerp(NIGHT.sea, nightT * 0.8).lerp(NIGHT.bolt, Math.max(0, flashT) * 2.4 * nightT); midMats.forEach(m => m.color.copy(midC));   /* the middle cumulus follow dusk and night (they are out of the fog) */
     if (nightOn) { boltT -= dt; if (boltT <= 0) { boltT = 3.5 + Math.random() * 3; flashT = 0.25; SND.thunder(); } }
     sun.intensity = (2.7 - near * 1.2) * (1 - nightT * 0.6); hemi.intensity = 1.2 * (1 - nightT * 0.5); skyU.sunDir.value.set(0.45, 0.25 - duskT * 0.17, -0.86).normalize();
     sun.position.set(boyX + 14, 22 - duskT * 12, 12); sun.target.position.set(boyX + 4, 0, 0);
