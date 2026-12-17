@@ -80,7 +80,7 @@ GRU({
       B('It is his ship.', 'Fix it. Build it right.', 'Shmuli owns it: <b>his</b>.', ['their'], { from: 'It is their ship.', to: 'It is his ship.' }),
       B('It is his duck.', 'Fix it. Build it right.', 'Eli owns it: <b>his</b>.', ['our'], { from: 'It is our duck.', to: 'It is his duck.' }),
       B('It is their tub.', 'Fix it. Build it right.', 'Both boys own it: <b>their</b>.', ['his'], { from: 'It is his tub.', to: 'It is their tub.' }),
-      B('Hop jumps in their tub.', 'Write the end. Pick the owner word.', 'Both boys own it: <b>their</b>.', ['his'], { show: S('Hop jumps in ___ tub. (It belongs to Shmuli and Eli.)') })
+      B('Hop jumps in their tub.', 'Write the end. Pick the owner word.', 'Both boys own it: <b>their</b>.', ['his'], { show: S('Hop jumps in ___ tub. (It belongs to Shmuli and Eli.)'), from: 'Hop jumps in ___ tub.', to: 'Hop jumps in their tub.' })
     ] },
   oops: { who: 'Naftali', say: 'Naftali wrote this. What went wrong?', wrote: 'Naftali wrote: <b>Eli and Shmuli love his tub.</b> (It belongs to both boys.)',
     opts: ['Nothing is wrong.', 'Both boys own it: their tub.', 'The one talking owns it: my tub.'], right: 1,
