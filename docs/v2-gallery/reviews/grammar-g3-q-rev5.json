@@ -1,0 +1,69 @@
+{
+ "batch": "GRAM-G3-Q",
+ "reviewer": "REV5 (session_01NmKrTiFS9VaB1h7DrdHx4t); built none of the grammar",
+ "date": "2026-12-17",
+ "kind": "two-right test on every item of the data (hookb, warm, teach token lists, we, L1-L3, big, oops, mixed, check): each wrong choice put in its sentence, each build's tiles tried for a second right sentence (moving -self words, 'Are we awake', 'Their writing books.'), every sort card against every bin; rules tested for 5 breaking words each; gr-check on g3-56..60; whocheck with a new face check (REV5: names with no CAST picture fall back to Dovid's face, and a boy sees the face, not the name); PV.WTOK keeps apostrophes, so every teach highlight index was counted by hand and lands on its word; played G2ONLY g3-56..60 at 1366 and 390 with misses.",
+ "lessons": {
+  "grammar/g3-56": {
+   "verdict": "Pass",
+   "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4},
+   "wrong_answers": [],
+   "notes": [
+    "Every choice set is now-forms only, so a blank with no time word still has one answer; no -es or y verbs, no read/put/cut. Who's right? right: Dovid, Binyamin, Yehuda (three faces).",
+    "Small: the hook's point box 'With he or it, the action word ends in -s.' drops 'now' (He ran. He can swim.); teach 1 has it. Add 'now' to the hook point when next touched."
+   ]
+  },
+  "grammar/g3-57": {
+   "verdict": "Needs work",
+   "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 2, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4},
+   "wrong_answers": [],
+   "false_rule": "teach 2 end 'One owner: my, your, his, its. More than one: our, their.' Your is also more than one ('Boys, take your coats.'); the file's own header says so. Write: 'One owner: my, his, its. More than one: our, their. Your can be one or more.' (RULES 1: a false rule in an explanation.)",
+   "notes": [
+    "Every owner blank is pinned by a note or 'own'; every build has one pronoun slot. Who's right? right: Yehuda, Avrumi, Avi.",
+    "The oops writer Binyamin has a picture; fine."
+   ]
+  },
+  "grammar/g3-58": {
+   "verdict": "Needs work",
+   "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 2, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 3, "words": 4},
+   "wrong_answers": [],
+   "must_fix": "MISTAKES 85 by face: the right person in all three Who's right? is Dovid's picture (we: Nosson, L2: Tzvi, check: Dovid); Nosson and Tzvi have no CAST picture in gr-unit.js (only 'Tzvi Hirsch'), so they wear Dovid's face. Use cast names with pictures (Shmuli, Eli, Avi, Chaim, Naftali, Avrumi, Binyamin, Yehuda, 'Tzvi Hirsch') and keep each why/pay with its person. Also the oops writer Yossi shows Dovid's face. Check: whocheck.js now prints '(faces)' windows and ONE FACE.",
+   "notes": [
+    "Two-right test clean: every -self blank where him/them could fit is pinned by a note ('Dov got hurt'), moving -self words are in alt, decoys are non-words. 'Shaul drew a hawk by himself' (big step 2) is right; 'Shaul by himself drew a hawk' is stiff, not a second answer."
+   ]
+  },
+  "grammar/g3-59": {
+   "verdict": "Needs work",
+   "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 2, "together": 2, "practice": 3, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 3, "words": 3},
+   "wrong_answers": [],
+   "false_rule": "teach 1 end 'A contraction joins a pronoun and a verb.' Can't, don't, isn't (Level 2) and Zeidy's (Zeidy is) break it. Write: 'These contractions join a pronoun and a verb.' or 'A pronoun contraction joins a pronoun and a verb.'",
+   "must_fix": [
+    "MISTAKES 85 by face: the right person in all three Who's right? wears Dovid's picture (Akiva, Shimon, Yisroel have no CAST picture). Use cast names with pictures. The oops writer Moshe also shows Dovid's face.",
+    "L2 item 1 'Eli says: ___ a clue! (I have)' models 'I've a clue!', which is not how people here talk (have meaning own is not shortened). Write '___ found a clue! (I have)'."
+   ],
+   "notes": [
+    "Teach 2 and 3 say 'The apostrophe takes ha's place.' / 'wi's place.' Hard to read; write 'The apostrophe takes the place of h and a.' / 'of w and i.' (teach 1 likewise: 'the place of a').",
+    "Every he's/it's means is with no been/got after it; every we're blank gives 'we are' in its note; Eli's / Pita's / Zeidy's are never tap targets. Two-right test otherwise clean."
+   ]
+  },
+  "grammar/g3-60": {
+   "verdict": "Needs work",
+   "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 3, "together": 2, "practice": 2, "big": 4, "mistakes": 4, "mixed": 4, "check": 2, "walkaway": 4, "pictures": 3, "words": 3},
+   "wrong_answers": [],
+   "must_fix": [
+    "MISTAKES 97: gr-check fails it, the right answer is in place 2 in 11 of 20 picks. Set shufPicks: true (as g6-16..19).",
+    "MISTAKES 85 by face: the right person in all three Who's right? wears Dovid's picture (Ezra, Menachem, Shimon have no CAST picture). Use cast names with pictures. The oops writer Akiva also shows Dovid's face."
+   ],
+   "notes": [
+    "Teach 1 step 1 'It's in the blank.' There is no blank on that screen; write 'Look at it's.'",
+    "Teach 3 holds two pairs (they're/their and you're) and its point box names only the joined words; fine for a review screen, but 'They're = they are. Their tells whose.' would match its title.",
+    "Two-right test clean: each blank is pinned by what follows (a noun: its/their/your; -ing, an adjective, a/an: it's/they're/you're), and the third choice is wrong English everywhere; 'there' is never offered."
+   ]
+  }
+ },
+ "top_changes": [
+  "g3-58, g3-59, g3-60: put cast names with pictures in every Who's right? and oops (8 of 9 right answers now show Dovid's face); run whocheck.js until g3 (faces) has no BREAKS and no ONE FACE.",
+  "g3-57 teach 2 and g3-59 teach 1: make the rule true (your is one or more; can't and don't are contractions too).",
+  "g3-60: shufPicks: true (gr-check); g3-59 L2-1: '___ found a clue!'."
+ ]
+}
