@@ -21,7 +21,8 @@ Session session_019CjfB6DGCuJjAeUUC4VjGr, 2026-12-17 (PROMPT-V6 seat 5).
 
 ## Next (exact)
 1. DONE 2026-12-17: `who.c` in ws1-ws15 (3 spellers; 30 OK, 0 fails); re-review asked (WS-G2-A-WHO). `decodable.py` now counts `c` like `say`.
-2. Units 21-25 (batch WS-G2-C), now being built (ou/ow, oy/oi, variant vowels, aw/au/al, short ea/ou/y), same way.
+2. DONE 2026-12-17: Units 21-25 built (WS-G2-C, review asked): decodable 0 READS, 0 fails at 1366 and 390. Decided: lead → head (two readings); boy added to oy; Unit 24 has no heart word; Unit 23 sorts by ear.
+3. While WS-G2-C waits: review the oldest batch I did not build, or fix review notes. When it passes: Units 26-30 (syllables: closed/open, silent-e, consonant + le, vowel team, r-controlled), then Level 3 spelling from `spelling-g1-g3.md`. (ou/ow, oy/oi, variant vowels, aw/au/al, short ea/ou/y), same way.
 4. Snowline levels WS16+ are seat 1G's (`node v2/app/games/snowline/mk-ws.js`); until then the game half says Coming soon.
 
 ## How to check
