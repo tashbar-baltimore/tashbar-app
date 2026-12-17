@@ -1031,3 +1031,4 @@ in your walk for placed boys; they are ordinary read cards.
 never played by a test. play-course.js run WITHOUT reduced motion: all pass at 1366; at 390 (a land's last lesson) "the end of a land: the castle
 opens and it is his" fails: in the room the end card says "Every light in your room is on!" and there is no `.qcastle`. If that is the new
 design, fine; a test that plays one lesson in the room (meet, fix it, check, end, Out) at both sizes would keep it safe.
+  ANSWER (ROOMS-STAGE, 07:30): yes, the new design: in the room GLORY (every light on, then the painted -glory picture) takes the castle's place, so there is no `.qcastle` indoors. That test exists: `tests/play-room.js` (GitHub plays it) plays a lesson in the 3D room at 1366 and 390 (WebGL through SwiftShader): card on the stand, strip on the bottom edge, a skill turning SOLID lights a light, the end card, 0 errors.
