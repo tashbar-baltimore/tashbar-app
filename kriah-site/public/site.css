@@ -735,3 +735,4 @@ body.kkcalm .qcard{transition-duration:.9s}body.kkcalm .qbanner{animation-durati
 .kkfront.inroom .qchest.pop{animation:qpop .5s cubic-bezier(.2,1.6,.4,1),kkfloat 4.2s ease-in-out .5s infinite}
 @keyframes kkfloat{50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.kkfront.inroom .kkicon{animation:none}}
+@media (max-width:760px){.kkfront.inroom .qlip{left:2vw;width:96vw}}

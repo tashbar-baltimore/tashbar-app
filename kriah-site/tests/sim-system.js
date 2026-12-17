@@ -128,19 +128,23 @@ for(let k=1; k<SEQ.length; k++){ const knows = new Set(SEQ.slice(0,k).flatMap(s=
   ok(B.log.length <= SEQ.length-first+3, `Tower boy took ${B.log.length} days for ${SEQ.length-first} lessons`);
   ok(!B.days.some(x=>/^n:(א|בּ|kometz)/.test(x.id)), 'Tower boy was sent back to a letter lesson he knows'); }
 
+let CHN = 0;
 // THE CHUMASH LISTS (ITEMS, for the Chumash land, PROMPT 5b): every item is an exact run of words of a pasuk as the live chumash
 // step prints it (brain.js PASUK: checked mark by mark against the printed page), letter, nekudah, dagesh and maqaf; and its sound
 // is the pasuk's, word for word, but for how a doubling dagesh is spelled (ham-ma-yim / ha-ma-yim: the same reading). Never from memory.
-{ const fs = require('fs'), src = fs.readFileSync(P('brain.js'), 'utf8'), m = src.match(/const PASUK = (\[[\s\S]*?\]\]);/), CH = require(P('course-items.js')).CHUMASH || {};
+{ const fs = require('fs'), src = fs.readFileSync(P('brain.js'), 'utf8'), m = src.match(/const PASUK = (\[[\s\S]*?\]\]);/), CH = Object.assign({}, require(P('course-items.js')).CHUMASH || {});
+  // and what the boy really sees in the Chumash Hall: every list of every lesson in the land, the guide's model (I do) too
+  C.SEQ.forEach((s, i) => { if(!/chumash/i.test((C.LANDS[s.u]||{}).name||'')) return; const L = C.lesson(i, {course:{at:i, v:2}}, 20000);
+    CH['seen '+s.id] = {}; ['ido','wedo','youdo','check','check2'].forEach(k => { if(Array.isArray(L[k])) CH['seen '+s.id][k] = L[k].filter(x => x && x.show); }); });
   ok(!!m, 'brain.js PASUK found (the printed pesukim the chumash lists are checked against)');
   const NF = x => String(x).normalize('NFC'), dbl = x => x.replace(/(sh|ch|tz|[a-z])-\1/g, '-$1').replace(/ai-y/g, 'a-y');
   const PS = m ? new Function('return ' + m[1])().map(([he, say]) => ({w: NF(he).split(' '), s: say.replace(/^[^:]*:[^:]*:\s*/, '').split(' ')})) : [];
   PS.forEach((p, i) => ok(p.w.length === p.s.length, 'pasuk ' + (i+1) + ': as many sounds as words'));
   Object.entries(CH).forEach(([lid, L]) => Object.entries(L).forEach(([k, xs]) => Array.isArray(xs) && xs.forEach(it => {
-    const w = NF(it.show).split(' '); let hit = null;
+    CHN++; const w = NF(it.show).split(' '); let hit = null;
     for(const p of PS){ for(let i = 0; !hit && i + w.length <= p.w.length; i++) if(w.every((x, j) => x === p.w[i+j])) hit = {p, i}; if(hit) break; }
     ok(!!hit, 'chumash ' + lid + ' ' + k + ': ' + it.show + ' is an exact run of a pasuk as printed');
     if(hit) ok(dbl(hit.p.s.slice(hit.i, hit.i + w.length).join(' ')) === dbl(it.say), 'chumash ' + lid + ' ' + k + ': ' + it.show + ' sounds as the pasuk: ' + it.say + ' / ' + hit.p.s.slice(hit.i, hit.i + w.length).join(' ')); })));
   if(!Object.keys(CH).length) ok(C.SEQ.some(s => /^ch:|chumash/.test(s.id)), 'the chumash lists exist (CHUMASH in course-items.js, or the land in the course)'); }
-console.log(fails ? `${fails} FAIL` : 'sim-system: all passed', `(${SEQ.length} lessons; never-errs ${A.log.length} days; ${PAIRS.length} look-alike boys, 6 forgetting boys, ${SEQ.length-1} placements, a Tower boy, the chumash lists)`);
+console.log(fails ? `${fails} FAIL` : 'sim-system: all passed', `(${SEQ.length} lessons; never-errs ${A.log.length} days; ${PAIRS.length} look-alike boys, 6 forgetting boys, ${SEQ.length-1} placements, a Tower boy, ${CHN} chumash items)`);
 process.exit(fails ? 1 : 0);

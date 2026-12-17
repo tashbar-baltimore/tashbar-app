@@ -1,0 +1,64 @@
+// ROOMS-STAGE (WORLD-PLAN 1.3, 1.4, 5): a lesson happens INDOORS, in the land's room (public/room.js), in real 3D (no reduced motion).
+// A made-up boy, placed at "Meet Veis", some of the Letter Fortress skills already SOLID.
+// Checks at 1366x768 and 390x844: the room opens (not the walk); one light per skill of the land, lit exactly for the skills ever SOLID;
+// every card rests on the reading stand (its bottom on the stand's top); the grown-up's strip lies on the very bottom edge and never over
+// the card; one gold button at most; the way out and the chest are floating icons; at the end the skill that turned SOLID during the lesson
+// lights one more light, the end card says so, and the light is remembered (S.rooms.lit); 0 page errors. Prints the frame times in the room (median and worst) for the look, never fails on them.
+//   node kriah-site/tests/play-room.js        (OUT=/folder saves a picture of each size)
+const {chromium}=require('playwright'),KK=require('./kk.js'),path=require('path'),http=require('http'),fs=require('fs');
+let bad=0; const ok=(c,m)=>{ console.log((c?'ok   ':'FAIL ')+m); if(!c) bad++; };
+const root=path.join(__dirname,'../public'),art=path.join(__dirname,'../../art/sounds'),out=process.env.OUT||'';
+const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.startsWith('/sfx/')?path.join(art,path.basename(u)):u.startsWith('/art/')?path.join(art,'../pics',path.basename(u)):path.join(root,u==='/'?'index.html':u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}
+ r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.html')?'text/html':f.endsWith('.webp')?'image/webp':f.endsWith('.mp3')?'audio/mpeg':'application/octet-stream'});fs.createReadStream(f).pipe(r);});
+(async()=>{await new Promise(r=>srv.listen(0,r));
+ const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const errs=[];
+ for(const W of (process.env.SIZES||"1366,390").split(",").map(Number)){ const vp=W>1000?{width:1366,height:768}:{width:390,height:844};
+  const p=await b.newPage({viewport:vp}); p.on('pageerror',e=>errs.push(W+': '+e.message));
+  await p.addInitScript(()=>{ sessionStorage.setItem('kk:arrived','1'); });
+  await p.goto('http://localhost:'+srv.address().port+'/?debug'); await KK.start(p,'parent'); await KK.named(p,'Moshe'); await KK.passGate(p);
+  const want=await p.evaluate(()=>{ const S=window.__kriah.K.S, Y=KriahSystem; S.course={at:0, v:2}; S.sys={}; Y.placeApply(S, 1, 1);
+   const d=new Date(), day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5), ids=[...new Set(Y.landSkills(0))];
+   ids.forEach((id,n)=>{ if(n%3!==2 && id!=='L:ב') S.sys.r[id]=[[day-9,1,0,'l'],[day-8,1,0,'l'],[day-7,1,0,'l']]; });   // ever SOLID: lit
+   return {of:ids.length, lit:ids.filter((id,n)=>n%3!==2 && id!=='L:ב').length}; });
+  await p.waitForTimeout(2500); await p.click(W>1000?'.kkdoor[data-door=read]':'.kkdock [data-door=read]',{force:true});
+  await p.waitForSelector('.qgo.in',{timeout:30000});
+  // during the lesson one more skill of the land turns SOLID (a made-up history; the record keeps only the newest tries, so a skill read
+  // many times today is not SOLID until another day: this checks the room, not the system)
+  await p.evaluate(()=>{ const S=window.__kriah.K.S, ids=[...new Set(KriahSystem.landSkills(0))], id=ids.filter((x,n)=>n%3===2).pop();   /* the land's last such skill: not read in this lesson */ S.sys.r[id]=[[1,1,0,'l'],[2,1,0,'l'],[3,1,0,'l']]; });
+  const room=await p.evaluate(()=>({inroom:!!document.querySelector('.kkfront.inroom'), r:window.__kkr?{key:window.__kkr.key, n:window.__kkr.L.length, lit:window.__kkr.L.filter(l=>l.on).length}:null,
+   door:!!document.querySelector('.qx.kkicon .kkplate'), chest:!!document.querySelector('.qchest.kkicon svg')}));
+  ok(room.inroom && room.r && room.r.key==='fortress', W+': the lesson opens indoors, in the Letter Fortress room');
+  ok(room.r && room.r.n===want.of && room.r.lit===want.lit, `${W}: one light per skill of the land (${room.r&&room.r.n} of ${want.of}), lit for the ever-SOLID ones (${room.r&&room.r.lit} of ${want.lit})`);
+  ok(room.door && room.chest, W+': the way out and the chest are floating icons with plates');
+  // frame times in the room, 3 seconds
+  const ft=await p.evaluate(()=>new Promise(res=>{ const t=[]; let last=performance.now(); const f=now=>{ t.push(now-last); last=now; if(t.length<400 && t.reduce((a,b)=>a+b,0)<3000) requestAnimationFrame(f); else res(t.slice(5)); }; requestAnimationFrame(f); }));
+  ft.sort((a,b)=>a-b); console.log(`info ${W}: frames in the room: median ${ft[ft.length>>1].toFixed(1)} ms, worst ${ft[ft.length-1].toFixed(1)} ms (software 3D here; a Chromebook's own measure is in HANDOFF)`);
+  await p.waitForTimeout(1200);
+  const probs=new Set(); let shot=false, end=null;
+  for(let n=0;n<300;n++){
+   const st=await p.evaluate(()=>{ const vis=e=>{ const r=e.getBoundingClientRect(), cs=getComputedStyle(e); return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity>.05; };
+    const q=document.querySelector('.qcard.in:not(.out):not(.won):not(.slip)'), F=document.querySelector('.kkfront'), top=parseFloat(getComputedStyle(F).getPropertyValue('--standTop'));
+    const ad=document.querySelector('.qadult:not([hidden])'), lip=document.querySelector('.qlip');
+    return {cls:q?q.className:'', bottom:q?q.getBoundingClientRect().bottom:0, cardTop:q?q.getBoundingClientRect().top:0, top, lip:lip&&vis(lip),
+     ad:ad?{b:ad.getBoundingClientRect().bottom, t:ad.getBoundingClientRect().top, moving:ad.getAnimations().length>0}:null, H:F.getBoundingClientRect().bottom, sy:scrollY+(document.scrollingElement||{}).scrollTop, golds:[...document.querySelectorAll('.qgo.in:not(.gone)')].filter(vis).length,
+     orb:!!document.querySelector('.qorb:not(.on)'), okb:!!document.querySelector('.qadult:not([hidden]) .qok'), go:!!document.querySelector('.qgo.in:not([disabled])'),
+     endText:(document.querySelector('.qcard.end')||{}).textContent||'', lit:window.__kkr?window.__kkr.L.filter(l=>l.on).length:-1}; });
+   if(st.cls && !/\b(end|stretch)\b/.test(st.cls) && !st.cls.includes('won')){
+    if(Math.abs(st.bottom-st.top)>14) probs.add(`a card not on the stand (${st.cls.split(' ')[1]||'read'}: bottom ${Math.round(st.bottom)}, stand ${Math.round(st.top)})`);
+    if(st.cardTop<0) probs.add('a card above the screen');
+    if(!st.lip) probs.add('no stand lip');
+    if(st.ad && !st.ad.moving && (Math.abs(st.ad.b-st.H)>1)) probs.add(`the grown-up strip is not on the bottom edge (${Math.round(st.ad.b)} of ${Math.round(st.H)}, scrolled ${st.sy})`);
+    if(st.ad && st.ad.t < st.bottom-2) probs.add('the grown-up strip covers the card');
+    if(!shot && out && /\bcheck\b/.test(st.cls)){ shot=true; await p.screenshot({path:`${out}/room-${W}.png`}); } }
+   if(st.golds>1) probs.add('two gold buttons');
+   if(/\bend\b/.test(st.cls)){ await p.waitForTimeout(3500); end=await p.evaluate(()=>({t:document.querySelector('.qcard.end').textContent, lit:window.__kkr.L.filter(l=>l.on).length, kept:(window.__kriah.K.S.rooms||{}).lit||[]})); if(process.env.VERBOSE) console.log(end); break; }
+   if(st.orb){ for(let k=0;k<3;k++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(60);} await p.waitForTimeout(700); continue; }
+   if(st.okb){ await p.click('.qadult .qok',{force:true}); await p.waitForTimeout(1500); continue; }
+   if(st.go){ await p.click('.qgo',{force:true}); await p.waitForTimeout(1500); continue; }
+   await p.waitForTimeout(400); }
+  ok(!probs.size, W+': every card on the stand, the strip on the bottom edge and never over the card, one gold button'+(probs.size?' ('+[...probs].join('; ')+')':''));
+  ok(end && end.lit===want.lit+1 && /new light in your room/.test(end.t) && end.kept.length===want.lit+1, `${W}: a skill turned SOLID: one more light (${end&&end.lit}), "A new light in your room!" on the end card, remembered (${end&&end.kept.length})`);
+  await p.close(); }
+ ok(!errs.length, 'no page errors '+errs.slice(0,3).join(' | '));
+ await b.close(); srv.close(); console.log(bad?`${bad} FAILED`:'the room plays'); process.exit(bad?1:0); })();

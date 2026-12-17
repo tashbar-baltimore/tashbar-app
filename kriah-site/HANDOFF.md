@@ -725,7 +725,14 @@ course (the warm-up brings it back on the next day); "slow" still counts only th
   and the pair turns around only when both were taught (he never catches an untaught letter); Which picture? = the letters and
   nekudos taught; the "Not yet" lines speak of his lessons. With no course loaded the old ways stay. play-catch and play-pegnek
   now also place their boys in the course past Chirik (their old-record mix-ups need those lessons taught; same checks).
-- NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
+- 2026-12-17 06:45: the Chumash Hall landed (SPINE (b) by ITEMS: 67 lessons, land 10, Prince = the Chumash Hall). Re-ran:
+  `SIM_SWEEP=1 sim-system` (walks all 67, 66 placements), spine.test, play-system (ranks at lands 2,5,6,7,9) all pass. sim-system's
+  pasuk check now reads what the boy really sees in every Chumash Hall lesson (`C.lesson(i)`: ido, wedo, youdo, check, check2):
+  246 items, every one an exact run of a printed pasuk with its sound.
+- NEXT (PROOF): (1) L1 waits on LIB (play-garden's library line). (2) When SPINE removes the Extra practice door (B7 step 2):
+  a check that no door leads to the old practice and each ONE-LADDER row's home exists. (3) After each SPINE/ITEMS change: re-run
+  `SIM_SWEEP=1 sim-system.js`, spine.test, play-system, play-garden.
+- (old) NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
   no door left to it, every ONE-LADDER row has its home) and F4 (the Chumash land in sim-system: its lessons in order, Prince =
   that land passed, every pasuk item spelled). Library by lesson: done as part of play-garden (L1 for LIB).
   sweep of every skill forgotten (not only 6), and a boy who fails a lesson's check twice (check2 must differ).
@@ -893,13 +900,24 @@ DONE (step 1, 645b109):
 - Small changes in ROOMS-WORLD's files (noted here for them): world.js exports `kit` (shared renderer, attach, pace, cleanup, TEXC); gate.js world3
   also imports room.js, land3 opens the room when `o.room` is given (and falls back to the walk if the room throws), returns `room`.
 - Tests use reduced motion (the 2D scene), so the room is not in them; my look: scratchpad look.js (I=lesson W=1366|390 SEED=js) at both sizes.
+DONE (steps 2-4, 2026-12-17 morning):
+- Every land's room looked at (1366; fortress also 390): window views right (bridge, golden gate with its jewels, night sky with stars for the
+  Nekudos Tower, the siddur hall, a desert dawn for the Chumash Hall). Flat side panels (alcoves/arches) removed: they looked cheap.
+- His lights first on the back wall, a column each side of the window, low to high (a phone sees them too: on a tall screen the window is
+  narrower), then the side walls. Hearth on the right wall, in view.
+- Floating icons in the room (quest.js `icons()`, `.kkicon`/`.kkplate` in site.css): the way out is a little arched door with an "Out" plate,
+  his right answers go into a real chest (the count on its plate); they float, glow on hover, hover sound; drawn in code (SVG) until ROOMS-2.
+  `.qx` and `.qchest b` keep their names (tests use them).
+- A lit light is remembered in `S.rooms.lit` (the record keeps only 10 tries per skill, so "ever SOLID" can scroll away; crown jewels count too).
+- GLORY: a land he finished shows every light lit; at the end of the land's last lesson the rest light up one by one (no castle picture over the room).
+- `tests/play-room.js` (GitHub plays it): see its header. Passes at both sizes. Frame times (software 3D here): median 17-33 ms.
 NEXT (exact):
-1. Look at every land's room (I = first lesson of each land: fortress 1, fortress2, letters3, tower, tower2, tower3, bridge, secrets, siddur, chumash,
-   and an ear lesson) at 1366 and 390; fix what looks wrong.
-2. On a phone the side walls (and their lights) are out of view: put the lights where the phone sees them (above the window / both sides of it).
-3. Floating icons (WORLD-PLAN 5): `.kkicon` objects (bobbing, carved-plate name, 48px+, glow on hover, soft tap sound); in the room: the way out and
-   his chest; offer the same to ROOMS-WORLD for the courtyard.
-4. Frame time in the room (median and worst, like HANDOFF "3D fix"); a test that opens a lesson in 3D (no reduced motion) and checks the card's
-   bottom sits on the stand, 0 errors (new `tests/play-room.js`).
-5. When KRIAH-ROOMS-1 arrives (ROOMS-ART): the painted room behind the stand (WAITING picture + lit sprites on the order's spots; GLORY when the land is done).
+1. Look at the end of a land's last lesson in the room (GLORY lighting up) and at a fix-it card on the stand at 390 (tall adult strip).
+2. When KRIAH-ROOMS-1 arrives (ROOMS-ART): the painted room behind the stand (WAITING picture + lit sprites on the order's spots; GLORY
+   picture when the land is done); room.js keeps the stand-in for any room whose picture is not in yet.
+3. Floating icons for the courtyard (library scroll, garden lamp, next-door key, treasury chest, crown, his shield): offer `.kkicon` to
+   ROOMS-WORLD (gate.js is theirs) or build it with their OK.
+4. Chromebook frame time: needs a real Chromebook (HOS QUESTION in the preview note: does the room feel smooth?).
+For the rebbe to check: the Siddur Palace and Chumash Hall stand-in rooms (shelves of plain gold-spined seforim; the window shows the
+existing `kk-siddur-open` picture; the Chumash Hall a desert dawn drawn in code).
 Waits on: ROOMS-ART's pictures (the stand-in works until then); ROOMS-WORLD for the room's own quiet sound (kksound.js) and walking in through the door.
