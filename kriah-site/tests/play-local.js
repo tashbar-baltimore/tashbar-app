@@ -58,6 +58,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
         await p.waitForTimeout(250); }
       await p.click('.qgo', {force:true}); await p.waitForSelector('.kkdoor', {timeout:15000}); };
     await lesson(true);
+    await p.waitForTimeout(1500); ok(/Great work today/.test(await p.textContent('.kkguide')), 'out of the door with his lesson done, the courtyard cheers him (WORLD-PLAN 1.5)');
     ok(sky, 'the lesson happens in the kingdom: his card above, the grown-up taps below');
     ok(stars >= 1, 'the lesson ends with stars');
     await snap('2a-lesson-end');
