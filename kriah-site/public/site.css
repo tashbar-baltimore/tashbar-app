@@ -200,6 +200,7 @@ body.inrun #app>.panel.run{background:transparent;box-shadow:none;padding:0}
 .trrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.trrow button.traced{border-color:#2e9e5b;color:#1d7a43}
 /* the palace and its rooms */
 body.inpalace #chest{display:none}
+body.inpalace>header{display:none}   /* a boy's palace pages: no words about the app (one door); the grown-up page keeps the header (REVIEW R3) */
 .palace .phead{background:#0b1e3dcc;color:#fff;border-radius:18px;padding:10px 16px;margin:8px 0 14px}
 .palace .phead h2{margin:0}.palace .phead p{margin:4px 0 0;color:#dbe6ff}
 .rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin-bottom:16px}

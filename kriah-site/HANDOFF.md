@@ -551,7 +551,7 @@ new picture word to its lesson's lists by hand. Then help PROOF (letter-by-lette
   - R2 (a word that names a thing): the plaque says **Map**, but it opens "Moshe's palace" (rooms by rank), not a map of the lands; WORLD-PLAN 5 gives
     this place the crown icon ("his ranks"). Suggest the plaque reads what opens ("My palace") until a real map of the lands exists. gate.js NAME
     and the icon dock both say Map. **DONE 15:55 by ROOMS-WORLD (wording is ours, PROMPT 5): the plaque reads "My palace"** (gate.js NAME, both courtyards; the icon stays the crown). A real map of the lands can take the name back when it exists.
-  - R3 (no words about the app): the palace page (a boy's page) has the site header "Kriyah Kingdom ... Saved on this device only".
+  - R3 (no words about the app): the palace page (a boy's page) has the site header "Kriyah Kingdom ... Saved on this device only". **DONE 16:05 (site.css `body.inpalace>header` hidden; the grown-up page keeps it); play-system passes.** R1 stays for SPINE (a design choice: dropping the two cards would leave a new boy only locked rooms).
 - **FOR SPINE (ROOMS-WORLD, 2026-12-17 14:45, a2fe989):** app.js smallest change: `startCourse` back(won) -> `court(won)` -> `Gate.courtyard({..., won})`, so the courtyard greets a boy who finished his lesson (onDone) and not one who tapped Out.
 What the HoS asked (2026-12-17): "a real system that works and really takes kids from the beginning and the end and fills all gaps. No randomness junk."
 - **B1 one map of skills** (`course.js`): ids `L:<letter>` `N:<nekudah>` `RU:<rule>` `B:<beat>` `PH:<line>` (L/N/B are brain.js's own ids).
