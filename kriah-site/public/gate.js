@@ -32,7 +32,7 @@ const STEPS = ['kk-yanky-step-1','kk-yanky-step-2','kk-yanky-step-3','kk-yanky-s
 const FOUNTAINS = {gate:[[8.6,56.5],[91.4,56.5]], court:[[50,51.5]], garden:[]};   // where water sparkles (% of the picture)
 const ease = {inOut: t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2, out: t => 1-Math.pow(1-t,5)};
 
-let host=null, run=null;   // run: the living scene (camera, pointer, sparkles), one at a time
+let host=null, run=null, wentIn=null;   // wentIn: the door he went through, so he comes back out of it   // run: the living scene (camera, pointer, sparkles), one at a time
 function close(){ if(W3){ W3.stop(); W3=null; } if(run) run.stop(); run=null; if(host) host.remove(); host=null; document.body.classList.remove('inkk'); snd('ambience', false); }
 const after = (ms, f) => { const h=host; return setTimeout(() => { if(host && host===h) f(); }, still() ? Math.min(ms, 120) : ms); };
 const load = srcs => Promise.all(srcs.map(s => new Promise(r => { const i=new Image(); i.onload=i.onerror=()=>r(); i.src=s; if(i.decode) i.decode().then(r, r); })));
@@ -48,14 +48,14 @@ const world3 = () => W3P || (W3P = (async () => { try{
 async function mount3(K, at, label){
   if(W3 && host && host.dataset.w3) return {front: host.querySelector('.kkfront'), reuse:true};
   if(!host){ host=document.createElement('div'); host.className='kkstage'; document.body.appendChild(host); document.body.classList.add('inkk'); }
-  if(run) run.stop(); Object.keys(host.dataset).forEach(k => delete host.dataset[k]); const from=arriving?'white':'dark'; arriving=false;
+  if(run) run.stop(); Object.keys(host.dataset).forEach(k => delete host.dataset[k]); const from=arriving?'white':wentIn?'warm':'dark'; arriving=false;
   host.setAttribute('role','dialog'); host.setAttribute('aria-label', label);
   host.innerHTML = `<canvas class="kk3d" aria-hidden="true"></canvas><div class="kkbox w3"><div class="kkscene"></div></div><div class="kkdoors3"></div>
     <canvas class="kkfx" aria-hidden="true"></canvas><div class="kkfront"></div><div class="kkveil start ${from}"></div>
     <button class="kksnd" data-kk="sound" aria-label="Sound">${root.KriahGame&&root.KriahGame.Sound.muted?'&#128263;':'&#128266;'}</button>`;
   host.dataset.w3='1';
   host.querySelector('.kksnd').onclick = e => { const m=root.KriahGame.Sound.toggle(); e.currentTarget.innerHTML=m?'&#128263;':'&#128266;'; snd('ambience', !m); };
-  W3 = K.M.createWorld(K.T, host.querySelector('.kk3d'), {at, art:'art/', onStep:()=>snd('step'), debug:/[?&]debug\b/.test(location.search)});
+  W3 = K.M.createWorld(K.T, host.querySelector('.kk3d'), {at, art:'art/', onStep:()=>snd('step'), onDoor:o=>snd('door', o), debug:/[?&]debug\b/.test(location.search)});
   run = live(host); await Promise.all([W3.ready, load(GEN.map(A).concat([A(TALK)], Object.values(YK).map(A)))]);
   requestAnimationFrame(() => requestAnimationFrame(() => { const v = host && host.querySelector('.kkveil'); if(v) v.classList.add('gone'); }));
   after(1400, () => { const v=host.querySelector('.kkveil'); if(v) v.remove(); });
@@ -228,7 +228,9 @@ async function gate3(o, K){
 async function court3(o, K){
   const {front, reuse} = await mount3(K, 'court', 'The courtyard'); const W=W3;
   host.setAttribute('aria-label','The courtyard'); delete host.dataset.going;
-  if(reuse) front.innerHTML=''; else W.court();
+  // back from a door he went through a short while ago: he walks out of it into the courtyard, and it closes behind him (WORLD-PLAN 1.5)
+  const back = !reuse && wentIn && Date.now()-wentIn.at < 3*3600e3 ? wentIn.k : null; wentIn = null;
+  if(reuse) front.innerHTML=''; else if(back && W.fromDoor) W.fromDoor(back); else W.court();   // he can tap a door while he is still walking out
   const NAME = {read:o.read, garden:'Garden', library:'Library', treasury:'Treasury', map:'Map'};
   const layer = host.querySelector('.kkdoors3');
   layer.innerHTML = Object.keys(DOORS).map((k,i)=>`<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="--i:${i}" aria-label="${esc(NAME[k])}"><span class="kkhang"><b>${esc(NAME[k])}</b></span></button>`).join('');
@@ -241,14 +243,16 @@ async function court3(o, K){
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}"><span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court w3');
   const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court w3');
-  if(o.rose){ after(1600, () => { snd('open'); for(let k=0;k<6;k++) after(k*380, () => { run.burst(innerWidth*(.15+.7*Math.random()), innerHeight*(.15+.35*Math.random()), 70, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 440, 1.5, 90); });
+  if(o.rose){ after(back ? 3000 : 1600, () => { snd('open'); for(let k=0;k<6;k++) after(k*380, () => { run.burst(innerWidth*(.15+.7*Math.random()), innerHeight*(.15+.35*Math.random()), 70, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 440, 1.5, 90); });
       Y.hop(); after(1000, () => Y.set('crown')); }); }
   host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { const d=b.dataset.door; if(host.dataset.going) return;
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
     host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=layer.querySelector(`.kkdoor[data-door="${d}"]`);
     if(door){ const [x,y]=center(door); run.burst(x,y,60,['#ffd34d','#fff6c8','#fff'],380,1.2); door.classList.add('chosen'); }
     G.el.classList.add('away'); Y.away();
-    W.toDoor(d); after(2300, () => { const v=document.createElement('i'); v.className='kkveil white'; host.appendChild(v); after(420, () => { close(); o.onGo(d); }); }); }); });
+    layer.classList.add('going'); wentIn = {k:d, at:Date.now()};
+    // the door swings open as he comes; he glides through into its warm light; the outside sound fades behind him (WORLD-PLAN 1.2)
+    W.toDoor(d, () => { snd('ambience', false); const v=document.createElement('i'); v.className='kkveil warm'; host.appendChild(v); after(420, () => { close(); o.onGo(d); }); }); }); });
 }
 
 /* The courtyard. o: {rank (html), read: words on the golden door, line, onGo(where)} where = read|garden|library|treasury|map|grownups|boys */
@@ -318,14 +322,14 @@ async function readers(o){
 /* a lesson's land in 3D (world.js createLand): he walks a step toward the castle as the lesson goes on (step(k)) */
 const INDOOR = /kk-(secrets|siddur)/;
 async function land3(o, K){
-  if(host){ const v=document.createElement('div'); v.className='kkveil '+(o.from||'white'); host.appendChild(v); }
+  if(host){ const v=document.createElement('div'); v.className='kkveil '+(o.from||(wentIn?'warm':'white')); host.appendChild(v); }
   else { host=document.createElement('div'); host.className='kkstage'; document.body.appendChild(host); document.body.classList.add('inkk'); }
   if(W3){ W3.stop(); W3=null; } if(run) run.stop(); Object.keys(host.dataset).forEach(k => delete host.dataset[k]);
   const pre=document.createElement('canvas'); pre.className='kk3d';
   const L = K.M.createLand(K.T, pre, {pic:o.pic, indoor:INDOOR.test(o.pic), art:'art/', onStep:()=>snd('step'), debug:/[?&]debug\b/.test(location.search)});
   await Promise.all([L.ready, load(GEN.map(A).concat([A(TALK)]))]); if(!host){ L.stop(); return null; }
   host.setAttribute('role','dialog'); host.setAttribute('aria-label', o.label);
-  host.innerHTML = `<div class="kkbox w3"><div class="kkscene"></div></div><canvas class="kkfx" aria-hidden="true"></canvas><div class="kkfront"></div><div class="kkveil start ${o.from||'white'}"></div>
+  host.innerHTML = `<div class="kkbox w3"><div class="kkscene"></div></div><canvas class="kkfx" aria-hidden="true"></canvas><div class="kkfront"></div><div class="kkveil start ${o.from||(wentIn?'warm':'white')}"></div>
     <button class="kksnd" data-kk="sound" aria-label="Sound">${root.KriahGame&&root.KriahGame.Sound.muted?'&#128263;':'&#128266;'}</button>`;
   host.prepend(L.canvas||pre); host.dataset.land3='1'; W3=L;
   host.querySelector('.kksnd').onclick = e => { const m=root.KriahGame.Sound.toggle(); e.currentTarget.innerHTML=m?'&#128263;':'&#128266;'; snd('ambience', !m); };
@@ -338,7 +342,7 @@ async function land3(o, K){
 }
 async function land(o){
   const K = await world3(); if(K && K.M.createLand){ const r = await land3(o, K); if(r) return r; }
-  const {sc, front} = await mount('land', o.pic, o.label, o.from||'white'); const R=run;
+  const {sc, front} = await mount('land', o.pic, o.label, o.from||(wentIn?'warm':'white')); const R=run;
   R.cam.z=1.3; R.cam.y=-5; R.fly({z:1.04,y:0}, 5200, ease.out); snd('enter');
   const G = guide(front, o.pose==null?1:o.pose, o.line, 'land');
   return {front, sc, R, G, host, tap, center, still, after};

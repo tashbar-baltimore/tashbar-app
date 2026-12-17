@@ -76,6 +76,15 @@ root.KriahSound = {
     [D.D4,D.E5/2*2,D.Fs4,D.A4,D.B4,D.D5,D.E5,D.Fs5,D.A5,D.B5,D.D6].forEach((f,i)=>harp(f, t+.35+i*.085, .11)); shimmer(t+1.3, 10, .05); air(t+.1, 300, 2500, 1.6, .09); }),
   choose: safe(() => { bell(D.A5, 0, .12); bell(D.D6, now()+.12, .12); }),
   enter: safe(() => { air(now(), 2500, 400, 1.1, .07); swell([D.D4,D.Fs4,D.A4,D.D5], now(), 2.6, .03); shimmer(now()+.2, 8, .04); }),
+  // a big wooden door on its hinges (WORLD-PLAN 1.2): opening, a low creak, a breath of warm air and a soft chord; closing, a soft thud
+  door:  safe(open => { const t=now();
+    if(open){ const o=ctx.createOscillator(), lp=ctx.createBiquadFilter(), g=ctx.createGain(), lfo=ctx.createOscillator(), lg=ctx.createGain(); o.type='sawtooth';
+      o.frequency.setValueAtTime(78,t); o.frequency.linearRampToValueAtTime(64,t+1.1); lfo.frequency.value=23; lg.gain.value=5; lfo.connect(lg); lg.connect(o.frequency);
+      lp.type='lowpass'; lp.frequency.value=520; lp.Q.value=4; env(g,t,.18,.035,1.0); o.connect(lp); lp.connect(g); route(g,.7,.3); o.start(t); lfo.start(t); o.stop(t+1.3); lfo.stop(t+1.3);
+      air(t+.15, 400, 1600, 1.4, .06); swell([D.D4,D.Fs4,D.A4,D.D5], t+.4, 2.8, .03); shimmer(t+.7, 6, .03); }
+    else { const b=ctx.createOscillator(), bg=ctx.createGain(); b.type='sine'; b.frequency.setValueAtTime(90,t); b.frequency.exponentialRampToValueAtTime(45,t+.4); env(bg,t,.01,.22,.45); b.connect(bg); route(bg,.8,.3); b.start(t); b.stop(t+.6);
+      const s=ctx.createBufferSource(), lp=ctx.createBiquadFilter(), g=ctx.createGain(); s.buffer=noise(.3); lp.type='lowpass'; lp.frequency.value=260;
+      env(g,t,.005,.25,.22); s.connect(lp); lp.connect(g); route(g,.8,.25); s.start(t); } }),
   step:  safe(() => step()),
   word:  safe(() => harp(D.D5*[1,1.122,1.26,1.5][Math.floor(Math.random()*4)], 0, .025))
 };
