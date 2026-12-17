@@ -45,5 +45,21 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  ok(L.seen.every(taughtBy(KAF)), vp.width+': every card in the Kaf lesson uses only what he has been taught ('+L.seen.filter(x=>!taughtBy(KAF)(x)).join(' ')+')');
  ok(L.golds<=1, vp.width+': one gold button at a time in the lesson');
  ok(await p.evaluate(()=>{ const r=(window.__kriah.K.S.sys||{}).r||{}; return (r['L:כּ']||[]).some(x=>x[1]); }), vp.width+': Kaf is in his record as read right');
+
+ if(vp.width===1366){   // ONE LADDER (PROMPT B7): a rank is lands of the course passed, nothing else; a rank once earned stays; the race never counts
+  const LANDS=[2,5,6,7,8], endOf=u=>C.SEQ.reduce((e,x,i)=>x.u===u?i:e,-1);
+  const rk = await p.evaluate(([LANDS,ends])=>{ const K=window.__kriah.K, S=K.S, keep=JSON.stringify(S), out=[];
+    LANDS.forEach((u,j)=>{ S.rank=0; S.course.at=ends[j]; const a=window.__kriah.rankOf().i; S.course.at=ends[j]+1; const b=window.__kriah.rankOf().i; out.push([u,a,b]); });
+    S.rank=3; S.course.at=0; const kept=window.__kriah.rankOf().i; Object.assign(S, JSON.parse(keep)); return {out, kept}; }, [LANDS, LANDS.map(endOf)]);
+  ok(rk.out.every(([u,a,b],j)=>a===j && b===j+1), '1366: each rank comes exactly when its land is passed ('+rk.out.map(x=>'land '+x[0]+': '+x[1]+'->'+x[2]).join(', ')+')');
+  ok(rk.kept===3, '1366: a rank once earned stays');
+  const seeded = await p.evaluate(()=>{ const K=window.__kriah.K, d=Math.floor(Date.now()/864e5)-1; K.BANK.filter(i=>i.step!=='ear').slice(0,12).forEach(i=>{ K.record(i.id,true,null,900,d-2); K.record(i.id,true,null,900,d); }); return K.raceItems().length; });
+  const snap = () => p.evaluate(()=>{ const S=window.__kriah.K.S; return JSON.stringify([S.sys, S.course, S.items, window.__kriah.rankOf().i]); });
+  const before = await snap();
+  await p.evaluate(()=>{ const g=document.createElement('button'); g.dataset.go='race'; g.id='kkrace'; document.getElementById('app').appendChild(g); g.click(); });
+  await p.waitForTimeout(300); const inRace = await p.$('#r1');
+  if(inRace){ for(const id of ['r1','r1','r0','r1','r0','r1']){ await p.evaluate(id=>document.getElementById(id).click(), id); await p.waitForTimeout(60); } }
+  ok(!!inRace, '1366: the one-minute race opens for him ('+seeded+' items he reads right)');
+  ok(await snap()===before, '1366: the race changed nothing in his reading record (the course\'s or the old one), his place in the course or his rank'); }
  await p.close(); }
 ok(!errs.length,'no page errors '+errs.slice(0,3).join(' | ')); await b.close(); srv.close(); if(bad){ console.log('FAIL'); process.exit(1);} console.log('ok   the system plays');})();

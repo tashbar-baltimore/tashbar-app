@@ -93,7 +93,7 @@ for(const [id, code] of [['N:kometz','NTWIN:kometz|pasach'],['N:pasach','NTWIN:k
   ok(done(B), `${B.name}: did not finish (${B.log.slice(-3).join(' ')})`); }
 
 /* 4c. EVERY skill, forgotten: three days after its lesson he starts misreading it (the grown-up taps "Something else"), until it is repaired.
-   A TARGET for SPINE (HANDOFF 'PROOF', findings F1-F3): run with SIM_SWEEP=1; it must pass before the pull request. */
+   Run with SIM_SWEEP=1 (tests/run.js does): every skill forgotten must be found within 3 days and repaired. */
 if(process.env.SIM_SWEEP){ const skills = [...new Set(SEQ.flatMap(s=>s.teaches||[]))].filter(id=>!/^PH:/.test(id)), slow = [];
   for(const id of skills){ const from = C.teachOf(id)+4;
     const B = run(boy('Forgets '+id, {slip:(x, d, B) => x===id && d>=from && !B.fix ? '?' : null, fixed:(x, d, B) => { if(x===id || (/^B:/.test(x) && C.skillsOf(x.slice(2)).has(id))) B.fix = 1; }}), 200, {quiet:true});   // a repair of a beat (מֵ) also re-teaches its letter and nekudah
