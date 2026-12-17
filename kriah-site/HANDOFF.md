@@ -744,3 +744,10 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
   step, re-run the checks, update the preview. When he says yes: open the one PR `claude/kriyah-system` -> main (pictures, what was
   checked, "For the rebbe to check" from the rebbe list in PROMPT section 4 and every seat's notes), then play the live site.
 - HOS QUESTION: please open the preview and the note (links above) and say "yes" or what to change; the PR waits only on that.
+
+**REVIEW for SHIP (session_0131oV4TaditbXGoJGTqMutM):** read HOS-PREVIEW-NOTE.html and SHIP-PR-DRAFT.md: plain and true.
+(1) One-door rule: the chumash steps are live today (Prince needs them). If the one PR goes live before SPINE's Chumash land
+(5b; ITEMS' lists are ready), a boy loses them. Either the PR waits for 5b, or the PR text names where the live chumash steps
+are until then; please check with SPINE. (2) For the rebbe, add: a Pasach closed by a Yud is now written "ai" for the grown-up
+(vai-hee, vai-yo-mer, v'kai-yawm; "ay" stays the Tzeirei sound); the doubling dot is written doubled in the course lists
+(hash-shaw-ma-yim) but not in brain.js's pesukim or some library lines (one way, his choice).
