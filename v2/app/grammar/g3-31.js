@@ -18,7 +18,7 @@ var BINS = ['Needs quotation marks', 'Needs a colon', 'Needs nothing'];
 GRU({
   id: 'gr-g3-31', shufPicks: true, code: 'MECH.L03.08', game: { game: 'case', skill: 'MECH.L03.08' },
   alt: {},
-  skill: 'I can use quotation marks and write the time.',
+  skill: 'I can use quotation marks and colons.',
   builds: 'Level 2, Lesson 32: marks around his words',
   photos: [['/pics/g1-ding-p1.webp', 'Zeidy smiles as he hangs a big brass bell on a wooden frame while Shmuli and Eli clap their hands'], ['/pics/g1-ding-p4.webp', 'Eli asks Zeidy a question in the garden while Zeidy waters the vegetables'], ['/pics/g1-ding-p7.webp', 'Eli points and laughs as Pita pulls the bell rope with his teeth, making the bell ring']],
   hook: { label: 'The bell', title: 'Who talks? What time?',
@@ -105,6 +105,6 @@ GRU({
     P(WR, '', ['Abba said, “Supper is at 6:00.”', 'Abba said, “Supper is at 600.”', 'Abba said “Supper is at 6:00.”'], 0, 'Comma, marks and colon: <b>Abba said, “Supper is at 6:00.”</b>'),
     P(WR, '', ['Zeidy said, “The bell is old”.', 'Zeidy said, The bell “is old.”', 'Zeidy said, “The bell is old.”'], 2, 'Marks around all his words, the period inside: <b>Zeidy said, “The bell is old.”</b>')
   ],
-  done: { say: 'I can use quotation marks and write the time!', pic: '/pics/g1-ding-p8.webp', alt: 'Abba, Zeidy, Shmuli and Eli laugh at the table with challah, apples and carrots while Pita tugs the bell rope',
+  done: { say: 'I can use quotation marks and colons!', pic: '/pics/g1-ding-p8.webp', alt: 'Abba, Zeidy, Shmuli and Eli laugh at the table with challah, apples and carrots while Pita tugs the bell rope',
     made: 'The bell story', home: 'Write the time your family eats supper. Use a colon.' }
 });
