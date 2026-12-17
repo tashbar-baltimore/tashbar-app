@@ -52,7 +52,7 @@
       ['10 and 4.', 'Write 1, then 4: 14.', 'Not 41! The 1 goes first.'], 'The 1 is for the full ten. It goes first.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: 11 to 20', run: function (sc) {
-    G4.worked(sc, 'Two full frames make <em>20</em>.', [F(11) + BG('11'), F(19) + BG('19'), F(20) + BG('20')],
+    G4.worked(sc, 'From 11 to <em>20</em>.', [F(11) + BG('11'), F(19) + BG('19'), F(20) + BG('20')],
       ['10 and 1 is 11.', '10 and 9 is 19.', '10 and 10 is 20.'], 'Each one more is the next number.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put 5 more. Count on from 10.', false];

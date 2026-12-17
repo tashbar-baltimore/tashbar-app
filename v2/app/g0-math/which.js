@@ -22,8 +22,8 @@
     var c = R(2, 5), d = R(1, c - 1); return { kind: 'pad', n: c - d, max: 2, say: 'Quick! How many?', show: BG(c + ' − ' + d + ' = ?'), short: 'fact ' + c + '-' + d, why: c + ' take away ' + d + ' leaves <b>' + (c - d) + '</b>.' }; };
   var I = { j: function () { return join(); }, t: function () { return take(); }, f: fact, any: function () { return R(0, 1) ? join() : take(); } };
   var LEVELS = [
-    { name: 'Level 1: put together stories', n: 3, gen: function (k) { return [I.j, I.t, I.j][k](); } },
-    { name: 'Level 2: take away stories', n: 3, gen: function (k) { return [I.t, I.j, I.t][k](); } },
+    { name: 'Level 1: stories 1', n: 3, gen: function (k) { return [I.j, I.t, I.j][k](); } },
+    { name: 'Level 2: stories 2', n: 3, gen: function (k) { return [I.t, I.j, I.t][k](); } },
     { name: 'Level 3: quick facts', n: 3, gen: function (k) { return [I.f, I.f, I.any][k](); } }
   ];
   var checkSet = function () { return [I.j(), I.f(), I.t(), I.j(), I.f(), I.t()]; };
