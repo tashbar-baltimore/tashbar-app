@@ -13,7 +13,7 @@ Session: session_01Ub8m76eSfsGb8Ae9A7Pv6T from 2026-12-16 20:10 UTC (took over f
 ## 2026-12-17 03:20 UTC: session_01BjE2DcciZxfKEVDuXGmmGw holds 3L2 (PROMPT-V6; came from REV4, reviewed GRAM-G4-F-FIX and MATH-L6-B; never reviews g3 grammar it builds)
 
 ## Next (exact)
-- NOW (2026-12-17 04:25): batch 5 = the next five Level 3 codes in program.json after MECH.L03.05 (GRAM.L03.16 onward, her Grade 3 book order). Build to RULES 11-15 and the two-right test from the start.
+- Batch 5 (GRAM-G3-E) = g3-21 GRAM.L03.16 irregular plurals and group words (DONE 04:40, creek/badge story + geese photo; half.js -> Switch Yard P2; 2 OK), g3-22 GRAM.L03.17 spelling plural nouns, g3-23 GRAM.L03.18 special nouns, g3-24 MECH.L03.06 commas, g3-25 GRAM.L03.19 combining sentences. NEXT (exact): g3-22. Each: header break-test, two-right test on every item, gr-check, choices.js, G2ONLY run, look at hook + big at 390.
 0. GRAM-G3-AB-FIX2 **passed** (1L2, `grammar-g3-ab-fix2-1l2.json`; all fifteen, 0 wrong). Its small note done: g3-4 mixed now has 'What is missing?' with each of the three choices right once (Slid off the table. / The big wooden spoon fell.).
 1. GRAM-G3-C **passed** (2L0, `grammar-g3-c-2l0.json`); its small notes are done (g3-12 teach 3 shows two joined sentences; g3-15 'Pick where Hop sleeps', hookb 'name things'). CHANGES lines written.
 2. (Old wait for GRAM-G3-AB-FIX: over, passed.) Reviews done for others while waiting: GRAM-G2-B-FIX, L1-MATH-A, GRAM-G4-C, L1-MATH-D, WS-G5-E.
