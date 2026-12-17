@@ -188,6 +188,9 @@ Generated from course.js on 2026-12-17 (67 lessons). **53 of them hold a Hebrew 
 | rank-3 | The kingdom cheers: {name} is {rank}! |
 | secret | Look! A secret door, just for you! |
 | breathe | Breathe in. Breathe out. |
+| shelf-on | On your shelf! (`app.js`, he puts an earned word on his shelf) |
+| shelf-full | Your shelf is full. Tap one to take it down. |
+| shelf-off | Taken down. |
 
 ### Names of places (said when he points at them, `KKSay.label`)
 Today's lesson! · Warm-up Garden · Library · Treasury · Map · For grown-ups · Add a reader · Catch the letter · Build the word · Which picture? · Listening game · One-minute race · Back to the courtyard
