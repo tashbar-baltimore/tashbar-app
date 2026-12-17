@@ -398,7 +398,7 @@ body.inkk{overflow:hidden}
 .kktop .grow{flex:1}
 .kkglass{min-height:38px;font-size:14px;padding:6px 14px;border-radius:999px;background:#ffffff1c;color:#fff;border:1px solid #ffffff44;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 @media (min-aspect-ratio:8/5){.kkdock:not(.always){display:none}}
-@media (max-aspect-ratio:8/5){.kkhang{display:none}.kkdoorlight{display:none}}
+@media (max-aspect-ratio:1599/1000){.kkhang{display:none}.kkdoorlight{display:none}}   /* exactly 16:10 (1280x800) shows the plaques on the doors; before, it showed neither these nor the dock */
 @media (max-aspect-ratio:3/4){.kkbox{top:0;transform:translateX(-50%);height:74vh;width:131.6vh}
  .kkstage{background:#050b18}.kkscene{transform-origin:50% 22%;-webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}
  .kkguide:not(.court){top:auto;bottom:24vh}}
@@ -616,8 +616,8 @@ body.inkk{overflow:hidden}
 .kkscroll p{text-align:left;font-size:clamp(16px,1.5vw,21px)}
 .kkguide.court .kkscroll{margin-top:2vh}
 /* the General in the 3D courtyard stands on the floor, never on a column or in the sky (FEEL E5); his words above his head; on a phone, his face in a medallion */
-@media (min-width:761px){.kkguide.court.w3{top:auto;bottom:0;flex-direction:column-reverse;align-items:flex-start;gap:12px;max-width:min(270px,19vw)}
- .kkguide.court.w3 .kkgen-wrap{height:min(48vh,420px);margin:0}.kkguide.court.w3 .kkscroll{margin:0 0 0 1vw}
+@media (min-width:761px){.kkguide.court.w3{top:auto;bottom:0;flex-direction:column-reverse;align-items:flex-start;gap:12px;max-width:none}
+ .kkguide.court.w3 .kkgen-wrap{height:min(48vh,420px);margin:0}.kkguide.court.w3 .kkscroll{margin:0 0 0 1vw;max-width:14.5vw;padding:10px 14px}.kkguide.court.w3 .kkscroll p{font-size:clamp(15px,1.3vw,19px)}   /* clear of the Garden door at 16:9 and 16:10 */
  .kkguide.court.w3 .kkscroll::before{left:30px;top:auto;bottom:-14px;border:13px solid transparent;border-top-color:#e8c878;border-bottom:0}
  .kkguide.court.w3 .kkscroll::after{left:32px;top:auto;bottom:-10px;border:11px solid transparent;border-top-color:#fffdf8;border-bottom:0}}
 @media (max-width:760px){.kkguide.court.w3{align-items:center;left:3vw}
@@ -724,7 +724,7 @@ body.kkcalm .qcard{transition-duration:.9s}body.kkcalm .qbanner{animation-durati
 @media (max-width:760px){.kkshields .shieldgrid{grid-template-columns:repeat(3,1fr)}}
 .kkshields{display:grid;place-items:center;background:#0b1e3dcc}
 /* floating icons (WORLD-PLAN 5): an object floating in the scene with a carved plate under it; 48 px or more to tap; a glow on hover */
-.kkfront.inroom .kkicon{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px;min-height:56px;cursor:pointer;
+.kkfront.inroom .kkicon{all:unset;pointer-events:auto;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px;min-height:56px;cursor:pointer;
  animation:kkfloat 4.2s ease-in-out infinite;filter:drop-shadow(0 8px 10px #0009);transition:filter .25s,transform .2s}
 .kkfront.inroom .kkicon svg{width:52px;height:auto;display:block}
 .kkfront.inroom .kkicon:hover,.kkfront.inroom .kkicon:focus-visible{filter:drop-shadow(0 8px 10px #0009) drop-shadow(0 0 14px #ffd34dcc)}
@@ -735,3 +735,22 @@ body.kkcalm .qcard{transition-duration:.9s}body.kkcalm .qbanner{animation-durati
 .kkfront.inroom .qchest.pop{animation:qpop .5s cubic-bezier(.2,1.6,.4,1),kkfloat 4.2s ease-in-out .5s infinite}
 @keyframes kkfloat{50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.kkfront.inroom .kkicon{animation:none}}
+@media (max-width:760px){.kkfront.inroom .qlip{left:2vw;width:96vw}}
+/* FEEL E10: the room's name and the lesson's title, clear of the top icons, the land's name on one line */
+.kkfront.inroom .qbanner{top:104px;width:min(92vw,900px)}
+.kkfront.inroom .qbanner small{white-space:nowrap;font-size:13px;letter-spacing:.14em;margin-bottom:4px}
+@media (max-width:760px){.kkfront.inroom .qbanner{top:108px}.kkfront.inroom .qbanner small{font-size:11px;letter-spacing:.1em}.kkfront.inroom .qbanner b{font-size:26px;line-height:1.15}}
+/* the painted room (room.js paint(); pictures of order KRIAH-ROOMS-1): two sharp halves, his lights as sprites, GLORY fades in when all are on */
+.kkroompic{position:absolute;inset:0;z-index:0;overflow:hidden;background:#140c06}
+.kkroompic .kkrp,.kkroomlip .kkrp{position:absolute}
+.kkrh{position:absolute;top:0;left:0;width:50%;height:100%;display:block}.kkrh.r{left:50%}
+.kkroompic .kkrp.glory{opacity:0;transition:opacity 2.4s ease}.kkroompic .kkrp.glory.in{opacity:1}
+.kkrl{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.kkrl img{position:absolute;inset:0;width:100%;height:100%}
+.kkrl .lit{opacity:0;transition:opacity 1.2s}.kkrl.on .lit{opacity:1;animation:kkrlb 3.6s ease-in-out var(--d,0s) infinite}
+.kkrl.flare .lit{animation:kkrlflare 1.4s ease-out}
+@keyframes kkrlb{50%{opacity:.82}}
+@keyframes kkrlflare{0%{opacity:0;transform:scale(.6)}40%{opacity:1;transform:scale(1.6)}100%{transform:scale(1)}}
+.kkfront .kkroomlip{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.kkfront.painted .qlip{display:none}
+@media (prefers-reduced-motion:reduce){.kkrl.on .lit,.kkrl.flare .lit{animation:none}}
