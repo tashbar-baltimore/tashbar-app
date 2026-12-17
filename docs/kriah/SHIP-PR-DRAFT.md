@@ -1,6 +1,6 @@
 # Draft: the one pull request `claude/kriyah-system` -> main (SHIP seat)
 
-Opened only after the HoS has looked at the preview and said yes (PROMPT section 4). Refresh the lists below from every seat's
+Opened only after the HoS has played the pre-live link (`kriyah-prelive`, PRELIVE-TEST.md) and said yes (PROMPT section 4). Refresh the lists below from every seat's
 HANDOFF notes on the day it is opened; the headings follow `.github/pull_request_template.md`.
 
 Title: `Kriyah Kingdom: one course, Alef to chumash, read in the land's own room (THE ONE SYSTEM + THE WORLD)`
@@ -11,7 +11,7 @@ Title: `Kriyah Kingdom: one course, Alef to chumash, read in the land's own room
 - Placement walks the course; each day a warm-up (his slipping skills first) then his lesson (review, I do, we do, you do, check).
 - Gates: 90% and every new skill read right; a skill slipping 3 times brings a short repair lesson; a repair failing twice becomes
   "worth checking" for the grown-up.
-- Nothing random: every item from fixed, checked lists (`course-items.js`, 62 lessons + BANK); the random maker is gone.
+- Nothing random: every item from fixed, checked lists (`course-items.js`, 67 lessons + BANK); the random maker is gone.
 - One ladder: ranks = lands passed; the race and the Warm-up Garden never count (`docs/kriah/ONE-LADDER.md`: every old door's home).
 - The Warm-up Garden reads the one record (THE WARM-UP GARDEN seat): a new game, Trace it (3 letters, 3 traces each, beside the memory picture); a letter slipping in his record leads Trace it, Which picture?, Build the word and Catch. Never counts. Tests: play-gardentrace, play-pegnek, play-garden.
 - The grown-up's card: place, solid / slipping, tomorrow's warm-up and why, repairs, worth checking.
@@ -31,13 +31,13 @@ gaps. No randomness junk." and "Why doesn't it start with aleph beis the first l
 
 ## Seen as a boy (required for anything students see)
 Pictures at 1366x768 and 390 wide from LESSONS (`docs/kriah/LESSONS-LOOK.md`), PROOF (play-system, play-garden) and SHIP (gate,
-courtyard, lesson 1, fix it, garden, grown-up card). Preview the HoS looked at: https://claude.ai/artifact/KNoCJZhaeVJFHjkAFGVc6t (FRONT's account; the older one, Y9WmvWQaSRvQmMbADpwpRa, is retired)
+courtyard, lesson 1, fix it, garden, grown-up card). What the HoS played: the pre-live link (Actions, kriyah-prelive, the run of this head), with its own test database `kriyah-test`; his test list `docs/kriah/PRELIVE-TEST.md`; his changes and their commits `docs/kriah/FEEDBACK.md`. (The older artifact previews are retired.)
 
 ## Quality score table
 Lessons: LESSONS seat's table (`docs/kriah/LESSONS-LOOK.md`); items: the independent reads by REVIEW/CHECK of `ITEMS-SPELLED.md`.
 
 ## Tests passed
-- `kriah-site/tests/play-cloud.js` on the Firebase emulators (not on GitHub; how to run it: HANDOFF SHIP): all 29 pass. It found that a
+- `kriah-site/tests/play-cloud.js` on the Firebase emulators, now also on GitHub (the Kriyah job's "signed in" part, with rules.test and storage.test): all 29 pass at 1366 and 390. It found that a
   signed-in boy's record was never saved (Firestore refuses a list inside a list); fixed in store.js, guarded by `check-pack.js` in tests/run.js.
 - `tests/run.js` (spine.test, check-items, check-library, heart.test, check-onedoor, check-voice, sim-system with the sweep) and every `kriah-site/tests/play-*.js`
   (GitHub plays them on this PR).
