@@ -266,7 +266,7 @@ WSU({
 "who": "Naftali",
 "pic": "/pics/ws-bg-kitchen.webp",
 "alt": "A home kitchen table with apple slices, milk and a notebook",
-"text": "Zaidy sat in his chare by the fire. He ate a ripe pare. His white hare shines in the light. I sat thare on the rug and told him a tale. It was a tale of a big brown bair. Zaidy did not stair at me. He shut his eyes!",
+"text": "Zaidy sat in his chare by the fire. He ate a ripe pare. His white hare shone in the light. I sat thare on the rug and told him a tale. It was a tale of a big brown bair. Zaidy did not stair at me. He shut his eyes!",
 "fix": [
 [
 "chare",

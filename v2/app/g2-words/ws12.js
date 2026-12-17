@@ -231,6 +231,7 @@ WSU({
 "say": "drigh"
 }
 ],
+"c": "drie",
 "right": 0,
 "why": "After a consonant, <b>y</b> at the end of a short word often says long i: <b>dry</b>, <b>my</b>.",
 "pay": "Dovid used y at the end!",

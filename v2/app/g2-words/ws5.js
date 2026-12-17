@@ -238,6 +238,7 @@ WSU({
 "say": "pick"
 }
 ],
+"c": "pikc",
 "right": 1,
 "why": "Short i, then /k/ at the end: write <b>ck</b>. <b>pick</b>.",
 "pay": "Avi used the ck rule!",

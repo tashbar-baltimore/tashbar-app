@@ -229,6 +229,7 @@ WSU({
 "say": "bak"
 }
 ],
+"c": "baik",
 "right": 0,
 "why": "Long a: add a silent <b>e</b>. <b>bake</b>.",
 "pay": "Dovid added the silent e!",

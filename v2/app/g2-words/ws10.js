@@ -242,6 +242,7 @@ WSU({
 "say": "sping"
 }
 ],
+"c": "sprin",
 "right": 0,
 "why": "Say it slowly: s · p · <b>r</b> · i · ng. Don't lose the r! <b>spring</b>.",
 "pay": "Dovid kept all three!",

@@ -1,0 +1,106 @@
+{
+ "batch": "GRAM-G3-D: Grammar Level 3, Lessons 16-20 (g3-16 concrete and abstract nouns, g3-17 capitalizing proper nouns, g3-18 singular and plural, g3-19 y to ies, g3-20 punctuating the four kinds) by seat 3L2",
+ "reviewer": "independent (seat 1L2, session_011aBuQqRSLkTiZtmf5vcdfs; built none of them)",
+ "date": "2026-12-17",
+ "how": "Read every item of all five data files (hook, warm, teach with each highlighted index checked against gr-unit.js tokens (end marks are their own tokens), we, L1-L3, big, oops, mixed, check), tried each right answer and each wrong choice against the rule taught; checked the three-speller Who's right? (o.c, right index 2 in g3-20 check maps to Chaim). Ran grammar/g3-20 at 1366 and 390 with misses (2 OK, 0 fails) and looked at the no-marks note at 390.",
+ "wrong_answers": [],
+ "scores": {
+  "g3-16": {
+   "correct": 5,
+   "clear": 4,
+   "rule true": 4,
+   "sentences": 4,
+   "fit": 5
+  },
+  "g3-17": {
+   "correct": 5,
+   "clear": 4,
+   "rule true": 4,
+   "sentences": 5,
+   "fit": 5
+  },
+  "g3-18": {
+   "correct": 5,
+   "clear": 5,
+   "rule true": 5,
+   "sentences": 5,
+   "fit": 5
+  },
+  "g3-19": {
+   "correct": 5,
+   "clear": 5,
+   "rule true": 5,
+   "sentences": 5,
+   "fit": 5
+  },
+  "g3-20": {
+   "correct": 5,
+   "clear": 4,
+   "rule true": 5,
+   "sentences": 4,
+   "fit": 5
+  }
+ },
+ "verdict": "Pass, all five (0 wrong answers; no score below 4).",
+ "top3": [
+  "g3-17 L3 build 'On Shabbos we sang with Shmuli.': the why calls Shabbos 'a Yom Tov word'. Shabbos is not a Yom Tov: say 'The start, the name of a day (Shabbos) and a name'.",
+  "g3-16: the test is 'see or touch', but L3 'Abba saw courage in the boys.' (and 'showed courage', 'showed kindness') says courage can be seen. Use verbs that do not invite it: 'The boys had courage.', 'Abba was proud of their courage.'",
+  "g3-20 check, Where does the first sentence end? ('Abba turned on the light Eli started to laugh'): 'after on' gives 'Abba turned on.', which some boys hear as whole (turned on = switched on). Use 'after the' ('Abba turned on the.')."
+ ],
+ "smaller": [
+  "g3-16 L1 and check: 'The brave? No.' / 'The soft? No.' as the noun test reads oddly ('the brave' is a phrase people say); 'A brave? No.' or 'Can you say a brave? No.' is cleaner.",
+  "g3-20: on the big note the wrong-tap cards and the run of words fit at 390 with room to spare; fine."
+ ],
+ "lessons": {
+  "grammar/g3-16": {
+   "scores": {
+    "correct": 5,
+    "clear": 4,
+    "rule true": 4,
+    "sentences": 4,
+    "fit": 5
+   },
+   "verdict": "Pass"
+  },
+  "grammar/g3-17": {
+   "scores": {
+    "correct": 5,
+    "clear": 4,
+    "rule true": 4,
+    "sentences": 5,
+    "fit": 5
+   },
+   "verdict": "Pass"
+  },
+  "grammar/g3-18": {
+   "scores": {
+    "correct": 5,
+    "clear": 5,
+    "rule true": 5,
+    "sentences": 5,
+    "fit": 5
+   },
+   "verdict": "Pass"
+  },
+  "grammar/g3-19": {
+   "scores": {
+    "correct": 5,
+    "clear": 5,
+    "rule true": 5,
+    "sentences": 5,
+    "fit": 5
+   },
+   "verdict": "Pass"
+  },
+  "grammar/g3-20": {
+   "scores": {
+    "correct": 5,
+    "clear": 4,
+    "rule true": 5,
+    "sentences": 4,
+    "fit": 5
+   },
+   "verdict": "Pass"
+  }
+ }
+}
