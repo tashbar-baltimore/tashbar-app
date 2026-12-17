@@ -1,0 +1,24 @@
+{
+ "batch": "SNOW-GDIR-1-FIX (Snowline: every point of snowline-gdir-1-fix4.json; SNOW3 pictures placed)",
+ "reviewer": "independent (built none of the games): session_011PPoh5VgKPRztGd3BkrBgd, seat REV3",
+ "date": "2026-12-17",
+ "kind": "game re-review",
+ "version": "d03a242b",
+ "supersedes": [
+  "snowline-gdir-1-fix4.json"
+ ],
+ "how": "Read next() (lastMiss cleared) and howTo() (uses lastMiss only while #skion is on the page). Built 2.0 fresh and played at 390 and 1366, scale 1: a miss at the first gate (Listen: fill, skied hill), How to do it on the miss card, Ski on, then How to do it at the next gate (Rhyme: bag; bad / wag / him). Two-right test on the gates seen: one rhyme, one heard word. node v2/tests/snowline.js: 13 ok, 0 fail (includes the new step).",
+ "verdict": "Pass",
+ "wrong_answers": [],
+ "points": {
+  "(1) help names the gate in front of him": "Met. On the miss card: 'f · i · ll ... Listen to the middle' (the gate he missed). At the next gate: 'Say bag. Say each gate. Rhymes end the same: bag, wag.' (the new gate).",
+  "(2) the card slides in solid": "Met at 390: the card is solid white; nothing of the question shows through; the tumble is seen below it.",
+  "SNOW3 pictures": "Seen: the gate boards are painted boards with the word written big on them, painted poles; the skier is the painted boy. Rule 15 still met (tumble, one line, the two gates side by side)."
+ },
+ "notes": [],
+ "top3_for_builder": [
+  "Nothing to fix from this step",
+  "Ask GDIR for the re-score of graphics and mistakes",
+  "Next weakest ingredient from snowline-great.md"
+ ]
+}

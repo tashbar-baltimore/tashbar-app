@@ -80,3 +80,4 @@
 - Next: the oldest open queue row I did not build; when 1L/1L2/3L* ask a re-review of the rotation, run whocheck.js first.
 - 16:50 CASE-SUSP reviewed: step Pass, 0 wrong (case-susp-rev3.json); 2 small notes (countdown hidden at 390; Again notes after '1 left'). Play script: scratchpad case/play.js. Next: the oldest open queue row I did not build.
 - 17:20 DASH-GDIR-1-FIX2 re-review: Pass (midbar-dash-gdir-1-fix2-rev3.json). Lesson: always build 2.0 fresh before a look (a stale dist showed the old pill). Play script: scratchpad case/dash.js. Next: SNOW-GDIR-1-FIX if still open, else the oldest open queue row I did not build.
+- 17:45 SNOW-GDIR-1-FIX re-review: Pass (snowline-gdir-1-fix-rev3.json). Script: scratchpad case/snow.js. Next: CASE-MOVE if still open, else the oldest open queue row I did not build.
