@@ -537,5 +537,15 @@ What the HoS asked (2026-12-17): "a real system that works and really takes kids
   record, his place or his rank. It found: **a boy who finished the Siddur Hall never became Prince** (`KriahCourse.at()`
   stops at the last lesson, so "past land 8" was never true). Fixed in app.js `courseRank` (one line: also reads course.at).
   F1-F3: fixed by SPINE (sweep passes).
+- **Independent eye on every list (PROMPT C, PROOF runs CHECK's eye), 2026-12-17:** a fresh reviewer (not the writer) read all
+  2,194 rows of ITEMS-SPELLED.md. Sounds all matched. Fixed from it: 22 items ending in a plain כ מ נ פ צ (אָכָ, בָּמָ, מָפָ,
+  גָּצָ, סוֹנֹ, צֻכְמֹ, עֲצֵ and 15 bank items) and 7 ending in a sounded ה (גָּהָ, בָּהָ, אָהָ, וָהָ, bank אִהִ אִהֵ אִהֹ):
+  replaced or dropped; check-items now fails any word ending in a plain כ מ נ פ צ, a nekudah under ם ן ף ץ, or a Hei with a
+  nekudah at the end. שָׁלָם "whole" (wrong: שָׁלֵם) -> שָׁפָן "a rock badger" (also in course.js WORDS, where נַהַר became נָהָר
+  and פִּי "pee" went). Sounds now avoided: pig, hog, hag, gawt/got (Yiddish for G-d), tzee-gan. Spelling: a Vav with a
+  doubling dot now reads "Vov with a dot Kometz" (צִוָּה).
+- **For the rebbe (not decided by me):** (1) early made-up beats ending in a sounded Alef: בָּאָ, אָבָאָ, גָּאָ (lessons 1-7);
+  (2) "point to" cards in lessons 38 and 41 show a Tzeirei as the look-alike before Tzeirei is taught (a look-alike not yet
+  taught is how lesson 1 shows כּ beside בּ); (3) Tuf/Suf (lesson titles) vs Tov/Sov (spelled, answers): one name.
 - (done) NEXT (PROOF): when SPINE lands B7 (one ladder), add to sim-system: ranks = lands passed, the race never counts. Then a
   sweep of every skill forgotten (not only 6), and a boy who fails a lesson's check twice (check2 must differ).

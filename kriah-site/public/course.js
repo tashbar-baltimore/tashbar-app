@@ -160,13 +160,13 @@ function titleOf(n){ const k=n[n.length-1]; if(NEK[k]) return 'Meet '+NEK[k][1];
 /* ---------- real words, each with how it sounds and what it means (no holy names) ---------- */
 const WORDS = [
  ['שָׁם','shawm','there'],['מָר','mawr','bitter'],['רָם','rawm','high'],['תָּם','tawm','whole and simple'],['שָׁר','shawr','he sings'],['מָן','mawn','the mon in the midbar'],
- ['רָן','rawn','sings with joy'],['דָּן','Dawn','Dan, a shevet'],['הָר','hawr','a mountain'],['שָׁלָם','shaw-lawm','whole'],['מָשָׁל','maw-shawl','a mashal'],['בָּרָד','baw-rawd','hail'],
- ['דָּר','dawr','lives'],['הָדָר','haw-dawr','beauty'],['נַהַר','na-har','a river'],['דַּל','dal','poor'],['בַּר','bar','a son (bar mitzvah)'],['אָמַר','aw-mar','he said'],['אַל','al','do not'],
+ ['רָן','rawn','sings with joy'],['דָּן','Dawn','Dan, a shevet'],['הָר','hawr','a mountain'],['שָׁפָן','shaw-fawn','a rock badger (in the Torah)'],['מָשָׁל','maw-shawl','a mashal'],['בָּרָד','baw-rawd','hail'],
+ ['דָּר','dawr','lives'],['הָדָר','haw-dawr','beauty'],['נָהָר','naw-hawr','a river'],['דַּל','dal','poor'],['בַּר','bar','a son (bar mitzvah)'],['אָמַר','aw-mar','he said'],['אַל','al','do not'],
  ['גַּם','gam','also'],['דָּג','dawg','a fish'],['אָדָם','aw-dawm','a person'],['חַם','cham','hot'],['קַר','kar','cold'],['טַל','tal','dew'],['סַל','sal','a basket'],['עַם','am','a nation'],
  ['שַׁעַר','sha-ar','a gate'],['נַעַר','na-ar','a boy'],['גַּן','gan','a garden'],['צַד','tzad','a side'],['יָם','yawm','the sea'],['יָד','yawd','a hand'],['חַג','chag','a Yom Tov'],['קָם','kawm','got up'],
  ['קַל','kal','easy'],['מָה','maw','what'],['בָּא','baw','came'],['אַתָּה','at-taw','you'],['עַתָּה','at-taw','now'],['שָׁנָה','shaw-naw','a year'],['חַלָּה','chal-law','challah'],['מַצָּה','matz-tzaw','matzah'],
  ['אַבָּא','ab-baw','Abba'],['סַבָּא','sab-baw','Zaidy'],['זָז','zawz','moves'],['וָו','vawv','a hook'],
- ['מִי','mee','who'],['כִּי','kee','because'],['פִּי','pee','my mouth'],['שִׁיר','sheer','a song'],['גִּיל','geel','joy'],['דִּין','deen','a law'],['אִישׁ','eesh','a man'],['אִם','im','if'],['עִם','im','with'],
+ ['מִי','mee','who'],['כִּי','kee','because'],['שִׁיר','sheer','a song'],['גִּיל','geel','joy'],['דִּין','deen','a law'],['אִישׁ','eesh','a man'],['אִם','im','if'],['עִם','im','with'],
  ['אִמָּא','im-maw','Ima'],['נִסִּים','nis-seem','miracles'],['צַדִּיק','tzad-deek','a tzaddik'],['חָלָב','chaw-lawv','milk'],['זָהָב','zaw-hawv','gold'],['לָבָן','law-vawn','white'],['אָב','awv','a father'],
  ['כַּף','kaf','a spoon'],['פִּיל','peel','an elephant'],['דַּף','daf','a page'],['אַף','af','a nose'],['עָף','awf','flies'],['חָכָם','chaw-chawm','wise'],['בִּימָה','bee-maw','the bimah'],
  ['לֶחֶם','le-chem','bread'],['יֶלֶד','ye-led','a child'],['כֶּלֶב','ke-lev','a dog'],['גֶּשֶׁם','ge-shem','rain'],['חֶסֶד','che-sed','kindness'],['בֵּן','bayn','a son'],['אֵם','aym','a mother'],

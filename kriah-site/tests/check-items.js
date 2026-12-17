@@ -13,7 +13,9 @@ function printed(w){   // a word as a printed page writes it
   if('בכפת'.includes(first.b) && !first.m.includes('\u05BC')) why.push('soft '+first.b+' at the start');
   if('גד'.includes(first.b) && !first.m.includes('\u05BC')) why.push(first.b+' with no dot at the start');
   cs.forEach((c,i)=>{ if(i<cs.length-1 && 'ךםןףץ'.includes(c.b)) why.push('end letter in the middle'); });
-  if(cs.length>1 && 'כמנפצ'.includes(last.b) && !/[\u05B0-\u05BB]/.test(last.m)) why.push('not an end letter at the end');
+  if(cs.length>1 && 'כמנפצ'.includes(last.b)) why.push('not an end letter at the end');   /* a printed page ends a word with ך ם ן ף ץ, even with a nekudah (ךָ) */
+  if(cs.length>1 && 'םןףץ'.includes(last.b) && /[\u05B0-\u05BB]/.test(last.m)) why.push('a nekudah under an end letter that never has one');
+  if(cs.length>1 && last.b==='ה' && /[\u05B0-\u05BB]/.test(last.m) && !last.m.includes('\u05BC')) why.push('a Hei at the end with a nekudah (a printed page leaves it quiet)');
   if(last.b==='ך' && !/[\u05B0-\u05BB]/.test(last.m) && cs.length>1) why.push('bare Chaf at the end (a rebbe question)');
   return why; }
 for(let i=0;i<SEQ.length;i++){ const s=SEQ[i], L=I[s.id], K=knownAfter(i);

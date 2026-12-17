@@ -14,7 +14,7 @@ function spell(text){ return text.split(/\s+/).filter(Boolean).map(w=>clusters(w
   let n = c.b==='ש' ? (c.m.includes('\u05C2')?'Sin':'Shin') : (dot && DOTTED[c.b]) ? DOTTED[c.b] : NAMES[c.b];
   if(c.b==='ו' && dot && !/[\u05B0-\u05BB]/.test(c.m)) return 'Shuruk (Vov with a dot inside)';
   if(c.b==='ו' && c.m.includes('\u05B9') && !/[\u05B0-\u05B8\u05BB]/.test(c.m)) return 'Cholam (Vov with a dot on top)';
-  if(dot && !DOTTED[c.b] && c.b!=='ו') n += ' with a dot';
+  if(dot && !DOTTED[c.b]) n += ' with a dot';
   const ms=[...c.m].filter(x=>!['\u05BC','\u05C1','\u05C2'].includes(x)).map(x=>MK[x]).filter(Boolean); return ms.length ? n+' '+ms.join(' ') : n; }).join(', ')).join(' / '); }
 /* sound(word, rules): how it is read, Ashkenazi, written the way the course writes sounds ("baw", "maw-shawl", "sh'ma").
    rules.katan: the word has a Kometz Katan (its first Kometz before a Sheva says o). */
@@ -69,7 +69,7 @@ const same = (a,b) => norm(a)===norm(b);
 /* what may never be on a child's screen in a made-up item (letters), and sounds that are rude in English, Hebrew or Yiddish */
 const KAT = new Set(['כָּל','חָכְמָה','קָרְבָּן','אָזְנַיִם','חָפְשִׁי','חָדְשִׁי']);   // words with a Kometz Katan (taught in its lesson)
 const BADSK = /יה|^אל$|^אלה|^אלק|שד|ישו|צלב|כומר|מסגד|^מת$|מות|^דם$|^רע$|חרא|זונ|זין|^כוס$|תחת|פוץ|שמוק|קקי|חזיר|נבל|^גד$|^זב$|^נד|צרע|חטא|טמא|עונ|כרת|קבר|הרג|רצח|גנב|נאפ|זנה|פסל|^בעל$|עשתר|מניאק|^קומ$/;
-const RUDE = /^(pee|pi|pis|pish|piss|poo|poos|pooz|pood|poog|poot|poop|fag|feg|fug|fat|shag|sod|nig|nigg|gays|gayz|booz|booze|boog|kik|shmeg|pu|poots|pootz|putz|potz|pawtz|kak|kaw?k|kok|kaka|kaki|drek|shit|sheet|shis|shmuk|shmok|tuch|tooch|toosh|tush|koos|kus|kos|fak|fuk|fook|fawk|dik|deek|dick|bich|beech|bitch|kum|koom|coon|koon|gay|rayp|ded|dayd|kawkaw|hor|hore|shays|shais|shik|id-?yot|da-?fook|man-?yak|sex|seks|zib|zeen|zin|dam|dawm|damn|hel|as|aws|ass|azz|bum|but|butt|boob|tit|teet|gawd|god|nawtzee|natzee|nee?g|kayk|goy|geez|jeez|gees|yech|yuk|yak|ich|ick|kil|keel|dai|dye|gun|dum|stoo|fart|cha-?raw|zo-?naw|ta-?chas|tem-?bel|ma-?yak)$/;
+const RUDE = /^(pee|pi|pis|pish|piss|poo|poos|pooz|pood|poog|poot|poop|fag|feg|fug|fat|shag|sod|pig|hog|hag|gawt|got|tzeegan|tzigan|nig|nigg|gays|gayz|booz|booze|boog|kik|shmeg|pu|poots|pootz|putz|potz|pawtz|kak|kaw?k|kok|kaka|kaki|drek|shit|sheet|shis|shmuk|shmok|tuch|tooch|toosh|tush|koos|kus|kos|fak|fuk|fook|fawk|dik|deek|dick|bich|beech|bitch|kum|koom|coon|koon|gay|rayp|ded|dayd|kawkaw|hor|hore|shays|shais|shik|id-?yot|da-?fook|man-?yak|sex|seks|zib|zeen|zin|dam|dawm|damn|hel|as|aws|ass|azz|bum|but|butt|boob|tit|teet|gawd|god|nawtzee|natzee|nee?g|kayk|goy|geez|jeez|gees|yech|yuk|yak|ich|ick|kil|keel|dai|dye|gun|dum|stoo|fart|cha-?raw|zo-?naw|ta-?chas|tem-?bel|ma-?yak)$/;
 const HOLY = /yaw-?vay|yah-?ve|ye-?ho|a-?do-?nai|e-?lo-?h|e-?lo-?k|sha-?dai|ay-?l$|^ayl/;
 const skel = s => s.replace(/[^א-ת ]/g,'').replace(/[ךםןףץ]/g,c=>({'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'})[c]);
 const rude = say => { const w = String(say).toLowerCase().replace(/[^a-z' -]/g,''); return RUDE.test(w.replace(/[-' ]/g,'')) || w.split(/[-' ]+/).some(x=>RUDE.test(x)); };

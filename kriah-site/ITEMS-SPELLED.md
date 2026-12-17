@@ -294,12 +294,12 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| גָּהָ | gaw-haw | Gimmel with a dot Kometz, Hei Kometz | made-up |
+| אָהָב | aw-hawv | Alef Kometz, Hei Kometz, Veis | made-up |
 | הָבָ | haw-vaw | Hei Kometz, Veis Kometz | made-up |
 | הָגָ | haw-gaw | Hei Kometz, Gimmel Kometz | made-up |
 | ח · ה | Hei | answer: Hei (Which one is Hei?) | point to |
 | הָג | hawg | Hei Kometz, Gimmel | made-up |
-| בָּהָ | baw-haw | Beis Kometz, Hei Kometz | made-up |
+| בָּהָג | baw-hawg | Beis Kometz, Hei Kometz, Gimmel | made-up |
 
 **Second check**
 
@@ -307,7 +307,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 |---|---|---|---|
 | הָב | hawv | Hei Kometz, Veis | made-up |
 | גָּהָב | gaw-hawv | Gimmel with a dot Kometz, Hei Kometz, Veis | made-up |
-| אָהָ | aw-haw | Alef Kometz, Hei Kometz | made-up |
+| אָהָג | aw-hawg | Alef Kometz, Hei Kometz, Gimmel | made-up |
 | הָדָג | haw-dawg | Hei Kometz, Daled Kometz, Gimmel | made-up |
 | הָגָב | haw-gawv | Hei Kometz, Gimmel Kometz, Veis | made-up |
 | דָּהָג | daw-hawg | Daled with a dot Kometz, Hei Kometz, Gimmel | made-up |
@@ -360,7 +360,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | אָוָב | aw-vawv | Alef Kometz, Vov Kometz, Veis | made-up |
 | אָוָד | aw-vawd | Alef Kometz, Vov Kometz, Daled | made-up |
 | דָּוָ | daw-vaw | Daled with a dot Kometz, Vov Kometz | made-up |
-| וָהָ | vaw-haw | Vov Kometz, Hei Kometz | made-up |
+| וָהָד | vaw-hawd | Vov Kometz, Hei Kometz, Daled | made-up |
 | וָב | vawv | Vov Kometz, Veis | made-up |
 | דָּוָב | daw-vawv | Daled with a dot Kometz, Vov Kometz, Veis | made-up |
 
@@ -512,7 +512,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| גָּט | gawt | Gimmel with a dot Kometz, Tes | made-up |
+| דָּט | dawt | Daled with a dot Kometz, Tes | made-up |
 | גָּטָד | gaw-tawd | Gimmel with a dot Kometz, Tes Kometz, Daled | made-up |
 | בָּטָ | baw-taw | Beis Kometz, Tes Kometz | made-up |
 | טָגָז | taw-gawz | Tes Kometz, Gimmel Kometz, Zayin | made-up |
@@ -667,7 +667,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| אָכָ | aw-chaw | Alef Kometz, Chaf Kometz | made-up |
+| אָכָב | aw-chawv | Alef Kometz, Chaf Kometz, Veis | made-up |
 
 **We do**
 
@@ -862,7 +862,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | וָמָב | vaw-mawv | Vov Kometz, Mem Kometz, Veis | made-up |
 | מָהָד | maw-hawd | Mem Kometz, Hei Kometz, Daled | made-up |
 | מָבָל | maw-vawl | Mem Kometz, Veis Kometz, Lamed | made-up |
-| בָּמָ | baw-maw | Beis Kometz, Mem Kometz | made-up |
+| בָּמָג | baw-mawg | Beis Kometz, Mem Kometz, Gimmel | made-up |
 | בָּמָח | baw-mawch | Beis Kometz, Mem Kometz, Ches | made-up |
 
 ## 18. Meet Mem at the end (`n:ם`)
@@ -1220,7 +1220,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| מָפָ | maw-faw | Mem Kometz, Fei Kometz | made-up |
+| מָפָל | maw-fawl | Mem Kometz, Fei Kometz, Lamed | made-up |
 
 **We do**
 
@@ -1330,7 +1330,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 |---|---|---|---|
 | צָ | tzaw | Tzadik Kometz | beat |
 | צָבָג | tzaw-vawg | Tzadik Kometz, Veis Kometz, Gimmel | made-up |
-| גָּצָ | gaw-tzaw | Gimmel with a dot Kometz, Tzadik Kometz | made-up |
+| גָּצָב | gaw-tzawv | Gimmel with a dot Kometz, Tzadik Kometz, Veis | made-up |
 
 **You do**
 
@@ -1530,7 +1530,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 |---|---|---|---|
 | שָׁ | shaw | Shin Kometz | beat |
 | מָשָׁל | maw-shawl (a mashal) | Mem Kometz, Shin Kometz, Lamed | real word |
-| שָׁלָם | shaw-lawm (whole) | Shin Kometz, Lamed Kometz, Mem sofis | real word |
+| שָׁפָן | shaw-fawn (a rock badger (in the Torah)) | Shin Kometz, Fei Kometz, Nun sofis | real word |
 
 **We do**
 
@@ -1562,7 +1562,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | עָשָׁן | aw-shawn (smoke) | Ayin Kometz, Shin Kometz, Nun sofis | real word |
 | פָּבָשׁ | paw-vawsh | Pei Kometz, Veis Kometz, Shin | made-up |
 | שׂ · שׁ | Shin | answer: Shin (Which one is Shin?) | point to |
-| שָׁלָם | shaw-lawm (whole) | Shin Kometz, Lamed Kometz, Mem sofis | real word |
+| שָׁגָז | shaw-gawz | Shin Kometz, Gimmel Kometz, Zayin | made-up |
 
 **Second check**
 
@@ -1662,7 +1662,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
 | תָּחָג | taw-chawg | Tov Kometz, Ches Kometz, Gimmel | made-up |
-| תָּגָט | taw-gawt | Tov Kometz, Gimmel Kometz, Tes | made-up |
+| תָּגָח | taw-gawch | Tov Kometz, Gimmel Kometz, Ches | made-up |
 | תָּלָח | taw-lawch | Tov Kometz, Lamed Kometz, Ches | made-up |
 | ת · תּ | Tuf | answer: Tov (Which one is Tuf?) | point to |
 | תָּפָשׂ | taw-faws | Tov Kometz, Fei Kometz, Sin | made-up |
@@ -1740,7 +1740,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | שָׁר | shawr (he sings) | Shin Kometz, Reish | real word |
 | חָזָק | chaw-zawk (strong) | Ches Kometz, Zayin Kometz, Kuf | real word |
 | הָדָר | haw-dawr (beauty) | Hei Kometz, Daled Kometz, Reish | real word |
-| שָׁלָם | shaw-lawm (whole) | Shin Kometz, Lamed Kometz, Mem sofis | real word |
+| שָׁפָן | shaw-fawn (a rock badger (in the Torah)) | Shin Kometz, Fei Kometz, Nun sofis | real word |
 | שָׁם | shawm (there) | Shin Kometz, Mem sofis | real word |
 | רָם | rawm (high) | Reish Kometz, Mem sofis | real word |
 | יָשָׁר | yaw-shawr (straight) | Yud Kometz, Shin Kometz, Reish | real word |
@@ -1922,7 +1922,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| צִגַן | tzee-gan | Tzadik Chirik, Gimmel Pasach, Nun sofis | made-up |
+| צִגַל | tzee-gal | Tzadik Chirik, Gimmel Pasach, Lamed | made-up |
 | עָכִז | aw-chiz | Ayin Kometz, Chaf Chirik, Zayin | made-up |
 | תָּיִל | taw-yil | Tov Kometz, Yud Chirik, Lamed | made-up |
 | זִקִס | zee-kis | Zayin Chirik, Kuf Chirik, Samech | made-up |
@@ -2246,7 +2246,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | יוֹם | yom (a day) | Yud, Cholam (Vov with a dot on top), Mem sofis | real word |
 | יִרוֹ | yee-ro | Yud Chirik, Reish, Cholam (Vov with a dot on top) | made-up |
 | יוֹתֵ | yo-say | Yud, Cholam (Vov with a dot on top), Sov Tzeirei | made-up |
-| סוֹנֹ | so-no | Samech, Cholam (Vov with a dot on top), Nun Cholam | made-up |
+| סוֹלֹ | so-lo | Samech, Cholam (Vov with a dot on top), Lamed Cholam | made-up |
 | בּוֹ · עָ · מַ | bo aw mah | Beis, Cholam (Vov with a dot on top) / Ayin Kometz / Mem Pasach | row |
 | רֶ · חֵ · סוֹ | reh chay so | Reish Segol / Ches Tzeirei / Samech, Cholam (Vov with a dot on top) | row |
 
@@ -2496,7 +2496,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | מַלְכָּה | mal-kaw (a queen) | Mem Pasach, Lamed Sheva, Kaf Kometz, Hei | real word |
 | זַקְתֹּ | zak-to | Zayin Pasach, Kuf Sheva, Tov Cholam | made-up |
 | תֶּ · בִּטְשֵׂ · רָ | teh bit-say raw | Tov Segol / Beis Chirik, Tes Sheva, Sin Tzeirei / Reish Kometz | row |
-| בַּ · סֹ · צֻכְמֹ | bah so tzooch-mo | Beis Pasach / Samech Cholam / Tzadik Kubutz, Chaf Sheva, Mem Cholam | row |
+| בַּ · סֹ · צֻכְלֹ | bah so tzooch-lo | Beis Pasach / Samech Cholam / Tzadik Kubutz, Chaf Sheva, Lamed Cholam | row |
 | צֻחְדֹּ · דֹּ · בֻּ | tzooch-do do boo | Tzadik Kubutz, Ches Sheva, Daled with a dot Cholam / Daled with a dot Cholam / Beis Kubutz | row |
 | זַקְתֹּ · נִ · יִ | zak-to nee yee | Zayin Pasach, Kuf Sheva, Tov Cholam / Nun Chirik / Yud Chirik | row |
 
@@ -2661,7 +2661,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
 | עֲנָנִים | a-naw-neem (clouds) | Ayin Chataf Pasach, Nun Kometz, Nun Chirik, Yud, Mem sofis | real word |
-| עֲצֵ | a-tzay | Ayin Chataf Pasach, Tzadik Tzeirei | made-up |
+| עֲלֵ | a-lay | Ayin Chataf Pasach, Lamed Tzeirei | made-up |
 | אֱטָ | e-taw | Alef Chataf Segol, Tes Kometz | made-up |
 | אֲטָ | a-taw | Alef Chataf Pasach, Tes Kometz | made-up |
 | עֲשֵׁ | a-shay | Ayin Chataf Pasach, Shin Tzeirei | made-up |
@@ -3000,7 +3000,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| תּוֹרָה · צִוָּה | to-raw tziv-vaw | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei / Tzadik Chirik, Vov Kometz, Hei | siddur |
+| תּוֹרָה · צִוָּה | to-raw tziv-vaw | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei / Tzadik Chirik, Vov with a dot Kometz, Hei | siddur |
 | לָנוּ · מֹשֶׁה | law-noo mo-sheh | Lamed Kometz, Nun, Shuruk (Vov with a dot inside) / Mem Cholam, Shin Segol, Hei | siddur |
 
 **You do**
@@ -3008,10 +3008,10 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
 | תּוֹרָה | to-raw | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei | siddur |
-| צִוָּה | tziv-vaw | Tzadik Chirik, Vov Kometz, Hei | siddur |
+| צִוָּה | tziv-vaw | Tzadik Chirik, Vov with a dot Kometz, Hei | siddur |
 | לָנוּ | law-noo | Lamed Kometz, Nun, Shuruk (Vov with a dot inside) | siddur |
 | מֹשֶׁה | mo-sheh | Mem Cholam, Shin Segol, Hei | siddur |
-| תּוֹרָה · צִוָּה · לָנוּ · מֹשֶׁה | to-raw tziv-vaw law-noo mo-sheh (Moshe commanded us the Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei / Tzadik Chirik, Vov Kometz, Hei / Lamed Kometz, Nun, Shuruk (Vov with a dot inside) / Mem Cholam, Shin Segol, Hei | siddur line |
+| תּוֹרָה · צִוָּה · לָנוּ · מֹשֶׁה | to-raw tziv-vaw law-noo mo-sheh (Moshe commanded us the Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei / Tzadik Chirik, Vov with a dot Kometz, Hei / Lamed Kometz, Nun, Shuruk (Vov with a dot inside) / Mem Cholam, Shin Segol, Hei | siddur line |
 | מוֹרָשָׁה | mo-raw-shaw | Mem, Cholam (Vov with a dot on top), Reish Kometz, Shin Kometz, Hei | siddur |
 | קְהִלַּת | k'hil-las | Kuf Sheva, Hei Chirik, Lamed with a dot Pasach, Sov | siddur |
 | יַעֲקֹב | ya-a-kov | Yud Pasach, Ayin Chataf Pasach, Kuf Cholam, Veis | siddur |
@@ -3021,10 +3021,10 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
-| תּוֹרָה · צִוָּה · לָנוּ · מֹשֶׁה | to-raw tziv-vaw law-noo mo-sheh (Moshe commanded us the Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei / Tzadik Chirik, Vov Kometz, Hei / Lamed Kometz, Nun, Shuruk (Vov with a dot inside) / Mem Cholam, Shin Segol, Hei | siddur line |
+| תּוֹרָה · צִוָּה · לָנוּ · מֹשֶׁה | to-raw tziv-vaw law-noo mo-sheh (Moshe commanded us the Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei / Tzadik Chirik, Vov with a dot Kometz, Hei / Lamed Kometz, Nun, Shuruk (Vov with a dot inside) / Mem Cholam, Shin Segol, Hei | siddur line |
 | מוֹרָשָׁה · קְהִלַּת · יַעֲקֹב | mo-raw-shaw k'hil-las ya-a-kov (an inheritance for Yaakov's people) | Mem, Cholam (Vov with a dot on top), Reish Kometz, Shin Kometz, Hei / Kuf Sheva, Hei Chirik, Lamed with a dot Pasach, Sov / Yud Pasach, Ayin Chataf Pasach, Kuf Cholam, Veis | siddur line |
 | תּוֹרָה | to-raw | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei | siddur |
-| צִוָּה | tziv-vaw | Tzadik Chirik, Vov Kometz, Hei | siddur |
+| צִוָּה | tziv-vaw | Tzadik Chirik, Vov with a dot Kometz, Hei | siddur |
 | מוֹרָשָׁה | mo-raw-shaw | Mem, Cholam (Vov with a dot on top), Reish Kometz, Shin Kometz, Hei | siddur |
 | קְהִלַּת | k'hil-las | Kuf Sheva, Hei Chirik, Lamed with a dot Pasach, Sov | siddur |
 
@@ -3033,7 +3033,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
 | מוֹרָשָׁה · קְהִלַּת · יַעֲקֹב | mo-raw-shaw k'hil-las ya-a-kov (an inheritance for Yaakov's people) | Mem, Cholam (Vov with a dot on top), Reish Kometz, Shin Kometz, Hei / Kuf Sheva, Hei Chirik, Lamed with a dot Pasach, Sov / Yud Pasach, Ayin Chataf Pasach, Kuf Cholam, Veis | siddur line |
-| תּוֹרָה · צִוָּה · לָנוּ · מֹשֶׁה | to-raw tziv-vaw law-noo mo-sheh (Moshe commanded us the Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei / Tzadik Chirik, Vov Kometz, Hei / Lamed Kometz, Nun, Shuruk (Vov with a dot inside) / Mem Cholam, Shin Segol, Hei | siddur line |
+| תּוֹרָה · צִוָּה · לָנוּ · מֹשֶׁה | to-raw tziv-vaw law-noo mo-sheh (Moshe commanded us the Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei / Tzadik Chirik, Vov with a dot Kometz, Hei / Lamed Kometz, Nun, Shuruk (Vov with a dot inside) / Mem Cholam, Shin Segol, Hei | siddur line |
 | לָנוּ | law-noo | Lamed Kometz, Nun, Shuruk (Vov with a dot inside) | siddur |
 | מֹשֶׁה | mo-sheh | Mem Cholam, Shin Segol, Hei | siddur |
 | קְהִלַּת | k'hil-las | Kuf Sheva, Hei Chirik, Lamed with a dot Pasach, Sov | siddur |
@@ -3048,7 +3048,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | מוֹדֶה · אֲנִי · לְפָנֶיךָ | mo-deh a-nee l'faw-ne-chaw (I thank You) | Mem, Cholam (Vov with a dot on top), Daled Segol, Hei / Alef Chataf Pasach, Nun Chirik, Yud / Lamed Sheva, Fei Kometz, Nun Segol, Yud, Chaf sofis Kometz | siddur line |
 | מֶלֶךְ · חַי · וְקַיָּם | me-lech chai v'kay-yawm (King who lives forever) | Mem Segol, Lamed Segol, Chaf sofis Sheva / Ches Pasach, Yud / Vov Sheva, Kuf Pasach, Yud with a dot Kometz, Mem sofis | siddur line |
 | מַה · טֹּבוּ · אֹהָלֶיךָ · יַעֲקֹב | mah to-voo o-haw-le-chaw ya-a-kov (How good are your tents, Yaakov) | Mem Pasach, Hei / Tes with a dot Cholam, Veis, Shuruk (Vov with a dot inside) / Alef Cholam, Hei Kometz, Lamed Segol, Yud, Chaf sofis Kometz / Yud Pasach, Ayin Chataf Pasach, Kuf Cholam, Veis | siddur line |
-| תּוֹרָה · צִוָּה · לָנוּ · מֹשֶׁה | to-raw tziv-vaw law-noo mo-sheh (Moshe commanded us the Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei / Tzadik Chirik, Vov Kometz, Hei / Lamed Kometz, Nun, Shuruk (Vov with a dot inside) / Mem Cholam, Shin Segol, Hei | siddur line |
+| תּוֹרָה · צִוָּה · לָנוּ · מֹשֶׁה | to-raw tziv-vaw law-noo mo-sheh (Moshe commanded us the Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei / Tzadik Chirik, Vov with a dot Kometz, Hei / Lamed Kometz, Nun, Shuruk (Vov with a dot inside) / Mem Cholam, Shin Segol, Hei | siddur line |
 | שֶׁהֶחֱזַרְתָּ · בִּי · נִשְׁמָתִי | she-he-che-zar-taw bee nish-maw-see (that You gave my soul back to me) | Shin Segol, Hei Segol, Ches Chataf Segol, Zayin Pasach, Reish Sheva, Tov Kometz / Beis Chirik, Yud / Nun Chirik, Shin Sheva, Mem Kometz, Sov Chirik, Yud | siddur line |
 | בְּחֶמְלָה · רַבָּה · אֱמוּנָתֶךָ | b'chem-law rab-baw e-moo-naw-se-chaw (with mercy; great is Your faithfulness) | Beis Sheva, Ches Segol, Mem Sheva, Lamed Kometz, Hei / Reish Pasach, Beis Kometz, Hei / Alef Chataf Segol, Mem, Shuruk (Vov with a dot inside), Nun Kometz, Sov Segol, Chaf sofis Kometz | siddur line |
 | מִשְׁכְּנֹתֶיךָ · יִשְׂרָאֵל | mish-k'no-se-chaw yis-raw-ayl (your homes, Yisrael) | Mem Chirik, Shin Sheva, Kaf Sheva, Nun Cholam, Sov Segol, Yud, Chaf sofis Kometz / Yud Chirik, Sin Sheva, Reish Kometz, Alef Tzeirei, Lamed | siddur line |
@@ -3070,7 +3070,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | שֶׁהֶחֱזַרְתָּ · בִּי · נִשְׁמָתִי | she-he-che-zar-taw bee nish-maw-see (that You gave my soul back to me) | Shin Segol, Hei Segol, Ches Chataf Segol, Zayin Pasach, Reish Sheva, Tov Kometz / Beis Chirik, Yud / Nun Chirik, Shin Sheva, Mem Kometz, Sov Chirik, Yud | siddur line |
 | מֶלֶךְ · חַי · וְקַיָּם | me-lech chai v'kay-yawm (King who lives forever) | Mem Segol, Lamed Segol, Chaf sofis Sheva / Ches Pasach, Yud / Vov Sheva, Kuf Pasach, Yud with a dot Kometz, Mem sofis | siddur line |
 | מִשְׁכְּנֹתֶיךָ · יִשְׂרָאֵל | mish-k'no-se-chaw yis-raw-ayl (your homes, Yisrael) | Mem Chirik, Shin Sheva, Kaf Sheva, Nun Cholam, Sov Segol, Yud, Chaf sofis Kometz / Yud Chirik, Sin Sheva, Reish Kometz, Alef Tzeirei, Lamed | siddur line |
-| תּוֹרָה · צִוָּה · לָנוּ · מֹשֶׁה | to-raw tziv-vaw law-noo mo-sheh (Moshe commanded us the Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei / Tzadik Chirik, Vov Kometz, Hei / Lamed Kometz, Nun, Shuruk (Vov with a dot inside) / Mem Cholam, Shin Segol, Hei | siddur line |
+| תּוֹרָה · צִוָּה · לָנוּ · מֹשֶׁה | to-raw tziv-vaw law-noo mo-sheh (Moshe commanded us the Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei / Tzadik Chirik, Vov with a dot Kometz, Hei / Lamed Kometz, Nun, Shuruk (Vov with a dot inside) / Mem Cholam, Shin Segol, Hei | siddur line |
 
 ## The bank (warm-ups and repair lessons)
 
@@ -3091,7 +3091,6 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:דַ | דַּב | dav | Daled with a dot Pasach, Veis | made-up |
 | B:דַ | דַּג | dag | Daled with a dot Pasach, Gimmel | made-up |
 | B:הַ | הַב | hav | Hei Pasach, Veis | made-up |
-| B:הַ | הַג | hag | Hei Pasach, Gimmel | made-up |
 | B:הַ | הַד | had | Hei Pasach, Daled | made-up |
 | B:וַ | וַב | vav | Vov Pasach, Veis | made-up |
 | B:וַ | וַג | vag | Vov Pasach, Gimmel | made-up |
@@ -3176,7 +3175,6 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:דִ | דִּב | div | Daled with a dot Chirik, Veis | made-up |
 | B:דִ | דִּג | dig | Daled with a dot Chirik, Gimmel | made-up |
 | B:דִ | דִּז | diz | Daled with a dot Chirik, Zayin | made-up |
-| B:הִ | אִהִ | ee-hee | Alef Chirik, Hei Chirik | made-up |
 | B:הִ | הִב | hiv | Hei Chirik, Veis | made-up |
 | B:הִ | הִג | hig | Hei Chirik, Gimmel | made-up |
 | B:וִ | אִוִ | ee-vee | Alef Chirik, Vov Chirik | made-up |
@@ -3196,16 +3194,13 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:כִּ | כִּג | kig | Kaf Chirik, Gimmel | made-up |
 | B:כִּ | כִּד | kid | Kaf Chirik, Daled | made-up |
 | B:כִּ | כִּז | kiz | Kaf Chirik, Zayin | made-up |
-| B:כִ | אִכִ | ee-chee | Alef Chirik, Chaf Chirik | made-up |
 | B:כִ | אִכִב | ee-chiv | Alef Chirik, Chaf Chirik, Veis | made-up |
 | B:כִ | אִכִג | ee-chig | Alef Chirik, Chaf Chirik, Gimmel | made-up |
 | B:כִ | אִכִד | ee-chid | Alef Chirik, Chaf Chirik, Daled | made-up |
 | B:לִ | בִּלִ | bee-lee | Beis Chirik, Lamed Chirik | made-up |
 | B:לִ | לִב | liv | Lamed Chirik, Veis | made-up |
 | B:לִ | לִג | lig | Lamed Chirik, Gimmel | made-up |
-| B:מִ | אִמִ | ee-mee | Alef Chirik, Mem Chirik | made-up |
 | B:מִ | מִב | miv | Mem Chirik, Veis | made-up |
-| B:נִ | אִנִ | ee-nee | Alef Chirik, Nun Chirik | made-up |
 | B:נִ | נִב | niv | Nun Chirik, Veis | made-up |
 | B:נִ | נִז | niz | Nun Chirik, Zayin | made-up |
 | B:סִ | אִסִ | ee-see | Alef Chirik, Samech Chirik | made-up |
@@ -3216,15 +3211,12 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:עִ | עִג | ig | Ayin Chirik, Gimmel | made-up |
 | B:עִ | עִד | id | Ayin Chirik, Daled | made-up |
 | B:פִּ | פִּב | piv | Pei Chirik, Veis | made-up |
-| B:פִּ | פִּג | pig | Pei Chirik, Gimmel | made-up |
 | B:פִּ | פִּד | pid | Pei Chirik, Daled | made-up |
 | B:פִּ | פִּז | piz | Pei Chirik, Zayin | made-up |
-| B:פִ | אִפִ | ee-fee | Alef Chirik, Fei Chirik | made-up |
 | B:פִ | אִפִב | ee-fiv | Alef Chirik, Fei Chirik, Veis | made-up |
 | B:פִ | אִפִג | ee-fig | Alef Chirik, Fei Chirik, Gimmel | made-up |
 | B:פִ | אִפִד | ee-fid | Alef Chirik, Fei Chirik, Daled | made-up |
 | B:פִ | אִפִז | ee-fiz | Alef Chirik, Fei Chirik, Zayin | made-up |
-| B:צִ | אִצִ | ee-tzee | Alef Chirik, Tzadik Chirik | made-up |
 | B:צִ | צִב | tziv | Tzadik Chirik, Veis | made-up |
 | B:צִ | צִג | tzig | Tzadik Chirik, Gimmel | made-up |
 | B:קִ | אִקִ | ee-kee | Alef Chirik, Kuf Chirik | made-up |
@@ -3343,7 +3335,6 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:דֵ | דֵּב | dayv | Daled with a dot Tzeirei, Veis | made-up |
 | B:דֵ | דֵּג | dayg | Daled with a dot Tzeirei, Gimmel | made-up |
 | B:דֵ | דֵּז | dayz | Daled with a dot Tzeirei, Zayin | made-up |
-| B:הֵ | אִהֵ | ee-hay | Alef Chirik, Hei Tzeirei | made-up |
 | B:הֵ | הֵב | hayv | Hei Tzeirei, Veis | made-up |
 | B:הֵ | הֵג | hayg | Hei Tzeirei, Gimmel | made-up |
 | B:הֵ | הֵד | hayd | Hei Tzeirei, Daled | made-up |
@@ -3367,15 +3358,12 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:כֵּ | כֵּג | kayg | Kaf Tzeirei, Gimmel | made-up |
 | B:כֵּ | כֵּד | kayd | Kaf Tzeirei, Daled | made-up |
 | B:כֵּ | כֵּז | kayz | Kaf Tzeirei, Zayin | made-up |
-| B:כֵ | אִכֵ | ee-chay | Alef Chirik, Chaf Tzeirei | made-up |
 | B:כֵ | אִכֵב | ee-chayv | Alef Chirik, Chaf Tzeirei, Veis | made-up |
 | B:כֵ | אִכֵג | ee-chayg | Alef Chirik, Chaf Tzeirei, Gimmel | made-up |
 | B:לֵ | בִּלֵ | bee-lay | Beis Chirik, Lamed Tzeirei | made-up |
 | B:לֵ | לֵב | layv | Lamed Tzeirei, Veis | made-up |
 | B:לֵ | לֵג | layg | Lamed Tzeirei, Gimmel | made-up |
-| B:מֵ | אִמֵ | ee-may | Alef Chirik, Mem Tzeirei | made-up |
 | B:מֵ | מֵב | mayv | Mem Tzeirei, Veis | made-up |
-| B:נֵ | אִנֵ | ee-nay | Alef Chirik, Nun Tzeirei | made-up |
 | B:נֵ | נֵב | nayv | Nun Tzeirei, Veis | made-up |
 | B:נֵ | נֵג | nayg | Nun Tzeirei, Gimmel | made-up |
 | B:נֵ | נֵז | nayz | Nun Tzeirei, Zayin | made-up |
@@ -3385,12 +3373,10 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:פֵּ | פֵּג | payg | Pei Tzeirei, Gimmel | made-up |
 | B:פֵּ | פֵּד | payd | Pei Tzeirei, Daled | made-up |
 | B:פֵּ | פֵּז | payz | Pei Tzeirei, Zayin | made-up |
-| B:פֵ | אִפֵ | ee-fay | Alef Chirik, Fei Tzeirei | made-up |
 | B:פֵ | אִפֵב | ee-fayv | Alef Chirik, Fei Tzeirei, Veis | made-up |
 | B:פֵ | אִפֵג | ee-fayg | Alef Chirik, Fei Tzeirei, Gimmel | made-up |
 | B:פֵ | אִפֵד | ee-fayd | Alef Chirik, Fei Tzeirei, Daled | made-up |
 | B:פֵ | אִפֵז | ee-fayz | Alef Chirik, Fei Tzeirei, Zayin | made-up |
-| B:צֵ | אִצֵ | ee-tzay | Alef Chirik, Tzadik Tzeirei | made-up |
 | B:צֵ | צֵב | tzayv | Tzadik Tzeirei, Veis | made-up |
 | B:צֵ | צֵג | tzayg | Tzadik Tzeirei, Gimmel | made-up |
 | B:צֵ | צֵד | tzayd | Tzadik Tzeirei, Daled | made-up |
@@ -3428,9 +3414,8 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:דֹ | אִדֹ | ee-do | Alef Chirik, Daled Cholam | made-up |
 | B:דֹ | דֹּב | dov | Daled with a dot Cholam, Veis | made-up |
 | B:דֹ | דֹּג | dog | Daled with a dot Cholam, Gimmel | made-up |
-| B:הֹ | אִהֹ | ee-ho | Alef Chirik, Hei Cholam | made-up |
+| B:הֹ | הֹז | hoz | Hei Cholam, Zayin | made-up |
 | B:הֹ | הֹב | hov | Hei Cholam, Veis | made-up |
-| B:הֹ | הֹג | hog | Hei Cholam, Gimmel | made-up |
 | B:הֹ | הֹד | hod | Hei Cholam, Daled | made-up |
 | B:זֹ | אִזֹ | ee-zo | Alef Chirik, Zayin Cholam | made-up |
 | B:זֹ | זֹג | zog | Zayin Cholam, Gimmel | made-up |
@@ -3450,7 +3435,6 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:כֹּ | כֹּב | kov | Kaf Cholam, Veis | made-up |
 | B:כֹּ | כֹּג | kog | Kaf Cholam, Gimmel | made-up |
 | B:כֹּ | כֹּד | kod | Kaf Cholam, Daled | made-up |
-| B:כֹ | אִכֹ | ee-cho | Alef Chirik, Chaf Cholam | made-up |
 | B:כֹ | אִכֹב | ee-chov | Alef Chirik, Chaf Cholam, Veis | made-up |
 | B:כֹ | אִכֹג | ee-chog | Alef Chirik, Chaf Cholam, Gimmel | made-up |
 | B:כֹ | אִכֹד | ee-chod | Alef Chirik, Chaf Cholam, Daled | made-up |
@@ -3458,9 +3442,7 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:לֹ | בִּלֹ | bee-lo | Beis Chirik, Lamed Cholam | made-up |
 | B:לֹ | לֹב | lov | Lamed Cholam, Veis | made-up |
 | B:לֹ | לֹג | log | Lamed Cholam, Gimmel | made-up |
-| B:מֹ | אִמֹ | ee-mo | Alef Chirik, Mem Cholam | made-up |
 | B:מֹ | מֹב | mov | Mem Cholam, Veis | made-up |
-| B:נֹ | אִנֹ | ee-no | Alef Chirik, Nun Cholam | made-up |
 | B:נֹ | נֹב | nov | Nun Cholam, Veis | made-up |
 | B:נֹ | נֹג | nog | Nun Cholam, Gimmel | made-up |
 | B:נֹ | נֹז | noz | Nun Cholam, Zayin | made-up |
@@ -3475,12 +3457,10 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:פֹּ | פֹּג | pog | Pei Cholam, Gimmel | made-up |
 | B:פֹּ | פֹּד | pod | Pei Cholam, Daled | made-up |
 | B:פֹּ | פֹּז | poz | Pei Cholam, Zayin | made-up |
-| B:פֹ | אִפֹ | ee-fo | Alef Chirik, Fei Cholam | made-up |
 | B:פֹ | אִפֹב | ee-fov | Alef Chirik, Fei Cholam, Veis | made-up |
 | B:פֹ | אִפֹג | ee-fog | Alef Chirik, Fei Cholam, Gimmel | made-up |
 | B:פֹ | אִפֹד | ee-fod | Alef Chirik, Fei Cholam, Daled | made-up |
 | B:פֹ | אִפֹז | ee-foz | Alef Chirik, Fei Cholam, Zayin | made-up |
-| B:צֹ | אִצֹ | ee-tzo | Alef Chirik, Tzadik Cholam | made-up |
 | B:צֹ | צֹב | tzov | Tzadik Cholam, Veis | made-up |
 | B:צֹ | צֹג | tzog | Tzadik Cholam, Gimmel | made-up |
 | B:קֹ | אִקֹ | ee-ko | Alef Chirik, Kuf Cholam | made-up |
@@ -3520,7 +3500,6 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:דוֹ | דּוֹב | dov | Daled with a dot, Cholam (Vov with a dot on top), Veis | made-up |
 | B:הוֹ | אִהוֹ | ee-ho | Alef Chirik, Hei, Cholam (Vov with a dot on top) | made-up |
 | B:הוֹ | הוֹב | hov | Hei, Cholam (Vov with a dot on top), Veis | made-up |
-| B:הוֹ | הוֹג | hog | Hei, Cholam (Vov with a dot on top), Gimmel | made-up |
 | B:הוֹ | הוֹד | hod | Hei, Cholam (Vov with a dot on top), Daled | made-up |
 | B:זוֹ | אִזוֹ | ee-zo | Alef Chirik, Zayin, Cholam (Vov with a dot on top) | made-up |
 | B:זוֹ | זוֹב | zov | Zayin, Cholam (Vov with a dot on top), Veis | made-up |
