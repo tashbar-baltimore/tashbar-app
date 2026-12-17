@@ -47,7 +47,9 @@ function summaryOf(K){
     r: tried.filter(i=>st(i.id)==='LEARNING').length, sessions: K.S.sessions||0, best: K.S.best||0,
     checkup: !!K.S.checkupDone, day: today(), rank: rankOf(K).name, shield: (window.KriahHeart && KriahHeart.shield(K.S) || [null])[0],
     // for the principal's page: signs worth checking, and whether he is moving (from the weekly snapshots)
-    signs: window.KriahReport ? window.KriahReport.signs(K, today()).map(x=>x.t) : [], move: moveOf(K) };
+    signs: window.KriahReport ? window.KriahReport.signs(K, today()).map(x=>x.t) : [], move: moveOf(K),
+    // for the parent's card (BLUEPRINT, the parent: one card per child, his week, one thing to do at home): the days he read in the last 7, and tonight's 2 minutes for his top gap
+    week: ((K.S.heart||{}).days||[]).filter(d => d > today()-7).length, home: H[0] && H[0].tonight ? String(H[0].t)+(H[0].where?' ('+H[0].where+')':'')+'. '+(H[0].cue?'What to look for: '+H[0].cue+' ':'')+H[0].tonight : '' };
 }
 function save(now){
   if(!BID || !K) return; clearTimeout(saveT);
@@ -684,7 +686,7 @@ function micWatch(){ Voice.watch(() => { if(RUN && Voice.on){ Voice.off(); micNe
 async function boysPage(){ BID = null; K = null; RUN = null;
   const [boys, classes, schools] = await Promise.all([Store.boys(), Store.classes(), Store.schools()]);
   app.innerHTML = `<section class="panel"><h2>${boys.length ? 'Who is reading today?' : 'Add your son'}</h2>
-   <div class="boys">${boys.map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b> ${b.summary&&b.summary.rank?crown(b.summary.rank):''}<br><span class="muted">${b.summary ? esc(b.summary.lesson ? 'Today: '+b.summary.lesson+(b.summary.land?' ('+b.summary.land+')':'') : b.summary.top[0] ? 'Working on: '+b.summary.top[0].t : 'Now learning: '+b.summary.step) : 'Start with the first lesson'}</span></div>
+   <div class="boys">${boys.map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b> ${b.summary&&b.summary.rank?crown(b.summary.rank):''}<br><span class="muted">${b.summary ? esc(b.summary.lesson ? 'Today: '+b.summary.lesson+(b.summary.land?' ('+b.summary.land+')':'') : b.summary.top[0] ? 'Working on: '+b.summary.top[0].t : 'Now learning: '+b.summary.step) : 'Start with the first lesson'}</span>${b.summary&&b.summary.week!=null?`<br><span class="muted">This week: read on ${b.summary.week} of 7 days.</span>`:''}${b.summary&&b.summary.home?`<br><span class="muted">At home: ${esc(b.summary.home)}</span>`:''}</div>
      ${dots(b.summary)}<button class="gold" data-boy="${esc(b.id)}">Start</button></div>`).join('')}</div>
    <h3>${boys.length?'Add another boy':'His first name'}</h3>
    <div class="row"><input class="in" id="bn" placeholder="First name or nickname" maxlength="30" autocomplete="off"><button id="addb" class="${boys.length?'':'gold'}">Add</button></div><p class="err" id="err"></p>

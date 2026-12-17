@@ -176,6 +176,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     await snap('6b-study'); await p.click('[data-go=palace]');
     await p.click('[data-go=home], [data-go=court]'); await KK.adult(p); await p.click('[data-go=boys]'); await p.waitForSelector('.rank');
     ok((await p.$$('.rank')).length >= 2, 'ranks show on the family list');
+    { const t = await p.textContent('.boys'); ok(/This week: read on \d of 7 days/.test(t) && /At home: /.test(t), 'the parent\'s card shows his week and one thing to do at home (BLUEPRINT, the parent)'); }
     ok(!(await p.$('.recdot')), 'a device-only copy records nothing');
     await p.evaluate(()=>localStorage.clear()); await p.close();
   }
