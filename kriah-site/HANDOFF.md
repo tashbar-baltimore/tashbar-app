@@ -1182,6 +1182,11 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   'start') or a boy joined by code. app.js (SPINE's, smallest): joinStep 'start', startStep(), openBoy(b, then), placeEnd -> front() (same
   as court() on a day he already passed his gate). kk.js named() taps "He is just starting". NEW tests/play-start.js (both paths, both
   sizes, 17 ok). play-local, play-system, check-voice, check-onedoor pass. PRELIVE-TEST.md items 3 and 6 (SHIP's file, smallest) follow it.
+- 00:30 DONE (pre-live goal 3, the parent): BLUEPRINT "one card per child: his rank, his minutes this week, one thing to do at home this
+  week". The card had rank and today's lesson only. Now also "This week: read on N of 7 days." (heart days; minutes are not recorded
+  anywhere, so days, which is true) and "At home: <his top gap>. What to look for: <cue> <its 2 minutes>". summaryOf week/home (app.js,
+  smallest); play-local checks it. HOS QUESTION (only if he wants minutes, not days): none asked; days chosen because they are true today.
+  FOR SPINE: brain.js tonight for the race says "One-minute race (the button on the first page)": the race is in the Garden now.
 - NEXT (ROOMS-WORLD): tonight's goal 1 again on a signed-in copy once #1513's test database is up (the account step, then the same path);
   then goal 3, the grown-up screens (parent page, rebbe's group lesson and code, principal) at 390 and 1366. The door leaves when they come.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
