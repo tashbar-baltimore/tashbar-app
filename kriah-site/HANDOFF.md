@@ -412,7 +412,7 @@ Waiting: KRIAH-WORDS-1 pictures (word pictures 404 until then, the card simply h
 NEXT (FRONT): bring in KRIAH-WORDS-1 when it arrives; hand `course.js` and `quest.js` to SPINE when a session takes it.
 
 ## LIB seat (the library room's little books), session_0131oV4UYCemUyTZ3KhyjLdw, branch `claude/kriyah-lib-books`
-- **FOR LIB (from PROOF, 2026-12-17 05:40): L1 in the PROOF section** (a boy placed at lesson 56 finds all 15 books shut: the shelf reads the old record). Check: `node kriah-site/tests/play-garden.js` (the library line).
+- **(FIXED by PROOF 06:55, see PROOF) FOR LIB (from PROOF, 2026-12-17 05:40): L1 in the PROOF section** (a boy placed at lesson 56 finds all 15 books shut: the shelf reads the old record). Check: `node kriah-site/tests/play-garden.js` (the library line).
 - **Built 2026-12-16:** `public/library.js`. "Read a page (with a grown-up)" now opens **the library shelf**: 9 little books of real
   words, from one-beat words (גַּן דָּג יָד) to two-beat words, little sentences (יֶלֶד אָכַל לֶחֶם), a Sheva at the start, Vav, helper
   Yud and quiet letters, the Shabbos table, the brachos on food and the morning (Modeh Ani, Netilas Yadayim, Shema, Baruch Shem).
@@ -729,7 +729,14 @@ course (the warm-up brings it back on the next day); "slow" still counts only th
   `SIM_SWEEP=1 sim-system` (walks all 67, 66 placements), spine.test, play-system (ranks at lands 2,5,6,7,9) all pass. sim-system's
   pasuk check now reads what the boy really sees in every Chumash Hall lesson (`C.lesson(i)`: ido, wedo, youdo, check, check2):
   246 items, every one an exact run of a printed pasuk with its sound.
-- NEXT (PROOF): (1) L1 waits on LIB (play-garden's library line). (2) When SPINE removes the Extra practice door (B7 step 2):
+- **L1 FIXED by PROOF (2026-12-17 06:55), smallest change in LIB's library.js** (SHIP's PR waited on it; LIB had not started it):
+  `shelf()` reads `courseKnown(K)` = `KriahCourse.knownAfter(at-1)` for a boy in the course; a line counts when every word
+  `KriahCourse.can()`; with no course loaded (Node's check-library, old copies) the old `known()` stays. The empty shelf's words:
+  "A book opens when his lessons have taught every letter, nekudah and kind of word in it" and "Keep going with today's lesson"
+  (was "today's practice"). play-library's boy is now also placed after the quiet Sheva (lesson 49): the same 7 books open, the
+  same checks. check-library, play-library, play-garden (all lines) pass. A boy who only ever did the old practice (no course) now
+  sees what the course gave him (placement puts him right): the one record is the truth.
+- NEXT (PROOF): (1) done. (2) When SPINE removes the Extra practice door (B7 step 2):
   a check that no door leads to the old practice and each ONE-LADDER row's home exists. (3) After each SPINE/ITEMS change: re-run
   `SIM_SWEEP=1 sim-system.js`, spine.test, play-system, play-garden.
 - (old) NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
@@ -874,6 +881,10 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   (kksound room(): low hush, soft crackle, far chord; gate.js land3 plays it instead of the birds when the lesson is in a room).
   FIXED for ROOMS-STAGE (site.css .kkicon, one word): `all:unset` made the room's Out icon inherit pointer-events:none from .qtop,
   so a boy could not leave the room (the canvas took the tap). play-doors now checks the Out icon can be tapped.
+- 08:35 DONE E15 the Warm-up Garden in 3D (gate.js garden() uses land3 + createLand with kk-warmup-garden; the picture scene stays the
+  fallback), E16 the new-rank ceremony (General kneels then cheers; W.ceremony(v): half circle or aisle of honour, alternating via
+  localStorage kk:cere; ~11 s; nothing waits on it). **FOR HEART:** the ceremony is in (court3 `o.rose`); "skippable by the grown-up" is met
+  because no door or button waits on it; your crown/praise lines can hook in there (gate.js court3, the `if(o.rose)` block).
 - NEXT: the road and the gate feel (WORLD-PLAN 1.1: the kingdom alive outside: more life by the
   water, birds, the light); when ROOMS-2 door leaves arrive, use them in `D.leaves`; keep play-doors, play-local passing.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).

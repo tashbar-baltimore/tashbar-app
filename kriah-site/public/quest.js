@@ -32,6 +32,7 @@ async function play(o){
     <div class="qstage" aria-live="polite"></div>
     <div class="qadult" hidden></div>`);
   if(W.room) seat(F);   // indoors: the card rests on the reading stand, the grown-up's strip lies along the bottom edge
+  if(W.room) lamps(F);   // before he starts: he can tap any light and hear what it is
   W.tap(F.querySelector('[data-q="stop"]'), () => { snd('tap'); stop(); });
   W.after(2600, () => { const b = F.querySelector('.qbanner'); if(b) b.classList.add('gone'); });
   // one gold "Start" (also the gesture the microphone wants)
@@ -69,6 +70,18 @@ const ICON = {
 function icons(F){ const x = F.querySelector('.qx'), ch = F.querySelector('.qchest'), hov = e => e.addEventListener('pointerenter', () => snd('hover'));
   if(x && !x.classList.contains('kkicon')){ x.classList.add('kkicon'); x.innerHTML = ICON.door + '<span class="kkplate">Out</span>'; hov(x); }
   if(ch && !ch.classList.contains('kkicon')){ ch.classList.add('kkicon'); ch.insertAdjacentHTML('afterbegin', ICON.chest); ch.querySelector('b').classList.add('kkplate'); } }
+/* his lights can be tapped (on the first screen and at the end): the guide says what each one is. Lit: yours for good; taught but not
+   yet lit: read it to light it; not taught yet: coming soon. Invisible 48 px buttons over the lights, kept on them as the room breathes. */
+function lamps(F){ const rm = Q && Q.W.room; if(!rm || !Q.lights.length) return; unlamp(F); const Co = C(), at = Co.at(Q.o.S);
+  const box = document.createElement('div'); box.className = 'qlamps'; F.appendChild(box);
+  const nameOf = id => { const n = Co.skillName(id); return /[֐-׿]/.test(n) ? 'This line' : n; };
+  Q.lights.forEach((l, i) => { const b = document.createElement('button'); b.className = 'qlamp'; b.setAttribute('aria-label', nameOf(l.id)); box.appendChild(b);
+    Q.W.tap(b, () => { if(!Q) return; snd('tap'); const on = rm.lights ? rm.lights()[i] : l.on, nm = nameOf(l.id);
+      say(on ? `${nm}: yours for good!` : Co.teachOf(l.id) < at || Co.teachOf(l.id) === at ? `${nm}: read it to light it!` : `${nm}: coming soon!`); }); });
+  const put = () => { if(!rm.at) return; box.querySelectorAll('.qlamp').forEach((b, i) => { const p = rm.at(i); const out = !p || p[0] < 24 || p[0] > innerWidth-24 || p[1] < 90 || p[1] > innerHeight-110;
+    b.hidden = out; if(p){ b.style.left = p[0]+'px'; b.style.top = p[1]+'px'; } }); };
+  put(); Q.lampT = setInterval(put, 400); }
+function unlamp(F){ if(Q && Q.lampT){ clearInterval(Q.lampT); Q.lampT = 0; } const b = F && F.querySelector('.qlamps'); if(b) b.remove(); }
 /* at the end: every light whose skill turned SOLID today flares up, one after another */
 function glow(all){ if(!Q || !Q.W.room || !Q.lights.length) return 0; const S = Q.o.S, W = Q.W; let n = 0;   // all: the land is done, GLORY
   Q.lights.forEach((l, i) => { if(l.on || !(all || everSolid(S, l.id) || jewel(S, l.id))) return; l.on = true; litOf(S).push(l.id); const k = n++;
@@ -89,7 +102,7 @@ function plan(L){
   st.push({ph:'end', type:'end'});
   return st;
 }
-function stop(){ if(!Q) return; if(Q.unseat) Q.unseat(); const o=Q.o; Q=null; try{ root.KriahVoice && root.KriahVoice.cancel(); }catch(e){} o.save(true); GK().close(); o.onStop(); }
+function stop(){ if(!Q) return; if(Q.unseat) Q.unseat(); if(Q.lampT) clearInterval(Q.lampT); const o=Q.o; Q=null; try{ root.KriahVoice && root.KriahVoice.cancel(); }catch(e){} o.save(true); GK().close(); o.onStop(); }
 
 /* one floating gold button (the one gold thing on the screen) */
 function go(F, label, fn, delay){ const old = F.querySelector('.qgo'); if(old) old.remove();
@@ -104,6 +117,7 @@ function setPhase(ph){ if(!Q) return; Q.W.front.querySelectorAll('.qpath i').for
   const all=[...Q.W.front.querySelectorAll('.qpath i')], at=all.findIndex(x=>x.dataset.ph===ph); all.forEach((x,n)=>x.classList.toggle('done', n<at)); }
 
 function next(){
+  if(Q && Q.lampT) unlamp(Q.W.front);
   if(!Q) return; const s = Q.steps[Q.k++]; if(Q.W.step) Q.W.step((Q.k-1)/Math.max(1,Q.steps.length-1)); if(!s) return;   // in 3D he walks a step closer to the castle
   const F = Q.W.front, stage = F.querySelector('.qstage'), ad = F.querySelector('.qadult'); ad.hidden = true; ad.innerHTML = ''; delete ad.dataset.done;
   stage.querySelectorAll('.qcard:not(.out)').forEach(old => { old.classList.add('out'); setTimeout(()=>old.remove(), 500); });   // every card still showing (a quick tap can leave two)
@@ -261,8 +275,9 @@ function end(s, stage, ad){
   const HT = root.KriahHeart, hm = HT && !o.ear && r.pass ? HT.home(Q.L) : null, pr = HT && !o.ear ? HT.praise(o.S, o.day, Q.L, {score:Q.score, total:Q.total, pass:r.pass}) : '';   // HEART: one exact thing to praise; a real line to share at home
   ad.innerHTML = pr ? `<p class="qwhat qpraise">${esc(pr)}</p>${hm ? `<p class="qwhat qhome">${esc(hm.line)} ${heb(hm.show)}</p>` : ''}` : ''; ad.hidden = !pr;
   const chest = HT && !o.ear && r.pass && typeof Q.i==='number' ? HT.pass(o.S, o.day, r.landDone) : null; if(chest) o.save(true);   // HEART: every 5th lesson passed, a treasure chest
+  if(Q.W.room) Q.W.after(2600 + 900*Math.min(12, Q.lights.filter(l=>l.on).length), () => { if(Q) lamps(Q.W.front); });   // after the lights flare: tap one to hear it
   if(chest) return go(Q.W.front, 'Open the chest!', () => treasure(chest, stage, ad, r), 1600);
-  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; if(Q.unseat) Q.unseat(); Q = null; GK().close(); oo.onDone(res); }, 1600);
+  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; if(Q.unseat) Q.unseat(); if(Q.lampT) clearInterval(Q.lampT); Q = null; GK().close(); oo.onDone(res); }, 1600);
 }
 
 root.KriahQuest = {play, stop:()=>stop()};

@@ -23,6 +23,8 @@ Owner: **W** = ROOMS-WORLD (world.js, gate.js, kksound.js), **S** = ROOMS-STAGE 
 
 | E13 | New rank in the courtyard | Sparkles and Yanky's hop only; nobody in the kingdom notices. | People come from all sides, stand round him facing him and cheer, then go on their way (W.ceremony, about 11 s). | W | DONE 06:55 |
 | E14 | Courtyard at exactly 16:10 (1280x800, a common laptop) | No door names at all: the plaques hide below 16:10 and the dock hides from 16:10 up, so 16:10 had neither. | Plaques show at 16:10. | W | DONE 07:35 |
+| E15 | Warm-up Garden | A 3D door opens onto a flat picture scene. | The garden is a 3D place he walks into like the rest (createLand with the garden painting); the General stands clear of the games (phone: medallion). | W | DONE 08:30 |
+| E16 | New rank (WORLD-PLAN 4.11) | The same every time. | The General kneels, then cheers; people come and stand round him in a half circle or an aisle of honour, never the same twice in a row (kk:cere); nothing waits on it, so a grown-up can tap a door at once. | W | DONE 08:30 |
 
 Not rough (keep): the gate leaves swing on hinges with light; people walk up, wait, and go in with him; the courtyard is a real
 3D space with walkers; 0 console errors; 0 missing pictures; median frame 17-33 ms.
