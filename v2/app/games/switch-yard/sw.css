@@ -90,3 +90,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#e9d7b4;font-family:"A
 .sw-skip{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(43,29,16,.55);color:#fff;font-size:17px;font-weight:700;border-radius:20px;padding:6px 16px;pointer-events:none}
 body.sw-dusk canvas{filter:sepia(.45) saturate(1.5) hue-rotate(-12deg) brightness(.97);transition:filter 2.5s ease}
 body canvas{transition:filter 2.5s ease}
+/* suspense (GDIR 2): the express whistle bar on the last cars of a line he has passed */
+.sw-whistle{margin-top:8px;position:relative;background:#f3e6cf;border-radius:12px;height:34px;overflow:hidden;font-size:17px;line-height:34px}
+.sw-whistle b{position:relative;z-index:1;color:#4a2a08}
+.sw-whistle i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#ffd27a,#ff8a3d)}
+.sw-whistle.go i{width:100%;transition:width var(--t) linear}
+.sw-whistle.won i{background:#7fd88f;width:100%;transition:none}.sw-whistle.blew i{background:#d9c4a0}
+@media (prefers-reduced-motion: reduce){.sw-whistle.go i{transition:none;width:0}}

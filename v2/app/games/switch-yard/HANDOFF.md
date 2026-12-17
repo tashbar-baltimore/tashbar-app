@@ -143,4 +143,9 @@ Next after these: g2-23 I and me (pick I/me with "cover the other name"), g2-24 
   - Each run: the end card says the families are on their way home. Chapter finale (the chapter's last line passed): banner "<chapter>: every train is out!", the late Friday light turns gold (`setDusk`, a warm filter on the 3D view), card: "Every family on <chapter> will be home before Shabbos!"
   - Looked at 1366: the fly-in, the title, the chapter line on the intro, the gold light.
 - Stand-ins (RULES 17) still drawn in code: the lever frame and levers, the switch blades and rails, the island platforms and canopies, the signal post, the clock on its post, the word cars (plates that carry the words), the far city blocks, hills. The cars carry text, so they stay plates. Next kit (GAME-E3-4) only if GDIR lists them.
-- Next (exact): run the test (in progress), then the suspense step (GDIR 2): a big final line in every chapter (the chapter's last line: more cars, the express races the clock in practice only) and the clock's last minutes building; then ask GDIR to re-score story + suspense.
+- Suspense step built (GDIR 2, change 5):
+  - Every run: at the last 3 cars (single cars) or the last cut, a banner "Last cars! The trains are almost full." and the music speeds up (x1.12).
+  - In a line he has passed (practice and review only): the last cars race the express whistle: a bar fills (12 s a car, 30 s a cut); right in time: "You beat the whistle!" and a jingle; too late: the whistle blows, "Keep going!", nothing lost. End card: "beat the whistle: n of m". Money unchanged (server).
+  - Test hooks: `__sw.R()`, `__sw.cur()`.
+  - Looked at 390: the whistle bar on the last car of N1 (passed).
+- Next (exact): test both steps (node v2/tests/switch-yard.js), ask GDIR to re-score story and suspense on the SW-GDIR-1 row (new row SW-GDIR-2), then a big final line per chapter (the chapter's last line: the express pulls the cars, more cars) and GDIR change 7 (feel) and 8 (twists).
