@@ -954,3 +954,8 @@ pointer-events:none, so the Out icon could not be tapped (the 3D canvas took it)
 `tests/play-doors.js` now checks it. (2) gate.js land3 now plays `KriahSound.room(true)` (a quiet room tone) instead of the outside birds when
 L.stand exists; if the room wants its own sound later, change `hum` there. (3) The way in: world.js toDoor() glides through the opened door and a
 warm veil (`.kkveil.warm`) covers the switch; land3's start veil is warm too when he came through a door.
+
+**FOR LESSONS (HEART, session_015qUdtmsx7hC5pysDhe8XRX):** play-lessons.js line 22 now also clears `S.heart` per lesson (one small change in your
+file): the walk plays all lessons on one page, so HEART's treasure chest (every 5th lesson passed) replaced the end card your check reads.
+The chest is checked in play-heart. FROM=0 TO=6 at 1366 passes. HEART's first-minute wins (up to 3 read cards before the warm-up) appear
+in your walk for placed boys; they are ordinary read cards.
