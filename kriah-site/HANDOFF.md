@@ -989,14 +989,14 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
     Why one test database and no bucket: sign-in and saving must be tried for real without touching real boys or recordings.
   - DONE (goal 6): `docs/kriah/PRELIVE-TEST.md`, 25 things to try, written from play-local (run here at 1366 and 390, all pass, pictures
     looked at) and play-cloud's steps; linked at the top of this file.
-  - 23:25 UTC, on the head (dbe76c1): **play-cloud all 29 pass** (sign-up, saved record, class, rebbe's group lesson, tutor code,
+  - 23:10 UTC, on the head (dbe76c1): **play-cloud all 29 pass** (sign-up, saved record, class, rebbe's group lesson, tutor code,
     principal's school, sign out) and check-onedoor, check-items, check-pack, check-voice, check-library, spine, heart, check-grouplesson,
     sim-system (SIM_SWEEP) all pass. play-local all pass at 1366 and 390 (pictures looked at). **How to run play-cloud with no gstatic
     access:** `npm install --legacy-peer-deps firebase-tools@13 firebase@10.14.1 @firebase/rules-unit-testing` in a scratch folder, copy
     play-cloud.js to a scratch name and add after the fonts route `await p.route(/www\.gstatic\.com\/firebasejs\/[^/]+\/(firebase-[a-z]+\.js)$/,
     r=>r.fulfill({path:'<scratch>/node_modules/firebase/'+r.request().url().split('/').pop(), contentType:'text/javascript'}))`, then run it
     with `firebase emulators:exec` as below (delete the copy after).
-  - 23:45 UTC: play-cloud also at 390x844 (scratch copy, viewport changed): all 29 pass; looked at the account screen and the
+  - 23:20 UTC: play-cloud also at 390x844 (scratch copy, viewport changed): all 29 pass; looked at the account screen and the
     principal's page. **FOR SPINE (app.js boysPage, from SHIP):** an account with classes or a school but no boys (a rebbe, a principal)
     opened on "Add your son" with the gold Add on top. **FIXED by SHIP (smallest change in SPINE's app.js boysPage, `staff`):** with
     no boys and a class or school, the heading is "Add a boy", Add is plain, and the gold is "Open the class" (else "Open the school");
