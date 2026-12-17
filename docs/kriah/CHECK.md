@@ -66,6 +66,9 @@ For: every item a boy reads in the one course has a sound the grown-up can trust
 - The 89 point-to cards: each shows two different things, one of them its answer, and asks by the right name or sound. Right.
 - The library's 181 lines read again by the same second reader: right. One style difference (not an error): the lessons write a
   doubled letter twice ("ham-maw-yim", "tziv-vaw"), the library once ("ha-yom", "v'tzi-vaw-noo"). FOR LIB/ITEMS: one way for both.
+- Only what was taught, read apart from course.js's `need()`: every lesson's items use only the letters, nekudos, Sheva, Chataf,
+  doubling dot, helper Yud and Vav vowels taught by then (67 lessons): right. The printed page over every item: right; the only
+  soft starts are תֹהוּ and תְהוֹם after a word ending in a vowel, as the chumash prints them. Both are in check-reader2.js now.
 - FIXED: brain.js's quiet-Sheva rule line now lists Kubutz with the short sounds (שֻׁלְחָן "shool-chawn"), as REVIEW found.
 
 ## Next (in order)

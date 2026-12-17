@@ -3,6 +3,7 @@
    reader, written by the CHECK seat without that code. It reads the Hebrew of every item in the lessons, the BANK and the
    chumash lists and compares the skeleton of its sound (letters + vowel kind: aw, ah, eh, ay, ee, o, oo; no beat marks,
    no Sheva marks) with the "say" written for the grown-up. Two readers must agree on every item.
+   It also checks, apart from course.js, that a lesson uses only what was taught by then, and the printed-page rules.
    Kometz Katan: only in the words listed in KAT (the same words course.js teaches); a new one is added here by hand. */
 'use strict';
 const path = require('path');
@@ -55,6 +56,49 @@ let picks = 0;
   if(typeof o === 'object'){ if(o.kind === 'pick'){ picks++; const two = o.show.split(/\s+/).filter(Boolean);
       if(two.length !== 2 || !two.includes(o.answer) || two[0] === two[1]){ fails++; console.log('FAIL point-to card', JSON.stringify(o)); } }
     for(const k in o) walk(o[k]); } })([K.ITEMS, K.BANK, K.CHUMASH]);
+
+/* ONLY WHAT WAS TAUGHT, read apart from course.js's need(): every lesson's items use only letters, nekudos, the Sheva, the
+   Chataf, the doubling dot, the helper Yud and the Vav vowels taught by that lesson or before it (the "n" lists of SEQ). */
+const CO = require(path.join(__dirname, '../public/course.js'));
+function cl2(w){const o=[];for(const ch of w.normalize('NFC')){ if(isL(ch))o.push({b:ch,m:''}); else if(o.length&&ch>='\u0591'&&ch<='\u05C7')o[o.length-1].m+=ch;}return o;}
+const MK={'\u05B8':'kometz','\u05B7':'pasach','\u05B4':'chirik','\u05B6':'segol','\u05B5':'tzeirei','\u05BB':'kubutz','\u05B0':'sheva','\u05B2':'chataf','\u05B1':'chataf','\u05B3':'chataf'};
+function needs(show){ const N=new Set();
+  for(const w of show.normalize('NFC').split(/[\s\u05BE]+/).filter(x=>/[\u05D0-\u05EA]/.test(x))){ if(w==='ה׳'||w.startsWith('ה׳')) continue; const c=cl2(w);
+    c.forEach((x,i)=>{ const dot=x.m.includes('\u05BC'); const vow=[...x.m].find(ch=>MK[ch]||ch==='\u05B9');
+      if(x.b==='ו'&&dot&&!vow){ N.add('shuruk'); return; }
+      if(x.b==='ו'&&x.m.includes('\u05B9')&&![...x.m].some(ch=>MK[ch])){ N.add('cholamvav'); return; }
+      let L=x.b; if('בכפת'.includes(L)&&dot) L+='\u05BC'; if(L==='ש') L= x.m.includes('\u05C2')?'שׂ':'שׁ'; if(L==='ך'&&dot) L='ך'; N.add('L:'+L);
+      for(const ch of x.m){ if(MK[ch]) N.add(MK[ch]); if(ch==='\u05B9') N.add('cholam'); }
+      const prev=c[i-1]; const pv=prev&&[...prev.m].find(ch=>MK[ch]||ch==='\u05B9');
+      if(dot && i>0 && !'בגדכפתה'.includes(x.b) && !(x.b==='ו') ) N.add('dagesh');
+      if(dot && i>0 && 'בגדכפת'.includes(x.b) && pv && pv!=='\u05B0') N.add('dagesh');
+      if(x.b==='י'&&!vow&&!dot&&i>0&&['\u05B4','\u05B5','\u05B6'].includes(pv)) N.add('yud');
+      if(x.m.includes('\u05B0') && i>0 && pv && pv!=='\u05B0' && i<c.length-1) N.add('sheva2?');
+    }); }
+  return N; }
+const taught = new Set(); let tfails = 0;
+CO.SEQ.forEach((Ls, i) => { (Ls.n || []).forEach(t => taught.add(t)); const it = K.ITEMS[Ls.id]; if(!it) return;
+  for(const part of ['ido','wedo','youdo','check','check2']) for(const o of (it[part] || [])){ if(o.kind === 'pick' || o.kind === 'name') continue;
+    for(const x of needs(o.show)){ let k = x.startsWith('L:') ? x.slice(2) : x;
+      if(k === 'sheva2?') k = taught.has('sheva2') ? 'sheva2' : 'sheva';
+      if(!taught.has(k)){ tfails++; fails++; console.log('FAIL not taught yet:', Ls.id, part, o.show, 'uses', k); } } } });
+/* THE PRINTED PAGE: a word never starts with a soft ב כ פ ת or a plain ג ד (inside a pasuk, after a word that ends in a vowel,
+   the chumash prints it soft: allowed there), end letters only at the end, no plain כ מ נ פ צ at the end, no Hei with a nekudah
+   at the end. Beats and rows of beats are not words. */
+const FIN = 'ךםןףץ', NOFIN = 'כמנפצ';
+(function walk(o, src){ if(!o) return; if(Array.isArray(o)) return o.forEach(x => walk(x, src));
+  if(typeof o === 'object'){
+    if(typeof o.show === 'string' && !['pick','name','beat','row'].includes(o.kind)){
+      const ws = o.show.normalize('NFC').split(/[\s\u05BE]+/).filter(Boolean);
+      ws.forEach((w, j) => { if(cl2(w).length < 2 || w.includes('׳')) return; const c = cl2(w), n = c.length;
+        const pc = j > 0 ? cl2(ws[j-1]) : null, pl = pc && pc[pc.length-1];
+        const afterVowel = pl && (/[\u05B1-\u05BB]/.test(pl.m) || 'אהוי'.includes(pl.b));
+        const bad = m => { fails++; console.log('FAIL printed page:', src, o.show, '(' + w + ')', m); };
+        if(!afterVowel && 'בגדכפת'.includes(c[0].b) && !c[0].m.includes('\u05BC')) bad('starts without its dot');
+        c.forEach((x, i) => { if(FIN.includes(x.b) && i < n-1) bad('an end letter inside the word'); });
+        if(NOFIN.includes(c[n-1].b)) bad('a plain letter at the end');
+        if(c[n-1].b === 'ה' && /[\u05B0-\u05BB]/.test(c[n-1].m) && !c[n-1].m.includes('\u05BC')) bad('a Hei with a nekudah at the end'); }); }
+    for(const k in o) walk(o[k], src || k); } })({ITEMS: K.ITEMS, BANK: K.BANK, CHUMASH: K.CHUMASH}, '');
 if(n < 1500){ fails++; console.log('FAIL only', n, 'items read (expected 1,500+)'); }
-console.log(fails ? 'FAIL' : 'ok  ', 'second reader: ' + n + ' items read, ' + picks + ' point-to cards');
+console.log(fails ? 'FAIL' : 'ok  ', 'second reader: ' + n + ' items read, ' + picks + ' point-to cards; only what was taught in ' + CO.SEQ.length + ' lessons; the printed page');
 process.exit(fails ? 1 : 0);
