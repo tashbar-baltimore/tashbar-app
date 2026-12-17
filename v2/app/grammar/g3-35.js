@@ -10,7 +10,7 @@
    and the why says a period; no sentence ends with a short form (one period would do two jobs): every short form sits mid-sentence.
    Two-right test: each "stand for" pick names the short form next to its name or street; each "written right" pick changes one thing
    only (the capital, the period, or the letters); sort cards carry their name or street (Mr. Katz, Elm St.), so each has one bin.
-   No word-tile builds: the stage splits the period off a short form, and a lone period tile could close the sentence early.
+   Teach lines (split by the stage, MISTAKES 74) hold only long words; the short form is in `vs`. No word-tile builds: the stage splits the period off a short form, and a lone period tile could close the sentence early.
    Builds on: Level 3, Lesson 17 (proper nouns with capitals). Engine: gr-unit.js. Story: The Snack Stand (g1-snack pages). Seat 3L2. */
 var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
@@ -32,14 +32,14 @@ GRU({
     P('Which one needs a capital?', '', ['monday', 'a plum', 'the stand'], 0, 'A day of the week is a proper noun: <b>Monday</b>.')
   ],
   teach: [
-    { label: 'a title', title: 'A <em>title</em> before a name.', vs: '<b>Mister</b> Katz', text: 'Mr. Katz buys a plum.',
-      steps: [['Mr. is short for Mister.', [0, 1], 'hA'], ['A capital, then a period.', [1], 'hB']],
+    { label: 'a title', title: 'A <em>title</em> before a name.', vs: '<b>Mr.</b> Katz', text: 'Mister Katz buys a plum.',
+      steps: [['Mister is a title. It comes before his name.', [0], 'hA'], ['Write it short: Mr. with a capital and a period.', [0], 'hB']],
       end: 'A title before a name is short: Mr. Katz, Dr. Fine. It has a capital and a period.' },
-    { label: 'a street', title: 'A <em>street</em> word.', vs: 'Elm <b>Street</b>', text: 'The stand is on Elm St. today.',
-      steps: [['St. is short for Street.', [5, 6], 'hA'], ['Ave. is Avenue. Rd. is Road.', []]],
+    { label: 'a street', title: 'A <em>street</em> word.', vs: 'Elm <b>St.</b>', text: 'The stand is on Elm Street today.',
+      steps: [['Street comes after the street name.', [5], 'hA'], ['Write it short: St. Avenue is Ave. Road is Rd.', [5], 'hB']],
       end: 'Street words have short forms: St., Ave., Rd. Each has a capital and a period.' },
-    { label: 'days and months', title: 'Days and <em>months</em>.', vs: '<b>Friday</b>, <b>January</b> 5', text: 'Come on Fri., Jan. 5.',
-      steps: [['Fri. is Friday.', [2, 3], 'hA'], ['Jan. is January.', [5, 6], 'hB']],
+    { label: 'days and months', title: 'Days and <em>months</em>.', vs: '<b>Fri.</b>, <b>Jan.</b> 5', text: 'Come on Friday, January 5.',
+      steps: [['Friday is Fri.', [2], 'hA'], ['January is Jan.', [4], 'hB']],
       end: 'Many days and months have short forms too: Mon., Fri., Jan., Oct.' }
   ],
   we: [
