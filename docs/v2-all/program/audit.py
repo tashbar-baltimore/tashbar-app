@@ -20,7 +20,7 @@ if not aud:
     sys.exit('audit.py: the run file has no screens at all; nothing written. Run the test with STDAUDIT set first.')
 
 def grade(page):
-    m = re.match(r'g(\d)-', page) or re.match(r'grammar/g(\d)-', page)
+    m = re.match(r'g(\d)-', page) or re.match(r'grammar/g(\d)-', page) or re.match(r'reading/r(\d)-', page)
     return int(m.group(1)) if m else 2
 
 # independent reviews: docs/v2-gallery/reviews/*.json, by id or in a "lessons" map
