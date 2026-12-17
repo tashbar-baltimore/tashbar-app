@@ -158,3 +158,7 @@ Next after these: g2-23 I and me (pick I/me with "cover the other name"), g2-24 
 - Test on the finale line: 23 ok, 0 FAIL (2026-12-17 08:55 UTC). GDIR change 7 (feel): the switch throws with a small camera kick (the next car already rolls in while the last one couples); no page errors at 1366 and 390 (a lever pulled), full test not re-run for this one line.
 - REVIEW asked: SW-GDIR-3 (re-score story, suspense, feel).
 - Next (exact), after SW-GDIR-3: GDIR change 8 (a twist every 3-5 lines: a guest engine driver, a car with two answers to split), then batch 5 lines.
+
+## 2026-12-17 09:05 UTC: SW-GDIR-3 Pass (0 wrong); its 2 notes fixed
+- The Night Express finale card says "Every family on the Night Express is home!" (not before Shabbos); a finale intro shows one goal line ("Chapter finale: more cars! " + the chapter goal). Looked at HH2 at 390.
+- Next (exact): GDIR change 8 (a twist every 3-5 lines), then batch 5 lines.

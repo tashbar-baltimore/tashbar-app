@@ -176,3 +176,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Waits: nothing; 3L2's next batch (g3-26..) as its HANDOFF says.
 - 2026-12-17 3L: Level 2 grammar Lessons 26-30 (adjectives, a/an/the, -er/-est, adverbs, words that tell where) now meet every rule (GRAM-G2-E passed, FIX4, 0 wrong); every "Who's right?" boy gives a reason, and the small notes are fixed (spell blanks say where Hop is, tiles that made other words swapped).
 - Waits: nothing; 3L builds Lessons 31-33 (and/but, quotation marks, book titles) next.
+- 2026-12-17 FIX4 (3L3 quiet): Level 4 grammar Lessons 36-40 (commas, quotation marks, titles, short forms, letters) now meet every rule: Dr. and St. (also Drive, Saint) are out of every sort, a told sentence after "said" takes one end mark, and every Who's right? shows each boy's answer and his reason (GRAM-G4-H-FIX3 passed, 0 wrong).
+- Waits: nothing; 3L3's next Level 4/5 batch as its HANDOFF says.
