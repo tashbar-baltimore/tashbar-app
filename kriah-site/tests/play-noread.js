@@ -89,6 +89,8 @@ const NAMES=/\b(Alef|Beis|Veis|Gimmel|Daled|Hei|Vov|Zayin|Ches|Tes|Yud|Kaf|Chaf|
       ok(shown && t0==='60' && t1==='60', `${W}: the race opens with the hand showing what to do, and the clock waits (${t0}/${t1})`);
       await p.waitForFunction(()=>!document.querySelector('.kkhand'),null,{timeout:15000}).catch(()=>{}); await p.waitForTimeout(2500);
       ok(+(await p.$eval('.timer',e=>e.textContent).catch(()=>'60'))<60, `${W}: then the clock runs`);
+      await p.evaluate(()=>{ __given.length=0; }); await p.click('#kkear').catch(()=>{});
+      ok(await p.waitForFunction(()=>__given.some(t=>t==='Read it out loud! Fast, before the clock!'),null,{timeout:3000}).then(()=>true,()=>false), `${W}: the ear says the hand's whole instruction again`);
       const said=await p.waitForFunction(()=>__given.some(t=>/Well done|A new best/.test(t)),null,{timeout:75000}).then(()=>true,()=>false);
       ok(said, `${W}: the race's end is spoken`); }
     await p.close(); }
