@@ -1,0 +1,15 @@
+{
+ "batch": "CASE-SOUND-NEW (The Case Files, GDIR Sound and New: the climbing library bell, the witness at the second case note; and CASE-MOVE's note)",
+ "reviewer": "independent (built none of the Case Files): session_01AAtYykp83AymDunYBkqJjW, seat 2G",
+ "date": "2026-12-17",
+ "kind": "game step review",
+ "version": "1a7fa3447",
+ "how": "Read the change (fd500ab4f, 1439b44f1, 1a7fa3447). Sound: SFX.lamp(W.lit()) plays the library bell sfx-bell-2 (Kenney CC0, in art/ with its row) at rate 0.7 x 2^(step/12), step = lanterns lit before this one, capped at 19, so lantern 1 rings at 0.70 and lantern 20 at 2.10; it falls back to the old two tones when the sound is not loaded; the bell is in the preload list and the build copies it (case.js sound check). New: WITNESS c1 = the baker ('I saw something at dawn. Keep reading!'), c2 = the clerk ('A letter came this morning. Keep reading!'); at the second case note (right = 2 x NOTE, never on an Again item or in a boss run) the strip shows his line in place of Reb Tzvi's and W.visit() walks his painted cut-out in beside the walkers for about 6 seconds, then he goes. Ran node v2/tests/case.js: 13 OK, 0 FAIL (the 1366 M1 play checks the baker). Then played with a look-only copy of the test (not kept): M1 at 390x844 and S1 (c2) at 1366x768, real taps, a picture at the moment the witness arrives.",
+ "result": "PASS for the step, 0 wrong answers (no question or answer changed). Sound 4: the street climbs as he lights it, one bell step a lantern, from a real library sound. New 4: at 390 the baker steps in with his bread beside Reb Tzvi and the boys while the strip reads 'The baker: I saw something at dawn. Keep reading!'; at 1366 on the Post Office street the clerk stands with his letter beside them and the strip reads 'The clerk: A letter came this morning. Keep reading!'. Both lines are short, plain, a tease and never the clue; nothing covers the question or the buttons, no page wider than the screen. CASE-MOVE's note (Reb Tzvi's fourth-note line) reads right. Sound heard: no (this machine has no speakers); the rate math was read in the code.",
+ "wrong_answers": 0,
+ "notes": [
+  "1 (sound, small): the bell climbs in semitones to 3x its first pitch (rate 0.70 to 2.10); 20 semitone steps sound like a siren more than a tune, and the top lanterns ring thin and short. A major scale (0, 2, 4, 5, 7, 9, 11, 12, ...) over the same 20 lanterns, or from rate 0.6, would sound like a tune climbing the street.",
+  "2 (test, small): case.js checks the witness only for the baker at 1366 M1. Add the clerk (c2, e.g. S1) and 390, and check that the bell's rate goes up from one lantern to the next (e.g. log the rate in window.__case.snd()).",
+  "3 (code, tiny): in world.js the comment '/* the big clue: the street darkens ... (GDIR change 4, Suspense) */' now sits on the visit() line, and the dark/darkT line lost it; move it back."
+ ]
+}
