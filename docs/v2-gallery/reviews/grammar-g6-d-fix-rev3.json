@@ -1,0 +1,106 @@
+{
+ "batch": "GRAM-G6-D-FIX",
+ "reviewer": "REV3 (session_018i8rBvUyK3ggNF77eCW9yY, built none of grammar)",
+ "date": "2026-12-17",
+ "kind": "re-review",
+ "supersedes": [
+  "gram-g6-d-3g2.json"
+ ],
+ "how": "Read the fix commit 46782305d (gr-unit.js passes C.shufPicks to PV.run; pv.js shuffles picks of 3+ choices once per item, remaps right, keeps it.keep). Dumped every pick, find, build and Who's right? of g6-16..19 and ran the two-right test with each wrong choice put in. Scanned every pick of the nine shuffled lessons (g6-7, 11, 12, 14..19) for a choice that names a place (first, both, all of the above): none; 'none' is a word choice, safe to move. gr-check on g6-7..20: no place issue. G2ONLY g6-16..19: 8 OK, 0 FAIL at 1366 and 390 with misses; looked at practice and check screens: the right answer moves (g6-18 'Those' shown second, g6-17 check 'me' first).",
+ "lessons": {
+  "grammar/g6-16": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Practice and check now 4: the right answer moves (shufPicks). Two-right test again on every pick and the Who's right?: one-pronouns singular, both/few/many/several plural, all/some/most by the noun after of; no decoy is also right (Most of the soup: are/were never fit)."
+   ]
+  },
+  "grammar/g6-17": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Practice and check now 4: seen at 1366 and 390, the right answer is in different places. Every pick re-checked: myself only where I is the doer; I/me by covering the other name; yourself/yourselves pinned by Ezra / Boys."
+   ]
+  },
+  "grammar/g6-18": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Practice and check now 4. The two new whose items stand alone and have one answer: 'Here is a lost scarf. Ask Ezra ___ it is.' and 'Two gloves are left. Ask Dov ___ they are.' (who/whom cannot ask about a thing). Them-builds offer only Those plus the decoy them, so These/They cannot be built."
+   ]
+  },
+  "grammar/g6-19": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Practice and check now 4: the 12 'What does the bold word tell?' picks now show the right answer in different places. Each bold word still pins one answer (first, second, next, last = which one)."
+   ]
+  }
+ },
+ "result": "Pass: 0 wrong answers; every point of gram-g6-d-3g2.json fixed.",
+ "top3_for_builder": [
+  "Nothing to fix.",
+  "Small, for later: g6-11 'Which form is it?' now shuffles present/past/future progressive; a fixed time order would read easier (keep:true on those picks).",
+  "g6-14: gr-check says 'Rosen' is offered twice and never right (a name decoy beside sign/cocoa): fine as is, but a common noun decoy would make the antecedent choice think harder."
+ ]
+}
