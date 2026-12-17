@@ -36,7 +36,7 @@ GRU({
   ],
   we: [
     T('shmuli and i fed hop.', ['shmuli', 'i', 'hop'], TC, 'The start and a name: <b>Shmuli</b>. The word <b>I</b>. A pet\'s name: <b>Hop</b>.', { hint: 'Look at the start, the names and I.' }),
-    W('Is it written right? Who\'s right?', sh('Eli and i cleaned up.'), ['Chaim', 'Yes. It starts with a capital.'], ['Dovid', 'No. The word I needs a capital.'], 1, 'The start is right, but <b>I</b> is always a capital: <b>Eli and I cleaned up.</b>', { hint: 'Check all three things.', pay: 'Dovid is right!' }),
+    W('Is it written right? Who\'s right?', sh('Eli and i cleaned up.'), ['Chaim', 'Yes. It starts with a capital.'], ['Naftali', 'No. The word I needs a capital.'], 1, 'The start is right, but <b>I</b> is always a capital: <b>Eli and I cleaned up.</b>', { hint: 'Check all three things.', pay: 'Naftali is right!' }),
     B('Eli and I made a cake.', FC, 'A name and I: <b>Eli and I made a cake.</b>', ['eli', 'i'], { show: fixit('eli and i made a cake.'), hint: 'Pick the tiles with capitals.' }),
     P('Which line is written right?', '', ['did hop eat it?', 'Did Hop eat it?', 'Did hop eat it.'], 1, 'Capital start, capital name, and it asks: <b>Did Hop eat it?</b>', { hint: 'Check all three things.' })
   ],

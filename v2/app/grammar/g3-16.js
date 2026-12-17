@@ -38,7 +38,7 @@ GRU({
   ],
   we: [
     So('Sort the nouns.', CA, [['turtle', 0], ['joy', 1], ['puddle', 0], ['kindness', 1]], 'You can touch a turtle and a puddle. You cannot touch joy or kindness.', { hint: 'Can you put it in a box?' }),
-    W('Is courage a concrete noun? Who\'s right?', sh('Eli had courage.'), ['Dovid', 'Yes. You can see Eli, so you can see his courage.'], ['Avi', 'No. You cannot touch courage. It is abstract.'], 1, 'Courage is an idea. You cannot put it in a box. <b>Abstract</b>.', { hint: 'Can you put courage in a box?', pay: 'Avi is right!' }),
+    W('Is courage a concrete noun? Who\'s right?', sh('Eli had courage.'), ['Dovid', 'Yes. You can see Eli, so you can see his courage.'], ['Chaim', 'No. You cannot touch courage. It is abstract.'], 1, 'Courage is an idea. You cannot put it in a box. <b>Abstract</b>.', { hint: 'Can you put courage in a box?', pay: 'Chaim is right!' }),
     T('Eli felt joy and hope.', ['joy', 'hope'], TA, 'Feelings: <b>joy, hope</b>. You can see Eli: concrete.', { hint: 'There are two.' }),
     P(WA, sh('Shmuli had an idea about the tub.'), ['Shmuli', 'idea', 'tub'], 1, 'You cannot touch an <b>idea</b>. You can touch Shmuli and the tub.', { hint: 'Which one can you not put in a box?' })
   ],

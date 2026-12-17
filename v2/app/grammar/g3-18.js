@@ -39,7 +39,7 @@ GRU({
   ],
   we: [
     So('One or more than one?', SP, [['cup', 0], ['cans', 1], ['box', 0], ['dishes', 1]], 'One: cup, box. More than one: cans, dishes.', { hint: 'Is it one, or more than one?' }),
-    W('How do you make box plural? Who\'s right?', sh('Dov has two ___.'), ['Dovid', 'Boxs. Just add s.'], ['Avi', 'Boxes. Box ends in x, so add es.'], 1, 'Box ends in x. Add es: <b>boxes</b>.', { hint: 'How does box end?', pay: 'Avi is right!' }),
+    W('How do you make box plural? Who\'s right?', sh('Dov has two ___.'), ['Avi', 'Boxs. Just add s.'], ['Dovid', 'Boxes. Box ends in x, so add es.'], 1, 'Box ends in x. Add es: <b>boxes</b>.', { hint: 'How does box end?', pay: 'Dovid is right!' }),
     Sp('benches', SPL, 'The boys sat on the ___.', 'Bench ends in ch. Add es: <b>benches</b>.', { hint: 'bench + es.' }),
     P(WS, sh('The class made two robots for the boys.'), ['class', 'robots', 'boys'], 0, '<b>Class</b> ends in s, but it names one class. Robots is plural.', { hint: 'Which one names just one?' })
   ],

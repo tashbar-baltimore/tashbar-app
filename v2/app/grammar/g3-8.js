@@ -36,7 +36,7 @@ GRU({
   ],
   we: [
     T('The big old barn creaked.', ['The', 'big', 'old', 'barn'], TW, 'What creaked? <b>The big old barn</b>.', { hint: 'Who or what creaked? Take every word.' }),
-    W('Which is the main word? Who\'s right?', sh('The big old barn creaked.'), ['Dovid', 'Old. It tells about it.'], ['Avi', 'Barn. It is the thing.'], 1, 'The thing itself is the <b>barn</b>. Big and old tell about it.', { hint: 'Which word is the thing itself?', pay: 'Avi is right!' }),
+    W('Which is the main word? Who\'s right?', sh('The big old barn creaked.'), ['Dovid', 'Old. It tells about it.'], ['Chaim', 'Barn. It is the thing.'], 1, 'The thing itself is the <b>barn</b>. Big and old tell about it.', { hint: 'Which word is the thing itself?', pay: 'Chaim is right!' }),
     T('Abba and Zeidy carried the table.', ['Abba', 'and', 'Zeidy'], TW, 'Who carried it? <b>Abba and Zeidy</b>.', { hint: 'Two people did it.' }),
     B('Shmuli and Eli fed the donkey.', 'Both boys fed him. Build it.', 'Join them with and: <b>Shmuli and Eli fed the donkey.</b>', ['or'], { show: sh('Shmuli fed the donkey. Eli fed the donkey.'), hint: 'Use and.' })
   ],

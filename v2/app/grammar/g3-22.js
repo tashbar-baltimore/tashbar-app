@@ -40,7 +40,7 @@ GRU({
   ],
   we: [
     P(PL('shelf'), '', ['shelfs', 'shelfes', 'shelves'], 2, 'Shelf ends in f. <b>Shelves</b>.', { hint: 'Look at the last letter.' }),
-    W('How do you make knife plural? Who\'s right?', sh('Abba needs two ___.'), ['Dovid', 'Knifes. Just add s.'], ['Avi', 'Knives. Fe turns to ves.'], 1, 'Knife ends in fe: <b>knives</b>.', { c: ['Chaim', 'Knifies. Change e to i.'], hint: 'What are the last two letters?', pay: 'Avi is right!' }),
+    W('How do you make knife plural? Who\'s right?', sh('Abba needs two ___.'), ['Avi', 'Knifes. Just add s.'], ['Dovid', 'Knives. Fe turns to ves.'], 1, 'Knife ends in fe: <b>knives</b>.', { c: ['Chaim', 'Knifies. Change e to i.'], hint: 'What are the last two letters?', pay: 'Dovid is right!' }),
     So('How do you make it plural?', [VES, ES, S1], [['leaf', 0], ['dish', 1], ['plum', 2], ['half', 0], ['fox', 1], ['bun', 2]], 'F: leaves, halves. Sh and x: dishes, foxes. The rest just add s: plums, buns.', { hint: 'Look at the end of each word.' }),
     Sp('halves', SPL, 'Eli cut the plums into ___.', 'Half ends in f: <b>halves</b>.', { hint: 'half, f turns to v, then es.' })
   ],

@@ -38,7 +38,7 @@ GRU({
   ],
   we: [
     So('Which way makes it plural?', YS, [['bunny', 0], ['tray', 1], ['cherry', 0], ['key', 1]], 'N and r come before y: bunnies, cherries. A and e are vowels: trays, keys.', { hint: 'Look at the letter before y.' }),
-    W('How do you make puppy plural? Who\'s right?', sh('Our neighbor has two ___.'), ['Dovid', 'Puppys. Just add s.'], ['Avi', 'Puppies. P is before y, so change y to i.'], 1, 'P is not a vowel. Change y to i, add es: <b>puppies</b>.', { hint: 'What letter is before the y?', pay: 'Avi is right!' }),
+    W('How do you make puppy plural? Who\'s right?', sh('Our neighbor has two ___.'), ['Dovid', 'Puppys. Just add s.'], ['Naftali', 'Puppies. P is before y, so change y to i.'], 1, 'P is not a vowel. Change y to i, add es: <b>puppies</b>.', { hint: 'What letter is before the y?', pay: 'Naftali is right!' }),
     Sp('berries', SPL, 'Abba put ___ on the cupcakes.', 'Berry: r before y. Change y to i, add es: <b>berries</b>.', { hint: 'berr, then i, then es.' }),
     P(PL('day'), '', ['daies', 'days', 'dayes'], 1, 'Day: a before y. Just add s: <b>days</b>.', { hint: 'Is the letter before y a vowel?' })
   ],
