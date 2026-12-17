@@ -46,7 +46,7 @@ function codeSkills(code){ const m = /^(N?TWIN):(.+)\|(.+)$/.exec(code||''); if(
    (a look-alike code), else against the newest skills in it that are not solid (the lesson that taught them came last),
    else against the newest ones. A skill that was really the trouble keeps collecting the misses (the look-alike codes name it).
    o: {day, hint (read right only after "fix it"), code, src, kind} */
-function recordItem(S, show, ok, o){ o = o || {}; const C = CO(), day = o.day||0, ids = [...C.skillsOf(show, o.kind)]; if(!ids.length) return [];
+function recordItem(S, show, ok, o){ o = o || {}; const C = CO(), day = o.day||0, ids = [...C.skillsOf(show, o.kind, o.answer)]; if(!ids.length) return [];
   let hit = ids;
   if(!ok){ const named = codeSkills(o.code).filter(id=>ids.includes(id)), weak = ids.filter(id=>state(S,id)!=='solid');
     const newest = xs => { const top = Math.max(...xs.map(C.teachOf)); return xs.filter(id=>C.teachOf(id)===top); };
@@ -67,9 +67,9 @@ function repairDone(S, day, pass){ const Y = sys(S), r = Y.repair; if(!r) return
    Sources, in order: ITEMS' lists for each lesson (course-items.js, window.KriahItems), the course's checked real words,
    the siddur lines, then the plain beat or the letter's name. Only items whose every skill was taught before lesson `at`. */
 const LISTS = () => root.KriahItems || (typeof require==='function' ? (()=>{ try{ return require('./course-items.js'); }catch(e){ return null; } })() : null);
-function poolFor(id, at){ const C = CO(), out = [], seen = new Set(), ok = it => [...C.skillsOf(it.show, it.kind)].every(x=>{ const t=C.teachOf(x); return t>=0 && t<at; });
-  const add = it => { if(!it || !it.show || seen.has(C.nfc(it.show))) return; if(!C.skillsOf(it.show, it.kind).has(id) || !ok(it)) return; seen.add(C.nfc(it.show)); out.push(it); };
-  const I = LISTS(); if(I && I.LESSONS) C.SEQ.slice(0, at).forEach(s => { const L = I.LESSONS[s.id]; if(L) ['youdo','check'].forEach(k => (L[k]||[]).forEach(add)); });
+function poolFor(id, at){ const C = CO(), out = [], seen = new Set(), ok = it => [...C.skillsOf(it.show, it.kind, it.answer)].every(x=>{ const t=C.teachOf(x); return t>=0 && t<at; });
+  const add = it => { if(!it || !it.show || seen.has(C.nfc(it.show))) return; if(!C.skillsOf(it.show, it.kind, it.answer).has(id) || !ok(it)) return; seen.add(C.nfc(it.show)); out.push(it); };
+  const I = LISTS(), LL = I && (I.ITEMS || I.LESSONS); if(LL) C.SEQ.slice(0, at).forEach(s => { const L = LL[s.id]; if(L) ['youdo','check','check2'].forEach(k => (L[k]||[]).forEach(add)); });
   C.WORDS.forEach(add); C.PHRASES.forEach(add); C.MORE.forEach(add);
   const k = id.slice(0, id.indexOf(':')), x = id.slice(id.indexOf(':')+1);
   // a beat alone is read like the start of a word, so it follows the printed page: גּ דּ with their dot; a soft ב כ פ ת never starts one (only inside a word)
@@ -87,7 +87,7 @@ function warmup(S, day, at){ const C = CO(), r = sys(S).r, lastDay = id => { con
   const beat = id => id.startsWith('B:') ? 1 : 0;   // letters, nekudos, rules and lines first; the beats after them
   const soft = taught.filter(id=>['once','missed'].includes(state(S,id))).sort((a,b)=>beat(a)-beat(b) || lastDay(a)-lastDay(b) || C.teachOf(a)-C.teachOf(b));
   const out = [], seen = new Set();
-  for(const id of slip.concat(soft)){ if(out.length>=TUNE.warmMax) break; if(out.some(it=>C.skillsOf(it.show, it.kind).has(id))) continue;   // one item can warm up more than one skill
+  for(const id of slip.concat(soft)){ if(out.length>=TUNE.warmMax) break; if(out.some(it=>C.skillsOf(it.show, it.kind, it.answer).has(id))) continue;   // one item can warm up more than one skill
     const it = itemFor(id, at, day); if(it && !seen.has(it.show)){ seen.add(it.show); out.push(Object.assign({}, it, {why:id})); } }
   return out; }
 /* one line for the grown-up: why each skill comes back tomorrow */
@@ -134,7 +134,7 @@ function placeItem(P){ const secs = placeSections(); while(P.si < secs.length){ 
   P.done = true; return null; }
 function placeAnswer(S, P, ok, day, code){ const it = placeItem(P); if(!it) return null; P.res.push({lesson:it.lesson, skill:it.skill, ok:!!ok});
   if(!ok) P.miss[it.sec] = (P.miss[it.sec]||0) + 1; P.k++;
-  recordItem(S, it.show, ok, {day, src:'c', code, kind:it.kind});
+  recordItem(S, it.show, ok, {day, src:'c', code, kind:it.kind, answer:it.answer});
   return placeItem(P); }
 /* where he starts: the first lesson with a skill he did not read right (a stopped section: its first miss) */
 function placeResult(P){ const C = CO(), miss = P.res.filter(x=>!x.ok).map(x=>x.lesson);

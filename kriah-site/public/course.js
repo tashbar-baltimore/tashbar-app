@@ -259,7 +259,8 @@ const nfc = x => String(x).normalize('NFC');
 function sid(t){ if(RULE_T.has(t)) return 'RU:'+t; if(NEK[t] || t==='cholamvav') return 'N:'+t; if(V[t]!==undefined) return 'L:'+nfc(t); return null; }
 const lid = c => { const {b,m}=c; if(b==='ש') return m.includes('\u05C2') ? 'שׂ' : 'שׁ'; if('בכפת'.includes(b) && m.includes('\u05BC')) return b+'\u05BC'; return b; };
 /* skillsOf(word): every skill id reading this word uses (letters, nekudos, rules, and its letter+nekudah beats) */
-function skillsOf(show, kind){ const out = new Set(), w0 = nfc(show||'').trim(); if(!w0) return out;
+function skillsOf(show, kind, answer){ const out = new Set(), w0 = nfc(show||'').trim(); if(!w0) return out;
+  if(kind==='pick'){ const x = sid(nfc(answer||'')); if(x) out.add(x); return out; }   // "Which one is Beis?": only the letter he was asked for
   const one = clusters(w0); if(kind==='name' || (one.length===1 && !vowelOf(one[0].m) && !/\s/.test(w0) && !(one[0].b==='ו' && /[\u05B9\u05BC]/.test(one[0].m)))){ const x=sid(lid(one[0])); if(x) out.add(x); return out; }   // a letter by its name
   need(w0).forEach(t=>{ const x=sid(t); if(x) out.add(x); });
   PHRASES.forEach((p,k)=>{ if(nfc(p.show)===w0 || nfc(MORE[k].show)===w0) out.add('PH:'+k); });   // a siddur line (either half) is its own skill
@@ -311,11 +312,12 @@ function lesson(i, S, day){
     const P = each(p), M = each(m), partOf = x => { const ws = x.split(/\s+/), k = p.show.split(/\s+/).indexOf(ws[0]); return {show:x, say:P.slice(k, k+ws.length).map(w=>w.say).join(' '), kind:'part'}; };
     out.ido=[p]; out.wedo=p.parts.map(partOf); out.youdo=uniq([p].concat(shuffle(P.concat(M), R).slice(0,4), [m, p]));
     out.words = WORDS.filter(w=>p.show.includes(w.show)||m.show.includes(w.show)).slice(0,4);
-    out.check=uniq([p, m].concat(shuffle(P.concat(M).filter(w=>w.say), R).slice(0,3))); return out; }
+    out.check=uniq([p, m].concat(shuffle(P.concat(M).filter(w=>w.say), R).slice(0,3))); const FXp = fixed(s.id); if(FXp) useFixed(out, FXp, s, C, R); return out; }
   if(s.check){ out.kind='check'; const unitWords = shuffle(WORDS.filter(w=>can(w.show,K) && !can(w.show, knownBefore(firstOfUnit(s.u)))), R),
       older = shuffle(WORDS.filter(w=>can(w.show,K)), R), pool = made(K, seed, null);
     out.ido=[]; out.wedo=[]; out.youdo=uniq(unitWords.slice(0,6).concat(pool.slice(0,8-Math.min(6,unitWords.length)), older.slice(0,2))).slice(0,10);
-    out.words=unitWords.slice(0,4); out.check=uniq(unitWords.slice(6,9).concat(pool.slice(8,12))).slice(0,6); if(s.u===8){ out.youdo=PHRASES.concat(MORE); out.check=shuffle(PHRASES.concat(MORE),R).slice(0,4); } return out; }
+    out.words=unitWords.slice(0,4); out.check=uniq(unitWords.slice(6,9).concat(pool.slice(8,12))).slice(0,6); if(s.u===8){ out.youdo=PHRASES.concat(MORE); out.check=shuffle(PHRASES.concat(MORE),R).slice(0,4); } const FXc = fixed(s.id); if(FXc) useFixed(out, FXc, s, C, R); return out; }
+  const FX = fixed(s.id);
   out.kind='lesson'; out.meet = s.n.map(t=>meet(t, K0)); const t = s.n[s.n.length-1];
   const real = WORDS.filter(w=>can(w.show,K)), realNew = shuffle(real.filter(w=>s.n.some(x=>uses(w,x))), R), pool = made(K, seed, t);
   const newPool = pool.filter(it=>s.n.some(x=>uses(it,x))), oldPool = pool.filter(it=>!s.n.some(x=>uses(it,x)));
@@ -334,8 +336,18 @@ function lesson(i, S, day){
   if(out.check.length<4) out.check = uniq(out.check.concat(shuffle(newPool.concat(realNew),R))).slice(0,5);
   const fill = (xs, n, from) => { const f=from.filter(Boolean); let k=0; while(xs.length<n && f.length && k<40){ xs.push(f[k%f.length]); k++; } return xs; };
   fill(out.wedo, 3, newPool.concat(realNew)); fill(out.youdo, 6, shuffle(newPool.concat(realNew, oldPool),R)); fill(out.check, 4, shuffle(newPool.concat(realNew),R));
+  if(FX) useFixed(out, FX, s, C, R);
   return out;
 }
+/* THE FIXED LISTS (ITEMS seat, course-items.js): what he reads in a lesson comes only from its checked list. The order within
+   the day may shuffle (seeded by the day: the same boy on the same day gets the same order); what he is given does not.
+   When the lesson comes back (a try that did not pass), its second check (check2) is used. */
+const IT = () => root.KriahItems || (typeof require==='function' ? (()=>{ try{ return require('./course-items.js'); }catch(e){ return null; } })() : null);
+const fixed = id => { const I = IT(); return I ? (I.of ? I.of(id) : (I.ITEMS||{})[id]) || null : null; };
+function useFixed(out, F, s, C, R){ const back = ((C.tries||{})[s.id]||0) % 2 === 1;
+  if(F.wedo && F.wedo.length) out.wedo = F.wedo.slice();
+  if(F.youdo && F.youdo.length){ out.youdo = shuffle(F.youdo, R); out.words = []; }
+  const ck = back && F.check2 && F.check2.length ? F.check2 : F.check; if(ck && ck.length) out.check = shuffle(ck, R); }
 /* a repair lesson (PROMPT B5): the lesson that teaches a skill that slipped 3 times in a row, with only that skill and its look-alikes */
 function repairLesson(id, S, day){ const Y = SY(), t = teachOf(id), s = SEQ[t]; if(!s) return null; const R = rng('rep|'+id+'|'+day), tok = id.slice(id.indexOf(':')+1);
   const twin = LOOK[tok] ? [sid(LOOK[tok])] : TWINS.filter(x=>x[0]===tok||x[1]===tok).map(x=>sid(x[0]===tok?x[1]:x[0])), pool = Y.poolFor(id, t+1);
