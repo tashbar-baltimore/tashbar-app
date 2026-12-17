@@ -14,65 +14,65 @@ Status words: **right** = looked at and right; **fixed** = was wrong, fixed (wha
 ## Lesson by lesson
 | # | Lesson | Text read | Played (390 / 1366) | What I saw / fixed / waits |
 |---|---|---|---|---|
-| 0 | Meet Alef, Beis and Kometz | read | not yet | |
-| 1 | Meet Veis | read | not yet | |
-| 2 | Meet Gimmel | read | not yet | |
-| 3 | A letter at the end | read | not yet | |
-| 4 | Meet Daled | read | not yet | |
-| 5 | Meet Hei | read | not yet | |
-| 6 | Meet Vov | read | not yet | |
-| 7 | Meet Zayin | read | not yet | |
-| 8 | Meet Ches | read | not yet | |
-| 9 | Meet Tes | read | not yet | |
-| 10 | The Fortress gate | read | not yet | |
-| 11 | Meet Yud | read | not yet | |
-| 12 | Meet Kaf | read | not yet | |
-| 13 | Meet Chaf | read | not yet | |
-| 14 | Meet Chaf at the end | read | not yet | |
-| 15 | Meet Lamed | read | not yet | |
-| 16 | Meet Mem | read | not yet | |
-| 17 | Meet Mem at the end | read | not yet | |
-| 18 | Meet Nun | read | not yet | |
-| 19 | Meet Nun at the end | read | not yet | |
-| 20 | Meet Samech | read | not yet | |
-| 21 | The Bridge gate | read | not yet | |
-| 22 | Meet Ayin | read | not yet | |
-| 23 | Meet Pei | read | not yet | |
-| 24 | Meet Fei | read | not yet | |
-| 25 | Meet Fei at the end | read | not yet | |
-| 26 | Meet Tzadik | read | not yet | |
-| 27 | Meet Tzadik at the end | read | not yet | |
-| 28 | Meet Kuf | read | not yet | |
-| 29 | Meet Reish | read | not yet | |
-| 30 | Meet Shin | read | not yet | |
-| 31 | Meet Sin | read | not yet | |
-| 32 | Meet Tuf | read | not yet | |
-| 33 | Meet Suf | read | not yet | |
-| 34 | The Golden Gate | read | not yet | |
-| 35 | Meet Pasach | read | not yet | |
-| 36 | Quiet letters at the end | read | not yet | |
-| 37 | Meet Chirik | read | not yet | |
-| 38 | The helper Yud | read | not yet | |
-| 39 | The Tower door | read | not yet | |
-| 40 | Meet Segol | read | not yet | |
-| 41 | Meet Tzeirei | read | not yet | |
-| 42 | The Tower Garden gate | read | not yet | |
-| 43 | Meet Cholam | read | not yet | |
-| 44 | Vov with a dot on top | read | not yet | |
-| 45 | Meet Kubutz | read | not yet | |
-| 46 | Meet Shuruk | read | not yet | |
-| 47 | The Tower top | read | not yet | |
-| 48 | Meet Sheva | read | not yet | |
-| 49 | The quiet Sheva | read | not yet | |
-| 50 | Chaf at the end with a Sheva | read | not yet | |
-| 51 | Across the bridge | read | not yet | |
-| 52 | Chataf | read | not yet | |
-| 53 | Pasach at the end | read | not yet | |
-| 54 | The dot that works twice | read | not yet | |
-| 55 | Kometz Katan | read | not yet | |
-| 56 | The Hall of Secrets | read | not yet | |
-| 57 | Modeh Ani | read | not yet | |
-| 58 | Modeh Ani, part 2 | read | not yet | |
-| 59 | Mah Tovu | read | not yet | |
-| 60 | Torah Tziva | read | not yet | |
-| 61 | The Siddur Palace | read | not yet | |
+| 0 | Meet Alef, Beis and Kometz | read | 1366 ok | right (lone Kaf beside Beis in 'point to' is decided) |
+| 1 | Meet Veis | read | 1366 ok | fixed (all lessons): fix it on a row glued the words into one; phone layout of fix it and 'What did he say?' |
+| 2 | Meet Gimmel | read | 1366 ok | right |
+| 3 | A letter at the end | read | 1366 ok | right; I do is one beat card (no split) |
+| 4 | Meet Daled | read | 1366 ok | right |
+| 5 | Meet Hei | read | 1366 ok | fixed: הָג/בָּהָג/אָהָג/דָּהָג ('hawg' = hog) |
+| 6 | Meet Vov | read | 1366 ok | fixed: וָהָג |
+| 7 | Meet Zayin | read | 1366 ok | fixed: זָהָג |
+| 8 | Meet Ches | read | 1366 ok | right |
+| 9 | Meet Tes | read | 1366 ok | right |
+| 10 | The Fortress gate | read | 1366 ok | right (Fortress gate: check only) |
+| 11 | Meet Yud | read | 1366 ok | right |
+| 12 | Meet Kaf | read | 1366 ok | right |
+| 13 | Meet Chaf | read | 1366 ok | right |
+| 14 | Meet Chaf at the end | read | 1366 ok | right |
+| 15 | Meet Lamed | read | 1366 ok | right |
+| 16 | Meet Mem | read | 1366 ok | fixed: מָהָג |
+| 17 | Meet Mem at the end | read | 1366 ok | right |
+| 18 | Meet Nun | read | 1366 ok | right |
+| 19 | Meet Nun at the end | read | 1366 ok | right |
+| 20 | Meet Samech | read | 1366 ok | right |
+| 21 | The Bridge gate | read | 1366 ok | right |
+| 22 | Meet Ayin | read | 1366 ok | right |
+| 23 | Meet Pei | read | 1366 ok | right |
+| 24 | Meet Fei | read | 1366 ok | right |
+| 25 | Meet Fei at the end | read | 1366 ok | right |
+| 26 | Meet Tzadik | read | 1366 ok | right |
+| 27 | Meet Tzadik at the end | read | 1366 ok | right |
+| 28 | Meet Kuf | read | 1366 ok | right |
+| 29 | Meet Reish | read | 1366 ok | right |
+| 30 | Meet Shin | read | 1366 ok | right |
+| 31 | Meet Sin | read | 1366 ok | fixed: מָקָשׂ ('kos') |
+| 32 | Meet Tuf | read | 1366 ok | fixed: hook said Tov, lesson says Tuf |
+| 33 | Meet Suf | read | not yet | fixed: hook said Sov/Tov |
+| 34 | The Golden Gate | read | not yet |  |
+| 35 | Meet Pasach | read | not yet |  |
+| 36 | Quiet letters at the end | read | not yet |  |
+| 37 | Meet Chirik | read | not yet |  |
+| 38 | The helper Yud | read | not yet | fixed: הִיח, אִיח (bare ח after ee); rule line named Tzeirei before it is taught and left out Segol |
+| 39 | The Tower door | read | not yet |  |
+| 40 | Meet Segol | read | not yet | fixed: שַׂנֶח (bare ח after eh) |
+| 41 | Meet Tzeirei | read | not yet |  |
+| 42 | The Tower Garden gate | read | not yet |  |
+| 43 | Meet Cholam | read | not yet |  |
+| 44 | Vov with a dot on top | read | not yet |  |
+| 45 | Meet Kubutz | read | not yet | fixed: גָּלֻח (check2) |
+| 46 | Meet Shuruk | read | not yet | fixed: אוּח |
+| 47 | The Tower top | read | not yet |  |
+| 48 | Meet Sheva | read | not yet |  |
+| 49 | The quiet Sheva | read | not yet |  |
+| 50 | Chaf at the end with a Sheva | read | not yet |  |
+| 51 | Across the bridge | read | not yet |  |
+| 52 | Chataf | read | not yet |  |
+| 53 | Pasach at the end | read | not yet |  |
+| 54 | The dot that works twice | read | not yet |  |
+| 55 | Kometz Katan | read | not yet |  |
+| 56 | The Hall of Secrets | read | not yet |  |
+| 57 | Modeh Ani | read | not yet |  |
+| 58 | Modeh Ani, part 2 | read | not yet |  |
+| 59 | Mah Tovu | read | not yet |  |
+| 60 | Torah Tziva | read | not yet |  |
+| 61 | The Siddur Palace | read | not yet |  |

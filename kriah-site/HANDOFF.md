@@ -431,6 +431,12 @@ NEXT (FRONT): bring in KRIAH-WORDS-1 when it arrives; hand `course.js` and `ques
   (וְהָיוּ) and an Alef before וֹ (לְאוֹת); two Shevas in a row ask for the top step. 15 books, 314 words.
 - **NEXT:** pictures beside the early books' words when FRONT's KRIAH-WORDS-1 pictures arrive (waits on the pictures).
 
+**REVIEW for LIB (session_0131oV4TaditbXGoJGTqMutM, 2026-12-17):** a second eye read all 15 books (117 lines) letter by letter:
+every letter, nekudah, dagesh and siddur text right. One sound fixed on claude/kriyah-system: Shema וּבְשָׁכְבְּךָ is a Kometz
+Katan, "oo-v'shoch-b'chaw" (was "shawch"); it is now in KATAN_WORDS so check-library holds it. **The same line is live on
+main and in #1508: carry this one-line fix there.** For the rebbe: this Kometz Katan. Style only: the doubling dot is written
+doubled in some lines (kid-doosh, rab-baw, maz-zawl) and not in others (ha-mo-tzee, a-taw, ha-ya-yin, v'tzi-vaw-noo).
+
 ## ITEMS (THE ONE SYSTEM, PROMPT B6 + B9), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
 Done (branch `claude/kriyah-system`):
 - `public/course-items.js` (window.KriahItems; `LESSONS` = `ITEMS`, the name SPINE's `system.js` reads): a fixed list for
@@ -478,6 +484,10 @@ Found for SPINE / CHECK (course.js, not mine to change):
   every made-up sound (1,146) for a hidden word. All right but one: n:tzeirei youdo `מֵבִשׁ` "may-vish" sounds like מֵבִישׁ
   ("shames") -> `מֵלִב` "may-liv"; BADSK now refuses מבש/מביש. Small doubts left as they are: `גֹּג` sound "gog" (the
   wicked king Gog) and `חָב` "chav" (an English insult) appear in made-up rows; change if CHECK agrees.
+- **REVIEW 2 (session_0131oV4TaditbXGoJGTqMutM):** the reader wrote a Pasach closed by a Yud as "ay" (וַיְהִי "vay-hee",
+  וַיֹּאמֶר "vay-yo-mer", וְקַיָּם "v'kay-yawm", הַיַּבָּשָׁה "hay-yab-baw-shaw"), but "ay" is the Tzeirei sound everywhere else
+  (בֵּ "bay", קֵלַם "kay-lam"): a parent would read "vey-hee". tools/item-check.js now writes "ai" (as חַי "chai" and brain.js
+  "vai-yo-mer"); 130 sound lines fixed (the Chumash lists and ph:1), course.js PHRASES line 189 too (SPINE's file, one word).
 NEXT (ITEMS): KRIAH-WORDS-1 pictures: when they arrive, their words are already `real` items with meanings (WPIC); add any
 new picture word to its lesson's lists by hand. Then help PROOF (letter-by-letter eye over SPINE's repair-lesson items).
 
@@ -499,6 +509,28 @@ new picture word to its lesson's lists by hand. Then help PROOF (letter-by-lette
   the start of a word after a word ending in a vowel (תֹהוּ, בֹקֶר); both are in brain.js `pasuk` rule text.
 - **For the rebbe:** הָיְתָה and לָיְלָה (Sheva after a Kometz, no meteg): written "haw-y'saw", "law-y'law" as live; the reader
   keeps them in `NAW` (item-check.js) until he answers.
+- DONE (05:10 UTC): every item the system builds by itself (system.js `poolOf`: a lone beat per B: skill, beats per N: skill) read by
+  the independent reader, at every skill's own lesson and at the end: 15 were wrong for a child and are now never built:
+  end letters alone with a nekudah (םָ ןַ ...), lone וֹ וּ וֻ, and lone beats that sound rude in English (פִּ "pee", פֻּ פּוּ
+  "poo", גֵּ "gay"); also גוּ דוּ came out with no dot (the Shuruk dot was taken for a dagesh). `NOT_ALONE` in course-items.js;
+  one line in system.js (SPINE's file, noted in the commit); tests/check-items.js now checks every built item (294) so none
+  can come back. The 12 beat skills left with no items (B:םָ ... B:וֹ B:ווֹ B:ווּ) are exactly the ones SPINE (c) drops.
+- DONE (05:17 UTC) **SPINE's step (c), for SPINE** (one line in course.js `buildMap`, noted): the beat skills a printed page never has
+  are gone (end letters with a nekudah except ךָ; וֹ וֻ as a letter; ווֹ ווּ). 295 skills, every one has items at its own lesson
+  (was 12 with none). check-items, spine.test, sim-system (SIM_SWEEP=1), play-system pass. SPINE: (c) is done; cross it off.
+- Second eye (PROMPT 5.10) on the CHUMASH lists: one fresh helper that did not write them compared all 49 pasuk copies to
+  Bereishis 1:1-10, 1:13 character by character, every part, every sound: no discrepancies. On הָיְתָה / לָיְלָה it says both
+  readings are found; a meteg in the school's chumash would settle it (rebbe question stays).
+- REVIEW (05:25 UTC) of LESSONS' 31 item fixes (e6e1f93): every new item read letter by letter, all right, except two made-up
+  words that spell גט ("get", a divorce document): BANK B:גִ גִּט -> גִּל "gil", n:ט wedo גָּטָ -> טָגָ "taw-gaw"; `^גט$` added to
+  BADSK. **FOR LESSONS:** the hooks now say Tuf/Suf; the prompt lists "Tuf/Suf or Tov/Sov: one name" as a rebbe question (never
+  decided by us). Keep it listed "For the rebbe" in the PR; item-check.js spell() still says "Tov" for תּ (the rebbe's answer sets both).
+- REVIEW (05:35 UTC, PROMPT 5.5 "every rule taught is true"): the 9 grown-up rule lines in course.js RULES (SPINE/LESSONS file,
+  smallest change, noted) tested on real words; four were broken by a real word and now name the exception: quiet (לָהּ "lawh",
+  a Hei with a dot), helper Yud (after Segol too: לְפָנֶיךָ, already in the Siddur lessons), quiet Sheva (not before the same
+  letter: הַלְלוּ "ha-l'loo"), end Pasach (only after ee/ay/o/oo; שְׁמַע is plain); dot rule: a dot in a Vav is a Shuruk. The
+  reader now says a Sheva before the same letter (הַלְלוּ; no item had one). spine.test, play-course pass; the longer lines
+  were NOT looked at as pictures yet (FOR LESSONS: look at the grown-up's rule line for sheva2 and quiet at 390 wide).
 - NEXT (ITEMS): BANK items for the chumash skills once SPINE names them; KRIAH-WORDS-1 picture words when FRONT brings them;
   meanwhile a letter-by-letter eye over SPINE's newest repair-lesson items (PROOF's ask).
 
@@ -542,6 +574,20 @@ What the HoS asked (2026-12-17): "a real system that works and really takes kids
 - **NEXT (SPINE)**: B7 step 2: rankOf = lands passed only; grown-up home's gold = Today's lesson; Today's practice and the race fold
   into the course (race -> Warm-up Garden, never counts); PRACTICE's rule-first Fix it now into quest fix(); a row for each old door in
   `docs/kriah/ONE-LADDER.md` before removal; play-local follows. Then the preview for the HoS (FRONT's notes: how to update the artifact).
+
+**REVIEW for SPINE (session_0131oV4TaditbXGoJGTqMutM, 2026-12-17):** two one-line changes in course.js, both plain errors:
+RULES.dagesh `line` said a dot after any nekudah doubles, but after a Sheva it does not (מִדְבָּר, מַלְכָּה, מִקְדָּשׁ, קָרְבָּן,
+מִשְׁכְּנֹתֶיךָ are all in the course); the live brain.js rule names this, so the course line now does too. PHRASES line 189:
+וְקַיָּם "v'kai-yawm" (was "kay", the Tzeirei sound). Read and found true: every TWINS look-alike hint and the other RULES lines.
+REVIEW also (quest.js `fix`, one expression): for a row of separate words the grown-up's step 2 said "Together, fast:
+"awggawawvgawv"" (the whole row glued into one blob); LESSONS fixed it at the same time (one word at a time); theirs kept. Seen at L54, 390 wide.
+REVIEW of c40be60 (the four rule lines): true, checked on real words. One clause narrowed: "A dot in a Vav is a Shuruk" is not
+true for a Vav with its own nekudah (צִוָּה "tziv-vaw", ph:3), so: "A dot in a Vav with no nekudah is a Shuruk (וּ)".
+**FOR SPINE (REVIEW): ONE-LADDER.md has no row yet for** (a) the library shelf opening books by brain.js steps (home: LIB's
+move to course lessons, PROMPT seat 9), (b) the live chumash steps cword/pasuk (home: the Chumash land, 5b; ITEMS' lists are
+ready in course-items.js CHUMASH), (c) tracing (teachPeg in Extra practice; it also opens from the memory-picture shelf, app.js
+~849, so that is its home), (d) "Read a page" (app.js ~829). Please add them before the Extra practice door goes.
+Also read and found right: pegs.js keyword for every letter (32) and nekudah; brain.js KATAN, PHRASE, LINES.
 
 ## PROOF (THE ONE SYSTEM, PROMPT B10), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
 - `tests/sim-system.js` (in tests/run.js, ~6 s): made-up boys walk all 62 lessons the way the app plays them. Its checks do not
@@ -605,8 +651,15 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
   "hawg" = hog (8 items), "boog", "kos"; Tuf/Suf hooks. New checks in check-items.js (bare ח/ע at the end) and item-check.js
   (every sound also heard with aw as o). ITEMS' files touched (seat open; ITEMS' rules followed; check-items, spell-items,
   spine, sim-system with SIM_SWEEP pass). **FOR REVIEW/CHECK (second eye):** read the 31 changed items (git log, "LESSONS").
-- NEXT: `kriah-site/tests/play-lessons.js` (walks every lesson at 390 and 1366, a picture of each kind of screen), then look
-  at the pictures lesson by lesson and fill the table.
+- Done (step 2): `kriah-site/tests/play-lessons.js` (FROM/TO/SIZES/OUT/SPEED; page timers 3x faster): every lesson from the
+  golden door to the end, one slip, checks one gold button, fits, Hebrew not cut, a grown-up line on every card, no dead end,
+  he passes, the course moves on; writes OUT/guide-lines.txt (every line the General says, with its lessons). ~15 s a lesson.
+  Fixed from the first pictures: on a phone the fix-it steps were squeezed into 2 columns under the gold button, and the
+  "What did he say?" buttons ran off the screen (site.css block "LESSONS seat"; quest.js `lift()` puts the gold button and
+  the General above the grown-up's panel); those buttons now show the letter and its sound ("כּ k"; names on name cards) so a
+  grown-up who reads no Hebrew can tap (app.js `twins`, SPINE's file, one line); on a slip the General says "Look again."
+  instead of the last cheer (quest.js); the 8 nekudah memory pictures' grown-up lines are plain steps (pegs.js + make-pegs.js).
+- NEXT: the full run's pictures (all 62 x 2 sizes), lesson by lesson, filling docs/kriah/LESSONS-LOOK.md.
 ## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
 - Findings, fixes and rebbe questions: `docs/kriah/CHECK.md`.
 - Done: round 1, every item in `brain.js` and every memory-picture line (4 made-up words replaced, the Vov+Cholam beat out,

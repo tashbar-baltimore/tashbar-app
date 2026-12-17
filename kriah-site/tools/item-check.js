@@ -41,7 +41,7 @@ function soundWord(w, katan){
     const dbl = dot && i>0 && (c.b!=='ו' || vm) && c.b!=='ה' && prev && prev.v && prev.v!=='\u05B0' && !prev.na;
     let v = vm, na=false;
     if(vm==='\u05B0'){ if(last || (c.b==='ך')) { v=null; }
-      else if(i===0 || (prev && prev.close) || dbl || (i===1 && shur(cs[0])) || NAW.has(w.normalize('NFC'))) na=true;   /* after the opening וּ ("and") the Sheva is said: וּבְכָל oo-v'chol */
+      else if(i===0 || (prev && prev.close) || dbl || (i===1 && shur(cs[0])) || (!last && cs[i+1].b===c.b && !cs[i+1].m.includes('\u05BC')) || NAW.has(w.normalize('NFC'))) na=true;   /* after the opening וּ ("and") the Sheva is said: וּבְכָל oo-v'chol */
       else v=null; }
     U.push({c:cons, v: na?'\u05B0':v, na, dbl, close: vm==='\u05B0' && !na});
   }
@@ -59,6 +59,8 @@ function soundWord(w, katan){
       else { const p=VOW[mk]; vs = closed ? p[1] : (lastB && !b.end ? p[0] : p[1]); if(mk==='\u05B4' && (b.yud)) vs='ee'; if(mk==='\u05B4' && !closed) vs='ee'; } }
     if(b.end) return b.on+'a'+b.end;
     if(b.ai) vs='ai';
+    // a Pasach closed by a Yud (וַיְהִי, וַיֹּאמֶר, קַיָּם) says "ai", as in חַי "chai"; "ay" is the Tzeirei sound (בֵּ "bay") (REVIEW 2026-12-17)
+    if(b.v==='\u05B7' && closed && /^y/.test(b.coda)) return b.on+'ai'+b.coda.slice(1);
     return b.on+vs+b.coda; }).join('-');
 }
 /* words joined by a maqaf (־) are read together: each is sounded by itself, joined with a dash (עַל־פְּנֵי al-p'nay) */
@@ -73,7 +75,7 @@ const norm = s => String(s).toLowerCase().replace(/’/g,"'").replace(/\b(ah)\b/
 const same = (a,b) => norm(a)===norm(b);
 /* what may never be on a child's screen in a made-up item (letters), and sounds that are rude in English, Hebrew or Yiddish */
 const KAT = new Set(['כָּל','חָכְמָה','קָרְבָּן','אָזְנַיִם','חָפְשִׁי','חָדְשִׁי']);   // words with a Kometz Katan (taught in its lesson)
-const BADSK = /יה|^מבי?ש$|^אל$|^אלה|^אלק|שד|ישו|צלב|כומר|מסגד|^מת$|מות|^דם$|^רע$|חרא|זונ|זין|^כוס$|תחת|פוץ|שמוק|קקי|חזיר|נבל|^גד$|^זב$|^נד|צרע|חטא|טמא|עונ|כרת|קבר|הרג|רצח|גנב|נאפ|זנה|פסל|^בעל$|עשתר|מניאק|^קומ$/;
+const BADSK = /^גט$|יה|^מבי?ש$|^אל$|^אלה|^אלק|שד|ישו|צלב|כומר|מסגד|^מת$|מות|^דם$|^רע$|חרא|זונ|זין|^כוס$|תחת|פוץ|שמוק|קקי|חזיר|נבל|^גד$|^זב$|^נד|צרע|חטא|טמא|עונ|כרת|קבר|הרג|רצח|גנב|נאפ|זנה|פסל|^בעל$|עשתר|מניאק|^קומ$/;
 const RUDE = /^(pee|pi|pis|pish|piss|poo|poos|pooz|pood|poog|poot|poop|fag|feg|fug|fat|shag|sod|pig|hog|hag|gawt|got|tzeegan|tzigan|nig|nigg|gays|gayz|booz|booze|boog|kik|shmeg|pu|poots|pootz|putz|potz|pawtz|kak|kaw?k|kok|kaka|kaki|drek|shit|sheet|shis|shmuk|shmok|tuch|tooch|toosh|tush|koos|kus|kos|fak|fuk|fook|fawk|dik|deek|dick|bich|beech|bitch|kum|koom|coon|koon|gay|rayp|ded|dayd|kawkaw|hor|hore|shays|shais|shik|id-?yot|da-?fook|man-?yak|sex|seks|zib|zeen|zin|dam|dawm|damn|hel|as|aws|ass|azz|bum|but|butt|boob|tit|teet|gawd|god|nawtzee|natzee|nee?g|kayk|goy|geez|jeez|gees|yech|yuk|yak|ich|ick|kil|keel|dai|dye|gun|dum|stoo|fart|cha-?raw|zo-?naw|ta-?chas|tem-?bel|ma-?yak)$/;
 const HOLY = /yaw-?vay|yah-?ve|ye-?ho|a-?do-?nai|e-?lo-?h|e-?lo-?k|sha-?dai|ay-?l$|^ayl/;
 const skel = s => s.replace(/[^א-ת ]/g,'').replace(/[ךםןףץ]/g,c=>({'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'})[c]);
