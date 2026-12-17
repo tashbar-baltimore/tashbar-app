@@ -1,0 +1,33 @@
+{
+ "id": "SW-GDIR-1 (The Switch Yard 2.0: GDIR's changes 1-4 and 6 from docs/v2-all/reviews/switch-yard-great.md)",
+ "reviewer": "independent (built none of it): session_01RmCu9pEPE7wsbfQ31woUCD, seat 2G2",
+ "date": "2026-12-17",
+ "kind": "game",
+ "files": [
+  "v2/app/games/switch-yard/game.js",
+  "v2/app/games/switch-yard/kit.js",
+  "v2/app/games/switch-yard/sw.css"
+ ],
+ "how": "node v2/tests/switch-yard.js: 23 ok, 0 FAIL. My own play script: ?lv=S1 at 1366x768 and 390x844 from the opening card, 3 cuts each with one miss on purpose, a frame at 0.7, 1.8, 3.2 and 5 s after Send and at the why; then a whole S1 run at 390 with every car right, frames every 0.9 s from the moment the trains start to leave. Sound not heard (headless).",
+ "verdict": "Pass for the game step, with 3 changes",
+ "rule15": "MET at 1366: after Send the list goes, the wrong car rolls to its track, hits the buffer, tips and spills, rolls back and glows on the right track; then one short line ('Ate in the sukkah. It goes to Fragment. Who ate? It has no naming part.') with How to do it folded. At 390 the same, but the wrong car's word plate runs off the right edge mid-miss ('Eli found his ha', 'Eli found his'), see change 1.",
+ "wrong": [],
+ "great_games": {
+  "story": 3,
+  "suspense": 3,
+  "movement": 3,
+  "painted": 3,
+  "feel": 3,
+  "mistakes": 4,
+  "new": 3,
+  "progress": 4,
+  "sound": "not heard (headless); the code plays the recorded lever, rails, coupling, bump, a loop and the finale jingle",
+  "skill_is_action": 3
+ },
+ "change": [
+  "1. At 390 the wrong car runs off the screen: 1.8 s and 3.2 s after a miss the plate reads 'Eli found his ha' / 'Eli found his' at the right edge (the Fragment track is past the edge). MISTAKES 70: a mistake shown where he cannot see. Keep the car and its words in view on a phone (aim the camera at the wrong track for the bump, or bring the side tracks in).",
+  "2. The finale is cut short: 'All aboard! On time.' shows for about 2 s with the trains still at the platform, then the end card covers the yard before they have pulled out (leave() is 0.7 s + 3.2 s with ease-in, so they barely move before done). Let the trains pull out of sight and the travellers wave first (about 5 s), then the card. Also the card reads '15 on the Cars on the trains' next to '19 of 19 cars right': say one number in plain words.",
+  "3. GDIR change 1 is half done: while he chooses, the white list card still covers the yard every turn (the cars and the switch wait behind it). Put the cut on the track as cars he taps (words big on the cars), or at least shrink the card to the top so the train and switch show while he reads."
+ ],
+ "note": "Turns took 9-13 s at 390 and 20-37 s at 1366 here (software graphics): measure on a Chromebook (GDIR feel). Story reaches a new boy only (a returning boy hears 'The trains are waiting'); one line about the families each run would carry it."
+}

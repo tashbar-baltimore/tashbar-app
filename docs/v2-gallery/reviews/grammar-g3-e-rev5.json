@@ -1,0 +1,130 @@
+{
+ "batch": "GRAM-G3-E (grammar g3-21 .. g3-25)",
+ "reviewer": "independent (built no Level 3 grammar): session_019CjfB6guMhk3BUEHtjEAQG, seat REV5",
+ "date": "2026-12-17",
+ "kind": "lesson review",
+ "how": "Read every item of g3-21..25 with the two-right test; printed teach highlights against PV.WTOK; played g3-21..25 to Done at 1366 and 390 with misses: 10 OK, 0 fails.",
+ "lessons": {
+  "grammar/g3-21": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "ready": "Not ready",
+   "wrong_answers": [
+    "L3 tap 'The geese and the sheep ate by the bridge.' (Tap every plural noun) wants geese and sheep, but 'the sheep' here can be one sheep (g3-23 teaches exactly this: 'The sheep slept.' = you cannot tell), so tapping only geese is also right. Fix: 'The geese and three sheep ate by the bridge.'"
+   ],
+   "notes": "Everything else right; teach highlights right ([1],[4]; [1],[4]; [1],[1,2,3]); group-word picks each have one fit."
+  },
+  "grammar/g3-22": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "All answers right; f/fe to ves, es, ies and s sorted by the word's end; chef named as the exception and never asked. Highlights right."
+  },
+  "grammar/g3-23": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "ready": "Not ready",
+   "wrong_answers": [
+    "L3 'How many nouns are always plural? pants, sheep, scissors, cup, glasses' wants 3, but a bare 'glasses' can be drinking glasses (plural of glass), so 2 is also defensible; the file's own break-test says glasses is asked only where a drinking glass cannot fit. Fix: swap glasses for pajamas.",
+    "Check find 'Tap every noun that is always plural' has the bare card 'glasses' (same problem). Fix: swap it for pants or pajamas."
+   ],
+   "notes": "The is/are/was picks are all right (his glasses, on his nose, the glasses on the table: plural either way). Highlights right."
+  },
+  "grammar/g3-24": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "All answers right; city, state; greeting; closing; list and date reviewed. Highlights right ([3],[5],[4]; [0,1],[2]; [0,1],[2],[3]). Small: the check Who's right? on 'Your friend Avi' has Avi as one of the speakers too; another name reads clearer."
+  },
+  "grammar/g3-25": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "All answers right; every build takes either order (alt). Big 3: the tap 'Tap the 8 words that are different' has 'They found a plum. They found sticks.', where 'a' is different too; use 'They found a plum. They found a stick.' so only the nouns differ."
+  }
+ },
+ "result": "Needs work: 3 wrong answers (g3-21 sheep tap; g3-23 bare 'glasses' twice). g3-22, 24, 25 pass.",
+ "top3_for_builder": [
+  "g3-23: take the bare word 'glasses' out of the L3 count and the check find (a drinking glass makes it plural too).",
+  "g3-21: L3 tap, write 'three sheep' so the sheep are surely more than one.",
+  "g3-25: big tap, 'They found a stick' so 'a' is not a different word."
+ ]
+}

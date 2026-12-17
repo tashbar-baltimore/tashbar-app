@@ -2,6 +2,14 @@
 
 Seat 2L: session_01BjE2DdVDf7Ezn57MGSHEJY since 2026-12-16 15:25 UTC (took the open seat released by session_012aQwm39Dp3x5v1Hp8qA3vY). Rules: `docs/v2-all/program/PROMPT-V4.md`, `docs/v2-all/RULES.md`, `docs/v2-all/MISTAKES.md`; card `docs/v2-all/pieces/math.md`.
 
+## NOW (2026-12-17, PROMPT-V6 seat 7: "2L: math Levels 3-5, the skills still missing, in program.json order. Then Level 6.")
+- DONE: Level 3 math, the 5 missing skills, built in `v2/app/g3-math/`: time3, per3, unit3, dec3, geo3 (program.json rows: plan + status "built ... waits for review (MATH-L3-G)"; `lesson` stays empty until the review passes, as for Level 6).
+  Engine: `tset` takes `it.fine` (a row of 1-minute steps); the test (`v2/tests/g2-math-pv.js`) now sets a clock from any start time (hours, then 5s, then 1s; the minute hand carries into the hour).
+  Answer check: `node docs/v2-all/program/l6-checks/chkl3.js` (93,006 items, 0 bad; it was shown to catch a wrong fact and a near-right corner).
+- WAITING: MATH-L3-G review (LANES queue). Review gate: build nothing new while it waits; do reviews of others' batches instead.
+- NEXT when it passes: set the 5 rows' `lesson` and status "reviewed", board.json + all page (Level 3 Math), mk.py, CHANGES line. Then Level 4 missing skills in program.json order (12: lines/rays/angles and measure angles, classify triangles and quadrilaterals + symmetry, equivalent fractions + compare, mixed numbers, add/subtract fractions, decimals to thousandths, add/subtract decimals, change units, area and perimeter, median/mode/line plots, negative numbers on a thermometer, the coordinate grid), 5 a batch; build on geo3, per3, unit3, dec3.
+- Reviews done 2026-12-17: YARD-R15-FIX (Pass, `docs/v2-gallery/reviews/builders-yard-r15-fix-2l.json`). SW-7-FIX was taken by REV5 first, so I left it.
+
 ## Now (session_01BjE2DdVDf7Ezn57MGSHEJY)
 - DONE: MATH-G6-FIX passed (REV3): g5-math pv6a, mul6, div6a, div6b, ord6 rows set to reviewed, added to board.json and the all page (Level 5 Math), mk.py run, panel rebuild dispatched.
 - DONE: its "lowest 3" notes: new shared helpers `G4.tens3` (right number at random the smallest, middle or biggest of three a place apart) and `G4.near3` (q and two neighbours) in `v2/app/g4-math/g4.js`; used in pv6a worth/zeros, mul6 row2/est, div6a fit; ord6 first() draws 4 shapes (×, +, −, ÷ first); div6a off() is just right 1 time in 3; div6b oops why ends 'Check: 25 × 40 = 1,000.' 10 OK, 0 fails.

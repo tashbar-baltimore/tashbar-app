@@ -103,7 +103,7 @@ SW-7 fixes were already in (crew car is now 'the men'; names spread): waits on r
 - Express: `W.express()`: the painted engine crosses in front of the station with steam and a whistle, when he reaches the line's express streak and when the trains leave.
 ### SW-7 passed (REV5 re-review 2026-12-17); CHANGES line added (session_019CjfB3iZzUBn1XCHhUmSbs).
 - Also done: change 4 (Reb Yona's opening: families waiting to go home, trains leave at 8 when full; the station clock moves only with the fill), change 6 (recorded sounds: lever, rails, coupling, bump, music loop game-music-play, game-jingle-summit on a pass; mute stops the music). No steam-whistle recording in art/sounds: the whistle is still the made-up tone (add to a sound order).
-- Order GAME-E3-3 written (`docs/art-orders/GAME-E3-3.md`): signalman boy, wagon and engine from behind. WAITS ON a session with the image account's address to send it.
+- Order GAME-E3-3 SENT 2026-12-17 04:40 UTC (`docs/art-orders/GAME-E3-3.md`, Gmail thread 1a28247105848a95): signalman boy, wagon and engine from behind. Waits on the pictures (Art Inbox).
 - Test: `node v2/tests/switch-yard.js` 23 ok, 0 FAIL (twice, the second on the final code). Looked at 1366 and 390 (a miss): cars carry their words, the yard shows while they roll, the why comes after.
 - REVIEW asked: SW-GDIR-1 in LANES. Review gate: no new game step until it comes back (SW-7 re-review also waits).
 ### Next (exact)
@@ -111,3 +111,12 @@ SW-7 fixes were already in (crew car is now 'the men'; names spread): waits on r
 2. When it comes back: fix every point; ask GDIR to re-score.
 3. Then change 7 (feel: next cut deals while the last cars roll), change 8 (a twist every few lines), change 3 rest: station clock that moves only as he fills the trains; change 6 (sound: art/sounds search first); change 7 (feel: next cut deals while the last cars roll); change 8 (a twist every few lines).
 4. Picking still happens on the list card (rule 12 needs "tap every" from 4-5 cars). Idea for change 1 proper: the cut's cars stand as a train before the switch, he taps the cars in the yard. Decide after GDIR's re-score.
+
+## Batch 5 plan (3G, session_01BjE2DbHdq1jJrG7tKy1qQ7, 2026-12-17; rules checked on paper; build only after SW-GDIR-1 passes)
+Built grammar lessons still on "Coming soon" (42 at 04:30, minus the 5 mapped in SW-GDIR-1). Five new lines, 20 cars each, the lesson's own words:
+1. **SP3 Subject or Predicate** (GRAM.L03.05 g3-7, L03.06 g3-8; op part with tracks Subject / Predicate). Statements only (in a question the subject moves: g3-7 header). The whole subject keeps its describing words (the tiny brown goat). Breaking cases checked: "There is a goat" (no subject up front: leave out), commands (hidden subject: leave out), "Eli and Avi" is one subject (g3-8 teaches it).
+2. **PD3 Where the Predicate Starts** (GRAM.L03.08 g3-10; op find). The predicate starts at the helping word when there is one (The goat can jump: can). Breaking: questions (leave out), "not" (never a lever), adverbs first ("Then Eli ran": leave out).
+3. **SP3b Two Predicates** (GRAM.L03.09 g3-11; op cps-like: one subject doing two things, or two sentences?) — reuse CP4's op with Level 3 words; no comma before and (g3-11 keeps it out).
+4. **CT2 Contractions with Not** (GRAM.L02.20 g2-21; op pick, 3 spellings: isn't / is'nt / isnt). Two-right test: only one spelling is right; won't left out (g2-21 header); can't = cannot (two letters gone: "the missing letters").
+5. **PN2 Which Pronoun?** (GRAM.L02.21 g2-22; op pick: he / it / they for the lit naming part). Two-right test: never "you" as a choice (it can stand for anyone spoken to); never Pita (catalog says his and her); a group of boys: they, one boy: he, a thing or an animal: it.
+Next after these: g2-23 I and me (pick I/me with "cover the other name"), g2-24 my/his/our/their (MISTAKES 64: the sentence must pin the owner, e.g. "Eli and Avi lost ___ ball. It was their ball."), g4-24 their/there/they're, g4-35 to/too/two, g4-27..29 comparing (-er/-est, more/most, better/best).
