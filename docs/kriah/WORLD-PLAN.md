@@ -95,4 +95,4 @@ Each seat writes its own section in `kriah-site/HANDOFF.md` (done, exact next st
 
 **Seat VOICE** (take it after the WORLD seats): write `VOICE-LINES.md` (every child-facing line in the app, one id each, the words cut to their shortest warm form), wire the voice (recording or stand-in) into every `say()`, the ear button, the doors' spoken names, the shields on the sign-in, the 3-second game demonstrations, and the no-reading test with PROOF. Files: new `public/say.js`, the `say()` calls in `gate.js`, `quest.js`, `heart.js`, `app.js` (smallest changes, named in each seat's notes).
 
-HOS QUESTION: whose voice records the General's ~200 English lines (a rebbe or a father with a warm voice), and should the lines also come in Yiddish?
+**Answered (HoS 2026-12-17): "recording. It's going to be just regular ... nothing ... in Yiddish."** English only, a plain recorded voice. No Yiddish.
