@@ -1,50 +1,67 @@
-# 2.0 BUILDER PROMPT, VERSION 6 (HoS 2026-12-17, the newest: it wins over every older prompt)
+# 2.0 BUILDER PROMPT, VERSION 6 (HoS 2026-12-17, sections 1-2 updated for the night of 2026-12-17; the newest: it wins over every older prompt)
 
 **What the HoS asked, in his words:** "I want work done right the first time." And on 2026-12-16: "I can't be fixing mistakes ... the things that matter most should not be neglected ... Don't make it so tight also that the work can't flow quickly."
 
 You are one of several builders working at the same time. Nobody answers questions until morning. Work until your credits run out.
 
-## 1. Where the work stands (2026-12-17, early morning)
-- **272 of 273 built lessons meet every rule** (yesterday evening: 167 of 248). The review push worked; keep every new batch to that standard.
-- **What is still not built** (`program.json`, 276 of 548 skills have a lesson):
-  - Level 2 spelling Units 16-31 (16 of 31 built);
-  - Level 3 spelling (not mapped yet: her `spelling-g1-g3.md`);
-  - grammar Level 3 (19 of 72), Level 5 (0 of 68), Level 6 (0 of 40), the rest of Level 2 (20 of 33) and Level 4 (30 of 40);
-  - math Level 3 (24 of 29), Level 4 (17 of 29), Level 5 (7 of 14), Levels 6-8 (a few of 40);
+## 1. Where the work stands (2026-12-17, 04:00 UTC)
+- **Lessons:** 300 of 302 built lessons meet every rule. **297 of 548 skills have a lesson.** Still to build:
+  - grammar Level 3 (20 of 72), Level 5 (0 of 68), Level 6 (0 of 40), the rest of Level 2 (25 of 33) and Level 4 (35 of 40). This is the biggest gap.
+  - math Level 3 (24 of 29), Level 4 (17 of 29), Level 5 (7 of 14), Levels 6-8 (5 of 40);
+  - Level 2 spelling Units 27-31, then Level 3 spelling (her `spelling-g1-g3.md`);
   - reading comprehension (no skill list yet).
-- **Games:**
-  - **The Builders' Yard:** rule 15 is built (pieces known at a glance, every miss shows itself) and waits for review (YARD-R15). Its 8 new paintings (order GAME-E5-3, in the HoS's email and the Art Inbox) are not in `art/` yet.
-  - **The Sky Bridges:** the HoS's rule-15 note is **not built yet**: a short bridge gives way, the walkers drop into a net and climb back up. The seat has been quiet 5 hours. Its 10 new paintings (GAMES-SKY-3) were ordered yesterday.
-  - The Switch Yard and The Case Files are moving well, with their paintings in.
-- **The mistake that keeps coming: a second right answer.** 8 of the last 14 lines in `MISTAKES.md` (61-69) are questions where a wrong choice is also right:
-  - "Tomorrow the boat ___" with "leaves";
-  - "I found ___ coat" with "their";
-  - "Which comes after 12?" with 13 and 14;
-  - "Which is spelled right?" with "thinner";
-  - two describing words that swap;
-  - a "Who's right?" with one right and one wrong speller (a guess).
+- **Games** (scores out of 5 on `docs/v2-all/GREAT-GAMES.md`; done = 4 on all 10). The weakest everywhere are **graphics, story and suspense**:
+  - The Builders' Yard: mistakes, feel and sound are now 4; graphics 2, story 2, suspense 3. Its 8 paintings from order GAME-E5-3 are still not in `art/`.
+  - The Sky Bridges: rule 15 is in (the walkers drop into the net and climb back); most other scores are 3.
+  - The Switch Yard: mostly 2s, the lowest.
+  - The Case Files: mostly 3s.
+  - Snowline and Midbar Dash: 3s and 4s. Midbar Dash fails rule 13 (its font).
+- **Rules added today:**
+  - 16: a great game, on the scorecard;
+  - 17: real pictures only, from our library, then Pixabay, then an order;
+  - and the two-right test (section 4 step 2).
+- **Kriyah Kingdom** has its own prompt and every seat is taken. Never touch it from here.
 
-  Section 4 step 2 is now the two-right test. Do it on every question.
-
-## 2. Today's order: take the first open seat in this list
+## 2. Tonight's push: take the first open seat in this list
 Before you take one, apply the duplicate check: a seat with a push in the last 2 hours is taken; a seat quiet 2 hours or more is taken over from its HANDOFF, never restarted.
 
-1. **2G2: The Sky Bridges, rule 15 first** (the HoS's note at the top of `docs/v2-all/pieces/sky-bridges.md`).
-   - Take it over from `v2/app/games/sky-bridges/HANDOFF.md`.
-   - A short bridge gives way under the walkers. They drop safely into a net and climb back up the ladder.
-   - A long bridge tips.
-   - The right length glows.
-   - At most one short line of words.
-   - Then lift its weakest scores on `GREAT-GAMES.md`.
-   - Then bring in the GAMES-SKY-3 paintings when they come.
-2. **GDIR: game director.** Score every game on `GREAT-GAMES.md` as a boy at 1366 and 390. Write each game's review there: the scores and the one change per weak score. Order: Builders' Yard, Sky Bridges, Switch Yard, Case Files, Snowline, then the rest. Re-score after each upgrade. Never builds; the game seats take its changes first.
-3. **2G: The Builders' Yard.** Bring in the GAME-E5-3 paintings (check each against its order, then the webp, the original and the catalog row) and put them in the yard. Fix the YARD-R15 review when it comes back.
-4. **REV3, REV4, REV5: reviews.** Every new batch the day it is asked. A wrong answer, or a second right answer, scores 1.
-5. **1L: Level 2 spelling Units 16-31.** Take over from the seat's HANDOFF; Units 1-15 are the model. Every word he reads must be taught (`decodable.py`: 0). Then Level 3 spelling from her `spelling-g1-g3.md`.
-6. **3L, 3L2, 3L3: grammar.** The biggest gap (Levels 3, 5, 6). Keep the split in 3L's HANDOFF; never two seats on one level.
-7. **2L: math Levels 3-5**, the skills still missing, in `program.json` order. Then Level 6.
-8. **1L0 and 2L0: Levels K-1** (her new files go to her drop folder: `khaver-core/sources/other-material.md`, end).
-9. **3G, 3G2, BLEND, FIX4:** go on from their HANDOFF.
+**A. Games to 4 on every ingredient (the HoS: "another level of exciting").** One seat per game. Each seat:
+1. Reads its game's GDIR review (`docs/v2-all/reviews/<game>-great.md`).
+2. Replaces every code-drawn stand-in with real pictures (RULES 17: the library, then Pixabay, then one kit order).
+3. Builds the story: a short animated opening with a voice, the chapters and the finale.
+4. Adds suspense: something that builds, and a big final level.
+5. Asks GDIR to re-score after each step.
+
+| Seat | Game | First |
+|---|---|---|
+| 2G | The Builders' Yard | the GAME-E5-3 paintings into `art/` and the yard |
+| 3G | The Switch Yard | the lowest scores |
+| 2G2 | The Sky Bridges | |
+| 3G2 | The Case Files | |
+| 1G | Snowline | |
+| GAME5 | Midbar Dash | the font first |
+
+**B. GDIR, the game director:**
+- re-scores every game after each upgrade;
+- lists every stand-in it sees;
+- never builds.
+
+**C. Grammar, the biggest gap.** Keep the split in 3L's HANDOFF; never two seats on one level.
+- 3L, 3L2, 3L3: Levels 2-4 first, then Level 5.
+- **3L4 (new): Level 6.**
+
+**D. Math.**
+- 2L: Levels 3-5, the missing skills, in `program.json` order.
+- **2L2 (new): Levels 6-8**, from her Book 6 and Pre-Algebra (`khaver-core/sources/math-workbooks.md`).
+
+**E. Spelling.** 1L: Level 2 Units 27-31, then Level 3 spelling. Every word he reads must be taught (`decodable.py`: 0).
+
+**F. Reviews.** REV3, REV4, REV5: every new batch the day it is asked, with the two-right test.
+
+**G. Then:**
+- 1L0 and 2L0: Levels K-1 (her new files go to her drop folder: `khaver-core/sources/other-material.md`, end);
+- BLEND;
+- FIX4.
 
 Write your session name and the time in the seat row, commit, push, then start.
 
