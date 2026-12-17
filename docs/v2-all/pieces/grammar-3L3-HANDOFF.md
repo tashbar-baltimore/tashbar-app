@@ -31,11 +31,11 @@
 | G4-23 | Possessive pronouns | GRAM.L04.22 | `/grammar/g4-23.html` | REVIEWED: Pass (GRAM-G4-E-FIX, REV4) |
 | G4-24 | Their, there, they're | GRAM.L04.23 | `/grammar/g4-24.html` | REVIEWED: Pass (GRAM-G4-E-FIX, REV4) |
 | G4-25 | Adjectives | GRAM.L04.24 | `/grammar/g4-25.html` | REVIEWED: Pass (GRAM-G4-E-FIX, REV4) |
-| G4-26 | Order of adjectives | GRAM.L04.25 | `/grammar/g4-26.html` | Reviewed (FIX4); fixed, RE-REVIEW asked (GRAM-G4-F-FIX) |
-| G4-27 | -er and -est | GRAM.L04.26 | `/grammar/g4-27.html` | Reviewed (FIX4); fixed, RE-REVIEW asked (GRAM-G4-F-FIX) |
-| G4-28 | More and most | GRAM.L04.27 | `/grammar/g4-28.html` | Reviewed (FIX4); fixed, RE-REVIEW asked (GRAM-G4-F-FIX) |
-| G4-29 | Good, better, best; bad, worse, worst | GRAM.L04.28 | `/grammar/g4-29.html` | Reviewed (FIX4); fixed, RE-REVIEW asked (GRAM-G4-F-FIX) |
-| G4-30 | Adverbs: how, when, where | GRAM.L04.29 | `/grammar/g4-30.html` | Reviewed (FIX4); fixed, RE-REVIEW asked (GRAM-G4-F-FIX) |
+| G4-26 | Order of adjectives | GRAM.L04.25 | `/grammar/g4-26.html` | REVIEWED: Pass (GRAM-G4-F-FIX, REV4) |
+| G4-27 | -er and -est | GRAM.L04.26 | `/grammar/g4-27.html` | REVIEWED: Pass (GRAM-G4-F-FIX, REV4) |
+| G4-28 | More and most | GRAM.L04.27 | `/grammar/g4-28.html` | REVIEWED: Pass (GRAM-G4-F-FIX, REV4) |
+| G4-29 | Good, better, best; bad, worse, worst | GRAM.L04.28 | `/grammar/g4-29.html` | REVIEWED: Pass (GRAM-G4-F-FIX, REV4) |
+| G4-30 | Adverbs: how, when, where | GRAM.L04.29 | `/grammar/g4-30.html` | quieter (a second right answer, REV4) fixed: quiet / quietly / quietness; RE-REVIEW asked (GRAM-G4-F-FIX2) |
 
 All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all MEET THE RULES. Its 3 points fixed: g4-1 L1 now mixes a find (tap every command) and a build into the kind picks, and the cap item says 'calmly'; g4-4 oops decoy names dog (was already fixed); g4-5 L2 wrong words that cannot fit (but). Re-tested 0 fails.
 
@@ -48,7 +48,8 @@ All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all 
 - Maker `gr-unit.js` (3L owns it): two backward-safe additions only: the Grades 4-5 cast pictures in CAST (Avrumi, Tzvi Hirsch, Yehuda, Binyamin) and their names in NAMES (so a name tile keeps its capital).
 
 ## Next (exact)
-0. 2026-12-17 03:40 UTC: session_01Ub8m78DS5MB3LdA7co1pj1 holds 3L3 (PROMPT-V6). GRAM-G4-F-FIX came back (REV4, `reviews/grammar-g4-f-fix-rev4.json`): g4-26..29 Pass; g4-30 one second right answer (quieter). Now: fix g4-30, re-review line, then build GRAM-G4-G (plan below) while it waits? No: the review gate allows one waiting batch, so G4-G is built only after the g4-30 fix passes, or the fix goes with G4-G as one batch.
+0. DONE 03:55: g4-30 fixed (quiet / quietly / quietness), 0 fails at 1366 and 390, audit 276 kept; GRAM-G4-F-FIX2 re-review asked; maker note passed to 3L. WHILE IT WAITS (review gate): review the oldest open batch I did not build, then GRAM-G4-G as planned below once FIX2 passes.
+   Before: 2026-12-17 03:40 UTC: session_01Ub8m78DS5MB3LdA7co1pj1 holds 3L3 (PROMPT-V6). GRAM-G4-F-FIX came back (REV4, `reviews/grammar-g4-f-fix-rev4.json`): g4-26..29 Pass; g4-30 one second right answer (quieter). Now: fix g4-30, re-review line, then build GRAM-G4-G (plan below) while it waits? No: the review gate allows one waiting batch, so G4-G is built only after the g4-30 fix passes, or the fix goes with G4-G as one batch.
 1. GRAM-G4-F reviewed by FIX4 (g4-27 wrong answers: spelling picks with two right spellings; g4-26 noun-first third choices). All fixed; GRAM-G4-F-FIX asks for the re-review. Before: GRAM-G4-F (g4-26..30) built 2026-12-16: 0 fails at 1366 and 390 (with misses), gr-check clean, screens looked at; REVIEW asked in LANES. While it waits (PROMPT-V5): no new lessons; review the oldest batch I did not build (MATH-L6-A was open), or fix review notes.
 2. When G4-F comes back: fix every point, add new kinds of mistake to MISTAKES.md, check g4-1..25 for the same.
 3. Then GRAM-G4-G: g4-31.. = the next GRAM.L04 codes in program.json.
