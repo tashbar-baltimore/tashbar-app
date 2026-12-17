@@ -23,10 +23,10 @@ GRU({
     pic: '/pics/g2-robot-cover.webp', alt: 'Shmuli holds a basket with a homemade tin-can robot rabbit while Dov and the class grin',
     pair: [{ text: '<b>Shmuli and Dov</b> were proud.' }, { text: '<b>They</b> were proud.' }], point: 'A pronoun takes the place of a noun. They is a pronoun.',
     lines: ['<b>Shmuli and Dov made a robot.</b>', '<b>They</b> were proud.', 'Today: pronouns.'] },
-  hookb: P('Which word can take the place of Dov?', S('<b>Dov</b> taped the box.'), ['It', 'He', 'They'], 1, 'Dov is one boy: <b>he</b>.', { pay: 'He is Dov!' }),
+  hookb: P('Which word can take the place of Dov?', S('<b>Dov</b> taped the box.'), ['He', 'They', 'It'], 0, 'Dov is one boy: <b>he</b>.', { pay: 'He is Dov!' }),
   warm: [
     F('Tap every noun.', ['robot', 'ran', 'basket', 'loud', 'cup', 'sat'], ['robot', 'basket', 'cup'], 'A noun names a person, place or thing: <b>robot, basket, cup</b>.'),
-    P('Which word names a person?', '', ['tape', 'Dov', 'basket'], 1, '<b>Dov</b> is a person. Tape and basket are things.')
+    P('Which word names a person?', '', ['basket', 'tape', 'Dov'], 2, '<b>Dov</b> is a person. Tape and basket are things.')
   ],
   teach: [
     { label: 'one boy', title: 'Shmuli: <em>he</em>.', text: 'Shmuli has an idea. He smiles.',
@@ -59,7 +59,7 @@ GRU({
     P(BOLD, S('<b>The button</b> is red.'), HIT, 1, 'The button is one thing: <b>it</b>.'),
     P(BOLD, S('<b>Shmuli and Dov</b> sat down.'), HIT, 2, 'Two boys: <b>they</b>.'),
     W('Which pronoun fits? Who\'s right?', S('Shmuli waved at <b>the boys</b>.'), ['Avrumi', 'Them. The boys are more than one.'], ['Yehuda', 'Him. Shmuli is one boy.'], 0, 'The boys are more than one: <b>them</b>. Shmuli is not in the bold.', { c: ['Naftali', 'It. A wave is one thing.'], hint: 'Read only the bold words.', pay: 'Avrumi got it!' }),
-    P(BOLD, S('Dov fixed <b>the ear</b>.'), ['it', 'them', 'him'], 0, 'The ear is one thing: <b>it</b>.'),
+    P(BOLD, S('Dov fixed <b>the ear</b>.'), ['them', 'him', 'it'], 2, 'The ear is one thing: <b>it</b>.'),
     P(BOLD, S('Abba helped <b>Shmuli and me</b>.'), ['us', 'them', 'him'], 0, 'Shmuli and me: <b>us</b>. Me is in it, so not them.')
   ],
   L3: [
@@ -86,21 +86,21 @@ GRU({
   mixed: [
     P('Which is the plural of party?', '', ['partys', 'parties', 'partyes'], 1, 'Change y to i and add es: <b>parties</b>.'),
     P('Where does the comma go?', 'Dear Dov', ['Dear Dov,', 'Dear, Dov', ',Dear Dov'], 0, 'After the greeting: <b>Dear Dov,</b>'),
-    P(BOLD, S('<b>The boys</b> grinned.'), ['Them', 'They', 'He'], 1, 'The boys are more than one: <b>They</b> grinned.'),
+    P(BOLD, S('<b>The boys</b> grinned.'), ['He', 'Them', 'They'], 2, 'The boys are more than one: <b>They</b> grinned.'),
     P('Which one sentence says both?', S('Dov sang. Shmuli sang.'), ['Dov sang and Shmuli.', 'Dov and Shmuli sang.', 'Dov sang Shmuli sang.'], 1, 'Same action, two doers: <b>Dov and Shmuli sang.</b>')
   ],
   check: [
     P(BOLD, S('<b>Dov</b> drew a plan.'), HIT, 0, 'Dov is one boy: <b>he</b>.'),
     T('He gave it to us.', ['He', 'it', 'us'], TP, 'The pronouns: <b>He, it, us</b>.'),
     B('They taped the box.', UP, 'Two boys: <b>They taped the box.</b>', ['them'], { show: S('Shmuli and Dov taped the box.') }),
-    P(BOLD, S('Shmuli held <b>the cups</b>.'), ['them', 'it', 'him'], 0, 'The cups are more than one: <b>them</b>.'),
+    P(BOLD, S('Shmuli held <b>the cups</b>.'), ['it', 'him', 'them'], 2, 'The cups are more than one: <b>them</b>.'),
     W('Which pronoun fits? Who\'s right?', S('<b>The basket</b> shook.'), ['Avi', 'They. Two rabbits are in it.'], ['Yehuda', 'It. A basket is one thing.'], 1, 'The basket is one thing: <b>it</b>. The rabbits are not in the bold.', { c: ['Chaim', 'He. Hop is in it.'] }),
     So('Sort the words.', ['pronoun', 'noun', 'action word'], [['us', 0], ['cup', 1], ['pressed', 2], ['they', 0], ['Rabbi Gold', 1], ['fell', 2]], '<b>Us, they</b>: pronouns. <b>Cup, Rabbi Gold</b>: nouns. <b>Pressed, fell</b>: action words.'),
     P(BOLD, S('<b>The robot</b> tipped over.'), HIT, 1, 'The robot is one thing: <b>it</b>.'),
     B('Abba helped him.', UP, 'Shmuli is one boy: <b>Abba helped him.</b>', ['he'], { show: S('Abba helped Shmuli.') }),
     T('I see you.', ['I', 'you'], TP, 'The pronouns: <b>I</b> and <b>you</b>.'),
-    P(BOLD, S('Rabbi Gold thanked <b>Dov</b>.'), ['us', 'them', 'him'], 2, 'Dov is one boy: <b>him</b>.'),
-    P('Which word is a noun?', '', ['us', 'they', 'box'], 2, '<b>Box</b> names a thing. Us and they are pronouns.'),
+    P(BOLD, S('Rabbi Gold thanked <b>Dov</b>.'), ['him', 'us', 'them'], 0, 'Dov is one boy: <b>him</b>.'),
+    P('Which word is a noun?', '', ['they', 'box', 'us'], 1, '<b>Box</b> names a thing. Us and they are pronouns.'),
     P(BOLD, S('<b>The boys</b> cheered.'), HIT, 2, 'The boys are more than one: <b>they</b>.')
   ],
   done: { say: 'I can use pronouns!', pic: '/pics/g2-robot-c3p3.webp', alt: 'The real Hop leaps out of the basket and the robot rabbit tips over as Shmuli and the class gasp and smile',
