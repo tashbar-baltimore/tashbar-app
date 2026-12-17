@@ -287,8 +287,8 @@ function right(it, el) {
 function miss(it, el) {
   const op = it.op, a = it.right;
   if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
-  R.streak = 0; MUSIC.level(0); S.wrong(el); setTimeout(hud, 160);
-  if (!it.again) { const n = B.level(it.lv).count; let j = it.i; for (let t = 0; t < 10 && j === it.i; t++) j = Math.floor(Math.random() * n);   /* at most two more: the same order soon, then a new order of the same job */
+  R.streak = 0; MUSIC.level(0); S.wrong(el); W.oops(); setTimeout(hud, 160);
+  if (!it.again) { const n = B.level(it.lv).count, taken = new Set(R.q.map(x => x.lv + ':' + x.i).concat(R.again.map(x => x.it.lv + ':' + x.it.i))); let j = it.i; for (let t = 0; t < 40 && (j === it.i || taken.has(it.lv + ':' + j)); t++) j = Math.floor(Math.random() * n);   /* never an order already in this run */   /* at most two more: the same order soon, then a new order of the same job */
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
   let loadLine = '';
   /* his own load, the wrong places lit */

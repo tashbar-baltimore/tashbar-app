@@ -1,6 +1,6 @@
 # The Sky Bridges: great-game score (GDIR, RULES 16)
 
-# RE-SCORE 2026-12-17 06:25 UTC (GDIR), version 92517f1b: after 2G2's rule-15 upgrade
+# RE-SCORE 2026-12-17 03:42 UTC (GDIR), version 92517f1b: after 2G2's rule-15 upgrade
 
 Played again at 1366 (A2 then Doubles) and 390 (M4), 9 bridges each, one short and one long beam on purpose.
 - **Short beam:** the boy walks out, the beam gives way (the world counts a drop), the net hangs under the gap with its ladder; then a glowing outline of the right length and **one short line**, "Too short! 10 + 10 = 20.", and he types it himself. No card over the world. **Long beam:** red planks stick out past the far edge and it tips. My shots (every 0.6 s) caught the walk-out and the net, not the boy inside it: GDIR will look once more at full speed.
@@ -16,7 +16,7 @@ Next for 2G2, in order: suspense (2), feel (3), story (4, with GAMES-SKY-4's ope
 ---
 
 
-**Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 03:50 UTC. Never built any of this game.
+**Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 03:12 UTC. Never built any of this game.
 **Version played:** `claude/v2-all` at 4724c86d: **before** 2G2's rule-15 upgrade (2G2 took the seat at 03:06 and is building it now). Re-score when it lands.
 **How:** built 2.0, played as a boy at 1366x768 (title, A2 "Count on and back", 9 bridges) and 390x844 (M4 "Times 4", 9 bridges), each with one short beam and one long beam on purpose. Speech caught, sounds and music counted (they play: start jingle, road music, stone, step, crystal, sparkle). The storm run, the fuse and the Great Gap (bridges 10-20) were **read in the code, not played**.
 
