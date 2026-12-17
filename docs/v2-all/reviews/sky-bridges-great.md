@@ -1,5 +1,21 @@
 # The Sky Bridges: great-game score (GDIR, RULES 16)
 
+# RE-SCORE 2026-12-17 06:25 UTC (GDIR), version 92517f1b: after 2G2's rule-15 upgrade
+
+Played again at 1366 (A2 then Doubles) and 390 (M4), 9 bridges each, one short and one long beam on purpose.
+- **Short beam:** the boy walks out, the beam gives way (the world counts a drop), the net hangs under the gap with its ladder; then a glowing outline of the right length and **one short line**, "Too short! 10 + 10 = 20.", and he types it himself. No card over the world. **Long beam:** red planks stick out past the far edge and it tips. My shots (every 0.6 s) caught the walk-out and the net, not the boy inside it: GDIR will look once more at full speed.
+- Phone: the header "NOW YOU: BUILD IT RIG..." is cut off at 390; the line itself fits.
+- Still about 4-6 s from a right bridge to the next fact (change 3 below not done yet); a miss to the next fact is 9-16 s here (software graphics; the fall and climb are in it).
+
+| 1 story | 2 suspense | 3 movement | 4 graphics | 5 feel | 6 mistakes | 7 new | 8 progress | 9 sound | 10 skill |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 3 | 3 | 3 | 3 | **4** | 4 | 4 | 4 | 4 |
+
+Next for 2G2, in order: suspense (2), feel (3), story (4, with GAMES-SKY-4's opening pictures), graphics (5, GAMES-SKY-4), movement (6), from the list below.
+
+---
+
+
 **Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 03:50 UTC. Never built any of this game.
 **Version played:** `claude/v2-all` at 4724c86d: **before** 2G2's rule-15 upgrade (2G2 took the seat at 03:06 and is building it now). Re-score when it lands.
 **How:** built 2.0, played as a boy at 1366x768 (title, A2 "Count on and back", 9 bridges) and 390x844 (M4 "Times 4", 9 bridges), each with one short beam and one long beam on purpose. Speech caught, sounds and music counted (they play: start jingle, road music, stone, step, crystal, sparkle). The storm run, the fuse and the Great Gap (bridges 10-20) were **read in the code, not played**.
