@@ -3,7 +3,7 @@
   "reviewer": "session_01BjtXCTDPUBxtw94zNRwtEq (every PROMPT-V6 section 2 seat taken; built none of The Sky Bridges)",
   "date": "2026-12-17",
   "version": "claude/v2-all at a6519eecd",
-  "how": "Built 2.0 (node v2/build.js), served the built site, and played it as a boy at scale 1. At 1366x768 from fresh storage: the title, the 3-picture story, then the whole first road (C1, 20 bridges, with one short beam on purpose) to the Great Gap, the market and the end card. At 390x844: M4, 7 facts with a short beam (30 for 4 x 8) and a long one (7 for 1 x 4), plus a Check the beam turn, a Who's right? and a Pick. Pictures every 0.3-1 s through each miss. All 15 game-sky pictures in the code reach the built site (each is written in full as /pics/...). Looked at all 12 GAMES-SKY-4 pictures against the picture rules. Two-right test on every Who's right?, Pick and Check the beam turn I met, and on the bank's choices code. No page errors. Feel timing could not be measured: headless draws at 6-15 fps and world.js caps each frame step at 0.05 s, so its clock runs slow (I measured 4-5 s from landing to the next fact; at 60 fps that is about 1.5-2 s).",
+  "how": "Built 2.0 (node v2/build.js), served the built site, and played it as a boy at scale 1. At 1366x768 from fresh storage: the title, the 3-picture story, then the whole first road (C1, 20 bridges, with one short beam on purpose) to the Great Gap, the market and the end card. At 390x844: M4, 7 facts with a short beam (30 for 4 x 8) and a long one (7 for 1 x 4), plus a Check the beam turn, a Who's right? and a Pick. Pictures every 0.3-1 s through each miss. All 15 game-sky pictures in the code reach the built site (each is written in full as /pics/...). Looked at all 12 GAMES-SKY-4 pictures against the picture rules. Two-right test on every Who's right?, Pick and Check the beam turn I met, and on the bank's choices code. No page errors. Feel timing could not be measured: headless draws at 6-15 fps and world.js caps each frame step at 0.05 s, so its clock runs slow (I measured 4-5 s from landing to the next fact; at 60 fps that is about 1.5-2 s). node v2/tests/sky-bridges.js: 10 OK, 0 FAIL.",
   "verdict": "Needs work (no wrong answers; graphics is held at 2 by two code-built buildings; story and suspense still 3, which are 2G2's next steps)",
   "wrong": [],
   "rules": {
@@ -14,7 +14,18 @@
     "15 a mistake is seen": "Pass at 1366 (6 - 3 typed as 1: the beam gives way, the boy drops into the net with a falling plank, stands, climbs back, then one line 'Too short! 6 - 3 = 3.' and the outline). Pass at 390 for the long beam (red planks stick out past the far edge, 'Too long! 1 x 4 = 4.'). The short beam at 390 works too (he walks out, the beam drops, he climbs the far ladder), but see change 3.",
     "17 real pictures": "Needs work: the windmill (world.js 148: a cylinder tower and a cone cap) and the well (world.js 153: cylinders) are built from default 3D shapes in the game's own code. They are not library models and are not in the HANDOFF's Stand-ins table. The house, gate, lanterns, crystal, eagle and peaks are library models (game-house-2 etc.), which is the HOS QUESTION 2G2 already wrote. The crystal count and the hear button are emoji characters (game.js 148 and 353: a gem emoji; 188: a speaker emoji), on the HUD and the end card."
   },
-  "scores": { "1 story": 3, "2 suspense": 3, "3 movement": 4, "4 graphics": 2, "5 feel": 4, "6 mistakes": 4, "7 new": 4, "8 progress": 4, "9 sound": 4, "10 skill": 4 },
+  "scores": {
+    "1 story": 3,
+    "2 suspense": 3,
+    "3 movement": 4,
+    "4 graphics": 2,
+    "5 feel": 4,
+    "6 mistakes": 4,
+    "7 new": 4,
+    "8 progress": 4,
+    "9 sound": 4,
+    "10 skill": 4
+  },
   "score_notes": {
     "1 story": "The opening is now shown, not read: three painted pictures that drift, one spoken line each ('Last night a big storm broke the sky bridges.' / 'The villages are cut off. Our friends are calling us!' / 'Take the cart, bridge builder. Your answer is your beam!'). It is the best opening of any 2.0 game I have seen. It stays 3 until the finale pays it off: at the market the end card covers the scene, and nobody he saved greets him.",
     "2 suspense": "Unchanged by this step: the storm at bridge 10 and 'The Great Gap! Three beams to the market!' Step 4 (a big final level) is 2G2's next step.",

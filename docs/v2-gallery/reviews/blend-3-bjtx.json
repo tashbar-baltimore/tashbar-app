@@ -1,0 +1,20 @@
+{
+  "batch": "BLEND-3",
+  "reviewer": "session_01BjtXCTDPUBxtw94zNRwtEq (built none of BLEND, half.js, mk.py or the games named)",
+  "date": "2026-12-17",
+  "how": "Read 596cc48e8 and 08ae6a1f5 (mk.py, program.json, half.js). Ran the new mk.py rule over program.json: it fires on exactly the 14 lessons named, each a real built page. audit.json: all 14 are audited and meet the rules (324 of 337 overall). Two-right test on every car of Switch Yard D1 (32 cars, not 33) against its 3 tracks, and every item of Sky Bridges V7 (24) and Q7 (24) worked by hand, including each wrong choice (field 6) against its key. Checked that expr7 teaches square roots (it does, 14 places) and eq7 one-step equations. Built 2.0 and opened each blend link as the stage does (?skill=...&from=lesson): GRAM.L02.25 lands on D1 'Describing Words 1' at 1366 and 390; MATH.ALG.L07.04 on V7 at 1366; MATH.ALG.L07.06 on Q7 at 390; 0 page errors. node v2/tests/half.js: 8 OK, 0 FAIL.",
+  "verdict": "Pass",
+  "wrong": [],
+  "checks": {
+    "a mk.py": "Pass. A built row with an empty lesson takes its plan page as its lesson only when the page exists and the status starts with 'built'. No plan document is caught.",
+    "b Level 3 'none yet'": "Pass. It follows the app's own way (about 20 Level 1-2 rows already say 'none yet: ...' and end on Finish); no game practises clocks, shapes, perimeter, units or money.",
+    "c D1, V7, Q7": "Pass. D1: every car has one track (Noun / Action word / Describing word); no -ing words or words that could be two things. g2-26 also teaches how-many words, which D1 leaves out. That is honest in the `does` line, and finding describing words is the core of the lesson. V7: every answer right, and no wrong choice equals its key (2k-1 vs k^2-1 only meets at k = 0 or 2, never used). Q7: every answer right; each wrong choice differs from its key.",
+    "d half.js g7/g8": "Pass (listed in the test output).",
+    "e frac7, prop8, scale8, pct8": "Pass: 'Coming soon' with the stars, as the stage does for a level still to come."
+  },
+  "notes": [
+    "Small: at 390, Q7's question 'x ÷ 5 = 7, so x =' pushes the answer slot onto a second line. It is still clear, but a shorter frame ('x ÷ 5 = 7. x = ?') would keep it on one line. This is 2G2's file.",
+    "For 3G, not this batch: The Switch Yard's line card says 'red tells more about ball.' The sentence starts with a small letter (rule 14). Start it 'The word red tells more about ball.'",
+    "The row says D1 has 33 cars; it has 32."
+  ]
+}
