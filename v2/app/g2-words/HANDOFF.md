@@ -1,0 +1,27 @@
+# HANDOFF: seat 1L, Level 2 spelling (v2/app/g2-words)
+
+Session session_019CjfB6DGCuJjAeUUC4VjGr, 2026-12-17 (PROMPT-V6 seat 5).
+
+## Done
+- Units 1-15 built, reviewed and passing (before this session).
+- Units 16-20 built 2026-12-17 (batch WS-G2-B): ws16 silent letters, ws17 er/ir/ur/or, ws18 or/ore/oar/ar, ws19 eer/ear/ere, ws20 are/air/ear/ere. `decodable.py`: 0 READS in each. Done at 1366 and 390 with misses, 0 fails. Audit: only "independent review: none yet". Review asked in LANES (WS-G2-B).
+- Picture order for the opening scenes of Units 16-30 written: `docs/art-orders/WS-KIT-2.md` (NOT SENT: this mailbox has no thread with the image account; the next session with the address sends it).
+
+## Decided (and why)
+- Units are written as JSON through a scratch Python script (same shape as ws15.js) so `decodable.py` can read them.
+- Every sort hides the deciding part (`blank`), so it is not done by looks (MISTAKES 7c); the boy taps the speaker.
+- Every new unit has `who.c` (a third speller: RULES 12, MISTAKES 63).
+- Sound-alike words (deer/dear, pair/pear, fare, there/where) carry a `cue` on their cards (MISTAKES 3b).
+- Heart words from her book that follow the rules are left out (eat, found, house, inside, knew: MISTAKES 2). "skirt" became "shirt" (Unit 17).
+- When a tap ask could catch another pile's word by its letters (store has o-r, roar has a-r), the group has a `tapSay` that names it exactly (MISTAKES 62).
+- Until WS-KIT-2 arrives, the openings use the kit backgrounds (`ws-bg-*`).
+
+## Next (exact)
+1. While WS-G2-B waits for review (review gate): add `who.c` (a third, non-word misspelling) to ws1-ws15 so their Who's right? shows 3 spellers (MISTAKES 63); test G2ONLY ws1-ws15 at both sizes; ask a re-review line.
+2. When WS-G2-B comes back: fix every point, then Units 21-25 (ou/ow, oy/oi, variant vowels, aw/au/al, short ea/ou/y), same way.
+3. Snowline levels WS16+ are seat 1G's (`node v2/app/games/snowline/mk-ws.js`); until then the game half says Coming soon.
+
+## How to check
+- `python3 docs/v2-all/program/decodable.py` (0 READS for each unit).
+- `G2ONLY=g2-words/ws16,... node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js` (FAILS 0).
+- Audit: `STDAUDIT=<file> STDAUDIT_FAST=1 G2ONLY=... node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`, then `python3 docs/v2-all/program/audit.py <file>`, then `python3 docs/v2-all/program/mk.py`; the count of lessons meeting every rule must not go down.

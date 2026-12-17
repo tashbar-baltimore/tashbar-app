@@ -1,0 +1,148 @@
+{
+ "batch": "GRAM-G4-F-FIX (grammar g4-26 .. g4-30, re-review)",
+ "reviewer": "independent (built none of Level 4 grammar, did not first-review it): session_01BjE2DcciZxfKEVDuXGmmGw, seat REV4",
+ "date": "2026-12-17",
+ "kind": "lesson re-review",
+ "supersedes": [
+  "grammar-g4-f-fix4.json"
+ ],
+ "how": "Read every point of grammar-g4-f-fix4.json against the lesson data, then ran the two-right test (PROMPT-V6 section 4 step 2) on every item of all five lessons: put each wrong choice into each pick, tap, Who's right? and build and asked whether a careful grown-up would also call it right; sorts against every bin; teach marks against the token list. Played all five at 1366x768 and 390x844 with misses: 10 OK, 0 fails; looked at the hook, practice and big-moment screens.",
+ "verdict": "g4-26, g4-27, g4-28, g4-29 Pass (all 4s). g4-30 Needs work for one second right answer (quieter, 2 items).",
+ "lessons": {
+  "grammar/g4-26": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "yes",
+   "wrong_answers": [],
+   "answers_checked": true,
+   "missing": [],
+   "change": [
+    "FIX4 point 1 done: every order pick and Who's right? third choice is now a second real-sounding wrong order (a red small box, big two maps, an old tiny key, a young kind friend); two-right test on all 12 order picks, 3 Who's right?, 4 taps and 9 builds: one right order each."
+   ]
+  },
+  "grammar/g4-27": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "yes",
+   "wrong_answers": [],
+   "answers_checked": true,
+   "missing": [],
+   "change": [
+    "The four wrong answers are fixed: every 'Which one is spelled right?' (biger/bigger/bigest, nicest/niceest/nicst, happyer/happyest/happier, thinest/thinnest/thinnist, hotest/hottest/hottist, funnyest/funniest/funnyist, wideer/wider/widr) has one right spelling and two misspellings (MISTAKES 69).",
+    "Teach 3 marks checked against the token list (Big , bigger . Nice , nicer . Happy , happier .): [0,2] [4,6] [8,10] right."
+   ]
+  },
+  "grammar/g4-28": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "yes",
+   "wrong_answers": [],
+   "answers_checked": true,
+   "missing": [],
+   "change": [
+    "Small: the lesson says 'Careful is long' but never says what long means, and Lesson 27 just taught happier and heavier (two beats, -er). One line in teach 1 would help: 'Most words with 3 beats, or that end in -ful or -ous, use more.' No item breaks today."
+   ]
+  },
+  "grammar/g4-29": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "yes",
+   "wrong_answers": [],
+   "answers_checked": true,
+   "missing": [],
+   "change": [
+    "FIX4 point done: 'The dust was worse than it was last week.' in the notes, the tap and the build."
+   ]
+  },
+  "grammar/g4-30": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "ready": "no",
+   "answers_checked": true,
+   "missing": [],
+   "wrong_answers": [
+    "A second right answer (two-right test, MISTAKES 61 kind): Level 1 'Shh! Please read ___.' and the check 'The baby is sleeping. Walk ___.' offer quiet / quietly / quieter, right = quietly. 'Please read quieter.' and 'Walk quieter.' are how people really talk (quieter is also the -er adverb), so a careful grown-up can call it right, and the boy who taps it is marked wrong."
+   ],
+   "change": [
+    "Fix the two: make the third choice a word that can never fit after the verb, e.g. quiet / quietly / quietness (and 'How to read: quietly.' stays). 'Read quiet' stays wrong: the header already leaves out flat adverbs.",
+    "FIX4 points done: Mixed 3 'a small old box' / 'an old small box' / 'a small box old'; Level 2 'Yesterday we searched upstairs.'",
+    "Maker (gr-unit.js, every big moment with a tap): the notes panel and the tap box show the same four sentences one above the other (seen at 390: the notes fill the screen twice). Rule 14, 'no line that repeats another': show the notes once, as the tap box under the label."
+   ]
+  }
+ }
+}
