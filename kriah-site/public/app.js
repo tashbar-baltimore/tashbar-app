@@ -714,12 +714,12 @@ function homeGame(){ const T=Game.treasure(K), streak=Game.dayStreak(K.S, today(
    <button class="plain snd" data-go="sound">${Game.Sound.muted?'Sound: off':'Sound: on'}</button></div>`; }
 /* after a checkup: if he already reads whole lands solidly, the grown-up may start him further along the course (never automatic) */
 let lastWasCheck = false;
-const LAND_NEEDS = [['ear'], ['let','nek','beat','two','closed','quiet','yud','vav'], null, null, null, null, ['sheva','sheva2','long'], ['chataf','dagesh','endpasach','katan'], ['siddur','phrase','line']];
+const LAND_NEEDS = [['let'], ['let'], ['let'], ['nek'], ['nek'], ['nek'], ['sheva','sheva2','long'], ['chataf','dagesh','endpasach','katan'], ['siddur','phrase','line']];   // by land of the course (2026-12-17 order); the checkup reads every letter and every nekudah, but only samples the rules, so the letter lands need 'let' and the nekudos lands 'nek'
 function skipTarget(){ const C=window.KriahCourse; if(!C) return null; const cur=C.SEQ[C.at(K.S)].u; let u=0;
   // a step is strong when it is done, or when he read at least 4 of its items and every one he read was right the last time (the checkup itself counts)
   const strong = st => { if(K.stepDone(st)) return true; const xs = K.BANK.filter(i=>i.step===st), seen = xs.filter(i=>K.S.items[i.id]&&K.S.items[i.id].h.length);
     return seen.length >= Math.min(4, xs.length) && seen.length >= xs.length*.6 && seen.every(i=>{ const h=K.S.items[i.id].h; return h[h.length-1].ok; }); };
-  while(u<8){ const need = (LAND_NEEDS[u] || LAND_NEEDS[1]).filter(st=>K.BANK.some(i=>i.step===st)); if(!need.length || !need.every(strong)) break; u++; }
+  while(u<8){ const need = (LAND_NEEDS[u] || LAND_NEEDS[0]).filter(st=>K.BANK.some(i=>i.step===st)); if(!need.length || !need.every(strong)) break; u++; }
   if(u<=cur) return null; const i = C.SEQ.findIndex(x=>x.u===u); return i<0 ? null : {i, land:C.LANDS[u].name}; }
 function skipOffer(){ if(!lastWasCheck) return ''; lastWasCheck = false; const t = skipTarget(); if(!t) return '';
   setTimeout(() => { const b = document.getElementById('skipgo'); if(b) b.onclick = () => { const C=window.KriahCourse; K.S.course = K.S.course || {}; K.S.course.at = t.i; save(true);
@@ -784,7 +784,7 @@ function room(r){
     body=`<p>The road to the Siddur. Every land you finish lights up.</p><ol class="road">${C.LANDS.map((l,u)=>{ const xs=C.SEQ.map((x,i)=>[x,i]).filter(([x])=>x.u===u), first=xs[0][1], last=xs[xs.length-1][1], d=at>last, now=!d&&at>=first;
       return `<li class="${d?'done':now?'now':''}"><span>${d?'&#10004;':now?'&#9654;':''}</span>${esc(l.name)}${now?` <small>(${at-first} of ${xs.length})</small>`:''}</li>`; }).join('')}</ol>`; }
   else if(r.id==='light'){ const C=window.KriahCourse, at=(window.KriahCourse?KriahCourse.at(K.S):0)||0;   // the course's rule lessons (not a letter, not a gate)
-    const xs=C.SEQ.map((x,i)=>[x,i]).filter(([x,i])=>x.u>0&&x.u<8&&!/^Meet |gate$|door$|^The (Tower top|Hall of Secrets)$|^Across/.test(x.t));
+    const xs=C.SEQ.map((x,i)=>[x,i]).filter(([x])=>x.n&&x.n.some(t=>C.RULES[t]));   // the rule lessons, by what they teach (not by title)
     body=`<p>The reading rules. Each one you know is a gold seal.</p><div class="seals">${xs.map(([x,i])=>`<div class="seal ${at>i?'on':''}"><i>&#10022;</i><small>${esc(x.t)}</small></div>`).join('')}</div>`; }
   else if(r.id==='summit'){ body=`<div class="bigcrown">&#9819;</div><h3>${name()}, Prince of the Kingdom</h3><p>You read the Siddur smoothly. The whole kingdom is proud of you!</p>`; }
   app.innerHTML=`<section class="roomview"><div class="roombg ${r.one?'one':''}">${bg}</div><div class="roomcard"><h2>${esc(r.name)}</h2>${body}

@@ -226,7 +226,8 @@ function made(K, seed, want){   // a pool of made-up beats and short made-up wor
     if(shape<.4) add({show:b.show, say:b.say, kind:'beat'});
     else if(shape<.75 && K.has('closed')){ const d=pick(ends); if(!d) continue; const fin = SOF[d] && K.has(SOF[d]) ? SOF[d] : (SOF[d] ? null : d); if(!fin) continue;
       add({show:b.show+fin, say:V[c]+(v==='shuruk'?'oo':v==='cholamvav'?'o':NEK[v][3])+V[d], kind:'made'}); }
-    else { const c2=pick(lets), v2=pick(vows); if(!c2||!v2) continue; const b2=beatOf(c2==='ו'&&(v2==='shuruk'||v2==='cholamvav')?'ל':c2, v2); add({show:b.show+b2.show, say:b.say+'-'+b2.say, kind:'made'}); }
+    else { const c2=pick(lets), v2=pick(vows); if(!c2||!v2) continue; const b2=beatOf(c2==='ו'&&(v2==='shuruk'||v2==='cholamvav')?'ל':c2, v2); if(b2.show===b.show || ('אע'.includes(c) && 'אע'.includes(c2))) continue;   // never the same beat twice (בָבָ) or two silent letters side by side (אָאָ): no real word looks like that
+      add({show:b.show+b2.show, say:b.say+'-'+b2.say, kind:'made'}); }
   }
   return out;
 }
@@ -289,12 +290,20 @@ function lesson(i, S, day){
   out.wedo = uniq(easy.slice(0,2).concat(hard.slice(0,1), realNew.slice(0,1), easy.slice(2,4))).slice(0,4);
   out.youdo = uniq(easy.slice(4,7).concat(hard.slice(1,4), oldPool.slice(0,2), realNew.slice(1,3))).slice(0,9);
   out.words = realNew.slice(0,4).concat(shuffle(real.filter(w=>!realNew.includes(w)),R)).slice(0,4);
-  out.check = uniq(shuffle(easy.slice(7,9).concat(hard.slice(4,6), realNew.slice(3,4)), R).concat(newPool.slice(9,12))).slice(0,5);
+  // a letter lesson: he also names the letter (as in cheder), and one letter he knows, a look-alike first; these answers reach the gap finder
+  const newLets = s.n.filter(x=>NAME[x]), nm = c => ({show:c, say:NAME[c], kind:'name'});
+  const others = uniq(newLets.map(c=>LOOK[c]).filter(x=>x&&K0.has(x)).map(nm).concat(shuffle([...K0].filter(x=>NAME[x]), R).map(nm)));
+  if(newLets.length) out.youdo = uniq(out.youdo.slice(0,7).concat(newLets.map(nm), others.slice(0,1)));
+  // the check: what he did not just read in this lesson, when there is enough (a check of the same items shows memory, not reading)
+  const ys = new Set(out.youdo.map(x=>x.show)), fresh = xs => xs.filter(x=>x && !ys.has(x.show)), names = newLets.length ? newLets.map(nm).concat(others.slice(1,2)).slice(0,2) : [];
+  out.check = uniq(fresh(shuffle(easy.slice(7,9).concat(hard.slice(4,6), realNew.slice(3,4)), R).concat(newPool.slice(9), realNew))).slice(0, 5-names.length).concat(names);
   if(out.check.length<4) out.check = uniq(out.check.concat(shuffle(newPool.concat(realNew),R))).slice(0,5);
   const fill = (xs, n, from) => { const f=from.filter(Boolean); let k=0; while(xs.length<n && f.length && k<40){ xs.push(f[k%f.length]); k++; } return xs; };
   fill(out.wedo, 3, newPool.concat(realNew)); fill(out.youdo, 6, shuffle(newPool.concat(realNew, oldPool),R)); fill(out.check, 4, shuffle(newPool.concat(realNew),R));
   return out;
 }
+/* the look-alike each letter is most often mixed up with (named in the letter's own lesson, once he knows both) */
+const LOOK = {'בּ':'כּ','כּ':'בּ','ב':'כ','כ':'ב','ד':'ר','ר':'ד','ה':'ח','ח':'ה','ו':'ז','ז':'ו','ג':'נ','נ':'ג','ט':'מ','מ':'ט','ס':'ם','ם':'ס','ע':'צ','צ':'ע','ך':'ן','ן':'ך','ף':'ך','ץ':'ן','שׁ':'שׂ','שׂ':'שׁ','תּ':'ת','ת':'תּ','פּ':'פ','פ':'פּ','ק':'ה','י':'ו','ל':'ך','א':'ע'};
 const uniq = xs => { const s=new Set(); return xs.filter(x=>x && !s.has(x.show) && s.add(x.show)); };
 const wordOf = w => WORDS.find(x=>x.show===w);
 const firstOfUnit = u => SEQ.findIndex(s=>s.u===u);

@@ -349,3 +349,19 @@ FIXED 2026-12-17 (HoS: "Why is the kk so glitches and spasm and freezing"), meas
 NEXT (FRONT seat), academics first: when KRIAH-WORDS-1 arrives, bring it in (check, art/, catalog) and look at lessons with
 real words; the grown-ups' report and the Map Room follow the course (which land, which lesson, what he slips on). The world
 (crowd sound, Warm-up Garden in 3D) comes after the reading work.
+
+## AUDIT 2026-12-17 (HoS: "check for all such mistakes or other mistakes")
+Fixed (FRONT branch, preview updated):
+- Made-up beats no longer pair the same beat twice (אָאָ, בָּבָּ) or אָ with עָ (they sound alike).
+- Letter lessons now also read the letter's name, and a look-alike letter beside the new one (LOOK map in `course.js`: בּ/כּ, ד/ר, ה/ח, ו/ז, ג/נ, ט/מ, ס/ם, ע/צ, ך/ן ...), so the first lessons are no longer the same 3 beats over and over.
+- The check now prefers items he did not just read in the you-do.
+- The "start him further along" offer after a checkup follows the new order: the letter lands need every letter right, the nekudos lands every nekudah (`LAND_NEEDS` in `app.js`); it used to point at the old order.
+- The Hall of Light lists only lessons that teach a rule (it used to take a fixed slice of the old order).
+- Warm-up Garden guide line says what the garden is ("Warm up your eyes and ears!").
+Not fixed here (they are THE ONE SYSTEM build, `docs/kriah/PROMPT.md` on `claude/kriyah-board`, seats SPINE / ITEMS / PROOF):
+- Two systems side by side (old checkup, gap finder, Today's practice, race, step ranks vs. the course); gaps do not drive the next lesson.
+- Placement is coarse: only "skip the letters" or "skip the nekudos".
+- Made-up words still come from a random maker, and can start with a soft ב כ פ ת or undotted ג ד (rebbe question).
+- Lesson 1 is still thin (אָ בָּ בָּאָ and names).
+Waiting: KRIAH-WORDS-1 pictures (word pictures 404 until then, the card simply has no picture), the guard re-send, the HoS look at the preview, the rebbe items (letter order, bare ך, Mah Tovu dagesh, soft BGDKPT at the start of a made-up word).
+NEXT (FRONT): bring in KRIAH-WORDS-1 when it arrives; hand `course.js` and `quest.js` to SPINE when a session takes it.
