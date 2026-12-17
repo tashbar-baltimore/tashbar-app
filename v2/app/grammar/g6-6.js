@@ -38,7 +38,7 @@ GRU({
   hookb: P(JOB, 'Ezra sold Yisroel a <b>coat</b>.', OBJ3, 0, 'Sold what? A <b>coat</b>: the direct object.', { pay: 'Direct object!' }),
   warm: [
     P('Which word is the simple subject?', '<b>The boys at the sale folded coats.</b>', ['boys', 'sale', 'coats'], 0, 'Who folded? The <b>boys</b>.'),
-    P('Which one is right?', '', ['Our treasurer, Yehuda, counted the money.', 'Our treasurer Yehuda, counted the money.', 'Our treasurer, Yehuda counted the money.'], 0, 'The appositive <b>Yehuda</b> gets a comma on both sides.')
+    P('Which word is the simple predicate?', '<b>Yisroel wrapped the warm gloves.</b>', ['Yisroel', 'wrapped', 'gloves'], 1, 'What did Yisroel do? He <b>wrapped</b>: the verb is the simple predicate.')
   ],
   teach: [
     { label: 'direct object', title: 'The direct <em>object</em>', text: 'Ezra sold a warm coat.',

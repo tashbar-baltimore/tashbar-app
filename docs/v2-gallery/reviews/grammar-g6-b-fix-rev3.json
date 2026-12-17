@@ -1,0 +1,43 @@
+{
+ "batch": "GRAM-G6-B-FIX",
+ "reviewer": "REV3 (session_011PPoh5VgKPRztGd3BkrBgd); built none of the grammar",
+ "date": "2026-12-17",
+ "kind": "re-review",
+ "supersedes": [
+  "grammar-g6-b-3l2.json"
+ ],
+ "how": "Read every point of grammar-g6-b-3l2.json against the new source (tiles and alt from g6-7.js); two-right test on the changed items (big steps 1-4 with their decoys, the oops fix, both Who's right?); g6-6 warm-up 2, g6-8 Avrumi's reason, g6-9 builds; played G2ONLY=grammar/g6-6..g6-9 at 1366 and 390 with misses (8 ok, 0 fail); STDAUDIT run.",
+ "lessons": {
+  "grammar/g6-7": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Big steps 2-4 now give the meaning ('Carried what? Things to sit on.'); each decoy is ruled out by it (tables are not to sit on, fathers did not sing, old is not 'never sang before', and 'a old' is not English). Step 5 takes boys or choir (alt). The oops fix has a decoy (rung).",
+    "Who's right? reasons are believable slips: 'All night comes right after fell.', 'Newsletter tells where he read.'",
+    "Pictures 3 as before (concert photos, no change asked).",
+    "Seen: at fast test speed the '20 in a row! +$1.00' banner (1.6 s) sits over the meaning line; a boy reads after it has gone. Not this lesson."
+   ]
+  }
+ },
+ "also_checked": "g6-6 warm-up 2 asks the simple predicate (Lesson 1); g6-8 Avrumi 'Feel is on the list of linking verbs.' is a believable wrong reason (felt the coat is an action); g6-9 builds names Lesson 8. All right.",
+ "result": "Pass: every point fixed, 0 wrong answers, no score below 3.",
+ "top3_for_builder": [
+  "None required.",
+  "Optional: a concert picture with chairs being carried would lift pictures to 4."
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "batch": "GRAM-G3-P",
+ "reviewer": "REV3 (session_011PPoh5VgKPRztGd3BkrBgd); built none of the grammar",
+ "date": "2026-12-17",
+ "kind": "two-right test on every item (dump of hook, warm, we, ladder, big, oops, mixed, check; build tiles and alts read from the source and from pv.js wbuild: a build is right only if it equals n or an alt), played G2ONLY=grammar/g3-51..g3-55 at 1366 and 390 with misses (10 ok, 0 fail), STDAUDIT run",
+ "how": "Every blank tried with each pronoun choice against its note; every find-all and 'Tap the 4 wrong pronouns' counted; every sort card placed; every build tried with the tiles it shows, looking for a second right sentence.",
+ "lessons": {
+  "grammar/g3-51": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "L32 (practice): 'Rabbi Gold held the basket.' Use a pronoun. Tiles: Rabbi, Gold, held, it, he. 'He held it.' can be built from them, is right English and uses pronouns, and is marked wrong (only 'Rabbi Gold held it.' is accepted). Nothing in the sentence is bold, so he cannot tell which noun to change.",
+    "L34 (practice): 'Abba thanked Dov.' Tiles: Abba, thanked, him, he. 'He thanked him.' is built from them and marked wrong.",
+    "check7: 'Abba helped Shmuli.' Tiles: Abba, helped, him, he. 'He helped him.' is built from them and marked wrong."
+   ],
+   "notes": [
+    "Fix as g3-54 and g3-55 already do: bold the noun to change in show (Rabbi Gold held <b>the basket</b>.) and use a decoy that cannot make a second right sentence ('them', not 'he'). The same unbolded show is on L30, L31, L33, L35 and check2 (their tiles allow only one sentence, but bold them too so every build asks the same way).",
+    "Every pick, find-all and sort is right; the Who's right? reasons are true."
+   ]
+  },
+  "grammar/g3-52": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every blank has one pronoun that matches its noun; builds bold the wrong pronoun and their decoys cannot make a second sentence. Big step: the 4 wrong are He, They, i, them; his and him are right."
+   ]
+  },
+  "grammar/g3-53": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Sort puts you in 'one or more'. L33 'Shmuli and Eli asked Abba. ___ told them.' He only (Abba answers).",
+    "Small (words): the cupcake note opens 'Eli wrote about the cupcakes. Shmuli was with him the whole time.' then 'Make I plural': plainer: 'Shmuli was there too. Change I to we.'"
+   ]
+  },
+  "grammar/g3-54": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every build bolds the doer. The 4 wrong: me, Him, Them, Us. 'Eli and I' vs 'me and Eli' kept out of the choices as the header says."
+   ]
+  },
+  "grammar/g3-55": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "it is in the taught object list, so check10 (them, it) is fair. The 4 wrong: I, we, they, he; me is right."
+   ]
+  }
+ },
+ "result": "g3-52, g3-53, g3-54, g3-55 Pass (all 4s). g3-51 Needs work: 3 builds where a second right sentence is marked wrong (L32, L34, check7). Maker change (What went wrong? shuffle; Dov, Shaul, Moshe, Yossi in NAMES) seen working in play.",
+ "top3_for_builder": [
+  "g3-51 L32, L34, check7: bold the noun to change and swap the 'he' decoy for one that cannot build a second right sentence (or add the alt).",
+  "g3-51: bold the noun in every 'Use a pronoun' show (L30-L35, check2, check7), as g3-54 and g3-55 do.",
+  "g3-53 cupcake note: 'Shmuli was there too. Change I to we.'"
+ ]
+}

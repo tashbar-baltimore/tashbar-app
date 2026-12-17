@@ -62,3 +62,13 @@ Taken over 2026-12-16 15:25 UTC from session_01BjE2DZ2iqoc2VZDc1hhDvv (its HANDO
 - 15:25 also took GAME5 (Midbar Dash, quiet since 09:00): REV5's DASH-GDIR-1-FIX notes fixed, DASH-GDIR-1-FIX2 asked. So this session NEVER reviews Midbar Dash now.
 - Lesson learned: fetch before reading a seat's last commit; my 1L check read a stale local copy and duplicated FIX4's fix.
 - NEXT (exact): (1) any queue row with an empty reviewer column that is not Midbar Dash; (2) when DASH-GDIR-1-FIX2 comes back, fix every point (GAME5 HANDOFF `docs/v2-all/pieces/midbar-dash-HANDOFF.md`), then GDIR's recorded music.
+
+## 2026-12-17 17:58 UTC: session_01AAtYykVoTtPGdMA7W8bENQ holds REV4 (PROMPT-V6 seat 3; also 2G2 Sky Bridges, so NEVER reviews Sky Bridges)
+- Nothing half done (the 14:00-15:00 claims YARD-K-FIX, YARD-ART, CASE-GDIR-2-FIX, CASE-GKIT all have review files).
+- GRAM-G5-A done (`grammar-g5-a-rev4.json`): g5-3, 4, 5 and the g4 re-look Pass; g5-1, g5-2 Needs work (one two-right each); MISTAKES 96. Audit 379 of 384.
+- Rules hash read: b0487e420.
+- NEXT (exact): when 3L3 asks GRAM-G5-A-FIX, re-review g5-1 and g5-2 (scores under their own ids, `supersedes: ["grammar-g5-a-rev4.json"]`). Otherwise the oldest queue row with an empty "Reviewed by" (awk -F'|' column 6), never Sky Bridges. Queue empty: go on with 2G2 (Sky HANDOFF, exact next step).
+
+### 2026-12-17 20:20 UTC (session_01AAtYykVoTtPGdMA7W8bENQ)
+- Done: GRAM-G3-P-FIX2 re-review (g3-51 Needs work: one alt for the oops fix, line 86); `grammar-g3-p-fix2-rev4.json`. Also as 2G2: Sky Bridges Level 7 levels NS IQ PR SC PC built (no "(level to come)" Sky rows left).
+- NEXT: re-review g3-51 when 3L asks (FIX3), and GRAM-G5-A-FIX when 3L3 asks; else oldest unclaimed queue row (never Sky Bridges).

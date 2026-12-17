@@ -262,6 +262,65 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     { id: 'RB', ch: 'c9', op: 'ex', skill: 'MATH.NUM.L08.03', name: 'Below zero: times and divide', items: EX7.RB },
     { id: 'S8', ch: 'c9', op: 'ex', skill: 'MATH.ALG.L08.03', name: 'Simplify', items: EX7.S8 },
     { id: 'E8', ch: 'c9', op: 'ex', skill: 'MATH.ALG.L08.04', name: 'Two-step equations', items: EX7.E8 });
+  /* The last five Level 7 rows (2026-12-17, seat 2G2): rational stories, equations with x on both sides and inequalities, ratios and
+     proportions, scale drawings, percent. Traditional methods (RULES 18): undo on both sides, unit rate, times the same number, percent as
+     a decimal. Every answer is worked from the card's own numbers and is a whole number above 0; the last field is the common slip. */
+  EX7.NS = function () { var o = [];
+    [[4, 9], [6, 5], [3, 12], [8, 7], [5, 10], [2, 15]].forEach(function (x) { var a = x[0], b = x[1], r = a + b;
+      o.push([r, 0, 'Night: ' + neg(a) + '\u00b0. Noon: ' + b + '\u00b0. It went up {in}\u00b0.', 'At night it was negative ' + a + ' degrees. At noon it was ' + b + '. How many degrees did it go up?', b + ' ' + M + ' (' + neg(a) + ') = ' + b + ' + ' + a + ' = ' + r + '.', Math.abs(b - a)]); });
+    [[18, 7], [12, 5], [20, 9], [15, 6], [30, 12], [9, 4]].forEach(function (x) { var a = x[0], b = x[1], r = a - b;
+      o.push([r, 0, 'A diver at ' + neg(a) + ' m comes up ' + b + ' m. Now ' + M + '{in} m.', 'A diver is ' + a + ' meters below the sea. He comes up ' + b + ' meters. How far below is he now?', neg(a) + ' + ' + b + ' = ' + neg(r) + '. He is ' + r + ' m below.', a + b]); });
+    [[3, 11], [2, 9], [5, 12], [1, 8], [4, 10], [6, 13]].forEach(function (x) { var a = x[0], b = x[1], r = b - a;
+      o.push([r, 0, 'Sunday: ' + neg(a) + '\u00b0. Monday: ' + neg(b) + '\u00b0. Monday is {in}\u00b0 colder.', 'Sunday was negative ' + a + ' degrees. Monday was negative ' + b + '. How much colder was Monday?', neg(a) + ' ' + M + ' (' + neg(b) + ') = ' + neg(a) + ' + ' + b + ' = ' + r + '.', a + b]); });
+    [[5, 3, 4], [2, 4, 3], [6, 2, 5], [1, 3, 3], [4, 5, 2], [3, 2, 6]].forEach(function (x) { var t = x[0], d = x[1], h = x[2], r = d * h - t;
+      o.push([r, 0, 'It is ' + t + '\u00b0. It drops ' + d + '\u00b0 an hour for ' + h + ' hours. Now ' + M + '{in}\u00b0.', 'It is ' + t + ' degrees. It drops ' + d + ' degrees an hour for ' + h + ' hours. How far below zero is it now?', d + ' \u00d7 ' + h + ' = ' + d * h + '. ' + t + ' ' + M + ' ' + d * h + ' = ' + neg(r) + '.', d * h]); });
+    return o; };
+  EX7.IQ = function () { var o = [];
+    [[4, 5, 2, 3], [6, 4, 1, 2], [3, 7, 3, 5], [5, 6, 4, 1], [2, 9, 5, 6], [7, 3, 1, 4]].forEach(function (x) { var r = x[0], a = x[1], c = x[2], b = x[3], d = (a - c) * r + b;
+      o.push([r, 0, a + 'x + ' + b + ' = ' + c + 'x + ' + d + ', so x = {in}', a + ' x plus ' + b + ' equals ' + c + ' x plus ' + d + '. What is x?', 'Take ' + c + 'x from both sides: ' + (a - c) + 'x + ' + b + ' = ' + d + '. Take ' + b + ': ' + (a - c) + 'x = ' + (d - b) + '. Divide by ' + (a - c) + ': x = ' + r + '.', d - b]); });
+    [[5, 4, 1, 3], [6, 3, 1, 2], [4, 5, 2, 1], [8, 2, 1, 3], [3, 6, 2, 4], [7, 4, 2, 5]].forEach(function (x) { var r = x[0], a = x[1], c = x[2], b = x[3], d = (a - c) * r - b;
+      o.push([r, 0, a + 'x ' + M + ' ' + b + ' = ' + c + 'x + ' + d + ', so x = {in}', a + ' x minus ' + b + ' equals ' + c + ' x plus ' + d + '. What is x?', 'Take ' + c + 'x from both sides: ' + (a - c) + 'x ' + M + ' ' + b + ' = ' + d + '. Add ' + b + ': ' + (a - c) + 'x = ' + (d + b) + '. Divide by ' + (a - c) + ': x = ' + r + '.', d + b]); });
+    [[4, 10], [3, 12], [5, 9], [2, 15], [6, 11], [7, 20]].forEach(function (x) { var b = x[0], c = x[1], r = c - b + 1;
+      o.push([r, 0, 'x + ' + b + ' > ' + c + '. The smallest whole x is {in}', 'x plus ' + b + ' is more than ' + c + '. What is the smallest whole number x can be?', 'Take ' + b + ' from both sides: x > ' + (c - b) + '. The next whole number is ' + r + '.', c - b]); });
+    [[3, 21], [4, 32], [5, 30], [2, 18], [6, 42], [7, 35]].forEach(function (x) { var a = x[0], c = x[1], r = c / a - 1;
+      o.push([r, 0, a + 'x < ' + c + '. The biggest whole x is {in}', a + ' x is less than ' + c + '. What is the biggest whole number x can be?', 'Divide both sides by ' + a + ': x < ' + c / a + '. The biggest whole number below ' + c / a + ' is ' + r + '.', c / a]); });
+    return o; };
+  var BUY = ['challos', 'siddurim', 'candles', 'apples', 'notebooks', 'sefarim'];
+  EX7.PR = function () { var o = [];
+    [[6, 18], [4, 28], [5, 35], [8, 24], [3, 27], [9, 36]].forEach(function (x, i) { var n = x[0], c = x[1], r = c / n, t = BUY[i];
+      o.push([r, 0, n + ' ' + t + ' cost $' + c + '. One costs ${in}', n + ' ' + t + ' cost ' + c + ' dollars. How much does one cost?', 'The unit rate: ' + c + ' \u00f7 ' + n + ' = ' + r + '.', c - n]); });
+    [[3, 5, 12], [2, 7, 8], [4, 9, 12], [5, 6, 20], [3, 8, 15], [6, 7, 18]].forEach(function (x) { var a = x[0], b = x[1], c = x[2], k = c / a, r = b * k;
+      o.push([r, 0, a + ' : ' + b + ' = ' + c + ' : {in}', a + ' is to ' + b + ' as ' + c + ' is to what?', a + ' \u00d7 ' + k + ' = ' + c + ', so ' + b + ' \u00d7 ' + k + ' = ' + r + '.', b + c - a]); });
+    [[2, 3, 12], [3, 4, 16], [5, 2, 8], [4, 5, 15], [2, 7, 21], [3, 5, 20]].forEach(function (x) { var f = x[0], n = x[1], m = x[2], k = m / n, r = f * k;
+      o.push([r, 0, f + ' cups of flour make ' + n + ' challos. For ' + m + ' challos: {in} cups', f + ' cups of flour make ' + n + ' challos. How many cups for ' + m + ' challos?', m + ' \u00f7 ' + n + ' = ' + k + ' times as many. ' + f + ' \u00d7 ' + k + ' = ' + r + '.', f + m - n]); });
+    [[4, 12, 7], [5, 10, 9], [3, 15, 6], [2, 14, 5], [6, 24, 4], [8, 40, 3]].forEach(function (x) { var a = x[0], y = x[1], b = x[2], k = y / a, r = k * b;
+      o.push([r, 0, 'y = kx. x = ' + a + ' gives y = ' + y + '. x = ' + b + ' gives y = {in}', 'y equals k times x. When x is ' + a + ', y is ' + y + '. When x is ' + b + ', what is y?', 'k = ' + y + ' \u00f7 ' + a + ' = ' + k + '. y = ' + k + ' \u00d7 ' + b + ' = ' + r + '.', y + b - a]); });
+    return o; };
+  EX7.SC = function () { var o = [];
+    [[5, 4], [3, 7], [10, 6], [4, 9], [6, 5], [8, 3]].forEach(function (x) { var s = x[0], c = x[1], r = s * c;
+      o.push([r, 0, 'Map: 1 cm = ' + s + ' km. ' + c + ' cm = {in} km', 'On the map, 1 centimeter stands for ' + s + ' kilometers. How far is ' + c + ' centimeters?', c + ' \u00d7 ' + s + ' = ' + r + '.', s + c]); });
+    [[4, 28], [5, 45], [3, 24], [6, 36], [10, 80], [2, 18]].forEach(function (x) { var s = x[0], m = x[1], r = m / s;
+      o.push([r, 0, 'Plan: 1 cm = ' + s + ' m. A ' + m + ' m wall is {in} cm', 'On the plan, 1 centimeter stands for ' + s + ' meters. How long is a ' + m + ' meter wall on the plan?', m + ' \u00f7 ' + s + ' = ' + r + '.', m - s]); });
+    [[3, 5, 12], [2, 7, 6], [4, 6, 12], [5, 8, 15], [3, 4, 9], [6, 9, 12]].forEach(function (x) { var a = x[0], b = x[1], c = x[2], k = c / a, r = b * k;
+      o.push([r, 0, 'Similar shapes. Small sides ' + a + ' and ' + b + '. Big sides ' + c + ' and {in}', 'Two similar shapes. The small one has sides ' + a + ' and ' + b + '. The big one has ' + c + ' where the small has ' + a + '. What matches ' + b + '?', c + ' \u00f7 ' + a + ' = ' + k + '. ' + b + ' \u00d7 ' + k + ' = ' + r + '.', b + c - a]); });
+    [[5, 40], [3, 27], [4, 36], [6, 42], [2, 22], [7, 56]].forEach(function (x) { var m = x[0], t = x[1], r = t / m;
+      o.push([r, 0, 'A model shul is ' + m + ' cm tall. The real one is ' + t + ' m. Scale: 1 cm = {in} m', 'A model shul is ' + m + ' centimeters tall. The real shul is ' + t + ' meters. One centimeter stands for how many meters?', t + ' \u00f7 ' + m + ' = ' + r + '.', t - m]); });
+    return o; };
+  EX7.PC = function () { var o = [];
+    [[25, 40], [10, 70], [50, 36], [20, 45], [75, 8], [30, 50]].forEach(function (x) { var p = x[0], n = x[1], r = p * n / 100;
+      o.push([r, 0, p + '% of ' + n + ' = {in}', p + ' percent of ' + n, p + '% = ' + p / 100 + '. ' + p / 100 + ' \u00d7 ' + n + ' = ' + r + '.', n - p]); });
+    [[20, 6], [25, 9], [10, 8], [50, 13], [5, 3], [4, 2]].forEach(function (x) { var p = x[0], a = x[1], k = 100 / p, r = a * k;
+      o.push([r, 0, p + '% of a number is ' + a + '. The number is {in}', p + ' percent of a number is ' + a + '. What is the number?', p + '% is 1 out of every ' + k + '. ' + a + ' \u00d7 ' + k + ' = ' + r + '.', a + p]); });
+    [[9, 36], [7, 35], [3, 30], [18, 24], [8, 16], [4, 80]].forEach(function (x) { var a = x[0], b = x[1], r = a * 100 / b;
+      o.push([r, 0, a + ' out of ' + b + ' is {in}%', a + ' out of ' + b + ' is what percent?', a + ' \u00f7 ' + b + ' = ' + a / b + ' = ' + r + '%.', b - a]); });
+    [[40, 50], [20, 25], [50, 60], [80, 60], [10, 13], [60, 45]].forEach(function (x) { var a = x[0], b = x[1], c = Math.abs(b - a), r = c * 100 / a, up = b > a;
+      o.push([r, 0, 'A sefer went from $' + a + ' to $' + b + '. It went ' + (up ? 'up' : 'down') + ' {in}%', 'A sefer cost ' + a + ' dollars. Now it costs ' + b + '. By what percent did it go ' + (up ? 'up' : 'down') + '?', 'The change: ' + c + '. ' + c + ' \u00f7 ' + a + ' = ' + c / a + ' = ' + r + '%.', c]); });
+    return o; };
+  L.push({ id: 'NS', ch: 'c9', op: 'ex', skill: 'MATH.NUM.L08.05', name: 'Below zero stories', items: EX7.NS },
+    { id: 'IQ', ch: 'c9', op: 'ex', skill: 'MATH.ALG.L08.05', name: 'x on both sides', items: EX7.IQ },
+    { id: 'PR', ch: 'c9', op: 'ex', skill: 'MATH.ALG.L08.01', name: 'Ratios and rates', items: EX7.PR },
+    { id: 'SC', ch: 'c9', op: 'ex', skill: 'MATH.GEO.L08.01', name: 'Scale drawings', items: EX7.SC },
+    { id: 'PC', ch: 'c9', op: 'ex', skill: 'MATH.ALG.L08.02', name: 'Percent', items: EX7.PC });
   sky.chapters.push({ id: 'c9', name: 'The High Peaks' });
   var ans3 = sky.answer, duel3 = sky.duel;
   sky.answer = function (lv, d) { return EX7[lv] ? (d && isFinite(d[0]) ? Number(d[0]) : null) : ans3(lv, d); };

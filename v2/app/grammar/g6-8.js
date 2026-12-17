@@ -54,7 +54,7 @@ GRU({
     P(LVQ, '<b>The hall seemed empty.</b>', ['hall', 'seemed', 'empty'], 1, '<b>Seemed</b> links hall to empty. The hall was empty.', { hint: 'Which word joins hall to empty?' }),
     P(BOLD, 'The cocoa was <b>hot</b>.', PN3, 1, '<b>Hot</b> describes the cocoa: a predicate adjective.', { hint: 'Does it name the cocoa, or tell what it is like?' }),
     F('Tap every sentence with a linking verb.', ['The page looks neat.', 'Akiva looked at the page.', 'Ezra became the editor.', 'Ezra thanked the editor.'], ['The page looks neat.', 'Ezra became the editor.'], 'The page is neat. Ezra is the editor. The other two are actions.', { hint: 'Put in is or was. Does it still make sense?' }),
-    W('Who is right?', '<b>Ezra felt the soft coat.</b> Is felt a linking verb?', ['Avrumi', 'Yes. Felt is always a linking verb.'], ['Yehuda', 'No. Ezra was the coat? No. It is an action.'], 1, 'Put in was: <b>Ezra was the soft coat</b> makes no sense. So <b>felt</b> is an action, and <b>coat</b> is a direct object.', { c: ['Binyamin', 'Yes. Soft describes Ezra.'], pay: 'Yehuda got it!' })
+    W('Who is right?', '<b>Ezra felt the soft coat.</b> Is felt a linking verb?', ['Avrumi', 'Yes. Feel is on the list of linking verbs.'], ['Yehuda', 'No. Ezra was the coat? No. It is an action.'], 1, 'Put in was: <b>Ezra was the soft coat</b> makes no sense. So <b>felt</b> is an action, and <b>coat</b> is a direct object.', { c: ['Binyamin', 'Yes. Soft describes Ezra.'], pay: 'Yehuda got it!' })
   ],
   levels: ['Level 1: find the linking verb', 'Level 2: noun, adjective or object?', 'Level 3: linking or action?'],
   L1: [

@@ -2201,7 +2201,7 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L08.05",
       "plan": "/g7-math/story8.html",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level NS",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
       "status": "built: Level 7 batch 2 (2L2), review asked (MATH-L7-B)"
      },
@@ -2211,7 +2211,7 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L08.05",
       "plan": "/g7-math/ineq8.html",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level IQ",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
       "status": "built: Level 7 batch 2 (2L2), review asked (MATH-L7-B)"
      },
@@ -2221,7 +2221,7 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L08.01",
       "plan": "/g7-math/prop8.html",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level PR",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
       "status": "built: Level 7 batch 2 (2L2), review asked (MATH-L7-B)"
      },
@@ -2231,7 +2231,7 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.GEO.L08.01",
       "plan": "/g7-math/scale8.html",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level SC",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
       "status": "built: Level 7 batch 2 (2L2), review asked (MATH-L7-B)"
      },
@@ -2241,7 +2241,7 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L08.02",
       "plan": "/g7-math/pct8.html",
-      "game": "The Sky Bridges (level to come)",
+      "game": "The Sky Bridges, level PC",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
       "status": "built: Level 7 batch 2 (2L2), review asked (MATH-L7-B)"
      },
@@ -2972,35 +2972,35 @@
      },
      {
       "skill": "Pronoun-verb agreement",
-      "lesson": "",
+      "lesson": "/grammar/g3-56.html",
       "source": "her Grade 3 grammar book, lesson 72-73 (two book lessons: the second, a review, goes to the game)",
       "code": "GRAM.L03.42",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Possessive pronouns",
-      "lesson": "",
+      "lesson": "/grammar/g3-57.html",
       "source": "her Grade 3 grammar book, lesson 74",
       "code": "GRAM.L03.43",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Stand-alone possessive and reflexive pronouns",
-      "lesson": "",
+      "lesson": "/grammar/g3-58.html",
       "source": "her Grade 3 grammar book, lesson 75-76 (two book lessons: the second, a review, goes to the game)",
       "code": "GRAM.L03.44",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronoun-verb contractions",
-      "lesson": "",
+      "lesson": "/grammar/g3-59.html",
       "source": "her Grade 3 grammar book, lesson 77-78 (two book lessons: the second, a review, goes to the game)",
       "code": "GRAM.L03.45",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Contractions vs possessive pronouns (it's, its)",
-      "lesson": "",
+      "lesson": "/grammar/g3-60.html",
       "source": "her Grade 3 grammar book, lesson 79",
       "code": "GRAM.L03.46",
       "game": "The Switch Yard (level to come)"
@@ -3923,70 +3923,70 @@
      },
      {
       "skill": "Progressive forms",
-      "lesson": "",
+      "lesson": "/grammar/g6-11.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "GRAM.L06.11",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Irregular verbs (lie, lay; sit, set; rise, raise)",
-      "lesson": "",
+      "lesson": "/grammar/g6-12.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "GRAM.L06.12",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Personal pronouns: subject and object case",
-      "lesson": "",
+      "lesson": "/grammar/g6-13.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "GRAM.L06.13",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronouns and antecedents: agreement",
-      "lesson": "",
+      "lesson": "/grammar/g6-14.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "GRAM.L06.14",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Possessive pronouns and contractions",
-      "lesson": "",
+      "lesson": "/grammar/g6-15.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "GRAM.L06.15",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Indefinite pronouns and agreement",
-      "lesson": "",
+      "lesson": "/grammar/g6-16.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "GRAM.L06.16",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Reflexive and intensive pronouns",
-      "lesson": "",
+      "lesson": "/grammar/g6-17.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "GRAM.L06.17",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Interrogative and demonstrative pronouns",
-      "lesson": "",
+      "lesson": "/grammar/g6-18.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "GRAM.L06.18",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adjectives and articles; proper adjectives",
-      "lesson": "",
+      "lesson": "/grammar/g6-19.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "GRAM.L06.19",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Comparing adjectives",
-      "lesson": "",
+      "lesson": "/grammar/g6-20.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "GRAM.L06.20",
       "game": "The Switch Yard (level to come)"

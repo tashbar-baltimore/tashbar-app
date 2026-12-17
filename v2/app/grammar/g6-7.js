@@ -54,7 +54,7 @@ GRU({
     P(DOQ, '<b>The fathers clapped loudly.</b>', ['fathers', 'loudly', NONE], 2, 'Clapped what? Nothing. <b>Loudly</b> tells how.', { hint: 'Ask: clapped what?' }),
     P(HAST, '', ['The lights dimmed.', 'Ezra dimmed the lights.', 'The hall grew dark.'], 1, 'Dimmed what? <b>The lights</b>: a direct object.', { hint: 'Find a verb that has a what? after it.' }),
     F('Tap every sentence with a transitive verb.', ['Akiva rang the bell.', 'The bell rang.', 'The boys bowed.', 'The boys thanked Rabbi Rosen.'], ['Akiva rang the bell.', 'The boys thanked Rabbi Rosen.'], 'Rang what? <b>The bell</b>. Thanked whom? <b>Rabbi Rosen</b>. The other two have no direct object.', { hint: 'Ask what? or whom? after each verb.' }),
-    W('Who is right?', '<b>The rain fell all night.</b> Is fell transitive?', ['Avrumi', 'Yes. Night is its direct object.'], ['Yehuda', 'Yes. Every verb is transitive.'], 2, 'Fell what? Nothing. <b>All night</b> tells when. So <b>fell</b> is intransitive.', { c: ['Binyamin', 'No. Fell what? Nothing. All night tells when.'], pay: 'Binyamin got it!' })
+    W('Who is right?', '<b>The rain fell all night.</b> Is fell transitive?', ['Avrumi', 'Yes. Night is its direct object.'], ['Yehuda', 'Yes. All night comes right after fell.'], 2, 'Fell what? Nothing. <b>All night</b> tells when. So <b>fell</b> is intransitive.', { c: ['Binyamin', 'No. Fell what? Nothing. All night tells when.'], pay: 'Binyamin got it!' })
   ],
   levels: ['Level 1: find the direct object', 'Level 2: transitive or not?', 'Level 3: change the ending'],
   L1: [
@@ -87,15 +87,15 @@ GRU({
     lines: ['<b>Yisroel\'s concert notes:</b>', 'The rain poured. The boys carried. Rabbi Rosen thanked. The choir sang. The fathers cheered.'],
     steps: [
       P('Which line needs a direct object?', '', ['The rain poured.', 'The boys carried.', 'The choir sang.'], 1, 'Carried what? The line does not say.'),
-      B('The boys carried the chairs.', 'Add the direct object. Build it.', 'Carried what? <b>The chairs</b>.', [], { from: 'The boys carried.', to: 'The boys carried the chairs.', show: S('The boys carried ___. (the chairs)') }),
-      B('Rabbi Rosen thanked the choir.', 'Add the direct object. Build it.', 'Thanked whom? <b>The choir</b>.', [], { from: 'Rabbi Rosen thanked.', to: 'Rabbi Rosen thanked the choir.', show: S('Rabbi Rosen thanked ___. (the choir)') }),
-      B('The choir sang a new song.', 'Say what they sang. Build it.', 'Sang what? <b>A new song</b>. Now <b>sang</b> is transitive.', [], { from: 'The choir sang.', to: 'The choir sang a new song.', show: S('The choir sang ___. (a new song)') }),
+      B('The boys carried the chairs.', 'Add the direct object. Build it.', 'Carried what? <b>The chairs</b>: things to sit on.', ['tables'], { from: 'The boys carried.', to: 'The boys carried the chairs.', show: S('The boys carried ___. (Carried what? Things to sit on.)') }),
+      B('Rabbi Rosen thanked the choir.', 'Add the direct object. Build it.', 'Thanked whom? <b>The choir</b>: the boys who sang.', ['fathers'], { from: 'Rabbi Rosen thanked.', to: 'Rabbi Rosen thanked the choir.', show: S('Rabbi Rosen thanked ___. (Thanked whom? The boys who sang.)') }),
+      B('The choir sang a new song.', 'Say what they sang. Build it.', 'Sang what? <b>A new song</b>. Now <b>sang</b> is transitive.', ['old'], { from: 'The choir sang.', to: 'The choir sang a new song.', show: S('The choir sang ___. (Sang what? A song they never sang before.)') }),
       B('The fathers cheered the boys.', 'Make cheered transitive. Pick boys or choir.', 'Cheered whom? A direct object makes it transitive.', ['choir'], { from: 'The fathers cheered.', to: '*', show: S('The fathers cheered the ___.') })
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>In "The bell rang," rang is transitive.</b>',
     opts: ['Rang what? Nothing. It is intransitive.', 'Bell is its direct object.', 'Nothing is wrong with it.'], right: 0,
     why: 'Rang what? Nothing. In <b>The bell rang</b>, <b>rang</b> is intransitive.', pay: 'Intransitive!',
-    fix: B('Akiva rang the bell.', 'Now make rang transitive. Build it.', 'Rang what? <b>The bell</b>: a direct object.', []) },
+    fix: B('Akiva rang the bell.', 'Now make rang transitive. Build it.', 'Rang what? <b>The bell</b>: a direct object.', ['rung']) },
   mixed: [
     P('Which word is the indirect object?', '<b>Ezra gave the boys programs.</b>', ['Ezra', 'boys', 'programs'], 1, 'Gave programs to whom? The <b>boys</b>.'),
     P('Which one is a run-on?', '', ['The rain fell, we stayed inside.', 'The rain fell, so we stayed inside.', 'The rain fell.'], 0, 'Two sentences with only a comma: a <b>run-on</b>.'),
@@ -112,7 +112,7 @@ GRU({
     P(DOQ, '<b>Abba stood still.</b>', ['Abba', 'still', NONE], 2, 'Stood what? Nothing. <b>Still</b> tells how.'),
     P(HASI, '', ['The boys sang a song.', 'The boys sang.', 'The boys sang every word.'], 1, 'Sang what? Nothing: <b>The boys sang.</b>'),
     P(DOQ, '<b>Rabbi Rosen thanked the parents.</b>', ['thanked', 'parents', NONE], 1, 'Thanked whom? The <b>parents</b>.'),
-    W('Who is right?', '<b>Akiva read the newsletter.</b> Is read transitive?', ['Avrumi', 'Yes. Read what? The newsletter.'], ['Yehuda', 'No. Read is never transitive.'], 0, 'Read what? <b>The newsletter</b>: a direct object. So <b>read</b> is transitive here.', { c: ['Binyamin', 'No. It has no direct object.'] }),
+    W('Who is right?', '<b>Akiva read the newsletter.</b> Is read transitive?', ['Avrumi', 'Yes. Read what? The newsletter.'], ['Yehuda', 'No. Newsletter tells where he read.'], 0, 'Read what? <b>The newsletter</b>: a direct object. So <b>read</b> is transitive here.', { c: ['Binyamin', 'No. It has no direct object.'] }),
     P(MKI, '<b>The choir practiced ___.</b>', ['the songs', 'every night', 'the last part'], 1, '<b>Every night</b> tells when. It is not an object.'),
     P(MKT, '<b>The fathers watched ___.</b>', ['the show', 'closely', 'from the back'], 0, 'Watched what? <b>The show</b>: a direct object.')
   ],

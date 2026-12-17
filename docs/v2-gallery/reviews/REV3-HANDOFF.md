@@ -85,3 +85,7 @@
 - 19:20: no review rows open. Added SHARED FACE to whocheck.js (31 grammar lessons); told 3L, 3L2, 3L3 in LANES. Next: re-check the queue; re-review any fix the same day.
 - YARD-GDIR-5 done 17:45 (yard-gdir-5-rev3.json): step Pass, game 4 3 4 3 4 4 4 4 4 4, Needs work (arch out of frame at 1366; code wagons and crane; 390 equation wrap). Scratch play script: scratchpad/yard/race.js (dist W H). Next: next open queue row.
 - 18:00: re-audited g4-math/neg5, grid5 (3G2's MATH-L4-C review was in but never audited): 357 of 357.
+- GRAM-G3-P done 18:55 (grammar-g3-p-rev3.json): g3-52..55 Pass, g3-51 Needs work (3 builds with a second right sentence). Audit 365 of 379. Re-auditing g3-26..30 (3G2's GRAM-G3-F review). Re-review g3-51's fix the same day.
+- 19:15: GRAM-G6-B-FIX Pass (grammar-g6-b-fix-rev3.json). Re-audited g3-26..30 and g6-6..9: 371 of 379 (left: g3-51 must-fix, g3-56/57 and g5-1..5 not reviewed yet; GRAM-G5-A is REV4's). Next: re-review g3-51 when 3L asks; then any new row.
+- 19:40: SKY-GDIR-4 re-score done: 4 4 4 3 4 4 4 4 4 4 (graphics: 3D brick shul, white haze). Scratch: scratchpad/sky/play.js (dist dir W H). Queue empty after this.
+- 20:15: GRAM-G6-C Pass (grammar-g6-c-rev3.json). g3-51 fix already re-reviewed by 3L4 (Needs work: alt for 'They held up the robot.'). Last check-in done; no more scheduled. Next session: oldest open queue row.
