@@ -23,7 +23,7 @@ function snapshot(K, day){
   const steps = STEPS.filter(s=>K.stepDone(s.id)).length;
   const w = weekOf(day); K.S.weeks = K.S.weeks || {};
   const prev = K.S.weeks[w] || {sessions:0};
-  K.S.weeks[w] = {solid, steps, sessions: prev.sessions + 1};
+  K.S.weeks[w] = {solid, steps, sessions: prev.sessions + 1, lessons: Object.keys((K.S.course||{}).done||{}).length};   // lessons: course lessons passed (THE ONE SYSTEM), so 'moving' sees the course
   const keys = Object.keys(K.S.weeks).map(Number).sort((a,b)=>a-b); keys.slice(0, Math.max(0, keys.length-26)).forEach(k=>delete K.S.weeks[k]);
 }
 

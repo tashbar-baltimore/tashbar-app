@@ -31,7 +31,9 @@ const crown = n => { const i=Math.max(0,RANKS.findIndex(r=>r.name===n));
 
 /* ---- saving: practice is saved a moment after each tap, and at once at the end ---- */
 function moveOf(K){ const W=K.S.weeks||{}, ks=Object.keys(W).map(Number).sort((a,b)=>a-b); if(ks.length<2) return 'new';
-  const last=ks[ks.length-1], from=ks.find(k=>k>=last-3); return (W[last].steps>W[from].steps || W[last].solid-W[from].solid>=5) ? 'moving' : 'steady'; }
+  const last=ks[ks.length-1], from=ks.find(k=>k>=last-3); return (W[last].steps>W[from].steps || W[last].solid-W[from].solid>=5 || (W[last].lessons||0)>(W[from].lessons||0)) ? 'moving' : 'steady'; }
+/* he has begun: a checkup, or a course lesson passed (most boys start at lesson 1 with no checkup; ROOMS-WORLD, goal 3) */
+const begun = s => !!s && (!!s.checkup || (s.lessons||0) > 0);
 /* the rebbe's group lesson reads only what every boy in the group was taught before his lesson of today (REVIEW 2026-12-17);
    a summary saved before the course (no 'at') leaves the old lists as they were */
 function groupKnown(g){ const C=window.KriahCourse, ats=g.map(b=>b.summary&&b.summary.at).filter(x=>typeof x==='number'); return C&&ats.length ? C.knownBefore(Math.min(...ats)) : null; }
@@ -733,7 +735,7 @@ async function boysPage(){ BID = null; K = null; RUN = null;
 async function classPage(cid){ BID = null; K = null; RUN = null;
   const cs = await Store.classes(), c = cs.find(x=>x.id===cid); if(!c) return boysPage();
   const boys = await Store.classBoys(cid), groups = {};
-  boys.forEach(b=>{ const s=b.summary, k = !s||!s.checkup ? 'zz:Checkup not done yet' : s.top[0] ? s.top[0].type+':'+s.top[0].t : 'zy:No clear gap: keep going'; (groups[k]=groups[k]||[]).push(b); });
+  boys.forEach(b=>{ const s=b.summary, k = !begun(s) ? 'zz:Not started yet' : s.top[0] ? s.top[0].type+':'+s.top[0].t : 'zy:No clear gap: keep going'; (groups[k]=groups[k]||[]).push(b); });
   const keys = Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length || a.localeCompare(b));
   app.innerHTML = `<section class="panel"><h2>${esc(c.name)}</h2><p class="muted">${boys.length} ${boys.length===1?'boy':'boys'}. Code for parents: <span class="code">${esc(c.code)}</span></p>
    <p>Boys with the same problem are together. Each group has a ready 5-minute lesson: open it, teach the group, done.</p>
@@ -755,7 +757,7 @@ async function schoolPage(sid){ BID = null; K = null; RUN = null;
   const sc = (await Store.schools()).find(x=>x.id===sid); if(!sc) return boysPage();
   const classes = (await Store.schoolClasses(sid)).sort((a,b)=>a.name.localeCompare(b.name));
   const all = await Promise.all(classes.map(c=>Store.classBoys(c.id)));
-  const kind = b => { const s=b.summary; return !s||!s.checkup ? 'new' : s.move==='steady' ? 'stuck' : s.move==='moving' ? 'moving' : 'new'; };
+  const kind = b => { const s=b.summary; return !begun(s) ? 'new' : s.move==='steady' ? 'stuck' : s.move==='moving' ? 'moving' : 'new'; };
   let tot={boys:0,moving:0,stuck:0,new:0}, flagged=[];
   const rows = classes.map((c,i)=>{ const bs=all[i], n={moving:0,stuck:0,new:0};
     bs.forEach(b=>{ n[kind(b)]++; const sg=(b.summary&&b.summary.signs)||[]; if(sg.length) flagged.push({c:c.name, b:b.name, sg}); });
