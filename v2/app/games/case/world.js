@@ -161,7 +161,7 @@ export async function createTown(canvas) {
   /* ---------- Reb Tzvi and the boy walk the street together ---------- */
   const guide = cut('reb-tzvi', 2.1, 733 / 1100, 1.3, 0, 3), boy = cut('boys', 1.7, 1, -0.6, 0, 3.4);
   const gP = parts(guide), bP = parts(boy);
-  const walk = { z: 4, tz: 4 };
+  const walk = { z: 4, tz: 4, pace: 1 };   /* pace: his streak makes Reb Tzvi and the boys walk faster, then jog (GDIR change 5, Movement) */
 
   /* ---------- sparks: gold when a lantern lights ---------- */
   const SP = (function () { const n = 120, p = new Float32Array(n * 3), v = new Float32Array(n * 3), l = new Float32Array(n), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
@@ -209,14 +209,14 @@ export async function createTown(canvas) {
     waterT.offset.x += dt * 0.01;
     placeG.children.forEach(o => { if (o.userData.clockHand) o.rotation.z = -t * 0.05 * o.userData.clockHand - (o.userData.clockHand === 1 ? 1.2 : 0); });
     /* the two walk to the lantern */
-    walk.z += (walk.tz - walk.z) * Math.min(1, raw * 1.6); const moving = Math.abs(walk.tz - walk.z) > 0.05;
+    walk.z += (walk.tz - walk.z) * Math.min(1, raw * 1.6 * walk.pace); const moving = Math.abs(walk.tz - walk.z) > 0.05;
     /* the two walk ahead of the camera, far enough up the street to stand above the document panel (CASE-1-FIX review: Reb Tzvi was only a hat behind it) */
     const deckY = z => chapter === 'c7' && z < endZ + 4.6 ? 1.1 : 0, onBridge = chapter === 'c7' && walk.z - AHEAD < endZ + 4.6;
     /* on the bridge the two step to the left, so Reb Ephraim and the found box stand clear on the right (CASE-ART2 review) */
     if (guide) guide.position.x += ((onBridge ? -1.75 : 1.3) - guide.position.x) * Math.min(1, raw * 2);
     if (boy) boy.position.x += ((onBridge ? -0.55 : -0.6) - boy.position.x) * Math.min(1, raw * 2);   /* on the Lantern Bridge they walk on its deck (CASE-ART review) */
-    if (guide) { guide.position.z = walk.z - AHEAD - 0.4; guide.position.y = deckY(guide.position.z) + (moving ? Math.abs(Math.sin(t * 7)) * 0.05 : 0); }
-    if (boy) { boy.position.z = walk.z - AHEAD; boy.position.y = deckY(boy.position.z) + (cheer > 0 ? Math.abs(Math.sin(t * 9)) * 0.2 : moving ? Math.abs(Math.sin(t * 8 + 1)) * 0.06 : 0); }
+    if (guide) { guide.position.z = walk.z - AHEAD - 0.4; guide.position.y = deckY(guide.position.z) + (moving ? Math.abs(Math.sin(t * 7 * walk.pace)) * 0.05 * walk.pace : 0); }
+    if (boy) { boy.position.z = walk.z - AHEAD; boy.position.y = deckY(boy.position.z) + (cheer > 0 ? Math.abs(Math.sin(t * 9)) * 0.2 : moving ? Math.abs(Math.sin(t * 8 * walk.pace + 1)) * 0.06 * walk.pace : 0); }
     if (bP.armL && bP.armR) { const c = cheer > 0; bP.armL.rotation.z = c ? 2.6 : 0.05 + Math.sin(t * 1.6) * 0.03; bP.armR.rotation.z = c ? -2.6 : -0.05 - Math.sin(t * 1.6) * 0.03; }
     if (gP.armR) gP.armR.rotation.z = talk > 0 ? -1.2 - Math.sin(t * 6) * 0.3 : -0.08;
     cheer = Math.max(0, cheer - dt); talk = Math.max(0, talk - dt); sway = Math.max(0, sway - dt); shake = Math.max(0, shake - dt); slump = Math.max(0, slump - dt);
@@ -255,7 +255,7 @@ export async function createTown(canvas) {
     /* the lantern that puffs out is the one by the walkers, where his eye is (CASE-GDIR-1 review), never a lit one */
     miss() { let L = null; if (guide) lanterns.forEach((q, k) => { if (k >= lit && (!L || Math.abs(q.z - guide.position.z) < Math.abs(L.z - guide.position.z))) L = q; }); L = L || lanterns[Math.min(N - 1, lit)]; const P = lanterns[Math.max(0, lit - 1)]; if (L) { puff(L.x, 3.2, L.z); if (L.want === 0) L.on = 0.9; L.flick = 0.8; }   /* it flares, sputters and goes out */ if (P && lit) P.flick = 1.4;
       blow(); shake = 1.3; slump = 0.9; sway = 0.5; },
-    cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, note, dark(k) { darkT = k || 0; }, darkness() { return dark; },
+    cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, note, dark(k) { darkT = k || 0; }, pace(streak) { walk.pace = Math.min(2.2, 1 + (streak || 0) * 0.15); }, paceNow() { return walk.pace; }, darkness() { return dark; },
     stats() { return { pr, lit, chapter }; }
   };
 }

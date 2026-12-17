@@ -194,3 +194,6 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 
 - 2026-12-17, 3G2 The Case Files: the story is shown in three paintings at the start, and Reb Tzvi's town cheers at every win (CASE-GKIT passed, REV4).
 - Next: the big clue (the last 3 notes in a darkening street), waits for review as CASE-SUSP; story pictures wait on GAME-E4-3.
+
+- 2026-12-17, 3G2 The Case Files: the last 3 notes of a run are the big clue, in a darkening street with one lantern and tense music (CASE-SUSP passed, REV3).
+- Next: the walkers jog as his streak climbs (CASE-MOVE, waits for review); then sound and something new in each chapter.
