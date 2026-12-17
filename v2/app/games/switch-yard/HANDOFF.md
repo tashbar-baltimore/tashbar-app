@@ -85,6 +85,7 @@ Why: 15 built grammar lessons (Levels 2-4) still ended on "Coming soon" because 
 - SW-6 passed (2G re-review 23:35); CHANGES line added.
 - Lines (20 cars each, every why by hand against the lesson header): HV4 Helping Verbs (GRAM.L04.14, g4-15, op find: the helper; the other lever is the main verb or, in half the cars, the subject, so the right word is not always first), PG4 Going On Now (L04.15, g4-16, pick: the helper before -ing, every car says when), LV4 Link or Help? (L04.16, g4-17, NEW op lnk: tracks Linking verb / Helping verb; an -ing verb after it helps; no place after is), CM4 Can, May, Must (L04.18, g4-19: every car says why; never can for leave; the plain verb after), PR4 I or Me? (L04.20, g4-21).
 - half.js also maps grammar/g4-30 (adverbs) to A2 (its also code; the lesson was built since). half.js 0 fails. program.json + mk.py. Test 390 loop + HV4, LV4, CM4.
+### Seat released 2026-12-17: session_019CjfB3iZzUBn1XCHhUmSbs moved to REV4 (PROMPT-V6 seat order). SW-7 fixes are done and pushed (re-review asked). GDIR scored the Switch Yard on GREAT-GAMES.md: see `docs/v2-all/reviews/` for its changes; the next 3G session reads them with Next 2.
 ### Next (exact)
 1. While SW-7 waits: review the oldest unclaimed batch; never build new lines. When it comes back: fix every point, rerun `node v2/tests/switch-yard.js`.
    Reviews done while waiting (2026-12-16): MATH-G8-FIX2 Pass, GRAM-G4-E (g4-23, g4-25 Needs work; MISTAKES 64, 65), WS-G5-E re-review Pass. SW-6 is being reviewed by 2G.
