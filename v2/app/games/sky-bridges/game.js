@@ -38,7 +38,8 @@ const SFX = (function () {
   return {
     tick(f) { if (!S.mute) S.tone([[420 + 520 * (f || 0), 0.05, 0.07, 'square']]); },
     thunk() { play('game-sfx-stone-2', 0.8); }, fall() { play('game-sfx-soft-miss', 0.7); }, thunder() { play('sfx-thunder-1', 0.5); },
-    chime() { play('game-sfx-crystal', 0.6); }, step() { play('game-sfx-step', 0.5); }, wind() { play('game-sfx-wind', 0.35); },
+    chime() { play('game-sfx-crystal', 0.6); }, step() { play('game-sfx-step', 0.5); }, boing() { play('sfx-boing-2', 0.6); },
+    creak() { if (!S.mute) S.tone([[150, 0.12, 0.09, 'sawtooth'], [118, 0.16, 0.08, 'sawtooth'], [96, 0.2, 0.07, 'sawtooth']]); }, wind() { play('game-sfx-wind', 0.35); },
     start() { play('game-jingle-start', 0.5); }, summit() { play('game-jingle-summit', 0.6); }, page() { play('game-sfx-page', 0.4); }, sparkle() { play('game-sfx-sparkle', 0.5); }
   };
 })();
@@ -55,7 +56,7 @@ const MUSIC = (function () {
    /pics/kabc-dovid-happy.webp /pics/kabc-tzvi-happy.webp /pics/kabc-ari-happy.webp /pics/kabc-eli-happy.webp; music: /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 */
 /* recorded file names, so v2/build.js copies them: /sounds/game-sfx-stone-2.mp3 /sounds/game-sfx-soft-miss.mp3 /sounds/sfx-thunder-1.mp3
    /sounds/game-sfx-crystal.mp3 /sounds/game-sfx-step.mp3 /sounds/game-sfx-wind.mp3 /sounds/game-jingle-start.mp3 /sounds/game-jingle-summit.mp3
-   /sounds/game-sfx-page.mp3 /sounds/game-sfx-sparkle.mp3 */
+   /sounds/game-sfx-page.mp3 /sounds/game-sfx-sparkle.mp3 /sounds/sfx-boing-2.mp3 */
 
 const $ = s => document.querySelector(s), ui = $('#ui');
 let W = null, R = null, cur = null, armed = false, seq = 0, inp = '', askedAt = 0, stormTimer = 0;
@@ -129,7 +130,7 @@ function start(id) {
 }
 function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="sk-crys" aria-label="Crystals">💎 ' + (R ? R.crystals : 0) + '</div>'; S.wire(); }
 const left = () => R.q.length - R.k + R.again.length;   /* bridges still to build after the one on screen */
-function banner(text) { const b = $('#banner'); if (!b) return; b.textContent = text; b.hidden = false; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); clearTimeout(banner.t); banner.t = setTimeout(() => { b.hidden = true; }, 2600); }
+function banner(text, stay) { const b = $('#banner'); if (!b) return; b.textContent = text; b.hidden = false; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); clearTimeout(banner.t); if (!stay) banner.t = setTimeout(() => { b.hidden = true; }, 2600); }
 
 function next() {
   if (!R || !$('#why')) return;
@@ -182,7 +183,7 @@ function fuse(secs) {
 /* "Who's right?" and "Pick the beam": the lengths come from the bank (the right one and near misses, shuffled); THE JUDGE decides the tap */
 const FRIENDS = ['dovid', 'tzvi', 'ari', 'eli'];
 function choices(it) {
-  const k = R.move === 'who' ? 2 : 3, o = B.choices(it.lv, it.i, k) || [], p = $('#panel');
+  const k = 3,   /* three friends, never two: a two-way Who's right? that pays is a coin flip (RULES 12, MISTAKES 56) */ o = B.choices(it.lv, it.i, k) || [], p = $('#panel');
   if (!o.length) return panel();
   const f0 = Math.floor(Math.random() * 4), says = ['It’s ', 'No, it’s ', 'I say '];
   p.innerHTML = R.move === 'who'
@@ -202,7 +203,8 @@ function check(it) {
   p.innerHTML = still('think', 'I built <b>' + esc(v) + '</b>!') +
     '<div class="sk-cbtn"><button class="sk-beam sk-fits" data-c="fits"><b>It fits</b></button><button class="sk-beam sk-fixit" data-c="fix"><b>Fix it</b></button></div></div>';
   /* It fits: his choice sends the friend's length to THE JUDGE; the buttons go, and the friend's beam is laid (it lands, or falls short, or sticks out) */
-  p.querySelector('[data-c="fits"]').onclick = () => { if (!armed) return; inp = v; it.by = nm; const sl = $('#slot'); if (sl) sl.textContent = v;
+  p.querySelector('[data-c="fits"]').onclick = () => { if (!armed) return; inp = v; it.by = nm; it.noPay = true;   /* REV5 (RULES 12): It fits is right half the time by chance, so it never pays; only Fix it + the typed length pays */
+    const sl = $('#slot'); if (sl) sl.textContent = v;
     p.innerHTML = still('think', 'Let\u2019s see!') + '</div>'; send(); };
   /* Fix it (3G re-review): the friend's beam is laid across the gap first, so he SEES it miss; then he types the right length */
   p.querySelector('[data-c="fix"]').onclick = () => { if (!armed) return; armed = false; const run = R;
@@ -251,12 +253,13 @@ function send() {
   document.querySelectorAll('#panel button').forEach(b => b.disabled = true);
   const sb = $('#send') || $('#panel .on'); if (sb) sb.classList.add(v.ok ? 'ok' : 'no');
   const run = R;
-  W.build(Number(inp), Number(v.right), res => { if (R !== run) return; if (v.ok) right(it); else miss(it, res); });
+  W.build(Number(inp), Number(v.right), res => { if (R !== run) return; if (v.ok) right(it); else miss(it, res); }, false, () => { if (R === run && !v.ok) missNow(it); });
 }
 function right(it) {
-  if (!it.again) { R.right++; R.answers.push(1); R.streak++; R.best = Math.max(R.best, R.streak); }
+  if (it.noPay) S.paid = true;   /* a right It fits: the beam lands and the friend cheers, but a coin flip earns nothing and counts nothing */
+  else if (!it.again) { R.right++; R.answers.push(1); R.streak++; R.best = Math.max(R.best, R.streak); }
   R.built++; P.bridges++;
-  S.right(spot()); W.cheer(); setTimeout(hud, 460);
+  S.right(spot()); W.cheer(); setTimeout(hud, 460); if (it.noPay) banner('It fits! Good eye.');
   const ck = $('#ckf'); if (ck) { const im = ck.querySelector('img'); if (im) im.src = im.src.replace('-think', '-happy'); ck.querySelector('.sk-says').innerHTML = '<b>It fits!</b>'; }   /* the friend cheers his right check */
   if (it.secs <= FAST && !it.again && W.grab()) { R.crystals++; P.crystals++; SFX.sparkle(); banner('You caught the crystal!'); } else W.lose();
   const d = W.storm(true); W.storm(true, d + 2.4);
@@ -269,33 +272,37 @@ function afterLand() {
   setTimeout(() => { if (R !== run) return; SFX.step(); W.cross(() => { if (R !== run) return;
     if (kind === 'market') return finale(); setTimeout(() => { if (R === run) next(); }, 250); }); }, 550);
 }
-function miss(it, res) {
-  const a = it.right;
+/* the moment the beam gives way (or teeters): the miss counts, the fact comes back later; no words yet: he watches it happen (rule 15) */
+function missNow(it) {
+  if (it.missed) return; it.missed = true;
   if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
-  R.streak = 0; S.wrong($('#send') || $('#panel .on') || $('#panel')); setTimeout(hud, 160); W.lose(); W.flash();
+  R.streak = 0; S.wrong($('#panel') || $('#card')); setTimeout(hud, 160); W.lose();
   const d = W.storm(true); W.storm(true, d - 1);
   if (!it.again) { const n = B.level(it.lv).count; let j = it.i; for (let t = 0; t < 10 && j === it.i; t++) j = Math.floor(Math.random() * n);   /* the same fact soon, then a new fact of the same level */
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
-  const steps = H.steps(it), w = $('#why'); w.hidden = false; W.band = matchMedia('(max-width:700px)').matches ? 0.27 : 0.3;   /* the WHY card would hide his beam: lift the gap above it */
-  const said = (it.by ? it.by + ' built ' : 'You built ') + it.sent + '. ', ms = it.by ? H.missSay(it, a, it.sent).replace('Your beam was', 'It was') : H.missSay(it, a, it.sent);   /* a friend's beam he said fits: the WHY names the friend (2L review) */
-  w.innerHTML = '<h3>' + esc(said + ms) + '</h3><div class="sk-whypic">' + H.why(it, a) + '</div>' +
-    '<p class="sk-rem"><b>Remember:</b> ' + esc(steps.slice(0, 2).join(' ')) + '</p>' + go('Build it right', 'gotit');
-  S.speak(said + ms + ' Remember: ' + steps.slice(0, 2).join(' '));
-  const run = R; let gone = false;
-  $('#gotit').onclick = () => { if (gone || R !== run) return; gone = true; w.hidden = true; W.band = BAND(); fixMode(it); };
+  $('#panel').innerHTML = '';   /* the keypad steps aside so the whole fall shows, on a phone too */
   save();
 }
+/* after the fall and the climb back (or the teeter): one short line, then he builds it right (HoS 2026-12-16: "not a whole written text") */
+function miss(it, res) {
+  missNow(it);
+  const a = it.right, short = Number(it.sent) < Number(a), who = it.by ? it.by + '\u2019s beam was too ' : 'Too ';
+  const line = (it.by ? who + (short ? 'short' : 'long') + '! ' : (short ? 'Too short! ' : 'Too long! ')) + H.fact(it, a) + '.';
+  const steps = H.steps(it);
+  fixMode(it, line);
+  S.speak(line.replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' take away ') + ' ' + (steps[0] || '') + ' Now you. Type ' + a + '.');
+}
 /* after a miss HE builds it right: the fact stays on the card, he types the answer the WHY card showed, and only then the beam goes in */
-function fixMode(it) {
+function fixMode(it, line) {
   R.fix = it; inp = '';
   const sl = $('#slot'); if (sl) { sl.textContent = '?'; sl.classList.add('sk-fixing'); }
   $('#card small').textContent = 'Now you: build it right';
-  panel(); armed = true; banner('Type ' + it.right + ' to build it right.'); S.speak('Now you. Type ' + it.right + '.');
+  panel(); armed = true; banner(line, true);
 }
 function sendFix() {
   const it = R.fix, run = R;
   if (inp !== String(it.right)) { inp = ''; const sl = $('#slot'); if (sl) sl.textContent = '?'; $('#send').disabled = true; S.speak('Type ' + it.right + '.'); banner('Type ' + it.right + '.'); return; }
-  armed = false; R.fix = null; document.querySelectorAll('#panel button').forEach(b => b.disabled = true);
+  armed = false; R.fix = null; document.querySelectorAll('#panel button').forEach(b => b.disabled = true); const bn = $('#banner'); if (bn) bn.hidden = true;
   R.built++; P.bridges++; W.fix(it.right, () => { if (R === run) { W.cheer(); afterLand(); } });
 }
 function howTo(it) {
@@ -351,7 +358,7 @@ addEventListener('keydown', e => {
 
 (async function () {
   W = await createSky($('#world'));
-  W.sounds({ tick: f => SFX.tick(f), thunk: SFX.thunk, fall: SFX.fall, thunder: SFX.thunder, chime: SFX.chime });
+  W.sounds({ tick: f => SFX.tick(f), thunk: SFX.thunk, fall: SFX.fall, thunder: SFX.thunder, chime: SFX.chime, step: SFX.step, creak: SFX.creak, boing: SFX.boing });
   W.band = BAND();
   stormTimer = setInterval(stormTick, 400);
   window.__sky = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, a: cur.a, b: cur.b }, armed, P, stage: S.state(), world: W.stats() }), send, start, map, title, key, answer: v => { if (!armed) return false;

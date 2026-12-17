@@ -1,6 +1,6 @@
 # Snowline: great-game score (GDIR, RULES 16)
 
-**Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 04:45 UTC. Never built any of this game.
+**Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 03:25 UTC. Never built any of this game.
 **Version played:** `claude/v2-all` at d8eec0fd.
 **How:** built 2.0, opened as a new boy at 1366x768 and 390x844: the title, the first slope, 2 gates right and 1 miss each. My scripted run stalled after the miss under the software graphics here (a test-tool problem, not seen as a boy's freeze: `node v2/tests/snowline.js` covers waiting and finishing), so **feel and the final stretch were not measured**; the sled race, snow mounds and chapter goals were read in the code. No music file is named in the game.
 

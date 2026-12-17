@@ -1,6 +1,6 @@
 # Quiz Showdown: great-game score (GDIR, RULES 16)
 
-**Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 05:20 UTC. Never built any of this game.
+**Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 03:33 UTC. Never built any of this game.
 **Version played:** `claude/v2-all` at 6b97a59c.
 **How:** built 2.0, played as a teacher with a class at 1366x768: Play a game, Sign of the Beaver Showdown, 2 teams, Start the show, 2 squares (show the answer, Right; then Wrong). Music and sounds play (real files: board music, open, whoosh, a rock board track). Phone size not looked at (a class show runs on the board). This is a teacher-run class quiz the HoS asked for ("a Jeopardy game ... any topic"), so ingredients 1, 6 and 10 are read for a show, not a solo game.
 
