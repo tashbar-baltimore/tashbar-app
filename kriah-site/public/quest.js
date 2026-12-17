@@ -18,7 +18,7 @@ let Q = null;   // the quest that is running
 async function play(o){
   const Co = C(), i = o.ear ? 'ear:'+o.ear : Co.next ? Co.next(o.S) : Co.at(o.S), L = Co.lesson(i, o.S, o.day); if(!o.ear && Co.begin) Co.begin(o.S, L.id);   // THE ONE SYSTEM: a repair lesson first when one is due   // a listening game from the Warm-up Garden never moves him on the road if(!L) return o.onStop();
   const HT = root.KriahHeart; if(HT && !o.ear){   // HEART (heart.js): 3 he already has first, so he starts with "I can"; calm: fewer, bigger
-    const at = typeof i==='number' ? i : Co.at(o.S); L.wins = HT.wins(o.S, o.day, at, L.review||[]); HT.visit(o.S, o.day);
+    const rp = /^rep:/.test(String(i)) && o.S.sys && o.S.sys.repair, at = typeof i==='number' ? i : rp ? rp.lesson : Co.at(o.S); L.wins = HT.wins(o.S, o.day, at, L.review||[]); HT.visit(o.S, o.day);
     if(HT.calm(o.S)){ L.review = (L.review||[]).slice(0, 4); L.youdo = (L.youdo||[]).slice(0, 4); } }
   const land = L.land, open = L.kind!=='check';
   const lights = roomLights(o.S, L), W = await GK().land({pic: land.pic + (open ? '-open' : '-closed'), label: L.t, line: L.again ? 'Again today. You can do it!' : L.hook, room: {land: land.id, lights: lights.map(x=>x.on)}});
