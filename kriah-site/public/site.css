@@ -672,3 +672,5 @@ body.inkk{overflow:hidden}
  .qadult .qbtns:has([data-tw]){flex:1 1 100%}
  .qadult [data-tw] small{opacity:.8;font-weight:700}
 }
+.qbeats .qgap{display:inline-block;width:18px}
+.qbeats .qw{white-space:nowrap;font-weight:inherit;display:inline-block}
