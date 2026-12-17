@@ -46,7 +46,7 @@ GRU({
   we: [
     P(BOLD, S('<b>Shmuli and Eli</b> run to the barn.'), ['He', 'They', 'It'], 1, 'Two boys: <b>they</b>.', { hint: 'One, or more than one?' }),
     So('He, it or they? Sort.', HIT, [['Zeidy', 0], ['the lantern', 1], ['the boys', 2], ['the hay', 1], ['Abba', 0], ['the goats', 2]], 'One man: <b>he</b>. One thing: <b>it</b>. More than one: <b>they</b>.', { hint: 'One man, one thing, or more?' }),
-    B('He lifts the lantern.', 'Build it. Use a pronoun for Zeidy.', 'Zeidy is one man: <b>He</b>.', ['They', 'It'], { show: S('<b>Zeidy</b> lifts the lantern.'), hint: 'One man: which word?' }),
+    B('He lifts the lantern.', 'Build it. Use a pronoun for Zeidy.', 'Zeidy is one man: <b>He</b>.', ['they', 'it'], { show: S('<b>Zeidy</b> lifts the lantern.'), hint: 'One man: which word?' }),
     W('Who\'s right?', 'Eli talks only about Eli: "___ see a goat."', ['Avi', 'He see a goat.'], ['Chaim', 'I see a goat.'], 1, 'Talk about yourself: <b>I</b>.', { c: ['Dovid', 'We see a goat.'], hint: 'Who is talking?', pay: 'Chaim got it!' })
   ],
   levels: ['Level 1: find the pronoun', 'Level 2: pick the pronoun', 'Level 3: build it with a pronoun'],
@@ -67,26 +67,26 @@ GRU({
     P('Which word goes in place of Zeidy?', S('Zeidy talks about Zeidy: "<b>Zeidy</b> will light it."'), ['He', 'I', 'You'], 1, 'Zeidy talks about himself: <b>I</b>.')
   ],
   L3: [
-    B('They sleep in the hay.', 'Build it. Use a pronoun for the goats.', 'More than one: <b>They</b>.', ['It', 'He'], { show: S('<b>The goats</b> sleep in the hay.') }),
-    B('It is bright.', 'Build it. Use a pronoun for the lantern.', 'One thing: <b>It</b>.', ['He', 'They'], { show: S('<b>The lantern</b> is bright.') }),
-    B('We see the goat.', 'Build it. One word for Eli and I.', 'You and others: <b>We</b>.', ['They', 'He'], { show: S('<b>Eli and I</b> see the goat.') }),
-    B('He pets the goat.', 'Build it. Use a pronoun for Shmuli.', 'One boy: <b>He</b>.', ['It', 'They'], { show: S('<b>Shmuli</b> pets the goat.') }),
-    B('They eat corn.', 'Build it. Use a pronoun for the boys.', 'More than one: <b>They</b>.', ['He', 'It'], { show: S('<b>The boys</b> eat corn.') }),
-    B('You can pet it.', 'Build what Zeidy says. Use a pronoun.', 'Zeidy talks to Eli: <b>You</b>.', ['He', 'They'], { show: S('Zeidy says to Eli, "<b>Eli</b> can pet it."') })
+    B('They sleep in the hay.', 'Build it. Use a pronoun for the goats.', 'More than one: <b>They</b>.', ['it', 'he'], { show: S('<b>The goats</b> sleep in the hay.') }),
+    B('It is bright.', 'Build it. Use a pronoun for the lantern.', 'One thing: <b>It</b>.', ['he', 'they'], { show: S('<b>The lantern</b> is bright.') }),
+    B('We see the goat.', 'Build it. One word for Eli and I.', 'You and others: <b>We</b>.', ['they', 'he'], { show: S('<b>Eli and I</b> see the goat.') }),
+    B('He pets the goat.', 'Build it. Use a pronoun for Shmuli.', 'One boy: <b>He</b>.', ['it', 'they'], { show: S('<b>Shmuli</b> pets the goat.') }),
+    B('They eat corn.', 'Build it. Use a pronoun for the boys.', 'More than one: <b>They</b>.', ['he', 'it'], { show: S('<b>The boys</b> eat corn.') }),
+    B('You can pet it.', 'Build what Zeidy says. Use a pronoun.', 'Zeidy talks to Eli: <b>You</b>.', ['he', 'they'], { show: S('Zeidy says to Eli, "<b>Eli</b> can pet it."') })
   ],
   big: { label: 'Fix Shmuli\'s barn note', pic: '/pics/g1-barn-p6.webp', alt: 'Shmuli and Eli kneel in the hay with wide eyes as Zeidy holds up a lantern beside a mother goat and her new baby goat',
     lines: ['<b>Shmuli\'s barn note:</b>', 'Zeidy lifts the lantern. They looks in the hay. The hay is soft. We is warm. It are goats! Eli and I look. He see a baby goat!'],
     steps: [
       T('Zeidy lifts the lantern. They looks in the hay. The hay is soft. We is warm. It are goats! Eli and I look. He see a baby goat!', ['They', 'We', 'It', 'He'], 'Four pronouns are wrong. Tap them.', 'Fix: <b>He</b> looks (Zeidy), <b>It</b> is warm (the hay), <b>They</b> are goats, <b>We</b> see (Eli and I).', { pay: 'You found all four!' }),
-      B('He looks in the hay.', 'Fix it. Build it right.', 'Zeidy is one man: <b>He</b>.', ['They'], { from: 'They looks in the hay.', to: 'He looks in the hay.' }),
-      B('It is warm.', 'Fix it. Build it right.', 'The hay is one thing: <b>It</b>.', ['We'], { from: 'We is warm.', to: 'It is warm.' }),
-      B('They are goats!', 'Fix it. Build it right.', 'More than one goat: <b>They</b>.', ['It'], { from: 'It are goats!', to: 'They are goats!' }),
-      B('We see a baby goat!', 'Fix it. Build it right.', 'Eli and I: <b>We</b>.', ['He'], { from: 'He see a baby goat!', to: 'We see a baby goat!' })
+      B('He looks in the hay.', 'Fix it. Build it right.', 'Zeidy is one man: <b>He</b>.', ['they'], { from: 'They looks in the hay.', to: 'He looks in the hay.' }),
+      B('It is warm.', 'Fix it. Build it right.', 'The hay is one thing: <b>It</b>.', ['we'], { from: 'We is warm.', to: 'It is warm.' }),
+      B('They are goats!', 'Fix it. Build it right.', 'More than one goat: <b>They</b>.', ['it'], { from: 'It are goats!', to: 'They are goats!' }),
+      B('We see a baby goat!', 'Fix it. Build it right.', 'Eli and I: <b>We</b>.', ['he'], { from: 'He see a baby goat!', to: 'We see a baby goat!' })
     ] },
   oops: { who: 'Naftali', say: 'Naftali wrote this. What went wrong?', wrote: 'Naftali wrote: <b>The goats are soft. It are warm.</b>',
     opts: ['Nothing is wrong.', 'More than one goat: They are warm.', 'One man needs he: He are warm.'], right: 1,
     why: 'The goats are more than one: <b>they</b>.', pay: 'They are warm!',
-    fix: B('They are warm.', 'Fix it. Build it right.', 'More than one: <b>They</b>.', ['It']) },
+    fix: B('They are warm.', 'Fix it. Build it right.', 'More than one: <b>They</b>.', ['it']) },
   mixed: [
     P('Which word means do not?', S('We do not see Hop.'), ['didn\'t', 'don\'t', 'doesn\'t'], 1, 'Do not: <b>don\'t</b>.'),
     P('Which verb fits?', 'Yesterday Zeidy ___ to the barn.', ['goed', 'went', 'goes'], 1, 'Go changes to <b>went</b>.'),
@@ -96,13 +96,13 @@ GRU({
   check: [
     P(BOLD, S('<b>The corn</b> is sweet.'), ['They', 'It', 'He'], 1, 'One thing: <b>it</b>.'),
     F('Tap every pronoun.', ['we', 'hay', 'you', 'barn', 'they', 'Abba'], ['we', 'you', 'they'], 'Pronouns: <b>we, you, they</b>.'),
-    B('They pet the goat.', 'Build it. Use a pronoun for the boys.', 'More than one: <b>They</b>.', ['He', 'It'], { show: S('<b>The boys</b> pet the goat.') }),
+    B('They pet the goat.', 'Build it. Use a pronoun for the boys.', 'More than one: <b>They</b>.', ['he', 'it'], { show: S('<b>The boys</b> pet the goat.') }),
     W('Who\'s right?', 'Eli talks about Eli and Shmuli: "___ like the barn."', ['Avi', 'They like the barn.'], ['Dovid', 'We like the barn.'], 1, 'You and others: <b>we</b>.', { c: ['Chaim', 'He like the barn.'] }),
     So('He, it or they? Sort.', HIT, [['Shmuli', 0], ['the barn', 1], ['the goats', 2], ['the lantern', 1], ['Zeidy', 0], ['Eli and Abba', 2]], 'One: <b>he</b> or <b>it</b>. More than one: <b>they</b>.'),
     P(BOLD, S('<b>Eli</b> claps.'), ['It', 'He', 'They'], 1, 'One boy: <b>he</b>.'),
     T('Shmuli and Eli see a goat. They pet it.', ['They', 'it'], 'Tap every pronoun.', '<b>They</b> is Shmuli and Eli. <b>It</b> is the goat.'),
     P('Which word goes in place of Eli?', S('Zeidy says to Eli, "<b>Eli</b> can hold it."'), ['He', 'You', 'I'], 1, 'Zeidy talks to Eli: <b>you</b>.'),
-    B('It is soft.', 'Build it. Use a pronoun for the hay.', 'One thing: <b>It</b>.', ['He', 'They'], { show: S('<b>The hay</b> is soft.') }),
+    B('It is soft.', 'Build it. Use a pronoun for the hay.', 'One thing: <b>It</b>.', ['he', 'they'], { show: S('<b>The hay</b> is soft.') }),
     P(BOLD, S('Eli says, "<b>Eli and Shmuli</b> love the goats."'), ['They', 'We', 'He'], 1, 'Eli talks about Eli and others: <b>we</b>.'),
     F('Tap every pronoun for one person.', ['I', 'they', 'he', 'we', 'barn', 'goats'], ['I', 'he'], 'One person: <b>I, he</b>.'),
     P(BOLD, S('<b>Abba and Zeidy</b> laugh.'), ['He', 'We', 'They'], 2, 'More than one: <b>they</b>.')
