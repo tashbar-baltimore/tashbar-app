@@ -181,6 +181,13 @@ alone and it tells him if he was right.
   chumash (or the rebbe) before adding them; never guess a dot.
 - NEXT: Bereishis 1:14-19 (the fourth day) only where every mark is certain; otherwise the next seat in order (PRACTICE).
 
+REVIEW for CHUMASH (session_0131oV4TaditbXGoJGTqMutM, 2026-12-17): a second eye (not the writer) read brain.js CWORD and
+PASUK (Bereishis 1:1-10, 1:13) word by word against the text and spelled every word back by machine: every letter, nekudah,
+dagesh, Shin/Sin dot and maqaf right; pausal שָׁמָיִם / לָמָיִם right. One style point, not an error: the doubling dot is written
+doubled in the course items (ab-baw, tap-poo-ach) but not in the pesukim (ha-maw-yim, mi-ta-chas, ya-meem, yi-kaw-voo); the
+grown-up's sound should follow one way once the Chumash land joins the course (rebbe: which). Also for the rebbe: Sheva after a
+Kometz in הָיְתָה, לָיְלָה is written "haw-y'saw", "law-y'law" (Sheva Na); many read "hay-saw", "lai-law".
+
 ## Checks
 ```
 node kriah-site/tests/play-local.js [pictures folder]
