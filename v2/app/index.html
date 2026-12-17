@@ -131,6 +131,12 @@ body.flat #home .wingtag{position:static}
 .room3d::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(25,14,4,.5),rgba(25,14,4,0) 22%,rgba(25,14,4,0) 66%,rgba(25,14,4,.62))}
 .room3d>*:not(.rcv){z-index:2}
 .room3d .rhead{position:absolute;left:0;right:0;top:12px;text-align:center;pointer-events:none}
+.room3d .rfind{position:absolute;right:14px;top:12px;z-index:6;width:min(300px,46vw)}
+.room3d .rfind input{width:100%;box-sizing:border-box;border:0;border-radius:999px;padding:10px 16px 10px 38px;font:700 15px var(--sans);color:#2A2016;background:#FFFBEF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='6.5' fill='none' stroke='%23946B1E' stroke-width='2.6'/%3E%3Cpath d='M15 15l6 6' stroke='%23946B1E' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") 13px 50%/17px no-repeat;box-shadow:0 0 0 2px #C9A04A,0 6px 18px rgba(0,0,0,.35)}
+.room3d .rfres{display:flex;flex-direction:column;gap:4px;margin-top:6px}.room3d .rfres:empty{display:none}
+.room3d .rfres button{display:flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:8px 12px;background:#FFFBEF;font:700 15px var(--sans);color:#2A2016;text-align:left;cursor:pointer;box-shadow:0 0 0 1.5px rgba(201,160,74,.8),0 4px 12px rgba(0,0,0,.3)}.room3d .rfres button:hover,.room3d .rfres button:focus{background:#FFF0C8}
+.room3d .rfres .tnone{background:#FFFBEF;border-radius:12px;padding:8px 12px}
+@media (max-width:640px){ .room3d .rfind{top:12px;right:10px;width:calc(100% - 110px)} }
 .room3d .rcrumb{display:block;min-height:16px;font:700 13px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#FFE7A8;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .room3d .rback{position:absolute;left:104px;top:16px}
 .room3d .rtitle{position:relative;margin:2px 0 0;text-align:center;pointer-events:none;font:700 40px/1 var(--caps);letter-spacing:.08em;text-transform:uppercase;
@@ -967,12 +973,13 @@ const YC_AUTO = {core:[{t:'subj', k:'MATH', name:'Math'}, {t:'game', k:'sky', na
  addons:[{t:'subj', k:'SCI'}, {t:'subj', k:'SOC'}, {t:'subj', k:'COMP'}]};   /* 1.0 YC.AUTO, the standard list */
 const ADDON_K = ['SCI', 'SOC', 'COMP', 'ELEC', 'VOC', 'LIFE'], CORE_K = ['MATH', 'READ', 'LANG', 'SCI', 'SOC'];
 const SGN = {MATH:'Math', READ:'Reading', LANG:'Writing', SCI:'Science', SOC:'Social Studies', COMP:'Computing', ELEC:'Electives', VOC:'Trades', LIFE:'Life & Money'};   /* 1.0 SG_SUBJ, without Limudei Kodesh */
-TOOLS.classes = async () => {
+TOOLS.classes = async (r, pre) => {   /* pre: {sid} from Find a boy: open straight on his card */
  const t = toolCard('My Classes', 'Every boy in your class: his level, what he mastered, where he is stuck.'), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
  const M = {cls:null, board:null, boy:null, card:null}; let C, CAT = {};
  body.innerHTML = '<p class="tnone">Opening...</p>';
  try { let cat; [C, cat] = await Promise.all([api('crClasses'), api('crCatalog')]); (cat || []).forEach(x => { CAT[x[0]] = x[1]; }); } catch (e) { body.innerHTML = '<p class="tmsg">The school did not answer. Try again in a minute.</p>'; return; }
  const nm = id => (C.boys.find(b => b.id === id) || {name:id}).name;
+ const openBoy = async sid => { M.boy = sid; M.card = null; M.desk = null; M.code = null; M.msg = ''; draw(); loadDesk(sid); try { M.card = await api('sgBoy', sid); } catch (er) { M.card = {cells:{}}; } if (M.boy === sid) draw(); };
  const pick = async (cid) => { M.cls = cid; M.boy = null; M.board = null; draw(); const c = C.classes.find(x => x.id === cid); try { M.board = await api('ycStudyBoard', c.sids); } catch (e) { M.board = {err:String(e.message || e)}; } draw(); };
  const draw = () => {
   if (!C.classes.length) { body.innerHTML = '<p class="tnone">You have no classes yet. The office sets up classes in the Office room.</p>'; return; }
@@ -998,7 +1005,7 @@ TOOLS.classes = async () => {
  body.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.cls) return pick(d.cls);
   if ('back' in d) { M.boy = null; draw(); return; }
-  if (d.boy) { M.boy = d.boy; M.card = null; M.desk = null; M.code = null; M.msg = ''; draw(); loadDesk(d.boy); try { M.card = await api('sgBoy', d.boy); } catch (er) { M.card = {cells:{}}; } if (M.boy === d.boy) draw(); return; }
+  if (d.boy) { await openBoy(d.boy); return; }
   /* the boy card's quick jobs (HoS 2026-12-16: "very quickly assigning a child in one spot ... add an elective, or take away an elective, or what's available ... giving a kid a new code") */
   const sid = M.boy, D = M.desk; if (!sid) return;
   if ('givework' in d) { const c = C.classes.find(x => x.sids.includes(sid)); TOOLS.give(null, {cls: c && c.id, only: sid}); return; }
@@ -1031,6 +1038,7 @@ TOOLS.classes = async () => {
    <h3>Taken away <small>(tap to take away until tomorrow; tap again to give back)</small></h3><div class="tchips">${(D.acc && D.acc.doors || []).filter(x => x.id !== 'all').map(x => { const off = D.taken.some(t => t.doors.includes(x.id)); return `<button type="button" data-away="${esc(x.id)}" aria-pressed="${off}" class="${off ? 'off' : ''}">${x.icon || ''} ${esc(x.name)}${off ? ' &middot; taken' : ''}</button>`; }).join('')}</div>
    <p class="tmsg" aria-live="polite">${esc(M.msg || '')}</p></div>`;
   return h; }
+ if (pre && pre.sid) { const c = C.classes.find(x => x.sids.includes(pre.sid)); if (c) { await pick(c.id); openBoy(pre.sid); return; } }
  if (C.classes.length === 1) pick(C.classes[0].id); else draw();
 };
 /* the preview's made-up school, for the boy card (1.0 ycBuckets, ycSaveBucket, ycAccess, ycTakeAway, ycGiveBack, sgFreeCode, sgSetCode) */
@@ -1410,11 +1418,20 @@ function openPage(id) {
  const hh = h && h.id === 'bank' && boy && boy.crew ? {...h, rooms: [h.rooms[0], CREW_ROOM, ...h.rooms.slice(1)]} : h;
  openRoom(boy && boy.cls ? classRoom(boy.cls) : (hh || mine), p);   /* every door opens its room: the old list pages are deleted (HoS 2026-12-14: "we don't want to build on top of other stuff") */
 }
+/* Headquarters: "Find a boy" at the top. Type a few letters, tap his name, and his card opens (give work, his list, electives, take away, a new code) */
+function wireFind(p) { const box = p.querySelector('.rfind'); if (!box) return; const inp = box.querySelector('input'), res = box.querySelector('.rfres'); let boys = null;
+ const show = () => { const q = inp.value.trim().toLowerCase(); if (!q || !boys) { res.innerHTML = ''; return; }
+  const hit = boys.filter(b => b.name.toLowerCase().split(/\s+/).some(w => w.startsWith(q)) || b.name.toLowerCase().startsWith(q)).slice(0, 6);
+  res.innerHTML = hit.map(b => `<button type="button" data-fboy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}</button>`).join('') || '<span class="tnone">No boy by that name in your classes.</span>'; };
+ inp.addEventListener('focus', async () => { if (!boys) { try { const C = await api('crClasses'); boys = (C.boys || []).slice().sort((a, b) => a.name.localeCompare(b.name)); } catch (e) { boys = []; } show(); } });
+ inp.addEventListener('input', show);
+ inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); const f = res.querySelector('[data-fboy]'); if (f) f.click(); } if (e.key === 'Escape') { inp.value = ''; show(); } });
+ res.addEventListener('click', e => { const b = e.target.closest('[data-fboy]'); if (!b) return; inp.value = ''; show(); inp.blur(); TOOLS.classes(null, {sid: b.dataset.fboy}); }); }
 /* the room behind a hall door: its picture fills the screen and its places turn on a gold ring (royal/ring.js) */
 async function openRoom(h, p) {
  p.classList.add('room3d'); p.style.backgroundImage = `url(${h.head})`;   /* his room's picture is there from the first moment, never a black screen */
  p.innerHTML = `<canvas class="rcv" aria-hidden="true"></canvas><button type="button" class="quiet home">Home</button><button type="button" class="quiet rback" hidden>&#8249; Back</button>
-  <div class="rhead"><small class="rcrumb"></small><h1 class="rtitle"></h1></div>
+  <div class="rhead"><small class="rcrumb"></small><h1 class="rtitle"></h1></div>${h.id === '@hq' ? '<div class="rfind"><input type="search" placeholder="Find a boy" aria-label="Find a boy" autocomplete="off"><div class="rfres"></div></div>' : ''}
   <button type="button" class="rarrow l" aria-label="Turn left">&#8249;</button><button type="button" class="rarrow r" aria-label="Turn right">&#8250;</button>
   <div class="rname" aria-live="polite"><b></b><span>Coming to 2.0</span></div><div class="rlist"></div>`;
  document.body.appendChild(p); if (road) road.stop();
@@ -1435,7 +1452,7 @@ async function openRoom(h, p) {
   if (ring3 && ring3.front !== i) ring3.goTo(i); name.textContent = r[0]; setTimeout(() => { if (name.textContent === r[0]) pop(r[0] + ' is coming to 2.0'); }, ring3 ? 650 : 0); }
  function up() { if (stack.length < 2) return; const L = stack.pop(); show(); if (ring3) ring3.setItems(items(), L.from || 0); }
  back.addEventListener('click', up);
- p.querySelector('.home').addEventListener('click', () => { closePage(); if (road) road.arrive(); }); p.querySelector('.home').focus({preventScroll:true});
+ p.querySelector('.home').addEventListener('click', () => { closePage(); if (road) road.arrive(); }); p.querySelector('.home').focus({preventScroll:true}); wireFind(p);
  show();
  try { const {createRing} = await import('./royal/ring.js'); if (!p.isConnected) return;
   ring3 = createRing(T3, p.querySelector('.rcv'), {bg: h.head, items: items(), start: tIx, open, lost: () => p.classList.add('noring'),
