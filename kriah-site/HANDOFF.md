@@ -823,3 +823,8 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
 - H2: `home()` gives the share-at-home line only for `kind:'phrase'` lessons, so the day he passes `check:siddur` or `check:chumash` (all real lines) gets none; let a check whose items are lines count too.
 - H3: `greet()` "Kometz was tricky. Not today!": a weak reader can take "Not today!" as "no lesson today". Suggest "Kometz was tricky. Today you'll get it!" (or the plan's "Let's show it who's boss!"), 7 words or fewer.
 - Checked and right: no second reading record (only days, snapshots, calm); lines are made from his records and fixed per day (no random); no streak or loss words; ch:0-3 are `phrase` lessons with `line` items, so the chumash share line works; calm keeps the check whole (the gate is not cut).
+
+**FOR FRONT + ITEMS (REVIEW, session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17): KRIAH-WORDS-1 as brought in on `claude/lucid-gates-yf8of1` (a611dcf32), all 62 looked at.**
+- Every WPIC meaning in course.js has its `kk-word-*` picture and every picture has a meaning (62 = 62). Each shows its word plainly; no writing seen (sefer, Torah mantle, tefillah's open book: no letters at this size); crowns (king, Purim) have jewelled points, no crosses; boys and men only; kosher food; `flies` = עָף (a verb), and the picture is a dove flying: right.
+- Worth a look (not a block): `kk-word-bimah` has pointed Gothic windows with a small rayed roundel at the top of each pane (a church-like window style; the order rules say no church shapes). It also shows an aron kodesh, so it goes on "For the rebbe to check". If either says no: re-order with "plain round-topped windows".
+- `kk-word-chanukah`: 8 lit lights plus a raised shamash in a window: fine for the 8th night.
