@@ -21,7 +21,11 @@ const TUNE = {
   lessonPass: .9,  // a lesson's check: 90% right on the first try
   repairRun: 3,    // a skill wrong 3 times in a row sends him to its repair lesson
   placeStop: 3,    // placement stops a section after 3 misses
-  ruleItems: 4     // placement reads at least 4 items for each rule
+  ruleItems: 4,    // placement reads at least 4 items for each rule
+  blameDays: 7,    // a slip with no look-alike tapped: the skill shared by his slips of the last 7 days ...
+  blameKeep: 12,   //   ... (at most 12 of them) takes the blame
+  repairTries: 2,  // a repair lesson failed twice: stop, tell the grown-up (a sign worth checking) ...
+  repairRest: 7    //   ... and no repair of that skill for 7 days
 };
 
 /* ---------- the record: S.sys.r[skill] = [[day, ok, hint, src], ...] ----------
@@ -47,21 +51,36 @@ function codeSkills(code){ const m = /^(N?TWIN):(.+)\|(.+)$/.exec(code||''); if(
    else against the newest ones. A skill that was really the trouble keeps collecting the misses (the look-alike codes name it).
    o: {day, hint (read right only after "fix it"), code, src, kind} */
 function recordItem(S, show, ok, o){ o = o || {}; const C = CO(), day = o.day||0, ids = [...C.skillsOf(show, o.kind, o.answer)]; if(!ids.length) return [];
-  let hit = ids;
-  if(!ok){ const named = codeSkills(o.code).filter(id=>ids.includes(id)), weak = ids.filter(id=>state(S,id)!=='solid');
-    const newest = xs => { const top = Math.max(...xs.map(C.teachOf)); return xs.filter(id=>C.teachOf(id)===top); };
-    hit = named.length ? named : weak.length ? newest(weak) : newest(ids); }
+  let hit = ids; const Y = sys(S);
+  if(!ok){ const named = codeSkills(o.code).filter(id=>ids.includes(id));
+    hit = named.length ? named : [blame(S, ids, day)];
+    if(!named.length){ Y.miss = (Y.miss||[]).concat([{d:day, ids}]).filter(m=>day-m.d <= TUNE.blameDays).slice(-TUNE.blameKeep); } }
   hit.forEach(id => push(S, id, day, ok, o.hint, o.src));
-  const Y = sys(S); if(Y.now && ok && !o.hint) ids.forEach(id => { Y.now.right[id] = 1; });
+  if(Y.now && ok && !o.hint) ids.forEach(id => { Y.now.right[id] = 1; });
   if(!ok && o.src!=='c') hit.forEach(id => repairCheck(S, id, day));
   return hit; }
+/* a slip with no look-alike tapped (PROOF finding F1): the skill his recent slips share takes the blame (3 slips that all have
+   Tzeirei -> Tzeirei), less each time he read it right since those slips began. Ties: a letter, nekudah, rule or line before a beat; then one not solid; then the newest. */
+function blame(S, ids, day){ const C = CO(), Y = sys(S), recent = (Y.miss||[]).filter(m=>day-m.d <= TUNE.blameDays);
+  const d0 = recent.length ? Math.min(...recent.map(m=>m.d)) : day, cleared = id => hist(S,id).filter(x=>x[1] && !x[2] && x[3]!=='p' && x[0]>=d0).length;   // read right since his slips began: not the trouble
+  const score = id => recent.filter(m=>m.ids.includes(id)).length - cleared(id), core = id => id.startsWith('B:') ? 0 : 1, soft = id => state(S,id)==='solid' ? 0 : 1;
+  return ids.slice().sort((a,b) => score(b)-score(a) || core(b)-core(a) || soft(b)-soft(a) || C.teachOf(b)-C.teachOf(a))[0]; }
 
-/* ---------- the repair lesson (PROMPT B5) ---------- */
-function repairCheck(S, id, day){ const Y = sys(S), C = CO(), t = C.teachOf(id); if(t<0 || missRun(S, id) < TUNE.repairRun) return;
+/* ---------- the repair lesson (PROMPT B5) ----------
+   A beat is never repaired alone (PROOF F3: a soft בַ cannot stand alone): its newer part (the letter or the nekudah) is.
+   A repair that fails twice stops (PROOF F2): the grown-up sees it as a sign worth checking, and it is not repaired again for a week. */
+function coreOf(id){ if(!id.startsWith('B:')) return id; const C = CO(), parts = [...C.skillsOf(id.slice(2))].filter(x=>!x.startsWith('B:') && !x.startsWith('RU:'));
+  return parts.sort((a,b)=>C.teachOf(b)-C.teachOf(a))[0] || id; }
+function repairCheck(S, id0, day){ const Y = sys(S), C = CO(); if(missRun(S, id0) < TUNE.repairRun) return;
+  const id = coreOf(id0), t = C.teachOf(id); if(t<0) return;
   const at = C.at(S); if(t >= at) return;   // a skill of today's lesson: the lesson itself is its repair
-  if(Y.repair && Y.repair.id===id) return; if(!Y.repair) Y.repair = {id, lesson:t, back:at, day}; }
+  if((Y.cool||{})[id] > day) return; if(!poolFor(id, t+1).length) return;   // resting after 2 failed repairs; or nothing to read
+  if(!Y.repair) Y.repair = {id, lesson:t, back:at, day, fails:0}; }
 const repairDue = S => sys(S).repair || null;
-function repairDone(S, day, pass){ const Y = sys(S), r = Y.repair; if(!r) return; Y.reps.push({id:r.id, day, pass:!!pass}); if(Y.reps.length>30) Y.reps.shift(); if(pass) Y.repair = null; }
+function repairDone(S, day, pass){ const Y = sys(S), r = Y.repair; if(!r) return; Y.reps.push({id:r.id, day, pass:!!pass}); if(Y.reps.length>30) Y.reps.shift();
+  if(pass){ Y.repair = null; return; }
+  r.fails = (r.fails||0) + 1;
+  if(r.fails >= TUNE.repairTries){ Y.signs = (Y.signs||[]).concat([{id:r.id, day}]).slice(-10); (Y.cool = Y.cool || {})[r.id] = day + TUNE.repairRest; Y.repair = null; } }
 
 /* ---------- items for one skill: fixed, checked lists only (never the random maker) ----------
    Sources, in order: ITEMS' lists for each lesson (course-items.js, window.KriahItems), the course's checked real words,
@@ -87,7 +106,8 @@ function warmup(S, day, at){ const C = CO(), r = sys(S).r, lastDay = id => { con
   const taught = Object.keys(r).filter(id => { const t = C.teachOf(id); return t>=0 && t<at; });
   const slip = taught.filter(id=>state(S,id)==='slipping').sort((a,b)=>lastDay(a)-lastDay(b) || C.teachOf(a)-C.teachOf(b));
   const beat = id => id.startsWith('B:') ? 1 : 0;   // letters, nekudos, rules and lines first; the beats after them
-  const soft = taught.filter(id=>['once','missed'].includes(state(S,id))).sort((a,b)=>beat(a)-beat(b) || lastDay(a)-lastDay(b) || C.teachOf(a)-C.teachOf(b));
+  const lastWrong = id => { const h=r[id]; return h&&h.length&&!h[h.length-1][1] ? 0 : 1; };   // just missed: back the very next day
+  const soft = taught.filter(id=>['once','missed'].includes(state(S,id))).sort((a,b)=>lastWrong(a)-lastWrong(b) || beat(a)-beat(b) || lastDay(a)-lastDay(b) || C.teachOf(a)-C.teachOf(b));
   const out = [], seen = new Set();
   for(const id of slip.concat(soft)){ if(out.length>=TUNE.warmMax) break; if(out.some(it=>C.skillsOf(it.show, it.kind, it.answer).has(id))) continue;   // one item can warm up more than one skill
     const it = itemFor(id, at, day); if(it && !seen.has(it.show)){ seen.add(it.show); out.push(Object.assign({}, it, {why:id})); } }
@@ -159,7 +179,7 @@ function view(S){ const C = CO(), at = C.at(S), Y = sys(S), counts = {solid:0, o
   Object.keys(Y.r).forEach(id => { const s = state(S, id); if(counts[s]!=null) counts[s]++; });
   const slipping = Object.keys(Y.r).filter(id=>['slipping','missed'].includes(state(S,id))), soft = Object.keys(Y.r).filter(id=>state(S,id)==='once');
   const t = today(S, 'view');
-  return {at, lesson:C.SEQ[at], land:C.LANDS[C.SEQ[at].u], lands, counts, slipping, soft, tomorrow:t.warm.map(it=>({show:it.show, why:why(S, it.why)})), repair:Y.repair, reps:Y.reps.slice(-5), line:t.line}; }
+  return {at, lesson:C.SEQ[at], land:C.LANDS[C.SEQ[at].u], lands, counts, slipping, soft, tomorrow:t.warm.map(it=>({show:it.show, why:why(S, it.why)})), repair:Y.repair, reps:Y.reps.slice(-5), signs:(Y.signs||[]).slice(-3), line:t.line}; }
 
 const API = {TUNE, WORDS, state, recordItem, warmup, why, today, begin, lessonGate, landGate, landSkills, repairDue, repairDone, poolFor, itemFor,
   placeSections, placeStart, placeItem, placeAnswer, placeResult, placeApply, view, hist};
