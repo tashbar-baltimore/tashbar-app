@@ -17,7 +17,10 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
    const right=id=>{ for(let k=0;k<3;k++) K.record(id,true,null,600,d0+k*3,'today'); };
    K.BANK.filter(i=>['let','nek'].includes(i.step)).forEach(i=>right(i.id));
    ['closed','sheva'].forEach(s=>K.BANK.filter(i=>i.step===s).slice(0,5).forEach(i=>right(i.id)));
-   const g=document.createElement('button'); g.dataset.go='page'; document.getElementById('app').appendChild(g); g.click(); });
+   });
+ // the way in: his name at the gate, the courtyard's Library door, then "Read a page (with a grown-up)"
+ await KK.passGate(p); await p.waitForTimeout(2500); await p.click(vp.width>1000?'.kkdoor[data-door=library]':'.kkdock [data-door=library]',{force:true});
+ await p.waitForSelector('[data-go=page]',{timeout:20000}); await p.click('[data-go=page]');
  await p.waitForSelector('.library .shelf');
  ok(await p.$$eval('button.gold',x=>x.length)===1, vp.width+': one gold button on the shelf');
  ok((await p.textContent('button.gold')).includes('Short words'), vp.width+': the gold button opens "Short words"');

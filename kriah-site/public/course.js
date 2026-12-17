@@ -23,7 +23,7 @@ const RULES = {   // the reading rules, in a boy's words (what the General says)
   dagesh:   {name:'The dot that works twice', hint:'The dot works twice', line:'A dot right after a nekudah closes one beat and starts the next: אִמָּא says "im-maw". After a Sheva it does not: מִדְבָּר says "mid-bawr". A dot in a Vav with no nekudah is a Shuruk (וּ); צִוָּה says "tziv-vaw".', ex:'אִמָּא'},
   katan:    {name:'Kometz Katan', hint:'Short Kometz says o', line:'In some words the Kometz is short and says "o": כָּל says "kol".', ex:'כָּל'}
 };
-const KATAN = new Set(['כָּל','חָכְמָה']);
+const KATAN = new Set(['כָּל','חָכְמָה','קָרְבָּן','אָזְנַיִם','חָפְשִׁי','חָדְשִׁי'].map(w=>w.normalize('NFC')));   // every Kometz Katan word in the lists (= KATW in tools/item-check.js) (REVIEW)
 const BAD = /יה|אל(?![א-ת])|^אֵל|שד[י]/;   // never make a holy name by chance in a made-up beat
 /* never a made-up word that sounds like something rude in English, Hebrew or Yiddish (checked on each beat and on the whole word) */
 const RUDE = /^(pee|pi|pis|pish|piss|poo|poop|pu|kak|ka-?ka|kaki|drek|dreck|shit|sheet|shmuk|shmok|putz|potz|pots|koos|kus|kos|fak|fuk|fook|dik|deek|dick|sex|seks|tuch|tooch|toosh|zib|zeeb|nawt-?zee|na-?tzee|dam|damn|dawm|hel|ass|as|azz|bum|but|butt)$/;
@@ -83,74 +83,74 @@ const EARS = [
 const L = (u, n, hook, t) => ({u, n:[].concat(n), hook, t});
 const SEQ = [
   // 0 The Letter Fortress: Kometz, and the Alef-Beis from Alef to Tes. He reads from today.
-  L(0, ['kometz','א','בּ'], 'Meet Alef, Beis and Kometz. Today you start reading!', 'Meet Alef, Beis and Kometz'),
+  L(0, ['kometz','א','בּ'], 'Alef, Beis, Kometz. Let\'s read!', 'Meet Alef, Beis and Kometz'),
   L(0, 'ב',   'Veis is Beis without the dot: v!'),
   L(0, 'ג',   'Gimmel walks with one foot out. g!'),
-  L(0, 'closed', 'A letter at the end closes the door of the beat.'),
+  L(0, 'closed', 'The last letter closes it!'),
   L(0, 'ד',   'Daled has a corner on top. d!'),
   L(0, 'ה',   'Hei has a little window open. h!'),
-  L(0, 'ו',   'Vov is a straight line with a little head. v!'),
-  L(0, 'ז',   'Zayin wears a hat. Vov does not. z!'),
+  L(0, 'ו',   'Vov: a line with a head. v!'),
+  L(0, 'ז',   'Zayin wears a hat. z!'),
   L(0, 'ח',   'Ches has no window on top. ch!'),
-  L(0, 'ט',   'Tes opens at the top, like a basket. t!'),
-  {u:0, check:true, t:'The Fortress gate', hook:'Read me the Fortress words, and its gate opens!'},
+  L(0, 'ט',   'Tes is a basket. t!'),
+  {u:0, check:true, t:'The Fortress gate', hook:'Read these. The gate opens!'},
   // 1 The Fortress Bridge: Yud to Samech
-  L(1, 'י',   'Yud is the smallest letter. It floats up high. y!'),
-  L(1, 'כּ',  'Kaf is round. Beis has a corner. Kaf says k!'),
+  L(1, 'י',   'Yud: tiny, up high. y!'),
+  L(1, 'כּ',  'Kaf is round. k!'),
   L(1, 'כ',   'Chaf is Kaf without the dot: ch!'),
   L(1, 'ך',   'Chaf at the end goes down low.'),
-  L(1, 'ל',   'Lamed is the tallest letter. It stands up high!'),
-  L(1, 'מ',   'Mem has a little opening at the bottom. m!'),
-  L(1, 'ם',   'Mem has a special shape at the end of a word.'),
-  L(1, 'נ',   'Nun bends like a little boy bowing. n!'),
-  L(1, 'ן',   'Nun at the end stands up straight and tall.'),
+  L(1, 'ל',   'Lamed: the tallest letter. l!'),
+  L(1, 'מ',   'Mem opens at the bottom. m!'),
+  L(1, 'ם',   'Mem at the end: a box. m!'),
+  L(1, 'נ',   'Nun bows like a boy. n!'),
+  L(1, 'ן',   'Nun at the end: tall. n!'),
   L(1, 'ס',   'Samech is round all around. s!'),
-  {u:1, check:true, t:'The Bridge gate', hook:'Cross the bridge: read me all of these!'},
+  {u:1, check:true, t:'The Bridge gate', hook:'Read them all. Cross the bridge!'},
   // 2 The Golden Gate: Ayin to Suf
-  L(2, 'ע',   'Ayin makes no sound. Only its nekudah talks.'),
-  L(2, 'פּ',  'Pei has a mouth with a dot in it: p!'),
+  L(2, 'ע',   'Ayin is quiet. Its nekudah talks.'),
+  L(2, 'פּ',  'Pei has a dot inside. p!'),
   L(2, 'פ',   'Fei is Pei without the dot: f!'),
   L(2, 'ף',   'Fei at the end goes down low.'),
-  L(2, 'צ',   'Tzadik has a straight back and arms up. tz!'),
+  L(2, 'צ',   'Tzadik: straight back, arms up!'),
   L(2, 'ץ',   'Tzadik at the end goes down straight.'),
-  L(2, 'ק',   'Kuf has a leg that goes down low. k!'),
-  L(2, 'ר',   'Reish is round. Daled has a corner. r!'),
-  L(2, 'שׁ',  'Shin has three heads and a dot on the right: sh!'),
-  L(2, 'שׂ',  'Sin has its dot on the left side: s!'),
-  L(2, 'תּ',  'Tuf has two legs and a dot inside. t!'),
+  L(2, 'ק',   'Kuf\'s leg goes down low. k!'),
+  L(2, 'ר',   'Reish is round. r!'),
+  L(2, 'שׁ',  'Shin: dot on the right. sh!'),
+  L(2, 'שׂ',  'Sin: dot on the left. s!'),
+  L(2, 'תּ',  'Tuf: two legs, a dot. t!'),
   L(2, 'ת',   'Suf is Tuf without the dot: s!'),
-  {u:2, check:true, t:'The Golden Gate', hook:'The whole Alef-Beis! Read it, and the gate opens!'},
+  {u:2, check:true, t:'The Golden Gate', hook:'Read it all. The gate opens!'},
   // 3 The Nekudos Tower: Pasach, Chirik and the helper Yud
-  L(3, 'pasach', 'Pasach is a flat line: ah. Kometz has a little T: aw.'),
-  L(3, 'quiet','Some letters at the end keep quiet. Shhh!'),
-  L(3, 'chirik', 'Chirik is one little dot under the letter: ee!'),
-  L(3, 'yud',  'After Chirik, a Yud just helps. It makes no sound.'),
-  {u:3, check:true, t:'The Tower door', hook:'Read these, and the Tower door opens!'},
+  L(3, 'pasach', 'Pasach: a flat line. ah!'),
+  L(3, 'quiet','Quiet letters at the end. Shhh!'),
+  L(3, 'chirik', 'Chirik: one little dot. ee!'),
+  L(3, 'yud',  'A Yud that just helps!'),
+  {u:3, check:true, t:'The Tower door', hook:'Read these. The Tower opens!'},
   // 4 The Tower Garden: Segol and Tzeirei
   L(4, 'segol',  'Segol is three eggs: eh!'),
-  L(4, 'tzeirei','Tzeirei is two eggs side by side: ay!'),
-  {u:4, check:true, t:'The Tower Garden gate', hook:'Show me eh and ay, and the garden opens!'},
+  L(4, 'tzeirei','Tzeirei: two eggs. ay!'),
+  {u:4, check:true, t:'The Tower Garden gate', hook:'Show me eh and ay!'},
   // 5 The Tower Top: Cholam, and the Oo sounds
-  L(5, 'cholam',   'Cholam is a dot up high, on the left: o!'),
-  L(5, 'cholamvav','A Vov with a dot on its head also says o!'),
-  L(5, 'kubutz',   'Kubutz is three dots going down a slide: oo!'),
-  L(5, 'shuruk',   'A Vov with a dot in its middle says oo!'),
-  {u:5, check:true, t:'The Tower top', hook:'Read me these from the top of the tower!'},
+  L(5, 'cholam',   'Cholam: a dot up high. o!'),
+  L(5, 'cholamvav','A Vov with a dot on top: o!'),
+  L(5, 'kubutz',   'Kubutz slides down. oo!'),
+  L(5, 'shuruk',   'A dot in the Vov: oo!'),
+  {u:5, check:true, t:'The Tower top', hook:'Read from the tower top!'},
   // 6 The Bridge of Beats: Sheva
-  L(6, 'sheva',  'Sheva at the start is a tiny, quick sound.'),
-  L(6, 'sheva2', 'Sheva in the middle closes the beat.'),
-  L(6, 'kaf-sheva','Chaf at the end often has a Sheva inside: ch!'),
-  {u:6, check:true, t:'Across the bridge', hook:'Long words now! Cross the whole bridge!'},
+  L(6, 'sheva',  'Sheva: a tiny, quick sound.'),
+  L(6, 'sheva2', 'Sheva stops the beat!'),
+  L(6, 'kaf-sheva','Chaf at the end: ch!'),
+  {u:6, check:true, t:'Across the bridge', hook:'Long words! Cross the bridge!'},
   // 7 The Hall of Secrets: the rules
-  L(7, 'chataf',    'A Chataf is a quick nekudah with two dots.'),
+  L(7, 'chataf',    'Chataf: a quick nekudah!'),
   L(7, 'endpasach', 'Pasach at the end comes first: roo-ach!'),
-  L(7, 'dagesh',    'Sometimes a dot makes a letter work twice.'),
+  L(7, 'dagesh',    'A dot that works twice!'),
   L(7, 'katan',     'A secret: sometimes Kometz says o.'),
   {u:7, check:true, t:'The Hall of Secrets', hook:'You know every secret. Prove it!'},
   // 8 The Siddur Palace: real tefillah, smooth
-  {u:8, phrase:0, t:'Modeh Ani',     hook:'The first words a Yid says every morning.'},
+  {u:8, phrase:0, t:'Modeh Ani',     hook:'The first words every morning.'},
   {u:8, phrase:1, t:'Modeh Ani, part 2', hook:'Now the end of Modeh Ani.'},
-  {u:8, phrase:2, t:'Mah Tovu',      hook:'What we say when we walk into shul.'},
+  {u:8, phrase:2, t:'Mah Tovu',      hook:'What we say walking into shul.'},
   {u:8, phrase:3, t:'Torah Tziva',   hook:'The first pasuk a child learns.'},
   {u:8, check:true, t:'The Siddur Palace', hook:'Read like a real Yid in shul!'},
   // 9 The Chumash Hall: Bereishis, as the live chumash step has it (1:1-10 and 1:13; more only from a printed chumash). Lists: ITEMS' CHUMASH
@@ -245,7 +245,7 @@ const sofOf = c => SOF[c] || c;
 /* (the random maker made() was removed 2026-12-17, THE ONE SYSTEM B6: every item comes from ITEMS' checked lists in course-items.js) */
 function rng(seed){ let s = 0; for(const ch of String(seed)) s = (s*31 + ch.charCodeAt(0)) >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t>>>15, t|1); t ^= t + Math.imul(t ^ t>>>7, t|61); return ((t ^ t>>>14) >>> 0) / 4294967296; }; }
 const shuffle = (a, R) => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(R()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
-const DOUBLE = w => { const cs=clusters(w); return cs.some((c,i)=>i>0 && c.m.includes('\u05BC') && c.b!=='ו' && vowelOf(cs[i-1].m) && vowelOf(cs[i-1].m)!=='sheva'); };
+const DOUBLE = w => { const cs=clusters(w); return cs.some((c,i)=>i>0 && c.m.includes('\u05BC') && !(c.b==='ו' && !vowelOf(c.m)) && c.b!=='ה' && vowelOf(cs[i-1].m) && vowelOf(cs[i-1].m)!=='sheva'); };
 const uses = (it, t) => t==='dagesh' ? DOUBLE(it.show) : need(it.show).has(t);
 
 /* ---------- THE ONE SYSTEM, part 1: one map of skills (docs/kriah/PROMPT.md B1) ----------
