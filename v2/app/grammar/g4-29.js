@@ -44,7 +44,7 @@ GRU({
     P(FIT, '<b>The second storm was ___ than the first.</b>', ['worse', 'worst', 'badder'], 0, 'Two storms: <b>worse</b>.', { hint: 'Two things: bad changes to?' }),
     T('This is the goodest clue, and that one is more better.', ['goodest', 'more'], TW, 'Of all: <b>the best</b>. Two: <b>better</b>, no more.', { hint: 'Good never takes -est.' }),
     So('Sort the words.', ['One thing', 'Two things', 'Three or more'], [['good', 0], ['better', 1], ['best', 2], ['bad', 0], ['worse', 1], ['worst', 2]], 'One: <b>good, bad</b>. Two: <b>better, worse</b>. Three or more: <b>best, worst</b>.'),
-    W('Who is right?', '<b>That was the ___ day of the trip.</b> (of all the days)', ['Nosson', 'best'], ['Dovid', 'better'], 0, 'Of all the days: <b>best</b>.', { c: ['Avrumi', 'goodest'], pay: 'Nosson got it!' })
+    W('Who is right?', '<b>That was the ___ day of the trip.</b> (of all the days)', ['Avrumi', 'best'], ['Dovid', 'better'], 0, 'Of all the days: <b>best</b>.', { c: ['Tzvi Hirsch', 'goodest'], pay: 'Avrumi got it!' })
   ],
   levels: ['Level 1: good, better, best', 'Level 2: bad, worse, worst', 'Level 3: build it'],
   L1: [
@@ -94,13 +94,13 @@ GRU({
     T('It was the baddest leak, and the goodest fix.', ['baddest', 'goodest'], TW, '<b>The worst</b> leak. <b>The best</b> fix.'),
     B('That was the best part of all.', CB, 'Of all: <b>best</b>.', ['better', 'goodest'], { show: S('That was the ___ part of all. (good)') }),
     P(FIT, '<b>The fog is ___ now than this morning.</b>', ['worst', 'worse', 'badder'], 1, 'Two times: <b>worse</b>.'),
-    W('Who is right?', '<b>Of the three storms, this was the ___.</b>', ['Tzvi', 'worse'], ['Binyamin', 'baddest'], 2, 'Of the three: <b>worst</b>.', { c: ['Yehuda', 'worst'] }),
+    W('Who is right?', '<b>Of the three storms, this was the ___.</b>', ['Avrumi', 'worse'], ['Binyamin', 'baddest'], 2, 'Of the three: <b>worst</b>.', { c: ['Yehuda', 'worst'] }),
     P(FIT, '<b>Avrumi did a very ___ job.</b>', ['best', 'good', 'better'], 1, 'Very, no compare: <b>good</b>.'),
     T('My map is more better, and his is the most best.', ['more', 'most'], TW, 'Never more or most: <b>better</b>, <b>the best</b>.'),
     P(FIT, '<b>Of all the rooms, the attic is the ___.</b>', ['worse', 'baddest', 'worst'], 2, 'Of all: <b>worst</b>.'),
     B('The new key is better than the old one.', CB, 'Two keys: <b>better</b>.', ['best', 'gooder'], { show: S('The new key is ___ than the old one. (good)') }),
     P(FIT, '<b>The cold was very ___.</b>', ['bad', 'worse', 'worst'], 0, 'Very, no compare: <b>bad</b>.'),
-    W('Who is right?', '<b>Zeidy tells the ___ stories in the family.</b>', ['Nosson', 'best'], ['Avrumi', 'better'], 0, 'The whole family: <b>best</b>.', { c: ['Dovid', 'most good'] }),
+    W('Who is right?', '<b>Zeidy tells the ___ stories in the family.</b>', ['Tzvi Hirsch', 'best'], ['Avrumi', 'better'], 0, 'The whole family: <b>best</b>.', { c: ['Dovid', 'most good'] }),
     P(FIT, '<b>Today\'s rain is ___ than yesterday\'s.</b>', ['worst', 'worser', 'worse'], 2, 'Two days: <b>worse</b>.')
   ],
   done: { say: 'I can use good, better, best!', pic: '/pics/core-c45-b4-cover.webp', alt: 'In the attic, Yehuda points to the star on the old map as Zeidy thinks',

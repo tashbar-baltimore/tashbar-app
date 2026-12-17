@@ -45,7 +45,7 @@ GRU({
     P(FIT, '<b>Nosson lost ___ hat.</b> (his own hat)', ['their', 'his', 'our'], 1, 'Nosson owns it: <b>his</b> hat.', { hint: 'Who owns the hat?' }),
     T('We packed our bags, and the boys packed their food.', ['our', 'their'], OWN, '<b>Our</b> bags. <b>Their</b> food.', { hint: 'Who owns each thing?' }),
     B('The map is mine.', PB, 'Alone at the end: <b>mine</b>.', ['my'], { show: S('The map is ___. (my or mine)'), hint: 'Nothing comes after it.' }),
-    W('Who is right?', '<b>The boat lost ___ sail.</b> (the sail on the boat)', ['Yehuda', 'it\'s'], ['Dovid', 'its'], 1, 'The boat owns the sail: <b>its</b>, no apostrophe.', { c: ['Binyamin', 'their'], pay: 'Dovid got it!' })
+    W('Who is right?', '<b>The boat lost ___ sail.</b> (the sail on the boat)', ['Yehuda', 'it\'s'], ['Avrumi', 'its'], 1, 'The boat owns the sail: <b>its</b>, no apostrophe.', { c: ['Binyamin', 'their'], pay: 'Avrumi got it!' })
   ],
   levels: ['Level 1: who owns it?', 'Level 2: before a thing, or alone', 'Level 3: build and fix'],
   L1: [
@@ -95,7 +95,7 @@ GRU({
     T('The boys lost their oars, and we lost our rope.', ['their', 'our'], OWN, '<b>Their</b> oars. <b>Our</b> rope.'),
     B('The red boat is ours.', PB, 'Alone, no apostrophe: <b>ours</b>.', ['our\'s'], { show: S('The red boat is ___. (ours or our\'s)') }),
     P(FIT, '<b>The lamp lost ___ glass.</b> (the glass on the lamp)', ['it\'s', 'their', 'its'], 2, 'The lamp owns it: <b>its</b>.'),
-    W('Who is right?', '<b>The old map is ___.</b>', ['Nosson', 'their'], ['Tzvi', 'their\'s'], 2, 'Alone, no apostrophe: <b>theirs</b>.', { c: ['Avrumi', 'theirs'] }),
+    W('Who is right?', '<b>The old map is ___.</b>', ['Tzvi Hirsch', 'their'], ['Yehuda', 'their\'s'], 2, 'Alone, no apostrophe: <b>theirs</b>.', { c: ['Avrumi', 'theirs'] }),
     P(FIT, '<b>We sat in ___ seats.</b> (we own the seats)', ['their', 'our', 'ours'], 1, 'We own them: <b>our</b> seats.'),
     T('That hat is my, and this coat is mine\'s.', ['my', 'mine\'s'], TW, 'Alone at the end, both times: <b>mine</b>. No apostrophe.'),
     P(FIT, '<b>The boys hung ___ coats up.</b> (the boys own the coats)', ['his', 'their', 'theirs'], 1, 'The boys own them: <b>their</b> coats.'),

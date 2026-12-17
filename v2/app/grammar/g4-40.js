@@ -44,7 +44,7 @@ GRU({
     P(WR, '', ['Your friend,', 'Your Friend,', 'your friend,'], 0, 'Only the first word: <b>Your friend,</b>', { hint: 'Only the first word gets a capital.' }),
     P(WR, '', ['July, 9 2026', 'July 9, 2026', 'July 9 2026,'], 1, 'The comma goes before the year: <b>July 9, 2026</b>', { hint: 'Where does the year start?' }),
     T('dear zeidy', ['dear', 'zeidy'], 'Tap the 2 words that need a capital.', '<b>Dear Zeidy,</b>: every word of the greeting.'),
-    W('Who is right?', '<b>Which closing is right?</b>', ['Yehuda', 'With thanks,<br>Only the first word gets a capital.'], ['Dovid', 'With Thanks,<br>Every word gets a capital.'], 0, 'Only the first word: <b>With thanks,</b> A closing ends with a comma, not a period.', { c: ['Avrumi', 'With thanks.<br>A closing ends with a period.'], pay: 'Yehuda got it!' })
+    W('Who is right?', '<b>Which closing is right?</b>', ['Binyamin', 'With thanks,<br>Only the first word gets a capital.'], ['Dovid', 'With Thanks,<br>Every word gets a capital.'], 0, 'Only the first word: <b>With thanks,</b> A closing ends with a comma, not a period.', { c: ['Avrumi', 'With thanks.<br>A closing ends with a period.'], pay: 'Binyamin got it!' })
   ],
   levels: ['Level 1: greeting and closing', 'Level 2: the date', 'Level 3: build it'],
   L1: [

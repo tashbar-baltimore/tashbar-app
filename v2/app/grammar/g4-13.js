@@ -47,7 +47,7 @@ GRU({
     So(SORTT, T3, [['the fire burned', 0], ['we will look', 2], ['Zeidy sings', 1], ['Yehuda found it', 0]], 'Past: <b>burned, found</b>. Present: <b>sings</b>. Future: <b>will look</b>.', { hint: 'Already, now, or not yet?' }),
     P(FITV, '<b>Yesterday, Avrumi ___ a map.</b>', ['draws', 'drew', 'will draw'], 1, 'Yesterday: the past. Draw becomes <b>drew</b>.', { hint: 'Did it already happen?' }),
     B('Tomorrow we will visit the shul.', 'Build it. Make it the future.', 'Tomorrow: the future. <b>Will visit</b>.', ['visited', 'visits'], { show: S('Tomorrow we ___ the shul. (visit)'), hint: 'Future: will plus the verb.' }),
-    W('Who is right?', '<b>Last week, Zeidy ___ the box.</b>', ['Nosson', 'opened'], ['Dovid', 'opens'], 0, 'Last week: the past. <b>Opened</b>.', { c: ['Yehuda', 'will open'], pay: 'Nosson got it!' })
+    W('Who is right?', '<b>Last week, Zeidy ___ the box.</b>', ['Tzvi Hirsch', 'opened'], ['Dovid', 'opens'], 0, 'Last week: the past. <b>Opened</b>.', { c: ['Yehuda', 'will open'], pay: 'Tzvi Hirsch got it!' })
   ],
   levels: ['Level 1: when does it happen?', 'Level 2: pick the verb', 'Level 3: build it with the time'],
   L1: [
@@ -97,13 +97,13 @@ GRU({
     P(FITV, '<b>Yesterday, Yehuda ___ the lid.</b>', ['lifts', 'lifted', 'will lift'], 1, 'Yesterday: the past. <b>Lifted</b>.'),
     So(SORTT, T3, [['Avrumi drew', 0], ['Nosson will call', 2], ['Zeidy sings', 1], ['the boys ran', 0]], 'Past: <b>drew, ran</b>. Present: <b>sings</b>. Future: <b>will call</b>.'),
     B('Tomorrow we will open the box.', TIMEB, 'Tomorrow: the future. <b>Will open</b>.', ['opened', 'opens'], { show: S('Tomorrow we ___ the box. (open)') }),
-    W('Who is right?', '<b>Last night, Dovid ___ a note.</b>', ['Yehuda', 'wrote'], ['Binyamin', 'writes'], 0, 'Last night: the past. <b>Wrote</b>.', { c: ['Nosson', 'will write'] }),
+    W('Who is right?', '<b>Last night, Dovid ___ a note.</b>', ['Yehuda', 'wrote'], ['Binyamin', 'writes'], 0, 'Last night: the past. <b>Wrote</b>.', { c: ['Avrumi', 'will write'] }),
     P(FITV, '<b>Every day, Zeidy ___ a song.</b>', ['sang', 'will sing', 'sings'], 2, 'Every day: the present. <b>Sings</b>.'),
     P(WHEN, '<b>Nosson took the key.</b>', T3, 0, '<b>Took</b> is a changed word: take, took. Past.', { keep: true }),
     P(FITV, '<b>Next week, the boys ___ the harbor.</b>', ['will visit', 'visited', 'visits'], 0, 'Next week: the future. <b>Will visit</b>.'),
     So(SORTT, T3, [['we will wait', 2], ['the archivist helps', 1], ['Yehuda found it', 0], ['the box broke', 0]], 'Past: <b>found, broke</b>. Present: <b>helps</b>. Future: <b>will wait</b>.'),
     B('Yesterday Avrumi found the street.', TIMEB, 'Yesterday: the past. Find becomes <b>found</b>.', ['finded', 'finds'], { show: S('Yesterday Avrumi ___ the street. (find)') }),
-    W('Who is right?', '<b>Tomorrow, Zeidy ___ us the shul.</b>', ['Nosson', 'showed'], ['Dovid', 'will show'], 1, 'Tomorrow: the future. <b>Will show</b>.', { c: ['Yehuda', 'showing'] }),
+    W('Who is right?', '<b>Tomorrow, Zeidy ___ us the shul.</b>', ['Avrumi', 'showed'], ['Dovid', 'will show'], 1, 'Tomorrow: the future. <b>Will show</b>.', { c: ['Yehuda', 'showing'] }),
     P(WHEN, '<b>Dovid checks his notes.</b>', T3, 1, '<b>Checks</b>: it happens now. Present.', { keep: true })
   ],
   done: { say: 'I can show when it happens!', pic: '/pics/core-c45-b4-ch1-photo.webp', alt: 'Zeidy holds an old photograph on Chanukah night',
