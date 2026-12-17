@@ -20,7 +20,7 @@
    Story: Book B4, The Map in Zeidy's Attic (the library machine and the 1904 newspaper on film, the archive). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var RO = 'What is it?', ROO = ['a run-on', 'one whole sentence', 'a fragment'];
-var FX = 'Which one fixes it?', WHY = 'Why is it a run-on?', WO = ['It has two sentences and only a comma.', 'It has two sentences and no stop.', 'It has no verb.'];
+var FX = 'Which one fixes it?', WHY = 'What is wrong with it?', WO = ['It has two sentences and only a comma.', 'It has two sentences and no stop.', 'It has no subject.'];
 var JW = 'Which joining word fits the meaning?', JWO = ['and', 'but', 'or'];
 var sp = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
@@ -80,6 +80,7 @@ GRU({
     P(FX, '<b>The page was torn, Zeidy fixed it.</b>', ['The page was torn, but Zeidy fixed it.', 'The page was torn, Zeidy, fixed it.', 'The page was torn Zeidy fixed it.'], 0, 'Keep the comma and add a joining word: <b>, but</b>.'),
     P(FX, '<b>We found the date it was May 3.</b>', ['We found the date. It was May 3.', 'We found the date, it was May 3.', 'We found, the date it was May 3.'], 0, 'A period and a capital: <b>date. It was May 3.</b>'),
     P(WHY, '<b>The trunk was heavy, we pushed it.</b>', WO, 0, '<b>The trunk was heavy</b> and <b>we pushed it</b> are whole. A comma alone cannot join them.'),
+    P(WHY, '<b>Climbed up to the attic.</b>', WO, 2, 'Who climbed? It has no subject, so it is a fragment.'),
     P(WHY, '<b>Zeidy opened the lid the hinges creaked.</b>', WO, 1, '<b>Zeidy opened the lid</b> and <b>the hinges creaked</b> run together with no stop.'),
     P(FX, '<b>The key was gold it was tiny.</b>', ['The key was gold, and it was tiny.', 'The key was gold, it was tiny.', 'The key was gold and, it was tiny.'], 0, 'A comma, then a joining word: <b>gold, and it was tiny.</b>')
   ],
@@ -93,7 +94,7 @@ GRU({
   big: { label: 'Fix Yehuda\'s diary', pic: '/pics/core-c45-b4-ch3-microfilm.webp', alt: 'Reading a 1904 newspaper on microfilm',
     lines: ['<b>Yehuda\'s diary, Sunday:</b>', 'We went to the library the machine was old. Nosson turned the knob, the pages flew by. We found the newspaper. The page was torn Zeidy taped it. The date was right we cheered.'],
     steps: [
-      F('Tap the 4 run-ons.', ['We went to the library the machine was old.', 'Nosson turned the knob, the pages flew by.', 'We found the newspaper.', 'The page was torn Zeidy taped it.', 'The date was right we cheered.'], ['We went to the library the machine was old.', 'Nosson turned the knob, the pages flew by.', 'The page was torn Zeidy taped it.', 'The date was right we cheered.'], 'Only <b>We found the newspaper.</b> is one whole sentence.', { pay: 'Found them!' }),
+      F('Tap the 4 run-ons.', ['We went to the library the machine was old.', 'Nosson turned the knob, the pages flew by.', 'We found the newspaper.', 'The light was dim. We read slowly.', 'The page was torn Zeidy taped it.', 'The date was right we cheered.'], ['We went to the library the machine was old.', 'Nosson turned the knob, the pages flew by.', 'The page was torn Zeidy taped it.', 'The date was right we cheered.'], 'Only <b>We found the newspaper.</b> is one whole sentence.', { pay: 'Found them!' }),
       B('We went to the library. The machine was old.', 'Fix it with a period.', 'End the first sentence: <b>library.</b> Then <b>The</b>.', ['and'], { from: 'We went to the library the machine was old.', to: 'We went to the library. The machine was old.' }),
       B('Nosson turned the knob, and the pages flew by.', 'Fix it with a comma and and.', 'Keep the comma and add <b>and</b>.', ['but'], { from: 'Nosson turned the knob, the pages flew by.', to: 'Nosson turned the knob, and the pages flew by.' }),
       B('The page was torn, but Zeidy taped it.', 'Fix it with a comma and but.', 'Add a comma and <b>but</b>.', ['or'], { from: 'The page was torn Zeidy taped it.', to: 'The page was torn, but Zeidy taped it.' }),
