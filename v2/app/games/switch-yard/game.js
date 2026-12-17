@@ -420,18 +420,21 @@
     var levs = B.PAIR[l.op] ? '' : '<div class="sw-tracks">' + B.tracks[l.op].map(function (t) { return '<span style="--c:' + (B.colors[t] || '#2f6fd0') + '">' + esc(B.label(t)) + '</span>'; }).join('') + '</div>';
     ui.innerHTML = '<div class="sw-panel sw-intro"><small>' + esc(chName(l.ch)) + '</small><h1>' + esc(l.name) + '</h1>' + (STORY[l.ch] ? bubble([STORY[l.ch]]) : '') + levs +
       '<ol class="sw-steps">' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
-      '<p class="sw-ex"><b>Example:</b> <q class="sw-exs">' + esc(h.exSent) + (/^(ask|cmd|kind4)$/.test(l.op) ? '<span class="sw-endbox" aria-label="end mark missing"></span>' : '') + '</q> ' + esc(h.exRest) + '</p>' + (GOAL[l.ch] ? '<p class="sw-goal">' + esc(GOAL[l.ch].text) + '</p>' : '') + go('Start the line') + '</div>';
+      '<p class="sw-ex"><b>Example:</b> <q class="sw-exs">' + esc(h.exSent) + (/^(ask|cmd|kind4)$/.test(l.op) ? '<span class="sw-endbox" aria-label="end mark missing"></span>' : '') + '</q> ' + esc(h.exRest) + '</p>' + (boss(lv) ? '<p class="sw-goal">Chapter finale: more cars, and the Express takes the trains home.</p>' : '') + (GOAL[l.ch] ? '<p class="sw-goal">' + esc(GOAL[l.ch].text) + '</p>' : '') + go('Start the line') + '</div>';
     speak((STORY[l.ch] ? STORY[l.ch] + ' ' : '') + l.name + '. ' + h.steps.join(' '));
     $('#go').onclick = function () { start(lv); };
   }
 
+  /* the chapter finale (GDIR 2, the "boss"): the last line of every chapter has more cars, and the Express comes for its trains */
+  function boss(lv) { var l = B.level(lv), ls = B.levels.filter(function (o) { return o.ch === l.ch; }); return ls.length > 1 && ls[ls.length - 1].id === lv; }
+  function runOf(lv) { var l = B.level(lv), cut = !!B.PAIR[l.op] || B.tracks[l.op].length === 2; return cut ? (boss(lv) ? 20 : 15) : (boss(lv) ? 15 : RUN); }
   /* ---------- 4. a line: RUN cars, a little review from lines he passed, a miss comes back ---------- */
   function deal(lv) {
     var l = B.level(lv), idx = [], i;
     for (i = 0; i < l.count; i++) idx.push(i);
     var pick = null;
     for (var tries = 0; tries < 200; tries++) {   /* shuffled, never three of one track in a row (1.0 review 1: a pattern lets him win without reading) */
-      var a = shuffle(idx.slice()).slice(0, Math.min(B.PAIR[l.op] || B.tracks[l.op].length === 2 ? 15 : RUN, l.count)), ok = true;   /* a cut line: 3 cuts of 5 */
+      var a = shuffle(idx.slice()).slice(0, Math.min(runOf(lv), l.count)), ok = true;   /* a cut line: 3 cuts of 5 */
       if (!B.PAIR[l.op]) for (var k = 2; k < a.length; k++) { var r0 = B.judge(lv, a[k], '').right; if (r0 === B.judge(lv, a[k - 1], '').right && r0 === B.judge(lv, a[k - 2], '').right) { ok = false; break; } }
       pick = a; if (ok) break;
     }
@@ -445,7 +448,8 @@
     var l = B.level(lv); if (!l) return map(); try { if (MUS.a) MUS.a.playbackRate = 1; } catch (e) {}
     if (W && W.setTracks) W.setTracks(colorsOf(lv));
     if (W && W.setNight) W.setNight(l.ch === 'q4');
-    S.slots = B.PAIR[l.op] || B.tracks[l.op].length === 2 ? 15 : RUN;   /* a cut line fills 15 cars, 5 at a time */
+    S.slots = runOf(lv);   /* a cut line fills 15 cars, 5 at a time; a chapter finale has more */
+    if (boss(lv)) setTimeout(function () { if (!R || R.lv !== lv) return; if (W && W.express) W.express(); S.banner('<b>Chapter finale!</b> The Express is coming.'); }, 1500);
     S.filled = 0; S.fresh = false;   /* a new line: the cars on the trains start again (the money and the best streak go on) */
     R = { lv: lv, queue: deal(lv), shown: 0, first: 0, fresh: 0, best: 0, streak: 0, seen: {}, used: {}, golds: 0, gold: 0 };
     R.queue.forEach(function (c) { R.used[c.lv + '#' + c.i] = 1; });
