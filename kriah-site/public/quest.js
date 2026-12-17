@@ -134,11 +134,11 @@ function read(s, stage, ad){
       if(pim && pim.complete && pim.naturalWidth){ pim.className = 'qwpic'; c.insertBefore(pim, c.firstChild); c.classList.add('haspic'); snd('word'); say(`${it.mean}!`);
         setTimeout(() => { fly(c, true); snd('coin', Q.right); setTimeout(next, 750); }, 1500); }   // he read it: now he sees what it is
       else { fly(c, true); snd('coin', Q.right); say(cheer(Q.right, performance.now()-t0)); setTimeout(next, 750); } }
-    else if(tw.length){ fly(c, false); say('Look again.');   // which look-alike did he say? (so the gap finder sees a mix-up, not only "not yet")
+    else if(tw.length){ fly(c, false); say('Let\'s look together.');   // which look-alike did he say? (so the gap finder sees a mix-up, not only "not yet")
       ad.innerHTML = `<p class="qwhat">What did he say?</p><div class="qbtns">${tw.map(o=>`<button class="qno" data-tw="${esc(o.code)}">${o.label}</button>`).join('')}<button class="qno" data-tw="">Something else</button></div>`;
       ad.querySelectorAll('[data-tw]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.tw) return; ad.dataset.tw = '1'; Q.o.record(it, false, ms, b.dataset.tw || null); C().mark(Q.o.S, it.show, false, Object.assign({}, mo, {code:b.dataset.tw || null})); Q.o.save(); delete ad.dataset.tw;
         fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); })); }
-    else { fly(c, false); say('Look again.'); fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); } }));
+    else { fly(c, false); say('Let\'s look together.'); fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); } }));
 }
 const cheer = (n, ms) => n%10===0 ? `${n} in a row of gold! Amazing!` : ms<2500 ? ['Yes!','Fast and right!','Strong!','Like a prince!','Beautiful!'][n%5] : ['Right!','Good!','You got it!','Yes, keep going!'][n%4];
 function fly(c, ok){ const R = Q.W.R, r = c.getBoundingClientRect(), x = r.left+r.width/2, y = r.top+r.height/2;
@@ -225,6 +225,12 @@ function stretch(s, stage, ad){ const moves = [['Stand up tall like a guard!','ð
   card(stage, `<div class="qbig ear">${m[1]}</div><p class="qname">${esc(m[0])}</p>`, 'stretch'); say('Royal stretch! ' + m[0]); Q.W.G.pose(3);
   setTimeout(() => { if(Q){ Q.W.G.pose(1); go(Q.W.front, 'Next', next, 100); } }, 6000); }
 
+/* HEART: the treasure chest: a real word he can read now, a gift (no Right / Not yet) */
+function treasure(w, stage, ad, r){ stage.querySelectorAll('.qcard').forEach(x => { x.classList.add('out'); setTimeout(()=>x.remove(), 500); });
+  card(stage, `<p class="qname">A treasure word!</p><div class="qbig ${bigOf(w)}">${heb(w.show)}</div><p class="qmean">${esc(w.mean)}</p>`, 'chest'); snd('jewel', 3); say('A treasure word! You can read it!');
+  const R = Q.W.R; R.burst(innerWidth/2, innerHeight*.35, 70, ['#ffd34d','#fff6c8','#ffffff'], 420, 1.4, 80);
+  ad.innerHTML = `<p class="qwhat">He reads it to you: <b>${esc(w.say)}</b> (${esc(w.mean)}). It goes into his treasury.</p>`; ad.hidden = false;
+  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; Q = null; GK().close(); oo.onDone(res); }, 1800); }
 /* HEART: two slips in a row: a calm moment with a breathing lantern; the grown-up gets the words to say (WORLD-PLAN 4.8) */
 function breathe(s, stage, ad){ const B = root.KriahHeart.breathe(Q.o.name);
   card(stage, `<div class="qlantern" aria-hidden="true"><i></i></div><p class="qname">${esc(B.kid)}</p>`, 'breathe'); say(B.guide);
@@ -247,6 +253,8 @@ function end(s, stage, ad){
   if(r.pass && r.landDone){ const pic = r.land.pic + '-open'; const v = document.createElement('div'); v.className = 'qcastle'; v.innerHTML = `<i style="background-image:url('${GK().art(pic)}')"></i>`; (Q.W.sc || Q.W.host).appendChild(v); requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add('in'))); }
   const HT = root.KriahHeart, hm = HT && !o.ear && r.pass ? HT.home(Q.L) : null, pr = HT && !o.ear ? HT.praise(o.S, o.day, Q.L, {score:Q.score, total:Q.total, pass:r.pass}) : '';   // HEART: one exact thing to praise; a real line to share at home
   ad.innerHTML = pr ? `<p class="qwhat qpraise">${esc(pr)}</p>${hm ? `<p class="qwhat qhome">${esc(hm.line)} ${heb(hm.show)}</p>` : ''}` : ''; ad.hidden = !pr;
+  const chest = HT && !o.ear && r.pass && typeof Q.i==='number' ? HT.pass(o.S, o.day, r.landDone) : null; if(chest) o.save(true);   // HEART: every 5th lesson passed, a treasure chest
+  if(chest) return go(Q.W.front, 'Open the chest!', () => treasure(chest, stage, ad, r), 1600);
   go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; if(Q.unseat) Q.unseat(); Q = null; GK().close(); oo.onDone(res); }, 1600);
 }
 

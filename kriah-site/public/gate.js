@@ -244,7 +244,7 @@ async function court3(o, K){
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}"><span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court w3');
   const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court w3');
-  if(o.rose){ after(back ? 3000 : 1600, () => { snd('open'); for(let k=0;k<6;k++) after(k*380, () => { run.burst(innerWidth*(.15+.7*Math.random()), innerHeight*(.15+.35*Math.random()), 70, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 440, 1.5, 90); });
+  if(o.rose){ after(back ? 3000 : 1600, () => { if(W3===W && W.ceremony) W.ceremony(); snd('open'); for(let k=0;k<6;k++) after(k*380, () => { run.burst(innerWidth*(.15+.7*Math.random()), innerHeight*(.15+.35*Math.random()), 70, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 440, 1.5, 90); });
       Y.hop(); after(1000, () => Y.set('crown')); }); }
   host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { const d=b.dataset.door; if(host.dataset.going) return;
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }

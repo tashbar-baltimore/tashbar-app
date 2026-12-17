@@ -56,6 +56,14 @@ function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d
   ok(a==='Moshe is now a Gatekeeper!', 'the first rank line ('+a+')'); ok(a!==b && b!==c, 'never the same rank line twice in a row ('+b+' / '+c+')');
   ok(/an Explorer/.test(c), '"an" before a vowel'); ok(H.rankLine({},'','Gatekeeper')==='You are now a Gatekeeper!', 'no name: "You are"'); }
 
+// 6. the treasure chest: every 5th lesson passed, a real word he reads now, never twice the same, never on a land's end
+{ const S=boy(20,3), d=D0+3, got=[]; for(let k=1;k<=15;k++) got.push(H.pass(S,d,false));
+  ok(got.filter(Boolean).length===3 && got.every((w,k)=>!!w===((k+1)%5===0)), 'a chest on the 5th, 10th and 15th lesson passed, none between');
+  const ws=got.filter(Boolean); ok(new Set(ws.map(w=>w.show)).size===3 && ws.every(w=>w.mean && w.say), 'three different real words, each with its meaning ('+ws.map(w=>w.show).join(' ')+')');
+  ok(ws.every(w=>[...C.skillsOf(w.show)].every(id=>['solid','once'].includes(Y.state(S,id)))), 'every chest word is made only of what he has read right');
+  const S2=boy(20,3); for(let k=1;k<5;k++) H.pass(S2,d,false); ok(H.pass(S2,d,true)===null, 'a land\'s last lesson: the castle opens, no chest');
+  const S3=boy(20,3); for(let k=1;k<5;k++) H.pass(S3,d,false); ok(JSON.stringify(H.pass(S3,d,false))===JSON.stringify(got[4]), 'the same record gives the same word (nothing random)'); }
+
 // words a boy sees: short, warm, never harsh
 { const lines=['Welcome back, Dovi! Your lights stayed on.','Ches was tricky. Not today!','Last week: 4 letters. Today: 9!','You know these. Read them!'];
   ok(lines.every(l=>l.split(/\s+/).length<=7), 'the guide\'s lines are short (7 words or fewer)');
