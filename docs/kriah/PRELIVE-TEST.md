@@ -42,8 +42,8 @@
 11. **Finish the lesson.** *Should:* stars, a short line for the grown-up (what he read on his own). Out the door: the courtyard cheers him.
     A light in the room comes on for each letter he knows for good (right 3 times in a row, on 2 different days), so the
     first lights come on from his second day, not after his very first lesson.
-12. **Finish a land** (for a fast try, use the strong reader from 8). *Should:* the land's gate check; when passed, "The castle is yours!" and the
-    room shines in full. A new rank (and its ceremony, skipped with one tap) comes only with some lands: Gatekeeper after
+12. **Finish a land** (for a fast try, use the strong reader from 8). *Should:* the land's gate check; when passed, "The castle is yours!", the
+    room shines in full, and back in the courtyard the General says "You won the Letter Fortress!" (each land's name). A new rank (and its ceremony, skipped with one tap) comes only with some lands: Gatekeeper after
     the whole Alef-Beis (the third land), then Palace Guard, Captain, Advisor, Prince. The first land gives no rank.
 13. **Next day / the warm-up.** Come back the next day. *Should:* the General greets him from his own record: "Welcome back!", or, if something slipped yesterday, its name ("Ches was tricky. Today you'll get it!"); the lesson opens with a few things he already
     knows (a win in the first minute); what he slipped on comes back in his warm-up.
