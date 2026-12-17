@@ -34,11 +34,13 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 
 - `v2/tests/half.js` now also lists g0-math (Kindergarten, 13 lessons, `game: ""`: Finish, no game half). Note left for 2L0 in `v2/app/g1-math/HANDOFF.md` (its decision: a K rung in a game, or "none yet").
 
-## Session session_01BjtXCSEccuT3QHLhqX9By7 (2026-12-17, from 05:56 UTC, PROMPT-V6 seat H; rules hash read: edccd4b27)
+## Session session_01BjtXCSEccuT3QHLhqX9By7 (2026-12-17, from 05:56 UTC, PROMPT-V6 seat H; rules hash read: 2bce9bf86 (MISTAKES 85-86, not about the map))
 - half.js failed: grammar/g2-26 (GRAM.L02.25) is built and The Switch Yard D1 lists it in `also`. Mapped ('describing words: what kind'). D1 has no how-many cars: note for 3G below.
 - mk.py: Level 3 and Level 6 math rows kept their built page only under `plan` (empty `lesson`), so 14 built lessons had no rules check, no Core Program link and no game half. mk.py now uses `plan` as the lesson when the page exists and status starts "built". Then expr7 (V7) and eq7 (Q7) showed as ready Sky Bridges rungs: mapped. The 5 Level 3 rows (time3, geo3, per3, unit3, dec3) got `none yet: ...` (no game practices them). frac7 stays "(game to find)": Finish.
 - Looked (scale 1, 1366 and 390): eq7 → FIND X bridge with the keypad; expr7 → LETTERS AND ROOTS; g2-26 → THE MARKET LINE, Describing Words 1; dec3 → Finish. 0 page errors. half.js 0 FAIL. Review BLEND-3 asked.
 - half.js listed no g7/g8 math: added. frac7, prop8, scale8, pct8 had '(game to find)': picked 'The Sky Bridges (level to come)' (most Level 7 rows name it; typed multiply/divide answers), so the boy sees the Coming soon card. 2L/2L2 may change it in program.json; then run mk.py.
+- Sweep 06:05 UTC: every one of the 198 HALF.map lines opened straight from its link at 390: 0 page errors; each shows its line's title, or (the Yard) an order that matches the skill (K1 'Build 8', K3 '1 and ? make 10', pv4 '1 or 10 more or less'). Not kept as a kit test (8 minutes); script idea: load HALF.url(h) for each line, wait 3.5 s, collect pageerror.
+- 102 built lessons show "Coming soon" (Yard 41, Switch Yard 37, Case Files 13, Sky Bridges 10, Snowline 1): full list `v2/app/stage/COMING-SOON.md` for the game seats; half.js now prints the counts every run.
 - Notes for game seats: 3G: D1's example says "red tells more about ball" (small first letter, rule 14; D2 had the same), and D1 could add how-many cars (two, three) for g2-26. 2G2: the gem counter shows a 💎 emoji (MISTAKES 10).
 
 ## Next (exact)
@@ -47,7 +49,7 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 2. When 2L fills `game`/`code` in program.json for the 19 math lessons: run `mk.py` (plan.js) and `node v2/tests/half.js`.
 3. When a game adds a level whose lesson is built: add the line to `HALF.map` (the test fails until it is there).
 4. Between those: review the oldest unreviewed queue batch (never my own).
-5. NOW (2026-12-17 06:30): BLEND-3 waits for review. Meanwhile: run half.js after each new built lesson lands (g2-27..30 have no Switch Yard rung yet; g7-math lessons have "(game to find)"), and review the oldest unclaimed queue batch.
+5. NOW (2026-12-17 06:17 UTC): BLEND-3 waits for review. Meanwhile: run half.js after each new built lesson lands (g2-27..30 have no Switch Yard rung yet; g7-math lessons have "(game to find)"), and review the oldest unclaimed queue batch.
 
 ## Decided (and why)
 - Readiness comes only from `HALF.map` (the test checks each line against the game's bank), so the stage never loads a game's bank.

@@ -1,0 +1,46 @@
+{
+  "batch": "SKY-GDIR-2",
+  "reviewer": "session_01BjtXCTDPUBxtw94zNRwtEq (every PROMPT-V6 section 2 seat taken; built none of The Sky Bridges)",
+  "date": "2026-12-17",
+  "version": "claude/v2-all at a6519eecd",
+  "how": "Built 2.0 (node v2/build.js), served the built site, and played it as a boy at scale 1. At 1366x768 from fresh storage: the title, the 3-picture story, then the whole first road (C1, 20 bridges, with one short beam on purpose) to the Great Gap, the market and the end card. At 390x844: M4, 7 facts with a short beam (30 for 4 x 8) and a long one (7 for 1 x 4), plus a Check the beam turn, a Who's right? and a Pick. Pictures every 0.3-1 s through each miss. All 15 game-sky pictures in the code reach the built site (each is written in full as /pics/...). Looked at all 12 GAMES-SKY-4 pictures against the picture rules. Two-right test on every Who's right?, Pick and Check the beam turn I met, and on the bank's choices code. No page errors. Feel timing could not be measured: headless draws at 6-15 fps and world.js caps each frame step at 0.05 s, so its clock runs slow (I measured 4-5 s from landing to the next fact; at 60 fps that is about 1.5-2 s). node v2/tests/sky-bridges.js: 10 OK, 0 FAIL.",
+  "verdict": "Needs work (no wrong answers; graphics is held at 2 by two code-built buildings; story and suspense still 3, which are 2G2's next steps)",
+  "wrong": [],
+  "rules": {
+    "1 every answer right": "Pass. Who's right? 7 + 3 (11 / 10 / 0), 9 + 3 (13 / 14 / 12) and 4 x 6 (24 / 23 / 28); Pick 10 + 2 (13 / 22 / 12) and 4 x 4 (16 / 17 / 20); Check the beam 9 x 4 'I built 36!'. Each has exactly one right number. A fact has one answer, so no second choice can also be right. A right 'It fits' pays nothing (RULES 12).",
+    "2 picture rules": "Pass. The boy (kippah, tzitzis), Reb Ezra, four villagers (men and boys), the cart, pines, rocks, three story pictures and the skies: boys and men only, modest, no words. The tower on the village in open-1 to open-3 is a plain stone tower with no symbol (looked at full size).",
+    "12 no guessing": "Pass. Who's right? and Pick give 3 choices; It fits / Fix it pays nothing when right.",
+    "13 round a and g": "Pass. Andika on the title, story, question, keys and end card.",
+    "15 a mistake is seen": "Pass at 1366 (6 - 3 typed as 1: the beam gives way, the boy drops into the net with a falling plank, stands, climbs back, then one line 'Too short! 6 - 3 = 3.' and the outline). Pass at 390 for the long beam (red planks stick out past the far edge, 'Too long! 1 x 4 = 4.'). The short beam at 390 works too (he walks out, the beam drops, he climbs the far ladder), but see change 3.",
+    "17 real pictures": "Needs work: the windmill (world.js 148: a cylinder tower and a cone cap) and the well (world.js 153: cylinders) are built from default 3D shapes in the game's own code. They are not library models and are not in the HANDOFF's Stand-ins table. The house, gate, lanterns, crystal, eagle and peaks are library models (game-house-2 etc.), which is the HOS QUESTION 2G2 already wrote. The crystal count and the hear button are emoji characters (game.js 148 and 353: a gem emoji; 188: a speaker emoji), on the HUD and the end card."
+  },
+  "scores": {
+    "1 story": 3,
+    "2 suspense": 3,
+    "3 movement": 4,
+    "4 graphics": 2,
+    "5 feel": 4,
+    "6 mistakes": 4,
+    "7 new": 4,
+    "8 progress": 4,
+    "9 sound": 4,
+    "10 skill": 4
+  },
+  "score_notes": {
+    "1 story": "The opening is now shown, not read: three painted pictures that drift, one spoken line each ('Last night a big storm broke the sky bridges.' / 'The villages are cut off. Our friends are calling us!' / 'Take the cart, bridge builder. Your answer is your beam!'). It is the best opening of any 2.0 game I have seen. It stays 3 until the finale pays it off: at the market the end card covers the scene, and nobody he saved greets him.",
+    "2 suspense": "Unchanged by this step: the storm at bridge 10 and 'The Great Gap! Three beams to the market!' Step 4 (a big final level) is 2G2's next step.",
+    "3 movement": "Painted people change pose as they walk, think, cheer and climb. The windmill turns, the cart rolls after him, islands bob and the net swings. Raised from 3.",
+    "4 graphics": "A big step: the cast, cart, pines, rocks and painted sky are real pictures, and at 390 the boy is about 55 px tall. Held at 2 by GREAT-GAMES 4 ('a game with a code-drawn person, building or prop scores at most 2') because of the mill and the well. Without them I would give 3-4.",
+    "5 feel": "Code: a short freeze when the beam lands (hitStop), a streak tone that climbs, and the next fact 120 ms after the walk. Timing not measurable here (see how). GDIR to confirm at full speed.",
+    "6 mistakes": "Seen at both sizes, short and long (see rule 15)."
+  },
+  "change": [
+    "1. Graphics (RULES 17): take the mill and the well out of world.js's own shapes. Use a library model or picture if one fits; if not, put both in the next kit order with the HoS question models, and list them in the HANDOFF Stand-ins now. Replace the gem emoji (HUD, end card) with the library's game-crystal-flat picture, and the speaker emoji on the hear button with the kit's icon.",
+    "2. Phone header: at 390 the fix screen still says 'NOW YOU: BUILD IT RIG...' (cut off; GDIR saw it at 03:42). Use a shorter label that fits, such as 'Build it right', or let it wrap.",
+    "3. Rule 15, 'what was missing is visible', on big facts: at 390, 30 for 32 leaves a gap of 2 thin planks you can hardly see, and the outline spans the whole bridge. Make only the missing planks glow, or put the count in the line ('2 short! 4 x 8 = 32.'). Do the same with the extra planks of a long beam."
+  ],
+  "also": [
+    "The crystal says 'Answer fast to catch it.' on the very first road (C1). It costs nothing if missed, so I let it pass, but GREAT-GAMES 2 keeps time pressure for roads he has passed; GDIR may want it there only.",
+    "Story finale and suspense (2G2's step 4) are next in its HANDOFF; I did not count them against this step."
+  ]
+}

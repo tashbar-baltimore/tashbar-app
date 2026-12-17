@@ -1,6 +1,6 @@
 # Midbar Dash 2.0 · picture order 9: animated runners with real depth (2026-12-15)
 
-Status: **SENT 2026-12-16** by email to the HoS's image account from the 01@ mailbox (thread "Tashbar picture order 9: 13 pictures, Midbar Dash 2.0 animated runners"), with the cast reference attached. Check that thread for replies.
+Status: **ALL 13 RECEIVED (Art Inbox 2026-12-16 13:59-14:40 UTC), checked cell by cell and in `art/` 2026-12-17 by seat ART** (slices: run16 and act `-1..-4` = frames 1-4, 5-8, 9-12, 13-16 at 256 px a cell; turn `-1,-2` = swerve left frames 1-3, 4-6 and `-3,-4` = swerve right; zeidy `-1,-2` = poses 1-2, 3-4 at 512 px; originals are the whole sheets; a 2 px edge halo trimmed on turn, act and zeidy, a faint glow is left on Yehuda's turn sheet). Was: SENT 2026-12-16 by email to the HoS's image account from the 01@ mailbox (thread "Tashbar picture order 9: 13 pictures, Midbar Dash 2.0 animated runners"), with the cast reference attached. Check that thread for replies.
 
 Why (HoS 2026-12-15: "No more this whole like stick figure nonsense ... very plain graphics"; card `docs/v2-all/pieces/midbar-dash.md`, rebuild list 5): the four runners are painted flat cut-outs, one view from behind, 10 frames. In a 3D world that looks flat when he changes lanes, falls, or reaches the camp. This order gives each boy a smooth 16-frame run, real turning views for lane changes, and the moves the 3D game needs. It also re-sends Order 8 (sent 2026-12-01, never arrived: `dash-act-*`).
 

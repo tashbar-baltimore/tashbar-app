@@ -121,7 +121,7 @@ HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.
 | pines, rocks (islands, landmarks, far islands) | painted cut-outs | GAMES-SKY-4 items 5-6 |
 | the story opening | 3 painted pictures with Reb Ezra's line each (`game.js` story()) | GAMES-SKY-4 items 7-9 |
 | kept, allowed by RULES 17 (3D shapes under painted textures): islands, spires, planks, ropes, the safety net and ladder, market stalls, mill, well | | none needed |
-| **still stand-ins:** houses, gate, lanterns, crystal, eagle, snowy peaks (shared library 3D models, painted textures but not painted pictures for this game) | | HOS QUESTION: may the shared painted library models stay? If not, they go in the next kit (GAMES-SKY-5). |
+| **still stand-ins:** houses, lanterns, crystal, eagle, snowy peaks (shared library 3D models, painted textures but not painted pictures for this game) | | HOS QUESTION: may the shared painted library models stay? If not, they go in the next kit (GAMES-SKY-5). |
 The code-built people (person(), face()) are gone from `world.js`. The game sky pictures (game-sky-day/gold/dusk/night) are in `art/` but not used yet: the sky is a painted gradient dome now; next step below.
 
 ## Later 2026-12-17 (same session)
@@ -141,3 +141,10 @@ The code-built people (person(), face()) are gone from `world.js`. The game sky 
 - DONE: GAMES-SKY-4 placed (painted boy, Reb Ezra, villagers, cart, pines, rocks; story opening of 3 pictures with a voice line each; painted sky backdrop from game-sky-day/gold/dusk-1 that turns with the road). Seen at 1366 and 390. Sky test 10 OK on the cut-outs.
 - Decided: panels always face the camera and flip when walking left; Reb Ezra kneels at the ladder while the boy climbs; the story plays once before the first road, "Watch the story" on the title replays it; on a phone each story picture is framed on its people (STORY[k][3]).
 - EXACT NEXT STEP: ask GDIR to re-score (LANES row). Then PROMPT-V6 2A step 4 (suspense): a big final level, and the finale with the painted villagers cheering (check it at 390). Then the last stand-ins (houses, gate, lanterns, crystal, eagle, peaks: HOS QUESTION above, or kit GAMES-SKY-5).
+
+## 2026-12-17 ~06:10 UTC (seat 2G2, PROMPT-V6 2A step 4, rules hash edccd4b2)
+- DONE: THE STORM GATE. The last level of every chapter (A7, FX, MQ, M6, MX, MT, FP, Q7, found from B.levels, not a fixed list) turns its last 4 bridges into a night storm: banner, boss music, wind, night sky (game-sky-night-1) with the lightning photo (lightning.webp) flashing in it every 3.5-6.5 s, fog, cloud sea and painted cut-outs tinted dark. No timer comes with it (GREAT-GAMES 2); the fuse rules are unchanged. `bossRoad()` in game.js, `night(on)` in world.js; reset() clears it.
+- DONE (HoS look 2026-12-17: "the gate looks dumb ... that little net looks dumb"): the code-drawn stone gate is gone; that island setting is now a grove of painted pines and rocks. The safety net and ladder stay hidden and snap open only as a short beam creaks, then fold away when he is home.
+- Decided: night is a tint toward dark blue, not black, so the question card and the numbers stay easy to read.
+- Sky test 10 ok, 0 FAIL; GDIR asked to re-score (SKY-GDIR-2 row updated).
+- EXACT NEXT STEP: the finale with the painted villagers at 390; then the last stand-ins (houses, lanterns, crystal, eagle, peaks: HOS QUESTION in the table, or kit GAMES-SKY-5).
