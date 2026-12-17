@@ -881,6 +881,10 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   (kksound room(): low hush, soft crackle, far chord; gate.js land3 plays it instead of the birds when the lesson is in a room).
   FIXED for ROOMS-STAGE (site.css .kkicon, one word): `all:unset` made the room's Out icon inherit pointer-events:none from .qtop,
   so a boy could not leave the room (the canvas took the tap). play-doors now checks the Out icon can be tapped.
+- 08:35 DONE E15 the Warm-up Garden in 3D (gate.js garden() uses land3 + createLand with kk-warmup-garden; the picture scene stays the
+  fallback), E16 the new-rank ceremony (General kneels then cheers; W.ceremony(v): half circle or aisle of honour, alternating via
+  localStorage kk:cere; ~11 s; nothing waits on it). **FOR HEART:** the ceremony is in (court3 `o.rose`); "skippable by the grown-up" is met
+  because no door or button waits on it; your crown/praise lines can hook in there (gate.js court3, the `if(o.rose)` block).
 - NEXT: the road and the gate feel (WORLD-PLAN 1.1: the kingdom alive outside: more life by the
   water, birds, the light); when ROOMS-2 door leaves arrive, use them in `D.leaves`; keep play-doors, play-local passing.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
