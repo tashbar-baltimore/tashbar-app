@@ -191,3 +191,6 @@ The HoS's note at the top of this card, and REV5's two musts (`reviews/sky-bridg
 ## 2026-12-17: THE STORM GATE; gate and net fixed (seat 2G2)
 - The last level of each chapter ends in THE STORM GATE: its last 4 bridges at night (game-sky-night-1), lightning (lightning.webp) every few seconds, wind and boss music. No timer (GREAT-GAMES 2).
 - HoS look: "the gate looks dumb ... that little net looks dumb". The code-drawn stone gate is replaced by a grove of painted pines and rocks; the safety net and ladder stay hidden and snap open only when a short beam gives way.
+
+## Chapter c9 "The High Peaks" (2026-12-17, 2G2)
+Five Grade 7-8 levels for the map rows that said "level to come": F7 fractions × and ÷ (MATH.FRAC.L07.01), RA rationals + and − (MATH.NUM.L08.01), RB rationals × and ÷ (MATH.NUM.L08.03), S8 simplify expressions (MATH.ALG.L08.03), E8 two-step equations (MATH.ALG.L08.04). 24 facts each, every answer a whole number above 0, a worked line for each, a likely wrong answer for the friends' beams. Still to come: story8, ineq8, prop8, scale8, pct8.

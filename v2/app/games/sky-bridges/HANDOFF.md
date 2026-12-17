@@ -163,3 +163,10 @@ The code-built people (person(), face()) are gone from `world.js`. The game sky 
 - Self-score (honest, after these steps): story 4, suspense 4, movement 4, graphics 3 (library houses/lamps/peaks wait on GAMES-SKY-5), feel 4 (not measured on a Chromebook), mistakes 4, new 4, progress 4, sound 4, skill 4.
 - Sky test 10 ok, 0 FAIL (14:40); SKY-GDIR-3 re-score asked. GAMES-SKY-5: not in the Art Inbox at 14:40 (waits on it).
 - EXACT NEXT STEP: while SKY-GDIR-3 waits, review the oldest open queue row I did not build. Then graphics: place GAMES-SKY-5 when it is in the Art Inbox (houses, lamps, crystal, eagle, peaks); the planks are flat boxes (a painted plank texture from the library if one fits).
+
+## 2026-12-17 (2G2): chapter c9 "The High Peaks", 5 Grade 7-8 levels
+- Levels F7 (fractions × and ÷, MATH.FRAC.L07.01), RA (rationals + −, NUM.L08.01), RB (rationals × ÷, NUM.L08.03), S8 (simplify, ALG.L08.03), E8 (two-step equations, ALG.L08.04); 24 items each, op `ex`, every answer a whole number above 0 (node check over all 120), worked lines checked; mixed numbers shown as ½ ¼ ⅓ etc. so "1 1/2" never reads as "11/2". How-to steps in help.js (worked examples differ from every card).
+- program.json: those 5 rows now say "The Sky Bridges, level F7/RA/RB/S8/E8"; mk.py run. Still "(level to come)": story8, ineq8, prop8, scale8, pct8 (their lessons wait on MATH-L7-B review).
+- Looked: RA at 390 with a miss ("2 planks short! −¼ + 5¼ = 5."), E8 at 1366, F7 at 390: no errors.
+- Self-score unchanged (all 4, graphics 3).
+- EXACT NEXT STEP: GDIR re-score waits (SKY-GDIR-3; never wait on it). Place GAMES-SKY-5 when it is in the Art Inbox. Build levels for the last 5 "(level to come)" rows once MATH-L7-B passes. Meanwhile review the oldest open queue row I did not build.
