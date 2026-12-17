@@ -856,8 +856,8 @@ function room(r){
   const bg = r.one ? `<img src="${roomPic(r)}" alt="">` : [1,2,3].map(n=>`<img src="${roomPic(r,n)}" alt="">`).join('');
   let body='';
   if(r.id==='treasury') body=treasureTiles();
-  else if(r.id==='library'){ const cm=((K.S.course||{}).met||[]).map(t=>/^[a-z]/.test(t)?'N:'+t:'L:'+t), met=K.BANK.filter(i=>['let','nek'].includes(i.step)&&((K.S.items[i.id]&&K.S.items[i.id].h.length)||cm.includes(i.id))&&pegFor(i));   // met in practice or in the course
-    body=`<div class="row" style="justify-content:center;margin-bottom:12px"><button class="gold" data-go="page">Read a page (with a grown-up)</button></div><p>Every letter and nekudah you have met. Tap one to see it big${window.KriahTracer?' and trace it':''}.</p>
+  else if(r.id==='library'){ const cm=((K.S.course||{}).met||[]).concat([...(window.KriahCourse?KriahCourse.knownBefore((K.S.course||{}).at||0):[])]).map(t=>/^[a-z]/.test(t)?'N:'+t:'L:'+t), met=K.BANK.filter(i=>['let','nek'].includes(i.step)&&((K.S.items[i.id]&&K.S.items[i.id].h.length)||cm.includes(i.id))&&pegFor(i));   // met in practice or in the course
+    body=`<div class="row" style="justify-content:center;margin-bottom:12px"><button class="gold" data-go="page">Read a page (with a grown-up)</button></div>${met.length?`<p>Every letter and nekudah you have met. Tap one to see it big${window.KriahTracer?' and trace it':''}.</p>`:''}
      <div class="pegshelf">${met.map(i=>`<button class="pegmini" data-peg="${esc(i.id)}"><span class="pegpic" style="--fade:${fadeOf(i.id)}">${pegFor(i).svg}</span><small>${esc(pegFor(i).name)}</small></button>`).join('')||'<p class="muted">Your shelf fills up with every lesson.</p>'}</div>`; }
   else if(r.id==='trophies'){ const CS=courseStats(), days=[...new Set((K.S.days||[]).map(d=>d.day).concat(CS.days))].sort((a,b)=>a-b); let best=0,run=0; days.forEach((d,i)=>{ run=(i&&d===days[i-1]+1)?run+1:1; best=Math.max(best,run); });
     const cat={}; (K.S.catches||[]).forEach(c=>{ cat[c.pair]=Math.max(cat[c.pair]||0,c.hit); });
