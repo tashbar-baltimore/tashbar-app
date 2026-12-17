@@ -450,3 +450,29 @@ Found for SPINE / CHECK (course.js, not mine to change):
 - Once SPINE reads every lesson from course-items.js, `made()` and `rulePattern()` in course.js can be deleted (PROMPT B6).
 NEXT (ITEMS): KRIAH-WORDS-1 pictures: when they arrive, their words are already `real` items with meanings (WPIC); add any
 new picture word to its lesson's lists by hand. Then help PROOF (letter-by-letter eye over SPINE's repair-lesson items).
+
+## SPINE seat (THE ONE SYSTEM, its core), session_01RanvknDTn7xMNSaxKqRBGf, branch `claude/kriyah-system`
+What the HoS asked (2026-12-17): "a real system that works and really takes kids from the beginning and the end and fills all gaps. No randomness junk."
+- **B1 one map of skills** (`course.js`): ids `L:<letter>` `N:<nekudah>` `RU:<rule>` `B:<beat>` `PH:<line>` (L/N/B are brain.js's own ids).
+  `skillsOf(show, kind, answer)`, `teachOf(id)`, `SEQ[i].teaches` (gate skills) and `SEQ[i].beats`; `stepOf(id)` = brain.js step (brain steps are a view).
+  `need()` now also knows the doubling dagesh (אִמָּא needs the dagesh lesson), so no doubled word appears before lesson 52.
+- **B2 one record per skill** (`system.js`, new): `S.sys.r[id] = [[day, ok, hint, src]...]`. SOLID = last 3 right, 2+ days, no hint (placed entries
+  never count); SLIPPING = 2 of last 4 wrong. All numbers in `TUNE` at the top of system.js. A slip is blamed on the look-alike the grown-up
+  tapped, else on the newest not-solid skills of the item (so a forgotten Kometz is found through its look-alike code NTWIN:kometz|pasach).
+- **B4 the day**: warm-up (`warmup()`, replaces review): slipping first, then right-once (letters/nekudos/rules before beats), oldest first, max 8,
+  only taught skills, items from fixed lists (ITEMS' lists, WORDS, lines; a lone beat never starts with a soft ב כ פ ת; גּ דּ dotted). Then the lesson.
+- **B5 gates**: lesson = check 90% + every `teaches` skill read right (no hint) in it; land check also needs every land skill solid or right once.
+  Repair: a skill wrong 3 times in a row (taught before today's lesson) -> `rep:<id>` lesson (its skill + look-alikes), then back. `course.next(S)`.
+- **B3 placement** (`placePage()` in app.js, logic in system.js): letters by name, nekudos (2 beats + a word), each rule 4 real words, siddur lines;
+  a section stops after 3 misses; start = first lesson with a miss; grown-up confirms ("Start him at ..." / "Start at the first lesson");
+  `placeApply` marks everything before as right once. The old checkup and its skip offer are no longer reachable (code still there, B7 removes it).
+- **B6 integration**: lessons read ITEMS' `course-items.js` (wedo/youdo/check, check2 when the lesson comes back); `pick` items count only the
+  letter asked and the grown-up sees "Ask: Which one is Beis?". `made()` deleted.
+- **B8** the grown-up's "In the course" card (map page): now, lands (solid / right once / slipping), counts, slipping now, tomorrow's warm-up and why, repairs.
+- **Checks**: `node kriah-site/tests/spine.test.js` (in tests/run.js: never-errs 62 days; Beis/Kaf + Daled/Reish mixer found next day, repaired;
+  forgets-Kometz repaired; same items twice; placement; solid/slipping numbers), `play-course.js`, `play-local.js` (placement screens).
+- **For CHECK** (not mine): play-local "no tile is a lone Cholam/Shuruk Vav" fails now and then: Build the word picks a random word, and in
+  מִצְוֹת-like words the Vov with Cholam after a Sheva is a real beat ("vos"); the check (or piecesOf) should allow it.
+- **NEXT (SPINE)**: B7 one ladder: rankOf = lands passed only; grown-up home's gold = Today's lesson; Today's practice and the race fold
+  into the course (race -> Warm-up Garden, never counts); PRACTICE's rule-first Fix it now into quest fix(); a row for each old door in
+  `docs/kriah/ONE-LADDER.md` before removal; play-local follows. Then the preview for the HoS (FRONT's notes: how to update the artifact).
