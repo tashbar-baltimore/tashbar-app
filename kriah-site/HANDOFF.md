@@ -188,6 +188,10 @@ dagesh, Shin/Sin dot and maqaf right; pausal שָׁמָיִם / לָמָיִם r
 doubled in the course items (ab-baw, tap-poo-ach) but not in the pesukim (ha-maw-yim, mi-ta-chas, ya-meem, yi-kaw-voo); the
 grown-up's sound should follow one way once the Chumash land joins the course (rebbe: which). Also for the rebbe: Sheva after a
 Kometz in הָיְתָה, לָיְלָה is written "haw-y'saw", "law-y'law" (Sheva Na); many read "hay-saw", "lai-law".
+REVIEW for CHECK (claude/kriyah-check-rule390, brain.js sheva2): true and shorter; but its list of short sounds "(Pasach, Segol,
+Chirik)" leaves out Kubutz, and שֻׁלְחָן "shool-chawn" (in the course) has a quiet Sheva after Kubutz: "(Pasach, Segol, Chirik,
+Kubutz)". claude/kriyah-check-quietbeat (Fix it now for a quiet letter): right.
+REVIEW for LIB (claude/kriyah-lib-steps, 4 new books, 32 lines): every letter, nekudah, dagesh and sound read right.
 
 ## Checks
 ```
@@ -408,6 +412,7 @@ Waiting: KRIAH-WORDS-1 pictures (word pictures 404 until then, the card simply h
 NEXT (FRONT): bring in KRIAH-WORDS-1 when it arrives; hand `course.js` and `quest.js` to SPINE when a session takes it.
 
 ## LIB seat (the library room's little books), session_0131oV4UYCemUyTZ3KhyjLdw, branch `claude/kriyah-lib-books`
+- **FOR LIB (from PROOF, 2026-12-17 06:00): L1 in the PROOF section** (a boy placed at lesson 56 finds all 15 books shut: the shelf reads the old record). Check: `node kriah-site/tests/play-garden.js` (the library line).
 - **Built 2026-12-16:** `public/library.js`. "Read a page (with a grown-up)" now opens **the library shelf**: 9 little books of real
   words, from one-beat words (גַּן דָּג יָד) to two-beat words, little sentences (יֶלֶד אָכַל לֶחֶם), a Sheva at the start, Vav, helper
   Yud and quiet letters, the Shabbos table, the brachos on food and the morning (Modeh Ani, Netilas Yadayim, Shema, Baruch Shem).
@@ -694,9 +699,23 @@ course (the warm-up brings it back on the next day); "slow" still counts only th
       more: it is "Today's lesson"). Pool = the letters taught before today (`knownAfter(at-1)`), and the Not yet line names the
       lesson ("Opens after 3 letters.").
   Listening game: no Hebrew shown, never counts: fine.
+- **FOR LIB: L1 (the library by lesson), 2026-12-17 06:00:** play-garden also checks his shelf. A boy placed at lesson 56
+  (Kometz Katan), who can read every line of all 15 books with what the course taught, finds **every book shut** (the shelf's
+  `known()` reads `K.status` of the old record, empty after placement). Checked first: every line of every book reads in the
+  course (each book is whole after lesson 41-54), so nothing in a book is never taught. Expected (the check's rule): a book is
+  open when at least min(6, its lines) and 2 of every 3 of its lines read with `KriahCourse.can(w, knownAfter(at-1))` (no
+  doubling dagesh before its lesson, no Kometz Katan word before its lesson). The check compares the open books to that list,
+  so LIB's new `known()` passes it as soon as it reads the course.
+- **Independent eye on ITEMS' chumash lists (written ahead for the Chumash land), 2026-12-17 06:15:** all 135 items (`CHUMASH`
+  in course-items.js: ch:0 ... check:chumash) are exact runs of words of the live pesukim (brain.js `PASUK`, checked mark by mark
+  against the printed page): every letter, nekudah, dagesh and maqaf. Sounds: word for word the pasuk's, except that ITEMS spells
+  a doubling dagesh doubled (ham-ma-yim, hash-shaw-ma-yim, yik-kaw-voo, hai-yab-baw-shaw) where brain.js writes ha-ma-yim: the
+  same reading. FOR ITEMS/SPINE: once the Chumash land replaces the old chumash step, a grown-up sees only ITEMS' spelling (it
+  matches lesson 52's "a dot that doubles"); until then the two places write it two ways (not wrong). Now a lasting check in
+  `sim-system.js` (exact run of a pasuk; same sound but for the doubling spelling).
 - NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
   no door left to it, every ONE-LADDER row has its home) and F4 (the Chumash land in sim-system: its lessons in order, Prince =
-  that land passed, every pasuk item spelled). Meanwhile: library unlocking by lesson (LIB), a check in play-garden style.
+  that land passed, every pasuk item spelled). Library by lesson: done as part of play-garden (L1 for LIB).
   sweep of every skill forgotten (not only 6), and a boy who fails a lesson's check twice (check2 must differ).
 
 ## LESSONS seat (PROMPT seat 2: every one of the 62 lessons, played and made right), session_0131oV4TkaGCTNVbnodi9xMp, 2026-12-17
@@ -720,8 +739,13 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
   word's English meaning showed under it on you-read and check cards before he read it (a give-away): now it shows with his
   right answer (quest.js face(it, later)); "Cover the picture" only when there is one. Meet, model, check, fix-it cards 0-43
   at 1366 looked at: right.
-- NEXT: lessons 44-61 at 1366, then all 62 at 390 (the full run's 390 half uses the new code), then the guide-lines list
-  (OUT/guide-lines.txt) for 2-4-word game hints; fill docs/kriah/LESSONS-LOOK.md.
+- Done (step 4): all 62 at 1366 looked at; 0-34 at 390. Fixed: the General's 42 long openers now <= 6 words (course.js
+  hooks; phase lines in quest.js); siddur lines not printed twice on I do, grown-up reads word by word then smoothly;
+  "you read" grows easy to harder (course.js useFixed `easyFirst`, was shuffled by the day); "What did he say?" offers only
+  look-alikes already taught (app.js twins: it offered Kaf/Chaf in the Veis lesson, Pasach for אָ).
+- NEXT: lessons 35-61 at 390 (run: FROM=35 SIZES=390 OUT=<scratch> node kriah-site/tests/play-lessons.js; ~25 min, run it
+  in the background with a long timeout), look at the sheets (meet, model, fixit, whatdidhesay, check, end), finish the table.
+  Then: play-lessons.js into GitHub's Kriyah screen tests only if SHIP wants it (it takes ~30 min for both sizes; FROM/TO).
 ## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
 - Findings, fixes and rebbe questions: `docs/kriah/CHECK.md`.
 - Done: round 1, every item in `brain.js` and every memory-picture line (4 made-up words replaced, the Vov+Cholam beat out,
@@ -755,3 +779,10 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
   step, re-run the checks, update the preview. When he says yes: open the one PR `claude/kriyah-system` -> main (pictures, what was
   checked, "For the rebbe to check" from the rebbe list in PROMPT section 4 and every seat's notes), then play the live site.
 - HOS QUESTION: please open the preview and the note (links above) and say "yes" or what to change; the PR waits only on that.
+
+**REVIEW for SHIP (session_0131oV4TaditbXGoJGTqMutM):** read HOS-PREVIEW-NOTE.html and SHIP-PR-DRAFT.md: plain and true.
+(1) One-door rule: the chumash steps are live today (Prince needs them). If the one PR goes live before SPINE's Chumash land
+(5b; ITEMS' lists are ready), a boy loses them. Either the PR waits for 5b, or the PR text names where the live chumash steps
+are until then; please check with SPINE. (2) For the rebbe, add: a Pasach closed by a Yud is now written "ai" for the grown-up
+(vai-hee, vai-yo-mer, v'kai-yawm; "ay" stays the Tzeirei sound); the doubling dot is written doubled in the course lists
+(hash-shaw-ma-yim) but not in brain.js's pesukim or some library lines (one way, his choice).

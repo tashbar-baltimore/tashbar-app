@@ -1,12 +1,12 @@
 // THE WARM-UP GARDEN under THE ONE SYSTEM (PROOF seat, PROMPT seats 4 and 8), at 1366x768 and 390 wide. Made-up boys only.
 // A boy placed in the course opens the Warm-up Garden and plays every game there (Catch the letter, Build the word,
-// Which picture?, the Listening game). Proves: the games never count as reading (his one record, his place in the course
+// Which picture?, the Listening game), and his library shelf is checked. Proves: the games never count as reading (his one record, his place in the course
 // and his rank are the same after), every Hebrew letter and nekudah a game shows was taught before today, a game that
 // cannot open yet says so in a boy's words with a way back (Catch: the letter he catches was taught; the one NOT to catch may be
 // its look-alike not yet taught, as in a "point to" card), one gold button at a time, no page errors.
 //   node kriah-site/tests/play-garden.js [pictures folder]
 const {chromium}=require('playwright'),KK=require('./kk.js'),path=require('path'),http=require('http'),fs=require('fs');
-const C=require('../public/course.js'),T=require('../tools/item-check.js');
+const C=require('../public/course.js'),T=require('../tools/item-check.js'),LIB=require('../public/library.js');
 let bad=0; const ok=(c,m)=>{ console.log((c?'ok   ':'FAIL ')+m); if(!c) bad++; };
 const root=path.join(__dirname,'../public'),art=path.join(__dirname,'../../art/sounds'),out=process.argv[2]||process.env.OUT||require('os').tmpdir();
 const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.startsWith('/sfx/')?path.join(art,path.basename(u)):u.startsWith('/art/')?path.join(art,'../pics',path.basename(u)):path.join(root,u==='/'?'index.html':u);
@@ -17,7 +17,11 @@ const taughtBy = i => { const K=C.knownAfter(i); return w => String(w).split(/\s
   const cs=T.clusters(x); if(cs.length===1 && !NEK.test(cs[0].m)) return [...K].some(k=>k.normalize('NFD').replace(/[\u05C1\u05C2\u05BC]/g,'')===cs[0].b || k===cs[0].b);
   return C.can(x,K) && !(T.DOUBLE(x)&&!K.has('dagesh')); }); };
 const land = s => { const L=C.LANDS[s.u]; return L && (L.name||L.t||String(L)); };
-const BOYS = [[0,'at his first lesson'], [C.SEQ.findIndex(s=>s.id==='n:כּ'),'placed at Kaf'], [C.SEQ.findIndex(s=>/Tower/i.test(land(s)||'')),'placed at the Nekudos Tower']];
+const BOYS = [[0,'at his first lesson'], [C.SEQ.findIndex(s=>s.id==='n:כּ'),'placed at Kaf'], [C.SEQ.findIndex(s=>/Tower/i.test(land(s)||'')),'placed at the Nekudos Tower'], [55,'placed at lesson 56']];
+// THE LIBRARY BY LESSON (LIB, PROMPT seat 9): a book opens when enough of its lines read with only what the course taught before today
+// (the shelf's own rule: at least 6 lines, or all of a short book, and 2 lines of every 3), never by the old record
+const readsAt = i => { const K=C.knownAfter(i); return w => C.can(w,K) && !(T.DOUBLE(w)&&!K.has('dagesh')) && !(T.KAT.has(w)&&!K.has('katan')); };
+const shouldOpen = i => LIB.BOOKS.filter(b=>{ const r=readsAt(i), n=b.L.filter(l=>l.words.every(r)).length; return n>=Math.min(LIB.MIN_LINES,b.L.length) && n*3>=b.L.length*2; }).map(b=>b.id);
 (async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}),errs=[];
 for(const vp of [{width:1366,height:768},{width:390,height:844}]) for(const [at,who] of BOYS){
  if(at<0){ ok(false, 'no lesson for the boy '+who); continue; }
@@ -45,10 +49,10 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]) for(const [at,
   if(g==='catch'){ for(let k=0;k<12;k++){ await p.evaluate(()=>{ const o=document.querySelector('.orb:not([data-done])'); if(o) o.click(); }); await look(); if(k===4) await shoot(); await p.waitForTimeout(400); }
    await p.click('.cfoot [data-go=home]',{force:true}); }
   else if(g==='build'){ for(let k=0;k<300;k++){ await look(); if(!(await p.$('.build'))) break; await shoot();
-     const tiles = await p.$$('.btile:not([disabled])'); if(!tiles.length){ await p.waitForTimeout(300); continue; } await tiles[k%tiles.length].click({force:true}); await p.waitForTimeout(120); }
+     const n = await p.evaluate(k=>{ const t=[...document.querySelectorAll('.btile:not([disabled])')]; if(t.length) t[k%t.length].click(); return t.length; }, k); await p.waitForTimeout(n?120:300); }
    await look(); }
   else if(g==='pegs'){ for(let k=0;k<80;k++){ await look(); if(!(await p.$('.pegq'))) break; await shoot();
-     const ch = await p.$$('.pchoice:not([disabled])'); if(ch.length) await ch[k%ch.length].click({force:true}); await p.waitForTimeout(400); if(await p.$('.pchoice.right')) await p.waitForTimeout(1700); }
+     await p.evaluate(k=>{ const c=[...document.querySelectorAll('.pchoice:not([disabled])')]; if(c.length) c[k%c.length].click(); }, k); await p.waitForTimeout(400); if(await p.$('.pchoice.right')) await p.waitForTimeout(1700); }
    await look(); }
   else { for(let k=0;k<150;k++){ await look(); if(await p.$('.qcard.in')) await shoot();
      if(await p.$('.qorb:not(.on)')){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(300); continue; }
@@ -59,6 +63,9 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]) for(const [at,
   seen[g+(gi===1?' (round 2)':'')]=[...heb]; golds[g+(gi===1?' (round 2)':'')]=gmax;
   // back to the courtyard (a reward page's Back, or the quest's last button)
   for(let k=0;k<4 && !(await p.$(door)); k++){ const any = await p.$('.reward [data-go=home], [data-go=home], .qgo.in'); if(any){ await any.click({force:true}); } await p.waitForTimeout(1200); } }
+ { const want=at>0?shouldOpen(at-1):[], got=await p.evaluate(()=>KriahLibrary.shelf(window.__kriah.K).filter(x=>x.open).map(x=>x.b.id));
+   const miss=want.filter(x=>!got.includes(x)), extra=got.filter(x=>!want.includes(x));
+   ok(!miss.length && !extra.length, tag+': the library opens the books he can read with what the course taught ('+want.length+' should open'+(miss.length?'; shut: '+miss.join(' '):'')+(extra.length?'; open too early: '+extra.join(' '):'')+')'); }
  const after = await snap();
  ok(after===before, tag+': the garden games changed nothing in his one record, his place in the course or his rank'+(after===before?'':' ('+before.slice(0,160)+' -> '+after.slice(0,160)+')'));
  for(const g of Object.keys(seen)){ const v=seen[g];
