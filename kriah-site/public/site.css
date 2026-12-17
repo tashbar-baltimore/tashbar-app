@@ -827,3 +827,4 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkplaque.kklocked small{display:block;font-size:13px;color:#fff;line-height:1.1}.kkplaque.kklocked small i{font-style:normal;font-size:15px}
 .kkplaque.kkshake{animation:bshake .35s}
 @media (prefers-reduced-motion:reduce){.kkplaque.kkshake{animation:none}}
+.palshelf{display:flex;width:auto;max-width:640px;margin:0 auto 14px;cursor:pointer;font:inherit;color:inherit}.palshelf .shelfw{max-width:96px;min-height:64px}
