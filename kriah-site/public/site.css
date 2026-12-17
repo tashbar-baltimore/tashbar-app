@@ -676,3 +676,8 @@ body.inkk{overflow:hidden}
 }
 .qbeats .qgap{display:inline-block;width:18px}
 .qbeats .qw{white-space:nowrap;font-weight:inherit;display:inline-block}
+/* HEART (heart.js): "slow and big", one tap for the grown-up; the praise line at the end of a lesson */
+body.kkcalm .qbig{font-size:clamp(120px,16vw,210px)}body.kkcalm .qbig.word{font-size:clamp(88px,11vw,150px)}body.kkcalm .qbig.line{font-size:clamp(48px,5.6vw,78px)}
+@media (max-width:760px){body.kkcalm .qbig{font-size:118px}body.kkcalm .qbig.word{font-size:78px}body.kkcalm .qbig.line{font-size:40px}}
+body.kkcalm .qcard{transition-duration:.9s}body.kkcalm .qbanner{animation-duration:1.6s}
+.qadult .qpraise{flex-basis:100%;text-align:center}.qadult .qhome{flex-basis:100%;text-align:center;font-weight:700}
