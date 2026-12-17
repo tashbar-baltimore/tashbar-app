@@ -1195,8 +1195,11 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   folder, copy play-cloud.js to a scratch name in tests/, and after its `fonts` route add
   `await p.route(/www\.gstatic\.com\/firebasejs\//, r=>r.fulfill({path:'<scratch>/node_modules/firebase/'+r.request().url().split('/').pop(), contentType:'text/javascript'}));`
   then run it as SHIP's notes say; delete the copy after. (The 404s it prints are art this test server does not serve.)
-- NEXT (ROOMS-WORLD): tonight's goal 1 again on a signed-in copy once #1513's test database is up (the account step, then the same path);
-  then goal 3, the grown-up screens (parent page, rebbe's group lesson and code, principal) at 390 and 1366. The door leaves when they come.
+- 01:10 DONE (goal 3, rebbe and principal): "begun" = a checkup or a course lesson passed (app.js `begun`); before, a boy with 30
+  lessons and no checkup was "Checkup not done yet" in his rebbe's class and "just started" on the principal's page. "Moving up" also
+  counts course lessons (report.js snapshot keeps `lessons`). play-cloud 29 pass.
+- NEXT (ROOMS-WORLD): when #1512/#1513 are in, play the pre-live link itself as a new family (account, where he starts, first lesson) at
+  390 and 1366; the principal's page at 390 (its table is wide: check it scrolls inside its box). The door leaves when they come.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
 **FOR HEART (REVIEW, session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17, read dab2248 heart.js + its app.js/quest.js hooks; heart.test passes):**
