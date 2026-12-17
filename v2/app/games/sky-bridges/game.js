@@ -337,6 +337,7 @@ function spot() { const d = document.createElement('div'), sp = W.screenOf('gap'
 
 /* ---------- 4. the Great Gap crossed: the finale, then the end card ---------- */
 function finale() {
+  const cr = $('.sk-crys'); if (cr) cr.hidden = true;   /* the market line names the crystals; on a phone the chip sat on its last word */
   const run = R; W.storm(false); W.shot('finale'); W.finale(R.crystals); MUSIC.play(null); SFX.summit();
   $('#card').innerHTML = '<div class="sk-intro">' + bubble(['You reached the market!', R.crystals ? 'Your ' + R.crystals + ' crystals light the lamps.' : 'The villagers cross your road!']) + '</div>';
   $('#panel').innerHTML = '';

@@ -34,13 +34,14 @@ module.exports = async function (browser) {
      its code opens a level (?skill=), and every level id it names is a real level (?lv=C1,A2,...). */
   const rows = []; (function walk(o) { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') {
     if (/Sky Bridges/.test(String(o.game || '')) && o.code) rows.push(o); Object.values(o).forEach(walk); } })(JSON.parse(fs.readFileSync(path.join(R, 'docs', 'v2-all', 'program', 'program.json'), 'utf8')));
-  const ids = new Set(B.levels.map(l => l.id)), mbad = [];
-  rows.forEach(r => { if (!B.levels.some(l => l.skill === r.code)) mbad.push(r.code + ' opens no level');
+  const ids = new Set(B.levels.map(l => l.id)), mbad = [], toCome = [];
+  /* a row the BLEND seat marks "The Sky Bridges (level to come)" is a promised level, not a broken link: counted and named, built by the Sky seat (HANDOFF) */
+  rows.forEach(r => { if (/level to come/.test(String(r.game))) { if (B.levels.some(l => l.skill === r.code)) mbad.push(r.code + ' has a level now: take "(level to come)" off its row'); else toCome.push(r.code); return; } if (!B.levels.some(l => l.skill === r.code)) mbad.push(r.code + ' opens no level');
     const named = String(r.game).replace(/^[^,]*,\s*levels?\s*/, '').match(/\b[A-Z][A-Z0-9]{1,2}\b/g) || [];
     if (!named.length) mbad.push(r.code + ' names no level');
     const rng = String(r.game).match(/\b([A-Z])(\d)-\1?(\d)\b/); if (rng) for (let k = +rng[2]; k <= +rng[3]; k++) named.push(rng[1] + k);
     named.forEach(x => { if (!ids.has(x)) mbad.push(r.code + ' names ' + x + ', not a level'); }); });
-  if (rows.length < 20 || mbad.length) out.fails.push('Sky map: ' + rows.length + ' rows, ' + mbad.join('; ')); else out.oks.push('Sky map: all ' + rows.length + ' Math map rows that name The Sky Bridges open real levels (by code and by the levels they name)');
+  if (rows.length < 20 || mbad.length) out.fails.push('Sky map: ' + rows.length + ' rows, ' + mbad.join('; ')); else out.oks.push('Sky map: all ' + (rows.length - toCome.length) + ' Math map rows that name The Sky Bridges open real levels (by code and by the levels they name)' + (toCome.length ? ' (' + toCome.length + ' rows marked "level to come": ' + toCome.join(', ') + ')' : ''));
   if (!browser) return out;
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2sky-'));
   try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }

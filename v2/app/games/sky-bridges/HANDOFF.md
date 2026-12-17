@@ -148,3 +148,8 @@ The code-built people (person(), face()) are gone from `world.js`. The game sky 
 - Decided: night is a tint toward dark blue, not black, so the question card and the numbers stay easy to read.
 - Sky test 10 ok, 0 FAIL; GDIR asked to re-score (SKY-GDIR-2 row updated).
 - EXACT NEXT STEP: the finale with the painted villagers at 390; then the last stand-ins (houses, lanterns, crystal, eagle, peaks: HOS QUESTION in the table, or kit GAMES-SKY-5).
+
+## 2026-12-17 ~06:45 UTC (seat 2G2)
+- DONE: the finale camera never ran (it needed `far`, which is cleared when he lands on the market): now it frames the market island; on a phone it closes in on the villagers crossing his last bridge under the rainbow. The crystal chip hides in the finale (on a phone it sat on the last word of the market line). Seen at 1366 and 390.
+- The BLEND seat marked 10 Grade 7-8 math rows "The Sky Bridges (level to come)" (fractions x and ÷, integers, expressions, equations, ratios, percent). The map check now counts them as promised levels instead of failing; it fails again once a level exists and the row still says "to come". Sky test 10 ok.
+- EXACT NEXT STEP: GDIR re-score waits (SKY-GDIR-2). Then build the promised Grade 7-8 levels (a chapter c9 "Below the clouds": integers first, MATH.NUM.L08.01 and L08.03), then take "(level to come)" off those rows. Last stand-ins: houses, lanterns, crystal, eagle, peaks (HOS QUESTION in the table, or order kit GAMES-SKY-5). While GDIR waits, review the oldest open queue row nobody took (not my own work).
