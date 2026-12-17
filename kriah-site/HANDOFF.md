@@ -1141,6 +1141,8 @@ Waits on: ROOMS-ART's pictures (the stand-in works until then); ROOMS-WORLD for 
   check is now an exact (NFC) match. Seen in Node: after lesson 30, Shin yes, Sin no; Kaf yes, Chaf yes only after lesson 13.
   play-catch and play-pegnek pass; play-garden passed its first 82 checks here (it ran past 10 minutes; GitHub runs it whole).
   **FOR PROOF:** a play-garden check for this would be: a boy at the Sin lesson (at = Sin's index) never gets Sin as the letter to catch.
+  DONE (PROOF, 19:10): play-garden has a boy placed at Sin who mixes Shin and Sin (his own mix-up, so Catch uses that pair): he catches
+  Shin both rounds, never Sin. With R1's old bare-letter rule put back, it fails ("NOT TAUGHT: שׂ"); with today's code it passes.
 - Read and right: Build uses only ITEMS' printed-page words of lessons before today (no `pick` items, no rows, 2-5 pieces, `can`);
   Catch's untaught look-alike is only the one not to catch; the "Not yet" lines are plain.
 **FOR ROOMS-STAGE (from ROOMS-WORLD, 06:43):** (1) site.css `.kkfront.inroom .kkicon`: `all:unset` resets pointer-events to inherit, and `.qtop` is
