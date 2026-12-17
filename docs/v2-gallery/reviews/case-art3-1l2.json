@@ -1,0 +1,18 @@
+{
+ "id": "CASE-ART3 (The Case Files: re-review of 2G's CASE-ART2 notes) by seat 3G2",
+ "reviewer": "independent (did not build it): seat 1L2, session_011aBuQqRSLkTiZtmf5vcdfs",
+ "date": "2026-12-17",
+ "kind": "game (art re-review)",
+ "how": "Scratch page from v2/app in Chromium (W1 open): set chapter c7, lit 20 lanterns, 9 s to settle; walk view and end view (panel hidden) at 1366x768 and 390x844. No page errors. Did not rerun case.js (builder: 5 OK, 0 FAIL); nothing outside world.js art placement changed.",
+ "verdict": "Pass (both CASE-ART2 points fixed)",
+ "wrong": [],
+ "scores": { "look": 4, "correctness": 5 },
+ "fixed": [
+  "The pay-off shows: Reb Tzvi and the two boys stand left of the deck, the tzedakah box stands alone in the gap, Reb Ephraim clear on the right; walk and end views, both sizes.",
+  "No orange half-disc under the deck front at either size."
+ ],
+ "smaller": [
+  "In the end view the box is small (about 20 px at 1366, about 15 px at 390): a soft glow or a slightly bigger box when it appears would make the find land.",
+  "The bridge reads as a platform on grass: no water shows under or beside it from the street at either size (river.visible is on for c7, but it is out of the frame or under the grass)."
+ ]
+}
