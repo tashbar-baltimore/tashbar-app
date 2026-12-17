@@ -259,7 +259,100 @@ How it was checked (2026-12-16): each word read by eye, letter by letter and nek
 | 8. A full recovery (get well). | רְפוּאָה | Reish, Fei, Alef, Hei | shuruk, kometz | sheva, quiet, two | r'foo-aw |
 |  | שְׁלֵמָה | Shin, Lamed, Mem, Hei | tzeirei, kometz | sheva, quiet, two | sh'lay-maw |
 
-## 12. Shabbos table (kodesh: for the rebbe to check)
+## 12. Many things
+
+| Line | Word | Letters | Nekudos | Needs | Sound |
+|---|---|---|---|---|---|
+| 1. Beautiful books. | סְפָרִים | Samech, Fei, Reish, Mem sofis | kometz, chirik | sheva, yud, closed, two | s'faw-reem |
+|  | יָפִים | Yud, Fei, Mem sofis | kometz, chirik | yud, closed, two | yaw-feem |
+| 2. White flowers. | פְּרָחִים | Pei, Reish, Ches, Mem sofis | kometz, chirik | sheva, yud, closed, two | p'raw-cheem |
+|  | לְבָנִים | Lamed, Veis, Nun, Mem sofis | kometz, chirik | sheva, yud, closed, two | l'vaw-neem |
+| 3. Good boys. | יְלָדִים | Yud, Lamed, Daled, Mem sofis | kometz, chirik | sheva, yud, closed, two | y'law-deem |
+|  | טוֹבִים | Tes, Veis, Mem sofis | cholam, chirik | vav, yud, closed, two | to-veem |
+| 4. Kings are coming. | מְלָכִים | Mem, Lamed, Chaf, Mem sofis | kometz, chirik | sheva, yud, closed, two | m'law-cheem |
+|  | בָּאִים | Beis, Alef, Mem sofis | kometz, chirik | yud, closed, two | baw-eem |
+| 5. I have two books. | יֵשׁ | Yud, Shin | tzeirei | closed | yaysh |
+|  | לִי | Lamed | chirik | yud | lee |
+|  | שְׁנֵי | Shin, Nun | tzeirei | sheva, yud | sh'nay |
+|  | סְפָרִים | Samech, Fei, Reish, Mem sofis | kometz, chirik | sheva, yud, closed, two | s'faw-reem |
+| 6. There are flowers there. | שָׁם | Shin, Mem sofis | kometz | closed | shawm |
+|  | יֵשׁ | Yud, Shin | tzeirei | closed | yaysh |
+|  | פְּרָחִים | Pei, Reish, Ches, Mem sofis | kometz, chirik | sheva, yud, closed, two | p'raw-cheem |
+| 7. I have a house too. | גַּם | Gimmel, Mem sofis | pasach | closed | gam |
+|  | לִי | Lamed | chirik | yud | lee |
+|  | יֵשׁ | Yud, Shin | tzeirei | closed | yaysh |
+|  | בַּיִת | Beis, Yud, Suf | pasach, chirik | closed, two | ba-yis |
+| 8. Boys are singing. | יְלָדִים | Yud, Lamed, Daled, Mem sofis | kometz, chirik | sheva, yud, closed, two | y'law-deem |
+|  | שָׁרִים | Shin, Reish, Mem sofis | kometz, chirik | yud, closed, two | shaw-reem |
+
+## 13. Good friends
+
+| Line | Word | Letters | Nekudos | Needs | Sound |
+|---|---|---|---|---|---|
+| 1. I sing. | אֲנִי | Alef, Nun | chirik | chataf, yud, two | a-nee |
+|  | שָׁר | Shin, Reish | kometz | closed | shawr |
+| 2. We are friends. | אֲנַחְנוּ | Alef, Nun, Ches | pasach, shuruk | chataf, sheva2, two, long | a-nach-noo |
+|  | חֲבֵרִים | Ches, Veis, Reish, Mem sofis | tzeirei, chirik | chataf, yud, closed, two, long | cha-vay-reem |
+| 3. A donkey on the mountain. | חֲמוֹר | Ches, Mem, Reish | cholam | chataf, vav, closed, two | cha-mor |
+|  | עַל | Ayin, Lamed | pasach | closed | al |
+|  | הָהָר | Hei, Reish | kometz | closed, two | haw-hawr |
+| 4. Stones on the ground. | אֲבָנִים | Alef, Veis, Nun, Mem sofis | kometz, chirik | chataf, yud, closed, two, long | a-vaw-neem |
+|  | עַל | Ayin, Lamed | pasach | closed | al |
+|  | הָאֲדָמָה | Hei, Alef, Daled, Mem | kometz | chataf, quiet, two, long | haw-a-daw-maw |
+| 5. There are clouds. | יֵשׁ | Yud, Shin | tzeirei | closed | yaysh |
+|  | עֲנָנִים | Ayin, Nun, Mem sofis | kometz, chirik | chataf, yud, closed, two, long | a-naw-neem |
+| 6. A true word. | דְּבַר | Daled, Veis, Reish | pasach | sheva, closed | d'var |
+|  | אֱמֶת | Alef, Mem, Suf | segol | chataf, closed, two | e-mes |
+| 7. A good dream. | חֲלוֹם | Ches, Lamed, Mem sofis | cholam | chataf, vav, closed, two | cha-lom |
+|  | טוֹב | Tes, Veis | cholam | vav, closed | tov |
+| 8. I love to learn. | אֲנִי | Alef, Nun | chirik | chataf, yud, two | a-nee |
+|  | אוֹהֵב | Alef, Hei, Veis | cholam, tzeirei | vav, closed, two | o-hayv |
+|  | לִלְמֹד | Lamed, Mem, Daled | chirik, cholam | sheva2, closed, two | lil-mod |
+
+## 14. In the sukkah
+
+| Line | Word | Letters | Nekudos | Needs | Sound |
+|---|---|---|---|---|---|
+| 1. Father and Grandfather. | אַבָּא | Alef, Beis | pasach, kometz | dagesh, quiet, two | ab-baw |
+|  | וְסַבָּא | Vov, Samech, Beis, Alef | pasach, kometz | sheva, dagesh, quiet, two | v'sab-baw |
+| 2. Challah for Shabbos. | חַלָּה | Ches, Lamed, Hei | pasach, kometz | dagesh, quiet, two | chal-law |
+|  | לְשַׁבָּת | Lamed, Shin, Beis, Suf | pasach, kometz | sheva, dagesh, closed, two | l'shab-baws |
+| 3. A beautiful sukkah. | סֻכָּה | Samech, Kaf, Hei | kubutz, kometz | dagesh, quiet, two | sook-kaw |
+|  | יָפָה | Yud, Fei, Hei | kometz | quiet, two | yaw-faw |
+| 4. Father is in the sukkah. | אַבָּא | Alef, Beis | pasach, kometz | dagesh, quiet, two | ab-baw |
+|  | בַּסֻּכָּה | Beis, Samech, Kaf, Hei | pasach, kubutz, kometz | dagesh, quiet, two, long | bas-sook-kaw |
+| 5. A chair for Grandfather. | כִּסֵּא | Kaf, Samech, Alef | chirik, tzeirei | dagesh, quiet, two | kis-say |
+|  | לְסַבָּא | Lamed, Samech, Beis, Alef | pasach, kometz | sheva, dagesh, quiet, two | l'sab-baw |
+| 6. A gift for Grandfather. | מַתָּנָה | Mem, Tuf, Nun, Hei | pasach, kometz | dagesh, quiet, two, long | mat-taw-naw |
+|  | לְסַבָּא | Lamed, Samech, Beis, Alef | pasach, kometz | sheva, dagesh, quiet, two | l'sab-baw |
+| 7. A big ball. | כַּדּוּר | Kaf, Daled, Reish | pasach, shuruk | dagesh, closed, two | kad-door |
+|  | גָּדוֹל | Gimmel, Daled, Lamed | kometz, cholam | vav, closed, two | gaw-dol |
+| 8. The gardener is in the garden. | הַגַּנָּן | Hei, Gimmel, Nun, Nun sofis | pasach, kometz | dagesh, closed, two, long | hag-gan-nawn |
+|  | בַּגַּן | Beis, Gimmel, Nun sofis | pasach | dagesh, closed, two | bag-gan |
+
+## 15. A happy boy
+
+| Line | Word | Letters | Nekudos | Needs | Sound |
+|---|---|---|---|---|---|
+| 1. A big moon. | יָרֵחַ | Yud, Reish, Ches | kometz, tzeirei, pasach | endpasach, two, long | yaw-ray-ach |
+|  | גָּדוֹל | Gimmel, Daled, Lamed | kometz, cholam | vav, closed, two | gaw-dol |
+| 2. A good apple. | תַּפּוּחַ | Tuf, Pei, Ches | pasach, shuruk | dagesh, endpasach, two, long | tap-poo-ach |
+|  | טוֹב | Tes, Veis | cholam | vav, closed | tov |
+| 3. A cold wind. | רוּחַ | Reish, Ches | shuruk, pasach | endpasach, two | roo-ach |
+|  | קָרָה | Kuf, Reish, Hei | kometz | quiet, two | kaw-raw |
+| 4. I am happy. | אֲנִי | Alef, Nun | chirik | chataf, yud, two | a-nee |
+|  | שָׂמֵחַ | Sin, Mem, Ches | kometz, tzeirei, pasach | endpasach, two, long | saw-may-ach |
+| 5. A happy boy. | יֶלֶד | Yud, Lamed, Daled | segol | closed, two | ye-led |
+|  | שָׂמֵחַ | Sin, Mem, Ches | kometz, tzeirei, pasach | endpasach, two, long | saw-may-ach |
+| 6. The gate is open. | הַשַּׁעַר | Hei, Shin, Ayin, Reish | pasach | dagesh, closed, two, long | hash-sha-ar |
+|  | פָּתוּחַ | Pei, Suf, Ches | kometz, shuruk, pasach | endpasach, two, long | paw-soo-ach |
+| 7. A good smell. | רֵיחַ | Reish, Ches | tzeirei, pasach | yud, endpasach, two | ray-ach |
+|  | טוֹב | Tes, Veis | cholam | vav, closed | tov |
+| 8. A board on the wall. | לוּחַ | Lamed, Ches | shuruk, pasach | endpasach, two | loo-ach |
+|  | עַל | Ayin, Lamed | pasach | closed | al |
+|  | הַקִּיר | Hei, Kuf, Reish | pasach, chirik | dagesh, yud, closed, two | hak-keer |
+
+## 16. Shabbos table (kodesh: for the rebbe to check)
 
 | Line | Word | Letters | Nekudos | Needs | Sound |
 |---|---|---|---|---|---|
@@ -280,7 +373,7 @@ How it was checked (2026-12-16): each word read by eye, letter by letter and nek
 | 8. Abba says the bracha. | אַבָּא | Alef, Beis | pasach, kometz | dagesh, quiet, two | ab-baw |
 |  | מְבָרֵךְ | Mem, Veis, Reish, Chaf sofis | kometz, tzeirei | sheva, closed, two | m'vaw-raych |
 
-## 13. Brachos on food (kodesh: for the rebbe to check)
+## 17. Brachos on food (kodesh: for the rebbe to check)
 
 | Line | Word | Letters | Nekudos | Needs | Sound |
 |---|---|---|---|---|---|
@@ -310,7 +403,7 @@ How it was checked (2026-12-16): each word read by eye, letter by letter and nek
 |  | נִהְיָה | Nun, Hei, Yud | chirik, kometz | sheva2, quiet, two | nih-yaw |
 |  | בִּדְבָרוֹ | Beis, Daled, Veis, Reish | chirik, kometz, cholam | sheva2, vav, two, long | bid-vaw-ro |
 
-## 14. In the morning (kodesh: for the rebbe to check)
+## 18. In the morning (kodesh: for the rebbe to check)
 
 | Line | Word | Letters | Nekudos | Needs | Sound |
 |---|---|---|---|---|---|
@@ -346,7 +439,7 @@ How it was checked (2026-12-16): each word read by eye, letter by letter and nek
 |  | לְעוֹלָם | Lamed, Ayin, Mem sofis | cholam, kometz | sheva, vav, closed, two | l'o-lawm |
 |  | וָעֶד | Vov, Ayin, Daled | kometz, segol | closed, two | vaw-ed |
 
-## 15. Shema: Veahavta (kodesh: for the rebbe to check)
+## 19. Shema: Veahavta (kodesh: for the rebbe to check)
 
 | Line | Word | Letters | Nekudos | Needs | Sound |
 |---|---|---|---|---|---|

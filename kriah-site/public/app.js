@@ -167,6 +167,9 @@ function show(){
 /* Fix it now (Orton-Gillingham correction: show it, say it together, he says it alone), right after a mistake.
    The child sees the memory picture (or the word in its beats); the grown-up gets 3 short steps.
    In today's practice the same one comes back once, a few later, so he shows he has it. */
+/* the rule in Fix it now: whole sentences up to about 170 letters (the rule and its example; the exceptions stay on the rule card),
+   so the steps and the gold button fit on a phone */
+const ruleShort = r => { const ss=r.split(/(?<=[.!?]"?)\s+/); let out=ss[0]; for(const x of ss.slice(1)){ if((out+' '+x).length>170) break; out+=' '+x; } return out; };
 function fixIt(it, code, done){
   if(!it || it.step==='ear' || !RUN || RUN.kind!=='today'){ return done(); }   // the checkup only finds where he is; fixing is for daily practice
   const peg=c=>PEGS&&(PEGS.letters[c]?Object.assign({key:c},PEGS.letters[c]):PEGS.neks[c]?Object.assign({key:c},PEGS.neks[c]):null);
@@ -194,7 +197,7 @@ function fixIt(it, code, done){
       : code==='GUESS' ? [`Cover the word. Uncover one beat at a time, right to left.`, `He says each beat as it appears: ${esc(beats.join(' … '))}.`, `Then the whole word, fast: "${esc(beats.join(''))}".`]
       : code==='ORDER' ? [`Point under the first beat (on the right). He says only that one.`, `Move your finger left, beat by beat: ${esc(beats.join(' … '))}.`, `Then the whole word: "${esc(beats.join(''))}".`]
       : [`Say each beat with him, your finger sliding under it: ${esc(beats.join(' … '))}.`, `Slide them together, don't stop: "${esc(beats.join(''))}".`, `He reads the whole word alone.`];
-    if(STEP[it.step].rule && !mean && !line) steps.unshift(`The rule: ${heb(STEP[it.step].rule)}`);   // a reading-rule step: the rule first (taught outright, OG)
+    if(STEP[it.step].rule && !mean && !line) steps.unshift(`The rule: ${heb(ruleShort(STEP[it.step].rule))}`);   // a reading-rule step: the rule first (taught outright, OG)
     if(weak.length && !mean && !line) steps.unshift(`Show the picture${weak.length>1?'s':''} and say ${weak.length>1?'each':'its'} line together: ${weak.map(p=>`"${esc(p.name)}, ${esc(p.sound)}"`).join(', ')}.`); }
   { RUN.again=RUN.again||{}; if(!RUN.again[it.id]){ RUN.again[it.id]=1; RUN.q.splice(Math.min(RUN.q.length, RUN.i+4), 0, {id:it.id, why:'Again: show you have it'}); RUN.total++; } }
   app.innerHTML=`<section class="panel run fix"><div class="hud"><div class="top"><span>${title}</span><span>Not scored</span></div></div>
