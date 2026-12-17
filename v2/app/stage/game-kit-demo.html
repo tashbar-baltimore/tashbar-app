@@ -16,7 +16,7 @@
 <div class="st-hudwrap"></div>
 <main class="gkd">
   <h1>Shared game parts</h1>
-  <p>The model for every 2.0 game (seat GSHARED). Each button shows one part, with the Builders' Yard's paintings.</p>
+  <p>The model for every 2.0 game (seat GSHARED). Each button shows one part, with the Builders' Yard's paintings. The Yard has one full painting today, so scenes 2 and 3 show parts of it on purpose (focus); a game with more paintings uses 3 different ones.</p>
   <div class="gkd-row">
     <button id="d-open" type="button">The opening</button>
     <button id="d-miss" type="button">A miss</button>
@@ -36,9 +36,9 @@
     scenes: [
       { bg: '/pics/game-e5-title.webp', alt: 'The stone yard at golden hour', line: 'Families are moving to the new quarter before Pesach.',
         who: [{ pic: '/pics/game-e5-reb-avraham.webp', alt: 'Reb Avraham, the master builder', side: 'left', flip: true }] },
-      { bg: '/pics/game-e5-title.webp', alt: 'The yard, the new quarter on the hill behind it', line: 'Every family needs a house. Every house needs stone.',
+      { bg: '/pics/game-e5-title.webp', focus: { x: 88, y: 0, zoom: 2.4 }, ground: 6, alt: 'The new quarter on the hill above the yard', line: 'Every family needs a house. Every house needs stone.',
         who: [{ pic: '/pics/game-e5-family.webp', alt: 'A father and his son walking to the new quarter', side: 'right', h: 56 }] },
-      { bg: '/pics/game-e5-title.webp', alt: 'The stone yard, the wagons ready', line: 'The yard is yours. Load every wagon just right!',
+      { bg: '/pics/game-e5-title.webp', focus: { x: 45, y: 62, zoom: 1.7 }, ground: 8, alt: 'The wagons loaded with stone, ready to go', line: 'The yard is yours. Load every wagon just right!',
         who: [{ pic: '/pics/game-e5-workers.webp', alt: 'Two stone workers ready to load', side: 'left', h: 58 }, { pic: '/pics/game-e5-mule.webp', alt: 'The mule that pulls the wagon', side: 'right', h: 40 }] }
     ],
     onDone: function () { STAGE.speak(''); }
@@ -49,7 +49,7 @@
     GKIT.miss({ line: '2 beams missing.', howTo: function (m) { STAGE.banner('Your game shows its own steps here.'); }, onGo: function () {} });
   };
   document.getElementById('d-pay').onclick = function () {
-    GKIT.payoff({ bg: '/pics/game-e5-title.webp', alt: 'The yard at sunset, the work done', line: 'The families have homes before Pesach. Well done!', stars: 3,
+    GKIT.payoff({ bg: '/pics/game-e5-title.webp', focus: { x: 80, y: 0, zoom: 2 }, alt: 'The new quarter on the hill, its houses built', line: 'The families have homes before Pesach. Well done!', stars: 3,
       who: [{ pic: '/pics/game-e5-family.webp', alt: 'A father and his son at their new home', side: 'left', h: 50 }, { pic: '/pics/game-e5-workers.webp', alt: 'The workers cheering', side: 'right', h: 50, flip: true }] });
   };
   document.getElementById('d-music').onclick = function () { GKIT.music.now() ? GKIT.music.stop() : GKIT.music.play('game-music-play'); };

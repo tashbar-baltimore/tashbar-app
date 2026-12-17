@@ -5,13 +5,15 @@
 /* the opening: three painted scenes, each slowly panning, its people stepping in */
 .gk-scene{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .7s}
 .gk-scene.on{opacity:1}
-.gk-bg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover}
+.gk-bg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;transform-origin:var(--gk-ox,50%) var(--gk-oy,50%);transform:scale(var(--gk-z,1))}
 .gk-scene.on .gk-bg{animation:gk-pan 9s ease-out both}
 .gk-scene[data-i="1"].on .gk-bg{animation-name:gk-pan2}
-@keyframes gk-pan{from{transform:scale(1.12) translate(-2%,1%)}to{transform:scale(1) translate(1%,-1%)}}
-@keyframes gk-pan2{from{transform:scale(1) translate(2%,0)}to{transform:scale(1.1) translate(-2%,-1%)}}
-.gk-who{position:absolute;bottom:13%;height:var(--gk-h,62%);max-width:46%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));opacity:0}
-.gk-who.gk-left{left:6%}.gk-who.gk-right{right:6%}.gk-who.gk-center{left:50%;margin-left:calc(var(--gk-h,62%) * -.25)}
+@keyframes gk-pan{from{transform:scale(calc(var(--gk-z,1) * 1.12)) translate(-2%,1%)}to{transform:scale(var(--gk-z,1)) translate(1%,-1%)}}
+@keyframes gk-pan2{from{transform:scale(var(--gk-z,1)) translate(2%,0)}to{transform:scale(calc(var(--gk-z,1) * 1.1)) translate(-2%,-1%)}}
+/* the people: --gk-h their height (the game's h, else the default here), --gk-k smaller for 3-4 people and on phones, --gk-g the ground, --gk-j their place on their side */
+.gk-who{position:absolute;bottom:var(--gk-g,13%);height:calc(var(--gk-h,62%) * var(--gk-k,1));max-width:46%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));opacity:0}
+.gk-who.gk-left{left:calc(6% + var(--gk-j,0) * 21%)}.gk-who.gk-right{right:calc(6% + var(--gk-j,0) * 21%)}.gk-who.gk-center{left:0;right:0;margin:0 auto}
+.gk-n3 .gk-who,.gk-n4 .gk-who{--gk-k:.8}
 .gk-who.gk-flip{transform:scaleX(-1)}
 .gk-scene.on .gk-who,.gk-payscene .gk-who{animation:gk-in .9s cubic-bezier(.2,.9,.3,1.15) var(--gk-d,0s) both,gk-bob 2.6s ease-in-out calc(var(--gk-d,0s) + .9s) infinite}
 .gk-scene.on .gk-who.gk-flip,.gk-payscene .gk-who.gk-flip{animation-name:gk-inf,gk-bobf}
@@ -41,7 +43,8 @@
 /* the payoff: the place, its people cheering, sparks, the stars, one line */
 .gk-payscene{position:absolute;inset:0}
 .gk-payscene .gk-bg{animation:gk-pan 12s ease-out both}
-.gk-payscene .gk-who{bottom:30%;--gk-h:52%}
+.gk-payscene .gk-who{bottom:var(--gk-g,3%);--gk-h:58%}
+.gk-payscene .gk-who.gk-left{left:calc(1% + var(--gk-j,0) * 18%)}.gk-payscene .gk-who.gk-right{right:calc(1% + var(--gk-j,0) * 18%)}
 .gk-payscene .gk-who.gk-cheer{animation:gk-in .9s cubic-bezier(.2,.9,.3,1.15) var(--gk-d,0s) both,gk-hop .9s ease-in-out calc(var(--gk-d,0s) + .9s) infinite}
 .gk-payscene .gk-who.gk-cheer.gk-flip{animation:gk-inf .9s cubic-bezier(.2,.9,.3,1.15) var(--gk-d,0s) both,gk-hopf .9s ease-in-out calc(var(--gk-d,0s) + .9s) infinite}
 @keyframes gk-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px)}}
@@ -58,9 +61,10 @@
 .gk-payline{margin:8px 0 12px;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2}
 
 @media (max-width:700px){
-  .gk-who{max-width:52%;bottom:22%}.gk-who.gk-left{left:1%}.gk-who.gk-right{right:1%}
+  .gk-who{max-width:50%;bottom:var(--gk-g,22%);--gk-k:.72}.gk-n3 .gk-who,.gk-n4 .gk-who{--gk-k:.55}
+  .gk-who.gk-left{left:calc(1% + var(--gk-j,0) * 26%)}.gk-who.gk-right{right:calc(1% + var(--gk-j,0) * 26%)}
   .gk-miss{flex-direction:column;align-items:stretch;gap:10px;padding:12px}.gk-missline{text-align:center}.gk-missgo{justify-content:center}
-  .gk-payscene .gk-who{bottom:36%;--gk-h:40%}.gk-stars{font-size:38px}
+  .gk-payscene .gk-who{bottom:var(--gk-g,28%)}.gk-stars{font-size:38px}
 }
 /* a boy whose device asks for less motion: nothing pans, hops or falls */
 .gk-still .gk-open *,.gk-still .gk-pay *,.gk-still .gk-miss{animation:none!important;transition:none!important}
