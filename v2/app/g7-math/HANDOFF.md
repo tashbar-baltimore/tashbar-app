@@ -3,7 +3,9 @@
 Session: session_019CjfB5C9Czo8Lgnvr7EfFc, seat taken 2026-12-17 04:50 UTC.
 
 ## NOW (the exact next step)
-Build Level 7 batch 1 (MATH-L7-A), in this order: eq8, simp8, rat8a, rat8b, dec8. Then PROMPT-V6 section 4 steps 1-10 on all five, then ask MATH-L7-A in LANES.md.
+- Level 7 batch 1 (MATH-L7-A: eq8, simp8, rat8a, rat8b, dec8) is BUILT and waits for review (LANES review queue, asked 2026-12-17 ~06:30 UTC).
+- Review gate: while it waits, build nothing new. Next: review the oldest batch I did not build (LANES review queue, "Reviewed by" empty), or fix review notes when MATH-L7-A comes back.
+- After MATH-L7-A passes: two lines in `docs/v2-all/CHANGES.md`, then Level 7 batch 2 (story8, ineq8, prop8, scale8, pct8): design it in this file first.
 
 ## Decided (and why)
 - **Pages** `v2/app/g7-math/<name>.html`, same engine and shape as Level 6 (`g6-math/*.js`: stage.js, pv.js, g4-math/g4.js, games/half.js). File names end in 8 because Level 7 uses the 1.0 codes `L08` (Level 6 used `L07`: exp7, int7a ...).
@@ -20,7 +22,8 @@ Shape of each (as Level 6): skill "I can ...", builds on (his words), review 2, 
 - **dec8 (ends or repeats).** Builds on dec7. Divide top by bottom; the bar over the repeat. Items: write as a decimal (pad), ends or repeats (3 choices: ends, repeats, a whole number), which bar is right. Mistake: 1/3 = 0.3.
 
 ## Open problems
-- None yet.
+- Game half: the five rows say "(game to find)" (Coming soon). The Sky Bridges has no Level 7 levels yet; ask its seat (2G2) for an equations / rational numbers chapter, or BLEND.
+- MISTAKES checks done in my own dump (`/tmp` scratch script, not in the repo): every generator 2,000 draws, choices distinct by value, pad answers whole/fit, longest-right share, right-rank share. Worth putting in v2/tests later.
 
 ## How to run the checks
 - Play: add each page to `LESSONS` in `v2/tests/g2-math-pv.js`, then `G2ONLY=g7-math/eq8 node v2/tests/g2-math-pv.js` (Done at 1366 all right and at 390 with misses, 0 fails).
