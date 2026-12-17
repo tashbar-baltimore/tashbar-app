@@ -82,14 +82,14 @@ GRU({
     B('Yehuda waited for the fog to lift.', 'Fix it. Add who: Yehuda.', 'Now it says who waited: <b>Yehuda waited for the fog to lift.</b>', ['because'], { show: '<p class="spsent">Waited for the fog to lift.</p>' }),
     P('Which fix makes a whole sentence?', '<b>When the bell rang.</b>', ['When the bell rang very loudly.', 'When the bell rang, we woke.', 'When the big brass bell.'], 1, 'Now it says what happened: <b>we woke</b>.'),
     P('Which fix makes a whole sentence?', '<b>The boys from the workboat.</b>', ['The boys from the big old workboat.', 'Climbed up from the workboat.', 'The boys from the workboat ran.'], 2, 'Now it says what the boys did: <b>ran</b>.'),
-    B('We stayed inside because it rained.', 'Join the two. Make one sentence.', 'Join the piece to the sentence: <b>We stayed inside because it rained.</b>', ['when'], { show: '<p class="spsent">We stayed inside. Because it rained.</p>' })
+    B('We stayed inside because it rained.', 'Join the two. Make one sentence.', 'Join the piece to the sentence: <b>We stayed inside because it rained.</b>', ['raining'], { show: '<p class="spsent">We stayed inside. Because it rained.</p>' })
   ],
   big: { label: 'Fix Yehuda\'s log', pic: '/pics/core-c45-b5-ch1.webp', alt: 'The workboat comes near the lighthouse on iron legs',
     lines: ['<b>Yehuda\'s log, Friday:</b>', 'We sailed out at noon. Rocked in the big waves. Reb Shimon waved a flag. Because the radio was broken. We carried the bags up. The iron stairs.'],
     steps: [
       GR.find('Tap the 3 fragments.', ['We sailed out at noon.', 'Rocked in the big waves.', 'Reb Shimon waved a flag.', 'Because the radio was broken.', 'We carried the bags up.', 'The iron stairs.'], ['Rocked in the big waves.', 'Because the radio was broken.', 'The iron stairs.'], 'Pieces: <b>Rocked in the big waves.</b> (no subject) <b>Because the radio was broken.</b> (not whole) <b>The iron stairs.</b> (no predicate)', { pay: 'You found all three!' }),
       B('We rocked in the big waves.', 'Fix it. Add who: We.', 'Now it says who rocked: <b>We rocked in the big waves.</b>', ['because'], { from: 'Rocked in the big waves.', to: 'We rocked in the big waves.' }),
-      B('Reb Shimon waved a flag because the radio was broken.', 'Join the piece to the sentence before it.', 'Why did he wave a flag? <b>Because the radio was broken.</b> Now it is whole.', ['when'], { from: 'Because the radio was broken.', to: 'Reb Shimon waved a flag because the radio was broken.' }),
+      B('Reb Shimon waved a flag because the radio was broken.', 'Join the piece to the sentence before it.', 'Why did he wave a flag? <b>Because the radio was broken.</b> Now it is whole.', ['broke'], { from: 'Because the radio was broken.', to: 'Reb Shimon waved a flag because the radio was broken.' }),
       B('We climbed the iron stairs.', 'Fix it. Add who did what: We climbed.', 'Now it has who (we) and what we did (climbed): <b>We climbed the iron stairs.</b>', ['because'], { from: 'The iron stairs.', to: 'We climbed the iron stairs.' }),
       B('We ate supper in the lighthouse.', 'Add one whole sentence about Friday night.', 'It has who (we), what we did (ate supper), and it is whole.', ['because', 'when'], { to: '*', show: '<p class="spsent">Tell what you did on Friday night.</p>' })
     ] },
@@ -112,7 +112,7 @@ GRU({
     F('Tap every whole sentence.', ['The sun came up', 'After a long night', 'Reb Shimon davened', 'Dovid woke the boys', 'The quiet bay'], ['The sun came up', 'Reb Shimon davened', 'Dovid woke the boys'], 'Whole: <b>The sun came up. Reb Shimon davened. Dovid woke the boys.</b>'),
     B('Tzvi Hirsch rang the fog bell.', 'Fix it. Add who: Tzvi Hirsch.', 'Now it says who rang it: <b>Tzvi Hirsch rang the fog bell.</b>', ['when'], { show: '<p class="spsent">Rang the fog bell.</p>' }),
     B('The old lamp glowed.', 'Fix it. Add what it did: glowed.', 'Now it says what the lamp did: <b>The old lamp glowed.</b>', ['because'], { show: '<p class="spsent">The old lamp.</p>' }),
-    B('We cheered when the boat came.', 'Join the two. Make one sentence.', 'Join the piece to the sentence: <b>We cheered when the boat came.</b>', ['because'], { show: '<p class="spsent">We cheered. When the boat came.</p>' }),
+    B('We cheered when the boat came.', 'Join the two. Make one sentence.', 'Join the piece to the sentence: <b>We cheered when the boat came.</b>', ['coming'], { show: '<p class="spsent">We cheered. When the boat came.</p>' }),
     W('Who is right? <b>Look out at the bay.</b>', '', ['Avrumi', 'A fragment<br>It has no subject.'], ['Dovid', 'A sentence<br>It is a command. You is the subject.'], 1, 'It tells someone to do something. Its subject, you, is not said. It is a whole <b>sentence</b>.', { c: ['Tzvi Hirsch', 'A fragment<br>It is not whole.'] }),
     P('Which fix makes a whole sentence?', '<b>Because the fog was thick.</b>', ['Because the fog over the bay was thick.', 'We waited because the fog was thick.', 'Because the thick gray fog on the bay.'], 1, 'Now it says what happened: <b>we waited</b>.')
   ],

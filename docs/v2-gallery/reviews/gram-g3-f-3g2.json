@@ -1,0 +1,128 @@
+{
+ "batch": "GRAM-G3-F",
+ "reviewer": "3G2 (session_011aBuQs6CkwubUvM79NbfNW, built none of grammar)",
+ "date": "2026-12-17",
+ "kind": "lesson batch review (13 points of STANDARD.md, two-right test on every item)",
+ "how": "Read every item of g3-26 .. g3-30 and worked each answer. G2ONLY=the five: 10 OK, 0 FAIL at 1366 and 390 with misses. whocheck.js: Level 3 rotates Avi, Dovid, Naftali, Chaim through g3-1..30, no window breaks MISTAKES 85. g3-24: Shimon gone (Eli, Shmuli now). Looked at g3-27's hook pick at 390.",
+ "lessons": {
+  "grammar/g3-26": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every item checked: each owner is pinned by count ('one farmer', 'one tree', 'one bunny') wherever 's and s' could both fit; plain plurals (sheds, plums, cards, boots) only ever as no-mark words; counts (3 words, 2 words) right. Who: Dovid (Together), Eli (L2), Naftali (check).",
+    "Words 3: see top note 1 (the mark is hard to see at 390)."
+   ]
+  },
+  "grammar/g3-27": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every item checked: two/three/many pinned in each prompt; men, children, geese get 's; the sort bins (one / many with s / many without s) each have one home for every card; 'How many owners?' with no mark is 'no owner'. Who: Naftali, Chaim, Naftali (check).",
+    "Looked at the hook pick at 390: 'the boy's ball / the boys' ball / the boys ball': the straight apostrophe is a thin tick at 22 px, the only thing that tells two choices apart (top note 1)."
+   ]
+  },
+  "grammar/g3-28": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every item checked: sort cards are meanings ('the pencils of two boys'), never shown with a mark; fixes keep plain plurals plain; 5 mark mistakes in the big tap (Shmulis, page's, boys, Golds, mens) and no other. Who: Chaim, Naftali, Dovid (check)."
+   ]
+  },
+  "grammar/g3-29": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every item checked: one verb each (is/are/was/were counted as verbs); nap, hug, wish, yawn, splash only as things inside sentences that show it. Who: Avi, Eli (check).",
+    "Mistakes 3: in the big step 'The ship ___ across the tub.' the wrong card 'splash' is a verb a boy can do; the sentence it builds is only wrong by its ending. Use a clear non-verb decoy (e.g. 'little')."
+   ]
+  },
+  "grammar/g3-30": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every item checked: think, wish and hope counted as actions (taught in teach 2); is/are/was/were 'verb, not an action'; 'Is there an action verb?' answers right. Builds from 'was' lines have one order. Who: Dovid, Chaim, Dovid (check)."
+   ]
+  }
+ },
+ "result": "Pass: 0 wrong answers, no score below 3. Scores of 3: the mark's size in g3-26..28 (words), g3-29 big-step decoy.",
+ "top3_for_builder": [
+  "g3-26..28: the apostrophe is the whole lesson but prints as a thin straight tick; at 390 'boy's' and 'boys'' look almost the same. Make the mark easy to see in choices and builds (curly ’ and a little bigger, or the mark in colour).",
+  "g3-29 big step: the decoy 'splash' in 'The ship ___ across the tub.' is a verb; use a clear non-verb.",
+  "Level 3 Who's right? now cycles Avi, Dovid, Naftali, Chaim in strict order lesson after lesson: it passes MISTAKES 85, but a boy who plays in order can guess the next one. Break the cycle now and then."
+ ]
+}
