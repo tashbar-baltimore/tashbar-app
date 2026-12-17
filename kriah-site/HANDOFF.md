@@ -1126,6 +1126,7 @@ TAKEN OVER 2026-12-17 17:42 UTC by session_01NmKrTkgs9m7smg2gJqerBL (quiet since
   its big Hebrew smaller (to half at most); the whole card is zoomed only if that is not enough. Looked at 1366, lesson 0 meet card: no zoom,
   tap circles 54 px, the small lines 30 px, the Hebrew 161 px, card bottom on the stand. play-room, play-course pass.
 - DONE: lit and unlit lights could not be told apart on the bright painted wall (site.css): an unlit one is now dim iron, a lit one glows. Looked at 390 and 1366.
+- DONE (PROOF a22fa0e): fit() now lets the picture give way first, then the big Hebrew, never below 36 px for a line, 56 for a word, 80 for a letter; zoom only after that. play-room passes; lesson 0 meet card unchanged.
   FOR PROOF: no test reaches a finished land's room with its secret picture (a repair lesson in a finished land); worth one in play-room.
 - play-room: new check, a boy with every lesson done sees the last room (chumash) in GLORY, every light on (fails without 9b6bc25's landDone fix). Passes at both sizes.
 NEXT (exact):

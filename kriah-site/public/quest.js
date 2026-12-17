@@ -138,10 +138,12 @@ function fit(c){ const F = c.closest('.kkfront.inroom'); if(!F || !c.isConnected
   c.querySelectorAll('[data-fit]').forEach(e => { e.style.fontSize = e.style.width = ''; delete e.dataset.fit; });
   const top = parseFloat(getComputedStyle(F).getPropertyValue('--standTop')) || innerHeight*.72, room = top - 70 - 6, h = c.offsetHeight;
   if(h <= room || room <= 120) return;
-  // first only the big things get smaller (the picture, the Hebrew): the tap circles and the small lines keep their size (REVIEW dc04216)
-  const big = [...c.querySelectorAll('.qposter,.qsvg,.qbig')].filter(e => e.offsetHeight > 0);
-  if(big.length){ const rs = big.map(e => e.getBoundingClientRect()), z = parseFloat(getComputedStyle(c).zoom) || 1, H = (Math.max(...rs.map(r => r.bottom)) - Math.min(...rs.map(r => r.top))) / z, k = Math.max(.5, (H - (h - room)) / H);
-    big.forEach(e => { e.dataset.fit = 1; if(e.classList.contains('qbig')) e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * k).toFixed(1) + 'px'; else e.style.width = (e.offsetWidth * k).toFixed(1) + 'px'; }); }
+  // first the picture gives way, then the big Hebrew down to a floor it never goes below (a siddur line or pasuk with its nekudos stays
+  // readable: line 36 px, word 56 px, letter 80 px; PROOF a22fa0e): the tap circles and the small lines keep their size (REVIEW dc04216)
+  const shrink = sel => { const big = [...c.querySelectorAll(sel)].filter(e => e.offsetHeight > 0), ex = c.offsetHeight - room; if(!big.length || ex <= 0) return;
+    const rs = big.map(e => e.getBoundingClientRect()), z = parseFloat(getComputedStyle(c).zoom) || 1, H = (Math.max(...rs.map(r => r.bottom)) - Math.min(...rs.map(r => r.top))) / z, k = Math.max(.5, (H - ex) / H);
+    big.forEach(e => { e.dataset.fit = 1; if(e.classList.contains('qbig')){ const f = parseFloat(getComputedStyle(e).fontSize), m = e.classList.contains('line') ? 36 : e.classList.contains('word') ? 56 : 80; e.style.fontSize = Math.max(Math.min(f, m), f * k).toFixed(1) + 'px'; } else e.style.width = (e.offsetWidth * k).toFixed(1) + 'px'; }); };
+  shrink('.qposter,.qsvg'); shrink('.qbig');
   const h2 = c.offsetHeight; if(h2 > room) c.style.zoom = (room / h2).toFixed(3); }   // still too tall: the whole card, a little
 function card(stage, inner, cls){ const c = document.createElement('div'); c.className = 'qcard ' + (cls||''); c.innerHTML = inner; stage.appendChild(c);
   fit(c); c.querySelectorAll('img').forEach(i => i.addEventListener('load', () => fit(c), {once: true}));
