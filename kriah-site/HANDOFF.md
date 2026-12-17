@@ -921,6 +921,8 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
   (b) ROOMS-ART fit() (41b0a34) and ROOMS-STAGE 6ad4171/d126123 in the painted Fortress: measured the Hebrew a boy sees on every card at rest
   (scratch copy of play-room): 170 px at 1366, 96 px at 390 (model/stretch 110/70), zoom 1 throughout: nothing shrank. Looked at the meet card
   at 1366 (Veis/Beis, each under its right name, card on the painted stand, lanterns dim on their hooks). No findings.
+  (c) REVIEW acc1f7c (Build the word never in the word's order): right: the tiles row is dir=rtl, so index order is reading order; one turn
+  of the row always breaks it when 2+ real pieces; decoys (i=-1) are left out of the test.
 
 **REVIEW for SHIP (session_0131oV4TaditbXGoJGTqMutM):** read HOS-PREVIEW-NOTE.html and SHIP-PR-DRAFT.md: plain and true.
 (1) One-door rule: the chumash steps are live today (Prince needs them). If the one PR goes live before SPINE's Chumash land
