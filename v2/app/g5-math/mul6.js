@@ -5,7 +5,7 @@
 (function () {
   var R = PV.rnd, F = PV.fmt, B = G4.big;
   var PIC = { scene: '/pics/core-math-num0501-today.webp', alt: 'Boys set up folding chairs in equal rows in a simcha hall', crowd: '/pics/core-math-pv0502-today.webp', crowdAlt: 'Two boys look out from a balcony at a huge crowd filling a stadium for a siyum',
-    chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+    chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
   var two = function () { for (;;) { var b = R(12, 98); if (b % 10 && b % 10 !== 1) return b; } };   /* both digits used, a real row 1 */
   var m2 = function (a, b, say) { return { kind: 'mul2', a: a, b: b, n: a * b, say: say || 'Multiply ' + F(a) + ' × ' + b + '.', short: F(a) + ' × ' + b,
@@ -63,8 +63,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Row 1: 53 × 4 first.', false]; var it = m2(53, 24); it.pay = '1,272!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Is row 2 times 3 or times 30?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 125 × 32? Who\'s right?', show: B('125 × 32'),
-      opts: [{ name: 'Dovid', say: '250 + 375 = 625', pic: PIC.dovid }, { name: 'Chaim', say: '250 + 3,750 = 4,000', pic: PIC.chaim }], right: 1,
-      why: 'Row 2 is 125 × 30 = 3,750. <b>4,000</b>. Dovid left out the 0.', pay: 'Chaim kept the 0!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '250 + 375 = 625', pic: PIC.dovid }, { name: 'Chaim', say: '250 + 3,750 = 3,900', pic: PIC.chaim }, { name: 'Eli', say: '250 + 3,750 = 4,000', pic: PIC.eli }], right: 2,
+      why: 'Row 2 is 125 × 30 = 3,750. <b>4,000</b>. Dovid left out the 0. Chaim added wrong.', pay: 'Eli kept the 0!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Row 2: 218 × 30 = ?', true]; PV.ask(sc, m2(218, 35), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round to the first place.', true]; PV.ask(sc, I.est(), 'learn', PV.go); } });

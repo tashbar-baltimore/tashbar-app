@@ -4,7 +4,7 @@
    Big moment: total the four shops, two at a time, on the bakery's account sheet. Shared pieces: g4.js. */
 (function () {
   var R = PV.rnd, F = PV.fmt, B = G4.big;
-  var PIC = { scene: '/pics/core-c45-b5-ch10.webp', alt: 'Boys chart four accounts in the bakery back room with Reb Shimon', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-c45-b5-ch10.webp', alt: 'Boys chart four accounts in the bakery back room with Reb Shimon', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var carries = function (a, b) { var c = 0, k = 0; while (a || b) { if (a % 10 + b % 10 + k > 9) { c++; k = 1; } else k = 0; a = Math.floor(a / 10); b = Math.floor(b / 10); } return c; };
   var pair = function (lo, hi, cmin) { for (;;) { var a = R(lo, hi), b = R(lo, hi); if (a + b <= 999999 && carries(a, b) >= (cmin || 2) && carries(a, b) <= 4) return [a, b]; } };
   var I = {
@@ -58,8 +58,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Ones first. 6 + 8 = 14: type 14.', false]; var it = I.add([27456, 45978]); it.pay = '73,434!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Where do the ones go?', true];
     PV.ask(sc, { kind: 'who', say: 'How do we line up 52,304 + 6,175?', show: B('52,304 + 6,175'),
-      opts: [{ name: 'Dovid', say: 'Put the 6 under the 5.', pic: PIC.dovid }, { name: 'Chaim', say: 'Put the 5 under the 4.', pic: PIC.chaim }], right: 1,
-      why: 'Ones go under ones: the 5 of 6,175 under the 4. Sum: <b>58,479</b>.', pay: 'Chaim lined up the ones!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: 'Put the 6 under the 5.', pic: PIC.dovid }, { name: 'Chaim', say: 'Put the 5 under the 0.', pic: PIC.chaim }, { name: 'Eli', say: 'Put the 5 under the 4: ones under ones.', pic: PIC.eli }], right: 2,
+      why: 'Ones go under ones: the 5 of 6,175 under the 4. Sum: <b>58,479</b>. Dovid lined up the left sides. Chaim was one place off.', pay: 'Eli lined up the ones!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round each number first.', true]; PV.ask(sc, I.est(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Carry 1 whenever a place makes 10 or more.', true]; PV.ask(sc, I.mixlen(), 'learn', PV.go); } });

@@ -6,7 +6,7 @@
    Part two: The Builders' Yard (level to come: "Coming soon"). */
 (function () {
   var R = PV.rnd, F = PV.fmt, B = G4.big;
-  var PIC = { scene: '/pics/core-math-alg0501-today.webp', alt: 'A boy drops a coin into the next of a row of jars', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-alg0501-today.webp', alt: 'A boy drops a coin into the next of a row of jars', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var L = '<b class="blet">n</b>';
   var cell = function (v) { return v === 'n' ? L : typeof v === 'number' ? F(v) : v; };
   var rep = function (v, k) { var a = []; for (var i = 0; i < k; i++) a.push(v); return a; };
@@ -108,8 +108,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The parts make the whole.', false]; var it = I.eqpick('add'); it.pay = 'You wrote it!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Put each answer back in.', true];
     PV.ask(sc, { kind: 'who', say: 'n + 48 = 75. Who\'s right?', show: B('n + 48 = 75'),
-      opts: [{ name: 'Dovid', say: 'n = 123', pic: PIC.dovid }, { name: 'Chaim', say: 'n = 27', pic: PIC.chaim }], right: 1,
-      why: 'Take away: 75 − 48 = <b>27</b>. Check: 27 + 48 = 75. Dovid added: 123 + 48 is 171, not 75.', pay: 'Chaim checked it!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: 'n = 123: 75 + 48', pic: PIC.dovid }, { name: 'Chaim', say: 'n = 37: 75 − 48', pic: PIC.chaim }, { name: 'Eli', say: 'n = 27: 75 − 48', pic: PIC.eli }], right: 2,
+      why: 'Take away: 75 − 48 = <b>27</b>. Check: 27 + 48 = 75. Dovid added: 123 + 48 is 171, not 75. Chaim forgot to trade a ten.', pay: 'Eli checked it!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Equal parts? Divide.', true]; PV.ask(sc, I.solve('times'), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is n a part, or the whole?', true]; PV.ask(sc, I.solve('sub2'), 'learn', PV.go); } });

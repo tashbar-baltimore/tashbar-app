@@ -4,7 +4,7 @@
    Big moment: three classes' gifts, made 10 times as much on the discs. Shared pieces: g4.js. */
 (function () {
   var R = PV.rnd, F = PV.fmt, B = G4.big;
-  var PIC = { scene: '/pics/core-math-pv0501-today.webp', alt: 'Two boys look up at a tall fundraising board shaped like a thermometer outside a shul being built', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-pv0501-today.webp', alt: 'Two boys look up at a tall fundraising board shaped like a thermometer outside a shul being built', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var PL = PV.PLACES7;
   var red = function (s, ks, col) { return s.split('').map(function (c, i) { var j = ks.indexOf(i); return j >= 0 ? '<span style="color:' + col[j] + '">' + c + '</span>' : c; }).join(''); };
   var I = {
@@ -59,8 +59,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Each 100 becomes a 1,000. Each 10 becomes a 100 ...', false]; var it = I.discs(243); it.pay = '2,430!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count the places between them.', true];
     PV.ask(sc, { kind: 'who', say: 'Compare the two 5s. Who\'s right?', show: B('50,000 &nbsp; and &nbsp; 500'),
-      opts: [{ name: 'Dovid', say: 'It is 10 times as much.', pic: PIC.dovid }, { name: 'Chaim', say: 'Two places left: 100 times.', pic: PIC.chaim }], right: 1,
-      why: '500 → 5,000 → 50,000: 10 times, then 10 times again. <b>100 times</b>.', pay: 'Chaim counted two places!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: 'It is 10 times as much.', pic: PIC.dovid }, { name: 'Chaim', say: 'Three zeros more: 1,000 times.', pic: PIC.chaim }, { name: 'Eli', say: 'Two places left: 100 times.', pic: PIC.eli }], right: 2,
+      why: '500 → 5,000 → 50,000: 10 times, then 10 times again. <b>100 times</b>. 50,000 has two more zeros than 500, not three.', pay: 'Eli counted two places!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Move each digit one place left.', true]; PV.ask(sc, I.t10(608), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Name the place of each one.', true]; PV.ask(sc, I.same(), 'learn', PV.go); } });
