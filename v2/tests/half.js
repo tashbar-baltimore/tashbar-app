@@ -40,6 +40,9 @@ module.exports = async function (browser) {
     fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== 'index.html').forEach(f => { const k = d + '/' + f.slice(0, -5);
       if (!MAP[k] && !PLAN[k] && !/^(g\d-words|grammar)\//.test(k)) nogame.push(k); }); });
   if (nogame.length) out.oks.push('Game half: ' + nogame.length + ' built lessons have no game in program.json yet, so they end with Finish (' + nogame.join(', ') + ')');
+  /* built lessons that show "Coming soon" because their game has no line for the skill yet: each game seat's next lines (seat BLEND, 2026-12-17) */
+  const soonBy = {}; Object.keys(PLAN).forEach(k => { if (MAP[k] || PLAN[k].game === 'none' || !fs.existsSync(path.join(APP, k + '.html'))) return; (soonBy[PLAN[k].game] = soonBy[PLAN[k].game] || []).push(k); });
+  Object.keys(soonBy).forEach(g => out.oks.push('Coming soon, ' + g + ': ' + soonBy[g].length + ' built lessons wait for a line in the game (' + soonBy[g].slice(0, 6).join(', ') + (soonBy[g].length > 6 ? ', ...' : '') + ')'));
   if (waiting.length) out.oks.push('Handoff map: ' + waiting.length + ' game rungs wait for their lesson (' + waiting.slice(0, 8).join(', ') + (waiting.length > 8 ? ', ...' : '') + ')');
   if (bad.length) out.fails.push('Handoff map: ' + bad.slice(0, 6).join('; ')); else out.oks.push('Handoff map: ' + Object.keys(MAP).length + ' lessons, each with its game level; every built lesson of ' + Object.keys(banks).join(', ') + ' opens its ready rung');
   if (!browser) return out;
