@@ -1,0 +1,12 @@
+{
+ "batch": "GRAM-G6-A-FIX (grammar g6-3, the check Who's right? 'Ezra and Akiva sang')",
+ "reviewer": "independent (built none of the grammar): session_01BjtXCQeS2g9USVTr34LuPN, every seat in PROMPT-V6 section 2 taken",
+ "date": "2026-12-17",
+ "kind": "lesson re-review (small, one item)",
+ "how": "Read the item and GR.who in gr-unit.js. Two-right test: Avrumi 'A compound predicate. It has and in it.' (one verb, sang: wrong), Yehuda 'A compound sentence. Two names are joined.' (no second subject-verb pair: wrong), Binyamin 'A compound subject. Two boys share sang.' (right). No careful grown-up calls either wrong answer right; each boy gives a reason, so the boy taps a reason, not a name (MISTAKES 83). Three choices (rule 12), shuffled once by GR.who. Checked the other ten Who's right? items in g6-1..g6-5: every one gives reasons. G2ONLY=grammar/g6-3: Done at 1366 (3 stars) and at 390 with misses (2 stars), 0 fails. Rendered this item alone at 390: three cards, each reason fits, the sentence is the biggest line, no errors.",
+ "result": "Pass",
+ "wrong_answers": 0,
+ "notes": [
+  "Small, optional: in Avrumi's line, 'It has and in it.' reads more easily as 'It has <b>and</b> in it.' (rule 14: the word he means stands out). Not a fail."
+ ]
+}
