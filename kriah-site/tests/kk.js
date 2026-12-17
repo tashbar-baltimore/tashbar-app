@@ -28,4 +28,10 @@ async function place(p){
   await p.waitForSelector('.place .big'); for (let n=0; n<200 && await p.$('.place .big'); n++) await p.click('.place [data-a="1"]');
   await p.waitForSelector('#place0'); await p.click('#place0'); await adult(p);
 }
-module.exports = {passGate, adult, start, mic, named, place};
+// the Warm-up Garden from the courtyard, the way a boy goes: the garden door, then a game's plaque (catch, build, pegs, listen)
+async function garden(p, g){
+  await p.waitForSelector('.kkdoor', {timeout:25000}); await p.waitForTimeout(2500); /* the camera flies in first */ const wide = (p.viewportSize()||{}).width > 1000;
+  await p.click(wide ? '.kkdoor[data-door=garden]' : '.kkdock [data-door=garden]', {force:true});
+  await p.waitForSelector(`.kkdock [data-g=${g}]`, {timeout:20000}); await p.waitForTimeout(400); await p.click(`.kkdock [data-g=${g}]`, {force:true});
+}
+module.exports = {passGate, adult, start, mic, named, place, garden};

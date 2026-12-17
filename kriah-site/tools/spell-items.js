@@ -12,6 +12,11 @@ for(const s of C.SEQ){ const L = I[s.id]; md += `\n## ${s.i+1}. ${s.t} (\`${s.id
   for(const k of ['ido','wedo','youdo','check','check2']){ if(!(L[k]||[]).length) continue; md += `\n**${({ido:'I do (the guide shows)',wedo:'We do',youdo:'You do',check:'Check',check2:'Second check'})[k]}**\n\n| He sees | Sounds | Spelled | Kind |\n|---|---|---|---|\n`;
     for(const x of L[k]){ n++; const sp = x.kind==='name' ? x.show.split(/\s+/).map(c=>T.spell(c)).join(' / ') : x.kind==='pick' ? 'answer: '+T.spell(x.answer)+' ('+x.ask+')' : T.spell(x.show);
       md += `| ${x.show.replace(/\s+/g,' · ')} | ${x.kind==='pick'?x.say:x.say}${x.mean?' ('+x.mean+')':''} | ${sp} | ${KIND[x.kind]||x.kind} |\n`; } } }
+const CH = require('../public/course-items.js').CHUMASH || {};
+md += `\n## The Chumash land (written ahead; Bereishis 1:1-10 and 1:13, as printed)\n\nKodesh: for the rebbe to check. A part that starts with a soft ב כ פ ת keeps the word before it, as the page has it. `+
+ `Rebbe question: הָיְתָה and לָיְלָה are written with the Sheva said ("haw-y'saw", "law-y'law"), as the live chumash step reads them; the plain rule (no meteg) would close the beat ("hawy-saw").\n`;
+for(const [id, L] of Object.entries(CH)){ md += `\n### \`${id}\`\n\n| List | He sees | Sounds | Spelled | Kind |\n|---|---|---|---|---|\n`;
+  for(const k of ['wedo','youdo','check','check2']) for(const x of L[k]||[]){ n++; md += `| ${k} | ${x.show} | ${x.say}${x.mean?' ('+x.mean+')':''} | ${T.spell(x.show)} | ${x.kind==='line'?'pasuk':'chumash'} |\n`; } }
 const BANK = require('../public/course-items.js').BANK || {};
 md += `\n## The bank (warm-ups and repair lessons)\n\nExtra items for skills that the lessons read fewer than 4 times. Each uses only what was taught by that skill's lesson.\n\n| Skill | He sees | Sounds | Spelled | Kind |\n|---|---|---|---|---|\n`;
 for(const [id, xs] of Object.entries(BANK)) for(const x of xs){ n++; md += `| ${id} | ${x.show} | ${x.say}${x.mean?' ('+x.mean+')':''} | ${T.spell(x.show)} | ${KIND[x.kind]||x.kind} |\n`; }

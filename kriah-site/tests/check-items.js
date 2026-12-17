@@ -66,5 +66,43 @@ for(const [id, xs] of Object.entries(BANK)){ const t = C.teachOf(id); if(t<0){ f
     if(x.kind==='made' && /-[aeiou]/.test(x.say)) fail(id,'bank',x,'two vowel beats side by side');
     if(x.kind==='made'){ const b=x.say.split('-').map(y=>y.replace(/[^aeiouw]+$/,'')); if(b.some((y,q)=>q>0 && y===b[q-1])) fail(id,'bank',x,'two beats that sound alike side by side'); }
     if(x.kind==='real' && !x.mean) fail(id,'bank',x,'a real word needs its meaning'); } }
+// THE CHUMASH LAND's lists (written ahead for SPINE, PROMPT 5b): read with everything the course teaches; every part is printed
+// inside one of the pesukim word for word; a part never starts with a soft ב כ פ ת (it keeps the word before it, as the page does);
+// every pasuk is a whole line; each list is long enough; nothing in a check is also in the other check.
+const CH = require('../public/course-items.js').CHUMASH || {};
+{ const KA = knownAfter(SEQ.length-1), lines = new Set(), all = [];
+  for(const [id,L] of Object.entries(CH)) for(const k of LISTS) for(const x of L[k]||[]){ all.push([id,k,x]); if(x.kind==='line') lines.add(x.show); }
+  const inLine = sh => [...lines].some(l => (' '+l+' ').includes(' '+sh+' ') || (' '+l.replace(/־/g,'־ ')+' ').includes(' '+sh.replace(/־/g,'־ ')+' '));
+  for(const [id,k,x] of all){
+    if(!x.show || !x.say || !['part','line'].includes(x.kind)){ fail(id,k,x,'a chumash item is a part or a line, with show and say'); continue; }
+    if(T.NAME_DIVINE.test(T.skel(x.show).replace(/ /g,''))) fail(id,k,x,'a holy name');
+    for(const w of words(x.show)) if(!readable(w.replace(/־/g,''),KA) && !w.split('־').every(y=>readable(y,KA))) fail(id,k,x,'uses something the course never teaches');
+    if(x.kind==='part'){ if(!inLine(x.show)) fail(id,k,x,'not printed in any pasuk word for word');
+      const f = T.clusters(words(x.show)[0])[0]; if('בכפת'.includes(f.b) && !f.m.includes('\u05BC')) fail(id,k,x,'starts with a soft '+f.b+' (keep the word before it)'); }
+    if(x.kind==='line' && !/^Bereishis \d+:\d+$/.test(x.mean||'')) fail(id,k,x,'a pasuk names where it is (Bereishis 1:1)');
+    if(!T.same(T.sound(x.show), x.say)) fail(id,k,x,'sounds like "'+T.sound(x.show)+'"'); }
+  for(const [id,L] of Object.entries(CH)){ if(L.youdo.length<8) fail(id,'youdo',null,'only '+L.youdo.length);
+    if(L.check.length<4 || L.check2.length<4) fail(id,'check',null,'a check needs 4+');
+    const c1 = new Set(L.check.filter(x=>x.kind==='part').map(x=>x.show)); L.check2.forEach(x=>{ if(c1.has(x.show)) fail(id,'check2',x,'also in the first check'); }); } }
+// WHAT THE SYSTEM BUILDS ITSELF (system.js poolOf: a lone beat for a B: skill, a beat for an N: skill): every such item, for every
+// skill, at its own lesson and at the end, passes the same checks: sound, printed page (a dot on גּ דּ, never a soft ב כ פ ת or an
+// end letter alone, never a lone וֹ), clean (no rude sound). A beat that cannot pass goes on NOT_ALONE in course-items.js.
+{ const Y = require('../public/system.js'), CI = require('../public/course-items.js'), listed = new Set(), ids = new Set();
+  Object.values(I).forEach(L=>LISTS.forEach(k=>(L[k]||[]).forEach(x=>listed.add(C.nfc(x.show)))));
+  SEQ.forEach(s=>(s.teaches||[]).concat(s.beats||[]).forEach(x=>ids.add(x))); Object.keys(BANK).forEach(x=>ids.add(x));
+  let built = 0;
+  for(const id of ids){ const t = C.teachOf(id); if(t<0) continue;
+    for(const at of [t+1, SEQ.length]) for(const x of Y.poolFor(id, at)){ if(x.kind!=='beat' || listed.has(C.nfc(x.show)) || (BANK[id]||[]).some(b=>b.show===x.show)) continue; built++;
+      const cs = T.clusters(x.show), f = cs[0], why = [];
+      if(!T.same(T.sound(x.show), x.say)) why.push('sounds like "'+T.sound(x.show)+'"');
+      if('בכפת'.includes(f.b) && !f.m.includes('\u05BC')) why.push('a soft '+f.b+' alone');
+      if('גד'.includes(f.b) && !f.m.includes('\u05BC')) why.push(f.b+' with no dot');
+      if((f.m.match(/\u05BC/g)||[]).length>1) why.push('two dots');
+      if(cs.length===1 && 'ךםןףץ'.includes(f.b)) why.push('an end letter alone');
+      if(cs.length===1 && f.b==='ו' && !/[\u05B0-\u05B8]/.test(f.m)) why.push('a lone Vav with a dot (וֹ or וּ) or Kubutz');
+      if(!T.clean(x)) why.push('not clean');
+      if((CI.NOT_ALONE||[]).includes(C.nfc(x.show))) why.push('on NOT_ALONE but still built');
+      why.forEach(w=>fail(id,'built@'+at,x,w)); } }
+  console.log('ok   items the system builds itself: '+built+' checked'); }
 Object.keys(I).forEach(id=>{ if(!SEQ.some(s=>s.id===id)) fail(id,'','','a list for a lesson the course does not have'); });
-if(bad){ console.log(bad+' problems'); process.exit(1); } console.log('ok   every item list: '+SEQ.length+' lessons, whole, taught-only, printed-page, sounded, clean; bank: '+Object.keys(BANK).length+' skills, '+Object.values(BANK).flat().length+' items');
+if(bad){ console.log(bad+' problems'); process.exit(1); } console.log('ok   chumash lists (ahead of the land): '+Object.keys(CH).length+' lessons'); console.log('ok   every item list: '+SEQ.length+' lessons, whole, taught-only, printed-page, sounded, clean; bank: '+Object.keys(BANK).length+' skills, '+Object.values(BANK).flat().length+' items');
