@@ -13,7 +13,7 @@ import { createYard } from './world.js';
 const B = window.YARDBANK, H = window.YARDHELP, S = window.STAGE, esc = H.esc, dig = H.dig;
 const KEY = 'yard2', RUN = 20, REVIEW = 4, PASS = 17, RACE = 10, RACE_PASS = 9;
 const SITES = { A1: 'the tool shed', A2: 'the mule stable', A3: 'the water trough', A4: 'the yard fence', A5: 'the gatekeeper’s hut', A6: 'the woodshed', A7: 'the scale house', A8: 'the rope store', A9: 'the tool rack', B1: 'the first house', B2: 'the second house', B3: 'the third house', B4: 'the fourth house', E1: 'the well', E2: 'the well house roof', E3: 'the bakery oven',
-  C1: 'the market hall', C2: 'the market roof', J1: 'the street of houses', J2: 'the scaffold tower', J3: 'the stonecutter’s bench', J4: 'the new Beis Midrash', D1: 'the market stalls', D2: 'the cobbler’s shop', D3: 'the school house', D4: 'the water tower' };
+  C1: 'the market hall', C2: 'the market roof', J1: 'the street of houses', J2: 'the scaffold tower', J3: 'the stonecutter’s bench', J4: 'the new Beis Midrash', D1: 'the market stalls', D2: 'the cobbler’s shop', D3: 'the school house', D4: 'the water tower', Q1: 'the quarry face', Q2: 'the stone scales', Q3: 'the quarry ramp' };
 const GEAR = [   /* things he keeps: a rung mastered upgrades his yard, and they change the game */
   { id: 'awning', rung: 'MATH.PV.L03.02', name: 'A striped awning', what: 'Shade over your dispatch table.' },
   { id: 'lanterns', rung: 'MATH.PV.L03.03', name: 'Yard lanterns', what: 'Lanterns light the gate and the yard.' },
@@ -32,6 +32,7 @@ function ladder() { const small = P.small || B.levels.some(l => l.ch === 'c0' &&
   return B.levels.filter(l => (small || l.ch !== 'c0') && (tiny || l.ch !== 'c00')); }
 function nextLevel() { const L = ladder(); return L.find(l => !passed(l.id)) || L[L.length - 1]; }
 const allDone = () => ladder().every(l => passed(l.id));
+const QUARRY = id => /^Q\d$/.test(id || '');   /* The Quarry (YARD-3): numbers to 9,999, a fourth piece, the cube = 1000 */
 const SMALL = id => /^(A[235689]|K\d)$/.test(id || '');   /* numbers below 100: no slabs on the panel (The Little Yard, The Tiny Yard) */
 
 /* sounds of the yard: recorded files from art/sounds (GREAT-GAMES 9: never made in code). Named here so v2/build.js copies them:
@@ -132,7 +133,7 @@ function pickRun(lv, race) {
   return q.slice(0, RUN);
 }
 function start(id, race) {
-  MUSIC.play(race ? 'game-music-boss' : 'game-music-city'); if (W) { W.day(race ? 'B' : id.charAt(0)); W.big(id === 'K5' ? 1.5 : /^K/.test(id) ? 2.4 : 0);   /* Level K: big pieces he can count; up to 9 beams stack lower */ W.dusk(race ? 0.35 : 0); W.glint(false); }
+  MUSIC.play(race ? 'game-music-boss' : 'game-music-city'); if (W) { W.day(race ? 'B' : id.charAt(0)); W.big(id === 'K5' ? 1.5 : /^K/.test(id) ? 2.4 : 0); W.quarry(QUARRY(id));   /* Level K: big pieces he can count; up to 9 beams stack lower */ W.dusk(race ? 0.35 : 0); W.glint(false); }
   R = { lv: id, race: !!race, practice: !!(id && passed(id)), glintAt: race ? -1 : 6 + Math.floor(Math.random() * 7), q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [] };
   S.mount({ grower: { label: race ? 'Gate Raising' : 'Gate stones', slots: race ? RACE : RUN }, key: 'yard' });
   W.archMode(!!race); if (race) W.gateTo(18);   /* the Gate Raising: the piers stand; each right load sets an arch stone, the 9th the keystone */
@@ -188,11 +189,11 @@ function next() {
 /* ---------- the panel: what his hands do for each kind of order ---------- */
 function panel(it) {
   const op = it.op, p = $('#panel');
-  inp = { op, v: '', h: 0, t: 0, o: 0, picks: [] };
-  if (op === 'jump' || op === 'hop') { const g = dig(it.d[0]); inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = Number(it.d[0]); }
+  inp = { op, v: '', m: 0, h: 0, t: 0, o: 0, picks: [] };
+  if (op === 'jump' || op === 'hop') { const g = dig(it.d[0]); inp.m = Math.floor(Number(it.d[0]) / 1000); inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = Number(it.d[0]); }
   if (op === 'part') { const g = dig(it.d[0]); g[it.d[1]] = 0; inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = inp.known = g[0] * 100 + g[1] * 10 + g[2]; }
   if (op === 'build' || op === 'place' || op === 'join' || op === 'jump' || op === 'hop' || op === 'part') {
-    p.innerHTML = '<div class="yd-pegs">' + [['Slabs', 'hundreds', 'h'], ['Beams', 'tens', 't'], ['Blocks', 'ones', 'o']].filter(r => !(SMALL(it.lv) && r[2] === 'h') && !(it.lv === 'K3' && r[2] === 't'))   /* K3 (YARD-K review): no beam row: the beam comes only from ten blocks */.map(r =>
+    p.innerHTML = '<div class="yd-pegs' + (QUARRY(it.lv) ? ' yd-four' : '') + '">' + (QUARRY(it.lv) ? [['Cubes', 'thousands', 'm']] : []).concat([['Slabs', 'hundreds', 'h'], ['Beams', 'tens', 't'], ['Blocks', 'ones', 'o']]).filter(r => !(SMALL(it.lv) && r[2] === 'h') && !(it.lv === 'K3' && r[2] === 't'))   /* K3 (YARD-K review): no beam row: the beam comes only from ten blocks */.map(r =>
       '<div class="yd-peg yd-k' + r[2] + '" data-k="' + r[2] + '"><button class="yd-pname" data-k="' + r[2] + '" aria-label="' + r[0] + ': ' + VALSAY[r[2]] + ' each"><i class="yd-ico yd-' + r[2] + '"></i><small>' + r[0].toLowerCase().slice(0, -1) + '</small><b>' + VALN[r[2]] + '</b></button><button class="yd-pm" data-k="' + r[2] + '" data-d="-1" aria-label="One less ' + r[0] + '">−</button><span class="yd-tally" id="tal-' + r[2] + '"></span><button class="yd-pm" data-k="' + r[2] + '" data-d="1" aria-label="One more ' + r[0] + '">+</button></div>').join('') + '</div>' + go('Send the load', 'send', true);
     p.querySelectorAll('.yd-pm').forEach(b => b.onclick = () => { if (armed) change(b.dataset.k, +b.dataset.d); });
     p.querySelectorAll('.yd-pname').forEach(b => b.onclick = () => S.speak(VALSAY[b.dataset.k]));   /* tap the piece's name: it says its value */
@@ -226,19 +227,19 @@ function panel(it) {
   const s = $('#send'); if (s) s.onclick = () => sendNow();
 }
 /* one piece on or off the wagon. Past 9 or below 0 the pieces trade, in front of him: that trade is the skill */
-const VALN = { h: '100', t: '10', o: '1' }, VALSAY = { h: 'one hundred', t: 'ten', o: 'one' };
-const UP = { o: 't', t: 'h' }, DOWN = { t: 'o', h: 't' }, NAME = { h: 'slab', t: 'beam', o: 'block' };
+const VALN = { m: '1000', h: '100', t: '10', o: '1' }, VALSAY = { m: 'one thousand', h: 'one hundred', t: 'ten', o: 'one' };
+const UP = { o: 't', t: 'h', h: 'm' }, DOWN = { t: 'o', h: 't', m: 'h' }, NAME = { m: 'cube', h: 'slab', t: 'beam', o: 'block' };   /* h to m only in The Quarry */
 function change(k, d) {
   if (cur && cur.lv === 'K3' && (k !== 'o' || (d < 0 && inp.t * 10 + inp.o <= inp.start))) return;   /* make ten (YARD-K review, MISTAKES 67): his k blocks stay; he only puts blocks on until ten trade into a beam */
   /* trades chain like real pieces: 99 + 1 (ten blocks make a beam, then ten beams make a slab), 100 - 1 (a slab breaks, then a beam) (YARD-2) */
   if (d > 0 && inp[k] === 9) {
     const chain = []; let j = k; while (j && inp[j] === 9) { chain.push(j); j = UP[j]; }
-    if (!j || (SMALL(cur && cur.lv) && j === 'h')) return;
+    if (!j || (SMALL(cur && cur.lv) && j === 'h') || (j === 'm' && !QUARRY(cur && cur.lv))) return;
     chain.forEach(x => { inp[x] = 0; }); inp[j]++;
     tradeSay(chain.map(x => 'Ten ' + NAME[x] + 's make one ' + NAME[UP[x]] + '!').join(' '));
   } else if (d < 0 && inp[k] === 0) {
     const chain = []; let j = k; while (j && inp[j] === 0) { chain.push(j); j = UP[j]; }
-    if (!j) return;
+    if (!j || (j === 'm' && !QUARRY(cur && cur.lv))) return;
     inp[j]--; chain.forEach(x => { inp[x] = 9; });
     tradeSay(chain.slice().reverse().map(x => 'One ' + NAME[UP[x]] + ' breaks into ten ' + NAME[x] + 's!').join(' '));
   } else inp[k] += d;
@@ -246,8 +247,8 @@ function change(k, d) {
 }
 function tradeSay(t) { S.speak(t); const c = $('#trade'); if (c) { c.textContent = t; c.hidden = false; clearTimeout(c._t); c._t = setTimeout(() => { c.hidden = true; }, 2200); } }
 function tally() {
-  ['h', 't', 'o'].forEach(k => { const n = inp[k], el = $('#tal-' + k); if (el) el.innerHTML = n ? ('<i class="yd-ico yd-' + k + '"></i>').repeat(n) : '<em>none</em>'; });
-  const n = inp.h * 100 + inp.t * 10 + inp.o; W.setLoad(0, n); if (inp.op === 'hop' || (cur && /^K/.test(cur.lv) && inp.start !== undefined)) W.relabel(0, String(n));   /* Level K (YARD-K review): the sign says what is on the wagon now */   /* J4: his sign shows the load he has now (YARD-1-FIX) */ const s = $('#send'); if (s) s.disabled = inp.start !== undefined ? n === inp.start && inp.op !== 'part' : !n;   /* E2: a missing part can be 0 (101 = 100 + ? + 1): he sends the load as it is */
+  ['m', 'h', 't', 'o'].forEach(k => { const n = inp[k], el = $('#tal-' + k); if (el) el.innerHTML = n ? ('<i class="yd-ico yd-' + k + '"></i>').repeat(n) : '<em>none</em>'; });
+  const n = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o; W.setLoad(0, n); if (inp.op === 'hop' || (cur && /^K/.test(cur.lv) && inp.start !== undefined)) W.relabel(0, String(n));   /* Level K (YARD-K review): the sign says what is on the wagon now */   /* J4: his sign shows the load he has now (YARD-1-FIX) */ const s = $('#send'); if (s) s.disabled = inp.start !== undefined ? n === inp.start && inp.op !== 'part' : !n;   /* E2: a missing part can be 0 (101 = 100 + ? + 1): he sends the load as it is */
 }
 function pileAt(i) { inp.at = i; document.querySelectorAll('.yd-pile').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); }
 function key(k) {
@@ -269,9 +270,9 @@ function orderTap(i) {
 }
 function sendNow() {
   if (!inp) return; const op = inp.op;
-  if (op === 'build' || op === 'place' || op === 'join' || op === 'jump') return send(String(inp.h * 100 + inp.t * 10 + inp.o), $('#send'));
+  if (op === 'build' || op === 'place' || op === 'join' || op === 'jump') return send(String(inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o), $('#send'));
   if (op === 'part') return send(String(inp.h * 100 + inp.t * 10 + inp.o - inp.known), $('#send'));
-  if (op === 'hop') { const k = inp.h * 100 + inp.t * 10 + inp.o - inp.start; inp.made = inp.start + k; return send(k ? (k > 0 ? '+' : '-') + Math.abs(k) : '0', $('#send')); }   /* the jump is read from what he did */
+  if (op === 'hop') { const k = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o - inp.start; inp.made = inp.start + k; return send(k ? (k > 0 ? '+' : '-') + Math.abs(k) : '0', $('#send')); }   /* the jump is read from what he did */
   if (op === 'stretch') return send(inp.parts.map(Number).filter(x => x).join(' + ') || '0', $('#send'));
   if (op === 'order') return send(inp.picks.map(i => cur.d[i]).join(', '), $('#send'));
   return send(String(Number(inp.v)), $('#send'));
@@ -319,7 +320,8 @@ function miss(it, el) {
     /* RULES 15 (HoS 2026-12-16: "the mistake somehow should be visible"): his load stays; extra pieces tumble off the wagon, missing ones glow where they belong */
     if (it.lv === 'K3' && mine < want) { md[2] = mine; md[1] = 0; rd[1] = 0; rd[2] = want; }   /* make ten (YARD-K): short of the beam is blocks missing, never "1 beam missing, 7 blocks too many" */
     if (mine < 1000 && want < 1000) { W.setLoad(0, mine, null, undefined, it.lv === 'K3' && mine < want ? rd : want); W.shot('miss');
-      const nm = ['slab', 'beam', 'block'], bits = [0, 1, 2].filter(p => md[p] !== rd[p]).map(p => { const k = Math.abs(md[p] - rd[p]); return k + ' ' + nm[p] + (k > 1 ? 's' : '') + (md[p] > rd[p] ? ' too many' : ' missing'); });
+      md[3] = Math.floor(mine / 1000); rd[3] = Math.floor(want / 1000);   /* The Quarry: the cubes first */
+      const nm = ['slab', 'beam', 'block', 'cube'], bits = [3, 0, 1, 2].filter(p => md[p] !== rd[p]).map(p => { const k = Math.abs(md[p] - rd[p]); return k + ' ' + nm[p] + (k > 1 ? 's' : '') + (md[p] > rd[p] ? ' too many' : ' missing'); });
       if (bits.length) loadLine = bits.join(', ') + '.'; loadLine = loadLine && loadLine.charAt(0).toUpperCase() + loadLine.slice(1); }
   }
   /* RULES 15 for the wagon taps and the read-it kinds: the world shows it, the line stays one sentence */

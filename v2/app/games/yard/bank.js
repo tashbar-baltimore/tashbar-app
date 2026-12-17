@@ -210,6 +210,34 @@ var GC_GAMES = {};
   Y.show = function (lv, d) { return shw(AS[lv] || lv, d); };
   Y.masters[A100] = ['D1']; Y.masters[S100] = ['D2']; Y.masters[A1K] = ['D3']; Y.masters[S1K] = ['D4'];
 })(GC_GAMES.yard);
+/* 2.0 (2026-12-17, seat 2G, YARD-3 step 2): chapter c2, The Quarry: Level 3 place value to 9,999 (g3-math/pv10k), with a fourth piece,
+   the cube = 1000 (ten slabs make a cube). 1.0's own kinds and rules: build (B1: the answer is the number), compare (C1: <, >, =)
+   and jump (J1: a + b) already judge whole numbers of any size, so no new answer rule is written here. */
+(function (Y) {
+  function range(a, b, st) { var o = []; for (var i = a; i <= b; i += (st || 1)) o.push(i); return o; }
+  var PV4 = 'MATH.PV.L04.02';
+  var Q = [
+    { id: 'Q1', ch: 'c2', op: 'build', as: 'B1', skill: PV4, name: 'Build to 9,999: cubes, slabs, beams, blocks', items: function () {   /* zeros in every place, the lesson's own */
+      var o = []; range(1003, 9999, 97).forEach(function (n) { o.push([n]); }); [2034, 3045, 4006, 5100, 6070, 7005, 8240, 1999, 9909, 3450].forEach(function (n) { o.push([n]); }); return o; } },
+    { id: 'Q2', ch: 'c2', op: 'cmp', as: 'C1', skill: PV4, name: 'Compare to 9,999: >, < or =', items: function () {
+      var o = []; range(1012, 9989, 211).forEach(function (n) { var d = String(n).split('').map(Number);
+        o.push([n, Number([d[1] || 1, d[0], d[2], d[3]].join(''))]);   /* thousands and hundreds swapped: 3,815 and 8,315 */
+        o.push([n, n + (n % 2 ? 90 : -9)]);                               /* only the tens or ones differ */
+        if (n % 3 === 0) o.push([n, n]); });
+      range(1, 8).forEach(function (t) { o.push([t * 1000 + 990, (t + 1) * 1000 + 9], [(t + 1) * 1000 + 9, t * 1000 + 990]); });   /* across a thousand: 2,990 and 3,009 */
+      return o.filter(function (x) { return x[0] >= 1000 && x[1] >= 1000 && x[0] <= 9999 && x[1] <= 9999; }); } },
+    { id: 'Q3', ch: 'c2', op: 'jump', as: 'J1', skill: PV4, name: '100 or 1000 more or less', items: function () {   /* a slab or a cube on or off; across a thousand */
+      var o = []; range(1050, 9950, 173).forEach(function (n) { if (n + 100 <= 9999) o.push([n, 100]); if (n - 100 >= 1000) o.push([n, -100]); if (n + 1000 <= 9999) o.push([n, 1000]); if (n - 1000 >= 1000) o.push([n, -1000]); });
+      o.push([2950, 100], [3050, -100], [6400, -1000]); return o.filter(function (x) { return x[0] + x[1] <= 9999; }); } }
+  ];
+  var AS = {}; Q.forEach(function (l) { AS[l.id] = l.as; });
+  Array.prototype.push.apply(Y.levels, Q);
+  Y.chapters.push({ id: 'c2', name: 'The Quarry' });
+  var ans = Y.answer, shw = Y.show;
+  Y.answer = function (lv, d) { return ans(AS[lv] || lv, d); };
+  Y.show = function (lv, d) { return shw(AS[lv] || lv, d); };
+  Y.masters[PV4] = ['Q1', 'Q2', 'Q3'];
+})(GC_GAMES.yard);
 var Y = GC_GAMES.yard, BY = {}, ITEMS = {};
 Y.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
 function items(id) { return ITEMS[id] || (ITEMS[id] = BY[id].items()); }

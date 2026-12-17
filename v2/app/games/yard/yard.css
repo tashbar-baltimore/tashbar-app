@@ -142,3 +142,7 @@ body.st{background:#f0dcc0;overflow:hidden;height:100vh}
 
 /* a phone: the ? slot is narrower so 'K4 5 + 4 = ?' stays on one line (YARD-K-FIX note) */
 @media (max-width:700px){.yd-qt .yd-slot{min-width:54px}}
+/* The Quarry (YARD-3): the cube = 1000; four columns, two by two on a phone so every button keeps its size */
+.yd-ico.yd-m{width:24px;height:24px;background:#6b8f3a;border-color:#33461a;box-shadow:3px -3px 0 #557230}
+.yd-km .yd-pname{background:#6b8f3a}.yd-km{box-shadow:inset 0 0 0 3px #6b8f3a}
+@media (max-width:700px){.yd-pegs.yd-four{flex-wrap:wrap;justify-content:center}.yd-pegs.yd-four .yd-peg{flex:0 0 46%}}
