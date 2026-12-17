@@ -21,7 +21,7 @@ var FIXC = 'Fix the capitals. Build it.';
 var RIGHT = 'Which one is written right?';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g4-7', code: 'GRAM.L04.07',
+  id: 'gr-g4-7', shufPicks: true, code: 'GRAM.L04.07',
   skill: 'I can tell common nouns from proper nouns and give proper nouns capitals.',
   builds: 'Level 4, Lesson 2: the simple subject is a noun',
   game: { game: 'switch-yard', skill: 'GRAM.L04.07' },

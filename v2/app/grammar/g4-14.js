@@ -15,7 +15,7 @@ var TW = 'Tap every verb that is wrong.';
 var MATCHB = 'Build it. Make the verb match.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g4-14', code: 'GRAM.L04.13',
+  id: 'gr-g4-14', shufPicks: true, code: 'GRAM.L04.13',
   skill: 'I can make the verb match the subject.',
   builds: 'Level 4, Lesson 13: past, present and future',
   game: { game: 'switch-yard', skill: 'GRAM.L04.13' },

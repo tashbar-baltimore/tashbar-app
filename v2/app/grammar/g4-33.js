@@ -17,7 +17,7 @@ var TP = 'Tap the 2 prepositions.';
 var AP = 'Build it. Add the phrase.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g4-33', code: 'GRAM.L04.32',
+  id: 'gr-g4-33', shufPicks: true, code: 'GRAM.L04.32',
   skill: 'I can find prepositions and their phrases.',
   builds: 'Level 4, Lesson 32: one no-word',
   game: { game: 'switch-yard', skill: 'GRAM.L04.32' },
