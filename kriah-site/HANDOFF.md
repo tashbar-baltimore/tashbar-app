@@ -632,6 +632,9 @@ course (the warm-up brings it back on the next day); "slow" still counts only th
 - Next for this land: BANK items per `PS:` skill are not needed (each pasuk is read in its lessons; warm-ups use those lines);
   more pesukim only from a printed chumash (CHUMASH seat), added to brain.js PASUK, course.js PESUKIM and course-items CHUMASH.
 
+**FOR SPINE + ITEMS (REVIEW by ROOMS-WORLD, 07:25):** RULES.closed's example (its teach card glyph at lesson 3) was מָשָׁל: Mem, Shin, Lamed
+not yet taught. Now אָב "awv" (U+05D0 U+05B8 U+05D1: Alef Kometz, Veis), commit 337941906. check-items.js now fails any rule example with
+something not taught by its rule's lesson. Please give it a second eye (PROMPT 5.10).
 ## PROOF (THE ONE SYSTEM, PROMPT B10), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
 - `tests/sim-system.js` (in tests/run.js, ~6 s): made-up boys walk all 62 lessons the way the app plays them. Its checks do not
   use the system's own skill map: each item is read letter by letter (`tools/item-check.js` + `course.need()`).
@@ -1005,3 +1008,8 @@ in your walk for placed boys; they are ordinary read cards.
 - Tests: check-library (17 books, spell-back OK; its old-record path now expects the Kometz books open first, nextBook kometz1);
   play-library (its boy at lesson 49 has read the Kometz books, so "Short words" is still next; 9 open, 8 wait) passes;
   heart.test checks lessons 10 / 19 / 33.
+
+**FOR ROOMS-STAGE (REVIEW by ROOMS-WORLD, 07:25):** every play test except play-doors runs with reduced motion, so the 3D room is
+never played by a test. play-course.js run WITHOUT reduced motion: all pass at 1366; at 390 (a land's last lesson) "the end of a land: the castle
+opens and it is his" fails: in the room the end card says "Every light in your room is on!" and there is no `.qcastle`. If that is the new
+design, fine; a test that plays one lesson in the room (meet, fix it, check, end, Out) at both sizes would keep it safe.
