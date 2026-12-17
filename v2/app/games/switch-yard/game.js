@@ -421,7 +421,7 @@
     var levs = B.PAIR[l.op] ? '' : '<div class="sw-tracks">' + B.tracks[l.op].map(function (t) { return '<span style="--c:' + (B.colors[t] || '#2f6fd0') + '">' + esc(B.label(t)) + '</span>'; }).join('') + '</div>';
     ui.innerHTML = '<div class="sw-panel sw-intro"><small>' + esc(chName(l.ch)) + '</small><h1>' + esc(l.name) + '</h1>' + (STORY[l.ch] ? bubble([STORY[l.ch]]) : '') + levs +
       '<ol class="sw-steps">' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
-      '<p class="sw-ex"><b>Example:</b> <q class="sw-exs">' + esc(h.exSent) + (/^(ask|cmd|kind4)$/.test(l.op) ? '<span class="sw-endbox" aria-label="end mark missing"></span>' : '') + '</q> ' + esc(h.exRest) + '</p>' + (boss(lv) ? '<p class="sw-goal">Chapter finale: more cars, and the Express takes the trains home.</p>' : '') + (GOAL[l.ch] ? '<p class="sw-goal">' + esc(GOAL[l.ch].text) + '</p>' : '') + go('Start the line') + '</div>';
+      '<p class="sw-ex"><b>Example:</b> <q class="sw-exs">' + esc(h.exSent) + (/^(ask|cmd|kind4)$/.test(l.op) ? '<span class="sw-endbox" aria-label="end mark missing"></span>' : '') + '</q> ' + esc(h.exRest) + '</p>' + (boss(lv) || GOAL[l.ch] ? '<p class="sw-goal">' + (boss(lv) ? 'Chapter finale: more cars! ' : '') + esc(GOAL[l.ch] ? GOAL[l.ch].text : 'Fill every train.') + '</p>' : '')   /* one goal line (SW-GDIR-3) */ + go('Start the line') + '</div>';
     speak((STORY[l.ch] ? STORY[l.ch] + ' ' : '') + l.name + '. ' + h.steps.join(' '));
     $('#go').onclick = function () { start(lv); };
   }
@@ -708,7 +708,7 @@
       $('#card').hidden = true;
       var html = '<h2>' + (pass ? 'On time!' : 'Good work, signalman!') + '</h2>' + S.finish(st).replace(/ · <b>\d+<\/b> on the [^<·]*/, '') +   /* one number on the card: the cars right */
         '<p class="sw-res">' + ok + ' of ' + n + ' cars right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + (r.golds ? ' · golden cars: ' + r.gold + ' of ' + r.golds : '') + (r.races ? ' · beat the whistle: ' + (r.beat || 0) + ' of ' + r.races : '') + '</p>' +
-        '<p class="sw-res2">' + (chEnd ? 'Every family on ' + esc(chName(l.ch)) + ' will be home before Shabbos!' : pass ? 'The families are on their way home. ' + esc(l.name) + ': done.' : 'Get ' + Math.ceil(PASS * n) + ' of ' + n + ' right the first time to finish the line.') + '</p>';
+        '<p class="sw-res2">' + (chEnd ? (l.ch === 'q4' ? 'Every family on the Night Express is home!' : 'Every family on ' + esc(chName(l.ch)) + ' will be home before Shabbos!') : pass ? 'The families are on their way home. ' + esc(l.name) + ': done.' : 'Get ' + Math.ceil(PASS * n) + ' of ' + n + ' right the first time to finish the line.') + '</p>';
       var nx = B.rung(l.skill).filter(function (o) { return !passed(o.id); })[0];
       if (FROM) {
         ui.innerHTML = '<div class="sw-panel sw-end">' + html + '<div class="sw-btns">' + go('Back to the lesson') + plainBtn(pass ? 'Play on' : 'Try again', 'again') + '</div></div>';
