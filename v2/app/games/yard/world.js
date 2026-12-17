@@ -333,6 +333,11 @@ export async function createYard(canvas) {
     if (find) { find.t += dt; if (Math.random() < dt * 14) emit(GL, find.x, 0.15, find.z, 4, 0.5, 2.2); }   /* the lost tool glints */
     if (foreman) { foreman.rotation.y += ((talk > 0 ? -0.9 : -0.5 + Math.sin(t * 0.4) * 0.25) - foreman.rotation.y) * Math.min(1, dt * 3); foreman.position.y = Math.abs(Math.sin(t * 1.2)) * 0.015; }   /* he looks about, turns to the wagon when he calls an order */
     if (boy && cheer <= 0) boy.rotation.y = 0.25 + Math.sin(t * 0.5) * 0.18;
+    /* a miss: the boy scratches his head, the foreman shakes his (GREAT-GAMES 6: a little funny, never shaming) */
+    if (oops > 0) { oops = Math.max(0, oops - raw); const o = Math.min(1, oops * 2);
+      if (boyP.armR) boyP.armR.rotation.z = -2.7 * o + (-0.05) * (1 - o); if (boyP.head) boyP.head.rotation.z = 0.25 * o + Math.sin(t * 18) * 0.04 * o;
+      if (foreP.head) foreP.head.rotation.y = Math.sin(t * 11) * 0.35 * o; }
+    else { if (boyP.head) boyP.head.rotation.z = 0; if (foreP.head) foreP.head.rotation.y = 0; }
     if (Math.random() < dt * 2) emit(DU, -4 + Math.random() * 10, 0.05, -2 + Math.random() * 4, 2, 0.6, 0.3);   /* yard dust drifts */
     stepPool(DU, dt, 0.4); stepPool(GL, dt, 5);
     /* camera eases to its shot */
@@ -342,7 +347,7 @@ export async function createYard(canvas) {
     if (dt > 1 / 22) slowT += dt; else slowT = Math.max(0, slowT - dt * 0.5);
     if (slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); if (pr <= 0.9) renderer.shadowMap.enabled = false; resize(); slowT = 0; }
   }
-  let gearLan = false, duskK = 0, wind = 1, find = null, DAY = DAYS.B, cheer = 0, talk = 0, kick = 0, SFX_FALL = () => {};
+  let oops = 0, gearLan = false, duskK = 0, wind = 1, find = null, DAY = DAYS.B, cheer = 0, talk = 0, kick = 0, SFX_FALL = () => {};
   requestAnimationFrame(loop);
 
   const proj = new THREE.Vector3();
@@ -363,7 +368,7 @@ export async function createYard(canvas) {
     shot, wagonsIn, setLoad, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
     stones() { return laid.length; },
     lay(gold) { const i = laid.length; if (i >= slots.length) return; const m = setStone(i, gold); const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
-    cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, kick(k) { kick = k || 0.35; },   /* a small camera kick when a stone lands (GREAT-GAMES 5) */
+    cheer() { cheer = 1.4; }, oops() { oops = 1.6; }, talk() { talk = 2.2; }, kick(k) { kick = k || 0.35; },   /* a small camera kick when a stone lands (GREAT-GAMES 5) */
     upgrades(u) { awning.visible = !!u.awning; gearLan = !!u.lanterns; lanterns.forEach(l => l.visible = gearLan || duskK > 0.5); hoistSpeed = u.fast ? 1.6 : 1; capM.color.set(u.gold ? 0xffd66b : 0xffe9a8); },
     /* where a wagon is on the screen (taps, sparks, coins) */
     screenOf(i) { const w = wagons[i]; if (!w) return null; w.g.getWorldPosition(proj); proj.y += 1.6; proj.project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (proj.x + 1) / 2 * r.width, y: r.top + (1 - proj.y) / 2 * r.height }; },
