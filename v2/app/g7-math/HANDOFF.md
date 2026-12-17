@@ -3,9 +3,11 @@
 Session: session_019CjfB5C9Czo8Lgnvr7EfFc, seat taken 2026-12-17 04:50 UTC.
 
 ## NOW
-- MATH-L7-A PASSED (REV3, 0 wrong, all 4s); REV3's 3 small notes fixed; CHANGES.md lines written; eq8 "class trip" became "Our trip" (rule: never "class" on screen). YARD-K reviewed (Needs work, MISTAKES 81).
-- Building Level 7 batch 2 (design below), one lesson at a time, pushed after each: story8 -> ineq8 -> prop8 -> scale8 -> pct8. Then section 4 on all five, then ask for review (MATH-L7-B).
-- Exact next step: the first lesson in the list above without a .js file in this folder (all five built; next: section 4 steps on the batch, then ask review MATH-L7-B 2026-12-17: generator dump 0 bad, play 1366 + 390 OK, screens looked at). ineq8: the screens showed a wrong key (4n − 6 = 3n + 6 keyed n = 3); fixed, and every n-on-both-sides item is now solved from its shown equation by value, 8,000 draws, 0 wrong (scratch chkeq.js). Do the same value check on every new equation generator.
+- MATH-L7-A PASSED (REV3); its notes fixed; CHANGES lines written. YARD-K reviewed (Needs work, MISTAKES 81).
+- Level 7 batch 2 (story8, ineq8, prop8, scale8, pct8) is BUILT, section 4 done, and waits for review (LANES MATH-L7-B, asked 2026-12-17).
+- After batch 2: Who's right? in all ten lessons rotates the right person and every person gives a reason (MISTAKES 83, 85); this touched batch 1 after its pass (noted in the MATH-L7-A row).
+- Review gate: build nothing new. Exact next step: review the oldest review-queue row in LANES I did not build with "Reviewed by" empty; or fix MATH-L7-B notes when they come.
+- After MATH-L7-B passes: two CHANGES lines, then batch 3 (int8: a rebbe looks first, ribbis; circ8; geo8): design it here first.
 
 ## Decided (and why)
 - **Pages** `v2/app/g7-math/<name>.html`, same engine and shape as Level 6 (`g6-math/*.js`: stage.js, pv.js, g4-math/g4.js, games/half.js). File names end in 8 because Level 7 uses the 1.0 codes `L08` (Level 6 used `L07`: exp7, int7a ...).

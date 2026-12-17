@@ -96,8 +96,8 @@
     PV.ask(sc, { kind: 'pad', n: 1.5, max: 4, neg: true, dec: true, say: 'Add. Use − for below zero.', show: B('−1.5 + 3 = ' + Q), short: '−1.5 + 3', why: '3 − 1.5 = 1.5. The 3 is bigger, and it is plus: <b>1.5</b>.', pay: '1.5!' }, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Different signs: take the smaller size away.', true];
     PV.ask(sc, { kind: 'who', say: 'What is −2.5 + 4? Who\'s right?', show: B('−2.5 + 4'),
-      opts: [{ name: 'Avrumi', say: '−6.5', pic: PIC.avrumi }, { name: 'Binyamin', say: '1.5', pic: PIC.binyamin }, { name: 'Yehuda', say: '−1.5', pic: PIC.yehuda }], right: 1,
-      why: 'Different signs: 4 − 2.5 = 1.5. The 4 is bigger and plus: <b>1.5</b>. Avrumi added the sizes. Yehuda kept the wrong sign.', pay: 'Binyamin is right!' }, 'learn', PV.go);
+      opts: [{ name: 'Avrumi', say: '1.5. 4 − 2.5, and the 4 wins.', pic: PIC.avrumi }, { name: 'Binyamin', say: '−6.5. I added the sizes.', pic: PIC.binyamin }, { name: 'Yehuda', say: '−1.5. I kept the minus.', pic: PIC.yehuda }], right: 0,
+      why: 'Different signs: 4 − 2.5 = 1.5. The 4 is bigger and plus: <b>1.5</b>. Binyamin added the sizes. Yehuda kept the wrong sign.', pay: 'Avrumi is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Change − to + the opposite.', true]; PV.ask(sc, I.same(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same bottoms first.', true]; PV.ask(sc, I.frac(), 'learn', PV.go); } });
