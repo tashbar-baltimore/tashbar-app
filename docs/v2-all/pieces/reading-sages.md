@@ -5,7 +5,7 @@ His decisions, in his words: "Retell it in our words. Same story." "Don't leave 
 
 ## Sources (read with the Canva connector; the text is NOT copied into this project)
 - Canva design DAGPtD-_Plc, "Our Sages Showed the Way Volume One - Pages 159-162", 145 pages (letter size). Each story is cut into parts of about 150-250 words; after each part a page of questions.
-  Read so far: pages 1-50. Pages 51-145 still to read (read-design with page_indices, about 40 pages a call).
+  Read so far: pages 1-97. Pages 98-145 still to read (read-design with page_indices, about 40 pages a call).
 - Canva design DAFSfNTEwkw, "Rhyming Words - Reading Comprehension", 10 pages (the canva.link the HoS pasted opens this one).
 
 ## Stories found (pages 1-50)
@@ -15,11 +15,16 @@ His decisions, in his words: "Retell it in our words. Same story." "Don't leave 
 | 2 | Tzedakah With Honor: an orphan boy, a kind man who helped him; grown up, he helps the man back through two servants and a diamond, so the man keeps his honor. | Our Sages Showed the Way vol 1, 159-162 | 3 | (text on pictures; not measured yet) | about 700-800L | 4 |
 | 3 | The Miraculous Escape: the cruel ruler of Chaleb, false witnesses, the gallows, the jewel bribe, the empty grave; the wife asks to remarry; R' Refael Shlomo Laniado rules she is an agunah (no witness to the death); years later the man returns. | Taryag Tales vol 2, 162-165 (M. Frankel) | 6 | 8.9 | about 1000L | 6 |
 | 4 | The Golden Wine: Yankel hides his dowry money in a wine jug; it disappears; the merchant denies it; the Noda B'Yehudah raises yayin nesech, and the merchant confesses; he must return it and add to the dowry. | Taryag Tales vol 2, 278-286 (M. Frankel) | 12 | 6.1 | about 850L | 5 |
+| 5 | The Lucky Harmonica: Tali (Naftali), the laundress's son, cheers everyone with his harmonica; the Nazis come; his signal tune gathers the children; the forest cave; potatoes, farmers; the wagon to the Hungarian border; an "underground railroad" that saved hundreds; partisans; he lives in Eretz Yisroel now. Ends with a summary page and "write about another time in Jewish history". | Galuth Melodies vol 3, 128-134 (G. Kranzler) | 8 + summary | 9.7 (very long sentences) | about 1050L | 6 |
+| 6 | The Doctors' Challenge (a play in 8 scenes): Saladin's jealous chief physician challenges the Rambam to a poison contest; the Rambam's antidote; the sealed jar; the prisoner dies of fear; the Sultan tastes it: sugar. Teaches reading a play (characters, stage directions), then a sequence page. | (no book named; retell all the same) | 4 | 6.8 | about 900L | 5 |
+| 7 | His Majesty, King Izates: the voice to King Monoboz; Izates raised far away; Chananya teaches him Torah; the bris; the nobles plot; King Ahia's war; the Parthian king turns back after Izates's tefillah; Queen Helen in Yerushalayim in the famine; Monoboz's treasures in Heaven (Bava Basra 11a). Map page (find Iraq), crossword with story 6. | (Josephus and Bava Basra 11a) | 5 + crossword | 9.0 | about 1000L | 6 |
+| 8 | Rabbi Haim Ben Attar, the Ohr Hachaim: Morocco, the family from Spain, his grandfather; goldsmith who worked only till he earned the week's needs; refuses the Sultan's wedding dress; thrown to the lions, who bow; he says Tehillim (continues past page 97). Map page (Spain, Morocco, Mediterranean). | (history; retell) | 3+ (still reading) | 8.4 | about 1000L | 6 |
 
 How the level was measured: average words per sentence and syllables per word of a ~180-word sample of each story (Flesch-Kincaid grade), turned into a Lexile range with the usual grade bands (Grade 4: 640-780L, 5: 740-880L, 6: 830-960L, 7-8: 925-1070L). A true Lexile measure needs the Lexile Analyzer (lexile.com, free account); this is an estimate, done again for every story.
 Rule for every retelling: write it at the Level its measure gives (same length of sentences and the same hard words the questions teach), then measure the retelling again and say the number in the lesson header.
 
 ## The skill ladder these pages teach (one on top of the next)
+(also in pages 51-97: define from context; summarize with characters, setting, problem, solution; sequence words first, next, finally; reading a play; explain a quote; find a place on a map; a crossword of the story's words; write three sentences with words from the word box)
 1. Find a detail: who, what, where, when; answer in a complete sentence.
 2. A word's meaning from the sentence around it ("What do you think culprit means?").
 3. Pick the right meaning of a hard word (precarious, priceless, dissenting, irrefutable, imposter, merchant, tampering, peered vs glanced).
