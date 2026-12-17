@@ -45,6 +45,7 @@ function solve(left, right) { const v = evalx(left); right = right.replace(/ (cu
 /* a story: the numbers in its words, the operation from its words */
 function storyVal(t) {
   const nums = (t.match(/\d+ and \d+\/\d+|\d+\/\d+|\$?\d+(?:\.\d+)?/g) || []).map(num);
+  if (/ blocks long, /.test(t)) return nums.reduce((a, b) => a * b, 1);   /* 'A crate is 5 blocks long, 3 wide and 2 high.' */
   if (/ together\. They all cost the same\./.test(t)) return nums[1] / nums[0];   /* '3 scarves cost $7.50 together.' */
   if (/ share it\.|Each piece is /.test(t)) return nums[0] / nums[1];   /* '1/2 of a pan. 4 boys share it.', '3 pans. Each piece is 1/4 of a pan.' */
   if (/Each | of it\.| of them\./.test(t)) return nums.reduce((a, b) => a * b, 1);   /* 'Each boy gets 2/3 ... 5 boys', 'eats 1/2 of it' */
@@ -68,6 +69,19 @@ function checkItem(pg, it) {
   items++;
   const show = strip(it.show || ''), say = strip(it.say || '');
   if (it.kind === 'who') return;   /* worked by hand in the review notes */
+  /* boxes of cubes (vol6): the sizes written under each drawing, '5 long, 3 wide, 2 high' */
+  const caps = [...show.matchAll(/(\d+) long, (\d+) wide(?:, (\d+) high)?/g)].map(m => [+m[1], +m[2], m[3] ? +m[3] : 1]);
+  if (caps.length && it.kind !== 'who') {
+    const V = c => c[0] * c[1] * c[2]; let want = NaN, m;
+    if ((m = show.match(/(\d+) × (\d+) × \? = (\d+)/))) want = m[3] / (m[1] * m[2]);
+    else if (caps.length === 2 && /joined|in all/.test(say)) want = V(caps[0]) + V(caps[1]);
+    else if (caps.length === 2 && /holds more/.test(say)) { const a = V(caps[0]), b = V(caps[1]), w = a === b ? 'They hold the same' : a > b ? 'Crate A' : 'Crate B';
+      if (strip(it.opts[it.right]) !== w) fail(pg, it, 'crate pick wants ' + w); items++; return; }
+    else if (caps.length === 1) want = V(caps[0]);
+    if (isNaN(want)) { skipped[pg + ' box: ' + say.slice(0, 40)] = 1; return; }
+    if (it.kind === 'pad') { if (!near(want, it.n)) fail(pg, it, 'box pad wants ' + it.n + ' but the sizes give ' + want); return; }
+    if (it.kind === 'pick' && !/went wrong/.test(say)) { const vals = it.opts.map(o => +strip(o)); if (vals[it.right] !== want || vals.filter(v => v === want).length !== 1) fail(pg, it, 'box pick: not exactly one ' + want); return; }
+  }
   if (it.kind === 'pick') {
     if (!it.opts || it.opts.length < 3) fail(pg, it, 'pick with fewer than 3 choices');
     const os = it.opts.map(strip);
