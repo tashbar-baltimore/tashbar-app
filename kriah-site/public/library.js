@@ -11,7 +11,7 @@ const M = {sheva:'\u05B0', chs:'\u05B1', chp:'\u05B2', chk:'\u05B3', chirik:'\u0
 const VOW = {'\u05B8':'kometz','\u05B7':'pasach','\u05B6':'segol','\u05B5':'tzeirei','\u05B4':'chirik','\u05B9':'cholam','\u05BB':'kubutz',
   '\u05B1':'chataf','\u05B2':'chataf','\u05B3':'chataf','\u05B0':'sheva','\u05C7':'katan'};
 const SHORTV = ['pasach','segol','chirik','kubutz'], BGDKPT = 'בגדכפת', SOFIS = 'ךםןףץ';
-const KATAN_WORDS = ['כָּל','בְּכָל','וּבְכָל']; // Kometz Katan words with no Sheva to show it (learned one by one)
+const KATAN_WORDS = ['כָּל','בְּכָל','וּבְכָל','וּבְשָׁכְבְּךָ'];   // וּבְשָׁכְבְּךָ: "oo-v'shoch-b'chaw" (REVIEW 2026-12-17) // Kometz Katan words with no Sheva to show it (learned one by one)
 // one cluster per letter: its base letter and its marks
 function clusters(w){ const out=[]; for(const ch of w){ if(/[\u05D0-\u05EA]/.test(ch)) out.push({b:ch,m:''}); else if(/[\u05B0-\u05C7]/.test(ch)&&out.length) out[out.length-1].m+=ch; else if(ch!=='\u05F3'&&ch!=="'") throw new Error('Unknown mark in '+w+': U+'+ch.codePointAt(0).toString(16)); } return out; }
 /* analyze(word) -> {letters:[...], neks:[...], needs:[step ids], beats}. When unsure it asks for MORE (a later step), never less. */
@@ -198,7 +198,7 @@ const BOOKS = [
   ['אֲשֶׁר אָנֹכִי מְצַוְּךָ הַיּוֹם עַל לְבָבֶךָ',"a-sher aw-no-chee m'tza-v'chaw ha-yom al l'vaw-ve-chaw",'that I command you today shall be on your heart.'],
   ['וְשִׁנַּנְתָּם לְבָנֶיךָ וְדִבַּרְתָּ בָּם',"v'shi-nan-tawm l'vaw-ne-chaw v'di-bar-taw bawm",'Teach them to your children and speak of them'],
   ['בְּשִׁבְתְּךָ בְּבֵיתֶךָ וּבְלֶכְתְּךָ בַדֶּרֶךְ',"b'shiv-t'chaw b'vay-se-chaw oo-v'lech-t'chaw va-de-rech",'when you sit at home and when you walk on the way,'],
-  ['וּבְשָׁכְבְּךָ וּבְקוּמֶךָ',"oo-v'shawch-b'chaw oo-v'koo-me-chaw",'when you lie down and when you get up.'],
+  ['וּבְשָׁכְבְּךָ וּבְקוּמֶךָ',"oo-v'shoch-b'chaw oo-v'koo-me-chaw",'when you lie down and when you get up.'],
   ['וּקְשַׁרְתָּם לְאוֹת עַל יָדֶךָ',"oo-k'shar-tawm l'os al yaw-de-chaw",'Tie them as a sign on your hand,'],
   ['וְהָיוּ לְטֹטָפֹת בֵּין עֵינֶיךָ',"v'haw-yoo l'to-taw-fos bayn ay-ne-chaw",'and they shall be tefillin between your eyes.'],
   ['וּכְתַבְתָּם עַל מְזֻזוֹת בֵּיתֶךָ וּבִשְׁעָרֶיךָ',"oo-ch'sav-tawm al m'zoo-zos bay-se-chaw oo-vish-aw-re-chaw",'Write them on the mezuzos of your house and your gates.']]},

@@ -431,6 +431,12 @@ NEXT (FRONT): bring in KRIAH-WORDS-1 when it arrives; hand `course.js` and `ques
   (וְהָיוּ) and an Alef before וֹ (לְאוֹת); two Shevas in a row ask for the top step. 15 books, 314 words.
 - **NEXT:** pictures beside the early books' words when FRONT's KRIAH-WORDS-1 pictures arrive (waits on the pictures).
 
+**REVIEW for LIB (session_0131oV4TaditbXGoJGTqMutM, 2026-12-17):** a second eye read all 15 books (117 lines) letter by letter:
+every letter, nekudah, dagesh and siddur text right. One sound fixed on claude/kriyah-system: Shema וּבְשָׁכְבְּךָ is a Kometz
+Katan, "oo-v'shoch-b'chaw" (was "shawch"); it is now in KATAN_WORDS so check-library holds it. **The same line is live on
+main and in #1508: carry this one-line fix there.** For the rebbe: this Kometz Katan. Style only: the doubling dot is written
+doubled in some lines (kid-doosh, rab-baw, maz-zawl) and not in others (ha-mo-tzee, a-taw, ha-ya-yin, v'tzi-vaw-noo).
+
 ## ITEMS (THE ONE SYSTEM, PROMPT B6 + B9), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
 Done (branch `claude/kriyah-system`):
 - `public/course-items.js` (window.KriahItems; `LESSONS` = `ITEMS`, the name SPINE's `system.js` reads): a fixed list for
