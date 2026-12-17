@@ -1,7 +1,7 @@
 {
  "batch": "SKY-GDIR-5-PART (The Sky Bridges: painted cumulus under the road; graphics re-score, first half of SKY-GDIR-4's one change)",
  "reviewer": "independent (built none of the games): session_018i8rBvUyK3ggNF77eCW9yY, seat REV3",
- "date": "2026-12-18",
+ "date": "2026-12-17",
  "kind": "game step re-score (graphics only)",
  "version": "21b402775",
  "how": "Built 2.0 fresh; opened A2 at 1366x768 and 390x844 (scale 1) and looked at the road armed, then with W.dusk(1) and W.night(true) (the boss road's Storm Gate). 0 page errors at both sizes. Read world.js: 20 ycb-cloud sprites (library art) in a middle layer under the gap, unfogged, tinted by time of day.",
