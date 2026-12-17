@@ -1,0 +1,120 @@
+{
+ "batch": "MATH-L7-A",
+ "reviewer": "independent: REV3, session_01RmCu9rTXJiqNb2AiF6bhbF (built none of Level 7 math)",
+ "date": "2026-12-17",
+ "kind": "lesson",
+ "how": "Read every generator, fixed screen and big-moment list of rat8a, rat8b, dec8, simp8, eq8 and did the two-right test by hand on every choice set (and on the generators' ranges). Played all five with G2ONLY at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails; looked at Who's right, the big moments and the hooks at 390.",
+ "lessons": {
+  "g7-math/rat8a": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right. most: three distinct tenths, one greatest/least; add/sub: pads, at least one below zero; same: only a + (opposite of b) equals a − b (the other two never equal it, since a, b are never 0); far: higher minus lower; frac: four candidates deduped by value, right first, so 1/2 and 2/4 never both. Big moment heights (−0.4, 0.05, 0.45, −0.1, 0.3) all right, each from the stop before. Who's right: 3 people with reasons. Tiny: a same-bottom pair like [4,4] can show 1/2 + 3/4 (2/4 reduced), and then the why skips the 'In 4ths' line; give the why the conversion whenever the shown bottoms differ."
+  },
+  "g7-math/rat8b": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right. sign: positive/negative/zero, zero about 1 in 5; mul/div: tenths, the sign rule in the why; fmul/fdiv: candidates deduped by value, F() fixes a minus bottom; story: k × a signed change. Big moment: −6, −1.2, −6, −1.5, −2.4 all right. Oops −0.5 × (−0.4) = 0.2 right. Who's right: −1/2 × (−4) = 2, Yehuda's 1/8 is the divide slip, named."
+  },
+  "g7-math/dec8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right. ends: 1 place (2, 5, 10), 2 or more (4, 8, 20, 25, 40, 50, all checked with every coprime top), repeats (3, 6, 7, 9, 11, 12, 15); not-simplest tops are named in the why. digit: one repeating digit only; bar: slips deduped by value (0.(33) = 0.(3) is dropped). Big shares: 0.75, 0.(3), 0.625, 0.8(3), 0.(2) with slips 0.83/0.833/0.(6) etc., one right each. LOOK at 390 (Who's right): the repeat bar floats well above the 3, nearly a line up, so it can read as a dash on its own; pull it down to the digit (an inline-block span with a border-top and small padding, or a smaller line-height on the span)."
+  },
+  "g7-math/simp8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right, and the code proves it: three() checks the right choice equals the question at n = 1, 2, 3, 7 (it throws if not) and drops any slip that equals it, so no second right answer is possible. Big lists: 4n + 8 (n=3: 20), 3n + 15 (21), 10n + 5 (25), 5n + 12 (32), 6n − 12 (18) all right. Tiny: the mixed review shows −3 × −4 with no brackets; every other screen writes (−4)."
+  },
+  "g7-math/eq8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right. last: the move that undoes the last step, the first-step move and the wrong-sign move, three different moves on every shape (A-E); 'which move undoes the LAST step' has one answer (÷ first is legal but is not the last step). chk: n, the slip and a near one, distinct, only n makes a linear equation true. story: the three equations differ in shape and only one tells the story (a ≠ b). Big costs: 3n + 5 = 26 (7), 4(n + 2) = 32 (6), 3n − 4 = 20 (8), n ÷ 5 + 6 = 30 (120), 2n + 9 = 17 (4), each with two wrong shapes. Who's right: 4n + 6 = 30, n = 6; Avrumi 9 and Yehuda 1.5 match their named slips."
+  }
+ },
+ "also": "Pass: no wrong answer, no score below 3. Small fixes for the next touch: dec8 bar position at 390 (pictures 3), rat8a frac why when a shown fraction was reduced, simp8 brackets on −4 in the mixed review."
+}
