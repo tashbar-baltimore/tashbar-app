@@ -1,6 +1,6 @@
 /* v2/app/g2-math/pv3.js: Grade 2 Math, Place Value, Lesson 3 (from 1.0 MATH.PV.L03.01, the boy's third place-value lesson).
    I can compare two 3-digit numbers with <, = and >. Builds on Lessons 1-2 (each digit's place and worth).
-   Story: Zaidy loads the van, smallest order first. Which order is bigger? Same order of parts as Lesson 1 (STANDARD.md). */
+   Story: Zeidy loads the van, smallest order first. Which order is bigger? Same order of parts as Lesson 1 (STANDARD.md). */
 (function () {
   var R = PV.rnd, P = PV.pick, H = PV.hto;
   var PIC = { scene: '/pics/core-math-ops0502-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', dovid: '/pics/core-f-cast-dovid.webp', chaim: '/pics/core-f-cast-chaim.webp', naftali: '/pics/core-f-cast-naftali.webp' };
@@ -30,7 +30,7 @@
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Load the van', run: function (sc) {
-    PV.show(sc, STAGE.say('Which order is <em>bigger</em>?') + '<img src="' + PIC.scene + '" alt="Zaidy packs orders into boxes while the boys watch" style="display:block;max-width:100%;max-height:150px;margin:0 auto 6px;border-radius:12px">' +
+    PV.show(sc, STAGE.say('Which order is <em>bigger</em>?') + '<img src="' + PIC.scene + '" alt="Zeidy packs orders into boxes while the boys watch" style="display:block;max-width:100%;max-height:150px;margin:0 auto 6px;border-radius:12px">' +
       PV.pair([{ text: 'Order 1: <b>298</b>' }, { text: 'Order 2: <b>312</b>' }], 'Dovid says 298 is bigger. It has a 9 and an 8! Is he right?', 'The question'));
     PV.next('Let\'s see');
   } });
@@ -85,11 +85,11 @@
     PV.ask(sc, { kind: 'make', digits: [4, 8, 1], n: 841, say: 'Make the <em>biggest</em>. Biggest digit goes first!', why: 'Biggest first: 8, then 4, then 1. <b>841</b>.', pay: '841: biggest digit in the hundreds.' }, 'learn', PV.go);
   } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* BIG MOMENT: load the van, smallest order first; then the biggest order from Zaidy's digit cards */
+  /* BIG MOMENT: load the van, smallest order first; then the biggest order from Zeidy's digit cards */
   S.push({ id: 'big', sec: 'build', label: 'Load the van', run: function (sc) {
     var nums = [418, 481, 409, 490, 390], sorted = nums.slice().sort(function (x, y) { return x - y; }), got = [];
     window.__big = { rank: sorted }; STAGE.item();
-    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Load the van. <em>Smallest</em> order first!') + '</div>' +
+    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zeidy">' + STAGE.say('Load the van. <em>Smallest</em> order first!') + '</div>' +
       '<div class="cards">' + nums.map(function (n) { return '<button class="card" data-n="' + n + '" style="min-width:150px">' + PV.pieces(H(n)[0], H(n)[1], H(n)[2], 3) + '<b>' + n + '</b></button>'; }).join('') + '</div>' +
       '<div class="slipline" id="van" style="min-height:90px;background:#f6ead1;border-radius:18px;padding:8px"></div>');
     PV.$$('[data-n]').forEach(function (b) { b.onclick = function () {
@@ -102,7 +102,7 @@
     }; });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Load the van', run: function (sc) {
-    var it = { kind: 'make', digits: [6, 0, 9], n: 960, say: 'Zaidy\'s big order uses 6, 0, 9. Make the <em>biggest</em>.', why: 'Biggest digit first: 9, then 6, then 0. <b>960</b>.', pay: '960: the biggest order.' };
+    var it = { kind: 'make', digits: [6, 0, 9], n: 960, say: 'Zeidy\'s big order uses 6, 0, 9. Make the <em>biggest</em>.', why: 'Biggest digit first: 9, then 6, then 0. <b>960</b>.', pay: '960: the biggest order.' };
     PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: 'Biggest from 6, 0, 9', slip: '960' }); PV.go(); });
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
@@ -135,7 +135,7 @@
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('I can compare numbers to <em>999</em>!') +
-      '<div class="donepic"><img src="' + PIC.scene + '" alt="Zaidy and the boys with the packed orders"><div>' + STAGE.finish(stars) + '</div></div>' +
+      '<div class="donepic"><img src="' + PIC.scene + '" alt="Zeidy and the boys with the packed orders"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your van</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
       '<div class="home"><b>At home:</b> find two prices or page numbers. Which is bigger? Say it with "more than".</div>');

@@ -1,6 +1,6 @@
 /* v2/app/g2-math/add1.js: Grade 2 Math, Unit 2 (add and subtract within 100), Lesson 1, from 1.0 MATH.OPS (Grade 2 add within 100).
    I can add two 2-digit numbers, trading 10 ones for a tray. Builds on Place Value Lessons 1 and 4 (trade; 10 more).
-   Story: two orders go in one van. Zaidy adds them. Same order of parts as every lesson (STANDARD.md). */
+   Story: two orders go in one van. Zeidy adds them. Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd, P = PV.pick, H = PV.hto;
   var PIC = { scene: '/pics/core-math-ops0502-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', dovid: '/pics/core-f-cast-dovid.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
@@ -26,7 +26,7 @@
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'One van', run: function (sc) {
     PV.show(sc, STAGE.say('Two orders. <em>One</em> van.') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Zaidy packs rugelach into boxes while the boys watch"><div class="side">' +
+      '<div class="scene"><img src="' + PIC.scene + '" alt="Zeidy packs rugelach into boxes while the boys watch"><div class="side">' +
       '<p>The shul wants <b>38</b>. The school wants <b>25</b>.</p><p>Both go in one van.</p><p>How many in all?</p></div></div>');
     PV.next('Let\'s see');
   } });
@@ -79,7 +79,7 @@
   var ORD = [[32, 25, 'Bar mitzvah kiddush'], [36, 47, 'Bris and Kiddush'], [58, 19, 'Two classes'], [45, 45, 'Shabbos twins'], [67, 28, 'Siyum party']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'One van', run: function bigRun(sc) {
     var o = ORD[oi], n = o[0] + o[1]; window.__big = { n: n, start: [0, Math.floor(o[0] / 10), o[0] % 10] }; STAGE.item();
-    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Van ' + (oi + 1) + ' of ' + ORD.length + '. Add the second order.') + '</div>' +
+    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zeidy">' + STAGE.say('Van ' + (oi + 1) + ' of ' + ORD.length + '. Add the second order.') + '</div>' +
       '<p><span class="slip">' + o[2] + ': <b>' + o[0] + ' + ' + o[1] + '</b></span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { bins: [0, 1, 1], trade: true, start: [0, Math.floor(o[0] / 10), o[0] % 10], check: 'Send it' }, function (v, el) {
       var val = v[1] * 10 + v[2];
@@ -117,7 +117,7 @@
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('I can add with a <em>trade</em>!') +
-      '<div class="donepic"><img src="' + PIC.scene + '" alt="Zaidy and the boys with the packed orders"><div>' + STAGE.finish(stars) + '</div></div>' +
+      '<div class="donepic"><img src="' + PIC.scene + '" alt="Zeidy and the boys with the packed orders"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your vans</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
       '<div class="home"><b>At home:</b> add the ages of two people in your family. Did you trade?</div>');

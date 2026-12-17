@@ -70,7 +70,7 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same bottom: count the pieces.', true]; PV.ask(sc, I.bottom({ pre: true }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: three kugel questions at the table */
-  var QS = [['Chaim: 2/3 or Avi: 2/8?', 2, 3, 2, 8], ['Dovid: 3/6 or Eli: 5/6?', 3, 6, 5, 6], ['Abba: 1/2 or Zaidy: 1/4?', 1, 2, 1, 4], ['Moshe: 4/5 or Yossi: 4/6?', 4, 5, 4, 6]], qi = 0;
+  var QS = [['Chaim: 2/3 or Avi: 2/8?', 2, 3, 2, 8], ['Dovid: 3/6 or Eli: 5/6?', 3, 6, 5, 6], ['Abba: 1/2 or Zeidy: 1/4?', 1, 2, 1, 4], ['Moshe: 4/5 or Yossi: 4/6?', 4, 5, 4, 6]], qi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Kugel questions', run: function bigRun(sc) {
     var q = QS[qi]; window.__big = { ask: true }; STAGE.item();
     var it = mk(q[1], q[2], q[3], q[4]); it.say = q[0]; it.pay = q[1] + '/' + q[2] + ' ' + it.n + ' ' + q[3] + '/' + q[4] + '!';

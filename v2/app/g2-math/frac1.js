@@ -24,8 +24,8 @@
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Fair shares', run: function (sc) {
     PV.show(sc, STAGE.say('Motzei Shabbos! <em>Melava Malka</em> time.') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Dovid and Zaidy take a tray out of the oven"><div class="side">' +
-      '<p>Zaidy baked treats.</p><p>The boys must share fairly.</p><p>What does fair mean?</p></div></div>');
+      '<div class="scene"><img src="' + PIC.scene + '" alt="Dovid and Zeidy take a tray out of the oven"><div class="side">' +
+      '<p>Zeidy baked treats.</p><p>The boys must share fairly.</p><p>What does fair mean?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Fair shares', run: function (sc) {
@@ -71,7 +71,7 @@
   var TABLES = [[2, 'circle', 'Dovid and Avi'], [4, 'rect', 'Four cousins'], [3, 'circle', 'Chaim, Eli and Moshe'], [3, 'rect', 'Three brothers'], [2, 'rect', 'Moshe and Eli']], ti = 0;
   S.push({ id: 'big', sec: 'build', label: 'Cut fairly', run: function bigRun(sc) {
     var t = TABLES[ti]; window.__big = { cut: t[0] }; STAGE.item();
-    PV.show(sc, '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Table ' + (ti + 1) + ' of ' + TABLES.length + '</p><div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say(t[2] + ' share a ' + OF[t[1]] + '. Cut it!') + '</div>' +
+    PV.show(sc, '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Table ' + (ti + 1) + ' of ' + TABLES.length + '</p><div class="guide"><img src="' + PIC.zaidy + '" alt="Zeidy">' + STAGE.say(t[2] + ' share a ' + OF[t[1]] + '. Cut it!') + '</div>' +
       '<div class="partshow">' + PV.part(t[1], 1, {}) + '</div><div class="hopbtns">' + [2, 3, 4].map(function (n) { return '<button class="trade" data-cut="' + n + '">' + n + ' equal parts</button>'; }).join('') + '</div>');
     PV.$$('[data-cut]').forEach(function (b) { b.onclick = function () {
       var n = +b.dataset.cut; if (n !== t[0]) {   /* show what that cut does: a piece left over, or a boy with none */
@@ -111,11 +111,11 @@
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('I can make <em>fair shares</em>!') +
-      '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zaidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
+      '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zeidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your fair tables</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
       '<div class="home"><b>At home:</b> fold a napkin into halves, then fourths.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/braided-challah-sesame.webp','A braided challah','challah'],['/pics/cheese-pizza-basil.webp','A round pizza','pizza'],['/pics/round-chocolate-cake.webp','A round chocolate cake','cake'],['/pics/potato-kugel-in-oven.webp','A pan of potato kugel','kugel'], ['/pics/core-f-l0306-today.webp', 'A boy and Zaidy take a tray from the oven']], id: 'g2-frac1', skill: 'I can cut a whole into halves, thirds and fourths.', builds: 'Halves and fourths (Grade 1)', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/braided-challah-sesame.webp','A braided challah','challah'],['/pics/cheese-pizza-basil.webp','A round pizza','pizza'],['/pics/round-chocolate-cake.webp','A round chocolate cake','cake'],['/pics/potato-kugel-in-oven.webp','A pan of potato kugel','kugel'], ['/pics/core-f-l0306-today.webp', 'A boy and Zeidy take a tray from the oven']], id: 'g2-frac1', skill: 'I can cut a whole into halves, thirds and fourths.', builds: 'Halves and fourths (Grade 1)', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

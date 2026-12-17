@@ -17,7 +17,7 @@ Session session_019CjfB6DGCuJjAeUUC4VjGr, 2026-12-17 (PROMPT-V6 seat 5).
 - Until WS-KIT-2 arrives, the openings use the kit backgrounds (`ws-bg-*`).
 
 - WS-G2-B: Pass (REV4, `docs/v2-gallery/reviews/g2-words-b-rev4.json`), 0 wrong; notes fixed 2026-12-17; Units 16-20 meet every rule (audit 282 of 287).
-- Kept "Zaidy" (the WS-KIT cast name, Units 1-20); HOS QUESTION: Zaidy or Zeidy for the whole app?
+- "Zeidy" in the whole 2.0 app (HoS 2026-12-17: "pick yourself. It doesn't matter."): it was already the spelling in most of 2.0 (1,265 uses against 151 of "Zaidy"), so every "Zaidy" in `v2/app` and the WS-KIT-2 order became "Zeidy"; picture file names (`core-f-cast-zaidy.webp`) are unchanged.
 
 ## Next (exact)
 1. DONE 2026-12-17: `who.c` in ws1-ws15 (3 spellers; 30 OK, 0 fails); re-review asked (WS-G2-A-WHO). `decodable.py` now counts `c` like `say`.
