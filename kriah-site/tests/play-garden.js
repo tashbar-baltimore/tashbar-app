@@ -64,7 +64,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]) for(const [at,
    await look(); const st=await p.$('.pegq [data-go=home]'); if(st) await st.click({force:true}); }
   else { for(let k=0;k<150;k++){ await look(); if(await p.$('.qcard.in')) await shoot();
      if(await p.$('.qorb:not(.on)')){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(300); continue; }
-     if(await p.$('.qadult:not([hidden]) .qok')){ await p.click('.qadult:not([hidden]) .qok',{force:true}); await p.waitForTimeout(700); continue; }
+     { const okb=await p.$('.qadult:not([hidden]) .qok'); if(okb && await okb.isVisible()){ await okb.click({force:true}).catch(()=>{}); await p.waitForTimeout(700); continue; } }   // only when he can see it (it flaked once while the strip slid in; REVIEW)
      const go = await p.$('.qgo.in:not([disabled])'); if(go){ const t=await go.textContent(); if(/courtyard/i.test(t)) break; await go.click({force:true}); await p.waitForTimeout(500); continue; }
      if(await p.$('.qpad')){ await p.click('.qpad',{force:true}); await p.waitForTimeout(200); continue; }
      await p.waitForTimeout(250); } }
