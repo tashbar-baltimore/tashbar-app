@@ -22,8 +22,8 @@
     why: 'Count the equal parts: <b>' + n + ' ' + NM[n][1] + '</b> make one whole.' }; };
   /* whole, half, quarter: each is the answer (biggest, the same as two quarters, smallest; MISTAKES 47) */
   var SZ = ['One whole cake', 'One half', 'One quarter'];
-  var size = function (w) { var q = [['Which is the <em>biggest</em>?', 0, 'A whole is bigger than any part of it.'], ['Which is the same as <em>two quarters</em>?', 1, 'Two quarters fill half the cake: <b>one half</b>.'], ['Which is the <em>smallest</em>?', 2, 'More parts means smaller parts. <b>A quarter</b> is the smallest.']][w];
-    return { kind: 'pick', keep: true, say: q[0], show: '<div style="display:flex;gap:10px;justify-content:center;pointer-events:none">' + [PV.part('circle', 1, { shaded: [0] }), PV.part('circle', 2, { shaded: [0] }), PV.part('circle', 4, { shaded: [0] })].map(function (x) { return '<div style="flex:1;max-width:150px;min-width:0">' + x.replace('class="part"', 'class="part" style="width:100%;height:auto"') + '</div>'; }).join('') + '</div>',
+  var size = function (w) { var q = [['One cake. Which is the <em>most</em> cake?', 0, 'The whole cake is more than any part of it.'], ['One cake. Which is the same as <em>two quarters</em>?', 1, 'Two quarters fill half the cake: <b>one half</b>.'], ['One cake. Which is the <em>least</em> cake?', 2, 'More parts means smaller parts. <b>One quarter</b> is the least.']][w];
+    return { kind: 'pick', keep: true, say: q[0], show: '<div style="display:flex;justify-content:center;pointer-events:none"><div style="width:150px">' + PV.part('circle', 1, {}).replace('class="part"', 'class="part" style="width:100%;height:auto"') + '</div></div>',   /* one whole cake, not cut: the shaded half and quarter let him answer by looks (L1-MATH-F review note) */
       opts: SZ.slice(), right: q[1], n: SZ[q[1]], short: 'size ' + w, why: q[2] }; };
   var I = { e2: function () { return equal(2); }, e4: function () { return equal(4); }, s2: function () { return shade(2); }, s4: function () { return shade(4); }, s42: function () { return shade(4, 2); },
     h: function () { return howMany(R(0, 1) ? 2 : 4); } };
