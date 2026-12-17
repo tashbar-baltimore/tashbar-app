@@ -102,7 +102,7 @@ function live(h){
   const box=h.querySelector('.kkbox'), sc=h.querySelector('.kkscene'), front=h.querySelector('.kkfront'), cv=h.querySelector('.kkfx'), g=cv.getContext('2d');
   let walking=0; const cam={z:1,x:0,y:0}, ptr={x:0,y:0,tx:0,ty:0}, parts=[], dpr=Math.min(2,root.devicePixelRatio||1); let tw=null, raf=0, on=true, last=performance.now();
   const glow={}; const dot = c => glow[c] || (glow[c]=(()=>{ const s=document.createElement('canvas'); s.width=s.height=64; const x=s.getContext('2d'), r=x.createRadialGradient(32,32,0,32,32,32);
-    r.addColorStop(0,'#fff'); r.addColorStop(.25,c); r.addColorStop(1,c+'00');   /* fade to the same colour, see-through: fading to black drew grey rings, like dust on the sky */ x.fillStyle=r; x.fillRect(0,0,64,64); return s; })());
+    r.addColorStop(0,'#fff'); r.addColorStop(.25,c); x.fillStyle=c; const h=x.fillStyle; r.addColorStop(1, h[0]==='#' ? h+'00' : h.replace(/rgba?\(([^,]+),([^,]+),([^,)]+).*$/,'rgba($1,$2,$3,0)'));   /* fade to the same colour, see-through: fading to black drew grey rings, like dust on the sky */ x.fillStyle=r; x.fillRect(0,0,64,64); return s; })());
   const size=()=>{ cv.width=innerWidth*dpr; cv.height=innerHeight*dpr; sc.style.fontSize=(box.offsetWidth/100)+'px'; }; size(); addEventListener('resize', size);
   const move=e=>{ ptr.tx=(e.clientX/innerWidth-.5)*2; ptr.ty=(e.clientY/innerHeight-.5)*2; }; addEventListener('pointermove', move);
   const layers=[...sc.querySelectorAll('[data-d]')].map(el=>({el, d:+el.dataset.d}));
