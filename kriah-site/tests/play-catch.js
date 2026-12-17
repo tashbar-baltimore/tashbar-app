@@ -19,5 +19,14 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
    if(code.startsWith('N')) ok(/Kometz/.test(await p.textContent('.cue')), vp.width+': the hint names Kometz');
    await p.waitForSelector('.orb'); await p.screenshot({path:out+'/catch-'+(code[0]==='N'?'nek':'let')+'-'+vp.width+'.png'});
    await p.click('.catch [data-go=home]'); }
+ // two mix-ups take turns: Kometz/Pasach (more) first, then after two rounds Beis/Kaf
+ for(const [done,want] of [[0,'מָ'],[1,'מַ'],[2,'בּ'],[4,'מָ']]){
+   await p.evaluate(n=>{ const K=window.__kriah.K, d=Math.floor(Date.now()/864e5); K.S.items={}; K.S.catches=Array.from({length:n},()=>({day:d,pair:'x|y',hit:1,miss:0,lost:0}));
+     const its=K.BANK.filter(i=>i.step==='beat'); for(let k=0;k<4;k++) K.record(its[0].id,false,'NTWIN:kometz|pasach',900,d-1,'today');
+     for(let k=0;k<2;k++) K.record(its[1].id,false,'TWIN:בּ|כּ',900,d-1,'today');
+     const g=document.createElement('button'); g.dataset.go='catch'; document.getElementById('app').appendChild(g); g.click(); }, done);
+   await p.waitForSelector('.catch .want'); const w=(await p.textContent('.want')).trim();
+   ok(w===want, vp.width+': after '+done+' rounds Catch asks for '+want+' (got '+w+')');
+   await p.click('.catch [data-go=home]'); }
  await p.close(); }
 ok(!errs.length,'no errors in the console '+errs.join('|')); await b.close(); srv.close(); process.exit(bad?1:0); })();
