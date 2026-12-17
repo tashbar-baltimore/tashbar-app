@@ -59,7 +59,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  await p.click('[data-sh=eagle]'); await p.waitForSelector('.myshield',{timeout:8000});
  ok(/eagle/.test(await p.getAttribute('.myshield .kkshield','aria-label')) && await p.evaluate(()=>window.__kriah.K.S.heart.shield)==='eagle', W+': he picked the eagle: it is his shield now');
  if(W<1000) await p.screenshot({path:out+'/heart-treasury-'+W+'.png'});
- await p.click('[data-go=palace]'); await p.click('[data-go=court]'); await p.waitForSelector('.kkdoor',{timeout:15000}); await p.waitForTimeout(1500);
+ await p.click('.roomcard [data-go=court]');   /* from a courtyard door, back to the courtyard */ await p.waitForSelector('.kkdoor',{timeout:15000}); await p.waitForTimeout(1500);
  // the grown-up turns on "Slow and big": the next lesson's letters are bigger
  const size=async()=>p.evaluate(()=>{ const q=document.querySelector('.qcard.in:not(.out) .qbig'); return q?parseFloat(getComputedStyle(q).fontSize):0; });
  await p.evaluate(()=>{ window.__kriah.K.S.withToday={day:Math.floor(Date.now()/864e5), who:'Abba'}; });

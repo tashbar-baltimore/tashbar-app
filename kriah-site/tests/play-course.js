@@ -44,7 +44,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  if(LI===0){   // the Library shelf has the memory pictures of what he met in the lesson
   await p.click(vp.width>1000?'.kkdoor[data-door=library]':'.kkdock [data-door=library]',{force:true}); await p.waitForSelector('.pegshelf',{timeout:15000});
   ok((await p.$$('.pegmini')).length>=3, vp.width+': the Library shelf shows Alef, Beis and Kometz after the lesson ('+(await p.$$('.pegmini')).length+')');
-  await p.click('[data-go=palace]'); await p.click('[data-go=court]'); await p.waitForSelector('.kkdoor',{timeout:15000}); }
+  await p.click('.roomcard [data-go=court]');   /* from a courtyard door, back to the courtyard */ await p.waitForSelector('.kkdoor',{timeout:15000}); }
  if(vp.width>1000){   // finishing a land raises his rank: the courtyard celebrates
   await p.click('.kkdoor[data-door=read]',{force:true}); await p.waitForSelector('.qx',{timeout:20000}); await p.waitForTimeout(800);
   await p.evaluate(()=>{ window.__kriah.K.S.course.at=35; }); await p.click('.qx',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000}); await p.waitForTimeout(2500);

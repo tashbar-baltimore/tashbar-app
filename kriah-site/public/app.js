@@ -72,7 +72,7 @@ function court(won){ if(!Gate) return home(); app.innerHTML=''; const w=K.S.with
   Gate.courtyard({rank:crown(R.name), read: L.t, land: land.id, rose, won:!!won,
     line: rose ? (window.KriahHeart ? KriahHeart.rankLine(K.S, who||'', R.name) : `${who||'You'} ${who?'is':'are'} now ${/^[AEIOU]/.test(R.name)?'an':'a'} ${R.name}!`) : won ? `Great work today${who?', '+who:''}!` : (window.KriahCourse?KriahCourse.at(K.S):0) ? ((window.KriahHeart && KriahHeart.greet(K.S, today(), who||'')) || `Today: ${L.t}. ${land.line}`) : 'Your first lesson is ready. Today you start reading!',
     onGo: d => { if(d==='read') startCourse(); else if(d==='garden') Gate.garden({onGo:g=>{ if(g==='court') court(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else if(g==='race') race(); else if(g==='listen'){ const E=['clap','first','blend'], n=K.S.earNext||0; K.S.earNext=(n+1)%3; save(true); startCourse(E[n]); } else pegsPage(); }});
-      else if(d==='library') room(ROOMS.find(x=>x.id==='library')); else if(d==='treasury') room(ROOMS.find(x=>x.id==='treasury')); else if(d==='map') palace();
+      else if(d==='library'){ roomBack='court'; room(ROOMS.find(x=>x.id==='library')); } else if(d==='treasury'){ roomBack='court'; room(ROOMS.find(x=>x.id==='treasury')); } else if(d==='map') palace();
       else if(d==='grownups') home(); else startPage().catch(fail); }}); }
 const app = document.getElementById('app');
 const heb = s => esc(s).replace(/[\u0590-\u05FF][\u0590-\u05FF\s\/]*[\u0590-\u05FF]|[\u0590-\u05FF]/g, m=>'<bdi dir="rtl" class="hx">'+m+'</bdi>');
@@ -828,7 +828,8 @@ const ROOMS = [
   {id:'light',    rank:4, name:'The Hall of Light', pic:'ycw-k-gate-hall', one:true, what:'The reading rules you know'},
   {id:'summit',   rank:5, name:'The Summit',    pic:'ycw-k-summit',    what:'The crown of the Prince'}];
 const roomPic = (r, part) => r.one ? `art/${r.pic}.webp` : `art/${r.pic}-${part||2}.webp`;
-function palace(){
+let roomBack='palace';   // a room opened from its courtyard door goes back to the courtyard; from the palace, to the palace (REVIEW)
+function palace(){ roomBack='palace';
   const R=rankOf(K); Stage.on(); document.body.classList.add('inpalace'); if(scrollY>0) scrollTo(0,0);
   app.innerHTML=`<section class="palace"><div class="phead"><h2>${name()}'s palace</h2><p>${crown(R.name)} Each new rank opens a new room.</p></div>
    <div class="rooms">${ROOMS.map(r=>{ const open=R.i>=r.rank;
@@ -846,7 +847,7 @@ function room(r){
   if(r.id==='treasury') body=treasureTiles();
   else if(r.id==='library'){ const cm=((K.S.course||{}).met||[]).map(t=>/^[a-z]/.test(t)?'N:'+t:'L:'+t), met=K.BANK.filter(i=>['let','nek'].includes(i.step)&&((K.S.items[i.id]&&K.S.items[i.id].h.length)||cm.includes(i.id))&&pegFor(i));   // met in practice or in the course
     body=`<div class="row" style="justify-content:center;margin-bottom:12px"><button class="gold" data-go="page">Read a page (with a grown-up)</button></div><p>Every letter and nekudah you have met. Tap one to see it big${window.KriahTracer?' and trace it':''}.</p>
-     <div class="pegshelf">${met.map(i=>`<button class="pegmini" data-peg="${esc(i.id)}"><span class="pegpic" style="--fade:${fadeOf(i.id)}">${pegFor(i).svg}</span><small>${esc(pegFor(i).name)}</small></button>`).join('')||'<p class="muted">The shelf fills up as he meets letters in practice.</p>'}</div>`; }
+     <div class="pegshelf">${met.map(i=>`<button class="pegmini" data-peg="${esc(i.id)}"><span class="pegpic" style="--fade:${fadeOf(i.id)}">${pegFor(i).svg}</span><small>${esc(pegFor(i).name)}</small></button>`).join('')||'<p class="muted">Your shelf fills up with every lesson.</p>'}</div>`; }
   else if(r.id==='trophies'){ const CS=courseStats(), days=[...new Set((K.S.days||[]).map(d=>d.day).concat(CS.days))].sort((a,b)=>a-b); let best=0,run=0; days.forEach((d,i)=>{ run=(i&&d===days[i-1]+1)?run+1:1; best=Math.max(best,run); });
     const cat={}; (K.S.catches||[]).forEach(c=>{ cat[c.pair]=Math.max(cat[c.pair]||0,c.hit); });
     const T=[['&#127984;','Castles won', CS.won],['&#128220;','Lessons won', CS.lessons],['&#128214;','Words you can read', CS.words],['&#127775;','Days you came this month', window.KriahHeart?KriahHeart.month(K.S, today()):0],   // his lessons first; the practice records once he has one
@@ -861,7 +862,7 @@ function room(r){
     body=`<p>The reading rules. Each one you know is a gold seal.</p><div class="seals">${xs.map(([x,i])=>`<div class="seal ${at>i?'on':''}"><i>&#10022;</i><small>${esc(x.t)}</small></div>`).join('')}</div>`; }
   else if(r.id==='summit'){ body=`<div class="bigcrown">&#9819;</div><h3>${name()}, Prince of the Kingdom</h3><p>You read the Siddur smoothly. The whole kingdom is proud of you!</p>`; }
   app.innerHTML=`<section class="roomview"><div class="roombg ${r.one?'one':''}">${bg}</div><div class="roomcard"><h2>${esc(r.name)}</h2>${body}
-    <div class="row"><button class="gold" data-go="palace">Back to the palace</button></div></div></section>`;
+    <div class="row"><button ${r.id==='library'?'':'class="gold" '}data-go="${roomBack}">${roomBack==='court'?'Back to the courtyard':'Back to the palace'}</button></div></div></section>`;   // one gold button: in the Library it is Read a page
   if(r.id==='library') Store.library().then(L => { const c=app.querySelector('.roomcard h2'); if(!L||!c) return; const wk=(L.weeks||{})['w'+Math.floor(Date.now()/6048e5)]||0;
     if(wk) c.insertAdjacentHTML('afterend', `<p class="libline">This week the kingdom read <b>${wk.toLocaleString()}</b> words aloud. ${name()}'s voice is on the shelf too.</p>`); }, ()=>{});
   app.querySelectorAll('[data-peg]').forEach(b=>b.onclick=()=>{ const it=K.ITEM[b.dataset.peg]; if(!it) return; const p=pegFor(it); if(!p) return;
