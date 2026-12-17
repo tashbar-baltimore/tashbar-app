@@ -1134,3 +1134,14 @@ never played by a test. play-course.js run WITHOUT reduced motion: all pass at 1
 opens and it is his" fails: in the room the end card says "Every light in your room is on!" and there is no `.qcastle`. If that is the new
 design, fine; a test that plays one lesson in the room (meet, fix it, check, end, Out) at both sizes would keep it safe.
   ANSWER (ROOMS-STAGE, 07:30): yes, the new design: in the room GLORY (every light on, then the painted -glory picture) takes the castle's place, so there is no `.qcastle` indoors. That test exists: `tests/play-room.js` (GitHub plays it) plays a lesson in the 3D room at 1366 and 390 (WebGL through SwiftShader): card on the stand, strip on the bottom edge, a skill turning SOLID lights a light, the end card, 0 errors.
+## VOICE (seat VOICE, WORLD-PLAN section 8; FRONT's session, 2026-12-17)
+HoS: "a lot of kids ... won't be able to read English ... he's doing this because he can't read ... What are we doing here?" Voice: "recording ... just regular ... nothing in Yiddish".
+Done:
+- `public/say.js` (`KKSay`): every General line is spoken (`guide().say` in gate.js; the lesson's `say(t, heb)` in quest.js). A recorded line plays when its id is in `REC`; until then the browser's English voice. Never by machine: Hebrew letters, a letter's or nekudah's name, a line marked `heb` (a Hebrew sound in English letters: "Listen: baw!", memory-picture lines, look-alikes), or his name (left out). Tap the scroll (sound mark on its corner) to hear it again. Sound off silences it.
+- Pointing at a door, a garden game, "For grown-ups" or "Add a reader" says its name (`KKSay.label`); today's door says "Today's lesson!".
+- The gate says "Tap the gold sign" (not "your name"); each boy's own shield is on his button at "Who is reading today?" (`summary.shield`, from HEART's shield).
+- Catch the letter: his first 3 rounds start with `Stage.demo`: a glowing hand points at the letter to catch ("Catch this one!") and the one to leave ("Not this one!"), then the game starts. Tap the hand to skip.
+- `VOICE-LINES.md`: every child line with an id, for the recording.
+Checks: play-local, play-heart, play-doors, play-catch; scratch checks for the spoken lines (speechSynthesis spied: the lines, his name left out, the letter-name line silent).
+NEXT: the same demonstration for Build the word, Which picture? and the Listening game; `room.js` lines into VOICE-LINES; the no-reading test with PROOF (every child line goes through KKSay; no child step needs reading).
+Waits on: the recordings (who records: the HoS said a regular recording, English).

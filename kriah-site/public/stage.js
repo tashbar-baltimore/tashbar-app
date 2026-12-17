@@ -103,7 +103,16 @@ const Stage = {
 
   /* Catch the letter: he plays alone. Look-alikes fall from the sky; he taps only the one on the crown.
      A wrong tap shows him which letter it was (no buzzer). It trains telling the two apart by shape. */
-  catchGame(app, pair, cue, onEnd){
+  /* show, don't write: a glowing hand moves to each target in turn, taps it (a ring), and the General's voice says the line (say.js) */
+  demo(steps, done, ok){ const h=document.createElement('div'); h.className='kkhand'; h.setAttribute('aria-hidden','true'); h.textContent='\u{1F446}'; document.body.appendChild(h);
+    let k=0; const fin=()=>{ h.remove(); done(); };
+    const next=()=>{ if(ok && !ok()) return h.remove(); if(k>=steps.length) return fin(); const [el, line]=steps[k++]; if(!el) return next(); const m=rectMid(el);
+      h.style.left=(m.x-18)+'px'; h.style.top=(m.y+m.h/2+6)+'px'; h.classList.add('on'); el.classList.add('kkshown');
+      if(line && window.KKSay) KKSay.label(line);
+      setTimeout(()=>{ h.classList.add('tap'); sparks(m.x, m.y, 6, ['#ffd34d','#fff6c8']); }, 650);
+      setTimeout(()=>{ h.classList.remove('tap'); el.classList.remove('kkshown'); next(); }, still()?1300:1500); };
+    h.addEventListener('click', fin); setTimeout(next, 250); },
+  catchGame(app, pair, cue, onEnd, opts){
     Stage.on(); Stage.setCount(0);
     const [want, other] = pair, secs = 45; let left=secs, hit=0, miss=0, lost=0, alive=true, spawnT, tick;
     app.innerHTML=`<section class="catch"><div class="crownbox"><span class="cl">Catch every</span><bdi dir="rtl" class="want">${esc(want)}</bdi><span class="cl">not</span><bdi dir="rtl" class="not">${esc(other)}</bdi></div>
@@ -124,8 +133,11 @@ const Stage = {
       spawnT=setTimeout(drop, Math.max(550, 1100-(secs-left)*12));
     };
     const stop=()=>{ alive=false; clearTimeout(spawnT); clearInterval(tick); };
-    tick=setInterval(()=>{ left--; const t=app.querySelector('.ctimer'); if(t) t.textContent=left; if(left<=0){ stop(); field.querySelectorAll('.orb').forEach(x=>x.remove()); onEnd({hit,miss,lost}); } },1000);
-    drop();
+    const go=()=>{ if(!alive) return; tick=setInterval(()=>{ left--; const t=app.querySelector('.ctimer'); if(t) t.textContent=left; if(left<=0){ stop(); field.querySelectorAll('.orb').forEach(x=>x.remove()); onEnd({hit,miss,lost}); } },1000);
+      drop(); };
+    // a boy who cannot read is SHOWN what to do (WORLD-PLAN section 8): a glowing hand points at the one to catch, then the one to leave
+    if(opts && opts.demo) Stage.demo([[app.querySelector('.crownbox .want'), 'Catch this one!'], [app.querySelector('.crownbox .not'), 'Not this one!']], go, () => alive);
+    else go();
     return { stop };
   },
 };

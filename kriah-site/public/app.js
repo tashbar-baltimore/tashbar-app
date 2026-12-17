@@ -272,7 +272,7 @@ function catchPair(round){
   return {pair:pr, cue:tw?tw.cue:''}; }
 function catchPage(){
   const round=(K.S.catches||[]).length, P=catchPair(round), G=gardenKnown(), turn=G ? (round%2 && gardenShows(G,P.pair[1])) || !gardenShows(G,P.pair[0]) : round%2, pair=turn?[P.pair[1],P.pair[0]]:P.pair;   // he catches only a letter he was taught; its untaught look-alike is only the one not to catch
-  const g=Stage.catchGame(app, pair, P.cue, r=>{
+  const g=Stage.catchGame(app, pair, P.cue, r=>{ /* the end of a round */
     const day=today(), best=Math.max(0,...(K.S.catches||[]).filter(c=>c.pair===pair.join('|')).map(c=>c.hit)), nb=r.hit>best;
     K.S.catches=(K.S.catches||[]).concat([{day,pair:pair.join('|'),hit:r.hit,miss:r.miss,lost:r.lost}]).slice(-40); save();
     const stars=r.hit>=12&&r.miss<=1?3:r.hit>=8&&r.miss<=3?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
@@ -280,7 +280,7 @@ function catchPage(){
       <h2>You caught ${r.hit} <bdi dir="rtl" class="hx">${esc(pair[0])}</bdi>!</h2>
       <ul class="won"><li>${r.miss?`${r.miss} times you tapped <bdi dir="rtl" class="hx">${esc(pair[1])}</bdi>. Look again: ${esc(P.cue)}`:`You never tapped <bdi dir="rtl" class="hx">${esc(pair[1])}</bdi>. Sharp eyes!`}</li>
       <li>&#9733; ${nb?`A new best: <b>${r.hit}</b>!`:`Your best: ${best}`}</li></ul>
-      <div class="row"><button class="gold" data-go="catch">Play again</button><button data-go="home">Back</button></div></section>`; });
+      <div class="row"><button class="gold" data-go="catch">Play again</button><button data-go="home">Back</button></div></section>`; }, {demo: round<3});
   RUN={race:true, stop:g.stop}; }
 /* Build the word: solo. He puts the pieces (each letter with its nekudah) in order, right to left, to match the word.
    A computer can check it without listening, so it is a warm-up only: it never counts as reading and never moves him up. */
