@@ -27,7 +27,7 @@ GRU({
     lines: ['the lost red cap', 'The Lost Red Cap', 'Today: capitals in a title.'] },
   hookb: P(WT, '', ['The Lost Red Cap', 'The lost red cap', 'the lost red cap'], 0, 'Big words get capitals: <b>The Lost Red Cap</b>.', { pay: 'A real title!' }),
   warm: [
-    P('What goes after his words?', '<b>“We need a plan___” said Tzvi.</b>', [',', '.', '?'], 0, 'Said comes after: a comma.'),
+    P('What goes after his words?', '<b>“Can we rest___” asked Tzvi.</b>', [',', '.', '?'], 2, 'He asks: a question mark.'),
     P('Which words go inside the marks?', '<b>Stay here, said Avrumi.</b>', ['Stay here', 'said Avrumi', 'here, said'], 0, 'His words: <b>“Stay here,” said Avrumi.</b>')
   ],
   teach: [
@@ -86,7 +86,7 @@ GRU({
     why: 'Small words stay small inside: <b>The Night on the Ledge</b>.', pay: 'Small words!',
     fix: B('The Night on the Ledge', 'Fix it. Build it.', 'On and the stay small.', ['On']) },
   mixed: [
-    P('What goes after his words?', '<b>Avrumi said, “The rain stopped___”</b>', [',', '.', '?'], 1, 'Said came first: a period.'),
+    P('What goes after his words?', '<b>Avrumi said, “The rain stopped___”</b>', ['.', '?', '!'], 0, 'Said came first: a period.'),
     P('Which one needs a comma?', '', ['Tzvi look at this.', 'Tzvi looked at this.', 'Tzvi saw this.'], 0, 'We talk to Tzvi: <b>Tzvi, look at this.</b>'),
     P('Which word fits?', '<b>We saw ___ deer.</b>', ['to', 'too', 'two'], 2, 'The number 2: <b>two</b>.')
   ],

@@ -60,7 +60,7 @@ GRU({
     P(WR, '', ['august 1, 2026', 'August 1, 2026', 'August 1 2026'], 1, '<b>August 1, 2026</b>: a capital and a comma.'),
     P('Where does the comma go?', '<b>March 3 2026</b>', ['after March', 'after 3', 'after 2026'], 1, 'Before the year: <b>March 3, 2026</b>'),
     P(WR, '', ['May 20 2026', 'May, 20, 2026', 'May 20, 2026'], 2, '<b>May 20, 2026</b>'),
-    P('Where does the comma go?', '<b>July 12 2026</b>', ['after July', 'after 12', 'after 2026'], 1, 'Before the year: <b>July 12, 2026</b>'),
+    P('Where does the comma go?', '<b>Sunday July 12</b>', ['after Sunday', 'after July', 'after 12'], 0, 'After the day name: <b>Sunday, July 12</b>'),
     P(WR, '', ['April 7, 2026', 'april 7, 2026', 'April, 7 2026'], 0, '<b>April 7, 2026</b>')
   ],
   L3: [
@@ -93,14 +93,14 @@ GRU({
     P(WR, '', ['Dear Abba,', 'Dear Abba.', 'dear Abba,'], 0, '<b>Dear Abba,</b>'),
     P(WR, '', ['Your Son,', 'Your son,', 'your son,'], 1, 'Only the first word: <b>Your son,</b>'),
     P(WR, '', ['May 4 2026', 'May 4, 2026', 'May, 4 2026'], 1, '<b>May 4, 2026</b>'),
-    P('Where does the comma go?', '<b>June 8 2026</b>', ['after June', 'after 8', 'after 2026'], 1, 'Before the year: <b>June 8, 2026</b>'),
+    P('Where does the comma go?', '<b>Dear Ranger Morales</b>', ['after Dear', 'after Ranger', 'after Morales'], 2, 'A greeting ends with a comma: <b>Dear Ranger Morales,</b>'),
     T('dear reb akiva', ['dear', 'reb', 'akiva'], 'Tap the words that need a capital.', '<b>Dear Reb Akiva,</b>: every word of the greeting.'),
     W('Who is right?', '<b>Which closing is right?</b>', ['Dovid', 'Your Thankful Talmid,'], ['Yehuda', 'Your thankful talmid.'], 2, 'Only the first word, then a comma: <b>Your thankful talmid,</b>', { c: ['Avrumi', 'Your thankful talmid,'] }),
     B('Dear Reb Akiva,', BL, 'A capital on each word, then a comma.', ['.'], { show: S('dear reb akiva') }),
     B('Your friend,', BL, 'Only the first word, then a comma.', ['Friend'], { show: S('your friend') }),
     B('August 2, 2026', 'Build the date.', 'The month, the day, a comma, the year.', ['.'], { show: S('august 2 2026') }),
     P(WR, '', ['Thank You,', 'thank you,', 'Thank you,'], 2, 'Only the first word: <b>Thank you,</b>'),
-    P('Where does he sign his name?', '', ['before the greeting', 'under the closing', 'above the date'], 1, 'He signs <b>under the closing</b>.'),
+    P('Where does he sign his name?', '', ['next to the greeting', 'under the closing', 'above the date'], 1, 'He signs <b>under the closing</b>.'),
     P(WR, '', ['Dear Ranger Morales,', 'Dear ranger Morales,', 'Dear Ranger Morales'], 0, '<b>Dear Ranger Morales,</b>')
   ],
   done: { say: 'I can write a letter!', pic: '/pics/core-c45-b2-ch6-wide.webp', alt: 'The white stone arrow on the bare slab, the orange poncho on the big rock',
