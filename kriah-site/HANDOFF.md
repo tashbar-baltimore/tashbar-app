@@ -1212,6 +1212,10 @@ TAKEN OVER 2026-12-17 17:42 UTC by session_01NmKrTkgs9m7smg2gJqerBL (quiet since
 - FOUND + FIXED (play-lessons L9 'Meet Tes' failed at 1366 every run, also before my fit() change): after a right answer the read card gains
   its word picture and meaning (וָו, "a hook"), grows upward from the painted stand and went 113 px off the top: it was never fitted again.
   Now quest.js fits it after the reveal, and the word picture (`.qwpic`) gives way first. play-lessons 0-10 (the whole Letter Fortress) pass at 1366 and 390.
+- DONE 20:05 (ROOMS-ART 1006, REVIEW 1107): the Fortress Bridge (fortress2) on a phone: its globes hang as a garland inside the top of the round
+  window (rooms.json `phone`, 12 points on an arc just inside the rim) and a little smaller there (new rooms.json `phoneSize`, room.js), not a grid
+  floating in the sky; `secret` 23 (the balcony nook): on a phone the room glides to it. Looked at L14 at 390 and the glide. play-room (both secret
+  glides), play-lessons 11-21 at 390 pass. (כָּךָ הָ on L14 read mark by mark: Kaf+dagesh+Kometz, final Chaf+Kometz, Hei+Kometz: "kaw-chaw haw", right.)
   play-room now checks the glide for every room with a `secret` in rooms.json (fails without look()). A whole lesson in a finished land's room with its secret is still untested (FOR PROOF).
 - play-room: new check, a boy with every lesson done sees the last room (chumash) in GLORY, every light on (fails without 9b6bc25's landDone fix). Passes at both sizes.
 NEXT (exact):
