@@ -98,6 +98,8 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     } else ok(false, 'build the word did not open');
     // the library room's page: words made only of what he reads right; a slip comes back in practice
     await p.evaluate(()=>{ const b=document.createElement('button'); b.dataset.go='page'; document.getElementById('app').appendChild(b); b.click(); });
+    // the library shelf comes first (library.js, its own test: play-library.js); "A mixed page" is the page tested here
+    await p.waitForSelector('.library, .readpage, .panel h2'); if (await p.$('.library')) { ok(!!(await p.$('.library .shelf')), 'the library shelf shows'); await p.click('#lmix'); }
     await p.waitForSelector('.readpage, .panel h2');
     if (await p.$('.readpage')) {
       const n = (await p.$$('.pw')).length; ok(n>=12, 'a page of '+n+' words he can read');

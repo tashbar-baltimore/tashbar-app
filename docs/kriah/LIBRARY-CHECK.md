@@ -1,0 +1,239 @@
+# Kriyah Kingdom library: the letter-by-letter check (LIB seat, written by kriah-site/tools/library-table.js)
+
+Every word in every little book (`kriah-site/public/library.js`). Columns: the word; its letters and nekudos as the program reads them, mark by mark; the steps a boy must read right before the line can show; the sound written for the grown-up. `node kriah-site/tests/check-library.js` spells every word back from its own letters and nekudos (Ashkenazi: Kometz aw, Tzeirei ay, Cholam o, Suf s) and fails on any difference; it runs in GitHub's static checks.
+
+How it was checked (2026-12-16): each word read by eye, letter by letter and nekudah by nekudah, against the spelled-back sound; each meaning checked; no made-up words (every word is real Hebrew), so none can spell something unpleasant; the English sounds checked too (בַּד "bad" and גַּג "gag" were left out for that reason).
+
+## 1. Short words
+
+| Line | Word | Letters | Nekudos | Needs | Sound |
+|---|---|---|---|---|---|
+| 1. garden, fish, hand | גַּן | Gimmel, Nun sofis | pasach | closed | gan |
+|  | דָּג | Daled, Gimmel | kometz | closed | dawg |
+|  | יָד | Yud, Daled | kometz | closed | yawd |
+| 2. candle, tree, spoon | נֵר | Nun, Reish | tzeirei | closed | nayr |
+|  | עֵץ | Ayin, Tzadik sofis | tzeirei | closed | aytz |
+|  | כַּף | Kaf, Fei sofis | pasach | closed | kaf |
+| 3. basket, sea, holiday | סַל | Samech, Lamed | pasach | closed | sal |
+|  | יָם | Yud, Mem sofis | kometz | closed | yawm |
+|  | חַג | Ches, Gimmel | pasach | closed | chag |
+| 4. heart, son, name | לֵב | Lamed, Veis | tzeirei | closed | layv |
+|  | בֵּן | Beis, Nun sofis | tzeirei | closed | bayn |
+|  | שֵׁם | Shin, Mem sofis | tzeirei | closed | shaym |
+| 5. cold, hot, also | קַר | Kuf, Reish | pasach | closed | kar |
+|  | חַם | Ches, Mem sofis | pasach | closed | cham |
+|  | גַּם | Gimmel, Mem sofis | pasach | closed | gam |
+| 6. father, nation, only | אָב | Alef, Veis | kometz | closed | awv |
+|  | עַם | Ayin, Mem sofis | pasach | closed | am |
+|  | רַק | Reish, Kuf | pasach | closed | rak |
+| 7. page, can, sharp | דַּף | Daled, Fei sofis | pasach | closed | daf |
+|  | פַּח | Pei, Ches | pasach | closed | pach |
+|  | חַד | Ches, Daled | pasach | closed | chad |
+| 8. dew, sack, yes | טַל | Tes, Lamed | pasach | closed | tal |
+|  | שַׁק | Shin, Kuf | pasach | closed | shak |
+|  | כֵּן | Kaf, Nun sofis | tzeirei | closed | kayn |
+
+## 2. Two beats
+
+| Line | Word | Letters | Nekudos | Needs | Sound |
+|---|---|---|---|---|---|
+| 1. thing, gold, white | דָּבָר | Daled, Veis, Reish | kometz | closed, two | daw-vawr |
+|  | זָהָב | Zayin, Hei, Veis | kometz | closed, two | zaw-hawv |
+|  | לָבָן | Lamed, Veis, Nun sofis | kometz | closed, two | law-vawn |
+| 2. milk, camel, river | חָלָב | Ches, Lamed, Veis | kometz | closed, two | chaw-lawv |
+|  | גָּמָל | Gimmel, Mem, Lamed | kometz | closed, two | gaw-mawl |
+|  | נָהָר | Nun, Hei, Reish | kometz | closed, two | naw-hawr |
+| 3. book, boy, dog | סֵפֶר | Samech, Fei, Reish | tzeirei, segol | closed, two | say-fer |
+|  | יֶלֶד | Yud, Lamed, Daled | segol | closed, two | ye-led |
+|  | כֶּלֶב | Kaf, Lamed, Veis | segol | closed, two | ke-lev |
+| 4. bread, money, flag | לֶחֶם | Lamed, Ches, Mem sofis | segol | closed, two | le-chem |
+|  | כֶּסֶף | Kaf, Samech, Fei sofis | segol | closed, two | ke-sef |
+|  | דֶּגֶל | Daled, Gimmel, Lamed | segol | closed, two | de-gel |
+| 5. sun, rain, snow | שֶׁמֶשׁ | Shin, Mem | segol | closed, two | she-mesh |
+|  | גֶּשֶׁם | Gimmel, Shin, Mem sofis | segol | closed, two | ge-shem |
+|  | שֶׁלֶג | Shin, Lamed, Gimmel | segol | closed, two | she-leg |
+| 6. wrote, ate, guarded | כָּתַב | Kaf, Suf, Veis | kometz, pasach | closed, two | kaw-sav |
+|  | אָכַל | Alef, Chaf, Lamed | kometz, pasach | closed, two | aw-chal |
+|  | שָׁמַר | Shin, Mem, Reish | kometz, pasach | closed, two | shaw-mar |
+| 7. water, cloud, groom | מַיִם | Mem, Yud, Mem sofis | pasach, chirik | closed, two | ma-yim |
+|  | עָנָן | Ayin, Nun, Nun sofis | kometz | closed, two | aw-nawn |
+|  | חָתָן | Ches, Suf, Nun sofis | kometz | closed, two | chaw-sawn |
+| 8. land, clothing, vine | אֶרֶץ | Alef, Reish, Tzadik sofis | segol | closed, two | e-retz |
+|  | בֶּגֶד | Beis, Gimmel, Daled | segol | closed, two | be-ged |
+|  | גֶּפֶן | Gimmel, Fei, Nun sofis | segol | closed, two | ge-fen |
+
+## 3. A boy ate bread
+
+| Line | Word | Letters | Nekudos | Needs | Sound |
+|---|---|---|---|---|---|
+| 1. A boy ate bread. | יֶלֶד | Yud, Lamed, Daled | segol | closed, two | ye-led |
+|  | אָכַל | Alef, Chaf, Lamed | kometz, pasach | closed, two | aw-chal |
+|  | לֶחֶם | Lamed, Ches, Mem sofis | segol | closed, two | le-chem |
+| 2. A boy took a book. | יֶלֶד | Yud, Lamed, Daled | segol | closed, two | ye-led |
+|  | לָקַח | Lamed, Kuf, Ches | kometz, pasach | closed, two | law-kach |
+|  | סֵפֶר | Samech, Fei, Reish | tzeirei, segol | closed, two | say-fer |
+| 3. A father wrote a book. | אָב | Alef, Veis | kometz | closed | awv |
+|  | כָּתַב | Kaf, Suf, Veis | kometz, pasach | closed, two | kaw-sav |
+|  | סֵפֶר | Samech, Fei, Reish | tzeirei, segol | closed, two | say-fer |
+| 4. A dog guarded a house. | כֶּלֶב | Kaf, Lamed, Veis | segol | closed, two | ke-lev |
+|  | שָׁמַר | Shin, Mem, Reish | kometz, pasach | closed, two | shaw-mar |
+|  | בַּיִת | Beis, Yud, Suf | pasach, chirik | closed, two | ba-yis |
+| 5. White snow. | שֶׁלֶג | Shin, Lamed, Gimmel | segol | closed, two | she-leg |
+|  | לָבָן | Lamed, Veis, Nun sofis | kometz | closed, two | law-vawn |
+| 6. White milk. | חָלָב | Ches, Lamed, Veis | kometz | closed, two | chaw-lawv |
+|  | לָבָן | Lamed, Veis, Nun sofis | kometz | closed, two | law-vawn |
+| 7. A white cloud. | עָנָן | Ayin, Nun, Nun sofis | kometz | closed, two | aw-nawn |
+|  | לָבָן | Lamed, Veis, Nun sofis | kometz | closed, two | law-vawn |
+| 8. A lot of rain. | גֶּשֶׁם | Gimmel, Shin, Mem sofis | segol | closed, two | ge-shem |
+|  | רַב | Reish, Veis | pasach | closed | rav |
+
+## 4. In the garden
+
+| Line | Word | Letters | Nekudos | Needs | Sound |
+|---|---|---|---|---|---|
+| 1. A boy in a garden. | יֶלֶד | Yud, Lamed, Daled | segol | closed, two | ye-led |
+|  | בְּגַן | Beis, Gimmel, Nun sofis | pasach | sheva, closed | b'gan |
+| 2. A fish in water. | דָּג | Daled, Gimmel | kometz | closed | dawg |
+|  | בְּמַיִם | Beis, Mem, Yud, Mem sofis | pasach, chirik | sheva, closed, two | b'ma-yim |
+| 3. Bread and fish. | לֶחֶם | Lamed, Ches, Mem sofis | segol | closed, two | le-chem |
+|  | וְדָג | Vov, Daled, Gimmel | kometz | sheva, closed | v'dawg |
+| 4. A book for a boy. | סֵפֶר | Samech, Fei, Reish | tzeirei, segol | closed, two | say-fer |
+|  | לְיֶלֶד | Lamed, Yud, Daled | segol | sheva, closed, two | l'ye-led |
+| 5. Gold and silver. | זָהָב | Zayin, Hei, Veis | kometz | closed, two | zaw-hawv |
+|  | וְכֶסֶף | Vov, Chaf, Samech, Fei sofis | segol | sheva, closed, two | v'che-sef |
+| 6. Rain and snow. | גֶּשֶׁם | Gimmel, Shin, Mem sofis | segol | closed, two | ge-shem |
+|  | וְשֶׁלֶג | Vov, Shin, Lamed, Gimmel | segol | sheva, closed, two | v'she-leg |
+| 7. Hand in hand. | יָד | Yud, Daled | kometz | closed | yawd |
+|  | בְּיָד | Beis, Yud, Daled | kometz | sheva, closed | b'yawd |
+| 8. A father and a son. | אָב | Alef, Veis | kometz | closed | awv |
+|  | וּבֵן | Veis, Nun sofis | shuruk, tzeirei | vav, closed, two | oo-vayn |
+
+## 5. A good day
+
+| Line | Word | Letters | Nekudos | Needs | Sound |
+|---|---|---|---|---|---|
+| 1. A good day. | יוֹם | Yud, Mem sofis | cholam | vav, closed | yom |
+|  | טוֹב | Tes, Veis | cholam | vav, closed | tov |
+| 2. A great light. | אוֹר | Alef, Reish | cholam | vav, closed | or |
+|  | גָּדוֹל | Gimmel, Daled, Lamed | kometz, cholam | vav, closed, two | gaw-dol |
+| 3. A big horse. | סוּס | Samech | shuruk | closed | soos |
+|  | גָּדוֹל | Gimmel, Daled, Lamed | kometz, cholam | vav, closed, two | gaw-dol |
+| 4. A good boy. | יֶלֶד | Yud, Lamed, Daled | segol | closed, two | ye-led |
+|  | טוֹב | Tes, Veis | cholam | vav, closed | tov |
+| 5. Good bread. | לֶחֶם | Lamed, Ches, Mem sofis | segol | closed, two | le-chem |
+|  | טוֹב | Tes, Veis | cholam | vav, closed | tov |
+| 6. A white thread. | חוּט | Ches, Tes | shuruk | closed | choot |
+|  | לָבָן | Lamed, Veis, Nun sofis | kometz | closed, two | law-vawn |
+| 7. A big market. | שׁוּק | Shin, Kuf | shuruk | closed | shook |
+|  | גָּדוֹל | Gimmel, Daled, Lamed | kometz, cholam | vav, closed, two | gaw-dol |
+| 8. A good uncle. | דּוֹד | Daled | cholam | vav, closed | dod |
+|  | טוֹב | Tes, Veis | cholam | vav, closed | tov |
+
+## 6. Around the house
+
+| Line | Word | Letters | Nekudos | Needs | Sound |
+|---|---|---|---|---|---|
+| 1. A school (a house of books). | בֵּית | Beis, Suf | tzeirei | yud, closed | bays |
+|  | סֵפֶר | Samech, Fei, Reish | tzeirei, segol | closed, two | say-fer |
+| 2. A white wall. | קִיר | Kuf, Reish | chirik | yud, closed | keer |
+|  | לָבָן | Lamed, Veis, Nun sofis | kometz | closed, two | law-vawn |
+| 3. A pot of milk. | סִיר | Samech, Reish | chirik | yud, closed | seer |
+|  | חָלָב | Ches, Lamed, Veis | kometz | closed, two | chaw-lawv |
+| 4. A heavy bag. | תִּיק | Tuf, Kuf | chirik | yud, closed | teek |
+|  | כָּבֵד | Kaf, Veis, Daled | kometz, tzeirei | closed, two | kaw-vayd |
+| 5. A good song. | שִׁיר | Shin, Reish | chirik | yud, closed | sheer |
+|  | טוֹב | Tes, Veis | cholam | vav, closed | tov |
+| 6. A big home. | דִּירָה | Daled, Reish, Hei | chirik, kometz | yud, quiet, two | dee-raw |
+|  | גְּדוֹלָה | Gimmel, Daled, Lamed, Hei | cholam, kometz | sheva, vav, quiet, two | g'do-law |
+| 7. A white egg. | בֵּיצָה | Beis, Tzadik, Hei | tzeirei, kometz | yud, quiet, two | bay-tzaw |
+|  | לְבָנָה | Lamed, Veis, Nun, Hei | kometz | sheva, quiet, two | l'vaw-naw |
+| 8. A pretty field. | שָׂדֶה | Sin, Daled, Hei | kometz, segol | quiet, two | saw-deh |
+|  | יָפֶה | Yud, Fei, Hei | kometz, segol | quiet, two | yaw-feh |
+
+## 7. Shabbos table (kodesh: for the rebbe to check)
+
+| Line | Word | Letters | Nekudos | Needs | Sound |
+|---|---|---|---|---|---|
+| 1. Good Shabbos. | שַׁבָּת | Shin, Beis, Suf | pasach, kometz | dagesh, closed, two | shab-baws |
+|  | שָׁלוֹם | Shin, Lamed, Mem sofis | kometz, cholam | vav, closed, two | shaw-lom |
+| 2. Shabbos candles. | נֵרוֹת | Nun, Reish, Suf | tzeirei, cholam | vav, closed, two | nay-ros |
+|  | שַׁבָּת | Shin, Beis, Suf | pasach, kometz | dagesh, closed, two | shab-baws |
+| 3. A cup of wine. | כּוֹס | Kaf, Samech | cholam | vav, closed | kos |
+|  | יַיִן | Yud, Nun sofis | pasach, chirik | closed, two | ya-yin |
+| 4. Kiddush on the wine. | קִדּוּשׁ | Kuf, Daled, Shin | chirik, shuruk | dagesh, closed, two | kid-doosh |
+|  | עַל | Ayin, Lamed | pasach | closed | al |
+|  | הַיַּיִן | Hei, Yud, Nun sofis | pasach, chirik | dagesh, closed, two, long | ha-ya-yin |
+| 5. Challah and wine. | חַלָּה | Ches, Lamed, Hei | pasach, kometz | dagesh, quiet, two | chal-law |
+|  | וְיַיִן | Vov, Yud, Nun sofis | pasach, chirik | sheva, closed, two | v'ya-yin |
+| 6. Fish and meat. | דָּגִים | Daled, Gimmel, Mem sofis | kometz, chirik | yud, closed, two | daw-geem |
+|  | וּבָשָׂר | Veis, Sin, Reish | shuruk, kometz | vav, closed, two, long | oo-vaw-sawr |
+| 7. Zemiros (Shabbos songs). | זְמִירוֹת | Zayin, Mem, Reish, Suf | chirik, cholam | sheva, yud, vav, closed, two | z'mee-ros |
+| 8. Abba says the bracha. | אַבָּא | Alef, Beis | pasach, kometz | dagesh, quiet, two | ab-baw |
+|  | מְבָרֵךְ | Mem, Veis, Reish, Chaf sofis | kometz, tzeirei | sheva, closed, two | m'vaw-raych |
+
+## 8. Brachos on food (kodesh: for the rebbe to check)
+
+| Line | Word | Letters | Nekudos | Needs | Sound |
+|---|---|---|---|---|---|
+| 1. Blessed are You, Hashem our G-d, King of the world, | בָּרוּךְ | Beis, Reish, Chaf sofis | kometz, shuruk | closed, two | baw-rooch |
+|  | אַתָּה | Alef, Tuf, Hei | pasach, kometz | dagesh, quiet, two | a-taw |
+|  | ה׳ |  |  | siddur | (Hashem) |
+|  | אֱלֹקֵינוּ | Alef, Lamed, Kuf, Nun | cholam, tzeirei, shuruk | chataf, yud, two, long | e-lo-kay-noo |
+|  | מֶלֶךְ | Mem, Lamed, Chaf sofis | segol | closed, two | me-lech |
+|  | הָעוֹלָם | Hei, Ayin, Lamed, Mem sofis | kometz, cholam | vav, closed, two, long | haw-o-lawm |
+| 2. who brings bread out of the ground. (bread) | הַמּוֹצִיא | Hei, Mem, Tzadik, Alef | pasach, cholam, chirik | dagesh, vav, yud, quiet, two, long | ha-mo-tzee |
+|  | לֶחֶם | Lamed, Ches, Mem sofis | segol | closed, two | le-chem |
+|  | מִן | Mem, Nun sofis | chirik | closed | min |
+|  | הָאָרֶץ | Hei, Alef, Reish, Tzadik sofis | kometz, segol | closed, two, long | haw-aw-retz |
+| 3. who creates kinds of food. (cake, crackers) | בּוֹרֵא | Beis, Reish, Alef | cholam, tzeirei | vav, quiet, two | bo-ray |
+|  | מִינֵי | Mem, Nun | chirik, tzeirei | yud, two | mee-nay |
+|  | מְזוֹנוֹת | Mem, Zayin, Nun, Suf | cholam | sheva, vav, closed, two | m'zo-nos |
+| 4. who creates the fruit of the vine. (wine, grape juice) | בּוֹרֵא | Beis, Reish, Alef | cholam, tzeirei | vav, quiet, two | bo-ray |
+|  | פְּרִי | Pei, Reish | chirik | sheva, yud | p'ree |
+|  | הַגָּפֶן | Hei, Gimmel, Fei, Nun sofis | pasach, kometz, segol | dagesh, closed, two, long | ha-gaw-fen |
+| 5. who creates the fruit of the tree. (apple, orange) | בּוֹרֵא | Beis, Reish, Alef | cholam, tzeirei | vav, quiet, two | bo-ray |
+|  | פְּרִי | Pei, Reish | chirik | sheva, yud | p'ree |
+|  | הָעֵץ | Hei, Ayin, Tzadik sofis | kometz, tzeirei | closed, two | haw-aytz |
+| 6. who creates the fruit of the ground. (potato, banana) | בּוֹרֵא | Beis, Reish, Alef | cholam, tzeirei | vav, quiet, two | bo-ray |
+|  | פְּרִי | Pei, Reish | chirik | sheva, yud | p'ree |
+|  | הָאֲדָמָה | Hei, Alef, Daled, Mem | kometz | chataf, quiet, two, long | haw-a-daw-maw |
+| 7. that everything came to be by His word. (water, candy) | שֶׁהַכֹּל | Shin, Hei, Kaf, Lamed | segol, pasach, cholam | dagesh, closed, two, long | she-ha-kol |
+|  | נִהְיָה | Nun, Hei, Yud | chirik, kometz | sheva2, quiet, two | nih-yaw |
+|  | בִּדְבָרוֹ | Beis, Daled, Veis, Reish | chirik, kometz, cholam | sheva2, vav, two, long | bid-vaw-ro |
+
+## 9. In the morning (kodesh: for the rebbe to check)
+
+| Line | Word | Letters | Nekudos | Needs | Sound |
+|---|---|---|---|---|---|
+| 1. I thank You, | מוֹדֶה | Mem, Daled, Hei | cholam, segol | vav, quiet, two | mo-deh |
+|  | אֲנִי | Alef, Nun | chirik | chataf, yud, two | a-nee |
+|  | לְפָנֶיךָ | Lamed, Fei, Nun, Chaf sofis | kometz, segol | sheva, yud, two, long | l'faw-ne-chaw |
+| 2. living and lasting King, | מֶלֶךְ | Mem, Lamed, Chaf sofis | segol | closed, two | me-lech |
+|  | חַי | Ches | pasach | yud, phrase | chai |
+|  | וְקַיָּם | Vov, Kuf, Yud, Mem sofis | pasach, kometz | sheva, dagesh, closed, two | v'ka-yawm |
+| 3. for giving my soul back to me with kindness; | שֶׁהֶחֱזַרְתָּ | Shin, Hei, Ches, Zayin, Reish, Tuf | segol, pasach, kometz | chataf, sheva2, two, long | she-he-che-zar-taw |
+|  | בִּי | Beis | chirik | yud | bee |
+|  | נִשְׁמָתִי | Nun, Shin, Mem, Suf | chirik, kometz | sheva2, yud, two, long | nish-maw-see |
+|  | בְּחֶמְלָה | Beis, Ches, Mem, Lamed, Hei | segol, kometz | sheva, sheva2, quiet, two | b'chem-law |
+| 4. great is Your faithfulness. | רַבָּה | Reish, Beis, Hei | pasach, kometz | dagesh, quiet, two | rab-baw |
+|  | אֱמוּנָתֶךָ | Alef, Mem, Nun, Suf, Chaf sofis | shuruk, kometz, segol | chataf, two, long | e-moo-naw-se-chaw |
+| 5. (Washing hands) who made us holy with His mitzvos | אֲשֶׁר | Alef, Shin, Reish | segol | chataf, closed, two | a-sher |
+|  | קִדְּשָׁנוּ | Kuf, Daled, Shin, Nun | chirik, kometz, shuruk | dagesh, sheva2, two, long | kid-d'shaw-noo |
+|  | בְּמִצְוֹתָיו | Beis, Mem, Tzadik, Vov, Suf | chirik, cholam, kometz | sheva, sheva2, vav, line, yud, phrase, two, long | b'mitz-vo-sawv |
+| 6. and told us to wash our hands. | וְצִוָּנוּ | Vov, Tzadik, Nun | chirik, kometz, shuruk | sheva, dagesh, two, long | v'tzi-vaw-noo |
+|  | עַל | Ayin, Lamed | pasach | closed | al |
+|  | נְטִילַת | Nun, Tes, Lamed, Suf | chirik, pasach | sheva, yud, closed, two | n'tee-las |
+|  | יָדָיִם | Yud, Daled, Mem sofis | kometz, chirik | closed, two, long | yaw-daw-yim |
+| 7. Hear, Yisrael: Hashem is our G-d, Hashem is One. | שְׁמַע | Shin, Mem, Ayin | pasach | sheva, closed | sh'ma |
+|  | יִשְׂרָאֵל | Yud, Sin, Reish, Alef, Lamed | chirik, kometz, tzeirei | sheva2, closed, two, long | yis-raw-ayl |
+|  | ה׳ |  |  | siddur | (Hashem) |
+|  | אֱלֹקֵינוּ | Alef, Lamed, Kuf, Nun | cholam, tzeirei, shuruk | chataf, yud, two, long | e-lo-kay-noo |
+|  | ה׳ |  |  | siddur | (Hashem) |
+|  | אֶחָד | Alef, Ches, Daled | segol, kometz | closed, two | e-chawd |
+| 8. Blessed is the Name of the glory of His kingdom forever and ever. | בָּרוּךְ | Beis, Reish, Chaf sofis | kometz, shuruk | closed, two | baw-rooch |
+|  | שֵׁם | Shin, Mem sofis | tzeirei | closed | shaym |
+|  | כְּבוֹד | Kaf, Veis, Daled | cholam | sheva, vav, closed | k'vod |
+|  | מַלְכוּתוֹ | Mem, Lamed, Chaf, Suf | pasach, shuruk, cholam | sheva2, vav, two, long | mal-choo-so |
+|  | לְעוֹלָם | Lamed, Ayin, Mem sofis | cholam, kometz | sheva, vav, closed, two | l'o-lawm |
+|  | וָעֶד | Vov, Ayin, Daled | kometz, segol | closed, two | vaw-ed |
+
