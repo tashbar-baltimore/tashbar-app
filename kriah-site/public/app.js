@@ -412,6 +412,7 @@ function courseCard(){ const C=window.KriahCourse, Y=window.KriahSystem, S=K.S.c
    ${v.repair?`<p><b>Repair lesson next:</b> ${nm(v.repair.id)} slipped 3 times in a row, so he goes back to the lesson that teaches it, then straight back here.</p>`:''}
    ${v.slipping.length?`<p>Slipping now: ${v.slipping.slice(0,8).map(nm).join(', ')}.</p>`:'<p class="muted">Nothing is slipping right now.</p>'}
    ${v.tomorrow.length?`<p>Comes back in tomorrow's warm-up:</p><ul class="tomorrow">${v.tomorrow.map(t=>`<li><bdi dir="rtl" lang="he" class="slip">${esc(t.show)}</bdi> ${esc(t.why)}</li>`).join('')}</ul>`:''}
+   ${v.signs.length?`<p><b>Worth checking:</b> ${v.signs.map(x=>nm(x.id)).join(', ')} did not hold after 2 repair lessons. Read it with him slowly for a week; if it still slips, ask his rebbe.</p>`:''}
    ${v.reps.length?`<p>Repair lessons: ${v.reps.map(r=>`${nm(r.id)} (${ago(r.day)}${r.pass?'':', again tomorrow'})`).join('; ')}.</p>`:''}</section>`; }
 function map(justDone){
  const R=rankOf(K), rose = justDone && R.i > (K.S.rank||0); if(R.i > (K.S.rank||0)){ K.S.rank=R.i; save(true); }

@@ -483,7 +483,8 @@ What the HoS asked (2026-12-17): "a real system that works and really takes kids
   a word slipped on with no look-alike tapped comes back in the next warm-up (`Y.retry`, max 3, 3 days); just-missed skills come back the
   next day; a beat is repaired through its newer letter or nekudah (`coreOf`), only if items exist; a repair failed twice stops, becomes
   `S.sys.signs` (shown to the grown-up next: NEXT) and rests 7 days. `SIM_SWEEP=1 node kriah-site/tests/sim-system.js` passes (was 21 fails).
-- **NEXT (SPINE)**: show `view().signs` on the grown-up card ("worth checking"); B7 step 2: rankOf = lands passed only; grown-up home's gold = Today's lesson; Today's practice and the race fold
+- Done: "Worth checking" line on the grown-up card (signs); the lesson fix-it shows the newest rule first (hint for him, the rule line for the grown-up).
+- **NEXT (SPINE)**: B7 step 2: rankOf = lands passed only; grown-up home's gold = Today's lesson; Today's practice and the race fold
   into the course (race -> Warm-up Garden, never counts); PRACTICE's rule-first Fix it now into quest fix(); a row for each old door in
   `docs/kriah/ONE-LADDER.md` before removal; play-local follows. Then the preview for the HoS (FRONT's notes: how to update the artifact).
 

@@ -107,10 +107,11 @@ function fly(c, ok){ const R = Q.W.R, r = c.getBoundingClientRect(), x = r.left+
 /* fix it now (Orton-Gillingham): show it, say it together, he says it alone */
 function fix(it, stage, ad, done){
   const parts = String(it.say||'').split(/[-\s]+/).filter(Boolean), peg = pegOf(it);
+  const rus = it.show ? [...C().skillsOf(it.show, it.kind, it.answer)].filter(id=>id.startsWith('RU:') && C().RULES[id.slice(3)]).sort((a,b)=>C().teachOf(b)-C().teachOf(a)) : [], rule = rus.length ? C().RULES[rus[0].slice(3)] : null;   // the rule first (PRACTICE #1505, now in the course)
   setTimeout(() => { if(!Q) return; stage.querySelectorAll('.qcard').forEach(x=>x.remove());
-    const c = card(stage, `<div class="qbig ${bigOf(it)}">${heb(it.show||'')}</div>${peg ? `<div class="qpeg small">${peg}</div>` : `<p class="qbeats">${parts.map(p=>`<span>${esc(p)}</span>`).join('')}</p>`}`, 'fixit');
+    const c = card(stage, `<div class="qbig ${bigOf(it)}">${heb(it.show||'')}</div>${rule ? `<p class="qmean">${esc(rule.hint)}</p>` : ''}${peg ? `<div class="qpeg small">${peg}</div>` : `<p class="qbeats">${parts.map(p=>`<span>${esc(p)}</span>`).join('')}</p>`}`, 'fixit');
     say(it.ear ? 'Let\'s do it together. Then you alone!' : parts.length>1 ? 'Slow, beat by beat. Then fast!' : 'Look closely. Say it with me!');
-    ad.innerHTML = `<ol class="qsteps">${(it.ear ? [`Do it together with him: ${esc(it.say)}.`, 'Now he does it alone.']
+    ad.innerHTML = `${rule ? `<p class="qwhat">The rule: ${esc(rule.line)}</p>` : ''}<ol class="qsteps">${(it.ear ? [`Do it together with him: ${esc(it.say)}.`, 'Now he does it alone.']
       : parts.length>1 ? [`Slide your finger under each beat: ${esc(parts.join(' … '))}.`, `Together, fast: "${esc(parts.join(''))}".`, 'He reads it alone.']
       : [`Say it together: "${esc(it.say)}".`, 'Cover the picture. He says it alone.']).map(x=>`<li>${x}</li>`).join('')}</ol>`;
     ad.hidden = false; delete ad.dataset.done;
