@@ -22,6 +22,7 @@ Owner: **W** = ROOMS-WORLD (world.js, gate.js, kksound.js), **S** = ROOMS-STAGE 
 | E12 | Sound | Footsteps and ambience; no door creak, no change of sound inside. | Door open/close sounds (library, `art/sounds`), outside ambience fades over 1 s when the door closes; room quiet sound (S picks the room's). | W | DONE with E1: door creak and soft close (kksound door), outside sound fades as he goes in |
 
 | E13 | New rank in the courtyard | Sparkles and Yanky's hop only; nobody in the kingdom notices. | People come from all sides, stand round him facing him and cheer, then go on their way (W.ceremony, about 11 s). | W | DONE 06:55 |
+| E14 | Courtyard at exactly 16:10 (1280x800, a common laptop) | No door names at all: the plaques hide below 16:10 and the dock hides from 16:10 up, so 16:10 had neither. | Plaques show at 16:10. | W | DONE 07:35 |
 
 Not rough (keep): the gate leaves swing on hinges with light; people walk up, wait, and go in with him; the courtyard is a real
 3D space with walkers; 0 console errors; 0 missing pictures; median frame 17-33 ms.
