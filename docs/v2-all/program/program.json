@@ -1744,31 +1744,51 @@
       "skill": "Lines, rays, angles; measure angles",
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "code": "MATH.GEO.L05.01",
+      "plan": "/g4-math/ang5.html",
+      "game": "(game to find)",
+      "status": "built: Level 4 batch A (2L), testing; review next (MATH-L4-A)"
      },
      {
       "skill": "Classify triangles and quadrilaterals; symmetry",
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "code": "MATH.GEO.L05.02",
+      "plan": "/g4-math/shp5.html",
+      "game": "(game to find)",
+      "status": "built: Level 4 batch A (2L), testing; review next (MATH-L4-A)"
      },
      {
       "skill": "Equivalent fractions; compare and order",
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "code": "MATH.FRAC.L05.01",
+      "plan": "/g4-math/efr5.html",
+      "game": "The Builders' Yard (level to come)",
+      "status": "built: Level 4 batch A (2L), testing; review next (MATH-L4-A)"
      },
      {
       "skill": "Mixed numbers",
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "code": "MATH.FRAC.L05.03",
+      "plan": "/g4-math/mix5.html",
+      "game": "The Builders' Yard (level to come)",
+      "status": "built: Level 4 batch A (2L), testing; review next (MATH-L4-A)"
      },
      {
       "skill": "Add and subtract fractions and mixed numbers",
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "code": "MATH.FRAC.L05.02",
+      "plan": "/g4-math/afr5.html",
+      "game": "The Builders' Yard (level to come)",
+      "status": "built: Level 4 batch A (2L), testing; review next (MATH-L4-A)"
      },
      {
       "skill": "Decimals: tenths, hundredths, thousandths",
