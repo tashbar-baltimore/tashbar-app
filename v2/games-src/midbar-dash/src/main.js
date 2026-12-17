@@ -75,11 +75,11 @@ const UI = document.getElementById('ui'), STAGE = document.getElementById('stage
 const E = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const he = (t, cls) => '<span class="he' + (cls ? ' ' + cls : '') + '" dir="rtl">' + E(t) + '</span>';
 function screen(html, name) { S.screen = name; UI.innerHTML = html; const m = UI.querySelector('.tlk-main'); if (m && S.acted && !S.touch) try { m.focus({ preventScroll: true }); } catch (e) { /* fine */ } }
-const starTxt = (n) => (n >= 3 ? '⭐⭐⭐' : n === 2 ? '⭐⭐' : n === 1 ? '⭐' : '☆');
+const starTxt = (n) => (n >= 3 ? '3 stars' : n === 2 ? '2 stars' : n === 1 ? '1 star' : 'No stars yet');
 const worldOf = (lid) => { const l = D.level(lid); return l ? l.world : 'W1'; };
 const worldObj = (wid) => D.worlds.filter((w) => w.id === wid)[0];
 const playable = (lid) => S.test || !!D.clipsReady[worldOf(lid)];
-function toolsHtml(run) { return '<div id="tools">' + K.tool(S.sound ? '🔊' : '🔇', S.sound ? 'Sound off' : 'Sound on', 'data-m3="snd"') + '</div>'; }
+function toolsHtml(run) { return '<div id="tools">' + K.tool(S.sound ? '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.5 4.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' : '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7.5l5 5M18 7.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>', S.sound ? 'Sound off' : 'Sound on', 'data-m3="snd"') + '</div>'; }
 function toolsDraw() { const t = document.getElementById('tools'); if (t) t.outerHTML = toolsHtml(); }
 function friends() { const me = S.p.r0 || S.rn || 'ari'; return RUNNERS.filter((id) => id !== me); }
 const wDone = (wid) => (S.p.wc || '').indexOf(wid) >= 0;
@@ -114,10 +114,10 @@ function myCamp(justBuilt) {
   if (S.world !== 'W1') goWorld('W1').then(() => { if (S.screen === 'camp') show(); }); else show();
   const tiles = CAMP.map((c) => { const has = campHas(c), isNext = nx && c.id === nx.id, img = campPic(c);
     return '<div class="tlk tlk-tile m3-campt' + (has ? ' m3-has' : isNext ? '' : ' m3-lost') + (justBuilt === c.id ? ' m3-new' : '') + '">' + (img ? '<img alt="" src="' + img + '">' : '') + '<b>' + E(c.name) + '</b>' +
-      (has ? K.pill('now', '✓ Built') : K.pill(isNext ? 'rank' : 'lock', '✨ ' + c.cost)) + '</div>'; }).join('');
+      (has ? K.pill('now', 'Built') : K.pill(isNext ? 'rank' : 'lock', '' + c.cost)) + '</div>'; }).join('');
   const line = !nx ? T.campAll : left >= nx.cost ? T.campCan : T.campMore.replace('{n}', nx.cost - left);
-  screen('<div class="m3-scr m3-top m3-campv">' + K.back('data-m3="back"', 'tl', K.young(S.grade)) + '<div class="m3-card m3-wide"><h2 class="m3-h">⛺ ' + E(T.campTitle) + '</h2><p class="m3-line">' + E(line) + '</p>' +
-    '<div class="m3-row">' + K.pill('rank', '✨ ' + left + ' light to spend') + K.pill('prog', n + ' of ' + CAMP.length + ' built') + '</div><div class="m3-camp">' + tiles + '</div>' +
+  screen('<div class="m3-scr m3-top m3-campv">' + K.back('data-m3="back"', 'tl', K.young(S.grade)) + '<div class="m3-card m3-wide"><h2 class="m3-h">' + E(T.campTitle) + '</h2><p class="m3-line">' + E(line) + '</p>' +
+    '<div class="m3-row">' + K.pill('rank', '' + left + ' light to spend') + K.pill('prog', n + ' of ' + CAMP.length + ' built') + '</div><div class="m3-camp">' + tiles + '</div>' +
     '<div class="m3-row">' + (nx && left >= nx.cost ? K.main('Build: ' + nx.name, 'data-m3="build"') : K.main('Play', 'data-m3="play"')) + '</div></div>' + toolsHtml() + '</div>', 'camp');
   say(justBuilt ? T.campBuilt : line);
 }
@@ -125,7 +125,7 @@ function campBuild() { const nx = campNext(); if (!nx || lightLeft() < nx.cost) 
 
 /* ---------------- boot ---------------- */
 const TEXPICS = ['game-tex-sandstone', 'game-tex-planks', 'game-tex-water', 'game-tex-canyon', 'game-tex-sand', 'game-tex-rope'];   /* RULES 17: real textures from the library */
-function basicPics(rn) { return TEXPICS.concat(['dash-treasure', 'dash-props-camp', 'dash-props-oasis', 'dash-gazelle-run', 'dash-hawk-fly', 'dash-plaques', 'dash-door-rooms', 'dash-camel-run', 'dash-ride-' + rn, 'dash-zeidy', 'dash-stars'].concat(RUNNERS.map((id) => 'dash-run-' + id), RUNNERS.map((id) => 'dash-moves-' + id))); }
+function basicPics(rn) { return TEXPICS.concat(['dash-treasure', 'dash-props-camp', 'dash-props-oasis', 'dash-gazelle-run', 'dash-hawk-fly', 'dash-plaques', 'dash-door-rooms', 'dash-camel-run', 'dash-ride-' + rn, 'dash-zeidy', 'dash-stars'].concat(RUNNERS.map((id) => 'dash-run-' + id), RUNNERS.map((id) => 'dash-moves-' + id), RUNNERS.map((id) => 'dash-run16-' + id), ['dash-turn-' + rn, 'dash-act-' + rn])); }
 function worldPics(wid) { const th = THEMES[wid], keys = { dunes: ['oasis'], springs: ['bridge', 'oasis'], camp: ['camp', 'oasis'] }[th.props] || [th.props], out = [th.sky, th.far, th.mid, th.dunes, th.path, 'dash-open-' + wid.toLowerCase()];
   keys.forEach((k) => (D.props[k] || []).forEach((p) => out.push(p.pic))); D.props.oasis.slice(0, 3).forEach((p) => out.push(p.pic)); D.props.camp.slice(0, 2).forEach((p) => out.push(p.pic)); if (+wid.slice(1) <= 3) out.push('dash-great-gate-' + wid.slice(1));
   return out.filter((x, i, a) => x && a.indexOf(x) === i && D.art[x]); }
@@ -149,19 +149,19 @@ function title() {
   stopRun(); titleMode(); const lid = LE.current(S.p), ok = playable(lid), lv = D.level(lid), w = worldObj(lv.world);
   const lost = S.p.r0 ? friends().filter((id) => freed().indexOf(id) < 0) : [];
   const tiles = RUNNERS.map((id) => { const on = id === S.rn, lk = lost.indexOf(id) >= 0, img = cheerImg(id);
-    return lk ? '<button type="button" class="tlk tlk-tile m3-lost" disabled aria-disabled="true">' + (img ? '<img alt="" src="' + img + '">' : '') + '<b>' + NAMES[id] + '</b>' + K.pill('lock', '🔒 Lost') + '</button>'
+    return lk ? '<button type="button" class="tlk tlk-tile m3-lost" disabled aria-disabled="true">' + (img ? '<img alt="" src="' + img + '">' : '') + '<b>' + NAMES[id] + '</b>' + K.pill('lock', 'Lost') + '</button>'
       : '<button type="button" class="tlk tlk-tile' + (on ? ' m3-pick' : '') + '" data-m3="rn" data-id="' + id + '" aria-pressed="' + on + '">' + (img ? '<img alt="" src="' + img + '">' : '') + '<b>' + NAMES[id] + '</b>' + (on ? K.pill('now', 'Your runner') : '') + '</button>'; }).join('');
   const fi = LE.fixInfo(S.p), di = LE.dayInfo(S.p, Date.now());
   screen('<div class="m3-scr m3-title"><h1 class="m3-logo" data-t="Midbar Dash">Midbar Dash</h1><div class="m3-card">' +
     '<p class="m3-line">' + E(S.focus ? T.titleCalm : T.title) + '</p><div class="m3-runners">' + tiles + '</div>' +
-    '<div class="m3-row">' + K.pill('subj', w.name + ' · ' + lv.title) + K.pill('rank', starTxt(LE.stars(S.p, lid))) + K.pill('rank', '✨ ' + (S.p.lt || 0) + ' light') + (S.focus ? K.pill('now', 'Calm run is on') : '') + (ok ? '' : K.pill('lock', T.soon)) + '</div>' +
-    '<div class="m3-row">' + (ok ? K.main('Play', 'data-m3="play"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + K.quiet('⛺ My Camp · ' + campBuilt().length + '/' + CAMP.length, 'data-m3="camp"') +
-    (fi.n && ok ? K.quiet('🛠️ ' + T.fix + ' · ' + fi.n, 'data-m3="fix"') : '') + (di.ready && ok ? K.quiet((di.done ? '✓ ' : '🔥 ') + T.daily + (di.streak ? ' · ' + di.streak + (di.streak === 1 ? ' day' : ' days') : ''), 'data-m3="daily"') : '') +
+    '<div class="m3-row">' + K.pill('subj', w.name + ' · ' + lv.title) + K.pill('rank', starTxt(LE.stars(S.p, lid))) + K.pill('rank', '' + (S.p.lt || 0) + ' light') + (S.focus ? K.pill('now', 'Calm run is on') : '') + (ok ? '' : K.pill('lock', T.soon)) + '</div>' +
+    '<div class="m3-row">' + (ok ? K.main('Play', 'data-m3="play"') : '') + K.quiet('Worlds', 'data-m3="worlds"') + K.quiet('My Camp · ' + campBuilt().length + '/' + CAMP.length, 'data-m3="camp"') +
+    (fi.n && ok ? K.quiet(T.fix + ' · ' + fi.n, 'data-m3="fix"') : '') + (di.ready && ok ? K.quiet((di.done ? '' : '') + T.daily + (di.streak ? ' · ' + di.streak + (di.streak === 1 ? ' day' : ' days') : ''), 'data-m3="daily"') : '') +
     (S.staffFocus ? '' : K.quiet(S.focus ? 'Regular run' : 'Calm run', 'data-m3="calm"')) + '</div></div>' + toolsHtml() + '</div>', 'title');
   say(S.focus ? T.titleCalm : T.title);
 }
 /* THE MISSION of each world (2.0): who or what he is saving there, said in a few words, and its skill */
-const WICON = { W4: '🏮', W5: '🏺', W6: '⛺' };
+const WICON = {};   /* no emoji badges (MISTAKES 10): a world shows its picture or nothing */
 function missionOf(wid) { const r = rescueOf(wid), done = wDone(wid);
   if (r.who) return { text: done ? r.name + ' is free!' : 'Free ' + r.name + '!', pic: cheerImg(r.who), done };
   const t = { W4: ['Find Zeidy’s lantern!', 'You found the lantern!'], W5: ['Bring water to the camp!', 'The camp has water!'], W6: ['Bring everyone home!', 'Everyone is home!'] }[wid] || ['', ''];
@@ -173,15 +173,15 @@ function worlds(again) {
   const tiles = D.worlds.map((w) => { const L = w.levels, done = L.filter((l) => LE.done(S.p, l.id)).length, open = LE.open(S.p, L[0].id), ok = playable(L[0].id), u = cropUrl('dash-open-' + w.id.toLowerCase(), [0, 0, 1920, 1080]), m = missionOf(w.id), isNow = now && now.id === w.id;
     const badge = m.pic ? '<img class="m3-wbadge" src="' + m.pic + '" alt="">' : m.icon ? '<span class="m3-wbadge m3-wicon" aria-hidden="true">' + m.icon + '</span>' : '';
     return '<button type="button" class="tlk tlk-tile m3-wt' + (isNow ? ' m3-now' : '') + (m.done ? ' m3-wdone' : '') + '"' + (open && ok ? ' data-m3="world" data-id="' + w.id + '"' : ' disabled aria-disabled="true"') + '><i class="m3-wpic"' + (u ? ' style="background-image:url(' + u + ')"' : '') + '>' + badge + '</i><b>' + E(w.name) + '</b>' +
-      '<span class="m3-mis">' + (m.done ? '✔️ ' : '🎯 ') + E(m.text) + '</span><span class="m3-goal">' + E(skillLine(w)) + '</span><span class="m3-row">' +
-      (!ok ? K.pill('lock', T.soon) : !open ? K.pill('lock', '🔒 Locked') : m.done ? K.pill('rank', '🏆 Complete') : K.pill(isNow ? 'now' : 'prog', (isNow ? '▶ ' : '') + done + ' of ' + L.length + ' done')) + '</span></button>'; }).join('');
+      '<span class="m3-mis">' + (m.done ? '' : '') + E(m.text) + '</span><span class="m3-goal">' + E(skillLine(w)) + '</span><span class="m3-row">' +
+      (!ok ? K.pill('lock', T.soon) : !open ? K.pill('lock', 'Locked') : m.done ? K.pill('rank', 'Complete') : K.pill(isNow ? 'now' : 'prog', (isNow ? '▶ ' : '') + done + ' of ' + L.length + ' done')) + '</span></button>'; }).join('');
   if (!again && now) say('Your mission: ' + missionOf(now.id).text.replace('!', '') + '. ' + skillLine(now));
-  screen('<div class="m3-scr m3-top">' + K.back('data-m3="back"', 'tl', K.young(S.grade)) + '<div class="m3-card m3-wide"><p class="m3-line">' + E(T.worlds) + '</p><div class="m3-row">' + K.pill('rank', '✨ ' + (S.p.lt || 0) + ' light') + '</div><div class="m3-grid">' + tiles + '</div></div>' + toolsHtml() + '</div>', 'worlds');
+  screen('<div class="m3-scr m3-top">' + K.back('data-m3="back"', 'tl', K.young(S.grade)) + '<div class="m3-card m3-wide"><p class="m3-line">' + E(T.worlds) + '</p><div class="m3-row">' + K.pill('rank', '' + (S.p.lt || 0) + ' light') + '</div><div class="m3-grid">' + tiles + '</div></div>' + toolsHtml() + '</div>', 'worlds');
 }
 function levels(wid) {
   const w = worldObj(wid), tiles = w.levels.map((lv) => { const open = LE.open(S.p, lv.id) && playable(lv.id), st = LE.stars(S.p, lv.id);
-    return '<button type="button" class="tlk tlk-tile"' + (open ? ' data-m3="lv" data-id="' + lv.id + '"' : ' disabled aria-disabled="true"') + '><b>' + E(lv.title) + '</b><span class="m3-row">' + (open ? K.pill('rank', starTxt(st)) : K.pill('lock', T.locked)) + (lv.boss ? K.pill('now', '🏰 Great Gate') : '') + '</span></button>'; }).join('');
-  screen('<div class="m3-scr m3-top">' + K.back('data-m3="worlds"', 'tl', K.young(S.grade)) + '<div class="m3-card m3-wide"><p class="m3-line"><b>' + E(w.name) + '</b></p><p class="m3-mis m3-line">' + (missionOf(wid).done ? '✔️ ' : '🎯 ') + E(missionOf(wid).text) + ' <span class="m3-goal">' + E(skillLine(w)) + '</span></p><p class="m3-line">' + E(T.levels) + '</p><div class="m3-grid">' + tiles + '</div></div>' + toolsHtml() + '</div>', 'levels');
+    return '<button type="button" class="tlk tlk-tile"' + (open ? ' data-m3="lv" data-id="' + lv.id + '"' : ' disabled aria-disabled="true"') + '><b>' + E(lv.title) + '</b><span class="m3-row">' + (open ? K.pill('rank', starTxt(st)) : K.pill('lock', T.locked)) + (lv.boss ? K.pill('now', 'Great Gate') : '') + '</span></button>'; }).join('');
+  screen('<div class="m3-scr m3-top">' + K.back('data-m3="worlds"', 'tl', K.young(S.grade)) + '<div class="m3-card m3-wide"><p class="m3-line"><b>' + E(w.name) + '</b></p><p class="m3-mis m3-line">' + (missionOf(wid).done ? '' : '') + E(missionOf(wid).text) + ' <span class="m3-goal">' + E(skillLine(w)) + '</span></p><p class="m3-line">' + E(T.levels) + '</p><div class="m3-grid">' + tiles + '</div></div>' + toolsHtml() + '</div>', 'levels');
 }
 
 /* ---------------- the story, and meeting new sounds ---------------- */
@@ -204,7 +204,7 @@ function meet(list, done, why) {
 /* ---------------- a run ---------------- */
 let RC = null;   /* the run controller: the learning side of a run */
 function needClip(G) { const c = G.prompt && G.prompt.clip; return c && AU.BUF[c] && !AU.muted ? '' : (G.prompt && G.prompt.text) || ''; }
-function promptOf(G) { const p = G.prompt || {}; if (p.he) return { he: p.he }; if (p.always) return { text: p.text }; const t = needClip(G); return { text: t || '🔊' }; }
+function promptOf(G) { const p = G.prompt || {}; if (p.he) return { he: p.he }; if (p.always) return { text: p.text }; const t = needClip(G); return { text: t || 'Listen!' }; }
 async function startLevel(lid) {
   if (!playable(lid)) return title(); stopRun(); const wl = worldObj(worldOf(lid));
   if (wl && wl.story && (S.p.sw || '').indexOf(wl.id) < 0) return storyScreen(wl, () => { S.p.sw = (S.p.sw || '') + wl.id; save(); startLevel(lid); });
@@ -217,7 +217,7 @@ async function startPlace() { const pl = new LE.Place(S.p, S.mastered, {}); awai
 async function runScene(o) {
   const lid = o.lid, wid = worldOf(lid), lv = D.level(lid);
   screen('<div class="m3-scr"><div class="m3-card"><p class="m3-line">Getting the path ready…</p></div></div>', 'loading');
-  const fr = o.place ? [] : freed(); if (!S.stand) await whenAll(['dash-ride-' + S.rn].concat(fr.map((id) => 'dash-run-' + id)), 4000);
+  const fr = o.place ? [] : freed(); if (!S.stand) await whenAll(['dash-ride-' + S.rn, 'dash-run16-' + S.rn, 'dash-turn-' + S.rn, 'dash-act-' + S.rn].concat(fr.map((id) => 'dash-run16-' + id), fr.map((id) => 'dash-act-' + id)), 4000);
   await goWorld(wid); setRunner(S.rn, D); setFriends(fr);
   const focus = S.focus && !o.place, stormOn = !focus && !o.place && !o.fix;
   RC = { o, src: o.place || o.run, lid, wid, n: 0, total: o.run ? o.run.plan.queue.length : 14, pts: 0, combo: 0, best: 0, phase: '', learned: [], missed: [], seals: 0, okN: 0, esc: null, escDone: false, chestDue: false, ended: false,
@@ -230,7 +230,7 @@ async function runScene(o) {
 }
 /* THE BIG MOMENT of a level: each world its own, rotating with the storm escape (design doc section 4) */
 const MOMENT = { W1: 'storm', W2: 'chase', W3: 'collapse', W4: 'slide', W5: 'leap', W6: 'night' }, NEED = { chase: 4 }, STYLE = { slide: 'flags', leap: 'ledges' };
-const GAPS = { leap: 46, slide: 40 }, BANNER = { storm: ['🌪️', 'escape', 'escaped'], collapse: ['🌉', 'collapse', 'saved'], chase: ['🪨', 'chase', 'chaseDone'], slide: ['🏜️', 'slide', 'slideDone'], leap: ['💦', 'leap', 'leapDone'], night: ['🏮', 'night', 'nightDone'] };
+const GAPS = { leap: 46, slide: 40 }, BANNER = { storm: ['', 'escape', 'escaped'], collapse: ['', 'collapse', 'saved'], chase: ['', 'chase', 'chaseDone'], slide: ['', 'slide', 'slideDone'], leap: ['', 'leap', 'leapDone'], night: ['', 'night', 'nightDone'] };
 function momentKind() { if (TEST.moment) return TEST.moment; const w = worldObj(RC.wid), i = w ? w.levels.findIndex((l) => l.id === RC.lid) : 0, sig = MOMENT[RC.wid] || 'storm';
   return sig === 'collapse' && !theme.bridge ? 'storm' : sig !== 'storm' && i % 3 === 2 ? 'storm' : sig; }
 function momentStart(x) {
@@ -238,10 +238,10 @@ function momentStart(x) {
   if (kind === 'storm' || kind === 'collapse' || kind === 'chase') { R.boost = 0.22; shake(0.4); AU.rumble(); }
   if (kind === 'collapse') { COLLAPSE.on = true; COLLAPSE.z = P.z + 6; } else if (kind === 'storm') R.storm = Math.max(R.storm, 0.62);
   else if (kind === 'chase') chaseStart(); else if (kind === 'slide') slideStart(); else if (kind === 'night') nightStart(); else if (kind === 'leap') R.boost = 0;
-  banner(b[0] + ' ' + T[b[1]], 1); say(T[b[1]]); hud(); return nextGate(kind === 'leap' ? 52 : 60);
+  banner(T[b[1]], 1); say(T[b[1]]); hud(); return nextGate(kind === 'leap' ? 52 : 60);
 }
 function momentEnd(es) {
-  const b = BANNER[es.kind], good = es.ok >= es.need - 1, fin = () => { LOG.push({ k: 'moment', kind: es.kind, ev: 'end', ok: es.ok }); if (!RC) return; if (good) { RC.pts += 3; hud(); banner(b[0] + ' ' + T[b[2]], 1); AU.fanfare(); } else pop('💨 ' + T.escapeTry); };
+  const b = BANNER[es.kind], good = es.ok >= es.need - 1, fin = () => { LOG.push({ k: 'moment', kind: es.kind, ev: 'end', ok: es.ok }); if (!RC) return; if (good) { RC.pts += 3; hud(); banner(T[b[2]], 1); AU.fanfare(); } else pop(T.escapeTry); };
   R.boost = 0; COLLAPSE.on = false; if (es.kind === 'storm' && good) R.storm = 0.05;
   if (es.kind === 'slide') slideEnd(); if (es.kind === 'night') nightEnd();
   if (es.kind === 'chase') chaseEnd(fin); else fin();
@@ -277,12 +277,7 @@ function nextGate(gap) {
 const LOG = [];   /* what happened, for the tests */
 const SIDE = ['Left', 'Middle', 'Right'];
 /* a picture for each "Which group?" door (the lesson's own words stay under it, and the guide reads them) */
-const RULE_ICON = { 'Ah sneaks in first': '🐾', 'Has a sneaky ah': '🐾', 'Ah first, then the letter': '🐾', 'Read the normal way': '📖', 'No sneaky ah': '📖',
-  'Under the very last letter': '🔚', 'Under an earlier letter': '🔙', 'Breathe out h': '💨', 'Breathe out an h': '💨', 'Quiet Hei': '🤫', 'Keep the last letter quiet': '🤫',
-  'Last Hei speaks': '🔊', 'No speaking Hei': '🤫', 'Sheva is read': '🔊', 'Read the Sheva': '🔊', 'Sheva is quiet': '🤫', 'Keep it quiet': '🤫',
-  'Vav says vo': '🗣️', 'Says vo': '🗣️', 'Vav says only oh': '⭕', 'Says only oh': '⭕', 'Hat for the letter before': '👈', 'Hat for the Shin or Sin': '🎩',
-  'A trick at the end': '⚠️', 'No trick at the end': '✅', 'On the hand': '💪', 'Between the eyes': '👀', 'On the door': '🚪', 'Up high': '⬆️', 'Down low': '⬇️',
-  'Up in the sky': '☁️', 'Down on land': '⛰️', 'Water': '💧', 'Heaven': '☁️', 'Day one': '1️⃣', 'Day two': '2️⃣', 'Day three': '3️⃣' };
+const RULE_ICON = {};   /* no emoji on the doors (MISTAKES 10): the door shows its words, the guide reads them */
 function sayDoors(w) { say('Which group? ' + w.doors.slice().sort((a, b) => a.lane - b.lane).map((d) => SIDE[d.lane] + ' door: ' + d.c.label + '.').join(' ')); }
 const HOOKS = {
   near(w) { if (w.part === 0) findShow(w.G);
@@ -295,18 +290,18 @@ const HOOKS = {
     if (G.parts && w.part < G.walls.length - 1) { AU.chime();
       /* the double sort gate: through the first wall, the second word comes up */
       if (G.kind === 'rule') { const nx = G.walls[w.part + 1]; findShow({ kind: 'rule', prompt: nx.spec.prompt }); sayDoors(nx); } return; }
-    if (G.answered) { LOG.push({ k: 'through', item: G.item }); AU.chime(); pop('✔️ ' + T.gotThrough); RC.lastMiss = true; tip(''); findHide(); afterGate(true, true); return; }
+    if (G.answered) { LOG.push({ k: 'through', item: G.item }); AU.chime(); pop(T.gotThrough); RC.lastMiss = true; tip(''); findHide(); afterGate(true, true); return; }
     answer(G, true, w.helped, d.c.id, w); },
-  wrong(w, d) { const G = w.G; if (!RC) return; RC.combo = 0; if (R.ride) { R.ride = false; pop('🐪 ' + T.rideMiss); }
+  wrong(w, d) { const G = w.G; if (!RC) return; RC.combo = 0; if (R.ride) { R.ride = false; pop(T.rideMiss); }
     if (RC.stormOn) R.storm = Math.min(0.97, R.storm + 0.3);
-    if (!G.answered) answer(G, false, false, d.c.id, w); else { pop('😖 ' + T.blocked); if (RC.stormOn) R.storm = Math.min(0.97, R.storm + 0.08); }
-    if (w.style === 'ledges') pop('💦 ' + T.splash); else if (w.style === 'flags') pop('🏜️ ' + T.sandSlow);
+    if (!G.answered) answer(G, false, false, d.c.id, w); else { pop(T.blocked); if (RC.stormOn) R.storm = Math.min(0.97, R.storm + 0.08); }
+    if (w.style === 'ledges') pop(T.splash); else if (w.style === 'flags') pop(T.sandSlow);
     const rd = hintRight(w), nm = rd && rd.c ? (rd.c.label || '') : ''; tip(nm ? T.findGlow.replace('{d}', nm) : T.findGlow0); hud(); },
-  bump(w, d) { if (w.style === 'ledges') { pop('💦 ' + T.splash); return; } if (!d) { tip(T.pickOne); pop(T.pickOne); say(T.pickOne); } else pop('😖 ' + T.blocked); },
+  bump(w, d) { if (w.style === 'ledges') { pop(T.splash); return; } if (!d) { tip(T.pickOne); pop(T.pickOne); say(T.pickOne); } else pop(T.blocked); },
   up(w) { if (w && w.tried) LOG.push({ k: 'shut', item: w.G && w.G.item, shut: !!w.tried.shut, cleared: w.cleared }); },
   orb() { if (!RC) return; RC.pts++; hud(); },
   rock(k) { if (!RC) return; if (k === 'jump' || k === 'smash') { RC.pts += k === 'smash' ? 1 : 2; hud(); } else if (RC.stormOn) R.storm = Math.min(0.97, R.storm + 0.1); },
-  chest(c) { if (!RC) return; if (c.right) { RC.pts += 5; pop('🎁 ' + T.chestRight); } else pop('🎁 ' + T.chestWrong); tip(''); hud(); },
+  chest(c) { if (!RC) return; if (c.right) { RC.pts += 5; pop(T.chestRight); } else pop(T.chestWrong); tip(''); hud(); },
   camp() { if (RC && !RC.ended && R.camp && !R.ended) { R.ended = true; endRun(); } },
 };
 /* record the answer ONCE per gate, then everything that follows from it */
@@ -317,11 +312,11 @@ function answer(G, ok, helped, pick, w) {
   if (G.phase === 'boss' && ok) RC.seals++;
   if (ok) { RC.combo++; RC.best = Math.max(RC.best, RC.combo); R.streak = RC.combo; RC.pts += 1 + (R.ride ? 1 : 0); AU.hit(RC.combo); R.gold = Math.max(R.gold, 0.12);
     if (RC.stormOn) R.storm = Math.max(0, R.storm - 0.24 - Math.min(0.1, RC.combo * 0.01));
-    if (w && w.quick && !helped && !RC.place) { RC.pts++; pop('⚡ ' + T.quick); }
+    if (w && w.quick && !helped && !RC.place) { RC.pts++; pop(T.quick); }
     const it = D.items[G.item]; if (!RC.place && it.kind !== 'order') flyRead(it.he); if (it.clip && G.kind !== 'hear') AU.clip(it.clip);
     if (!RC.place && G.isNew) popHe(T.freedSound, it.kind === 'order' ? '' : it.he);
     if (!RC.place && !helped && (G.isNew || RC.met.indexOf(G.item) >= 0) && RC.wrongAll.indexOf(G.item) < 0 && RC.learned.indexOf(G.item) < 0) RC.learned.push(G.item);
-    if (!R.ride && !RC.focus && !RC.fix && !RC.place && RC.combo >= 4 && RC.combo % 4 === 0) { R.ride = true; R.rideCheer = 1.2; pop('🐪 ' + T.ride); AU.fanfare(); if (RC.stormOn) R.storm = Math.max(0, R.storm - 0.2); }
+    if (!R.ride && !RC.focus && !RC.fix && !RC.place && RC.combo >= 4 && RC.combo % 4 === 0) { R.ride = true; R.rideCheer = 1.2; pop(T.ride); AU.fanfare(); if (RC.stormOn) R.storm = Math.max(0, R.storm - 0.2); }
     if (!RC.focus && !RC.fix && !RC.place && RC.combo >= 3 && !RC.esc && rnd() < 0.35) RC.chestDue = true;
     praise(RC.combo); }
   else { R.streak = 0; RC.combo = 0; if (RC.wrongAll.indexOf(G.item) < 0) RC.wrongAll.push(G.item); const li = RC.learned.indexOf(G.item); if (li >= 0) RC.learned.splice(li, 1); if (RC.missed.indexOf(G.item) < 0 && RC.missed.length < 4) RC.missed.push(G.item);
@@ -339,18 +334,18 @@ function afterGate(ok, second) { missHide();
   else if (!RC.focus && !RC.place && !RC.esc && !(RC.n === 1 && !RC.herd && !RC.fix && !RC.daily) && rnd() < 0.7) orbRibbon(P.z - 16);   /* the gazelles' stretch stays clear */
   /* THE EARLY WORLD EVENTS (2.0): gazelles cross the path after his first gate, a hawk leads him to light after his second */
   const wild = !RC.focus && !RC.place && !RC.fix && !RC.esc && !RC.daily;
-  if (wild && RC.n === 1 && !RC.herd && (RC.herd = herdStart())) { setTimeout(() => { if (RC && !RC.ended) { pop('🦌 ' + T.herd); say(T.herd); } }, 2300); LOG.push({ k: 'herd' }); }
-  else if (wild && RC.n === 2 && !RC.hawk) { const ln = (P.lane + 1 + Math.floor(rnd() * 2)) % 3; if ((RC.hawk = hawkStart(ln))) { setTimeout(() => { if (RC && !RC.ended) pop('🦅 ' + T.hawk); }, 1100); say(T.hawk); LOG.push({ k: 'hawk', lane: ln }); hud(); nextGate(gap + 18); return; } }
+  if (wild && RC.n === 1 && !RC.herd && (RC.herd = herdStart())) { setTimeout(() => { if (RC && !RC.ended) { pop(T.herd); say(T.herd); } }, 2300); LOG.push({ k: 'herd' }); }
+  else if (wild && RC.n === 2 && !RC.hawk) { const ln = (P.lane + 1 + Math.floor(rnd() * 2)) % 3; if ((RC.hawk = hawkStart(ln))) { setTimeout(() => { if (RC && !RC.ended) pop(T.hawk); }, 1100); say(T.hawk); LOG.push({ k: 'hawk', lane: ln }); hud(); nextGate(gap + 18); return; } }
   if (!RC.focus && !RC.place && !RC.fix && !RC.esc && !S.reduce && rnd() < 0.55 && gap < 80) rock(P.z - 36, Math.floor(rnd() * 3));
   hud(); nextGate(gap);
 }
 function chestRead(z) { const lv = D.level(RC.lid), pool = (lv ? lv.items : []).concat(D.order).filter((i, k, a) => a.indexOf(i) === k && LE.met(S.p, i) && LE.reachable(RC.lid, i) && ['letter', 'syl', 'word'].indexOf(D.items[i].kind) >= 0);
   if (!pool.length) return false; const id = pool[Math.floor(rnd() * Math.min(pool.length, 12))], G = LE.gate(S.p, RC.lid, id, 3, { kind: 'hear' }); if (!G.choices || G.choices.length < 3 || !LE.fair(G)) return false;
-  chests(z, LE.shuffle(G.choices, Math.random).map((c) => ({ he: D.items[c.id].he, right: !!c.right }))); const said = (G.prompt && G.prompt.text) || D.items[id].name; tip('🎁 ' + T.chestRead + ' ' + said + '!'); if (G.prompt && G.prompt.clip) AU.clip(G.prompt.clip); return true; }
+  chests(z, LE.shuffle(G.choices, Math.random).map((c) => ({ he: D.items[c.id].he, right: !!c.right }))); const said = (G.prompt && G.prompt.text) || D.items[id].name; tip(T.chestRead + ' ' + said + '!'); if (G.prompt && G.prompt.clip) AU.clip(G.prompt.clip); return true; }
 /* the storm catches him: the light he gathered on this run blows away (5 at most); the camel outruns it once; never game over */
-function stormHit() { if (R.ride) { R.ride = false; R.storm = 0.35; pop('🐪 The camel outran the storm!'); hud(); return; }
+function stormHit() { if (R.ride) { R.ride = false; R.storm = 0.35; pop('The camel outran the storm!'); hud(); return; }
   const lose = Math.min(RC.pts, 5); RC.pts -= lose; R.storm = 0.3; RC.combo = 0; R.streak = 0; P.stumble = 1.1; P.speed *= 0.3; shake(0.4); AU.rumble(); AU.whoosh();
-  pop('🌪️ ' + (lose ? T.stormBlew.replace('{n}', lose) : T.stormHit)); hud(); }
+  pop((lose ? T.stormBlew.replace('{n}', lose) : T.stormHit)); hud(); }
 /* the end of the path: the camp; at the end of a world first THE FINALE (the Great Gate opens and the friend runs out; the lantern; the water; everyone home) */
 const FINALE = { W1: 'gate', W2: 'gate', W3: 'gate', W4: 'lantern', W5: 'water', W6: 'camp' };
 function finishRun() { if (!RC || RC.arriving) return; RC.arriving = true; findHide(); tip('');
@@ -364,7 +359,7 @@ function finishRun() { if (!RC || RC.arriving) return; RC.arriving = true; findH
   () => { LOG.push({ k: 'finale', kind, ev: 'end' }); if (RC !== rc) return; if (kind === 'camp') { R.ended = true; endRun(); } else arrive(P.z - 40, D, campBuilt(), campNext()); }); }
 function endRun() {
   const rc = RC; if (!rc) return; R.mode = 'end'; R.on = false; R.endT = 0; R.gold = 0.9; if (!AU.sfx('game-jingle-chapter', 0.7)) AU.fanfare(); AU.windOff(); findHide(); tip('');
-  if (rc.place) { rc.src.finish(); save(); const lid = LE.current(S.p); setTimeout(() => { screen('<div class="m3-scr"><div class="m3-card"><p class="m3-line">' + E(T.placed) + '</p><div class="m3-row">' + K.pill('subj', worldObj(worldOf(lid)).name + ' · ' + D.level(lid).title) + '</div><div class="m3-row">' + (playable(lid) ? K.main(WORDS.start || 'Start', 'data-m3="play"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + '</div></div>' + toolsHtml() + '</div>', 'placed'); say(T.placed); }, 1500); RC = null; return; }
+  if (rc.place) { rc.src.finish(); save(); const lid = LE.current(S.p); setTimeout(() => { screen('<div class="m3-scr"><div class="m3-card"><p class="m3-line">' + E(T.placed) + '</p><div class="m3-row">' + K.pill('subj', worldObj(worldOf(lid)).name + ' · ' + D.level(lid).title) + '</div><div class="m3-row">' + (playable(lid) ? K.main(WORDS.start || 'Start', 'data-m3="play"') : '') + K.quiet('Worlds', 'data-m3="worlds"') + '</div></div>' + toolsHtml() + '</div>', 'placed'); say(T.placed); }, 1500); RC = null; return; }
   const fin = rc.src.finish(Date.now()), lt0 = S.p.lt || 0; S.p.lt = Math.min(99999, lt0 + rc.pts); S.p.bs = S.p.bs || {};
   const rec = !fin.daily && !fin.fix && rc.best >= 3 && rc.best > (S.p.bs[rc.lid] | 0); if (rec) S.p.bs[rc.lid] = rc.best;
   const lvB = D.level(rc.lid), wc0 = S.p.wc || '', wdone = !!(lvB && lvB.boss && (rc.focus ? fin.stars >= 2 : rc.seals >= 1)); if (wdone && wc0.indexOf(lvB.world) < 0) S.p.wc = wc0 + lvB.world;
@@ -374,19 +369,19 @@ function endRun() {
   const st = fin.stars || 0, learnedShow = (i) => D.items[i].kind === 'order' ? D.items[i].tiles[0] + ' …' : D.items[i].he, learned = rc.learned.filter((i, k, a) => a.indexOf(i) === k && a.findIndex((j) => learnedShow(j) === learnedShow(i)) === k).slice(0, 6), r = rescueOf(lvB.world), nextW = wdone ? D.worlds[D.worlds.map((w) => w.id).indexOf(lvB.world) + 1] : null;
   if (wdone && r.who) setFriends(freed());
   const sg = cropUrl('dash-stars', [0, 0, 512, 512]), so = sg && cropUrl('dash-stars', [512, 0, 512, 512]);
-  const stars = runSt || st ? '<p class="m3-line m3-runst">' + E(runSt === 3 ? 'A perfect run!' : runSt === 2 ? 'Great reading!' : runSt === 1 ? 'Good run!' : 'Keep reading!') + '</p><div class="m3-stars" aria-label="' + runSt + ' stars this run">' + [0, 1, 2].map((k) => '<i class="' + (k < runSt ? '' : 'off') + '" style="animation-delay:' + (0.3 + k * 0.4) + 's' + (sg ? ';background-image:url(' + (k < runSt ? sg : so) + ')' : '') + '">' + (sg ? '' : '⭐') + '</i>').join('') + '</div>' : '';
+  const stars = runSt || st ? '<p class="m3-line m3-runst">' + E(runSt === 3 ? 'A perfect run!' : runSt === 2 ? 'Great reading!' : runSt === 1 ? 'Good run!' : 'Keep reading!') + '</p><div class="m3-stars" aria-label="' + runSt + ' stars this run">' + [0, 1, 2].map((k) => '<i class="' + (k < runSt ? '' : 'off') + '" style="animation-delay:' + (0.3 + k * 0.4) + 's' + (sg ? ';background-image:url(' + (k < runSt ? sg : so) + ')' : '') + '">' + '' + '</i>').join('') + '</div>' : '';
   const its = D.level(rc.lid).items, mt = its.filter((i) => LE.met(S.p, i)).length;
   setTimeout(() => {
     screen('<div class="m3-scr m3-end"><div class="m3-card">' + '<h2 class="m3-h">' + E(fin.daily ? T.daily + ' done!' : fin.fix ? T.fix : T.end) + '</h2>' + stars +
-      (fin.fix ? '<p class="m3-line">🛠️ ' + (fin.fixed.length ? E(T.fixDone) + ' ' + fin.fixed.map((i) => he(D.items[i].kind === 'order' ? D.items[i].tiles[0] : D.items[i].he)).join(' ') + '!' : E(T.fixMore)) + '</p>' : '') +
+      (fin.fix ? '<p class="m3-line">' + (fin.fixed.length ? E(T.fixDone) + ' ' + fin.fixed.map((i) => he(D.items[i].kind === 'order' ? D.items[i].tiles[0] : D.items[i].he)).join(' ') + '!' : E(T.fixMore)) + '</p>' : '') +
       (!st && !fin.fix && !fin.daily ? '<p class="m3-line">' + E(mt < its.length ? 'You have met ' + mt + ' of the ' + its.length + ' ' + (lvB.world === 'W1' ? 'letters' : 'sounds') + ' here. ' + T.notYet : 'All ' + its.length + ' met! Come back tomorrow to make them strong.') + '</p>' : '') +
-      '<div class="m3-row">' + (st ? K.pill('rank', 'Level: ' + starTxt(st)) : '') + K.pill('subj', fin.daily ? T.daily : D.level(rc.lid).title) + K.pill('rank', '✨ +' + rc.pts + ' light') + K.pill('prog', '✨ ' + S.p.lt + ' in all') + (rec ? K.pill('now', T.record) : '') + (rc.best >= 2 ? K.pill('subj', 'Best streak ' + rc.best) : '') + '</div>' +
-      (wdone ? '<p class="m3-line m3-unlock">🏆 ' + E(T.worldDone) + '</p><p class="m3-line m3-unlock">' + (r.who ? '<img class="m3-friend" alt="" src="' + cheerImg(r.who) + '">' : '') + E(r.who ? T.freedFriend.replace('{f}', r.name) : T.foundThing.replace('{t}', r.thing)) + '</p>' + (nextW ? '<p class="m3-line">Next: ' + E(nextW.name) + '</p>' : '') : '') +
-      (campNext() && lightLeft() >= campNext().cost ? '<p class="m3-line m3-unlock">⛺ ' + E(T.campEnd) + ': ' + E(campNext().name) + '!</p>' : '') +
+      '<div class="m3-row">' + (st ? K.pill('rank', 'Level: ' + starTxt(st)) : '') + K.pill('subj', fin.daily ? T.daily : D.level(rc.lid).title) + K.pill('rank', '+' + rc.pts + ' light') + K.pill('prog', '' + S.p.lt + ' in all') + (rec ? K.pill('now', T.record) : '') + (rc.best >= 2 ? K.pill('subj', 'Best streak ' + rc.best) : '') + '</div>' +
+      (wdone ? '<p class="m3-line m3-unlock">' + E(T.worldDone) + '</p><p class="m3-line m3-unlock">' + (r.who ? '<img class="m3-friend" alt="" src="' + cheerImg(r.who) + '">' : '') + E(r.who ? T.freedFriend.replace('{f}', r.name) : T.foundThing.replace('{t}', r.thing)) + '</p>' + (nextW ? '<p class="m3-line">Next: ' + E(nextW.name) + '</p>' : '') : '') +
+      (campNext() && lightLeft() >= campNext().cost ? '<p class="m3-line m3-unlock">' + E(T.campEnd) + ': ' + E(campNext().name) + '!</p>' : '') +
       (freed().length && !wdone ? '<p class="m3-line">Your caravan: ' + freed().map((id) => E(NAMES[id])).join(', ') + '</p>' : '') +
       (learned.length ? '<p class="m3-line">Today you freed:</p><div class="m3-row">' + learned.map((i) => K.pill('now', D.items[i].kind === 'order' ? D.items[i].tiles[0] + ' …' : D.items[i].he)).join('') + '</div>' : '') +
       (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? '<p class="m3-line">' + E(T.fixAsk) + '</p>' : '') +
-      '<div class="m3-row">' + K.main(WORDS.next || 'Next', 'data-m3="play"') + K.quiet('Play again', 'data-m3="again" data-id="' + rc.lid + '"') + K.quiet('⛺ My Camp', 'data-m3="camp"') + (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? K.quiet('🛠️ ' + T.fix, 'data-m3="fix"') : '') + '</div></div>' + toolsHtml() + '</div>', 'end');
+      '<div class="m3-row">' + K.main(WORDS.next || 'Next', 'data-m3="play"') + K.quiet('Play again', 'data-m3="again" data-id="' + rc.lid + '"') + K.quiet('My Camp', 'data-m3="camp"') + (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? K.quiet(T.fix, 'data-m3="fix"') : '') + '</div></div>' + toolsHtml() + '</div>', 'end');
     UI.querySelectorAll('.m3-row .tlk-pill').forEach((p) => { if (/[֐-׿]/.test(p.textContent)) { p.classList.add('he'); p.dir = 'rtl'; } });
     say(T.end); for (let k = 0; k < runSt; k++) setTimeout(() => { if (S.screen === 'end') AU.hit(k * 3); }, 380 + k * 420); if (runSt === 3) setTimeout(() => { if (S.screen === 'end') AU.fanfare(); }, 1700);
   }, 3200);   /* the camp he built shows first (2.0) */
@@ -395,10 +390,10 @@ function endRun() {
 /* ---------------- the run's screen: HUD, the sign's words, tips, pops, the How-to card ---------------- */
 function hudHtml() { return '<div id="hud"></div><div id="find" hidden></div><div id="tip" hidden></div><div id="praise"></div>' + toolsHtml(true); }
 function hud() { const h = document.getElementById('hud'); if (!h || !RC) return; const lv = D.level(RC.lid), sk = Math.round(R.storm * 5), cm = RC.combo % 4;
-  h.innerHTML = '<div class="m3-hl">' + K.pill('subj', RC.place ? 'Finding your spot' : RC.daily ? '🔥 ' + T.daily : RC.fix ? '🛠️ ' + T.fix : lv.title) + (RC.phase && RC.phase !== 'Run' && !RC.daily ? K.pill('now', RC.phase) : '') + (RC.phase === T.boss ? K.pill('prog', 'Seals ' + RC.seals + ' of 7') : '') +
-    (R.ride ? K.pill('now', '🐪 Riding!') : !RC.focus && !RC.fix && !RC.place ? '<span class="tlk-pill tlk-prog" aria-label="Camel: ' + cm + ' of 4">🐪 ' + '●'.repeat(cm) + '<span style="opacity:.35">' + '●'.repeat(4 - cm) + '</span></span>' : '') + '</div>' +
-    '<div class="m3-hr">' + (RC.stormOn && RC.n > 0 ? '<span class="tlk-pill tlk-prog" aria-label="The storm: ' + sk + ' of 5">🌪️ ' + '●'.repeat(sk) + '<span style="opacity:.35">' + '●'.repeat(5 - sk) + '</span></span>' : '') +
-    (RC.place ? '' : RC.n >= RC.total ? K.pill('now', 'Bonus gate ' + (RC.n - RC.total + 1)) : K.pill('prog', (RC.n + 1) + ' of ' + Math.max(1, RC.total))) + '<span id="m3-light" class="tlk-pill tlk-rank">✨ ' + RC.pts + '</span></div>'; }
+  h.innerHTML = '<div class="m3-hl">' + K.pill('subj', RC.place ? 'Finding your spot' : RC.daily ? '' + T.daily : RC.fix ? '' + T.fix : lv.title) + (RC.phase && RC.phase !== 'Run' && !RC.daily ? K.pill('now', RC.phase) : '') + (RC.phase === T.boss ? K.pill('prog', 'Seals ' + RC.seals + ' of 7') : '') +
+    (R.ride ? K.pill('now', 'Riding!') : !RC.focus && !RC.fix && !RC.place ? '<span class="tlk-pill tlk-prog" aria-label="Camel: ' + cm + ' of 4">' + '●'.repeat(cm) + '<span style="opacity:.35">' + '●'.repeat(4 - cm) + '</span></span>' : '') + '</div>' +
+    '<div class="m3-hr">' + (RC.stormOn && RC.n > 0 ? '<span class="tlk-pill tlk-prog" aria-label="The storm: ' + sk + ' of 5">' + '●'.repeat(sk) + '<span style="opacity:.35">' + '●'.repeat(5 - sk) + '</span></span>' : '') +
+    (RC.place ? '' : RC.n >= RC.total ? K.pill('now', 'Bonus gate ' + (RC.n - RC.total + 1)) : K.pill('prog', (RC.n + 1) + ' of ' + Math.max(1, RC.total))) + '<span id="m3-light" class="tlk-pill tlk-rank">' + RC.pts + '</span></div>'; }
 function findShow(G) { const f = document.getElementById('find'); if (!f) return; const p = promptOf(G); f.innerHTML = '<small>' + E(G.kind === 'mean' ? 'What does it mean?' : G.kind === 'rule' ? 'Which group?' : G.kind === 'name' ? 'What does it say?' : G.kind === 'build' ? 'Build it' : 'Find the door') + '</small>' + (p.he ? '<b class="he" dir="rtl">' + E(p.he) + '</b>' : '<b>' + E(p.text) + '</b>'); f.hidden = false; }
 function findHide() { const f = document.getElementById('find'); if (f) f.hidden = true; }
 function tip(t) { const el = document.getElementById('tip'); if (!el) return; if (!t) { el.hidden = true; return; } el.textContent = t; el.hidden = false; }
@@ -445,7 +440,7 @@ function spotDraw(c, card) { const x = c.getContext('2d'), W = c.width, H = c.he
 document.addEventListener('pointerdown', () => { S.acted = true; }, true); document.addEventListener('keydown', () => { S.acted = true; }, true);
 UI.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-m3]'); if (!b || b.disabled) return; AU.init(); AU.resume(); AU.click(); const a = b.getAttribute('data-m3');
   if (a === 'snd') { S.sound = !S.sound; AU.mute(!S.sound); toolsDraw(); post({ t: 'sound', on: S.sound }); return; }
-  if (a === 'rn') { S.rn = b.getAttribute('data-id'); S.p.rn = S.rn; if (!S.p.r0) S.p.r0 = S.rn; save(); ask(['dash-ride-' + S.rn]); setRunner(S.rn, D); return title(); }
+  if (a === 'rn') { S.rn = b.getAttribute('data-id'); S.p.rn = S.rn; if (!S.p.r0) S.p.r0 = S.rn; save(); ask(['dash-ride-' + S.rn, 'dash-run16-' + S.rn, 'dash-turn-' + S.rn, 'dash-act-' + S.rn]); setRunner(S.rn, D); return title(); }
   if (a === 'play') { VQ.clear(); return S.p.pl || S.stand ? startLevel(LE.current(S.p)) : placeIntro(); }
   if (a === 'place') return startPlace();
   if (a === 'worlds') return worlds();
