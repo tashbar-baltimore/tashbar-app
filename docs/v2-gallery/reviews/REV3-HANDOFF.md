@@ -84,3 +84,4 @@
 - GRAM-G2-F done 2026-12-17 18:30 (grammar-g2-f-rev3.json, Pass, all 4s; audit 350 of 350). Told 3L the must-fix: Who's right? names with no cast picture all show Dovid's face (g2-26, 27, 29, 30; also g3-24, g4-6..30 for 3L2/3L3). Next: the oldest open queue row I did not build (scan LANES rows after line 56 with c[5] empty).
 - 19:20: no review rows open. Added SHARED FACE to whocheck.js (31 grammar lessons); told 3L, 3L2, 3L3 in LANES. Next: re-check the queue; re-review any fix the same day.
 - YARD-GDIR-5 done 17:45 (yard-gdir-5-rev3.json): step Pass, game 4 3 4 3 4 4 4 4 4 4, Needs work (arch out of frame at 1366; code wagons and crane; 390 equation wrap). Scratch play script: scratchpad/yard/race.js (dist W H). Next: next open queue row.
+- 18:00: re-audited g4-math/neg5, grid5 (3G2's MATH-L4-C review was in but never audited): 357 of 357.
