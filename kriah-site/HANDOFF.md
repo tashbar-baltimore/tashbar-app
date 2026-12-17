@@ -528,5 +528,10 @@ What the HoS asked (2026-12-17): "a real system that works and really takes kids
   F3. Empty repair lessons: rep:B:בַ has 0 items (a soft Beis cannot stand alone on a printed page, so poolFor finds no
       item). A beat skill that cannot start a word needs items where it sits inside a word (אָבַ ...), or its repair
       should be its letter's (L:ב) and nekudah's.
-- NEXT (PROOF): when SPINE lands B7 (one ladder), add to sim-system: ranks = lands passed, the race never counts. Then a
+- **One ladder (B7), 2026-12-17:** play-system now checks at 1366: each rank comes exactly when its land is passed (lands
+  2, 5, 6, 7, 8), a rank once earned stays, and a one-minute race (13 items he reads right, 6 taps) changes nothing in his
+  record, his place or his rank. It found: **a boy who finished the Siddur Hall never became Prince** (`KriahCourse.at()`
+  stops at the last lesson, so "past land 8" was never true). Fixed in app.js `courseRank` (one line: also reads course.at).
+  F1-F3: fixed by SPINE (sweep passes).
+- (done) NEXT (PROOF): when SPINE lands B7 (one ladder), add to sim-system: ranks = lands passed, the race never counts. Then a
   sweep of every skill forgotten (not only 6), and a boy who fails a lesson's check twice (check2 must differ).
