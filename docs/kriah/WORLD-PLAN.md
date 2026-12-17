@@ -75,3 +75,24 @@ Healthy pull only: joy, mastery, belonging, worth. **Never** fear of losing some
 | HEART | Section 4: everything that brings him back, built on SPINE's records (no second record). His own room, the guide's memory lines, the first-minute wins, welcome back, calm mode, praise lines, ceremonies, earned surprises. | new `public/heart.js`, small hooks in `app.js` (tell SPINE in its notes) |
 
 Each seat writes its own section in `kriah-site/HANDOFF.md` (done, exact next step, what waits on what) and one line in `LANES.md`; pushes at least every 20 minutes; never touches another seat's files except the smallest change, named in the commit and in that seat's notes. SHIP keeps the branch merged and the HoS's preview current after each seat's big step.
+
+## 8. A boy who cannot read English (HoS 2026-12-17: "a lot of kids ... won't be able to read English ... a 4 or 5 or 6-year-old kid, 7-year-old kid who can't read ... he's doing this because he can't read ... What are we doing here?")
+**Decided:** the child never has to read a word of English. Two audiences, kept apart:
+- **The child hears, sees and taps.** Every line meant for him is **spoken aloud** and shown as pictures, motion and objects. A speech bubble may show the words too (for the grown-up), but nothing he must do depends on reading them.
+- **The grown-up reads.** English instructions, sounds to say ("He should say: aw"), praise lines and the map live only in the grown-up's places: the slim strip on the bottom edge, "For grown-ups", the map card. They are written for a parent who has never taught reading.
+
+**What that means on every screen:**
+1. **The voice.** The General (and each land's guide) speaks every line meant for the child: greetings, "your lesson is ready", praise, game directions, "let's look together", welcome back. One short line at a time (6 words or fewer where possible), warm, slow. A small ear button on every screen says the last line again.
+   - **Recorded, not a robot:** about 200 fixed lines recorded by one warm adult man's voice (who: HOS QUESTION), one file per line (`art/sounds/kk-say-<id>.mp3`), listed in `kriah-site/VOICE-LINES.md` with the exact words. Lines with his name are split so the name is never spoken by a machine ("Welcome back!" plays alone; his name shows on his shield instead).
+   - **Until the recordings come:** the browser's own voice reads the English lines (marked as a stand-in), never a Hebrew sound.
+   - **Hebrew sounds are never made by a machine.** Letters, nekudos and words are said by the grown-up beside him (the app shows the grown-up what to say), and later by the rebbe's recordings (already waiting, LISTENER and PRACTICE notes).
+2. **No word he must read to choose.** Doors and places are known by their look (the green garden door, the library's scroll, the treasury's chest, the map), and the first tap on one speaks its name and makes it glow; walking there is the same tap again, or the grown-up's. Today's lesson is the one glowing door, with the new letter itself shining over it (a Hebrew letter he is about to learn is the point, not English). On a phone, the place names become the same objects in a row at the bottom, never a block of word buttons over the picture.
+3. **Signing in without reading.** His name card shows his shield (the picture and colours he chose); a non-reader finds himself by his shield. The grown-up's screen keeps the names.
+4. **Game directions are shown, not written.** Each game opens with a 3-second demonstration (a glowing hand does one turn) and the voice says it once ("Catch the Beis!"). Words on the screen are for the grown-up only.
+5. **Praise and feedback by sound and sight:** a chime, sparkles, the guide's cheer, the room's light; never a sentence he has to read to know he did well.
+
+**The no-reading test (PROOF adds it; every seat keeps it passing):** a made-up boy plays the gate, the courtyard, a lesson room, a garden game and the end of a lesson with every English letter on the screen blurred out (the grown-up's strip excepted). Each step a child does must still be clear by picture, motion or voice; and every line the child is meant to hear has a voice line (recorded or the stand-in). A child-facing line with no voice fails the test.
+
+**Seat VOICE** (take it after the WORLD seats): write `VOICE-LINES.md` (every child-facing line in the app, one id each, the words cut to their shortest warm form), wire the voice (recording or stand-in) into every `say()`, the ear button, the doors' spoken names, the shields on the sign-in, the 3-second game demonstrations, and the no-reading test with PROOF. Files: new `public/say.js`, the `say()` calls in `gate.js`, `quest.js`, `heart.js`, `app.js` (smallest changes, named in each seat's notes).
+
+HOS QUESTION: whose voice records the General's ~200 English lines (a rebbe or a father with a warm voice), and should the lines also come in Yiddish?

@@ -68,6 +68,8 @@ another seat's file, make the smallest change, say so in the commit message, and
 
 0. **THE WORLD (newest, HoS 2026-12-17 later): seats ROOMS-ART, ROOMS-WORLD, ROOMS-STAGE, HEART.** (Open. Take them first, in that order.) **Read `docs/kriah/WORLD-PLAN.md` on this branch: it is the plan, binding, and it says each seat's job and files.** In short: the kingdom stays alive outside for walking, choosing and celebrating; reading happens indoors in a cozy, astonishing room for each land behind a real door; each room lights up skill by skill as he makes it solid; floating icons, not buttons on the picture; everything that brings a struggling, anxious boy back with joy and worth, never with fear. The HoS: "make it 1,000 times better" than the 2.0 Royal Road. Nothing of it goes live before the HoS has looked at the preview.
 
+   **Then seat VOICE (HoS 2026-12-17): the child never has to read English.** WORLD-PLAN section 8.
+
 1. **SHIP: one branch, green, the preview, the pull request.** (Open.) The seat that makes sure all of this reaches the children.
    - Keep `claude/kriyah-system` up to date with `origin/main` and with FRONT's `claude/lucid-gates-yf8of1` (merge them in, at least
      every few hours; fix merge conflicts with the owning seat's notes in front of you).
