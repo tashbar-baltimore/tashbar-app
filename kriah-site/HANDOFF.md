@@ -329,6 +329,16 @@ HoS 2026-12-16: "the academics need a focus. The academics is the main point her
 - Real words show their picture AFTER he reads the word (quest.js read(): on Right, the picture rises in the card and the
   General says the meaning, then the coin flies); the Treasury's "Words you can read" tiles show it small. Map: course.js WPIC
   (meaning -> kk-word-<name>), wordPic(); site-art.js copies kk-word-*. Until the pictures exist nothing changes on screen.
+FIXED 2026-12-17 (HoS: "Why is the kk so glitches and spasm and freezing"), measured with scratchpad perf.js / door.js:
+- One WebGL renderer and one picture cache for the whole visit (world.js shared(), TEXC): before, every lesson door made a new
+  renderer and re-decoded + re-uploaded ~20 big pictures (door to lesson 5.3 s -> 3.4 s, 2.3 s of it is the walk to the door).
+  stop() frees only that screen's things (cleanup()); a land's own painting (tex with onload) is never cached.
+- Walkers pick their frame by texture coordinates (frameUV), no texture clones: before, each new walker re-sent a whole
+  2048 px sheet to the graphics card (a hitch every 2-3 s); now 0 uploads while walking.
+- No flicker: front/side/back change only past a clear angle (hysteresis); at a turn in his path a walker keeps his walking
+  pose and direction (no one-frame standing flash). Sheet changes in the courtyard 16-19 -> 4 per 6 s.
+- pace(): a machine that cannot keep 38 fps draws fewer pixels (pixel ratio steps .2 down to .6, climbs back when fast);
+  start pixel ratio 1.25 (was 1.5). gate.js land3 puts the shared canvas in the room (L.canvas).
 NEXT (FRONT seat), academics first: when KRIAH-WORDS-1 arrives, bring it in (check, art/, catalog) and look at lessons with
 real words; the grown-ups' report and the Map Room follow the course (which land, which lesson, what he slips on). The world
 (crowd sound, Warm-up Garden in 3D) comes after the reading work.

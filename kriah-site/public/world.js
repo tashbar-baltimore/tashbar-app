@@ -6,6 +6,26 @@
    Pictures from the shared library (art/): the gate and courtyard of order KRIAH-GATE-2 (kk2-*), and the Royal Road pieces (world-*):
    'world-r2-skyline' 'world-lawn' 'world-r-avenue' 'world-r-plaza' 'world-r-cypress' 'world-r-hedge' 'world-r-flowerbed' 'world-r-topiary-cone' 'world-r2-column'
    'world-r-ari-walk' 'world-r-ari-stand' 'world-r-adult-walk' 'world-r-adult-stand' 'kk2-gate-wall' 'kk2-gate-door-left' 'kk2-gate-door-right' 'kk2-court-back' 'kk2-court-fountain' */
+/* ---------- ONE renderer and ONE picture cache for the whole visit (HoS 2026-12-17: "glitches and spasm and freezing").
+   A new renderer per screen meant every lesson door re-decoded and re-uploaded ~20 big pictures and compiled every shader again
+   (a freeze at each door); now the gate, the courtyard and every lesson room share them. Only a land's own painting is let go. ---------- */
+let SH = null; const TEXC = new Map();
+function shared(THREE, lite){
+  if(!SH){ const R=new THREE.WebGLRenderer({antialias:!lite, powerPreference:'high-performance'}); R.outputColorSpace=THREE.SRGBColorSpace;
+    const base=Math.min(devicePixelRatio||1, lite?1:1.25); SH={R, base, pr:base}; R.setPixelRatio(base); }
+  return SH; }
+function attach(canvas){ const c=SH.R.domElement; c.className=canvas.className; c.setAttribute('aria-hidden','true'); if(canvas.parentNode) canvas.replaceWith(c); return c; }
+// a machine that cannot keep up draws fewer pixels (never fewer people or pictures); it climbs back when it can
+function pace(dt, size){ const S=SH; S.acc=(S.acc||0)+dt; S.n=(S.n||0)+1; if(S.acc<2) return; const avg=S.acc/S.n; S.acc=0; S.n=0;
+  if(avg>.026 && S.pr>.6){ S.pr=Math.max(.6, S.pr-.2); S.R.setPixelRatio(S.pr); size(); S.good=0; }
+  else if(avg<.0175 && S.pr<S.base){ if((S.good=(S.good||0)+1)>=3){ S.pr=Math.min(S.base, S.pr+.2); S.R.setPixelRatio(S.pr); size(); S.good=0; } } else S.good=0; }
+function cleanup(scene){ const keep=new Set([...TEXC.values()].map(e=>e.t)), T=new Set();
+  scene.traverse(o=>{ if(o.geometry) o.geometry.dispose(); [].concat(o.material||[]).forEach(m=>{ for(const k in m){ const v=m[k]; if(v&&v.isTexture) T.add(v); } m.dispose(); }); });
+  T.forEach(t=>{ if(!keep.has(t)) t.dispose(); }); }
+// a walker's frame is chosen by the plane's own texture coordinates: one copy of each sheet on the graphics card, never re-sent
+function frameUV(m, nf, f, flip){ const k=nf*100+f*2+(flip<0?1:0); if(m.userData.fk===k) return; m.userData.fk=k;
+  const uv=m.geometry.attributes.uv, a=(flip<0?f+1:f)/nf, b=(flip<0?f:f+1)/nf; uv.setX(0,a); uv.setX(1,b); uv.setX(2,a); uv.setX(3,b); uv.needsUpdate=true; }
+
 /* ---------- the people (order KRIAH-WALK-1, art/kk-walk-*): five of them, each seen from the front, the back and the side (8 walking frames)
    and talking (4 frames). A frame is 256 x 512; the figure stands from y 60 to y 495. a Shmuli, b Dovi, c a father, d the rebbe, e Yitzy. ---------- */
 const CAST = {a:1.2, b:1.45, c:1.85, d:1.8, e:1.35}, CAST_PICK = ['a','b','e','a','b','e','c','d','c'];
@@ -13,36 +33,37 @@ const castKind = () => CAST_PICK[Math.floor(Math.random()*CAST_PICK.length)];
 function castSheets(tex, slices){ const S={}; for(const k in CAST){ const n='kk-walk-'+k+'-';
   S[k]={h:CAST[k], front:tex(slices(n+'front',2),{max:2048}), back:tex(slices(n+'back',2),{max:2048}), side:tex(slices(n+'side',2),{max:2048}), talk:tex([n+'talk'],{max:1024})}; } return S; }
 const NF = s => s==='talk' ? 4 : 8;
-function castBody(THREE, S, k, sc){ const B=S[k], tx={};
-  for(const s of ['front','back','side','talk']){ const t=B[s].clone(); t.repeat.set(1/NF(s),1); t.needsUpdate=true; (B[s].userData.kids=B[s].userData.kids||[]).push(t); tx[s]=t; }
-  const mat=new THREE.MeshBasicMaterial({map:tx.talk, transparent:true, alphaTest:.3, toneMapped:false, side:THREE.DoubleSide});
-  const h=B.h*sc, H=h*512/440, m=new THREE.Mesh(new THREE.PlaneGeometry(H*.5, H), mat); m.geometry.translate(0, H/2-h*17/440, 0);
-  return {B, tx, mat, m, h}; }
-// he sees each one from where he stands: walking toward him = front, away = back, across = side (turned to the way he walks)
+function castBody(THREE, S, k, sc){ const B=S[k], mat=new THREE.MeshBasicMaterial({map:B.talk, transparent:true, alphaTest:.3, toneMapped:false, side:THREE.DoubleSide});
+  const h=B.h*sc, H=h*512/440, m=new THREE.Mesh(new THREE.PlaneGeometry(H*.5, H), mat); m.geometry.translate(0, H/2-h*17/440, 0); frameUV(m, 4, 0, 1);
+  return {B, mat, m, h, sheet:'talk', flip:1}; }
+// he sees each one from where he stands: walking toward him = front, away = back, across = side (turned to the way he walks).
+// A sheet changes only when the angle is clearly past the line (no flicker between front and side).
 function castPose(P, cam, dir){ const m=P.m, dx=cam.position.x-m.position.x, dz=cam.position.z-m.position.z, L=Math.hypot(dx,dz)||1;
   m.rotation.y=Math.atan2(dx,dz); let s='talk', f, flip=1;
-  if(dir){ const d=(dir.x*dx+dir.z*dz)/L; s = d>.45 ? 'front' : d<-.45 ? 'back' : 'side'; if(s==='side') flip=(dir.x*dz-dir.z*dx)>=0?1:-1; f=Math.floor(P.dist/.34)%8; }
+  if(dir){ const d=(dir.x*dx+dir.z*dz)/L, fr=P.sheet==='front'?.3:.55, bk=P.sheet==='back'?.3:.55;
+    s = d>fr ? 'front' : d<-bk ? 'back' : 'side'; if(s==='side') flip=(dir.x*dz-dir.z*dx)>=0?1:-1; f=Math.floor(P.dist/.34)%8; }
   else f=[0,0,1,0,2,0,3,3,1][Math.floor(P.t/1.1)%9];
-  const t=P.tx[s]; if(P.mat.map!==t){ P.mat.map=t; P.mat.needsUpdate=true; } t.offset.x=f/NF(s); m.scale.x=flip; }
-function castFree(P){ for(const s in P.tx){ const k=P.B[s].userData.kids, j=k?k.indexOf(P.tx[s]):-1; if(j>=0) k.splice(j,1); P.tx[s].dispose(); } P.mat.dispose(); }
+  P.sheet=s; P.flip=flip; const t=P.B[s]; if(P.mat.map!==t) P.mat.map=t; frameUV(m, NF(s), f, flip); }
+function castFree(P){ P.mat.dispose(); P.m.geometry.dispose(); if(P.sh) P.sh.geometry.dispose(); }
 
 export function createWorld(THREE, canvas, opts){
   opts = opts || {};
   const ART = opts.art || 'art/';
   const small = Math.min(innerWidth, innerHeight) < 600, lite = small || (navigator.hardwareConcurrency||4) <= 4;
-  const R3 = new THREE.WebGLRenderer({canvas, antialias:!lite, powerPreference:'high-performance'});
-  R3.setPixelRatio(Math.min(devicePixelRatio||1, lite?1:1.5)); R3.outputColorSpace = THREE.SRGBColorSpace;
+  const R3 = shared(THREE, lite).R, cv = attach(canvas);
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0x367DD8);   /* the skyline picture's own top colour, so the sky has no seam */ scene.fog = new THREE.Fog(0xCFE6F2, 70, 190);
   const cam = new THREE.PerspectiveCamera(50, 1, .1, 400);
 
   /* ---------- pictures ---------- */
   const loadImg = n => new Promise(r => { const i=new Image(); i.decoding='async'; i.onload=()=>r(i); i.onerror=()=>r(null); i.src=ART+n+'.webp'; });
   const waits = [];
-  function tex(names, o){ o=o||{}; const c=document.createElement('canvas'); c.width=c.height=2; const x0=c.getContext('2d'); x0.fillStyle=o.fill||'rgba(0,0,0,0)'; x0.fillRect(0,0,2,2);
+  function tex(names, o){ o=o||{}; const key = o.onload||!names.length ? null : ART+names.join('|')+JSON.stringify(o);   // the same pictures twice = one texture
+    if(key && TEXC.has(key)){ const e=TEXC.get(key); waits.push(e.p); return e.t; }
+    const c=document.createElement('canvas'); c.width=c.height=2; const x0=c.getContext('2d'); x0.fillStyle=o.fill||'rgba(0,0,0,0)'; x0.fillRect(0,0,2,2);
     const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; if(o.rep){ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(o.rep[0],o.rep[1]); }
-    if(names.length) waits.push(Promise.all(names.map(loadImg)).then(ims => { if(ims.some(i=>!i)) return; const s=Math.min(1,(o.max||4096)/ims.reduce((a,i)=>a+i.naturalWidth,0)), crop=o.crop||1;
+    const pr = !names.length ? null : Promise.all(names.map(loadImg)).then(ims => { if(ims.some(i=>!i)){ if(key) TEXC.delete(key); return; } const s=Math.min(1,(o.max||4096)/ims.reduce((a,i)=>a+i.naturalWidth,0)), crop=o.crop||1;
       c.width=Math.round(ims.reduce((a,i)=>a+i.naturalWidth,0)*s); c.height=Math.round(ims[0].naturalHeight*s*crop); const x=c.getContext('2d'); let at=0;
-      ims.forEach(i => { const w=i.naturalWidth*s; x.drawImage(i, at, 0, w, i.naturalHeight*s); at+=w; }); t.dispose(); t.needsUpdate=true; t.userData.ready=true; (t.userData.kids||[]).forEach(k=>{ k.dispose(); k.needsUpdate=true; }); }));
+      ims.forEach(i => { const w=i.naturalWidth*s; x.drawImage(i, at, 0, w, i.naturalHeight*s); at+=w; }); t.dispose(); t.needsUpdate=true; t.userData.ready=true; }); if(pr){ waits.push(pr); if(key) TEXC.set(key, {t, p:pr}); }
     return t; }
   const slices = (b,n) => Array.from({length:n}, (_,i) => b+'-'+(i+1));
   const flat = (t, o) => new THREE.MeshBasicMaterial(Object.assign({map:t, transparent:true, alphaTest:.3, toneMapped:false, side:THREE.DoubleSide}, o||{}));
@@ -138,8 +159,8 @@ export function createWorld(THREE, canvas, opts){
   // friends standing by the fountain, talking
   [[-3.1,CZ/2+3.6],[-2.3,CZ/2+3.9],[2.6,CZ/2+3.9],[3.4,CZ/2+3.5]].forEach(([x,z]) => person(kinds(), [[x,z],[x,z]], {stand:true}));
   // the two guards of the Royal Gate stand on either side of the arch (only frame 3 of their sheets: the one with his kippah)
-  ['left','right'].forEach((side,i) => { const s=i?1:-1, t=tex(['kk-guard-'+side],{max:1024}), g=t.clone(); g.repeat.set(1/4,1); g.offset.x=2/4; g.needsUpdate=true; (t.userData.kids=t.userData.kids||[]).push(g);
-    const h=1.95, H=h*512/440, m=plane(H*.5, H, flat(g)); m.geometry.translate(0,H/2-h*17/440,0); m.position.set(s*(LW+1.25), 0, .7); scene.add(m); turners.push(m); shadow(s*(LW+1.25)+.15,.75,1); });
+  ['left','right'].forEach((side,i) => { const s=i?1:-1, g=tex(['kk-guard-'+side],{max:1024});
+    const h=1.95, H=h*512/440, m=plane(H*.5, H, flat(g)); m.geometry.translate(0,H/2-h*17/440,0); frameUV(m, 4, 2, 1); m.position.set(s*(LW+1.25), 0, .7); scene.add(m); turners.push(m); shadow(s*(LW+1.25)+.15,.75,1); });
 
   /* ---------- the camera: his own eyes ---------- */
   const EYE=1.38;
@@ -154,7 +175,7 @@ export function createWorld(THREE, canvas, opts){
 
   /* ---------- the frame ---------- */
   let on=true, raf=0, last=performance.now(); const v=new THREE.Vector3(), tmp=new THREE.Vector3();
-  function frame(t){ if(!on) return; raf=requestAnimationFrame(frame); const dt=Math.min(.05,(t-last)/1000); last=t;
+  function frame(t){ if(!on) return; raf=requestAnimationFrame(frame); const dt=Math.min(.05,(t-last)/1000); last=t; pace(dt, size);
     // camera
     if(C.tw){ const k=Math.min(1,(t-C.tw.t0)/C.tw.ms), e=ease(k), before=C.pos.clone(); C.pos.lerpVectors(C.tw.a, C.tw.b, e); C.look.lerpVectors(C.tw.la, C.tw.lb, e); C.dist+=C.pos.distanceTo(before); C.walking=Math.min(1,C.walking+dt*3);
       if(k>=1){ const d=C.tw.done; C.tw=null; if(d) d(); } }
@@ -179,13 +200,13 @@ export function createWorld(THREE, canvas, opts){
       let walking=false;
       if(!P.stand && !(P.wait==='gate' && gateK<.55 && P.i>=P.path.length-1 && P.m.position.distanceTo(P.path[P.path.length-1])<.05)){
         const target=P.path[P.i]; if(target){ v.subVectors(target, P.m.position); v.y=0; const d=v.length(), stp=P.speed*dt;
-          if(d<=stp){ P.m.position.copy(target); P.i++; } else { P.m.position.addScaledVector(v.normalize(), stp); P.dist+=stp; walking=true; } }
+          if(d<=stp){ P.m.position.copy(target); P.i++; walking = P.i<P.path.length && !!P.dir; } else { v.normalize(); (P.dir=P.dir||new THREE.Vector3()).copy(v); P.m.position.addScaledVector(v, stp); P.dist+=stp; walking=true; } }
         if(P.i>=P.path.length && P.wait==='gate' && gateK>=.55){ P.wait=null; P.speed*=1.6; const s=Math.random()<.5?-1:1; P.path.push(new THREE.Vector3(rnd(-1.4,1.4),0,-1.5)); const k=doorKeys[Math.floor(Math.random()*doorKeys.length)];
           P.path.push(new THREE.Vector3(s*rnd(4.5,7),0,CZ/2+rnd(-2,2))); toDoor(k).forEach(q=>P.path.push(new THREE.Vector3(q[0],0,q[1]))); P.fade=true; }
         if(P.i>=P.path.length && !P.wait && P.fade){ P.a=Math.max(0,P.a-dt*1.8); if(P.a<=0) P.gone=true; }
       }
       if(!P.gone) P.a=Math.min(1,P.a+dt*1.5);
-      castPose(P, cam, walking ? v : null);
+      castPose(P, cam, walking ? P.dir : null);
       // walkers behind him (between him and the camera's back) never show; fade near and far
       const dz=cam.position.z-P.m.position.z, behind = dz < 1.8, near=Math.max(0,Math.min(1,(dz-1.8)/1.4));   // never a giant see-through head: he only sees people 2 m or more ahead
       P.mat.opacity=P.a*(behind?0:near); P.mat.transparent=true; P.m.visible=P.mat.opacity>.02;
@@ -203,7 +224,7 @@ export function createWorld(THREE, canvas, opts){
   const jewelAt = ([px,py]) => { v.set((px/100*1100-550)/GPX, (492-py/100*619)/GPX, .06).project(cam); return v.z>1 ? null : {x:(v.x+1)/2*innerWidth, y:(1-v.y)/2*innerHeight, d:(1/GPX)*68/(cam.position.z*Math.tan(cam.fov*Math.PI/360))*innerHeight/2}; };
   const gateRect = () => { const pts=[[AX0,0],[AX1,AH]].map(([x,y])=>{ v.set(x,y,0).project(cam); return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]; }); return {left:pts[0][0], top:pts[1][1], width:pts[1][0]-pts[0][0], height:pts[0][1]-pts[1][1]}; };
 
-  return {
+  return {canvas: cv,
     ready: Promise.race([Promise.all(waits), new Promise(r=>setTimeout(r,6000))]),
     // he walks up the road to the gate
     approach(done){ C.pos.set(0,EYE,30); C.look.set(0,3.4,0); walkTo([0,11.5],[0,3.9,0], 6200, done); },
@@ -215,7 +236,7 @@ export function createWorld(THREE, canvas, opts){
     toDoor(k, done){ const d=doorW[k]; if(!d) return done&&done(); const side=d.x<0?-1:1, look=[d.x,(d.yT+d.yB)/2,CZ];   // round the fountain, then up to the door
       walkTo([side*4.2, CZ/2-1], look, 1200, () => walkTo([d.x*.92, CZ+5.2], look, 1300, done)); },
     doorRect, gateRect, jewelAt,
-    stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); R3.dispose(); }
+    stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); cleanup(scene); }
   };
 }
 
@@ -228,18 +249,19 @@ export function createLand(THREE, canvas, opts){
   opts = opts || {};
   const ART = opts.art || 'art/', indoor = !!opts.indoor;
   const small = Math.min(innerWidth, innerHeight) < 600, lite = small || (navigator.hardwareConcurrency||4) <= 4;
-  const R3 = new THREE.WebGLRenderer({canvas, antialias:!lite, powerPreference:'high-performance'});
-  R3.setPixelRatio(Math.min(devicePixelRatio||1, lite?1:1.5)); R3.outputColorSpace = THREE.SRGBColorSpace;
+  const R3 = shared(THREE, lite).R, cv = attach(canvas);
   const scene = new THREE.Scene(); scene.background = new THREE.Color(indoor ? 0x2a1a3a : 0x367DD8);
   const cam = new THREE.PerspectiveCamera(50, 1, .1, 300);
   const loadImg = n => new Promise(r => { const i=new Image(); i.decoding='async'; i.onload=()=>r(i); i.onerror=()=>r(null); i.src=ART+n+'.webp'; });
   const waits = [];
-  function tex(names, o){ o=o||{}; const c=document.createElement('canvas'); c.width=c.height=2;
+  function tex(names, o){ o=o||{}; const key = o.onload||!names.length ? null : ART+names.join('|')+JSON.stringify(o);   // the same pictures twice = one texture
+    if(key && TEXC.has(key)){ const e=TEXC.get(key); waits.push(e.p); return e.t; }
+    const c=document.createElement('canvas'); c.width=c.height=2;
     const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; if(o.rep){ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(o.rep[0],o.rep[1]); }
-    waits.push(Promise.all(names.map(loadImg)).then(ims => { if(ims.some(i=>!i)) return; const tw=ims.reduce((a,i)=>a+i.naturalWidth,0), s=Math.min(1,(o.max||4096)/tw), crop=o.crop||1;
+    const pr = Promise.all(names.map(loadImg)).then(ims => { if(ims.some(i=>!i)){ if(key) TEXC.delete(key); return; } const tw=ims.reduce((a,i)=>a+i.naturalWidth,0), s=Math.min(1,(o.max||4096)/tw), crop=o.crop||1;
       c.width=Math.round(tw*s); c.height=Math.round(ims[0].naturalHeight*s*crop); const x=c.getContext('2d'); let at=0;
       ims.forEach(i => { const w=i.naturalWidth*s; x.drawImage(i, at, 0, w, i.naturalHeight*s); at+=w; }); if(o.onload) o.onload(x, c);
-      t.dispose(); t.needsUpdate=true; (t.userData.kids||[]).forEach(k=>{ k.dispose(); k.needsUpdate=true; }); }));
+      t.dispose(); t.needsUpdate=true; }); if(pr){ waits.push(pr); if(key) TEXC.set(key, {t, p:pr}); }
     return t; }
   const slices = (b,n) => Array.from({length:n}, (_,i) => b+'-'+(i+1));
   const plane = (w, h, m) => new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
@@ -291,7 +313,7 @@ export function createLand(THREE, canvas, opts){
   function size(){ const w=innerWidth, h=innerHeight; R3.setSize(w,h,false); cam.aspect=w/h; cam.fov = cam.aspect<1 ? 76 : Math.min(66, Math.max(46, 2*Math.atan(Math.tan(32*Math.PI/180)/cam.aspect)*180/Math.PI)); cam.updateProjectionMatrix(); }
   size(); addEventListener('resize', size);
   let on=true, raf=0, last=performance.now(); const v=new THREE.Vector3(), look=new THREE.Vector3();
-  function frame(t){ if(!on) return; raf=requestAnimationFrame(frame); const dt=Math.min(.05,(t-last)/1000); last=t;
+  function frame(t){ if(!on) return; raf=requestAnimationFrame(frame); const dt=Math.min(.05,(t-last)/1000); last=t; pace(dt, size);
     const gap=C.tz-C.z, sp=Math.min(Math.abs(gap), 1.6*dt); if(Math.abs(gap)>.01){ C.z+=Math.sign(gap)*sp; C.dist+=sp; C.walking=Math.min(1,C.walking+dt*3); } else C.walking=Math.max(0,C.walking-dt*2.5);
     { const s=Math.floor(C.dist/.72); if(s!==C.step){ C.step=s; if(C.walking>.5 && opts.onStep) opts.onStep(); } }
     const ph=C.dist/.72*Math.PI, bob=Math.abs(Math.sin(ph))*.06*C.walking, sway=Math.sin(ph)*.035*C.walking, idle=Math.sin(t/2600)*.02;
@@ -311,9 +333,9 @@ export function createLand(THREE, canvas, opts){
     R3.render(scene, cam); }
   raf=requestAnimationFrame(frame);
   if(opts.debug) window.__kkl={people, cam, C};
-  return {
+  return {canvas: cv,
     ready: Promise.race([Promise.all(waits), new Promise(r=>setTimeout(r,6000))]),
     step(k){ C.tz = Z0 + (Z1-Z0)*Math.max(0,Math.min(1,k)); },
-    stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); R3.dispose(); }
+    stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); cleanup(scene); }
   };
 }

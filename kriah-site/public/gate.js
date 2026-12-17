@@ -327,7 +327,7 @@ async function land3(o, K){
   host.setAttribute('role','dialog'); host.setAttribute('aria-label', o.label);
   host.innerHTML = `<div class="kkbox w3"><div class="kkscene"></div></div><canvas class="kkfx" aria-hidden="true"></canvas><div class="kkfront"></div><div class="kkveil start ${o.from||'white'}"></div>
     <button class="kksnd" data-kk="sound" aria-label="Sound">${root.KriahGame&&root.KriahGame.Sound.muted?'&#128263;':'&#128266;'}</button>`;
-  host.prepend(pre); host.dataset.land3='1'; W3=L;
+  host.prepend(L.canvas||pre); host.dataset.land3='1'; W3=L;
   host.querySelector('.kksnd').onclick = e => { const m=root.KriahGame.Sound.toggle(); e.currentTarget.innerHTML=m?'&#128263;':'&#128266;'; snd('ambience', !m); };
   run = live(host); const R=run; snd('ambience', true); snd('enter');
   requestAnimationFrame(() => requestAnimationFrame(() => { const v = host && host.querySelector('.kkveil.start'); if(v) v.classList.add('gone'); }));
