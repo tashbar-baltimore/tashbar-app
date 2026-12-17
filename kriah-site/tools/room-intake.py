@@ -148,6 +148,29 @@ def box(im):
             round(100 * (bb[2] - bb[0]) / im.width, 1), round(100 * (bb[3] - bb[1]) / im.height, 1)]
 
 
+def fitted(land, r, glory, wait, on, report):
+    """Try sprite sizes 2.5-8 % and drops 0-6 % of the height; keep the one whose lit room looks most like GLORY."""
+    try:
+        import numpy as np
+    except ImportError:
+        report.append(land + ': numpy missing, light size not fitted (default 8)'); return False
+    G = np.asarray(cover(glory.convert('RGB'), 2048, 1152)).astype(float); W = cover(wait.convert('RGB'), 2048, 1152); on = on.convert('RGBA')
+    sp = r['spots']
+    def err(size, dy):
+        im = W.copy(); px = max(4, int(size / 100 * 2048)); s = on.resize((px, px), Image.LANCZOS)
+        for x, y in sp: im.paste(s, (int(x / 100 * 2048 - px / 2), int(y / 100 * 1152 + dy / 100 * 1152 - px / 2)), s)
+        A = np.asarray(im).astype(float); t = 0
+        for x, y in sp:
+            cx, cy = int(x / 100 * 2048), int(y / 100 * 1152)
+            t += np.abs(A[max(0, cy - 80):cy + 160, max(0, cx - 70):cx + 70] - G[max(0, cy - 80):cy + 160, max(0, cx - 70):cx + 70]).mean()
+        return t / len(sp)
+    best = min((err(s, d), s, d) for s in (2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8) for d in (0, 1, 2, 3, 4, 5, 6))
+    _, s, d = best
+    r['size'] = s; r['spots'] = [[x, round(y + d, 1)] for x, y in sp]
+    report.append(land + ': lights fitted to GLORY: size ' + str(s) + ' %, hung ' + str(d) + ' % below the dots (error ' + str(round(best[0], 1)) + ')')
+    return True
+
+
 def main():
     args = sys.argv[1:]
     if not args: print(__doc__); sys.exit(1)
@@ -183,6 +206,11 @@ def main():
         if name.startswith('kk-icon-plate'):
             p = fit(im, 1024, 320); save_orig(name, p, report); save_pic(name, p, report); continue
         p = fit(im, 1024, 1024); save_orig(name, p, report); save_pic(name, p.resize((512, 512), Image.LANCZOS), report)
+    # fit each room's lights to its own GLORY picture: the light sprite's width (rooms.json size, % of the picture) and how far below
+    # its red dot it hangs (the dot marks the hook or sconce; room.js centres the sprite on the spot). Measured, never guessed.
+    for land, r in rooms.items():
+        G_, W_, O_ = (got.get('kk-room-' + land + '-' + n) for n in ('glory', 'wait', 'light-on'))
+        if r.get('spots') and G_ and W_ and O_ and fitted(land, r, G_, W_, O_, report): pass
     with open(ROOMS_JSON, 'w') as f:
         f.write('{}\n' if not rooms else '{\n' + ',\n'.join('  ' + json.dumps(k) + ': ' + json.dumps(rooms[k], separators=(',', ':')) for k in sorted(rooms)) + '\n}\n')
     if sheet:                                   # check pictures: the room with its spots numbered and the stand box
