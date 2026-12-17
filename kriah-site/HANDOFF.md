@@ -756,6 +756,15 @@ something not taught by its rule's lesson. Please give it a second eye (PROMPT 5
   catch כ (Chaf): Catch's fallback pair was the soft ב/כ. Now, with no two taught look-alikes yet, Catch takes his newest letter
   that has a look-alike (lesson 1: catch בּ, not כּ; the untaught one only as the one not to catch). play-garden counts a lone
   letter by REVIEW's rule too. play-catch, play-garden pass.
+- 2026-12-17 14:45 (PROOF taken over by session_01NmKrTixziHtRZZQrFBNU7P): (2) DONE: `tests/check-onedoor.js` (in tests/run.js): every ONE-LADDER
+  row has a home and every piece of code it names exists (57 checks); no "Extra practice" left; the grown-up page has no second door to a
+  Garden game; every Garden game (catch, build, pegs, listen, race) is in the dock and has its handler. It found one: the race was on the
+  grown-up page AND (since FRONT's 546c7e6) in the Garden. **FOR SPINE (smallest change in app.js, noted):** the grown-up page's race button
+  is gone (ONE-LADDER row updated); grown-up lines that sent him to "today's practice" / "the daily practice" (no such button now) say
+  "today's lesson"; **FOR LIB:** after Read a page, "These come back in tomorrow's practice" was not true (page taps go to the old
+  record only; the warm-up reads S.sys), now "Read these with him again soon:". Looked at the grown-up page at 390. play-local, spine pass.
+- NEXT (PROOF, exact): (3) after each SPINE/ITEMS change re-run `SIM_SWEEP=1 sim-system.js`, spine.test, play-system, play-garden, check-onedoor.
+  When LIB/SPINE decide page taps feed the one record, change the page line back and add a check.
 - NEXT (PROOF): (1) done. (2) When SPINE removes the Extra practice door (B7 step 2):
   a check that no door leads to the old practice and each ONE-LADDER row's home exists. (3) After each SPINE/ITEMS change: re-run
   `SIM_SWEEP=1 sim-system.js`, spine.test, play-system, play-garden.
