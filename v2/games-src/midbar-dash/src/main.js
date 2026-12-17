@@ -4,7 +4,7 @@
 // Every button and piece of information on a screen is the app's button kit (kit.js = src/UiKit.html, window.TLK).
 // No line written or spoken to the boy is longer than 12 words (T below; tests/lib/midbar3d.js checks it).
 import * as THREE from 'three';
-import { initScene, resize, setQuality, setWorld, V, renderer, composer, THEMES, LANE, rnd, COLLAPSE, theme } from './scene.js';
+import { initScene, resize, setQuality, setWorld, realTextures, V, renderer, composer, THEMES, LANE, rnd, COLLAPSE, theme } from './scene.js';
 import { P, R, steer, begin, titleMode, campView, hintRight, update, draw, makeWall, orbRibbon, rock, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT } from './play.js';
 import { AU } from './audio.js';
 import { chaseStart, chaseGate, chaseEnd, slideStart, slideEnd, nightStart, nightEnd, finaleStart, herdStart, hawkStart, eventsInfo } from './moments.js';
@@ -124,7 +124,8 @@ function myCamp(justBuilt) {
 function campBuild() { const nx = campNext(); if (!nx || lightLeft() < nx.cost) return myCamp(); S.p.ls = (S.p.ls || 0) + nx.cost; S.p.cb = (S.p.cb || '') + nx.id; save(); AU.fanfare(); LOG.push({ k: 'build', id: nx.id }); myCamp(nx.id); }
 
 /* ---------------- boot ---------------- */
-function basicPics(rn) { return ['dash-gazelle-run', 'dash-hawk-fly', 'dash-plaques', 'dash-door-rooms', 'dash-camel-run', 'dash-ride-' + rn, 'dash-zeidy', 'dash-stars'].concat(RUNNERS.map((id) => 'dash-run-' + id), RUNNERS.map((id) => 'dash-moves-' + id)); }
+const TEXPICS = ['game-tex-sandstone', 'game-tex-planks', 'game-tex-water', 'game-tex-canyon', 'game-tex-sand', 'game-tex-rope'];   /* RULES 17: real textures from the library */
+function basicPics(rn) { return TEXPICS.concat(['dash-treasure', 'dash-props-camp', 'dash-props-oasis', 'dash-gazelle-run', 'dash-hawk-fly', 'dash-plaques', 'dash-door-rooms', 'dash-camel-run', 'dash-ride-' + rn, 'dash-zeidy', 'dash-stars'].concat(RUNNERS.map((id) => 'dash-run-' + id), RUNNERS.map((id) => 'dash-moves-' + id))); }
 function worldPics(wid) { const th = THEMES[wid], keys = { dunes: ['oasis'], springs: ['bridge', 'oasis'], camp: ['camp', 'oasis'] }[th.props] || [th.props], out = [th.sky, th.far, th.mid, th.dunes, th.path, 'dash-open-' + wid.toLowerCase()];
   keys.forEach((k) => (D.props[k] || []).forEach((p) => out.push(p.pic))); D.props.oasis.slice(0, 3).forEach((p) => out.push(p.pic)); D.props.camp.slice(0, 2).forEach((p) => out.push(p.pic)); if (+wid.slice(1) <= 3) out.push('dash-great-gate-' + wid.slice(1));
   return out.filter((x, i, a) => x && a.indexOf(x) === i && D.art[x]); }
@@ -136,6 +137,7 @@ async function boot() {
   const lid = LE.current(S.p), wid = worldOf(lid);
   const fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 64px MD3Heb', 'בָּ'), document.fonts.load('700 64px Andika', 'ag'), document.fonts.load('400 20px Andika', 'ag'), document.fonts.ready]).catch(() => {}) : Promise.resolve();
   await Promise.all([fonts, S.stand ? null : whenAll(basicPics(S.rn).concat(worldPics(wid)), 6000)]);
+  realTextures();
   await goWorld(wid); setRunner(S.rn, D); setFriends(freed());
   resize(); document.body.classList.add('ready'); requestAnimationFrame(frame); title();
   post({ t: 'ready', w: wid, lv: lid, stars: LE.stars(S.p, lid), soon: !playable(lid) });
@@ -259,10 +261,10 @@ function nextGate(gap) {
   RC.cur = G; const parts = G.parts || [{ choices: G.choices }], z0 = P.z - (gap || (RC.esc ? GAPS[RC.esc.kind] || 34 : 62)), gold = G.phase === 'gold' || G.phase === 'boss', boss = G.phase === 'boss';
   const great = boss && +RC.wid.slice(1) <= 3 ? +RC.wid.slice(1) : 0;
   const shuffle = !RC.esc && !RC.place && !RC.focus && !RC.fix && !G.glow && G.step >= 3 && !G.parts && G.choices.length === 3 && rnd() < 0.4;
-  G.walls = parts.map((pt, k) => { const w = makeWall({ z: z0 - k * (RC.esc && RC.esc.kind === 'leap' ? 34 : 26), choices: pt.choices.map((c) => ({ id: c.id, he: c.he, label: c.label, icon: G.kind === 'rule' ? RULE_ICON[c.label] || '' : '', right: c.right })), prompt: k === 0 ? promptOf(G) : { text: 'Piece ' + (k + 1) }, glow: G.glow, gold, boss, great: k === 0 && !(RC.esc && STYLE[RC.esc.kind]) ? great : 0, shuffle,
+  G.walls = parts.map((pt, k) => { const w = makeWall({ z: z0 - k * (RC.esc && RC.esc.kind === 'leap' ? 34 : 26), choices: pt.choices.map((c) => ({ id: c.id, he: c.he, label: c.label, icon: G.kind === 'rule' ? RULE_ICON[c.label] || '' : '', right: c.right })), prompt: pt.prompt || (k === 0 ? promptOf(G) : { text: 'Piece ' + (k + 1) }), glow: G.glow, gold, boss, great: k === 0 && !(RC.esc && STYLE[RC.esc.kind]) ? great : 0, shuffle,
     style: RC.esc ? STYLE[RC.esc.kind] : undefined, night: !!(RC.esc && RC.esc.kind === 'night') });
     w.G = G; w.part = k; w.magnet = !!G.magnet; return w; });
-  if (G.parts) G.walls.forEach((w, k) => { if (k) w.spec.prompt = promptOf(G); });
+  if (G.parts) G.walls.forEach((w, k) => { if (k && !parts[k].prompt) w.spec.prompt = promptOf(G); });
   /* he has not moved since the last gate: a rock lands in his lane, so standing still never pays */
   if (!RC.focus && !RC.fix && !RC.place && RC.n >= 1 && P.lane === RC.lastLane && z0 + 24 < P.z - 8) rock(z0 + 24, P.lane);
   RC.lastLane = P.lane; G.built = '';
@@ -281,15 +283,18 @@ const RULE_ICON = { 'Ah sneaks in first': '🐾', 'Has a sneaky ah': '🐾', 'Ah
   'Vav says vo': '🗣️', 'Says vo': '🗣️', 'Vav says only oh': '⭕', 'Says only oh': '⭕', 'Hat for the letter before': '👈', 'Hat for the Shin or Sin': '🎩',
   'A trick at the end': '⚠️', 'No trick at the end': '✅', 'On the hand': '💪', 'Between the eyes': '👀', 'On the door': '🚪', 'Up high': '⬆️', 'Down low': '⬇️',
   'Up in the sky': '☁️', 'Down on land': '⛰️', 'Water': '💧', 'Heaven': '☁️', 'Day one': '1️⃣', 'Day two': '2️⃣', 'Day three': '3️⃣' };
+function sayDoors(w) { say('Which group? ' + w.doors.slice().sort((a, b) => a.lane - b.lane).map((d) => SIDE[d.lane] + ' door: ' + d.c.label + '.').join(' ')); }
 const HOOKS = {
   near(w) { if (w.part === 0) findShow(w.G);
     /* "Which group?" doors carry English rules a weak reader may not read: the guide reads each door, left to right */
-    if (w.part === 0 && w.G.kind === 'rule') say('Which group? ' + w.doors.slice().sort((a, b) => a.lane - b.lane).map((d) => SIDE[d.lane] + ' door: ' + d.c.label + '.').join(' ')); },
+    if (w.part === 0 && w.G.kind === 'rule') sayDoors(w); },
   wait(kind) { const d = document.createElement('div'); d.id = 'go'; d.innerHTML = K.main('Go', 'data-m3="go"'); if (!document.getElementById('go')) UI.appendChild(d); const line = kind === 'first' ? (S.touch ? T.firstGoTouch : T.firstGo) : T.focusGo; tip(line); if (kind === 'first') say(line); },
   go() { const g = document.getElementById('go'); if (g) g.remove(); },
   right(w, d) { const G = w.G; if (!RC) return; G.built = (G.built || '') + (G.parts ? (G.built && D.items[G.item].kind === 'order' ? ' ' : '') + String(d.c.he || '').replace('◌', '') : '');
-    if (G.parts) builtShow(G.built);
-    if (G.parts && w.part < G.walls.length - 1) { AU.chime(); return; }
+    if (G.parts && G.kind !== 'rule') builtShow(G.built);
+    if (G.parts && w.part < G.walls.length - 1) { AU.chime();
+      /* the double sort gate: through the first wall, the second word comes up */
+      if (G.kind === 'rule') { const nx = G.walls[w.part + 1]; findShow({ kind: 'rule', prompt: nx.spec.prompt }); sayDoors(nx); } return; }
     if (G.answered) { LOG.push({ k: 'through', item: G.item }); AU.chime(); pop('✔️ ' + T.gotThrough); RC.lastMiss = true; tip(''); findHide(); afterGate(true, true); return; }
     answer(G, true, w.helped, d.c.id, w); },
   wrong(w, d) { const G = w.G; if (!RC) return; RC.combo = 0; if (R.ride) { R.ride = false; pop('🐪 ' + T.rideMiss); }
@@ -513,4 +518,4 @@ window.MD3 = { S, R, P, T, V, AU, events: () => eventsInfo(), get RC() { return 
   auto(on, plan) { TEST.auto = on; TEST.autoPlan = plan || ''; }, fixed(on, steps) { TEST.fixed = !!on; TEST.steps = steps || 1; }, quality: (q) => setQuality(q),
   ride() { R.ride = true; if (RC) { RC.combo = 4; hud(); } }, storm(v) { R.storm = v; }, escape() { if (RC) { RC.n = Math.max(RC.n, Math.floor(RC.total * 0.45)); RC.total = Math.max(RC.total, 8); } },
   moment(k) { TEST.moment = k || ''; }, finale() { TEST.finale = true; if (RC && !RC.arriving) { RC.src.next = () => null; finishRun(); } },
-  wall: () => curWall(), log: LOG, lowres(on) { V.scale = on ? 0.3 : Math.min(window.devicePixelRatio || 1, 1.25); resize(); }, screen: () => S.screen, info: () => JSON.stringify(renderer.info.render) };
+  wall: () => curWall(), rockHere: (l) => rock(P.z - 22, l == null ? P.lane : l), chestsHere: () => chests(P.z - 22, [{ he: 'בָּ', right: true }, { he: 'גָ' }, { he: 'דָ' }]), log: LOG, lowres(on) { V.scale = on ? 0.3 : Math.min(window.devicePixelRatio || 1, 1.25); resize(); }, screen: () => S.screen, info: () => JSON.stringify(renderer.info.render) };

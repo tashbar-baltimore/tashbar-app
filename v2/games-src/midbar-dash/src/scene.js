@@ -112,6 +112,29 @@ export function setQuality(q) {
   renderer.shadowMap.type = q >= 1 ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
 }
 
+/* ---------------- real textures (RULES 17): library pictures replace the code-made ones as soon as they are here ---------------- */
+function meanRGB(c) { try { const k = cv(1, 1), x = k.getContext('2d'); x.drawImage(c, 0, 0, 1, 1); const d = x.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2]]; } catch (e) { return null; } }
+export function realTextures() {
+  const put = (t, b) => { const j = t && joined(b); if (!j) return null; t.image = j; t.needsUpdate = true; return j; };
+  const st = put(T.wallMat.map, 'game-tex-sandstone'); if (st) put(T.wallMat.bumpMap, 'game-tex-sandstone');
+  const wd = put(T.woodTex, 'game-tex-planks'); if (wd) { const t = tex(wd); t.wrapS = t.wrapT = THREE.RepeatWrapping; T.darkWood.map = t; T.darkWood.color.set(0x8a5a38); T.darkWood.needsUpdate = true; T.woodMat.color.set(0xe0b890); }
+  if (put(T.ripple, 'game-tex-water')) T.waterMat.color.set(0xd8f6ff);
+  put(T.rockTex, 'game-tex-canyon');
+  const rp = joined('game-tex-rope'); if (rp) { const t = tex(rp); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 60); t.rotation = Math.PI / 2; T.rope.map = t; T.rope.color.set(0xffffff); T.rope.needsUpdate = true; }
+  const sd = joined('game-tex-sand'); T.sandPic = sd ? { c: sd, m: meanRGB(sd) } : null;
+}
+/* a library picture standing in the world (RULES 17): a cut from a picture sheet on a plane, its feet on the ground; null while the picture is not here */
+const PICM = {}; let SD = null;   /* the game's data, kept from setWorld */
+export function picMesh(pic, box, h, col) { const key = pic + ':' + box.join(','); let t = PICM[key];
+  if (!t) { const c = crop(pic, box); if (!c) return null; t = PICM[key] = { t: tex(c), a: c.width / c.height }; }
+  const m = billboard(t.t, h, t.a, { color: col || theme.prop }); scene.remove(m); return m; }
+/* the rock he jumps on this world's path: the world's own rock picture */
+export function rockPick() { if (!SD) return null; const key = theme.props, list = (SD.props[PROP_SETS[key] || key] || []).filter((p) => p.rock); return list[0] || SD.props.oasis.find((p) => p.rock); }
+export const PIC = { chest: ['dash-treasure', [43, 74, 438, 382]], lantern: ['dash-treasure', [1161, 29, 231, 455]], jar: ['dash-props-camp', [157, 129, 191, 205]] };
+/* the ground: the library sand picture tinted to this world's sand colour (code-made sand only while it has not arrived) */
+function groundTex(rgb) { const P = T.sandPic; if (!P || !P.m) return { t: tex(sandCanvas(rgb)), col: null };
+  const t = tex(P.c), f = (i) => Math.min(1.6, (rgb[i] || P.m[i]) / Math.max(1, P.m[i])); return { t, col: new THREE.Color(f(0), f(1), f(2)) }; }
+
 /* ---------------- textures made in code ---------------- */
 function radial(stops, s = 128) { const c = cv(s, s), x = c.getContext('2d'), g = x.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2); stops.forEach((st) => g.addColorStop(st[0], st[1])); x.fillStyle = g; x.fillRect(0, 0, s, s); return c; }
 function sandCanvas(rgb) {
@@ -331,15 +354,15 @@ function clearWorld() { COLLAPSE.on = false; COLLAPSE.z = 1e9; FX.slide = null; 
   [...chunks, ...layers, ...extra, ...kinds.map((k) => k.mesh), ...water, ...ropes, ...lglow, ...mist].forEach((m) => { scene.remove(m); if (m.geometry && m.geometry !== T.planeGeo) m.geometry.dispose(); });
   kinds.forEach((k) => k.tex.dispose()); chunks.length = layers.length = 0; extra = []; kinds = []; items = []; planks = posts = lanterns = null; ropes = []; water = []; lglow = []; mist = []; if (pathMesh) { scene.remove(pathMesh); pathMesh = null; }
 }
-export function setWorld(w, D) {
+export function setWorld(w, D) { SD = D;
   clearWorld(); wid = w; theme = THEMES[w] || THEMES.W1; seed = 4242 + w.charCodeAt(1) * 31;
   scene.background = new THREE.Color(theme.bg); scene.fog.color.set(theme.fog); scene.fog.near = theme.fogN; scene.fog.far = theme.fogF;
   sun.color.set(theme.sun); sun.intensity = theme.sunI; hemi.color.set(theme.hemi[0]); hemi.groundColor.set(theme.hemi[1]); hemi.intensity = theme.hemi[2];
   T.wallMat.color.set(theme.wall); finalPass.uniforms.uTint.value.set(...theme.tint); finalPass.uniforms.uRay.value = w === 'W6' ? 0.25 : 0.45;
   T.sunDir = new THREE.Vector3(theme.sunAz, theme.sunEl, -1).normalize(); T.lightDir = new THREE.Vector3(-0.85, Math.max(0.3, theme.sunEl + 0.18), 0.18).normalize();
-  const sand = tex(sandCanvas(theme.sand)); sand.wrapS = sand.wrapT = THREE.RepeatWrapping;
+  const gt = groundTex(theme.sand), sand = gt.t; sand.wrapS = sand.wrapT = THREE.RepeatWrapping;
   if (groundMat) { if (groundMat.map) groundMat.map.dispose(); groundMat.dispose(); }
-  groundMat = new THREE.MeshLambertMaterial({ map: sand, vertexColors: true });
+  groundMat = new THREE.MeshLambertMaterial({ map: sand, vertexColors: true }); if (gt.col) groundMat.color.copy(gt.col);
   for (let i = 0; i < CH_N; i++) { const m = makeChunk(); fillChunk(m, 20 - i * CH_LEN); chunks.push(m); }
   /* the backdrop */
   const pic = (b) => { const j = b && joined(b); return j ? tex(j) : null; };

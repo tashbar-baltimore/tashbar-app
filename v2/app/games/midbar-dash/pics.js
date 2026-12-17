@@ -1,5 +1,11 @@
 /* made by build.js: the pictures this game uses (from the shared art library) */
 window.MD_PICS={
+"game-tex-sandstone":"/pics/game-tex-sandstone.webp",
+"game-tex-planks":"/pics/game-tex-planks.webp",
+"game-tex-water":"/pics/game-tex-water.webp",
+"game-tex-canyon":"/pics/game-tex-canyon.webp",
+"game-tex-sand":"/pics/game-tex-sand.webp",
+"game-tex-rope":"/pics/game-tex-rope.webp",
 "dash-w1-sky-1":"/pics/dash-w1-sky-1.webp",
 "dash-w1-sky-2":"/pics/dash-w1-sky-2.webp",
 "dash-w1-far-1":"/pics/dash-w1-far-1.webp",
@@ -91,6 +97,9 @@ window.MD_PICS={
 "dash-hawk-fly-1":"/pics/dash-hawk-fly-1.webp",
 "dash-hawk-fly-2":"/pics/dash-hawk-fly-2.webp",
 "dash-hawk-fly-3":"/pics/dash-hawk-fly-3.webp",
+"dash-treasure-1":"/pics/dash-treasure-1.webp",
+"dash-treasure-2":"/pics/dash-treasure-2.webp",
+"dash-treasure-3":"/pics/dash-treasure-3.webp",
 "dash-great-gate-1-1":"/pics/dash-great-gate-1-1.webp",
 "dash-great-gate-1-2":"/pics/dash-great-gate-1-2.webp",
 "dash-great-gate-2-1":"/pics/dash-great-gate-2-1.webp",

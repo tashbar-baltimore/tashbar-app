@@ -138,7 +138,7 @@
     if (out.length < n) tryAdd(metFirst(base));
     return out; }
   /* build one gate: {item, kind, step, glow, magnet, prompt, choices:[{id, label, he, right}], parts (builder)} */
-  function gate(P, lid, id, step, o) { o = o || {}; var R = o.R || Math.random, it = D.items[id], wid = D.level(lid).world, n = o.focus ? 2 : 3;
+  function gate(P, lid, id, step, o) { o = o || {}; var R = o.R || Math.random, it = D.items[id], wid = D.level(lid).world, n = 3;   /* RULES 12: never 2 choices on a question that counts, a calm run too */
     var ks = o.kind ? [o.kind] : kindsFor(id, step, wid), kind = ks[0];
     if (o.avoid && ks.length > 1 && ks[0] === o.avoid) kind = ks[1];
     if (it.kind === 'rule') kind = 'rule'; if (it.kind === 'phrase') kind = 'mean'; if (it.kind === 'order') kind = 'build';   /* World 5 */   /* World 4: he reads the lesson's word and runs to the lesson's rule for it */
@@ -150,8 +150,14 @@
     if (o.avoid && kind === o.avoid && !o.kind && kind === 'name') kind = 'hear';   /* a build that cannot be built falls back to name: still never the same kind 3 times in a row */
     g.kind = kind;
     if (kind === 'rule') { var bins = it.bins.map(function (b, i) { return { id: 'b:' + i, label: b, he: '', right: i === it.bin }; });
-      if (o.focus && bins.length > 2) bins = [bins[it.bin]].concat(shuffle(bins.filter(function (b) { return !b.right; }), R).slice(0, 1));
-      g.choices = shuffle(bins, R); g.prompt = { he: it.he, clip: '', text: '' }; return g; }
+      g.choices = shuffle(bins, R); g.prompt = { he: it.he, clip: '', text: '' };
+      /* RULES 12 (no guessing): a sort with only two groups is a double gate: a second word from the same sort on the next wall,
+         and it counts as right only when both are right (a guess gets through 1 time in 4, not 1 in 2) */
+      if (bins.length === 2) { var key = JSON.stringify(it.bins), sib = Object.keys(D.items).filter(function (x) { var X = D.items[x]; return x !== id && X.kind === 'rule' && JSON.stringify(X.bins) === key && X.he !== it.he; }),
+          near = sib.filter(function (x) { return reachable(lid, x); }), pool = near.length ? near : sib;
+        if (pool.length) { var pid = pool[Math.floor(R() * pool.length)], pt = D.items[pid];
+          g.partner = pid; g.parts = [{ choices: g.choices, prompt: { he: it.he } }, { choices: shuffle(pt.bins.map(function (b, i) { return { id: 'b:' + i, label: b, he: '', right: i === pt.bin }; }), R), prompt: { he: pt.he } }]; } }
+      return g; }
     if (kind === 'build' && it.kind === 'order') {   /* siddur order: at each step the next piece, beside pieces that come later (the last piece follows by itself) */
       var tl = it.tiles; g.parts = tl.slice(0, tl.length - 1).map(function (pc, k) { var row = [pc].concat(shuffle(tl.slice(k + 1), R).slice(0, n - 1)); return { choices: shuffle(row, R).map(function (x) { return { id: 'q:' + tl.indexOf(x), he: x, right: x === pc }; }) }; });
       g.prompt = { he: '', clip: '', text: it.name, always: true }; g.choices = g.parts[0].choices; return g; }
@@ -242,11 +248,11 @@
     this.q = this.plan.queue.slice(); this.miss = {}; this.missed = {}; this.helped = {}; this.lastKinds = []; this.log = []; this.done = 0; this.clean = true; this.reteach = []; }
   Run.prototype.next = function (now) { if (this.reteach.length) return { reteach: this.reteach.shift() };
     var g, G, avoid = this.lastKinds.length >= 2 && this.lastKinds[0] === this.lastKinds[1] ? this.lastKinds[0] : '';
-    /* a gate needs at least 2 choices: an item with nothing yet to stand beside (Kometz, the very first nekuda) is practiced inside its syllables */
+    /* a gate needs at least 3 choices (RULES 12; 2 per wall in a build or a double sort gate): an item with nothing yet to stand beside (Kometz, the very first nekuda) is practiced inside its syllables */
     if (avoid && this.q.length > 1) { var self = this, swap = -1; for (var qi = 1; qi < this.q.length && swap < 0; qi++) { var it0 = D.items[this.q[0].item], itq = D.items[this.q[qi].item];
         var k0 = kindsFor(this.q[0].item, this.q[0].step, D.level(this.lid).world), kq = kindsFor(this.q[qi].item, this.q[qi].step, D.level(this.lid).world);
         if (it0 && itq && k0.length === 1 && k0[0] === avoid && !(kq.length === 1 && kq[0] === avoid) && this.q[qi].phase === this.q[0].phase) swap = qi; } if (swap > 0) { var tmp = this.q[0]; this.q[0] = this.q[swap]; this.q[swap] = tmp; } }   /* Worlds 4-5: an item with only one kind of gate waits if another kind can come first */
-    var self2 = this, bad = function (X) { return (X.parts ? X.parts : [X]).some(function (p) { return p.choices.length < 2; }); },
+    var self2 = this, bad = function (X) { var min = X.kind === 'build' || X.kind === 'rule' ? 2 : 3; return (X.parts ? X.parts : [X]).some(function (p) { return p.choices.length < min; }); },   /* RULES 12: 3 doors, or a build, or a double sort gate */
       mk = function (q) { return gate(self2.P, self2.lid, q.item, q.step, { R: self2.R, focus: self2.plan.focus || !!q.two, phase: q.phase, hint: q.hint, avoid: avoid, kind: q.kind, with: q.with }); };
     /* the same kind a third time only if no gate waiting in this part of the run can be another kind */
     if (avoid) for (var qa = 0; qa < Math.min(8, this.q.length); qa++) { var cand = this.q[qa]; if (cand.phase !== this.q[0].phase) break; var GC = mk(cand);
