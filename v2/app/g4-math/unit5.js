@@ -25,7 +25,7 @@
   var nm = function (u, n, small) { var x = U[u]; return n + ' ' + (small ? (n === 1 ? x[2] : x[3]) : (n === 1 ? x[0] : x[1])); };
   var two = function (u, a, b) { return a + ' ' + U[u][6] + ' ' + b + ' ' + U[u][7]; };
   /* the units table: 1..4 big units over their small units, one cell missing */
-  var table = function (u, miss) { var x = U[u], cell = 'padding:4px 10px;border:2px solid #3a2510;font-weight:800;font-size:1.15em;background:#fffdf5';
+  var table = function (u, miss) { var x = U[u], cell = 'padding:4px 10px;min-width:2.4em;border:2px solid #3a2510;font-weight:800;font-size:1.15em;background:#fffdf5';
     var r1 = '', r2 = ''; for (var i = 1; i <= 4; i++) { r1 += '<td style="' + cell + '">' + i + '</td>'; r2 += '<td style="' + cell + (i === miss ? ';color:#e0452b' : '') + '">' + (i === miss ? '?' : fmt(i * x[4])) + '</td>'; }
     return '<div style="text-align:center"><table style="margin:0 auto;border-collapse:collapse;text-align:center"><tr><th style="padding:4px 8px;font-size:.85em">' + x[6] + '</th>' + r1 + '</tr><tr><th style="padding:4px 8px;font-size:.85em">' + x[7] + '</th>' + r2 + '</tr></table></div>'; };
   var I = {
