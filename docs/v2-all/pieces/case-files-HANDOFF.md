@@ -49,3 +49,7 @@
 - **NEXT (exact):** CASE-MOVE is with GDIR (claimed 18:40). When it comes back: fix its notes, then ask review CASE-SOUND-NEW (the lantern bell steps and the witnesses). Then 4 Graphics waits on GAME-E4-3 (look in the Art Inbox and issue #1489 each hour).
 - **2026-12-17 15:45 UTC: CASE-MOVE PASSED (GDIR).** Its note done: Reb Tzvi's fourth-note line is now "Four notes! One more case note finishes the street." (no clash with the big-clue countdown). case.js 13 OK, 0 FAIL. Review asked: CASE-SOUND-NEW (lantern bell steps, the witnesses).
 - **NEXT (exact):** CASE-SOUND-NEW's notes when it comes back; then Graphics with GAME-E4-3 when it arrives (Art Inbox, issue #1489): story scenes into `PIC`/`PAY` (opening scene 1 = game-e4-story-open), house fronts and shop signs on the street, the stall, the press, the pinned note; witnesses for c3-c5 if the order brings cut-outs (it brings scenes: order cut-outs of the townsmen, councilman and printer in the next kit if needed).
+
+### 2026-12-17 16:20 UTC (3G2): tried and dropped a library backdrop
+- While CASE-SOUND-NEW waits and GAME-E4-3 is not in the Art Inbox (checked 16:10), tried `bakery-bread-shelves` as the Market Street payoff backdrop. Dropped: the photo is a close-up, so the baker and the boys looked like they stood on a bread shelf (scale wrong). `gutenberg-printing-press` (Print Shop) is an object on white, not a scene: also not used. Graphics stays on GAME-E4-3.
+- Reviewed MATH-L4-B meanwhile (Pass, 0 wrong). No other review open that I did not build (YARD-GDIR-5 is Yard: I built Yard K levels).
