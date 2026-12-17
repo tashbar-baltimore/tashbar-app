@@ -673,3 +673,29 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
 - Build the word fixed in PR #1492 (one tile per beat piece; no impossible decoys).
 - Screens checked (CHECK.md round 2); Fix it now for one beat fixed in PR #1493.
 - NEXT: check each new piece other seats publish (FRONT's gate/world/course when it reaches main; LIB, CHUMASH, PRACTICE pull requests) the day it lands; meanwhile take the next open seat (LIB).
+
+## SHIP seat (one branch, green, the preview, the pull request), session_01RanvkkoBziCQdz4zX1Q893, 2026-12-17
+What it is for: one course, Alef to chumash, reaching the children: one branch that passes every test, the HoS's look, then one pull request.
+- Done 05:10: merged `origin/main` into `claude/kriyah-system` (CHECK round 1 #1491, chumash step 4 #1502, Which picture? #1500).
+  Conflicts in app.js: kept the one system (ranks = lands passed, rooms read the course); main's "Prince needs cword/pasuk" waits for
+  SPINE's Chumash land (5b). `claude/lucid-gates-yf8of1` had nothing new (fully inside the branch).
+- Done: the 4 failing screen tests follow the real screens now, same checks: play-catch and play-pegnek go courtyard -> Garden ->
+  plaque (`KK.garden(p, g)` in tests/kk.js), play-library goes courtyard Library door -> "Read a page", play-fixpeg opens Extra practice
+  from the grown-up page (`KK.adult`). Found and fixed (PRACTICE's screen, phone CSS only): Fix it now with a rule line pushed the gold
+  button below a 390x844 screen (site.css, `@media (max-width:520px)`); looked at the picture after.
+- GitHub already plays every `kriah-site/tests/play-*.js` on a pull request that changes kriah-site (test.yml, PRACTICE #1503), and
+  tests/run.js runs spine.test, check-items, check-library and sim-system (sweep). Nothing to add.
+- **The HoS preview** (artifact on SHIP's account): https://claude.ai/artifact/Y9WmvWQaSRvQmMbADpwpRa (slug fc3b990a-f6e5-4ee3-853c-f3c2fbd4ea4d,
+  version 1797485394-8fe0). Looked at in the real viewer: loads, pictures in, no errors. The note for the HoS (what changed, 5 things to
+  try, what waits): https://claude.ai/artifact/HXeTw1yuzUPHogNiEEh4u5 (slug 85d99eb0-2931-4911-8f83-8cda4eb45c28), copy in `docs/kriah/HOS-PREVIEW-NOTE.html`.
+  **How to update the preview (5 minutes):**
+  1. `git pull`; `node kriah-site/tools/site-art.js` (copies art into public/, never committed)
+  2. `node kriah-site/tools/preview-files.js <scratchpad>/preview > <scratchpad>/files.json` (a device-only copy + the files list)
+  3. artifacts `get_artifact` on the slug above for the live version; `publish_files` with slug, base_version, mode "replace", files = that JSON.
+     A session on another account cannot republish SHIP's artifact: make a new one the same way and write its link here.
+  4. Update the note's "Still waiting" (edit_version on the note) and write the new version here.
+- Checks run here, all pass: every play-*.js (except play-cloud), spine.test, check-items, check-library, `SIM_SWEEP=1` sim-system.
+- **NEXT (SHIP):** wait for the HoS's look (HOS QUESTION below); meanwhile merge origin/main every few hours and after each seat's big
+  step, re-run the checks, update the preview. When he says yes: open the one PR `claude/kriyah-system` -> main (pictures, what was
+  checked, "For the rebbe to check" from the rebbe list in PROMPT section 4 and every seat's notes), then play the live site.
+- HOS QUESTION: please open the preview and the note (links above) and say "yes" or what to change; the PR waits only on that.
