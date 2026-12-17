@@ -35,6 +35,8 @@ courtyard, lesson 1, fix it, garden, grown-up card). Preview the HoS looked at: 
 Lessons: LESSONS seat's table (`docs/kriah/LESSONS-LOOK.md`); items: the independent reads by REVIEW/CHECK of `ITEMS-SPELLED.md`.
 
 ## Tests passed
+- `kriah-site/tests/play-cloud.js` on the Firebase emulators (not on GitHub; how to run it: HANDOFF SHIP): all 29 pass. It found that a
+  signed-in boy's record was never saved (Firestore refuses a list inside a list); fixed in store.js, guarded by `check-pack.js` in tests/run.js.
 - `tests/run.js` (spine.test, check-items, check-library, heart.test, check-onedoor, check-voice, sim-system with the sweep) and every `kriah-site/tests/play-*.js`
   (GitHub plays them on this PR).
 

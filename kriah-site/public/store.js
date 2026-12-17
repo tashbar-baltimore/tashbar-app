@@ -18,10 +18,18 @@ function pack(S){
   const out = Object.assign({}, S, {items:{}});
   Object.keys(S.items||{}).forEach(id=>{ const s=S.items[id];
     out.items[id] = Object.assign({}, s, {h:(s.h||[]).slice(-HKEEP).map(h=>[h.ok?1:0,h.ms|0,h.code||'',h.day,h.mode||''].join(',')).join(';')}); });
-  return JSON.parse(JSON.stringify(out));   // drops "undefined", which the server refuses
+  return flat(JSON.parse(JSON.stringify(out)));   // drops "undefined", which the server refuses
 }
+/* the server refuses a list inside a list anywhere (THE ONE SYSTEM keeps each skill's tries as [[ok,..],..] in S.sys.r): such a list is
+   saved as {_j:"<json>"} and comes back as the list (SHIP 2026-12-17: without this every signed-in save failed and his record was lost) */
+function flat(o){ if(Array.isArray(o)) return o.some(Array.isArray) ? {_j: JSON.stringify(o)} : o.map(flat);
+  if(o && typeof o === 'object'){ const r = {}; for(const k in o) r[k] = flat(o[k]); return r; } return o; }
+function deep(o){ if(Array.isArray(o)) return o.map(deep);
+  if(o && typeof o === 'object'){ const ks = Object.keys(o); if(ks.length === 1 && ks[0] === '_j' && typeof o._j === 'string'){ try { return JSON.parse(o._j); } catch(e){ return []; } }
+    const r = {}; for(const k of ks) r[k] = deep(o[k]); return r; } return o; }
 function unpack(P){
   if(!P) return {};
+  P = deep(P);
   const S = Object.assign({}, P, {items:{}});
   Object.keys(P.items||{}).forEach(id=>{ const s=P.items[id];
     S.items[id] = Object.assign({}, s, {h:typeof s.h==='string' ? (s.h?s.h.split(';'):[]).map(x=>{ const [ok,ms,code,day,mode]=x.split(',');

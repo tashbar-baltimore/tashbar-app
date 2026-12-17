@@ -804,6 +804,13 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkhang .kkheb,.kkplaque .kkheb{display:block;font-family:"Frank Ruhl Libre","Noto Serif Hebrew","Times New Roman",serif;font-size:1.6em;line-height:1.15;font-weight:700;letter-spacing:.12em;color:#2a1a00}
 .kkgold .kkhang .kkheb + b{font-size:.6em}
 .kkplaque .kkheb + span{font-size:.8em}
+/* Trace it (the Warm-up Garden): the memory picture beside the letter he traces */
+.traceq .trrow2{display:flex;align-items:center;justify-content:center;gap:14px;background:#fffdf6;border-radius:24px;padding:10px;max-width:760px;margin:0 auto}
+.traceq .trrow2 .pegpic{flex:0 0 auto;width:min(26vw,170px);height:min(26vw,170px);display:block}.traceq .trrow2 .pegpic svg{width:100%;height:100%;display:block}
+.traceq .trbox{flex:1 1 auto;min-width:0;max-width:420px}.traceq .tracesvg{height:min(46vh,360px)}
+.traceq .bhint{text-align:center;min-height:1.4em;color:#1b2a4a;background:rgba(255,255,255,.9);border-radius:12px;padding:8px 14px;width:fit-content;max-width:100%;margin:0 auto;font-weight:600}
+@media (max-width:560px){.traceq .trrow2{flex-direction:column;gap:6px}.traceq .trrow2 .pegpic{width:96px;height:96px}.traceq .tracesvg{height:min(40vh,300px)}}
+.trdone{font-size:clamp(48px,10vw,84px);text-align:center;margin:6px 0 12px}
 /* HEART: his shelf in the Treasury (WORLD-PLAN 4.5): 5 places on a wooden shelf; the next empty place glows softly */
 .myshelf{display:flex;gap:8px;justify-content:center;align-items:flex-end;direction:rtl;margin:4px 0 16px;padding:8px 8px 10px;border-bottom:10px solid #8a5a2b;border-radius:6px;background:linear-gradient(#fff8e6,#f6e3bb);box-shadow:0 6px 10px rgba(60,30,0,.25)}
 .myshelf .shelfw,.myshelf .shelfslot{flex:1 1 0;max-width:120px;min-width:0;min-height:72px;border-radius:12px}

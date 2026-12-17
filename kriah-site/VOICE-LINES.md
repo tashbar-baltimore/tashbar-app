@@ -27,6 +27,11 @@ Record the words exactly. A line written with `{...}` is recorded in parts (the 
 | garden | Warm up your eyes and ears! These games are just for you. |
 | court-first | Your first lesson is ready. Today you start reading! |
 | not-yet | Not yet! Your lessons open it. |
+| game-best | A new best! Well done! |
+| game-3 | Three stars! Well done! |
+| game-end | Well done! Play again? |
+| race-show-1 | Read it out loud! |
+| race-show-2 | Fast, before the clock! |
 | room-palace | Your palace! Each new rank opens a new room. |
 | room-locked | Not yet! A new rank opens it. |
 | room-treasury | Your treasure! Every letter you learn shines here. |
