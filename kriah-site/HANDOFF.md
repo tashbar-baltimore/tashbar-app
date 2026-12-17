@@ -583,6 +583,11 @@ REVIEW also (quest.js `fix`, one expression): for a row of separate words the gr
 "awggawawvgawv"" (the whole row glued into one blob); LESSONS fixed it at the same time (one word at a time); theirs kept. Seen at L54, 390 wide.
 REVIEW of c40be60 (the four rule lines): true, checked on real words. One clause narrowed: "A dot in a Vav is a Shuruk" is not
 true for a Vav with its own nekudah (צִוָּה "tziv-vaw", ph:3), so: "A dot in a Vav with no nekudah is a Shuruk (וּ)".
+**FOR SPINE (REVIEW): ONE-LADDER.md has no row yet for** (a) the library shelf opening books by brain.js steps (home: LIB's
+move to course lessons, PROMPT seat 9), (b) the live chumash steps cword/pasuk (home: the Chumash land, 5b; ITEMS' lists are
+ready in course-items.js CHUMASH), (c) tracing (teachPeg in Extra practice; it also opens from the memory-picture shelf, app.js
+~849, so that is its home), (d) "Read a page" (app.js ~829). Please add them before the Extra practice door goes.
+Also read and found right: pegs.js keyword for every letter (32) and nekudah; brain.js KATAN, PHRASE, LINES.
 
 ## PROOF (THE ONE SYSTEM, PROMPT B10), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
 - `tests/sim-system.js` (in tests/run.js, ~6 s): made-up boys walk all 62 lessons the way the app plays them. Its checks do not
