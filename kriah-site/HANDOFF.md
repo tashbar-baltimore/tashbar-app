@@ -589,6 +589,21 @@ ready in course-items.js CHUMASH), (c) tracing (teachPeg in Extra practice; it a
 ~849, so that is its home), (d) "Read a page" (app.js ~829). Please add them before the Extra practice door goes.
 Also read and found right: pegs.js keyword for every letter (32) and nekudah; brain.js KATAN, PHRASE, LINES.
 
+**SPINE step (b), THE CHUMASH HALL (built by the ITEMS seat, session_01RanvknUyS4hM674v2J7bYD, 2026-12-17; SPINE quiet since 04:23 UTC):**
+- course.js: LANDS[9] "The Chumash Hall" (picture: the Siddur Palace's until FRONT has one: **FOR FRONT** a castle/hall picture
+  `kk-chumash-open/closed`, then change `pic`); SEQ `ch:0` Bereishis (1:1-2), `ch:1` Day one (1:3-5), `ch:2` Day two (1:6-8),
+  `ch:3` Day three (1:9-10, 1:13), `check:chumash`; `PESUKIM` (same text as brain.js PASUK); skills `PS:<pasuk>` (skillsOf,
+  skillName "Bereishis 1:n", stepOf `pasuk`); `lesson()` builds them from ITEMS' `CHUMASH` lists (course-items.js now does
+  `Object.assign(ITEMS, CHUMASH)`); `ch:0` meets two rule cards (`CHUMASH_MEET`: the maqaf; a ב כ פ ת with no dot at the start
+  reads soft); quest.js `plan()` shows a phrase lesson's meet cards.
+- system.js: placement's last section "Chumash pesukim" (the first pasuk of each chumash lesson). app.js: `RANK_LAND` Prince = land 9.
+- Tests: check-items (67 lessons; each chumash lesson reads its pesukim whole as course.js has them), spine.test and sim-system
+  (done = the last lesson, not check:siddur), play-system (ranks: land 9), play-lessons 62-66 at 1366 and 390 (looked at: the
+  maqaf card, pasuk 1:1 at 390; every card fits; 3 stars; 0 page errors), play-lessons' meet rule allows chumash lessons 1-3.
+- docs/kriah/ONE-LADDER.md: the chumash steps' row (their home is the Chumash Hall).
+- Next for this land: BANK items per `PS:` skill are not needed (each pasuk is read in its lessons; warm-ups use those lines);
+  more pesukim only from a printed chumash (CHUMASH seat), added to brain.js PASUK, course.js PESUKIM and course-items CHUMASH.
+
 ## PROOF (THE ONE SYSTEM, PROMPT B10), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
 - `tests/sim-system.js` (in tests/run.js, ~6 s): made-up boys walk all 62 lessons the way the app plays them. Its checks do not
   use the system's own skill map: each item is read letter by letter (`tools/item-check.js` + `course.need()`).

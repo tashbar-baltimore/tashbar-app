@@ -70,7 +70,8 @@ const LANDS = [   // HoS 2026-12-17: "Why doesn't it start with Aleph Beis the f
   {id:'tower3',  name:'The Tower Top',         pic:'kk-tower',    line:'Cholam and the two Oo sounds.'},
   {id:'bridge',  name:'The Bridge of Beats',   pic:'kk-bridge',   line:'Sheva: the beats join into long words.'},
   {id:'secrets', name:'The Hall of Secrets',   pic:'kk-secrets',  line:'Every door here hides a reading secret.'},
-  {id:'siddur',  name:'The Siddur Palace',     pic:'kk-siddur',   line:'Now you read real tefillah, smooth and proud.'}
+  {id:'siddur',  name:'The Siddur Palace',     pic:'kk-siddur',   line:'Now you read real tefillah, smooth and proud.'},
+  {id:'chumash', name:'The Chumash Hall',      pic:'kk-siddur',   line:'The Torah itself: Bereishis, day by day.'}   // PROMPT 5b: the top of the ladder (its own picture waits on FRONT; the Siddur Palace's until then)
 ];
 // the listening games (clap the beats, the first sound, push the sounds together) live in the Warm-up Garden, not on the road
 const EARLAND = {id:'garden', name:'The Listening Garden', pic:'kk-garden', line:'Train your ears. No page here!'};
@@ -151,9 +152,15 @@ const SEQ = [
   {u:8, phrase:1, t:'Modeh Ani, part 2', hook:'Now the end of Modeh Ani.'},
   {u:8, phrase:2, t:'Mah Tovu',      hook:'What we say when we walk into shul.'},
   {u:8, phrase:3, t:'Torah Tziva',   hook:'The first pasuk a child learns.'},
-  {u:8, check:true, t:'The Siddur Palace', hook:'Read like a real Yid in shul!'}
+  {u:8, check:true, t:'The Siddur Palace', hook:'Read like a real Yid in shul!'},
+  // 9 The Chumash Hall: Bereishis, as the live chumash step has it (1:1-10 and 1:13; more only from a printed chumash). Lists: ITEMS' CHUMASH
+  {u:9, chumash:0, ps:[1,2],     t:'Bereishis',          hook:'The first words of the Torah!'},
+  {u:9, chumash:1, ps:[3,4,5],   t:'Day one: light',     hook:'Let there be light!'},
+  {u:9, chumash:2, ps:[6,7,8],   t:'Day two: the sky',   hook:'Water above, water below.'},
+  {u:9, chumash:3, ps:[9,10,13], t:'Day three: dry land', hook:'The water gathers. Dry land!'},
+  {u:9, check:true, t:'The Chumash Hall', hook:'Read Bereishis like a talmid!'}
 ].map((s,i)=>Object.assign({i, id:keyOf(s)}, s, s.n?{t:s.t||titleOf(s.n)}:{}));
-function keyOf(s){ return s.n ? 'n:'+s.n.join('+') : s.ear ? 'ear:'+s.ear : s.phrase!=null ? 'ph:'+s.phrase : 'check:'+LANDS[s.u].id; }
+function keyOf(s){ return s.n ? 'n:'+s.n.join('+') : s.ear ? 'ear:'+s.ear : s.phrase!=null ? 'ph:'+s.phrase : s.chumash!=null ? 'ch:'+s.chumash : 'check:'+LANDS[s.u].id; }
 function titleOf(n){ const k=n[n.length-1]; if(NEK[k]) return 'Meet '+NEK[k][1]; if(RULES[k]) return RULES[k].name; if(k==='cholamvav') return 'Vov with a dot on top'; if(k==='kaf-sheva') return 'Chaf at the end with a Sheva';
   const ns=n.map(x=>NEK[x]?NEK[x][1]:NAME[x]); return 'Meet '+(ns.length>1 ? ns.slice(0,-1).join(', ')+' and '+ns[ns.length-1] : NAME[k]); }
 
@@ -196,6 +203,29 @@ const MORE = [   // the second half of each line, for the check and the next tim
  {show:'מִשְׁכְּנֹתֶיךָ יִשְׂרָאֵל', say:'mish-k\'no-se-chaw yis-raw-ayl', mean:'your homes, Yisrael'},
  {show:'מוֹרָשָׁה קְהִלַּת יַעֲקֹב', say:'mo-raw-shaw k\'hil-las ya-a-kov', mean:'an inheritance for Yaakov\'s people'}
 ];
+/* the chumash: Bereishis as printed (pausal forms kept; never the Name: אֱלֹקִים). Each pasuk is its own skill, PS:<pasuk>.
+   Same text as brain.js PASUK (CHECK's mark-by-mark list); tests/check-items.js holds ITEMS' lists to it. */
+const PESUKIM = [
+ {n:1, show:'בְּרֵאשִׁית בָּרָא אֱלֹקִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ', say:'b\'ray-shees baw-raw e-lo-keem ays hash-shaw-ma-yim v\'ays haw-aw-retz'},
+ {n:2, show:'וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹקִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם', say:'v\'haw-aw-retz haw-y\'saw so-hoo vaw-vo-hoo v\'cho-shech al-p\'nay s\'hom v\'roo-ach e-lo-keem m\'ra-che-fes al-p\'nay ham-maw-yim'},
+ {n:3, show:'וַיֹּאמֶר אֱלֹקִים יְהִי אוֹר וַיְהִי־אוֹר', say:'vai-yo-mer e-lo-keem y\'hee or vai-hee-or'},
+ {n:4, show:'וַיַּרְא אֱלֹקִים אֶת־הָאוֹר כִּי־טוֹב וַיַּבְדֵּל אֱלֹקִים בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ', say:'vai-yar e-lo-keem es-haw-or kee-tov vai-yav-dayl e-lo-keem bayn haw-or oo-vayn ha-cho-shech'},
+ {n:5, show:'וַיִּקְרָא אֱלֹקִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד', say:'vai-yik-raw e-lo-keem law-or yom v\'la-cho-shech kaw-raw law-y\'law vai-hee-e-rev vai-hee-vo-ker yom e-chawd'},
+ {n:6, show:'וַיֹּאמֶר אֱלֹקִים יְהִי רָקִיעַ בְּתוֹךְ הַמָּיִם וִיהִי מַבְדִּיל בֵּין מַיִם לָמָיִם', say:'vai-yo-mer e-lo-keem y\'hee raw-kee-a b\'soch ham-maw-yim vee-hee mav-deel bayn ma-yim law-maw-yim'},
+ {n:7, show:'וַיַּעַשׂ אֱלֹקִים אֶת־הָרָקִיעַ וַיַּבְדֵּל בֵּין הַמַּיִם אֲשֶׁר מִתַּחַת לָרָקִיעַ וּבֵין הַמַּיִם אֲשֶׁר מֵעַל לָרָקִיעַ וַיְהִי־כֵן', say:'vai-ya-as e-lo-keem es-haw-raw-kee-a vai-yav-dayl bayn ham-ma-yim a-sher mit-ta-chas law-raw-kee-a oo-vayn ham-ma-yim a-sher may-al law-raw-kee-a vai-hee-chayn'},
+ {n:8, show:'וַיִּקְרָא אֱלֹקִים לָרָקִיעַ שָׁמָיִם וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שֵׁנִי', say:'vai-yik-raw e-lo-keem law-raw-kee-a shaw-maw-yim vai-hee-e-rev vai-hee-vo-ker yom shay-nee'},
+ {n:9, show:'וַיֹּאמֶר אֱלֹקִים יִקָּווּ הַמַּיִם מִתַּחַת הַשָּׁמַיִם אֶל־מָקוֹם אֶחָד וְתֵרָאֶה הַיַּבָּשָׁה וַיְהִי־כֵן', say:'vai-yo-mer e-lo-keem yik-kaw-voo ham-ma-yim mit-ta-chas hash-shaw-ma-yim el-maw-kom e-chawd v\'say-raw-eh hai-yab-baw-shaw vai-hee-chayn'},
+ {n:10, show:'וַיִּקְרָא אֱלֹקִים לַיַּבָּשָׁה אֶרֶץ וּלְמִקְוֵה הַמַּיִם קָרָא יַמִּים וַיַּרְא אֱלֹקִים כִּי־טוֹב', say:'vai-yik-raw e-lo-keem lai-yab-baw-shaw e-retz oo-l\'mik-vay ham-ma-yim kaw-raw yam-meem vai-yar e-lo-keem kee-tov'},
+ {n:13, show:'וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שְׁלִישִׁי', say:'vai-hee-e-rev vai-hee-vo-ker yom sh\'lee-shee'}
+].map(p=>Object.assign(p, {mean:'Bereishis 1:'+p.n}));
+/* the first chumash lesson meets two things a printed chumash has (rule cards; the line under each is for the grown-up). Both true on
+   every page: a maqaf joins words (עַל־פְּנֵי, וַיְהִי־אוֹר, כִּי־טוֹב), and a word may start with ב כ פ ת with no dot (תֹהוּ, בֹקֶר, תְהוֹם). */
+const CHUMASH_MEET = [
+ {kind:'rule', t:'maqaf', glyph:'עַל־פְּנֵי', name:'Joined words', hint:'One breath', line:'A little line joins them.',
+  rule:'A little line (־) joins two words. Read them together, in one breath: עַל־פְּנֵי says "al-p\'nay".', how:'Point to the little line. He reads both words in one breath, 3 times.', twins:[]},
+ {kind:'rule', t:'nodot', glyph:'תֹהוּ', name:'No dot: soft', hint:'Look for the dot', line:'No dot? Say it soft.',
+  rule:'In the Chumash a word can start with ב כ פ ת with no dot. No dot: read it soft. תֹהוּ says "so-hoo", בֹקֶר says "vo-ker".', how:'Point to the first letter. Ask: dot or no dot? He reads it soft, 3 times.', twins:[]}
+];
 const EAR = {   // the Listening Garden: the grown-up says it, he answers (no page)
   clap: [['Shabbos','2'],['Moshe','2'],['Yerushalayim','5'],['Tatty','2'],['challah','2'],['Moshiach','3'],['sefer','2'],['tefillin','3'],['dag','1'],['Chanukah','3']].map(([w,n])=>({ear:`Say "${w}". He claps each beat.`, say:n+' claps', kid:'👏'})),
   first:[['matzah','m'],['Shabbos','sh'],['lulav','l'],['bracha','b'],['dag','d'],['rain','r'],['nose','n'],['tent','t'],['gate','g'],['king','k']].map(([w,s])=>({ear:`Say "${w}". Ask: what is the first sound?`, say:s, kid:'👂'})),
@@ -233,7 +263,8 @@ function skillsOf(show, kind, answer){ const out = new Set(), w0 = nfc(show||'')
   if(kind==='pick'){ const x = sid(nfc(answer||'')); if(x) out.add(x); return out; }   // "Which one is Beis?": only the letter he was asked for
   const one = clusters(w0); if(kind==='name' || (one.length===1 && !vowelOf(one[0].m) && !/\s/.test(w0) && !(one[0].b==='ו' && /[\u05B9\u05BC]/.test(one[0].m)))){ const x=sid(lid(one[0])); if(x) out.add(x); return out; }   // a letter by its name
   need(w0).forEach(t=>{ const x=sid(t); if(x) out.add(x); });
-  PHRASES.forEach((p,k)=>{ if(nfc(p.show)===w0 || nfc(MORE[k].show)===w0) out.add('PH:'+k); });   // a siddur line (either half) is its own skill
+  PHRASES.forEach((p,k)=>{ if(nfc(p.show)===w0 || nfc(MORE[k].show)===w0) out.add('PH:'+k); });
+  PESUKIM.forEach(p=>{ if(nfc(p.show)===w0) out.add('PS:'+p.n); });   // a pasuk, read whole, is its own skill   // a siddur line (either half) is its own skill
   for(const w of w0.split(/\s+/)){ const cs = clusters(w);
     const vv = c => c && c.b==='ו' && !/[\u05B0-\u05B8\u05BB]/.test(c.m) && /[\u05B9\u05BC]/.test(c.m);   // a Vov that is a nekudah (וֹ וּ), not a letter
     cs.forEach((c,i)=>{ const v = vowelOf(c.m), nx = cs[i+1];
@@ -243,13 +274,13 @@ function skillsOf(show, kind, answer){ const out = new Set(), w0 = nfc(show||'')
   return out; }
 const TEACH = {};   // skill id -> the lesson that teaches it
 const teachOf = id => { if(TEACH[id]!=null) return TEACH[id]; if(id.startsWith('B:')){ let m=0; need(id.slice(2)).forEach(t=>{ const x=TEACH[sid(t)]; if(x!=null && x>m) m=x; }); return TEACH[id]=m; } return -1; };
-function buildMap(){ SEQ.forEach((s,i)=>{ s.teaches = (s.n||[]).map(sid).filter(Boolean).concat(s.phrase!=null?['PH:'+s.phrase]:[]); s.teaches.forEach(id=>{ if(TEACH[id]==null) TEACH[id]=i; }); s.beats = []; });
+function buildMap(){ SEQ.forEach((s,i)=>{ s.teaches = (s.n||[]).map(sid).filter(Boolean).concat(s.phrase!=null?['PH:'+s.phrase]:[], (s.ps||[]).map(n=>'PS:'+n)); s.teaches.forEach(id=>{ if(TEACH[id]==null) TEACH[id]=i; }); s.beats = []; });
   LETTERS.forEach(c=>VOWELS.concat(['cholamvav']).forEach(v=>{ if('ךםןףץ'.includes(c) && !(c==='ך' && v==='kometz')) return; if(c==='ו' && ['cholam','kubutz','shuruk','cholamvav'].includes(v)) return;   /* PROMPT 5c (ITEMS for SPINE): no beat a printed page never has: an end letter with a nekudah (only ךָ, as in לְפָנֶיךָ), a Vav with Cholam/Kubutz as a letter, ווֹ ווּ */ const b = beatOf(c, v), id='B:'+nfc(b.show), i=teachOf(id); if(SEQ[i] && !SEQ[i].beats.includes(id)) SEQ[i].beats.push(id); })); }
 const skillName = id => { const [k,x] = [id.slice(0,id.indexOf(':')), id.slice(id.indexOf(':')+1)];
-  return k==='L' ? NAME[x]||x : k==='N' ? (x==='cholamvav'?'Vov with a dot on top':NEK[x]?NEK[x][1]:x) : k==='RU' ? (RULES[x]?RULES[x].name:x==='kaf-sheva'?'Chaf at the end with a Sheva':x) : k==='PH' ? (PHRASES[+x]?PHRASES[+x].show:'') : k==='B' ? (()=>{ const cs=clusters(x), l=lid(cs[0]), vv=cs[1] ? (cs[1].m.includes('\u05BC')?'shuruk':'cholamvav') : vowelOf(cs[0].m); return (NAME[l]||l)+' with '+(vv==='cholamvav'?'Cholam':NEK[vv]?NEK[vv][1]:vv); })() : x; };
+  return k==='L' ? NAME[x]||x : k==='N' ? (x==='cholamvav'?'Vov with a dot on top':NEK[x]?NEK[x][1]:x) : k==='RU' ? (RULES[x]?RULES[x].name:x==='kaf-sheva'?'Chaf at the end with a Sheva':x) : k==='PH' ? (PHRASES[+x]?PHRASES[+x].show:'') : k==='PS' ? 'Bereishis 1:'+x : k==='B' ? (()=>{ const cs=clusters(x), l=lid(cs[0]), vv=cs[1] ? (cs[1].m.includes('\u05BC')?'shuruk':'cholamvav') : vowelOf(cs[0].m); return (NAME[l]||l)+' with '+(vv==='cholamvav'?'Cholam':NEK[vv]?NEK[vv][1]:vv); })() : x; };
 /* the step of the old checkup ladder (brain.js) a skill belongs to: brain.js steps are a view of this one map */
 const stepOf = id => { const [k,x] = [id.slice(0,id.indexOf(':')), id.slice(id.indexOf(':')+1)];
-  return k==='L' ? 'let' : k==='N' ? (x==='cholamvav'||x==='shuruk' ? 'vav' : 'nek') : k==='B' ? 'beat' : k==='PH' ? 'phrase' : x==='kaf-sheva' ? 'long' : x; };
+  return k==='L' ? 'let' : k==='N' ? (x==='cholamvav'||x==='shuruk' ? 'vav' : 'nek') : k==='B' ? 'beat' : k==='PH' ? 'phrase' : k==='PS' ? 'pasuk' : x==='kaf-sheva' ? 'long' : x; };
 
 /* ---------- the memory picture, look-alikes and the "meet" card ---------- */
 const TWINS = [['בּ','כּ','Beis has a corner. Kaf is round.'],['ב','כ','Veis has a corner. Chaf is round.'],['ד','ר','Daled has a corner. Reish is round.'],['ה','ח','Hei has a window open. Ches is closed.'],
@@ -286,6 +317,10 @@ function lesson(i, S, day){
     out.ido=[p]; out.wedo=p.parts.map(partOf); out.youdo=uniq([p].concat(shuffle(P.concat(M), R).slice(0,4), [m, p]));
     out.words = WORDS.filter(w=>p.show.includes(w.show)||m.show.includes(w.show)).slice(0,4);
     out.check=uniq([p, m].concat(shuffle(P.concat(M).filter(w=>w.say), R).slice(0,3))); const FXp = fixed(s.id); if(FXp) useFixed(out, FXp, s, C, R); return out; }
+  if(s.chumash!=null){ out.kind='phrase';   // a chumash lesson: its pesukim, read whole and in parts, from ITEMS' fixed lists (CHUMASH)
+    const ls = s.ps.map(n=>PESUKIM.find(p=>p.n===n)); out.ido=[ls[0]]; out.wedo=[]; out.youdo=ls.slice(); out.check=ls.slice(); out.words=[];
+    if(s.chumash===0) out.meet = CHUMASH_MEET.slice();   // the two page rules a chumash shows and the course has not taught yet
+    const FXh = fixed(s.id); if(FXh) useFixed(out, FXh, s, C, R); return out; }
   if(s.check){ out.kind='check'; const unitWords = shuffle(WORDS.filter(w=>can(w.show,K) && !can(w.show, knownBefore(firstOfUnit(s.u)))), R),
       older = shuffle(WORDS.filter(w=>can(w.show,K)), R), pool = [];
     out.ido=[]; out.wedo=[]; out.youdo=uniq(unitWords.slice(0,6).concat(pool.slice(0,8-Math.min(6,unitWords.length)), older.slice(0,2))).slice(0,10);
@@ -327,7 +362,7 @@ function repairLesson(id, S, day){ const Y = SY(), t = teachOf(id), s = SEQ[t]; 
   const twin = LOOK[tok] ? [sid(LOOK[tok])] : TWINS.filter(x=>x[0]===tok||x[1]===tok).map(x=>sid(x[0]===tok?x[1]:x[0])), pool = Y.poolFor(id, t+1);
   const twinPool = twin.filter(Boolean).flatMap(x => teachOf(x)>=0 && teachOf(x)<=t ? Y.poolFor(x, t+1).slice(0,2) : []);
   const xs = shuffle(pool, R), out = {i:t, id:'rep:'+id, t:'Fix it: '+skillName(id), hook:'This one slipped. Let us make it strong again!', land:LANDS[s.u], u:s.u, kind:'lesson', repair:id, again:false, review:[]};
-  out.meet = id.startsWith('B:') || id.startsWith('PH:') ? [] : [meet(tok, knownBefore(t))];
+  out.meet = id.startsWith('B:') || id.startsWith('PH:') || id.startsWith('PS:') ? [] : [meet(tok, knownBefore(t))];
   out.ido = xs.slice(0,2).map(x=>Object.assign({parts:String(x.say||'').split('-')}, x)); out.wedo = xs.slice(2,4);
   out.youdo = uniq(xs.slice(4,9).concat(twinPool)); out.words = []; out.check = uniq(shuffle(pool, rng('repc|'+id+'|'+day)).filter(x=>!out.youdo.includes(x))).slice(0,4);
   if(out.check.length<4) out.check = uniq(out.check.concat(shuffle(pool, R))).slice(0,4);
@@ -388,6 +423,6 @@ const at = S => S ? Math.min(cs(S).at, SEQ.length-1) : 0;
 const progress = S => { const a = S ? cs(S).at : 0; return {at:a, of:SEQ.length, land:LANDS[(SEQ[Math.min(a,SEQ.length-1)]||{}).u||0], pct:Math.round(100*a/SEQ.length)}; };
 
 buildMap();
-const API = {next, begin, skillsOf, teachOf, sid, skillName, stepOf, nfc, SEQ, LANDS, EARS, EARLAND, WORDS, wordPic, PHRASES, MORE, EAR, RULES, NAME, V, NEK, need, can, knownBefore, knownAfter, lesson, mark, finish, at, progress, meet, sayOf, clusters};
+const API = {next, begin, skillsOf, teachOf, sid, skillName, stepOf, nfc, SEQ, LANDS, EARS, EARLAND, WORDS, wordPic, PHRASES, MORE, PESUKIM, EAR, RULES, NAME, V, NEK, need, can, knownBefore, knownAfter, lesson, mark, finish, at, progress, meet, sayOf, clusters};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahCourse = API;
 })(typeof self !== 'undefined' ? self : this);

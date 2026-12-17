@@ -63,7 +63,7 @@ function day(B, d, opts){ const plan = C.next(B.S), L = C.lesson(plan, B.S, d); 
   if(!rep && s.n && !opts?.quiet) s.n.forEach(t => ok((L.check||[]).some(it => tokensOf(it).has(t) || (it.kind==='pick' && it.answer===t)), `${L.id}: the check never reads the new ${t}`, 'checked|'+L.id+t));
   const res = C.finish(B.S, plan, score, total, d); if(res.repair) B.repairs.push({d, id:rid, pass:res.pass});
   B.log.push(`${d}:${L.id}:${score}/${total}:${res.pass?'P':'-'}`); B.days.push(D); return res; }
-const done = B => !!(B.S.course && B.S.course.done && B.S.course.done['check:siddur']!=null);
+const done = B => !!(B.S.course && B.S.course.done && B.S.course.done[C.SEQ[C.SEQ.length-1].id]!=null);
 const run = (B, max, opts) => { for(let d=1; d<=max && !done(B); d++) day(B, d, opts); return B; };
 
 /* 1-3, 7: a boy who never errs, twice */
