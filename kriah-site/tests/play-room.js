@@ -4,6 +4,7 @@
 // every card rests on the reading stand (its bottom on the stand's top); the grown-up's strip lies on the very bottom edge and never over
 // the card; one gold button at most; the way out and the chest are floating icons; a tap on a light names it; at the end the skill that turned SOLID during the lesson
 // lights one more light, the end card says so, and the light is remembered (S.rooms.lit); 0 page errors. Prints the frame times in the room (median and worst) for the look, never fails on them.
+// A boy who finished the whole course sees the last room in GLORY; on a phone every painted room with a secret place glides to it.
 //   node kriah-site/tests/play-room.js        (OUT=/folder saves a picture of each size)
 const {chromium}=require('playwright'),KK=require('./kk.js'),path=require('path'),http=require('http'),fs=require('fs');
 let bad=0; const ok=(c,m)=>{ console.log((c?'ok   ':'FAIL ')+m); if(!c) bad++; };
@@ -78,6 +79,17 @@ const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.starts
   await p.waitForFunction(()=>window.__kkr && window.__kkr.L.length>0,null,{timeout:30000}).catch(()=>{});
   const g=await p.evaluate(()=>window.__kkr?{key:window.__kkr.key, n:window.__kkr.L.length, on:window.__kkr.L.filter(l=>l.on).length}:null);
   ok(g && g.key==='chumash' && g.n>0 && g.on===g.n, `every lesson done (${last}): the last room (${g&&g.key}) in GLORY, every light on (${g&&g.on} of ${g&&g.n})`);
+  await p.close(); }
+ { // a phone sees only the picture's middle: when the secret place is shown, the room glides to it (room.js look, rooms.json `secret`), then back
+  const p=await b.newPage({viewport:{width:390,height:844}}); p.on('pageerror',e=>errs.push('secret: '+e.message));
+  await p.goto('http://localhost:'+srv.address().port+'/'); await p.waitForTimeout(500);
+  const r=await p.evaluate(async()=>{ const J=await (await fetch('rooms.json')).json(); const M=await import('./room.js'); const keys=Object.keys(J).filter(k=>J[k].secret!=null); const out=[];
+   for(const k of keys){ const f=document.createElement('div'); f.className='kkfront inroom'; f.style.cssText='position:fixed;inset:0'; document.body.appendChild(f);
+    const R=M.paintedRoom({land:k, lights:Array(12).fill(true), art:'art/', secret:true}); if(!(await R.ready)){ out.push({k, none:true}); f.remove(); continue; } f.appendChild(R.layer);
+    const moved=R.look(2200), x=J[k].secret, pane=R.layer.querySelector('.kkrp'); await new Promise(z=>setTimeout(z,1600)); const m=new DOMMatrix(getComputedStyle(pane).transform).m41, pr=pane.getBoundingClientRect();
+    const cx=pr.left+x/100*pr.width; await new Promise(z=>setTimeout(z,2400)); out.push({k, moved, cx:Math.round(cx), back:new DOMMatrix(getComputedStyle(pane).transform).m41===0, tx:Math.round(m)}); R.stop(); f.remove(); }
+   return out; });
+  for(const x of r) ok(!x.none && x.moved && x.cx>60 && x.cx<330 && x.back, `390: the ${x.k} secret place glides into view (its middle at ${x.cx} of 390), then back`);
   await p.close(); }
  ok(!errs.length, 'no page errors '+errs.slice(0,3).join(' | '));
  await b.close(); srv.close(); console.log(bad?`${bad} FAILED`:'the room plays'); process.exit(bad?1:0); })();
