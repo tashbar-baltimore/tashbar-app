@@ -231,7 +231,7 @@ async function paint(key, lit, ART, secret){   // secret: a land he finished (HE
   const N = lit.length, all = N > 0 && lit.every(Boolean);
   const need = ['wait-1','wait-2','light-off','light-on'], want = ['glory-1','glory-2','stand-1','stand-2'].concat(secret ? ['secret-1','secret-2'] : []);
   const got = await Promise.all(need.concat(want).map(load)); if(got.slice(0, need.length).some(i => !i)) return null;
-  const [w1, w2, off, onI, G1, G2, s1, s2, x1, x2] = got, sec = !!(x1 && x2), g1 = sec ? x1 : G1, g2 = sec ? x2 : G2, PW = 2048, PH = 1152, size = J.size || 8;
+  const [w1, w2, off, onI, G1, G2, s1, s2, x1, x2] = got, sec = !!(x1 && x2), g1 = sec ? x1 : G1, g2 = sec ? x2 : G2, PW = 2048, PH = 1152, size = (innerWidth < innerHeight && J.phoneSize) || J.size || 8;   // phoneSize: a phone's lights may be smaller (a garland in the little it sees)
   const pane = (a, b, cls) => { const d = document.createElement('div'); d.className = 'kkrp ' + (cls||''); [a, b].forEach((im, k) => { const i = im.cloneNode(); i.alt = ''; i.className = 'kkrh' + (k ? ' r' : ''); d.appendChild(i); }); return d; };
   const layer = document.createElement('div'); layer.className = 'kkroompic'; layer.setAttribute('aria-hidden', 'true');
   const wait = pane(w1, w2, 'wait'), glory = g1 && g2 ? pane(g1, g2, 'glory' + (sec ? ' secret' : '')) : null; layer.appendChild(wait); if(glory) layer.appendChild(glory);

@@ -53,6 +53,13 @@ for(const vp of (process.env.VP==='390'?[{width:390,height:844}]:[{width:1366,he
  if(slip) ok(ls.length && base(ls[0])===slip, tag+': his slipping letter '+slip+' comes first ('+ls.join(' ')+')');
  ok(new Set(ls.map(x=>x.normalize('NFC'))).size===ls.length, tag+': no letter twice in a round');
  await p.click('.reward [data-go=home]',{force:true}); await p.waitForTimeout(1200);
+ if(slip){   // the other Garden games read the same record: a word with his slipping letter leads Build the word, the letter leads Which picture?
+  const r=await p.evaluate(sl=>{ const W=window.__kriah.buildWords(), P=window.__kriah.pegRound(), has=w=>w.replace(/[\u05B0-\u05C7]/g,'').includes(sl);
+    const Cp=window.__kriah.catchPair(0).pair, tw=KriahBrain.twinsOf(sl).length;
+    return {cp:Cp, tw, b:W.map(w=>w.show), lead:W.length&&has(W[0].show), any:W.some(w=>has(w.show)), p:P.qs.slice(0,1).map(i=>i.parts[0]||i.show)}; }, slip);
+  if(r.any) ok(r.lead, tag+': Build the word starts with a word with his slipping '+slip+' ('+r.b.slice(0,4).join(' ')+')');
+  if(r.tw) ok(r.cp.map(base).includes(slip), tag+': Catch the letter uses his slipping '+slip+' and its look-alike ('+r.cp.join(' / ')+')');
+  ok(r.p.length && base(r.p[0])===slip, tag+': Which picture? asks his slipping '+slip+' first ('+r.p.join(' ')+')'); }
  const after=await snap(); ok(after===before, tag+': Trace it changed nothing in his one record, his place or his rank'+(after===before?'':' ('+before.slice(0,300)+' -> '+after.slice(0,300)+')'));
  await p.close(); }
 ok(!errs.length,'no page errors '+[...new Set(errs)].slice(0,3).join(' | ')); await b.close(); srv.close(); if(bad){ console.log('FAIL'); process.exit(1);} console.log('ok   Trace it plays and never counts');})();

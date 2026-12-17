@@ -77,7 +77,10 @@ const NAMES=/\b(Alef|Beis|Veis|Gimmel|Daled|Hei|Vov|Zayin|Ches|Tes|Yud|Kaf|Chaf|
       await p.goto(url); await p.waitForSelector('[data-boy], .kkdoor',{timeout:20000}); if(await p.$('[data-boy]')) await p.click('[data-boy]',{force:true}); await KK.passGate(p); await p.waitForTimeout(2500);
       await p.evaluate(()=>{ __given.length=0; __machine.length=0; }); await p.click(W>1000?`.kkdoor[data-door=${d}]`:`.kkdock [data-door=${d}]`,{force:true});
       const got=await p.waitForFunction(w=>__given.some(t=>t.startsWith(w)) && __machine.some(t=>t.startsWith(w)), want, {timeout:10000}).then(()=>true,()=>false);
-      ok(got, `${W}: walking into ${d} the General says "${want} ..." aloud`); }
+      ok(got, `${W}: walking into ${d} the General says "${want} ..." aloud`);
+      if(d==='treasury'){ await p.waitForTimeout(400); const vis=await p.$eval('#kkear',e=>!e.hidden && e.getBoundingClientRect().width>40).catch(()=>false); await p.evaluate(()=>{ __given.length=0; });
+        if(vis) await p.click('#kkear'); const again=await p.waitForFunction(w=>__given.some(t=>t.startsWith(w)), want, {timeout:3000}).then(()=>true,()=>false);
+        ok(vis && again, `${W}: a screen with no General has the ear, and a tap says the line again`); } }
     // the one-minute race, his first time: the hand shows him first and the clock waits; the end is spoken (WORLD-PLAN 8.4, 8.5)
     if(W>1000){ await p.evaluate(()=>{ const K=__kriah.K, d=Math.floor(Date.now()/864e5)-1; K.BANK.filter(i=>i.step!=='ear').slice(0,12).forEach(i=>{ K.record(i.id,true,null,900,d-2); K.record(i.id,true,null,900,d); }); K.S.races=[];
         __given.length=0; const g=document.createElement('button'); g.dataset.go='race'; document.getElementById('app').appendChild(g); g.click(); });
@@ -86,6 +89,8 @@ const NAMES=/\b(Alef|Beis|Veis|Gimmel|Daled|Hei|Vov|Zayin|Ches|Tes|Yud|Kaf|Chaf|
       ok(shown && t0==='60' && t1==='60', `${W}: the race opens with the hand showing what to do, and the clock waits (${t0}/${t1})`);
       await p.waitForFunction(()=>!document.querySelector('.kkhand'),null,{timeout:15000}).catch(()=>{}); await p.waitForTimeout(2500);
       ok(+(await p.$eval('.timer',e=>e.textContent).catch(()=>'60'))<60, `${W}: then the clock runs`);
+      await p.evaluate(()=>{ __given.length=0; }); await p.click('#kkear').catch(()=>{});
+      ok(await p.waitForFunction(()=>__given.some(t=>t==='Read it out loud! Fast, before the clock!'),null,{timeout:3000}).then(()=>true,()=>false), `${W}: the ear says the hand's whole instruction again`);
       const said=await p.waitForFunction(()=>__given.some(t=>/Well done|A new best/.test(t)),null,{timeout:75000}).then(()=>true,()=>false);
       ok(said, `${W}: the race's end is spoken`); }
     await p.close(); }
