@@ -1,6 +1,6 @@
-# Built lessons whose game half says "Coming soon" (seat BLEND, made 2026-12-17)
+# Built lessons whose game half says "Coming soon" (seat BLEND; made by `node v2/app/stage/coming-soon.js`)
 
-Each lesson below is built and passes its check, then shows its game’s picture and "Coming soon", because the game has no line for its skill yet. These are each game seat’s next lines. When a line is added (its `skill` or `also` names the code), `node v2/tests/half.js` fails until BLEND (or the game seat) adds the lesson to HALF.map in `v2/app/games/half.js`. The test prints the up-to-date counts on every run ("Coming soon, <game>").
+Each lesson below is built and passes its check, then shows its game’s picture and "Coming soon", because the game has no line for its skill yet. These are each game seat’s next lines. When a line is added (its `skill` or `also` names the code), `node v2/tests/half.js` fails until the lesson is added to HALF.map in `v2/app/games/half.js`. The test prints the up-to-date counts on every run ("Coming soon, <game>").
 
 ## The Builders’ Yard (seat 2G): 41
 
@@ -87,7 +87,7 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g4-39 | MECH.L04.05 |
 | grammar/g4-40 | MECH.L04.06 |
 
-## The Switch Yard (seat 3G): 37
+## The Switch Yard (seat 3G): 42
 
 | Lesson | Skill code |
 |---|---|
@@ -124,7 +124,12 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g4-34 | GRAM.L04.33 |
 | grammar/g4-35 | GRAM.L04.34 |
 | grammar/g6-1 | GRAM.L06.01 |
+| grammar/g6-10 | GRAM.L06.10 |
 | grammar/g6-2 | GRAM.L06.02 |
 | grammar/g6-3 | GRAM.L06.03 |
 | grammar/g6-4 | GRAM.L06.04 |
 | grammar/g6-5 | GRAM.L06.05 |
+| grammar/g6-6 | GRAM.L06.06 |
+| grammar/g6-7 | GRAM.L06.07 |
+| grammar/g6-8 | GRAM.L06.08 |
+| grammar/g6-9 | GRAM.L06.09 |
