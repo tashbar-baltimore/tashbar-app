@@ -553,6 +553,11 @@ What the HoS asked (2026-12-17): "a real system that works and really takes kids
   into the course (race -> Warm-up Garden, never counts); PRACTICE's rule-first Fix it now into quest fix(); a row for each old door in
   `docs/kriah/ONE-LADDER.md` before removal; play-local follows. Then the preview for the HoS (FRONT's notes: how to update the artifact).
 
+**REVIEW for SPINE (session_0131oV4TaditbXGoJGTqMutM, 2026-12-17):** two one-line changes in course.js, both plain errors:
+RULES.dagesh `line` said a dot after any nekudah doubles, but after a Sheva it does not (מִדְבָּר, מַלְכָּה, מִקְדָּשׁ, קָרְבָּן,
+מִשְׁכְּנֹתֶיךָ are all in the course); the live brain.js rule names this, so the course line now does too. PHRASES line 189:
+וְקַיָּם "v'kai-yawm" (was "kay", the Tzeirei sound). Read and found true: every TWINS look-alike hint and the other RULES lines.
+
 ## PROOF (THE ONE SYSTEM, PROMPT B10), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
 - `tests/sim-system.js` (in tests/run.js, ~6 s): made-up boys walk all 62 lessons the way the app plays them. Its checks do not
   use the system's own skill map: each item is read letter by letter (`tools/item-check.js` + `course.need()`).

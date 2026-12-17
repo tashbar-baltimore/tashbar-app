@@ -20,7 +20,7 @@ const RULES = {   // the reading rules, in a boy's words (what the General says)
   sheva2:   {name:'The quiet Sheva', hint:'Sheva stops the beat', line:'A Sheva in the middle, after a short sound, closes the beat: מִצְוָה says "mitz-vaw".', ex:'מִצְוָה'},
   chataf:   {name:'Chataf', hint:'A quick short sound', line:'Two dots next to a nekudah: say that nekudah, very quick. אֲנִי says "a-nee".', ex:'אֲנִי'},
   endpasach:{name:'Pasach at the end', hint:'Ah before the end', line:'A Pasach under the last Ches or Ayin is said first: רוּחַ says "roo-ach".', ex:'רוּחַ'},
-  dagesh:   {name:'The dot that works twice', hint:'The dot works twice', line:'A dot right after a nekudah closes one beat and starts the next: אִמָּא says "im-maw".', ex:'אִמָּא'},
+  dagesh:   {name:'The dot that works twice', hint:'The dot works twice', line:'A dot right after a nekudah closes one beat and starts the next: אִמָּא says "im-maw". After a Sheva it does not: מִדְבָּר says "mid-bawr".', ex:'אִמָּא'},
   katan:    {name:'Kometz Katan', hint:'Short Kometz says o', line:'In some words the Kometz is short and says "o": כָּל says "kol".', ex:'כָּל'}
 };
 const KATAN = new Set(['כָּל','חָכְמָה']);
