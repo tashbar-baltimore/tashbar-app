@@ -52,5 +52,10 @@ K.BANK.filter(i=>i.step==='sheva').slice(0,4).forEach(i=>right(i.id)); sh = Lib.
 assert.ok(sh.find(x=>x.b.id==='garden').open && sh.find(x=>x.b.id==='garden').lines.length===7, 'Sheva at the start opens "In the garden" without its Vav line');
 assert.ok(!sh.find(x=>x.b.id==='brachos').open && !sh.find(x=>x.b.id==='morning').open, 'siddur books wait');
 assert.strictEqual(Lib.nextBook(sh).b.id, 'short');
+assert.ok(!sh.find(x=>x.b.id==='many').open, '"Many things" waits for the helper Yud');
+['long','sheva2','vav','yud'].forEach(st=>K.BANK.filter(i=>i.step===st).slice(0,4).forEach(i=>right(i.id))); sh = Lib.shelf(K);
+assert.ok(sh.find(x=>x.b.id==='many').open && !sh.find(x=>x.b.id==='friends').open, 'the helper Yud opens "Many things"; "Good friends" waits for Chataf');
+['quiet','chataf'].forEach(st=>K.BANK.filter(i=>i.step===st).slice(0,4).forEach(i=>right(i.id))); sh = Lib.shelf(K);
+assert.ok(sh.find(x=>x.b.id==='friends').open, 'Chataf opens "Good friends"');
 console.log(fails ? `library: ${fails} problem(s)` : `library: OK (${Lib.BOOKS.length} books, ${words} words, every sound spelled back)`);
 process.exit(fails ? 1 : 0);
