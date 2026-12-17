@@ -663,6 +663,14 @@ something not taught by its rule's lesson. Please give it a second eye (PROMPT 5
   sound: אָב awv, מָה maw, לָהּ lawh (mapik), מִי mee, לְפָנֶיךָ l'faw-ne-chaw, שְׁמַע sh'ma, מִצְוָה mitz-vaw, הַלְלוּ ha-l'loo, אֲנִי a-nee, רוּחַ roo-ach,
   אִמָּא im-maw, מִדְבָּר mid-bawr, וּ, צִוָּה tziv-vaw, כָּל kol: all right; each rule line true as written; each glyph uses only what its lesson taught
   (לְפָנֶיךָ is only in the grown-up line, under "Later").
+**REVIEW by session_01NmKrTgQDwGVRhWnVwT98x6 (2026-12-17 19:55 UTC), FOR SPINE / CHECK (fixed, noted here because report.js, lesson.js and app.js grown-up parts are SPINE's):**
+played play-local as a new parent and rebbe at 390 and 1366 and looked at every grown-up screen. Found and fixed (4612981):
+(1) the report said "Rank: King's Guest. 0 of 25 steps done. Now working on: Hearing sounds (no page)" right above "12 of 67 lessons done. Now: Meet Kaf": two ladders, and the first one false (listening never counts). Now only the rank, then the course.
+(2) the gap map's "Each step" panel listed the 25 old brain.js steps, all "not tried yet" after 12 lessons: removed (the course card above it shows every land). The Letters/Nekudos tiles stay.
+(3) the rebbe's class page said "Step: <old step> · 0 practices": now "Today: <lesson> · N lessons done" (the summary carries `at` and `lessons`; older summaries show the old words).
+(4) **the rebbe's 5-minute group lesson (lesson.js) printed beats with nekudos not yet taught** (a Veis/Beis group at Meet Kaf read בֶ בֵּ בוּ בֻּ, only Kometz taught). Now every card can be read with KriahCourse.knownBefore(the earliest lesson in the group), filled from the checked course lists (course-items.js ITEMS + BANK); a twin card has the letter anywhere and never its look-alike too. `tests/check-grouplesson.js` (in tests/run.js) checks every lesson x every gap kind (26,245 cards). I read the cards shown at Meet Kaf letter by letter: אָב בָּוָז גָּהָב בָּא גָּבָב בָּיָג וָגָב בָּדָז גָּבָד בָּדָ דָּבָח בָּגָא: right.
+Not changed: the rebbe's plain-text summary ("Send to his rebbe") still lists the old steps he tried (only tried ones, numbers true) — FOR SPINE: say the course there instead when you next touch it.
+
 ## PROOF (THE ONE SYSTEM, PROMPT B10), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
 - `tests/sim-system.js` (in tests/run.js, ~6 s): made-up boys walk all 62 lessons the way the app plays them. Its checks do not
   use the system's own skill map: each item is read letter by letter (`tools/item-check.js` + `course.need()`).
