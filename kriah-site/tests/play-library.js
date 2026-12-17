@@ -15,8 +15,10 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  await p.waitForFunction(()=>window.__kriah&&window.__kriah.K);
  await p.evaluate(()=>{ const K=window.__kriah.K, d0=Math.floor(Date.now()/864e5)-9;
    const right=id=>{ for(let k=0;k<3;k++) K.record(id,true,null,600,d0+k*3,'today'); };
+   K.S.course={at:0, v:2}; window.KriahSystem.placeApply(K.S, 49, 1);   /* the one system: placed after the quiet Sheva (letters, nekudos, closed words, a Sheva at the start) */
    K.BANK.filter(i=>['let','nek'].includes(i.step)).forEach(i=>right(i.id));
    ['closed','sheva'].forEach(s=>K.BANK.filter(i=>i.step===s).slice(0,5).forEach(i=>right(i.id)));
+   K.S.books={kometz1:{reads:1,best:3,day:d0,slips:[]}, kometz2:{reads:1,best:3,day:d0,slips:[]}};   /* at lesson 49 he has read the two Kometz books (HEART) with 3 stars: "Short words" is next */
    });
  // the way in: his name at the gate, the courtyard's Library door, then "Read a page (with a grown-up)"
  await KK.passGate(p); await p.waitForTimeout(2500); await p.click(vp.width>1000?'.kkdoor[data-door=library]':'.kkdock [data-door=library]',{force:true});
@@ -24,7 +26,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  await p.waitForSelector('.library .shelf');
  ok(await p.$$eval('button.gold',x=>x.length)===1, vp.width+': one gold button on the shelf');
  ok((await p.textContent('button.gold')).includes('Short words'), vp.width+': the gold button opens "Short words"');
- ok(await p.$$eval('.book.open',x=>x.length)===7 && await p.$$eval('.book.locked',x=>x.length)===8, vp.width+': 7 books open, 8 wait');
+ ok(await p.$$eval('.book.open',x=>x.length)===9 && await p.$$eval('.book.locked',x=>x.length)===8, vp.width+': 9 books open (the two Kometz books read), 8 wait');
  await p.screenshot({path:out+'/library-shelf-'+vp.width+'.png',fullPage:true});
  await p.click('.book.locked',{force:true}); ok(!!await p.$('.library .shelf'), vp.width+': a locked book does not open');
  await p.click('button.gold'); await p.waitForSelector('.readbook');

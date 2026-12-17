@@ -72,7 +72,7 @@ export function createRoom(THREE, canvas, opts){
   const ceil = plane(RW*2, FZ-BZ, basic({color:new THREE.Color(K.trim).multiplyScalar(.55)})); ceil.rotation.x=Math.PI/2; ceil.position.set(0,H,(FZ+BZ)/2); scene.add(ceil);
   for(let z=BZ+1; z<FZ; z+=2.2){ const b=box(RW*2, .26, .34, basic({color:new THREE.Color(K.trim).multiplyScalar(.8)})); b.position.set(0,H-.13,z); scene.add(b); }
   // the back wall with its window: an arch 3.6 wide, sill at 1.25, top at 4.65
-  const WW=3.4, WS=1.05, WC=3.2;
+  const tall = innerWidth < innerHeight, WW = tall ? 1.85 : 3.4, WS=1.05, WC=3.2;   // a phone sees less of the back wall: a narrower window, his lights beside it
   { const s = new THREE.Shape(); s.moveTo(-RW,0); s.lineTo(RW,0); s.lineTo(RW,H); s.lineTo(-RW,H); s.lineTo(-RW,0);
     const hole = new THREE.Path(); hole.moveTo(-WW,WS); hole.lineTo(WW,WS); hole.lineTo(WW,WC); hole.absellipse(0,WC,WW,1.5,0,Math.PI,false); hole.lineTo(-WW,WS); s.holes.push(hole);
     const g = new THREE.ShapeGeometry(s, 24), uv=g.attributes.uv, p=g.attributes.position; for(let i=0;i<uv.count;i++) uv.setXY(i, p.getX(i)/4, p.getY(i)/3.2);
@@ -134,18 +134,17 @@ export function createRoom(THREE, canvas, opts){
         x.fillStyle='#6a4020'; x.fillRect(0, r*h/3+h/3-8, w, 8); } });
     [-1,1].forEach(s => { const sh=plane(5.2, 2.6, basic({map:spT})); sh.rotation.y=-s*Math.PI/2; sh.position.set(s*(RW-.03), 2.3, -2.6); scene.add(sh); }); }
   if(K.feature==='plants' || K.feature==='water'){ for(let n=0;n<6;n++){ const s=n%2?1:-1, z=-5+n*.9; const leaf=new THREE.Sprite(glowM(K.feature==='water'?0x6ab0ff:0x5fbf6a, .25)); leaf.position.set(s*(RW-.8), .6+rnd()*.8, z); leaf.scale.set(1.6,1.6,1); scene.add(leaf); } }
-  if(K.feature==='alcoves' || K.feature==='arches'){ [-1,1].forEach(s => [-4.2,-1.4].forEach(z => { const a=plane(1.4, 2.4, basic({color:K.feature==='arches'?0xbfd8ff:new THREE.Color(K.trim).multiplyScalar(.5)})); a.rotation.y=-s*Math.PI/2; a.position.set(s*(RW-.02), 2.1, z); scene.add(a); })); }
   if(K.feature==='table'){ const t=box(3.2, .1, 1, basic({color:0x6a4020})); t.position.set(0,.8,-4.2); scene.add(t); }
 
   /* ---- his lights: one per skill of the land, round the walls (stars: in the sky through the window) ---- */
   const lit = (opts.lights||[]).slice(), N = lit.length, L = [];
   const spots = (() => { const out = [];
     if(K.light==='star'){ for(let i=0;i<N;i++){ const a=(i+.5)/N; out.push({p:[(a-.5)*2*WW*1.05, WC+.25+Math.sin(i*2.1)*.55+(i%2)*.35, BZ-.6], sky:true}); } return out; }
-    // a path along the left wall, the back wall (beside the window) and the right wall
-    const seg = [[[-RW+.25, 2.6, 1.6],[-RW+.25, 2.6, BZ+.6]], [[-RW+.5, 2.6, BZ+.25],[-WW-.4, 2.6, BZ+.25]], [[WW+.4, 2.6, BZ+.25],[RW-.5, 2.6, BZ+.25]], [[RW-.25, 2.6, BZ+.6],[RW-.25, 2.6, 1.6]]];
-    const len = seg.map(([a,b]) => Math.hypot(b[0]-a[0], b[2]-a[2])), tot = len.reduce((a,b)=>a+b,0);
-    for(let i=0;i<N;i++){ let d=(i+.5)/N*tot, k=0; while(k<3 && d>len[k]){ d-=len[k]; k++; } const [a,b]=seg[k], f=Math.min(1,d/len[k]);
-      out.push({p:[a[0]+(b[0]-a[0])*f, 2.45+((i%2)?.35:0), a[2]+(b[2]-a[2])*f], wall:k}); }
+    // first on the back wall, in a column each side of the window (seen on every screen), from low to high, left and right in turn;
+    // then along the side walls toward him
+    const cx = WW + (tall ? .5 : 1.15), rows = [1.75, 2.55, 3.35, 4.15];
+    for(let i=0;i<N && i<8;i++) out.push({p:[(i%2 ? 1 : -1)*cx, rows[Math.floor(i/2)], BZ+.25], wall:1});
+    const side = N-8; for(let i=0;i<side;i++){ const s=(i%2 ? 1 : -1), k=Math.floor(i/2), n=Math.ceil(side/2); out.push({p:[s*(RW-.25), 2.6+(k%2)*.4, BZ+1.2+(k+.5)/n*3.6], wall:s<0?0:3}); }
     return out; })();
   const gold = basic({color:0xa8843a});
   const JEWEL = [0xff4a5a, 0x3ad07a, 0x4a8aff, 0xffc93a, 0xc05aff, 0x3ad0d0];
@@ -178,9 +177,9 @@ export function createRoom(THREE, canvas, opts){
   tint();
 
   /* ---- the camera: a 7-year-old's eyes, straight on, still; only a slow breath and a little look toward the pointer ---- */
-  const EYE=1.18; let CZ=3.7;   // on a phone (tall screen) he stands further back, so the walls and his lights show beside the stand
+  const EYE=1.18; let CZ=3.7, aimY=2.2;   // on a phone (tall screen) he stands further back, so the walls and his lights show beside the stand
   const ptr={x:0,y:0,tx:0,ty:0}; const move=e=>{ ptr.tx=(e.clientX/innerWidth-.5)*2; ptr.ty=(e.clientY/innerHeight-.5)*2; }; addEventListener('pointermove', move);
-  function size(){ const w=innerWidth, h=innerHeight; R3.setSize(w,h,false); cam.aspect=w/h; CZ = cam.aspect<1 ? 6.2 : 3.7; cam.fov = cam.aspect<1 ? 70 : Math.min(62, Math.max(46, 2*Math.atan(Math.tan(30*Math.PI/180)/cam.aspect*1.6)*180/Math.PI)); cam.updateProjectionMatrix(); }
+  function size(){ const w=innerWidth, h=innerHeight; R3.setSize(w,h,false); cam.aspect=w/h; CZ = cam.aspect<1 ? 6.2 : 3.7; aimY = cam.aspect<1 ? 1.2 : 2.2;   /* a phone looks a little lower: the stand sits higher, room for the guide and the grown-up's strip below */ cam.fov = cam.aspect<1 ? 70 : Math.min(62, Math.max(46, 2*Math.atan(Math.tan(30*Math.PI/180)/cam.aspect*1.6)*180/Math.PI)); cam.updateProjectionMatrix(); }
   size(); addEventListener('resize', size);
   const look = new THREE.Vector3(), v = new THREE.Vector3();
   let on=true, raf=0, last=performance.now(), t0=last;
@@ -188,7 +187,7 @@ export function createRoom(THREE, canvas, opts){
     ptr.x+=(ptr.tx-ptr.x)*Math.min(1,dt*2); ptr.y+=(ptr.ty-ptr.y)*Math.min(1,dt*2);
     const intro = Math.min(1, (t-t0)/1800), e = 1-Math.pow(1-intro, 3);   // the first moment: a soft settle toward the stand
     cam.position.set(Math.sin(t/6000)*.05 + ptr.x*.08, EYE + Math.sin(t/3200)*.012, CZ + (1-e)*1.1);
-    look.set(ptr.x*.35, 2.2 - ptr.y*.12, BZ); cam.lookAt(look);
+    look.set(ptr.x*.35, aimY - ptr.y*.12, BZ); cam.lookAt(look);
     if(hearthL) hearthL.intensity = 8 + 2.5*Math.sin(t/97) + 1.5*Math.sin(t/41);
     flick.forEach((f,n) => { const k = .85 + .15*Math.sin(t/(90+n*37)) + .08*Math.sin(t/53+n); f.material.opacity = Math.min(1, .75*k); f.scale.y = (n?.6:1.2)*k; });
     for(const l of L){ if(l.burst>0){ l.burst = Math.max(0, l.burst-dt/1.4); const k = 1-l.burst; setOn(l, true, Math.min(1, k*1.4)); l.halo.scale.setScalar((l.kind==='star'?.7:1.1)*(1 + 1.6*Math.sin(Math.min(1,k)*Math.PI))); if(!l.burst) l.halo.scale.setScalar(l.kind==='star'?.7:1.1); }
@@ -201,10 +200,47 @@ export function createRoom(THREE, canvas, opts){
   // light one more (it was dark; he made the skill SOLID): it flares up, the room grows a little warmer
   function light(i){ const l = L[i]; if(!l || l.on) return false; l.on = true; l.burst = 1; tint(); return true; }
   function at(i){ const l = L[i]; if(!l) return null; l.g.getWorldPosition(v); v.project(cam); return [(v.x+1)/2*innerWidth, (1-v.y)/2*innerHeight]; }
-  if(opts.debug) window.__kkr = {L, cam, K, key};
-  return {canvas: cv, room: key,
-    ready: Promise.race([Promise.all(waits), new Promise(r=>setTimeout(r,6000))]),
+  if(opts.debug) window.__kkr = {L, cam, K, key, at:i=>at(i)};
+  const api = {canvas: cv, room: key, layer: null, lip: null, painted: false,
     stand, light, at, lights: () => L.map(l=>l.on), step(){},
-    stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); kit.cleanup(scene); made.forEach(t=>t.dispose()); }
-  };
+    stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); kit.cleanup(scene); made.forEach(t=>t.dispose()); if(api.unpaint) api.unpaint(); } };
+  // THE PAINTED ROOM (order KRIAH-ROOMS-1, seat ROOMS-ART): when its pictures and rooms.json are in, they replace the stand-in;
+  // the 3D stand-in stops drawing. Until then (or if a picture fails), the stand-in stays.
+  const pp = paint(key, lit, ART).then(P => { if(!P || !on) return; on = false; cancelAnimationFrame(raf); Object.assign(api, P, {painted: true}); if(opts.debug) window.__kkr = {L: P.L, key, painted: true}; });
+  api.ready = Promise.race([Promise.all(waits.concat([pp])), new Promise(r=>setTimeout(r,6000))]);
+  return api;
+}
+
+/* ---- the painted room: the WAITING picture (or GLORY when every light is on) as two sharp halves, his lights as sprites on the spots
+   measured from the order's -spots picture (rooms.json, % of the 2048x1152 picture), the stand lip picture in front of the card.
+   The picture covers the screen (a phone sees its middle); the card rests on the stand box rooms.json gives. ---- */
+let RJ = null; const roomsJson = () => RJ || (RJ = fetch('rooms.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
+async function paint(key, lit, ART){
+  const J = (await roomsJson())[key]; if(!J || !J.spots || !J.spots.length) return null;
+  const src = n => ART + 'kk-room-' + key + '-' + n + '.webp';
+  const load = n => new Promise(r => { const i = new Image(); i.decoding = 'async'; i.onload = () => r(i); i.onerror = () => r(null); i.src = src(n); });
+  const N = lit.length, all = N > 0 && lit.every(Boolean);
+  const need = ['wait-1','wait-2','light-off','light-on'], want = ['glory-1','glory-2','stand-1','stand-2'];
+  const got = await Promise.all(need.concat(want).map(load)); if(got.slice(0, need.length).some(i => !i)) return null;
+  const [w1, w2, off, onI, g1, g2, s1, s2] = got, PW = 2048, PH = 1152, size = J.size || 8;
+  const pane = (a, b, cls) => { const d = document.createElement('div'); d.className = 'kkrp ' + (cls||''); [a, b].forEach((im, k) => { const i = im.cloneNode(); i.alt = ''; i.className = 'kkrh' + (k ? ' r' : ''); d.appendChild(i); }); return d; };
+  const layer = document.createElement('div'); layer.className = 'kkroompic'; layer.setAttribute('aria-hidden', 'true');
+  const wait = pane(w1, w2, 'wait'), glory = g1 && g2 ? pane(g1, g2, 'glory') : null; layer.appendChild(wait); if(glory) layer.appendChild(glory);
+  // his lights: a land's skills spread over the room's spots (12 in every room), the same spot for the same skill every visit
+  const S = J.spots.length, L = lit.map((v, i) => { const sp = J.spots[Math.min(S-1, Math.floor((i + .5) * S / N))], d = document.createElement('div'); d.className = 'kkrl' + (v ? ' on' : '');
+    d.style.cssText = `left:${sp[0]}%;top:${sp[1]}%;width:${size}%;--d:${(i*.37)%2}s`; const a = off.cloneNode(), b = onI.cloneNode(); a.alt = b.alt = ''; a.className = 'off'; b.className = 'lit'; d.append(a, b); wait.appendChild(d); return {d, on: !!v}; });
+  const lip = s1 && s2 ? (() => { const d = document.createElement('div'); d.className = 'kkroomlip'; d.setAttribute('aria-hidden', 'true'); d.appendChild(pane(s1, s2, 'stand')); return d; })() : null;
+  let box = {s: 1, ox: 0, oy: 0};
+  const glorious = () => { if(glory) glory.classList.toggle('in', L.length > 0 && L.every(l => l.on)); };
+  function place(){ const W = innerWidth, H = innerHeight, sc = Math.max(W/PW, H/PH); box = {s: sc, ox: (W - PW*sc)/2, oy: (H - PH*sc)/2};
+    layer.querySelectorAll('.kkrp').forEach(p => { p.style.cssText = `left:${box.ox}px;top:${box.oy}px;width:${PW*sc}px;height:${PH*sc}px`; });
+    if(lip) lip.querySelectorAll('.kkrp').forEach(p => { p.style.cssText = `left:${box.ox}px;top:${box.oy}px;width:${PW*sc}px;height:${PH*sc}px`; }); }
+  place(); addEventListener('resize', place); glorious();
+  const pt = (x, y) => [box.ox + x/100*PW*box.s, box.oy + y/100*PH*box.s];
+  return {layer, lip, L,
+    stand(){ const b = J.stand || [38, 62, 24, 6], a = pt(b[0], b[1]), c = pt(b[0] + b[2], b[1]); return {left: a[0], right: c[0], top: a[1], floor: pt(0, b[1] + b[3])[1]}; },
+    light(i){ const l = L[i]; if(!l || l.on) return false; l.on = true; l.d.classList.add('on', 'flare'); setTimeout(glorious, 1400); return true; },
+    at(i){ const l = L[i]; if(!l) return null; const r = l.d.getBoundingClientRect(); return [r.left + r.width/2, r.top + r.height/2]; },
+    lights: () => L.map(l => l.on),
+    unpaint(){ removeEventListener('resize', place); } };
 }

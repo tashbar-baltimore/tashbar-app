@@ -70,6 +70,21 @@ function analyze(w){
 
 /* ---------- the books: [Hebrew line, sound of each word (one per word, spaces between), what it means] ---------- */
 const BOOKS = [
+ /* HEART (reading that matters, as soon as he can): the course reads with Kometz from lesson 1, so two books of real Kometz words
+    open long before the others (which need Pasach, lesson 35, and Tzeirei, 41). Every word, sound and meaning is from the
+    checked lists (course.js WORDS, ITEMS' real items); none written new here. */
+ {id:'kometz1', name:'First words', cover:'אָב', lines:[
+  ['אָב דָּג יָד','awv dawg yawd','a father, a fish, a hand'],
+  ['וָו זָז זָהָב','vawv zawz zaw-hawv','a hook, moves, gold'],
+  ['אָדָם יָם חָכָם','aw-dawm yawm chaw-chawm','a person, the sea, wise']]},
+ {id:'kometz2', name:'Kometz words', cover:'הָר', lines:[
+  ['חָלָב לָבָן מָן','chaw-lawv law-vawn mawn','milk, white, the mon in the midbar'],
+  ['עָף קָם דָּן','awf kawm dawn','flies, got up, Dan (a shevet)'],
+  ['הָר נָהָר רָם','hawr naw-hawr rawm','a mountain, a river, high'],
+  ['בָּרָד מָר הָדָר','baw-rawd mawr haw-dawr','hail, bitter, beauty'],
+  ['שָׁם שָׁר רָן','shawm shawr rawn','there, he sings, sings with joy'],
+  ['בָּשָׂר מָשָׁל דָּר','baw-sawr maw-shawl dawr','meat, a mashal, lives'],
+  ['חָתָן שָׁפָן תָּם','chaw-sawn shaw-fawn tawm','a chosson, a rock badger, whole and simple']]},
  {id:'short', name:'Short words', cover:'דָּג', lines:[
   ['גַּן דָּג יָד','gan dawg yawd','garden, fish, hand'],
   ['נֵר עֵץ כַּף','nayr aytz kaf','candle, tree, spoon'],
@@ -218,8 +233,11 @@ function known(K){
   const steps=new Set(B.filter(i=>good(i.id)).map(i=>i.step)); if(L.size&&N.size) steps.add('two');
   return {L,N,steps}; }
 const canRead = (line,k) => line.letters.every(x=>k.L.has(x)) && line.neks.every(x=>k.N.has(x)) && line.needs.every(s=>k.steps.has(s));
-function shelf(K){ const k=known(K), S=K.S.books||{};
-  return BOOKS.map(b=>{ const ok=b.L.filter(l=>canRead(l,k)); return {b, lines:ok, open: ok.length>=Math.min(MIN_LINES,b.L.length) && ok.length*3>=b.L.length*2, done:S[b.id]||null}; }); }
+/* THE ONE SYSTEM (PROOF L1, the move PROMPT seat 9 asks of LIB): a boy in the course opens books by what the course taught
+   before today (KriahCourse.knownAfter), never by the old record. No course loaded (Node checks, old copies): the old way. */
+function courseKnown(K){ const C=root.KriahCourse; return C && C.knownAfter && K.S && K.S.course ? C.knownAfter(Math.max(0, C.at(K.S)-1)) : null; }
+function shelf(K){ const G=courseKnown(K), k=G?null:known(K), S=K.S.books||{}, reads=G ? l=>l.words.every(w=>root.KriahCourse.can(w,G)) : l=>canRead(l,k);
+  return BOOKS.map(b=>{ const ok=b.L.filter(reads); return {b, lines:ok, open: ok.length>=Math.min(MIN_LINES,b.L.length) && ok.length*3>=b.L.length*2, done:S[b.id]||null}; }); }
 // the gold button: the first open book he has not yet read with no slip
 const nextBook = xs => xs.find(x=>x.open && !(x.done && x.done.best===3)) || xs.find(x=>x.open) || null;
 
@@ -230,9 +248,9 @@ function open(ctx){ // ctx: {app, K, name, esc, save, today, play, mixed, back}
      <span class="bcover" dir="rtl">${esc(x.b.cover)}</span><span class="bname">${x.b.n}. ${esc(x.b.name)}</span>
      <small>${x.open?(x.done?'&#9733;'.repeat(x.done.best)+' read '+x.done.reads+(x.done.reads===1?' time':' times'):'Ready'):'&#128274; Not yet'}</small></button>`;
   app.innerHTML=`<section class="panel library"><h2>The library</h2>
-   <p class="muted">Little books ${ctx.name()} can really read. A book opens when he reads every letter, nekudah and kind of word in it right.</p>
+   <p class="muted">Little books ${ctx.name()} can really read. A book opens when his lessons have taught every letter, nekudah and kind of word in it.</p>
    <div class="row" style="justify-content:center">${nx?`<button class="gold" data-book="${nx.b.id}">Read: ${esc(nx.b.name)}</button>`:''}</div>
-   ${nx?'':`<p>The first book opens once ${ctx.name()} reads short words like <bdi dir="rtl" class="hx">${esc('דָּג')}</bdi> right. Keep going with today's practice.</p>`}
+   ${nx?'':`<p>The first book opens once ${ctx.name()} has learned to read short words like <bdi dir="rtl" class="hx">${esc('דָּג')}</bdi> in his lessons. Keep going with today's lesson.</p>`}
    <div class="shelf">${xs.map(cover).join('')}</div>
    <div class="row"><button id="lmix">A mixed page</button><button id="lback">Back</button></div></section>`;
   app.querySelectorAll('[data-book]').forEach(el=>el.onclick=()=>{ const x=xs.find(y=>y.b.id===el.dataset.book);

@@ -47,10 +47,10 @@ const S = {items:{}}, K = B.Brain(S), day = 20000, right = id => { for(let k=0;k
 K.BANK.filter(i=>i.step==='let'||i.step==='nek').forEach(i=>right(i.id));
 let sh = Lib.shelf(K); assert.ok(sh.every(x=>!x.open), 'letters and nekudos alone open no book (no closed words yet)');
 K.BANK.filter(i=>i.step==='closed').slice(0,4).forEach(i=>right(i.id)); sh = Lib.shelf(K);
-assert.deepStrictEqual(sh.filter(x=>x.open).map(x=>x.b.id), ['short','short2','two','two2','boy','king'], 'closed words open the first six books');
+assert.deepStrictEqual(sh.filter(x=>x.open).map(x=>x.b.id), ['kometz1','kometz2','short','short2','two','two2','boy','king'], 'closed words open the first eight books (the two Kometz books first)');
 K.BANK.filter(i=>i.step==='sheva').slice(0,4).forEach(i=>right(i.id)); sh = Lib.shelf(K);
 assert.ok(sh.find(x=>x.b.id==='garden').open && sh.find(x=>x.b.id==='garden').lines.length===7, 'Sheva at the start opens "In the garden" without its Vav line');
 assert.ok(!sh.find(x=>x.b.id==='brachos').open && !sh.find(x=>x.b.id==='morning').open, 'siddur books wait');
-assert.strictEqual(Lib.nextBook(sh).b.id, 'short');
+assert.strictEqual(Lib.nextBook(sh).b.id, 'kometz1');
 console.log(fails ? `library: ${fails} problem(s)` : `library: OK (${Lib.BOOKS.length} books, ${words} words, every sound spelled back)`);
 process.exit(fails ? 1 : 0);

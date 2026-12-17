@@ -18,7 +18,7 @@ let Q = null;   // the quest that is running
 async function play(o){
   const Co = C(), i = o.ear ? 'ear:'+o.ear : Co.next ? Co.next(o.S) : Co.at(o.S), L = Co.lesson(i, o.S, o.day); if(!o.ear && Co.begin) Co.begin(o.S, L.id);   // THE ONE SYSTEM: a repair lesson first when one is due   // a listening game from the Warm-up Garden never moves him on the road if(!L) return o.onStop();
   const HT = root.KriahHeart; if(HT && !o.ear){   // HEART (heart.js): 3 he already has first, so he starts with "I can"; calm: fewer, bigger
-    const at = typeof i==='number' ? i : Co.at(o.S); L.wins = HT.wins(o.S, o.day, at, L.review||[]); HT.visit(o.S, o.day);
+    const rp = /^rep:/.test(String(i)) && o.S.sys && o.S.sys.repair, at = typeof i==='number' ? i : rp ? rp.lesson : Co.at(o.S); L.wins = HT.wins(o.S, o.day, at, L.review||[]); HT.visit(o.S, o.day);
     if(HT.calm(o.S)){ L.review = (L.review||[]).slice(0, 4); L.youdo = (L.youdo||[]).slice(0, 4); } }
   const land = L.land, open = L.kind!=='check';
   const lights = roomLights(o.S, L), W = await GK().land({pic: land.pic + (open ? '-open' : '-closed'), label: L.t, line: L.again ? 'Again today. You can do it!' : L.hook, room: {land: land.id, lights: lights.map(x=>x.on)}});
@@ -32,6 +32,7 @@ async function play(o){
     <div class="qstage" aria-live="polite"></div>
     <div class="qadult" hidden></div>`);
   if(W.room) seat(F);   // indoors: the card rests on the reading stand, the grown-up's strip lies along the bottom edge
+  if(W.room) lamps(F);   // before he starts: he can tap any light and hear what it is
   W.tap(F.querySelector('[data-q="stop"]'), () => { snd('tap'); stop(); });
   W.after(2600, () => { const b = F.querySelector('.qbanner'); if(b) b.classList.add('gone'); });
   // one gold "Start" (also the gesture the microphone wants)
@@ -42,16 +43,50 @@ async function play(o){
 function everSolid(S, id){ const Y = root.KriahSystem; if(!Y) return false; const T = Y.TUNE, h = Y.hist(S, id).filter(x=>x[3]!=='p');
   for(let i=T.solidRun-1; i<h.length; i++){ const run = h.slice(i-T.solidRun+1, i+1); if(run.every(x=>x[1] && !x[2]) && new Set(run.map(x=>x[0])).size >= T.solidDays) return true; }
   return false; }
-function roomLights(S, L){ const Y = root.KriahSystem; if(!Y || L.u==null || L.kind==='ear') return [];
-  return Y.landSkills(L.u).filter((id,n,a)=>a.indexOf(id)===n).map(id => ({id, on: everSolid(S, id)})); }
+// the record keeps only his newest tries per skill, so a light, once lit, is remembered in S.rooms.lit (what his room shows, not a learning record)
+const litOf = S => { const R = S.rooms = S.rooms || {}; R.lit = R.lit || []; return R.lit; };
+const jewel = (S, id) => ((S.sys||{}).jewels||[]).some(j=>j.id===id);
+const landDone = (S, u) => { const Co = C(), at = Co.at(S), s = Co.SEQ[at]; return !!s && s.u > u; };   // GLORY: a land he finished keeps every light lit
+function roomLights(S, L){ const Y = root.KriahSystem; if(!Y || L.u==null || L.kind==='ear') return []; const lit = litOf(S), all = landDone(S, L.u);
+  return Y.landSkills(L.u).filter((id,n,a)=>a.indexOf(id)===n).map(id => { const on = all || lit.includes(id) || everSolid(S, id) || jewel(S, id); if(on && !lit.includes(id)) lit.push(id); return {id, on}; }); }
 function seat(F){ if(!F.querySelector('.qlip')) F.insertAdjacentHTML('beforeend', '<div class="qlip" aria-hidden="true"></div>'); F.classList.add('inroom');
+  const rm = Q.W.room;   // the painted room (when its pictures are in): its picture right above the 3D canvas, its stand lip in front of the card
+  if(rm.layer && !rm.layer.isConnected){ const cv = Q.W.host.querySelector('canvas.kk3d'); if(cv) cv.after(rm.layer); else Q.W.host.prepend(rm.layer); }
+  if(rm.lip && !rm.lip.isConnected){ F.appendChild(rm.lip); F.classList.add('painted'); }
+  icons(F);
   const put = () => { if(!Q || !Q.W.room) return; const r = Q.W.room.stand(); F.style.setProperty('--standTop', Math.round(r.top)+'px'); F.style.setProperty('--standL', Math.round(r.left)+'px'); F.style.setProperty('--standW', Math.round(r.right-r.left)+'px'); };
   put(); [400, 1000, 1900].forEach(ms => Q.W.after(ms, put)); addEventListener('resize', put); Q.unseat = () => removeEventListener('resize', put); }
+/* floating icons, not buttons (WORLD-PLAN 5): in the room the way out is a little door and his right answers go into a real chest;
+   objects that float softly, a carved plate with the name under each (drawn in code until the ROOMS-2 sprites come) */
+const ICON = {
+  door: `<svg viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="kid1" x1="0" x2="1"><stop offset="0" stop-color="#8a5226"/><stop offset=".5" stop-color="#b8763a"/><stop offset="1" stop-color="#7a4620"/></linearGradient></defs>
+    <path d="M6 70V30a26 26 0 0 1 52 0v40z" fill="#5a3416"/><path d="M11 70V31a21 21 0 0 1 42 0v39z" fill="url(#kid1)"/><path d="M32 10v60" stroke="#5a3416" stroke-width="2"/>
+    <path d="M11 34h42M11 54h42" stroke="#3a2410" stroke-width="3"/><circle cx="40" cy="45" r="3" fill="#ffd34d"/><path d="M31 12v58" stroke="#ffe7a0" stroke-width="1.2" opacity=".7"/></svg>`,
+  chest: `<svg viewBox="0 0 72 60" aria-hidden="true"><defs><linearGradient id="kic1" x1="0" y1="0" y2="1"><stop offset="0" stop-color="#b8763a"/><stop offset="1" stop-color="#6a3a14"/></linearGradient></defs>
+    <circle cx="24" cy="12" r="6" fill="#ffd34d"/><circle cx="36" cy="8" r="6" fill="#ffe27a"/><circle cx="48" cy="12" r="6" fill="#f2b51e"/>
+    <path d="M6 26a30 14 0 0 1 60 0v6H6z" fill="url(#kic1)" stroke="#e8b84a" stroke-width="2.5"/><rect x="6" y="30" width="60" height="26" rx="3" fill="url(#kic1)" stroke="#e8b84a" stroke-width="2.5"/>
+    <path d="M22 14v42M50 14v42" stroke="#e8b84a" stroke-width="4"/><rect x="31" y="30" width="10" height="11" rx="2" fill="#ffd34d" stroke="#8a5a10"/></svg>`
+};
+function icons(F){ const x = F.querySelector('.qx'), ch = F.querySelector('.qchest'), hov = e => e.addEventListener('pointerenter', () => snd('hover'));
+  if(x && !x.classList.contains('kkicon')){ x.classList.add('kkicon'); x.innerHTML = ICON.door + '<span class="kkplate">Out</span>'; hov(x); }
+  if(ch && !ch.classList.contains('kkicon')){ ch.classList.add('kkicon'); ch.insertAdjacentHTML('afterbegin', ICON.chest); ch.querySelector('b').classList.add('kkplate'); } }
+/* his lights can be tapped (on the first screen and at the end): the guide says what each one is. Lit: yours for good; taught but not
+   yet lit: read it to light it; not taught yet: coming soon. Invisible 48 px buttons over the lights, kept on them as the room breathes. */
+function lamps(F){ const rm = Q && Q.W.room; if(!rm || !Q.lights.length) return; unlamp(F); const Co = C(), at = Co.at(Q.o.S);
+  const box = document.createElement('div'); box.className = 'qlamps'; F.appendChild(box);
+  const nameOf = id => { const n = Co.skillName(id); return /[֐-׿]/.test(n) ? 'This line' : n; };
+  Q.lights.forEach((l, i) => { const b = document.createElement('button'); b.className = 'qlamp'; b.setAttribute('aria-label', nameOf(l.id)); box.appendChild(b);
+    Q.W.tap(b, () => { if(!Q) return; snd('tap'); const on = rm.lights ? rm.lights()[i] : l.on, nm = nameOf(l.id);
+      say(on ? `${nm}: yours for good!` : Co.teachOf(l.id) < at || Co.teachOf(l.id) === at ? `${nm}: read it to light it!` : `${nm}: coming soon!`); }); });
+  const put = () => { if(!rm.at) return; box.querySelectorAll('.qlamp').forEach((b, i) => { const p = rm.at(i); const out = !p || p[0] < 24 || p[0] > innerWidth-24 || p[1] < 90 || p[1] > innerHeight-110;
+    b.hidden = out; if(p){ b.style.left = p[0]+'px'; b.style.top = p[1]+'px'; } }); };
+  put(); Q.lampT = setInterval(put, 400); }
+function unlamp(F){ if(Q && Q.lampT){ clearInterval(Q.lampT); Q.lampT = 0; } const b = F && F.querySelector('.qlamps'); if(b) b.remove(); }
 /* at the end: every light whose skill turned SOLID today flares up, one after another */
-function glow(){ if(!Q || !Q.W.room || !Q.lights.length) return 0; const S = Q.o.S, W = Q.W; let n = 0;
-  Q.lights.forEach((l, i) => { if(l.on || !everSolid(S, l.id)) return; l.on = true; const k = n++;
-    W.after(900 + k*900, () => { if(!Q || !W.room.light(i)) return; snd('jewel', k); const p = W.room.at(i); if(p) W.R.burst(p[0], p[1], 36, ['#ffd34d','#fff6c8','#ffffff'], 260, 1.1); }); });
-  return n; }
+function glow(all){ if(!Q || !Q.W.room || !Q.lights.length) return 0; const S = Q.o.S, W = Q.W; let n = 0;   // all: the land is done, GLORY
+  Q.lights.forEach((l, i) => { if(l.on || !(all || everSolid(S, l.id) || jewel(S, l.id))) return; l.on = true; litOf(S).push(l.id); const k = n++;
+    W.after(900 + k*(all ? 350 : 900), () => { if(!Q || !W.room.light(i)) return; snd('jewel', k); const p = W.room.at(i); if(p) W.R.burst(p[0], p[1], 36, ['#ffd34d','#fff6c8','#ffffff'], 260, 1.1); }); });
+  if(n) Q.o.save(true); return n; }
 function plan(L){
   const st = []; const add = (ph, type, xs, extra) => (xs||[]).forEach(it => st.push(Object.assign({ph, type, it}, extra||{})));
   (L.teach||[]).forEach(m => st.push({ph:'review', type:'meet', it:m}));   // a look-alike he mixes up: its card first
@@ -67,7 +102,7 @@ function plan(L){
   st.push({ph:'end', type:'end'});
   return st;
 }
-function stop(){ if(!Q) return; if(Q.unseat) Q.unseat(); const o=Q.o; Q=null; try{ root.KriahVoice && root.KriahVoice.cancel(); }catch(e){} o.save(true); GK().close(); o.onStop(); }
+function stop(){ if(!Q) return; if(Q.unseat) Q.unseat(); if(Q.lampT) clearInterval(Q.lampT); const o=Q.o; Q=null; try{ root.KriahVoice && root.KriahVoice.cancel(); }catch(e){} o.save(true); GK().close(); o.onStop(); }
 
 /* one floating gold button (the one gold thing on the screen) */
 function go(F, label, fn, delay){ const old = F.querySelector('.qgo'); if(old) old.remove();
@@ -82,6 +117,7 @@ function setPhase(ph){ if(!Q) return; Q.W.front.querySelectorAll('.qpath i').for
   const all=[...Q.W.front.querySelectorAll('.qpath i')], at=all.findIndex(x=>x.dataset.ph===ph); all.forEach((x,n)=>x.classList.toggle('done', n<at)); }
 
 function next(){
+  if(Q && Q.lampT) unlamp(Q.W.front);
   if(!Q) return; const s = Q.steps[Q.k++]; if(Q.W.step) Q.W.step((Q.k-1)/Math.max(1,Q.steps.length-1)); if(!s) return;   // in 3D he walks a step closer to the castle
   const F = Q.W.front, stage = F.querySelector('.qstage'), ad = F.querySelector('.qadult'); ad.hidden = true; ad.innerHTML = ''; delete ad.dataset.done;
   stage.querySelectorAll('.qcard:not(.out)').forEach(old => { old.classList.add('out'); setTimeout(()=>old.remove(), 500); });   // every card still showing (a quick tap can leave two)
@@ -119,11 +155,11 @@ function read(s, stage, ad){
       if(pim && pim.complete && pim.naturalWidth){ pim.className = 'qwpic'; c.insertBefore(pim, c.firstChild); c.classList.add('haspic'); snd('word'); say(`${it.mean}!`);
         setTimeout(() => { fly(c, true); snd('coin', Q.right); setTimeout(next, 750); }, 1500); }   // he read it: now he sees what it is
       else { fly(c, true); snd('coin', Q.right); say(cheer(Q.right, performance.now()-t0)); setTimeout(next, 750); } }
-    else if(tw.length){ fly(c, false); say('Look again.');   // which look-alike did he say? (so the gap finder sees a mix-up, not only "not yet")
+    else if(tw.length){ fly(c, false); say('Let\'s look together.');   // which look-alike did he say? (so the gap finder sees a mix-up, not only "not yet")
       ad.innerHTML = `<p class="qwhat">What did he say?</p><div class="qbtns">${tw.map(o=>`<button class="qno" data-tw="${esc(o.code)}">${o.label}</button>`).join('')}<button class="qno" data-tw="">Something else</button></div>`;
       ad.querySelectorAll('[data-tw]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.tw) return; ad.dataset.tw = '1'; Q.o.record(it, false, ms, b.dataset.tw || null); C().mark(Q.o.S, it.show, false, Object.assign({}, mo, {code:b.dataset.tw || null})); Q.o.save(); delete ad.dataset.tw;
         fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); })); }
-    else { fly(c, false); say('Look again.'); fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); } }));
+    else { fly(c, false); say('Let\'s look together.'); fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); } }));
 }
 const cheer = (n, ms) => n%10===0 ? `${n} in a row of gold! Amazing!` : ms<2500 ? ['Yes!','Fast and right!','Strong!','Like a prince!','Beautiful!'][n%5] : ['Right!','Good!','You got it!','Yes, keep going!'][n%4];
 function fly(c, ok){ const R = Q.W.R, r = c.getBoundingClientRect(), x = r.left+r.width/2, y = r.top+r.height/2;
@@ -210,6 +246,12 @@ function stretch(s, stage, ad){ const moves = [['Stand up tall like a guard!','�
   card(stage, `<div class="qbig ear">${m[1]}</div><p class="qname">${esc(m[0])}</p>`, 'stretch'); say('Royal stretch! ' + m[0]); Q.W.G.pose(3);
   setTimeout(() => { if(Q){ Q.W.G.pose(1); go(Q.W.front, 'Next', next, 100); } }, 6000); }
 
+/* HEART: the treasure chest: a real word he can read now, a gift (no Right / Not yet) */
+function treasure(w, stage, ad, r){ stage.querySelectorAll('.qcard').forEach(x => { x.classList.add('out'); setTimeout(()=>x.remove(), 500); });
+  card(stage, `<p class="qname">A treasure word!</p><div class="qbig ${bigOf(w)}">${heb(w.show)}</div><p class="qmean">${esc(w.mean)}</p>`, 'chest'); snd('jewel', 3); say('A treasure word! You can read it!');
+  const R = Q.W.R; R.burst(innerWidth/2, innerHeight*.35, 70, ['#ffd34d','#fff6c8','#ffffff'], 420, 1.4, 80);
+  ad.innerHTML = `<p class="qwhat">He reads it to you: <b>${esc(w.say)}</b> (${esc(w.mean)}). It goes into his treasury.</p>`; ad.hidden = false;
+  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; Q = null; GK().close(); oo.onDone(res); }, 1800); }
 /* HEART: two slips in a row: a calm moment with a breathing lantern; the grown-up gets the words to say (WORLD-PLAN 4.8) */
 function breathe(s, stage, ad){ const B = root.KriahHeart.breathe(Q.o.name);
   card(stage, `<div class="qlantern" aria-hidden="true"><i></i></div><p class="qname">${esc(B.kid)}</p>`, 'breathe'); say(B.guide);
@@ -225,14 +267,17 @@ function end(s, stage, ad){
     <p class="qmean">${Q.total ? `${Q.score} of ${Q.total} on the first try` : ''}</p>
     ${(()=>{ const n = root.KriahSystem && !String(Q.i).startsWith('ear:') ? root.KriahSystem.jewelsOn(o.S, o.day).length : 0; return n ? `<p class="qnext">${n} new crown ${n===1?'jewel':'jewels'}!</p>` : ''; })()}
     ${r.pass && nextL ? `<p class="qnext">Next: <b>${esc(nextL.t)}</b></p>` : !r.pass ? '<p class="qnext">Tomorrow we practice this again, and it will get easy.</p>' : ''}`, 'end');
-  { const nl = glow(), ec = [...stage.querySelectorAll('.qcard.end')].pop(); if(nl && ec) ec.insertAdjacentHTML('beforeend', `<p class="qnext">${nl===1 ? 'A new light' : nl+' new lights'} in your room!</p>`); }   // THE ROOM: what he made SOLID lights up
+  { const nl = glow(r.pass && r.landDone), ec = [...stage.querySelectorAll('.qcard.end')].pop(); if(nl && ec) ec.insertAdjacentHTML('beforeend', `<p class="qnext">${r.pass && r.landDone ? 'Every light in your room is on!' : nl===1 ? 'A new light in your room!' : nl+' new lights in your room!'}</p>`); }   // THE ROOM: what he made SOLID lights up
   snd(r.pass ? 'open' : 'jewel', 3);
   const R = Q.W.R; for(let k=0;k<(r.pass?5:2);k++) setTimeout(() => R.burst(innerWidth*(.2+.6*Math.random()), innerHeight*(.25+.3*Math.random()), 60, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 420, 1.4, 80), k*350);
   say(r.pass ? (r.landDone ? 'The castle is yours!' : `Well done, ${o.name}! A new jewel for your crown.`) : 'I am proud of you. Tomorrow it gets easier!');
-  if(r.pass && r.landDone){ const pic = r.land.pic + '-open'; const v = document.createElement('div'); v.className = 'qcastle'; v.innerHTML = `<i style="background-image:url('${GK().art(pic)}')"></i>`; (Q.W.sc || Q.W.host).appendChild(v); requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add('in'))); }
+  if(r.pass && r.landDone && !Q.W.room){ const pic = r.land.pic + '-open'; const v = document.createElement('div'); v.className = 'qcastle'; v.innerHTML = `<i style="background-image:url('${GK().art(pic)}')"></i>`; (Q.W.sc || Q.W.host).appendChild(v); requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add('in'))); }
   const HT = root.KriahHeart, hm = HT && !o.ear && r.pass ? HT.home(Q.L) : null, pr = HT && !o.ear ? HT.praise(o.S, o.day, Q.L, {score:Q.score, total:Q.total, pass:r.pass}) : '';   // HEART: one exact thing to praise; a real line to share at home
   ad.innerHTML = pr ? `<p class="qwhat qpraise">${esc(pr)}</p>${hm ? `<p class="qwhat qhome">${esc(hm.line)} ${heb(hm.show)}</p>` : ''}` : ''; ad.hidden = !pr;
-  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; if(Q.unseat) Q.unseat(); Q = null; GK().close(); oo.onDone(res); }, 1600);
+  const chest = HT && !o.ear && r.pass && typeof Q.i==='number' ? HT.pass(o.S, o.day, r.landDone) : null; if(chest) o.save(true);   // HEART: every 5th lesson passed, a treasure chest
+  if(Q.W.room) Q.W.after(2600 + 900*Math.min(12, Q.lights.filter(l=>l.on).length), () => { if(Q) lamps(Q.W.front); });   // after the lights flare: tap one to hear it
+  if(chest) return go(Q.W.front, 'Open the chest!', () => treasure(chest, stage, ad, r), 1600);
+  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; if(Q.unseat) Q.unseat(); if(Q.lampT) clearInterval(Q.lampT); Q = null; GK().close(); oo.onDone(res); }, 1600);
 }
 
 root.KriahQuest = {play, stop:()=>stop()};

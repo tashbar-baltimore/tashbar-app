@@ -27,7 +27,7 @@ function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d
   ok(H.greet({},D0,'Dovi')===null, 'the first visit ever: the land\'s own line');
   const g=H.greet(S,D0+6,'Dovi'); ok(/^Welcome back, Dovi! Your lights stayed on\.$/.test(g), 'after missed days: welcome back, his lights stayed on ('+g+')');
   H.visit(S,D0+6); Y.recordItem(S,'חָ',false,{day:D0+6}); const t=H.greet(S,D0+7,'Dovi');
-  ok(t==='Ches was tricky. Not today!', 'the day after a slip: the guide remembers it ('+t+')');
+  ok(t==='Ches was tricky. Today you\'ll get it!', 'the day after a slip: the guide remembers it ('+t+')');
   const S3=boy(4,1); H.visit(S3,D0); for(let i=4;i<14;i++){ const L=C.lesson(i,S3,D0+8); (L.check||[]).forEach(it=>Y.recordItem(S3,it.show,true,{day:D0+8,kind:it.kind,answer:it.answer})); } H.visit(S3,D0+8);
   const gr=H.growth(S3,D0+9), l3=H.greet(S3,D0+9,'');
   ok(gr.up && gr.now>gr.before, `growth against himself only: ${gr.before} a week ago, ${gr.now} now`);
@@ -45,7 +45,8 @@ function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d
   const p2=H.praise({},d,C.lesson(3,{},d),{score:2,total:6}); ok(/kept trying/.test(p2), 'a hard day: still one true thing to praise ('+p2+')');
   const ph=C.SEQ.findIndex(s=>s.phrase!=null), hm=H.home(C.lesson(ph,S,d)); ok(hm && /siddur/.test(hm.line) && /\s/.test(hm.show), 'a siddur day: one line to share at home');
   const ch=C.SEQ.findIndex(s=>/^ch:/.test(String(s.id))), hc=H.home(C.lesson(ch,S,d)); ok(hc && /chumash/.test(hc.line), 'a chumash day: the pasuk to share at home');
-  ok(H.home(C.lesson(5,S,d))===null, 'a letter day: no share line'); }
+  ok(H.home(C.lesson(5,S,d))===null, 'a letter day: no share line');
+  for(const id of ['check:siddur','check:chumash']){ const i=C.SEQ.findIndex(x=>x.id===id), h=i>=0&&H.home(C.lesson(i,S,d)); ok(i<0 || (h && (id==='check:chumash' ? /chumash/ : /siddur/).test(h.line)), id+': the land check of real lines also gets the share line'); } }
 
 // 8. calm
 { const S={}; ok(!H.calm(S), 'calm is off until the grown-up turns it on'); H.setCalm(S,true); ok(H.calm(S), 'one tap turns it on'); H.setCalm(S,false); ok(!H.calm(S), 'and off'); }
@@ -54,12 +55,32 @@ function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d
 { const B=H.breathe('Moshe'); ok(B.kid.split(/\s+/).length<=5 && /Moshe/.test(B.adult) && B.ms>=5000, 'the breathing lantern: short for him, the words for the grown-up, no hurry');
   const S={}, a=H.rankLine(S,'Moshe','Gatekeeper'), b=H.rankLine(S,'Moshe','Gatekeeper'), c=H.rankLine(S,'Moshe','Explorer');
   ok(a==='Moshe is now a Gatekeeper!', 'the first rank line ('+a+')'); ok(a!==b && b!==c, 'never the same rank line twice in a row ('+b+' / '+c+')');
-  ok(/an Explorer/.test(c), '"an" before a vowel'); ok(H.rankLine({},'','Gatekeeper')==='You are now a Gatekeeper!', 'no name: "You are"'); }
+  ok(/an Explorer/.test(c), '"an" before a vowel'); ok(H.rankLine({},'','Gatekeeper')==='You are now a Gatekeeper!', 'no name: "You are"');
+  { const S0={}, all=[0,1,2].map(()=>H.rankLine(S0,'','Gatekeeper')); ok(all.every(x=>!/You is/.test(x)), 'no name: "You are" in every line ('+all.join(' / ')+')'); } }
+
+// 6. the treasure chest: every 5th lesson passed, a real word he reads now, never twice the same, never on a land's end
+{ const S=boy(20,3), d=D0+3, got=[]; for(let k=1;k<=15;k++) got.push(H.pass(S,d,false));
+  ok(got.filter(Boolean).length===3 && got.every((w,k)=>!!w===((k+1)%5===0)), 'a chest on the 5th, 10th and 15th lesson passed, none between');
+  const ws=got.filter(Boolean); ok(new Set(ws.map(w=>w.show)).size===3 && ws.every(w=>w.mean && w.say), 'three different real words, each with its meaning ('+ws.map(w=>w.show).join(' ')+')');
+  ok(ws.every(w=>[...C.skillsOf(w.show)].every(id=>['solid','once'].includes(Y.state(S,id)))), 'every chest word is made only of what he has read right');
+  const S2=boy(20,3); for(let k=1;k<5;k++) H.pass(S2,d,false); ok(H.pass(S2,d,true)===null, 'a land\'s last lesson: the castle opens, no chest');
+  const S3=boy(20,3); for(let k=1;k<5;k++) H.pass(S3,d,false); ok(JSON.stringify(H.pass(S3,d,false))===JSON.stringify(got[4]), 'the same record gives the same word (nothing random)'); }
+
+// 6. the secret place: only once a whole land is passed; the guide points it out the first time only
+{ const S={}; C.at(S); ok(H.secret(S,1)===null, 'a land not passed: no secret door');
+  C.SEQ.filter(x=>x.u===1).forEach(x=>{ S.course.done[x.id]=D0; }); const a=H.secret(S,1), b=H.secret(S,1);
+  ok(a && a.open && a.first && /secret door/.test(a.line) && b.open && !b.first && b.line===null, 'land passed: the secret door opens; the guide says so the first time only'); }
+
+// 10. reading that matters, early: the library opens its first book of real Kometz words in the first land
+{ global.self=global; global.KriahCourse=C; const Lib=require('../public/library.js'); delete global.self; const at=i=>{ const S={}; C.at(S); S.course.at=i; return Lib.shelf({S}).filter(x=>x.open).map(x=>x.b.id); };
+  ok(at(10).length===0, 'lesson 10: no book yet ('+at(10).join(' ')+')');
+  ok(at(19).join(' ')==='kometz1', 'lesson 19: "First words" opens (real Kometz words)');
+  ok(at(33).includes('kometz2') && !at(33).includes('short'), 'lesson 33: "Kometz words" opens; "Short words" waits for Pasach and Tzeirei'); }
 
 // words a boy sees: short, warm, never harsh
-{ const lines=['Welcome back, Dovi! Your lights stayed on.','Ches was tricky. Not today!','Last week: 4 letters. Today: 9!','You know these. Read them!'];
+{ const lines=['Welcome back, Dovi! Your lights stayed on.','Ches was tricky. Today you\'ll get it!','Last week: 4 letters. Today: 9!','You know these. Read them!'];
   ok(lines.every(l=>l.split(/\s+/).length<=7), 'the guide\'s lines are short (7 words or fewer)');
   const src=require('fs').readFileSync(require('path').join(__dirname,'../public/heart.js'),'utf8');
-  ok(!/in a row|lose|lost|wrong|fail|other boys|behind/i.test(src.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/.*$/gm,'')), 'no streak, loss, failure or comparison words in what heart.js says'); }
+  ok(!/\b(in a row|lose|lost|wrong|fail\w*|other boys|behind)\b/i.test(src.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/.*$/gm,'')), 'no streak, loss, failure or comparison words in what heart.js says'); }
 
 console.log(bad?`heart: ${bad} FAILED`:'heart: all passed'); process.exit(bad?1:0);

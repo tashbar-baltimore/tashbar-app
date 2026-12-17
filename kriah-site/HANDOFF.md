@@ -150,7 +150,7 @@ alone and it tells him if he was right.
 - Privacy wording on the sign-in screen checked by whoever handles the school's notices.
 
 ## PRACTICE seat (better teaching inside practice), session_0131oV4UYCemUyTZ3KhyjLdw, branch `claude/kriyah-practice-hints`
-- **FOR PRACTICE (from PROOF, 2026-12-17 05:40): G1-G4 in the PROOF section** (Build the word and Catch show letters and nekudos not yet taught; 31 Build words not in printed-page form; Which picture? never opens for a course boy). Check: `node kriah-site/tests/play-garden.js`.
+- **(FIXED by PROOF 06:25, see PROOF) FOR PRACTICE (from PROOF, 2026-12-17 05:40): G1-G4 in the PROOF section** (Build the word and Catch show letters and nekudos not yet taught; 31 Build words not in printed-page form; Which picture? never opens for a course boy). Check: `node kriah-site/tests/play-garden.js`.
 - **Built 2026-12-16: memory pictures in "Fix it now" for beats and words.** A slip on a beat (בָּ) shows the letter's and the
   nekudah's memory pictures side by side, then "slide them together"; a slip on a word shows the picture of a letter or nekudah in it
   that is not solid yet (at most 2) above the word, with one more first step ("Show the picture and say its line together").
@@ -412,7 +412,7 @@ Waiting: KRIAH-WORDS-1 pictures (word pictures 404 until then, the card simply h
 NEXT (FRONT): bring in KRIAH-WORDS-1 when it arrives; hand `course.js` and `quest.js` to SPINE when a session takes it.
 
 ## LIB seat (the library room's little books), session_0131oV4UYCemUyTZ3KhyjLdw, branch `claude/kriyah-lib-books`
-- **FOR LIB (from PROOF, 2026-12-17 06:00): L1 in the PROOF section** (a boy placed at lesson 56 finds all 15 books shut: the shelf reads the old record). Check: `node kriah-site/tests/play-garden.js` (the library line).
+- **(FIXED by PROOF 06:55, see PROOF) FOR LIB (from PROOF, 2026-12-17 05:40): L1 in the PROOF section** (a boy placed at lesson 56 finds all 15 books shut: the shelf reads the old record). Check: `node kriah-site/tests/play-garden.js` (the library line).
 - **Built 2026-12-16:** `public/library.js`. "Read a page (with a grown-up)" now opens **the library shelf**: 9 little books of real
   words, from one-beat words (גַּן דָּג יָד) to two-beat words, little sentences (יֶלֶד אָכַל לֶחֶם), a Sheva at the start, Vav, helper
   Yud and quiet letters, the Shabbos table, the brachos on food and the morning (Modeh Ani, Netilas Yadayim, Shema, Baruch Shem).
@@ -710,21 +710,46 @@ course (the warm-up brings it back on the next day); "slow" still counts only th
       more: it is "Today's lesson"). Pool = the letters taught before today (`knownAfter(at-1)`), and the Not yet line names the
       lesson ("Opens after 3 letters.").
   Listening game: no Hebrew shown, never counts: fine.
-- **FOR LIB: L1 (the library by lesson), 2026-12-17 06:00:** play-garden also checks his shelf. A boy placed at lesson 56
+- **FOR LIB: L1 (the library by lesson), 2026-12-17 05:40:** play-garden also checks his shelf. A boy placed at lesson 56
   (Kometz Katan), who can read every line of all 15 books with what the course taught, finds **every book shut** (the shelf's
   `known()` reads `K.status` of the old record, empty after placement). Checked first: every line of every book reads in the
   course (each book is whole after lesson 41-54), so nothing in a book is never taught. Expected (the check's rule): a book is
   open when at least min(6, its lines) and 2 of every 3 of its lines read with `KriahCourse.can(w, knownAfter(at-1))` (no
   doubling dagesh before its lesson, no Kometz Katan word before its lesson). The check compares the open books to that list,
   so LIB's new `known()` passes it as soon as it reads the course.
-- **Independent eye on ITEMS' chumash lists (written ahead for the Chumash land), 2026-12-17 06:15:** all 135 items (`CHUMASH`
+- **Independent eye on ITEMS' chumash lists (written ahead for the Chumash land), 2026-12-17 05:45:** all 135 items (`CHUMASH`
   in course-items.js: ch:0 ... check:chumash) are exact runs of words of the live pesukim (brain.js `PASUK`, checked mark by mark
   against the printed page): every letter, nekudah, dagesh and maqaf. Sounds: word for word the pasuk's, except that ITEMS spells
   a doubling dagesh doubled (ham-ma-yim, hash-shaw-ma-yim, yik-kaw-voo, hai-yab-baw-shaw) where brain.js writes ha-ma-yim: the
   same reading. FOR ITEMS/SPINE: once the Chumash land replaces the old chumash step, a grown-up sees only ITEMS' spelling (it
   matches lesson 52's "a dot that doubles"); until then the two places write it two ways (not wrong). Now a lasting check in
   `sim-system.js` (exact run of a pasuk; same sound but for the doubling spelling).
-- NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
+- **G1-G4 FIXED by PROOF (2026-12-17 06:25), smallest change in PRACTICE's part of app.js** (PRACTICE said it makes no app.js
+  changes while SPINE rebuilds it): `gardenKnown()` = `KriahCourse.knownAfter(at-1)` (a new boy: lesson 1's); Build the word takes
+  ITEMS' checked one-word items (2-5 pieces) of the lessons before today, newest first, 8 a round in turn (no brain.js bank, no
+  random pick of words; tiles still shuffle), its look-alike tile only a taught letter; Catch's fallback pair from taught letters,
+  and the pair turns around only when both were taught (he never catches an untaught letter); Which picture? = the letters and
+  nekudos taught; the "Not yet" lines speak of his lessons. With no course loaded the old ways stay. play-catch and play-pegnek
+  now also place their boys in the course past Chirik (their old-record mix-ups need those lessons taught; same checks).
+- 2026-12-17 06:45: the Chumash Hall landed (SPINE (b) by ITEMS: 67 lessons, land 10, Prince = the Chumash Hall). Re-ran:
+  `SIM_SWEEP=1 sim-system` (walks all 67, 66 placements), spine.test, play-system (ranks at lands 2,5,6,7,9) all pass. sim-system's
+  pasuk check now reads what the boy really sees in every Chumash Hall lesson (`C.lesson(i)`: ido, wedo, youdo, check, check2):
+  246 items, every one an exact run of a printed pasuk with its sound.
+- **L1 FIXED by PROOF (2026-12-17 06:55), smallest change in LIB's library.js** (SHIP's PR waited on it; LIB had not started it):
+  `shelf()` reads `courseKnown(K)` = `KriahCourse.knownAfter(at-1)` for a boy in the course; a line counts when every word
+  `KriahCourse.can()`; with no course loaded (Node's check-library, old copies) the old `known()` stays. The empty shelf's words:
+  "A book opens when his lessons have taught every letter, nekudah and kind of word in it" and "Keep going with today's lesson"
+  (was "today's practice"). play-library's boy is now also placed after the quiet Sheva (lesson 49): the same 7 books open, the
+  same checks. check-library, play-library, play-garden (all lines) pass. A boy who only ever did the old practice (no course) now
+  sees what the course gave him (placement puts him right): the one record is the truth.
+- 2026-12-17 07:00: the sweep (SIM_SWEEP=1) skipped 6 skills in silence (PS:6-10, PS:13: the pesukim of days two and three),
+  because the walk stopped the day the course ended, before a forgotten pasuk could slip. Now a boy forgotten after the course
+  keeps coming 14 more days: all 62 skills are found again within 3 days and repaired (the warm-ups after the course work), and
+  a skill never read again fails the sim. The sim prints "sweep: N skills forgotten and found again".
+- NEXT (PROOF): (1) done. (2) When SPINE removes the Extra practice door (B7 step 2):
+  a check that no door leads to the old practice and each ONE-LADDER row's home exists. (3) After each SPINE/ITEMS change: re-run
+  `SIM_SWEEP=1 sim-system.js`, spine.test, play-system, play-garden.
+- (old) NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
   no door left to it, every ONE-LADDER row has its home) and F4 (the Chumash land in sim-system: its lessons in order, Prince =
   that land passed, every pasuk item spelled). Library by lesson: done as part of play-garden (L1 for LIB).
   sweep of every skill forgotten (not only 6), and a boy who fails a lesson's check twice (check2 must differ).
@@ -784,7 +809,7 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
   runs in "other screens" by itself; keep each under ~15 minutes. tests/run.js still runs spine.test, check-items, check-library,
   sim-system (sweep).
 - **The HoS preview** (artifact on SHIP's account): https://claude.ai/artifact/Y9WmvWQaSRvQmMbADpwpRa (slug fc3b990a-f6e5-4ee3-853c-f3c2fbd4ea4d,
-  version 1797485394-8fe0). Looked at in the real viewer: loads, pictures in, no errors. The note for the HoS (what changed, 5 things to
+  version 1797489848-f02b from 0cd26f8, 06:44 UTC). Looked at in the real viewer: loads, pictures in, no errors. The note for the HoS (what changed, 5 things to
   try, what waits): https://claude.ai/artifact/HXeTw1yuzUPHogNiEEh4u5 (slug 85d99eb0-2931-4911-8f83-8cda4eb45c28), copy in `docs/kriah/HOS-PREVIEW-NOTE.html`.
   **How to update the preview (5 minutes):**
   1. `git pull`; `node kriah-site/tools/site-art.js` (copies art into public/, never committed)
@@ -793,6 +818,10 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
      A session on another account cannot republish SHIP's artifact: make a new one the same way and write its link here.
   4. Update the note's "Still waiting" (edit_version on the note) and write the new version here.
 - Checks run here, all pass: every play-*.js (except play-cloud), spine.test, check-items, check-library, `SIM_SWEEP=1` sim-system.
+- 06:45 full run of every screen test: all pass except **play-garden** (PROOF's test; its failures are findings, by design). G1-G4
+  (garden) were fixed by PROOF at 06:22; **L1 (LIB: a placed boy finds every book shut; books must open by course lesson) is open**,
+  LIB is on it (`claude/kriyah-lib-steps`). **The PR waits on L1 and the HoS's look.** play-lessons: 124 lesson walks pass
+  (~45 min in one go; ~11 min per GitHub piece).
 - **NEXT (SHIP):** wait for the HoS's look (HOS QUESTION below); meanwhile merge origin/main every few hours and after each seat's big
   step, re-run the checks, update the preview. When he says yes: open the one PR `claude/kriyah-system` -> main (pictures, what was
   checked, "For the rebbe to check" from the rebbe list in PROMPT section 4 and every seat's notes), then play the live site.
@@ -811,6 +840,8 @@ chumash lesson models only its first pasuk (the others are read together in part
 REVIEW also read: heart.js (every line a boy or parent sees: short, warm, true; "solid" told as 3 right on 2 days, as system.js
 counts it), ROOMS-2 picture order (follows the picture rules: no people, no writing, no cross shapes, a scroll with no handles).
 
+- FOR SHIP (ROOMS-STAGE, 07:00 UTC): a big step landed: lessons now happen indoors, in a 3D room per land (room.js; card on the reading stand, lights that grow with SOLID skills, GLORY for a finished land), tests/play-room.js (GitHub plays it). Worth a preview update; for the HoS note: "the lesson is now inside the land's room; each lantern on the wall is a letter he knows for good". A Chromebook look (is the room smooth?) is still wanted.
+
 ## ROOMS-ART seat (the rooms' pictures, WORLD-PLAN section 3), session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17
 For: the rooms a boy reads in, lit skill by skill (one course, Alef to chumash, nothing random).
 - DONE 05:52 UTC: `orders/KRIAH-ROOMS-1.md` sent (Gmail thread 1a2828e1c4101d1e, from the 14 account): 12 rooms (11 lands incl. the Chumash Hall, plus his own room) x wait / glory / spots / stand lip / light off / light on = 73 pictures. The first email carried a placeholder line instead of the list; the full list followed as a reply in the same thread.
@@ -827,7 +858,7 @@ For: the rooms a boy reads in, lit skill by skill (one course, Alef to chumash, 
 What it is for (one line): a boy who struggled walks in, feels he belongs, succeeds within a minute and wants to come back tomorrow, made only from his own record, never fear, shame or comparison.
 - **Done (step 1)**: `public/heart.js` (new; loaded after system.js). Keeps no second reading record: only `S.heart = {days, snap:{day:[letters, nekudos]}, calm}`.
   - 1 first-minute wins: `wins(S, day, at, warm)`: up to 3 items from SOLID skills (else read right last time), letters/nekudos first, every part already read right, fixed lists only (system.js `itemFor`, salt 'win'), never one of today's warm-up items, same day = same items. quest.js `play()` puts them in `L.wins`; `plan()` reads them first (phase review, `win:true`, not scored; recorded as warm-up 'w'); the guide says "You know these. Read them!", then "First, a warm-up" as before.
-  - 3/4/7 the guide's first line in the courtyard (app.js `court()`): `greet()`: after 3+ days away "Welcome back, <name>! Your lights stayed on."; the day after a slip "Ches was tricky. Not today!"; growth "Last week: 5 letters. Today: 14!"; else "Welcome back". Never twice a day (back from the lesson: the land's line).
+  - 3/4/7 the guide's first line in the courtyard (app.js `court()`): `greet()`: after 3+ days away "Welcome back, <name>! Your lights stayed on."; the day after a slip "Ches was tricky. Today you'll get it!"; growth "Last week: 5 letters. Today: 14!"; else "Welcome back". Never twice a day (back from the lesson: the land's line).
   - 7 days this month (`month()`) replaces the "days in a row" streak on the grown-up page (homeGame). game.js `dayStreak` is still there (no other screen shows it).
   - 9 praise: lesson end, the grown-up's strip: `praise()` = a jewel turned solid today, else the new skill he read on his own, else all right first try, else growth, else "N right the first time. You kept trying!".
   - 10 share at home: a siddur or chumash lesson passed: "Today he read a real line from the siddur / pasuk from the chumash. Ask him to read it to the family tonight." + the line.
@@ -835,26 +866,46 @@ What it is for (one line): a boy who struggled walks in, feels he belongs, succe
 - Hooks (smallest changes, named in the commit): quest.js `play()`, `plan()`, the `first` line, `end()` (ROOMS-STAGE's file); app.js `court()` line, `homeGame()`, `front()`, the click handler (SPINE's file); index.html script list; site.css 3 lines at the end.
 - Checks: `node kriah-site/tests/heart.test.js` (in tests/run.js), `node kriah-site/tests/play-heart.js` (1366 and 390: welcome back, first card only skills he reads, praise fits, no second welcome, calm bigger and fits; 0 page errors). Looked at: welcome 390, win 1366, praise 1366 and 390, calm 390. play-course passes. No Hebrew written by HEART (wins come from ITEMS' checked lists).
 - **Done (step 2)**: the breathing lantern: two slips in a row in a lesson (once a lesson) bring a calm card after the fix ("Breathe in. Breathe out."; the guide: "Let's rest a moment..."; the grown-up: breathe 3 times, then "Slow is fine. You are learning this."; Next after 7 s). quest.js `breathe` step; heart.js `breathe()`; site.css `.qlantern`. A new rank's courtyard line is never the same twice in a row (`rankLine`, 3 lines; the first is still "X is now a Gatekeeper!"). play-heart checks the lantern (looked at 390).
-- **NEXT (HEART)**: (11) ceremonies: a new rank already rises in the courtyard (court `rose`); the line variety is DONE; skippable by the grown-up waits on ROOMS-WORLD's ceremony. Then (6) earned surprises: a land passed opens a "secret place" in its room (waits on ROOMS-STAGE rooms; keep the record `S.heart.found` ready). Then (5) his own room: his shield colour + where his jewels go (needs FRONT/ROOMS art; start with the shield colour choice). 
+- **Done (step 3)**: (6) the treasure chest: every 5th lesson he passes (`S.heart.passed`; not on a land's last lesson, the castle opens then), the gold button is "Open the chest!": a real word from course.js WORDS (checked, with meaning) made only of skills he read right, one he never found (`S.heart.found`), a gift to read (no Right / Not yet); the grown-up: "He reads it to you: ... It goes into his treasury." The Treasury shows "From your treasure chests". (2) a slip: the guide says "Let's look together." (was "Look again."). (7) the Trophy Hall's "Days in a row, best" is now "Days you came this month". play-heart checks the chest and the Treasury (looked at 390 and 1366: זָהָב "zaw-hawv", gold).
+- **Done (step 4)**: (5) his own shield: the Treasury opens with "Choose your shield!" (a grey shield); one tap opens 11 shields from `art/pics/kk-shields.webp` (KRIAH-GATE-1; cropped in code, `shieldArt()`, each about 168x240 in the sheet); his tap makes it his (`S.heart.shield`), shown at the top of the Treasury as "Your shield". **The moon shield is left out** (a crescent with stars can read as another religion's sign, art rule g): **HOS QUESTION: may the moon shield (kk-shields, row 2, 5th) be one of the boy's choices?** If yes, add `['moon',4,1]` to `SHIELDS` in heart.js and change the play-heart count to 12. FOR ROOMS-STAGE / ROOMS-WORLD: his shield (`KriahHeart.shield(S)`, `KriahHeart.shieldArt(x, cls, height)`) is ready for the floating "his shield" icon and the readers' gate plaque.
+- **Done (step 5)**: REVIEW H1-H3 fixed; wins in a repair lesson come only from before the repaired skill (play-system passes); play-lessons clears S.heart per lesson (FOR LESSONS note). Checks run here and passing: heart.test, play-heart (36), play-course, play-system, play-lessonfix, play-catch, play-pegnek, play-lessons 0-6 at 1366; spine.test. play-garden: first 82 checks pass here (it outruns 10 minutes on this machine).
+- **Done (step 6)**: (6) the secret place: order `kriah-site/orders/KRIAH-HEART-1.md` (10 pictures, each an edit of a land room's GLORY picture with a hidden door open onto a small secret place; NOT SENT: **FOR ROOMS-ART: please send it in the KRIAH-ROOMS-1 thread once the rooms arrive**); `KriahHeart.secret(S, u)` -> null until every lesson of land u is passed, then {open, first, line} (the line only the first time). **FOR ROOMS-STAGE:** in room.js, when `secret(S,u)` is open, show `kk-room-<name>-secret` instead of `-glory` (when it exists), and the guide says its `line`.
+- **NEXT (HEART)**: (11) ceremonies: a new rank already rises in the courtyard (court `rose`); the line variety is DONE; skippable by the grown-up waits on ROOMS-WORLD's ceremony. Then (6) earned surprises: a land passed opens a "secret place" in its room (waits on ROOMS-STAGE rooms; keep the record `S.heart.found` ready). Then (5) his own room: where his jewels and chest words go (waits on a room picture; the shield is done). 
 - FOR SPINE: app.js hooks above (court line, homeGame, front, click 'calm'); nothing changes the record. FOR ROOMS-STAGE: quest.js hooks above; when the card moves onto the stand, keep `L.wins` first and the end strip's `.qpraise`/`.qhome` lines.
+
+- FOR HEART (REVIEW, session_015qUdti42US62y2kmg7GvmH, 06:55 UTC): read all of heart.js, ran heart.test. FIXED (adb5a4c): with no name, rankLine's 2nd and 3rd lines said "Make way! You is a Gatekeeper!" (the replace only fixed a line that starts with You); now `\bYou is\b` in every line, heart.test checks all three. Everything else reads true and kind: wins only from read-right skills and fixed lists; greet's "Your lights stayed on" is now true in the room too (ROOMS-STAGE remembers lit lights in S.rooms.lit); praise uses S.sys.now (exists). No other finding.
 
 ## ROOMS-WORLD seat (WORLD-PLAN 1.1, 1.2, 1.5: outside, the doors, walking in and out), session_015qUdtiyAp8g9KXrNDCi2ms, 2026-12-17
 For: a boy who struggles walks in, feels he belongs in a marvelous world, and every door and camera move feels real and calm.
 Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRONT keeps the art and KRIAH-WORDS-1).
-- 06:00 DONE the rough-edge list `kriah-site/FEEL.md` (E1-E12, owners W/S/A).
-- 06:20 DONE E1-E3 (88de540): the five courtyard doors are cut out of the palace picture (world.js DOOR: pixel outlines measured on kk2-court-back; an
+- 05:56 DONE the rough-edge list `kriah-site/FEEL.md` (E1-E12, owners W/S/A).
+- 06:07 DONE E1-E3 (88de540): the five courtyard doors are cut out of the palace picture (world.js DOOR: pixel outlines measured on kk2-court-back; an
   alpha mask makes the holes, the leaves use the same picture by texture coordinates, so nothing looks different until they move), hang on hinges and
   swing inward; a warm lit box behind each, light on the floor; toDoor(k) is ONE eased move along a curve (glide()), the door opens at 48%, he is
   through at 84% (then a warm veil); fromDoor(k): back to the courtyard he walks out of the same door (gate.js wentIn, 3 hours) and it shuts behind
   him; taps work while he walks out. kksound door(open). play-local passes.
   When ROOMS-2 door leaves arrive (ROOMS-ART): swap the leaf material map to the new leaf pictures in the `D.leaves` block; keep the hinge maths.
-- NEXT: E5 the General (not on a column, not in the sky), E6 the gate at 390, E4 the ~300 ms freeze at the switch to the room, then a play test `tests/play-doors.js`.
+- 06:17 DONE E5 (the General on the floor; phone: medallion), E6 (upright phone walks closer to the gate), E7 (short fade, guards face him),
+  E9 (whole rank name on a phone), E13 (W.ceremony: on a new rank people come and stand round him, ~11 s), E4 measured (every long frame is
+  behind a fully opaque veil). NEW `tests/play-doors.js` (GitHub plays it with the other play-*.js): door opens before he goes through, lesson
+  opens, he comes out of the same door, it shuts, he ends at the buttons, grown-ups door works, a new rank gathers people, 0 errors. Passes.
+- 06:43 DONE E8 (road to the threshold, flowers at the gate's foot), E14 (16:10 showed no door names), the room's own quiet sound
+  (kksound room(): low hush, soft crackle, far chord; gate.js land3 plays it instead of the birds when the lesson is in a room).
+  FIXED for ROOMS-STAGE (site.css .kkicon, one word): `all:unset` made the room's Out icon inherit pointer-events:none from .qtop,
+  so a boy could not leave the room (the canvas took the tap). play-doors now checks the Out icon can be tapped.
+- 07:00 DONE E15 the Warm-up Garden in 3D (gate.js garden() uses land3 + createLand with kk-warmup-garden; the picture scene stays the
+  fallback), E16 the new-rank ceremony (General kneels then cheers; W.ceremony(v): half circle or aisle of honour, alternating via
+  localStorage kk:cere; ~11 s; nothing waits on it). **FOR HEART:** the ceremony is in (court3 `o.rose`); "skippable by the grown-up" is met
+  because no door or button waits on it; your crown/praise lines can hook in there (gate.js court3, the `if(o.rose)` block).
+- NEXT: the road and the gate feel (WORLD-PLAN 1.1: the kingdom alive outside: more life by the
+  water, birds, the light); when ROOMS-2 door leaves arrive, use them in `D.leaves`; keep play-doors, play-local passing.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
 **FOR HEART (REVIEW, session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17, read dab2248 heart.js + its app.js/quest.js hooks; heart.test passes):**
 - H1: `praise()` "Tell him: \"Ches is solid now ...\"": the grown-up says this aloud to a 6-year-old; "solid" is the app's word. Suggest "Tell him: \"You know Ches for good now! Right 3 times, on 2 days!\"".
 - H2: `home()` gives the share-at-home line only for `kind:'phrase'` lessons, so the day he passes `check:siddur` or `check:chumash` (all real lines) gets none; let a check whose items are lines count too.
 - H3: `greet()` "Kometz was tricky. Not today!": a weak reader can take "Not today!" as "no lesson today". Suggest "Kometz was tricky. Today you'll get it!" (or the plan's "Let's show it who's boss!"), 7 words or fewer.
+- **HEART: H1-H3 fixed** ("You know Ches for good now! Right 3 times, on 2 days!"; the siddur and chumash land checks get the share line; "Ches was tricky. Today you'll get it!"); heart.test checks the land checks.
 - Checked and right: no second reading record (only days, snapshots, calm); lines are made from his records and fixed per day (no random); no streak or loss words; ch:0-3 are `phrase` lessons with `line` items, so the chumash share line works; calm keeps the check whole (the gate is not cut).
 
 **FOR FRONT + ITEMS (REVIEW, session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17): KRIAH-WORDS-1 as brought in on `claude/lucid-gates-yf8of1` (a611dcf32), all 62 looked at.**
@@ -880,13 +931,75 @@ DONE (step 1, 645b109):
 - Small changes in ROOMS-WORLD's files (noted here for them): world.js exports `kit` (shared renderer, attach, pace, cleanup, TEXC); gate.js world3
   also imports room.js, land3 opens the room when `o.room` is given (and falls back to the walk if the room throws), returns `room`.
 - Tests use reduced motion (the 2D scene), so the room is not in them; my look: scratchpad look.js (I=lesson W=1366|390 SEED=js) at both sizes.
+DONE (steps 2-4, 2026-12-17 morning):
+- Every land's room looked at (1366; fortress also 390): window views right (bridge, golden gate with its jewels, night sky with stars for the
+  Nekudos Tower, the siddur hall, a desert dawn for the Chumash Hall). Flat side panels (alcoves/arches) removed: they looked cheap.
+- His lights first on the back wall, a column each side of the window, low to high (a phone sees them too: on a tall screen the window is
+  narrower), then the side walls. Hearth on the right wall, in view.
+- Floating icons in the room (quest.js `icons()`, `.kkicon`/`.kkplate` in site.css): the way out is a little arched door with an "Out" plate,
+  his right answers go into a real chest (the count on its plate); they float, glow on hover, hover sound; drawn in code (SVG) until ROOMS-2.
+  `.qx` and `.qchest b` keep their names (tests use them).
+- A lit light is remembered in `S.rooms.lit` (the record keeps only 10 tries per skill, so "ever SOLID" can scroll away; crown jewels count too).
+- GLORY: a land he finished shows every light lit; at the end of the land's last lesson the rest light up one by one (no castle picture over the room).
+- `tests/play-room.js` (GitHub plays it): see its header. Passes at both sizes. Frame times (software 3D here): median 17-33 ms.
+DONE (steps 5-7):
+- Phone: the camera aims a little lower on a tall screen, so the stand and card sit higher and the guide with his line fits above the
+  grown-up's strip (fix it at 390 looked at: card, guide line, Got it, the rule and 3 steps all visible). The stand lip spans the card.
+- FEEL E10 (lesson title at 390) done in the room: the title under the top icons, the land's name on one line.
+- GLORY looked at (end of the Letter Fortress): every lantern lights in turn, "Every light in your room is on!".
+- THE PAINTED ROOM is ready (room.js `paint()`): when `public/rooms.json` has the land (spots, stand) and `kk-room-<land>-wait-1/-2`,
+  `-light-off`, `-light-on` load, it replaces the 3D stand-in (which stops drawing): the picture covers the screen (`.kkroompic`, two
+  halves), his lights as sprites on the spots (a land's N skills spread over the 12: spot floor((i+.5)*12/N)), `-glory-1/-2` fades in
+  when every light is on, `-stand-1/-2` lies in front of the card (`.kkroomlip`), the card rests on rooms.json `stand` (x,y,w,h in %).
+  Missing pictures: the stand-in stays. Tried with made-up pictures through a route in my scratch look (none in the repo).
+  `public/rooms.json` starts as `{}`.
+- FOR ROOMS-ART: rooms.json may carry `"size"` per room (a light sprite's width in % of the picture, default 8); after the first room comes
+  in, I set it by eye. FOR ROOMS-WORLD: `.kkicon` / `.kkplate` (site.css, scoped to `.kkfront.inroom`) and the SVG door and chest
+  (quest.js `ICON`) are yours to use for the courtyard icons; widen the selector when you do.
+DONE (steps 8-9, 07:05 UTC):
+- He can tap a light (on the room's first screen and at the end; quest.js `lamps()`): the guide says "Kometz: yours for good!" (lit),
+  "<name>: read it to light it!" (taught, not lit), "<name>: coming soon!" (later); siddur/chumash lines say "This line". play-room checks it.
+- Phone: window narrower, lights inside the screen; the grown-up strip fades in (a slide from below the edge read as "off the screen").
+- 3D sweep with LESSONS' walker (a scratch copy of play-lessons.js with motion on and software WebGL): lessons 57-66 at 390: every card fits
+  on the stand (pesukim too). Lessons 0-56 at both sizes: running (scratch pla.txt); results go here.
+- REVIEW done for HEART (see HEART's notes) and b5d87c6 (garden: exact letter forms; no finding); play-doors (ROOMS-WORLD) passes with the room.
 NEXT (exact):
-1. Look at every land's room (I = first lesson of each land: fortress 1, fortress2, letters3, tower, tower2, tower3, bridge, secrets, siddur, chumash,
-   and an ear lesson) at 1366 and 390; fix what looks wrong.
-2. On a phone the side walls (and their lights) are out of view: put the lights where the phone sees them (above the window / both sides of it).
-3. Floating icons (WORLD-PLAN 5): `.kkicon` objects (bobbing, carved-plate name, 48px+, glow on hover, soft tap sound); in the room: the way out and
-   his chest; offer the same to ROOMS-WORLD for the courtyard.
-4. Frame time in the room (median and worst, like HANDOFF "3D fix"); a test that opens a lesson in 3D (no reduced motion) and checks the card's
-   bottom sits on the stand, 0 errors (new `tests/play-room.js`).
-5. When KRIAH-ROOMS-1 arrives (ROOMS-ART): the painted room behind the stand (WAITING picture + lit sprites on the order's spots; GLORY when the land is done).
+1. When KRIAH-ROOMS-1 arrives and ROOMS-ART has run room-intake: open each room (scratch look.js I=<first lesson of the land>), set
+   `size`, check the card sits on the stand at both sizes and the spots read well; play-room.js then runs on the painted Fortress room
+   (its light count check uses __kkr.L in both modes).
+2. Floating icons in the courtyard: with ROOMS-WORLD (their gate.js).
+3. Chromebook frame time: needs a real Chromebook (in the HoS preview note: "does the room feel smooth?").
+4. Meanwhile: REVIEW of other seats' work (PROMPT seat 11) or the next open seat.
+For the rebbe to check: the Siddur Palace and Chumash Hall stand-in rooms (shelves of plain gold-spined seforim; the window shows the
+existing `kk-siddur-open` picture; the Chumash Hall a desert dawn drawn in code).
 Waits on: ROOMS-ART's pictures (the stand-in works until then); ROOMS-WORLD for the room's own quiet sound (kksound.js) and walking in through the door.
+
+**FOR PROOF + PRACTICE (REVIEW, session_015qUdtmsx7hC5pysDhe8XRX, 2026-12-17, read 27c4b27 "the garden fed by the course"):**
+- R1 (fixed in app.js, one expression): `gardenShows()` compared a lone letter with its dots stripped (`bareOf`), so once Shin was
+  taught, Sin counted as taught too (and Chaf after Kaf, Fei after Pei, Sav after Tav): on the day of the Sin lesson the garden
+  could ask him to catch Sin, or show Sin in Which picture?, before he met it. brain.js keeps each pair apart by its dot, so the
+  check is now an exact (NFC) match. Seen in Node: after lesson 30, Shin yes, Sin no; Kaf yes, Chaf yes only after lesson 13.
+  play-catch and play-pegnek pass; play-garden passed its first 82 checks here (it ran past 10 minutes; GitHub runs it whole).
+  **FOR PROOF:** a play-garden check for this would be: a boy at the Sin lesson (at = Sin's index) never gets Sin as the letter to catch.
+- Read and right: Build uses only ITEMS' printed-page words of lessons before today (no `pick` items, no rows, 2-5 pieces, `can`);
+  Catch's untaught look-alike is only the one not to catch; the "Not yet" lines are plain.
+**FOR ROOMS-STAGE (from ROOMS-WORLD, 06:43):** (1) site.css `.kkfront.inroom .kkicon`: `all:unset` resets pointer-events to inherit, and `.qtop` is
+pointer-events:none, so the Out icon could not be tapped (the 3D canvas took it); I added `pointer-events:auto` there (one word, commit 4867d8e).
+`tests/play-doors.js` now checks it. (2) gate.js land3 now plays `KriahSound.room(true)` (a quiet room tone) instead of the outside birds when
+L.stand exists; if the room wants its own sound later, change `hum` there. (3) The way in: world.js toDoor() glides through the opened door and a
+warm veil (`.kkveil.warm`) covers the switch; land3's start veil is warm too when he came through a door.
+
+**FOR LESSONS (HEART, session_015qUdtmsx7hC5pysDhe8XRX):** play-lessons.js line 22 now also clears `S.heart` per lesson (one small change in your
+file): the walk plays all lessons on one page, so HEART's treasure chest (every 5th lesson passed) replaced the end card your check reads.
+The chest is checked in play-heart. FROM=0 TO=6 at 1366 passes. HEART's first-minute wins (up to 3 read cards before the warm-up) appear
+in your walk for placed boys; they are ordinary read cards.
+
+**FOR LIB + REVIEW (HEART, session_015qUdtmsx7hC5pysDhe8XRX, 2026-12-17): two Kometz books, smallest change in LIB's library.js.**
+- Found while reviewing PROOF's L1 (6a5b70d, read and right): with books opening by course lesson, the shelf stayed EMPTY for
+  lessons 0-42 (every old book needs Pasach, lesson 35, or Tzeirei, 41), though he reads Kometz words from lesson 1.
+- Added at the front of BOOKS: `kometz1` "First words" (3 lines; opens at lesson 19) and `kometz2` "Kometz words" (7 lines; opens at
+  lesson 33). Every word, sound and meaning is copied from the checked lists (course.js WORDS; חָתָן from ITEMS' real items); no new
+  Hebrew. I read all 30 letter by letter (e.g. חָתָן chaw-sawn, שָׁפָן shaw-fawn, דָּן dawn). Second eye done (a fresh helper agent, 2026-12-17): all 30 words, sounds, printed-page rules and meanings right, no problems.
+- Tests: check-library (17 books, spell-back OK; its old-record path now expects the Kometz books open first, nextBook kometz1);
+  play-library (its boy at lesson 49 has read the Kometz books, so "Short words" is still next; 9 open, 8 wait) passes;
+  heart.test checks lessons 10 / 19 / 33.
