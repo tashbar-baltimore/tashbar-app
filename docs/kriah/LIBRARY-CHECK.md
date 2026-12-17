@@ -439,7 +439,41 @@ How it was checked (2026-12-16): each word read by eye, letter by letter and nek
 |  | לְעוֹלָם | Lamed, Ayin, Mem sofis | cholam, kometz | sheva, vav, closed, two | l'o-lawm |
 |  | וָעֶד | Vov, Ayin, Daled | kometz, segol | closed, two | vaw-ed |
 
-## 19. Shema: Veahavta (kodesh: for the rebbe to check)
+## 19. Adon Olam (kodesh: for the rebbe to check)
+
+| Line | Word | Letters | Nekudos | Needs | Sound |
+|---|---|---|---|---|---|
+| 1. Master of the world, Who reigned | אֲדוֹן | Alef, Daled, Nun sofis | cholam | chataf, vav, closed, two | a-don |
+|  | עוֹלָם | Ayin, Lamed, Mem sofis | cholam, kometz | vav, closed, two | o-lawm |
+|  | אֲשֶׁר | Alef, Shin, Reish | segol | chataf, closed, two | a-sher |
+|  | מָלַךְ | Mem, Lamed, Chaf sofis | kometz, pasach | closed, two | maw-lach |
+| 2. before anything was created. | בְּטֶרֶם | Beis, Tes, Reish, Mem sofis | segol | sheva, closed, two | b'te-rem |
+|  | כָּל | Kaf, Lamed | kometz | closed, katan | kol |
+|  | יְצִיר | Yud, Tzadik, Reish | chirik | sheva, yud, closed | y'tzeer |
+|  | נִבְרָא | Nun, Veis, Reish, Alef | chirik, kometz | sheva2, quiet, two | niv-raw |
+| 3. When all was made by His will, | לְעֵת | Lamed, Ayin, Suf | tzeirei | sheva, closed | l'ays |
+|  | נַעֲשָׂה | Nun, Ayin, Sin, Hei | pasach, kometz | chataf, quiet, two, long | na-a-saw |
+|  | בְחֶפְצוֹ | Veis, Ches, Fei, Tzadik | segol, cholam | sheva, sheva2, vav, two | v'chef-tzo |
+|  | כֹּל | Kaf, Lamed | cholam | closed | kol |
+| 4. then His Name was called King. | אֲזַי | Alef, Zayin | pasach | chataf, yud, phrase, two | a-zai |
+|  | מֶלֶךְ | Mem, Lamed, Chaf sofis | segol | closed, two | me-lech |
+|  | שְׁמוֹ | Shin, Mem | cholam | sheva, vav | sh'mo |
+|  | נִקְרָא | Nun, Kuf, Reish, Alef | chirik, kometz | sheva2, quiet, two | nik-raw |
+| 5. And after all is gone, | וְאַחֲרֵי | Vov, Alef, Ches, Reish | pasach, tzeirei | sheva, chataf, yud, two, long | v'a-cha-ray |
+|  | כִּכְלוֹת | Kaf, Chaf, Lamed, Suf | chirik, cholam | sheva2, vav, closed, two | kich-los |
+|  | הַכֹּל | Hei, Kaf, Lamed | pasach, cholam | dagesh, closed, two | hak-kol |
+| 6. He alone, awesome, will reign. | לְבַדּוֹ | Lamed, Veis, Daled | pasach, cholam | sheva, dagesh, vav, two | l'vad-do |
+|  | יִמְלוֹךְ | Yud, Mem, Lamed, Chaf sofis | chirik, cholam | sheva2, vav, closed, two | yim-loch |
+|  | נוֹרָא | Nun, Reish, Alef | cholam, kometz | vav, quiet, two | no-raw |
+| 7. He was, and He is, | וְהוּא | Vov, Hei, Alef | shuruk | sheva, quiet | v'hoo |
+|  | הָיָה | Hei, Yud | kometz | quiet, two | haw-yaw |
+|  | וְהוּא | Vov, Hei, Alef | shuruk | sheva, quiet | v'hoo |
+|  | הֹוֶה | Hei, Vov | cholam, segol | quiet, two | ho-veh |
+| 8. and He will be, in glory. | וְהוּא | Vov, Hei, Alef | shuruk | sheva, quiet | v'hoo |
+|  | יִהְיֶה | Yud, Hei | chirik, segol | sheva2, quiet, two | yih-yeh |
+|  | בְּתִפְאָרָה | Beis, Suf, Fei, Alef, Reish, Hei | chirik, kometz | sheva, sheva2, quiet, two, long | b'sif-aw-raw |
+
+## 20. Shema: Veahavta (kodesh: for the rebbe to check)
 
 | Line | Word | Letters | Nekudos | Needs | Sound |
 |---|---|---|---|---|---|

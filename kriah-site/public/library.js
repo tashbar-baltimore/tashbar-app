@@ -227,6 +227,15 @@ const BOOKS = [
   ['וְצִוָּנוּ עַל נְטִילַת יָדָיִם',"v'tzi-vaw-noo al n'tee-las yaw-daw-yim",'and told us to wash our hands.'],
   ['שְׁמַע יִשְׂרָאֵל ה׳ אֱלֹקֵינוּ ה׳ אֶחָד',"sh'ma yis-raw-ayl (Hashem) e-lo-kay-noo (Hashem) e-chawd",'Hear, Yisrael: Hashem is our G-d, Hashem is One.'],
   ['בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד',"baw-rooch shaym k'vod mal-choo-so l'o-lawm vaw-ed",'Blessed is the Name of the glory of His kingdom forever and ever.']]},
+ {id:'adon', name:'Adon Olam', cover:'אֲדוֹן עוֹלָם', kodesh:true, needs:['line'], lines:[
+  ['אֲדוֹן עוֹלָם אֲשֶׁר מָלַךְ','a-don o-lawm a-sher maw-lach','Master of the world, Who reigned'],
+  ["בְּטֶרֶם כָּל יְצִיר נִבְרָא","b'te-rem kol y'tzeer niv-raw",'before anything was created.'],
+  ["לְעֵת נַעֲשָׂה בְחֶפְצוֹ כֹּל","l'ays na-a-saw v'chef-tzo kol",'When all was made by His will,'],
+  ["אֲזַי מֶלֶךְ שְׁמוֹ נִקְרָא","a-zai me-lech sh'mo nik-raw",'then His Name was called King.'],
+  ["וְאַחֲרֵי כִּכְלוֹת הַכֹּל","v'a-cha-ray kich-los hak-kol",'And after all is gone,'],
+  ["לְבַדּוֹ יִמְלוֹךְ נוֹרָא","l'vad-do yim-loch no-raw",'He alone, awesome, will reign.'],
+  ["וְהוּא הָיָה וְהוּא הֹוֶה","v'hoo haw-yaw v'hoo ho-veh",'He was, and He is,'],
+  ["וְהוּא יִהְיֶה בְּתִפְאָרָה","v'hoo yih-yeh b'sif-aw-raw",'and He will be, in glory.']]},
  {id:'shema', name:'Shema: Veahavta', cover:'שְׁמַע', kodesh:true, needs:['line'], lines:[
   ['וְאָהַבְתָּ אֵת ה׳ אֱלֹקֶיךָ',"v'aw-hav-taw ays (Hashem) e-lo-ke-chaw",'Love Hashem, your G-d,'],
   ['בְּכָל לְבָבְךָ וּבְכָל נַפְשְׁךָ וּבְכָל מְאֹדֶךָ',"b'chol l'vawv-chaw oo-v'chol naf-sh'chaw oo-v'chol m'o-de-chaw",'with all your heart, all your soul and all you have.'],
