@@ -918,10 +918,10 @@ const ITEMS = {
  "n:ף": {
   ido: [
     {"show":"בָּף","say":"bawf","parts":["בָּ","ף"],"partsSay":["baw","f"],"kind":"made"},
-    {"show":"עָף","say":"awf","parts":["awf"],"mean":"flies","real":true,"kind":"real"}
+    {"show":"עָף","say":"awf","parts":["awf"],"mean":"it flies","real":true,"kind":"real"}
   ],
   wedo: [
-    {"show":"עָף","say":"awf","kind":"real","mean":"flies"},
+    {"show":"עָף","say":"awf","kind":"real","mean":"it flies"},
     {"show":"הָמָף","say":"haw-mawf","kind":"made"},
     {"show":"אָגָף","say":"aw-gawf","kind":"made"}
   ],
@@ -1272,7 +1272,7 @@ const ITEMS = {
     {"show":"חָדָשׁ","say":"chaw-dawsh","kind":"real","mean":"new"}
   ],
   check2: [
-    {"show":"עָף","say":"awf","kind":"real","mean":"flies"},
+    {"show":"עָף","say":"awf","kind":"real","mean":"it flies"},
     {"show":"דָּר","say":"dawr","kind":"real","mean":"lives"},
     {"show":"רָעָב","say":"raw-awv","kind":"real","mean":"hungry"},
     {"show":"נָחָשׁ","say":"naw-chawsh","kind":"real","mean":"a snake"},
@@ -2660,7 +2660,7 @@ const BANK = {
  "B:פִּ": [
   {"show":"פִּב","say":"piv","kind":"made"},
   {"show":"פִּד","say":"pid","kind":"made"},
-  {"show":"פִּז","say":"piz","kind":"made"}
+  {"show":"פִּל","say":"pil","kind":"made"}
  ],
  "B:פִ": [
   {"show":"אִפִב","say":"ee-fiv","kind":"made"},

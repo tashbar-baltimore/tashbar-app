@@ -83,4 +83,11 @@ function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d
   const src=require('fs').readFileSync(require('path').join(__dirname,'../public/heart.js'),'utf8');
   ok(!/\b(in a row|lose|lost|wrong|fail\w*|other boys|behind)\b/i.test(src.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/.*$/gm,'')), 'no streak, loss, failure or comparison words in what heart.js says'); }
 
+// 5. his shelf: only real words he earned, at most 5, his order; a second tap takes one down
+{ const S={}, ws=C.WORDS.slice(0,7).map(w=>w.show);
+  ws.forEach(w=>H.toShelf(S,w,ws)); ok(H.shelf(S,ws).length===H.SHELF && H.shelf(S,ws)[0]===ws[0].normalize('NFC'), 'his shelf holds 5 words, in the order he put them up');
+  H.toShelf(S,ws[1],ws); ok(H.shelf(S,ws).length===4 && !H.shelf(S,ws).includes(ws[1].normalize('NFC')), 'a second tap takes a word down');
+  H.toShelf(S,'בָּבָא',ws); H.toShelf(S,ws[6],ws.slice(0,5)); ok(H.shelf(S,ws).length===4, 'never a made-up word or a word he has not earned');
+  ok(H.shelf(S,ws.slice(2)).every(w=>ws.slice(2).map(x=>x.normalize('NFC')).includes(w)), 'the shelf shows only words he still has'); }
+
 console.log(bad?`heart: ${bad} FAILED`:'heart: all passed'); process.exit(bad?1:0);
