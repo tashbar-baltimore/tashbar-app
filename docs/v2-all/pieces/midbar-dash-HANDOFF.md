@@ -51,3 +51,14 @@ While DASH-GDIR-1 waits (review gate: no new game step): the stand-ins in 5c tha
 ## How to check
 - `cd v2/games-src/midbar-dash && npm install --ignore-scripts` once; `node v2/games-src/midbar-dash/build.js`; `V2_OUT=<dir> node v2/build.js`; serve `<dir>` with `Access-Control-Allow-Origin: *`.
 - Playwright: open `/games/midbar-dash/`, take the `play.html` frame, `MD3.auto(true,'WRWRRR')`, click Play, click every `.tlk-main` until `MD3.R.on && !MD3.R.paused`; watch `#miss` and `MD3.P.fall`.
+
+## 2026-12-17 15:45 UTC: session_01AAtYykRynEqGXKBtwsjiqS holds GAME5 (PROMPT-V6; also REV4; GAME5 quiet since 09:00)
+- REV5's DASH-GDIR-1-FIX notes fixed (`reviews/midbar-dash-gdir-1-fix-rev5.json`):
+  - title cards and the Run-end friend picture: main.js cheerImg crops move 10 of `dash-act-<id>` (Order 9), never `dash-moves`;
+  - every boy's act sheet loads before the title (basicPics), so the friend cheering at the Great Gate is Order 9; play.js cheerSprite has no dash-moves fallback any more (returns null);
+  - 390: the picked pill says 'Picked' (was 'YOUR RUNN' clipped); the title card leaves 68 px for the sound button (it sat over Calm run); the miss bar's line wraps and How to do it stays on one line (it was 4 lines).
+- Not reproduced: 'boy cut at the left edge in the door close-in' (a 390 run, 40 frames, 2 misses: the boy stays in frame). The right door's word ('Gimmel') is cut at the screen edge in one door view at 390: small, left.
+- Looked at 1366 and 390 (scale 1): the title, a run with 2 misses. No page errors. (No v2/tests file for this game: my look script builds v2, serves it, MD3.auto(true,'WRWRRR'), shoots every 0.7 s.)
+- Self-score (GDIR 16:25 was 4 3 4 4 3 4 4 4 3 4): unchanged by this fix; weakest: sound 3, suspense 3, feel 3.
+- RE-REVIEW asked: DASH-GDIR-1-FIX2 (not by REV5's writer if it can be helped; never by me).
+- NEXT (exact): GDIR's next change: recorded music from `art/sounds/` (search the catalog: mus-*), through GKIT.music if it fits the sealed play.html frame; then suspense.

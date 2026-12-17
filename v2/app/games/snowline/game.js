@@ -167,6 +167,7 @@ let cur = null, armed = false, seq = 0;
 function next() {
   if (!R || !$('#why')) return;
   $('#why').hidden = true; W.pause(false);   /* the card that paused the slope (How to do it) is gone: never leave him frozen with no button (G6 found it) */
+  lastMiss = null;   /* SNOW-GDIR-1 review: How to do it at the next gate explains that gate, never the one he missed before */
   let it = null, again = false;
   const due = R.again.findIndex(a => a.at <= R.k);
   if (due >= 0 && R.asked >= 1) { it = R.again.splice(due, 1)[0].it; again = true; }
@@ -189,13 +190,13 @@ function hint() {
   setTimeout(() => { if (h) h.hidden = true; }, 5000);
 }
 let lastMiss = null;
-function howTo(it) {
+function howTo(it, after) {   /* after: what Got it does next (from the miss card: ski on) */
   W.pause(true);
   const w = $('#why'); w.hidden = false; w.className = 'sl-why';
   const lm = lastMiss && document.querySelector('#skion') ? lastMiss : null; if (lm) it = lm.it;   /* opened over the miss card: the gate he just missed, its sounds and the rule first */
   const h = HP.howTo(it);
   w.innerHTML = '<h3>How to do it</h3>' + (lm ? HP.why(lm.it, lm.it.right) + '<p class="sl-rem"><b>Remember:</b> ' + esc(lm.rem) + '</p>' : '') + '<ol>' + h.steps.filter(s => !lm || lm.rem.indexOf(s.replace(/\.$/, '')) < 0).map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (lm && lm.it.kind === 'fit' && HP.safe(lm.it.right, lm.it.lv) ? '<p class="sl-ex">' + esc(lm.it.right) + ': ' + esc(HP.sounds(lm.it.right).join(' · ')) + '.</p>' : '') + (h.example && !lm ? '<p class="sl-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
-  S.speak(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; W.pause(false); };
+  S.speak(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; W.pause(false); if (after) after(); };
 }
 function choose(lane) {
   if (!armed || !cur || !W.gatesUp()) return;
@@ -286,11 +287,12 @@ function passed(ok) {
     const h = HP.howTo(it), w = $('#why'); w.hidden = false; w.className = 'sl-why miss';
     const rem = HP.remember(it, it.right);   /* his gate crossed out beside the right one (review 2), the sounds, the real rule */
     w.innerHTML = '<div class="sl-whyrow">' + guide([], 'tiny') + '<div><h3>' + HP.missSay(it, it.right).replace(/^./, c => c.toUpperCase()) + '</h3>'   /* a fit card says its sentence once, under the gates (re-review) */ +
-      '<div class="sl-pair"><span class="sl-mine"><small>You skied</small><s>' + esc(it.chosen) + '</s></span><span class="sl-good"><small>The right gate</small><b>' + esc(it.right) + '</b></span></div></div></div>' + go('Ski on', 'skion');
+      '<div class="sl-pair"><span class="sl-mine"><small>You skied</small><s>' + esc(it.chosen) + '</s></span><span class="sl-good"><small>The right gate</small><b>' + esc(it.right) + '</b></span></div></div></div>' + '<div class="sl-missgo"><button class="sl-how" id="mhow">How to do it</button>' + go('Ski on', 'skion') + '</div>';
     lastMiss = { it, rem };   /* GDIR 1: the sounds and the rule wait behind How to do it; the card is one line and the two gates */
     S.speak(HP.missSay(it, it.right));
     const run = R; let gone = false; const on = () => { if (gone || R !== run) return; gone = true; next(); };
-    $('#skion').onclick = on; setTimeout(on, 5200);
+    $('#skion').onclick = on; const auto = setTimeout(on, 5200);
+    $('#mhow').onclick = () => { clearTimeout(auto); howTo(it, on); };   /* on the card itself, so a phone can reach it (the question's button is under the card); he reads at his pace, Got it skis on */
     tag();
   }
   save();

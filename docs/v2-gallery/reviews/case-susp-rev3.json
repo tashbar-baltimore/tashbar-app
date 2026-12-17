@@ -1,0 +1,20 @@
+{
+ "batch": "CASE-SUSP (The Case Files, GDIR change 4: suspense)",
+ "reviewer": "independent (built none of the Case Files): session_011PPoh5VgKPRztGd3BkrBgd, seat REV3",
+ "date": "2026-12-17",
+ "kind": "game step review",
+ "version": "89fef462",
+ "how": "Read the change (c4d5f6e7d): next() turns the big clue on when the third-last note is taken (R.k is advanced first, so the tag counts 3, 2, 1), W.dark(1), the banner, tense music; finish() turns the dark off. Played M1 to its end as a boy with real taps at 1366 (a miss on the second-last note) and at 390 (a miss on the last note): 20 notes, then the big clue 3, 2, 1, then the missed note and its sibling come back as 'Again'. Keys of the notes seen checked against the bank (M1#23 clean, M1#10 'today.' missing its question mark). No page errors. node v2/tests/case.js: 11 ok, 0 FAIL (the street darkens to 1.00).",
+ "result": "Pass for the step, 0 wrong answers. Suspense: 4 at 1366 (the street goes dark, one lantern burns, 'The big clue: 3 left'), 3 at 390 until the countdown shows there.",
+ "wrong_answers": 0,
+ "notes": [
+  "1 (390): the countdown never shows on a phone: case.css line 88 hides '.cf-dochead small' under the phone width, so 'The big clue: 3 left' is gone, and the banner fades after a moment. Show the big-clue tag at 390 (only that tag), or put '3 left' on the lit lantern.",
+  "2 (honest count): a miss inside the last 3 brings back the missed note and a sibling (R.again: at R.k + 2 and R.k + 7), so after '1 left' come 2 more notes marked 'Again'. Count them in: 'left' = R.q.length − R.k + 1 + R.again.length, or keep the big clue on through the Again notes.",
+  "3 (seen, fine): the dark street keeps the note paper bright and every word readable at both sizes (GREAT-GAMES: effects never hide the words)."
+ ],
+ "top3_for_builder": [
+  "Show the countdown at 390",
+  "Count the Again notes in 'left'",
+  "Nothing else for this step"
+ ]
+}

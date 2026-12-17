@@ -86,7 +86,8 @@ const wDone = (wid) => (S.p.wc || '').indexOf(wid) >= 0;
 function freed() { return friends().filter((id, i) => wDone('W' + (i + 1))); }
 function rescueOf(wid) { const i = +String(wid).slice(1) - 1, f = friends(); return i < 3 ? { who: f[i], name: NAMES[f[i]] } : wid === 'W4' ? { thing: T.lantern } : wid === 'W5' ? { thing: T.water } : { thing: T.home }; }
 const CHEER = {};
-function cheerImg(id) { if (CHEER[id]) return CHEER[id]; const sh = D.sheets[id], c = sh && crop('dash-moves-' + id, [5 * sh.moves[0], 0, sh.moves[0], sh.moves[1]], 0); if (!c) return ''; try { return (CHEER[id] = c.toDataURL('image/png')); } catch (e) { return ''; } }
+/* the cheer is move 10 of the boy's Order 9 action sheet (REV5, DASH-GDIR-1-FIX: the old dash-moves drawings broke art rule f); no old drawing as a fallback */
+function cheerImg(id) { if (CHEER[id]) return CHEER[id]; const j = joined('dash-act-' + id), fw = j && j.width / 16, c = j && crop('dash-act-' + id, [9 * fw, 0, fw, j.height], 0); if (!c) return ''; try { return (CHEER[id] = c.toDataURL('image/png')); } catch (e) { return ''; } }
 const lightLeft = () => Math.max(0, (S.p.lt || 0) - (S.p.ls || 0));
 /* MY CAMP (2.0, HoS 2026-12-15: "upgrades ... purpose"): the light he earns by reading builds his own camp, one piece at a time.
    Each piece he builds stands in the camp he runs into at the end of every run (scene.js buildCamp). Prices climb; nothing is ever lost. */
@@ -125,7 +126,7 @@ function campBuild() { const nx = campNext(); if (!nx || lightLeft() < nx.cost) 
 
 /* ---------------- boot ---------------- */
 const TEXPICS = ['game-tex-sandstone', 'game-tex-planks', 'game-tex-water', 'game-tex-canyon', 'game-tex-sand', 'game-tex-rope'];   /* RULES 17: real textures from the library */
-function basicPics(rn) { return TEXPICS.concat(['dash-treasure', 'dash-props-camp', 'dash-props-oasis', 'dash-gazelle-run', 'dash-hawk-fly', 'dash-plaques', 'dash-door-rooms', 'dash-camel-run', 'dash-ride-' + rn, 'dash-zeidy', 'dash-stars'].concat(RUNNERS.map((id) => 'dash-run-' + id), RUNNERS.map((id) => 'dash-moves-' + id), RUNNERS.map((id) => 'dash-run16-' + id), ['dash-turn-' + rn, 'dash-act-' + rn])); }
+function basicPics(rn) { return TEXPICS.concat(['dash-treasure', 'dash-props-camp', 'dash-props-oasis', 'dash-gazelle-run', 'dash-hawk-fly', 'dash-plaques', 'dash-door-rooms', 'dash-camel-run', 'dash-ride-' + rn, 'dash-zeidy', 'dash-stars'].concat(RUNNERS.map((id) => 'dash-run-' + id), RUNNERS.map((id) => 'dash-moves-' + id), RUNNERS.map((id) => 'dash-run16-' + id), RUNNERS.map((id) => 'dash-act-' + id), ['dash-turn-' + rn])); }   /* every boy's act sheet: his title card and his cheer at the Great Gate (REV5) */
 function worldPics(wid) { const th = THEMES[wid], keys = { dunes: ['oasis'], springs: ['bridge', 'oasis'], camp: ['camp', 'oasis'] }[th.props] || [th.props], out = [th.sky, th.far, th.mid, th.dunes, th.path, 'dash-open-' + wid.toLowerCase()];
   keys.forEach((k) => (D.props[k] || []).forEach((p) => out.push(p.pic))); D.props.oasis.slice(0, 3).forEach((p) => out.push(p.pic)); D.props.camp.slice(0, 2).forEach((p) => out.push(p.pic)); if (+wid.slice(1) <= 3) out.push('dash-great-gate-' + wid.slice(1));
   return out.filter((x, i, a) => x && a.indexOf(x) === i && D.art[x]); }
@@ -150,7 +151,7 @@ function title() {
   const lost = S.p.r0 ? friends().filter((id) => freed().indexOf(id) < 0) : [];
   const tiles = RUNNERS.map((id) => { const on = id === S.rn, lk = lost.indexOf(id) >= 0, img = cheerImg(id);
     return lk ? '<button type="button" class="tlk tlk-tile m3-lost" disabled aria-disabled="true">' + (img ? '<img alt="" src="' + img + '">' : '') + '<b>' + NAMES[id] + '</b>' + K.pill('lock', 'Lost') + '</button>'
-      : '<button type="button" class="tlk tlk-tile' + (on ? ' m3-pick' : '') + '" data-m3="rn" data-id="' + id + '" aria-pressed="' + on + '">' + (img ? '<img alt="" src="' + img + '">' : '') + '<b>' + NAMES[id] + '</b>' + (on ? K.pill('now', 'Your runner') : '') + '</button>'; }).join('');
+      : '<button type="button" class="tlk tlk-tile' + (on ? ' m3-pick' : '') + '" data-m3="rn" data-id="' + id + '" aria-pressed="' + on + '">' + (img ? '<img alt="" src="' + img + '">' : '') + '<b>' + NAMES[id] + '</b>' + (on ? K.pill('now', 'Picked') : '') + '</button>'; }).join('');
   const fi = LE.fixInfo(S.p), di = LE.dayInfo(S.p, Date.now());
   screen('<div class="m3-scr m3-title"><h1 class="m3-logo" data-t="Midbar Dash">Midbar Dash</h1><div class="m3-card">' +
     '<p class="m3-line">' + E(S.focus ? T.titleCalm : T.title) + '</p><div class="m3-runners">' + tiles + '</div>' +
