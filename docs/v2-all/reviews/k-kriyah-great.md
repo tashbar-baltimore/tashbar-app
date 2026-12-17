@@ -20,6 +20,13 @@
 1. **Words about the app, shown to a 5-year-old, on every screen** (CLAUDE.md "One door": no words about the app): "The letter sounds are the computer voice for now; the rebbe's own recording will replace them." (`engine.js` line 196). Move it to the staff side or the card.
 2. **Rule 13 (round a and g):** the K pages set `Nunito, "Varela Round"` (`engine.js` line 119), whose printed a is the curly one ("Mendy's first day"). FIX2 (2026-12-16) moved "every Kindergarten page" to Andika, but this engine still names Nunito first. Andika, as the stage.
 
+## Two more stops looked at (03:50 UTC): Look-Alike Detective (u1g2) and Find the Mistake (u1g4), 1366
+- **Detective:** two painted houses with Beis and Veis on the roofs; "A dot! Someone is home. Beis!" and Mendy in the window of the dot house. A lovely picture of the rule a 5-year-old can hold. He drags each letter to its house.
+- **Find the Mistake:** Yaakov (painted) holds up a letter card: "Yaakov says this is a Beis. Is he right? ... No dot. That is not a Beis!" A "Who's right?" a K boy can do.
+- Both open with about 10 s of "Watch me" before he may touch anything; fine for a first meeting, long on the 5th visit (a "skip the show" after he has passed the stop once).
+- The staff line ("The letter sounds are the computer voice ...") shows on the path and the story stop, not inside these two.
+- Misses were not tried (they need a real drag): next round.
+
 ## The one change per weak score
 1. **Suspense (2):** each unit ends with a small big moment for a K boy: the letters he learned light up the cheder door and Mendy walks in to cheers (from the art kit).
 2. **Movement (3):** Mendy and Tatty walk along the path between stops; the rebbe nods and smiles when the boy taps right.

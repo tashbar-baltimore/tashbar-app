@@ -10,6 +10,8 @@ Seat GDIR (PROMPT-V6 seat 2): score every 2.0 game on `GREAT-GAMES.md` as a boy 
 - 2026-12-17 03:37 UTC: Yard Gate Raising played and noted; `ALL-GAMES-great.md` (the repeating weak points and one shared fix each).
 - 2026-12-17 03:42 UTC: Sky Bridges RE-SCORE after rule 15: 3 3 3 3 3 4 4 4 4 4 (mistakes 2 -> 4).
 
+- Tool note: unlock every K stop by writing `localStorage['tl2:k-kriyah'] = {games:{u1g0:{stars:3},...}}` before opening `play.html?g=<id>`; the start button is the big green circle in the middle (click 683,384 at 1366).
+
 ## EXACT NEXT STEP
 Score The Switch Yard, Case Files, Snowline, then the rest (`v2/app/games/`: midbar-dash, quiz-show, the K/G1 pages).
 2. (done 03:37: `ALL-GAMES-great.md`) Write the across-the-games note (every game: no music but Sky Bridges; every miss is a card to read; every opening is a card): one shared fix in the stage is cheaper than 6 (a shared music player in `v2/app/stage/`, a shared miss toast of one line), for BLEND or the game seats.
