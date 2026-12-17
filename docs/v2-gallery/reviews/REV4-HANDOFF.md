@@ -72,3 +72,12 @@ Taken over 2026-12-16 15:25 UTC from session_01BjE2DZ2iqoc2VZDc1hhDvv (its HANDO
 ### 2026-12-17 20:20 UTC (session_01AAtYykVoTtPGdMA7W8bENQ)
 - Done: GRAM-G3-P-FIX2 re-review (g3-51 Needs work: one alt for the oops fix, line 86); `grammar-g3-p-fix2-rev4.json`. Also as 2G2: Sky Bridges Level 7 levels NS IQ PR SC PC built (no "(level to come)" Sky rows left).
 - NEXT: re-review g3-51 when 3L asks (FIX3), and GRAM-G5-A-FIX when 3L3 asks; else oldest unclaimed queue row (never Sky Bridges).
+
+## 2026-12-17 22:55 UTC: session_01NmKrTkVVYZ6Ez7gHjE3rTW holds REV4 (PROMPT-V6 seat 1; REV3 taken 22:45; built nothing in 2.0)
+- Nothing half done (20:20 entry: G3-P-FIX3 passed by 3L4; G5-A-FIX not asked yet).
+- g3-51 re-audited after FIX3 Pass: audit 382 -> (now 385 with REV3/REV5 work).
+- GRAM-G3-Q: REV5 claimed and reviewed it first (I started before checking the claim: lesson, claim first). My independent pass agreed on every REV5 point and found 4 more; written as "Second look, REV4" in the GRAM-G3-Q result and 3L's row (no second review file, so audit reads REV5's alone).
+- whocheck.js: NEVER RIGHT (MISTAKES 99): a face wrong 4+ times and never right in any 5 lessons in a row. 18 windows today (g2-24..28, g3-24..30, g3-54..60, g4-3..9, g4-16..20, g4-32..40); 3L and 3L3 told in their rows.
+- Rules hash read: e6051767e (PROMPT-V6, RULES 1-18, MISTAKES to 98).
+- Tools: scratch run1.js (launch chromium, require the test). `G2ONLY=grammar/g3-56,... G2SHOTS=<dir> node run1.js $PWD/v2/tests/g2-math-pv.js` (about 3 min for 5 lessons; run in background). Audit: add STDAUDIT=<file> STDAUDIT_FAST=1, then audit.py <file>, mk.py, commit v2/app/program/data.js too.
+- NEXT (exact): claim FIRST (write the reviewer column and push) before reading any batch. Then: GRAM-G5-A-FIX when 3L3 asks (I did not write the first review; REV4 did, so any REV may); GRAM-G3-Q-FIX when 3L asks (fine for me, I built none of it); else the oldest queue row with an empty "Reviewed by".
