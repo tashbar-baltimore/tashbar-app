@@ -1012,6 +1012,13 @@ DONE (steps 10-11):
   (two columns beside the window), and at the end the card steps aside while a new light flares, then comes back (play-room saves room-<W>-end.png with OUT=).
   FOR the painted rooms: a phone sees only the picture's middle, so spots near the sides are off its screen; when the pictures come, check at 390
   and, if needed, give rooms.json a `phone` spot list (room.js reads it on a tall screen; with none, when spots fall off a phone's screen, two columns at its edges; tried with made-up pictures).
+TAKEN OVER 2026-12-17 13:29 UTC by session_01NmKrTixziHtRZZQrFBNU7P (quiet since 08:01). Rooms pictures: not in yet (issue #1489, `art/pics` has no kk-room).
+- FIXED (8c01cce): play-room.js served /lib/ from public/, which is git-ignored and filled only by tools/site-art.js; GitHub's kriyah job never runs
+  site-art, so there the room fell back to 2D and play-room FAILED ("the lesson opens indoors"). It now serves three.js from web/vendor/three, as
+  play-doors does. Passes from a clean checkout at both sizes. (A scratch sweep with motion on must do the same.)
+- Looked: a phone where 3D cannot load (lib 404) gets the 2D land with the card at the top of the wall, fine. A motion-on sweep with SPEED=3
+  can catch a card mid-slide and call it "off the screen": not a fault on screen.
+- REVIEW: #1510 Adon Olam and #1511 Morning brachos read letter by letter, all right; FOR LIB (LANES): the book lacks the first and last brachos.
 NEXT (exact):
 1. When KRIAH-ROOMS-1 arrives and ROOMS-ART has run room-intake: open each room (scratch look.js I=<first lesson of the land>), set
    `size`, check the card sits on the stand at both sizes and the spots read well; play-room.js then runs on the painted Fortress room
