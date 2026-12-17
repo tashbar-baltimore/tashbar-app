@@ -84,7 +84,7 @@ GRU({
       B('We see a baby goat!', 'Fix it. Build it right.', 'Eli and I: <b>We</b>.', ['he'], { from: 'He see a baby goat!', to: 'We see a baby goat!' })
     ] },
   oops: { who: 'Naftali', say: 'Naftali wrote this. What went wrong?', wrote: 'Naftali wrote: <b>The goats are soft. It are warm.</b>',
-    opts: ['Nothing is wrong.', 'More than one goat: They are warm.', 'One man needs he: He are warm.'], right: 1,
+    opts: ['Nothing is wrong.', 'More than one goat: They are warm.', 'It needs we: We are warm.'], right: 1,
     why: 'The goats are more than one: <b>they</b>.', pay: 'They are warm!',
     fix: B('They are warm.', 'Fix it. Build it right.', 'More than one: <b>They</b>.', ['it']) },
   mixed: [
