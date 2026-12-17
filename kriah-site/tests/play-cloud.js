@@ -19,9 +19,9 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   ok(/^[A-Z2-9]{6}$/.test(code), 'rebbe made a class: '+code);
   const P = await open(); await account(P, 'parent@example.com');
   await KK.named(P, 'Moshe'); ok(true, 'sign-up on a signed-in copy: who, account, his name, the microphone and the agreement'); await KK.adult(P); await P.waitForSelector('[data-go=check]'); await P.click('[data-go=check]'); await P.click('#fgo');
-  for (let n=0; n<12; n++) { if (await P.$('#tdone')) await P.click('#tdone'); else await P.click('[data-a=RIGHT]'); }
-  await P.click('[data-go=home], [data-go=court]'); await KK.adult(P); await P.waitForTimeout(2500);
-  await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]', {force:true}); await KK.adult(P); await P.waitForSelector('[data-go=check], [data-go=today]');
+  await KK.place(P);   // THE ONE SYSTEM placement: all right, then the grown-up starts him at the first lesson
+  await P.waitForTimeout(2500);
+  await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]', {force:true}); await KK.adult(P); await P.waitForSelector('[data-go=check], [data-go=lesson]');
   ok(await P.evaluate(()=>Object.keys(window.__kriah.K.S.items).length) >= 10, 'his answers were saved on the server and came back');
   await P.click('[data-go=boys]'); await P.waitForSelector('[data-join]'); await P.fill('[data-code]', 'WRONG2'); await P.click('[data-join]');
   await P.waitForFunction(()=>/not found/.test(document.getElementById('err2').textContent)); ok(true, 'a wrong code is refused kindly');
@@ -38,9 +38,13 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   ok((await R.$$('.lessonbox .pegcard')).length === 2 && (await R.$$('.lessonbox .lcard')).length >= 8, 'the lesson shows both memory pictures and cards to read');
   await R.click('[data-cboy]'); await KK.adult(R); await R.waitForSelector('[data-go=check]'); ok(true, 'rebbe can practice with him');
   // every practice is recorded; recordings carry no name (read here with the emulator's admin key)
-  await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]', {force:true}); await KK.adult(P); await P.click('[data-go=check], [data-go=today]');
-  await P.waitForSelector('[data-a=RIGHT], #tdone'); let sawDot = false;
-  for (let n=0; n<6; n++) { if (await P.$('#fixdone')) { await P.click('#fixdone'); continue; } if (await P.$('#tdone')) { await P.click('#tdone'); continue; } if(!await P.$('[data-a=RIGHT]')) break; await P.waitForTimeout(700); sawDot = sawDot || !!(await P.$('.kkmic')); await P.click(n===3?'[data-a=STUCK]':'[data-a=RIGHT]'); }
+  await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]', {force:true}); await KK.adult(P); await P.click('[data-go=lesson]');
+  await P.waitForSelector('.qgo.in', {timeout:20000}); let sawDot = false;   // today's lesson (the course), with his voice recorded
+  for (let n=0, r=0; n<200 && r<6; n++) {
+    if (await P.$('.qorb:not(.on)')) { for (let i=0;i<3;i++) { await P.click('.qorb:not(.on)', {force:true, timeout:3000}).catch(()=>{}); await P.waitForTimeout(60); } await P.waitForTimeout(700); continue; }
+    if (await P.$('.qadult:not([hidden]) .qok')) { await P.waitForTimeout(700); sawDot = sawDot || !!(await P.$('.kkmic')); await P.click(r===3?'.qno':'.qok', {force:true, timeout:3000}).catch(()=>{}); r++; await P.waitForTimeout(900); continue; }
+    if (await P.$('.qgo.in')) { await P.click('.qgo', {force:true, timeout:3000}).catch(()=>{}); await P.waitForTimeout(450); continue; }
+    await P.waitForTimeout(250); }
   ok(sawDot, 'the glowing microphone shows while he practices');
   await P.waitForTimeout(1500); const L = await P.evaluate(()=>__kriah.Store.library());
   ok(L && L.clips>0 && L.readers>0 && Object.keys(L.steps).length>0, 'the Voice Library counts the recordings and readers, with no names: '+JSON.stringify({clips:L&&L.clips, readers:L&&L.readers}));

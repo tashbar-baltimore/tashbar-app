@@ -588,8 +588,9 @@ What the HoS asked (2026-12-17): "a real system that works and really takes kids
   now shows the pair he really mixes up first (course.js `out.teach`). A lesson's end saves the weekly snapshot (report "Week by
   week"). play-pegs.js / play-fixpeg.js retired; play-lessonfix.js (look-alike card, beat and word pictures, the rule) and
   play-local.js (three real lessons; games via the Garden) replace them. ONE-LADDER.md "Done 2026-12-17 (B7 step 2)".
-- Open: play-cloud.js (emulators only, not in CI) still clicks the old checkup's `[data-a=RIGHT]`; it needs the placement buttons
-  (`.place [data-a="1"]`) and the lesson (`[data-go=lesson]`, quest `.qok`). Not run here (needs the Firebase emulators).
+- Open: play-cloud.js (emulators only, not in CI) now walks placement (`KK.place`) and plays Today's lesson (quest `.qok`, a slip
+  on the 4th read) instead of the old checkup and practice. **NOT RUN**: firebase-tools exits silently in this container. Whoever
+  has the emulators: `cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/play-cloud.js"`.
 - **NEXT (SPINE)**: the PR after the HoS looks at the preview (FRONT updates it from claude/kriyah-system). The race's plaque in the
   Garden (FRONT, gate.js); then the race button leaves the grown-up page.
 
