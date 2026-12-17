@@ -1,0 +1,26 @@
+{
+ "batch": "CASE-GDIR-1 (The Case Files: a miss is seen, not read; GDIR change 1, RULES 15)",
+ "reviewer": "independent (seat 2L0, session_01Ub8m77CfucazecRnTjQSGv; built none of The Case Files)",
+ "date": "2026-12-17",
+ "kind": "game",
+ "how": "Read the diff of 7dc3ce4d (game.js miss/showOnPaper/whyCard, world.js miss: smoke puff, blown note, head shake, slump; case.css). Ran node v2/tests/case.js: 5 OK, 0 FAIL (it now fails a card over the street, no fix shown on the note, a line over 20 words). Built 2.0 and played K1 at 1366x768 and A1 at 390x844 with a wrong stamp on purpose, pictures at about 0.5, 1.3 and 2.4 s. Bank check: 536 documents; kinds spot 255 (93 clean), pick 118, type 71, fix 67, multi 19, order 6; every non-clean fix has a word that changes, so the red-then-gold flip has something to show.",
+ "verdict": "Pass",
+ "wrong_answers": [],
+ "scores_rule15": {
+  "seen_not_read": 4,
+  "what_was_wrong_visible": 4,
+  "one_short_line": 4,
+  "nothing_covers_the_spot": 4
+ },
+ "seen": [
+  "390 A1 'The postman hasnt come yet.' (fix): the glowing word turns red with a caret where the apostrophe goes, the right stamp rings gold; then 'hasn't' sits on the note in green and gold; one line 'Has not: the o goes, and the apostrophe takes its place: hasn't.' and Next in the tools' place; Reb Tzvi and the boys stay in view above.",
+  "1366 K1 'Early this morning the bell rang.' (fix): 'morning,' in gold on the note, the line and Next below; a grey puff of smoke over the first lantern on the left, a pale false note drifting up the street toward Town Hall.",
+  "How to do it after a miss opens the full card (note, fixed note, Remember) and closes back to the street."
+ ],
+ "changes": [
+  "(1) The street half is real but small at 1366: the puff is at the first lantern by the left edge, the false note is a pale sliver in the middle distance, and the head shake is a small tilt. The eye is on the note, so make the town's answer land near it: puff the lantern nearest the walkers (or the one just ahead of them), make the false note bigger and closer before it blows away, and a clear 2-3 shake of Reb Tzvi's head.",
+  "(2) The wrong stamp the boy picked shows red for only 1.6 s, then the tools go; on the note only the right word stays. For a pick or fix, put his own stamp's word on the note in red first (struck), then the right one in gold, so what he did and the fix are both seen in the same place (MISTAKES 70: the mistake shows where he looks).",
+  "(3) Stand-in (6), the flying notes, are plain planes: already listed in the HANDOFF for GAME-E4-3; keep it on GDIR's list until a paper picture is in."
+ ],
+ "note": "Rule 15 is met for the change GDIR asked for. GDIR re-scores Mistakes (6) and Feel (5); this review does not score the 10 ingredients."
+}
