@@ -918,8 +918,15 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   fallback), E16 the new-rank ceremony (General kneels then cheers; W.ceremony(v): half circle or aisle of honour, alternating via
   localStorage kk:cere; ~11 s; nothing waits on it). **FOR HEART:** the ceremony is in (court3 `o.rose`); "skippable by the grown-up" is met
   because no door or button waits on it; your crown/praise lines can hook in there (gate.js court3, the `if(o.rose)` block).
-- NEXT: the road and the gate feel (WORLD-PLAN 1.1: the kingdom alive outside: more life by the
-  water, birds, the light); when ROOMS-2 door leaves arrive, use them in `D.leaves`; keep play-doors, play-local passing.
+- 13:30 UTC seat taken over by session_018i8rBsNbWGqD9z6pSVr2Zf (quiet since 07:25).
+- 13:50 DONE (3c0af92) WORLD-PLAN 1.1, the kingdom alive outside: the floating motes glow gold (gate.js dot(): the glow faded to black,
+  which drew grey rings like dust on the sky; it now fades to the same colour, see-through, for any colour code); soft cloud shadows
+  drift over the lawn, road and courtyard (world.js `clouds`: one see-through plane, still under reduced motion); the gate's two painted
+  fountains spray like the courtyard's (world.js `spray()`, tops measured on kk2-gate-wall at x 101/1007, y 312). Birds were already in
+  (gate.js). Frame times (software 3D here) the same before and after: 1366 road 50/83 ms median/p95, court 33-50/50; 390: 17/33.
+  play-doors passes (20 ok, 0 page errors).
+- NEXT: when ROOMS-2 door leaves arrive (none in the Art Inbox at 13:40), use them in `D.leaves`; keep play-doors, play-local passing.
+  Meanwhile REVIEW.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
 **FOR HEART (REVIEW, session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17, read dab2248 heart.js + its app.js/quest.js hooks; heart.test passes):**
