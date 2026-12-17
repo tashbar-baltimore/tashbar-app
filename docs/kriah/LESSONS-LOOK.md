@@ -27,6 +27,17 @@ Status 2026-12-17: **all 67 looked at and right** (the Chumash Hall, 62-66, adde
 moves on; one gold button; nothing off the screen; no page errors). Waits: the rebbe's questions (HANDOFF "For the rebbe");
 a second eye (REVIEW/CHECK) on the 31 items replaced here: DONE 2026-12-17 14:03 by REVIEW (session_018i8rBsNbWGqD9z6pSVr2Zf, not the writer): every one of the 31 (e6e1f93) read letter by letter, nekudah by nekudah, with its sound: all right (no bare Ches after ee/ay/eh/o/oo; Veis/Sav soft after a vowel; dotted first letters); גִּט had already become גִּל (de66d19); check-items passes.
 
+## Replay on the pre-live system, 2026-12-17 night (session_011PPoh2wn7ryzmSmxkXxMRT, LESSONS)
+All 67 played again with `play-lessons.js` at 390 wide and 1366x768 on today's branch (painted rooms for the Fortress, Bridge and
+Golden Gate lands; the others on their land picture until ROOMS-ART brings their rooms; VOICE's spoken lines; cards fitted to the
+stand): **every lesson plays to the end, passes and moves on, at both sizes; one gold button; nothing off the screen; 0 page errors.**
+Pictures of meet, model, read, fix it, check and end looked at for every land; every Hebrew item on them read mark by mark (spot
+checks against the code points: צַוָט, שֵׁסִב, מֶרַם, מֹפִץ, שִׂיף).
+- **Fixed:** lesson 0's Kometz card printed מָ (Mem comes in lesson 16): now אָ (Alef + Kometz, both taught in lesson 0). The
+  Kometz memory picture (the school poster) still shows Mem: the poster's own way, kept.
+- Right as is: rows of single beats with הָ (בָּ הָ גָּ) are beats, not words, so the end-of-word Hei rule does not apply.
+- Waits: the painted rooms for the Tower, Hall of Secrets, Siddur Palace and Chumash Hall lands (ROOMS-ART); the rebbe's questions.
+
 ## Lesson by lesson
 | # | Lesson | Text read | Played (390 / 1366) | What I saw / fixed / waits |
 |---|---|---|---|---|

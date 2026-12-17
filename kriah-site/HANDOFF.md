@@ -872,8 +872,10 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
     memory picture (school poster, abp-nek-kometz) still shows Mem: the poster's own way, kept.
   - Looked at: 0-7 at 390, 0-16 at 1366 (Fortress and Bridge rooms): right. Rows of single beats with הָ (e.g. בָּ הָ גָּ) are beats, not
     words: the end-Hei rule is for words, so right.
-  - NEXT: finish looking at 17-66 at both sizes (OUT=<scratch> SIZES=390 node kriah-site/tests/play-lessons.js; ~1.5 min a lesson with
-    two running), then add a dated line to docs/kriah/LESSONS-LOOK.md.
+  - DONE 23:20 (sandbox clock): all 67 replayed at 390 and 1366: every one plays to the end, 0 failures, 0 page errors; pictures of every
+    land looked at, items read mark by mark. Written in docs/kriah/LESSONS-LOOK.md ("Replay on the pre-live system").
+  - NEXT: each painted room ROOMS-ART brings in (Tower and later): FROM/TO that land's lessons at 390 and 1366 and look at the cards on
+    its stand (fit()); each new lesson the day it lands; when the HoS's feedback names a lesson, FEEDBACK first.
 ## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
 - **2026-12-17 19:50 UTC (session_011PPoh4DA7eJxjHHFkHx1ne took over CHECK):** a second, separate reader
   (`tests/check-reader2.js`, in tests/run.js) read all 1,840 course/BANK/chumash items: all agree; Kometz Katan words, the 89
