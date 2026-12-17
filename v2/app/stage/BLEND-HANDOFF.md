@@ -42,6 +42,8 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 - Sweep 06:05 UTC: every one of the 198 HALF.map lines opened straight from its link at 390: 0 page errors; each shows its line's title, or (the Yard) an order that matches the skill (K1 'Build 8', K3 '1 and ? make 10', pv4 '1 or 10 more or less'). Not kept as a kit test (8 minutes); script idea: load HALF.url(h) for each line, wait 3.5 s, collect pageerror.
 - 102 built lessons show "Coming soon" (Yard 41, Switch Yard 37, Case Files 13, Sky Bridges 10, Snowline 1): full list `v2/app/stage/COMING-SOON.md` for the game seats; half.js now prints the counts every run.
 - Stage (REV5 note in `g1-words-f-rev5.json`): at 390 the '10 in a row' banner sat on the progress bar, just above the question. `stage.css`: on phones it now sits on the top bar (top 8px, over the streak and money it announces); looked at 390 (g1-words/ws10). Goes into BLEND-4 (one batch waits at a time).
+- Reviewed WS-G2-D-FIX (1L's Level 2 spelling Units 26-30) while BLEND-4 waits: `g2-words-d-fix-blend.json`; ws26, ws30 Pass; ws27 one wrong answer (tadpole in 'a and silent e' tap), ws28 and ws29 a false rule each; MISTAKES 88; audit 326/337.
+- `node v2/app/stage/coming-soon.js` remakes COMING-SOON.md (run after mk.py).
 - Notes for game seats: 3G: D1's example says "red tells more about ball" (small first letter, rule 14; D2 had the same), and D1 could add how-many cars (two, three) for g2-26. 2G2: the gem counter shows a 💎 emoji (MISTAKES 10).
 
 ## Next (exact)
