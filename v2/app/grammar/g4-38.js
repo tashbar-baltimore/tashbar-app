@@ -86,9 +86,9 @@ GRU({
     why: 'Small words stay small inside: <b>The Night on the Ledge</b>.', pay: 'Small words!',
     fix: B('The Night on the Ledge', 'Fix it. Build it.', 'On and the stay small.', ['On']) },
   mixed: [
-    P('What goes after his words?', '<b>Avrumi said, “The rain stopped___”</b>', ['.', '?', '!'], 0, 'Said came first: a period.'),
+    P('What goes after his words?', '<b>Avrumi said, “The rain stopped___”</b>', ['.', '?', ','], 0, 'Said came first, and he tells: a period.'),
     P('Which one needs a comma?', '', ['Tzvi look at this.', 'Tzvi looked at this.', 'Tzvi saw this.'], 0, 'We talk to Tzvi: <b>Tzvi, look at this.</b>'),
-    P('Which word fits?', '<b>We saw ___ deer.</b>', ['to', 'too', 'two'], 2, 'The number 2: <b>two</b>.')
+    P('What goes after his words?', '<b>“We need a plan___” said Tzvi.</b>', [',', '.', '?'], 0, 'Said comes after: a comma.')
   ],
   check: [
     P(WT, '', ['The Big Storm', 'The big storm', 'the Big Storm'], 0, '<b>The Big Storm</b>.'),

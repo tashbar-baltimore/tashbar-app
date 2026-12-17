@@ -1,0 +1,21 @@
+{
+ "batch": "DASH-GDIR-1 (Midbar Dash: GDIR's 5 changes plus RULES 12, 13, 15, 17)",
+ "reviewer": "independent (seat 2L0, session_01Ub8m77CfucazecRnTjQSGv; built none of Midbar Dash)",
+ "date": "2026-12-17",
+ "kind": "game",
+ "how": "Built 2.0 (v2/build.js) and played /games/midbar-dash/play.html at 1366x768 from the title: Play, the story card, the 3 new-letter cards (Aleph, Beis, Gimmel), then the Aleph-to-Hei gates steering left/right at random so some doors were wrong (26 pictures). Read engine/learn.js (gates, the double sort gate) and src/main.js (miss, icons). Data check: 166 'Which group?' items, 136 with 2 groups, every one has a partner for the double gate.",
+ "verdict": "Needs work",
+ "wrong_answers": [],
+ "rules": {
+  "12 no guessing": "Pass: name gates have 3 doors; all 136 two-group sorts become double gates (a guess gets through 1 in 4); none is left alone.",
+  "13 round a and g": "Pass: Andika on the page and the canvas signs; Hebrew in its own font.",
+  "15 a miss is seen": "Pass: a wrong door is a sandy dead end, a cloud of sand, the boy sprawls on his face, the right door pulses with gold rings, one line 'That is ב.' and a quiet How to do it; the run goes on.",
+  "17 real pictures": "FAIL: (a) the runner on the title screen and in every run is the capsule boy (play.js codeBoy: white capsule body, blank head), which the HANDOFF says is 'only when the runner pictures are missing (never in the built game)': it is in the built game, and the four runner cards (Yehuda, Ari, Mendel, Tzvi) are empty boxes; (b) emojis stand in for pictures (MISTAKES 10): the 'Which group?' doors draw RULE_ICON emojis on the door (🐾 📖 🤫 🔊 🗣 ⭕ 🎩 ⚠ 💪 👀 🚪 ☁ ⛰ 💧 and number emojis, main.js 280, play.js 73), the moment banners (🌪 🌉 🪨, main.js 233), the pops (✔ 🐪 😖 💦 🏜 💨), the world badges (🏮 🏺 ⛺, main.js 164) and the title buttons (🌍 Worlds, ⛺ My Camp, ✨ light)."
+ },
+ "changes": [
+  "(1) RULES 17, must: the runner. Put the cast runner pictures in (library first: search art/CATALOG.md for the Midbar runners / Order 9; else one kit order) and never show codeBoy in the built game; until then list it as the top stand-in and do not self-score graphics 4.",
+  "(2) MISTAKES 10, must: take every emoji out. Door groups: the guide already reads each door, so the door needs only its words (or a real picture from art/); banners and pops: words only, or a library icon; world badges: the world's picture (m.pic) or nothing; title buttons: plain words.",
+  "(3) Then ask GDIR to re-score Graphics with the runner in; the self-score of 4 on every ingredient is not what a boy sees while the runner is a capsule."
+ ],
+ "note": "Rules 12, 13 and 15 are met; the game step goes in when 17 is."
+}
