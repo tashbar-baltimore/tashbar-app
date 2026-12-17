@@ -786,3 +786,12 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
 are until then; please check with SPINE. (2) For the rebbe, add: a Pasach closed by a Yud is now written "ai" for the grown-up
 (vai-hee, vai-yo-mer, v'kai-yawm; "ay" stays the Tzeirei sound); the doubling dot is written doubled in the course lists
 (hash-shaw-ma-yim) but not in brain.js's pesukim or some library lines (one way, his choice).
+
+## ROOMS-ART seat (the rooms' pictures, WORLD-PLAN section 3), session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17
+For: the rooms a boy reads in, lit skill by skill (one course, Alef to chumash, nothing random).
+- DONE 05:52 UTC: `orders/KRIAH-ROOMS-1.md` sent (Gmail thread 1a2828e1c4101d1e, from the 14 account): 12 rooms (11 lands incl. the Chumash Hall, plus his own room) x wait / glory / spots / stand lip / light off / light on = 73 pictures. The first email carried a placeholder line instead of the list; the full list followed as a reply in the same thread.
+- DONE: `orders/KRIAH-ROOMS-2.md` sent (Gmail thread 1a282900c9732ed9): 12 door frames + left/right leaves, the door light, 6 floating icons, 2 name plates = 45 pictures.
+- Decided (why): 12 light spots in EVERY room (lands have 2 to 12 skills; the code spreads a land's skills over its 12 spots, so the course can change without re-ordering). A `-spots.png` (red dots on the WAITING picture) per room so the spot positions are measured, not guessed. The library icon is a scroll WITHOUT handles (never like a sefer Torah). Stars are round glows, never five-pointed. Siddur and Chumash rooms and doors: "For the rebbe to look at before it is used".
+- NEXT: (1) `tools/room-spots.js`: read each `kk-room-*-spots.png`, find the red dots, write `public/rooms.json` ({land: {spots:[[x%,y%]...], stand:[...]}}) for ROOMS-STAGE; (2) a green-screen (#00FF00, magenta for tower2's door) to transparent step for arrivals that are not transparent; (3) teach `tools/site-art.js` to copy `kk-room-*`, `kk-door-*`, `kk-icon-*`.
+- Then: look in the Drive "Tashbar Art Inbox" and issue #1489 every few hours; check each arrival against its order and the picture rules (no letters, no crosses, no five-pointed stars, no people in rooms); bring in with catalog rows (`node tools/art-catalog.js`).
+- Waits on: the image account's pictures (ROOMS-1 Fortress room first).
