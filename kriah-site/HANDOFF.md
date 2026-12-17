@@ -792,7 +792,7 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
   runs in "other screens" by itself; keep each under ~15 minutes. tests/run.js still runs spine.test, check-items, check-library,
   sim-system (sweep).
 - **The HoS preview** (artifact on SHIP's account): https://claude.ai/artifact/Y9WmvWQaSRvQmMbADpwpRa (slug fc3b990a-f6e5-4ee3-853c-f3c2fbd4ea4d,
-  version 1797485394-8fe0). Looked at in the real viewer: loads, pictures in, no errors. The note for the HoS (what changed, 5 things to
+  version 1797489848-f02b from 0cd26f8, 06:44 UTC). Looked at in the real viewer: loads, pictures in, no errors. The note for the HoS (what changed, 5 things to
   try, what waits): https://claude.ai/artifact/HXeTw1yuzUPHogNiEEh4u5 (slug 85d99eb0-2931-4911-8f83-8cda4eb45c28), copy in `docs/kriah/HOS-PREVIEW-NOTE.html`.
   **How to update the preview (5 minutes):**
   1. `git pull`; `node kriah-site/tools/site-art.js` (copies art into public/, never committed)
@@ -801,6 +801,10 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
      A session on another account cannot republish SHIP's artifact: make a new one the same way and write its link here.
   4. Update the note's "Still waiting" (edit_version on the note) and write the new version here.
 - Checks run here, all pass: every play-*.js (except play-cloud), spine.test, check-items, check-library, `SIM_SWEEP=1` sim-system.
+- 06:45 full run of every screen test: all pass except **play-garden** (PROOF's test; its failures are findings, by design). G1-G4
+  (garden) were fixed by PROOF at 06:22; **L1 (LIB: a placed boy finds every book shut; books must open by course lesson) is open**,
+  LIB is on it (`claude/kriyah-lib-steps`). **The PR waits on L1 and the HoS's look.** play-lessons: 124 lesson walks pass
+  (~45 min in one go; ~11 min per GitHub piece).
 - **NEXT (SHIP):** wait for the HoS's look (HOS QUESTION below); meanwhile merge origin/main every few hours and after each seat's big
   step, re-run the checks, update the preview. When he says yes: open the one PR `claude/kriyah-system` -> main (pictures, what was
   checked, "For the rebbe to check" from the rebbe list in PROMPT section 4 and every seat's notes), then play the live site.
