@@ -74,7 +74,7 @@ Review 2026-12-15 (`docs/v2-all/reviews/builders-yard.md`, 8 must-fix). Done sin
 - Fixed on the way (old trap, MISTAKES 20): in E2 a missing part can be 0 (101 = 100 + ? + 1, 162 of 2673 items); Send stayed grey, so he was stuck. Send now works with the load as it is.
 - `v2/tests/yard.js`: bank check takes 24 levels; K3, K4, K2 played with the buttons (K3 a block at a time).
 - Looked at 1366 and 390: K2 miss (2 beams missing ghosts, 9 blocks fall), K3 order and misses (under and over 10), K4 at 390, K5 at 1366 and 390. No page errors.
-- Next: ask review YARD-K in LANES once yard.js passes.
+- Review YARD-K asked in LANES (05:25 UTC). While it waits: fix own notes, review others, bring in GAME-E5-2/3 when they arrive. After it passes: two CHANGES lines; then YARD-3 (A6 Compare, The Quarry to 9,999).
 
 ### YARD-K plan (kept for the record)
 BLEND's note: the 13 Kindergarten lessons (g0-math) end with no game half. The Yard fits five of them with blocks and beams only, reusing 1.0 kinds and their answer rules (as The Little Yard does: no new judge), numbers to 20 (tens to 100), slabs hidden, chapter c00 "The Tiny Yard" before c0:
