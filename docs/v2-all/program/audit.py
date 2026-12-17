@@ -46,6 +46,9 @@ def _rev_files():   # oldest first by first commit (2026-12-16: by name, "g2-wor
     return [x for x in out if not x[1].get('supersedes')] + [x for x in out if x[1].get('supersedes')]
 for f, d in _rev_files():
     items = d['lessons'].items() if isinstance(d.get('lessons'), dict) else [(d.get('id', ''), d)]
+    # a narrow re-review may give per-lesson scores at the top: "scores": {"g4-39": {...}} (2026-12-17, REV3: g4-39's pass was not read)
+    if not isinstance(d.get('lessons'), dict) and isinstance(d.get('scores'), dict) and d['scores'] and all(isinstance(x, dict) for x in d['scores'].values()):
+        items = [(('grammar/' + k) if re.match(r'^g\d-\d+$', k) else k, {'scores': v}) for k, v in d['scores'].items()]
     for k, v in items:
         sc = [x for x in (v.get('scores') or {}).values() if isinstance(x, (int, float))]
         if k.startswith('g2-math/'): k = k[8:]   # Level 2 math pages are named bare (add1): one key, so the newest review wins
