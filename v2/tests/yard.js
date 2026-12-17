@@ -63,7 +63,9 @@ module.exports = async function (browser) {
           }
           if (txt.split(/\s+/).length > 10 || /Remember/.test(txt)) out.fails.push('Yard ' + tag + ': the miss line is more than one short line: ' + txt.slice(0, 80));
           if (!seenMiss && process.env.YARD_SHOT) { await pg.waitForTimeout(load ? 0 : 2500); await pg.screenshot({ path: process.env.YARD_SHOT + '-' + w + '-' + lv + '-miss.png' }); }
-          seenMiss = true; sawWhy = sawWhy || !!txt; await pg.click('#gotit'); }
+          seenMiss = true; sawWhy = sawWhy || !!txt;
+          if (missed === 1) { await pg.click('#how'); await pg.waitForTimeout(300); }   /* How to do it over the miss card: its Got it must still move on (MISTAKES 20) */
+          await pg.click('#gotit'); }
         else await pg.waitForFunction(q => !window.__yard.state().R || window.__yard.state().seq !== q, seq0, { timeout: 60000 });
       }
       if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) out.fails.push('Yard ' + tag + ': wider than the screen');
