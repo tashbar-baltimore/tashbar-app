@@ -62,6 +62,6 @@ K.BANK.filter(i=>i.step==='dagesh').slice(0,4).forEach(i=>right(i.id)); sh = Lib
 assert.ok(sh.find(x=>x.b.id==='sukkah').open && !sh.find(x=>x.b.id==='moon').open, 'A dot that works twice opens "In the sukkah"; "A happy boy" waits for Pasach at the end');
 K.BANK.filter(i=>i.step==='endpasach').slice(0,4).forEach(i=>right(i.id)); sh = Lib.shelf(K);
 assert.ok(sh.find(x=>x.b.id==='moon').open, 'Pasach at the end opens "A happy boy"');
-assert.ok(!sh.find(x=>x.b.id==='adon').open, 'Adon Olam waits for whole siddur lines');
+assert.ok(!sh.find(x=>x.b.id==='adon').open && !sh.find(x=>x.b.id==='shachar').open, 'Adon Olam and the morning brachos wait for whole siddur lines');
 console.log(fails ? `library: ${fails} problem(s)` : `library: OK (${Lib.BOOKS.length} books, ${words} words, every sound spelled back)`);
 process.exit(fails ? 1 : 0);

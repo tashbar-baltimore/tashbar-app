@@ -473,7 +473,39 @@ How it was checked (2026-12-16): each word read by eye, letter by letter and nek
 |  | יִהְיֶה | Yud, Hei | chirik, segol | sheva2, quiet, two | yih-yeh |
 |  | בְּתִפְאָרָה | Beis, Suf, Fei, Alef, Reish, Hei | chirik, kometz | sheva, sheva2, quiet, two, long | b'sif-aw-raw |
 
-## 20. Shema: Veahavta (kodesh: for the rebbe to check)
+## 20. Morning brachos (kodesh: for the rebbe to check)
+
+| Line | Word | Letters | Nekudos | Needs | Sound |
+|---|---|---|---|---|---|
+| 1. Blessed are You, Hashem our G-d, King of the world, | בָּרוּךְ | Beis, Reish, Chaf sofis | kometz, shuruk | closed, two | baw-rooch |
+|  | אַתָּה | Alef, Tuf, Hei | pasach, kometz | dagesh, quiet, two | at-taw |
+|  | ה׳ |  |  | siddur | (Hashem) |
+|  | אֱלֹקֵינוּ | Alef, Lamed, Kuf, Nun | cholam, tzeirei, shuruk | chataf, yud, two, long | e-lo-kay-noo |
+|  | מֶלֶךְ | Mem, Lamed, Chaf sofis | segol | closed, two | me-lech |
+|  | הָעוֹלָם | Hei, Ayin, Lamed, Mem sofis | kometz, cholam | vav, closed, two, long | haw-o-lawm |
+| 2. Who opens the eyes of the blind. | פּוֹקֵחַ | Pei, Kuf, Ches | cholam, tzeirei, pasach | vav, endpasach, two, long | po-kay-ach |
+|  | עִוְרִים | Ayin, Vov, Reish, Mem sofis | chirik | sheva2, yud, closed, two | iv-reem |
+| 3. Who gives clothes to those who have none. | מַלְבִּישׁ | Mem, Lamed, Beis, Shin | pasach, chirik | sheva2, yud, closed, two | mal-beesh |
+|  | עֲרֻמִּים | Ayin, Reish, Mem, Mem sofis | kubutz, chirik | chataf, dagesh, yud, closed, two, long | a-room-meem |
+| 4. Who sets free those who are tied up. | מַתִּיר | Mem, Tuf, Reish | pasach, chirik | dagesh, yud, closed, two | mat-teer |
+|  | אֲסוּרִים | Alef, Samech, Reish, Mem sofis | shuruk, chirik | chataf, yud, closed, two, long | a-soo-reem |
+| 5. Who straightens those who are bent. | זוֹקֵף | Zayin, Kuf, Fei sofis | cholam, tzeirei | vav, closed, two | zo-kayf |
+|  | כְּפוּפִים | Kaf, Fei, Mem sofis | shuruk, chirik | sheva, yud, closed, two | k'foo-feem |
+| 6. Who spreads the earth over the water. | רוֹקַע | Reish, Kuf, Ayin | cholam, pasach | vav, closed, two | ro-ka |
+|  | הָאָרֶץ | Hei, Alef, Reish, Tzadik sofis | kometz, segol | closed, two, long | haw-aw-retz |
+|  | עַל | Ayin, Lamed | pasach | closed | al |
+|  | הַמָּיִם | Hei, Mem, Yud, Mem sofis | pasach, kometz, chirik | dagesh, closed, two, long | ham-maw-yim |
+| 7. Who makes ready the steps of a man. | הַמֵּכִין | Hei, Mem, Chaf, Nun sofis | pasach, tzeirei, chirik | dagesh, yud, closed, two, long | ham-may-cheen |
+|  | מִצְעֲדֵי | Mem, Tzadik, Ayin, Daled | chirik, tzeirei | sheva2, chataf, yud, two, long | mitz-a-day |
+|  | גָבֶר | Gimmel, Veis, Reish | kometz, segol | closed, two | gaw-ver |
+| 8. Who gives Yisrael strength. | אוֹזֵר | Alef, Zayin, Reish | cholam, tzeirei | vav, closed, two | o-zayr |
+|  | יִשְׂרָאֵל | Yud, Sin, Reish, Alef, Lamed | chirik, kometz, tzeirei | sheva2, closed, two, long | yis-raw-ayl |
+|  | בִּגְבוּרָה | Beis, Gimmel, Veis, Reish, Hei | chirik, shuruk, kometz | sheva2, quiet, two, long | big-voo-raw |
+| 9. Who crowns Yisrael with glory. | עוֹטֵר | Ayin, Tes, Reish | cholam, tzeirei | vav, closed, two | o-tayr |
+|  | יִשְׂרָאֵל | Yud, Sin, Reish, Alef, Lamed | chirik, kometz, tzeirei | sheva2, closed, two, long | yis-raw-ayl |
+|  | בְּתִפְאָרָה | Beis, Suf, Fei, Alef, Reish, Hei | chirik, kometz | sheva, sheva2, quiet, two, long | b'sif-aw-raw |
+
+## 21. Shema: Veahavta (kodesh: for the rebbe to check)
 
 | Line | Word | Letters | Nekudos | Needs | Sound |
 |---|---|---|---|---|---|

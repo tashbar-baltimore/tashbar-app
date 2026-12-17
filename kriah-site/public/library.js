@@ -236,6 +236,16 @@ const BOOKS = [
   ["לְבַדּוֹ יִמְלוֹךְ נוֹרָא","l'vad-do yim-loch no-raw",'He alone, awesome, will reign.'],
   ["וְהוּא הָיָה וְהוּא הֹוֶה","v'hoo haw-yaw v'hoo ho-veh",'He was, and He is,'],
   ["וְהוּא יִהְיֶה בְּתִפְאָרָה","v'hoo yih-yeh b'sif-aw-raw",'and He will be, in glory.']]},
+ {id:'shachar', name:'Morning brachos', cover:'פּוֹקֵחַ עִוְרִים', kodesh:true, needs:['line'], lines:[
+  ['בָּרוּךְ אַתָּה ה׳ אֱלֹקֵינוּ מֶלֶךְ הָעוֹלָם',"baw-rooch at-taw (Hashem) e-lo-kay-noo me-lech haw-o-lawm",'Blessed are You, Hashem our G-d, King of the world,'],
+  ['פּוֹקֵחַ עִוְרִים','po-kay-ach iv-reem','Who opens the eyes of the blind.'],
+  ['מַלְבִּישׁ עֲרֻמִּים','mal-beesh a-room-meem','Who gives clothes to those who have none.'],
+  ['מַתִּיר אֲסוּרִים','mat-teer a-soo-reem','Who sets free those who are tied up.'],
+  ["זוֹקֵף כְּפוּפִים","zo-kayf k'foo-feem",'Who straightens those who are bent.'],
+  ['רוֹקַע הָאָרֶץ עַל הַמָּיִם','ro-ka haw-aw-retz al ham-maw-yim','Who spreads the earth over the water.'],
+  ['הַמֵּכִין מִצְעֲדֵי גָבֶר','ham-may-cheen mitz-a-day gaw-ver','Who makes ready the steps of a man.'],
+  ['אוֹזֵר יִשְׂרָאֵל בִּגְבוּרָה','o-zayr yis-raw-ayl big-voo-raw','Who gives Yisrael strength.'],
+  ["עוֹטֵר יִשְׂרָאֵל בְּתִפְאָרָה","o-tayr yis-raw-ayl b'sif-aw-raw",'Who crowns Yisrael with glory.']]},
  {id:'shema', name:'Shema: Veahavta', cover:'שְׁמַע', kodesh:true, needs:['line'], lines:[
   ['וְאָהַבְתָּ אֵת ה׳ אֱלֹקֶיךָ',"v'aw-hav-taw ays (Hashem) e-lo-ke-chaw",'Love Hashem, your G-d,'],
   ['בְּכָל לְבָבְךָ וּבְכָל נַפְשְׁךָ וּבְכָל מְאֹדֶךָ',"b'chol l'vawv-chaw oo-v'chol naf-sh'chaw oo-v'chol m'o-de-chaw",'with all your heart, all your soul and all you have.'],
