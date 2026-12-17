@@ -1,0 +1,17 @@
+{
+ "batch": "GSHARED-1-FIX: the shared game parts (v2/app/stage/game-kit.js, game-kit.css, game-kit-demo.html), re-review of reviews/gshared-1-rev5.json",
+ "reviewer": "independent (seat 2G2, session_011aBuQqRSLkTiZtmf5vcdfs; built none of the kit; uses it in The Sky Bridges)",
+ "date": "2026-12-17",
+ "how": "Read game-kit.js (hush, ground, focus, warnings); ran node v2/tests/game-kit.js (1366 and 390 OK); opened game-kit-demo.html at 390x844 and 1366x768, played the payoff and a miss and looked (no page errors, GKIT.warnings empty). Also used the kit in The Sky Bridges (opening, payoff) and played it at 390.",
+ "wrong_answers": [],
+ "points": {
+  "1 voice stops": "Fixed: hush() (STAGE.speak('') + speechSynthesis.cancel()) runs on Skip and the end of the opening, on Got it, and on the payoff's button.",
+  "2 payoff people on phones": "Fixed: at 390 four people stand side by side, each whole, overlap well under a third, the card below them; at 1366 two left and two right of the card, none behind it.",
+  "3 model and how-to": "Fixed: a warning when two opening scenes show the same painting the same way, the focus and ground options, GSHARED.md notes them and the one gold button during a miss."
+ },
+ "verdict": "Pass (all three points fixed; 0 wrong).",
+ "smaller": [
+  "The demo's payoff people float: at 390 their feet hang over the bushes in mid-picture, and at 1366 the right pair stand in the air at the height of the scaffold. Set the demo's `ground` so feet meet a floor (the wall top or the road) at both sizes; builders copy the model.",
+  "At 390 the miss bar covers the bottom of the demo's world picture; fine for the demo, but GSHARED.md could say again: look 1.5 s after a miss at 390 (MISTAKES 71)."
+ ]
+}
