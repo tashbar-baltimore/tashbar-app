@@ -113,7 +113,7 @@ function pickRun(lv, race) {
   return q.slice(0, RUN);
 }
 function start(id, race) {
-  MUSIC.play(race ? 'game-music-boss' : 'game-music-city');
+  MUSIC.play(race ? 'game-music-boss' : 'game-music-city'); if (W) W.dusk(race ? 0.35 : 0);
   R = { lv: id, race: !!race, practice: !!(id && passed(id)), q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [] };
   S.mount({ grower: { label: race ? 'The Gate Raising' : 'Gate stones', slots: race ? RACE : RUN }, key: 'yard' });
   W.gateTo(0); W.quarterTo(0); W.upgrades(gear()); W.shot('wagon'); W.clearWagons();
@@ -275,7 +275,7 @@ function right(it, el) {
   const lane = proofLane(it), run = R; SFX.creak();
   /* GREAT-GAMES 5 (GDIR): an ordinary stone does not stop him: the crane takes the load and the next wagon rolls in while it swings; the camera goes to the gate only for the big stones (gold, a new house, halfway, the Gate Raising) */
   const gold = it.rush && performance.now() - it.t0 < RUSH_MS, nS = W.stones() + 1, big = R.race || gold || nS % 4 === 0 || nS === 10;
-  const lay = () => { W.lay((R.race && R.right >= RACE_PASS) || gold); SFX.stone(big); W.kick(big ? 0.45 : 0.25); };
+  const lay = () => { W.lay((R.race && R.right >= RACE_PASS) || gold); SFX.stone(big); if (R.race) W.dusk(0.35 + 0.65 * Math.min(1, R.right / RACE_PASS)); W.kick(big ? 0.45 : 0.25); };
   if (!big) { setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden';
       W.liftTo(lane, () => { if (R !== run) return; lay(); W.quarterTo(Math.floor(W.stones() / 4)); }, () => setTimeout(() => { if (R === run) next(); }, 120)); }, 250); save(); return; }
   setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden'; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; lay();
