@@ -2342,9 +2342,496 @@
   },
   {
    "name": "Reading comprehension",
-   "method": "Short text, a question, \"show me where it says so\", a picture he builds as he reads",
+   "method": "Her reading ladder (canva.md section 4): Levels 1-3 her decodable stories, Levels 3-5 her Reaching Higher unit shape (a story in short chunks, questions that climb from recall to why to what do you think and why, one word-study strand, the message), Levels 6-8 her Expressions; every question a tap, \"show me where it says so\". Plus the Reading Review Rooms.",
    "game": "The Word Tower (key words)",
-   "grades": "auto:review-room"
+   "grades": {
+    "1": [
+     {
+      "skill": "Read a short decodable story: who and what",
+      "lesson": "",
+      "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
+      "code": "RDG.L01.01",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "Where and when: find it in the story",
+      "lesson": "",
+      "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
+      "code": "RDG.L01.02",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "Words from the word bank in a story",
+      "lesson": "",
+      "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
+      "code": "RDG.L01.03",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "Retell: first, next, last",
+      "lesson": "",
+      "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
+      "code": "RDG.L01.04",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "The middah in the story (chesed, bikur cholim)",
+      "lesson": "",
+      "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
+      "code": "RDG.L01.05",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     }
+    ],
+    "2": [
+     {
+      "skill": "Who, what, where, when, and show where it says so",
+      "lesson": "",
+      "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
+      "code": "RDG.L02.01",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "Why did he do it? The reason in the story",
+      "lesson": "",
+      "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
+      "code": "RDG.L02.02",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "Retell a Chazal story in order (Choni, Gam Zu)",
+      "lesson": "",
+      "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
+      "code": "RDG.L02.03",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "A new word from the words around it",
+      "lesson": "",
+      "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
+      "code": "RDG.L02.04",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "The lesson of a middos story (lashon hara, shiluach haken)",
+      "lesson": "",
+      "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
+      "code": "RDG.L02.05",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     }
+    ],
+    "3": [
+     {
+      "skill": "Find the detail: who, what, where, when, and show where it says so",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L03.01",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: hunt a sound in the story (ee, ea)"
+     },
+     {
+      "skill": "Think about it: why did it happen?",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L03.02",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: base word + ing (drop the e)"
+     },
+     {
+      "skill": "Infer: what the clues tell you",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L03.03",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: nouns, and capitals on the proper ones"
+     },
+     {
+      "skill": "What do you think, and why? A reason from the story",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L03.04",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: homophones: where, were, wear"
+     },
+     {
+      "skill": "The message of the story",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L03.05",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: words that mean cry"
+     },
+     {
+      "skill": "A word's meaning from the words around it",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L03.06",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: homophones: to, too, two"
+     },
+     {
+      "skill": "First, next, finally: the order of events",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L03.07",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: fix the misspelled words"
+     },
+     {
+      "skill": "A mashal: who is the lion like? (mashal and nimshal)",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L03.08",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: homophones: see, sea; here, hear"
+     },
+     {
+      "skill": "Find the clue: a frum mystery",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L03.09",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: homophones: write, right"
+     }
+    ],
+    "4": [
+     {
+      "skill": "Prove it: the sentence that shows the answer",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end; stories 1-2 of her Our Sages Showed the Way (DAGPtD-_Plc), retold in docs/v2-all/pieces/reading-sages.md",
+      "code": "RDG.L04.01",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: homophones: week, weak"
+     },
+     {
+      "skill": "Why did he do it? A character's reason",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L04.02",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: define from context"
+     },
+     {
+      "skill": "Explain a phrase that does not mean its plain words",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L04.03",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: a figurative phrase"
+     },
+     {
+      "skill": "Infer: what the story does not say",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L04.04",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: homophones: for, four"
+     },
+     {
+      "skill": "The message, with a reason from the story",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L04.05",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: words that mean said"
+     },
+     {
+      "skill": "Nonfiction: the steps in order (Niflaos: the bees)",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L04.06",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: base word + ing"
+     },
+     {
+      "skill": "Read a biography card (born, died, his sefer)",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L04.07",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: proper nouns"
+     },
+     {
+      "skill": "Sum it up: tap the key phrases, then pick the best summary",
+      "lesson": "",
+      "source": "her Summarizing in 5 steps (DAF1SSxITas), canva.md section 4 Reading routines",
+      "code": "RDG.L04.08",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     }
+    ],
+    "5": [
+     {
+      "skill": "A mashal and its nimshal: match each part",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L05.01",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: homophones: one, won"
+     },
+     {
+      "skill": "Find the clue: the halacha that solves the mystery",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L05.02",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: homophones: not, knot"
+     },
+     {
+      "skill": "Cause and effect across a story",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end; stories 4 and 9 of her Our Sages Showed the Way (DAGPtD-_Plc), retold in docs/v2-all/pieces/reading-sages.md",
+      "code": "RDG.L05.03",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder",
+      "note": "word-study strand: define from context"
+     },
+     {
+      "skill": "Compare two stories: the same and different",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L05.04",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "Nonfiction: compare and sequence (building forms)",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L05.05",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "Summarize in 5 steps: which point is missing?",
+      "lesson": "",
+      "source": "her Summarizing in 5 steps (DAF1SSxITas), canva.md section 4 Reading routines",
+      "code": "RDG.L05.06",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "The message, and how the story shows it",
+      "lesson": "",
+      "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
+      "code": "RDG.L05.07",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     }
+    ],
+    "6": [
+     {
+      "skill": "Before you read: words and a word part",
+      "lesson": "",
+      "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection",
+      "code": "RDG.L06.01",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "Character: what he wants and what stands in his way",
+      "lesson": "",
+      "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection; stories 6 and 12 of her Our Sages Showed the Way (DAGPtD-_Plc), retold in docs/v2-all/pieces/reading-sages.md",
+      "code": "RDG.L06.02",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "Three kinds of beginnings",
+      "lesson": "",
+      "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection; her Story Map (DAHXzkXT3N8)",
+      "code": "RDG.L06.03",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "Show, don't tell: what the words show about him",
+      "lesson": "",
+      "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection; her Story Map (DAHXzkXT3N8)",
+      "code": "RDG.L06.04",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "A nonfiction connection to the story",
+      "lesson": "",
+      "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection",
+      "code": "RDG.L06.05",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "Two unknown words: guess from the words around them",
+      "lesson": "",
+      "source": "her Context Words booklet (DAFI1EvI57A), canva.md section 4 Reading routines",
+      "code": "RDG.L06.06",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     }
+    ],
+    "7": [
+     {
+      "skill": "A word part that unlocks new words",
+      "lesson": "",
+      "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection",
+      "code": "RDG.L07.01",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "How a character changes",
+      "lesson": "",
+      "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection; story 13 of her Our Sages Showed the Way (DAGPtD-_Plc), retold in docs/v2-all/pieces/reading-sages.md",
+      "code": "RDG.L07.02",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "Read a play: who speaks and what it shows",
+      "lesson": "",
+      "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection",
+      "code": "RDG.L07.03",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "Summarize a chapter: the main points in order",
+      "lesson": "",
+      "source": "her Summarizing in 5 steps (DAF1SSxITas), canva.md section 4 Reading routines",
+      "code": "RDG.L07.04",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "Ask your own questions: what, why, how, since when",
+      "lesson": "",
+      "source": "her Context Words booklet (DAFI1EvI57A), canva.md section 4 Reading routines",
+      "code": "RDG.L07.05",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     }
+    ],
+    "8": [
+     {
+      "skill": "Theme across a long story",
+      "lesson": "",
+      "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection; stories 3, 5, 7, 8, 10, 11 of her Our Sages Showed the Way (DAGPtD-_Plc), retold in docs/v2-all/pieces/reading-sages.md",
+      "code": "RDG.L08.01",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "Explain a quote and why it matters",
+      "lesson": "",
+      "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection",
+      "code": "RDG.L08.02",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "History through a real Jewish novel (books to read shelf)",
+      "lesson": "",
+      "source": "her Teacher Recommended Literature (DADsZuvKnlk), canva.md section 4",
+      "code": "RDG.L08.03",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "Nonfiction and story side by side",
+      "lesson": "",
+      "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection",
+      "code": "RDG.L08.04",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     },
+     {
+      "skill": "Check round skills: read, read again, cross out, choose",
+      "lesson": "",
+      "source": "her test-taking card (DAHBgC0pQI0): read, read again, cross out what is surely wrong, then choose",
+      "code": "RDG.L08.05",
+      "game": "The Word Tower (key words)",
+      "status": "planned: RD (her reading ladder)",
+      "family": "her reading ladder"
+     }
+    ]
+   },
+   "reviewroom": true
   },
   {
    "name": "Grammar, capitals and punctuation",
