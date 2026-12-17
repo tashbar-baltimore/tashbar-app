@@ -160,8 +160,11 @@ function build(src, dest) {
    pictures; a line's id is its `ca-...` tag, else the order that holds it (art/orders/*.json "line"), else
    ca-bN-chC-K. A picture shows only once its file is in the checkout: art/web/<id>.jpg (small web copy,
    tools/layout/web_pics.py there), else art/pics/<id>.png|jpg|webp. The first picture opens the chapter; a
-   "Last page" picture goes on the chapter's last page; the rest are spread over its pages. Letters that the
-   picture rules keep out of the art are set on top, as in the printed book (tools/layout/pictures.json). */
+   "Last page" picture goes on the chapter's last page; the rest are spread over its pages. A line that ends
+   [after: "words from the story"] instead goes right after the paragraph holding those words (HoS 2026-12-10:
+   each picture beside its scene); if the words are not found, the old placement is used. */
+/* Letters that the picture rules keep out of the art are set on top, as in the printed book (tools/layout/pictures.json). */
+const anchorKey=s=>String(s).replace(/[*_`\\]/g,'').replace(/[\u201c\u201d]/g,'"').replace(/[\u2018\u2019]/g,"'").replace(/\s+/g,' ').trim().toLowerCase();
 function pictureKit(src){
   const orderIds={}, od=path.join(src,'art','orders');
   if(fs.existsSync(od))for(const f of fs.readdirSync(od).filter(f=>f.endsWith('.json'))){
@@ -176,8 +179,9 @@ function pictureKit(src){
   function list(book,chapter,section){
     return (section||'').split('\n').map(l=>/^\d+\.\s+(.*)$/.exec(l.trim())).filter(Boolean).map((x,i)=>{
       const t=x[1], id=(/`(ca-[a-z0-9-]+)`/.exec(t)||[])[1]||orderIds['b'+book+'-ch'+chapter+'-'+(i+1)]||('ca-b'+book+'-ch'+chapter+'-'+(i+1));
-      const alt=t.replace(/\s*\((?:Ordered|Order)[^)]*\)\.?/gi,'').replace(/`[^`]*`/g,'').replace(/^(?:Two-page spread|Full page|Last page|Opener|Half page)[^:]*:\s*/i,'').trim();
-      return {id,alt,last:/^last page/i.test(t),file:file(id)};
+      const after=(/\[after:\s*["\u201c](.+?)["\u201d]\s*\]/i.exec(t)||[])[1]||'';
+      const alt=t.replace(/\s*\[after:[^\]]*\]/gi,'').replace(/\s*\((?:Ordered|Order)[^)]*\)\.?/gi,'').replace(/`[^`]*`/g,'').replace(/^(?:Two-page spread|Full page|Last page|Opener|Half page)[^:]*:\s*/i,'').trim();
+      return {id,alt,after:after?anchorKey(after):'',last:/^last page/i.test(t),file:file(id)};
     }).filter(p=>p.file);
   }
   function html(p,dir){
@@ -212,7 +216,12 @@ function buildBook(src, dest, b) {
   fs.writeFileSync(path.join(dest,'index.html'),page(b.title,false,coverImg+'<p class="kicker">Code Aleph · Book '+b.num+'</p><h1>'+esc(b.title)+'</h1><p>'+esc(b.blurb)+'</p><div class="actions"><a class="button" href="ch01.html">Start reading</a></div><h2>All 40 chapters</h2><ol class="list">'+list+'</ol>'));
   const leaves = chapters.flatMap(c=>splitStory(c.story).map((body,i,all)=>({c,body,i,len:all.length,file:c.file+(i?'-p'+(i+1):'')+'.html',pics:[]})));
   for(const c of chapters){
-    const mine=leaves.filter(l=>l.c===c), last=c.pics.filter(p=>p.last), mid=c.pics.filter(p=>!p.last);
+    const mine=leaves.filter(l=>l.c===c), free=c.pics.filter(p=>{
+      const leaf=p.after&&mine.find(l=>anchorKey(l.body).includes(p.after));
+      if(leaf)leaf.pics.push(p);
+      return !leaf;
+    });
+    const last=free.filter(p=>p.last), mid=free.filter(p=>!p.last);
     if(mid.length)mine[0].pics.push(mid.shift());
     mid.forEach((p,k)=>mine[Math.min(mine.length-1,Math.round(mine.length*(k+1)/(mid.length+1)))].pics.push(p));
     for(const p of last)mine[mine.length-1].pics.push(p);
@@ -225,13 +234,17 @@ function buildBook(src, dest, b) {
   }
   return chapters.length;
 }
-/* An opening picture goes first on the page; any other picture goes before the page's last paragraph. */
+/* A picture with [after: "..."] goes right after the paragraph holding those words. Otherwise an opening
+   picture goes first on the page and any other picture goes before the page's last paragraph. */
 function storyWithPictures(l,dest,kit){
   if(!l.pics.length)return studentMarkdown(l.body);
-  const paras=l.body.trim().split(/\r?\n[ \t]*\r?\n/);
-  const opener=l.i===0&&!l.pics[0].last?l.pics[0]:null, rest=opener?l.pics.slice(1):l.pics;
-  const head=paras.length>1&&rest.length?paras.slice(0,-1).join('\n\n'):l.body, tail=paras.length>1&&rest.length?paras[paras.length-1]:'';
-  return (opener?kit.html(opener,dest):'')+studentMarkdown(head)+rest.map(p=>kit.html(p,dest)).join('')+(tail?studentMarkdown(tail):'');
+  const paras=l.body.trim().split(/\r?\n[ \t]*\r?\n/), keys=paras.map(anchorKey), after=paras.map(()=>[]), free=[];
+  for(const p of l.pics){const j=p.after?keys.findIndex(k=>k.includes(p.after)):-1;if(j>=0)after[j].push(p);else free.push(p);}
+  const opener=l.i===0&&free.length&&free[0]===l.pics[0]&&!free[0].last?free.shift():null;
+  if(free.length)(paras.length>1?after[paras.length-2]:after[0]).push(...free);
+  let out=opener?kit.html(opener,dest):'', chunk=[];
+  paras.forEach((para,j)=>{chunk.push(para);if(after[j].length||j===paras.length-1){out+=studentMarkdown(chunk.join('\n\n'))+after[j].map(p=>kit.html(p,dest)).join('');chunk=[];}});
+  return out;
 }
 /* Keep paragraph pauses and riddle lines. A short page is intentional on a
    Chromebook; it scrolls as necessary at larger zoom, never hides words. */
