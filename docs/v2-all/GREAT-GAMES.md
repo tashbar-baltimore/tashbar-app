@@ -69,6 +69,7 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | The Builders' Yard RE-SCORE (2026-12-17 13:55, YARD-ART by REV4: story and graphics re-scored, the rest kept from 03:34) | 3 | 3 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | no | `docs/v2-gallery/reviews/yard-art-rev4.json` |
 | The Builders' Yard RE-SCORE (2026-12-17 03:34, 3f38c14d) | 2 | 3 | 4 | 2 | 4 | 4 | 4 | 4 | 4 | 4 | no | `reviews/builders-yard-great.md` |
+| The Builders' Yard RE-SCORE (2026-12-18 00:20, 9fe1fdf1c, YARD-GDIR-5-FIX, REV3) | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | no | `reviews/yard-gdir-5-fix-rev3.json` |
 | The Builders' Yard RE-SCORE (2026-12-17 17:45, 22d423bde, YARD-GDIR-5, REV3) | 4 | 3 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | no | `reviews/builders-yard-great.md` |
 | The Builders' Yard (2026-12-17, 27950503) | 2 | 2 | 3 | 2 | 3 | 4 | 3 | 4 | 2 | 4 | no | `reviews/builders-yard-great.md` |
 | The Sky Bridges RE-SCORE (2026-12-17 19:40, SKY-GDIR-4: kit GAMES-SKY-5, REV3) | 4 | 4 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 | no (graphics: the 3D brick shul beside painted cottages; white haze below) | `reviews/sky-bridges-great.md` |
