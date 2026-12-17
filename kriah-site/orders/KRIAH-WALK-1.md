@@ -1,6 +1,7 @@
 Picture order KRIAH-WALK-1: Kriyah Kingdom, the people who walk in the kingdom (22 pictures)
 Asked for (HoS 2026-12-16): "making it more immersive to the point that there's just other people walking in and walking around. It's much more like similar to the Royal Road."
 Status: sent 2026-12-16 (Gmail thread 1a2805f3fadbe95a) to the HoS image account (same address as KRIAH-GATE-1, not written here), with the two walkers and kk-general-sheet attached.
+Guards re-send ARRIVED 2026-12-16 22:19 UTC, in art/ as kk-guard-leftb / kk-guard-rightb (new names; the old kk-guard-left/right stay; the builder swaps them in).
 
 Why: the front door is now a real 3D walk (kriah-site/public/world.js). Boys and fathers already walk up the road with him, wait at the gate and
 walk into the courtyard, but we only have two walkers, both seen from behind (the Royal Road's Ari and the man in the hat, attached).
