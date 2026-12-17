@@ -41,16 +41,18 @@ const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.starts
   ft.sort((a,b)=>a-b); console.log(`info ${W}: frames in the room: median ${ft[ft.length>>1].toFixed(1)} ms, worst ${ft[ft.length-1].toFixed(1)} ms (software 3D here; a Chromebook's own measure is in HANDOFF)`);
   await p.waitForTimeout(1200);
   const probs=new Set(); let shot=false, end=null;
+  let settled=0;
   for(let n=0;n<300;n++){
    const st=await p.evaluate(()=>{ const vis=e=>{ const r=e.getBoundingClientRect(), cs=getComputedStyle(e); return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity>.05; };
     const q=document.querySelector('.qcard.in:not(.out):not(.won):not(.slip)'), F=document.querySelector('.kkfront'), top=parseFloat(getComputedStyle(F).getPropertyValue('--standTop'));
     const ad=document.querySelector('.qadult:not([hidden])'), lip=document.querySelector('.qlip');
-    return {cls:q?q.className:'', bottom:q?q.getBoundingClientRect().bottom:0, cardTop:q?q.getBoundingClientRect().top:0, top, lip:lip&&vis(lip),
+    return {cls:q?q.className:'', still:!!q&&!q.getAnimations().length, bottom:q?q.getBoundingClientRect().bottom:0, cardTop:q?q.getBoundingClientRect().top:0, top, lip:lip&&vis(lip),
      ad:ad?{b:ad.getBoundingClientRect().bottom, t:ad.getBoundingClientRect().top, moving:ad.getAnimations().length>0}:null, H:F.getBoundingClientRect().bottom, sy:scrollY+(document.scrollingElement||{}).scrollTop, golds:[...document.querySelectorAll('.qgo.in:not(.gone)')].filter(vis).length,
      orb:!!document.querySelector('.qorb:not(.on)'), okb:!!document.querySelector('.qadult:not([hidden]) .qok'), go:!!document.querySelector('.qgo.in:not([disabled])'),
      endText:(document.querySelector('.qcard.end')||{}).textContent||'', lit:window.__kkr?window.__kkr.L.filter(l=>l.on).length:-1}; });
    if(st.cls && !/\b(end|stretch)\b/.test(st.cls) && !st.cls.includes('won')){
-    if(Math.abs(st.bottom-st.top)>14) probs.add(`a card not on the stand (${st.cls.split(' ')[1]||'read'}: bottom ${Math.round(st.bottom)}, stand ${Math.round(st.top)})`);
+    if(st.still) settled++;   // a card still rising from behind the lip (0.8 s) is measured again once it rests
+    if(st.still && Math.abs(st.bottom-st.top)>14) probs.add(`a card not on the stand (${st.cls.split(' ')[1]||'read'}: bottom ${Math.round(st.bottom)}, stand ${Math.round(st.top)})`);
     if(st.cardTop<0) probs.add('a card above the screen');
     if(!st.lip) probs.add('no stand lip');
     if(st.ad && !st.ad.moving && (Math.abs(st.ad.b-st.H)>1)) probs.add(`the grown-up strip is not on the bottom edge (${Math.round(st.ad.b)} of ${Math.round(st.H)}, scrolled ${st.sy})`);
@@ -62,6 +64,7 @@ const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.starts
    if(st.okb){ await p.click('.qadult .qok',{force:true}); await p.waitForTimeout(1500); continue; }
    if(st.go){ await p.click('.qgo',{force:true}); await p.waitForTimeout(1500); continue; }
    await p.waitForTimeout(400); }
+  if(settled<5) probs.add('only '+settled+' cards measured at rest'); console.log('info '+W+': '+settled+' measures of a card at rest');
   ok(!probs.size, W+': every card on the stand, the strip on the bottom edge and never over the card, one gold button'+(probs.size?' ('+[...probs].join('; ')+')':''));
   ok(end && end.lit===want.lit+1 && /new light in your room/.test(end.t) && end.kept.length===want.lit+1, `${W}: a skill turned SOLID: one more light (${end&&end.lit}), "A new light in your room!" on the end card, remembered (${end&&end.kept.length})`);
   await p.close(); }

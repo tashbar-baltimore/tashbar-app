@@ -263,7 +263,8 @@ export function createWorld(THREE, canvas, opts){
       if(live<POOL){ const r=Math.random(); if(mode==='road') (r<.7?roadWalker(C.pos.z+rnd(4,9)):roadComer(rnd(2,5))); else (r<.6?courtWalker():crosser()); } }
     for(let n=people.length-1;n>=0;n--){ const P=people[n]; P.t+=dt;
       let walking=false;
-      if(!P.stand && !(P.wait==='gate' && gateK<.55 && P.i>=P.path.length-1 && P.m.position.distanceTo(P.path[P.path.length-1])<.05)){
+      if(P.hold>0) P.hold-=dt;   // welcome(): he stops and turns to him for a moment
+      else if(!P.stand && !(P.wait==='gate' && gateK<.55 && P.i>=P.path.length-1 && P.m.position.distanceTo(P.path[P.path.length-1])<.05)){
         const target=P.path[P.i]; if(target){ v.subVectors(target, P.m.position); v.y=0; const d=v.length(), stp=P.speed*dt;
           if(d<=stp){ P.m.position.copy(target); P.i++; walking = P.i<P.path.length && !!P.dir; } else { v.normalize(); (P.dir=P.dir||new THREE.Vector3()).copy(v); P.m.position.addScaledVector(v, stp); P.dist+=stp; walking=true; } }
         if(P.i>=P.path.length && P.wait==='gate' && gateK>=.55){ P.wait=null; P.speed*=1.6; const s=Math.random()<.5?-1:1; P.path.push(new THREE.Vector3(rnd(-1.4,1.4),0,-1.5)); const k=doorKeys[Math.floor(Math.random()*doorKeys.length)];
@@ -314,6 +315,10 @@ export function createWorld(THREE, canvas, opts){
         else { const a=base+f*.6, r=6.2+(i%2)*1.6; spots.push([C.pos.x+Math.sin(a)*r, C.pos.z+Math.cos(a)*r]); } }
       spots.forEach(([x,z]) => { const s=x<C.pos.x?-1:1; const P=person(kinds(), [[x+s*rnd(7,11), z+rnd(-4,2)], [x, z]], {}); P.fade=false; P.speed*=1.5; ring.push(P); });
       setTimeout(() => ring.forEach(P => { if(P.gone||!on) return; const s=P.m.position.x<C.pos.x?-1:1; P.path.push(new THREE.Vector3(P.m.position.x+s*rnd(8,12), 0, P.m.position.z+rnd(-6,-2))); P.fade=true; }), 9000); },
+    /* out of the door with a lesson done (WORLD-PLAN 1.5): the people near him stop, turn to him and smile for a moment, then go on */
+    welcome(){ const f=new THREE.Vector3(); cam.getWorldDirection(f); f.y=0; f.normalize();
+      for(const P of people){ if(P.gone||P.stand) continue; const dx=P.m.position.x-C.pos.x, dz=P.m.position.z-C.pos.z, d=Math.hypot(dx,dz);
+        if(d<14 && (dx*f.x+dz*f.z)>1.5) P.hold=2.6+Math.random()*.8; } },
     doorRect, gateRect, jewelAt,
     stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); cleanup(scene); }
   };

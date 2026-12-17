@@ -249,6 +249,10 @@ async function court3(o, K){
   if(o.rose){ G.pose(4); after(back ? 3000 : 1600, () => { if(W3===W && W.ceremony){ let v=0; try{ const last=+localStorage.getItem('kk:cere')||0; v=1-(last?1:0); localStorage.setItem('kk:cere', v); }catch(e){} W.ceremony(v); }
       after(1400, () => G.pose(3)); snd('open'); for(let k=0;k<6;k++) after(k*380, () => { run.burst(innerWidth*(.15+.7*Math.random()), innerHeight*(.15+.35*Math.random()), 70, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 440, 1.5, 90); });
       Y.hop(); after(1000, () => Y.set('crown')); }); }
+  else if(o.won){   // out of the door with a lesson done: the people near him turn to him, the General cheers, a little gold in the air (WORLD-PLAN 1.5)
+    after(back ? 1900 : 500, () => { if(W3!==W || !host) return; if(W.welcome) W.welcome(); G.pose(3); Y.hop(); snd('jewel');
+      for(let k=0;k<3;k++) after(k*300, () => run.burst(innerWidth*(.3+.4*Math.random()), innerHeight*(.2+.25*Math.random()), 40, ['#ffd34d','#fff6c8','#ffffff'], 380, 1.3, 90));
+      after(2600, () => { if(W3===W) G.pose(1); }); }); }
   host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { const d=b.dataset.door; if(host.dataset.going) return;
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
     host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=layer.querySelector(`.kkdoor[data-door="${d}"]`);
@@ -276,6 +280,9 @@ async function courtyard(o){
   if(o.rose){   // a new rank: the whole courtyard celebrates (HoS: the castle ceremony on a new rank)
     after(1600, () => { snd('open'); for(let k=0;k<6;k++) after(k*380, () => { R.burst(innerWidth*(.15+.7*Math.random()), innerHeight*(.15+.35*Math.random()), 70, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 440, 1.5, 90); });
       Y.hop(); after(1000, () => Y.set('crown')); }); }
+  else if(o.won) after(600, () => { if(!host || run!==R) return; G.pose(3); Y.hop(); snd('jewel');   // a lesson done: the General cheers, as in 3D (WORLD-PLAN 1.5)
+    for(let k=0;k<3;k++) after(k*300, () => R.burst(innerWidth*(.3+.4*Math.random()), innerHeight*(.2+.25*Math.random()), 40, ['#ffd34d','#fff6c8','#ffffff'], 380, 1.3, 90));
+    after(2600, () => { if(run===R) G.pose(1); }); });
   host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { const d=b.dataset.door; if(host.dataset.going) return;
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
     host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=sc.querySelector(`.kkdoor[data-door="${d}"]`), [l,t,w,h]=DOORS[d];

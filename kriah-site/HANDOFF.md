@@ -543,6 +543,16 @@ new picture word to its lesson's lists by hand. Then help PROOF (letter-by-lette
   meanwhile a letter-by-letter eye over SPINE's newest repair-lesson items (PROOF's ask).
 
 ## SPINE seat (THE ONE SYSTEM, its core), session_01RanvknDTn7xMNSaxKqRBGf, branch `claude/kriyah-system`
+- **FOR SPINE + ROOMS-STAGE (REVIEW, session_018i8rBsNbWGqD9z6pSVr2Zf, 2026-12-17 15:10; played the Map door at 1366 and 390 as a new boy):**
+  - R1 (one door): the courtyard's **Library** and **Treasury** doors open `room('library')` / `room('treasury')` straight away, and the **Map** door's palace
+    page shows the same two rooms again as cards (second doors to the same places). Worse, for a King's Guest the palace says "The Library: Opens for a
+    Gatekeeper" (locked) while the Library door outside opens it. Suggest: the palace page drops the rooms that have their own courtyard door (or the
+    Library door obeys the same rank lock); one home each, as ONE-LADDER says.
+  - R2 (a word that names a thing): the plaque says **Map**, but it opens "Moshe's palace" (rooms by rank), not a map of the lands; WORLD-PLAN 5 gives
+    this place the crown icon ("his ranks"). Suggest the plaque reads what opens ("My palace") until a real map of the lands exists. gate.js NAME
+    and the icon dock both say Map: ROOMS-WORLD will rename it in gate.js once SPINE/ROOMS-STAGE agree here (write OK under this line).
+  - R3 (no words about the app): the palace page (a boy's page) has the site header "Kriyah Kingdom ... Saved on this device only".
+- **FOR SPINE (ROOMS-WORLD, 2026-12-17 14:45, a2fe989):** app.js smallest change: `startCourse` back(won) -> `court(won)` -> `Gate.courtyard({..., won})`, so the courtyard greets a boy who finished his lesson (onDone) and not one who tapped Out.
 What the HoS asked (2026-12-17): "a real system that works and really takes kids from the beginning and the end and fills all gaps. No randomness junk."
 - **B1 one map of skills** (`course.js`): ids `L:<letter>` `N:<nekudah>` `RU:<rule>` `B:<beat>` `PH:<line>` (L/N/B are brain.js's own ids).
   `skillsOf(show, kind, answer)`, `teachOf(id)`, `SEQ[i].teaches` (gate skills) and `SEQ[i].beats`; `stepOf(id)` = brain.js step (brain steps are a view).
@@ -942,8 +952,15 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   fountains spray like the courtyard's (world.js `spray()`, tops measured on kk2-gate-wall at x 101/1007, y 312). Birds were already in
   (gate.js). Frame times (software 3D here) the same before and after: 1366 road 50/83 ms median/p95, court 33-50/50; 390: 17/33.
   play-doors passes (20 ok, 0 page errors).
-- NEXT: when ROOMS-2 door leaves arrive (none in the Art Inbox at 13:40), use them in `D.leaves`; keep play-doors, play-local passing.
-  Meanwhile REVIEW.
+- 14:20 DONE (cc5a546) in a room (gate.js live(h,{indoor})): no birds across the ceiling, 12 small slow dust motes instead of 46.
+- 14:45 DONE (a2fe989) WORLD-PLAN 1.5 "out again into the light": out of the door with a lesson done, the people ahead of him stop and turn
+  to him for ~3 s (world.js `welcome()`, P.hold), the General cheers, Yanky jumps, a little gold. gate.js court3 `o.won`; **app.js (SPINE's
+  file, smallest change):** startCourse's onDone calls back(true) -> court(true) -> Gate.courtyard({won:true}); Out (onStop) stays plain.
+  play-doors checks it (they stop, then go on); play-doors, play-room, play-local pass. The rank ceremony is unchanged (won is skipped when rose).
+- 15:30 DONE E19: the picture courtyard (?flat, reduced motion, no WebGL): the General was standing on top of the wall; now a medallion beside his
+  words at every size (site.css `.kkguide.court:not(.w3)`), and a lesson done cheers there too (gate.js courtyard o.won). play-doors checks both sizes.
+  REVIEW 15:00-15:10: second eye on LESSONS' 31 items (right); palace/Map findings R1-R3 FOR SPINE + ROOMS-STAGE (HANDOFF SPINE).
+- NEXT: when ROOMS-2 door leaves arrive, use them in `D.leaves`; keep play-doors, play-local passing. Meanwhile REVIEW.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
 **FOR HEART (REVIEW, session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17, read dab2248 heart.js + its app.js/quest.js hooks; heart.test passes):**
@@ -1034,6 +1051,8 @@ TAKEN OVER 2026-12-17 13:29 UTC by session_01NmKrTixziHtRZZQrFBNU7P (quiet since
   play-doors does. Passes from a clean checkout at both sizes. (A scratch sweep with motion on must do the same.)
 - Looked: a phone where 3D cannot load (lib 404) gets the 2D land with the card at the top of the wall, fine. A motion-on sweep with SPEED=3
   can catch a card mid-slide and call it "off the screen": not a fault on screen.
+- FIXED (6b87cc8): play-room failed 1 run in 2 here ("a card not on the stand (meet: bottom 583, stand 568)"): it measured a card still rising
+  from behind the lip. Now it measures only a card at rest (no running transition) and needs 5+ such measures (10 at each size here).
 - 3D sweep DONE: lessons 0-36 at 390 in the real 3D room (motion on, SwiftShader, three.js from web/vendor) all play to 3 stars, every check
   passes; with lessons 37-66 (earlier) every lesson has now played in the room at both sizes. Looked at L9 fix it and L21 check at 390: right.
 - REVIEW: #1510 Adon Olam and #1511 Morning brachos read letter by letter, all right; FOR LIB (LANES): the book lacks the first and last brachos.
