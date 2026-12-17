@@ -725,7 +725,14 @@ course (the warm-up brings it back on the next day); "slow" still counts only th
   and the pair turns around only when both were taught (he never catches an untaught letter); Which picture? = the letters and
   nekudos taught; the "Not yet" lines speak of his lessons. With no course loaded the old ways stay. play-catch and play-pegnek
   now also place their boys in the course past Chirik (their old-record mix-ups need those lessons taught; same checks).
-- NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
+- 2026-12-17 06:45: the Chumash Hall landed (SPINE (b) by ITEMS: 67 lessons, land 10, Prince = the Chumash Hall). Re-ran:
+  `SIM_SWEEP=1 sim-system` (walks all 67, 66 placements), spine.test, play-system (ranks at lands 2,5,6,7,9) all pass. sim-system's
+  pasuk check now reads what the boy really sees in every Chumash Hall lesson (`C.lesson(i)`: ido, wedo, youdo, check, check2):
+  246 items, every one an exact run of a printed pasuk with its sound.
+- NEXT (PROOF): (1) L1 waits on LIB (play-garden's library line). (2) When SPINE removes the Extra practice door (B7 step 2):
+  a check that no door leads to the old practice and each ONE-LADDER row's home exists. (3) After each SPINE/ITEMS change: re-run
+  `SIM_SWEEP=1 sim-system.js`, spine.test, play-system, play-garden.
+- (old) NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
   no door left to it, every ONE-LADDER row has its home) and F4 (the Chumash land in sim-system: its lessons in order, Prince =
   that land passed, every pasuk item spelled). Library by lesson: done as part of play-garden (L1 for LIB).
   sweep of every skill forgotten (not only 6), and a boy who fails a lesson's check twice (check2 must differ).
