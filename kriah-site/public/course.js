@@ -215,7 +215,7 @@ const sofOf = c => SOF[c] || c;
 /* (the random maker made() was removed 2026-12-17, THE ONE SYSTEM B6: every item comes from ITEMS' checked lists in course-items.js) */
 function rng(seed){ let s = 0; for(const ch of String(seed)) s = (s*31 + ch.charCodeAt(0)) >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t>>>15, t|1); t ^= t + Math.imul(t ^ t>>>7, t|61); return ((t ^ t>>>14) >>> 0) / 4294967296; }; }
 const shuffle = (a, R) => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(R()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
-const DOUBLE = w => { const cs=clusters(w); return cs.some((c,i)=>i>0 && c.m.includes('\u05BC') && c.b!=='ו' && vowelOf(cs[i-1].m) && vowelOf(cs[i-1].m)!=='sheva'); };
+const DOUBLE = w => { const cs=clusters(w); return cs.some((c,i)=>i>0 && c.m.includes('\u05BC') && !(c.b==='ו' && !vowelOf(c.m)) && c.b!=='ה' && vowelOf(cs[i-1].m) && vowelOf(cs[i-1].m)!=='sheva'); };
 const uses = (it, t) => t==='dagesh' ? DOUBLE(it.show) : need(it.show).has(t);
 
 /* ---------- THE ONE SYSTEM, part 1: one map of skills (docs/kriah/PROMPT.md B1) ----------

@@ -594,6 +594,11 @@ REVIEW (course.js KATAN, one line): KATAN knew only כָּל and חָכְמָה,
 counted as lesson-49 words: a slip on them blamed Sheva, not the Kometz Katan, and fix-it showed the Sheva rule (seen at L58,
 "אָזְנַיִם גְּדוֹלוֹת"). KATAN now = the reader's list; check-items fails if they drift apart. Played lessons 55-61 at 390 (LESSONS
 gets the table rows): all pass, 3 stars; siddur model, check and Kometz Katan meet cards look right.
+REVIEW (course.js DOUBLE, one condition): it skipped every Vav, so צִוָּה ("tziv-vaw", a doubled Vav) did not count for the
+doubling-dot lesson; now only a Shuruk (and a Hei with a dot) is skipped, as in the reader: course.js and tools/item-check.js
+agree on all 2,706 words in the lists. **FOR PROOF:** with KATAN whole, the sweep's Kometz-Katan boy slips in the last lesson
+(day 62) and the run stopped at "course done", so "came back" was never seen; the sweep now gives a boy up to 4 days after the
+course (the warm-up brings it back on the next day); "slow" still counts only the course days. Full sweep passes.
 
 ## PROOF (THE ONE SYSTEM, PROMPT B10), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
 - `tests/sim-system.js` (in tests/run.js, ~6 s): made-up boys walk all 62 lessons the way the app plays them. Its checks do not
