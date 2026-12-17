@@ -872,8 +872,17 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
     memory picture (school poster, abp-nek-kometz) still shows Mem: the poster's own way, kept.
   - Looked at: 0-7 at 390, 0-16 at 1366 (Fortress and Bridge rooms): right. Rows of single beats with הָ (e.g. בָּ הָ גָּ) are beats, not
     words: the end-Hei rule is for words, so right.
-  - NEXT: finish looking at 17-66 at both sizes (OUT=<scratch> SIZES=390 node kriah-site/tests/play-lessons.js; ~1.5 min a lesson with
-    two running), then add a dated line to docs/kriah/LESSONS-LOOK.md.
+  - DONE 23:20 (sandbox clock): all 67 replayed at 390 and 1366: every one plays to the end, 0 failures, 0 page errors; pictures of every
+    land looked at, items read mark by mark. Written in docs/kriah/LESSONS-LOOK.md ("Replay on the pre-live system").
+  - REVIEW (not the writer): 39f26d9 (a boy from the live site opens placement, never Alef) and 46f7ea7 ("Where does he start?"
+    after sign-up; the microphone card's אַ = U+05D0 U+05B7, "ah": right). Both merged into one placement `done` (deletes fromOld,
+    then front()): right. play-fromold and play-start pass at 390, 0 page errors. No findings.
+  - **FOR SHIP (REVIEW of PRELIVE-TEST.md, two smallest changes in your file):** item 6: a Not yet on the first placement card ends it
+    at once and starts him at Alef (system.js placeItem cuts every item at or after his first miss: 1 card asked), not "after a few
+    misses"; item 13: the next day's greeting names yesterday's tricky letter when there was one (heart.js greet). Items 7 and 8
+    checked in Node: letters only -> Meet Pasach (35); all right -> the Chumash Hall (66). Item 10's breathe card: quest.js 170, right.
+  - NEXT: each painted room ROOMS-ART brings in (Tower and later): FROM/TO that land's lessons at 390 and 1366 and look at the cards on
+    its stand (fit()); each new lesson the day it lands; when the HoS's feedback names a lesson, FEEDBACK first.
 ## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
 - **2026-12-17 19:50 UTC (session_011PPoh4DA7eJxjHHFkHx1ne took over CHECK):** a second, separate reader
   (`tests/check-reader2.js`, in tests/run.js) read all 1,840 course/BANK/chumash items: all agree; Kometz Katan words, the 89
@@ -980,18 +989,25 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
     Why one test database and no bucket: sign-in and saving must be tried for real without touching real boys or recordings.
   - DONE (goal 6): `docs/kriah/PRELIVE-TEST.md`, 25 things to try, written from play-local (run here at 1366 and 390, all pass, pictures
     looked at) and play-cloud's steps; linked at the top of this file.
-  - 23:25 UTC, on the head (dbe76c1): **play-cloud all 29 pass** (sign-up, saved record, class, rebbe's group lesson, tutor code,
+  - 23:10 UTC, on the head (dbe76c1): **play-cloud all 29 pass** (sign-up, saved record, class, rebbe's group lesson, tutor code,
     principal's school, sign out) and check-onedoor, check-items, check-pack, check-voice, check-library, spine, heart, check-grouplesson,
     sim-system (SIM_SWEEP) all pass. play-local all pass at 1366 and 390 (pictures looked at). **How to run play-cloud with no gstatic
     access:** `npm install --legacy-peer-deps firebase-tools@13 firebase@10.14.1 @firebase/rules-unit-testing` in a scratch folder, copy
     play-cloud.js to a scratch name and add after the fonts route `await p.route(/www\.gstatic\.com\/firebasejs\/[^/]+\/(firebase-[a-z]+\.js)$/,
     r=>r.fulfill({path:'<scratch>/node_modules/firebase/'+r.request().url().split('/').pop(), contentType:'text/javascript'}))`, then run it
     with `firebase emulators:exec` as below (delete the copy after).
-  - 23:45 UTC: play-cloud also at 390x844 (scratch copy, viewport changed): all 29 pass; looked at the account screen and the
+  - 23:20 UTC: play-cloud also at 390x844 (scratch copy, viewport changed): all 29 pass; looked at the account screen and the
     principal's page. **FOR SPINE (app.js boysPage, from SHIP):** an account with classes or a school but no boys (a rebbe, a principal)
-    still opens on "Add your son" with the gold Add on top; for them the gold should be their class or school (or "Add your son" not
-    first). Not changed by SHIP (SPINE's file). Google sign-in on the pre-live address works only if Google is turned on in Firebase
+    opened on "Add your son" with the gold Add on top. **FIXED by SHIP (smallest change in SPINE's app.js boysPage, `staff`):** with
+    no boys and a class or school, the heading is "Add a boy", Add is plain, and the gold is "Open the class" (else "Open the school");
+    play-cloud at 390 (29 pass, one gold each: rebbe 'Open the class', principal 'Open the school', looked at), play-local, check-onedoor pass. Google sign-in on the pre-live address works only if Google is turned on in Firebase
     (the kriyah run says so); email and password always work, and the Google button then says to use them (no dead end).
+  - 23:35 UTC: **play-cloud now runs on GitHub** (REVIEW's 20:23 finding): test.yml's Kriyah job has a 7th part "signed in (Firebase
+    emulators)": Java 21, one npm install (playwright + firebase-tools@13 + firebase@10.14.1 + rules-unit-testing), then play-cloud,
+    rules.test, storage.test each under `firebase emulators:exec`. Here: play-cloud 29, rules and storage checks all pass. It runs on the
+    one pull request (it changes kriah-site/). If it is slow or flaky there, look at that part first.
+  - REVIEW by SHIP (23:40 UTC) of cdd3298 (LESSONS, lesson 0's Kometz card): printed every nekudah meet glyph over all 67 lessons by code
+    point: lesson 0 אָ (05D0 05B8, Alef taught that lesson); 35-48 on Mem (taught at 16): מַ מִ מֶ מֵ מֹ מֻ מְ and וּ (05D5 05BC). Right.
   - NEXT (SHIP): when #1512 and #1513 are in, open the newest kriyah-prelive run, sign up as a new parent on the pre-live link at 390 and
     1366 (goal 1) and walk PRELIVE-TEST.md A-D; anything wrong goes to its seat's notes. Then merge origin/main into
     claude/kriyah-system (it carries the live library/brachos fixes) and re-run the checks.

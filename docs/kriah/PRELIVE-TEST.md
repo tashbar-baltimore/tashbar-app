@@ -24,13 +24,14 @@
 
 ## B. Where he starts (the checkup), three boys
 
-6. **A boy who reads nothing yet.** At sign-up, "He reads some Hebrew" (or later: For grown-ups, "Checkup"), start. Tap "Not yet" on the first cards.
-   *Should:* it stops kindly after a few misses and starts him at the first lesson (Alef).
+6. **A boy who reads nothing yet.** At sign-up, "He reads some Hebrew" (or later: For grown-ups, "Checkup"), start. Tap "Not yet" on the first card.
+   *Should:* after his first "Not yet" on the first card it ends at once, kindly (no long string of misses), and starts him at the
+   first lesson (Alef).
 7. **A boy who knows his letters but not the nekudos.** Tap "Right" on every letter, then "Not yet" when nekudos start.
-   *Should:* "Where he starts" names a lesson with nekudos, says why in one line, and offers "Start at the first lesson" too.
+   *Should:* "Where he starts" names Meet Pasach (the first nekudah after Kometz), says why in one line, and offers "Start at the first lesson" too.
    Nothing moves until you choose.
 8. **A strong reader.** Tap "Right" on everything.
-   *Should:* he starts far along (past the Bridge of Beats); the courtyard says his new rank.
+   *Should:* he starts at the Chumash Hall (the last land); the courtyard says his new rank.
 
 ## C. A boy goes through a land
 
@@ -42,7 +43,7 @@
     lights for each letter he now knows for good. Out the door: the courtyard cheers him.
 12. **Finish a land** (for a fast try, use the strong reader from 8). *Should:* the land's gate check; when passed, the room
     shines in full and a new rank ceremony plays (it can be skipped with one tap).
-13. **Next day / the warm-up.** Come back the next day. *Should:* "Welcome back"; the lesson opens with a few things he already
+13. **Next day / the warm-up.** Come back the next day. *Should:* the General greets him from his own record: "Welcome back!", or, if something slipped yesterday, its name ("Ches was tricky. Today you'll get it!"); the lesson opens with a few things he already
     knows (a win in the first minute); what he slipped on comes back in his warm-up.
 14. **The Warm-up Garden.** *Should:* Catch the letter, Build the word, Which picture?, Trace it, the one-minute race, each using
     only letters he was taught; a game he is not ready for looks locked ("Not yet"). Games never count as reading.

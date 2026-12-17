@@ -685,11 +685,12 @@ function micWatch(){ Voice.watch(() => { if(RUN && Voice.on){ Voice.off(); micNe
 
 async function boysPage(){ BID = null; K = null; RUN = null;
   const [boys, classes, schools] = await Promise.all([Store.boys(), Store.classes(), Store.schools()]);
-  app.innerHTML = `<section class="panel"><h2>${boys.length ? 'Who is reading today?' : 'Add your son'}</h2>
+  const staff = !boys.length && (classes.length || schools.length) ? 1 : 0;   // a rebbe or principal with no boys: the gold is his class or school (SHIP, 2026-12-17)
+  app.innerHTML = `<section class="panel"><h2>${boys.length ? 'Who is reading today?' : staff ? 'Add a boy' : 'Add your son'}</h2>
    <div class="boys">${boys.map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b> ${b.summary&&b.summary.rank?crown(b.summary.rank):''}<br><span class="muted">${b.summary ? esc(b.summary.lesson ? 'Today: '+b.summary.lesson+(b.summary.land?' ('+b.summary.land+')':'') : b.summary.top[0] ? 'Working on: '+b.summary.top[0].t : 'Now learning: '+b.summary.step) : 'Start with the first lesson'}</span>${b.summary&&b.summary.week!=null?`<br><span class="muted">This week: read on ${b.summary.week} of 7 days.</span>`:''}${b.summary&&b.summary.home?`<br><span class="muted">At home: ${esc(b.summary.home)}</span>`:''}</div>
      ${dots(b.summary)}<button class="gold" data-boy="${esc(b.id)}">Start</button></div>`).join('')}</div>
    <h3>${boys.length?'Add another boy':'His first name'}</h3>
-   <div class="row"><input class="in" id="bn" placeholder="First name or nickname" maxlength="30" autocomplete="off"><button id="addb" class="${boys.length?'':'gold'}">Add</button></div><p class="err" id="err"></p>
+   <div class="row"><input class="in" id="bn" placeholder="First name or nickname" maxlength="30" autocomplete="off"><button id="addb" class="${boys.length||staff?'':'gold'}">Add</button></div><p class="err" id="err"></p>
    <p class="note">First name or a nickname only. No last name is needed.</p></section>
    ${boys.length ? `<section class="panel"><h3 style="margin-top:0">His rebbe</h3><p class="muted">If his rebbe uses this too, type the class code he gives you. Then his rebbe can see his gap map and practice with him.</p>
    <div class="boys">${boys.map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b> <span class="muted">${b.classId?'is in '+esc(b.className||'a class'):'no class yet'}</span></div>
@@ -701,11 +702,11 @@ async function boysPage(){ BID = null; K = null; RUN = null;
    <p class="muted">Got a code from a parent? Type it here.</p>
    <div class="row"><input class="in" id="sc" placeholder="Code" maxlength="8" autocomplete="off" style="width:9em"><button id="joinb">Join</button></div><p class="err" id="err4"></p></section>` : ''}
    <section class="panel"><h3 style="margin-top:0">For rebbeim: my classes</h3>
-   ${classes.length?`<div class="boys">${classes.map(c=>`<div class="boy"><div class="grow"><b>${esc(c.name)}</b><br><span class="muted">Code for parents: </span><span class="code">${esc(c.code)}</span></div><button data-class="${esc(c.id)}">Open the class</button></div>`).join('')}</div>`
+   ${classes.length?`<div class="boys">${classes.map((c,i)=>`<div class="boy"><div class="grow"><b>${esc(c.name)}</b><br><span class="muted">Code for parents: </span><span class="code">${esc(c.code)}</span></div><button data-class="${esc(c.id)}"${staff&&!i?' class="gold"':''}>Open the class</button></div>`).join('')}</div>`
     :'<p class="muted">Make a class, then give its code to the parents. Each boy joins when his parent types the code.</p>'}
    <div class="row"><input class="in" id="cn" placeholder="Class name, e.g. Kitah Alef" maxlength="30" autocomplete="off"><button id="addc">Make a class</button></div><p class="err" id="err3"></p></section>
    ${Store.canSchool ? `<section class="panel"><h3 style="margin-top:0">For principals: my school</h3>
-   ${schools.length?`<div class="boys">${schools.map(x=>`<div class="boy"><div class="grow"><b>${esc(x.name)}</b><br><span class="muted">Code for rebbeim: </span><span class="code">${esc(x.code)}</span></div><button data-school="${esc(x.id)}">Open the school</button></div>`).join('')}</div>`
+   ${schools.length?`<div class="boys">${schools.map(x=>`<div class="boy"><div class="grow"><b>${esc(x.name)}</b><br><span class="muted">Code for rebbeim: </span><span class="code">${esc(x.code)}</span></div><button data-school="${esc(x.id)}"${staff&&!classes.length?' class="gold"':''}>Open the school</button></div>`).join('')}</div>`
     :'<p class="muted">Make your school, then give its code to your rebbeim. Each rebbe adds his class with the code, and you see every class on one page.</p>'}
    ${schools.length?'':`<div class="row"><input class="in" id="sn" placeholder="School name" maxlength="30" autocomplete="off"><button id="adds">Make a school</button></div>`}<p class="err" id="err5"></p></section>` : ''}`;
   Store.library().then(L => { if(L && app.querySelector('.boys')) app.insertAdjacentHTML('beforeend', voiceLib(L)); }, ()=>{});
