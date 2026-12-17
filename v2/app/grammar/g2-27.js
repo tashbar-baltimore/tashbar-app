@@ -48,7 +48,7 @@ GRU({
     F(AN, ['apple', 'bell', 'egg', 'rope', 'owl', 'carrot'], ['apple', 'egg', 'owl'], '<b>Apple, egg, owl</b> start with a vowel.', { hint: 'Does it start with a, e, i, o or u?' }),
     So(SORT, AA, [['bell', 0], ['apple', 1], ['fig', 0], ['egg', 1]], 'a <b>bell</b>, a <b>fig</b>. an <b>apple</b>, an <b>egg</b>.', { hint: 'Say the first sound.' }),
     B('Shmuli ate an apple.', 'Build it.', 'Apple starts with a vowel: <b>an apple</b>.', ['a'], { hint: 'Apple starts with a.' }),
-    W('Who\'s right?', 'Which one is right?', ['Avi', 'Zeidy has a old bell.'], ['Chaim', 'Zeidy has an old bell.'], 1, 'Old starts with o: <b>an old bell</b>.', { c: ['Dovid', 'Zeidy has an bell.'], hint: 'Look at the very next word.', pay: 'Chaim got it!' })
+    W('Who\'s right?', 'Which one is right?', ['Naftali', 'Zeidy has a old bell. Bell starts with b.'], ['Binyamin', 'Zeidy has an old bell. Old starts with o.'], 1, 'Look at the very next word. Old starts with o: <b>an old bell</b>.', { c: ['Dovid', 'Zeidy has an bell. A bell is old.'], hint: 'Look at the very next word.', pay: 'Binyamin got it!' })
   ],
   levels: ['Level 1: a or an?', 'Level 2: the next word', 'Level 3: build it'],
   L1: [
@@ -61,7 +61,7 @@ GRU({
   ],
   L2: [
     P(RIGHT, '', ['Hop ate an carrot.', 'Hop ate a carrot.', 'Hop ate an carrots.'], 1, 'Carrot starts with c: <b>a carrot</b>.'),
-    W('Who\'s right?', 'Which one is right?', ['Avi', 'Shmuli has an hat.'], ['Naftali', 'Shmuli has a hat.'], 1, 'Hat starts with h, not a vowel: <b>a hat</b>.', { c: ['Dovid', 'Shmuli has a hats.'] }),
+    W('Who\'s right?', 'Which one is right?', ['Shaul', 'Shmuli has an hat. A hat is one thing.'], ['Avi', 'Shmuli has a hat. H is not a vowel.'], 1, 'Hat starts with h, not a vowel: <b>a hat</b>. Hats is more than one, so it takes no a.', { c: ['Moshe', 'Shmuli has a hats. Hats starts with h.'] }),
     So(SORT, AA, [['old bell', 1], ['big bell', 0], ['egg', 1], ['bun', 0]], 'Look at the next word: an <b>old</b> bell, a <b>big</b> bell.'),
     P('Which word fits?', S('Eli found ___ egg. (It is new to us.)'), ['the', 'an', 'a'], 1, 'New to us, and egg starts with e: <b>an</b> egg.'),
     P(RIGHT, '', ['Pita has a empty bowl.', 'Pita has an empty bowl.', 'Pita has an bowl.'], 1, 'Empty starts with e: <b>an empty bowl</b>.'),
@@ -90,6 +90,7 @@ GRU({
     fix: B('Eli ate an apple.', 'Fix it. Build it right.', '<b>an apple</b>', ['a']) },
   mixed: [
     P('Which word tells what kind?', S('Pita pulled a long rope.'), ['pulled', 'long', 'rope'], 1, 'What kind of rope? A <b>long</b> rope.'),
+    P(RIGHT, '', ['Abba ate a egg.', 'Abba ate an egg.', 'Abba ate an eggs.'], 1, 'Egg starts with e: <b>an egg</b>.'),
     P('Which short word means the same?', S('He is in the garden.'), ['he\'s', 'I\'m', 'we\'re'], 0, 'He is: <b>he\'s</b>.'),
     P('What can take the place of the bold?', S('<b>The bell</b> rang.'), ['He', 'It', 'They'], 1, 'One thing: <b>it</b>.'),
     P('Which word fits?', S('Shmuli and Eli ate ___ apples. (They belong to both boys.)'), ['his', 'their', 'my'], 1, 'Two boys own them: <b>their</b>.')
@@ -100,7 +101,7 @@ GRU({
     So(SORT, AA, [['apple', 1], ['rope', 0], ['old hat', 1], ['red hat', 0]], 'an <b>apple</b>, an <b>old</b> hat. a <b>rope</b>, a <b>red</b> hat.'),
     B('Zeidy hung an old bell.', 'Build it.', 'Old starts with o: <b>an old bell</b>.', ['a']),
     P('Which word fits?', S('Pita found ___ carrot. (It is new to us.)'), ['an', 'a', 'the'], 1, 'New to us, and carrot starts with c: <b>a</b> carrot.'),
-    W('Who\'s right?', 'Which one is right?', ['Avi', 'Hop ate an carrot.'], ['Dovid', 'Hop ate a carrot.'], 1, 'Carrot starts with c: <b>a carrot</b>.', { c: ['Chaim', 'Hop ate a carrots.'] }),
+    W('Who\'s right?', 'Which one is right?', ['Akiva', 'Hop ate a carrot. C is not a vowel.'], ['Yossi', 'Hop ate an carrot. A carrot is food.'], 0, 'Carrot starts with c, not a vowel: <b>a carrot</b>. A goes with one carrot, not carrots.', { c: ['Chaim', 'Hop ate a carrots. Carrots starts with c.'] }),
     F(OK, ['an owl', 'a owl', 'a fig', 'an fig', 'an egg', 'a egg'], ['an owl', 'a fig', 'an egg'], '<b>an owl, a fig, an egg</b>.'),
     P(RIGHT, '', ['Abba cut a orange.', 'Abba cut an orange.', 'Abba cut an oranges.'], 1, 'Orange starts with o: <b>an orange</b>.'),
     B('Pita pulled a rope.', 'Build it.', 'Rope starts with r: <b>a rope</b>.', ['an']),
