@@ -18,7 +18,7 @@ var FIXV = 'Fix the verb. Build it.';
 var TIP = 'Tap the indefinite pronoun.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g6-16', code: 'GRAM.L06.16', per: 5,
+  id: 'gr-g6-16', code: 'GRAM.L06.16', per: 5, shufPicks: true,
   skill: 'I can match verbs to indefinite pronouns.',
   builds: 'Level 6, Lesson 15: possessive pronouns and contractions',
   game: { game: 'switch-yard', skill: 'GRAM.L06.16' },

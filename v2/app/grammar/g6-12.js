@@ -19,7 +19,7 @@ var HASDO = 'Tap every sentence with a direct object.';
 var PROG = ['present progressive', 'past progressive', 'future progressive'];
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g6-12', code: 'GRAM.L06.12', per: 5,
+  id: 'gr-g6-12', code: 'GRAM.L06.12', per: 5, shufPicks: true,
   skill: 'I can tell which verbs need an object.',
   builds: 'Level 6, Lesson 11: progressive forms',
   game: { game: 'switch-yard', skill: 'GRAM.L06.12' },

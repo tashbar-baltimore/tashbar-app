@@ -18,7 +18,7 @@ var FIXW = 'Fix the word. Build it.';
 var CONQ = 'Tap every contraction.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g6-15', code: 'GRAM.L06.15', per: 5,
+  id: 'gr-g6-15', code: 'GRAM.L06.15', per: 5, shufPicks: true,
   skill: 'I can choose the right possessive or contraction.',
   builds: 'Level 6, Lesson 14: pronouns and antecedents',
   game: { game: 'switch-yard', skill: 'GRAM.L06.15' },

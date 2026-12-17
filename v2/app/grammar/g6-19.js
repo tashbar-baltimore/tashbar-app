@@ -19,7 +19,7 @@ var KIND = 'Tap the word that tells what kind.', MANY = 'Tap the word that tells
 var RIGHT = 'Tap every one that is right.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g6-19', code: 'GRAM.L06.19', per: 5,
+  id: 'gr-g6-19', code: 'GRAM.L06.19', per: 5, shufPicks: true,
   skill: 'I can use adjectives, articles and proper adjectives.',
   builds: 'Level 6, Lesson 18: interrogative and demonstrative pronouns',
   game: { game: 'switch-yard', skill: 'GRAM.L06.19' },

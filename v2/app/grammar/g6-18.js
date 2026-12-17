@@ -18,7 +18,7 @@ var FIXP = 'Fix the pronoun. Build it.';
 var TQ = 'Tap the interrogative pronoun.', TD = 'Tap the demonstrative pronoun.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g6-18', code: 'GRAM.L06.18', per: 5,
+  id: 'gr-g6-18', code: 'GRAM.L06.18', per: 5, shufPicks: true,
   skill: 'I can use interrogative and demonstrative pronouns.',
   builds: 'Level 6, Lesson 17: reflexive and intensive pronouns',
   game: { game: 'switch-yard', skill: 'GRAM.L06.18' },
@@ -72,7 +72,7 @@ GRU({
     F('Tap every demonstrative pronoun.', ['these', 'whom', 'that', 'which'], ['these', 'that'], '<b>These</b> and <b>that</b> point. Whom and which ask.'),
     P(FIT, '<b>___ are my boots by the far door.</b>', ['Those', 'These', 'That'], 0, 'More than one, and far: <b>Those</b>.'),
     T('This is the best song.', ['This'], TD, '<b>This</b> points at one song, near.'),
-    P(FIT, '<b>I know ___ hat this is.</b>', ['whose', 'who', 'whom'], 0, 'It asks for the owner: <b>whose</b>.')
+    P(FIT, '<b>Here is a lost scarf. Ask Ezra ___ it is.</b>', ['whose', 'who', 'whom'], 0, 'It asks for the owner: <b>whose</b>.')
   ],
   L3: [
     B('To whom did you give it?', FIXP, 'After to: <b>whom</b>.', ['who'], { show: S('To who did you give it?') }),
@@ -110,7 +110,7 @@ GRU({
     P(FIT, '<b>See the bus way down the block? ___ is ours.</b>', ['That', 'This', 'These'], 0, 'One, and far: <b>That</b>.'),
     P(FIT, '<b>Yisroel asked ___ won the prize.</b>', ['who', 'whom', 'whose'], 0, 'Answer it: <b>he</b> won. So: <b>who</b>.'),
     W('Who is right?', '<b>Here on my plate! ___ are the latkes.</b> Which fits?', ['Avrumi', 'Those. There are many latkes.'], ['Binyamin', 'These. More than one, and near.'], 1, 'More than one, and near: <b>These</b>.', { c: ['Yehuda', 'This. It is my plate.'] }),
-    P(FIT, '<b>Do you know ___ coat this is?</b>', ['whose', 'who', 'whom'], 0, 'It asks for the owner: <b>whose</b>.'),
+    P(FIT, '<b>Two gloves are left. Ask Dov ___ they are.</b>', ['whose', 'who', 'whom'], 0, 'It asks for the owner: <b>whose</b>.'),
     B('For whom is the gift?', FIXP, 'After for: <b>whom</b>.', ['who'], { show: S('For who is the gift?') }),
     P(FIT, '<b>___ of the songs do you like best?</b>', ['Which', 'Who', 'Those'], 0, 'Choose one: <b>Which</b>.'),
     T('That is the stage.', ['That'], TD, '<b>That</b> points at one thing.')

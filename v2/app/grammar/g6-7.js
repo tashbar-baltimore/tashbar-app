@@ -23,7 +23,7 @@ var MKI = 'Which ending makes it intransitive?';
 var DO2 = 'Tap the 2 direct objects.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g6-7', code: 'GRAM.L06.07', per: 5,
+  id: 'gr-g6-7', code: 'GRAM.L06.07', per: 5, shufPicks: true,
   skill: 'I can tell transitive and intransitive verbs.',
   builds: 'Level 6, Lesson 6: direct and indirect objects',
   game: { game: 'switch-yard', skill: 'GRAM.L06.07' },

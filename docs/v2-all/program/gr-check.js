@@ -1,4 +1,4 @@
-// Grammar data check (3L): right-longest share of picks, tap targets once each, instructions over 8 words. node docs/v2-all/program/gr-check.js v2/app/grammar g2-11 g2-12
+// Grammar data check (3L): right-longest share of picks, tap targets once each, instructions over 8 words, right answer in one place (MISTAKES 3c). node docs/v2-all/program/gr-check.js v2/app/grammar g2-11 g2-12
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const dir=process.argv[2];
 for(const n of process.argv.slice(3)){
@@ -23,5 +23,7 @@ for(const n of process.argv.slice(3)){
   for(const it of all){ if(it.kind!=='pick')continue; it.opts.forEach((o,i)=>{const k=strip(o).trim(); seen[k]=(seen[k]||0)+1; if(i===it.right) right[k]=(right[k]||0)+1;});
     const q=strip(it.say); if(it.opts.length>2 && /\b\w+ or \w+\?$/.test(q.trim())) issues.push('ask names two kinds: '+q); }
   for(const k in seen) if(seen[k]>=2 && !right[k]) issues.push('never right ('+seen[k]+'x): '+k);
+  /* MISTAKES 3c (GRAM-G6-D, 3G2): the right answer in one place in over half the picks lets a boy pass by tapping it, unless the lesson shuffles (C.shufPicks) */
+  if(!C.shufPicks){ const pos={}; let np=0; for(const it of all){ if(it.kind!=='pick'||it.keep)continue; np++; pos[it.right]=(pos[it.right]||0)+1; } for(const p in pos) if(np>=4 && pos[p]>np/2) issues.push('right answer in place '+(+p+1)+' in '+pos[p]+' of '+np+' picks: set shufPicks:true or vary it'); }
   console.log(n,'picks',picks,'right longest',longest,(longest/picks).toFixed(2),issues.length?'\n  '+issues.join('\n  '):'');
 }

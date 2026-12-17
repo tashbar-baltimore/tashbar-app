@@ -17,7 +17,7 @@ var TAPA = 'Tap the pronoun and its antecedent.';
 var FIXA = 'Fix the pronoun. Build it.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g6-14', code: 'GRAM.L06.14', per: 5,
+  id: 'gr-g6-14', code: 'GRAM.L06.14', per: 5, shufPicks: true,
   skill: 'I can match a pronoun to its antecedent.',
   builds: 'Level 6, Lesson 13: subject and object pronouns',
   game: { game: 'switch-yard', skill: 'GRAM.L06.14' },

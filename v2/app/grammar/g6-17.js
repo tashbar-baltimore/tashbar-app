@@ -20,7 +20,7 @@ var FIXP = 'Fix the pronoun. Build it.';
 var TRP = 'Tap the reflexive pronoun.', TIN = 'Tap the intensive pronoun.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g6-17', code: 'GRAM.L06.17', per: 5,
+  id: 'gr-g6-17', code: 'GRAM.L06.17', per: 5, shufPicks: true,
   skill: 'I can use reflexive and intensive pronouns.',
   builds: 'Level 6, Lesson 16: indefinite pronouns and agreement',
   game: { game: 'switch-yard', skill: 'GRAM.L06.17' },

@@ -22,7 +22,7 @@ var BFU = 'Build it in the future progressive.';
 var FIXV = 'Fix the verb. Build it.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g6-11', code: 'GRAM.L06.11', per: 5,
+  id: 'gr-g6-11', code: 'GRAM.L06.11', per: 5, shufPicks: true,
   skill: 'I can use the three progressive forms.',
   builds: 'Level 6, Lesson 10: the perfect tenses',
   game: { game: 'switch-yard', skill: 'GRAM.L06.11' },
