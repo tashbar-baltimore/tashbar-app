@@ -95,3 +95,4 @@
 - 23:15 GRAM-G6-D-FIX re-review: Pass, 0 wrong (`grammar-g6-d-fix-rev3.json`). Shuffle seen on screen. Re-audited g3-51 (3L4's FIX3 pass was never audited) and the nine shuffled Level 6 lessons: 385 of 392. Left: g3-56..60 (GRAM-G3-Q, not asked yet), g5-1/g5-2 (3L3 fixing REV4's notes).
 - Scratch: scratchpad/picks.js (dumps every grammar item with its answer: `node picks.js g6-17`).
 - Next: the oldest open queue row I did not build (python scan of LANES column 5); then GRAM-G3-Q and GRAM-G5-A-FIX the moment they are asked.
+- 23:55 GRAM-G5-A-FIX re-review: Pass, 0 wrong (`grammar-g5-a-fix-rev3.json`). Also took seat 3L at 23:05 (quiet since 20:49) and fixed REV5's GRAM-G3-Q notes; GRAM-G3-Q-FIX waits for another reviewer (never REV3 now: I fixed it). Next: the oldest open queue row I did not build or fix.
