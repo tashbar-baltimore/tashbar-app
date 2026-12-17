@@ -269,7 +269,10 @@ function catchPair(round){
     return {pair:[a,b].map(k=>k==='shuruk'?'מוּ':'מ'+N[k].m), cue:tw?tw.cue:''}; }
   let pr=top?top.slice(5).split('|'):null;
   if(!pr){ const G=gardenKnown(), met=K.BANK.filter(i=>i.step==='let'&&(G ? gardenShows(G, i.parts[0]||i.show) : K.S.items[i.id]&&K.S.items[i.id].h.length)).map(i=>i.show);
-    for(const c of met){ const o=twinsOf(c).find(x=>met.includes(x.o)); if(o){ pr=[c,o.o]; break; } }
+    // THE ONE SYSTEM: a letter slipping in his record goes first (when he has no mix-up yet)
+    const Cc=window.KriahCourse, Y=window.KriahSystem, weak=c=>{ try{ return !!(Cc&&Y&&K.S.sys) && ['slipping','missed'].includes(Y.state(K.S, Cc.sid(c))); }catch(e){ return false; } };
+    if(G) for(const c of met.filter(weak)){ const o=twinsOf(c).find(x=>met.includes(x.o)) || twinsOf(c)[0]; if(o){ pr=[c,o.o]; break; } }
+    if(!pr) for(const c of met){ const o=twinsOf(c).find(x=>met.includes(x.o)); if(o){ pr=[c,o.o]; break; } }
     if(!pr && G) for(const c of met.slice().reverse()){ const o=twinsOf(c)[0]; if(o){ pr=[c,o.o]; break; } } }   // no two taught look-alikes yet: his newest letter that has one, its look-alike only the one not to catch (PROOF)
   pr=pr||['ב','כ']; const tw=twinsOf(pr[0]).find(x=>x.o===pr[1]);
   return {pair:pr, cue:tw?tw.cue:''}; }
@@ -995,5 +998,5 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-go]'
 function fail(e){ app.innerHTML = `<section class="panel"><h2>Something did not load</h2><p>${esc(e&&e.message||e)}</p><div class="row"><button class="gold" onclick="location.reload()">Try again</button></div></section>`; }
 
 Store.onUser(u => { drawAcct(); if(JOIN){ if(u && JOIN.flow[JOIN.i]==='account') JOIN.i++; return joinStep(); } if(!u) welcome(); else if(!BID) startPage().catch(fail); });
-window.__kriah = {get K(){return K;}, RANKS, rankOf: ()=>K&&rankOf(K), Brain, Store, summaryOf: ()=>K&&summaryOf(K), piecesOf, buildWords, pegRound, traceList};
+window.__kriah = {get K(){return K;}, RANKS, rankOf: ()=>K&&rankOf(K), Brain, Store, summaryOf: ()=>K&&summaryOf(K), piecesOf, buildWords, pegRound, traceList, catchPair};
 })();
