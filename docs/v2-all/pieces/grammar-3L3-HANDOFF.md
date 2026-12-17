@@ -144,3 +144,11 @@ FIX2 also gave g4-1's big step 1 six lines (3 wrong marks, 3 right), so it is no
 - g4-20: every teach highlight is one token off (the period is a token): teach 1 him = 8; teach 2 they = 6, them = 8; teach 3 It = 5. 'Who does it stand for' decoys must come from the sentences (no The stairs, The deep sea, The big boat). Oops fix: add 'Nosson and Cody ran. Nosson fell.' to alt.
 - g4-19 (Pass): teach 3 'May rain' = [7, 8]; meaning choices 'Able to.' / 'Has to.' / 'Allowed to.' / 'Might happen.'
 - g4-17, g4-18 Pass.
+
+## Plan for GRAM-G5-A (g5-1 to g5-5, Level 5 opens), after GRAM-G4-H passes (pictures: Book B5, the lighthouse, `core-c45-b5-*`; not B2 twice in a row)
+Level 5 goes one step past Level 4: every lesson names its Level 4 lesson in `builds` and asks for the next step, never the same task again.
+- g5-1 Sentences (GRAM.L05.01): subject + predicate + a whole thought; fix a fragment by adding the missing part. Break-tests: a command ("Ring the bell.") IS a sentence, so it is never a fragment decoy; "Because the fog came." is a fragment; no answer that is a sentence in two ways.
+- g5-2 Commands and exclamations (GRAM.L05.02): four kinds and their end marks. Break-tests: a strong command with ! is a command and an exclamation, so never ask the kind of one; questions without a question word ("Is the boat late?") included.
+- g5-3 Subjects and predicates (GRAM.L05.03): complete subject vs simple subject (the one main word), complete vs simple predicate. Break-tests: no compound subjects yet, no "There is", no questions; the simple subject is never inside a phrase ("One of the boys").
+- g5-4 Compound subjects and predicates (GRAM.L05.04): two subjects or two verbs joined with and/or. Break-tests: "The boys climbed, and Reb Shimon watched." is a compound SENTENCE, never offered as a compound predicate; verb agreement with "or" left out.
+- g5-5 Commas (MECH.L05.01): past g4-36: after an opening phrase ("At sunset, ..."), before a tag question ("It is cold, isn't it?"), direct address in the middle. Break-tests: a short opening phrase may skip the comma, so only phrases of 4+ words are asked; the last series comma is right both ways (alt); no quotes in builds (MISTAKES 74).
