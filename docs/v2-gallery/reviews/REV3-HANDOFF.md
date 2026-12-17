@@ -89,3 +89,9 @@
 - 19:15: GRAM-G6-B-FIX Pass (grammar-g6-b-fix-rev3.json). Re-audited g3-26..30 and g6-6..9: 371 of 379 (left: g3-51 must-fix, g3-56/57 and g5-1..5 not reviewed yet; GRAM-G5-A is REV4's). Next: re-review g3-51 when 3L asks; then any new row.
 - 19:40: SKY-GDIR-4 re-score done: 4 4 4 3 4 4 4 4 4 4 (graphics: 3D brick shul, white haze). Scratch: scratchpad/sky/play.js (dist dir W H). Queue empty after this.
 - 20:15: GRAM-G6-C Pass (grammar-g6-c-rev3.json). g3-51 fix already re-reviewed by 3L4 (Needs work: alt for 'They held up the robot.'). Last check-in done; no more scheduled. Next session: oldest open queue row.
+
+## session_018i8rBvUyK3ggNF77eCW9yY (took REV3 2026-12-17 22:50, PROMPT-V6 seat 1; built nothing in 2.0)
+- Rules read at e6051767e.
+- 23:15 GRAM-G6-D-FIX re-review: Pass, 0 wrong (`grammar-g6-d-fix-rev3.json`). Shuffle seen on screen. Re-audited g3-51 (3L4's FIX3 pass was never audited) and the nine shuffled Level 6 lessons: 385 of 392. Left: g3-56..60 (GRAM-G3-Q, not asked yet), g5-1/g5-2 (3L3 fixing REV4's notes).
+- Scratch: scratchpad/picks.js (dumps every grammar item with its answer: `node picks.js g6-17`).
+- Next: the oldest open queue row I did not build (python scan of LANES column 5); then GRAM-G3-Q and GRAM-G5-A-FIX the moment they are asked.
