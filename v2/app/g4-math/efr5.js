@@ -17,6 +17,7 @@
   var box = function (s) { return '<div style="text-align:center">' + s + '</div>'; };
   var mix = function (a) { return a.slice().sort(function () { return Math.random() - .5; }); };
   var eq = function (a, b, c, d) { return a * d === b * c; };
+  var sg = function (it) { it.n = it.a1 * it.b2 > it.a2 * it.b1 ? '>' : it.a1 * it.b2 < it.a2 * it.b1 ? '<' : '='; return it; };   /* the right sign, as fcmp works it out */
   /* bars: rows of [top, bottom] drawn as fraction bars, all the same length */
   var bars = function (rows) { return '<div class="fbars">' + rows.map(function (r) { return '<div class="fbrow"><span class="fbl">' + r[0] + '/' + r[1] + '</span><div class="fbar">' + PV.fbarH(r[1], r[0]) + '</div></div>'; }).join('') + '</div>'; };
   /* [a, b, d]: a/b with d a multiple of b, d at most 12 */
@@ -35,16 +36,16 @@
     /* compare: b2 a multiple of b1; the sign comes from fcmp (cross-multiplied) */
     cmp: function () { var b1 = PV.pick([2, 3, 4, 5, 6]), k = R(2, Math.floor(12 / b1)), b2 = b1 * k, a1 = R(1, b1 - 1), a2 = R(1, b2 - 1), s = a1 * k > a2 ? 'more than' : a1 * k < a2 ? 'less than' : 'equal to', sw = R(0, 1);
       var w = a1 + '/' + b1 + ' = ' + a1 * k + '/' + b2 + '. ' + a1 * k + '/' + b2 + ' is ' + s + ' ' + a2 + '/' + b2 + '.';
-      return sw ? { kind: 'fcmp', bare: true, a1: a2, b1: b2, a2: a1, b2: b1, say: 'Compare. Tap <, = or >.', short: a2 + '/' + b2 + ' ? ' + a1 + '/' + b1, why: w }
-        : { kind: 'fcmp', bare: true, a1: a1, b1: b1, a2: a2, b2: b2, say: 'Compare. Tap <, = or >.', short: a1 + '/' + b1 + ' ? ' + a2 + '/' + b2, why: w }; },
+      return sg(sw ? { kind: 'fcmp', bare: true, a1: a2, b1: b2, a2: a1, b2: b1, say: 'Compare. Tap <, = or >.', short: a2 + '/' + b2 + ' ? ' + a1 + '/' + b1, why: w }
+        : { kind: 'fcmp', bare: true, a1: a1, b1: b1, a2: a2, b2: b2, say: 'Compare. Tap <, = or >.', short: a1 + '/' + b1 + ' ? ' + a2 + '/' + b2, why: w }); },
     /* compare with one half: one fraction less than half, one more, bottoms not multiples of each other */
     half: function () { var B = mix([5, 6, 8, 10]).slice(0, 2), lo = function (b) { return R(1, Math.ceil(b / 2) - 1); }, hi = function (b) { return R(Math.floor(b / 2) + 1, b - 1); }, a1 = lo(B[0]), a2 = hi(B[1]), sw = R(0, 1);
       var w = a1 + '/' + B[0] + ' is less than half (half of ' + B[0] + ' is ' + B[0] / 2 + '). ' + a2 + '/' + B[1] + ' is more than half (half of ' + B[1] + ' is ' + B[1] / 2 + ').';
-      return sw ? { kind: 'fcmp', bare: true, a1: a2, b1: B[1], a2: a1, b2: B[0], say: 'Compare with one half. Tap <, = or >.', short: 'half ' + a2 + '/' + B[1], why: w }
-        : { kind: 'fcmp', bare: true, a1: a1, b1: B[0], a2: a2, b2: B[1], say: 'Compare with one half. Tap <, = or >.', short: 'half ' + a1 + '/' + B[0], why: w }; },
+      return sg(sw ? { kind: 'fcmp', bare: true, a1: a2, b1: B[1], a2: a1, b2: B[0], say: 'Compare with one half. Tap <, = or >.', short: 'half ' + a2 + '/' + B[1], why: w }
+        : { kind: 'fcmp', bare: true, a1: a1, b1: B[0], a2: a2, b2: B[1], say: 'Compare with one half. Tap <, = or >.', short: 'half ' + a1 + '/' + B[0], why: w }); },
     /* tap every fraction equal to a/b: 3 real ones, 3 traps (add the same, only the bottom grows, top and bottom swapped places) */
     tap: function () { var p = PV.pick([[1, 2], [2, 3], [1, 3], [3, 4], [1, 4], [2, 5]]), a = p[0], b = p[1], ks = mix([2, 3, 4, 5]).slice(0, 3), right = ks.map(function (k) { return [a * k, b * k]; }),
-        cands = [[a + 1, b + 1], [a + 2, b + 2], [a, b * 2], [a * 2, b * 3], [a * 3, b * 2]].filter(function (f) { return f[0] < f[1] && !eq(f[0], f[1], a, b) && !right.some(function (r) { return r[0] === f[0] && r[1] === f[1]; }); }),
+        cands = [[a + 1, b + 1], [a + 2, b + 2], [a, b * 2], [a * 2, b * 3], [a * 3, b * 2]].filter(function (f) { return f[0] < f[1] && !eq(f[0], f[1], a, b) && !right.some(function (r) { return r[0] === f[0] && r[1] === f[1]; }); }).filter(function (f, i, A) { return A.findIndex(function (g) { return g[0] === f[0] && g[1] === f[1]; }) === i; }),
         wrong = mix(cands).slice(0, 3), all = mix(right.concat(wrong)), card = function (f) { return '<span class="num">' + f[0] + '/' + f[1] + '</span>'; };
       return { kind: 'findall', say: 'Tap every fraction equal to <em>' + a + '/' + b + '</em>.', cards: all.map(card), find: all.filter(function (f) { return eq(f[0], f[1], a, b); }).map(card), n: right.map(function (r) { return r.join('/'); }).join(', '), short: 'tap = ' + a + '/' + b,
         why: right.map(function (r) { return r.join('/'); }).join(', ') + ': the top and the bottom are both times the same number.' }; }
@@ -65,10 +66,10 @@
     PV.ask(sc, { kind: 'fbar', a: 1, b: 2, d: 4, n: 2, say: 'Half a pizza. Now it is cut in 4. Shade the same.', why: 'Half is <b>2/4</b>: same pizza, more slices.', pay: '2/4!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'fcmp', bare: true, a1: 3, b1: 8, a2: 5, b2: 8, say: 'Warm-up! Same bottom. Tap <, = or >.', short: '3/8 ? 5/8', why: 'Same size pieces: 3 pieces is less than 5. <b>3/8 &lt; 5/8</b>.' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'fcmp', bare: true, a1: 3, b1: 8, a2: 5, b2: 8, n: '<', say: 'Warm-up! Same bottom. Tap <, = or >.', short: '3/8 ? 5/8', why: 'Same size pieces: 3 pieces is less than 5. <b>3/8 &lt; 5/8</b>.' }, 'learn', PV.go);
   } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'fcmp', bare: true, a1: 1, b1: 3, a2: 1, b2: 6, say: 'Warm-up! Same top. Tap <, = or >.', short: '1/3 ? 1/6', why: 'Cut in 3, each piece is bigger than cut in 6. <b>1/3 &gt; 1/6</b>.' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'fcmp', bare: true, a1: 1, b1: 3, a2: 1, b2: 6, n: '>', say: 'Warm-up! Same top. Tap <, = or >.', short: '1/3 ? 1/6', why: 'Cut in 3, each piece is bigger than cut in 6. <b>1/3 &gt; 1/6</b>.' }, 'learn', PV.go);
   } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: same share, new name', run: function (sc) {
     G4.worked(sc, 'Cut every piece smaller. The <em>share stays the same</em>.', [bars([[1, 2]]), bars([[1, 2], [2, 4]]), bars([[1, 2], [2, 4], [4, 8]])],

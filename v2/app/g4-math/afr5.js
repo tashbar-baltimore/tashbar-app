@@ -77,7 +77,7 @@
     PV.ask(sc, { kind: 'pad', n: 11, max: 2, say: 'Warm-up! Change it to a fraction.', show: big(mn(2, 3, 4) + ' = ?/4'), short: '2 and 3/4', why: '2 × 4 = 8. 8 + 3 = <b>11</b>. 11/4.' }, 'learn', PV.go);
   } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'fcmp', bare: true, a1: 1, b1: 2, a2: 3, b2: 8, say: 'Warm-up! Compare. Tap <, = or >.', short: '1/2 ? 3/8', why: '1/2 = 4/8, and 4/8 is more than 3/8. <b>1/2 &gt; 3/8</b>.' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'fcmp', bare: true, a1: 1, b1: 2, a2: 3, b2: 8, n: '>', say: 'Warm-up! Compare. Tap <, = or >.', short: '1/2 ? 3/8', why: '1/2 = 4/8, and 4/8 is more than 3/8. <b>1/2 &gt; 3/8</b>.' }, 'learn', PV.go);
   } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: add', run: function (sc) {
     G4.worked(sc, 'Add <em>2/8 + 3/8</em>.', [bars([[2, 8], [3, 8]]), bars([[2, 8], [3, 8]]), bars([[5, 8]])],
