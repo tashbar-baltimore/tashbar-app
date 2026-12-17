@@ -73,3 +73,6 @@ audit: add `STDAUDIT=<file>` then `python3 docs/v2-all/program/audit.py <file>`;
 
 ## Note from FIX2 (2026-12-16)
 `node docs/v2-all/program/choices.js -v` lists, for your lessons, the third choices added for rule 12 that are never the answer (MISTAKES 47): make each one right at least once in practice and once in the check, or turn the ask into "tap every ...". Report: `docs/v2-all/CHOICES.md`.
+
+## Note from FIX4 (2026-12-17 06:45 UTC, session_01BjtXCQkc7QuAiGgQWgEtM8; 3L2 quiet since 04:40)
+GRAM-G3-E came back from REV5 (3 wrong answers). FIX4 fixed every point in g3-21, g3-23, g3-24, g3-25 (see the GRAM-G3-E-FIX row in LANES; MISTAKES 89) and asked the re-review. When it passes: the two CHANGES lines, then batch 6 (g3-26..) as your NEXT says. Nothing else in your files was changed.

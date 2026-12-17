@@ -64,7 +64,7 @@ GRU({
     B('The children waved to Abba.', BP, 'Child changes: <b>children</b>.', ['childs', 'child'], { show: sh('The ___ waved to Abba. (child)') }),
     Sp('teeth', 'Spell the word for more than one.', 'Brush your ___ at night.', 'Tooth changes: <b>teeth</b>.'),
     B('Three men fixed the bridge.', BP, 'Man changes: <b>men</b>.', ['mans', 'man'], { show: sh('Three ___ fixed the bridge. (man)') }),
-    T('The geese and the sheep ate by the bridge.', ['geese', 'sheep'], TP, 'More than one: <b>geese, sheep</b>.'),
+    T('The geese and three sheep ate by the bridge.', ['geese', 'sheep'], TP, 'More than one: <b>geese, sheep</b>.'),
     B('A flock of geese swam by.', 'Build it. Use the group word.', 'A group of birds: <b>a flock of geese</b>.', ['herd', 'gooses'], { show: sh('A ___ of ___ swam by. (flock, goose)') }),
     Sp('feet', 'Spell the word for more than one.', 'Dov got his ___ wet.', 'Foot changes: <b>feet</b>.')
   ],
