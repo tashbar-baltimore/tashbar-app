@@ -1026,14 +1026,14 @@
       "lesson": "/g1-math/cmp.html",
       "source": "Grade 2 practice-book order (sources/math-workbooks.md: compare >, <, =), after her book 1.2 place value",
       "code": "MATH.PV.L02.02",
-      "game": "The Builders' Yard (Level 1 rungs coming)"
+      "game": "The Builders' Yard, The Little Yard (Level 1)"
      },
      {
       "skill": "Find 10 more and 10 less",
       "lesson": "/g1-math/tenml.html",
       "source": "Grade 2 practice-book order (sources/math-workbooks.md: 10 more, 10 less), after compare",
       "code": "MATH.PV.L02.03",
-      "game": "The Builders' Yard (Level 1 rungs coming)"
+      "game": "The Builders' Yard, The Little Yard (Level 1)"
      },
      {
       "skill": "Take away tens (70 - 30, 56 - 20)",

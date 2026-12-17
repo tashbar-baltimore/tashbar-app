@@ -1,5 +1,5 @@
 /* 2.0 TEST: The Builders' Yard 2.0 (v2/app/games/yard/), the place-value game, played as a made-up boy.
-   1. The bank: 19 levels in ladder order (A1..A7 The Little Yard, Level 1; B1..J4), every item's key is judged right and a wrong load wrong, every item has its order,
+   1. The bank: 19 levels in ladder order (A1..A8 The Little Yard, Level 1; B1..J4), every item's key is judged right and a wrong load wrong, every item has its order,
       a WHY, a "How to do it", and choices that hold the key; the item on the page never holds its key.
    2. The page: builds v2/, plays a run of B1 at 1366x768 with 2 misses on purpose and the first 4 orders of C2 at 390x844.
       Checks: no page errors; a miss on a load shows itself on the wagon (RULES 15: extra pieces tumble off, missing ones glow) with one short line, no paragraph; the run ends on its end card; one pay (preview) per first-try
@@ -11,7 +11,7 @@ module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'yard');
   const win = {}; const run = f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win);
   run('bank.js'); run('help.js'); const B = win.YARDBANK, H = win.YARDHELP;
-  const want = 'K1 K2 K3 K4 K5 A1 A2 A3 A4 A5 A6 A7 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4';
+  const want = 'K1 K2 K3 K4 K5 A1 A2 A3 A4 A5 A6 A7 A8 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4';
   if (B.levels.map(l => l.id).join(' ') !== want) out.fails.push('Yard bank: levels are ' + B.levels.map(l => l.id).join(' ') + ', want ' + want);
   let n = 0; const bad = [];
   B.levels.forEach((l, k) => {
@@ -184,7 +184,7 @@ module.exports = async function (browser) {
     await ctx.close();
   }
   if (process.env.YARD_ONLY === 'race') { await opening(1366, 768); await opening(390, 844); await race(1366, 768, [3]); await race(390, 844, []); return out; }   /* only the Gate Raising */
-  await taps('J3', 3); await taps('E2', 2); await taps('C1', 3); await taps('E1', 3); await taps('J4', 3); await taps('A4', 3); await taps('A1', 4); await taps('A5', 2); await taps('A3', 2); await taps('A2', 2); await taps('A6', 3); await taps('A7', 3);
+  await taps('J3', 3); await taps('E2', 2); await taps('C1', 3); await taps('E1', 3); await taps('J4', 3); await taps('A4', 3); await taps('A1', 4); await taps('A5', 2); await taps('A3', 2); await taps('A2', 2); await taps('A6', 3); await taps('A7', 3); await taps('A8', 3);
   await taps('K3', 3); await taps('K4', 3); await taps('K2', 2);   /* The Tiny Yard (YARD-K) */
   /* 4. The Gate Raising (GDIR suspense, 2026-12-17): the piers stand, each right load sets an arch stone, the 9th first-try right the gold keystone;
         a win shows the family walking in through the gate (Skip only), then the end card */

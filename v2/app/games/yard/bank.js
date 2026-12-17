@@ -130,7 +130,7 @@ var GC_GAMES = {};
    on numbers up to 120. No new answer rule is written here. */
 (function (Y) {
   function range(a, b) { var o = []; for (var i = a; i <= b; i++) o.push(i); return o; }
-  var NUM = 'MATH.NUM.L02.01', PV = 'MATH.PV.L02.01', ADD = 'MATH.OPS.L02.10', CMP2 = 'MATH.PV.L02.02';
+  var NUM = 'MATH.NUM.L02.01', PV = 'MATH.PV.L02.01', ADD = 'MATH.OPS.L02.10', CMP2 = 'MATH.PV.L02.02', TML = 'MATH.PV.L02.03';
   var C0 = [
     { id: 'A1', ch: 'c0', op: 'jump', as: 'J1', skill: NUM, name: 'Count On: one more, ten more', items: function () {   /* 1 more up to 120; 10 more on whole tens and on numbers to 100 */
       var o = []; range(1, 119).forEach(function (n) { o.push([n, 1]); }); range(1, 10).forEach(function (t) { o.push([t * 10, 10]); }); range(11, 89).forEach(function (n) { if (n % 10) o.push([n, 10]); }); return o; } },
@@ -149,7 +149,9 @@ var GC_GAMES = {};
         if (u >= 7 && t <= 8) { var x = (t + 1) * 10 + (u - 7); o.push(n % 2 ? [n, x] : [x, n]); }   /* across a ten: 29, 32 (and 32, 29) */
       });
       o.push([29, 32], [47, 74], [52, 52], [56, 59], [61, 58]);          /* the lesson's own */
-      var seen = {}; return o.filter(function (x) { var k = x.join(','); if (seen[k]) return false; seen[k] = 1; return true; }); } }
+      var seen = {}; return o.filter(function (x) { var k = x.join(','); if (seen[k]) return false; seen[k] = 1; return true; }); } },
+    { id: 'A8', ch: 'c0', op: 'jump', as: 'J1', skill: TML, name: 'Ten more, ten less', items: function () {   /* put on or take off one beam; the blocks stay (her Lesson 17, g1-math/tenml) */
+      var o = []; range(10, 99).forEach(function (n) { if (n <= 89) o.push([n, 10]); if (n >= 20) o.push([n, -10]); }); return o; } }
   ];
   var AS = {}; C0.forEach(function (l) { AS[l.id] = l.as; });
   Array.prototype.unshift.apply(Y.levels, C0);
@@ -157,7 +159,7 @@ var GC_GAMES = {};
   var ans = Y.answer, shw = Y.show;
   Y.answer = function (lv, d) { return ans(AS[lv] || lv, d); };
   Y.show = function (lv, d) { return shw(AS[lv] || lv, d); };
-  Y.masters[NUM] = ['A1']; Y.masters[PV] = ['A2', 'A3', 'A4']; Y.masters[ADD] = ['A5', 'A6']; Y.masters[CMP2] = ['A7'];
+  Y.masters[NUM] = ['A1']; Y.masters[PV] = ['A2', 'A3', 'A4']; Y.masters[ADD] = ['A5', 'A6']; Y.masters[CMP2] = ['A7']; Y.masters[TML] = ['A8'];
 })(GC_GAMES.yard);
 /* 2.0 (2026-12-17, seat 2G, YARD-K): chapter c00, The Tiny Yard: the Kindergarten rungs the Level K math lessons open (g0-math count, teen, ten, join, take, tens).
    Blocks and beams only, numbers to 20 (tens to 90). K1, K2, K4, K5 use 1.0's own kinds and answer rules (AS). K3 (make ten) is played as 1.0's
