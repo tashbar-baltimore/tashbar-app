@@ -70,7 +70,7 @@ GRU({
     P(FT, S('Eli and I asked. Abba told ___.'), ['us', 'we', 'they'], 0, 'Eli and me: Abba told <b>us</b>.')
   ],
   big: { label: 'The cupcake note', pic: '/pics/g2-cup-p9.webp', alt: 'Abba walks into the kitchen holding a small plate with one pink cupcake as Eli and Shmuli turn to look',
-    lines: ['<b>Eli wrote about the cupcakes.</b>', 'Shmuli was with him the whole time. Make each pronoun plural.'],
+    lines: ['<b>Eli wrote about the cupcakes.</b>', 'Shmuli was there too. Change I to we, me to us.'],
     steps: [
       B('We ran in.', 'Make I plural.', 'Eli and Shmuli: <b>We ran in.</b>', ['us'], { from: 'I ran in.', to: 'We ran in.', pay: 'We!' }),
       B('We saw the plate.', 'Make I plural.', 'More than one: <b>We saw the plate.</b>', ['us'], { from: 'I saw the plate.', to: 'We saw the plate.' }),
