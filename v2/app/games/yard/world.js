@@ -8,7 +8,7 @@
    /pics/game-tex-planks.webp /pics/game-tex-meadow.webp /pics/game-tex-rope.webp /pics/game-tex-gravel.webp /pics/game-tex-granite.webp
    /pics/game-tex-bark.webp /pics/game-tex-brass.webp
    /pics/game-tex-dressed-stone.webp /pics/game-e5-reb-avraham.webp /pics/game-e5-workers.webp /pics/game-e5-family.webp /pics/game-e5-mule.webp /pics/game-far-goldencity-1.webp /pics/game-e5-title.webp
-   /pics/dash-w1-far-1.webp /pics/dash-w1-far-2.webp /models/game-pine-2.glb /models/game-peak-2.glb /pics/dash-act-yehuda-1.webp /pics/dash-act-yehuda-3.webp /pics/dash-act-yehuda-4.webp /models/game-boy.glb /models/game-guide.glb /models/game-lantern-2.glb */
+   /pics/dash-w1-far-1.webp /pics/dash-w1-far-2.webp /models/game-pine-2.glb /models/game-peak-2.glb /pics/game-tree-cypress-1.webp /pics/game-tree-cypress-2.webp /pics/game-tree-olive.webp /pics/dash-act-yehuda-1.webp /pics/dash-act-yehuda-3.webp /pics/dash-act-yehuda-4.webp /models/game-boy.glb /models/game-guide.glb /models/game-lantern-2.glb */
 if (document.fonts && document.fonts.load) document.fonts.load('900 40px Andika');   /* rule 13 (FIX2): the words on the boards use Andika, the round a and g; load its bold face before the first board */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
@@ -76,7 +76,10 @@ export async function createYard(canvas) {
   const [pineS, peakS, boyS, guideS, lanS] = await Promise.all(['/models/game-pine-2.glb', '/models/game-peak-2.glb', '/models/game-boy.glb', '/models/game-guide.glb', '/models/game-lantern-2.glb'].map(load));
   function place(src, x, y, z, s, ry) { if (!src) return null; const o = src.clone(true); o.position.set(x, y, z); o.scale.setScalar(s); o.rotation.y = ry || 0; o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); scene.add(o); return o; }
   const r = rnd(11), pines = [];   /* the pines sway in the wind (GREAT-GAMES 3: nothing on screen is still) */
-  [[-17, -8], [-21, -2], [-15, -16], [16, -14], [21, -5], [24, 4], [-26, 8], [12, -22], [-9, -24], [28, -18]].map(p => place(pineS, p[0], 0, p[1], 2.2 + r() * 1.6, r() * 6)).filter(Boolean).forEach((o, i) => pines.push({ o, ph: i * 1.7 }));
+  /* RULES 17: painted cypresses and olive trees (Pixabay, game-tree-*) in place of the low-poly cone pines; they sway at the foot (material.rotation) */
+  const TREES = [['game-tree-cypress-1', 440 / 1100, 7.5], ['game-tree-cypress-2', 590 / 1100, 7], ['game-tree-olive', 780 / 791, 4.6]];
+  [[-17, -8], [-21, -2], [-15, -16], [16, -14], [21, -5], [24, 4], [-26, 8], [12, -22], [-9, -24], [28, -18]].forEach((p, i) => { const T = TREES[i % 3], h = T[2] * (0.85 + r() * 0.35);
+    const o = paint(T[0], h, T[1], r() < 0.5); o.position.set(p[0], 0, p[1]); scene.add(o); pines.push({ o, ph: i * 1.7 }); });
   /* RULES 17: the far mountains are a painted range from the library (dash-w1-far, Midbar Dash order 1), in place of the faceted grey peak models (GDIR: "read like pyramids");
      five panels on a ring behind the hills, each facing the yard; -1 and -2 join left to right */
   { const mt = ['/pics/dash-w1-far-1.webp', '/pics/dash-w1-far-2.webp'].map(f => { const t = TL.load(f); t.colorSpace = THREE.SRGBColorSpace; t.repeat.y = 0.74; t.offset.y = 0.26; return t; });   /* only the mountains: the desert floor of the painting is cut off */
@@ -296,6 +299,7 @@ export async function createYard(canvas) {
   function shot(kind) {
     const tall = camera.aspect < 0.8;
     if ((kind === 'wagon' || kind === 'wide') && tall && wagons.length > 1) { cam.tp.set(0, 13.5, 11.5); cam.tl.set(0, 0.3, 0.3); }
+    else if (kind === 'wagon' && tall && BIG >= 2) { cam.tp.set(0.3, 4.3, 9.6); cam.tl.set(0.3, 0.9, -0.8); }   /* Level K on a phone: closer, so he can count the blocks (YARD-K-FIX note) */
     else if (kind === 'wagon') { cam.tp.set(0.3, tall ? 5.6 : 4.4, tall ? 13 : 10.2); cam.tl.set(0.3, tall ? 0.8 : 1.1, -0.8); }
     else if (kind === 'wide') { cam.tp.set(0, tall ? 11 : 6.2, tall ? 27 : 14.5); cam.tl.set(0, tall ? 1.6 : 2.2, -4); }
     else if (kind === 'miss') { cam.tp.set(0.3, tall ? 5.2 : 3.6, tall ? 11.6 : 8.2);   /* a phone sees the whole wagon (YARD-R15) */ cam.tl.set(0.3, 0.5, -0.2); }   /* a wrong load: close on the wagon, the ground in view (RULES 15) */
@@ -364,7 +368,7 @@ export async function createYard(canvas) {
     boy.position.y = cheer > 0 && boyPose === 'cheer' ? Math.abs(Math.sin(t * 9)) * 0.14 : Math.abs(Math.sin(t * 1.6)) * 0.015;
     if (foreP.armR) foreP.armR.rotation.z = talk > 0 ? -1.2 - Math.sin(t * 6) * 0.3 : -0.08;
     cheer = Math.max(0, cheer - dt); talk = Math.max(0, talk - dt);
-    pines.forEach(p => { p.o.rotation.z = (Math.sin(t * 0.9 * (0.6 + wind * 0.4) + p.ph) * 0.03 + Math.sin(t * 2.3 + p.ph) * 0.008) * wind; p.o.rotation.x = Math.cos(t * 0.7 + p.ph) * 0.015 * wind; });
+    pines.forEach(p => { p.o.material.rotation = (Math.sin(t * 0.9 * (0.6 + wind * 0.4) + p.ph) * 0.03 + Math.sin(t * 2.3 + p.ph) * 0.008) * wind; });
     if (find && !find.ok && find.t > 1.2) { for (let k = 0; k < 40; k++) { proj.set(find.x, 0.2, find.z); proj.project(camera);   /* keep it where he can see it: on screen, above the panel, clear of the order card */
         if (Math.abs(proj.x) < 0.8 && proj.y > -0.3 && proj.y < 0.35) break; find.x = -6 + Math.random() * 12; find.z = -3 + Math.random() * 6; } find.ok = true; }
     if (find) { find.t += dt; if (Math.random() < dt * 14) emit(GL, find.x, 0.15, find.z, 4, 0.5, 2.2); }   /* the lost tool glints */

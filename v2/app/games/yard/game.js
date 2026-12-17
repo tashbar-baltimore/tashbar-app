@@ -67,7 +67,7 @@ function title() {
   const first = !P.seen;
   const lines = first ? ['I am Reb Avraham, the master builder.'] : ['Welcome back to your yard!', 'The sites are waiting for their loads.'];   /* the story itself is shown (story()), not read here */
   ui.innerHTML = '<div class="yd-title"><img class="yd-titlepic" src="/pics/game-e5-title.webp" alt="A stone yard at golden hour: a timber crane lifts a slab over wagons of stone"><h1>The Builders’ Yard</h1><p class="yd-sub">Build every load just right.</p>' + bubble(lines) +
-    '<div class="yd-pieces">' + [[1, 0, 0, 'a slab = 100'], [0, 1, 0, 'a beam = 10'], [0, 0, 1, 'a block = 1']].map(x => '<figure>' + pic(x[0], x[1], x[2]) + '<figcaption>' + x[3] + '</figcaption></figure>').join('') + '</div>' + go(first ? 'Start' : 'To the plan') + (first ? '' : '<button class="yd-plain" id="story">The story</button>') + '</div>';
+    '<div class="yd-pieces">' + [[0, 'a slab = 100'], [1, 'a beam = 10'], [2, 'a block = 1']].map(x => '<figure>' + legend(x[0]) + '<figcaption>' + x[1] + '</figcaption></figure>').join('') + '</div>' + go(first ? 'Start' : 'To the plan') + (first ? '' : '<button class="yd-plain" id="story">The story</button>') + '</div>';
   S.speak(lines.join(' '));
   $('#go').onclick = () => { P.seen = true; save(); first ? story(() => start(nextLevel().id)) : plan(); };
   if (!first) $('#story').onclick = () => story(title);
@@ -77,13 +77,18 @@ function story(then) {
   ui.innerHTML = ''; S.speak(''); MUSIC.play('game-music-city');
   if (!window.GKIT) return then();
   GKIT.opening({ title: 'The Builders’ Yard', onDone: then, scenes: [
-    { bg: '/pics/game-e5-title.webp', alt: 'The stone yard at golden hour', line: 'Families are moving to the new quarter before Pesach.',
+    { bg: '/pics/game-e5-title.webp', focus: { x: 84, y: 35, zoom: 1.9 }, alt: 'The new quarter going up behind the yard, scaffolds on its walls', line: 'Families are moving to the new quarter before Pesach.',
       who: [{ pic: '/pics/game-e5-family.webp', alt: 'A father and his son walking to the new quarter', side: 'right', h: 56 }] },
-    { bg: '/pics/game-e5-title.webp', alt: 'The yard, the new quarter on the hill behind it', line: 'Every family needs a house. Every house needs stone.',
+    { bg: '/pics/game-e5-title.webp', focus: { x: 48, y: 62, zoom: 2.1 }, alt: 'Wagons loaded with big blocks of stone', line: 'Every family needs a house. Every house needs stone.',
       who: [{ pic: '/pics/game-e5-reb-avraham.webp', alt: 'Reb Avraham, the master builder', side: 'left', flip: true }] },
     { bg: '/pics/game-e5-title.webp', alt: 'The stone yard, the wagons ready', line: 'The yard is yours. Load every wagon just right!',
       who: [{ pic: '/pics/game-e5-workers.webp', alt: 'Two stone workers ready to load', side: 'left', h: 58 }, { pic: '/pics/game-e5-mule.webp', alt: 'The mule that pulls the wagon', side: 'right', h: 40 }] }] });
 }
+/* the title legend: each piece big enough to know at a glance (YARD-ART note 3: the block was a 6-pixel dot); the block is drawn larger than to scale, said so by its size next to the beam */
+function legend(p) { const col = ['#c8432f', '#2f6ea8', '#f2b632'][p], edge = ['#7a2416', '#173f66', '#9a6a08'][p], c = (x, y) => '<rect x="' + (x * 6) + '" y="' + (y * 6) + '" width="5" height="5" fill="' + col + '"/>';
+  let r = ''; const nx = p === 0 ? 10 : 1, ny = p === 2 ? 1 : 10; for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) r += c(x, y);
+  const w = nx * 6 - 1, h = ny * 6 - 1, px = p === 2 ? 30 : 66;
+  return '<svg class="yd-leg" viewBox="-1 -1 ' + (w + 2) + ' ' + (h + 2) + '" height="' + px + '" width="' + Math.round(px * (w + 2) / (h + 2)) + '" aria-hidden="true">' + r + '<rect x="-0.5" y="-0.5" width="' + (w + 1) + '" height="' + (h + 1) + '" fill="none" stroke="' + edge + '" stroke-width="1"/></svg>'; }
 function pic(h, t, o) { return H.loadSvg(h * 100 + t * 10 + o).replace(/<text[^>]*>[^<]*<\/text>/g, '').replace('width="', 'class="yd-mini" width="'); }
 
 /* ---------- 2. the plan of the new quarter ---------- */

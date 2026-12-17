@@ -139,3 +139,6 @@ body.st{background:#f0dcc0;overflow:hidden;height:100vh}
 @media (max-height:800px) and (min-width:601px){.yd-title{padding-top:16px}.yd-title h1{font-size:54px}.yd-title .yd-pieces{margin:8px 0}}
 /* the Gate Raising payoff: the family walks in; only a small Skip over the world */
 .yd-walk{position:absolute;right:16px;bottom:16px;pointer-events:auto}
+
+/* a phone: the ? slot is narrower so 'K4 5 + 4 = ?' stays on one line (YARD-K-FIX note) */
+@media (max-width:700px){.yd-qt .yd-slot{min-width:54px}}

@@ -194,3 +194,6 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 
 - 2026-12-17, 3G2 The Case Files: the story is shown in three paintings at the start, and Reb Tzvi's town cheers at every win (CASE-GKIT passed, REV4).
 - Next: the big clue (the last 3 notes in a darkening street), waits for review as CASE-SUSP; story pictures wait on GAME-E4-3.
+
+- 2026-12-17, 2G The Builders' Yard: The Tiny Yard (Level K, K1-K5) meets every point (YARD-K-FIX passed, REV4); the GAME-E5 paintings are in the yard: Reb Avraham, the workers, the family, the mule, the title painting, the painted Golden City (YARD-ART passed, REV4).
+- Waits: the Gate Raising arch and the family walking in, the 3-picture opening (GKIT), the painted mountains and boy (YARD-GDIR-5 asked); right half of the Golden City waits on a HoS answer (golden dome); wagons, crane and cone pines are still code (no painted ones in the library).
