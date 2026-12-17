@@ -1144,5 +1144,8 @@ Done:
 - Catch the letter: his first 3 rounds start with `Stage.demo`: a glowing hand points at the letter to catch ("Catch this one!") and the one to leave ("Not this one!"), then the game starts. Tap the hand to skip.
 - `VOICE-LINES.md`: every child line with an id, for the recording.
 Checks: play-local, play-heart, play-doors, play-catch; scratch checks for the spoken lines (speechSynthesis spied: the lines, his name left out, the letter-name line silent).
-NEXT: the same demonstration for Build the word, Which picture? and the Listening game; `room.js` lines into VOICE-LINES; the no-reading test with PROOF (every child line goes through KKSay; no child step needs reading).
+- Build the word and Which picture? open with the showing hand too (first 3 games).
+- Today's gold door shows the lesson's new letters in Hebrew, big (אָ בָּ for lesson 1, then ב, ג ...; a nekudah on Mem: מַ מִ מוּ), over the English name (for the grown-up).
+- `tests/play-noread.js` (GitHub plays it with the other Kriyah screen tests): every line the General shows goes to the voice; the machine never says Hebrew, a letter or nekudah name, a Hebrew sound or his name; pointing at a door says its name; the showing hand; his shield on his button; 0 errors; 1366 and 390.
+NEXT: the phone courtyard's word buttons (ROOMS-WORLD/STAGE's floating icons replace them; VOICE only makes sure each says its name); the Listening game's own showing (it runs as a lesson: the grown-up does it with him, so it already has a person showing); the recordings when they come (REC in say.js).
 Waits on: the recordings (who records: the HoS said a regular recording, English).

@@ -789,3 +789,7 @@ body.kkcalm .qcard{transition-duration:.9s}body.kkcalm .qbanner{animation-durati
 .kkshown{animation:kkshown 1s ease-in-out infinite;border-radius:14px;box-shadow:0 0 0 4px #ffd34d,0 0 24px #ffd34d}
 @keyframes kkshown{50%{transform:scale(1.35)}}
 @media (prefers-reduced-motion:reduce){.kkhand{transition:opacity .3s}.kkshown{animation:none}}
+/* today's new letters, big, above the lesson's name on the gold door (the English is for the grown-up) */
+.kkhang .kkheb,.kkplaque .kkheb{display:block;font-family:"Frank Ruhl Libre","Noto Serif Hebrew","Times New Roman",serif;font-size:1.6em;line-height:1.15;font-weight:700;letter-spacing:.12em;color:#2a1a00}
+.kkgold .kkhang .kkheb + b{font-size:.6em}
+.kkplaque .kkheb + span{font-size:.8em}

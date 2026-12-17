@@ -236,14 +236,14 @@ async function court3(o, K){
   if(reuse) front.innerHTML=''; else if(back && W.fromDoor) W.fromDoor(back); else W.court();   // he can tap a door while he is still walking out
   const NAME = {read:o.read, garden:'Garden', library:'Library', treasury:'Treasury', map:'My palace'};   // it opens his palace of rooms by rank, not a map (REVIEW R2)
   const layer = host.querySelector('.kkdoors3');
-  layer.innerHTML = Object.keys(DOORS).map((k,i)=>`<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="--i:${i}" aria-label="${esc(NAME[k])}"><span class="kkhang"><b>${esc(NAME[k])}</b></span></button>`).join('');
+  layer.innerHTML = Object.keys(DOORS).map((k,i)=>`<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="--i:${i}" aria-label="${esc(NAME[k])}"><span class="kkhang">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<b>${esc(NAME[k])}</b></span></button>`).join('');
   const btns = [...layer.querySelectorAll('.kkdoor')];
   const place = () => { if(!host || W3!==W) return; for(const b of btns){ const r=W.doorRect(b.dataset.door); if(!r){ b.style.display='none'; continue; }
       b.style.display=''; b.style.left=r.left+'px'; b.style.top=r.top+'px'; b.style.width=r.width+'px'; b.style.height=r.height+'px'; b.style.fontSize=Math.max(9,Math.min(18,r.width/7))+'px'; }
     requestAnimationFrame(place); };
   place();
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
-    <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}"><span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
+    <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
   iconDock(front);   // ROOMS-STAGE: the floating objects, when their pictures are in
   if(o.land && W.doorArt) fetch('rooms.json').then(r => r.ok ? r.json() : {}).then(J => { if(J && J[o.land] && J[o.land].door && W3===W) W.doorArt('read', o.land); }).catch(() => {});   // today's door wears its land's leaves (KRIAH-ROOMS-2), when they are in
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court w3');
@@ -273,9 +273,9 @@ async function courtyard(o){
   const NAME = {read:[o.read,''], garden:['Garden',''], library:['Library',''], treasury:['Treasury',''], map:['My palace','']};   // HoS: fewer labels
   sc.insertAdjacentHTML('beforeend', `<i class="kkdoorlight" aria-hidden="true"></i>` + Object.entries(DOORS).map(([k,[l,t,w,h]],i)=>
     `<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;--i:${i}" aria-label="${esc(NAME[k][0])}">
-      <span class="kkhang"><b>${esc(NAME[k][0])}</b>${NAME[k][1]?`<small>${esc(NAME[k][1])}</small>`:''}</span></button>`).join(''));
+      <span class="kkhang">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<b>${esc(NAME[k][0])}</b>${NAME[k][1]?`<small>${esc(NAME[k][1])}</small>`:''}</span></button>`).join(''));
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
-    <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}"><span>${esc(NAME[k][0])}</span></button>`).join('')}</nav>`);
+    <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k][0])}</span></button>`).join('')}</nav>`);
   iconDock(front);   // ROOMS-STAGE: the floating objects, when their pictures are in
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court');
   const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court');
