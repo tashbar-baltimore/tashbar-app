@@ -126,7 +126,7 @@ export async function createYard(canvas) {
   { const top = 0.4 + COURSES * SH, R = 2.6, N = 9, order = [0, 8, 1, 7, 2, 6, 3, 5, 4];
     order.forEach(k => { const a = Math.PI - (k + 0.5) * Math.PI / N, key = k === 4;
       ARCH.push({ x: Math.cos(a) * R, y: top + Math.sin(a) * R, w: key ? 1.05 : 0.88, h: key ? 0.95 : 0.72, d: 1.6, r: a - Math.PI / 2 }); }); }
-  const laid = [];
+  const laid = []; let ARCHON = false;
   /* wooden scaffold beside the gate */
   const plank = mat('planks', 1, 3);
   [[-4.2, -1], [-4.2, 1], [4.2, -1], [4.2, 1]].forEach(p => { const pole = box(0.16, 7.2, 0.16, plank); pole.position.set(p[0], 3.6, p[1]); gateG.add(pole); });
@@ -312,6 +312,10 @@ export async function createYard(canvas) {
   const cam = { pos: new THREE.Vector3(0, 4.2, 10), look: new THREE.Vector3(0, 1.6, -2), tp: new THREE.Vector3(0, 4.2, 10), tl: new THREE.Vector3(0, 1.6, -2) };
   function shot(kind) {
     const tall = camera.aspect < 0.8;
+    /* YARD-GDIR-5 (REV3: "at 1366 the growing arch is out of the picture while he plays"): in the Gate Raising a wide screen frames the
+       whole arch under the order card while he loads (camera lower and further back), and the gate shot shows piers, arch and keystone */
+    if (ARCHON && !tall && (kind === 'wagon' || kind === 'wide')) { if (kind === 'wide' || wagons.length > 1) { cam.tp.set(0, 3, 17); cam.tl.set(0, 3.6, -4); } else { cam.tp.set(0.3, 3, 16); cam.tl.set(0.3, 3.6, -4); } return; }
+    if (ARCHON && kind === 'gate') { if (tall) { cam.tp.set(-1, 6.2, 9); cam.tl.set(0, 4.6, -9); } else { cam.tp.set(-1.5, 5.6, 7.5); cam.tl.set(0, 4.6, -9); } return; }
     if ((kind === 'wagon' || kind === 'wide') && tall && wagons.length > 1) { cam.tp.set(0, 13.5, 11.5); cam.tl.set(0, 0.3, 0.3); }
     else if (kind === 'wagon' && tall && QQ) { cam.tp.set(0.6, 6.2, 15.5); cam.tl.set(0.6, -3.2, -0.8); }
     else if (kind === 'wagon' && tall && BIG >= 2) { cam.tp.set(0.3, 4.3, 9.6); cam.tl.set(0.3, 0.9, -0.8); }   /* Level K on a phone: closer, so he can count the blocks (YARD-K-FIX note) */
@@ -431,7 +435,7 @@ export async function createYard(canvas) {
     shot, wagonsIn, setLoad, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
     stones() { return laid.length; },
     /* the Gate Raising: piers up, the arch stones next (on), or the everyday gate with its lintel (off); never while stones are laid */
-    archMode(on) { gateTo(0); slots = on ? PIER.concat(ARCH) : LINTEL; if (!on) { walk = null; family.position.set(2.6, 0, -11.4); } },
+    archMode(on) { gateTo(0); ARCHON = !!on; slots = on ? PIER.concat(ARCH) : LINTEL; if (!on) { walk = null; family.position.set(2.6, 0, -11.4); } },
     keyIn() { return slots === LINTEL ? false : laid.length >= slots.length; },
     walkIn() { family.position.set(1.2, 0, -12.6); walk = { t: 0, leg: 1.5, path: [[1.2, -12.6], [0, -10.6], [0, -7.4], [0.9, -5.6]] }; },
     lay(gold, key) { const i = laid.length; if (i >= slots.length) return; if (slots !== LINTEL && i === slots.length - 1) { if (!key) return; gold = true; }   /* the keystone only on the winning load, always gold */ const m = setStone(i, gold); const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },

@@ -7,7 +7,7 @@
    Two-right test: a -self blank where 'him' or 'them' (someone else) also makes sense carries a note that pins the doer
    ('(Dov got hurt.)', '(Each boy dried his own self.)'); a stand-alone blank names the speaker or the owner. Builds whose -self
    word can move ('Shaul himself drew the hawk.') list it in alt. Decoys are non-words (hisself) or need a noun after them (my).
-   Who's right?: Nosson (we), Tzvi (L2), Dovid (check).
+   Who's right?: Avi (we), Yehuda (L2), Avrumi (check).
    Builds on: Level 3, Lesson 57 (possessive pronouns). Story: Shaul Can Draw (g2-draw). Seat 3L. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
@@ -41,7 +41,7 @@ GRU({
   ],
   we: [
     P(WW, S('Dov says: That red kippah is ___.'), ['myself', 'mine', 'my'], 1, 'Dov is talking. No noun after it: <b>mine</b>.', { hint: 'No noun comes after the blank.' }),
-    W(RT, S('Shaul tripped on the path. He hurt ___.'), ['Chaim', 'He hurt hisself. It is his own self.'], ['Naftali', 'He hurt him. Him is one boy.'], 2, 'Shaul is the doer: <b>He hurt himself.</b> Hisself is not a word.', { c: ['Nosson', 'He hurt himself. Shaul is the doer.'], hint: 'Who got hurt? The doer.', pay: 'Nosson got it!' }),
+    W(RT, S('Shaul tripped on the path. He hurt ___.'), ['Chaim', 'He hurt hisself. It is his own self.'], ['Naftali', 'He hurt him. Him is one boy.'], 2, 'Shaul is the doer: <b>He hurt himself.</b> Hisself is not a word.', { c: ['Avi', 'He hurt himself. Shaul is the doer.'], hint: 'Who got hurt? The doer.', pay: 'Avi got it!' }),
     T('The ball is ours. The chalk is his.', ['ours', 'his'], TS, 'No noun after them: <b>ours</b>, <b>his</b>.', { hint: 'Find the whose words at the end.' }),
     B('Shaul drew the hawk himself.', SF, 'No one helped: <b>Shaul drew the hawk himself.</b>', ['hisself'], { show: S('Shaul drew the hawk. No one helped <b>Shaul</b>.'), hint: 'One doer, Shaul: himself.' })
   ],
@@ -58,7 +58,7 @@ GRU({
     P(WW, S('Shaul looked at ___ in the window. (He saw his own face.)'), ['him', 'himself', 'himselves'], 1, 'His own face: <b>himself</b>.'),
     P(WW, S('Dov says: That chalk is not ___. It is Shaul\'s.'), ['mine', 'my', 'myself'], 0, 'No noun after it: <b>mine</b>.'),
     P(WW, S('Shmuli and Dov dried ___ off. (Each boy dried his own self.)'), ['themselves', 'their', 'theirselves'], 0, 'Two doers: <b>themselves</b>.'),
-    W(RT, S('Shmuli says it. The ball is for Shmuli and Dov.'), ['Tzvi', 'The ball is ours. Shmuli is one of the owners.'], ['Chaim', 'The ball is mine. Shmuli is talking.'], 0, 'Shmuli is talking, and two boys own it: <b>ours</b>.', { c: ['Binyamin', 'The ball is theirs. Two boys own it.'], pay: 'Tzvi got it!' }),
+    W(RT, S('Shmuli says it. The ball is for Shmuli and Dov.'), ['Yehuda', 'The ball is ours. Shmuli is one of the owners.'], ['Chaim', 'The ball is mine. Shmuli is talking.'], 0, 'Shmuli is talking, and two boys own it: <b>ours</b>.', { c: ['Binyamin', 'The ball is theirs. Two boys own it.'], pay: 'Yehuda got it!' }),
     P(WW, S('Shmuli says: I kicked it ___. (No one helped me.)'), ['me', 'myself', 'myselves'], 1, 'I am the doer: <b>myself</b>.'),
     P(WW, S('Shaul says: The hawk is ___. (Shaul drew it.)'), ['mine', 'my', 'myself'], 0, 'Shaul is talking: <b>mine</b>.')
   ],
@@ -79,7 +79,7 @@ GRU({
       B('We laughed at ourselves.', 'Dov wrote it. Use a -self word.', 'We are the doers: <b>We laughed at ourselves.</b>', ['ourself'], { from: 'We laughed at Shmuli and me.', to: 'We laughed at ourselves.' }),
       B('Shaul was proud of himself.', 'Use a -self word for Shaul.', 'Shaul is the doer: <b>Shaul was proud of himself.</b>', ['hisself'], { from: 'Shaul was proud of Shaul.', to: 'Shaul was proud of himself.' })
     ] },
-  oops: { who: 'Yossi', say: 'Yossi wrote about the hawk. What went wrong?', wrote: 'Shaul drew the hawk <b>hisself</b>.',
+  oops: { who: 'Tzvi Hirsch', say: 'Tzvi Hirsch wrote about the hawk. What went wrong?', wrote: 'Shaul drew the hawk <b>hisself</b>.',
     opts: ['Hisself is not a word: himself.', 'Hawk needs a capital.', 'Drew needs an s.'], right: 0,
     why: 'The word is himself: <b>Shaul drew the hawk himself.</b>', pay: 'Himself!',
     fix: B('Shaul drew the hawk himself.', 'Fix it. Build it.', 'The word is himself: <b>Shaul drew the hawk himself.</b>', ['hisself'], { show: fixit('Shaul drew the hawk hisself.') }) },
@@ -94,7 +94,7 @@ GRU({
     P(WW, S('Dov fell and hurt ___. (Dov got hurt.)'), ['himself', 'him', 'hisself'], 0, 'Dov is the doer: <b>himself</b>.'),
     B('The ball is theirs.', UP, 'Two owners: <b>The ball is theirs.</b>', ['them'], { show: S('The ball is <b>Shmuli and Dov\'s</b>.') }),
     P(RW, '', ['theirselfs', 'themselves', 'themselfs'], 1, '<b>Themselves</b> is the word.'),
-    W(RT, S('Shaul says it. He drew the hawk.'), ['Dovid', 'The hawk is mine. Shaul is talking.'], ['Chaim', 'The hawk is his. It is Shaul\'s.'], 0, 'Shaul is talking about his own hawk: <b>mine</b>.', { c: ['Naftali', 'The hawk is ours. The boys share it.'] }),
+    W(RT, S('Shaul says it. He drew the hawk.'), ['Avrumi', 'The hawk is mine. Shaul is talking.'], ['Chaim', 'The hawk is his. It is Shaul\'s.'], 0, 'Shaul is talking about his own hawk: <b>mine</b>.', { c: ['Naftali', 'The hawk is ours. The boys share it.'] }),
     So('Sort the words.', BINS, [['ours', 0], ['ourselves', 1], ['our', 2], ['yours', 0], ['myself', 1], ['my', 2]], 'No noun after: <b>ours, yours</b>. -self words: <b>ourselves, myself</b>. Noun after: <b>our, my</b>.'),
     P(WW, S('Shmuli says: I saw ___ in the window. (It was my own face.)'), ['me', 'meself', 'myself'], 2, 'My own face: <b>myself</b>.'),
     B('I kicked it myself.', 'Shmuli says it. Use a -self word.', 'I am the doer: <b>I kicked it myself.</b>', ['meself'], { show: S('<b>I</b> kicked it. No one helped me.') }),
