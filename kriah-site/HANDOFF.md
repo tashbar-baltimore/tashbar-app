@@ -525,6 +525,12 @@ new picture word to its lesson's lists by hand. Then help PROOF (letter-by-lette
   words that spell גט ("get", a divorce document): BANK B:גִ גִּט -> גִּל "gil", n:ט wedo גָּטָ -> טָגָ "taw-gaw"; `^גט$` added to
   BADSK. **FOR LESSONS:** the hooks now say Tuf/Suf; the prompt lists "Tuf/Suf or Tov/Sov: one name" as a rebbe question (never
   decided by us). Keep it listed "For the rebbe" in the PR; item-check.js spell() still says "Tov" for תּ (the rebbe's answer sets both).
+- REVIEW (05:35 UTC, PROMPT 5.5 "every rule taught is true"): the 9 grown-up rule lines in course.js RULES (SPINE/LESSONS file,
+  smallest change, noted) tested on real words; four were broken by a real word and now name the exception: quiet (לָהּ "lawh",
+  a Hei with a dot), helper Yud (after Segol too: לְפָנֶיךָ, already in the Siddur lessons), quiet Sheva (not before the same
+  letter: הַלְלוּ "ha-l'loo"), end Pasach (only after ee/ay/o/oo; שְׁמַע is plain); dot rule: a dot in a Vav is a Shuruk. The
+  reader now says a Sheva before the same letter (הַלְלוּ; no item had one). spine.test, play-course pass; the longer lines
+  were NOT looked at as pictures yet (FOR LESSONS: look at the grown-up's rule line for sheva2 and quiet at 390 wide).
 - NEXT (ITEMS): BANK items for the chumash skills once SPINE names them; KRIAH-WORDS-1 picture words when FRONT brings them;
   meanwhile a letter-by-letter eye over SPINE's newest repair-lesson items (PROOF's ask).
 
@@ -573,6 +579,15 @@ What the HoS asked (2026-12-17): "a real system that works and really takes kids
 RULES.dagesh `line` said a dot after any nekudah doubles, but after a Sheva it does not (מִדְבָּר, מַלְכָּה, מִקְדָּשׁ, קָרְבָּן,
 מִשְׁכְּנֹתֶיךָ are all in the course); the live brain.js rule names this, so the course line now does too. PHRASES line 189:
 וְקַיָּם "v'kai-yawm" (was "kay", the Tzeirei sound). Read and found true: every TWINS look-alike hint and the other RULES lines.
+REVIEW also (quest.js `fix`, one expression): for a row of separate words the grown-up's step 2 said "Together, fast:
+"awggawawvgawv"" (the whole row glued into one blob); LESSONS fixed it at the same time (one word at a time); theirs kept. Seen at L54, 390 wide.
+REVIEW of c40be60 (the four rule lines): true, checked on real words. One clause narrowed: "A dot in a Vav is a Shuruk" is not
+true for a Vav with its own nekudah (צִוָּה "tziv-vaw", ph:3), so: "A dot in a Vav with no nekudah is a Shuruk (וּ)".
+**FOR SPINE (REVIEW): ONE-LADDER.md has no row yet for** (a) the library shelf opening books by brain.js steps (home: LIB's
+move to course lessons, PROMPT seat 9), (b) the live chumash steps cword/pasuk (home: the Chumash land, 5b; ITEMS' lists are
+ready in course-items.js CHUMASH), (c) tracing (teachPeg in Extra practice; it also opens from the memory-picture shelf, app.js
+~849, so that is its home), (d) "Read a page" (app.js ~829). Please add them before the Extra practice door goes.
+Also read and found right: pegs.js keyword for every letter (32) and nekudah; brain.js KATAN, PHRASE, LINES.
 
 ## PROOF (THE ONE SYSTEM, PROMPT B10), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
 - `tests/sim-system.js` (in tests/run.js, ~6 s): made-up boys walk all 62 lessons the way the app plays them. Its checks do not

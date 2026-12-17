@@ -41,7 +41,7 @@ function soundWord(w, katan){
     const dbl = dot && i>0 && (c.b!=='ו' || vm) && c.b!=='ה' && prev && prev.v && prev.v!=='\u05B0' && !prev.na;
     let v = vm, na=false;
     if(vm==='\u05B0'){ if(last || (c.b==='ך')) { v=null; }
-      else if(i===0 || (prev && prev.close) || dbl || (i===1 && shur(cs[0])) || NAW.has(w.normalize('NFC'))) na=true;   /* after the opening וּ ("and") the Sheva is said: וּבְכָל oo-v'chol */
+      else if(i===0 || (prev && prev.close) || dbl || (i===1 && shur(cs[0])) || (!last && cs[i+1].b===c.b && !cs[i+1].m.includes('\u05BC')) || NAW.has(w.normalize('NFC'))) na=true;   /* after the opening וּ ("and") the Sheva is said: וּבְכָל oo-v'chol */
       else v=null; }
     U.push({c:cons, v: na?'\u05B0':v, na, dbl, close: vm==='\u05B0' && !na});
   }
