@@ -4,7 +4,7 @@
    The new act `split` (pv.js) cuts the array into two parts he taps. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/challah-on-shabbos-tray.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/challah-on-shabbos-tray.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var A = function (r, c) { return '<div class="partshow">' + PV.toks(0, { r: r, c: c }) + '</div>'; };
   var I = {
     three: function (c) { c = c || R(4, 9); return { kind: 'pad', act: 'split', top: 2, n: 3 * c, say: '3 × ' + c + '. Double, then one more.', show: A(3, c), short: '3 × ' + c,
@@ -68,8 +68,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the double first.', false]; var it = I.three(8); it.pay = '3 × 8 = 24!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Times means groups, not plus.', true];
     PV.ask(sc, { kind: 'who', say: 'What is 4 × 6? Who\'s right?', show: A(4, 6),
-      opts: [{ name: 'Chaim', say: '10, because 4 + 6 = 10', pic: PIC.chaim }, { name: 'Avi', say: 'Double 6 is 12. Double again: 24', pic: PIC.avi }], right: 1,
-      why: '4 groups of 6, not 4 plus 6. <b>24</b>.', pay: 'Avi doubled twice!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: 'Double 6 is 12. Double again: 24', pic: PIC.avi }, { name: 'Chaim', say: '10, because 4 + 6 = 10', pic: PIC.chaim }, { name: 'Eli', say: 'Double 6 is 12. Done: 12', pic: PIC.eli }], right: 0,
+      why: '4 groups of 6, not 4 plus 6. <b>24</b>. Eli stopped after one double.', pay: 'Avi doubled twice!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the top two rows.', true]; var it = I.four(5); it.pay = '4 × 5 = 20!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.six(4); it.pay = '6 × 4 = 24!'; PV.ask(sc, it, 'learn', PV.go); } });

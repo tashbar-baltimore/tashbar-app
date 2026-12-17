@@ -96,7 +96,7 @@
       ['1 layer: 12 cubes.', '2 layers: 12 + 12 = 24.', '3 layers: 12 × 3 = 36 cubes.'], 'Cubes in a layer <b>× the number of layers</b>.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: the rule', run: function (sc) {
-    G4.worked(sc, 'Volume of a <em>5 by 3 by 2</em> box.', [iso(5, 3, 2) + cap(5, 3, 2), iso(5, 3, 2) + cap(5, 3, 2) + big('5 × 3 = 15'), iso(5, 3, 2) + cap(5, 3, 2) + big('15 × 2 = 30')],
+    G4.worked(sc, 'Fill a <em>5 by 3 by 2</em> box.', [iso(5, 3, 2) + cap(5, 3, 2), iso(5, 3, 2) + cap(5, 3, 2) + big('5 × 3 = 15'), iso(5, 3, 2) + cap(5, 3, 2) + big('15 × 2 = 30')],
       ['Volume is how many cubes fill it.', 'Length × width: 5 × 3 = 15.', 'Times the height: 15 × 2 = 30 cubes.'], 'Volume = <b>length × width × height</b>.');
   } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: a missing side', run: function (sc) {

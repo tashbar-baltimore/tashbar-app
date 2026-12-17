@@ -1,0 +1,34 @@
+{
+ "batch": "YARD-GDIR-5-FIX (The Builders' Yard: Gate Raising framing at 1366, stone hold 1.5 s, 390 equations on one line; GDIR re-score of suspense)",
+ "reviewer": "independent (built none of the games): session_018i8rBvUyK3ggNF77eCW9yY, seat REV3",
+ "date": "2026-12-17",
+ "kind": "game step re-review and GDIR re-score",
+ "version": "9fe1fdf1c",
+ "supersedes": [
+  "yard-gdir-5-rev3.json"
+ ],
+ "how": "Built 2.0 fresh and played the Gate Raising as a boy at scale 1 (a copy of the test's race() with shots 1.5 s and 4.5 s after each of the first 6 answers and while he loads orders 3 and 7; one miss on order 4), at 1366x768 and 390x844. YARD_ONLY=race: 7 OK, 0 FAIL (bank, keys, judge, help, opening at both sizes, Gate Raising at both sizes). Answers worked by hand from the screen: 153 = 100 + 50 + 3; 427 + 100 = 527; Build 220 = 2 slabs, 2 beams.",
+ "scores": {
+  "story": 4,
+  "suspense": 4,
+  "movement": 4,
+  "graphics": 3,
+  "feel": 4,
+  "mistakes": 4,
+  "new": 4,
+  "progress": 4,
+  "sound": 4,
+  "skill": 4
+ },
+ "wrong_answers": [],
+ "step_result": "Pass: (1) at 1366 the piers and every arch stone stand below the order card while he loads (seen at order 7 with 5 stones), and each new stone stays in view with sparkles after the load (1.5 s and 4.5 s shots); (2) at 390 '427 + 100 = ?' sits on one line with the speaker and How to do it under it.",
+ "result": "Needs work (game): graphics 3 only, which waits on order GAME-E5-4 (wagons, treadwheel crane, gate frame still code). Suspense now 4.",
+ "top3_for_builder": [
+  "Graphics 3 to 4: GAME-E5-4 (painted ox-cart, wooden treadwheel crane, gate frame); HOS QUESTION already in 2G's row.",
+  "Small, 390: while he loads, the order card covers the pier tops, so the arch is hidden until the load goes up (it is seen after every right load). A camera a little lower or the card a little shorter would keep it in view the whole time.",
+  "Nothing else: keep the 1.5 s hold and the framing."
+ ],
+ "notes": [
+  "Best: watching the arch close in stone by stone over the sunset city, with the foreman and workers looking up."
+ ]
+}

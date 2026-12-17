@@ -74,8 +74,8 @@
   };
   var LEVELS = [
     { name: 'Level 1: find the bottom', n: 6, gen: function (k) { return [I.lcd, I.ren, I.lcdPad, I.ren, I.lcd, I.add][k](); } },
-    { name: 'Level 2: add and take away', n: 6, gen: function (k) { return [I.add, I.sub, I.pick, I.add, I.sub, I.story][k](); } },
-    { name: 'Level 3: stories and mixed numbers', n: 6, gen: function (k) { return [I.story, I.mix, I.pick, I.story, I.sub, I.mix][k](); } }
+    { name: 'Level 2: add and take away', n: 6, gen: function (k) { return [I.sub, I.add, I.pick, I.add, I.sub, I.story][k](); } },
+    { name: 'Level 3: stories and mixed numbers', n: 6, gen: function (k) { return [I.mix, I.story, I.pick, I.story, I.sub, I.mix][k](); } }
   ];
   var checkSet = function () { return [I.lcd(), I.add(), I.sub(), I.pick(), I.story(), I.mix()]; };
   var S = [], bx = { stars: 1 };

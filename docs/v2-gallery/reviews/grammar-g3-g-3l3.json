@@ -1,0 +1,168 @@
+{
+ "batch": "GRAM-G3-G",
+ "reviewer": "3L3 (session_018i8rBt6sEmEQj1FzmkbuM4, built none of grammar Level 3)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read g3-31..35 line by line. Two-right test on every pick (each decoy tried as right English), every tap/sort card, every Who's right? (one right person, reason checked against the lesson's rules), and every build: each decoy tile tried in every slot and every two words of one kind swapped (MISTAKES 65), checked against pv.js wbuild, which accepts only n and alt (alt is {} in all five). Rules tried with breaking words (bus stops, Rabbi Katz, fixed, played). gr-check g3-31..35: no place leans, right-longest 0.09-0.25; whocheck: right people Naftali/Chaim/Avi/Dovid/Chaim rotate, no NEVER RIGHT line for g3-31..35; choices.js -v: nothing for g3-31..35. G2ONLY g3-31..35: 10 OK, 0 FAIL (1366 and 390 with misses); looked at g3-31 teach 1 and g3-34 big moment at 1366 and g3-33 practice at 390 (clear, one point, round a/g). RULES 1, 2, 7, 8, 11-15 and MISTAKES 32, 47, 61, 65, 69, 74, 75, 76, 78, 82, 83, 85, 89, 96-99 checked. Also looked at g3-15 and g3-26..30 builds for wrong answers only.",
+ "lessons": {
+  "grammar/g3-31": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "No wrong answer. Every 'inside the marks' choice ends with the same mark (MISTAKES 32); every 'written right' pick keeps one end mark (78); no quote marks or colons in teach text (74); sort cards each need one thing ('Eli said that it was loud' = nothing is true).",
+    "Optional, g3-31.js mixed 2: 'Where does the mark go? (one donkey)' is fine; nothing else to fix."
+   ]
+  },
+  "grammar/g3-32": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 1,
+    "mistakes": 1,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    {
+     "item": "L3 build 2 'The boys pull the rope.' (decoy 'pulls'), big step 3 (same line, same decoy) and oops fix (same line, same decoy)",
+     "why": "The tiles also build 'The rope pulls the boys.' (two nouns swapped, decoy used): right English, present tense, meets 'It happens every day' / 'Fix the verb', and it is not in alt, so it is marked wrong (MISTAKES 65)."
+    }
+   ],
+   "notes": [
+    "g3-32.js L3 build 2, big step 3 and oops.fix: change the line so its nouns cannot swap, e.g. 'The boys pull hard.' (decoy 'pulls'); 'The boys pull on Pita.' would still swap.",
+    "Teach 1 'Rolls: it happens now, or every day.' is the Grade 3 book's framing and fine; the tap items keep 'Now' only beside a plain -s verb with no is+-ing choice (MISTAKES 61 OK).",
+    "Rule 8: big step 3 ask 'Fix the verb. The boys are more than one.' is 9 words; cut to 'Fix the verb. More than one boy.'"
+   ]
+  },
+  "grammar/g3-33": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 1,
+    "big": 1,
+    "mistakes": 1,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    {
+     "item": "oops.fix build 'Shmuli and Dov look in the bag.'",
+     "why": "Also builds 'Dov and Shmuli look in the bag.' (two names joined by and, both capital tiles): right, meets 'Two boys are joined with and', not in alt (MISTAKES 65)."
+    },
+    {
+     "item": "big step 4 build 'Shmuli and Dov open the box.'",
+     "why": "Also builds 'Dov and Shmuli open the box.': right, meets the ask, not in alt."
+    },
+    {
+     "item": "L3 build 1 'The boys look for Hop.' (decoy 'looks')",
+     "why": "Also builds 'Hop looks for the boys.' (nouns swapped, decoy used): the verb matches its subject, which is all the ask 'Build it. Make the verb match.' asks for; not in alt."
+    }
+   ],
+   "notes": [
+    "g3-33.js alt: add { 'Shmuli and Dov look in the bag.': ['Dov and Shmuli look in the bag.'], 'Shmuli and Dov open the box.': ['Dov and Shmuli open the box.'] }.",
+    "g3-33.js L3 build 1: change the line so it cannot turn round, e.g. 'The boys look under the table.' (decoy 'looks'), which big step 2 already uses safely.",
+    "Teach 2 end 'The s goes on one word, not both.' is false (The bus stops. The class sings. The glass breaks.), and 'Only one s' fails for men/children too. Reword: 'One boy looks. Two boys look. More than one: the verb has no s.' Retitle 'More than one? No s on the verb.' Also reword the reasons that lean on it: L2 Who's right? Naftali 'Rolls is more than one, so it is smell.'; check Who's right? Dovid 'Bakers is more than one.'; we pick 4 hint 'Bunnies is more than one.'",
+    "Check pick 'Which word is the subject?' on 'Hop and Dov hide.' has a two-word answer; ask 'Who is the subject?' there.",
+    "Rule 8: big step 2 ask 'Fix the verb. The boys are more than one.' and big step 4 'Fix the verb. Two boys are joined with and.' are 9 words; shorten."
+   ]
+  },
+  "grammar/g3-34": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    {
+     "item": "L3 build 2 'Shmuli smiled at Eli.' and big step 5 (same line)",
+     "why": "Also builds 'Eli smiled at Shmuli.' (two names swap, both capital tiles): right English, past tense, meets 'It already happened' / 'Fix the verb. Smile ends in e.', not in alt (MISTAKES 65)."
+    },
+    {
+     "item": "L3 build 3 'Abba hugged Shmuli.'",
+     "why": "Also builds 'Shmuli hugged Abba.' (Abba is a NAMES tile, so it shows with a capital): right, meets the ask, not in alt."
+    }
+   ],
+   "notes": [
+    "g3-34.js: give each a non-name object so it cannot turn round: 'Shmuli smiled at the tooth.' / 'Abba hugged the baby.' (or add the swaps to alt; changing the line is cleaner because the 'show' frame names who does it).",
+    "Rules all hold on breaking words (fixed: x never doubles, said in teach 3; played: left out by 'a consonant before y'; hunted, looked, waited plain -ed). Spelling picks have no real-word decoy (MISTAKES 69); the oops 'hoped' is the error and is explained.",
+    "Check pick 12 'Yesterday Eli ___ the tooth.' (hugged) reads oddly; 'Yesterday Eli ___ Abba.' is plainer."
+   ]
+  },
+  "grammar/g3-35": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Teach 1 end 'A title before a name is short: Mr. Katz, Dr. Fine.' is false for the title our boys see most (Rabbi Katz, Reb Chaim). Reword: 'Some titles before a name are short: Mr. Katz, Dr. Fine.' and step 2 'Mister is written short: Mr.'",
+    "Dr. and St. are always beside a name or a street (MISTAKES 82 OK). Every 'written right' pick changes one thing, except big step 4 decoy 'Dr Fine likes the buns!' (no period and a !); make it 'Dr Fine likes the buns.'"
+   ]
+  }
+ },
+ "also_checked": [
+  "g3-15 big step 3 'Abba will give us cupcakes.' decoy 'gave': WRONG ANSWER, also builds 'Abba gave us cupcakes.' (a noun at the end, ask 'Build it. Use a noun.'), the same kind of second line that 'packed' made. Use a decoy that fits no slot (e.g. 'slept' or 'ran'). 'ran' and 'slept' (big steps 1-2) are OK.",
+  "g3-29 builds: WRONG ANSWERS: 'Hop slept on a towel.' decoy 'Shmuli' builds 'Shmuli slept on a towel.'; 'The duck sat on the ship.' decoy 'Eli' builds 'Eli sat on the ship.' (ask 'Build it. Add the verb.'); big step 'Hop jumped onto the ship.' decoy 'towel' builds 'Hop jumped onto the towel.' (meets 'What did Hop do?'); oops.fix 'The little red ship sailed in the tub.' decoy 'ships' builds 'The little red ships sailed in the tub.'. Use decoys that fit no slot (a verb-looking non-verb such as 'happy' or 'soft' only where no linking verb is in the tiles). 'The ship tipped over.'/'zoomed' asks name the ship, so 'towel'/'Abba' there are OK.",
+  "g3-30 builds: WRONG ANSWERS: 'Shmuli hung the chain.' decoy 'cups' builds 'Shmuli hung the cups.' and 'Eli cut the paper.' decoy 'cups' builds 'Eli cut the cups.' (ask 'Build it. Use an action verb.'). Swap 'cups' for a decoy with no noun slot. The 'were'/'is' decoys are OK.",
+  "g3-26..28 (g3-apos.js) and the Who's right? swaps were not re-read in full; whocheck shows the g3 rotation with no NEVER RIGHT line in g3-1..35."
+ ],
+ "result": "Needs work: 9 wrong answers in g3-32, g3-33, g3-34 (all builds whose nouns or names swap, MISTAKES 65), plus 7 in the earlier fixes (g3-15 'gave', g3-29, g3-30 noun decoys). g3-31 and g3-35 pass.",
+ "top3_for_builder": [
+  "Every build in g3-32..34 (and g3-29, g3-30, g3-15): swap any two names or nouns and try each decoy in every slot; where a second right line comes out, change the line or the decoy (or add it to alt for joined names).",
+  "g3-33 teach 2: drop 'The s goes on one word, not both' (The bus stops); teach 'more than one: no s on the verb'.",
+  "g3-35 teach 1: 'Some titles before a name are short' (Rabbi is written out)."
+ ]
+}

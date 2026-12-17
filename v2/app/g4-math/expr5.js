@@ -5,7 +5,7 @@
    Big moment: five Chanukah orders: he picks the expression that tells each story, then works it out. Shared pieces: g4.js. */
 (function () {
   var R = PV.rnd, B = G4.big, X = PV.X, T = PV.xtxt, V = PV.xval;
-  var PIC = { scene: '/pics/core-math-frac0504-today.webp', alt: 'A boy counts a row of dimes beside stacks of pennies at a table in a toy store at Chanukah time', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-frac0504-today.webp', alt: 'A boy counts a row of dimes beside stacks of pennies at a table in a toy store at Chanukah time', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
   var ex = function (t, say, why) { return { kind: 'expr', t: t, n: V(t), say: say || 'Work it out. Tap the sign to do first.', short: T(t), why: why || T(t) + ' = <b>' + PV.fmt(V(t)) + '</b>.' }; };
   var walk = function (t) { var inner = t.a && typeof t.a === 'object' ? t.a : t.b;   /* the why: the part in ( ) first, then the rest */
@@ -67,8 +67,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the sign inside the ( ) first.', false]; var it = ex(X('×', 3, X('+', 2, 5, 1))); it.why = walk(it.t); it.pay = '21!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Which part is in the ( )?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 30 − (10 + 5)? Who\'s right?', show: B('30 − (10 + 5)'),
-      opts: [{ name: 'Dovid', say: '30 − 10 = 20, then + 5: 25', pic: PIC.dovid }, { name: 'Chaim', say: '10 + 5 = 15, then 30 − 15: 15', pic: PIC.chaim }], right: 1,
-      why: 'The ( ) go first: 10 + 5 = 15. 30 − 15 = <b>15</b>.', pay: 'Chaim did the ( ) first!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '30 − 10 = 20, then + 5: 25', pic: PIC.dovid }, { name: 'Chaim', say: '10 + 5 = 15, then 30 − 15: 15', pic: PIC.chaim }, { name: 'Eli', say: '30 + 10 + 5 = 45', pic: PIC.eli }], right: 1,
+      why: 'The ( ) go first: 10 + 5 = 15. 30 − 15 = <b>15</b>. Eli added all three.', pay: 'Chaim did the ( ) first!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['No ( ). Which sign is on the left?', true];
     var it = ex(PV.X('+', PV.X('−', 30, 12), 5), 'No ( ). Go left to right.', 'Left to right: 30 − 12 = 18, then 18 + 5 = <b>23</b>.'); PV.ask(sc, it, 'learn', PV.go); } });

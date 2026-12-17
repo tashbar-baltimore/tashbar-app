@@ -71,7 +71,7 @@ GRU({
     B('The boys ate in the sukkah.', BU, '<b>Ate</b> tells what the boys did.', ['were', 'cups'], { show: sh('The boys ___ in the sukkah. (They had soup.)') })
   ],
   big: { label: 'The sukkah list', pic: '/pics/g1-sukkah-p2.webp', alt: 'Shmuli stands on a step stool and hangs the paper chain across the sukkah while Eli holds the other end',
-    lines: ['<b>Eli wrote what everyone did on Sukkos.</b>', 'Make each line tell an action.'],
+    lines: ['<b>Eli wrote what everyone did to get ready for Sukkos.</b>', 'Make each line tell an action.'],
     steps: [
       T('Shmuli hung the chain. Eli held the end. The sukkah was pretty. Abba carried the box.', ['hung', 'held', 'carried'], 'Tap the 3 action verbs.', '<b>Hung, held, carried</b>. Was is a verb, but not an action.', { pay: 'All three!' }),
       B('The boys ran in the rain.', 'Make it an action. What did they do?', '<b>Ran</b> tells what the boys did.', ['were'], { from: 'The boys were in the rain.', to: 'The boys ran in the rain.' }),

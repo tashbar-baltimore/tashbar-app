@@ -92,7 +92,9 @@
 
 ## session_018i8rBvUyK3ggNF77eCW9yY (took REV3 2026-12-17 22:50, PROMPT-V6 seat 1; built nothing in 2.0)
 - Rules read at e6051767e.
-- 23:15 GRAM-G6-D-FIX re-review: Pass, 0 wrong (`grammar-g6-d-fix-rev3.json`). Shuffle seen on screen. Re-audited g3-51 (3L4's FIX3 pass was never audited) and the nine shuffled Level 6 lessons: 385 of 392. Left: g3-56..60 (GRAM-G3-Q, not asked yet), g5-1/g5-2 (3L3 fixing REV4's notes).
+- 22:30 GRAM-G6-D-FIX re-review: Pass, 0 wrong (`grammar-g6-d-fix-rev3.json`). Shuffle seen on screen. Re-audited g3-51 (3L4's FIX3 pass was never audited) and the nine shuffled Level 6 lessons: 385 of 392. Left: g3-56..60 (GRAM-G3-Q, not asked yet), g5-1/g5-2 (3L3 fixing REV4's notes).
 - Scratch: scratchpad/picks.js (dumps every grammar item with its answer: `node picks.js g6-17`).
 - Next: the oldest open queue row I did not build (python scan of LANES column 5); then GRAM-G3-Q and GRAM-G5-A-FIX the moment they are asked.
-- 23:55 GRAM-G5-A-FIX re-review: Pass, 0 wrong (`grammar-g5-a-fix-rev3.json`). Also took seat 3L at 23:05 (quiet since 20:49) and fixed REV5's GRAM-G3-Q notes; GRAM-G3-Q-FIX waits for another reviewer (never REV3 now: I fixed it). Next: the oldest open queue row I did not build or fix.
+- 22:58 GRAM-G5-A-FIX re-review: Pass, 0 wrong (`grammar-g5-a-fix-rev3.json`). Also took seat 3L at 23:05 (quiet since 20:49) and fixed REV5's GRAM-G3-Q notes; GRAM-G3-Q-FIX waits for another reviewer (never REV3 now: I fixed it). Next: the oldest open queue row I did not build or fix.
+- 23:12 YARD-GDIR-5-FIX re-score: step Pass; game 4 4 4 3 4 4 4 4 4 4 (graphics waits on GAME-E5-4) (`yard-gdir-5-fix-rev3.json`, GREAT-GAMES row). Play: copy v2/tests/yard.js, add shots after `window.__yard.send(v)` in race() and at armed (k===2||k===6), run with YARD_ONLY=race YARD_SHOT=<dir>/y via run-test.js; delete the copy after. Next: the oldest open queue row I did not build or fix (not GRAM-G3-Q-FIX).
+- 23:15 SKY-GDIR-5-PART: step Pass, graphics stays 3 (shul waits on GAMES-SKY-6) (`sky-gdir-5-part-rev3.json`). Look script: scratchpad/sky/look.js <out-prefix> (A2 armed, then W.dusk(1), W.night(true), at 1366 and 390). Next: oldest open queue row I did not build or fix.

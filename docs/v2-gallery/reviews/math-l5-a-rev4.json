@@ -1,0 +1,114 @@
+{
+ "batch": "MATH-L5-A",
+ "reviewer": "REV4 (session_01NmKrTkVVYZ6Ez7gHjE3rTW); built none of math Level 5",
+ "date": "2026-12-17",
+ "kind": "two-right test on every item: each lesson's generators dumped (9,790 items a lesson, 48,950 in all), every pad answer put back into the equation on the screen and checked with exact fractions, every story checked against the numbers in its words, every pick valued (one right by value, 3 different choices, LCD picks: exactly one common multiple); source read for RULES 18; played G2ONLY all five at 1366 (3 stars) and 390 with misses (2 stars), 10 OK 0 FAIL; screens looked at (hook, teach, together, practice, big, oops, mixed, check, done).",
+ "lessons": {
+  "g5-math/ufr6": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": "Every key right by value (ufr6 dump 9,790 items: add, take away, rename, mixed numbers, stories). Every 'Which number can be the bottom for both?' pick (1,220) has exactly one common multiple among its choices. Mixed numbers draw well at 390."
+  },
+  "g5-math/mfr6": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": "Every key right by value; the pizza stories ('?/3', '?/6') work from the numbers on the screen. Teach 'of means times' with the bar is clear."
+  },
+  "g5-math/dfr6": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": "Every key right by value, '1/? of a pan' and '? pieces' stories included. Flip-then-multiply is the method; 'Check it' (answer \u00d7 3) closes the teach well."
+  },
+  "g5-math/mdec6": {
+   "verdict": "Pass, one fix asked",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": "Every key right by value, money stories too. But I.divw (line 42) makes a = q \u00d7 w, and about 1 item in 18 (89 of 1,620 in the dump) comes out a whole number: '38 \u00f7 5 = ?' (7.6), '11 \u00f7 2 = ?' (5.5), '22 \u00f7 4 = ?' (5.5). There is no point to 'put straight up', and the How box says 'Divide as if there is no point: 380 \u00f7 5 = 76', a number not on the screen (MISTAKES 86). It needs a zero added (38.0), which the lesson never teaches (RULES 18). It reaches L2, L3 and check item 5."
+  },
+  "g5-math/vol6": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": "Every key right by value; the six 'they hold the same' pairs are really equal; the missing-height box is drawn one layer high, so he cannot count the answer. Words 3: 'Two boxes are joined' but the two boxes are drawn apart (say 'Two boxes. How many cubes in both?' or draw them touching). At 390 'Which crate holds more?' puts Crate B and The same below the fold (two tall crates); he must scroll to see all three choices."
+  }
+ },
+ "result": "No wrong answer in 48,950 items. All five Pass, no score below 3. One fix asked in mdec6 (whole-number dividends in divw); vol6 two small word/fit notes.",
+ "top3_for_builder": [
+  "mdec6 I.divw: redraw until a has a nonzero last decimal digit (e.g. while (Math.round(a*Math.pow(10,k)) % 10 === 0) redraw), so every item has a point to put straight up and the How box uses only screen numbers.",
+  "vol6 join: the two boxes are drawn apart; say 'Two boxes. How many cubes in both?' or draw them touching.",
+  "vol6 cmp at 390: two tall crates push 2 of 3 choices below the fold; draw them smaller on phones (iso width 120) or side by side."
+ ]
+}

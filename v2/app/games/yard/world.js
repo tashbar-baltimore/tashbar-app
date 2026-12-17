@@ -315,6 +315,7 @@ export async function createYard(canvas) {
     /* YARD-GDIR-5 (REV3: "at 1366 the growing arch is out of the picture while he plays"): in the Gate Raising a wide screen frames the
        whole arch under the order card while he loads (camera lower and further back), and the gate shot shows piers, arch and keystone */
     if (ARCHON && !tall && (kind === 'wagon' || kind === 'wide')) { if (kind === 'wide' || wagons.length > 1) { cam.tp.set(0, 3, 17); cam.tl.set(0, 3.6, -4); } else { cam.tp.set(0.3, 3, 16); cam.tl.set(0.3, 3.6, -4); } return; }
+    if (ARCHON && tall && kind === 'wagon' && wagons.length === 1) { cam.tp.set(0.3, 4, 17); cam.tl.set(0.3, 3.2, -4); return; }   /* YARD-GDIR-5-FIX note: on a phone the arch stays below the order card while he loads */
     if (ARCHON && kind === 'gate') { if (tall) { cam.tp.set(-1, 6.2, 9); cam.tl.set(0, 4.6, -9); } else { cam.tp.set(-1.5, 5.6, 7.5); cam.tl.set(0, 4.6, -9); } return; }
     if ((kind === 'wagon' || kind === 'wide') && tall && wagons.length > 1) { cam.tp.set(0, 13.5, 11.5); cam.tl.set(0, 0.3, 0.3); }
     else if (kind === 'wagon' && tall && QQ) { cam.tp.set(0.6, 6.2, 15.5); cam.tl.set(0.6, -3.2, -0.8); }

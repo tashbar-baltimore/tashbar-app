@@ -4,7 +4,7 @@
    8s = times 4, then double (act `split`); 7s = 5 rows and 2 more rows (act `split`). Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/ner-israel-beis-medrash.webp', rows: '/pics/core-math-ops0406-today.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/ner-israel-beis-medrash.webp', rows: '/pics/core-math-ops0406-today.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var A = function (r, c) { return '<div class="partshow">' + PV.toks(0, { r: r, c: c }) + '</div>'; };
   var I = {
     nine: function (c) { c = c || R(3, 9); return { kind: 'pad', act: 'minus', n: 9 * c, say: '9 × ' + c + '. Ten rows, take one away.', show: A(10, c), short: '9 × ' + c,
@@ -68,8 +68,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the last row.', false]; var it = I.nine(7); it.pay = '9 × 7 = 63!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['How many rows do you take away?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 9 × 8? Who\'s right?', show: '<div class="num" style="text-align:center">9 × 8</div>',
-      opts: [{ name: 'Dovid', say: '80 − 9 = 71', pic: PIC.dovid }, { name: 'Avi', say: '80 − 8 = 72', pic: PIC.avi }], right: 1,
-      why: 'Take away one row of 8, not 9. <b>72</b>.', pay: 'Avi took away one row of 8!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '80 − 9 = 71', pic: PIC.dovid }, { name: 'Avi', say: '80 − 8 = 72', pic: PIC.avi }, { name: 'Eli', say: '90 − 8 = 82', pic: PIC.eli }], right: 1,
+      why: 'Take away one row of 8, not 9. <b>72</b>. Eli started from 10 × 9.', pay: 'Avi took away one row of 8!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the blue half first.', true]; var it = I.eight(5); it.pay = '8 × 5 = 40!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.seven(6); it.pay = '7 × 6 = 42!'; PV.ask(sc, it, 'learn', PV.go); } });

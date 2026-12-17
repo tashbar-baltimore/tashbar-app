@@ -25,11 +25,11 @@
       return { kind: 'pad', n: n, max: 6, dec: true, say: up ? 'Multiply. The point moves right.' : 'Divide. The point moves left.', show: big(ds(a) + (up ? ' × ' : ' ÷ ') + PV.big(p) + ' = ?'), short: ds(a) + (up ? ' × ' : ' ÷ ') + p,
         why: PV.big(p) + ' has ' + (String(p).length - 1) + ' zeros. Move the point ' + (String(p).length - 1) + ' places ' + (up ? 'right' : 'left') + ': <b>' + ds(n) + '</b>.' }; },
     /* a decimal times a whole number */
-    mulw: function () { var k = R(1, 2), a = dec(k === 1 ? 11 : 101, k === 1 ? 99 : 999, k), w = R(2, 9), n = fx(a * w);
+    mulw: function () { var k, a, w, n; do { k = R(1, 2); a = dec(k === 1 ? 11 : 101, k === 1 ? 99 : 999, k); w = R(2, 9); n = fx(a * w); } while (Math.round(n * Math.pow(10, k)) % 10 === 0);   /* no product ending in 0 (2.5 × 4 = 10.0) */
       return { kind: 'pad', n: n, max: 5, dec: true, say: 'Multiply. Then count the digits after the point.', show: big(ds(a) + ' × ' + w + ' = ?'), short: ds(a) + ' × ' + w,
         why: Math.round(a * Math.pow(10, k)) + ' × ' + w + ' = ' + Math.round(n * Math.pow(10, k)) + '. ' + ds(a) + ' has ' + k + ' after the point: <b>' + ds(n) + '</b>.' }; },
     /* a decimal times a decimal */
-    muld: function () { var a = dec(2, 39, 1), b = dec(2, 9, 1), n = fx(a * b);
+    muld: function () { var a, b, n; do { a = dec(2, 39, 1); b = dec(2, 9, 1); n = fx(a * b); } while (Math.round(n * 100) % 10 === 0);   /* no product ending in 0 (2.5 × 0.4 = 1.00) */
       return { kind: 'pad', n: n, max: 4, dec: true, say: 'Multiply. Count the digits after both points.', show: big(ds(a) + ' × ' + ds(b) + ' = ?'), short: ds(a) + ' × ' + ds(b),
         why: Math.round(a * 10) + ' × ' + Math.round(b * 10) + ' = ' + Math.round(n * 100) + '. 1 + 1 = 2 digits after the point: <b>' + ds(n) + '</b>.' }; },
     /* where the point goes: one layout right */

@@ -20,7 +20,7 @@ var FITG = 'Which group word fits?';
 var pl = function (w) { return 'Pick the plural of ' + w + '.'; };
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g4-9', code: 'GRAM.L04.09',
+  id: 'gr-g4-9', shufPicks: true, code: 'GRAM.L04.09',
   skill: 'I can spell plurals that change and use group nouns.',
   builds: 'Level 4, Lesson 8: plural nouns',
   game: { game: 'switch-yard', skill: 'GRAM.L04.09' },

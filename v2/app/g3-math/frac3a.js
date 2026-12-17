@@ -4,7 +4,7 @@
    Big moment: three boys' bus stops; a wrong mark names the fraction he tapped. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/core-math-frac0401-today.webp', shmuli: '/pics/core-f-cast-shmuli.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-frac0401-today.webp', shmuli: '/pics/core-f-cast-shmuli.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var HOME = ['Home', 'Yeshiva'];
   var turn = 0;
   var mini = function (d, a) { var h = '<div class="fl" style="height:90px"><div class="flbar"></div>';   /* a drawn line to look at (no buttons) */
@@ -65,8 +65,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at 0. Shade one jump at a time.', false]; var it = I.shade(4, 3); it.pay = '3/4 of the way!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count the spaces between the marks.', true];
     PV.ask(sc, { kind: 'who', say: 'Where is the dot? Who\'s right?', show: mini(3, 2),
-      opts: [{ name: 'Shmuli', say: '2/3: 3 jumps to 1', pic: PIC.shmuli }, { name: 'Avi', say: '2/4: 4 marks', pic: PIC.avi }], right: 0,
-      why: 'Avi counted the 4 marks. Count the 3 jumps: <b>2/3</b>.', pay: 'Shmuli counted jumps!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '2/4: 4 marks', pic: PIC.avi }, { name: 'Eli', say: '3/2: 3 jumps, dot on 2', pic: PIC.eli }, { name: 'Shmuli', say: '2/3: 3 jumps to 1', pic: PIC.shmuli }], right: 2,
+      why: 'Avi counted the 4 marks. Count the 3 jumps: <b>2/3</b>. Eli turned it upside down.', pay: 'Shmuli counted jumps!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Marks are one more than jumps.', true]; PV.ask(sc, I.jumps(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count jumps from 0.', true]; PV.ask(sc, I.place(6), 'learn', PV.go); } });
