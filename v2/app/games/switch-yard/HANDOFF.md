@@ -103,7 +103,7 @@ SW-7 fixes were already in (crew car is now 'the men'; names spread): waits on r
 - Express: `W.express()`: the painted engine crosses in front of the station with steam and a whistle, when he reaches the line's express streak and when the trains leave.
 ### SW-7 passed (REV5 re-review 2026-12-17); CHANGES line added (session_019CjfB3iZzUBn1XCHhUmSbs).
 - Also done: change 4 (Reb Yona's opening: families waiting to go home, trains leave at 8 when full; the station clock moves only with the fill), change 6 (recorded sounds: lever, rails, coupling, bump, music loop game-music-play, game-jingle-summit on a pass; mute stops the music). No steam-whistle recording in art/sounds: the whistle is still the made-up tone (add to a sound order).
-- Order GAME-E3-3 written (`docs/art-orders/GAME-E3-3.md`): signalman boy, wagon and engine from behind. WAITS ON a session with the image account's address to send it.
+- Order GAME-E3-3 SENT 2026-12-17 04:40 UTC (`docs/art-orders/GAME-E3-3.md`, Gmail thread 1a28247105848a95): signalman boy, wagon and engine from behind. Waits on the pictures (Art Inbox).
 - Test: `node v2/tests/switch-yard.js` 23 ok, 0 FAIL (twice, the second on the final code). Looked at 1366 and 390 (a miss): cars carry their words, the yard shows while they roll, the why comes after.
 - REVIEW asked: SW-GDIR-1 in LANES. Review gate: no new game step until it comes back (SW-7 re-review also waits).
 ### Next (exact)
