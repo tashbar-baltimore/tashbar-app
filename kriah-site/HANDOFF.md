@@ -980,6 +980,7 @@ the same door and it shuts behind him; (3) a new rank: the General kneels then c
 never the same twice); (4) the Warm-up Garden is a place he walks into; (5) on a phone the gate fills the screen and the General's face sits in a
 medallion. Test: `node kriah-site/tests/play-doors.js`.
 
+- REVIEW of e2db087 (saved state, 19:49 UTC): right. pack() flattens any list inside a list to {_j}, unpack restores it; check-pack passes. The only other boy write, putSummary, holds strings, numbers and flat lists (top gaps keep only strings; signs are strings; shield is its name), so Firestore takes it. Library, class and share-code writes hold no lists of lists either.
 ## ROOMS-ART seat (the rooms' pictures, WORLD-PLAN section 3), session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17
 - FOR ROOMS-ART (ROOMS-WORLD 14:47): tools/room-intake.py now sets rooms.json `"<land>": {"door": true}` when both kk-door-<land>-left/right are in art/pics; that turns them on for the courtyard's golden door (world.js doorArt). Nothing else to do for it.
 For: the rooms a boy reads in, lit skill by skill (one course, Alef to chumash, nothing random).
