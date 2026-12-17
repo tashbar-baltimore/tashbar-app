@@ -52,7 +52,7 @@ GRU({
     T('Yehuda wrote neatly and spoke softly.', ['neatly', 'softly'], 'Tap the 2 words that tell how.', '<b>Neatly</b>: how he wrote. <b>Softly</b>: how he spoke.'),
     P(FIT, '<b>The old map tore, so Dovid held it ___.</b>', ['carefully', 'careful', 'care'], 0, 'How he held it: <b>carefully</b>.'),
     P(HOW, '<b>The boys walked quickly to the shul.</b>', ['walked', 'quickly', 'shul'], 1, '<b>Quickly</b> tells how they walked.'),
-    P(FIT, '<b>Shh! Please read ___.</b>', ['quiet', 'quietly', 'quieter'], 1, 'How to read: <b>quietly</b>.'),
+    P(FIT, '<b>Shh! Please read ___.</b>', ['quiet', 'quietly', 'quietness'], 1, 'How to read: <b>quietly</b>.'),
     T('Nosson smiled kindly and waved happily.', ['kindly', 'happily'], 'Tap the 2 words that tell how.', '<b>Kindly</b>: how he smiled. <b>Happily</b>: how he waved.')
   ],
   L2: [
@@ -95,7 +95,7 @@ GRU({
     P('Which word tells where?', '<b>The coats are upstairs.</b>', ['upstairs', 'coats', 'are'], 0, '<b>Upstairs</b> tells where they are.'),
     T('Avrumi ran outside and shouted loudly.', ['outside', 'loudly'], 'Tap the 2 adverbs.', '<b>Outside</b>: where. <b>Loudly</b>: how.'),
     B('Zeidy spoke softly.', AB, 'How he spoke: <b>softly</b>.', ['soft'], { show: S('Zeidy spoke ___. (soft + -ly)') }),
-    P(FIT, '<b>The baby is sleeping. Walk ___.</b>', ['quiet', 'quietly', 'quieter'], 1, 'How to walk: <b>quietly</b>.'),
+    P(FIT, '<b>The baby is sleeping. Walk ___.</b>', ['quiet', 'quietly', 'quietness'], 1, 'How to walk: <b>quietly</b>.'),
     W('Who is right?', '<b>Later we read the map.</b> Which word tells when?', ['Nosson', 'Later'], ['Yehuda', 'map'], 0, '<b>Later</b> tells when.', { c: ['Dovid', 'read'] }),
     So('How, when or where?', ['How', 'When', 'Where'], [['quickly', 0], ['today', 1], ['here', 2]], 'How: <b>quickly</b>. When: <b>today</b>. Where: <b>here</b>.'),
     B('Tomorrow we will go to the shul.', AB, 'When: <b>tomorrow</b>.', ['yesterday'], { show: S('___ we will go to the shul. (when?)') }),

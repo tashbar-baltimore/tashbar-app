@@ -22,7 +22,7 @@ pat: { test: /^(qu[aeiou][^aeiou]*|[^aeiou]*[aeiou](x|zz))$/,
  other: ['bus', 'kit', 'wit', 'sock', 'rock', 'kick', 'his', 'yes'],
  read: ['box', 'fox', 'duck', 'lock'] },
 hook: { label: 'The box', title: 'A <em>box</em>!', pic: '/pics/g1-hop-p5.webp', alt: 'Shmuli and his friend Dov open a box of rugelach while Abba searches his pockets behind them',
- lines: ['Shmuli and Dov got a <b>box</b>.', 'Quick! Lift the lid!'],
+ lines: ['Shmuli and Dov got a <b>box</b>.', 'Quick, Dov! Get a bit!'],
  point: ['Say <b>box</b>: b, o, x.', 'The x says two sounds: <b>k</b> and <b>s</b>.'], key: { parts: ['b', 'o', 'x'], at: [2] } },
 warm: [['ring', 'Ding! The bell can ring.'], { w: 'sink', pos: 2 }],
 teach: [

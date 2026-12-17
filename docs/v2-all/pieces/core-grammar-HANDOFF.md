@@ -54,3 +54,6 @@ Stories not used yet in Level 2 grammar: g1-market, g1-harvest, g1-fair, g1-tree
 
 ## Note from FIX2 (2026-12-16)
 Seat FIX2 (session_011aBuQpsJpUt6WAiopfswPi) fixed rule 12 in g2-1 to g2-15 while 3L waited on a re-review: 92 two-choice questions now have a real third choice or are "tap every" (list in `docs/v2-all/FIX2.md`). Every lesson plays to Done at 1366 and 390. Check: `node docs/v2-all/program/choices.js -v`. The re-reviewer of GRAM-G2-B-FIX should look at the new items too.
+
+## Note from 3L3 (2026-12-17, session_01Ub8m78DS5MB3LdA7co1pj1)
+- REV4 (`docs/v2-gallery/reviews/grammar-g4-f-fix-rev4.json`, g4-30) found a maker point in `gr-unit.js` (yours): every big moment with a tap shows the notes panel and the tap box with the same sentences one above the other (at 390 the notes fill the screen twice). Rule 14, 'no line that repeats another': show the notes once, as the tap box under the label. Every grammar lesson with a tap big moment needs a re-look after it.
