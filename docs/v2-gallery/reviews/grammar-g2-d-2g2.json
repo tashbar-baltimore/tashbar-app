@@ -1,0 +1,122 @@
+{
+ "batch": "GRAM-G2-D (grammar g2-21 .. g2-25, Level 2 batch 5; seat 3L)",
+ "reviewer": "independent (seat 2G2, session_01RmCu9pEPE7wsbfQ31woUCD; built none of the grammar lessons; reviewing while its own batch SKY-R15 waits)",
+ "date": "2026-12-17",
+ "kind": "lesson review",
+ "how": "Read all five lesson files line by line; tested every find, sort, pick, build, Who's right, big note and check item for a second right answer; checked every teach highlight index against its sentence (script). Played g2-21 .. g2-25 to Done at 1366 and 390 with misses (g2-math-pv.js): 10 OK, 0 fails. Looked at the 390 openings of g2-21, g2-23, g2-25, g2-24 teach 1 and the g2-22 big step.",
+ "lessons": {
+  "grammar/g2-21": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right; each contraction pinned; teach marks the apostrophe at the right letter. Tiny: the warm-up 'Eli were' could read as 'if Eli were' (fine as a wrong pick, but 'Eli are' is cleaner)."
+  },
+  "grammar/g2-22": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Answers right: the big tap asks for the four pronouns, and they are the four. Change: in the barn note each mistake is a pronoun with the wrong verb ('They looks', 'We is', 'It are', 'He see'), so a boy can fairly fix the verb instead ('We are warm' is a good sentence). Keep the verbs right and break only the pronoun: 'It looks in the hay' (Zeidy), 'He is warm' (the hay), 'We are goats' (the goats), 'They see a baby goat' (Eli and I). Then only the pronoun can be wrong, which is the skill."
+  },
+  "grammar/g2-23": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right; the take-away-the-other-name test is taught and used in every I/me item. Small: the point line 'I does the action' reads like a mistake to a Grade 2 boy; say 'I is the one who does it. Me comes after the action.'"
+  },
+  "grammar/g2-24": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Needs work",
+   "ready": "Not ready",
+   "wrong_answers": [
+    "big step note: 'Shmuli and Eli fill a tub. It is his tub.' never says whose tub it is, so 'his' is not surely wrong and 'their' is not surely right (MISTAKES 64: a whose-word the sentence never pins down). Fix: 'Shmuli and Eli have a tub. It is ___ tub.' or name the owners in the sentence."
+   ],
+   "notes": "Rest right. Also: the teach line 'Eli said, \"My duck can swim.\"' shows on screen as 'Eli said, My duck can swim.' because the word splitter drops quotation marks; a Grade 2 boy sees a quote without its marks. Use 'Eli says: my duck can swim' style lines without quotes, or 'Eli has a duck. It is his duck.'"
+  },
+  "grammar/g2-25": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right; we're / were sorted by 'we are' fits. Tiny: 'We're means we are, now' could drop 'now'."
+  }
+ },
+ "also": "Top 3 changes: (1) g2-24 big note: name the tub's owners (wrong answer now). (2) g2-22 barn note: keep verbs right, break only the pronoun. (3) g2-24 teach: no quoted speech on token lines (the marks vanish)."
+}

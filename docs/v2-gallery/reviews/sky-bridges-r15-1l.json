@@ -1,0 +1,22 @@
+{
+"id": "SKY-R15 (The Sky Bridges 2.0: rule 15, a miss is seen, not read; REV5's two musts)",
+"reviewer": "independent (built none of it): session_019CjfB6DGCuJjAeUUC4VjGr, seat 1L, while WS-G2-C waits",
+"date": "2026-12-17",
+"kind": "game",
+"files": ["v2/app/games/sky-bridges/game.js", "v2/app/games/sky-bridges/world.js"],
+"how": "node v2/tests/sky-bridges.js: FAILS 0, OKS 10 (1,811 facts: keys, judge, help; 7 road runs with misses at 1366 and 390; G6 random taps at CPU 4x). Then my own play script: a short miss and a long miss at 1366 (A6: 5 + 8 typed 11; 0 + 3 typed 6) and at 390 (M4: 4 x 4 typed 14; 1 x 4 typed 7), a frame every 0.6 s for 8.4 s, looked at every frame; then built each right.",
+"verdict": "Pass for rule 15, with 3 small changes",
+"rule15": "MET. Short beam: the boy walks to the end, it gives way, he drops into the net, bounces, crosses it, climbs the rope ladder back to Reb Ezra (seen at 1366 and 390, the camera close on him). Long beam: it sticks out with red planks, teeters on the far rim and slides off. No WHY card; one short line ('Too short! 5 + 8 = 13.', 'Too long! 1 x 4 = 4.'), then 'Now you: build it right' and he types it. Gentle, a little funny, never scary.",
+"rev5_musts": "Both MET: Who's right? deals 3 friends (game.js choices(): k = 3); a right It fits never pays (it.noPay; the test fails if it pays).",
+"wrong": [],
+"scores": {
+"look": 3, "correctness": 5, "excitement": 3, "fun": 3, "feel": 4, "skill_is_the_mechanic": 5, "mistakes_seen_not_read": 4, "handoff": 4, "never_repetitive": 4, "struggling_boy": 4, "chromebook_speed": 4
+},
+"great_games": {"story": 3, "suspense": 3, "movement": 3, "painted": 3, "feel": 4, "mistakes": 4, "new": 4, "progress": 4, "sound": "not heard (headless); the code plays a creak, a boing and no thunder on a miss", "skill_is_action": 5},
+"change": [
+"1. The world goes blank for a moment during a miss: at 1366 (A6, 1.8 s after a short miss, mid-fall) one frame shows only sky behind the card and keypad, no islands, beam or boy; at 390 the frame right before the miss showed the same empty sky. It looks like a camera cut that lands inside or past everything for a frame. Check the camera move in the fall/climb shot (W.shot) so the islands stay in view the whole time.",
+"2. The card and banner flip back while he is to build it right: about 5.4 s after each miss (seen in 3 of 4 runs) one frame shows the level name and 'Bridge N of 20' with no 'Now you: build it right' and no 'Too short!' line (at 1366 once with 'A crystal! Answer fast to catch it.' and a wide camera), then the next frame is back to the fix. A boy sees the screen jump. Find what re-renders #card / the banner during the fix (the next-turn setup or the crystal banner) and keep the fix screen still until he builds.",
+"3. After a long miss the gold outline of the right length is too faint to count (0 + 3 = 3 at 1366: a washed-out white glow across the gap; the short-miss outline at 1366 reads well, translucent planks in blue and gold). Give the long-miss outline the same plank-by-plank look so he sees how many he needed."
+],
+"note": "GREAT-GAMES: the biggest gaps stay look and movement (low-poly islands and plain box planks, the people stand still between moves): the painted kit (RULES 17) and idle movement first."
+}
