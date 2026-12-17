@@ -203,3 +203,6 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Waits: the Gate Raising arch and the family walking in, the 3-picture opening (GKIT), the painted mountains and boy (YARD-GDIR-5 asked); right half of the Golden City waits on a HoS answer (golden dome); wagons, crane and cone pines are still code (no painted ones in the library).
 - 2026-12-17, 2L Level 4 Math: five new lessons passed review (MATH-L4-A, REV3, all 4, every answer right): angles in degrees with a protractor (ang5), sorting triangles and four-sided shapes and lines of symmetry (shp5), equivalent fractions (efr5), mixed numbers (mix5), adding and taking away fractions (afr5); linked on the board and the all-lessons page. Stage: the gold sparks after a right answer stay on the screen (a phone no longer slides sideways).
 - Waits: nothing. Next: Level 4 batch B (decimals, adding decimals, changing units, area and perimeter, line plots).
+
+- 2026-12-17, 3G2 The Case Files: Reb Tzvi and the boys jog up the street as his streak climbs (CASE-MOVE passed, GDIR).
+- Next: the lantern bells and the witnesses (CASE-SOUND-NEW, waits for review); the town's pictures wait on GAME-E4-3.
