@@ -2,7 +2,7 @@
 // A made-up boy, placed at "Meet Veis", some of the Letter Fortress skills already SOLID.
 // Checks at 1366x768 and 390x844: the room opens (not the walk); one light per skill of the land, lit exactly for the skills ever SOLID;
 // every card rests on the reading stand (its bottom on the stand's top); the grown-up's strip lies on the very bottom edge and never over
-// the card; one gold button at most; the way out and the chest are floating icons; at the end the skill that turned SOLID during the lesson
+// the card; one gold button at most; the way out and the chest are floating icons; a tap on a light names it; at the end the skill that turned SOLID during the lesson
 // lights one more light, the end card says so, and the light is remembered (S.rooms.lit); 0 page errors. Prints the frame times in the room (median and worst) for the look, never fails on them.
 //   node kriah-site/tests/play-room.js        (OUT=/folder saves a picture of each size)
 const {chromium}=require('playwright'),KK=require('./kk.js'),path=require('path'),http=require('http'),fs=require('fs');
@@ -31,6 +31,10 @@ const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.starts
   ok(room.inroom && room.r && room.r.key==='fortress', W+': the lesson opens indoors, in the Letter Fortress room');
   ok(room.r && room.r.n===want.of && room.r.lit===want.lit, `${W}: one light per skill of the land (${room.r&&room.r.n} of ${want.of}), lit for the ever-SOLID ones (${room.r&&room.r.lit} of ${want.lit})`);
   ok(room.door && room.chest, W+': the way out and the chest are floating icons with plates');
+  { const k=await p.evaluate(()=>[...document.querySelectorAll('.qlamp')].findIndex(b=>!b.hidden));   // he taps a light: the guide says what it is
+    if(k>=0){ await p.click(`.qlamp >> nth=${k}`,{force:true}); await p.waitForTimeout(500); }
+    const t=k<0?'':await p.evaluate(()=>(document.querySelector('.kkguide .kkscroll p')||{}).textContent||''), lit=k<0?null:await p.evaluate(k=>window.__kkr.L[k].on,k);
+    ok(k>=0 && (lit ? /yours for good/.test(t) : /light it|coming soon/.test(t)), `${W}: a tap on a light names it (${t})`); }
   // frame times in the room, 3 seconds
   const ft=await p.evaluate(()=>new Promise(res=>{ const t=[]; let last=performance.now(); const f=now=>{ t.push(now-last); last=now; if(t.length<400 && t.reduce((a,b)=>a+b,0)<3000) requestAnimationFrame(f); else res(t.slice(5)); }; requestAnimationFrame(f); }));
   ft.sort((a,b)=>a-b); console.log(`info ${W}: frames in the room: median ${ft[ft.length>>1].toFixed(1)} ms, worst ${ft[ft.length-1].toFixed(1)} ms (software 3D here; a Chromebook's own measure is in HANDOFF)`);

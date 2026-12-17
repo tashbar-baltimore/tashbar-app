@@ -19,7 +19,7 @@ for(const W of SIZES){ const vp=W>1000?{width:1366,height:768}:{width:390,height
  await p.goto('http://localhost:'+srv.address().port+'/'); await KK.start(p,'parent'); await KK.named(p,'Moshe'); await KK.passGate(p);
  const door = W>1000 ? '.kkdoor[data-door=read]' : '.kkdock [data-door=read]';
  for(let i=FROM;i<=TO;i++){ const s=C.SEQ[i], tag=`${W} L${i} ${s.t}`;
-  await p.evaluate(i=>{ const S=window.__kriah.K.S; S.course={at:0, v:2}; S.sys={}; if(i) KriahSystem.placeApply(S, i, 1); }, i);   // placed there, a clean record
+  await p.evaluate(i=>{ const S=window.__kriah.K.S; S.course={at:0, v:2}; S.sys={}; S.heart={}; if(i) KriahSystem.placeApply(S, i, 1); }, i);   // placed there, a clean record (HEART too: its chest every 5th lesson is play-heart's to check)
   await p.click(door,{force:true}); await p.waitForSelector('.qgo.in',{timeout:20000});
   const banner=await p.textContent('.qbanner'); ok(banner.includes(s.t), tag+': the lesson opens with its name ('+banner.trim()+')');
   const seen={}, probs=new Set(); let slipped=false, reads=0, stuck=0, n=0, done=false;
