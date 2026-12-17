@@ -80,7 +80,7 @@ GRU({
     B('Hop sleeps inside.', 'Build it. Tell where Hop sleeps.', 'Where? <b>Inside</b>.', ['sleeping']),
     GR.spell('softly', 'Spell the adverb.', 'Shmuli reads ___.', 'Soft + ly: <b>softly</b>.', { tiles: ['s', 'o', 'f', 't', 'l', 'y', 'e', 'i'], boxes: 8 }),
     B('Eli asks politely.', 'Build it. Tell how Eli asks.', 'How? <b>Politely</b>, with -ly.', ['polite']),
-    GR.spell('slowly', 'Spell the adverb.', 'Eli reads ___.', 'Slow + ly: <b>slowly</b>.', { tiles: ['s', 'l', 'o', 'w', 'l', 'y', 'e', 'a'], boxes: 8 })
+    GR.spell('slowly', 'Spell the adverb.', 'Eli reads ___.', 'Slow + ly: <b>slowly</b>.', { tiles: ['s', 'l', 'o', 'w', 'l', 'y', 'e', 'i'], boxes: 8 })
   ],
   big: { label: 'Fix Shmuli\'s bedtime note', pic: '/pics/g1-reads-p8b.webp', alt: 'Hop the bunny sits on the bed facing Eli, who reads him a little picture book, while Shmuli leans back on his pillow, smiling, in the moonlight',
     lines: ['<b>Shmuli\'s bedtime note:</b>', 'I read quiet. Eli taps the page gentle. Hop hops careful. Eli asks polite.'],

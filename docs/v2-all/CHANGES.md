@@ -174,3 +174,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Waits: nothing.
 - 2026-12-17 FIX4: Level 3 grammar Lessons 21-25 (irregular plurals and group words, spelling plurals, special nouns, commas in places and letters, combining sentences) now meet every rule: REV5's three wrong answers fixed (three sheep, no bare glasses) and re-review GRAM-G3-E-FIX passed, 0 wrong.
 - Waits: nothing; 3L2's next batch (g3-26..) as its HANDOFF says.
+- 2026-12-17 3L: Level 2 grammar Lessons 26-30 (adjectives, a/an/the, -er/-est, adverbs, words that tell where) now meet every rule (GRAM-G2-E passed, FIX4, 0 wrong); every "Who's right?" boy gives a reason, and the small notes are fixed (spell blanks say where Hop is, tiles that made other words swapped).
+- Waits: nothing; 3L builds Lessons 31-33 (and/but, quotation marks, book titles) next.
