@@ -25,7 +25,7 @@ body.st{background:#cfe8fb;overflow:hidden;height:100vh}
 .sk-gear li.on{opacity:1;background:linear-gradient(#fff6d8,#ffe8a3)}.sk-gear b{font-size:17px}.sk-gear span{font-size:15px;color:#3a4a5a}
 /* run */
 .sk-run{display:flex;flex-direction:column;height:100%}
-#hud{position:relative}.sk-crys{position:absolute;right:14px;top:64px;background:rgba(255,255,255,.92);border-radius:16px;padding:4px 12px;font-size:22px;font-weight:900;color:#1f5aa0;box-shadow:0 3px 0 #b9d3ea}
+#hud{position:relative}.sk-crysi{width:24px;height:24px;vertical-align:-4px}.sk-crys{position:absolute;right:14px;top:64px;background:rgba(255,255,255,.92);border-radius:16px;padding:4px 12px;font-size:22px;font-weight:900;color:#1f5aa0;box-shadow:0 3px 0 #b9d3ea}
 .sk-card{align-self:center;width:min(820px,calc(100% - 20px));margin-top:6px}
 .sk-q{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.95);border-radius:22px;padding:8px 14px;box-shadow:0 8px 24px rgba(20,50,90,.25)}
 .sk-qt{flex:1;min-width:0}.sk-qt small{display:block;font-size:14px;font-weight:800;color:#2f6ea8;text-transform:uppercase;letter-spacing:.05em}
@@ -103,3 +103,4 @@ body.st{background:#cfe8fb;overflow:hidden;height:100vh}
 .sk-again{margin-top:10px;background:none;border:0;color:#1f5aa0;font-weight:700;font-size:18px;text-decoration:underline;cursor:pointer;min-height:44px}
 @media (max-aspect-ratio:1/1){.sk-storypic{background-size:auto 62%;background-position:var(--fx) 30%}}
 @media (max-width:600px){.sk-storycap{flex-wrap:wrap;bottom:12px}.sk-storycap .st-go{width:100%}}
+.gk-pay .gk-bg{object-position:92% 50%}   /* GSHARED payoff: on a phone, frame the villagers on the right of game-sky-open-2 */
