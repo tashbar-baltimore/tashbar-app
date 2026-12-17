@@ -113,16 +113,17 @@ HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.
    (already in art/, docs/art-orders/GAMES-SKY-2.md line 1): nothing to bring in. Review the oldest unclaimed queue row.
 2. Then the weakest GREAT-GAMES score first: story 3 -> a shown opening (camera flies over the cut-off villages, the broken old bridge,
    Reb Ezra's voice line, 3 short lines), and a chapter line on the map that moves the story on.
-## Stand-ins (RULES 17, 2026-12-17): drawn in code or not painted for this game, each on order
-| Stand-in | Where | Order |
+## Stand-ins (RULES 17): updated 2026-12-17 ~06:30 UTC, GAMES-SKY-4 placed
+| Item | Now | Source |
 |---|---|---|
-| the boy, Reb Ezra, the finale villagers: figures built from capsules and spheres (GAMES-SKY-2 paint and faces on them) | `world.js` person(), pose() | GAMES-SKY-4 items 1-3 |
-| the plank cart (boxes and cylinders) | `world.js` cart | GAMES-SKY-4 item 4 |
-| pines, rocks (shared library models game-pine-2, game-rock-2) | `world.js` landmark(), island() | GAMES-SKY-4 items 5-6 |
-| no story opening shown (read in a card) | `game.js` title | GAMES-SKY-4 items 7-9 |
+| the boy (stand, walk x2, think, cheer, oops, climb), Reb Ezra (stand, walk x2, point, clap, kneel), 4 finale villagers (walk, wave) | painted cut-outs, pose picked by mood (`world.js` figure(), poseCut()) | GAMES-SKY-4 items 1-3 |
+| the plank cart | painted cut-out | GAMES-SKY-4 item 4 |
+| pines, rocks (islands, landmarks, far islands) | painted cut-outs | GAMES-SKY-4 items 5-6 |
+| the story opening | 3 painted pictures with Reb Ezra's line each (`game.js` story()) | GAMES-SKY-4 items 7-9 |
 | kept, allowed by RULES 17 (3D shapes under painted textures): islands, spires, planks, ropes, the safety net and ladder, market stalls, mill, well | | none needed |
-| still library models, not painted for this game: houses, gate, lanterns, crystal, eagle, snowy peaks | | next kit if the reviewer or GDIR asks; HOS QUESTION: may shared library models painted for the games sprint stay? |
-Order GAMES-SKY-4 sent 2026-12-17 (Gmail thread 1a2820f7b2d07891), `docs/art-orders/GAMES-SKY-4.md`. The game is not done while this list has rows.
+| **still stand-ins:** houses, gate, lanterns, crystal, eagle, snowy peaks (shared library 3D models, painted textures but not painted pictures for this game) | | HOS QUESTION: may the shared painted library models stay? If not, they go in the next kit (GAMES-SKY-5). |
+The code-built people (person(), face()) are gone from `world.js`. The game sky pictures (game-sky-day/gold/dusk/night) are in `art/` but not used yet: the sky is a painted gradient dome now; next step below.
+
 ## Later 2026-12-17 (same session)
 - Done: GDIR changes 2 (no fuse on a first road: `R.gale` / `R.rush` in next()), 3 (afterLand 300 + 120 ms; hitStop 0.12, shake 0.38; streak tone in right()),
   6 in part (sails 1.7 rad/s; `pine()` + `sway` in world.js). Added to the SKY-R15 review row.
@@ -135,3 +136,8 @@ Order GAMES-SKY-4 sent 2026-12-17 (Gmail thread 1a2820f7b2d07891), `docs/art-ord
 - Also reviewed GRAM-G2-D (g2-24 needs work) and GRAM-G4-G (pass) while SKY-R15 waited.
 - Also reviewed SW-GDIR-1 (Switch Yard, pass with 3 changes). No review row was open at 2026-12-17 ~05:00 UTC.
 - EXACT NEXT STEP: GDIR re-scores (asked in the SKY-R15 row); watch the Art Inbox for GAMES-SKY-4 (none of it in yet, checked 2026-12-17); when it comes, bring it into art/ and swap the stand-ins (table above). Meanwhile review the oldest queue row nobody took.
+
+## 2026-12-17 ~05:45 UTC (seat 2G2, PROMPT-V6 2A, rules hash read: edccd4b2)
+- DONE: GAMES-SKY-4 placed (painted boy, Reb Ezra, villagers, cart, pines, rocks; story opening of 3 pictures with a voice line each; painted sky backdrop from game-sky-day/gold/dusk-1 that turns with the road). Seen at 1366 and 390. Sky test 10 OK on the cut-outs.
+- Decided: panels always face the camera and flip when walking left; Reb Ezra kneels at the ladder while the boy climbs; the story plays once before the first road, "Watch the story" on the title replays it; on a phone each story picture is framed on its people (STORY[k][3]).
+- EXACT NEXT STEP: ask GDIR to re-score (LANES row). Then PROMPT-V6 2A step 4 (suspense): a big final level, and the finale with the painted villagers cheering (check it at 390). Then the last stand-ins (houses, gate, lanterns, crystal, eagle, peaks: HOS QUESTION above, or kit GAMES-SKY-5).

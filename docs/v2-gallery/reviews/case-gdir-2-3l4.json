@@ -1,0 +1,21 @@
+{
+  "batch": "CASE-GDIR-2",
+  "reviewer": "3L4 (session_019CjfB6JFb5xSfSxYfqSP3S, built none of the Case Files)",
+  "date": "2026-12-17",
+  "how": "Read the whole diff (e9dc6a85: SND loader and music, every place a sound plays, mute, the stuck-Next fix). Checked every sound name against art/sounds and art/CATALOG.md, built the site (node v2/build.js) and looked for each file in v2/dist/sounds, ran node v2/tests/case.js (6 OK, 0 FAIL, misses at 1366 and 390). I could not listen: the Sound (9) and Feel (5) re-scores stay with GDIR.",
+  "verdict": "Needs work (one real bug, small fix)",
+  "wrong": [
+    "sfx-paper-1 (the new-note sound) is NOT in the built site. v2/build.js copies only files whose path is written in full ('/sounds/<name>.mp3') in the code; game.js builds the path at run time ('/sounds/' + n + '.mp3'). The other 10 sounds reach the site only because other games (quiz-show, yard, midbar-dash, sky-bridges) happen to name them in full; sfx-paper-1 is named nowhere, so live it is a 404 and the old made-up thud plays instead. Checked: after a fresh build, v2/dist/sounds has sfx-thunk.mp3 but no sfx-paper-1.mp3. The test serves art/ directly, so it cannot see this."
+  ],
+  "change": [
+    "1. Name every sound the game uses in full in game.js (e.g. a const LIST = ['/sounds/mus-silly-think.mp3', ... '/sounds/sfx-paper-1.mp3'] that SND reads), so the build copies each one whatever other games do. Add a check to case.js that every name SND plays has its '/sounds/<name>.mp3' written in game.js.",
+    "2. Small: a sound that is not yet loaded plays late, when the file arrives (SND.play re-plays on load), so the first stamp or the first sparkle can come a second after the tap. Preload sfx-paper-1, game-sfx-sparkle, game-jingle-chapter and the two music loops with the others, or drop a sound that arrives more than ~300 ms late.",
+    "3. Small: the preload calls SFX.ac() at page load, before any tap, so Chrome makes a suspended AudioContext and logs a warning; it works (decoding does not need it running), but create it on the first tap if you touch this again."
+  ],
+  "fine": [
+    "The stuck Next fix is right: miss() used 'his' from showOnPaper's scope (a ReferenceError after a miss on a pick with no gap); hisStamp() now gives it to both.",
+    "Mute stops everything: SND.play goes through SFX.ac(), which returns null when muted; the music's gain is set to 0 within 300 ms of mute; a fetch that fails falls back to the old tone.",
+    "Music stops at the end of every run (SND.music(null) or the finale) and on Back to the lesson; a chapter test uses mus-rock-think; the case closed (c7 test won) plays mus-win-epic once, not looped.",
+    "Every sound has a file and a catalog row."
+  ]
+}
