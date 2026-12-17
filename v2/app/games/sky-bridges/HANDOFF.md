@@ -123,3 +123,9 @@ HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.
 | kept, allowed by RULES 17 (3D shapes under painted textures): islands, spires, planks, ropes, the safety net and ladder, market stalls, mill, well | | none needed |
 | still library models, not painted for this game: houses, gate, lanterns, crystal, eagle, snowy peaks | | next kit if the reviewer or GDIR asks; HOS QUESTION: may shared library models painted for the games sprint stay? |
 Order GAMES-SKY-4 sent 2026-12-17 (Gmail thread 1a2820f7b2d07891), `docs/art-orders/GAMES-SKY-4.md`. The game is not done while this list has rows.
+## Later 2026-12-17 (same session)
+- Done: GDIR changes 2 (no fuse on a first road: `R.gale` / `R.rush` in next()), 3 (afterLand 300 + 120 ms; hitStop 0.12, shake 0.38; streak tone in right()),
+  6 in part (sails 1.7 rad/s; `pine()` + `sway` in world.js). Added to the SKY-R15 review row.
+- EXACT NEXT STEP: SKY-R15 waits for review. Meanwhile: watch the Art Inbox (Drive folder 1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W) and issue #1489
+  for GAMES-SKY-4; when it comes, bring it in (order file says how) and build the painted cut-outs and the opening. Review any unclaimed queue
+  row that is not mine. When SKY-R15 comes back: fix every point, then ask GDIR to re-score.

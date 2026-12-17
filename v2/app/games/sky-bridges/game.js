@@ -153,9 +153,10 @@ function next() {
   /* "Check the beam" (review 2: a new move): from chapter 2 on, a friend says how long he built it; he taps It fits, or Fix it and types the length */
   const later = (B.level(R.lv).ch || 'c1') !== 'c1';
   R.move = again || rest <= 2 ? 'type' : (n === 4 || n === 16) ? 'who' : (n === 7 || n === 18) ? 'pick' : later && (n === 2 || n === 9) ? 'check' : 'type';
-  R.rush = !again && n >= 11 && n <= 13 && rest > 2;
+  R.gale = !again && n >= 11 && n <= 13 && rest > 2; R.rush = R.gale && passed(R.lv);   /* GDIR: the fuse only on a road he has passed once; his first road of a skill gets the storm stretch without a timer (GREAT-GAMES 2) */
   if (n === 10 && !R.surged) { R.surged = true; W.surge(); SFX.wind(); banner('The storm is coming! Build fast!'); }
   else if (n === 11 && R.rush) { banner('STORM RUN! Beat the fuse three times!'); SFX.page(); MUSIC.play('game-music-boss'); }
+  else if (n === 11 && R.gale) { banner('The storm is close! Keep building!'); SFX.wind(); W.gust(3); MUSIC.play('game-music-boss'); }
   else if (rest === 2) { banner('The Great Gap! Three beams to the market!'); SFX.page(); MUSIC.play('game-music-boss'); }
   else if (R.move === 'who') { banner('Who’s right? Tap the friend with the right beam.'); }
   else if (R.move === 'pick') { banner('Pick the beam that fits!'); }
@@ -260,6 +261,7 @@ function right(it) {
   else if (!it.again) { R.right++; R.answers.push(1); R.streak++; R.best = Math.max(R.best, R.streak); }
   R.built++; P.bridges++;
   S.right(spot()); W.cheer(); setTimeout(hud, 460); if (it.noPay) banner('It fits! Good eye.');
+  if (!it.noPay && R.streak >= 2 && !S.mute) { const f = 523 * Math.pow(2, Math.min(R.streak - 2, 12) / 12); setTimeout(() => S.tone([[f, 0.07, 0.1, 'triangle'], [f * 1.5, 0.12, 0.1, 'triangle']]), 520); }   /* GDIR feel: a streak sound that climbs a step with every right in a row */
   const ck = $('#ckf'); if (ck) { const im = ck.querySelector('img'); if (im) im.src = im.src.replace('-think', '-happy'); ck.querySelector('.sk-says').innerHTML = '<b>It fits!</b>'; }   /* the friend cheers his right check */
   if (it.secs <= FAST && !it.again && W.grab()) { R.crystals++; P.crystals++; SFX.sparkle(); banner('You caught the crystal!'); } else W.lose();
   const d = W.storm(true); W.storm(true, d + 2.4);
@@ -270,7 +272,7 @@ function right(it) {
 function afterLand() {
   const run = R, kind = W.gap() && W.gap().kind;
   setTimeout(() => { if (R !== run) return; SFX.step(); W.cross(() => { if (R !== run) return;
-    if (kind === 'market') return finale(); setTimeout(() => { if (R === run) next(); }, 250); }); }, 550);
+    if (kind === 'market') return finale(); setTimeout(() => { if (R === run) next(); }, 120); }); }, 300);   /* GDIR feel: about 2 s from landing to the next fact */
 }
 /* the moment the beam gives way (or teeters): the miss counts, the fact comes back later; no words yet: he watches it happen (rule 15) */
 function missNow(it) {

@@ -106,7 +106,8 @@ module.exports = async function (browser) {
       if (facts >= 30) {
         await pg.waitForSelector('.sk-endcard', { timeout: 60000 }).catch(() => {});
         if (!await pg.$('.sk-endcard')) out.fails.push('Sky ' + tag + ': the run did not reach its end card');
-        ['who', 'pick', 'rush'].forEach(m => { if (!moves[m]) out.fails.push('Sky ' + tag + ': the road had no ' + m + ' turn'); });
+        ['who', 'pick'].forEach(m => { if (!moves[m]) out.fails.push('Sky ' + tag + ': the road had no ' + m + ' turn'); });
+        if (moves.rush) out.fails.push('Sky ' + tag + ': the fuse ran on his first road of a skill (GREAT-GAMES 2: no timer while he is still learning it)');
         if (!market) out.fails.push('Sky ' + tag + ': the road never reached the Great Gap\'s market');
         const st = await pg.evaluate(() => window.__sky.state().stage);
         if (st.firstTry !== 20 - missed) out.fails.push('Sky ' + tag + ': paid ' + st.firstTry + ' first-try facts, want ' + (20 - missed));
