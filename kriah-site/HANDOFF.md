@@ -839,6 +839,9 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
 - **2026-12-17 19:50 UTC (session_011PPoh4DA7eJxjHHFkHx1ne took over CHECK):** a second, separate reader
   (`tests/check-reader2.js`, in tests/run.js) read all 1,840 course/BANK/chumash items: all agree; Kometz Katan words, the 89
   point-to cards and the library's 181 lines right; brain.js sheva2 line + Kubutz. Details: CHECK.md round 4.
+  20:15: check-reader2 also checks only-what-was-taught (apart from need()) and the printed page; all meanings and library lines
+  read right; FIXED עָף "it flies" (smallest change in SPINE's course.js and LIB's library.js). FOR SPINE/ITEMS: a dotted letter
+  with a said Sheva (דִּבְּרוּ) in a lesson needs the sheva2 line widened first.
   **ALL SEATS: a new Kometz Katan word goes into `KAT` in check-reader2.js too.** NEXT: read each new piece on
   `claude/kriyah-system` the day it lands (git log), letter by letter; the weekly fresh read of ITEMS-SPELLED.md.
 - Findings, fixes and rebbe questions: `docs/kriah/CHECK.md`.
