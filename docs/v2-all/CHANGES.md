@@ -172,3 +172,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Waits: nothing. Optional later (2G2's note): start the money tick when the banner leaves, so he sees the number go up.
 - 2026-12-17 BLEND: at 10 in a row the money jar now goes up with a bump when the banner leaves, so the boy sees his $1.00 land (BLEND-5 passed, FIX4); the real total never changes. Every stage lesson gets it.
 - Waits: nothing.
+- 2026-12-17 FIX4: Level 3 grammar Lessons 21-25 (irregular plurals and group words, spelling plurals, special nouns, commas in places and letters, combining sentences) now meet every rule: REV5's three wrong answers fixed (three sheep, no bare glasses) and re-review GRAM-G3-E-FIX passed, 0 wrong.
+- Waits: nothing; 3L2's next batch (g3-26..) as its HANDOFF says.
