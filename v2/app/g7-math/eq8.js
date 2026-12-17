@@ -73,12 +73,12 @@
   ];
   var checkSet = function () { return [I.last(), I.solve(), I.story(), I.chk(), I.neg(), I.solve(['D', 'E'])]; };
   var S = [], box = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'The class trip', run: function (sc) {
-    PV.show(sc, STAGE.say('The class trip to the <em>Yam HaMelach</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
+  S.push({ id: 'hook', sec: 'warm', label: 'The big trip', run: function (sc) {
+    PV.show(sc, STAGE.say('Our trip to the <em>Yam HaMelach</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
       '<p>The park costs $5 to get in.</p><p>Each bottle of water costs $3.</p><p>Yehuda pays $26 in all.</p><p>How many bottles did he buy?</p></div></div>');
     PV.next('Let\'s find out');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'The class trip', run: function (sc) {
+  S.push({ id: 'hookb', sec: 'warm', label: 'The big trip', run: function (sc) {
     PV.ask(sc, { kind: 'pick', keep: true, say: 'How many bottles of water?', show: B('3n + 5 = 26'), opts: ['21', '7', '31'], right: 1, n: '7',
       why: 'Take away the $5 to get in: 26 − 5 = 21. Each bottle is $3: 21 ÷ 3 = <b>7</b>.', pay: '7 bottles!' }, 'learn', PV.go);
   } });

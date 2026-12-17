@@ -3,10 +3,9 @@
 Session: session_019CjfB5C9Czo8Lgnvr7EfFc, seat taken 2026-12-17 04:50 UTC.
 
 ## NOW
-- 2026-12-17: YARD-K review done (Needs work, `docs/v2-gallery/reviews/yard-k-2l2.json`, MISTAKES 81). Next while MATH-L7-A waits: the next oldest review-queue row I did not build. (the exact next step)
-- Level 7 batch 1 (MATH-L7-A: eq8, simp8, rat8a, rat8b, dec8) is BUILT and waits for review (LANES review queue, asked 2026-12-17 ~06:30 UTC).
-- Review gate: while it waits, build nothing new. Next: review the oldest batch I did not build (LANES review queue, "Reviewed by" empty), or fix review notes when MATH-L7-A comes back.
-- After MATH-L7-A passes: two lines in `docs/v2-all/CHANGES.md`, then Level 7 batch 2 (story8, ineq8, prop8, scale8, pct8): design it in this file first.
+- MATH-L7-A PASSED (REV3, 0 wrong, all 4s); REV3's 3 small notes fixed; CHANGES.md lines written; eq8 "class trip" became "Our trip" (rule: never "class" on screen). YARD-K reviewed (Needs work, MISTAKES 81).
+- Building Level 7 batch 2 (design below), one lesson at a time, pushed after each: story8 -> ineq8 -> prop8 -> scale8 -> pct8. Then section 4 on all five, then ask for review (MATH-L7-B).
+- Exact next step: the first lesson in the list above without a .js file in this folder.
 
 ## Decided (and why)
 - **Pages** `v2/app/g7-math/<name>.html`, same engine and shape as Level 6 (`g6-math/*.js`: stage.js, pv.js, g4-math/g4.js, games/half.js). File names end in 8 because Level 7 uses the 1.0 codes `L08` (Level 6 used `L07`: exp7, int7a ...).
@@ -21,6 +20,14 @@ Shape of each (as Level 6): skill "I can ...", builds on (his words), review 2, 
 - **rat8a (add and subtract rational numbers).** Builds on int7a. Model: the number line with halves and tenths below zero; heights above and below sea level. Items: compare (3), add (pad with point and minus), subtract = add the opposite (3 choices), distance between two heights. Mistake: −2.5 + 4 = −6.5.
 - **rat8b (multiply and divide rational numbers).** Builds on int7b and frac7. Sign first (3 choices), then the number. Mistake: −1/2 × −4 = −2.
 - **dec8 (ends or repeats).** Builds on dec7. Divide top by bottom; the bar over the repeat. Items: write as a decimal (pad), ends or repeats (3 choices: ends, repeats, a whole number), which bar is right. Mistake: 1/3 = 0.3.
+
+## Batch 2 design (MATH-L7-B)
+Same shape as batch 1 (copy eq8.html; review 2, teach 4, together 4 with a 3-person Who's right?, 3x6 ladder, a big moment of 5 (pick then pad), oops, mixed 5 with today's skill, check 6, the check never starts with the mixed review's last kind).
+- **story8** (NUM.L08.05) "I can solve stories with numbers below zero." Builds on rat8a/rat8b. Picture `core-map-eretz-yisroel`. Heights (about): Chermon 2,814 m, Yerushalayim 754 m, Kinneret −209 m, Yam HaMelach −430 m. Items: far (how far apart, pad), temp (start and change, pad), owe (money below zero), pt (read a point on a drawn grid: (x,y) vs (y,x) vs one sign flipped, x ≠ ±y, no zeros), quad (which quadrant, 4 choices, never on an axis), dist (two points with the same x or y: pad). Big: five places on the map grid.
+- **ineq8** (ALG.L08.05) "I can solve with n on both sides, and an inequality." Builds on eq8. Picture `city-bus-seats-inside` (at most 40 seats). Items: next (take the smaller n-term from both sides, pick what is left: right / added / took from one side only), both (pad, neg), line (an SVG number line with an open or filled dot and an arrow: pick n > a / n ≥ a / n < a), ineq (solve to n > a: pick 3; dividing by a minus flips the sign), fit (which number makes it true: exactly one of three by checking). Two-right: an inequality has many answers, so a "which number" pick is checked by value, and a "which inequality" pick is checked against the line at 5 test points.
+- **prop8** (ALG.L08.01) "I can find a unit rate and solve a proportion." Builds on Level 6 ratios. Picture `core-math-alg0702-today` (two boxes of cereal). Items: rate (pad, dec), buy (which is the better buy: 3 deals, unit prices all different), solve (a/b = n/d, pad), prop (is the table proportional: Yes k = .../ No, checked by every row), k (y = kx, pad). Big: five shop compares.
+- **scale8** (GEO.L08.01) "I can use a scale to find real sizes." Builds on prop8. Picture `baltimore-map-with-key`. Items: real (map cm to km, pad), map (km to map cm, pad dec), sf (scale factor of two similar shapes, pad), side (the missing side, pad), area (the area grows by k², pick k / 2k / k²). Big: five map trips.
+- **pct8** (ALG.L08.02) "I can find a percent of change." Builds on prop8. Picture `core-c45-p-bakery`. Items: of (percent of, pad), what (what percent, pad), whole (the whole from the part, pad), chg (percent of change up or down: pad; the slip divides by the new number), sale (sale price, pad dec), dir (pick: up 25% / down 25% / up 20%, checked by value). Big: five bakery prices.
 
 ## Open problems
 - Game half: the five rows say "(game to find)" (Coming soon). The Sky Bridges has no Level 7 levels yet; ask its seat (2G2) for an equations / rational numbers chapter, or BLEND.
