@@ -23,7 +23,7 @@ var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
   id: 'gr-g6-9', code: 'GRAM.L06.09', per: 5,
   skill: 'I can name a verb\'s principal parts.',
-  builds: 'Level 6, Lesson 7: action verbs',
+  builds: 'Level 6, Lesson 8: linking verbs and predicate words',
   game: { game: 'switch-yard', skill: 'GRAM.L06.09' },
   alt: {   /* drop the helper and use the past: also right */
     'The choir has sung every song.': ['The choir sang every song.'],
