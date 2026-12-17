@@ -701,7 +701,7 @@ body.inkk{overflow:hidden}
  background:linear-gradient(#c88a4a,#8a5226 45%,#5a3012);box-shadow:0 6px 12px #0008,inset 0 2px 0 #f0c08a88}
 .kkfront.inroom .qadult{left:0;right:0;bottom:0;transform:none;max-width:none;width:auto;border-radius:0;border:0;border-top:1px solid #ffe08a44;padding:8px max(16px,4vw);
  background:linear-gradient(#1a0f06cc,#0e0804f2);justify-content:center;animation:qstrip .4s ease-out}
-@keyframes qstrip{from{transform:translateY(100%)}}
+@keyframes qstrip{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.kkfront.inroom .qcard{transition:opacity .3s}}
 .kkfront.inroom .qstage{padding-left:4vw;padding-right:4vw}
 .kkfront.inroom::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 55%,#0a0502aa 100%)}

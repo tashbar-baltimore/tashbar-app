@@ -55,12 +55,12 @@ screen the day he rises. Ranks follow real skill only (`rankOf` in `public/app.j
 - `public/app.js`, `index.html`, `site.css`: the screens.
 - `firestore.rules`: who may see and change what. `firebase.json`: hosting settings.
 - `tests/`: `play-local.js` (a made-up parent and rebbe, computer and phone size),
-  `play-pegs.js` (peg teaching), `rules.test.js` (34 privacy checks), `storage.test.js` (8), `play-cloud.js` (the signed-in site end to end).
+  `play-lessonfix.js` (memory pictures and look-alikes in the lesson), `rules.test.js` (34 privacy checks), `storage.test.js` (8), `play-cloud.js` (the signed-in site end to end).
 
 ## Running the checks
 ```
 node kriah-site/tests/play-local.js [folder for pictures]
-node kriah-site/tests/play-pegs.js
+node kriah-site/tests/play-lessonfix.js
 cd kriah-site && npx firebase emulators:exec --only firestore --project demo-kriah "node tests/rules.test.js"
 cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/play-cloud.js"
 ```
