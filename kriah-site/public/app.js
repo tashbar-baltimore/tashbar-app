@@ -900,7 +900,7 @@ const roomPic = (r, part) => r.one ? `art/${r.pic}.webp` : `art/${r.pic}-${part|
 let roomBack='palace';   // a room opened from its courtyard door goes back to the courtyard; from the palace, to the palace (REVIEW)
 function palace(){ roomBack='palace';
   const R=rankOf(K); Stage.on(); document.body.classList.add('inpalace'); if(scrollY>0) scrollTo(0,0);
-  app.innerHTML=`<section class="palace"><div class="phead"><h2>${name()}'s palace</h2><p>${crown(R.name)} Each new rank opens a new room.</p></div>
+  app.innerHTML=`<section class="palace"><div class="phead"><h2>${name()}'s palace</h2><p>${crown(R.name)} Each new rank opens a new room.</p></div>${palShelf()}
    <div class="rooms">${ROOMS.map(r=>{ const open=R.i>=r.rank;
      return `<button class="room ${open?'open':'locked'}" data-room="${r.id}"><img src="${roomPic(r)}" alt="" loading="lazy"><span class="rname">${esc(r.name)}</span>
        <small>${open?esc(r.what):'Opens for a '+esc(RANKS[r.rank].name)}</small>${open?'':'<i class="lock" aria-hidden="true">&#128274;</i>'}</button>`; }).join('')}</div>
@@ -910,6 +910,10 @@ function palace(){ roomBack='palace';
     if(R.i<r.rank){ Game.Sound.play('sfx-pop-1'); roomSay('locked');
       return toast({kind:'run', text:`${r.name} opens when ${who||'he'} is a ${RANKS[r.rank].name}`+(r.rank===R.i+1&&R.left?`: ${R.left} ${R.unit}${R.left===1?'':'s'} to go.`:'.')}); }
     room(r); }); }
+/* HEART: his shelf hangs in his palace as his own banner (WORLD-PLAN 4.5; ROOMS-WORLD agreed 22:55). Only his chosen words; a tap opens the Treasury, where he changes it (one door). */
+function palShelf(){ const C=window.KriahCourse, sf=shelfWords(); if(!sf.length) return '';
+  const pic=w=>C.wordPic&&C.wordPic(w)?`<img src="art/${C.wordPic(w)}.webp" alt="" onerror="this.remove()">`:'';
+  return `<button class="myshelf palshelf" data-room="treasury" aria-label="Your shelf">${sf.map(w=>`<span class="shelfw">${pic(w)}<b><bdi dir="rtl" lang="he">${esc(w.show)}</bdi></b></span>`).join('')}</button>`; }
 function room(r){
   Stage.on(); document.body.classList.add('inpalace'); Game.Sound.play('sfx-chest', .6); if(scrollY>0) scrollTo(0,0);
   const bg = r.one ? `<img src="${roomPic(r)}" alt="">` : [1,2,3].map(n=>`<img src="${roomPic(r,n)}" alt="">`).join('');
