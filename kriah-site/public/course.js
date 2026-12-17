@@ -23,7 +23,7 @@ const RULES = {   // the reading rules, in a boy's words (what the General says)
   dagesh:   {name:'The dot that works twice', hint:'The dot works twice', line:'A dot right after a nekudah closes one beat and starts the next: אִמָּא says "im-maw". After a Sheva it does not: מִדְבָּר says "mid-bawr". A dot in a Vav with no nekudah is a Shuruk (וּ); צִוָּה says "tziv-vaw".', ex:'אִמָּא'},
   katan:    {name:'Kometz Katan', hint:'Short Kometz says o', line:'In some words the Kometz is short and says "o": כָּל says "kol".', ex:'כָּל'}
 };
-const KATAN = new Set(['כָּל','חָכְמָה']);
+const KATAN = new Set(['כָּל','חָכְמָה','קָרְבָּן','אָזְנַיִם','חָפְשִׁי','חָדְשִׁי'].map(w=>w.normalize('NFC')));   // every Kometz Katan word in the lists (= KATW in tools/item-check.js) (REVIEW)
 const BAD = /יה|אל(?![א-ת])|^אֵל|שד[י]/;   // never make a holy name by chance in a made-up beat
 /* never a made-up word that sounds like something rude in English, Hebrew or Yiddish (checked on each beat and on the whole word) */
 const RUDE = /^(pee|pi|pis|pish|piss|poo|poop|pu|kak|ka-?ka|kaki|drek|dreck|shit|sheet|shmuk|shmok|putz|potz|pots|koos|kus|kos|fak|fuk|fook|dik|deek|dick|sex|seks|tuch|tooch|toosh|zib|zeeb|nawt-?zee|na-?tzee|dam|damn|dawm|hel|ass|as|azz|bum|but|butt)$/;
@@ -215,7 +215,7 @@ const sofOf = c => SOF[c] || c;
 /* (the random maker made() was removed 2026-12-17, THE ONE SYSTEM B6: every item comes from ITEMS' checked lists in course-items.js) */
 function rng(seed){ let s = 0; for(const ch of String(seed)) s = (s*31 + ch.charCodeAt(0)) >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t>>>15, t|1); t ^= t + Math.imul(t ^ t>>>7, t|61); return ((t ^ t>>>14) >>> 0) / 4294967296; }; }
 const shuffle = (a, R) => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(R()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
-const DOUBLE = w => { const cs=clusters(w); return cs.some((c,i)=>i>0 && c.m.includes('\u05BC') && c.b!=='ו' && vowelOf(cs[i-1].m) && vowelOf(cs[i-1].m)!=='sheva'); };
+const DOUBLE = w => { const cs=clusters(w); return cs.some((c,i)=>i>0 && c.m.includes('\u05BC') && !(c.b==='ו' && !vowelOf(c.m)) && c.b!=='ה' && vowelOf(cs[i-1].m) && vowelOf(cs[i-1].m)!=='sheva'); };
 const uses = (it, t) => t==='dagesh' ? DOUBLE(it.show) : need(it.show).has(t);
 
 /* ---------- THE ONE SYSTEM, part 1: one map of skills (docs/kriah/PROMPT.md B1) ----------
