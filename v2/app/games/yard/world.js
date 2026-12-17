@@ -57,8 +57,8 @@ export async function createYard(canvas) {
   const load = u => new Promise(res => gl.load(u, g => res(g.scene), undefined, () => res(null)));
   const [pineS, peakS, boyS, guideS, lanS] = await Promise.all(['/models/game-pine-2.glb', '/models/game-peak-2.glb', '/models/game-boy.glb', '/models/game-guide.glb', '/models/game-lantern-2.glb'].map(load));
   function place(src, x, y, z, s, ry) { if (!src) return null; const o = src.clone(true); o.position.set(x, y, z); o.scale.setScalar(s); o.rotation.y = ry || 0; o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); scene.add(o); return o; }
-  const r = rnd(11);
-  [[-17, -8], [-21, -2], [-15, -16], [16, -14], [21, -5], [24, 4], [-26, 8], [12, -22], [-9, -24], [28, -18]].forEach(p => place(pineS, p[0], 0, p[1], 2.2 + r() * 1.6, r() * 6));
+  const r = rnd(11), pines = [];   /* the pines sway in the wind (GREAT-GAMES 3: nothing on screen is still) */
+  [[-17, -8], [-21, -2], [-15, -16], [16, -14], [21, -5], [24, 4], [-26, 8], [12, -22], [-9, -24], [28, -18]].map(p => place(pineS, p[0], 0, p[1], 2.2 + r() * 1.6, r() * 6)).filter(Boolean).forEach((o, i) => pines.push({ o, ph: i * 1.7 }));
   for (let i = 0; i < 9; i++) { const a = -1.1 + i * 0.28, d = 330 + r() * 80; const pk = place(peakS, Math.sin(a) * d, -10, -Math.cos(a) * d, 9 + r() * 7, r() * 6); if (pk) pk.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.color.lerp(new THREE.Color(0xf0d8c0), 0.45); m.castShadow = false; } }); }
 
   /* the boy (his yard) by the wagon, the site foreman by the gate who calls the orders */
@@ -125,29 +125,31 @@ export async function createYard(canvas) {
      painted big on it ("100", "10", "1"). The slab shows its 10 x 10 grid, the beam its 10 cells. */
   const KC = { slab: { fill: '#c8432f', ink: '#ffffff', side: 0xa83a28 }, beam: { fill: '#2f6ea8', ink: '#ffffff', side: 0x25588a }, block: { fill: '#f2b632', ink: '#3a2400', side: 0xd59a1c } };
   const VAL = { slab: '100', beam: '10', block: '1' };
-  function pieceTex(kind, glow) {
+  function pieceTex(kind, glow, plain) {
     const nx = kind === 'slab' ? 10 : 1, ny = kind === 'block' ? 1 : 10, u = kind === 'slab' ? 26 : 64, c = document.createElement('canvas'); c.width = nx * u; c.height = ny * u; const x = c.getContext('2d');
     x.fillStyle = KC[kind].fill;   /* a wrong piece keeps its colour (it is still a beam); it glows red */ x.fillRect(0, 0, c.width, c.height);
     try { if (goldImg.complete && goldImg.naturalWidth) { x.globalAlpha = 0.22; x.drawImage(goldImg, 0, 0, c.width, c.height); x.globalAlpha = 1; } } catch (e) {}
     if (kind !== 'block') for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 2; x.strokeRect(i * u + 1, j * u + 1, u - 2, u - 2); }
     x.strokeStyle = 'rgba(0,0,0,.55)'; x.lineWidth = 6; x.strokeRect(3, 3, c.width - 6, c.height - 6);
     x.fillStyle = KC[kind].ink; x.strokeStyle = 'rgba(0,0,0,.45)'; x.lineWidth = 6; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.save(); x.translate(c.width / 2, c.height / 2);
-    if (kind === 'beam') { x.rotate(-Math.PI / 2); x.font = '900 52px Andika, "Trebuchet MS", sans-serif'; }
-    else x.font = kind === 'slab' ? '900 104px Andika, "Trebuchet MS", sans-serif' : '900 52px Andika, "Trebuchet MS", sans-serif';
-    x.strokeText(VAL[kind], 0, 4); x.fillText(VAL[kind], 0, 4); x.restore();
+    if (!plain) { x.save();
+      /* YARD-R15: the slabs fan, so only each slab's right edge shows: the 100 sits in that strip, near the top, on every slab */
+      if (kind === 'slab') { x.translate(c.width - 46, 34); x.font = '900 46px Andika, "Trebuchet MS", sans-serif'; }
+      else { x.translate(c.width / 2, c.height / 2); if (kind === 'beam') { x.rotate(-Math.PI / 2); x.font = '900 60px Andika, "Trebuchet MS", sans-serif'; } else x.font = '900 52px Andika, "Trebuchet MS", sans-serif'; }
+      x.strokeText(VAL[kind], 0, 4); x.fillText(VAL[kind], 0, 4); x.restore(); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
   }
   const PM = {};
   function pieceMats(glow) { const k = glow ? 'g' : 'n'; if (PM[k]) return PM[k];
     const em = {}, M = o => new THREE.MeshStandardMaterial(Object.assign(o, { roughness: 0.75 }, em));
     PM[k] = { slab: M({ map: pieceTex('slab', glow) }), beam: M({ map: pieceTex('beam', glow) }), block: M({ map: pieceTex('block', glow) }),
+      pslab: M({ map: pieceTex('slab', glow, true) }), pbeam: M({ map: pieceTex('beam', glow, true) }),   /* back faces: no number, so a fallen piece never shows it mirrored */
       sslab: M({ color: KC.slab.side }), sbeam: M({ color: KC.beam.side }), sblock: M({ color: KC.block.side }) };
     return PM[k]; }
   goldImg.onload = () => { delete PM.n; delete PM.g; };
   const U = 0.12;   /* one block = 12 cm, so a slab is 1.2 m square */
   const geo = { slab: new THREE.BoxGeometry(10 * U, 10 * U, U), beam: new THREE.BoxGeometry(U, 10 * U, U), block: new THREE.BoxGeometry(U, U, U) };
-  function piece(kind, glow) { const m = pieceMats(glow), sd = m['s' + kind]; const faces = kind === 'block' ? [m.block, m.block, m.block, m.block, m.block, m.block] : [sd, sd, sd, sd, m[kind], m[kind]]; if (kind === 'beam') { faces[0] = faces[1] = m.beam; } const o = new THREE.Mesh(geo[kind], faces); o.castShadow = true; o.receiveShadow = true; o.userData.kind = kind;
+  function piece(kind, glow) { const m = pieceMats(glow), sd = m['s' + kind]; const faces = kind === 'block' ? [m.block, m.block, m.block, m.block, m.block, m.block] : [sd, sd, sd, sd, m[kind], m['p' + kind]]; if (kind === 'beam') { faces[0] = m.beam; faces[1] = m.pbeam; } const o = new THREE.Mesh(geo[kind], faces); o.castShadow = true; o.receiveShadow = true; o.userData.kind = kind;
     if (glow === 'wrong') { const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo[kind]), new THREE.LineBasicMaterial({ color: 0xff1a1a })); e.scale.setScalar(1.04); o.add(e); }   /* red outline: wrong, an extra piece (MISTAKES 59) */
     if (glow) { const h = new THREE.Mesh(geo[kind], new THREE.MeshBasicMaterial({ color: glow === 'wrong' ? 0xff3020 : 0xffe14a, transparent: true, opacity: glow === 'wrong' ? 0.35 : 0.5, depthWrite: false, side: THREE.BackSide })); h.scale.set(1.35, 1.08, 1.35); o.add(h); }   /* gold halo: look here; the piece keeps its colour */
     return o; }
@@ -159,18 +161,41 @@ export async function createYard(canvas) {
     const edge = new THREE.LineSegments(new THREE.EdgesGeometry(geo[kind]), new THREE.LineBasicMaterial({ color: 0xfff6c0, transparent: true })); o.add(edge);
     o.userData.ghost = [fill, halo.material, edge.material]; return o;
   }
+  /* YARD-R15: a tag over each pile, in the piece's colour, with its value, so every pile reads at a glance (it always faces him, never mirrored) */
+  const TAGT = {};
+  function tagTex(kind, text, miss) { const key = kind + text + (miss ? 'm' : ''); if (TAGT[key]) return TAGT[key];
+    const c = document.createElement('canvas'), w = miss ? 300 : 200; c.width = w; c.height = 120; const x = c.getContext('2d');
+    x.fillStyle = miss ? '#fffbe6' : KC[kind].fill; x.strokeStyle = miss ? KC[kind].fill : 'rgba(255,255,255,.95)'; x.lineWidth = miss ? 14 : 8;
+    if (miss) x.setLineDash([22, 12]); x.beginPath(); x.roundRect(8, 8, w - 16, 104, 30); x.fill(); x.stroke(); x.setLineDash([]);
+    let tx = w / 2;
+    if (miss) { /* the missing piece drawn small, then +n */ x.fillStyle = KC[kind].fill; x.strokeStyle = '#2b1d10'; x.lineWidth = 3;
+      if (kind === 'slab') { x.fillRect(30, 26, 68, 68); x.strokeRect(30, 26, 68, 68); } else if (kind === 'beam') { x.fillRect(54, 22, 20, 76); x.strokeRect(54, 22, 20, 76); } else { x.fillRect(48, 44, 32, 32); x.strokeRect(48, 44, 32, 32); }
+      tx = 196; }
+    x.fillStyle = miss ? '#2b1d10' : KC[kind].ink; x.font = '900 ' + (miss ? 80 : 84) + 'px Andika, "Trebuchet MS", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, tx, 66);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; TAGT[key] = t; return t; }
+  function tag(kind, text, miss) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tagTex(kind, text, miss), depthTest: false, sizeAttenuation: !miss }));
+    s.renderOrder = miss ? 12 : 10; s.userData.base = miss ? [0.125, 0.05] : [0.5, 0.3]; s.scale.set(s.userData.base[0], s.userData.base[1], 1); return s; }
   /* a load: slabs fanned on edge, beams standing, blocks in a row; returns the group and its width */
   function makeLoad(n, mark, want) {   /* want: the right load; then a place with too many has its extras marked to tumble off, too few has ghosts */
     const d = dig(n), r = want == null ? d : dig(want), g = new THREE.Group(), fx = []; let x = 0;
     const put = (kind, p, i, glow) => { const real = i < d[p], o = real ? piece(kind, (want != null && i >= r[p]) ? 'wrong' : glow ? 'look' : false) : ghost(kind); g.add(o);
       if (!real) fx.push({ o, k: 'ghost' }); else if (want != null && i >= r[p]) fx.push({ o, k: 'fall', t: -0.7 - (i - r[p]) * 0.18 }); return o; };
-    const cnt = p => Math.max(d[p], r[p]);
-    for (let i = 0; i < cnt(0); i++) { const p = put('slab', 0, i, mark && mark[0]); p.position.set(x + 5 * U, 5 * U, -i * 0.05); p.rotation.y = -0.28; x += 0.34; }   /* each slab's red edge and 100 show: two slabs read as two */
-    if (cnt(0)) x += 0.85;
+    const cnt = p => Math.max(d[p], r[p]), span = [], tags = [];
+    span[0] = [x];
+    for (let i = 0; i < cnt(0); i++) { const p = put('slab', 0, i, mark && mark[0]); p.position.set(x + 5 * U, 5 * U, -i * 0.05); p.rotation.y = -0.28; x += 0.42; }   /* each slab's red edge and 100 show: two slabs read as two */
+    span[0][1] = x + (cnt(0) ? 10 * U - 0.42 : 0); if (cnt(0)) x += 0.85;   /* the last slab's right edge is at x + 0.78 */
+    span[1] = [x];
     for (let i = 0; i < cnt(1); i++) { const p = put('beam', 1, i, mark && mark[1]); p.position.set(x + U / 2, 5 * U, 0); x += U + 0.05; }
-    if (cnt(1)) x += 0.2;
+    span[1][1] = x; if (cnt(1)) x += 0.2;
+    span[2] = [x];
     for (let i = 0; i < cnt(2); i++) { const p = put('block', 2, i, mark && mark[2]); p.position.set(x + U / 2, U / 2, 0); x += U + 0.05; }
-    g.userData.w = x; g.userData.fx = fx; return g;
+    span[2][1] = x;
+    ['slab', 'beam', 'block'].forEach((kind, p) => { if (!cnt(p)) return; const mid = (span[p][0] + span[p][1]) / 2;
+      if (want == null ? d[p] : Math.min(d[p], r[p])) { const t = tag(kind, VAL[kind]);   /* a tag over the pieces that stay */ t.position.set(mid, kind === 'block' ? 0.5 : 10 * U + 0.3, 0.1); g.add(t); tags.push(t); }
+      if (want != null && r[p] > d[p]) {   /* missing: a bright marker over the outlines, the piece and +n (RULES 15: what is missing is seen) */
+        const gx = kind === 'slab' ? span[p][1] - 0.3 : span[p][0] + (d[p] + (r[p] - d[p]) / 2) * (U + 0.05);
+        const m = tag(kind, '+' + (r[p] - d[p]), true); m.position.set(gx, kind === 'block' ? 0.55 : 5 * U, 0.35);   /* on the outline itself, in front */ m.userData.y0 = m.position.y; g.add(m); tags.push(m); fx.push({ o: m, k: 'mark' }); } });
+    g.userData.w = x; g.userData.fx = fx; g.userData.tags = tags; return g;
   }
 
   /* ---------- the wagons ---------- */
@@ -203,13 +228,14 @@ export async function createYard(canvas) {
     clearWagons(); const tl = tallNow() && TALL[nums.length], xs = LANE[nums.length] || LANE[1], len = tl ? 3.0 : nums.length >= 3 ? 3.4 : 4.6;
     nums.forEach((n, i) => { const g = makeWagon(len), w = { g, n: null, load: null, x: (tl ? tl[i][0] : xs[i]) - 26, tx: tl ? tl[i][0] : xs[i], z: tl ? tl[i][1] : nums.length > 1 ? -0.4 : 0.6 };
       g.position.set(w.x, 0, w.z); wagons.push(w); setLoad(i, n, null, len < 4 ? 0.72 : 1);
-      if (labels && labels[i] != null) { w.board = board(String(labels[i])); w.board.position.set(0, 2.85, 0); if (tl) { w.board.scale.set(2.4, 1.05, 1); w.board.position.y = 2.7; } g.add(w.board); } });
+      if (labels && labels[i] != null) { w.board = board(String(labels[i])); w.board.position.set(0, 0.5, 0.85);   /* YARD-R15: the number sign hangs on the wagon's side, clear of the order card and the pile tags */ if (tl) { w.board.scale.set(2.4, 1.05, 1); } g.add(w.board); } });
     dust(-6, 0.2, 2.5, 20);
   }
   function setLoad(i, n, mark, scale, want) {
     const w = wagons[i]; if (!w) return; const cg = w.g.userData.cargo; if (w.load) cg.remove(w.load); w.n = n; w.tip = 0; w.g.rotation.x = 0;
     if ((n == null || n === 0) && !want) { w.load = null; return; }
     const L = makeLoad(n || 0, mark, want), s = scale || w.scale || 1; w.scale = s; L.scale.setScalar(s); const room = w.g.userData.len - 0.5; if (L.userData.w * s > room) L.scale.x = room / L.userData.w; cg.add(L); w.load = L;
+    L.userData.tags.forEach(t => t.scale.set(t.userData.base[0] / L.scale.x, t.userData.base[1] / L.scale.y, 1));
   }
   function relabel(i, text, hot) { const w = wagons[i]; if (!w || !w.board) return; const sc = w.board.scale.clone(), y = w.board.position.y; w.g.remove(w.board); w.board = board(text, hot); w.board.scale.copy(sc); w.board.position.set(0, y, 0); w.g.add(w.board); }
 
@@ -230,7 +256,7 @@ export async function createYard(canvas) {
     if ((kind === 'wagon' || kind === 'wide') && tall && wagons.length > 1) { cam.tp.set(0, 13.5, 11.5); cam.tl.set(0, 0.3, 0.3); }
     else if (kind === 'wagon') { cam.tp.set(0.3, tall ? 5.6 : 4.4, tall ? 13 : 10.2); cam.tl.set(0.3, tall ? 0.8 : 1.1, -0.8); }
     else if (kind === 'wide') { cam.tp.set(0, tall ? 11 : 6.2, tall ? 27 : 14.5); cam.tl.set(0, tall ? 1.6 : 2.2, -4); }
-    else if (kind === 'miss') { cam.tp.set(0.3, tall ? 4.2 : 3.6, tall ? 9.2 : 8.2); cam.tl.set(0.3, 0.5, -0.2); }   /* a wrong load: close on the wagon, the ground in view (RULES 15) */
+    else if (kind === 'miss') { cam.tp.set(0.3, tall ? 5.2 : 3.6, tall ? 11.6 : 8.2);   /* a phone sees the whole wagon (YARD-R15) */ cam.tl.set(0.3, 0.5, -0.2); }   /* a wrong load: close on the wagon, the ground in view (RULES 15) */
     else if (kind === 'gate') { cam.tp.set(-1.5, 4.8, 5.5); cam.tl.set(0, 3.2, -9); }
     else if (kind === 'title') { cam.tp.set(-9, 5.5, 14); cam.tl.set(0, 3, -7); }
   }
@@ -239,9 +265,10 @@ export async function createYard(canvas) {
 
   /* ---------- the lift: hook down to a wagon, up, slew to the gate, the stone set ---------- */
   let lift = null, t = 0, last = performance.now(), slowT = 0, hoistSpeed = 1;
-  function liftTo(wi, onDone) {
-    const w = wagons[wi]; if (!w || !w.load) { if (onDone) onDone(); return; }
-    lift = { w, stage: 0, k: 0, onDone };
+  function liftTo(wi, onDone, onLifted) {   /* onLifted: the load is off the wagon (the next order may roll in while the crane swings) */
+    if (lift) { const p = lift; lift = null; if (p.ld) sling.remove(p.ld); if (p.onLifted) p.onLifted(); if (p.onDone) p.onDone(); }   /* a quick boy: the last stone is laid at once */
+    const w = wagons[wi]; if (!w || !w.load) { if (onLifted) onLifted(); if (onDone) onDone(); return; }
+    lift = { w, stage: 0, k: 0, onDone, onLifted };
   }
   function setStone(i, gold) {
     const s = slots[i]; if (!s) return null; const m = box(s.w, s.h, s.d, gold ? capM : stoneM); m.position.set(s.x, s.y + 1.2, 0); gateG.add(m); laid.push({ m, y: s.y, k: 0 }); dust(s.x, s.y + 0.2, -9 + 1, 16); return m;
@@ -259,13 +286,15 @@ export async function createYard(canvas) {
     wagons.forEach(w => { const L = w.load; if (!L || !L.userData.fx || !L.userData.fx.length) { if (w.tip) { w.tip = Math.max(0, w.tip - raw); w.g.rotation.x = Math.sin(t * 14) * 0.06 * w.tip; } return; }
       const sy = L.scale.y || 1, floor = -0.84 / sy;
       L.userData.fx.forEach(f => {
-        if (f.k === 'ghost') { const a = 0.5 + 0.5 * Math.sin(t * 5); f.o.userData.ghost[0].opacity = 0.18 + 0.22 * a; f.o.userData.ghost[1].opacity = 0.15 + 0.35 * a; f.o.userData.ghost[2].opacity = 0.6 + 0.4 * a; return; }
+        if (f.k === 'ghost') { const a = 0.5 + 0.5 * Math.sin(t * 5); f.o.userData.ghost[0].opacity = 0.35 + 0.35 * a; f.o.userData.ghost[1].opacity = 0.3 + 0.5 * a; f.o.userData.ghost[2].opacity = 0.7 + 0.3 * a; f.o.scale.setScalar(1 + 0.12 * a); return; }
+        if (f.k === 'mark') { f.o.position.y = f.o.userData.y0 + Math.abs(Math.sin(t * 3.2)) * 0.18 / sy; return; }
         if (f.k !== 'fall' || f.done) return;
         f.t += raw; if (f.t < 0) return;
         if (!f.v) { f.v = { x: 0.25 + Math.random() * 0.3, y: 1.4, z: 1.6 + Math.random() * 0.6 }; f.spin = { x: 2 + Math.random() * 3, z: (Math.random() - 0.5) * 4 }; w.tip = 1.2; SFX_FALL(); }
         const dtt = Math.min(raw, 0.05); f.v.y -= 7 * dtt; f.o.position.x += f.v.x * dtt / sy; f.o.position.y += f.v.y * dtt / sy; f.o.position.z += f.v.z * dtt / sy;
         f.o.rotation.x += f.spin.x * dtt; f.o.rotation.z += f.spin.z * dtt;
-        if (f.o.position.y < floor + 0.08 / sy && f.v.y < 0) { f.o.position.y = floor + 0.08 / sy; f.done = true; const wp = new THREE.Vector3(); f.o.getWorldPosition(wp); dust(wp.x, 0.15, wp.z, 18); }
+        if (f.o.position.y < floor + 0.08 / sy && f.v.y < 0) { f.o.position.y = floor + 0.08 / sy; f.done = true;
+          /* YARD-R15: it lands face up, its number the right way round (beams and slabs lie along the ground, text left to right) */ f.o.rotation.set(-1.25, 0, f.o.userData.kind === 'beam' ? -Math.PI / 2 : 0); const wp = new THREE.Vector3(); f.o.getWorldPosition(wp); dust(wp.x, 0.15, wp.z, 18); }
       });
       if (w.tip) { w.tip = Math.max(0, w.tip - raw); w.g.rotation.x = Math.sin(t * 14) * 0.06 * w.tip; } });
     /* the crane */
@@ -277,7 +306,7 @@ export async function createYard(canvas) {
       L.k += dt * sp;
       const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
       if (L.stage === 0) { const e = ease(L.k / 0.8); crn.slewA += (to.a - crn.slewA) * e; crn.arm += (to.arm - crn.arm) * e; crn.drop = 3 + e * 4.6; if (L.k > 0.9) { L.stage = 1; L.k = 0; const ld = w.load; w.g.userData.cargo.remove(ld); w.load = null; ld.position.set(-0.6 * ld.scale.x * (ld.userData.w || 1) / 1.2, -1.15, 0); sling.add(ld); L.ld = ld; dust(wp.x, 0.9, wp.z, 10); } }
-      else if (L.stage === 1) { const e = ease(L.k / 0.7); crn.drop = 7.6 - e * 5.4; if (L.k > 0.75) { L.stage = 2; L.k = 0; L.a0 = crn.slewA; L.r0 = crn.arm; } }
+      else if (L.stage === 1) { const e = ease(L.k / 0.7); crn.drop = 7.6 - e * 5.4; if (L.k > 0.75) { L.stage = 2; L.k = 0; L.a0 = crn.slewA; L.r0 = crn.arm; if (L.onLifted) { const f = L.onLifted; L.onLifted = null; f(); } } }
       else if (L.stage === 2) { const e = ease(L.k / 0.9); crn.slewA = L.a0 + (gate.a - L.a0) * e; crn.arm = L.r0 + (gate.arm - L.r0) * e; if (L.k > 0.95) { L.stage = 3; L.k = 0; } }
       else if (L.stage === 3) { const e = ease(L.k / 0.5); crn.drop = 2.2 + e * 1.2; if (L.k > 0.55) { sling.remove(L.ld); const done = L.onDone; lift = null; if (done) done(); } }
       wheel.rotation.z += dt * 3 * sp;
@@ -290,23 +319,28 @@ export async function createYard(canvas) {
     if (boy) boy.position.y = cheer > 0 ? Math.abs(Math.sin(t * 9)) * 0.18 : 0;
     if (foreP.armR) foreP.armR.rotation.z = talk > 0 ? -1.2 - Math.sin(t * 6) * 0.3 : -0.08;
     cheer = Math.max(0, cheer - dt); talk = Math.max(0, talk - dt);
+    pines.forEach(p => { p.o.rotation.z = Math.sin(t * 0.9 + p.ph) * 0.03 + Math.sin(t * 2.3 + p.ph) * 0.008; p.o.rotation.x = Math.cos(t * 0.7 + p.ph) * 0.015; });
+    if (foreman) { foreman.rotation.y += ((talk > 0 ? -0.9 : -0.5 + Math.sin(t * 0.4) * 0.25) - foreman.rotation.y) * Math.min(1, dt * 3); foreman.position.y = Math.abs(Math.sin(t * 1.2)) * 0.015; }   /* he looks about, turns to the wagon when he calls an order */
+    if (boy && cheer <= 0) boy.rotation.y = 0.25 + Math.sin(t * 0.5) * 0.18;
+    if (Math.random() < dt * 2) emit(DU, -4 + Math.random() * 10, 0.05, -2 + Math.random() * 4, 2, 0.6, 0.3);   /* yard dust drifts */
     stepPool(DU, dt, 0.4); stepPool(GL, dt, 5);
     /* camera eases to its shot */
     cam.pos.lerp(cam.tp, Math.min(1, raw * 2)); cam.look.lerp(cam.tl, Math.min(1, raw * 2.4));
-    camera.position.copy(cam.pos); camera.lookAt(cam.look); sky.position.copy(camera.position);
+    camera.position.copy(cam.pos); if (kick > 0) { kick = Math.max(0, kick - raw); const a = kick * 0.5; camera.position.x += Math.sin(t * 70) * a * 0.12; camera.position.y += Math.cos(t * 55) * a * 0.1; } camera.lookAt(cam.look); sky.position.copy(camera.position);
     renderer.render(scene, camera);
     if (dt > 1 / 22) slowT += dt; else slowT = Math.max(0, slowT - dt * 0.5);
     if (slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); if (pr <= 0.9) renderer.shadowMap.enabled = false; resize(); slowT = 0; }
   }
-  let cheer = 0, talk = 0, SFX_FALL = () => {};
+  let cheer = 0, talk = 0, kick = 0, SFX_FALL = () => {};
   requestAnimationFrame(loop);
 
   const proj = new THREE.Vector3();
   return {
+    follow() { cam.pos.x -= 5; cam.pos.z += 1.5; },   /* the camera rides in with the wagon (GREAT-GAMES 3: varied camera) */
     shot, wagonsIn, setLoad, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
     stones() { return laid.length; },
     lay(gold) { const i = laid.length; if (i >= slots.length) return; const m = setStone(i, gold); const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
-    cheer() { cheer = 1.4; }, talk() { talk = 2.2; },
+    cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, kick(k) { kick = k || 0.35; },   /* a small camera kick when a stone lands (GREAT-GAMES 5) */
     upgrades(u) { awning.visible = !!u.awning; lanterns.forEach(l => l.visible = !!u.lanterns); hoistSpeed = u.fast ? 1.6 : 1; capM.color.set(u.gold ? 0xffd66b : 0xffe9a8); },
     /* where a wagon is on the screen (taps, sparks, coins) */
     screenOf(i) { const w = wagons[i]; if (!w) return null; w.g.getWorldPosition(proj); proj.y += 1.6; proj.project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (proj.x + 1) / 2 * r.width, y: r.top + (1 - proj.y) / 2 * r.height }; },
@@ -315,7 +349,7 @@ export async function createYard(canvas) {
     busy() { return !!lift; },
     stats() { return { pr, stones: laid.length, wagons: wagons.map(w => w.n) }; },
     /* RULES 15: what his miss shows (the test reads it): ghosts where pieces are missing, extras that fell off */
-    missFx() { const o = { ghosts: 0, extras: 0, fallen: 0 }; wagons.forEach(w => ((w.load && w.load.userData.fx) || []).forEach(f => { if (f.k === 'ghost') o.ghosts++; else { o.extras++; if (f.done) o.fallen++; } })); return o; },
+    missFx() { const o = { ghosts: 0, extras: 0, fallen: 0, marks: 0 }; wagons.forEach(w => ((w.load && w.load.userData.fx) || []).forEach(f => { if (f.k === 'mark') { o.marks++; return; } if (f.k === 'ghost') o.ghosts++; else { o.extras++; if (f.done) o.fallen++; } })); return o; },
     onFall(f) { SFX_FALL = f || (() => {}); },
     /* RULES 15 for the wagon taps: the wagon he picked rocks; the deciding place glows on each load; lined-up wagons roll into the right order */
     rock(i) { const w = wagons[i]; if (w) { w.tip = 1.4; SFX_FALL(); } },
