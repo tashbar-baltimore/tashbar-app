@@ -3616,7 +3616,7 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:עִ | עִד | id | Ayin Chirik, Daled | made-up |
 | B:פִּ | פִּב | piv | Pei Chirik, Veis | made-up |
 | B:פִּ | פִּד | pid | Pei Chirik, Daled | made-up |
-| B:פִּ | פִּז | piz | Pei Chirik, Zayin | made-up |
+| B:פִּ | פִּל | pil | Pei Chirik, Lamed | made-up |
 | B:פִ | אִפִב | ee-fiv | Alef Chirik, Fei Chirik, Veis | made-up |
 | B:פִ | אִפִג | ee-fig | Alef Chirik, Fei Chirik, Gimmel | made-up |
 | B:פִ | אִפִד | ee-fid | Alef Chirik, Fei Chirik, Daled | made-up |

@@ -59,6 +59,14 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  await p.click('[data-sh=eagle]'); await p.waitForSelector('.myshield',{timeout:8000});
  ok(/eagle/.test(await p.getAttribute('.myshield .kkshield','aria-label')) && await p.evaluate(()=>window.__kriah.K.S.heart.shield)==='eagle', W+': he picked the eagle: it is his shield now');
  if(W<1000) await p.screenshot({path:out+'/heart-treasury-'+W+'.png'});
+ // his shelf (WORLD-PLAN 4.5): he taps an earned word, it goes up on his shelf; a tap on the shelf takes it down; it stays after he leaves
+ await p.click(`.tile[data-shelf="${cw.w}"]`); await p.waitForTimeout(300);
+ const sh1=await p.evaluate(()=>{ const s=document.querySelector('.myshelf'), r=s&&s.getBoundingClientRect(); return s?{n:s.querySelectorAll('.shelfw').length, w:(s.querySelector('.shelfw b')||{}).textContent, slots:s.querySelectorAll('.shelfslot').length, fits:r.left>=0&&r.right<=innerWidth+1, kept:(window.__kriah.K.S.heart.shelf||[]).length}:null; });
+ ok(sh1 && sh1.n===1 && sh1.w===cw.w && sh1.slots===4 && sh1.fits && sh1.kept===1, W+': he taps his chest word: it goes up on his shelf (4 places left, fits)');
+ if(W<1000) await p.screenshot({path:out+'/heart-shelf-'+W+'.png'});
+ await p.click('.myshelf .shelfw'); await p.waitForTimeout(300);
+ ok(await p.evaluate(()=>document.querySelectorAll('.myshelf .shelfw').length===0 && !(window.__kriah.K.S.heart.shelf||[]).length), W+': a tap on the shelf takes it down');
+ await p.click(`.tile[data-shelf="${cw.w}"]`); await p.waitForTimeout(200);
  await p.click('.roomcard [data-go=court]');   /* from a courtyard door, back to the courtyard */ await p.waitForSelector('.kkdoor',{timeout:15000}); await p.waitForTimeout(1500);
  // the grown-up turns on "Slow and big": the next lesson's letters are bigger
  const size=async()=>p.evaluate(()=>{ const q=document.querySelector('.qcard.in:not(.out) .qbig'); return q?parseFloat(getComputedStyle(q).fontSize):0; });
