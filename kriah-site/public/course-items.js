@@ -1527,7 +1527,7 @@ const ITEMS = {
   check: [
     {"show":"שֵׁם","say":"shaym","kind":"real","mean":"a name"},
     {"show":"סֵפֶר","say":"say-fer","kind":"real","mean":"a sefer"},
-    {"show":"תֵּגֵז","say":"tay-gayz","kind":"made"},
+    {"show":"תֵּגֵד","say":"tay-gayd","kind":"made"},
     {"show":"שֵׁסִב","say":"shay-siv","kind":"made"},
     {"show":"מֶ   מֵ","say":"may","kind":"pick","ask":"Which one says \"may\"?","answer":"מֵ"},
     {"show":"יֵמֵם","say":"yay-maym","kind":"made"}
@@ -2244,6 +2244,1098 @@ const ITEMS = {
   ],
  },
 };
-const API = {ITEMS, LESSONS: ITEMS, of: id => ITEMS[id] || null};   // LESSONS: the name SPINE's system.js reads
+/* THE BANK: for each skill whose lessons have fewer than 4 items for it, more fixed items made only of what was taught by its
+   lesson, for its warm-ups and repair lesson (key = the skill id in course.js: B:<beat>, L:<letter>, N:<nekudah>, RU:<rule>). */
+const BANK = {
+ "B:אַ": [
+  {"show":"אַב","say":"av","kind":"made"},
+  {"show":"אַג","say":"ag","kind":"made"}
+ ],
+ "B:בַּ": [
+  {"show":"בַּב","say":"bav","kind":"made"},
+  {"show":"בַּג","say":"bag","kind":"made"},
+  {"show":"בַּד","say":"bad","kind":"made"}
+ ],
+ "B:בַ": [
+  {"show":"אָבַב","say":"aw-vav","kind":"made"},
+  {"show":"אָבַג","say":"aw-vag","kind":"made"},
+  {"show":"אָבַד","say":"aw-vad","kind":"made"},
+  {"show":"אָבַז","say":"aw-vaz","kind":"made"},
+  {"show":"אָבַח","say":"aw-vach","kind":"made"}
+ ],
+ "B:דַ": [
+  {"show":"דַּב","say":"dav","kind":"made"},
+  {"show":"דַּג","say":"dag","kind":"made"}
+ ],
+ "B:הַ": [
+  {"show":"הַב","say":"hav","kind":"made"},
+  {"show":"הַג","say":"hag","kind":"made"},
+  {"show":"הַד","say":"had","kind":"made"}
+ ],
+ "B:וַ": [
+  {"show":"וַב","say":"vav","kind":"made"},
+  {"show":"וַג","say":"vag","kind":"made"},
+  {"show":"וַד","say":"vad","kind":"made"},
+  {"show":"וַז","say":"vaz","kind":"made"}
+ ],
+ "B:זַ": [
+  {"show":"זַג","say":"zag","kind":"made"},
+  {"show":"זַד","say":"zad","kind":"made"},
+  {"show":"זַז","say":"zaz","kind":"made"},
+  {"show":"זַח","say":"zach","kind":"made"}
+ ],
+ "B:חַ": [
+  {"show":"חַב","say":"chav","kind":"made"},
+  {"show":"חַד","say":"chad","kind":"made"}
+ ],
+ "B:טַ": [
+  {"show":"טַב","say":"tav","kind":"made"},
+  {"show":"טַג","say":"tag","kind":"made"},
+  {"show":"טַד","say":"tad","kind":"made"}
+ ],
+ "B:יַ": [
+  {"show":"יַב","say":"yav","kind":"made"},
+  {"show":"יַג","say":"yag","kind":"made"},
+  {"show":"יַד","say":"yad","kind":"made"},
+  {"show":"יַז","say":"yaz","kind":"made"}
+ ],
+ "B:כַּ": [
+  {"show":"כַּב","say":"kav","kind":"made"},
+  {"show":"כַּג","say":"kag","kind":"made"},
+  {"show":"כַּד","say":"kad","kind":"made"}
+ ],
+ "B:כַ": [
+  {"show":"אָכַב","say":"aw-chav","kind":"made"},
+  {"show":"אָכַג","say":"aw-chag","kind":"made"},
+  {"show":"אָכַד","say":"aw-chad","kind":"made"},
+  {"show":"אָכַז","say":"aw-chaz","kind":"made"}
+ ],
+ "B:לַ": [
+  {"show":"לַב","say":"lav","kind":"made"},
+  {"show":"לַג","say":"lag","kind":"made"},
+  {"show":"לַד","say":"lad","kind":"made"},
+  {"show":"לַז","say":"laz","kind":"made"}
+ ],
+ "B:מַ": [
+  {"show":"מַב","say":"mav","kind":"made"},
+  {"show":"מַג","say":"mag","kind":"made"},
+  {"show":"מַד","say":"mad","kind":"made"}
+ ],
+ "B:נַ": [
+  {"show":"נַב","say":"nav","kind":"made"},
+  {"show":"נַג","say":"nag","kind":"made"}
+ ],
+ "B:סַ": [
+  {"show":"סַב","say":"sav","kind":"made"},
+  {"show":"סַג","say":"sag","kind":"made"}
+ ],
+ "B:פַּ": [
+  {"show":"פַּב","say":"pav","kind":"made"},
+  {"show":"פַּג","say":"pag","kind":"made"},
+  {"show":"פַּד","say":"pad","kind":"made"}
+ ],
+ "B:פַ": [
+  {"show":"אָפַב","say":"aw-fav","kind":"made"},
+  {"show":"אָפַד","say":"aw-fad","kind":"made"},
+  {"show":"אָפַז","say":"aw-faz","kind":"made"},
+  {"show":"אָפַח","say":"aw-fach","kind":"made"},
+  {"show":"אָפַל","say":"aw-fal","kind":"made"}
+ ],
+ "B:צַ": [
+  {"show":"צַב","say":"tzav","kind":"made"},
+  {"show":"צַג","say":"tzag","kind":"made"}
+ ],
+ "B:קַ": [
+  {"show":"קַב","say":"kav","kind":"made"},
+  {"show":"קַג","say":"kag","kind":"made"}
+ ],
+ "B:רַ": [
+  {"show":"רַב","say":"rav","kind":"made"},
+  {"show":"רַג","say":"rag","kind":"made"},
+  {"show":"רַד","say":"rad","kind":"made"},
+  {"show":"רַז","say":"raz","kind":"made"}
+ ],
+ "B:שַׁ": [
+  {"show":"שַׁב","say":"shav","kind":"made"},
+  {"show":"שַׁז","say":"shaz","kind":"made"}
+ ],
+ "B:שַׂ": [
+  {"show":"שַׂב","say":"sav","kind":"made"},
+  {"show":"שַׂג","say":"sag","kind":"made"},
+  {"show":"שַׂז","say":"saz","kind":"made"}
+ ],
+ "B:תַּ": [
+  {"show":"תַּב","say":"tav","kind":"made"},
+  {"show":"תַּג","say":"tag","kind":"made"},
+  {"show":"תַּד","say":"tad","kind":"made"},
+  {"show":"תַּז","say":"taz","kind":"made"}
+ ],
+ "B:תַ": [
+  {"show":"אָתַב","say":"aw-sav","kind":"made"},
+  {"show":"אָתַג","say":"aw-sag","kind":"made"},
+  {"show":"אָתַד","say":"aw-sad","kind":"made"},
+  {"show":"אָתַז","say":"aw-saz","kind":"made"}
+ ],
+ "B:אִ": [
+  {"show":"אִב","say":"iv","kind":"made"},
+  {"show":"אִג","say":"ig","kind":"made"}
+ ],
+ "B:בִּ": [
+  {"show":"בִּב","say":"biv","kind":"made"},
+  {"show":"בִּג","say":"big","kind":"made"},
+  {"show":"בִּד","say":"bid","kind":"made"},
+  {"show":"בִּז","say":"biz","kind":"made"}
+ ],
+ "B:בִ": [
+  {"show":"אִבִ","say":"ee-vee","kind":"made"},
+  {"show":"אִבִב","say":"ee-viv","kind":"made"},
+  {"show":"אִבִג","say":"ee-vig","kind":"made"},
+  {"show":"אִבִד","say":"ee-vid","kind":"made"},
+  {"show":"אִבִז","say":"ee-viz","kind":"made"}
+ ],
+ "B:גִ": [
+  {"show":"אִגִ","say":"ee-gee","kind":"made"},
+  {"show":"גִּב","say":"giv","kind":"made"},
+  {"show":"גִּז","say":"giz","kind":"made"},
+  {"show":"גִּח","say":"gich","kind":"made"}
+ ],
+ "B:דִ": [
+  {"show":"אִדִ","say":"ee-dee","kind":"made"},
+  {"show":"דִּב","say":"div","kind":"made"},
+  {"show":"דִּג","say":"dig","kind":"made"},
+  {"show":"דִּז","say":"diz","kind":"made"}
+ ],
+ "B:הִ": [
+  {"show":"אִהִ","say":"ee-hee","kind":"made"},
+  {"show":"הִב","say":"hiv","kind":"made"},
+  {"show":"הִג","say":"hig","kind":"made"}
+ ],
+ "B:וִ": [
+  {"show":"אִוִ","say":"ee-vee","kind":"made"},
+  {"show":"וִב","say":"viv","kind":"made"},
+  {"show":"וִג","say":"vig","kind":"made"}
+ ],
+ "B:זִ": [
+  {"show":"אִזִ","say":"ee-zee","kind":"made"},
+  {"show":"זִג","say":"zig","kind":"made"}
+ ],
+ "B:חִ": [
+  {"show":"אִחִ","say":"ee-chee","kind":"made"},
+  {"show":"חִב","say":"chiv","kind":"made"},
+  {"show":"חִג","say":"chig","kind":"made"},
+  {"show":"חִד","say":"chid","kind":"made"}
+ ],
+ "B:טִ": [
+  {"show":"אִטִ","say":"ee-tee","kind":"made"},
+  {"show":"טִב","say":"tiv","kind":"made"},
+  {"show":"טִג","say":"tig","kind":"made"},
+  {"show":"טִד","say":"tid","kind":"made"}
+ ],
+ "B:כִּ": [
+  {"show":"כִּב","say":"kiv","kind":"made"},
+  {"show":"כִּג","say":"kig","kind":"made"},
+  {"show":"כִּד","say":"kid","kind":"made"},
+  {"show":"כִּז","say":"kiz","kind":"made"}
+ ],
+ "B:כִ": [
+  {"show":"אִכִ","say":"ee-chee","kind":"made"},
+  {"show":"אִכִב","say":"ee-chiv","kind":"made"},
+  {"show":"אִכִג","say":"ee-chig","kind":"made"},
+  {"show":"אִכִד","say":"ee-chid","kind":"made"}
+ ],
+ "B:לִ": [
+  {"show":"בִּלִ","say":"bee-lee","kind":"made"},
+  {"show":"לִב","say":"liv","kind":"made"},
+  {"show":"לִג","say":"lig","kind":"made"}
+ ],
+ "B:מִ": [
+  {"show":"אִמִ","say":"ee-mee","kind":"made"},
+  {"show":"מִב","say":"miv","kind":"made"}
+ ],
+ "B:נִ": [
+  {"show":"אִנִ","say":"ee-nee","kind":"made"},
+  {"show":"נִב","say":"niv","kind":"made"},
+  {"show":"נִז","say":"niz","kind":"made"}
+ ],
+ "B:סִ": [
+  {"show":"אִסִ","say":"ee-see","kind":"made"},
+  {"show":"סִב","say":"siv","kind":"made"},
+  {"show":"סִג","say":"sig","kind":"made"},
+  {"show":"סִד","say":"sid","kind":"made"}
+ ],
+ "B:עִ": [
+  {"show":"עִב","say":"iv","kind":"made"},
+  {"show":"עִג","say":"ig","kind":"made"},
+  {"show":"עִד","say":"id","kind":"made"}
+ ],
+ "B:פִּ": [
+  {"show":"פִּב","say":"piv","kind":"made"},
+  {"show":"פִּג","say":"pig","kind":"made"},
+  {"show":"פִּד","say":"pid","kind":"made"},
+  {"show":"פִּז","say":"piz","kind":"made"}
+ ],
+ "B:פִ": [
+  {"show":"אִפִ","say":"ee-fee","kind":"made"},
+  {"show":"אִפִב","say":"ee-fiv","kind":"made"},
+  {"show":"אִפִג","say":"ee-fig","kind":"made"},
+  {"show":"אִפִד","say":"ee-fid","kind":"made"},
+  {"show":"אִפִז","say":"ee-fiz","kind":"made"}
+ ],
+ "B:צִ": [
+  {"show":"אִצִ","say":"ee-tzee","kind":"made"},
+  {"show":"צִב","say":"tziv","kind":"made"},
+  {"show":"צִג","say":"tzig","kind":"made"}
+ ],
+ "B:קִ": [
+  {"show":"אִקִ","say":"ee-kee","kind":"made"},
+  {"show":"קִב","say":"kiv","kind":"made"},
+  {"show":"קִג","say":"kig","kind":"made"}
+ ],
+ "B:רִ": [
+  {"show":"אִרִ","say":"ee-ree","kind":"made"},
+  {"show":"רִב","say":"riv","kind":"made"}
+ ],
+ "B:שִׁ": [
+  {"show":"אִשִׁ","say":"ee-shee","kind":"made"},
+  {"show":"שִׁב","say":"shiv","kind":"made"},
+  {"show":"שִׁג","say":"shig","kind":"made"},
+  {"show":"שִׁז","say":"shiz","kind":"made"}
+ ],
+ "B:שִׂ": [
+  {"show":"אִשִׂ","say":"ee-see","kind":"made"},
+  {"show":"שִׂב","say":"siv","kind":"made"},
+  {"show":"שִׂג","say":"sig","kind":"made"},
+  {"show":"שִׂז","say":"siz","kind":"made"}
+ ],
+ "B:תִּ": [
+  {"show":"תִּב","say":"tiv","kind":"made"},
+  {"show":"תִּג","say":"tig","kind":"made"},
+  {"show":"תִּד","say":"tid","kind":"made"},
+  {"show":"תִּז","say":"tiz","kind":"made"}
+ ],
+ "B:תִ": [
+  {"show":"אִתִ","say":"ee-see","kind":"made"},
+  {"show":"אִתִב","say":"ee-siv","kind":"made"},
+  {"show":"אִתִג","say":"ee-sig","kind":"made"},
+  {"show":"אִתִד","say":"ee-sid","kind":"made"},
+  {"show":"אִתִז","say":"ee-siz","kind":"made"}
+ ],
+ "B:אֶ": [
+  {"show":"אֶב","say":"ev","kind":"made"},
+  {"show":"אֶג","say":"eg","kind":"made"}
+ ],
+ "B:בֶּ": [
+  {"show":"בֶּב","say":"bev","kind":"made"},
+  {"show":"בֶּג","say":"beg","kind":"made"},
+  {"show":"בֶּד","say":"bed","kind":"made"}
+ ],
+ "B:בֶ": [
+  {"show":"אִבֶב","say":"ee-vev","kind":"made"},
+  {"show":"אִבֶג","say":"ee-veg","kind":"made"},
+  {"show":"אִבֶד","say":"ee-ved","kind":"made"},
+  {"show":"אִבֶז","say":"ee-vez","kind":"made"},
+  {"show":"אִבֶח","say":"ee-vech","kind":"made"}
+ ],
+ "B:דֶ": [
+  {"show":"דֶּב","say":"dev","kind":"made"},
+  {"show":"דֶּג","say":"deg","kind":"made"}
+ ],
+ "B:הֶ": [
+  {"show":"הֶב","say":"hev","kind":"made"},
+  {"show":"הֶג","say":"heg","kind":"made"},
+  {"show":"הֶד","say":"hed","kind":"made"},
+  {"show":"הֶז","say":"hez","kind":"made"}
+ ],
+ "B:וֶ": [
+  {"show":"וֶב","say":"vev","kind":"made"},
+  {"show":"וֶג","say":"veg","kind":"made"},
+  {"show":"וֶד","say":"ved","kind":"made"},
+  {"show":"וֶז","say":"vez","kind":"made"}
+ ],
+ "B:זֶ": [
+  {"show":"זֶג","say":"zeg","kind":"made"},
+  {"show":"זֶד","say":"zed","kind":"made"},
+  {"show":"זֶז","say":"zez","kind":"made"}
+ ],
+ "B:חֶ": [
+  {"show":"חֶב","say":"chev","kind":"made"},
+  {"show":"חֶג","say":"cheg","kind":"made"}
+ ],
+ "B:טֶ": [
+  {"show":"טֶב","say":"tev","kind":"made"},
+  {"show":"טֶג","say":"teg","kind":"made"},
+  {"show":"טֶד","say":"ted","kind":"made"},
+  {"show":"טֶז","say":"tez","kind":"made"}
+ ],
+ "B:יֶ": [
+  {"show":"יֶב","say":"yev","kind":"made"},
+  {"show":"יֶג","say":"yeg","kind":"made"},
+  {"show":"יֶד","say":"yed","kind":"made"}
+ ],
+ "B:כֶּ": [
+  {"show":"כֶּב","say":"kev","kind":"made"},
+  {"show":"כֶּג","say":"keg","kind":"made"},
+  {"show":"כֶּד","say":"ked","kind":"made"}
+ ],
+ "B:כֶ": [
+  {"show":"אִכֶב","say":"ee-chev","kind":"made"},
+  {"show":"אִכֶג","say":"ee-cheg","kind":"made"},
+  {"show":"אִכֶד","say":"ee-ched","kind":"made"}
+ ],
+ "B:מֶ": [
+  {"show":"מֶב","say":"mev","kind":"made"},
+  {"show":"מֶג","say":"meg","kind":"made"}
+ ],
+ "B:נֶ": [
+  {"show":"נֶב","say":"nev","kind":"made"},
+  {"show":"נֶז","say":"nez","kind":"made"},
+  {"show":"נֶח","say":"nech","kind":"made"}
+ ],
+ "B:סֶ": [
+  {"show":"סֶב","say":"sev","kind":"made"},
+  {"show":"סֶג","say":"seg","kind":"made"},
+  {"show":"סֶד","say":"sed","kind":"made"}
+ ],
+ "B:עֶ": [
+  {"show":"עֶב","say":"ev","kind":"made"},
+  {"show":"עֶג","say":"eg","kind":"made"},
+  {"show":"עֶד","say":"ed","kind":"made"}
+ ],
+ "B:פֶּ": [
+  {"show":"פֶּב","say":"pev","kind":"made"},
+  {"show":"פֶּג","say":"peg","kind":"made"}
+ ],
+ "B:פֶ": [
+  {"show":"אִפֶב","say":"ee-fev","kind":"made"},
+  {"show":"אִפֶד","say":"ee-fed","kind":"made"},
+  {"show":"אִפֶז","say":"ee-fez","kind":"made"},
+  {"show":"אִפֶח","say":"ee-fech","kind":"made"},
+  {"show":"אִפֶט","say":"ee-fet","kind":"made"}
+ ],
+ "B:צֶ": [
+  {"show":"צֶב","say":"tzev","kind":"made"},
+  {"show":"צֶג","say":"tzeg","kind":"made"},
+  {"show":"צֶד","say":"tzed","kind":"made"},
+  {"show":"צֶז","say":"tzez","kind":"made"}
+ ],
+ "B:קֶ": [
+  {"show":"קֶב","say":"kev","kind":"made"},
+  {"show":"קֶג","say":"keg","kind":"made"},
+  {"show":"קֶד","say":"ked","kind":"made"},
+  {"show":"קֶז","say":"kez","kind":"made"}
+ ],
+ "B:שֶׁ": [
+  {"show":"שֶׁב","say":"shev","kind":"made"},
+  {"show":"שֶׁג","say":"sheg","kind":"made"},
+  {"show":"שֶׁז","say":"shez","kind":"made"}
+ ],
+ "B:שֶׂ": [
+  {"show":"שֶׂב","say":"sev","kind":"made"},
+  {"show":"שֶׂג","say":"seg","kind":"made"},
+  {"show":"שֶׂז","say":"sez","kind":"made"}
+ ],
+ "B:תֶּ": [
+  {"show":"תֶּב","say":"tev","kind":"made"},
+  {"show":"תֶּג","say":"teg","kind":"made"},
+  {"show":"תֶּד","say":"ted","kind":"made"}
+ ],
+ "B:תֶ": [
+  {"show":"אִתֶב","say":"ee-sev","kind":"made"},
+  {"show":"אִתֶג","say":"ee-seg","kind":"made"},
+  {"show":"אִתֶד","say":"ee-sed","kind":"made"},
+  {"show":"אִתֶז","say":"ee-sez","kind":"made"},
+  {"show":"אִתֶח","say":"ee-sech","kind":"made"}
+ ],
+ "B:אֵ": [
+  {"show":"אֵב","say":"ayv","kind":"made"},
+  {"show":"אֵג","say":"ayg","kind":"made"}
+ ],
+ "B:בֵּ": [
+  {"show":"בֵּב","say":"bayv","kind":"made"},
+  {"show":"בֵּג","say":"bayg","kind":"made"}
+ ],
+ "B:בֵ": [
+  {"show":"אִבֵ","say":"ee-vay","kind":"made"},
+  {"show":"אִבֵב","say":"ee-vayv","kind":"made"},
+  {"show":"אִבֵג","say":"ee-vayg","kind":"made"},
+  {"show":"אִבֵד","say":"ee-vayd","kind":"made"},
+  {"show":"אִבֵז","say":"ee-vayz","kind":"made"}
+ ],
+ "B:גֵ": [
+  {"show":"גֵּב","say":"gayv","kind":"made"},
+  {"show":"גֵּג","say":"gayg","kind":"made"},
+  {"show":"גֵּח","say":"gaych","kind":"made"}
+ ],
+ "B:דֵ": [
+  {"show":"אִדֵ","say":"ee-day","kind":"made"},
+  {"show":"דֵּב","say":"dayv","kind":"made"},
+  {"show":"דֵּג","say":"dayg","kind":"made"},
+  {"show":"דֵּז","say":"dayz","kind":"made"}
+ ],
+ "B:הֵ": [
+  {"show":"אִהֵ","say":"ee-hay","kind":"made"},
+  {"show":"הֵב","say":"hayv","kind":"made"},
+  {"show":"הֵג","say":"hayg","kind":"made"},
+  {"show":"הֵד","say":"hayd","kind":"made"}
+ ],
+ "B:וֵ": [
+  {"show":"אִוֵ","say":"ee-vay","kind":"made"},
+  {"show":"וֵב","say":"vayv","kind":"made"},
+  {"show":"וֵג","say":"vayg","kind":"made"},
+  {"show":"וֵד","say":"vayd","kind":"made"}
+ ],
+ "B:זֵ": [
+  {"show":"אִזֵ","say":"ee-zay","kind":"made"},
+  {"show":"זֵג","say":"zayg","kind":"made"},
+  {"show":"זֵד","say":"zayd","kind":"made"}
+ ],
+ "B:חֵ": [
+  {"show":"אִחֵ","say":"ee-chay","kind":"made"},
+  {"show":"חֵב","say":"chayv","kind":"made"},
+  {"show":"חֵג","say":"chayg","kind":"made"}
+ ],
+ "B:טֵ": [
+  {"show":"אִטֵ","say":"ee-tay","kind":"made"},
+  {"show":"טֵב","say":"tayv","kind":"made"},
+  {"show":"טֵג","say":"tayg","kind":"made"}
+ ],
+ "B:יֵ": [
+  {"show":"אִיֵ","say":"ee-yay","kind":"made"},
+  {"show":"יֵב","say":"yayv","kind":"made"},
+  {"show":"יֵג","say":"yayg","kind":"made"}
+ ],
+ "B:כֵּ": [
+  {"show":"כֵּב","say":"kayv","kind":"made"},
+  {"show":"כֵּג","say":"kayg","kind":"made"},
+  {"show":"כֵּד","say":"kayd","kind":"made"},
+  {"show":"כֵּז","say":"kayz","kind":"made"}
+ ],
+ "B:כֵ": [
+  {"show":"אִכֵ","say":"ee-chay","kind":"made"},
+  {"show":"אִכֵב","say":"ee-chayv","kind":"made"},
+  {"show":"אִכֵג","say":"ee-chayg","kind":"made"}
+ ],
+ "B:לֵ": [
+  {"show":"בִּלֵ","say":"bee-lay","kind":"made"},
+  {"show":"לֵב","say":"layv","kind":"made"},
+  {"show":"לֵג","say":"layg","kind":"made"}
+ ],
+ "B:מֵ": [
+  {"show":"אִמֵ","say":"ee-may","kind":"made"},
+  {"show":"מֵב","say":"mayv","kind":"made"}
+ ],
+ "B:נֵ": [
+  {"show":"אִנֵ","say":"ee-nay","kind":"made"},
+  {"show":"נֵב","say":"nayv","kind":"made"},
+  {"show":"נֵג","say":"nayg","kind":"made"},
+  {"show":"נֵז","say":"nayz","kind":"made"}
+ ],
+ "B:סֵ": [
+  {"show":"אִסֵ","say":"ee-say","kind":"made"},
+  {"show":"סֵב","say":"sayv","kind":"made"}
+ ],
+ "B:פֵּ": [
+  {"show":"פֵּב","say":"payv","kind":"made"},
+  {"show":"פֵּג","say":"payg","kind":"made"},
+  {"show":"פֵּד","say":"payd","kind":"made"},
+  {"show":"פֵּז","say":"payz","kind":"made"}
+ ],
+ "B:פֵ": [
+  {"show":"אִפֵ","say":"ee-fay","kind":"made"},
+  {"show":"אִפֵב","say":"ee-fayv","kind":"made"},
+  {"show":"אִפֵג","say":"ee-fayg","kind":"made"},
+  {"show":"אִפֵד","say":"ee-fayd","kind":"made"},
+  {"show":"אִפֵז","say":"ee-fayz","kind":"made"}
+ ],
+ "B:צֵ": [
+  {"show":"אִצֵ","say":"ee-tzay","kind":"made"},
+  {"show":"צֵב","say":"tzayv","kind":"made"},
+  {"show":"צֵג","say":"tzayg","kind":"made"},
+  {"show":"צֵד","say":"tzayd","kind":"made"}
+ ],
+ "B:קֵ": [
+  {"show":"אִקֵ","say":"ee-kay","kind":"made"},
+  {"show":"קֵב","say":"kayv","kind":"made"},
+  {"show":"קֵג","say":"kayg","kind":"made"}
+ ],
+ "B:רֵ": [
+  {"show":"אִרֵ","say":"ee-ray","kind":"made"},
+  {"show":"רֵב","say":"rayv","kind":"made"},
+  {"show":"רֵג","say":"rayg","kind":"made"},
+  {"show":"רֵד","say":"rayd","kind":"made"}
+ ],
+ "B:שֵׂ": [
+  {"show":"אִשֵׂ","say":"ee-say","kind":"made"},
+  {"show":"שֵׂב","say":"sayv","kind":"made"},
+  {"show":"שֵׂג","say":"sayg","kind":"made"},
+  {"show":"שֵׂז","say":"sayz","kind":"made"}
+ ],
+ "B:תֵּ": [
+  {"show":"תֵּב","say":"tayv","kind":"made"},
+  {"show":"תֵּג","say":"tayg","kind":"made"},
+  {"show":"תֵּד","say":"tayd","kind":"made"}
+ ],
+ "B:תֵ": [
+  {"show":"אִתֵ","say":"ee-say","kind":"made"},
+  {"show":"אִתֵב","say":"ee-sayv","kind":"made"},
+  {"show":"אִתֵג","say":"ee-sayg","kind":"made"},
+  {"show":"אִתֵד","say":"ee-sayd","kind":"made"},
+  {"show":"אִתֵז","say":"ee-sayz","kind":"made"}
+ ],
+ "B:בֹּ": [
+  {"show":"בֹּב","say":"bov","kind":"made"},
+  {"show":"בֹּג","say":"bog","kind":"made"},
+  {"show":"בֹּד","say":"bod","kind":"made"}
+ ],
+ "B:בֹ": [
+  {"show":"אִבֹ","say":"ee-vo","kind":"made"},
+  {"show":"אִבֹב","say":"ee-vov","kind":"made"},
+  {"show":"אִבֹג","say":"ee-vog","kind":"made"},
+  {"show":"אִבֹד","say":"ee-vod","kind":"made"},
+  {"show":"אִבֹז","say":"ee-voz","kind":"made"}
+ ],
+ "B:גֹ": [
+  {"show":"אִגֹ","say":"ee-go","kind":"made"},
+  {"show":"גֹּב","say":"gov","kind":"made"},
+  {"show":"גֹּז","say":"goz","kind":"made"},
+  {"show":"גֹּח","say":"goch","kind":"made"}
+ ],
+ "B:דֹ": [
+  {"show":"אִדֹ","say":"ee-do","kind":"made"},
+  {"show":"דֹּב","say":"dov","kind":"made"},
+  {"show":"דֹּג","say":"dog","kind":"made"}
+ ],
+ "B:הֹ": [
+  {"show":"אִהֹ","say":"ee-ho","kind":"made"},
+  {"show":"הֹב","say":"hov","kind":"made"},
+  {"show":"הֹג","say":"hog","kind":"made"},
+  {"show":"הֹד","say":"hod","kind":"made"}
+ ],
+ "B:זֹ": [
+  {"show":"אִזֹ","say":"ee-zo","kind":"made"},
+  {"show":"זֹג","say":"zog","kind":"made"},
+  {"show":"זֹד","say":"zod","kind":"made"},
+  {"show":"זֹח","say":"zoch","kind":"made"}
+ ],
+ "B:חֹ": [
+  {"show":"אִחֹ","say":"ee-cho","kind":"made"},
+  {"show":"חֹב","say":"chov","kind":"made"},
+  {"show":"חֹג","say":"chog","kind":"made"}
+ ],
+ "B:טֹ": [
+  {"show":"אִטֹ","say":"ee-to","kind":"made"},
+  {"show":"טֹב","say":"tov","kind":"made"},
+  {"show":"טֹג","say":"tog","kind":"made"},
+  {"show":"טֹד","say":"tod","kind":"made"}
+ ],
+ "B:יֹ": [
+  {"show":"אִיֹ","say":"ee-yo","kind":"made"},
+  {"show":"יֹב","say":"yov","kind":"made"},
+  {"show":"יֹג","say":"yog","kind":"made"},
+  {"show":"יֹד","say":"yod","kind":"made"}
+ ],
+ "B:כֹּ": [
+  {"show":"כֹּב","say":"kov","kind":"made"},
+  {"show":"כֹּג","say":"kog","kind":"made"},
+  {"show":"כֹּד","say":"kod","kind":"made"}
+ ],
+ "B:כֹ": [
+  {"show":"אִכֹ","say":"ee-cho","kind":"made"},
+  {"show":"אִכֹב","say":"ee-chov","kind":"made"},
+  {"show":"אִכֹג","say":"ee-chog","kind":"made"},
+  {"show":"אִכֹד","say":"ee-chod","kind":"made"},
+  {"show":"אִכֹז","say":"ee-choz","kind":"made"}
+ ],
+ "B:לֹ": [
+  {"show":"בִּלֹ","say":"bee-lo","kind":"made"},
+  {"show":"לֹב","say":"lov","kind":"made"},
+  {"show":"לֹג","say":"log","kind":"made"}
+ ],
+ "B:מֹ": [
+  {"show":"אִמֹ","say":"ee-mo","kind":"made"},
+  {"show":"מֹב","say":"mov","kind":"made"}
+ ],
+ "B:נֹ": [
+  {"show":"אִנֹ","say":"ee-no","kind":"made"},
+  {"show":"נֹב","say":"nov","kind":"made"},
+  {"show":"נֹג","say":"nog","kind":"made"},
+  {"show":"נֹז","say":"noz","kind":"made"}
+ ],
+ "B:סֹ": [
+  {"show":"אִסֹ","say":"ee-so","kind":"made"},
+  {"show":"סֹב","say":"sov","kind":"made"},
+  {"show":"סֹג","say":"sog","kind":"made"}
+ ],
+ "B:עֹ": [
+  {"show":"עֹב","say":"ov","kind":"made"},
+  {"show":"עֹג","say":"og","kind":"made"},
+  {"show":"עֹד","say":"od","kind":"made"},
+  {"show":"עֹז","say":"oz","kind":"made"}
+ ],
+ "B:פֹּ": [
+  {"show":"פֹּב","say":"pov","kind":"made"},
+  {"show":"פֹּג","say":"pog","kind":"made"},
+  {"show":"פֹּד","say":"pod","kind":"made"},
+  {"show":"פֹּז","say":"poz","kind":"made"}
+ ],
+ "B:פֹ": [
+  {"show":"אִפֹ","say":"ee-fo","kind":"made"},
+  {"show":"אִפֹב","say":"ee-fov","kind":"made"},
+  {"show":"אִפֹג","say":"ee-fog","kind":"made"},
+  {"show":"אִפֹד","say":"ee-fod","kind":"made"},
+  {"show":"אִפֹז","say":"ee-foz","kind":"made"}
+ ],
+ "B:צֹ": [
+  {"show":"אִצֹ","say":"ee-tzo","kind":"made"},
+  {"show":"צֹב","say":"tzov","kind":"made"},
+  {"show":"צֹג","say":"tzog","kind":"made"}
+ ],
+ "B:קֹ": [
+  {"show":"אִקֹ","say":"ee-ko","kind":"made"},
+  {"show":"קֹב","say":"kov","kind":"made"}
+ ],
+ "B:רֹ": [
+  {"show":"אִרֹ","say":"ee-ro","kind":"made"},
+  {"show":"רֹב","say":"rov","kind":"made"},
+  {"show":"רֹג","say":"rog","kind":"made"}
+ ],
+ "B:שֹׁ": [
+  {"show":"אִשֹׁ","say":"ee-sho","kind":"made"},
+  {"show":"שֹׁב","say":"shov","kind":"made"}
+ ],
+ "B:שֹׂ": [
+  {"show":"אִשֹׂ","say":"ee-so","kind":"made"},
+  {"show":"שֹׂב","say":"sov","kind":"made"},
+  {"show":"שֹׂג","say":"sog","kind":"made"},
+  {"show":"שֹׂז","say":"soz","kind":"made"}
+ ],
+ "B:תֹּ": [
+  {"show":"תֹּב","say":"tov","kind":"made"},
+  {"show":"תֹּג","say":"tog","kind":"made"},
+  {"show":"תֹּד","say":"tod","kind":"made"},
+  {"show":"תֹּז","say":"toz","kind":"made"}
+ ],
+ "B:תֹ": [
+  {"show":"אִתֹ","say":"ee-so","kind":"made"},
+  {"show":"אִתֹב","say":"ee-sov","kind":"made"},
+  {"show":"אִתֹג","say":"ee-sog","kind":"made"},
+  {"show":"אִתֹז","say":"ee-soz","kind":"made"}
+ ],
+ "B:אוֹ": [
+  {"show":"אוֹב","say":"ov","kind":"made"},
+  {"show":"אוֹג","say":"og","kind":"made"},
+  {"show":"אוֹד","say":"od","kind":"made"}
+ ],
+ "B:בּוֹ": [
+  {"show":"בּוֹב","say":"bov","kind":"made"},
+  {"show":"בּוֹג","say":"bog","kind":"made"},
+  {"show":"בּוֹד","say":"bod","kind":"made"}
+ ],
+ "B:בוֹ": [
+  {"show":"אִבוֹ","say":"ee-vo","kind":"made"},
+  {"show":"אִבוֹב","say":"ee-vov","kind":"made"},
+  {"show":"אִבוֹג","say":"ee-vog","kind":"made"},
+  {"show":"אִבוֹד","say":"ee-vod","kind":"made"}
+ ],
+ "B:גוֹ": [
+  {"show":"אִגוֹ","say":"ee-go","kind":"made"},
+  {"show":"גּוֹב","say":"gov","kind":"made"},
+  {"show":"גּוֹג","say":"gog","kind":"made"},
+  {"show":"גּוֹז","say":"goz","kind":"made"}
+ ],
+ "B:דוֹ": [
+  {"show":"אִדוֹ","say":"ee-do","kind":"made"},
+  {"show":"דּוֹב","say":"dov","kind":"made"}
+ ],
+ "B:הוֹ": [
+  {"show":"אִהוֹ","say":"ee-ho","kind":"made"},
+  {"show":"הוֹב","say":"hov","kind":"made"},
+  {"show":"הוֹג","say":"hog","kind":"made"},
+  {"show":"הוֹד","say":"hod","kind":"made"}
+ ],
+ "B:זוֹ": [
+  {"show":"אִזוֹ","say":"ee-zo","kind":"made"},
+  {"show":"זוֹב","say":"zov","kind":"made"},
+  {"show":"זוֹג","say":"zog","kind":"made"},
+  {"show":"זוֹד","say":"zod","kind":"made"}
+ ],
+ "B:חוֹ": [
+  {"show":"אִחוֹ","say":"ee-cho","kind":"made"},
+  {"show":"חוֹב","say":"chov","kind":"made"},
+  {"show":"חוֹג","say":"chog","kind":"made"},
+  {"show":"חוֹד","say":"chod","kind":"made"}
+ ],
+ "B:טוֹ": [
+  {"show":"אִטוֹ","say":"ee-to","kind":"made"},
+  {"show":"טוֹג","say":"tog","kind":"made"}
+ ],
+ "B:כּוֹ": [
+  {"show":"כּוֹב","say":"kov","kind":"made"},
+  {"show":"כּוֹג","say":"kog","kind":"made"},
+  {"show":"כּוֹד","say":"kod","kind":"made"},
+  {"show":"כּוֹז","say":"koz","kind":"made"}
+ ],
+ "B:כוֹ": [
+  {"show":"אִכוֹ","say":"ee-cho","kind":"made"},
+  {"show":"אִכוֹב","say":"ee-chov","kind":"made"},
+  {"show":"אִכוֹג","say":"ee-chog","kind":"made"},
+  {"show":"אִכוֹד","say":"ee-chod","kind":"made"},
+  {"show":"אִכוֹז","say":"ee-choz","kind":"made"}
+ ],
+ "B:לוֹ": [
+  {"show":"אִלוֹ","say":"ee-lo","kind":"made"},
+  {"show":"לוֹב","say":"lov","kind":"made"},
+  {"show":"לוֹג","say":"log","kind":"made"}
+ ],
+ "B:מוֹ": [
+  {"show":"אִמוֹ","say":"ee-mo","kind":"made"},
+  {"show":"מוֹב","say":"mov","kind":"made"},
+  {"show":"מוֹג","say":"mog","kind":"made"},
+  {"show":"מוֹד","say":"mod","kind":"made"}
+ ],
+ "B:נוֹ": [
+  {"show":"אִנוֹ","say":"ee-no","kind":"made"},
+  {"show":"נוֹב","say":"nov","kind":"made"},
+  {"show":"נוֹג","say":"nog","kind":"made"},
+  {"show":"נוֹד","say":"nod","kind":"made"}
+ ],
+ "B:עוֹ": [
+  {"show":"עוֹב","say":"ov","kind":"made"},
+  {"show":"עוֹג","say":"og","kind":"made"},
+  {"show":"עוֹד","say":"od","kind":"made"}
+ ],
+ "B:פּוֹ": [
+  {"show":"פּוֹב","say":"pov","kind":"made"},
+  {"show":"פּוֹג","say":"pog","kind":"made"},
+  {"show":"פּוֹד","say":"pod","kind":"made"},
+  {"show":"פּוֹז","say":"poz","kind":"made"}
+ ],
+ "B:פוֹ": [
+  {"show":"אִפוֹ","say":"ee-fo","kind":"made"},
+  {"show":"אִפוֹב","say":"ee-fov","kind":"made"},
+  {"show":"אִפוֹג","say":"ee-fog","kind":"made"},
+  {"show":"אִפוֹד","say":"ee-fod","kind":"made"},
+  {"show":"אִפוֹז","say":"ee-foz","kind":"made"}
+ ],
+ "B:צוֹ": [
+  {"show":"אִצוֹ","say":"ee-tzo","kind":"made"},
+  {"show":"צוֹב","say":"tzov","kind":"made"},
+  {"show":"צוֹג","say":"tzog","kind":"made"},
+  {"show":"צוֹד","say":"tzod","kind":"made"}
+ ],
+ "B:קוֹ": [
+  {"show":"אִקוֹ","say":"ee-ko","kind":"made"},
+  {"show":"קוֹב","say":"kov","kind":"made"},
+  {"show":"קוֹג","say":"kog","kind":"made"}
+ ],
+ "B:רוֹ": [
+  {"show":"אִרוֹ","say":"ee-ro","kind":"made"},
+  {"show":"רוֹב","say":"rov","kind":"made"},
+  {"show":"רוֹג","say":"rog","kind":"made"}
+ ],
+ "B:שׁוֹ": [
+  {"show":"אִשׁוֹ","say":"ee-sho","kind":"made"},
+  {"show":"שׁוֹב","say":"shov","kind":"made"},
+  {"show":"שׁוֹג","say":"shog","kind":"made"}
+ ],
+ "B:שׂוֹ": [
+  {"show":"אִשׂוֹ","say":"ee-so","kind":"made"},
+  {"show":"שׂוֹב","say":"sov","kind":"made"},
+  {"show":"שׂוֹג","say":"sog","kind":"made"}
+ ],
+ "B:תּוֹ": [
+  {"show":"תּוֹב","say":"tov","kind":"made"},
+  {"show":"תּוֹג","say":"tog","kind":"made"},
+  {"show":"תּוֹד","say":"tod","kind":"made"}
+ ],
+ "B:תוֹ": [
+  {"show":"אִתוֹ","say":"ee-so","kind":"made"},
+  {"show":"אִתוֹב","say":"ee-sov","kind":"made"},
+  {"show":"אִתוֹג","say":"ee-sog","kind":"made"},
+  {"show":"אִתוֹז","say":"ee-soz","kind":"made"},
+  {"show":"אִתוֹח","say":"ee-soch","kind":"made"}
+ ],
+ "B:אֻ": [
+  {"show":"אֻב","say":"oov","kind":"made"},
+  {"show":"אֻג","say":"oog","kind":"made"},
+  {"show":"אֻד","say":"ood","kind":"made"},
+  {"show":"אֻז","say":"ooz","kind":"made"}
+ ],
+ "B:בֻּ": [
+  {"show":"בֻּב","say":"boov","kind":"made"},
+  {"show":"בֻּד","say":"bood","kind":"made"},
+  {"show":"בֻּח","say":"booch","kind":"made"},
+  {"show":"בֻּט","say":"boot","kind":"made"}
+ ],
+ "B:בֻ": [
+  {"show":"אִבֻב","say":"ee-voov","kind":"made"},
+  {"show":"אִבֻג","say":"ee-voog","kind":"made"},
+  {"show":"אִבֻד","say":"ee-vood","kind":"made"},
+  {"show":"אִבֻז","say":"ee-vooz","kind":"made"},
+  {"show":"אִבֻח","say":"ee-vooch","kind":"made"}
+ ],
+ "B:גֻ": [
+  {"show":"גֻּב","say":"goov","kind":"made"},
+  {"show":"גֻּג","say":"goog","kind":"made"},
+  {"show":"גֻּז","say":"gooz","kind":"made"}
+ ],
+ "B:דֻ": [
+  {"show":"דֻּב","say":"doov","kind":"made"},
+  {"show":"דֻּג","say":"doog","kind":"made"},
+  {"show":"דֻּד","say":"dood","kind":"made"}
+ ],
+ "B:הֻ": [
+  {"show":"הֻב","say":"hoov","kind":"made"},
+  {"show":"הֻג","say":"hoog","kind":"made"},
+  {"show":"הֻד","say":"hood","kind":"made"}
+ ],
+ "B:זֻ": [
+  {"show":"זֻג","say":"zoog","kind":"made"},
+  {"show":"זֻד","say":"zood","kind":"made"},
+  {"show":"זֻז","say":"zooz","kind":"made"}
+ ],
+ "B:חֻ": [
+  {"show":"חֻב","say":"choov","kind":"made"},
+  {"show":"חֻג","say":"choog","kind":"made"},
+  {"show":"חֻד","say":"chood","kind":"made"},
+  {"show":"חֻז","say":"chooz","kind":"made"}
+ ],
+ "B:טֻ": [
+  {"show":"טֻב","say":"toov","kind":"made"},
+  {"show":"טֻג","say":"toog","kind":"made"},
+  {"show":"טֻד","say":"tood","kind":"made"},
+  {"show":"טֻז","say":"tooz","kind":"made"}
+ ],
+ "B:יֻ": [
+  {"show":"יֻב","say":"yoov","kind":"made"},
+  {"show":"יֻג","say":"yoog","kind":"made"},
+  {"show":"יֻד","say":"yood","kind":"made"},
+  {"show":"יֻז","say":"yooz","kind":"made"}
+ ],
+ "B:כֻּ": [
+  {"show":"כֻּב","say":"koov","kind":"made"},
+  {"show":"כֻּג","say":"koog","kind":"made"},
+  {"show":"כֻּד","say":"kood","kind":"made"},
+  {"show":"כֻּז","say":"kooz","kind":"made"}
+ ],
+ "B:כֻ": [
+  {"show":"אִכֻב","say":"ee-choov","kind":"made"},
+  {"show":"אִכֻג","say":"ee-choog","kind":"made"},
+  {"show":"אִכֻד","say":"ee-chood","kind":"made"},
+  {"show":"אִכֻז","say":"ee-chooz","kind":"made"},
+  {"show":"אִכֻח","say":"ee-chooch","kind":"made"}
+ ],
+ "B:לֻ": [
+  {"show":"לֻב","say":"loov","kind":"made"},
+  {"show":"לֻג","say":"loog","kind":"made"},
+  {"show":"לֻד","say":"lood","kind":"made"}
+ ],
+ "B:נֻ": [
+  {"show":"נֻב","say":"noov","kind":"made"},
+  {"show":"נֻג","say":"noog","kind":"made"},
+  {"show":"נֻז","say":"nooz","kind":"made"},
+  {"show":"נֻח","say":"nooch","kind":"made"}
+ ],
+ "B:סֻ": [
+  {"show":"סֻב","say":"soov","kind":"made"},
+  {"show":"סֻג","say":"soog","kind":"made"},
+  {"show":"סֻד","say":"sood","kind":"made"},
+  {"show":"סֻז","say":"sooz","kind":"made"}
+ ],
+ "B:עֻ": [
+  {"show":"עֻב","say":"oov","kind":"made"},
+  {"show":"עֻג","say":"oog","kind":"made"},
+  {"show":"עֻד","say":"ood","kind":"made"},
+  {"show":"עֻז","say":"ooz","kind":"made"}
+ ],
+ "B:פֻּ": [
+  {"show":"פֻּב","say":"poov","kind":"made"},
+  {"show":"פֻּח","say":"pooch","kind":"made"},
+  {"show":"פֻּל","say":"pool","kind":"made"},
+  {"show":"פֻּם","say":"poom","kind":"made"}
+ ],
+ "B:פֻ": [
+  {"show":"אִפֻב","say":"ee-foov","kind":"made"},
+  {"show":"אִפֻג","say":"ee-foog","kind":"made"},
+  {"show":"אִפֻד","say":"ee-food","kind":"made"},
+  {"show":"אִפֻז","say":"ee-fooz","kind":"made"},
+  {"show":"אִפֻח","say":"ee-fooch","kind":"made"}
+ ],
+ "B:צֻ": [
+  {"show":"צֻב","say":"tzoov","kind":"made"},
+  {"show":"צֻג","say":"tzoog","kind":"made"},
+  {"show":"צֻד","say":"tzood","kind":"made"},
+  {"show":"צֻז","say":"tzooz","kind":"made"}
+ ],
+ "B:קֻ": [
+  {"show":"קֻב","say":"koov","kind":"made"},
+  {"show":"קֻג","say":"koog","kind":"made"},
+  {"show":"קֻד","say":"kood","kind":"made"}
+ ],
+ "B:רֻ": [
+  {"show":"רֻב","say":"roov","kind":"made"},
+  {"show":"רֻג","say":"roog","kind":"made"},
+  {"show":"רֻד","say":"rood","kind":"made"},
+  {"show":"רֻז","say":"rooz","kind":"made"}
+ ],
+ "B:שֻׁ": [
+  {"show":"שֻׁב","say":"shoov","kind":"made"},
+  {"show":"שֻׁג","say":"shoog","kind":"made"},
+  {"show":"שֻׁז","say":"shooz","kind":"made"}
+ ],
+ "B:שֻׂ": [
+  {"show":"שֻׂב","say":"soov","kind":"made"},
+  {"show":"שֻׂג","say":"soog","kind":"made"},
+  {"show":"שֻׂז","say":"sooz","kind":"made"}
+ ],
+ "B:תֻּ": [
+  {"show":"תֻּב","say":"toov","kind":"made"},
+  {"show":"תֻּג","say":"toog","kind":"made"},
+  {"show":"תֻּד","say":"tood","kind":"made"},
+  {"show":"תֻּז","say":"tooz","kind":"made"}
+ ],
+ "B:תֻ": [
+  {"show":"אִתֻב","say":"ee-soov","kind":"made"},
+  {"show":"אִתֻג","say":"ee-soog","kind":"made"},
+  {"show":"אִתֻד","say":"ee-sood","kind":"made"}
+ ],
+ "B:בּוּ": [
+  {"show":"בּוּב","say":"boov","kind":"made"},
+  {"show":"בּוּד","say":"bood","kind":"made"},
+  {"show":"בּוּח","say":"booch","kind":"made"},
+  {"show":"בּוּט","say":"boot","kind":"made"}
+ ],
+ "B:בוּ": [
+  {"show":"אִבוּ","say":"ee-voo","kind":"made"},
+  {"show":"אִבוּב","say":"ee-voov","kind":"made"},
+  {"show":"אִבוּג","say":"ee-voog","kind":"made"}
+ ],
+ "B:גוּ": [
+  {"show":"אִגוּ","say":"ee-goo","kind":"made"},
+  {"show":"גּוּב","say":"goov","kind":"made"},
+  {"show":"גּוּג","say":"goog","kind":"made"}
+ ],
+ "B:דוּ": [
+  {"show":"אִדוּ","say":"ee-doo","kind":"made"},
+  {"show":"דּוּב","say":"doov","kind":"made"},
+  {"show":"דּוּג","say":"doog","kind":"made"},
+  {"show":"דּוּד","say":"dood","kind":"made"}
+ ],
+ "B:הוּ": [
+  {"show":"אִהוּ","say":"ee-hoo","kind":"made"},
+  {"show":"הוּב","say":"hoov","kind":"made"},
+  {"show":"הוּג","say":"hoog","kind":"made"}
+ ],
+ "B:זוּ": [
+  {"show":"אִזוּ","say":"ee-zoo","kind":"made"},
+  {"show":"זוּב","say":"zoov","kind":"made"},
+  {"show":"זוּג","say":"zoog","kind":"made"}
+ ],
+ "B:חוּ": [
+  {"show":"אִחוּ","say":"ee-choo","kind":"made"},
+  {"show":"חוּב","say":"choov","kind":"made"},
+  {"show":"חוּג","say":"choog","kind":"made"}
+ ],
+ "B:טוּ": [
+  {"show":"אִטוּ","say":"ee-too","kind":"made"},
+  {"show":"טוּב","say":"toov","kind":"made"},
+  {"show":"טוּג","say":"toog","kind":"made"},
+  {"show":"טוּד","say":"tood","kind":"made"}
+ ],
+ "B:יוּ": [
+  {"show":"אִיוּ","say":"ee-yoo","kind":"made"},
+  {"show":"יוּב","say":"yoov","kind":"made"},
+  {"show":"יוּג","say":"yoog","kind":"made"}
+ ],
+ "B:כּוּ": [
+  {"show":"כּוּב","say":"koov","kind":"made"},
+  {"show":"כּוּג","say":"koog","kind":"made"},
+  {"show":"כּוּד","say":"kood","kind":"made"},
+  {"show":"כּוּז","say":"kooz","kind":"made"}
+ ],
+ "B:כוּ": [
+  {"show":"אִכוּ","say":"ee-choo","kind":"made"},
+  {"show":"אִכוּב","say":"ee-choov","kind":"made"},
+  {"show":"אִכוּג","say":"ee-choog","kind":"made"},
+  {"show":"אִכוּד","say":"ee-chood","kind":"made"},
+  {"show":"אִכוּז","say":"ee-chooz","kind":"made"}
+ ],
+ "B:לוּ": [
+  {"show":"אִלוּ","say":"ee-loo","kind":"made"},
+  {"show":"לוּב","say":"loov","kind":"made"},
+  {"show":"לוּג","say":"loog","kind":"made"},
+  {"show":"לוּד","say":"lood","kind":"made"}
+ ],
+ "B:מוּ": [
+  {"show":"אִמוּ","say":"ee-moo","kind":"made"},
+  {"show":"מוּב","say":"moov","kind":"made"},
+  {"show":"מוּג","say":"moog","kind":"made"},
+  {"show":"מוּד","say":"mood","kind":"made"}
+ ],
+ "B:נוּ": [
+  {"show":"אִנוּ","say":"ee-noo","kind":"made"},
+  {"show":"נוּב","say":"noov","kind":"made"},
+  {"show":"נוּג","say":"noog","kind":"made"}
+ ],
+ "B:סוּ": [
+  {"show":"אִסוּ","say":"ee-soo","kind":"made"},
+  {"show":"סוּב","say":"soov","kind":"made"},
+  {"show":"סוּג","say":"soog","kind":"made"}
+ ],
+ "B:עוּ": [
+  {"show":"עוּב","say":"oov","kind":"made"},
+  {"show":"עוּג","say":"oog","kind":"made"},
+  {"show":"עוּד","say":"ood","kind":"made"},
+  {"show":"עוּז","say":"ooz","kind":"made"}
+ ],
+ "B:פּוּ": [
+  {"show":"פּוּב","say":"poov","kind":"made"},
+  {"show":"פּוּח","say":"pooch","kind":"made"},
+  {"show":"פּוּל","say":"pool","kind":"made"}
+ ],
+ "B:פוּ": [
+  {"show":"אִפוּ","say":"ee-foo","kind":"made"},
+  {"show":"אִפוּב","say":"ee-foov","kind":"made"},
+  {"show":"אִפוּג","say":"ee-foog","kind":"made"},
+  {"show":"אִפוּד","say":"ee-food","kind":"made"}
+ ],
+ "B:צוּ": [
+  {"show":"אִצוּ","say":"ee-tzoo","kind":"made"},
+  {"show":"צוּב","say":"tzoov","kind":"made"},
+  {"show":"צוּג","say":"tzoog","kind":"made"}
+ ],
+ "B:קוּ": [
+  {"show":"אִקוּ","say":"ee-koo","kind":"made"},
+  {"show":"קוּב","say":"koov","kind":"made"},
+  {"show":"קוּג","say":"koog","kind":"made"},
+  {"show":"קוּד","say":"kood","kind":"made"}
+ ],
+ "B:רוּ": [
+  {"show":"אִרוּ","say":"ee-roo","kind":"made"},
+  {"show":"רוּב","say":"roov","kind":"made"}
+ ],
+ "B:שׁוּ": [
+  {"show":"אִשׁוּ","say":"ee-shoo","kind":"made"},
+  {"show":"שׁוּב","say":"shoov","kind":"made"}
+ ],
+ "B:שׂוּ": [
+  {"show":"אִשׂוּ","say":"ee-soo","kind":"made"},
+  {"show":"שׂוּב","say":"soov","kind":"made"},
+  {"show":"שׂוּג","say":"soog","kind":"made"},
+  {"show":"שׂוּד","say":"sood","kind":"made"}
+ ],
+ "B:תּוּ": [
+  {"show":"תּוּב","say":"toov","kind":"made"},
+  {"show":"תּוּג","say":"toog","kind":"made"},
+  {"show":"תּוּד","say":"tood","kind":"made"}
+ ],
+ "B:תוּ": [
+  {"show":"אִתוּ","say":"ee-soo","kind":"made"},
+  {"show":"אִתוּב","say":"ee-soov","kind":"made"},
+  {"show":"אִתוּג","say":"ee-soog","kind":"made"},
+  {"show":"אִתוּד","say":"ee-sood","kind":"made"}
+ ]
+};
+const API = {ITEMS, BANK, LESSONS: ITEMS, of: id => ITEMS[id] || null};   // LESSONS: the name SPINE's system.js reads
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahItems = API;
 })(typeof self !== 'undefined' ? self : this);

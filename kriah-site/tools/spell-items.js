@@ -12,4 +12,7 @@ for(const s of C.SEQ){ const L = I[s.id]; md += `\n## ${s.i+1}. ${s.t} (\`${s.id
   for(const k of ['ido','wedo','youdo','check','check2']){ if(!(L[k]||[]).length) continue; md += `\n**${({ido:'I do (the guide shows)',wedo:'We do',youdo:'You do',check:'Check',check2:'Second check'})[k]}**\n\n| He sees | Sounds | Spelled | Kind |\n|---|---|---|---|\n`;
     for(const x of L[k]){ n++; const sp = x.kind==='name' ? x.show.split(/\s+/).map(c=>T.spell(c)).join(' / ') : x.kind==='pick' ? 'answer: '+T.spell(x.answer)+' ('+x.ask+')' : T.spell(x.show);
       md += `| ${x.show.replace(/\s+/g,' · ')} | ${x.kind==='pick'?x.say:x.say}${x.mean?' ('+x.mean+')':''} | ${sp} | ${KIND[x.kind]||x.kind} |\n`; } } }
+const BANK = require('../public/course-items.js').BANK || {};
+md += `\n## The bank (warm-ups and repair lessons)\n\nExtra items for skills that the lessons read fewer than 4 times. Each uses only what was taught by that skill's lesson.\n\n| Skill | He sees | Sounds | Spelled | Kind |\n|---|---|---|---|---|\n`;
+for(const [id, xs] of Object.entries(BANK)) for(const x of xs){ n++; md += `| ${id} | ${x.show} | ${x.say}${x.mean?' ('+x.mean+')':''} | ${T.spell(x.show)} | ${KIND[x.kind]||x.kind} |\n`; }
 fs.writeFileSync(__dirname+'/../ITEMS-SPELLED.md', md); console.log('wrote ITEMS-SPELLED.md:', n, 'items');

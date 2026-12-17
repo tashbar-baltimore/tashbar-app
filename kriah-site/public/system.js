@@ -72,6 +72,7 @@ function poolFor(id, at){ const key = id+'|'+at; return POOL[key] || (POOL[key] 
 function poolOf(id, at){ const C = CO(), out = [], seen = new Set(), ok = it => [...C.skillsOf(it.show, it.kind, it.answer)].every(x=>{ const t=C.teachOf(x); return t>=0 && t<at; });
   const add = it => { if(!it || !it.show || seen.has(C.nfc(it.show))) return; if(!C.skillsOf(it.show, it.kind, it.answer).has(id) || !ok(it)) return; seen.add(C.nfc(it.show)); out.push(it); };
   const I = LISTS(), LL = I && (I.ITEMS || I.LESSONS); if(LL) C.SEQ.slice(0, at).forEach(s => { const L = LL[s.id]; if(L) ['youdo','check','check2'].forEach(k => (L[k]||[]).forEach(add)); });
+  if(I && I.BANK && I.BANK[id]) I.BANK[id].forEach(add);   // the checked bank (course-items.js) for skills with few items in the lessons
   C.WORDS.forEach(add); C.PHRASES.forEach(add); C.MORE.forEach(add);
   const k = id.slice(0, id.indexOf(':')), x = id.slice(id.indexOf(':')+1);
   // a beat alone is read like the start of a word, so it follows the printed page: גּ דּ with their dot; a soft ב כ פ ת never starts one (only inside a word)

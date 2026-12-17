@@ -2111,7 +2111,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 |---|---|---|---|
 | שֵׁם | shaym (a name) | Shin Tzeirei, Mem sofis | real word |
 | סֵפֶר | say-fer (a sefer) | Samech Tzeirei, Fei Segol, Reish | real word |
-| תֵּגֵז | tay-gayz | Tov Tzeirei, Gimmel Tzeirei, Zayin | made-up |
+| תֵּגֵד | tay-gayd | Tov Tzeirei, Gimmel Tzeirei, Daled | made-up |
 | שֵׁסִב | shay-siv | Shin Tzeirei, Samech Chirik, Veis | made-up |
 | מֶ · מֵ | may | answer: Mem Tzeirei (Which one says "may"?) | point to |
 | יֵמֵם | yay-maym | Yud Tzeirei, Mem Tzeirei, Mem sofis | made-up |
@@ -3071,3 +3071,700 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | מֶלֶךְ · חַי · וְקַיָּם | me-lech chai v'kay-yawm (King who lives forever) | Mem Segol, Lamed Segol, Chaf sofis Sheva / Ches Pasach, Yud / Vov Sheva, Kuf Pasach, Yud with a dot Kometz, Mem sofis | siddur line |
 | מִשְׁכְּנֹתֶיךָ · יִשְׂרָאֵל | mish-k'no-se-chaw yis-raw-ayl (your homes, Yisrael) | Mem Chirik, Shin Sheva, Kaf Sheva, Nun Cholam, Sov Segol, Yud, Chaf sofis Kometz / Yud Chirik, Sin Sheva, Reish Kometz, Alef Tzeirei, Lamed | siddur line |
 | תּוֹרָה · צִוָּה · לָנוּ · מֹשֶׁה | to-raw tziv-vaw law-noo mo-sheh (Moshe commanded us the Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei / Tzadik Chirik, Vov Kometz, Hei / Lamed Kometz, Nun, Shuruk (Vov with a dot inside) / Mem Cholam, Shin Segol, Hei | siddur line |
+
+## The bank (warm-ups and repair lessons)
+
+Extra items for skills that the lessons read fewer than 4 times. Each uses only what was taught by that skill's lesson.
+
+| Skill | He sees | Sounds | Spelled | Kind |
+|---|---|---|---|---|
+| B:אַ | אַב | av | Alef Pasach, Veis | made-up |
+| B:אַ | אַג | ag | Alef Pasach, Gimmel | made-up |
+| B:בַּ | בַּב | bav | Beis Pasach, Veis | made-up |
+| B:בַּ | בַּג | bag | Beis Pasach, Gimmel | made-up |
+| B:בַּ | בַּד | bad | Beis Pasach, Daled | made-up |
+| B:בַ | אָבַב | aw-vav | Alef Kometz, Veis Pasach, Veis | made-up |
+| B:בַ | אָבַג | aw-vag | Alef Kometz, Veis Pasach, Gimmel | made-up |
+| B:בַ | אָבַד | aw-vad | Alef Kometz, Veis Pasach, Daled | made-up |
+| B:בַ | אָבַז | aw-vaz | Alef Kometz, Veis Pasach, Zayin | made-up |
+| B:בַ | אָבַח | aw-vach | Alef Kometz, Veis Pasach, Ches | made-up |
+| B:דַ | דַּב | dav | Daled with a dot Pasach, Veis | made-up |
+| B:דַ | דַּג | dag | Daled with a dot Pasach, Gimmel | made-up |
+| B:הַ | הַב | hav | Hei Pasach, Veis | made-up |
+| B:הַ | הַג | hag | Hei Pasach, Gimmel | made-up |
+| B:הַ | הַד | had | Hei Pasach, Daled | made-up |
+| B:וַ | וַב | vav | Vov Pasach, Veis | made-up |
+| B:וַ | וַג | vag | Vov Pasach, Gimmel | made-up |
+| B:וַ | וַד | vad | Vov Pasach, Daled | made-up |
+| B:וַ | וַז | vaz | Vov Pasach, Zayin | made-up |
+| B:זַ | זַג | zag | Zayin Pasach, Gimmel | made-up |
+| B:זַ | זַד | zad | Zayin Pasach, Daled | made-up |
+| B:זַ | זַז | zaz | Zayin Pasach, Zayin | made-up |
+| B:זַ | זַח | zach | Zayin Pasach, Ches | made-up |
+| B:חַ | חַב | chav | Ches Pasach, Veis | made-up |
+| B:חַ | חַד | chad | Ches Pasach, Daled | made-up |
+| B:טַ | טַב | tav | Tes Pasach, Veis | made-up |
+| B:טַ | טַג | tag | Tes Pasach, Gimmel | made-up |
+| B:טַ | טַד | tad | Tes Pasach, Daled | made-up |
+| B:יַ | יַב | yav | Yud Pasach, Veis | made-up |
+| B:יַ | יַג | yag | Yud Pasach, Gimmel | made-up |
+| B:יַ | יַד | yad | Yud Pasach, Daled | made-up |
+| B:יַ | יַז | yaz | Yud Pasach, Zayin | made-up |
+| B:כַּ | כַּב | kav | Kaf Pasach, Veis | made-up |
+| B:כַּ | כַּג | kag | Kaf Pasach, Gimmel | made-up |
+| B:כַּ | כַּד | kad | Kaf Pasach, Daled | made-up |
+| B:כַ | אָכַב | aw-chav | Alef Kometz, Chaf Pasach, Veis | made-up |
+| B:כַ | אָכַג | aw-chag | Alef Kometz, Chaf Pasach, Gimmel | made-up |
+| B:כַ | אָכַד | aw-chad | Alef Kometz, Chaf Pasach, Daled | made-up |
+| B:כַ | אָכַז | aw-chaz | Alef Kometz, Chaf Pasach, Zayin | made-up |
+| B:לַ | לַב | lav | Lamed Pasach, Veis | made-up |
+| B:לַ | לַג | lag | Lamed Pasach, Gimmel | made-up |
+| B:לַ | לַד | lad | Lamed Pasach, Daled | made-up |
+| B:לַ | לַז | laz | Lamed Pasach, Zayin | made-up |
+| B:מַ | מַב | mav | Mem Pasach, Veis | made-up |
+| B:מַ | מַג | mag | Mem Pasach, Gimmel | made-up |
+| B:מַ | מַד | mad | Mem Pasach, Daled | made-up |
+| B:נַ | נַב | nav | Nun Pasach, Veis | made-up |
+| B:נַ | נַג | nag | Nun Pasach, Gimmel | made-up |
+| B:סַ | סַב | sav | Samech Pasach, Veis | made-up |
+| B:סַ | סַג | sag | Samech Pasach, Gimmel | made-up |
+| B:פַּ | פַּב | pav | Pei Pasach, Veis | made-up |
+| B:פַּ | פַּג | pag | Pei Pasach, Gimmel | made-up |
+| B:פַּ | פַּד | pad | Pei Pasach, Daled | made-up |
+| B:פַ | אָפַב | aw-fav | Alef Kometz, Fei Pasach, Veis | made-up |
+| B:פַ | אָפַד | aw-fad | Alef Kometz, Fei Pasach, Daled | made-up |
+| B:פַ | אָפַז | aw-faz | Alef Kometz, Fei Pasach, Zayin | made-up |
+| B:פַ | אָפַח | aw-fach | Alef Kometz, Fei Pasach, Ches | made-up |
+| B:פַ | אָפַל | aw-fal | Alef Kometz, Fei Pasach, Lamed | made-up |
+| B:צַ | צַב | tzav | Tzadik Pasach, Veis | made-up |
+| B:צַ | צַג | tzag | Tzadik Pasach, Gimmel | made-up |
+| B:קַ | קַב | kav | Kuf Pasach, Veis | made-up |
+| B:קַ | קַג | kag | Kuf Pasach, Gimmel | made-up |
+| B:רַ | רַב | rav | Reish Pasach, Veis | made-up |
+| B:רַ | רַג | rag | Reish Pasach, Gimmel | made-up |
+| B:רַ | רַד | rad | Reish Pasach, Daled | made-up |
+| B:רַ | רַז | raz | Reish Pasach, Zayin | made-up |
+| B:שַׁ | שַׁב | shav | Shin Pasach, Veis | made-up |
+| B:שַׁ | שַׁז | shaz | Shin Pasach, Zayin | made-up |
+| B:שַׂ | שַׂב | sav | Sin Pasach, Veis | made-up |
+| B:שַׂ | שַׂג | sag | Sin Pasach, Gimmel | made-up |
+| B:שַׂ | שַׂז | saz | Sin Pasach, Zayin | made-up |
+| B:תַּ | תַּב | tav | Tov Pasach, Veis | made-up |
+| B:תַּ | תַּג | tag | Tov Pasach, Gimmel | made-up |
+| B:תַּ | תַּד | tad | Tov Pasach, Daled | made-up |
+| B:תַּ | תַּז | taz | Tov Pasach, Zayin | made-up |
+| B:תַ | אָתַב | aw-sav | Alef Kometz, Sov Pasach, Veis | made-up |
+| B:תַ | אָתַג | aw-sag | Alef Kometz, Sov Pasach, Gimmel | made-up |
+| B:תַ | אָתַד | aw-sad | Alef Kometz, Sov Pasach, Daled | made-up |
+| B:תַ | אָתַז | aw-saz | Alef Kometz, Sov Pasach, Zayin | made-up |
+| B:אִ | אִב | iv | Alef Chirik, Veis | made-up |
+| B:אִ | אִג | ig | Alef Chirik, Gimmel | made-up |
+| B:בִּ | בִּב | biv | Beis Chirik, Veis | made-up |
+| B:בִּ | בִּג | big | Beis Chirik, Gimmel | made-up |
+| B:בִּ | בִּד | bid | Beis Chirik, Daled | made-up |
+| B:בִּ | בִּז | biz | Beis Chirik, Zayin | made-up |
+| B:בִ | אִבִ | ee-vee | Alef Chirik, Veis Chirik | made-up |
+| B:בִ | אִבִב | ee-viv | Alef Chirik, Veis Chirik, Veis | made-up |
+| B:בִ | אִבִג | ee-vig | Alef Chirik, Veis Chirik, Gimmel | made-up |
+| B:בִ | אִבִד | ee-vid | Alef Chirik, Veis Chirik, Daled | made-up |
+| B:בִ | אִבִז | ee-viz | Alef Chirik, Veis Chirik, Zayin | made-up |
+| B:גִ | אִגִ | ee-gee | Alef Chirik, Gimmel Chirik | made-up |
+| B:גִ | גִּב | giv | Gimmel with a dot Chirik, Veis | made-up |
+| B:גִ | גִּז | giz | Gimmel with a dot Chirik, Zayin | made-up |
+| B:גִ | גִּח | gich | Gimmel with a dot Chirik, Ches | made-up |
+| B:דִ | אִדִ | ee-dee | Alef Chirik, Daled Chirik | made-up |
+| B:דִ | דִּב | div | Daled with a dot Chirik, Veis | made-up |
+| B:דִ | דִּג | dig | Daled with a dot Chirik, Gimmel | made-up |
+| B:דִ | דִּז | diz | Daled with a dot Chirik, Zayin | made-up |
+| B:הִ | אִהִ | ee-hee | Alef Chirik, Hei Chirik | made-up |
+| B:הִ | הִב | hiv | Hei Chirik, Veis | made-up |
+| B:הִ | הִג | hig | Hei Chirik, Gimmel | made-up |
+| B:וִ | אִוִ | ee-vee | Alef Chirik, Vov Chirik | made-up |
+| B:וִ | וִב | viv | Vov Chirik, Veis | made-up |
+| B:וִ | וִג | vig | Vov Chirik, Gimmel | made-up |
+| B:זִ | אִזִ | ee-zee | Alef Chirik, Zayin Chirik | made-up |
+| B:זִ | זִג | zig | Zayin Chirik, Gimmel | made-up |
+| B:חִ | אִחִ | ee-chee | Alef Chirik, Ches Chirik | made-up |
+| B:חִ | חִב | chiv | Ches Chirik, Veis | made-up |
+| B:חִ | חִג | chig | Ches Chirik, Gimmel | made-up |
+| B:חִ | חִד | chid | Ches Chirik, Daled | made-up |
+| B:טִ | אִטִ | ee-tee | Alef Chirik, Tes Chirik | made-up |
+| B:טִ | טִב | tiv | Tes Chirik, Veis | made-up |
+| B:טִ | טִג | tig | Tes Chirik, Gimmel | made-up |
+| B:טִ | טִד | tid | Tes Chirik, Daled | made-up |
+| B:כִּ | כִּב | kiv | Kaf Chirik, Veis | made-up |
+| B:כִּ | כִּג | kig | Kaf Chirik, Gimmel | made-up |
+| B:כִּ | כִּד | kid | Kaf Chirik, Daled | made-up |
+| B:כִּ | כִּז | kiz | Kaf Chirik, Zayin | made-up |
+| B:כִ | אִכִ | ee-chee | Alef Chirik, Chaf Chirik | made-up |
+| B:כִ | אִכִב | ee-chiv | Alef Chirik, Chaf Chirik, Veis | made-up |
+| B:כִ | אִכִג | ee-chig | Alef Chirik, Chaf Chirik, Gimmel | made-up |
+| B:כִ | אִכִד | ee-chid | Alef Chirik, Chaf Chirik, Daled | made-up |
+| B:לִ | בִּלִ | bee-lee | Beis Chirik, Lamed Chirik | made-up |
+| B:לִ | לִב | liv | Lamed Chirik, Veis | made-up |
+| B:לִ | לִג | lig | Lamed Chirik, Gimmel | made-up |
+| B:מִ | אִמִ | ee-mee | Alef Chirik, Mem Chirik | made-up |
+| B:מִ | מִב | miv | Mem Chirik, Veis | made-up |
+| B:נִ | אִנִ | ee-nee | Alef Chirik, Nun Chirik | made-up |
+| B:נִ | נִב | niv | Nun Chirik, Veis | made-up |
+| B:נִ | נִז | niz | Nun Chirik, Zayin | made-up |
+| B:סִ | אִסִ | ee-see | Alef Chirik, Samech Chirik | made-up |
+| B:סִ | סִב | siv | Samech Chirik, Veis | made-up |
+| B:סִ | סִג | sig | Samech Chirik, Gimmel | made-up |
+| B:סִ | סִד | sid | Samech Chirik, Daled | made-up |
+| B:עִ | עִב | iv | Ayin Chirik, Veis | made-up |
+| B:עִ | עִג | ig | Ayin Chirik, Gimmel | made-up |
+| B:עִ | עִד | id | Ayin Chirik, Daled | made-up |
+| B:פִּ | פִּב | piv | Pei Chirik, Veis | made-up |
+| B:פִּ | פִּג | pig | Pei Chirik, Gimmel | made-up |
+| B:פִּ | פִּד | pid | Pei Chirik, Daled | made-up |
+| B:פִּ | פִּז | piz | Pei Chirik, Zayin | made-up |
+| B:פִ | אִפִ | ee-fee | Alef Chirik, Fei Chirik | made-up |
+| B:פִ | אִפִב | ee-fiv | Alef Chirik, Fei Chirik, Veis | made-up |
+| B:פִ | אִפִג | ee-fig | Alef Chirik, Fei Chirik, Gimmel | made-up |
+| B:פִ | אִפִד | ee-fid | Alef Chirik, Fei Chirik, Daled | made-up |
+| B:פִ | אִפִז | ee-fiz | Alef Chirik, Fei Chirik, Zayin | made-up |
+| B:צִ | אִצִ | ee-tzee | Alef Chirik, Tzadik Chirik | made-up |
+| B:צִ | צִב | tziv | Tzadik Chirik, Veis | made-up |
+| B:צִ | צִג | tzig | Tzadik Chirik, Gimmel | made-up |
+| B:קִ | אִקִ | ee-kee | Alef Chirik, Kuf Chirik | made-up |
+| B:קִ | קִב | kiv | Kuf Chirik, Veis | made-up |
+| B:קִ | קִג | kig | Kuf Chirik, Gimmel | made-up |
+| B:רִ | אִרִ | ee-ree | Alef Chirik, Reish Chirik | made-up |
+| B:רִ | רִב | riv | Reish Chirik, Veis | made-up |
+| B:שִׁ | אִשִׁ | ee-shee | Alef Chirik, Shin Chirik | made-up |
+| B:שִׁ | שִׁב | shiv | Shin Chirik, Veis | made-up |
+| B:שִׁ | שִׁג | shig | Shin Chirik, Gimmel | made-up |
+| B:שִׁ | שִׁז | shiz | Shin Chirik, Zayin | made-up |
+| B:שִׂ | אִשִׂ | ee-see | Alef Chirik, Sin Chirik | made-up |
+| B:שִׂ | שִׂב | siv | Sin Chirik, Veis | made-up |
+| B:שִׂ | שִׂג | sig | Sin Chirik, Gimmel | made-up |
+| B:שִׂ | שִׂז | siz | Sin Chirik, Zayin | made-up |
+| B:תִּ | תִּב | tiv | Tov Chirik, Veis | made-up |
+| B:תִּ | תִּג | tig | Tov Chirik, Gimmel | made-up |
+| B:תִּ | תִּד | tid | Tov Chirik, Daled | made-up |
+| B:תִּ | תִּז | tiz | Tov Chirik, Zayin | made-up |
+| B:תִ | אִתִ | ee-see | Alef Chirik, Sov Chirik | made-up |
+| B:תִ | אִתִב | ee-siv | Alef Chirik, Sov Chirik, Veis | made-up |
+| B:תִ | אִתִג | ee-sig | Alef Chirik, Sov Chirik, Gimmel | made-up |
+| B:תִ | אִתִד | ee-sid | Alef Chirik, Sov Chirik, Daled | made-up |
+| B:תִ | אִתִז | ee-siz | Alef Chirik, Sov Chirik, Zayin | made-up |
+| B:אֶ | אֶב | ev | Alef Segol, Veis | made-up |
+| B:אֶ | אֶג | eg | Alef Segol, Gimmel | made-up |
+| B:בֶּ | בֶּב | bev | Beis Segol, Veis | made-up |
+| B:בֶּ | בֶּג | beg | Beis Segol, Gimmel | made-up |
+| B:בֶּ | בֶּד | bed | Beis Segol, Daled | made-up |
+| B:בֶ | אִבֶב | ee-vev | Alef Chirik, Veis Segol, Veis | made-up |
+| B:בֶ | אִבֶג | ee-veg | Alef Chirik, Veis Segol, Gimmel | made-up |
+| B:בֶ | אִבֶד | ee-ved | Alef Chirik, Veis Segol, Daled | made-up |
+| B:בֶ | אִבֶז | ee-vez | Alef Chirik, Veis Segol, Zayin | made-up |
+| B:בֶ | אִבֶח | ee-vech | Alef Chirik, Veis Segol, Ches | made-up |
+| B:דֶ | דֶּב | dev | Daled with a dot Segol, Veis | made-up |
+| B:דֶ | דֶּג | deg | Daled with a dot Segol, Gimmel | made-up |
+| B:הֶ | הֶב | hev | Hei Segol, Veis | made-up |
+| B:הֶ | הֶג | heg | Hei Segol, Gimmel | made-up |
+| B:הֶ | הֶד | hed | Hei Segol, Daled | made-up |
+| B:הֶ | הֶז | hez | Hei Segol, Zayin | made-up |
+| B:וֶ | וֶב | vev | Vov Segol, Veis | made-up |
+| B:וֶ | וֶג | veg | Vov Segol, Gimmel | made-up |
+| B:וֶ | וֶד | ved | Vov Segol, Daled | made-up |
+| B:וֶ | וֶז | vez | Vov Segol, Zayin | made-up |
+| B:זֶ | זֶג | zeg | Zayin Segol, Gimmel | made-up |
+| B:זֶ | זֶד | zed | Zayin Segol, Daled | made-up |
+| B:זֶ | זֶז | zez | Zayin Segol, Zayin | made-up |
+| B:חֶ | חֶב | chev | Ches Segol, Veis | made-up |
+| B:חֶ | חֶג | cheg | Ches Segol, Gimmel | made-up |
+| B:טֶ | טֶב | tev | Tes Segol, Veis | made-up |
+| B:טֶ | טֶג | teg | Tes Segol, Gimmel | made-up |
+| B:טֶ | טֶד | ted | Tes Segol, Daled | made-up |
+| B:טֶ | טֶז | tez | Tes Segol, Zayin | made-up |
+| B:יֶ | יֶב | yev | Yud Segol, Veis | made-up |
+| B:יֶ | יֶג | yeg | Yud Segol, Gimmel | made-up |
+| B:יֶ | יֶד | yed | Yud Segol, Daled | made-up |
+| B:כֶּ | כֶּב | kev | Kaf Segol, Veis | made-up |
+| B:כֶּ | כֶּג | keg | Kaf Segol, Gimmel | made-up |
+| B:כֶּ | כֶּד | ked | Kaf Segol, Daled | made-up |
+| B:כֶ | אִכֶב | ee-chev | Alef Chirik, Chaf Segol, Veis | made-up |
+| B:כֶ | אִכֶג | ee-cheg | Alef Chirik, Chaf Segol, Gimmel | made-up |
+| B:כֶ | אִכֶד | ee-ched | Alef Chirik, Chaf Segol, Daled | made-up |
+| B:מֶ | מֶב | mev | Mem Segol, Veis | made-up |
+| B:מֶ | מֶג | meg | Mem Segol, Gimmel | made-up |
+| B:נֶ | נֶב | nev | Nun Segol, Veis | made-up |
+| B:נֶ | נֶז | nez | Nun Segol, Zayin | made-up |
+| B:נֶ | נֶח | nech | Nun Segol, Ches | made-up |
+| B:סֶ | סֶב | sev | Samech Segol, Veis | made-up |
+| B:סֶ | סֶג | seg | Samech Segol, Gimmel | made-up |
+| B:סֶ | סֶד | sed | Samech Segol, Daled | made-up |
+| B:עֶ | עֶב | ev | Ayin Segol, Veis | made-up |
+| B:עֶ | עֶג | eg | Ayin Segol, Gimmel | made-up |
+| B:עֶ | עֶד | ed | Ayin Segol, Daled | made-up |
+| B:פֶּ | פֶּב | pev | Pei Segol, Veis | made-up |
+| B:פֶּ | פֶּג | peg | Pei Segol, Gimmel | made-up |
+| B:פֶ | אִפֶב | ee-fev | Alef Chirik, Fei Segol, Veis | made-up |
+| B:פֶ | אִפֶד | ee-fed | Alef Chirik, Fei Segol, Daled | made-up |
+| B:פֶ | אִפֶז | ee-fez | Alef Chirik, Fei Segol, Zayin | made-up |
+| B:פֶ | אִפֶח | ee-fech | Alef Chirik, Fei Segol, Ches | made-up |
+| B:פֶ | אִפֶט | ee-fet | Alef Chirik, Fei Segol, Tes | made-up |
+| B:צֶ | צֶב | tzev | Tzadik Segol, Veis | made-up |
+| B:צֶ | צֶג | tzeg | Tzadik Segol, Gimmel | made-up |
+| B:צֶ | צֶד | tzed | Tzadik Segol, Daled | made-up |
+| B:צֶ | צֶז | tzez | Tzadik Segol, Zayin | made-up |
+| B:קֶ | קֶב | kev | Kuf Segol, Veis | made-up |
+| B:קֶ | קֶג | keg | Kuf Segol, Gimmel | made-up |
+| B:קֶ | קֶד | ked | Kuf Segol, Daled | made-up |
+| B:קֶ | קֶז | kez | Kuf Segol, Zayin | made-up |
+| B:שֶׁ | שֶׁב | shev | Shin Segol, Veis | made-up |
+| B:שֶׁ | שֶׁג | sheg | Shin Segol, Gimmel | made-up |
+| B:שֶׁ | שֶׁז | shez | Shin Segol, Zayin | made-up |
+| B:שֶׂ | שֶׂב | sev | Sin Segol, Veis | made-up |
+| B:שֶׂ | שֶׂג | seg | Sin Segol, Gimmel | made-up |
+| B:שֶׂ | שֶׂז | sez | Sin Segol, Zayin | made-up |
+| B:תֶּ | תֶּב | tev | Tov Segol, Veis | made-up |
+| B:תֶּ | תֶּג | teg | Tov Segol, Gimmel | made-up |
+| B:תֶּ | תֶּד | ted | Tov Segol, Daled | made-up |
+| B:תֶ | אִתֶב | ee-sev | Alef Chirik, Sov Segol, Veis | made-up |
+| B:תֶ | אִתֶג | ee-seg | Alef Chirik, Sov Segol, Gimmel | made-up |
+| B:תֶ | אִתֶד | ee-sed | Alef Chirik, Sov Segol, Daled | made-up |
+| B:תֶ | אִתֶז | ee-sez | Alef Chirik, Sov Segol, Zayin | made-up |
+| B:תֶ | אִתֶח | ee-sech | Alef Chirik, Sov Segol, Ches | made-up |
+| B:אֵ | אֵב | ayv | Alef Tzeirei, Veis | made-up |
+| B:אֵ | אֵג | ayg | Alef Tzeirei, Gimmel | made-up |
+| B:בֵּ | בֵּב | bayv | Beis Tzeirei, Veis | made-up |
+| B:בֵּ | בֵּג | bayg | Beis Tzeirei, Gimmel | made-up |
+| B:בֵ | אִבֵ | ee-vay | Alef Chirik, Veis Tzeirei | made-up |
+| B:בֵ | אִבֵב | ee-vayv | Alef Chirik, Veis Tzeirei, Veis | made-up |
+| B:בֵ | אִבֵג | ee-vayg | Alef Chirik, Veis Tzeirei, Gimmel | made-up |
+| B:בֵ | אִבֵד | ee-vayd | Alef Chirik, Veis Tzeirei, Daled | made-up |
+| B:בֵ | אִבֵז | ee-vayz | Alef Chirik, Veis Tzeirei, Zayin | made-up |
+| B:גֵ | גֵּב | gayv | Gimmel with a dot Tzeirei, Veis | made-up |
+| B:גֵ | גֵּג | gayg | Gimmel with a dot Tzeirei, Gimmel | made-up |
+| B:גֵ | גֵּח | gaych | Gimmel with a dot Tzeirei, Ches | made-up |
+| B:דֵ | אִדֵ | ee-day | Alef Chirik, Daled Tzeirei | made-up |
+| B:דֵ | דֵּב | dayv | Daled with a dot Tzeirei, Veis | made-up |
+| B:דֵ | דֵּג | dayg | Daled with a dot Tzeirei, Gimmel | made-up |
+| B:דֵ | דֵּז | dayz | Daled with a dot Tzeirei, Zayin | made-up |
+| B:הֵ | אִהֵ | ee-hay | Alef Chirik, Hei Tzeirei | made-up |
+| B:הֵ | הֵב | hayv | Hei Tzeirei, Veis | made-up |
+| B:הֵ | הֵג | hayg | Hei Tzeirei, Gimmel | made-up |
+| B:הֵ | הֵד | hayd | Hei Tzeirei, Daled | made-up |
+| B:וֵ | אִוֵ | ee-vay | Alef Chirik, Vov Tzeirei | made-up |
+| B:וֵ | וֵב | vayv | Vov Tzeirei, Veis | made-up |
+| B:וֵ | וֵג | vayg | Vov Tzeirei, Gimmel | made-up |
+| B:וֵ | וֵד | vayd | Vov Tzeirei, Daled | made-up |
+| B:זֵ | אִזֵ | ee-zay | Alef Chirik, Zayin Tzeirei | made-up |
+| B:זֵ | זֵג | zayg | Zayin Tzeirei, Gimmel | made-up |
+| B:זֵ | זֵד | zayd | Zayin Tzeirei, Daled | made-up |
+| B:חֵ | אִחֵ | ee-chay | Alef Chirik, Ches Tzeirei | made-up |
+| B:חֵ | חֵב | chayv | Ches Tzeirei, Veis | made-up |
+| B:חֵ | חֵג | chayg | Ches Tzeirei, Gimmel | made-up |
+| B:טֵ | אִטֵ | ee-tay | Alef Chirik, Tes Tzeirei | made-up |
+| B:טֵ | טֵב | tayv | Tes Tzeirei, Veis | made-up |
+| B:טֵ | טֵג | tayg | Tes Tzeirei, Gimmel | made-up |
+| B:יֵ | אִיֵ | ee-yay | Alef Chirik, Yud Tzeirei | made-up |
+| B:יֵ | יֵב | yayv | Yud Tzeirei, Veis | made-up |
+| B:יֵ | יֵג | yayg | Yud Tzeirei, Gimmel | made-up |
+| B:כֵּ | כֵּב | kayv | Kaf Tzeirei, Veis | made-up |
+| B:כֵּ | כֵּג | kayg | Kaf Tzeirei, Gimmel | made-up |
+| B:כֵּ | כֵּד | kayd | Kaf Tzeirei, Daled | made-up |
+| B:כֵּ | כֵּז | kayz | Kaf Tzeirei, Zayin | made-up |
+| B:כֵ | אִכֵ | ee-chay | Alef Chirik, Chaf Tzeirei | made-up |
+| B:כֵ | אִכֵב | ee-chayv | Alef Chirik, Chaf Tzeirei, Veis | made-up |
+| B:כֵ | אִכֵג | ee-chayg | Alef Chirik, Chaf Tzeirei, Gimmel | made-up |
+| B:לֵ | בִּלֵ | bee-lay | Beis Chirik, Lamed Tzeirei | made-up |
+| B:לֵ | לֵב | layv | Lamed Tzeirei, Veis | made-up |
+| B:לֵ | לֵג | layg | Lamed Tzeirei, Gimmel | made-up |
+| B:מֵ | אִמֵ | ee-may | Alef Chirik, Mem Tzeirei | made-up |
+| B:מֵ | מֵב | mayv | Mem Tzeirei, Veis | made-up |
+| B:נֵ | אִנֵ | ee-nay | Alef Chirik, Nun Tzeirei | made-up |
+| B:נֵ | נֵב | nayv | Nun Tzeirei, Veis | made-up |
+| B:נֵ | נֵג | nayg | Nun Tzeirei, Gimmel | made-up |
+| B:נֵ | נֵז | nayz | Nun Tzeirei, Zayin | made-up |
+| B:סֵ | אִסֵ | ee-say | Alef Chirik, Samech Tzeirei | made-up |
+| B:סֵ | סֵב | sayv | Samech Tzeirei, Veis | made-up |
+| B:פֵּ | פֵּב | payv | Pei Tzeirei, Veis | made-up |
+| B:פֵּ | פֵּג | payg | Pei Tzeirei, Gimmel | made-up |
+| B:פֵּ | פֵּד | payd | Pei Tzeirei, Daled | made-up |
+| B:פֵּ | פֵּז | payz | Pei Tzeirei, Zayin | made-up |
+| B:פֵ | אִפֵ | ee-fay | Alef Chirik, Fei Tzeirei | made-up |
+| B:פֵ | אִפֵב | ee-fayv | Alef Chirik, Fei Tzeirei, Veis | made-up |
+| B:פֵ | אִפֵג | ee-fayg | Alef Chirik, Fei Tzeirei, Gimmel | made-up |
+| B:פֵ | אִפֵד | ee-fayd | Alef Chirik, Fei Tzeirei, Daled | made-up |
+| B:פֵ | אִפֵז | ee-fayz | Alef Chirik, Fei Tzeirei, Zayin | made-up |
+| B:צֵ | אִצֵ | ee-tzay | Alef Chirik, Tzadik Tzeirei | made-up |
+| B:צֵ | צֵב | tzayv | Tzadik Tzeirei, Veis | made-up |
+| B:צֵ | צֵג | tzayg | Tzadik Tzeirei, Gimmel | made-up |
+| B:צֵ | צֵד | tzayd | Tzadik Tzeirei, Daled | made-up |
+| B:קֵ | אִקֵ | ee-kay | Alef Chirik, Kuf Tzeirei | made-up |
+| B:קֵ | קֵב | kayv | Kuf Tzeirei, Veis | made-up |
+| B:קֵ | קֵג | kayg | Kuf Tzeirei, Gimmel | made-up |
+| B:רֵ | אִרֵ | ee-ray | Alef Chirik, Reish Tzeirei | made-up |
+| B:רֵ | רֵב | rayv | Reish Tzeirei, Veis | made-up |
+| B:רֵ | רֵג | rayg | Reish Tzeirei, Gimmel | made-up |
+| B:רֵ | רֵד | rayd | Reish Tzeirei, Daled | made-up |
+| B:שֵׂ | אִשֵׂ | ee-say | Alef Chirik, Sin Tzeirei | made-up |
+| B:שֵׂ | שֵׂב | sayv | Sin Tzeirei, Veis | made-up |
+| B:שֵׂ | שֵׂג | sayg | Sin Tzeirei, Gimmel | made-up |
+| B:שֵׂ | שֵׂז | sayz | Sin Tzeirei, Zayin | made-up |
+| B:תֵּ | תֵּב | tayv | Tov Tzeirei, Veis | made-up |
+| B:תֵּ | תֵּג | tayg | Tov Tzeirei, Gimmel | made-up |
+| B:תֵּ | תֵּד | tayd | Tov Tzeirei, Daled | made-up |
+| B:תֵ | אִתֵ | ee-say | Alef Chirik, Sov Tzeirei | made-up |
+| B:תֵ | אִתֵב | ee-sayv | Alef Chirik, Sov Tzeirei, Veis | made-up |
+| B:תֵ | אִתֵג | ee-sayg | Alef Chirik, Sov Tzeirei, Gimmel | made-up |
+| B:תֵ | אִתֵד | ee-sayd | Alef Chirik, Sov Tzeirei, Daled | made-up |
+| B:תֵ | אִתֵז | ee-sayz | Alef Chirik, Sov Tzeirei, Zayin | made-up |
+| B:בֹּ | בֹּב | bov | Beis Cholam, Veis | made-up |
+| B:בֹּ | בֹּג | bog | Beis Cholam, Gimmel | made-up |
+| B:בֹּ | בֹּד | bod | Beis Cholam, Daled | made-up |
+| B:בֹ | אִבֹ | ee-vo | Alef Chirik, Veis Cholam | made-up |
+| B:בֹ | אִבֹב | ee-vov | Alef Chirik, Veis Cholam, Veis | made-up |
+| B:בֹ | אִבֹג | ee-vog | Alef Chirik, Veis Cholam, Gimmel | made-up |
+| B:בֹ | אִבֹד | ee-vod | Alef Chirik, Veis Cholam, Daled | made-up |
+| B:בֹ | אִבֹז | ee-voz | Alef Chirik, Veis Cholam, Zayin | made-up |
+| B:גֹ | אִגֹ | ee-go | Alef Chirik, Gimmel Cholam | made-up |
+| B:גֹ | גֹּב | gov | Gimmel with a dot Cholam, Veis | made-up |
+| B:גֹ | גֹּז | goz | Gimmel with a dot Cholam, Zayin | made-up |
+| B:גֹ | גֹּח | goch | Gimmel with a dot Cholam, Ches | made-up |
+| B:דֹ | אִדֹ | ee-do | Alef Chirik, Daled Cholam | made-up |
+| B:דֹ | דֹּב | dov | Daled with a dot Cholam, Veis | made-up |
+| B:דֹ | דֹּג | dog | Daled with a dot Cholam, Gimmel | made-up |
+| B:הֹ | אִהֹ | ee-ho | Alef Chirik, Hei Cholam | made-up |
+| B:הֹ | הֹב | hov | Hei Cholam, Veis | made-up |
+| B:הֹ | הֹג | hog | Hei Cholam, Gimmel | made-up |
+| B:הֹ | הֹד | hod | Hei Cholam, Daled | made-up |
+| B:זֹ | אִזֹ | ee-zo | Alef Chirik, Zayin Cholam | made-up |
+| B:זֹ | זֹג | zog | Zayin Cholam, Gimmel | made-up |
+| B:זֹ | זֹד | zod | Zayin Cholam, Daled | made-up |
+| B:זֹ | זֹח | zoch | Zayin Cholam, Ches | made-up |
+| B:חֹ | אִחֹ | ee-cho | Alef Chirik, Ches Cholam | made-up |
+| B:חֹ | חֹב | chov | Ches Cholam, Veis | made-up |
+| B:חֹ | חֹג | chog | Ches Cholam, Gimmel | made-up |
+| B:טֹ | אִטֹ | ee-to | Alef Chirik, Tes Cholam | made-up |
+| B:טֹ | טֹב | tov | Tes Cholam, Veis | made-up |
+| B:טֹ | טֹג | tog | Tes Cholam, Gimmel | made-up |
+| B:טֹ | טֹד | tod | Tes Cholam, Daled | made-up |
+| B:יֹ | אִיֹ | ee-yo | Alef Chirik, Yud Cholam | made-up |
+| B:יֹ | יֹב | yov | Yud Cholam, Veis | made-up |
+| B:יֹ | יֹג | yog | Yud Cholam, Gimmel | made-up |
+| B:יֹ | יֹד | yod | Yud Cholam, Daled | made-up |
+| B:כֹּ | כֹּב | kov | Kaf Cholam, Veis | made-up |
+| B:כֹּ | כֹּג | kog | Kaf Cholam, Gimmel | made-up |
+| B:כֹּ | כֹּד | kod | Kaf Cholam, Daled | made-up |
+| B:כֹ | אִכֹ | ee-cho | Alef Chirik, Chaf Cholam | made-up |
+| B:כֹ | אִכֹב | ee-chov | Alef Chirik, Chaf Cholam, Veis | made-up |
+| B:כֹ | אִכֹג | ee-chog | Alef Chirik, Chaf Cholam, Gimmel | made-up |
+| B:כֹ | אִכֹד | ee-chod | Alef Chirik, Chaf Cholam, Daled | made-up |
+| B:כֹ | אִכֹז | ee-choz | Alef Chirik, Chaf Cholam, Zayin | made-up |
+| B:לֹ | בִּלֹ | bee-lo | Beis Chirik, Lamed Cholam | made-up |
+| B:לֹ | לֹב | lov | Lamed Cholam, Veis | made-up |
+| B:לֹ | לֹג | log | Lamed Cholam, Gimmel | made-up |
+| B:מֹ | אִמֹ | ee-mo | Alef Chirik, Mem Cholam | made-up |
+| B:מֹ | מֹב | mov | Mem Cholam, Veis | made-up |
+| B:נֹ | אִנֹ | ee-no | Alef Chirik, Nun Cholam | made-up |
+| B:נֹ | נֹב | nov | Nun Cholam, Veis | made-up |
+| B:נֹ | נֹג | nog | Nun Cholam, Gimmel | made-up |
+| B:נֹ | נֹז | noz | Nun Cholam, Zayin | made-up |
+| B:סֹ | אִסֹ | ee-so | Alef Chirik, Samech Cholam | made-up |
+| B:סֹ | סֹב | sov | Samech Cholam, Veis | made-up |
+| B:סֹ | סֹג | sog | Samech Cholam, Gimmel | made-up |
+| B:עֹ | עֹב | ov | Ayin Cholam, Veis | made-up |
+| B:עֹ | עֹג | og | Ayin Cholam, Gimmel | made-up |
+| B:עֹ | עֹד | od | Ayin Cholam, Daled | made-up |
+| B:עֹ | עֹז | oz | Ayin Cholam, Zayin | made-up |
+| B:פֹּ | פֹּב | pov | Pei Cholam, Veis | made-up |
+| B:פֹּ | פֹּג | pog | Pei Cholam, Gimmel | made-up |
+| B:פֹּ | פֹּד | pod | Pei Cholam, Daled | made-up |
+| B:פֹּ | פֹּז | poz | Pei Cholam, Zayin | made-up |
+| B:פֹ | אִפֹ | ee-fo | Alef Chirik, Fei Cholam | made-up |
+| B:פֹ | אִפֹב | ee-fov | Alef Chirik, Fei Cholam, Veis | made-up |
+| B:פֹ | אִפֹג | ee-fog | Alef Chirik, Fei Cholam, Gimmel | made-up |
+| B:פֹ | אִפֹד | ee-fod | Alef Chirik, Fei Cholam, Daled | made-up |
+| B:פֹ | אִפֹז | ee-foz | Alef Chirik, Fei Cholam, Zayin | made-up |
+| B:צֹ | אִצֹ | ee-tzo | Alef Chirik, Tzadik Cholam | made-up |
+| B:צֹ | צֹב | tzov | Tzadik Cholam, Veis | made-up |
+| B:צֹ | צֹג | tzog | Tzadik Cholam, Gimmel | made-up |
+| B:קֹ | אִקֹ | ee-ko | Alef Chirik, Kuf Cholam | made-up |
+| B:קֹ | קֹב | kov | Kuf Cholam, Veis | made-up |
+| B:רֹ | אִרֹ | ee-ro | Alef Chirik, Reish Cholam | made-up |
+| B:רֹ | רֹב | rov | Reish Cholam, Veis | made-up |
+| B:רֹ | רֹג | rog | Reish Cholam, Gimmel | made-up |
+| B:שֹׁ | אִשֹׁ | ee-sho | Alef Chirik, Shin Cholam | made-up |
+| B:שֹׁ | שֹׁב | shov | Shin Cholam, Veis | made-up |
+| B:שֹׂ | אִשֹׂ | ee-so | Alef Chirik, Sin Cholam | made-up |
+| B:שֹׂ | שֹׂב | sov | Sin Cholam, Veis | made-up |
+| B:שֹׂ | שֹׂג | sog | Sin Cholam, Gimmel | made-up |
+| B:שֹׂ | שֹׂז | soz | Sin Cholam, Zayin | made-up |
+| B:תֹּ | תֹּב | tov | Tov Cholam, Veis | made-up |
+| B:תֹּ | תֹּג | tog | Tov Cholam, Gimmel | made-up |
+| B:תֹּ | תֹּד | tod | Tov Cholam, Daled | made-up |
+| B:תֹּ | תֹּז | toz | Tov Cholam, Zayin | made-up |
+| B:תֹ | אִתֹ | ee-so | Alef Chirik, Sov Cholam | made-up |
+| B:תֹ | אִתֹב | ee-sov | Alef Chirik, Sov Cholam, Veis | made-up |
+| B:תֹ | אִתֹג | ee-sog | Alef Chirik, Sov Cholam, Gimmel | made-up |
+| B:תֹ | אִתֹז | ee-soz | Alef Chirik, Sov Cholam, Zayin | made-up |
+| B:אוֹ | אוֹב | ov | Alef, Cholam (Vov with a dot on top), Veis | made-up |
+| B:אוֹ | אוֹג | og | Alef, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:אוֹ | אוֹד | od | Alef, Cholam (Vov with a dot on top), Daled | made-up |
+| B:בּוֹ | בּוֹב | bov | Beis, Cholam (Vov with a dot on top), Veis | made-up |
+| B:בּוֹ | בּוֹג | bog | Beis, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:בּוֹ | בּוֹד | bod | Beis, Cholam (Vov with a dot on top), Daled | made-up |
+| B:בוֹ | אִבוֹ | ee-vo | Alef Chirik, Veis, Cholam (Vov with a dot on top) | made-up |
+| B:בוֹ | אִבוֹב | ee-vov | Alef Chirik, Veis, Cholam (Vov with a dot on top), Veis | made-up |
+| B:בוֹ | אִבוֹג | ee-vog | Alef Chirik, Veis, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:בוֹ | אִבוֹד | ee-vod | Alef Chirik, Veis, Cholam (Vov with a dot on top), Daled | made-up |
+| B:גוֹ | אִגוֹ | ee-go | Alef Chirik, Gimmel, Cholam (Vov with a dot on top) | made-up |
+| B:גוֹ | גּוֹב | gov | Gimmel with a dot, Cholam (Vov with a dot on top), Veis | made-up |
+| B:גוֹ | גּוֹג | gog | Gimmel with a dot, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:גוֹ | גּוֹז | goz | Gimmel with a dot, Cholam (Vov with a dot on top), Zayin | made-up |
+| B:דוֹ | אִדוֹ | ee-do | Alef Chirik, Daled, Cholam (Vov with a dot on top) | made-up |
+| B:דוֹ | דּוֹב | dov | Daled with a dot, Cholam (Vov with a dot on top), Veis | made-up |
+| B:הוֹ | אִהוֹ | ee-ho | Alef Chirik, Hei, Cholam (Vov with a dot on top) | made-up |
+| B:הוֹ | הוֹב | hov | Hei, Cholam (Vov with a dot on top), Veis | made-up |
+| B:הוֹ | הוֹג | hog | Hei, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:הוֹ | הוֹד | hod | Hei, Cholam (Vov with a dot on top), Daled | made-up |
+| B:זוֹ | אִזוֹ | ee-zo | Alef Chirik, Zayin, Cholam (Vov with a dot on top) | made-up |
+| B:זוֹ | זוֹב | zov | Zayin, Cholam (Vov with a dot on top), Veis | made-up |
+| B:זוֹ | זוֹג | zog | Zayin, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:זוֹ | זוֹד | zod | Zayin, Cholam (Vov with a dot on top), Daled | made-up |
+| B:חוֹ | אִחוֹ | ee-cho | Alef Chirik, Ches, Cholam (Vov with a dot on top) | made-up |
+| B:חוֹ | חוֹב | chov | Ches, Cholam (Vov with a dot on top), Veis | made-up |
+| B:חוֹ | חוֹג | chog | Ches, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:חוֹ | חוֹד | chod | Ches, Cholam (Vov with a dot on top), Daled | made-up |
+| B:טוֹ | אִטוֹ | ee-to | Alef Chirik, Tes, Cholam (Vov with a dot on top) | made-up |
+| B:טוֹ | טוֹג | tog | Tes, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:כּוֹ | כּוֹב | kov | Kaf, Cholam (Vov with a dot on top), Veis | made-up |
+| B:כּוֹ | כּוֹג | kog | Kaf, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:כּוֹ | כּוֹד | kod | Kaf, Cholam (Vov with a dot on top), Daled | made-up |
+| B:כּוֹ | כּוֹז | koz | Kaf, Cholam (Vov with a dot on top), Zayin | made-up |
+| B:כוֹ | אִכוֹ | ee-cho | Alef Chirik, Chaf, Cholam (Vov with a dot on top) | made-up |
+| B:כוֹ | אִכוֹב | ee-chov | Alef Chirik, Chaf, Cholam (Vov with a dot on top), Veis | made-up |
+| B:כוֹ | אִכוֹג | ee-chog | Alef Chirik, Chaf, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:כוֹ | אִכוֹד | ee-chod | Alef Chirik, Chaf, Cholam (Vov with a dot on top), Daled | made-up |
+| B:כוֹ | אִכוֹז | ee-choz | Alef Chirik, Chaf, Cholam (Vov with a dot on top), Zayin | made-up |
+| B:לוֹ | אִלוֹ | ee-lo | Alef Chirik, Lamed, Cholam (Vov with a dot on top) | made-up |
+| B:לוֹ | לוֹב | lov | Lamed, Cholam (Vov with a dot on top), Veis | made-up |
+| B:לוֹ | לוֹג | log | Lamed, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:מוֹ | אִמוֹ | ee-mo | Alef Chirik, Mem, Cholam (Vov with a dot on top) | made-up |
+| B:מוֹ | מוֹב | mov | Mem, Cholam (Vov with a dot on top), Veis | made-up |
+| B:מוֹ | מוֹג | mog | Mem, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:מוֹ | מוֹד | mod | Mem, Cholam (Vov with a dot on top), Daled | made-up |
+| B:נוֹ | אִנוֹ | ee-no | Alef Chirik, Nun, Cholam (Vov with a dot on top) | made-up |
+| B:נוֹ | נוֹב | nov | Nun, Cholam (Vov with a dot on top), Veis | made-up |
+| B:נוֹ | נוֹג | nog | Nun, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:נוֹ | נוֹד | nod | Nun, Cholam (Vov with a dot on top), Daled | made-up |
+| B:עוֹ | עוֹב | ov | Ayin, Cholam (Vov with a dot on top), Veis | made-up |
+| B:עוֹ | עוֹג | og | Ayin, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:עוֹ | עוֹד | od | Ayin, Cholam (Vov with a dot on top), Daled | made-up |
+| B:פּוֹ | פּוֹב | pov | Pei, Cholam (Vov with a dot on top), Veis | made-up |
+| B:פּוֹ | פּוֹג | pog | Pei, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:פּוֹ | פּוֹד | pod | Pei, Cholam (Vov with a dot on top), Daled | made-up |
+| B:פּוֹ | פּוֹז | poz | Pei, Cholam (Vov with a dot on top), Zayin | made-up |
+| B:פוֹ | אִפוֹ | ee-fo | Alef Chirik, Fei, Cholam (Vov with a dot on top) | made-up |
+| B:פוֹ | אִפוֹב | ee-fov | Alef Chirik, Fei, Cholam (Vov with a dot on top), Veis | made-up |
+| B:פוֹ | אִפוֹג | ee-fog | Alef Chirik, Fei, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:פוֹ | אִפוֹד | ee-fod | Alef Chirik, Fei, Cholam (Vov with a dot on top), Daled | made-up |
+| B:פוֹ | אִפוֹז | ee-foz | Alef Chirik, Fei, Cholam (Vov with a dot on top), Zayin | made-up |
+| B:צוֹ | אִצוֹ | ee-tzo | Alef Chirik, Tzadik, Cholam (Vov with a dot on top) | made-up |
+| B:צוֹ | צוֹב | tzov | Tzadik, Cholam (Vov with a dot on top), Veis | made-up |
+| B:צוֹ | צוֹג | tzog | Tzadik, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:צוֹ | צוֹד | tzod | Tzadik, Cholam (Vov with a dot on top), Daled | made-up |
+| B:קוֹ | אִקוֹ | ee-ko | Alef Chirik, Kuf, Cholam (Vov with a dot on top) | made-up |
+| B:קוֹ | קוֹב | kov | Kuf, Cholam (Vov with a dot on top), Veis | made-up |
+| B:קוֹ | קוֹג | kog | Kuf, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:רוֹ | אִרוֹ | ee-ro | Alef Chirik, Reish, Cholam (Vov with a dot on top) | made-up |
+| B:רוֹ | רוֹב | rov | Reish, Cholam (Vov with a dot on top), Veis | made-up |
+| B:רוֹ | רוֹג | rog | Reish, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:שׁוֹ | אִשׁוֹ | ee-sho | Alef Chirik, Shin, Cholam (Vov with a dot on top) | made-up |
+| B:שׁוֹ | שׁוֹב | shov | Shin, Cholam (Vov with a dot on top), Veis | made-up |
+| B:שׁוֹ | שׁוֹג | shog | Shin, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:שׂוֹ | אִשׂוֹ | ee-so | Alef Chirik, Sin, Cholam (Vov with a dot on top) | made-up |
+| B:שׂוֹ | שׂוֹב | sov | Sin, Cholam (Vov with a dot on top), Veis | made-up |
+| B:שׂוֹ | שׂוֹג | sog | Sin, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:תּוֹ | תּוֹב | tov | Tov, Cholam (Vov with a dot on top), Veis | made-up |
+| B:תּוֹ | תּוֹג | tog | Tov, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:תּוֹ | תּוֹד | tod | Tov, Cholam (Vov with a dot on top), Daled | made-up |
+| B:תוֹ | אִתוֹ | ee-so | Alef Chirik, Sov, Cholam (Vov with a dot on top) | made-up |
+| B:תוֹ | אִתוֹב | ee-sov | Alef Chirik, Sov, Cholam (Vov with a dot on top), Veis | made-up |
+| B:תוֹ | אִתוֹג | ee-sog | Alef Chirik, Sov, Cholam (Vov with a dot on top), Gimmel | made-up |
+| B:תוֹ | אִתוֹז | ee-soz | Alef Chirik, Sov, Cholam (Vov with a dot on top), Zayin | made-up |
+| B:תוֹ | אִתוֹח | ee-soch | Alef Chirik, Sov, Cholam (Vov with a dot on top), Ches | made-up |
+| B:אֻ | אֻב | oov | Alef Kubutz, Veis | made-up |
+| B:אֻ | אֻג | oog | Alef Kubutz, Gimmel | made-up |
+| B:אֻ | אֻד | ood | Alef Kubutz, Daled | made-up |
+| B:אֻ | אֻז | ooz | Alef Kubutz, Zayin | made-up |
+| B:בֻּ | בֻּב | boov | Beis Kubutz, Veis | made-up |
+| B:בֻּ | בֻּד | bood | Beis Kubutz, Daled | made-up |
+| B:בֻּ | בֻּח | booch | Beis Kubutz, Ches | made-up |
+| B:בֻּ | בֻּט | boot | Beis Kubutz, Tes | made-up |
+| B:בֻ | אִבֻב | ee-voov | Alef Chirik, Veis Kubutz, Veis | made-up |
+| B:בֻ | אִבֻג | ee-voog | Alef Chirik, Veis Kubutz, Gimmel | made-up |
+| B:בֻ | אִבֻד | ee-vood | Alef Chirik, Veis Kubutz, Daled | made-up |
+| B:בֻ | אִבֻז | ee-vooz | Alef Chirik, Veis Kubutz, Zayin | made-up |
+| B:בֻ | אִבֻח | ee-vooch | Alef Chirik, Veis Kubutz, Ches | made-up |
+| B:גֻ | גֻּב | goov | Gimmel with a dot Kubutz, Veis | made-up |
+| B:גֻ | גֻּג | goog | Gimmel with a dot Kubutz, Gimmel | made-up |
+| B:גֻ | גֻּז | gooz | Gimmel with a dot Kubutz, Zayin | made-up |
+| B:דֻ | דֻּב | doov | Daled with a dot Kubutz, Veis | made-up |
+| B:דֻ | דֻּג | doog | Daled with a dot Kubutz, Gimmel | made-up |
+| B:דֻ | דֻּד | dood | Daled with a dot Kubutz, Daled | made-up |
+| B:הֻ | הֻב | hoov | Hei Kubutz, Veis | made-up |
+| B:הֻ | הֻג | hoog | Hei Kubutz, Gimmel | made-up |
+| B:הֻ | הֻד | hood | Hei Kubutz, Daled | made-up |
+| B:זֻ | זֻג | zoog | Zayin Kubutz, Gimmel | made-up |
+| B:זֻ | זֻד | zood | Zayin Kubutz, Daled | made-up |
+| B:זֻ | זֻז | zooz | Zayin Kubutz, Zayin | made-up |
+| B:חֻ | חֻב | choov | Ches Kubutz, Veis | made-up |
+| B:חֻ | חֻג | choog | Ches Kubutz, Gimmel | made-up |
+| B:חֻ | חֻד | chood | Ches Kubutz, Daled | made-up |
+| B:חֻ | חֻז | chooz | Ches Kubutz, Zayin | made-up |
+| B:טֻ | טֻב | toov | Tes Kubutz, Veis | made-up |
+| B:טֻ | טֻג | toog | Tes Kubutz, Gimmel | made-up |
+| B:טֻ | טֻד | tood | Tes Kubutz, Daled | made-up |
+| B:טֻ | טֻז | tooz | Tes Kubutz, Zayin | made-up |
+| B:יֻ | יֻב | yoov | Yud Kubutz, Veis | made-up |
+| B:יֻ | יֻג | yoog | Yud Kubutz, Gimmel | made-up |
+| B:יֻ | יֻד | yood | Yud Kubutz, Daled | made-up |
+| B:יֻ | יֻז | yooz | Yud Kubutz, Zayin | made-up |
+| B:כֻּ | כֻּב | koov | Kaf Kubutz, Veis | made-up |
+| B:כֻּ | כֻּג | koog | Kaf Kubutz, Gimmel | made-up |
+| B:כֻּ | כֻּד | kood | Kaf Kubutz, Daled | made-up |
+| B:כֻּ | כֻּז | kooz | Kaf Kubutz, Zayin | made-up |
+| B:כֻ | אִכֻב | ee-choov | Alef Chirik, Chaf Kubutz, Veis | made-up |
+| B:כֻ | אִכֻג | ee-choog | Alef Chirik, Chaf Kubutz, Gimmel | made-up |
+| B:כֻ | אִכֻד | ee-chood | Alef Chirik, Chaf Kubutz, Daled | made-up |
+| B:כֻ | אִכֻז | ee-chooz | Alef Chirik, Chaf Kubutz, Zayin | made-up |
+| B:כֻ | אִכֻח | ee-chooch | Alef Chirik, Chaf Kubutz, Ches | made-up |
+| B:לֻ | לֻב | loov | Lamed Kubutz, Veis | made-up |
+| B:לֻ | לֻג | loog | Lamed Kubutz, Gimmel | made-up |
+| B:לֻ | לֻד | lood | Lamed Kubutz, Daled | made-up |
+| B:נֻ | נֻב | noov | Nun Kubutz, Veis | made-up |
+| B:נֻ | נֻג | noog | Nun Kubutz, Gimmel | made-up |
+| B:נֻ | נֻז | nooz | Nun Kubutz, Zayin | made-up |
+| B:נֻ | נֻח | nooch | Nun Kubutz, Ches | made-up |
+| B:סֻ | סֻב | soov | Samech Kubutz, Veis | made-up |
+| B:סֻ | סֻג | soog | Samech Kubutz, Gimmel | made-up |
+| B:סֻ | סֻד | sood | Samech Kubutz, Daled | made-up |
+| B:סֻ | סֻז | sooz | Samech Kubutz, Zayin | made-up |
+| B:עֻ | עֻב | oov | Ayin Kubutz, Veis | made-up |
+| B:עֻ | עֻג | oog | Ayin Kubutz, Gimmel | made-up |
+| B:עֻ | עֻד | ood | Ayin Kubutz, Daled | made-up |
+| B:עֻ | עֻז | ooz | Ayin Kubutz, Zayin | made-up |
+| B:פֻּ | פֻּב | poov | Pei Kubutz, Veis | made-up |
+| B:פֻּ | פֻּח | pooch | Pei Kubutz, Ches | made-up |
+| B:פֻּ | פֻּל | pool | Pei Kubutz, Lamed | made-up |
+| B:פֻּ | פֻּם | poom | Pei Kubutz, Mem sofis | made-up |
+| B:פֻ | אִפֻב | ee-foov | Alef Chirik, Fei Kubutz, Veis | made-up |
+| B:פֻ | אִפֻג | ee-foog | Alef Chirik, Fei Kubutz, Gimmel | made-up |
+| B:פֻ | אִפֻד | ee-food | Alef Chirik, Fei Kubutz, Daled | made-up |
+| B:פֻ | אִפֻז | ee-fooz | Alef Chirik, Fei Kubutz, Zayin | made-up |
+| B:פֻ | אִפֻח | ee-fooch | Alef Chirik, Fei Kubutz, Ches | made-up |
+| B:צֻ | צֻב | tzoov | Tzadik Kubutz, Veis | made-up |
+| B:צֻ | צֻג | tzoog | Tzadik Kubutz, Gimmel | made-up |
+| B:צֻ | צֻד | tzood | Tzadik Kubutz, Daled | made-up |
+| B:צֻ | צֻז | tzooz | Tzadik Kubutz, Zayin | made-up |
+| B:קֻ | קֻב | koov | Kuf Kubutz, Veis | made-up |
+| B:קֻ | קֻג | koog | Kuf Kubutz, Gimmel | made-up |
+| B:קֻ | קֻד | kood | Kuf Kubutz, Daled | made-up |
+| B:רֻ | רֻב | roov | Reish Kubutz, Veis | made-up |
+| B:רֻ | רֻג | roog | Reish Kubutz, Gimmel | made-up |
+| B:רֻ | רֻד | rood | Reish Kubutz, Daled | made-up |
+| B:רֻ | רֻז | rooz | Reish Kubutz, Zayin | made-up |
+| B:שֻׁ | שֻׁב | shoov | Shin Kubutz, Veis | made-up |
+| B:שֻׁ | שֻׁג | shoog | Shin Kubutz, Gimmel | made-up |
+| B:שֻׁ | שֻׁז | shooz | Shin Kubutz, Zayin | made-up |
+| B:שֻׂ | שֻׂב | soov | Sin Kubutz, Veis | made-up |
+| B:שֻׂ | שֻׂג | soog | Sin Kubutz, Gimmel | made-up |
+| B:שֻׂ | שֻׂז | sooz | Sin Kubutz, Zayin | made-up |
+| B:תֻּ | תֻּב | toov | Tov Kubutz, Veis | made-up |
+| B:תֻּ | תֻּג | toog | Tov Kubutz, Gimmel | made-up |
+| B:תֻּ | תֻּד | tood | Tov Kubutz, Daled | made-up |
+| B:תֻּ | תֻּז | tooz | Tov Kubutz, Zayin | made-up |
+| B:תֻ | אִתֻב | ee-soov | Alef Chirik, Sov Kubutz, Veis | made-up |
+| B:תֻ | אִתֻג | ee-soog | Alef Chirik, Sov Kubutz, Gimmel | made-up |
+| B:תֻ | אִתֻד | ee-sood | Alef Chirik, Sov Kubutz, Daled | made-up |
+| B:בּוּ | בּוּב | boov | Beis, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:בּוּ | בּוּד | bood | Beis, Shuruk (Vov with a dot inside), Daled | made-up |
+| B:בּוּ | בּוּח | booch | Beis, Shuruk (Vov with a dot inside), Ches | made-up |
+| B:בּוּ | בּוּט | boot | Beis, Shuruk (Vov with a dot inside), Tes | made-up |
+| B:בוּ | אִבוּ | ee-voo | Alef Chirik, Veis, Shuruk (Vov with a dot inside) | made-up |
+| B:בוּ | אִבוּב | ee-voov | Alef Chirik, Veis, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:בוּ | אִבוּג | ee-voog | Alef Chirik, Veis, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:גוּ | אִגוּ | ee-goo | Alef Chirik, Gimmel, Shuruk (Vov with a dot inside) | made-up |
+| B:גוּ | גּוּב | goov | Gimmel with a dot, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:גוּ | גּוּג | goog | Gimmel with a dot, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:דוּ | אִדוּ | ee-doo | Alef Chirik, Daled, Shuruk (Vov with a dot inside) | made-up |
+| B:דוּ | דּוּב | doov | Daled with a dot, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:דוּ | דּוּג | doog | Daled with a dot, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:דוּ | דּוּד | dood | Daled with a dot, Shuruk (Vov with a dot inside), Daled | made-up |
+| B:הוּ | אִהוּ | ee-hoo | Alef Chirik, Hei, Shuruk (Vov with a dot inside) | made-up |
+| B:הוּ | הוּב | hoov | Hei, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:הוּ | הוּג | hoog | Hei, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:זוּ | אִזוּ | ee-zoo | Alef Chirik, Zayin, Shuruk (Vov with a dot inside) | made-up |
+| B:זוּ | זוּב | zoov | Zayin, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:זוּ | זוּג | zoog | Zayin, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:חוּ | אִחוּ | ee-choo | Alef Chirik, Ches, Shuruk (Vov with a dot inside) | made-up |
+| B:חוּ | חוּב | choov | Ches, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:חוּ | חוּג | choog | Ches, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:טוּ | אִטוּ | ee-too | Alef Chirik, Tes, Shuruk (Vov with a dot inside) | made-up |
+| B:טוּ | טוּב | toov | Tes, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:טוּ | טוּג | toog | Tes, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:טוּ | טוּד | tood | Tes, Shuruk (Vov with a dot inside), Daled | made-up |
+| B:יוּ | אִיוּ | ee-yoo | Alef Chirik, Yud, Shuruk (Vov with a dot inside) | made-up |
+| B:יוּ | יוּב | yoov | Yud, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:יוּ | יוּג | yoog | Yud, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:כּוּ | כּוּב | koov | Kaf, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:כּוּ | כּוּג | koog | Kaf, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:כּוּ | כּוּד | kood | Kaf, Shuruk (Vov with a dot inside), Daled | made-up |
+| B:כּוּ | כּוּז | kooz | Kaf, Shuruk (Vov with a dot inside), Zayin | made-up |
+| B:כוּ | אִכוּ | ee-choo | Alef Chirik, Chaf, Shuruk (Vov with a dot inside) | made-up |
+| B:כוּ | אִכוּב | ee-choov | Alef Chirik, Chaf, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:כוּ | אִכוּג | ee-choog | Alef Chirik, Chaf, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:כוּ | אִכוּד | ee-chood | Alef Chirik, Chaf, Shuruk (Vov with a dot inside), Daled | made-up |
+| B:כוּ | אִכוּז | ee-chooz | Alef Chirik, Chaf, Shuruk (Vov with a dot inside), Zayin | made-up |
+| B:לוּ | אִלוּ | ee-loo | Alef Chirik, Lamed, Shuruk (Vov with a dot inside) | made-up |
+| B:לוּ | לוּב | loov | Lamed, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:לוּ | לוּג | loog | Lamed, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:לוּ | לוּד | lood | Lamed, Shuruk (Vov with a dot inside), Daled | made-up |
+| B:מוּ | אִמוּ | ee-moo | Alef Chirik, Mem, Shuruk (Vov with a dot inside) | made-up |
+| B:מוּ | מוּב | moov | Mem, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:מוּ | מוּג | moog | Mem, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:מוּ | מוּד | mood | Mem, Shuruk (Vov with a dot inside), Daled | made-up |
+| B:נוּ | אִנוּ | ee-noo | Alef Chirik, Nun, Shuruk (Vov with a dot inside) | made-up |
+| B:נוּ | נוּב | noov | Nun, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:נוּ | נוּג | noog | Nun, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:סוּ | אִסוּ | ee-soo | Alef Chirik, Samech, Shuruk (Vov with a dot inside) | made-up |
+| B:סוּ | סוּב | soov | Samech, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:סוּ | סוּג | soog | Samech, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:עוּ | עוּב | oov | Ayin, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:עוּ | עוּג | oog | Ayin, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:עוּ | עוּד | ood | Ayin, Shuruk (Vov with a dot inside), Daled | made-up |
+| B:עוּ | עוּז | ooz | Ayin, Shuruk (Vov with a dot inside), Zayin | made-up |
+| B:פּוּ | פּוּב | poov | Pei, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:פּוּ | פּוּח | pooch | Pei, Shuruk (Vov with a dot inside), Ches | made-up |
+| B:פּוּ | פּוּל | pool | Pei, Shuruk (Vov with a dot inside), Lamed | made-up |
+| B:פוּ | אִפוּ | ee-foo | Alef Chirik, Fei, Shuruk (Vov with a dot inside) | made-up |
+| B:פוּ | אִפוּב | ee-foov | Alef Chirik, Fei, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:פוּ | אִפוּג | ee-foog | Alef Chirik, Fei, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:פוּ | אִפוּד | ee-food | Alef Chirik, Fei, Shuruk (Vov with a dot inside), Daled | made-up |
+| B:צוּ | אִצוּ | ee-tzoo | Alef Chirik, Tzadik, Shuruk (Vov with a dot inside) | made-up |
+| B:צוּ | צוּב | tzoov | Tzadik, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:צוּ | צוּג | tzoog | Tzadik, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:קוּ | אִקוּ | ee-koo | Alef Chirik, Kuf, Shuruk (Vov with a dot inside) | made-up |
+| B:קוּ | קוּב | koov | Kuf, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:קוּ | קוּג | koog | Kuf, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:קוּ | קוּד | kood | Kuf, Shuruk (Vov with a dot inside), Daled | made-up |
+| B:רוּ | אִרוּ | ee-roo | Alef Chirik, Reish, Shuruk (Vov with a dot inside) | made-up |
+| B:רוּ | רוּב | roov | Reish, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:שׁוּ | אִשׁוּ | ee-shoo | Alef Chirik, Shin, Shuruk (Vov with a dot inside) | made-up |
+| B:שׁוּ | שׁוּב | shoov | Shin, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:שׂוּ | אִשׂוּ | ee-soo | Alef Chirik, Sin, Shuruk (Vov with a dot inside) | made-up |
+| B:שׂוּ | שׂוּב | soov | Sin, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:שׂוּ | שׂוּג | soog | Sin, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:שׂוּ | שׂוּד | sood | Sin, Shuruk (Vov with a dot inside), Daled | made-up |
+| B:תּוּ | תּוּב | toov | Tov, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:תּוּ | תּוּג | toog | Tov, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:תּוּ | תּוּד | tood | Tov, Shuruk (Vov with a dot inside), Daled | made-up |
+| B:תוּ | אִתוּ | ee-soo | Alef Chirik, Sov, Shuruk (Vov with a dot inside) | made-up |
+| B:תוּ | אִתוּב | ee-soov | Alef Chirik, Sov, Shuruk (Vov with a dot inside), Veis | made-up |
+| B:תוּ | אִתוּג | ee-soog | Alef Chirik, Sov, Shuruk (Vov with a dot inside), Gimmel | made-up |
+| B:תוּ | אִתוּד | ee-sood | Alef Chirik, Sov, Shuruk (Vov with a dot inside), Daled | made-up |

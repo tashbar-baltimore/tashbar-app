@@ -448,6 +448,17 @@ Found for SPINE / CHECK (course.js, not mine to change):
 - WORDS `נַהַר` "na-har" is not a word: a river is `נָהָר` "naw-hawr". WORDS `פִּי` "pee" (my mouth): children laugh.
 - NAME says Tuf / Suf for תּ / ת, but the lesson hooks say Tov / Sov. One name for both (rebbe's choice).
 - Once SPINE reads every lesson from course-items.js, `made()` and `rulePattern()` in course.js can be deleted (PROMPT B6).
+- **THE BANK (F3 fixed), 2026-12-17:** `BANK` in course-items.js: 690 checked items for 199 skills that the lessons read fewer
+  than 4 times (mostly letter+nekudah beats), each made only of what was taught by that skill's own lesson, printed-page form
+  (a soft ב כ פ ת only inside a word: אָבַב, never בַ alone), clean, no two vowel beats side by side (no אִאֵ). system.js
+  `poolOf` reads `I.BANK[id]` (one line), so warm-ups and repair lessons are never empty. tests/check-items.js checks every
+  bank item; ITEMS-SPELLED.md lists them at the end for the rebbe. Drafted once by tools/draft-bank.js (never run again: it
+  refuses once BANK exists); change the bank by hand. The rude-sound list grew (fag, nig, fat, shag, sod, gays, booz, poo-,
+  kik); one check item changed for it: n:tzeirei תֵּגֵז -> תֵּגֵד.
+- **FOR SPINE:** these beat skills are not on a printed page and have no bank items, drop them from SEQ beats: an end letter
+  with a nekudah (B:םָ ןָ ףָ ץָ ךַ םַ ןַ ףַ ץַ), a Vav with Cholam/Kubutz as a letter (B:וֹ, B:וֻ), and B:ווֹ, B:ווּ. Also
+  `poolOf` line "a beat alone": `/^[גד]/` adds a dot even when the id already has one, and treats the Shuruk dot as no dot
+  only by luck; use the first cluster (see `dg` in tools/draft-bank.js).
 NEXT (ITEMS): KRIAH-WORDS-1 pictures: when they arrive, their words are already `real` items with meanings (WPIC); add any
 new picture word to its lesson's lists by hand. Then help PROOF (letter-by-letter eye over SPINE's repair-lesson items).
 

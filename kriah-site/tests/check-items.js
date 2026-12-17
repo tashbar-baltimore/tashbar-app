@@ -46,5 +46,20 @@ for(let i=0;i<SEQ.length;i++){ const s=SEQ[i], L=I[s.id], K=knownAfter(i);
   for(const t of (s.n||[])){ const uses = x => x.kind==='name'||x.kind==='pick' ? false : words(x.show).some(w=>t==='dagesh'?T.DOUBLE(w):t==='katan'?T.KAT.has(w):need(w).has(t));
     for(const k of ['youdo','check','check2']) if(!L[k].some(uses)) fail(s.id,k,null,'never reads the new '+t); }
 }
+// THE BANK: extra items per skill, each readable at that skill's own lesson, printed, sounded, clean, and really holding the skill
+const BANK = require('../public/course-items.js').BANK || {};
+for(const [id, xs] of Object.entries(BANK)){ const t = C.teachOf(id); if(t<0){ fail(id,'bank',null,'a skill the course does not teach'); continue; }
+  const K = knownAfter(t), seen = new Set();
+  for(const x of xs){ if(!x.show || !x.say || !x.kind){ fail(id,'bank',x,'missing show/say/kind'); continue; }
+    if(seen.has(x.show)) fail(id,'bank',x,'twice'); seen.add(x.show);
+    if(!C.skillsOf(x.show, x.kind).has(id)) fail(id,'bank',x,'does not hold the skill');
+    if([...C.skillsOf(x.show, x.kind)].some(y=>{ const q=C.teachOf(y); return q<0 || q>t; })) fail(id,'bank',x,'holds a skill taught later');
+    if(T.NAME_DIVINE.test(T.skel(x.show).replace(/ /g,''))) fail(id,'bank',x,'a holy name');
+    for(const w of words(x.show)){ if(!readable(w,K)) fail(id,'bank',x,'uses something not yet taught'); printed(w).forEach(why=>fail(id,'bank',x,why)); }
+    if(!T.same(T.sound(x.show), x.say)) fail(id,'bank',x,'sounds like "'+T.sound(x.show)+'"');
+    if(x.kind!=='real' && !T.clean(x)) fail(id,'bank',x,'not clean');
+    if(x.kind==='made' && /-[aeiou]/.test(x.say)) fail(id,'bank',x,'two vowel beats side by side');
+    if(x.kind==='made'){ const b=x.say.split('-').map(y=>y.replace(/[^aeiouw]+$/,'')); if(b.some((y,q)=>q>0 && y===b[q-1])) fail(id,'bank',x,'two beats that sound alike side by side'); }
+    if(x.kind==='real' && !x.mean) fail(id,'bank',x,'a real word needs its meaning'); } }
 Object.keys(I).forEach(id=>{ if(!SEQ.some(s=>s.id===id)) fail(id,'','','a list for a lesson the course does not have'); });
-if(bad){ console.log(bad+' problems'); process.exit(1); } console.log('ok   every item list: '+SEQ.length+' lessons, whole, taught-only, printed-page, sounded, clean');
+if(bad){ console.log(bad+' problems'); process.exit(1); } console.log('ok   every item list: '+SEQ.length+' lessons, whole, taught-only, printed-page, sounded, clean; bank: '+Object.keys(BANK).length+' skills, '+Object.values(BANK).flat().length+' items');
