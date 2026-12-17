@@ -478,6 +478,10 @@ Found for SPINE / CHECK (course.js, not mine to change):
   every made-up sound (1,146) for a hidden word. All right but one: n:tzeirei youdo `מֵבִשׁ` "may-vish" sounds like מֵבִישׁ
   ("shames") -> `מֵלִב` "may-liv"; BADSK now refuses מבש/מביש. Small doubts left as they are: `גֹּג` sound "gog" (the
   wicked king Gog) and `חָב` "chav" (an English insult) appear in made-up rows; change if CHECK agrees.
+- **REVIEW 2 (session_0131oV4TaditbXGoJGTqMutM):** the reader wrote a Pasach closed by a Yud as "ay" (וַיְהִי "vay-hee",
+  וַיֹּאמֶר "vay-yo-mer", וְקַיָּם "v'kay-yawm", הַיַּבָּשָׁה "hay-yab-baw-shaw"), but "ay" is the Tzeirei sound everywhere else
+  (בֵּ "bay", קֵלַם "kay-lam"): a parent would read "vey-hee". tools/item-check.js now writes "ai" (as חַי "chai" and brain.js
+  "vai-yo-mer"); 130 sound lines fixed (the Chumash lists and ph:1), course.js PHRASES line 189 too (SPINE's file, one word).
 NEXT (ITEMS): KRIAH-WORDS-1 pictures: when they arrive, their words are already `real` items with meanings (WPIC); add any
 new picture word to its lesson's lists by hand. Then help PROOF (letter-by-letter eye over SPINE's repair-lesson items).
 

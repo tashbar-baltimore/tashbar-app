@@ -59,6 +59,8 @@ function soundWord(w, katan){
       else { const p=VOW[mk]; vs = closed ? p[1] : (lastB && !b.end ? p[0] : p[1]); if(mk==='\u05B4' && (b.yud)) vs='ee'; if(mk==='\u05B4' && !closed) vs='ee'; } }
     if(b.end) return b.on+'a'+b.end;
     if(b.ai) vs='ai';
+    // a Pasach closed by a Yud (וַיְהִי, וַיֹּאמֶר, קַיָּם) says "ai", as in חַי "chai"; "ay" is the Tzeirei sound (בֵּ "bay") (REVIEW 2026-12-17)
+    if(b.v==='\u05B7' && closed && /^y/.test(b.coda)) return b.on+'ai'+b.coda.slice(1);
     return b.on+vs+b.coda; }).join('-');
 }
 /* words joined by a maqaf (־) are read together: each is sounded by itself, joined with a dash (עַל־פְּנֵי al-p'nay) */

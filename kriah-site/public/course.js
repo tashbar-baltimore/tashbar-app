@@ -186,7 +186,7 @@ const wordPic = w => w && WPIC[w.mean] ? 'kk-word-'+WPIC[w.mean] : null;
 /* the siddur: lines read smooth, in one breath (no holy names on these lines) */
 const PHRASES = [
  {show:'מוֹדֶה אֲנִי לְפָנֶיךָ', say:'mo-deh a-nee l\'faw-ne-chaw', mean:'I thank You', parts:['מוֹדֶה אֲנִי','לְפָנֶיךָ']},
- {show:'מֶלֶךְ חַי וְקַיָּם', say:'me-lech chai v\'kay-yawm', mean:'King who lives forever', parts:['מֶלֶךְ חַי','וְקַיָּם']},
+ {show:'מֶלֶךְ חַי וְקַיָּם', say:'me-lech chai v\'kai-yawm', mean:'King who lives forever', parts:['מֶלֶךְ חַי','וְקַיָּם']},
  {show:'מַה טֹּבוּ אֹהָלֶיךָ יַעֲקֹב', say:'mah to-voo o-haw-le-chaw ya-a-kov', mean:'How good are your tents, Yaakov', parts:['מַה טֹּבוּ','אֹהָלֶיךָ','יַעֲקֹב']},
  {show:'תּוֹרָה צִוָּה לָנוּ מֹשֶׁה', say:'to-raw tziv-vaw law-noo mo-sheh', mean:'Moshe commanded us the Torah', parts:['תּוֹרָה צִוָּה','לָנוּ מֹשֶׁה']}
 ];
