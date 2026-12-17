@@ -691,6 +691,13 @@ course (the warm-up brings it back on the next day); "slow" still counts only th
   open when at least min(6, its lines) and 2 of every 3 of its lines read with `KriahCourse.can(w, knownAfter(at-1))` (no
   doubling dagesh before its lesson, no Kometz Katan word before its lesson). The check compares the open books to that list,
   so LIB's new `known()` passes it as soon as it reads the course.
+- **Independent eye on ITEMS' chumash lists (written ahead for the Chumash land), 2026-12-17 06:15:** all 135 items (`CHUMASH`
+  in course-items.js: ch:0 ... check:chumash) are exact runs of words of the live pesukim (brain.js `PASUK`, checked mark by mark
+  against the printed page): every letter, nekudah, dagesh and maqaf. Sounds: word for word the pasuk's, except that ITEMS spells
+  a doubling dagesh doubled (ham-ma-yim, hash-shaw-ma-yim, yik-kaw-voo, hai-yab-baw-shaw) where brain.js writes ha-ma-yim: the
+  same reading. FOR ITEMS/SPINE: once the Chumash land replaces the old chumash step, a grown-up sees only ITEMS' spelling (it
+  matches lesson 52's "a dot that doubles"); until then the two places write it two ways (not wrong). Now a lasting check in
+  `sim-system.js` (exact run of a pasuk; same sound but for the doubling spelling).
 - NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
   no door left to it, every ONE-LADDER row has its home) and F4 (the Chumash land in sim-system: its lessons in order, Prince =
   that land passed, every pasuk item spelled). Library by lesson: done as part of play-garden (L1 for LIB).
