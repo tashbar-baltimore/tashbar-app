@@ -1,0 +1,186 @@
+{
+ "batch": "RULES18-MATH",
+ "reviewer": "3L3 (session_011PPoh5R5yzSiJoqSTkJVC6, built none of math)",
+ "date": "2026-12-17",
+ "kind": "lesson batch review (RULES 18 traditional math; 13 points of STANDARD.md on the 4 rewritten lessons; two-right test on every item)",
+ "how": "Read mul5c, mul3, mul5b, fact12 in full and the mul2/mcol engine in pv.js; worked every hand-written answer and every generator; read the changed mixed items in the other 9. grep: no area model, partial products, \"explain\" or \"another way\" left in g3-g6 math except prop7 (distributive property, kept on purpose). chkmul5c.js: 14,800 items, 0 bad. G2ONLY=the 13: all reach Done at 1366 (3 stars) and 390 with misses (2 stars), exit 0. Looked at mul3 Together and mul5c big moment at 390.",
+ "result": "Pass: 0 wrong answers, no score below 3. Scores of 3: mul3 hook and big, mul5b Together and oops.",
+ "top3_for_builder": [
+  "mul5b Together Who's right? (48 x 7) has 2 people and no reason tap: add a third (RULES 12). Same in the older div5a, div5b, fact5, word5, pv6a, rem3: fix as you pass.",
+  "mul5b oops: the right reason should be \"He forgot the carried 2\", not \"He lost the 5 x 4\"; mul3 hookb: estimate gives 80 but the answer is \"About 90\": use About 8 / 80 / 800.",
+  "mul3: 126 x 4 is both Together 4 and big-moment order 2; change one. RULES 18 notes: barq bar pictures are fine as pictures of the story (he types n, never draws a bar); prop7 still draws the split as area boxes -- show it as 4 x (20 + 3) = 80 + 12 if Mrs. Khaver wants no boxes at all."
+ ],
+ "lessons": {
+  "g4-math/mul5c": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "mul2 is the standard way: row 1 a x ones, row 2 a x tens with the 0 holding the ones place, add; the engine checks each row. Teach 23x14=322, 36x25=900, every hand item, Who's right? (21x13: 84 / 273 / 263, three people), rows A-E and the oops (34x12=102, forgot the 0) all worked by hand: right. chkmul5c.js: 14,800 items, 0 bad.",
+    "Looked at the big moment at 390: rows, + and the running 23 x 4 = ? read clearly."
+   ]
+  },
+  "g3-math/mul3": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Columns with carrying (mcol); the split picture only in teach 1, never checked. Every item worked: 4x23=92, 214x3=642, 34x6=204, 24x5=120 (Dovid 1,020 / Eli 100 / Chaim 120), 47x6 oops 242 vs 282, orders 238, 504, 360, 624, 603, mixed 6,134 / 6,040 / 7 / 700.",
+    "Hook 3: hookb says \"4 x 20 = 80. So about 90\" -- his estimate gives 80 and the counted answer is 90. Make the choices About 8 / About 80 / About 800.",
+    "Big 3: 126 x 4 is Together 4 and order 2 of the big moment: the same problem twice."
+   ]
+  },
+  "g4-math/mul5b": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Columns only now. Worked: 6x144=864, 2,135x4=8,540, 237x5=1,185, 48x7=336, 3,092x6=18,552 (about 18,000), orders 864, 2,000, 5,100, 10,240, 24,472, oops 305x4=1,220, mixed 9 / 26 / 11 / 46,544. Carry rows in teach 1-2 sit over the right columns.",
+    "Together 3 (RULES 12, MISTAKES 56): the Who's right? (48 x 7) has only Dovid and Chaim and no reason to tap. Add a third person, e.g. Eli: \"8 x 7 = 56 and 4 x 7 = 28: 2,856.\"",
+    "Mistakes 3: oops 305 x 4 = 1,200: the right choice \"He lost the 5 x 4\" -- his slip is the carried 2 he never added. Say \"He forgot the carried 2.\" and name it in the why."
+   ]
+  },
+  "g4-math/fact12": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "By heart: the 11 and 12 tables, count-by, divide, missing number; \"11 is 10 and 1\" once in teach 1. Every item worked (12x6=72 with Dovid 62 / Eli 612; 99/11=9; 11x12=132 oops; orders 96, 108, 77, 132, 144; mixed 62,712 / 70,000 / 7 / 2,400)."
+   ]
+  },
+  "g4-math/div5a": {
+   "verdict": "Pass (changed items)",
+   "scores": null,
+   "wrong_answers": [],
+   "notes": [
+    "Only the changed area items reviewed: now 24x13=312 (mul2), 418x7=2,926 (mcol). All right, standard method.",
+    "Older, not changed here: its Together Who's right? has 2 people and no reason to tap (RULES 12, MISTAKES 56). Fix when next touched."
+   ]
+  },
+  "g4-math/div5b": {
+   "verdict": "Pass (changed items)",
+   "scores": null,
+   "wrong_answers": [],
+   "notes": [
+    "Only the changed area items reviewed: now 24x4=96 warm-up, 31x24=744, 1,209x8=9,672. All right, standard method.",
+    "Older, not changed here: its Together Who's right? has 2 people and no reason to tap (RULES 12, MISTAKES 56). Fix when next touched."
+   ]
+  },
+  "g4-math/fact5": {
+   "verdict": "Pass (changed items)",
+   "scores": null,
+   "wrong_answers": [],
+   "notes": [
+    "Only the changed area items reviewed: now 26x17=442. All right, standard method.",
+    "Older, not changed here: its Together Who's right? has 2 people and no reason to tap (RULES 12, MISTAKES 56). Fix when next touched."
+   ]
+  },
+  "g4-math/word5": {
+   "verdict": "Pass (changed items)",
+   "scores": null,
+   "wrong_answers": [],
+   "notes": [
+    "Only the changed area items reviewed: now 42x15=630. All right, standard method.",
+    "Older, not changed here: its Together Who's right? has 2 people and no reason to tap (RULES 12, MISTAKES 56). Fix when next touched."
+   ]
+  },
+  "g5-math/pv6a": {
+   "verdict": "Pass (changed items)",
+   "scores": null,
+   "wrong_answers": [],
+   "notes": [
+    "Only the changed area items reviewed: now 46x23=1,058. All right, standard method.",
+    "Older, not changed here: its Together Who's right? has 2 people and no reason to tap (RULES 12, MISTAKES 56). Fix when next touched."
+   ]
+  },
+  "g3-math/rem3": {
+   "verdict": "Pass (changed items)",
+   "scores": null,
+   "wrong_answers": [],
+   "notes": [
+    "Only the changed area items reviewed: now 32x4=128. All right, standard method.",
+    "Older, not changed here: its Together Who's right? has 2 people and no reason to tap (RULES 12, MISTAKES 56). Fix when next touched."
+   ]
+  },
+  "g6-math/gcf7": {
+   "verdict": "Pass (changed items)",
+   "scores": null,
+   "wrong_answers": [],
+   "notes": [
+    "Only the changed area items reviewed: now 34x6=204 warm-up, 58x7=406, 46x23=1,058. All right, standard method."
+   ]
+  },
+  "g6-math/int7a": {
+   "verdict": "Pass (changed items)",
+   "scores": null,
+   "wrong_answers": [],
+   "notes": [
+    "Only the changed area items reviewed: now 46x8=368. All right, standard method."
+   ]
+  },
+  "g6-math/int7b": {
+   "verdict": "Pass (changed items)",
+   "scores": null,
+   "wrong_answers": [],
+   "notes": [
+    "Only the changed area items reviewed: now 73x6=438. All right, standard method."
+   ]
+  }
+ }
+}
