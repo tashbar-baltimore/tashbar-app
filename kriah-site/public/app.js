@@ -260,7 +260,8 @@ function catchPair(round){
     return {pair:[a,b].map(k=>k==='shuruk'?'מוּ':'מ'+N[k].m), cue:tw?tw.cue:''}; }
   let pr=top?top.slice(5).split('|'):null;
   if(!pr){ const G=gardenKnown(), met=K.BANK.filter(i=>i.step==='let'&&(G ? gardenShows(G, i.parts[0]||i.show) : K.S.items[i.id]&&K.S.items[i.id].h.length)).map(i=>i.show);
-    for(const c of met){ const o=twinsOf(c).find(x=>met.includes(x.o)); if(o){ pr=[c,o.o]; break; } } }
+    for(const c of met){ const o=twinsOf(c).find(x=>met.includes(x.o)); if(o){ pr=[c,o.o]; break; } }
+    if(!pr && G) for(const c of met.slice().reverse()){ const o=twinsOf(c)[0]; if(o){ pr=[c,o.o]; break; } } }   // no two taught look-alikes yet: his newest letter that has one, its look-alike only the one not to catch (PROOF)
   pr=pr||['ב','כ']; const tw=twinsOf(pr[0]).find(x=>x.o===pr[1]);
   return {pair:pr, cue:tw?tw.cue:''}; }
 function catchPage(){
