@@ -11,7 +11,7 @@
    Builds on: Level 4, Lesson 4: compound sentences. Engine: gr-unit.js. Story: Lost on the Ridge Trail (B2), the campfire at the end. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var WD = 'Which word fits?';
-var CC = 'Compound or complex?', CX = ['simple', 'compound', 'complex'];
+var CC = 'What kind of sentence is it?', CX = ['simple', 'compound', 'complex'];
 var PART = 'Tap the part that cannot stand alone.';
 var ALONE = ['A sentence', 'Cannot stand alone'];
 GRU({
@@ -54,7 +54,7 @@ GRU({
   ],
   we: [
     T('Because the map was wet, Avrumi drew a new one.', ['Because', 'the', 'map', 'was', 'wet'], PART, 'It cannot stand alone: <b>Because the map was wet</b>. It ends at the comma.', { hint: 'Start at Because. Stop at the comma.' }),
-    W('Which one is a complex sentence?', '', ['Avrumi', 'The rain fell all night, and the boys waited.'], ['Tzvi Hirsch', 'Until the rain stopped, the boys waited.'], 1, '<b>Until the rain stopped</b> cannot stand alone. The other is two whole sentences: compound.', { c: ['Yehuda', 'The rain fell all night.'], hint: 'Can both parts stand alone?', pay: 'Complex!' }),
+    W('Which one is a complex sentence?', '', ['Avrumi', 'The rain fell all night, and the boys waited.'], ['Binyamin', 'Until the rain stopped, the boys waited.'], 1, '<b>Until the rain stopped</b> cannot stand alone. The other is two whole sentences: compound.', { c: ['Yehuda', 'The rain fell all night.'], hint: 'Can both parts stand alone?', pay: 'Complex!' }),
     P(WD, '<b>Stay under the ledge ___ the storm passes.</b>', ['because', 'until', 'if'], 1, 'Stay there up to the time the storm passes: <b>until</b>.', { hint: 'Say the sentence with each word.' }),
     P('Which one has the comma right?', '', ['If we stay together we will be safe.', 'If we stay together, we will be safe.', 'If, we stay together we will be safe.'], 1, 'The if part comes first, so the comma goes after it: <b>together,</b>', { hint: 'Find where the if part ends.' })
   ],
@@ -80,7 +80,7 @@ GRU({
     B('When the drone beeped, Dovid looked up.', 'Move the when part to the front.', 'The when part comes first, so a comma goes after it.', [], { show: '<p class="spsent">Dovid looked up when the drone beeped.</p>' }),
     B('The dog barked because he found the cap.', 'Join them with because.', 'Why did he bark? <b>Because he found the cap</b>.', [','], { show: '<p class="spsent">The dog barked. He found the cap.</p>' }),
     P('Which one has the comma right?', '', ['After the boys ate they, packed up.', 'After, the boys ate they packed up.', 'After the boys ate, they packed up.'], 2, 'The after part comes first, so the comma goes after it: <b>ate,</b>'),
-    P(CC, '<b>The rain stopped, and the stars came out.</b>', CX, 1, 'Both parts can stand alone: <b>compound</b>.', { keep: true }),
+    P(CC, '<b>The rain stopped at dawn.</b>', CX, 0, 'One subject and one verb, and no joined part: a <b>simple</b> sentence.', { keep: true }),
     P(CC, '<b>After the rain stopped, the stars came out.</b>', CX, 2, '<b>After the rain stopped</b> cannot stand alone: <b>complex</b>.', { keep: true })
   ],
   big: { label: 'Fix the campfire story', pic: '/pics/core-c45-b2-ch5.webp', alt: 'Night under the rock ledge; the boys look up at the Big Dipper',

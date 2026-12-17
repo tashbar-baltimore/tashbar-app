@@ -29,7 +29,7 @@ GRU({
     lines: ['the little red ship', '<b>The Little Red Ship</b>', 'Today: capitals in a book title.'] },
   hookb: P(WT, '', ['The little red ship', 'The Little Red Ship', 'the Little Red Ship'], 1, 'Each word gets a capital: <b>The Little Red Ship</b>.', { pay: 'A real title!' }),
   warm: [
-    T('eli and shmuli live in baltimore.', ['eli', 'shmuli', 'baltimore'], 'Tap every name.', 'Names get capitals: <b>Eli, Shmuli, Baltimore</b>.'),
+    T('eli and shmuli live in baltimore.', ['eli', 'shmuli', 'baltimore'], CAP, 'Names of people and places get capitals: <b>Eli, Shmuli, Baltimore</b>.'),
     P('Which one is right?', '', ['Hop sat by eli.', 'Hop sat by Eli.', 'hop sat by Eli.'], 1, 'Both names get a capital: <b>Hop sat by Eli.</b>')
   ],
   teach: [
@@ -47,7 +47,7 @@ GRU({
       end: 'Only the words on the list stay small.' }
   ],
   we: [
-    T('a ship for the duck', ['a', 'ship', 'duck'], CAP, 'First word, and the big words: <b>A Ship for the Duck</b>.', { show: SM, hint: 'For and the are small words.' }),
+    T('a ship for the duck', ['a', 'ship', 'duck'], CAP, 'First word, and the big words: <b>A Ship for the Duck</b>.', { show: SM, hint: 'The words for and the are on the list.' }),
     P(WT, SM, ['A Ship For The Duck', 'A Ship for the Duck', 'a Ship for the Duck'], 1, 'Small words stay small: <b>A Ship for the Duck</b>.', { hint: 'Find the small words.' }),
     So('Sort the middle words of a title.', MID, [['ship', 0], ['the', 1], ['is', 0], ['for', 1]], 'Ship and is get capitals. The and for stay small.', { show: SM, hint: 'Is is not on the list.' }),
     W('Who\'s right?', WT, ['Naftali', 'The Ship is Fast. Is is a small word.'], ['Chaim', 'The Ship Is Fast. Is is not on the list.'], 1, '<b>Is</b> is not on the list: <b>The Ship Is Fast</b>.', { c: ['Avi', 'The ship is fast. Only the first word.'], hint: 'Read the list of small words.', pay: 'Chaim got it!' })

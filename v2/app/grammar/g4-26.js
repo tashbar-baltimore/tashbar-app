@@ -45,7 +45,7 @@ GRU({
     P(RO, '', ['an old small key', 'an old tiny key', 'a small old key'], 2, 'Size, then age: <b>a small old key</b>.', { hint: 'Size comes before age.' }),
     T('Nosson found a gold tiny coin.', ['gold', 'tiny'], TW, 'Size, then color: <b>a tiny gold coin</b>.', { hint: 'Which is size? Which is color?' }),
     B('Zeidy has two old photos.', OB, 'How many first: <b>two old photos</b>.', [], { show: S('Zeidy has ___ ___ photos. (old, two)'), hint: 'The number comes first.' }),
-    W('Who is right?', '<b>Yehuda wore a ___ cap.</b>', ['Nosson', 'blue nice'], ['Dovid', 'nice blue'], 1, 'What you think, then color: <b>a nice blue cap</b>.', { c: ['Avrumi', 'blue new'], pay: 'Dovid got it!' })
+    W('Who is right?', '<b>Yehuda wore a ___ cap.</b>', ['Tzvi Hirsch', 'blue nice'], ['Binyamin', 'nice blue'], 1, 'What you think, then color: <b>a nice blue cap</b>.', { c: ['Avrumi', 'blue new'], pay: 'Binyamin got it!' })
   ],
   levels: ['Level 1: pick the right order', 'Level 2: find the swap', 'Level 3: build it'],
   L1: [
@@ -95,13 +95,13 @@ GRU({
     T('Zeidy kept old three photos.', ['old', 'three'], TW, 'How many first: <b>three old photos</b>.'),
     B('Yehuda found a tiny gold key.', OB, 'Size, then color: <b>tiny gold</b>.', [], { show: S('Yehuda found a ___ ___ key. (gold, tiny)') }),
     P(RO, '', ['a fine old clock', 'an old fine clock', 'a brown fine clock'], 0, 'What you think, then age: <b>a fine old clock</b>.'),
-    W('Who is right?', '<b>We saw ___ ships on the map.</b>', ['Tzvi', 'big two'], ['Binyamin', 'old two'], 2, 'How many first: <b>two big ships</b>.', { c: ['Yehuda', 'two big'] }),
+    W('Who is right?', '<b>We saw ___ ships on the map.</b>', ['Avrumi', 'big two'], ['Binyamin', 'old two'], 2, 'How many first: <b>two big ships</b>.', { c: ['Yehuda', 'two big'] }),
     P(RO, '', ['white five candles', 'tall five candles', 'five white candles'], 2, 'How many first: <b>five white candles</b>.'),
     T('The boys read a new strange note.', ['new', 'strange'], TW, 'What you think, then age: <b>a strange new note</b>.'),
     P(RO, '', ['a long black coat', 'a black long coat', 'a new long coat'], 0, 'Size, then color: <b>a long black coat</b>.'),
     B('Dovid has two new books.', OB, 'How many first: <b>two new</b>.', [], { show: S('Dovid has ___ ___ books. (new, two)') }),
     P(RO, '', ['an old huge desk', 'a huge old desk', 'a brown huge desk'], 1, 'Size, then age: <b>a huge old desk</b>.'),
-    W('Who is right?', '<b>Zeidy has a ___ hat.</b>', ['Nosson', 'nice black'], ['Avrumi', 'black nice'], 0, 'What you think, then color: <b>a nice black hat</b>.', { c: ['Dovid', 'black new'] }),
+    W('Who is right?', '<b>Zeidy has a ___ hat.</b>', ['Tzvi Hirsch', 'nice black'], ['Avrumi', 'black nice'], 0, 'What you think, then color: <b>a nice black hat</b>.', { c: ['Dovid', 'black new'] }),
     P(RO, '', ['brown six boxes', 'six brown boxes', 'small six boxes'], 1, 'How many first: <b>six brown boxes</b>.')
   ],
   done: { say: 'I can put two adjectives in order!', pic: '/pics/core-c45-b4-ch2-map.webp', alt: 'Six boys and Zeidy study the old harbor map',

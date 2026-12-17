@@ -47,7 +47,7 @@ GRU({
     T('Avrumi rolled the map and studied it.', ['rolled', 'studied'], TAPV, 'What did Avrumi do? He <b>rolled</b> and <b>studied</b>.', { hint: 'What did Avrumi do? Two things.' }),
     P(WAV, '<b>Nosson wondered about the newspaper.</b>', ['Nosson', 'wondered', 'newspaper'], 1, 'He did it in his mind: <b>wondered</b>.', { hint: 'What did Nosson do?' }),
     So(SEE, B3, [['climbed', 0], ['remembered', 1], ['attic', 2], ['knew', 1]], 'You can see: <b>climbed</b>. Inside: <b>remembered, knew</b>. A thing: <b>attic</b>.', { hint: 'Can you see it? Is it a thing?' }),
-    W('Who is right?', '<b>We tape the key under the box.</b>', ['Binyamin', 'Tape is a verb here.'], ['Tzvi Hirsch', 'Tape is a thing here.'], 0, 'We <b>tape</b> it: it is what we do. A verb.', { c: ['Nosson', 'Tape is a name here.'], pay: 'Binyamin got it!' })
+    W('Who is right?', '<b>We tape the key under the box.</b>', ['Binyamin', 'Tape is a verb here.'], ['Tzvi Hirsch', 'Tape is a thing here.'], 0, 'We <b>tape</b> it: it is what we do. A verb.', { c: ['Avrumi', 'Tape is a name here.'], pay: 'Binyamin got it!' })
   ],
   levels: ['Level 1: find the action', 'Level 2: what kind of word?', 'Level 3: use a strong verb'],
   L1: [
@@ -97,7 +97,7 @@ GRU({
     P(WAV, '<b>Tzvi Hirsch remembered the date.</b>', ['remembered', 'date', 'Tzvi Hirsch'], 0, 'He did it in his mind: <b>remembered</b>.'),
     So(SEE, B3, [['carried', 0], ['wondered', 1], ['attic', 2], ['knew', 1]], 'You can see: <b>carried</b>. Inside: <b>wondered, knew</b>. A thing: <b>attic</b>.'),
     B('Dovid raced down the hall.', STRONG, '<b>Raced</b> shows he went fast.', ['went', 'sat'], { show: S('Dovid went down the hall fast.') }),
-    W('Who is right?', '<b>Avrumi drew a map.</b>', ['Yehuda', 'Map is a verb here.'], ['Nosson', 'Map is a thing here.'], 1, '<b>A map</b> is a thing he drew. The verb is <b>drew</b>.', { c: ['Dovid', 'Map is a name here.'] }),
+    W('Who is right?', '<b>Avrumi drew a map.</b>', ['Yehuda', 'Map is a verb here.'], ['Tzvi Hirsch', 'Map is a thing here.'], 1, '<b>A map</b> is a thing he drew. The verb is <b>drew</b>.', { c: ['Dovid', 'Map is a name here.'] }),
     P('Which sentence uses <b>box</b> as a verb?', '', ['The box felt very heavy.', 'We box them up.', 'Zeidy has a box in the attic.'], 1, '<b>We box</b> them up: it is what we do.'),
     T('The boys wondered and waited.', ['wondered', 'waited'], TAPV, 'Two actions: <b>wondered</b> (inside) and <b>waited</b>.'),
     P(WAV, '<b>Binyamin guessed the street.</b>', ['street', 'Binyamin', 'guessed'], 2, 'He did it in his mind: <b>guessed</b>.'),

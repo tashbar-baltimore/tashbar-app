@@ -1841,21 +1841,21 @@
      },
      {
       "skill": "Negative numbers on a thermometer",
-      "lesson": "",
+      "lesson": "/g4-math/neg5.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g4-math/neg5.html",
       "game": "(game to find)",
-      "status": "built: Level 4 batch C (2L), testing; review next (MATH-L4-C)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-c-3g2.json); HoS look on the panel next (MATH-L4-C)"
      },
      {
       "skill": "The coordinate grid",
-      "lesson": "",
+      "lesson": "/g4-math/grid5.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g4-math/grid5.html",
       "game": "(game to find)",
-      "status": "built: Level 4 batch C (2L), testing; review next (MATH-L4-C)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-c-3g2.json); HoS look on the panel next (MATH-L4-C)"
      }
     ],
     "5": [
@@ -2937,7 +2937,7 @@
      },
      {
       "skill": "Pronouns",
-      "lesson": "",
+      "lesson": "/grammar/g3-51.html",
       "source": "her Grade 3 grammar book, lesson 64",
       "code": "GRAM.L03.37",
       "game": "The Switch Yard (level to come)"
@@ -3375,14 +3375,14 @@
     "5": [
      {
       "skill": "Sentences",
-      "lesson": "",
+      "lesson": "/grammar/g5-1.html",
       "source": "her Grade 5 grammar book, lesson 1",
       "code": "GRAM.L05.01",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commands and exclamations",
-      "lesson": "",
+      "lesson": "/grammar/g5-2.html",
       "source": "her Grade 5 grammar book, lesson 2-3 (book lessons joined: the review lesson goes to the game)",
       "code": "GRAM.L05.02",
       "game": "The Switch Yard (level to come)"

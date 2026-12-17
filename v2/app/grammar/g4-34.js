@@ -49,7 +49,7 @@ GRU({
     P(BJ, '<b>Dovid ran. Dovid hid.</b>', ['Dovid ran and hid.', 'Dovid ran, Dovid hid.', 'Dovid and ran hid.'], 0, 'Say Dovid once: <b>Dovid ran and hid.</b>', { hint: 'Say his name once.' }),
     B('Yehuda and Nosson looked upstairs.', JB, 'Same action: <b>Yehuda and Nosson looked upstairs.</b>', ['looks'], { show: S('Yehuda looked upstairs. Nosson looked upstairs.'), alt: ['Nosson and Yehuda looked upstairs.'], hint: 'Say looked upstairs once.' }),
     P(BJ, '<b>The box was there. The esrog was gone.</b>', ['The box was there, but the esrog was gone.', 'The box was there but, the esrog was gone.', 'The box was there the esrog was gone.'], 0, 'A comma, then but: <b>The box was there, but the esrog was gone.</b>'),
-    W('Who is right?', '<b>Tzvi ate. Tzvi left.</b> How do you join them?', ['Yehuda', 'Tzvi ate and left.'], ['Avrumi', 'Tzvi ate, Tzvi left.'], 0, 'Say Tzvi once: <b>Tzvi ate and left.</b>', { c: ['Dovid', 'Tzvi and ate left.'], pay: 'Yehuda got it!' })
+    W('Who is right?', '<b>Tzvi ate. Tzvi left.</b> How do you join them?', ['Avrumi', 'Tzvi ate and left.'], ['Binyamin', 'Tzvi ate, Tzvi left.'], 0, 'Say Tzvi once: <b>Tzvi ate and left.</b>', { c: ['Dovid', 'Tzvi and ate left.'], pay: 'Avrumi got it!' })
   ],
   levels: ['Level 1: pick the best join', 'Level 2: what do they share?', 'Level 3: build it'],
   L1: [
