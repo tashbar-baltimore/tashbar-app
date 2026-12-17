@@ -1,0 +1,120 @@
+{
+ "batch": "MATH-L6-B (g6-math dec7, frac7, expr7, eq7)",
+ "reviewer": "independent (built none of the Level 6 math, reviewed none of it before): session_01BjE2DcciZxfKEVDuXGmmGw, seat REV4",
+ "date": "2026-12-17",
+ "kind": "lesson review",
+ "how": "Read all four lessons line by line: every generator (place, mul, div, est; mul, whole, imp, fit, div; words, ev, root, like; undo, bar, neg, chk) worked through its ranges by hand, and the two-right test (PROMPT-V6 section 4 step 2) on every pick, Who's right? and story equation; every fixed item and big-moment answer worked from its words alone; the keypad compare checked (by value, so 2.40 = 2.4). Played all four at 1366x768 and 390x844 with misses: 8 OK, 0 fails; looked at the frac7 bar and the eq7 big moment at 390.",
+ "verdict": "Pass, all four, 0 wrong answers. Scores of 3: dec7 big (the why's place count on $4.80 and $1.20), expr7 teach (a rule that breaks on 'n less than 10'), eq7 check (the undo move named in the check).",
+ "lessons": {
+  "g6-math/dec7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "yes",
+   "wrong_answers": [],
+   "answers_checked": true,
+   "missing": [],
+   "change": [
+    "Big tags 2 and 3 (score 3): '0.5 \u00d7 $4.80' and '2.5 \u00d7 $1.20' show 2 places in the price, but the why says '5 \u00d7 48 = 240. Two places' and '25 \u00d7 12 = 300. Two places', so a boy who counts the places as taught (1 + 2 = 3) cannot follow it. Say it: '$4.80 is 4.8. 5 \u00d7 48 = 240. Two places: $2.40.' (or 5 \u00d7 480 = 2,400, three places: 2.400 = $2.40).",
+    "I.div with a whole-number divisor: when m \u00d7 c ends in 0 (m = 15, 25, 35 with an even c, or c = 5 with an even m) the number shown has no point ('3 \u00f7 2'), under 'The point goes straight up.' The answer is right; draw again when m \u00d7 c % 10 === 0 so the move he is told to make is on the screen.",
+    "Two-right test: the place pick's three choices are one digit string with 1, 2 and 3 places (pair() keeps the last digit non-zero, so no two read the same); est's three are powers of ten apart; hookb $37.50 / $3.75 / $0.38; who 0.6 / 6 / 0.06. One right each."
+   ]
+  },
+  "g6-math/frac7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "yes",
+   "wrong_answers": [],
+   "answers_checked": true,
+   "missing": [],
+   "change": [
+    "Two-right test: three() keeps only choices of three different values, so an unsimplified right answer (6/12) never shares a value with a slip; the recipe pick 3/8 / 3/4 / 6/4 and the Who's right? 3/8 / 4/6 / 3/6 have one right each. Every recipe worked by hand (3, 5, 3/8, 8, 9).",
+    "Small: 'How many 1/4s fit in 3?' reads hard aloud; 'How many quarters fit in 3?' when d is 2, 3 or 4 (halves, thirds, quarters)."
+   ]
+  },
+  "g6-math/expr7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "yes",
+   "wrong_answers": [],
+   "answers_checked": true,
+   "missing": [],
+   "change": [
+    "Teach 1 and the done line (score 3): 'Start with the letter. Then do what the words say.' is false for '10 minus n', '20 divided by n' and 'n less than 10' (10 \u2212 n). No item breaks it today, but it is the rule he takes away (section 4 step 1). Make it true: 'More than and less than: start with what comes after than.' ('4 less than n' \u2192 n \u2212 4; 'n less than 10' \u2192 10 \u2212 n).",
+    "Two-right test: words() never offers the other right order (5 + n, n \u00d7 5), so each pick has one right; like() keeps three different numbers and never 0n or 1n; the five orders (15, 39, 63, 51, 99) worked by hand."
+   ]
+  },
+  "g6-math/eq7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "yes",
+   "wrong_answers": [],
+   "answers_checked": true,
+   "missing": [],
+   "change": [
+    "Check (score 3, rule 5 'no hints'): the check's I.neg() says 'Solve. Add 7 to both sides.' / 'Take 7 from both sides.', which hands him the undo move the lesson is testing (I.undo asks exactly that). In the check say 'Solve.'; keep the move in practice Level 3.",
+    "Big moment: each story ends 'What is n?' but never says what n stands for; one line ('n is the sefer's price.') makes the equation pick a reading of the story, not of the numbers.",
+    "Two-right test: one-step equations have one solution, so chk()'s three values (right, wrong-move slip, near miss) have one right; undo()'s three moves use one number and only the opposite move gets n alone; the five story equations each have one right reading (n + 3 = 15, n \u00f7 4 = 9, 5n = 40, n \u2212 6 = 18, n + 7 = 20)."
+   ]
+  }
+ }
+}

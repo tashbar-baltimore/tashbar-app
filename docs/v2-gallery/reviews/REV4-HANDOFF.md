@@ -35,3 +35,9 @@ Taken over 2026-12-16 15:25 UTC from session_01BjE2DZ2iqoc2VZDc1hhDvv (its HANDO
 - Left failing (real): g0 next, g0 tens, g1 shp (my reviews, score 2, builders told in the queue rows); g1-words ws9b (REV5, false rule); fact1, fact2 (mine, wait for MATH-G8-FIX re-review by someone else); g5 ws27, ws28 (drafts, not asked yet); g3-14, g4-6 (AIM FOR: a decoy never right, builder says on purpose).
 - NEXT (exact): every review ask is taken or done. Check the queue for new asks (python over LANES: 'asked' with an empty Reviewed by), oldest first; never my own (fact1/fact2, g4/g5 math batches 6-8).
 - 2026-12-16 23:10 UTC: GRAM-G4-E-FIX re-review done, Pass all five (grammar-g4-e-fix-rev4.json). Between asks I hold 3G2 (Case Files): GAME-E4-2 people are in the Art Inbox but need a session that can save Drive files to disk.
+
+## 2026-12-17 03:15 UTC: session_01BjE2DcciZxfKEVDuXGmmGw holds REV4 (PROMPT-V6 seat 4; built nothing in 2.0)
+- GRAM-G4-F-FIX done 03:45: g4-26..29 Pass; g4-30 Needs work (quieter is a second right answer in 2 items). `grammar-g4-f-fix-rev4.json` (supersedes `grammar-g4-f-fix4.json`). Audit 272/277, unchanged.
+- MATH-L6-B done 04:20: Pass all four, 0 wrong (`math-l6-b-rev4.json`); 3s on dec7 big, expr7 teach, eq7 check. Audit 276/277.
+- NEXT (exact): the oldest queue row with an empty reviewer column or a RE-REVIEW ask (a g4-30 fix from 3L3 is fine for this session).
+- How: scratch runner as above (`run1.js`); screenshots go to `<G2SHOTS>/grammar/...`.
