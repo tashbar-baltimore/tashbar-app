@@ -750,6 +750,10 @@ something not taught by its rule's lesson. Please give it a second eye (PROMPT 5
   because the walk stopped the day the course ended, before a forgotten pasuk could slip. Now a boy forgotten after the course
   keeps coming 14 more days: all 62 skills are found again within 3 days and repaired (the warm-ups after the course work), and
   a skill never read again fails the sim. The sim prints "sweep: N skills forgotten and found again".
+- 2026-12-17 07:20: after REVIEW's stricter rule (a letter counts as taught only with its own dot), a boy at lesson 1 was asked to
+  catch כ (Chaf): Catch's fallback pair was the soft ב/כ. Now, with no two taught look-alikes yet, Catch takes his newest letter
+  that has a look-alike (lesson 1: catch בּ, not כּ; the untaught one only as the one not to catch). play-garden counts a lone
+  letter by REVIEW's rule too. play-catch, play-garden pass.
 - NEXT (PROOF): (1) done. (2) When SPINE removes the Extra practice door (B7 step 2):
   a check that no door leads to the old practice and each ONE-LADDER row's home exists. (3) After each SPINE/ITEMS change: re-run
   `SIM_SWEEP=1 sim-system.js`, spine.test, play-system, play-garden.

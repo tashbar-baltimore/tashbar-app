@@ -12,9 +12,9 @@ const root=path.join(__dirname,'../public'),art=path.join(__dirname,'../../art/s
 const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.startsWith('/sfx/')?path.join(art,path.basename(u)):u.startsWith('/art/')?path.join(art,'../pics',path.basename(u)):path.join(root,u==='/'?'index.html':u);
  fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end();}r.writeHead(200,{'Content-Type':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.html')?'text/html':f.endsWith('.png')?'image/png':f.endsWith('.jpg')?'image/jpeg':f.endsWith('.mp3')?'audio/mpeg':'application/octet-stream'});r.end(d);});});
 const NEK=/[\u05B0-\u05BB\u05C7]/;
-// taught before lesson i: a word reads only with what was taught; a lone letter with no nekudah (a catch orb, a build tile) only a taught letter
+// taught before lesson i: a word reads only with what was taught; a lone letter with no nekudah (a catch orb) only a taught letter, dot and all
 const taughtBy = i => { const K=C.knownAfter(i); return w => String(w).split(/\s+/).filter(Boolean).every(x=>{ if(!/[א-ת]/.test(x)) return true;
-  const cs=T.clusters(x); if(cs.length===1 && !NEK.test(cs[0].m)) return [...K].some(k=>k.normalize('NFD').replace(/[\u05C1\u05C2\u05BC]/g,'')===cs[0].b || k===cs[0].b);
+  const cs=T.clusters(x); if(cs.length===1 && !NEK.test(cs[0].m)) return [...K].some(k=>k.normalize('NFC')===x.normalize('NFC'));   // the dot counts: Beis is not Veis, Shin is not Sin (REVIEW)
   return C.can(x,K) && !(T.DOUBLE(x)&&!K.has('dagesh')); }); };
 const land = s => { const L=C.LANDS[s.u]; return L && (L.name||L.t||String(L)); };
 const BOYS = [[0,'at his first lesson'], [C.SEQ.findIndex(s=>s.id==='n:כּ'),'placed at Kaf'], [C.SEQ.findIndex(s=>/Tower/i.test(land(s)||'')),'placed at the Nekudos Tower'], [55,'placed at lesson 56']];
