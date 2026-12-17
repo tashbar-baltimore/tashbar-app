@@ -9,7 +9,7 @@ import { joined } from './art.js';
 import { AU } from './audio.js';
 
 export const DW = 2.15, DH = 3.2, WH = 4.7, WT = 1.5, BOY_H = 1.75;
-export const HEB = "'MD3Heb','Frank Ruhl Libre','Noto Serif Hebrew',serif", LAT = "'Trebuchet MS','Segoe UI',system-ui,Arial,sans-serif";
+export const HEB = "'MD3Heb','Frank Ruhl Libre','Noto Serif Hebrew',serif", LAT = "'Andika','Trebuchet MS','Segoe UI',system-ui,Arial,sans-serif";
 export const P = { x: 0, z: 0, y: 0, vy: 0, lane: 1, speed: 0, lean: 0, fall: 0, fallWall: null, knock: 0, land: 0, takeoff: 0, air: false, lock: -1, stumble: 0, dist: 0, step: 0 };
 export const R = { on: false, walls: [], orbs: [], rocks: [], chests: [], storm: 0, gold: 0, shake: 0, swoop: 0, slowT: 0, timeScale: 1, ride: false, streak: 0, base: 13.5, boost: 0, paused: false, wait: false, go: false,
   focus: false, reduce: false, camp: null, ended: false, endT: 0, t: 0, camRoll: 0, dip: 0, mode: 'title', friends: [], hooks: {}, dark: 0, gustT: 0 };
