@@ -15,6 +15,9 @@
    TWO-RIGHT TEST (PROMPT-V6 4.2): every kind item was read with each other kind; no item is a strong command with !, no
      item hides its end mark (MISTAKES 50), and every 'asked ... ' line keeps the past so no tense decoy is also right
      ('where the tape is' is right English, so 'is' is never a tile); build decoys are wrong English ('?', 'should'); 'did' is never a tile ('Ezra did ask who made it.' is right English).
+   END MARKS SHOWN (MISTAKES 32 against 50): hiding the mark would make every statement an exclamation too (MISTAKES 50), so
+     the marks stay; the thinking is in the lines that end with a period (statement, command or a told-about question),
+     and every kind is the answer in practice and the check.
    Builds on: Level 4, Lessons 1 and 2 (four kinds of sentences; subjects and predicates). Engine: gr-unit.js (C.per 5: 15 in practice). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var KIND = 'What kind of sentence is it?';
