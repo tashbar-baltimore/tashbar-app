@@ -3,7 +3,7 @@
 Seat RD (PROMPT-V6 section 2, seat 4). Source: `docs/v2-all/khaver-core/sources/canva.md` section 4. Rules read at e6051767e.
 
 ## Done
-- 2026-12-17 23:05, session_01NmKrTiFS9VaB1h7DrdHx4t: **step 1, the skill list.** `program.json` "Reading comprehension" now has her ladder,
+- 2026-12-17 22:58, session_01NmKrTiFS9VaB1h7DrdHx4t: **step 1, the skill list.** `program.json` "Reading comprehension" now has her ladder,
   50 skills, codes `RDG.Lnn.mm` (READ.Lnn is taken by the quiz show; READ.COMP / READ.LIT are 1.0's codes in the Review Rooms):
   Levels 1-2 her decodable stories (5 each), Level 3 Reaching Higher (9), Level 4 (8), Level 5 (7), Levels 6-8 Expressions and her
   routines (6, 5, 5). Each Level 3-5 row carries its word-study strand in `note` (her growing homophone review: where/were/wear,
@@ -18,7 +18,7 @@ Seat RD (PROMPT-V6 section 2, seat 4). Source: `docs/v2-all/khaver-core/sources/
   placed them (L4: 1-2, L5: 4, 9, L6: 6, 12, L7: 13, L8: the rest).
 - Reading questions are taps (PROMPT-V6 seat 4): "what do you think, and why?" is a pick of the reason that fits his choice, never writing.
 
-- 23:40 r3-1 The Snow Nose (RDG.L03.01, find the detail) built in `v2/app/reading/` on the library's g1-snow pictures: plays to Done at
+- 23:00 r3-1 The Snow Nose (RDG.L03.01, find the detail) built in `v2/app/reading/` on the library's g1-snow pictures: plays to Done at
   1366 (3 stars) and 390 with misses; rule 11 check 0 flags (scratch tool: every word against decodable.py's rules with Level 2 Units
   1-30 taught; the stories are told in the present with plain past forms, since no Level 2 unit teaches -ed/-ing/-est).
 - Wiring (small, shared): the play test lists reading/r3-1; audit.py reads the Level from reading/rN-; choices.js reads reading/ with
