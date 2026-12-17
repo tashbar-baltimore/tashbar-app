@@ -1,5 +1,20 @@
 # The Switch Yard: great-game score (GDIR, RULES 16)
 
+# RE-SCORE 2026-12-17 04:55 UTC (GDIR), version 905c6224: after 3G's SW-GDIR-1 upgrade
+
+Played again from the title at 1366 and 390 (first line, Sentence or Fragment), 2 misses each.
+- **Better:** the painted station with its clock fills the back of the yard; Reb Yona (painted) stands on the platform; between turns the train rolls in with the car's words on a big sign; real music (`game-music-play`) with rail, lever and coupling sounds; the opening now gives a goal ("Families are waiting to go home. The trains leave at 8 o'clock, when they are full.").
+- **Still the same in the "tap every car" turns (every turn of this first line):** the white list card covers the station, the train and Reb Yona while he chooses, and a miss is the same paragraph under the list ("It goes to Sentence. It has a naming part (The rain) and a telling part ..."); on the phone the card fills the screen. The block man in the corner is still there. The single-car lever turns (later lines) were not reached this round.
+
+| 1 story | 2 suspense | 3 movement | 4 graphics | 5 feel | 6 mistakes | 7 new | 8 progress | 9 sound | 10 skill |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 2 | 3 | 3 | 3 | 2 | 3 | 4 | 4 | 3 |
+
+**The one change that lifts most now (mistakes 6, skill 10, movement 3 at once):** in a "tap every car" turn, put the cars on the track (each a car with its words, as the rolling car now shows) and let him tap them there; the list card goes. A wrong car then tips or rolls onto the wrong track in the yard with one short line, as the single-car turns do.
+
+---
+
+
 **Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 03:16 UTC. Never built any of this game.
 **Version played:** `claude/v2-all` at d83cb80b.
 **How:** built 2.0, played as a boy at 1366x768 and 390x844 from the title (a new boy: Reb Yona's opening, then the first line, "Sentence or Fragment"), 9 turns each with 2 misses on purpose. Speech caught; sounds counted (made-up tones, **no music file played**). Waits between turns (8-28 s) were under software graphics here: **measure on a Chromebook** before trusting them.
