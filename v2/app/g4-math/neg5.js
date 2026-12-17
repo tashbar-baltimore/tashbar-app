@@ -46,7 +46,7 @@
       return { kind: 'sign', a: a, b: b, la: dg(a), lb: dg(b), n: g, say: 'Compare. Tap <, = or >.', short: dg(a) + ' ? ' + dg(b),
         why: 'Up the thermometer is warmer. ' + dg(Math.max(a, b)) + ' is higher. So <b>' + dg(a) + ' ' + (g === '>' ? '&gt;' : '&lt;') + ' ' + dg(b) + '</b>.' }; },
     /* the coldest of three */
-    cold: function () { var t = mix([-R(6, 10), -R(1, 5), R(1, 9)]), lo = Math.min.apply(null, t);
+    cold: function () { var t = mix([-R(7, 10), -R(1, 4), R(2, 9)])   /* 3 or more apart: labels never touch (MATH-L4-C note 1) */, lo = Math.min.apply(null, t);
       return { kind: 'pick', say: 'Which morning was the coldest?', show: line(t), opts: t.map(dg), right: t.indexOf(lo), n: dg(lo), short: 'coldest of ' + t.map(sg).join(', '),
         why: 'Coldest is lowest, furthest left: <b>' + dg(lo) + '</b>.' }; },
     /* how many degrees apart: across 0 most of the time */

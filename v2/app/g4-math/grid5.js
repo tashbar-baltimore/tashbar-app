@@ -11,7 +11,7 @@
    Mistake met head-on: (5, 3) plotted for (3, 5) (up first). Big moment: the treasure hunt, five clues. */
 (function () {
   var R = PV.rnd, B = G4.big;
-  var PIC = { scene: '/pics/chess-pieces-on-board.webp', alt: 'Chess pieces standing on a chess board',
+  var PIC = { scene: '/pics/kabc-pic-map.webp', alt: 'A folded paper map with a dashed red path and a red X',
     end: '/pics/compass-blue-dial.webp', ealt: 'A compass with a blue dial and a red needle',
     avi: '/pics/core-f-cast-avi.webp', shmuli: '/pics/core-f-cast-shmuli.webp', eli: '/pics/core-f-cast-eli.webp', dovid: '/pics/core-f-cast-dovid.webp' };
   var Q = '<span style="color:#e0452b">?</span>';
@@ -22,7 +22,7 @@
   var same = function (p, q) { return p[0] === q[0] && p[1] === q[1]; };
   /* a grid 0-10 to look at (the same drawing as the plot kind), with labelled points */
   var grid = function (pts, o) { o = o || {}; var M = 10, cs = 30, ox = 30, oy = 10, gx = function (x) { return ox + x * cs; }, gy = function (y) { return oy + (M - y) * cs; };
-    var h = '<svg viewBox="0 0 ' + (ox + M * cs + 16) + ' ' + (oy + M * cs + 34) + '" style="width:' + (o.w || 300) + 'px;max-width:86vw;height:auto" role="img" aria-label="a grid with points">';
+    var h = '<svg viewBox="0 0 ' + (ox + M * cs + 16) + ' ' + (oy + M * cs + 34) + '" style="width:' + (o.w || 380) + 'px;max-width:86vw;height:auto" role="img" aria-label="a grid with points">';
     for (var i = 0; i <= M; i++) { h += '<line x1="' + gx(i) + '" y1="' + gy(0) + '" x2="' + gx(i) + '" y2="' + gy(M) + '" stroke="' + (i ? '#e2d3b6' : '#3a2510') + '" stroke-width="' + (i ? 1.2 : 2.5) + '"/><line x1="' + gx(0) + '" y1="' + gy(i) + '" x2="' + gx(M) + '" y2="' + gy(i) + '" stroke="' + (i ? '#e2d3b6' : '#3a2510') + '" stroke-width="' + (i ? 1.2 : 2.5) + '"/>' +
       '<text x="' + gx(i) + '" y="' + (gy(0) + 22) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#2a1a08">' + i + '</text>' + (i ? '<text x="' + (ox - 10) + '" y="' + (gy(i) + 5) + '" text-anchor="end" font-size="14" font-weight="800" fill="#2a1a08">' + i + '</text>' : ''); }
     if (o.walk) h += '<polyline points="' + o.walk.map(function (p) { return gx(p[0]) + ',' + gy(p[1]); }).join(' ') + '" fill="none" stroke="#2e7d3b" stroke-width="4" stroke-dasharray="7 5"/>';
@@ -63,7 +63,7 @@
   var S = [], bx = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The treasure hunt', run: function (sc) {
     PV.show(sc, STAGE.say('Rebbe hid five <em>clues</em> in the yard.') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>A chess board names each square.</p><p>Rebbe drew the yard as a grid.</p><p>Each clue sits at two numbers.</p></div></div>');
+      '<p>A map shows where to go.</p><p>Rebbe drew the yard as a grid.</p><p>Each clue sits at two numbers.</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The treasure hunt', run: function (sc) {
