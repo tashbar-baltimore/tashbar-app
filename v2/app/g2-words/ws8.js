@@ -234,6 +234,7 @@ WSU({
 "say": "badge"
 }
 ],
+"c": "bage",
 "right": 1,
 "why": "Short a, then /j/ at the end: write <b>dge</b>. <b>badge</b>.",
 "pay": "Avi used the dge rule!",

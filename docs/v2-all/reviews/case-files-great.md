@@ -1,6 +1,6 @@
 # The Case Files: great-game score (GDIR, RULES 16)
 
-**Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 04:20 UTC. Never built any of this game.
+**Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 03:18 UTC. Never built any of this game.
 **Version played:** `claude/v2-all` at 0b3d78a9 (with 3G2's 'Keep the marks' and HOS LOOK page).
 **How:** built 2.0, played as a new boy from the title at 1366x768 and 390x844: Reb Tzvi's opening, Market Street ("Asking or telling: end marks"), 9 notes each with 2 misses on purpose. Speech caught; sounds counted (made-up tones, **no music file played**). The finale and later streets were not reached.
 

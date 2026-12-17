@@ -232,7 +232,7 @@ WSU({
 "who": "Avi",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park with a big tree and a bench",
-"text": "Abba and I went on a trip to a lake. We sat neer the dock. The sky was cleer. A deer came to drink. It had a bug on its eer! Abba said, Sit hear and do not jump up. Then a man with a fish speer came by, and the deer ran off. At six, Abba let me stear the boat home.",
+"text": "Abba and I went on a trip to a lake. We sat neer the dock. The sky was cleer. A deer came to drink. It had a bug on its eer! Abba said, \"Sit hear and do not jump up.\" Then a man with a fish speer came by, and the deer ran off. At six, Abba let me stear the boat home.",
 "fix": [
 [
 "neer",

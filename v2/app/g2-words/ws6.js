@@ -234,6 +234,7 @@ WSU({
 "say": "nose"
 }
 ],
+"c": "noze",
 "right": 1,
 "why": "Long o: add a silent <b>e</b>. <b>nose</b>.",
 "pay": "Avi added the silent e!",

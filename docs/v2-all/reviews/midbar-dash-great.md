@@ -1,6 +1,6 @@
 # Midbar Dash: great-game score (GDIR, RULES 16)
 
-**Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 05:00 UTC. Never built any of this game.
+**Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 03:28 UTC. Never built any of this game.
 **Version played:** `claude/v2-all` at 57dc7fd1 (built game `v2/app/games/midbar-dash/`).
 **How:** built 2.0; title at 1366x768; at 390x844 a new boy: Play, the story, the 3 meet cards, then the first run (World 1, Aleph to Hei) with doors taken at random by arrow keys (so mostly misses). Speech caught. The music is made in code per world (`audio.js`), not heard here. The Great Gate and later worlds were not reached.
 

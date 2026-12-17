@@ -95,3 +95,31 @@ HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.
 - GAMES-SKY-2 brought in (2026-12-16): game-tex-skin, -hair, -beard, -cloth-white, -cloth-dark, -wool-black, -leather, game-face-boy, game-face-guide, game-sky-title (art/ + catalog rows); applied in world.js (PAINT, face sheets) and game.js (title painting). Next: look closely at the faces at 1366 and 390 in play (a close camera shot would help), then ask a re-review that includes the look.
 - Level 6 added (chapter 8, X7 P7 I7 I8 V7 Q7) for 2L's Level 6 map rows; test plays V7 on a phone. Next: a re-review that covers the painted people and Level 6 (SKY-2G2-FIX2 row updated).
 - 2L review (SKY-2G2-FIX2) fixed: Fix-it-on-a-fitting-beam scoring bug, WHY names the friend, no hollow on the friend's short beam. Re-review asked: SKY-2G2-FIX3 (also covers the painted people and Level 6). Next: while it waits, review the oldest unclaimed queue row.
+
+## Seat 2G2, session_01RmCu9pEPE7wsbfQ31woUCD (2026-12-17, PROMPT-V6 seat 1): rule 15 built
+- Done: the HoS's rule-15 note and REV5's musts (card, 'Rule 15 built'). world.js: `buildSafety` (a rope net under every gap and a rope ladder
+  up the near cliff, rope texture and plank wood), `startDrop`/`stepDrop` (short: walk out, creak, give way, drop, bounce, walk to the ladder,
+  climb, home), `startTip`/`stepTip` (long: teeter on the far rim, slide off), `showRight` (gold outline of the right length), shots 'react'
+  and 'rim', mood 'climb'; `build(v, r, onDone, look, onFall)`: onFall fires when it gives way or starts to teeter. game.js: `missNow` (the miss
+  counts at the fall; the keypad steps aside), `miss` (one line, then fixMode); no WHY card and no lightning on a miss; It fits pays nothing;
+  Who's right? 3 friends. Test: a miss must fall or tip, no WHY card, one short line; a right It fits must not pay.
+- Decided: the boy falls alone (Reb Ezra waits at the ladder: an older man in a hat dropping into a net is not the gentle picture asked for).
+  The fix line still names the answer ('Too short! 6 × 7 = 42.'): he types it to build it right, unpaid, as before.
+- GREAT-GAMES self-score (before review): story 3, suspense 4, movement 4, painted graphics 3, feel 4, mistakes 4, something new 4,
+  progress 4, sound and music 3, skill is the action 5. Weakest: story (the opening is read, not shown), graphics (code-built figures,
+  box planks), sound (speech is the browser voice; no creak or net sound files).
+## Next (exact)
+1. SKY-R15 waits for review (LANES). While it waits (review gate): no new Sky step that needs review; GAMES-SKY-3 is only a re-send of GAMES-SKY-2
+   (already in art/, docs/art-orders/GAMES-SKY-2.md line 1): nothing to bring in. Review the oldest unclaimed queue row.
+2. Then the weakest GREAT-GAMES score first: story 3 -> a shown opening (camera flies over the cut-off villages, the broken old bridge,
+   Reb Ezra's voice line, 3 short lines), and a chapter line on the map that moves the story on.
+## Stand-ins (RULES 17, 2026-12-17): drawn in code or not painted for this game, each on order
+| Stand-in | Where | Order |
+|---|---|---|
+| the boy, Reb Ezra, the finale villagers: figures built from capsules and spheres (GAMES-SKY-2 paint and faces on them) | `world.js` person(), pose() | GAMES-SKY-4 items 1-3 |
+| the plank cart (boxes and cylinders) | `world.js` cart | GAMES-SKY-4 item 4 |
+| pines, rocks (shared library models game-pine-2, game-rock-2) | `world.js` landmark(), island() | GAMES-SKY-4 items 5-6 |
+| no story opening shown (read in a card) | `game.js` title | GAMES-SKY-4 items 7-9 |
+| kept, allowed by RULES 17 (3D shapes under painted textures): islands, spires, planks, ropes, the safety net and ladder, market stalls, mill, well | | none needed |
+| still library models, not painted for this game: houses, gate, lanterns, crystal, eagle, snowy peaks | | next kit if the reviewer or GDIR asks; HOS QUESTION: may shared library models painted for the games sprint stay? |
+Order GAMES-SKY-4 sent 2026-12-17 (Gmail thread 1a2820f7b2d07891), `docs/art-orders/GAMES-SKY-4.md`. The game is not done while this list has rows.
