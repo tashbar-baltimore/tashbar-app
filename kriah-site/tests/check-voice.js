@@ -24,5 +24,9 @@ for(const [where, t] of lines){ if(!t) continue; const m = S.machineOk(String(t)
 ['Read these. The gate opens!', 'Let there be light!', 'Who is reading today?', 'Long words! Cross the bridge!', 'Okay, say it again!']
   .forEach(t => ok(S.machineOk(t) === t, `plain English is spoken: "${t}"`));
 ok(spoken >= 20, `most course lines are plain English and spoken (${spoken})`);
+// every fixed line the code speaks is on the recording list (VOICE-LINES.md), so nothing is left to the machine voice for good
+{ const fs = require('fs'), dir = path.join(__dirname, '../public'), list = fs.readFileSync(path.join(__dirname, '../VOICE-LINES.md'), 'utf8');
+  fs.readdirSync(dir).filter(f => f.endsWith('.js')).forEach(f => { const src = fs.readFileSync(path.join(dir, f), 'utf8');
+    for(const m of src.matchAll(/KKSay\.speak\(([^;]*?)\)\s*[;}]/g)) for(const q of m[1].matchAll(/'([^']{3,})'/g)) ok(list.includes(q[1]), f + ': "' + q[1] + '" is spoken but not on VOICE-LINES.md'); }); }
 console.log(fails ? `check-voice: ${fails} of ${n} FAILED` : `check-voice: all passed (${lines.length} course lines: ${silent} with Hebrew stay silent, ${spoken} spoken)`);
 process.exit(fails ? 1 : 0);
