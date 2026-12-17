@@ -16,7 +16,7 @@ var FITS = 'Which word fits?';
 var SORT = 'Preposition or not? Sort.';
 GRU({
   id: 'gr-g2-30', code: 'GRAM.L02.29',
-  skill: 'I can use in, on, under, by and behind.',
+  skill: 'I can use five words that tell where.',
   builds: 'Lesson 29: adverbs that tell where',
   alt: { 'Eli sits by Shmuli.': ['Shmuli sits by Eli.'] },
   photos: [['/pics/g1-tooth-p2.webp', 'Shmuli bites the toast and his tooth comes out'], ['/pics/g1-tooth-p5.webp', 'Everyone looks for the tooth'], ['/pics/g1-tooth-p8.webp', 'Shmuli holds up the tiny tooth']],
@@ -30,9 +30,9 @@ GRU({
     P('Which word tells where?', S('Abba looks outside.'), ['Abba', 'looks', 'outside'], 2, 'Where does Abba look? <b>Outside</b>.')
   ],
   teach: [
-    { label: 'in', title: 'A preposition tells <em>where</em>.', text: 'The tooth is in the jam.',
+    { label: 'in', title: 'A preposition can tell <em>where</em>.', text: 'The tooth is in the jam.',
       steps: [['Where is the tooth? <b>In the jam</b>.', [3, 4, 5], 'hA'], ['<b>In</b> is the preposition.', [3], 'hB']],
-      end: 'A preposition tells where.' },
+      end: 'These prepositions tell where: in, on, under, by, behind.' },
     { label: 'on, under', title: '<em>On</em> and <em>under</em>.', text: 'The toast is on the plate. Hop is under the chair.',
       steps: [['<b>On</b>: on top of the plate.', [3], 'hA'], ['<b>Under</b>: below the chair.', [9], 'hB']],
       end: 'on the plate, under the chair' },
@@ -47,7 +47,7 @@ GRU({
     T('Hop hid under the chair, and the tooth was in the jam.', ['under', 'in'], PREP, '<b>Under</b> the chair. <b>In</b> the jam.', { hint: 'Which words tell where, before a noun?' }),
     P(FITS, S('The toast is ___ the plate. (It is on top of it.)'), ['under', 'on', 'behind'], 1, 'On top: <b>on</b> the plate.', { hint: 'Read the note.' }),
     B('Hop hid under the chair.', 'Build it.', 'Below the chair: <b>under</b>.', ['hiding'], { show: S('Where did Hop hide? Below the chair.'), hint: 'Below means under.' }),
-    W('Who\'s right?', 'Which word fits? Eli sits ___ Abba. (He is next to Abba.)', ['Avi', 'behind'], ['Chaim', 'by'], 1, 'Next to: <b>by</b>.', { c: ['Dovid', 'under'], hint: 'Read the note: next to.', pay: 'Chaim got it!' })
+    W('Who\'s right?', 'Which word fits? Eli sits ___ Abba. (He is next to Abba.)', ['Binyamin', 'Behind. He sits in back.'], ['Yossi', 'By. By means next to.'], 1, 'Next to: <b>by</b>. Behind means in back of. Under means below.', { c: ['Dovid', 'Under. He sits down low.'], hint: 'Read the note: next to.', pay: 'Yossi got it!' })
   ],
   levels: ['Level 1: find the preposition', 'Level 2: pick the right one', 'Level 3: build it'],
   L1: [
@@ -60,7 +60,7 @@ GRU({
   ],
   L2: [
     P(FITS, S('Hop is ___ the jar. (Hop is in back of it.)'), ['behind', 'in', 'on'], 0, 'In back of: <b>behind</b>.'),
-    W('Who\'s right?', 'Which word fits? The tooth is ___ the toast. (It is on top of it.)', ['Avi', 'under'], ['Naftali', 'on'], 1, 'On top: <b>on</b>.', { c: ['Dovid', 'behind'] }),
+    W('Who\'s right?', 'Which word fits? The tooth is ___ the toast. (It is on top of it.)', ['Avrumi', 'On. On means on top.'], ['Avi', 'Under. The tooth is little.'], 0, 'On top: <b>on</b>. Under means below. Behind means in back of.', { c: ['Shaul', 'Behind. It is hard to see.'] }),
     So(SORT, PN, [['on', 0], ['plate', 1], ['by', 0], ['looked', 1]], 'Prepositions: <b>on, by</b>.'),
     P(FITS, S('Shmuli sits ___ Eli. (He is next to Eli.)'), ['by', 'in', 'under'], 0, 'Next to: <b>by</b>.'),
     P('Which word is a preposition?', S('Hop sat behind the bread box.'), ['sat', 'behind', 'box'], 1, '<b>Behind</b> the bread box: it tells where.'),
@@ -90,6 +90,7 @@ GRU({
   mixed: [
     P('Which word tells how?', S('Shmuli smiles happily.'), ['Shmuli', 'smiles', 'happily'], 2, 'How does he smile? <b>Happily</b>.'),
     P(FITS, S('Shmuli\'s tooth is ___ than Abba\'s.'), ['smaller', 'smallest', 'small'], 0, 'Than: two. <b>Smaller</b>.'),
+    P(FITS, S('Hop is ___ the box. (Hop is inside it.)'), ['on', 'in', 'by'], 1, 'Inside: <b>in</b>.'),
     P('Which one is right?', '', ['Eli has a apple.', 'Eli has an apple.', 'Eli has an apples.'], 1, 'Apple starts with a: <b>an apple</b>.'),
     P('Which word tells what kind?', S('Eli ate red jam.'), ['ate', 'red', 'jam'], 1, 'What kind of jam? <b>Red</b>.')
   ],
@@ -99,7 +100,7 @@ GRU({
     T('Hop is on the cloth, and Eli is by the table.', ['on', 'by'], PREP, '<b>On</b> the cloth. <b>By</b> the table.'),
     B('Hop hid under the chair.', 'Build it.', 'Below: <b>under</b> the chair.', ['hiding'], { show: S('Where did Hop hide? Below the chair.') }),
     P(FITS, S('Hop hides ___ the bread box. (Hop is in back of it.)'), ['on', 'behind', 'in'], 1, 'In back of: <b>behind</b>.'),
-    W('Who\'s right?', 'Which word fits? The cup is ___ the jar. (It is next to the jar.)', ['Avi', 'in'], ['Dovid', 'by'], 1, 'Next to: <b>by</b>.', { c: ['Chaim', 'under'] }),
+    W('Who\'s right?', 'Which word fits? The cup is ___ the jar. (It is next to the jar.)', ['Yehuda', 'In. A jar can hold a cup.'], ['Chaim', 'Under. The jar is on top.'], 2, 'Next to: <b>by</b>. In means inside. Under means below.', { c: ['Shimon', 'By. By means next to.'] }),
     So(SORT, PN, [['in', 0], ['toast', 1], ['under', 0], ['bit', 1]], 'Prepositions: <b>in, under</b>.'),
     P(FITS, S('The tooth is ___ the plate. (It is on top of it.)'), ['by', 'under', 'on'], 2, 'On top: <b>on</b>.'),
     B('The tooth was in the jam.', 'Build it.', 'Inside: <b>in</b> the jam.', ['jams'], { show: S('Where was the tooth? Inside the jam.') }),
@@ -107,6 +108,6 @@ GRU({
     P(FITS, S('Eli stands ___ Abba. (He is next to Abba.)'), ['behind', 'by', 'in'], 1, 'Next to: <b>by</b>.'),
     GR.spell('under', 'Spell the preposition.', 'Shmuli looks ___ the table.', 'Below: <b>under</b>.', { tiles: ['u', 'n', 'd', 'e', 'r', 'a'], boxes: 6 })
   ],
-  done: { say: 'I can use in, on, under, by and behind!', pic: '/pics/g1-tooth-p8.webp', alt: 'Shmuli grins with a gap in his front teeth and holds up the tiny tooth on his fingertip while Eli and Abba laugh and Hop peeks from Abba\'s apron pocket',
+  done: { say: 'I can use five words that tell where!', pic: '/pics/g1-tooth-p8.webp', alt: 'Shmuli grins with a gap in his front teeth and holds up the tiny tooth on his fingertip while Eli and Abba laugh and Hop peeks from Abba\'s apron pocket',
     made: 'Eli\'s tooth note you fixed', home: 'Hide a toy. Say where it is: under, behind, in.' }
 });

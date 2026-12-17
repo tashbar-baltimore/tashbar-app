@@ -33,7 +33,7 @@ GRU({
   teach: [
     { label: '-er', title: 'Add <em>-er</em> to compare two.', text: 'Pita is slower than Hop.',
       steps: [['Two animals: <b>Pita</b> and <b>Hop</b>.', [0, 4], 'hA'], ['Slow + er: <b>slower</b>.', [2], 'hB'], ['<b>Than</b> is the clue: two.', [3], 'hD']],
-      end: 'Two? Add -er.' },
+      end: 'Two? Add -er to most short words.' },
     { label: '-est', title: 'Add <em>-est</em> for three or more.', text: 'Hop is the smallest of all.',
       steps: [['Small + est: <b>smallest</b>.', [3], 'hB'], ['<b>Of all</b> is the clue: three or more.', [4, 5], 'hD']],
       end: 'Three or more? Add -est.' },
@@ -45,7 +45,7 @@ GRU({
     T('Pita is slower than Hop, and Hop is the smallest of all.', ['slower', 'smallest'], CMP, '<b>Slower</b> compares two. <b>Smallest</b> compares all.', { hint: 'Look for -er and -est.' }),
     P(FITS, S('The rope is ___ than the stick.'), ['long', 'longer', 'longest'], 1, 'Than: two things. <b>Longer</b>.', { hint: 'Find the clue word.' }),
     B('Pita is slower than Hop.', 'Build it. Compare Pita and Hop.', 'Two animals, than: <b>slower</b>.', ['slowest'], { show: S('Pita is slow. Hop is fast.'), hint: 'Than means two.' }),
-    W('Who\'s right?', 'Which word fits? Hop is ___ than Pita.', ['Avi', 'smallest'], ['Chaim', 'smaller'], 1, 'Than: two animals. <b>Smaller</b>.', { c: ['Dovid', 'small'], hint: 'Find the clue: than.', pay: 'Chaim got it!' })
+    W('Who\'s right?', 'Which word fits? Hop is ___ than Pita.', ['Avi', 'Smallest. Hop is very small.'], ['Yehuda', 'Smaller. Than means two.'], 1, 'Than: two animals. <b>Smaller</b>. The -est ending is for three or more.', { c: ['Shimon', 'Small. It needs no ending.'], hint: 'Find the clue: than.', pay: 'Yehuda got it!' })
   ],
   levels: ['Level 1: find the clue', 'Level 2: pick the ending', 'Level 3: build and spell it'],
   L1: [
@@ -58,7 +58,7 @@ GRU({
   ],
   L2: [
     P(RIGHT, '', ['Pita is the slower of all.', 'Pita is the slowest of all.', 'Pita is the slow of all.'], 1, 'Of all: <b>slowest</b>.'),
-    W('Who\'s right?', 'Which word fits? This puddle is ___ than that one.', ['Avi', 'deepest'], ['Naftali', 'deeper'], 1, 'Than: two puddles. <b>Deeper</b>.', { c: ['Dovid', 'deep'] }),
+    W('Who\'s right?', 'Which word fits? This puddle is ___ than that one.', ['Akiva', 'Deeper. Than compares two puddles.'], ['Binyamin', 'Deepest. It is very deep.'], 0, 'Than: two puddles. <b>Deeper</b>. The -est ending is for three or more.', { c: ['Dovid', 'Deep. Than needs no ending.'] }),
     So(SORT, EE, [['Eli is quick___ than Pita.', 0], ['This is the warm___ day of all.', 1], ['Hop is short___ than Eli.', 0], ['Pita is the loud___ of the three.', 1]], 'than: <b>-er</b>. of all, of the three: <b>-est</b>.'),
     P(FITS, S('Shmuli\'s rope is the ___ of the three.'), ['shorter', 'short', 'shortest'], 2, 'Of the three: <b>shortest</b>.'),
     P(RIGHT, '', ['Pita is tall than Hop.', 'Pita is taller than Hop.', 'Pita is tallest than Hop.'], 1, 'Than: two. <b>Taller</b>.'),
@@ -87,7 +87,8 @@ GRU({
     fix: B('Pita is the slowest of all.', 'Fix it. Build it right.', 'Of all: <b>slowest</b>.', ['slower']) },
   mixed: [
     P(RIGHT, '', ['Eli ate a apple.', 'Eli ate an apple.', 'Eli ate an apples.'], 1, 'Apple starts with a: <b>an apple</b>.'),
-    P('Which word tells what kind?', S('Pita ate a ripe fig.'), ['picked', 'ripe', 'fig'], 1, 'What kind of fig? <b>Ripe</b>.'),
+    P('Which word tells what kind?', S('Pita ate a ripe fig.'), ['Pita', 'ripe', 'fig'], 1, 'What kind of fig? <b>Ripe</b>.'),
+    P(FITS, S('Today is ___ than yesterday.'), ['warm', 'warmer', 'warmest'], 1, 'Than: two days. <b>Warmer</b>.'),
     P('Which short word means the same?', S('I am in the mud.'), ['we\'re', 'I\'m', 'he\'s'], 1, 'I am: <b>I\'m</b>.'),
     P('What can take the place of the bold?', S('<b>Zeidy</b> pulls the rope.'), ['He', 'They', 'It'], 0, 'One man: <b>he</b>.')
   ],
@@ -97,7 +98,7 @@ GRU({
     So(SORT, EE, [['The fig is sweet___ than the plum.', 0], ['Pita is the slow___ of all.', 1], ['Zeidy is old___ than Eli.', 0], ['Hop is the small___ of the three.', 1]], 'than: <b>-er</b>. of all, of the three: <b>-est</b>.'),
     B('Hop is the smallest of all.', 'Build it.', 'Of all: <b>smallest</b>.', ['smaller']),
     P(RIGHT, '', ['Zeidy is the tallest of all.', 'Zeidy is the taller of all.', 'Zeidy is the tall of all.'], 0, 'Of all: <b>tallest</b>.'),
-    W('Who\'s right?', 'Which word fits? The hay is ___ than the mud.', ['Avi', 'softest'], ['Dovid', 'softer'], 1, 'Than: two things. <b>Softer</b>.', { c: ['Chaim', 'soft'] }),
+    W('Who\'s right?', 'Which word fits? The hay is ___ than the mud.', ['Moshe', 'Softest. Hay is very soft.'], ['Naftali', 'Soft. Hay is soft.'], 2, 'Than: two things. <b>Softer</b>.', { c: ['Chaim', 'Softer. Than compares two things.'] }),
     T('Hop is faster than Pita. Zeidy is the tallest of the three.', ['faster', 'tallest'], CMP, '<b>Faster</b> compares two. <b>Tallest</b> compares three.'),
     P(FITS, S('This is the ___ puddle of all.'), ['deeper', 'deepest', 'deep'], 1, 'Of all: <b>deepest</b>.'),
     B('Pita is slower than Hop.', 'Build it.', 'Than: <b>slower</b>.', ['slowest'], { show: S('Pita is slow. Hop is fast.') }),
