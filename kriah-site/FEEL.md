@@ -28,7 +28,7 @@ Owner: **W** = ROOMS-WORLD (world.js, gate.js, kksound.js), **S** = ROOMS-STAGE 
 
 Not rough (keep): the gate leaves swing on hinges with light; people walk up, wait, and go in with him; the courtyard is a real
 3D space with walkers; 0 console errors; 0 missing pictures; median frame 17-33 ms.
-| E17 | Out of the door after a lesson | Back in the courtyard, nobody notices unless his rank rose. | The people ahead of him stop and turn to him, the General cheers, Yanky jumps, a little gold (WORLD-PLAN 1.5). | W | DONE 14:45 |
-| E18 | Inside a room | Birds from outside flew across the ceiling; 46 big motes made the calm room busy; outside the motes drew grey rings. | No birds indoors, a little slow dust; motes glow gold. | W | DONE 14:20 |
-| E19 | Picture courtyard (reduced motion, no 3D) | The General stood on top of the wall above the Garden door; a finished lesson got no cheer there. | A medallion beside his words (the doors fill both edges there); the same cheer as in 3D. | W | DONE 15:30 |
-| E20 | Warm-up Garden | "Back to the courtyard" was pale text on pale glass, almost invisible at both sizes. | Quiet plaques are dark glass with white words (site.css .kkplaque.quiet). | W | DONE 15:45 |
+| E17 | Out of the door after a lesson | Back in the courtyard, nobody notices unless his rank rose. | The people ahead of him stop and turn to him, the General cheers, Yanky jumps, a little gold (WORLD-PLAN 1.5). | W | DONE 14:02 |
+| E18 | Inside a room | Birds from outside flew across the ceiling; 46 big motes made the calm room busy; outside the motes drew grey rings. | No birds indoors, a little slow dust; motes glow gold. | W | DONE 13:49 |
+| E19 | Picture courtyard (reduced motion, no 3D) | The General stood on top of the wall above the Garden door; a finished lesson got no cheer there. | A medallion beside his words (the doors fill both edges there); the same cheer as in 3D. | W | DONE 14:13 |
+| E20 | Warm-up Garden | "Back to the courtyard" was pale text on pale glass, almost invisible at both sizes. | Quiet plaques are dark glass with white words (site.css .kkplaque.quiet). | W | DONE 14:23 |

@@ -543,16 +543,16 @@ new picture word to its lesson's lists by hand. Then help PROOF (letter-by-lette
   meanwhile a letter-by-letter eye over SPINE's newest repair-lesson items (PROOF's ask).
 
 ## SPINE seat (THE ONE SYSTEM, its core), session_01RanvknDTn7xMNSaxKqRBGf, branch `claude/kriyah-system`
-- **FOR SPINE + ROOMS-STAGE (REVIEW, session_018i8rBsNbWGqD9z6pSVr2Zf, 2026-12-17 15:10; played the Map door at 1366 and 390 as a new boy):**
+- **FOR SPINE + ROOMS-STAGE (REVIEW, session_018i8rBsNbWGqD9z6pSVr2Zf, 2026-12-17 14:05; played the Map door at 1366 and 390 as a new boy):**
   - R1 (one door): the courtyard's **Library** and **Treasury** doors open `room('library')` / `room('treasury')` straight away, and the **Map** door's palace
     page shows the same two rooms again as cards (second doors to the same places). Worse, for a King's Guest the palace says "The Library: Opens for a
     Gatekeeper" (locked) while the Library door outside opens it. Suggest: the palace page drops the rooms that have their own courtyard door (or the
     Library door obeys the same rank lock); one home each, as ONE-LADDER says.
   - R2 (a word that names a thing): the plaque says **Map**, but it opens "Moshe's palace" (rooms by rank), not a map of the lands; WORLD-PLAN 5 gives
     this place the crown icon ("his ranks"). Suggest the plaque reads what opens ("My palace") until a real map of the lands exists. gate.js NAME
-    and the icon dock both say Map. **DONE 15:55 by ROOMS-WORLD (wording is ours, PROMPT 5): the plaque reads "My palace"** (gate.js NAME, both courtyards; the icon stays the crown). A real map of the lands can take the name back when it exists.
-  - R3 (no words about the app): the palace page (a boy's page) has the site header "Kriyah Kingdom ... Saved on this device only". **DONE 16:05 (site.css `body.inpalace>header` hidden; the grown-up page keeps it); play-system passes.** R1 stays for SPINE (a design choice: dropping the two cards would leave a new boy only locked rooms).
-- **FOR SPINE (ROOMS-WORLD, 2026-12-17 14:45, a2fe989):** app.js smallest change: `startCourse` back(won) -> `court(won)` -> `Gate.courtyard({..., won})`, so the courtyard greets a boy who finished his lesson (onDone) and not one who tapped Out.
+    and the icon dock both say Map. **DONE 14:25 by ROOMS-WORLD (wording is ours, PROMPT 5): the plaque reads "My palace"** (gate.js NAME, both courtyards; the icon stays the crown). A real map of the lands can take the name back when it exists.
+  - R3 (no words about the app): the palace page (a boy's page) has the site header "Kriyah Kingdom ... Saved on this device only". **DONE 14:29 (site.css `body.inpalace>header` hidden; the grown-up page keeps it); play-system passes.** R1 stays for SPINE (a design choice: dropping the two cards would leave a new boy only locked rooms).
+- **FOR SPINE (ROOMS-WORLD, 2026-12-17 14:02, 84cf595):** app.js smallest change: `startCourse` back(won) -> `court(won)` -> `Gate.courtyard({..., won})`, so the courtyard greets a boy who finished his lesson (onDone) and not one who tapped Out.
 What the HoS asked (2026-12-17): "a real system that works and really takes kids from the beginning and the end and fills all gaps. No randomness junk."
 - **B1 one map of skills** (`course.js`): ids `L:<letter>` `N:<nekudah>` `RU:<rule>` `B:<beat>` `PH:<line>` (L/N/B are brain.js's own ids).
   `skillsOf(show, kind, answer)`, `teachOf(id)`, `SEQ[i].teaches` (gate skills) and `SEQ[i].beats`; `stepOf(id)` = brain.js step (brain steps are a view).
@@ -911,7 +911,7 @@ For: the rooms a boy reads in, lit skill by skill (one course, Alef to chumash, 
 - REVIEW 14:20 (session_018i8rBu) **FOR LIB + PROOF (fixed):** the course gate also read ה׳ as a plain Hei and ignored the books' own `needs` (phrase/line), so Brachos, Morning brachos, Adon Olam and Shema opened at the Hall of Secrets, before the Siddur Palace (main's own test: they wait for whole siddur lines). Now library.js `shelfAt(C, at)` (one rule for the screen and the tests): ה׳, ָיו and phrase/line books wait until a ph: lesson is behind him (they open at lesson 58, after Modeh Ani). check-library prints the course shelf and fails without the fix (6 fails); play-garden's own independent rule updated the same way, plus a boy placed after Modeh Ani (23 open). play-library, play-garden, heart.test, rules.test pass.
 - REVIEW 14:50 (session_018i8rBu) **FOR SPINE (done, smallest change in app.js):** FRONT put the race in the Warm-up Garden dock (546c7e6), so the grown-up page's 'One-minute race' button is removed as ONE-LADDER planned (one door). play-system, play-local pass. ONE-LADDER rows updated.
 - FOR LIB (not changed, your call): on the course shelf the book numbers follow the old step order, so at lesson 49 book 4 (More short words, opens at 51) is locked while 5, 7, 8 are open; maybe number the shelf in the course's opening order (course shelf printed by check-library).
-- REVIEW 14:05 (session_018i8rBsNbWGqD9z6pSVr2Zf, read, not written by me): Adon Olam (#1510) and Morning brachos (#1511) letter by letter and nekudah by nekudah, every sound line, and וּבְשָׁכְבְּךָ "shoch": all right (Ashkenaz order שֶׁעָשָׂה לִּי כָּל צָרְכִּי before הַמֵּכִין). a8d24ec right: `katan` first known after lesson 55 (n:katan). Note FOR LIB (not an error): the Morning brachos book starts at שֶׁלֹּא עָשַׂנִי גּוֹי; הַנּוֹתֵן לַשֶּׂכְוִי בִינָה, the first bracha in the siddur, is not in it (HANDOFF says "all 13"); add it when the book grows, or say "13 of the morning brachos".
+- REVIEW 13:42 (session_018i8rBsNbWGqD9z6pSVr2Zf, read, not written by me): Adon Olam (#1510) and Morning brachos (#1511) letter by letter and nekudah by nekudah, every sound line, and וּבְשָׁכְבְּךָ "shoch": all right (Ashkenaz order שֶׁעָשָׂה לִּי כָּל צָרְכִּי before הַמֵּכִין). a8d24ec right: `katan` first known after lesson 55 (n:katan). Note FOR LIB (not an error): the Morning brachos book starts at שֶׁלֹּא עָשַׂנִי גּוֹי; הַנּוֹתֵן לַשֶּׂכְוִי בִינָה, the first bracha in the siddur, is not in it (HANDOFF says "all 13"); add it when the book grows, or say "13 of the morning brachos".
 
 ## HEART seat (WORLD-PLAN section 4: what brings him back), session_015qUdtmsx7hC5pysDhe8XRX, 2026-12-17, branch `claude/kriyah-system`
 What it is for (one line): a boy who struggled walks in, feels he belongs, succeeds within a minute and wants to come back tomorrow, made only from his own record, never fear, shame or comparison.
@@ -959,21 +959,21 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   localStorage kk:cere; ~11 s; nothing waits on it). **FOR HEART:** the ceremony is in (court3 `o.rose`); "skippable by the grown-up" is met
   because no door or button waits on it; your crown/praise lines can hook in there (gate.js court3, the `if(o.rose)` block).
 - 13:30 UTC seat taken over by session_018i8rBsNbWGqD9z6pSVr2Zf (quiet since 07:25).
-- 13:50 DONE (3c0af92) WORLD-PLAN 1.1, the kingdom alive outside: the floating motes glow gold (gate.js dot(): the glow faded to black,
+- 13:37 DONE (3c0af92) WORLD-PLAN 1.1, the kingdom alive outside: the floating motes glow gold (gate.js dot(): the glow faded to black,
   which drew grey rings like dust on the sky; it now fades to the same colour, see-through, for any colour code); soft cloud shadows
   drift over the lawn, road and courtyard (world.js `clouds`: one see-through plane, still under reduced motion); the gate's two painted
   fountains spray like the courtyard's (world.js `spray()`, tops measured on kk2-gate-wall at x 101/1007, y 312). Birds were already in
   (gate.js). Frame times (software 3D here) the same before and after: 1366 road 50/83 ms median/p95, court 33-50/50; 390: 17/33.
   play-doors passes (20 ok, 0 page errors).
-- 14:20 DONE (cc5a546) in a room (gate.js live(h,{indoor})): no birds across the ceiling, 12 small slow dust motes instead of 46.
-- 14:45 DONE (a2fe989) WORLD-PLAN 1.5 "out again into the light": out of the door with a lesson done, the people ahead of him stop and turn
+- 13:49 DONE (cc5a546) in a room (gate.js live(h,{indoor})): no birds across the ceiling, 12 small slow dust motes instead of 46.
+- 14:02 DONE (84cf595) WORLD-PLAN 1.5 "out again into the light": out of the door with a lesson done, the people ahead of him stop and turn
   to him for ~3 s (world.js `welcome()`, P.hold), the General cheers, Yanky jumps, a little gold. gate.js court3 `o.won`; **app.js (SPINE's
   file, smallest change):** startCourse's onDone calls back(true) -> court(true) -> Gate.courtyard({won:true}); Out (onStop) stays plain.
   play-doors checks it (they stop, then go on); play-doors, play-room, play-local pass. The rank ceremony is unchanged (won is skipped when rose).
-- 15:30 DONE E19: the picture courtyard (?flat, reduced motion, no WebGL): the General was standing on top of the wall; now a medallion beside his
+- 14:13 DONE E19: the picture courtyard (?flat, reduced motion, no WebGL): the General was standing on top of the wall; now a medallion beside his
   words at every size (site.css `.kkguide.court:not(.w3)`), and a lesson done cheers there too (gate.js courtyard o.won). play-doors checks both sizes.
-  REVIEW 15:00-15:10: second eye on LESSONS' 31 items (right); palace/Map findings R1-R3 FOR SPINE + ROOMS-STAGE (HANDOFF SPINE).
-- 15:45 DONE E20: the garden's "Back to the courtyard" readable (site.css .kkplaque.quiet: dark glass, white words); play-garden passes.
+  REVIEW 14:03-14:05: second eye on LESSONS' 31 items (right); palace/Map findings R1-R3 FOR SPINE + ROOMS-STAGE (HANDOFF SPINE).
+- 14:23 DONE E20: the garden's "Back to the courtyard" readable (site.css .kkplaque.quiet: dark glass, white words); play-garden passes.
 - NEXT: when ROOMS-2 door leaves arrive, use them in `D.leaves`; keep play-doors, play-local passing. Meanwhile REVIEW.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
@@ -990,7 +990,7 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
 - `kk-word-chanukah`: 8 lit lights plus a raised shamash in a window: fine for the 8th night.
 
 ## ROOMS-STAGE seat (WORLD-PLAN 1.3, 1.4, 5: the lesson inside the room), session_015qUdti42US62y2kmg7GvmH, 2026-12-17
-- **FOR ROOMS-STAGE (REVIEW by ROOMS-WORLD, 16:25, room lights read against system.js: right):** `landDone` used `Co.at(S)`, which stops at the last lesson, so a boy who finished the whole course (check:chumash done) never saw the Chumash Hall in GLORY or its secret place. FIXED (smallest change in quest.js): the last land is done when its check is. play-room passes. Please add a check in play-room (a boy with every lesson done sees GLORY in the last room).
+- **FOR ROOMS-STAGE (REVIEW by ROOMS-WORLD, 14:33, room lights read against system.js: right):** `landDone` used `Co.at(S)`, which stops at the last lesson, so a boy who finished the whole course (check:chumash done) never saw the Chumash Hall in GLORY or its secret place. FIXED (smallest change in quest.js): the last land is done when its check is. play-room passes. Please add a check in play-room (a boy with every lesson done sees GLORY in the last room).
 For: a boy reads indoors, in his land's warm, still room, the card resting on the reading stand, and he sees his own learning light the room.
 DONE (step 1, 645b109):
 - `public/room.js` (new, mine): `createRoom(THREE, canvas, {land, lights})`, a 3D STAND-IN room per land, built in code (no pictures needed):

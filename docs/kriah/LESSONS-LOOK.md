@@ -25,7 +25,7 @@ Status words: **right** = looked at and right; **fixed** = was wrong, fixed (wha
 
 Status 2026-12-17: **all 67 looked at and right** (the Chumash Hall, 62-66, added the same day) at 1366x768 and 390 wide (play-lessons.js: each plays to the end, passes,
 moves on; one gold button; nothing off the screen; no page errors). Waits: the rebbe's questions (HANDOFF "For the rebbe");
-a second eye (REVIEW/CHECK) on the 31 items replaced here: DONE 2026-12-17 15:00 by REVIEW (session_018i8rBsNbWGqD9z6pSVr2Zf, not the writer): every one of the 31 (e6e1f93) read letter by letter, nekudah by nekudah, with its sound: all right (no bare Ches after ee/ay/eh/o/oo; Veis/Sav soft after a vowel; dotted first letters); גִּט had already become גִּל (de66d19); check-items passes.
+a second eye (REVIEW/CHECK) on the 31 items replaced here: DONE 2026-12-17 14:03 by REVIEW (session_018i8rBsNbWGqD9z6pSVr2Zf, not the writer): every one of the 31 (e6e1f93) read letter by letter, nekudah by nekudah, with its sound: all right (no bare Ches after ee/ay/eh/o/oo; Veis/Sav soft after a vowel; dotted first letters); גִּט had already become גִּל (de66d19); check-items passes.
 
 ## Lesson by lesson
 | # | Lesson | Text read | Played (390 / 1366) | What I saw / fixed / waits |
