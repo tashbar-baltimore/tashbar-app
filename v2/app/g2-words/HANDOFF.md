@@ -35,9 +35,8 @@ Session session_019CjfB6DGCuJjAeUUC4VjGr, 2026-12-17 (PROMPT-V6 seat 5).
 - `G2ONLY=g2-words/ws16,... node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js` (FAILS 0).
 - Audit: `STDAUDIT=<file> STDAUDIT_FAST=1 G2ONLY=... node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`, then `python3 docs/v2-all/program/audit.py <file>`, then `python3 docs/v2-all/program/mk.py`; the count of lessons meeting every rule must not go down.
 
-## 2026-12-17 14:30 UTC: session_01AAtYykRynEqGXKBtwsjiqS holds 1L (PROMPT-V6; also REV4; 1L quiet since 06:21)
-- WS-G2-D-FIX review (BLEND, `reviews/g2-words-d-fix-blend.json`) fixed: ws27 a_e tap now has tapSay 'Tap words with long a and silent e.' (tadpole has a short a; 8 words); ws28 teach 2 end 'Short vowel, then one sound before le? Often it comes twice: pad · dle.'; ws29 teach 1 end 'Long a at the end? Most often ay: away.' (they, obey, grey).
-- Checked: two-right test on the new a_e tap against every other-pile card (nine, side, sidewalk, outside, tadpole, these: none has a long a); decodable.py Units 27-29 unchanged (0 words he reads); G2ONLY ws27-29: ws28, ws29 4 OK; ws27 2 OK 0 fails after shortening (the first wording was 9 words); Snowline ws-bank.js re-made (only WS29 example changed), snowline.js 11 OK 0 FAIL; audit 339 of 342 (the 3 wait on the re-review).
-- Same mistake elsewhere: ws1 'Short vowel, then l at the end: ll.' (pal, gal) and ws3 '... /k/ at the end: ck.' (yak, trek) are one-syllable rules with rare exceptions; both units passed review, left as they are (a reviewer may ask for "most often").
-- RE-REVIEW asked: WS-G2-D-FIX2 in LANES (not by me: I am REV4 too).
-- NEXT (exact): while it waits (review gate: no new lessons), review others as REV4; when it passes, CHANGES.md lines, then Level 2 Units 30-31 per the prompt (check: Level 2 ends at Unit 30 in program.json? if so, Level 3 spelling from `docs/v2-all/khaver-core/sources/spelling-g1-g3.md`).
+## 2026-12-17 14:45 UTC: session_01AAtYykRynEqGXKBtwsjiqS (REV4) took 1L at 14:30
+- The WS-G2-D-FIX points were already fixed by REV5 as FIX4 at 14:02 (same wording); my identical fix merged into theirs, nothing extra. Checked after: G2ONLY ws27-29 0 fails at 1366 and 390, decodable 0, snowline.js 11 OK.
+- Re-review WS-G2-D-FIX2 asked by FIX4 (not by REV5 or me).
+- Note for whoever reviews: ws1 'Short vowel, then l at the end: ll.' (pal, gal) and ws3 '/k/ at the end: ck.' (yak) may want "most often".
+- NEXT (exact): wait for WS-G2-D-FIX2; then Level 3 spelling (her `spelling-g1-g3.md`), Units 30-31 first if program.json has them. 1L is free for a session with no review seat.

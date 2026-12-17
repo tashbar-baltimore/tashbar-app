@@ -145,7 +145,7 @@ WSU({
 ]
 ],
 "sortSay": "Tap 🔊 to hear it. Where is the long a?",
-"sortHint": "Long a at the end: ay. Inside: ai here.",
+"sortHint": "Long a at the end: ay here. Inside: ai here.",
 "hook": {
 "label": "The meadow",
 "title": "Play and explain.",
@@ -164,7 +164,7 @@ WSU({
 "hookb": {
 "kind": "pick",
 "say": "Which word ends with ay?",
-"show": "<p class=\"spsent\">Long a at the end: <b>ay</b>.</p>",
+"show": "<p class=\"spsent\">Long a at the end: most often <b>ay</b>.</p>",
 "opts": [
 "display",
 "explain"

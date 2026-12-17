@@ -1,7 +1,7 @@
 /* v2/app/g2-words/ws28.js: Grade 2 Word Study, Unit 28 (Consonant + le).
    SOURCE: Mrs. Khaver's Grade 2 spelling book, Unit 28: her word list (lit little set settle rip ripple pad paddle middle bubble), review words (outside replace) and heart words.
    Changes: her heart word follow follows the rules (fol · low), so only listen (silent t) and something (some) are heart words.
-   Builds on: Unit 27 (parts). New rule: a second beat /ul/ at the end is spelled consonant + le (tle, ple, dle, ble); after a short vowel and ONE consonant sound, that letter is written twice (lit · tle, pad · dle); candle and handle already have two sounds (n, d), so nothing doubles (review WS-G2-D).
+   Builds on: Unit 27 (parts). New rule: a second beat /ul/ at the end is spelled consonant + le (tle, ple, dle, ble); after a short vowel and ONE consonant sound, that letter is often written twice (lit · tle, pad · dle); candle and handle already have two sounds (n, d), so nothing doubles (review WS-G2-D).
    The sort is by ear: every card is gapped after its first vowel (li?, pa?), so lit and little look the same; he hears one beat, or a second beat with le.
    The one-beat pile adds mid and but (Unit 1 words) so every card start (mi?, bu?) is in both piles: no card is sorted by looks.
    Engine: ws-unit.js. Code: WS.G2.U28. */
