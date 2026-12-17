@@ -133,4 +133,5 @@ Order GAMES-SKY-4 sent 2026-12-17 (Gmail thread 1a2820f7b2d07891), `docs/art-ord
 ## 2026-12-17 later (seat 2G2): SKY-R15 passed; its 3 small changes done
 - 1L passed rule 15 (`docs/v2-gallery/reviews/sky-bridges-r15-1l.json`). Fixed: (1) no empty-sky frame when the slow-computer helper resizes the canvas (draw again at once); (2) the fix screen cannot be re-dealt (`next()` and passing banners wait while `R.fix`), and the test watches it 1.5 s after every miss; (3) the long-miss right length is plank by plank and strong (the pulse no longer fades it). Details in `docs/v2-all/pieces/sky-bridges.md`.
 - Also reviewed GRAM-G2-D (g2-24 needs work) and GRAM-G4-G (pass) while SKY-R15 waited.
-- EXACT NEXT STEP: ask GDIR to re-score in the SKY-R15 row (done in LANES); watch the Art Inbox for GAMES-SKY-4 (none of it in yet, checked 2026-12-17); when it comes, bring it into art/ and swap the stand-ins (table above). Meanwhile review the oldest queue row nobody took.
+- Also reviewed SW-GDIR-1 (Switch Yard, pass with 3 changes). No review row was open at 2026-12-17 ~05:00 UTC.
+- EXACT NEXT STEP: GDIR re-scores (asked in the SKY-R15 row); watch the Art Inbox for GAMES-SKY-4 (none of it in yet, checked 2026-12-17); when it comes, bring it into art/ and swap the stand-ins (table above). Meanwhile review the oldest queue row nobody took.
