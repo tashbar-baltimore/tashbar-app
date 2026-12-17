@@ -53,5 +53,8 @@ Fits Level 1 Word Study, which already has Short a, i, o, e, u, ng/nk, and Long 
 ## Next steps (for whichever session takes this)
 1. (done) The whole book is read and every story placed.
 2. (done) Story 1 retold: `reading-sages/01-maaser.md` (measured Level 4). Next: build it as a Review Room lesson (`review-room/`, format v4 'story-case', `review-room/build-kit/BUILDER-TASK.md`), ask review.
-2b. Retell the next stories the same way, one file each in `reading-sages/` (NN-name.md: parts, words it teaches, measured level).
+2b. (done 2026-12-17) All 13 stories retold in our words, every part kept, one file each in `reading-sages/`, each measured at its Level:
+    01 Maaser 3.9 L4 · 02 Tzedakah With Honor 3.7 L4 · 03 Miraculous Escape 8.7 L8 · 04 Wine Jug 5.6 L5 · 05 Tali's Harmonica 10.0 L8 · 06 Doctors' Challenge play 6.7 L6 · 07 King Izates 9.0 L8 · 08 Ohr Hachaim 9.5 L8 · 09 Besht Laughed 5.8 L5 · 10 Four Captives 11.4 L8 · 11 Kamtza 8.5 L8 · 12 Akiva and the Fox play 7.4 L6 · 13 Sealed Letter 8.0 L7.
+    Facts flagged for a rebbe inside the files: 07 (Queen Helene's tomb distance), 10 (Rabbi Moshe's wife). Kodesh is reviewed by a rebbe after it is live.
+2c. Next: build each as a Review Room lesson, Level by Level (4, 5, 6, 7, 8), story 1 first.
 3. Then the rest Level by Level (4, 5, 6, 7, 8). Nothing is left out (gallows and agunah stay, told plainly in our words). Kodesh: never write the Divine Name (use Hashem); a rebbe reviews after it is live.
