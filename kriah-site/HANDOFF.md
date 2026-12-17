@@ -157,6 +157,7 @@ alone and it tells him if he was right.
   the look-alike screen). Check: `node kriah-site/tests/play-fixpeg.js [pictures]`.
 - **Catch takes turns through his top 3 mix-ups** (branch `claude/kriyah-practice-mixups`), letters and nekudos, two rounds each
   (each look-alike once as the one to catch). Check: `node kriah-site/tests/play-catch.js`.
+- **Which picture? asks nekudos and starts with his mix-ups** (#1500): the letters and nekudos he mixes up come first. Check: `node kriah-site/tests/play-pegnek.js`.
 - **NEXT:** more look-alike drills for the pairs children mix up most (Catch the letter uses only the top pair; add nekudah pairs,
   and a "which one is it?" round from his own mix-ups); then the solo warm-ups that need no recordings. Hear-it-tap-it waits on the
   rebbe's recordings.

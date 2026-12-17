@@ -24,5 +24,16 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
    await p.waitForTimeout(1700); }
  ok(nq>=1, vp.width+': '+nq+' nekudah questions in the round');
  await p.waitForSelector('.reward'); ok(true, vp.width+': the round ends with stars');
+ // his mix-ups come first: a boy who mixes up two look-alike letters gets those two as the first questions
+ const pr=await p.evaluate(()=>{ const K=window.__kriah.K, B=window.KriahBrain, d=Math.floor(Date.now()/864e5)-1;
+   const L=K.BANK.filter(i=>i.step==='let').map(i=>i.parts[0]||i.show), c=L.find(x=>B.twinsOf(x).some(t=>L.includes(t.o)&&t.o!==x)), o=B.twinsOf(c).find(t=>L.includes(t.o)).o;
+   const it=K.BANK.find(i=>i.step==='beat'); for(let k=0;k<3;k++) K.record(it.id,false,'TWIN:'+B.key(c,o),900,d,'today');
+   const g=document.createElement('button'); g.dataset.go='pegs'; document.getElementById('app').appendChild(g); g.click(); return [c,o]; });
+ const firsts=[];
+ for(let q=0;q<2;q++){ await p.waitForSelector('.pegq .pchoice:not([disabled])'); firsts.push((await p.textContent('.pegq .big')).trim());
+   for(const c of await p.$$('.pchoice')){ if(await c.isDisabled()) continue; await c.click(); await p.waitForTimeout(120); if(await p.$('.pchoice.right')) break; }
+   await p.waitForTimeout(1700); }
+ ok(firsts.every(x=>pr.includes(x)), vp.width+': his mix-up '+pr.join(' / ')+' comes first (got '+firsts.join(', ')+')');
+ await p.click('.pegq [data-go=home]');
  await p.close(); }
 ok(!errs.length,'no errors in the console '+errs.join('|')); await b.close(); srv.close(); process.exit(bad?1:0); })();
