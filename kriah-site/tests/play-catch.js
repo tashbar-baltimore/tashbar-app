@@ -12,7 +12,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  await p.goto('http://localhost:'+srv.address().port+'/'); await KK.start(p,'parent'); await KK.named(p,'Moshe'); await KK.passGate(p);
  await p.waitForFunction(()=>window.__kriah&&window.__kriah.K);
  for(const [code,want,other] of [['NTWIN:kometz|pasach','מָ','מַ'],['TWIN:בּ|כּ','בּ','כּ']]){
-   await p.evaluate(c=>{ const K=window.__kriah.K, d=Math.floor(Date.now()/864e5); K.S.items={}; K.S.catches=[];
+   await p.evaluate(c=>{ const K=window.__kriah.K, d=Math.floor(Date.now()/864e5); K.S.items={}; K.S.catches=[]; const C=window.KriahCourse, S=K.S; let x=0; while(x<C.SEQ.length-1 && !C.knownAfter(x).has('chirik')) x++; S.course={at:0, v:2}; window.KriahSystem.placeApply(S, x+1, 1);   /* the one system: he is past the lessons that taught these (Chirik and every letter) */
      const it=K.BANK.find(i=>i.step==='beat'); for(let k=0;k<4;k++) K.record(it.id,false,c,900,d-1,'today');
    }, code); await KK.garden(p,'catch');   // the way a boy comes to Catch: the courtyard, the garden, the plaque
    await p.waitForSelector('.catch .want'); const w=(await p.textContent('.want')).trim(), o=(await p.textContent('.not')).trim();
@@ -22,7 +22,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
    await p.click('.catch [data-go=home]'); await p.waitForSelector('.kkdoor',{timeout:20000}); }
  // two mix-ups take turns: Kometz/Pasach (more) first, then after two rounds Beis/Kaf
  for(const [done,want] of [[0,'מָ'],[1,'מַ'],[2,'בּ'],[4,'מָ']]){
-   await p.evaluate(n=>{ const K=window.__kriah.K, d=Math.floor(Date.now()/864e5); K.S.items={}; K.S.catches=Array.from({length:n},()=>({day:d,pair:'x|y',hit:1,miss:0,lost:0}));
+   await p.evaluate(n=>{ const K=window.__kriah.K, d=Math.floor(Date.now()/864e5); K.S.items={}; K.S.catches=Array.from({length:n},()=>({day:d,pair:'x|y',hit:1,miss:0,lost:0})); const C=window.KriahCourse, S=K.S; let x=0; while(x<C.SEQ.length-1 && !C.knownAfter(x).has('chirik')) x++; S.course={at:0, v:2}; window.KriahSystem.placeApply(S, x+1, 1);   /* the one system: he is past the lessons that taught these (Chirik and every letter) */
      const its=K.BANK.filter(i=>i.step==='beat'); for(let k=0;k<4;k++) K.record(its[0].id,false,'NTWIN:kometz|pasach',900,d-1,'today');
      for(let k=0;k<2;k++) K.record(its[1].id,false,'TWIN:בּ|כּ',900,d-1,'today');
    }, done); await KK.garden(p,'catch');
