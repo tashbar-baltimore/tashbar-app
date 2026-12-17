@@ -74,7 +74,7 @@ function court(won){ if(!Gate) return home(); app.innerHTML=''; const w=K.S.with
   const heb = lt.length ? lt.map(t => mk && !/^(shuruk|cholamvav)$/.test(nk) ? t+mk : t).join(' ') : mk ? (/^(shuruk|cholamvav)$/.test(nk) ? 'מ'+mk : 'מ'+mk) : '';
   Gate.courtyard({rank:crown(R.name), read: L.t, heb, land: land.id, rose, won:!!won,
     line: rose ? (window.KriahHeart ? KriahHeart.rankLine(K.S, who||'', R.name) : `${who||'You'} ${who?'is':'are'} now ${/^[AEIOU]/.test(R.name)?'an':'a'} ${R.name}!`) : won ? `Great work today${who?', '+who:''}!` : (window.KriahCourse?KriahCourse.at(K.S):0) ? ((window.KriahHeart && KriahHeart.greet(K.S, today(), who||'')) || `Today: ${L.t}. ${land.line}`) : 'Your first lesson is ready. Today you start reading!',
-    onGo: d => { if(d==='read') startCourse(); else if(d==='garden') Gate.garden({onGo:g=>{ if(g==='court') court(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else if(g==='race') race(); else if(g==='trace') tracePage(); else if(g==='listen'){ const E=['clap','first','blend'], n=K.S.earNext||0; K.S.earNext=(n+1)%3; save(true); startCourse(E[n]); } else pegsPage(); }});
+    onGo: d => { if(d==='read') startCourse(); else if(d==='garden') Gate.garden({locked:gardenLocked(), onGo:g=>{ if(g==='court') court(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else if(g==='race') race(); else if(g==='trace') tracePage(); else if(g==='listen'){ const E=['clap','first','blend'], n=K.S.earNext||0; K.S.earNext=(n+1)%3; save(true); startCourse(E[n]); } else pegsPage(); }});
       else if(d==='library'){ roomBack='court'; room(ROOMS.find(x=>x.id==='library')); } else if(d==='treasury'){ roomBack='court'; room(ROOMS.find(x=>x.id==='treasury')); } else if(d==='map') palace();
       else if(d==='grownups') home(); else startPage().catch(fail); }}); }
 const app = document.getElementById('app');
@@ -310,6 +310,9 @@ function buildWords(){
 /* a game or page not open yet: the words are for the grown-up; the boy HEARS it (WORLD-PLAN section 8; REVIEW 2026-12-17) */
 /* a game's end, spoken (VOICE: praise he hears, never a sentence he must read; VOICE-LINES game-best, game-3, game-end) */
 const endSay = (stars, nb) => { if(window.KKSay) KKSay.speak(nb ? 'A new best! Well done!' : stars===3 ? 'Three stars! Well done!' : 'Well done! Play again?'); };
+/* the Garden's games his lessons have not opened yet: their plaques look locked, and a tap says "Not yet!" where he is (no dead end) */
+function gardenLocked(){ const t=f=>{ try{ return !!f(); }catch(e){ return false; } };
+  return {build:t(()=>buildWords().length<4), pegs:t(()=>pegRound().pool.length<3), trace:t(()=>!traceList().length), race:t(()=>K.raceItems().length<5)}; }
 function notYet(t){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>${t}</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; if(window.KKSay) KKSay.speak('Not yet! Your lessons open it.'); }
 function buildPage(){
   const ws=buildWords();
