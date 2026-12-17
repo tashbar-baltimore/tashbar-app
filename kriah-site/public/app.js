@@ -506,14 +506,16 @@ function map(justDone){
  const R=rankOf(K), rose = justDone && R.i > (K.S.rank||0); if(R.i > (K.S.rank||0)){ K.S.rank=R.i; save(true); }
  const H=K.holes(), st=id=>K.status(id), cls=s=>s==='FAST'||s==='KEPT'?'g':s==='RIGHT'?'y':s==='LEARNING'?'r':'';
  const lab={NEW:'not yet',LEARNING:'not yet right',RIGHT:'right, slow',FAST:'right, quick',KEPT:'kept'};
- const tiles=step=>K.BANK.filter(i=>i.step===step).map(i=>`<div class="tile ${cls(st(i.id))}" title="${esc(i.say)}"><b>${esc(i.show)}</b><small>${esc(lab[st(i.id)])}</small></div>`).join('');
+ /* the tiles read the one record (system.js), the same as the course card above them (REVIEW 2026-12-17: Hei 'right once' above, 'not yet' below) */
+ const Y=window.KriahSystem, ycls={solid:'g',once:'y',slipping:'r',missed:'r',new:''}, ylab={solid:'solid',once:'right once',slipping:'slipping',missed:'not yet',new:'not met yet'};
+ const tiles=step=>K.BANK.filter(i=>i.step===step).map(i=>{ const y=Y&&Y.state(K.S,i.id); return `<div class="tile ${y?ycls[y]:cls(st(i.id))}" title="${esc(i.say)}"><b>${esc(i.show)}</b><small>${esc(y?ylab[y]:lab[st(i.id)])}</small></div>`; }).join('');
  app.innerHTML=`${rose?`<section class="panel newrank"><div class="bigcrown">&#9819;</div><h2>${name()} is now ${esc(/^[AEIOU]/.test(R.name)?'an':'a')} ${esc(R.name)}!</h2><p>${name()} ${esc(RANKS[R.i].why)}. That is a real step up in the Kriyah Kingdom.</p></section>`:''}<section class="panel"><h2>${justDone?'Saved. ':''}${name()}'s gap map</h2>
   ${H.length?`<p class="muted">The top one is what to work on now. Today's lesson works on it by itself.</p>${H.slice(0,3).map((h,n)=>`<div class="hole ${n?'second':''}"><h3>${n?'Also: ':''}${esc(h.t)}${h.where?' — <span dir="auto">'+esc(h.where)+'</span>':''}</h3><p class="muted">${esc(h.ev)}</p>
    <dl>${h.cue?`<dt>What to look for</dt><dd><b>${esc(h.cue)}</b></dd>`:''}<dt>What it means</dt><dd>${esc(h.means)}</dd><dt>The fix</dt><dd>${esc(h.fix)}</dd>${courseFor(h)}<dt>Tonight (2 min)</dt><dd>${esc(h.tonight)}</dd></dl></div>`).join('')}`
    :`<p>${Object.keys(K.S.items).length?'No clear gap from his answers so far. Keep the daily lesson going; the map sharpens with every day.':'No answers yet. Start with the checkup.'}</p>`}
   ${courseCard()}<div class="row"><button class="gold" data-go="home">Back</button>${Object.keys(K.S.items).length?'<button data-go="send">Send to his rebbe</button>':''}</div><div id="sendbox"></div></section>
  <section class="panel"><h3 style="margin-top:0">Letters</h3><div class="tiles">${tiles('let')}</div><h3>Nekudos</h3><div class="tiles">${tiles('nek')}</div>
-  <p class="muted" style="margin-top:12px">Green: right and quick. Yellow: right, slow. Red: not right yet. Grey: not tried yet.</p></section>`;
+  <p class="muted" style="margin-top:12px">${window.KriahSystem?'Green: solid (right the last 3 times, on 2 days, with no help). Yellow: right once. Red: slipping or not yet. Grey: not met yet.':'Green: right and quick. Yellow: right, slow. Red: not right yet. Grey: not tried yet.'}</p></section>`;
 }
 app.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(!g) return; const v=g.dataset.go; Voice.cancel(); Stage.off();
  if(RUN&&RUN.stop) RUN.stop(); RUN=null;
