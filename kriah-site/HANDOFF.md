@@ -763,8 +763,12 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
   plaque (`KK.garden(p, g)` in tests/kk.js), play-library goes courtyard Library door -> "Read a page", play-fixpeg opens Extra practice
   from the grown-up page (`KK.adult`). Found and fixed (PRACTICE's screen, phone CSS only): Fix it now with a rule line pushed the gold
   button below a 390x844 screen (site.css, `@media (max-width:520px)`); looked at the picture after.
-- GitHub already plays every `kriah-site/tests/play-*.js` on a pull request that changes kriah-site (test.yml, PRACTICE #1503), and
-  tests/run.js runs spine.test, check-items, check-library and sim-system (sweep). Nothing to add.
+- GitHub plays every `kriah-site/tests/play-*.js` on a pull request that changes kriah-site. Changed 2026-12-17 (SHIP): play-lessons.js
+  takes ~45 minutes in one go (both sizes, 62 lessons), too long after 1.0's kit on part 1 (with its retry, past the 90-minute limit),
+  so the screens now run in their own job `kriyah` in test.yml, at the same time as the kit, on 5 machines: "other screens" and
+  play-lessons in 4 pieces (FROM/TO/SIZES). The check `test` needs it to pass when kriah-site changes. ALL SEATS: a new play-*.js
+  runs in "other screens" by itself; keep each under ~15 minutes. tests/run.js still runs spine.test, check-items, check-library,
+  sim-system (sweep).
 - **The HoS preview** (artifact on SHIP's account): https://claude.ai/artifact/Y9WmvWQaSRvQmMbADpwpRa (slug fc3b990a-f6e5-4ee3-853c-f3c2fbd4ea4d,
   version 1797485394-8fe0). Looked at in the real viewer: loads, pictures in, no errors. The note for the HoS (what changed, 5 things to
   try, what waits): https://claude.ai/artifact/HXeTw1yuzUPHogNiEEh4u5 (slug 85d99eb0-2931-4911-8f83-8cda4eb45c28), copy in `docs/kriah/HOS-PREVIEW-NOTE.html`.
@@ -786,6 +790,21 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
 are until then; please check with SPINE. (2) For the rebbe, add: a Pasach closed by a Yud is now written "ai" for the grown-up
 (vai-hee, vai-yo-mer, v'kai-yawm; "ay" stays the Tzeirei sound); the doubling dot is written doubled in the course lists
 (hash-shaw-ma-yim) but not in brain.js's pesukim or some library lines (one way, his choice).
+REVIEW later: (1) is settled: SPINE's Chumash Hall (055d8cf) is in. REVIEW read it: course.js PESUKIM = brain.js PASUK mark for mark
+(all 11), every sound matches the reader, the two meet rules (maqaf; a soft ב כ פ ת can start a word) are true; lessons 62-66
+played at 390, 3 stars, meet and check cards look right; check-items, spine, sim (sweep) pass at 67 lessons. The "I do" of a
+chumash lesson models only its first pasuk (the others are read together in parts first): fine, noted for LESSONS.
+
+## ROOMS-ART seat (the rooms' pictures, WORLD-PLAN section 3), session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17
+For: the rooms a boy reads in, lit skill by skill (one course, Alef to chumash, nothing random).
+- DONE 05:52 UTC: `orders/KRIAH-ROOMS-1.md` sent (Gmail thread 1a2828e1c4101d1e, from the 14 account): 12 rooms (11 lands incl. the Chumash Hall, plus his own room) x wait / glory / spots / stand lip / light off / light on = 73 pictures. The first email carried a placeholder line instead of the list; the full list followed as a reply in the same thread.
+- DONE: `orders/KRIAH-ROOMS-2.md` sent (Gmail thread 1a282900c9732ed9): 12 door frames + left/right leaves, the door light, 6 floating icons, 2 name plates = 45 pictures.
+- Decided (why): 12 light spots in EVERY room (lands have 2 to 12 skills; the code spreads a land's skills over its 12 spots, so the course can change without re-ordering). A `-spots.png` (red dots on the WAITING picture) per room so the spot positions are measured, not guessed. The library icon is a scroll WITHOUT handles (never like a sefer Torah). Stars are round glows, never five-pointed. Siddur and Chumash rooms and doors: "For the rebbe to look at before it is used".
+- DONE 06:10: `tools/room-intake.py` (run: `python3 -I kriah-site/tools/room-intake.py <folder> --sheet <scratch>`): keys out green/magenta, keeps library sizes (rooms and stand lips as two 1024-wide halves `-1`/`-2`, like the world-* slices), writes light spots (red dots that differ from -wait) and the stand box to `public/rooms.json` (% of the picture); dry-run with KK_ART/KK_ROOMS. Tried on made-up pictures: 12 spots found, a red rug ignored. `tools/site-art.js` copies every kk-room-/door-/icon- file.
+- FOR ROOMS-STAGE: a room = `kk-room-<land>-wait-1/-2.webp` side by side (glory the same), the stand lip `kk-room-<land>-stand-1/-2.webp` over the card, lights `kk-room-<land>-light-off/-on.webp` at `rooms.json[land].spots` (12 per room; spread a land's skills over them); his room `kk-room-mine-*`. FOR ROOMS-WORLD: doors `kk-door-<land>-frame/-left/-right.webp` (825x1100, leaves in register with the frame), `kk-door-light.webp`. Icons `kk-icon-<scroll|lamp|key|chest|crown|shield>.webp` 512, plates `kk-icon-plate(-gold).webp`.
+- NEXT (when pictures come): run room-intake, look at every arrival and the check sheets, catalog rows, push.
+- Then: look in the Drive "Tashbar Art Inbox" and issue #1489 every few hours; check each arrival against its order and the picture rules (no letters, no crosses, no five-pointed stars, no people in rooms); bring in with catalog rows (`node tools/art-catalog.js`).
+- Waits on: the image account's pictures (ROOMS-1 Fortress room first).
 
 ## ROOMS-WORLD seat (WORLD-PLAN 1.1, 1.2, 1.5: outside, the doors, walking in and out), session_015qUdtiyAp8g9KXrNDCi2ms, 2026-12-17
 For: a boy who struggles walks in, feels he belongs in a marvelous world, and every door and camera move feels real and calm.
