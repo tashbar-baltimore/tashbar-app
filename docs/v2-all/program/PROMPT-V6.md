@@ -51,8 +51,8 @@ Before you take one, apply the duplicate check: a seat with a push in the last 2
 - **3L4 (new): Level 6.**
 
 **D. Math.**
-- 2L: Levels 3-5, the missing skills, in `program.json` order.
-- **2L2 (new): Levels 6-8**, from her Book 6 and Pre-Algebra (`khaver-core/sources/math-workbooks.md`).
+- 2L: Levels 3-6, the missing skills, in `program.json` order. It has already started Level 6.
+- **2L2 (new): Levels 7-8**, from her Pre-Algebra (`khaver-core/sources/math-workbooks.md`).
 
 **E. Spelling.** 1L: Level 2 Units 27-31, then Level 3 spelling. Every word he reads must be taught (`decodable.py`: 0).
 
