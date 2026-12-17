@@ -836,6 +836,17 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
   checked, "For the rebbe to check" from the rebbe list in PROMPT section 4 and every seat's notes), then play the live site.
 - HOS QUESTION: please open the preview and the note (links above) and say "yes" or what to change; the PR waits only on that.
 
+- **13:30-14:30 (session_01NmKrTjTEqZibnsqMn9y7Ng took SHIP over, quiet since ~07:00):** merged origin/main (#1507-#1511: library
+  books Adon Olam, morning brachos, 4 more; CHECK's quiet-letter and short-rule Fix it now). check-library/play-library resolved as
+  REVIEW's parallel merge did (23 books; 10 open at lesson 49). CHECK #1507 (a quiet letter says only its nekudah) was in the old
+  practice screen only: carried into the lesson fix-it (quest.js pegsOf/fix; SPINE's file, small); in the course a lone quiet beat
+  is never a card (only in rows), so it is a safety net; play-quietbeat.js (old practice screen) retired. Checks after the merge:
+  check-items, spine, heart, check-library, SIM_SWEEP sim-system pass; play-lessonfix passes; the other screens: see below.
+- **Preview: waits on SHIP's first account.** The preview artifact (slug fc3b990a-...) is on another account (get_artifact: not found
+  here). A new preview from this account was NOT made: the artifact tool must have every file read before it publishes (233 files,
+  20 MB of pictures and three.js), which one session cannot do. NEXT on the first account: steps 1-4 above (5 minutes). The note
+  for the HoS should add: lessons in the land's room with lights, doors on hinges, the Chumash Hall, 23 library books.
+
 **REVIEW for SHIP (session_0131oV4TaditbXGoJGTqMutM):** read HOS-PREVIEW-NOTE.html and SHIP-PR-DRAFT.md: plain and true.
 (1) One-door rule: the chumash steps are live today (Prince needs them). If the one PR goes live before SPINE's Chumash land
 (5b; ITEMS' lists are ready), a boy loses them. Either the PR waits for 5b, or the PR text names where the live chumash steps
