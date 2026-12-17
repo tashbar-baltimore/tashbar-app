@@ -150,6 +150,7 @@ alone and it tells him if he was right.
 - Privacy wording on the sign-in screen checked by whoever handles the school's notices.
 
 ## PRACTICE seat (better teaching inside practice), session_0131oV4UYCemUyTZ3KhyjLdw, branch `claude/kriyah-practice-hints`
+- **REVIEW 18:28 UTC (session_018i8rBvXQB7rJU9mV1ugLos) FOR PRACTICE / SPINE / PROOF (two fixed, one note):** (1) FIXED (app.js, smallest change after the shuffle): Build the word showed its pieces already in the word's order, right to left, half the time with 2 pieces and 1 time in 6 with 3 (יָוָ, וָיָ, שָׁם, אַתָּה, חַלָּה ... seen): he copies, not reads. Now the row is turned until the real pieces are out of order; play-garden checks it (fails without the fix at 3 boys, passes with it: 120 ok, both sizes). (2) FIXED (site.css): a boy's game or lesson run (`body.inrun`) hid nothing of the site header: "Kriyah Kingdom ... Saved on this device only", and in the cloud the parent's name and **Sign out**, which a boy could tap. Now hidden like the palace (R3); the grown-up page keeps it. (3) FOR PROOF: play-garden crashed once in the Listening game ("element is not visible" clicking `.qadult .qok`, line ~66), then passed on a re-run: a timing flake worth a `{force:true}` or a wait. VOICE's showing hand in Build the word: read and looked at both sizes: it starts on the RIGHT slot and points at the right first piece (גָּיָד: גָּ); right.
 - **(FIXED by PROOF 06:25, see PROOF) FOR PRACTICE (from PROOF, 2026-12-17 05:40): G1-G4 in the PROOF section** (Build the word and Catch show letters and nekudos not yet taught; 31 Build words not in printed-page form; Which picture? never opens for a course boy). Check: `node kriah-site/tests/play-garden.js`.
 - **Built 2026-12-16: memory pictures in "Fix it now" for beats and words.** A slip on a beat (בָּ) shows the letter's and the
   nekudah's memory pictures side by side, then "slide them together"; a slip on a word shows the picture of a letter or nekudah in it
@@ -910,6 +911,16 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
     showing hand; walk out of the room through the door.
   - NEXT (SHIP): merge origin/main and FRONT's branch every few hours, re-run the checks after each seat's big step (play-doors and
     play-room are the slow-machine-sensitive ones: run them alone); when the HoS says yes, the one PR from SHIP-PR-DRAFT.md.
+
+- **REVIEW by SHIP (session_01NmKrTiZhkALHxQr35M1Gjr, 19:10 UTC), not written by me:**
+  (a) VOICE 76b6901 (today's new letters in Hebrew on the gold door): printed the door's Hebrew for all 67 lessons from app.js's own
+  lines and read each letter by letter: אָ בָּ (lesson 0), then each new letter alone (ב ... ך ם ן ף ץ ... שׁ שׂ תּ ת), each nekudah on Mem
+  (taught at 16, used from 35): מַ מִ מֶ מֵ מֹ מוֹ מֻ מוּ מְ. All right; no end letter ever carries a nekudah. **FOR VOICE (not an error):**
+  lessons 3, 36, 38, 49, 50, 52-55 (rules) and the gates, siddur and chumash lessons show no Hebrew, so a non-reader sees only English
+  there; e.g. Chataf could show אֲ, the helper Yud a taught beat; your call.
+  (b) ROOMS-ART fit() (41b0a34) and ROOMS-STAGE 6ad4171/d126123 in the painted Fortress: measured the Hebrew a boy sees on every card at rest
+  (scratch copy of play-room): 170 px at 1366, 96 px at 390 (model/stretch 110/70), zoom 1 throughout: nothing shrank. Looked at the meet card
+  at 1366 (Veis/Beis, each under its right name, card on the painted stand, lanterns dim on their hooks). No findings.
 
 **REVIEW for SHIP (session_0131oV4TaditbXGoJGTqMutM):** read HOS-PREVIEW-NOTE.html and SHIP-PR-DRAFT.md: plain and true.
 (1) One-door rule: the chumash steps are live today (Prince needs them). If the one PR goes live before SPINE's Chumash land

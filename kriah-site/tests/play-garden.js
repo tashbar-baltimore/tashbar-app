@@ -35,7 +35,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]) for(const [at,
  await KK.passGate(p);
  const snap = () => p.evaluate(()=>{ const S=window.__kriah.K.S; return JSON.stringify([S.sys||null, S.course, window.__kriah.rankOf().i]); });
  const before = await snap(), door = vp.width>1000 ? '.kkdoor[data-door=garden]' : '.kkdock [data-door=garden]';
- const seen = {}, golds = {}, dead = [];
+ const seen = {}, golds = {}, dead = [], inorder = []; let builds = 0;
  for(const [gi,g] of ['catch','catch','build','pegs'].concat(at===0?['listen']:[]).entries()){   // the Listening game (no Hebrew on it) once per size
   if(gi===1) await p.evaluate(()=>{ const S=window.__kriah.K.S; S.catches=[{day:0,pair:'',hit:0,miss:0,lost:0}]; });   // the next round turns the pair around
   await p.waitForSelector(door,{timeout:20000}); await p.click(door,{force:true}); await p.waitForSelector('[data-g='+g+']',{timeout:20000}); await p.waitForTimeout(500);
@@ -51,6 +51,11 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]) for(const [at,
   if(g==='catch'){ for(let k=0;k<12;k++){ await p.evaluate(()=>{ const o=document.querySelector('.orb:not([data-done])'); if(o) o.click(); }); await look(); if(k===4) await shoot(); await p.waitForTimeout(400); }
    await p.click('.cfoot [data-go=home]',{force:true}); }
   else if(g==='build'){ for(let k=0;k<60;k++){ await look(); if(!(await p.$('.build'))) break; await shoot();
+     // a new word: the pieces never already stand in its order, right to left (he would copy, not read; REVIEW 2026-12-17)
+     const ord = await p.evaluate(()=>{ if([...document.querySelectorAll('.slot')].some(x=>x.textContent.trim())) return null; const N=x=>x.normalize('NFC').replace(/\s+/g,'');
+       const w=N(document.querySelector('.kid .big').textContent), t=[...document.querySelectorAll('.btile')].map(x=>N(x.textContent));
+       return t.some((_,d)=>N(t.filter((x,j)=>j!==d).join(''))===w) || N(t.join(''))===w ? w : ''; });
+     if(ord!==null){ builds++; if(ord) inorder.push(ord); }
      const n = await p.evaluate(k=>{ const t=[...document.querySelectorAll('.btile:not([disabled])')]; if(t.length) t[k%t.length].click(); return t.length; }, k); await p.waitForTimeout(n?120:300); }
    await look(); }
   else if(g==='pegs'){ for(let k=0;k<10;k++){ await look(); if(!(await p.$('.pegq'))) break; await shoot();
@@ -76,5 +81,6 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]) for(const [at,
   ok(!off.length, tag+': '+g+' shows only what was taught before today ('+v.length+' seen: '+v.slice(0,10).join(' ')+(off.length?'; NOT TAUGHT: '+off.slice(0,10).join(' '):'')+')');
   ok(golds[g]<=1, tag+': '+g+': one gold button at a time ('+golds[g]+')'); }
  ok(!dead.length, tag+': every "Not yet" has a way back ('+dead.join(' ')+')');
+ if(builds) ok(!inorder.length, tag+`: Build the word never shows its pieces already in order (${builds} looks${inorder.length?'; in order: '+[...new Set(inorder)].join(' '):''})`);
  await p.close(); }
 ok(!errs.length,'no page errors '+[...new Set(errs)].slice(0,3).join(' | ')); await b.close(); srv.close(); if(bad){ console.log('FAIL'); process.exit(1);} console.log('ok   the garden plays and never counts');})();

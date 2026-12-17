@@ -315,6 +315,8 @@ function buildPage(){
     // one look-alike piece is mixed in, so he has to look closely
     const dm=ps[0].slice(1), decoy=tw&&!/[ךםןףץ]/.test(tw.o)?tw.o.charAt(0)+(/[אהחער]/.test(tw.o)?dm.replace(/\u05BC/g,''):dm):null, /* never a shape that does not exist: a Ches with a dot, a final letter first */  tiles=ps.map((p,i)=>({p,i})).concat(decoy&&!ps.includes(decoy)?[{p:decoy,i:-1}]:[]);
     for(let i=tiles.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [tiles[i],tiles[j]]=[tiles[j],tiles[i]]; }
+    /* never already in the word's order (2 pieces were in order half the time): he would copy, not read (REVIEW 2026-12-17) */
+    const inOrder=()=>tiles.filter(t=>t.i>=0).every((t,k,a)=>!k||a[k-1].i<t.i); for(let r=0;r<tiles.length&&ps.length>1&&inOrder();r++) tiles.push(tiles.shift());
     let at=0, slip=false;
     app.innerHTML=`<section class="panel run build"><div class="hud"><div class="top"><span>Build the word</span><span>${n+1} of ${ws.length}</span></div></div>
      <div class="kid"><div class="big word" dir="rtl">${esc(w.show)}</div>
