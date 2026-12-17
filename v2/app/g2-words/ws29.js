@@ -1,8 +1,8 @@
 /* v2/app/g2-words/ws29.js: Grade 2 Word Study, Unit 29 (Vowel team parts).
    SOURCE: Mrs. Khaver's Grade 2 spelling book, Unit 29: her word list (way away root balloon play display reach enjoy explain meadow), review words (little middle) and heart words.
-   Changes: her heart word complete follows the rules (com · plete), so the heart words are enough and river. The sort adds rain, paint and train (Unit 11 words, ai inside) so the ai pile is as big as the ay pile.
+   Changes: her heart word complete follows the rules (com · plete), and river follows one too (v is never doubled, so riv · er keeps its short i), so the only heart word is enough. The sort adds rain, paint and train (Unit 11 words, ai inside) so the ai pile is as big as the ay pile.
    "root" is said two ways (with the sound in moon or in book), so it is spelled (sentence) but kept out of every sort, tap and rhyme by ear (MISTAKES 72).
-   Builds on: Unit 28 (parts) and Unit 11 (ai, ay). New rule: a vowel team stays together in one part (bal · loon); long a at the end of a part is ay (dis · play), inside a part it is ai (ex · plain).
+   Builds on: Unit 28 (parts) and Unit 11 (ai, ay). New rule: a vowel team stays together in one part (bal · loon); long a at the end of a part is ay (dis · play); inside a part it is often ai (ex · plain), and a_e is the other way (Unit 27: face). The sort words are all ai, and the teach says "often" (review WS-G2-D, MISTAKES 1).
    The sort hides the team (displ?, expl?n): he sees only WHERE the long a is, and uses the rule.
    Engine: ws-unit.js. Code: WS.G2.U29. */
 WSU({
@@ -142,14 +142,10 @@ WSU({
 [
 "enough",
 "Do you have enough?"
-],
-[
-"river",
-"We swim in the river."
 ]
 ],
 "sortSay": "Tap 🔊 to hear it. Where is the long a?",
-"sortHint": "Long a at the end: ay. Inside: ai.",
+"sortHint": "Long a at the end: ay. Inside: ai here.",
 "hook": {
 "label": "The meadow",
 "title": "Play and explain.",
@@ -203,7 +199,7 @@ WSU({
 "ex. Closed: short e.",
 "plain. Long a inside: <b>ai</b>."
 ],
-"end": "Long a inside? Write ai."
+"end": "Inside, it is often ai: explain."
 },
 {
 "label": "oo",
