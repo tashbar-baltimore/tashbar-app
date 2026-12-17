@@ -11,7 +11,7 @@ module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'yard');
   const win = {}; const run = f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win);
   run('bank.js'); run('help.js'); const B = win.YARDBANK, H = win.YARDHELP;
-  const want = 'A1 A2 A3 A4 A5 A6 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4';
+  const want = 'K1 K2 K3 K4 K5 A1 A2 A3 A4 A5 A6 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4';
   if (B.levels.map(l => l.id).join(' ') !== want) out.fails.push('Yard bank: levels are ' + B.levels.map(l => l.id).join(' ') + ', want ' + want);
   let n = 0; const bad = [];
   B.levels.forEach((l, k) => {
@@ -26,7 +26,7 @@ module.exports = async function (browser) {
       if (/which|has|stretch|cmp|hop/.test(it.op)) { const ch = H.choices(it).map(String); if (ch.indexOf(String(a)) < 0) bad.push(l.id + '#' + i + ' the key is not among the choices'); }
     }
   });
-  if (bad.length) out.fails.push('Yard bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Yard bank: 19 levels in order, ' + n + ' items checked, keys, judge, help and choices right');
+  if (bad.length) out.fails.push('Yard bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Yard bank: ' + want.split(' ').length + ' levels in order, ' + n + ' items checked, keys, judge, help and choices right');
   if (!browser) return out;
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2yard-'));
   try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
@@ -103,8 +103,8 @@ module.exports = async function (browser) {
           for (let j = 0; j < g; j++) await pg.click('.yd-pm[data-k="' + key + '"][data-d="1"]'); }
         else if (it.op === 'join' || it.op === 'place' || it.op === 'build') { const g = it.op === 'build' ? String(it.d[0]).padStart(3, '0').split('').map(Number) : it.d.slice(0, 3);   /* he loads the tens and ones */
           for (let j = 0; j < 3; j++) for (let c = 0; c < g[j]; c++) await pg.click('.yd-pm[data-k="' + ['h', 't', 'o'][j] + '"][data-d="1"]'); }
-        else if (it.op === 'hop') { const k = it.d[1] - it.d[0], key = Math.abs(k) === 1 ? 'o' : Math.abs(k) === 10 ? 't' : 'h';   /* he turns the first load into the second */
-          await pg.click('.yd-pm[data-k="' + key + '"][data-d="' + (k > 0 ? 1 : -1) + '"]'); }
+        else if (it.op === 'hop') { const k = it.d[1] - it.d[0], key = it.lv === 'K3' || Math.abs(k) === 1 ? 'o' : Math.abs(k) === 10 ? 't' : 'h';   /* he turns the first load into the second */
+          for (let c = 0; c < (it.lv === 'K3' ? k : 1); c++) await pg.click('.yd-pm[data-k="' + key + '"][data-d="' + (k > 0 ? 1 : -1) + '"]'); }   /* K3 make ten: a block at a time until the beam */
         else if (it.op === 'stretch') { const g = String(it.d[0]).padStart(3, '0').split('').map(Number);   /* he writes what each pile is worth */
           for (let j = it.d[0] < 100 ? 1 : 0; j < 3; j++) { await pg.click('.yd-pile[data-i="' + j + '"]'); for (const c of String(g[j] * [100, 10, 1][j])) await pg.click('.yd-key[data-k="' + c + '"]'); } }
         else if (it.op === 'cmp') { if (it.d[0] === it.d[1]) await pg.click('#same'); else await pg.keyboard.press(it.d[0] > it.d[1] ? '1' : '2'); }   /* the bigger wagon */
@@ -138,6 +138,7 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push('Yard trades: ' + String(e).slice(0, 200)); }
     await ctx.close(); }
   await taps('J3', 3); await taps('E2', 2); await taps('C1', 3); await taps('E1', 3); await taps('J4', 3); await taps('A4', 3); await taps('A1', 4); await taps('A5', 2); await taps('A3', 2); await taps('A2', 2); await taps('A6', 3);
+  await taps('K3', 3); await taps('K4', 3); await taps('K2', 2);   /* The Tiny Yard (YARD-K) */
   await play(1366, 768, 'B1', 30, [2, 9]);
   await play(390, 844, 'C2', 4, [1]);
   await play(390, 844, 'J1', 3, [0]);

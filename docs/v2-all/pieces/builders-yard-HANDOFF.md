@@ -66,7 +66,17 @@ Review 2026-12-15 (`docs/v2-all/reviews/builders-yard.md`, 8 must-fix). Done sin
 - Random tapping (own check, not a review): 4 min at 1366 on B1 and 3 min at 390 on C2: no page errors, nothing wider; it found a trap (How to do it over a miss card replaced it, and its Got it only closed: stuck). Fixed (afterMiss), yard.js now presses it; re-run 17 OK, 0 FAIL (04:24 UTC).
 - EXACT NEXT STEP: one batch waits (YARD-R15-FIX). While it waits: review the oldest unclaimed batch I did not build (REV queue in LANES), and look for the GAME-E5-2/3 paintings in the Art Inbox (none by 2026-12-17 04:00 UTC). When YARD-R15-FIX comes back: fix every point. Then the story (waits on the family painting) and YARD-3 (planned above: A6 Compare, The Quarry c2 to 9,999).
 
-## YARD-K (planned 2026-12-17 by 2G while YARD-R15-FIX waits; not built: one batch waits at a time)
+## YARD-K built (2026-12-17, 2G): The Tiny Yard (chapter c00, Kindergarten)
+- `bank.js`: levels K1 Count the blocks (1-10), K2 Ten and some more (11-20), K3 Make a beam (k and ? make 10), K4 Put together, take away (within 10; take away is 1.0's minus jump), K5 Count by tens (10-80, +10). K1, K2, K4, K5 use 1.0's own kinds and rules (B1, J1). K3 is played as 1.0's "which jump?" (J4: he puts blocks on one at a time until ten blocks trade into a beam, and the jump is read from what he did), but 1.0's rule takes only jumps of 1, 10 and 100, so K3 has one small rule of its own: the key is +(10 - k).
+- `game.js`: c00 is on his ladder only once he came for it (a Kindergarten lesson's game half) or played it (`P.tiny`, like `P.small` for c0); no slabs on the panel; a bright noon sky (`DAYS.K`); `W.big(k)`: Level K pieces at 2.4x (K5 1.5x, up to 9 beams), beams lie down, as long as ten blocks, so he can count them. A K3 miss short of 10 shows the missing blocks (never "1 beam missing, 7 blocks too many"). K3's order card has its ? slot.
+- `help.js`: K3 order "7 and ? make 10." (said: "seven and what make ten? Put on blocks to make a beam."), its miss line "7 and 3 make 10.", How to do it for Level K (HOW0, 8 words or fewer a line).
+- `half.js`: g0-math count, teen, ten, join, take, tens open K1-K5.
+- Fixed on the way (old trap, MISTAKES 20): in E2 a missing part can be 0 (101 = 100 + ? + 1, 162 of 2673 items); Send stayed grey, so he was stuck. Send now works with the load as it is.
+- `v2/tests/yard.js`: bank check takes 24 levels; K3, K4, K2 played with the buttons (K3 a block at a time).
+- Looked at 1366 and 390: K2 miss (2 beams missing ghosts, 9 blocks fall), K3 order and misses (under and over 10), K4 at 390, K5 at 1366 and 390. No page errors.
+- Next: ask review YARD-K in LANES once yard.js passes.
+
+### YARD-K plan (kept for the record)
 BLEND's note: the 13 Kindergarten lessons (g0-math) end with no game half. The Yard fits five of them with blocks and beams only, reusing 1.0 kinds and their answer rules (as The Little Yard does: no new judge), numbers to 20 (tens to 100), slabs hidden, chapter c00 "The Tiny Yard" before c0:
 | Level | Kind (as) | Items | K lesson (code) |
 |---|---|---|---|
