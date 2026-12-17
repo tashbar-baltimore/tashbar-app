@@ -50,6 +50,12 @@ function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d
 // 8. calm
 { const S={}; ok(!H.calm(S), 'calm is off until the grown-up turns it on'); H.setCalm(S,true); ok(H.calm(S), 'one tap turns it on'); H.setCalm(S,false); ok(!H.calm(S), 'and off'); }
 
+// 8. a hard moment, 11. a new rank
+{ const B=H.breathe('Moshe'); ok(B.kid.split(/\s+/).length<=5 && /Moshe/.test(B.adult) && B.ms>=5000, 'the breathing lantern: short for him, the words for the grown-up, no hurry');
+  const S={}, a=H.rankLine(S,'Moshe','Gatekeeper'), b=H.rankLine(S,'Moshe','Gatekeeper'), c=H.rankLine(S,'Moshe','Explorer');
+  ok(a==='Moshe is now a Gatekeeper!', 'the first rank line ('+a+')'); ok(a!==b && b!==c, 'never the same rank line twice in a row ('+b+' / '+c+')');
+  ok(/an Explorer/.test(c), '"an" before a vowel'); ok(H.rankLine({},'','Gatekeeper')==='You are now a Gatekeeper!', 'no name: "You are"'); }
+
 // words a boy sees: short, warm, never harsh
 { const lines=['Welcome back, Dovi! Your lights stayed on.','Ches was tricky. Not today!','Last week: 4 letters. Today: 9!','You know these. Read them!'];
   ok(lines.every(l=>l.split(/\s+/).length<=7), 'the guide\'s lines are short (7 words or fewer)');

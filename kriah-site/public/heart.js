@@ -80,6 +80,15 @@ const calm = S => !!H(S).calm;
 function setCalm(S, on){ H(S).calm = !!on; apply(S); }
 function apply(S){ if(typeof document!=='undefined' && document.body) document.body.classList.toggle('kkcalm', calm(S)); }
 
-const API = {visit, month, growth, reads, wins, greet, praise, home, calm, setCalm, apply};
+/* 8. A hard moment (two slips in a row in a lesson): breathe with the lantern. Never "wrong", never a hurry. */
+function breathe(name){ return {kid:'Breathe in. Breathe out.', guide:'Let\'s rest a moment. Breathe with the lantern.', ms:7000,
+  adult:`A hard moment is normal. Breathe slowly with ${name||'him'}, 3 times, watching the lantern. Then say: "Slow is fine. You are learning this."`}; }
+
+/* 11. A new rank: the guide's line, never the same twice in a row (S.heart.cer remembers the last one) */
+const CER = [(n,r)=>`${n} is now ${r}!`, (n,r)=>`Make way! ${n} is ${r}!`, (n,r)=>`The kingdom cheers: ${n} is ${r}!`];
+function rankLine(S, name, rank){ const h = H(S), a = /^[AEIOU]/.test(rank) ? 'an ' : 'a ', k = ((h.cer==null ? -1 : h.cer) + 1) % CER.length; h.cer = k;
+  return CER[k](name || 'You', a + rank).replace(/^You is/, 'You are'); }
+
+const API = {breathe, rankLine, visit, month, growth, reads, wins, greet, praise, home, calm, setCalm, apply};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahHeart = API;
 })(typeof self !== 'undefined' ? self : this);
