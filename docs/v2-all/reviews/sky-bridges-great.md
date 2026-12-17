@@ -1,0 +1,34 @@
+# The Sky Bridges: great-game score (GDIR, RULES 16)
+
+**Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 03:50 UTC. Never built any of this game.
+**Version played:** `claude/v2-all` at 4724c86d: **before** 2G2's rule-15 upgrade (2G2 took the seat at 03:06 and is building it now). Re-score when it lands.
+**How:** built 2.0, played as a boy at 1366x768 (title, A2 "Count on and back", 9 bridges) and 390x844 (M4 "Times 4", 9 bridges), each with one short beam and one long beam on purpose. Speech caught, sounds and music counted (they play: start jingle, road music, stone, step, crystal, sparkle). The storm run, the fuse and the Great Gap (bridges 10-20) were **read in the code, not played**.
+
+| # | Ingredient | Score | Why (what a boy sees) |
+|---|---|---|---|
+| 1 | Story and goal | 3 | The title painting is lovely (floating villages, waterfalls, a lantern) and the goal is clear: "The sky villages are cut off! You are the bridge builder." 20 bridges to the market. But it is read in a card, not shown; nobody in a village waits for him. |
+| 2 | Suspense and a finale | 3 | Good bones (code): a storm surge at bridge 10, three gaps against a burning fuse, the Great Gap with boss music. But the fuse runs in every road, also the first road of a skill he is still learning (GREAT-GAMES 2: tension only in practice and review). |
+| 3 | Movement | 3 | The walkers cross his bridge, planks drop in, islands float, clouds. But the trees and windmill stand still, the camera holds the same side view, and 4.5-5.5 s pass between bridges. |
+| 4 | Painted graphics | 3 | Painted title and painted faces (GAMES-SKY-2). In play: cone pines, faceted grey rocks, a flat sky, the planks are plain boxes; at 390 the walkers are about 30 px tall and the far island is cut off at the edge. |
+| 5 | Feel | 3 | Big keys answer at once; "You caught the crystal!"; the streak count. No freeze or camera kick when the last plank lands, no climbing streak sound; after a miss it is 11 s before the next bridge. |
+| 6 | Dramatic mistakes | 2 | The short beam stops with gold ghost planks in the gap, the long one shows red planks past the edge: good. Then a 4-line card ("You built 7. Your beam was too short. 6 blue and 3 gold make 9." dots, sum, "Remember: ...") covers half the screen; on the phone, two thirds. Nobody drops, nothing tips. This is exactly what 2G2 is building now. |
+| 7 | Something new | 4 | Typed beams, "Who's right?", pick, "Check the beam" from chapter 2, crystals, the rush, the market, 42 levels in chapters up to the Cloud Citadel. |
+| 8 | Progress he keeps | 4 | Bridge 2 of 20 on the bar, crystals, stars and the map (code), saved place, the money jar (preview). |
+| 9 | Sound and music | 4 | Real music (a road loop and a boss loop), a start jingle, real stone, step, crystal and sparkle sounds; mute always there. The voice is the computer's reading voice. |
+| 10 | The skill is the action | 4 | The fact he answers is the length of his beam, so the answer itself builds the bridge; levels follow the Math map and the blend opens at the lesson's code. |
+
+**Not done:** 6 scores below 4 (1, 2, 3, 4, 5, 6).
+
+## The one change per weak score (in this order)
+1. **Mistakes (6):** what 2G2 is building now: the short bridge gives way, the walkers drop into the net and climb back up the ladder; the long one tips; the right length glows; then one short line ("2 short.") and straight to "Build it right". Move the dots and "Remember" behind "How to do it".
+2. **Suspense (2):** keep the storm run and the fuse for roads he has passed once (practice and review); in his first road of a skill the storm comes without the fuse (wind and dark clouds only).
+3. **Feel (5):** cut the time between bridges to about 2 s (the next fact while the walkers are still crossing); a short freeze and camera kick when the last plank locks; a streak sound that climbs.
+4. **Story (1):** a 3-picture opening with the voice (the storm breaks the bridges, the villagers wave from their island, the boy takes the cart), and the market island's people cheer at the end of the road.
+5. **Graphics (4):** painted pines and rocks (the title painting's style) in place of the cones and grey shapes; planks with wood grain and rope; on a phone, a closer camera so the walkers are at least 60 px tall and both edges of the gap show.
+6. **Movement (3):** the windmill turns, trees sway, birds cross, and the camera follows the walkers across a right bridge.
+
+## Best 20 seconds
+"6 − 3 = 3": the planks drop in one by one, blue then gold, the bridge sags a little on its ropes, the walkers start across, a crystal pops up and "You caught the crystal!" The answer became the bridge.
+
+## Dullest 20 seconds
+A miss: the gap stays open with ghost planks, a big card of four lines covers the gap, he taps "Build it right", types the right number, and waits again. 11 seconds, mostly reading.
