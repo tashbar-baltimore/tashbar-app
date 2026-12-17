@@ -32,7 +32,7 @@ GRU({
   ],
   we: [
     So('Sort: naming part or telling part?', NT, [['My little brother', 0], ['ran to the door', 1], ['The paper chain', 0], ['fell down', 1]], 'Naming parts: <b>My little brother, The paper chain</b>.', { hint: 'Ask: who or what?' }),
-    W('Who is the subject? Who\'s right?', '<b>The wind shook the sukkah.</b>', ['Chaim', 'the sukkah'], ['Naftali', 'the wind'], 1, 'What shook? <b>The wind</b>. The sukkah got shaken.', { hint: 'Who or what did the shaking?', pay: 'Naftali found the doer!' }),
+    W('Who is the subject? Who\'s right?', '<b>The wind shook the sukkah.</b>', ['Naftali', 'the sukkah'], ['Chaim', 'the wind'], 1, 'What shook? <b>The wind</b>. The sukkah got shaken.', { hint: 'Who or what did the shaking?', pay: 'Chaim found the doer!' }),
     T('The two tired boys went to bed.', ['The', 'two', 'tired', 'boys'], 'Tap every word of the subject.', 'Who went to bed? <b>The two tired boys</b>.', { hint: 'Who went to bed?' }),
     B('My big brother hung the lights.', 'Add a subject. Build it.', 'Who hung the lights? <b>My big brother</b>.', [], { show: '<p class="spsent">___ hung the lights.</p>', hint: 'Start with who did it.' })
   ],

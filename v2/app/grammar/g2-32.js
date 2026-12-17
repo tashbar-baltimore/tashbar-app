@@ -18,7 +18,7 @@ var FX = 'Fix it. Which one is right?';
 var NM = 'Which one needs marks?';
 GRU({
   id: 'gr-g2-32', code: 'MECH.L02.02',
-  skill: 'I can put marks around the words someone says.',
+  skill: 'I can use quotation marks.',
   builds: 'Lesson 2: statements and questions',
   alt: {},
   photos: [['/pics/g1-cake-p2.webp', 'Shmuli stirs the batter while Abba slides a cake pan into the oven'], ['/pics/g1-cake-p5.webp', 'Shmuli and Hop stare at the flat cake'], ['/pics/g1-cake-p8.webp', 'Zeidy, Shmuli and Abba laugh over the flat cake']],
@@ -77,12 +77,13 @@ GRU({
     P(FX, S('Shmuli asked, “Can we bake again”?'), ['Shmuli asked, “can we bake again?”', 'Shmuli asked, Can we “bake again?”', 'Shmuli asked, “Can we bake again?”'], 2, 'The ? goes inside: <b>Shmuli asked, “Can we bake again?”</b>')
   ],
   big: { label: 'Fix Shmuli\'s cake story', pic: '/pics/g1-cake-p7.webp', alt: 'Zeidy opens the bakery door with his arms wide and a big smile as Shmuli and Abba look on, with the flat cake on the table',
-    lines: ['<b>Shmuli\'s cake story:</b>', 'Abba said, we will bake a cake. Hop jumped on it. Shmuli said, “Oh no”! Zeidy said, “I like flat cake.”'],
+    lines: ['<b>Shmuli\'s cake story:</b>', 'Abba said, we will bake a cake. Hop jumped on it. Shmuli said, “Oh no”! Zeidy said, “I like flat cake.” Eli asked, may I have a piece?'],
     steps: [
       T('Abba said, we will bake a cake.', ['we', 'will', 'bake', 'a', 'cake'], 'Tap the words Abba said.', 'His words: <b>we will bake a cake</b>.', { pay: 'His words!' }),
-      P(FX, S('Abba said, we will bake a cake.'), ['Abba said, “we will bake a cake.”', 'Abba said, “We will bake a cake.”', 'Abba said, We will bake a cake.'], 1, 'Marks, and a capital: <b>Abba said, “We will bake a cake.”</b>', { to: 'Abba said, “We will bake a cake.”' }),
-      P(FX, S('Shmuli said, “Oh no”!'), ['Shmuli said, “Oh no!”', 'Shmuli said, Oh “no!”', 'Shmuli said, “oh no!”'], 0, 'The ! goes inside: <b>Shmuli said, “Oh no!”</b>', { to: 'Shmuli said, “Oh no!”' }),
-      P('Look at Zeidy\'s line. What should we do?', S('Zeidy said, “I like flat cake.”'), ['Take out the marks.', 'Keep it. It is right.', 'Put the period outside.'], 1, 'His own words, a capital, the period inside: <b>it is right</b>.')
+      P(FX, S('Abba said, we will bake a cake.'), ['Abba said, “we will bake a cake.”', 'Abba said, “We will bake a cake.”', 'Abba said, We will bake a cake.'], 1, 'Marks, and a capital: <b>Abba said, “We will bake a cake.”</b>', { from: 'Abba said, we will bake a cake.', to: 'Abba said, “We will bake a cake.”' }),
+      P(FX, S('Shmuli said, “Oh no”!'), ['Shmuli said, “Oh no!”', 'Shmuli said, Oh “no!”', 'Shmuli said, “oh no!”'], 0, 'The ! goes inside: <b>Shmuli said, “Oh no!”</b>', { from: 'Shmuli said, “Oh no”!', to: 'Shmuli said, “Oh no!”' }),
+      P('Look at Zeidy\'s line. What should we do?', S('Zeidy said, “I like flat cake.”'), ['Take out the marks.', 'Keep it. It is right.', 'Put the period outside.'], 1, 'His own words, a capital, the period inside: <b>it is right</b>.', { to: 'Zeidy said, “I like flat cake.”' }),
+      P('Fix Eli\'s line. Which one is right?', S('Eli asked, may I have a piece?'), ['Eli asked, “may I have a piece?”', 'Eli asked, “May I have a piece?”', 'Eli asked, May I “have a piece?”'], 1, 'Marks, a capital, and the ? inside: <b>Eli asked, “May I have a piece?”</b>', { from: 'Eli asked, may I have a piece?', to: 'Eli asked, “May I have a piece?”' })
     ] },
   oops: { who: 'Eli', say: 'Eli wrote this. What went wrong?', wrote: 'Eli wrote: <b>Abba said that “the oven was hot.”</b>',
     opts: ['Hot needs a capital: Hot.', 'These are not his own words, so no marks.', 'The period goes outside the marks.'], right: 1,
@@ -109,6 +110,6 @@ GRU({
     P(FX, S('Shmuli said, “we can try again.”'), ['Shmuli said, “we can try again”.', 'Shmuli said, We can “try again.”', 'Shmuli said, “We can try again.”'], 2, 'A capital first: <b>Shmuli said, “We can try again.”</b>'),
     P(WR, '', ['Abba asked, “Who wants cake?”', 'Abba asked, “Who wants cake”?', 'Abba asked, “who wants cake?”'], 0, 'The ? goes inside: <b>Abba asked, “Who wants cake?”</b>')
   ],
-  done: { say: 'I can put marks around the words someone says!', pic: '/pics/g1-cake-p8.webp', alt: 'Zeidy holds up a plate with a piece of the flat cake while he, Shmuli and Abba laugh, with Hop sitting in a flour sack',
+  done: { say: 'I can use quotation marks!', pic: '/pics/g1-cake-p8.webp', alt: 'Zeidy holds up a plate with a piece of the flat cake while he, Shmuli and Abba laugh, with Hop sitting in a flour sack',
     made: 'Shmuli\'s cake story, with every mark in', home: 'Write one thing your Abba said today. Put marks around his words.' }
 });

@@ -37,7 +37,7 @@ GRU({
   ],
   we: [
     P('Which part is the same?', two('Eli wiped the stand.', 'Shmuli wiped the stand.'), SP, 1, 'Both say <b>wiped the stand</b>. The predicate is the same. Join the subjects.', { hint: 'Which words show up twice?' }),
-    W('Who joined them right? Who\'s right?', two('Abba came.', 'Zeidy came.'), ['Dovid', 'Abba came and Zeidy.'], ['Avi', 'Abba and Zeidy came.'], 1, 'Join the subjects: <b>Abba and Zeidy</b>. Then say <b>came</b> once.', { hint: 'Put the two names together.', pay: 'Avi joined the subjects!' }),
+    W('Who joined them right? Who\'s right?', two('Abba came.', 'Zeidy came.'), ['Avi', 'Abba came and Zeidy.'], ['Dovid', 'Abba and Zeidy came.'], 1, 'Join the subjects: <b>Abba and Zeidy</b>. Then say <b>came</b> once.', { hint: 'Put the two names together.', pay: 'Dovid joined the subjects!' }),
     B('Eli and Shmuli wiped the stand.', 'Join them with and. Build it.', 'Join the subjects: <b>Eli and Shmuli wiped the stand.</b>', ['wiped'], { show: two('Eli wiped the stand.', 'Shmuli wiped the stand.'), hint: 'Start with the two names.' }),
     T('Zeidy tasted a plum and laughed.', ['tasted', 'laughed'], 'Tap the two actions Zeidy did.', 'Zeidy <b>tasted</b> a plum <b>and laughed</b>. Two predicates, one subject.', { hint: 'What did Zeidy do?' })
   ],

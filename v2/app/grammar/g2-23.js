@@ -48,7 +48,7 @@ GRU({
     So('I or me? Sort.', IM, [['___ stir the batter.', 0], ['Abba helps ___.', 1], ['Hop looks at ___.', 1], ['Abba and ___ bake.', 0]], 'I is for the one who does it. Me comes after the action.', { hint: 'Who does the action?' }),
     P(RIGHT, '', ['Abba and me made a cake.', 'Me and Abba made a cake.', 'Abba and I made a cake.'], 2, 'Take away Abba: <b>I made</b> a cake.', { hint: 'Take away Abba. Then listen.' }),
     B('Abba gave me a spoon.', 'Build it. Pick I or me.', 'After the action: <b>me</b>.', ['I'], { show: S('Abba gave ___ a spoon.'), hint: 'Abba gave it to who?' }),
-    W('Who\'s right?', 'Hop jumped at ___.', ['Avi', 'Hop jumped at I.'], ['Chaim', 'Hop jumped at me.'], 1, 'After the action: <b>me</b>.', { c: ['Dovid', 'Hop jumped at Shmuli and I.'], hint: 'Take away the other name.', pay: 'Chaim got it!' })
+    W('Who\'s right?', 'Hop jumped at ___.', ['Avi', 'Hop jumped at I.'], ['Naftali', 'Hop jumped at me.'], 1, 'After the action: <b>me</b>.', { c: ['Dovid', 'Hop jumped at Shmuli and I.'], hint: 'Take away the other name.', pay: 'Naftali got it!' })
   ],
   levels: ['Level 1: I or me?', 'Level 2: take away the other name', 'Level 3: build it right'],
   L1: [

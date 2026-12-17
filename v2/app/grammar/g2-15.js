@@ -37,7 +37,7 @@ GRU({
     F('Tap every verb that fits.', ['sniffs', 'sniff', 'eat', 'eats', 'holds', 'hold'], ['sniffs', 'eats', 'holds'], 'One bunny, now: the verb gets -s. <b>sniffs, eats, holds</b>.', { show: S('Hop ___ the plum. (now)'), hint: 'One or more than one?' }),
     So('Does the verb get -s? Sort.', SN, [['Eli', 0], ['The boys', 1], ['Hop', 0], ['I', 1]], 'One (not I): <b>Eli, Hop</b> get -s. <b>The boys</b> and <b>I</b>: no -s.', { hint: 'Is it one? Is it I?' }),
     B('Shmuli rolls the ball.', 'Build it. Pick the right verb.', 'One boy, now: <b>rolls</b>.', ['roll'], { show: S('Shmuli ___ the ball. (now)'), hint: 'One boy or more?' }),
-    W('Who\'s right?', 'The boys ___ in the snow. (now)', ['Avi', 'The boys jumps.'], ['Chaim', 'The boys jump.'], 1, 'More than one boy: no -s. <b>The boys jump.</b>', { hint: 'One boy or more?', pay: 'Chaim got it!' })
+    W('Who\'s right?', 'The boys ___ in the snow. (now)', ['Avi', 'The boys jumps.'], ['Naftali', 'The boys jump.'], 1, 'More than one boy: no -s. <b>The boys jump.</b>', { hint: 'One boy or more?', pay: 'Naftali got it!' })
   ],
   levels: ['Level 1: one or more?', 'Level 2: pick the verb', 'Level 3: build it right'],
   L1: [

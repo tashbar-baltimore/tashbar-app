@@ -33,7 +33,7 @@ GRU({
   ],
   we: [
     So('Command or exclamation? Sort.', CE, [['Close the door', 0], ['What a storm', 1], ['Get the towels', 0], ['How cold it is', 1]], 'Commands: <b>Close the door. Get the towels.</b> Feelings: <b>What a storm! How cold it is!</b>', { hint: 'Does it tell you to do something?' }),
-    W('Which end mark? Who\'s right?', 'Hang up your wet coat ___', ['Dovid', 'a period'], ['Avi', 'a question mark'], 0, 'It tells you to do something. It does not ask. A command: <b>Hang up your wet coat.</b>', { hint: 'Does it ask, or tell you to do?', pay: 'Dovid knows a command!' }),
+    W('Which end mark? Who\'s right?', 'Hang up your wet coat ___', ['Naftali', 'a period'], ['Avi', 'a question mark'], 0, 'It tells you to do something. It does not ask. A command: <b>Hang up your wet coat.</b>', { hint: 'Does it ask, or tell you to do?', pay: 'Naftali knows a command!' }),
     F('Tap every command.', ['Eli, come inside.', 'It is so cold.', 'Bring the chairs.', 'We will eat soon.', 'Is the sukkah dry?', 'Wipe the table.'], ['Eli, come inside.', 'Bring the chairs.', 'Wipe the table.'], 'Commands tell someone to do: <b>come inside, bring the chairs, wipe the table</b>.', { hint: 'Who must do something?' }),
     B('Please bring the soup.', 'Make a command. Build it.', 'Start with please or the action: <b>Please bring the soup.</b>', ['?'], { hint: 'Who brings it? You! Start with please.' })
   ],

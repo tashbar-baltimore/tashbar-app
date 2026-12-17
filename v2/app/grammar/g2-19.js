@@ -40,7 +40,7 @@ GRU({
     F('Tap every one that is right.', ['Abba has', 'Abba have', 'the boys have', 'the boys has', 'Hop has', 'Hop have'], ['Abba has', 'the boys have', 'Hop has'], 'One: has. More than one: have.', { hint: 'One, or more than one?' }),
     B('Yesterday Shmuli had a bunny.', 'Build it. Pick the right word.', 'Before: <b>had</b>.', ['has'], { show: S('Yesterday Shmuli ___ a bunny.'), hint: 'Now or before?' }),
     F('Tap every one that is right.', ['I have', 'I has', 'you have', 'you has', 'Dov has', 'Dov have'], ['I have', 'you have', 'Dov has'], 'I and you: have. Dov is one: has.', { hint: 'I and you take have.' }),
-    W('Who\'s right?', 'Now Shmuli and Dov ___ rolls.', ['Avi', 'Shmuli and Dov has rolls.'], ['Chaim', 'Shmuli and Dov have rolls.'], 1, 'Two boys, now: <b>have</b>.', { hint: 'How many boys?', pay: 'Chaim got it!' })
+    W('Who\'s right?', 'Now Shmuli and Dov ___ rolls.', ['Avi', 'Shmuli and Dov has rolls.'], ['Naftali', 'Shmuli and Dov have rolls.'], 1, 'Two boys, now: <b>have</b>.', { hint: 'How many boys?', pay: 'Naftali got it!' })
   ],
   levels: ['Level 1: has or have?', 'Level 2: pick the word', 'Level 3: build it right'],
   L1: [

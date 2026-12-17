@@ -35,7 +35,7 @@ GRU({
     So('Sort: one thing or a group?', OG, [['goat', 0], ['herd', 1], ['boy', 0], ['class', 1]], 'Groups: <b>herd, class</b>.', { hint: 'Does it name many as one?' }),
     P('Which word fits?', 'A ___ of bees buzzed by.', ['swarm', 'herd', 'class'], 0, 'Many bees: a <b>swarm</b>.', { hint: 'Think of bees flying together.' }),
     T('The team ran past a flock of birds.', ['team', 'flock'], 'Tap the two collective nouns.', 'Groups: <b>team, flock</b>.', { hint: 'Which words name a group?' }),
-    W('Two of them. Who\'s right?', 'a ___ of fish', ['Eli', 'a herd of fish'], ['Dovid', 'a school of fish'], 1, 'Fish swim in a <b>school</b>. A herd is cows or goats.', { hint: 'Fish swim together in a...', pay: 'Dovid knows his fish!' })
+    W('Two of them. Who\'s right?', 'a ___ of fish', ['Eli', 'a herd of fish'], ['Naftali', 'a school of fish'], 1, 'Fish swim in a <b>school</b>. A herd is cows or goats.', { hint: 'Fish swim together in a...', pay: 'Naftali knows his fish!' })
   ],
   levels: ['Level 1: a group or one?', 'Level 2: find the group words', 'Level 3: match the group'],
   L1: [

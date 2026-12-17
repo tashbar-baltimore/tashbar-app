@@ -42,7 +42,7 @@ GRU({
     F('Tap every word that is spelled right.', ['isn\'t', 'is\'nt', 'don\'t', 'do\'nt', 'didn\'t', 'did\'nt'], ['isn\'t', 'don\'t', 'didn\'t'], 'The mark goes where the o was: <b>isn\'t, don\'t, didn\'t</b>.', { hint: 'Where was the o?' }),
     P('Which word means does not?', S('The snowman does not have a nose.'), ['doesn\'t', 'don\'t', 'didn\'t'], 0, 'Does not: <b>doesn\'t</b>.', { hint: 'Find does in the word.' }),
     B('The snowman isn\'t done.', 'Build it the short way.', 'Is not: <b>isn\'t</b>.', ['is\'nt'], { show: S('The snowman is not done.'), hint: 'Join is and not.' }),
-    W('Who\'s right?', 'Say it short: Eli did not take the plum.', ['Avi', 'Eli did\'nt take the plum.'], ['Chaim', 'Eli didn\'t take the plum.'], 1, 'The mark goes where the o was: <b>didn\'t</b>.', { c: ['Dovid', 'Eli didnt take the plum.'], hint: 'Where does the mark go?', pay: 'Chaim got it!' })
+    W('Who\'s right?', 'Say it short: Eli did not take the plum.', ['Chaim', 'Eli did\'nt take the plum.'], ['Avi', 'Eli didn\'t take the plum.'], 1, 'The mark goes where the o was: <b>didn\'t</b>.', { c: ['Dovid', 'Eli didnt take the plum.'], hint: 'Where does the mark go?', pay: 'Avi got it!' })
   ],
   levels: ['Level 1: which word is it?', 'Level 2: pick the word that fits', 'Level 3: build and spell it'],
   L1: [

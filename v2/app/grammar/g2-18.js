@@ -37,7 +37,7 @@ GRU({
     F('Tap every one that is right.', ['the tooth is', 'the tooth are', 'the boys are', 'the boys is', 'Abba is', 'Abba are'], ['the tooth is', 'the boys are', 'Abba is'], 'One: is. More than one: are. <b>the tooth is, the boys are, Abba is</b>.', { hint: 'One, or more than one?' }),
     B('Yesterday the tooth was loose.', 'Build it. Pick the right word.', 'One tooth, before: <b>was</b>.', ['were'], { show: S('Yesterday the tooth ___ loose.'), hint: 'One or more? Now or before?' }),
     F('Tap every one that is right.', ['the boys were', 'the boys was', 'the jam was', 'the jam were', 'Eli was', 'Eli were'], ['the boys were', 'the jam was', 'Eli was'], 'One: was. More than one: were. <b>the boys were, the jam was, Eli was</b>.', { hint: 'One, or more than one?' }),
-    W('Who\'s right?', 'Now Shmuli and Eli ___ glad.', ['Avi', 'Shmuli and Eli is glad.'], ['Chaim', 'Shmuli and Eli are glad.'], 1, 'Two boys, now: <b>are</b>.', { hint: 'How many boys?', pay: 'Chaim got it!' })
+    W('Who\'s right?', 'Now Shmuli and Eli ___ glad.', ['Avi', 'Shmuli and Eli is glad.'], ['Dovid', 'Shmuli and Eli are glad.'], 1, 'Two boys, now: <b>are</b>.', { hint: 'How many boys?', pay: 'Dovid got it!' })
   ],
   levels: ['Level 1: one or more?', 'Level 2: pick the word', 'Level 3: build it right'],
   L1: [

@@ -32,7 +32,7 @@ GRU({
   ],
   we: [
     So('Sort: add -s or add -es?', SE, [['cup', 0], ['box', 1], ['coin', 0], ['dish', 1]], 'Add -s: <b>cups, coins</b>. Add -es: <b>boxes, dishes</b> (x, sh).', { hint: 'Look at the last letters.' }),
-    W('Two of them. Who\'s right?', 'one dish, two ___', ['Dovid', 'dishs'], ['Avi', 'dishes'], 1, '<b>Dish</b> ends in sh. Add -es: <b>dishes</b>.', { hint: 'Does it end in sh?', pay: 'Avi heard the extra beat!' }),
+    W('Two of them. Who\'s right?', 'one dish, two ___', ['Dovid', 'dishs'], ['Chaim', 'dishes'], 1, '<b>Dish</b> ends in sh. Add -es: <b>dishes</b>.', { hint: 'Does it end in sh?', pay: 'Chaim heard the extra beat!' }),
     Sp('benches', 'Spell the word for more than one.', 'Zeidy sat on one of the ___.', '<b>Bench</b> ends in ch. Add -es: <b>benches</b>.', { hint: 'Bench ends in ch.' }),
     T('The boys carried cups and boxes.', ['boys', 'cups', 'boxes'], 'Tap the three plural nouns.', 'More than one: <b>boys, cups, boxes</b>.', { hint: 'Which nouns mean more than one?' })
   ],
