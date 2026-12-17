@@ -54,7 +54,7 @@ function need(word){
       else if(v){ N.add(v); if(last && v==='pasach' && (b==='ח'||b==='ע') && i>0) N.add('endpasach'); }
       else if(last) N.add('closed');
       else if(!'אהוי'.includes(b)) N.add('sheva2');   // a letter with nothing under it in the middle: read it as closing the beat
-    }); }
+    }); if(DOUBLE(w)) N.add('dagesh'); }   // a dot right after a nekudah makes the letter work twice (אִמָּא): the dagesh lesson
   return N;
 }
 const can = (word, K) => { for(const t of need(word)) if(!K.has(t)) return false; return true; };
@@ -248,6 +248,38 @@ const shuffle = (a, R) => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=
 const DOUBLE = w => { const cs=clusters(w); return cs.some((c,i)=>i>0 && c.m.includes('\u05BC') && c.b!=='ו' && vowelOf(cs[i-1].m) && vowelOf(cs[i-1].m)!=='sheva'); };
 const uses = (it, t) => t==='dagesh' ? DOUBLE(it.show) : need(it.show).has(t);
 
+/* ---------- THE ONE SYSTEM, part 1: one map of skills (docs/kriah/PROMPT.md B1) ----------
+   Every skill has one id and one lesson that teaches it: L:<letter> (L:בּ), N:<nekudah> (N:kometz, N:cholamvav, N:shuruk),
+   RU:<rule> (RU:closed ... RU:katan), B:<letter+nekudah beat> (B:בָּ), PH:<siddur line> (PH:0). The L:, N: and B: ids are the
+   checkup's own ids in brain.js, so a brain.js item and a course item that read the same thing are the same skill.
+   SEQ[i].teaches: the skills lesson i teaches (its gate needs each one read right in it); SEQ[i].beats: the beats that
+   become readable in lesson i (tracked whenever he reads them, warmed up when they slip). */
+const RULE_T = new Set(['closed','quiet','yud','sheva','sheva2','kaf-sheva','chataf','endpasach','dagesh','katan']);
+const nfc = x => String(x).normalize('NFC');
+function sid(t){ if(RULE_T.has(t)) return 'RU:'+t; if(NEK[t] || t==='cholamvav') return 'N:'+t; if(V[t]!==undefined) return 'L:'+nfc(t); return null; }
+const lid = c => { const {b,m}=c; if(b==='ש') return m.includes('\u05C2') ? 'שׂ' : 'שׁ'; if('בכפת'.includes(b) && m.includes('\u05BC')) return b+'\u05BC'; return b; };
+/* skillsOf(word): every skill id reading this word uses (letters, nekudos, rules, and its letter+nekudah beats) */
+function skillsOf(show, kind){ const out = new Set(), w0 = nfc(show||'').trim(); if(!w0) return out;
+  const one = clusters(w0); if(kind==='name' || (one.length===1 && !vowelOf(one[0].m) && !/\s/.test(w0) && !(one[0].b==='ו' && /[\u05B9\u05BC]/.test(one[0].m)))){ const x=sid(lid(one[0])); if(x) out.add(x); return out; }   // a letter by its name
+  need(w0).forEach(t=>{ const x=sid(t); if(x) out.add(x); });
+  PHRASES.forEach((p,k)=>{ if(nfc(p.show)===w0 || nfc(MORE[k].show)===w0) out.add('PH:'+k); });   // a siddur line (either half) is its own skill
+  for(const w of w0.split(/\s+/)){ const cs = clusters(w);
+    const vv = c => c && c.b==='ו' && !/[\u05B0-\u05B8\u05BB]/.test(c.m) && /[\u05B9\u05BC]/.test(c.m);   // a Vov that is a nekudah (וֹ וּ), not a letter
+    cs.forEach((c,i)=>{ const v = vowelOf(c.m), nx = cs[i+1];
+      if(vv(c) && i>0 && !vowelOf(cs[i-1].m)) return;   // its beat belongs to the letter before it
+      if(!v && vv(nx) && c.b!=='ו'){ out.add('B:'+nfc(lid(c)+'ו'+(nx.m.includes('\u05BC')?'\u05BC':'\u05B9'))); return; }   // מוּ, מוֹ
+      if(v && VOWELS.includes(v)) out.add('B:'+nfc(lid(c)+NEK[v][0])); }); }
+  return out; }
+const TEACH = {};   // skill id -> the lesson that teaches it
+const teachOf = id => { if(TEACH[id]!=null) return TEACH[id]; if(id.startsWith('B:')){ let m=0; need(id.slice(2)).forEach(t=>{ const x=TEACH[sid(t)]; if(x!=null && x>m) m=x; }); return TEACH[id]=m; } return -1; };
+function buildMap(){ SEQ.forEach((s,i)=>{ s.teaches = (s.n||[]).map(sid).filter(Boolean).concat(s.phrase!=null?['PH:'+s.phrase]:[]); s.teaches.forEach(id=>{ if(TEACH[id]==null) TEACH[id]=i; }); s.beats = []; });
+  LETTERS.forEach(c=>VOWELS.concat(['cholamvav']).forEach(v=>{ if('ךםןףץ'.includes(c) && v!=='kometz' && v!=='pasach') return; const b = beatOf(c, v), id='B:'+nfc(b.show), i=teachOf(id); if(SEQ[i] && !SEQ[i].beats.includes(id)) SEQ[i].beats.push(id); })); }
+const skillName = id => { const [k,x] = [id.slice(0,id.indexOf(':')), id.slice(id.indexOf(':')+1)];
+  return k==='L' ? NAME[x]||x : k==='N' ? (x==='cholamvav'?'Vov with a dot on top':NEK[x]?NEK[x][1]:x) : k==='RU' ? (RULES[x]?RULES[x].name:x==='kaf-sheva'?'Chaf at the end with a Sheva':x) : k==='PH' ? (PHRASES[+x]?PHRASES[+x].show:'') : x; };
+/* the step of the old checkup ladder (brain.js) a skill belongs to: brain.js steps are a view of this one map */
+const stepOf = id => { const [k,x] = [id.slice(0,id.indexOf(':')), id.slice(id.indexOf(':')+1)];
+  return k==='L' ? 'let' : k==='N' ? (x==='cholamvav'||x==='shuruk' ? 'vav' : 'nek') : k==='B' ? 'beat' : k==='PH' ? 'phrase' : x==='kaf-sheva' ? 'long' : x; };
+
 /* ---------- the memory picture, look-alikes and the "meet" card ---------- */
 const TWINS = [['בּ','כּ','Beis has a corner. Kaf is round.'],['ב','כ','Veis has a corner. Chaf is round.'],['ד','ר','Daled has a corner. Reish is round.'],['ה','ח','Hei has a window open. Ches is closed.'],
  ['ח','ת','Suf has a foot. Ches does not.'],['ו','ז','Zayin has a hat. Vov does not.'],['ו','ן','Nun at the end goes down low.'],['ו','י','Yud is short and stays up top.'],['ג','נ','Gimmel has a foot. Nun does not.'],
@@ -266,10 +298,12 @@ function meet(t, K){   // everything the "meet" screen needs for one new thing
 
 /* ---------- one lesson, built for today ----------
    S.course: {at: lesson index, done: {id: day}, tries: {id: n}, h: {show: [1,0,...]}}  (h: his last answers on each thing he read) */
+const SY = () => root.KriahSystem || (typeof require==='function' ? require('./system.js') : null);
 function lesson(i, S, day){
+  if(typeof i==='string' && i.startsWith('rep:')) return repairLesson(i.slice(4), S, day);
   const s = typeof i==='string' ? EARS.find(e=>e.id===i) : SEQ[i]; if(!s) return null; if(typeof i==='string') i = 0; const C = S && S.course || {}, seed = s.id+'|'+day+'|'+((C.tries||{})[s.id]||0), R = rng(seed);
   const K0 = knownBefore(i), K = knownAfter(i), out = {i, id:s.id, t:s.t, hook:s.hook, land:s.ear?EARLAND:LANDS[s.u], u:s.u, again:!!((C.tries||{})[s.id])};
-  out.review = review(S, K0, R, s.ear||i===0 ? 0 : 5);
+  out.review = s.ear||i===0 ? [] : S && SY() ? SY().warmup(S, day, i) : review(S, K0, R, 5);   // THE ONE SYSTEM: his slipping skills, then those not yet solid
   if(s.ear){ const xs = shuffle(EAR[s.ear], R); out.kind='ear'; out.ido=[xs[0]]; out.wedo=xs.slice(1,3); out.youdo=xs.slice(3,8); out.check=xs.slice(8,10).concat(xs.slice(3,4)); out.words=[]; return out; }
   if(s.phrase!=null){ const p = PHRASES[s.phrase], m = MORE[s.phrase]; out.kind='phrase';
     // each word of the line with its own sound (the line's show and say have the same number of words)
@@ -302,6 +336,16 @@ function lesson(i, S, day){
   fill(out.wedo, 3, newPool.concat(realNew)); fill(out.youdo, 6, shuffle(newPool.concat(realNew, oldPool),R)); fill(out.check, 4, shuffle(newPool.concat(realNew),R));
   return out;
 }
+/* a repair lesson (PROMPT B5): the lesson that teaches a skill that slipped 3 times in a row, with only that skill and its look-alikes */
+function repairLesson(id, S, day){ const Y = SY(), t = teachOf(id), s = SEQ[t]; if(!s) return null; const R = rng('rep|'+id+'|'+day), tok = id.slice(id.indexOf(':')+1);
+  const twin = LOOK[tok] ? [sid(LOOK[tok])] : TWINS.filter(x=>x[0]===tok||x[1]===tok).map(x=>sid(x[0]===tok?x[1]:x[0])), pool = Y.poolFor(id, t+1);
+  const twinPool = twin.filter(Boolean).flatMap(x => teachOf(x)>=0 && teachOf(x)<=t ? Y.poolFor(x, t+1).slice(0,2) : []);
+  const xs = shuffle(pool, R), out = {i:t, id:'rep:'+id, t:'Fix it: '+skillName(id), hook:'This one slipped. Let us make it strong again!', land:LANDS[s.u], u:s.u, kind:'lesson', repair:id, again:false, review:[]};
+  out.meet = id.startsWith('B:') || id.startsWith('PH:') ? [] : [meet(tok, knownBefore(t))];
+  out.ido = xs.slice(0,2).map(x=>Object.assign({parts:String(x.say||'').split('-')}, x)); out.wedo = xs.slice(2,4);
+  out.youdo = uniq(xs.slice(4,9).concat(twinPool)); out.words = []; out.check = uniq(shuffle(pool, rng('repc|'+id+'|'+day)).filter(x=>!out.youdo.includes(x))).slice(0,4);
+  if(out.check.length<4) out.check = uniq(out.check.concat(shuffle(pool, R))).slice(0,4);
+  return out; }
 /* the look-alike each letter is most often mixed up with (named in the letter's own lesson, once he knows both) */
 const LOOK = {'בּ':'כּ','כּ':'בּ','ב':'כ','כ':'ב','ד':'ר','ר':'ד','ה':'ח','ח':'ה','ו':'ז','ז':'ו','ג':'נ','נ':'ג','ט':'מ','מ':'ט','ס':'ם','ם':'ס','ע':'צ','צ':'ע','ך':'ן','ן':'ך','ף':'ך','ץ':'ן','שׁ':'שׂ','שׂ':'שׁ','תּ':'ת','ת':'תּ','פּ':'פ','פ':'פּ','ק':'ה','י':'ו','ל':'ך','א':'ע'};
 const uniq = xs => { const s=new Set(); return xs.filter(x=>x && !s.has(x.show) && s.add(x.show)); };
@@ -341,15 +385,24 @@ function carry(C){ if(C.v===2) return; const got=new Set(), was={}, oldAt=C.at||
   C.done=done; C.tries={}; C.at=0; C.v=2; }
 function firstOpen(C){ let a=C.at||0; while(a<SEQ.length-1 && C.done[SEQ[a].id]!=null) a++; return a; }
 const cs = S => { const C = S.course = S.course || {}; C.at = C.at || 0; C.done = C.done || {}; C.tries = C.tries || {}; C.h = C.h || {}; carry(C); C.at = firstOpen(C); return C; };
-function mark(S, show, ok){ const C = cs(S); const h = C.h[show] = C.h[show] || []; h.push(ok?1:0); if(h.length>8) h.shift(); }
-function finish(S, i, score, total, day){   // he moves on when the check is 4 of 5 (80%); else the lesson comes back with more practice
-  const C = cs(S), s = SEQ[i], pass = total ? score/total >= .8 : true;
+function mark(S, show, ok, o){ const C = cs(S); const h = C.h[show] = C.h[show] || []; h.push(ok?1:0); if(h.length>8) h.shift();
+  if(o && SY()) SY().recordItem(S, show, ok, o); }   // THE ONE SYSTEM: one record per skill
+/* today's lesson: a repair lesson first when one is due, else where he is on the road */
+const next = S => { const r = S && SY() ? SY().repairDue(S) : null; return r ? 'rep:'+r.id : at(S); };
+const begin = (S, id) => { if(SY()) SY().begin(S, id); };
+function finish(S, i, score, total, day){   // THE ONE SYSTEM gates: the check 90% right and every new skill read right in the lesson; a land also needs each of its skills right at least once
+  const C = cs(S), Y = SY();
+  if(typeof i==='string' && i.startsWith('rep:')){ const p = total ? score/total >= Y.TUNE.lessonPass : true; Y.repairDone(S, day, p); return {pass:p, next:C.at, repair:true, landDone:false, land:LANDS[(SEQ[teachOf(i.slice(4))]||SEQ[0]).u]}; }
+  const s = SEQ[i]; let pass = total ? score/total >= .9 : true, why = null;
+  if(Y){ const g = Y.lessonGate(S, i, score, total); pass = g.pass; why = g.missing.length ? {missing:g.missing} : null;
+    if(pass && s.check){ const lg = Y.landGate(S, s.u); if(!lg.pass){ pass = false; why = {weak:lg.weak}; } } }
   if(pass){ C.done[s.id] = day; if(C.at === i) C.at = firstOpen(Object.assign(C, {at:i+1})); } else C.tries[s.id] = (C.tries[s.id]||0)+1;
-  return {pass, next: C.at, landDone: pass && (!SEQ[i+1] || SEQ[i+1].u !== s.u), land: LANDS[s.u]};
+  return {pass, why, next: C.at, landDone: pass && (!SEQ[i+1] || SEQ[i+1].u !== s.u), land: LANDS[s.u]};
 }
 const at = S => S ? Math.min(cs(S).at, SEQ.length-1) : 0;
 const progress = S => { const a = S ? cs(S).at : 0; return {at:a, of:SEQ.length, land:LANDS[(SEQ[Math.min(a,SEQ.length-1)]||{}).u||0], pct:Math.round(100*a/SEQ.length)}; };
 
-const API = {SEQ, LANDS, EARS, EARLAND, WORDS, wordPic, PHRASES, MORE, EAR, RULES, NAME, V, NEK, need, can, knownBefore, knownAfter, lesson, mark, finish, at, progress, made, meet, sayOf, clusters};
+buildMap();
+const API = {next, begin, skillsOf, teachOf, sid, skillName, stepOf, nfc, SEQ, LANDS, EARS, EARLAND, WORDS, wordPic, PHRASES, MORE, EAR, RULES, NAME, V, NEK, need, can, knownBefore, knownAfter, lesson, mark, finish, at, progress, made, meet, sayOf, clusters};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahCourse = API;
 })(typeof self !== 'undefined' ? self : this);

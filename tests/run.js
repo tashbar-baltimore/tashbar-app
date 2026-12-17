@@ -61,6 +61,9 @@ function staticChecks() {
   /* Kriyah Kingdom's little books: every word read mark by mark and its sound spelled back (kriah-site/tests/check-library.js) */
   try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/check-library.js')], {stdio: 'pipe'}); ok('Kriyah library: every word and sound checked'); }
   catch (e) { fail('Kriyah library check: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
+  /* Kriyah Kingdom, THE ONE SYSTEM: made-up boys walk the whole course (kriah-site/tests/spine.test.js) */
+  try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/spine.test.js')], {stdio: 'pipe'}); ok('Kriyah system: made-up boys walk the course, gaps found and repaired'); }
+  catch (e) { fail('Kriyah system check: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
   /* ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): every src/U_*.html must be named in TL_UNIT_FILES, or it would silently not load */
   { const uj = fs.readFileSync(path.join(B.SRC, 'Units.js'), 'utf8'), named = new Set((uj.match(/'U_[A-Z0-9_]+'/g) || []).map(x => x.slice(1, -1)));
     const uf = files.filter(f => /^U_.*\.html$/.test(f)).map(f => f.replace(/\.html$/, '')), miss = uf.filter(n => !named.has(n));
