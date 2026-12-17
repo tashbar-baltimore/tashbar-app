@@ -1,0 +1,129 @@
+{
+ "batch": "WS-G2-C",
+ "reviewer": "3L (session_011aBuQqPG8DYBiScQSHwbNn), built none of it",
+ "date": "2026-12-17",
+ "how": "Dumped each unit's data (groups, blanks, SENT, CLUE, RHY, warm, review, heart, hook, hookb, teach, who, we3, par, oops, say) and ran the two-right test on every question: every sort card against every pile by ear and by the letters left on its card (a sound-alike with another real spelling in another pile needs a cue); every tap ask against the other piles' words; each rhyme set's decoys; every Who's right? has three spellers, none a real word; every oops choice; every rule line against 5 breaking words. decodable.py: Units 21-25, 0 words he reads. Played all five to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails.",
+ "lessons": {
+  "g2-words/ws21": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": [
+    "Teach 3 end 'The ou says /ow/: shout.' reads as a rule, and Unit 23 (could) and Unit 25 (touch) teach ou saying other sounds (MISTAKES 1): write 'In shout, ou says /ow/.'",
+    "Hook pair: the cloud side has a picture, the clown side none; give both a picture or neither (rule 14 model)."
+   ]
+  },
+  "g2-words/ws22": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": [
+    "Teach 3 end 'The oi says /oi/: moist.' as a rule is false for going and doing: write 'In moist, oi says /oi/.'",
+    "Hook pair: coin has a picture, toy none (both or neither)."
+   ]
+  },
+  "g2-words/ws23": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 2,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [
+    "The by-ear sort (and the moon tap the hook makes) puts room in the moon pile, but room is said two ways in America, with the sound in moon and with the sound in book (like broom and roof). A boy who reads it the book way and puts it in the book pile is marked wrong: a second right answer. Keep room for spelling (SENT, teach 1, the note to fix) but out of every by-ear sort and tap (or give it a cue the voice says, 'room, like moon')."
+   ],
+   "change": [
+    "Fix room as above; check roof-like words in later units the same way."
+   ]
+  },
+  "g2-words/ws24": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 2,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3
+   },
+   "wrong_answers": [
+    "The sort by the /aw/ part: the taught card shows t?t and says /tawt/, but taut (t?t with au) sounds the same and is a real word, so the au pile is right too. Give taught a cue, as Units 19-20 do for deer and pair: 'taught (Rebbe taught us)'."
+   ],
+   "change": [
+    "Cue on taught (above).",
+    "sought is a rare word at Level 2 (MISTAKES 8): add a CLUE 'looked for' or put it in a plainer sentence ('He sought, or looked for, the lost dog')."
+   ]
+  },
+  "g2-words/ws25": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": []
+  }
+ },
+ "pictures": "3: the openings use the kit backgrounds until WS-KIT-2 (the batch says so).",
+ "top3": [
+  "ws23: room out of the by-ear sort and tap (two readings).",
+  "ws24: a cue on taught (taut is au).",
+  "ws21, ws22: 'In shout, ou says /ow/' and 'In moist, oi says /oi/' in place of rule-like lines."
+ ]
+}

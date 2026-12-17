@@ -312,35 +312,35 @@
      },
      {
       "skill": "ou, ow",
-      "lesson": "",
+      "lesson": "/g2-words/ws21.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U21",
       "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "oy, oi",
-      "lesson": "",
+      "lesson": "/g2-words/ws22.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U22",
       "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "variant vowels (oo, ew, ue, ui)",
-      "lesson": "",
+      "lesson": "/g2-words/ws23.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U23",
       "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "a, aw, au, augh, al, ough",
-      "lesson": "",
+      "lesson": "/g2-words/ws24.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U24",
       "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "ea, ou, y as short vowels",
-      "lesson": "",
+      "lesson": "/g2-words/ws25.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U25",
       "ladder": "READ.PHON.L03.03"
@@ -3158,28 +3158,28 @@
      },
      {
       "skill": "Adverbs that compare",
-      "lesson": "",
+      "lesson": "/grammar/g4-31.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.30",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Negatives (no double negatives)",
-      "lesson": "",
+      "lesson": "/grammar/g4-32.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.31",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Prepositions and prepositional phrases",
-      "lesson": "",
+      "lesson": "/grammar/g4-33.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.32",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Sentence combining",
-      "lesson": "",
+      "lesson": "/grammar/g4-34.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.33",
       "game": "The Switch Yard (level to come)"
@@ -3221,7 +3221,7 @@
      },
      {
       "skill": "Commonly confused words (to, too, two)",
-      "lesson": "",
+      "lesson": "/grammar/g4-35.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.34",
       "game": "The Switch Yard (level to come)"
