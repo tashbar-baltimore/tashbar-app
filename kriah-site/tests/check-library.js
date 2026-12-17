@@ -13,6 +13,8 @@ const cons = (b,m) => { if('בכפת'.includes(b)) b = m.includes('\u05BC') ? b+
 function spell(w){
   if(w==='ה׳') return 'hashem';
   const C = Lib.clusters(Lib.KATAN_WORDS.includes(w) ? w.replace('\u05B8','\u05C7') : w); let out='';
+  // a Kometz before a quiet Sheva is short, "o": the dot in the ב ג ד כ פ ת after the Sheva shows it is quiet (צָרְכִּי "tzor-ki")
+  const quietAfter = new Set(); C.forEach((c,i)=>{ const n=C[i+1], n2=C[i+2]; if(c.m.includes('\u05B8') && n && n.m.includes('\u05B0') && n2 && 'בגדכפת'.includes(n2.b) && n2.m.includes('\u05BC')){ c.m=c.m.replace('\u05B8','\u05C7'); quietAfter.add(i+1); } });
   for(let i=0;i<C.length;i++){ const {b,m}=C[i], n=C[i+1], dag=m.includes('\u05BC'), vk=[...m].find(x=>V[x]);
     if(b==='ו' && !vk && dag && (i===0 || !/[\u05B0-\u05BB\u05C7]/.test(C[i-1].m))){ out+='oo'; continue; }               // shuruk
     if(b==='ו' && m==='\u05B9' && i>0 && !/[\u05B0-\u05BB\u05C7]/.test(C[i-1].m)){ out+='o'; continue; }                   // cholam male
@@ -25,7 +27,7 @@ function spell(w){
     if(vk) out += V[vk];
     else if(m.includes('\u05B0') && i===0) out += "'";
     // a Sheva in the middle after a long nekudah or under a doubled letter is said ("sh'")
-    else if(m.includes('\u05B0') && i>0 && (dag || /[\u05B8\u05B5\u05B9]/.test(C[i-1].m) || C[i-1].m.includes('\u05B0'))) out += "'";
+    else if(m.includes('\u05B0') && i>0 && !quietAfter.has(i) && (dag || /[\u05B8\u05B5\u05B9]/.test(C[i-1].m) || C[i-1].m.includes('\u05B0'))) out += "'";
     if(n && n.b==='ו' && n.m==='\u05B9' && vk){ /* the next Vav is a letter */ }
   }
   return out; }

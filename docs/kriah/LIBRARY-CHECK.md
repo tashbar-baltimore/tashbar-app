@@ -483,27 +483,43 @@ How it was checked (2026-12-16): each word read by eye, letter by letter and nek
 |  | אֱלֹקֵינוּ | Alef, Lamed, Kuf, Nun | cholam, tzeirei, shuruk | chataf, yud, two, long | e-lo-kay-noo |
 |  | מֶלֶךְ | Mem, Lamed, Chaf sofis | segol | closed, two | me-lech |
 |  | הָעוֹלָם | Hei, Ayin, Lamed, Mem sofis | kometz, cholam | vav, closed, two, long | haw-o-lawm |
-| 2. Who opens the eyes of the blind. | פּוֹקֵחַ | Pei, Kuf, Ches | cholam, tzeirei, pasach | vav, endpasach, two, long | po-kay-ach |
+| 2. Who did not make me a goy. | שֶׁלֹּא | Shin, Lamed, Alef | segol, cholam | dagesh, quiet, two | shel-lo |
+|  | עָשַׂנִי | Ayin, Sin, Nun | kometz, pasach, chirik | yud, two, long | aw-sa-nee |
+|  | גּוֹי | Gimmel | cholam | vav, yud, phrase | goy |
+| 3. Who did not make me a servant. | שֶׁלֹּא | Shin, Lamed, Alef | segol, cholam | dagesh, quiet, two | shel-lo |
+|  | עָשַׂנִי | Ayin, Sin, Nun | kometz, pasach, chirik | yud, two, long | aw-sa-nee |
+|  | עָבֶד | Ayin, Veis, Daled | kometz, segol | closed, two | aw-ved |
+| 4. Who did not make me a woman. | שֶׁלֹּא | Shin, Lamed, Alef | segol, cholam | dagesh, quiet, two | shel-lo |
+|  | עָשַׂנִי | Ayin, Sin, Nun | kometz, pasach, chirik | yud, two, long | aw-sa-nee |
+|  | אִשָּׁה | Alef, Shin, Hei | chirik, kometz | dagesh, quiet, two | ish-shaw |
+| 5. Who opens the eyes of the blind. | פּוֹקֵחַ | Pei, Kuf, Ches | cholam, tzeirei, pasach | vav, endpasach, two, long | po-kay-ach |
 |  | עִוְרִים | Ayin, Vov, Reish, Mem sofis | chirik | sheva2, yud, closed, two | iv-reem |
-| 3. Who gives clothes to those who have none. | מַלְבִּישׁ | Mem, Lamed, Beis, Shin | pasach, chirik | sheva2, yud, closed, two | mal-beesh |
+| 6. Who gives clothes to those who have none. | מַלְבִּישׁ | Mem, Lamed, Beis, Shin | pasach, chirik | sheva2, yud, closed, two | mal-beesh |
 |  | עֲרֻמִּים | Ayin, Reish, Mem, Mem sofis | kubutz, chirik | chataf, dagesh, yud, closed, two, long | a-room-meem |
-| 4. Who sets free those who are tied up. | מַתִּיר | Mem, Tuf, Reish | pasach, chirik | dagesh, yud, closed, two | mat-teer |
+| 7. Who sets free those who are tied up. | מַתִּיר | Mem, Tuf, Reish | pasach, chirik | dagesh, yud, closed, two | mat-teer |
 |  | אֲסוּרִים | Alef, Samech, Reish, Mem sofis | shuruk, chirik | chataf, yud, closed, two, long | a-soo-reem |
-| 5. Who straightens those who are bent. | זוֹקֵף | Zayin, Kuf, Fei sofis | cholam, tzeirei | vav, closed, two | zo-kayf |
+| 8. Who straightens those who are bent. | זוֹקֵף | Zayin, Kuf, Fei sofis | cholam, tzeirei | vav, closed, two | zo-kayf |
 |  | כְּפוּפִים | Kaf, Fei, Mem sofis | shuruk, chirik | sheva, yud, closed, two | k'foo-feem |
-| 6. Who spreads the earth over the water. | רוֹקַע | Reish, Kuf, Ayin | cholam, pasach | vav, closed, two | ro-ka |
+| 9. Who spreads the earth over the water. | רוֹקַע | Reish, Kuf, Ayin | cholam, pasach | vav, closed, two | ro-ka |
 |  | הָאָרֶץ | Hei, Alef, Reish, Tzadik sofis | kometz, segol | closed, two, long | haw-aw-retz |
 |  | עַל | Ayin, Lamed | pasach | closed | al |
 |  | הַמָּיִם | Hei, Mem, Yud, Mem sofis | pasach, kometz, chirik | dagesh, closed, two, long | ham-maw-yim |
-| 7. Who makes ready the steps of a man. | הַמֵּכִין | Hei, Mem, Chaf, Nun sofis | pasach, tzeirei, chirik | dagesh, yud, closed, two, long | ham-may-cheen |
+| 10. Who gave me all I need. | שֶׁעָשָׂה | Shin, Ayin, Sin, Hei | segol, kometz | quiet, two, long | she-aw-saw |
+|  | לִּי | Lamed | chirik | yud | lee |
+|  | כָּל | Kaf, Lamed | kometz | closed, katan | kol |
+|  | צָרְכִּי | Tzadik, Reish, Kaf | kometz, chirik | sheva2, line, katan, yud, two | tzor-ki |
+| 11. Who makes ready the steps of a man. | הַמֵּכִין | Hei, Mem, Chaf, Nun sofis | pasach, tzeirei, chirik | dagesh, yud, closed, two, long | ham-may-cheen |
 |  | מִצְעֲדֵי | Mem, Tzadik, Ayin, Daled | chirik, tzeirei | sheva2, chataf, yud, two, long | mitz-a-day |
 |  | גָבֶר | Gimmel, Veis, Reish | kometz, segol | closed, two | gaw-ver |
-| 8. Who gives Yisrael strength. | אוֹזֵר | Alef, Zayin, Reish | cholam, tzeirei | vav, closed, two | o-zayr |
+| 12. Who gives Yisrael strength. | אוֹזֵר | Alef, Zayin, Reish | cholam, tzeirei | vav, closed, two | o-zayr |
 |  | יִשְׂרָאֵל | Yud, Sin, Reish, Alef, Lamed | chirik, kometz, tzeirei | sheva2, closed, two, long | yis-raw-ayl |
 |  | בִּגְבוּרָה | Beis, Gimmel, Veis, Reish, Hei | chirik, shuruk, kometz | sheva2, quiet, two, long | big-voo-raw |
-| 9. Who crowns Yisrael with glory. | עוֹטֵר | Ayin, Tes, Reish | cholam, tzeirei | vav, closed, two | o-tayr |
+| 13. Who crowns Yisrael with glory. | עוֹטֵר | Ayin, Tes, Reish | cholam, tzeirei | vav, closed, two | o-tayr |
 |  | יִשְׂרָאֵל | Yud, Sin, Reish, Alef, Lamed | chirik, kometz, tzeirei | sheva2, closed, two, long | yis-raw-ayl |
 |  | בְּתִפְאָרָה | Beis, Suf, Fei, Alef, Reish, Hei | chirik, kometz | sheva, sheva2, quiet, two, long | b'sif-aw-raw |
+| 14. Who gives strength to the tired. | הַנּוֹתֵן | Hei, Nun, Suf, Nun sofis | pasach, cholam, tzeirei | dagesh, vav, closed, two, long | han-no-sayn |
+|  | לַיָּעֵף | Lamed, Yud, Ayin, Fei sofis | pasach, kometz, tzeirei | dagesh, closed, two, long | lay-yaw-ayf |
+|  | כֹּחַ | Kaf, Ches | cholam, pasach | endpasach, two | ko-ach |
 
 ## 21. Shema: Veahavta (kodesh: for the rebbe to check)
 
@@ -536,7 +552,7 @@ How it was checked (2026-12-16): each word read by eye, letter by letter and nek
 |  | בְּבֵיתֶךָ | Beis, Veis, Suf, Chaf sofis | tzeirei, segol, kometz | sheva, yud, two, long | b'vay-se-chaw |
 |  | וּבְלֶכְתְּךָ | Veis, Lamed, Chaf, Tuf, Chaf sofis | shuruk, segol, kometz | vav, sheva2, line, two, long | oo-v'lech-t'chaw |
 |  | בַדֶּרֶךְ | Veis, Daled, Reish, Chaf sofis | pasach, segol | dagesh, closed, two, long | va-de-rech |
-| 7. when you lie down and when you get up. | וּבְשָׁכְבְּךָ | Veis, Shin, Chaf, Beis, Chaf sofis | shuruk, kometz | vav, sheva2, line, katan, two, long | oo-v'shawch-b'chaw |
+| 7. when you lie down and when you get up. | וּבְשָׁכְבְּךָ | Veis, Shin, Chaf, Beis, Chaf sofis | shuruk, kometz | vav, sheva2, line, katan, two, long | oo-v'shoch-b'chaw |
 |  | וּבְקוּמֶךָ | Veis, Kuf, Mem, Chaf sofis | shuruk, segol, kometz | vav, sheva2, line, two, long | oo-v'koo-me-chaw |
 | 8. Tie them as a sign on your hand, | וּקְשַׁרְתָּם | Kuf, Shin, Reish, Tuf, Mem sofis | shuruk, pasach, kometz | vav, sheva2, line, closed, two, long | oo-k'shar-tawm |
 |  | לְאוֹת | Lamed, Alef, Suf | cholam | sheva, vav, closed | l'os |
