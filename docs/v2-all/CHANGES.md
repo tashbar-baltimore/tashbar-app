@@ -151,3 +151,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-17: RULES 17 widened (HoS): game pictures come from our art library first, then Pixabay, then an order from his image account (main cast and story pictures); never drawn in code.
 - 2026-12-17 3L3: Level 4 grammar Lessons 26-35 (g4-26..g4-35) now meet every rule (GRAM-G4-F-FIX2 and GRAM-G4-G passed; notes fixed).
 - Waits: their game half (The Switch Yard has no line yet for GRAM.L04.25-34 except A2 for adverbs: 'Coming soon' until seat 3G adds them); the big-moment note shows twice (gr-unit.js, seat 3L).
+- 2026-12-17 3L2: Level 3 grammar Lessons 16-20 (g3-16..g3-20: concrete and abstract nouns, proper nouns, singular and plural, y to ies, end marks for the four kinds) now meet every rule (GRAM-G3-D passed, 1L2; its 3 notes fixed: Shabbos is 'a day', no 'showed/saw courage' in the see-or-touch lesson, g3-20 'after the').
+- Waits: their game half (The Case Files has no Level 3 lines for MECH.L03.04/05; the Switch Yard lines for g3-16 and g3-18 are in): 'Coming soon' until seats 3G/3G2 add them.
