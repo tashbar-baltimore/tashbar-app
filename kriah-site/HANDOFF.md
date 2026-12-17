@@ -823,6 +823,8 @@ chumash lesson models only its first pasuk (the others are read together in part
 REVIEW also read: heart.js (every line a boy or parent sees: short, warm, true; "solid" told as 3 right on 2 days, as system.js
 counts it), ROOMS-2 picture order (follows the picture rules: no people, no writing, no cross shapes, a scroll with no handles).
 
+- FOR SHIP (ROOMS-STAGE, 07:00 UTC): a big step landed: lessons now happen indoors, in a 3D room per land (room.js; card on the reading stand, lights that grow with SOLID skills, GLORY for a finished land), tests/play-room.js (GitHub plays it). Worth a preview update; for the HoS note: "the lesson is now inside the land's room; each lantern on the wall is a letter he knows for good". A Chromebook look (is the room smooth?) is still wanted.
+
 ## ROOMS-ART seat (the rooms' pictures, WORLD-PLAN section 3), session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17
 For: the rooms a boy reads in, lit skill by skill (one course, Alef to chumash, nothing random).
 - DONE 05:52 UTC: `orders/KRIAH-ROOMS-1.md` sent (Gmail thread 1a2828e1c4101d1e, from the 14 account): 12 rooms (11 lands incl. the Chumash Hall, plus his own room) x wait / glory / spots / stand lip / light off / light on = 73 pictures. The first email carried a placeholder line instead of the list; the full list followed as a reply in the same thread.
