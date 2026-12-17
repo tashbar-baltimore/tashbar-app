@@ -1,6 +1,6 @@
 /* v2/app/g2-math/sub1.js: Grade 2 Math, Unit 2 (add and subtract within 100), Lesson 2, from 1.0 MATH.OPS (Grade 2 subtract within 100).
    I can subtract 2-digit numbers, breaking a tray into 10 ones. Builds on Unit 2 Lesson 1 (add with a trade) and PV Lesson 4 (break a box).
-   Story: Zaidy gives rugelach to Tomchei Shabbos. How many are left? Same order of parts as every lesson (STANDARD.md). */
+   Story: Zeidy gives rugelach to Tomchei Shabbos. How many are left? Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd, H = PV.hto;
   var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
@@ -14,7 +14,7 @@
       show: (pics ? '<div class="picbox" style="min-height:0">' + PV.pieces(0, Math.floor(a / 10), a % 10, 7) + '</div>' : '') + expr(a, b) }; },
     mat: function (p) { var a = p[0], b = p[1]; return { kind: 'build', n: a - b, start: H(a), bins: [0, 0, 0], brk: true, say: 'This is ' + a + '. Take away <em>' + b + '</em>.', short: a + ' − ' + b, why: why(a, b) }; },
     missing: function () { var a = R(4, 9) * 10 + R(1, 9), c = Math.floor(a / 10) * 10 - R(1, 2) * 10, b = a - c;
-      return { kind: 'pad', n: b, say: 'What did Zaidy give away?', show: '<div class="num" style="text-align:center">' + a + ' − <span style="color:#e0452b">?</span> = ' + c + '</div>', short: a + ' − ? = ' + c,
+      return { kind: 'pad', n: b, say: 'What did Zeidy give away?', show: '<div class="num" style="text-align:center">' + a + ' − <span style="color:#e0452b">?</span> = ' + c + '</div>', short: a + ' − ? = ' + c,
         why: 'Take away: ' + a + ' − ' + c + ' = ' + b + '. <b>' + b + '</b>.' }; }
   };
   var LEVELS = [
@@ -26,9 +26,9 @@
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Tomchei Shabbos', run: function (sc) {
-    PV.show(sc, STAGE.say('Zaidy gives to <em>Tomchei Shabbos</em>.') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Dovid and Zaidy take a tray out of the oven"><div class="side">' +
-      '<p>Zaidy baked <b>52</b> rugelach.</p><p><b>27</b> go to Tomchei Shabbos.</p><p>How many are left for the shul?</p></div></div>');
+    PV.show(sc, STAGE.say('Zeidy gives to <em>Tomchei Shabbos</em>.') +
+      '<div class="scene"><img src="' + PIC.scene + '" alt="Dovid and Zeidy take a tray out of the oven"><div class="side">' +
+      '<p>Zeidy baked <b>52</b> rugelach.</p><p><b>27</b> go to Tomchei Shabbos.</p><p>How many are left for the shul?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Tomchei Shabbos', run: function (sc) {
@@ -76,7 +76,7 @@
   var GIVE = [[64, 28, 'Mrs. Levi\'s family'], [90, 45, 'The Cohen family'], [73, 36, 'Rabbi Toledano\'s shul'], [52, 17, 'The Abergel family'], [81, 40, 'The Sasson family']], gi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Tomchei Shabbos', run: function bigRun(sc) {
     var o = GIVE[gi], n = o[0] - o[1]; window.__big = { n: n, start: [0, Math.floor(o[0] / 10), o[0] % 10] }; STAGE.item();
-    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Box ' + (gi + 1) + ' of ' + GIVE.length + '. Take out the gift.') + '</div>' +
+    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zeidy">' + STAGE.say('Box ' + (gi + 1) + ' of ' + GIVE.length + '. Take out the gift.') + '</div>' +
       '<p><span class="slip">' + o[2] + ' gets <b>' + o[1] + '</b> from ' + o[0] + '</span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { bins: [0, 0, 0], brk: true, trade: true, start: [0, Math.floor(o[0] / 10), o[0] % 10], counts: false, check: 'What is left' }, function (v, el) {
       var val = v[1] * 10 + v[2];
@@ -115,7 +115,7 @@
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('I can take away with a <em>break</em>!') +
-      '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zaidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
+      '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zeidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your Tomchei Shabbos boxes</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
       '<div class="home"><b>At home:</b> you have 50 cents and spend 35. How much is left?</div>');

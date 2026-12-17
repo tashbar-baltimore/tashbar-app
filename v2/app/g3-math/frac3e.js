@@ -1,6 +1,6 @@
 /* v2/app/g3-math/frac3e.js: Grade 3 Math, Unit 4 opener (taught before frac3a), from 1.0 MATH.FRAC.L04.02 ("A fraction names equal parts of a whole").
    I can name a fraction: the bottom counts the equal parts, the top counts the parts we mean. Builds on Grade 2 halves, thirds and fourths (g2-math frac1).
-   Story: Zaidy cuts honey cake for Rosh Hashanah. New kind `fcut` (pv.js): he cuts a strip into equal parts with ◀ ▶, then shades the parts asked for.
+   Story: Zeidy cuts honey cake for Rosh Hashanah. New kind `fcut` (pv.js): he cuts a strip into equal parts with ◀ ▶, then shades the parts asked for.
    Big moment: cut and serve three honey cakes; a wrong cut says what he made. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd;
@@ -27,13 +27,13 @@
   var checkSet = function () { return [I.cut(4), I.name(), I.fair(), I.cut(6), I.name(), I.cut(3)]; };
 
   var S = [];
-  S.push({ id: 'hook', sec: 'warm', label: 'Zaidy\'s honey cake', run: function (sc) {
-    PV.show(sc, STAGE.say('Zaidy cuts <em>honey cake</em> for Rosh Hashanah.') +
+  S.push({ id: 'hook', sec: 'warm', label: 'Zeidy\'s honey cake', run: function (sc) {
+    PV.show(sc, STAGE.say('Zeidy cuts <em>honey cake</em> for Rosh Hashanah.') +
       '<div class="scene"><img src="' + PIC.scene + '" alt="A grandfather cuts a round honey cake into equal slices while two boys watch"><div class="side">' +
       '<p>Four boys share one cake.</p><p>Avi cut it first.</p><p>Look at his pieces.</p></div></div>');
     PV.next('Let\'s see');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Zaidy\'s honey cake', run: function (sc) {
+  S.push({ id: 'hookb', sec: 'warm', label: 'Zeidy\'s honey cake', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Is Avi\'s cut fair?', show: strip([3, 1, 1, 1]), opts: ['Yes, 4 fair parts', 'No, one part is bigger', 'No, it has 5 parts'], keep: true, right: 1, n: 'not fair',
       why: 'One piece is much bigger. A fraction needs <b>equal parts</b>.', pay: 'Not fair! Fractions need equal parts.' }, 'learn', PV.go);
   } });
@@ -77,11 +77,11 @@
     var c = CAKES[ci]; window.__big = { ask: true }; STAGE.item();
     var it = I.cut(c[1], c[2]); it.say = c[0] + ': cut in ' + c[1] + '. Serve ' + c[2] + '.'; it.pay = c[2] + '/' + c[1] + ' served!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: c[0], slip: c[2] + '/' + c[1] + ' served' }); ci++; if (ci < CAKES.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Zaidy cuts honey cake" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Five tables want honey cake. Cut fair, then serve.</p></div>' });
+      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Zeidy cuts honey cake" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Five tables want honey cake. Cut fair, then serve.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Serve the cakes', run: function (sc) {
-    var it = I.name(); it.say = 'What is left on Zaidy\'s plate?'; it.pay = 'Right: ' + it.n + '!';
-    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: 'Zaidy\'s plate', slip: it.n }); PV.go(); });
+    var it = I.name(); it.say = 'What is left on Zeidy\'s plate?'; it.pay = 'Right: ' + it.n + '!';
+    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: 'Zeidy\'s plate', slip: it.n }); PV.go(); });
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid says this is 1/3. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"></div>' + strip([2, 1, 1], 1),
@@ -107,7 +107,7 @@
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('Equal parts on the bottom. Ours on <em>top</em>!') +
-      '<div class="donepic"><img src="' + PIC.scene + '" alt="Zaidy cuts a round honey cake into equal slices"><div>' + STAGE.finish(stars) + '</div></div>' +
+      '<div class="donepic"><img src="' + PIC.scene + '" alt="Zeidy cuts a round honey cake into equal slices"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your honey cakes</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
       '<div class="home"><b>At home:</b> fold a napkin into 4 equal parts. Color 1/4.</div>');

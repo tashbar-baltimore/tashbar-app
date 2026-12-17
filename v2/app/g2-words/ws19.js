@@ -36,7 +36,7 @@ WSU({
 ],
 "cue": {
 "deer": "with horns",
-"dear": "Dear Zaidy"
+"dear": "Dear Zeidy"
 },
 "SENT": {
 "deer": "A ___ ate the plants in the yard.",
@@ -46,7 +46,7 @@ WSU({
 "here": "Come ___ and sit with me.",
 "near": "We live ___ the shul.",
 "ear": "I hurt my ___.",
-"dear": "Zaidy is very ___ to me.",
+"dear": "Zeidy is very ___ to me.",
 "clear": "The glass is ___.",
 "spear": "He held a ___ to catch fish."
 },
@@ -141,7 +141,7 @@ WSU({
 "text": "A <b>deer</b> ate the plants."
 },
 {
-"text": "Zaidy is <b>dear</b> to me."
+"text": "Zeidy is <b>dear</b> to me."
 }
 ],
 "point": "<b>Deer</b> has eer. <b>Dear</b> has ear. They sound the same."
@@ -264,7 +264,7 @@ WSU({
 "say": "Dovid wrote deer. Why is it wrong?",
 "pic": "/pics/ws-pose-dovid-write.webp",
 "alt": "Dovid",
-"wrote": "Zaidy is very <b>deer</b> to me.",
+"wrote": "Zeidy is very <b>deer</b> to me.",
 "opts": [
 "Deer with eer is the one with horns.",
 "He left out the r.",
@@ -272,7 +272,7 @@ WSU({
 ],
 "right": 0,
 "n": "ear",
-"why": "Zaidy is <b>dear</b> to me: <b>ear</b>. A <b>deer</b> has horns.",
+"why": "Zeidy is <b>dear</b> to me: <b>ear</b>. A <b>deer</b> has horns.",
 "pay": "Dear has ear!",
 "w": "dear"
 },

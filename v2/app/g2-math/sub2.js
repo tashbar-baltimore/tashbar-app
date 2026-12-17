@@ -1,6 +1,6 @@
 /* v2/app/g2-math/sub2.js: Grade 2 Math, Unit 3 (add and subtract within 1,000), Lesson 2, from 1.0 MATH.OPS (Grade 2 subtract within 1,000).
    I can take away 3-digit numbers, breaking a box or a tray. Builds on Unit 2 Lesson 2 (take away with a break) and Unit 3 Lesson 1 (add with trades).
-   Story: the bakery's big store of rugelach; orders go out and Zaidy counts what is left. Same order of parts as every lesson (STANDARD.md). */
+   Story: the bakery's big store of rugelach; orders go out and Zeidy counts what is left. Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd, H = PV.hto;
   var PIC = { scene: '/pics/core-math-ops0502-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
@@ -33,8 +33,8 @@
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'The big store', run: function (sc) {
-    PV.show(sc, STAGE.say('Zaidy has a <em>big</em> store!') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Zaidy packs rugelach into boxes while the boys watch"><div class="side">' +
+    PV.show(sc, STAGE.say('Zeidy has a <em>big</em> store!') +
+      '<div class="scene"><img src="' + PIC.scene + '" alt="Zeidy packs rugelach into boxes while the boys watch"><div class="side">' +
       '<p>He has <b>427</b> left from Shabbos.</p><p>The yeshiva takes <b>75</b>.</p><p>How many are left?</p></div></div>');
     PV.next('Let\'s see');
   } });
@@ -86,7 +86,7 @@
   var OUT = [[965, 342, 'The cheder'], [623, 118, 'The yeshiva'], [505, 237, 'Bikur cholim'], [268, 129, 'The shul Kiddush'], [139, 64, 'The Shabbos guests']], gi = 0;
   S.push({ id: 'big', sec: 'build', label: 'The big store', run: function bigRun(sc) {
     var o = OUT[gi], n = o[0] - o[1]; window.__big = { n: n, start: H(o[0]) }; STAGE.item();
-    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Order ' + (gi + 1) + ' of ' + OUT.length + '. Take it out.') + '</div>' +
+    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zeidy">' + STAGE.say('Order ' + (gi + 1) + ' of ' + OUT.length + '. Take it out.') + '</div>' +
       '<p><span class="slip">' + o[2] + ' takes <b>' + o[1] + '</b> from ' + o[0] + '</span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { bins: [0, 0, 0], brk: true, trade: true, start: H(o[0]), counts: false, check: 'What is left' }, function (v, el) {
       var val = v[0] * 100 + v[1] * 10 + v[2];
@@ -125,7 +125,7 @@
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('I can take away big numbers!') +
-      '<div class="donepic"><img src="' + PIC.scene + '" alt="Zaidy and the boys with the packed orders"><div>' + STAGE.finish(stars) + '</div></div>' +
+      '<div class="donepic"><img src="' + PIC.scene + '" alt="Zeidy and the boys with the packed orders"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your orders</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
       '<div class="home"><b>At home:</b> a book has 300 pages. You read 125. How many are left?</div>');

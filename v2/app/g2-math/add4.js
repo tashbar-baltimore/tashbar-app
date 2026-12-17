@@ -29,7 +29,7 @@
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Chanukah trucks', run: function (sc) {
     PV.show(sc, STAGE.say('Chanukah orders are <em>huge</em>!') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Zaidy packs rugelach into boxes while the boys watch"><div class="side">' +
+      '<div class="scene"><img src="' + PIC.scene + '" alt="Zeidy packs rugelach into boxes while the boys watch"><div class="side">' +
       '<p>The school wants <b>245</b>.</p><p>The shul wants <b>178</b>.</p><p>One truck takes both. How many?</p></div></div>');
     PV.next('Let\'s see');
   } });
@@ -82,7 +82,7 @@
   var ORD = [[236, 148, 'Cheder Chanukah party'], [245, 178, 'School Chanukah party'], [352, 173, 'Shul kiddush'], [367, 256, 'Shul melava malka'], [189, 511, 'Purim seudah']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Chanukah trucks', run: function bigRun(sc) {
     var o = ORD[oi], n = o[0] + o[1], A = H(o[0]); window.__big = { n: n, start: A }; STAGE.item();
-    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Truck ' + (oi + 1) + ' of ' + ORD.length + '. Add the second order.') + '</div>' +
+    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zeidy">' + STAGE.say('Truck ' + (oi + 1) + ' of ' + ORD.length + '. Add the second order.') + '</div>' +
       '<p><span class="slip">' + o[2] + ': <b>' + o[0] + ' + ' + o[1] + '</b></span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { bins: [1, 1, 1], trade: true, start: A, check: 'Send it' }, function (v, el) {
       var val = v[0] * 100 + v[1] * 10 + v[2];
@@ -121,7 +121,7 @@
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('I can add big numbers. <em>Trade twice!</em>') +
-      '<div class="donepic"><img src="' + PIC.scene + '" alt="Zaidy and the boys with the packed orders"><div>' + STAGE.finish(stars) + '</div></div>' +
+      '<div class="donepic"><img src="' + PIC.scene + '" alt="Zeidy and the boys with the packed orders"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your trucks</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
       '<div class="home"><b>At home:</b> add the pages of two books you own.</div>');

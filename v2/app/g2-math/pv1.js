@@ -1,6 +1,6 @@
 /* v2/app/g2-math/pv1.js: Grade 2 Math, Place Value, Lesson 1 (from 1.0 MATH.PV.L03.02, the boy's first place-value lesson).
    I can build and read numbers to 999 with hundreds, tens and ones. Builds on Grade 1 tens and ones (1.0 MATH.PV.L02.01).
-   Story: Zaidy packs rugelach for the shul Kiddush. A box holds 100, a tray holds 10.
+   Story: Zeidy packs rugelach for the shul Kiddush. A box holds 100, a tray holds 10.
    Order (docs/v2-gallery/STANDARD.md): hook, review, teach x3, together x4 (one Who's right?), practice ladder 12 in 3 levels,
    the big moment (pack the Kiddush order), What went wrong?, mixed review x4, check 6 (pass 5) with set B, Done. */
 (function () {
@@ -40,13 +40,13 @@
 
   var S = [];
   /* 1. HOOK */
-  S.push({ id: 'hook', sec: 'warm', label: 'Zaidy\'s Kiddush', run: function (sc) {
-    PV.show(sc, STAGE.say('Zaidy packs rugelach for the Kiddush.') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Zaidy puts rugelach from a tray into small boxes while the boys watch"><div class="side">' +
-      '<p>The shul needs <b>hundreds</b> of rugelach!</p><p>Zaidy packs them fast.</p><p>How? Let\'s find out.</p></div></div>');
+  S.push({ id: 'hook', sec: 'warm', label: 'Zeidy\'s Kiddush', run: function (sc) {
+    PV.show(sc, STAGE.say('Zeidy packs rugelach for the Kiddush.') +
+      '<div class="scene"><img src="' + PIC.scene + '" alt="Zeidy puts rugelach from a tray into small boxes while the boys watch"><div class="side">' +
+      '<p>The shul needs <b>hundreds</b> of rugelach!</p><p>Zeidy packs them fast.</p><p>How? Let\'s find out.</p></div></div>');
     PV.next('Let\'s see');
   } });
-  S.push({ id: 'hook2', sec: 'warm', label: 'Zaidy\'s Kiddush', run: function (sc) {
+  S.push({ id: 'hook2', sec: 'warm', label: 'Zeidy\'s Kiddush', run: function (sc) {
     var n = 0;
     var draw = function () {
       var trays = ''; for (var i = n; i < 10; i++) trays += '<button data-t aria-label="tray of 10"><i class="pc-t"></i></button>';
@@ -113,12 +113,12 @@
     PV.ask(sc, { kind: 'read', n: 416, v: [4, 1, 6], say: 'Count the boxes first. Then trays, then ones.', pay: '4 hundreds, 1 ten, 6 ones.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count each kind. Then read the number.', true];
-    PV.ask(sc, { kind: 'who', say: 'Zaidy packed this. <em>Who\'s right?</em>', show: '<div class="picbox" style="min-height:0">' + PV.pieces(5, 0, 7, 8) + '</div>',
+    PV.ask(sc, { kind: 'who', say: 'Zeidy packed this. <em>Who\'s right?</em>', show: '<div class="picbox" style="min-height:0">' + PV.pieces(5, 0, 7, 8) + '</div>',
       opts: [{ name: 'Dovid', say: '57', pic: PIC.dovid }, { name: 'Avi', say: '507', pic: PIC.avi }], right: 1,
       why: 'Count the boxes: 5 hundreds. 57 is too small. No trays? Write 0: <b>507</b>.', pay: 'Avi kept the 0 in the tens place: 507.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we5', sec: 'together', label: 'Together: trade', run: function (sc) {
-    PV.ask(sc, { kind: 'build', n: 134, start: [0, 13, 4], say: 'Zaidy has 13 trays. Trade, then check.', pay: '13 trays = 1 box and 3 trays: 134.' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'build', n: 134, start: [0, 13, 4], say: 'Zeidy has 13 trays. Trade, then check.', pay: '13 trays = 1 box and 3 trays: 134.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, { kind: 'build', n: 260, say: 'Your turn. Pack <em>260</em>. Boxes first!', pay: 'No ones. The 0 says so.' }, 'learn', PV.go);
@@ -131,7 +131,7 @@
   var oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Pack the order', run: function bigRun(sc) {
     var o = ORDERS[oi]; window.__big = o; STAGE.item();
-    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say(oi === 2 ? 'Zaidy has <em>16 trays</em>. Pack them with the fewest pieces.' : oi === 4 ? 'Zaidy has <em>13 ones</em> out. Use the fewest pieces.' : 'Order ' + (oi + 1) + ' of ' + ORDERS.length + '. Pack it!') + '</div>' +
+    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zeidy">' + STAGE.say(oi === 2 ? 'Zeidy has <em>16 trays</em>. Pack them with the fewest pieces.' : oi === 4 ? 'Zeidy has <em>13 ones</em> out. Use the fewest pieces.' : 'Order ' + (oi + 1) + ' of ' + ORDERS.length + '. Pack it!') + '</div>' +
       '<p><span class="slip">' + o.who + ': <b>' + o.n + '</b> rugelach</span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { trade: true, start: o.start, check: 'Send it' }, function (v, el) {
       var val = v[0] * 100 + v[1] * 10 + v[2];
@@ -181,7 +181,7 @@
   /* 10. DONE */
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     var tot = PV.log.product.reduce(function (s, o) { return s + o.n; }, 0);
-    PV.show(sc, STAGE.say('I can build and read numbers to <em>999</em>!') + '<div class="donepic"><img src="' + PIC.scene + '" alt="Zaidy and the boys pack the rugelach"><div>' + STAGE.finish(stars) + '</div></div>' +
+    PV.show(sc, STAGE.say('I can build and read numbers to <em>999</em>!') + '<div class="donepic"><img src="' + PIC.scene + '" alt="Zeidy and the boys pack the rugelach"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your Kiddush order</b></p><div class="product">' +
       PV.log.product.map(function (o) { var a = H(o.n); return '<div class="slip">' + o.who + '<b>' + o.n + '</b>' + PV.pieces(a[0], a[1], a[2], 4) + '</div>'; }).join('') +
       '<div class="slip">In all<b>' + tot + '</b>rugelach packed</div></div>' +
