@@ -144,7 +144,7 @@ const ITEMS = {
     {"show":"אָגָב","say":"aw-gawv","kind":"made"},
     {"show":"גָּב","say":"gawv","kind":"made"},
     {"show":"גָּאָב","say":"gaw-awv","kind":"made"},
-    {"show":"בָּאָג","say":"baw-awg","kind":"made"},
+    {"show":"גָּבָב","say":"gaw-vawv","kind":"made"},
     {"show":"אָגָג","say":"aw-gawg","kind":"made"},
     {"show":"בָּב","say":"bawv","kind":"made"}
   ],
@@ -218,16 +218,16 @@ const ITEMS = {
     {"show":"הָבָ","say":"haw-vaw","kind":"made"},
     {"show":"הָגָ","say":"haw-gaw","kind":"made"},
     {"show":"ח   ה","say":"Hei","kind":"pick","ask":"Which one is Hei?","answer":"ה"},
-    {"show":"הָג","say":"hawg","kind":"made"},
-    {"show": "בָּהָג", "say": "baw-hawg", "kind": "made"}
+    {"show":"הָד","say":"hawd","kind":"made"},
+    {"show": "גָּהָד", "say": "gaw-hawd", "kind": "made"}
   ],
   check2: [
     {"show":"הָב","say":"hawv","kind":"made"},
     {"show":"גָּהָב","say":"gaw-hawv","kind":"made"},
-    {"show": "אָהָג", "say": "aw-hawg", "kind": "made"},
+    {"show": "בָּהָב", "say": "baw-hawv", "kind": "made"},
     {"show":"הָדָג","say":"haw-dawg","kind":"made"},
     {"show":"הָגָב","say":"haw-gawv","kind":"made"},
-    {"show":"דָּהָג","say":"daw-hawg","kind":"made"}
+    {"show":"דָּהָד","say":"daw-hawd","kind":"made"}
   ],
  },
  "n:ו": {
@@ -252,7 +252,7 @@ const ITEMS = {
   ],
   check: [
     {"show":"בָּוָג","say":"baw-vawg","kind":"made"},
-    {"show":"וָהָג","say":"vaw-hawg","kind":"made"},
+    {"show":"גָּוָד","say":"gaw-vawd","kind":"made"},
     {"show":"אָוָג","say":"aw-vawg","kind":"made"},
     {"show":"ז   ו","say":"Vov","kind":"pick","ask":"Which one is Vov?","answer":"ו"},
     {"show":"וָג","say":"vawg","kind":"made"},
@@ -298,7 +298,7 @@ const ITEMS = {
   ],
   check2: [
     {"show":"זָוָ","say":"zaw-vaw","kind":"made"},
-    {"show":"זָהָג","say":"zaw-hawg","kind":"made"},
+    {"show":"זָהָד","say":"zaw-hawd","kind":"made"},
     {"show":"גָּז","say":"gawz","kind":"made"},
     {"show":"בָּוָז","say":"baw-vawz","kind":"made"},
     {"show":"גָּוָז","say":"gaw-vawz","kind":"made"},
@@ -347,7 +347,7 @@ const ITEMS = {
   ],
   wedo: [
     {"show":"טָ","say":"taw","kind":"beat"},
-    {"show":"גָּטָ","say":"gaw-taw","kind":"made"},
+    {"show":"טָגָ","say":"taw-gaw","kind":"made"},
     {"show":"בָּוָט","say":"baw-vawt","kind":"made"}
   ],
   youdo: [
@@ -612,7 +612,7 @@ const ITEMS = {
   ],
   check: [
     {"show":"מָטָב","say":"maw-tawv","kind":"made"},
-    {"show":"מָהָג","say":"maw-hawg","kind":"made"},
+    {"show":"מָזָג","say":"maw-zawg","kind":"made"},
     {"show":"מָחָג","say":"maw-chawg","kind":"made"},
     {"show":"ט   מ","say":"Mem","kind":"pick","ask":"Which one is Mem?","answer":"מ"},
     {"show":"מָדָל","say":"maw-dawl","kind":"made"},
@@ -1162,7 +1162,7 @@ const ITEMS = {
     {"show":"קָשָׂף","say":"kaw-sawf","kind":"made"},
     {"show":"שׁ   שׂ","say":"Sin","kind":"pick","ask":"Which one is Sin?","answer":"שׂ"},
     {"show":"הָבָשׂ","say":"haw-vaws","kind":"made"},
-    {"show":"מָקָשׂ","say":"maw-kaws","kind":"made"}
+    {"show":"מָשָׂג","say":"maw-sawg","kind":"made"}
   ],
   check2: [
     {"show":"נָשָׂל","say":"naw-sawl","kind":"made"},
@@ -1403,15 +1403,15 @@ const ITEMS = {
   wedo: [
     {"show":"אִישׁ","say":"eesh","kind":"real","mean":"a man"},
     {"show":"צִי","say":"tzee","kind":"made"},
-    {"show":"הִיח","say":"heech","kind":"made"}
+    {"show":"הִיד","say":"heed","kind":"made"}
   ],
   youdo: [
     {"show":"גִּיל","say":"geel","kind":"real","mean":"joy"},
     {"show":"דִּין","say":"deen","kind":"real","mean":"a law"},
     {"show":"כִּי","say":"kee","kind":"real","mean":"because"},
     {"show":"סִיף","say":"seef","kind":"made"},
-    {"show":"הִיח  אָ  רָ","say":"heech aw raw","kind":"row"},
-    {"show":"שָׂ  הִ  אִיח","say":"saw hee eech","kind":"row"},
+    {"show":"הִיד  אָ  רָ","say":"heed aw raw","kind":"row"},
+    {"show":"שָׂ  הִ  אִיט","say":"saw hee eet","kind":"row"},
     {"show":"שִׂיף  הָ  דִּ","say":"seef haw dee","kind":"row"},
     {"show":"תָּ  לִיץ  מִ","say":"taw leetz mee","kind":"row"}
   ],
@@ -1482,7 +1482,7 @@ const ITEMS = {
     {"show":"גֶּשֶׁם","say":"ge-shem","kind":"real","mean":"rain"},
     {"show":"תָּמֶף","say":"taw-mef","kind":"made"},
     {"show":"פֶּכַק","say":"pe-chak","kind":"made"},
-    {"show":"שַׂנֶח","say":"sa-nech","kind":"made"},
+    {"show":"שַׂנֶט","say":"sa-net","kind":"made"},
     {"show":"בֶּ   בֵּ","say":"beh","kind":"pick","ask":"Which one says \"beh\"?","answer":"בֶּ"},
     {"show":"שִׁ  אֶ  רֶ","say":"shee eh reh","kind":"row"}
   ],
@@ -1520,7 +1520,7 @@ const ITEMS = {
     {"show":"עֵץ","say":"aytz","kind":"real","mean":"a tree"},
     {"show":"עִשֵׁם","say":"ee-shaym","kind":"made"},
     {"show":"שֶׁכֵז","say":"she-chayz","kind":"made"},
-    {"show":"מֵבִשׁ","say":"may-vish","kind":"made"},
+    {"show":"מֵלִב","say":"may-liv","kind":"made"},
     {"show":"בֵּ   בֶּ","say":"bay","kind":"pick","ask":"Which one says \"bay\"?","answer":"בֵּ"},
     {"show":"עֵ  צָ  סֵ","say":"ay tzaw say","kind":"row"}
   ],
@@ -1682,7 +1682,7 @@ const ITEMS = {
     {"show":"עִהֻף","say":"ee-hoof","kind":"made"},
     {"show":"לָתֻץ","say":"law-sootz","kind":"made"},
     {"show":"תֹּמֻן","say":"to-moon","kind":"made"},
-    {"show":"גָּלֻח","say":"gaw-looch","kind":"made"},
+    {"show":"גָּלֻט","say":"gaw-loot","kind":"made"},
     {"show":"בָּתֻן","say":"baw-soon","kind":"made"},
     {"show":"הִשֻׂז","say":"hee-sooz","kind":"made"}
   ],
@@ -1712,7 +1712,7 @@ const ITEMS = {
     {"show":"שׁוּם","say":"shoom","kind":"real","mean":"garlic"},
     {"show":"שׁוּק","say":"shook","kind":"real","mean":"a market"},
     {"show":"תּוּת","say":"toos","kind":"real","mean":"a strawberry"},
-    {"show":"אוּח","say":"ooch","kind":"made"},
+    {"show":"אוּט","say":"oot","kind":"made"},
     {"show":"אוּלָם","say":"oo-lawm","kind":"real","mean":"a hall"},
     {"show":"פּוּרִים","say":"Poo-reem","kind":"real","mean":"Purim"}
   ],
@@ -2121,20 +2121,20 @@ const ITEMS = {
  "ph:1": {
   wedo: [
     {"show":"מֶלֶךְ חַי","say":"me-lech chai","kind":"part"},
-    {"show":"וְקַיָּם","say":"v'kay-yawm","kind":"part"}
+    {"show":"וְקַיָּם","say":"v'kai-yawm","kind":"part"}
   ],
   youdo: [
     {"show":"מֶלֶךְ","say":"me-lech","kind":"part"},
     {"show":"חַי","say":"chai","kind":"part"},
-    {"show":"וְקַיָּם","say":"v'kay-yawm","kind":"part"},
-    {"show":"מֶלֶךְ חַי וְקַיָּם","say":"me-lech chai v'kay-yawm","kind":"line","mean":"King who lives forever"},
+    {"show":"וְקַיָּם","say":"v'kai-yawm","kind":"part"},
+    {"show":"מֶלֶךְ חַי וְקַיָּם","say":"me-lech chai v'kai-yawm","kind":"line","mean":"King who lives forever"},
     {"show":"בְּחֶמְלָה","say":"b'chem-law","kind":"part"},
     {"show":"רַבָּה","say":"rab-baw","kind":"part"},
     {"show":"אֱמוּנָתֶךָ","say":"e-moo-naw-se-chaw","kind":"part"},
     {"show":"בְּחֶמְלָה רַבָּה אֱמוּנָתֶךָ","say":"b'chem-law rab-baw e-moo-naw-se-chaw","kind":"line","mean":"with mercy; great is Your faithfulness"}
   ],
   check: [
-    {"show":"מֶלֶךְ חַי וְקַיָּם","say":"me-lech chai v'kay-yawm","kind":"line","mean":"King who lives forever"},
+    {"show":"מֶלֶךְ חַי וְקַיָּם","say":"me-lech chai v'kai-yawm","kind":"line","mean":"King who lives forever"},
     {"show":"בְּחֶמְלָה רַבָּה אֱמוּנָתֶךָ","say":"b'chem-law rab-baw e-moo-naw-se-chaw","kind":"line","mean":"with mercy; great is Your faithfulness"},
     {"show":"מֶלֶךְ","say":"me-lech","kind":"part"},
     {"show":"חַי","say":"chai","kind":"part"},
@@ -2143,9 +2143,9 @@ const ITEMS = {
   ],
   check2: [
     {"show":"בְּחֶמְלָה רַבָּה אֱמוּנָתֶךָ","say":"b'chem-law rab-baw e-moo-naw-se-chaw","kind":"line","mean":"with mercy; great is Your faithfulness"},
-    {"show":"מֶלֶךְ חַי וְקַיָּם","say":"me-lech chai v'kay-yawm","kind":"line","mean":"King who lives forever"},
+    {"show":"מֶלֶךְ חַי וְקַיָּם","say":"me-lech chai v'kai-yawm","kind":"line","mean":"King who lives forever"},
     {"show":"חַי","say":"chai","kind":"part"},
-    {"show":"וְקַיָּם","say":"v'kay-yawm","kind":"part"},
+    {"show":"וְקַיָּם","say":"v'kai-yawm","kind":"part"},
     {"show":"רַבָּה","say":"rab-baw","kind":"part"},
     {"show":"אֱמוּנָתֶךָ","say":"e-moo-naw-se-chaw","kind":"part"}
   ],
@@ -2222,7 +2222,7 @@ const ITEMS = {
   ],
   youdo: [
     {"show":"מוֹדֶה אֲנִי לְפָנֶיךָ","say":"mo-deh a-nee l'faw-ne-chaw","kind":"line","mean":"I thank You"},
-    {"show":"מֶלֶךְ חַי וְקַיָּם","say":"me-lech chai v'kay-yawm","kind":"line","mean":"King who lives forever"},
+    {"show":"מֶלֶךְ חַי וְקַיָּם","say":"me-lech chai v'kai-yawm","kind":"line","mean":"King who lives forever"},
     {"show":"מַה טֹּבוּ אֹהָלֶיךָ יַעֲקֹב","say":"mah to-voo o-haw-le-chaw ya-a-kov","kind":"line","mean":"How good are your tents, Yaakov"},
     {"show":"תּוֹרָה צִוָּה לָנוּ מֹשֶׁה","say":"to-raw tziv-vaw law-noo mo-sheh","kind":"line","mean":"Moshe commanded us the Torah"},
     {"show":"שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי","say":"she-he-che-zar-taw bee nish-maw-see","kind":"line","mean":"that You gave my soul back to me"},
@@ -2238,9 +2238,203 @@ const ITEMS = {
   ],
   check2: [
     {"show":"שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי","say":"she-he-che-zar-taw bee nish-maw-see","kind":"line","mean":"that You gave my soul back to me"},
-    {"show":"מֶלֶךְ חַי וְקַיָּם","say":"me-lech chai v'kay-yawm","kind":"line","mean":"King who lives forever"},
+    {"show":"מֶלֶךְ חַי וְקַיָּם","say":"me-lech chai v'kai-yawm","kind":"line","mean":"King who lives forever"},
     {"show":"מִשְׁכְּנֹתֶיךָ יִשְׂרָאֵל","say":"mish-k'no-se-chaw yis-raw-ayl","kind":"line","mean":"your homes, Yisrael"},
     {"show":"תּוֹרָה צִוָּה לָנוּ מֹשֶׁה","say":"to-raw tziv-vaw law-noo mo-sheh","kind":"line","mean":"Moshe commanded us the Torah"}
+  ],
+ },
+};
+/* THE CHUMASH LAND's lists, written ahead (ITEMS 2026-12-17) for SPINE's Chumash land (PROMPT 5b). Keys are the proposed lesson ids
+   ('ch:<k>' as keyOf would give a {chumash:k} lesson, and 'check:chumash'). When SPINE adds the land to SEQ, move these into ITEMS
+   (or Object.assign(ITEMS, CHUMASH)) and tests/check-items.js checks them as lessons; until then it checks them here. */
+const CHUMASH = {
+ /* THE CHUMASH LAND (PROMPT seat 5b), written ahead for SPINE: one lesson per day of creation, as the live chumash step
+    (brain.js CWORD, PASUK) has them, Bereishis 1:1-10 and 1:13 only (1:11-12 wait on a printed chumash). Every word spelled back
+    against the printed pasuk. A part that starts with a soft ב כ פ ת keeps the word before it (הָיְתָה תֹהוּ), as the page has it. */
+ "ch:0": {
+  wedo: [
+    {"show":"בְּרֵאשִׁית בָּרָא אֱלֹקִים","say":"b'ray-shees baw-raw e-lo-keem","kind":"part"},
+    {"show":"אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ","say":"ays hash-shaw-ma-yim v'ays haw-aw-retz","kind":"part"}
+  ],
+  youdo: [
+    {"show":"בְּרֵאשִׁית","say":"b'ray-shees","kind":"part"},
+    {"show":"בָּרָא","say":"baw-raw","kind":"part"},
+    {"show":"אֱלֹקִים","say":"e-lo-keem","kind":"part"},
+    {"show":"הַשָּׁמַיִם","say":"hash-shaw-ma-yim","kind":"part"},
+    {"show":"וְאֵת הָאָרֶץ","say":"v'ays haw-aw-retz","kind":"part"},
+    {"show":"בְּרֵאשִׁית בָּרָא אֱלֹקִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ","say":"b'ray-shees baw-raw e-lo-keem ays hash-shaw-ma-yim v'ays haw-aw-retz","kind":"line","mean":"Bereishis 1:1"},
+    {"show":"וְהָאָרֶץ","say":"v'haw-aw-retz","kind":"part"},
+    {"show":"הָיְתָה תֹהוּ","say":"haw-y'saw so-hoo","kind":"part"},
+    {"show":"וָבֹהוּ","say":"vaw-vo-hoo","kind":"part"},
+    {"show":"וְחֹשֶׁךְ","say":"v'cho-shech","kind":"part"},
+    {"show":"עַל־פְּנֵי תְהוֹם","say":"al-p'nay s'hom","kind":"part"},
+    {"show":"וְרוּחַ אֱלֹקִים","say":"v'roo-ach e-lo-keem","kind":"part"},
+    {"show":"מְרַחֶפֶת","say":"m'ra-che-fes","kind":"part"},
+    {"show":"עַל־פְּנֵי הַמָּיִם","say":"al-p'nay ham-maw-yim","kind":"part"},
+    {"show":"וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹקִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם","say":"v'haw-aw-retz haw-y'saw so-hoo vaw-vo-hoo v'cho-shech al-p'nay s'hom v'roo-ach e-lo-keem m'ra-che-fes al-p'nay ham-maw-yim","kind":"line","mean":"Bereishis 1:2"}
+  ],
+  check: [
+    {"show":"בְּרֵאשִׁית בָּרָא אֱלֹקִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ","say":"b'ray-shees baw-raw e-lo-keem ays hash-shaw-ma-yim v'ays haw-aw-retz","kind":"line","mean":"Bereishis 1:1"},
+    {"show":"וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹקִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם","say":"v'haw-aw-retz haw-y'saw so-hoo vaw-vo-hoo v'cho-shech al-p'nay s'hom v'roo-ach e-lo-keem m'ra-che-fes al-p'nay ham-maw-yim","kind":"line","mean":"Bereishis 1:2"},
+    {"show":"בְּרֵאשִׁית","say":"b'ray-shees","kind":"part"},
+    {"show":"וָבֹהוּ","say":"vaw-vo-hoo","kind":"part"},
+    {"show":"מְרַחֶפֶת","say":"m'ra-che-fes","kind":"part"},
+    {"show":"עַל־פְּנֵי תְהוֹם","say":"al-p'nay s'hom","kind":"part"}
+  ],
+  check2: [
+    {"show":"וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹקִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם","say":"v'haw-aw-retz haw-y'saw so-hoo vaw-vo-hoo v'cho-shech al-p'nay s'hom v'roo-ach e-lo-keem m'ra-che-fes al-p'nay ham-maw-yim","kind":"line","mean":"Bereishis 1:2"},
+    {"show":"בְּרֵאשִׁית בָּרָא אֱלֹקִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ","say":"b'ray-shees baw-raw e-lo-keem ays hash-shaw-ma-yim v'ays haw-aw-retz","kind":"line","mean":"Bereishis 1:1"},
+    {"show":"הַשָּׁמַיִם","say":"hash-shaw-ma-yim","kind":"part"},
+    {"show":"וְחֹשֶׁךְ","say":"v'cho-shech","kind":"part"},
+    {"show":"וְרוּחַ אֱלֹקִים","say":"v'roo-ach e-lo-keem","kind":"part"},
+    {"show":"הָיְתָה תֹהוּ","say":"haw-y'saw so-hoo","kind":"part"}
+  ],
+ },
+ "ch:1": {
+  wedo: [
+    {"show":"וַיֹּאמֶר אֱלֹקִים","say":"vai-yo-mer e-lo-keem","kind":"part"},
+    {"show":"יְהִי אוֹר וַיְהִי־אוֹר","say":"y'hee or vai-hee-or","kind":"part"}
+  ],
+  youdo: [
+    {"show":"וַיֹּאמֶר","say":"vai-yo-mer","kind":"part"},
+    {"show":"יְהִי אוֹר","say":"y'hee or","kind":"part"},
+    {"show":"וַיְהִי־אוֹר","say":"vai-hee-or","kind":"part"},
+    {"show":"וַיֹּאמֶר אֱלֹקִים יְהִי אוֹר וַיְהִי־אוֹר","say":"vai-yo-mer e-lo-keem y'hee or vai-hee-or","kind":"line","mean":"Bereishis 1:3"},
+    {"show":"וַיַּרְא","say":"vai-yar","kind":"part"},
+    {"show":"אֶת־הָאוֹר","say":"es-haw-or","kind":"part"},
+    {"show":"כִּי־טוֹב","say":"kee-tov","kind":"part"},
+    {"show":"וַיַּבְדֵּל","say":"vai-yav-dayl","kind":"part"},
+    {"show":"וּבֵין הַחֹשֶׁךְ","say":"oo-vayn ha-cho-shech","kind":"part"},
+    {"show":"וַיַּרְא אֱלֹקִים אֶת־הָאוֹר כִּי־טוֹב וַיַּבְדֵּל אֱלֹקִים בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ","say":"vai-yar e-lo-keem es-haw-or kee-tov vai-yav-dayl e-lo-keem bayn haw-or oo-vayn ha-cho-shech","kind":"line","mean":"Bereishis 1:4"},
+    {"show":"וַיִּקְרָא","say":"vai-yik-raw","kind":"part"},
+    {"show":"לָאוֹר יוֹם","say":"law-or yom","kind":"part"},
+    {"show":"וְלַחֹשֶׁךְ","say":"v'la-cho-shech","kind":"part"},
+    {"show":"קָרָא לָיְלָה","say":"kaw-raw law-y'law","kind":"part"},
+    {"show":"וַיְהִי־עֶרֶב","say":"vai-hee-e-rev","kind":"part"},
+    {"show":"וַיְהִי־בֹקֶר","say":"vai-hee-vo-ker","kind":"part"},
+    {"show":"יוֹם אֶחָד","say":"yom e-chawd","kind":"part"},
+    {"show":"וַיִּקְרָא אֱלֹקִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד","say":"vai-yik-raw e-lo-keem law-or yom v'la-cho-shech kaw-raw law-y'law vai-hee-e-rev vai-hee-vo-ker yom e-chawd","kind":"line","mean":"Bereishis 1:5"}
+  ],
+  check: [
+    {"show":"וַיֹּאמֶר אֱלֹקִים יְהִי אוֹר וַיְהִי־אוֹר","say":"vai-yo-mer e-lo-keem y'hee or vai-hee-or","kind":"line","mean":"Bereishis 1:3"},
+    {"show":"וַיַּרְא אֱלֹקִים אֶת־הָאוֹר כִּי־טוֹב וַיַּבְדֵּל אֱלֹקִים בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ","say":"vai-yar e-lo-keem es-haw-or kee-tov vai-yav-dayl e-lo-keem bayn haw-or oo-vayn ha-cho-shech","kind":"line","mean":"Bereishis 1:4"},
+    {"show":"וַיִּקְרָא אֱלֹקִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד","say":"vai-yik-raw e-lo-keem law-or yom v'la-cho-shech kaw-raw law-y'law vai-hee-e-rev vai-hee-vo-ker yom e-chawd","kind":"line","mean":"Bereishis 1:5"},
+    {"show":"וַיַּבְדֵּל","say":"vai-yav-dayl","kind":"part"},
+    {"show":"וַיְהִי־בֹקֶר","say":"vai-hee-vo-ker","kind":"part"},
+    {"show":"וְלַחֹשֶׁךְ","say":"v'la-cho-shech","kind":"part"}
+  ],
+  check2: [
+    {"show":"וַיִּקְרָא אֱלֹקִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד","say":"vai-yik-raw e-lo-keem law-or yom v'la-cho-shech kaw-raw law-y'law vai-hee-e-rev vai-hee-vo-ker yom e-chawd","kind":"line","mean":"Bereishis 1:5"},
+    {"show":"וַיֹּאמֶר אֱלֹקִים יְהִי אוֹר וַיְהִי־אוֹר","say":"vai-yo-mer e-lo-keem y'hee or vai-hee-or","kind":"line","mean":"Bereishis 1:3"},
+    {"show":"וַיַּרְא אֱלֹקִים אֶת־הָאוֹר כִּי־טוֹב וַיַּבְדֵּל אֱלֹקִים בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ","say":"vai-yar e-lo-keem es-haw-or kee-tov vai-yav-dayl e-lo-keem bayn haw-or oo-vayn ha-cho-shech","kind":"line","mean":"Bereishis 1:4"},
+    {"show":"וַיִּקְרָא","say":"vai-yik-raw","kind":"part"},
+    {"show":"כִּי־טוֹב","say":"kee-tov","kind":"part"},
+    {"show":"קָרָא לָיְלָה","say":"kaw-raw law-y'law","kind":"part"}
+  ],
+ },
+ "ch:2": {
+  wedo: [
+    {"show":"יְהִי רָקִיעַ","say":"y'hee raw-kee-a","kind":"part"},
+    {"show":"בְּתוֹךְ הַמָּיִם","say":"b'soch ham-maw-yim","kind":"part"}
+  ],
+  youdo: [
+    {"show":"רָקִיעַ","say":"raw-kee-a","kind":"part"},
+    {"show":"בְּתוֹךְ","say":"b'soch","kind":"part"},
+    {"show":"וִיהִי","say":"vee-hee","kind":"part"},
+    {"show":"מַבְדִּיל","say":"mav-deel","kind":"part"},
+    {"show":"בֵּין מַיִם לָמָיִם","say":"bayn ma-yim law-maw-yim","kind":"part"},
+    {"show":"וַיֹּאמֶר אֱלֹקִים יְהִי רָקִיעַ בְּתוֹךְ הַמָּיִם וִיהִי מַבְדִּיל בֵּין מַיִם לָמָיִם","say":"vai-yo-mer e-lo-keem y'hee raw-kee-a b'soch ham-maw-yim vee-hee mav-deel bayn ma-yim law-maw-yim","kind":"line","mean":"Bereishis 1:6"},
+    {"show":"וַיַּעַשׂ","say":"vai-ya-as","kind":"part"},
+    {"show":"אֶת־הָרָקִיעַ","say":"es-haw-raw-kee-a","kind":"part"},
+    {"show":"אֲשֶׁר","say":"a-sher","kind":"part"},
+    {"show":"מִתַּחַת","say":"mit-ta-chas","kind":"part"},
+    {"show":"לָרָקִיעַ","say":"law-raw-kee-a","kind":"part"},
+    {"show":"מֵעַל","say":"may-al","kind":"part"},
+    {"show":"וַיְהִי־כֵן","say":"vai-hee-chayn","kind":"part"},
+    {"show":"וַיַּעַשׂ אֱלֹקִים אֶת־הָרָקִיעַ וַיַּבְדֵּל בֵּין הַמַּיִם אֲשֶׁר מִתַּחַת לָרָקִיעַ וּבֵין הַמַּיִם אֲשֶׁר מֵעַל לָרָקִיעַ וַיְהִי־כֵן","say":"vai-ya-as e-lo-keem es-haw-raw-kee-a vai-yav-dayl bayn ham-ma-yim a-sher mit-ta-chas law-raw-kee-a oo-vayn ham-ma-yim a-sher may-al law-raw-kee-a vai-hee-chayn","kind":"line","mean":"Bereishis 1:7"},
+    {"show":"שָׁמָיִם","say":"shaw-maw-yim","kind":"part"},
+    {"show":"יוֹם שֵׁנִי","say":"yom shay-nee","kind":"part"},
+    {"show":"וַיִּקְרָא אֱלֹקִים לָרָקִיעַ שָׁמָיִם וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שֵׁנִי","say":"vai-yik-raw e-lo-keem law-raw-kee-a shaw-maw-yim vai-hee-e-rev vai-hee-vo-ker yom shay-nee","kind":"line","mean":"Bereishis 1:8"}
+  ],
+  check: [
+    {"show":"וַיֹּאמֶר אֱלֹקִים יְהִי רָקִיעַ בְּתוֹךְ הַמָּיִם וִיהִי מַבְדִּיל בֵּין מַיִם לָמָיִם","say":"vai-yo-mer e-lo-keem y'hee raw-kee-a b'soch ham-maw-yim vee-hee mav-deel bayn ma-yim law-maw-yim","kind":"line","mean":"Bereishis 1:6"},
+    {"show":"וַיַּעַשׂ אֱלֹקִים אֶת־הָרָקִיעַ וַיַּבְדֵּל בֵּין הַמַּיִם אֲשֶׁר מִתַּחַת לָרָקִיעַ וּבֵין הַמַּיִם אֲשֶׁר מֵעַל לָרָקִיעַ וַיְהִי־כֵן","say":"vai-ya-as e-lo-keem es-haw-raw-kee-a vai-yav-dayl bayn ham-ma-yim a-sher mit-ta-chas law-raw-kee-a oo-vayn ham-ma-yim a-sher may-al law-raw-kee-a vai-hee-chayn","kind":"line","mean":"Bereishis 1:7"},
+    {"show":"וַיִּקְרָא אֱלֹקִים לָרָקִיעַ שָׁמָיִם וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שֵׁנִי","say":"vai-yik-raw e-lo-keem law-raw-kee-a shaw-maw-yim vai-hee-e-rev vai-hee-vo-ker yom shay-nee","kind":"line","mean":"Bereishis 1:8"},
+    {"show":"מַבְדִּיל","say":"mav-deel","kind":"part"},
+    {"show":"מִתַּחַת","say":"mit-ta-chas","kind":"part"},
+    {"show":"יוֹם שֵׁנִי","say":"yom shay-nee","kind":"part"}
+  ],
+  check2: [
+    {"show":"וַיִּקְרָא אֱלֹקִים לָרָקִיעַ שָׁמָיִם וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שֵׁנִי","say":"vai-yik-raw e-lo-keem law-raw-kee-a shaw-maw-yim vai-hee-e-rev vai-hee-vo-ker yom shay-nee","kind":"line","mean":"Bereishis 1:8"},
+    {"show":"וַיֹּאמֶר אֱלֹקִים יְהִי רָקִיעַ בְּתוֹךְ הַמָּיִם וִיהִי מַבְדִּיל בֵּין מַיִם לָמָיִם","say":"vai-yo-mer e-lo-keem y'hee raw-kee-a b'soch ham-maw-yim vee-hee mav-deel bayn ma-yim law-maw-yim","kind":"line","mean":"Bereishis 1:6"},
+    {"show":"וַיַּעַשׂ אֱלֹקִים אֶת־הָרָקִיעַ וַיַּבְדֵּל בֵּין הַמַּיִם אֲשֶׁר מִתַּחַת לָרָקִיעַ וּבֵין הַמַּיִם אֲשֶׁר מֵעַל לָרָקִיעַ וַיְהִי־כֵן","say":"vai-ya-as e-lo-keem es-haw-raw-kee-a vai-yav-dayl bayn ham-ma-yim a-sher mit-ta-chas law-raw-kee-a oo-vayn ham-ma-yim a-sher may-al law-raw-kee-a vai-hee-chayn","kind":"line","mean":"Bereishis 1:7"},
+    {"show":"וַיַּעַשׂ","say":"vai-ya-as","kind":"part"},
+    {"show":"מֵעַל","say":"may-al","kind":"part"},
+    {"show":"לָרָקִיעַ","say":"law-raw-kee-a","kind":"part"}
+  ],
+ },
+ "ch:3": {
+  wedo: [
+    {"show":"יִקָּווּ הַמַּיִם","say":"yik-kaw-voo ham-ma-yim","kind":"part"},
+    {"show":"אֶל־מָקוֹם אֶחָד","say":"el-maw-kom e-chawd","kind":"part"}
+  ],
+  youdo: [
+    {"show":"יִקָּווּ","say":"yik-kaw-voo","kind":"part"},
+    {"show":"הַמַּיִם","say":"ham-ma-yim","kind":"part"},
+    {"show":"אֶל־מָקוֹם","say":"el-maw-kom","kind":"part"},
+    {"show":"וְתֵרָאֶה","say":"v'say-raw-eh","kind":"part"},
+    {"show":"הַיַּבָּשָׁה","say":"hai-yab-baw-shaw","kind":"part"},
+    {"show":"וַיֹּאמֶר אֱלֹקִים יִקָּווּ הַמַּיִם מִתַּחַת הַשָּׁמַיִם אֶל־מָקוֹם אֶחָד וְתֵרָאֶה הַיַּבָּשָׁה וַיְהִי־כֵן","say":"vai-yo-mer e-lo-keem yik-kaw-voo ham-ma-yim mit-ta-chas hash-shaw-ma-yim el-maw-kom e-chawd v'say-raw-eh hai-yab-baw-shaw vai-hee-chayn","kind":"line","mean":"Bereishis 1:9"},
+    {"show":"לַיַּבָּשָׁה","say":"lai-yab-baw-shaw","kind":"part"},
+    {"show":"אֶרֶץ","say":"e-retz","kind":"part"},
+    {"show":"וּלְמִקְוֵה","say":"oo-l'mik-vay","kind":"part"},
+    {"show":"יַמִּים","say":"yam-meem","kind":"part"},
+    {"show":"וַיִּקְרָא אֱלֹקִים לַיַּבָּשָׁה אֶרֶץ וּלְמִקְוֵה הַמַּיִם קָרָא יַמִּים וַיַּרְא אֱלֹקִים כִּי־טוֹב","say":"vai-yik-raw e-lo-keem lai-yab-baw-shaw e-retz oo-l'mik-vay ham-ma-yim kaw-raw yam-meem vai-yar e-lo-keem kee-tov","kind":"line","mean":"Bereishis 1:10"},
+    {"show":"יוֹם שְׁלִישִׁי","say":"yom sh'lee-shee","kind":"part"},
+    {"show":"וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שְׁלִישִׁי","say":"vai-hee-e-rev vai-hee-vo-ker yom sh'lee-shee","kind":"line","mean":"Bereishis 1:13"}
+  ],
+  check: [
+    {"show":"וַיֹּאמֶר אֱלֹקִים יִקָּווּ הַמַּיִם מִתַּחַת הַשָּׁמַיִם אֶל־מָקוֹם אֶחָד וְתֵרָאֶה הַיַּבָּשָׁה וַיְהִי־כֵן","say":"vai-yo-mer e-lo-keem yik-kaw-voo ham-ma-yim mit-ta-chas hash-shaw-ma-yim el-maw-kom e-chawd v'say-raw-eh hai-yab-baw-shaw vai-hee-chayn","kind":"line","mean":"Bereishis 1:9"},
+    {"show":"וַיִּקְרָא אֱלֹקִים לַיַּבָּשָׁה אֶרֶץ וּלְמִקְוֵה הַמַּיִם קָרָא יַמִּים וַיַּרְא אֱלֹקִים כִּי־טוֹב","say":"vai-yik-raw e-lo-keem lai-yab-baw-shaw e-retz oo-l'mik-vay ham-ma-yim kaw-raw yam-meem vai-yar e-lo-keem kee-tov","kind":"line","mean":"Bereishis 1:10"},
+    {"show":"וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שְׁלִישִׁי","say":"vai-hee-e-rev vai-hee-vo-ker yom sh'lee-shee","kind":"line","mean":"Bereishis 1:13"},
+    {"show":"יִקָּווּ","say":"yik-kaw-voo","kind":"part"},
+    {"show":"וְתֵרָאֶה","say":"v'say-raw-eh","kind":"part"},
+    {"show":"וּלְמִקְוֵה","say":"oo-l'mik-vay","kind":"part"}
+  ],
+  check2: [
+    {"show":"וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שְׁלִישִׁי","say":"vai-hee-e-rev vai-hee-vo-ker yom sh'lee-shee","kind":"line","mean":"Bereishis 1:13"},
+    {"show":"וַיֹּאמֶר אֱלֹקִים יִקָּווּ הַמַּיִם מִתַּחַת הַשָּׁמַיִם אֶל־מָקוֹם אֶחָד וְתֵרָאֶה הַיַּבָּשָׁה וַיְהִי־כֵן","say":"vai-yo-mer e-lo-keem yik-kaw-voo ham-ma-yim mit-ta-chas hash-shaw-ma-yim el-maw-kom e-chawd v'say-raw-eh hai-yab-baw-shaw vai-hee-chayn","kind":"line","mean":"Bereishis 1:9"},
+    {"show":"וַיִּקְרָא אֱלֹקִים לַיַּבָּשָׁה אֶרֶץ וּלְמִקְוֵה הַמַּיִם קָרָא יַמִּים וַיַּרְא אֱלֹקִים כִּי־טוֹב","say":"vai-yik-raw e-lo-keem lai-yab-baw-shaw e-retz oo-l'mik-vay ham-ma-yim kaw-raw yam-meem vai-yar e-lo-keem kee-tov","kind":"line","mean":"Bereishis 1:10"},
+    {"show":"הַיַּבָּשָׁה","say":"hai-yab-baw-shaw","kind":"part"},
+    {"show":"יַמִּים","say":"yam-meem","kind":"part"},
+    {"show":"יוֹם שְׁלִישִׁי","say":"yom sh'lee-shee","kind":"part"}
+  ],
+ },
+ "check:chumash": {
+  wedo: [
+
+  ],
+  youdo: [
+    {"show":"בְּרֵאשִׁית בָּרָא אֱלֹקִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ","say":"b'ray-shees baw-raw e-lo-keem ays hash-shaw-ma-yim v'ays haw-aw-retz","kind":"line","mean":"Bereishis 1:1"},
+    {"show":"וַיֹּאמֶר אֱלֹקִים יְהִי אוֹר וַיְהִי־אוֹר","say":"vai-yo-mer e-lo-keem y'hee or vai-hee-or","kind":"line","mean":"Bereishis 1:3"},
+    {"show":"וַיֹּאמֶר אֱלֹקִים יְהִי רָקִיעַ בְּתוֹךְ הַמָּיִם וִיהִי מַבְדִּיל בֵּין מַיִם לָמָיִם","say":"vai-yo-mer e-lo-keem y'hee raw-kee-a b'soch ham-maw-yim vee-hee mav-deel bayn ma-yim law-maw-yim","kind":"line","mean":"Bereishis 1:6"},
+    {"show":"וַיֹּאמֶר אֱלֹקִים יִקָּווּ הַמַּיִם מִתַּחַת הַשָּׁמַיִם אֶל־מָקוֹם אֶחָד וְתֵרָאֶה הַיַּבָּשָׁה וַיְהִי־כֵן","say":"vai-yo-mer e-lo-keem yik-kaw-voo ham-ma-yim mit-ta-chas hash-shaw-ma-yim el-maw-kom e-chawd v'say-raw-eh hai-yab-baw-shaw vai-hee-chayn","kind":"line","mean":"Bereishis 1:9"},
+    {"show":"וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹקִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם","say":"v'haw-aw-retz haw-y'saw so-hoo vaw-vo-hoo v'cho-shech al-p'nay s'hom v'roo-ach e-lo-keem m'ra-che-fes al-p'nay ham-maw-yim","kind":"line","mean":"Bereishis 1:2"},
+    {"show":"וַיִּקְרָא אֱלֹקִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד","say":"vai-yik-raw e-lo-keem law-or yom v'la-cho-shech kaw-raw law-y'law vai-hee-e-rev vai-hee-vo-ker yom e-chawd","kind":"line","mean":"Bereishis 1:5"},
+    {"show":"וַיִּקְרָא אֱלֹקִים לָרָקִיעַ שָׁמָיִם וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שֵׁנִי","say":"vai-yik-raw e-lo-keem law-raw-kee-a shaw-maw-yim vai-hee-e-rev vai-hee-vo-ker yom shay-nee","kind":"line","mean":"Bereishis 1:8"},
+    {"show":"וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שְׁלִישִׁי","say":"vai-hee-e-rev vai-hee-vo-ker yom sh'lee-shee","kind":"line","mean":"Bereishis 1:13"}
+  ],
+  check: [
+    {"show":"בְּרֵאשִׁית בָּרָא אֱלֹקִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ","say":"b'ray-shees baw-raw e-lo-keem ays hash-shaw-ma-yim v'ays haw-aw-retz","kind":"line","mean":"Bereishis 1:1"},
+    {"show":"וַיַּרְא אֱלֹקִים אֶת־הָאוֹר כִּי־טוֹב וַיַּבְדֵּל אֱלֹקִים בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ","say":"vai-yar e-lo-keem es-haw-or kee-tov vai-yav-dayl e-lo-keem bayn haw-or oo-vayn ha-cho-shech","kind":"line","mean":"Bereishis 1:4"},
+    {"show":"וַיַּעַשׂ אֱלֹקִים אֶת־הָרָקִיעַ וַיַּבְדֵּל בֵּין הַמַּיִם אֲשֶׁר מִתַּחַת לָרָקִיעַ וּבֵין הַמַּיִם אֲשֶׁר מֵעַל לָרָקִיעַ וַיְהִי־כֵן","say":"vai-ya-as e-lo-keem es-haw-raw-kee-a vai-yav-dayl bayn ham-ma-yim a-sher mit-ta-chas law-raw-kee-a oo-vayn ham-ma-yim a-sher may-al law-raw-kee-a vai-hee-chayn","kind":"line","mean":"Bereishis 1:7"},
+    {"show":"וַיִּקְרָא אֱלֹקִים לַיַּבָּשָׁה אֶרֶץ וּלְמִקְוֵה הַמַּיִם קָרָא יַמִּים וַיַּרְא אֱלֹקִים כִּי־טוֹב","say":"vai-yik-raw e-lo-keem lai-yab-baw-shaw e-retz oo-l'mik-vay ham-ma-yim kaw-raw yam-meem vai-yar e-lo-keem kee-tov","kind":"line","mean":"Bereishis 1:10"}
+  ],
+  check2: [
+    {"show":"וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹקִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם","say":"v'haw-aw-retz haw-y'saw so-hoo vaw-vo-hoo v'cho-shech al-p'nay s'hom v'roo-ach e-lo-keem m'ra-che-fes al-p'nay ham-maw-yim","kind":"line","mean":"Bereishis 1:2"},
+    {"show":"וַיִּקְרָא אֱלֹקִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד","say":"vai-yik-raw e-lo-keem law-or yom v'la-cho-shech kaw-raw law-y'law vai-hee-e-rev vai-hee-vo-ker yom e-chawd","kind":"line","mean":"Bereishis 1:5"},
+    {"show":"וַיִּקְרָא אֱלֹקִים לָרָקִיעַ שָׁמָיִם וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שֵׁנִי","say":"vai-yik-raw e-lo-keem law-raw-kee-a shaw-maw-yim vai-hee-e-rev vai-hee-vo-ker yom shay-nee","kind":"line","mean":"Bereishis 1:8"},
+    {"show":"וַיֹּאמֶר אֱלֹקִים יִקָּווּ הַמַּיִם מִתַּחַת הַשָּׁמַיִם אֶל־מָקוֹם אֶחָד וְתֵרָאֶה הַיַּבָּשָׁה וַיְהִי־כֵן","say":"vai-yo-mer e-lo-keem yik-kaw-voo ham-ma-yim mit-ta-chas hash-shaw-ma-yim el-maw-kom e-chawd v'say-raw-eh hai-yab-baw-shaw vai-hee-chayn","kind":"line","mean":"Bereishis 1:9"}
   ],
  },
 };
@@ -2396,7 +2590,7 @@ const BANK = {
   {"show":"אִגִ","say":"ee-gee","kind":"made"},
   {"show":"גִּב","say":"giv","kind":"made"},
   {"show":"גִּז","say":"giz","kind":"made"},
-  {"show":"גִּח","say":"gich","kind":"made"}
+  {"show":"גִּל","say":"gil","kind":"made"}
  ],
  "B:דִ": [
   {"show":"אִדִ","say":"ee-dee","kind":"made"},
@@ -2526,7 +2720,7 @@ const BANK = {
   {"show":"אִבֶג","say":"ee-veg","kind":"made"},
   {"show":"אִבֶד","say":"ee-ved","kind":"made"},
   {"show":"אִבֶז","say":"ee-vez","kind":"made"},
-  {"show":"אִבֶח","say":"ee-vech","kind":"made"}
+  {"show":"אִבֶט","say":"ee-vet","kind":"made"}
  ],
  "B:דֶ": [
   {"show":"דֶּב","say":"dev","kind":"made"},
@@ -2581,7 +2775,7 @@ const BANK = {
  "B:נֶ": [
   {"show":"נֶב","say":"nev","kind":"made"},
   {"show":"נֶז","say":"nez","kind":"made"},
-  {"show":"נֶח","say":"nech","kind":"made"}
+  {"show":"נֶט","say":"net","kind":"made"}
  ],
  "B:סֶ": [
   {"show":"סֶב","say":"sev","kind":"made"},
@@ -2601,7 +2795,6 @@ const BANK = {
   {"show":"אִפֶב","say":"ee-fev","kind":"made"},
   {"show":"אִפֶד","say":"ee-fed","kind":"made"},
   {"show":"אִפֶז","say":"ee-fez","kind":"made"},
-  {"show":"אִפֶח","say":"ee-fech","kind":"made"},
   {"show":"אִפֶט","say":"ee-fet","kind":"made"}
  ],
  "B:צֶ": [
@@ -2636,7 +2829,7 @@ const BANK = {
   {"show":"אִתֶג","say":"ee-seg","kind":"made"},
   {"show":"אִתֶד","say":"ee-sed","kind":"made"},
   {"show":"אִתֶז","say":"ee-sez","kind":"made"},
-  {"show":"אִתֶח","say":"ee-sech","kind":"made"}
+  {"show":"אִתֶט","say":"ee-set","kind":"made"}
  ],
  "B:אֵ": [
   {"show":"אֵב","say":"ayv","kind":"made"},
@@ -2656,7 +2849,7 @@ const BANK = {
  "B:גֵ": [
   {"show":"גֵּב","say":"gayv","kind":"made"},
   {"show":"גֵּג","say":"gayg","kind":"made"},
-  {"show":"גֵּח","say":"gaych","kind":"made"}
+  {"show":"גֵּן","say":"gayn","kind":"made"}
  ],
  "B:דֵ": [
   {"show":"אִדֵ","say":"ee-day","kind":"made"},
@@ -2784,7 +2977,7 @@ const BANK = {
   {"show":"אִגֹ","say":"ee-go","kind":"made"},
   {"show":"גֹּב","say":"gov","kind":"made"},
   {"show":"גֹּז","say":"goz","kind":"made"},
-  {"show":"גֹּח","say":"goch","kind":"made"}
+  {"show":"גֹּל","say":"gol","kind":"made"}
  ],
  "B:דֹ": [
   {"show":"אִדֹ","say":"ee-do","kind":"made"},
@@ -2800,7 +2993,7 @@ const BANK = {
   {"show":"אִזֹ","say":"ee-zo","kind":"made"},
   {"show":"זֹג","say":"zog","kind":"made"},
   {"show":"זֹד","say":"zod","kind":"made"},
-  {"show":"זֹח","say":"zoch","kind":"made"}
+  {"show":"זֹל","say":"zol","kind":"made"}
  ],
  "B:חֹ": [
   {"show":"אִחֹ","say":"ee-cho","kind":"made"},
@@ -3032,7 +3225,7 @@ const BANK = {
   {"show":"אִתוֹב","say":"ee-sov","kind":"made"},
   {"show":"אִתוֹג","say":"ee-sog","kind":"made"},
   {"show":"אִתוֹז","say":"ee-soz","kind":"made"},
-  {"show":"אִתוֹח","say":"ee-soch","kind":"made"}
+  {"show":"אִתוֹט","say":"ee-sot","kind":"made"}
  ],
  "B:אֻ": [
   {"show":"אֻב","say":"oov","kind":"made"},
@@ -3043,7 +3236,7 @@ const BANK = {
  "B:בֻּ": [
   {"show":"בֻּב","say":"boov","kind":"made"},
   {"show":"בֻּד","say":"bood","kind":"made"},
-  {"show":"בֻּח","say":"booch","kind":"made"},
+  {"show":"בֻּל","say":"bool","kind":"made"},
   {"show":"בֻּט","say":"boot","kind":"made"}
  ],
  "B:בֻ": [
@@ -3051,7 +3244,7 @@ const BANK = {
   {"show":"אִבֻג","say":"ee-voog","kind":"made"},
   {"show":"אִבֻד","say":"ee-vood","kind":"made"},
   {"show":"אִבֻז","say":"ee-vooz","kind":"made"},
-  {"show":"אִבֻח","say":"ee-vooch","kind":"made"}
+  {"show":"אִבֻט","say":"ee-voot","kind":"made"}
  ],
  "B:גֻ": [
   {"show":"גֻּב","say":"goov","kind":"made"},
@@ -3102,7 +3295,7 @@ const BANK = {
   {"show":"אִכֻג","say":"ee-choog","kind":"made"},
   {"show":"אִכֻד","say":"ee-chood","kind":"made"},
   {"show":"אִכֻז","say":"ee-chooz","kind":"made"},
-  {"show":"אִכֻח","say":"ee-chooch","kind":"made"}
+  {"show":"אִכֻט","say":"ee-choot","kind":"made"}
  ],
  "B:לֻ": [
   {"show":"לֻב","say":"loov","kind":"made"},
@@ -3113,7 +3306,7 @@ const BANK = {
   {"show":"נֻב","say":"noov","kind":"made"},
   {"show":"נֻג","say":"noog","kind":"made"},
   {"show":"נֻז","say":"nooz","kind":"made"},
-  {"show":"נֻח","say":"nooch","kind":"made"}
+  {"show":"נֻט","say":"noot","kind":"made"}
  ],
  "B:סֻ": [
   {"show":"סֻב","say":"soov","kind":"made"},
@@ -3129,7 +3322,7 @@ const BANK = {
  ],
  "B:פֻּ": [
   {"show":"פֻּב","say":"poov","kind":"made"},
-  {"show":"פֻּח","say":"pooch","kind":"made"},
+  {"show":"פֻּר","say":"poor","kind":"made"},
   {"show":"פֻּל","say":"pool","kind":"made"},
   {"show":"פֻּם","say":"poom","kind":"made"}
  ],
@@ -3138,7 +3331,7 @@ const BANK = {
   {"show":"אִפֻג","say":"ee-foog","kind":"made"},
   {"show":"אִפֻד","say":"ee-food","kind":"made"},
   {"show":"אִפֻז","say":"ee-fooz","kind":"made"},
-  {"show":"אִפֻח","say":"ee-fooch","kind":"made"}
+  {"show":"אִפֻט","say":"ee-foot","kind":"made"}
  ],
  "B:צֻ": [
   {"show":"צֻב","say":"tzoov","kind":"made"},
@@ -3181,7 +3374,7 @@ const BANK = {
  "B:בּוּ": [
   {"show":"בּוּב","say":"boov","kind":"made"},
   {"show":"בּוּד","say":"bood","kind":"made"},
-  {"show":"בּוּח","say":"booch","kind":"made"},
+  {"show":"בּוּל","say":"bool","kind":"made"},
   {"show":"בּוּט","say":"boot","kind":"made"}
  ],
  "B:בוּ": [
@@ -3269,7 +3462,7 @@ const BANK = {
  ],
  "B:פּוּ": [
   {"show":"פּוּב","say":"poov","kind":"made"},
-  {"show":"פּוּח","say":"pooch","kind":"made"},
+  {"show":"פּוּם","say":"poom","kind":"made"},
   {"show":"פּוּל","say":"pool","kind":"made"}
  ],
  "B:פוּ": [
@@ -3315,6 +3508,10 @@ const BANK = {
   {"show":"אִתוּד","say":"ee-sood","kind":"made"}
  ]
 };
-const API = {ITEMS, BANK, LESSONS: ITEMS, of: id => ITEMS[id] || null};   // LESSONS: the name SPINE's system.js reads
+/* NOT ALONE (ITEMS 2026-12-17): beats the system must never show by themselves (system.js poolOf builds a lone beat for a B: skill).
+   A printed page never has an end letter alone with a nekudah or a lone וֹ; and a few lone beats sound rude in English (the RUDE list
+   in tools/item-check.js). They are still read inside words (the lists and the BANK). tests/check-items.js keeps this list whole. */
+const NOT_ALONE = ['ךָ','םָ','ןָ','ףָ','ץָ','ךַ','םַ','ןַ','ףַ','ץַ','וֹ','וּ','וֻ','פִּ','פֻּ','פּוּ','גֵּ'].map(w=>w.normalize('NFC'));
+const API = {ITEMS, BANK, CHUMASH, NOT_ALONE, LESSONS: ITEMS, of: id => ITEMS[id] || null};   // LESSONS: the name SPINE's system.js reads
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahItems = API;
 })(typeof self !== 'undefined' ? self : this);

@@ -14,13 +14,13 @@ const MARK2NEK = {'ָ':'kometz','ַ':'pasach','ֶ':'segol','ֵ':'tzeirei','ִ':'
 const SOF = {'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'};
 const RULES = {   // the reading rules, in a boy's words (what the General says), with an example
   closed:   {name:'A letter at the end', hint:'Last letter closes it', line:'A letter with no nekudah at the end closes the beat. מָשָׁל says "maw-shawl".', ex:'מָשָׁל'},
-  quiet:    {name:'Quiet letters at the end', hint:'Quiet at the end', line:'An Alef or Hei at the end with no nekudah is quiet. מָה says "maw".', ex:'מָה'},
-  yud:      {name:'The helper Yud', hint:'Yud just helps', line:'A Yud with no nekudah after Chirik or Tzeirei is quiet. It only helps: מִי says "mee".', ex:'מִי'},
+  quiet:    {name:'Quiet letters at the end', hint:'Quiet at the end', line:'An Alef or Hei at the end with no nekudah is quiet. מָה says "maw". A Hei with a dot inside (הּ) says "h": לָהּ says "lawh".', ex:'מָה'},
+  yud:      {name:'The helper Yud', hint:'Yud just helps', line:'A Yud with no nekudah after Chirik or Tzeirei is quiet. It only helps: מִי says "mee". Later, after Segol too: לְפָנֶיךָ says "l\'faw-ne-chaw".', ex:'מִי'},
   sheva:    {name:'Sheva at the start', hint:'A tiny quick sound', line:'A Sheva at the start is a tiny quick sound: שְׁמַע says "sh\'ma".', ex:'שְׁמַע'},
-  sheva2:   {name:'The quiet Sheva', hint:'Sheva stops the beat', line:'A Sheva in the middle, after a short sound, closes the beat: מִצְוָה says "mitz-vaw".', ex:'מִצְוָה'},
+  sheva2:   {name:'The quiet Sheva', hint:'Sheva stops the beat', line:'A Sheva in the middle, after a short sound, closes the beat: מִצְוָה says "mitz-vaw". Not before the same letter: הַלְלוּ says "ha-l\'loo".', ex:'מִצְוָה'},
   chataf:   {name:'Chataf', hint:'A quick short sound', line:'Two dots next to a nekudah: say that nekudah, very quick. אֲנִי says "a-nee".', ex:'אֲנִי'},
-  endpasach:{name:'Pasach at the end', hint:'Ah before the end', line:'A Pasach under the last Ches or Ayin is said first: רוּחַ says "roo-ach".', ex:'רוּחַ'},
-  dagesh:   {name:'The dot that works twice', hint:'The dot works twice', line:'A dot right after a nekudah closes one beat and starts the next: אִמָּא says "im-maw".', ex:'אִמָּא'},
+  endpasach:{name:'Pasach at the end', hint:'Ah before the end', line:'A Pasach under the last Ches or Ayin, after an ee, ay, o or oo sound, is said first: רוּחַ says "roo-ach".', ex:'רוּחַ'},
+  dagesh:   {name:'The dot that works twice', hint:'The dot works twice', line:'A dot right after a nekudah closes one beat and starts the next: אִמָּא says "im-maw". After a Sheva it does not: מִדְבָּר says "mid-bawr". A dot in a Vav with no nekudah is a Shuruk (וּ); צִוָּה says "tziv-vaw".', ex:'אִמָּא'},
   katan:    {name:'Kometz Katan', hint:'Short Kometz says o', line:'In some words the Kometz is short and says "o": כָּל says "kol".', ex:'כָּל'}
 };
 const KATAN = new Set(['כָּל','חָכְמָה']);
@@ -64,7 +64,7 @@ const can = (word, K) => { for(const t of need(word)) if(!K.has(t)) return false
 const LANDS = [   // HoS 2026-12-17: "Why doesn't it start with Aleph Beis the first level ... and grow": the Alef-Beis in order, each letter read with Kometz the day he meets it
   {id:'fortress',name:'The Letter Fortress',   pic:'kk-fortress', line:'Alef, Beis and on! Every letter reads with Kometz.'},
   {id:'fortress2',name:'The Fortress Bridge',  pic:'kk-bridge',   line:'Yud to Samech: the middle of the Alef-Beis.'},
-  {id:'letters3', name:'The Golden Gate',      pic:'kk-gate',     line:'Ayin to Sov: the end of the Alef-Beis!'},
+  {id:'letters3', name:'The Golden Gate',      pic:'kk-gate',     line:'Ayin to Suf: the end of the Alef-Beis!'},
   {id:'tower',   name:'The Nekudos Tower',     pic:'kk-tower',    line:'Every floor of the tower is a new nekudah.'},
   {id:'tower2',  name:'The Tower Garden',      pic:'kk-tower',    line:'Segol and Tzeirei: eh and ay.'},
   {id:'tower3',  name:'The Tower Top',         pic:'kk-tower',    line:'Cholam and the two Oo sounds.'},
@@ -82,74 +82,74 @@ const EARS = [
 const L = (u, n, hook, t) => ({u, n:[].concat(n), hook, t});
 const SEQ = [
   // 0 The Letter Fortress: Kometz, and the Alef-Beis from Alef to Tes. He reads from today.
-  L(0, ['kometz','א','בּ'], 'Meet Alef, Beis and Kometz. Today you start reading!', 'Meet Alef, Beis and Kometz'),
+  L(0, ['kometz','א','בּ'], 'Alef, Beis, Kometz. Let\'s read!', 'Meet Alef, Beis and Kometz'),
   L(0, 'ב',   'Veis is Beis without the dot: v!'),
   L(0, 'ג',   'Gimmel walks with one foot out. g!'),
-  L(0, 'closed', 'A letter at the end closes the door of the beat.'),
+  L(0, 'closed', 'The last letter closes it!'),
   L(0, 'ד',   'Daled has a corner on top. d!'),
   L(0, 'ה',   'Hei has a little window open. h!'),
-  L(0, 'ו',   'Vov is a straight line with a little head. v!'),
-  L(0, 'ז',   'Zayin wears a hat. Vov does not. z!'),
+  L(0, 'ו',   'Vov: a line with a head. v!'),
+  L(0, 'ז',   'Zayin wears a hat. z!'),
   L(0, 'ח',   'Ches has no window on top. ch!'),
-  L(0, 'ט',   'Tes opens at the top, like a basket. t!'),
-  {u:0, check:true, t:'The Fortress gate', hook:'Read me the Fortress words, and its gate opens!'},
+  L(0, 'ט',   'Tes is a basket. t!'),
+  {u:0, check:true, t:'The Fortress gate', hook:'Read these. The gate opens!'},
   // 1 The Fortress Bridge: Yud to Samech
-  L(1, 'י',   'Yud is the smallest letter. It floats up high. y!'),
-  L(1, 'כּ',  'Kaf is round. Beis has a corner. Kaf says k!'),
+  L(1, 'י',   'Yud: tiny, up high. y!'),
+  L(1, 'כּ',  'Kaf is round. k!'),
   L(1, 'כ',   'Chaf is Kaf without the dot: ch!'),
   L(1, 'ך',   'Chaf at the end goes down low.'),
-  L(1, 'ל',   'Lamed is the tallest letter. It stands up high!'),
-  L(1, 'מ',   'Mem has a little opening at the bottom. m!'),
-  L(1, 'ם',   'Mem has a special shape at the end of a word.'),
-  L(1, 'נ',   'Nun bends like a little boy bowing. n!'),
-  L(1, 'ן',   'Nun at the end stands up straight and tall.'),
+  L(1, 'ל',   'Lamed: the tallest letter. l!'),
+  L(1, 'מ',   'Mem opens at the bottom. m!'),
+  L(1, 'ם',   'Mem at the end: a box. m!'),
+  L(1, 'נ',   'Nun bows like a boy. n!'),
+  L(1, 'ן',   'Nun at the end: tall. n!'),
   L(1, 'ס',   'Samech is round all around. s!'),
-  {u:1, check:true, t:'The Bridge gate', hook:'Cross the bridge: read me all of these!'},
-  // 2 The Golden Gate: Ayin to Sov
-  L(2, 'ע',   'Ayin makes no sound. Only its nekudah talks.'),
-  L(2, 'פּ',  'Pei has a mouth with a dot in it: p!'),
+  {u:1, check:true, t:'The Bridge gate', hook:'Read them all. Cross the bridge!'},
+  // 2 The Golden Gate: Ayin to Suf
+  L(2, 'ע',   'Ayin is quiet. Its nekudah talks.'),
+  L(2, 'פּ',  'Pei has a dot inside. p!'),
   L(2, 'פ',   'Fei is Pei without the dot: f!'),
   L(2, 'ף',   'Fei at the end goes down low.'),
-  L(2, 'צ',   'Tzadik has a straight back and arms up. tz!'),
+  L(2, 'צ',   'Tzadik: straight back, arms up!'),
   L(2, 'ץ',   'Tzadik at the end goes down straight.'),
-  L(2, 'ק',   'Kuf has a leg that goes down low. k!'),
-  L(2, 'ר',   'Reish is round. Daled has a corner. r!'),
-  L(2, 'שׁ',  'Shin has three heads and a dot on the right: sh!'),
-  L(2, 'שׂ',  'Sin has its dot on the left side: s!'),
-  L(2, 'תּ',  'Tov has two legs and a dot inside. t!'),
-  L(2, 'ת',   'Sov is Tov without the dot: s!'),
-  {u:2, check:true, t:'The Golden Gate', hook:'The whole Alef-Beis! Read it, and the gate opens!'},
+  L(2, 'ק',   'Kuf\'s leg goes down low. k!'),
+  L(2, 'ר',   'Reish is round. r!'),
+  L(2, 'שׁ',  'Shin: dot on the right. sh!'),
+  L(2, 'שׂ',  'Sin: dot on the left. s!'),
+  L(2, 'תּ',  'Tuf: two legs, a dot. t!'),
+  L(2, 'ת',   'Suf is Tuf without the dot: s!'),
+  {u:2, check:true, t:'The Golden Gate', hook:'Read it all. The gate opens!'},
   // 3 The Nekudos Tower: Pasach, Chirik and the helper Yud
-  L(3, 'pasach', 'Pasach is a flat line: ah. Kometz has a little T: aw.'),
-  L(3, 'quiet','Some letters at the end keep quiet. Shhh!'),
-  L(3, 'chirik', 'Chirik is one little dot under the letter: ee!'),
-  L(3, 'yud',  'After Chirik, a Yud just helps. It makes no sound.'),
-  {u:3, check:true, t:'The Tower door', hook:'Read these, and the Tower door opens!'},
+  L(3, 'pasach', 'Pasach: a flat line. ah!'),
+  L(3, 'quiet','Quiet letters at the end. Shhh!'),
+  L(3, 'chirik', 'Chirik: one little dot. ee!'),
+  L(3, 'yud',  'A Yud that just helps!'),
+  {u:3, check:true, t:'The Tower door', hook:'Read these. The Tower opens!'},
   // 4 The Tower Garden: Segol and Tzeirei
   L(4, 'segol',  'Segol is three eggs: eh!'),
-  L(4, 'tzeirei','Tzeirei is two eggs side by side: ay!'),
-  {u:4, check:true, t:'The Tower Garden gate', hook:'Show me eh and ay, and the garden opens!'},
+  L(4, 'tzeirei','Tzeirei: two eggs. ay!'),
+  {u:4, check:true, t:'The Tower Garden gate', hook:'Show me eh and ay!'},
   // 5 The Tower Top: Cholam, and the Oo sounds
-  L(5, 'cholam',   'Cholam is a dot up high, on the left: o!'),
-  L(5, 'cholamvav','A Vov with a dot on its head also says o!'),
-  L(5, 'kubutz',   'Kubutz is three dots going down a slide: oo!'),
-  L(5, 'shuruk',   'A Vov with a dot in its middle says oo!'),
-  {u:5, check:true, t:'The Tower top', hook:'Read me these from the top of the tower!'},
+  L(5, 'cholam',   'Cholam: a dot up high. o!'),
+  L(5, 'cholamvav','A Vov with a dot on top: o!'),
+  L(5, 'kubutz',   'Kubutz slides down. oo!'),
+  L(5, 'shuruk',   'A dot in the Vov: oo!'),
+  {u:5, check:true, t:'The Tower top', hook:'Read from the tower top!'},
   // 6 The Bridge of Beats: Sheva
-  L(6, 'sheva',  'Sheva at the start is a tiny, quick sound.'),
-  L(6, 'sheva2', 'Sheva in the middle closes the beat.'),
-  L(6, 'kaf-sheva','Chaf at the end often has a Sheva inside: ch!'),
-  {u:6, check:true, t:'Across the bridge', hook:'Long words now! Cross the whole bridge!'},
+  L(6, 'sheva',  'Sheva: a tiny, quick sound.'),
+  L(6, 'sheva2', 'Sheva stops the beat!'),
+  L(6, 'kaf-sheva','Chaf at the end: ch!'),
+  {u:6, check:true, t:'Across the bridge', hook:'Long words! Cross the bridge!'},
   // 7 The Hall of Secrets: the rules
-  L(7, 'chataf',    'A Chataf is a quick nekudah with two dots.'),
+  L(7, 'chataf',    'Chataf: a quick nekudah!'),
   L(7, 'endpasach', 'Pasach at the end comes first: roo-ach!'),
-  L(7, 'dagesh',    'Sometimes a dot makes a letter work twice.'),
+  L(7, 'dagesh',    'A dot that works twice!'),
   L(7, 'katan',     'A secret: sometimes Kometz says o.'),
   {u:7, check:true, t:'The Hall of Secrets', hook:'You know every secret. Prove it!'},
   // 8 The Siddur Palace: real tefillah, smooth
-  {u:8, phrase:0, t:'Modeh Ani',     hook:'The first words a Yid says every morning.'},
+  {u:8, phrase:0, t:'Modeh Ani',     hook:'The first words every morning.'},
   {u:8, phrase:1, t:'Modeh Ani, part 2', hook:'Now the end of Modeh Ani.'},
-  {u:8, phrase:2, t:'Mah Tovu',      hook:'What we say when we walk into shul.'},
+  {u:8, phrase:2, t:'Mah Tovu',      hook:'What we say walking into shul.'},
   {u:8, phrase:3, t:'Torah Tziva',   hook:'The first pasuk a child learns.'},
   {u:8, check:true, t:'The Siddur Palace', hook:'Read like a real Yid in shul!'}
 ].map((s,i)=>Object.assign({i, id:keyOf(s)}, s, s.n?{t:s.t||titleOf(s.n)}:{}));
@@ -186,7 +186,7 @@ const wordPic = w => w && WPIC[w.mean] ? 'kk-word-'+WPIC[w.mean] : null;
 /* the siddur: lines read smooth, in one breath (no holy names on these lines) */
 const PHRASES = [
  {show:'מוֹדֶה אֲנִי לְפָנֶיךָ', say:'mo-deh a-nee l\'faw-ne-chaw', mean:'I thank You', parts:['מוֹדֶה אֲנִי','לְפָנֶיךָ']},
- {show:'מֶלֶךְ חַי וְקַיָּם', say:'me-lech chai v\'kay-yawm', mean:'King who lives forever', parts:['מֶלֶךְ חַי','וְקַיָּם']},
+ {show:'מֶלֶךְ חַי וְקַיָּם', say:'me-lech chai v\'kai-yawm', mean:'King who lives forever', parts:['מֶלֶךְ חַי','וְקַיָּם']},
  {show:'מַה טֹּבוּ אֹהָלֶיךָ יַעֲקֹב', say:'mah to-voo o-haw-le-chaw ya-a-kov', mean:'How good are your tents, Yaakov', parts:['מַה טֹּבוּ','אֹהָלֶיךָ','יַעֲקֹב']},
  {show:'תּוֹרָה צִוָּה לָנוּ מֹשֶׁה', say:'to-raw tziv-vaw law-noo mo-sheh', mean:'Moshe commanded us the Torah', parts:['תּוֹרָה צִוָּה','לָנוּ מֹשֶׁה']}
 ];
@@ -244,7 +244,7 @@ function skillsOf(show, kind, answer){ const out = new Set(), w0 = nfc(show||'')
 const TEACH = {};   // skill id -> the lesson that teaches it
 const teachOf = id => { if(TEACH[id]!=null) return TEACH[id]; if(id.startsWith('B:')){ let m=0; need(id.slice(2)).forEach(t=>{ const x=TEACH[sid(t)]; if(x!=null && x>m) m=x; }); return TEACH[id]=m; } return -1; };
 function buildMap(){ SEQ.forEach((s,i)=>{ s.teaches = (s.n||[]).map(sid).filter(Boolean).concat(s.phrase!=null?['PH:'+s.phrase]:[]); s.teaches.forEach(id=>{ if(TEACH[id]==null) TEACH[id]=i; }); s.beats = []; });
-  LETTERS.forEach(c=>VOWELS.concat(['cholamvav']).forEach(v=>{ if('ךםןףץ'.includes(c) && v!=='kometz' && v!=='pasach') return; const b = beatOf(c, v), id='B:'+nfc(b.show), i=teachOf(id); if(SEQ[i] && !SEQ[i].beats.includes(id)) SEQ[i].beats.push(id); })); }
+  LETTERS.forEach(c=>VOWELS.concat(['cholamvav']).forEach(v=>{ if('ךםןףץ'.includes(c) && !(c==='ך' && v==='kometz')) return; if(c==='ו' && ['cholam','kubutz','shuruk','cholamvav'].includes(v)) return;   /* PROMPT 5c (ITEMS for SPINE): no beat a printed page never has: an end letter with a nekudah (only ךָ, as in לְפָנֶיךָ), a Vav with Cholam/Kubutz as a letter, ווֹ ווּ */ const b = beatOf(c, v), id='B:'+nfc(b.show), i=teachOf(id); if(SEQ[i] && !SEQ[i].beats.includes(id)) SEQ[i].beats.push(id); })); }
 const skillName = id => { const [k,x] = [id.slice(0,id.indexOf(':')), id.slice(id.indexOf(':')+1)];
   return k==='L' ? NAME[x]||x : k==='N' ? (x==='cholamvav'?'Vov with a dot on top':NEK[x]?NEK[x][1]:x) : k==='RU' ? (RULES[x]?RULES[x].name:x==='kaf-sheva'?'Chaf at the end with a Sheva':x) : k==='PH' ? (PHRASES[+x]?PHRASES[+x].show:'') : k==='B' ? (()=>{ const cs=clusters(x), l=lid(cs[0]), vv=cs[1] ? (cs[1].m.includes('\u05BC')?'shuruk':'cholamvav') : vowelOf(cs[0].m); return (NAME[l]||l)+' with '+(vv==='cholamvav'?'Cholam':NEK[vv]?NEK[vv][1]:vv); })() : x; };
 /* the step of the old checkup ladder (brain.js) a skill belongs to: brain.js steps are a view of this one map */

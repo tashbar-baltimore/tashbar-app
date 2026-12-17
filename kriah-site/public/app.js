@@ -4,6 +4,7 @@
 "use strict";
 const {Brain, STEPS, STEP, HOLES, N, twinsOf, ntwinsOf, key} = window.KriahBrain;
 const LINEY = ['phrase','line','pasuk'];   // read as a whole line: shown in the line size, marked by mistakes
+const escH = t => esc(t).replace(/\u05BE/g, '\u05BE\u2060');   // words joined by a Makaf never break onto two lines
 const Store = window.KriahStore, Voice = window.KriahVoice, Game = window.KriahGame, Stage = window.KriahStage;
 const today = () => { const d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5); };
 let who = '', BID = null, K = null, saveT = null, BOY = null;
@@ -133,7 +134,8 @@ async function startCourse(ear){
   const record = (it, ok, ms, code) => { const id = byShow[norm(it.show)]; if(id) K.record(id, ok, ok?null:(code||'WRONG'), Math.round(ms), today(), 'course'); };
   const twins = it => { const i = K.ITEM[byShow[norm(it.show)]] || (() => { const ids = [...KriahCourse.skillsOf(it.show, it.kind, it.answer)];   // the look-alikes he might have said, in the checkup's words
       return {parts: ids.filter(x=>x.startsWith('L:')).map(x=>x.slice(2)), neks: ids.filter(x=>x.startsWith('N:')).map(x=>x.slice(2)).filter(k=>N[k])}; })();   // an item not in the checkup's bank: its letters and nekudos from the course's map
-    return i.parts.flatMap(p=>twinsOf(p).map(t=>({code:'TWIN:'+key(p,t.o), label:esc(t.o)}))).concat(i.neks.flatMap(k=>ntwinsOf(k).map(t=>({code:'NTWIN:'+key(k,t.o), label:esc(N[t.o].n)})))).slice(0,3); };   // the same item in the checkup's bank: the gap finder sees it
+    const lab = o => `<bdi dir="rtl" lang="he">${esc(o)}</bdi> <small>${esc(it.kind==='name'||it.kind==='pick' ? (KriahCourse.NAME[o]||'') : (KriahCourse.V[o]||''))}</small>`;   // the letter and what it says, so a grown-up who reads no Hebrew can tap it (LESSONS)
+    return i.parts.flatMap(p=>twinsOf(p).map(t=>({code:'TWIN:'+key(p,t.o), label:lab(t.o)}))).concat(i.neks.flatMap(k=>ntwinsOf(k).map(t=>({code:'NTWIN:'+key(k,t.o), label:esc(N[t.o].n)})))).slice(0,3); };   // the same item in the checkup's bank: the gap finder sees it
   window.KriahQuest.play({ear, S:K.S, day:today(), name:who||'', record, twins, save:n=>save(n), start:it=>Voice.start(it), clip:(it,m)=>keepClip(it,m), onDone:back, onStop:back});
 }
 function nextSection(){ // checkup: move on, skipping a section whose foundation was mostly wrong
@@ -173,7 +175,7 @@ function show(){
      L('BLEND','Sounded it out, could not put it together','He said each beat but not the whole word.'),
      L('STUCK','Stuck, or did not try','He could not start.')];
  app.innerHTML=`<section class="panel run"><div class="hud"><div class="bar"><i style="width:${pct}%"></i></div><div class="top"><span>${esc(sec)}</span><span>${RUN.n+1} of ${RUN.total}</span></div>${questLine()}</div>
-  <div class="kid">${isEar?`<p class="say">${esc(it.ear)}</p>`:`<div class="big ${isLine||it.step==='phrase'?'line':isWord?'word':''}">${esc(it.show)}</div>`}</div>
+  <div class="kid">${isEar?`<p class="say">${esc(it.ear)}</p>`:`<div class="big ${isLine||it.step==='phrase'?'line':isWord?'word':''}">${escH(it.show)}</div>`}</div>
   <div class="adult">${isEar?`<p class="should">He should say: <b>${esc(it.say)}</b></p>`
    :`<p class="should">${isMean?(it.step==='m4'?'Ask: what are the 3 root letters, and what is it about? He should say: ':'Ask: what does it mean? He should say: '):isLine?'Read the whole line: ':'He should say: '}<b>${esc(it.say)}</b></p>`}
   <div class="answers"><button class="ok" data-a="RIGHT">${isLine?'Smooth, no mistakes':'Right'}</button>${isEar?'':`<button class="slow" data-a="SLOW">Right, but slow<small>He had to stop and think.</small></button>`}${slips.filter(Boolean).map(([c,l,x])=>`<button class="no" data-a="${c}">${esc(l)}<small>${heb(x)}</small></button>`).join('')}</div>
@@ -222,7 +224,7 @@ function fixIt(it, code, done){
   else { const beats=String(it.say||'').split(/[-\s]+/).filter(Boolean), line=LINEY.includes(it.step), mean=!!STEP[it.step].mean;
     // a word: the memory picture of a letter or nekudah in it that is not solid yet (at most 2), above the word
     const weak = mean||line ? [] : [...new Set(it.parts)].filter(c=>peg(c)&&['NEW','LEARNING'].includes(K.status('L:'+c))).concat([...new Set(it.neks)].filter(k=>peg(k)&&K.ITEM['N:'+k]&&['NEW','LEARNING'].includes(K.status('N:'+k)))).slice(0,2).map(peg);
-    kid=(weak.length?`<div class="pegrow">${weak.map(p=>`<div class="pegcard mini"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`).join('')}</div>`:'')+`<div class="big ${line?'line':'word'} fixword">${esc(it.show)}</div>`;
+    kid=(weak.length?`<div class="pegrow">${weak.map(p=>`<div class="pegcard mini"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`).join('')}</div>`:'')+`<div class="big ${line?'line':'word'} fixword">${escH(it.show)}</div>`;
     steps = mean ? [`Tell him: "${esc(it.say)}."`, `Say it together once.`, `Ask again. He says it alone.`]
       : line ? [`Read it to him once, slowly, pointing under each word.`, `Read it together.`, `He reads it alone. Your finger stays under the words.`]
       : code==='GUESS' ? [`Cover the word. Uncover one beat at a time, right to left.`, `He says each beat as it appears: ${esc(beats.join(' … '))}.`, `Then the whole word, fast: "${esc(beats.join(''))}".`]
@@ -345,17 +347,22 @@ function mixedPage(){
     document.getElementById('pmore').onclick=mixedPage; }; }
 /* Which picture? Solo peg review: a letter he has met shows big; he taps its memory picture from three (look-alikes first).
    It strengthens the letter-picture-sound link; a computer can check it without listening, so it never counts as reading. */
-function pegRound(){
-  const met=K.BANK.filter(i=>i.step==='let'&&K.S.items[i.id]&&K.S.items[i.id].h.length&&pegFor(i));
+function pegRound(){   // letters and nekudos he has met; a nekudah is asked among nekudos, a letter among letters
+  const met=K.BANK.filter(i=>['let','nek'].includes(i.step)&&K.S.items[i.id]&&K.S.items[i.id].h.length&&pegFor(i));
   const seen=new Set(), uniq=met.filter(i=>{ const k=pegFor(i).name; if(seen.has(k)) return false; seen.add(k); return true; });
   const mix=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
-  return {pool:uniq, qs:mix(uniq.slice()).slice(0,8)}; }
+  const L=uniq.filter(i=>i.step==='let'), Nk=uniq.filter(i=>i.step==='nek'), ok=xs=>xs.length>=3?xs:[];
+  // the letters and nekudos he mixes up (from his practice) come first, so the round works on them
+  const mixL=new Set(), mixN=new Set(); Object.values(K.S.items||{}).forEach(s=>(s.h||[]).forEach(x=>{ const m=/^(N?)TWIN:(.+)$/.exec(x.code||''); if(m) m[2].split('|').forEach(k=>(m[1]?mixN:mixL).add(k)); }));
+  const isMix=i=>i.step==='nek'?mixN.has(i.neks[0]):mixL.has(i.parts[0]||i.show), first=xs=>mix(xs.filter(isMix)).concat(mix(xs.filter(i=>!isMix(i))));
+  const nq=ok(Nk).length?Math.min(3,Nk.length):0, pick=first(ok(L)).slice(0,8-nq).concat(first(ok(Nk)).slice(0,nq)), qs=first(pick);
+  return {pool:ok(L).concat(ok(Nk)), L, Nk, qs}; }
 function pegsPage(){
   const R=pegRound(); Stage.off();
   if(R.pool.length<3){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>Which picture? opens once ${name()} has met 3 letters. Do today's practice first.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
   let n=0, clean=0; Stage.on(); Stage.setCount(0);
-  const one=()=>{ const it=R.qs[n], P=pegFor(it), tw=twinsOf(it.parts[0]||it.show).map(t=>t.o);
-    const others=R.pool.filter(x=>pegFor(x).name!==P.name), near=others.filter(x=>tw.includes(x.parts[0]||x.show));
+  const one=()=>{ const it=R.qs[n], P=pegFor(it), nek=it.step==='nek', tw=(nek?ntwinsOf(it.neks[0]):twinsOf(it.parts[0]||it.show)).map(t=>t.o);
+    const others=(nek?R.Nk:R.L).filter(x=>pegFor(x).name!==P.name), near=others.filter(x=>tw.includes(nek?x.neks[0]:(x.parts[0]||x.show)));
     const pick=near.concat(others.filter(x=>!near.includes(x)).sort(()=>Math.random()-.5)).slice(0,2);
     const ch=[it].concat(pick).sort(()=>Math.random()-.5); let slip=false;
     app.innerHTML=`<section class="panel run pegq"><div class="hud"><div class="top"><span>Which picture?</span><span>${n+1} of ${R.qs.length}</span></div></div>
@@ -379,7 +386,7 @@ function race(){
  let i=0,right=0,left=60,t0=performance.now(),tick; const day=today(); Stage.on(); Stage.setCount(0);
  const draw=()=>{ const it=K.ITEM[ids[i%ids.length]];
   app.innerHTML=`<section class="panel run"><div class="hud"><div class="top"><span>One-minute race</span><span>${right} right</span></div><div class="timer">${left}</div></div>
-   <div class="kid"><div class="big ${LINEY.includes(it.step)?'line':['let','nek','beat'].includes(it.step)?'':'word'}">${esc(it.show)}</div></div>
+   <div class="kid"><div class="big ${LINEY.includes(it.step)?'line':['let','nek','beat'].includes(it.step)?'':'word'}">${escH(it.show)}</div></div>
    <div class="adult"><p class="should">He should say: <b>${esc(it.say)}</b></p><div class="answers"><button class="ok" id="r1">Right</button><button class="no" id="r0">Wrong</button></div></div></section>`;
   Stage.enter(app.querySelector('.kid .big'), false);
   t0=performance.now(); document.getElementById('r1').onclick=()=>go(true,it); document.getElementById('r0').onclick=()=>go(false,it); };

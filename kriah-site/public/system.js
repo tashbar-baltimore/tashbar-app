@@ -100,7 +100,7 @@ function poolOf(id, at){ const C = CO(), out = [], seen = new Set(), ok = it => 
   C.WORDS.forEach(add); C.PHRASES.forEach(add); C.MORE.forEach(add);
   const k = id.slice(0, id.indexOf(':')), x = id.slice(id.indexOf(':')+1);
   // a beat alone is read like the start of a word, so it follows the printed page: גּ דּ with their dot; a soft ב כ פ ת never starts one (only inside a word)
-  const c0 = C.clusters(x)[0]; if(k==='B' && !('בכפת'.includes(c0.b) && !c0.m.includes('\u05BC'))){ const b = /^[גד]/.test(x) ? x[0]+'\u05BC'+x.slice(1) : x; add({show:C.nfc(b), say:C.sayOf(b), kind:'beat'}); }
+  const c0 = C.clusters(x)[0]; if(k==='B' && !('בכפת'.includes(c0.b) && !c0.m.includes('\u05BC'))){ const b = /^[גד]/.test(x) && !c0.m.includes('\u05BC') ? x[0]+'\u05BC'+x.slice(1) : x; if(!(I && I.NOT_ALONE || []).includes(C.nfc(b))) add({show:C.nfc(b), say:C.sayOf(b), kind:'beat'}); }   // ITEMS: never a beat on the NOT_ALONE list by itself
   if(k==='L'){ add({show:x, say:C.NAME[x], kind:'name'}); }
   if(k==='N'){ ['מ','שׁ','ל','בּ','א'].forEach(c => { const b = x==='shuruk' ? c+'וּ' : x==='cholamvav' ? c+'וֹ' : C.NEK[x] ? c+C.NEK[x][0] : null; if(b) add({show:b, say:C.sayOf(b), kind:'beat'}); }); }
   return out; }

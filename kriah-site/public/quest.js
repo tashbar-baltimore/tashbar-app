@@ -18,7 +18,7 @@ let Q = null;   // the quest that is running
 async function play(o){
   const Co = C(), i = o.ear ? 'ear:'+o.ear : Co.next ? Co.next(o.S) : Co.at(o.S), L = Co.lesson(i, o.S, o.day); if(!o.ear && Co.begin) Co.begin(o.S, L.id);   // THE ONE SYSTEM: a repair lesson first when one is due   // a listening game from the Warm-up Garden never moves him on the road if(!L) return o.onStop();
   const land = L.land, open = L.kind!=='check';
-  const W = await GK().land({pic: land.pic + (open ? '-open' : '-closed'), label: L.t, line: L.again ? 'Again today, so it gets strong. You can do it!' : L.hook});
+  const W = await GK().land({pic: land.pic + (open ? '-open' : '-closed'), label: L.t, line: L.again ? 'Again today. You can do it!' : L.hook});
   Q = {o, L, W, i, steps: plan(L), k: 0, right: 0, score: 0, total: 0, firstTry: {}};
   const F = W.front;
   F.insertAdjacentHTML('beforeend', `
@@ -52,8 +52,12 @@ function stop(){ if(!Q) return; const o=Q.o; Q=null; try{ root.KriahVoice && roo
 /* one floating gold button (the one gold thing on the screen) */
 function go(F, label, fn, delay){ const old = F.querySelector('.qgo'); if(old) old.remove();
   const b = document.createElement('button'); b.className = 'qgo'; b.innerHTML = `<span>${esc(label)}</span>`; F.appendChild(b);
-  setTimeout(() => b.classList.add('in'), delay||200); Q.W.tap(b, () => { if(b.disabled) return; b.disabled = true; snd('tap'); b.classList.add('gone'); setTimeout(()=>b.remove(), 400); fn(); }); return b; }
+  setTimeout(() => { lift(F, b); b.classList.add('in'); }, delay||200); Q.W.tap(b, () => { if(b.disabled) return; b.disabled = true; snd('tap'); b.classList.add('gone'); setTimeout(()=>b.remove(), 400); fn(); }); return b; }
 const say = t => { if(t && Q) Q.W.G.say(t); };
+/* on a phone the grown-up's panel can be tall (fix it: the rule and 3 steps): the gold button and the General stand just above it, never on it */
+function lift(F, b){ const ad = F.querySelector('.qadult:not([hidden])'), g = F.querySelector('.kkguide'); if(innerWidth > 760) return;
+  const up = ad ? Math.ceil(innerHeight - ad.getBoundingClientRect().top + 12) : 0;
+  if(b) b.style.bottom = up > 128 ? up + 'px' : ''; if(g) g.style.bottom = up > 118 ? up + 'px' : ''; }
 function setPhase(ph){ if(!Q) return; Q.W.front.querySelectorAll('.qpath i').forEach(x => { x.classList.toggle('on', x.dataset.ph===ph); });
   const all=[...Q.W.front.querySelectorAll('.qpath i')], at=all.findIndex(x=>x.dataset.ph===ph); all.forEach((x,n)=>x.classList.toggle('done', n<at)); }
 
@@ -63,8 +67,8 @@ function next(){
   stage.querySelectorAll('.qcard:not(.out)').forEach(old => { old.classList.add('out'); setTimeout(()=>old.remove(), 500); });   // every card still showing (a quick tap can leave two)
   setPhase(s.ph);
   const first = Q.steps.findIndex(x=>x.ph===s.ph) === Q.k-1;
-  if(first) say({review:'First, a warm-up. Read me these!', meet:null, ido:'Watch me first. Listen.', wedo:'Now together with me!', youdo:'Now you! Read it to your grown-up.', words:'Real words! Look what you can read now.', check:'Show me you have it!'}[s.ph] || Q.L.hook);
-  ({read, meet, model, together, stretch, end})[s.type](s, stage, ad, F);
+  if(first) say({review:'First, a warm-up. Read me these!', meet:null, ido:'Watch me first. Listen.', wedo:'Now together with me!', youdo:'Now you read!', words:'Real words now!', check:'Show me you have it!'}[s.ph] || Q.L.hook);
+  ({read, meet, model, together, stretch, end})[s.type](s, stage, ad, F); lift(F, null);
 }
 
 /* ---- the card: it floats in from the sky ---- */
@@ -74,12 +78,12 @@ function card(stage, inner, cls){ const c = document.createElement('div'); c.cla
     d.insertAdjacentHTML('beforeend', '<i></i>'); snd('tap'); pad.classList.remove('hit'); void pad.offsetWidth; pad.classList.add('hit'); const r = pad.getBoundingClientRect(); Q.W.R.burst(r.left+r.width/2, r.top+r.height/2, 14, ['#ffd34d','#fff'], 160, .6); });
   return c; }
 const bigOf = it => { const w = it.show||''; const len = w.replace(/[^א-ת]/g,'').length; return it.ear ? 'ear' : len>9 ? 'line' : len>4 ? 'word' : ''; };
-function face(it){ if(it.ear) return it.kid==='👏' ? `<button class="qpad" aria-label="Clap">👏</button><div class="qdots" aria-hidden="true"></div>` : `<div class="qbig ear">${esc(it.kid||'👂')}</div>`;
-  return `<div class="qbig ${bigOf(it)}">${heb(it.show)}</div>${it.mean ? `<p class="qmean">${esc(it.mean)}</p>` : ''}`; }
+function face(it, later){   // later: the meaning shows only once he has read it (he reads the word, not guesses it from its meaning) if(it.ear) return it.kid==='👏' ? `<button class="qpad" aria-label="Clap">👏</button><div class="qdots" aria-hidden="true"></div>` : `<div class="qbig ear">${esc(it.kid||'👂')}</div>`;
+  return `<div class="qbig ${bigOf(it)}">${heb(it.show)}</div>${it.mean && !later ? `<p class="qmean">${esc(it.mean)}</p>` : ''}`; }
 
 /* read: he reads it, the grown-up taps */
 function read(s, stage, ad){
-  const it = s.it, c = card(stage, face(it), s.score ? 'check' : ''), id = 'c:' + (it.show || it.ear);
+  const it = s.it, c = card(stage, face(it, true), s.score ? 'check' : ''), id = 'c:' + (it.show || it.ear);
   const rec = {id, show:it.show, say:it.say, step:'course'}; if(!it.ear) Q.o.start(rec);
   const pn = it.real && C().wordPic ? C().wordPic(it) : null, pim = pn ? Object.assign(new Image(), {src:'art/'+pn+'.webp', alt:it.mean||''}) : null;   // his word's picture, shown once he has read it
   ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear)+'<br>' : ''}${it.kind==='pick' ? `Ask: <b>${esc(it.ask)}</b> He points to ${heb(it.answer)}.` : `He should say: <b>${esc(it.say)}</b>`}</p>
@@ -89,15 +93,16 @@ function read(s, stage, ad){
     if(!it.ear) Q.o.clip(rec, ok ? 'RIGHT' : 'WRONG'); const ms = performance.now()-t0, tw = !ok && !it.ear && Q.o.twins ? Q.o.twins(it) : []; if(!it.ear && Q.o.record && !tw.length) Q.o.record(it, ok, ms); const mo = {day:Q.o.day, hint:!!s.again, src:s.ph==='review'?'w':'l', kind:it.kind, answer:it.answer, say:it.say, ask:it.ask, mean:it.mean}; if(it.show && !it.ear && (ok || !tw.length)) C().mark(Q.o.S, it.show, ok, mo); Q.o.save();
     const fk = (s.score ? 'k:' : '') + id, firstTime = !Q.firstTry[fk]; Q.firstTry[fk] = 1;   // the check counts its own first tries
     if(s.score && firstTime){ Q.total++; if(ok) Q.score++; }
-    if(ok){ if(firstTime){ Q.right++; const ch = Q.W.front.querySelector('.qchest b'); ch.textContent = Q.right; ch.parentNode.classList.remove('pop'); void ch.offsetWidth; ch.parentNode.classList.add('pop'); }
+    if(ok){ if(it.mean && !it.ear) c.insertAdjacentHTML('beforeend', `<p class="qmean">${esc(it.mean)}</p>`);   // now he sees what it means
+      if(firstTime){ Q.right++; const ch = Q.W.front.querySelector('.qchest b'); ch.textContent = Q.right; ch.parentNode.classList.remove('pop'); void ch.offsetWidth; ch.parentNode.classList.add('pop'); }
       if(pim && pim.complete && pim.naturalWidth){ pim.className = 'qwpic'; c.insertBefore(pim, c.firstChild); c.classList.add('haspic'); snd('word'); say(`${it.mean}!`);
         setTimeout(() => { fly(c, true); snd('coin', Q.right); setTimeout(next, 750); }, 1500); }   // he read it: now he sees what it is
       else { fly(c, true); snd('coin', Q.right); say(cheer(Q.right, performance.now()-t0)); setTimeout(next, 750); } }
-    else if(tw.length){ fly(c, false);   // which look-alike did he say? (so the gap finder sees a mix-up, not only "not yet")
+    else if(tw.length){ fly(c, false); say('Look again.');   // which look-alike did he say? (so the gap finder sees a mix-up, not only "not yet")
       ad.innerHTML = `<p class="qwhat">What did he say?</p><div class="qbtns">${tw.map(o=>`<button class="qno" data-tw="${esc(o.code)}">${o.label}</button>`).join('')}<button class="qno" data-tw="">Something else</button></div>`;
       ad.querySelectorAll('[data-tw]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.tw) return; ad.dataset.tw = '1'; Q.o.record(it, false, ms, b.dataset.tw || null); C().mark(Q.o.S, it.show, false, Object.assign({}, mo, {code:b.dataset.tw || null})); Q.o.save(); delete ad.dataset.tw;
         fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); })); }
-    else { fly(c, false); fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); } }));
+    else { fly(c, false); say('Look again.'); fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); } }));
 }
 const cheer = (n, ms) => n%10===0 ? `${n} in a row of gold! Amazing!` : ms<2500 ? ['Yes!','Fast and right!','Strong!','Like a prince!','Beautiful!'][n%5] : ['Right!','Good!','You got it!','Yes, keep going!'][n%4];
 function fly(c, ok){ const R = Q.W.R, r = c.getBoundingClientRect(), x = r.left+r.width/2, y = r.top+r.height/2;
@@ -107,14 +112,16 @@ function fly(c, ok){ const R = Q.W.R, r = c.getBoundingClientRect(), x = r.left+
 
 /* fix it now (Orton-Gillingham): show it, say it together, he says it alone */
 function fix(it, stage, ad, done){
-  const parts = String(it.say||'').split(/[-\s]+/).filter(Boolean), peg = pegOf(it);
+  const parts = String(it.say||'').split(/[-\s]+/).filter(Boolean), wds = String(it.say||'').split(/\s+/).filter(Boolean),   // a row: separate words, each blended on its own (never glued into one)
+    peg = pegOf(it);
   const rus = it.show ? [...C().skillsOf(it.show, it.kind, it.answer)].filter(id=>id.startsWith('RU:') && C().RULES[id.slice(3)]).sort((a,b)=>C().teachOf(b)-C().teachOf(a)) : [], rule = rus.length ? C().RULES[rus[0].slice(3)] : null;   // the rule first (PRACTICE #1505, now in the course)
   setTimeout(() => { if(!Q) return; stage.querySelectorAll('.qcard').forEach(x=>x.remove());
-    const c = card(stage, `<div class="qbig ${bigOf(it)}">${heb(it.show||'')}</div>${rule ? `<p class="qmean">${esc(rule.hint)}</p>` : ''}${peg ? `<div class="qpeg small">${peg}</div>` : `<p class="qbeats">${parts.map(p=>`<span>${esc(p)}</span>`).join('')}</p>`}`, 'fixit');
+    const c = card(stage, `<div class="qbig ${bigOf(it)}">${heb(it.show||'')}</div>${rule ? `<p class="qmean">${esc(rule.hint)}</p>` : ''}${peg ? `<div class="qpeg small">${peg}</div>` : `<p class="qbeats">${wds.map(w=>'<b class="qw">'+w.split('-').map(p=>`<span>${esc(p)}</span>`).join('')+'</b>').join('<i class="qgap"></i>')}</p>`}`, 'fixit');
     say(it.ear ? 'Let\'s do it together. Then you alone!' : parts.length>1 ? 'Slow, beat by beat. Then fast!' : 'Look closely. Say it with me!');
     ad.innerHTML = `${rule ? `<p class="qwhat">The rule: ${esc(rule.line)}</p>` : ''}<ol class="qsteps">${(it.ear ? [`Do it together with him: ${esc(it.say)}.`, 'Now he does it alone.']
+      : wds.length>1 ? [`One word at a time: slide your finger under its beats (${esc(wds.join(', '))}), then say that word fast.`, `Together: ${esc(wds.map(w=>'"'+w.replace(/-/g,'')+'"').join(', '))}.`, 'He reads the row alone.']
       : parts.length>1 ? [`Slide your finger under each beat: ${esc(parts.join(' … '))}.`, `Together, fast: "${esc(parts.join(''))}".`, 'He reads it alone.']
-      : [`Say it together: "${esc(it.say)}".`, 'Cover the picture. He says it alone.']).map(x=>`<li>${x}</li>`).join('')}</ol>`;
+      : [`Say it together: "${esc(it.say)}".`, peg ? 'Cover the picture. He says it alone.' : 'He says it alone.']).map(x=>`<li>${x}</li>`).join('')}</ol>`;
     ad.hidden = false; delete ad.dataset.done;
     go(Q.W.front, 'Got it', () => { c.classList.add('out'); done(); }, 500); }, 600);
 }

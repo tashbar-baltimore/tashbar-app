@@ -663,3 +663,16 @@ body.inkk{overflow:hidden}
 .readbook h2 small{font-size:14px;font-weight:400}
 .readbook .sayline{font-size:15px;color:#5d4f33;margin:-2px 0 10px;line-height:1.4}
 .readbook .sayline i{color:#8a7a5a}
+/* Fix it now on a phone (SHIP 2026-12-17): the rule line made the steps long, so the gold button fell below the screen at 390x844; the word and the steps are smaller there */
+@media (max-width:520px){ .run.fix .kid .big{font-size:clamp(60px,15vw,96px);padding:4px 30px 0;border-radius:32px} .run.fix .fixsteps{font-size:15px;line-height:1.35} .run.fix .fixsteps li{margin:2px 0} }
+/* LESSONS seat (2026-12-17): on a phone, "What did he say?" sits on its own line and its buttons wrap; the fix-it steps stack under the rule
+   (they were squeezed into two columns, under the gold button). quest.js lifts the gold button and the General above the grown-up's panel. */
+@media (max-width:760px){
+ .qadult:has([data-tw]),.qadult:has(.qsteps){flex-wrap:wrap}
+ .qadult:has([data-tw]) .qwhat{flex-basis:100%;text-align:center}
+ .qadult:has(.qsteps){flex-direction:column;align-items:flex-start;gap:6px}
+ .qadult .qbtns:has([data-tw]){flex:1 1 100%}
+ .qadult [data-tw] small{opacity:.8;font-weight:700}
+}
+.qbeats .qgap{display:inline-block;width:18px}
+.qbeats .qw{white-space:nowrap;font-weight:inherit;display:inline-block}
