@@ -27,17 +27,17 @@ GRU({
     P('What can take the place of the bold?', S('<b>Abba</b> looks for the hat.'), ['It', 'He', 'They'], 1, 'One man: <b>he</b>.')
   ],
   teach: [
-    { label: 'I\'m', title: 'I am: <em>I\'m</em>.', text: '"I\'m in the bakery," said Shmuli.',
+    { label: 'I\'m', title: 'I am: <em>I\'m</em>.', text: 'I\'m in the bakery.',
       steps: [['Two words, <b>I</b> and <b>am</b>, join into one.', [0], 'hA'], ['The <b>a</b> goes out. The mark goes in: <b>I\'m</b>.', [0], 'hD']],
       end: 'I\'m means I am.' },
     { label: 'he\'s', title: 'He is: <em>he\'s</em>.', text: 'Abba is sad. He\'s looking for his hat.',
       steps: [['He is: <b>he\'s</b>.', [4], 'hA'], ['The <b>i</b> goes out. The mark goes in.', [4], 'hD']],
       end: 'He\'s means he is.' },
-    { label: 'we\'re', title: 'We are: <em>we\'re</em>.', text: '"We\'re in the bakery," said the boys.',
+    { label: 'we\'re', title: 'We are: <em>we\'re</em>.', text: 'We\'re in the bakery.',
       steps: [['We are: <b>we\'re</b>.', [0], 'hA'], ['The <b>a</b> goes out. The mark goes in.', [0], 'hD']],
       end: 'We\'re means we are.' },
     { label: 'we\'re or were', title: '<em>We\'re</em> is not were.', text: 'We\'re happy now. Last night we were sad.',
-      steps: [['<b>We\'re</b> means we are, now.', [0], 'hA'], ['<b>Were</b> has no mark. It is a word for before.', [7], 'hB']],
+      steps: [['<b>We\'re</b> means we are.', [0], 'hA'], ['<b>Were</b> has no mark. It is a word for before.', [7], 'hB']],
       end: 'No mark? Then it is were, not we\'re.' }
   ],
   we: [

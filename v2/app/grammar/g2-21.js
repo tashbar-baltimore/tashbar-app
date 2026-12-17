@@ -21,7 +21,7 @@ GRU({
     lines: ['<b>The snowman is not done.</b>', '<b>The snowman isn\'t done.</b>', 'Today: join two words with not.'] },
   hookb: P('Which word means is not?', '', ['wasn\'t', 'isn\'t', 'aren\'t'], 1, '<b>Isn\'t</b> is is + not.', { pay: 'Isn\'t is is not!' }),
   warm: [
-    F('Tap every one that is right.', ['the snowman is', 'the snowman are', 'the boys are', 'the boys is', 'Eli was', 'Eli were'], ['the snowman is', 'the boys are', 'Eli was'], 'One: is, was. More than one: are.'),
+    F('Tap every one that is right.', ['the snowman is', 'the snowman are', 'the boys are', 'the boys is', 'Eli was', 'Eli are'], ['the snowman is', 'the boys are', 'Eli was'], 'One: is, was. More than one: are.'),
     P('Which word fits?', 'Yesterday the boys ___ cold.', ['was', 'were', 'will'], 1, 'More than one, before: <b>were</b>.')
   ],
   teach: [
