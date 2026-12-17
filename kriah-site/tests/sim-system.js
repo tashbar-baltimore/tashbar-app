@@ -1,0 +1,112 @@
+/* THE ONE SYSTEM, its proof (PROOF seat, PROMPT B10). Made-up boys walk the whole course in Node, day by day, the way the
+   app plays it (C.next -> C.lesson -> C.mark each read -> C.finish), and this proves, with checks that do NOT use the
+   system's own skill map (they read each item letter by letter with tools/item-check.js and course.need()):
+   1. no item he sees uses a letter, nekudah or rule before its lesson (warm-ups: only what was taught before today);
+   2. every item is written as a printed page writes it, and every lesson's items come from ITEMS' fixed lists;
+   3. every new thing a lesson teaches is in its check (every skill taught is checked);
+   4. every gap made comes back within 3 days and is repaired (look-alike letters, nekudos, a rule), and he still finishes;
+   5. placement puts a boy at the first lesson he really cannot do yet, for every starting point on the road;
+   6. a boy placed at the Nekudos Tower walks to the end, his warm-ups only taught things;
+   7. two runs give exactly the same items, day by day.
+   node kriah-site/tests/sim-system.js      (also run by tests/run.js). Made-up boys only. */
+'use strict';
+const path = require('path'), P = f => path.join(__dirname, '../public', f);
+const C = require(P('course.js')), Y = require(P('system.js')), I = require(P('course-items.js')).ITEMS, T = require('../tools/item-check.js');
+const {SEQ, need, can, knownBefore, knownAfter} = C;
+let fails = 0; const seenFail = new Set();
+const ok = (c, m, key) => { if(c) return; const k = key || m; if(seenFail.has(k)) { fails++; return; } seenFail.add(k); fails++; if(seenFail.size <= 60) console.log('FAIL', m); };
+const words = s => String(s).split(/\s+/).filter(Boolean);
+
+/* ---------- reading an item letter by letter (independent of the system's skill ids) ---------- */
+function tokensOf(it){   // what a boy must know to read it: course letters/nekudos/rules, plus the doubling dot and the Kometz Katan
+  if(it.kind==='pick') return /says/.test(it.ask||'') ? need(it.answer) : new Set([it.answer]);   // only what he is asked for; the other is its look-alike
+  if(it.kind==='name') return new Set(words(it.show));
+  const t = new Set(); for(const w of words(it.show)){ need(w).forEach(x=>t.add(x)); if(T.DOUBLE(w)) t.add('dagesh'); if(T.KAT.has(T.clusters(w).length && w.normalize('NFC'))) t.add('katan'); } return t; }
+const taughtAt = (() => { const m = {}; SEQ.forEach(s => (s.n||[]).forEach(t => { if(m[t]==null) m[t] = s.i; })); return m; })();
+const firstLesson = it => Math.max(-1, ...[...tokensOf(it)].map(t => taughtAt[t]==null ? Infinity : taughtAt[t]));
+function printed(w){ const cs = T.clusters(w); if(!cs.length) return []; const f = cs[0], l = cs[cs.length-1], why = [];
+  if('בכפת'.includes(f.b) && !f.m.includes('\u05BC')) why.push('soft '+f.b+' starts a word');
+  if('גד'.includes(f.b) && !f.m.includes('\u05BC')) why.push(f.b+' with no dot starts a word');
+  if(cs.slice(0,-1).some(c=>'ךםןףץ'.includes(c.b))) why.push('an end letter in the middle');
+  if(cs.length>1 && 'כמנפצ'.includes(l.b) && !/[\u05B0-\u05BB]/.test(l.m)) why.push('no end letter at the end');
+  return why; }
+const LISTED = id => { const L = I[id]; return L ? new Set(['ido','wedo','youdo','check','check2'].flatMap(k => (L[k]||[]).map(x => x.show.normalize('NFC')))) : null; };
+
+/* ---------- a made-up boy ---------- */
+function boy(name, o){ return {name, S:{}, o:o||{}, knows:new Set(), log:[], days:[], miss:{}, back:{}, repairs:[]}; }
+const sk = (a,b) => [a,b].sort().join('|');
+/* he reads an item right when he knows every skill in it and his made-up slip (o.slip) does not hit it */
+function reads(B, it, d){ const ids = C.skillsOf(it.show, it.kind, it.answer);
+  for(const id of ids) if(!B.knows.has(id)) return {ok:false, code:null};
+  for(const id of ids){ const c = B.o.slip && B.o.slip(id, d, B); if(c) return {ok:false, code:c, id}; } return {ok:true}; }
+function day(B, d, opts){ const plan = C.next(B.S), L = C.lesson(plan, B.S, d); if(!L) return null; C.begin(B.S, L.id);
+  const rep = typeof plan==='string' && plan.startsWith('rep:'), rid = rep ? plan.slice(4) : null, li = rep ? C.teachOf(rid) : plan, s = SEQ[li];
+  // he learns what today's lesson (or repair lesson) teaches
+  (rep ? [rid] : (s.teaches||[]).concat(s.beats||[])).forEach(id => B.knows.add(id)); if(rep && B.o.fixed) B.o.fixed(rid, d, B);
+  if(!rep && L.again && B.o.fixed) (s.teaches||[]).forEach(id => B.o.fixed(id, d, B));   // a lesson that comes back teaches its own skills again
+  if(rep && B.miss[rid]!=null && B.back[rid]==null) B.back[rid] = d;
+  if(!rep && L.again) (s.teaches||[]).forEach(id => { if(B.miss[id]!=null && B.back[id]==null) B.back[id] = d; });
+  (L.review||[]).forEach(it => { if(it.why && B.miss[it.why]!=null && B.back[it.why]==null) B.back[it.why] = d; });
+  const lim = rep ? li : li;   // items of a lesson may use what it teaches (lesson li); warm-ups only what came before it
+  const look = (ph, it) => { const fl = firstLesson(it);
+    ok(fl <= (ph==='review' ? li-1 : lim), `${B.name} day ${d} ${L.id} ${ph}: "${it.show}" (${it.kind}) needs lesson ${fl} (${SEQ[fl]?SEQ[fl].id:'never taught'}), he is at ${li}`, 'taught|'+L.id+'|'+it.show);
+    if(!['line','part','name','pick'].includes(it.kind)) words(it.show).forEach(w => printed(w).forEach(why => ok(false, `${L.id} ${ph}: "${it.show}": ${why}`, 'printed|'+it.show+why)));
+    if(!rep && ph!=='review' && I[L.id]) ok(LISTED(L.id).has(it.show.normalize('NFC')), `${L.id} ${ph}: "${it.show}" is not in ITEMS' fixed list for this lesson`, 'listed|'+L.id+'|'+it.show); };
+  for(const ph of ['ido','wedo']) (L[ph]||[]).forEach(it => look(ph, it));
+  let score = 0, total = 0, D = {id:L.id, items:[]};
+  for(const ph of ['review','youdo','words','check']) for(const it of L[ph]||[]){ look(ph, it); D.items.push(ph[0]+':'+it.show);
+    const r = reads(B, it, d); C.mark(B.S, it.show, r.ok, {day:d, src:ph==='review'?'w':ph==='check'?'l':'l', kind:it.kind, answer:it.answer, code:r.code});
+    if(r.id && B.miss[r.id]==null) B.miss[r.id] = d;
+    if(ph==='check'){ total++; if(r.ok) score++; }
+    if(!r.ok) C.mark(B.S, it.show, reads(B, it, d).ok, {day:d, hint:true, kind:it.kind, answer:it.answer}); }
+  // 3. every new thing of the lesson is in its check
+  if(!rep && s.n && !opts?.quiet) s.n.forEach(t => ok((L.check||[]).some(it => tokensOf(it).has(t) || (it.kind==='pick' && it.answer===t)), `${L.id}: the check never reads the new ${t}`, 'checked|'+L.id+t));
+  const res = C.finish(B.S, plan, score, total, d); if(res.repair) B.repairs.push({d, id:rid, pass:res.pass});
+  B.log.push(`${d}:${L.id}:${score}/${total}:${res.pass?'P':'-'}`); B.days.push(D); return res; }
+const done = B => !!(B.S.course && B.S.course.done && B.S.course.done['check:siddur']!=null);
+const run = (B, max, opts) => { for(let d=1; d<=max && !done(B); d++) day(B, d, opts); return B; };
+
+/* 1-3, 7: a boy who never errs, twice */
+const A = run(boy('Never-errs'), 100), A2 = run(boy('Never-errs-again'), 100);
+ok(done(A), 'Never-errs did not finish: ' + A.log.filter(x=>x.endsWith('-')).slice(0,4).join(' '));
+ok(A.log.length===SEQ.length, `Never-errs took ${A.log.length} days for ${SEQ.length} lessons`);
+ok(!A.repairs.length, 'Never-errs got a repair lesson');
+ok(JSON.stringify(A.days)===JSON.stringify(A2.days), 'two runs of the same boy gave different items');
+const lessonsSeen = new Set(A.days.map(x=>x.id)); SEQ.forEach(s => ok(lessonsSeen.has(s.id), `Never-errs never had lesson ${s.id}`));
+
+/* 4a. look-alike letters: once the newer letter is taught he reads the older one as it, until its repair lesson */
+const PAIRS = [['בּ','כּ'],['ד','ר'],['ה','ח'],['ו','ז'],['ג','נ'],['ט','מ'],['שׁ','שׂ'],['ב','כ'],['ס','ם']];
+for(const [a,b] of PAIRS){ const ida = 'L:'+a, idb = 'L:'+b;
+  const B = run(boy('Mixes '+a+'/'+b, {slip:(id, d, B) => id===ida && B.knows.has(idb) && !B.fix ? 'TWIN:'+sk(a,b) : null, fixed:(id, d, B) => { if(id===ida) B.fix = 1; }}), 250);
+  ok(B.miss[ida]!=null, `${B.name}: never slipped (the made-up boy is wrong)`);
+  ok(B.repairs.some(r=>r.id===ida) || C.teachOf(ida) > C.teachOf(idb), `${B.name}: slipped on day ${B.miss[ida]} but had no repair lesson (${B.repairs.map(r=>r.id)})`);   // a letter taught after its look-alike is repaired by its own lesson coming back
+  ok(B.back[ida]!=null && B.back[ida]-B.miss[ida] <= 3, `${B.name}: slipped day ${B.miss[ida]}, came back day ${B.back[ida]}`);
+  ok(done(B), `${B.name}: did not finish after the repair (${B.log.slice(-3).join(' ')})`); }
+/* 4b. a forgotten nekudah or rule: from day 10 (or the day after it is taught) he misreads it, until its repair lesson */
+for(const [id, code] of [['N:kometz','NTWIN:kometz|pasach'],['N:pasach','NTWIN:kometz|pasach'],['N:segol','NTWIN:segol|tzeirei'],['N:chirik','NTWIN:chirik|tzeirei'],['RU:sheva2',null],['N:cholam','NTWIN:cholam|shuruk']]){
+  const from = Math.max(10, C.teachOf(id)+3);
+  const B = run(boy('Forgets '+id, {slip:(x, d, B) => x===id && d>=from && !B.fix ? (code||'?') : null, fixed:(x, d, B) => { if(x===id) B.fix = 1; }}), 250);
+  if(C.teachOf(id) < 0){ ok(false, `${id} is not a skill in the map`); continue; }
+  ok(B.miss[id]!=null, `${B.name}: never slipped (the made-up boy is wrong)`);
+  ok(B.repairs.some(r=>r.id===id), `${B.name}: slipped on day ${B.miss[id]} but had no repair lesson`);
+  ok(B.back[id]!=null && B.back[id]-B.miss[id] <= 3, `${B.name}: slipped day ${B.miss[id]}, came back day ${B.back[id]}`);
+  ok(done(B), `${B.name}: did not finish (${B.log.slice(-3).join(' ')})`); }
+
+/* 5. placement, from every point on the road: a boy who knows exactly what the lessons before k teach */
+for(let k=1; k<SEQ.length; k++){ const knows = new Set(SEQ.slice(0,k).flatMap(s=>(s.teaches||[]).concat(s.beats||[])));
+  const S = {}, Pl = Y.placeStart(); let it = Y.placeItem(Pl), n = 0;
+  for(; it && n<400; n++) it = Y.placeAnswer(S, Pl, [...C.skillsOf(it.show, it.kind, it.answer)].every(id=>knows.has(id)), 1);
+  let want = k; while(want < SEQ.length-1 && !(SEQ[want].teaches||[]).some(id=>!knows.has(id))) want++;   // the first lesson with something he cannot do
+  const got = Y.placeResult(Pl).start; ok(got===want, `placement: a boy who knows lessons 1-${k} is placed at ${got} (${SEQ[got]&&SEQ[got].id}), not ${want} (${SEQ[want].id})`, 'place'+k);
+  ok(n < 200, `placement for a boy at ${k} took ${n} items (too long for 2 minutes)`, 'placelen'+k); }
+
+/* 6. a boy placed at the Nekudos Tower walks to the end */
+{ const B = boy('Placed at the Tower'), first = SEQ.findIndex(s=>s.id==='n:pasach');
+  SEQ.slice(0, first).forEach(s => (s.teaches||[]).concat(s.beats||[]).forEach(id => B.knows.add(id)));
+  Y.placeApply(B.S, first, 1); ok(C.at(B.S)===first, 'Tower boy: placement not applied');
+  run(B, 120); ok(done(B), 'Tower boy did not finish: ' + B.log.filter(x=>x.endsWith('-')).slice(0,4).join(' '));
+  ok(B.log.length <= SEQ.length-first+3, `Tower boy took ${B.log.length} days for ${SEQ.length-first} lessons`);
+  ok(!B.days.some(x=>/^n:(א|בּ|kometz)/.test(x.id)), 'Tower boy was sent back to a letter lesson he knows'); }
+
+console.log(fails ? `${fails} FAIL` : 'sim-system: all passed', `(${SEQ.length} lessons; never-errs ${A.log.length} days; ${PAIRS.length} look-alike boys, 6 forgetting boys, ${SEQ.length-1} placements, a Tower boy)`);
+process.exit(fails ? 1 : 0);

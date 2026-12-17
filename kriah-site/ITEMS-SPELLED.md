@@ -6,6 +6,13 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 1. Meet Alef, Beis and Kometz (`n:kometz+א+בּ`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| אָ | aw | Alef Kometz | beat |
+| בָּ | baw | Beis Kometz | beat |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -50,6 +57,12 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | בָּ · אָ · בָּאָ | baw aw baw-aw | Beis Kometz / Alef Kometz / Beis Kometz, Alef Kometz | row |
 
 ## 2. Meet Veis (`n:ב`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| אָבָ | aw-vaw | Alef Kometz, Veis Kometz | made-up |
 
 **We do**
 
@@ -96,6 +109,12 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 3. Meet Gimmel (`n:ג`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| גָּ | gaw | Gimmel with a dot Kometz | beat |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -140,6 +159,12 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | גָּאָ · אָגָ | gaw-aw aw-gaw | Gimmel with a dot Kometz, Alef Kometz / Alef Kometz, Gimmel Kometz | row |
 
 ## 4. A letter at the end (`n:closed`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| אָב | awv (a father) | Alef Kometz, Veis | real word |
 
 **We do**
 
@@ -186,6 +211,13 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 5. Meet Daled (`n:ד`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| דָּ | daw | Daled with a dot Kometz | beat |
+| דָּג | dawg (a fish) | Daled with a dot Kometz, Gimmel | real word |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -230,6 +262,12 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | אָדָב | aw-dawv | Alef Kometz, Daled Kometz, Veis | made-up |
 
 ## 6. Meet Hei (`n:ה`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| הָ | haw | Hei Kometz | beat |
 
 **We do**
 
@@ -276,6 +314,13 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 7. Meet Vov (`n:ו`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| וָ | vaw | Vov Kometz | beat |
+| וָו | vawv (a hook) | Vov Kometz, Vov | real word |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -320,6 +365,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | דָּוָב | daw-vawv | Daled with a dot Kometz, Vov Kometz, Veis | made-up |
 
 ## 8. Meet Zayin (`n:ז`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| זָ | zaw | Zayin Kometz | beat |
+| זָז | zawz (moves) | Zayin Kometz, Zayin | real word |
+| זָהָב | zaw-hawv (gold) | Zayin Kometz, Hei Kometz, Veis | real word |
 
 **We do**
 
@@ -366,6 +419,12 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 9. Meet Ches (`n:ח`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| חָ | chaw | Ches Kometz | beat |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -410,6 +469,12 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | גָּחָ | gaw-chaw | Gimmel with a dot Kometz, Ches Kometz | made-up |
 
 ## 10. Meet Tes (`n:ט`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| טָ | taw | Tes Kometz | beat |
 
 **We do**
 
@@ -456,11 +521,6 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 11. The Fortress gate (`check:fortress`)
 
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-
 **You do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -499,6 +559,13 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | חָזָז | chaw-zawz | Ches Kometz, Zayin Kometz, Zayin | made-up |
 
 ## 12. Meet Yud (`n:י`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| יָ | yaw | Yud Kometz | beat |
+| יָד | yawd (a hand) | Yud Kometz, Daled | real word |
 
 **We do**
 
@@ -545,6 +612,12 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 13. Meet Kaf (`n:כּ`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| כָּ | kaw | Kaf Kometz | beat |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -590,6 +663,12 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 14. Meet Chaf (`n:כ`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| אָכָ | aw-chaw | Alef Kometz, Chaf Kometz | made-up |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -633,6 +712,12 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | טָכָז | taw-chawz | Tes Kometz, Chaf Kometz, Zayin | made-up |
 
 ## 15. Meet Chaf at the end (`n:ך`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| דָּךָ | daw-chaw | Daled with a dot Kometz, Chaf sofis Kometz | made-up |
 
 **We do**
 
@@ -679,6 +764,13 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 16. Meet Lamed (`n:ל`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| לָ | law | Lamed Kometz | beat |
+| חָלָב | chaw-lawv (milk) | Ches Kometz, Lamed Kometz, Veis | real word |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -723,6 +815,12 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | גָּזָל | gaw-zawl | Gimmel with a dot Kometz, Zayin Kometz, Lamed | made-up |
 
 ## 17. Meet Mem (`n:מ`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| מָ | maw | Mem Kometz | beat |
 
 **We do**
 
@@ -769,6 +867,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 18. Meet Mem at the end (`n:ם`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בָּם | bawm | Beis Kometz, Mem sofis | made-up |
+| חָכָם | chaw-chawm (wise) | Ches Kometz, Chaf Kometz, Mem sofis | real word |
+| אָדָם | aw-dawm (a person) | Alef Kometz, Daled Kometz, Mem sofis | real word |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -813,6 +919,12 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | אָהָם | aw-hawm | Alef Kometz, Hei Kometz, Mem sofis | made-up |
 
 ## 19. Meet Nun (`n:נ`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| נָ | naw | Nun Kometz | beat |
 
 **We do**
 
@@ -859,6 +971,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 20. Meet Nun at the end (`n:ן`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בָּן | bawn | Beis Kometz, Nun sofis | made-up |
+| דָּן | Dawn (Dan, a shevet) | Daled with a dot Kometz, Nun sofis | real word |
+| מָן | mawn (the mon in the midbar) | Mem Kometz, Nun sofis | real word |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -903,6 +1023,12 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | הָחָן | haw-chawn | Hei Kometz, Ches Kometz, Nun sofis | made-up |
 
 ## 21. Meet Samech (`n:ס`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| סָ | saw | Samech Kometz | beat |
 
 **We do**
 
@@ -949,11 +1075,6 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 22. The Bridge gate (`check:fortress2`)
 
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-
 **You do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -992,6 +1113,12 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | לָמָל | law-mawl | Lamed Kometz, Mem Kometz, Lamed | made-up |
 
 ## 23. Meet Ayin (`n:ע`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| עָ | aw | Ayin Kometz | beat |
 
 **We do**
 
@@ -1038,6 +1165,12 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 24. Meet Pei (`n:פּ`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| פָּ | paw | Pei Kometz | beat |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -1083,6 +1216,12 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 25. Meet Fei (`n:פ`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| מָפָ | maw-faw | Mem Kometz, Fei Kometz | made-up |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -1126,6 +1265,13 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | חָפָב | chaw-fawv | Ches Kometz, Fei Kometz, Veis | made-up |
 
 ## 26. Meet Fei at the end (`n:ף`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בָּף | bawf | Beis Kometz, Fei sofis | made-up |
+| עָף | awf (flies) | Ayin Kometz, Fei sofis | real word |
 
 **We do**
 
@@ -1172,6 +1318,12 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 27. Meet Tzadik (`n:צ`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| צָ | tzaw | Tzadik Kometz | beat |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -1217,6 +1369,12 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 28. Meet Tzadik at the end (`n:ץ`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| בָּץ | bawtz | Beis Kometz, Tzadik sofis | made-up |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -1260,6 +1418,13 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | עָסָץ | aw-sawtz | Ayin Kometz, Samech Kometz, Tzadik sofis | made-up |
 
 ## 29. Meet Kuf (`n:ק`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| קָ | kaw | Kuf Kometz | beat |
+| קָם | kawm (got up) | Kuf Kometz, Mem sofis | real word |
 
 **We do**
 
@@ -1306,6 +1471,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 30. Meet Reish (`n:ר`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| רָ | raw | Reish Kometz | beat |
+| מָר | mawr (bitter) | Mem Kometz, Reish | real word |
+| הָדָר | haw-dawr (beauty) | Hei Kometz, Daled Kometz, Reish | real word |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -1350,6 +1523,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | רָעָב | raw-awv (hungry) | Reish Kometz, Ayin Kometz, Veis | real word |
 
 ## 31. Meet Shin (`n:שׁ`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| שָׁ | shaw | Shin Kometz | beat |
+| מָשָׁל | maw-shawl (a mashal) | Mem Kometz, Shin Kometz, Lamed | real word |
+| שָׁלָם | shaw-lawm (whole) | Shin Kometz, Lamed Kometz, Mem sofis | real word |
 
 **We do**
 
@@ -1396,6 +1577,13 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 32. Meet Sin (`n:שׂ`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| שָׂ | saw | Sin Kometz | beat |
+| בָּשָׂר | baw-sawr (meat) | Beis Kometz, Sin Kometz, Reish | real word |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -1440,6 +1628,13 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | הָשָׂט | haw-sawt | Hei Kometz, Sin Kometz, Tes | made-up |
 
 ## 33. Meet Tuf (`n:תּ`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| תָּ | taw | Tov Kometz | beat |
+| תָּם | tawm (whole and simple) | Tov Kometz, Mem sofis | real word |
 
 **We do**
 
@@ -1486,6 +1681,13 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 34. Meet Suf (`n:ת`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| חָתָן | chaw-sawn (a chosson) | Ches Kometz, Sov Kometz, Nun sofis | real word |
+| חָתָ | chaw-saw | Ches Kometz, Sov Kometz | made-up |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -1531,11 +1733,6 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 35. The Golden Gate (`check:letters3`)
 
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-
 **You do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -1574,6 +1771,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | הָר | hawr (a mountain) | Hei Kometz, Reish | real word |
 
 ## 36. Meet Pasach (`n:pasach`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| מַ | mah | Mem Pasach | beat |
+| שַׁ | shah | Shin Pasach | beat |
+| טַל | tal (dew) | Tes Pasach, Lamed | real word |
 
 **We do**
 
@@ -1620,6 +1825,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 37. Quiet letters at the end (`n:quiet`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| שָׁנָה | shaw-naw (a year) | Shin Kometz, Nun Kometz, Hei | real word |
+| מָה | maw (what) | Mem Kometz, Hei | real word |
+| בָּא | baw (came) | Beis Kometz, Alef | real word |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -1664,6 +1877,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | שָׂפָה | saw-faw (a language) | Sin Kometz, Fei Kometz, Hei | real word |
 
 ## 38. Meet Chirik (`n:chirik`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| מִ | mee | Mem Chirik | beat |
+| שִׁ | shee | Shin Chirik | beat |
+| עִם | im (with) | Ayin Chirik, Mem sofis | real word |
 
 **We do**
 
@@ -1710,6 +1931,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 39. The helper Yud (`n:yud`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| כִּי | kee (because) | Kaf Chirik, Yud | real word |
+| שִׁיר | sheer (a song) | Shin Chirik, Yud, Reish | real word |
+| בִּימָה | bee-maw (the bimah) | Beis Chirik, Yud, Mem Kometz, Hei | real word |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -1755,11 +1984,6 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 40. The Tower door (`check:tower`)
 
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-
 **You do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -1798,6 +2022,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | גִּיל | geel (joy) | Gimmel with a dot Chirik, Yud, Lamed | real word |
 
 ## 41. Meet Segol (`n:segol`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| מֶ | meh | Mem Segol | beat |
+| שֶׁ | sheh | Shin Segol | beat |
+| אֶרֶץ | e-retz (land) | Alef Segol, Reish Segol, Tzadik sofis | real word |
 
 **We do**
 
@@ -1844,6 +2076,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 42. Meet Tzeirei (`n:tzeirei`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| מֵ | may | Mem Tzeirei | beat |
+| שֵׁ | shay | Shin Tzeirei | beat |
+| אֵם | aym (a mother) | Alef Tzeirei, Mem sofis | real word |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -1889,11 +2129,6 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 43. The Tower Garden gate (`check:tower2`)
 
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-
 **You do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -1932,6 +2167,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | צֶסִף | tze-sif | Tzadik Segol, Samech Chirik, Fei sofis | made-up |
 
 ## 44. Meet Cholam (`n:cholam`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| מֹ | mo | Mem Cholam | beat |
+| שֹׁ | sho | Shin Cholam | beat |
+| מֹשֶׁה | Mo-sheh (Moshe) | Mem Cholam, Shin Segol, Hei | real word |
 
 **We do**
 
@@ -1978,6 +2221,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 45. Vov with a dot on top (`n:cholamvav`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| מוֹ | mo | Mem, Cholam (Vov with a dot on top) | made-up |
+| שׁוֹ | sho | Shin, Cholam (Vov with a dot on top) | made-up |
+| תּוֹרָה | to-raw (Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei | real word |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -2022,6 +2273,13 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | תּוֹרָה | to-raw (Torah) | Tov, Cholam (Vov with a dot on top), Reish Kometz, Hei | real word |
 
 ## 46. Meet Kubutz (`n:kubutz`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| מֻ | moo | Mem Kubutz | beat |
+| שֻׁ | shoo | Shin Kubutz | beat |
 
 **We do**
 
@@ -2068,6 +2326,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 47. Meet Shuruk (`n:shuruk`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| מוּ | moo | Mem, Shuruk (Vov with a dot inside) | made-up |
+| שׁוּ | shoo | Shin, Shuruk (Vov with a dot inside) | made-up |
+| פּוּרִים | Poo-reem (Purim) | Pei, Shuruk (Vov with a dot inside), Reish Chirik, Yud, Mem sofis | real word |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -2113,11 +2379,6 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 48. The Tower top (`check:tower3`)
 
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-
 **You do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -2156,6 +2417,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | אֹזֶן | o-zen (an ear) | Alef Cholam, Zayin Segol, Nun sofis | real word |
 
 ## 49. Meet Sheva (`n:sheva`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| לְךָ | l'chaw (to you) | Lamed Sheva, Chaf sofis Kometz | real word |
+| בְּרָכָה | b'raw-chaw (a bracha) | Beis Sheva, Reish Kometz, Chaf Kometz, Hei | real word |
+| שְׁמַע | sh'ma (hear) | Shin Sheva, Mem Pasach, Ayin | real word |
 
 **We do**
 
@@ -2202,6 +2471,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 50. The quiet Sheva (`n:sheva2`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| שֻׁלְחָן | shool-chawn (a table) | Shin Kubutz, Lamed Sheva, Ches Kometz, Nun sofis | real word |
+| מִדְבָּר | mid-bawr (the midbar) | Mem Chirik, Daled Sheva, Beis Kometz, Reish | real word |
+| מִצְוָה | mitz-vaw (a mitzvah) | Mem Chirik, Tzadik Sheva, Vov Kometz, Hei | real word |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -2246,6 +2523,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | תַּלְמִיד | tal-meed (a talmid) | Tov Pasach, Lamed Sheva, Mem Chirik, Yud, Daled | real word |
 
 ## 51. Chaf at the end with a Sheva (`n:kaf-sheva`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| מֶלֶךְ | me-lech (a king) | Mem Segol, Lamed Segol, Chaf sofis Sheva | real word |
+| חֹשֶׁךְ | cho-shech (darkness) | Ches Cholam, Shin Segol, Chaf sofis Sheva | real word |
+| דֶּרֶךְ | de-rech (a road) | Daled with a dot Segol, Reish Segol, Chaf sofis Sheva | real word |
 
 **We do**
 
@@ -2292,11 +2577,6 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 52. Across the bridge (`check:bridge`)
 
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
-
 **You do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -2335,6 +2615,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | מִצְוָה | mitz-vaw (a mitzvah) | Mem Chirik, Tzadik Sheva, Vov Kometz, Hei | real word |
 
 ## 53. Chataf (`n:chataf`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| אֲשֶׁר | a-sher (that) | Alef Chataf Pasach, Shin Segol, Reish | real word |
+| אַהֲרֹן | A-ha-ron (Aharon) | Alef Pasach, Hei Chataf Pasach, Reish Cholam, Nun sofis | real word |
+| אֱמֶת | e-mes (truth) | Alef Chataf Segol, Mem Segol, Sov | real word |
 
 **We do**
 
@@ -2381,6 +2669,13 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 54. Pasach at the end (`n:endpasach`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| שָׂמֵחַ | saw-may-ach (happy) | Sin Kometz, Mem Tzeirei, Ches Pasach | real word |
+| רוּחַ | roo-ach (the wind) | Reish, Shuruk (Vov with a dot inside), Ches Pasach | real word |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -2426,6 +2721,14 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 
 ## 55. The dot that works twice (`n:dagesh`)
 
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| תַּפּוּחַ | tap-poo-ach (an apple) | Tov Pasach, Pei, Shuruk (Vov with a dot inside), Ches Pasach | real word |
+| מַצָּה | matz-tzaw (matzah) | Mem Pasach, Tzadik with a dot Kometz, Hei | real word |
+| שַׁבָּת | shab-baws (Shabbos) | Shin Pasach, Beis Kometz, Sov | real word |
+
 **We do**
 
 | He sees | Sounds | Spelled | Kind |
@@ -2468,6 +2771,13 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | שַׁבָּת | shab-baws (Shabbos) | Shin Pasach, Beis Kometz, Sov | real word |
 
 ## 56. Kometz Katan (`n:katan`)
+
+**I do (the guide shows)**
+
+| He sees | Sounds | Spelled | Kind |
+|---|---|---|---|
+| חָכְמָה | choch-maw (wisdom) | Ches Kometz, Chaf Sheva, Mem Kometz, Hei | real word |
+| כָּל | kol (all) | Kaf Kometz, Lamed | real word |
 
 **We do**
 
@@ -2513,11 +2823,6 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | חָדְשִׁי · וְשָׁנָה | chod-shee v'shaw-naw | Ches Kometz, Daled Sheva, Shin Chirik, Yud / Vov Sheva, Shin Kometz, Nun Kometz, Hei | row |
 
 ## 57. The Hall of Secrets (`check:secrets`)
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
 
 **You do**
 
@@ -2735,11 +3040,6 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | יַעֲקֹב | ya-a-kov | Yud Pasach, Ayin Chataf Pasach, Kuf Cholam, Veis | siddur |
 
 ## 62. The Siddur Palace (`check:siddur`)
-
-**We do**
-
-| He sees | Sounds | Spelled | Kind |
-|---|---|---|---|
 
 **You do**
 

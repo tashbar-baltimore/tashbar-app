@@ -2,7 +2,8 @@
    Every item a boy reads in a lesson comes from here: nothing is made up at random on the day. Each list was proposed by
    tools/draft-course-items.js once, then read and checked by hand, letter by letter and nekudah by nekudah (Ashkenazi),
    and frozen. CHANGE ITEMS HERE, by hand, and run node kriah-site/tests/check-items.js; never re-run the draft maker.
-   Per lesson (key = the lesson's lasting id in course.js): wedo (with the guide), youdo (he reads, 8+), check (6+, none
+   Per lesson (key = the lesson's lasting id in course.js): ido (the guide's models: parts slide together; partsSay their
+   sounds), wedo (with the guide), youdo (he reads, 8+), check (6+, none
    from his you-do), check2 (a second check, 6+, for when the lesson comes back).
    An item: show (what he sees), say (how it sounds, for the grown-up), kind:
      beat (one letter with its nekudah) | made (a made-up word, printed-page rules) | real (a real word; mean = its meaning)
@@ -12,6 +13,10 @@
 "use strict";
 const ITEMS = {
  "n:kometz+א+בּ": {
+  ido: [
+    {"show":"אָ","say":"aw","parts":["א","ָ"],"partsSay":["(quiet)","aw"],"kind":"beat"},
+    {"show":"בָּ","say":"baw","parts":["בּ","ָ"],"partsSay":["b","aw"],"kind":"beat"}
+  ],
   wedo: [
     {"show":"אָ","say":"aw","kind":"beat"},
     {"show":"בָּ","say":"baw","kind":"beat"},
@@ -45,6 +50,9 @@ const ITEMS = {
   ],
  },
  "n:ב": {
+  ido: [
+    {"show":"אָבָ","say":"aw-vaw","parts":["אָ","בָ"],"partsSay":["aw","vaw"],"kind":"made"}
+  ],
   wedo: [
     {"show":"בָּבָ","say":"baw-vaw","kind":"made"},
     {"show":"אָבָ","say":"aw-vaw","kind":"made"},
@@ -78,6 +86,9 @@ const ITEMS = {
   ],
  },
  "n:ג": {
+  ido: [
+    {"show":"גָּ","say":"gaw","parts":["גּ","ָ"],"partsSay":["g","aw"],"kind":"beat"}
+  ],
   wedo: [
     {"show":"גָּ","say":"gaw","kind":"beat"},
     {"show":"גָּבָ","say":"gaw-vaw","kind":"made"},
@@ -111,6 +122,9 @@ const ITEMS = {
   ],
  },
  "n:closed": {
+  ido: [
+    {"show":"אָב","say":"awv","parts":["awv"],"mean":"a father","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"אָב","say":"awv","kind":"real","mean":"a father"},
     {"show":"אָבָג","say":"aw-vawg","kind":"made"},
@@ -144,6 +158,10 @@ const ITEMS = {
   ],
  },
  "n:ד": {
+  ido: [
+    {"show":"דָּ","say":"daw","parts":["דּ","ָ"],"partsSay":["d","aw"],"kind":"beat"},
+    {"show":"דָּג","say":"dawg","parts":["dawg"],"mean":"a fish","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"דָּ","say":"daw","kind":"beat"},
     {"show":"דָּג","say":"dawg","kind":"real","mean":"a fish"},
@@ -177,6 +195,9 @@ const ITEMS = {
   ],
  },
  "n:ה": {
+  ido: [
+    {"show":"הָ","say":"haw","parts":["ה","ָ"],"partsSay":["h","aw"],"kind":"beat"}
+  ],
   wedo: [
     {"show":"הָ","say":"haw","kind":"beat"},
     {"show":"בָּהָד","say":"baw-hawd","kind":"made"},
@@ -210,6 +231,10 @@ const ITEMS = {
   ],
  },
  "n:ו": {
+  ido: [
+    {"show":"וָ","say":"vaw","parts":["ו","ָ"],"partsSay":["v","aw"],"kind":"beat"},
+    {"show":"וָו","say":"vawv","parts":["vawv"],"mean":"a hook","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"וָ","say":"vaw","kind":"beat"},
     {"show":"וָו","say":"vawv","kind":"real","mean":"a hook"},
@@ -243,6 +268,11 @@ const ITEMS = {
   ],
  },
  "n:ז": {
+  ido: [
+    {"show":"זָ","say":"zaw","parts":["ז","ָ"],"partsSay":["z","aw"],"kind":"beat"},
+    {"show":"זָז","say":"zawz","parts":["zawz"],"mean":"moves","real":true,"kind":"real"},
+    {"show":"זָהָב","say":"zaw-hawv","parts":["zaw","hawv"],"mean":"gold","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"זָ","say":"zaw","kind":"beat"},
     {"show":"זָז","say":"zawz","kind":"real","mean":"moves"},
@@ -276,6 +306,9 @@ const ITEMS = {
   ],
  },
  "n:ח": {
+  ido: [
+    {"show":"חָ","say":"chaw","parts":["ח","ָ"],"partsSay":["ch","aw"],"kind":"beat"}
+  ],
   wedo: [
     {"show":"חָ","say":"chaw","kind":"beat"},
     {"show":"אָח","say":"awch","kind":"real","mean":"a brother"},
@@ -309,6 +342,9 @@ const ITEMS = {
   ],
  },
  "n:ט": {
+  ido: [
+    {"show":"טָ","say":"taw","parts":["ט","ָ"],"partsSay":["t","aw"],"kind":"beat"}
+  ],
   wedo: [
     {"show":"טָ","say":"taw","kind":"beat"},
     {"show":"גָּטָ","say":"gaw-taw","kind":"made"},
@@ -375,6 +411,10 @@ const ITEMS = {
   ],
  },
  "n:י": {
+  ido: [
+    {"show":"יָ","say":"yaw","parts":["י","ָ"],"partsSay":["y","aw"],"kind":"beat"},
+    {"show":"יָד","say":"yawd","parts":["yawd"],"mean":"a hand","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"יָ","say":"yaw","kind":"beat"},
     {"show":"יָד","say":"yawd","kind":"real","mean":"a hand"},
@@ -408,6 +448,9 @@ const ITEMS = {
   ],
  },
  "n:כּ": {
+  ido: [
+    {"show":"כָּ","say":"kaw","parts":["כּ","ָ"],"partsSay":["k","aw"],"kind":"beat"}
+  ],
   wedo: [
     {"show":"כָּ","say":"kaw","kind":"beat"},
     {"show":"כָּטָב","say":"kaw-tawv","kind":"made"},
@@ -441,6 +484,9 @@ const ITEMS = {
   ],
  },
  "n:כ": {
+  ido: [
+    {"show":"אָכָ","say":"aw-chaw","parts":["אָ","כָ"],"partsSay":["aw","chaw"],"kind":"made"}
+  ],
   wedo: [
     {"show":"וָכָג","say":"vaw-chawg","kind":"made"},
     {"show":"יָכָז","say":"yaw-chawz","kind":"made"}
@@ -473,6 +519,9 @@ const ITEMS = {
   ],
  },
  "n:ך": {
+  ido: [
+    {"show":"דָּךָ","say":"daw-chaw","parts":["דָּ","ךָ"],"partsSay":["daw","chaw"],"kind":"made"}
+  ],
   wedo: [
     {"show":"גָּךָ","say":"gaw-chaw","kind":"made"},
     {"show":"הָךָ","say":"haw-chaw","kind":"made"},
@@ -506,6 +555,10 @@ const ITEMS = {
   ],
  },
  "n:ל": {
+  ido: [
+    {"show":"לָ","say":"law","parts":["ל","ָ"],"partsSay":["l","aw"],"kind":"beat"},
+    {"show":"חָלָב","say":"chaw-lawv","parts":["chaw","lawv"],"mean":"milk","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"לָ","say":"law","kind":"beat"},
     {"show":"חָלָב","say":"chaw-lawv","kind":"real","mean":"milk"},
@@ -539,6 +592,9 @@ const ITEMS = {
   ],
  },
  "n:מ": {
+  ido: [
+    {"show":"מָ","say":"maw","parts":["מ","ָ"],"partsSay":["m","aw"],"kind":"beat"}
+  ],
   wedo: [
     {"show":"מָ","say":"maw","kind":"beat"},
     {"show":"גָּמָל","say":"gaw-mawl","kind":"real","mean":"a camel"},
@@ -572,6 +628,11 @@ const ITEMS = {
   ],
  },
  "n:ם": {
+  ido: [
+    {"show":"בָּם","say":"bawm","parts":["בָּ","ם"],"partsSay":["baw","m"],"kind":"made"},
+    {"show":"חָכָם","say":"chaw-chawm","parts":["chaw","chawm"],"mean":"wise","real":true,"kind":"real"},
+    {"show":"אָדָם","say":"aw-dawm","parts":["aw","dawm"],"mean":"a person","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"יָם","say":"yawm","kind":"real","mean":"the sea"},
     {"show":"זָיָם","say":"zaw-yawm","kind":"made"},
@@ -605,6 +666,9 @@ const ITEMS = {
   ],
  },
  "n:נ": {
+  ido: [
+    {"show":"נָ","say":"naw","parts":["נ","ָ"],"partsSay":["n","aw"],"kind":"beat"}
+  ],
   wedo: [
     {"show":"נָ","say":"naw","kind":"beat"},
     {"show":"נָכָל","say":"naw-chawl","kind":"made"},
@@ -638,6 +702,11 @@ const ITEMS = {
   ],
  },
  "n:ן": {
+  ido: [
+    {"show":"בָּן","say":"bawn","parts":["בָּ","ן"],"partsSay":["baw","n"],"kind":"made"},
+    {"show":"דָּן","say":"Dawn","parts":["Dawn"],"mean":"Dan, a shevet","real":true,"kind":"real"},
+    {"show":"מָן","say":"mawn","parts":["mawn"],"mean":"the mon in the midbar","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"דָּן","say":"Dawn","kind":"real","mean":"Dan, a shevet"},
     {"show":"טָנָן","say":"taw-nawn","kind":"made"},
@@ -671,6 +740,9 @@ const ITEMS = {
   ],
  },
  "n:ס": {
+  ido: [
+    {"show":"סָ","say":"saw","parts":["ס","ָ"],"partsSay":["s","aw"],"kind":"beat"}
+  ],
   wedo: [
     {"show":"סָ","say":"saw","kind":"beat"},
     {"show":"נָגָס","say":"naw-gaws","kind":"made"},
@@ -737,6 +809,9 @@ const ITEMS = {
   ],
  },
  "n:ע": {
+  ido: [
+    {"show":"עָ","say":"aw","parts":["ע","ָ"],"partsSay":["(quiet)","aw"],"kind":"beat"}
+  ],
   wedo: [
     {"show":"עָ","say":"aw","kind":"beat"},
     {"show":"עָנָן","say":"aw-nawn","kind":"real","mean":"a cloud"},
@@ -770,6 +845,9 @@ const ITEMS = {
   ],
  },
  "n:פּ": {
+  ido: [
+    {"show":"פָּ","say":"paw","parts":["פּ","ָ"],"partsSay":["p","aw"],"kind":"beat"}
+  ],
   wedo: [
     {"show":"פָּ","say":"paw","kind":"beat"},
     {"show":"פָּבָג","say":"paw-vawg","kind":"made"},
@@ -803,6 +881,9 @@ const ITEMS = {
   ],
  },
  "n:פ": {
+  ido: [
+    {"show":"מָפָ","say":"maw-faw","parts":["מָ","פָ"],"partsSay":["maw","faw"],"kind":"made"}
+  ],
   wedo: [
     {"show":"בָּפָל","say":"baw-fawl","kind":"made"},
     {"show":"מָפָח","say":"maw-fawch","kind":"made"}
@@ -835,6 +916,10 @@ const ITEMS = {
   ],
  },
  "n:ף": {
+  ido: [
+    {"show":"בָּף","say":"bawf","parts":["בָּ","ף"],"partsSay":["baw","f"],"kind":"made"},
+    {"show":"עָף","say":"awf","parts":["awf"],"mean":"flies","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"עָף","say":"awf","kind":"real","mean":"flies"},
     {"show":"הָמָף","say":"haw-mawf","kind":"made"},
@@ -868,6 +953,9 @@ const ITEMS = {
   ],
  },
  "n:צ": {
+  ido: [
+    {"show":"צָ","say":"tzaw","parts":["צ","ָ"],"partsSay":["tz","aw"],"kind":"beat"}
+  ],
   wedo: [
     {"show":"צָ","say":"tzaw","kind":"beat"},
     {"show":"צָבָג","say":"tzaw-vawg","kind":"made"},
@@ -901,6 +989,9 @@ const ITEMS = {
   ],
  },
  "n:ץ": {
+  ido: [
+    {"show":"בָּץ","say":"bawtz","parts":["בָּ","ץ"],"partsSay":["baw","tz"],"kind":"made"}
+  ],
   wedo: [
     {"show":"טָחָץ","say":"taw-chawtz","kind":"made"},
     {"show":"צָמָץ","say":"tzaw-mawtz","kind":"made"}
@@ -933,6 +1024,10 @@ const ITEMS = {
   ],
  },
  "n:ק": {
+  ido: [
+    {"show":"קָ","say":"kaw","parts":["ק","ָ"],"partsSay":["k","aw"],"kind":"beat"},
+    {"show":"קָם","say":"kawm","parts":["kawm"],"mean":"got up","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"קָ","say":"kaw","kind":"beat"},
     {"show":"קָם","say":"kawm","kind":"real","mean":"got up"},
@@ -966,6 +1061,11 @@ const ITEMS = {
   ],
  },
  "n:ר": {
+  ido: [
+    {"show":"רָ","say":"raw","parts":["ר","ָ"],"partsSay":["r","aw"],"kind":"beat"},
+    {"show":"מָר","say":"mawr","parts":["mawr"],"mean":"bitter","real":true,"kind":"real"},
+    {"show":"הָדָר","say":"haw-dawr","parts":["haw","dawr"],"mean":"beauty","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"רָ","say":"raw","kind":"beat"},
     {"show":"דָּר","say":"dawr","kind":"real","mean":"lives"},
@@ -999,6 +1099,11 @@ const ITEMS = {
   ],
  },
  "n:שׁ": {
+  ido: [
+    {"show":"שָׁ","say":"shaw","parts":["שׁ","ָ"],"partsSay":["sh","aw"],"kind":"beat"},
+    {"show":"מָשָׁל","say":"maw-shawl","parts":["maw","shawl"],"mean":"a mashal","real":true,"kind":"real"},
+    {"show":"שָׁלָם","say":"shaw-lawm","parts":["shaw","lawm"],"mean":"whole","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"שָׁ","say":"shaw","kind":"beat"},
     {"show":"שָׁם","say":"shawm","kind":"real","mean":"there"},
@@ -1032,6 +1137,10 @@ const ITEMS = {
   ],
  },
  "n:שׂ": {
+  ido: [
+    {"show":"שָׂ","say":"saw","parts":["שׂ","ָ"],"partsSay":["s","aw"],"kind":"beat"},
+    {"show":"בָּשָׂר","say":"baw-sawr","parts":["baw","sawr"],"mean":"meat","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"שָׂ","say":"saw","kind":"beat"},
     {"show":"בָּשָׂר","say":"baw-sawr","kind":"real","mean":"meat"},
@@ -1065,6 +1174,10 @@ const ITEMS = {
   ],
  },
  "n:תּ": {
+  ido: [
+    {"show":"תָּ","say":"taw","parts":["תּ","ָ"],"partsSay":["t","aw"],"kind":"beat"},
+    {"show":"תָּם","say":"tawm","parts":["tawm"],"mean":"whole and simple","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"תָּ","say":"taw","kind":"beat"},
     {"show":"תָּם","say":"tawm","kind":"real","mean":"whole and simple"},
@@ -1098,6 +1211,10 @@ const ITEMS = {
   ],
  },
  "n:ת": {
+  ido: [
+    {"show":"חָתָן","say":"chaw-sawn","parts":["chaw","sawn"],"mean":"a chosson","real":true,"kind":"real"},
+    {"show":"חָתָ","say":"chaw-saw","parts":["חָ","תָ"],"partsSay":["chaw","saw"],"kind":"made"}
+  ],
   wedo: [
     {"show":"חָתָן","say":"chaw-sawn","kind":"real","mean":"a chosson"},
     {"show":"לָשָׁת","say":"law-shaws","kind":"made"},
@@ -1164,6 +1281,11 @@ const ITEMS = {
   ],
  },
  "n:pasach": {
+  ido: [
+    {"show":"מַ","say":"mah","parts":["מ","ַ"],"partsSay":["m","ah"],"kind":"beat"},
+    {"show":"שַׁ","say":"shah","parts":["שׁ","ַ"],"partsSay":["sh","ah"],"kind":"beat"},
+    {"show":"טַל","say":"tal","parts":["tal"],"mean":"dew","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"אַ","say":"ah","kind":"beat"},
     {"show":"בַּ","say":"bah","kind":"beat"},
@@ -1197,6 +1319,11 @@ const ITEMS = {
   ],
  },
  "n:quiet": {
+  ido: [
+    {"show":"שָׁנָה","say":"shaw-naw","parts":["shaw","naw"],"mean":"a year","real":true,"kind":"real"},
+    {"show":"מָה","say":"maw","parts":["maw"],"mean":"what","real":true,"kind":"real"},
+    {"show":"בָּא","say":"baw","parts":["baw"],"mean":"came","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"בָּא","say":"baw","kind":"real","mean":"came"},
     {"show":"קַה","say":"kah","kind":"made"},
@@ -1230,6 +1357,11 @@ const ITEMS = {
   ],
  },
  "n:chirik": {
+  ido: [
+    {"show":"מִ","say":"mee","parts":["מ","ִ"],"partsSay":["m","ee"],"kind":"beat"},
+    {"show":"שִׁ","say":"shee","parts":["שׁ","ִ"],"partsSay":["sh","ee"],"kind":"beat"},
+    {"show":"עִם","say":"im","parts":["im"],"mean":"with","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"אִ","say":"ee","kind":"beat"},
     {"show":"בִּ","say":"bee","kind":"beat"},
@@ -1263,6 +1395,11 @@ const ITEMS = {
   ],
  },
  "n:yud": {
+  ido: [
+    {"show":"כִּי","say":"kee","parts":["kee"],"mean":"because","real":true,"kind":"real"},
+    {"show":"שִׁיר","say":"sheer","parts":["sheer"],"mean":"a song","real":true,"kind":"real"},
+    {"show":"בִּימָה","say":"bee-maw","parts":["bee","maw"],"mean":"the bimah","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"אִישׁ","say":"eesh","kind":"real","mean":"a man"},
     {"show":"צִי","say":"tzee","kind":"made"},
@@ -1329,6 +1466,11 @@ const ITEMS = {
   ],
  },
  "n:segol": {
+  ido: [
+    {"show":"מֶ","say":"meh","parts":["מ","ֶ"],"partsSay":["m","eh"],"kind":"beat"},
+    {"show":"שֶׁ","say":"sheh","parts":["שׁ","ֶ"],"partsSay":["sh","eh"],"kind":"beat"},
+    {"show":"אֶרֶץ","say":"e-retz","parts":["e","retz"],"mean":"land","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"אֶ","say":"eh","kind":"beat"},
     {"show":"בֶּ","say":"beh","kind":"beat"},
@@ -1362,6 +1504,11 @@ const ITEMS = {
   ],
  },
  "n:tzeirei": {
+  ido: [
+    {"show":"מֵ","say":"may","parts":["מ","ֵ"],"partsSay":["m","ay"],"kind":"beat"},
+    {"show":"שֵׁ","say":"shay","parts":["שׁ","ֵ"],"partsSay":["sh","ay"],"kind":"beat"},
+    {"show":"אֵם","say":"aym","parts":["aym"],"mean":"a mother","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"אֵ","say":"ay","kind":"beat"},
     {"show":"בֵּ","say":"bay","kind":"beat"},
@@ -1428,6 +1575,11 @@ const ITEMS = {
   ],
  },
  "n:cholam": {
+  ido: [
+    {"show":"מֹ","say":"mo","parts":["מ","ֹ"],"partsSay":["m","o"],"kind":"beat"},
+    {"show":"שֹׁ","say":"sho","parts":["שׁ","ֹ"],"partsSay":["sh","o"],"kind":"beat"},
+    {"show":"מֹשֶׁה","say":"Mo-sheh","parts":["Mo","sheh"],"mean":"Moshe","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"אֹ","say":"o","kind":"beat"},
     {"show":"בֹּ","say":"bo","kind":"beat"},
@@ -1461,6 +1613,11 @@ const ITEMS = {
   ],
  },
  "n:cholamvav": {
+  ido: [
+    {"show":"מוֹ","say":"mo","parts":["מ","וֹ"],"partsSay":["m","o"],"kind":"made"},
+    {"show":"שׁוֹ","say":"sho","parts":["שׁ","וֹ"],"partsSay":["sh","o"],"kind":"made"},
+    {"show":"תּוֹרָה","say":"to-raw","parts":["to","raw"],"mean":"Torah","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"אוֹ","say":"o","kind":"beat"},
     {"show":"בּוֹ","say":"bo","kind":"beat"},
@@ -1494,6 +1651,10 @@ const ITEMS = {
   ],
  },
  "n:kubutz": {
+  ido: [
+    {"show":"מֻ","say":"moo","parts":["מ","ֻ"],"partsSay":["m","oo"],"kind":"beat"},
+    {"show":"שֻׁ","say":"shoo","parts":["שׁ","ֻ"],"partsSay":["sh","oo"],"kind":"beat"}
+  ],
   wedo: [
     {"show":"אֻ","say":"oo","kind":"beat"},
     {"show":"בֻּ","say":"boo","kind":"beat"},
@@ -1527,6 +1688,11 @@ const ITEMS = {
   ],
  },
  "n:shuruk": {
+  ido: [
+    {"show":"מוּ","say":"moo","parts":["מ","וּ"],"partsSay":["m","oo"],"kind":"made"},
+    {"show":"שׁוּ","say":"shoo","parts":["שׁ","וּ"],"partsSay":["sh","oo"],"kind":"made"},
+    {"show":"פּוּרִים","say":"Poo-reem","parts":["Poo","reem"],"mean":"Purim","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"אוּ","say":"oo","kind":"beat"},
     {"show":"בּוּ","say":"boo","kind":"beat"},
@@ -1593,6 +1759,11 @@ const ITEMS = {
   ],
  },
  "n:sheva": {
+  ido: [
+    {"show":"לְךָ","say":"l'chaw","parts":["l'chaw"],"mean":"to you","real":true,"kind":"real"},
+    {"show":"בְּרָכָה","say":"b'raw-chaw","parts":["b'raw","chaw"],"mean":"a bracha","real":true,"kind":"real"},
+    {"show":"שְׁמַע","say":"sh'ma","parts":["sh'ma"],"mean":"hear","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"דְּבַשׁ","say":"d'vash","kind":"real","mean":"honey"},
     {"show":"בְּגֹץ","say":"b'gotz","kind":"made"},
@@ -1626,6 +1797,11 @@ const ITEMS = {
   ],
  },
  "n:sheva2": {
+  ido: [
+    {"show":"שֻׁלְחָן","say":"shool-chawn","parts":["shool","chawn"],"mean":"a table","real":true,"kind":"real"},
+    {"show":"מִדְבָּר","say":"mid-bawr","parts":["mid","bawr"],"mean":"the midbar","real":true,"kind":"real"},
+    {"show":"מִצְוָה","say":"mitz-vaw","parts":["mitz","vaw"],"mean":"a mitzvah","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"יִצְחָק","say":"Yitz-chawk","kind":"real","mean":"Yitzchak"},
     {"show":"צֻחְדֹּ","say":"tzooch-do","kind":"made"},
@@ -1659,6 +1835,11 @@ const ITEMS = {
   ],
  },
  "n:kaf-sheva": {
+  ido: [
+    {"show":"מֶלֶךְ","say":"me-lech","parts":["me","lech"],"mean":"a king","real":true,"kind":"real"},
+    {"show":"חֹשֶׁךְ","say":"cho-shech","parts":["cho","shech"],"mean":"darkness","real":true,"kind":"real"},
+    {"show":"דֶּרֶךְ","say":"de-rech","parts":["de","rech"],"mean":"a road","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"אֵיךְ","say":"aych","kind":"real","mean":"how"},
     {"show":"דָּתִךְ","say":"daw-sich","kind":"made"},
@@ -1725,6 +1906,11 @@ const ITEMS = {
   ],
  },
  "n:chataf": {
+  ido: [
+    {"show":"אֲשֶׁר","say":"a-sher","parts":["a","sher"],"mean":"that","real":true,"kind":"real"},
+    {"show":"אַהֲרֹן","say":"A-ha-ron","parts":["A","ha","ron"],"mean":"Aharon","real":true,"kind":"real"},
+    {"show":"אֱמֶת","say":"e-mes","parts":["e","mes"],"mean":"truth","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"אֱמֶת","say":"e-mes","kind":"real","mean":"truth"},
     {"show":"אֱחֵ","say":"e-chay","kind":"made"},
@@ -1758,6 +1944,10 @@ const ITEMS = {
   ],
  },
  "n:endpasach": {
+  ido: [
+    {"show":"שָׂמֵחַ","say":"saw-may-ach","parts":["saw","may","ach"],"mean":"happy","real":true,"kind":"real"},
+    {"show":"רוּחַ","say":"roo-ach","parts":["roo","ach"],"mean":"the wind","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"כֹּחַ","say":"ko-ach","kind":"real","mean":"strength"},
     {"show":"יֹחַ","say":"yo-ach","kind":"made"},
@@ -1791,6 +1981,11 @@ const ITEMS = {
   ],
  },
  "n:dagesh": {
+  ido: [
+    {"show":"תַּפּוּחַ","say":"tap-poo-ach","parts":["tap","poo","ach"],"mean":"an apple","real":true,"kind":"real"},
+    {"show":"מַצָּה","say":"matz-tzaw","parts":["matz","tzaw"],"mean":"matzah","real":true,"kind":"real"},
+    {"show":"שַׁבָּת","say":"shab-baws","parts":["shab","baws"],"mean":"Shabbos","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"אַבָּא","say":"ab-baw","kind":"real","mean":"Abba"}
   ],
@@ -1822,6 +2017,10 @@ const ITEMS = {
   ],
  },
  "n:katan": {
+  ido: [
+    {"show":"חָכְמָה","say":"choch-maw","parts":["choch","maw"],"mean":"wisdom","real":true,"kind":"real"},
+    {"show":"כָּל","say":"kol","parts":["kol"],"mean":"all","real":true,"kind":"real"}
+  ],
   wedo: [
     {"show":"כָּל","say":"kol","kind":"real","mean":"all"},
     {"show":"חָכְמָה","say":"choch-maw","kind":"real","mean":"wisdom"},
