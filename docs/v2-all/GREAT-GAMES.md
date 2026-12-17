@@ -75,6 +75,7 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
 | The Switch Yard RE-SCORE 2 (2026-12-17 14:40, e1ba83b9, SW-GDIR-4, REV3) | 3 | 3 | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 3 | no | `reviews/switch-yard-great.md` |
 | The Switch Yard RE-SCORE (2026-12-17 04:55, 905c6224) | 3 | 2 | 3 | 3 | 3 | 2 | 3 | 4 | 4 | 3 | no | `reviews/switch-yard-great.md` |
 | The Switch Yard (2026-12-17, d83cb80b) | 2 | 2 | 2 | 2 | 3 | 2 | 3 | 4 | 2 | 3 | no | `reviews/switch-yard-great.md` |
+| The Case Files RE-SCORE (2026-12-17 16:05, 5ec74831d, library sound in) | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 4 | 4 | 4 | no | `reviews/case-files-great.md` |
 | The Case Files (2026-12-17, 0b3d78a9) | 3 | 3 | 3 | 3 | 4 | 2 | 4 | 4 | 2 | 4 | no | `reviews/case-files-great.md` |
 | Snowline RE-SCORE (2026-12-17 15:45, 1042eb5d5, GDIR change 1 in) | 3 | 3 | 3 | 4 | 3 | 3 | 4 | 4 | 2 | 3 | no | `reviews/snowline-great.md` |
 | Snowline (2026-12-17, d8eec0fd; feel not measured) | 3 | 3 | 3 | 4 | 3 | 3 | 4 | 4 | 2 | 3 | no | `reviews/snowline-great.md` |
