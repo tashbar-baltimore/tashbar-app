@@ -1520,7 +1520,7 @@ const ITEMS = {
     {"show":"עֵץ","say":"aytz","kind":"real","mean":"a tree"},
     {"show":"עִשֵׁם","say":"ee-shaym","kind":"made"},
     {"show":"שֶׁכֵז","say":"she-chayz","kind":"made"},
-    {"show":"מֵבִשׁ","say":"may-vish","kind":"made"},
+    {"show":"מֵלִב","say":"may-liv","kind":"made"},
     {"show":"בֵּ   בֶּ","say":"bay","kind":"pick","ask":"Which one says \"bay\"?","answer":"בֵּ"},
     {"show":"עֵ  צָ  סֵ","say":"ay tzaw say","kind":"row"}
   ],

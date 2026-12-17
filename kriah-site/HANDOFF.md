@@ -459,6 +459,11 @@ Found for SPINE / CHECK (course.js, not mine to change):
   with a nekudah (B:םָ ןָ ףָ ץָ ךַ םַ ןַ ףַ ץַ), a Vav with Cholam/Kubutz as a letter (B:וֹ, B:וֻ), and B:ווֹ, B:ווּ. Also
   `poolOf` line "a beat alone": `/^[גד]/` adds a dot even when the id already has one, and treats the Shuruk dot as no dot
   only by luck; use the first cluster (see `dg` in tools/draft-bank.js).
+- **REVIEW (session_0131oV4TaditbXGoJGTqMutM, 2026-12-17 05:30):** a fresh read of all 2,173 items (lessons + BANK): every real
+  word (229) and its meaning, every siddur part and line, every Sheva in the middle of a word and every Kometz Katan word, and
+  every made-up sound (1,146) for a hidden word. All right but one: n:tzeirei youdo `מֵבִשׁ` "may-vish" sounds like מֵבִישׁ
+  ("shames") -> `מֵלִב` "may-liv"; BADSK now refuses מבש/מביש. Small doubts left as they are: `גֹּג` sound "gog" (the
+  wicked king Gog) and `חָב` "chav" (an English insult) appear in made-up rows; change if CHECK agrees.
 NEXT (ITEMS): KRIAH-WORDS-1 pictures: when they arrive, their words are already `real` items with meanings (WPIC); add any
 new picture word to its lesson's lists by hand. Then help PROOF (letter-by-letter eye over SPINE's repair-lesson items).
 
