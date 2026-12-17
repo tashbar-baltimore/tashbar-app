@@ -1,4 +1,4 @@
-/* v2/app/g6-math/dec7.js: Level 6 Math, multiply and divide decimals (MATH.NUM.L07.03 on the map; 6.NS.B.3).
+/* v2/app/g6-math/dec7.js: Level 6 Math, multiply and divide decimals (MATH.OPS.L07.02 on the map; 6.NS.B.3).
    I can multiply and divide decimals. Builds on g5-math pv6a (decimal places) and mul6 (multiply big numbers).
    Story: the Chanukah sefarim sale: donuts at $1.25, oil by the kilogram, the money split three ways.
    Model: count the places: 1.2 × 0.3 is 12 × 3 = 36, then 2 places: 0.36. Divide by a decimal: move both points (4.8 ÷ 0.6 = 48 ÷ 6).

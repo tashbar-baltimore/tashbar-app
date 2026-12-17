@@ -1,4 +1,4 @@
-/* v2/app/g6-math/eq7.js: Level 6 Math, one-step equations (MATH.ALG.L07.05 on the map; 6.EE.B.5, 6.EE.B.7).
+/* v2/app/g6-math/eq7.js: Level 6 Math, one-step equations (MATH.ALG.L07.06 on the map; 6.EE.B.5, 6.EE.B.7).
    I can solve a one-step equation. Builds on g5-math eq6 (find n with the bar model).
    Story: the sefarim sale's mystery prices: each is an equation he writes, then solves.
    Model: the bar with a letter (barq): he taps the move that undoes the equation, then writes n; the undo move does the same to both sides.

@@ -1,4 +1,4 @@
-/* v2/app/g6-math/expr7.js: Level 6 Math, write and evaluate expressions; square roots (MATH.ALG.L07.01 on the map; 6.EE.A.2, 6.EE.A.1).
+/* v2/app/g6-math/expr7.js: Level 6 Math, write and evaluate expressions; square roots (MATH.ALG.L07.04 on the map; 6.EE.A.2, 6.EE.A.1).
    I can write an expression and work it out. Builds on g5-math expr6 (write the steps as one expression) and g6-math exp7 (powers).
    Story: the sefarim sale's booth: a price rule with a letter in it, worked out for each order.
    Model: a letter stands for a number: "5 more than n" is n + 5; put the number in and work it out in the expression player.

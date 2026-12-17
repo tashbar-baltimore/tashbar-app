@@ -1,4 +1,4 @@
-/* v2/app/g6-math/frac7.js: Level 6 Math, multiply and divide fractions and mixed numbers (MATH.NUM.L07.04 on the map; 6.NS.A.1, 5.NF.B.4).
+/* v2/app/g6-math/frac7.js: Level 6 Math, multiply and divide fractions and mixed numbers (MATH.FRAC.L07.01 on the map; 6.NS.A.1, 5.NF.B.4).
    I can multiply and divide fractions. Builds on g3-math frac3a-e (fractions on a line, equal fractions).
    Story: the Chanukah sefarim sale's latke stand: recipes made bigger and smaller.
    Model: the fraction bar: 1/2 of 3/4 is half of the shaded part; dividing asks "how many fit?" (3 ÷ 1/4 = 12 quarters).
