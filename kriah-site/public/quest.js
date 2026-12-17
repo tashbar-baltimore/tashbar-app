@@ -56,7 +56,7 @@ function seat(F){ if(!F.querySelector('.qlip')) F.insertAdjacentHTML('beforeend'
   if(rm.layer && !rm.layer.isConnected){ const cv = Q.W.host.querySelector('canvas.kk3d'); if(cv) cv.after(rm.layer); else Q.W.host.prepend(rm.layer); }
   if(rm.lip && !rm.lip.isConnected){ F.appendChild(rm.lip); F.classList.add('painted'); }
   icons(F);
-  const put = () => { if(!Q || !Q.W.room) return; const r = Q.W.room.stand(); F.style.setProperty('--standTop', Math.round(r.top)+'px'); F.style.setProperty('--standL', Math.round(r.left)+'px'); F.style.setProperty('--standW', Math.round(r.right-r.left)+'px'); };
+  const put = () => { if(!Q || !Q.W.room) return; const r = Q.W.room.stand(); F.style.setProperty('--standTop', Math.round(r.top)+'px'); F.style.setProperty('--standL', Math.round(r.left)+'px'); F.style.setProperty('--standW', Math.round(r.right-r.left)+'px'); F.querySelectorAll('.qcard').forEach(fit); };
   put(); [400, 1000, 1900].forEach(ms => Q.W.after(ms, put)); addEventListener('resize', put); Q.unseat = () => removeEventListener('resize', put); }
 /* floating icons, not buttons (WORLD-PLAN 5): in the room the way out is a little door and his right answers go into a real chest;
    objects that float softly, a carved plate with the name under each (drawn in code until the ROOMS-2 sprites come) */
@@ -130,7 +130,13 @@ function next(){
 }
 
 /* ---- the card: it floats in from the sky ---- */
+/* in a room a card must fit between the top of the screen and the stand it rests on (a painted stand can sit high: the Letter
+   Fortress's is at 52% of a 1366x768 screen); a card too tall is drawn smaller, never pushed off the top (ROOMS-ART, for ROOMS-STAGE) */
+function fit(c){ const F = c.closest('.kkfront.inroom'); if(!F || !c.isConnected) return; c.style.zoom = '';
+  const top = parseFloat(getComputedStyle(F).getPropertyValue('--standTop')) || innerHeight*.72, room = top - 70 - 6, h = c.offsetHeight;
+  if(h > room && room > 120) c.style.zoom = (room / h).toFixed(3); }
 function card(stage, inner, cls){ const c = document.createElement('div'); c.className = 'qcard ' + (cls||''); c.innerHTML = inner; stage.appendChild(c);
+  fit(c); c.querySelectorAll('img').forEach(i => i.addEventListener('load', () => fit(c), {once: true}));
   requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('in'))); snd('word');
   const pad = c.querySelector('.qpad'); if(pad) Q.W.tap(pad, () => { const d = c.querySelector('.qdots'); if(d.children.length >= 8) d.innerHTML = '';   // he claps on the drum: one light a beat
     d.insertAdjacentHTML('beforeend', '<i></i>'); snd('tap'); pad.classList.remove('hit'); void pad.offsetWidth; pad.classList.add('hit'); const r = pad.getBoundingClientRect(); Q.W.R.burst(r.left+r.width/2, r.top+r.height/2, 14, ['#ffd34d','#fff'], 160, .6); });
