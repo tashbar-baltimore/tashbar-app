@@ -86,7 +86,8 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     const before = await p.evaluate(()=>JSON.stringify(window.__kriah.K.S.items));
     await p.click('[data-go=build]'); await p.waitForSelector('.build .btile, .panel h2');
     if (await p.$('.build')) {
-      const want = await p.evaluate(()=>document.querySelector('.build .big').textContent.match(/[\u05D0-\u05EA][\u0591-\u05C7]*/g));
+      const want = await p.evaluate(()=>window.__kriah.piecesOf(document.querySelector('.build .big').textContent));
+      ok(!(await p.$$eval('.btile', bs=>bs.some(b=>/^[\u05D5\u05D9][\u05B9\u05BC]?$/.test(b.textContent)))), 'no tile is a lone Cholam/Shuruk Vav or helper Yud: it goes with its beat');
       const wrong = await p.$$eval('.btile', (bs,w)=>bs.findIndex(b=>!w.includes(b.textContent)), want);
       if (wrong>=0) { await p.click(`.btile >> nth=${wrong}`); ok(/Look again/.test(await p.textContent('.bhint')), 'a look-alike piece gets "Look again" with the clue'); }
       for (const w of want) await p.click(`.btile:not(.used):text-is("${w}")`);
