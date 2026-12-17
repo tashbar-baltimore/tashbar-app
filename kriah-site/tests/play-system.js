@@ -46,6 +46,20 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  ok(L.golds<=1, vp.width+': one gold button at a time in the lesson');
  ok(await p.evaluate(()=>{ const r=(window.__kriah.K.S.sys||{}).r||{}; return (r['L:כּ']||[]).some(x=>x[1]); }), vp.width+': Kaf is in his record as read right');
 
+ {  // THE GROWN-UP SEES THE SYSTEM (PROMPT B8): the map's "In the course" card, after the repair and the Kaf lesson
+  await p.evaluate(()=>{ window.__kriah.K.S.checkupDone=true; const b=document.querySelector('[data-door=grownups]'); if(b) b.click(); }); await p.waitForTimeout(800);
+  const hasMap = await p.evaluate(()=>{ const b=[...document.querySelectorAll('[data-go=map]')].find(x=>x.offsetParent); if(b){ b.click(); return true; } return [...document.querySelectorAll('button')].filter(x=>x.offsetParent).map(x=>x.textContent.trim().slice(0,20)).join('|'); }); await p.waitForTimeout(500);
+  ok(hasMap===true, vp.width+': the grown-up page has a way to the map'+(hasMap===true?'':' (buttons: '+hasMap+')'));
+  const cc = await p.evaluate(()=>{ const c=document.querySelector('.panel.course'); if(c) c.scrollIntoView(); const r=c&&c.getBoundingClientRect(), top=c&&document.elementFromPoint(r.left+r.width/2, Math.max(r.top+20,1)); return c ? {seen: !!top && c.contains(top), now:KriahCourse.SEQ[KriahCourse.at(window.__kriah.K.S)].t, t:c.innerText, lands:c.querySelectorAll('.lands li').length, golds:document.querySelectorAll('.gold:not([hidden])').length} : null; });
+  ok(!!cc && cc.seen, vp.width+': the grown-up map shows the "In the course" card on top');
+  if(cc){ ok(cc.t.includes('Now: '+cc.now), vp.width+': it says where he is ('+cc.now+')');
+   ok(cc.lands===C.LANDS.length || cc.lands>=8, vp.width+': it shows each land ('+cc.lands+')');
+   ok(/Solid: \d+/.test(cc.t) && /Right once: \d+/.test(cc.t) && /Slipping: \d+/.test(cc.t), vp.width+': it counts solid, right once and slipping');
+   ok(/Repair lessons: .*Beis/i.test(cc.t), vp.width+': it lists the repair lesson he had (Beis)');
+   ok(!/\b(L|N|B|RU|PH):|undefined|NaN|null/.test(cc.t), vp.width+': no codes or blanks on the card');
+   ok(cc.golds<=1, vp.width+': one gold button on the map page');
+   if(vp.width===390){ await p.screenshot({path:path.join(out,'system-card-390.png')}); } } }
+
  if(vp.width===1366){   // ONE LADDER (PROMPT B7): a rank is lands of the course passed, nothing else; a rank once earned stays; the race never counts
   const LANDS=[2,5,6,7,8], endOf=u=>C.SEQ.reduce((e,x,i)=>x.u===u?i:e,-1);
   const rk = await p.evaluate(([LANDS,ends])=>{ const K=window.__kriah.K, S=K.S, keep=JSON.stringify(S), out=[];
