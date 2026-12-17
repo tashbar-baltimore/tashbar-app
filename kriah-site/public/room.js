@@ -211,6 +211,13 @@ export function createRoom(THREE, canvas, opts){
   return api;
 }
 
+/* the painted room alone, with no 3D (reduced motion, or a device without WebGL): ready resolves true when its pictures are in */
+export function paintedRoom(opts){ opts = opts || {}; const lit = (opts.lights||[]).slice(), key = roomOf(opts.land); let P = null;
+  const api = {canvas: document.createElement('div'), room: key, painted: true, layer: null, lip: null, step(){}, stop(){ if(P) P.unpaint(); }};
+  api.canvas.className = 'kk3d';
+  api.ready = paint(key, lit, opts.art || 'art/').then(p => { P = p; if(p){ Object.assign(api, p); if(opts.debug) window.__kkr = {L: p.L, key, painted: true}; } return !!p; });
+  return api; }
+
 /* ---- the painted room: the WAITING picture (or GLORY when every light is on) as two sharp halves, his lights as sprites on the spots
    measured from the order's -spots picture (rooms.json, % of the 2048x1152 picture), the stand lip picture in front of the card.
    The picture covers the screen (a phone sees its middle); the card rests on the stand box rooms.json gives. ---- */

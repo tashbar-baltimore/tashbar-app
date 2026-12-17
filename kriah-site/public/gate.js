@@ -350,6 +350,8 @@ async function land3(o, K){
 }
 async function land(o){
   const K = await world3(); if(K && K.M.createLand){ const r = await land3(o, K); if(r) return r; }
+  if(o.room){ const Rm = await import('./room.js').catch(() => null), P = Rm && Rm.paintedRoom ? Rm.paintedRoom(Object.assign({art:'art/', debug:/[?&]debug\b/.test(location.search)}, o.room)) : null;   // no 3D: the painted room, when its pictures are in (ROOMS-STAGE)
+    if(P && await P.ready){ const r = await land3(o, {Rm:{createRoom:() => P}, M:{}}); if(r) return r; } }
   const {sc, front} = await mount('land', o.pic, o.label, o.from||(wentIn?'warm':'white')); const R=run;
   R.cam.z=1.3; R.cam.y=-5; R.fly({z:1.04,y:0}, 5200, ease.out); snd('enter');
   const G = guide(front, o.pose==null?1:o.pose, o.line, 'land');
