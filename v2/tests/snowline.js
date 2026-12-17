@@ -79,6 +79,13 @@ module.exports = async function (browser) {
         await pg.waitForFunction(() => { const s = window.__snow.state(); return !s.R || (s.armed && window.__snow.W.gatesUp()); }, null, { timeout: 60000 });
         const s = await pg.evaluate(() => { const s = window.__snow.state(); return { R: !!s.R, cur: s.cur, again: /Again/.test(document.querySelector('.sl-qt small') ? document.querySelector('.sl-qt small').textContent : '') }; });
         if (!s.R) break;
+        if (g === 0) {   /* GDIR change 9: the slope plays the recorded loop (GKIT.music), and every sound the game names is in the build */
+          const mu = await pg.evaluate(() => window.GKIT && window.GKIT.state.music);
+          const src = fs.readFileSync(path.join(dist, 'games', 'snowline', 'game.js'), 'utf8'), named = [...new Set(src.match(/\/sounds\/[\w-]+\.mp3/g) || [])], gone = named.filter(n => !fs.existsSync(path.join(dist, n.slice(1))));
+          if (mu !== 'game-music-play' && mu !== 'game-music-boss') out.fails.push('Snowline ' + tag + ': no recorded music on the slope (GKIT.music: ' + mu + ')');
+          else if (named.length < 10 || gone.length) out.fails.push('Snowline ' + tag + ': sounds missing from the build: ' + (gone.join(', ') || 'only ' + named.length + ' named'));
+          else out.oks.push('Snowline ' + tag + ': the slope plays ' + mu + '; all ' + named.length + ' recorded sounds are in the build');
+        }
         if (howNext) {   /* SNOW-GDIR-1 review: after a miss and Ski on, How to do it at the next gate explains that gate, not the missed one */
           howNext = false; await pg.click('#how'); await pg.waitForTimeout(250);
           const old = await pg.evaluate(() => !!document.querySelector('#why .sl-rem'));
