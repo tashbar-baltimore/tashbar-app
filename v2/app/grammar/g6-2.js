@@ -67,7 +67,7 @@ GRU({
     P(WHAT, '<b>Carried the books in from the rain.</b>', S3, 1, 'Who carried them? It never says: a <b>fragment</b>.', { hint: 'Who carried them?' }),
     P(WHAT, '<b>The doors opened, the boys came in.</b>', S3, 2, 'Two sentences with only a comma: a <b>run-on</b>.', { hint: 'Count the sentences. What joins them?' }),
     P(FIX, '<b>The hall was cold we kept our coats on.</b>', ['The hall was cold, so we kept our coats on.', 'The hall was cold, we kept our coats on.', 'The hall was cold so, we kept our coats on.'], 0, 'A comma and <b>so</b>: <b>The hall was cold, so we kept our coats on.</b>', { hint: 'A comma alone is not enough.' }),
-    W('Who is right?', '<b>Carry the chairs inside.</b> What is it?', ['Avrumi', 'A fragment. It has no subject.'], ['Yehuda', 'A sentence. You is the hidden subject.'], 1, 'It is a command. The subject is the hidden <b>you</b>, so it is a whole <b>sentence</b>.', { c: ['Binyamin', 'A run-on. It has two parts.'], pay: 'Yehuda got it!' })
+    W('Who is right?', '<b>Carry the chairs inside.</b> What is it?', ['Avrumi', 'A fragment. It has no subject.'], ['Binyamin', 'A sentence. You is the hidden subject.'], 1, 'It is a command. The subject is the hidden <b>you</b>, so it is a whole <b>sentence</b>.', { c: ['Yehuda', 'A run-on. It has two parts.'], pay: 'Binyamin got it!' })
   ],
   levels: ['Level 1: sentence, fragment or run-on', 'Level 2: find and fix', 'Level 3: build it'],
   L1: [
@@ -125,7 +125,7 @@ GRU({
     B('Two boys stacked the books.', SUBJ, 'Now it says who: <b>Two boys</b>.', ['because'], { show: S('___ stacked the books.') }),
     B('We waited inside until the rain stopped.', JOIN, 'Now it is one whole thought.', [','], { show: S('We waited inside. Until the rain stopped.') }),
     F('Tap every fragment.', ['Because the roof leaked.', 'Sit down.', 'Wet from the rain.', 'Akiva smiled.', 'The tables by the door.'], ['Because the roof leaked.', 'Wet from the rain.', 'The tables by the door.'], 'Fragments: <b>Because the roof leaked. Wet from the rain. The tables by the door.</b> <b>Sit down.</b> is a command.'),
-    W('Who is right?', '<b>Hang up your wet coat.</b> What is it?', ['Avrumi', 'A fragment. It has no subject.'], ['Yehuda', 'A run-on. It has two verbs.'], 2, 'It is a command. The subject is the hidden <b>you</b>: a <b>sentence</b>.', { c: ['Binyamin', 'A sentence. You is the hidden subject.'] }),
+    W('Who is right?', '<b>Hang up your wet coat.</b> What is it?', ['Binyamin', 'A fragment. It has no subject.'], ['Yehuda', 'A run-on. It has two verbs.'], 2, 'It is a command. The subject is the hidden <b>you</b>: a <b>sentence</b>.', { c: ['Avrumi', 'A sentence. You is the hidden subject.'] }),
     P(FIX, '<b>Akiva sold ten books, Ezra sold six.</b>', ['Akiva sold ten books. Ezra sold six.', 'Akiva sold ten books, Ezra, sold six.', 'Akiva sold ten books Ezra sold six.'], 0, 'Two sentences: <b>Akiva sold ten books. Ezra sold six.</b>')
   ],
   done: { say: 'I can find and fix fragments and run-ons!', pic: '/pics/lang-mech7-chesed-sale.webp', alt: 'Boys set out blankets, scarves and rugelach at the chesed sale',
