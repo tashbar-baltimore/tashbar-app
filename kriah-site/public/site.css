@@ -756,7 +756,7 @@ body.kkcalm .qcard{transition-duration:.9s}body.kkcalm .qbanner{animation-durati
 .kkroompic .kkrp.glory{opacity:0;transition:opacity 2.4s ease}.kkroompic .kkrp.glory.in{opacity:1}
 .kkrl{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
 .kkrl img{position:absolute;inset:0;width:100%;height:100%}
-.kkrl .lit{opacity:0;transition:opacity 1.2s}.kkrl.on .lit{opacity:1;animation:kkrlb 3.6s ease-in-out var(--d,0s) infinite}
+.kkrl .lit{opacity:0;transition:opacity 1.2s}.kkrl .off{filter:brightness(.5) saturate(.6)}.kkrl.on .lit{filter:drop-shadow(0 0 6px #ffd34d) drop-shadow(0 0 16px #ff9d1a)}   /* an unlit one is dim, a lit one glows: he sees at a glance which lights are his */.kkrl.on .lit{opacity:1;animation:kkrlb 3.6s ease-in-out var(--d,0s) infinite}
 .kkrl.flare .lit{animation:kkrlflare 1.4s ease-out}
 @keyframes kkrlb{50%{opacity:.82}}
 @keyframes kkrlflare{0%{opacity:0;transform:scale(.6)}40%{opacity:1;transform:scale(1.6)}100%{transform:scale(1)}}
