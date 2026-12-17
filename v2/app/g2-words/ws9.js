@@ -236,6 +236,7 @@ WSU({
 "say": "catch"
 }
 ],
+"c": "kach",
 "right": 1,
 "why": "After short a, /ch/ at the end is <b>tch</b>. <b>catch</b>.",
 "pay": "Avi used the tch rule!",

@@ -17,9 +17,10 @@ Session session_019CjfB6DGCuJjAeUUC4VjGr, 2026-12-17 (PROMPT-V6 seat 5).
 - Until WS-KIT-2 arrives, the openings use the kit backgrounds (`ws-bg-*`).
 
 ## Next (exact)
-1. While WS-G2-B waits for review (review gate): add `who.c` (a third, non-word misspelling) to ws1-ws15 so their Who's right? shows 3 spellers (MISTAKES 63); test G2ONLY ws1-ws15 at both sizes; ask a re-review line.
-2. When WS-G2-B comes back: fix every point, then Units 21-25 (ou/ow, oy/oi, variant vowels, aw/au/al, short ea/ou/y), same way.
-3. Snowline levels WS16+ are seat 1G's (`node v2/app/games/snowline/mk-ws.js`); until then the game half says Coming soon.
+1. DONE 2026-12-17: `who.c` in ws1-ws15 (3 spellers; 30 OK, 0 fails); re-review asked (WS-G2-A-WHO). `decodable.py` now counts `c` like `say`.
+2. While WS-G2-B waits (review gate: build nothing new): review the oldest batch I did not build, or bring in pictures that came back (WS-KIT-2 if it was sent).
+3. When WS-G2-B comes back: fix every point, then Units 21-25 (ou/ow, oy/oi, variant vowels, aw/au/al, short ea/ou/y), same way.
+4. Snowline levels WS16+ are seat 1G's (`node v2/app/games/snowline/mk-ws.js`); until then the game half says Coming soon.
 
 ## How to check
 - `python3 docs/v2-all/program/decodable.py` (0 READS for each unit).
