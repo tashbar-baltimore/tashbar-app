@@ -789,5 +789,8 @@ document.addEventListener('pointerdown', () => actx(), {once:true});
 window.QS = {$, $$, esc, money, shuffle, store, THEMES, MUSIC, COLORS, pic, picInto, applyLook, music, stopMusic, play, SFX, toast,
   home, pickGame, gameTitle, credits, closeOv, showOv, myGames, setMyGames, builtIn, findGame, gameName, nRows, nCats, valueOf};
 updateTop();
+/* ?game=<id> opens one ready-made game straight away, for a link sent to a teacher (HoS 2026-12-17: "a normal link") */
+const wantGame = new URLSearchParams(location.search).get('game');
+if (wantGame && !window.QS_ONLY) { const b = builtIn().find(x => x.id === wantGame); if (b) window.QS_ONLY = b; }
 document.addEventListener('DOMContentLoaded', () => { if (window.QSM && window.QSM.init) window.QSM.init(); home(); });
 })();
