@@ -13,6 +13,8 @@ const cons = (b,m) => { if('בכפת'.includes(b)) b = m.includes('\u05BC') ? b+
 function spell(w){
   if(w==='ה׳') return 'hashem';
   const C = Lib.clusters(Lib.KATAN_WORDS.includes(w) ? w.replace('\u05B8','\u05C7') : w); let out='';
+  // a Kometz before a quiet Sheva is short, "o": the dot in the ב ג ד כ פ ת after the Sheva shows it is quiet (צָרְכִּי "tzor-ki")
+  const quietAfter = new Set(); C.forEach((c,i)=>{ const n=C[i+1], n2=C[i+2]; if(c.m.includes('\u05B8') && n && n.m.includes('\u05B0') && n2 && 'בגדכפת'.includes(n2.b) && n2.m.includes('\u05BC')){ c.m=c.m.replace('\u05B8','\u05C7'); quietAfter.add(i+1); } });
   for(let i=0;i<C.length;i++){ const {b,m}=C[i], n=C[i+1], dag=m.includes('\u05BC'), vk=[...m].find(x=>V[x]);
     if(b==='ו' && !vk && dag && (i===0 || !/[\u05B0-\u05BB\u05C7]/.test(C[i-1].m))){ out+='oo'; continue; }               // shuruk
     if(b==='ו' && m==='\u05B9' && i>0 && !/[\u05B0-\u05BB\u05C7]/.test(C[i-1].m)){ out+='o'; continue; }                   // cholam male
@@ -25,12 +27,12 @@ function spell(w){
     if(vk) out += V[vk];
     else if(m.includes('\u05B0') && i===0) out += "'";
     // a Sheva in the middle after a long nekudah or under a doubled letter is said ("sh'")
-    else if(m.includes('\u05B0') && i>0 && (dag || /[\u05B8\u05B5\u05B9]/.test(C[i-1].m) || C[i-1].m.includes('\u05B0'))) out += "'";
+    else if(m.includes('\u05B0') && i>0 && !quietAfter.has(i) && (dag || /[\u05B8\u05B5\u05B9]/.test(C[i-1].m) || C[i-1].m.includes('\u05B0'))) out += "'";
     if(n && n.b==='ו' && n.m==='\u05B9' && vk){ /* the next Vav is a letter */ }
   }
   return out; }
 // compare loosely: no hyphens or marks, doubled letters once, short sounds the same however written
-const norm = s => s.toLowerCase().replace(/(a|e)h(?=[-' ]|$)/g,'$1').replace(/[()\-' ]/g,'').replace(/ee/g,'i').replace(/(.)\1+/g,'$1');
+const norm = s => s.toLowerCase().replace(/(a|e)h(?=[-' ]|$)/g,'$1').replace(/[()\-' ]/g,'').replace(/ee/g,'i').replace(/(sh|ch|ts)\1/g,'$1').replace(/(.)\1+/g,'$1');   // a doubled letter (dagesh) is written twice: hash-sha-ar
 let words = 0;
 Lib.BOOKS.forEach(b => b.L.forEach(l => {
   if(l.words.length !== l.sounds.length) bad(`${b.id}: ${l.words.length} words but ${l.sounds.length} sounds: ${l.he}`);
@@ -52,5 +54,16 @@ K.BANK.filter(i=>i.step==='sheva').slice(0,4).forEach(i=>right(i.id)); sh = Lib.
 assert.ok(sh.find(x=>x.b.id==='garden').open && sh.find(x=>x.b.id==='garden').lines.length===7, 'Sheva at the start opens "In the garden" without its Vav line');
 assert.ok(!sh.find(x=>x.b.id==='brachos').open && !sh.find(x=>x.b.id==='morning').open, 'siddur books wait');
 assert.strictEqual(Lib.nextBook(sh).b.id, 'kometz1');
+assert.ok(!sh.find(x=>x.b.id==='many').open, '"Many things" waits for the helper Yud');
+['long','sheva2','vav','yud'].forEach(st=>K.BANK.filter(i=>i.step===st).slice(0,4).forEach(i=>right(i.id))); sh = Lib.shelf(K);
+assert.ok(sh.find(x=>x.b.id==='many').open && !sh.find(x=>x.b.id==='friends').open, 'the helper Yud opens "Many things"; "Good friends" waits for Chataf');
+['quiet','chataf'].forEach(st=>K.BANK.filter(i=>i.step===st).slice(0,4).forEach(i=>right(i.id))); sh = Lib.shelf(K);
+assert.ok(sh.find(x=>x.b.id==='friends').open, 'Chataf opens "Good friends"');
+assert.ok(!sh.find(x=>x.b.id==='sukkah').open && !sh.find(x=>x.b.id==='moon').open, 'the Dagesh and end-Pasach books wait');
+K.BANK.filter(i=>i.step==='dagesh').slice(0,4).forEach(i=>right(i.id)); sh = Lib.shelf(K);
+assert.ok(sh.find(x=>x.b.id==='sukkah').open && !sh.find(x=>x.b.id==='moon').open, 'A dot that works twice opens "In the sukkah"; "A happy boy" waits for Pasach at the end');
+K.BANK.filter(i=>i.step==='endpasach').slice(0,4).forEach(i=>right(i.id)); sh = Lib.shelf(K);
+assert.ok(sh.find(x=>x.b.id==='moon').open, 'Pasach at the end opens "A happy boy"');
+assert.ok(!sh.find(x=>x.b.id==='adon').open && !sh.find(x=>x.b.id==='shachar').open, 'Adon Olam and the morning brachos wait for whole siddur lines');
 console.log(fails ? `library: ${fails} problem(s)` : `library: OK (${Lib.BOOKS.length} books, ${words} words, every sound spelled back)`);
 process.exit(fails ? 1 : 0);
