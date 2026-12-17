@@ -16,7 +16,7 @@ let Q = null;   // the quest that is running
 
 /* o: {S (his state), day, name, save(now), start(it), clip(it, mark), onDone(result), onStop()} */
 async function play(o){
-  const Co = C(), i = o.ear ? 'ear:'+o.ear : Co.at(o.S), L = Co.lesson(i, o.S, o.day);   // a listening game from the Warm-up Garden never moves him on the road if(!L) return o.onStop();
+  const Co = C(), i = o.ear ? 'ear:'+o.ear : Co.next ? Co.next(o.S) : Co.at(o.S), L = Co.lesson(i, o.S, o.day); if(!o.ear && Co.begin) Co.begin(o.S, L.id);   // THE ONE SYSTEM: a repair lesson first when one is due   // a listening game from the Warm-up Garden never moves him on the road if(!L) return o.onStop();
   const land = L.land, open = L.kind!=='check';
   const W = await GK().land({pic: land.pic + (open ? '-open' : '-closed'), label: L.t, line: L.again ? 'Again today, so it gets strong. You can do it!' : L.hook});
   Q = {o, L, W, i, steps: plan(L), k: 0, right: 0, score: 0, total: 0, firstTry: {}};
@@ -85,7 +85,7 @@ function read(s, stage, ad){
     <div class="qbtns"><button class="qok" data-a="1">&#10003; Right</button><button class="qno" data-a="0">Not yet</button></div>`;
   ad.hidden = false; const t0 = performance.now();
   ad.querySelectorAll('[data-a]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.done) return; ad.dataset.done = '1'; const ok = b.dataset.a==='1';
-    if(!it.ear) Q.o.clip(rec, ok ? 'RIGHT' : 'WRONG'); const ms = performance.now()-t0, tw = !ok && !it.ear && Q.o.twins ? Q.o.twins(it) : []; if(!it.ear && Q.o.record && !tw.length) Q.o.record(it, ok, ms); if(it.show && !it.ear) C().mark(Q.o.S, it.show, ok); Q.o.save();
+    if(!it.ear) Q.o.clip(rec, ok ? 'RIGHT' : 'WRONG'); const ms = performance.now()-t0, tw = !ok && !it.ear && Q.o.twins ? Q.o.twins(it) : []; if(!it.ear && Q.o.record && !tw.length) Q.o.record(it, ok, ms); const mo = {day:Q.o.day, hint:!!s.again, src:s.ph==='review'?'w':'l', kind:it.kind}; if(it.show && !it.ear && (ok || !tw.length)) C().mark(Q.o.S, it.show, ok, mo); Q.o.save();
     const fk = (s.score ? 'k:' : '') + id, firstTime = !Q.firstTry[fk]; Q.firstTry[fk] = 1;   // the check counts its own first tries
     if(s.score && firstTime){ Q.total++; if(ok) Q.score++; }
     if(ok){ if(firstTime){ Q.right++; const ch = Q.W.front.querySelector('.qchest b'); ch.textContent = Q.right; ch.parentNode.classList.remove('pop'); void ch.offsetWidth; ch.parentNode.classList.add('pop'); }
@@ -94,7 +94,7 @@ function read(s, stage, ad){
       else { fly(c, true); snd('coin', Q.right); say(cheer(Q.right, performance.now()-t0)); setTimeout(next, 750); } }
     else if(tw.length){ fly(c, false);   // which look-alike did he say? (so the gap finder sees a mix-up, not only "not yet")
       ad.innerHTML = `<p class="qwhat">What did he say?</p><div class="qbtns">${tw.map(o=>`<button class="qno" data-tw="${esc(o.code)}">${o.label}</button>`).join('')}<button class="qno" data-tw="">Something else</button></div>`;
-      ad.querySelectorAll('[data-tw]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.tw) return; ad.dataset.tw = '1'; Q.o.record(it, false, ms, b.dataset.tw || null); delete ad.dataset.tw;
+      ad.querySelectorAll('[data-tw]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.tw) return; ad.dataset.tw = '1'; Q.o.record(it, false, ms, b.dataset.tw || null); C().mark(Q.o.S, it.show, false, Object.assign({}, mo, {code:b.dataset.tw || null})); Q.o.save(); delete ad.dataset.tw;
         fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); })); }
     else { fly(c, false); fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); } }));
 }
@@ -167,7 +167,7 @@ function stretch(s, stage, ad){ const moves = [['Stand up tall like a guard!','ð
 
 /* the end: the check decides (80%); a new jewel; the castle opens at the end of a land */
 function end(s, stage, ad){
-  const o = Q.o, r = typeof Q.i==='string' ? {pass:true, next:-1, landDone:false, land:Q.L.land} : C().finish(o.S, Q.i, Q.score, Q.total, o.day); o.save(true); setPhase('end');
+  const o = Q.o, r = typeof Q.i==='string' && !Q.i.startsWith('rep:') ? {pass:true, next:-1, landDone:false, land:Q.L.land} : C().finish(o.S, Q.i, Q.score, Q.total, o.day); o.save(true); setPhase('end');
   const nextL = C().SEQ[r.next];
   Q.W.G.pose(r.pass ? 3 : 4);
   const stars = Q.total ? (Q.score===Q.total ? 3 : Q.score/Q.total>=.8 ? 2 : 1) : 3;
