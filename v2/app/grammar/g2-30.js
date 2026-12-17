@@ -47,7 +47,7 @@ GRU({
     T('Hop hid under the chair, and the tooth was in the jam.', ['under', 'in'], PREP, '<b>Under</b> the chair. <b>In</b> the jam.', { hint: 'Which words tell where, before a noun?' }),
     P(FITS, S('The toast is ___ the plate. (It is on top of it.)'), ['under', 'on', 'behind'], 1, 'On top: <b>on</b> the plate.', { hint: 'Read the note.' }),
     B('Hop hid under the chair.', 'Build it.', 'Below the chair: <b>under</b>.', ['hiding'], { show: S('Where did Hop hide? Below the chair.'), hint: 'Below means under.' }),
-    W('Who\'s right?', 'Which word fits? Eli sits ___ Abba. (He is next to Abba.)', ['Binyamin', 'Behind. He sits in back.'], ['Yossi', 'By. By means next to.'], 1, 'Next to: <b>by</b>. Behind means in back of. Under means below.', { c: ['Dovid', 'Under. He sits down low.'], hint: 'Read the note: next to.', pay: 'Yossi got it!' })
+    W('Who\'s right?', 'Which word fits? Eli sits ___ Abba. (He is next to Abba.)', ['Binyamin', 'Behind. He sits in back.'], ['Yehuda', 'By. By means next to.'], 1, 'Next to: <b>by</b>. Behind means in back of. Under means below.', { c: ['Dovid', 'Under. He sits down low.'], hint: 'Read the note: next to.', pay: 'Yehuda got it!' })
   ],
   levels: ['Level 1: find the preposition', 'Level 2: pick the right one', 'Level 3: build it'],
   L1: [
@@ -60,7 +60,7 @@ GRU({
   ],
   L2: [
     P(FITS, S('Hop is ___ the jar. (Hop is in back of it.)'), ['behind', 'in', 'on'], 0, 'In back of: <b>behind</b>.'),
-    W('Who\'s right?', 'Which word fits? The tooth is ___ the toast. (It is on top of it.)', ['Avrumi', 'On. On means on top.'], ['Avi', 'Under. The tooth is little.'], 0, 'On top: <b>on</b>. Under means below. Behind means in back of.', { c: ['Shaul', 'Behind. It is hard to see.'] }),
+    W('Who\'s right?', 'Which word fits? The tooth is ___ the toast. (It is on top of it.)', ['Avrumi', 'On. On means on top.'], ['Avi', 'Under. The tooth is little.'], 0, 'On top: <b>on</b>. Under means below. Behind means in back of.', { c: ['Naftali', 'Behind. It is hard to see.'] }),
     So(SORT, PN, [['on', 0], ['plate', 1], ['by', 0], ['looked', 1]], 'Prepositions: <b>on, by</b>.'),
     P(FITS, S('Shmuli sits ___ Eli. (He is next to Eli.)'), ['by', 'in', 'under'], 0, 'Next to: <b>by</b>.'),
     P('Which word is a preposition?', S('Hop sat behind the bread box.'), ['sat', 'behind', 'box'], 1, '<b>Behind</b> the bread box: it tells where.'),
@@ -100,7 +100,7 @@ GRU({
     T('Hop is on the cloth, and Eli is by the table.', ['on', 'by'], PREP, '<b>On</b> the cloth. <b>By</b> the table.'),
     B('Hop hid under the chair.', 'Build it.', 'Below: <b>under</b> the chair.', ['hiding'], { show: S('Where did Hop hide? Below the chair.') }),
     P(FITS, S('Hop hides ___ the bread box. (Hop is in back of it.)'), ['on', 'behind', 'in'], 1, 'In back of: <b>behind</b>.'),
-    W('Who\'s right?', 'Which word fits? The cup is ___ the jar. (It is next to the jar.)', ['Yehuda', 'In. A jar can hold a cup.'], ['Chaim', 'Under. The jar is on top.'], 2, 'Next to: <b>by</b>. In means inside. Under means below.', { c: ['Shimon', 'By. By means next to.'] }),
+    W('Who\'s right?', 'Which word fits? The cup is ___ the jar. (It is next to the jar.)', ['Yehuda', 'In. A jar can hold a cup.'], ['Chaim', 'Under. The jar is on top.'], 2, 'Next to: <b>by</b>. In means inside. Under means below.', { c: ['Binyamin', 'By. By means next to.'] }),
     So(SORT, PN, [['in', 0], ['toast', 1], ['under', 0], ['bit', 1]], 'Prepositions: <b>in, under</b>.'),
     P(FITS, S('The tooth is ___ the plate. (It is on top of it.)'), ['by', 'under', 'on'], 2, 'On top: <b>on</b>.'),
     B('The tooth was in the jam.', 'Build it.', 'Inside: <b>in</b> the jam.', ['jams'], { show: S('Where was the tooth? Inside the jam.') }),

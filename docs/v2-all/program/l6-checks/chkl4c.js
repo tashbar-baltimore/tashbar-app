@@ -31,7 +31,7 @@ const thermOf = h => { const sv = (String(h).match(/<svg[^>]*aria-label="a therm
 /* the number line: labels at y=70, dots (circles) */
 const lineOf = h => { const sv = (String(h).match(/<svg[^>]*aria-label="a number line[\s\S]*?<\/svg>/) || [])[0]; if (!sv) return null;
   const f = scale([...sv.matchAll(/<text x="([\d.]+)" y="70"[^>]*>([^<]*)<\/text>/g)].map(m => [+m[1], deg(m[2])]));
-  const d = [...sv.matchAll(/<circle cx="(-?[\d.]+)"/g)].map(m => Math.round(f(+m[1]) * 1e6) / 1e6); return d.some(v => v < -10 || v > 10) ? 'a dot off the number line' : d; };
+  const d = [...sv.matchAll(/<circle cx="(-?[\d.]+)"/g)].map(m => Math.round(f(+m[1]) * 1e6) / 1e6); if (d.some(v => v < -10 || v > 10)) return 'a dot off the number line'; if (d.some((v, i) => d.some((w, j) => j !== i && Math.abs(v - w) < 3))) return 'two dots under 3 apart: their labels touch (MATH-L4-C)'; return d; };
 /* the grid: bottom labels (text-anchor middle, a number) give x, left labels (text-anchor end) give y; dots with a letter */
 const gridOf = h => { const sv = (String(h).match(/<svg[^>]*aria-label="a grid[\s\S]*?<\/svg>/) || [])[0]; if (!sv) return null;
   const T = [...sv.matchAll(/<text x="([\d.]+)" y="([\d.]+)" text-anchor="(middle|end)"[^>]*>(\d+)<\/text>/g)];
