@@ -54,4 +54,11 @@ When everything is done: one line in HANDOFF for the HoS saying what changed and
 - Job 7 sweep (1366x768): boy, crew boy, staff and parent go through the gate with no page errors. The crew boy, staff and parent reach their rooms (My Room, Headquarters, Parent Clubhouse). The preview boy 1111 is "in class", so only Start opens; the other doors stay shut. This was the same before tonight's work (checked against the earlier road.js).
 - Job 8: a private look page, "Royal Road palace front: before and after" (artifact 27c177e8-2e04-4d28-87da-24819f69816e, owner only; the owner shares it from claude.ai). No note was put on #1479, because nobody else can open a private page.
 - Open: 3D brass handles on the doors (job 1, optional). Done: on phones the "Preview" strip now sits at the bottom edge, no longer over the hall title.
+- 2026-12-17, HoS: "Why are there buttons on the bottom? ... Is that a good idea?" Then: "Fix all of this." Done (phones only):
+  - The grid of hall buttons under the palace is gone. The doors are the buttons, one door per place.
+  - The camera comes close on one door (`pd` in road.js, about 10.5 units wide), so its carved name reads. The next doors show at the sides.
+  - A swipe or the gold-rimmed arrows (`.darrow` in index.html) move along the front. The boy walks with it (ready mode, `gap`), and a tap on the door runs in (`B.x0`, so he goes from where he stands).
+  - Garden pieces between the camera and the door he faces are hidden (`PROPS`, `propsOff`).
+  - A boy in class (`.locked`): no arrows and no swipe. Staff and parents are not affected (their own walk).
+  - The hall names stay as keyboard targets only, as on the Chromebook. The Chromebook view is unchanged.
 

@@ -81,10 +81,11 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const ASP={'world-cypress':.176,'world-topiary-cone':.42,'world-topiary-ball':.42,'world-fountain':1.002,'world-column':.2073};
  const propG=new THREE.PlaneGeometry(1,1).translate(0,.5,0), shadowG=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2), shadowM=new THREE.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false,opacity:.8});
  const faces=[];   /* painted pieces on the lawns turn to face you as you walk (HoS 2026-12-14: no awkward one-sided pictures) */
+ const PROPS=[];   /* garden pieces: on phones, the ones between the camera and the door he faces step aside */
  function prop(n,x,y,z,h,parent){ /* a painted piece standing upright (it does not tip with the camera), with a soft shadow at its foot */
   const m=new THREE.Mesh(propG,new THREE.MeshBasicMaterial({map:propTex(n),transparent:true,alphaTest:.35,toneMapped:false})); m.scale.set(h*ASP[n],h,1); m.position.set(x,y,z); (parent||scene).add(m); if(!parent) faces.push(m);
-  const w=h*ASP[n]; const sh=new THREE.Mesh(shadowG,shadowM); sh.scale.set(w*1.25,1,Math.min(1.6,w*.55)); sh.position.set(x+w*.12,y+.025,z+.05); (parent||scene).add(sh); return m; }
- function strip(n,x0,x1,y,z,asp,parent){ const w=Math.abs(x1-x0), h=w/asp; const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:propTex(n),transparent:true,alphaTest:.35,toneMapped:false})); m.position.set((x0+x1)/2,y+h/2,z); (parent||scene).add(m); return m; }
+  const w=h*ASP[n]; const sh=new THREE.Mesh(shadowG,shadowM); sh.scale.set(w*1.25,1,Math.min(1.6,w*.55)); sh.position.set(x+w*.12,y+.025,z+.05); (parent||scene).add(sh); PROPS.push({m,sh,hw:w/2}); return m; }
+ function strip(n,x0,x1,y,z,asp,parent){ const w=Math.abs(x1-x0), h=w/asp; const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:propTex(n),transparent:true,alphaTest:.35,toneMapped:false})); m.position.set((x0+x1)/2,y+h/2,z); (parent||scene).add(m); PROPS.push({m,hw:w/2}); return m; }
  { const L=4.4, h=L/4.938; for(let z=FROM+L/2; z<TO; z+=L) [-1,1].forEach(k=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(L,h),new THREE.MeshBasicMaterial({map:propTex('world-balustrade'),transparent:true,alphaTest:.35,toneMapped:false,side:THREE.DoubleSide})); m.position.set(k*SIDE,h/2,z); m.rotation.y=-k*Math.PI/2; scene.add(m); }); }
  const lamps=[], glints=[];
  /* sparkle: little four-point stars that flash now and then on the gold */
@@ -478,8 +479,8 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  function enter(){ if(B.role&&!B.long){ B.x=WING[B.role].side*WSTART; B.z=WZ; } if(B.mode!=='gate'||reduce){ dropSparks(); codeLights(4,'done'); codeDone=true; coverA=0; snap=true; arrive(); return; } B.mode='enter'; B.ph='unlock'; B.ut=0; B.pt=0; B.t=0; B.speed=0; dirty(); }
  function arrive(){ setTimeout(flushLater,1500); if(B.role&&!B.long){ B.mode='wing'; B.ph='walk'; B.t=0; B.wd=0; B.speed=0; B.x=WING[B.role].side*WSTART; B.z=WZ; B.hx=WING[B.role].side; B.hz=0; B.cb=null; delete WPATH[B.role]; if(B.camIn) snap=true; B.camIn=false; dirty(); return; }
   B.mode='arrive'; B.t=0; B.z=REST+(reduce?0:9); B.speed=0; B.x=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=reduce?0:o.open; }); flash=0; dirty(); }
- function runTo(id,cb){ const o=doors[id]; if(!o){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='run'; B.ph='walk'; B.t=0; B.target=o; B.cb=cb; B.speed=1.2; dirty(); }
- let hot=null;
+ function runTo(id,cb){ const o=doors[id]; if(!o){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='run'; B.ph='walk'; B.t=0; B.x0=B.x; B.target=o; B.cb=cb; B.speed=1.2; dirty(); }
+ let hot=null, propsOff=false;
  function focus(id){ const o=doors[id]; if(!o||B.mode!=='ready') { hot=id; return; } hot=id; idleAt=performance.now(); dirty(); }
  const ORDER=['map','library','@today','bank','profile'];
  function step(n){ const ids=ORDER.filter(id=>doors[id]&&doors[id].g.visible); let i=ids.indexOf(hot||'@today'); if(i<0) i=ids.indexOf('@today'); i=Math.max(0,Math.min(ids.length-1,i+n)); focus(ids[i]); return ids[i]; }
@@ -495,7 +496,8 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  canvas.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; const id=pick(e); canvas.classList.toggle('sw-hot',!!id); if(id&&id!==hot) focus(id); });
  canvas.addEventListener('pointerdown',e=>{ if(B.mode!=='gate') return; const c=pickCoin(e); if(c){ e.preventDefault(); hooks.key&&hooks.key(c.d); } });
  canvas.addEventListener('pointermove',e=>{ if(B.mode!=='gate'){ if(hotCoin){ hotCoin=null; canvas.classList.remove('sw-hot'); } return; } const c=e.pointerType==='mouse'?pickCoin(e):null; if(c!==hotCoin){ hotCoin=c; canvas.classList.toggle('sw-hot',!!c); dirty(); } });
- canvas.addEventListener('pointerup',e=>{ if(B.mode!=='ready') return; const id=pick(e); if(id) hooks.open(id,e.clientX,e.clientY); });
+ let sw=null; canvas.addEventListener('pointerdown',e=>{ sw=B.mode==='ready'?{x:e.clientX,y:e.clientY}:null; });
+ canvas.addEventListener('pointerup',e=>{ if(B.mode!=='ready') return; if(sw&&cam.aspect<1){ const dx=e.clientX-sw.x, dy=e.clientY-sw.y; sw=null; if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)){ if(!document.querySelector('.locked')) step(dx<0?1:-1); return; } }   /* a boy in class stays at his class door */ const id=pick(e); if(id) hooks.open(id,e.clientX,e.clientY); });
  /* ---------- the frame ---------- */
  let vo=0, raf=0, running=false, last=0, t0=performance.now(), dirtyN=3, lastW=0, lastH=0, flash=0; const tmp=new THREE.Vector3(), camPos=new THREE.Vector3(), camLook=new THREE.Vector3(), curLook=new THREE.Vector3();
  function sizeUp(){ const w=canvas.clientWidth, h=canvas.clientHeight; if(!w||!h) return; if(w!==lastW||h!==lastH){ lastW=w; lastH=h; R3.setSize(w,h,false); cam.aspect=w/h; cam.fov=w/h<1?64:40; cam.updateProjectionMatrix(); dirtyN=3; } }
@@ -528,10 +530,12 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
    else { if(B.ph!=='in'){ B.ph='in'; B.t=0; } const o=Math.min(1,B.t/1.1); doorSet(w,o*o*(3-2*o));
     if(B.t<.8) pose(...ST(),0); else { const k=Math.min(1,(B.t-.8)/1.9), yb=Math.max(0,w.P.y-w.dh/2); B.x=tx+w.side*k*3.9; B.y=yb*Math.min(1,k*1.6); B.dist+=1.9*dt; pose(...WK(),Math.floor(B.dist/STEP)%8); boyMat.opacity=1-Math.max(0,(k-.88)/.12); }   /* up the steps and through the open door */
     if(B.t>3.1&&B.cb){ const cb=B.cb; B.cb=null; cb(); } } }
-  else if(B.mode==='ready'){ flash=Math.max(0,flash-dt*1.4); const o=hot&&doors[hot], look=o&&o.x<-1?2:o&&o.x>1?3:(t%4.2>3.6?1:0); pose(STAND,ARI_H,reduce?0:look); }
+  else if(B.mode==='ready'){ flash=Math.max(0,flash-dt*1.4); const o=hot&&doors[hot], gap=tall&&o?o.x-B.x:0;   /* phones: he walks along the front to the door being looked at */
+   if(Math.abs(gap)>.04){ const st=Math.min(Math.abs(gap),(reduce?99:3.2)*dt); B.x+=Math.sign(gap)*st; B.dist+=st; pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8); }
+   else { if(!tall&&Math.abs(B.x)>.04) B.x+=(0-B.x)*Math.min(1,dt*3); const look=o&&o.x<B.x-1?2:o&&o.x>B.x+1?3:(t%4.2>3.6?1:0); pose(STAND,ARI_H,reduce?0:look); } }
   else if(B.mode==='run'){ const o=B.target, stopZ=GZ+1.3;
    if(B.ph==='walk'){ B.speed=Math.min(4,B.speed+dt*5); const dz=Math.min(B.speed*dt,B.z-stopZ); B.z-=dz; B.dist+=dz;
-    const k=Math.min(1,Math.max(0,(REST-B.z)/(REST-stopZ))); B.x=o.x*ease(k); pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8);
+    const k=Math.min(1,Math.max(0,(REST-B.z)/(REST-stopZ))); B.x=(B.x0||0)+(o.x-(B.x0||0))*ease(k); pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8);
     if(B.z<=stopZ+.001){ B.ph='push'; B.pt=0; } }
    else if(B.ph==='push'){ B.pt+=dt; o.want=1; pose(PUSH,ARI_H,B.pt<.3?0:1); if(B.pt>.75){ B.ph='in'; B.speed=2.2; } }
    else { const dz=B.speed*dt; B.z-=dz; B.dist+=dz; pose(PUSH,ARI_H,2+Math.floor(B.dist/.45)%2); }
@@ -557,6 +561,14 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   if(B.mode==='wingin'||(B.mode==='wing'&&B.ph==='stand')){ const w=WING[B.role], tn=Math.tan(cam.fov*Math.PI/360), fs=tall?10:9, ds=3.2+fs, din=w.dh*.62/tn, ly0=w.P.y+(tall?1.7:.5), cy0=tall?3.2:2.6;   /* one steady shot from behind him: he walks up, the doors open, he goes in (never pulls back) */
    if(B.mode==='wing'){ const k=ease(Math.min(1,B.t/1.2)), d=Math.max(ds,Math.abs(w.P.x-B.x)+fs); cx=cx+(w.P.x+w.N.x*d-cx)*k; cy=cy+(cy0-cy)*k; cz=cz+(w.P.z-cz)*k; lx=lx+(w.P.x-lx)*k; ly=ly+(ly0-ly)*k; lz=lz+(w.P.z-lz)*k; }
    else { const q=B.ph==='in'?ease(Math.min(1,Math.max(0,(B.t-.6)/2.4))):0, d=ds+(din-ds)*q; cx=w.P.x+w.N.x*d; cy=cy0+(w.P.y-cy0)*q; cz=w.P.z; lx=w.P.x; ly=ly0+(w.P.y-ly0)*q; lz=w.P.z; } }
+  /* phones (HoS 2026-12-17: no buttons under the palace; the doors are the buttons): close on one door at a time, its name big enough to read,
+     the next doors just showing at the sides. A swipe or the arrows move along the front; he walks with it. */
+  if(tall&&(B.mode==='ready'||B.mode==='run'||B.mode==='gone')){ const o=B.mode==='ready'?(hot&&doors[hot])||doors['@today']:B.target, tn=Math.tan(cam.fov*Math.PI/360), pd=10.5/(2*tn*cam.aspect), pz=GZ+pd, py=2.2, ply=5.6;
+   if(o&&B.mode==='ready'){ cx=o.x; lx=o.x; cz=pz; cy=py; lz=GZ; ly=ply; }
+   else if(o){ const k=ease(Math.min(1,Math.max(0,(REST-B.z)/(REST-(GZ-2.8))))), rz=GZ-4.95, d=Math.max(.6,Math.min(o.rw/(2*tn*cam.aspect),o.rh/(2*tn))*.97);
+    cx=o.x; lx=o.x; cz=pz+(rz+d-pz)*k; cy=py+(o.rcy-py)*k; lz=GZ+(rz-GZ)*k; ly=ply+(o.rcy-ply)*k; } }
+  { const clear=tall&&(B.mode==='ready'||B.mode==='run'||B.mode==='gone'); if(clear||propsOff){ propsOff=clear; PROPS.forEach(p=>{ if(p.wz===undefined){ p.m.getWorldPosition(tmp); p.wx=tmp.x; p.wz=tmp.z; }
+   const hide=clear&&p.wz>GZ+2&&p.wz<cz&&Math.abs(p.wx-cx)<p.hw+4.2; p.m.visible=!hide; if(p.sh) p.sh.visible=!hide; }); } }
   camPos.set(cx,cy,cz); camLook.set(lx,ly,lz);
   /* on a tall screen the keypad sits at the bottom: lift the picture so the doors stand above it */
   { const vt=0; vo=snap?vt:vo+(vt-vo)*Math.min(1,dt*1.5); if(vo>.002){ cam.setViewOffset(lastW,lastH,0,vo*lastH,lastW,lastH); } else if(cam.view&&cam.view.enabled){ cam.clearViewOffset(); } }
