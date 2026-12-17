@@ -978,7 +978,7 @@ function keepClip(it, mark){
     .catch(e=>console.warn('recording not saved', e)); }
 
 document.addEventListener('click', e => { const t = e.target.closest('[data-shelf]'); if(!t || !window.KriahHeart || !KriahHeart.toShelf) return;   // HEART: his shelf (WORLD-PLAN 4.5)
-  const have = earnedWords().map(w=>w.show), was = KriahHeart.shelf(K.S, have).length, now = KriahHeart.toShelf(K.S, t.dataset.shelf, have).length;   // REVIEW: both counts over the same earned words (a stale word never reads as 'full') save(true);
+  const have = earnedWords().map(w=>w.show), was = KriahHeart.shelf(K.S, have).length, now = KriahHeart.toShelf(K.S, t.dataset.shelf, have).length; save(true);   // REVIEW: both counts over the same earned words (a stale word never reads as 'full')
   Game.Sound.play(now > was ? 'sfx-coin-1' : 'sfx-pop-1', .6); if(window.KKSay) KKSay.speak(now > was ? 'On your shelf!' : now === was ? 'Your shelf is full. Tap one to take it down.' : 'Taken down.');
   const box = app.querySelector('.myshelf'); if(box) box.outerHTML = shelfHTML(); const on = new Set(shelfWords().map(w=>w.show));
   app.querySelectorAll('.tile[data-shelf]').forEach(b => b.classList.toggle('onshelf', on.has(b.dataset.shelf))); });
