@@ -24,6 +24,14 @@
 - `node docs/v2-all/program/gr-check.js v2/app/grammar g6-1 g6-2 ...`
 - `G2ONLY=grammar/g6-1,... node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js` (add G2SHOTS=<dir> for pictures)
 
+## Realign (2026-12-17, user message)
+Read PROMPT-V6 sections 1, 2, 5, 6 and RULES 16-17 at hash edccd4b2. Seat stays 3L4 (Level 6 grammar, section 2C). From batch 2 on:
+- each lesson fills `game` (g6-1..5 do: switch-yard, skill code);
+- at the start of every batch, run the realign git log and read only the diff;
+- "done" means seen: one line on what a boy sees at 1366 and 390;
+- rules 16-17 (great games, real pictures) bind game seats; lessons use library pictures only (already so).
+Reviewed while waiting: CASE-GDIR-2 (Needs work: sfx-paper-1 is not in the built site).
+
 ## Batch 2 plan (written while the re-review waits; build only after GRAM-G6-A passes)
 Story goes on: The Winter Newsletter (same cast, same library pictures). Rules and their breaking words, checked first:
 - g6-6 direct and indirect objects. Rule: 'The direct object gets the action (what?). The indirect object gets the direct object (to whom? for whom?).' Breakers: 'He gave it to Ezra' (Ezra is in a prepositional phrase, not an indirect object: keep 'to' sentences out of 'tap the indirect object' items); 'He told us' (us is the direct object when nothing else is given); 'She made him a cake' is out (no women in pictures, keep men/boys only: 'Abba made us soup'). Every item: one verb, one direct object, at most one indirect object.
