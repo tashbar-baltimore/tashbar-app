@@ -66,6 +66,11 @@ function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d
   const S2=boy(20,3); for(let k=1;k<5;k++) H.pass(S2,d,false); ok(H.pass(S2,d,true)===null, 'a land\'s last lesson: the castle opens, no chest');
   const S3=boy(20,3); for(let k=1;k<5;k++) H.pass(S3,d,false); ok(JSON.stringify(H.pass(S3,d,false))===JSON.stringify(got[4]), 'the same record gives the same word (nothing random)'); }
 
+// 6. the secret place: only once a whole land is passed; the guide points it out the first time only
+{ const S={}; C.at(S); ok(H.secret(S,1)===null, 'a land not passed: no secret door');
+  C.SEQ.filter(x=>x.u===1).forEach(x=>{ S.course.done[x.id]=D0; }); const a=H.secret(S,1), b=H.secret(S,1);
+  ok(a && a.open && a.first && /secret door/.test(a.line) && b.open && !b.first && b.line===null, 'land passed: the secret door opens; the guide says so the first time only'); }
+
 // words a boy sees: short, warm, never harsh
 { const lines=['Welcome back, Dovi! Your lights stayed on.','Ches was tricky. Today you\'ll get it!','Last week: 4 letters. Today: 9!','You know these. Read them!'];
   ok(lines.every(l=>l.split(/\s+/).length<=7), 'the guide\'s lines are short (7 words or fewer)');

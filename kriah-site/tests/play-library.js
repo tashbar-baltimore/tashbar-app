@@ -15,6 +15,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  await p.waitForFunction(()=>window.__kriah&&window.__kriah.K);
  await p.evaluate(()=>{ const K=window.__kriah.K, d0=Math.floor(Date.now()/864e5)-9;
    const right=id=>{ for(let k=0;k<3;k++) K.record(id,true,null,600,d0+k*3,'today'); };
+   K.S.course={at:0, v:2}; window.KriahSystem.placeApply(K.S, 49, 1);   /* the one system: placed after the quiet Sheva (letters, nekudos, closed words, a Sheva at the start) */
    K.BANK.filter(i=>['let','nek'].includes(i.step)).forEach(i=>right(i.id));
    ['closed','sheva'].forEach(s=>K.BANK.filter(i=>i.step===s).slice(0,5).forEach(i=>right(i.id)));
    });

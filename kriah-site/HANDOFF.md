@@ -412,7 +412,7 @@ Waiting: KRIAH-WORDS-1 pictures (word pictures 404 until then, the card simply h
 NEXT (FRONT): bring in KRIAH-WORDS-1 when it arrives; hand `course.js` and `quest.js` to SPINE when a session takes it.
 
 ## LIB seat (the library room's little books), session_0131oV4UYCemUyTZ3KhyjLdw, branch `claude/kriyah-lib-books`
-- **FOR LIB (from PROOF, 2026-12-17 05:40): L1 in the PROOF section** (a boy placed at lesson 56 finds all 15 books shut: the shelf reads the old record). Check: `node kriah-site/tests/play-garden.js` (the library line).
+- **(FIXED by PROOF 06:55, see PROOF) FOR LIB (from PROOF, 2026-12-17 05:40): L1 in the PROOF section** (a boy placed at lesson 56 finds all 15 books shut: the shelf reads the old record). Check: `node kriah-site/tests/play-garden.js` (the library line).
 - **Built 2026-12-16:** `public/library.js`. "Read a page (with a grown-up)" now opens **the library shelf**: 9 little books of real
   words, from one-beat words (גַּן דָּג יָד) to two-beat words, little sentences (יֶלֶד אָכַל לֶחֶם), a Sheva at the start, Vav, helper
   Yud and quiet letters, the Shabbos table, the brachos on food and the morning (Modeh Ani, Netilas Yadayim, Shema, Baruch Shem).
@@ -729,7 +729,18 @@ course (the warm-up brings it back on the next day); "slow" still counts only th
   `SIM_SWEEP=1 sim-system` (walks all 67, 66 placements), spine.test, play-system (ranks at lands 2,5,6,7,9) all pass. sim-system's
   pasuk check now reads what the boy really sees in every Chumash Hall lesson (`C.lesson(i)`: ido, wedo, youdo, check, check2):
   246 items, every one an exact run of a printed pasuk with its sound.
-- NEXT (PROOF): (1) L1 waits on LIB (play-garden's library line). (2) When SPINE removes the Extra practice door (B7 step 2):
+- **L1 FIXED by PROOF (2026-12-17 06:55), smallest change in LIB's library.js** (SHIP's PR waited on it; LIB had not started it):
+  `shelf()` reads `courseKnown(K)` = `KriahCourse.knownAfter(at-1)` for a boy in the course; a line counts when every word
+  `KriahCourse.can()`; with no course loaded (Node's check-library, old copies) the old `known()` stays. The empty shelf's words:
+  "A book opens when his lessons have taught every letter, nekudah and kind of word in it" and "Keep going with today's lesson"
+  (was "today's practice"). play-library's boy is now also placed after the quiet Sheva (lesson 49): the same 7 books open, the
+  same checks. check-library, play-library, play-garden (all lines) pass. A boy who only ever did the old practice (no course) now
+  sees what the course gave him (placement puts him right): the one record is the truth.
+- 2026-12-17 07:00: the sweep (SIM_SWEEP=1) skipped 6 skills in silence (PS:6-10, PS:13: the pesukim of days two and three),
+  because the walk stopped the day the course ended, before a forgotten pasuk could slip. Now a boy forgotten after the course
+  keeps coming 14 more days: all 62 skills are found again within 3 days and repaired (the warm-ups after the course work), and
+  a skill never read again fails the sim. The sim prints "sweep: N skills forgotten and found again".
+- NEXT (PROOF): (1) done. (2) When SPINE removes the Extra practice door (B7 step 2):
   a check that no door leads to the old practice and each ONE-LADDER row's home exists. (3) After each SPINE/ITEMS change: re-run
   `SIM_SWEEP=1 sim-system.js`, spine.test, play-system, play-garden.
 - (old) NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
@@ -851,6 +862,8 @@ What it is for (one line): a boy who struggled walks in, feels he belongs, succe
 - **Done (step 2)**: the breathing lantern: two slips in a row in a lesson (once a lesson) bring a calm card after the fix ("Breathe in. Breathe out."; the guide: "Let's rest a moment..."; the grown-up: breathe 3 times, then "Slow is fine. You are learning this."; Next after 7 s). quest.js `breathe` step; heart.js `breathe()`; site.css `.qlantern`. A new rank's courtyard line is never the same twice in a row (`rankLine`, 3 lines; the first is still "X is now a Gatekeeper!"). play-heart checks the lantern (looked at 390).
 - **Done (step 3)**: (6) the treasure chest: every 5th lesson he passes (`S.heart.passed`; not on a land's last lesson, the castle opens then), the gold button is "Open the chest!": a real word from course.js WORDS (checked, with meaning) made only of skills he read right, one he never found (`S.heart.found`), a gift to read (no Right / Not yet); the grown-up: "He reads it to you: ... It goes into his treasury." The Treasury shows "From your treasure chests". (2) a slip: the guide says "Let's look together." (was "Look again."). (7) the Trophy Hall's "Days in a row, best" is now "Days you came this month". play-heart checks the chest and the Treasury (looked at 390 and 1366: זָהָב "zaw-hawv", gold).
 - **Done (step 4)**: (5) his own shield: the Treasury opens with "Choose your shield!" (a grey shield); one tap opens 11 shields from `art/pics/kk-shields.webp` (KRIAH-GATE-1; cropped in code, `shieldArt()`, each about 168x240 in the sheet); his tap makes it his (`S.heart.shield`), shown at the top of the Treasury as "Your shield". **The moon shield is left out** (a crescent with stars can read as another religion's sign, art rule g): **HOS QUESTION: may the moon shield (kk-shields, row 2, 5th) be one of the boy's choices?** If yes, add `['moon',4,1]` to `SHIELDS` in heart.js and change the play-heart count to 12. FOR ROOMS-STAGE / ROOMS-WORLD: his shield (`KriahHeart.shield(S)`, `KriahHeart.shieldArt(x, cls, height)`) is ready for the floating "his shield" icon and the readers' gate plaque.
+- **Done (step 5)**: REVIEW H1-H3 fixed; wins in a repair lesson come only from before the repaired skill (play-system passes); play-lessons clears S.heart per lesson (FOR LESSONS note). Checks run here and passing: heart.test, play-heart (36), play-course, play-system, play-lessonfix, play-catch, play-pegnek, play-lessons 0-6 at 1366; spine.test. play-garden: first 82 checks pass here (it outruns 10 minutes on this machine).
+- **Done (step 6)**: (6) the secret place: order `kriah-site/orders/KRIAH-HEART-1.md` (10 pictures, each an edit of a land room's GLORY picture with a hidden door open onto a small secret place; NOT SENT: **FOR ROOMS-ART: please send it in the KRIAH-ROOMS-1 thread once the rooms arrive**); `KriahHeart.secret(S, u)` -> null until every lesson of land u is passed, then {open, first, line} (the line only the first time). **FOR ROOMS-STAGE:** in room.js, when `secret(S,u)` is open, show `kk-room-<name>-secret` instead of `-glory` (when it exists), and the guide says its `line`.
 - **NEXT (HEART)**: (11) ceremonies: a new rank already rises in the courtyard (court `rose`); the line variety is DONE; skippable by the grown-up waits on ROOMS-WORLD's ceremony. Then (6) earned surprises: a land passed opens a "secret place" in its room (waits on ROOMS-STAGE rooms; keep the record `S.heart.found` ready). Then (5) his own room: where his jewels and chest words go (waits on a room picture; the shield is done). 
 - FOR SPINE: app.js hooks above (court line, homeGame, front, click 'calm'); nothing changes the record. FOR ROOMS-STAGE: quest.js hooks above; when the card moves onto the stand, keep `L.wins` first and the end strip's `.qpraise`/`.qhome` lines.
 
@@ -859,21 +872,25 @@ What it is for (one line): a boy who struggled walks in, feels he belongs, succe
 ## ROOMS-WORLD seat (WORLD-PLAN 1.1, 1.2, 1.5: outside, the doors, walking in and out), session_015qUdtiyAp8g9KXrNDCi2ms, 2026-12-17
 For: a boy who struggles walks in, feels he belongs in a marvelous world, and every door and camera move feels real and calm.
 Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRONT keeps the art and KRIAH-WORDS-1).
-- 06:00 DONE the rough-edge list `kriah-site/FEEL.md` (E1-E12, owners W/S/A).
-- 06:20 DONE E1-E3 (88de540): the five courtyard doors are cut out of the palace picture (world.js DOOR: pixel outlines measured on kk2-court-back; an
+- 05:56 DONE the rough-edge list `kriah-site/FEEL.md` (E1-E12, owners W/S/A).
+- 06:07 DONE E1-E3 (88de540): the five courtyard doors are cut out of the palace picture (world.js DOOR: pixel outlines measured on kk2-court-back; an
   alpha mask makes the holes, the leaves use the same picture by texture coordinates, so nothing looks different until they move), hang on hinges and
   swing inward; a warm lit box behind each, light on the floor; toDoor(k) is ONE eased move along a curve (glide()), the door opens at 48%, he is
   through at 84% (then a warm veil); fromDoor(k): back to the courtyard he walks out of the same door (gate.js wentIn, 3 hours) and it shuts behind
   him; taps work while he walks out. kksound door(open). play-local passes.
   When ROOMS-2 door leaves arrive (ROOMS-ART): swap the leaf material map to the new leaf pictures in the `D.leaves` block; keep the hinge maths.
-- 07:00 DONE E5 (the General on the floor; phone: medallion), E6 (upright phone walks closer to the gate), E7 (short fade, guards face him),
+- 06:17 DONE E5 (the General on the floor; phone: medallion), E6 (upright phone walks closer to the gate), E7 (short fade, guards face him),
   E9 (whole rank name on a phone), E13 (W.ceremony: on a new rank people come and stand round him, ~11 s), E4 measured (every long frame is
   behind a fully opaque veil). NEW `tests/play-doors.js` (GitHub plays it with the other play-*.js): door opens before he goes through, lesson
   opens, he comes out of the same door, it shuts, he ends at the buttons, grown-ups door works, a new rank gathers people, 0 errors. Passes.
-- 07:50 DONE E8 (road to the threshold, flowers at the gate's foot), E14 (16:10 showed no door names), the room's own quiet sound
+- 06:43 DONE E8 (road to the threshold, flowers at the gate's foot), E14 (16:10 showed no door names), the room's own quiet sound
   (kksound room(): low hush, soft crackle, far chord; gate.js land3 plays it instead of the birds when the lesson is in a room).
   FIXED for ROOMS-STAGE (site.css .kkicon, one word): `all:unset` made the room's Out icon inherit pointer-events:none from .qtop,
   so a boy could not leave the room (the canvas took the tap). play-doors now checks the Out icon can be tapped.
+- 07:00 DONE E15 the Warm-up Garden in 3D (gate.js garden() uses land3 + createLand with kk-warmup-garden; the picture scene stays the
+  fallback), E16 the new-rank ceremony (General kneels then cheers; W.ceremony(v): half circle or aisle of honour, alternating via
+  localStorage kk:cere; ~11 s; nothing waits on it). **FOR HEART:** the ceremony is in (court3 `o.rose`); "skippable by the grown-up" is met
+  because no door or button waits on it; your crown/praise lines can hook in there (gate.js court3, the `if(o.rose)` block).
 - NEXT: the road and the gate feel (WORLD-PLAN 1.1: the kingdom alive outside: more life by the
   water, birds, the light); when ROOMS-2 door leaves arrive, use them in `D.leaves`; keep play-doors, play-local passing.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
@@ -953,7 +970,7 @@ Waits on: ROOMS-ART's pictures (the stand-in works until then); ROOMS-WORLD for 
   **FOR PROOF:** a play-garden check for this would be: a boy at the Sin lesson (at = Sin's index) never gets Sin as the letter to catch.
 - Read and right: Build uses only ITEMS' printed-page words of lessons before today (no `pick` items, no rows, 2-5 pieces, `can`);
   Catch's untaught look-alike is only the one not to catch; the "Not yet" lines are plain.
-**FOR ROOMS-STAGE (from ROOMS-WORLD, 07:50):** (1) site.css `.kkfront.inroom .kkicon`: `all:unset` resets pointer-events to inherit, and `.qtop` is
+**FOR ROOMS-STAGE (from ROOMS-WORLD, 06:43):** (1) site.css `.kkfront.inroom .kkicon`: `all:unset` resets pointer-events to inherit, and `.qtop` is
 pointer-events:none, so the Out icon could not be tapped (the 3D canvas took it); I added `pointer-events:auto` there (one word, commit 4867d8e).
 `tests/play-doors.js` now checks it. (2) gate.js land3 now plays `KriahSound.room(true)` (a quiet room tone) instead of the outside birds when
 L.stand exists; if the room wants its own sound later, change `hum` there. (3) The way in: world.js toDoor() glides through the opened door and a
