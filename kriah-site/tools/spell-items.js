@@ -20,4 +20,7 @@ for(const [id, L] of Object.entries(CH)){ md += `\n### \`${id}\`\n\n| List | He 
 const BANK = require('../public/course-items.js').BANK || {};
 md += `\n## The bank (warm-ups and repair lessons)\n\nExtra items for skills that the lessons read fewer than 4 times. Each uses only what was taught by that skill's lesson.\n\n| Skill | He sees | Sounds | Spelled | Kind |\n|---|---|---|---|---|\n`;
 for(const [id, xs] of Object.entries(BANK)) for(const x of xs){ n++; md += `| ${id} | ${x.show} | ${x.say}${x.mean?' ('+x.mean+')':''} | ${T.spell(x.show)} | ${KIND[x.kind]||x.kind} |\n`; }
-fs.writeFileSync(__dirname+'/../ITEMS-SPELLED.md', md); console.log('wrote ITEMS-SPELLED.md:', n, 'items');
+// --check (tests/check-items.js): the rebbe's list must match the lists as they are now (REVIEW 2026-12-17: the Chumash Hall was missing from it)
+if(process.argv.includes('--check')){ const cur = fs.existsSync(__dirname+'/../ITEMS-SPELLED.md') ? fs.readFileSync(__dirname+'/../ITEMS-SPELLED.md','utf8') : '';
+  if(cur !== md){ console.log('FAIL ITEMS-SPELLED.md is out of date: run node kriah-site/tools/spell-items.js and commit it'); process.exit(1); } console.log('ok   ITEMS-SPELLED.md is current:', n, 'items'); }
+else { fs.writeFileSync(__dirname+'/../ITEMS-SPELLED.md', md); console.log('wrote ITEMS-SPELLED.md:', n, 'items'); }

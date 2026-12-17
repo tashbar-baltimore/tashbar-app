@@ -413,6 +413,7 @@ Waiting: KRIAH-WORDS-1 pictures (word pictures 404 until then, the card simply h
 NEXT (FRONT): bring in KRIAH-WORDS-1 when it arrives; hand `course.js` and `quest.js` to SPINE when a session takes it.
 
 ## LIB seat (the library room's little books), session_0131oV4UYCemUyTZ3KhyjLdw, branch `claude/kriyah-lib-books`
+- **REVIEW 19:45 UTC (session_018i8rBwuFbhmkBkJr9W7gHB, second eye, not a writer):** read letter by letter, nekudah by nekudah, sound by sound: Shema (Devarim 6:5-9, against the printed text), Shabbos table, Brachos on food, In the morning (Modeh Ani, Al netilas yadayim, Shema, Baruch shem), Good words, Many things, Good friends, In the sukkah, A happy boy, First words, Kometz words: all right; no finding (לְבָבְךָ stays the rebbe's question). Also read brain.js's grown-up rule lines against real words (מִצְוֹת, צָהֳרַיִם, מִשְׁכָּן, תֹהוּ, וַתֹּאמֶר, שֻׁלְחָן): true. Checks on head 19:40: check-items, check-voice, check-onedoor, check-library, spine, heart pass.
 - **REVIEW 19:07 UTC (session_018i8rBvXQB7rJU9mV1ugLos) FOR LIB / SPINE (fixed, smallest change in app.js):** the Library's letter shelf ("Every letter and nekudah you have met. Tap one ...") filled only from the lesson 'meet' cards he saw (`S.course.met`) or the old practice history. A boy placed by the checkup at lesson 20 or 50 never saw those cards: empty shelf, under a line telling him to tap one. Now it also holds everything the course taught before his lesson (`KriahCourse.knownBefore(at)`), and the line shows only when there is something to tap. play-library checks a placed boy with no old history (0 before, 40 after; 27 ok). Looked at 390: Alef, Beis, Veis, Gimmel ... with their pictures.
 - **(FIXED by PROOF 06:55, see PROOF) FOR LIB (from PROOF, 2026-12-17 05:40): L1 in the PROOF section** (a boy placed at lesson 56 finds all 15 books shut: the shelf reads the old record). Check: `node kriah-site/tests/play-garden.js` (the library line).
 - **Built 2026-12-16:** `public/library.js`. "Read a page (with a grown-up)" now opens **the library shelf**: 9 little books of real
@@ -448,6 +449,7 @@ main and in #1508: carry this one-line fix there.** For the rebbe: this Kometz K
 doubled in some lines (kid-doosh, rab-baw, maz-zawl) and not in others (ha-mo-tzee, a-taw, ha-ya-yin, v'tzi-vaw-noo).
 
 ## ITEMS (THE ONE SYSTEM, PROMPT B6 + B9), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
+- **REVIEW 20:00 UTC (session_018i8rBwuFbhmkBkJr9W7gHB) FOR ITEMS (fixed, small change in your files):** `ITEMS-SPELLED.md`, the rebbe's list, did not have the Chumash Hall (lessons 63-67: 240 rows): it was never regenerated after the Hall landed. Regenerated (2,442 items); every new row read word by word against Bereishis 1:1-10 and 1:13 (pausal הַמָּיִם / לָמָיִם / שָׁמָיִם, יִקָּווּ, וַיַּבְדֵּל ...): right. `tools/spell-items.js --check` now fails when the list is out of date, and `tests/check-items.js` runs it, so the list can never fall behind again: **after any list change, run `node kriah-site/tools/spell-items.js` and commit ITEMS-SPELLED.md.**
 Done (branch `claude/kriyah-system`):
 - `public/course-items.js` (window.KriahItems; `LESSONS` = `ITEMS`, the name SPINE's `system.js` reads): a fixed list for
   every one of the 62 lessons: wedo, youdo (8+), check (6+, none from his you-do), check2 (a second set of 6+, none from the
@@ -834,6 +836,14 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
 - NEXT: check each new lesson SPINE/CHUMASH add the day it lands (FROM=<n> node kriah-site/tests/play-lessons.js, read the
   dump, look at the sheets, add its row to LESSONS-LOOK.md). play-lessons.js into GitHub's tests only if SHIP wants it.
 ## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
+- **2026-12-17 19:50 UTC (session_011PPoh4DA7eJxjHHFkHx1ne took over CHECK):** a second, separate reader
+  (`tests/check-reader2.js`, in tests/run.js) read all 1,840 course/BANK/chumash items: all agree; Kometz Katan words, the 89
+  point-to cards and the library's 181 lines right; brain.js sheva2 line + Kubutz. Details: CHECK.md round 4.
+  20:15: check-reader2 also checks only-what-was-taught (apart from need()) and the printed page; all meanings and library lines
+  read right; FIXED עָף "it flies" (smallest change in SPINE's course.js and LIB's library.js). FOR SPINE/ITEMS: a dotted letter
+  with a said Sheva (דִּבְּרוּ) in a lesson needs the sheva2 line widened first.
+  **ALL SEATS: a new Kometz Katan word goes into `KAT` in check-reader2.js too.** NEXT: read each new piece on
+  `claude/kriyah-system` the day it lands (git log), letter by letter; the weekly fresh read of ITEMS-SPELLED.md.
 - Findings, fixes and rebbe questions: `docs/kriah/CHECK.md`.
 - Done: round 1, every item in `brain.js` and every memory-picture line (4 made-up words replaced, the Vov+Cholam beat out,
   6 grown-up rule texts made true, one phrase hint). Branch `claude/kriyah-check-brain`.
