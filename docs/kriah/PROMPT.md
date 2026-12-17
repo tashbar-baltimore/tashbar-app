@@ -44,7 +44,7 @@ against that line, not against a nearby idea.
 
 **What holds it back: the HoS has not been able to look.**
 - The preview pages were made as artifacts on other builders' accounts. He cannot open an artifact made on another account, and a new session cannot remake one (233 files).
-- **This is the first job tonight (seat SHIP, step 0).**
+- **Fixed by pull request #1512, the pre-live link (see "TONIGHT'S GOAL" in section 3).**
 
 **HOS QUESTIONS open (one line each, already asked; keep working):**
 - Who records the Hebrew in 53 of the 67 lesson openings (the rebbe, or someone he picks)? Until they are recorded, a boy who cannot read hears no Hebrew when most lessons open.
@@ -67,15 +67,24 @@ another seat's file, make the smallest change, say so in the commit message, and
 
    **Then seat VOICE (HoS 2026-12-17): the child never has to read English.** WORLD-PLAN section 8.
 
-**SHIP step 0, before everything else (HoS 2026-12-17): a preview link the HoS can open on his phone from any account.**
-1. Add a GitHub workflow on main (its own small pull request, like `v2-board.yml` for 2.0) that does the following, every 30 minutes when the branch changed and on "Run workflow":
-   - builds `kriah-site/public` from `claude/kriyah-system`, the same way `kriyah.yml` builds it;
-   - deploys it to a fixed Firebase Hosting **preview channel** of the site `kriyah-kingdom` (for example channel `preview`), never to the live site;
-   - writes the link in the run's summary.
-2. Put the link and the 5 things to try (`docs/kriah/HOS-PREVIEW-NOTE.html`) in the HANDOFF and in `docs/kriah/LANES.md`.
-3. Write one line for the HoS: "HOS LOOK: <link>".
+**TONIGHT'S GOAL (HoS 2026-12-17): the pre-live version, finished and ready for testing and onboarding.** In his words: "create this thing live because we have to really play this ... there's going to be dozens and dozens of changes that need to happen before it's usable ... make it into this final form that's fully ready for testing and onboarding before it goes live."
 
-When he says yes, open the one pull request from `SHIP-PR-DRAFT.md`.
+**The pre-live link:** pull request #1512 adds the workflow `kriyah-prelive`. Every 30 minutes it puts `claude/kriyah-system` on the Kriyah Kingdom site's `prelive` channel; the link is in each run's summary on GitHub (Actions, kriyah-prelive). It saves on the device only. The live site is untouched. Everything you push to `claude/kriyah-system` shows there within about 30 minutes.
+
+**What "ready" means.** Every one of these works on the pre-live link, on a phone and on a Chromebook, with nothing half done:
+1. **A new family can start alone:** the first screen, the grown-up's sign-up, adding a boy, placement, and his first lesson, with no help and no dead end.
+2. **A boy can go from his place in the course to the end of a land:** lessons, warm-ups, gap repair, the Garden, the library and the room's lights.
+3. **The grown-up screens:** the parent's page, the rebbe's group lesson and tutor code, and the principal's page. Each shows plain, true information about each boy.
+4. **Every old feature has its home** (one-door rules), and nothing live today is lost.
+5. **Sign-in and saving can be tested without touching real boys.** SHIP gives the pre-live copy its own test database (for example Firestore database "kriyah-test", made by the workflow like "kriyah"; its rules from `firestore.rules`) and the pre-live address allowed to sign in. Then accounts and onboarding can be tried for real. It is a small pull request to `kriyah-prelive.yml`.
+6. **`docs/kriah/PRELIVE-TEST.md`:** the HoS's test list. In plain words, 15-25 things to try (as a new parent, as a boy at 3 places in the course, as a rebbe), each with what should happen. Link it at the top of the HANDOFF with the pre-live link.
+
+**When the HoS sends changes (expect dozens):** seat FEEDBACK (always open, any number) turns each one into a fix the same day.
+- One line each in `docs/kriah/FEEDBACK.md`, in his words, with who took it and the commit.
+- Biggest first.
+- Never argue a change; ask one plain HOS QUESTION only when a change would break the blueprint.
+
+Only when he says it is ready does SHIP open the one pull request to main from `SHIP-PR-DRAFT.md`.
 
 1. **SHIP: one branch, green, the preview, the pull request.** (Open.) The seat that makes sure all of this reaches the children.
    - Keep `claude/kriyah-system` up to date with `origin/main` and with FRONT's `claude/lucid-gates-yf8of1` (merge them in, at least
