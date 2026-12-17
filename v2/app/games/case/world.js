@@ -71,7 +71,7 @@ export async function createTown(canvas) {
   function place(src, x, y, z, s, ry, parent) { if (!src) return null; const o = src.clone(true); o.position.set(x, y, z); o.scale.setScalar(s); o.rotation.y = ry || 0; o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); (parent || scene).add(o); return o; }
   /* the painted people (GAME-E4-2): a flat cut-out that turns to face the camera, a soft shadow at its feet (no 3D stand-in men, art bible rule 7) */
   const faces = [], shadowT = (function () { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 0, 32, 32, 31); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
-  function cut(name, h, aspect, x, y, z, parent) { const t = TL.load('/pics/game-e4-' + name + '.webp'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxA;
+  function cut(name, h, aspect, x, y, z, parent) { const t = TL.load(name.charAt(0) === '/' ? name : '/pics/game-e4-' + name + '.webp');   /* a full path: a library picture (RULES 17) */ t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxA;
     const g = new THREE.Group(), w = h * aspect, m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, color: 0xece2d2, transparent: true, alphaTest: 0.1 }));
     m.geometry.translate(0, h / 2, 0); g.add(m);
     const sh = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.9, w * 0.35), new THREE.MeshBasicMaterial({ map: shadowT, transparent: true, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.02; g.add(sh);
@@ -123,11 +123,15 @@ export async function createTown(canvas) {
   const boxGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.85 })); boxGlow.scale.set(2.2, 2.2, 1); boxGlow.position.y = 0.45; tbox.add(boxGlow);   /* the found box glows, so it reads from the end view (CASE-ART3 note) */
   const PLACES = {
     c1: () => { [[-3.5, 0, '#b8442f'], [0, -1.6, '#2f6ea8'], [3.5, 0, '#3f8a4a']].forEach(s => placeG.add(stall(s[0], s[1], s[2]))); cut('baker', 2.0, 733 / 1100, -4.6, 0, 0.2, placeG); },
-    c2: () => { const h = hall(9, 5.5, 6, brickM, slateM); h.position.z = -4; placeG.add(h); const bx = box(0.7, 1.2, 0.5, new THREE.MeshStandardMaterial({ color: 0xb02a22, roughness: 0.5 })); bx.position.set(3.2, 0.6, -0.4); placeG.add(bx);  cut('clerk', 2.0, 733 / 1100, -3.6, 0, 0.8, placeG); },
+    c2: () => { const h = hall(9, 5.5, 6, brickM, slateM); h.position.z = -4; placeG.add(h); cut('/pics/kabc-pic-mailbox.webp', 1.5, 1, 3.2, 0, -0.4, placeG);   /* the post box: the library's painted mailbox, not a red box (RULES 17) */  cut('clerk', 2.0, 733 / 1100, -3.6, 0, 0.8, placeG); },
     c3: () => { const h = hall(10, 7.5, 7, plasterM, tileM); h.position.z = -4; placeG.add(h); const press = box(1.4, 1.6, 1, brassM); press.position.set(-3.2, 0.8, 0); placeG.add(press); },
-    c4: () => { const h = hall(14, 7, 8, sandM, slateM); h.position.z = -6; placeG.add(h); const tw = box(3, 13, 3, sandM); tw.position.set(0, 6.5, -6); placeG.add(tw);
-      const face = new THREE.Mesh(new THREE.CircleGeometry(1.1, 32), new THREE.MeshStandardMaterial({ color: 0xfff1cf, emissive: 0xffd88a, emissiveIntensity: 0.7 })); face.position.set(0, 10.5, -4.48); placeG.add(face);
-      const cap = new THREE.Mesh(new THREE.ConeGeometry(2.3, 2.6, 4), slateM); cap.rotation.y = Math.PI / 4; cap.position.set(0, 14.3, -6); placeG.add(cap); },
+    c4: () => { const h = hall(14, 7, 8, sandM, slateM); h.position.z = -6; placeG.add(h); const tw = box(3, 17, 3, sandM); tw.position.set(0, 8.5, -6);   /* tall enough that the clock clears the hall's roof */ placeG.add(tw);
+      /* the clock face: the library's painted clock (kabc-pic-clock-nohands, RULES 17); code turns its two hands */
+      const ct = TL.load('/pics/kabc-pic-clock-nohands.webp'); ct.colorSpace = THREE.SRGBColorSpace;
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshStandardMaterial({ map: ct, transparent: true, alphaTest: 0.1, emissive: 0xffd88a, emissiveMap: ct, emissiveIntensity: 0.45 })); face.position.set(0, 14.6, -4.47); placeG.add(face);
+      const handM = new THREE.MeshBasicMaterial({ color: 0x2a1a0a });
+      [[0.07, 0.62], [0.05, 0.9]].forEach((d, k) => { const hg = new THREE.Group(), hm = new THREE.Mesh(new THREE.PlaneGeometry(d[0], d[1]), handM); hm.position.y = d[1] / 2 - 0.06; hg.add(hm); hg.position.set(0, 14.6, -4.44); hg.userData.clockHand = k ? 12 : 1; placeG.add(hg); });
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(2.3, 2.6, 4), slateM); cap.rotation.y = Math.PI / 4; cap.position.set(0, 18.3, -6); placeG.add(cap); },
     c5: () => { const h = hall(11, 6, 7, brickM, tileM); h.position.z = -4; placeG.add(h); for (let i = 0; i < 4; i++) { const st = box(0.9, 0.18 * (i + 1), 0.7, new THREE.MeshStandardMaterial({ color: 0xf3ead6 })); st.position.set(-3 + i * 1.1, 0.09 * (i + 1), 0.2); placeG.add(st); } },
     c6: () => { if (shulS) place(shulS, 0, 0, -13, 2.2, 0, placeG); else { const h = hall(12, 6, 8, sandM, slateM); h.position.z = -13; placeG.add(h); } cut('reb-ephraim', 2.05, 733 / 1100, 2.6, 0, -2, placeG); },
     c7: () => {}
@@ -201,6 +205,7 @@ export async function createTown(canvas) {
     const on = lanterns.filter(L => L.want > 0); LIGHTS.forEach((l, i) => { const L = on[on.length - 1 - i]; if (L) { l.position.set(L.x, 3.1, L.z); l.intensity = 9 * L.on; } else l.intensity = 0; });
     bridgeLamps.forEach((c, i) => { c.material.emissiveIntensity += ((chapter === 'c7' && lit >= N ? 2.4 : chapter === 'c7' ? 0.15 : 0) - c.material.emissiveIntensity) * Math.min(1, raw * 2); });
     waterT.offset.x += dt * 0.01;
+    placeG.children.forEach(o => { if (o.userData.clockHand) o.rotation.z = -t * 0.05 * o.userData.clockHand - (o.userData.clockHand === 1 ? 1.2 : 0); });
     /* the two walk to the lantern */
     walk.z += (walk.tz - walk.z) * Math.min(1, raw * 1.6); const moving = Math.abs(walk.tz - walk.z) > 0.05;
     /* the two walk ahead of the camera, far enough up the street to stand above the document panel (CASE-1-FIX review: Reb Tzvi was only a hat behind it) */
