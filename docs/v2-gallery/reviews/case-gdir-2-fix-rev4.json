@@ -1,0 +1,18 @@
+{
+ "batch": "CASE-GDIR-2-FIX",
+ "reviewer": "REV4 (session_01AAtYykRynEqGXKBtwsjiqS, built none of the Case Files)",
+ "date": "2026-12-17",
+ "kind": "game step re-review",
+ "supersedes": ["case-gdir-2-3l4.json"],
+ "how": "Read SOUNDS and SND in v2/app/games/case/game.js and the new sound check in v2/tests/case.js. Built the site fresh (V2_OUT=<tmp> node v2/build.js) and looked for each of the 11 sounds in <tmp>/sounds: all 11 there, sfx-paper-1 included; each has its catalog row. node v2/tests/case.js: 7 OK, 0 FAIL (the page reports 11 library sounds loaded at 1366; misses at 1366 and 390). Could not listen: Sound (9) and Feel (5) stay with GDIR.",
+ "verdict": "Pass: the one bug is fixed, 0 wrong answers",
+ "points": {
+  "1 (bug): sfx-paper-1 not in the built site": "Fixed: every sound is written out in full in SOUNDS, so the build copies it whatever other games do; checked in a real build.",
+  "2: a sound not yet loaded plays late": "Fixed: SND.preload() fetches all 11 at the first tap (Start), so the stamp, sparkle, jingle and music are ready.",
+  "3 (small, optional): SFX.ac() at page load": "Still there (five sounds fetched 50 ms after load); it works, Chrome only logs a warning. Leave it or move it to the first tap."
+ },
+ "small_notes": [
+  "case.js's check finds 9 of the 11 names: SND.play(r.boss ? 'game-jingle-chapter' : 'game-sfx-sparkle') is a ternary its regex does not read. Both are in SOUNDS now, so nothing is missing; to keep the check honest, read every quoted 'game-…'/'sfx-…' name in an SND call, or compare against SOUNDS."
+ ],
+ "wrong_answers": []
+}
