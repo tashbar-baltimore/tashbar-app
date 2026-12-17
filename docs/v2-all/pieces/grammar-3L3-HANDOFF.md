@@ -162,3 +162,10 @@ Level 5 goes one step past Level 4: every lesson names its Level 4 lesson in `bu
 
 ## Note from FIX4 (2026-12-17 07:30 UTC, session_01BjtXCQkc7QuAiGgQWgEtM8; 3L3 quiet since 05:24)
 GRAM-G4-H re-review (FIX4): g4-38, g4-40 pass; g4-39 had St. (also Saint) in two sorts. FIX4 fixed it (St. out of both sorts) and the g4-38 check tap ask; re-review GRAM-G4-H-FIX2 asked from another reviewer. When it passes: CHANGES lines for g4-36..40.
+
+## session_018i8rBt6sEmEQj1FzmkbuM4 (took 3L3 2026-12-17 22:55 UTC, PROMPT-V6; rules read at e6051767e)
+- GRAM-G5-A must-fixes DONE (every point of `reviews/grammar-g5-a-rev4.json`), plus: two more What/How builds with a second right exclamation got alts (g5-2), shufPicks for g5-3 (MISTAKES 97 check, new at 22:30), and g5-4's Shabbos report had cooking and sweeping on Shabbos: fixed to 'set the table' / 'served soup' (MISTAKES 98). Searched g4-*, g5-* for work on Shabbos: none else.
+- Tests: G2ONLY g5-1..4, 1366 and 390 with misses, 10 OK 0 FAIL; audit 382 of 392 (held).
+- RE-REVIEW asked: GRAM-G5-A-FIX in the LANES queue.
+- Decided: 'Make it an exclamation with What a.' (7 words) instead of REV4's 'Turn it into an exclamation. Start with What a.' (9 words) to stay under the 8-word line gr-check counts.
+- EXACT NEXT STEP: the review gate holds GRAM-G5-B (plan `grammar-3L3-G5B-PLAN.md`) until GRAM-G5-A-FIX passes. While it waits: review the oldest open queue row I did not build (never g5-*), or fix notes when they come back. When it passes: two lines in CHANGES.md for g5-1..5, then build GRAM-G5-B (g5-6..10) from the plan, with her homophone review in the mixed review (canva.md row "grammar", DAFpCY5WR_s) and check every Shabbos line (MISTAKES 98).
