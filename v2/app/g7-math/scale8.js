@@ -91,8 +91,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Each cm is the scale.', false]; PV.ask(sc, I.real(), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Each cm is 4 km.', true];
     PV.ask(sc, { kind: 'who', say: '1 cm is 4 km. 2.5 cm is?', show: Bs('1 cm = 4 km. 2.5 cm = ' + Q),
-      opts: [{ name: 'Avrumi', say: '10 km', pic: PIC.avrumi }, { name: 'Binyamin', say: '6.5 km', pic: PIC.binyamin }, { name: 'Yehuda', say: '0.625 km', pic: PIC.yehuda }], right: 0,
-      why: '2.5 × 4 = <b>10 km</b>. Binyamin added. Yehuda divided: that is real to map.', pay: 'Avrumi is right!' }, 'learn', PV.go);
+      opts: [{ name: 'Avrumi', say: '0.625 km. 2.5 ÷ 4.', pic: PIC.avrumi }, { name: 'Binyamin', say: '6.5 km. 2.5 + 4.', pic: PIC.binyamin }, { name: 'Yehuda', say: '10 km. 2.5 × 4.', pic: PIC.yehuda }], right: 2,
+      why: '2.5 × 4 = <b>10 km</b>. Binyamin added. Avrumi divided: that is real to map.', pay: 'Yehuda is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Big side ÷ small side.', true]; PV.ask(sc, I.side(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Both sides grow.', true]; PV.ask(sc, I.area(), 'learn', PV.go); } });
@@ -107,7 +107,7 @@
     var right = back ? r + ' ÷ 100' : m + ' × 100', opts = back ? [right, r + ' × 100', r + ' − 100'] : [right, m + ' + 100', m + ' ÷ 100'];
     if (!tst) { PV.ask(sc, G4.shuf({ kind: 'pick', say: 'Trip ' + (ti + 1) + ': which one finds it?', show: story, opts: opts, right: 0, n: right, short: 'trip ' + (ti + 1), why: (back ? 'Real to map: divide by the scale. ' : 'Map to real: times the scale. ') + '<b>' + right + '</b>.' }),
       'learn', function (ok) { if (ok) tst = 1; bigRun(sc); }, hd); return; }
-    PV.ask(sc, { kind: 'pad', n: back ? o[2] : r, max: 3, dec: !!back, say: 'Trip ' + (ti + 1) + (back ? ': how many cm? Use the dot.' : ': how many metres?'), show: story + Bs(right + ' = ' + Q), short: right, pay: (back ? m + ' cm!' : r + ' m!'), why: right + ' = <b>' + (back ? m + '</b> cm.' : r + '</b> m.') },
+    PV.ask(sc, { kind: 'pad', n: back ? o[2] : r, max: 3, dec: !!back, say: 'Trip ' + (ti + 1) + (back ? ': how many cm? Use the dot.' : ': how many meters?'), show: story + Bs(right + ' = ' + Q), short: right, pay: (back ? m + ' cm!' : r + ' m!'), why: right + ' = <b>' + (back ? m + '</b> cm.' : r + '</b> m.') },
       'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Trip ' + (ti + 1), slip: cap(o[0]) + ' to ' + o[1] + ': ' + m + ' cm = ' + r + ' m' }); ti++; tst = 0; if (ti < TRIPS.length) bigRun(sc); else PV.go(); }, hd);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {

@@ -19,7 +19,7 @@
   var I = {
     /* p% of W */
     of: function () { for (;;) { var p = PV.pick([5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 80]), W = R(4, 200), v = p * W / 100; if (Math.abs(v * 10 - Math.round(v * 10)) > 1e-9) continue;
-        return { kind: 'pad', n: v, max: 4, dec: true, say: 'What is the percent of it?', show: B(p + '% of ' + W + ' = ' + Q), short: p + '% of ' + W,
+        return { kind: 'pad', n: v, max: 4, dec: true, say: 'How much is that?', show: B(p + '% of ' + W + ' = ' + Q), short: p + '% of ' + W,
           why: p + '% is ' + p + '/100. ' + W + ' × ' + p + ' ÷ 100 = <b>' + N(v) + '</b>.' }; } },
     /* what percent is P of W? */
     what: function () { for (;;) { var W = PV.pick([20, 25, 40, 50, 80, 200, 300, 400, 500]), p = R(1, 19) * 5, P = W * p / 100; if (P % 1) continue;
@@ -40,7 +40,7 @@
     /* which is the percent of change? */
     dir: function () { for (;;) { var O = R(2, 30) * 4, p = PV.pick([10, 20, 25, 50, 60, 75]) * (R(0, 1) ? 1 : -1), Nw = O * (100 + p) / 100, s = Math.abs(Nw - O) / Nw * 100;
         if (Nw % 1 || Nw <= 0 || Math.abs(s - Math.round(s)) > 1e-9 || s === Math.abs(p)) continue;
-        var w = p > 0 ? 'up ' : 'down ', wo = p > 0 ? 'down ' : 'up ', opts = [w + Math.abs(p) + '%', w + s + '%', wo + Math.abs(p) + '%'];
+        var w = p > 0 ? 'Up ' : 'Down ', wo = p > 0 ? 'Down ' : 'Up ', opts = [w + Math.abs(p) + '%', w + s + '%', wo + Math.abs(p) + '%'];
         return G4.shuf({ kind: 'pick', say: 'Which is the percent of change?', show: Bs('$' + O + ' to $' + Nw), opts: opts, right: 0, n: opts[0], short: O + ' to ' + Nw,
           why: 'The change is ' + Math.abs(Nw - O) + '. ÷ the start, ' + O + ': <b>' + opts[0] + '</b>. ' + s + '% divides by the new price.' }); } }
   };
@@ -76,7 +76,7 @@
       ['12 boxes of 40 are packed.', 'Divide the part by the whole.', '0.3 is 30 out of 100.', 'That is 30%.'], 'Part ÷ whole, then out of 100.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: percent of change', run: function (sc) {
-    G4.worked(sc, 'Change ÷ <em>start</em>.', steps(['$8 to $10', 'change: 10 − 8 = 2', '2 ÷ 8 = 0.25', 'up 25%']),
+    G4.worked(sc, 'Change ÷ <em>start</em>.', steps(['$8 to $10', 'Change: 10 − 8 = 2', '2 ÷ 8 = 0.25', 'Up 25%']),
       ['The challah went from $8 to $10.', 'It changed by $2.', 'Divide by the start price, $8.', 'Up 25%. A drop would be down.'], 'Percent of change = change ÷ start.');
   } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: a sale', run: function (sc) {
@@ -86,8 +86,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times the percent, then ÷ 100.', false]; PV.ask(sc, I.of(), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Divide the change by the start.', true];
     PV.ask(sc, { kind: 'who', say: '$20 to $25. Who\'s right?', show: Bs('$20 to $25'),
-      opts: [{ name: 'Avrumi', say: 'Up 20%', pic: PIC.avrumi }, { name: 'Binyamin', say: 'Up 25%', pic: PIC.binyamin }, { name: 'Yehuda', say: 'Up 5%', pic: PIC.yehuda }], right: 1,
-      why: 'The change is 5. 5 ÷ 20 = 0.25: <b>up 25%</b>. Avrumi divided by 25, the new price. Yehuda wrote the $5 as 5%.', pay: 'Binyamin is right!' }, 'learn', PV.go);
+      opts: [{ name: 'Avrumi', say: 'Up 25%. 5 ÷ 20.', pic: PIC.avrumi }, { name: 'Binyamin', say: 'Up 20%. 5 ÷ 25.', pic: PIC.binyamin }, { name: 'Yehuda', say: 'Up 5%. It went up $5.', pic: PIC.yehuda }], right: 0,
+      why: 'The change is 5. 5 ÷ 20 = 0.25: <b>up 25%</b>. Binyamin divided by 25, the new price. Yehuda wrote the $5 as 5%.', pay: 'Avrumi is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the change. Divide by the start.', true]; PV.ask(sc, I.chg(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Part ÷ whole.', true]; PV.ask(sc, I.what(), 'learn', PV.go); } });

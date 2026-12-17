@@ -96,7 +96,7 @@
   } });
   var steps = function (list) { return list.map(function (s) { return Bs(s); }); };
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: n on both sides', run: function (sc) {
-    G4.worked(sc, 'n on <em>both sides</em>.', steps(['5n + 3 = 2n + 15', '5n − 2n + 3 = 15', '3n + 3 = 15', '3n = 12', 'n = 4']),
+    G4.worked(sc, 'The n is on <em>both sides</em>.', steps(['5n + 3 = 2n + 15', '5n − 2n + 3 = 15', '3n + 3 = 15', '3n = 12', 'n = 4']),
       ['There is n on each side.', 'Take 2n from both sides.', 'Now n is on one side only.', 'Undo + 3: 3n = 12.', 'Undo × 3: n = 4.'], 'Take the smaller n away from both sides.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: many answers', run: function (sc) {
@@ -114,7 +114,7 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Take the smaller n away.', false]; PV.ask(sc, I.next(), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Take n from both sides first.', true];
     PV.ask(sc, { kind: 'who', say: 'Solve 3n + 4 = n + 10. Who\'s right?', show: Bs('3n + 4 = n + 10'),
-      opts: [{ name: 'Avrumi', say: 'n = 3', pic: PIC.avrumi }, { name: 'Binyamin', say: 'n = 1.5', pic: PIC.binyamin }, { name: 'Yehuda', say: 'n = 5', pic: PIC.yehuda }], right: 0,
+      opts: [{ name: 'Avrumi', say: 'n = 3. Take n from both sides.', pic: PIC.avrumi }, { name: 'Binyamin', say: 'n = 1.5. I put the n\'s together.', pic: PIC.binyamin }, { name: 'Yehuda', say: 'n = 5. 2n = 10.', pic: PIC.yehuda }], right: 0,
       why: 'Take n away: 2n + 4 = 10. 2n = 6. n = <b>3</b>. Check: 13 = 13. Binyamin added the n\'s. Yehuda lost the 4.', pay: 'Avrumi is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Open or filled? Up or down?', true]; PV.ask(sc, I.line(), 'learn', PV.go); } });

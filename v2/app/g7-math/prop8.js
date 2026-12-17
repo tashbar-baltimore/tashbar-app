@@ -98,7 +98,7 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Divide the price by how many.', false]; PV.ask(sc, I.rate(), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Find the price for one roll first.', true];
     PV.ask(sc, { kind: 'who', say: '6 rolls cost $4.20. 10 rolls cost?', show: Bs('6 for $4.20. 10 for ?'),
-      opts: [{ name: 'Avrumi', say: '$8.20', pic: PIC.avrumi }, { name: 'Binyamin', say: '$7.00', pic: PIC.binyamin }, { name: 'Yehuda', say: '$2.52', pic: PIC.yehuda }], right: 1,
+      opts: [{ name: 'Avrumi', say: '$8.20. 4 more rolls, $4 more.', pic: PIC.avrumi }, { name: 'Binyamin', say: '$7.00. $0.70 each, × 10.', pic: PIC.binyamin }, { name: 'Yehuda', say: '$2.52. 4.20 × 6 ÷ 10.', pic: PIC.yehuda }], right: 1,
       why: 'One roll: $4.20 ÷ 6 = $0.70. Ten: <b>$7.00</b>. Avrumi added $4 for 4 more rolls. Yehuda turned it upside down.', pay: 'Binyamin is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Do the same to the top and the bottom.', true]; PV.ask(sc, I.solve(), 'learn', PV.go); } });

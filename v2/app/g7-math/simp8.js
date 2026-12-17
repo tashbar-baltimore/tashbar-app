@@ -93,8 +93,8 @@
     PV.ask(sc, { kind: 'pad', n: 10, max: 2, neg: true, say: 'Share it out. What is the missing number?', show: B('5(n + 2) = 5n + ' + Q), short: '5(n + 2)', why: '5 × 2 = <b>10</b>.', pay: '10!' }, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Join only the n terms.', true];
     PV.ask(sc, { kind: 'who', say: 'Simplify 4n + 3 + 2n. Who\'s right?', show: B('4n + 3 + 2n'),
-      opts: [{ name: 'Avrumi', say: '9n', pic: PIC.avrumi }, { name: 'Binyamin', say: '6n + 3', pic: PIC.binyamin }, { name: 'Yehuda', say: '8n + 3', pic: PIC.yehuda }], right: 1,
-      why: '4n + 2n = 6n. The 3 has no n, so it stays: <b>6n + 3</b>. Avrumi joined the 3 too. Yehuda multiplied 4 × 2.', pay: 'Binyamin joined like terms!' }, 'learn', PV.go);
+      opts: [{ name: 'Avrumi', say: '9n. I joined them all.', pic: PIC.avrumi }, { name: 'Binyamin', say: '8n + 3. 4 × 2 is 8.', pic: PIC.binyamin }, { name: 'Yehuda', say: '6n + 3. Only n joins n.', pic: PIC.yehuda }], right: 2,
+      why: '4n + 2n = 6n. The 3 has no n, so it stays: <b>6n + 3</b>. Avrumi joined the 3 too. Binyamin multiplied 4 × 2.', pay: 'Yehuda joined like terms!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The number outside goes to both parts.', true]; PV.ask(sc, I.share(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Join the n terms. Keep the number.', true]; PV.ask(sc, I.like(), 'learn', PV.go); } });
