@@ -74,6 +74,7 @@ const BLOCK = {
   'G5U28:fit:unbelievable': 'enjoyable also fits',
   'G5U28:fit:sensible': 'suitable also fits',
   'G5U28:fit:capable': 'likable also fits',
+  'G1U5B:fit:neck': 'back also fits', 'G1U5B:fit:bell': 'hill also fits', 'G1U8C:fit:mix': 'fix also fits', 'G1U8C:fit:wax': 'box also fits', 'G1U9B:fit:mail': 'nail also fits',
   'G5U21:sort:carefully': 'has ful too (two piles)',
   'G5U22:sort:council': 'a group of people or a thing',
   'G5U22:sort:poll': 'a thing or an idea',
@@ -160,10 +161,12 @@ units.forEach(({ g, n, U }) => {
 { const L1 = path.join(__dirname, '..', '..', 'g1-words'), RIME = new Function('return ' + /var RIME = (\[[\s\S]*?\]\]);/.exec(fs.readFileSync(path.join(L1, 'l1-unit.js'), 'utf8'))[1])();
   const seen1 = [], byV = {};
   const short = (l) => String(l).split(/[,:]/)[0].replace(/ first$/, '').trim();   /* 'sh, like fish' -> sh; 'blend first: dr, fl' -> blend */
-  for (let n = 1; n <= 40; n++) {
-    const f = path.join(L1, 'ws' + n + '.js'); if (!fs.existsSync(f) || !listed(1, n)) continue;
+  /* the units in the skill map's order, with her packet units between them: 5, 5b, 6 ... 8, 8b, 8c, 9, 9b ... 16, 16b (1L0's ask; 1G 2026-12-17) */
+  const L1N = (WSG['1'] || []).map((r) => /\/g1-words\/ws(\d+[bc]?)\.html$/.exec(r.lesson || '')).filter(Boolean).map((m) => m[1]);
+  for (const nm of L1N) { const n = parseInt(nm, 10);
+    const f = path.join(L1, 'ws' + nm + '.js'); if (!fs.existsSync(f)) continue;
     let U = null; new Function('L1U', fs.readFileSync(f, 'utf8'))((u) => { U = u; });
-    const id = 'G1U' + n, words = U.words.map(clean).filter(Boolean), items = [], skip = (k, w) => BLOCK[id + ':' + k + ':' + w];
+    const id = 'G1U' + nm.toUpperCase(), words = U.words.map(clean).filter(Boolean), items = [], skip = (k, w) => BLOCK[id + ':' + k + ':' + w];
     words.forEach((w) => seen1.push(w)); if (U.v && n <= 5) byV[U.v] = words;
     const pool = Array.from(new Set(seen1));
     words.forEach((w) => { if (skip('read', w)) return; const dd = nearest(w, pool, 2); if (dd.length === 2) items.push(['read', w].concat(dd)); });
@@ -184,7 +187,7 @@ units.forEach(({ g, n, U }) => {
       8: 'Two letters, one sound: ch in chin. At the end, tch says ch: match.', 9: 'A quiet e at the end makes the a say its name: cape.',
       10: 'A quiet e at the end makes the i say its name: pine.' };   /* in her teach notes' own words (Units 6-10 have no one-line note) */
     const tapSay = {}; if (U.pat && U.pat.sort && n > 5) U.pat.sort.forEach((p) => { tapSay[short(p[0])] = String(p[0]).replace(/^blend first: (.*)$/, 'Two sounds blend at the start: $1').replace(/^one sound first: (.*)$/, 'Just one sound at the start: $1').replace(/^./, (c) => c.toUpperCase()) + '.'; });   /* Sh, like fish. */
-    rows.push({ id, g: 1, n, ch: CH(n), skill: codeOf(1, n), lesson: 'g1-words/ws' + n, name: String(U.skill).replace(/^I can (hear, read and spell|read and spell|spell) /, '').replace(/\.$/, ''),
+    rows.push({ id, g: 1, n, ch: CH(n), skill: codeOf(1, nm), lesson: 'g1-words/ws' + nm, name: String(U.skill).replace(/^I can (hear, read and spell|read and spell|spell) /, '').replace(/\.$/, ''),
       rule: note || RULE1[n] || 'Say each sound. Find the letters for each sound.', ...(Object.keys(tapSay).length ? { tapSay } : {}), sortSay: (U.pat && U.pat.sortSay) || 'Which vowel sound?', example: note || RULE1[n] || '', items });
   } }
 const out = '/* made by mk-ws.js from v2/app/g2-words/wsN.js and g4-words/wsN.js (do not edit by hand): Snowline\'s Word Study levels, one per unit, in unit order */\nwindow.SNOW_WS = ' + JSON.stringify(rows) + ';\n';
