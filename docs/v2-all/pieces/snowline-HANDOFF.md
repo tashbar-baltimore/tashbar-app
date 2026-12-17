@@ -85,3 +85,9 @@ Seat FIX2 (session_011aBuQpsJpUt6WAiopfswPi) found 230 "sort" gates with only 2 
 - Test: snowline.js checks the 3-scene opening with no kit warnings (1366, 390) and the payoff on a marked slope (1366). 18 ok, 0 fail. Looked at 1366 and 390 (all 3 scenes and the payoff).
 - Known: scene 2 is mostly pale snow (the map painting is a blank slope; that reads as "buried", but a real painting of the snowed-in road would be better: add to the next art order with the wind loop).
 - NEXT (exact): ask SNOW-SOUND + SNOW-STORY review in LANES once REV3's SNOW-GDIR-1-FIX comes back (fix its notes first). Then GDIR change 4 suspense (the sled seen behind him in the final stretch).
+
+## 2026-12-17 (session_011PPoh74ckDL4oHk2WTkzqE, 1G): GDIR change 4, suspense
+- Done: in the final stretch the painted sled races beside him in the world (world.js `W.sled(lead)`; game.js feeds his lead = clean gates/5 minus clock share). He leads: it is just behind him (z at most 0.6 wide, 1.6 phone, so it stays in the shot); a miss lets it close in and pass, with its bells. Win: it drops back; lose: it shoots ahead; then it is gone. HUD race chip kept.
+- Test: snowline.js fails if the sled is not seen in the world during the stretch: 19 ok, 0 fail. Looked at 1366 and 390 (behind and ahead).
+- Not in a review yet: SNOW-STORY-1 is waiting (one batch at a time). Add change 4 to the next ask (or as a small add if SNOW-STORY-1 comes back with notes).
+- NEXT (exact): GDIR change 5, movement: Reb Nosson waves at each planted pole (a cut-out at the slope side), the sleds follow down the marked line between gates.

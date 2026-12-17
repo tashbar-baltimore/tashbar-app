@@ -284,11 +284,13 @@ function stretchStart() {
   const hud = $('#hud'); if (hud) hud.after(el);
   const run = R; (function tick(now) { if (R !== run || !R.stretch || R.stretch.done) return; const st = R.stretch, wt = W.clock(), dt = (wt - st.last) * 1000; st.last = wt;
     st.t += dt;   /* world time (re-review: on a slow screen the skier slows, so the sled must too; it stops while paused) */ const sl = $('.sl-rsled'), me = $('.sl-rme');
+    W.sled(st.got / STRETCH - st.t / STRETCH_MS);   /* the sled in the world, beside him (GDIR change 4) */
     if (sl) sl.style.left = Math.min(100, st.t / STRETCH_MS * 100) * 0.88 + '%'; if (me) me.style.left = st.got / STRETCH * 88 + '%'; const lab = $('.sl-rlab'); if (lab) lab.style.opacity = Math.max(st.t / STRETCH_MS, st.got / STRETCH) > 0.55 ? 0 : 1;   /* the label fades as they near the flag, so it never lies across the lanes (2L) */
     if (st.t >= STRETCH_MS) return stretchEnd(false); requestAnimationFrame(tick); })(performance.now());
 }
 function stretchEnd(win) {
   const st = R && R.stretch; if (!st || st.done) return; st.done = true; R.beatSled = win;
+  W.sled(win ? 0.6 : -0.9); const run = R; setTimeout(() => { if (R === run || !R) W.sled(null); }, 2600);   /* he wins: the sled drops back; it wins: it shoots past him; then it is gone */
   S.banner(win ? '<b>You beat the sled!</b> The hollow sees your line first.' : 'The sled got there first. Next run!'); if (win) { SFX.bells(); SFX.pole(); }
   challenge();
 }
@@ -310,7 +312,7 @@ function passed(ok) {
     challenge(); const run = R; tag(); setTimeout(() => { if (R === run) next(); }, 650);
   } else {
     if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; } R.asked += it.again ? 0 : 1;
-    R.streak = 0; W.tuck(false); SFX.wind(true, 0.04); SFX.whump(); S.wrong(spot()); setTimeout(hud, 160); SFX.level(0);
+    R.streak = 0; W.tuck(false); SFX.wind(true, 0.04); SFX.whump(); S.wrong(spot()); setTimeout(hud, 160); SFX.level(0); if (R.stretch && !R.stretch.done) SFX.bells();   /* the sled's bells close in after a miss in the final stretch */
     if (!it.again) {   /* at most two more tries: the same gate soon, then a new gate with the same rule */
       const L = B.level(it.lv), others = L.items.map((x, i) => i).filter(i => i !== it.i), j = others.length ? others[Math.floor(Math.random() * others.length)] : it.i;
       R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) });
@@ -334,7 +336,7 @@ function tag() { const t = $('#tag'); if (!t || !R) return; t.textContent = R.ra
 /* ---------- 4. the end of a run ---------- */
 function afterBanner(fn) { setTimeout(function wait() { if (document.querySelector('.st-banner')) return setTimeout(wait, 150); fn(); }, 450); }   /* a streak banner comes 400 ms after the pay */
 function finish() {
-  const r = R; R = null; cur = null; W.ride(false); W.tuck(false); SFX.wind(false); K.music.stop();
+  const r = R; R = null; cur = null; W.sled(null); W.ride(false); W.tuck(false); SFX.wind(false); K.music.stop();
   const n = r.race ? RACE : RUN, ok = r.right;
   let html, say, win = false;
   if (r.race) {

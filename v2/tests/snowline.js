@@ -83,9 +83,10 @@ module.exports = async function (browser) {
       await pg.click('.gk-skip').catch(() => {});
       await pg.waitForFunction(() => window.__snow.state().R, null, { timeout: 15000 });
       await pg.evaluate(() => window.__snow.W.speed(40));
-      let missed = 0, rightN = 0, sawWhy = false, sawRem = false, openedHow = false, sawAgain = false, keyOnPage = false, howNext = false;
+      let missed = 0, rightN = 0, sawWhy = false, sawRem = false, openedHow = false, sawAgain = false, keyOnPage = false, howNext = false, sawSled = false;
       for (let g = 0; g < gates; g++) {
         await pg.waitForFunction(() => { const s = window.__snow.state(); return !s.R || (s.armed && window.__snow.W.gatesUp()); }, null, { timeout: 60000 });
+        if (await pg.evaluate(() => { const s = window.__snow.state(); return !!(s.R && s.R.stretch && !s.R.stretch.done && window.__snow.W.stats().sled); })) sawSled = true;
         const s = await pg.evaluate(() => { const s = window.__snow.state(); return { R: !!s.R, cur: s.cur, again: /Again/.test(document.querySelector('.sl-qt small') ? document.querySelector('.sl-qt small').textContent : '') }; });
         if (!s.R) break;
         if (g === 0) {   /* GDIR change 9: the slope plays the recorded loop (GKIT.music), and every sound the game names is in the build */
@@ -151,6 +152,8 @@ module.exports = async function (browser) {
         else if (!await pg.$('.sl-chal')) out.fails.push('Snowline ' + tag + ': the end card does not name the slope challenge');
         else if (!/sled/.test(await pg.textContent('.sl-endcard'))) out.fails.push('Snowline ' + tag + ': no final stretch (the race against the sled) on the end card');
         else out.oks.push('Snowline ' + tag + ': end card names the slope challenge and the final stretch against the sled');
+        if (!sawSled) out.fails.push('Snowline ' + tag + ': the sled is not seen in the world in the final stretch (GDIR change 4)');
+        else out.oks.push('Snowline ' + tag + ': the sled races beside him in the final stretch');
         if (miss.length && !sawAgain) out.fails.push('Snowline ' + tag + ': a missed gate never came back');
         const st = await pg.evaluate(() => window.__snow.state().stage);
         if (st.firstTry !== 20 - missed) out.fails.push('Snowline ' + tag + ': paid ' + st.firstTry + ' first-try gates, want ' + (20 - missed));

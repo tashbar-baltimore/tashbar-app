@@ -173,6 +173,10 @@ export async function createWorld(canvas, opt) {
   Object.values(skT).forEach(t => { t.colorSpace = THREE.SRGBColorSpace; });
   const skMat = new THREE.MeshBasicMaterial({ map: skT.back, transparent: true, alphaTest: 0.08, fog: false, depthWrite: false });
   const skier = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), skMat); skier.renderOrder = 5; scene.add(skier);
+  /* GDIR change 4 (suspense): in the final stretch the painted supply sled races beside him, behind while he leads, closing in (and passing) when he misses */
+  const sledT = texL.load('/pics/snow-sled.webp'); sledT.colorSpace = THREE.SRGBColorSpace;
+  const sledM = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: sledT, transparent: true, alphaTest: 0.08, fog: false, depthWrite: false }));
+  sledM.renderOrder = 4; sledM.visible = false; scene.add(sledM); const sl = { lead: null, x: 3, z: 6 };
   function blobTex(a, k) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, 'rgba(40,55,90,' + a + ')'); if (k) g.addColorStop(k, 'rgba(40,55,90,' + a * 0.85 + ')'); g.addColorStop(1, 'rgba(40,55,90,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); }
   const groundBlob = blobTex(0.55), airBlob = blobTex(0.75, 0.6), shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.4), new THREE.MeshBasicMaterial({ map: groundBlob, transparent: true, depthWrite: false, depthTest: false })); shadow.renderOrder = 4; shadow.rotation.x = -Math.PI / 2; scene.add(shadow);
 
@@ -307,6 +311,11 @@ export async function createWorld(canvas, opt) {
     skMat.map = st.air > 0 && airT ? airT : st.lean < -0.4 ? skT.left : st.lean > 0.4 ? skT.right : skT.back;
     const img = skMat.map.image, asp = img && img.width ? img.width / img.height : 0.6, hgt = st.tuck ? 1.45 : 1.75;
     const gy = H(st.x, Tr); skier.scale.set(hgt * asp, hgt, 1); skier.position.set(st.x, gy + hgt / 2 - 0.05 + Math.sin(st.t * 7) * 0.015, 0);
+    if (sl.lead == null) sledM.visible = false; else {   /* he leads: the sled is behind him (z > 0, toward the camera, at most 1.6 on a phone, 0.6 on a wide screen, so it stays in the shot); it gains as the clock runs */
+      const im = sledT.image, sa = im && im.width ? im.width / im.height : 2.65, sh = 1.15, tz = Math.max(-9, Math.min(camera.aspect < 0.8 ? 1.6 : 0.6, sl.lead * 7)), tx = st.x > 0.6 ? st.x - 2.7 : st.x + 2.7;
+      sl.z += (tz - sl.z) * Math.min(1, dt * 1.6); sl.x += (tx - sl.x) * Math.min(1, dt * 1.2);
+      sledM.visible = true; sledM.scale.set(sh * sa, sh, 1); sledM.position.set(sl.x, H(sl.x, Tr - sl.z) + sh / 2 - 0.08 + Math.abs(Math.sin(st.t * 9)) * 0.04, sl.z);
+    }
     if (st.air > 0) { const k0 = st.air; st.air = Math.max(0, st.air - dt / 1.35); const ph = 1 - st.air; skier.position.y += Math.sin(ph * Math.PI) * 1.6; skier.rotation.z = Math.sin(ph * Math.PI * 2) * 0.16;
       if (k0 > 0 && st.air === 0) puff(st.x, gy, 0, 30, 1.3, 0); }
     if (st.tumble > 0) { st.tumble = Math.max(0, st.tumble - dt / 2.2); const ph = 1 - st.tumble, side = st.x > 0 ? -1 : 1;
@@ -400,11 +409,12 @@ export async function createWorld(canvas, opt) {
     /* a mound behind the gate he chose, in its lane: after the gate he steers around it */
     mound(gap) { if (!G || G.chosen < 0) return null; return addMound(G.gates[G.chosen].x, G.s + (gap || 22)); },
     ramp(gap) { if (!G || G.chosen < 0) return null; return addRamp(G.gates[G.chosen].x, G.s + (gap || 20)); },
+    sled(lead) { if (lead == null) sl.lead = null; else { if (sl.lead == null) { sl.z = 6; sl.x = st.x > 0.6 ? st.x - 2.7 : st.x + 2.7; } sl.lead = lead; } },   /* the final-stretch sled: his lead (0-1), or null to hide it */
     onJump(f) { onJump = f; }, inAir() { return st.air > 0; }, clock() { return st.t; },   /* the world's own seconds: stop while paused, slow on a slow screen (the race uses it) */
     /* steer a lane's width left (-1) or right (1); only between gates, never while the gates wait for his choice */
     steer(dir) { if (G && !G.passed) return false; st.tx = Math.max(-5.4, Math.min(5.4, st.tx + dir * 3.2)); return true; },
     moundAhead() { return mounds.some(o => !o.done); },
     onBump(f) { onBump = f; }, clearMounds,
-    stats() { return { frames: st.frames, pr, speed: st.speed, Tr, gates: G ? G.gates.map(g => g.w) : [], chosen: G ? G.chosen : -1 }; }
+    stats() { return { frames: st.frames, pr, speed: st.speed, Tr, sled: sledM.visible, gates: G ? G.gates.map(g => g.w) : [], chosen: G ? G.chosen : -1 }; }
   };
 }
