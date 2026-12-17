@@ -1,0 +1,63 @@
+{
+ "batch": "MATH-L4-C",
+ "reviewer": "3G2 (session_011aBuQs6CkwubUvM79NbfNW, built none of math)",
+ "date": "2026-12-17",
+ "kind": "lesson batch review (13 points of STANDARD.md, two-right test on every generator)",
+ "how": "Read every generator and every hand-made item of neg5 and grid5 and worked each answer. G2ONLY=g4-math/neg5,g4-math/grid5 v2/tests/g2-math-pv.js: 4 OK, 0 FAIL (Done at 1366 all right and 390 with misses, including the new plot kind). Drew the neg5 number line with close points at 390 to look at the labels; read the plot kind's drawing code for sizes.",
+ "lessons": {
+  "g4-math/neg5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every generator worked by hand: read (even numbers, on a tick of 2; −18 to 38), cmp (two different numbers; both below zero or one above), cold (three different numbers, one each from −10..−6, −5..−1, 1..9), apart (always across 0: −a + b), move (a drop always ends below 0, −1..−9; a rise never lands on 0, and its why says 'still below 0' or 'up to 0, then on'). Who: Naftali −9°. Oops −8° < −3°. Mixed 35, 3.25, 75.",
+    "Pictures 3: on the 'coldest' number line, two temperatures one apart (−6 and −5, −10 and −9: the generator allows it) print their labels touching, so at 390 '−10−9' reads like one number. Space the labels (or put every other label below the line).",
+    "Small: teach2 frames 1 and 2 are the same picture; the five chart mornings do not follow each other (Tuesday's drop does not start from Monday's reading)."
+   ]
+  },
+  "g4-math/grid5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every generator worked: points never have across = up, so the swapped pair is always a different point; the 'one step off' decoy is never the swapped pair or the point; 'which' puts another letter at the swapped point; far is on one line (b − a, 2..8); the rectangle's 4th corner is the one crossing that matches; the walk's end never has across = up (u is raised with e). Who: Avi. Oops: D at (5, 3), fix plots (3, 5). Mixed: −7° < −2°, 30, 2,000.",
+    "Pictures 3: the new plot kind draws the grid 346 px wide at every size, so on a Chromebook the crossings are 30 px apart and each tap circle is 26 px: small for a boy's tap (a new tap moves the dot, so a slip can be fixed). Draw it bigger where there is room, e.g. width min(560px, 90vw).",
+    "Hook 3: the opening picture is chess pieces on a board for a story about Rebbe's treasure hunt in the yard; the side text has to explain the link ('A chess board names each square'). A grid or map picture would fit the story."
+   ]
+  }
+ },
+ "result": "Pass: 0 wrong answers, no score below 3. Scores of 3: neg5 pictures, grid5 pictures and hook (why above).",
+ "top3_for_builder": [
+  "neg5: the 'coldest' number line prints labels of neighbouring temperatures touching ('−10−9'); space them or keep the three temperatures at least 2 apart.",
+  "grid5 / plot kind: draw the grid bigger where there is room (crossings 30 px apart, tap circles 26 px even on a Chromebook).",
+  "grid5: the opening picture (chess pieces) does not match the yard treasure hunt; use a grid or map picture."
+ ]
+}
