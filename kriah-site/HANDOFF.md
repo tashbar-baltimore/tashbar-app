@@ -846,6 +846,12 @@ counts it), ROOMS-2 picture order (follows the picture rules: no people, no writ
 
 - FOR SHIP (ROOMS-STAGE, 07:00 UTC): a big step landed: lessons now happen indoors, in a 3D room per land (room.js; card on the reading stand, lights that grow with SOLID skills, GLORY for a finished land), tests/play-room.js (GitHub plays it). Worth a preview update; for the HoS note: "the lesson is now inside the land's room; each lantern on the wall is a letter he knows for good". A Chromebook look (is the room smooth?) is still wanted.
 
+**FOR SHIP (from ROOMS-WORLD, 07:30): a big step is in; please refresh the HoS preview.** What a boy sees now (5 things to try for the note):
+(1) tap the golden door: it swings open on its hinges, warm light spills out, he glides through into the room; (2) tap Out: he walks out of
+the same door and it shuts behind him; (3) a new rank: the General kneels then cheers, people come and stand round him (half circle or an aisle,
+never the same twice); (4) the Warm-up Garden is a place he walks into; (5) on a phone the gate fills the screen and the General's face sits in a
+medallion. Test: `node kriah-site/tests/play-doors.js`.
+
 ## ROOMS-ART seat (the rooms' pictures, WORLD-PLAN section 3), session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17
 For: the rooms a boy reads in, lit skill by skill (one course, Alef to chumash, nothing random).
 - DONE 05:52 UTC: `orders/KRIAH-ROOMS-1.md` sent (Gmail thread 1a2828e1c4101d1e, from the 14 account): 12 rooms (11 lands incl. the Chumash Hall, plus his own room) x wait / glory / spots / stand lip / light off / light on = 73 pictures. The first email carried a placeholder line instead of the list; the full list followed as a reply in the same thread.
