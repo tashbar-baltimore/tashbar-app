@@ -6,8 +6,8 @@ Read from her books for the 2.0 Core Program builders, so no builder needs the H
 | Book | Read? | Skill order |
 |---|---|---|
 | 1.2 "Counting by tens" (green, 53 pages) | yes | one-digit adding with counters; adding and taking away mixed; count and color to 20; count by tens to 100; tens and ones (ten bars, circle groups of ten); fill in tens and ones; two-digit numbers in expanded form (40 + 7); adding whole tens and ones (30 + 6); doubles and doubles + 1; place value of the underlined digit; counting back 1, 2 or 3 |
-| 1.3 (yellow) | **no: file 16.6 MB, too big to download** | ask her to send it smaller |
-| 1.4 "Clocks, and subtraction and addition review" (blue) | **no: file 21.9 MB, too big** | from the title: telling time (clocks), then a review of adding and taking away; ask her to send it smaller |
+| 1.3 (yellow, sent smaller 2026-12-17, 64 pages) | yes | compare numbers with < > = (to 10, then to 100: "the open side is the larger number"); tens and ones (34 = 3 tens 4 ones, both ways); add whole tens and ones (20 + 8); add objects to 20; 2-digit + 2-digit with no regrouping, "always start in the ones column"; expanded form; the value of a digit |
+| 1.4 "Clocks, and subtraction and addition review" (blue, sent smaller 2026-12-17, 73 pages) | yes | time to the hour, then the half hour (read, draw the hands, match, "Be on time"); facts: order and zero, make a ten, count on, doubles and doubles plus one; subtract all or zero, count back, think addition to subtract, fact families, missing numbers; number charts; tens and ones, read and write numbers, the value of a digit; ordinal numbers; even and odd; word problems in four steps (draw or model, write a number sentence) |
 
 ## The times tables and division series (Grade 2-3)
 Her own lessons, each fact family in the same five steps: **Building Understanding (A), the strategy (B), Making Connections (C), Practicing (D), Putting It All Together (E, every family so far mixed)**, then drill sheets (in order, then random, arrays, color by product, wheels, quizzes) and a word-problem page.
@@ -29,6 +29,9 @@ Her own lessons, each fact family in the same five steps: **Building Understandi
 | Book | Read? | What it is |
 |---|---|---|
 | "10-20+ kg math" (131 pages) | yes | numbers 11 to 20 one at a time (trace, count, ten frame); what comes next/before; missing numbers to 20; larger or smaller; then Unit 7 "Addition: introduction": compare amounts, equal amounts, add one more |
-| Kindergarten Student 1 | **no: over the size limit** | |
-| Preschool Math | **no: 13.8 MB, too big** | |
+| Kindergarten Student 1 (sent smaller 2026-12-17, 453 pages of worksheets) | yes | numbers 0-10 one at a time (count, trace, ten frame, the number line), then 11-20; ordinal numbers (first to eighth); shapes (square, circle, triangle, rectangle; size and turning; shapes everywhere); number order and missing numbers; greater than; skip count by 2 and by 10; adding: one more, two more, dominoes, dice, fingers, adding tens |
+| Preschool Math (sent smaller 2026-12-17, 348 pages of worksheets) | yes | big and small, long and short, longer and shorter; above, below, over, under, beside, between; sort by size; patterns (trace, draw the next one); numbers 0-10 (find, trace, count, match); more and less |
+| KinderGO Math Textbook 1 (2026-12-17, 55 MB on her Drive) | **no: too big, and the text cannot be read** | Kindergarten is built (13 lessons); her Kindergarten Student 1 above covers the same ground |
 Her note: "Not positive about these kg books." Kindergarten and Grade 1 math START NOW (HoS 2026-12-16: "That's fine to start that now", seat 2L0); the 10-20 order above is the K order (her note: "Not positive about these kg books", so follow its order, keep the lessons our own). Books 1.3, 1.4, Kindergarten Student 1 and Preschool Math are too big to download: build from 1.2 and the 10-20 book first; the rest waits on smaller copies.
+
+**Her rule for all math (2026-12-17, binding: RULES 18):** "we do not allow any liberal or common core themes, only traditional mathematics lessons please."

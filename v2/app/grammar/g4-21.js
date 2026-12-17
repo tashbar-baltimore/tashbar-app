@@ -44,7 +44,7 @@ GRU({
     P(FIT, '<b>___ climbed the stairs.</b>', ['Him', 'He', 'Them'], 1, 'Before the verb: <b>He</b>.', { hint: 'It does the action.' }),
     T('Reb Shimon thanked we, and them smiled.', ['we', 'them'], TW, 'After thanked: <b>us</b>. Before smiled: <b>they</b>.', { hint: 'Before or after the verb?' }),
     B('Reb Shimon gave me a lamp.', PB, 'After the verb: <b>me</b>.', ['I'], { show: S('Reb Shimon gave ___ a lamp. (I or me)'), hint: 'Gave who? Say it alone.' }),
-    W('Who is right?', '<b>Cody and ___ swam.</b>', ['Nosson', 'me'], ['Binyamin', 'I'], 1, 'Cover <b>Cody and</b>: <b>I swam</b>. So: Cody and <b>I</b>.', { c: ['Dovid', 'him'], pay: 'Binyamin got it!' })
+    W('Who is right?', '<b>Cody and ___ swam.</b>', ['Avrumi', 'me'], ['Binyamin', 'I'], 1, 'Cover <b>Cody and</b>: <b>I swam</b>. So: Cody and <b>I</b>.', { c: ['Dovid', 'him'], pay: 'Binyamin got it!' })
   ],
   levels: ['Level 1: one pronoun', 'Level 2: two names', 'Level 3: build and fix'],
   L1: [
@@ -100,7 +100,7 @@ GRU({
     P(FIT, '<b>The captain gave a map to ___.</b>', ['he', 'they', 'him'], 2, 'After to: <b>him</b>.'),
     T('Him rowed, and the waves rocked we.', ['Him', 'we'], TW, 'Before rowed: <b>He</b>. After rocked: <b>us</b>.'),
     P(FIT, '<b>___ rang the fog bell.</b>', ['We', 'Us', 'Them'], 0, 'Before the verb: <b>We</b>.'),
-    W('Who is right?', '<b>Reb Shimon called Dovid and ___.</b>', ['Nosson', 'I'], ['Binyamin', 'we'], 2, 'Cover <b>Dovid and</b>: <b>called me</b>.', { c: ['Tzvi', 'me'] }),
+    W('Who is right?', '<b>Reb Shimon called Dovid and ___.</b>', ['Avrumi', 'I'], ['Binyamin', 'we'], 2, 'Cover <b>Dovid and</b>: <b>called me</b>.', { c: ['Tzvi Hirsch', 'me'] }),
     P(FIT, '<b>Cody waved to ___.</b>', ['they', 'them', 'he'], 1, 'After to: <b>them</b>.')
   ],
   done: { say: 'I can choose I, me, he or him!', pic: '/pics/core-c45-b5-ch2.webp', alt: 'The workboat in steep waves; Reb Shimon on the radio',

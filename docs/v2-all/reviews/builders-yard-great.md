@@ -47,3 +47,16 @@ Order 2, "Build 404": he taps + four times on the red 100 and four on the yellow
 
 ## Dullest 20 seconds
 After every right load: the camera slides to the gate, the crane lifts, the camera slides back, the empty wagon waits, the same order card. 3-7 seconds of the same move, 20 times a run, with no music under it.
+
+# RE-SCORE 2026-12-17 17:45 UTC (REV3, YARD-GDIR-5), version 22d423bde
+
+Played at 1366 and 390: the opening, then the Gate Raising, 6 orders each with 1 miss, and the test's walk-in and end card. `reviews/yard-gdir-5-rev3.json`.
+
+| 1 story | 2 suspense | 3 movement | 4 graphics | 5 feel | 6 mistakes | 7 new | 8 progress | 9 sound | 10 skill |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | 3 | 4 | 3 | 4 | 4 | 4 | 4 | 4 | 4 |
+
+- **Up:** story 4 (three painted scenes play by themselves: the families moving before Pesach, Reb Avraham and the wagons, the yard; the family waits and walks in at sunset). Graphics 2 to 3 (painted boy, mountains, cypresses, olive tree, real wagon wheels).
+- **Suspense 3:** at 1366 the arch he is raising is out of the picture while he plays. The camera stops at the pier tops and the order card covers the rest. Fix: frame the whole arch below the order card and hold on each new stone for a beat. At 390 the arch can be seen.
+- **Graphics 3:** the wagon beds, the crane and treadwheel and the gate frame are still code and fill most of every screen (one kit order).
+- **Small:** at 390 '594 = ? + 90 + 4' breaks inside the equation.

@@ -61,7 +61,7 @@ GRU({
   ],
   L2: [
     P(RIGHT, '', ['Hop ate an carrot.', 'Hop ate a carrot.', 'Hop ate an carrots.'], 1, 'Carrot starts with c: <b>a carrot</b>.'),
-    W('Who\'s right?', 'Which one is right?', ['Shaul', 'Shmuli has an hat. A hat is one thing.'], ['Avi', 'Shmuli has a hat. H is not a vowel.'], 1, 'Hat starts with h, not a vowel: <b>a hat</b>. Hats is more than one, so it takes no a.', { c: ['Moshe', 'Shmuli has a hats. Hats starts with h.'] }),
+    W('Who\'s right?', 'Which one is right?', ['Chaim', 'Shmuli has an hat. A hat is one thing.'], ['Avi', 'Shmuli has a hat. H is not a vowel.'], 1, 'Hat starts with h, not a vowel: <b>a hat</b>. Hats is more than one, so it takes no a.', { c: ['Yehuda', 'Shmuli has a hats. Hats starts with h.'] }),
     So(SORT, AA, [['old bell', 1], ['big bell', 0], ['egg', 1], ['bun', 0]], 'Look at the next word: an <b>old</b> bell, a <b>big</b> bell.'),
     P('Which word fits?', S('Eli found ___ egg. (It is new to us.)'), ['the', 'an', 'a'], 1, 'New to us, and egg starts with e: <b>an</b> egg.'),
     P(RIGHT, '', ['Pita has a empty bowl.', 'Pita has an empty bowl.', 'Pita has an bowl.'], 1, 'Empty starts with e: <b>an empty bowl</b>.'),
@@ -101,7 +101,7 @@ GRU({
     So(SORT, AA, [['apple', 1], ['rope', 0], ['old hat', 1], ['red hat', 0]], 'an <b>apple</b>, an <b>old</b> hat. a <b>rope</b>, a <b>red</b> hat.'),
     B('Zeidy hung an old bell.', 'Build it.', 'Old starts with o: <b>an old bell</b>.', ['a']),
     P('Which word fits?', S('Pita found ___ carrot. (It is new to us.)'), ['an', 'a', 'the'], 1, 'New to us, and carrot starts with c: <b>a</b> carrot.'),
-    W('Who\'s right?', 'Which one is right?', ['Akiva', 'Hop ate a carrot. C is not a vowel.'], ['Yossi', 'Hop ate an carrot. A carrot is food.'], 0, 'Carrot starts with c, not a vowel: <b>a carrot</b>. A goes with one carrot, not carrots.', { c: ['Chaim', 'Hop ate a carrots. Carrots starts with c.'] }),
+    W('Who\'s right?', 'Which one is right?', ['Avrumi', 'Hop ate a carrot. C is not a vowel.'], ['Dovid', 'Hop ate an carrot. A carrot is food.'], 0, 'Carrot starts with c, not a vowel: <b>a carrot</b>. A goes with one carrot, not carrots.', { c: ['Chaim', 'Hop ate a carrots. Carrots starts with c.'] }),
     F(OK, ['an owl', 'a owl', 'a fig', 'an fig', 'an egg', 'a egg'], ['an owl', 'a fig', 'an egg'], '<b>an owl, a fig, an egg</b>.'),
     P(RIGHT, '', ['Abba cut a orange.', 'Abba cut an orange.', 'Abba cut an oranges.'], 1, 'Orange starts with o: <b>an orange</b>.'),
     B('Pita pulled a rope.', 'Build it.', 'Rope starts with r: <b>a rope</b>.', ['an']),

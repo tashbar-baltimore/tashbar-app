@@ -356,7 +356,8 @@
      "/g5-math/expr6.html",
      "/g5-math/eq6.html",
      "/g4-math/dec5.html",
-     "/g4-math/adec5.html"
+     "/g4-math/adec5.html",
+     "/g4-math/neg5.html"
     ],
     "games": [
      {
@@ -453,7 +454,8 @@
      "/g3-math/geo3.html",
      "/g4-math/ang5.html",
      "/g4-math/shp5.html",
-     "/g4-math/plot5.html"
+     "/g4-math/plot5.html",
+     "/g4-math/grid5.html"
     ],
     "games": [
      {

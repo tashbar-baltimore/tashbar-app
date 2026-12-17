@@ -45,7 +45,7 @@ GRU({
     P(WADJ, '<b>Cody pulled a heavy net.</b>', ['pulled', 'heavy', 'net'], 1, '<b>Heavy</b> tells what kind of net.', { hint: 'Which word tells about the net?' }),
     T('The tall boy found a red shell.', ['tall', 'red'], DESC, '<b>Tall</b> boy. <b>Red</b> shell.', { hint: 'Find the nouns first.' }),
     So('Sort the words.', ['What kind', 'How many', 'Not an adjective'], [['wet', 0], ['two', 1], ['ran', 2], ['tall', 0], ['five', 1], ['boat', 2]], 'What kind: <b>wet, tall</b>. How many: <b>two, five</b>. <b>Ran</b> is a verb; <b>boat</b> is a noun.'),
-    W('Who is right?', '<b>The night was stormy.</b> Which word is the adjective?', ['Nosson', 'night'], ['Dovid', 'stormy'], 1, '<b>Stormy</b> tells about the night. <b>Was</b> links them.', { c: ['Avrumi', 'was'], pay: 'Dovid got it!' })
+    W('Who is right?', '<b>The night was stormy.</b> Which word is the adjective?', ['Yehuda', 'night'], ['Tzvi Hirsch', 'stormy'], 1, '<b>Stormy</b> tells about the night. <b>Was</b> links them.', { c: ['Avrumi', 'was'], pay: 'Tzvi Hirsch got it!' })
   ],
   levels: ['Level 1: find the adjective', 'Level 2: before the noun, or after was', 'Level 3: build it'],
   L1: [
@@ -95,13 +95,13 @@ GRU({
     T('The young boy found a shiny shell.', ['young', 'shiny'], DESC, '<b>Young</b> boy. <b>Shiny</b> shell.'),
     B('We saw a bright star.', AB, '<b>Bright</b> star.', ['brightly'], { show: S('We saw a ___ ___. (star, bright)') }),
     P(WADJ, '<b>The fog was thick.</b>', ['fog', 'thick', 'was'], 1, '<b>Thick</b> tells about the fog.'),
-    W('Who is right?', '<b>Five gulls sat on the dock.</b> Which word is the adjective?', ['Tzvi', 'sat'], ['Binyamin', 'gulls'], 2, '<b>Five</b> tells how many gulls.', { c: ['Yehuda', 'Five'] }),
+    W('Who is right?', '<b>Five gulls sat on the dock.</b> Which word is the adjective?', ['Avrumi', 'sat'], ['Binyamin', 'gulls'], 2, '<b>Five</b> tells how many gulls.', { c: ['Yehuda', 'Five'] }),
     T('The tired crew ate hot soup.', ['tired', 'hot'], DESC, '<b>Tired</b> crew. <b>Hot</b> soup.'),
     P(WADJ, '<b>The boat was fast.</b>', ['fast', 'boat', 'was'], 0, '<b>Fast</b> tells about the boat.'),
     B('The boys rowed a heavy boat.', AB, '<b>Heavy</b> boat.', ['heavily'], { show: S('The boys rowed a ___ ___. (boat, heavy)') }),
     T('Two men walked on the long, wet dock.', ['Two', 'long', 'wet'], DESC, '<b>Two</b> men. The <b>long</b>, <b>wet</b> dock.'),
     P(WADJ, '<b>Avrumi caught six crabs.</b>', ['caught', 'six', 'crabs'], 1, '<b>Six</b> tells how many crabs.'),
-    W('Who is right?', '<b>The keeper was wise.</b> Which word is the adjective?', ['Nosson', 'wise'], ['Avrumi', 'keeper'], 0, '<b>Wise</b> tells about the keeper.', { c: ['Dovid', 'was'] }),
+    W('Who is right?', '<b>The keeper was wise.</b> Which word is the adjective?', ['Tzvi Hirsch', 'wise'], ['Avrumi', 'keeper'], 0, '<b>Wise</b> tells about the keeper.', { c: ['Dovid', 'was'] }),
     P(WADJ, '<b>Cody tied a strong knot.</b>', ['tied', 'knot', 'strong'], 2, '<b>Strong</b> tells what kind of knot.')
   ],
   done: { say: 'I can find and use adjectives!', pic: '/pics/core-c45-b5-ch4.webp', alt: 'The Shabbos meal and zemiros in the lighthouse',

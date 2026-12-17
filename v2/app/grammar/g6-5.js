@@ -62,7 +62,7 @@ GRU({
     P(FIT, '<b>One boy left his scarf. The ___ scarf is red.</b>', PB, 0, 'One owner: <b>boy\'s</b>.', { hint: 'How many own it?' }),
     T('Ezra, our editor, read every page.', ['our', 'editor'], APP, '<b>Our editor</b> tells who Ezra is.', { hint: 'Which words tell who Ezra is?' }),
     P(WR, '', ['Rabbi Rosen our principal, spoke.', 'Rabbi Rosen, our principal, spoke.', 'Rabbi Rosen, our principal spoke.'], 1, 'Commas on both sides of <b>our principal</b>.', { hint: 'Commas go on both sides.' }),
-    W('Who is right?', '<b>Two boys share one desk.</b> How do we write it?', ['Avrumi', 'The boy\'s desk. One owner.'], ['Yehuda', 'The boys\' desk. Many owners, ending in s.'], 1, 'Two boys own it: <b>the boys\' desk</b>.', { c: ['Binyamin', 'The boys desk. No apostrophe.'], pay: 'Yehuda got it!' })
+    W('Who is right?', '<b>Two boys share one desk.</b> How do we write it?', ['Avrumi', 'The boy\'s desk. One owner.'], ['Binyamin', 'The boys\' desk. Many owners, ending in s.'], 1, 'Two boys own it: <b>the boys\' desk</b>.', { c: ['Yehuda', 'The boys desk. No apostrophe.'], pay: 'Binyamin got it!' })
   ],
   levels: ['Level 1: who owns it?', 'Level 2: appositives', 'Level 3: build it'],
   L1: [

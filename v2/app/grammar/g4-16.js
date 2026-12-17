@@ -49,7 +49,7 @@ GRU({
     T('The waves are crashing on the rocks.', ['are', 'crashing'], ING, 'Helper: <b>are</b>. The -ing verb: <b>crashing</b>.', { hint: 'Find the -ing word and its helper.' }),
     P(FITV, '<b>Right now, Nosson ___ the bell.</b>', ['is ringing', 'are ringing', 'ringing'], 0, 'One boy, right now: <b>is ringing</b>. An -ing verb needs a helper.', { hint: 'One boy, now.' }),
     So(SORTW, NBL, [['the boys are eating', 0], ['Cody was waving', 1], ['we will be sailing', 2], ['the waves were crashing', 1]], 'Now: <b>are eating</b>. Before: <b>was waving, were crashing</b>. Later: <b>will be sailing</b>.', { hint: 'Look at the helper.' }),
-    W('Who is right?', '<b>Yesterday the boys ___ fishing.</b>', ['Nosson', 'were'], ['Dovid', 'was'], 0, 'Yesterday, many boys: <b>were fishing</b>.', { c: ['Yehuda', 'are'], pay: 'Nosson got it!' })
+    W('Who is right?', '<b>Yesterday the boys ___ fishing.</b>', ['Yehuda', 'were'], ['Dovid', 'was'], 0, 'Yesterday, many boys: <b>were fishing</b>.', { c: ['Avrumi', 'are'], pay: 'Yehuda got it!' })
   ],
   levels: ['Level 1: find the whole verb', 'Level 2: now, before, or later?', 'Level 3: build it going on'],
   L1: [
@@ -99,7 +99,7 @@ GRU({
     P(WHEN3, '<b>Cody was fixing the net.</b>', NBL, 1, '<b>Was</b> is the past: it was going on before.', { keep: true }),
     So(SORTW, NBL, [['we are eating', 0], ['the bell was ringing', 1], ['the boys will be resting', 2], ['Reb Shimon is singing', 0]], 'Now: <b>are eating, is singing</b>. Before: <b>was ringing</b>. Later: <b>will be resting</b>.'),
     B('The gulls were calling loudly.', ADD, 'Before, many gulls: <b>were calling</b>.', ['was', 'called'], { show: S('(before) The gulls ___ loudly. (call)') }),
-    W('Who is right?', '<b>Right now, Dovid ___ the map.</b>', ['Avrumi', 'are reading'], ['Binyamin', 'is reading'], 1, 'Now, one boy: <b>is reading</b>.', { c: ['Nosson', 'reading'] }),
+    W('Who is right?', '<b>Right now, Dovid ___ the map.</b>', ['Avrumi', 'are reading'], ['Binyamin', 'is reading'], 1, 'Now, one boy: <b>is reading</b>.', { c: ['Tzvi Hirsch', 'reading'] }),
     P(FITV, '<b>Next week, we ___ the lighthouse.</b>', ['will be visiting', 'were visiting', 'is visiting'], 0, 'Next week: <b>will be visiting</b>.'),
     T('Reb Shimon was turning the lamp.', ['was', 'turning'], ING, 'The verb: <b>was turning</b>.'),
     P(WHEN3, '<b>We will be waiting at the dock.</b>', NBL, 2, '<b>Will be</b>: it will be going on later.', { keep: true }),

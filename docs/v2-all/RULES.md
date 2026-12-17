@@ -71,6 +71,18 @@ There are two kinds of rules:
 
    Never people or things built from circles, boxes or default 3D shapes. A code-drawn stand-in is allowed only while its picture is being found or is on order: it is listed under "Stand-ins" in the game's HANDOFF with where its picture comes from, and a game with a stand-in is not done.
 
+18. **Math is traditional math (Mrs. Khaver 2026-12-17: "we do not allow any liberal or common core themes, only traditional mathematics lessons please").**
+   - **He learns the standard method and practices it until it is quick:**
+     - column addition and subtraction with carrying and borrowing;
+     - the multiplication algorithm in rows;
+     - long division;
+     - fractions by the common denominator.
+   - **The basic facts are memorized** (her fact order, `khaver-core/sources/math-her-books.md`).
+   - **A helper method is only a short bridge to the standard method:** a model, make a ten, double plus one, or a split picture. It is the one her books use, it is shown once, and it is never the method he is checked on. Never the "area model", partial products, a tape diagram or a number bond as the method he must use, and never several methods he must show for one problem.
+   - **No "explain your thinking" writing and no "is there another way?" tasks.** The why is taught by the teacher on the teach screens.
+   - **Word problems are plain, real, frum family life** (shopping, the shul, a simcha, building, travel). No social, political or "theme" content of any kind.
+   - **When unsure, do it the way her books and the Harcourt and Glencoe practice books she sent do it.**
+
 ## AIM FOR (a shortfall needs a written reason the reviewer accepts)
 | Target | Number |
 |---|---|
@@ -96,5 +108,5 @@ A NEVER BEND rule has no exceptions. The checker never accepts one, even if some
 
 ## How it is checked
 - **Automatically:** `audit.py` (LAUNCH-PROMPT.md 4b). It plays each lesson and shows MEETS THE RULES or FAILS on the Core Program page. A part that is missing entirely breaks NEVER BEND 3. A part that is there but below its number misses an AIM FOR target.
-- **By the reviewer:** rules 1, 2, 7, 8, 11, 12 and 14 (games: 15, 16 the scorecard, 17 real pictures), the appeal, and the exceptions (rule 11 with `decodable.py`'s list in hand).
+- **By the reviewer:** rules 1, 2, 7, 8, 11, 12 and 14 (games: 15, 16 the scorecard, 17 real pictures; math: 18 traditional math), the appeal, and the exceptions (rule 11 with `decodable.py`'s list in hand).
 - **Fix it once:** a problem in many lessons is fixed in the lesson maker or the stage. It is logged in `docs/v2-all/CHANGES.md`, and every lesson using it is checked again.

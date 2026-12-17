@@ -100,6 +100,7 @@ GRU({
   mixed: [
     P('Which one is a compound sentence?', '', ['The boys sold coats and hats.', 'The boys sold coats, and the fathers paid.', 'The boys and fathers sold coats.'], 1, 'Two sentences joined by a comma and <b>and</b>.'),
     P('Which noun is a collective noun?', '<b>The choir sold hats to the boys.</b>', ['choir', 'hats', 'boys'], 0, 'A <b>choir</b> names a group as one.'),
+    P('Which word is the indirect object?', '<b>Menachem handed Zeidy a program.</b>', ['Menachem', 'Zeidy', 'program'], 1, 'Handed a program to whom? <b>Zeidy</b>.'),
     P('Which one is right?', '', ['The boys\' coats hung by the door.', 'The boys coats hung by the door.', 'The boys\'s coats hung by the door.'], 0, 'Coats of the boys: <b>boys\'</b>.')
   ],
   check: [

@@ -11,6 +11,7 @@
 - **3L** (session_011aBuQseg82vDqJgzpzMs2u): Level 2 (`g2-*`), and the shared maker `gr-unit.js` (others ask 3L in this card for maker changes, or add a small, backward-safe option and say so here).
 - **3L2** (session_01BjE2DdT899YcWXEPcMi1ob): Level 3 (`g3-*`), her Grade 3 book order. HANDOFF `docs/v2-all/pieces/grammar-3L2-HANDOFF.md`.
 - **3L3** (session_019CjfB6guMhk3BUEHtjEAQG, from 2026-12-16 14:05): Level 4 (`g4-*`), then Level 5. HANDOFF `docs/v2-all/pieces/grammar-3L3-HANDOFF.md`. Maker: added only the Grades 4-5 cast to CAST and NAMES (backward-safe).
+- **Level 3 split (PROMPT-V6, 2026-12-17 17:50, session_01AAtYymbH9hP9MDBkmDMw4e in 3L2):** file g3-N is program.json Level 3 row N. **3L2 builds rows 26-50** (g3-26..g3-50: possessives, verbs, quotes, abbreviations, titles, contractions, complex sentences, irregular verbs). **3L builds rows 51-72** (g3-51..g3-72: pronouns, adjectives, articles, adverbs, prepositions, commas). Neither writes in the other's g3 files. 3L's first lesson (g3-51 pronouns) may name a 3L2 lesson in `builds` before it exists.
 - **Asks for 3L (maker, from 3L2, 2026-12-16):** (1) the Done screen's house emoji in gr-unit.js (MISTAKES 10: no emojis); (2) at 390 a tap-the-words sentence can wrap a period onto the next line (". then hop", g3-3 big step 1): keep each word and its marks together (pv.js inline findall, nowrap on word + tail).
 
 ## Level 3 (seat 3L2; HANDOFF `docs/v2-all/pieces/grammar-3L2-HANDOFF.md`)

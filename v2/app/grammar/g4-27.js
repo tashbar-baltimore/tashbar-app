@@ -46,7 +46,7 @@ GRU({
     P(FIT, '<b>The box is ___ than the key.</b>', ['big', 'bigger', 'biggest'], 1, 'Two things, and <b>than</b>: <b>bigger</b>.', { hint: 'How many things?' }),
     T('Cody is tallest than Dovid, and Yehuda is the taller of all.', ['tallest', 'taller'], TW, 'Two boys: <b>taller than</b>. Of all: <b>the tallest</b>.', { hint: 'Count the things compared.' }),
     So('Sort the words.', ['One thing', 'Two things', 'Three or more'], [['big', 0], ['bigger', 1], ['biggest', 2], ['nice', 0], ['nicer', 1], ['nicest', 2]], 'One: <b>big, nice</b>. Two: <b>bigger, nicer</b>. Three or more: <b>biggest, nicest</b>.'),
-    W('Who is right?', '<b>Today is ___ than yesterday.</b>', ['Nosson', 'colder'], ['Dovid', 'coldest'], 0, 'Two days, and <b>than</b>: <b>colder</b>.', { c: ['Avrumi', 'more cold'], pay: 'Nosson got it!' })
+    W('Who is right?', '<b>Today is ___ than yesterday.</b>', ['Yehuda', 'colder'], ['Dovid', 'coldest'], 0, 'Two days, and <b>than</b>: <b>colder</b>.', { c: ['Avrumi', 'more cold'], pay: 'Yehuda got it!' })
   ],
   levels: ['Level 1: two, or more?', 'Level 2: spell it right', 'Level 3: build it'],
   L1: [
@@ -96,13 +96,13 @@ GRU({
     T('Dovid is fastest than Cody, and he is the stronger boy of all.', ['fastest', 'stronger'], TW, 'Two boys: <b>faster than</b>. Of all: <b>the strongest</b>.'),
     B('The key is smaller than the box.', CB, 'Two things: <b>smaller than</b>.', ['smallest'], { show: S('The key is ___ than the box. (small)') }),
     P(SP, '<b>This is the ___ day of the year.</b>', ['hotest', 'hottest', 'hottist'], 1, 'Double it: <b>hottest</b>.'),
-    W('Who is right?', '<b>Of the three ladders, this one is the ___.</b>', ['Tzvi', 'taller'], ['Binyamin', 'tall'], 2, 'Of the three: <b>tallest</b>.', { c: ['Yehuda', 'tallest'] }),
+    W('Who is right?', '<b>Of the three ladders, this one is the ___.</b>', ['Avrumi', 'taller'], ['Binyamin', 'tall'], 2, 'Of the three: <b>tallest</b>.', { c: ['Yehuda', 'tallest'] }),
     P(FIT, '<b>The night was ___ than the day.</b>', ['coldest', 'cold', 'colder'], 2, 'Two things: <b>colder</b>.'),
     T('The cellar is the darkst room. It is wettr than the hall.', ['darkst', 'wettr'], TW, '<b>Darkest</b> and <b>wetter</b> need their e.'),
     P(SP, '<b>Zeidy told the ___ joke.</b> (of all the jokes)', ['funnyest', 'funniest', 'funnyist'], 1, 'Y to i: <b>funniest</b>.'),
     B('Nosson is the youngest of all.', CB, 'Of all: <b>the youngest</b>.', ['younger'], { show: S('Nosson is the ___ of all. (young)') }),
     P(SP, '<b>This rope is ___ than that one.</b>', ['wideer', 'wider', 'widr'], 1, 'Ends in e: just add r. <b>Wider</b>.'),
-    W('Who is right?', '<b>Today is ___ than yesterday.</b>', ['Nosson', 'sunnyer'], ['Avrumi', 'sunnier'], 1, 'Y to i: <b>sunnier</b>.', { c: ['Dovid', 'sunniest'] }),
+    W('Who is right?', '<b>Today is ___ than yesterday.</b>', ['Tzvi Hirsch', 'sunnyer'], ['Avrumi', 'sunnier'], 1, 'Y to i: <b>sunnier</b>.', { c: ['Dovid', 'sunniest'] }),
     P(FIT, '<b>Of all the rooms, the attic is the ___.</b>', ['dustier', 'dustiest', 'dusty'], 1, 'Of all: <b>dustiest</b>.')
   ],
   done: { say: 'I can compare with -er and -est!', pic: '/pics/core-c45-b4-ch1-photo.webp', alt: 'Zeidy holds an old photograph on Chanukah night',

@@ -1,5 +1,6 @@
 /* v2/app/g4-math/mul5b.js: Grade 4 Math, multiply 2-, 3- and 4-digit numbers by 1 digit (MATH.OPS.L05.01; Harcourt practice book order).
-   I can multiply a number up to 4 digits by 1 digit. Builds on g3-math mul3 (multiply part by part, the area model) and g4-math fact12.
+   I can multiply a number up to 4 digits by 1 digit. Builds on g3-math mul3 (multiply by one digit in columns) and g4-math fact12.
+   RULES 18 (traditional math, 2026-12-17): the column method only; the area-model item and warm-up were taken out.
    Story: the school supply room fills orders. New kind `mcol` (pv.js): from the ones, he types each column's total (digit × b + carried);
    it writes one digit and carries the rest. Estimate first, so he knows the answer's size. Big moment: five supply-room orders. Shared pieces: g4.js. */
 (function () {
@@ -10,7 +11,6 @@
   var steps = function (a, b) { var D = String(a).split('').map(Number), c = 0, out = []; for (var k = D.length - 1; k >= 0; k--) { var t = D[k] * b + c; out.push(D[k] + ' × ' + b + (c ? ' + ' + c : '') + ' = ' + t); c = Math.floor(t / 10); } return out.join('. '); };
   var I = {
     col: function (a, b) { b = b || R(3, 9); a = a || num(R(2, 4)); return { kind: 'mcol', a: a, b: b, n: a * b, say: 'Multiply in columns. Start at the ones.', short: F(a) + ' × ' + b, why: steps(a, b) + '. So ' + F(a) + ' × ' + b + ' = <b>' + F(a * b) + '</b>.' }; },
-    area: function (a, b) { b = b || R(3, 9); a = a || num(3); return { kind: 'area', a: a, b: b, n: a * b, say: 'Multiply part by part.', show: B(F(a) + ' × ' + b), short: F(a) + ' × ' + b, why: F(a) + ' × ' + b + ' = <b>' + F(a * b) + '</b>.' }; },
     /* about how big? The choices are the same digits, ten times apart, so he must think about the size */
     est: function () { var b = R(3, 9), a = num(4), r = Math.round(a / 1000) * 1000 || 1000, e = r * b, right = F(e);
       return G4.shuf({ kind: 'pick', say: 'About how much is ' + F(a) + ' × ' + b + '?', show: B(F(a) + ' × ' + b), opts: [right, F(e / 10), F(e * 10)], right: 0, n: right, short: 'about ' + F(a) + ' × ' + b,
@@ -23,7 +23,7 @@
   /* a number whose ones (at least) carry, so every Level 1 item has something to carry (REV3) */
   var carried = function (d) { var b = R(3, 9), a; do { a = num(d); } while ((a % 10) * b < 10); return I.col(a, b); };
   var LEVELS = [
-    { name: 'Level 1: 2 and 3 digits', n: 4, gen: function (k) { return [function () { return carried(2); }, I.carry, function () { return carried(3); }, function () { return I.area(); }][k](); } },
+    { name: 'Level 1: 2 and 3 digits', n: 4, gen: function (k) { return [function () { return carried(2); }, I.carry, function () { return carried(3); }, function () { return carried(2); }][k](); } },
     { name: 'Level 2: 4 digits', n: 4, gen: function (k) { return [I.est, function () { return I.col(num(4)); }, function () { return I.col(num(4)); }, I.carry][k](); } },
     { name: 'Level 3: zeros inside', n: 4, gen: function (k) { return [function () { return I.col(R(1, 9) * 1000 + R(1, 9) * 10 + R(1, 9)); }, I.est, function () { return I.col(R(1, 9) * 1000 + R(1, 9) * 100 + R(1, 9)); }, function () { return I.col(R(1, 9) * 100 + R(1, 9)); }][k](); } }
   ];
@@ -39,7 +39,7 @@
       why: '144 is between 100 and 200. 6 × 100 = 600. 6 × 200 = 1,200. So <b>about 900</b>, not 90 or 9,000.', pay: 'About 900!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    var it = { kind: 'area', a: 214, b: 3, n: 642, say: 'Warm-up! Multiply part by part.', show: B('214 × 3'), short: '214 × 3', why: '600 + 30 + 12 = <b>642</b>.' }; it.pay = '642!'; PV.ask(sc, it, 'learn', PV.go);
+    var it = { kind: 'mcol', a: 214, b: 3, n: 642, say: 'Warm-up! Multiply in columns.', short: '214 × 3', why: '4 × 3 = 12: write 2, carry 1. 1 × 3 + 1 = 4. 2 × 3 = 6. <b>642</b>.' }; it.pay = '642!'; PV.ask(sc, it, 'learn', PV.go);
   } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'barq', rows: [['Eli', [7], ''], ['Avi', [7, 7, 7, 7, 7, 7], 'n']], op: '×', a: 6, b: 7, n: 42, say: 'Warm-up! Avi has 6 times as many. Find n.', short: '6 times as many as 7', why: '6 boxes of 7: <b>42</b>.' }, 'learn', PV.go);
@@ -47,7 +47,7 @@
   var colShow = function (top, b, car, ans) { return '<div style="text-align:center"><div class="mcol"><div class="mrow mcar"><span></span>' + car.map(function (x) { return '<span>' + (x || '') + '</span>'; }).join('') + '</div><div class="mrow"><span></span>' +
     top.map(function (x) { return '<span>' + (x == null ? '' : x) + '</span>'; }).join('') + '</div><div class="mrow mx"><span>×</span>' + top.map(function (x, k) { return '<span>' + (k === top.length - 1 ? b : '') + '</span>'; }).join('') + '</div><div class="mrow mans"><span></span>' + ans.map(function (x) { return '<span>' + (x == null ? '' : x) + '</span>'; }).join('') + '</div></div></div>'; };
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: the column way', run: function (sc) {
-    G4.worked(sc, 'Same parts, <em>one column</em> at a time.', colShow([null, 1, 4, 4], 6, [null, 2, 2, null], [null, null, null, null]),
+    G4.worked(sc, 'Multiply in <em>columns</em>. Start at the ones.', colShow([null, 1, 4, 4], 6, [null, 2, 2, null], [null, null, null, null]),
       ['Start at the ones: 4 × 6 = 24.', 'Write 4. Carry the 2 tens.', 'Tens: 4 × 6 = 24, plus 2 carried = 26. Write 6, carry 2.', 'Hundreds: 1 × 6 = 6, plus 2 = 8. So 144 × 6 = 864.'], '144 × 6 = 864 pencils.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: 4 digits', run: function (sc) {
@@ -92,5 +92,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Column by column, <em>carry</em> as you go!', pic: PIC.scene, alt: PIC.alt, title: 'Your supply orders', home: 'A box holds 125 crayons. How many in 4 boxes? Estimate first.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']], id: 'g4-mul5b', skill: 'I can multiply a number up to 4 digits by 1 digit.', builds: 'Multiplying part by part, and facts to 12', grower: { label: 'Boxes packed', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']], id: 'g4-mul5b', skill: 'I can multiply a number up to 4 digits by 1 digit.', builds: 'Multiplying by one digit in columns, and facts to 12', grower: { label: 'Boxes packed', slots: 40 }, screens: S }); });
 })();

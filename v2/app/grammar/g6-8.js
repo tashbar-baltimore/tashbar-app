@@ -36,7 +36,7 @@ GRU({
     lines: ['Akiva is the editor.', 'Akiva thanked the editor.'] },
   hookb: P(BOLD, 'Akiva is the <b>editor</b>.', PN3, 0, '<b>Editor</b> renames Akiva: a predicate noun.', { pay: 'Predicate noun!' }),
   warm: [
-    P('Which word is the direct object?', '<b>The choir sang softly.</b>', ['choir', 'softly', 'no direct object'], 2, 'Sang what? Nothing. <b>Softly</b> tells how.'),
+    P('Which word is the direct object?', '<b>The choir sang softly.</b>', ['choir', 'softly', 'none'], 2, 'Sang what? Nothing. <b>Softly</b> tells how.'),
     P('Which sentence has a transitive verb?', '', ['The boys rested.', 'The boys painted the sign.', 'The boys sat quietly.'], 1, 'Painted what? <b>The sign</b>.')
   ],
   teach: [
@@ -90,15 +90,16 @@ GRU({
       B('The photographer is Menachem.', LINK, '<b>Is</b> links Menachem to photographer.', ['took'], { from: 'Menachem the photographer.', to: '*' }),
       B('The pictures look sharp.', LINK, '<b>Look</b> links pictures to sharp.', ['took'], { from: 'The pictures sharp.', to: 'The pictures look sharp.' }),
       P('What is wrong with it?', 'Ezra became.', ['Became needs a word after it.', 'It needs a comma.', 'Nothing is wrong with it.'], 0, 'Ezra became what? It needs a predicate noun.'),
-      B('Ezra became our writer.', 'Fix it. Add a predicate noun.', '<b>Writer</b> renames Ezra: a predicate noun.', ['proud'], { from: 'Ezra became.', to: 'Ezra became our writer.' })
+      B('Ezra became our writer.', 'Fix it. Add a predicate noun.', '<b>Writer</b> renames Ezra: a predicate noun.', ['thanked'], { from: 'Ezra became.', to: 'Ezra became our writer.' })
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>In "Ezra tasted the latke," latke is a predicate noun.</b>',
     opts: ['Tasted is an action. Latke is a direct object.', 'Latke is a predicate adjective.', 'Nothing is wrong with it.'], right: 0,
     why: 'Put in was: <b>Ezra was the latke</b>? No. <b>Tasted</b> is an action, so <b>latke</b> is a direct object.', pay: 'Direct object!',
     fix: B('The latke tasted crisp.', 'Now use tasted as a linking verb.', '<b>Crisp</b> describes the latke: a predicate adjective.', []) },
   mixed: [
-    P('Which word is the direct object?', '<b>Everyone waited outside.</b>', ['everyone', 'outside', 'no direct object'], 2, 'Waited what? Nothing. <b>Outside</b> tells where.'),
+    P('Which word is the direct object?', '<b>Everyone waited outside.</b>', ['everyone', 'outside', 'none'], 2, 'Waited what? Nothing. <b>Outside</b> tells where.'),
     P('Which word is the indirect object?', '<b>Rabbi Rosen gave Akiva a pen.</b>', ['Akiva', 'pen', 'Rosen'], 0, 'Gave a pen to whom? <b>Akiva</b>.'),
+    P(BOLD, 'Menachem is our <b>photographer</b>.', PN3, 0, '<b>Photographer</b> renames Menachem: a predicate noun.'),
     P('Which one is a fragment?', '', ['After the party ended.', 'The party ended.', 'End the party.'], 0, '<b>After the party ended</b> needs more.')
   ],
   check: [

@@ -102,7 +102,7 @@ GRU({
     So('Sort: subject or predicate?', SP, [['the camp director', 0], ['called the ranger', 1], ['a big black dog', 0], ['ran up the trail', 1]], 'Who or what: <b>the camp director, a big black dog</b>. What they did: <b>called the ranger, ran up the trail</b>.'),
     P('Which part is missing?', '<b>Walked back to camp.</b>', MISS, 0, 'Who walked? We do not know. It needs a <b>subject</b>.'),
     P('Which part is missing?', '<b>The happy boys and their counselor.</b>', MISS, 1, 'What did they do? We do not know. It needs a <b>predicate</b>.'),
-    W('What is the simple subject? <b>Dovid\'s small drone took a picture.</b>', '', ['Avrumi', 'drone'], ['Yehuda', 'small'], 0, 'What took a picture? The <b>drone</b>. Small tells about it.', { c: ['Nosson', 'picture'] }),
+    W('What is the simple subject? <b>Dovid\'s small drone took a picture.</b>', '', ['Avrumi', 'drone'], ['Yehuda', 'small'], 0, 'What took a picture? The <b>drone</b>. Small tells about it.', { c: ['Tzvi Hirsch', 'picture'] }),
     B('The boys drank cold water.', 'Add a subject. Build the sentence.', 'Who drank? <b>The boys</b>.', ['?'], { show: '<p class="spsent">Fragment: <b>drank cold water.</b></p>' }),
     T('Reb Akiva blew his whistle.', ['blew', 'his', 'whistle'], 'Tap every word in the complete predicate.', 'What did Reb Akiva do? He <b>blew his whistle</b>.')
   ],
