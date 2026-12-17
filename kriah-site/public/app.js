@@ -307,9 +307,11 @@ function buildWords(){
   const xs=K.BANK.filter(i=>known.has(i.step)&&piecesOf(i.show).length>=2&&piecesOf(i.show).length<=5);
   for(let i=xs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [xs[i],xs[j]]=[xs[j],xs[i]]; }
   return xs.slice(0,8); }
+/* a game or page not open yet: the words are for the grown-up; the boy HEARS it (WORLD-PLAN section 8; REVIEW 2026-12-17) */
+function notYet(t){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>${t}</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; if(window.KKSay) KKSay.speak('Not yet! Your lessons open it.'); }
 function buildPage(){
   const ws=buildWords();
-  if(ws.length<4){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>Build the word opens once ${name()} reads words with two letters in his lessons.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
+  if(ws.length<4){ return notYet(`Build the word opens once ${name()} reads words with two letters in his lessons.`); }
   let n=0, miss=0, clean=0; Stage.on(); Stage.setCount(0);
   const one=()=>{ const w=ws[n], ps=piecesOf(w.show), G=gardenKnown(), tw=twinsOf(ps[0][0]).find(t=>gardenShows(G,t.o.charAt(0)));
     // one look-alike piece is mixed in, so he has to look closely
@@ -355,7 +357,7 @@ function pagePage(){ if(!window.KriahLibrary) return mixedPage(); Stage.off(); i
   KriahLibrary.open({app, K, name, esc, save, today, play:n=>Game.Sound.play(n), mixed:mixedPage, back:home}); }
 function mixedPage(){
   const ws=pageWords(); Stage.off();
-  if(ws.length<12){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>A page opens once ${name()} reads enough letters and nekudos right. Keep going with today's lesson.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
+  if(ws.length<12){ return notYet(`A page opens once ${name()} reads enough letters and nekudos right. Keep going with today's lesson.`); }
   const slip=new Set(), lines=[0,1,2,3].map(r=>ws.slice(r*4,r*4+4)).filter(l=>l.length);
   app.innerHTML=`<section class="panel readpage"><h2>A page for ${name()} to read</h2>
    <p class="muted">Every word here uses only letters and nekudos he already reads right. He reads the whole page out loud. Tap any word he slips on.</p>
@@ -385,7 +387,7 @@ function pegRound(){   // letters and nekudos he has met; a nekudah is asked amo
   return {pool:ok(L).concat(ok(Nk)), L, Nk, qs}; }
 function pegsPage(){
   const R=pegRound(); Stage.off();
-  if(R.pool.length<3){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>Which picture? opens once ${name()} has learned 3 letters in his lessons.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
+  if(R.pool.length<3){ return notYet(`Which picture? opens once ${name()} has learned 3 letters in his lessons.`); }
   let n=0, clean=0; Stage.on(); Stage.setCount(0);
   const one=()=>{ const it=R.qs[n], P=pegFor(it), nek=it.step==='nek', tw=(nek?ntwinsOf(it.neks[0]):twinsOf(it.parts[0]||it.show)).map(t=>t.o);
     const others=(nek?R.Nk:R.L).filter(x=>pegFor(x).name!==P.name), near=others.filter(x=>tw.includes(nek?x.neks[0]:(x.parts[0]||x.show)));
@@ -410,7 +412,7 @@ function pegsPage(){
      <div class="row"><button class="gold" data-go="pegs">Play again</button><button data-go="home">Back</button></div></section>`; };
   RUN={race:true, stop:()=>{}}; one(); }
 function race(){
- const ids=K.raceItems(); if(ids.length<5){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>The race uses things he already reads right. Do today's lesson first.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
+ const ids=K.raceItems(); if(ids.length<5){ return notYet(`The race uses things he already reads right. Do today's lesson first.`); }
  let i=0,right=0,left=60,t0=performance.now(),tick; const day=today(); Stage.on(); Stage.setCount(0);
  const draw=()=>{ const it=K.ITEM[ids[i%ids.length]];
   app.innerHTML=`<section class="panel run"><div class="hud"><div class="top"><span>One-minute race</span><span>${right} right</span></div><div class="timer">${left}</div></div>
