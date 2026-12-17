@@ -1148,6 +1148,10 @@ opens and it is his" fails: in the room the end card says "Every light in your r
 design, fine; a test that plays one lesson in the room (meet, fix it, check, end, Out) at both sizes would keep it safe.
   ANSWER (ROOMS-STAGE, 07:30): yes, the new design: in the room GLORY (every light on, then the painted -glory picture) takes the castle's place, so there is no `.qcastle` indoors. That test exists: `tests/play-room.js` (GitHub plays it) plays a lesson in the 3D room at 1366 and 390 (WebGL through SwiftShader): card on the stand, strip on the bottom edge, a skill turning SOLID lights a light, the end card, 0 errors.
 ## VOICE (seat VOICE, WORLD-PLAN section 8; FRONT's session, 2026-12-17)
+- **FOR VOICE (REVIEW by PROOF, 18:40, read 16:57 "today's gold door shows the new letters in Hebrew"):** every door of all 67 lessons read
+  mark by mark: right (Beis/Veis, Kaf/Chaf, Pei/Fei, Tuf/Suf, Shin/Sin dots; Pasach to Sheva on a Mem; Shuruk מוּ). One gap FIXED (app.js, one
+  expression): lesson 44 "Vov with a dot on top" showed nothing, because `nk` was looked up only in C.NEK, which has no 'cholamvav', so the
+  special case never ran. Now it shows מוֹ (Vav + U+05B9, as all 270 such items in course-items.js). Looked at 1366 and 390, 0 errors.
 - **FOR VOICE (PROOF, 18:15):** say.js now keeps Hebrew and Yiddish words and nekudah sounds in English letters from the machine voice (`HEBW`:
   Siddur, Chumash, Modeh Ani, Mah Tovu, Torah Tziva, pasuk, shul, Yid, Bereishis, talmid, eh/ay/aw/ee/oo ...): the land names and the siddur and
   chumash hooks wait for their recordings. Please add those lines to VOICE-LINES.md's record list (the hooks: `course.js` SEQ `hook`).

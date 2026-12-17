@@ -70,7 +70,7 @@ function court(won){ if(!Gate) return home(); app.innerHTML=''; const w=K.S.with
   const cr = courseRank(K).r, rose = cr > (K.S.rank||0); if(rose){ K.S.rank = cr; save(true); }   // a rank from the course is celebrated here; one from practice on the reward screen
   const CL = window.KriahCourse, L = CL.SEQ[CL.at(K.S)], land = CL.LANDS[L.u];
   // today's new letters and nekudos, in Hebrew, on the gold door: a boy who cannot read English still sees what he will learn (WORLD-PLAN section 8)
-  const nk = (L.n||[]).find(t => CL.NEK[t]), mk = nk ? (nk==='shuruk' ? 'וּ' : nk==='cholamvav' ? 'וֹ' : CL.NEK[nk][0]) : '', lt = (L.n||[]).filter(t => CL.NAME[t]);
+  const nk = (L.n||[]).find(t => CL.NEK[t] || t==='cholamvav'), mk = nk ? (nk==='shuruk' ? 'וּ' : nk==='cholamvav' ? 'וֹ' : CL.NEK[nk][0]) : '', lt = (L.n||[]).filter(t => CL.NAME[t]);
   const heb = lt.length ? lt.map(t => mk && !/^(shuruk|cholamvav)$/.test(nk) ? t+mk : t).join(' ') : mk ? (/^(shuruk|cholamvav)$/.test(nk) ? 'מ'+mk : 'מ'+mk) : '';
   Gate.courtyard({rank:crown(R.name), read: L.t, heb, land: land.id, rose, won:!!won,
     line: rose ? (window.KriahHeart ? KriahHeart.rankLine(K.S, who||'', R.name) : `${who||'You'} ${who?'is':'are'} now ${/^[AEIOU]/.test(R.name)?'an':'a'} ${R.name}!`) : won ? `Great work today${who?', '+who:''}!` : (window.KriahCourse?KriahCourse.at(K.S):0) ? ((window.KriahHeart && KriahHeart.greet(K.S, today(), who||'')) || `Today: ${L.t}. ${land.line}`) : 'Your first lesson is ready. Today you start reading!',
