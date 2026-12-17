@@ -94,7 +94,7 @@ module.exports = async function (browser) {
           if (!/=/.test(line) || line.split(/\s+/).length > 16) out.fails.push('Sky ' + tag + ': after a miss, want one short line with the fact, got "' + line + '"');
           sawWhy = true;
           const flip = await pg.evaluate(() => new Promise(res => { const seen = []; const t0 = performance.now(); (function f() { const c = document.querySelector('#card small'), b = document.querySelector('#banner');   /* SKY-R15 review: the fix screen stays still while he builds */
-            if (!c || !/build it right/.test(c.textContent) || !b || b.hidden) seen.push(c ? c.textContent : '-'); if (performance.now() - t0 < 1500) requestAnimationFrame(f); else res(seen[0] || ''); })(); }));
+            if (!c || !/build it right/i.test(c.textContent) || !b || b.hidden) seen.push(c ? c.textContent : '-'); if (performance.now() - t0 < 1500) requestAnimationFrame(f); else res(seen[0] || ''); })(); }));
           if (flip) out.fails.push('Sky ' + tag + ': the fix screen jumped while he was to build it right ("' + flip + '")');
           await pg.evaluate(v => window.__sky.answer(v), right); }   /* he builds it right himself */
         await pg.waitForFunction(q => !window.__sky.state().R || window.__sky.state().seq !== q, seq0, { timeout: 60000 });
@@ -108,6 +108,8 @@ module.exports = async function (browser) {
       if (miss.length && !sawWhy) out.fails.push('Sky ' + tag + ': no miss was played');
       if (fits && !fitsSeen) out.fails.push('Sky ' + tag + ': no Check the beam turn to tap It fits on');
       if (facts >= 30) {
+        await pg.waitForSelector('.gk-payok', { timeout: 60000 }).catch(() => {});   /* GSHARED: the payoff comes first, then the end card */
+        if (!await pg.$('.gk-payok')) out.fails.push('Sky ' + tag + ': the run did not show its payoff (GKIT.payoff)'); else await pg.click('.gk-payok');
         await pg.waitForSelector('.sk-endcard', { timeout: 60000 }).catch(() => {});
         if (!await pg.$('.sk-endcard')) out.fails.push('Sky ' + tag + ': the run did not reach its end card');
         ['who', 'pick'].forEach(m => { if (!moves[m]) out.fails.push('Sky ' + tag + ': the road had no ' + m + ' turn'); });
