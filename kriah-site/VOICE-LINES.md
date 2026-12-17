@@ -30,6 +30,8 @@ Record the words exactly. A line written with `{...}` is recorded in parts (the 
 | game-best | A new best! Well done! |
 | game-3 | Three stars! Well done! |
 | game-end | Well done! Play again? |
+| trace-start | Start at the dot. Follow the road. |
+| trace-end | You traced them all! |
 | race-show-1 | Read it out loud! |
 | race-show-2 | Fast, before the clock! |
 | room-palace | Your palace! Each new rank opens a new room. |
