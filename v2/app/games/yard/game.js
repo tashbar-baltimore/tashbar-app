@@ -33,12 +33,25 @@ function nextLevel() { const L = ladder(); return L.find(l => !passed(l.id)) || 
 const allDone = () => ladder().every(l => passed(l.id));
 const SMALL = id => /^A[2356]$/.test(id || '');   /* numbers below 100: no slabs on the panel */
 
-/* sounds of the yard (made in code; recorded ones can replace them) */
+/* sounds of the yard: recorded files from art/sounds (GREAT-GAMES 9: never made in code). Named here so v2/build.js copies them:
+   /sounds/game-sfx-stone-2.mp3 /sounds/game-sfx-stone-3.mp3 /sounds/sfx-thunk.mp3 /sounds/sfx-bump-1.mp3 /sounds/sfx-place-1.mp3 /sounds/sfx-drop-1.mp3
+   /sounds/game-sfx-carve.mp3 /sounds/game-sfx-lever.mp3 /sounds/sfx-streak-1.mp3 /sounds/sfx-streak-2.mp3 /sounds/sfx-streak-3.mp3 /sounds/sfx-streak-4.mp3
+   /sounds/sfx-streak-5.mp3 /sounds/game-jingle-summit.mp3; music: /sounds/game-music-city.mp3 /sounds/game-music-boss.mp3 */
 const SFX = (function () {
-  function A() { if (S.mute) return null; try { S.ac = S.ac || new (window.AudioContext || window.webkitAudioContext)(); if (S.ac.state === 'suspended') S.ac.resume(); return S.ac; } catch (e) { return null; } }
-  function thud(f, dur, vol) { const a = A(); if (!a) return; const b = a.createBuffer(1, a.sampleRate * dur, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
-    const s = a.createBufferSource(); s.buffer = b; const fl = a.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = f; const g = a.createGain(); g.gain.value = vol; s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(); }
-  return { fall() { thud(220, 0.25, 0.5); setTimeout(() => thud(160, 0.3, 0.45), 260); }, stone() { thud(380, 0.35, 0.6); }, block() { thud(1400, 0.08, 0.35); }, chisel() { S.tone([[2093, .05, .08, 'square'], [2637, .05, .06, 'square']]); }, creak() { S.tone([[110, .5, .06, 'sawtooth'], [98, .4, .05, 'sawtooth']]); } };
+  const C = {};
+  function p(n, v) { if (S.mute) return; try { const a = (C[n] = C[n] || new Audio('/sounds/' + n + '.mp3')).cloneNode(); a.volume = v == null ? 0.7 : v; a.play().catch(() => {}); } catch (e) {} }
+  return { fall() { p('sfx-thunk', 0.8); setTimeout(() => p('sfx-bump-1', 0.6), 240); }, stone(big) { p(big ? 'game-sfx-stone-3' : 'game-sfx-stone-2', 0.8); }, block(up) { p(up ? 'sfx-place-1' : 'sfx-drop-1', 0.45); },
+    chisel() { p('game-sfx-carve', 0.55); }, creak() { p('game-sfx-lever', 0.5); }, streak(n) { p('sfx-streak-' + Math.max(1, Math.min(5, n - 1)), 0.55); }, jingle(n) { p(n, 0.75); } };
+})();
+/* the yard's music: the Golden City loop while he works, fuller as the streak climbs; the boss loop in the Gate Raising (GREAT-GAMES 9) */
+const MUSIC = (function () {
+  const T = {}, want = { n: null, v: 0.22 }; let on = null;
+  function el(n) { if (!T[n]) { const a = new Audio('/sounds/' + n + '.mp3'); a.loop = true; a.volume = 0; T[n] = a; } return T[n]; }
+  function fade(a, v) { clearInterval(a._f); a._f = setInterval(() => { const d = v - a.volume; if (Math.abs(d) < 0.03) { a.volume = v; clearInterval(a._f); if (!v) a.pause(); } else a.volume += Math.sign(d) * 0.03; }, 60); }
+  function play(n) { want.n = n; if (S.mute) n = null; if (on === n) return; if (on) fade(T[on], 0); on = n; if (!n) return; const a = el(n); a.play().then(() => fade(a, want.v)).catch(() => { on = null; }); }
+  function check() { if (S.mute) { if (on) { fade(T[on], 0); on = null; } } else if (want.n && on !== want.n) play(want.n); }   /* the mute button stops it; sound on starts it again */
+  addEventListener('pointerdown', () => setTimeout(check, 0));
+  return { play, check, level(streak) { want.v = 0.2 + Math.min(streak, 10) * 0.018; if (on) fade(T[on], want.v); }, stop() { play(null); } };
 })();
 
 const $ = s => document.querySelector(s), ui = $('#ui');
@@ -100,6 +113,7 @@ function pickRun(lv, race) {
   return q.slice(0, RUN);
 }
 function start(id, race) {
+  MUSIC.play(race ? 'game-music-boss' : 'game-music-city');
   R = { lv: id, race: !!race, practice: !!(id && passed(id)), q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [] };
   S.mount({ grower: { label: race ? 'The Gate Raising' : 'Gate stones', slots: race ? RACE : RUN }, key: 'yard' });
   W.gateTo(0); W.quarterTo(0); W.upgrades(gear()); W.shot('wagon'); W.clearWagons();
@@ -203,7 +217,7 @@ function change(k, d) {   /* trades chain like real pieces: 99 + 1 (ten blocks m
     inp[j]--; chain.forEach(x => { inp[x] = 9; });
     tradeSay(chain.slice().reverse().map(x => 'One ' + NAME[UP[x]] + ' breaks into ten ' + NAME[x] + 's!').join(' '));
   } else inp[k] += d;
-  SFX.block(); tally();
+  SFX.block(d > 0); tally();
 }
 function tradeSay(t) { S.speak(t); const c = $('#trade'); if (c) { c.textContent = t; c.hidden = false; clearTimeout(c._t); c._t = setTimeout(() => { c.hidden = true; }, 2200); } }
 function tally() {
@@ -256,11 +270,11 @@ function right(it, el) {
   if (!it.again) { R.right++; R.answers.push(1); }
   R.streak++; R.best = Math.max(R.best, R.streak); P.loads++;
   if (op === 'place' || op === 'join' || op === 'jump') W.setLoad(0, Number(it.right)); if (op === 'part') W.setLoad(0, Number(it.d[0])); if (op === 'jump') W.relabel(0, String(it.right)); if (op === 'hop') { W.setLoad(0, Number(it.d[1])); W.relabel(0, String(it.d[1])); tradeSay('That was ' + it.right + '!'); }   /* the proof: the load of his slip */
-  S.right(spot(proofLane(it))); W.cheer(); if (R.streak > 1) { const k = Math.pow(2, Math.min(R.streak, 10) / 12); setTimeout(() => S.tone([[784 * k, .07, .08, 'triangle'], [1175 * k, .12, .08, 'triangle']]), 180); }   /* a streak chime that climbs with each one in a row (GREAT-GAMES 5) */ setTimeout(hud, 460);
+  S.right(spot(proofLane(it))); W.cheer(); if (R.streak > 1) setTimeout(() => SFX.streak(R.streak), 180); MUSIC.level(R.streak);   /* a streak chime that climbs with each one in a row (GREAT-GAMES 5) */ setTimeout(hud, 460);
   const lane = proofLane(it), run = R; SFX.creak();
   /* GREAT-GAMES 5 (GDIR): an ordinary stone does not stop him: the crane takes the load and the next wagon rolls in while it swings; the camera goes to the gate only for the big stones (gold, a new house, halfway, the Gate Raising) */
   const gold = it.rush && performance.now() - it.t0 < RUSH_MS, nS = W.stones() + 1, big = R.race || gold || nS % 4 === 0 || nS === 10;
-  const lay = () => { W.lay((R.race && R.right >= RACE_PASS) || gold); SFX.stone(); W.kick(big ? 0.45 : 0.25); };
+  const lay = () => { W.lay((R.race && R.right >= RACE_PASS) || gold); SFX.stone(big); W.kick(big ? 0.45 : 0.25); };
   if (!big) { setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden';
       W.liftTo(lane, () => { if (R !== run) return; lay(); W.quarterTo(Math.floor(W.stones() / 4)); }, () => setTimeout(() => { if (R === run) next(); }, 120)); }, 250); save(); return; }
   setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden'; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; lay();
@@ -270,7 +284,7 @@ function right(it, el) {
 function miss(it, el) {
   const op = it.op, a = it.right;
   if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
-  R.streak = 0; S.wrong(el); setTimeout(hud, 160);
+  R.streak = 0; MUSIC.level(0); S.wrong(el); setTimeout(hud, 160);
   if (!it.again) { const n = B.level(it.lv).count; let j = it.i; for (let t = 0; t < 10 && j === it.i; t++) j = Math.floor(Math.random() * n);   /* at most two more: the same order soon, then a new order of the same job */
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
   let loadLine = '';
@@ -316,8 +330,9 @@ function backToLesson() { try { S.speak(''); if (window.speechSynthesis) window.
 function finish() {
   const r = R; R = null; cur = null; armed = false;
   const n = r.race ? RACE : RUN, ok = r.right; let html, say, win;
+  MUSIC.stop();
   if (r.race) {
-    win = ok >= RACE_PASS; if (win) P.race = true;
+    win = ok >= RACE_PASS; if (win) P.race = true; if (win) SFX.jingle('game-jingle-summit');
     html = '<h2>' + (win ? 'The gate is raised!' : 'Almost raised!') + '</h2>' + S.finish(win ? 3 : ok >= 7 ? 2 : 1) + '<p class="yd-res">' + ok + ' of ' + n + ' right' + (win ? '. The families walk through the new gate into their quarter!' : '. You need ' + RACE_PASS + '. Try again.') + '</p>';
     say = win ? 'The gate is raised! The families walk into their new quarter.' : 'Almost! Try the gate raising again.';
   } else {
@@ -326,7 +341,7 @@ function finish() {
     P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars) };
     if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
     const got = GEAR.filter(g => has(g.id) && before.indexOf(g.id) < 0);
-    win = pass;
+    win = pass; if (pass) SFX.jingle('game-jingle-summit');
     html = '<h2>' + (pass ? 'Site built!' : 'Good work!') + '</h2>' + S.finish(stars) +
       '<p class="yd-res">' + ok + ' of ' + n + ' loads right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
       '<p class="yd-res2">' + (pass ? esc(SITES[r.lv].replace(/^./, c => c.toUpperCase())) + ' is built.' : 'Get ' + PASS + ' of ' + n + ' to build ' + esc(SITES[r.lv]) + '. Try again!') + '</p>' +
