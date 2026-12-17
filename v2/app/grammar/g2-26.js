@@ -44,7 +44,7 @@ GRU({
     T('Shmuli and Eli saw two blue trucks.', ['two', 'blue'], ADJ, '<b>Two</b> tells how many. <b>Blue</b> tells what kind.', { hint: 'What kind of trucks? How many?' }),
     P(KIND, S('Pita ran past tall trees.'), ['ran', 'tall', 'trees'], 1, 'What kind of trees? <b>Tall</b> trees.', { hint: 'Find the noun first: trees.' }),
     B('Pita ate two ripe figs.', 'Build it. The adjectives go before figs.', '<b>Two ripe figs</b>: how many, then what kind.', ['ran'], { hint: 'How many figs? What kind?' }),
-    W('Who\'s right?', 'Which word tells how many? Zeidy has five brown hens.', ['Avi', 'Brown. It tells about the hens.'], ['Shimon', 'Five. It tells how many hens.'], 1, 'How many hens? <b>Five</b>. Brown tells what kind. Hens is the noun.', { c: ['Dovid', 'Hens. It is what Zeidy has.'], hint: 'Ask: how many hens?', pay: 'Shimon got it!' })
+    W('Who\'s right?', 'Which word tells how many? Zeidy has five brown hens.', ['Avi', 'Brown. It tells about the hens.'], ['Avrumi', 'Five. It tells how many hens.'], 1, 'How many hens? <b>Five</b>. Brown tells what kind. Hens is the noun.', { c: ['Dovid', 'Hens. It is what Zeidy has.'], hint: 'Ask: how many hens?', pay: 'Avrumi got it!' })
   ],
   levels: ['Level 1: find the adjective', 'Level 2: what kind or how many', 'Level 3: build it'],
   L1: [
@@ -58,7 +58,7 @@ GRU({
   L2: [
     So('What kind or how many? Sort.', KM, [['red', 0], ['two', 1], ['soft', 0], ['many', 1]], 'What kind: <b>red, soft</b>. How many: <b>two, many</b>.'),
     P('Which word fits?', S('Pita ate a ___ fig.'), ['ripe', 'jumped', 'Zeidy'], 0, 'What kind of fig? A <b>ripe</b> fig.'),
-    W('Who\'s right?', 'Which word tells what kind? Hop sat on four soft sacks.', ['Moshe', 'Soft. It tells what the sacks are like.'], ['Naftali', 'Four. It comes right before sacks.'], 0, 'What kind of sacks? <b>Soft</b>. Four tells how many. Sacks is the noun.', { c: ['Chaim', 'Sacks. It is what Hop sat on.'] }),
+    W('Who\'s right?', 'Which word tells what kind? Hop sat on four soft sacks.', ['Yehuda', 'Soft. It tells what the sacks are like.'], ['Naftali', 'Four. It comes right before sacks.'], 0, 'What kind of sacks? <b>Soft</b>. Four tells how many. Sacks is the noun.', { c: ['Chaim', 'Sacks. It is what Hop sat on.'] }),
     P(RIGHT, '', ['Pita is a donkey gray.', 'Pita is a gray donkey.', 'Pita is gray a donkey.'], 1, 'The adjective goes before the noun: a <b>gray donkey</b>.'),
     So('What kind or how many? Sort.', KM, [['three', 1], ['wet', 0], ['some', 1], ['tall', 0]], 'What kind: <b>wet, tall</b>. How many: <b>three, some</b>.'),
     P(KIND, S('Three boys sat on soft hay.'), ['Three', 'soft', 'sat'], 1, 'What kind of hay? <b>Soft</b>. Three tells how many.')
@@ -102,7 +102,7 @@ GRU({
     P('Which word is an adjective?', S('The figs are sweet.'), ['figs', 'are', 'sweet'], 2, '<b>Sweet</b> tells about the figs.'),
     So('What kind or how many? Sort.', KM, [['two', 1], ['ripe', 0], ['some', 1], ['tall', 0]], 'What kind: <b>ripe, tall</b>. How many: <b>two, some</b>.'),
     B('Pita found three figs.', 'Build it.', '<b>Three figs</b>.', ['ran']),
-    W('Who\'s right?', 'Which word tells what kind? Eli picked two red figs.', ['Shaul', 'Two. It tells about the figs.'], ['Chaim', 'Picked. It tells what Eli did.'], 2, 'What kind of figs? <b>Red</b>. Two tells how many. Picked is the action.', { c: ['Yossi', 'Red. It tells what the figs look like.'] }),
+    W('Who\'s right?', 'Which word tells what kind? Eli picked two red figs.', ['Avrumi', 'Two. It tells about the figs.'], ['Chaim', 'Picked. It tells what Eli did.'], 2, 'What kind of figs? <b>Red</b>. Two tells how many. Picked is the action.', { c: ['Binyamin', 'Red. It tells what the figs look like.'] }),
     GR.spell('ripe', 'Spell the adjective.', 'Pita ate a ___ fig.', 'What kind of fig? <b>Ripe</b>.', { tiles: ['p', 'r', 'e', 'i', 'a', 'o'], boxes: 6 })
   ],
   done: { say: 'I can find adjectives!', pic: '/pics/g1-pita2-p2.webp', alt: 'Shmuli and Eli stand in a sunny meadow with their hands out, asking where Pita is, while Pita trots up behind them and Hop hides in the grass',
