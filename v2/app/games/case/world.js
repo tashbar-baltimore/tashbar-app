@@ -111,7 +111,7 @@ export async function createTown(canvas) {
   const waterT = tex('water', 12, 3), water = new THREE.Mesh(new THREE.PlaneGeometry(200, 16), new THREE.MeshStandardMaterial({ map: waterT, color: 0x5a6fa0, roughness: 0.25, metalness: 0.2 }));
   water.rotation.x = -Math.PI / 2; water.position.set(0, -0.6, -6); river.add(water);
   const bridge = new THREE.Group(); river.add(bridge);
-  { const arch = new THREE.Mesh(new THREE.TorusGeometry(8, 0.9, 10, 40, Math.PI), sandM); arch.rotation.y = Math.PI / 2; arch.scale.set(1, 0.26, 1); arch.position.set(0, -1.4, -6);   /* its top stays under the deck (CASE-ART review: an orange hump) */ arch.castShadow = true; bridge.add(arch);
+  { const arch = new THREE.Mesh(new THREE.TorusGeometry(8, 0.9, 10, 40, Math.PI), sandM); arch.rotation.y = Math.PI / 2; arch.scale.set(1, 0.26, 1); arch.position.set(0, -2.3, -6);   /* its top stays under the deck (CASE-ART review: an orange hump) */ arch.castShadow = true; bridge.add(arch);
     const deck = box(5, 0.4, 17, mat('cobble', 2, 6)); deck.position.set(0, 0.9, -6); bridge.add(deck);
     [-1, 1].forEach(s => { const rail = box(0.3, 0.8, 17, sandM); rail.position.set(s * 2.6, 1.5, -6); bridge.add(rail); }); }
   const bridgeLamps = [];
@@ -119,7 +119,7 @@ export async function createTown(canvas) {
     const p = box(0.12, 1.2, 0.12, brassM); p.position.set(s * 2.6, 2.1, z); river.add(p); bridgeLamps.push(c); }
   const boat = place(boatS, -9, -0.6, -4, 1.2, 0.6, river);
   /* chapter 7: Reb Ephraim waits on the bridge; the missing box shows when the last lantern is lit */
-  cut('reb-ephraim', 2.05, 733 / 1100, 1.1, 1.1, -0.8, river); const tbox = cut('tzedakah-box', 0.7, 1, -0.9, 1.1, -1.2, river); tbox.visible = false;
+  cut('reb-ephraim', 2.05, 733 / 1100, 1.75, 1.1, -1.4, river); const tbox = cut('tzedakah-box', 0.8, 1, 0.8, 1.1, -0.9, river); tbox.visible = false;
   const PLACES = {
     c1: () => { [[-3.5, 0, '#b8442f'], [0, -1.6, '#2f6ea8'], [3.5, 0, '#3f8a4a']].forEach(s => placeG.add(stall(s[0], s[1], s[2]))); cut('baker', 2.0, 733 / 1100, -4.6, 0, 0.2, placeG); },
     c2: () => { const h = hall(9, 5.5, 6, brickM, slateM); h.position.z = -4; placeG.add(h); const bx = box(0.7, 1.2, 0.5, new THREE.MeshStandardMaterial({ color: 0xb02a22, roughness: 0.5 })); bx.position.set(3.2, 0.6, -0.4); placeG.add(bx);  cut('clerk', 2.0, 733 / 1100, -3.6, 0, 0.8, placeG); },
@@ -195,7 +195,10 @@ export async function createTown(canvas) {
     /* the two walk to the lantern */
     walk.z += (walk.tz - walk.z) * Math.min(1, raw * 1.6); const moving = Math.abs(walk.tz - walk.z) > 0.05;
     /* the two walk ahead of the camera, far enough up the street to stand above the document panel (CASE-1-FIX review: Reb Tzvi was only a hat behind it) */
-    const deckY = z => chapter === 'c7' && z < endZ + 4.6 ? 1.1 : 0;   /* on the Lantern Bridge they walk on its deck (CASE-ART review) */
+    const deckY = z => chapter === 'c7' && z < endZ + 4.6 ? 1.1 : 0, onBridge = chapter === 'c7' && walk.z - AHEAD < endZ + 4.6;
+    /* on the bridge the two step to the left, so Reb Ephraim and the found box stand clear on the right (CASE-ART2 review) */
+    if (guide) guide.position.x += ((onBridge ? -1.75 : 1.3) - guide.position.x) * Math.min(1, raw * 2);
+    if (boy) boy.position.x += ((onBridge ? -0.55 : -0.6) - boy.position.x) * Math.min(1, raw * 2);   /* on the Lantern Bridge they walk on its deck (CASE-ART review) */
     if (guide) { guide.position.z = walk.z - AHEAD - 0.4; guide.position.y = deckY(guide.position.z) + (moving ? Math.abs(Math.sin(t * 7)) * 0.05 : 0); }
     if (boy) { boy.position.z = walk.z - AHEAD; boy.position.y = deckY(boy.position.z) + (cheer > 0 ? Math.abs(Math.sin(t * 9)) * 0.2 : moving ? Math.abs(Math.sin(t * 8 + 1)) * 0.06 : 0); }
     if (bP.armL && bP.armR) { const c = cheer > 0; bP.armL.rotation.z = c ? 2.6 : 0.05 + Math.sin(t * 1.6) * 0.03; bP.armR.rotation.z = c ? -2.6 : -0.05 - Math.sin(t * 1.6) * 0.03; }
