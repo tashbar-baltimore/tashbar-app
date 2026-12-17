@@ -60,7 +60,7 @@ GRU({
     P(WR, '', ['august 1, 2026', 'August 1, 2026', 'August 1 2026'], 1, '<b>August 1, 2026</b>: a capital and a comma.'),
     P('Where does the comma go?', '<b>March 3 2026</b>', ['after March', 'after 3', 'after 2026'], 1, 'Before the year: <b>March 3, 2026</b>'),
     P(WR, '', ['May 20 2026', 'May, 20, 2026', 'May 20, 2026'], 2, '<b>May 20, 2026</b>'),
-    P('Where does the comma go?', '<b>Sunday July 12</b>', ['after Sunday', 'after July', 'after 12'], 0, 'After the day name: <b>Sunday, July 12</b>'),
+    P('Where does the comma go?', '<b>Your friend Avrumi</b>', ['after Your', 'after friend', 'after Avrumi'], 1, 'The closing ends with a comma: <b>Your friend,</b> then his name.'),
     P(WR, '', ['April 7, 2026', 'april 7, 2026', 'April, 7 2026'], 0, '<b>April 7, 2026</b>')
   ],
   L3: [
