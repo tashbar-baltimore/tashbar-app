@@ -112,7 +112,8 @@ const FIN = 'ךםןףץ', NOFIN = 'כמנפצ';
 { const Br = require(path.join(__dirname, '../public/brain.js')), T = require(path.join(__dirname, '../tools/item-check.js'));
   const made = new Br.Brain({}).BANK.filter(i => String(i.id).startsWith('W:'));
   for(const it of made){ if(mine(it.show, false) !== norm(it.say)){ fails++; console.log('FAIL brain.js made word', it.show, '"' + it.say + '"', 'second reader:', mine(it.show, false)); }
-    if(!T.clean(it)){ fails++; console.log('FAIL brain.js made word not clean:', it.show, '"' + it.say + '"'); } }
+    if(!T.clean(it)){ fails++; console.log('FAIL brain.js made word not clean:', it.show, '"' + it.say + '"'); }
+    { const f = T.clusters(it.show.normalize('NFC'))[0]; if('בגדכפת'.includes(f.b) && !f.m.includes('\u05BC')){ fails++; console.log('FAIL brain.js made word starts without its dot (the printed page):', it.show); } } }
   if(made.length < 100){ fails++; console.log('FAIL brain.js made words: only', made.length); } }
 /* course.js's own lists (meet screens, picture words, siddur and chumash lines): the same second reader */
 for(const name of ['WORDS','PHRASES','MORE','PESUKIM']){ const v = CO[name]; const arr = Array.isArray(v) ? v : Object.values(v || {}).flat(); let read = 0;

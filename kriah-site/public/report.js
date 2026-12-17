@@ -67,13 +67,13 @@ function course(K){ const C = root.KriahCourse; if(!C) return ''; const i = C.at
    + (weak.length ? `<p class="muted">Lately he slipped on: ${weak.map(([w,n,t])=>`<bdi dir="rtl" class="hx">${esc(w)}</bdi> (${n} of ${t})`).join(', ')}. These come back in his warm-ups.</p>` : ''); }
 function render(K, o){
   const N = o.N, H = K.holes(), top = H[0], R = o.rank, today = o.today;
-  const cur = STEPS.find(s=>!K.stepDone(s.id)), done = STEPS.filter(s=>K.stepDone(s.id)).length;
+  /* where he is = the course (below), never the old brain.js steps (REVIEW 2026-12-17: '0 of 25 steps, Hearing sounds' beside 'lesson 13 of 67') */
   const ms = misses(K, N, 6), S = signs(K, today);
   const W = K.S.weeks || {}, wk = Object.keys(W).map(Number).sort((a,b)=>a-b).slice(-8), max = Math.max(1, ...wk.map(k=>W[k].solid));
   return `<section class="panel report"><p class="muted" style="margin:0">For grown-ups · ${esc(new Date().toLocaleDateString())}</p>
   <h2>${esc(o.name)}'s Kriyah report</h2>
   <h3>Where ${esc(o.name)} is</h3>
-  <p>Rank: <b>${esc(R.name)}</b>. ${done} of ${STEPS.length} steps done. ${cur?`Now working on: <b>${esc(cur.name)}</b>.`:'Every step is done.'}
+  <p>Rank: <b>${esc(R.name)}</b>.
    ${K.S.sessions?` ${K.S.sessions} ${K.S.sessions===1?'practice':'practices'} so far${K.S.best?`; best one-minute race: ${K.S.best}`:''}.`:''}</p>
 
   ${course(K)}
