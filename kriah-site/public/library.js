@@ -296,7 +296,10 @@ const canRead = (line,k) => line.letters.every(x=>k.L.has(x)) && line.neks.every
 /* THE ONE SYSTEM (PROOF L1, the move PROMPT seat 9 asks of LIB): a boy in the course opens books by what the course taught
    before today (KriahCourse.knownAfter), never by the old record. No course loaded (Node checks, old copies): the old way. */
 function courseKnown(K){ const C=root.KriahCourse; return C && C.knownAfter && K.S && K.S.course ? C.knownAfter(Math.max(0, C.at(K.S)-1)) : null; }
-function shelf(K){ const G=courseKnown(K), k=G?null:known(K), S=K.S.books||{}, reads=G ? l=>l.words.every(w=>root.KriahCourse.can(w,G)) : l=>canRead(l,k);
+/* the one course reads a word when it can() and, for a Kometz before a quiet Sheva (בְּכָל, וּבְשָׁכְבְּךָ, צָרְכִּי), once Kometz Katan is taught:
+   the course's own Kometz Katan list has only its item words (REVIEW 2026-12-17: the Shema book opened one lesson early) */
+function courseReads(C, w, G){ return C.can(w,G) && (G.has('katan') || !analyze(w).needs.includes('katan')); }
+function shelf(K){ const G=courseKnown(K), k=G?null:known(K), S=K.S.books||{}, reads=G ? l=>l.words.every(w=>courseReads(root.KriahCourse,w,G)) : l=>canRead(l,k);
   return BOOKS.map(b=>{ const ok=b.L.filter(reads); return {b, lines:ok, open: ok.length>=Math.min(MIN_LINES,b.L.length) && ok.length*3>=b.L.length*2, done:S[b.id]||null}; }); }
 // the gold button: the first open book he has not yet read with no slip
 const nextBook = xs => xs.find(x=>x.open && !(x.done && x.done.best===3)) || xs.find(x=>x.open) || null;
@@ -345,6 +348,6 @@ function read(ctx,x){
     app.querySelector('#bshelf').onclick=()=>open(ctx); }
   page(); }
 
-const API = {analyze, clusters, BOOKS, KATAN_WORDS, known, canRead, shelf, nextBook, open, MIN_LINES};
+const API = {analyze, clusters, courseReads, BOOKS, KATAN_WORDS, known, canRead, shelf, nextBook, open, MIN_LINES};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahLibrary = API;
 })(typeof self !== 'undefined' ? self : this);

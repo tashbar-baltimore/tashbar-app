@@ -868,6 +868,12 @@ For: the rooms a boy reads in, lit skill by skill (one course, Alef to chumash, 
 - Where arrivals show up: the image account replies in the two Gmail threads on the 14@ account (1a2828e1c4101d1e, 1a282900c9732ed9) with the PNGs attached; the Drive Art Inbox is not searchable from that account. Any seat on another account: look in the Drive folder and issue #1489 for `kk-room-`, `kk-door-`, `kk-icon-` names. A check-in is scheduled ~3 h after sending (09:00 UTC).
 - Then: look in the Drive "Tashbar Art Inbox" and issue #1489 every few hours; check each arrival against its order and the picture rules (no letters, no crosses, no five-pointed stars, no people in rooms); bring in with catalog rows (`node tools/art-catalog.js`).
 - Waits on: the image account's pictures (ROOMS-1 Fortress room first).
+- 13:30 UTC taken over by session_018i8rBuEXdwz9rsSEfYnjD8 (quiet since 08:01). Looked: nothing from KRIAH-ROOMS-1/-2 yet (Drive Art Inbox search for kk-room/kk-door/kk-icon: none; #1489: none; the 1k account's Gmail: none; the 14 account's threads cannot be read from 1k).
+- DONE 13:45: KRIAH-HEART-1 (the 10 secret places) SENT from the 1k account (Gmail thread 1a28436e269f16e9), asking that each be made after its GLORY room. Arrivals of HEART-1 may come as replies in that thread (1k account) or in the Art Inbox.
+- DONE 13:40 (for SHIP, before SHIP's new taker showed on the board): merged origin/main #1507-#1511 into claude/kriyah-system (7563583): play-local kept the branch side; check-library both sides' books (23 books, OK); play-library now 10 open / 13 wait at lesson 49 (main's 'Many things' opens by the course: helper Yud is land 3). check-items, spine.test, check-library, play-library pass.
+- NEXT (ROOMS-ART): when pictures come, room-intake (above). Until then: REVIEW.
+- REVIEW 13:55 (session_018i8rBu) **FOR LIB (fixed, smallest change in library.js):** under the course gate the Shema book opened at lesson 54, before the Kometz Katan lesson (55): the course's KATAN list has only its item words, not בְּכָל, וּבְכָל, וּבְשָׁכְבְּךָ, צָרְכִּי (and לְבָבְךָ, which library.js counts as Kometz-before-Sheva: rebbe question in CHECK). Now `courseReads()` also waits for 'katan' when library's own analyze() says so; Shema, Adon Olam and Morning brachos open after lesson 55. check-library tests it (fails without the fix). play-library, check-library pass.
+- REVIEW 14:05 (session_018i8rBsNbWGqD9z6pSVr2Zf, read, not written by me): Adon Olam (#1510) and Morning brachos (#1511) letter by letter and nekudah by nekudah, every sound line, and וּבְשָׁכְבְּךָ "shoch": all right (Ashkenaz order שֶׁעָשָׂה לִּי כָּל צָרְכִּי before הַמֵּכִין). a8d24ec right: `katan` first known after lesson 55 (n:katan). Note FOR LIB (not an error): the Morning brachos book starts at שֶׁלֹּא עָשַׂנִי גּוֹי; הַנּוֹתֵן לַשֶּׂכְוִי בִינָה, the first bracha in the siddur, is not in it (HANDOFF says "all 13"); add it when the book grows, or say "13 of the morning brachos".
 
 ## HEART seat (WORLD-PLAN section 4: what brings him back), session_015qUdtmsx7hC5pysDhe8XRX, 2026-12-17, branch `claude/kriyah-system`
 What it is for (one line): a boy who struggled walks in, feels he belongs, succeeds within a minute and wants to come back tomorrow, made only from his own record, never fear, shame or comparison.
@@ -914,8 +920,15 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   fallback), E16 the new-rank ceremony (General kneels then cheers; W.ceremony(v): half circle or aisle of honour, alternating via
   localStorage kk:cere; ~11 s; nothing waits on it). **FOR HEART:** the ceremony is in (court3 `o.rose`); "skippable by the grown-up" is met
   because no door or button waits on it; your crown/praise lines can hook in there (gate.js court3, the `if(o.rose)` block).
-- NEXT: the road and the gate feel (WORLD-PLAN 1.1: the kingdom alive outside: more life by the
-  water, birds, the light); when ROOMS-2 door leaves arrive, use them in `D.leaves`; keep play-doors, play-local passing.
+- 13:30 UTC seat taken over by session_018i8rBsNbWGqD9z6pSVr2Zf (quiet since 07:25).
+- 13:50 DONE (3c0af92) WORLD-PLAN 1.1, the kingdom alive outside: the floating motes glow gold (gate.js dot(): the glow faded to black,
+  which drew grey rings like dust on the sky; it now fades to the same colour, see-through, for any colour code); soft cloud shadows
+  drift over the lawn, road and courtyard (world.js `clouds`: one see-through plane, still under reduced motion); the gate's two painted
+  fountains spray like the courtyard's (world.js `spray()`, tops measured on kk2-gate-wall at x 101/1007, y 312). Birds were already in
+  (gate.js). Frame times (software 3D here) the same before and after: 1366 road 50/83 ms median/p95, court 33-50/50; 390: 17/33.
+  play-doors passes (20 ok, 0 page errors).
+- NEXT: when ROOMS-2 door leaves arrive (none in the Art Inbox at 13:40), use them in `D.leaves`; keep play-doors, play-local passing.
+  Meanwhile REVIEW.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
 **FOR HEART (REVIEW, session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17, read dab2248 heart.js + its app.js/quest.js hooks; heart.test passes):**
@@ -1000,6 +1013,13 @@ DONE (steps 10-11):
   (two columns beside the window), and at the end the card steps aside while a new light flares, then comes back (play-room saves room-<W>-end.png with OUT=).
   FOR the painted rooms: a phone sees only the picture's middle, so spots near the sides are off its screen; when the pictures come, check at 390
   and, if needed, give rooms.json a `phone` spot list (room.js reads it on a tall screen; with none, when spots fall off a phone's screen, two columns at its edges; tried with made-up pictures).
+TAKEN OVER 2026-12-17 13:29 UTC by session_01NmKrTixziHtRZZQrFBNU7P (quiet since 08:01). Rooms pictures: not in yet (issue #1489, `art/pics` has no kk-room).
+- FIXED (8c01cce): play-room.js served /lib/ from public/, which is git-ignored and filled only by tools/site-art.js; GitHub's kriyah job never runs
+  site-art, so there the room fell back to 2D and play-room FAILED ("the lesson opens indoors"). It now serves three.js from web/vendor/three, as
+  play-doors does. Passes from a clean checkout at both sizes. (A scratch sweep with motion on must do the same.)
+- Looked: a phone where 3D cannot load (lib 404) gets the 2D land with the card at the top of the wall, fine. A motion-on sweep with SPEED=3
+  can catch a card mid-slide and call it "off the screen": not a fault on screen.
+- REVIEW: #1510 Adon Olam and #1511 Morning brachos read letter by letter, all right; FOR LIB (LANES): the book lacks the first and last brachos.
 NEXT (exact):
 1. When KRIAH-ROOMS-1 arrives and ROOMS-ART has run room-intake: open each room (scratch look.js I=<first lesson of the land>), set
    `size`, check the card sits on the stand at both sizes and the spots read well; play-room.js then runs on the painted Fortress room

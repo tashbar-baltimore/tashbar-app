@@ -86,6 +86,16 @@ export function createWorld(THREE, canvas, opts){
   const CZ=-30, CW=28;                                   // the courtyard: from the gate (z 0) back to the palace front (z -30), 28 wide
   const plaza = plane(CW, -CZ+1, new THREE.MeshBasicMaterial({map:tex(slices('world-r-plaza',2),{max:2000, fill:'#F2EADB', rep:[1,1.1]}), toneMapped:false}));
   plaza.rotation.x=-Math.PI/2; plaza.position.set(0,.015,CZ/2); scene.add(plaza);
+  /* the light: soft cloud shadows drift slowly over the lawn, the road and the courtyard (WORLD-PLAN 1.1: the kingdom is alive outside).
+     One see-through plane, a tiling picture of soft blobs drawn here, moved a little each frame; still when he asks for less motion. */
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cloudT = (() => { const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d');
+    const B=[[40,60,46],[70,80,30],[170,150,58],[205,120,34],[130,215,40],[240,30,26]];   // fixed blobs (x, y, radius), drawn wrapped so the tile has no seam
+    for(const [bx,by,r] of B) for(const ox of [-256,0,256]) for(const oy of [-256,0,256]){ const g=x.createRadialGradient(bx+ox,by+oy,0,bx+ox,by+oy,r);
+      g.addColorStop(0,'rgba(255,255,255,.9)'); g.addColorStop(.55,'rgba(255,255,255,.55)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(bx+ox-r,by+oy-r,r*2,r*2); }
+    const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(3,3); return t; })();
+  const clouds = plane(160, 160, new THREE.MeshBasicMaterial({color:0x1d2c44, alphaMap:cloudT, transparent:true, opacity:.2, depthWrite:false, toneMapped:false}));
+  clouds.rotation.x=-Math.PI/2; clouds.position.set(0,.022,0); clouds.renderOrder=1; scene.add(clouds);
 
   /* ---------- painted pieces standing in the world (they turn to face him, like the Royal Road) ---------- */
   const turners = [];
@@ -168,14 +178,16 @@ export function createWorld(THREE, canvas, opts){
       if(D.a===D.to && D.done){ const f=D.done; D.done=null; f(); } } }
   function swing(k, open, done){ const D=doors[k]; if(!D) return done&&done(); D.to=open?1:0; D.done=done||null; if(opts.onDoor) opts.onDoor(open); }
   const fountain = prop('kk2-court-fountain', 0, CZ/2-1, 2.3, 1100/688, {fixed:true});
-  // water: drops of light leap from the fountain's top and fall
-  const dropG = new THREE.BufferGeometry(), DN=lite?120:260, dp=new Float32Array(DN*3), dv=new Float32Array(DN*3);
-  dropG.setAttribute('position', new THREE.BufferAttribute(dp,3));
+  // water: drops of light leap from a fountain's top and fall back into its basin (the courtyard's, and the two painted ones by the gate)
   const dotT = (() => { const c=document.createElement('canvas'); c.width=c.height=32; const x=c.getContext('2d'), g=x.createRadialGradient(16,16,0,16,16,16); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(1,'rgba(190,230,255,0)'); x.fillStyle=g; x.fillRect(0,0,32,32); const t=new THREE.CanvasTexture(c); return t; })();
-  const drops = new THREE.Points(dropG, new THREE.PointsMaterial({size:.16, map:dotT, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, toneMapped:false}));
-  scene.add(drops); const FTOP=new THREE.Vector3(0, 2.15, CZ/2-1);
-  const resetDrop = i => { dp[i*3]=FTOP.x+(Math.random()-.5)*.2; dp[i*3+1]=FTOP.y; dp[i*3+2]=FTOP.z+(Math.random()-.5)*.2; const a=Math.random()*Math.PI*2, v=.35+Math.random()*.6; dv[i*3]=Math.cos(a)*v; dv[i*3+1]=1.3+Math.random()*1.1; dv[i*3+2]=Math.sin(a)*v; };
-  for(let i=0;i<DN;i++){ resetDrop(i); dp[i*3+1]-=Math.random()*1.2; }
+  const sprays = [];
+  function spray(top, low, n, k){ const G=new THREE.BufferGeometry(), p=new Float32Array(n*3), v=new Float32Array(n*3); G.setAttribute('position', new THREE.BufferAttribute(p,3));
+    scene.add(new THREE.Points(G, new THREE.PointsMaterial({size:.16*k, map:dotT, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, toneMapped:false})));
+    const S={G, p, v, n, low, reset:i => { p[i*3]=top.x+(Math.random()-.5)*.2*k; p[i*3+1]=top.y; p[i*3+2]=top.z+(Math.random()-.5)*.2*k; const a=Math.random()*Math.PI*2, w=(.35+Math.random()*.6)*k; v[i*3]=Math.cos(a)*w; v[i*3+1]=(1.3+Math.random()*1.1)*Math.sqrt(k); v[i*3+2]=Math.sin(a)*w*.5; }};
+    for(let i=0;i<n;i++){ S.reset(i); p[i*3+1]-=Math.random()*(top.y-low); } sprays.push(S); }
+  spray(new THREE.Vector3(0, 2.15, CZ/2-1), 1.1, lite?120:260, 1);
+  // the gate's fountains (kk2-gate-wall: tops at x 101 and 1007, y 312; basins at y 455), seen from the road
+  [101, 1007].forEach(px => spray(new THREE.Vector3((px-550)/GPX, (492-312)/GPX, .15), (492-452)/GPX, lite?50:110, 1.25));
 
   /* ---------- people: boys, fathers and a rebbe walking up the road, through the gate, across the courtyard and to the doors ---------- */
   const SHEET = castSheets(tex, slices);
@@ -239,11 +251,12 @@ export function createWorld(THREE, canvas, opts){
     if(gateK!==gateTo){ gateK+=Math.sign(gateTo-gateK)*Math.min(Math.abs(gateTo-gateK), dt/2.1); }
     const g=ease(gateK); leafL.rotation.y=g*1.75; leafR.rotation.y=-g*1.75; glow.intensity=g*6;
     doorsFrame(dt);
+    if(!still){ cloudT.offset.x+=dt*.011; cloudT.offset.y-=dt*.006; }   // about 1.5 m a second, a light breeze
     // painted pieces turn to face him
     for(const m of turners){ m.rotation.y=Math.atan2(cam.position.x-m.position.x, cam.position.z-m.position.z)*(m.userData.full?1:.6); }   // people (the guards) face him fully, never a thin side view
     // water
-    for(let i=0;i<DN;i++){ dv[i*3+1]-=9.8*dt*.55; dp[i*3]+=dv[i*3]*dt; dp[i*3+1]+=dv[i*3+1]*dt; dp[i*3+2]+=dv[i*3+2]*dt; if(dp[i*3+1]<1.1) resetDrop(i); }
-    dropG.attributes.position.needsUpdate=true;
+    for(const S of sprays){ const dp=S.p, dv=S.v; for(let i=0;i<S.n;i++){ dv[i*3+1]-=9.8*dt*.55; dp[i*3]+=dv[i*3]*dt; dp[i*3+1]+=dv[i*3+1]*dt; dp[i*3+2]+=dv[i*3+2]*dt; if(dp[i*3+1]<S.low) S.reset(i); }
+      S.G.attributes.position.needsUpdate=true; }
     // people
     spawnT-=dt;
     if(spawnT<=0){ spawnT=rnd(1.6,3.2); const live=people.filter(p=>!p.gone&&!p.stand).length;
