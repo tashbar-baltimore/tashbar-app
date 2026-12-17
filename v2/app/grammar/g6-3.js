@@ -131,7 +131,7 @@ GRU({
     P(RIGHT, '', ['The fathers stood, and clapped.', 'The fathers, stood and clapped.', 'The fathers stood and clapped.'], 2, 'One subject, two predicates: <b>no comma</b>.'),
     B('Ezra and Menachem folded the programs.', JS, 'Two subjects share one predicate.', [','], { show: S('Ezra folded the programs. Menachem folded the programs.') }),
     B('The menorah glowed, but the hall was dark.', JB, 'Two sentences: a comma and <b>but</b>.', [], { show: S('The menorah glowed. The hall was dark.') }),
-    W('Who is right?', '<b>Ezra and Akiva sang.</b> What does it have?', ['Avrumi', 'A compound predicate.'], ['Yehuda', 'A compound sentence.'], 2, 'Two subjects share one verb: a <b>compound subject</b>.', { c: ['Binyamin', 'A compound subject.'] }),
+    W('Who is right?', '<b>Ezra and Akiva sang.</b> What does it have?', ['Avrumi', 'A compound predicate. It has and in it.'], ['Yehuda', 'A compound sentence. Two names are joined.'], 2, 'Two subjects share one verb: a <b>compound subject</b>. One verb, so no compound predicate. No second sentence, so no compound sentence.', { c: ['Binyamin', 'A compound subject. Two boys share sang.'] }),
     F('Tap every compound sentence.', ['The boys sang, and the fathers clapped.', 'The boys sang and clapped.', 'It was late, but nobody left.', 'Ezra and Akiva sang.', 'The lights dimmed, so the hall grew quiet.'], ['The boys sang, and the fathers clapped.', 'It was late, but nobody left.', 'The lights dimmed, so the hall grew quiet.'], 'Each joins two sentences with a comma and <b>and</b>, <b>but</b> or <b>so</b>.'),
     B('The fathers stood and cheered.', JP, 'One subject, two predicates, no comma.', [','], { show: S('The fathers stood. The fathers cheered.') })
   ],
