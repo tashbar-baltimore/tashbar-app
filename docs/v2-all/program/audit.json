@@ -5489,7 +5489,7 @@
  "grammar/g3-21": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g3-e-rev5.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -5512,9 +5512,7 @@
  },
  "grammar/g3-22": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -5530,14 +5528,15 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "grammar/g3-23": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g3-e-rev5.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -5560,9 +5559,7 @@
  },
  "grammar/g3-24": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -5578,15 +5575,14 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "grammar/g3-25": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -5602,9 +5598,10 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "grammar/g3-3": {
   "exceptions": [],

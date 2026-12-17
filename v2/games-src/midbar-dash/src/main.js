@@ -319,11 +319,11 @@ function answer(G, ok, helped, pick, w) {
     if (!RC.focus && !RC.fix && !RC.place && RC.combo >= 3 && !RC.esc && rnd() < 0.35) RC.chestDue = true;
     praise(RC.combo); }
   else { R.streak = 0; RC.combo = 0; if (RC.wrongAll.indexOf(G.item) < 0) RC.wrongAll.push(G.item); const li = RC.learned.indexOf(G.item); if (li >= 0) RC.learned.splice(li, 1); if (RC.missed.indexOf(G.item) < 0 && RC.missed.length < 4) RC.missed.push(G.item);
-    if (res && res.card && !RC.place) setTimeout(() => { if (RC && !RC.ended) howTo(res.card, G, (G.choices || []).find((c) => c.id === pick)); }, 1150); }
+    if (res && res.card && !RC.place) setTimeout(() => { if (RC && !RC.ended) missShow(res.card, G, (G.choices || []).find((c) => c.id === pick)); }, 750); }
   save(); hud(); if (ok) { tip(''); findHide(); afterGate(ok, false); }
 }
 /* the way on after a gate is passed: the escape's count, then the next gate, with light, rocks or a chest between */
-function afterGate(ok, second) {
+function afterGate(ok, second) { missHide();
   if (!RC) return; let gap = RC.esc ? GAPS[RC.esc.kind] || 34 : 62;
   if (RC.esc && !second) { RC.esc.done++; if (ok) RC.esc.ok++; }
   else if (RC.esc && second) RC.esc.done++;
@@ -415,6 +415,14 @@ function banner(t, big) { const el = document.createElement('div'); el.className
 function flyRead(h) { const el = document.createElement('div'); el.className = 'm3-fly he'; el.dir = 'rtl'; el.textContent = h; el.style.left = '50%'; el.style.top = '45%'; UI.appendChild(el);
   const to = document.getElementById('m3-light'), r = to && to.getBoundingClientRect(); requestAnimationFrame(() => { el.style.transform = r ? 'translate(' + (r.left + r.width / 2 - innerWidth / 2) + 'px,' + (r.top - innerHeight * 0.45) + 'px) scale(.4)' : ''; el.style.opacity = '0.2'; }); setTimeout(() => el.remove(), 800); }
 function builtShow(t) { let b = document.getElementById('built'); if (!b) { b = document.createElement('div'); b.id = 'built'; b.className = 'he'; b.dir = 'rtl'; UI.appendChild(b); } b.textContent = t; setTimeout(() => { if (RC && RC.cur && RC.cur.answered) b.remove(); }, 1800); }
+/* a miss (RULES 15: seen, not read): he bounced off a sandy dead end; one short line, the guide says the tip aloud,
+   the right door glows, and the run goes on. "How to do it" (the full card) only if he asks for it. */
+const MISS = {};
+function missShow(c, G, picked) { LOG.push({ k: 'miss', item: c.item }); missHide(); MISS.c = c; MISS.G = G; MISS.p = picked;
+  const d = document.createElement('div'); d.id = 'miss'; d.setAttribute('role', 'status');
+  d.innerHTML = '<p>' + (picked && picked.he ? 'That is ' + he(picked.he) + '.' : E(T.findGlow0)) + '</p>' + K.quiet('How to do it', 'data-m3="howopen"');
+  UI.appendChild(d); tip(''); if (c.clip) AU.clip(c.clip); else say(c.line); }
+function missHide() { const m = document.getElementById('miss'); if (m) m.remove(); }
 /* "How to do it": the run waits; the sound big with what to notice glowing, one short line; Try again */
 function howTo(c, G, picked) { LOG.push({ k: 'howto', item: c.item }); const old = document.getElementById('howto'); if (old) old.remove(); R.paused = true; const d = document.createElement('div'); d.id = 'howto'; d.className = 'm3-card m3-tablet'; d.setAttribute('role', 'dialog');
   const bare = String(c.he || '').replace(/[֑-ׇ]/g, ''), ord = String(c.he || '').indexOf(' · ') > 0 ? c.he.split(' · ') : null, para = bare.replace(/[^א-ת]/g, '').length > 9;
@@ -446,6 +454,7 @@ UI.addEventListener('click', (e) => { const b = e.target.closest && e.target.clo
   if (a === 'story') { const g = S.storyGo; S.storyGo = null; if (g) g(); return; }
   if (a === 'next') { if (S.meetNext) S.meetNext(); return; }
   if (a === 'hearit') { AU.clip(b.getAttribute('data-clip')); return; }
+  if (a === 'howopen') { missHide(); if (MISS.c) howTo(MISS.c, MISS.G, MISS.p); return; }
   if (a === 'howto') { const d = document.getElementById('howto'); if (d) d.remove(); R.paused = false; return; }
   if (a === 'go') { steer(0); return; }
   if (a === 'close') return post({ t: 'close' });

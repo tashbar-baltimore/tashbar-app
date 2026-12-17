@@ -250,7 +250,9 @@ export function update(dt) {
     }
     if (P.lock >= 0) { const lw = R.walls.find((q) => Math.abs(q.z - P.z) < 14); if (!lw || P.z < lw.z - WT) P.lock = -1; }
     if (P.wrongPending) { P.wrongT -= dt; if (P.wrongT <= 0) { const { w: ww, d } = P.wrongPending; P.wrongPending = null; ww.tried = d; P.fall = 1.5; P.fallWall = ww; P.knock = 12; P.speed = 0; P.hitGround = false; shake(0.6); AU.thud(); AU.sand();
-      sandPuff(new THREE.Vector3(LANES[d.lane], 0.5, ww.z + WT / 2 + 0.6), 18, 1.2); } }
+      sandPuff(new THREE.Vector3(LANES[d.lane], 0.5, ww.z + WT / 2 + 0.6), 18, 1.2);
+      /* RULES 15: a sandy dead end: sand pours out of the wrong doorway after him */
+      const sp = new THREE.Vector3(LANES[d.lane], ww.grp.position.y + DH * 0.45, ww.z + WT / 2 + 0.4); sandPuff(sp, R.reduce ? 10 : 30, 1.7, new THREE.Color(1, 0.84, 0.6)); d.thud = 0.5; } }
     /* orbs (on the camel, they fly to him) */
     for (const o of R.orbs) { if (o.got) continue; if (R.ride && Math.abs(o.z - P.z) < 14 && o.z < P.z) { o.x += (P.x - o.x) * Math.min(1, dt * 3); o.s.position.x = o.x; }
       if (Math.abs(o.z - P.z) < 0.9 && Math.abs(o.x - P.x) < 1.0 && Math.abs(o.y - (P.y + 1.1)) < (R.ride ? 2.2 : 1.1)) { o.got = true; o.s.visible = false; R.orbRun = (R.orbRun || 0) + 1; AU.orb(R.orbRun);
@@ -278,6 +280,8 @@ function bump(w, d) { P.fall = 0.7; P.fallWall = null; P.knock = 8; shake(0.45);
 function doorsTick(dt) {
   R.walls.forEach((w) => { w.doors.forEach((d) => {
     /* 2.0: after a miss the right door glows, so his second try teaches the answer */
+    /* and rings of light pulse out of it until he runs through */
+    if (d.hint && !w.cleared) { d.hintT = (d.hintT || 0) - dt; if (d.hintT <= 0) { d.hintT = 0.8; spawn(T.ring, new THREE.Vector3(LANES[d.lane], w.grp.position.y + DH * 0.55, w.z + WT / 2 + 0.4), { add: 1, life: 0.8, s0: 1.4, s1: 5.5, color: new THREE.Color(1.7, 1.35, 0.6) }); } }
     if (d.hint && d.faceMat && !w.cleared) { const k = 0.55 + 0.45 * Math.sin(R.t * 6); d.faceMat.emissive.setRGB(0.6 * k, 0.42 * k, 0.1 * k); if (d.nglow && !d.blaze) d.nglow.material.opacity = 0.6 + 0.4 * k; }
     if (w.style) { const lx = LANES[d.lane]; d.slot.position.x = lx; if (d.sink) d.slot.position.y = lerp(d.slot.position.y, -10.5, 1 - Math.exp(-dt * 2.2));
       if (d.droop && d.door) d.door.rotation.x = lerp(d.door.rotation.x, 0.9, dt * 4); if (d.wave && d.door) { d.wave += dt; d.door.rotation.y = Math.sin(d.wave * 9) * 0.35 * Math.max(0, 1.5 - d.wave); d.faceMat.emissive.setRGB(0.5 * Math.max(0, 1 - d.wave), 0.35 * Math.max(0, 1 - d.wave), 0.1 * Math.max(0, 1 - d.wave)); }
@@ -373,7 +377,7 @@ export function draw(dt, rdt) {
   lampDraw(); nightApply(R.night || 0, P.x, P.y, P.z); if (R.night > 0.001) { const lp = new THREE.Vector3(P.x, P.y + 1.0, P.z).project(camera); finalPass.uniforms.uLamp.value.set(lp.x * 0.5 + 0.5, lp.y * 0.5 + 0.5); }
   sun.target.position.set(P.x, P.y, P.z - 18); sun.position.copy(sun.target.position).addScaledVector(T.lightDir, 80);
   const sc = sunScreen(), u = finalPass.uniforms; u.uSun.value.set(sc.x * 0.5 + 0.5, sc.y * 0.5 + 0.5, sc.z < 1 ? 1 - R.dip * 0.9 : 0); u.uTime.value = t;
-  u.uStorm.value = R.mode === 'run' ? smooth(0.1, 0.9, R.storm) * (port ? 0.45 : 0.75) : 0;   /* lighter: the path and doors stay clear, most of all on a phone */ u.uGold.value = R.gold * 0.3; u.uDark.value = Math.max(R.dark, (R.fade || 0) * 0.95); u.uFocus.value = port ? 0.36 : 0.40;
+  u.uStorm.value = R.mode === 'run' ? smooth(0.1, 0.9, R.storm) * (port ? 0.45 : 0.75) : 0; u.uHaze.value = R.mode === 'run' && !R.reduce ? smooth(0.05, 0.95, R.storm) : 0;   /* lighter: the path and doors stay clear, most of all on a phone */ u.uGold.value = R.gold * 0.3; u.uDark.value = Math.max(R.dark, (R.fade || 0) * 0.95); u.uFocus.value = port ? 0.36 : 0.40;
   bloom.strength = 0.55 + R.gold * 0.8 + (R.mode === 'end' ? 0.3 : 0);
 }
 export { laneOf, input };

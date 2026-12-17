@@ -11,6 +11,7 @@ Seat GDIR (PROMPT-V6 seat 2): score every 2.0 game on `GREAT-GAMES.md` as a boy 
 - 2026-12-17 03:42 UTC: Sky Bridges RE-SCORE after rule 15: 3 3 3 3 3 4 4 4 4 4 (mistakes 2 -> 4).
 
 - Tool note: unlock every K stop by writing `localStorage['tl2:k-kriyah'] = {games:{u1g0:{stars:3},...}}` before opening `play.html?g=<id>`; the start button is the big green circle in the middle (click 683,384 at 1366).
+- 2026-12-17 04:55 UTC (check-in 1): Switch Yard RE-SCORE after SW-GDIR-1: 3 2 3 3 3 2 3 4 4 3 (the tap-every-car list card is the gap).
 
 ## EXACT NEXT STEP
 1. Re-score each game when its builder pushes an upgrade: `git log --since=<last GDIR commit> --format='%ci %s' origin/claude/v2-all -- v2/app/games v2/app/k-kriyah v2/games-src`. Open first: Sky Bridges (2G2: suspense, feel, then GAMES-SKY-4), Yard (2G: story, graphics with GAME-E5-3, the arch and keystone), Case Files (3G2), Switch Yard (3G was released 03:25: its changes wait for a builder).
