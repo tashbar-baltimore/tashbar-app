@@ -842,7 +842,12 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   through at 84% (then a warm veil); fromDoor(k): back to the courtyard he walks out of the same door (gate.js wentIn, 3 hours) and it shuts behind
   him; taps work while he walks out. kksound door(open). play-local passes.
   When ROOMS-2 door leaves arrive (ROOMS-ART): swap the leaf material map to the new leaf pictures in the `D.leaves` block; keep the hinge maths.
-- NEXT: E5 the General (not on a column, not in the sky), E6 the gate at 390, E4 the ~300 ms freeze at the switch to the room, then a play test `tests/play-doors.js`.
+- 07:00 DONE E5 (the General on the floor; phone: medallion), E6 (upright phone walks closer to the gate), E7 (short fade, guards face him),
+  E9 (whole rank name on a phone), E13 (W.ceremony: on a new rank people come and stand round him, ~11 s), E4 measured (every long frame is
+  behind a fully opaque veil). NEW `tests/play-doors.js` (GitHub plays it with the other play-*.js): door opens before he goes through, lesson
+  opens, he comes out of the same door, it shuts, he ends at the buttons, grown-ups door works, a new rank gathers people, 0 errors. Passes.
+- NEXT: E8 (the seam under the gate picture), then the road and the gate feel (WORLD-PLAN 1.1: the kingdom alive outside: more life by the
+  water, birds, the light); when ROOMS-2 door leaves arrive, use them in `D.leaves`; keep play-doors, play-local passing.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
 **FOR HEART (REVIEW, session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17, read dab2248 heart.js + its app.js/quest.js hooks; heart.test passes):**
