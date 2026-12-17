@@ -17,6 +17,9 @@ function printed(w){   // a word as a printed page writes it
   if(cs.length>1 && 'םןףץ'.includes(last.b) && /[\u05B0-\u05BB]/.test(last.m)) why.push('a nekudah under an end letter that never has one');
   if(cs.length>1 && last.b==='ה' && /[\u05B0-\u05BB]/.test(last.m) && !last.m.includes('\u05BC')) why.push('a Hei at the end with a nekudah (a printed page leaves it quiet)');
   if(last.b==='ך' && !/[\u05B0-\u05BB]/.test(last.m) && cs.length>1) why.push('bare Chaf at the end (a rebbe question)');
+  /* a Ches or Ayin at the end after ee, ay, eh, o or oo always has its Pasach on a printed page (רוּחַ, not רוּח) */
+  if(cs.length>1 && 'חע'.includes(last.b) && !/[\u05B0-\u05BB]/.test(last.m)){ const p = cs[cs.length-2], pp = cs[cs.length-3], nv = m => /[\u05B4\u05B5\u05B6\u05B9\u05BA\u05BB]/.test(m);
+    if(nv(p.m) || (p.b==='ו' && /[\u05B9\u05BA\u05BC]/.test(p.m) && !/[\u05B0-\u05B8\u05BB]/.test(p.m)) || (p.b==='י' && !p.m && pp && nv(pp.m))) why.push('a bare '+last.b+' at the end after ee, ay, eh, o or oo (a printed page puts a Pasach under it)'); }
   return why; }
 for(let i=0;i<SEQ.length;i++){ const s=SEQ[i], L=I[s.id], K=knownAfter(i);
   if(!L){ fail(s.id,'','','no list'); continue; }

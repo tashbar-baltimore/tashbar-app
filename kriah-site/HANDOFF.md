@@ -556,3 +556,14 @@ What the HoS asked (2026-12-17): "a real system that works and really takes kids
   taught is how lesson 1 shows כּ beside בּ); (3) Tuf/Suf (lesson titles) vs Tov/Sov (spelled, answers): one name.
 - (done) NEXT (PROOF): when SPINE lands B7 (one ladder), add to sim-system: ranks = lands passed, the race never counts. Then a
   sweep of every skill forgotten (not only 6), and a boy who fails a lesson's check twice (check2 must differ).
+
+## LESSONS seat (PROMPT seat 2: every one of the 62 lessons, played and made right), session_0131oV4TkaGCTNVbnodi9xMp, 2026-12-17
+For: every lesson teaches its one new thing in order, fairly, with nothing wrong or unclear on the screen.
+- Table: `docs/kriah/LESSONS-LOOK.md`. Lesson text dump (scratchpad tool, not in the repo): for each lesson, place a boy there
+  (`KriahSystem.placeApply(S,i,1)`), `KriahCourse.lesson(i,S,day)`, print hook, meet, ido/wedo/youdo/check/check2.
+- Done (step 1): all 62 lessons read as text. Fixed: bare ח at the end after ee/ay/eh/o/oo (5 lesson items, 16 bank items),
+  "hawg" = hog (8 items), "boog", "kos"; Tuf/Suf hooks. New checks in check-items.js (bare ח/ע at the end) and item-check.js
+  (every sound also heard with aw as o). ITEMS' files touched (seat open; ITEMS' rules followed; check-items, spell-items,
+  spine, sim-system with SIM_SWEEP pass). **FOR REVIEW/CHECK (second eye):** read the 31 changed items (git log, "LESSONS").
+- NEXT: `kriah-site/tests/play-lessons.js` (walks every lesson at 390 and 1366, a picture of each kind of screen), then look
+  at the pictures lesson by lesson and fill the table.

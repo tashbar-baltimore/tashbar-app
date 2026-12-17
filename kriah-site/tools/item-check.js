@@ -72,7 +72,9 @@ const BADSK = /יה|^אל$|^אלה|^אלק|שד|ישו|צלב|כומר|מסגד|
 const RUDE = /^(pee|pi|pis|pish|piss|poo|poos|pooz|pood|poog|poot|poop|fag|feg|fug|fat|shag|sod|pig|hog|hag|gawt|got|tzeegan|tzigan|nig|nigg|gays|gayz|booz|booze|boog|kik|shmeg|pu|poots|pootz|putz|potz|pawtz|kak|kaw?k|kok|kaka|kaki|drek|shit|sheet|shis|shmuk|shmok|tuch|tooch|toosh|tush|koos|kus|kos|fak|fuk|fook|fawk|dik|deek|dick|bich|beech|bitch|kum|koom|coon|koon|gay|rayp|ded|dayd|kawkaw|hor|hore|shays|shais|shik|id-?yot|da-?fook|man-?yak|sex|seks|zib|zeen|zin|dam|dawm|damn|hel|as|aws|ass|azz|bum|but|butt|boob|tit|teet|gawd|god|nawtzee|natzee|nee?g|kayk|goy|geez|jeez|gees|yech|yuk|yak|ich|ick|kil|keel|dai|dye|gun|dum|stoo|fart|cha-?raw|zo-?naw|ta-?chas|tem-?bel|ma-?yak)$/;
 const HOLY = /yaw-?vay|yah-?ve|ye-?ho|a-?do-?nai|e-?lo-?h|e-?lo-?k|sha-?dai|ay-?l$|^ayl/;
 const skel = s => s.replace(/[^א-ת ]/g,'').replace(/[ךםןףץ]/g,c=>({'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'})[c]);
-const rude = say => { const w = String(say).toLowerCase().replace(/[^a-z' -]/g,''); return RUDE.test(w.replace(/[-' ]/g,'')) || w.split(/[-' ]+/).some(x=>RUDE.test(x)); };
+const rude1 = w => RUDE.test(w.replace(/[-' ]/g,'')) || w.split(/[-' ]+/).some(x=>RUDE.test(x));
+/* "aw" is said like the o in "hog", so each sound is also heard that way (הָג "hawg" = hog) */
+const rude = say => { const w = String(say).toLowerCase().replace(/[^a-z' -]/g,''); return rude1(w) || rude1(w.replace(/aw/g,'o')); };
 const clean = it => !skel(it.show).split(/\s+/).some(x=>BADSK.test(x)) && !rude(it.say) && !String(it.say).toLowerCase().split(' ').some(x=>HOLY.test(x.replace(/'/g,'')));
 const NAME_DIVINE = /יהוה|יהו|אלהים|אלוה|אדני|שדי|צבאות/;   // never, in any item (the school writes ה׳ and אלקים)
 const shur = c => c.b==='ו' && c.m.includes('\u05BC') && !/[\u05B0-\u05BB]/.test(c.m);
