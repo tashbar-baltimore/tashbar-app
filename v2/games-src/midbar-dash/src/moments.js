@@ -4,7 +4,7 @@
 // after he goes through), and the FINALES at the end of a world: the Great Gate opens and the freed friend runs out (W1-3), Zeidy's
 // lantern on a rock (W4), the water jars filled at the spring (W5), and the great camp cheering (W6). What an answer MEANS stays in main.js.
 import * as THREE from 'three';
-import { LANE, LANES, lerp, smooth, rnd, tex, T, scene, doorLight, spawn, goldBurst, sandPuff, groundY, faceCam, FX, dropAt, groundRefresh, theme, buildCamp } from './scene.js';
+import { LANE, LANES, lerp, smooth, rnd, tex, T, scene, doorLight, spawn, goldBurst, sandPuff, groundY, faceCam, FX, dropAt, groundRefresh, theme, buildCamp, picMesh, rockPick, PIC } from './scene.js';
 import { P, R, WT, shake, doorCanvas, cheerSprite, orbLine } from './play.js';
 import { joined } from './art.js';
 import { AU } from './audio.js';
@@ -128,7 +128,8 @@ export function momentsTick(dt) {
 }
 /* the cut-scene owns him (the cave, a finale): true = play.js leaves his running alone this frame */
 export function owns(dt) { if (R.cut && R.cut.k === 'cave') { caveTick(dt); return true; } if (M.fin && M.fin.ph !== 'done') { finMove(dt); return true; } return false; }
-export function lampDraw() { const on = R.carry === 'lantern' || (R.night || 0) > 0.05; M.lamp.visible = on && !R.ride; if (on) M.lamp.position.set(P.x + 0.42, P.y + 0.95 + Math.sin(R.t * 9) * 0.03, P.z - 0.15); }
+export function lampDraw() { const on = R.carry === 'lantern' || (R.night || 0) > 0.05; M.lamp.visible = on && !R.ride;
+  if (on && !M.lampPic) { const pm = picMesh(PIC.lantern[0], PIC.lantern[1], 0.42, 0xffffff); if (pm) { M.lampPic = pm; pm.position.y = -0.2; pm.castShadow = false; M.lamp.children.forEach((c) => { if (c.isMesh) c.visible = false; }); M.lamp.add(pm); } }   /* RULES 17: the brass lantern picture */ if (on) M.lamp.position.set(P.x + 0.42, P.y + 0.95 + Math.sin(R.t * 9) * 0.03, P.z - 0.15); }
 
 /* ---------------- THE FINALES ---------------- */
 function gateGroup(n, z) {
@@ -153,14 +154,14 @@ export function finaleStart(kind, o, done) {
   const z = P.z - 44, F = { kind, o, done, z, t: 0, ph: 'run', stopZ: z + 6, parts: [] }; M.fin = F; R.fin = F; P.lane = 1;
   R.orbs.forEach((q) => { q.got = true; q.s.visible = false; }); R.rocks.forEach((q) => { q.hit = true; q.grp.visible = false; }); R.chests.forEach((q) => { q.done = true; q.g.visible = false; });
   if (kind === 'gate') { F.g = gateGroup(o.great || 1, z); F.stopZ = z + 7.5; if (o.friend) { const f = cheerSprite(o.friend, o.D); if (f) { f.visible = false; keep(f); F.friend = f; } } }
-  else if (kind === 'lantern') { const r = new THREE.Mesh(lumpy(0.85, 2), rockMat()); r.scale.set(1.2, 0.8, 1); r.position.set(-2.0, groundY(-2, z, 0) + 0.35, z); r.castShadow = true; keep(r);
+  else if (kind === 'lantern') { const rp = rockPick(), rpm = rp && picMesh(rp.pic, rp.box, 0.95); let r; if (rpm) { r = rpm; r.position.set(-2.0, groundY(-2, z, 0) - 0.05, z); r.position.y += 0.35; } else { r = new THREE.Mesh(lumpy(0.85, 2), rockMat()); r.scale.set(1.2, 0.8, 1); r.position.set(-2.0, groundY(-2, z, 0) + 0.35, z); } r.castShadow = true; keep(r);
     const L = new THREE.Group(); const box = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.46, 0.34), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 1.7, 0.7) })); const cap = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.22, 6), T.goldMat); cap.position.y = 0.34;
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.025, 6, 12), T.goldMat); ring.position.y = 0.5; L.add(box, cap, ring); L.glow = glowSprite(new THREE.Color(2.6, 1.7, 0.6), 3); L.add(L.glow); L.position.set(-2.0, r.position.y + 0.95, z); keep(L); F.lan = L; F.stopZ = z + 1.2; }
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.025, 6, 12), T.goldMat); ring.position.y = 0.5; const lp = picMesh(PIC.lantern[0], PIC.lantern[1], 0.8, 0xffffff); if (lp) { lp.position.y = -0.3; L.add(lp); } else L.add(box, cap, ring); L.glow = glowSprite(new THREE.Color(2.6, 1.7, 0.6), 3); L.add(L.glow); L.position.set(-2.0, r.position.y + 0.95, z); keep(L); F.lan = L; F.stopZ = z + 1.2; }
   else if (kind === 'water') { const pool = new THREE.Mesh(new THREE.CircleGeometry(4.2, 28).rotateX(-Math.PI / 2), T.waterMat); pool.position.set(-7.2, groundY(-7, z, 0) + 0.08, z - 1); keep(pool);
-    const rk = new THREE.Mesh(lumpy(1.6, 2), rockMat()); rk.position.set(-9.2, groundY(-9, z, 0) + 1.2, z - 3.2); rk.scale.set(1, 1.6, 1); rk.castShadow = true; keep(rk);
+    const rq = rockPick(), rkp = rq && picMesh(rq.pic, rq.box, 2.6); let rk; if (rkp) { rk = rkp; rk.position.set(-9.2, groundY(-9, z, 0) - 0.1, z - 3.2); } else { rk = new THREE.Mesh(lumpy(1.6, 2), rockMat()); rk.position.set(-9.2, groundY(-9, z, 0) + 1.2, z - 3.2); rk.scale.set(1, 1.6, 1); } rk.castShadow = true; keep(rk);
     const sp = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 2.6), T.fallMat); sp.position.set(-8.0, groundY(-8, z, 0) + 1.4, z - 2.4); sp.rotation.y = 0.6; keep(sp);
     const prof = [[0, 0], [0.32, 0], [0.48, 0.25], [0.52, 0.6], [0.4, 0.95], [0.22, 1.08], [0.24, 1.25], [0.3, 1.3]].map((q) => new THREE.Vector2(q[0], q[1])), jg = new THREE.LatheGeometry(prof, 16), jm = new THREE.MeshStandardMaterial({ color: 0xe0a070, roughness: 0.8, emissive: 0x3a1a08, side: THREE.DoubleSide });
-    F.jars = [0, 1, 2].map((k) => { const j = new THREE.Mesh(jg, jm), x = -1.7 - k * 0.95; j.position.set(x, groundY(x, z, 0), z - 0.4 - k * 0.5); j.castShadow = true; keep(j);
+    F.jars = [0, 1, 2].map((k) => { const j = picMesh(PIC.jar[0], PIC.jar[1], 1.3, 0xffffff) || new THREE.Mesh(jg, jm), x = -1.7 - k * 0.95;   /* RULES 17: the clay jar picture */ j.position.set(x, groundY(x, z, 0), z - 0.4 - k * 0.5); j.castShadow = true; keep(j);
       const wv = new THREE.Mesh(new THREE.CircleGeometry(0.2, 14).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.7, 1.4, 1.9) })); wv.add(glowSprite(new THREE.Color(0.4, 0.9, 1.4), 0.9)); wv.position.set(0, 0.1, 0); wv.visible = false; j.add(wv); return { j, wv, lvl: 0 }; });
     F.spring = new THREE.Vector3(-8.0, groundY(-8, z, 0) + 2.4, z - 2.4); F.stopZ = z + 1.4; }
   else if (kind === 'camp') { buildCamp(z - 6, o.D); R.friends.forEach((f) => { f.m.visible = false; }); const crowd = []; const zs = glowSprite(new THREE.Color(1.6, 1.2, 0.7), 9); zs.position.set(0, groundY(0, z, 0) + 2, z - 2.5); keep(zs);
