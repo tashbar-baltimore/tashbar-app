@@ -87,7 +87,7 @@ function breathe(name){ return {kid:'Breathe in. Breathe out.', guide:'Let\'s re
 /* 11. A new rank: the guide's line, never the same twice in a row (S.heart.cer remembers the last one) */
 const CER = [(n,r)=>`${n} is now ${r}!`, (n,r)=>`Make way! ${n} is ${r}!`, (n,r)=>`The kingdom cheers: ${n} is ${r}!`];
 function rankLine(S, name, rank){ const h = H(S), a = /^[AEIOU]/.test(rank) ? 'an ' : 'a ', k = ((h.cer==null ? -1 : h.cer) + 1) % CER.length; h.cer = k;
-  return CER[k](name || 'You', a + rank).replace(/^You is/, 'You are'); }
+  return CER[k](name || 'You', a + rank).replace(/\bYou is\b/, 'You are'); }   // every line, not only the first (REVIEW 2026-12-17)
 
 /* 6. An earned surprise: every 5th lesson he passes (not a land's last lesson: the castle opens then), a treasure chest.
    Inside: a real word he can read now (course.js WORDS: checked real words with their meaning), made only of what he has read
