@@ -10,6 +10,9 @@
 // lines already recorded: id -> exact words (fill in as recordings arrive; site-art copies kk-say-* files)
 const REC = {};
 const HEB = /[\u0590-\u05FF]/;
+// Hebrew and Yiddish words and nekudah sounds in English letters (a lesson's hook: "Mah Tovu", "Read like a real Yid in shul!",
+// "Show me eh and ay!"): a machine says them wrong, so such a line waits for its recording (PROOF 2026-12-17; tests/check-voice.js)
+const HEBW = /\b(siddur|chumash|modeh|ani|mah|tovu|torah|tziva|pasuk|pesukim|shul|yid|bereishis|talmid|hashem|shema|brachos|bracha|daven\w*|eh|ay|aw|ee|oo)\b/i;
 const NEK = ['Kometz','Pasach','Chirik','Segol','Tzeirei','Cholam','Kubutz','Shuruk','Sheva','Chataf','Dagesh','Nekudah','Nekudos','Alef-Beis','Aleph-Beis'];
 let names = null, child = '', last = '', lastHeb = false, lbl = '', lblT = 0, voice = null, cur = null;
 const muted = () => root.KriahGame && root.KriahGame.Sound && root.KriahGame.Sound.muted;
@@ -27,7 +30,7 @@ function pick(){ const s = syn(); if(!s) return null; const vs = s.getVoices().f
 if(syn()) { try { voice = pick(); root.speechSynthesis.onvoiceschanged = () => { voice = pick(); }; } catch(e){} }
 const idOf = t => Object.keys(REC).find(k => REC[k] === t);
 // what the machine voice may say: nothing Hebrew, no letter or nekudah names, not his name
-function machineOk(t){ if(HEB.test(t) || hebNames().test(t)) return null;
+function machineOk(t){ if(HEB.test(t) || HEBW.test(t) || hebNames().test(t)) return null;
   let s = t; if(child) s = s.replace(new RegExp(',?\\s*\\b'+child.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b,?','g'), ' ');
   s = norm(s.replace(/\s+([!?.,])/g,'$1').replace(/^[,!\s]+/,'')); return /[a-z]/i.test(s) ? s : null; }
 const Say = {

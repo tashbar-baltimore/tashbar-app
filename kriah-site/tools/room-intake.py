@@ -149,7 +149,8 @@ def box(im):
 
 
 def fitted(land, r, glory, wait, on, report):
-    """Try sprite sizes 2.5-8 % and drops 0-6 % of the height; keep the one whose lit room looks most like GLORY."""
+    """Try sprite sizes 2.5-10 % and drops -1-6 % of the height (quarter steps); keep the one whose lit room looks most like GLORY.
+    Compared only close around each lantern (a wide window measured GLORY's warmer wall, not the lantern, and picked lanterns half size)."""
     try:
         import numpy as np
     except ImportError:
@@ -162,9 +163,9 @@ def fitted(land, r, glory, wait, on, report):
         A = np.asarray(im).astype(float); t = 0
         for x, y in sp:
             cx, cy = int(x / 100 * 2048), int(y / 100 * 1152)
-            t += np.abs(A[max(0, cy - 80):cy + 160, max(0, cx - 70):cx + 70] - G[max(0, cy - 80):cy + 160, max(0, cx - 70):cx + 70]).mean()
+            y0, y1 = max(0, cy - 40), cy + 160; t += np.abs(A[y0:y1, max(0, cx - 45):cx + 45] - G[y0:y1, max(0, cx - 45):cx + 45]).mean()
         return t / len(sp)
-    best = min((err(s, d), s, d) for s in (2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8) for d in (0, 1, 2, 3, 4, 5, 6))
+    best = min((err(s, d), s, d) for s in [2.5 + k / 4 for k in range(31)] for d in [-1 + k / 4 for k in range(29)])
     _, s, d = best
     r['size'] = s; r['spots'] = [[x, round(y + d, 1)] for x, y in sp]
     report.append(land + ': lights fitted to GLORY: size ' + str(s) + ' %, hung ' + str(d) + ' % below the dots (error ' + str(round(best[0], 1)) + ')')
