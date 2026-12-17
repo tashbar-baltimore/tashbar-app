@@ -56,6 +56,21 @@ Noted, small, not changed: the look-alike clue for ח/ת says "Suf has a foot" a
 - Test note for PRACTICE: `tests/play-local.js` "Fix it now" counts exactly 3 steps, but since #1497 a word with a letter not yet solid
   gets 4 (the picture step first). It fails about 1 run in 7 locally (main too); GitHub's Kriyah step retries once. Count 3 or 4.
 
+## Round 4 (2026-12-17, session_011PPoh4): THE ONE SYSTEM's lists, read by a second reader
+For: every item a boy reads in the one course has a sound the grown-up can trust, read by someone who did not write it.
+- A separate Ashkenazi reader (`kriah-site/tests/check-reader2.js`, written apart from `tools/item-check.js`) read all 1,840
+  items in the 67 lessons, the BANK and the chumash lists: every written sound agrees. It is now in `tests/run.js`, and a
+  planted wrong sound ("baw-vay" for בָּבָ) fails it.
+- Kometz Katan: every word with a Kometz before a Sheva was listed. Only the 5 taught Kometz Katan words (and כָּל) say "o";
+  the two others, הָיְתָה and לָיְלָה (Kometz before a said Sheva, "haw-y'saw", "law-y'law"), are already rebbe questions. Right.
+- The 89 point-to cards: each shows two different things, one of them its answer, and asks by the right name or sound. Right.
+- The library's 181 lines read again by the same second reader: right. One style difference (not an error): the lessons write a
+  doubled letter twice ("ham-maw-yim", "tziv-vaw"), the library once ("ha-yom", "v'tzi-vaw-noo"). FOR LIB/ITEMS: one way for both.
+- Only what was taught, read apart from course.js's `need()`: every lesson's items use only the letters, nekudos, Sheva, Chataf,
+  doubling dot, helper Yud and Vav vowels taught by then (67 lessons): right. The printed page over every item: right; the only
+  soft starts are תֹהוּ and תְהוֹם after a word ending in a vowel, as the chumash prints them. Both are in check-reader2.js now.
+- FIXED: brain.js's quiet-Sheva rule line now lists Kubutz with the short sounds (שֻׁלְחָן "shool-chawn"), as REVIEW found.
+
 ## Next (in order)
 1. Check every new piece other seats publish, the day it reaches main (FRONT: gate, world, course; LIB; CHUMASH; PRACTICE).
 

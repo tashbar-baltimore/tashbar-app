@@ -383,7 +383,10 @@ body.inkk{overflow:hidden}
 /* the courtyard: doors with their plaques hanging on them */
 .kkdoor{position:absolute;padding:0;min-height:0;border:0;background:transparent;border-radius:46% 46% 4px 4px/28% 28% 4px 4px;cursor:pointer;font-size:inherit}
 .kkdoor::before{content:"";position:absolute;inset:-6%;border-radius:inherit;background:radial-gradient(ellipse at 50% 60%,#fff3b0aa,#ffd34d33 50%,transparent 72%);opacity:0;transition:opacity .4s;mix-blend-mode:screen}
-.kkdoor:hover::before,.kkdoor:focus-visible::before,.kkdoor.chosen::before{opacity:1}
+.kkdoor:hover::before,.kkdoor:focus-visible::before,.kkdoor.chosen::before,.kkdoor.kkarm::before{opacity:1}
+/* touch: the first tap says the place's name and makes it glow; the same tap again goes (gate.js go(), WORLD-PLAN 8.2) */
+.kkplaque.kkarm{transform:translateY(-5px) scale(1.06);box-shadow:0 0 38px 10px #ffe58acc,0 16px 34px #000a}
+.kkplaque.kkobjb.kkarm{box-shadow:none;filter:drop-shadow(0 0 26px #ffe58a)}
 .kkdoorlight{position:absolute;left:38%;top:8%;width:24%;height:56%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 55%,#fff6c8aa,#ffd34d44 40%,transparent 70%);animation:kkpulse 3.2s ease-in-out infinite alternate}
 @keyframes kkpulse{from{opacity:.45}to{opacity:1}}
 .kkhang{position:absolute;left:50%;top:calc(100% + .7em);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;padding:.45em 1em;border-radius:.8em;
