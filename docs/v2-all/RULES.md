@@ -59,9 +59,10 @@ There are two kinds of rules:
 17. **Game art is real pictures, never drawn in code (HoS 2026-12-17).** Every character, person, animal, building, vehicle, prop, background, texture and title picture in a game is a real picture. Take it from the first place that has one that truly fits:
    1. **Our art library** (`art/CATALOG.md`). HoS: "We have a lot of pictures. It could be that the pictures are available much easier already in our gallery."
    2. **Pixabay** (key and steps: `docs/v2-all/program/PIXABAY-PROMPT.md`). Put the picture in `art/` with its source, licence and catalog row.
-   3. **An order from the HoS's image account** by email, as one numbered kit per game (`docs/art-orders/`). HoS: "obviously much more accurate for what's needed each time, but it takes a little bit longer."
+   3. **Canva, made in the session** (only a session whose account has the Canva connector; test results in `docs/art-orders/CANVA-TEST.md`). Fast (1-2 minutes) and good for backgrounds, scenes, textures and one-off props. Not for the main cast or game figures: it changed the drawing style and dropped a kippah in 2 of 3 test pictures. Check every kippah and tzitzis. Export as PNG at full size. Cut out the background if needed. Catalog row with Canva as its source.
+   4. **An order from the HoS's image account** by email, as one numbered kit per game (`docs/art-orders/`). HoS: "obviously much more accurate for what's needed each time, but it takes a little bit longer."
 
-   Use 3 for the main cast and anything the game's story depends on, so the cast looks the same everywhere (art rule f). Every picture is checked against the picture rules (boys and men only, modest, kosher, no words in pictures, no other religions' symbols) before it goes in.
+   Use 4 for the main cast and anything the game's story depends on, so the cast looks the same everywhere (art rule f). Every picture is checked against the picture rules (boys and men only, modest, kosher, no words in pictures, no other religions' symbols) before it goes in.
 
    Code may draw only:
    - movement, light, particles, glows and outlines;

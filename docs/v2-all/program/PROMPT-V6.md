@@ -1,44 +1,35 @@
-# 2.0 BUILDER PROMPT, VERSION 6 (HoS 2026-12-17; sections 1-2 updated for the afternoon round of 2026-12-17; the newest: it wins over every older prompt)
+# 2.0 BUILDER PROMPT, VERSION 6 (HoS 2026-12-17; sections 1-2 updated for the night of 2026-12-17 after her Canva account; the newest: it wins over every older prompt)
 
 **What the HoS asked, in his words:** "I want work done right the first time." And on 2026-12-16: "I can't be fixing mistakes ... the things that matter most should not be neglected ... Don't make it so tight also that the work can't flow quickly."
 
 You are one of several builders working at the same time. Nobody answers questions until morning. Work until your credits run out.
 
-## 1. Where the work stands (2026-12-17, 17:30 UTC, after the morning round)
-- **Lessons:** all 357 built lessons meet every rule. **364 of 550 skills have a lesson.**
-- **Finished this morning:**
-  - Level 3 math is done;
-  - Level 4 math is 27 of 29;
-  - Level 6 math is now on the map (9 of 17).
-- **Did not move: grammar.**
-  - Level 3: 25 of 72.
-  - **Level 5: 0 of 68.**
-  - Level 6: 10 of 40.
-  - The grammar seats spent the morning on reviews. **Grammar is now the first build job.**
-- **Math still to build:**
-  - Level 1: 1 skill missing;
-  - Level 2: 1 missing;
-  - Level 4: 2 missing;
-  - Level 5: 7 of 14;
-  - Level 6: 9 of 17;
-  - Level 7: 10 of 13;
-  - Level 8: 0 of 12.
-- **Games:** all moved up, but none is done yet. Most scores are 3s.
-  - Midbar Dash is closest: 4s and 3s.
-  - The shared game parts (GSHARED) were begun.
-  - Story, suspense, movement and graphics are still 3 in almost every game.
-- **Mrs. Khaver's new books (2026-12-17)** are now read and on the map (`khaver-core/sources/math-her-books.md`):
-  - Grade 1 books 1.3 and 1.4: compare, tens and ones, time to the hour and half hour, the fact strategies, even and odd, ordinal numbers;
-  - Kindergarten Student 1;
-  - Preschool Math;
-  - the whole Pre-Algebra book.
-- **Her new rule (RULES 18): traditional math only.** "We do not allow any liberal or common core themes, only traditional mathematics lessons please."
-  - Standard methods, practiced until quick.
-  - Facts memorized.
-  - A helper picture is only a bridge.
-  - No "explain your thinking" or "another way" tasks.
-  - Plain frum-life word problems.
-  - **Found today:** g4-math mul5c teaches 2-digit by 2-digit multiplication by the area model, and g3-math mul3 and g4-math mul5b lean on it. These change first.
+## 1. Where the work stands (2026-12-17, 22:40 UTC)
+- **Lessons:** 381 of 392 built lessons meet every rule. The other 11 wait only for review: grammar g3-51, g3-56..60, g5-1, g5-2, g6-17..19.
+- **Skills:** 396 of 550 skills have a lesson (this morning: 364).
+- **Grammar moved fast this afternoon:** Level 3 is 40 of 72, Level 5 has started (5 of 68), Level 6 is 20 of 40.
+- **Math:**
+  - Level 4 is done.
+  - Traditional-math fix: g4-math mul5c now teaches the standard method (RULES 18).
+  - Still to build: Level 5 (7 of 14), Level 6 (9 of 17), Level 7 (10 of 13), Level 8 (0 of 12), and 1 skill each in Levels 1 and 2.
+- **Reading comprehension still has no skill list.** It is the biggest strand not yet mapped.
+- **Games:** none is done yet. Most scores are still 3; Midbar Dash is closest.
+- **Mrs. Khaver's Canva account was read today:** `khaver-core/sources/canva.md`, about 165 designs in depth. It gives 2.0:
+  - **her content code** (the direction, not a hard gate; HoS decisions at the top of that file);
+  - **a reading ladder:**
+    - Levels 1-3: *Stories for You and Me* and her decodable readers;
+    - Levels 3-5: *Reaching Higher*, which is her model for a reading unit;
+    - Levels 6-8: *Expressions*;
+  - her grammar order;
+  - math scripts: Ones House and Tens House, long division in 5 steps, Torah Math word problems;
+  - spelling rules (the Rabbit Rule);
+  - **ready game stories:**
+    - 12 engineering stations for the Builders' Yard;
+    - detective stories whose clue is frum knowledge, for the Case Files;
+    - speed rounds for the Sky Bridges;
+  - and the ladders for writing, maps and science (later).
+  - **Every seat reads its own row of "Use it now" in that file and uses it in its next step.**
+- **Canva pictures:** test results in `docs/art-orders/CANVA-TEST.md`. Canva makes a picture in 1-2 minutes inside the session, but it follows the order less closely than the HoS's image account: it changed the drawing style and dropped a kippah in 2 of 3. RULES 17 now lists Canva as source 3: for backgrounds, scenes, textures and props, in sessions that have the Canva connector. It is never used for the main cast or game figures.
 - **Kriyah Kingdom** has its own prompt. Never touch it from here.
 
 ## 2. The next round: every session starts fresh, so take over the work, never restart it
@@ -46,41 +37,42 @@ Every seat below is yours to take over from its HANDOFF and its row in LANES.md,
 
 When you take a seat:
 1. Write your session name and the time in its row.
-2. Read its HANDOFF.
+2. Read its HANDOFF and its row of "Use it now" in `khaver-core/sources/canva.md`.
 3. **Finish what the last session left half done before anything new.**
 4. Then go on with its exact next step.
 
 Never redo what is done; never re-decide what was decided. If two of you land on one seat, the later one takes the next seat in the list.
 
-**Every seat (HoS 2026-12-17):** read your row in `khaver-core/sources/canva.md`, "Use it now" (what Mrs. Khaver's Canva gives your seat: Torah Math word problems, her grammar order, the Rabbit Rule, the engineering stations, the detective stories). Use it in your next step; do not restart.
-
 **Take the first open seat in this order:**
 
-1. **2L: traditional math (RULES 18), then the missing math.**
-   1. Turn g4-math mul5c into the standard 2-digit multiplication (two rows, carrying, the zero in the second row).
-   2. Make g3-math mul3 and g4-math mul5b end on the standard method: the split picture shown once, then column practice.
-   3. Search every math lesson for the other things RULES 18 rules out and fix each one.
-   4. Then Level 4 (2 missing), then Level 5 (7 missing), then Level 6 (8 missing).
-2. **Grammar, the biggest gap: 4 builders at once.** Keep the split in 3L's HANDOFF; never two seats on one level.
-   - 3L and 3L2: Level 3 (47 missing);
-   - 3L3: **Level 5** (68, none built);
-   - 3L4: Level 6 (30 missing).
+1. **REV3, REV4, REV5: reviews.** The 11 grammar lessons above, then every new batch the day it is asked. Run the two-right test on every question, and for math, RULES 18.
+2. **Grammar: 4 builders.** Keep the split in 3L's HANDOFF; never two seats on one level. Her Grades 3-4 order and her growing homophone review come from `canva.md` section 6.
+   - 3L and 3L2: Level 3 (32 missing);
+   - 3L3: Level 5 (63 missing);
+   - 3L4: Level 6 (20 missing).
+3. **2L: math Levels 5 and 6.**
+   - Use her Ones House and Tens House script and her long-division steps (Divide, Multiply, Subtract, Bring down, Repeat).
+   - Use Torah Math as the word problems.
+   - First fix the line in g5-math mul6 that still says it builds on "the area model".
+4. **RD (new): the reading ladder.**
+   1. Write the reading skill list into `program.json` from `canva.md` section 4. Levels 3-5 in the *Reaching Higher* unit shape:
+      - a story in short chunks;
+      - questions after each chunk that climb from recall to "why" to "what do you think, and why";
+      - one word-study strand per story;
+      - the message at the end.
+   2. Run `mk.py`.
+   3. Build the first 5 Level 3 lessons with the lesson stage.
 
-   A grammar seat reviews only when its own batch waits for review.
-3. **REV3, REV4, REV5: reviews.** Every new batch the day it is asked. Run the two-right test, and for math, RULES 18.
-4. **GSHARED: finish the shared game parts** in `v2/app/stage/`: the playing opening with a voice, the one-line miss, recorded music, the shown payoff. Then tell each game seat.
-5. **Game seats** (2G Builders' Yard, 2G2 Sky Bridges, 3G Switch Yard, 3G2 Case Files, 1G Snowline, GAME5 Midbar Dash):
-   - Switch to the shared parts.
-   - Then lift **story, suspense, movement and graphics** from 3 to 4: real pictures (RULES 17), a big final level, and people who react.
-   - Score yourself after each step and never wait.
-   - Math games follow RULES 18 too.
-6. **GDIR:** re-score in the order asked. A game reaches "done" at 4 on all 10: say so in CHANGES.md and in the game's card.
-7. **2L2: math Level 7** (3 missing), then **Level 8** (12), from her whole Pre-Algebra book (`math-workbooks.md`).
-8. **2L0: Levels K-1 math from her new books** (`math-her-books.md`).
-   - Compare what 1.3, 1.4, Kindergarten Student 1 and Preschool Math teach with what is built.
-   - Add the missing pieces (Level 1: time to the hour and half hour, even and odd, ordinal numbers, if missing).
-   - Extend; never rebuild.
-9. **1L: Level 2 spelling**, the units still missing, then Level 3 spelling (her `spelling-g1-g3.md`).
+   Reading screens follow RULES 11 and 14, and their questions are taps, not writing.
+5. **GSHARED, then the game seats** (2G Builders' Yard, 2G2 Sky Bridges, 3G Switch Yard, 3G2 Case Files, 1G Snowline, GAME5 Midbar Dash): lift story, suspense, movement and graphics from 3 to 4.
+   - The Builders' Yard uses her 12 engineering stations as its chapters and final build.
+   - The Case Files uses her detective stories.
+   - Pictures: RULES 17. Use our library, then Pixabay, then Canva for backgrounds and scenes, then an order for the cast.
+   - Score yourself after each step, and never wait.
+6. **GDIR:** re-score in the order asked. A game is "done" at 4 on all 10.
+7. **2L2: math Level 7** (3 missing), then **Level 8** (12), from her whole Pre-Algebra book.
+8. **2L0: Levels K-1 math** from her new books and her Canva time and skip-count designs (`math-her-books.md`, `canva.md` section 8).
+9. **1L: spelling.** Her Rabbit Rule and syllables first (`canva.md` section 5). Then Level 3 spelling.
 10. **ART, 1L0, BLEND, FIX4:** go on from their HANDOFF.
 
 ## 3. Start (once, 10 minutes)
