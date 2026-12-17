@@ -49,7 +49,7 @@
     var T = St.THREE, scene = St.scene, cam = St.camera, tall = innerWidth / innerHeight < 1;
     var m4 = new T.Matrix4(), q = new T.Quaternion(), e3 = new T.Euler(), v1 = new T.Vector3();
     var SW = new T.Vector3(0, 0, 0.6), IN0 = new T.Vector3(0, 0, 30), WAIT = new T.Vector3(0, 0, 2.2), Z0 = -3.4, STEP = 2.45, SLOTS = 7;
-    var anim = [], steam = [], camKick = 0, streakN = 0, talking = 0, hop = 0;
+    var anim = [], steam = [], pan = 0, panTo = 0, follow = null, camKick = 0, streakN = 0, talking = 0, hop = 0;
     function tween(dur, fn, then) { anim.push({ t: 0, d: Math.max(0.01, reduce ? Math.min(dur, 0.25) : dur), fn: fn, then: then }); }
 
     /* the painted gold sky on the kit's dome (1.0: GAME-ART items 21-24) */
@@ -284,6 +284,7 @@
       /* a wrong lever: the car runs toward the wrong train, bumps to a stop, comes back, and the switch is thrown the right way */
       wrong: function (k, right, done) {
         var c = cur; cur = null; if (!c) { if (done) done(); return; } throwSwitch(k);
+        if (tall) follow = c.car;   /* SW-GDIR-1 review change 1: on a phone the camera follows the wrong car, so he sees it and its words */
         var Rw = routeTo(k, Z0 + 1.2), uw = uOf(Rw, c.car.position);
         tween(0.5, function (t) { placeOn(c.car, Rw, uw + (1 - uw) * easeIn(t)); }, function () {
           camKick = 0.3; sfx('sfx-bump-1', 0.9); S.tone([[110, .16, .25, 'square'], [70, .2, .2, 'square']]);   /* GDIR change 2: it hits the buffer, tips and spills its load */
@@ -296,7 +297,7 @@
             tween(1.0, function (t) { placeOn(c.car, Rok, uw + (1 - uw) * ease(t)); }, function () {
               for (var g = 0; g < 8; g++) puff(c.car.position.clone().setY(1.2 + Math.random()), '#6fe39a', 0.6, 0.9, 0.8);   /* glowing on the track it belongs on */
               setTimeout(function () { tween(0.5, function (t) { c.car.position.y = -1.6 * easeIn(t); }, function () { scene.remove(c.car); }); }, 700);
-              if (done) done();
+              follow = null; panTo = 0; if (done) done();
             });
           });
           }); }, reduce ? 100 : 450); });
@@ -305,7 +306,7 @@
       leave: function (done) {
         wave = 4; api.express(); toot(392); setTimeout(function () { toot(494); }, 500);
         setTimeout(function () {
-          tween(3.2, function (t) { TRAIN.forEach(function (tr) { tr.g.position.z = -30 * easeIn(t); if (Math.random() < 0.3) puff(tr.stack.getWorldPosition(new T.Vector3()).setY(3.5), '#f4f1ea', 0.8, 2.0, 2.4); }); }, done);
+          tween(reduce ? 1.2 : 4.6, function (t) { TRAIN.forEach(function (tr) { tr.g.position.z = -70 * easeIn(t); if (Math.random() < 0.3) puff(tr.stack.getWorldPosition(new T.Vector3()).setY(3.5), '#f4f1ea', 0.8, 2.0, 2.4); }); }, function () { setTimeout(done, reduce ? 0 : 500); });   /* SW-GDIR-1 review change 2: out of sight, then the card */
         }, 700);
       },
       /* the express (GAME-E3-2: game-e3-engine, a side view) thunders across the far end of the yard, in front of the station:
@@ -332,7 +333,9 @@
       talking = Math.max(0, talking - dt); if (yona) yona.position.y = yBase + (talking > 0 ? Math.abs(Math.sin(time * 6)) * 0.05 : 0);
       if (trav) { wave = Math.max(0, wave - dt); trav.position.y = 0.92 + (wave > 0 ? Math.abs(Math.sin(time * 7)) * 0.12 : 0); }
       if (boy) { hop = Math.max(0, hop - dt * 2.5); boy.position.y = Math.sin(hop * Math.PI) * 0.35; }
-      if (camKick > 0) { camKick = Math.max(0, camKick - dt); cam.position.set(camBase.x + Math.sin(time * 60) * camKick * 0.12, camBase.y, camBase.z); cam.lookAt(look); }
+      if (follow) panTo = follow.position.x * 0.85;
+      if (camKick > 0 || Math.abs(panTo - pan) > 0.001) { camKick = Math.max(0, camKick - dt); pan += (panTo - pan) * Math.min(1, dt * 6);
+        cam.position.set(camBase.x + pan + Math.sin(time * 60) * camKick * 0.12, camBase.y, camBase.z); cam.lookAt(v1.set(look.x + pan, look.y, look.z)); }
       lampMat.emissiveIntensity = 0.9 + (Math.sin(time * 2.4) * 0.5 + 0.5) * 0.6;
     });
     setTracks(['#2f6fd0', '#e0662f']);
@@ -652,7 +655,7 @@
     music(false); if (pass) { S.banner('<b>All aboard!</b> On time!'); W.signal('#2fbf4f'); W.cheer(); sfx('game-jingle-summit', 0.7); }
     W.leave(function () {
       $('#card').hidden = true;
-      var html = '<h2>' + (pass ? 'On time!' : 'Good work, signalman!') + '</h2>' + S.finish(st) +
+      var html = '<h2>' + (pass ? 'On time!' : 'Good work, signalman!') + '</h2>' + S.finish(st).replace(/ · <b>\d+<\/b> on the [^<·]*/, '') +   /* one number on the card: the cars right */
         '<p class="sw-res">' + ok + ' of ' + n + ' cars right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + (r.golds ? ' · golden cars: ' + r.gold + ' of ' + r.golds : '') + '</p>' +
         '<p class="sw-res2">' + (pass ? esc(l.name) + ': done.' : 'Get ' + Math.ceil(PASS * n) + ' of ' + n + ' right the first time to finish the line.') + '</p>';
       var nx = B.rung(l.skill).filter(function (o) { return !passed(o.id); })[0];

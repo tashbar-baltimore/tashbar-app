@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { LANE, LANES, clamp, lerp, smooth, rnd, cv, tex, T, V, scene, camera, sun, doorLight, finalPass, bloom, billboard, faceCam, spawn, goldBurst, sandPuff, partsTick, partsClear,
-  envTick, propsTick, groundY, buildCamp, campClear, addExtra, theme, sunScreen, COLLAPSE, dropAt, leapAt, nightApply } from './scene.js';
+  envTick, propsTick, groundY, picMesh, rockPick, PIC, buildCamp, campClear, addExtra, theme, sunScreen, COLLAPSE, dropAt, leapAt, nightApply } from './scene.js';
 import { momentsReset, momentsTick, owns, lampDraw, finCam, buildFlags, buildRidges, buildLedges, buildGap, onSlope, waterY } from './moments.js';
 import { joined } from './art.js';
 import { AU } from './audio.js';
@@ -155,7 +155,10 @@ function rockGeo() { const g = new THREE.IcosahedronGeometry(0.8, 1), p = g.attr
 /* each world's own obstacle, real 3D: a boulder, a red rock, a broken crate on the bridge, a rolling tumbleweed, a mossy stone */
 export function rock(z, lane) {
   const w = theme.name, grp = new THREE.Group(); let roll = 0;
-  if (w === 'bridge') { const m = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.9, 1.0), T.woodMat); m.position.y = 0.45; m.rotation.y = 0.3; m.castShadow = true; grp.add(m); const m2 = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.12, 0.3), T.darkWood); m2.position.set(0, 0.95, 0); m2.rotation.z = 0.25; grp.add(m2); }
+  /* RULES 17: the world's own rock picture (in the dunes it rolls); the shapes below only while it has not arrived */
+  const rp = rockPick(), pm = rp && picMesh(rp.pic, rp.box, w === 'dunes' ? 1.0 : 0.95);
+  if (pm) { if (w === 'dunes') { pm.geometry = T.rollGeo || (T.rollGeo = new THREE.PlaneGeometry(1, 1)); pm.position.y = 0.5; roll = 1; } pm.castShadow = true; grp.add(pm); }
+  else if (w === 'bridge') { const m = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.9, 1.0), T.woodMat); m.position.y = 0.45; m.rotation.y = 0.3; m.castShadow = true; grp.add(m); const m2 = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.12, 0.3), T.darkWood); m2.position.set(0, 0.95, 0); m2.rotation.z = 0.25; grp.add(m2); }
   else if (w === 'dunes') { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.75, 1), new THREE.MeshStandardMaterial({ color: 0x9a7040, wireframe: true })); m.position.y = 0.75; grp.add(m); const m2 = new THREE.Mesh(new THREE.IcosahedronGeometry(0.55, 0), new THREE.MeshStandardMaterial({ color: 0x7a5530, wireframe: true })); m.add(m2); roll = 1; }
   else { const col = w === 'canyon' ? 0xc0583a : w === 'springs' ? 0x8a9a6a : w === 'camp' ? 0xa07a6a : 0xd8a070, m = new THREE.Mesh(rockGeo(), new THREE.MeshStandardMaterial({ color: col, roughness: 0.95, flatShading: true })); m.castShadow = true; grp.add(m); }
   const x = LANES[lane]; grp.position.set(x, groundY(x, z, R.t), z); scene.add(grp);
@@ -166,10 +169,10 @@ const chestGeo = (() => { const gs = []; const b = new THREE.BoxGeometry(1.3, 0.
 const bandGeo = (() => { const gs = [-0.45, 0.45].map((x) => { const g = new THREE.BoxGeometry(0.14, 0.82, 0.96); g.translate(x, 0.42, 0); return g.toNonIndexed(); }); const t = new THREE.BoxGeometry(1.36, 0.1, 0.96); t.translate(0, 0.76, 0); gs.push(t.toNonIndexed()); const lk = new THREE.BoxGeometry(0.22, 0.26, 0.06); lk.translate(0, 0.62, 0.46); gs.push(lk.toNonIndexed()); return mergeGeometries(gs); })();
 /* three chests, each with a word over it: run through the one that says it */
 export function chests(z, list) {
-  list.forEach((c, i) => { const g = new THREE.Group(), body = new THREE.Mesh(chestGeo, T.woodMat), band = new THREE.Mesh(bandGeo, T.goldMat); body.castShadow = true; g.add(body, band);
+  list.forEach((c, i) => { const g = new THREE.Group(), pc = picMesh(PIC.chest[0], PIC.chest[1], 1.05, 0xffffff); if (pc) { pc.castShadow = true; g.add(pc); } else { const body = new THREE.Mesh(chestGeo, T.woodMat), band = new THREE.Mesh(bandGeo, T.goldMat); body.castShadow = true; g.add(body, band); }
     const lc = cv(256, 160), x = lc.getContext('2d'); x.fillStyle = 'rgba(255,248,225,.92)'; x.beginPath(); x.roundRect(8, 8, 240, 144, 36); x.fill(); fitText(x, c.he, 128, 84, 210, 120, true, '#3d2208');
     const lt = tex(lc), lab = new THREE.Sprite(new THREE.SpriteMaterial({ map: lt, transparent: true, fog: false })); lab.scale.set(1.6, 1.0, 1); lab.position.y = 2.1; g.add(lab);
-    const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.glow, color: new THREE.Color(1.6, 1.2, 0.5), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); gl.scale.set(3, 3, 1); gl.position.y = 0.6; g.add(gl);
+    const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.glow, color: new THREE.Color(1.6, 1.2, 0.5), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); gl.scale.set(3, 3, 1); gl.position.y = 0.6; g.add(gl); g.glowS = gl;
     const lx = LANES[i]; g.position.set(lx, groundY(lx, z, R.t), z); scene.add(g); R.chests.push({ g, lane: i, z, c, lt, done: false }); });
 }
 function clearList(list) { list.forEach((o) => { const m = o.s || o.grp || o.g; if (m) scene.remove(m); if (o.lt) o.lt.dispose(); }); list.length = 0; }
@@ -337,7 +340,7 @@ export function draw(dt, rdt) {
   R.friends.forEach((f) => { const z = P.z - 2.2 - f.row * 2.4, x = f.side * (R.friendsClose ? 1.3 + f.row * 0.4 : 4.5), sh = BOY_H * 1.03, fr = Math.floor((P.dist / 0.55) + f.ph * 10) % 10; f.m.material.map.offset.x = (R.mode === 'title' ? 0 : fr) / 10;
     f.m.scale.set(sh * f.s.fw / f.s.fh, sh, 1); f.m.position.set(x, groundY(x, z, t), z); faceCam(f.m, 0.6); });
   R.orbs.forEach((o) => { if (o.got) return; o.s.position.y = o.y + groundY(o.x, o.z, t) + Math.sin(t * 3 + o.ph) * 0.12; });
-  R.chests.forEach((c) => { c.g.children[3].material.opacity = 0.5 + 0.3 * Math.sin(t * 5); c.g.position.y = groundY(c.g.position.x, c.z, t); });
+  R.chests.forEach((c) => { c.g.glowS.material.opacity = 0.5 + 0.3 * Math.sin(t * 5); c.g.position.y = groundY(c.g.position.x, c.z, t); });
   R.rocks.forEach((r) => { r.grp.position.y = groundY(r.x, r.z, t); });
   /* the camera: behind and above; leans into lane changes; swoops low on a streak; ducks through a doorway */
   const swoopWant = R.on && R.streak >= 3 && !reduce ? 1 : 0; R.swoop = lerp(R.swoop, swoopWant, 1 - Math.exp(-rdt * 1.6));
@@ -356,7 +359,7 @@ export function draw(dt, rdt) {
     if (R.look > 0 && !reduce) { const k = smooth(0, 0.5, R.look); want.set(lerp(want.x, P.x + 3.4, k), lerp(want.y, base + 7.5, k), lerp(want.z, P.z + 33, k)); camLook.set(lerp(camLook.x, P.x, k), lerp(camLook.y, base + 1.2, k), lerp(camLook.z, P.z - 3, k)); }
     /* phone (2.0): about 2 s before a wall the camera closes in on its doors, so each door is big enough to read and tap (90px+); it lets go ~1 s before */
     { const zw = port && !reduce && R.zoomOn !== false && !R.look ? curWall() : null; let zk = 0;
-      if (zw && !zw.cleared && !zw.style && P.fall <= 0) { const zd = P.z - (zw.z + WT / 2), sp = Math.max(6, P.speed); zk = smooth(sp * 3.0, sp * 2.3, zd) * smooth(4, 12, zd); R.zWall = zw; }
+      if (zw && !zw.cleared && !zw.style && P.fall <= 0) { const zd = P.z - (zw.z + WT / 2), sp = Math.max(6, P.speed); zk = smooth(sp * 4.0, sp * 3.0, zd) * smooth(4, 12, zd);   /* GDIR 2026-12-17 feel: about 3 s to read the doors at 60 px or more */ R.zWall = zw; }
       R.zoom = lerp(R.zoom || 0, zk, 1 - Math.exp(-rdt * 8));
       /* the "Find the door" card steps aside to the corner once the wall is close, so it never covers the gold sign */
       { const cw = curWall(), cd = cw && !cw.cleared ? P.z - (cw.z + WT / 2) : 1e9, near = cd < Math.max(6, P.speed) * 3.0 && cd > -2;
@@ -381,3 +384,7 @@ export function draw(dt, rdt) {
   bloom.strength = 0.55 + R.gold * 0.8 + (R.mode === 'end' ? 0.3 : 0);
 }
 export { laneOf, input };
+/* for the tests: how wide each door of the wall ahead looks on screen (px), and how far it is */
+export function doorPx() { const w = curWall(); if (!w || !w.doors) return null; const W = innerWidth, y = w.grp.position.y + DH / 2, z = w.z + WT / 2;
+  const px = (x) => { const v = new THREE.Vector3(x, y, z).project(camera); return (v.x + 1) / 2 * W; };
+  return { dist: Math.round(P.z - z), sp: Math.round(P.speed), w: w.doors.map((d) => Math.round(Math.abs(px(LANES[d.lane] + DW / 2) - px(LANES[d.lane] - DW / 2)))) }; }

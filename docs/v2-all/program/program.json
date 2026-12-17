@@ -2097,53 +2097,53 @@
     "7": [
      {
       "skill": "Rational numbers: add and subtract (fractions and decimals below zero)",
-      "lesson": "",
+      "lesson": "/g7-math/rat8a.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L08.01",
       "plan": "/g7-math/rat8a.html",
       "game": "(game to find)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "planned: Level 7 batch 1 (2L2)"
+      "status": "built: Level 7 batch 1 (2L2), review asked (MATH-L7-A)"
      },
      {
       "skill": "Rational numbers: multiply and divide",
-      "lesson": "",
+      "lesson": "/g7-math/rat8b.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L08.03",
       "plan": "/g7-math/rat8b.html",
       "game": "(game to find)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "planned: Level 7 batch 1 (2L2)"
+      "status": "built: Level 7 batch 1 (2L2), review asked (MATH-L7-A)"
      },
      {
       "skill": "Fractions as decimals that end or repeat",
-      "lesson": "",
+      "lesson": "/g7-math/dec8.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L08.04",
       "plan": "/g7-math/dec8.html",
       "game": "(game to find)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "planned: Level 7 batch 1 (2L2)"
+      "status": "built: Level 7 batch 1 (2L2), review asked (MATH-L7-A)"
      },
      {
       "skill": "Distributive property; combine like terms to simplify",
-      "lesson": "",
+      "lesson": "/g7-math/simp8.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L08.03",
       "plan": "/g7-math/simp8.html",
       "game": "(game to find)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "planned: Level 7 batch 1 (2L2)"
+      "status": "built: Level 7 batch 1 (2L2), review asked (MATH-L7-A)"
      },
      {
       "skill": "Two-step equations; write equations",
-      "lesson": "",
+      "lesson": "/g7-math/eq8.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L08.04",
       "plan": "/g7-math/eq8.html",
       "game": "(game to find)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "planned: Level 7 batch 1 (2L2)"
+      "status": "built: Level 7 batch 1 (2L2), review asked (MATH-L7-A)"
      },
      {
       "skill": "Rational number stories (four quadrants, below sea level)",
@@ -2479,35 +2479,35 @@
      },
      {
       "skill": "Adjectives: what kind, how many",
-      "lesson": "",
+      "lesson": "/grammar/g2-26.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.25",
       "game": "The Switch Yard, line D1 Describing Words 1 (from 1.0)"
      },
      {
       "skill": "Articles a, an, the",
-      "lesson": "",
+      "lesson": "/grammar/g2-27.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.26",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adjectives that compare (-er, -est)",
-      "lesson": "",
+      "lesson": "/grammar/g2-28.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.27",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adverbs: how, when, where",
-      "lesson": "",
+      "lesson": "/grammar/g2-29.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.28",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Prepositions (in, on, under)",
-      "lesson": "",
+      "lesson": "/grammar/g2-30.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.29",
       "game": "The Switch Yard (level to come)"
@@ -3831,7 +3831,7 @@
      },
      {
       "skill": "Possessive nouns and appositives",
-      "lesson": "",
+      "lesson": "/grammar/g6-5.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "GRAM.L06.05",
       "game": "The Switch Yard (level to come)"
