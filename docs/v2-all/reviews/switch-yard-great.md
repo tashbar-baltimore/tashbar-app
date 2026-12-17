@@ -22,7 +22,7 @@
 ## The one change per weak score (in this order)
 1. **Skill is the action (10) and movement (3), one change:** make the cut of cars a real train on the track: each word car rolls up to the switch, he taps it (or pulls the lever) and it rolls onto its track; the card with the list goes away. The words stay big on the cars (GREAT-GAMES: effects never hide the words).
 2. **Mistakes (6):** a car sent to the wrong track rolls there, bumps the buffer, tips its load and rolls back to the switch, glowing on the right track; one short line ("No telling part."). The paragraph goes behind "How to do it".
-3. **Graphics (4):** bring in the line's paintings (Look A art, GAME-E3-2) as the station, the engine and Reb Yona; painted trees in place of the cones.
+3. **Graphics (4):** four paintings are already in `art/pics/` and the game uses none of them: `game-e3-station`, `game-e3-engine`, `game-e3-reb-yona`, `game-e3-travellers`. Put them in (the station as the backdrop, Reb Yona in place of the block man, the engine pulling the train, the travellers waving); painted trees in place of the cones.
 4. **Story (1):** the trains must leave before Shabbos: a station clock on screen that moves only as he fills the trains (no timer on him), and the families wave from the train as it pulls out at the end of a run.
 5. **Suspense (2):** a run ends with the express coming through: the last 3 cars against the whistle, only in lines he has passed (practice and review).
 6. **Sound (9):** one music loop for the yard, a steam whistle and track clatter for a right car, a buffer clank for a wrong one, a finale sting.
