@@ -64,7 +64,7 @@ GRU({
       end: 'Same predicate? Join the subjects. Same subject? Join the verbs.' }
   ],
   we: [
-    W('Who is right?', 'Combine: <b>Zeidy lit a candle. The candle was tall.</b>', ['Yehuda', 'Zeidy lit a candle, the candle was tall.<br>A comma joins them.'], ['Avrumi', 'Zeidy lit a tall candle.<br>The describing word moves in.'], 1, 'Every fact is there, said once: <b>Zeidy lit a tall candle.</b>', { c: ['Binyamin', 'Zeidy lit a candle.<br>Shorter is better.'], hint: 'Is every fact there, said once?', pay: 'Avrumi got it!' }),
+    W('Who is right?', 'Combine: <b>Zeidy lit a candle. The candle was tall.</b>', ['Yehuda', 'Zeidy lit a candle, the candle was tall.<br>A comma joins them.'], ['Avrumi', 'Zeidy lit a tall candle.<br>The describing word moves in.'], 1, 'Every fact is there, said once: <b>Zeidy lit a tall candle.</b>', { c: ['Tzvi Hirsch', 'Zeidy lit a candle.<br>Shorter is better.'], hint: 'Is every fact there, said once?', pay: 'Avrumi got it!' }),
     P(HW, '<b>Nosson found the map. Nosson read the map.</b>', HWO, 1, 'The same subject, Nosson: <b>Nosson found and read the map.</b>', { hint: 'Which part is the same in both?' }),
     P(SA, '<b>The trunk was heavy. The trunk was in the attic.</b>', ['The heavy trunk was in the attic.', 'The trunk was in the attic.', 'The trunk was heavy, and the trunk was in the attic.'], 0, '<b>The heavy trunk was in the attic.</b> Every fact, said once.', { hint: 'Which one keeps heavy, and says trunk once?' }),
     B('Zeidy found a small box.', CB, 'Put <b>small</b> before box: <b>Zeidy found a small box.</b>', ['big'], { show: sp('Zeidy found a box. The box was small.'), hint: 'Put small right before box.' })
@@ -100,7 +100,7 @@ GRU({
       B('Yehuda and Nosson found the harbor.', CB, 'Join the subjects.', ['finds'], { from: 'Yehuda found the harbor. Nosson found the harbor.', to: 'Yehuda and Nosson found the harbor.' }),
       B('The boys read the newspaper and wrote down the date.', CB, 'Join the verbs.', ['reads'], { from: 'The boys read the newspaper. The boys wrote down the date.', to: 'The boys read the newspaper and wrote down the date.' }),
       B('Zeidy smiled and hid the key again.', CB, 'Join the verbs.', ['Zeidy'], { from: 'Zeidy smiled. Zeidy hid the key again.', to: 'Zeidy smiled and hid the key again.' }),
-      W('Who is right?', 'Combine: <b>The wind howled. The waves crashed.</b>', ['Tzvi Hirsch', 'The wind and the waves howled.<br>Join the subjects.'], ['Binyamin', 'The wind howled, and the waves crashed.<br>Two different verbs: a comma and and.'], 1, 'The wind howled and the waves crashed: two different things happened. <b>The wind howled, and the waves crashed.</b>', { c: ['Yehuda', 'The wind howled and crashed.<br>Join the verbs.'] })
+      W('Who is right?', 'Combine: <b>The wind howled. The waves crashed.</b>', ['Avrumi', 'The wind and the waves howled.<br>Join the subjects.'], ['Binyamin', 'The wind howled, and the waves crashed.<br>Two different verbs: a comma and and.'], 1, 'The wind howled and the waves crashed: two different things happened. <b>The wind howled, and the waves crashed.</b>', { c: ['Yehuda', 'The wind howled and crashed.<br>Join the verbs.'] })
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>Zeidy found a old trunk.</b>',
     opts: ['A should be an. Old starts with a vowel sound.', 'Old should come after trunk.', 'Nothing. It is right.'], right: 0,
@@ -122,7 +122,7 @@ GRU({
     P('Which one is right?', '', ['Nosson held an old lamp.', 'Nosson held a old lamp.', 'Nosson held an lamp old.'], 0, 'Old starts with a vowel sound: <b>an old lamp</b>.'),
     B('Yehuda opened a heavy trunk.', CB, 'Heavy does not start with a vowel sound: <b>a heavy trunk</b>.', ['an'], { show: sp('Yehuda opened a trunk. The trunk was heavy.') }),
     B('Tzvi Hirsch and Avrumi read the clue.', CB, 'Join the subjects.', ['reads'], { show: sp('Tzvi Hirsch read the clue. Avrumi read the clue.') }),
-    W('Who is right?', 'Combine: <b>The key was tiny. The key opened the trunk.</b>', ['Yehuda', 'The key was tiny, the key opened the trunk.<br>A comma joins them.'], ['Binyamin', 'The tiny key opened the trunk.<br>Move tiny in. Say key once.'], 1, 'Every fact, said once: <b>The tiny key opened the trunk.</b>', { c: ['Avrumi', 'The key opened the trunk.<br>Shorter is better.'] })
+    W('Who is right?', 'Combine: <b>The key was tiny. The key opened the trunk.</b>', ['Tzvi Hirsch', 'The key was tiny, the key opened the trunk.<br>A comma joins them.'], ['Binyamin', 'The tiny key opened the trunk.<br>Move tiny in. Say key once.'], 1, 'Every fact, said once: <b>The tiny key opened the trunk.</b>', { c: ['Avrumi', 'The key opened the trunk.<br>Shorter is better.'] })
   ],
   done: { say: 'I can combine short sentences!', pic: '/pics/core-c45-b4-cover.webp', alt: 'The Map in Zeidy\'s Attic',
     made: 'The Crew\'s newsletter story', home: 'Say two short sentences about your room. Make them one.' }

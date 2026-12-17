@@ -63,7 +63,7 @@ GRU({
       end: 'Both sides whole? Use a comma. One side not whole? No comma.' }
   ],
   we: [
-    W('Who is right?', '<b>Binyamin lifted the box and carried it upstairs.</b> Does it need a comma?', ['Avrumi', 'Yes<br>It has the word and.'], ['Tzvi Hirsch', 'No<br>One subject, two verbs.'], 1, 'Cover <b>and</b>: <b>carried it upstairs</b> is not whole. One subject, two verbs: <b>no comma</b>.', { c: ['Yehuda', 'Yes<br>It is a long sentence.'], hint: 'Cover and. Is each side whole?', pay: 'Tzvi Hirsch got it!' }),
+    W('Who is right?', '<b>Nosson lifted the box and carried it upstairs.</b> Does it need a comma?', ['Binyamin', 'Yes<br>It has the word and.'], ['Tzvi Hirsch', 'No<br>One subject, two verbs.'], 1, 'Cover <b>and</b>: <b>carried it upstairs</b> is not whole. One subject, two verbs: <b>no comma</b>.', { c: ['Yehuda', 'Yes<br>It is a long sentence.'], hint: 'Cover and. Is each side whole?', pay: 'Tzvi Hirsch got it!' }),
     P(CQ, '<b>The attic was dark and the stairs were steep.</b>', CQO, 0, '<b>The attic was dark</b> and <b>the stairs were steep</b>: both whole. Comma before <b>and</b>.', { hint: 'Cover and. Is each side whole?' }),
     P(PR, '', ['Nosson held the light, and taped the key.', 'Nosson held the light and taped the key.', 'Nosson, held the light and taped the key.'], 1, 'One subject, two verbs: <b>no comma</b>.', { hint: 'Who taped the key?' }),
     B('The tape was old, but it still held.', PUT, 'Both sides are whole: <b>old, but</b>.', [','], { show: sp('The tape was old but it still held.'), hint: 'The comma goes right before but.' })
@@ -122,7 +122,7 @@ GRU({
     T('The light went out and the attic was dark. Avrumi found the switch and the bulb came on.', ['out', 'switch'], 'Tap each word a comma goes after.', 'Two compound sentences: <b>out, and</b> and <b>switch, and</b>.'),
     B('The map was old, but the ink was bright.', PUT, 'Both sides are whole: <b>old, but</b>.', [','], { show: sp('The map was old but the ink was bright.') }),
     B('Binyamin and Yehuda carried the box down.', ONLY, 'Two subjects, one verb: <b>no comma</b>.', [','], { show: sp('Binyamin and Yehuda carried the box down.') }),
-    W('Who is right?', '<b>Zeidy closed the trunk and the boys went home.</b> Does it need a comma?', ['Avrumi', 'Yes, after trunk<br>Both sides are whole sentences.'], ['Binyamin', 'No<br>And never gets a comma.'], 0, 'Cover <b>and</b>: <b>Zeidy closed the trunk</b> and <b>the boys went home</b> are both whole. <b>trunk, and</b>.', { c: ['Yehuda', 'Yes, after Zeidy<br>A name needs a comma.'] })
+    W('Who is right?', '<b>Zeidy closed the trunk and the boys went home.</b> Does it need a comma?', ['Avrumi', 'Yes, after trunk<br>Both sides are whole sentences.'], ['Binyamin', 'No<br>And never gets a comma.'], 0, 'Cover <b>and</b>: <b>Zeidy closed the trunk</b> and <b>the boys went home</b> are both whole. <b>trunk, and</b>.', { c: ['Tzvi Hirsch', 'Yes, after Zeidy<br>A name needs a comma.'] })
   ],
   done: { say: 'I can put the comma in its place!', pic: '/pics/core-c45-b4-ch6-tape.webp', alt: 'Taping the key back under the box in the attic',
     made: 'Zeidy\'s attic note, punctuated', home: 'Say a sentence with two whole parts. Where does the comma go?' }

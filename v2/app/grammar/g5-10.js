@@ -65,7 +65,7 @@ GRU({
       end: 'Pick the word that fits the meaning.' }
   ],
   we: [
-    W('Who is right?', 'Fix it: <b>Because the key fit. Nosson smiled.</b>', ['Binyamin', 'Because the key fit Nosson smiled.<br>Just take out the period.'], ['Yehuda', 'Because the key fit, Nosson smiled.<br>The part comes first, so add a comma.'], 1, 'The because part comes first, so it gets a comma: <b>Because the key fit, Nosson smiled.</b>', { c: ['Avrumi', 'Because the key fit. Nosson smiled.<br>It is already right.'], hint: 'Is the because part whole by itself?', pay: 'Yehuda got it!' }),
+    W('Who is right?', 'Fix it: <b>Because the key fit. Nosson smiled.</b>', ['Binyamin', 'Because the key fit Nosson smiled.<br>Just take out the period.'], ['Yehuda', 'Because the key fit, Nosson smiled.<br>The part comes first, so add a comma.'], 1, 'The because part comes first, so it gets a comma: <b>Because the key fit, Nosson smiled.</b>', { c: ['Tzvi Hirsch', 'Because the key fit. Nosson smiled.<br>It is already right.'], hint: 'Is the because part whole by itself?', pay: 'Yehuda got it!' }),
     P(JW, '<b>Yehuda wore gloves ___ the box was dusty.</b> (the reason)', ['because', 'before', 'after'], 0, 'The reason is <b>because</b>.', { hint: 'Which word tells why?' }),
     P(CQ, '<b>When the lamp went out we waited.</b>', CQO, 0, 'The when part comes first: <b>When the lamp went out, we waited.</b>', { hint: 'Where is the when part?' }),
     B('Zeidy wrapped the map because it was torn.', CB, '<b>Zeidy wrapped the map because it was torn.</b> Because tells why.', ['and'], { show: sp('Zeidy wrapped the map. It was torn.'), hint: 'Start with the whole sentence.' })
@@ -102,7 +102,7 @@ GRU({
       B('When Yehuda lifted the box, he found the key.', 'Start with When. Build it.', 'Part first, then a comma.', ['and'], { from: 'Yehuda lifted the box. He found the key.', to: 'When Yehuda lifted the box, he found the key.' }),
       B('If the key fits, we open the trunk.', 'Start with If. Build it.', 'Only maybe: <b>if</b>. Part first, then a comma.', ['because'], { from: 'The key fits. We open the trunk.', to: 'If the key fits, we open the trunk.' }),
       B('Zeidy taped the key back because he wanted another hunt.', CB, 'Because tells why he taped it back.', ['if'], { from: 'Zeidy taped the key back. He wanted another hunt.', to: 'Zeidy taped the key back because he wanted another hunt.' }),
-      W('Who is right?', 'Which one is a whole sentence?', ['Binyamin', 'Because Zeidy wanted another hunt.<br>It has a subject and a verb.'], ['Tzvi Hirsch', 'Zeidy smiled because he wanted another hunt.<br>The part joins a whole sentence.'], 1, 'A because part alone is a fragment. <b>Zeidy smiled because he wanted another hunt.</b> is whole.', { c: ['Yehuda', 'Because Zeidy smiled.<br>It is short and clear.'] })
+      W('Who is right?', 'Which one is a whole sentence?', ['Binyamin', 'Because Zeidy wanted another hunt.<br>It has a subject and a verb.'], ['Tzvi Hirsch', 'Zeidy smiled because he wanted another hunt.<br>The part joins a whole sentence.'], 1, 'A because part alone is a fragment. <b>Zeidy smiled because he wanted another hunt.</b> is whole.', { c: ['Avrumi', 'Because Zeidy smiled.<br>It is short and clear.'] })
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>Because the archive was closed. We went home.</b>',
     opts: ['The because part cannot stand alone.', 'It needs the word and.', 'Nothing. It is right.'], right: 0,
@@ -124,7 +124,7 @@ GRU({
     P(CQ, '<b>We showed Zeidy the map when he came home.</b>', CQO, 1, 'The when part comes last: no comma.'),
     T('If it rains tomorrow we will read in the attic.', ['tomorrow'], 'Tap the word a comma goes after.', 'The if part ends at <b>tomorrow</b>.'),
     B('After the bell rang, the boys ran outside.', 'Start with After. Build it.', 'Part first, then a comma.', ['before'], { show: sp('The bell rang. Then the boys ran outside.') }),
-    W('Who is right?', 'Which one is right?', ['Yehuda', 'Because it was dark we lit the lamp.<br>No comma is needed.'], ['Avrumi', 'Because it was dark, we lit the lamp.<br>The part comes first, so a comma.'], 1, 'The because part comes first, so a comma: <b>Because it was dark, we lit the lamp.</b>', { c: ['Binyamin', 'Because it was dark. We lit the lamp.<br>Two sentences are clearer.'] })
+    W('Who is right?', 'Which one is right?', ['Yehuda', 'Because it was dark we lit the lamp.<br>No comma is needed.'], ['Avrumi', 'Because it was dark, we lit the lamp.<br>The part comes first, so a comma.'], 1, 'The because part comes first, so a comma: <b>Because it was dark, we lit the lamp.</b>', { c: ['Tzvi Hirsch', 'Because it was dark. We lit the lamp.<br>Two sentences are clearer.'] })
   ],
   done: { say: 'I can build complex sentences!', pic: '/pics/core-c45-b4-ch3-microfilm.webp', alt: 'Reading a 1904 newspaper on microfilm',
     made: 'The Crew\'s last clue', home: 'Tell one thing you did because of the weather.' }
