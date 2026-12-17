@@ -11,7 +11,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  await p.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
  await p.goto('http://localhost:'+srv.address().port+'/'); await KK.start(p,'parent'); await KK.named(p,'Moshe'); await KK.passGate(p);
  await p.waitForFunction(()=>window.__kriah&&window.__kriah.K);
- await p.evaluate(()=>{ const K=window.__kriah.K, d=Math.floor(Date.now()/864e5)-2;
+ await p.evaluate(()=>{ const K=window.__kriah.K, d=Math.floor(Date.now()/864e5)-2; const C=window.KriahCourse, S=K.S; let x=0; while(x<C.SEQ.length-1 && !C.knownAfter(x).has('chirik')) x++; S.course={at:0, v:2}; window.KriahSystem.placeApply(S, x+1, 1);   /* the one system: he is past the lessons that taught these (Chirik and every letter) */
    K.BANK.filter(i=>i.step==='let'||['kometz','pasach','segol','tzeirei','chirik'].includes(i.neks[0])&&i.step==='nek').forEach(i=>K.record(i.id,true,null,700,d,'today'));
    }); await KK.garden(p,'pegs');   // the way a boy comes: courtyard, garden, "Which picture?"
  const NEKS=['Kometz','Pasach','Segol','Tzeirei','Chirik','Cholam','Kubutz','Shuruk']; let nq=0, shot=false;

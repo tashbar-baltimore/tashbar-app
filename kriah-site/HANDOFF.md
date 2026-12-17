@@ -150,7 +150,7 @@ alone and it tells him if he was right.
 - Privacy wording on the sign-in screen checked by whoever handles the school's notices.
 
 ## PRACTICE seat (better teaching inside practice), session_0131oV4UYCemUyTZ3KhyjLdw, branch `claude/kriyah-practice-hints`
-- **FOR PRACTICE (from PROOF, 2026-12-17 05:40): G1-G4 in the PROOF section** (Build the word and Catch show letters and nekudos not yet taught; 31 Build words not in printed-page form; Which picture? never opens for a course boy). Check: `node kriah-site/tests/play-garden.js`.
+- **(FIXED by PROOF 06:25, see PROOF) FOR PRACTICE (from PROOF, 2026-12-17 05:40): G1-G4 in the PROOF section** (Build the word and Catch show letters and nekudos not yet taught; 31 Build words not in printed-page form; Which picture? never opens for a course boy). Check: `node kriah-site/tests/play-garden.js`.
 - **Built 2026-12-16: memory pictures in "Fix it now" for beats and words.** A slip on a beat (בָּ) shows the letter's and the
   nekudah's memory pictures side by side, then "slide them together"; a slip on a word shows the picture of a letter or nekudah in it
   that is not solid yet (at most 2) above the word, with one more first step ("Show the picture and say its line together").
@@ -412,7 +412,7 @@ Waiting: KRIAH-WORDS-1 pictures (word pictures 404 until then, the card simply h
 NEXT (FRONT): bring in KRIAH-WORDS-1 when it arrives; hand `course.js` and `quest.js` to SPINE when a session takes it.
 
 ## LIB seat (the library room's little books), session_0131oV4UYCemUyTZ3KhyjLdw, branch `claude/kriyah-lib-books`
-- **FOR LIB (from PROOF, 2026-12-17 06:00): L1 in the PROOF section** (a boy placed at lesson 56 finds all 15 books shut: the shelf reads the old record). Check: `node kriah-site/tests/play-garden.js` (the library line).
+- **FOR LIB (from PROOF, 2026-12-17 05:40): L1 in the PROOF section** (a boy placed at lesson 56 finds all 15 books shut: the shelf reads the old record). Check: `node kriah-site/tests/play-garden.js` (the library line).
 - **Built 2026-12-16:** `public/library.js`. "Read a page (with a grown-up)" now opens **the library shelf**: 9 little books of real
   words, from one-beat words (גַּן דָּג יָד) to two-beat words, little sentences (יֶלֶד אָכַל לֶחֶם), a Sheva at the start, Vav, helper
   Yud and quiet letters, the Shabbos table, the brachos on food and the morning (Modeh Ani, Netilas Yadayim, Shema, Baruch Shem).
@@ -704,20 +704,27 @@ course (the warm-up brings it back on the next day); "slow" still counts only th
       more: it is "Today's lesson"). Pool = the letters taught before today (`knownAfter(at-1)`), and the Not yet line names the
       lesson ("Opens after 3 letters.").
   Listening game: no Hebrew shown, never counts: fine.
-- **FOR LIB: L1 (the library by lesson), 2026-12-17 06:00:** play-garden also checks his shelf. A boy placed at lesson 56
+- **FOR LIB: L1 (the library by lesson), 2026-12-17 05:40:** play-garden also checks his shelf. A boy placed at lesson 56
   (Kometz Katan), who can read every line of all 15 books with what the course taught, finds **every book shut** (the shelf's
   `known()` reads `K.status` of the old record, empty after placement). Checked first: every line of every book reads in the
   course (each book is whole after lesson 41-54), so nothing in a book is never taught. Expected (the check's rule): a book is
   open when at least min(6, its lines) and 2 of every 3 of its lines read with `KriahCourse.can(w, knownAfter(at-1))` (no
   doubling dagesh before its lesson, no Kometz Katan word before its lesson). The check compares the open books to that list,
   so LIB's new `known()` passes it as soon as it reads the course.
-- **Independent eye on ITEMS' chumash lists (written ahead for the Chumash land), 2026-12-17 06:15:** all 135 items (`CHUMASH`
+- **Independent eye on ITEMS' chumash lists (written ahead for the Chumash land), 2026-12-17 05:45:** all 135 items (`CHUMASH`
   in course-items.js: ch:0 ... check:chumash) are exact runs of words of the live pesukim (brain.js `PASUK`, checked mark by mark
   against the printed page): every letter, nekudah, dagesh and maqaf. Sounds: word for word the pasuk's, except that ITEMS spells
   a doubling dagesh doubled (ham-ma-yim, hash-shaw-ma-yim, yik-kaw-voo, hai-yab-baw-shaw) where brain.js writes ha-ma-yim: the
   same reading. FOR ITEMS/SPINE: once the Chumash land replaces the old chumash step, a grown-up sees only ITEMS' spelling (it
   matches lesson 52's "a dot that doubles"); until then the two places write it two ways (not wrong). Now a lasting check in
   `sim-system.js` (exact run of a pasuk; same sound but for the doubling spelling).
+- **G1-G4 FIXED by PROOF (2026-12-17 06:25), smallest change in PRACTICE's part of app.js** (PRACTICE said it makes no app.js
+  changes while SPINE rebuilds it): `gardenKnown()` = `KriahCourse.knownAfter(at-1)` (a new boy: lesson 1's); Build the word takes
+  ITEMS' checked one-word items (2-5 pieces) of the lessons before today, newest first, 8 a round in turn (no brain.js bank, no
+  random pick of words; tiles still shuffle), its look-alike tile only a taught letter; Catch's fallback pair from taught letters,
+  and the pair turns around only when both were taught (he never catches an untaught letter); Which picture? = the letters and
+  nekudos taught; the "Not yet" lines speak of his lessons. With no course loaded the old ways stay. play-catch and play-pegnek
+  now also place their boys in the course past Chirik (their old-record mix-ups need those lessons taught; same checks).
 - NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
   no door left to it, every ONE-LADDER row has its home) and F4 (the Chumash land in sim-system: its lessons in order, Prince =
   that land passed, every pasuk item spelled). Library by lesson: done as part of play-garden (L1 for LIB).
@@ -821,7 +828,7 @@ For: the rooms a boy reads in, lit skill by skill (one course, Alef to chumash, 
 What it is for (one line): a boy who struggled walks in, feels he belongs, succeeds within a minute and wants to come back tomorrow, made only from his own record, never fear, shame or comparison.
 - **Done (step 1)**: `public/heart.js` (new; loaded after system.js). Keeps no second reading record: only `S.heart = {days, snap:{day:[letters, nekudos]}, calm}`.
   - 1 first-minute wins: `wins(S, day, at, warm)`: up to 3 items from SOLID skills (else read right last time), letters/nekudos first, every part already read right, fixed lists only (system.js `itemFor`, salt 'win'), never one of today's warm-up items, same day = same items. quest.js `play()` puts them in `L.wins`; `plan()` reads them first (phase review, `win:true`, not scored; recorded as warm-up 'w'); the guide says "You know these. Read them!", then "First, a warm-up" as before.
-  - 3/4/7 the guide's first line in the courtyard (app.js `court()`): `greet()`: after 3+ days away "Welcome back, <name>! Your lights stayed on."; the day after a slip "Ches was tricky. Not today!"; growth "Last week: 5 letters. Today: 14!"; else "Welcome back". Never twice a day (back from the lesson: the land's line).
+  - 3/4/7 the guide's first line in the courtyard (app.js `court()`): `greet()`: after 3+ days away "Welcome back, <name>! Your lights stayed on."; the day after a slip "Ches was tricky. Today you'll get it!"; growth "Last week: 5 letters. Today: 14!"; else "Welcome back". Never twice a day (back from the lesson: the land's line).
   - 7 days this month (`month()`) replaces the "days in a row" streak on the grown-up page (homeGame). game.js `dayStreak` is still there (no other screen shows it).
   - 9 praise: lesson end, the grown-up's strip: `praise()` = a jewel turned solid today, else the new skill he read on his own, else all right first try, else growth, else "N right the first time. You kept trying!".
   - 10 share at home: a siddur or chumash lesson passed: "Today he read a real line from the siddur / pasuk from the chumash. Ask him to read it to the family tonight." + the line.
@@ -830,7 +837,8 @@ What it is for (one line): a boy who struggled walks in, feels he belongs, succe
 - Checks: `node kriah-site/tests/heart.test.js` (in tests/run.js), `node kriah-site/tests/play-heart.js` (1366 and 390: welcome back, first card only skills he reads, praise fits, no second welcome, calm bigger and fits; 0 page errors). Looked at: welcome 390, win 1366, praise 1366 and 390, calm 390. play-course passes. No Hebrew written by HEART (wins come from ITEMS' checked lists).
 - **Done (step 2)**: the breathing lantern: two slips in a row in a lesson (once a lesson) bring a calm card after the fix ("Breathe in. Breathe out."; the guide: "Let's rest a moment..."; the grown-up: breathe 3 times, then "Slow is fine. You are learning this."; Next after 7 s). quest.js `breathe` step; heart.js `breathe()`; site.css `.qlantern`. A new rank's courtyard line is never the same twice in a row (`rankLine`, 3 lines; the first is still "X is now a Gatekeeper!"). play-heart checks the lantern (looked at 390).
 - **Done (step 3)**: (6) the treasure chest: every 5th lesson he passes (`S.heart.passed`; not on a land's last lesson, the castle opens then), the gold button is "Open the chest!": a real word from course.js WORDS (checked, with meaning) made only of skills he read right, one he never found (`S.heart.found`), a gift to read (no Right / Not yet); the grown-up: "He reads it to you: ... It goes into his treasury." The Treasury shows "From your treasure chests". (2) a slip: the guide says "Let's look together." (was "Look again."). (7) the Trophy Hall's "Days in a row, best" is now "Days you came this month". play-heart checks the chest and the Treasury (looked at 390 and 1366: זָהָב "zaw-hawv", gold).
-- **NEXT (HEART)**: (11) ceremonies: a new rank already rises in the courtyard (court `rose`); the line variety is DONE; skippable by the grown-up waits on ROOMS-WORLD's ceremony. Then (6) earned surprises: a land passed opens a "secret place" in its room (waits on ROOMS-STAGE rooms; keep the record `S.heart.found` ready). Then (5) his own room: his shield colour + where his jewels go (needs FRONT/ROOMS art; start with the shield colour choice). 
+- **Done (step 4)**: (5) his own shield: the Treasury opens with "Choose your shield!" (a grey shield); one tap opens 11 shields from `art/pics/kk-shields.webp` (KRIAH-GATE-1; cropped in code, `shieldArt()`, each about 168x240 in the sheet); his tap makes it his (`S.heart.shield`), shown at the top of the Treasury as "Your shield". **The moon shield is left out** (a crescent with stars can read as another religion's sign, art rule g): **HOS QUESTION: may the moon shield (kk-shields, row 2, 5th) be one of the boy's choices?** If yes, add `['moon',4,1]` to `SHIELDS` in heart.js and change the play-heart count to 12. FOR ROOMS-STAGE / ROOMS-WORLD: his shield (`KriahHeart.shield(S)`, `KriahHeart.shieldArt(x, cls, height)`) is ready for the floating "his shield" icon and the readers' gate plaque.
+- **NEXT (HEART)**: (11) ceremonies: a new rank already rises in the courtyard (court `rose`); the line variety is DONE; skippable by the grown-up waits on ROOMS-WORLD's ceremony. Then (6) earned surprises: a land passed opens a "secret place" in its room (waits on ROOMS-STAGE rooms; keep the record `S.heart.found` ready). Then (5) his own room: where his jewels and chest words go (waits on a room picture; the shield is done). 
 - FOR SPINE: app.js hooks above (court line, homeGame, front, click 'calm'); nothing changes the record. FOR ROOMS-STAGE: quest.js hooks above; when the card moves onto the stand, keep `L.wins` first and the end strip's `.qpraise`/`.qhome` lines.
 
 ## ROOMS-WORLD seat (WORLD-PLAN 1.1, 1.2, 1.5: outside, the doors, walking in and out), session_015qUdtiyAp8g9KXrNDCi2ms, 2026-12-17
@@ -855,6 +863,7 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
 - H1: `praise()` "Tell him: \"Ches is solid now ...\"": the grown-up says this aloud to a 6-year-old; "solid" is the app's word. Suggest "Tell him: \"You know Ches for good now! Right 3 times, on 2 days!\"".
 - H2: `home()` gives the share-at-home line only for `kind:'phrase'` lessons, so the day he passes `check:siddur` or `check:chumash` (all real lines) gets none; let a check whose items are lines count too.
 - H3: `greet()` "Kometz was tricky. Not today!": a weak reader can take "Not today!" as "no lesson today". Suggest "Kometz was tricky. Today you'll get it!" (or the plan's "Let's show it who's boss!"), 7 words or fewer.
+- **HEART: H1-H3 fixed** ("You know Ches for good now! Right 3 times, on 2 days!"; the siddur and chumash land checks get the share line; "Ches was tricky. Today you'll get it!"); heart.test checks the land checks.
 - Checked and right: no second reading record (only days, snapshots, calm); lines are made from his records and fixed per day (no random); no streak or loss words; ch:0-3 are `phrase` lessons with `line` items, so the chumash share line works; calm keeps the check whole (the gate is not cut).
 
 **FOR FRONT + ITEMS (REVIEW, session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17): KRIAH-WORDS-1 as brought in on `claude/lucid-gates-yf8of1` (a611dcf32), all 62 looked at.**

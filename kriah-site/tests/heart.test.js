@@ -27,7 +27,7 @@ function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d
   ok(H.greet({},D0,'Dovi')===null, 'the first visit ever: the land\'s own line');
   const g=H.greet(S,D0+6,'Dovi'); ok(/^Welcome back, Dovi! Your lights stayed on\.$/.test(g), 'after missed days: welcome back, his lights stayed on ('+g+')');
   H.visit(S,D0+6); Y.recordItem(S,'חָ',false,{day:D0+6}); const t=H.greet(S,D0+7,'Dovi');
-  ok(t==='Ches was tricky. Not today!', 'the day after a slip: the guide remembers it ('+t+')');
+  ok(t==='Ches was tricky. Today you\'ll get it!', 'the day after a slip: the guide remembers it ('+t+')');
   const S3=boy(4,1); H.visit(S3,D0); for(let i=4;i<14;i++){ const L=C.lesson(i,S3,D0+8); (L.check||[]).forEach(it=>Y.recordItem(S3,it.show,true,{day:D0+8,kind:it.kind,answer:it.answer})); } H.visit(S3,D0+8);
   const gr=H.growth(S3,D0+9), l3=H.greet(S3,D0+9,'');
   ok(gr.up && gr.now>gr.before, `growth against himself only: ${gr.before} a week ago, ${gr.now} now`);
@@ -45,7 +45,8 @@ function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d
   const p2=H.praise({},d,C.lesson(3,{},d),{score:2,total:6}); ok(/kept trying/.test(p2), 'a hard day: still one true thing to praise ('+p2+')');
   const ph=C.SEQ.findIndex(s=>s.phrase!=null), hm=H.home(C.lesson(ph,S,d)); ok(hm && /siddur/.test(hm.line) && /\s/.test(hm.show), 'a siddur day: one line to share at home');
   const ch=C.SEQ.findIndex(s=>/^ch:/.test(String(s.id))), hc=H.home(C.lesson(ch,S,d)); ok(hc && /chumash/.test(hc.line), 'a chumash day: the pasuk to share at home');
-  ok(H.home(C.lesson(5,S,d))===null, 'a letter day: no share line'); }
+  ok(H.home(C.lesson(5,S,d))===null, 'a letter day: no share line');
+  for(const id of ['check:siddur','check:chumash']){ const i=C.SEQ.findIndex(x=>x.id===id), h=i>=0&&H.home(C.lesson(i,S,d)); ok(i<0 || (h && (id==='check:chumash' ? /chumash/ : /siddur/).test(h.line)), id+': the land check of real lines also gets the share line'); } }
 
 // 8. calm
 { const S={}; ok(!H.calm(S), 'calm is off until the grown-up turns it on'); H.setCalm(S,true); ok(H.calm(S), 'one tap turns it on'); H.setCalm(S,false); ok(!H.calm(S), 'and off'); }
@@ -65,9 +66,9 @@ function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d
   const S3=boy(20,3); for(let k=1;k<5;k++) H.pass(S3,d,false); ok(JSON.stringify(H.pass(S3,d,false))===JSON.stringify(got[4]), 'the same record gives the same word (nothing random)'); }
 
 // words a boy sees: short, warm, never harsh
-{ const lines=['Welcome back, Dovi! Your lights stayed on.','Ches was tricky. Not today!','Last week: 4 letters. Today: 9!','You know these. Read them!'];
+{ const lines=['Welcome back, Dovi! Your lights stayed on.','Ches was tricky. Today you\'ll get it!','Last week: 4 letters. Today: 9!','You know these. Read them!'];
   ok(lines.every(l=>l.split(/\s+/).length<=7), 'the guide\'s lines are short (7 words or fewer)');
   const src=require('fs').readFileSync(require('path').join(__dirname,'../public/heart.js'),'utf8');
-  ok(!/in a row|lose|lost|wrong|fail|other boys|behind/i.test(src.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/.*$/gm,'')), 'no streak, loss, failure or comparison words in what heart.js says'); }
+  ok(!/\b(in a row|lose|lost|wrong|fail\w*|other boys|behind)\b/i.test(src.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/.*$/gm,'')), 'no streak, loss, failure or comparison words in what heart.js says'); }
 
 console.log(bad?`heart: ${bad} FAILED`:'heart: all passed'); process.exit(bad?1:0);
