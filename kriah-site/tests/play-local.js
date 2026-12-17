@@ -125,7 +125,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     { let fixed = false, back = false, missId = null;
       for (let n=0; n<60 && !(fixed && back); n++) {
         if (await p.$('#mbgo')) { await p.click('#mbgo'); continue; } if (await p.$('#tdone')) { await p.click('#tdone'); continue; }
-        if (await p.$('#fixdone')) { fixed = (await p.$$('.fixsteps li')).length === 3; if (fixed) await snap('5c-fix'); await p.click('#fixdone'); continue; }
+        if (await p.$('#fixdone')) { { const nst = (await p.$$('.fixsteps li')).length; fixed = nst === 3 || nst === 4; } /* 3 steps, plus the picture or the rule first (PRACTICE) */ if (fixed) await snap('5c-fix'); await p.click('#fixdone'); continue; }
         if (!await p.$('[data-a=RIGHT]')) break;
         const why = (await p.textContent('.hud .top span')).trim(); if (missId && /^Again/.test(why)) back = true;
         if (!missId && await p.$('[data-a=STUCK]')) { missId = 1; await p.click('[data-a=STUCK]'); } else await p.click('[data-a=RIGHT]'); }
