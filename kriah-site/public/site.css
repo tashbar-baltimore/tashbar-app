@@ -702,6 +702,7 @@ body.inkk{overflow:hidden}
 .kkfront.inroom .qcard{transform:translateY(60px) scale(.96);transition:transform .8s cubic-bezier(.2,1.1,.35,1),opacity .5s;box-shadow:0 18px 40px #0009,0 0 0 6px #fff2,inset 0 0 0 3px #fff9}
 .kkfront.inroom .qcard.in{transform:none;animation:none}
 .kkfront.inroom .qcard.out{transform:translateY(50px);opacity:0;transition:transform .45s ease-in,opacity .4s}
+.kkfront.inroom.secretpeek .qstage,.kkfront.inroom.secretpeek .qgo{opacity:0;pointer-events:none;transition:opacity .6s}   /* a phone: the room glides to the secret place (room.js look) */
 .kkfront.inroom .qcard.end.peek{transform:translateY(70px) scale(.94);opacity:0;pointer-events:none}   /* the end card steps aside while his new lights flare (a phone, or a light behind it: quest.js end) */
 .kkfront.inroom .qcard.check{box-shadow:0 18px 40px #0009,0 0 0 8px #ffd34d55,0 0 40px #ffd34d66}
 .kkfront .qlip{display:none}

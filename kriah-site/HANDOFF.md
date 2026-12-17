@@ -1109,6 +1109,11 @@ TAKEN OVER 2026-12-17 17:42 UTC by session_01NmKrTkgs9m7smg2gJqerBL (quiet since
   each lantern; the wide one measured GLORY's warmer wall and chose small lanterns. Re-run on the Fortress originals: 7.5, the same spots.
 - FIXED: rooms.json fortress `phone`: 12 spots in 3 rows of 4 on the upper wall a phone sees (above the card); all 12 visible at 390.
 - FIXED (quest.js `behind()`): at 1366 the card hides the 6 inner lanterns; the end card now steps aside while a new light flares behind it (it did only on a phone).
+- LOOKED at the Fortress secret place (HEART-1) in the painted room: at 1366 the nook shows left of the stand, right. A phone saw only a sliver
+  of it while the guide says "Look! A secret door, just for you!". Now (room.js `look()`, rooms.json fortress `secret`: 30.5, the nook's middle in %
+  of the picture): on a tall screen the room glides to the secret place for 4.5 s while the guide says it (the card and Start fade), then back.
+  Looked at 390: the nook, cushions and telescope fill the screen. FOR ROOMS-ART: each new room's -secret needs its `secret` x in rooms.json (by eye).
+  FOR PROOF: no test reaches a finished land's room with its secret picture (a repair lesson in a finished land); worth one in play-room.
 - play-room: new check, a boy with every lesson done sees the last room (chumash) in GLORY, every light on (fails without 9b6bc25's landDone fix). Passes at both sizes.
 NEXT (exact):
 1. Each new room as it arrives (ROOMS-ART runs room-intake): open it at both sizes; check `size` against its GLORY side by side; give it a `phone` list (the Fortress one is the model: 3 rows of 4 above the card, in the 37-63 % band a 390 phone sees); play-room. When KRIAH-ROOMS-1 arrives and ROOMS-ART has run room-intake: open each room (scratch look.js I=<first lesson of the land>), set

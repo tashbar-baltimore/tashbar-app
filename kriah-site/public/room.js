@@ -253,5 +253,10 @@ async function paint(key, lit, ART, secret){   // secret: a land he finished (HE
     light(i){ const l = L[i]; if(!l || l.on) return false; l.on = true; l.d.classList.add('on', 'flare'); setTimeout(glorious, 1400); return true; },
     at(i){ const l = L[i]; if(!l) return null; const r = l.d.getBoundingClientRect(); return [r.left + r.width/2, r.top + r.height/2]; },
     lights: () => L.map(l => l.on),
+    // a phone sees only the picture's middle: to show the secret place (rooms.json `secret`: its middle, % of the picture's width) the room glides to it, then back
+    look(ms){ const x = J.secret; if(!sec || x == null || innerWidth >= innerHeight) return false; const W = innerWidth, cx = box.ox + x/100*PW*box.s;
+      if(cx > W*.3 && cx < W*.7) return false; const d = Math.max(box.ox + PW*box.s - W > 0 ? -(box.ox + PW*box.s - W) : 0, Math.min(-box.ox, W/2 - cx));
+      const els = [...layer.querySelectorAll('.kkrp')].concat(lip ? [...lip.querySelectorAll('.kkrp')] : []);   /* the pictures move inside their frames (a frame clips) */ els.forEach(e => { e.style.transition = 'transform 1.4s ease-in-out'; e.style.transform = `translateX(${Math.round(d)}px)`; });
+      setTimeout(() => els.forEach(e => { e.style.transform = ''; }), ms || 4500); return true; },
     unpaint(){ removeEventListener('resize', place); } };
 }
