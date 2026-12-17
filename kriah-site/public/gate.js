@@ -176,6 +176,14 @@ function buddy(front, pose, where){
 }
 /* act the moment the finger touches (things float and turn, so a finished click is not reliable); Enter and Space still work */
 const tap = (el, fn) => { el.onpointerdown = e => { if(e.button>0) return; e.preventDefault(); if(run) run.ripple(e.clientX, e.clientY); fn(e); }; el.onclick = e => { if(e.detail===0) fn(e); }; };
+/* a place to go (a door, a garden game): with a mouse he points first (hoverSay), so one click goes. On a touch screen the first tap
+   says its name and makes it glow; the same place tapped again goes there (WORLD-PLAN 8.2: a boy who cannot read hears where he is going
+   before he is in; before, the same touch also walked, and the walk's line cut the name off). Keyboard and grown-ups' buttons: one tap. */
+let armed = '';
+const go = (b, key, fn) => tap(b, e => { if(e && e.pointerType==='touch' && armed!==key){ armed = key;
+    host.querySelectorAll('.kkarm').forEach(x => x.classList.remove('kkarm')); host.querySelectorAll(`[data-door="${key}"],[data-g="${key}"]`).forEach(x => x.classList.add('kkarm'));
+    snd('hover'); hoverSay(b); return; }
+  armed = ''; fn(e); });
 const center = el => { const r=el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; };
 
 /* The gate. o: {name, fresh, onOpen(reader)}
@@ -255,7 +263,7 @@ async function court3(o, K){
     after(back ? 1900 : 500, () => { if(W3!==W || !host) return; if(W.welcome) W.welcome(); G.pose(3); Y.hop(); snd('jewel');
       for(let k=0;k<3;k++) after(k*300, () => run.burst(innerWidth*(.3+.4*Math.random()), innerHeight*(.2+.25*Math.random()), 40, ['#ffd34d','#fff6c8','#ffffff'], 380, 1.3, 90));
       after(2600, () => { if(W3===W) G.pose(1); }); }); }
-  host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; tap(b, () => { const d=b.dataset.door; if(host.dataset.going) return;
+  armed = ''; host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; (/^(boys|grownups)$/.test(b.dataset.door) ? (f => tap(b, f)) : (f => go(b, b.dataset.door, f)))(() => { const d=b.dataset.door; if(host.dataset.going) return;
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
     host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=layer.querySelector(`.kkdoor[data-door="${d}"]`);
     if(door){ const [x,y]=center(door); run.burst(x,y,60,['#ffd34d','#fff6c8','#fff'],380,1.2); door.classList.add('chosen'); }
@@ -285,7 +293,7 @@ async function courtyard(o){
   else if(o.won) after(600, () => { if(!host || run!==R) return; G.pose(3); Y.hop(); snd('jewel');   // a lesson done: the General cheers, as in 3D (WORLD-PLAN 1.5)
     for(let k=0;k<3;k++) after(k*300, () => R.burst(innerWidth*(.3+.4*Math.random()), innerHeight*(.2+.25*Math.random()), 40, ['#ffd34d','#fff6c8','#ffffff'], 380, 1.3, 90));
     after(2600, () => { if(run===R) G.pose(1); }); });
-  host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; tap(b, () => { const d=b.dataset.door; if(host.dataset.going) return;
+  armed = ''; host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; (/^(boys|grownups)$/.test(b.dataset.door) ? (f => tap(b, f)) : (f => go(b, b.dataset.door, f)))(() => { const d=b.dataset.door; if(host.dataset.going) return;
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
     host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=sc.querySelector(`.kkdoor[data-door="${d}"]`), [l,t,w,h]=DOORS[d];
     if(door){ const [x,y]=center(door); R.burst(x,y,60,['#ffd34d','#fff6c8','#fff'],380,1.2); door.classList.add('chosen'); }
@@ -304,9 +312,9 @@ async function garden(o){
     R.cam.z=1.25; R.cam.x=-5; R.fly({z:1,x:0}, 2600, ease.out); snd('enter');
     guide(front, 2, 'Warm up your eyes and ears! These games are just for you.'); }
   buddy(front, 'jump', 'garden');
-  front.insertAdjacentHTML('beforeend', `<nav class="kkdock always" aria-label="Games">${[['catch','Catch the letter'],['build','Build the word'],['pegs','Which picture?'],['listen','Listening game'],['race','One-minute race'],['court','Back to the courtyard']].map(([g,t],i)=>
+  front.insertAdjacentHTML('beforeend', `<nav class="kkdock always" aria-label="Games">${[['catch','Catch the letter'],['build','Build the word'],['pegs','Which picture?'],['trace','Trace it'],['listen','Listening game'],['race','One-minute race'],['court','Back to the courtyard']].map(([g,t],i)=>
     `<button class="kkplaque ${g==='court'?'quiet':''}" style="--i:${i}" data-g="${g}"><span>${t}</span></button>`).join('')}</nav>`);
-  front.querySelectorAll('[data-g]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; tap(b, () => { if(host.dataset.going) return; host.dataset.going='1'; snd('choose');
+  armed = ''; front.querySelectorAll('[data-g]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; go(b, b.dataset.g, () => { if(host.dataset.going) return; host.dataset.going='1'; snd('choose');
     const v=document.createElement('i'); v.className='kkveil white'; host.appendChild(v); after(380, () => { close(); o.onGo(b.dataset.g); }); }); });
 }
 

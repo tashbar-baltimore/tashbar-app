@@ -18,7 +18,10 @@ const HEBEN=/\b(Kriyah|Shabbos|Pesach|Purim|Chanukah|Torah|Siddur|Chumash|sefer|
   const w=SAY.machineOk('Welcome to the Kriyah Kingdom! Every child here is royalty.'); ok(w && !/Kriyah/.test(w), 'the welcome is spoken without the Hebrew word ('+w+')'); 
   // a boy whose name is also a Hebrew word on the list (Moshe): his lines are still spoken, without his name, and the ceremony says "You are"
   SAY.name('Moshe'); const wd=SAY.machineOk('Well done, Moshe! A new jewel for your crown.'), rk=SAY.machineOk('Make way! Moshe is a Knight!'); SAY.name('');
-  ok(wd==='Well done! A new jewel for your crown.' && rk==='Make way! You are a Knight!', `a boy named Moshe still hears his lines (${wd} / ${rk})`); }
+  ok(wd==='Well done! A new jewel for your crown.' && rk==='Make way! You are a Knight!', `a boy named Moshe still hears his lines (${wd} / ${rk})`);
+  // a name typed in Hebrew letters (משה): \b never saw it, so every line with his name was silent (REVIEW 2026-12-17)
+  SAY.name('משה'); const hw=SAY.machineOk('Welcome back, משה! Tap the gold sign.'), hp=SAY.machineOk("משה's palace"); SAY.name('');
+  ok(hw==='Welcome back! Tap the gold sign.' && hp==='Your palace', `a name typed in Hebrew is left out, the line still spoken (${hw} / ${hp})`); }
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.mp3':'audio/mpeg','.json':'application/json'};
 const srv=http.createServer((q,r)=>{ const u=q.url.split('?')[0];
   const f=u.startsWith('/sfx/')?path.join(art,'sounds',path.basename(u)):u.startsWith('/art/')?path.join(art,'pics',path.basename(u)):u.startsWith('/lib/')?path.join(__dirname,'../../web/vendor/three',path.basename(u)):path.join(root,u==='/'?'index.html':u);
@@ -58,6 +61,36 @@ const NAMES=/\b(Alef|Beis|Veis|Gimmel|Daled|Hei|Vov|Zayin|Ches|Tes|Yud|Kaf|Chaf|
     await p.evaluate(async()=>{ const K=__kriah.K; KriahHeart.setShield(K.S,'lion'); const bs=await __kriah.Store.boys(); await __kriah.Store.putSummary(bs[0].id, __kriah.summaryOf()); await __kriah.Store.putState(bs[0].id, K.S); });
     await p.goto(url); await p.waitForSelector('[data-boy]',{timeout:20000});
     ok(!!await p.$('[data-boy] .kkshield'), `${W}: his own shield is on his button at "Who is reading today?"`);
+    // on a touch screen the first tap on a door says its name and makes it glow; the same tap again goes (WORLD-PLAN 8.2)
+    const touch=sel=>p.evaluate(s=>{ const e=[...document.querySelectorAll(s)].find(x=>x.offsetParent) || document.querySelector(s); const r=e.getBoundingClientRect();
+      e.dispatchEvent(new PointerEvent('pointerdown',{pointerType:'touch',bubbles:true,cancelable:true,button:0,clientX:r.x+r.width/2,clientY:r.y+r.height/2})); }, sel);
+    await p.click('[data-boy]',{force:true}); await KK.passGate(p); await p.waitForTimeout(2500); await p.evaluate(()=>{ __machine.length=0; });
+    const gsel=W>1000?'.kkdoor[data-door=garden]':'.kkdock [data-door=garden]';
+    await touch(gsel); await p.waitForTimeout(700);
+    const t1=await p.evaluate(s=>({arm:!!document.querySelector(s+'.kkarm'), going:!!document.querySelector('[data-going]'), said:__machine.slice()}), gsel);
+    ok(t1.arm && !t1.going && t1.said.includes('Garden'), `${W}: touch: the first tap on the Garden door says "Garden" and makes it glow; he stays (${JSON.stringify(t1)})`);
+    await touch(gsel); ok(await p.waitForSelector('[data-g]',{timeout:8000}).then(()=>true,()=>false), `${W}: touch: the same door tapped again takes him into the Garden`);
+    await touch('[data-g=catch]'); await p.waitForTimeout(500); ok(!!await p.$('[data-g=catch].kkarm') && !await p.$('.crownbox'), `${W}: touch: a garden game's first tap says its name and glows`);
+    await touch('[data-g=catch]'); ok(await p.waitForSelector('.crownbox',{timeout:8000}).then(()=>true,()=>false), `${W}: touch: the second tap starts the game`);
+    // walking into the Treasury, My palace and the Library: the General says where he is (VOICE-LINES room-*)
+    for(const [d,want] of [['treasury','Your treasure!'],['map','Your palace!'],['library','Your library!']]){
+      await p.goto(url); await p.waitForSelector('[data-boy], .kkdoor',{timeout:20000}); if(await p.$('[data-boy]')) await p.click('[data-boy]',{force:true}); await KK.passGate(p); await p.waitForTimeout(2500);
+      await p.evaluate(()=>{ __given.length=0; __machine.length=0; }); await p.click(W>1000?`.kkdoor[data-door=${d}]`:`.kkdock [data-door=${d}]`,{force:true});
+      const got=await p.waitForFunction(w=>__given.some(t=>t.startsWith(w)) && __machine.some(t=>t.startsWith(w)), want, {timeout:10000}).then(()=>true,()=>false);
+      ok(got, `${W}: walking into ${d} the General says "${want} ..." aloud`);
+      if(d==='treasury'){ await p.waitForTimeout(400); const vis=await p.$eval('#kkear',e=>!e.hidden && e.getBoundingClientRect().width>40).catch(()=>false); await p.evaluate(()=>{ __given.length=0; });
+        if(vis) await p.click('#kkear'); const again=await p.waitForFunction(w=>__given.some(t=>t.startsWith(w)), want, {timeout:3000}).then(()=>true,()=>false);
+        ok(vis && again, `${W}: a screen with no General has the ear, and a tap says the line again`); } }
+    // the one-minute race, his first time: the hand shows him first and the clock waits; the end is spoken (WORLD-PLAN 8.4, 8.5)
+    if(W>1000){ await p.evaluate(()=>{ const K=__kriah.K, d=Math.floor(Date.now()/864e5)-1; K.BANK.filter(i=>i.step!=='ear').slice(0,12).forEach(i=>{ K.record(i.id,true,null,900,d-2); K.record(i.id,true,null,900,d); }); K.S.races=[];
+        __given.length=0; const g=document.createElement('button'); g.dataset.go='race'; document.getElementById('app').appendChild(g); g.click(); });
+      const shown=await p.waitForSelector('.kkhand.on',{timeout:4000}).then(()=>true,()=>false), t0=await p.$eval('.timer',e=>e.textContent).catch(()=>'');
+      await p.waitForTimeout(1500); const t1=await p.$eval('.timer',e=>e.textContent).catch(()=>'');
+      ok(shown && t0==='60' && t1==='60', `${W}: the race opens with the hand showing what to do, and the clock waits (${t0}/${t1})`);
+      await p.waitForFunction(()=>!document.querySelector('.kkhand'),null,{timeout:15000}).catch(()=>{}); await p.waitForTimeout(2500);
+      ok(+(await p.$eval('.timer',e=>e.textContent).catch(()=>'60'))<60, `${W}: then the clock runs`);
+      const said=await p.waitForFunction(()=>__given.some(t=>/Well done|A new best/.test(t)),null,{timeout:75000}).then(()=>true,()=>false);
+      ok(said, `${W}: the race's end is spoken`); }
     await p.close(); }
   ok(!errs.length, 'no page errors'+(errs.length?' ('+errs.slice(0,3).join(' | ')+')':''));
   await b.close(); srv.close(); process.exit(bad?1:0); })();
