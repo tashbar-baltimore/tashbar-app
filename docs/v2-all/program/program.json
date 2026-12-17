@@ -1843,13 +1843,19 @@
       "skill": "Negative numbers on a thermometer",
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g4-math/neg5.html",
+      "game": "(game to find)",
+      "status": "built: Level 4 batch C (2L), testing; review next (MATH-L4-C)"
      },
      {
       "skill": "The coordinate grid",
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g4-math/grid5.html",
+      "game": "(game to find)",
+      "status": "built: Level 4 batch C (2L), testing; review next (MATH-L4-C)"
      }
     ],
     "5": [

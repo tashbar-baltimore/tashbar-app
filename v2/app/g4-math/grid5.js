@@ -16,7 +16,7 @@
     avi: '/pics/core-f-cast-avi.webp', shmuli: '/pics/core-f-cast-shmuli.webp', eli: '/pics/core-f-cast-eli.webp', dovid: '/pics/core-f-cast-dovid.webp' };
   var Q = '<span style="color:#e0452b">?</span>';
   var mix = function (a) { return a.slice().sort(function () { return Math.random() - .5; }); };
-  var pr = function (p) { return '(' + p[0] + ', ' + p[1] + ')'; };
+  var pr = function (p) { return '(' + p[0] + ',\u00a0' + p[1] + ')'; };
   /* a point with across != up, both 1-9 */
   var pt = function () { for (;;) { var x = R(1, 9), y = R(1, 9); if (x !== y) return [x, y]; } };
   var same = function (p, q) { return p[0] === q[0] && p[1] === q[1]; };
@@ -37,7 +37,7 @@
     which: function () { var p = pt(), sw = [p[1], p[0]], third; do { third = pt(); } while (same(third, p) || same(third, sw)); var L = mix(['A', 'B', 'C']), P = [p, sw, third];
       var lab = P.map(function (q, i) { return [q[0], q[1], L[i]]; });
       return { kind: 'pick', keep: true, say: 'Which point is at ' + pr(p) + '?', show: grid(lab), opts: ['A', 'B', 'C'], right: ['A', 'B', 'C'].indexOf(L[0]), n: L[0], short: 'which ' + pr(p),
-        why: 'Across ' + p[0] + ', up ' + p[1] + ': point <b>' + L[0] + '</b>. Point ' + L[1] + ' is ' + pr(sw) + ': up first.' }; },
+        why: 'Across ' + p[0] + ', up ' + p[1] + ': point <b>' + L[0] + '</b>. Point ' + L[1] + ' is ' + pr(sw) + ': the numbers swapped.' }; },
     /* put a dot at a point */
     plot: function (p) { p = p || pt();
       return { kind: 'plot', at: p, say: 'Put a dot at ' + pr(p) + '.', short: 'plot ' + pr(p), why: 'Across ' + p[0] + ' first, then up ' + p[1] + '.' }; },
@@ -48,7 +48,7 @@
     /* the 4th corner of a rectangle */
     corner: function () { var x1 = R(1, 4), x2 = R(6, 9), y1 = R(1, 4), y2 = R(6, 9), C = mix([[x1, y1], [x2, y1], [x2, y2], [x1, y2]]), m = C[3];
       return { kind: 'plot', at: m, pts: C.slice(0, 3).map(function (q, i) { return [q[0], q[1], 'ABC'[i]]; }), say: 'Plot the 4th corner of the rectangle.', short: 'corner ' + pr(m),
-        why: 'It shares its across number with one corner and its up number with another: <b>' + pr(m) + '</b>.' }; },
+        why: 'Its across matches one corner. Its up matches another. <b>' + pr(m) + '</b>.' }; },
     /* a walk: start, then right and up */
     walk: function () { var s = [R(0, 4), R(0, 4)], r = R(1, 5), u = R(1, 5), e = [s[0] + r, s[1] + u]; if (e[0] === e[1]) { e[1]++; u++; }
       return { kind: 'plot', at: e, pts: [[s[0], s[1], 'S']], say: 'From S, go ' + r + ' right and ' + u + ' up.', short: 'walk to ' + pr(e),
@@ -67,7 +67,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The treasure hunt', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'The first clue is at A. Where is it?', show: grid([[2, 6, 'A']]), opts: ['(2, 6)', '(6, 2)', '(2, 5)'], right: 0, n: '(2, 6)', short: 'name (2, 6)',
+    PV.ask(sc, { kind: 'pick', say: 'Clue 1: across 2, then up 6. Which pair?', show: grid([[2, 6, 'A']]), opts: ['(2, 6)', '(6, 2)', '(2, 5)'], right: 0, n: '(2, 6)', short: 'name (2, 6)',
       why: 'Across 2, then up 6: <b>(2, 6)</b>. Across always comes first.', pay: 'Clue 1!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
@@ -91,8 +91,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Across first. Then up.', true]; PV.ask(sc, I.name(), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Which number is across?', true];
     PV.ask(sc, { kind: 'who', say: 'How do you get to (2, 7)?', show: grid([[2, 7, 'A']]),
-      opts: [{ name: 'Shmuli', say: 'Up 2, then across 7.', pic: PIC.shmuli }, { name: 'Avi', say: 'Across 2, then up 7.', pic: PIC.avi }, { name: 'Eli', say: 'Across 7, then up 2.', pic: PIC.eli }], right: 1,
-      why: 'The first number goes across: <b>across 2, then up 7</b>. Shmuli and Eli both swapped the numbers.', pay: 'Avi went across first!' }, 'learn', PV.go); } });
+      opts: [{ name: 'Shmuli', say: 'Up 2, then across 7.', pic: PIC.shmuli }, { name: 'Avi', say: 'Across 2, then up 7.', pic: PIC.avi }, { name: 'Eli', say: 'Across 3, then up 7.', pic: PIC.eli }], right: 1,
+      why: 'The first number goes across: <b>across 2, then up 7</b>. Shmuli swapped the numbers. Eli went one too far.', pay: 'Avi went across first!' }, 'learn', PV.go); } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count across on the bottom first.', true]; PV.ask(sc, I.plot(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which number is the same?', true]; PV.ask(sc, I.far(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
@@ -109,7 +109,7 @@
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: String(it.short) }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid put (3, 5) here. What went wrong?', show: G4.oopsShow(PIC.dovid, 'Dovid', 'Is this (3, 5)?') + grid([[5, 3, 'D']]),
+    PV.ask(sc, { kind: 'pick', say: 'Dovid put (3, 5) here. What went wrong?', show: G4.oopsShow(PIC.dovid, 'Dovid', 'Is this (3,\u00a05)?') + grid([[5, 3, 'D']]),
       opts: ['He went up 3 first. Go across 3, then up 5.', 'He is right: the numbers are 3 and 5.', 'He should go across 5, then up 5.'], right: 0, n: 'went up first',
       why: 'His dot is across 5, up 3: (5, 3). Across comes first.', pay: 'Across first!' }, 'learn', function () {
       PV.ask(sc, { kind: 'plot', at: [3, 5], say: 'Fix it. Put a dot at (3, 5).', short: 'plot (3, 5)', why: 'Across 3, then up 5.' }, 'learn', PV.go);

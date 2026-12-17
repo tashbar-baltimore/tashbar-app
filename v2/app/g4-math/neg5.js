@@ -46,11 +46,11 @@
       return { kind: 'sign', a: a, b: b, la: dg(a), lb: dg(b), n: g, say: 'Compare. Tap <, = or >.', short: dg(a) + ' ? ' + dg(b),
         why: 'Up the thermometer is warmer. ' + dg(Math.max(a, b)) + ' is higher. So <b>' + dg(a) + ' ' + (g === '>' ? '&gt;' : '&lt;') + ' ' + dg(b) + '</b>.' }; },
     /* the coldest of three */
-    cold: function () { var t = mix([-R(9, 15), -R(2, 7), R(1, 9)]), lo = Math.min.apply(null, t);
+    cold: function () { var t = mix([-R(6, 10), -R(1, 5), R(1, 9)]), lo = Math.min.apply(null, t);
       return { kind: 'pick', say: 'Which morning was the coldest?', show: line(t), opts: t.map(dg), right: t.indexOf(lo), n: dg(lo), short: 'coldest of ' + t.map(sg).join(', '),
         why: 'Coldest is lowest, furthest left: <b>' + dg(lo) + '</b>.' }; },
     /* how many degrees apart: across 0 most of the time */
-    apart: function () { var a = -R(2, 9), b = R(0, 2) ? R(2, 9) : -R(1, -a - 1); var n = b - a;
+    apart: function () { var a = -R(2, 9), b = R(1, 9), n = b - a;   /* always across 0: the way teach3 shows (MISTAKES 41) */
       return { kind: 'pad', n: n, max: 2, say: 'How many degrees warmer?', show: '<div class="tstory">From ' + dg(a) + ' to ' + dg(b) + '.</div>' + line([a, b]), short: dg(a) + ' to ' + dg(b),
         why: b > 0 ? 'Up to 0 is ' + (-a) + '. Then up to ' + b + ' is ' + b + '. ' + (-a) + ' + ' + b + ' = <b>' + n + '</b>.' : 'Count up from ' + dg(a) + ' to ' + dg(b) + ': <b>' + n + '</b>.' }; },
     /* after a drop or a rise */
@@ -64,7 +64,7 @@
     { name: 'Level 2: compare', n: 6, gen: function (k) { return [function () { return I.cmp('both'); }, I.cold, function () { return I.cmp(); }, I.read, function () { return I.cmp('both'); }, I.apart][k](); } },
     { name: 'Level 3: how far, and changes', n: 6, gen: function (k) { return [I.apart, function () { return I.move('drop'); }, I.apart, function () { return I.move('rise'); }, function () { return I.cmp('both'); }, function () { return I.move(); }][k](); } }
   ];
-  var checkSet = function () { return [I.read(), I.cmp('both'), I.cold(), I.apart(), I.move('drop'), I.move('rise')]; };
+  var checkSet = function () { return [I.cmp('both'), I.read(), I.cold(), I.apart(), I.move('drop'), I.move('rise')]; };
   var S = [], bx = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The winter chart', run: function (sc) {
     PV.show(sc, STAGE.say('Monday was cold. <em>Below zero</em> cold!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -105,9 +105,9 @@
   var ORD = [
     ['Monday', function () { var it = I.read(); it.say = 'Monday. Read the thermometer.'; return it; }],
     ['Tuesday', function () { var it = I.move('drop'); return it; }],
-    ['Wednesday', function () { var it = I.cmp('both'); it.say = 'Tuesday or Wednesday? Tap <, = or >.'; return it; }],
+    ['Wednesday', function () { var it = I.cmp('both'); it.say = 'Two mornings. Tap <, = or >.'; return it; }],
     ['Thursday', function () { var it = I.apart(); return it; }],
-    ['Friday', function () { var it = I.cold(); it.say = 'Which day was the coldest?'; return it; }]
+    ['Friday', function () { var it = I.cold(); it.say = 'Three mornings. Which was the coldest?'; return it; }]
   ], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'The winter chart', run: function bigRun(sc) {
     var o = ORD[oi], it = o[1](), hd = G4.bigHead(PIC.scene, PIC.alt, 'Five cold mornings. Fill the chart.'); window.__big = { ask: true }; STAGE.item(); it.pay = o[0] + ': on the chart!';
