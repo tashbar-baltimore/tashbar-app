@@ -68,7 +68,7 @@ const norm = s => String(s).toLowerCase().replace(/’/g,"'").replace(/\b(ah)\b/
 const same = (a,b) => norm(a)===norm(b);
 /* what may never be on a child's screen in a made-up item (letters), and sounds that are rude in English, Hebrew or Yiddish */
 const KAT = new Set(['כָּל','חָכְמָה','קָרְבָּן','אָזְנַיִם','חָפְשִׁי','חָדְשִׁי']);   // words with a Kometz Katan (taught in its lesson)
-const BADSK = /יה|^אל$|^אלה|^אלק|שד|ישו|צלב|כומר|מסגד|^מת$|מות|^דם$|^רע$|חרא|זונ|זין|^כוס$|תחת|פוץ|שמוק|קקי|חזיר|נבל|^גד$|^זב$|^נד|צרע|חטא|טמא|עונ|כרת|קבר|הרג|רצח|גנב|נאפ|זנה|פסל|^בעל$|עשתר|מניאק|^קומ$/;
+const BADSK = /יה|^מבי?ש$|^אל$|^אלה|^אלק|שד|ישו|צלב|כומר|מסגד|^מת$|מות|^דם$|^רע$|חרא|זונ|זין|^כוס$|תחת|פוץ|שמוק|קקי|חזיר|נבל|^גד$|^זב$|^נד|צרע|חטא|טמא|עונ|כרת|קבר|הרג|רצח|גנב|נאפ|זנה|פסל|^בעל$|עשתר|מניאק|^קומ$/;
 const RUDE = /^(pee|pi|pis|pish|piss|poo|poos|pooz|pood|poog|poot|poop|fag|feg|fug|fat|shag|sod|pig|hog|hag|gawt|got|tzeegan|tzigan|nig|nigg|gays|gayz|booz|booze|boog|kik|shmeg|pu|poots|pootz|putz|potz|pawtz|kak|kaw?k|kok|kaka|kaki|drek|shit|sheet|shis|shmuk|shmok|tuch|tooch|toosh|tush|koos|kus|kos|fak|fuk|fook|fawk|dik|deek|dick|bich|beech|bitch|kum|koom|coon|koon|gay|rayp|ded|dayd|kawkaw|hor|hore|shays|shais|shik|id-?yot|da-?fook|man-?yak|sex|seks|zib|zeen|zin|dam|dawm|damn|hel|as|aws|ass|azz|bum|but|butt|boob|tit|teet|gawd|god|nawtzee|natzee|nee?g|kayk|goy|geez|jeez|gees|yech|yuk|yak|ich|ick|kil|keel|dai|dye|gun|dum|stoo|fart|cha-?raw|zo-?naw|ta-?chas|tem-?bel|ma-?yak)$/;
 const HOLY = /yaw-?vay|yah-?ve|ye-?ho|a-?do-?nai|e-?lo-?h|e-?lo-?k|sha-?dai|ay-?l$|^ayl/;
 const skel = s => s.replace(/[^א-ת ]/g,'').replace(/[ךםןףץ]/g,c=>({'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'})[c]);

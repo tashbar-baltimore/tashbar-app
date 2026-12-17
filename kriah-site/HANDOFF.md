@@ -159,8 +159,9 @@ alone and it tells him if he was right.
   (quiet Sheva, Vav, helper Yud, ...) shows "The rule: ..." as the grown-up's first step. Check: play-fixpeg.js (third case).
 - **Catch takes turns through his top 3 mix-ups** (#1506, live), letters and nekudos, two rounds each
   (each look-alike once as the one to catch). Check: `node kriah-site/tests/play-catch.js`.
-- Also built: Catch uses nekudah pairs (#1498, live); Which picture? asks nekudos (#1500); GitHub plays every Kriyah screen (#1503, live).
-- **NEXT:** once #1500 is live, Which picture? starts with the letters and nekudos he mixes up; then the solo warm-ups that need no recordings. Hear-it-tap-it waits on the
+- **Which picture? asks nekudos and starts with his mix-ups** (#1500): the letters and nekudos he mixes up come first. Check: `node kriah-site/tests/play-pegnek.js`.
+- Also built: Catch uses nekudah pairs (#1498, live); GitHub plays every Kriyah screen (#1503, live); the rule first in Fix it now (#1505, live).
+- **NEXT:** the solo warm-ups that need no recordings. Hear-it-tap-it waits on the
   rebbe's recordings.
 
 ## Seat CHUMASH (session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
@@ -171,8 +172,14 @@ alone and it tells him if he was right.
 - Step 2 built (branch `claude/kriyah-chumash-pasuk`, on top of step 1): `pasuk` "Whole pesukim", Bereishis 1:1-5 as printed (בֹקֶר and
   תְהוֹם with no dot, pausal הַמָּיִם, לָיְלָה). The grown-up's line gives the pasuk's name and its sounds. Screens treat a pasuk like a
   siddur line (`LINEY` in app.js: line size, marked by mistakes, line steps in Fix it now).
-- NEXT: more of the first parsha (Bereishis 1:6-13 words and pesukim) as step 3; then the chumash steps join the top rank
-  (app.js RANKS: "reads the siddur and the chumash smoothly") and one chumash word joins the checkup's last reading section.
+- Step 2b (branch `claude/kriyah-chumash-rank`, on top of step 2): the top rank is now "reads the siddur and the chumash smoothly"
+  (Prince needs phrase, line, cword, pasuk); the checkup's last reading section has 2 chumash words and the first pasuk.
+- Step 3 (branch `claude/kriyah-chumash-day2`, on top of 2b): Bereishis 1:6-8, 8 more Chumash words and 3 more pesukim (pausal
+  הַמָּיִם in 1:6, שָׁמָיִם in 1:8; כֵן with no dot after וַיְהִי־).
+- Step 4 (branch `claude/kriyah-chumash-day3`, on top of step 3): Bereishis 1:9-10 and 1:13, 7 more words (33) and 3 more pesukim (11).
+  1:11-12 WAIT: in עֹשֶׂה פְּרִי (1:11) and עֹשֶׂה־פְּרִי (1:12), does the פ keep its dot after a word ending in ה? Check against a printed
+  chumash (or the rebbe) before adding them; never guess a dot.
+- NEXT: Bereishis 1:14-19 (the fourth day) only where every mark is certain; otherwise the next seat in order (PRACTICE).
 
 ## Checks
 ```
@@ -459,6 +466,11 @@ Found for SPINE / CHECK (course.js, not mine to change):
   with a nekudah (B:םָ ןָ ףָ ץָ ךַ םַ ןַ ףַ ץַ), a Vav with Cholam/Kubutz as a letter (B:וֹ, B:וֻ), and B:ווֹ, B:ווּ. Also
   `poolOf` line "a beat alone": `/^[גד]/` adds a dot even when the id already has one, and treats the Shuruk dot as no dot
   only by luck; use the first cluster (see `dg` in tools/draft-bank.js).
+- **REVIEW (session_0131oV4TaditbXGoJGTqMutM, 2026-12-17 05:30):** a fresh read of all 2,173 items (lessons + BANK): every real
+  word (229) and its meaning, every siddur part and line, every Sheva in the middle of a word and every Kometz Katan word, and
+  every made-up sound (1,146) for a hidden word. All right but one: n:tzeirei youdo `מֵבִשׁ` "may-vish" sounds like מֵבִישׁ
+  ("shames") -> `מֵלִב` "may-liv"; BADSK now refuses מבש/מביש. Small doubts left as they are: `גֹּג` sound "gog" (the
+  wicked king Gog) and `חָב` "chav" (an English insult) appear in made-up rows; change if CHECK agrees.
 NEXT (ITEMS): KRIAH-WORDS-1 pictures: when they arrive, their words are already `real` items with meanings (WPIC); add any
 new picture word to its lesson's lists by hand. Then help PROOF (letter-by-letter eye over SPINE's repair-lesson items).
 
@@ -567,3 +579,10 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
   spine, sim-system with SIM_SWEEP pass). **FOR REVIEW/CHECK (second eye):** read the 31 changed items (git log, "LESSONS").
 - NEXT: `kriah-site/tests/play-lessons.js` (walks every lesson at 390 and 1366, a picture of each kind of screen), then look
   at the pictures lesson by lesson and fill the table.
+## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
+- Findings, fixes and rebbe questions: `docs/kriah/CHECK.md`.
+- Done: round 1, every item in `brain.js` and every memory-picture line (4 made-up words replaced, the Vov+Cholam beat out,
+  6 grown-up rule texts made true, one phrase hint). Branch `claude/kriyah-check-brain`.
+- Build the word fixed in PR #1492 (one tile per beat piece; no impossible decoys).
+- Screens checked (CHECK.md round 2); Fix it now for one beat fixed in PR #1493.
+- NEXT: check each new piece other seats publish (FRONT's gate/world/course when it reaches main; LIB, CHUMASH, PRACTICE pull requests) the day it lands; meanwhile take the next open seat (LIB).

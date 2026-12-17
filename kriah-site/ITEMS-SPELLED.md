@@ -2101,7 +2101,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | עֵץ | aytz (a tree) | Ayin Tzeirei, Tzadik sofis | real word |
 | עִשֵׁם | ee-shaym | Ayin Chirik, Shin Tzeirei, Mem sofis | made-up |
 | שֶׁכֵז | she-chayz | Shin Segol, Chaf Tzeirei, Zayin | made-up |
-| מֵבִשׁ | may-vish | Mem Tzeirei, Veis Chirik, Shin | made-up |
+| מֵלִב | may-liv | Mem Tzeirei, Lamed Chirik, Veis | made-up |
 | בֵּ · בֶּ | bay | answer: Beis Tzeirei (Which one says "bay"?) | point to |
 | עֵ · צָ · סֵ | ay tzaw say | Ayin Tzeirei / Tzadik Kometz / Samech Tzeirei | row |
 
