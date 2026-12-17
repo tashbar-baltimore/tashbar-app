@@ -736,3 +736,7 @@ body.kkcalm .qcard{transition-duration:.9s}body.kkcalm .qbanner{animation-durati
 @keyframes kkfloat{50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.kkfront.inroom .kkicon{animation:none}}
 @media (max-width:760px){.kkfront.inroom .qlip{left:2vw;width:96vw}}
+/* FEEL E10: the room's name and the lesson's title, clear of the top icons, the land's name on one line */
+.kkfront.inroom .qbanner{top:104px;width:min(92vw,900px)}
+.kkfront.inroom .qbanner small{white-space:nowrap;font-size:13px;letter-spacing:.14em;margin-bottom:4px}
+@media (max-width:760px){.kkfront.inroom .qbanner{top:108px}.kkfront.inroom .qbanner small{font-size:11px;letter-spacing:.1em}.kkfront.inroom .qbanner b{font-size:26px;line-height:1.15}}
