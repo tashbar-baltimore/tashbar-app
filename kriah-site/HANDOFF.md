@@ -519,6 +519,12 @@ new picture word to its lesson's lists by hand. Then help PROOF (letter-by-lette
   words that spell גט ("get", a divorce document): BANK B:גִ גִּט -> גִּל "gil", n:ט wedo גָּטָ -> טָגָ "taw-gaw"; `^גט$` added to
   BADSK. **FOR LESSONS:** the hooks now say Tuf/Suf; the prompt lists "Tuf/Suf or Tov/Sov: one name" as a rebbe question (never
   decided by us). Keep it listed "For the rebbe" in the PR; item-check.js spell() still says "Tov" for תּ (the rebbe's answer sets both).
+- REVIEW (05:35 UTC, PROMPT 5.5 "every rule taught is true"): the 9 grown-up rule lines in course.js RULES (SPINE/LESSONS file,
+  smallest change, noted) tested on real words; four were broken by a real word and now name the exception: quiet (לָהּ "lawh",
+  a Hei with a dot), helper Yud (after Segol too: לְפָנֶיךָ, already in the Siddur lessons), quiet Sheva (not before the same
+  letter: הַלְלוּ "ha-l'loo"), end Pasach (only after ee/ay/o/oo; שְׁמַע is plain); dot rule: a dot in a Vav is a Shuruk. The
+  reader now says a Sheva before the same letter (הַלְלוּ; no item had one). spine.test, play-course pass; the longer lines
+  were NOT looked at as pictures yet (FOR LESSONS: look at the grown-up's rule line for sheva2 and quiet at 390 wide).
 - NEXT (ITEMS): BANK items for the chumash skills once SPINE names them; KRIAH-WORDS-1 picture words when FRONT brings them;
   meanwhile a letter-by-letter eye over SPINE's newest repair-lesson items (PROOF's ask).
 
