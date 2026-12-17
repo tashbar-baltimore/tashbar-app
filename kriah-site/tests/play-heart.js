@@ -13,7 +13,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  await p.goto('http://localhost:'+srv.address().port+'/');await KK.start(p,'parent');await KK.named(p,'Moshe');await KK.passGate(p);
  // he started at lesson 14 ten days ago, read it all right on 3 days, and last came 5 days ago
  await p.evaluate(()=>{ const S=window.__kriah.K.S, C=KriahCourse, Y=KriahSystem, t=Math.floor(Date.now()/864e5); S.course={at:0, v:2}; S.checkupDone=true; Y.placeApply(S,14,t-10);
-   for(const d of [t-10,t-8,t-5]){ for(let i=0;i<14;i++) (C.lesson(i,S,d).check||[]).forEach(it=>Y.recordItem(S,it.show,true,{day:d,kind:it.kind,answer:it.answer})); KriahHeart.visit(S,d); } });
+   for(const d of [t-10,t-8,t-5]){ for(let i=0;i<14;i++) (C.lesson(i,S,d).check||[]).forEach(it=>Y.recordItem(S,it.show,true,{day:d,kind:it.kind,answer:it.answer})); KriahHeart.visit(S,d); } S.heart.passed=4; });   // his 5th lesson today: the chest
  await KK.adult(p);
  ok(/this month/.test(await p.textContent('.gamebar')) && !/in a row/.test(await p.textContent('#app')), W+': the grown-up sees days this month, never days in a row');
  ok(!!await p.$('[data-go=calm]'), W+': "Slow and big" is one tap on the grown-up page');
@@ -29,6 +29,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  for(let k=0;k<300;k++){
   const st=await p.evaluate(()=>({orb:!!document.querySelector('.qorb:not(.on)'),ok:!!document.querySelector('.qadult:not([hidden]) .qok'),go:(document.querySelector('.qgo.in:not(.gone):not([disabled])')||{}).textContent||'',end:!!document.querySelector('.qcard.end')}));
   if(st.orb){ for(let i=0;i<3;i++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(60);} await p.waitForTimeout(700); continue; }
+  if(st.end && /chest/.test(st.go)){ ends=true; break; }
   if(st.end && /courtyard/.test(st.go)){ ends=true; break; }
   if(await p.$('.qcard.breathe.in:not(.out)') && !breathed){ breathed=true; await p.waitForTimeout(1500); await p.screenshot({path:out+'/heart-breathe-'+W+'.png'}); }
   const tw=await p.$('[data-tw]'); if(tw){ await p.click('[data-tw=""]',{force:true}); await p.waitForTimeout(900); continue; }
@@ -40,8 +41,18 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  const pr=await p.evaluate(()=>{ const e=document.querySelector('.qadult:not([hidden]) .qpraise'), r=e&&e.getBoundingClientRect(); return e?{t:e.textContent, fits:r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight}:null; });
  ok(pr && /^Tell him: ".+"$/.test(pr.t) && pr.fits, W+': the grown-up sees one exact thing to praise ('+(pr&&pr.t)+')');
  await p.screenshot({path:out+'/heart-praise-'+W+'.png'});
- await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000}); await p.waitForTimeout(2600);
+ ok(/Open the chest/.test(await p.textContent('.qgo')), W+': his 5th lesson passed: a treasure chest to open');
+ await p.click('.qgo',{force:true}); await p.waitForSelector('.qcard.chest.in',{timeout:8000}); await p.waitForTimeout(1900);
+ const cw=await p.evaluate(()=>{ const q=document.querySelector('.qcard.chest.in'), r=q.getBoundingClientRect(), w=q.querySelector('.qbig').textContent, S=window.__kriah.K.S;
+   return {w, fits:r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight, real:KriahCourse.WORDS.some(x=>x.show===w), mine:[...KriahCourse.skillsOf(w)].every(id=>['solid','once'].includes(KriahSystem.state(S,id))), kept:(S.heart.found||[]).some(f=>f.show===w)}; });
+ ok(cw.real && cw.mine && cw.kept && cw.fits, W+': inside, a real word he can read, kept in his treasury ('+cw.w+')');
+ await p.screenshot({path:out+'/heart-chest-'+W+'.png'});
+ await p.waitForSelector('.qgo.in:not(.gone)',{timeout:8000}); await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000}); await p.waitForTimeout(2600);
  ok(!/Welcome back/.test(await p.textContent('.kkguide')), W+': back from the lesson, no second welcome');
+ await door(p,'treasury'); await p.waitForSelector('.tiles.jewels',{timeout:15000});
+ ok((await p.textContent('#app')).includes(cw.w) && !!await p.$('.chestwords'), W+': the chest word is in his Treasury');
+ if(W<1000) await p.screenshot({path:out+'/heart-treasury-'+W+'.png'});
+ await p.click('[data-go=palace]'); await p.click('[data-go=court]'); await p.waitForSelector('.kkdoor',{timeout:15000}); await p.waitForTimeout(1500);
  // the grown-up turns on "Slow and big": the next lesson's letters are bigger
  const size=async()=>p.evaluate(()=>{ const q=document.querySelector('.qcard.in:not(.out) .qbig'); return q?parseFloat(getComputedStyle(q).fontSize):0; });
  await p.evaluate(()=>{ window.__kriah.K.S.withToday={day:Math.floor(Date.now()/864e5), who:'Abba'}; });

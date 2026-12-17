@@ -89,6 +89,18 @@ const CER = [(n,r)=>`${n} is now ${r}!`, (n,r)=>`Make way! ${n} is ${r}!`, (n,r)
 function rankLine(S, name, rank){ const h = H(S), a = /^[AEIOU]/.test(rank) ? 'an ' : 'a ', k = ((h.cer==null ? -1 : h.cer) + 1) % CER.length; h.cer = k;
   return CER[k](name || 'You', a + rank).replace(/^You is/, 'You are'); }
 
-const API = {breathe, rankLine, visit, month, growth, reads, wins, greet, praise, home, calm, setCalm, apply};
+/* 6. An earned surprise: every 5th lesson he passes (not a land's last lesson: the castle opens then), a treasure chest.
+   Inside: a real word he can read now (course.js WORDS: checked real words with their meaning), made only of what he has read
+   right; one he has not found before. It is a gift to read, not a test. Never random: the same record gives the same word.
+   pass(S, day, landDone) is called once when a lesson is passed; it returns the chest's word or null. */
+function pass(S, day, landDone){ const C = CO(), Y = SY(), h = H(S); h.passed = (h.passed||0) + 1; h.found = h.found || [];
+  if(landDone || h.passed % 5) return null;
+  const done = new Set(h.found.map(f => C.nfc(f.show))), good = id => ['solid','once'].includes(Y.state(S, id));
+  const w = C.WORDS.filter(x => x.real && x.mean && !done.has(C.nfc(x.show)) && [...C.skillsOf(x.show)].every(good))
+    .sort((a,b) => [...C.skillsOf(b.show)].length - [...C.skillsOf(a.show)].length)[0];   // the biggest word he can read
+  if(!w) return null; h.found.push({show: w.show, day}); if(h.found.length > 200) h.found.shift();
+  return {show: w.show, say: w.say, mean: w.mean}; }
+
+const API = {pass, breathe, rankLine, visit, month, growth, reads, wins, greet, praise, home, calm, setCalm, apply};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahHeart = API;
 })(typeof self !== 'undefined' ? self : this);
