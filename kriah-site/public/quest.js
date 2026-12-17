@@ -18,7 +18,7 @@ let Q = null;   // the quest that is running
 async function play(o){
   const Co = C(), i = o.ear ? 'ear:'+o.ear : Co.next ? Co.next(o.S) : Co.at(o.S), L = Co.lesson(i, o.S, o.day); if(!o.ear && Co.begin) Co.begin(o.S, L.id);   // THE ONE SYSTEM: a repair lesson first when one is due   // a listening game from the Warm-up Garden never moves him on the road if(!L) return o.onStop();
   const land = L.land, open = L.kind!=='check';
-  const W = await GK().land({pic: land.pic + (open ? '-open' : '-closed'), label: L.t, line: L.again ? 'Again today, so it gets strong. You can do it!' : L.hook});
+  const W = await GK().land({pic: land.pic + (open ? '-open' : '-closed'), label: L.t, line: L.again ? 'Again today. You can do it!' : L.hook});
   Q = {o, L, W, i, steps: plan(L), k: 0, right: 0, score: 0, total: 0, firstTry: {}};
   const F = W.front;
   F.insertAdjacentHTML('beforeend', `
@@ -67,7 +67,7 @@ function next(){
   stage.querySelectorAll('.qcard:not(.out)').forEach(old => { old.classList.add('out'); setTimeout(()=>old.remove(), 500); });   // every card still showing (a quick tap can leave two)
   setPhase(s.ph);
   const first = Q.steps.findIndex(x=>x.ph===s.ph) === Q.k-1;
-  if(first) say({review:'First, a warm-up. Read me these!', meet:null, ido:'Watch me first. Listen.', wedo:'Now together with me!', youdo:'Now you! Read it to your grown-up.', words:'Real words! Look what you can read now.', check:'Show me you have it!'}[s.ph] || Q.L.hook);
+  if(first) say({review:'First, a warm-up. Read me these!', meet:null, ido:'Watch me first. Listen.', wedo:'Now together with me!', youdo:'Now you read!', words:'Real words now!', check:'Show me you have it!'}[s.ph] || Q.L.hook);
   ({read, meet, model, together, stretch, end})[s.type](s, stage, ad, F); lift(F, null);
 }
 
