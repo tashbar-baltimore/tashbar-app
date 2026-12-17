@@ -1,0 +1,28 @@
+{
+ "id": "YARD-ART (The Builders' Yard 2.0 with the GAME-E5 paintings: GDIR graphics and story, RULES 17)",
+ "reviewer": "independent (never built in the yard): session_01AAtYykRynEqGXKBtwsjiqS, seat REV4",
+ "date": "2026-12-17",
+ "kind": "game step review",
+ "files": [
+  "v2/app/games/yard/game.js",
+  "v2/app/games/yard/world.js",
+  "v2/app/games/yard/index.html"
+ ],
+ "how": "Fresh v2 build, played as a boy at 1366x768 and 390x844 (scale 1): the title screen (6 s after load) and B1's first order. Checked each painting on screen against the picture rules and the HANDOFF stand-in list. node v2/tests/yard.js on the same commit (result below). Sound not heard (headless).",
+ "verdict": "Pass for the step (the paintings are in, keep the picture rules, and nothing a boy needs is covered); the game is not done: stand-ins left (RULES 17)",
+ "seen": [
+  "Title at 1366 and 390: the GAME-E5 title painting (wagons of stone, the crane wheel, scaffolds; no words in it) across the top; Reb Avraham painted beside his three lines; the mule on the cobbles at 1366; the painted far city on the left. Men and boys only, modest; no text in any picture.",
+  "B1 at 1366 and 390: Reb Avraham beside the platform, the two workers (one with a rope) by the gate pier, the family (a father in a black hat and his son) waiting beyond the gate stones. All face the boy; none is seen edge-on. The panel and the order card cover none of them at 390."
+ ],
+ "scores_for_this_step": {
+  "4 painted graphics": "3 (was 2): the people, mule, title and far city are paintings now. Still code: the boy at the wagon (a grey box with a head, right in front of every load), the wagons, crane and gate frame, the cone pines, and the faceted grey peaks, which read as pyramids behind Yerushalayim on the title screen.",
+  "1 story and goal": "3 (was 2): the family is now seen waiting at the gate on every load. The goal is still a 3-line card on the title, not shown (the 3-beat opening is the builder's next step, GSHARED)."
+ },
+ "changes": [
+  "1: The peaks first: on the title screen they are the biggest shapes behind the card and look like pyramids. Use a painted ridge (library or Pixabay) or drop them.",
+  "2: The boy at the wagon: he is in front of every load and is the last block man. An order for him alone (in the same look as the GAME-E5 family's son) goes in the next kit.",
+  "3: Title legend: the block in 'a block = 1' is a 6-pixel dot at 1366 and 390; show each piece big enough to know at a glance (the block can be drawn larger than to scale on the legend)."
+ ],
+ "wrong_answers": [],
+ "test": "node v2/tests/yard.js on commit 76e4fa199 (yard files): 21 ok, 0 FAIL (bank 2,630 items; K3 at 390 swap blocked; B1 24 loads at 1366, C2 and J1 at 390 with misses)."
+}

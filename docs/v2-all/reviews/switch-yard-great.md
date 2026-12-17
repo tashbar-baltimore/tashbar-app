@@ -1,5 +1,19 @@
 # The Switch Yard: great-game score (GDIR, RULES 16)
 
+# RE-SCORE 2026-12-17 14:40 UTC (REV3 for GDIR, SW-GDIR-4), version e1ba83b9: after story lines, chapter finales, camera kick, weather twists
+
+Played as a boy at 1366 and 390 (S2 fog, S4 rain, T1 a 3-track finale, J3 4 tracks), a miss in each. File: `docs/v2-gallery/reviews/switch-yard-gdir-4.json`.
+- **Better:** the single-car lines (3-4 tracks) are a real game: the word on a big sign rides the car to the switch, he pulls a lever, a miss bumps onto the wrong track with one short line ("Here left tells which hand."). Rain is clear. Finale lines have more cars and the Express. Music and rail sounds play.
+- **Still the same:** 40 of the 53 lines are "Tap every ..." list cards over the yard (on a phone the card hides the whole yard); a miss there ends in a 3-4 line paragraph. Fog reads only as a far haze.
+
+| 1 story | 2 suspense | 3 movement | 4 graphics | 5 feel | 6 mistakes | 7 new | 8 progress | 9 sound | 10 skill |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 3 | 3 | 3 | 3 | 3 | 4 | 4 | 4 | 3 |
+
+**The one change that lifts most now (skill 10, movement 3, mistakes 6 at once):** the cut lines play like the single-car lines: the 5 cars roll up one at a time and he pulls the lever for each; the list card goes, and a miss shows one short line.
+
+---
+
 # RE-SCORE 2026-12-17 04:55 UTC (GDIR), version 905c6224: after 3G's SW-GDIR-1 upgrade
 
 Played again from the title at 1366 and 390 (first line, Sentence or Fragment), 2 misses each.

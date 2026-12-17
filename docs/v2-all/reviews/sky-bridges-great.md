@@ -1,5 +1,25 @@
 # The Sky Bridges: great-game score (GDIR, RULES 16)
 
+# RE-SCORE 2026-12-17 14:55 UTC (GDIR, session_011PPoh4jKpjcEYdBV1QDTVD, built no game), version 1d83326b (GAMES-SKY-4 in, storm gate, finale camera)
+
+Played as a boy at 1366 and 390: title, Start, the story, a whole first road (C1 "Count on and back", 20 bridges, one short beam on purpose) to the market finale and the end card. Speech and sounds caught.
+- **Story (4):** the opening is now shown: 3 painted scenes (the storm broke the bridges; the villagers on the cliff calling; "Take the cart"), each with the voice, moving on by itself after 6.5 s. At the end, the market island with its house, lamps lit by his crystals and the rebbe and a villager waiting: "You reached the market! Your 8 crystals light the lamps."
+- **Suspense (4):** mid-road "The storm is close! Keep building!", thunder, the boss loop, then the market. No fuse in this first road.
+- **Mistakes (4):** the short beam gives way, the boy drops into the net and holds his head, the right length glows over the gap; nothing covers it; no WHY card.
+- **Sound (4):** recorded start jingle, wind, road loop, boss loop, thunder, stone, step, crystal, sparkle, soft miss, page, summit jingle.
+- **Graphics (3):** the story paintings are striking; in play the islands, trees and rocks are textured and the people are painted, but the house, windmill and lamps are still library 3D models (stand-ins, kit GAMES-SKY-5 ordered), the planks are flat boxes, and the finale sky has flat peach cut-out mountains. At 1366 the end card covers the market and its people.
+- **Feel and movement:** 4.2-4.8 s from a right beam to the next fact here (software graphics: measure on a Chromebook). Movement 4 (walkers, cart, camera to the net and to the market); frame rate not measured.
+
+| 1 story | 2 suspense | 3 movement | 4 graphics | 5 feel | 6 mistakes | 7 new | 8 progress | 9 sound | 10 skill |
+|---|---|---|---|---|---|---|---|---|---|
+| **4** | **4** | **4** | 3 | 3 | 4 | 4 | 4 | 4 | 4 |
+
+**Not done:** 2 scores below 4. The one change each, in this order:
+1. **Graphics (3):** place GAMES-SKY-5 when it comes (houses, lamps, crystal, eagle, peaks); now: put a painted backdrop behind the finale in place of the flat peach mountains (the title painting's sky, or `GKIT.payoff` with the market painting), and keep the end card low and short (or after 2 s) so the market and its people stay in view.
+2. **Feel (3):** the next fact while the walkers are still crossing (about 2 s between beams, not 4.5); a short freeze and camera kick when the last plank locks. A builder with a Chromebook notes the frame rate.
+
+---
+
 # RE-SCORE 2026-12-17 03:42 UTC (GDIR), version 92517f1b: after 2G2's rule-15 upgrade
 
 Played again at 1366 (A2 then Doubles) and 390 (M4), 9 bridges each, one short and one long beam on purpose.

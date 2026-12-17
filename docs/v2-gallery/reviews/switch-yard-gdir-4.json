@@ -1,0 +1,20 @@
+{
+ "batch": "SW-GDIR-4 (The Switch Yard: SW-GDIR-3 notes, weather twists; GDIR re-score of something new and feel)",
+ "reviewer": "independent (built none of the games): session_011PPoh5VgKPRztGd3BkrBgd, seat REV3",
+ "date": "2026-12-17",
+ "kind": "game step review and GDIR re-score",
+ "version": "e1ba83b9",
+ "how": "Built 2.0 and played as a boy with real taps, scale 1: S2 (fog line, tap every car) at 1366 and 390 with a miss, S4 (rain line) at 390 with a miss, T1 (a 3-track chapter finale) at 1366 with a miss, J3 (4 tracks) at 390 with a miss, the title at 1366. Checked every car shown against its key and put each wrong lever or wrong pile in (two-right test): 0 second right answers (S2: 'I know where the box is' has where but tells; S4: 'the rain' names; J3: 'Please come inside' adverb, 'left hand' describing, 'came late' adverb, 'late supper' describing; T1: 'cleans ... each day' present). No page errors. Music (game-music-play) and the lever, rails and coupling sounds play. node v2/tests/switch-yard.js: see the queue row.",
+ "result": "Pass for this step (both SW-GDIR-3 notes fixed in game.js; fog and rain come in on the 2nd and 4th line of a chapter, never on a finale). The game as a whole: Needs work (5 ingredients still under 4).",
+ "wrong_answers": 0,
+ "scores": {"story": 3, "suspense": 3, "movement": 3, "graphics": 3, "feel": 3, "mistakes": 3, "new": 4, "progress": 4, "sound": 4, "skill": 3},
+ "notes": [
+  "1 (skill 10, movement 3, mistakes 6: the one change that lifts most, the same as GDIR's 04:55 re-score): 40 of the 53 lines are two-track or word-pair lines, and every one of them is the white 'Tap every ...' list card over the yard; on a phone it covers the trains, Reb Yona and the switch entirely (390-S4: only the levers show under it). The levers stand there and are never used in these lines. Put the cut on the track: the 5 cars roll up one by one, he pulls the lever for each (as in T1 and J3, which play well), the list card goes.",
+  "2 (mistakes 6): in a cut a miss now does roll the wrong car onto the wrong track and tip it (seen at 390: 'the rain' tipped by the Telling train): good. But it then ends in the list card with a 3-4 line paragraph ('I know where the box is. It goes to Statement. It has the word where, but it tells something. It ends with a period: I know where the box is.'). The single-car lines already show one short line ('Here left tells which hand. It goes to Describing word.'): use that pattern, the rest behind How to do it.",
+  "3 (something new 7, the point of this step): rain is clear (streaks, grey light). Morning fog on S2 at 1366 reads only as a beige haze behind the station; a boy will not notice it as a twist. Bring the fog nearer (over the trains, the far end of the platforms going grey), so the near cars stay sharp.",
+  "4 (story 1): the opening is still the intro card with Reb Yona's line; the GSHARED 3-picture opening (PROMPT-V6 2.3) is the planned fix, take it when it lands.",
+  "5 (small, seen): the title and intro show 'Cars on the trains 0 of 12' and the line then counts to 15; at 390 the bar shows no count at all.",
+  "6 (open from SW-GDIR-3 note 3): HH2 How to do it step 2 still reads 'One, like Abba or Hop? has.' Say 'One person, like Abba: has.'"
+ ],
+ "top3_for_builder": ["Cuts on the track with the lever (note 1)", "One short line on a miss in a cut (note 2)", "Fog near enough to see (note 3)"]
+}
