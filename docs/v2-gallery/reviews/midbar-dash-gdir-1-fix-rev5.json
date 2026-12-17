@@ -1,0 +1,26 @@
+{
+ "batch": "DASH-GDIR-1-FIX (Midbar Dash: the two must-fix points of midbar-dash-gdir-1-2l0.json, RULES 17 and MISTAKES 10)",
+ "reviewer": "REV5 (session_011PPoh74ckDL4oHk2WTkzqE; built none of the games)",
+ "date": "2026-12-17",
+ "kind": "game",
+ "supersedes": ["midbar-dash-gdir-1-2l0.json"],
+ "how": "Rebuilt the game (v2/games-src/midbar-dash/build.js: game.js unchanged from the commit) and 2.0 (V2_OUT=<dir> node v2/build.js), served it, and played /games/midbar-dash/ at 1366x768 and 390x844 (scale 1): title, story card, the new-letter cards, Aleph-to-Hei gates with MD3.auto(true,'WRWRRR') so the second gate is a wrong door, then MD3.finale() for the Great Gate. Read main.js cheerImg/basicPics and play.js cheerSprite/setRunner. Searched every source and built file for emoji code points (U+1F000-1FAFF, 2300-23FF, 2600-27BF, 2B00-2BFF, FE0F) and \\u escapes, and for codeBoy/capsule. No page errors, no 404s.",
+ "verdict": "Needs work",
+ "wrong_answers": [],
+ "points": {
+  "(1) the runner": "Mostly met. In the run he is the Order 9 boy from behind on the 16-frame stride (both sizes); on a wrong door he is knocked back, sits up rubbing his head, then gets up (dash-act poses); the title shows Ari cheering (pose 10). No capsule boy in any source file or the built game.js. NOT met: (a) the four runner cards on the title (and every other place cheerImg is used: camp, the end card's freed friend, rescue lines) crop the OLD order-2 sheet (main.js 89, crop('dash-moves-' + id)), so on the title screen Ari in a green shirt and khaki pants stands right above a card of Ari in a white shirt and dark pants; (b) the friend cheering behind the Great Gate is the order-2 drawing too (white shirt; Order 9 Yehuda wears a blue shirt): basicPics (main.js 128) loads 'dash-act-' only for his own runner, so cheerSprite (play.js 42) falls back to dash-moves for every friend. The same boy drawn two ways on one screen breaks art rule f (cast looks the same everywhere).",
+  "(2) emojis": "Met. 0 emoji code points in v2/games-src/midbar-dash/src, engine and the built v2/app/games/midbar-dash files; door groups are words, buttons and pills are words ('Worlds', 'My Camp · 0/12', 'No stars yet', '0 light'), the sound button is a drawn speaker."
+ },
+ "rules": {
+  "12 no guessing": "Unchanged since DASH-GDIR-1 (3 doors on the name gates seen).",
+  "13 round a and g": "Pass: Andika on every card, pill and sign seen.",
+  "15 a miss is seen": "Pass at both sizes: sand cloud from the wrong door, he sprawls and sits up dazed, gold rings on the right door, one line 'That is ג.' and a quiet How to do it.",
+  "17 real pictures": "The runner and the props named in the first review are real pictures. Still stand-ins (the builder's own list, HANDOFF 5c): bridge lantern posts, cave mouth, the rolling boulder, the Great Gate pieces when no gate picture. The game is not done under rule 17 until those are pictures, but they were not this fix's points."
+ },
+ "changes": [
+  "(1) must: one drawing of each boy. cheerImg crops the Order 9 cheer (dash-act-<id>, move 10 = sheet 3, cell 2) instead of dash-moves; basicPics loads dash-act-<id> for all four boys (or at least the friends of the world he plays) so cheerSprite never falls back to the old sheet at the Great Gate. Look at the title, the Great Gate of W1-W3 and the end card at 1366 and 390.",
+  "(2) small, 390: during the door close-in the boy is cut off at the left edge (the builder's own open note); 'YOUR RUNNER' is clipped to 'YOUR RUNN' on Ari's card; the sound button covers the right end of 'Calm run'.",
+  "(3) then GDIR may re-score Graphics; the lantern posts, cave mouth and boulder stay on the stand-in list until their pictures are in."
+ ],
+ "note": "No wrong answers. Point (2) passes; point (1) passes in the run and fails only where the old cheering crops are still used: a small fix in main.js 89 and 128."
+}
