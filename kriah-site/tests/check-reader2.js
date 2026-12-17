@@ -114,6 +114,13 @@ const FIN = 'ךםןףץ', NOFIN = 'כמנפצ';
   for(const it of made){ if(mine(it.show, false) !== norm(it.say)){ fails++; console.log('FAIL brain.js made word', it.show, '"' + it.say + '"', 'second reader:', mine(it.show, false)); }
     if(!T.clean(it)){ fails++; console.log('FAIL brain.js made word not clean:', it.show, '"' + it.say + '"'); } }
   if(made.length < 100){ fails++; console.log('FAIL brain.js made words: only', made.length); } }
+/* course.js's own lists (meet screens, picture words, siddur and chumash lines): the same second reader */
+for(const name of ['WORDS','PHRASES','MORE','PESUKIM']){ const v = CO[name]; const arr = Array.isArray(v) ? v : Object.values(v || {}).flat(); let read = 0;
+  for(const x of arr){ const he = Array.isArray(x) ? x[0] : x && (x.he || x.show), say = Array.isArray(x) ? x[1] : x && x.say;
+    if(typeof he !== 'string' || typeof say !== 'string' || /^\(/.test(say)) continue; read++;
+    const kat = he.normalize('NFC').split(/\s+/).some(w => KAT.has(w));
+    if(mine(he, kat) !== norm(say)){ fails++; console.log('FAIL course.js', name, he, '"' + say + '"', 'second reader:', mine(he, kat)); } }
+  if(!read){ fails++; console.log('FAIL course.js', name, 'read nothing'); } }
 if(n < 1500){ fails++; console.log('FAIL only', n, 'items read (expected 1,500+)'); }
 console.log(fails ? 'FAIL' : 'ok  ', 'second reader: ' + n + ' items read, ' + picks + ' point-to cards; only what was taught in ' + CO.SEQ.length + ' lessons and the bank; the printed page');
 process.exit(fails ? 1 : 0);
