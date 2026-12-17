@@ -40,7 +40,7 @@ GRU({
   ],
   we: [
     P('Three boys share a lawn. Which is right?', '', ['the boys\' lawn', 'the boy\'s lawn', 'the boyses lawn'], 0, 'Three boys: boys ends in s. <b>the boys\' lawn</b>.', { hint: 'Boys ends in s. Add only the mark.' }),
-    W('How do you write it? Who\'s right?', sh('The toys belong to the children.'), ['Naftali', 'The children\'s toys. Children has no s at the end.'], ['Avi', 'The childrens\' toys. The mark goes last.'], 0, 'Children does not end in s, so add \'s: <b>the children\'s toys</b>. Avi added an s. Dovid left out the mark.', { c: ['Dovid', 'The childrens toys. No mark at all.'], hint: 'Does children end in s?', pay: 'Naftali is right!' }),
+    W('How do you write it? Who\'s right?', sh('The toys belong to the children.'), ['Chaim', 'The children\'s toys. Children has no s at the end.'], ['Avi', 'The childrens\' toys. The mark goes last.'], 0, 'Children does not end in s, so add \'s: <b>the children\'s toys</b>. Avi added an s. Dovid left out the mark.', { c: ['Dovid', 'The childrens toys. No mark at all.'], hint: 'Does children end in s?', pay: 'Chaim is right!' }),
     So('How do you show the owner?', BINS, [['one boy', 0], ['two boys', 1], ['three men', 2], ['one cat', 0], ['four cats', 1], ['two geese', 2]], 'One owner: boy\'s, cat\'s. Many, ends in s: boys\', cats\'. Many, no s: men\'s, geese\'s.', { hint: 'How many? Does the word end in s?' }),
     B('The boys\' chalk was blue.', 'Build it. Two boys own the chalk.', 'Two boys: <b>the boys\' chalk</b>.', ['boy\'s'], { show: sh('Two boys had chalk. It was blue.'), hint: 'Boys ends in s. Pick the word with the mark last.' })
   ],

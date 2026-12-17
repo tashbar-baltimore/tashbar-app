@@ -7,7 +7,7 @@
    is, are, was, were; sukkah, table, chair, happy, red), never rain, chain, wet, hope or hopes, which are also things or other actions;
    helping verbs (is hanging) wait for Lesson 44: no is + -ing anywhere.
    Two-right test: each pick sentence has one action verb or none; "Is there an action verb?" asks offer the being verb, a describing word
-   and "No action verb"; build decoys are things or describing words (soup, long, soft), never was/were/is, which would make a true sentence.
+   and "No action verb"; build decoys fit nowhere in the line (cups; was, were or is where they make no English, or only the line with no action, which the ask rules out), never a describing word or a thing that fits (GRAM-G3-F note: 'the long chain', 'the wet boys' were second right lines).
    Builds on: Level 3, Lesson 29 (verbs). Engine: gr-unit.js. Story: Rain on the Sukkah (g1-sukkah pages). Seat 3L2. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
@@ -63,26 +63,26 @@ GRU({
     T('Zeidy sang. The boys clapped.', ['sang', 'clapped'], TA, '<b>Sang</b> and <b>clapped</b>.')
   ],
   L3: [
-    B('Shmuli hung the chain.', BU, '<b>Hung</b> tells what Shmuli did.', ['long'], { show: sh('Shmuli ___ the chain. (He put it up.)') }),
-    B('Eli cut the paper.', BU, '<b>Cut</b> tells what Eli did.', ['green'], { show: sh('Eli ___ the paper. (He used scissors.)') }),
+    B('Shmuli hung the chain.', BU, '<b>Hung</b> tells what Shmuli did.', ['was', 'cups'], { show: sh('Shmuli ___ the chain. (He put it up.)') }),
+    B('Eli cut the paper.', BU, '<b>Cut</b> tells what Eli did.', ['was', 'cups'], { show: sh('Eli ___ the paper. (He used scissors.)') }),
     P(HAS, '', ['The rain was cold.', 'The boys ran outside.', 'The sukkah is pretty.'], 1, '<b>Ran</b> tells what the boys did.'),
     T('Abba thinks. Eli wishes for sun.', ['thinks', 'wishes'], TA, '<b>Thinks</b> and <b>wishes</b>: actions in their heads.'),
     P(HAS, '', ['Zeidy is happy.', 'The soup was hot.', 'Zeidy ate soup.'], 2, '<b>Ate</b> tells what Zeidy did.'),
-    B('The boys ate in the sukkah.', BU, '<b>Ate</b> tells what the boys did.', ['soup', 'red'], { show: sh('The boys ___ in the sukkah. (They had soup.)') })
+    B('The boys ate in the sukkah.', BU, '<b>Ate</b> tells what the boys did.', ['were', 'cups'], { show: sh('The boys ___ in the sukkah. (They had soup.)') })
   ],
   big: { label: 'The sukkah list', pic: '/pics/g1-sukkah-p2.webp', alt: 'Shmuli stands on a step stool and hangs the paper chain across the sukkah while Eli holds the other end',
     lines: ['<b>Eli wrote what everyone did on Sukkos.</b>', 'Make each line tell an action.'],
     steps: [
       T('Shmuli hung the chain. Eli held the end. The sukkah was pretty. Abba carried the box.', ['hung', 'held', 'carried'], 'Tap the 3 action verbs.', '<b>Hung, held, carried</b>. Was is a verb, but not an action.', { pay: 'All three!' }),
-      B('The boys ran in the rain.', 'Make it an action. What did they do?', '<b>Ran</b> tells what the boys did.', ['wet'], { from: 'The boys were in the rain.', to: 'The boys ran in the rain.' }),
-      B('Eli waved by the door.', 'Make it an action. What did he do?', '<b>Waved</b> tells what Eli did.', ['glad'], { from: 'Eli was by the door.', to: 'Eli waved by the door.' }),
-      B('Hop hid under the chair.', 'Make it an action. What did Hop do?', '<b>Hid</b> tells what Hop did.', ['soft'], { from: 'Hop was under the chair.', to: 'Hop hid under the chair.' }),
-      B('Abba ate at the table.', 'Make it an action. What did he do?', '<b>Ate</b> tells what Abba did.', ['hot'], { from: 'Abba was at the table.', to: 'Abba ate at the table.' })
+      B('The boys ran in the rain.', 'Make it an action. What did they do?', '<b>Ran</b> tells what the boys did.', ['were'], { from: 'The boys were in the rain.', to: 'The boys ran in the rain.' }),
+      B('Eli waved by the door.', 'Make it an action. What did he do?', '<b>Waved</b> tells what Eli did.', ['were'], { from: 'Eli was by the door.', to: 'Eli waved by the door.' }),
+      B('Hop hid under the chair.', 'Make it an action. What did Hop do?', '<b>Hid</b> tells what Hop did.', ['were'], { from: 'Hop was under the chair.', to: 'Hop hid under the chair.' }),
+      B('Abba ate at the table.', 'Make it an action. What did he do?', '<b>Ate</b> tells what Abba did.', ['were'], { from: 'Abba was at the table.', to: 'Abba ate at the table.' })
     ] },
   oops: { who: 'Naftali', say: 'Naftali tapped the action verb. What went wrong?', wrote: 'The boys <b>were</b> happy.',
     opts: ['Were is not an action.', 'He should tap boys.', 'He should tap happy.'], right: 0,
     why: 'Were tells what the boys are. Nobody does anything, so there is <b>no action verb</b>.', pay: 'Right!',
-    fix: B('The boys clapped.', 'Fix it. Give it an action verb.', '<b>Clapped</b> is an action.', ['happy'], { show: fixit('The boys were happy.') }) },
+    fix: B('The boys clapped.', 'Fix it. Give it an action verb.', '<b>Clapped</b> is an action.', ['is'], { show: fixit('The boys were happy.') }) },
   mixed: [
     P('Which word is the verb?', sh('The ship was red.'), ['ship', 'was', 'red'], 1, '<b>Was</b> tells what the ship was.'),
     P('Where does the mark go? (two boys)', sh('the boys bikes'), ['boy\'s', 'boys\'', 'no mark'], 1, 'Two boys: <b>boys\'</b>.'),
@@ -96,7 +96,7 @@ GRU({
     W('Which word is the action verb? Who\'s right?', sh('Abba wishes for sun.'), ['Naftali', 'Sun. The sun shines.'], ['Avi', 'There is none. You cannot see a wish.'], 2, '<b>Wishes</b> is an action in Abba\'s head.', { c: ['Dovid', 'Wishes. Wishing is an action too.'] }),
     P(HAS, '', ['The soup is hot.', 'Zeidy stirred the soup.', 'The soup was good.'], 1, '<b>Stirred</b> tells what Zeidy did.'),
     P(AV, sh('The boys hope for sun.'), ['boys', 'hope', 'sun'], 1, '<b>Hope</b> is an action in their heads.'),
-    B('Hop jumped on the chair.', BU, '<b>Jumped</b> tells what Hop did.', ['soft'], { show: sh('Hop ___ on the chair.') }),
+    B('Hop jumped on the chair.', BU, '<b>Jumped</b> tells what Hop did.', ['is'], { show: sh('Hop ___ on the chair.') }),
     P(ANY, sh('Zeidy smiled.'), ['Yes: smiled', 'Yes: Zeidy', NO], 0, '<b>Smiled</b> tells what Zeidy did.'),
     T('Abba stirred. Zeidy poured.', ['stirred', 'poured'], TA, '<b>Stirred</b> and <b>poured</b>.'),
     P(AV, sh('The boys are hungry. Abba cooks.'), ['are', 'hungry', 'cooks'], 2, '<b>Cooks</b> tells what Abba does. Are is not an action.'),

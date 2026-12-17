@@ -19,7 +19,7 @@ GRU({
   photos: [['/pics/g2-bear-c1p1.webp', 'Eli lies awake in bed with a pear on the night table while Shmuli sleeps'], ['/pics/g2-bear-c2p3.webp', 'At the banister Shmuli holds the pear out toward the dark stairs as Eli peeks from behind him'], ['/pics/g2-bear-c3p1.webp', 'Abba in his robe holds a giant teddy bear in the hall as Shmuli and Eli stare']],
   hook: { label: 'Bear on the Stairs', title: 'Climb, or <em>climbs</em>?',
     pic: '/pics/g2-bear-c2p1.webp', alt: 'On the dim stairs a big furry brown shape climbs up as Shmuli and Eli stare from the doorway',
-    pair: [{ text: 'It <b>climb</b> the stairs.' }, { text: 'It <b>climbs</b> the stairs.' }], point: 'With he or it, the action word ends in -s.',
+    pair: [{ text: 'It <b>climb</b> the stairs.' }, { text: 'It <b>climbs</b> the stairs.' }], point: 'He or it, now: the action word ends in -s.',
     lines: ['<b>Something is on the stairs!</b>', '<b>It climbs</b> up slowly.', 'Today: the action word that matches.'] },
   hookb: P(RS, '', ['It climbs up the stairs.', 'It climb up the stairs.', 'They climbs up the stairs.'], 0, 'It: the action word ends in -s. <b>It climbs</b> up the stairs.', { pay: 'Climbs!' }),
   warm: [

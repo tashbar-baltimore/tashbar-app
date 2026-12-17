@@ -1,13 +1,13 @@
 /* v2/app/grammar/g3-59.js: Grammar Level 3, Lesson 59: Contractions with pronouns (GRAM.L03.45).
    SOURCE: skill and order from her Grade 3 grammar book (lessons 77-78). Our own sentences.
-   The rules taught: a contraction joins a pronoun and a verb into one word. The apostrophe takes the place of the missing letters.
+   The rules taught: these contractions join a pronoun and a verb into one word. The apostrophe takes the place of the missing letters.
    am, is, are: I'm, he's, it's, we're, they're. have: I've, we've, they've. will: I'll, we'll.
    Break-tested: he's and it's can also mean he has / it has (he's been): every he's/it's here means is, and the sentence has no
    been or got after it; 'd (had or would) is never used; you're/your waits for Lesson 60; were (a real word) is the decoy for we're,
    so every we're blank has a note that gives 'we are'. Eli's (a noun that owns) is never a contraction (the tap items test it).
    Two-right test: every pick names the two words in a note ('(we are)'), so only one contraction fits; decoys are the other
    contractions of the same pronoun (we'll, we've), which give a different meaning, or a word with no apostrophe.
-   Who's right?: Akiva (we), Shimon (L2), Yisroel (check).
+   Who's right?: Avrumi (we), Yehuda (L2), Tzvi Hirsch (check).
    Builds on: Level 3, Lesson 54 (subject pronouns) and Level 2, Lesson 25 (I'm, he's, we're). Story: Blue Clues (g2-clue). Seat 3L. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
@@ -30,18 +30,18 @@ GRU({
   ],
   teach: [
     { label: 'we\'re', title: 'Two words, one word.', text: 'We are hot. We\'re hot.',
-      steps: [['Two words: <b>We are</b>.', [0, 1], 'hA'], ['One word: <b>We\'re</b>. The apostrophe takes the a\'s place.', [4], 'hD']],
-      end: 'A contraction joins a pronoun and a verb.' },
+      steps: [['Two words: <b>We are</b>.', [0, 1], 'hA'], ['One word: <b>We\'re</b>. The apostrophe takes the place of a.', [4], 'hD']],
+      end: 'These contractions join a pronoun and a verb.' },
     { label: 'I\'ve', title: 'Have: <em>\'ve</em>.', text: 'I have found it. I\'ve found it.',
-      steps: [['Two words: <b>I have</b>.', [0, 1], 'hA'], ['One word: <b>I\'ve</b>. The apostrophe takes ha\'s place.', [5], 'hD']],
+      steps: [['Two words: <b>I have</b>.', [0, 1], 'hA'], ['One word: <b>I\'ve</b>. The apostrophe takes the place of h and a.', [5], 'hD']],
       end: 'I\'ve, we\'ve, they\'ve mean I have, we have, they have.' },
     { label: 'we\'ll', title: 'Will: <em>\'ll</em>.', text: 'We will find it. We\'ll find it.',
-      steps: [['Two words: <b>We will</b>.', [0, 1], 'hA'], ['One word: <b>We\'ll</b>. The apostrophe takes wi\'s place.', [5], 'hD']],
+      steps: [['Two words: <b>We will</b>.', [0, 1], 'hA'], ['One word: <b>We\'ll</b>. The apostrophe takes the place of w and i.', [5], 'hD']],
       end: 'I\'ll and we\'ll mean I will and we will.' }
   ],
   we: [
     P(WC, S('___ at Zeidy\'s farm. (I am)'), ['I\'ll', 'I\'m', 'Im'], 1, 'I am: <b>I\'m</b>.', { hint: 'Which one means I am?' }),
-    W(RT, S('Which two words make they\'re?'), ['Chaim', 'There are. They sound the same.'], ['Naftali', 'They were. Both start with they.'], 2, '<b>They\'re</b> is they are.', { c: ['Akiva', 'They are. The apostrophe takes the a\'s place.'], hint: 'Put the missing letter back.', pay: 'Akiva got it!' }),
+    W(RT, S('Which two words make they\'re?'), ['Chaim', 'There are. They sound the same.'], ['Naftali', 'They were. Both start with they.'], 2, '<b>They\'re</b> is they are.', { c: ['Avrumi', 'They are. The apostrophe takes the place of a.'], hint: 'Put the missing letter back.', pay: 'Avrumi got it!' }),
     T('Eli\'s card is wet. It\'s blue.', ['It\'s'], TC, 'It is: <b>It\'s</b>. Eli\'s tells whose card.', { hint: 'Which one is two words joined?' }),
     B('We\'ll look in the barn.', UC, 'We will: <b>We\'ll look in the barn.</b>', ['well'], { show: S('<b>We will</b> look in the barn.'), hint: 'We will: we\'ll.' })
   ],
@@ -55,10 +55,10 @@ GRU({
     P(W2, S('he\'s'), ['he will', 'he was', 'he is'], 2, 'Here <b>he\'s</b> is he is.')
   ],
   L2: [
-    P(WC, S('Eli says: ___ a clue! (I have)'), ['I\'ve', 'I\'m', 'I\'ll'], 0, 'I have: <b>I\'ve</b>.'),
+    P(WC, S('Eli says: ___ found a clue! (I have)'), ['I\'ve', 'I\'m', 'I\'ll'], 0, 'I have: <b>I\'ve</b>.'),
     P(WC, S('Pita chewed the card. ___ wet now. (It is)'), ['Its', 'It\'s', 'It\'ll'], 1, 'It is: <b>It\'s</b>.'),
     P(WC, S('___ look in the truck next. (We will)'), ['We\'re', 'We\'ve', 'We\'ll'], 2, 'We will: <b>We\'ll</b>.'),
-    W(RT, S('Eli is sad. Shmuli says, "___ sad." (He is)'), ['Shimon', 'He\'s sad. He is, joined.'], ['Chaim', 'His sad. It sounds the same.'], 0, 'He is: <b>He\'s</b> sad.', { c: ['Binyamin', 'He\'ll sad. It is about Eli.'], pay: 'Shimon got it!' }),
+    W(RT, S('Eli is sad. Shmuli says, "___ sad." (He is)'), ['Yehuda', 'He\'s sad. He is, joined.'], ['Chaim', 'His sad. It sounds the same.'], 0, 'He is: <b>He\'s</b> sad.', { c: ['Binyamin', 'He\'ll sad. It is about Eli.'], pay: 'Yehuda got it!' }),
     P(WC, S('The boys ran far. ___ found the barn! (They have)'), ['They\'re', 'They\'ve', 'Their'], 1, 'They have: <b>They\'ve</b>.'),
     P(WC, S('Shmuli says: ___ help Eli. (I will)'), ['I\'ll', 'Ill', 'I\'ve'], 0, 'I will: <b>I\'ll</b>.')
   ],
@@ -79,7 +79,7 @@ GRU({
       B('He\'s eating a plum.', 'Use a contraction for he is.', 'He is: <b>He\'s eating a plum.</b>', ['his'], { from: 'He is eating a plum.', to: 'He\'s eating a plum.' }),
       B('We\'ll share it.', 'Use a contraction for we will.', 'We will: <b>We\'ll share it.</b>', ['well'], { from: 'We will share it.', to: 'We\'ll share it.' })
     ] },
-  oops: { who: 'Moshe', say: 'Moshe wrote about the hunt. What went wrong?', wrote: '<b>Were</b> on a hunt for clues.',
+  oops: { who: 'Dovid', say: 'Dovid wrote about the hunt. What went wrong?', wrote: '<b>Were</b> on a hunt for clues.',
     opts: ['We are: we\'re needs an apostrophe.', 'Hunt needs a capital.', 'Clues needs no s.'], right: 0,
     why: 'We are: <b>We\'re on a hunt for clues.</b>', pay: 'We\'re!',
     fix: B('We\'re on a hunt for clues.', 'Fix it. Build it.', 'We are: <b>We\'re on a hunt for clues.</b>', ['were'], { show: fixit('Were on a hunt for clues.') }) },
@@ -94,7 +94,7 @@ GRU({
     P(WC, S('___ at the pen. (We are)'), ['We\'re', 'Wer\'e', 'We\'ll'], 0, 'We are: <b>We\'re</b>.'),
     B('They\'ve found a card.', UC, 'They have: <b>They\'ve found a card.</b>', ['theyve'], { show: S('<b>They have</b> found a card.') }),
     P(W2, S('I\'ll'), ['I will', 'I am', 'I have'], 0, '<b>I\'ll</b> is I will.'),
-    W(RT, S('Which two words make we\'ve?'), ['Yisroel', 'We have. The apostrophe takes ha\'s place.'], ['Naftali', 'We are. Both start with we.'], 0, '<b>We\'ve</b> is we have.', { c: ['Avi', 'We will. It is about later.'] }),
+    W(RT, S('Which two words make we\'ve?'), ['Tzvi Hirsch', 'We have. The apostrophe takes the place of h and a.'], ['Naftali', 'We are. Both start with we.'], 0, '<b>We\'ve</b> is we have.', { c: ['Avi', 'We will. It is about later.'] }),
     So('Sort the words.', BINS, [['they\'re', 0], ['he\'s', 0], ['they\'ve', 1], ['I\'ve', 1], ['we\'ll', 2], ['I\'ll', 2]], 'Am, is, are: <b>they\'re, he\'s</b>. Have: <b>they\'ve, I\'ve</b>. Will: <b>we\'ll, I\'ll</b>.'),
     P(WC, S('Shmuli says: ___ cold. (I am)'), ['I\'m', 'I\'ll', 'I\'ve'], 0, 'I am: <b>I\'m</b>.'),
     B('It\'s in the shed.', UC, 'It is: <b>It\'s in the shed.</b>', ['its'], { show: S('<b>It is</b> in the shed.') }),

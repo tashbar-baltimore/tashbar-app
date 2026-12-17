@@ -5,7 +5,7 @@
 (function () {
   var R = PV.rnd, B = G4.big;
   var PIC = { scene: '/pics/core-math-ops0402-today.webp', alt: 'Four boys at a table with plates that each hold the same number of cookies', ck: '/pics/chocolate-chip-cookie-one.webp',
-    chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+    chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var BOYS = ['Ezra', 'Chaim', 'Avi', 'Dovid', 'Shmuel', 'Yosef'];
   var trip = function (kmax) { var k = R(3, kmax || 5), q = R(3, 6), r = R(1, k - 1); return { k: k, q: q, r: r, n: k * q + r }; };
   var whyOf = function (t) { return t.k + ' × ' + t.q + ' = ' + t.k * t.q + '. ' + t.r + ' left over. <b>' + t.n + ' ÷ ' + t.k + ' = ' + t.q + ' R ' + t.r + '</b>.'; };
@@ -62,8 +62,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Deal one to each plate. Stop when you cannot go round.', false]; var it = I.deal({ k: 3, q: 4, r: 2, n: 14 }); it.pay = '4 each, 2 left!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Is the left over less than 4?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 22 ÷ 4? Who\'s right?', show: B('22 ÷ 4'),
-      opts: [{ name: 'Dovid', say: '4 R 6', pic: PIC.dovid }, { name: 'Chaim', say: '5 R 2', pic: PIC.chaim }], right: 1,
-      why: '6 left is more than 4: each plate can get one more. 4 × 5 = 20, 2 left: <b>5 R 2</b>.', pay: 'Chaim kept dealing!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '4 R 6', pic: PIC.dovid }, { name: 'Chaim', say: '5 R 2', pic: PIC.chaim }, { name: 'Eli', say: '6 R 0', pic: PIC.eli }], right: 1,
+      why: '6 left is more than 4: each plate can get one more. 4 × 5 = 20, 2 left: <b>5 R 2</b>. 4 × 6 = 24, more than 22.', pay: 'Chaim kept dealing!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Closest times fact that is not over.', true]; PV.ask(sc, I.fact(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['5 × 5 = 25. How many more to 27?', true]; PV.ask(sc, I.left({ k: 5, q: 5, r: 2, n: 27 }), 'learn', PV.go); } });

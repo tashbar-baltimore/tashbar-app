@@ -11,7 +11,7 @@ var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
 var TA = 'Tap every abstract noun.', TC = 'Tap every concrete noun.', WA = 'Which noun is abstract?';
 var KN = ['a concrete noun', 'an abstract noun', 'not a noun'], CA = ['Concrete: you can touch it', 'Abstract: you cannot'];
 GRU({
-  id: 'gr-g3-16', code: 'GRAM.L03.13', game: { game: 'switch-yard', skill: 'GRAM.L03.13' },
+  id: 'gr-g3-16', shufPicks: true, code: 'GRAM.L03.13', game: { game: 'switch-yard', skill: 'GRAM.L03.13' },
   alt: { 'I feel joy when I see Pickle.': ['I feel happiness when I see Pickle.', 'I feel excitement when I see Pickle.'] },
   skill: 'I can tell concrete nouns from abstract nouns.',
   builds: 'Level 3, Lesson 15: nouns',

@@ -38,7 +38,7 @@ GRU({
   ],
   we: [
     T('The little goats slept in the hay.', ['The', 'little', 'goats'], TS, 'Who slept? <b>The little goats</b>.', { hint: 'Find the action: slept. Who slept?' }),
-    W('Which is the subject? Who\'s right?', sh('Zeidy lifted the lantern.'), ['Dovid', 'The subject is the lantern.'], ['Naftali', 'The subject is Zeidy.'], 1, 'Who lifted it? Zeidy. He does the action. The lantern is what he lifted.', { hint: 'Who did the lifting?', pay: 'Naftali is right!' }),
+    W('Which is the subject? Who\'s right?', sh('Zeidy lifted the lantern.'), ['Dovid', 'The subject is the lantern.'], ['Chaim', 'The subject is Zeidy.'], 1, 'Who lifted it? Zeidy. He does the action. The lantern is what he lifted.', { hint: 'Who did the lifting?', pay: 'Chaim is right!' }),
     T('Is the barn dark?', ['the', 'barn'], TS, 'Tell it: The barn is dark. The subject is <b>the barn</b>.', { hint: 'Tell it: The barn is ___.' }),
     B('The baby goat drank warm milk.', 'Who drank? Build the sentence.', 'Who drank warm milk? <b>The baby goat</b>.', ['jam'], { show: sh('___ drank warm milk.'), hint: 'Start with who drank.' })
   ],
