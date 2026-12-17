@@ -471,7 +471,7 @@ body.inkk{overflow:hidden}
 .joincard .err{color:#b3261e;font-weight:700}
 .joincard .big{font-size:44px;text-align:center;font-family:'Noto Serif Hebrew',serif;margin:6px 0}
 /* the glowing microphone while he reads (replaces the red dot) */
-.kkmic{--lv:0;align-self:center;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--soft)}
+.kkmic{--lv:0;flex:none;align-self:center;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--soft)}
 .kkmic i{position:relative;width:30px;height:30px;border-radius:50%;background:#d33;display:grid;place-items:center;box-shadow:0 0 calc(4px + var(--lv) * 22px) calc(var(--lv) * 8px) #ff5a5a}
 .kkmic i svg{width:16px;height:16px;fill:#fff}
 .voicelib .big{font-size:28px;font-weight:900}
@@ -612,6 +612,7 @@ body.inkk{overflow:hidden}
  .qbig{font-size:96px}.qbig.word{font-size:64px}.qbig.line{font-size:34px}.qbig.glyph{font-size:110px}
  .qposter{width:110px}.qgo{right:50%;transform:translateX(50%) scale(.8);bottom:auto;top:auto}.qgo.in{transform:translateX(50%)}
  .qgo{bottom:120px}.qadult{bottom:8px;padding:8px 10px}.qwhat{font-size:14px}
+ .qadult .kkmic{font-size:0;gap:0}   /* a phone: the red microphone alone (REVIEW 2026-12-17) */
 }
 @media (prefers-reduced-motion:reduce){.qcard.in,.qgo.in{animation:none}.qcard{transition:opacity .3s}}
 /* HoS 2026-12-16: the long scroll "cuts into the page and into the water": the General now talks in a small floating bubble by his head */

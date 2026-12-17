@@ -18,10 +18,17 @@ function pack(S){
   const out = Object.assign({}, S, {items:{}});
   Object.keys(S.items||{}).forEach(id=>{ const s=S.items[id];
     out.items[id] = Object.assign({}, s, {h:(s.h||[]).slice(-HKEEP).map(h=>[h.ok?1:0,h.ms|0,h.code||'',h.day,h.mode||''].join(',')).join(';')}); });
-  return JSON.parse(JSON.stringify(out));   // drops "undefined", which the server refuses
+  return nestOut(JSON.parse(JSON.stringify(out)));   // drops "undefined", which the server refuses
 }
+/* the server takes no list directly inside a list (THE ONE SYSTEM's skill record S.sys.r is one: every save of a signed-in boy failed,
+   REVIEW 2026-12-17, tests/play-cloud.js): such an inner list is saved as {__a:[...]} and comes back as the same list */
+const nestOut = (o, inList) => Array.isArray(o) ? (x => inList ? {__a:x} : x)(o.map(v => nestOut(v, true)))
+  : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k,v]) => [k, nestOut(v, false)])) : o;
+const nestIn = o => Array.isArray(o) ? o.map(nestIn)
+  : o && typeof o === 'object' ? (Object.keys(o).length === 1 && Array.isArray(o.__a) ? o.__a.map(nestIn) : Object.fromEntries(Object.entries(o).map(([k,v]) => [k, nestIn(v)]))) : o;
 function unpack(P){
   if(!P) return {};
+  P = nestIn(P);
   const S = Object.assign({}, P, {items:{}});
   Object.keys(P.items||{}).forEach(id=>{ const s=P.items[id];
     S.items[id] = Object.assign({}, s, {h:typeof s.h==='string' ? (s.h?s.h.split(';'):[]).map(x=>{ const [ok,ms,code,day,mode]=x.split(',');
