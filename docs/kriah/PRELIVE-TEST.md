@@ -24,14 +24,14 @@
 
 ## B. Where he starts (the checkup), three boys
 
-6. **A boy who reads nothing yet.** At sign-up, "He reads some Hebrew" (or later: For grown-ups, "Checkup"), start. Tap "Not yet" on the first cards.
+6. **A boy who reads nothing yet.** At sign-up, "He reads some Hebrew" (or later: For grown-ups, "Checkup"), start. Tap "Not yet" on the first card.
    *Should:* after his first "Not yet" on the first card it ends at once, kindly (no long string of misses), and starts him at the
    first lesson (Alef).
 7. **A boy who knows his letters but not the nekudos.** Tap "Right" on every letter, then "Not yet" when nekudos start.
-   *Should:* "Where he starts" names a lesson with nekudos, says why in one line, and offers "Start at the first lesson" too.
+   *Should:* "Where he starts" names Meet Pasach (the first nekudah after Kometz), says why in one line, and offers "Start at the first lesson" too.
    Nothing moves until you choose.
 8. **A strong reader.** Tap "Right" on everything.
-   *Should:* he starts far along (past the Bridge of Beats); the courtyard says his new rank.
+   *Should:* he starts at the Chumash Hall (the last land); the courtyard says his new rank.
 
 ## C. A boy goes through a land
 
