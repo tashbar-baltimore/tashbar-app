@@ -57,7 +57,7 @@ GRU({
     T('Shmuli smiled. Eli laughed.', ['smiled', 'laughed'], TV, '<b>Smiled</b> and <b>laughed</b>.'),
     T('Hop jumped and splashed.', ['jumped', 'splashed'], TV, 'Hop did two things: <b>jumped</b> and <b>splashed</b>.'),
     T('The duck sat on the ship. The fish was red.', ['sat', 'was'], TV, '<b>Sat</b> tells what the duck did. <b>Was</b> tells what the fish was.'),
-    W('Which word is the verb? Who\'s right?', sh('Eli made a big splash.'), ['Shmuli', 'Splash. A splash is something you do.'], ['Naftali', 'Made. It tells what Eli did.'], 1, '<b>Made</b> tells what Eli did. Here splash is a thing he made: a big splash.', { c: ['Avi', 'Big. It tells about the splash.'] }),
+    W('Which word is the verb? Who\'s right?', sh('Eli made a big splash.'), ['Naftali', 'Splash. A splash is something you do.'], ['Shmuli', 'Made. It tells what Eli did.'], 1, '<b>Made</b> tells what Eli did. Here splash is a thing he made: a big splash.', { c: ['Avi', 'Big. It tells about the splash.'] }),
     T('Abba filled the tub. We cheered.', ['filled', 'cheered'], TV, '<b>Filled</b> and <b>cheered</b>.'),
     T('The boys were hot. Abba fanned them.', ['were', 'fanned'], TV, '<b>Were</b> tells what the boys were. <b>Fanned</b> tells what Abba did.')
   ],
