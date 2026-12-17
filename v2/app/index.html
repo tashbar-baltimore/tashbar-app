@@ -743,7 +743,10 @@ TOOLS.counter = async (mode = 'crew', cashier = '') => {
   return `<h3>The menu</h3>${K.menu.map(m => `<div class="trow"><b>${esc(m.emoji || '')} ${esc(m.name)}</b><small>${usd(m.price)}${m.stock !== '' ? ' &middot; ' + m.stock + ' left' : ''}${m.on ? '' : ' &middot; off the menu'}</small><button type="button" class="quiet" data-med="${esc(m.id)}">Change</button></div>`).join('')}
    <div class="tchips"><button type="button" data-mnew>+ New item</button></div>`;
  }
+ let triedStaff = false;
  async function render() {
+  if (!K.tok && !crew && !triedStaff && adult && (adult.token || DEMO)) { triedStaff = true; body.innerHTML = '<p class="tnone">Opening...</p>';   /* staff already signed in: no canteen code (needs cnKioskFromStaff on the server; until then he types the code) */
+   try { const r = await kapi('cnKioskFromStaff', adult.token || ''); if (r && r.ok && r.token) { K.tok = r.token; sessionStorage.setItem('tl2-cn', r.token); } } catch (e) {} }
   if (!K.tok) { body.innerHTML = `<h3>Canteen code</h3><p class="tlead">Type the canteen code once. This computer stays signed in for the day.</p>
    <input class="tin" id="ckey" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="Canteen code" style="max-width:220px;font-size:26px;letter-spacing:.4em">
    <div class="tgo"><button type="button" class="gold" data-key>Open the counter</button><span class="tmsg" aria-live="polite"></span></div>`; t.querySelector('#ckey').focus(); return; }
@@ -798,6 +801,7 @@ const DEMO_CN = (() => {   /* the preview's made-up canteen; nothing is saved */
  let orders = [{id:'o1', sid:'P5', name:'Eli T.', items:[{id:'M001', qty:1}, {id:'M004', qty:1}], est:3.5, paid:true}], done = [], last = null, sales = [];
  return {
   cnKioskSignIn: code => (String(code).length >= 4 ? {ok:true, token:'demo-cn', name:'Preview canteen'} : {ok:false}),
+  cnKioskFromStaff: () => ({ok:true, token:'demo-cn', name:'Preview Rebbe', role:'head'}),
   cnKioskBoot: () => ({menu: menu.filter(m => m.on), boys}), cnMenuList: () => menu,
   cnKioskCheckBoy: (tk, sid, code) => (String(code).length >= 4 ? {ok:true, ticket:'t-' + sid, id:sid, name:boys.find(b => b.id === sid).name, balance:bal[sid]} : {ok:false}),
   cnKioskBuy: (tk, ticket, cart) => { const sid = ticket.slice(2), tot = cart.reduce((s, c) => s + menu.find(m => m.id === c.id).price * c.qty, 0);
