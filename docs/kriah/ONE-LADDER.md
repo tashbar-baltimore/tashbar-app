@@ -26,6 +26,8 @@ Every old door into reading, and where it lives in the one system. A row gets it
 
 **Left before the Extra practice door goes (B7 step 2):** nothing a boy needs. The memory-picture teach screen already lives in
 the lesson: every new letter or nekudah opens with its meet card (quest.js `meet()`: the memory picture, its story, "say it 3
-times"), and a look-alike he mixes up comes back with its two-picture card first (`L.teach`). Only the tests move: play-pegs and
-play-fixpeg still test the old practice's teachPeg screen; when the door goes, they test the lesson's meet and fix-it cards. Removal
+times"), and a look-alike he mixes up comes back with its two-picture card first (`L.teach`). The fix-it pictures too (2026-12-17): a slip on a beat shows
+its letter's and its nekudah's pictures, then "slide them together"; a slip on a word shows the picture of the first letter he is
+not solid on yet (quest.js `pegsOf`); `tests/play-lessonfix.js` checks it in the lesson. When the door goes, play-pegs and
+play-fixpeg (the old practice's screens) go with it. Removal
 waits for the HoS look at the preview.

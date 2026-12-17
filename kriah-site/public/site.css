@@ -303,6 +303,7 @@ body.inkk{overflow:hidden}
 .kkfront .kkguide{pointer-events:none}
 .kkveil{position:absolute;inset:0;z-index:20;pointer-events:none;background:#050b18;opacity:0;animation:kkin .45s ease forwards}
 .kkveil.white{background:radial-gradient(circle at 50% 45%,#fff 0,#fff8dc 55%,#ffe9a8)}
+.kkveil.warm{background:radial-gradient(circle at 50% 45%,#fff8e6 0,#ffe0a0 45%,#f0a850 100%);animation-duration:.38s}   /* through a door: its own warm light (WORLD-PLAN 1.2) */
 .kkveil.start{animation:none;opacity:1;transition:opacity 1.2s cubic-bezier(.4,0,.2,1)}.kkveil.start.gone{opacity:0}
 @keyframes kkin{to{opacity:1}}
 /* light rays from the sun and from the golden door */
@@ -405,7 +406,8 @@ body.inkk{overflow:hidden}
  .kkguide{top:56px;bottom:auto;max-width:96vw}.kkgen-wrap{height:27vh}.kkscroll{margin-top:2vh;padding:10px 14px}.kkscroll p{font-size:16px}
  .kkwho{grid-template-columns:repeat(2,1fr)}.kkhelp{white-space:normal;text-align:center;width:92vw;border-radius:16px}
  .kkdock .kkplaque{flex:1 1 42vw}.kkdock .main{flex-basis:90vw}
- .kktop .rank small,.kktop .rank .pips{display:none}.kktop .kkglass{padding:4px 10px;font-size:13px;white-space:nowrap}}
+ .kktop .rank small,.kktop .rank .pips{display:none}.kktop .kkglass{padding:4px 10px;font-size:13px;white-space:nowrap}
+ .kktop{flex-wrap:wrap;row-gap:6px;padding-right:58px}.kktop .rank{flex:none;font-size:12px;padding:2px 8px}.kktop .kkglass{padding:4px 8px;font-size:12px}}   /* his whole rank name, never cut (FEEL E9) */
 @media (prefers-reduced-motion:reduce){.kkstage *,.kkstage *::before,.kkstage *::after{animation:none!important;transition:none!important}.kkrays{display:none}}
 /* audit 2: Yanky beside the boy, the General talking, water, ripples, coins leaning to the finger */
 .kkguide.talk .kkgen.on{animation:kkbreathe 3.8s ease-in-out infinite,kktalk .5s ease-in-out 3}
@@ -573,6 +575,7 @@ body.inkk{overflow:hidden}
 .qbeats span{display:inline-block;padding:2px 10px;border-radius:10px;background:#fff8;margin:0 2px}.qbeats i{font-style:normal;color:#b49a6a;margin:0 4px}.qbeats b{color:#8c1c3a}
 .qpeg{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}.qpeg img,.qpeg svg{width:84px;height:84px;border-radius:14px;object-fit:cover}
 .qpeg span{font:700 17px/1.35 Nunito,sans-serif;color:#3a5a7a;text-align:left;max-width:20em}
+.qpeg .qplus{font:800 30px/1 Nunito,sans-serif;color:#b8860b;font-style:normal}
 .qstars{display:flex;justify-content:center;gap:12px}
 .qstars i{font-style:normal;font-size:clamp(54px,6vw,80px);color:#d8c9a6;animation:qstar .7s cubic-bezier(.2,1.6,.4,1) backwards;animation-delay:calc(.3s + var(--n) * .25s)}
 .qstars i.on{color:#ffc928;text-shadow:0 0 22px #ffd34daa,0 3px 0 #b47b10}
@@ -612,6 +615,15 @@ body.inkk{overflow:hidden}
 .kkscroll::after{content:"";position:absolute;left:-10px;top:24px;border:11px solid transparent;border-right-color:#fffdf8;border-left:0}
 .kkscroll p{text-align:left;font-size:clamp(16px,1.5vw,21px)}
 .kkguide.court .kkscroll{margin-top:2vh}
+/* the General in the 3D courtyard stands on the floor, never on a column or in the sky (FEEL E5); his words above his head; on a phone, his face in a medallion */
+@media (min-width:761px){.kkguide.court.w3{top:auto;bottom:0;flex-direction:column-reverse;align-items:flex-start;gap:12px;max-width:min(270px,19vw)}
+ .kkguide.court.w3 .kkgen-wrap{height:min(48vh,420px);margin:0}.kkguide.court.w3 .kkscroll{margin:0 0 0 1vw}
+ .kkguide.court.w3 .kkscroll::before{left:30px;top:auto;bottom:-14px;border:13px solid transparent;border-top-color:#e8c878;border-bottom:0}
+ .kkguide.court.w3 .kkscroll::after{left:32px;top:auto;bottom:-10px;border:11px solid transparent;border-top-color:#fffdf8;border-bottom:0}}
+@media (max-width:760px){.kkguide.court.w3{align-items:center;left:3vw}
+ .kkguide.court.w3 .kkgen-wrap{height:64px;width:64px;aspect-ratio:auto;border-radius:50%;overflow:hidden;border:3px solid #e8c878;background:radial-gradient(circle at 50% 30%,#fff8e6,#efcd86);box-shadow:0 4px 12px #0006;margin-right:10px}
+ .kkguide.court.w3 .kkgen{inset:auto;left:50%;top:3px;width:auto;height:330%;transform:translateX(-50%)}
+ .kkguide.court.w3 .kkscroll{margin-top:0}}
 @media (max-width:760px){.kkscroll{max-width:58vw;padding:8px 12px}.kkscroll p{font-size:15px}}
 .qtop{right:84px}
 .qpad{display:block;margin:0 auto;width:clamp(150px,16vw,200px);aspect-ratio:1;min-height:0;border-radius:50%;border:4px solid #e2bf6a;background:radial-gradient(circle at 40% 30%,#fff,#f3e3bb);font-size:clamp(70px,8vw,100px);cursor:pointer;padding:0;transition:transform .12s}
@@ -641,7 +653,7 @@ body.inkk{overflow:hidden}
 /* THE WALK in 3D (world.js): the world fills the screen; the doors are real buttons laid over the painted doors */
 .kk3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
 .kkbox.w3{display:none}
-.kkdoors3{position:absolute;inset:0;z-index:2;pointer-events:none}.kkdoors3 .kkdoor{pointer-events:auto}
+.kkdoors3{position:absolute;inset:0;z-index:2;pointer-events:none}.kkdoors3 .kkdoor{pointer-events:auto}.kkdoors3.going .kkdoor{opacity:0;transition:opacity .5s}
 .kkname.w3{top:66%}
 .kkjewel.w3{width:auto;font-size:10px}
 /* a real word's picture (KRIAH-WORDS-1), shown after he reads it */
