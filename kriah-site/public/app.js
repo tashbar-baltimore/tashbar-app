@@ -490,7 +490,7 @@ function summary(){
  lines.push('Lessons done: '+Object.keys((K.S.course||{}).done||{}).length+(K.S.best?'. Best one-minute race (a game, never counted): '+K.S.best:''));
  lines.push(''); lines.push(H.length?'What it found:':'What it found: no clear gap yet.');
  H.slice(0,3).forEach((h,n)=>{ lines.push((n+1)+'. '+h.t+(h.where?' ('+h.where+')':'')+': '+h.ev); if(h.cue) lines.push('   What to look for: '+h.cue); lines.push('   What it means: '+h.means); });
- const weak=K.BANK.filter(i=>['let','nek'].includes(i.step)&&['LEARNING','RIGHT'].includes(st(i.id))).map(i=>i.show);
+ const Y=window.KriahSystem, weak=K.BANK.filter(i=>['let','nek'].includes(i.step)&&(Y ? ['once','slipping','missed'].includes(Y.state(K.S,i.id)) : ['LEARNING','RIGHT'].includes(st(i.id)))).map(i=>i.show);   /* the one record, as on the gap map */
  if(weak.length) { lines.push(''); lines.push('Letters and nekudos not solid yet: '+weak.join('  ')); }
  lines.push(''); lines.push('Does this match what you see when he reads? (Please answer when you reply.)');
  return lines.join('\n');
