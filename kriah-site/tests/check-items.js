@@ -1,0 +1,49 @@
+// THE ONE SYSTEM, ITEMS (PROMPT B6, B9): every fixed item list is whole, readable with only what was taught, written
+// the way a printed page writes it, sounded right, and clean. Run: node kriah-site/tests/check-items.js
+'use strict';
+const C = require('../public/course.js'), I = require('../public/course-items.js').ITEMS, T = require('../tools/item-check.js');
+const {SEQ, need, can, knownAfter} = C;
+let bad = 0; const fail = (id, k, x, why) => { bad++; if(bad<=80) console.log('FAIL', id, k, x ? JSON.stringify(x.show)+' '+JSON.stringify(x.say) : '', '-', why); };
+const LISTS = ['wedo','youdo','check','check2'];
+const words = s => s.split(/\s+/).filter(Boolean);
+const NAMES = new Set(Object.values(C.NAME));
+function readable(w, K){ if(!can(w, K)) return false; if(T.DOUBLE(w) && !K.has('dagesh')) return false; if(T.KAT.has(w) && !K.has('katan')) return false; return true; }
+function printed(w){   // a word as a printed page writes it
+  const cs = T.clusters(w), first = cs[0], last = cs[cs.length-1], why = [];
+  if('בכפת'.includes(first.b) && !first.m.includes('\u05BC')) why.push('soft '+first.b+' at the start');
+  if('גד'.includes(first.b) && !first.m.includes('\u05BC')) why.push(first.b+' with no dot at the start');
+  cs.forEach((c,i)=>{ if(i<cs.length-1 && 'ךםןףץ'.includes(c.b)) why.push('end letter in the middle'); });
+  if(cs.length>1 && 'כמנפצ'.includes(last.b) && !/[\u05B0-\u05BB]/.test(last.m)) why.push('not an end letter at the end');
+  if(last.b==='ך' && !/[\u05B0-\u05BB]/.test(last.m) && cs.length>1) why.push('bare Chaf at the end (a rebbe question)');
+  return why; }
+for(let i=0;i<SEQ.length;i++){ const s=SEQ[i], L=I[s.id], K=knownAfter(i);
+  if(!L){ fail(s.id,'','','no list'); continue; }
+  const siddur = s.u===8, need8 = siddur ? 4 : 8, need6 = siddur ? 4 : 6;
+  if(L.youdo.length<need8) fail(s.id,'youdo',null,'only '+L.youdo.length+' you-do items');
+  if(L.check.length<need6) fail(s.id,'check',null,'only '+L.check.length+' check items');
+  if(L.check2.length<need6) fail(s.id,'check2',null,'only '+L.check2.length+' second-check items');
+  const key = x => x.show+'|'+(x.ask||'');
+  for(const k of LISTS){ const seen=new Set(); for(const x of L[k]){ if(seen.has(key(x))) fail(s.id,k,x,'twice in one list'); seen.add(key(x)); } }
+  if(!siddur){ const yd=new Set(L.youdo.map(key)); L.check.forEach(x=>{ if(yd.has(key(x)) && x.kind!=='name') fail(s.id,'check',x,'also in his you-do'); });
+    const c1=new Set(L.check.map(key)); L.check2.forEach(x=>{ if(c1.has(key(x)) && x.kind!=='name') fail(s.id,'check2',x,'also in the first check'); }); }
+  for(const k of LISTS) for(const x of L[k]){
+    if(!x.show || !x.say || !x.kind) { fail(s.id,k,x,'missing show/say/kind'); continue; }
+    if(T.NAME_DIVINE.test(T.skel(x.show).replace(/ /g,''))) fail(s.id,k,x,'a holy name');
+    if(x.kind==='name'){ x.show.split(/\s+/).forEach(c=>{ if(!K.has(c)) fail(s.id,k,x,'name of a letter not yet taught'); }); continue; }
+    if(x.kind==='pick'){ if(!x.ask || !x.answer || !x.show.split(/\s+/).includes(x.answer)) fail(s.id,k,x,'pick needs ask and an answer on the screen');
+      if(!readable(x.answer,K) && !K.has(x.answer)) fail(s.id,k,x,'the answer is not taught yet');
+      if(/says/.test(x.ask) && !T.same(T.sound(x.answer), x.say)) fail(s.id,k,x,'pick sound is '+T.sound(x.answer));
+      if(/is (.+)\?/.test(x.ask) && !NAMES.has(x.say)) fail(s.id,k,x,'pick name unknown'); continue; }
+    for(const w of words(x.show)){ if(!readable(w,K)) fail(s.id,k,x,'uses something not yet taught: '+[...need(w)].filter(t=>!K.has(t)).join(' ')+(T.DOUBLE(w)&&!K.has('dagesh')?' doubling dot':''));
+      if(x.kind!=='line' && x.kind!=='part') printed(w).forEach(why=>fail(s.id,k,x,why)); }
+    const want = T.sound(x.show, {katan:T.KAT.has(x.show)});
+    if(!T.same(want, x.say)) fail(s.id,k,x,'sounds like "'+want+'"');
+    if(x.kind!=='real' && x.kind!=='line' && x.kind!=='part' && !T.clean(x)) fail(s.id,k,x,'a made-up item that is not clean');
+    if(x.kind==='real' && !x.mean) fail(s.id,k,x,'a real word needs its meaning');
+  }
+  // every new thing of the lesson is read in his you-do and in each check
+  for(const t of (s.n||[])){ const uses = x => x.kind==='name'||x.kind==='pick' ? false : words(x.show).some(w=>t==='dagesh'?T.DOUBLE(w):t==='katan'?T.KAT.has(w):need(w).has(t));
+    for(const k of ['youdo','check','check2']) if(!L[k].some(uses)) fail(s.id,k,null,'never reads the new '+t); }
+}
+Object.keys(I).forEach(id=>{ if(!SEQ.some(s=>s.id===id)) fail(id,'','','a list for a lesson the course does not have'); });
+if(bad){ console.log(bad+' problems'); process.exit(1); } console.log('ok   every item list: '+SEQ.length+' lessons, whole, taught-only, printed-page, sounded, clean');
