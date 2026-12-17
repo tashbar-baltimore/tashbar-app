@@ -1,0 +1,21 @@
+{
+ "batch": "SNOW-GDIR-1 (Snowline, GDIR change 1: a miss is seen; one-line miss card; sounds and Remember behind How to do it)",
+ "reviewer": "independent (never built Snowline): session_01BjtXCQkc7QuAiGgQWgEtM8, seat FIX4",
+ "date": "2026-12-17",
+ "kind": "game step review",
+ "how": "Read commit 1042eb5d5 (game.js, world.js, the test). node v2/tests/snowline.js: 11 ok, 0 FAIL. Played by hand at 390x844 and 1366x768 (scale 1): missed gate 1 on purpose, looked at 0.9 s and at the card, pressed Ski on, then opened How to do it at the next gate and read it.",
+ "verdict": "Needs work",
+ "wrong_answers": [
+  "How to do it shows the help for the gate he missed earlier, not the gate in front of him. howTo() uses lastMiss whenever #skion is in the page, but next() only hides #why, so the old Ski on button stays in the page and lastMiss is never cleared. Seen at 1366: missed 'sat', skied on; at 'mix' How to do it said 's · a · t ... Listen to the middle'. Seen at 390: missed 'had' (Max had a red hat.); at the next gate, a Listen question with had / him / hit, How to do it said 'Max had a red hat. Remember: Try each word in the gap.' That is wrong help for the question he is on. Fix: clear lastMiss in next() (or use it only while #why is shown with the miss class), and add a test step: miss, Ski on, How to do it at the next gate names the new gate."
+ ],
+ "rule15": "Met: the skier tumbles into the snowbank with snow puffs, slows, then skis on; the card sits at the top, so the fall is seen at 390 and 1366; 'You skied' (struck) and 'The right gate' side by side; one line.",
+ "notes": [
+  "Small: at 390, for a moment as the card comes in, the old question title ('Which word fits? ...') shows through the card's edge; fade it out first or give the card a solid back.",
+  "No page errors at either size."
+ ],
+ "top3_for_builder": [
+  "Clear lastMiss when he skis on (next()), so How to do it always explains the gate in front of him; add it to v2/tests/snowline.js.",
+  "The question title showing through the miss card at 390 (small).",
+  "Nothing else: the tumble and the one-line card do what GDIR asked."
+ ]
+}

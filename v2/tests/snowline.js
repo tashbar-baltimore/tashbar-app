@@ -74,7 +74,7 @@ module.exports = async function (browser) {
     try {
       await pg.goto('http://v2.test/games/snowline/index.html'); await pg.waitForFunction(() => window.__snow && document.querySelector('#go'), null, { timeout: 30000 });
       await pg.click('#go'); await pg.evaluate(() => window.__snow.W.speed(40));
-      let missed = 0, rightN = 0, sawWhy = false, sawAgain = false, keyOnPage = false;
+      let missed = 0, rightN = 0, sawWhy = false, sawRem = false, openedHow = false, sawAgain = false, keyOnPage = false;
       for (let g = 0; g < gates; g++) {
         await pg.waitForFunction(() => { const s = window.__snow.state(); return !s.R || (s.armed && window.__snow.W.gatesUp()); }, null, { timeout: 60000 });
         const s = await pg.evaluate(() => { const s = window.__snow.state(); return { R: !!s.R, cur: s.cur, again: /Again/.test(document.querySelector('.sl-qt small') ? document.querySelector('.sl-qt small').textContent : '') }; });
@@ -105,17 +105,18 @@ module.exports = async function (browser) {
           else out.oks.push('Snowline ' + tag + ': snow mound at gate ' + g + ' ' + (g === 3 ? 'steered around' : 'bumped (costs speed, not money)'));
         }
         if (m && wait) {   /* G6 found it: "How to do it" opened over the miss card, then the card moved on by itself: the slope stayed paused with no button */
-          await pg.waitForSelector('#skion', { timeout: 30000 }); sawWhy = sawWhy || /Remember/.test(await pg.textContent('#why')); await pg.click('#how'); await pg.waitForTimeout(6500);
+          await pg.waitForSelector('#skion', { timeout: 30000 }); sawWhy = sawWhy || /You skied/.test(await pg.textContent('#why')); await pg.click('#how'); openedHow = true; await pg.waitForTimeout(400); sawRem = sawRem || /Remember/.test(await pg.textContent('#why')); await pg.waitForTimeout(6100);
           const st = await pg.evaluate(() => ({ p: window.__snow.W.isPaused(), h: document.querySelector('#why').hidden }));
           if (st.p && st.h) out.fails.push('Snowline ' + tag + ': How to do it over the miss card leaves the slope frozen with no button');
           else { out.oks.push('Snowline ' + tag + ': How to do it over the miss card never freezes the slope'); if (!st.h) await pg.click('#gotit').catch(() => {}); }
-        } else if (m) { await pg.waitForSelector('#skion', { timeout: 30000 }); sawWhy = sawWhy || /Remember/.test(await pg.textContent('#why')); await pg.click('#skion'); }
+        } else if (m) { await pg.waitForSelector('#skion', { timeout: 30000 }); sawWhy = sawWhy || /You skied/.test(await pg.textContent('#why')); await pg.click('#skion'); }
         else await pg.waitForFunction(q => !window.__snow.state().R || window.__snow.state().seq !== q, seq0, { timeout: 30000 });
       }
       const wide = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
       if (wide) out.fails.push('Snowline ' + tag + ': wider than the screen');
       if (keyOnPage) out.fails.push('Snowline ' + tag + ': the item on the page holds its key');
-      if (miss.length && !sawWhy) out.fails.push('Snowline ' + tag + ': no WHY card with "Remember" after a miss');
+      if (miss.length && !sawWhy) out.fails.push('Snowline ' + tag + ': no miss card with "You skied" and the right gate after a miss');
+      if (openedHow && !sawRem) out.fails.push('Snowline ' + tag + ': How to do it after a miss does not show the sounds and "Remember" (GDIR 1)');
       if (gates >= 40) {
         await pg.waitForSelector('.sl-endcard', { timeout: 120000 }).catch(() => {});
         if (!await pg.$('.sl-endcard')) out.fails.push('Snowline ' + tag + ': the run did not reach its end card');

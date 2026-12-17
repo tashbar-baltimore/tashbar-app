@@ -8,6 +8,7 @@
    the ask leaves open: every ask says "the short way, with its period". Mrs. is left out (the cast is boys and men).
    A sentence that ends with a short form keeps one period (We live on Elm St.); it is used only where that one period is right, never in a build or an 'add the period' pick.
    Dr. is also the short form of Drive, so Dr. is asked only next to a name (Dr. Katz) and is never a sort card (the bins name a person and a street).
+   St. is also Saint (a title before a name, like Dr.), so St. is never a sort card either; it is asked only as Street next to a street name (Oak St.) or where Saint is not a choice (FIX4 re-review, MISTAKES 82).
    Builds on: Level 4, Lesson 38: titles.
    Engine: gr-unit.js. Story: Book B2, Lost on Ridge Trail (Ranger Morales, the trail office on Pine Rd.). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
@@ -45,7 +46,7 @@ GRU({
   we: [
     P(SW, '<b>Doctor</b>', ['dr.', 'Dr.', 'Do'], 1, 'A capital and a period: <b>Dr.</b>', { hint: 'A capital, then a period.' }),
     P('What does Ave. stand for?', '', ['Avenue', 'Avrumi', 'Away'], 0, '<b>Ave.</b> is Avenue.'),
-    So('What does it name?', ['a person', 'a street', 'a day or month'], [['Mr.', 0], ['St.', 1], ['Rd.', 1], ['Fri.', 2], ['Oct.', 2], ['Wed.', 2]], 'A person: <b>Mr.</b> Streets: <b>St., Rd.</b> Days and months: <b>Fri., Oct., Wed.</b>'),
+    So('What does it name?', ['a person', 'a street', 'a day or month'], [['Mr.', 0], ['Ave.', 1], ['Rd.', 1], ['Fri.', 2], ['Oct.', 2], ['Wed.', 2]], 'A person: <b>Mr.</b> Streets: <b>Ave., Rd.</b> Days and months: <b>Fri., Oct., Wed.</b>'),
     W('Who is right?', '<b>Which is the short way to write Wednesday?</b>', ['Yehuda', 'Wed.'], ['Dovid', 'wed.'], 0, 'A capital and a period: <b>Wed.</b>', { c: ['Avrumi', 'Wed'], pay: 'Yehuda got it!' })
   ],
   levels: ['Level 1: the short way', 'Level 2: what does it stand for?', 'Level 3: write it right'],
@@ -62,7 +63,7 @@ GRU({
     P('What does St. stand for?', '', ['Street', 'Stone', 'Stop'], 0, '<b>St.</b> is Street.'),
     P('What does Feb. stand for?', '', ['Friday', 'February', 'Fence'], 1, '<b>Feb.</b> is February.'),
     P('What does Sun. stand for?', '', ['Sunday', 'Sunny', 'Summer'], 0, '<b>Sun.</b> is Sunday.'),
-    So('What does it name?', ['a person', 'a street', 'a day or month'], [['Mr.', 0], ['Ave.', 1], ['Nov.', 2], ['Rd.', 1], ['St.', 1], ['Mon.', 2]], 'A person: <b>Mr.</b> Streets: <b>Ave., Rd., St.</b> Days and months: <b>Nov., Mon.</b>'),
+    So('What does it name?', ['a person', 'a street', 'a day or month'], [['Mr.', 0], ['Ave.', 1], ['Nov.', 2], ['Rd.', 1], ['Jan.', 2], ['Mon.', 2]], 'A person: <b>Mr.</b> Streets: <b>Ave., Rd.</b> Days and months: <b>Nov., Jan., Mon.</b>'),
     P('What does Oct. stand for?', '', ['October', 'Octopus', 'Often'], 0, '<b>Oct.</b> is October.')
   ],
   L3: [
