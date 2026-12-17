@@ -96,7 +96,8 @@ function map() {
   let path = 'M ' + pts[0].x + ' ' + pts[0].y; for (let i = 1; i < pts.length; i++) path += ' Q ' + (pts[i - 1].x + pts[i].x) / 2 + ' ' + (pts[i - 1].y + 37) + ' ' + pts[i].x + ' ' + pts[i].y;
   let svg = '<svg class="sl-map" viewBox="0 0 840 980" role="img" aria-label="The mountain trail">' +
     '<defs><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#dfe9f6"/><stop offset="1" stop-color="#b9cbe2"/></linearGradient></defs>' +
-    '<path d="M0 980 L0 300 L120 160 L230 40 L330 120 L420 10 L540 110 L640 50 L760 170 L840 120 L840 980 Z" fill="url(#mt)" stroke="#9fb3cf" stroke-width="3"/>' +
+    '<path d="M0 980 L0 300 L120 160 L230 40 L330 120 L420 10 L540 110 L640 50 L760 170 L840 120 L840 980 Z" fill="url(#mt)"/>' +   /* shows only while the painting loads */
+    '<image href="/pics/snow-map-mountain.webp" x="0" y="0" width="840" height="980" preserveAspectRatio="xMidYMid slice"/>' +   /* RULES 17: the painted mountain (order SNOW3, item 1) */
     '<path d="' + path + '" fill="none" stroke="#8aa2c4" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 16"/>';
   B.chapters.forEach((c, i) => {
     const p = pts[i], lv = c.levels, n = lv.filter(id => P.lv[id] && P.lv[id].pass).length, open = i === 0 || n > 0 || passedIn(B.chapters[i - 1].id) || c.id === cur.id;
@@ -109,9 +110,11 @@ function map() {
       '<text class="sl-lab" x="' + (p.x + (L ? -46 : 46)) + '" y="' + (p.y + 24) + '" text-anchor="' + (L ? 'end' : 'start') + '" font-size="19" fill="#41506e">' + n + ' of ' + lv.length + ' marked' + (raced ? ' · race won' : '') + '</text></g>';
   });
   const vill = Math.min(24, done);
-  svg += '<g transform="translate(300 940)">';
-  for (let i = 0; i < 8; i++) { const lit = i < Math.ceil(vill / 3); svg += '<g transform="translate(' + i * 32 + ' 0)"><path d="M0 0 L0 -20 L13 -32 L26 -20 L26 0 Z" fill="#7a4f2c"/><path d="M-3 -19 L13 -34 L29 -19" fill="none" stroke="#fff" stroke-width="5"/><rect x="9" y="-15" width="8" height="8" fill="' + (lit ? '#ffd54a' : '#3a2a1a') + '"/></g>'; }
-  svg += '<text x="128" y="30" text-anchor="middle" font-size="22" font-weight="800" fill="#1f2a44">Pinewood Hollow</text></g></svg>';
+  /* the village lights up as he marks the mountain: a warm glow over the painted windows, one more for every 3 levels (light only, RULES 17) */
+  const WIN = [[92, 900], [152, 893], [300, 910], [342, 905], [480, 900], [545, 905], [688, 896], [742, 898]];
+  svg += '<defs><radialGradient id="vg"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset=".45" stop-color="#ffc94a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb02e" stop-opacity="0"/></radialGradient></defs>';
+  WIN.forEach((w, i) => { if (i < Math.ceil(vill / 3)) svg += '<circle class="sl-vglow" cx="' + w[0] + '" cy="' + w[1] + '" r="30" fill="url(#vg)"/>'; });
+  svg += '<text class="sl-lab" x="428" y="970" text-anchor="middle" font-size="22" font-weight="800" fill="#1f2a44">Pinewood Hollow</text></svg>';
   const gear = GEAR.filter(g => chOf(g.ch)).map(g => '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + (has(g.id) ? esc(g.what) : 'Win the race on slope ' + chOf(g.ch).id.slice(1)) + '</span></li>').join('');
   const race = passedIn(cur.id) && !P.races[cur.id];
   ui.innerHTML = '<div class="sl-mappage"><div class="sl-mapcol">' + svg + '</div><div class="sl-side">' +
