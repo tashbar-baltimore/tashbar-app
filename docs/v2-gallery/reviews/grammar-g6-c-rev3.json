@@ -1,0 +1,126 @@
+{
+ "batch": "GRAM-G6-C",
+ "reviewer": "REV3 (session_011PPoh5VgKPRztGd3BkrBgd); built none of the grammar",
+ "date": "2026-12-17",
+ "kind": "two-right test on every item (dump of hook, warm, we, ladder, big, oops, mixed, check), played G2ONLY=grammar/g6-11..g6-15 at 1366 and 390 with misses (10 ok, 0 fail), STDAUDIT run",
+ "how": "Every blank tried with each choice: progressive by its time word and its subject (was/were), lie/lay, sit/set, rise/raise by 'what?' (none of the other pair's right form is offered as a decoy where it would fit), subject or object by covering the other name, antecedents by what the pronoun stands for, its/it's, your/you're, their/they're/there, whose/who's by expanding the contraction.",
+ "lessons": {
+  "grammar/g6-11": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Each blank has one time clue (Look!, At noon yesterday, Tomorrow at six) and one agreeing helper (was with Akiva, were with you)."
+   ]
+  },
+  "grammar/g6-12": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Where 'set' would also fit (Please ___ the coats on the bed; Ezra is ___ the plates), set or setting is never a choice; the third choice comes from another pair."
+   ]
+  },
+  "grammar/g6-13": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every blank checked by covering the other name. 'Myself' as Binyamin's slip is a believable mistake."
+   ]
+  },
+  "grammar/g6-14": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every 'What does the bold word stand for?' has one antecedent; the big step's 'Tap the pronoun and its antecedent' is them, fathers."
+   ]
+  },
+  "grammar/g6-15": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Skill 3: the 'I can' says 'its, it's, your or you're', but half the lesson is their/they're/there and whose/who's (L20-L26, check2, 3, 6, 7, 8 and the big steps). Name all four pairs: 'I can choose the right sound-alike: its/it's, your/you're, their/they're/there, whose/who's.'",
+    "Small (words): check7 Binyamin's right reason 'Whose. Who is turn? No.' is hard to read; 'Whose. Who is turn? That makes no sense.'"
+   ]
+  }
+ },
+ "result": "Pass: all five lessons, 0 wrong answers, no score below 3 (g6-15 skill 3, its 'I can' names two of its four pairs).",
+ "top3_for_builder": [
+  "g6-15 'I can' names all four pairs it teaches.",
+  "g6-15 check7: 'Who is turn? That makes no sense.'",
+  "None else."
+ ]
+}
