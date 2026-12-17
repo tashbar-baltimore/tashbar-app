@@ -19,7 +19,9 @@ for (const f of ['qs.js', 'maker.js', 'credits.js'].concat(fs.readdirSync(path.j
     assets[key] = 'data:' + MIME[path.extname(abs).toLowerCase()] + ';base64,' + fs.readFileSync(abs).toString('base64'); }
 }
 let html = read('index.html');
-html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, f) => '<style>\n' + read(f) + '\n</style>');
+/* fonts the style sheet names (url(../../lib/fonts/x.woff2)) go inside too, so the emailed file looks the same with no internet */
+const inlineFonts = css => css.replace(/url\(([^)'"]+\.woff2)\)/g, (m, u) => { const abs = path.join(DIR, u); return fs.existsSync(abs) ? 'url(data:font/woff2;base64,' + fs.readFileSync(abs).toString('base64') + ')' : m; });
+html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, f) => '<style>\n' + inlineFonts(read(f)) + '\n</style>');
 html = html.replace(/<script id="([^"]+)" src="([^"]+)"><\/script>/g, (_, id, f) => `<script id="${id}">\n${safe(read(f))}\n</script>`);
 const head = `<script id="qs-assets">window.ASSETS = ${safe(JSON.stringify(assets))};\nwindow.R = p => window.ASSETS[p] || p;</script>\n`;
 html = html.replace('<script id="qs-credits">', head + '<script id="qs-credits">');
