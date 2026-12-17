@@ -74,7 +74,7 @@ module.exports = async function (browser) {
       const ppl = await pg.$$eval('.gk-pay .gk-who', els => els.map(e => { const r = e.getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; }));
       const card = await pg.$eval('.gk-paycard', e => { const r = e.getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; });
       ppl.forEach((a, i) => { if (a[0] < -1 || a[1] > w + 1) bad.push('a payoff person is cut off at the edge');
-        const ox = Math.min(a[1], card[1]) - Math.max(a[0], card[0]), oy = Math.min(a[3], card[3]) - Math.max(a[2], card[2]); if (ox > (a[1] - a[0]) * 0.12 && oy > (a[3] - a[2]) * 0.15) bad.push('a payoff person stands behind the card');
+        const ox = Math.min(a[1], card[1]) - Math.max(a[0], card[0]), oy = Math.min(a[3], card[3]) - Math.max(a[2], card[2]); if (ox > (a[1] - a[0]) * 0.12 && oy > (a[3] - a[2]) * 0.3) bad.push('a payoff person stands behind the card');
         ppl.slice(i + 1).forEach(b => { const o = Math.min(a[1], b[1]) - Math.max(a[0], b[0]); if (o > Math.min(a[1] - a[0], b[1] - b[0]) / 3) bad.push('two payoff people overlap by more than a third'); }); });
       const c1 = await pg.evaluate(() => window.__cancel);
       await pg.click('.gk-payok'); if (await pg.$('.gk-pay')) bad.push('the payoff button did not close it');

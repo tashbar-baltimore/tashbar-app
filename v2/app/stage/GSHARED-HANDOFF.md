@@ -27,8 +27,12 @@ session_011PPoh4jKpjcEYdBV1QDTVD took the open seat 2026-12-17 13:52 UTC (REV3-5
 - GSHARED.md: three different paintings, ground, focus, hide your own gold button during a miss, GKIT.hush. MISTAKES 90 added. The same mistake is in 4 games' map() (`S.speak('')` in case, sky-bridges, snowline, yard): the seats see it in MISTAKES 90 (not my files).
 - Looked at 1366 and 390: the opening's scene 2 shows the walled quarter on the hill with the father and son; the payoff shows the quarter, the family and the workers in the foreground beside the card.
 
+## GSHARED-1-FIX: PASS (2G2, 0 wrong) 2026-12-17 16:30
+- Its small note fixed: on phones the payoff people stand with their feet just behind the card's top edge (ground 19%), so they read as standing in front, never floating; the test allows a person's lower third behind the card. Kit test OK at both sizes; looked at 390.
+- CHANGES.md lines written.
+
 ## Exact next step
-1. GSHARED-1-FIX re-review asked (15:30): when it comes back, fix every point, run `node v2/tests/game-kit.js` again.
+1. Nothing waits on GSHARED. Help game seats switch to GKIT only through their own seats (take a quiet seat over properly); answer kit questions in GSHARED.md.
 2. While it waits (no new building): help a quiet game seat switch to GKIT only if its seat is quiet 2+ hours (take that seat over properly first), or review the oldest batch you did not build.
 
 ## How to run the checks

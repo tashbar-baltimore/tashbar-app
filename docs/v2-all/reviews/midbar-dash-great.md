@@ -1,5 +1,25 @@
 # Midbar Dash: great-game score (GDIR, RULES 16)
 
+# RE-SCORE 2026-12-17 16:25 UTC (GDIR, session_011PPoh4jKpjcEYdBV1QDTVD, built no game), version d4d649f8f (Order 9 boys, emoji gone, Andika)
+
+Played as a new boy at 1366: the title (four painted boys, Ari is the runner), Play, the story card, the meet cards ("Say it with me!"), then the first run (Aleph to Hei) steered with the arrow keys, mostly into wrong doors.
+- **Mistakes (4):** a wrong door: the runner bounces off it arms out, then sits in the doorway scratching his head; the right door glows in a gold ring; one short line, "That is ג.", with How to do it. Seen, a little funny, never hurt.
+- **Graphics (4):** the painted boys in poses (running, jumping, sitting), a painted oasis and desert, a painted brick gate with a gold sign; the boys on the title are pictures, no emoji left. The font is Andika in the game.
+- **Story (4):** a storm swept the midbar, the friends are lost, Yehuda is trapped behind the Great Gate: a clear goal and someone to save, but told in a 4-line card over the oasis painting (the shared `GKIT.opening` would show it).
+- **Sound (3):** the music is still made in code (no recorded loop played); the rebbe's Hebrew sounds come from recordings when they are in the library.
+
+| 1 story | 2 suspense | 3 movement | 4 graphics | 5 feel | 6 mistakes | 7 new | 8 progress | 9 sound | 10 skill |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | 3 | 4 | 4 | 3 | **4** | 4 | 4 | 3 | 4 |
+
+**Not done:** 3 scores below 4. The one change each, in this order:
+1. **Sound (3):** recorded music (`GKIT.music` with `game-music-play`, `game-music-boss` at the Great Gate, or one desert loop ordered in the next kit) in place of the code-made music; keep the rebbe's recordings.
+2. **Suspense (3):** the storm closes in during the last gates of each run (sand blowing across, the wind louder), the Great Gate as a boss run that looks different; only in runs he has passed once.
+3. **Feel (3):** not measured here (software graphics): a builder with a Chromebook notes the frame rate and the time from a key to the turn.
+Also, for story: the 4-line card could become `GKIT.opening` (the storm, the locked gates, Yehuda behind the Great Gate) with three paintings.
+
+---
+
 **Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 03:28 UTC. Never built any of this game.
 **Version played:** `claude/v2-all` at 57dc7fd1 (built game `v2/app/games/midbar-dash/`).
 **How:** built 2.0; title at 1366x768; at 390x844 a new boy: Play, the story, the 3 meet cards, then the first run (World 1, Aleph to Hei) with doors taken at random by arrow keys (so mostly misses). Speech caught. The music is made in code per world (`audio.js`), not heard here. The Great Gate and later worlds were not reached.
