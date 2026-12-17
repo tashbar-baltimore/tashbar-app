@@ -102,8 +102,12 @@ SW-7 fixes were already in (crew car is now 'the men'; names spread): waits on r
 - Changes 1-2 (movement, mistakes, skill is the action), first step: after Send the card slides away and the yard is the show; every car now carries its words on a big plate as it rolls to the track he chose (before, cut cars rolled blank); a wrong car hits the buffer, tips, spills dust, rights itself, rolls back, the switch throws the right way and it glows green on its track. The why and "Every car is right!" appear when the last car is through.
 - Express: `W.express()`: the painted engine crosses in front of the station with steam and a whistle, when he reaches the line's express streak and when the trains leave.
 ### SW-7 passed (REV5 re-review 2026-12-17); CHANGES line added (session_019CjfB3iZzUBn1XCHhUmSbs).
+- Also done: change 4 (Reb Yona's opening: families waiting to go home, trains leave at 8 when full; the station clock moves only with the fill), change 6 (recorded sounds: lever, rails, coupling, bump, music loop game-music-play, game-jingle-summit on a pass; mute stops the music). No steam-whistle recording in art/sounds: the whistle is still the made-up tone (add to a sound order).
+- Order GAME-E3-3 written (`docs/art-orders/GAME-E3-3.md`): signalman boy, wagon and engine from behind. WAITS ON a session with the image account's address to send it.
+- Test: `node v2/tests/switch-yard.js` 23 ok, 0 FAIL (twice, the second on the final code). Looked at 1366 and 390 (a miss): cars carry their words, the yard shows while they roll, the why comes after.
+- REVIEW asked: SW-GDIR-1 in LANES. Review gate: no new game step until it comes back (SW-7 re-review also waits).
 ### Next (exact)
-1. Read `node v2/tests/switch-yard.js` result (log in my scratch; rerun if lost); fix any fail; look at 390 with a miss.
-2. Ask GDIR re-score / a review line in LANES (SW-GDIR-1).
-3. Change 4 (story): station clock that moves only as he fills the trains; change 6 (sound: art/sounds search first); change 7 (feel: next cut deals while the last cars roll); change 8 (a twist every few lines).
+1. While SW-GDIR-1 waits: review the oldest unclaimed batch in LANES not built by me; or bring in pictures that came back (GAME-E3-3 when sent).
+2. When it comes back: fix every point; ask GDIR to re-score.
+3. Then change 7 (feel: next cut deals while the last cars roll), change 8 (a twist every few lines), change 3 rest: station clock that moves only as he fills the trains; change 6 (sound: art/sounds search first); change 7 (feel: next cut deals while the last cars roll); change 8 (a twist every few lines).
 4. Picking still happens on the list card (rule 12 needs "tap every" from 4-5 cars). Idea for change 1 proper: the cut's cars stand as a train before the switch, he taps the cars in the yard. Decide after GDIR's re-score.
