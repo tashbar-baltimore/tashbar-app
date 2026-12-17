@@ -9,7 +9,78 @@
 const fs = require('fs'), path = require('path');
 const OUT = path.join(__dirname, 'ws-bank.js');
 const CH = (n) => 'c' + Math.min(8, Math.ceil(n / 4));   /* 4 units a slope: units 1-4 slope 1 ... units 29-30 slope 8 */
-const BLOCK = {   /* 'WS3:fit:word' -> reason (answer-key review 1, 2026-12-16) */
+const BLOCK = {
+  /* two-right test, 1G (session_01RmCu9rTXJiqNb2AiF6bhbF) 2026-12-17: each wrong gate put in the sentence or pile; these had a second right answer */
+  'WS17:fit:first': 'hurt also fits (Dovid was hurt in line)',
+  'WS17:fit:shirt': 'churn also fits (a clean white churn)',
+  'WS18:fit:store': 'port also fits (milk at the port)',
+  'WS19:fit:steer': 'clear also fits (clear the van)',
+  'WS21:fit:shout': 'howl also fits',
+  'WS22:fit:coin': 'boy also fits (a boy on the rug)',
+  'G1U1:fit:mat': 'map also fits',
+  'G1U2:fit:win': 'pin also fits',
+  'G1U2:fit:zip': 'tip also fits',
+  'G1U3:fit:mop': 'top also fits',
+  'G1U3:fit:pot': 'dot also fits',
+  'G1U3:fit:log': 'dog also fits',
+  'G1U3:fit:dot': 'dog also fits',
+  'G1U4:fit:bed': 'red also fits (in red)',
+  'G1U4:fit:net': 'jet also fits',
+  'G1U4:fit:pet': 'get also fits',
+  'G1U4:fit:jet': 'net also fits',
+  'G1U4:fit:pen': 'pet and hen also fit',
+  'G1U5:fit:bug': 'bun also fits',
+  'G1U5:fit:cup': 'bug also fits',
+  'G1U5:fit:nut': 'bug also fits',
+  'G1U5:fit:hut': 'nut also fits',
+  'G1U5:fit:cub': 'cup and tub also fit',
+  'G1U6:fit:flag': 'frog also fits',
+  'G1U6:fit:plum': 'drum also fits',
+  'G1U6:fit:clap': 'jump also fits',
+  'G1U6:fit:nest': 'belt also fits',
+  'G1U7:fit:shop': 'ship also fits',
+  'G1U7:fit:dish': 'fish also fits',
+  'G1U8:fit:catch': 'match and patch also fit',
+  'G1U9:fit:cake': 'cape also fits',
+  'G1U9:fit:make': 'bake also fits',
+  'G1U10:fit:ride': 'hide also fits',
+  'G1U10:fit:hide': 'hike also fits',
+  'G1U11:fit:bone': 'home also fits',
+  'G1U11:fit:rope': 'bone also fits',
+  'G1U11:fit:note': 'bone also fits',
+  'G1U11:fit:joke': 'home also fits',
+  'G1U11:fit:stone': 'bone also fits',
+  'G1U11:fit:tube': 'cube also fits',
+  'G1U12:fit:we': 'he also fits (Can he go?)',
+  'G1U14:fit:fly': 'cry also fits',
+  'G1U14:fit:cry': 'try also fits',
+  'G1U14:fit:try': 'dry also fits',
+  'G1U14:fit:right': 'light also fits',
+  'G1U14:fit:tight': 'light also fits',
+  'G1U15:fit:car': 'cart and jar also fit',
+  'G1U15:fit:star': 'car also fits',
+  'G1U15:fit:farm': 'fork also fits',
+  'G1U15:fit:cart': 'corn also fits',
+  'G1U16:fit:boy': 'toy also fits',
+  'G1U16:fit:toy': 'boy also fits',
+  'G4U10:fit:kindly': 'gladly also fits',
+  'G5U3:fit:hue': 'plume also fits',
+  'G5U15:fit:equator': 'crater also fits',
+  'G5U21:fit:scientific': 'safety and serious also fit',
+  'G5U23:fit:prejudge': 'misjudge also fits',
+  'G5U25:fit:confusion': 'discussion also fits',
+  'G5U27:fit:bicycle': 'tricycle and unicycle also fit',
+  'G5U27:fit:tricycle': 'bicycle and unicycle also fit',
+  'G5U28:fit:unbelievable': 'enjoyable also fits',
+  'G5U28:fit:sensible': 'suitable also fits',
+  'G5U28:fit:capable': 'likable also fits',
+  'G5U21:sort:carefully': 'has ful too (two piles)',
+  'G5U22:sort:council': 'a group of people or a thing',
+  'G5U22:sort:poll': 'a thing or an idea',
+  'G5U22:sort:waste': 'an action or a thing',
+  'G4U15:sort:railroad': 'a place or a thing',
+  'G4U15:sort:lookout': 'a place or a thing',
+  'G5U12:rhyme:jewel': 'fool, a "does not rhyme" gate, rhymes with fuel in many accents (1G, 2026-12-17)',   /* 'WS3:fit:word' -> reason (answer-key review 1, 2026-12-16) */
   'WS1:fit:six': 'bad also fits', 'WS4:fit:cape': 'cap also fits', 'WS9:fit:catch': 'bring also fits', 'WS10:fit:shred': 'scrape and split also fit',
   'WS14:fit:leaf': 'bee also fits', 'WS12:fit:cry': 'lie also fits', 'WS10:fit:scratch': 'decoy reads oddly',
   'WS11:rhyme:hay': 'weigh also rhymes', 'WS12:rhyme:cry': 'tie also rhymes', 'WS12:rhyme:tie': 'try also rhymes', 'WS13:rhyme:grow': 'toe also rhymes',
@@ -38,10 +109,14 @@ GRADES.forEach((g) => { const dir = path.join(__dirname, '..', '..', 'g' + g + '
     let U = null; const WSU = (u) => { U = u; }; new Function('WSU', fs.readFileSync(f, 'utf8'))(WSU); units.push({ g, n, U });
   } });
 /* words that sound the same are never two gates of one "which gate says it?" (review rule: no two read gates sound the same) */
-const HOMO = [['medal','metal','meddle'],['desert','dessert'],['pedal','peddle'],['there','their','they\u2019re'],['your','you\u2019re'],['its','it\u2019s'],['wheel','we\u2019ll'],['heed','he\u2019d'],['weave','we\u2019ve'],['aisle','I\u2019ll'],['to','too','two'],['there','their'],['knew','new'],['know','no'],['right','write'],['hear','here'],['see','sea'],['son','sun'],['won','one'],['eight','ate'],['for','four'],['by','buy'],['blue','blew'],['road','rode','rowed'],['meet','meat'],['week','weak'],['pair','pear'],['plane','plain'],['tail','tale'],['mail','male'],['sail','sale'],['wait','weight'],['way','weigh'],['hole','whole'],['flour','flower'],['peace','piece'],['break','brake'],['steal','steel'],['bear','bare'],['dear','deer'],['hair','hare'],['made','maid'],['night','knight'],['not','knot'],['wood','would'],['threw','through'],['cent','scent','sent'],['nose','knows'],['rain','reign','rein'],['sore','soar'],['stair','stare'],['toe','tow'],['waste','waist'],['wear','where','ware'],['which','witch'],['weather','whether'],['ant','aunt'],['berry','bury'],['board','bored'],['cell','sell'],['chews','choose'],['feat','feet'],['flea','flee'],['grown','groan'],['heal','heel'],['hour','our'],['knead','need'],['loan','lone'],['missed','mist'],['pail','pale'],['pain','pane'],['passed','past'],['peak','peek'],['poor','pour'],['real','reel'],['role','roll'],['scene','seen'],['seam','seem'],['sew','so','sow'],['stake','steak'],['tide','tied'],['whine','wine'],['sight','site'],['dew','due','do'],['die','dye'],['fair','fare'],['hall','haul'],['high','hi'],['inn','in'],['mane','main'],['pause','paws'],['rap','wrap'],['sole','soul'],['some','sum'],['tea','tee'],['throne','thrown'],['ring','wring'],['be','bee'],['beet','beat'],['creak','creek'],['flew','flu'],['great','grate'],['heard','herd'],['lie','lye'],['oar','or','ore'],['plum','plumb'],['rays','raise'],['read','reed'],['red','read'],['rose','rows'],['side','sighed'],['tense','tents'],['wail','whale'],['we','wee'],['ball','bawl'],['course','coarse'],['guessed','guest'],['pedal','peddle'],['medal','meddle'],['bread','bred'],['days','daze'],['close','clothes'],['gate','gait'],['higher','hire'],['morning','mourning'],['prays','praise'],['rung','wrung'],['mussel','muscle'],['vain','vane','vein'],['wade','weighed'],['bolder','boulder'],['wheel','weal'],['allowed','aloud'],['ceiling','sealing'],['cereal','serial'],['cheap','cheep'],['chili','chilly'],['hay','hey'],['hymn','him'],['isle','aisle'],['jeans','genes'],['pole','poll'],['seas','sees','seize'],['tacks','tax'],['tow','toe'],['urn','earn'],['yoke','yolk'],['lead','led'],['loot','lute'],['moose','mousse'],['nun','none'],['pact','packed'],['root','route'],['rote','wrote'],['sweet','suite'],['wax','whacks'],['bald','bawled'],['band','banned'],['find','fined'],['mind','mined'],['tide','tied'],['patience','patients'],['prince','prints'],['presence','presents'],['guessed','guest']];
+const HOMO = [['medal','metal','meddle'],['desert','dessert'],['pedal','peddle'],['there','their','they\u2019re'],['your','you\u2019re'],['its','it\u2019s'],['wheel','we\u2019ll'],['heed','he\u2019d'],['weave','we\u2019ve'],['aisle','I\u2019ll'],['to','too','two'],['there','their'],['knew','new'],['know','no'],['right','write'],['hear','here'],['see','sea'],['son','sun'],['won','one'],['eight','ate'],['for','four'],['by','buy'],['blue','blew'],['road','rode','rowed'],['meet','meat'],['week','weak'],['pair','pear'],['plane','plain'],['tail','tale'],['mail','male'],['sail','sale'],['wait','weight'],['way','weigh'],['hole','whole'],['flour','flower'],['peace','piece'],['break','brake'],['steal','steel'],['bear','bare'],['dear','deer'],['hair','hare'],['made','maid'],['night','knight'],['not','knot'],['wood','would'],['threw','through'],['cent','scent','sent'],['nose','knows'],['rain','reign','rein'],['sore','soar'],['stair','stare'],['toe','tow'],['waste','waist'],['wear','where','ware'],['which','witch'],['weather','whether'],['ant','aunt'],['berry','bury'],['board','bored'],['cell','sell'],['chews','choose'],['feat','feet'],['flea','flee'],['grown','groan'],['heal','heel'],['hour','our'],['knead','need'],['loan','lone'],['missed','mist'],['pail','pale'],['pain','pane'],['passed','past'],['peak','peek'],['poor','pour'],['real','reel'],['role','roll'],['scene','seen'],['seam','seem'],['sew','so','sow'],['stake','steak'],['tide','tied'],['whine','wine'],['sight','site'],['dew','due','do'],['die','dye'],['fair','fare'],['hall','haul'],['high','hi'],['inn','in'],['mane','main'],['pause','paws'],['rap','wrap'],['sole','soul'],['some','sum'],['tea','tee'],['throne','thrown'],['ring','wring'],['be','bee'],['beet','beat'],['creak','creek'],['flew','flu'],['great','grate'],['heard','herd'],['lie','lye'],['oar','or','ore'],['plum','plumb'],['rays','raise'],['read','reed'],['red','read'],['rose','rows'],['side','sighed'],['tense','tents'],['wail','whale'],['we','wee'],['ball','bawl'],['course','coarse'],['guessed','guest'],['pedal','peddle'],['medal','meddle'],['bread','bred'],['days','daze'],['close','clothes'],['gate','gait'],['higher','hire'],['morning','mourning'],['prays','praise'],['rung','wrung'],['mussel','muscle'],['vain','vane','vein'],['wade','weighed'],['bolder','boulder'],['wheel','weal'],['allowed','aloud'],['ceiling','sealing'],['cereal','serial'],['cheap','cheep'],['chili','chilly'],['hay','hey'],['hymn','him'],['isle','aisle'],['jeans','genes'],['pole','poll'],['seas','sees','seize'],['tacks','tax'],['tow','toe'],['urn','earn'],['yoke','yolk'],['lead','led'],['loot','lute'],['moose','mousse'],['nun','none'],['pact','packed'],['root','route'],['rote','wrote'],['sweet','suite'],['wax','whacks'],['bald','bawled'],['band','banned'],['find','fined'],['mind','mined'],['tide','tied'],['patience','patients'],['prince','prints'],['presence','presents'],['guessed','guest'],['affect','effect'],['council','counsel'],['manner','manor'],['peer','pier'],['pray','prey'],['stationary','stationery'],['clause','claws'],['colonel','kernel'],['caught','cot'],['currant','current'],['presence','presents'],['waist','waste'],['when','win'],['fuel','fool']];   /* 2026-12-17 (1G): pairs a pronouncing dictionary found among the bank words (docs/v2-all/program/snow-sound.py), and pairs said alike in many accents (caught/cot, when/win) */
+/* words that rhyme by sound but not by their last letters: never a 'does not rhyme' gate (2026-12-17, 1G: see had me and he as wrong gates) */
+const ALSO_RHYME = { see: ['me', 'he', 'we', 'be', 'she', 'key', 'tea', 'sea', 'pea'], bee: ['me', 'he', 'we', 'be', 'she', 'key', 'tea', 'sea', 'pea'], tree: ['me', 'he', 'we', 'be', 'she', 'key', 'tea', 'sea', 'pea'], go: ['so', 'no', 'toe', 'snow', 'grow', 'row', 'show', 'low', 'blow', 'boat'], my: ['pie', 'tie', 'high', 'sigh', 'lie', 'bye'], cake: ['break', 'steak'], day: ['they', 'grey', 'weigh', 'hey'] };
+/* units whose piles a printed card cannot show: every card is said two ways with no sentence (MISTAKES 3b) */
+const NOSORT = { G5U18: 'first or last part loud: contest, present, desert ... are each said both ways' };
 const SAME = {}; HOMO.forEach((g) => g.forEach((w) => { SAME[w] = (SAME[w] || []).concat(g.filter((x) => x !== w)); }));
 const clean = (w) => { const t = String(w).trim().replace(/'/g, '\u2019');   /* plain words, and contractions with their apostrophe (Level 5 Unit 9: doesn’t, I’ve) */
-  const x = /^[a-z]+$/i.test(t) || /^[a-z]+\u2019[a-z]+$/i.test(t) ? (/^I(\u2019|$)/.test(t) ? 'I' + t.slice(1).toLowerCase() : t.toLowerCase()) : ''; return NOTWORD[x] ? '' : x; };
+  const x = /^[a-z]+$/i.test(t) || /^[a-z]+\u2019[a-z]+$/i.test(t) ? (/^I(\u2019|$)/.test(t) ? 'I' + t.slice(1).toLowerCase() : t.toLowerCase()) : ''; return NOTWORD[x] || (/^[A-Z][a-z]/.test(t) && !/^I(\u2019|$)/.test(t)) ? '' : x; };   /* a name (June, Shabbos) is never a gate: the gates are lower case (1G 2026-12-17) */
 const gate = (t) => String(t).replace(/^a prefix that means /, '').replace(/, | or /g, '/');   /* a short board: 'a prefix that means again' -> again */   /* a sound group on a ski gate: sh, ch or tch -> sh/ch/tch */
 function dist(a, b) {   /* edit distance, with a bonus for the same first and last letters */
   const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i].concat(Array(n).fill(0)));
@@ -63,13 +138,13 @@ units.forEach(({ g, n, U }) => {
   words.concat(extra).forEach((w) => { if (skip('read', w)) return; const dd = nearest(w, pool, 2); if (dd.length === 2) items.push(['read', w].concat(dd)); });
   /* sort: which sound or team? (the lesson's own group names) */
   const taps = U.groups.map((g) => gate(g.tap));
-  if (taps.length >= 2) words.forEach((w) => { if (skip('sort', w)) return; items.push(['sort', w, groupOf[w]].concat(taps.filter((t) => t !== groupOf[w]))); });
+  if (taps.length >= 2 && !NOSORT[id]) words.forEach((w) => { if (skip('sort', w)) return; items.push(['sort', w, groupOf[w]].concat(taps.filter((t) => t !== groupOf[w]))); });
   /* fit: her sentences; the other gates are words of the unit from the other groups */
   Object.keys(U.SENT || {}).forEach((w0) => { const w = clean(w0), s = String(U.SENT[w0]); if (!w || skip('fit', w) || s.indexOf('___') < 0) return;
     const other = words.filter((x) => x !== w && groupOf[x] !== groupOf[w]), dd = nearest(w, other.length >= 2 ? other : words, 2);
     if (dd.length === 2) items.push(['fit', s.replace('___', '_'), w].concat(dd)); });
   /* rhyme: her rhymes (a word, the rhymes, the words that do not) */
-  (U.RHY || []).forEach((r) => { const rt = clean(r[1][0]), wr = (r[2] || []).map(clean).slice(0, 2); if (!rt || !clean(r[0]) || wr.length < 2 || skip('rhyme', rt)) return; items.push(['rhyme', clean(r[0]), rt].concat(wr)); });
+  (U.RHY || []).forEach((r) => { const rt = clean(r[1][0]), wr = (r[2] || []).map(clean).filter(Boolean).slice(0, 2); if (!rt || !clean(r[0]) || wr.length < 2 || skip('rhyme', rt)) return; items.push(['rhyme', clean(r[0]), rt].concat(wr)); });
   const EX = g !== 2 ? {} : { 1: 'Short a: cat. Short i: sit.', 3: 'gr is an r-blend: grab. st is an s-blend: stop. fl is an l-blend: flag.' };   /* review 2: the lesson's first example did not help him sort */
   const ex = EX[n] || (U.teach && U.teach[0] ? String(U.teach[0].end).replace(/<[^>]+>/g, '') : '');
   /* a contraction's two long words, from her sentence's hint: doesn’t → does not (help shows doesn’t = does + not) */
@@ -102,7 +177,7 @@ units.forEach(({ g, n, U }) => {
     Object.keys(U.SENT || {}).forEach((w0) => { const w = clean(w0), st = String(U.SENT[w0]); if (!w || skip('fit', w) || st.indexOf('___') < 0) return;
       const dd = nearest(w, words.filter((x) => x !== w), 2); if (dd.length === 2) items.push(['fit', st.replace('___', '_'), w].concat(dd)); });
     words.forEach((w) => { const fam = RIME.find((r) => r.indexOf(w) > 0); if (!fam || skip('rhyme', w)) return; const tgt = fam[0];
-      const wr = words.filter((x) => fam.indexOf(x) < 0 && x.slice(-2) !== w.slice(-2)).sort((a, b) => dist(w, a) - dist(w, b)).slice(0, 2);
+      const wr = words.filter((x) => fam.indexOf(x) < 0 && x.slice(-2) !== w.slice(-2) && !(ALSO_RHYME[tgt] || []).includes(x)).sort((a, b) => dist(w, a) - dist(w, b)).slice(0, 2);
       if (wr.length === 2) items.push(['rhyme', tgt, w].concat(wr)); });
     const note = U.teach && U.teach[0] && U.teach[0].note ? String(U.teach[0].note).replace(/<[^>]+>/g, '') : '';
     const RULE1 = { 6: 'Two sounds side by side at the start make a blend: f and l in flag.', 7: 'Two letters, one sound: sh in ship, th in thin.',
