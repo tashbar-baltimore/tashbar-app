@@ -234,8 +234,8 @@ async function paint(key, lit, ART, secret){   // secret: a land he finished (HE
   const pane = (a, b, cls) => { const d = document.createElement('div'); d.className = 'kkrp ' + (cls||''); [a, b].forEach((im, k) => { const i = im.cloneNode(); i.alt = ''; i.className = 'kkrh' + (k ? ' r' : ''); d.appendChild(i); }); return d; };
   const layer = document.createElement('div'); layer.className = 'kkroompic'; layer.setAttribute('aria-hidden', 'true');
   const wait = pane(w1, w2, 'wait'), glory = g1 && g2 ? pane(g1, g2, 'glory' + (sec ? ' secret' : '')) : null; layer.appendChild(wait); if(glory) layer.appendChild(glory);
-  // his lights: a land's skills spread over the room's spots (12 in every room), the same spot for the same skill every visit
-  const S = J.spots.length, L = lit.map((v, i) => { const sp = J.spots[Math.min(S-1, Math.floor((i + .5) * S / N))], d = document.createElement('div'); d.className = 'kkrl' + (v ? ' on' : '');
+  // his lights: a land's skills spread over the room's spots (12 in every room), the same spot for the same skill every visit; a phone (it sees the picture's middle) may have its own list, rooms.json `phone`
+  const SP = (innerWidth < innerHeight && J.phone && J.phone.length) ? J.phone : J.spots, S = SP.length, L = lit.map((v, i) => { const sp = SP[Math.min(S-1, Math.floor((i + .5) * S / N))], d = document.createElement('div'); d.className = 'kkrl' + (v ? ' on' : '');
     d.style.cssText = `left:${sp[0]}%;top:${sp[1]}%;width:${size}%;--d:${(i*.37)%2}s`; const a = off.cloneNode(), b = onI.cloneNode(); a.alt = b.alt = ''; a.className = 'off'; b.className = 'lit'; d.append(a, b); wait.appendChild(d); return {d, on: !!v}; });
   const lip = s1 && s2 ? (() => { const d = document.createElement('div'); d.className = 'kkroomlip'; d.setAttribute('aria-hidden', 'true'); d.appendChild(pane(s1, s2, 'stand')); return d; })() : null;
   let box = {s: 1, ox: 0, oy: 0};
