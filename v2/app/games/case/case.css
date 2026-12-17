@@ -94,3 +94,20 @@ button.cf-w:hover{background:#fff0c4}button.cf-w.on{background:#ffd54a;box-shado
 /* the clue's pin, drawn in CSS (no emoji, MISTAKES 10) */
 .cf-clue::before,.cf-pinned::before{content:'';display:inline-block;width:.7em;height:.7em;margin-right:.4em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#c0392b 60%,#7a1a10);box-shadow:0 2px 0 rgba(0,0,0,.25);vertical-align:.05em}
 .cf-hear svg{display:block;margin:auto}
+/* RULES 15 (GDIR change 1): a miss is seen on the note itself. The mistake flashes red and shakes, then turns into the right one in gold;
+   the right stamp gets a glowing outline; the letter's parts slide into order; one short line and Next under it. */
+@keyframes cfShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+@keyframes cfPop{0%{transform:scale(.6);opacity:.2}60%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+@keyframes cfRing{0%,100%{box-shadow:0 0 0 4px #ffc93a,0 0 18px 4px rgba(255,190,40,.8)}50%{box-shadow:0 0 0 7px #ffc93a,0 0 30px 10px rgba(255,190,40,.55)}}
+@keyframes cfSlide{0%{transform:translateX(-30px);opacity:0}100%{transform:none;opacity:1}}
+button.cf-w.no,button.cf-w.no:hover{background:#ffc9bd;box-shadow:inset 0 -3px 0 #d06a50}
+.cf-w.bad,.cf-gap.bad{background:#ffb4a4;color:#a3200f;animation:cfShake .55s ease-in-out}
+.cf-w.bad s{text-decoration-thickness:4px;text-decoration-color:#c4210c}.cf-w .caret{color:#d0301a;font:900 1.5em "Andika",system-ui;line-height:0;vertical-align:-.25em;margin:0 1px}
+.cf-w.fixed.pop,.cf-gap.fixed.pop{background:#fff1b8;color:#1d6a2c;box-shadow:0 0 0 3px #f0b020,0 0 24px #ffd04a;animation:cfPop .55s ease-out}
+.cf-stamp.right{animation:cfRing 1.1s ease-in-out infinite;border-color:#c08a00}
+.cf-paper.clean{box-shadow:0 0 0 5px #4caf50,0 0 26px rgba(76,175,80,.7)}
+.cf-seal.bad li{color:#a3200f;text-decoration:line-through 3px}.cf-seal.fixed li{color:#1d6a2c;background:#fff1b8;border-radius:8px;animation:cfSlide .4s ease-out both}
+.cf-text.fixed{color:#1d6a2c;animation:cfPop .55s ease-out}
+.cf-after{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;background:rgba(255,250,240,.97);border-radius:20px;padding:8px 14px;box-shadow:0 6px 20px rgba(0,0,0,.3);animation:cfSlide .3s ease-out}
+.cf-short{margin:0;font-family:"Andika",Georgia,serif;font-size:23px;font-weight:700;color:#2b1d10;flex:1 1 300px}
+@media (max-width:600px){.cf-short{font-size:18px}.cf-after{padding:6px 10px;gap:8px}}
