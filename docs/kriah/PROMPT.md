@@ -29,31 +29,28 @@ order, proves he has it, finds every gap and closes it, with nothing random that
 Before each piece of work, write in your notes in one line what it is for in those words. After it, check the finished thing
 against that line, not against a nearby idea.
 
-## 2. Where it stands (2026-12-17, 04:40 UTC)
+## 2. Where it stands (2026-12-17, 23:00 UTC)
 
-Built on branch `claude/kriyah-system` (not live yet; it goes live as one pull request after the HoS looks at the preview):
+**Built, on branch `claude/kriyah-system`** (about 480 commits in the last 18 hours; every check and screen test passes). It is not live yet.
+- One course of 62 lessons in 9 lands, Alef to the Siddur Palace, with a record for each skill.
+- Placement, daily warm-ups, gap repair and gates.
+- Fixed, letter-checked item lists: nothing random.
+- The world: lessons in a painted 3D room per land, doors, people who react, the Warm-up Garden.
+- The library: 23 books.
+- The Chumash Hall.
+- The General's voice for every English line.
 
-- **One map of skills** (`public/course.js`): 62 lessons in 9 lands (the Letter Fortress ... the Siddur Palace), each lesson
-  naming the skills it teaches (`L:` letter, `N:` nekudah, `B:` beat, `RU:` rule, `PH:` siddur line).
-- **One record per skill** (`public/system.js`): solid = right the last 3 times on 2 days with no help; slipping = 2 of the last 4
-  wrong. Placement walks the course. Each day: a warm-up (slipping, then right-once, oldest first), then his lesson (review, I do,
-  we do, you do, check). Gates: 90% and every new skill read right; a land needs every skill right once. A skill that slips 3 times
-  in a row brings a short repair lesson, then straight back. A repair that fails twice becomes a "worth checking" line for the
-  grown-up. Blame goes to the skill his recent slips share. Crown jewels when a skill turns solid.
-- **Nothing random:** every item a boy reads comes from fixed, checked lists (`public/course-items.js`: 62 lessons, 1,400+
-  items, plus a BANK of 669 items for warm-ups and repairs). The random maker is gone.
-- **One ladder:** ranks = lands passed; the one-minute race never counts. `docs/kriah/ONE-LADDER.md` gives every old door its home.
-- **Proof:** `kriah-site/tests/check-items.js` (every item read letter by letter by an independent reader, `tools/item-check.js`),
-  `tests/spine.test.js`, `tests/sim-system.js` (made-up boys through all 62 lessons, every skill forgotten and repaired, placement
-  from every point), `tests/play-system.js` (the screens at 1366x768 and 390 wide). All pass.
-- **The rebbe's list:** `kriah-site/ITEMS-SPELLED.md` spells every item back, letter by letter, with its sound.
+**Live today on main** (up to 2026-12-17 06:18): the older version, plus round 1 of CHECK, 6 + 4 library books, Adon Olam, Morning brachos and chumash steps 1-4. Nothing live has changed since 06:18. The new system goes live as ONE pull request after the HoS looks at it.
 
-**What is not finished (this is your work):** see the seats. In short: the last old doors folded in, the chumash inside the one
-system, every one of the 62 lessons looked at as a boy and fixed, the Warm-up Garden and the library fed by the one record, one
-branch that passes every test, the preview the HoS looks at, and then the pull request that puts it live.
+**What holds it back: the HoS has not been able to look.**
+- The preview pages were made as artifacts on other builders' accounts. He cannot open an artifact made on another account, and a new session cannot remake one (233 files).
+- **This is the first job tonight (seat SHIP, step 0).**
 
-Live today (main) is the older version: brain.js steps, the checkup, Today's practice, the library, the chumash steps. Nothing a
-child has today may be lost (one-door rule: every old feature gets a home before its door is removed).
+**HOS QUESTIONS open (one line each, already asked; keep working):**
+- Who records the Hebrew in 53 of the 67 lesson openings (the rebbe, or someone he picks)? Until they are recorded, a boy who cannot read hears no Hebrew when most lessons open.
+- The rebbe's item list (`kriah-site/ITEMS-SPELLED.md`).
+
+**Every session starts fresh tonight, often on another account.** Every seat below may be taken over from its HANDOFF section if it has had no push for 2 hours, whatever name its row shows. Finish what the last session left half done first, then its exact next step. Never redo, never re-decide.
 
 ## 3. The seats (take the first OPEN one, top to bottom)
 
@@ -69,6 +66,16 @@ another seat's file, make the smallest change, say so in the commit message, and
 0. **THE WORLD (newest, HoS 2026-12-17 later): seats ROOMS-ART, ROOMS-WORLD, ROOMS-STAGE, HEART.** (Open. Take them first, in that order.) **Read `docs/kriah/WORLD-PLAN.md` on this branch: it is the plan, binding, and it says each seat's job and files.** In short: the kingdom stays alive outside for walking, choosing and celebrating; reading happens indoors in a cozy, astonishing room for each land behind a real door; each room lights up skill by skill as he makes it solid; floating icons, not buttons on the picture; everything that brings a struggling, anxious boy back with joy and worth, never with fear. The HoS: "make it 1,000 times better" than the 2.0 Royal Road. Nothing of it goes live before the HoS has looked at the preview.
 
    **Then seat VOICE (HoS 2026-12-17): the child never has to read English.** WORLD-PLAN section 8.
+
+**SHIP step 0, before everything else (HoS 2026-12-17): a preview link the HoS can open on his phone from any account.**
+1. Add a GitHub workflow on main (its own small pull request, like `v2-board.yml` for 2.0) that does the following, every 30 minutes when the branch changed and on "Run workflow":
+   - builds `kriah-site/public` from `claude/kriyah-system`, the same way `kriyah.yml` builds it;
+   - deploys it to a fixed Firebase Hosting **preview channel** of the site `kriyah-kingdom` (for example channel `preview`), never to the live site;
+   - writes the link in the run's summary.
+2. Put the link and the 5 things to try (`docs/kriah/HOS-PREVIEW-NOTE.html`) in the HANDOFF and in `docs/kriah/LANES.md`.
+3. Write one line for the HoS: "HOS LOOK: <link>".
+
+When he says yes, open the one pull request from `SHIP-PR-DRAFT.md`.
 
 1. **SHIP: one branch, green, the preview, the pull request.** (Open.) The seat that makes sure all of this reaches the children.
    - Keep `claude/kriyah-system` up to date with `origin/main` and with FRONT's `claude/lucid-gates-yf8of1` (merge them in, at least
