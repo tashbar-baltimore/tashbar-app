@@ -763,8 +763,12 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
   plaque (`KK.garden(p, g)` in tests/kk.js), play-library goes courtyard Library door -> "Read a page", play-fixpeg opens Extra practice
   from the grown-up page (`KK.adult`). Found and fixed (PRACTICE's screen, phone CSS only): Fix it now with a rule line pushed the gold
   button below a 390x844 screen (site.css, `@media (max-width:520px)`); looked at the picture after.
-- GitHub already plays every `kriah-site/tests/play-*.js` on a pull request that changes kriah-site (test.yml, PRACTICE #1503), and
-  tests/run.js runs spine.test, check-items, check-library and sim-system (sweep). Nothing to add.
+- GitHub plays every `kriah-site/tests/play-*.js` on a pull request that changes kriah-site. Changed 2026-12-17 (SHIP): play-lessons.js
+  takes ~45 minutes in one go (both sizes, 62 lessons), too long after 1.0's kit on part 1 (with its retry, past the 90-minute limit),
+  so the screens now run in their own job `kriyah` in test.yml, at the same time as the kit, on 5 machines: "other screens" and
+  play-lessons in 4 pieces (FROM/TO/SIZES). The check `test` needs it to pass when kriah-site changes. ALL SEATS: a new play-*.js
+  runs in "other screens" by itself; keep each under ~15 minutes. tests/run.js still runs spine.test, check-items, check-library,
+  sim-system (sweep).
 - **The HoS preview** (artifact on SHIP's account): https://claude.ai/artifact/Y9WmvWQaSRvQmMbADpwpRa (slug fc3b990a-f6e5-4ee3-853c-f3c2fbd4ea4d,
   version 1797485394-8fe0). Looked at in the real viewer: loads, pictures in, no errors. The note for the HoS (what changed, 5 things to
   try, what waits): https://claude.ai/artifact/HXeTw1yuzUPHogNiEEh4u5 (slug 85d99eb0-2931-4911-8f83-8cda4eb45c28), copy in `docs/kriah/HOS-PREVIEW-NOTE.html`.
