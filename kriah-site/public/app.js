@@ -74,7 +74,7 @@ function court(won){ if(!Gate) return home(); app.innerHTML=''; const w=K.S.with
   const heb = lt.length ? lt.map(t => mk && !/^(shuruk|cholamvav)$/.test(nk) ? t+mk : t).join(' ') : mk ? (/^(shuruk|cholamvav)$/.test(nk) ? 'מ'+mk : 'מ'+mk) : '';
   Gate.courtyard({rank:crown(R.name), read: L.t, heb, land: land.id, rose, won:!!won,
     line: rose ? (window.KriahHeart ? KriahHeart.rankLine(K.S, who||'', R.name) : `${who||'You'} ${who?'is':'are'} now ${/^[AEIOU]/.test(R.name)?'an':'a'} ${R.name}!`) : won ? `Great work today${who?', '+who:''}!` : (window.KriahCourse?KriahCourse.at(K.S):0) ? ((window.KriahHeart && KriahHeart.greet(K.S, today(), who||'')) || `Today: ${L.t}. ${land.line}`) : 'Your first lesson is ready. Today you start reading!',
-    onGo: d => { if(d==='read') startCourse(); else if(d==='garden') Gate.garden({onGo:g=>{ if(g==='court') court(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else if(g==='race') race(); else if(g==='listen'){ const E=['clap','first','blend'], n=K.S.earNext||0; K.S.earNext=(n+1)%3; save(true); startCourse(E[n]); } else pegsPage(); }});
+    onGo: d => { if(d==='read') startCourse(); else if(d==='garden') Gate.garden({onGo:g=>{ if(g==='court') court(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else if(g==='race') race(); else if(g==='trace') tracePage(); else if(g==='listen'){ const E=['clap','first','blend'], n=K.S.earNext||0; K.S.earNext=(n+1)%3; save(true); startCourse(E[n]); } else pegsPage(); }});
       else if(d==='library'){ roomBack='court'; room(ROOMS.find(x=>x.id==='library')); } else if(d==='treasury'){ roomBack='court'; room(ROOMS.find(x=>x.id==='treasury')); } else if(d==='map') palace();
       else if(d==='grownups') home(); else startPage().catch(fail); }}); }
 const app = document.getElementById('app');
@@ -411,6 +411,45 @@ function pegsPage(){
      <h2>${clean} of ${R.qs.length} on the first try!</h2><ul class="won"><li>&#9733; ${nb?`A new best: <b>${clean}</b>!`:`Your best: ${best}`}</li></ul>
      <div class="row"><button class="gold" data-go="pegs">Play again</button><button data-go="home">Back</button></div></section>`; };
   RUN={race:true, stop:()=>{}}; one(); }
+/* Trace it (the Warm-up Garden, BLUEPRINT: "tracing"): he traces 3 letters with his finger, 3 times each, beside each one's memory picture.
+   Fed by the one record: his slipping letters first, then those read right once, then the look-alikes he mixes up, then his newest.
+   Only letters the course taught before today. A warm-up: it never writes the record and never moves him up. */
+function traceList(){
+  const C=window.KriahCourse, T=window.KriahTracer, Y=window.KriahSystem, G=gardenKnown(); if(!T) return [];
+  const met=K.BANK.filter(i=>i.step==='let' && T.has(i.parts[0]||i.show) && (G ? gardenShows(G, i.parts[0]||i.show) : K.S.items[i.id]&&K.S.items[i.id].h.length));
+  const seen=new Set(), uniq=met.filter(i=>{ const k=i.parts[0]||i.show; if(seen.has(k)) return false; seen.add(k); return true; });
+  const mix=new Set(); Object.keys((K.S.sys||{}).mix||{}).forEach(c=>{ const m=/^TWIN:(.+)$/.exec(c); if(m) m[1].split('|').forEach(k=>mix.add(k)); });
+  Object.values(K.S.items||{}).forEach(s=>(s.h||[]).forEach(x=>{ const m=/^TWIN:(.+)$/.exec(x.code||''); if(m) m[1].split('|').forEach(k=>mix.add(k)); }));
+  const st=i=>{ try{ return Y&&C&&K.S.sys ? Y.state(K.S, C.sid(i.parts[0]||i.show)) : 'new'; }catch(e){ return 'new'; } };
+  const rank=i=>{ const s=st(i); return s==='slipping'||s==='missed' ? 0 : s==='once' ? 1 : mix.has(i.parts[0]||i.show) ? 2 : 3; };
+  const newest=i=>{ try{ return C ? C.teachOf(C.sid(i.parts[0]||i.show)) : 0; }catch(e){ return 0; } };
+  return uniq.map((i,k)=>({i,r:rank(i),n:newest(i),k})).sort((a,b)=>a.r-b.r || b.n-a.n || a.k-b.k).map(x=>x.i).slice(0,3); }
+function tracePage(){
+  const xs=traceList(); Stage.off();
+  if(!xs.length) return notYet(`Trace it opens once ${name()} has learned a letter in his lessons.`);
+  let n=0; Stage.on(); Stage.setCount(0);
+  const one=()=>{ const it=xs[n], P=pegFor(it), ch=it.parts[0]||it.show; let k=0;
+    app.innerHTML=`<section class="panel run traceq"><div class="hud"><div class="top"><span>Trace it</span><span>${n+1} of ${xs.length}</span></div></div>
+     <div class="kid"><div class="trrow2">${P?`<span class="pegpic">${P.svg}</span>`:''}<div class="trbox"></div></div>
+     <div class="trdots" aria-hidden="true"><i></i><i></i><i></i></div>
+     <p class="bhint">Start at the dot. Follow the road.</p></div>
+     <div class="row"><button data-go="home">Stop</button></div></section>`;
+    if(window.KKSay) KKSay.speak('Start at the dot. Follow the road.');
+    const box=app.querySelector('.trbox'), dots=app.querySelectorAll('.trdots i');
+    const go=()=>KriahTracer.traceOnce(box, ch, ()=>{ if(!app.querySelector('.traceq')) return; dots[k].classList.add('on'); k++; Stage.setCount(n*3+k);
+      Game.Sound.play(k>=3?'sfx-coin-1':'sfx-star-'+k); Stage.right(box, true);
+      if(k>=3){ n++; if(P) { app.querySelector('.bhint').textContent=P.line; } setTimeout(()=>{ if(app.querySelector('.traceq')) (n<xs.length?one():end()); }, 1400); return; }
+      setTimeout(()=>{ if(app.querySelector('.traceq')) go(); }, 400); });
+    go();
+    // his first 3 games: the hand shows where to start
+    if(n===0 && (K.S.traces||[]).length<3) setTimeout(()=>{ const r=app.querySelector('.traceq .tr-ring'); if(r) Stage.demo([[r, '']], ()=>{}, ()=>!!app.querySelector('.traceq')); }, 300); };
+  const end=()=>{ K.S.traces=(K.S.traces||[]).concat([{day:today(), ls:xs.map(i=>i.show).join('')}]).slice(-40); save();
+    Game.Sound.play('sfx-fanfare-1'); Stage.off(); RUN=null;
+    app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(()=>`<span class="on">&#9733;</span>`).join('')}</div>
+     <h2>You traced them all!</h2><div class="trdone" dir="rtl">${xs.map(i=>`<bdi class="hx">${esc(i.show)}</bdi>`).join(' ')}</div>
+     <div class="row"><button class="gold" data-go="trace">Play again</button><button data-go="home">Back</button></div></section>`;
+    if(window.KKSay) KKSay.speak('You traced them all!'); };
+  RUN={race:true, stop:()=>{}}; one(); }
 function race(){
  const ids=K.raceItems(); if(ids.length<5){ return notYet(`The race uses things he already reads right. Do today's lesson first.`); }
  let i=0,right=0,left=60,t0=performance.now(),tick; const day=today(); Stage.on(); Stage.setCount(0);
@@ -472,7 +511,7 @@ function map(justDone){
 }
 app.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(!g) return; const v=g.dataset.go; Voice.cancel(); Stage.off();
  if(RUN&&RUN.stop) RUN.stop(); RUN=null;
- if(v==='home'||v==='court') court(); else if(v==='adult') home(); else if(v==='check') (K.S.introSeen||K.S.checkupDone ? placePage() : firstTime(placePage)); else if(v==='lesson') startCourse(); else if(v==='today') startCourse();   /* THE ONE SYSTEM B7: the old daily practice is folded into the course (docs/kriah/ONE-LADDER.md) */ else if(v==='map') map(); else if(v==='race') race(); else if(v==='catch') catchPage(); else if(v==='build') buildPage(); else if(v==='page') pagePage(); else if(v==='pegs') pegsPage();
+ if(v==='home'||v==='court') court(); else if(v==='adult') home(); else if(v==='check') (K.S.introSeen||K.S.checkupDone ? placePage() : firstTime(placePage)); else if(v==='lesson') startCourse(); else if(v==='today') startCourse();   /* THE ONE SYSTEM B7: the old daily practice is folded into the course (docs/kriah/ONE-LADDER.md) */ else if(v==='map') map(); else if(v==='race') race(); else if(v==='catch') catchPage(); else if(v==='build') buildPage(); else if(v==='page') pagePage(); else if(v==='pegs') pegsPage(); else if(v==='trace') tracePage();
  else if(v==='send'){ map(); const t=summary(), box=document.getElementById('sendbox');
   box.innerHTML='<div class="ask" style="background:transparent;border:2px solid var(--line)"><b>Copy this into an email to his rebbe.</b><textarea id="sumtext" readonly style="width:100%;min-height:220px;margin-top:8px;font:15px/1.45 Nunito,system-ui,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></textarea><div class="row"><button id="copysum" class="gold">Copy</button></div></div>';
   document.getElementById('sumtext').value=t; box.scrollIntoView({block:'start'});
@@ -908,7 +947,7 @@ function keepClip(it, mark){
     .catch(e=>console.warn('recording not saved', e)); }
 
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if(!g) return; const v = g.dataset.go;
-  if(!['sound','calm','shield','today','check','race','catch','build','pegs'].includes(v)) Stage.off();
+  if(!['sound','calm','shield','today','check','race','catch','build','pegs','trace'].includes(v)) Stage.off();
   if(v==='grownups') return grownups();
   if(v==='treasure') return room(ROOMS[0]);
   if(v==='palace') return palace();
