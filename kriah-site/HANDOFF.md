@@ -950,6 +950,13 @@ DONE (steps 5-7):
 - FOR ROOMS-ART: rooms.json may carry `"size"` per room (a light sprite's width in % of the picture, default 8); after the first room comes
   in, I set it by eye. FOR ROOMS-WORLD: `.kkicon` / `.kkplate` (site.css, scoped to `.kkfront.inroom`) and the SVG door and chest
   (quest.js `ICON`) are yours to use for the courtyard icons; widen the selector when you do.
+DONE (steps 8-9, 07:05 UTC):
+- He can tap a light (on the room's first screen and at the end; quest.js `lamps()`): the guide says "Kometz: yours for good!" (lit),
+  "<name>: read it to light it!" (taught, not lit), "<name>: coming soon!" (later); siddur/chumash lines say "This line". play-room checks it.
+- Phone: window narrower, lights inside the screen; the grown-up strip fades in (a slide from below the edge read as "off the screen").
+- 3D sweep with LESSONS' walker (a scratch copy of play-lessons.js with motion on and software WebGL): lessons 57-66 at 390: every card fits
+  on the stand (pesukim too). Lessons 0-56 at both sizes: running (scratch pla.txt); results go here.
+- REVIEW done for HEART (see HEART's notes) and b5d87c6 (garden: exact letter forms; no finding); play-doors (ROOMS-WORLD) passes with the room.
 NEXT (exact):
 1. When KRIAH-ROOMS-1 arrives and ROOMS-ART has run room-intake: open each room (scratch look.js I=<first lesson of the land>), set
    `size`, check the card sits on the stand at both sizes and the spots read well; play-room.js then runs on the painted Fortress room
