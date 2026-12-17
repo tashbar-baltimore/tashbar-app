@@ -55,7 +55,8 @@ function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d
 { const B=H.breathe('Moshe'); ok(B.kid.split(/\s+/).length<=5 && /Moshe/.test(B.adult) && B.ms>=5000, 'the breathing lantern: short for him, the words for the grown-up, no hurry');
   const S={}, a=H.rankLine(S,'Moshe','Gatekeeper'), b=H.rankLine(S,'Moshe','Gatekeeper'), c=H.rankLine(S,'Moshe','Explorer');
   ok(a==='Moshe is now a Gatekeeper!', 'the first rank line ('+a+')'); ok(a!==b && b!==c, 'never the same rank line twice in a row ('+b+' / '+c+')');
-  ok(/an Explorer/.test(c), '"an" before a vowel'); ok(H.rankLine({},'','Gatekeeper')==='You are now a Gatekeeper!', 'no name: "You are"'); }
+  ok(/an Explorer/.test(c), '"an" before a vowel'); ok(H.rankLine({},'','Gatekeeper')==='You are now a Gatekeeper!', 'no name: "You are"');
+  { const S0={}, all=[0,1,2].map(()=>H.rankLine(S0,'','Gatekeeper')); ok(all.every(x=>!/You is/.test(x)), 'no name: "You are" in every line ('+all.join(' / ')+')'); } }
 
 // 6. the treasure chest: every 5th lesson passed, a real word he reads now, never twice the same, never on a land's end
 { const S=boy(20,3), d=D0+3, got=[]; for(let k=1;k<=15;k++) got.push(H.pass(S,d,false));

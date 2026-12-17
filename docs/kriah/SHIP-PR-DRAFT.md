@@ -36,5 +36,8 @@ Lessons: LESSONS seat's table (`docs/kriah/LESSONS-LOOK.md`); items: the indepen
 - בְּכָל לְבָבְךָ: "l'vaw-v'chaw" (brain.js) or "l'vawv-chaw" (the Shema book); one reading for both (CHECK.md row 12).
 - הָיְתָה, לָיְלָה (Sheva after a Kometz, no meteg): "haw-y'saw", "law-y'law".
 - The Sheva memory line "Sheva. Two dots. Shh!" (CHECK.md row 13); the six grown-up rule texts (CHECK.md rows 6-11).
+- The Chumash Hall's pesukim are letter for letter the live ones (Bereishis 1:1-10, 1:13; SHIP checked byte for byte). Their sound line
+  now writes the doubling dot (hash-shaw-ma-yim, ham-maw-yim, mit-ta-chas, hai-yab-baw-shaw); the live steps wrote ha-shaw-ma-yim.
+  Which way the school says it.
 - Kometz Katan in וּבְשָׁכְבְּךָ ("oo-v'shoch-b'chaw"); the library's books 7-9 and their meanings.
 - Every siddur and chumash word and meaning in the course: `kriah-site/ITEMS-SPELLED.md` spells each back, letter by letter.
