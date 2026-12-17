@@ -16,7 +16,7 @@ let Q = null;   // the quest that is running
 
 /* o: {S (his state), day, name, save(now), start(it), clip(it, mark), onDone(result), onStop()} */
 async function play(o){
-  const Co = C(), i = Co.at(o.S), L = Co.lesson(i, o.S, o.day); if(!L) return o.onStop();
+  const Co = C(), i = o.ear ? 'ear:'+o.ear : Co.at(o.S), L = Co.lesson(i, o.S, o.day);   // a listening game from the Warm-up Garden never moves him on the road if(!L) return o.onStop();
   const land = L.land, open = L.kind!=='check';
   const W = await GK().land({pic: land.pic + (open ? '-open' : '-closed'), label: L.t, line: L.again ? 'Again today, so it gets strong. You can do it!' : L.hook});
   Q = {o, L, W, i, steps: plan(L), k: 0, right: 0, score: 0, total: 0, firstTry: {}};
@@ -167,7 +167,7 @@ function stretch(s, stage, ad){ const moves = [['Stand up tall like a guard!','ð
 
 /* the end: the check decides (80%); a new jewel; the castle opens at the end of a land */
 function end(s, stage, ad){
-  const o = Q.o, r = C().finish(o.S, Q.i, Q.score, Q.total, o.day); o.save(true); setPhase('end');
+  const o = Q.o, r = typeof Q.i==='string' ? {pass:true, next:-1, landDone:false, land:Q.L.land} : C().finish(o.S, Q.i, Q.score, Q.total, o.day); o.save(true); setPhase('end');
   const nextL = C().SEQ[r.next];
   Q.W.G.pose(r.pass ? 3 : 4);
   const stars = Q.total ? (Q.score===Q.total ? 3 : Q.score/Q.total>=.8 ? 2 : 1) : 3;

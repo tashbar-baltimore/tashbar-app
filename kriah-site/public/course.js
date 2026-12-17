@@ -61,10 +61,10 @@ const can = (word, K) => { for(const t of need(word)) if(!K.has(t)) return false
 
 /* ---------- the course: 9 lands, one new thing a lesson ----------
    n: what is new. hook: what the General says to open the lesson. land: which castle of the kingdom map. */
-const LANDS = [
-  {id:'garden',  name:'The Listening Garden', pic:'kk-garden',   line:'First we train our ears. No page yet!'},
-  {id:'fortress',name:'The Letter Fortress',   pic:'kk-fortress', line:'Here letters and Kometz build your first beats.'},
-  {id:'fortress2',name:'The Fortress Bridge',  pic:'kk-bridge',   line:'Pasach joins the army. Two sounds, aw and ah!'},
+const LANDS = [   // HoS 2026-12-17: "Why doesn't it start with Aleph Beis the first level ... and grow": the Alef-Beis in order, each letter read with Kometz the day he meets it
+  {id:'fortress',name:'The Letter Fortress',   pic:'kk-fortress', line:'Alef, Beis and on! Every letter reads with Kometz.'},
+  {id:'fortress2',name:'The Fortress Bridge',  pic:'kk-bridge',   line:'Yud to Samech: the middle of the Alef-Beis.'},
+  {id:'letters3', name:'The Golden Gate',      pic:'kk-gate',     line:'Ayin to Sov: the end of the Alef-Beis!'},
   {id:'tower',   name:'The Nekudos Tower',     pic:'kk-tower',    line:'Every floor of the tower is a new nekudah.'},
   {id:'tower2',  name:'The Tower Garden',      pic:'kk-tower',    line:'Segol and Tzeirei: eh and ay.'},
   {id:'tower3',  name:'The Tower Top',         pic:'kk-tower',    line:'Cholam and the two Oo sounds.'},
@@ -72,58 +72,63 @@ const LANDS = [
   {id:'secrets', name:'The Hall of Secrets',   pic:'kk-secrets',  line:'Every door here hides a reading secret.'},
   {id:'siddur',  name:'The Siddur Palace',     pic:'kk-siddur',   line:'Now you read real tefillah, smooth and proud.'}
 ];
+// the listening games (clap the beats, the first sound, push the sounds together) live in the Warm-up Garden, not on the road
+const EARLAND = {id:'garden', name:'The Listening Garden', pic:'kk-garden', line:'Train your ears. No page here!'};
+const EARS = [
+  {ear:'clap',  t:'Clap the beats',     hook:'Clap with me! Every beat gets one clap.'},
+  {ear:'first', t:'The first sound',     hook:'Listen to the very first sound of a word.'},
+  {ear:'blend', t:'Push the sounds together', hook:'I say the sounds apart. You push them together!'}
+].map(s=>Object.assign({u:-1, id:'ear:'+s.ear}, s));
 const L = (u, n, hook, t) => ({u, n:[].concat(n), hook, t});
 const SEQ = [
-  // 0 The Listening Garden: ears first (Orton-Gillingham: sounds before letters). The grown-up says it; he answers.
-  {u:0, ear:'clap',  t:'Clap the beats',     hook:'Clap with me! Every beat gets one clap.'},
-  {u:0, ear:'first', t:'The first sound',     hook:'Listen to the very first sound of a word.'},
-  {u:0, ear:'blend', t:'Push the sounds together', hook:'I say the sounds apart. You push them together!'},
-  // 1 The Letter Fortress: Kometz and the first letters. He reads from today.
-  L(1, ['kometz','מ','שׁ'], 'Meet Kometz, Mem and Shin. Today you start reading!'),
+  // 0 The Letter Fortress: Kometz, and the Alef-Beis from Alef to Tes. He reads from today.
+  L(0, ['kometz','א','בּ'], 'Meet Alef, Beis and Kometz. Today you start reading!', 'Meet Alef, Beis and Kometz'),
+  L(0, 'ב',   'Veis is Beis without the dot: v!'),
+  L(0, 'ג',   'Gimmel walks with one foot out. g!'),
+  L(0, 'closed', 'A letter at the end closes the door of the beat.'),
+  L(0, 'ד',   'Daled has a corner on top. d!'),
+  L(0, 'ה',   'Hei has a little window open. h!'),
+  L(0, 'ו',   'Vov is a straight line with a little head. v!'),
+  L(0, 'ז',   'Zayin wears a hat. Vov does not. z!'),
+  L(0, 'ח',   'Ches has no window on top. ch!'),
+  L(0, 'ט',   'Tes opens at the top, like a basket. t!'),
+  {u:0, check:true, t:'The Fortress gate', hook:'Read me the Fortress words, and its gate opens!'},
+  // 1 The Fortress Bridge: Yud to Samech
+  L(1, 'י',   'Yud is the smallest letter. It floats up high. y!'),
+  L(1, 'כּ',  'Kaf is round. Beis has a corner. Kaf says k!'),
+  L(1, 'כ',   'Chaf is Kaf without the dot: ch!'),
+  L(1, 'ך',   'Chaf at the end goes down low.'),
   L(1, 'ל',   'Lamed is the tallest letter. It stands up high!'),
-  L(1, 'closed', 'A letter at the end closes the door of the beat.'),
+  L(1, 'מ',   'Mem has a little opening at the bottom. m!'),
   L(1, 'ם',   'Mem has a special shape at the end of a word.'),
-  L(1, 'בּ',  'Beis is a house with a door, and a dot inside.'),
-  L(1, 'תּ',  'Tuf has two legs and a dot inside. t!'),
-  L(1, 'ר',   'Reish is round, like a bent head. r!'),
   L(1, 'נ',   'Nun bends like a little boy bowing. n!'),
   L(1, 'ן',   'Nun at the end stands up straight and tall.'),
-  L(1, 'ד',   'Daled has a corner. Reish is round. Look closely!'),
-  L(1, 'ה',   'Hei has a little window open. h!'),
-  {u:1, check:true, t:'The Fortress gate', hook:'Read me the Fortress words, and its gate opens!'},
-  // 2 The Fortress Bridge: Pasach, and the rest of the plain letters
-  L(2, 'pasach', 'Pasach is a flat line: ah. Kometz has a little T: aw.'),
-  L(2, 'א',   'Alef makes no sound. It lets the nekudah talk.'),
-  L(2, 'ג',   'Gimmel walks with one foot out. g!'),
-  L(2, 'ק',   'Kuf has a leg that goes down low. k!'),
-  L(2, 'ח',   'Ches has no window on top. ch!'),
-  L(2, 'ע',   'Ayin is quiet too. Only its nekudah talks.'),
-  L(2, 'ט',   'Tes opens at the top, like a basket. t!'),
-  L(2, 'ס',   'Samech is round all around. s!'),
-  L(2, 'quiet','Some letters at the end keep quiet. Shhh!'),
+  L(1, 'ס',   'Samech is round all around. s!'),
+  {u:1, check:true, t:'The Bridge gate', hook:'Cross the bridge: read me all of these!'},
+  // 2 The Golden Gate: Ayin to Sov
+  L(2, 'ע',   'Ayin makes no sound. Only its nekudah talks.'),
+  L(2, 'פּ',  'Pei has a mouth with a dot in it: p!'),
+  L(2, 'פ',   'Fei is Pei without the dot: f!'),
+  L(2, 'ף',   'Fei at the end goes down low.'),
   L(2, 'צ',   'Tzadik has a straight back and arms up. tz!'),
-  L(2, 'ז',   'Zayin wears a hat. Vov does not. z!'),
-  L(2, 'ו',   'Vov is a straight line with a little head. v!'),
-  L(2, 'י',   'Yud is the smallest letter. It floats up high. y!'),
-  {u:2, check:true, t:'The Bridge gate', hook:'Cross the bridge: read me all of these!'},
-  // 3 The Nekudos Tower: Chirik, the helper Yud, and the dotted twins
+  L(2, 'ץ',   'Tzadik at the end goes down straight.'),
+  L(2, 'ק',   'Kuf has a leg that goes down low. k!'),
+  L(2, 'ר',   'Reish is round. Daled has a corner. r!'),
+  L(2, 'שׁ',  'Shin has three heads and a dot on the right: sh!'),
+  L(2, 'שׂ',  'Sin has its dot on the left side: s!'),
+  L(2, 'תּ',  'Tov has two legs and a dot inside. t!'),
+  L(2, 'ת',   'Sov is Tov without the dot: s!'),
+  {u:2, check:true, t:'The Golden Gate', hook:'The whole Alef-Beis! Read it, and the gate opens!'},
+  // 3 The Nekudos Tower: Pasach, Chirik and the helper Yud
+  L(3, 'pasach', 'Pasach is a flat line: ah. Kometz has a little T: aw.'),
+  L(3, 'quiet','Some letters at the end keep quiet. Shhh!'),
   L(3, 'chirik', 'Chirik is one little dot under the letter: ee!'),
   L(3, 'yud',  'After Chirik, a Yud just helps. It makes no sound.'),
-  L(3, 'ב',   'Veis is Beis without the dot: v!'),
-  L(3, 'כּ',  'Kaf is round. Beis has a corner. Kaf says k!'),
-  L(3, 'כ',   'Chaf is Kaf without the dot: ch!'),
-  L(3, 'ך',   'Chaf at the end goes down low.'),
-  L(3, 'פּ',  'Pei has a mouth with a dot in it: p!'),
-  L(3, 'פ',   'Fei is Pei without the dot: f!'),
-  L(3, 'ף',   'Fei at the end goes down low.'),
   {u:3, check:true, t:'The Tower door', hook:'Read these, and the Tower door opens!'},
-  // 4 The Tower Garden: Segol, Tzeirei, Suf, Sin, Tzadik at the end
+  // 4 The Tower Garden: Segol and Tzeirei
   L(4, 'segol',  'Segol is three eggs: eh!'),
   L(4, 'tzeirei','Tzeirei is two eggs side by side: ay!'),
-  L(4, 'ת',   'Suf is Tuf without the dot: s!'),
-  L(4, 'שׂ',  'Sin has its dot on the left side: s!'),
-  L(4, 'ץ',   'Tzadik at the end goes down straight.'),
-  {u:4, check:true, t:'The Garden gate', hook:'Show me eh and ay, and the garden opens!'},
+  {u:4, check:true, t:'The Tower Garden gate', hook:'Show me eh and ay, and the garden opens!'},
   // 5 The Tower Top: Cholam, and the Oo sounds
   L(5, 'cholam',   'Cholam is a dot up high, on the left: o!'),
   L(5, 'cholamvav','A Vov with a dot on its head also says o!'),
@@ -147,7 +152,8 @@ const SEQ = [
   {u:8, phrase:2, t:'Mah Tovu',      hook:'What we say when we walk into shul.'},
   {u:8, phrase:3, t:'Torah Tziva',   hook:'The first pasuk a child learns.'},
   {u:8, check:true, t:'The Siddur Palace', hook:'Read like a real Yid in shul!'}
-].map((s,i)=>Object.assign({i, id:'c'+String(i).padStart(2,'0')}, s, s.n?{t:s.t||titleOf(s.n)}:{}));
+].map((s,i)=>Object.assign({i, id:keyOf(s)}, s, s.n?{t:s.t||titleOf(s.n)}:{}));
+function keyOf(s){ return s.n ? 'n:'+s.n.join('+') : s.ear ? 'ear:'+s.ear : s.phrase!=null ? 'ph:'+s.phrase : 'check:'+LANDS[s.u].id; }
 function titleOf(n){ const k=n[n.length-1]; if(NEK[k]) return 'Meet '+NEK[k][1]; if(RULES[k]) return RULES[k].name; if(k==='cholamvav') return 'Vov with a dot on top'; if(k==='kaf-sheva') return 'Chaf at the end with a Sheva';
   const ns=n.map(x=>NEK[x]?NEK[x][1]:NAME[x]); return 'Meet '+(ns.length>1 ? ns.slice(0,-1).join(', ')+' and '+ns[ns.length-1] : NAME[k]); }
 
@@ -260,9 +266,9 @@ function meet(t, K){   // everything the "meet" screen needs for one new thing
 /* ---------- one lesson, built for today ----------
    S.course: {at: lesson index, done: {id: day}, tries: {id: n}, h: {show: [1,0,...]}}  (h: his last answers on each thing he read) */
 function lesson(i, S, day){
-  const s = SEQ[i]; if(!s) return null; const C = S && S.course || {}, seed = s.id+'|'+day+'|'+((C.tries||{})[s.id]||0), R = rng(seed);
-  const K0 = knownBefore(i), K = knownAfter(i), out = {i, id:s.id, t:s.t, hook:s.hook, land:LANDS[s.u], u:s.u, again:!!((C.tries||{})[s.id])};
-  out.review = review(S, K0, R, s.ear||i===3 ? 0 : 5);
+  const s = typeof i==='string' ? EARS.find(e=>e.id===i) : SEQ[i]; if(!s) return null; if(typeof i==='string') i = 0; const C = S && S.course || {}, seed = s.id+'|'+day+'|'+((C.tries||{})[s.id]||0), R = rng(seed);
+  const K0 = knownBefore(i), K = knownAfter(i), out = {i, id:s.id, t:s.t, hook:s.hook, land:s.ear?EARLAND:LANDS[s.u], u:s.u, again:!!((C.tries||{})[s.id])};
+  out.review = review(S, K0, R, s.ear||i===0 ? 0 : 5);
   if(s.ear){ const xs = shuffle(EAR[s.ear], R); out.kind='ear'; out.ido=[xs[0]]; out.wedo=xs.slice(1,3); out.youdo=xs.slice(3,8); out.check=xs.slice(8,10).concat(xs.slice(3,4)); out.words=[]; return out; }
   if(s.phrase!=null){ const p = PHRASES[s.phrase], m = MORE[s.phrase]; out.kind='phrase';
     // each word of the line with its own sound (the line's show and say have the same number of words)
@@ -317,16 +323,24 @@ function sayOf(w){ const it = WORDS.find(x=>x.show===w); if(it) return it.say; c
   s += (V[id]||'') + (v && NEK[v] ? (i<cs.length-1 && !vowelOf(cs[i+1].m) && i+1===cs.length-1 ? NEK[v][3] : NEK[v][2]) : '') + (v && i<cs.length-1 && vowelOf(cs[i+1].m) ? '-' : ''); }); return s; }
 
 /* ---------- marking and moving on (mastery) ---------- */
-const cs = S => { const C = S.course = S.course || {}; C.at = C.at || 0; C.done = C.done || {}; C.tries = C.tries || {}; C.h = C.h || {}; return C; };
+/* progress from the first order (2026-12-15/16: listening lessons, then Mem and Shin ...): what he learned there counts here.
+   A lesson is passed when every letter or nekudah it teaches was passed before; the gates (checks) he takes again in the new order. */
+const OLD_ORDER = ["ear:clap", "ear:first", "ear:blend", "n:kometz+מ+שׁ", "n:ל", "n:closed", "n:ם", "n:בּ", "n:תּ", "n:ר", "n:נ", "n:ן", "n:ד", "n:ה", "check:fortress", "n:pasach", "n:א", "n:ג", "n:ק", "n:ח", "n:ע", "n:ט", "n:ס", "n:quiet", "n:צ", "n:ז", "n:ו", "n:י", "check:fortress2", "n:chirik", "n:yud", "n:ב", "n:כּ", "n:כ", "n:ך", "n:פּ", "n:פ", "n:ף", "check:tower", "n:segol", "n:tzeirei", "n:ת", "n:שׂ", "n:ץ", "check:tower2", "n:cholam", "n:cholamvav", "n:kubutz", "n:shuruk", "check:tower3", "n:sheva", "n:sheva2", "n:kaf-sheva", "check:bridge", "n:chataf", "n:endpasach", "n:dagesh", "n:katan", "check:secrets", "ph:0", "ph:1", "ph:2", "ph:3", "check:siddur"];
+function carry(C){ if(C.v===2) return; const got=new Set(), was={}, oldAt=C.at||0;
+  OLD_ORDER.forEach((k,i)=>{ const id='c'+String(i).padStart(2,'0'); if(C.done[id]!=null || i<oldAt){ was[k]=C.done[id]!=null?C.done[id]:0; if(k.startsWith('n:')) k.slice(2).split('+').forEach(t=>got.add(t)); } });
+  const done={}; SEQ.forEach(s=>{ if((s.n && s.n.every(t=>got.has(t))) || (s.phrase!=null && was[s.id]!=null)) done[s.id]=was[s.id]!=null?was[s.id]:0; });
+  C.done=done; C.tries={}; C.at=0; C.v=2; }
+function firstOpen(C){ let a=C.at||0; while(a<SEQ.length-1 && C.done[SEQ[a].id]!=null) a++; return a; }
+const cs = S => { const C = S.course = S.course || {}; C.at = C.at || 0; C.done = C.done || {}; C.tries = C.tries || {}; C.h = C.h || {}; carry(C); C.at = firstOpen(C); return C; };
 function mark(S, show, ok){ const C = cs(S); const h = C.h[show] = C.h[show] || []; h.push(ok?1:0); if(h.length>8) h.shift(); }
 function finish(S, i, score, total, day){   // he moves on when the check is 4 of 5 (80%); else the lesson comes back with more practice
   const C = cs(S), s = SEQ[i], pass = total ? score/total >= .8 : true;
-  if(pass){ C.done[s.id] = day; if(C.at === i) C.at = i+1; } else C.tries[s.id] = (C.tries[s.id]||0)+1;
+  if(pass){ C.done[s.id] = day; if(C.at === i) C.at = firstOpen(Object.assign(C, {at:i+1})); } else C.tries[s.id] = (C.tries[s.id]||0)+1;
   return {pass, next: C.at, landDone: pass && (!SEQ[i+1] || SEQ[i+1].u !== s.u), land: LANDS[s.u]};
 }
-const at = S => Math.min((S && S.course && S.course.at) || 0, SEQ.length-1);
-const progress = S => { const a = (S && S.course && S.course.at) || 0; return {at:a, of:SEQ.length, land:LANDS[(SEQ[Math.min(a,SEQ.length-1)]||{}).u||0], pct:Math.round(100*a/SEQ.length)}; };
+const at = S => S ? Math.min(cs(S).at, SEQ.length-1) : 0;
+const progress = S => { const a = S ? cs(S).at : 0; return {at:a, of:SEQ.length, land:LANDS[(SEQ[Math.min(a,SEQ.length-1)]||{}).u||0], pct:Math.round(100*a/SEQ.length)}; };
 
-const API = {SEQ, LANDS, WORDS, wordPic, PHRASES, MORE, EAR, RULES, NAME, V, NEK, need, can, knownBefore, knownAfter, lesson, mark, finish, at, progress, made, meet, sayOf, clusters};
+const API = {SEQ, LANDS, EARS, EARLAND, WORDS, wordPic, PHRASES, MORE, EAR, RULES, NAME, V, NEK, need, can, knownBefore, knownAfter, lesson, mark, finish, at, progress, made, meet, sayOf, clusters};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahCourse = API;
 })(typeof self !== 'undefined' ? self : this);

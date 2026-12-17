@@ -329,6 +329,13 @@ HoS 2026-12-16: "the academics need a focus. The academics is the main point her
 - Real words show their picture AFTER he reads the word (quest.js read(): on Right, the picture rises in the card and the
   General says the meaning, then the coin flies); the Treasury's "Words you can read" tiles show it small. Map: course.js WPIC
   (meaning -> kk-word-<name>), wordPic(); site-art.js copies kk-word-*. Until the pictures exist nothing changes on screen.
+COURSE ORDER CHANGED 2026-12-17 (HoS: "Why doesn't it start with Aleph Beis the first level ... I don't get the curriculum"; he chose
+"Aleph-Beis, reading at once" and "Move to the Warm-up Garden"): course.js SEQ is now the Alef-Beis in order, each letter with Kometz
+from the day he meets it (lands: Letter Fortress א-ט, Fortress Bridge י-ס, Golden Gate ע-ת, then the nekudos). 62 lessons; every lesson
+still has 6+ items and 4+ check items made only of what he met. Lesson ids are lasting names now (n:..., check:<land>, ph:N);
+carry() moves a boy saved in the old order (c00..c63) over: every letter/nekudah he passed counts, gates are taken again.
+The listening lessons are EARS (Warm-up Garden "Listening game", app.js startCourse(ear), never moves him on the road).
+Tests updated: play-course (first lesson = Alef, Beis, Kometz; Fortress gate = 10; Gatekeeper at 35), play-local (golden door).
 FIXED 2026-12-17 (HoS: "Why is the kk so glitches and spasm and freezing"), measured with scratchpad perf.js / door.js:
 - One WebGL renderer and one picture cache for the whole visit (world.js shared(), TEXC): before, every lesson door made a new
   renderer and re-decoded + re-uploaded ~20 big pictures (door to lesson 5.3 s -> 3.4 s, 2.3 s of it is the walk to the door).

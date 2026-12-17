@@ -9,7 +9,7 @@ const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.starts
 for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await b.newPage({viewport:vp, reducedMotion:'reduce'});p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n').slice(1,3).join(' ')));
  await p.addInitScript(()=>sessionStorage.setItem('kk:arrived','1'));
  await p.goto('http://localhost:'+srv.address().port+'/');await KK.start(p,'parent');await KK.named(p,'Moshe');await KK.passGate(p);
- const LI = vp.width>1000 ? 3 : 14; await p.evaluate(i=>{ window.__kriah.K.S.course={at:i}; }, LI);   // 1366: Kometz with Mem and Shin (the first letter lesson); 390: the Fortress gate (the end of a land)
+ const LI = vp.width>1000 ? 0 : 10; await p.evaluate(i=>{ window.__kriah.K.S.course={at:i, v:2}; }, LI);   // 1366: Alef, Beis and Kometz (the first lesson); 390: the Fortress gate (the end of a land)
  await p.click(vp.width>1000?'.kkdoor[data-door=read]':'.kkdock [data-door=read]',{force:true});
  await p.waitForSelector('.qgo.in',{timeout:20000}); ok(/Fortress/i.test(await p.textContent('.qbanner')), vp.width+': the lesson opens in its castle');
  const seen=new Set(); let slipped=false, twin='', slips=0, chest=0, reads=0;
@@ -24,7 +24,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
   await p.waitForTimeout(250); }
  chest=+(await p.textContent('.qchest b'));
  if(vp.width<1000) await p.screenshot({path:out+'/course-end-'+vp.width+'.png'});
- if(LI===3) ok(seen.has('meet')&&seen.has('model'), vp.width+': he meets the new letters and watches them join');
+ if(LI===0) ok(seen.has('meet')&&seen.has('model'), vp.width+': he meets the new letters and watches them join');
  else ok(!!await p.$('.qcastle.in') && /is yours/.test(await p.textContent('.qcard.end')), vp.width+': the end of a land: the castle opens and it is his');
  ok(seen.has('fixit'), vp.width+': a slip turns into "fix it" right away');
  ok(seen.has('check')&&seen.has('end'), vp.width+': the check, then the end with stars');
@@ -35,18 +35,18 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  if(twin) ok(await p.evaluate(c=>Object.values(window.__kriah.K.S.items).some(x=>x.h.some(h=>h.code===c)), twin), vp.width+': the grown-up taps which look-alike he said, and the gap finder has it ('+twin+')');
  ok(await p.evaluate(()=>window.__kriah.K.S.course.at)===LI+1, vp.width+': passing moves him to the next lesson');
  await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000});
- ok((LI===3?/Lamed/:/Pasach/).test(await p.textContent('.kkdoor[data-door=read]')), vp.width+': the golden door now names the next lesson');
+ ok((LI===0?/Veis/:/Yud/).test(await p.textContent('.kkdoor[data-door=read]')), vp.width+': the golden door now names the next lesson');
  if(LI===14){   // the Treasury shows the castles he won
   await p.click('.kkdock [data-door=treasury]',{force:true}); await p.waitForSelector('.tiles.jewels',{timeout:15000});
   ok(/Castles won: 2 of 9/.test(await p.textContent('#app')) && (await p.$$('.tile.jw')).length>=12, vp.width+': the Treasury shows his castles first, and the letters he learned shine ('+(await p.$$('.tile.jw')).length+')');
   await p.screenshot({path:out+'/course-treasury-'+vp.width+'.png'}); }
- if(LI===3){   // the Library shelf has the memory pictures of what he met in the lesson
+ if(LI===0){   // the Library shelf has the memory pictures of what he met in the lesson
   await p.click(vp.width>1000?'.kkdoor[data-door=library]':'.kkdock [data-door=library]',{force:true}); await p.waitForSelector('.pegshelf',{timeout:15000});
-  ok((await p.$$('.pegmini')).length>=3, vp.width+': the Library shelf shows Kometz, Mem and Shin after the lesson ('+(await p.$$('.pegmini')).length+')');
+  ok((await p.$$('.pegmini')).length>=3, vp.width+': the Library shelf shows Alef, Beis and Kometz after the lesson ('+(await p.$$('.pegmini')).length+')');
   await p.click('[data-go=palace]'); await p.click('[data-go=court]'); await p.waitForSelector('.kkdoor',{timeout:15000}); }
  if(vp.width>1000){   // finishing a land raises his rank: the courtyard celebrates
   await p.click('.kkdoor[data-door=read]',{force:true}); await p.waitForSelector('.qx',{timeout:20000}); await p.waitForTimeout(800);
-  await p.evaluate(()=>{ window.__kriah.K.S.course.at=29; }); await p.click('.qx',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000}); await p.waitForTimeout(2500);
+  await p.evaluate(()=>{ window.__kriah.K.S.course.at=35; }); await p.click('.qx',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000}); await p.waitForTimeout(2500);
   ok(/now a Gatekeeper/.test(await p.textContent('.kkguide')), vp.width+': a finished land makes him a Gatekeeper, and the courtyard says so');
   await p.screenshot({path:out+'/course-rank-'+vp.width+'.png'}); }
  await p.close();}
