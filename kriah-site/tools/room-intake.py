@@ -194,6 +194,15 @@ def main():
     print('\n'.join(report))
     if skipped: print('not a room, door or icon name (left alone):', ', '.join(skipped))
     print('rooms.json:', ', '.join(k + ' ' + str(len(v.get('spots', []))) + ' spots' for k, v in sorted(rooms.items())))
+    # what is still to come, order by order (a batch often comes in parts): a name counts as in once its original is in art/originals
+    have = {f.rsplit('.', 1)[0] for f in os.listdir(os.path.join(ART, 'originals'))} if os.path.isdir(os.path.join(ART, 'originals')) else set()
+    have |= set(got)
+    for o in ('KRIAH-ROOMS-1', 'KRIAH-ROOMS-2', 'KRIAH-HEART-1'):
+        f = os.path.join(ROOT, 'kriah-site', 'orders', o + '.md')
+        if not os.path.exists(f): continue
+        want = sorted(set(re.findall(r'kk-(?:room|door|icon)-[a-z0-9-]+(?=\.png)', open(f, encoding='utf-8').read())))
+        miss = [w for w in want if w not in have]
+        print(o + ':', len(want) - len(miss), 'of', len(want), 'in' + ('' if not miss else '; still to come: ' + ' '.join(miss[:12]) + (' ...' if len(miss) > 12 else '')))
 
 
 if __name__ == '__main__':

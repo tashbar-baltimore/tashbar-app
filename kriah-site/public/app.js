@@ -85,7 +85,7 @@ function home(){
   <h2>${done?'Ready for today':'Start with the checkup'}</h2>
   <p class="muted">${done?'About 10 minutes: a warm-up of what slipped, then his next lesson.':'About 10 minutes. It is also his first practice: it only decides where to start.'}</p>
   ${done?homeGame():''}
-  <div class="row">${done?`<button class="gold" data-go="lesson">Today's lesson</button><button data-go="palace">The palace</button><button data-go="race">One-minute race</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
+  <div class="row">${done?`<button class="gold" data-go="lesson">Today's lesson</button><button data-go="palace">The palace</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
   ${done&&H[0]?`<p style="margin-top:14px"><b>Working on now:</b> ${esc(H[0].t)} (${esc(H[0].where)})</p>`:''}
  </section>
  <section class="panel"><h3 style="margin-top:0">How it works</h3><ol class="how">
@@ -348,7 +348,7 @@ function pagePage(){ if(!window.KriahLibrary) return mixedPage(); Stage.off(); i
   KriahLibrary.open({app, K, name, esc, save, today, play:n=>Game.Sound.play(n), mixed:mixedPage, back:home}); }
 function mixedPage(){
   const ws=pageWords(); Stage.off();
-  if(ws.length<12){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>A page opens once ${name()} reads enough letters and nekudos right. Keep going with today's practice.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
+  if(ws.length<12){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>A page opens once ${name()} reads enough letters and nekudos right. Keep going with today's lesson.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
   const slip=new Set(), lines=[0,1,2,3].map(r=>ws.slice(r*4,r*4+4)).filter(l=>l.length);
   app.innerHTML=`<section class="panel readpage"><h2>A page for ${name()} to read</h2>
    <p class="muted">Every word here uses only letters and nekudos he already reads right. He reads the whole page out loud. Tap any word he slips on.</p>
@@ -361,7 +361,7 @@ function mixedPage(){
     app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'on':''}">&#9733;</span>`).join('')}</div>
      <h2>${name()} read a whole page: ${ws.length} words!</h2>
      <ul class="won"><li>${clean} read with no slip.</li><li>Pages read so far: ${K.S.pages.length}</li>
-     ${slip.size?`<li>These come back in tomorrow's practice: <bdi dir="rtl" class="hx">${ws.filter(w=>slip.has(w.id)).map(w=>esc(w.show)).join('  ')}</bdi></li>`:''}</ul>
+     ${slip.size?`<li>Read these with him again soon: <bdi dir="rtl" class="hx">${ws.filter(w=>slip.has(w.id)).map(w=>esc(w.show)).join('  ')}</bdi></li>`:''}</ul>
      <div class="row"><button class="gold" id="pmore">Another page</button><button data-go="home">Back</button></div></section>`;
     document.getElementById('pmore').onclick=mixedPage; }; }
 /* Which picture? Solo peg review: a letter he has met shows big; he taps its memory picture from three (look-alikes first).
@@ -401,7 +401,7 @@ function pegsPage(){
      <div class="row"><button class="gold" data-go="pegs">Play again</button><button data-go="home">Back</button></div></section>`; };
   RUN={race:true, stop:()=>{}}; one(); }
 function race(){
- const ids=K.raceItems(); if(ids.length<5){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>The race uses things he already reads right. Do today's practice first.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
+ const ids=K.raceItems(); if(ids.length<5){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>The race uses things he already reads right. Do today's lesson first.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
  let i=0,right=0,left=60,t0=performance.now(),tick; const day=today(); Stage.on(); Stage.setCount(0);
  const draw=()=>{ const it=K.ITEM[ids[i%ids.length]];
   app.innerHTML=`<section class="panel run"><div class="hud"><div class="top"><span>One-minute race</span><span>${right} right</span></div><div class="timer">${left}</div></div>
@@ -450,9 +450,9 @@ function map(justDone){
   const c=k=>xs.filter(i=>k.includes(st(i.id))).length/xs.length*100; const g=c(['FAST','KEPT']),y=c(['RIGHT']),r=c(['LEARNING']);
   return `<div><span>${esc(sp.name)}</span><span class="track"><i style="width:${g}%;background:var(--ok)"></i><i style="width:${y}%;background:var(--yel)"></i><i style="width:${r}%;background:var(--no)"></i></span><span class="muted">${xs.length} tried</span></div>`; }).join('');
  app.innerHTML=`${rose?`<section class="panel newrank"><div class="bigcrown">&#9819;</div><h2>${name()} is now ${esc(/^[AEIOU]/.test(R.name)?'an':'a')} ${esc(R.name)}!</h2><p>${name()} ${esc(RANKS[R.i].why)}. That is a real step up in the Kriyah Kingdom.</p></section>`:''}<section class="panel"><h2>${justDone?'Saved. ':''}${name()}'s gap map</h2>
-  ${H.length?`<p class="muted">The top one is what to work on now. The daily practice works on it by itself.</p>${H.slice(0,3).map((h,n)=>`<div class="hole ${n?'second':''}"><h3>${n?'Also: ':''}${esc(h.t)}${h.where?' — <span dir="auto">'+esc(h.where)+'</span>':''}</h3><p class="muted">${esc(h.ev)}</p>
+  ${H.length?`<p class="muted">The top one is what to work on now. Today's lesson works on it by itself.</p>${H.slice(0,3).map((h,n)=>`<div class="hole ${n?'second':''}"><h3>${n?'Also: ':''}${esc(h.t)}${h.where?' — <span dir="auto">'+esc(h.where)+'</span>':''}</h3><p class="muted">${esc(h.ev)}</p>
    <dl>${h.cue?`<dt>What to look for</dt><dd><b>${esc(h.cue)}</b></dd>`:''}<dt>What it means</dt><dd>${esc(h.means)}</dd><dt>The fix</dt><dd>${esc(h.fix)}</dd>${courseFor(h)}<dt>Tonight (2 min)</dt><dd>${esc(h.tonight)}</dd></dl></div>`).join('')}`
-   :`<p>${Object.keys(K.S.items).length?'No clear gap from his answers so far. Keep the daily practice going; the map sharpens with every day.':'No answers yet. Start with the checkup.'}</p>`}
+   :`<p>${Object.keys(K.S.items).length?'No clear gap from his answers so far. Keep the daily lesson going; the map sharpens with every day.':'No answers yet. Start with the checkup.'}</p>`}
   ${courseCard()}<div class="row"><button class="gold" data-go="home">Back</button>${Object.keys(K.S.items).length?'<button data-go="send">Send to his rebbe</button>':''}</div><div id="sendbox"></div></section>
  <section class="panel"><h3 style="margin-top:0">Each step</h3><div class="steps">${bars}</div>
   <div class="legend"><span style="--c:var(--ok)">right and quick</span><span style="--c:var(--yel)">right, slow</span><span style="--c:var(--no)">not right yet</span></div></section>
