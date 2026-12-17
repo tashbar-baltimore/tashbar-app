@@ -175,7 +175,11 @@ def main():
                 save_pic(name + '-' + str(i), full.crop((l, 0, l + 1024, 1152)) if part == 'stand' else full.crop((l, 0, l + 1024, 1152)).convert('RGB'), report)
             continue
         if name.startswith('kk-door-'):
-            p = cover(im, 1200, 1600); save_orig(name, p, report); save_pic(name, p.resize((825, 1100), Image.LANCZOS), report); continue
+            p = cover(im, 1200, 1600); save_orig(name, p, report); save_pic(name, p.resize((825, 1100), Image.LANCZOS), report)
+            d = re.match(r'^kk-door-([a-z0-9]+)-(left|right)$', name)   # both leaves in: rooms.json says so, and the courtyard's golden door wears them (world.js doorArt, ROOMS-WORLD)
+            if d and all(os.path.exists(os.path.join(ART, 'pics', 'kk-door-' + d.group(1) + '-' + side + '.webp')) for side in ('left', 'right')):
+                rooms.setdefault(d.group(1), {})['door'] = True
+            continue
         if name.startswith('kk-icon-plate'):
             p = fit(im, 1024, 320); save_orig(name, p, report); save_pic(name, p, report); continue
         p = fit(im, 1024, 1024); save_orig(name, p, report); save_pic(name, p.resize((512, 512), Image.LANCZOS), report)

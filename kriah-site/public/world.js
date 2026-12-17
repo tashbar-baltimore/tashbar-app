@@ -172,6 +172,24 @@ export function createWorld(THREE, canvas, opts){
       const m=new THREE.Mesh(geo, new THREE.MeshBasicMaterial({map:front.material.map, alphaMap:leafMask, transparent:true, alphaTest:.3, toneMapped:false, side:THREE.DoubleSide}));
       m.position.set(-side*half/2, h/2, 0); g.add(m); g.userData.side=side; return g; });
     Object.assign(D, {hot, pool}); doors[k]=D; }
+  /* the door-leaf pictures of KRIAH-ROOMS-2 (kk-door-<land>-left/right, 825 x 1100: each leaf in place on a transparent canvas). When rooms.json says
+     both are in, a door wears its land's leaves: their joint outline is fitted to this doorway, and they are clipped to its arch, so they never
+     cover the wall. Until then, the painted door. Same hinges, same swing. */
+  function doorArt(k, land){ const D=doors[k], P=DOOR[k]; if(!D || !land) return Promise.resolve(false);
+    return Promise.all(['left','right'].map(s => loadImg('kk-door-'+land+'-'+s))).then(ims => { if(!on || ims.some(i=>!i)) return false;
+      const c=document.createElement('canvas'); c.width=Math.max(8, ims[0].naturalWidth>>2); c.height=Math.max(8, ims[0].naturalHeight>>2); const x=c.getContext('2d', {willReadFrequently:true});
+      ims.forEach(i => x.drawImage(i, 0, 0, c.width, c.height)); const a=x.getImageData(0, 0, c.width, c.height).data; let x0=c.width, x1=-1, y0=c.height, y1=-1;
+      for(let y=0; y<c.height; y++) for(let q=0; q<c.width; q++) if(a[(y*c.width+q)*4+3]>40){ if(q<x0) x0=q; if(q>x1) x1=q; if(y<y0) y0=y; if(y>y1) y1=y; }
+      if(x1<0) return false;
+      const bx0=x0/c.width, bx1=(x1+1)/c.width, by0=y0/c.height, by1=(y1+1)/c.height, mid=(bx0+bx1)/2;
+      const m=document.createElement('canvas'); m.width=c.width; m.height=c.height; const mx=m.getContext('2d'); mx.fillStyle='#000'; mx.fillRect(0, 0, m.width, m.height);
+      const [l, r, top, , foot]=P, sx=(bx1-bx0)*m.width/(r-l), sy=(by1-by0)*m.height/(foot-top);
+      mx.setTransform(sx, 0, 0, sy, bx0*m.width-l*sx, by0*m.height-top*sy); mx.fillStyle='#fff'; archPath(mx, P, 0); mx.fill();   // the doorway's arch, where the leaves sit in their picture
+      const am=new THREE.CanvasTexture(m);
+      D.leaves.forEach((g, i) => { const mesh=g.children[0], t=new THREE.Texture(ims[i]); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; t.needsUpdate=true;
+        const u0=i?mid:bx0, u1=i?bx1:mid, v0=1-by1, v1=1-by0, uv=mesh.geometry.attributes.uv; uv.setXY(0,u0,v1); uv.setXY(1,u1,v1); uv.setXY(2,u0,v0); uv.setXY(3,u1,v0); uv.needsUpdate=true;
+        mesh.material.map=t; mesh.material.alphaMap=am; mesh.material.needsUpdate=true; });
+      D.art=land; return true; }); }
   function doorsFrame(dt){ for(const k in doors){ const D=doors[k]; if(D.a===D.to) continue;
       const opening = D.to>D.a; D.a += Math.sign(D.to-D.a)*Math.min(Math.abs(D.to-D.a), dt/(opening?1.15:.9)); const e=opening ? 1-Math.pow(1-D.a,3) : D.a*D.a*(3-2*D.a);
       D.leaves.forEach(g => { g.rotation.y = g.userData.side<0 ? e*1.62 : -e*1.62; }); D.hot.material.opacity=e*.6; D.pool.material.opacity=e*.6;
@@ -320,7 +338,7 @@ export function createWorld(THREE, canvas, opts){
     welcome(){ const f=new THREE.Vector3(); cam.getWorldDirection(f); f.y=0; f.normalize();
       for(const P of people){ if(P.gone||P.stand) continue; const dx=P.m.position.x-C.pos.x, dz=P.m.position.z-C.pos.z, d=Math.hypot(dx,dz);
         if(d<14 && (dx*f.x+dz*f.z)>1.5) P.hold=2.6+Math.random()*.8; } },
-    doorRect, gateRect, jewelAt,
+    doorArt, doorRect, gateRect, jewelAt,
     stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); cleanup(scene); }
   };
 }

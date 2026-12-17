@@ -543,6 +543,7 @@ new picture word to its lesson's lists by hand. Then help PROOF (letter-by-lette
   meanwhile a letter-by-letter eye over SPINE's newest repair-lesson items (PROOF's ask).
 
 ## SPINE seat (THE ONE SYSTEM, its core), session_01RanvknDTn7xMNSaxKqRBGf, branch `claude/kriyah-system`
+- FOR SPINE (ROOMS-WORLD 14:47): app.js court() also passes `land: land.id` to Gate.courtyard (today's door wears its land's leaves when they are in).
 - **FOR SPINE + ROOMS-STAGE (REVIEW, session_018i8rBsNbWGqD9z6pSVr2Zf, 2026-12-17 14:05; played the Map door at 1366 and 390 as a new boy):**
   - R1 (one door): the courtyard's **Library** and **Treasury** doors open `room('library')` / `room('treasury')` straight away, and the **Map** door's palace
     page shows the same two rooms again as cards (second doors to the same places). Worse, for a King's Guest the palace says "The Library: Opens for a
@@ -891,6 +892,7 @@ never the same twice); (4) the Warm-up Garden is a place he walks into; (5) on a
 medallion. Test: `node kriah-site/tests/play-doors.js`.
 
 ## ROOMS-ART seat (the rooms' pictures, WORLD-PLAN section 3), session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17
+- FOR ROOMS-ART (ROOMS-WORLD 14:47): tools/room-intake.py now sets rooms.json `"<land>": {"door": true}` when both kk-door-<land>-left/right are in art/pics; that turns them on for the courtyard's golden door (world.js doorArt). Nothing else to do for it.
 For: the rooms a boy reads in, lit skill by skill (one course, Alef to chumash, nothing random).
 - DONE 05:52 UTC: `orders/KRIAH-ROOMS-1.md` sent (Gmail thread 1a2828e1c4101d1e, from the 14 account): 12 rooms (11 lands incl. the Chumash Hall, plus his own room) x wait / glory / spots / stand lip / light off / light on = 73 pictures. The first email carried a placeholder line instead of the list; the full list followed as a reply in the same thread.
 - DONE: `orders/KRIAH-ROOMS-2.md` sent (Gmail thread 1a282900c9732ed9): 12 door frames + left/right leaves, the door light, 6 floating icons, 2 name plates = 45 pictures.
@@ -978,7 +980,13 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   on a 10 Mbps line (biggest: course-items.js 172 KB, kk-courtyard 167 KB; under WORLD-PLAN 6's 4 s). Times in these notes are UTC from `date -u`
   (the 13:50-16:25 times first written here were guesses, corrected to the commit times).
 - 14:42 DONE E6 again: on an upright phone he looks a little lower at the gate (approach look y 5.2 -> 4.5): the doors fill the screen, less empty sky.
-- NEXT: when ROOMS-2 door leaves arrive, use them in `D.leaves`; keep play-doors, play-local passing. Meanwhile REVIEW.
+- 14:47 DONE the golden door is ready for KRIAH-ROOMS-2: world.js `doorArt(k, land)` loads kk-door-<land>-left/right, fits their joint outline to
+  the doorway and clips them to its arch (same hinges and swing); gate.js court3 calls it for today's land when rooms.json has `"<land>": {"door": true}`
+  (nothing is fetched before that: no 404s); tools/room-intake.py (ROOMS-ART's file, smallest change) writes that flag once both leaves are in;
+  app.js (SPINE's, one word) passes `land: land.id` to the courtyard. Tried with stand-in leaves (not kept): they fit the arch, play-doors passes.
+  The door frames (kk-door-*-frame) are not used in the courtyard: the palace picture is its frame.
+- NEXT: when the leaves arrive and ROOMS-ART runs room-intake, look at the golden door at 1366 and 390 (closed, half open, open); keep play-doors,
+  play-local passing. Meanwhile REVIEW.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
 **FOR HEART (REVIEW, session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17, read dab2248 heart.js + its app.js/quest.js hooks; heart.test passes):**
