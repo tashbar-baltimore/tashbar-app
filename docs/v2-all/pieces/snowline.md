@@ -1,5 +1,8 @@
 # Piece: Snowline 2.0 (phonics game, Grades 2-3 sound rungs; row G-E2)
 
+> **RULES 16 (HoS 2026-12-17): this game must be a great game.** It scores 4+ on every ingredient of `docs/v2-all/GREAT-GAMES.md` (story, suspense and a finale, movement, painted graphics, feel, dramatic mistakes, something new, progress, sound and music, the skill as the action). Score it before each review; lift the weakest first.
+
+
 - **What the HoS asked, in his words (2026-12-15):** "It should be rebuilt with a whole nother level of excitement, of function, of graphics, of upgrades, of purpose ... It should be immersive. It should be real. It should be comparable to something that you would buy." "Games need to be made to be part two of every core skill and complement and review and reinforce."
 - **Code:** `v2/app/games/snowline/` (`index.html`, `game.js` the game, `world.js` the 3D slope, `bank.js` the levels and THE JUDGE, `help.js` the lesson's words, `snow.css`). 2.0's own copies of three.js, `GLTFLoader.js`, `BufferGeometryUtils.js` in `v2/app/lib/`. Test: `node v2/tests/snowline.js`. Work branch: `claude/v2-snowline`; handoff `docs/v2-all/pieces/snowline-HANDOFF.md`. The 1.0 game (`src/GameSnow*.js|html`, branch `claude/work-game-G-E2-1`) stays exactly as it is.
 - **Open it:** `/games/snowline/` in the 2.0 app (board: Reading → Phonics → games).

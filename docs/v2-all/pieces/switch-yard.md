@@ -1,5 +1,8 @@
 # Piece: The Switch Yard 2.0 (grammar game; port of 1.0's row G-E3; seat 3G)
 
+> **RULES 16 (HoS 2026-12-17): this game must be a great game.** It scores 4+ on every ingredient of `docs/v2-all/GREAT-GAMES.md` (story, suspense and a finale, movement, painted graphics, feel, dramatic mistakes, something new, progress, sound and music, the skill as the action). Score it before each review; lift the weakest first.
+
+
 - **What the HoS asked, in his words (2026-12-16):** "the games get blended right into the lessons ... the teaching first half and the second half of the game". LANES: "port the newest 1.0 Switch Yard, never rebuild it".
 - **Code:** `v2/app/games/switch-yard/` (`index.html`; `game.js` the game and the 3D yard; `kit.js` 2.0's copy of 1.0's world kit; `bank.js` the lines and cars; `sw.css`). Uses 2.0's three.js in `v2/app/lib/` and the painted set in `art/`.
 - **Open it:** `/games/switch-yard/`; `?lv=<line>` or `?skill=<code>` opens a line; `&from=lesson` ends with "Back to the lesson" (games/half.js).

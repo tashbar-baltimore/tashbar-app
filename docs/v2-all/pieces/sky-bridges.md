@@ -1,5 +1,8 @@
 # Piece: The Sky Bridges 2.0 (math facts game; row G-E1G)
 
+> **RULES 16 (HoS 2026-12-17): this game must be a great game.** It scores 4+ on every ingredient of `docs/v2-all/GREAT-GAMES.md` (story, suspense and a finale, movement, painted graphics, feel, dramatic mistakes, something new, progress, sound and music, the skill as the action). Score it before each review; lift the weakest first.
+
+
 > **HoS 2026-12-16, binding, before anything else in this card.** In his words: "you see the consequence of not getting the right math equation ... the mistake somehow should be visible, not like a whole written text ... It would be great, I guess, if like the people can fall off the bridge ... they can walk till the end of the bridge and then like have to like climb back up after like it falls ... something like more dramatic."
 > 1. **A wrong answer is seen, not read.** A bridge built from a wrong fact is the wrong length: too short, the walkers step out to the end, it gives way and they drop, safely and a little funny (into a net or the water below, never hurt, no scream), then climb back up the ladder; too long, it juts past the far side and tips. He sees the gap or the extra, with the right length shown as a glowing outline. At most one short line of words after it.
 > 2. Dramatic but gentle: never frightening, never hurt; the walkers dust themselves off and try again with him.

@@ -54,6 +54,7 @@ There are two kinds of rules:
    Check: `python3 docs/v2-all/program/focus.py` (writes `docs/v2-all/FOCUS.md`: small first letters, openings to put side by side); the reviewer asks of every screen: "What is the one point, and is it the biggest thing?" Model: Level 4 Word Study Unit 27, the opening.
 
 15. **Games: a mistake is seen, not read (HoS 2026-12-16: "the mistake somehow should be visible, not like a whole written text of why the mistake is wrong").** In every game a wrong answer shows its consequence in the game's world (the wall topples, the bridge falls short and the walkers drop into the net and climb back up, the wagon tips), and what was missing or extra is visible (a glowing outline of the right answer). Dramatic and a little funny, never frightening or hurt. At most one short line of words after it. And every piece he handles shows at a glance what it is (its own shape, colour and value written on it).
+16. **Games are a great game, not a quiz with pictures (HoS 2026-12-17: "another level of exciting ... the graphics, movement and story, action and suspense, all the ingredients of a great game").** Every 2.0 game scores 4 or more on each of the 10 ingredients in `docs/v2-all/GREAT-GAMES.md`: story and goal, suspense and a big finale, movement everywhere, painted graphics, instant feel, dramatic harmless mistakes, something new every few levels, progress he keeps, sound and music, and the skill as the action. A game below 4 on any one is not done.
 
 ## AIM FOR (a shortfall needs a written reason the reviewer accepts)
 | Target | Number |
@@ -80,5 +81,5 @@ A NEVER BEND rule has no exceptions. The checker never accepts one, even if some
 
 ## How it is checked
 - **Automatically:** `audit.py` (LAUNCH-PROMPT.md 4b). It plays each lesson and shows MEETS THE RULES or FAILS on the Core Program page. A part that is missing entirely breaks NEVER BEND 3. A part that is there but below its number misses an AIM FOR target.
-- **By the reviewer:** rules 1, 2, 7, 8, 11, 12 and 14, the appeal, and the exceptions (rule 11 with `decodable.py`'s list in hand).
+- **By the reviewer:** rules 1, 2, 7, 8, 11, 12 and 14 (games: 15 and 16, the scorecard), the appeal, and the exceptions (rule 11 with `decodable.py`'s list in hand).
 - **Fix it once:** a problem in many lessons is fixed in the lesson maker or the stage. It is logged in `docs/v2-all/CHANGES.md`, and every lesson using it is checked again.

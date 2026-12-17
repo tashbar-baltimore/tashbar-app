@@ -1,5 +1,8 @@
 # Piece: Midbar Dash 2.0 (kriyah running game, Grades 2 and up; row G-K3, job B9)
 
+> **RULES 16 (HoS 2026-12-17): this game must be a great game.** It scores 4+ on every ingredient of `docs/v2-all/GREAT-GAMES.md` (story, suspense and a finale, movement, painted graphics, feel, dramatic mistakes, something new, progress, sound and music, the skill as the action). Score it before each review; lift the weakest first.
+
+
 - **What the HoS asked, in his words (2026-12-15):** "Start rebuilding the midbar dash." "Our best games should be rebuilt in 2.0 already." "It should be rebuilt with a whole nother level of excitement, of function, of graphics, of upgrades, of purpose ... immersive ... real ... comparable to something that you would buy." "Games need to be made to be part two of every core skill and complement and review and reinforce." Earlier (2026-11-30): "Reinforce Kriah ... for kids who ... have a hard time sitting down, focusing, retention ... deeply educational ... builds skills up ... the pictures extraordinary ... genuinely teaching, so he remembers it forever."
 - **Code:** source `v2/games-src/midbar-dash/` (`src/` the game: `main.js`, `play.js`, `scene.js`, `moments.js`, `audio.js`, `art.js`; `engine/data.js` all content, `engine/learn.js` the learning engine; `build.js`). Built game `v2/app/games/midbar-dash/` (`index.html` the host, `play.html` the sealed game frame, `game.js` with three.js inside, `pics.js` its pictures). Pictures: 213 `dash-*` files and their catalog rows brought into `art/`.
 - **Open it:** `/games/midbar-dash/` on the 2.0 site (board: Kodesh → Chumash → games). Preview boy: every level open, nothing saved, no money.

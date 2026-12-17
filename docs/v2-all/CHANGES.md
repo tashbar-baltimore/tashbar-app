@@ -144,3 +144,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-16 Level 6 math batch 1 (powers, primes and GCF/LCM, integers, the smart ways to multiply) passed its re-review.
 - 2026-12-16 Level 6 math: the "multiply first" question now has one right answer every time.
 - The Switch Yard, five more lines (seat 3G, passed SW-6): will bake (not bakes), is, are, was or were, has, have or had, bunnies and trays (y to ies), and the crew agrees (sings or sing); each opens from its grammar lesson (Level 2 lessons 17-19, Level 3 lesson 19, Level 4 lesson 14). Waits on: nothing.
+- 2026-12-17: RULES 16 (HoS: "another level of exciting ... all the ingredients of a great game"): every 2.0 game scores 4+ on the 10 ingredients of `docs/v2-all/GREAT-GAMES.md`; new seat GDIR (game director) scores every game and names the changes; PROMPT-V6 section 2 and 5.

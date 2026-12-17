@@ -35,14 +35,16 @@ Before you take one, apply the duplicate check: a seat with a push in the last 2
    - A long bridge tips.
    - The right length glows.
    - At most one short line of words.
+   - Then lift its weakest scores on `GREAT-GAMES.md`.
    - Then bring in the GAMES-SKY-3 paintings when they come.
-2. **2G: The Builders' Yard.** Bring in the GAME-E5-3 paintings (check each against its order, then the webp, the original and the catalog row) and put them in the yard. Fix the YARD-R15 review when it comes back.
-3. **REV3, REV4, REV5: reviews.** Every new batch the day it is asked. A wrong answer, or a second right answer, scores 1.
-4. **1L: Level 2 spelling Units 16-31.** Take over from the seat's HANDOFF; Units 1-15 are the model. Every word he reads must be taught (`decodable.py`: 0). Then Level 3 spelling from her `spelling-g1-g3.md`.
-5. **3L, 3L2, 3L3: grammar.** The biggest gap (Levels 3, 5, 6). Keep the split in 3L's HANDOFF; never two seats on one level.
-6. **2L: math Levels 3-5**, the skills still missing, in `program.json` order. Then Level 6.
-7. **1L0 and 2L0: Levels K-1** (her new files go to her drop folder: `khaver-core/sources/other-material.md`, end).
-8. **3G, 3G2, BLEND, FIX4:** go on from their HANDOFF.
+2. **GDIR: game director.** Score every game on `GREAT-GAMES.md` as a boy at 1366 and 390. Write each game's review there: the scores and the one change per weak score. Order: Builders' Yard, Sky Bridges, Switch Yard, Case Files, Snowline, then the rest. Re-score after each upgrade. Never builds; the game seats take its changes first.
+3. **2G: The Builders' Yard.** Bring in the GAME-E5-3 paintings (check each against its order, then the webp, the original and the catalog row) and put them in the yard. Fix the YARD-R15 review when it comes back.
+4. **REV3, REV4, REV5: reviews.** Every new batch the day it is asked. A wrong answer, or a second right answer, scores 1.
+5. **1L: Level 2 spelling Units 16-31.** Take over from the seat's HANDOFF; Units 1-15 are the model. Every word he reads must be taught (`decodable.py`: 0). Then Level 3 spelling from her `spelling-g1-g3.md`.
+6. **3L, 3L2, 3L3: grammar.** The biggest gap (Levels 3, 5, 6). Keep the split in 3L's HANDOFF; never two seats on one level.
+7. **2L: math Levels 3-5**, the skills still missing, in `program.json` order. Then Level 6.
+8. **1L0 and 2L0: Levels K-1** (her new files go to her drop folder: `khaver-core/sources/other-material.md`, end).
+9. **3G, 3G2, BLEND, FIX4:** go on from their HANDOFF.
 
 Write your session name and the time in the seat row, commit, push, then start.
 
@@ -110,7 +112,11 @@ When a review comes back:
 
 **Flow freely in everything else.** Small choices of wording, order, pictures and style are yours. Write a reason in your HANDOFF and keep going.
 
-## 5. Games are the second half of every lesson
+## 5. Games are the second half of every lesson, and a great game (RULES 16)
+- **HoS 2026-12-17:** "We need the games to all be on another level of exciting in addition to the real academic benefits ... the graphics, movement and story, action and suspense: all the ingredients of a great game."
+  - Every game builder reads `docs/v2-all/GREAT-GAMES.md`.
+  - It scores its game on the 10 ingredients before each review and works on its weakest score first.
+  - A game is done only at 4 or more on every one.
 - After the check, the lesson opens its game at the same skill. This is BLEND's shared code in the stage. If a game is not ready, it shows a "Coming soon" placeholder.
 - Every lesson fills its `game`.
 - Every game level starts at the lesson's skill code.

@@ -1,0 +1,64 @@
+# Great games: the scorecard every 2.0 game must pass (HoS 2026-12-17, binding: RULES 16)
+
+**What the HoS asked, in his words:** "We need the games to all be on another level of exciting in addition to the real academic benefits we are planning. The graphics, movement and story, action and suspense: all the ingredients of a great game." And on 2026-12-15: "comparable to something that you would buy."
+
+**The test in one line:** a boy watching over a friend's shoulder for 10 seconds wants a turn. A boy who plays it wants to keep going at recess, with nothing to gain but the game itself.
+
+The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2 once. The skill is always the action itself, never a quiz between bits of game (GOOD-GAMES section 1).
+
+## The 10 ingredients (score each 1-5; a game is done only at 4 or more on every one)
+1. **A story with a goal he cares about.** He has a job, someone needs him, and something is at stake: the families need their new homes, the train must reach the station before Shabbos. A 2-3 line opening that is shown, not read (a short animated scene with a voice line). Each chapter moves the story on, and the finale pays it off.
+2. **Suspense.** Something builds while he plays:
+   - a storm rolling in;
+   - a fuse burning;
+   - a rival catching up;
+   - the last plank over the gap.
+
+   At least one rising-tension stretch per chapter, and a big final level (the "boss": a huge bridge, the great gate, the runaway train) that feels different from the rest. Never a timer on a boy who is still learning a skill: tension comes in practice and review levels.
+3. **Movement everywhere.** Nothing on screen is still:
+   - people walk, look, react and cheer;
+   - wind moves the trees;
+   - water flows;
+   - the camera glides and swoops in on big moments.
+
+   60 frames a second at 1366 and on a phone (390 wide).
+4. **Painted, striking graphics.**
+   - A real world with depth, light and weather, the way a good animated film looks.
+   - The same cast in every picture.
+   - Paintings from the HoS's image account or `art/`, never boxes and default shapes.
+   - Every piece shows at a glance what it is (rule 15).
+5. **Feel: every tap answers at once** (GOOD-GAMES section 2).
+   - A response in under 0.1 s.
+   - On a landing, a short freeze (hit-stop), a small camera kick, sparks or dust, and layered sound.
+   - A right answer feels great; a run of right answers feels better and better (streak sounds that climb, the world reacting).
+6. **Mistakes are dramatic, a little funny, and never shaming** (rule 15). The bridge gives way and the walkers drop into the net and climb back up; the wall topples. He sees why at once, with at most one short line of words, and gets straight back in.
+7. **Something new every few levels.**
+   - A new move, place or twist every 3-5 levels.
+   - A surprise (a hidden crystal, a secret path, a guest character).
+   - Never the same screen 20 times in a row.
+8. **Progress he can see and keep.**
+   - A map of the road ahead.
+   - Stars per level.
+   - Things he unlocks and builds up (the city grows, the railway spreads, the case board fills).
+   - His saved place.
+   - The money jar (amounts only from the server).
+9. **Sound and music.**
+   - Music that fits the place and builds with the tension.
+   - A clear sound for right, wrong, streak and finale.
+   - A voice for every character line.
+   - A mute button that is always there.
+10. **The skill is the action and climbs with him.**
+    - Every move a boy makes uses the lesson's skill (that is how he builds, fixes or moves).
+    - The levels follow the skill ladder, open at the lesson's skill code (the blend), and mix in review.
+    - The work gets harder only as he gets it right.
+
+## How it is used
+- **Every game builder** scores its own game on all 10 before asking for review, writes the scores and the 3 weakest points in its HANDOFF, and works on the weakest one first.
+- **Seat GDIR (game director)** plays every game as a boy, at 1366 and 390, and writes `docs/v2-all/reviews/<game>-great.md`:
+  - the 10 scores;
+  - for each score below 4, the one change that would lift it most;
+  - a short video-style description of the best and the dullest 20 seconds.
+
+  The game's builder takes those changes before anything new.
+- **Reviewers** of a game step check the scorecard as well as the rules; a score below 4 is "Needs work".
+- **Never at the cost of the learning:** effects never hide the numbers, letters or words he must read; they scale down when the screen is busy; motion can be turned down for any boy who needs it. Rules 11-15 still come first.

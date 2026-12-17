@@ -1,5 +1,8 @@
 # Piece: Quiz Showdown (the class quiz show on any topic; row G-QS)
 
+> **RULES 16 (HoS 2026-12-17): this game must be a great game.** It scores 4+ on every ingredient of `docs/v2-all/GREAT-GAMES.md` (story, suspense and a finale, movement, painted graphics, feel, dramatic mistakes, something new, progress, sound and music, the skill as the action). Score it before each review; lift the weakest first.
+
+
 - **What the HoS asked, in his words (2026-12-16):** "upgrade this game big time ... make it in a way that any topic could be chosen, and it'll make a Jeopardy game out of it to be used between different people, or just pick the topic and then we'll make a Jeopardy out of those lessons ... Make different templates. Make the different music options ... It'll be in the arena." Then: "You can add it to the 2.0 arena now."
 - **Code (folders):** `v2/app/games/quiz-show/` (`index.html`, `qs.js` the show, `maker.js` the Game Maker, `qs.css` with the 5 looks, `credits.js`, `boards/sign-of-the-beaver.js`, `boards/lesson-bank.js`, `HANDOFF.md`). Tools: `tools/quiz-show/` (`extract-lessons.js` makes the lesson list from 1.0, `clean.js` cleans it, `build.js` makes one file to email). Every picture, sound and song is in `art/` (`qs-*`, `mus-*` and existing library files).
 - **Open it:** `/all/` → "Quiz Showdown"; a boy or teacher reaches it on the Royal Road: The Arena door → Quiz Showdown.

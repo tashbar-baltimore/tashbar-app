@@ -1,5 +1,8 @@
 # Piece: The Case Files 2.0 (capitals, punctuation and usage game; row G-E4)
 
+> **RULES 16 (HoS 2026-12-17): this game must be a great game.** It scores 4+ on every ingredient of `docs/v2-all/GREAT-GAMES.md` (story, suspense and a finale, movement, painted graphics, feel, dramatic mistakes, something new, progress, sound and music, the skill as the action). Score it before each review; lift the weakest first.
+
+
 - **What the HoS asked, in his words (2026-12-15):** "It should be rebuilt with a whole nother level of excitement, of function, of graphics, of upgrades, of purpose ... comparable to something that you would buy." "Games need to be made to be part two of every core skill and complement and review and reinforce."
 - **Code:** `v2/app/games/case/` (`index.html`, `game.js` the game, `world.js` the 3D town, `bank.js` the 536 documents and THE JUDGE, `help.js` the lesson's words, `case.css`). Uses 2.0's three.js and GLTFLoader in `v2/app/lib/` and the shared models and textures in `art/`.
 - **Open it:** `/games/case/` in the 2.0 app; `?lv=<level>` or `?skill=<rung>` opens a level (ready for the handoff, `games/half.js`, once the writing lessons are in 2.0).

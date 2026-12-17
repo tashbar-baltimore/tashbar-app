@@ -1,5 +1,8 @@
 # Piece: The Builders' Yard 2.0 (place value game; row G-E5)
 
+> **RULES 16 (HoS 2026-12-17): this game must be a great game.** It scores 4+ on every ingredient of `docs/v2-all/GREAT-GAMES.md` (story, suspense and a finale, movement, painted graphics, feel, dramatic mistakes, something new, progress, sound and music, the skill as the action). Score it before each review; lift the weakest first.
+
+
 > **HoS 2026-12-16, binding, before anything else in this card.** In his words: "Can you figure out a way that the student knows right away which thing they push is the hundreds, is the tens, and ones blocks? ... you see the consequence of not getting the right math equation ... the mistake somehow should be visible, not like a whole written text of why the mistake is wrong ... how it's missing and how like the whole thing topples over ... the graphics and the whole design layout needs a big upgrade."
 > 1. **He knows each piece at a glance.** Hundreds, tens and ones each have their own shape (a flat 10 x 10 slab, a beam of 10, one block), their own colour, and their value written big on the piece and on its button ("100", "10", "1"), the same in every level. Tapping one says it ("one hundred"). The slab visibly is 10 beams; the beam visibly is 10 blocks.
 > 2. **A mistake shows its consequence, not a paragraph.** Too little: the gap shows (a ghost outline where the missing pieces belong), the wall leans and topples, or the crane cannot finish the order. Too much: the wagon is overloaded and tips, or the extra spills off. He sees exactly what was missing or extra. At most one short line of words after it.
