@@ -76,7 +76,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#F2B978;font-family:'A
 #miss{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(255,251,240,.95);border-radius:999px;padding:6px 8px 6px 18px;box-shadow:0 6px 22px rgba(60,30,0,.35);animation:m3MissIn .35s ease-out}
 #miss p{margin:0;font-weight:900;font-size:clamp(18px,2.4vw,24px);color:#7A3A00;white-space:nowrap}#miss p .he{font-size:1.5em;vertical-align:middle}
 @keyframes m3MissIn{from{transform:translate(-50%,30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
-@media (max-width:700px){#miss{left:10px;right:76px;transform:none;justify-content:space-between;border-radius:18px}@keyframes m3MissIn{from{opacity:0}to{opacity:1}}}
+@media (max-width:700px){#miss{left:10px;right:76px;transform:none;justify-content:space-between;border-radius:18px}#miss p{white-space:normal;font-size:18px;line-height:1.2}#miss button{white-space:nowrap;flex:none}@keyframes m3MissIn{from{opacity:0}to{opacity:1}}}
 @media (max-width:700px){#tip{white-space:normal;text-align:center;left:10px;right:76px;transform:none;max-width:none;border-radius:16px;line-height:1.25}}
 #tools{position:fixed;right:12px;bottom:12px;display:flex;gap:8px}
 #go{position:fixed;left:50%;bottom:64px;transform:translateX(-50%)}
@@ -101,7 +101,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#F2B978;font-family:'A
 @media (min-width:900px){.m3-end{align-items:flex-end;padding-right:3vw}.m3-end .m3-card{max-width:520px}}   /* 2.0: the card stands to the right, so his camp shows */
 #loading{position:fixed;inset:0;display:grid;place-items:center;font-weight:900;font-size:24px;color:#7a3e08}body.ready #loading{display:none}
 body.m3-calm *{animation:none!important;transition:none!important}body.m3-calm #praise{display:none}body.m3-calm .m3-pop,body.m3-calm .m3-banner{opacity:1}
-@media (max-width:600px){#find{top:96px;padding:4px 16px}#hud .tlk-pill{font-size:13px}.m3-runners b{font-size:13px}.m3-runners .tlk-pill{font-size:10px;padding:2px 6px}.m3-grid{grid-template-columns:1fr 1fr}.m3-big{font-size:120px}}
+@media (max-width:600px){.m3-title{padding-bottom:68px}#find{top:96px;padding:4px 16px}#hud .tlk-pill{font-size:13px}.m3-runners b{font-size:13px}.m3-runners .tlk-pill{font-size:10px;padding:2px 6px}.m3-grid{grid-template-columns:1fr 1fr}.m3-big{font-size:120px}}
 </style>
 </head>
 <body>

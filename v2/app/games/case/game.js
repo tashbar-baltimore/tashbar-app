@@ -139,7 +139,7 @@ function start(id, boss) {
   R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now() };
   S.mount({ grower: { label: boss ? 'Crack the clue' : 'Lanterns lit', slots: n }, key: 'case' });
   W.setChapter(ch); W.light(0); W.shot('walk');
-  SND.preload(); SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
+  SND.preload(); W.dark(0); SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
   ui.innerHTML = '<div class="cf-run"><div id="hud"></div><div class="cf-case" id="case"></div><div class="cf-desk" id="desk"></div><div class="cf-why" id="why" hidden></div></div>';
   hud(); caseStrip();
   const st = H.STORY[ch], lines = boss ? [st[0] + ': crack the clue!', 'Notes from every lesson here. Get ' + BOSS_PASS + ' of ' + BOSS + ' right.'] : [st[0] + '. ' + st[1], 'Today: ' + stop(B.level(id).name)];
@@ -167,8 +167,10 @@ function next() {
   else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++; }
   else if (R.again.length) { it = R.again.shift().it; again = true; }
   else return finish();
+  /* GDIR change 4, Suspense: the last 3 notes of a run are the big clue: the street darkens, one lantern burns, the music turns tense */
+  if (!again && !R.big && R.q.length >= 6 && R.k === R.q.length - 2) { R.big = true; W.dark(1); S.banner('<b>The big clue!</b> Last 3 notes.'); if (!R.boss) SND.music('mus-rock-think', 0.24); SND.tension(1); }
   it.again = again; cur = it; seq++; S.item(); if (again) S.paid = true; SFX.paper();
-  const L = B.level(it.lv), tag = again ? 'Again' : it.review ? 'Review: ' + L.name : R.boss ? L.name : '', ask = H.ask(it);
+  const L = B.level(it.lv), tag = again ? 'Again' : R.big ? 'The big clue: ' + (R.q.length - R.k + 1) + ' left' : it.review ? 'Review: ' + L.name : R.boss ? L.name : '', ask = H.ask(it);
   inp = { kind: it.kind, picks: [], v: [] };
   $('#desk').innerHTML = '<div class="cf-doc"><div class="cf-dochead"><small>' + esc(tag) + '</small><span class="cf-ask">' + esc(ask) + '</span>' +
     '<button class="cf-hear" id="hear" aria-label="Hear it again"><svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><path d="M8 18h8l11-9v30l-11-9H8z" fill="#7a2a00"/><path d="M33 16c3 2 5 5 5 8s-2 6-5 8M37 10c5 3 8 8 8 14s-3 11-8 14" stroke="#7a2a00" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button><button class="cf-how" id="how">How to do it</button></div>' +
@@ -246,7 +248,7 @@ function right(it, el) {
   const rv = B.reveal(it.lv, it.i);
   if (rv.at != null && rv.at >= 0 && typeof rv.fixed === 'string') { const w = document.querySelector('.cf-w[data-i="' + rv.at + '"]'); if (w) { w.textContent = words(rv.fixed)[rv.at]; w.classList.add('fixed'); } }
   if (it.kind === 'pick') { const g = $('#gap'); if (g) { g.textContent = rv.right; g.classList.add('fixed'); } }
-  S.right(el || $('#paper')); SFX.lamp(); SND.play('sfx-whoosh-2', 0.3, 1.25); SND.tension(R.right / (R.boss ? BOSS : RUN)); W.light(Math.min(R.boss ? BOSS : RUN, W.lit() + 1), true); W.cheer(); setTimeout(hud, 460);
+  S.right(el || $('#paper')); SFX.lamp(); SND.play('sfx-whoosh-2', 0.3, 1.25); SND.tension(R.big ? 1 : R.right / (R.boss ? BOSS : RUN)); W.light(Math.min(R.boss ? BOSS : RUN, W.lit() + 1), true); W.cheer(); setTimeout(hud, 460);
   const run = R; setTimeout(() => { if (R === run) next(); }, 1100);
   save();
 }
@@ -338,7 +340,7 @@ function finish() {
       '<p class="cf-res2">' + (pass ? esc(B.level(r.lv).name) + ': done.' + (opens ? ' The clue at ' + esc(chName(r.ch)) + ' is ready to crack!' : '') : 'Get ' + PASS + ' of ' + RUN + ' to pass. Try again!') + '</p>';
     say = pass ? 'Notes read!' + (opens ? ' Now crack the clue!' : '') : 'Good work! Get ' + PASS + ' right to pass. Try again!';
   }
-  save(); W.light(r.boss ? (win ? 20 : W.lit()) : W.lit()); W.shot('end');
+  save(); W.dark(0); W.light(r.boss ? (win ? 20 : W.lit()) : W.lit()); W.shot('end');
   /* the finale sting: the case closed plays the big winner music; a clue found, the chapter jingle; a level passed, a sparkle */
   const closedNow = r.boss && win && r.ch === 'c7';
   SND.music(closedNow ? 'mus-win-epic' : null, 0.4, false);

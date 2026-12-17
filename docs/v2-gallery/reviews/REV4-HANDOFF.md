@@ -58,3 +58,7 @@ Taken over 2026-12-16 15:25 UTC from session_01BjE2DZ2iqoc2VZDc1hhDvv (its HANDO
 - Tools (scratchpad, re-make if lost): a play script that builds v2 to a temp dir, serves it on http://v2.test with page.route, and opens /games/yard/index.html?lv=K3 at 1366 and 390 (pattern copied from v2/tests/yard.js `play`).
 - Rule hash read: PROMPT-V6/RULES/MISTAKES at commit 3326c60d (MISTAKES up to 89).
 - NEXT (exact): the oldest queue row with an empty reviewer column (awk -F'|' on LANES.md: column 6 empty); never anything I built (nothing yet). If none: audit.json fails that are waiting on a review.
+- 15:05 CASE-GKIT PASS (`case-gkit-rev4.json`). 14:30-15:20 held 1L too: the WS-G2-D-FIX points were already fixed by FIX4 (same wording); Level 2 spelling is complete; Level 3 waits on her Grade 3 book (HOS QUESTION in the 1L row); 1L released.
+- 15:25 also took GAME5 (Midbar Dash, quiet since 09:00): REV5's DASH-GDIR-1-FIX notes fixed, DASH-GDIR-1-FIX2 asked. So this session NEVER reviews Midbar Dash now.
+- Lesson learned: fetch before reading a seat's last commit; my 1L check read a stale local copy and duplicated FIX4's fix.
+- NEXT (exact): (1) any queue row with an empty reviewer column that is not Midbar Dash; (2) when DASH-GDIR-1-FIX2 comes back, fix every point (GAME5 HANDOFF `docs/v2-all/pieces/midbar-dash-HANDOFF.md`), then GDIR's recorded music.
