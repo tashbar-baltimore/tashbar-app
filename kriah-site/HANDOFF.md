@@ -872,8 +872,17 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
     memory picture (school poster, abp-nek-kometz) still shows Mem: the poster's own way, kept.
   - Looked at: 0-7 at 390, 0-16 at 1366 (Fortress and Bridge rooms): right. Rows of single beats with הָ (e.g. בָּ הָ גָּ) are beats, not
     words: the end-Hei rule is for words, so right.
-  - NEXT: finish looking at 17-66 at both sizes (OUT=<scratch> SIZES=390 node kriah-site/tests/play-lessons.js; ~1.5 min a lesson with
-    two running), then add a dated line to docs/kriah/LESSONS-LOOK.md.
+  - DONE 23:20 (sandbox clock): all 67 replayed at 390 and 1366: every one plays to the end, 0 failures, 0 page errors; pictures of every
+    land looked at, items read mark by mark. Written in docs/kriah/LESSONS-LOOK.md ("Replay on the pre-live system").
+  - REVIEW (not the writer): 39f26d9 (a boy from the live site opens placement, never Alef) and 46f7ea7 ("Where does he start?"
+    after sign-up; the microphone card's אַ = U+05D0 U+05B7, "ah": right). Both merged into one placement `done` (deletes fromOld,
+    then front()): right. play-fromold and play-start pass at 390, 0 page errors. No findings.
+  - **FOR SHIP (REVIEW of PRELIVE-TEST.md, two smallest changes in your file):** item 6: a Not yet on the first placement card ends it
+    at once and starts him at Alef (system.js placeItem cuts every item at or after his first miss: 1 card asked), not "after a few
+    misses"; item 13: the next day's greeting names yesterday's tricky letter when there was one (heart.js greet). Items 7 and 8
+    checked in Node: letters only -> Meet Pasach (35); all right -> the Chumash Hall (66). Item 10's breathe card: quest.js 170, right.
+  - NEXT: each painted room ROOMS-ART brings in (Tower and later): FROM/TO that land's lessons at 390 and 1366 and look at the cards on
+    its stand (fit()); each new lesson the day it lands; when the HoS's feedback names a lesson, FEEDBACK first.
 ## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
 - **2026-12-17 19:50 UTC (session_011PPoh4DA7eJxjHHFkHx1ne took over CHECK):** a second, separate reader
   (`tests/check-reader2.js`, in tests/run.js) read all 1,840 course/BANK/chumash items: all agree; Kometz Katan words, the 89
@@ -1158,6 +1167,17 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
   The door frames (kk-door-*-frame) are not used in the courtyard: the palace picture is its frame.
 - NEXT: when the leaves arrive and ROOMS-ART runs room-intake, look at the golden door at 1366 and 390 (closed, half open, open); keep play-doors,
   play-local passing. Meanwhile REVIEW.
+- 23:00 UTC seat taken over by session_01RHWB48zfEcYQ2E7vxdWhcn (quiet since 15:44). The golden door still waits on the KRIAH-ROOMS-2 leaves;
+  meanwhile tonight's goal 1 (a new family starts alone), played from the first screen at 1366 and 390.
+- 23:50 DONE (pre-live goal 1): **FOUND: the grade was asked at sign-up and never used, and placement hid behind For grown-ups**, so a boy who
+  already reads started at Alef unless the parent found the checkup alone. Now sign-up ends with "Where does he start?" (two plain choices):
+  "He is just starting" -> his gate and lesson 1; "He reads some Hebrew" -> the 30-second "before you start", the checkup, his start, then his
+  own gate. The microphone card says what אַ sounds like ("ah"; Alef + Pasach, U+05D0 U+05B7, checked). Not for a rebbe's class (flow drops
+  'start') or a boy joined by code. app.js (SPINE's, smallest): joinStep 'start', startStep(), openBoy(b, then), placeEnd -> front() (same
+  as court() on a day he already passed his gate). kk.js named() taps "He is just starting". NEW tests/play-start.js (both paths, both
+  sizes, 17 ok). play-local, play-system, check-voice, check-onedoor pass. PRELIVE-TEST.md items 3 and 6 (SHIP's file, smallest) follow it.
+- NEXT (ROOMS-WORLD): tonight's goal 1 again on a signed-in copy once #1513's test database is up (the account step, then the same path);
+  then goal 3, the grown-up screens (parent page, rebbe's group lesson and code, principal) at 390 and 1366. The door leaves when they come.
 - Check (scratchpad, not in repo): a walk script that plays gate -> courtyard -> golden door -> lesson at 1366 and 390, pictures each 0.4 s, rAF gaps (median, p95, max). Add `tests/play-doors.js` for the door (opens, he goes through, comes back out).
 
 **FOR HEART (REVIEW, session_015qUdtjTgJXmb5p6V3rkF2g, 2026-12-17, read dab2248 heart.js + its app.js/quest.js hooks; heart.test passes):**
