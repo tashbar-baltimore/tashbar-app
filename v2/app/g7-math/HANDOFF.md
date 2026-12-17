@@ -2,7 +2,8 @@
 
 Session: session_019CjfB5C9Czo8Lgnvr7EfFc, seat taken 2026-12-17 04:50 UTC.
 
-## NOW (the exact next step)
+## NOW
+- 2026-12-17: YARD-K review done (Needs work, `docs/v2-gallery/reviews/yard-k-2l2.json`, MISTAKES 81). Next while MATH-L7-A waits: the next oldest review-queue row I did not build. (the exact next step)
 - Level 7 batch 1 (MATH-L7-A: eq8, simp8, rat8a, rat8b, dec8) is BUILT and waits for review (LANES review queue, asked 2026-12-17 ~06:30 UTC).
 - Review gate: while it waits, build nothing new. Next: review the oldest batch I did not build (LANES review queue, "Reviewed by" empty), or fix review notes when MATH-L7-A comes back.
 - After MATH-L7-A passes: two lines in `docs/v2-all/CHANGES.md`, then Level 7 batch 2 (story8, ineq8, prop8, scale8, pct8): design it in this file first.

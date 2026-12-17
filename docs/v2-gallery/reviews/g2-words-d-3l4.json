@@ -1,0 +1,136 @@
+{
+  "batch": "WS-G2-D",
+  "reviewer": "independent (built none of spelling): session_019CjfB6JFb5xSfSxYfqSP3S, seat 3L4",
+  "date": "2026-12-17",
+  "how": "Read every field of ws26-ws30 (groups and their gaps against ws-unit.js cardOf/TOEND, SENT, CLUE, every RHY cue against each right and wrong card, warm, review, heart, teach ends as rules, who (three spellers), par fixes, oops). Two-right test on every question: each wrong card tried in each pile by the sort hint's own test, each rhyme decoy said the American way. decodable.py: 0 words he reads in Units 26-30. Play test (G2ONLY ws26-30, 1366 and 390 with misses): see the LANES row.",
+  "lessons": {
+    "g2-words/ws26": {
+      "verdict": "Needs work",
+      "scores": {
+        "skill": 4,
+        "hook": 4,
+        "review": 4,
+        "teach": 3,
+        "together": 4,
+        "practice": 1,
+        "big": 4,
+        "mistakes": 4,
+        "mixed": 4,
+        "check": 2,
+        "walkaway": 4,
+        "pictures": 3,
+        "words": 4
+      },
+      "wrong_answers": [
+        "The rhyme task 'Tap the words that rhyme with token.' wants open and broken. Open (o-pen) does not rhyme with token (to-ken): the k and p differ. A boy who leaves open out is marked wrong; a boy who taps it learns a false rhyme. Fix: RHY ['token', ['broken', 'spoken'], ['odor', 'magnet']] (open leaves this rhyme)."
+      ],
+      "change": [
+        "Teach 3 end 'Short u? Close it: two p's.' reads as a rule, and publish (pub-lish), cabin, robin, lemon break it (MISTAKES 1): write 'In supper, the p comes twice.'"
+      ]
+    },
+    "g2-words/ws27": {
+      "verdict": "Needs work",
+      "scores": {
+        "skill": 4,
+        "hook": 4,
+        "review": 4,
+        "teach": 4,
+        "together": 3,
+        "practice": 2,
+        "big": 4,
+        "mistakes": 4,
+        "mixed": 4,
+        "check": 2,
+        "walkaway": 4,
+        "pictures": 3,
+        "words": 4
+      },
+      "wrong_answers": [
+        "The by-ear sort asks 'Which long vowel?' and its hint says 'Long a, long i, or long o or e?'. Ninety says nine-tee: it has a long i AND a long e (the y), so by the hint's own test it also fits the 'o_e or e_e' pile (MISTAKES 53). Replace (re-place) has the same problem for every speaker who says ree-place, as the lesson's own teach 3 does ('re. Open: e says its name'). Fix: ask about the hidden part only ('Which vowel goes with the silent e?' and the hint 'Listen to the part the ? hides.'), or keep ninety and replace out of the by-ear sort and its taps."
+      ],
+      "change": [
+        "Teach 3 're. Open: e says its name.': most people say re- in replace short and quick; if it stays, keep replace out of the by-ear asks (above)."
+      ]
+    },
+    "g2-words/ws28": {
+      "verdict": "Needs work",
+      "scores": {
+        "skill": 4,
+        "hook": 4,
+        "review": 4,
+        "teach": 1,
+        "together": 4,
+        "practice": 2,
+        "big": 4,
+        "mistakes": 4,
+        "mixed": 4,
+        "check": 3,
+        "walkaway": 4,
+        "pictures": 3,
+        "words": 4
+      },
+      "wrong_answers": [
+        "The rhyme task 'Tap the words that rhyme with riddle.' has little as a wrong card, but in American speech the t in little is said like d (lid-dle), so little rhymes with riddle and middle: a second right answer (MISTAKES 72). Fix: decoys that cannot rhyme (paddle, bubble)."
+      ],
+      "false_rules": [
+        "Teach 2 end 'Short vowel? The letter comes twice.' is false: handle, candle, simple, jungle, uncle, tickle (ck), and the le words he will meet next. Fix: 'Short vowel, then one sound before le? Write that letter twice: pad-dle. Candle already has two sounds (n, d).' or at least 'Often'."
+      ],
+      "change": [
+        "SENT 'We left in ___ June.' is written mid-June (with a hyphen): use another sentence for mid ('The ___ part of the day is noon.') or drop mid from the spelling asks."
+      ]
+    },
+    "g2-words/ws29": {
+      "verdict": "Needs work",
+      "scores": {
+        "skill": 4,
+        "hook": 4,
+        "review": 4,
+        "teach": 1,
+        "together": 4,
+        "practice": 4,
+        "big": 4,
+        "mistakes": 4,
+        "mixed": 4,
+        "check": 4,
+        "walkaway": 4,
+        "pictures": 3,
+        "words": 4
+      },
+      "wrong_answers": [],
+      "false_rules": [
+        "Teach 2 end 'Long a inside? Write ai.' (and the sort hint 'Inside: ai.') is false, and Unit 27, two lessons back, taught long a inside as a_e (state, face, replace); cake, plane (beside plain!) break it (MISTAKES 1). The par misspelling 'explane' is exactly the a_e spelling the rule hides. Fix: 'Long a at the end: ay. Inside, it is often ai: explain, rain. (a_e is the other way: face.)' and the hint 'Long a at the end: ay. Inside: ai here.'"
+      ],
+      "change": [
+        "Heart word 'river' follows a rule (v is never doubled, so riv-er keeps a short i; MISTAKES 2): drop it from heart or say why it is learned by heart."
+      ]
+    },
+    "g2-words/ws30": {
+      "verdict": "Pass",
+      "scores": {
+        "skill": 4,
+        "hook": 4,
+        "review": 4,
+        "teach": 4,
+        "together": 4,
+        "practice": 4,
+        "big": 4,
+        "mistakes": 4,
+        "mixed": 4,
+        "check": 4,
+        "walkaway": 4,
+        "pictures": 3,
+        "words": 4
+      },
+      "wrong_answers": [],
+      "change": [
+        "None that matter. Sort piles checked card by card (/er/, /ar/, /air/): higher, doctor end in /er/; starry, hairy keep their pile; every rhyme decoy checked."
+      ]
+    }
+  },
+  "pictures": "Library scenes only (kitchen, park, pond, lake, meadow, garden): match their units; no picture tasks.",
+  "top3": [
+    "1. ws26 token rhyme: open does not rhyme with token (wrong answer); ws28 riddle rhyme: little does (second right answer).",
+    "2. ws27 by-ear sort: ninety (and replace) have a second long vowel the hint asks about: ask only about the hidden part.",
+    "3. Two false rules in teach ends: ws28 'Short vowel? The letter comes twice.' (candle, handle) and ws29 'Long a inside? Write ai.' (Unit 27's a_e: face, state)."
+  ]
+}

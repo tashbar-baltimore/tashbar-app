@@ -51,7 +51,7 @@
       if (out.length < 3 || new Set(out).size < out.length) continue; out = [out[0]].concat(mix(out.slice(1)).slice(0, 2));
       var shw = F(n1, d1) + (minus ? ' − ' : ' + ') + p(F(n2, d2));
       return G4.shuf({ kind: 'pick', say: minus ? 'Subtract. Add the opposite.' : 'Add. Make the bottoms the same.', show: B(shw + ' = ' + Q), opts: out, right: 0, n: out[0], short: shw,
-        why: (d1 === d2 ? '' : 'In ' + L + 'ths: ' + sg(a) + '/' + L + (minus ? ' − ' : ' + ') + p(sg(b) + '/' + L) + '. ') + (minus ? 'Add the opposite. ' : '') + 'The tops: ' + sg(a) + ' + ' + p(sg(s * b)) + ' = ' + sg(r) + '. So <b>' + out[0] + '</b>.' }); } }
+        why: (RegExp('/' + L + '$').test(F(n1, d1)) && RegExp('/' + L + '$').test(F(n2, d2)) ? '' : 'In ' + L + 'ths: ' + sg(a) + '/' + L + (minus ? ' − ' : ' + ') + p(sg(b) + '/' + L) + '. ') + (minus ? 'Add the opposite. ' : '') + 'The tops: ' + sg(a) + ' + ' + p(sg(s * b)) + ' = ' + sg(r) + '. So <b>' + out[0] + '</b>.' }); } }
   };
   var LEVELS = [
     { name: 'Level 1: decimals below zero', n: 6, gen: function (k) { return [I.most, I.add, I.most, I.add, I.far, I.add][k](); } },

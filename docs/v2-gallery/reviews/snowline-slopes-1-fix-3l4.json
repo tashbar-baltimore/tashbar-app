@@ -1,0 +1,39 @@
+{
+  "id": "SNOW-SLOPES-1-FIX (Snowline: the SNOW-SLOPES-1 points, re-review)",
+  "batch": "SNOW-SLOPES-1-FIX",
+  "reviewer": "independent (built none of Snowline): session_019CjfB6JFb5xSfSxYfqSP3S, seat 3L4",
+  "date": "2026-12-17",
+  "kind": "game",
+  "supersedes": [
+    "snowline-slopes-1-rev5.json"
+  ],
+  "files": [
+    "v2/app/games/snowline/mk-ws.js, ws-bank.js (commit 202205ab)"
+  ],
+  "verdict": "Pass: 0 wrong answers. Every point of snowline-slopes-1-rev5.json is fixed.",
+  "scores": {
+    "look": 4,
+    "correctness": 4,
+    "excitement": 4,
+    "fun": 4,
+    "feel": 4
+  },
+  "wrong": [],
+  "checked": [
+    "Point 1 (3 fits with a second right answer): 'My _ was close to the real answer.', 'We took a _ chair to the park.', 'The jam is in a _.' are no longer in ws-bank.js (grep: 0 each).",
+    "Point 2 (bank made before the WS-G2-C fix): node v2/app/games/snowline/mk-ws.js run fresh gives a ws-bank.js byte for byte the same as the committed one, so the bank follows the fixed Unit 23/24 lessons. 'boom' is gone; 'room' is left only as the answer of 'Clean your _.' (gates crook, could: neither fits); 'The _ ran off with the cash.' now has the gates fruit and flu (crook is the only right one); 'sought' is left only in read items (reading the word), not in the old sentence.",
+    "Point 3 (16 borderline fits): every sentence on the list is gone from the bank (grep 0 each: port, ball, forgetful, fearless x2, confusion, correction, inspect, unbelievable, duck, tail, leaf x2, coat, boat, cow). The sentences that still match a few of the words ('My legs _ after the long hike.' ache, 'Shmuli ate a sweet purple _.' plum, 'A _ floats on the lake.' barge) are other items; I put each gate in: one right answer each.",
+    "G1U16 pile renamed 'ow (cow)': 12 cards against both piles (cow, owl, cloud, mouse / mop, pot, top, box, fox, lock, sock, clock): each fits one pile only.",
+    "Diff of the bank before and after the fix: 31 items removed, 12 changed (only the renamed pile); no new sentence came in, so nothing new to two-right test.",
+    "node v2/tests/snowline.js: 11 ok, 0 FAIL (run by me)."
+  ],
+  "flaws": [
+    "Known, not this batch (the builder's step 2): two-pile sorts are still a two-way choice on each card (RULES 12, MISTAKES 43).",
+    "Small, not wrong: 'A _ floats on the lake.' (barge) has the gate ice; 'A ice' is wrong English, so it is one right answer, but a boy may tap ice for its meaning and be told no. Use a gate that cannot float, or 'A big _ floats on the lake.' is still the same: better 'The _ carried coal down the river.'."
+  ],
+  "change": [
+    "1. Step 2: deal two-pile sorts as 'Tap every card for <pile>' with 2-3 right (as The Switch Yard's cutLine), paid only when all are right.",
+    "2. After any later Word Study fix, re-run mk-ws.js in the same push and look at its diff (MISTAKES 77)."
+  ],
+  "ship_rule": "Met: no wrong answer, no score below 3."
+}
