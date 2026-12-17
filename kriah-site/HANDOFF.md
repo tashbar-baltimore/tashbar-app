@@ -990,7 +990,7 @@ DONE (steps 10-11):
 - Phone (390) looked at in four lands: the card covered every light and 4 were off the screen. Now on a tall screen all his lights are on the back wall
   (two columns beside the window), and at the end the card steps aside while a new light flares, then comes back (play-room saves room-<W>-end.png with OUT=).
   FOR the painted rooms: a phone sees only the picture's middle, so spots near the sides are off its screen; when the pictures come, check at 390
-  and, if needed, give rooms.json a `phone` spot list (room.js reads it on a tall screen; tried with made-up pictures).
+  and, if needed, give rooms.json a `phone` spot list (room.js reads it on a tall screen; with none, when spots fall off a phone's screen, two columns at its edges; tried with made-up pictures).
 NEXT (exact):
 1. When KRIAH-ROOMS-1 arrives and ROOMS-ART has run room-intake: open each room (scratch look.js I=<first lesson of the land>), set
    `size`, check the card sits on the stand at both sizes and the spots read well; play-room.js then runs on the painted Fortress room
