@@ -17,11 +17,13 @@ const taughtBy = i => { const K=C.knownAfter(i); return w => String(w).split(/\s
   const cs=T.clusters(x); if(cs.length===1 && !NEK.test(cs[0].m)) return [...K].some(k=>k.normalize('NFC')===x.normalize('NFC'));   // the dot counts: Beis is not Veis, Shin is not Sin (REVIEW)
   return C.can(x,K) && !(T.DOUBLE(x)&&!K.has('dagesh')); }); };
 const land = s => { const L=C.LANDS[s.u]; return L && (L.name||L.t||String(L)); };
-const BOYS = [[0,'at his first lesson'], [C.SEQ.findIndex(s=>s.id==='n:כּ'),'placed at Kaf'], [C.SEQ.findIndex(s=>/Tower/i.test(land(s)||'')),'placed at the Nekudos Tower'], [55,'placed at lesson 56']];
+const PH = C.SEQ.findIndex(s=>/^ph:/.test(s.id));   // a siddur word or book (ה׳, ָיו, phrase/line books) waits until a Siddur Palace lesson is behind him (REVIEW 2026-12-17)
+const BOYS = [[0,'at his first lesson'], [C.SEQ.findIndex(s=>s.id==='n:כּ'),'placed at Kaf'], [C.SEQ.findIndex(s=>/Tower/i.test(land(s)||'')),'placed at the Nekudos Tower'], [55,'placed at lesson 56'], [PH+1,'placed after Modeh Ani']];
 // THE LIBRARY BY LESSON (LIB, PROMPT seat 9): a book opens when enough of its lines read with only what the course taught before today
 // (the shelf's own rule: at least 6 lines, or all of a short book, and 2 lines of every 3), never by the old record
-const readsAt = i => { const K=C.knownAfter(i); return w => C.can(w,K) && !(T.DOUBLE(w)&&!K.has('dagesh')) && !(T.KAT.has(w)&&!K.has('katan')); };
-const shouldOpen = i => LIB.BOOKS.filter(b=>{ const r=readsAt(i), n=b.L.filter(l=>l.words.every(r)).length; return n>=Math.min(LIB.MIN_LINES,b.L.length) && n*3>=b.L.length*2; }).map(b=>b.id);
+const readsAt = i => { const K=C.knownAfter(i); return w => (w==='ה׳' ? i>=PH : C.can(w,K)) && !(T.DOUBLE(w)&&!K.has('dagesh')) && !((T.KAT.has(w)||LIB.analyze(w).needs.includes('katan'))&&!K.has('katan')); };
+const lineAt = i => { const r=readsAt(i); return l => (i>=PH || !l.needs.some(s=>['siddur','line','phrase'].includes(s))) && l.words.every(r); };
+const shouldOpen = i => LIB.BOOKS.filter(b=>{ const r=lineAt(i), n=b.L.filter(r).length; return n>=Math.min(LIB.MIN_LINES,b.L.length) && n*3>=b.L.length*2; }).map(b=>b.id);
 (async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}),errs=[];
 for(const vp of [{width:1366,height:768},{width:390,height:844}]) for(const [at,who] of BOYS){
  if(at<0){ ok(false, 'no lesson for the boy '+who); continue; }

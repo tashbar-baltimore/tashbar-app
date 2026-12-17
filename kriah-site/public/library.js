@@ -295,12 +295,21 @@ function known(K){
 const canRead = (line,k) => line.letters.every(x=>k.L.has(x)) && line.neks.every(x=>k.N.has(x)) && line.needs.every(s=>k.steps.has(s));
 /* THE ONE SYSTEM (PROOF L1, the move PROMPT seat 9 asks of LIB): a boy in the course opens books by what the course taught
    before today (KriahCourse.knownAfter), never by the old record. No course loaded (Node checks, old copies): the old way. */
-function courseKnown(K){ const C=root.KriahCourse; return C && C.knownAfter && K.S && K.S.course ? C.knownAfter(Math.max(0, C.at(K.S)-1)) : null; }
-/* the one course reads a word when it can() and, for a Kometz before a quiet Sheva (בְּכָל, וּבְשָׁכְבְּךָ, צָרְכִּי), once Kometz Katan is taught:
-   the course's own Kometz Katan list has only its item words (REVIEW 2026-12-17: the Shema book opened one lesson early) */
-function courseReads(C, w, G){ return C.can(w,G) && (G.has('katan') || !analyze(w).needs.includes('katan')); }
-function shelf(K){ const G=courseKnown(K), k=G?null:known(K), S=K.S.books||{}, reads=G ? l=>l.words.every(w=>courseReads(root.KriahCourse,w,G)) : l=>canRead(l,k);
-  return BOOKS.map(b=>{ const ok=b.L.filter(reads); return {b, lines:ok, open: ok.length>=Math.min(MIN_LINES,b.L.length) && ok.length*3>=b.L.length*2, done:S[b.id]||null}; }); }
+/* THE ONE SYSTEM (REVIEW 2026-12-17): the course's can() reads a word by its letters, nekudos and rules. Two things it does not see, kept here:
+   - a Kometz before a quiet Sheva (בְּכָל, וּבְשָׁכְבְּךָ, צָרְכִּי): the course's Kometz Katan list has only its own item words, so such a word
+     waits for the Kometz Katan lesson (the Shema book opened one lesson early);
+   - ה׳, the quiet Yud of ָיו and the books marked phrase/line (siddur lines): can() reads ה׳ as a plain Hei, so these wait until a
+     Siddur Palace lesson (ph:) is behind him, as they waited for the siddur step on the old shelf. */
+const LINE_NEEDS = ['siddur','line','phrase'];
+function courseLines(C, at){ const p = C.SEQ.findIndex(s=>/^ph:/.test(s.id)); return p >= 0 && at-1 >= p; }
+function courseLineReads(C, l, G, lines){
+  return (lines || !l.needs.some(s=>LINE_NEEDS.includes(s))) && l.words.every(w=>w==='ה׳' ? lines : C.can(w,G) && (G.has('katan') || !analyze(w).needs.includes('katan'))); }
+const shelfOf = (reads, S) => BOOKS.map(b=>{ const ok=b.L.filter(reads); return {b, lines:ok, open: ok.length>=Math.min(MIN_LINES,b.L.length) && ok.length*3>=b.L.length*2, done:S[b.id]||null}; });
+// the shelf of a boy on course lesson `at` (lessons before it done)
+function shelfAt(C, at, S){ const G=C.knownAfter(Math.max(0, at-1)), lines=courseLines(C, at); return shelfOf(l=>courseLineReads(C,l,G,lines), S||{}); }
+function shelf(K){ const C=root.KriahCourse, S=K.S.books||{};
+  if (C && C.knownAfter && K.S && K.S.course) return shelfAt(C, C.at(K.S), S);
+  const k=known(K); return shelfOf(l=>canRead(l,k), S); }
 // the gold button: the first open book he has not yet read with no slip
 const nextBook = xs => xs.find(x=>x.open && !(x.done && x.done.best===3)) || xs.find(x=>x.open) || null;
 
@@ -348,6 +357,6 @@ function read(ctx,x){
     app.querySelector('#bshelf').onclick=()=>open(ctx); }
   page(); }
 
-const API = {analyze, clusters, courseReads, BOOKS, KATAN_WORDS, known, canRead, shelf, nextBook, open, MIN_LINES};
+const API = {analyze, clusters, shelfAt, courseLines, BOOKS, KATAN_WORDS, known, canRead, shelf, nextBook, open, MIN_LINES};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahLibrary = API;
 })(typeof self !== 'undefined' ? self : this);
