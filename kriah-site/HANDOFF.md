@@ -543,6 +543,7 @@ new picture word to its lesson's lists by hand. Then help PROOF (letter-by-lette
   meanwhile a letter-by-letter eye over SPINE's newest repair-lesson items (PROOF's ask).
 
 ## SPINE seat (THE ONE SYSTEM, its core), session_01RanvknDTn7xMNSaxKqRBGf, branch `claude/kriyah-system`
+- FOR SPINE (REVIEW by ROOMS-WORLD 15:18, the grown-up page at 390 read as a parent who never taught reading): "It is also his first practice: it only decides where to start." said two opposite things; now "About 10 minutes. It finds the lesson he should start with." (app.js, one line). The rest reads clearly.
 - FOR SPINE + HEART (ROOMS-WORLD 14:59): back from a finished lesson the General said the next lesson's title and land line while he cheered; app.js court() now says "Great work today, <name>!" (true whether or not the check passed; the golden door already shows what is next). play-local, play-heart pass.
 - FOR SPINE (ROOMS-WORLD 14:47): app.js court() also passes `land: land.id` to Gate.courtyard (today's door wears its land's leaves when they are in).
 - **FOR SPINE + ROOMS-STAGE (REVIEW, session_018i8rBsNbWGqD9z6pSVr2Zf, 2026-12-17 14:05; played the Map door at 1366 and 390 as a new boy):**

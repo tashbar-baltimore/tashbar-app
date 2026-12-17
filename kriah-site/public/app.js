@@ -83,7 +83,7 @@ function home(){
  app.innerHTML = `<section class="panel">
   ${(()=>{ const R=rankOf(K); return `<p style="margin:0 0 8px">${crown(R.name)}${R.next&&done?` <span class="muted">Next rank: <b>${esc(R.next)}</b>, ${R.left} ${R.unit||'step'}${R.left===1?'':'s'} to go</span>`:''}</p>`; })()}
   <h2>${done?'Ready for today':'Start with the checkup'}</h2>
-  <p class="muted">${done?'About 10 minutes: a warm-up of what slipped, then his next lesson.':'About 10 minutes. It is also his first practice: it only decides where to start.'}</p>
+  <p class="muted">${done?'About 10 minutes: a warm-up of what slipped, then his next lesson.':'About 10 minutes. It finds the lesson he should start with.'}</p>
   ${done?homeGame():''}
   <div class="row">${done?`<button class="gold" data-go="lesson">Today's lesson</button><button data-go="palace">The palace</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
   ${done&&H[0]?`<p style="margin-top:14px"><b>Working on now:</b> ${esc(H[0].t)} (${esc(H[0].where)})</p>`:''}
