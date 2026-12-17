@@ -30,9 +30,9 @@ GRU({
     pic: '/pics/g2-turtle-c1p2.webp', alt: 'Eli in red rain boots lands in the biggest puddle with a splash and stares at something wiggling',
     pair: [{ text: '<b>Him</b> found a turtle.' }, { text: '<b>He</b> found a turtle.' }], point: 'The doer takes a subject pronoun: he, not him.',
     lines: ['<b>Eli splashed in a puddle.</b>', '<b>He</b> found a turtle!', 'Today: subject pronouns.'] },
-  hookb: P(FT, S('___ found a turtle. (Eli)'), ['Him', 'He', 'Them'], 1, 'Eli does the action: <b>He</b> found a turtle.', { pay: 'He did!' }),
+  hookb: P(FT, S('___ found a turtle. (Eli)'), ['He', 'Them', 'Him'], 0, 'Eli does the action: <b>He</b> found a turtle.', { pay: 'He did!' }),
   warm: [
-    P('Which pronoun is plural?', '', ['it', 'they', 'him'], 1, '<b>They</b> is more than one.'),
+    P('Which pronoun is plural?', '', ['him', 'it', 'they'], 2, '<b>They</b> is more than one.'),
     T('Eli saw it. He smiled.', ['it', 'He'], 'Tap every pronoun.', 'The pronouns: <b>it</b> and <b>He</b>.')
   ],
   teach: [
@@ -57,17 +57,17 @@ GRU({
     T('He saw us. We saw him.', ['He', 'We'], TS, 'The doers: <b>He</b> and <b>We</b>. Us and him are not doers.'),
     So('Sort the words.', BINS, [['he', 0], ['him', 1], ['pond', 2], ['we', 0], ['us', 1], ['Abba', 2]], 'Subject pronouns: <b>he, we</b>. Other pronouns: <b>him, us</b>. Nouns: <b>pond, Abba</b>.'),
     T('You and I can look.', ['You', 'I'], TS, 'The doers: <b>You</b> and <b>I</b>.'),
-    P('Which one is a subject pronoun?', '', ['them', 'they', 'me'], 1, '<b>They</b> can do the action.'),
+    P('Which one is a subject pronoun?', '', ['me', 'them', 'they'], 2, '<b>They</b> can do the action.'),
     T('It was empty. They looked under the table.', ['It', 'They'], TS, 'The doers: <b>It</b> and <b>They</b>.'),
-    P('Which one is NOT a subject pronoun?', '', ['we', 'me', 'they'], 1, '<b>Me</b> is never the doer. We and they can be.')
+    P('Which one is NOT a subject pronoun?', '', ['me', 'they', 'we'], 0, '<b>Me</b> is never the doer. We and they can be.')
   ],
   L2: [
     P(FT, S('___ found a turtle. (Shmuli and Eli)'), ['He', 'They', 'Them'], 1, 'Two boys do it: <b>They</b> found a turtle.'),
     P(FT, S('___ gave it an apple. (Eli)'), ['He', 'Him', 'Them'], 0, 'Eli does it: <b>He</b> gave it an apple.'),
-    P(FT, S('Shmuli and ___ made a home for it.'), ['me', 'I', 'us'], 1, 'Take away Shmuli: <b>I</b> made a home for it.'),
+    P(FT, S('Shmuli and ___ made a home for it.'), ['us', 'me', 'I'], 2, 'Take away Shmuli: <b>I</b> made a home for it.'),
     W(RT, S('Eli and Dov looked. Say it with a pronoun for Dov.'), ['Yehuda', 'Eli and him looked. Him is a pronoun.'], ['Binyamin', 'Eli and he looked. Take away Eli: he looked.'], 1, 'Take away Eli: <b>he looked</b>. So: Eli and he looked.', { c: ['Naftali', 'Him and Eli looked. Him goes first.'], pay: 'Binyamin got it!' }),
-    P(FT, S('___ was empty. (the tub)'), ['It', 'Them', 'He'], 0, 'The tub does it: <b>It</b> was empty.'),
-    P(FT, S('Abba called ___. (Shmuli and me)'), ['we', 'us', 'I'], 1, 'Abba is the doer. Shmuli and me get called: Abba called <b>us</b>.')
+    P(FT, S('___ was empty. (the tub)'), ['He', 'It', 'Them'], 1, 'The tub does it: <b>It</b> was empty.'),
+    P(FT, S('Abba called ___. (Shmuli and me)'), ['I', 'we', 'us'], 2, 'Abba is the doer. Shmuli and me get called: Abba called <b>us</b>.')
   ],
   L3: [
     B('They looked everywhere.', UP, 'The boys: <b>They looked everywhere.</b>', ['them'], { show: S('<b>The boys</b> looked everywhere.') }),
@@ -91,24 +91,24 @@ GRU({
     why: 'Take away Abba: I went. <b>Abba and I went to the pond.</b>', pay: 'I!',
     fix: B('Abba and I went to the pond.', FX, 'Take away Abba: I went. <b>Abba and I went to the pond.</b>', ['me'], { show: fixit('Abba and me went to the pond.') }) },
   mixed: [
-    P('Which pronoun is plural?', '', ['him', 'it', 'us'], 2, '<b>Us</b> is more than one.'),
+    P('Which pronoun is plural?', '', ['us', 'him', 'it'], 0, '<b>Us</b> is more than one.'),
     P('Which pronoun matches?', S('The apple was red. ___ was sweet.'), ['He', 'It', 'They'], 1, 'An apple is a thing: <b>It</b> was sweet.'),
-    P('Which is the plural of fox?', '', ['foxs', 'foxes', 'foxies'], 1, 'Fox ends in x: add es. <b>Foxes</b>.'),
-    P(FT, S('___ hid in the boots. (Shmuli)'), ['Him', 'He', 'They'], 1, 'Shmuli does it: <b>He</b> hid in the boots.')
+    P('Which is the plural of fox?', '', ['foxes', 'foxies', 'foxs'], 0, 'Fox ends in x: add es. <b>Foxes</b>.'),
+    P(FT, S('___ hid in the boots. (Shmuli)'), ['They', 'Him', 'He'], 2, 'Shmuli does it: <b>He</b> hid in the boots.')
   ],
   check: [
     T('We called him. He came.', ['We', 'He'], TS, 'The doers: <b>We</b> and <b>He</b>.'),
-    P(FT, S('___ swam in the pond. (the turtle)'), ['It', 'Them', 'Him'], 0, 'The turtle does it: <b>It</b> swam in the pond.'),
+    P(FT, S('___ swam in the pond. (the turtle)'), ['Him', 'It', 'Them'], 1, 'The turtle does it: <b>It</b> swam in the pond.'),
     B('They clapped.', UP, 'Abba and Zeidy: <b>They clapped.</b>', ['them'], { show: S('<b>Abba and Zeidy</b> clapped.') }),
-    P(FT, S('Dov and ___ ran in.'), ['me', 'I', 'him'], 1, 'Take away Dov: <b>I</b> ran in.'),
+    P(FT, S('Dov and ___ ran in.'), ['him', 'me', 'I'], 2, 'Take away Dov: <b>I</b> ran in.'),
     W(RT, S('Shmuli tells what he and Eli did.'), ['Dovid', 'Eli and I watched. Take away Eli: I watched.'], ['Chaim', 'Eli and me watched. Me is a pronoun.'], 0, 'Take away Eli: <b>I watched.</b> So: Eli and I watched.', { c: ['Avi', 'Me and Eli watched. Me goes first.'] }),
     So('Sort the words.', BINS, [['they', 0], ['them', 1], ['tub', 2], ['I', 0], ['me', 1], ['Shmuli', 2]], 'Subject pronouns: <b>they, I</b>. Other pronouns: <b>them, me</b>. Nouns: <b>tub, Shmuli</b>.'),
-    P('Which one is a subject pronoun?', '', ['him', 'us', 'they'], 2, '<b>They</b> can do the action.'),
+    P('Which one is a subject pronoun?', '', ['they', 'him', 'us'], 0, '<b>They</b> can do the action.'),
     B('He found the turtle.', UP, 'Shmuli: <b>He found the turtle.</b>', ['him'], { show: S('<b>Shmuli</b> found the turtle.') }),
     P(FT, S('Zeidy hugged ___. (Eli)'), ['he', 'him', 'they'], 1, 'Zeidy is the doer. Eli gets the hug: Zeidy hugged <b>him</b>.'),
     B('Shmuli and I waved.', FX, 'Take away Shmuli: I waved. <b>Shmuli and I waved.</b>', ['me'], { show: fixit('Shmuli and me waved.') }),
     T('It is wet. We are wet.', ['It', 'We'], TS, 'The doers: <b>It</b> and <b>We</b>.'),
-    P(FT, S('___ came home. (Eli and I)'), ['They', 'We', 'Us'], 1, 'Eli and I do it: <b>We</b> came home.')
+    P(FT, S('___ came home. (Eli and I)'), ['We', 'Us', 'They'], 0, 'Eli and I do it: <b>We</b> came home.')
   ],
   done: { say: 'I can use subject pronouns!', pic: '/pics/g2-turtle-c3p4.webp', alt: 'Abba, Shmuli and Eli watch from a rock as Pickle swims happily in a pond',
     made: 'The turtle note', home: 'Tell what you and a friend did. Start with: My friend and I.' }
