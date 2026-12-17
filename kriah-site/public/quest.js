@@ -17,6 +17,9 @@ let Q = null;   // the quest that is running
 /* o: {S (his state), day, name, save(now), start(it), clip(it, mark), onDone(result), onStop()} */
 async function play(o){
   const Co = C(), i = o.ear ? 'ear:'+o.ear : Co.next ? Co.next(o.S) : Co.at(o.S), L = Co.lesson(i, o.S, o.day); if(!o.ear && Co.begin) Co.begin(o.S, L.id);   // THE ONE SYSTEM: a repair lesson first when one is due   // a listening game from the Warm-up Garden never moves him on the road if(!L) return o.onStop();
+  const HT = root.KriahHeart; if(HT && !o.ear){   // HEART (heart.js): 3 he already has first, so he starts with "I can"; calm: fewer, bigger
+    const at = typeof i==='number' ? i : Co.at(o.S); L.wins = HT.wins(o.S, o.day, at, L.review||[]); HT.visit(o.S, o.day);
+    if(HT.calm(o.S)){ L.review = (L.review||[]).slice(0, 4); L.youdo = (L.youdo||[]).slice(0, 4); } }
   const land = L.land, open = L.kind!=='check';
   const W = await GK().land({pic: land.pic + (open ? '-open' : '-closed'), label: L.t, line: L.again ? 'Again today. You can do it!' : L.hook});
   Q = {o, L, W, i, steps: plan(L), k: 0, right: 0, score: 0, total: 0, firstTry: {}};
@@ -36,6 +39,7 @@ async function play(o){
 function plan(L){
   const st = []; const add = (ph, type, xs, extra) => (xs||[]).forEach(it => st.push(Object.assign({ph, type, it}, extra||{})));
   (L.teach||[]).forEach(m => st.push({ph:'review', type:'meet', it:m}));   // a look-alike he mixes up: its card first
+  add('review','read', L.wins, {score:false, win:true});   // HEART: first, what he already reads well
   add('review','read', L.review, {score:false});
   if(L.kind==='lesson'){ (L.meet||[]).forEach(m => st.push({ph:'meet', type:'meet', it:m})); add('ido','model', L.ido); add('wedo','together', L.wedo); }
   if(L.kind==='ear'){ add('ido','model', L.ido); add('wedo','together', L.wedo); }
@@ -66,8 +70,8 @@ function next(){
   const F = Q.W.front, stage = F.querySelector('.qstage'), ad = F.querySelector('.qadult'); ad.hidden = true; ad.innerHTML = ''; delete ad.dataset.done;
   stage.querySelectorAll('.qcard:not(.out)').forEach(old => { old.classList.add('out'); setTimeout(()=>old.remove(), 500); });   // every card still showing (a quick tap can leave two)
   setPhase(s.ph);
-  const first = Q.steps.findIndex(x=>x.ph===s.ph) === Q.k-1;
-  if(first) say({review:'First, a warm-up. Read me these!', meet:null, ido:'Watch me first. Listen.', wedo:'Now together with me!', youdo:'Now you read!', words:'Real words now!', check:'Show me you have it!'}[s.ph] || Q.L.hook);
+  const first = Q.steps.findIndex(x=>x.ph===s.ph && !x.win===!s.win) === Q.k-1;   // HEART's wins open the warm-up with their own line
+  if(first) say(s.win ? 'You know these. Read them!' : {review:'First, a warm-up. Read me these!', meet:null, ido:'Watch me first. Listen.', wedo:'Now together with me!', youdo:'Now you read!', words:'Real words now!', check:'Show me you have it!'}[s.ph] || Q.L.hook);
   ({read, meet, model, together, stretch, end})[s.type](s, stage, ad, F); lift(F, null);
 }
 
@@ -190,7 +194,8 @@ function end(s, stage, ad){
   const R = Q.W.R; for(let k=0;k<(r.pass?5:2);k++) setTimeout(() => R.burst(innerWidth*(.2+.6*Math.random()), innerHeight*(.25+.3*Math.random()), 60, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 420, 1.4, 80), k*350);
   say(r.pass ? (r.landDone ? 'The castle opens for you! A whole land of the kingdom!' : `Well done, ${o.name}! A new jewel for your crown.`) : 'I am proud of you. Tomorrow it gets easier!');
   if(r.pass && r.landDone){ const pic = r.land.pic + '-open'; const v = document.createElement('div'); v.className = 'qcastle'; v.innerHTML = `<i style="background-image:url('${GK().art(pic)}')"></i>`; (Q.W.sc || Q.W.host).appendChild(v); requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add('in'))); }
-  ad.hidden = true;
+  const HT = root.KriahHeart, hm = HT && !o.ear && r.pass ? HT.home(Q.L) : null, pr = HT && !o.ear ? HT.praise(o.S, o.day, Q.L, {score:Q.score, total:Q.total, pass:r.pass}) : '';   // HEART: one exact thing to praise; a real line to share at home
+  ad.innerHTML = pr ? `<p class="qwhat qpraise">${esc(pr)}</p>${hm ? `<p class="qwhat qhome">${esc(hm.line)} ${heb(hm.show)}</p>` : ''}` : ''; ad.hidden = !pr;
   go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; Q = null; GK().close(); oo.onDone(res); }, 1600);
 }
 

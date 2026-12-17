@@ -1,0 +1,59 @@
+// HEART (public/heart.js, WORLD-PLAN section 4): what brings him back, made only from his own record.
+// Checks: 3 first-minute wins he already reads (every part right before, never today's warm-up items, the same on the same day),
+// the guide's lines (welcome back after missed days, yesterday's tricky one, his growth), days this month (never a streak),
+// the grown-up's praise line, the share-at-home line on a siddur or chumash day, calm mode, and nothing a boy sees is long or harsh.
+const C=require('../public/course.js'),Y=require('../public/system.js'),H=require('../public/heart.js');
+let bad=0; const ok=(c,m)=>{ console.log((c?'ok   ':'FAIL ')+m); if(!c) bad++; };
+const D0=20800;   // a day number (whole UTC days), the 3rd of December 2026 (a month with room before and after)
+function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d); for(let i=0;i<lessons;i++){ const L=C.lesson(i,S,D0+d); (L.check||[]).forEach(it=>Y.recordItem(S,it.show,true,{day:D0+d,kind:it.kind,answer:it.answer})); } }
+  C.at(S); S.course.at=lessons; return S; }
+
+// 1. first-minute wins
+{ const S=boy(15,3), d=D0+3, warm=Y.warmup(S,d,15), w=H.wins(S,d,15,warm);
+  ok(w.length===3, 'three wins for a boy with solid skills ('+w.map(x=>x.show).join(' ')+')');
+  ok(w.every(it=>[...C.skillsOf(it.show,it.kind,it.answer)].every(id=>['solid','once'].includes(Y.state(S,id)))), 'every part of every win he has read right');
+  ok(w.every(it=>[...C.skillsOf(it.show,it.kind,it.answer)].every(id=>C.teachOf(id)>=0 && C.teachOf(id)<15)), 'only what was taught before today');
+  ok(!w.some(it=>warm.some(x=>C.nfc(x.show)===C.nfc(it.show))), 'never an item of today\'s warm-up');
+  ok(JSON.stringify(H.wins(S,d,15,warm))===JSON.stringify(w), 'the same boy on the same day: the same wins (nothing random)');
+  ok(w.every(it=>it.win===true), 'each win is marked (the lesson gives it its own line)');
+  ok(H.wins({},D0,0,[]).length===0 && H.wins({},D0,5,[]).length===0, 'a new boy (nothing read yet): no wins, no error');
+  // a skill he slipped on is never a win
+  const S2=boy(15,3); for(let k=0;k<3;k++) Y.recordItem(S2,'חָ',false,{day:D0+3}); const w2=H.wins(S2,D0+4,15,[]);
+  ok(!w2.some(it=>C.skillsOf(it.show,it.kind,it.answer).has('L:ח')), 'a letter he is slipping on is never a win'); }
+
+// 4, 7. the guide's lines
+{ const S=boy(10,2);
+  ok(H.greet(S,D0+1,'Dovi')===null, 'back from today\'s lesson: the land\'s own line (no greeting twice)');
+  ok(H.greet({},D0,'Dovi')===null, 'the first visit ever: the land\'s own line');
+  const g=H.greet(S,D0+6,'Dovi'); ok(/^Welcome back, Dovi! Your lights stayed on\.$/.test(g), 'after missed days: welcome back, his lights stayed on ('+g+')');
+  H.visit(S,D0+6); Y.recordItem(S,'חָ',false,{day:D0+6}); const t=H.greet(S,D0+7,'Dovi');
+  ok(t==='Ches was tricky. Not today!', 'the day after a slip: the guide remembers it ('+t+')');
+  const S3=boy(4,1); H.visit(S3,D0); for(let i=4;i<14;i++){ const L=C.lesson(i,S3,D0+8); (L.check||[]).forEach(it=>Y.recordItem(S3,it.show,true,{day:D0+8,kind:it.kind,answer:it.answer})); } H.visit(S3,D0+8);
+  const gr=H.growth(S3,D0+9), l3=H.greet(S3,D0+9,'');
+  ok(gr.up && gr.now>gr.before, `growth against himself only: ${gr.before} a week ago, ${gr.now} now`);
+  ok(l3===`Last week: ${gr.before} ${gr.what}. Today: ${gr.now}!` || /tricky/.test(l3), 'the guide says his growth ('+l3+')'); }
+
+// days this month: a count that never breaks
+{ const S={}; [0,1,5,9].forEach(d=>H.visit(S,D0+d)); H.visit(S,D0+9);
+  ok(H.month(S,D0+9)===4, 'days he came this month (4, a day counted once)');
+  ok(H.month(S,D0+40)===0, 'a new month starts from 0 (no streak to lose)'); }
+
+// 9, 10. the grown-up's lines
+{ const S=boy(15,3), d=D0+3; Y.recordItem(S,'שָׁ',true,{day:d});
+  const p1=H.praise(S,d,C.lesson(15,S,d),{score:6,total:6});
+  ok(/^Tell him: ".+"$/.test(p1), 'one exact thing to praise ('+p1+')');
+  const p2=H.praise({},d,C.lesson(3,{},d),{score:2,total:6}); ok(/kept trying/.test(p2), 'a hard day: still one true thing to praise ('+p2+')');
+  const ph=C.SEQ.findIndex(s=>s.phrase!=null), hm=H.home(C.lesson(ph,S,d)); ok(hm && /siddur/.test(hm.line) && /\s/.test(hm.show), 'a siddur day: one line to share at home');
+  const ch=C.SEQ.findIndex(s=>/^ch:/.test(String(s.id))), hc=H.home(C.lesson(ch,S,d)); ok(hc && /chumash/.test(hc.line), 'a chumash day: the pasuk to share at home');
+  ok(H.home(C.lesson(5,S,d))===null, 'a letter day: no share line'); }
+
+// 8. calm
+{ const S={}; ok(!H.calm(S), 'calm is off until the grown-up turns it on'); H.setCalm(S,true); ok(H.calm(S), 'one tap turns it on'); H.setCalm(S,false); ok(!H.calm(S), 'and off'); }
+
+// words a boy sees: short, warm, never harsh
+{ const lines=['Welcome back, Dovi! Your lights stayed on.','Ches was tricky. Not today!','Last week: 4 letters. Today: 9!','You know these. Read them!'];
+  ok(lines.every(l=>l.split(/\s+/).length<=7), 'the guide\'s lines are short (7 words or fewer)');
+  const src=require('fs').readFileSync(require('path').join(__dirname,'../public/heart.js'),'utf8');
+  ok(!/in a row|lose|lost|wrong|fail|other boys|behind/i.test(src.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/.*$/gm,'')), 'no streak, loss, failure or comparison words in what heart.js says'); }
+
+console.log(bad?`heart: ${bad} FAILED`:'heart: all passed'); process.exit(bad?1:0);
