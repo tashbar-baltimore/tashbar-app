@@ -974,6 +974,14 @@ DONE (steps 8-9, 07:05 UTC):
   on the stand (pesukim too). Lessons 0-56 at both sizes: running (scratch pla.txt); results go here.
 - REVIEW done for HEART (see HEART's notes) and b5d87c6 (garden: exact letter forms; no finding); play-doors (ROOMS-WORLD) passes with the room.
 - Walk-in looked at as a filmstrip (courtyard, door, its light, the room): the lesson now asks for the warm veil (quest.js `from:'warm'`); gate.js land3 (ROOMS-WORLD's file, smallest change): a new screen starts with that light already on, so a slow machine never shows the bare page while the room loads. FOR ROOMS-WORLD: that one line in land3's `else` branch is mine.
+DONE (steps 10-11):
+- The painted room also without 3D (9435b47): reduced motion or no WebGL shows the same painted room (room.js `paintedRoom`, gate.js
+  `land()`: the smallest change in ROOMS-WORLD's file); with no pictures the normal 2D land, as before (play-course, play-lessons pass).
+- HEART's secret place (for KRIAH-HEART-1): a lesson in a land he finished asks for `secret`; when `kk-room-<land>-secret-1/-2` are in,
+  that picture replaces GLORY, and the first time `KriahHeart.secret(S,u).line` is said ("Look! A secret door, just for you!").
+  Tried with made-up pictures (1366); the line is only said when the picture is really shown. FOR ROOMS-ART: the secret pictures come
+  in split like GLORY (-secret-1/-2).
+- 3D sweep lessons 0-21 at 1366: every lesson plays to 3 stars in the room (scratch pla.txt; the rest still running).
 NEXT (exact):
 1. When KRIAH-ROOMS-1 arrives and ROOMS-ART has run room-intake: open each room (scratch look.js I=<first lesson of the land>), set
    `size`, check the card sits on the stand at both sizes and the spots read well; play-room.js then runs on the painted Fortress room

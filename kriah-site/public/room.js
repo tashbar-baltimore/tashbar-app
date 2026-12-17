@@ -206,7 +206,7 @@ export function createRoom(THREE, canvas, opts){
     stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); kit.cleanup(scene); made.forEach(t=>t.dispose()); if(api.unpaint) api.unpaint(); } };
   // THE PAINTED ROOM (order KRIAH-ROOMS-1, seat ROOMS-ART): when its pictures and rooms.json are in, they replace the stand-in;
   // the 3D stand-in stops drawing. Until then (or if a picture fails), the stand-in stays.
-  const pp = paint(key, lit, ART).then(P => { if(!P || !on) return; on = false; cancelAnimationFrame(raf); Object.assign(api, P, {painted: true}); if(opts.debug) window.__kkr = {L: P.L, key, painted: true}; });
+  const pp = paint(key, lit, ART, opts.secret).then(P => { if(!P || !on) return; on = false; cancelAnimationFrame(raf); Object.assign(api, P, {painted: true}); if(opts.debug) window.__kkr = {L: P.L, key, painted: true}; });
   api.ready = Promise.race([Promise.all(waits.concat([pp])), new Promise(r=>setTimeout(r,6000))]);
   return api;
 }
@@ -215,24 +215,24 @@ export function createRoom(THREE, canvas, opts){
 export function paintedRoom(opts){ opts = opts || {}; const lit = (opts.lights||[]).slice(), key = roomOf(opts.land); let P = null;
   const api = {canvas: document.createElement('div'), room: key, painted: true, layer: null, lip: null, step(){}, stop(){ if(P) P.unpaint(); }};
   api.canvas.className = 'kk3d';
-  api.ready = paint(key, lit, opts.art || 'art/').then(p => { P = p; if(p){ Object.assign(api, p); if(opts.debug) window.__kkr = {L: p.L, key, painted: true}; } return !!p; });
+  api.ready = paint(key, lit, opts.art || 'art/', opts.secret).then(p => { P = p; if(p){ Object.assign(api, p); if(opts.debug) window.__kkr = {L: p.L, key, painted: true}; } return !!p; });
   return api; }
 
 /* ---- the painted room: the WAITING picture (or GLORY when every light is on) as two sharp halves, his lights as sprites on the spots
    measured from the order's -spots picture (rooms.json, % of the 2048x1152 picture), the stand lip picture in front of the card.
    The picture covers the screen (a phone sees its middle); the card rests on the stand box rooms.json gives. ---- */
 let RJ = null; const roomsJson = () => RJ || (RJ = fetch('rooms.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
-async function paint(key, lit, ART){
+async function paint(key, lit, ART, secret){   // secret: a land he finished (HEART's order KRIAH-HEART-1): -secret in place of -glory, when it is in
   const J = (await roomsJson())[key]; if(!J || !J.spots || !J.spots.length) return null;
   const src = n => ART + 'kk-room-' + key + '-' + n + '.webp';
   const load = n => new Promise(r => { const i = new Image(); i.decoding = 'async'; i.onload = () => r(i); i.onerror = () => r(null); i.src = src(n); });
   const N = lit.length, all = N > 0 && lit.every(Boolean);
-  const need = ['wait-1','wait-2','light-off','light-on'], want = ['glory-1','glory-2','stand-1','stand-2'];
+  const need = ['wait-1','wait-2','light-off','light-on'], want = ['glory-1','glory-2','stand-1','stand-2'].concat(secret ? ['secret-1','secret-2'] : []);
   const got = await Promise.all(need.concat(want).map(load)); if(got.slice(0, need.length).some(i => !i)) return null;
-  const [w1, w2, off, onI, g1, g2, s1, s2] = got, PW = 2048, PH = 1152, size = J.size || 8;
+  const [w1, w2, off, onI, G1, G2, s1, s2, x1, x2] = got, sec = !!(x1 && x2), g1 = sec ? x1 : G1, g2 = sec ? x2 : G2, PW = 2048, PH = 1152, size = J.size || 8;
   const pane = (a, b, cls) => { const d = document.createElement('div'); d.className = 'kkrp ' + (cls||''); [a, b].forEach((im, k) => { const i = im.cloneNode(); i.alt = ''; i.className = 'kkrh' + (k ? ' r' : ''); d.appendChild(i); }); return d; };
   const layer = document.createElement('div'); layer.className = 'kkroompic'; layer.setAttribute('aria-hidden', 'true');
-  const wait = pane(w1, w2, 'wait'), glory = g1 && g2 ? pane(g1, g2, 'glory') : null; layer.appendChild(wait); if(glory) layer.appendChild(glory);
+  const wait = pane(w1, w2, 'wait'), glory = g1 && g2 ? pane(g1, g2, 'glory' + (sec ? ' secret' : '')) : null; layer.appendChild(wait); if(glory) layer.appendChild(glory);
   // his lights: a land's skills spread over the room's spots (12 in every room), the same spot for the same skill every visit
   const S = J.spots.length, L = lit.map((v, i) => { const sp = J.spots[Math.min(S-1, Math.floor((i + .5) * S / N))], d = document.createElement('div'); d.className = 'kkrl' + (v ? ' on' : '');
     d.style.cssText = `left:${sp[0]}%;top:${sp[1]}%;width:${size}%;--d:${(i*.37)%2}s`; const a = off.cloneNode(), b = onI.cloneNode(); a.alt = b.alt = ''; a.className = 'off'; b.className = 'lit'; d.append(a, b); wait.appendChild(d); return {d, on: !!v}; });
@@ -244,7 +244,7 @@ async function paint(key, lit, ART){
     if(lip) lip.querySelectorAll('.kkrp').forEach(p => { p.style.cssText = `left:${box.ox}px;top:${box.oy}px;width:${PW*sc}px;height:${PH*sc}px`; }); }
   place(); addEventListener('resize', place); glorious();
   const pt = (x, y) => [box.ox + x/100*PW*box.s, box.oy + y/100*PH*box.s];
-  return {layer, lip, L,
+  return {layer, lip, L, secret: sec,
     stand(){ const b = J.stand || [38, 62, 24, 6], a = pt(b[0], b[1]), c = pt(b[0] + b[2], b[1]); return {left: a[0], right: c[0], top: a[1], floor: pt(0, b[1] + b[3])[1]}; },
     light(i){ const l = L[i]; if(!l || l.on) return false; l.on = true; l.d.classList.add('on', 'flare'); setTimeout(glorious, 1400); return true; },
     at(i){ const l = L[i]; if(!l) return null; const r = l.d.getBoundingClientRect(); return [r.left + r.width/2, r.top + r.height/2]; },
