@@ -347,7 +347,7 @@ const ITEMS = {
   ],
   wedo: [
     {"show":"טָ","say":"taw","kind":"beat"},
-    {"show":"גָּטָ","say":"gaw-taw","kind":"made"},
+    {"show":"טָגָ","say":"taw-gaw","kind":"made"},
     {"show":"בָּוָט","say":"baw-vawt","kind":"made"}
   ],
   youdo: [
@@ -2590,7 +2590,7 @@ const BANK = {
   {"show":"אִגִ","say":"ee-gee","kind":"made"},
   {"show":"גִּב","say":"giv","kind":"made"},
   {"show":"גִּז","say":"giz","kind":"made"},
-  {"show":"גִּט","say":"git","kind":"made"}
+  {"show":"גִּל","say":"gil","kind":"made"}
  ],
  "B:דִ": [
   {"show":"אִדִ","say":"ee-dee","kind":"made"},

@@ -481,7 +481,7 @@ Open questions for the rebbe (until he answers, printed-page rules): the bare ך
 | He sees | Sounds | Spelled | Kind |
 |---|---|---|---|
 | טָ | taw | Tes Kometz | beat |
-| גָּטָ | gaw-taw | Gimmel with a dot Kometz, Tes Kometz | made-up |
+| טָגָ | taw-gaw | Tes Kometz, Gimmel Kometz | made-up |
 | בָּוָט | baw-vawt | Beis Kometz, Vov Kometz, Tes | made-up |
 
 **You do**
@@ -3334,7 +3334,7 @@ Extra items for skills that the lessons read fewer than 4 times. Each uses only 
 | B:גִ | אִגִ | ee-gee | Alef Chirik, Gimmel Chirik | made-up |
 | B:גִ | גִּב | giv | Gimmel with a dot Chirik, Veis | made-up |
 | B:גִ | גִּז | giz | Gimmel with a dot Chirik, Zayin | made-up |
-| B:גִ | גִּט | git | Gimmel with a dot Chirik, Tes | made-up |
+| B:גִ | גִּל | gil | Gimmel with a dot Chirik, Lamed | made-up |
 | B:דִ | אִדִ | ee-dee | Alef Chirik, Daled Chirik | made-up |
 | B:דִ | דִּב | div | Daled with a dot Chirik, Veis | made-up |
 | B:דִ | דִּג | dig | Daled with a dot Chirik, Gimmel | made-up |
