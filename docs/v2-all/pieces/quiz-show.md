@@ -1,5 +1,7 @@
 # Piece: Quiz Showdown (the class quiz show on any topic; row G-QS)
 
+> **RULES 17 (HoS 2026-12-17): every picture in this game is painted for it by the HoS's image account; code draws only movement, light and effects. List every code-drawn stand-in in the HANDOFF and send one kit order the same day.**
+>
 > **RULES 16 (HoS 2026-12-17): this game must be a great game.** It scores 4+ on every ingredient of `docs/v2-all/GREAT-GAMES.md` (story, suspense and a finale, movement, painted graphics, feel, dramatic mistakes, something new, progress, sound and music, the skill as the action). Score it before each review; lift the weakest first.
 
 

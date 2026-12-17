@@ -284,28 +284,28 @@
      },
      {
       "skill": "r-controlled er, ir, ur, or",
-      "lesson": "",
+      "lesson": "/g2-words/ws17.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U17",
       "ladder": "READ.PHON.L03.02"
      },
      {
       "skill": "or, ore, oar, ar",
-      "lesson": "",
+      "lesson": "/g2-words/ws18.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U18",
       "ladder": "READ.PHON.L03.02"
      },
      {
       "skill": "eer, ere, ear",
-      "lesson": "",
+      "lesson": "/g2-words/ws19.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U19",
       "ladder": "READ.PHON.L03.02"
      },
      {
       "skill": "are, air, ear, ere",
-      "lesson": "",
+      "lesson": "/g2-words/ws20.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U20",
       "ladder": "READ.PHON.L03.02"
@@ -2575,7 +2575,7 @@
      },
      {
       "skill": "Punctuating the four kinds of sentences",
-      "lesson": "",
+      "lesson": "/grammar/g3-20.html",
       "source": "her Grade 3 grammar book, lesson 24",
       "code": "MECH.L03.05",
       "game": "The Case Files (level to come)"

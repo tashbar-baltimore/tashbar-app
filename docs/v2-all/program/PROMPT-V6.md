@@ -117,6 +117,12 @@ When a review comes back:
   - Every game builder reads `docs/v2-all/GREAT-GAMES.md`.
   - It scores its game on the 10 ingredients before each review and works on its weakest score first.
   - A game is done only at 4 or more on every one.
+- **Painted art only (RULES 17, HoS 2026-12-17).** In its first hour, every game seat does three things:
+  1. Lists every person, building, prop, background and texture its game draws in code ("Stand-ins" in its HANDOFF).
+  2. Searches `art/CATALOG.md`.
+  3. Emails ONE numbered kit order for the rest to the HoS's image account the same day (model: `docs/art-orders/GAME-E5-3.md`: file names, sizes, the exact prompt, the same cast look). Returned paintings arrive in the Art Inbox (issue #1489).
+
+  Each painting is put in as soon as it comes. Code keeps only movement, light and effects. GDIR lists every stand-in it sees in its review.
 - After the check, the lesson opens its game at the same skill. This is BLEND's shared code in the stage. If a game is not ready, it shows a "Coming soon" placeholder.
 - Every lesson fills its `game`.
 - Every game level starts at the lesson's skill code.
