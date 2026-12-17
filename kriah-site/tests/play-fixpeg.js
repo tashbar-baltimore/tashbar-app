@@ -33,5 +33,21 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
      await p.screenshot({path:out+'/fixpeg-word-'+vp.width+'.png'}); word=true; continue; }
    await p.click('[data-a=RIGHT]'); }
  ok(beat, vp.width+': met a beat in practice'); ok(word, vp.width+': met a word in practice');
+ // a rule step: he has finished every step below the quiet Sheva; a slip on a quiet-Sheva word shows the rule first
+ await p.evaluate(()=>{ const K=window.__kriah.K, d=Math.floor(Date.now()/864e5)-40; K.S.items={};
+   K.BANK.filter(i=>['ear','let','nek','beat','two','closed','sheva','long','siddur'].includes(i.step)).forEach(i=>{ for(let k=0;k<4;k++) K.record(i.id,true,null,600,d+k*9,'today'); });
+   const g=document.createElement('button'); g.dataset.go='today'; document.getElementById('app').appendChild(g); g.click(); });
+ let rule=false;
+ for(let n=0;n<200&&!rule;n++){
+   if(await p.$('#mbgo')){ await p.click('#mbgo'); continue; } if(await p.$('#tdone')){ await p.click('#tdone'); continue; }
+   if(await p.$('#fixdone')){ await p.click('#fixdone'); continue; }
+   if(!await p.$('[data-a]')){ if(await p.$('.reward')) break; await p.waitForTimeout(150); continue; }
+   const st=await p.evaluate(()=>{ const t=document.querySelector('.kid .big'); const K=window.__kriah.K, x=t&&K.BANK.find(i=>i.show===t.textContent.trim()); return x&&x.step; });
+   if(st==='sheva2'&&await p.$('[data-a=BLEND]')){ await p.click('[data-a=BLEND]'); await p.waitForSelector('#fixdone');
+     ok(/The rule: A Sheva right after a short sound/.test(await p.textContent('.fixsteps')), vp.width+': a slip on a quiet-Sheva word shows the rule');
+     const box=await p.$eval('#fixdone',e=>{ const r=e.getBoundingClientRect(); return r.bottom; }); ok(box<=vp.height+2, vp.width+': the gold button is on the screen ('+Math.round(box)+')');
+     await p.screenshot({path:out+'/fixpeg-rule-'+vp.width+'.png'}); rule=true; continue; }
+   await p.click('[data-a=RIGHT]'); }
+ ok(rule, vp.width+': met a quiet-Sheva word in practice');
  await p.close(); }
 ok(!errs.length,'no errors in the console '+errs.join('|')); await b.close(); srv.close(); process.exit(bad?1:0); })();

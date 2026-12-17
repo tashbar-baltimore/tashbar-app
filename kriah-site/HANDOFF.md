@@ -155,10 +155,12 @@ alone and it tells him if he was right.
   that is not solid yet (at most 2) above the word, with one more first step ("Show the picture and say its line together").
   Two pictures now sit side by side on a laptop too (before, they stacked and pushed the steps off the screen; this also helps
   the look-alike screen). Check: `node kriah-site/tests/play-fixpeg.js [pictures]`.
-- **Catch takes turns through his top 3 mix-ups** (branch `claude/kriyah-practice-mixups`), letters and nekudos, two rounds each
+- **Rule card in Fix it now** (branch `claude/kriyah-practice-rule`, #1505): a slip on a word of a reading-rule step
+  (quiet Sheva, Vav, helper Yud, ...) shows "The rule: ..." as the grown-up's first step. Check: play-fixpeg.js (third case).
+- **Catch takes turns through his top 3 mix-ups** (#1506, live), letters and nekudos, two rounds each
   (each look-alike once as the one to catch). Check: `node kriah-site/tests/play-catch.js`.
-- **NEXT:** more look-alike drills for the pairs children mix up most (Catch the letter uses only the top pair; add nekudah pairs,
-  and a "which one is it?" round from his own mix-ups); then the solo warm-ups that need no recordings. Hear-it-tap-it waits on the
+- Also built: Catch uses nekudah pairs (#1498, live); Which picture? asks nekudos (#1500); GitHub plays every Kriyah screen (#1503, live).
+- **NEXT:** once #1500 is live, Which picture? starts with the letters and nekudos he mixes up; then the solo warm-ups that need no recordings. Hear-it-tap-it waits on the
   rebbe's recordings.
 
 ## Seat CHUMASH (session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
