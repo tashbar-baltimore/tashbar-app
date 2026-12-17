@@ -4,7 +4,7 @@
    Big moment: round three crowd counts for the headline on the number line. Shared pieces: g4.js. */
 (function () {
   var R = PV.rnd, F = PV.fmt, B = G4.big;
-  var PIC = { scene: '/pics/core-math-pv0502-today.webp', alt: 'Two boys look out from a balcony at a huge crowd filling a stadium for a siyum', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-pv0502-today.webp', alt: 'Two boys look out from a balcony at a huge crowd filling a stadium for a siyum', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var NM = { 1000: 'thousand', 10000: 'ten thousand', 100000: 'hundred thousand' }, RIGHT = { 1000: 'hundreds', 10000: 'thousands', 100000: 'ten thousands' };
   var rnd = function (v, p) { return Math.round(v / p) * p; };
   var mk = function (p, lo) { for (;;) { var v = R(lo || 10000, 989999); if (v % (p / 10) === 0) continue; var r = rnd(v, p); if (r !== Math.floor(v / p) * p || R(0, 1)) return v; } };
@@ -62,8 +62,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which end is closer? Look at halfway.', false]; var it = I.line(1000, 57381); it.pay = 'About 57,000!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['What does 5 do?', true];
     PV.ask(sc, { kind: 'who', say: 'Round 45,500 to the nearest thousand.', show: B('45,500'),
-      opts: [{ name: 'Dovid', say: '45,000. It is right in the middle.', pic: PIC.dovid }, { name: 'Chaim', say: '46,000. A 5 rounds up.', pic: PIC.chaim }], right: 1,
-      why: 'The hundreds digit is 5. 5 or more rounds up: <b>46,000</b>.', pay: 'Chaim knows: 5 rounds up!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '46,000. A 5 rounds up.', pic: PIC.dovid }, { name: 'Chaim', say: '45,000. It is right in the middle.', pic: PIC.chaim }, { name: 'Eli', say: '50,000. A 5 rounds up.', pic: PIC.eli }], right: 0,
+      why: 'The hundreds digit is 5. 5 or more rounds up: <b>46,000</b>. Eli rounded to the ten thousands.', pay: 'Dovid knows: 5 rounds up!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the place first. Then step one to the right.', true]; PV.ask(sc, I.look(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look one place right. Then zeros.', true]; PV.ask(sc, I.pad(10000), 'learn', PV.go); } });
