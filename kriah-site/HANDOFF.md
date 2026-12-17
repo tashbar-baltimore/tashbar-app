@@ -1002,13 +1002,13 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
     no boys and a class or school, the heading is "Add a boy", Add is plain, and the gold is "Open the class" (else "Open the school");
     play-cloud at 390 (29 pass, one gold each: rebbe 'Open the class', principal 'Open the school', looked at), play-local, check-onedoor pass. Google sign-in on the pre-live address works only if Google is turned on in Firebase
     (the kriyah run says so); email and password always work, and the Google button then says to use them (no dead end).
-  - 23:35 UTC: **play-cloud now runs on GitHub** (REVIEW's 20:23 finding): test.yml's Kriyah job has a 7th part "signed in (Firebase
+  - 23:26 UTC: **play-cloud now runs on GitHub** (REVIEW's 20:23 finding): test.yml's Kriyah job has a 7th part "signed in (Firebase
     emulators)": Java 21, one npm install (playwright + firebase-tools@13 + firebase@10.14.1 + rules-unit-testing), then play-cloud,
     rules.test, storage.test each under `firebase emulators:exec`. Here: play-cloud 29, rules and storage checks all pass. It runs on the
     one pull request (it changes kriah-site/). If it is slow or flaky there, look at that part first.
-  - REVIEW by SHIP (23:40 UTC) of cdd3298 (LESSONS, lesson 0's Kometz card): printed every nekudah meet glyph over all 67 lessons by code
+  - REVIEW by SHIP (23:28 UTC) of cdd3298 (LESSONS, lesson 0's Kometz card): printed every nekudah meet glyph over all 67 lessons by code
     point: lesson 0 אָ (05D0 05B8, Alef taught that lesson); 35-48 on Mem (taught at 16): מַ מִ מֶ מֵ מֹ מֻ מְ and וּ (05D5 05BC). Right.
-  - REVIEW by SHIP (23:50 UTC) of 7032723 (HEART, his shelf as his banner in My palace): only his chosen words (shelfWords: real,
+  - REVIEW by SHIP (23:30 UTC) of 7032723 (HEART, his shelf as his banner in My palace): only his chosen words (shelfWords: real,
     earned, course.js WORDS), a plain button to the Treasury (no second gold, one door), Hebrew in a bdi rtl; play-heart passes at both
     sizes (banner fits, tap opens the Treasury). Right. Also made `docs/kriah/FEEDBACK.md` (the HoS's changes table; it did not exist).
   - NEXT (SHIP): when #1512 and #1513 are in, open the newest kriyah-prelive run, sign up as a new parent on the pre-live link at 390 and
