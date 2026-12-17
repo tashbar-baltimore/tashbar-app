@@ -233,7 +233,7 @@ async function court3(o, K){
   // back from a door he went through a short while ago: he walks out of it into the courtyard, and it closes behind him (WORLD-PLAN 1.5)
   const back = !reuse && wentIn && Date.now()-wentIn.at < 3*3600e3 ? wentIn.k : null; wentIn = null;
   if(reuse) front.innerHTML=''; else if(back && W.fromDoor) W.fromDoor(back); else W.court();   // he can tap a door while he is still walking out
-  const NAME = {read:o.read, garden:'Garden', library:'Library', treasury:'Treasury', map:'Map'};
+  const NAME = {read:o.read, garden:'Garden', library:'Library', treasury:'Treasury', map:'My palace'};   // it opens his palace of rooms by rank, not a map (REVIEW R2)
   const layer = host.querySelector('.kkdoors3');
   layer.innerHTML = Object.keys(DOORS).map((k,i)=>`<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="--i:${i}" aria-label="${esc(NAME[k])}"><span class="kkhang"><b>${esc(NAME[k])}</b></span></button>`).join('');
   const btns = [...layer.querySelectorAll('.kkdoor')];
@@ -268,7 +268,7 @@ async function courtyard(o){
   const K = await world3(); if(K) return court3(o, K);
   const {sc, front} = await mount('court', 'kk-courtyard', 'The courtyard', 'white'); const R=run;
   R.cam.z=1.45; R.cam.y=-9; R.walk(1); R.fly({z:1,y:0}, 4200, ease.out, () => R.walk(0)); snd('enter');   // he is still walking in from the gate
-  const NAME = {read:[o.read,''], garden:['Garden',''], library:['Library',''], treasury:['Treasury',''], map:['Map','']};   // HoS: fewer labels
+  const NAME = {read:[o.read,''], garden:['Garden',''], library:['Library',''], treasury:['Treasury',''], map:['My palace','']};   // HoS: fewer labels
   sc.insertAdjacentHTML('beforeend', `<i class="kkdoorlight" aria-hidden="true"></i>` + Object.entries(DOORS).map(([k,[l,t,w,h]],i)=>
     `<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;--i:${i}" aria-label="${esc(NAME[k][0])}">
       <span class="kkhang"><b>${esc(NAME[k][0])}</b>${NAME[k][1]?`<small>${esc(NAME[k][1])}</small>`:''}</span></button>`).join(''));
