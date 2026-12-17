@@ -212,6 +212,27 @@ units.forEach(({ g, n, U }) => {
     rows.push({ id, g: 1, n, ch: CH(n), skill: codeOf(1, nm), lesson: 'g1-words/ws' + nm, name: String(U.skill).replace(/^I can (hear, read and spell|read and spell|spell) /, '').replace(/\.$/, ''),
       rule: note || RULE1[n] || 'Say each sound. Find the letters for each sound.', ...(Object.keys(tapSay).length ? { tapSay } : {}), sortSay: (U.pat && U.pat.sortSay) || 'Which vowel sound?', example: note || RULE1[n] || '', items });
   } }
+/* RULES 12 (no guessing), step 2 of seat 1G, 2026-12-17: a sort with only two piles is a coin flip. Each one is turned around
+   (FIX2's plan, MISTAKES 47: no third pile that is never right): the board names the pile, and the three gates are this word and two
+   words of the OTHER pile of the same level: ['find', pile, word, other1, other2]. Every other word was sorted into the other pile by
+   the unit itself, so only one gate has the pile. Decoys rotate through the other pile, so every word is a wrong gate somewhere. */
+/* the question each pile asks (default 'Which word has <pile>?'); where a pile's letters sit inside the other pile's (s in sh, a in ar)
+   the question says 'not'; a pile named by an example word never has that word as its answer (see the filter below) */
+const FINDASK = { 'WS26:closed': 'Which word has a short first vowel?', 'WS26:open': 'Which word has a long first vowel?', 'WS28:le': 'Which word ends with le?',
+  'G1U6:blend': 'Which word starts with a blend?', 'G1U6:one sound': 'Which word starts with just one sound?', 'G1U7:s': 'Which word has s, not sh?', 'G1U15:a': 'Which word has a, not ar?', 'G1U16:ow (cow)': 'Which word has the sound in cow?' };
+const askOf = (id, p) => FINDASK[id + ':' + p] || (/^ends like /.test(p) ? 'Which word ' + p + '?' : 'Which word has ' + p + '?');
+rows.forEach((r) => {
+  const two = r.items.filter((it) => it[0] === 'sort' && it.length === 4); if (!two.length) return;
+  const pile = {}; r.items.forEach((it) => { if (it[0] === 'sort') (pile[it[2]] = pile[it[2]] || []).push(it[1]); });
+  const turn = {}; r.items = r.items.map((it) => { if (it[0] !== 'sort' || it.length !== 4) return it;
+    const own = pile[it[2]] || [], oth = (pile[it[3]] || []).filter((w) => w !== it[1] && !own.includes(w)), k = turn[it[3]] = (turn[it[3]] || 0);
+    if (oth.length < 2) return it;
+    turn[it[3]] = k + 2; return ['find', it[2], it[1], oth[k % oth.length], oth[(k + 1) % oth.length]]; });
+  /* no giveaway: drop a find whose answer is named in its question or in its pile's voice line (ends like duck: duck; ow (cow): cow) */
+  const named = (it) => { const t = (askOf(r.id, it[1]) + ' ' + ((r.tapSay || {})[it[1]] || '')).toLowerCase(); return new RegExp('\\b' + it[2].toLowerCase() + '\\b').test(t); };
+  r.items = r.items.filter((it) => it[0] !== 'find' || !named(it));
+  const asks = {}; r.items.forEach((it) => { if (it[0] === 'find') asks[it[1]] = askOf(r.id, it[1]); }); if (Object.keys(asks).length) r.findAsk = asks;
+});
 const out = '/* made by mk-ws.js from v2/app/g2-words/wsN.js and g4-words/wsN.js (do not edit by hand): Snowline\'s Word Study levels, one per unit, in unit order */\nwindow.SNOW_WS = ' + JSON.stringify(rows) + ';\n';
 fs.writeFileSync(OUT, out);
 console.log('ws-bank.js: ' + rows.length + ' levels, ' + rows.reduce((a, r) => a + r.items.length, 0) + ' items (' + rows.map((r) => r.id + ' ' + r.items.length).join(', ') + ')');

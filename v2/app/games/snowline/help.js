@@ -43,6 +43,7 @@
     L5: 'Peel off the front part. Then read the base word.', L6: 'Picture the word you know. Which team spells it?', L7: 'Tricky words break the rules. Picture the word you know.'
   };
   var WSL = {}; (window.SNOW_WS || []).forEach(function (w) { WSL[w.id] = w; });   /* the Word Study levels: rule and example in the lesson's own words */
+  function findTail(it) { var d = D(it), FA = WSL[it.lv] && WSL[it.lv].findAsk && WSL[it.lv].findAsk[d[1]]; return FA ? FA.replace(/^Which word /, '').replace(/\?$/, '') : 'has ' + d[1]; }   /* 'ends like duck', 'has s, not sh' */
   function rule(it) { return RULE[it.lv] || (WSL[it.lv] && WSL[it.lv].rule) || 'Say each sound. Find the letters for each sound.'; }
   /* the sounds as a voice says them, never letter names */
   var SAYS = { b: 'buh', c: 'kuh', d: 'duh', f: 'fff', g: 'guh', h: 'huh', j: 'juh', k: 'kuh', l: 'lll', m: 'mmm', n: 'nnn', p: 'puh', r: 'rrr', s: 'sss', t: 'tuh', v: 'vvv', w: 'wuh', x: 'ks', y: 'yuh', z: 'zzz',
@@ -67,6 +68,9 @@
     if (k === 'oc') return { html: '<b>' + esc(d[1]) + '</b>: open or closed?', tag: 'Open or closed', say: d[1] + '. Open or closed?' };
     if (k === 'split' && String(d[1]).charAt(0) === '#') { var n = d[1].slice(1); return { html: 'Which word has <b>' + esc(n) + '</b> ' + (n === '1' ? 'beat' : 'beats') + '?', tag: 'Count the beats', say: 'Which word has ' + n + (n === '1' ? ' beat?' : ' beats?') }; }
     if (k === 'split') return { html: 'Where does <b>' + esc(d[1]) + '</b> split?', tag: 'Split it', say: 'Where does ' + d[1] + ' split?' };
+    if (k === 'find') { var FT = WSL[it.lv] && WSL[it.lv].tapSay, fs2 = FT && FT[d[1]] ? FT[d[1]].replace(/\.$/, '').replace(/^./, function (c) { return c.toLowerCase(); }) : d[1];   /* RULES 12: the two-pile sort turned around */
+      var FA = WSL[it.lv] && WSL[it.lv].findAsk && WSL[it.lv].findAsk[d[1]]; if (FA) { var pe = esc(d[1]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return { html: esc(FA).replace(new RegExp('(^| )' + pe + '(?=[ ,?])'), '$1<b>' + esc(d[1]) + '</b>'), tag: 'Find it', say: FA }; }
+      return { html: 'Which word has <b>' + esc(d[1]) + '</b>?', tag: 'Find it', say: 'Which word has ' + fs2 + '?' }; }
     if (k === 'sort') { var ss = (WSL[it.lv] && WSL[it.lv].sortSay) || 'Which sound?'; return { html: '<b>' + esc(d[1]) + '</b>: ' + esc(ss), tag: 'Sort it', say: d[1] + '. ' + ss }; }
     if (k === 'fit') { var fs = d[1].split('_'); return { html: esc(fs[0]) + '<span class="sl-blank">?</span>' + esc(fs[1] || ''), tag: 'Which word fits?', say: d[1].replace('_', 'blank') + ' Which word fits?' }; }
     if (k === 'rhyme') return { html: 'Which word rhymes with <b>' + esc(d[1]) + '</b>?', tag: 'Rhyme it', say: 'Which word rhymes with ' + d[1] + '?' };
@@ -90,6 +94,7 @@
     if (k === 'split' && String(d[1]).charAt(0) === '#') return '<div><b>' + esc(BEATS[a] || a) + '</b>: ' + esc(d[1].slice(1)) + (d[1] === '#1' ? ' beat' : ' beats') + '. Each beat has a vowel.</div>';
     if (k === 'split') return '<div><b>' + esc(a) + '</b></div><div>' + esc(splitWhy(d[1], a)) + '</div>';
     if (k === 'sort') return safe(d[1], it.lv) ? '<div>' + soundLine(d[1]) + '</div>' : '';
+    if (k === 'find') return safe(a, it.lv) ? '<div>' + soundLine(a) + '</div>' : '';   /* the miss card's heading already says 'nest has s, not sh.' */
     if (k === 'fit') { var pre = d[1].split('_'), wd = pre[0] ? a : String(a).charAt(0).toUpperCase() + String(a).slice(1); return '<div>' + esc(pre[0]) + '<b>' + esc(wd) + '</b>' + esc(pre[1] || '') + '</div>'; }   /* the right word marked; a capital when it starts the sentence */
     if (k === 'rhyme') return '<div><b>' + esc(d[1]) + '</b> and <b>' + esc(a) + '</b> end the same.</div>';
     return '';
@@ -108,6 +113,7 @@
     if (k === 'split' && String(d[1]).charAt(0) === '#') return a + ' has ' + d[1].slice(1) + (d[1] === '#1' ? ' beat.' : ' beats.');
     if (k === 'split') return d[1] + ' splits ' + a.replace('-', ', ') + '.';
     if (k === 'sort') return d[1] + ': ' + a + '.';
+    if (k === 'find') return a + ' ' + findTail(it) + '.';
     if (k === 'fit') return fill(d[1], a);
     if (k === 'rhyme') return d[1] + ', ' + a + '.';
     return a;
@@ -115,6 +121,7 @@
   /* "Remember" after a miss: the real rule (review 2: "Ski the gate with that sound" is not a rule) */
   var SHORTEX = { a: 'cat', e: 'pet', i: 'sit', o: 'pot', u: 'cub' };
   function remember(it, a) {
+    if (it.kind === 'find') { it = Object.assign({}, it, { kind: 'sort' }); a = D(it)[1]; }   /* find: the rule of its pile */
     var k = it.kind, m = /^short ([aeiou])$/.exec(String(a)), l = /^long ([aeiou])$/.exec(String(a));
     if (k === 'sort' && m) return m[1] + ' in the middle of a short word says /' + m[1] + '/, as in ' + SHORTEX[m[1]] + '.';
     if (k === 'sort' && l) return 'Long ' + l[1] + ' says its name.';
@@ -144,6 +151,7 @@
       : { steps: ['Find the vowels. Each beat has one vowel.', 'Two consonants between them? Split between the two: rab-bit.', 'Only one? Try after the vowel, so it says its name: ti-ger. Not a word? Split after the consonant: cam-el.'], example: 'rab-bit, ti-ger, cam-el.' };
     var wex = (WSL[it.lv] && WSL[it.lv].example) || '';
     if (k === 'sort') return { steps: ['Say ' + w + ' slowly.', rule(it), 'Ski the gate with that sound.'], example: wex };
+    if (k === 'find') return { steps: ['Say each word on the gates.', rule(it), 'Ski the word that ' + findTail(it) + '.'], example: wex };
     if (k === 'fit') return { steps: ['Read the sentence. Say blank for the gap.', 'Try each word in the gap.', 'Pick the one that makes sense.'], example: wex };
     if (k === 'rhyme') return { steps: ['Say ' + w + '.', 'Say each gate.', 'Rhymes end the same: bag, wag.'], example: wex };
     return { steps: [], example: '' };
