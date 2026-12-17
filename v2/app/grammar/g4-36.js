@@ -105,7 +105,7 @@ GRU({
     B('Yes, the drone is here.', CB, 'Yes opens it: a comma after <b>Yes</b>.', [','], { show: S('Yes the drone is here.') }),
     B('Look up, Tzvi.', CB, 'We talk to Tzvi: a comma before his name.', [','], { show: S('Look up Tzvi.') }),
     LB('We saw', 'a drone', 'a dog', 'a ranger', CB, 'A list: commas between the things.', { show: S('We saw a drone a dog and a ranger.') }),
-    W('Who is right?', '<b>Which one is right?</b>', ['Dovid', 'Tzvi, ran to the rock.'], ['Yehuda', 'Tzvi ran to the rock.'], 1, 'Tzvi is the one who ran. We do not talk to him: no comma.', { c: ['Binyamin', 'Tzvi ran, to the rock.'] }),
+    W('Who is right?', '<b>Which one is right?</b>', ['Dovid', 'Tzvi, ran to the rock.'], ['Binyamin', 'Tzvi ran to the rock.'], 1, 'Tzvi is the one who ran. We do not talk to him: no comma.', { c: ['Yehuda', 'Tzvi ran, to the rock.'] }),
     P('Where does the comma go?', '<b>Come here Avrumi.</b>', ['after Come', 'after here', 'after Avrumi'], 1, 'We talk to Avrumi: <b>Come here, Avrumi.</b>'),
     B('No, the trail is wet.', CB, 'No opens it: a comma after <b>No</b>.', [','], { show: S('No the trail is wet.') })
   ],

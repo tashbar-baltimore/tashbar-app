@@ -15,7 +15,7 @@ var TC = 'Tap the words that need a capital.';
 var BT = 'Build the title. Watch the capitals.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g4-38', code: 'MECH.L04.04',
+  id: 'gr-g4-38', shufPicks: true, code: 'MECH.L04.04',
   skill: 'I can write a title with the right capitals.',
   builds: 'Level 4, Lesson 37: quotation marks',
   game: { game: 'switch-yard', skill: 'MECH.L04.04' },
@@ -99,7 +99,7 @@ GRU({
     P('Which word stays small?', '<b>The Boys of Bunk Daled</b>', ['Boys', 'of', 'Bunk'], 1, '<b>of</b> is a small word inside the title.'),
     B('The White Stone Arrow', BT, 'Every word here is big.', ['white'], { show: S('the white stone arrow') }),
     B('Rain on the Mountain', BT, 'On and the stay small.', ['On'], { show: S('rain on the mountain') }),
-    W('Who is right?', '<b>Which title is right?</b>', ['Dovid', 'Home For Shabbos<br>For is a big word.'], ['Yehuda', 'Home for Shabbos<br>For is a small word.'], 1, 'For stays small: <b>Home for Shabbos</b>. The first word, Home, still gets a capital.', { c: ['Binyamin', 'home for Shabbos<br>Only names get capitals.'] }),
+    W('Who is right?', '<b>Which title is right?</b>', ['Yehuda', 'Home For Shabbos<br>For is a big word.'], ['Dovid', 'Home for Shabbos<br>For is a small word.'], 1, 'For stays small: <b>Home for Shabbos</b>. The first word, Home, still gets a capital.', { c: ['Binyamin', 'home for Shabbos<br>Only names get capitals.'] }),
     P(WT, '', ['A Dog Named Scout', 'A dog named Scout', 'a Dog Named Scout'], 0, '<b>A Dog Named Scout</b>.'),
     T('the ranger and the dog', ['ranger', 'dog'], 'Tap the 2 big words after the first.', 'Big words: <b>Ranger, Dog</b>.'),
     B('A Map of Ridge Trail', BT, 'A is first; of stays small.', ['Of'], { show: S('a map of ridge trail') })

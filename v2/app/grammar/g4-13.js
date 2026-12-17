@@ -17,7 +17,7 @@ var FITV = 'Which verb fits?';
 var TIMEB = 'Build it. Use the time word.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g4-13', code: 'GRAM.L04.12',
+  id: 'gr-g4-13', shufPicks: true, code: 'GRAM.L04.12',
   skill: 'I can tell if a verb shows past, present or future.',
   builds: 'Level 4, Lesson 12: action verbs',
   game: { game: 'switch-yard', skill: 'GRAM.L04.12' },

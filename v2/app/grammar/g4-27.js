@@ -16,7 +16,7 @@ var TW = 'Tap the 2 words that are wrong.';
 var CB = 'Build it. Compare them.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g4-27', code: 'GRAM.L04.26',
+  id: 'gr-g4-27', shufPicks: true, code: 'GRAM.L04.26',
   skill: 'I can compare with -er and -est.',
   builds: 'Level 4, Lesson 25: adjectives',
   game: { game: 'switch-yard', skill: 'GRAM.L04.26' },
