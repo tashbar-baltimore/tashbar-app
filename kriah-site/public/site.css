@@ -798,3 +798,14 @@ body.kkcalm .qcard{transition-duration:.9s}body.kkcalm .qbanner{animation-durati
 .kkhang .kkheb,.kkplaque .kkheb{display:block;font-family:"Frank Ruhl Libre","Noto Serif Hebrew","Times New Roman",serif;font-size:1.6em;line-height:1.15;font-weight:700;letter-spacing:.12em;color:#2a1a00}
 .kkgold .kkhang .kkheb + b{font-size:.6em}
 .kkplaque .kkheb + span{font-size:.8em}
+/* HEART: his shelf in the Treasury (WORLD-PLAN 4.5): 5 places on a wooden shelf; the next empty place glows softly */
+.myshelf{display:flex;gap:8px;justify-content:center;align-items:flex-end;direction:rtl;margin:4px 0 16px;padding:8px 8px 10px;border-bottom:10px solid #8a5a2b;border-radius:6px;background:linear-gradient(#fff8e6,#f6e3bb);box-shadow:0 6px 10px rgba(60,30,0,.25)}
+.myshelf .shelfw,.myshelf .shelfslot{flex:1 1 0;max-width:120px;min-width:0;min-height:72px;border-radius:12px}
+.myshelf .shelfw{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:4px;background:#fff;border:2px solid #e0b84a;animation:shelfin .35s ease-out}
+.myshelf .shelfw img{width:100%;max-width:64px;aspect-ratio:1;object-fit:contain}.myshelf .shelfw b{font-size:26px;white-space:nowrap}
+.myshelf .shelfslot{display:block;border:2px dashed #c9a86a;opacity:.6}.myshelf .shelfslot.next{opacity:1;animation:shelfglow 1.6s ease-in-out infinite}
+.tile.onshelf{outline:3px solid #e0b84a;outline-offset:-3px}
+@keyframes shelfin{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shelfglow{50%{box-shadow:0 0 12px #ffd34d}}
+@media (prefers-reduced-motion:reduce){.myshelf .shelfw,.myshelf .shelfslot.next{animation:none}}
+@media (max-width:480px){.myshelf{gap:5px;padding:6px 4px 8px}.myshelf .shelfw b{font-size:20px}.myshelf .shelfw,.myshelf .shelfslot{min-height:60px}}
