@@ -21,14 +21,14 @@ function day(B, d){ const plan = C.next(B.S), L = C.lesson(plan, B.S, d); if(!L)
   let score = 0, total = 0;
   for(const [ph, xs] of steps(L)) for(const it of xs||[]){
     ok(usesOnly(it, ph==='w' ? (rep ? t : plan) : upTo), `${B.name} d${d} ${L.id} (${ph}): ${it.show} uses a skill not yet taught`);
-    const r = reads(B, it, d); C.mark(B.S, it.show, r.ok, {day:d, src:ph==='w'?'w':'l', kind:it.kind, code:r.code});
+    const r = reads(B, it, d); C.mark(B.S, it.show, r.ok, {day:d, src:ph==='w'?'w':'l', kind:it.kind, answer:it.answer, code:r.code});
     if(r.id && B.miss[r.id]==null) B.miss[r.id] = d;
     if(ph==='c'){ total++; if(r.ok) score++; }
-    if(!r.ok) C.mark(B.S, it.show, reads(B, it, d).ok, {day:d, hint:true, kind:it.kind});   // after "fix it" he reads it again (with a hint)
+    if(!r.ok) C.mark(B.S, it.show, reads(B, it, d).ok, {day:d, hint:true, kind:it.kind, answer:it.answer});   // after "fix it" he reads it again (with a hint)
   }
   const res = C.finish(B.S, plan, score, total, d); if(res.repair) B.repairs.push({d, id:plan.slice(4), pass:res.pass});
   B.log.push(`${d}:${L.id}:${score}/${total}:${res.pass?'P':'-'}`); return res; }
-const usesOnly = (it, upTo) => [...C.skillsOf(it.show, it.kind)].every(id => { const t = C.teachOf(id); return t >= 0 && t < upTo; });
+const usesOnly = (it, upTo) => [...C.skillsOf(it.show, it.kind, it.answer)].every(id => { const t = C.teachOf(id); return t >= 0 && t < upTo; });
 const run = (B, days) => { for(let d=1; d<=days && !finished(B); d++) day(B, d); return B; };
 function finished(B){ return  !!(B.S.course && B.S.course.done && B.S.course.done['check:siddur'] != null); }
 
@@ -65,7 +65,7 @@ const L1 = JSON.stringify(C.lesson(12, {}, 7)), L2 = JSON.stringify(C.lesson(12,
 
 /* 5. placement: a boy who reads every letter and Kometz but no other nekudah starts at the first nekudah lesson he missed */
 const K = boy('Letters-only'); const knowsL = id => /^L:/.test(id) || id==='N:kometz' || /^B:.ָ/.test(id) || /^B:..ָ/.test(id) || id==='RU:closed';
-const P0 = Y.placeStart(); let it = Y.placeItem(P0); for(let n=0; it && n<200; n++){ const r = [...C.skillsOf(it.show, it.kind)].every(knowsL); it = Y.placeAnswer(K.S, P0, r, 1); }
+const P0 = Y.placeStart(); let it = Y.placeItem(P0); for(let n=0; it && n<200; n++){ const r = [...C.skillsOf(it.show, it.kind, it.answer)].every(knowsL); it = Y.placeAnswer(K.S, P0, r, 1); }
 const pr = Y.placeResult(P0); ok(pr.lesson && pr.lesson.id==='n:pasach', 'Letters-only placed at ' + (pr.lesson && pr.lesson.id));
 Y.placeApply(K.S, pr.start, 1); ok(C.at(K.S)===pr.start, 'placement not applied');
 ok(Y.state(K.S, 'L:בּ')==='once', 'a letter before the start is not "right once": ' + Y.state(K.S, 'L:בּ'));

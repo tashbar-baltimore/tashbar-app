@@ -32,7 +32,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  ok(chest>=4, vp.width+': right answers fill his chest ('+chest+')');
  ok((await p.$$('.qstars i.on')).length>=2, vp.width+': stars at the end');
  ok(await p.evaluate(()=>Object.values(window.__kriah.K.S.items).some(x=>x.h.some(h=>h.mode==='course'))), vp.width+': his lesson answers reach the gap finder');
- if(twin) ok(await p.evaluate(c=>Object.values(window.__kriah.K.S.items).some(x=>x.h.some(h=>h.code===c)), twin), vp.width+': the grown-up taps which look-alike he said, and the gap finder has it ('+twin+')');
+ if(twin) ok(await p.evaluate(c=>{ const r=(window.__kriah.K.S.sys||{}).r||{}, ls=c.slice(5).split('|').map(x=>'L:'+x); return ls.some(id=>(r[id]||[]).some(x=>!x[1])); }, twin), vp.width+': the grown-up taps which look-alike he said, and his record has the slip on that letter ('+twin+')');
  ok(await p.evaluate(()=>{ const r=(window.__kriah.K.S.sys||{}).r||{}; return Object.values(r).some(h=>h.some(x=>x[3]==='l')); }), vp.width+': every read goes into his one record per skill (THE ONE SYSTEM)');
  ok(await p.evaluate(()=>window.__kriah.K.S.course.at)===LI+1, vp.width+': passing moves him to the next lesson');
  await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000});

@@ -132,7 +132,7 @@ async function startCourse(ear){
   app.innerHTML = ''; const back = () => { Voice.cancel(); Voice.on = false; save(true); court(); };
   const norm = x => String(x||'').normalize('NFC'), byShow = {}; K.BANK.forEach(i=>{ const k=norm(i.show); if(!byShow[k]) byShow[k]=i.id; });
   const record = (it, ok, ms, code) => { const id = byShow[norm(it.show)]; if(id) K.record(id, ok, ok?null:(code||'WRONG'), Math.round(ms), today(), 'course'); };
-  const twins = it => { const i = K.ITEM[byShow[norm(it.show)]] || (() => { const ids = [...KriahCourse.skillsOf(it.show, it.kind)];   // the look-alikes he might have said, in the checkup's words
+  const twins = it => { const i = K.ITEM[byShow[norm(it.show)]] || (() => { const ids = [...KriahCourse.skillsOf(it.show, it.kind, it.answer)];   // the look-alikes he might have said, in the checkup's words
       return {parts: ids.filter(x=>x.startsWith('L:')).map(x=>x.slice(2)), neks: ids.filter(x=>x.startsWith('N:')).map(x=>x.slice(2)).filter(k=>N[k])}; })();   // an item not in the checkup's bank: its letters and nekudos from the course's map
     return i.parts.flatMap(p=>twinsOf(p).map(t=>({code:'TWIN:'+key(p,t.o), label:esc(t.o)}))).concat(i.neks.flatMap(k=>ntwinsOf(k).map(t=>({code:'NTWIN:'+key(k,t.o), label:esc(N[t.o].n)})))).slice(0,3); };   // the same item in the checkup's bank: the gap finder sees it
   window.KriahQuest.play({ear, S:K.S, day:today(), name:who||'', record, twins, save:n=>save(n), start:it=>Voice.start(it), clip:(it,m)=>keepClip(it,m), onDone:back, onStop:back});
@@ -403,14 +403,17 @@ function summary(){
  return lines.join('\n');
 }
 /* the course, for the grown-up (COURSE-PLAN "Still to come": the report follows the course): where he is, what came back, what still slips */
-function courseCard(){ const C=window.KriahCourse, S=K.S.course; if(!C||!S||!Object.keys(S.done||{}).length&&!(S.at)) return '';
-  const at=C.at(K.S), x=C.SEQ[at], land=C.LANDS[x.u], lands=C.LANDS.map((l,u)=>{ const xs=C.SEQ.map((q,i)=>({q,i})).filter(o=>o.q.u===u), done=xs.filter(o=>(S.done||{})[o.q.id]!=null).length;
-    return `<li class="${done===xs.length?'ok':u===x.u?'now':''}"><b>${esc(l.name)}</b> <span class="muted">${done} of ${xs.length}</span></li>`; }).join('');
-  const back=C.SEQ.filter(q=>(S.tries||{})[q.id]).map(q=>`${esc(q.t)} (${S.tries[q.id]} time${S.tries[q.id]>1?'s':''})`);
-  const slips=Object.entries(S.h||{}).map(([w,h])=>({w, miss:h.slice(-4).filter(v=>!v).length, n:h.length})).filter(o=>o.miss>=2).sort((a,b)=>b.miss-a.miss).slice(0,8);
-  return `<section class="panel course"><h3>In the course</h3><p>Now: <b>${esc(x.t)}</b> in ${esc(land.name)} (lesson ${at+1} of ${C.SEQ.length}).</p><ul class="lands">${lands}</ul>
-   ${back.length?`<p>Lessons that came back for more practice: ${back.join('; ')}.</p>`:''}
-   ${slips.length?`<p>Still slips (2 or more of his last 4 tries): ${slips.map(o=>`<bdi dir="rtl" lang="he" class="slip">${esc(o.w)}</bdi>`).join(' ')}. The daily warm-up brings these back by itself.</p>`:'<p class="muted">Nothing keeps slipping right now.</p>'}</section>`; }
+/* THE ONE SYSTEM, the grown-up's view (PROMPT B8): where he is, each land, what is solid, right once or slipping, what comes back tomorrow and why, repair lessons */
+function courseCard(){ const C=window.KriahCourse, Y=window.KriahSystem, S=K.S.course; if(!C||!Y||!S||!Object.keys(S.done||{}).length&&!(S.at)&&!Object.keys((K.S.sys||{}).r||{}).length) return '';
+  const v=Y.view(K.S), x=v.lesson, nm=id=>esc(C.skillName(id)), D=today(), ago=d=>{ const n=D-d; return n<=0?'today':n===1?'yesterday':n+' days ago'; };
+  const lands=v.lands.map(l=>`<li class="${l.solid+l.once===l.of&&!l.slipping?'ok':l.u===x.u?'now':''}"><b>${esc(l.name)}</b> <span class="muted">${l.solid} solid, ${l.once} right once${l.slipping?`, <b>${l.slipping} slipping</b>`:''} (of ${l.of})</span></li>`).join('');
+  return `<section class="panel course"><h3>In the course</h3><p>Now: <b>${esc(x.t)}</b> in ${esc(v.land.name)} (lesson ${v.at+1} of ${C.SEQ.length}). ${esc(v.line)}</p>
+   <ul class="lands">${lands}</ul>
+   <p>Solid: <b>${v.counts.solid}</b> · Right once: <b>${v.counts.once}</b> · Slipping: <b>${v.counts.slipping+v.counts.missed}</b> <span class="muted">(solid = right the last 3 times, on 2 different days, with no help)</span></p>
+   ${v.repair?`<p><b>Repair lesson next:</b> ${nm(v.repair.id)} slipped 3 times in a row, so he goes back to the lesson that teaches it, then straight back here.</p>`:''}
+   ${v.slipping.length?`<p>Slipping now: ${v.slipping.slice(0,8).map(nm).join(', ')}.</p>`:'<p class="muted">Nothing is slipping right now.</p>'}
+   ${v.tomorrow.length?`<p>Comes back in tomorrow's warm-up:</p><ul class="tomorrow">${v.tomorrow.map(t=>`<li><bdi dir="rtl" lang="he" class="slip">${esc(t.show)}</bdi> ${esc(t.why)}</li>`).join('')}</ul>`:''}
+   ${v.reps.length?`<p>Repair lessons: ${v.reps.map(r=>`${nm(r.id)} (${ago(r.day)}${r.pass?'':', again tomorrow'})`).join('; ')}.</p>`:''}</section>`; }
 function map(justDone){
  const R=rankOf(K), rose = justDone && R.i > (K.S.rank||0); if(R.i > (K.S.rank||0)){ K.S.rank=R.i; save(true); }
  const H=K.holes(), st=id=>K.status(id), cls=s=>s==='FAST'||s==='KEPT'?'g':s==='RIGHT'?'y':s==='LEARNING'?'r':'';
@@ -431,7 +434,7 @@ function map(justDone){
 }
 app.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(!g) return; const v=g.dataset.go; Voice.cancel(); Stage.off();
  if(RUN&&RUN.stop) RUN.stop(); RUN=null;
- if(v==='home'||v==='court') court(); else if(v==='adult') home(); else if(v==='check'||v==='today') startRun(v==='check'?'check':'today'); else if(v==='map') map(); else if(v==='race') race(); else if(v==='catch') catchPage(); else if(v==='build') buildPage(); else if(v==='page') pagePage(); else if(v==='pegs') pegsPage();
+ if(v==='home'||v==='court') court(); else if(v==='adult') home(); else if(v==='check') (K.S.introSeen||K.S.checkupDone ? placePage() : firstTime(placePage)); else if(v==='today') startRun('today'); else if(v==='map') map(); else if(v==='race') race(); else if(v==='catch') catchPage(); else if(v==='build') buildPage(); else if(v==='page') pagePage(); else if(v==='pegs') pegsPage();
  else if(v==='send'){ map(); const t=summary(), box=document.getElementById('sendbox');
   box.innerHTML='<div class="ask" style="background:transparent;border:2px solid var(--line)"><b>Copy this into an email to his rebbe.</b><textarea id="sumtext" readonly style="width:100%;min-height:220px;margin-top:8px;font:15px/1.45 Nunito,system-ui,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></textarea><div class="row"><button id="copysum" class="gold">Copy</button></div></div>';
   document.getElementById('sumtext').value=t; box.scrollIntoView({block:'start'});
@@ -751,6 +754,36 @@ function skipOffer(){ if(!lastWasCheck) return ''; lastWasCheck = false; const t
     b.closest('.skipbox').innerHTML = `<p>Done. ${name()} starts at <b>${esc(t.land)}</b>.</p>`; }; });
   return `<div class="skipbox panel" style="margin-top:12px"><p><b>For the grown-up:</b> the checkup shows ${name()} already reads the lands before <b>${esc(t.land)}</b> solidly. Start him there?</p>
    <button id="skipgo">Start him at ${esc(t.land)}</button></div>`; }
+/* THE ONE SYSTEM, placement (docs/kriah/PROMPT.md B3): the checkup walks the course, lesson by lesson (letters, then nekudos,
+   then each rule with 4 words, then the siddur lines); a section stops after 3 misses. He starts at the first lesson with something
+   he did not read right; what comes before counts as "read right once" and comes back in his warm-ups until it is solid.
+   The grown-up confirms the start: nothing moves by itself. */
+function placePage(){ const Y=window.KriahSystem, C=window.KriahCourse, day=today(), P=Y.placeStart(), secs=Y.placeSections();
+  const norm=x=>String(x||'').normalize('NFC'), byShow={}; K.BANK.forEach(i=>{ const k=norm(i.show); if(!byShow[k]) byShow[k]=i.id; });
+  Stage.off(); Voice.cancel(); let it=Y.placeItem(P), n=0;
+  const draw=()=>{ if(!it) return placeEnd(P);
+    const sec=secs.find(x=>x.id===it.sec), k=sec.items.findIndex(x=>x.show===it.show)+1, line=/\s/.test(it.show), word=!line&&it.show.replace(/[^א-ת]/g,'').length>1;
+    const ids=[...C.skillsOf(it.show, it.kind)], lets=ids.filter(x=>x.startsWith('L:')).map(x=>x.slice(2)), neks=ids.filter(x=>x.startsWith('N:')).map(x=>x.slice(2)).filter(x=>N[x]);
+    const opts=lets.flatMap(p=>twinsOf(p).map(t=>({code:'TWIN:'+key(p,t.o), label:'Said '+esc(t.o)}))).concat(neks.flatMap(q=>ntwinsOf(q).map(t=>({code:'NTWIN:'+key(q,t.o), label:'Said '+esc(N[t.o].n)})))).slice(0,3);
+    app.innerHTML=`<section class="panel run place"><div class="hud"><div class="bar"><i style="width:${Math.round(100*(P.si+k/sec.items.length)/secs.length)}%"></i></div><div class="top"><span>Checkup: ${esc(sec.name)}</span><span>${k} of ${sec.items.length}</span></div></div>
+      <div class="kid"><div class="big ${line?'line':word?'word':''}">${esc(it.show)}</div></div>
+      <div class="adult"><p class="should">He should say: <b>${esc(it.say)}</b></p>
+      <div class="answers"><button class="ok" data-a="1">Right</button>${opts.map(o=>`<button class="no" data-a="0" data-c="${esc(o.code)}">${o.label}</button>`).join('')}<button class="no" data-a="0">Not yet</button></div>
+      <p class="muted">He reads down the course. After 3 misses in one part, that part stops; you choose where he starts at the end.</p>
+      <div class="row"><button class="plain" data-go="home">Stop for now</button></div></div></section>`;
+    if(scrollY>0) scrollTo(0,0);
+    app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const ok=b.dataset.a==='1', code=b.dataset.c||null, id=byShow[norm(it.show)];
+      if(id) K.record(id, ok, ok?null:(code||'WRONG'), 1500, day, 'check');   // the old gap map still sees it
+      it=Y.placeAnswer(K.S, P, ok, day, code); n++; save(); draw(); }); };
+  draw(); }
+function placeEnd(P){ const Y=window.KriahSystem, C=window.KriahCourse, r=Y.placeResult(P), L=r.lesson, land=C.LANDS[L.u], right=P.res.filter(x=>x.ok).length;
+  K.S.checkupDone=true; save(true);
+  app.innerHTML=`<section class="panel placeend"><h2>Where ${name()} starts</h2>
+    <p>He read <b>${right} of ${P.res.length}</b> right.${r.misses.length?` He slipped on: ${[...new Set(r.misses)].slice(0,6).map(id=>esc(C.skillName(id))).join(', ')}.`:''}</p>
+    <p>Start him at <b>${esc(L.t)}</b> (${esc(land.name)}, lesson ${r.start+1} of ${C.SEQ.length}). Everything before it comes back in his warm-ups until it is solid.</p>
+    <div class="row"><button class="gold" id="placego">Start him at ${esc(L.t)}</button>${r.start?`<button id="place0">Start at the first lesson</button>`:''}</div></section>`;
+  const done=(i)=>{ if(i) Y.placeApply(K.S, i, today()); save(true); court(); };
+  document.getElementById('placego').onclick=()=>done(r.start); const z=document.getElementById('place0'); if(z) z.onclick=()=>done(0); }
 /* the gap map names the course lesson that teaches what the gap is about (grown-ups only) */
 function courseFor(h){ const C=window.KriahCourse; if(!C) return ''; const toks=[h.a,h.b,h.step].filter(Boolean);
   let i = h.type==='EAR' ? 0 : C.SEQ.findIndex(x=>(x.n||[]).some(t=>toks.includes(t) || toks.includes(t.replace('\u05BC',''))));
