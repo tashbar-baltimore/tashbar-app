@@ -1,0 +1,24 @@
+{
+ "id": "CASE-ART2 (The Case Files: re-review of 3L3's CASE-ART notes)",
+ "reviewer": "independent (did not build it): session_019CjfB7FC4t9sERLeSCE38f, seat 2G",
+ "date": "2026-12-17",
+ "kind": "game",
+ "files": ["v2/app/games/case/world.js", "art/pics/game-e4-*.webp"],
+ "verdict": "Needs work",
+ "scores": { "look": 3, "correctness": 5, "excitement": 3, "fun": 4, "feel": 4, "skill_is_the_mechanic": 5, "handoff": 4, "never_repetitive": 4 },
+ "wrong": [],
+ "checked": [
+  "A scratch script (built v2, real page): M1 at 1366x768 and W1 at 390x844 (a two-line document, three tiles); for c6 and c7 set the chapter and lit 10 and 20 lanterns, 9 s to settle, a picture each in the walk view; c7 with 20 lit also in the end view (panel hidden), both sizes. No page errors.",
+  "Code: world.js deckY (walkers at y 1.1 on the bridge), the arch now a torus whose top is under the deck, the tall-screen walk camera, tbox.visible only in c7 with 20 lit."
+ ],
+ "good": [
+  "c6 (1366 and 390): Reb Tzvi, the boys, the baker and Reb Ephraim stand whole in front of the shul's steps, feet on the stones. Fixed.",
+  "c7: the walkers stand on the bridge deck with Reb Ephraim, between the lit bridge lamps; no hump through the deck. Fixed.",
+  "390 with W1 (two lines, three tiles): in c6 and c7 the people stand well above the panel, feet showing. Fixed."
+ ],
+ "flaws": [
+  "THE PAY-OFF IS HIDDEN, c7 with 20 lit (walk view 1366 and 390, and the end view): the tzedakah box (x -0.9, z -1.2) stands right behind the two boys and Reb Ephraim (x 1.1) right behind Reb Tzvi, now that the walkers stand on the deck at the last lantern. Only a brown edge of the box shows between the boys' legs and a black edge of Reb Ephraim behind Reb Tzvi. The found box is chapter 7's big moment (rule 14: his eye goes to the point). Stop the walk a step short of them on the bridge (walkers in front, a gap between the boys and Reb Tzvi) or move Reb Ephraim and the box to the far end, between the walkers; the box needs to be seen whole, ideally with a glow when it appears.",
+  "Small: the arch's near end shows as an orange half-disc under the front edge of the deck (both sizes, every c7 view). Hide the ends below the bank (shorter arc) or give the deck a front fascia that reaches the water."
+ ],
+ "next": "Fix point 1 and the small arch note; RE-REVIEW with pictures of c7 at 20 lit in the walk and end views at 1366 and 390."
+}
