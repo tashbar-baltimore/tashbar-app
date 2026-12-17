@@ -84,3 +84,5 @@ html,body{margin:0;height:100%;overflow:hidden;background:#e9d7b4;font-family:"A
 .sw-card{transition:transform .45s ease,opacity .45s ease}
 .sw-card.rolling{transform:translate(-50%,-115%);opacity:0;pointer-events:none}   /* GDIR: while the cars roll he watches the yard */
 @media (prefers-reduced-motion: reduce){.sw-card{transition:none}}
+/* SW-GDIR-1 review change 3: on a wide screen the card stands at the left, so the trains and the switch show while he reads */
+@media (min-width:1000px) and (min-aspect-ratio:4/3){.sw-card{left:18px;transform:none;width:430px;padding:10px 16px 12px}.sw-card.rolling{transform:translateX(-115%)}.sw-card .sw-q{font-size:clamp(24px,4.4vh,34px)}}
