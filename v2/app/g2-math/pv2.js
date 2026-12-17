@@ -1,6 +1,6 @@
 /* v2/app/g2-math/pv2.js: Grade 2 Math, Place Value, Lesson 2 (from 1.0 MATH.PV.L03.03, the boy's second place-value lesson).
    I can stretch a number into hundreds + tens + ones, and squeeze it back. Builds on Lesson 1 (build and read to 999).
-   Story: Zaidy's packing slips. Each order is written stretched: 400 + 60 + 3. Same order of parts as Lesson 1 (STANDARD.md). */
+   Story: Zeidy's packing slips. Each order is written stretched: 400 + 60 + 3. Same order of parts as Lesson 1 (STANDARD.md). */
 (function () {
   var R = PV.rnd, P = PV.pick, H = PV.hto;
   var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp' };
@@ -37,13 +37,13 @@
 
   var S = [];
   /* 1. HOOK: tap each digit to see what it is worth */
-  S.push({ id: 'hook', sec: 'warm', label: 'Zaidy\'s slips', run: function (sc) {
-    PV.show(sc, STAGE.say('Zaidy writes a slip for every order.') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Dovid and Zaidy take a tray out of the oven"><div class="side">' +
-      '<p>Dovid helps Zaidy bake.</p><p>The slip says <b>400 + 60 + 3</b>.</p><p>Is that 463? Let\'s see.</p></div></div>');
+  S.push({ id: 'hook', sec: 'warm', label: 'Zeidy\'s slips', run: function (sc) {
+    PV.show(sc, STAGE.say('Zeidy writes a slip for every order.') +
+      '<div class="scene"><img src="' + PIC.scene + '" alt="Dovid and Zeidy take a tray out of the oven"><div class="side">' +
+      '<p>Dovid helps Zeidy bake.</p><p>The slip says <b>400 + 60 + 3</b>.</p><p>Is that 463? Let\'s see.</p></div></div>');
     PV.next('Let\'s see');
   } });
-  S.push({ id: 'hook2', sec: 'warm', label: 'Zaidy\'s slips', run: function (sc) {
+  S.push({ id: 'hook2', sec: 'warm', label: 'Zeidy\'s slips', run: function (sc) {
     var seen = {}, a = [4, 6, 3], w = [400, 60, 3];
     PV.show(sc, STAGE.say('Tap each digit of <em>463</em>.') + '<div class="digits">' + a.map(function (d, i) { return '<button class="dg" data-d="' + i + '">' + d + '</button>'; }).join('') + '</div>' +
       '<div class="slipline" id="sv">' + w.map(function (x, i) { return '<span class="sl" id="sv' + i + '" style="display:inline-grid;place-items:center">?</span>'; }).join('<b>+</b>') + '</div><div id="pz"></div>');
@@ -104,7 +104,7 @@
   var si = 0;
   S.push({ id: 'big', sec: 'build', label: 'Pack from the slips', run: function bigRun(sc) {
     var o = SLIPS[si]; window.__big = o; STAGE.item();
-    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Slip ' + (si + 1) + ' of 4. Pack what it says.') + '</div>' +
+    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zeidy">' + STAGE.say('Slip ' + (si + 1) + ' of 4. Pack what it says.') + '</div>' +
       '<p><span class="slip">' + o.who + ': <b>' + o.slip + '</b></span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { trade: true, check: 'Send it' }, function (v, el) {
       var val = v[0] * 100 + v[1] * 10 + v[2];
@@ -115,7 +115,7 @@
     });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Pack from the slips', run: function (sc) {
-    PV.ask(sc, { kind: 'stretch', n: 615, say: 'Now you write a slip for this box.', show: '<div class="picbox" style="min-height:0">' + PV.pieces(6, 1, 5, 7) + '</div>', pay: 'Zaidy\'s slip: 600 + 10 + 5.' }, 'learn', function () { PV.log.product.push({ who: 'Your own slip', n: 615, slip: '600 + 10 + 5' }); PV.go(); });
+    PV.ask(sc, { kind: 'stretch', n: 615, say: 'Now you write a slip for this box.', show: '<div class="picbox" style="min-height:0">' + PV.pieces(6, 1, 5, 7) + '</div>', pay: 'Zeidy\'s slip: 600 + 10 + 5.' }, 'learn', function () { PV.log.product.push({ who: 'Your own slip', n: 615, slip: '600 + 10 + 5' }); PV.go(); });
   } });
   /* 7. WHAT WENT WRONG? */
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
@@ -151,7 +151,7 @@
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('I can stretch and squeeze <em>numbers</em>!') +
-      '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zaidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
+      '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zeidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your packing slips</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.n + '</b>' + o.slip + '</div>'; }).join('') + '</div>' +
       '<div class="home"><b>At home:</b> pick a house number. Stretch it for Abba: hundreds + tens + ones.</div>');

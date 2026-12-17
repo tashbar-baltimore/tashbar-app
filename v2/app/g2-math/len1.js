@@ -1,6 +1,6 @@
 /* v2/app/g2-math/len1.js: Grade 2 Math, Unit 4 (measurement), Lesson 4, from 1.0 MATH.MEAS (Grade 2 measure length).
    I can measure length in inches with a ruler. Builds on Unit 2 Lesson 3 (count up on a number line: a ruler is a number line).
-   Story: ribbons for Zaidy's Tomchei Shabbos gift boxes. The ruler and ribbons are drawn as the math model; scenes come from the library.
+   Story: ribbons for Zeidy's Tomchei Shabbos gift boxes. The ruler and ribbons are drawn as the math model; scenes come from the library.
    Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd;
@@ -23,8 +23,8 @@
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Gift ribbons', run: function (sc) {
     PV.show(sc, STAGE.say('Every gift box needs a <em>ribbon</em>.') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Zaidy packs rugelach into boxes while the boys watch"><div class="side">' +
-      '<p>Zaidy ties a ribbon on each box.</p><p>Too short won\'t tie. Too long is a waste.</p><p>How long is this ribbon?</p></div></div>');
+      '<div class="scene"><img src="' + PIC.scene + '" alt="Zeidy packs rugelach into boxes while the boys watch"><div class="side">' +
+      '<p>Zeidy ties a ribbon on each box.</p><p>Too short won\'t tie. Too long is a waste.</p><p>How long is this ribbon?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Gift ribbons', run: function (sc) {
@@ -102,7 +102,7 @@
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('I can measure in <em>inches</em>!') +
-      '<div class="donepic"><img src="' + PIC.scene + '" alt="Zaidy and the boys with the packed boxes"><div>' + STAGE.finish(stars) + '</div></div>' +
+      '<div class="donepic"><img src="' + PIC.scene + '" alt="Zeidy and the boys with the packed boxes"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your ribbons</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
       '<div class="home"><b>At home:</b> measure a spoon and a fork. Which is longer?</div>');

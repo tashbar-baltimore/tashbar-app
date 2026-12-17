@@ -61,7 +61,7 @@ WSU({
 "dare": "Do you ___ to go first?",
 "stare": "It is not nice to ___ at people.",
 "fare": "Abba paid the bus ___.",
-"hair": "Zaidy has white ___.",
+"hair": "Zeidy has white ___.",
 "pair": "I got a new ___ of socks.",
 "chair": "Sit on the ___.",
 "bear": "A big brown ___ ate the fish.",
@@ -146,7 +146,7 @@ WSU({
 "review": [
 [
 "dear",
-"Zaidy is very dear to me."
+"Zeidy is very dear to me."
 ],
 [
 "cheers",
@@ -266,7 +266,7 @@ WSU({
 "who": "Naftali",
 "pic": "/pics/ws-bg-kitchen.webp",
 "alt": "A home kitchen table with apple slices, milk and a notebook",
-"text": "Zaidy sat in his chare by the fire. He ate a ripe pare. His white hare shone in the light. I sat thare on the rug and told him a tale. It was a tale of a big brown bair. Zaidy did not stair at me. He shut his eyes!",
+"text": "Zeidy sat in his chare by the fire. He ate a ripe pare. His white hare shone in the light. I sat thare on the rug and told him a tale. It was a tale of a big brown bair. Zeidy did not stair at me. He shut his eyes!",
 "fix": [
 [
 "chare",

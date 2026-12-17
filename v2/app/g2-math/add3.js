@@ -1,6 +1,6 @@
 /* v2/app/g2-math/add3.js: Grade 2 Math, Unit 2 (add and subtract within 100), Lesson 5, from 1.0 MATH.OPS (Grade 2 add up to four 2-digit numbers).
    I can add three numbers by finding a ten first. Builds on Unit 2 Lesson 1 (add with a trade) and Lesson 4 (word problems).
-   Story: Zaidy counts the rugelach on three trays for the Kiddush. Same order of parts as every lesson (STANDARD.md). */
+   Story: Zeidy counts the rugelach on three trays for the Kiddush. Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd;
   var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
@@ -27,8 +27,8 @@
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Three trays', run: function (sc) {
-    PV.show(sc, STAGE.say('Zaidy has <em>3 trays</em> of rugelach.') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Dovid and Zaidy take a tray out of the oven"><div class="side">' +
+    PV.show(sc, STAGE.say('Zeidy has <em>3 trays</em> of rugelach.') +
+      '<div class="scene"><img src="' + PIC.scene + '" alt="Dovid and Zeidy take a tray out of the oven"><div class="side">' +
       '<p>Tray 1: <b>26</b>. Tray 2: <b>31</b>. Tray 3: <b>14</b>.</p><p>How many in all?</p><p>Here is a trick: find a ten!</p></div></div>');
     PV.next('Let\'s see');
   } });
@@ -112,7 +112,7 @@
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('I can add 3 numbers. <em>Find the ten!</em>') +
-      '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zaidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
+      '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zeidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your Kiddush tables</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
       '<div class="home"><b>At home:</b> add the ages of 3 people in your family.</div>');

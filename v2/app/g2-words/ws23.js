@@ -244,7 +244,7 @@ WSU({
 "who": "Naftali",
 "pic": "/pics/ws-bg-desk.webp",
 "alt": "A wooden desk with an open notebook, a pencil and a lamp",
-"text": "I was sick with the floo, so I sat in my rume. Abba gave me a cup ful of fruit. I made a card with glew and red dots. Then I cud not stop! I made a noo card for Zaidy. By the end of the week, I will be well.",
+"text": "I was sick with the floo, so I sat in my rume. Abba gave me a cup ful of fruit. I made a card with glew and red dots. Then I cud not stop! I made a noo card for Zeidy. By the end of the week, I will be well.",
 "fix": [
 [
 "floo",
