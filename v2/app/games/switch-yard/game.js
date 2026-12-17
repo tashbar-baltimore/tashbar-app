@@ -51,13 +51,8 @@
 
     /* ---------- what never changes: the ground, the station hall, the Golden City, the hills (1.0, as it was) ---------- */
     St.ground('trail', 400, 3);
-    var hall = St.mesh(new T.BoxGeometry(26, 7, 5), 'plaster', 6, 1.6, { tint: '#f1d8a8' }); hall.position.set(0, 3.5, -46); scene.add(hall);
-    var hallTop = St.mesh(new T.BoxGeometry(27, 0.6, 5.6), 'stone', 10, 0.3, { tint: '#ffe9c4' }); hallTop.position.set(0, 7.2, -46); scene.add(hallTop);
-    var gable = St.mesh(new T.BoxGeometry(9, 3.4, 5.2), 'plaster', 2, 1, { tint: '#f1d8a8' }); gable.position.set(0, 8.6, -46); scene.add(gable);
-    var archMat = St.mat('slate', 1, 1, { tint: '#4a3a28', rough: 1 });
-    var arches = new T.InstancedMesh(new T.BoxGeometry(2.4, 3.4, 0.2), archMat, 5), archTops = new T.InstancedMesh(new T.CircleGeometry(1.2, 20, 0, Math.PI), archMat, 5);
-    for (var ai = 0; ai < 5; ai++) { var ax = (ai - 2) * 4.6; m4.makeTranslation(ax, 1.7, -43.4); arches.setMatrixAt(ai, m4); m4.makeTranslation(ax, 3.4, -43.38); archTops.setMatrixAt(ai, m4); }
-    scene.add(arches); scene.add(archTops);
+    /* the station hall is its painting (GDIR change 3, order GAME-E3-2: game-e3-station), standing at the end of the yard */
+    var stImg = new Image(); stImg.onload = function () { var hall = St.cutout(stImg, 15); hall.position.set(0, 0, -46); scene.add(hall); }; stImg.src = '/pics/game-e3-station.webp';
     var seedC = 5; function rc() { seedC = (seedC * 16807) % 2147483647; return seedC / 2147483647; }
     var houseMat = St.mat('plaster', 1, 1, { tint: '#ffffff' }), NH = 70, houses = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), houseMat, NH), TINTS = ['#f4dcae', '#ecd09c', '#f8e6c4', '#e8c896', '#f0d4a4'], col = new T.Color();
     for (var hi = 0; hi < NH; hi++) {
@@ -86,9 +81,11 @@
 
     /* Reb Yona, the stationmaster (the shared game-guide picture until GAME-E3-1 arrives), and the station clock: set on the yard */
     var yona = null, boy = null, yBase = 0;
-    St.model('game-guide').then(function (o) {
-      if (o) { o.scale.setScalar(1.25); yona = o; scene.add(o); place0(); return; }
-      var yImg = new Image(); yImg.onload = function () { yona = St.cutout(yImg, 2.2); scene.add(yona); place0(); }; yImg.src = '/pics/game-guide-flat.webp'; });
+    (function () { var yImg = new Image(); yImg.onload = function () { yona = St.cutout(yImg, 2.3); scene.add(yona); place0(); };   /* his own painting (GAME-E3-2: game-e3-reb-yona) */
+      yImg.onerror = function () { St.model('game-guide').then(function (o) { if (o) { o.scale.setScalar(1.25); yona = o; scene.add(o); place0(); } }); }; yImg.src = '/pics/game-e3-reb-yona.webp'; })();
+    /* the travellers (GAME-E3-2: game-e3-travellers): a father and his two sons wait on the platform for their train, and wave as it pulls out */
+    var engImg = null; (function () { var i = new Image(); i.onload = function () { engImg = i; }; i.src = '/pics/game-e3-engine.webp'; })();
+    var trav = null, wave = 0; (function () { var tImg = new Image(); tImg.onload = function () { trav = St.cutout(tImg, 2.0); scene.add(trav); place0(); }; tImg.src = '/pics/game-e3-travellers.webp'; })();
     /* the boy: the signalman at the lever frame, his back to us, looking down the yard */
     St.model('game-boy').then(function (o) { if (!o) return; o.scale.setScalar(1.0); o.rotation.y = Math.PI * 0.85; boy = o; scene.add(o); place0(); });
     /* the painted town near the yard: houses, pines and the platform lanterns from the shared library (the far city stays instanced) */
@@ -190,6 +187,7 @@
       var n = LINE.length, px = n ? (n === 2 ? 0 : (LINE[0] + LINE[1]) / 2) : 0;
       clock.position.set(px + (n > 2 ? 0.6 : 0.3), 3.5, Z0 - 2.4);
       if (yona) { yona.position.set(px - (tall ? 0.55 : 0.8) * (n > 2 ? 0.9 : 1), 0.92, Z0 - 2.0); yBase = 0.92; }
+      if (trav) trav.position.set(n === 2 ? px + (tall ? 1.6 : 2.4) : (LINE[n - 2] + LINE[n - 1]) / 2, 0.92, Z0 - 4.5);
       if (boy) boy.position.set(tall ? -3.25 : -4.9, 0, SW.z + (tall ? 3.3 : 3.9));   /* clear of the lever buttons at 1366 */
     }
     function makeCar(word, gold) {
@@ -198,7 +196,7 @@
       var rf = new T.Mesh(new T.BoxGeometry(1.55, 0.16, 2.2), gold ? goldRoofMat : carRoofMat); rf.position.y = 1.68; rf.castShadow = true; g.add(rf);
       [-0.66, 0.66].forEach(function (z) { [-0.58, 0.58].forEach(function (x) { var w = new T.Mesh(wheelGeo, wheelMat); w.scale.set(0.75, 1, 0.75); w.rotation.z = Math.PI / 2; w.position.set(x, 0.36, z); g.add(w); }); });
       var holder = new T.Group(); holder.position.y = 1.78; g.add(holder);
-      if (word) { var pw = Math.min(4.2, Math.max(tall ? 2.6 : 3.0, word.length * 0.36)), ph = tall ? 1.15 : 1.3;
+      if (word) { var pw = Math.min(word.length > 14 ? 6.4 : 4.2, Math.max(tall ? 2.6 : 3.0, word.length * 0.3)), ph = tall ? 1.15 : 1.3;
         var pl = St.plate(word, { w: pw, h: ph, tex: 'plaster', glow: 0.8, font: FONT }); pl.position.y = ph / 2 + 0.05; holder.add(pl); g.userData.plate = pl; }
       g.userData.holder = holder; g.userData.car = true;
       scene.add(g); return g;
@@ -265,21 +263,35 @@
         var c = cur; cur = null; if (!c) { if (done) done(); return; } throwSwitch(k);
         var Rw = routeTo(k, Z0 + 1.2), uw = uOf(Rw, c.car.position);
         tween(0.5, function (t) { placeOn(c.car, Rw, uw + (1 - uw) * easeIn(t)); }, function () {
-          camKick = 0.25; S.tone([[110, .16, .25, 'square']]);
+          camKick = 0.3; S.tone([[110, .16, .25, 'square'], [70, .2, .2, 'square']]);   /* GDIR change 2: it hits the buffer, tips and spills its load */
+          var bp = c.car.position.clone(), sd = LINE[k] >= 0 ? -1 : 1;
+          for (var i = 0; i < 10; i++) puff(new T.Vector3(bp.x + (Math.random() - 0.5) * 1.4, 0.5 + Math.random() * 0.6, bp.z - 1.0), '#b07a44', 0.45, 0.9, 0.6);
+          tween(0.35, function (t) { c.car.rotation.z = sd * 0.55 * easeOut(t); }, function () { setTimeout(function () {
+          tween(0.35, function (t) { c.car.rotation.z = sd * 0.55 * (1 - ease(t)); }, function () {
           tween(0.7, function (t) { placeOn(c.car, Rw, 1 - (1 - uw) * easeOut(t)); }, function () {
             throwSwitch(right, true); var Rok = routeTo(right, Z0 + 1.2);
             tween(1.0, function (t) { placeOn(c.car, Rok, uw + (1 - uw) * ease(t)); }, function () {
-              setTimeout(function () { tween(0.5, function (t) { c.car.position.y = -1.6 * easeIn(t); }, function () { scene.remove(c.car); }); }, 500);
+              for (var g = 0; g < 8; g++) puff(c.car.position.clone().setY(1.2 + Math.random()), '#6fe39a', 0.6, 0.9, 0.8);   /* glowing on the track it belongs on */
+              setTimeout(function () { tween(0.5, function (t) { c.car.position.y = -1.6 * easeIn(t); }, function () { scene.remove(c.car); }); }, 700);
               if (done) done();
             });
           });
+          }); }, reduce ? 100 : 450); });
         });
       },
       leave: function (done) {
-        toot(392); setTimeout(function () { toot(494); }, 500);
+        wave = 4; api.express(); toot(392); setTimeout(function () { toot(494); }, 500);
         setTimeout(function () {
           tween(3.2, function (t) { TRAIN.forEach(function (tr) { tr.g.position.z = -30 * easeIn(t); if (Math.random() < 0.3) puff(tr.stack.getWorldPosition(new T.Vector3()).setY(3.5), '#f4f1ea', 0.8, 2.0, 2.4); }); }, done);
         }, 700);
+      },
+      /* the express (GAME-E3-2: game-e3-engine, a side view) thunders across the far end of the yard, in front of the station:
+         when he reaches the express streak, and as the trains pull out at the end of a run */
+      express: function () {
+        if (!engImg) return; var e = St.cutout(engImg, 7), w = 7 * engImg.width / engImg.height, x0 = -70, x1 = 70; e.position.set(x0, 0, -43); scene.add(e);
+        toot(330); setTimeout(function () { toot(392); }, 400);
+        tween(reduce ? 0.5 : 4.5, function (t) { e.position.x = x0 + (x1 - x0) * t; e.position.y = Math.abs(Math.sin(t * 90)) * 0.05;
+          if (Math.random() < 0.5) puff(new T.Vector3(e.position.x + w * 0.22, 6.6, -43.3), '#f4f1ea', 1.6, 2.2, 2.6); }, function () { scene.remove(e); });
       },
       streak: function (n) { streakN = n; },
       signal: function (c) { lampMat.color.set(c); lampMat.emissive.set(c); },
@@ -293,6 +305,7 @@
       hM.rotation.z -= dt * (0.05 + streakN * 0.12); hH.rotation.z -= dt * (0.004 + streakN * 0.01);   /* and runs the clock */
       scene.children.forEach(function (o) { if (o.userData && o.userData.car) o.userData.holder.rotation.y = -o.rotation.y; });   /* the word always faces the boy */
       talking = Math.max(0, talking - dt); if (yona) yona.position.y = yBase + (talking > 0 ? Math.abs(Math.sin(time * 6)) * 0.05 : 0);
+      if (trav) { wave = Math.max(0, wave - dt); trav.position.y = 0.92 + (wave > 0 ? Math.abs(Math.sin(time * 7)) * 0.12 : 0); }
       if (boy) { hop = Math.max(0, hop - dt * 2.5); boy.position.y = Math.sin(hop * Math.PI) * 0.35; }
       if (camKick > 0) { camKick = Math.max(0, camKick - dt); cam.position.set(camBase.x + Math.sin(time * 60) * camKick * 0.12, camBase.y, camBase.z); cam.lookAt(look); }
       lampMat.emissiveIntensity = 0.9 + (Math.sin(time * 2.4) * 0.5 + 0.5) * 0.6;
@@ -521,15 +534,16 @@
     if (l.op === 'cmps') { var nt = document.querySelector('#card .sw-note'); if (nt) nt.textContent = '(commas put back)'; }
     var other = function (t) { return tr[0] === t ? tr[1] : tr[0]; };
     cs.forEach(function (c) { if (c.on === c.truth && !c.again) R.first++; });
+    var after = '', bad = [];
     if (ok) {
       R.streak += cs.length; R.best = Math.max(R.best, R.streak); W.streak(R.streak); W.cheer();
       S.right(btn); S.filled = Math.min(S.slots, S.filled + cs.length - 1);   /* S.right put one car on the train: the rest of the cut joins it */
       if (cur.gold) { R.gold++; setTimeout(function () { S.banner('<b>Golden cars delivered!</b>'); S.tone([[880, .08], [1175, .08], [1568, .2]]); }, 500); }
-      var g = GOAL[l.ch]; if (g && g.streak && R.streak >= g.streak && !R.goal) { R.goal = true; W.signal('#2fbf4f'); setTimeout(function () { S.banner('<b>' + esc(g.done) + '</b>'); S.tone([[784, .1], [988, .1], [1175, .25]]); }, 1400); }
-      $('#card').insertAdjacentHTML('beforeend', '<div class="sw-why ok">Every car is right!</div>');
+      var g = GOAL[l.ch]; if (g && g.streak && R.streak >= g.streak && !R.goal) { R.goal = true; W.signal('#2fbf4f'); if (W.express) W.express(); setTimeout(function () { S.banner('<b>' + esc(g.done) + '</b>'); S.tone([[784, .1], [988, .1], [1175, .25]]); }, 1400); }
+      after = '<div class="sw-why ok">Every car is right!</div>';
     } else {
       cur.missed = true; R.streak = 0; W.streak(0); W.signal('#e0662f'); S.wrong(btn);
-      var bad = cs.filter(function (c) { return c.on !== c.truth; });
+      bad = cs.filter(function (c) { return c.on !== c.truth; });
       bad.forEach(function (c) {
         if (!c.again) R.siding = (R.siding || 0) + 1;
         R.queue.splice(Math.min(2, R.queue.length), 0, { lv: c.lv, i: c.i, again: true });
@@ -537,24 +551,25 @@
           if (fr.length) { var fi = fr[Math.floor(Math.random() * fr.length)]; R.used[R.lv + '#' + fi] = 1; R.queue.splice(Math.min(5, R.queue.length), 0, { lv: R.lv, i: fi }); } }
       });
       var h = B.howTo(R.lv);
-      $('#card').insertAdjacentHTML('beforeend', '<div class="sw-why no">' + bad.map(function (c) {
+      after = '<div class="sw-why no">' + bad.map(function (c) {
         var rv = B.reveal(c.lv, c.i), where = pair ? (c.truth ? 'Tap this one too.' : 'Do not tap this one.') : 'It goes to ' + B.label(trackOf(c)) + '.';
         return '<p><b>' + esc((c.word ? chipText(c.it, c.word) : whole(c) || c.it.text).replace(/\*/g, '')) + '</b> ' + esc(where) + ' ' + esc(rv.why) + '</p>';
-      }).join('') + '<details class="sw-how"><summary>How to do it</summary><ol>' + h.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></details></div>');
-      speak(bad.length === 1 ? 'One car is not right. Read why.' : bad.length + ' cars are not right. Read why.');
+      }).join('') + '<details class="sw-how"><summary>How to do it</summary><ol>' + h.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></details></div>';
     }
     $('#levers').innerHTML = '';
-    var mine = seq, k = 0;
+    var mine = seq, k = 0, card = $('#card'); card.classList.add('rolling');   /* GDIR changes 1-2: the yard is the show while the cars roll */
     (function roll() {   /* the cars go through the switch, one after the other, to the train he sent each one to */
       if (mine !== seq) return;
       if (k >= cs.length) {
+        card.classList.remove('rolling'); card.insertAdjacentHTML('beforeend', after);
+        if (!ok) speak(bad.length === 1 ? 'One car is not right. Read why.' : bad.length + ' cars are not right. Read why.');
         if (ok) setTimeout(function () { if (mine === seq) next(); }, reduce ? 300 : 900);
         else { $('#levers').innerHTML = '<div class="sw-nextwrap">' + go('Next cars', 'nextcar') + '</div>'; $('#levers').className = 'sw-levers'; $('#nextcar').onclick = function () { next(); }; }
         setTimeout(hud, 160); return;
       }
       var c = cs[k++], sent = pair ? (c.on ? 0 : 1) : tr.indexOf(c.on ? cur.target : other(cur.target)), right = pair ? (c.truth ? 0 : 1) : tr.indexOf(trackOf(c));
       var b = document.querySelector('.sw-chip[data-c="' + (k - 1) + '"]'); if (b) b.classList.add('gone');
-      W.arrive(c.it.plate || c.word || '', 0.5, function () { if (mine !== seq) return; if (sent === right) W.right(sent, roll); else W.wrong(sent, right, roll); }, cur.gold);
+      W.arrive(c.it.plate || String(c.word ? chipText(c.it, c.word) : (whole(c) || c.it.text)).replace(/<[^>]*>|\*/g, ''), 0.5, function () { if (mine !== seq) return; if (sent === right) W.right(sent, roll); else W.wrong(sent, right, roll); }, cur.gold);
     })();
   }
   function choose(k) {
@@ -567,7 +582,7 @@
       R.streak++; R.best = Math.max(R.best, R.streak); W.streak(R.streak);
       W.cheer();
       if (cur.gold && firstTry) { R.gold++; var gw = R.streak % 10 === 0 || (GOAL[B.level(R.lv).ch] || {}).streak === R.streak ? 2600 : 500; setTimeout(function () { S.banner('<b>Golden car delivered!</b>'); S.tone([[880, .08], [1175, .08], [1568, .2]]); }, gw); }   /* waits for a streak banner (review SW-1-FIX2) */
-      var g = GOAL[B.level(R.lv).ch]; if (g && g.streak && R.streak === g.streak) { R.goal = true; W.signal('#2fbf4f'); setTimeout(function () { S.banner('<b>' + esc(g.done) + '</b>'); S.tone([[784, .1], [988, .1], [1175, .25]]); }, 700); }
+      var g = GOAL[B.level(R.lv).ch]; if (g && g.streak && R.streak === g.streak) { R.goal = true; W.signal('#2fbf4f'); if (W.express) W.express(); setTimeout(function () { S.banner('<b>' + esc(g.done) + '</b>'); S.tone([[784, .1], [988, .1], [1175, .25]]); }, 700); }
       if (cur.again && R.siding > 0) { R.siding--; if (!R.siding && sidingOn()) setTimeout(function () { S.banner('<b>Empty siding!</b> Every car is back.'); }, 700); }
       /* THE JUNCTION'S TWIN CARS (1.0, chapter p4): after a right car, about half the time the same word comes next in another sentence, with another job */
       var lvl = B.level(it.lv);
@@ -634,7 +649,7 @@
   addEventListener('keydown', function (e) { if (armed && cur && cur.cut) { if (/^[1-5]$/.test(e.key)) { e.preventDefault(); chip(Number(e.key) - 1); } else if (e.key === 'Enter' && !$('#send').disabled) { e.preventDefault(); send(); } return; }
     if (/^[1-4]$/.test(e.key) && armed && cur && Number(e.key) <= cur.it.levers.length) { e.preventDefault(); choose(Number(e.key) - 1); } });
 
-  window.__sw = { B: B, start: start, intro: intro, map: map, title: title, choose: choose, chip: chip, send: send,
+  window.__sw = { B: B, start: start, intro: intro, map: map, title: title, choose: choose, chip: chip, send: send, world: function () { return W; },
     state: function () { return { seq: seq, armed: armed, lv: R && R.lv, cur: cur && { lv: cur.lv, i: cur.i, again: cur.again, cut: cur.cut && { target: cur.target, cars: cur.cut.map(function (c) { return { lv: c.lv, i: c.i, word: c.word, again: c.again }; }) } }, left: R ? R.queue.length : 0, R: R && { first: R.first, fresh: R.fresh }, P: P, stage: S.state(), flat: !W || W.flat }; } };
 
   /* ---------- start: the world, then the line the lesson asked for (or the opening) ---------- */
