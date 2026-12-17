@@ -47,7 +47,8 @@ function everSolid(S, id){ const Y = root.KriahSystem; if(!Y) return false; cons
 // the record keeps only his newest tries per skill, so a light, once lit, is remembered in S.rooms.lit (what his room shows, not a learning record)
 const litOf = S => { const R = S.rooms = S.rooms || {}; R.lit = R.lit || []; return R.lit; };
 const jewel = (S, id) => ((S.sys||{}).jewels||[]).some(j=>j.id===id);
-const landDone = (S, u) => { const Co = C(), at = Co.at(S), s = Co.SEQ[at]; return !!s && s.u > u; };   // GLORY: a land he finished keeps every light lit
+const landDone = (S, u) => { const Co = C(), at = Co.at(S), s = Co.SEQ[at], last = Co.SEQ[Co.SEQ.length-1];
+  return !!s && (s.u > u || (s === last && last.u === u && !!((S.course||{}).done||{})[last.id])); };   // at() stops at the last lesson: the last land is done when its check is (REVIEW)   // GLORY: a land he finished keeps every light lit
 function roomLights(S, L){ const Y = root.KriahSystem; if(!Y || L.u==null || L.kind==='ear') return []; const lit = litOf(S), all = landDone(S, L.u);
   return Y.landSkills(L.u).filter((id,n,a)=>a.indexOf(id)===n).map(id => { const on = all || lit.includes(id) || everSolid(S, id) || jewel(S, id); if(on && !lit.includes(id)) lit.push(id); return {id, on}; }); }
 function seat(F){ if(!F.querySelector('.qlip')) F.insertAdjacentHTML('beforeend', '<div class="qlip" aria-hidden="true"></div>'); F.classList.add('inroom');

@@ -988,6 +988,7 @@ Files: `public/world.js`, `public/gate.js`, `public/kksound.js` (from FRONT; FRO
 - `kk-word-chanukah`: 8 lit lights plus a raised shamash in a window: fine for the 8th night.
 
 ## ROOMS-STAGE seat (WORLD-PLAN 1.3, 1.4, 5: the lesson inside the room), session_015qUdti42US62y2kmg7GvmH, 2026-12-17
+- **FOR ROOMS-STAGE (REVIEW by ROOMS-WORLD, 16:25, room lights read against system.js: right):** `landDone` used `Co.at(S)`, which stops at the last lesson, so a boy who finished the whole course (check:chumash done) never saw the Chumash Hall in GLORY or its secret place. FIXED (smallest change in quest.js): the last land is done when its check is. play-room passes. Please add a check in play-room (a boy with every lesson done sees GLORY in the last room).
 For: a boy reads indoors, in his land's warm, still room, the card resting on the reading stand, and he sees his own learning light the room.
 DONE (step 1, 645b109):
 - `public/room.js` (new, mine): `createRoom(THREE, canvas, {land, lights})`, a 3D STAND-IN room per land, built in code (no pictures needed):
