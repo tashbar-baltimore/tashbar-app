@@ -73,12 +73,29 @@ module.exports = async function (browser) {
     const tag = w + 'x' + h;
     try {
       await pg.goto('http://v2.test/games/snowline/index.html'); await pg.waitForFunction(() => window.__snow && document.querySelector('#go'), null, { timeout: 30000 });
-      await pg.click('#go'); await pg.evaluate(() => window.__snow.W.speed(40));
-      let missed = 0, rightN = 0, sawWhy = false, sawRem = false, openedHow = false, sawAgain = false, keyOnPage = false, howNext = false;
+      await pg.click('#go');
+      /* GDIR change 2: a first Start plays the story in three painted scenes (GKIT.opening) with no kit warnings; Skip goes on to the slope */
+      await pg.waitForSelector('.gk-skip', { timeout: 8000 }).catch(() => {});
+      const op = await pg.evaluate(() => ({ st: window.GKIT && window.GKIT.state.opening, warn: window.GKIT ? window.GKIT.warnings.slice() : ['no GKIT'] }));
+      if (!op.st || op.st.of !== 3) out.fails.push('Snowline ' + tag + ': a first Start shows no 3-scene story (GKIT.opening)');
+      else if (op.warn.length) out.fails.push('Snowline ' + tag + ': game kit warnings: ' + op.warn.join(' | '));
+      else out.oks.push('Snowline ' + tag + ': a first Start plays the 3-scene painted story, no kit warnings');
+      await pg.click('.gk-skip').catch(() => {});
+      await pg.waitForFunction(() => window.__snow.state().R, null, { timeout: 15000 });
+      await pg.evaluate(() => window.__snow.W.speed(40));
+      let missed = 0, rightN = 0, sawWhy = false, sawRem = false, openedHow = false, sawAgain = false, keyOnPage = false, howNext = false, sawSled = false;
       for (let g = 0; g < gates; g++) {
         await pg.waitForFunction(() => { const s = window.__snow.state(); return !s.R || (s.armed && window.__snow.W.gatesUp()); }, null, { timeout: 60000 });
+        if (await pg.evaluate(() => { const s = window.__snow.state(); return !!(s.R && s.R.stretch && !s.R.stretch.done && window.__snow.W.stats().sled); })) sawSled = true;
         const s = await pg.evaluate(() => { const s = window.__snow.state(); return { R: !!s.R, cur: s.cur, again: /Again/.test(document.querySelector('.sl-qt small') ? document.querySelector('.sl-qt small').textContent : '') }; });
         if (!s.R) break;
+        if (g === 0) {   /* GDIR change 9: the slope plays the recorded loop (GKIT.music), and every sound the game names is in the build */
+          const mu = await pg.evaluate(() => window.GKIT && window.GKIT.state.music);
+          const src = fs.readFileSync(path.join(dist, 'games', 'snowline', 'game.js'), 'utf8'), named = [...new Set(src.match(/\/sounds\/[\w-]+\.mp3/g) || [])], gone = named.filter(n => !fs.existsSync(path.join(dist, n.slice(1))));
+          if (mu !== 'game-music-play' && mu !== 'game-music-boss') out.fails.push('Snowline ' + tag + ': no recorded music on the slope (GKIT.music: ' + mu + ')');
+          else if (named.length < 10 || gone.length) out.fails.push('Snowline ' + tag + ': sounds missing from the build: ' + (gone.join(', ') || 'only ' + named.length + ' named'));
+          else out.oks.push('Snowline ' + tag + ': the slope plays ' + mu + '; all ' + named.length + ' recorded sounds are in the build');
+        }
         if (howNext) {   /* SNOW-GDIR-1 review: after a miss and Ski on, How to do it at the next gate explains that gate, not the missed one */
           howNext = false; await pg.click('#how'); await pg.waitForTimeout(250);
           const old = await pg.evaluate(() => !!document.querySelector('#why .sl-rem'));
@@ -125,11 +142,18 @@ module.exports = async function (browser) {
       if (miss.length && !sawWhy) out.fails.push('Snowline ' + tag + ': no miss card with "You skied" and the right gate after a miss');
       if (openedHow && !sawRem) out.fails.push('Snowline ' + tag + ': How to do it after a miss does not show the sounds and "Remember" (GDIR 1)');
       if (gates >= 40) {
+        /* a marked slope is SHOWN first (GKIT.payoff: the village, Reb Nosson and the sled, the stars), then the run card */
+        await pg.waitForSelector('.gk-payok', { timeout: 120000 }).catch(() => {});
+        const pay = await pg.evaluate(() => window.GKIT && window.GKIT.state.payoff);
+        if (!pay || !/Slope marked/.test(pay.line || '')) out.fails.push('Snowline ' + tag + ': a marked slope shows no payoff scene (GKIT.payoff)');
+        else { out.oks.push('Snowline ' + tag + ': a marked slope shows the payoff scene (' + pay.stars + ' stars)'); await pg.click('.gk-payok').catch(() => {}); }
         await pg.waitForSelector('.sl-endcard', { timeout: 120000 }).catch(() => {});
         if (!await pg.$('.sl-endcard')) out.fails.push('Snowline ' + tag + ': the run did not reach its end card');
         else if (!await pg.$('.sl-chal')) out.fails.push('Snowline ' + tag + ': the end card does not name the slope challenge');
         else if (!/sled/.test(await pg.textContent('.sl-endcard'))) out.fails.push('Snowline ' + tag + ': no final stretch (the race against the sled) on the end card');
         else out.oks.push('Snowline ' + tag + ': end card names the slope challenge and the final stretch against the sled');
+        if (!sawSled) out.fails.push('Snowline ' + tag + ': the sled is not seen in the world in the final stretch (GDIR change 4)');
+        else out.oks.push('Snowline ' + tag + ': the sled races beside him in the final stretch');
         if (miss.length && !sawAgain) out.fails.push('Snowline ' + tag + ': a missed gate never came back');
         const st = await pg.evaluate(() => window.__snow.state().stage);
         if (st.firstTry !== 20 - missed) out.fails.push('Snowline ' + tag + ': paid ' + st.firstTry + ' first-try gates, want ' + (20 - missed));

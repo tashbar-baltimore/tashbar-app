@@ -36,7 +36,7 @@ GRU({
   ],
   we: [
     P(NQ, sh('Dov laughed and Shmuli laughed too.'), NC, 0, 'Dov laughed. Shmuli laughed too. Two whole sentences: <b>Dov laughed, and Shmuli laughed too.</b>', { hint: 'Cover and. Is each side a whole sentence?' }),
-    W('Does it need a comma? Who\'s right?', sh('Eli sat up and rubbed his eyes.'), ['Dovid', 'Yes. Every and needs a comma before it.'], ['Avi', 'No. Rubbed his eyes has no who.'], 1, 'Rubbed his eyes is not a whole sentence. One subject part: no comma.', { hint: 'Cover and. Test the right side.', pay: 'Avi is right!' }),
+    W('Does it need a comma? Who\'s right?', sh('Eli sat up and rubbed his eyes.'), ['Avi', 'Yes. Every and needs a comma before it.'], ['Dovid', 'No. Rubbed his eyes has no who.'], 1, 'Rubbed his eyes is not a whole sentence. One subject part: no comma.', { hint: 'Cover and. Test the right side.', pay: 'Dovid is right!' }),
     B('The tent flopped, but nobody was hurt.', 'Build it. Put the comma in.', 'Two whole sentences, so a comma before but.', [], { show: sh('The tent flopped but nobody was hurt.'), hint: 'The comma goes before the joining word.' }),
     B('Dov and Shmuli held the poles.', 'Build it. Does it need a comma?', 'Dov and Shmuli is one subject part. No comma.', [','], { show: sh('Dov and Shmuli held the poles.'), hint: 'Cover and. Is each side a whole sentence?' })
   ],

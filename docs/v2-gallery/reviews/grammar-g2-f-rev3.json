@@ -1,0 +1,85 @@
+{
+ "batch": "GRAM-G2-F",
+ "reviewer": "REV3 (session_011PPoh5VgKPRztGd3BkrBgd); built none of the grammar",
+ "date": "2026-12-17",
+ "kind": "two-right test on every item (WHY dump of hook, warm, we, ladder, big, oops, mixed, check), played G2ONLY=grammar/g2-31,g2-32,g2-33 at 1366 and 390 with misses (6 ok, 0 fail), STDAUDIT run, whocheck.js on Level 2",
+ "how": "Every and/but ending tried after its word; every quote choice checked for capital, mark inside, marks around his exact words only; every title checked word by word against the small-word list on screen (is, it, are get capitals; first word always).",
+ "lessons": {
+  "grammar/g2-31": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every ending: only one fits after but (something different) or and (more); no and/but blank, so no two-right. Builds name the joining word; decoys (balls, a stray period) never fit. Sort bins clear: joined subjects and joined actions are one sentence.",
+    "Small: big.steps4 'Hop sat there like a nose' is the only fit but reads oddly; 'Hop sat where the nose was' is plainer."
+   ]
+  },
+  "grammar/g2-32": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every pick is whole sentences; each wrong one breaks one taught rule (no capital, mark outside, marks round the wrong words, marks on 'said that'). No end-mark pick. Said always first, so the Level 4 comma never decides.",
+    "At 390 the coin burst sits over the point line for a moment (engine, not this lesson)."
+   ]
+  },
+  "grammar/g2-33": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every title has one right way by the list on screen; first-word a/the always capital; is/it/are capital. Find-all keys: a ship for the duck -> a, ship, duck; hop is in a tub -> hop, is, tub; the little red ship -> all four.",
+    "Small (words): we0 hint 'For and the are small words.' reads as a jumble to a weak reader; write: The words for and the are on the list.",
+    "Small: warm0 'Tap every name' includes baltimore (a place); a boy may think a name is only a person. 'Tap every word that needs a capital' matches Lesson 9."
+   ]
+  }
+ },
+ "result": "Pass: all three lessons, no wrong answer, no score below 4. Level 2 Who's right? rotation now clean (whocheck: grammar g2 0 windows). Must-fix found while checking (other lessons, not this batch): in Who's right? items a name with no cast picture falls back to Dovid's face (gr-unit.js CAST[p[0]] || CAST.Dovid), so two different boys can wear one face: g2-26 (2 items), g2-27 (1), g2-29 (2), g2-30 (1), g3-24 (1), and most of g4-6..g4-30 (1-2 each). Fix: use cast names only, or add CAST entries from library pictures that exist (core-c45-cast-tzvi, -avrumi, -binyamin, -yehuda). Grammar g3 still breaks MISTAKES 85 (3L2).",
+ "top3_for_builder": [
+  "Shared faces: g2-26, g2-27, g2-29, g2-30 Who's right? use names with no cast picture (Shimon, Shaul, Yossi, Akiva, Moshe) and they all show Dovid; use cast names or add CAST pictures that exist in art/.",
+  "g2-33 we0 hint: 'The words for and the are on the list.'",
+  "g2-33 warm0: ask 'Tap every word that needs a capital' (baltimore is a place, not a person)."
+ ]
+}

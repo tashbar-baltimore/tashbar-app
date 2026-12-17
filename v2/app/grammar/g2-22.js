@@ -47,7 +47,7 @@ GRU({
     P(BOLD, S('<b>Shmuli and Eli</b> run to the barn.'), ['He', 'They', 'It'], 1, 'Two boys: <b>they</b>.', { hint: 'One, or more than one?' }),
     So('He, it or they? Sort.', HIT, [['Zeidy', 0], ['the lantern', 1], ['the boys', 2], ['the hay', 1], ['Abba', 0], ['the goats', 2]], 'One man: <b>he</b>. One thing: <b>it</b>. More than one: <b>they</b>.', { hint: 'One man, one thing, or more?' }),
     B('He lifts the lantern.', 'Build it. Use a pronoun for Zeidy.', 'Zeidy is one man: <b>He</b>.', ['they', 'it'], { show: S('<b>Zeidy</b> lifts the lantern.'), hint: 'One man: which word?' }),
-    W('Who\'s right?', 'Eli talks only about Eli: "___ see a goat."', ['Avi', 'He see a goat.'], ['Chaim', 'I see a goat.'], 1, 'Talk about yourself: <b>I</b>.', { c: ['Dovid', 'We see a goat.'], hint: 'Who is talking?', pay: 'Chaim got it!' })
+    W('Who\'s right?', 'Eli talks only about Eli: "___ see a goat."', ['Avi', 'He see a goat.'], ['Dovid', 'I see a goat.'], 1, 'Talk about yourself: <b>I</b>.', { c: ['Chaim', 'We see a goat.'], hint: 'Who is talking?', pay: 'Dovid got it!' })
   ],
   levels: ['Level 1: find the pronoun', 'Level 2: pick the pronoun', 'Level 3: build it with a pronoun'],
   L1: [

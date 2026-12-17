@@ -39,7 +39,7 @@ GRU({
   ],
   we: [
     P(FIT, sh('His glasses ___ on the shelf.'), ['is', 'was', 'are'], 2, 'Glasses is always plural: <b>are</b>.', { hint: 'Glasses is always plural.' }),
-    W('Which is the plural of sheep? Who\'s right?', sh('Three ___ slept in the barn.'), ['Dovid', 'Sheeps. Just add s.'], ['Avi', 'Sheep. It stays the same.'], 1, 'Sheep stays the same: <b>three sheep</b>.', { c: ['Chaim', 'Sheepes. Add es.'], hint: 'Some nouns stay the same.', pay: 'Avi is right!' }),
+    W('Which is the plural of sheep? Who\'s right?', sh('Three ___ slept in the barn.'), ['Dovid', 'Sheeps. Just add s.'], ['Naftali', 'Sheep. It stays the same.'], 1, 'Sheep stays the same: <b>three sheep</b>.', { c: ['Chaim', 'Sheepes. Add es.'], hint: 'Some nouns stay the same.', pay: 'Naftali is right!' }),
     So(ST, [AL, SM, 'Just add s'], [['pants', 0], ['sheep', 1], ['bed', 2], ['scissors', 0], ['moose', 1], ['book', 2]], 'Pants and scissors are always plural. Sheep and moose stay the same. Bed and book add s.', { hint: 'Does it have two parts?' }),
     B('These pajamas are soft.', 'Build it.', 'Pajamas: <b>these</b> and <b>are</b>.', ['This', 'is'], { show: sh('___ pajamas ___ soft.'), hint: 'Pajamas is always plural.' })
   ],

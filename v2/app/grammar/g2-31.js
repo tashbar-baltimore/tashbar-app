@@ -17,7 +17,7 @@ var WR = 'Which one is right?';
 var TWO = 'Which one joins two sentences?';
 GRU({
   id: 'gr-g2-31', code: 'GRAM.L02.30',
-  skill: 'I can join two sentences with and or but.',
+  skill: 'I can join sentences with and or but.',
   builds: 'Lesson 6: joining two names or two actions with and',
   alt: { 'Eli made a ball, and Shmuli made a hat.': ['Shmuli made a hat, and Eli made a ball.'],
     'Shmuli made a ball, and Eli made a hat.': ['Eli made a hat, and Shmuli made a ball.'] },
@@ -62,7 +62,7 @@ GRU({
   ],
   L2: [
     P(END, S('Hop is little, but ___'), ['Hop is little too.', 'Hop is small.', 'Hop can jump high.'], 2, 'Something different: <b>Hop can jump high.</b>'),
-    W('Who\'s right?', 'Which one is right?', ['Chaim', 'Eli looked, the nose was gone.'], ['Naftali', 'Eli looked but, the nose was gone.'], 2, 'A comma, then but: <b>Eli looked, but the nose was gone.</b>', { c: ['Avi', 'Eli looked, but the nose was gone.'] }),
+    W('Who\'s right?', 'Which one is right?', ['Chaim', 'Eli looked, the nose was gone. A comma joins them.'], ['Naftali', 'Eli looked but, the nose was gone. The comma goes after but.'], 2, 'A comma, then but: <b>Eli looked, but the nose was gone.</b>', { c: ['Avi', 'Eli looked, but the nose was gone. A comma, then but.'] }),
     P(WR, '', ['The snow was deep, and the boys jumped in.', 'The snow was deep the boys jumped in.', 'The snow was deep, the boys jumped in.'], 0, 'A comma alone cannot join them: <b>, and</b>.'),
     P(TWO, '', ['Abba and Eli went in the house.', 'Abba went in, and Eli came out.', 'Abba went in and sat down.'], 1, 'Two whole sentences: <b>Abba went in</b>, <b>Eli came out</b>.'),
     P(END, S('The boys made a nose, but ___'), ['Hop ate it.', 'it was a nose.', 'they made a nose.'], 0, 'Something different happened: <b>Hop ate it.</b>'),
@@ -82,7 +82,8 @@ GRU({
       B('We made a snowman, but it had no nose.', 'Join them with but.', 'A comma, then <b>but</b>.', ['noses'], { from: 'We made a snowman. It had no nose.', to: 'We made a snowman, but it had no nose.', pay: 'Joined!' }),
       B('Shmuli gave it a plum, but Hop ate the plum.', 'Join them with but.', 'A comma, then <b>but</b>.', ['plums'], { from: 'Shmuli gave it a plum. Hop ate the plum.', to: 'Shmuli gave it a plum, but Hop ate the plum.' }),
       B('Abba gave us coats, and we went in.', 'Join them with and.', 'A comma, then <b>and</b>.', ['coat'], { from: 'Abba gave us coats. We went in.', to: 'Abba gave us coats, and we went in.' }),
-      P('Add a last line. Which one is right?', '', ['Eli and Shmuli laughed, and Hop sat on the snowman.', 'Eli and Shmuli laughed Hop sat on the snowman.', 'Eli and Shmuli laughed, Hop sat on the snowman.'], 0, 'A comma, then <b>and</b>.', { to: 'Eli and Shmuli laughed, and Hop sat on the snowman.' })
+      P('Add a last line. Which one is right?', '', ['Eli and Shmuli laughed, and Hop sat on the snowman.', 'Eli and Shmuli laughed Hop sat on the snowman.', 'Eli and Shmuli laughed, Hop sat on the snowman.'], 0, 'A comma, then <b>and</b>.', { to: 'Eli and Shmuli laughed, and Hop sat on the snowman.' }),
+      P('One more line. Which ending fits?', S('The snowman lost its nose, but ___'), ['it lost its nose.', 'Hop sat there like a nose.', 'it had no nose too.'], 1, 'Something different: <b>Hop sat there like a nose.</b>', { to: 'The snowman lost its nose, but Hop sat there like a nose.' })
     ] },
   oops: { who: 'Shmuli', say: 'Shmuli wrote this. What went wrong?', wrote: 'Shmuli wrote: <b>The snow was cold, we stayed out.</b>',
     opts: ['Snow needs a capital: Snow.', 'A comma alone cannot join two sentences.', 'Take out the comma. Then it is right.'], right: 1,
@@ -101,7 +102,7 @@ GRU({
     P(END, S('The plum was on the snowman, but ___'), ['it was on the snowman.', 'it was a plum.', 'Hop ate it.'], 2, 'Something different: <b>Hop ate it.</b>'),
     B('Eli made a ball, and Shmuli made a hat.', 'Join them with and.', 'A comma, then <b>and</b>.', ['balls'], { show: S('Eli made a ball. Shmuli made a hat.') }),
     P(TWO, '', ['Eli sat, and Abba stood.', 'Eli and Abba sat by the door.', 'Eli sat and ate.'], 0, 'Two whole sentences: <b>Eli sat</b>, <b>Abba stood</b>.'),
-    W('Who\'s right?', 'Which one is right?', ['Naftali', 'It was cold, but we had coats.'], ['Avi', 'It was cold but, we had coats.'], 0, 'A comma, then but: <b>It was cold, but we had coats.</b>', { c: ['Dovid', 'It was cold, we had coats.'] }),
+    W('Who\'s right?', 'Which one is right?', ['Naftali', 'It was cold, but we had coats. A comma, then but.'], ['Avi', 'It was cold but, we had coats. The comma goes after but.'], 0, 'A comma, then but: <b>It was cold, but we had coats.</b>', { c: ['Dovid', 'It was cold, we had coats. A comma is enough.'] }),
     So('Sort.', ['two sentences joined', 'one sentence', 'not a sentence'], [['Abba came, and we went in.', 0], ['Abba and Eli came.', 1], ['But the hat.', 2]], 'Two joined: each part is a whole sentence.'),
     P(END, S('Eli made a hat, and ___'), ['Shmuli made a scarf.', 'he did not make a hat.', 'but no scarf.'], 0, 'And adds more: <b>Shmuli made a scarf.</b>'),
     B('The snowman had eyes, but it had no nose.', 'Join them with but.', 'A comma, then <b>but</b>.', ['noses'], { show: S('The snowman had eyes. It had no nose.') }),
@@ -109,6 +110,6 @@ GRU({
     P(END, S('The boys were cold, but ___'), ['they were cold.', 'they were cold too.', 'they stayed out.'], 2, 'Something different: <b>they stayed out.</b>'),
     GR.spell('but', 'Spell the joining word.', 'It was cold, ___ we stayed out.', 'Something different: <b>but</b>.', { tiles: ['b', 'u', 't', 'a', 'e'], boxes: 5 })
   ],
-  done: { say: 'I can join two sentences with and or but!', pic: '/pics/g1-snow-p8.webp', alt: 'Hop the bunny sits on the snowman\'s face like a nose while Shmuli and Eli laugh and point',
+  done: { say: 'I can join sentences with and or but!', pic: '/pics/g1-snow-p8.webp', alt: 'Hop the bunny sits on the snowman\'s face like a nose while Shmuli and Eli laugh and point',
     made: 'Eli\'s snow note you joined', home: 'Say two things about your day. Join them with and or but.' }
 });

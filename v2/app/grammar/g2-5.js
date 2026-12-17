@@ -31,7 +31,7 @@ GRU({
   ],
   we: [
     So('Sort: subject or predicate?', NT, [['The big pot', 0], ['boiled over', 1], ['Abba', 0], ['moved the pot', 1]], 'Predicates: <b>boiled over, moved the pot</b>.', { hint: 'Does it tell what happened?' }),
-    W('Where does the predicate start? Who\'s right?', '<b>The tired boys climbed into bed.</b>', ['Chaim', 'It starts at climbed.'], ['Naftali', 'It starts at boys.'], 0, '<b>The tired boys</b> is the subject. The action <b>climbed</b> starts the predicate.', { hint: 'Find the action word.', pay: 'Chaim found the action word!' }),
+    W('Where does the predicate start? Who\'s right?', '<b>The tired boys climbed into bed.</b>', ['Avi', 'It starts at climbed.'], ['Naftali', 'It starts at boys.'], 0, '<b>The tired boys</b> is the subject. The action <b>climbed</b> starts the predicate.', { hint: 'Find the action word.', pay: 'Avi found the action word!' }),
     T('Shmuli hung the long paper chain.', ['hung', 'the', 'long', 'paper', 'chain'], 'Tap every word of the predicate.', 'What did Shmuli do? <b>hung the long paper chain</b>.', { hint: 'What did Shmuli do?' }),
     B('The rain fell all night.', 'Add a predicate. Build it.', 'What did the rain do? <b>fell all night</b>.', [], { show: '<p class="spsent">The rain ___</p>', hint: 'The subject comes first.' })
   ],

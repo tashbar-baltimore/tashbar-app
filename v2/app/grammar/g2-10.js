@@ -33,7 +33,7 @@ GRU({
   ],
   we: [
     So('Sort: how does it make a plural?', IR, [['cup', 0], ['tooth', 1], ['sheep', 2], ['man', 1]], 'Cups (adds -s). Teeth, men (change, no -s). Sheep (stays).', { hint: 'Say one, then two.' }),
-    W('One foot, two ___. Who\'s right?', '', ['Dovid', 'foots'], ['Avi', 'feet'], 1, '<b>Foot</b> changes inside: <b>feet</b>.', { hint: 'Tooth, teeth. Foot...?', pay: 'Avi knows feet!' }),
+    W('One foot, two ___. Who\'s right?', '', ['Avi', 'foots'], ['Dovid', 'feet'], 1, '<b>Foot</b> changes inside: <b>feet</b>.', { hint: 'Tooth, teeth. Foot...?', pay: 'Dovid knows feet!' }),
     Sp('children', 'Spell the word for more than one.', 'All the ___ came to see.', '<b>child</b> + ren = <b>children</b>.', { hint: 'child + ren.' }),
     T('The men and the children sang.', ['men', 'children'], 'Tap the two plural nouns.', 'More than one: <b>men, children</b>.', { hint: 'Which mean more than one?' })
   ],

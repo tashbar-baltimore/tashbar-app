@@ -85,7 +85,7 @@ button.cf-w:hover{background:#fff0c4}button.cf-w.on{background:#ffd54a;box-shado
   .cf-title h1{font-size:44px}.cf-bubble{font-size:19px}.cf-intro .cf-bubble{font-size:20px}
   .cf-board{grid-template-columns:1fr}.cf-boardtop{flex-direction:column;align-items:stretch}
   .cf-text{font-size:25px;line-height:1.6}.cf-paper{padding:10px 10px}.cf-w{padding:0 3px}
-  .cf-ask{font-size:17px}.cf-dochead small{display:none}.cf-how{font-size:14px;padding:6px 8px}
+  .cf-ask{font-size:17px}.cf-dochead small{display:none}.cf-dochead{flex-wrap:wrap}.cf-dochead small.cf-big{display:block;flex-basis:100%;max-width:none;font-size:13px;color:#b3460c;margin-bottom:-4px}.cf-how{font-size:14px;padding:6px 8px}
   .cf-stamp{font-size:24px;min-width:80px;padding:4px 12px}.cf-blk{width:56px;height:64px;font-size:28px}
   .cf-part{font-size:18px}.cf-seal{font-size:20px;min-height:80px}
   .cf-why{font-size:18px}.cf-why h3{font-size:23px}.cf-line{font-size:21px}

@@ -49,7 +49,7 @@ GRU({
     So('Does it need commas? Sort.', NC, [['apples and plums', 1], ['apples plums and figs', 0], ['Eli and Avi', 1], ['Eli Avi and Dovid', 0]], 'Three things need commas: <b>apples, plums, and figs</b>; <b>Eli, Avi, and Dovid</b>.', { hint: 'Count the things.' }),
     P('Where does the comma go?', 'June 9 2026', ['June, 9 2026', 'June 9, 2026', 'June 9 2026,'], 1, 'Between the day and the year: <b>June 9, 2026</b>.', { hint: 'Find the day and the year.' }),
     P('Which list is written right?', '', ['figs plums, and nuts', 'figs, plums and, nuts', 'figs, plums, and nuts'], 2, 'A comma after each thing but the last: <b>figs, plums, and nuts</b>.', { hint: 'And comes before the last thing.' }),
-    W('Who\'s right?', 'Shmuli wants carrots and apples.', ['Eli', 'Put a comma after carrots.'], ['Dovid', 'No comma. Only two things.'], 1, 'Two things joined by <b>and</b> need no comma.', { hint: 'Count the things.', pay: 'Dovid counted!' })
+    W('Who\'s right?', 'Shmuli wants carrots and apples.', ['Eli', 'Put a comma after carrots.'], ['Avi', 'No comma. Only two things.'], 1, 'Two things joined by <b>and</b> need no comma.', { hint: 'Count the things.', pay: 'Avi counted!' })
   ],
   levels: ['Level 1: how many things?', 'Level 2: where the comma goes', 'Level 3: write it with commas'],
   L1: [

@@ -36,7 +36,7 @@ GRU({
     F('Tap every one that has not happened yet.', ['will read', 'reads', 'will hop', 'hopped', 'will help', 'helps'], ['will read', 'will hop', 'will help'], 'They use will: <b>will read, will hop, will help</b>.', { hint: 'Look for will.' }),
     B('Tomorrow Eli will read the book.', 'Build it. Pick the right verb.', 'After will, no -s: <b>will read</b>.', ['reads'], { show: S('Tomorrow Eli ___ the book.'), hint: 'What comes after will?' }),
     F('Tap every one that is right.', ['will read', 'will reads', 'will hop', 'will hops', 'will sleep', 'will sleeps'], ['will read', 'will hop', 'will sleep'], 'After will, no -s: <b>will read, will hop, will sleep</b>.', { hint: 'Does it end in -s?' }),
-    W('Who\'s right?', 'Tomorrow Shmuli ___ a book.', ['Avi', 'Shmuli will reads a book.'], ['Chaim', 'Shmuli will read a book.'], 1, 'After will, no -s: <b>will read</b>.', { hint: 'Look after will.', pay: 'Chaim got it!' })
+    W('Who\'s right?', 'Tomorrow Shmuli ___ a book.', ['Chaim', 'Shmuli will reads a book.'], ['Avi', 'Shmuli will read a book.'], 1, 'After will, no -s: <b>will read</b>.', { hint: 'Look after will.', pay: 'Avi got it!' })
   ],
   levels: ['Level 1: not yet?', 'Level 2: pick the verb', 'Level 3: build it right'],
   L1: [

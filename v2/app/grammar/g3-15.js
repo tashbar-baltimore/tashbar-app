@@ -37,7 +37,7 @@ GRU({
   ],
   we: [
     T('Eli hugged his blanket.', ['Eli', 'blanket'], TN, 'A person and a thing: <b>Eli, blanket</b>.', { hint: 'Can a or the go in front? Names count too.' }),
-    W('Is pink a noun? Who\'s right?', sh('The sky turned pink.'), ['Dovid', 'No. Pink tells what the sky is like.'], ['Avi', 'Yes. Pink is a word in the sentence.'], 0, 'The pink? No. Pink tells what the sky is like. <b>Sky</b> is the noun.', { hint: 'Can the go in front?', pay: 'Dovid is right!' }),
+    W('Is pink a noun? Who\'s right?', sh('The sky turned pink.'), ['Naftali', 'No. Pink tells what the sky is like.'], ['Avi', 'Yes. Pink is a word in the sentence.'], 0, 'The pink? No. Pink tells what the sky is like. <b>Sky</b> is the noun.', { hint: 'Can the go in front?', pay: 'Naftali is right!' }),
     So('Sort the nouns.', K4, [['Abba', 0], ['backyard', 1], ['turtle', 2], ['lantern', 3]], 'Abba is a person, the backyard a place, the turtle an animal, the lantern a thing.', { hint: 'Who is it? Where is it? Is it alive?' }),
     T('Hop nibbled the crumbs on the blanket.', ['Hop', 'crumbs', 'blanket'], TN, 'Hop, crumbs, blanket. Hop is an animal\'s name.', { hint: 'There are three.' })
   ],

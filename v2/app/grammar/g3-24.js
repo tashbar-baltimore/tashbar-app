@@ -40,7 +40,7 @@ GRU({
   ],
   we: [
     P(WH, 'Dear Zeidy', ['Dear, Zeidy', 'Dear Zeidy,', ',Dear Zeidy'], 1, 'After the greeting: <b>Dear Zeidy,</b>', { hint: 'The comma comes after the whole greeting.' }),
-    W('Where does the comma go? Who\'s right?', 'Chicago Illinois', ['Dovid', 'After Chicago.'], ['Chaim', 'No comma. It is one place.'], 0, 'City, comma, state: <b>Chicago, Illinois</b>.', { c: ['Avi', 'After Illinois.'], hint: 'Find the city and the state.', pay: 'Dovid is right!' }),
+    W('Where does the comma go? Who\'s right?', 'Chicago Illinois', ['Chaim', 'After Chicago.'], ['Dovid', 'No comma. It is one place.'], 0, 'City, comma, state: <b>Chicago, Illinois</b>.', { c: ['Avi', 'After Illinois.'], hint: 'Find the city and the state.', pay: 'Chaim is right!' }),
     F(OK, ['Dear Avi,', 'Dear, Avi', 'Your friend,', 'Your, friend'], ['Dear Avi,', 'Your friend,'], 'The comma comes at the end: <b>Dear Avi,</b> and <b>Your friend,</b>', { hint: 'The comma comes after the whole greeting.' }),
     B('Zeidy lives in Miami, Florida.', 'Build it with a comma.', 'City, comma, state: <b>Miami, Florida</b>.', [','], { show: S('Zeidy lives in Miami Florida.'), hint: 'Put the comma after the city.' })
   ],

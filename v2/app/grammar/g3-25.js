@@ -55,7 +55,7 @@ GRU({
   ],
   we: [
     P(DIF, sh('Shmuli made a snowman. Eli made a snowman.'), DO3, 0, 'Only the doer is different: join <b>Shmuli and Eli</b>.', { hint: 'Find the words that are not the same.' }),
-    W('How do you join them? Who\'s right?', sh('Eli wore a hat. Eli wore a scarf.'), ['Dovid', 'Eli wore a hat and a scarf.'], ['Avi', 'Eli wore a hat and Eli.'], 0, 'Same doer: join the things. <b>Eli wore a hat and a scarf.</b>', { c: ['Chaim', 'Eli and a scarf wore a hat.'], hint: 'Say Eli wore one time.', pay: 'Dovid is right!' }),
+    W('How do you join them? Who\'s right?', sh('Eli wore a hat. Eli wore a scarf.'), ['Avi', 'Eli wore a hat and a scarf.'], ['Dovid', 'Eli wore a hat and Eli.'], 0, 'Same doer: join the things. <b>Eli wore a hat and a scarf.</b>', { c: ['Chaim', 'Eli and a scarf wore a hat.'], hint: 'Say Eli wore one time.', pay: 'Avi is right!' }),
     T('Shmuli rolled the snow. Eli rolled the snow.', ['Shmuli', 'Eli'], 'Tap the two doers.', 'The doers: <b>Shmuli</b> and <b>Eli</b>. Shmuli and Eli rolled the snow.', { hint: 'Who rolled the snow?' }),
     B('Shmuli and Eli jumped in the snow.', JB, 'Same action: <b>Shmuli and Eli jumped in the snow.</b>', ['jumped'], { show: sh('Shmuli jumped in the snow. Eli jumped in the snow.'), hint: 'Say jumped one time.' })
   ],

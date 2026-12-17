@@ -38,7 +38,7 @@ GRU({
   ],
   we: [
     P('What kind of sentence is it?', sh('Close the oven door.'), K3, 2, 'It tells someone to do something. It is a command.', { hint: 'Does it tell someone to do something?' }),
-    W('Who is the subject? Who\'s right?', sh('Please wipe the table.'), ['Chaim', 'There is no subject. It is a fragment.'], ['Dovid', 'The subject is you. It is hidden.'], 1, 'Who should wipe the table? <b>You</b>. The subject is hidden. It is a command.', { hint: 'Who should do it?', pay: 'Dovid is right!' }),
+    W('Who is the subject? Who\'s right?', sh('Please wipe the table.'), ['Dovid', 'There is no subject. It is a fragment.'], ['Chaim', 'The subject is you. It is hidden.'], 1, 'Who should wipe the table? <b>You</b>. The subject is hidden. It is a command.', { hint: 'Who should do it?', pay: 'Chaim is right!' }),
     B('Please hold the bowl.', PO, 'Please, then the action: <b>Please hold the bowl.</b>', ['held'], { show: tell('Ask Eli to hold the bowl. Start with please.'), hint: 'Start with please.' }),
     P('What is it?', sh('Washed the bowls.'), CF, 1, 'It already happened, and it does not say who. A fragment. A command says <b>Wash the bowls.</b>', { hint: 'Does it tell you to do it now?' })
   ],

@@ -190,10 +190,13 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-17 15:25 UTC (REV3, WS-G2-D-FIX2): Level 2 spelling Units 26-30 now meet every rule (ws27-29 passed re-review, 0 wrong answers); all of Level 2 spelling (Units 1-30) meets the rules.
 - Waits: 1L/FIX4 to rotate who is right in the Who's right? of ws16-30 (Avi right in all 15, MISTAKES 85) and name the sound in ws27's o/e tap.
 - 2026-12-17 16:05 UTC (REV3, MATH-L4-A): Level 4 math ang5, shp5, efr5, mix5, afr5 meet every rule (review Pass, 0 wrong answers); all 347 built lessons meet every rule.
+- 2026-12-17 18:30 UTC (REV3, GRAM-G2-F): Grammar Level 2 Lessons 31-33 (joining sentences with and/but, quotation marks, book titles) meet every rule (review Pass, 0 wrong answers); all of Level 2 grammar is done and all 350 built lessons meet every rule.
 - Waits: nothing for these five; three small notes for 2L's next edit (efr5 equal-share ask, shp5 scalene in angle items, ang5 unused code).
 
 - 2026-12-17, 3G2 The Case Files: the story is shown in three paintings at the start, and Reb Tzvi's town cheers at every win (CASE-GKIT passed, REV4).
 - Next: the big clue (the last 3 notes in a darkening street), waits for review as CASE-SUSP; story pictures wait on GAME-E4-3.
 
+- 2026-12-17, 3G2 The Case Files: the last 3 notes of a run are the big clue, in a darkening street with one lantern and tense music (CASE-SUSP passed, REV3).
+- Next: the walkers jog as his streak climbs (CASE-MOVE, waits for review); then sound and something new in each chapter.
 - 2026-12-17, 2G The Builders' Yard: The Tiny Yard (Level K, K1-K5) meets every point (YARD-K-FIX passed, REV4); the GAME-E5 paintings are in the yard: Reb Avraham, the workers, the family, the mule, the title painting, the painted Golden City (YARD-ART passed, REV4).
 - Waits: the Gate Raising arch and the family walking in, the 3-picture opening (GKIT), the painted mountains and boy (YARD-GDIR-5 asked); right half of the Golden City waits on a HoS answer (golden dome); wagons, crane and cone pines are still code (no painted ones in the library).

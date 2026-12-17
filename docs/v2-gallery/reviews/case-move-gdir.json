@@ -1,0 +1,13 @@
+{
+ "batch": "CASE-MOVE (The Case Files, GDIR change 5: movement; and CASE-SUSP's 2 notes)",
+ "reviewer": "independent (built none of the Case Files): session_011PPoh4jKpjcEYdBV1QDTVD, seat GDIR",
+ "date": "2026-12-17",
+ "kind": "game step review",
+ "version": "30fb121a3",
+ "how": "Read the change (c4d5f6e7d..30fb121a3): W.pace(streak) = 1 + 0.15 a right answer, up to 2.2, set to 1 at the start of a run and on every miss; the walk toward the lantern and the bob of Reb Tzvi and the boy (speed and height) scale with it. Countdown: left = notes still in the run + Again notes waiting + this one, shown first when the big clue is on; on a phone the big-clue tag shows on its own line. Played ?lv=M1 at 390x844 with real taps through the page: a miss on note 3 and a miss on the first big-clue note. Pace read each note: 1.00, 1.15 ... 2.20 at 8 in a row, back to 1.00 after each miss. Countdown read each note: 3 left (missed), 4 left (the two Again notes counted in), 3, 2, 1, then the run ended. No page errors. node v2/tests/case.js: 12 ok, 0 FAIL (pace up to 2.20; the street darkens to 1.00).",
+ "result": "PASS for the step, 0 wrong answers. Movement: the pace is right in numbers; how the jog feels must be seen on a real Chromebook (this machine draws with software graphics, so its timing does not count, GREAT-GAMES). Suspense at 390: the countdown now shows on its own line above the ask.",
+ "wrong_answers": 0,
+ "notes": [
+  "1 (small, 390 and 1366): on the first big-clue note after a miss, Reb Tzvi's strip said 'Four notes! One more and the street is done.' while the tag said 'The big clue: 4 left'. Two counts that disagree on one screen; a boy can read 'one more' as 'one more question'. Say what one more of: 'One more case note and the street is done.', or hold that line until the big clue ends."
+ ]
+}

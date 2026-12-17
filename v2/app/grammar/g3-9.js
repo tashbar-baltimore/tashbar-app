@@ -38,7 +38,7 @@ GRU({
   we: [
     P(WF, sh('Zeidy hung the lights. On the tree.'), ['Zeidy hung the lights.', 'On the tree.', 'Both are whole.'], 1, 'On the tree. Who? What happened? It does not say. A fragment.', { hint: 'Which part does not tell who?' }),
     B('Zeidy hung the lights on the tree.', JN, 'Join them: <b>Zeidy hung the lights on the tree.</b>', ['.'], { show: sh('Zeidy hung the lights. On the tree.'), hint: 'Where did he hang them?' }),
-    W('Sentence or fragment? Who\'s right?', sh('Ran to the barn.'), ['Dovid', 'A fragment. It does not say who ran.'], ['Avi', 'A sentence. It tells us what happened at the barn.'], 0, 'Who ran? It does not say. It is a fragment.', { hint: 'Who ran?', pay: 'Dovid is right!' }),
+    W('Sentence or fragment? Who\'s right?', sh('Ran to the barn.'), ['Avi', 'A fragment. It does not say who ran.'], ['Dovid', 'A sentence. It tells us what happened at the barn.'], 0, 'Who ran? It does not say. It is a fragment.', { hint: 'Who ran?', pay: 'Avi is right!' }),
     So('Sort them.', SF, [['The donkey ate.', 0], ['With his hat on.', 1], ['After the party.', 1], ['Abba waved.', 0]], 'A whole sentence tells who and what happened: <b>The donkey ate. Abba waved.</b>', { hint: 'Who? What happened?' })
   ],
   levels: ['Level 1: find the fragment', 'Level 2: join it', 'Level 3: fix the note'],

@@ -45,7 +45,7 @@ GRU({
     So('Sort: action verb or not?', AV, [['zoomed', 0], ['tub', 1], ['laughed', 0], ['little', 1]], 'Action verbs: <b>zoomed, laughed</b>.', { hint: 'Can someone do it?' }),
     T('Eli jumped up and clapped.', ['jumped', 'clapped'], 'Tap the two action verbs.', 'What did Eli do? He <b>jumped</b> and <b>clapped</b>.', { hint: 'What did Eli do?' }),
     P('Which word is the action verb?', '<b>Hop hid behind the bush.</b>', ['behind', 'hid', 'bush'], 1, 'What did Hop do? He <b>hid</b>.', { hint: 'What did Hop do?' }),
-    W('Who\'s right?', '<b>Shmuli and Eli cheered loudly.</b>', ['Avi', 'The action verb is loudly.'], ['Chaim', 'The action verb is cheered.'], 1, 'What did they do? They <b>cheered</b>. <b>loudly</b> tells how.', { hint: 'What did they do?', pay: 'Chaim found the action!' })
+    W('Who\'s right?', '<b>Shmuli and Eli cheered loudly.</b>', ['Avi', 'The action verb is loudly.'], ['Dovid', 'The action verb is cheered.'], 1, 'What did they do? They <b>cheered</b>. <b>loudly</b> tells how.', { hint: 'What did they do?', pay: 'Dovid found the action!' })
   ],
   levels: ['Level 1: find the action', 'Level 2: tap two actions', 'Level 3: add an action verb'],
   L1: [

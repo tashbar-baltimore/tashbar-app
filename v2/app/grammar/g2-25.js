@@ -44,7 +44,7 @@ GRU({
     F('Tap every word that is spelled right.', ['I\'m', 'Im', 'he\'s', 'hes', 'we\'re', 'wer\'e'], ['I\'m', 'he\'s', 'we\'re'], 'The mark goes where the letter went out: <b>I\'m, he\'s, we\'re</b>.', { hint: 'Which letter went out?' }),
     P('Which short word means the same?', S('He is in the bakery.'), ['I\'m', 'he\'s', 'we\'re'], 1, 'He is: <b>he\'s</b>.', { hint: 'Find he in the word.' }),
     B('We\'re in the bakery.', SHORT, 'We are: <b>we\'re</b>.', ['were'], { show: S('We are in the bakery.'), hint: 'Which one has the mark?' }),
-    W('Who\'s right?', 'Say it short: I am sad.', ['Avi', 'Im sad.'], ['Chaim', 'I\'m sad.'], 1, 'I am: <b>I\'m</b>, with the mark.', { c: ['Dovid', 'I\'am sad.'], hint: 'Which letter goes out?', pay: 'Chaim got it!' })
+    W('Who\'s right?', 'Say it short: I am sad.', ['Chaim', 'Im sad.'], ['Avi', 'I\'m sad.'], 1, 'I am: <b>I\'m</b>, with the mark.', { c: ['Dovid', 'I\'am sad.'], hint: 'Which letter goes out?', pay: 'Avi got it!' })
   ],
   levels: ['Level 1: which words?', 'Level 2: pick the right one', 'Level 3: build and spell it'],
   L1: [

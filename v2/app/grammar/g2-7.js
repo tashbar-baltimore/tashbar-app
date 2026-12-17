@@ -32,7 +32,7 @@ GRU({
   ],
   we: [
     So('Sort: person, place or thing?', PPT, [['father', 0], ['park', 1], ['coin', 2], ['store', 1], ['boy', 0], ['box', 2]], 'People: <b>father, boy</b>. Places: <b>park, store</b>. Things: <b>coin, box</b>.', { hint: 'Who? Where? What?' }),
-    W('Is it a noun? Who\'s right?', '<b>jumped</b>', ['Dovid', 'Yes, it is a noun.'], ['Avi', 'No, it is an action.'], 1, '<b>The jumped</b> makes no sense. It is an action, not a noun.', { hint: 'Try the in front of it.', pay: 'Avi tried the test!' }),
+    W('Is it a noun? Who\'s right?', '<b>jumped</b>', ['Dovid', 'Yes, it is a noun.'], ['Naftali', 'No, it is an action.'], 1, '<b>The jumped</b> makes no sense. It is an action, not a noun.', { hint: 'Try the in front of it.', pay: 'Naftali tried the test!' }),
     T('The boys sold plums at the stand.', ['boys', 'plums', 'stand'], 'Tap the three nouns.', 'Nouns: <b>boys, plums, stand</b>. You can say the boys, the plums, the stand.', { hint: 'Try the in front of each word.' }),
     So('Sort: noun or not a noun?', NN, [['bun', 0], ['sold', 1], ['street', 0], ['happy', 1]], 'Nouns: <b>bun, street</b>. <b>the sold</b> and <b>the happy</b> make no sense alone.', { hint: 'Try the in front.' })
   ],

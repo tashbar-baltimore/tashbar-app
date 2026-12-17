@@ -31,7 +31,7 @@ GRU({
   ],
   we: [
     So('Does it tell or ask? Sort.', TA, [['Eli is cold', 0], ['Where is Abba', 1], ['The soup is hot', 0], ['Can I help', 1]], 'Tells: <b>Eli is cold. The soup is hot.</b> Asks: <b>Where is Abba? Can I help?</b>', { hint: 'Does it want an answer?' }),
-    W('Which end mark? Who\'s right?', 'Where is the box ___', ['Dovid', 'a period'], ['Avi', 'a question mark'], 1, '<b>Where</b> asks a question. <b>Where is the box?</b>', { hint: 'Where starts a question.', pay: 'Avi heard the question!' }),
+    W('Which end mark? Who\'s right?', 'Where is the box ___', ['Avi', 'a period'], ['Dovid', 'a question mark'], 1, '<b>Where</b> asks a question. <b>Where is the box?</b>', { hint: 'Where starts a question.', pay: 'Dovid heard the question!' }),
     B('Is the soup hot?', 'Turn it into a question.', 'Move <b>is</b> to the front: <b>Is the soup hot?</b>', ['.'], { show: '<p class="spsent">Statement: The soup is hot.</p>', hint: 'Move is to the front.' }),
     T('Abba is here. Where is Eli? He is in the sukkah. Why is he wet?', ['Where', 'Why'], 'Tap the words that start questions.', '<b>Where</b> and <b>Why</b> start questions.', { hint: 'Look for who, what, where, why.' })
   ],
