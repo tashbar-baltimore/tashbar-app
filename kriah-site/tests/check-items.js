@@ -113,4 +113,7 @@ C.WORDS.concat(C.PHRASES, C.MORE, C.PESUKIM).forEach(x=>{ const want = T.sound(x
 // every Kometz Katan word the reader knows (T.KAT) is one the course knows too, so the system counts it for the Kometz Katan lesson (REVIEW)
 [...T.KAT].forEach(w=>{ if(!C.skillsOf(w,'real').has('RU:katan')) fail('course.js','KATAN',{show:w,say:''},'a Kometz Katan word course.js KATAN does not know'); });
 Object.keys(I).forEach(id=>{ if(!SEQ.some(s=>s.id===id)) fail(id,'','','a list for a lesson the course does not have'); });
+// a rule's example word is shown big on its teach card: only what was taught by the lesson that teaches the rule (REVIEW, ROOMS-WORLD: closed's מָשָׁל came 20 letters early)
+Object.entries(C.RULES).forEach(([t,R])=>{ const i=C.SEQ.findIndex(L=>(L.n||[]).includes(t)); if(i<0||!R.ex) return; const K=C.knownBefore(i+1), miss=[...C.need(R.ex)].filter(x=>!K.has(x));
+  if(miss.length) fail('course.js','RULES.'+t,{show:R.ex,say:''},'its example uses what is not taught by lesson '+i+': '+miss.join(' ')); });
 if(bad){ console.log(bad+' problems'); process.exit(1); } console.log('ok   chumash lists (ahead of the land): '+Object.keys(CH).length+' lessons'); console.log('ok   every item list: '+SEQ.length+' lessons, whole, taught-only, printed-page, sounded, clean; bank: '+Object.keys(BANK).length+' skills, '+Object.values(BANK).flat().length+' items');
