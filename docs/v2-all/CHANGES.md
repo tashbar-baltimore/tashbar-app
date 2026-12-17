@@ -190,6 +190,7 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-17 15:25 UTC (REV3, WS-G2-D-FIX2): Level 2 spelling Units 26-30 now meet every rule (ws27-29 passed re-review, 0 wrong answers); all of Level 2 spelling (Units 1-30) meets the rules.
 - Waits: 1L/FIX4 to rotate who is right in the Who's right? of ws16-30 (Avi right in all 15, MISTAKES 85) and name the sound in ws27's o/e tap.
 - 2026-12-17 16:05 UTC (REV3, MATH-L4-A): Level 4 math ang5, shp5, efr5, mix5, afr5 meet every rule (review Pass, 0 wrong answers); all 347 built lessons meet every rule.
+- 2026-12-17 18:30 UTC (REV3, GRAM-G2-F): Grammar Level 2 Lessons 31-33 (joining sentences with and/but, quotation marks, book titles) meet every rule (review Pass, 0 wrong answers); all of Level 2 grammar is done and all 350 built lessons meet every rule.
 - Waits: nothing for these five; three small notes for 2L's next edit (efr5 equal-share ask, shp5 scalene in angle items, ang5 unused code).
 
 - 2026-12-17, 3G2 The Case Files: the story is shown in three paintings at the start, and Reb Tzvi's town cheers at every win (CASE-GKIT passed, REV4).
