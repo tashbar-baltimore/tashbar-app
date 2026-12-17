@@ -107,5 +107,7 @@ const CH = require('../public/course-items.js').CHUMASH || {};
 // the course's own words and siddur lines (course.js WORDS, PHRASES, MORE: warm-ups and repairs read them) sound as the reader works out
 C.WORDS.concat(C.PHRASES, C.MORE).forEach(x=>{ const want = T.sound(x.show, {katan:T.KAT.has(x.show)}); if(!T.same(want, x.say)) fail('course.js','words',x,'sounds like "'+want+'"');
   if(T.NAME_DIVINE.test(T.skel(x.show).replace(/ /g,''))) fail('course.js','words',x,'a holy name'); });
+// every Kometz Katan word the reader knows (T.KAT) is one the course knows too, so the system counts it for the Kometz Katan lesson (REVIEW)
+[...T.KAT].forEach(w=>{ if(!C.skillsOf(w,'real').has('RU:katan')) fail('course.js','KATAN',{show:w,say:''},'a Kometz Katan word course.js KATAN does not know'); });
 Object.keys(I).forEach(id=>{ if(!SEQ.some(s=>s.id===id)) fail(id,'','','a list for a lesson the course does not have'); });
 if(bad){ console.log(bad+' problems'); process.exit(1); } console.log('ok   chumash lists (ahead of the land): '+Object.keys(CH).length+' lessons'); console.log('ok   every item list: '+SEQ.length+' lessons, whole, taught-only, printed-page, sounded, clean; bank: '+Object.keys(BANK).length+' skills, '+Object.values(BANK).flat().length+' items');
