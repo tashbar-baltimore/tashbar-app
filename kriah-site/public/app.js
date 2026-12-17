@@ -244,6 +244,12 @@ function fixIt(it, code, done){
 function next(){ if(RUN && RUN.n%8===0 && RUN.i<RUN.q.length){ const b=Stage.breakTime(RUN.n/8, ()=>{ if(RUN) show(); }); RUN.stop=b.stop; return; } show(); }
 /* Catch the letter: solo, because it trains telling two look-alikes apart by their shape; nobody needs to hear him.
    It takes the pair he mixes up most (letters or nekudos, from his practice), else a pair of letters he has met. It is not counted as reading. */
+/* THE ONE SYSTEM feeds the Warm-up Garden (PROOF G1-G4): only letters, nekudos and words the course taught before today
+   (a new boy: his first lesson's). null = no course loaded: the old ways. */
+function gardenKnown(){ const C=window.KriahCourse; return C&&C.knownAfter ? C.knownAfter(Math.max(0,C.at(K.S)-1)) : null; }
+const bareOf = x => String(x).normalize('NFD').replace(/[\u05BC\u05C1\u05C2]/g,'');
+function gardenShows(G, x){ if(!G) return true; x=String(x);   // a lone letter shape (a Catch orb), or a beat or word read with only what was taught
+  return /[\u05B0-\u05BB]/.test(x) ? window.KriahCourse.can(x, G) : [...G].some(k=>k===x || bareOf(k)===bareOf(x)); }
 function catchPair(round){
   const cnt={}; Object.values(K.S.items||{}).forEach(s=>(s.h||[]).forEach(x=>{ if(x.code&&/^N?TWIN:/.test(x.code)) cnt[x.code]=(cnt[x.code]||0)+1; }));
   Object.entries((K.S.sys||{}).mix||{}).forEach(([c,n])=>{ cnt[c]=(cnt[c]||0)+n; });   // and the mix-ups the grown-up tapped in his lessons (THE ONE SYSTEM)
@@ -254,12 +260,12 @@ function catchPair(round){
   if(top && top.startsWith('NTWIN:')){ const [a,b]=top.slice(6).split('|'), tw=ntwinsOf(a).find(x=>x.o===b);   // a nekudah pair: shown under a plain Mem (מָ, מַ)
     return {pair:[a,b].map(k=>k==='shuruk'?'מוּ':'מ'+N[k].m), cue:tw?tw.cue:''}; }
   let pr=top?top.slice(5).split('|'):null;
-  if(!pr){ const met=K.BANK.filter(i=>i.step==='let'&&K.S.items[i.id]&&K.S.items[i.id].h.length).map(i=>i.show);
+  if(!pr){ const G=gardenKnown(), met=K.BANK.filter(i=>i.step==='let'&&(G ? gardenShows(G, i.parts[0]||i.show) : K.S.items[i.id]&&K.S.items[i.id].h.length)).map(i=>i.show);
     for(const c of met){ const o=twinsOf(c).find(x=>met.includes(x.o)); if(o){ pr=[c,o.o]; break; } } }
   pr=pr||['ב','כ']; const tw=twinsOf(pr[0]).find(x=>x.o===pr[1]);
   return {pair:pr, cue:tw?tw.cue:''}; }
 function catchPage(){
-  const round=(K.S.catches||[]).length, P=catchPair(round), pair=round%2?[P.pair[1],P.pair[0]]:P.pair;
+  const round=(K.S.catches||[]).length, P=catchPair(round), G=gardenKnown(), turn=G ? (round%2 && gardenShows(G,P.pair[1])) || !gardenShows(G,P.pair[0]) : round%2, pair=turn?[P.pair[1],P.pair[0]]:P.pair;   // he catches only a letter he was taught; its untaught look-alike is only the one not to catch
   const g=Stage.catchGame(app, pair, P.cue, r=>{
     const day=today(), best=Math.max(0,...(K.S.catches||[]).filter(c=>c.pair===pair.join('|')).map(c=>c.hit)), nb=r.hit>best;
     K.S.catches=(K.S.catches||[]).concat([{day,pair:pair.join('|'),hit:r.hit,miss:r.miss,lost:r.lost}]).slice(-40); save();
@@ -281,6 +287,12 @@ const piecesOf = w => { const raw=w.match(/[א-ת][֑-ׇ]*/g)||[], out=[], hasNe
     if(join) out[out.length-1]=prev+p; else out.push(p); });
   return out; };
 function buildWords(){
+  const C=window.KriahCourse, I=window.KriahItems, G=gardenKnown();
+  if(C&&I&&I.ITEMS&&G){ const seen=new Set(), xs=[];   // ITEMS' checked lists (printed-page form), the lessons before today, newest first
+    for(let i=Math.max(0,C.at(K.S)-1); i>=0; i--){ const L=I.ITEMS[C.SEQ[i].id]; if(!L) continue;
+      ['youdo','wedo','check','check2','ido'].forEach(k=>(L[k]||[]).forEach(it=>{ const w=String(it.show||'').normalize('NFC'), n=piecesOf(w).length;
+        if(it.kind==='pick'||/\s/.test(w)||seen.has(w)||n<2||n>5||!C.can(w,G)) return; seen.add(w); xs.push({show:w, say:it.say}); })); }
+    const r=((K.S.builds||[]).length*8)%Math.max(1,xs.length); return xs.slice(r).concat(xs.slice(0,r)).slice(0,8); }
   const known=new Set(K.BANK.filter(i=>BUILD_STEPS.includes(i.step)&&['RIGHT','FAST','KEPT'].includes(K.status(i.id))).map(i=>i.step));
   if(!known.size && K.S.checkupDone) known.add('two');
   const xs=K.BANK.filter(i=>known.has(i.step)&&piecesOf(i.show).length>=2&&piecesOf(i.show).length<=5);
@@ -288,9 +300,9 @@ function buildWords(){
   return xs.slice(0,8); }
 function buildPage(){
   const ws=buildWords();
-  if(ws.length<4){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>Build the word opens once ${name()} reads his first words with two letters. Do today's practice first.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
+  if(ws.length<4){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>Build the word opens once ${name()} reads words with two letters in his lessons.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
   let n=0, miss=0, clean=0; Stage.on(); Stage.setCount(0);
-  const one=()=>{ const w=ws[n], ps=piecesOf(w.show), tw=twinsOf(ps[0][0])[0];
+  const one=()=>{ const w=ws[n], ps=piecesOf(w.show), G=gardenKnown(), tw=twinsOf(ps[0][0]).find(t=>gardenShows(G,t.o.charAt(0)));
     // one look-alike piece is mixed in, so he has to look closely
     const dm=ps[0].slice(1), decoy=tw&&!/[ךםןףץ]/.test(tw.o)?tw.o.charAt(0)+(/[אהחער]/.test(tw.o)?dm.replace(/\u05BC/g,''):dm):null, /* never a shape that does not exist: a Ches with a dot, a final letter first */  tiles=ps.map((p,i)=>({p,i})).concat(decoy&&!ps.includes(decoy)?[{p:decoy,i:-1}]:[]);
     for(let i=tiles.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [tiles[i],tiles[j]]=[tiles[j],tiles[i]]; }
@@ -349,7 +361,7 @@ function mixedPage(){
 /* Which picture? Solo peg review: a letter he has met shows big; he taps its memory picture from three (look-alikes first).
    It strengthens the letter-picture-sound link; a computer can check it without listening, so it never counts as reading. */
 function pegRound(){   // letters and nekudos he has met; a nekudah is asked among nekudos, a letter among letters
-  const met=K.BANK.filter(i=>['let','nek'].includes(i.step)&&K.S.items[i.id]&&K.S.items[i.id].h.length&&pegFor(i));
+  const G=gardenKnown(), met=K.BANK.filter(i=>['let','nek'].includes(i.step)&&(G ? (i.step==='nek' ? G.has(i.neks[0]) : gardenShows(G, i.parts[0]||i.show)) : K.S.items[i.id]&&K.S.items[i.id].h.length)&&pegFor(i));
   const seen=new Set(), uniq=met.filter(i=>{ const k=pegFor(i).name; if(seen.has(k)) return false; seen.add(k); return true; });
   const mix=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
   const L=uniq.filter(i=>i.step==='let'), Nk=uniq.filter(i=>i.step==='nek'), ok=xs=>xs.length>=3?xs:[];
@@ -360,7 +372,7 @@ function pegRound(){   // letters and nekudos he has met; a nekudah is asked amo
   return {pool:ok(L).concat(ok(Nk)), L, Nk, qs}; }
 function pegsPage(){
   const R=pegRound(); Stage.off();
-  if(R.pool.length<3){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>Which picture? opens once ${name()} has met 3 letters. Do today's practice first.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
+  if(R.pool.length<3){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>Which picture? opens once ${name()} has learned 3 letters in his lessons.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
   let n=0, clean=0; Stage.on(); Stage.setCount(0);
   const one=()=>{ const it=R.qs[n], P=pegFor(it), nek=it.step==='nek', tw=(nek?ntwinsOf(it.neks[0]):twinsOf(it.parts[0]||it.show)).map(t=>t.o);
     const others=(nek?R.Nk:R.L).filter(x=>pegFor(x).name!==P.name), near=others.filter(x=>tw.includes(nek?x.neks[0]:(x.parts[0]||x.show)));

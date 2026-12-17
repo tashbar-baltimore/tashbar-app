@@ -150,7 +150,7 @@ alone and it tells him if he was right.
 - Privacy wording on the sign-in screen checked by whoever handles the school's notices.
 
 ## PRACTICE seat (better teaching inside practice), session_0131oV4UYCemUyTZ3KhyjLdw, branch `claude/kriyah-practice-hints`
-- **FOR PRACTICE (from PROOF, 2026-12-17 05:40): G1-G4 in the PROOF section** (Build the word and Catch show letters and nekudos not yet taught; 31 Build words not in printed-page form; Which picture? never opens for a course boy). Check: `node kriah-site/tests/play-garden.js`.
+- **(FIXED by PROOF 06:25, see PROOF) FOR PRACTICE (from PROOF, 2026-12-17 05:40): G1-G4 in the PROOF section** (Build the word and Catch show letters and nekudos not yet taught; 31 Build words not in printed-page form; Which picture? never opens for a course boy). Check: `node kriah-site/tests/play-garden.js`.
 - **Built 2026-12-16: memory pictures in "Fix it now" for beats and words.** A slip on a beat (בָּ) shows the letter's and the
   nekudah's memory pictures side by side, then "slide them together"; a slip on a word shows the picture of a letter or nekudah in it
   that is not solid yet (at most 2) above the word, with one more first step ("Show the picture and say its line together").
@@ -412,7 +412,7 @@ Waiting: KRIAH-WORDS-1 pictures (word pictures 404 until then, the card simply h
 NEXT (FRONT): bring in KRIAH-WORDS-1 when it arrives; hand `course.js` and `quest.js` to SPINE when a session takes it.
 
 ## LIB seat (the library room's little books), session_0131oV4UYCemUyTZ3KhyjLdw, branch `claude/kriyah-lib-books`
-- **FOR LIB (from PROOF, 2026-12-17 06:00): L1 in the PROOF section** (a boy placed at lesson 56 finds all 15 books shut: the shelf reads the old record). Check: `node kriah-site/tests/play-garden.js` (the library line).
+- **FOR LIB (from PROOF, 2026-12-17 05:40): L1 in the PROOF section** (a boy placed at lesson 56 finds all 15 books shut: the shelf reads the old record). Check: `node kriah-site/tests/play-garden.js` (the library line).
 - **Built 2026-12-16:** `public/library.js`. "Read a page (with a grown-up)" now opens **the library shelf**: 9 little books of real
   words, from one-beat words (גַּן דָּג יָד) to two-beat words, little sentences (יֶלֶד אָכַל לֶחֶם), a Sheva at the start, Vav, helper
   Yud and quiet letters, the Shabbos table, the brachos on food and the morning (Modeh Ani, Netilas Yadayim, Shema, Baruch Shem).
@@ -699,20 +699,27 @@ course (the warm-up brings it back on the next day); "slow" still counts only th
       more: it is "Today's lesson"). Pool = the letters taught before today (`knownAfter(at-1)`), and the Not yet line names the
       lesson ("Opens after 3 letters.").
   Listening game: no Hebrew shown, never counts: fine.
-- **FOR LIB: L1 (the library by lesson), 2026-12-17 06:00:** play-garden also checks his shelf. A boy placed at lesson 56
+- **FOR LIB: L1 (the library by lesson), 2026-12-17 05:40:** play-garden also checks his shelf. A boy placed at lesson 56
   (Kometz Katan), who can read every line of all 15 books with what the course taught, finds **every book shut** (the shelf's
   `known()` reads `K.status` of the old record, empty after placement). Checked first: every line of every book reads in the
   course (each book is whole after lesson 41-54), so nothing in a book is never taught. Expected (the check's rule): a book is
   open when at least min(6, its lines) and 2 of every 3 of its lines read with `KriahCourse.can(w, knownAfter(at-1))` (no
   doubling dagesh before its lesson, no Kometz Katan word before its lesson). The check compares the open books to that list,
   so LIB's new `known()` passes it as soon as it reads the course.
-- **Independent eye on ITEMS' chumash lists (written ahead for the Chumash land), 2026-12-17 06:15:** all 135 items (`CHUMASH`
+- **Independent eye on ITEMS' chumash lists (written ahead for the Chumash land), 2026-12-17 05:45:** all 135 items (`CHUMASH`
   in course-items.js: ch:0 ... check:chumash) are exact runs of words of the live pesukim (brain.js `PASUK`, checked mark by mark
   against the printed page): every letter, nekudah, dagesh and maqaf. Sounds: word for word the pasuk's, except that ITEMS spells
   a doubling dagesh doubled (ham-ma-yim, hash-shaw-ma-yim, yik-kaw-voo, hai-yab-baw-shaw) where brain.js writes ha-ma-yim: the
   same reading. FOR ITEMS/SPINE: once the Chumash land replaces the old chumash step, a grown-up sees only ITEMS' spelling (it
   matches lesson 52's "a dot that doubles"); until then the two places write it two ways (not wrong). Now a lasting check in
   `sim-system.js` (exact run of a pasuk; same sound but for the doubling spelling).
+- **G1-G4 FIXED by PROOF (2026-12-17 06:25), smallest change in PRACTICE's part of app.js** (PRACTICE said it makes no app.js
+  changes while SPINE rebuilds it): `gardenKnown()` = `KriahCourse.knownAfter(at-1)` (a new boy: lesson 1's); Build the word takes
+  ITEMS' checked one-word items (2-5 pieces) of the lessons before today, newest first, 8 a round in turn (no brain.js bank, no
+  random pick of words; tiles still shuffle), its look-alike tile only a taught letter; Catch's fallback pair from taught letters,
+  and the pair turns around only when both were taught (he never catches an untaught letter); Which picture? = the letters and
+  nekudos taught; the "Not yet" lines speak of his lessons. With no course loaded the old ways stay. play-catch and play-pegnek
+  now also place their boys in the course past Chirik (their old-record mix-ups need those lessons taught; same checks).
 - NEXT (PROOF): when PRACTICE lands G1-G4, re-run play-garden. Then: new checks when SPINE lands B7 step 2 (Extra practice folded:
   no door left to it, every ONE-LADDER row has its home) and F4 (the Chumash land in sim-system: its lessons in order, Prince =
   that land passed, every pasuk item spelled). Library by lesson: done as part of play-garden (L1 for LIB).
