@@ -189,3 +189,6 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Waits: each game seat switches its game to it (`docs/v2-all/program/GSHARED.md`); Sky Bridges and Case Files have begun.
 - 2026-12-17 15:25 UTC (REV3, WS-G2-D-FIX2): Level 2 spelling Units 26-30 now meet every rule (ws27-29 passed re-review, 0 wrong answers); all of Level 2 spelling (Units 1-30) meets the rules.
 - Waits: 1L/FIX4 to rotate who is right in the Who's right? of ws16-30 (Avi right in all 15, MISTAKES 85) and name the sound in ws27's o/e tap.
+
+- 2026-12-17, 3G2 The Case Files: the story is shown in three paintings at the start, and Reb Tzvi's town cheers at every win (CASE-GKIT passed, REV4).
+- Next: the big clue (the last 3 notes in a darkening street), waits for review as CASE-SUSP; story pictures wait on GAME-E4-3.
