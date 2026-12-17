@@ -6,7 +6,7 @@
    /pics/world-lawn.webp /pics/world-r-avenue.webp /pics/world-r-plaza-1.webp /pics/world-r-plaza-2.webp
    /pics/world-r-cypress.webp /pics/world-r-topiary-cone.webp
    /pics/world-r-flowerbed-1.webp /pics/world-r-flowerbed-2.webp /pics/world-r-flowerbed-3.webp /pics/world-r-hedge-1.webp /pics/world-r-hedge-2.webp /pics/world-r-hedge-3.webp /pics/world-r-balustrade-1.webp /pics/world-r-balustrade-2.webp
-   /pics/world-r-ari-walk-1.webp /pics/world-r-ari-walk-2.webp /pics/world-r-ari-stand.webp /pics/world-r-adult-walk-1.webp /pics/world-r-adult-walk-2.webp /pics/world-r-adult-stand.webp /pics/world-r-ari-door.webp /pics/dash-run-ari-1.webp /pics/dash-run-ari-2.webp
+   /pics/world-r-ari-walk-1.webp /pics/world-r-ari-walk-2.webp /pics/world-r-ari-stand.webp /pics/world-r-adult-walk-1.webp /pics/world-r-adult-walk-2.webp /pics/world-r-adult-stand.webp /pics/world-r-parents-walk-1.webp /pics/world-r-parents-walk-2.webp /pics/world-r-parents-walk-3.webp /pics/world-r-parents-walk-4.webp /pics/world-r-parents-stand-1.webp /pics/world-r-parents-stand-2.webp /pics/world-r-ari-door.webp /pics/dash-run-ari-1.webp /pics/dash-run-ari-2.webp
    /pics/world-r2-hq-1.webp /pics/world-r2-hq-2.webp /pics/world-r2-clubhouse-1.webp /pics/world-r2-clubhouse-2.webp
 /* THE ROYAL ROAD (HoS 2026-12-10: "take the Midbar Dash type 3D feel ... as if someone's running through the different parts of the program. Run through
    this door to do this, run through that door to do that"). A painted boy (Ari, the Midbar Zoomers sheets) runs up a marble avenue to the Academy's
@@ -337,7 +337,10 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const BOY_H=1.9;
  /* staff and parents: a grown-up walks instead of Ari (picture order 11: world-r-adult-walk 8 frames 256x496, world-r-adult-stand 4 frames 256x498; [w, frame h, figure h, height]) */
  const AWALK=sheet(slices('world-r-adult-walk',2),8,true), ASTAND=sheet(['world-r-adult-stand'],4,true), AW_H=[256,496,482,2.45], AS_H=[256,498,486,2.45];
- const WK=()=>B.role?[AWALK,AW_H]:[WALK,ARI_H], ST=()=>B.role?[ASTAND,AS_H]:[STAND,ARI_H];
+ /* parents: husband and wife side by side (picture order 12: world-r-parents-walk 8 frames, world-r-parents-stand 4 frames, each 384x512, feet at 492; the 20 px under the feet are cut off) */
+ const psheet=(names,n)=>{ const o=sheet(names,n,true); o.t.repeat.y=472/512; o.t.offset.y=20/512; return o; };
+ const PWALK=psheet(slices('world-r-parents-walk',4),8), PSTAND=psheet(slices('world-r-parents-stand',2),4), PW_H=[384,472,452,2.45];
+ const WK=()=>B.role==='parent'?[PWALK,PW_H]:B.role?[AWALK,AW_H]:[WALK,ARI_H], ST=()=>B.role==='parent'?[PSTAND,PW_H]:B.role?[ASTAND,AS_H]:[STAND,ARI_H];
  const boyMat=new THREE.MeshBasicMaterial({map:RUN.t,transparent:true,alphaTest:.45,depthWrite:true,fog:false});
  const boy=new THREE.Mesh(new THREE.PlaneGeometry(1,1),boyMat); boy.geometry.translate(0,.5,0); scene.add(boy);
  const blob=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.8),new THREE.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false})); blob.rotation.x=-Math.PI/2; blob.position.y=.03; scene.add(blob);

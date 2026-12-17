@@ -1125,7 +1125,7 @@ const kidApi = (fn, ...a) => DEMO ? Promise.resolve().then(() => DEMO_KID[fn](..
 /* the Canteen Crew is on the boys' side (HoS 2026-12-16: "I don't want those kids ... having to go into the headquarters"): a crew boy gets
    his own door, "Canteen Crew", next to The Canteen, one tap to the order slips */
 function kidCrewCheck(r) { call('cnKidInfo', r.token).then(i => { r.crew = !!(i && i.crew && i.crew.isCrew); }).catch(() => {}); }
-const CREW_ROOM = ['Canteen Crew', '/pics/ycw-ic-work.webp', null, null, 'crewKid'];
+const CREW_ROOM = ['Canteen Crew', '/pics/ycb-ic-crew.webp', null, null, 'crewKid'];
 TOOLS.crewKid = () => TOOLS.canteenKid('crew');
 TOOLS.canteenKid = async (open) => {
  const t = toolCard(open === 'crew' ? 'Canteen Crew' : 'The Canteen', open === 'crew' ? 'Make the orders and hand them over.' : 'Pick your food. Get it at canteen time.', {pic:'/pics/cn-room-counter-1.webp',   /* picture order 11: the canteen from the line */
