@@ -54,7 +54,7 @@ function greet(S, day, name){ const C = CO(), Y = SY(), h = H(S), past = h.days.
   const r = (S.sys && S.sys.r) || {};
   const tricky = Object.keys(r).filter(id => /^[LN]:/.test(id) && r[id].some(x => x[0]===last && !x[1] && x[3]!=='p') && Y.state(S, id)!=='solid')
     .sort((a,b) => C.teachOf(b)-C.teachOf(a))[0];
-  if(tricky) return `${C.skillName(tricky)} was tricky. Not today!`;
+  if(tricky) return `${C.skillName(tricky)} was tricky. Today you'll get it!`;
   const g = growth(S, day); if(g.up) return `Last week: ${g.before} ${g.what}. Today: ${g.now}!`;
   return `Welcome back${nm}!`; }
 
@@ -63,7 +63,7 @@ function greet(S, day, name){ const C = CO(), Y = SY(), h = H(S), past = h.days.
 function praise(S, day, L, res){ const C = CO(), Y = SY(), now = (S.sys && S.sys.now && S.sys.now.right) || {};
   const s0 = L && C.SEQ.find(x => String(x.id)===String(L.id)), nw = ((s0 && s0.teaches) || []).filter(id => now[id] && /^[LNR]/.test(id)).map(id => C.skillName(id));
   const jw = (S.sys && S.sys.jewels || []).filter(j => j.day===day).map(j => C.skillName(j.id));
-  if(jw.length) return `Tell him: "${jw[0]} is solid now. You read it right 3 times, on 2 days!"`;
+  if(jw.length) return `Tell him: "You know ${jw[0]} for good now! Right 3 times, on 2 days!"`;
   if(nw.length) return `Tell him: "You read ${nw[0]} on your own today!"`;
   if(res && res.total && res.score===res.total) return `Tell him: "All ${res.total} right the first time!"`;
   const g = growth(S, day); if(g.up) return `Tell him: "A week ago you read ${g.before} ${g.what}. Now ${g.now}!"`;
@@ -71,9 +71,9 @@ function praise(S, day, L, res){ const C = CO(), Y = SY(), now = (S.sys && S.sys
   return 'Tell him one thing he did well today.'; }
 
 /* 10. Reading that matters: a day he read a real siddur line or pasuk, the grown-up gets one line to share at home */
-function home(L){ if(!L || L.kind!=='phrase') return null;
+function home(L){ if(!L) return null;   // a siddur or chumash lesson, or the land check made of real lines (REVIEW H2)
   const it = [].concat(L.check||[], L.youdo||[], L.ido||[]).find(x => x && x.kind==='line'); if(!it) return null;
-  return {show: it.show, line: `Today he read a real ${/^ch:/.test(String(L.id)) ? 'pasuk from the chumash' : 'line from the siddur'}. Ask him to read it to the family tonight.`}; }
+  return {show: it.show, line: `Today he read a real ${/^ch:|chumash/.test(String(L.id)) ? 'pasuk from the chumash' : 'line from the siddur'}. Ask him to read it to the family tonight.`}; }
 
 /* 8. Calm: "slow and big" (bigger letters, fewer items, no rush), one tap for the grown-up */
 const calm = S => !!H(S).calm;
@@ -101,6 +101,22 @@ function pass(S, day, landDone){ const C = CO(), Y = SY(), h = H(S); h.passed = 
   if(!w) return null; h.found.push({show: w.show, day}); if(h.found.length > 200) h.found.shift();
   return {show: w.show, say: w.say, mean: w.mean}; }
 
-const API = {pass, breathe, rankLine, visit, month, growth, reads, wins, greet, praise, home, calm, setCalm, apply};
+/* 5. His own shield: he chooses it (choosing makes it his). art/pics/kk-shields.webp: 12 shields, 6 across, 2 down.
+   The moon (row 2, 5th) is left out until its creator says yes: a crescent with stars can read as another religion's sign (art rule g). */
+const SHIELDS = [['lion',0,0],['eagle',1,0],['deer',2,0],['horse',3,0],['star',4,0],['crown',5,0],['tree',0,1],['mountain',1,1],['ship',2,1],['sun',3,1],['key',5,1]];
+const shield = S => { const k = H(S).shield; return SHIELDS.find(x => x[0]===k) || null; };
+function setShield(S, name){ if(SHIELDS.some(x => x[0]===name)) H(S).shield = name; }
+const shieldArt = (x, cls, h) => { h = h || 96; const k = h/240, w = Math.round(h*.7), cx = 100 + (x ? x[1] : 0)*179.5, cy = x && x[2] ? 432 : 174;   // each shield: about 168 x 240 in the 1100 x 619 sheet
+  return `<i class="kkshield ${cls||''}" role="img" aria-label="${x ? 'the '+x[0]+' shield' : 'a shield'}" style="width:${w}px;height:${h}px;background-size:${(1100*k).toFixed(1)}px ${(619*k).toFixed(1)}px;background-position:${(w/2-cx*k).toFixed(1)}px ${(h/2-cy*k).toFixed(1)}px"></i>`; };
+/* the chooser: all the shields, one tap picks (o.art(name) gives the picture's address) */
+function chooser(S, o){ const d = document.createElement('div'); d.className = 'stageover kkshields'; const now = shield(S);
+  d.innerHTML = `<div class="tracecard"><h3>Choose your shield</h3><div class="shieldgrid">${SHIELDS.map(x => `<button class="shieldbtn ${now && now[0]===x[0] ? 'on' : ''}" data-sh="${x[0]}">${shieldArt(x, '', 84)}</button>`).join('')}</div>
+    <div class="row" style="justify-content:center"><button id="shx">Close</button></div></div>`;
+  document.body.appendChild(d); d.querySelectorAll('.kkshield').forEach(e => e.style.backgroundImage = `url('${o.art}')`);
+  d.querySelector('#shx').onclick = () => d.remove();
+  d.querySelectorAll('[data-sh]').forEach(b => b.onclick = () => { setShield(S, b.dataset.sh); d.remove(); if(o.picked) o.picked(b.dataset.sh); });
+  return d; }
+
+const API = {SHIELDS, shield, setShield, shieldArt, chooser, pass, breathe, rankLine, visit, month, growth, reads, wins, greet, praise, home, calm, setCalm, apply};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahHeart = API;
 })(typeof self !== 'undefined' ? self : this);
