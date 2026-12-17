@@ -11,7 +11,7 @@
    /pics/ycb-cloud-1.webp /pics/ycb-cloud-2.webp /pics/ycb-cloud-3.webp /pics/ycb-cloud-4.webp /pics/game-cloudsea-1.webp /pics/game-cloudsea-2.webp
    /pics/game-falls-2.webp /pics/game-tex-brick.webp
    /models/game-peak-snow-2.glb /models/game-lantern-2.glb
-   /models/game-house-2.glb /models/game-crystal.glb /models/game-eagle.glb */
+   /models/game-house-2.glb /models/game-shul-2.glb /models/game-crystal.glb /models/game-eagle.glb */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
 
@@ -107,7 +107,7 @@ export async function createSky(canvas) {
   /* ---------- the shared models ---------- */
   const gl = new GLTFLoader(), MODELS = {};
   const load = u => new Promise(res => gl.load('/models/' + u + '.glb', g => res(g.scene), undefined, () => res(null)));
-  await Promise.all(['game-peak-snow-2', 'game-lantern-2', 'game-house-2', 'game-crystal', 'game-eagle'].map(async n => { MODELS[n] = await load(n); }));
+  await Promise.all(['game-peak-snow-2', 'game-lantern-2', 'game-house-2', 'game-shul-2', 'game-crystal', 'game-eagle'].map(async n => { MODELS[n] = await load(n); }));
   /* a model at height h (its own proportions kept) */
   function model(n, h, shadow) { const src = MODELS[n]; if (!src) return new THREE.Group(); const o = src.clone(true);
     const b = new THREE.Box3().setFromObject(o), sz = b.getSize(new THREE.Vector3()); o.scale.setScalar(h / Math.max(0.01, sz.y));
@@ -147,15 +147,8 @@ export async function createSky(canvas) {
   function landmark(isl, kind, r) {
     const sh = -(isl.userData.len || 9) * 0.2, add = (o, x, z, ry) => { o.position.set(x + sh, 0, z); o.rotation.y = ry || 0; isl.add(o); grow(o); return o; };
     if (kind === 'house') { add(model('game-house-2', 2.9), 0.6, -1.0, 0.35); add(pine(3.6), -1.9, -1.3); }
-    else if (kind === 'mill') { const m = new THREE.Group(), tw = mesh(new THREE.CylinderGeometry(0.62, 0.9, 3.1, 18), plaster); tw.position.y = 1.55; m.add(tw);
-      const cp = mesh(new THREE.ConeGeometry(0.88, 1.1, 18), roof); cp.position.y = 3.65; m.add(cp);
-      const s = new THREE.Group(); s.position.set(0, 3.0, 0.95); for (let k = 0; k < 4; k++) { const a = new THREE.Group(); a.rotation.z = k * Math.PI / 2; const sp = mesh(new THREE.BoxGeometry(0.12, 2.3, 0.08), planks); sp.position.y = 1.15; a.add(sp);
-        const cl = mesh(new THREE.BoxGeometry(0.55, 1.6, 0.04), plaster); cl.position.set(0.32, 1.35, 0); a.add(cl); s.add(a); } m.add(s); sails.push(s);
-      m.scale.setScalar(0.8); add(m, 0.8, -1.4); add(pine(3.2), -2, -1.2); }
-    else if (kind === 'well') { const w = new THREE.Group(), ring = mesh(new THREE.CylinderGeometry(0.62, 0.66, 0.75, 20, 1, true), graniteM); ring.position.y = 0.37; w.add(ring);
-      const wat = mesh(new THREE.CircleGeometry(0.58, 20), water); wat.rotation.x = -Math.PI / 2; wat.position.y = 0.5; w.add(wat);
-      [-0.55, 0.55].forEach(dx => { const p = mesh(new THREE.BoxGeometry(0.1, 1.5, 0.1), planks); p.position.set(dx, 1.05, 0); w.add(p); });
-      const rf = mesh(new THREE.BoxGeometry(1.5, 0.08, 0.9), roof); rf.position.y = 1.85; w.add(rf); add(w, -0.4, -0.9); add(pine(3.4), 1.8, -1.4); }
+    else if (kind === 'shul') { add(model('game-shul-2', 3.0), 0.4, -1.2, -0.3); add(pine(3.4), -2.1, -1.3); }   /* SKY-GDIR-2 (RULES 17): the code-built mill and well are gone; library model and painted cut-outs only */
+    else if (kind === 'rocks') { add(rockPanel(1.3, 1), -0.9, -0.9); add(rockPanel(0.9, 0), 0.7, -0.6); add(pine(3.8), 1.7, -1.5); add(pine(3.0), -2.1, -1.4); }
     else if (kind === 'grove') { add(pine(3.4), -1.6, -1.3); add(pine(4.4), 0.2, -1.7); add(pine(3.0), 1.9, -1.2); add(rockPanel(1.1, 0), -0.6, -0.5); add(rockPanel(0.8, 2), 1.1, -0.4); }   /* the code-drawn stone gate looked out of place (HoS 2026-12-17): a grove of painted pines and rocks */
     else if (kind === 'lamps') { add(model('game-lantern-2', 1.7), -1.2, -0.8); add(model('game-lantern-2', 1.7), 1.2, -0.8); add(pine(3.8), 0, -1.6); }
     else { add(pine(3.6), -1, -1.2); add(pine(2.8), 1.4, -0.9); }
@@ -172,7 +165,7 @@ export async function createSky(canvas) {
   /* ---------- the road: near island, the gap, the far landing ---------- */
   const road = new THREE.Group(); scene.add(road);
   let islands = [], edge = 0, far = null, farX = 0, gap = null, islN = 0;
-  const SETTINGS = ['house', 'mill', 'well', 'grove', 'lamps', 'house', 'well', 'mill', 'grove', 'lamps'];
+  const SETTINGS = ['house', 'shul', 'rocks', 'grove', 'lamps', 'house', 'rocks', 'shul', 'grove', 'lamps'];
   function startRoad() {
     while (road.children.length) road.remove(road.children[0]);
     bridges.length = 0; spans.length = 0; islands = []; edge = 0; far = null; gap = null; islN = 0;

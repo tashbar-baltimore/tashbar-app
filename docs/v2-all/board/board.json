@@ -419,7 +419,11 @@
      "/g2-math/len2.html",
      "/g2-math/money1.html",
      "/g2-math/money2.html",
-     "/g2-math/time1.html"
+     "/g2-math/time1.html",
+     "/g3-math/time3.html",
+     "/g3-math/per3.html",
+     "/g3-math/unit3.html",
+     "/g3-math/dec3.html"
     ],
     "games": [
      {
@@ -438,7 +442,8 @@
     "kind": "M",
     "lessons": [
      "/g2-math/geo1.html",
-     "/g2-math/data1.html"
+     "/g2-math/data1.html",
+     "/g3-math/geo3.html"
     ],
     "games": [
      {
@@ -461,6 +466,23 @@
      "/g3-math/word3.html",
      "/g4-math/cmp5.html",
      "/g4-math/word5.html"
+    ],
+    "games": []
+   },
+   {
+    "name": "Level 6 math: powers, properties, decimals, fractions, integers, expressions, equations",
+    "note": "Seat 2L, HoS 2026-12-16 ('Start level 6 to 8 math'). Second half: The Sky Bridges level named on each lesson.",
+    "kind": "M",
+    "lessons": [
+     "/g6-math/exp7.html",
+     "/g6-math/prop7.html",
+     "/g6-math/dec7.html",
+     "/g6-math/gcf7.html",
+     "/g6-math/frac7.html",
+     "/g6-math/int7a.html",
+     "/g6-math/int7b.html",
+     "/g6-math/expr7.html",
+     "/g6-math/eq7.html"
     ],
     "games": []
    }
