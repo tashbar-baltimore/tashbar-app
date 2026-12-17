@@ -30,7 +30,7 @@ function spell(w){
   }
   return out; }
 // compare loosely: no hyphens or marks, doubled letters once, short sounds the same however written
-const norm = s => s.toLowerCase().replace(/(a|e)h(?=[-' ]|$)/g,'$1').replace(/[()\-' ]/g,'').replace(/ee/g,'i').replace(/(.)\1+/g,'$1');
+const norm = s => s.toLowerCase().replace(/(a|e)h(?=[-' ]|$)/g,'$1').replace(/[()\-' ]/g,'').replace(/ee/g,'i').replace(/(sh|ch|ts)\1/g,'$1').replace(/(.)\1+/g,'$1');   // a doubled letter (dagesh) is written twice: hash-sha-ar
 let words = 0;
 Lib.BOOKS.forEach(b => b.L.forEach(l => {
   if(l.words.length !== l.sounds.length) bad(`${b.id}: ${l.words.length} words but ${l.sounds.length} sounds: ${l.he}`);
@@ -57,5 +57,10 @@ assert.ok(!sh.find(x=>x.b.id==='many').open, '"Many things" waits for the helper
 assert.ok(sh.find(x=>x.b.id==='many').open && !sh.find(x=>x.b.id==='friends').open, 'the helper Yud opens "Many things"; "Good friends" waits for Chataf');
 ['quiet','chataf'].forEach(st=>K.BANK.filter(i=>i.step===st).slice(0,4).forEach(i=>right(i.id))); sh = Lib.shelf(K);
 assert.ok(sh.find(x=>x.b.id==='friends').open, 'Chataf opens "Good friends"');
+assert.ok(!sh.find(x=>x.b.id==='sukkah').open && !sh.find(x=>x.b.id==='moon').open, 'the Dagesh and end-Pasach books wait');
+K.BANK.filter(i=>i.step==='dagesh').slice(0,4).forEach(i=>right(i.id)); sh = Lib.shelf(K);
+assert.ok(sh.find(x=>x.b.id==='sukkah').open && !sh.find(x=>x.b.id==='moon').open, 'A dot that works twice opens "In the sukkah"; "A happy boy" waits for Pasach at the end');
+K.BANK.filter(i=>i.step==='endpasach').slice(0,4).forEach(i=>right(i.id)); sh = Lib.shelf(K);
+assert.ok(sh.find(x=>x.b.id==='moon').open, 'Pasach at the end opens "A happy boy"');
 console.log(fails ? `library: ${fails} problem(s)` : `library: OK (${Lib.BOOKS.length} books, ${words} words, every sound spelled back)`);
 process.exit(fails ? 1 : 0);

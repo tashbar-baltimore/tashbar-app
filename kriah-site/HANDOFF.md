@@ -214,7 +214,7 @@ cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --pro
 - **A whole siddur page:** book 15, Shema: Veahavta (the first paragraph, 10 lines, kodesh). The analyzer learned a Yud before וּ
   (וְהָיוּ) and an Alef before וֹ (לְאוֹת); two Shevas in a row ask for the top step. 15 books, 314 words.
 - **NEXT:** pictures beside the early books' words when FRONT's KRIAH-WORDS-1 pictures arrive (waits on the pictures).
-- 2026-12-17: two more books (branch `claude/kriyah-lib-steps`): "Many things" (opens with the helper Yud: plurals, שְׁנֵי, בַּיִת) and "Good friends" (opens with Chataf: אֲנִי, חֲבֵרִים, אֱמֶת). 17 books, 354 words. NEXT: books for A dot that works twice (dagesh) and Pasach at the end.
+- 2026-12-17: two more books (branch `claude/kriyah-lib-steps`): "Many things" (opens with the helper Yud: plurals, שְׁנֵי, בַּיִת) and "Good friends" (opens with Chataf: אֲנִי, חֲבֵרִים, אֱמֶת). "In the sukkah" (opens with A dot that works twice) and "A happy boy" (opens with Pasach at the end). 19 books, 387 words; the checker reads a doubled sh/ch/ts as one sound. NEXT: a book for the Kometz Katan words (כָּל) once more such words are on the list; more siddur lines for the top steps.
 
 ## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
 - Findings, fixes and rebbe questions: `docs/kriah/CHECK.md`.
