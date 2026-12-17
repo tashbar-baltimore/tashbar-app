@@ -41,3 +41,9 @@ Taken over 2026-12-16 15:25 UTC from session_01BjE2DZ2iqoc2VZDc1hhDvv (its HANDO
 - MATH-L6-B done 04:20: Pass all four, 0 wrong (`math-l6-b-rev4.json`); 3s on dec7 big, expr7 teach, eq7 check. Audit 276/277.
 - NEXT (exact): the oldest queue row with an empty reviewer column or a RE-REVIEW ask (a g4-30 fix from 3L3 is fine for this session).
 - How: scratch runner as above (`run1.js`); screenshots go to `<G2SHOTS>/grammar/...`.
+
+## 2026-12-17: session_019CjfB3iZzUBn1XCHhUmSbs holds REV4 (PROMPT-V6 seat 4; came from 3G and BLEND)
+- Never reviews what it built: The Switch Yard (all lines, SW-*), games/half.js, stage/pv.js findall/half code (BLEND-1/2).
+- Two-right test on every question (PROMPT-V6 4.2): each wrong choice put in; tense, whose-word, further number, real word, swap, count-only build.
+## Now
+- looking for the oldest open review in the LANES queue, then audit.json "none yet".
