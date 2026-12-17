@@ -987,6 +987,11 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
     play-cloud.js to a scratch name and add after the fonts route `await p.route(/www\.gstatic\.com\/firebasejs\/[^/]+\/(firebase-[a-z]+\.js)$/,
     r=>r.fulfill({path:'<scratch>/node_modules/firebase/'+r.request().url().split('/').pop(), contentType:'text/javascript'}))`, then run it
     with `firebase emulators:exec` as below (delete the copy after).
+  - 23:45 UTC: play-cloud also at 390x844 (scratch copy, viewport changed): all 29 pass; looked at the account screen and the
+    principal's page. **FOR SPINE (app.js boysPage, from SHIP):** an account with classes or a school but no boys (a rebbe, a principal)
+    still opens on "Add your son" with the gold Add on top; for them the gold should be their class or school (or "Add your son" not
+    first). Not changed by SHIP (SPINE's file). Google sign-in on the pre-live address works only if Google is turned on in Firebase
+    (the kriyah run says so); email and password always work, and the Google button then says to use them (no dead end).
   - NEXT (SHIP): when #1512 and #1513 are in, open the newest kriyah-prelive run, sign up as a new parent on the pre-live link at 390 and
     1366 (goal 1) and walk PRELIVE-TEST.md A-D; anything wrong goes to its seat's notes. Then merge origin/main into
     claude/kriyah-system (it carries the live library/brachos fixes) and re-run the checks.
