@@ -2096,59 +2096,134 @@
     ],
     "7": [
      {
-      "skill": "Expressions, variables and properties",
+      "skill": "Rational numbers: add and subtract (fractions and decimals below zero)",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.NUM.L08.01",
+      "plan": "/g7-math/rat8a.html",
+      "game": "(game to find)",
+      "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
+      "status": "planned: Level 7 batch 1 (2L2)"
      },
      {
-      "skill": "Integers: add, subtract, multiply, divide; four quadrants",
+      "skill": "Rational numbers: multiply and divide",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.NUM.L08.03",
+      "plan": "/g7-math/rat8b.html",
+      "game": "(game to find)",
+      "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
+      "status": "planned: Level 7 batch 1 (2L2)"
      },
      {
-      "skill": "Rational numbers: all four operations",
+      "skill": "Fractions as decimals that end or repeat",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.NUM.L08.04",
+      "plan": "/g7-math/dec8.html",
+      "game": "(game to find)",
+      "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
+      "status": "planned: Level 7 batch 1 (2L2)"
      },
      {
-      "skill": "Distributive property; simplify expressions",
+      "skill": "Distributive property; combine like terms to simplify",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.ALG.L08.03",
+      "plan": "/g7-math/simp8.html",
+      "game": "(game to find)",
+      "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
+      "status": "planned: Level 7 batch 1 (2L2)"
      },
      {
-      "skill": "One-step and two-step equations; write equations",
+      "skill": "Two-step equations; write equations",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.ALG.L08.04",
+      "plan": "/g7-math/eq8.html",
+      "game": "(game to find)",
+      "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
+      "status": "planned: Level 7 batch 1 (2L2)"
+     },
+     {
+      "skill": "Rational number stories (four quadrants, below sea level)",
+      "lesson": "",
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.NUM.L08.05",
+      "plan": "/g7-math/story8.html",
+      "game": "(game to find)",
+      "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
+      "status": "planned: Level 7 batch 2 (2L2)"
      },
      {
       "skill": "Variables on each side; inequalities",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.ALG.L08.05",
+      "plan": "/g7-math/ineq8.html",
+      "game": "(game to find)",
+      "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
+      "status": "planned: Level 7 batch 2 (2L2)"
      },
      {
-      "skill": "Ratios, unit rates, proportions",
+      "skill": "Ratios, unit rates, proportions; proportional relationships",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.ALG.L08.01",
+      "plan": "/g7-math/prop8.html",
+      "game": "(game to find)",
+      "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
+      "status": "planned: Level 7 batch 2 (2L2)"
      },
      {
       "skill": "Scale drawings, similar figures",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.GEO.L08.01",
+      "plan": "/g7-math/scale8.html",
+      "game": "(game to find)",
+      "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
+      "status": "planned: Level 7 batch 2 (2L2)"
      },
      {
       "skill": "Percent: proportion, equation, percent of change",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.ALG.L08.02",
+      "plan": "/g7-math/pct8.html",
+      "game": "(game to find)",
+      "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
+      "status": "planned: Level 7 batch 2 (2L2)"
      },
      {
       "skill": "Simple interest (rebbe checks: ribbis)",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.ALG.L08.06",
+      "plan": "/g7-math/int8.html",
+      "game": "(game to find)",
+      "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
+      "status": "planned: Level 7 batch 3 (2L2); a rebbe looks first"
      },
      {
-      "skill": "Area and perimeter problems",
+      "skill": "Circles: circumference and area",
       "lesson": "",
-      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace"
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.GEO.L08.02",
+      "plan": "/g7-math/circ8.html",
+      "game": "(game to find)",
+      "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
+      "status": "planned: Level 7 batch 3 (2L2)"
+     },
+     {
+      "skill": "Area and perimeter problems; angles, area and volume",
+      "lesson": "",
+      "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
+      "code": "MATH.GEO.L08.03",
+      "plan": "/g7-math/geo8.html",
+      "game": "(game to find)",
+      "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
+      "status": "planned: Level 7 batch 3 (2L2)"
      }
     ],
     "8": [
