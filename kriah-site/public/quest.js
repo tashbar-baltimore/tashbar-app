@@ -117,18 +117,32 @@ function fly(c, ok){ const R = Q.W.R, r = c.getBoundingClientRect(), x = r.left+
 /* fix it now (Orton-Gillingham): show it, say it together, he says it alone */
 function fix(it, stage, ad, done){
   const parts = String(it.say||'').split(/[-\s]+/).filter(Boolean), wds = String(it.say||'').split(/\s+/).filter(Boolean),   // a row: separate words, each blended on its own (never glued into one)
-    peg = pegOf(it);
+    pg = pegsOf(it), peg = pg.html;   // memory pictures: a beat shows its letter and its nekudah; a word shows the letter he is not solid on yet
   const rus = it.show ? [...C().skillsOf(it.show, it.kind, it.answer)].filter(id=>id.startsWith('RU:') && C().RULES[id.slice(3)]).sort((a,b)=>C().teachOf(b)-C().teachOf(a)) : [], rule = rus.length ? C().RULES[rus[0].slice(3)] : null;   // the rule first (PRACTICE #1505, now in the course)
   setTimeout(() => { if(!Q) return; stage.querySelectorAll('.qcard').forEach(x=>x.remove());
-    const c = card(stage, `<div class="qbig ${bigOf(it)}">${heb(it.show||'')}</div>${rule ? `<p class="qmean">${esc(rule.hint)}</p>` : ''}${peg ? `<div class="qpeg small">${peg}</div>` : `<p class="qbeats">${wds.map(w=>'<b class="qw">'+w.split('-').map(p=>`<span>${esc(p)}</span>`).join('')+'</b>').join('<i class="qgap"></i>')}</p>`}`, 'fixit');
+    const c = card(stage, `<div class="qbig ${bigOf(it)}">${heb(it.show||'')}</div>${rule ? `<p class="qmean">${esc(rule.hint)}</p>` : ''}${peg ? `<div class="qpeg small">${peg}</div>` : ''}${!peg || pg.weak ? `<p class="qbeats">${wds.map(w=>'<b class="qw">'+w.split('-').map(p=>`<span>${esc(p)}</span>`).join('')+'</b>').join('<i class="qgap"></i>')}</p>` : ''}`, 'fixit');
     say(it.ear ? 'Let\'s do it together. Then you alone!' : parts.length>1 ? 'Slow, beat by beat. Then fast!' : 'Look closely. Say it with me!');
     ad.innerHTML = `${rule ? `<p class="qwhat">The rule: ${esc(rule.line)}</p>` : ''}<ol class="qsteps">${(it.ear ? [`Do it together with him: ${esc(it.say)}.`, 'Now he does it alone.']
       : wds.length>1 ? [`One word at a time: slide your finger under its beats (${esc(wds.join(', '))}), then say that word fast.`, `Together: ${esc(wds.map(w=>'"'+w.replace(/-/g,'')+'"').join(', '))}.`, 'He reads the row alone.']
+      : pg.two ? [`Point to each picture: ${esc(pg.names.join(', then '))}.`, `Slide them together: "${esc(parts.join(''))}".`, 'Cover the pictures. He reads it alone.']
+      : pg.weak ? [`Point to ${esc(pg.weak)} in the word. The picture helps him remember it.`, parts.length>1 ? `Slide your finger under each beat: ${esc(parts.join(' … '))}. Together, fast: "${esc(parts.join(''))}".` : `Say it together: "${esc(it.say)}".`, 'He reads it alone.']
       : parts.length>1 ? [`Slide your finger under each beat: ${esc(parts.join(' … '))}.`, `Together, fast: "${esc(parts.join(''))}".`, 'He reads it alone.']
       : [`Say it together: "${esc(it.say)}".`, peg ? 'Cover the picture. He says it alone.' : 'He says it alone.']).map(x=>`<li>${x}</li>`).join('')}</ol>`;
     ad.hidden = false; delete ad.dataset.done;
     go(Q.W.front, 'Got it', () => { c.classList.add('out'); done(); }, 500); }, 600);
 }
+function pegsOf(it){ const none = {html:pegOf(it)}; if(!it.show || it.ear) return none; const P = PG(), Co = C(), Sy = root.KriahSystem;
+  const sk = [...Co.skillsOf(it.show, it.kind, it.answer)], pic = p => p ? (p.pic ? `<img src="art/${esc(p.pic)}.webp" alt="">` : (p.svg||'')) : '';
+  const beats = sk.filter(id=>id.startsWith('B:'));
+  if(beats.length===1 && beats[0]==='B:'+Co.nfc(it.show)){   // one beat: its letter and its nekudah, side by side
+    const l = sk.find(id=>id.startsWith('L:')), n = sk.filter(id=>id.startsWith('N:')).map(id=>id.slice(2)).map(x=>x==='cholamvav'?'cholam':x).find(x=>P.neks[x]);
+    const pl = l && P.letters[l.slice(2)], pn = n && P.neks[n];
+    if(pl && pn) return {html:`${pic(pl)}<i class="qplus">+</i>${pic(pn)}`, two:true, names:[pl.name, pn.name]};
+    return none; }
+  if(Co.clusters(it.show).length>1 && !/\s/.test(it.show.trim()) && Sy && Q && Q.o.S){   // a word: the first letter in it he is not solid on yet
+    const l = sk.find(id=>id.startsWith('L:') && P.letters[id.slice(2)] && Sy.state(Q.o.S, id)!=='solid'), p = l && P.letters[l.slice(2)];
+    if(p) return {html:`${pic(p)}<span>${esc(p.line||p.name)}</span>`, weak:p.name}; }
+  return none; }
 function pegOf(it){ const P = PG(); if(!it.show) return ''; const cs = C().clusters(it.show); if(cs.length!==1) return '';
   const c = cs[0], id = c.b==='ש' ? (c.m.includes('ׂ')?'שׂ':'שׁ') : ('בכפת'.includes(c.b) && c.m.includes('ּ') ? c.b+'ּ' : c.b), p = P.letters[id];
   return p ? (p.pic ? `<img src="art/${esc(p.pic)}.webp" alt="">` : (p.svg||'')) + `<span>${esc(p.line||'')}</span>` : ''; }

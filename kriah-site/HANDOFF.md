@@ -581,6 +581,8 @@ What the HoS asked (2026-12-17): "a real system that works and really takes kids
 - Done (05:55 UTC): merged ITEMS' Chumash Hall (d8eed17) and checked it: spine.test, sim-system SIM_SWEEP=1, play-course,
   play-local pass. ONE-LADDER.md has REVIEW's rows (library shelf, tracing, Read a page; chumash was added by ITEMS) and says the
   memory-picture teach screen already lives in the lesson (meet card, look-alike card), so only tests move when the door goes.
+- Done (06:40 UTC): the old practice's picture fix-it is in the lesson (quest.js `pegsOf`: beat = letter + nekudah pictures and
+  "slide them together"; word = the picture of his first not-solid letter). New `tests/play-lessonfix.js` (1366, 390; looked at).
 - **NEXT (SPINE)**: B7 step 2 after the HoS looks at the preview: remove "Extra practice" and the grown-up page's game buttons;
   play-pegs/play-fixpeg test the lesson's meet and fix-it cards instead; play-local's practice part follows. Then the PR.
   Waiting on FRONT: the preview update from claude/kriyah-system (with the Chumash Hall), the race plaque in the Garden dock.
