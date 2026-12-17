@@ -30,7 +30,8 @@ const SFX = (function () {
   function A() { if (S.mute) return null; try { S.ac = S.ac || new (window.AudioContext || window.webkitAudioContext)(); if (S.ac.state === 'suspended') S.ac.resume(); return S.ac; } catch (e) { return null; } }
   function thud(f, dur, vol) { const a = A(); if (!a) return; const b = a.createBuffer(1, a.sampleRate * dur, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
     const s = a.createBufferSource(); s.buffer = b; const fl = a.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = f; const g = a.createGain(); g.gain.value = vol; s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(); }
-  return { stamp() { thud(520, 0.18, 0.7); }, tap() { thud(2400, 0.04, 0.25); }, paper() { thud(5000, 0.12, 0.12); }, lamp() { S.tone([[880, .08, .07], [1320, .14, .06]]); } };
+  return { stamp() { thud(520, 0.18, 0.7); }, tap() { thud(2400, 0.04, 0.25); }, paper() { thud(5000, 0.12, 0.12); }, lamp() { S.tone([[880, .08, .07], [1320, .14, .06]]); },
+    fizzle() { thud(900, 0.45, 0.35); S.tone([[330, .12, .06], [247, .22, .05]]); } };   /* a miss: a soft puff and two falling notes, a little funny */
 })();
 
 const $ = s => document.querySelector(s), ui = $('#ui');
@@ -197,31 +198,61 @@ function right(it, el) {
   const run = R; setTimeout(() => { if (R === run) next(); }, 1100);
   save();
 }
-function miss(it, el) {
-  if (!it.again) { P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
-  R.streak = 0; S.wrong(el); W.flicker(); setTimeout(hud, 160);
-  if (!it.again) { const n = B.level(it.lv).count, inRun = new Set(R.q.map(x => x.lv + ':' + x.i).concat(R.again.map(a => a.it.lv + ':' + a.it.i)));   /* at most two more: the same document soon, then a new one of the same rule, never one this run already holds */
-    const free = []; for (let x = 0; x < n; x++) if (x !== it.i && !inRun.has(it.lv + ':' + x)) free.push(x); const j = free.length ? free[Math.floor(Math.random() * free.length)] : it.i;
-    R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
-  const rv = B.reveal(it.lv, it.i), h = H.howTo(it.lv), w = $('#why'); w.hidden = false;
-  /* the note's wrong word: strike only what is wrong; a missing mark (comma, apostrophe, talking mark) gets a red caret where it goes,
-     so a right word is never struck out (CASE-1 review). A word mostly changed (totally -> completely) is struck whole. */
-  const miss = (x, y) => { let p = 0; while (p < x.length && p < y.length && x[p] === y[p]) p++;
-    let q = 0; while (q < x.length - p && q < y.length - p && x[x.length - 1 - q] === y[y.length - 1 - q]) q++;
-    const mid = x.slice(p, x.length - q);
-    if (!mid) return esc(x.slice(0, p)) + '<span class="caret" aria-label="a mark is missing here">‸</span>' + esc(x.slice(p));
-    if (mid.length * 2 > x.length) return '<s>' + esc(x) + '</s>';
-    return esc(x.slice(0, p)) + '<s>' + esc(mid) + '</s>' + esc(x.slice(x.length - q)); };
+/* the note's wrong word: strike only what is wrong; a missing mark (comma, apostrophe, talking mark) gets a red caret where it goes,
+   so a right word is never struck out (CASE-1 review). A word mostly changed (totally -> completely) is struck whole. */
+function strike(x, y) { let p = 0; while (p < x.length && p < y.length && x[p] === y[p]) p++;
+  let q = 0; while (q < x.length - p && q < y.length - p && x[x.length - 1 - q] === y[y.length - 1 - q]) q++;
+  const mid = x.slice(p, x.length - q);
+  if (!mid) return esc(x.slice(0, p)) + '<span class="caret" aria-label="a mark is missing here">‸</span>' + esc(x.slice(p));
+  if (mid.length * 2 > x.length) return '<s>' + esc(x) + '</s>';
+  return esc(x.slice(0, p)) + '<s>' + esc(mid) + '</s>' + esc(x.slice(x.length - q)); }
+const same = (a, b) => String(a).replace(/[’‘]/g, "'").replace(/[“”]/g, '"').trim() === String(b).replace(/[’‘]/g, "'").replace(/[“”]/g, '"').trim();
+/* RULES 15 (GDIR 2026-12-17, change 1): a miss is SEEN, on the note itself and in the street, never a card over the street.
+   On the note: the mistake flashes red (struck, or a caret where a mark is missing), then turns into the right one, glowing gold;
+   the right stamp gets a glowing outline; a letter's parts slide into the right order. In the street: W.miss(). Then one short line. */
+function showOnPaper(it, rv) {
+  if (rv.kind === 'order') { const s = $('#seal'); if (!s) return; s.classList.add('bad');
+    setTimeout(() => { s.classList.remove('bad'); s.classList.add('fixed'); s.innerHTML = rv.fixed.map((p, k) => '<li style="animation-delay:' + (k * 0.12) + 's">' + esc(p) + '</li>').join(''); }, 1100); return; }
+  document.querySelectorAll('.cf-stamp').forEach(b => { if (same(b.dataset.a, rv.right)) b.classList.add('right'); });
+  if (rv.kind === 'pick') { const g = $('#gap'); if (g) { g.classList.add('bad'); setTimeout(() => { g.classList.remove('bad'); g.textContent = rv.right; g.classList.add('fixed', 'pop'); }, 1100); } return; }
+  const a = words(rv.shown), b = words(rv.fixed);
+  if (rv.shown === rv.fixed) { const p = $('#paper'); if (p) p.classList.add('clean'); return; }   /* it was clean: the paper glows clean, the Clean stamp glows */
+  const els = [...document.querySelectorAll('#paper .cf-w')];
+  if (a.length !== b.length) { const p = $('#paper .cf-text'); if (p) setTimeout(() => { p.innerHTML = esc(rv.fixed); p.classList.add('fixed'); }, 1100); return; }
+  if (it.kind === 'multi') { const want = new Set(String(rv.right).split(',').map(Number)); inp.picks.forEach(k => { if (!want.has(k) && els[k]) els[k].classList.add('no'); }); }
+  a.forEach((x, k) => { if (x === b[k] || !els[k]) return; const e = els[k]; e.classList.remove('glow', 'on', 'no'); e.classList.add('bad'); e.innerHTML = strike(x, b[k]);
+    setTimeout(() => { e.classList.remove('bad'); e.textContent = b[k]; e.classList.add('fixed', 'pop'); }, 1100); });
+}
+function whyCard(it, rv) {   /* the full card, behind "How to do it" after a miss: the note, the fixed note, the rule */
+  const h = H.howTo(it.lv), w = $('#why'); w.hidden = false;
   let pic = '';
   if (rv.kind === 'order') pic = '<ol class="cf-sealed">' + rv.fixed.map(p => '<li>' + esc(p) + '</li>').join('') + '</ol>';
   else if (rv.kind === 'pick') pic = '<p class="cf-line">' + esc(rv.shown).replace(/_{2,}/, '<b class="lit">' + esc(rv.right) + '</b>') + (/_{2,}/.test(rv.shown) ? '' : ' → <b class="lit">' + esc(rv.right) + '</b>') + '</p>';
   else if (rv.shown === rv.fixed) pic = '<p class="cf-line"><small>The note: no mistake</small>' + esc(rv.shown) + '</p>';
-  else { const a = words(rv.shown), b = words(rv.fixed); pic = '<p class="cf-line"><small>The note</small>' + a.map((x, i) => x !== b[i] ? miss(x, b[i]) : esc(x)).join(' ') + '</p>' +
+  else { const a = words(rv.shown), b = words(rv.fixed); pic = '<p class="cf-line"><small>The note</small>' + a.map((x, i) => x !== b[i] ? strike(x, b[i]) : esc(x)).join(' ') + '</p>' +
     '<p class="cf-line"><small>Fixed</small>' + b.map((x, i) => x !== a[i] ? '<b class="lit">' + esc(x) + '</b>' : esc(x)).join(' ') + '</p>'; }
-  const head = rv.kind === 'spot' && rv.right === 'ok' ? 'This one was clean!' : 'Not quite.';
-  w.innerHTML = '<h3>' + head + '</h3>' + pic + '<p class="cf-because">' + esc(rv.why) + '</p><p class="cf-rem"><b>Remember:</b> ' + esc(h.steps.join(' ')) + '</p>' + go('Got it', 'gotit');
-  S.speak(head + ' ' + rv.why.replace(/[“”"]/g, ''));
-  const run = R; let gone = false; $('#gotit').onclick = () => { if (gone || R !== run) return; gone = true; next(); };
+  w.innerHTML = '<h3>How to do it</h3>' + pic + '<p class="cf-because">' + esc(rv.why) + '</p><p class="cf-rem"><b>Remember:</b> ' + esc(h.steps.join(' ')) + '</p>' + go('Got it', 'gotwhy');
+  S.speak(rv.why.replace(/[“”"]/g, '') + ' ' + h.steps.join(' ')); $('#gotwhy').onclick = () => { w.hidden = true; };
+}
+function miss(it, el) {
+  if (!it.again) { P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
+  R.streak = 0; S.wrong(el); W.miss(); SFX.fizzle(); setTimeout(hud, 160);
+  if (!it.again) { const n = B.level(it.lv).count, inRun = new Set(R.q.map(x => x.lv + ':' + x.i).concat(R.again.map(a => a.it.lv + ':' + a.it.i)));   /* at most two more: the same document soon, then a new one of the same rule, never one this run already holds */
+    const free = []; for (let x = 0; x < n; x++) if (x !== it.i && !inRun.has(it.lv + ':' + x)) free.push(x); const j = free.length ? free[Math.floor(Math.random() * free.length)] : it.i;
+    R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
+  const rv = B.reveal(it.lv, it.i), d = $('.cf-doc');
+  showOnPaper(it, rv);
+  $('#how').onclick = () => whyCard(it, rv);
+  /* one short line, after he has seen it happen (rule 15: at most one short line of words) */
+  const run = R, my = seq;
+  setTimeout(() => { if (R !== run || seq !== my || !d) return;
+    /* the line and Next take the tools' place, so the desk does not grow over Reb Tzvi and the boys (they shake their heads there);
+       a pick with no gap on the note keeps the right stamp, glowing, at the front of the line: it is the fix he must see */
+    const t = $('#tools'), keep = rv.kind === 'pick' && !/_{2,}/.test(rv.shown), a = document.createElement('div');
+    a.className = 'cf-after'; a.innerHTML = (keep ? '<span class="cf-stamp right" aria-label="The right one">' + esc(rv.right) + '</span>' : '') + '<p class="cf-short">' + esc(rv.why.charAt(0).toUpperCase() + rv.why.slice(1)) + '</p>' + go('Next', 'gotit');
+    if (t) t.replaceWith(a); else d.appendChild(a);
+    S.speak(rv.why.replace(/[“”"]/g, ''));
+    let gone = false; $('#gotit').onclick = () => { if (gone || R !== run) return; gone = true; next(); }; }, 1600);
   save();
 }
 function howTo(it) {

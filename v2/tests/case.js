@@ -4,7 +4,7 @@
       has its reason and every level its "How to do it".
    2. The page: builds v2/ and plays it with real taps (the word, the stamp, the letter blocks, the seal), never a shortcut:
       a run of M1 at 1366x768 to its end card with 2 misses on purpose; at 390x844 the first documents of Q1 (talking marks), X1 (letter
-      blocks) and F1 (sealing a letter), each with a miss. Checks: no page errors; a miss shows the WHY card with "Remember"; one pay
+      blocks) and F1 (sealing a letter), each with a miss. Checks: no page errors; a miss is seen on the note (the fix glows) with no card over the street, one short line, and How to do it opens the full card with "Remember" (RULES 15); one pay
       (preview) per first-try right document; no document twice in a run (re-asks aside); every tap target at least 64px tall; nothing
       wider than the screen.
    Run alone: node v2/tests/case.js. Returns { fails, oks }. */
@@ -70,14 +70,22 @@ module.exports = async function (browser) {
         small = small || await pg.evaluate(() => { const b = [...document.querySelectorAll('.cf-doc button:not(:disabled), .cf-hear, .cf-how')].find(b => b.getBoundingClientRect().height < 63.5); return b ? b.className + ' ' + Math.round(b.getBoundingClientRect().height) + 'px' : ''; });
         const m = !s.again && miss.indexOf(k) >= 0; if (m) missed++; sent++;
         await act(pg, s.cur, m);
-        if (m) { await pg.waitForSelector('#gotit', { timeout: 30000 }); sawWhy = sawWhy || /Remember/.test(await pg.textContent('#why')); await pg.click('#gotit'); }
+        if (m) { await pg.waitForSelector('#gotit', { timeout: 30000 });
+          /* RULES 15: the miss is seen on the note and in the street; no card covers them; one short line; the full card waits behind How to do it */
+          const seenMiss = await pg.evaluate(() => ({ covered: !document.querySelector('#why').hidden, shown: !!document.querySelector('.cf-w.fixed, .cf-gap.fixed, .cf-stamp.right, .cf-seal.fixed, .cf-paper.clean, .cf-text.fixed'),
+            words: (document.querySelector('.cf-short') || { textContent: '' }).textContent.trim().split(/\s+/).length }));
+          if (seenMiss.covered) out.fails.push('Case ' + tag + ': a card covers the street after a miss (RULES 15)');
+          if (!seenMiss.shown) out.fails.push('Case ' + tag + ': a miss does not show the fix on the note (RULES 15)');
+          if (seenMiss.words > 20) out.fails.push('Case ' + tag + ': the line after a miss is ' + seenMiss.words + ' words');
+          if (!sawWhy) { await pg.click('#how'); sawWhy = /Remember/.test(await pg.textContent('#why')); await pg.click('#gotwhy'); }
+          await pg.click('#gotit'); }
         else await pg.waitForFunction(q => !window.__case.state().R || window.__case.state().seq !== q, s.seq, { timeout: 60000 });
         if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) { out.fails.push('Case ' + tag + ': wider than the screen at document ' + (k + 1)); break; }
       }
       if (keyOnPage) out.fails.push('Case ' + tag + ': the item on the page holds its key');
       if (twice) out.fails.push('Case ' + tag + ': the same document came twice in one run');
       if (small) out.fails.push('Case ' + tag + ': a tap target under 64px: ' + small);
-      if (miss.length && !sawWhy) out.fails.push('Case ' + tag + ': no WHY card with "Remember" after a miss');
+      if (miss.length && !sawWhy) out.fails.push('Case ' + tag + ': How to do it after a miss has no full card with "Remember"');
       if (docs >= 30) {
         await pg.waitForSelector('.cf-endcard', { timeout: 60000 }).catch(() => {});
         if (!await pg.$('.cf-endcard')) out.fails.push('Case ' + tag + ': the run did not reach its end card');
