@@ -178,6 +178,7 @@ function fix(it, stage, ad, done){
     say(it.ear ? 'Let\'s do it together. Then you alone!' : parts.length>1 ? 'Slow, beat by beat. Then fast!' : 'Look closely. Say it with me!');
     ad.innerHTML = `${rule ? `<p class="qwhat">The rule: ${esc(rule.line)}</p>` : ''}<ol class="qsteps">${(it.ear ? [`Do it together with him: ${esc(it.say)}.`, 'Now he does it alone.']
       : wds.length>1 ? [`One word at a time: slide your finger under its beats (${esc(wds.join(', '))}), then say that word fast.`, `Together: ${esc(wds.map(w=>'"'+w.replace(/-/g,'')+'"').join(', '))}.`, 'He reads the row alone.']
+      : pg.quiet ? [`This letter is quiet. Only the nekudah is said: "${esc(it.say)}".`, 'Say it together.', 'He reads it alone.']
       : pg.two ? [`Point to each picture: ${esc(pg.names.join(', then '))}.`, `Slide them together: "${esc(parts.join(''))}".`, 'Cover the pictures. He reads it alone.']
       : pg.weak ? [`Point to ${esc(pg.weak)} in the word. The picture helps him remember it.`, parts.length>1 ? `Slide your finger under each beat: ${esc(parts.join(' … '))}. Together, fast: "${esc(parts.join(''))}".` : `Say it together: "${esc(it.say)}".`, 'He reads it alone.']
       : parts.length>1 ? [`Slide your finger under each beat: ${esc(parts.join(' … '))}.`, `Together, fast: "${esc(parts.join(''))}".`, 'He reads it alone.']
@@ -191,6 +192,7 @@ function pegsOf(it){ const none = {html:pegOf(it)}; if(!it.show || it.ear) retur
   if(beats.length===1 && beats[0]==='B:'+Co.nfc(it.show)){   // one beat: its letter and its nekudah, side by side
     const l = sk.find(id=>id.startsWith('L:')), n = sk.filter(id=>id.startsWith('N:')).map(id=>id.slice(2)).map(x=>x==='cholamvav'?'cholam':x).find(x=>P.neks[x]);
     const pl = l && P.letters[l.slice(2)], pn = n && P.neks[n];
+    if(pn && l && !Co.V[l.slice(2)]) return {html:pic(pn), quiet:true};   // a quiet letter (אָ, עִ): only its nekudah is said, so only the nekudah's picture (CHECK #1507, from the old practice)
     if(pl && pn) return {html:`${pic(pl)}<i class="qplus">+</i>${pic(pn)}`, two:true, names:[pl.name, pn.name]};
     return none; }
   if(Co.clusters(it.show).length>1 && !/\s/.test(it.show.trim()) && Sy && Q && Q.o.S){   // a word: the first letter in it he is not solid on yet
