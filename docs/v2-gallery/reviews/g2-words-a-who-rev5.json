@@ -1,0 +1,17 @@
+{
+ "batch": "WS-G2-A-WHO",
+ "reviewer": "REV5: session_019CjfB6guMhk3BUEHtjEAQG (built none of Level 2 spelling)",
+ "date": "2026-12-17",
+ "how": "Read every who.c in ws1-ws15 against its word and its two spellers; read the maker's whoAsk (ws-unit.js 169-175: a cast boy not on the screen, a random place, right moved when the new card goes before it); decodable.py (0 words he reads in Level 2); played ws1-ws15 to Done at 1366 (3 stars) and 390 with misses (2 stars): 30 OK, 0 fails; looked at the Who's right? screen at 1366 (ws1) and 390 (ws2).",
+ "verdict": "Pass, all 15",
+ "wrong_answers": [],
+ "checked": "The 15 third spellings (wel, tal, mik, baik, pikc, noze, uze, bage, kach, sprin, hae, drie, sho, ponie, musik): none is an English word or a right spelling, none rude, each a different mistake from the other speller, each a mistake a Level 2 boy makes (missing ll/ck/tch/silent e, a wrong vowel). Two-right test: no card is also right. At 390 the three cards wrap 2 + 1 and the hint stays below them.",
+ "notes": [
+  "Look: Naftali (the third speller) is the square cast portrait on a cream tile, while Dovid and Avi are cut-out thinking poses; a ws-pose-naftali-think picture (or the cast cut-out) would make the three match. Order it when pictures go next (art rule d).",
+  "Small: the hint 'Short vowel, then l at the end.' fits wil and tel as well as will and tell; 'Short vowel, then l at the end: ll.' (as in ws2's we3) points at the rule."
+ ],
+ "change": [
+  "1. Optional: a matching thinking pose for the third speller.",
+  "2. Optional: the ll hint in ws1 and ws2 Who's right? says 'll'."
+ ]
+}
