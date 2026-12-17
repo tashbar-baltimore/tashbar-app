@@ -244,7 +244,8 @@ async function court3(o, K){
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}"><span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court w3');
   const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court w3');
-  if(o.rose){ after(back ? 3000 : 1600, () => { if(W3===W && W.ceremony) W.ceremony(); snd('open'); for(let k=0;k<6;k++) after(k*380, () => { run.burst(innerWidth*(.15+.7*Math.random()), innerHeight*(.15+.35*Math.random()), 70, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 440, 1.5, 90); });
+  if(o.rose){ G.pose(4); after(back ? 3000 : 1600, () => { if(W3===W && W.ceremony){ let v=0; try{ const last=+localStorage.getItem('kk:cere')||0; v=1-(last?1:0); localStorage.setItem('kk:cere', v); }catch(e){} W.ceremony(v); }
+      after(1400, () => G.pose(3)); snd('open'); for(let k=0;k<6;k++) after(k*380, () => { run.burst(innerWidth*(.15+.7*Math.random()), innerHeight*(.15+.35*Math.random()), 70, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 440, 1.5, 90); });
       Y.hop(); after(1000, () => Y.set('crown')); }); }
   host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { const d=b.dataset.door; if(host.dataset.going) return;
     if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
@@ -283,9 +284,13 @@ async function courtyard(o){
 
 /* The Warm-up Garden: games he plays alone. They never count as his reading. */
 async function garden(o){
-  const {front} = await mount('garden', 'kk-warmup-garden', 'The Warm-up Garden', 'white'); const R=run;
-  R.cam.z=1.25; R.cam.x=-5; R.fly({z:1,x:0}, 2600, ease.out); snd('enter');
-  guide(front, 2, 'Warm up your eyes and ears! These games are just for you.');
+  // the Warm-up Garden is a place he walks into, like the rest of the kingdom (3D, the garden painting all round); the picture scene when 3D is off
+  const K = await world3(), L3 = K && K.M.createLand ? await land3({pic:'kk-warmup-garden', label:'The Warm-up Garden', pose:2, line:'Warm up your eyes and ears! These games are just for you.'}, K) : null;
+  let front;
+  if(L3){ front=L3.front; L3.G.el.classList.remove('land'); L3.G.el.classList.add('court','w3'); }   // the General stands as in the courtyard: clear of the games
+  else { ({front} = await mount('garden', 'kk-warmup-garden', 'The Warm-up Garden', 'white')); const R=run;
+    R.cam.z=1.25; R.cam.x=-5; R.fly({z:1,x:0}, 2600, ease.out); snd('enter');
+    guide(front, 2, 'Warm up your eyes and ears! These games are just for you.'); }
   buddy(front, 'jump', 'garden');
   front.insertAdjacentHTML('beforeend', `<nav class="kkdock always" aria-label="Games">${[['catch','Catch the letter'],['build','Build the word'],['pegs','Which picture?'],['listen','Listening game'],['court','Back to the courtyard']].map(([g,t],i)=>
     `<button class="kkplaque ${g==='court'?'quiet':''}" style="--i:${i}" data-g="${g}"><span>${t}</span></button>`).join('')}</nav>`);

@@ -294,9 +294,12 @@ export function createWorld(THREE, canvas, opts){
       C.pos.set(x, yIn, CZ-1.6); C.look.set(x, EYE, 20); const s=x<0?1:x>0?-1:(Math.random()<.5?-1:1);
       glide([[x, yIn, CZ+1.2], [x*.7+s*2.5, EYE, CZ+8], [0, EYE, -1.5]], {yaw:[0, Math.PI*s], y:3.0}, 3400, done, [[.42, () => swing(k, false)]]); },
     // a new rank (WORLD-PLAN 1.5, 4.11): people come from all sides, stand round him in a half circle facing him and cheer, then go on their way (about 11 s)
-    ceremony(){ const c=new THREE.Vector3(); cam.getWorldDirection(c); c.y=0; c.normalize(); const n=lite?7:10, base=Math.atan2(c.x,c.z), ring=[];
-      for(let i=0;i<n;i++){ const a=base+(-1+2*i/(n-1))*.6, r=6.2+(i%2)*1.6, x=C.pos.x+Math.sin(a)*r, z=C.pos.z+Math.cos(a)*r, s=Math.sin(a-base)<0?-1:1;
-        const P=person(kinds(), [[x+s*rnd(7,11), z+rnd(-4,2)], [x, z]], {}); P.fade=false; P.speed*=1.5; ring.push(P); }
+    ceremony(v){ const c=new THREE.Vector3(); cam.getWorldDirection(c); c.y=0; c.normalize(); const n=lite?7:10, base=Math.atan2(c.x,c.z), ring=[], spots=[];
+      // two ways to stand, never the same twice in a row (gate.js picks): a half circle round him; an aisle of honour toward the golden door
+      for(let i=0;i<n;i++){ const f=-1+2*i/(n-1);
+        if(v===1){ const side=i%2?1:-1, row=Math.floor(i/2); spots.push([C.pos.x+side*(2.1+Math.random()*.3), C.pos.z-3.6-row*1.9]); }
+        else { const a=base+f*.6, r=6.2+(i%2)*1.6; spots.push([C.pos.x+Math.sin(a)*r, C.pos.z+Math.cos(a)*r]); } }
+      spots.forEach(([x,z]) => { const s=x<C.pos.x?-1:1; const P=person(kinds(), [[x+s*rnd(7,11), z+rnd(-4,2)], [x, z]], {}); P.fade=false; P.speed*=1.5; ring.push(P); });
       setTimeout(() => ring.forEach(P => { if(P.gone||!on) return; const s=P.m.position.x<C.pos.x?-1:1; P.path.push(new THREE.Vector3(P.m.position.x+s*rnd(8,12), 0, P.m.position.z+rnd(-6,-2))); P.fade=true; }), 9000); },
     doorRect, gateRect, jewelAt,
     stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); cleanup(scene); }
