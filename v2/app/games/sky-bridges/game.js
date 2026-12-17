@@ -149,6 +149,9 @@ function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<
 const left = () => R.q.length - R.k + R.again.length;   /* bridges still to build after the one on screen */
 function banner(text, stay) { const b = $('#banner'); if (!b || (R && R.fix && !stay && b.dataset.stay)) return; b.dataset.stay = stay ? '1' : ''; b.textContent = text; b.hidden = false; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); clearTimeout(banner.t); if (!stay) banner.t = setTimeout(() => { b.hidden = true; }, 2600); }
 
+/* the chapter's last level is its boss road (GREAT-GAMES 2: a big final level that feels different): THE STORM GATE, its last bridges at night
+   in lightning and wind. No timer comes with it: the fuse stays only on roads he has passed. */
+function bossRoad() { const L = B.level(R.lv), ch = B.levels.filter(l => l.ch === L.ch); return ch.length > 1 && ch[ch.length - 1].id === L.id; }
 function next() {
   if (!R || !$('#why') || R.fix) return;   /* SKY-R15 review: nothing re-deals the card while he builds it right */
   $('#why').hidden = true;
@@ -174,7 +177,8 @@ function next() {
   if (n === 10 && !R.surged) { R.surged = true; W.surge(); SFX.wind(); banner('The storm is coming! Build fast!'); }
   else if (n === 11 && R.rush) { banner('STORM RUN! Beat the fuse three times!'); SFX.page(); MUSIC.play('game-music-boss'); }
   else if (n === 11 && R.gale) { banner('The storm is close! Keep building!'); SFX.wind(); W.gust(3); MUSIC.play('game-music-boss'); }
-  else if (rest === 2) { banner('The Great Gap! Three beams to the market!'); SFX.page(); MUSIC.play('game-music-boss'); }
+  else if (rest === 4 && bossRoad() && !R.gate) { R.gate = true; W.night(true); banner('THE STORM GATE! Night falls on the last bridges of the chapter!'); W.flash(); SFX.wind(); W.gust(4); MUSIC.play('game-music-boss'); }
+  else if (rest === 2) { banner(R.gate ? 'Through the storm: three beams to the market!' : 'The Great Gap! Three beams to the market!'); SFX.page(); MUSIC.play('game-music-boss'); }
   else if (R.move === 'who') { banner('Who’s right? Tap the friend with the right beam.'); }
   else if (R.move === 'pick') { banner('Pick the beam that fits!'); }
   else if (R.move === 'check') { banner('Check the beam! Does it fit?'); }

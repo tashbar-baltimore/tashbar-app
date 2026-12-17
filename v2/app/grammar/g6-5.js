@@ -120,7 +120,7 @@ GRU({
     T('We visited Mr. Gold, the baker.', ['the', 'baker'], APP, '<b>The baker</b> tells who Mr. Gold is.'),
     P(WR, '', ['Dovid, our baker smiled.', 'Dovid, our baker, smiled.', 'Dovid our baker, smiled.'], 1, 'Commas on both sides of <b>our baker</b>.'),
     B('We trust Yehuda, our treasurer.', JA, '<b>Our treasurer</b> renames Yehuda. A comma sets it off.', ['is'], { show: S('We trust Yehuda. Yehuda is our treasurer.') }),
-    W('Who is right?', '<b>Three boys share one locker.</b> How do we write it?', ['Avrumi', 'The boy\'s locker. One owner.'], ['Yehuda', 'The boys locker. No apostrophe.'], 2, 'Three boys own it: <b>the boys\' locker</b>.', { c: ['Binyamin', 'The boys\' locker. Many owners, ending in s.'] }),
+    W('Who is right?', '<b>Three boys share one locker.</b> How do we write it?', ['Binyamin', 'The boy\'s locker. One owner.'], ['Yehuda', 'The boys locker. No apostrophe.'], 2, 'Three boys own it: <b>the boys\' locker</b>.', { c: ['Avrumi', 'The boys\' locker. Many owners, ending in s.'] }),
     F('Tap every possessive spelled right.', ['the boys\' coats', 'the mens\' hats', 'Ezra\'s sign', 'the childrens\' books', 'the families\' gifts'], ['the boys\' coats', 'Ezra\'s sign', 'the families\' gifts'], 'Right: <b>the boys\' coats, Ezra\'s sign, the families\' gifts</b>. It is <b>men\'s</b> and <b>children\'s</b>.')
   ],
   done: { say: 'I can write possessive nouns and appositives!', pic: '/pics/lang-mech7-red-pen-proof.webp', alt: 'A boy circles a word on the sale notice with a red pen',
