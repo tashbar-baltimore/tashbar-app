@@ -717,8 +717,13 @@ For: every lesson teaches its one new thing in order, fairly, with nothing wrong
   word's English meaning showed under it on you-read and check cards before he read it (a give-away): now it shows with his
   right answer (quest.js face(it, later)); "Cover the picture" only when there is one. Meet, model, check, fix-it cards 0-43
   at 1366 looked at: right.
-- NEXT: lessons 44-61 at 1366, then all 62 at 390 (the full run's 390 half uses the new code), then the guide-lines list
-  (OUT/guide-lines.txt) for 2-4-word game hints; fill docs/kriah/LESSONS-LOOK.md.
+- Done (step 4): all 62 at 1366 looked at; 0-34 at 390. Fixed: the General's 42 long openers now <= 6 words (course.js
+  hooks; phase lines in quest.js); siddur lines not printed twice on I do, grown-up reads word by word then smoothly;
+  "you read" grows easy to harder (course.js useFixed `easyFirst`, was shuffled by the day); "What did he say?" offers only
+  look-alikes already taught (app.js twins: it offered Kaf/Chaf in the Veis lesson, Pasach for אָ).
+- NEXT: lessons 35-61 at 390 (run: FROM=35 SIZES=390 OUT=<scratch> node kriah-site/tests/play-lessons.js; ~25 min, run it
+  in the background with a long timeout), look at the sheets (meet, model, fixit, whatdidhesay, check, end), finish the table.
+  Then: play-lessons.js into GitHub's Kriyah screen tests only if SHIP wants it (it takes ~30 min for both sizes; FROM/TO).
 ## Seat CHECK (independent checker; session_01Ranvkke5Z73itnQZdJSvnx, 2026-12-16)
 - Findings, fixes and rebbe questions: `docs/kriah/CHECK.md`.
 - Done: round 1, every item in `brain.js` and every memory-picture line (4 made-up words replaced, the Vov+Cholam beat out,
