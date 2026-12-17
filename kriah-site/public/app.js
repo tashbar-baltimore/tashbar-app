@@ -58,9 +58,9 @@ function save(now){
 function setSaved(ok, e){ const el=document.getElementById('saved'); if(el) el.textContent = ok ? '' : 'Not saved yet: '+(e&&e.message||'no connection')+'. It will try again.';
   if(!ok) setTimeout(()=>save(true), 8000); }
 addEventListener('pagehide', ()=>{ if(saveT){ clearTimeout(saveT); save(true); } });
-async function openBoy(b){ who = b.name; if(window.KKSay) KKSay.name(b.name); BID = b.id; BOY = b; if(!Gate) app.innerHTML = '<section class="panel"><p>Opening...</p></section>';
+async function openBoy(b, then){ who = b.name; if(window.KKSay) KKSay.name(b.name); BID = b.id; BOY = b; if(!Gate) app.innerHTML = '<section class="panel"><p>Opening...</p></section>';
   const [S] = await Promise.all([Store.getState(b.id), Voice.supported() ? Voice.enable() : null]);   // the microphone: his voice lights the gate (nothing is saved by it)
-  K = Brain(S); front(); }
+  K = Brain(S); (then||front)(); }
 /* ---- the front door (gate.js): every day starts at the Royal Gate, then the courtyard ---- */
 const Gate = window.KriahGate;
 function front(){ if(window.KriahHeart) KriahHeart.apply(K.S); if(!Gate) return home(); const w=K.S.withToday;
@@ -581,7 +581,7 @@ const ROLES = [['parent','Parent'],['rebbe','Rebbe or teacher'],['tutor','Tutor'
 const AGREE_V=2;
 function newJoin(adding){ const signedIn = Store.mode==='local' || !!Store.user();
   return {i:0, role: adding ? (localStorage.getItem('kriah:role')||'parent') : null, grade:null, boys:[],
-    flow: adding ? ['name','mic'] : ['who'].concat(signedIn ? [] : ['account'], ['name','mic'])}; }
+    flow: adding ? ['name','mic','start'] : ['who'].concat(signedIn ? [] : ['account'], ['name','mic','start'])}; }
 function joinCard(body){ if(Gate) Gate.close();
   const n = JOIN.flow.length, dots = Array.from({length:n}, (_,k)=>`<i class="${k<=JOIN.i?'on':''}"></i>`).join('');
   app.innerHTML = `<section class="joinpage"><div class="joincard" role="form"><div class="dots" aria-label="Step ${JOIN.i+1} of ${n}">${dots}</div>${body}
@@ -591,7 +591,7 @@ const joinNext = () => { JOIN.i++; joinStep(); };
 function joinStep(){ if(!JOIN) return; const step = JOIN.flow[JOIN.i]; Voice.cancel();
   if(step==='account' && Store.user()) return joinNext();
   if(step==='who'){ joinCard(`<h2>Who is bringing him?</h2><p>Tap one.</p><div class="choices">${ROLES.map(([k,l])=>`<button data-role="${k}" class="${JOIN.role===k?'on':''}">${l}</button>`).join('')}</div>`);
-    app.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{ JOIN.role = b.dataset.role; try{ localStorage.setItem('kriah:role', JOIN.role); }catch(e){} joinNext(); }); return; }
+    app.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{ JOIN.role = b.dataset.role; if(JOIN.role==='rebbe') JOIN.flow = JOIN.flow.filter(x=>x!=='start'); else if(!JOIN.flow.includes('start')) JOIN.flow.push('start'); try{ localStorage.setItem('kriah:role', JOIN.role); }catch(e){} joinNext(); }); return; }
   if(step==='account'){ joinCard(`<h2>Your account</h2><p>So his reading is saved on any phone or computer, and only you see his report.</p>
       <button class="gold" id="g">Continue with Google</button><p class="or">or</p>
       <input class="in" id="em" type="email" placeholder="Your email" autocomplete="email"><input class="in" id="pw" type="password" placeholder="Make a password (8 or more letters)" autocomplete="new-password">
@@ -627,12 +627,19 @@ function joinStep(){ if(!JOIN) return; const step = JOIN.flow[JOIN.i]; Voice.can
         joinNext(); }catch(e){ go.disabled = false; err(e); } };
     const bn = document.getElementById('bn'); if(bn){ bn.focus(); bn.onkeydown = e => { if(e.key==='Enter') go.click(); }; } return; }
   if(step==='mic') return micStep();
+  if(step==='start') return startStep();
 }
+/* the last step for one new boy: where he starts. Just starting: his first lesson. Reads some already: the checkup finds the exact lesson (placement). */
+function startStep(){ const b = JOIN.boys[0], one = esc(b.name);
+  joinCard(`<h2>Where does ${one} start?</h2><p>Tap one.</p><div class="choices"><button data-start="new">He is just starting</button><button data-start="place">He reads some Hebrew</button></div>
+    <p class="muted">Reads some already? A short checkup finds his exact lesson. He reads, you tap.</p>`);
+  app.querySelectorAll('[data-start]').forEach(x=>x.onclick=()=>{ const place = x.dataset.start==='place'; JOIN = null;
+    openBoy(b, place ? () => firstTime(placePage) : null).catch(fail); }); }
 /* the microphone: he says one sound and the bar jumps with his voice. Nobody goes on until it hears him. The one-line agreement (HoS 2026-12-16: no checkbox) is on the same card. */
 function micStep(){ const cloud = Store.mode==='cloud', one = JOIN.boys.length===1 ? esc(JOIN.boys[0].name) : 'him';
   joinCard(`<h2>Turn on the microphone</h2><p>Kriyah Kingdom listens while ${one} reads. The microphone must be on.</p>
     <button class="gold" id="micon">Turn on the microphone</button>
-    <div id="mict" hidden><p>Now have ${one} say this, nice and loud:</p><p class="big"><bdi dir="rtl">אַ</bdi></p>
+    <div id="mict" hidden><p>Now have ${one} say this, nice and loud:</p><p class="big"><bdi dir="rtl">אַ</bdi></p><p class="muted">It sounds like "ah". Say it first; he says it after you.</p>
       <div class="meter" aria-hidden="true"><b></b></div><p class="heard" id="mics" aria-live="polite">Listening...</p></div>
     <div id="micx" hidden><p class="err">The microphone is blocked.</p><ul class="help">
       <li><b>Chromebook or computer:</b> tap the small sign at the left of the web address, and set Microphone to Allow.</li>
@@ -656,6 +663,7 @@ function micStep(){ const cloud = Store.mode==='cloud', one = JOIN.boys.length==
     try{ localStorage.setItem('kriah:agreed', JSON.stringify(consent)); }catch(e){}
     const boys = JOIN.boys, grade = JOIN.grade;
     try{ for(const b of boys){ const S = await Store.getState(b.id); S.consent = consent; if(grade) S.grade = grade; await Store.putState(b.id, S); } }catch(e){ console.warn(e); }
+    if(boys.length===1 && JOIN.flow.includes('start') && !((S0=>S0&&S0.course&&S0.course.at)(await Store.getState(boys[0].id).catch(()=>null)))) return joinNext();   // a new boy: where he starts
     JOIN = null; if(boys.length===1) openBoy(boys[0]).catch(fail); else startPage().catch(fail); };
   if(Voice.stream) listen();   // already on (a second reader): go straight to listening
 }
@@ -861,7 +869,7 @@ function placeEnd(P){ const Y=window.KriahSystem, C=window.KriahCourse, r=Y.plac
     <p>He read <b>${right} of ${P.res.length}</b> right.${r.misses.length?` He slipped on: ${[...new Set(r.misses)].slice(0,6).map(id=>esc(C.skillName(id))).join(', ')}.`:''}</p>
     <p>Start him at <b>${esc(L.t)}</b> (${esc(land.name)}, lesson ${r.start+1} of ${C.SEQ.length}). Everything before it comes back in his warm-ups until it is solid.</p>
     <div class="row"><button class="gold" id="placego">Start him at ${esc(L.t)}</button>${r.start?`<button id="place0">Start at the first lesson</button>`:''}</div></section>`;
-  const done=(i)=>{ if(i) Y.placeApply(K.S, i, today()); save(true); court(); };
+  const done=(i)=>{ if(i) Y.placeApply(K.S, i, today()); save(true); front(); };   // front: a new boy still walks through his gate first; on a day he already did, the courtyard
   document.getElementById('placego').onclick=()=>done(r.start); const z=document.getElementById('place0'); if(z) z.onclick=()=>done(0); }
 /* the gap map names the course lesson that teaches what the gap is about (grown-ups only) */
 function courseFor(h){ const C=window.KriahCourse; if(!C) return ''; const toks=[h.a,h.b,h.step].filter(Boolean);

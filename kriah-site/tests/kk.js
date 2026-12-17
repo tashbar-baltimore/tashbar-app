@@ -21,7 +21,9 @@ async function mic(p, shot){
 }
 async function named(p, name, shot){
   await p.waitForSelector('#bn'); await p.fill('#bn', name); await p.click('[data-grade="1"]'); if (shot) await shot('0b-name'); await p.click('#addb');
-  await mic(p, shot); await p.waitForSelector('.kkname, .kkdoor', {timeout:20000});
+  await mic(p, shot); await p.waitForSelector('[data-start], .kkname, .kkdoor', {timeout:20000});
+  if (await p.$('[data-start]')) { if (shot) await shot('0d-start'); await p.click('[data-start=new]'); }   // a new boy: where he starts (just starting: his first lesson)
+  await p.waitForSelector('.kkname, .kkdoor', {timeout:20000});
 }
 // THE ONE SYSTEM placement (the checkup walks the course): he reads all right, the grown-up starts him at the first lesson; ends on the grown-up page
 async function place(p){
