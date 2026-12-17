@@ -126,7 +126,7 @@ GRU({
     T('Rabbi Rosen thanked every boy at the sale.', ['thanked', 'every', 'boy', 'at', 'the', 'sale'], CP, 'What did he do? <b>thanked every boy at the sale</b>.'),
     B('Hang the scarves on the rack.', MC, 'A command starts with the verb: <b>Hang the scarves on the rack.</b>', ['should', 'hangs'], { show: S('You should hang the scarves on the rack.') }),
     B('Menachem asked if the coats were warm.', TQ, 'It tells what he asked: <b>Menachem asked if the coats were warm.</b>', ['?'], { show: S('Menachem asked: Are the coats warm?') }),
-    W('Who is right?', '<b>The rebbe told us to hang the coats.</b> What kind is it?', ['Avrumi', 'A command. It says hang.'], ['Yehuda', 'A statement. It tells what he said.'], 1, 'It tells what the rebbe said: a <b>statement</b>.', { c: ['Binyamin', 'A question. It asks for help.'] }),
+    W('Who is right?', '<b>The rebbe told us to hang the coats.</b> What kind is it?', ['Yehuda', 'A command. It says hang.'], ['Avrumi', 'A statement. It tells what he said.'], 1, 'It tells what the rebbe said: a <b>statement</b>.', { c: ['Binyamin', 'A question. It asks for help.'] }),
     So('Sort by kind.', KB, [['Ezra asked who baked it.', 0], ['Who baked it?', 1], ['Bake it tonight.', 2], ['What a cake!', 3]], 'Tells: <b>Ezra asked who baked it.</b> Asks: <b>Who baked it?</b> Command: <b>Bake it tonight.</b> Strong feeling: <b>What a cake!</b>')
   ],
   done: { say: 'I can name sentence kinds, subjects and predicates!', pic: '/pics/lang-mech7-coat-rack.webp', alt: 'A boy holds up a warm coat from the rack',
