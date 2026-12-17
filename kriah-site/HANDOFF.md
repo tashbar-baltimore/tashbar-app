@@ -495,6 +495,10 @@ What the HoS asked (2026-12-17): "a real system that works and really takes kids
   next day; a beat is repaired through its newer letter or nekudah (`coreOf`), only if items exist; a repair failed twice stops, becomes
   `S.sys.signs` (shown to the grown-up next: NEXT) and rests 7 days. `SIM_SWEEP=1 node kriah-site/tests/sim-system.js` passes (was 21 fails).
 - Done: "Worth checking" line on the grown-up card (signs); the lesson fix-it shows the newest rule first (hint for him, the rule line for the grown-up).
+- Done (later 2026-12-17): crown jewels when a letter or nekudah turns SOLID (`S.sys.jewels`, lesson end card); Catch also trains the
+  mix-ups tapped in lessons (`S.sys.mix`); a slipping letter he mixes up comes back with its look-alike card first (`L.teach`, quest
+  plan); the old skip offer code (skipTarget, LAND_NEEDS) deleted. play-local follows PROOF's shorter placement (it ends once nothing
+  can change his start). Not looked at as pictures yet: the warm-up look-alike card (it is FRONT's look-alike card, already looked at).
 - **NEXT (SPINE)**: B7 step 2: rankOf = lands passed only; grown-up home's gold = Today's lesson; Today's practice and the race fold
   into the course (race -> Warm-up Garden, never counts); PRACTICE's rule-first Fix it now into quest fix(); a row for each old door in
   `docs/kriah/ONE-LADDER.md` before removal; play-local follows. Then the preview for the HoS (FRONT's notes: how to update the artifact).
