@@ -20,6 +20,7 @@ WSU({
 {
 "bin": "a_e (long a)",
 "tap": "a and silent e",
+"tapSay": "Tap words with long a and silent e.",
 "blank": "a(?<k>[^aeiou]+)e",
 "words": [
 "state",
