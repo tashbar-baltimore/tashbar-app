@@ -238,6 +238,7 @@
     var cur = null;
     function throwSwitch(k, slow) {
       var target = LINE.length ? -Math.atan2(LINE[k], 6) * 0.9 : 0;
+      if (!slow && !reduce) camKick = Math.max(camKick, 0.12);   /* GDIR change 7: the switch throws with a small camera kick */
       tween(slow ? 0.35 : 0.08, function (t) { blade.rotation.y += (target - blade.rotation.y) * ease(t); });
       var L = LEVER[k]; if (L) tween(0.12, function (t) { L.arm.rotation.x = 0.45 - 0.9 * ease(t); }, function () { tween(0.6, function (t) { L.arm.rotation.x = -0.45 + 0.9 * ease(t); }); });
       lampMat.color.set(COLS[k]); lampMat.emissive.set(COLS[k]); sfx('game-sfx-lever', 0.5);

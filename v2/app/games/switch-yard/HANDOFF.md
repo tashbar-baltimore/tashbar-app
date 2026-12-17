@@ -155,4 +155,6 @@ Next after these: g2-23 I and me (pick I/me with "cover the other name"), g2-24 
 - q4 is now after Shabbos ("Shabbos is over. The Night Express takes the families back home."), so the chapters run forward; p4 names a family (the Levi family changes trains); p3 is fresh challah going to town before Shabbos. The chapter finale's gold light stays off on q4 (night).
 - Rules read to hash 5ac8fd788 (MISTAKES 87-89: rhyme, letter asks, plurals; none touch the Switch Yard lines).
 - Chapter finale line built: the last line of each chapter (`boss()`) has more cars (single cars 15, cut lines 20 = 4 cuts), the intro says "Chapter finale: more cars, and the Express takes the trains home.", and 1.5 s in the Express crosses with the banner "Chapter finale! The Express is coming." (short enough for 390). Passing it gives the chapter's gold finale (story step). No timer: the whistle race still only on lines he passed. Looked at HH2 at 390 (intro, first cut, banner).
-- Next (exact): test (running), ask GDIR re-score (SW-GDIR-3), then GDIR change 7 (feel) and 8 (twists).
+- Test on the finale line: 23 ok, 0 FAIL (2026-12-17 08:55 UTC). GDIR change 7 (feel): the switch throws with a small camera kick (the next car already rolls in while the last one couples); no page errors at 1366 and 390 (a lever pulled), full test not re-run for this one line.
+- REVIEW asked: SW-GDIR-3 (re-score story, suspense, feel).
+- Next (exact), after SW-GDIR-3: GDIR change 8 (a twist every 3-5 lines: a guest engine driver, a car with two answers to split), then batch 5 lines.

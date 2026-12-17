@@ -1,0 +1,125 @@
+{
+ "batch": "GRAM-G2-E (grammar g2-26 .. g2-30)",
+ "reviewer": "independent (built no grammar): session_01BjtXCQkc7QuAiGgQWgEtM8, seat FIX4",
+ "date": "2026-12-17",
+ "kind": "lesson review",
+ "how": "Read every item of g2-26..30 with the two-right test (each wrong choice put in; every build swap; every Who's right? reason; every spell item's tiles for another real word that fits). Spell items are dictation (pv.js speaks the word after 450 ms and has Hear it), so a second word from the tiles is a sound-off note, not a wrong answer. G2ONLY g2-26..30: 10 OK, 0 fails at 1366 and 390 with misses; focus.py no line; looked at g2-30 big at 390.",
+ "lessons": {
+  "grammar/g2-26": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right: no open adjective blank; builds have one order; sorts one bin each. Small: L3 spell 'soft' tiles also make 'oat' ('Hop sat on oat hay'); it is spoken, so not a second answer with sound on; swap the a tile."
+  },
+  "grammar/g2-27": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right: a/an only in whole sentences or on cards (the wrong ones are wrong English); the three blanks are pinned by notes; every an word says its vowel."
+  },
+  "grammar/g2-28": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right: each blank says than or of all / of the three; two-name builds show what is true first. Small: L3 spell 'taller' (Pita is ___ than Hop.) has the tiles s and i, which also spell 'stiller', a real comparative that fits; the word is spoken (dictation), so not a second answer with sound on; swap the i tile."
+  },
+  "grammar/g2-29": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right: every adverb build lists its other order in alt; sorts have no word that fits two bins; the Who's right? reasons are believable and the right person rotates."
+  },
+  "grammar/g2-30": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right: every fit blank has a note that leaves one word; the big note is read against 'What really happened'. Small: (1) the three spell items have no note ('Hop is ___ the chair.', 'Hop is ___ the jar.', 'Shmuli looks ___ the table.'), and their tiles also spell on, in and near; the word is spoken, so with sound on there is one answer, but with sound off he has only the sentence: add the meaning note as in the picks ('(Hop is below it.)') and drop the o / a tiles. (2) Big 3, rule 14: at 390 Eli's note shows twice, in the notes panel and again in the tap box (the gr-unit maker point 3L3 raised, open for every tap big moment)."
+  }
+ },
+ "result": "Pass, all five, 0 wrong answers.",
+ "top3_for_builder": [
+  "g2-30: give the three spell items the meaning note the picks have, and drop the tiles that spell on, in, near (sound-off safety).",
+  "g2-28 and g2-26: swap the tiles that make 'stiller' and 'oat'.",
+  "The notes panel and tap box repeat the note at 390 (gr-unit maker point, rule 14)."
+ ]
+}
