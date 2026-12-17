@@ -29,6 +29,11 @@
     I7: [['Adding a negative is taking away.', 'Taking away a negative is adding. Use a number line.'], ['Example: \u22122 + 8. Start at \u22122, move 8 right: 6.', 'Example: 4 \u2212 (\u22123) = 4 + 3 = 7.']],
     I8: [['Multiply or divide the numbers.', 'Two negatives make a positive.'], ['Example: (\u22123) \u00d7 (\u22124) = 12.', 'Example: (\u221220) \u00f7 (\u22125) = 4.']],
     V7: [['Put the number in place of the letter.', '3n means 3 \u00d7 n. \u221a49 asks: what times itself is 49?'], ['Example: n = 2, so 4n + 1 = 4 \u00d7 2 + 1 = 9.', 'Example: \u221a9 = 3, because 3 \u00d7 3 = 9.']],
+    F7: [['Fraction times a whole number: divide by the bottom, times by the top.', 'Dividing by 1/4 asks: how many fourths fit? Times by 4.'], ['Example: 2/3 \u00d7 6. 6 \u00f7 3 = 2, then 2 \u00d7 2 = 4.', 'Example: 2 \u00f7 1/3 = 2 \u00d7 3 = 6.']],
+    RA: [['Adding a negative is taking away. Taking away a negative is adding.', 'Use a number line, with decimals and fractions too.'], ['Example: \u22121.5 + 4.5. Start at \u22121.5, move 4.5 right: 3.', 'Example: 3/5 \u2212 (\u22122/5) = 3/5 + 2/5 = 1.']],
+    RB: [['Multiply or divide the numbers.', 'Two negatives make a positive. Dividing by 1/2 is times 2.'], ['Example: (\u22120.5) \u00d7 (\u22128) = 4.', 'Example: (\u22123) \u00f7 (\u22121/2) = 3 \u00d7 2 = 6.']],
+    S8: [['Times everything in the brackets.', 'Put like terms together: x with x, numbers with numbers.'], ['Example: 2(x + 5) = 2x + 10.', 'Example: 3x + 4x = 7x.']],
+    E8: [['Undo the plus or minus first, on both sides.', 'Then undo the times or divide.'], ['Example: 2x + 1 = 9. Take 1: 2x = 8. Divide by 2: x = 4.', 'Example: x \u00f7 2 + 1 = 6. Take 1: x \u00f7 2 = 5. Times 2: x = 10.']],
     Q7: [['Do the opposite to both sides.', 'Check: put your answer back in.'], ['Example: x + 3 = 10. Take 3 from both sides: x = 7.', 'Example: 2x = 18. Divide both sides by 2: x = 9.']] };
   function steps(it) {
     if (it.op === 'ex') return (EXS[it.lv] || [['Work it out one step at a time.', 'Check your answer.']])[0];

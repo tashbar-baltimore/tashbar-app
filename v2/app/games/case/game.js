@@ -75,10 +75,34 @@ function title() {
   const first = !P.seen;
   const lines = first ? ['Two weeks before Pesach, the tzedakah box is gone from the shul!', 'I am Reb Tzvi of the Herald. Help me read every note in town. One wrong mark can fool everyone.']
     : ['Welcome back, detective!', 'The case is waiting.'];
-  ui.innerHTML = '<div class="cf-title"><h1>The Case Files</h1><p class="cf-sub">Find the mistake. Crack the case.</p>' + bubble(lines) + go(first ? 'Start the case' : 'To the case board') + '</div>';
-  S.speak(lines.join(' ')); W.talk();
-  $('#go').onclick = () => { P.seen = true; save(); if (first) { const n = nextStep(); start(n.lv); } else board(); };
+  ui.innerHTML = '<div class="cf-title"><h1>The Case Files</h1><p class="cf-sub">Find the mistake. Crack the case.</p>' + (first ? '' : bubble(lines)) + go(first ? 'Start the case' : 'To the case board') + '</div>';
+  if (!first) { S.speak(lines.join(' ')); W.talk(); }   /* the first time the story is shown, not read (GSHARED opening) */
+  $('#go').onclick = () => { P.seen = true; save(); if (first) story(() => { const n = nextStep(); start(n.lv); }); else board(); };
 }
+/* The story SHOWN (GSHARED, GREAT-GAMES 1): three paintings that play by themselves, one voice line each, the first time only.
+   Library paintings until the GAME-E4-3 story scenes come (then game-e4-story-open and the c1-c7 scenes take their place). */
+const PIC = { shul: '/pics/kkriyah-shul.webp', street: '/pics/g1-shabbos-street-bg.webp', square: '/pics/g1-clock-tower-town-bg.webp', market: '/pics/g1-market-square-bg.webp',
+  tzvi: '/pics/game-e4-reb-tzvi.webp', boys: '/pics/game-e4-boys.webp', ephraim: '/pics/game-e4-reb-ephraim.webp', baker: '/pics/game-e4-baker.webp', clerk: '/pics/game-e4-clerk.webp', box: '/pics/game-e4-tzedakah-box.webp' };
+const WHO = { tzvi: 'Reb Tzvi of the Herald', boys: 'Avi and Dov', ephraim: 'Reb Ephraim the gabbai', baker: 'The baker', clerk: 'The post office clerk', box: 'The tzedakah box' };
+const who = (k, side, h) => ({ pic: PIC[k], alt: WHO[k], side: side, h: h || 60 });
+function story(done) {
+  if (!window.GKIT) return done();
+  ui.innerHTML = ''; W.shot('title');
+  GKIT.opening({ title: 'The Case Files', music: 'mus-silly-think',
+    scenes: [
+      { bg: PIC.shul, alt: 'The shul, quiet before Pesach', line: 'Two weeks before Pesach, the shul’s tzedakah box is gone!', who: [who('boys', 'right', 52)] },
+      { bg: PIC.street, alt: 'A quiet street of Lanternford', line: 'Reb Tzvi of the Herald reads every note in town.', who: [who('tzvi', 'left', 64)] },
+      { bg: PIC.square, alt: 'The town square with its clock tower', line: 'One wrong mark can fool everyone. Help us find it!', who: [who('tzvi', 'left', 62), who('boys', 'right', 50)] }],
+    onDone: () => { GKIT.music.play(null); done(); } });
+}
+/* the payoff SHOWN on a win: the place, the people of that chapter walk in and cheer, one line, the stars (GSHARED 4) */
+const PAY = { c1: ['market', 'baker'], c2: ['street', 'clerk'], c3: ['street', 'tzvi'], c4: ['square', 'tzvi'], c5: ['street', 'tzvi'], c6: ['shul', 'ephraim'], c7: ['shul', 'ephraim'] };
+function payoff(ch, line, stars, closed, then) {
+  if (!window.GKIT) return then();
+  const p = PAY[ch] || PAY.c1, ppl = closed ? [who('boys', 'left', 52), who('ephraim', 'right', 64)] : [who(p[1], 'left', 62), who('boys', 'right', 50)];
+  GKIT.payoff({ bg: PIC[closed ? 'shul' : p[0]], alt: 'Lanternford', who: ppl, line: line, stars: stars, go: 'Next', jingle: closed ? 'game-sfx-sparkle' : 'game-jingle-chapter', onDone: then });
+}
+/* /sounds/game-sfx-sparkle.mp3 /sounds/game-jingle-chapter.mp3 /sounds/game-sfx-soft-miss.mp3 (the kit's sounds, named in full for the build) */
 
 /* ---------- 2. the case board: seven places in town, their clues ---------- */
 function board() {
@@ -318,8 +342,13 @@ function finish() {
   /* the finale sting: the case closed plays the big winner music; a clue found, the chapter jingle; a level passed, a sparkle */
   const closedNow = r.boss && win && r.ch === 'c7';
   SND.music(closedNow ? 'mus-win-epic' : null, 0.4, false);
-  if (!closedNow && win) SND.play(r.boss ? 'game-jingle-chapter' : 'game-sfx-sparkle', 0.55);
   const again = () => r.boss ? start(null, r.boss) : start(r.lv);
+  if (win && !r.shown) { r.shown = true; const closed = r.boss && r.ch === 'c7';
+    const line = closed ? 'Case closed! The tzedakah box is back, in time for Pesach!' : r.boss ? 'Clue found! It goes up on the case board.' : 'Notes read! They go up on the case board.';
+    const stars = r.boss ? 3 : (ok >= 19 ? 3 : 2); ui.innerHTML = ''; return payoff(r.ch, line, stars, closed, () => endCard(r, html, say, win, again)); }
+  endCard(r, html, say, win, again);
+}
+function endCard(r, html, say, win, again) {
   if (FROM) {
     ui.innerHTML = '<div class="cf-end"><div class="cf-endcard">' + html + '<div class="cf-endbtns">' + go('Back to the lesson') + '<button class="cf-plain" id="toboard">' + (win ? 'Play on' : 'Try again') + '</button></div></div></div>';
     S.speak(say); $('#go').onclick = backToLesson; $('#toboard').onclick = () => { if (!win) return again(); const n = nextStep(); n.done ? board() : n.boss ? start(null, n.boss) : start(n.lv); };
