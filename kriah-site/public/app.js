@@ -202,18 +202,21 @@ function fixIt(it, code, done){
 function next(){ if(RUN && RUN.n%8===0 && RUN.i<RUN.q.length){ const b=Stage.breakTime(RUN.n/8, ()=>{ if(RUN) show(); }); RUN.stop=b.stop; return; } show(); }
 /* Catch the letter: solo, because it trains telling two look-alikes apart by their shape; nobody needs to hear him.
    It takes the pair he mixes up most (letters or nekudos, from his practice), else a pair of letters he has met. It is not counted as reading. */
-function catchPair(){
+function catchPair(round){
   const cnt={}; Object.values(K.S.items||{}).forEach(s=>(s.h||[]).forEach(x=>{ if(x.code&&/^N?TWIN:/.test(x.code)) cnt[x.code]=(cnt[x.code]||0)+1; }));
-  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
-  if(top && top[0].startsWith('NTWIN:')){ const [a,b]=top[0].slice(6).split('|'), tw=ntwinsOf(a).find(x=>x.o===b);   // a nekudah pair: shown under a plain Mem (מָ, מַ)
-    if(N[a]&&N[b]) return {pair:[a,b].map(k=>k==='shuruk'?'מוּ':'מ'+N[k].m), cue:tw?tw.cue:''}; }
-  let pr=top&&top[0].startsWith('TWIN:')?top[0].slice(5).split('|'):null;
+  // his top 3 mix-ups take turns, two rounds each (each look-alike once as the one to catch)
+  const tops=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(e=>e[0]).filter(c=>{ const [a,b]=c.replace(/^N?TWIN:/,'').split('|');
+    return c.startsWith('NTWIN:') ? N[a]&&N[b] : twinsOf(a).some(x=>x.o===b); }).slice(0,3);
+  const top=tops.length ? tops[Math.floor((round||0)/2)%tops.length] : null;
+  if(top && top.startsWith('NTWIN:')){ const [a,b]=top.slice(6).split('|'), tw=ntwinsOf(a).find(x=>x.o===b);   // a nekudah pair: shown under a plain Mem (מָ, מַ)
+    return {pair:[a,b].map(k=>k==='shuruk'?'מוּ':'מ'+N[k].m), cue:tw?tw.cue:''}; }
+  let pr=top?top.slice(5).split('|'):null;
   if(!pr){ const met=K.BANK.filter(i=>i.step==='let'&&K.S.items[i.id]&&K.S.items[i.id].h.length).map(i=>i.show);
     for(const c of met){ const o=twinsOf(c).find(x=>met.includes(x.o)); if(o){ pr=[c,o.o]; break; } } }
   pr=pr||['ב','כ']; const tw=twinsOf(pr[0]).find(x=>x.o===pr[1]);
   return {pair:pr, cue:tw?tw.cue:''}; }
 function catchPage(){
-  const P=catchPair(), round=(K.S.catches||[]).length, pair=round%2?[P.pair[1],P.pair[0]]:P.pair;
+  const round=(K.S.catches||[]).length, P=catchPair(round), pair=round%2?[P.pair[1],P.pair[0]]:P.pair;
   const g=Stage.catchGame(app, pair, P.cue, r=>{
     const day=today(), best=Math.max(0,...(K.S.catches||[]).filter(c=>c.pair===pair.join('|')).map(c=>c.hit)), nb=r.hit>best;
     K.S.catches=(K.S.catches||[]).concat([{day,pair:pair.join('|'),hit:r.hit,miss:r.miss,lost:r.lost}]).slice(-40); save();
