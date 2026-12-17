@@ -34,7 +34,7 @@ function evalx(e) { e = e.replace(/ of /g, ' × ').trim();
   let v = terms[0]; for (let i = 1; i < terms.length; i += 2) v = terms[i] === '+' ? v + terms[i + 1] : v - terms[i + 1];
   return v; }
 /* the answer the '?' must be, from 'LEFT = RIGHT' */
-function solve(left, right) { const v = evalx(left); right = right.replace(/ (cups?|cubes?|inches|pans?|pieces?|feet|dollars|slices)$/, '').trim(); let m;
+function solve(left, right) { const v = evalx(left); right = right.replace(/ (cups?|cubes?|inches|pans?|pieces?|feet|dollars|slices|of a pan)$/, '').trim(); let m;
   if ((m = right.match(/^(\d+) ?\/ ?\?$/))) return m[1] / v;
   if (right === '?') return v;
   if ((m = right.match(/^\? ?\/ ?(\d+)$/))) return v * m[1];
@@ -45,6 +45,8 @@ function solve(left, right) { const v = evalx(left); right = right.replace(/ (cu
 /* a story: the numbers in its words, the operation from its words */
 function storyVal(t) {
   const nums = (t.match(/\d+ and \d+\/\d+|\d+\/\d+|\$?\d+(?:\.\d+)?/g) || []).map(num);
+  if (/ together\. They all cost the same\./.test(t)) return nums[1] / nums[0];   /* '3 scarves cost $7.50 together.' */
+  if (/ share it\.|Each piece is /.test(t)) return nums[0] / nums[1];   /* '1/2 of a pan. 4 boys share it.', '3 pans. Each piece is 1/4 of a pan.' */
   if (/Each | of it\.| of them\./.test(t)) return nums.reduce((a, b) => a * b, 1);   /* 'Each boy gets 2/3 ... 5 boys', 'eats 1/2 of it' */
   if (/ in all\?| altogether\?| how much now\?/i.test(t)) return nums.reduce((a, b) => a + b, 0);
   if (/ left\?/i.test(t)) return nums[0] - nums.slice(1).reduce((a, b) => a + b, 0);
@@ -80,7 +82,7 @@ function checkItem(pg, it) {
     if ((m = say.match(/more or less than (\d+)\?$/))) { const v = evalx(show), w = +m[1], want = near(v, w) ? 'The same as ' + w : v < w ? 'Less than ' + w : 'More than ' + w;
       if (os[it.right] !== want) fail(pg, it, 'size pick wants ' + want); return; }
     if (it.test) { const ok = os.map(it.test); if (!ok[it.right] || ok.filter(x => x).length !== 1) fail(pg, it, 'own test: not exactly one right'); return; }
-    const vals = os.map(o => num(o.replace(/ (cups?|cubes?|times?|pans?|inches)$/, '')));
+    const vals = os.map(o => { const t = o.replace(/ (cups?|cubes?|times?|pans?|inches)$/, ''), v = num(t); return isNaN(v) && /^[\d\/., ×÷+−]+$/.test(t) ? evalx(t) : v; });
     const expr = (show.match(/^[\d\/., ×÷+−of]+$/) && /[×÷+−]| of /.test(show) ? show : '').replace(/ = \?$/, '');
     if (expr && vals.every(v => !isNaN(v))) {
       const want = evalx(expr);
@@ -102,7 +104,7 @@ function checkItem(pg, it) {
     else if (story) want = storyVal(show.split('?')[0] + ' ' + say);
     else if ((m = show.match(/^(.*) = (.*)$/)) && (m[2].indexOf('?') >= 0)) want = solve(m[1], m[2]);
     else if (show.match(/^[\d\/., ×÷+−]+$/)) want = evalx(show);
-    if (story && !isNaN(want)) { const r = show.match(/(\?\/\d+|\d+ \? \d+|1\/\?|\?)( cups?| cubes?| pans?| slices)?$/); if (r) { const v = want; want = solve(String(v), r[1]); } }
+    if (story && !isNaN(want)) { const r = show.match(/(\?\/\d+|\d+ \? \d+|1\/\?|\?)( cups?| cubes?| pans?| slices| pieces| of a pan)?$/); if (r) { const v = want; want = solve(String(v), r[1]); } }
     if (isNaN(want)) { skipped[pg + ' pad: ' + say.slice(0, 50) + ' | ' + show.slice(0, 40)] = 1; return; }
     if (!near(want, it.n)) fail(pg, it, 'pad wants ' + it.n + ' but the screen gives ' + want);
     return;
