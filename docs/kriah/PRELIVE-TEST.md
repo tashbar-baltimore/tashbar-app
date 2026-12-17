@@ -25,7 +25,8 @@
 ## B. Where he starts (the checkup), three boys
 
 6. **A boy who reads nothing yet.** At sign-up, "He reads some Hebrew" (or later: For grown-ups, "Checkup"), start. Tap "Not yet" on the first cards.
-   *Should:* it stops kindly after a few misses and starts him at the first lesson (Alef).
+   *Should:* after his first "Not yet" on the first card it ends at once, kindly (no long string of misses), and starts him at the
+   first lesson (Alef).
 7. **A boy who knows his letters but not the nekudos.** Tap "Right" on every letter, then "Not yet" when nekudos start.
    *Should:* "Where he starts" names a lesson with nekudos, says why in one line, and offers "Start at the first lesson" too.
    Nothing moves until you choose.
