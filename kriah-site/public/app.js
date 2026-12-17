@@ -301,7 +301,10 @@ function buildWords(){
     for(let i=Math.max(0,C.at(K.S)-1); i>=0; i--){ const L=I.ITEMS[C.SEQ[i].id]; if(!L) continue;
       ['youdo','wedo','check','check2','ido'].forEach(k=>(L[k]||[]).forEach(it=>{ const w=String(it.show||'').normalize('NFC'), n=piecesOf(w).length;
         if(it.kind==='pick'||/\s/.test(w)||seen.has(w)||n<2||n>5||!C.can(w,G)) return; seen.add(w); xs.push({show:w, say:it.say}); })); }
-    const r=((K.S.builds||[]).length*8)%Math.max(1,xs.length); return xs.slice(r).concat(xs.slice(0,r)).slice(0,8); }
+    const r=((K.S.builds||[]).length*8)%Math.max(1,xs.length), turn=xs.slice(r).concat(xs.slice(0,r));
+    // THE ONE SYSTEM: up to 4 words with a letter, nekudah or rule slipping in his record come first (the rest by turns, as before)
+    const Y=window.KriahSystem, weak=w=>{ try{ return !!K.S.sys && [...C.skillsOf(w.show)].some(id=>/^(L|N|RU):/.test(id) && ['slipping','missed'].includes(Y.state(K.S,id))); }catch(e){ return false; } };
+    const wk=Y ? turn.filter(weak).slice(0,4) : []; return wk.concat(turn.filter(w=>!wk.includes(w))).slice(0,8); }
   const known=new Set(K.BANK.filter(i=>BUILD_STEPS.includes(i.step)&&['RIGHT','FAST','KEPT'].includes(K.status(i.id))).map(i=>i.step));
   if(!known.size && K.S.checkupDone) known.add('two');
   const xs=K.BANK.filter(i=>known.has(i.step)&&piecesOf(i.show).length>=2&&piecesOf(i.show).length<=5);
@@ -381,8 +384,11 @@ function pegRound(){   // letters and nekudos he has met; a nekudah is asked amo
   const mix=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
   const L=uniq.filter(i=>i.step==='let'), Nk=uniq.filter(i=>i.step==='nek'), ok=xs=>xs.length>=3?xs:[];
   // the letters and nekudos he mixes up (from his practice) come first, so the round works on them
-  const mixL=new Set(), mixN=new Set(); Object.values(K.S.items||{}).forEach(s=>(s.h||[]).forEach(x=>{ const m=/^(N?)TWIN:(.+)$/.exec(x.code||''); if(m) m[2].split('|').forEach(k=>(m[1]?mixN:mixL).add(k)); }));
-  const isMix=i=>i.step==='nek'?mixN.has(i.neks[0]):mixL.has(i.parts[0]||i.show), first=xs=>mix(xs.filter(isMix)).concat(mix(xs.filter(i=>!isMix(i))));
+  const mixL=new Set(), mixN=new Set(), code=c=>{ const m=/^(N?)TWIN:(.+)$/.exec(c||''); if(m) m[2].split('|').forEach(k=>(m[1]?mixN:mixL).add(k)); };
+  Object.values(K.S.items||{}).forEach(s=>(s.h||[]).forEach(x=>code(x.code))); Object.keys((K.S.sys||{}).mix||{}).forEach(code);   // and the mix-ups the grown-up tapped in his lessons (THE ONE SYSTEM)
+  // THE ONE SYSTEM: his slipping (or not yet right) letters and nekudos come first of all, then his mix-ups, then the rest
+  const C=window.KriahCourse, Y=window.KriahSystem, weak=i=>{ try{ if(!C||!Y||!K.S.sys) return false; const st=Y.state(K.S, C.sid(i.step==='nek'?i.neks[0]:(i.parts[0]||i.show))); return st==='slipping'||st==='missed'; }catch(e){ return false; } };
+  const isMix=i=>i.step==='nek'?mixN.has(i.neks[0]):mixL.has(i.parts[0]||i.show), first=xs=>mix(xs.filter(weak)).concat(mix(xs.filter(i=>!weak(i)&&isMix(i))), mix(xs.filter(i=>!weak(i)&&!isMix(i))));
   const nq=ok(Nk).length?Math.min(3,Nk.length):0, pick=first(ok(L)).slice(0,8-nq).concat(first(ok(Nk)).slice(0,nq)), qs=first(pick);
   return {pool:ok(L).concat(ok(Nk)), L, Nk, qs}; }
 function pegsPage(){
@@ -984,5 +990,5 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-go]'
 function fail(e){ app.innerHTML = `<section class="panel"><h2>Something did not load</h2><p>${esc(e&&e.message||e)}</p><div class="row"><button class="gold" onclick="location.reload()">Try again</button></div></section>`; }
 
 Store.onUser(u => { drawAcct(); if(JOIN){ if(u && JOIN.flow[JOIN.i]==='account') JOIN.i++; return joinStep(); } if(!u) welcome(); else if(!BID) startPage().catch(fail); });
-window.__kriah = {get K(){return K;}, RANKS, rankOf: ()=>K&&rankOf(K), Brain, Store, summaryOf: ()=>K&&summaryOf(K), piecesOf};
+window.__kriah = {get K(){return K;}, RANKS, rankOf: ()=>K&&rankOf(K), Brain, Store, summaryOf: ()=>K&&summaryOf(K), piecesOf, buildWords, pegRound, traceList};
 })();

@@ -36,5 +36,11 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
    await p.waitForTimeout(1700); }
  ok(firsts.every(x=>pr.includes(x)), vp.width+': his mix-up '+pr.join(' / ')+' comes first (got '+firsts.join(', ')+')');
  await p.click('.pegq [data-go=home]');
+ // THE ONE SYSTEM (seat THE WARM-UP GARDEN): a letter slipping in his one record comes first of all, before his mix-ups
+ const sl=await p.evaluate(pr=>{ const K=window.__kriah.K, C=window.KriahCourse, L=K.BANK.filter(i=>i.step==='let').map(i=>i.parts[0]||i.show).filter(x=>!pr.includes(x));
+   const x=L[Math.floor(L.length/2)]; K.S.sys.r[C.sid(x)]=[[1,true,0,'l'],[2,false,0,'l'],[3,false,0,'l']]; return x; }, pr);
+ await KK.garden(p,'pegs'); await p.waitForSelector('.pegq .pchoice:not([disabled])');
+ { const f=(await p.textContent('.pegq .big')).trim(); ok(f===sl, vp.width+': his slipping letter '+sl+' comes first (got '+f+')'); }
+ await p.click('.pegq [data-go=home]');
  await p.close(); }
 ok(!errs.length,'no errors in the console '+errs.join('|')); await b.close(); srv.close(); process.exit(bad?1:0); })();
