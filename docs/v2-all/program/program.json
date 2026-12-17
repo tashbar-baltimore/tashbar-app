@@ -1507,7 +1507,9 @@
       "skill": "Time to the minute, elapsed time",
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g3-math/time3.html",
+      "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
      },
      {
       "skill": "Multiply 2- and 3-digit by 1-digit",
@@ -1533,25 +1535,33 @@
       "skill": "Lines, angles, polygons, triangles, quadrilaterals",
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g3-math/geo3.html",
+      "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
      },
      {
       "skill": "Perimeter",
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g3-math/per3.html",
+      "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
      },
      {
       "skill": "Length, capacity, weight: change units",
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g3-math/unit3.html",
+      "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
      },
      {
       "skill": "Tenths and hundredths; money as decimals",
       "lesson": "",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
-      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)"
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g3-math/dec3.html",
+      "status": "built: Level 3 batch (2L), waits for review (MATH-L3-G)"
      }
     ],
     "4": [
