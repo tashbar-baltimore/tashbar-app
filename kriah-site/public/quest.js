@@ -188,7 +188,7 @@ function end(s, stage, ad){
     ${r.pass && nextL ? `<p class="qnext">Next: <b>${esc(nextL.t)}</b></p>` : !r.pass ? '<p class="qnext">Tomorrow we practice this again, and it will get easy.</p>' : ''}`, 'end');
   snd(r.pass ? 'open' : 'jewel', 3);
   const R = Q.W.R; for(let k=0;k<(r.pass?5:2);k++) setTimeout(() => R.burst(innerWidth*(.2+.6*Math.random()), innerHeight*(.25+.3*Math.random()), 60, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 420, 1.4, 80), k*350);
-  say(r.pass ? (r.landDone ? 'The castle opens for you! A whole land of the kingdom!' : `Well done, ${o.name}! A new jewel for your crown.`) : 'I am proud of you. Tomorrow it gets easier!');
+  say(r.pass ? (r.landDone ? 'The castle is yours!' : `Well done, ${o.name}! A new jewel for your crown.`) : 'I am proud of you. Tomorrow it gets easier!');
   if(r.pass && r.landDone){ const pic = r.land.pic + '-open'; const v = document.createElement('div'); v.className = 'qcastle'; v.innerHTML = `<i style="background-image:url('${GK().art(pic)}')"></i>`; (Q.W.sc || Q.W.host).appendChild(v); requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add('in'))); }
   ad.hidden = true;
   go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; Q = null; GK().close(); oo.onDone(res); }, 1600);
