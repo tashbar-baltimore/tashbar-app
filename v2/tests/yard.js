@@ -159,8 +159,52 @@ module.exports = async function (browser) {
       else out.oks.push('Yard K3 at 390: no beam buttons, his ' + k + ' blocks stay; only blocks on make the beam');
     } catch (e) { out.fails.push('Yard K3: ' + String(e).slice(0, 200)); }
     await ctx.close(); }
+  if (process.env.YARD_ONLY === 'race') { await race(1366, 768, [3]); await race(390, 844, []); return out; }   /* only the Gate Raising */
   await taps('J3', 3); await taps('E2', 2); await taps('C1', 3); await taps('E1', 3); await taps('J4', 3); await taps('A4', 3); await taps('A1', 4); await taps('A5', 2); await taps('A3', 2); await taps('A2', 2); await taps('A6', 3);
   await taps('K3', 3); await taps('K4', 3); await taps('K2', 2);   /* The Tiny Yard (YARD-K) */
+  /* 4. The Gate Raising (GDIR suspense, 2026-12-17): the piers stand, each right load sets an arch stone, the 9th first-try right the gold keystone;
+        a win shows the family walking in through the gate (Skip only), then the end card */
+  async function race(w, h, miss) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = w + 'x' + h + ' Gate Raising';
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    try {
+      await pg.goto('http://v2.test/games/yard/index.html'); await pg.waitForFunction(() => window.__yard, null, { timeout: 60000 });
+      await pg.evaluate(() => window.__yard.start(null, true));
+      const st0 = await pg.evaluate(() => window.__yard.W.stats().stones); if (st0 !== 18) out.fails.push('Yard ' + tag + ': the piers should stand at the start (18 stones), found ' + st0);
+      let keyEarly = false;
+      for (let k = 0; k < 12; k++) {
+        await pg.waitForFunction(() => { const s = window.__yard.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
+        const s = await pg.evaluate(() => { const s = window.__yard.state(); return { R: !!s.R, right: s.R && s.R.right, cur: s.cur, again: /Again/.test((document.querySelector('.yd-qt small') || {}).textContent || '') }; });
+        if (!s.R) break;
+        if (s.right < 9 && await pg.evaluate(() => window.__yard.W.keyIn())) keyEarly = true;
+        const right = B.judge(s.cur.lv, s.cur.i, '__').right, m = !s.again && miss.indexOf(k) >= 0;
+        const v = m ? (s.cur.op === 'order' ? right.split(', ').reverse().join(', ') : String(Number(right) + 10)) : right;
+        const seq0 = await pg.evaluate(() => window.__yard.state().seq);
+        await pg.evaluate(v => window.__yard.send(v), v);
+        if (m) { await pg.waitForSelector('#gotit', { timeout: 30000 }); await pg.click('#gotit'); }
+        else await pg.waitForFunction(q => !window.__yard.state().R || window.__yard.state().seq !== q, seq0, { timeout: 60000 });
+      }
+      if (keyEarly) out.fails.push('Yard ' + tag + ': the keystone went in before the 9th first-try right load');
+      await pg.waitForSelector('.yd-walk', { timeout: 30000 }).catch(() => {});
+      if (!await pg.$('.yd-walk')) out.fails.push('Yard ' + tag + ': a win did not show the family walking in');
+      else { if (!await pg.evaluate(() => window.__yard.W.keyIn())) out.fails.push('Yard ' + tag + ': won, but the keystone is not in');
+        await pg.waitForTimeout(3000); if (process.env.YARD_SHOT) await pg.screenshot({ path: process.env.YARD_SHOT + '-' + w + '-race-walk.png' }); }
+      await pg.waitForSelector('.yd-endcard', { timeout: 15000 }).catch(() => {});
+      const end = await pg.textContent('.yd-endcard').catch(() => '');
+      if (!/gate is raised/.test(end)) out.fails.push('Yard ' + tag + ': the end card does not say the gate is raised: ' + end.slice(0, 80));
+      if (/the The/i.test(end)) out.fails.push('Yard ' + tag + ': the end card says "the The"');
+      if (process.env.YARD_SHOT) await pg.screenshot({ path: process.env.YARD_SHOT + '-' + w + '-race-end.png' });
+      if (errs.length) out.fails.push('Yard ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
+      else out.oks.push('Yard ' + tag + ': arch stone by stone, keystone on the 9th right, the family walks in, end card');
+    } catch (e) { out.fails.push('Yard ' + tag + ': ' + String(e).slice(0, 200)); }
+    await ctx.close();
+  }
+  await race(1366, 768, [3]);
+  await race(390, 844, []);
   await play(1366, 768, 'B1', 30, [2, 9]);
   await play(390, 844, 'C2', 4, [1]);
   await play(390, 844, 'J1', 3, [0]);

@@ -102,9 +102,15 @@ export async function createYard(canvas) {
   const stoneM = mat('dressed-stone', 1, 1), stoneTop = new THREE.MeshStandardMaterial({ map: tex('goldstone', 1), color: 0xffe9a8, roughness: 0.6, metalness: 0.15, emissive: 0x332200 });
   const footing = box(9, 0.4, 2.6, mat('sandstone', 4, 1)); footing.position.y = 0.2; gateG.add(footing);
   const COURSES = 9, SW = 1.5, SH = 0.62;
-  const slots = [];   /* 20 stones: 9 courses x 2 piers, then the 2 lintel halves */
+  let slots = [];   /* 20 stones: 9 courses x 2 piers, then the 2 lintel halves; in the Gate Raising the piers stand and 9 arch stones go up (archMode) */
   for (let c = 0; c < COURSES; c++) for (const side of [-1, 1]) slots.push({ x: side * 2.6 + (c % 2 ? 0.05 : -0.05) * side, y: 0.4 + SH / 2 + c * SH, w: SW, h: SH, d: 1.6 });
   slots.push({ x: -1.4, y: 0.4 + COURSES * SH + 0.35, w: 3.6, h: 0.7, d: 1.7 }, { x: 1.4, y: 0.4 + COURSES * SH + 0.35, w: 3.6, h: 0.7, d: 1.7 });
+  const LINTEL = slots, PIER = slots.slice(0, COURSES * 2), ARCH = [];
+  /* the Gate Raising (GREAT-GAMES 2, GDIR re-score: "the gate never becomes a gate"): a round arch over the two piers, 9 stones laid from both sides
+     upward, the 9th the keystone at the top; ARCH order: left, right, left, right ... keystone */
+  { const top = 0.4 + COURSES * SH, R = 2.6, N = 9, order = [0, 8, 1, 7, 2, 6, 3, 5, 4];
+    order.forEach(k => { const a = Math.PI - (k + 0.5) * Math.PI / N, key = k === 4;
+      ARCH.push({ x: Math.cos(a) * R, y: top + Math.sin(a) * R, w: key ? 1.05 : 0.88, h: key ? 0.95 : 0.72, d: 1.6, r: a - Math.PI / 2 }); }); }
   const laid = [];
   /* wooden scaffold beside the gate */
   const plank = mat('planks', 1, 3);
@@ -281,6 +287,7 @@ export async function createYard(canvas) {
     else if (kind === 'wagon') { cam.tp.set(0.3, tall ? 5.6 : 4.4, tall ? 13 : 10.2); cam.tl.set(0.3, tall ? 0.8 : 1.1, -0.8); }
     else if (kind === 'wide') { cam.tp.set(0, tall ? 11 : 6.2, tall ? 27 : 14.5); cam.tl.set(0, tall ? 1.6 : 2.2, -4); }
     else if (kind === 'miss') { cam.tp.set(0.3, tall ? 5.2 : 3.6, tall ? 11.6 : 8.2);   /* a phone sees the whole wagon (YARD-R15) */ cam.tl.set(0.3, 0.5, -0.2); }   /* a wrong load: close on the wagon, the ground in view (RULES 15) */
+    else if (kind === 'arch') { cam.tp.set(0.6, tall ? 5.2 : 3.8, tall ? 12.5 : 6.8); cam.tl.set(0, tall ? 4.8 : 4.6, -10); }   /* the raised gate, the family coming through it */
     else if (kind === 'gate') { cam.tp.set(-1.5, 4.8, 5.5); cam.tl.set(0, 3.2, -9); }
     else if (kind === 'title') { cam.tp.set(-9, 5.5, 14); cam.tl.set(0, 3, -7); }
   }
@@ -295,7 +302,7 @@ export async function createYard(canvas) {
     lift = { w, stage: 0, k: 0, onDone, onLifted };
   }
   function setStone(i, gold) {
-    const s = slots[i]; if (!s) return null; const m = box(s.w, s.h, s.d, gold ? capM : stoneM); m.position.set(s.x, s.y + 1.2, 0); gateG.add(m); laid.push({ m, y: s.y, k: 0 }); dust(s.x, s.y + 0.2, -9 + 1, 16); return m;
+    const s = slots[i]; if (!s) return null; const m = box(s.w, s.h, s.d, gold ? capM : stoneM); m.position.set(s.x, s.y + 1.2, 0); if (s.r) m.rotation.z = s.r; gateG.add(m); laid.push({ m, y: s.y, k: 0 }); dust(s.x, s.y + 0.2, -9 + 1, 16); return m;
   }
   function gateTo(n, gold) { while (laid.length > n) { const l = laid.pop(); gateG.remove(l.m); } for (let i = laid.length; i < Math.min(n, slots.length); i++) { setStone(i, gold && i >= slots.length - 2); laid[i].k = 1; laid[i].m.position.y = laid[i].y; } }
 
@@ -349,6 +356,10 @@ export async function createYard(canvas) {
         if (Math.abs(proj.x) < 0.8 && proj.y > -0.3 && proj.y < 0.35) break; find.x = -6 + Math.random() * 12; find.z = -3 + Math.random() * 6; } find.ok = true; }
     if (find) { find.t += dt; if (Math.random() < dt * 14) emit(GL, find.x, 0.15, find.z, 4, 0.5, 2.2); }   /* the lost tool glints */
     workers.position.y = Math.abs(Math.sin(t * 1.6)) * 0.04; family.position.y = Math.abs(Math.sin(t * 0.9 + 1)) * 0.03; mule.scale.y = 1.55 * (1 + Math.sin(t * 1.1) * 0.012);   /* the painted people breathe and shift (GREAT-GAMES 3) */
+    if (walk) { walk.t += raw; const P = walk.path, seg = Math.min(P.length - 2, Math.floor(walk.t / walk.leg)), f = Math.min(1, walk.t / walk.leg - seg);   /* the family walks in through the new arch */
+      family.position.x = P[seg][0] + (P[seg + 1][0] - P[seg][0]) * f; family.position.z = P[seg][1] + (P[seg + 1][1] - P[seg][1]) * f;
+      family.position.y = (Math.abs(family.position.z + 9) < 1.3 ? 0.4 : 0) + (walk.t < walk.leg * (P.length - 1) ? Math.abs(Math.sin(walk.t * 7)) * 0.07 : 0);   /* up over the gate's footing */ workers.position.y = Math.abs(Math.sin(t * 8)) * 0.12;
+      if (Math.random() < raw * 6) emit(DU, family.position.x, 0.05, family.position.z, 2, 0.5, 0.3); }
     if (foreman) { foreman.scale.setScalar(talk > 0 ? 1 + Math.abs(Math.sin(t * 5)) * 0.03 : 1); foreman.rotation.y += ((talk > 0 ? -0.9 : -0.5 + Math.sin(t * 0.4) * 0.25) - foreman.rotation.y) * Math.min(1, dt * 3); foreman.position.y = Math.abs(Math.sin(t * 1.2)) * 0.015; }   /* he looks about, turns to the wagon when he calls an order */
     if (boy && cheer <= 0) boy.rotation.y = 0.25 + Math.sin(t * 0.5) * 0.18;
     /* a miss: the boy scratches his head, the foreman shakes his (GREAT-GAMES 6: a little funny, never shaming) */
@@ -365,7 +376,7 @@ export async function createYard(canvas) {
     if (dt > 1 / 22) slowT += dt; else slowT = Math.max(0, slowT - dt * 0.5);
     if (slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); if (pr <= 0.9) renderer.shadowMap.enabled = false; resize(); slowT = 0; }
   }
-  let oops = 0, gearLan = false, duskK = 0, wind = 1, find = null, DAY = DAYS.B, cheer = 0, talk = 0, kick = 0, SFX_FALL = () => {};
+  let walk = null, oops = 0, gearLan = false, duskK = 0, wind = 1, find = null, DAY = DAYS.B, cheer = 0, talk = 0, kick = 0, SFX_FALL = () => {};
   requestAnimationFrame(loop);
 
   const proj = new THREE.Vector3();
@@ -386,7 +397,11 @@ export async function createYard(canvas) {
     follow() { cam.pos.x -= 5; cam.pos.z += 1.5; },   /* the camera rides in with the wagon (GREAT-GAMES 3: varied camera) */
     shot, wagonsIn, setLoad, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
     stones() { return laid.length; },
-    lay(gold) { const i = laid.length; if (i >= slots.length) return; const m = setStone(i, gold); const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
+    /* the Gate Raising: piers up, the arch stones next (on), or the everyday gate with its lintel (off); never while stones are laid */
+    archMode(on) { gateTo(0); slots = on ? PIER.concat(ARCH) : LINTEL; if (!on) { walk = null; family.position.set(2.6, 0, -11.4); } },
+    keyIn() { return slots === LINTEL ? false : laid.length >= slots.length; },
+    walkIn() { family.position.set(1.2, 0, -12.6); walk = { t: 0, leg: 1.5, path: [[1.2, -12.6], [0, -10.6], [0, -7.4], [0.9, -5.6]] }; },
+    lay(gold, key) { const i = laid.length; if (i >= slots.length) return; if (slots !== LINTEL && i === slots.length - 1) { if (!key) return; gold = true; }   /* the keystone only on the winning load, always gold */ const m = setStone(i, gold); const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
     cheer() { cheer = 1.4; }, oops() { oops = 1.6; }, talk() { talk = 2.2; }, kick(k) { kick = k || 0.35; },   /* a small camera kick when a stone lands (GREAT-GAMES 5) */
     upgrades(u) { awning.visible = !!u.awning; gearLan = !!u.lanterns; lanterns.forEach(l => l.visible = gearLan || duskK > 0.5); hoistSpeed = u.fast ? 1.6 : 1; capM.color.set(u.gold ? 0xffd66b : 0xffe9a8); },
     /* where a wagon is on the screen (taps, sparks, coins) */
