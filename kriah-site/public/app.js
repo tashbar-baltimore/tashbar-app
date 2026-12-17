@@ -343,7 +343,7 @@ function buildPage(){
       else { slip=true; miss++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); Game.Sound.play('sfx-pop-2');
         const h=app.querySelector('.bhint'); h.textContent=t.i<0&&tw?`Look again: ${tw.cue}`:'Look again. Right to left.'; } });
     // his first 3 games: the hand SHOWS where to start and which piece goes first (WORLD-PLAN section 8: a non-reader is shown, not told)
-    if(n===0 && (K.S.builds||[]).length<3) Stage.demo([[app.querySelector('.slot[data-s="0"]'), 'Start here!'], [app.querySelector(`.btile[data-k="${tiles.findIndex(t=>t.i===0)}"]`), 'Find this piece!'], [app.querySelector('.slot[data-s="0"]'), 'Put it here!']], ()=>{}, ()=>!!app.querySelector('.build')); };
+    if(n===0) Stage.demo([[app.querySelector('.slot[data-s="0"]'), 'Start here!'], [app.querySelector(`.btile[data-k="${tiles.findIndex(t=>t.i===0)}"]`), 'Find this piece!'], [app.querySelector('.slot[data-s="0"]'), 'Put it here!']], ()=>{}, ()=>!!app.querySelector('.build'), (K.S.builds||[]).length>=3); };   // after 3 rounds: no hand, the ear still has the direction
   const end=()=>{ const day=today(), best=Math.max(0,...(K.S.builds||[]).map(b=>b.clean)), nb=clean>best;
     K.S.builds=(K.S.builds||[]).concat([{day,clean,miss,of:ws.length}]).slice(-40); save();
     const stars=clean===ws.length?3:clean>=ws.length-2?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
@@ -417,7 +417,7 @@ function pegsPage(){
         app.querySelector('.bhint').textContent=P.line; app.querySelectorAll('.pchoice').forEach(c=>c.disabled=true); n++; setTimeout(()=>n<R.qs.length?one():end(), 1600); }
       else { slip=true; b.disabled=true; b.classList.add('wrongpick'); Game.Sound.play('sfx-pop-2'); app.querySelector('.bhint').textContent=`That one is ${pegFor(x).name}. Look again.`; } });
     // his first 3 games: the hand shows the letter, then sweeps the pictures (it does not pick one for him)
-    if(n===0 && (K.S.pegrevs||[]).length<3) Stage.demo([[app.querySelector('.kid .big'), 'Look at this one.'], ...[...app.querySelectorAll('.pchoice')].map((b,k)=>[b, k ? '' : 'Which picture goes with it?'])], ()=>{}, ()=>!!app.querySelector('.pegq')); };
+    if(n===0) Stage.demo([[app.querySelector('.kid .big'), 'Look at this one.'], ...[...app.querySelectorAll('.pchoice')].map((b,k)=>[b, k ? '' : 'Which picture goes with it?'])], ()=>{}, ()=>!!app.querySelector('.pegq'), (K.S.pegrevs||[]).length>=3); };
   const end=()=>{ const day=today(), best=Math.max(0,...(K.S.pegrevs||[]).map(b=>b.clean)), nb=clean>best;
     K.S.pegrevs=(K.S.pegrevs||[]).concat([{day,clean,of:R.qs.length}]).slice(-40); save();
     const stars=clean===R.qs.length?3:clean>=R.qs.length-2?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
@@ -479,7 +479,7 @@ function race(){
  const start=()=>{ if(tick) return; t0=performance.now(); tick=setInterval(()=>{ left--; const el=app.querySelector('.timer'); if(el) el.textContent=left; if(left<=0) end(); },1000); };
  RUN={race:true,stop:()=>{ clearInterval(tick); tick=-1; }}; draw();
  // his first 3 races: the hand shows what to do before the clock starts (WORLD-PLAN 8.4: shown, not written)
- if((K.S.races||[]).length<3) Stage.demo([[app.querySelector('.kid .big'), 'Read it out loud!'], [app.querySelector('.timer'), 'Fast, before the clock!']], start, () => !!app.querySelector('.timer') && tick!==-1); else start();
+ Stage.demo([[app.querySelector('.kid .big'), 'Read it out loud!'], [app.querySelector('.timer'), 'Fast, before the clock!']], start, () => !!app.querySelector('.timer') && tick!==-1, (K.S.races||[]).length>=3);
 }
 function summary(){
  const H=K.holes(), st=id=>K.status(id), lines=[];

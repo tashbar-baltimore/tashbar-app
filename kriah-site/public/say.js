@@ -51,6 +51,8 @@ const Say = {
   label(t){ t = norm(t); const now = Date.now(); if(!t || (t === lbl && now - lblT < 1500)) return ''; lbl = t; lblT = now;
     if(muted()) return ''; const s = syn(), m = machineOk(t); if(!s || !m) return '';
     try { s.cancel(); const u = new SpeechSynthesisUtterance(m); if(voice) u.voice = voice; u.lang = (voice && voice.lang) || 'en-US'; u.rate = .95; s.speak(u); return 'machine'; } catch(e){ return ''; } },
+  /* a game's direction, said by the showing hand (or not at all after his first rounds): the ear says it again (REVIEW 2026-12-17) */
+  hold(t){ t = norm(t); if(t){ last = t; lastHeb = false; } return t; },
   again(){ return last ? this.speak(last, lastHeb) : ''; },
   last(){ return last; },
   machineOk };

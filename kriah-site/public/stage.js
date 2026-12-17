@@ -107,7 +107,9 @@ const Stage = {
   /* Catch the letter: he plays alone. Look-alikes fall from the sky; he taps only the one on the crown.
      A wrong tap shows him which letter it was (no buzzer). It trains telling the two apart by shape. */
   /* show, don't write: a glowing hand moves to each target in turn, taps it (a ring), and the General's voice says the line (say.js) */
-  demo(steps, done, ok){ const h=document.createElement('div'); h.className='kkhand'; h.setAttribute('aria-hidden','true'); h.textContent='\u{1F446}'; document.body.appendChild(h);
+  /* quiet (after his first rounds): no hand, but the direction is still what the ear says again (REVIEW 2026-12-17: the ear said the courtyard's old line) */
+  demo(steps, done, ok, quiet){ if(window.KKSay && KKSay.hold) KKSay.hold(steps.map(s=>s[1]).filter(Boolean).join(' ')); if(quiet) return done();
+    const h=document.createElement('div'); h.className='kkhand'; h.setAttribute('aria-hidden','true'); h.textContent='\u{1F446}'; document.body.appendChild(h);
     let k=0; const fin=()=>{ h.remove(); done(); };
     const next=()=>{ if(ok && !ok()) return h.remove(); if(k>=steps.length) return fin(); const [el, line]=steps[k++]; if(!el) return next(); const m=rectMid(el);
       h.style.left=(m.x-18)+'px'; h.style.top=(m.y+m.h/2+6)+'px'; h.classList.add('on'); el.classList.add('kkshown');
@@ -139,8 +141,7 @@ const Stage = {
     const go=()=>{ if(!alive) return; tick=setInterval(()=>{ left--; const t=app.querySelector('.ctimer'); if(t) t.textContent=left; if(left<=0){ stop(); field.querySelectorAll('.orb').forEach(x=>x.remove()); onEnd({hit,miss,lost}); } },1000);
       drop(); };
     // a boy who cannot read is SHOWN what to do (WORLD-PLAN section 8): a glowing hand points at the one to catch, then the one to leave
-    if(opts && opts.demo) Stage.demo([[app.querySelector('.crownbox .want'), 'Catch this one!'], [app.querySelector('.crownbox .not'), 'Not this one!']], go, () => alive);
-    else go();
+    Stage.demo([[app.querySelector('.crownbox .want'), 'Catch this one!'], [app.querySelector('.crownbox .not'), 'Not this one!']], go, () => alive, !(opts && opts.demo));
     return { stop };
   },
 };

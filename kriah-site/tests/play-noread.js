@@ -57,6 +57,9 @@ const NAMES=/\b(Alef|Beis|Veis|Gimmel|Daled|Hei|Vov|Zayin|Ches|Tes|Yud|Kaf|Chaf|
     await p.goto(url); await p.waitForSelector('[data-boy], .kkname, .kkdoor',{timeout:20000}); if(await p.$('[data-boy]')) await p.click('[data-boy]',{force:true}); await KK.passGate(p); await KK.garden(p,'catch'); await p.waitForSelector('.crownbox');
     ok(await p.waitForSelector('.kkhand.on',{timeout:4000}).then(()=>true,()=>false), `${W}: Catch the letter opens with the hand that shows what to catch`);
     await p.waitForTimeout(3500); ok((await p.$$('.orb')).length>0, `${W}: then the game starts`);
+    // the ear on the game says the game's direction again, not the courtyard's last line (REVIEW 2026-12-17)
+    await p.evaluate(()=>{ __given.length=0; }); await p.click('#kkear',{force:true}).catch(()=>{});
+    ok(await p.waitForFunction(()=>__given.some(t=>/Catch this one/.test(t)), null, {timeout:3000}).then(()=>true,()=>false), `${W}: the ear in Catch says "Catch this one! Not this one!" again`);
     // "Who is reading today?": he finds himself by his shield
     await p.evaluate(async()=>{ const K=__kriah.K; KriahHeart.setShield(K.S,'lion'); const bs=await __kriah.Store.boys(); await __kriah.Store.putSummary(bs[0].id, __kriah.summaryOf()); await __kriah.Store.putState(bs[0].id, K.S); });
     await p.goto(url); await p.waitForSelector('[data-boy]',{timeout:20000});
