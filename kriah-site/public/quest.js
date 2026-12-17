@@ -78,12 +78,12 @@ function card(stage, inner, cls){ const c = document.createElement('div'); c.cla
     d.insertAdjacentHTML('beforeend', '<i></i>'); snd('tap'); pad.classList.remove('hit'); void pad.offsetWidth; pad.classList.add('hit'); const r = pad.getBoundingClientRect(); Q.W.R.burst(r.left+r.width/2, r.top+r.height/2, 14, ['#ffd34d','#fff'], 160, .6); });
   return c; }
 const bigOf = it => { const w = it.show||''; const len = w.replace(/[^א-ת]/g,'').length; return it.ear ? 'ear' : len>9 ? 'line' : len>4 ? 'word' : ''; };
-function face(it){ if(it.ear) return it.kid==='👏' ? `<button class="qpad" aria-label="Clap">👏</button><div class="qdots" aria-hidden="true"></div>` : `<div class="qbig ear">${esc(it.kid||'👂')}</div>`;
-  return `<div class="qbig ${bigOf(it)}">${heb(it.show)}</div>${it.mean ? `<p class="qmean">${esc(it.mean)}</p>` : ''}`; }
+function face(it, later){   // later: the meaning shows only once he has read it (he reads the word, not guesses it from its meaning) if(it.ear) return it.kid==='👏' ? `<button class="qpad" aria-label="Clap">👏</button><div class="qdots" aria-hidden="true"></div>` : `<div class="qbig ear">${esc(it.kid||'👂')}</div>`;
+  return `<div class="qbig ${bigOf(it)}">${heb(it.show)}</div>${it.mean && !later ? `<p class="qmean">${esc(it.mean)}</p>` : ''}`; }
 
 /* read: he reads it, the grown-up taps */
 function read(s, stage, ad){
-  const it = s.it, c = card(stage, face(it), s.score ? 'check' : ''), id = 'c:' + (it.show || it.ear);
+  const it = s.it, c = card(stage, face(it, true), s.score ? 'check' : ''), id = 'c:' + (it.show || it.ear);
   const rec = {id, show:it.show, say:it.say, step:'course'}; if(!it.ear) Q.o.start(rec);
   const pn = it.real && C().wordPic ? C().wordPic(it) : null, pim = pn ? Object.assign(new Image(), {src:'art/'+pn+'.webp', alt:it.mean||''}) : null;   // his word's picture, shown once he has read it
   ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear)+'<br>' : ''}${it.kind==='pick' ? `Ask: <b>${esc(it.ask)}</b> He points to ${heb(it.answer)}.` : `He should say: <b>${esc(it.say)}</b>`}</p>
@@ -93,7 +93,8 @@ function read(s, stage, ad){
     if(!it.ear) Q.o.clip(rec, ok ? 'RIGHT' : 'WRONG'); const ms = performance.now()-t0, tw = !ok && !it.ear && Q.o.twins ? Q.o.twins(it) : []; if(!it.ear && Q.o.record && !tw.length) Q.o.record(it, ok, ms); const mo = {day:Q.o.day, hint:!!s.again, src:s.ph==='review'?'w':'l', kind:it.kind, answer:it.answer, say:it.say, ask:it.ask, mean:it.mean}; if(it.show && !it.ear && (ok || !tw.length)) C().mark(Q.o.S, it.show, ok, mo); Q.o.save();
     const fk = (s.score ? 'k:' : '') + id, firstTime = !Q.firstTry[fk]; Q.firstTry[fk] = 1;   // the check counts its own first tries
     if(s.score && firstTime){ Q.total++; if(ok) Q.score++; }
-    if(ok){ if(firstTime){ Q.right++; const ch = Q.W.front.querySelector('.qchest b'); ch.textContent = Q.right; ch.parentNode.classList.remove('pop'); void ch.offsetWidth; ch.parentNode.classList.add('pop'); }
+    if(ok){ if(it.mean && !it.ear) c.insertAdjacentHTML('beforeend', `<p class="qmean">${esc(it.mean)}</p>`);   // now he sees what it means
+      if(firstTime){ Q.right++; const ch = Q.W.front.querySelector('.qchest b'); ch.textContent = Q.right; ch.parentNode.classList.remove('pop'); void ch.offsetWidth; ch.parentNode.classList.add('pop'); }
       if(pim && pim.complete && pim.naturalWidth){ pim.className = 'qwpic'; c.insertBefore(pim, c.firstChild); c.classList.add('haspic'); snd('word'); say(`${it.mean}!`);
         setTimeout(() => { fly(c, true); snd('coin', Q.right); setTimeout(next, 750); }, 1500); }   // he read it: now he sees what it is
       else { fly(c, true); snd('coin', Q.right); say(cheer(Q.right, performance.now()-t0)); setTimeout(next, 750); } }
@@ -120,7 +121,7 @@ function fix(it, stage, ad, done){
     ad.innerHTML = `${rule ? `<p class="qwhat">The rule: ${esc(rule.line)}</p>` : ''}<ol class="qsteps">${(it.ear ? [`Do it together with him: ${esc(it.say)}.`, 'Now he does it alone.']
       : wds.length>1 ? [`One word at a time: slide your finger under its beats (${esc(wds.join(', '))}), then say that word fast.`, `Together: ${esc(wds.map(w=>'"'+w.replace(/-/g,'')+'"').join(', '))}.`, 'He reads the row alone.']
       : parts.length>1 ? [`Slide your finger under each beat: ${esc(parts.join(' … '))}.`, `Together, fast: "${esc(parts.join(''))}".`, 'He reads it alone.']
-      : [`Say it together: "${esc(it.say)}".`, 'Cover the picture. He says it alone.']).map(x=>`<li>${x}</li>`).join('')}</ol>`;
+      : [`Say it together: "${esc(it.say)}".`, peg ? 'Cover the picture. He says it alone.' : 'He says it alone.']).map(x=>`<li>${x}</li>`).join('')}</ol>`;
     ad.hidden = false; delete ad.dataset.done;
     go(Q.W.front, 'Got it', () => { c.classList.add('out'); done(); }, 500); }, 600);
 }
