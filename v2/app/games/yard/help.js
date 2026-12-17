@@ -54,7 +54,8 @@
   function show(it) {
     var op = opOf(it.lv), d = it.d, n = Number(d[0]);
     if (op === 'build') {
-      if (d[1]) return { html: '<span class="tly-ear" aria-label="Listen to the order">Listen!</span><small class="yd-quiet">' + words(n) + '</small> {in}', say: 'Build ' + words(n) + '.', tag: 'Spoken order: build what you hear' };
+      if (d[1]) return { html: '<span class="tly-ear" aria-label="Listen to the order">Listen!</span> {in}', say: 'Build ' + words(n) + '.', tag: 'Spoken order', ear: true,
+        quiet: 'Build <b>' + n + '</b> {in}' };   /* YARD-R15: with the sound off he cannot listen, so the order is the number, never the number in words */
       return { html: 'Build <b>' + n + '</b> {in}', say: 'Build ' + words(n) + '.', tag: 'Order' };
     }
     if (op === 'place') return { html: placeWords(d, !!d[3]) + ' = {in}', say: 'Load ' + placeWords(d, !!d[3]) + '.', tag: 'Load the wagon', long: true };
