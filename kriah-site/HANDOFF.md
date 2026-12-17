@@ -1092,8 +1092,17 @@ TAKEN OVER 2026-12-17 13:29 UTC by session_01NmKrTixziHtRZZQrFBNU7P (quiet since
 - 3D sweep DONE: lessons 0-36 at 390 in the real 3D room (motion on, SwiftShader, three.js from web/vendor) all play to 3 stars, every check
   passes; with lessons 37-66 (earlier) every lesson has now played in the room at both sizes. Looked at L9 fix it and L21 check at 390: right.
 - REVIEW: #1510 Adon Olam and #1511 Morning brachos read letter by letter, all right; FOR LIB (LANES): the book lacks the first and last brachos.
+TAKEN OVER 2026-12-17 17:42 UTC by session_01NmKrTkgs9m7smg2gJqerBL (quiet since 14:20). For: a boy reads in his land's room and SEES his own learning light it.
+- LOOKED at the painted Letter Fortress (play-room OUT=, 1366 and 390): card on the stand, strip at the bottom: right. But his lanterns were tiny
+  (size 3.5: less than half the GLORY picture's lanterns) and on a phone 12 floated in two columns behind the card.
+- FIXED: rooms.json fortress `size` 7.5 (fitted to GLORY: lanterns now hang on their painted hooks, the same size as in GLORY; compared side by side).
+  room-intake.py `fitted()` (ROOMS-ART's file, smallest change): finer steps (sizes 2.5-10, drops -1..6, quarter steps) and a window close around
+  each lantern; the wide one measured GLORY's warmer wall and chose small lanterns. Re-run on the Fortress originals: 7.5, the same spots.
+- FIXED: rooms.json fortress `phone`: 12 spots in 3 rows of 4 on the upper wall a phone sees (above the card); all 12 visible at 390.
+- FIXED (quest.js `behind()`): at 1366 the card hides the 6 inner lanterns; the end card now steps aside while a new light flares behind it (it did only on a phone).
+- play-room: new check, a boy with every lesson done sees the last room (chumash) in GLORY, every light on (fails without 9b6bc25's landDone fix). Passes at both sizes.
 NEXT (exact):
-1. When KRIAH-ROOMS-1 arrives and ROOMS-ART has run room-intake: open each room (scratch look.js I=<first lesson of the land>), set
+1. Each new room as it arrives (ROOMS-ART runs room-intake): open it at both sizes; check `size` against its GLORY side by side; give it a `phone` list (the Fortress one is the model: 3 rows of 4 above the card, in the 37-63 % band a 390 phone sees); play-room. When KRIAH-ROOMS-1 arrives and ROOMS-ART has run room-intake: open each room (scratch look.js I=<first lesson of the land>), set
    `size`, check the card sits on the stand at both sizes and the spots read well; play-room.js then runs on the painted Fortress room
    (its light count check uses __kkr.L in both modes).
 2. Floating icons in the courtyard: with ROOMS-WORLD (their gate.js).

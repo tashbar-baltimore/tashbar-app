@@ -68,5 +68,16 @@ const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.starts
   ok(!probs.size, W+': every card on the stand, the strip on the bottom edge and never over the card, one gold button'+(probs.size?' ('+[...probs].join('; ')+')':''));
   ok(end && end.lit===want.lit+1 && /new light in your room/.test(end.t) && end.kept.length===want.lit+1, `${W}: a skill turned SOLID: one more light (${end&&end.lit}), "A new light in your room!" on the end card, remembered (${end&&end.kept.length})`);
   await p.close(); }
+ { // a boy who finished the whole course (the last land's check done) sees the last room in GLORY: every light on (REVIEW by ROOMS-WORLD, 14:33)
+  const p=await b.newPage({viewport:{width:1366,height:768}}); p.on('pageerror',e=>errs.push('glory: '+e.message));
+  await p.addInitScript(()=>{ sessionStorage.setItem('kk:arrived','1'); });
+  await p.goto('http://localhost:'+srv.address().port+'/?debug'); await KK.start(p,'parent'); await KK.named(p,'Moshe'); await KK.passGate(p);
+  const last=await p.evaluate(()=>{ const S=window.__kriah.K.S, Co=window.KriahCourse, d=new Date(), day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+   Co.at(S); Co.SEQ.forEach(s=>{ S.course.done[s.id]=day-1; }); S.course.at=Co.SEQ.length-1; return Co.SEQ[Co.SEQ.length-1].id; });
+  await p.waitForTimeout(2500); await p.click('.kkdoor[data-door=read]',{force:true});
+  await p.waitForFunction(()=>window.__kkr && window.__kkr.L.length>0,null,{timeout:30000}).catch(()=>{});
+  const g=await p.evaluate(()=>window.__kkr?{key:window.__kkr.key, n:window.__kkr.L.length, on:window.__kkr.L.filter(l=>l.on).length}:null);
+  ok(g && g.key==='chumash' && g.n>0 && g.on===g.n, `every lesson done (${last}): the last room (${g&&g.key}) in GLORY, every light on (${g&&g.on} of ${g&&g.n})`);
+  await p.close(); }
  ok(!errs.length, 'no page errors '+errs.slice(0,3).join(' | '));
  await b.close(); srv.close(); console.log(bad?`${bad} FAILED`:'the room plays'); process.exit(bad?1:0); })();
