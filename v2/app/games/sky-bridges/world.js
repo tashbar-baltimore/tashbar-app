@@ -309,10 +309,11 @@ export async function createSky(canvas) {
      so he sees what was missing or extra (gold outline = look here; red stays for wrong: MISTAKES 59) */
   function showRight(x0, n, u, colour) {
     while (hollow.children.length) hollow.remove(hollow.children[0]);
-    for (let j = 0; j < Math.min(n, 120); j++) { const m = new THREE.MeshStandardMaterial({ color: colour(j), transparent: true, opacity: 0.3, depthWrite: false, emissive: colour(j), emissiveIntensity: 0.6 });
-      const p = new THREE.Mesh(plankG, m); p.scale.x = u * 0.9; p.position.set(x0 + (j + 0.5) * u, 0, 0); hollow.add(p);
-      if (n <= 60) { const e = new THREE.LineSegments(edgeG, new THREE.LineBasicMaterial({ color: 0xffd24a })); e.scale.x = u * 0.9; e.position.copy(p.position); hollow.add(e); } }
-    const gs = new THREE.Sprite(glowMat.clone()); gs.material.color.set(0xffc860); gs.scale.set(n * u + 1.6, 2, 1); gs.position.set(x0 + n * u / 2, 0.1, 0.9); hollow.add(gs); hollow.userData.t = 0;
+    /* SKY-R15 review: plank by plank, strong enough to count against a bright sky (after a long miss there is no dark net behind it) */
+    for (let j = 0; j < Math.min(n, 120); j++) { const m = new THREE.MeshStandardMaterial({ color: colour(j), transparent: true, opacity: 0.6, depthWrite: false, emissive: colour(j), emissiveIntensity: 0.45 });
+      const p = new THREE.Mesh(plankG, m); p.userData.o = 0.62; p.scale.x = u * 0.84; p.position.set(x0 + (j + 0.5) * u, 0, 0); hollow.add(p);
+      if (n <= 60) [0.84, 0.9].forEach(k => { const e = new THREE.LineSegments(edgeG, new THREE.LineBasicMaterial({ color: k < 0.88 ? 0xffd24a : 0x7a4a00 })); e.scale.set(u * k, k / 0.84, k / 0.84); e.position.copy(p.position); hollow.add(e); }); }
+    const gs = new THREE.Sprite(glowMat.clone()); gs.material.color.set(0xffc860); gs.userData.o = 0.4; gs.scale.set(n * u + 1.2, 1.4, 1); gs.position.set(x0 + n * u / 2, 0.1, -0.6); hollow.add(gs); hollow.userData.t = 0;
   }
   /* the safety net under every gap and the rope ladder up the near cliff (HoS 2026-12-16, rule 15: "the people can fall off the bridge ...
      and then have to climb back up"): a short beam gives way, he drops into the net, bounces, dusts off and climbs back. Never hurt. */
@@ -520,7 +521,7 @@ export async function createSky(canvas) {
       if (fallJob.k > 0.5 && !fallJob.boom) { fallJob.boom = true; shake = 0.4; }
       if (fallJob.k > 1.6) { road.remove(g); if (gap && gap.beam === g) gap.beam = null; fallJob = null; } }
     if (drop) stepDrop(raw); if (tip) stepTip(raw); stepNet(dt);
-    if (hollow.children.length) { hollow.userData.t += dt; const pulse = 0.65 + 0.35 * Math.sin(hollow.userData.t * 5); hollow.children.forEach(c => { if (c.isSprite) c.material.opacity = 0.75 * pulse; else if (c.material && c.material.opacity < 1 && !c.isLineSegments) c.material.opacity = 0.2 + 0.18 * pulse; }); }
+    if (hollow.children.length) { hollow.userData.t += dt; const pulse = 0.65 + 0.35 * Math.sin(hollow.userData.t * 5); hollow.children.forEach(c => { const o = c.userData.o; if (c.isSprite) c.material.opacity = (o || 0.75) * pulse; else if (c.material && c.material.opacity < 1 && !c.isLineSegments) c.material.opacity = o ? o * (0.8 + 0.2 * pulse) : 0.2 + 0.18 * pulse; }); }
     /* the walk across */
     if (walk) { walk.k += raw / (Math.max(1.1, (walk.x1 - walk.x0) / 5.5)); const e = ease(walk.k); boyX = walk.x0 + (walk.x1 - walk.x0) * e; guideX = walk.g0 + (walk.x1 - 2.6 - walk.g0) * ease(walk.k - 0.15);
       cartX = boyX + 0.75; shot('cross');
@@ -572,7 +573,7 @@ export async function createSky(canvas) {
     back.position.x = camera.position.x * 0.6;
     renderer.render(scene, camera);
     if (dt > 1 / 22) slowT += dt; else slowT = Math.max(0, slowT - dt * 0.5);
-    if (slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); if (pr <= 0.9) renderer.shadowMap.enabled = false; resize(); slowT = 0; }
+    if (slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); if (pr <= 0.9) renderer.shadowMap.enabled = false; resize(); renderer.render(scene, camera); slowT = 0; }   /* SKY-R15 review: a resize clears the canvas; draw again at once so no frame shows an empty sky */
   }
   let fallJob = null;
   /* the far landing becomes his: the road moves on */

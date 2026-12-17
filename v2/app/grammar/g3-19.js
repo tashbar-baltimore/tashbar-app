@@ -83,7 +83,7 @@ GRU({
   mixed: [
     P('Which noun is singular?', sh('The boys put a cupcake on the plates.'), ['boys', 'cupcake', 'plates'], 1, '<b>Cupcake</b> names one.'),
     P('Which one is written right?', '', ['Hop hid on sunday.', 'Hop hid on Sunday.', 'hop hid on Sunday.'], 1, 'A name and a day: <b>Hop hid on Sunday.</b>'),
-    P('Which noun is abstract?', sh('Abba showed kindness to Zeidy.'), ['Abba', 'kindness', 'Zeidy'], 1, 'You cannot touch <b>kindness</b>. It is an idea.')
+    P('Which noun is abstract?', sh('Abba spoke with kindness to Zeidy.'), ['Abba', 'kindness', 'Zeidy'], 1, 'You cannot touch <b>kindness</b>. It is an idea.')
   ],
   check: [
     P(PL('penny'), '', ['pennies', 'pennys', 'pennyes'], 0, 'N before y: <b>pennies</b>.'),

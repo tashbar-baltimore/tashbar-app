@@ -130,10 +130,10 @@ function start(id) {
 }
 function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="sk-crys" aria-label="Crystals">💎 ' + (R ? R.crystals : 0) + '</div>'; S.wire(); }
 const left = () => R.q.length - R.k + R.again.length;   /* bridges still to build after the one on screen */
-function banner(text, stay) { const b = $('#banner'); if (!b) return; b.textContent = text; b.hidden = false; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); clearTimeout(banner.t); if (!stay) banner.t = setTimeout(() => { b.hidden = true; }, 2600); }
+function banner(text, stay) { const b = $('#banner'); if (!b || (R && R.fix && !stay && b.dataset.stay)) return; b.dataset.stay = stay ? '1' : ''; b.textContent = text; b.hidden = false; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); clearTimeout(banner.t); if (!stay) banner.t = setTimeout(() => { b.hidden = true; }, 2600); }
 
 function next() {
-  if (!R || !$('#why')) return;
+  if (!R || !$('#why') || R.fix) return;   /* SKY-R15 review: nothing re-deals the card while he builds it right */
   $('#why').hidden = true;
   let it = null, again = false;
   const due = R.again.findIndex(a => a.at <= R.k);

@@ -62,7 +62,7 @@ GRU({
   ],
   L3: [
     B('Eli lives on Maple Street.', FC, 'A name and a street name: <b>Eli lives on Maple Street.</b>', ['eli', 'maple', 'street'], { show: fixit('eli lives on maple street.') }),
-    B('On Shabbos we sang with Shmuli.', FC, 'The start, a Yom Tov word and a name: <b>On Shabbos we sang with Shmuli.</b>', ['on', 'shabbos', 'shmuli'], { show: fixit('on shabbos we sang with shmuli.') }),
+    B('On Shabbos we sang with Shmuli.', FC, 'The start, a day and a name: <b>On Shabbos we sang with Shmuli.</b>', ['on', 'shabbos', 'shmuli'], { show: fixit('on shabbos we sang with shmuli.') }),
     T('the boys took pickle to willow pond on sunday.', ['the', 'pickle', 'willow', 'pond', 'sunday'], TC, 'The start: <b>The</b>. Names: <b>Pickle, Willow Pond, Sunday</b>.'),
     W('Is it written right? Who\'s right?', sh('We swam in Willow pond.'), ['Dovid', 'Yes. Willow has a capital.'], ['Avi', 'No. Pond is part of the name too.'], 1, 'Both words of the name: <b>Willow Pond</b>.', { c: ['Chaim', 'No. Willow should be small.'] }),
     B('Pickle came home on Monday.', FC, 'A name and a day: <b>Pickle came home on Monday.</b>', ['pickle', 'monday'], { show: fixit('pickle came home on monday.') }),
