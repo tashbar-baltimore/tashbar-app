@@ -1,0 +1,120 @@
+{
+ "batch": "GRAM-G4-G (grammar g4-31 .. g4-35, Level 4 lessons 31-35; seat 3L3)",
+ "reviewer": "independent (seat 2G2, session_01RmCu9pEPE7wsbfQ31woUCD; built none of the grammar lessons; reviewing while its own batch SKY-R15 waits)",
+ "date": "2026-12-17",
+ "kind": "lesson review",
+ "how": "Read all five lesson files line by line; tested every pick, tap, sort, build (with its decoy tile and alt), Who's right, big note and the 12 check items for a second right answer; counted every teach highlight index against its sentence. Played g4-31 .. g4-35 to Done at 1366 and 390 with misses (g2-math-pv.js): 10 OK, 0 fails. Looked at 390: g4-33 teach 3 and big tap, g4-34 big step 1, g4-35 teach 4, g4-31 big step 5.",
+ "lessons": {
+  "grammar/g4-31": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right; no 'more ...ly' item has a short -er form (neater is never offered), more+er is the oops. Tiny: big step 4 asks 'Who was first of all?', but the line is about fastest; say 'Add a line. Who climbed the fastest of all?'."
+  },
+  "grammar/g4-32": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right; each two-no-word sentence has one verb; alt covers the leftover-tile sentences (Dovid told nobody, I have none). Small: big step 5 'We never gave up' with decoy 'nothing' lets 'We gave nothing up' be built (the ask says use never, so it is pinned, but the tile invites it); a decoy like 'ever' would test the skill better."
+  },
+  "grammar/g4-33": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right; each tap sentence has only the prepositions asked; teach indexes right. Change: in the Level 3 and check builds the whole phrase is given in brackets and the only decoy is a plural (radiators), so the boy copies tiles; give the meaning instead ('Where? under the desk' -> '(where: under)') or a second phrase decoy with another preposition that does not fit the clue."
+  },
+  "grammar/g4-34": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Answers right (choices pinned: one right join, two that break a rule). Change: 'We looked. We found nothing.' (check) and 'The rebbe looked. He did not find it.' (L1) are the same doer, which the lesson teaches to join as 'We looked and found nothing'; the answer joins them with a comma and but. Use two different doers for the comma-but items ('We looked. The esrog was gone.') so the three rules never clash."
+  },
+  "grammar/g4-35": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right; no blank after came; each 'too = also' blank follows a thing; the note's two wrong words are the only ones. Clear teach screens (to the office / to ask)."
+  }
+ },
+ "also": "Top 3 changes: (1) g4-34: no same-doer pair as a comma-but answer. (2) g4-33: builds give the phrase whole; make him choose it. (3) g4-31 big step 4 wording ('first' -> 'fastest')."
+}

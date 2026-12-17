@@ -173,9 +173,7 @@ WSU({
 "alt": "A sunny park with a big tree and a bench",
 "pair": [
 {
-"text": "Get your <b>shirt</b>.",
-"pic": "/pics/ws-w-shirt.webp",
-"alt": "A shirt"
+"text": "Get your <b>shirt</b>."
 },
 {
 "text": "See the <b>herd</b> of cows."
