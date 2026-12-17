@@ -82,7 +82,8 @@ const NAMES=/\b(Alef|Beis|Veis|Gimmel|Daled|Hei|Vov|Zayin|Ches|Tes|Yud|Kaf|Chaf|
         if(vis) await p.click('#kkear'); const again=await p.waitForFunction(w=>__given.some(t=>t.startsWith(w)), want, {timeout:3000}).then(()=>true,()=>false);
         ok(vis && again, `${W}: a screen with no General has the ear, and a tap says the line again`); } }
     // the one-minute race, his first time: the hand shows him first and the clock waits; the end is spoken (WORLD-PLAN 8.4, 8.5)
-    if(W>1000){ await p.evaluate(()=>{ const K=__kriah.K, d=Math.floor(Date.now()/864e5)-1; K.BANK.filter(i=>i.step!=='ear').slice(0,12).forEach(i=>{ K.record(i.id,true,null,900,d-2); K.record(i.id,true,null,900,d); }); K.S.races=[];
+    if(W>1000){ await p.evaluate(()=>{ const si=window.setInterval; window.__si=si; window.setInterval=(f,ms,...a)=>si(f, ms===1000?100:ms, ...a); });   // the race's clock runs 10 times faster here (the whole race: 6 seconds)
+      await p.evaluate(()=>{ const K=__kriah.K, d=Math.floor(Date.now()/864e5)-1; K.BANK.filter(i=>i.step!=='ear').slice(0,12).forEach(i=>{ K.record(i.id,true,null,900,d-2); K.record(i.id,true,null,900,d); }); K.S.races=[];
         __given.length=0; const g=document.createElement('button'); g.dataset.go='race'; document.getElementById('app').appendChild(g); g.click(); });
       const shown=await p.waitForSelector('.kkhand.on',{timeout:4000}).then(()=>true,()=>false), t0=await p.$eval('.timer',e=>e.textContent).catch(()=>'');
       await p.waitForTimeout(1500); const t1=await p.$eval('.timer',e=>e.textContent).catch(()=>'');
@@ -91,8 +92,8 @@ const NAMES=/\b(Alef|Beis|Veis|Gimmel|Daled|Hei|Vov|Zayin|Ches|Tes|Yud|Kaf|Chaf|
       ok(+(await p.$eval('.timer',e=>e.textContent).catch(()=>'60'))<60, `${W}: then the clock runs`);
       await p.evaluate(()=>{ __given.length=0; }); await p.click('#kkear').catch(()=>{});
       ok(await p.waitForFunction(()=>__given.some(t=>t==='Read it out loud! Fast, before the clock!'),null,{timeout:3000}).then(()=>true,()=>false), `${W}: the ear says the hand's whole instruction again`);
-      const said=await p.waitForFunction(()=>__given.some(t=>/Well done|A new best/.test(t)),null,{timeout:75000}).then(()=>true,()=>false);
-      ok(said, `${W}: the race's end is spoken`); }
+      const said=await p.waitForFunction(()=>__given.some(t=>/Well done|A new best/.test(t)),null,{timeout:20000}).then(()=>true,()=>false);
+      ok(said, `${W}: the race's end is spoken`); await p.evaluate(()=>{ window.setInterval=window.__si; }); }
     await p.close(); }
   ok(!errs.length, 'no page errors'+(errs.length?' ('+errs.slice(0,3).join(' | ')+')':''));
   await b.close(); srv.close(); process.exit(bad?1:0); })();
