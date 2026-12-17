@@ -471,7 +471,7 @@ body.inkk{overflow:hidden}
 .joincard .err{color:#b3261e;font-weight:700}
 .joincard .big{font-size:44px;text-align:center;font-family:'Noto Serif Hebrew',serif;margin:6px 0}
 /* the glowing microphone while he reads (replaces the red dot) */
-.kkmic{--lv:0;align-self:center;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--soft)}
+.kkmic{--lv:0;flex:none;align-self:center;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--soft)}
 .kkmic i{position:relative;width:30px;height:30px;border-radius:50%;background:#d33;display:grid;place-items:center;box-shadow:0 0 calc(4px + var(--lv) * 22px) calc(var(--lv) * 8px) #ff5a5a}
 .kkmic i svg{width:16px;height:16px;fill:#fff}
 .voicelib .big{font-size:28px;font-weight:900}
