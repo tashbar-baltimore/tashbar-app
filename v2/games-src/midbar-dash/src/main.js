@@ -4,7 +4,7 @@
 // Every button and piece of information on a screen is the app's button kit (kit.js = src/UiKit.html, window.TLK).
 // No line written or spoken to the boy is longer than 12 words (T below; tests/lib/midbar3d.js checks it).
 import * as THREE from 'three';
-import { initScene, resize, setQuality, setWorld, V, renderer, composer, THEMES, LANE, rnd, COLLAPSE, theme } from './scene.js';
+import { initScene, resize, setQuality, setWorld, realTextures, V, renderer, composer, THEMES, LANE, rnd, COLLAPSE, theme } from './scene.js';
 import { P, R, steer, begin, titleMode, campView, hintRight, update, draw, makeWall, orbRibbon, rock, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT } from './play.js';
 import { AU } from './audio.js';
 import { chaseStart, chaseGate, chaseEnd, slideStart, slideEnd, nightStart, nightEnd, finaleStart, herdStart, hawkStart, eventsInfo } from './moments.js';
@@ -124,7 +124,8 @@ function myCamp(justBuilt) {
 function campBuild() { const nx = campNext(); if (!nx || lightLeft() < nx.cost) return myCamp(); S.p.ls = (S.p.ls || 0) + nx.cost; S.p.cb = (S.p.cb || '') + nx.id; save(); AU.fanfare(); LOG.push({ k: 'build', id: nx.id }); myCamp(nx.id); }
 
 /* ---------------- boot ---------------- */
-function basicPics(rn) { return ['dash-gazelle-run', 'dash-hawk-fly', 'dash-plaques', 'dash-door-rooms', 'dash-camel-run', 'dash-ride-' + rn, 'dash-zeidy', 'dash-stars'].concat(RUNNERS.map((id) => 'dash-run-' + id), RUNNERS.map((id) => 'dash-moves-' + id)); }
+const TEXPICS = ['game-tex-sandstone', 'game-tex-planks', 'game-tex-water', 'game-tex-canyon', 'game-tex-sand', 'game-tex-rope'];   /* RULES 17: real textures from the library */
+function basicPics(rn) { return TEXPICS.concat(['dash-gazelle-run', 'dash-hawk-fly', 'dash-plaques', 'dash-door-rooms', 'dash-camel-run', 'dash-ride-' + rn, 'dash-zeidy', 'dash-stars'].concat(RUNNERS.map((id) => 'dash-run-' + id), RUNNERS.map((id) => 'dash-moves-' + id))); }
 function worldPics(wid) { const th = THEMES[wid], keys = { dunes: ['oasis'], springs: ['bridge', 'oasis'], camp: ['camp', 'oasis'] }[th.props] || [th.props], out = [th.sky, th.far, th.mid, th.dunes, th.path, 'dash-open-' + wid.toLowerCase()];
   keys.forEach((k) => (D.props[k] || []).forEach((p) => out.push(p.pic))); D.props.oasis.slice(0, 3).forEach((p) => out.push(p.pic)); D.props.camp.slice(0, 2).forEach((p) => out.push(p.pic)); if (+wid.slice(1) <= 3) out.push('dash-great-gate-' + wid.slice(1));
   return out.filter((x, i, a) => x && a.indexOf(x) === i && D.art[x]); }
@@ -136,6 +137,7 @@ async function boot() {
   const lid = LE.current(S.p), wid = worldOf(lid);
   const fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 64px MD3Heb', 'בָּ'), document.fonts.load('700 64px Andika', 'ag'), document.fonts.load('400 20px Andika', 'ag'), document.fonts.ready]).catch(() => {}) : Promise.resolve();
   await Promise.all([fonts, S.stand ? null : whenAll(basicPics(S.rn).concat(worldPics(wid)), 6000)]);
+  realTextures();
   await goWorld(wid); setRunner(S.rn, D); setFriends(freed());
   resize(); document.body.classList.add('ready'); requestAnimationFrame(frame); title();
   post({ t: 'ready', w: wid, lv: lid, stars: LE.stars(S.p, lid), soon: !playable(lid) });
