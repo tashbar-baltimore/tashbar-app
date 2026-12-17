@@ -357,35 +357,35 @@
      },
      {
       "skill": "closed and open syllables",
-      "lesson": "",
+      "lesson": "/g2-words/ws26.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U26",
       "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "VCe syllables",
-      "lesson": "",
+      "lesson": "/g2-words/ws27.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U27",
       "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "consonant + le",
-      "lesson": "",
+      "lesson": "/g2-words/ws28.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U28",
       "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "vowel team syllables",
-      "lesson": "",
+      "lesson": "/g2-words/ws29.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U29",
       "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "r-controlled syllables",
-      "lesson": "",
+      "lesson": "/g2-words/ws30.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U30",
       "ladder": "READ.PHON.L03.01"
@@ -2103,7 +2103,7 @@
       "plan": "/g7-math/rat8a.html",
       "game": "(game to find)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "built: Level 7 batch 1 (2L2), review asked (MATH-L7-A)"
+      "status": "passed review (MATH-L7-A, REV3): meets every rule"
      },
      {
       "skill": "Rational numbers: multiply and divide",
@@ -2113,7 +2113,7 @@
       "plan": "/g7-math/rat8b.html",
       "game": "(game to find)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "built: Level 7 batch 1 (2L2), review asked (MATH-L7-A)"
+      "status": "passed review (MATH-L7-A, REV3): meets every rule"
      },
      {
       "skill": "Fractions as decimals that end or repeat",
@@ -2123,7 +2123,7 @@
       "plan": "/g7-math/dec8.html",
       "game": "(game to find)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "built: Level 7 batch 1 (2L2), review asked (MATH-L7-A)"
+      "status": "passed review (MATH-L7-A, REV3): meets every rule"
      },
      {
       "skill": "Distributive property; combine like terms to simplify",
@@ -2133,7 +2133,7 @@
       "plan": "/g7-math/simp8.html",
       "game": "(game to find)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "built: Level 7 batch 1 (2L2), review asked (MATH-L7-A)"
+      "status": "passed review (MATH-L7-A, REV3): meets every rule"
      },
      {
       "skill": "Two-step equations; write equations",
@@ -2143,7 +2143,7 @@
       "plan": "/g7-math/eq8.html",
       "game": "(game to find)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "built: Level 7 batch 1 (2L2), review asked (MATH-L7-A)"
+      "status": "passed review (MATH-L7-A, REV3): meets every rule"
      },
      {
       "skill": "Rational number stories (four quadrants, below sea level)",
