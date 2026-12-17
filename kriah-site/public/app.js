@@ -85,7 +85,7 @@ function home(){
   <h2>${done?'Ready for today':'Start with the checkup'}</h2>
   <p class="muted">${done?'About 10 minutes: a warm-up of what slipped, then his next lesson.':'About 10 minutes. It is also his first practice: it only decides where to start.'}</p>
   ${done?homeGame():''}
-  <div class="row">${done?`<button class="gold" data-go="lesson">Today's lesson</button><button data-go="palace">The palace</button><button data-go="race">One-minute race</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
+  <div class="row">${done?`<button class="gold" data-go="lesson">Today's lesson</button><button data-go="palace">The palace</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
   ${done&&H[0]?`<p style="margin-top:14px"><b>Working on now:</b> ${esc(H[0].t)} (${esc(H[0].where)})</p>`:''}
  </section>
  <section class="panel"><h3 style="margin-top:0">How it works</h3><ol class="how">

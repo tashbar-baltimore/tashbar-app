@@ -16,7 +16,7 @@ Every old door into reading, and where it lives in the one system. A row gets it
 | Crown jewels for what became solid | first build | Treasury and Library shine for lessons passed; a letter or nekudah that turns SOLID is a crown jewel (`S.sys.jewels`), counted on the lesson's end card. | In the course 2026-12-17 |
 | Spaced review of old items (brain.js boxes) | first build | The warm-up: slipping skills, then right-once skills, oldest first (system.js `warmup`). | Moved 2026-12-17 |
 | The gap map (K.holes) | first build | Stays for grown-ups; the "In the course" card on it shows the one record (solid / right once / slipping, tomorrow and why). | Both 2026-12-17 |
-| One-minute race | first build | A game; never counts as reading (no record). Goes into the Warm-up Garden: FRONT adds `['race','One-minute race']` to the garden dock in gate.js (app.js handles `race`). | Never counts 2026-12-17; Garden plaque waits on FRONT |
+| One-minute race | first build | A game; never counts as reading (no record). Goes into the Warm-up Garden: FRONT adds `['race','One-minute race']` to the garden dock in gate.js (app.js handles `race`). | Never counts 2026-12-17; Garden plaque in (FRONT 546c7e6); 2026-12-17 14:45 the grown-up page's race button removed (REVIEW, for SPINE): one door. Was: Garden plaque waits on FRONT |
 | Catch the letter, Build the word, Which picture? | PRACTICE, CHECK | The Warm-up Garden (boy's door). The grown-up page buttons are gone (2026-12-17). | In the Garden only |
 | Catch's look-alike pairs (his top mix-ups) | PRACTICE #1506 | Fed from his mix-ups in practice and in his lessons (`S.sys.mix`, the look-alikes the grown-up tapped). | In the course 2026-12-17 |
 | The chumash steps (brain.js `cword` Chumash words, `pasuk` Whole pesukim: Bereishis 1:1-10, 1:13) and "Prince = siddur + chumash" | CHUMASH seat (#1495, #1496, #1502) | The Chumash Hall, land 10 of the course (course.js `PESUKIM`, lessons `ch:0`-`ch:3` by day + `check:chumash`, skills `PS:<pasuk>`, lists in course-items.js `CHUMASH`; placement's last section reads one pasuk per lesson). Prince = the Chumash Hall passed (`RANK_LAND`). The brain.js steps stay for Extra practice until that door goes; new pesukim go into both. | In the course 2026-12-17 |
@@ -28,5 +28,5 @@ Every old door into reading, and where it lives in the one system. A row gets it
 The lesson carries everything the old practice did: the warm-up, the memory-picture meet card, the look-alike card he really mixes up
 (Veis / Chaf when the grown-up tapped Chaf), fix-it with the pictures and the rule, the royal stretch, crown jewels, and the weekly
 snapshot for the report. Tests: play-lessonfix.js (new), play-local.js (plays three lessons; games through the Garden); play-pegs.js
-and play-fixpeg.js are retired with the door. Left on the grown-up page: Today's lesson (gold), the palace, the one-minute race (until
-FRONT's Garden plaque), the gap map.
+and play-fixpeg.js are retired with the door. Left on the grown-up page: Today's lesson (gold), the palace, the gap map (the one-minute race moved to the Warm-up Garden
+2026-12-17).
