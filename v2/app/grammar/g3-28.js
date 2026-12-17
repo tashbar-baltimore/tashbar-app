@@ -14,7 +14,7 @@ var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, fixi
 var BINS = ['No mark', 'Add \'s', 'Add only \''], HOW = 'How do you write it?';
 var NM = 'Tap every word that needs a mark.', NW = 'Which word needs a mark?', WH = 'Where does the mark go?';
 GRU({
-  id: 'gr-g3-28', code: 'MECH.L03.07', game: { game: 'case', skill: 'MECH.L03.07' },
+  id: 'gr-g3-28', shufPicks: true, code: 'MECH.L03.07', game: { game: 'case', skill: 'MECH.L03.07' },
   alt: {},
   skill: 'I can place the apostrophe in owner words.',
   builds: 'Level 3, Lesson 27: more than one owner',
@@ -41,7 +41,7 @@ GRU({
   ],
   we: [
     So(HOW, BINS, [['the pencil of one boy', 1], ['the pencils of two boys', 2], ['two pencils on a desk', 0], ['the hats of many men', 1], ['the books of three boys', 2], ['three books on a shelf', 0]], 'No owner: pencils, books. One boy or many men: boy\'s, men\'s. Many boys: boys\'.', { hint: 'Does it own something? How many? Does it end in s?' }),
-    W('Which word is right? Who\'s right?', sh('The ___ pages were full. (many boys)'), ['Avi', 'Boys. The s shows there are many.'], ['Dovid', 'Boy\'s. An owner gets \'s.'], 2, 'Many boys own the pages: <b>boys\'</b>. Avi left out the mark. Dovid wrote one boy.', { c: ['Chaim', 'Boys\'. Many owners: the mark after the s.'], hint: 'How many boys? Do they own the pages?', pay: 'Chaim is right!' }),
+    W('Which word is right? Who\'s right?', sh('The ___ pages were full. (many boys)'), ['Avi', 'Boys. The s shows there are many.'], ['Dovid', 'Boy\'s. An owner gets \'s.'], 2, 'Many boys own the pages: <b>boys\'</b>. Avi left out the mark. Dovid wrote one boy.', { c: ['Naftali', 'Boys\'. Many owners: the mark after the s.'], hint: 'How many boys? Do they own the pages?', pay: 'Naftali is right!' }),
     T('The boys pencils sat by Shmulis two books.', ['boys', 'Shmulis'], NM, 'The boys own the pencils. Shmuli owns the books: <b>boys\'</b>, <b>Shmuli\'s</b>. Pencils and books own nothing.', { hint: 'Find the owners. Skip the plain plurals.' }),
     B('Rabbi Gold\'s book was big.', 'Build it. Rabbi Gold owns the book.', 'One owner: <b>Rabbi Gold\'s book</b>.', ['Golds\'', 'Golds'], { show: sh('Rabbi Gold had a book. It was big.'), hint: 'One owner gets \'s.' })
   ],

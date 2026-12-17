@@ -10,7 +10,7 @@ var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
 var TN = 'Tap every noun.', WN = 'Which word is a noun?', K4 = ['Person', 'Place', 'Animal', 'Thing'];
 GRU({
-  id: 'gr-g3-15', code: 'GRAM.L03.12', game: { game: 'switch-yard', skill: 'GRAM.L03.12' },
+  id: 'gr-g3-15', shufPicks: true, code: 'GRAM.L03.12', game: { game: 'switch-yard', skill: 'GRAM.L03.12' },
   alt: { 'Hop will sleep in the tent.': ['Hop will sleep in the backyard.', 'Hop will sleep in the house.'] },
   skill: 'I can find every noun in a sentence.',
   builds: 'Level 2, Lesson 7: nouns',
