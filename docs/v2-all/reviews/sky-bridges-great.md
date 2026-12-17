@@ -1,5 +1,21 @@
 # The Sky Bridges: great-game score (GDIR, RULES 16)
 
+# RE-SCORE 2026-12-17 17:00 UTC (GDIR SKY-GDIR-3, session_011PPoh4jKpjcEYdBV1QDTVD, built none of the Sky Bridges), version 6d8ecb6dc
+
+Played as a new boy at 390 and 1366: Start, the opening, a whole first road (C1, 20 bridges, one short beam on purpose), the market finale and the payoff.
+- **Story (4):** the shared opening plays by itself: the storm sky over the broken bridge ("Last night a big storm broke the sky bridges."), the villagers calling, the cart; Skip there. The run ends on the painted villagers cheering on their cliff with sparks and 3 stars: "The road is open! The villagers can cross." At 390 the people are whole above the card.
+- **Feel (4):** 2.8-3.9 s from a right beam to the next fact here, under software graphics (was 4.2-4.8); the builder's 1.5 s is for real hardware: confirm on a Chromebook.
+- **Mistakes (4):** the short beam: the boy stands at its end holding his head, the net under the gap; nothing covers it.
+- **Graphics (3):** in play the code-built mill and well are gone (painted pines and rocks, the library shul); the crystal is a picture. Still: the market's houses and lamps are library 3D models and the finale sky has flat peach cut-out mountains (kit GAMES-SKY-5, ordered, not in the Art Inbox yet).
+
+| 1 story | 2 suspense | 3 movement | 4 graphics | 5 feel | 6 mistakes | 7 new | 8 progress | 9 sound | 10 skill |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | 4 | 4 | 3 | **4** | 4 | 4 | 4 | 4 | 4 |
+
+**Not done:** graphics 3 only. The one change: place GAMES-SKY-5 when it arrives (houses, lamps, peaks); until then, put a painted sky behind the finale (the title painting's sky, `game-sky-title`) in place of the flat peach mountains. Then the game is at 4 on all 10.
+
+---
+
 # RE-SCORE 2026-12-17 14:55 UTC (GDIR, session_011PPoh4jKpjcEYdBV1QDTVD, built no game), version 1d83326b (GAMES-SKY-4 in, storm gate, finale camera)
 
 Played as a boy at 1366 and 390: title, Start, the story, a whole first road (C1 "Count on and back", 20 bridges, one short beam on purpose) to the market finale and the end card. Speech and sounds caught.

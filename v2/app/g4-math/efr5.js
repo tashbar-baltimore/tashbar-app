@@ -30,9 +30,11 @@
     bot: function () { var p = PV.pick(PAIRS), a = p[0], b = p[1], k = p[2] / b, c = a * k, n = b * k;
       return { kind: 'pad', n: n, max: 2, say: 'Find the missing bottom.', show: G4.big(a + '/' + b + ' = ' + c + '/?'), short: a + '/' + b + ' = ' + c + '/?', why: a + ' × ' + k + ' = ' + c + '. So ' + b + ' × ' + k + ' = <b>' + n + '</b>. ' + a + '/' + b + ' = ' + c + '/' + n + '.' }; },
     /* which is NOT equal: two real ones (× k, × m) and the add-1 trap */
-    not: function () { var b = PV.pick([2, 3, 4, 5]), a = R(1, b - 1), ks = mix([2, 3, 4]).slice(0, 2), e1 = [a * ks[0], b * ks[0]], e2 = [a * ks[1], b * ks[1]], t = [a + 1, b + 1];
+    not: function () { var b = PV.pick([2, 3, 4, 5]), a = R(1, b - 1), ks = mix([2, 3, 4]).slice(0, 2), e1 = [a * ks[0], b * ks[0]], e2 = [a * ks[1], b * ks[1]], k = PV.pick([2, 3]),
+        /* the trap changes kind (MISTAKES 3d): add the same to both, multiply only the top, or only the bottom; never equal to a/b */
+        traps = [[[a + 1, b + 1], 'adds 1 to each'], [[a + 2, b + 2], 'adds 2 to each'], [[a * k, b], 'multiplies only the top'], [[a, b * k], 'multiplies only the bottom']].filter(function (t) { return !eq(t[0][0], t[0][1], a, b); }), T = PV.pick(traps), t = T[0];
       return { kind: 'pick', say: 'Which one is <em>not</em> equal to ' + a + '/' + b + '?', show: G4.big(a + '/' + b), opts: [t.join('/'), e1.join('/'), e2.join('/')], right: 0, n: t.join('/'), short: 'not ' + a + '/' + b,
-        why: e1.join('/') + ' and ' + e2.join('/') + ' multiply the top and the bottom by the same number. <b>' + t.join('/') + '</b> adds 1 to each: a new size.' }; },
+        why: e1.join('/') + ' and ' + e2.join('/') + ' multiply the top and the bottom by the same number. <b>' + t.join('/') + '</b> ' + T[1] + ': a new size.' }; },
     /* compare: b2 a multiple of b1; the sign comes from fcmp (cross-multiplied) */
     cmp: function () { var b1 = PV.pick([2, 3, 4, 5, 6]), k = R(2, Math.floor(12 / b1)), b2 = b1 * k, a1 = R(1, b1 - 1), a2 = R(1, b2 - 1), s = a1 * k > a2 ? 'more than' : a1 * k < a2 ? 'less than' : 'equal to', sw = R(0, 1);
       var w = a1 + '/' + b1 + ' = ' + a1 * k + '/' + b2 + '. ' + a1 * k + '/' + b2 + ' is ' + s + ' ' + a2 + '/' + b2 + '.';
@@ -117,7 +119,7 @@
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
       { kind: 'pick', say: 'An angle is 35°. What kind is it?', opts: ['Acute', 'Right', 'Obtuse'], right: 0, n: 'acute', short: '35°', why: 'Less than 90°: <b>acute</b>.' },
-      { kind: 'pad', n: 2, max: 1, say: 'How many pairs of parallel sides does a parallelogram have?', show: G4.big('parallelogram'), short: 'parallelogram pairs', why: 'Top and bottom, left and right: <b>2</b>.' },
+      { kind: 'pad', n: 2, max: 1, say: 'A parallelogram: how many pairs of parallel sides?', show: G4.big('parallelogram'), short: 'parallelogram pairs', why: 'Top and bottom, left and right: <b>2</b>.' },
       I.top(),   /* today's skill in the mixed review (MISTAKES 7) */
       { kind: 'pad', n: 252, max: 3, say: 'Multiply.', show: G4.big('36 × 7 = ?'), short: '36 × 7', why: '30 × 7 = 210. 6 × 7 = 42. In all <b>252</b>.' },
       I.cmp()
