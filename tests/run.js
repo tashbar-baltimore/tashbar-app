@@ -71,6 +71,10 @@ function staticChecks() {
   try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/check-onedoor.js')], {stdio: 'pipe'}); ok('Kriyah one door: every old feature has its home, no old door left'); }
   catch (e) { fail('Kriyah one door: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
 
+  /* Kriyah Kingdom, the General's voice: the machine voice never says a Hebrew word or a nekudah sound (kriah-site/tests/check-voice.js) */
+  try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/check-voice.js')], {stdio: 'pipe'}); ok('Kriyah voice: the machine voice never says Hebrew'); }
+  catch (e) { fail('Kriyah voice: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
+
   /* Kriyah Kingdom, THE ONE SYSTEM: every lesson's fixed item list, checked letter by letter (kriah-site/tests/check-items.js) */
   try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/check-items.js')], {stdio: 'pipe'}); ok('Kriyah item lists: every item taught-only, printed-page, sounded, clean'); }
   catch (e) { fail('Kriyah item lists check: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }

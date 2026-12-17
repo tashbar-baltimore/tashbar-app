@@ -25,6 +25,8 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  chest=+(await p.textContent('.qchest b'));
  if(vp.width<1000) await p.screenshot({path:out+'/course-end-'+vp.width+'.png'});
  if(LI===0) ok(seen.has('meet')&&seen.has('model'), vp.width+': he meets the new letters and watches them join');
+ else if(await p.$('.kkroompic')){ await p.waitForSelector('.kkroompic .kkrp.glory.in',{timeout:10000}).catch(()=>{}); const et=await p.textContent('.qcard.end');   // the painted room (rooms.json): GLORY takes the castle's place indoors (ROOMS-STAGE)
+   ok(!!await p.$('.kkroompic .kkrp.glory.in') && !await p.$('.kkroompic .kkrl:not(.on)') && /is yours/.test(et) && /Every light in your room is on/.test(et), vp.width+': the end of a land: every light in his room is on (GLORY) and it is his'); }
  else ok(!!await p.$('.qcastle.in') && /is yours/.test(await p.textContent('.qcard.end')), vp.width+': the end of a land: the castle opens and it is his');
  ok(seen.has('fixit'), vp.width+': a slip turns into "fix it" right away');
  ok(seen.has('check')&&seen.has('end'), vp.width+': the check, then the end with stars');
