@@ -27,7 +27,7 @@ GRU({
       steps: [['One tooth: <b>is</b>.', [1, 2], 'hA'], ['More than one boy: <b>are</b>.', [6, 7], 'hD']],
       end: 'Now: one thing, is. More than one, are.' },
     { label: 'was or were', title: 'Before: <em>was</em> or <em>were</em>.', text: 'Yesterday the tooth was loose. The boys were sad.',
-      steps: [['When? <b>Yesterday</b>. Before.', [0], 'hC'], ['One tooth, before: <b>was</b>.', [2, 3], 'hA'], ['More than one boy, before: <b>were</b>.', [7, 8], 'hD']],
+      steps: [['When? <b>Yesterday</b>. Before.', [0], 'hB'], ['One tooth, before: <b>was</b>.', [2, 3], 'hA'], ['More than one boy, before: <b>were</b>.', [7, 8], 'hD']],
       end: 'Before: one thing, was. More than one, were.' },
     { label: 'joined by and', title: 'Two names? <em>More than one</em>.', text: 'Eli and Shmuli were at the table.',
       steps: [['<b>Eli and Shmuli</b>: two boys.', [0, 1, 2], 'hB'], ['More than one, before: <b>were</b>.', [3], 'hD']],
