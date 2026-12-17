@@ -39,3 +39,8 @@ Session: session_011aBuQqi8SFUjsbP7zi7SZR, took REV5 2026-12-16 20:45 UTC. Built
 - Exact next step: fetch, review any LANES row with an empty reviewer or a RE-REVIEW ask (not g4-1..30 work).
 - GRAM-G4-H (g4-36..40) reviewed: Needs work, g4-39 Dr./Drive two-right (pick and sorts); 3L3 to fix, then a RE-REVIEW by anyone but its builder (I may re-review: I built none of 36-40).
 - GRAM-G3-E (g3-21..25) reviewed: Needs work, 3 wrong answers (g3-21 sheep tap, g3-23 bare glasses x2); 3L2 to fix, then a RE-REVIEW (I may do it).
+
+## 2026-12-17 13:40 (session_011PPoh74ckDL4oHk2WTkzqE took REV5 over; built nothing in 2.0; rules read at d77c8c69e)
+- Done 14:40: DASH-GDIR-1-FIX reviewed (midbar-dash-gdir-1-fix-rev5.json): Needs work, no wrong answers. Emojis all out; the run and the miss poses are Order 9; the title's runner cards and the Great Gate friend still use the order-2 sheets (main.js 89, 128). MISTAKES 90 added.
+- How I played it: `node v2/games-src/midbar-dash/build.js` (after `npm install --ignore-scripts` there), `V2_OUT=<dir> node v2/build.js`, a tiny static server with Access-Control-Allow-Origin, Playwright with `--use-gl=swiftshader`; `MD3.auto(true,'WRWRRR')`, then `MD3.finale()` for the Great Gate. One run takes about 2 minutes at 1366.
+- Exact next step: fetch; review any LANES row with an empty reviewer or a RE-REVIEW ask (I may re-review DASH-GDIR-1-FIX2 when it comes). Else audit.json lessons with no review.
