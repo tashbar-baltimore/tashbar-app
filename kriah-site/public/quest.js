@@ -110,7 +110,7 @@ function stop(){ if(!Q) return; if(Q.unseat) Q.unseat(); if(Q.lampT) clearInterv
 function go(F, label, fn, delay){ const old = F.querySelector('.qgo'); if(old) old.remove();
   const b = document.createElement('button'); b.className = 'qgo'; b.innerHTML = `<span>${esc(label)}</span>`; F.appendChild(b);
   setTimeout(() => { lift(F, b); b.classList.add('in'); }, delay||200); Q.W.tap(b, () => { if(b.disabled) return; b.disabled = true; snd('tap'); b.classList.add('gone'); setTimeout(()=>b.remove(), 400); fn(); }); return b; }
-const say = t => { if(t && Q) Q.W.G.say(t); };
+const say = (t, heb) => { if(t && Q) Q.W.G.say(t, heb); };   // heb: the line carries a Hebrew sound, so no machine voice says it (say.js)
 /* on a phone the grown-up's panel can be tall (fix it: the rule and 3 steps): the gold button and the General stand just above it, never on it */
 function lift(F, b){ const ad = F.querySelector('.qadult:not([hidden])'), g = F.querySelector('.kkguide'); if(innerWidth > 760) return;
   const up = ad ? Math.ceil(innerHeight - ad.getBoundingClientRect().top + 12) : 0;
@@ -212,7 +212,7 @@ function meet(s, stage, ad){
   const c = card(stage, `<div class="qmeet">${pic}<div class="qbig glyph">${heb(m.glyph)}</div></div>
     <p class="qname">${esc(m.name)}${m.sound ? ` <i>says</i> <b>${esc(m.sound)}</b>` : ''}</p>${m.hint ? `<p class="qrule">${esc(m.hint)}</p>` : ''}
     <div class="qorbs" aria-label="Say it 3 times">${[0,1,2].map(n=>`<button class="qorb" data-n="${n}" aria-label="Said it ${n+1}"></button>`).join('')}</div>`, 'meet');
-  say(m.line ? m.line + ' Say it 3 times!' : p && p.line ? p.line + ' Say it 3 times!' : m.hint ? m.hint + '. Say it 3 times!' : `This is ${m.name}. Say it 3 times!`);
+  say(m.line ? m.line + ' Say it 3 times!' : p && p.line ? p.line + ' Say it 3 times!' : m.hint ? m.hint + '. Say it 3 times!' : `This is ${m.name}. Say it 3 times!`, true);
   ad.innerHTML = `<p class="qwhat">${m.rule ? 'Tell him: '+esc(m.rule).replace(/([֐-׿]+)/g, '<bdi dir="rtl">$1</bdi>')+' ' : ''}${m.how ? esc(m.how) : p && p.how ? esc(p.how) : 'Point to it. He says it 3 times, tapping a light each time.'}</p>`; ad.hidden = false;
   let lit = 0; c.querySelectorAll('.qorb').forEach(b => Q.W.tap(b, () => { if(b.classList.contains('on')) return; b.classList.add('on'); lit++; snd('coin', lit-1);
     const r=b.getBoundingClientRect(); Q.W.R.burst(r.left+r.width/2, r.top+r.height/2, 18, ['#ffd34d','#fff'], 200, .7);
@@ -223,19 +223,19 @@ function twins(s, stage, ad){ const m = s.it; if(!m.twins || !m.twins.length || 
   stage.querySelectorAll('.qcard:not(.out)').forEach(x=>{ x.classList.add('out'); setTimeout(()=>x.remove(), 500); });
   const nm = x => N[x] ? N[x][1] : (C().NAME[x] || '');   // the boy sees two names; the how-to-tell line is for the grown-up (and the General says it)
   card(stage, `<div class="qtwins"><div><div class="qbig">${heb(show(m.t))}</div><p class="qrule">${esc(nm(m.t))}</p></div><div class="qvs">or</div><div><div class="qbig">${heb(show(other))}</div><p class="qrule">${esc(nm(other))}</p></div></div>`, 'meet');
-  say('Look-alikes! ' + tw[2]); ad.innerHTML = `<p class="qwhat">Tell him: ${esc(tw[2])} Point to one, then the other. He says each one. Then mix them up.</p>`; ad.hidden = false;
+  say('Look-alikes! ' + tw[2], true); ad.innerHTML = `<p class="qwhat">Tell him: ${esc(tw[2])} Point to one, then the other. He says each one. Then mix them up.</p>`; ad.hidden = false;
   go(Q.W.front, 'Next', next, 900); return true; }
 
 /* I do: the parts float apart, then slide together into one beat; the grown-up reads the model aloud */
 function model(s, stage, ad){
   const it = s.it;
-  if(it.ear || !it.parts || (it.parts.length===1 && !/\s/.test(it.parts[0]))){ /* one beat: nothing to join */ card(stage, face(it)); if(!it.ear) say(`Listen: ${it.say}!`); ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Show him how: ' : 'Read it to him smoothly: '}<b>${esc(it.say)}</b></p>`; ad.hidden=false; go(Q.W.front, 'Next', next, 900); return; }
+  if(it.ear || !it.parts || (it.parts.length===1 && !/\s/.test(it.parts[0]))){ /* one beat: nothing to join */ card(stage, face(it)); if(!it.ear) say(`Listen: ${it.say}!`, true); ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Show him how: ' : 'Read it to him smoothly: '}<b>${esc(it.say)}</b></p>`; ad.hidden=false; go(Q.W.front, 'Next', next, 900); return; }
   const parts = it.parts, line = bigOf(it)==='line' || parts.some(x=>/\s/.test(x)), heb1 = !line && /[֐-׿]/.test(parts[0]);
   const ps = line || !it.partsSay || it.partsSay.some(x=>/[֐-׿]/.test(x)) ? (line ? String(it.say).split(/\s+/) : (it.partsSay||parts)) : it.partsSay;   // a siddur line: whole, word by word
   const c = card(stage, `<div class="qslide">${heb1 ? parts.map((p,n)=>`<span class="qpart" style="--n:${n};--of:${parts.length}">${heb(p)}</span>`).join('') : ''}</div>
     <div class="qbig ${bigOf(it)} qwhole">${heb(it.show)}</div><p class="qbeats">${ps.map(p=>`<span>${esc(p)}</span>`).join(line ? ' ' : '<i>+</i>')}${line ? '' : ` <i>&rarr;</i> <b>${esc(it.say)}</b>`}</p>${it.mean?`<p class="qmean">${esc(it.mean)}</p>`:''}`, 'model' + (heb1 ? '' : ' nosplit'));
   const quiet = !line && ps[0]==='(quiet)';   // Alef or Ayin with its nekudah: nothing to join, only the nekudah talks
-  say(line ? `Listen: ${it.say}.` : quiet ? `Quiet letter! Just: ${it.say}!` : `Listen: ${ps.join(' … ')} … ${it.say}!`);
+  say(line ? `Listen: ${it.say}.` : quiet ? `Quiet letter! Just: ${it.say}!` : `Listen: ${ps.join(' … ')} … ${it.say}!`, true);
   setTimeout(() => { if(c.isConnected){ c.classList.add('joined'); snd('choose'); } }, 1500);
   ad.innerHTML = quiet ? `<p class="qwhat">The letter is quiet. Read it to him: <b>${esc(it.say)}</b>. He says it after you.</p>`
     : line ? `<p class="qwhat">Read it to him word by word: <b>${esc(ps.join(' … '))}</b>, then the whole line smoothly. He says it after you.</p>`

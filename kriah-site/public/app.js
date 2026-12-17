@@ -42,7 +42,7 @@ function summaryOf(K){
     ...(()=>{ const C=window.KriahCourse; if(!C) return {}; const L=C.SEQ[C.at(K.S)]; return {land: C.LANDS[L.u].name, lesson: L.t}; })(),
     g: tried.filter(i=>['FAST','KEPT'].includes(st(i.id))).length, y: tried.filter(i=>st(i.id)==='RIGHT').length,
     r: tried.filter(i=>st(i.id)==='LEARNING').length, sessions: K.S.sessions||0, best: K.S.best||0,
-    checkup: !!K.S.checkupDone, day: today(), rank: rankOf(K).name,
+    checkup: !!K.S.checkupDone, day: today(), rank: rankOf(K).name, shield: (window.KriahHeart && KriahHeart.shield(K.S) || [null])[0],
     // for the principal's page: signs worth checking, and whether he is moving (from the weekly snapshots)
     signs: window.KriahReport ? window.KriahReport.signs(K, today()).map(x=>x.t) : [], move: moveOf(K) };
 }
@@ -55,7 +55,7 @@ function save(now){
 function setSaved(ok, e){ const el=document.getElementById('saved'); if(el) el.textContent = ok ? '' : 'Not saved yet: '+(e&&e.message||'no connection')+'. It will try again.';
   if(!ok) setTimeout(()=>save(true), 8000); }
 addEventListener('pagehide', ()=>{ if(saveT){ clearTimeout(saveT); save(true); } });
-async function openBoy(b){ who = b.name; BID = b.id; BOY = b; if(!Gate) app.innerHTML = '<section class="panel"><p>Opening...</p></section>';
+async function openBoy(b){ who = b.name; if(window.KKSay) KKSay.name(b.name); BID = b.id; BOY = b; if(!Gate) app.innerHTML = '<section class="panel"><p>Opening...</p></section>';
   const [S] = await Promise.all([Store.getState(b.id), Voice.supported() ? Voice.enable() : null]);   // the microphone: his voice lights the gate (nothing is saved by it)
   K = Brain(S); front(); }
 /* ---- the front door (gate.js): every day starts at the Royal Gate, then the courtyard ---- */
@@ -506,7 +506,7 @@ async function startPage(){ BID = null; K = null; RUN = null;
     JOIN = newJoin(); return joinStep(); }
   if(!Gate) return boysPage();
   app.innerHTML = '';
-  Gate.readers({boys: boys.map(b=>({id:b.id, name:b.name, rank:b.summary&&b.summary.rank, land:b.summary&&b.summary.land})),
+  Gate.readers({boys: boys.map(b=>({id:b.id, name:b.name, rank:b.summary&&b.summary.rank, land:b.summary&&b.summary.land, shield:b.summary&&b.summary.shield})),
     pick: id => { picked = true; openBoy(boys.find(b=>b.id===id)).catch(fail); },
     add: () => { JOIN = newJoin(true); joinStep(); },
     grownups: () => boysPage().catch(fail)}); }
