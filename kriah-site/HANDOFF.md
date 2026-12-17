@@ -861,7 +861,9 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
   REVIEW's parallel merge did (23 books; 10 open at lesson 49). CHECK #1507 (a quiet letter says only its nekudah) was in the old
   practice screen only: carried into the lesson fix-it (quest.js pegsOf/fix; SPINE's file, small); in the course a lone quiet beat
   is never a card (only in rows), so it is a safety net; play-quietbeat.js (old practice screen) retired. Checks after the merge:
-  check-items, spine, heart, check-library, SIM_SWEEP sim-system pass; play-lessonfix passes; the other screens: see below.
+  check-items, spine, heart, check-library, SIM_SWEEP sim-system pass; and every screen test (catch, course, doors, garden, heart,
+  lessonfix, library, local, pegnek, room, system, trace) passes at 15:40 UTC (play-lessons not re-run: no lesson content changed;
+  play-cloud needs the emulators). main had nothing newer at 15:40.
 - **Preview: waits on SHIP's first account.** The preview artifact (slug fc3b990a-...) is on another account (get_artifact: not found
   here). A new preview from this account was NOT made: the artifact tool must have every file read before it publishes (233 files,
   20 MB of pictures and three.js), which one session cannot do. NEXT on the first account: steps 1-4 above (5 minutes). The note
