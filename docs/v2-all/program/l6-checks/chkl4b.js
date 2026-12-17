@@ -8,7 +8,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const APP = path.join(__dirname, '../../../../v2/app');
 const N = +process.env.N || 300;
 let items = 0, bad = [];
-const per = {};
+const per = {}, RANGES = new Set();
 const fail = (pg, it, msg) => { per[pg] = (per[pg] || 0) + 1; if (bad.length < 60) bad.push(pg + ': ' + msg + ' | ' + (it.short || it.say)); else bad.length++; };
 const strip = h => String(h == null ? '' : h).replace(/<\/?span[^>]*>/g, '').replace(/<[^>]*>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const near = (a, b) => Math.abs(a - b) < 1e-9;
@@ -20,7 +20,7 @@ const SMALLW = { inches: 'in', inch: 'in', feet: 'ft', ounces: 'oz', minutes: 'm
 function load(page) {
   const cap = { screens: null, levels: null, check: null, asked: [] };
   const PV = { rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick: a => a[Math.floor(Math.random() * a.length)], fbarH: () => '', fmt: n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','), show() {}, next(t, f) { if (f) f(); }, go() {}, info() {},
-    ladder(sc, L) { cap.levels = L; }, ask(sc, it) { cap.asked.push(it); }, run(L) { cap.screens = L.screens; }, log: { product: [] }, $: () => null, $$: () => [] };
+    ladder(sc, L) { cap.levels = L; }, ask(sc, it, mode, done) { cap.asked.push(it); if (done && /What went wrong/.test(it.say || '')) done(true); },   /* the oops screen's fix item is checked too */ run(L) { cap.screens = L.screens; }, log: { product: [] }, $: () => null, $$: () => [] };
   const G4 = { big: t => '<div class="num">' + t + '</div>', worked() {}, mixed(sc, items) { items.forEach(i => cap.asked.push(i)); }, checkScreen(S, mk) { S.push({ id: 'check', run() { cap.check = mk; } }); }, done(S) { S.push({ id: 'done', run() {} }); },
     bigHead: () => ({}), oopsShow: (p, n, t) => '<p>' + t + '</p>' };
   const win = { addEventListener(e, f) { f(); } };
@@ -77,8 +77,9 @@ function want(pg, it) {
     if (/in all/.test(say)) return l.length;
     if ((m = say.match(/taller than (\d+) cm/))) return l.filter(v => v > +m[1]).length;
     if (/mode|most X/.test(say)) { const mx = Math.max(...Object.values(c)), tops = Object.keys(c).filter(k => c[k] === mx); return tops.length === 1 ? +tops[0] : NaN; }
-    if (/middle height|median/.test(say)) return l.length % 2 ? l[(l.length - 1) / 2] : NaN;
-    if (/range/.test(say)) return l[l.length - 1] - l[0];
+    if (/middle height|median/.test(say)) { if (l.length % 2 === 0) return NaN; const md = l[(l.length - 1) / 2], mx = Math.max(...Object.values(c));
+      if (c[md] === mx) fail(pg, it, 'the median is also the mode: the tallest-stack slip gives the right answer (3G2)'); return md; }
+    if (/range/.test(say)) { RANGES.add(l[l.length - 1] - l[0]); return l[l.length - 1] - l[0]; }
   }
   if ((m = show.match(/^(\d+) (tenths|hundredths|thousandths) = \?/))) return m[1] / { tenths: 10, hundredths: 100, thousandths: 1000 }[m[2]];
   if (/Which number is in the middle/.test(say)) { const l = show.split(', ').map(Number); return l[(l.length - 1) / 2]; }
@@ -145,5 +146,6 @@ PAGES.forEach(pg => {
     cap.check().forEach(it => checkItem(pg, it));
   }
 });
+if (RANGES.size < 2) bad.push('plot5: the range is always ' + [...RANGES] + ' (3G2)');
 console.log('items', items, 'bad', bad.length); if (bad.length) console.log('bad per lesson', JSON.stringify(per)); bad.slice(0, 60).forEach(b => console.log(' ', b));
 process.exit(bad.length ? 1 : 0);

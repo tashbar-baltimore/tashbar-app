@@ -42,7 +42,7 @@
       return { kind: 'pad', n: n, max: 4, say: 'Change it all to ' + x[3] + '.', show: B(two(u, a, b) + ' = ' + Q + ' ' + x[7]), short: two(u, a, b),
         why: a + ' × ' + x[4] + ' = ' + a * x[4] + '. Then add ' + b + ': ' + a * x[4] + ' + ' + b + ' = <b>' + n + '</b>.' }; },
     /* compare two amounts in different units (worked in the small unit) */
-    cmp: function () { var u = PV.pick(['ft', 'yd', 'lb', 'hr', 'm']), x = U[u], a = R(2, 5), big = a * x[4], kind = R(0, 2), s = kind === 0 ? big : kind === 1 ? big + R(1, Math.min(9, x[4] - 1)) : big - R(1, Math.min(9, x[4] - 1)), sw = R(0, 1);
+    cmp: function (us) { var u = PV.pick(us || ['ft', 'yd', 'lb', 'hr', 'm']), x = U[u], a = R(2, 5), big = a * x[4], kind = R(0, 2), s = kind === 0 ? big : kind === 1 ? big + R(1, Math.min(9, x[4] - 1)) : big - R(1, Math.min(9, x[4] - 1)), sw = R(0, 1);
       if (u === 'ft' && kind) s = big + (kind === 1 ? 1 : -1) * R(2, 9);   /* near 10 × a, the "10 in a foot" trap: 4 ft vs 41 in */
       var la = a + ' ' + x[6], lb = s + ' ' + x[7], g = big > s ? '>' : big < s ? '<' : '=';
       var it = { kind: 'sign', a: big, b: s, la: la, lb: lb, n: g, say: 'Compare. Tap <, = or >.', short: la + ' ? ' + lb,
@@ -110,7 +110,7 @@
     ['Rope', function () { var it = I.one('m'); it.say = 'The rope. Change it to centimeters.'; return it; }],
     ['Nails', function () { var it = I.one('kg'); it.say = 'The nails. Change it to grams.'; return it; }],
     ['The board', function () { return I.story('cut'); }],
-    ['Two boards', function () { var it = I.cmp(); it.say = 'Two boards. Tap <, = or >.'; return it; }]
+    ['Two boards', function () { var it = I.cmp(['ft', 'yd', 'm']); it.say = 'Two boards. Tap <, = or >.'; return it; }]
   ], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'The sukkah order', run: function bigRun(sc) {
     var o = ORD[oi], it = o[1](), hd = G4.bigHead(PIC.scene, PIC.alt, 'Five things for the sukkah.'); window.__big = { ask: true }; STAGE.item(); it.pay = o[0] + ': ready!';

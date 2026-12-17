@@ -24,7 +24,7 @@ const near = (a, b) => Math.abs(a - b) < 1e-9;
 function load(page) {
   const cap = { screens: null, levels: null, check: null, asked: [] };
   const PV = { rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick: a => a[Math.floor(Math.random() * a.length)], fbarH: () => '', show() {}, next(t, f) { if (f) f(); }, go() {}, info() {},
-    ladder(sc, L) { cap.levels = L; }, check(sc, mk) { cap.check = mk; }, ask(sc, it, mode, done) { cap.asked.push(it); }, run(L) { cap.screens = L.screens; }, log: { product: [] }, $: () => null, $$: () => [] };
+    ladder(sc, L) { cap.levels = L; }, check(sc, mk) { cap.check = mk; }, ask(sc, it, mode, done) { cap.asked.push(it); if (done && /What went wrong/.test(it.say || '')) done(true); },   /* the oops screen's fix item is checked too */ run(L) { cap.screens = L.screens; }, log: { product: [] }, $: () => null, $$: () => [] };
   PV.nextHint = null;
   const G4 = { big: t => '<div class="num">' + t + '</div>', worked() {}, mixed(sc, items) { items.forEach(i => cap.asked.push(i)); }, checkScreen(S, mk) { S.push({ id: 'check', run() { cap.check = mk; } }); }, done(S) { S.push({ id: 'done', run() {} }); },
     bigHead: () => ({}), oopsShow: () => '' };

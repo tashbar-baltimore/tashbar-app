@@ -79,7 +79,7 @@
   var S = [], bx = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The toy store', run: function (sc) {
     PV.show(sc, STAGE.say('Chanukah at the <em>toy store</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>A dreidel: $2.5? No: $2.50.</p><p>Paint: $1.25.</p><p>How much for both?</p></div></div>');
+      '<p>A dreidel: $2.50.</p><p>Paint: $1.25.</p><p>How much for both?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The toy store', run: function (sc) {

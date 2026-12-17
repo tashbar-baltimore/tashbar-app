@@ -874,6 +874,23 @@
       $('#bsk').onclick = function () { var ok = bv.every(function (v, i) { return v === it.vals[i]; }); finish(ok, bv.join(','), $('#bsk'), it.why); };
       drawB(); return;
     }
+    if (it.kind === 'plot') {   /* Level 4 (seat 2L, g4-math grid5): a coordinate grid 0..it.max (default 10) with axes numbered; it.pts = [[x, y, 'A'], ...] already on it;
+       he taps one crossing to put his dot there (a new tap moves it), then Check. Right when his dot is at it.at = [x, y]. Nothing else uses this kind. */
+      var M = it.max || 10, cs = 30, ox = 30, oy = 10, at = null, gx = function (x) { return ox + x * cs; }, gy = function (y) { return oy + (M - y) * cs; };
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="partbox" id="plb"></div><div class="hopbtns"><button class="trade" id="plk">Check</button></div>');
+      var drawP = function () { var h = '<svg viewBox="0 0 ' + (ox + M * cs + 16) + ' ' + (oy + M * cs + 34) + '" style="width:' + (ox + M * cs + 16) + 'px;max-width:90vw;height:auto;touch-action:manipulation" role="img" aria-label="a grid">';
+        for (var i = 0; i <= M; i++) { h += '<line x1="' + gx(i) + '" y1="' + gy(0) + '" x2="' + gx(i) + '" y2="' + gy(M) + '" stroke="' + (i ? '#e2d3b6' : '#3a2510') + '" stroke-width="' + (i ? 1.2 : 2.5) + '"/>' +
+          '<line x1="' + gx(0) + '" y1="' + gy(i) + '" x2="' + gx(M) + '" y2="' + gy(i) + '" stroke="' + (i ? '#e2d3b6' : '#3a2510') + '" stroke-width="' + (i ? 1.2 : 2.5) + '"/>' +
+          '<text x="' + gx(i) + '" y="' + (gy(0) + 22) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#2a1a08">' + i + '</text>' + (i ? '<text x="' + (ox - 10) + '" y="' + (gy(i) + 5) + '" text-anchor="end" font-size="14" font-weight="800" fill="#2a1a08">' + i + '</text>' : ''); }
+        (it.pts || []).forEach(function (q) { h += '<circle cx="' + gx(q[0]) + '" cy="' + gy(q[1]) + '" r="7" fill="#1d5fa8"/><text x="' + (gx(q[0]) + 9) + '" y="' + (gy(q[1]) - 8) + '" font-size="16" font-weight="900" fill="#1d5fa8">' + (q[2] || '') + '</text>'; });
+        if (at) h += '<circle cx="' + gx(at[0]) + '" cy="' + gy(at[1]) + '" r="9" fill="#e0452b" stroke="#3a2510" stroke-width="2"/>';
+        for (var x = 0; x <= M; x++) for (var y = 0; y <= M; y++) h += '<circle data-pl="' + x + ',' + y + '" cx="' + gx(x) + '" cy="' + gy(y) + '" r="13" fill="transparent" style="cursor:pointer"/>';
+        $('#plb').innerHTML = h + '</svg>';
+        $$('[data-pl]').forEach(function (g) { g.onclick = function () { at = g.dataset.pl.split(',').map(Number); STAGE.tone([[560, .04, .06, 'sine']]); drawP(); }; }); };
+      $('#plk').onclick = function () { if (!at) { PV.info('Tap a crossing on the grid first.'); return; } var ok = at[0] === it.at[0] && at[1] === it.at[1];
+        finish(ok, '(' + at.join(', ') + ')', $('#plk'), it.why || ('Across ' + it.at[0] + ', then up ' + it.at[1] + '.')); };
+      drawP(); return;
+    }
     if (it.kind === 'shapes') {   /* tap the shape that fits */
       PV.show(sc, head + STAGE.say(it.say) + '<div class="partrow">' + it.opts.map(function (o, i) { return '<button class="card" data-sh="' + i + '">' + PV.poly(PV.SHP[o], { fill: '#fffdf5' }) + '</button>'; }).join('') + '</div>');
       $$('[data-sh]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.sh, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
