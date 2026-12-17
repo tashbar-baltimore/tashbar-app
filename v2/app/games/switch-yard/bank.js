@@ -1377,8 +1377,8 @@ var SW_NEW = {
 
 /* the lines in teaching order: the Level 2 lines first (the 2.0 lessons), then 1.0's LANG.GRAM rungs in its ladder order */
 var SW_LEVELS = [
-  {id: "S1", ch: "q1", op: "frag", skill: "GRAM.L02.01", name: "Sentence or Fragment"},
-  {id: "S2", ch: "q1", op: "ask", skill: "GRAM.L02.02", name: "Tell or Ask"},
+  {id: "S1", ch: "q1", op: "frag", skill: "GRAM.L02.01", name: "Sentence or Fragment", also: ["GRAM.L03.01", "GRAM.L03.07"]},
+  {id: "S2", ch: "q1", op: "ask", skill: "GRAM.L02.02", name: "Tell or Ask", also: ["GRAM.L03.02"]},
   {id: "S3", ch: "q1", op: "cmd", skill: "GRAM.L02.03", name: "Command or Exclamation"},
   {id: "S4", ch: "q1", op: "part", skill: "GRAM.L02.04", name: "Naming Part,  Telling Part"},
   {id: "S5", ch: "q1", op: "find", skill: "GRAM.L02.05", name: "Where the Telling Part Starts"},
@@ -1387,7 +1387,7 @@ var SW_LEVELS = [
   {id: "C9", ch: "q2", op: "cap", skill: "GRAM.L02.09", name: "Names Get Capitals"},
   {id: "E10", ch: "q2", op: "pick", skill: "GRAM.L02.10", name: "Plurals That Change"},
   {id: "O12", ch: "q2", op: "pick", skill: "GRAM.L02.12", name: "The Owner’s Mark"},
-  {id: "V14", ch: "q1", op: "pick", skill: "GRAM.L02.14", name: "Verbs for Now"},
+  {id: "V14", ch: "q1", op: "pick", skill: "GRAM.L02.14", name: "Verbs for Now", also: ["GRAM.L04.21"]},
   {id: "W17", ch: "q1", op: "pick", skill: "GRAM.L02.16", name: "Will Do It Later"},
   {id: "IS2", ch: "q1", op: "pick", skill: "GRAM.L02.17", name: "Is, Are, Was, Were"},
   {id: "HH2", ch: "q1", op: "pick", skill: "GRAM.L02.18", name: "Has, Have, Had"},
@@ -1418,7 +1418,7 @@ var SW_LEVELS = [
   {id: "K4", ch: "q4", op: "kind4", skill: "GRAM.L04.01", name: "Four Kinds of Sentences"},
   {id: "SS4", ch: "q4", op: "find", skill: "GRAM.L04.02", name: "The Simple Subject"},
   {id: "CP4", ch: "q4", op: "cps", skill: "GRAM.L04.03", name: "Two Subjects or Two Verbs?"},
-  {id: "CS4", ch: "q4", op: "cmps", skill: "GRAM.L04.04", name: "Compound Sentences"},
+  {id: "CS4", ch: "q4", op: "cmps", skill: "GRAM.L04.04", name: "Compound Sentences", also: ["GRAM.L03.11"]},
   {id: "CX4", ch: "q4", op: "cxc", skill: "GRAM.L04.05", name: "Compound or Complex"},
   {id: "RO4", ch: "q4", op: "run", skill: "GRAM.L04.06", name: "Run-ons"},
   {id: "CN4", ch: "q4", op: "cap", skill: "GRAM.L04.07", name: "Names at Night"},

@@ -215,7 +215,12 @@ export async function createSky(canvas) {
     else if (mood === 'think') { T.rx = -2.3; T.rz = 0.55; T.hz = 0.14; T.hx = -0.08; T.lz = 0.12; legs = Math.max(0, Math.sin(t * 5)) * 0.12; }
     else if (mood === 'climb') { const s = Math.sin(t * 8); T.lx = -2.7 + s * 0.45; T.rx = -2.7 - s * 0.45; T.lz = 0.15; T.rz = -0.15; legs = s * 0.55; T.hx = -0.2; }
     else if (mood === 'point') { T.rx = -1.45; T.rz = -0.35; T.hx = Math.sin(t * 5) * 0.1; T.hy = -0.3; }
-    else { T.lz = 0.1 + Math.sin(t * 1.7) * 0.04; T.rz = -0.1 - Math.sin(t * 1.7) * 0.04; T.hy = Math.sin(t * 0.6) * 0.25; T.hz = Math.sin(t * 0.9) * 0.05; }
+    else { T.lz = 0.1 + Math.sin(t * 1.7) * 0.04; T.rz = -0.1 - Math.sin(t * 1.7) * 0.04; T.hy = Math.sin(t * 0.6) * 0.25; T.hz = Math.sin(t * 0.9) * 0.05;
+      /* SKY-R15 note (people stand still between moves): every 7 s or so a small life move, different for each person (t is offset per person) */
+      const c = (t % 7.3) / 7.3;
+      if (c < 0.1) { const k = Math.sin(c / 0.1 * Math.PI); T.bx = -0.06 * k; T.hz = 0.12 * k; bob = 0.04 * k; legs = 0.18 * k; }   /* shifts his weight */
+      else if (c > 0.42 && c < 0.56) { const k = Math.sin((c - 0.42) / 0.14 * Math.PI); T.rx = -2.5 * k; T.rz = 0.35 * k; T.hx = -0.15 * k; T.hy = 0.35 * k; }   /* shades his eyes and looks across the gap */
+      else if (c > 0.78 && c < 0.84) bob = Math.abs(Math.sin((c - 0.78) / 0.06 * Math.PI)) * 0.1; }   /* a little bounce on his toes */
     const e = Math.min(1, dt * 11); for (const n in T) a[n] += (T[n] - a[n]) * e;
     g.armL.rotation.set(a.lx, 0, a.lz); g.armR.rotation.set(a.rx, 0, a.rz);
     g.legL.rotation.x = mood === 'think' ? 0 : legs; g.legR.rotation.x = mood === 'think' ? -legs : -legs;
