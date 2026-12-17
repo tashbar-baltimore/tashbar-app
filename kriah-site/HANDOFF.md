@@ -988,6 +988,12 @@ DONE (steps 10-11):
   Tried with made-up pictures (1366); the line is only said when the picture is really shown. FOR ROOMS-ART: the secret pictures come
   in split like GLORY (-secret-1/-2).
 - 3D sweep (motion on, software WebGL): lessons 0-66 at 1366 and 37-66 at 390 play to 3 stars in the room, every card on the stand (0-36 at 390 running).
+- Floating objects in the courtyard (WORLD-PLAN 5; gate.js `iconDock`, the smallest change in ROOMS-WORLD's file: one helper and one call in each
+  courtyard): when rooms.json has `"icons": true`, the phone's dock becomes a curved row of a lamp (Garden), a scroll (Library), a chest
+  (Treasury) and a crown (Map, the palace of his ranks), `kk-icon-*` from KRIAH-ROOMS-2, each bobbing over a dark carved name plate; today's
+  door stays the one gold plaque. Without that flag, the painted plaques as now (no picture is asked for, so no missing-file error).
+  Tried with made-up icons at 390. FOR ROOMS-ART: when the kk-icon pictures are in, add `"icons": true` to rooms.json.
+- FIXED (mine): site.css had two `@keyframes kkfloat`; my room icons' one replaced the gate coins' tilting float. Mine is now `kkbob`.
 - A still room (after the settle, no flare, pointer at rest) draws about 30 pictures a second, so a slow Chromebook has time for the card's own movement.
 - Phone (390) looked at in four lands: the card covered every light and 4 were off the screen. Now on a tall screen all his lights are on the back wall
   (two columns beside the window), and at the end the card steps aside while a new light flares, then comes back (play-room saves room-<W>-end.png with OUT=).

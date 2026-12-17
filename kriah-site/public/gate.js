@@ -242,6 +242,7 @@ async function court3(o, K){
   place();
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}"><span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
+  iconDock(front);   // ROOMS-STAGE: the floating objects, when their pictures are in
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court w3');
   const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court w3');
   if(o.rose){ G.pose(4); after(back ? 3000 : 1600, () => { if(W3===W && W.ceremony){ let v=0; try{ const last=+localStorage.getItem('kk:cere')||0; v=1-(last?1:0); localStorage.setItem('kk:cere', v); }catch(e){} W.ceremony(v); }
@@ -268,6 +269,7 @@ async function courtyard(o){
       <span class="kkhang"><b>${esc(NAME[k][0])}</b>${NAME[k][1]?`<small>${esc(NAME[k][1])}</small>`:''}</span></button>`).join(''));
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}"><span>${esc(NAME[k][0])}</span></button>`).join('')}</nav>`);
+  iconDock(front);   // ROOMS-STAGE: the floating objects, when their pictures are in
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court');
   const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court');
   if(o.rose){   // a new rank: the whole courtyard celebrates (HoS: the castle ceremony on a new rank)
@@ -357,5 +359,11 @@ async function land(o){
   const G = guide(front, o.pose==null?1:o.pose, o.line, 'land');
   return {front, sc, R, G, host, tap, center, still, after};
 }
+/* the courtyard's places as floating objects (WORLD-PLAN 5, seat ROOMS-STAGE): when the icon pictures are in (order KRIAH-ROOMS-2;
+   rooms.json "icons": true, set when they are brought in), the dock's places become a lamp, a scroll, a chest and a crown on carved
+   plates; today's door stays the one gold plaque. Until then the painted plaques, as now. */
+function iconDock(front){ const d = front.querySelector('.kkdock'); if(!d) return;
+  fetch('rooms.json').then(r => r.ok ? r.json() : {}).then(J => { if(!J || !J.icons || !d.isConnected) return; const I = {garden:'lamp', library:'scroll', treasury:'chest', map:'crown'};
+    d.classList.add('kkicons'); d.querySelectorAll('.kkplaque:not(.main)').forEach((b, i) => { const k = I[b.dataset.door]; if(k){ b.classList.add('kkobjb'); b.style.setProperty('--b', (i*.45)+'s'); b.insertAdjacentHTML('afterbegin', `<img class="kkobj" alt="" src="${A('kk-icon-'+k)}">`); } }); }).catch(() => {}); }
 root.KriahGate = {gate, courtyard, garden, welcome, readers, land, close, WHO, art:A, still};
 })(window);
