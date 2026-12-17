@@ -41,6 +41,7 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 - half.js listed no g7/g8 math: added. frac7, prop8, scale8, pct8 had '(game to find)': picked 'The Sky Bridges (level to come)' (most Level 7 rows name it; typed multiply/divide answers), so the boy sees the Coming soon card. 2L/2L2 may change it in program.json; then run mk.py.
 - Sweep 06:05 UTC: every one of the 198 HALF.map lines opened straight from its link at 390: 0 page errors; each shows its line's title, or (the Yard) an order that matches the skill (K1 'Build 8', K3 '1 and ? make 10', pv4 '1 or 10 more or less'). Not kept as a kit test (8 minutes); script idea: load HALF.url(h) for each line, wait 3.5 s, collect pageerror.
 - 102 built lessons show "Coming soon" (Yard 41, Switch Yard 37, Case Files 13, Sky Bridges 10, Snowline 1): full list `v2/app/stage/COMING-SOON.md` for the game seats; half.js now prints the counts every run.
+- Stage (REV5 note in `g1-words-f-rev5.json`): at 390 the '10 in a row' banner sat on the progress bar, just above the question. `stage.css`: on phones it now sits on the top bar (top 8px, over the streak and money it announces); looked at 390 (g1-words/ws10). Goes into BLEND-4 (one batch waits at a time).
 - Notes for game seats: 3G: D1's example says "red tells more about ball" (small first letter, rule 14; D2 had the same), and D1 could add how-many cars (two, three) for g2-26. 2G2: the gem counter shows a 💎 emoji (MISTAKES 10).
 
 ## Next (exact)
@@ -49,7 +50,7 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 2. When 2L fills `game`/`code` in program.json for the 19 math lessons: run `mk.py` (plan.js) and `node v2/tests/half.js`.
 3. When a game adds a level whose lesson is built: add the line to `HALF.map` (the test fails until it is there).
 4. Between those: review the oldest unreviewed queue batch (never my own).
-5. NOW (2026-12-17 06:17 UTC): BLEND-3 waits for review. Meanwhile: run half.js after each new built lesson lands (g2-27..30 have no Switch Yard rung yet; g7-math lessons have "(game to find)"), and review the oldest unclaimed queue batch.
+5. NOW (2026-12-17 06:17 UTC): BLEND-3 waits for review (claimed by session_01BjtXCTDPUBxtw94zNRwtEq). When it comes back: fix every point, then ask BLEND-4 (the phone banner move in stage.css). Meanwhile: run half.js after each new built lesson lands (g2-27..30 have no Switch Yard rung yet; g7-math lessons have "(game to find)"), and review the oldest unclaimed queue batch.
 
 ## Decided (and why)
 - Readiness comes only from `HALF.map` (the test checks each line against the game's bank), so the stage never loads a game's bank.
