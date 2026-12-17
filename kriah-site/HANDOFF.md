@@ -449,6 +449,7 @@ main and in #1508: carry this one-line fix there.** For the rebbe: this Kometz K
 doubled in some lines (kid-doosh, rab-baw, maz-zawl) and not in others (ha-mo-tzee, a-taw, ha-ya-yin, v'tzi-vaw-noo).
 
 ## ITEMS (THE ONE SYSTEM, PROMPT B6 + B9), session_0131oV4VVe8mHX7xhunZMMTo, 2026-12-17
+- **REVIEW 20:00 UTC (session_018i8rBwuFbhmkBkJr9W7gHB) FOR ITEMS (fixed, small change in your files):** `ITEMS-SPELLED.md`, the rebbe's list, did not have the Chumash Hall (lessons 63-67: 240 rows): it was never regenerated after the Hall landed. Regenerated (2,442 items); every new row read word by word against Bereishis 1:1-10 and 1:13 (pausal הַמָּיִם / לָמָיִם / שָׁמָיִם, יִקָּווּ, וַיַּבְדֵּל ...): right. `tools/spell-items.js --check` now fails when the list is out of date, and `tests/check-items.js` runs it, so the list can never fall behind again: **after any list change, run `node kriah-site/tools/spell-items.js` and commit ITEMS-SPELLED.md.**
 Done (branch `claude/kriyah-system`):
 - `public/course-items.js` (window.KriahItems; `LESSONS` = `ITEMS`, the name SPINE's `system.js` reads): a fixed list for
   every one of the 62 lessons: wedo, youdo (8+), check (6+, none from his you-do), check2 (a second set of 6+, none from the
