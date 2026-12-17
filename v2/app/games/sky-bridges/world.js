@@ -370,6 +370,7 @@ export async function createSky(canvas) {
   /* look = true: the friend's beam in "Check the beam" (3G re-review): laid across the gap so the boy sees it reach, fall short or stick out; it never falls and is not a bridge */
   function build(v, r, onDone, look, onFall) {
     if (!gap) return;   /* no gap open (a road just reset): nothing to build on */
+    if (walk) { walk.then = () => build(v, r, onDone, look, onFall); return; }   /* he answered while still walking over: the beam goes out once he is at the edge */
     let it = gap.it; const w = gap.w; v = Math.max(0, Math.floor(Number(v) || 0)); r = Number(r);
     const same = v === r, U = it.unit || 1;
     if (U > 1) {   /* times tens: a plank is a ten, so 3 × 40 is 12 planks in 3 groups of 4 */
@@ -459,10 +460,10 @@ export async function createSky(canvas) {
 
   /* ---------- the loop ---------- */
   let t = 0, last = performance.now(), slowT = 0, dusk = 0, duskT = 0, darkT = 0;
-  function cross(onDone) {   /* he walks over his beam to the far side, by the edge where the next gap opens (his cart rolls after him) */
+  function cross(onDone, early) {   /* he walks over his beam to the far side, by the edge where the next gap opens (his cart rolls after him) */
     const fx = far ? farX : edge, fl = far ? far.userData.len : 0, kind = gap && gap.kind;
     const x1 = !far ? edge : kind === 'spire' ? fx - 0.2 : kind === 'market' ? fx - fl / 2 + 3 : fx + fl / 2 - 2.4;
-    walk = { k: 0, x0: boyX, x1, onDone, g0: guideX }; shot('cross'); }
+    walk = { k: 0, x0: boyX, x1, onDone, early: !!early, g0: guideX }; shot('cross'); }
   function loop(now) {
     requestAnimationFrame(loop);
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now;
@@ -503,7 +504,8 @@ export async function createSky(canvas) {
     /* the walk across */
     if (walk) { walk.k += raw / (Math.max(0.85, (walk.x1 - walk.x0) / 7.5));   /* GDIR feel (3): a quicker walk, about 1.5 s from landing to the next fact */ const e = ease(walk.k); boyX = walk.x0 + (walk.x1 - walk.x0) * e; guideX = walk.g0 + (walk.x1 - 2.6 - walk.g0) * ease(walk.k - 0.15);
       cartX = boyX + 0.75; shot('cross');
-      if (walk.k >= 1.02) { const W = walk; walk = null; arrive(); W.onDone && W.onDone(); } }
+      if (walk.early && walk.k >= 0.55 && !walk.came) { const f = walk.onDone; walk.onDone = null; walk.came = true; arrive(); f && f(); }   /* GDIR feel: the next fact comes up while he is still crossing */
+      if (walk && walk.k >= 1.02) { const W = walk; walk = null; if (!W.came) arrive(); W.onDone && W.onDone(); W.then && W.then(); } }   /* arrive once: a second arrive would swallow the new gap */
     const ph = t * 11, bm = drop ? drop.mood : walk ? 'walk' : cheer > 0 ? 'cheer' : oops > 0 ? 'oops' : shrug > 0 ? 'shrug' : waiting ? 'think' : 'idle';
     pose(boy, bm, t, dt, ph); pose(guide, walk && walk.k > 0.15 && walk.k < 1.12 ? 'walk' : drop && (drop.ph === 'climb' || drop.ph === 'net') ? 'kneel' : talk > 0 ? 'point' : 'idle', t + 1.3, dt, ph + 1.2);   /* Reb Ezra kneels at the top of the ladder to help him up */
     hop = Math.max(0, hop - dt * 2.6); const hy = Math.sin(Math.min(1, hop / 0.6) * Math.PI) * 0.5 * (hop > 0 ? 1 : 0);
