@@ -125,7 +125,7 @@
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
-      { kind: 'pad', n: 12, max: 2, neg: true, say: 'Multiply. Watch the signs.', show: B(sg(-3) + ' × ' + sg(-4) + ' = ' + Q), short: sg(-3) + ' × ' + sg(-4), why: 'Minus times minus is plus: <b>12</b>.' },
+      { kind: 'pad', n: 12, max: 2, neg: true, say: 'Multiply. Watch the signs.', show: B(sg(-3) + ' × (' + sg(-4) + ') = ' + Q), short: sg(-3) + ' × (' + sg(-4) + ')', why: 'Minus times minus is plus: <b>12</b>.' },
       { kind: 'pad', n: 6, max: 2, say: 'What is the GCF?', show: B('GCF of 18 and 24 = ' + Q), short: 'GCF 18, 24', why: '18 = 6 × 3. 24 = 6 × 4. The biggest in both: <b>6</b>.' },
       { kind: 'pad', n: 0.36, max: 3, dec: true, say: 'Multiply. Count the places.', show: B('1.2 × 0.3 = ' + Q), short: '1.2 × 0.3', why: '12 × 3 = 36. Two places: <b>0.36</b>.' },
       { kind: 'pad', n: 8, max: 2, say: 'What is the square root?', show: B('√64 = ' + Q), short: '√64', why: '8 × 8 = 64. <b>8</b>.' },
