@@ -501,9 +501,9 @@ export async function createSky(canvas) {
     if (drop) stepDrop(raw); if (tip) stepTip(raw); stepNet(dt);
     if (hollow.children.length) { hollow.userData.t += dt; const pulse = 0.65 + 0.35 * Math.sin(hollow.userData.t * 5); hollow.children.forEach(c => { const o = c.userData.o; if (c.isSprite) c.material.opacity = (o || 0.75) * pulse; else if (c.material && c.material.opacity < 1 && !c.isLineSegments) c.material.opacity = o ? o * (0.8 + 0.2 * pulse) : 0.2 + 0.18 * pulse; }); }
     /* the walk across */
-    if (walk) { walk.k += raw / (Math.max(1.1, (walk.x1 - walk.x0) / 5.5)); const e = ease(walk.k); boyX = walk.x0 + (walk.x1 - walk.x0) * e; guideX = walk.g0 + (walk.x1 - 2.6 - walk.g0) * ease(walk.k - 0.15);
+    if (walk) { walk.k += raw / (Math.max(0.85, (walk.x1 - walk.x0) / 7.5));   /* GDIR feel (3): a quicker walk, about 1.5 s from landing to the next fact */ const e = ease(walk.k); boyX = walk.x0 + (walk.x1 - walk.x0) * e; guideX = walk.g0 + (walk.x1 - 2.6 - walk.g0) * ease(walk.k - 0.15);
       cartX = boyX + 0.75; shot('cross');
-      if (walk.k >= 1.15) { const W = walk; walk = null; arrive(); W.onDone && W.onDone(); } }
+      if (walk.k >= 1.02) { const W = walk; walk = null; arrive(); W.onDone && W.onDone(); } }
     const ph = t * 11, bm = drop ? drop.mood : walk ? 'walk' : cheer > 0 ? 'cheer' : oops > 0 ? 'oops' : shrug > 0 ? 'shrug' : waiting ? 'think' : 'idle';
     pose(boy, bm, t, dt, ph); pose(guide, walk && walk.k > 0.15 && walk.k < 1.12 ? 'walk' : drop && (drop.ph === 'climb' || drop.ph === 'net') ? 'kneel' : talk > 0 ? 'point' : 'idle', t + 1.3, dt, ph + 1.2);   /* Reb Ezra kneels at the top of the ladder to help him up */
     hop = Math.max(0, hop - dt * 2.6); const hy = Math.sin(Math.min(1, hop / 0.6) * Math.PI) * 0.5 * (hop > 0 ? 1 : 0);

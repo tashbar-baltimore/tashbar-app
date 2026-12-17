@@ -1,5 +1,27 @@
 # The Case Files: great-game score (GDIR, RULES 16)
 
+# RE-SCORE 2026-12-17 16:05 UTC (GDIR, session_011PPoh4jKpjcEYdBV1QDTVD, built no game), version 5ec74831d (library sound and music, CASE-GDIR-1 and -2 notes)
+
+Played as a new boy at 1366: the title, Start the case, Market Street ("Asking or telling: end marks"), 20 notes with one wrong stamp on purpose, to the end card.
+- **Sound (4):** recorded street and thinking loops and real paper, thunk, wind, page and soft-miss sounds from `art/sounds` (played through WebAudio; `SOUNDS` names all 11).
+- **Feel (4):** each note answers at once (about 0.5-1.1 s to the next note here).
+- **Story (3):** the case is strong ("Two weeks before Pesach, the tzedakah box is gone from the shul!") but it is a text card of four lines over the street; the end card "Notes read!" sits on an empty street. Nobody is shown finding a clue or the box.
+- **Mistakes (3):** a wrong Clean stamp shows the fix in gold on the note itself (faint at 0.6 s); nothing in the street reacts (the baker never walks off the wrong way, nobody is fooled).
+- **Graphics (3):** painted people (Reb Tzvi, the baker, the boys) stand small at the far end of the street; the street itself is boxes with tile, brick and window textures, regular and the same left and right.
+
+| 1 story | 2 suspense | 3 movement | 4 graphics | 5 feel | 6 mistakes | 7 new | 8 progress | 9 sound | 10 skill |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 3 | 3 | 3 | **4** | **3** | 4 | 4 | **4** | 4 |
+
+**Not done:** 5 scores below 4. The one change each, in this order:
+1. **Story (3):** `GKIT.opening` with the GAME-E4 paintings (the empty shelf in the shul; Reb Tzvi with his notebook; the street at dusk) in place of the text card; at a street's end, `GKIT.payoff` with the people of that street, and at the finale the box back on its shelf (`docs/v2-all/program/GSHARED.md`).
+2. **Mistakes (3):** a wrong stamp fools someone in the street for a moment (the baker reads the wrong mark and turns the wrong way, a question mark pops over his head), then the fix glows on the note and `GKIT.miss` says one line.
+3. **Graphics (3):** the people closer and larger where the note is read; a painted backdrop for the far street (order it in the kit); vary the houses (signs as pictures, awnings, a shul front).
+4. **Suspense (3):** the case board fills toward the last clue; a chapter-end note against the clock only on streets he has passed.
+5. **Movement (3):** people walk up the street to the note, lanterns flicker, the camera walks to each note.
+
+---
+
 **Scored by:** seat GDIR, session_01Ub8m74qUPywNKryfbtyu8w, 2026-12-17 03:18 UTC. Never built any of this game.
 **Version played:** `claude/v2-all` at 0b3d78a9 (with 3G2's 'Keep the marks' and HOS LOOK page).
 **How:** built 2.0, played as a new boy from the title at 1366x768 and 390x844: Reb Tzvi's opening, Market Street ("Asking or telling: end marks"), 9 notes each with 2 misses on purpose. Speech caught; sounds counted (made-up tones, **no music file played**). The finale and later streets were not reached.
