@@ -509,18 +509,22 @@ new picture word to its lesson's lists by hand. Then help PROOF (letter-by-lette
   the start of a word after a word ending in a vowel (תֹהוּ, בֹקֶר); both are in brain.js `pasuk` rule text.
 - **For the rebbe:** הָיְתָה and לָיְלָה (Sheva after a Kometz, no meteg): written "haw-y'saw", "law-y'law" as live; the reader
   keeps them in `NAW` (item-check.js) until he answers.
-- DONE (05:55): every item the system builds by itself (system.js `poolOf`: a lone beat per B: skill, beats per N: skill) read by
+- DONE (05:10 UTC): every item the system builds by itself (system.js `poolOf`: a lone beat per B: skill, beats per N: skill) read by
   the independent reader, at every skill's own lesson and at the end: 15 were wrong for a child and are now never built:
   end letters alone with a nekudah (םָ ןַ ...), lone וֹ וּ וֻ, and lone beats that sound rude in English (פִּ "pee", פֻּ פּוּ
   "poo", גֵּ "gay"); also גוּ דוּ came out with no dot (the Shuruk dot was taken for a dagesh). `NOT_ALONE` in course-items.js;
   one line in system.js (SPINE's file, noted in the commit); tests/check-items.js now checks every built item (294) so none
   can come back. The 12 beat skills left with no items (B:םָ ... B:וֹ B:ווֹ B:ווּ) are exactly the ones SPINE (c) drops.
-- DONE (06:05) **SPINE's step (c), for SPINE** (one line in course.js `buildMap`, noted): the beat skills a printed page never has
+- DONE (05:17 UTC) **SPINE's step (c), for SPINE** (one line in course.js `buildMap`, noted): the beat skills a printed page never has
   are gone (end letters with a nekudah except ךָ; וֹ וֻ as a letter; ווֹ ווּ). 295 skills, every one has items at its own lesson
   (was 12 with none). check-items, spine.test, sim-system (SIM_SWEEP=1), play-system pass. SPINE: (c) is done; cross it off.
 - Second eye (PROMPT 5.10) on the CHUMASH lists: one fresh helper that did not write them compared all 49 pasuk copies to
   Bereishis 1:1-10, 1:13 character by character, every part, every sound: no discrepancies. On הָיְתָה / לָיְלָה it says both
   readings are found; a meteg in the school's chumash would settle it (rebbe question stays).
+- REVIEW (05:25 UTC) of LESSONS' 31 item fixes (e6e1f93): every new item read letter by letter, all right, except two made-up
+  words that spell גט ("get", a divorce document): BANK B:גִ גִּט -> גִּל "gil", n:ט wedo גָּטָ -> טָגָ "taw-gaw"; `^גט$` added to
+  BADSK. **FOR LESSONS:** the hooks now say Tuf/Suf; the prompt lists "Tuf/Suf or Tov/Sov: one name" as a rebbe question (never
+  decided by us). Keep it listed "For the rebbe" in the PR; item-check.js spell() still says "Tov" for תּ (the rebbe's answer sets both).
 - NEXT (ITEMS): BANK items for the chumash skills once SPINE names them; KRIAH-WORDS-1 picture words when FRONT brings them;
   meanwhile a letter-by-letter eye over SPINE's newest repair-lesson items (PROOF's ask).
 
