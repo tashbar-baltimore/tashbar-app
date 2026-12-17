@@ -57,21 +57,45 @@ jobs:
         run: node tests/run.js
         env:
           PART: ${{ matrix.part }}/3
-      # Kriyah Kingdom (kriah-site/) is its own site: tests/run.js does not play it. When a pull request changes it, part 1 also plays
-      # every screen test in kriah-site/tests (play-*.js, made-up boys only; play-cloud.js needs the Firebase emulators and is left out).
-      # One retry each, because practice draws items at random.
-      - name: Play Kriyah Kingdom's screens (only when kriah-site/ changes)
-        if: matrix.part == 1 && needs.scope.outputs.kriyah == 'yes'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'test-report-part-${{ matrix.part }}', path: tests/out/ }
+  # Kriyah Kingdom (kriah-site/) is its own site: tests/run.js does not play its screens. When a pull request changes it, this job
+  # plays every screen test in kriah-site/tests (play-*.js, made-up boys only; play-cloud.js needs the Firebase emulators and is left
+  # out) on its own machines, at the same time as the kit. play-lessons.js (every one of the 62 lessons at both sizes, ~45 minutes
+  # in one go) is split into 4 pieces. One retry each, because practice draws items at random. (SHIP seat, 2026-12-17)
+  kriyah:
+    name: Kriyah screens ${{ matrix.part }}
+    needs: scope
+    if: needs.scope.outputs.kriyah == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { part: 'other screens', only: other }
+          - { part: 'lessons 1-31 at 1366', only: lessons, sizes: '1366', from: 0, to: 30 }
+          - { part: 'lessons 32-62 at 1366', only: lessons, sizes: '1366', from: 31, to: 99 }
+          - { part: 'lessons 1-31 at 390', only: lessons, sizes: '390', from: 0, to: 30 }
+          - { part: 'lessons 32-62 at 390', only: lessons, sizes: '390', from: 31, to: 99 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Play Kriyah Kingdom's screens (${{ matrix.part }})
+        env: { ONLY: '${{ matrix.only }}', SIZES: '${{ matrix.sizes }}', FROM: '${{ matrix.from }}', TO: '${{ matrix.to }}' }
         run: |
           fail=0
           for f in kriah-site/tests/play-*.js; do
             [ "$f" = kriah-site/tests/play-cloud.js ] && continue
+            if [ "$f" = kriah-site/tests/play-lessons.js ]; then [ "$ONLY" = lessons ] || continue; else [ "$ONLY" = other ] || continue; fi
             echo "::group::$f"; if node "$f" || node "$f"; then echo "ok $f"; else echo "FAIL $f"; fail=1; fi; echo "::endgroup::"
           done
+          [ "$ONLY" = lessons ] && [ ! -f kriah-site/tests/play-lessons.js ] && echo "no play-lessons.js: nothing to play here"
           exit $fail
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: 'test-report-part-${{ matrix.part }}', path: tests/out/ }
   keser:
     name: Keser-only lane
     needs: scope
@@ -113,7 +137,7 @@ jobs:
   # The one check named `test`: auto-publish (workflow_run on this workflow) and v2-gate (check run "test") wait for it.
   # It passes only when every part passed (or, for a keser/ + art/ change, when the Keser lane passed).
   test:
-    needs: [scope, kit, keser, quick]
+    needs: [scope, kit, keser, quick, kriyah]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -128,3 +152,5 @@ jobs:
             full)  [ "${{ needs.kit.result }}" = success ] ;;
             *) exit 1 ;;
           esac
+          # Kriyah Kingdom's screens, when the pull request changes kriah-site/
+          if [ "${{ needs.scope.outputs.kriyah }}" = yes ]; then echo "Kriyah screens: ${{ needs.kriyah.result }}"; [ "${{ needs.kriyah.result }}" = success ]; fi
