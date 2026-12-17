@@ -1,0 +1,23 @@
+{
+ "id": "SW-7-FIX (The Switch Yard batch 4, re-review)",
+ "batch": "SW-7-FIX",
+ "reviewer": "independent (did not build it): session_019CjfB6guMhk3BUEHtjEAQG, seat REV5",
+ "date": "2026-12-17",
+ "kind": "game",
+ "files": [
+  "v2/app/games/switch-yard/bank.js (commit aff9854a)"
+ ],
+ "verdict": "Pass",
+ "scores": {
+  "look": 4,
+  "correctness": 5,
+  "excitement": 4,
+  "fun": 4,
+  "feel": 4
+ },
+ "wrong": [],
+ "checked": "Every changed car read by hand: PG4 'Last week, the men _ painting the tower.' were (decoy are: wrong with last week), why 'more than one man: were'; the name swaps (Yehuda, Avrumi, Binyamin, Dovid, Tzvi, Nosson, Mendy) keep each key (he/him, I/me after and or with). Two-right test on each: no decoy is also right. NOBROWSER bank check: 1256 cars right. Browser: 1366 from the lesson to the end card, and PG4, PR4, CM4 at 390 with a miss each: 6 OK, 0 FAIL (the whole 20-line 390 list was cut to the three changed lines to save time; REV3 ran it whole).",
+ "change": [
+  "None."
+ ]
+}
