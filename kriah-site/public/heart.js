@@ -89,6 +89,12 @@ const CER = [(n,r)=>`${n} is now ${r}!`, (n,r)=>`Make way! ${n} is ${r}!`, (n,r)
 function rankLine(S, name, rank){ const h = H(S), a = /^[AEIOU]/.test(rank) ? 'an ' : 'a ', k = ((h.cer==null ? -1 : h.cer) + 1) % CER.length; h.cer = k;
   return CER[k](name || 'You', a + rank).replace(/\bYou is\b/, 'You are'); }   // every line, not only the first (REVIEW 2026-12-17)
 
+/* 11. A land won (a castle) that brings no new rank still has its moment in the courtyard: "You won the Letter Fortress!", once.
+   Only when the lesson just before his place is a land's gate he passed today (never one placement gave him). */
+function castle(S, day, at){ const C = CO(), h = H(S), Cs = S.course || {}, g = C && C.SEQ[at-1], pl = (S.sys||{}).placed;
+  if(!g || !g.check || (Cs.done||{})[g.id] !== day || (pl && at-1 < pl.start) || (h.castles||[]).includes(g.id)) return null;
+  h.castles = (h.castles||[]).concat([g.id]); return `You won ${C.LANDS[g.u].name.replace(/^The /, 'the ')}!`; }
+
 /* 6. An earned surprise: every 5th lesson he passes (not a land's last lesson: the castle opens then), a treasure chest.
    Inside: a real word he can read now (course.js WORDS: checked real words with their meaning), made only of what he has read
    right; one he has not found before. It is a gift to read, not a test. Never random: the same record gives the same word.
@@ -135,6 +141,6 @@ function secret(S, u){ const C = CO(), done = (S.course && S.course.done) || {},
   const h = H(S); h.secrets = h.secrets || []; const first = !h.secrets.includes(u); if(first) h.secrets.push(u);
   return {open: true, first, line: first ? 'Look! A secret door, just for you!' : null}; }
 
-const API = {secret, SHELF, shelf, toShelf, SHIELDS, shield, setShield, shieldArt, chooser, pass, breathe, rankLine, visit, month, growth, reads, wins, greet, praise, home, calm, setCalm, apply};
+const API = {castle, secret, SHELF, shelf, toShelf, SHIELDS, shield, setShield, shieldArt, chooser, pass, breathe, rankLine, visit, month, growth, reads, wins, greet, praise, home, calm, setCalm, apply};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahHeart = API;
 })(typeof self !== 'undefined' ? self : this);

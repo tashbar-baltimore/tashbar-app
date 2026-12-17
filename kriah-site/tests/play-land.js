@@ -48,6 +48,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  ok(fin.gate && fin.at===GATE+1, `${W}: the Fortress gate is passed and the next land opens (course at lesson ${fin.at+1}: ${C.SEQ[fin.at].t})`);
  ok(/The castle is yours/.test(gateSaid), `${W}: the gate's end tells him the castle is his ("${gateSaid.trim()}")`);
  await p.screenshot({path:out+'/land-end-'+W+'.png'});
+ const cg=((await p.textContent('.kkguide').catch(()=>''))||'').trim(); ok(/You won the Letter Fortress!/.test(cg), `${W}: back in the courtyard the General says the land is won ("${cg}")`);
  ok(((await p.textContent('.kkdoor[data-door=read]'))||'').includes(C.SEQ[GATE+1].t), `${W}: the golden door opens the next land ("${C.SEQ[GATE+1].t}")`);
  await p.close();}
 ok(!errs.length,'no page errors '+errs.join('|')); await b.close();srv.close(); if(bad){console.log('FAIL');process.exit(1);} console.log('ok   a whole land plays in order');})();

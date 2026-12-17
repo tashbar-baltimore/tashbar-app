@@ -186,6 +186,7 @@ Generated from course.js on 2026-12-17 (67 lessons). **53 of them hold a Hebrew 
 | rank-1 | {name} is now {rank}! (record each rank name; his name is never said by the machine) |
 | rank-2 | Make way! {name} is {rank}! |
 | rank-3 | The kingdom cheers: {name} is {rank}! |
+| castle | You won {land}! (a land's gate passed with no new rank; record each land's name: the Letter Fortress, the Fortress Bridge, ...) |
 | secret | Look! A secret door, just for you! |
 | breathe | Breathe in. Breathe out. |
 | shelf-on | On your shelf! (`app.js`, he puts an earned word on his shelf) |

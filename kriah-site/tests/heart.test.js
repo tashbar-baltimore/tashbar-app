@@ -90,4 +90,11 @@ function boy(lessons, days){ const S={}; for(let d=0;d<days;d++){ H.visit(S,D0+d
   H.toShelf(S,'בָּבָא',ws); H.toShelf(S,ws[6],ws.slice(0,5)); ok(H.shelf(S,ws).length===4, 'never a made-up word or a word he has not earned');
   ok(H.shelf(S,ws.slice(2)).every(w=>ws.slice(2).map(x=>x.normalize('NFC')).includes(w)), 'the shelf shows only words he still has'); }
 
+// 11. a land won with no new rank: its line once, only for a gate he passed today, never one placement gave him
+{ const g=C.SEQ.findIndex(x=>x.id==='check:fortress'), S={course:{done:{'check:fortress':100}}};
+  ok(H.castle(S,100,g+1)==='You won the Letter Fortress!' && H.castle(S,100,g+1)===null, 'a land won today: "You won the Letter Fortress!", once');
+  ok(H.castle({course:{done:{'check:fortress':99}}},100,g+1)===null, 'not for a gate passed another day');
+  ok(H.castle({course:{done:{'check:fortress':100}},sys:{placed:{day:100,start:g+5}}},100,g+1)===null, 'not for a gate placement gave him');
+  ok(H.castle({course:{done:{[C.SEQ[g-1].id]:100}}},100,g)===null, 'not after an ordinary lesson'); }
+
 console.log(bad?`heart: ${bad} FAILED`:'heart: all passed'); process.exit(bad?1:0);
