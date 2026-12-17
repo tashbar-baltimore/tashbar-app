@@ -1,0 +1,35 @@
+{
+ "batch": "GRAM-G4-F-FIX2 (grammar g4-30, re-review)",
+ "reviewer": "independent (built none of Level 4 grammar): session_019CjfB3iZzUBn1XCHhUmSbs, seat REV4",
+ "date": "2026-12-17",
+ "kind": "lesson re-review",
+ "supersedes": [
+  "grammar-g4-f-fix-rev4.json"
+ ],
+ "how": "Read the fix (commit 34c72281: two picks now quiet / quietly / quietness) against the lesson data; two-right test on both items and on every other item of g4-30 again (each wrong choice put into the sentence: would a careful grown-up call it right?). Ran G2ONLY=grammar/g4-30: Done at 1366 and at 390 with misses, 0 fails; focus.py nothing for g4-30.",
+ "verdict": "g4-30 Pass. 0 wrong answers, 0 second right answers.",
+ "lessons": {
+  "grammar/g4-30": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "verdict": "Pass",
+   "notes": [
+    "Fixed: quieter is gone; 'Please read quietness' and 'Walk quietness' are plainly wrong (a noun), 'read quiet' / 'walk quiet' are wrong in the school grammar the lesson teaches (how = -ly adverb), the same shape as careful / carefully / care.",
+    "Small (not a fail): if a boy argues 'walk quiet', the pick header could say 'Which word tells how?' to pin the adverb."
+   ]
+  }
+ }
+}

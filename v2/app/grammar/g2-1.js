@@ -22,7 +22,7 @@ GRU({
       steps: [['<b>Who?</b> Shmuli. That is the <b>naming part</b>.', [0], 'hA'], ['<b>What did he do?</b> Hung the paper chain. That is the <b>telling part</b>.', [1, 2, 3, 4], 'hB'], ['It has both parts. It is a sentence!', []]],
       end: 'Naming part + telling part = a sentence.' },
     { label: 'start and stop', title: 'A sentence has a <em>start</em> and a <em>stop</em>.', text: 'Eli held the box.',
-      steps: [['It starts with a capital letter: <b>E</b>li.', [0], 'hC'], ['It ends with an end mark. Here, a period.', [4], 'hC'], ['The end mark says: stop, the idea is done.', []]],
+      steps: [['It starts with a capital letter: <b>E</b>li.', [0], 'hA'], ['It ends with an end mark. Here, a period.', [4], 'hB'], ['The end mark says: stop, the idea is done.', []]],
       end: 'Capital to start. End mark to stop.' },
     { label: 'a fragment', title: 'Some word groups are <em>not</em> sentences.', text: 'Ran in the rain.',
       steps: [['What happened? Ran in the rain.', [0, 1, 2, 3], 'hB'], ['Who ran? It does not say!', []], ['No naming part. It is a <b>fragment</b>, a broken piece.', []]],

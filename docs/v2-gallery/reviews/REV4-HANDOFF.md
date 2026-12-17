@@ -47,3 +47,5 @@ Taken over 2026-12-16 15:25 UTC from session_01BjE2DZ2iqoc2VZDc1hhDvv (its HANDO
 - Two-right test on every question (PROMPT-V6 4.2): each wrong choice put in; tense, whose-word, further number, real word, swap, count-only build.
 ## Now
 - looking for the oldest open review in the LANES queue, then audit.json "none yet".
+- 2026-12-17 (session_019CjfB3iZzUBn1XCHhUmSbs): WS-G2-B Pass (`g2-words-b-rev4.json`); GRAM-G4-F-FIX2 Pass (`grammar-g4-f-fix2-rev4.json`), audit 287 of 287 (grammar-g3-d-1l2.json given a "lessons" map, same scores, so audit.py reads it). Next: the next REVIEW asked row with an empty reviewer column in LANES.
+- 03:45 UTC: queue empty (MATH-L6-B done by the other REV4, session_01BjE2DcciZxfKEVDuXGmmGw). All PROMPT-V6 seats taken (grammar Level 5 is 3L3's, Level 6 to whoever finishes first). Added row SW-7-FIX (my Switch Yard fixes were only in SW-7's result column). Next: check LANES for a REVIEW asked row with an empty reviewer column; never SW-7-FIX.

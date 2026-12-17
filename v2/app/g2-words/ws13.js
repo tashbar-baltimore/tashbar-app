@@ -173,6 +173,7 @@ WSU({
 "coat",
 "grow"
 ],
+"c": "sho",
 "right": 0,
 "n": "coat",
 "why": "Spell it c · <b>oa</b> · t. Long o spelled <b>oa</b>.",

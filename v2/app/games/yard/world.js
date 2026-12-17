@@ -298,8 +298,9 @@ export async function createYard(canvas) {
         if (f.k !== 'fall' || f.done) return;
         f.t += raw; if (f.t < 0) return;
         if (!f.v) { f.v = { x: 0.25 + Math.random() * 0.3, y: 1.4, z: 1.6 + Math.random() * 0.6 }; f.spin = { x: 2 + Math.random() * 3, z: (Math.random() - 0.5) * 4 }; w.tip = 1.2; SFX_FALL(); }
-        const dtt = Math.min(raw, 0.05); f.v.y -= 7 * dtt; f.o.position.x += f.v.x * dtt / sy; f.o.position.y += f.v.y * dtt / sy; f.o.position.z += f.v.z * dtt / sy;
-        f.o.rotation.x += f.spin.x * dtt; f.o.rotation.z += f.spin.z * dtt;
+        for (let left = raw; left > 1e-4 && !(f.o.position.y < floor + 0.08 / sy && f.v.y < 0); left -= 0.05) { const dtt = Math.min(left, 0.05);   /* real time in small steps, so a slow machine sees the same fall (MISTAKES 29) */
+          f.v.y -= 7 * dtt; f.o.position.x += f.v.x * dtt / sy; f.o.position.y += f.v.y * dtt / sy; f.o.position.z += f.v.z * dtt / sy;
+          f.o.rotation.x += f.spin.x * dtt; f.o.rotation.z += f.spin.z * dtt; }
         if (f.o.position.y < floor + 0.08 / sy && f.v.y < 0) { f.o.position.y = floor + 0.08 / sy; f.done = true;
           /* YARD-R15: it lands face up, its number the right way round (beams and slabs lie along the ground, text left to right) */ f.o.rotation.set(-1.25, 0, f.o.userData.kind === 'beam' ? -Math.PI / 2 : 0); const wp = new THREE.Vector3(); f.o.getWorldPosition(wp); dust(wp.x, 0.15, wp.z, 18); }
       });
@@ -310,7 +311,7 @@ export async function createYard(canvas) {
       const sp = hoistSpeed;
       const to = { a: Math.atan2(-(wp.z - crane.position.z), wp.x - crane.position.x), arm: Math.hypot(wp.x - crane.position.x, wp.z - crane.position.z) };
       const gate = { a: Math.atan2(-(gateG.position.z - crane.position.z), gateG.position.x - crane.position.x), arm: Math.hypot(gateG.position.x - crane.position.x, gateG.position.z - crane.position.z) };
-      L.k += dt * sp;
+      L.k += raw * sp;   /* real time: the next order never waits on a slow machine (MISTAKES 29) */
       const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
       if (L.stage === 0) { const e = ease(L.k / 0.8); crn.slewA += (to.a - crn.slewA) * e; crn.arm += (to.arm - crn.arm) * e; crn.drop = 3 + e * 4.6; if (L.k > 0.9) { L.stage = 1; L.k = 0; const ld = w.load; w.g.userData.cargo.remove(ld); w.load = null; ld.position.set(-0.6 * ld.scale.x * (ld.userData.w || 1) / 1.2, -1.15, 0); sling.add(ld); L.ld = ld; dust(wp.x, 0.9, wp.z, 10); } }
       else if (L.stage === 1) { const e = ease(L.k / 0.7); crn.drop = 7.6 - e * 5.4; if (L.k > 0.75) { L.stage = 2; L.k = 0; L.a0 = crn.slewA; L.r0 = crn.arm; if (L.onLifted) { const f = L.onLifted; L.onLifted = null; f(); } } }

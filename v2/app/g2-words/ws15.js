@@ -238,6 +238,7 @@ WSU({
 "say": "music"
 }
 ],
+"c": "musik",
 "right": 1,
 "why": "Music is mu · sic. Long u at the end of a part is often just <b>u</b>. <b>music</b>.",
 "pay": "Avi wrote u alone!",

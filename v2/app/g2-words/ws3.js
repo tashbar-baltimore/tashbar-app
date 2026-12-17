@@ -234,6 +234,7 @@ WSU({
 "say": "milk"
 }
 ],
+"c": "mik",
 "right": 1,
 "why": "Say it slowly: m · <b>i</b> · l · k. Every word needs a vowel. <b>milk</b>.",
 "pay": "Avi kept the vowel!",

@@ -22,13 +22,13 @@ GRU({
   ],
   teach: [
     { label: 'a command', title: 'A <em>command</em> tells someone what to do.', text: 'Please pass the towel.',
-      steps: [['It tells someone to <b>do</b> something.', [1, 2, 3], 'hB'], ['Who passes it? <b>You</b> do. The naming part <b>you</b> is hidden.', []], ['A command ends with a <b>period</b>.', [4], 'hC']],
+      steps: [['It tells someone to <b>do</b> something.', [1, 2, 3], 'hB'], ['Who passes it? <b>You</b> do. The naming part <b>you</b> is hidden.', []], ['A command ends with a <b>period</b>.', [4], 'hA']],
       end: 'A command: do it! The hidden naming part is you.' },
     { label: 'an exclamation', title: 'An <em>exclamation</em> shows a strong feeling.', text: 'What a big rainbow!',
-      steps: [['It shows a strong feeling: surprise, joy or fear.', [0, 1, 2, 3], 'hD'], ['It ends with an <b>exclamation mark</b>.', [4], 'hC'], ['Read it with feeling!', []]],
+      steps: [['It shows a strong feeling: surprise, joy or fear.', [0, 1, 2, 3], 'hD'], ['It ends with an <b>exclamation mark</b>.', [4], 'hA'], ['Read it with feeling!', []]],
       end: 'A strong feeling? End with an exclamation mark.' },
     { label: 'four kinds', title: 'Now you know <em>four</em> kinds of sentences.', text: 'Look at the sky!',
-      steps: [['It tells you to do something. It is a command.', [0, 1, 2, 3], 'hB'], ['Said very strongly, a command can end with <b>!</b>', [4], 'hC'], ['Tell <b>.</b> Ask <b>?</b> Command <b>.</b> or <b>!</b> Feeling <b>!</b>', []]],
+      steps: [['It tells you to do something. It is a command.', [0, 1, 2, 3], 'hB'], ['Said very strongly, a command can end with <b>!</b>', [4], 'hA'], ['Tell <b>.</b> Ask <b>?</b> Command <b>.</b> or <b>!</b> Feeling <b>!</b>', []]],
       end: 'Statement, question, command, exclamation.' }
   ],
   we: [

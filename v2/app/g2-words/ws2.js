@@ -234,6 +234,7 @@ WSU({
 "say": "tel"
 }
 ],
+"c": "tal",
 "right": 0,
 "why": "Short e, then l at the end: write <b>ll</b>. <b>tell</b>.",
 "pay": "Dovid used the ll rule!",
