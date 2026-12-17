@@ -8,7 +8,7 @@ For every arrived file named kk-room-*, kk-door-* or kk-icon-* (and nothing else
     background taken out (soft edge, the green or magenta spill taken off the outline);
   - the original goes to art/originals/ (JPEG for an opaque room, PNG for a transparent piece; at most 1.5 MB);
   - the app-ready picture goes to art/pics/ as WebP (at most 1,100 px wide and 200 KB, the library's limits):
-      a room (wait, glory) and its stand lip are 2048 x 1152 and are kept sharp as two halves, <name>-1.webp (left) and
+      a room (wait, glory, secret) and its stand lip are 2048 x 1152 and are kept sharp as two halves, <name>-1.webp (left) and
       <name>-2.webp (right), 1024 x 1152 each, the way the 3D road pictures are sliced (tools/site-art.js copies both);
       a door frame or leaf: 825 x 1100; a light, an icon, a trophy, a jewel, a shield: 512 x 512; a name plate: 1024 x 320;
   - a room's -spots picture is never shown: its red dots (where it differs from the room's -wait picture and is bright red)
@@ -161,7 +161,7 @@ def main():
         im, keyed = key_out(raw)
         if keyed: report.append(name + ': ' + keyed + ' background taken out')
         m = re.match(r'^kk-room-([a-z0-9]+)-(.+)$', name)
-        if m and m.group(2) in ('wait', 'glory', 'stand', 'spots'):
+        if m and m.group(2) in ('wait', 'glory', 'secret', 'stand', 'spots'):   # -secret: KRIAH-HEART-1, a GLORY edit, sliced like it
             land, part = m.groups(); full = cover(im, 2048, 1152)
             if part == 'spots':
                 wait = got.get('kk-room-' + land + '-wait')
