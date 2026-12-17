@@ -77,7 +77,10 @@ const NAMES=/\b(Alef|Beis|Veis|Gimmel|Daled|Hei|Vov|Zayin|Ches|Tes|Yud|Kaf|Chaf|
       await p.goto(url); await p.waitForSelector('[data-boy], .kkdoor',{timeout:20000}); if(await p.$('[data-boy]')) await p.click('[data-boy]',{force:true}); await KK.passGate(p); await p.waitForTimeout(2500);
       await p.evaluate(()=>{ __given.length=0; __machine.length=0; }); await p.click(W>1000?`.kkdoor[data-door=${d}]`:`.kkdock [data-door=${d}]`,{force:true});
       const got=await p.waitForFunction(w=>__given.some(t=>t.startsWith(w)) && __machine.some(t=>t.startsWith(w)), want, {timeout:10000}).then(()=>true,()=>false);
-      ok(got, `${W}: walking into ${d} the General says "${want} ..." aloud`); }
+      ok(got, `${W}: walking into ${d} the General says "${want} ..." aloud`);
+      if(d==='treasury'){ await p.waitForTimeout(400); const vis=await p.$eval('#kkear',e=>!e.hidden && e.getBoundingClientRect().width>40).catch(()=>false); await p.evaluate(()=>{ __given.length=0; });
+        if(vis) await p.click('#kkear'); const again=await p.waitForFunction(w=>__given.some(t=>t.startsWith(w)), want, {timeout:3000}).then(()=>true,()=>false);
+        ok(vis && again, `${W}: a screen with no General has the ear, and a tap says the line again`); } }
     await p.close(); }
   ok(!errs.length, 'no page errors'+(errs.length?' ('+errs.slice(0,3).join(' | ')+')':''));
   await b.close(); srv.close(); process.exit(bad?1:0); })();
