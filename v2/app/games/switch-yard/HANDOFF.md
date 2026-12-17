@@ -86,6 +86,7 @@ Why: 15 built grammar lessons (Levels 2-4) still ended on "Coming soon" because 
 - Lines (20 cars each, every why by hand against the lesson header): HV4 Helping Verbs (GRAM.L04.14, g4-15, op find: the helper; the other lever is the main verb or, in half the cars, the subject, so the right word is not always first), PG4 Going On Now (L04.15, g4-16, pick: the helper before -ing, every car says when), LV4 Link or Help? (L04.16, g4-17, NEW op lnk: tracks Linking verb / Helping verb; an -ing verb after it helps; no place after is), CM4 Can, May, Must (L04.18, g4-19: every car says why; never can for leave; the plain verb after), PR4 I or Me? (L04.20, g4-21).
 - half.js also maps grammar/g4-30 (adverbs) to A2 (its also code; the lesson was built since). half.js 0 fails. program.json + mk.py. Test 390 loop + HV4, LV4, CM4.
 ### Seat released 2026-12-17: session_019CjfB3iZzUBn1XCHhUmSbs moved to REV4 (PROMPT-V6 seat order). SW-7 fixes are done and pushed (re-review asked). GDIR scored the Switch Yard on GREAT-GAMES.md: see `docs/v2-all/reviews/` for its changes; the next 3G session reads them with Next 2.
+### SW-7 passed (REV5 re-review 2026-12-17); CHANGES line added (session_019CjfB3iZzUBn1XCHhUmSbs).
 ### Next (exact)
 1. While SW-7 waits: review the oldest unclaimed batch; never build new lines. When it comes back: fix every point, rerun `node v2/tests/switch-yard.js`.
    Reviews done while waiting (2026-12-16): MATH-G8-FIX2 Pass, GRAM-G4-E (g4-23, g4-25 Needs work; MISTAKES 64, 65), WS-G5-E re-review Pass. SW-6 is being reviewed by 2G.
@@ -100,6 +101,7 @@ SW-7 fixes were already in (crew car is now 'the men'; names spread): waits on r
 - Change 3 (graphics): the four GAME-E3-2 paintings are in the yard: the station hall is its painting (St.cutout, 15 high, z -46; the box hall, gable and arches are gone); Reb Yona is his painting (game-guide model only if it fails to load); the travellers stand on the platform by the clock and wave as the trains pull out; the engine is the express (below). Still code-built: the trains' own engines and wagons, the pines (cones), the far town: stand-ins until a painted kit (rule 17), order not written yet.
 - Changes 1-2 (movement, mistakes, skill is the action), first step: after Send the card slides away and the yard is the show; every car now carries its words on a big plate as it rolls to the track he chose (before, cut cars rolled blank); a wrong car hits the buffer, tips, spills dust, rights itself, rolls back, the switch throws the right way and it glows green on its track. The why and "Every car is right!" appear when the last car is through.
 - Express: `W.express()`: the painted engine crosses in front of the station with steam and a whistle, when he reaches the line's express streak and when the trains leave.
+### SW-7 passed (REV5 re-review 2026-12-17); CHANGES line added (session_019CjfB3iZzUBn1XCHhUmSbs).
 ### Next (exact)
 1. Read `node v2/tests/switch-yard.js` result (log in my scratch; rerun if lost); fix any fail; look at 390 with a miss.
 2. Ask GDIR re-score / a review line in LANES (SW-GDIR-1).
