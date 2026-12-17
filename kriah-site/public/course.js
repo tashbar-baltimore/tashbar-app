@@ -212,37 +212,7 @@ const LETTERS = Object.keys(V), VOWELS = ['kometz','pasach','segol','tzeirei','c
 const carrier = c => c.length>1 ? c : c;   // a letter as written (with its dot)
 function beatOf(c, v){ if(v==='shuruk') return {show:c+'וּ', say:V[c]+'oo'}; if(v==='cholamvav') return {show:c+'וֹ', say:V[c]+'o'}; return {show:c+NEK[v][0], say:V[c]+NEK[v][2]}; }
 const sofOf = c => SOF[c] || c;
-function made(K, seed, want){   // a pool of made-up beats and short made-up words he can read, the new thing first
-  // never a dotted letter right after a nekudah (DOUBLE): in real Hebrew it doubles (שָׁבָּ is not "shaw-baw"); the doubling lesson uses real words
-  const R = rng(seed), lets = LETTERS.filter(c=>K.has(c) && !'ךםןףץ'.includes(c)), ends = LETTERS.filter(c=>K.has(c) && !'אהעוי'.includes(c) && (c.length===1||c==='שׁ'||c==='שׂ'));
-  const vows = VOWELS.filter(v=>K.has(v)).concat(K.has('cholamvav')?['cholamvav']:[]), out=[], seen=new Set();
-  const add = it => { if(!it || seen.has(it.show) || BAD.test(it.show.replace(/[^א-ת]/g,'')) || rude(it.say) || DOUBLE(it.show) || !can(it.show, K)) return; seen.add(it.show); out.push(it); };
-  const pick = a => a[Math.floor(R()*a.length)];
-  for(let k=0;k<400 && out.length<60;k++){
-    const ruled = rulePattern(want, K, R, lets, vows, pick); if(ruled){ add(ruled); if(R()<.7) continue; }
-    const c = (want && lets.includes(want) && R()<.6) ? want : pick(lets), v = (want && vows.includes(want) && R()<.6) ? want : pick(vows); if(!c||!v) break;
-    const b = beatOf(c==='ו'&&(v==='shuruk'||v==='cholamvav')?'מ':c, v), shape = R();
-    if(want && 'ךםןףץ'.includes(want)){ const pre=beatOf(c, v); add({show:pre.show+want, say:V[c]+(v==='shuruk'?'oo':v==='cholamvav'?'o':NEK[v][3])+V[want], kind:'made'}); continue; }
-    if(shape<.4) add({show:b.show, say:b.say, kind:'beat'});
-    else if(shape<.75 && K.has('closed')){ const d=pick(ends); if(!d) continue; const fin = SOF[d] && K.has(SOF[d]) ? SOF[d] : (SOF[d] ? null : d); if(!fin) continue;
-      add({show:b.show+fin, say:V[c]+(v==='shuruk'?'oo':v==='cholamvav'?'o':NEK[v][3])+V[d], kind:'made'}); }
-    else { const c2=pick(lets), v2=pick(vows); if(!c2||!v2) continue; const b2=beatOf(c2==='ו'&&(v2==='shuruk'||v2==='cholamvav')?'ל':c2, v2); if(b2.show===b.show || ('אע'.includes(c) && 'אע'.includes(c2))) continue;   // never the same beat twice (בָבָ) or two silent letters side by side (אָאָ): no real word looks like that
-      add({show:b.show+b2.show, say:b.say+'-'+b2.say, kind:'made'}); }
-  }
-  return out;
-}
-/* made-up practice for the reading rules: each one shows the rule at work */
-function rulePattern(t, K, R, lets, vows, pick){ const c=pick(lets), d=pick(lets), v=pick(vows), w=pick(vows); if(!c||!v) return null; const b=beatOf(c,v), b2=d&&w?beatOf(d,w):null;
-  const cl = x => x==='shuruk'?'oo':x==='cholamvav'?'o':NEK[x][3];
-  if(t==='quiet'){ const q = R()<.5 ? 'ה' : 'א', vv = K.has('pasach') && R()<.4 ? 'pasach' : 'kometz', x=beatOf(c,vv); return R()<.5||!b2 ? {show:x.show+q, say:x.say, kind:'made'} : {show:b2.show+x.show+q, say:b2.say+'-'+x.say, kind:'made'}; }
-  if(t==='yud'){ const vv = K.has('tzeirei') && R()<.4 ? 'tzeirei' : 'chirik'; if(!K.has(vv)) return null; const x=beatOf(c,vv); return R()<.5||!b2 ? {show:x.show+'י', say:x.say, kind:'made'} : {show:b2.show+x.show+'י', say:b2.say+'-'+x.say, kind:'made'}; }
-  if(t==='sheva' && b2 && !'אהע'.includes(c)) return {show:c+'\u05B0'+b2.show, say:V[c]+"'"+b2.say, kind:'made'};
-  if(t==='sheva2' && b2){ const e=pick(lets), sv=pick(['pasach','chirik','segol','kubutz'].filter(x=>K.has(x))); if(!e||!sv||'אהעוי'.includes(d)) return null;   // only after a short sound (after a long one, like בָּרְכוּ, the Sheva can be said)
-    const b0=beatOf(c,sv), be=beatOf(e,w); return {show:b0.show+d+'\u05B0'+be.show, say:V[c]+cl(sv)+V[d]+'-'+be.say, kind:'made'}; }
-  if(t==='kaf-sheva') return {show:(b2?b2.show:'')+b.show+'ךְ', say:(b2?b2.say+'-':'')+V[c]+cl(v)+'ch', kind:'made'};
-  if(t==='chataf' && b2){ const g = pick(['א','ע','ח'].filter(x=>K.has(x))), mk = pick([['\u05B2','a'],['\u05B1','e']]); if(!g) return null; return {show:g+mk[0]+b2.show, say:V[g]+mk[1]+'-'+b2.say, kind:'made'}; }
-  if(t==='endpasach'){ const g = R()<.5 ? 'ח' : 'ע'; if(!K.has(g)) return null; const x=beatOf(c, K.has('shuruk')&&R()<.4?'shuruk':v); return {show:x.show+g+'\u05B7', say:x.say+'-a'+V[g], kind:'made'}; }
-  return null; }
+/* (the random maker made() was removed 2026-12-17, THE ONE SYSTEM B6: every item comes from ITEMS' checked lists in course-items.js) */
 function rng(seed){ let s = 0; for(const ch of String(seed)) s = (s*31 + ch.charCodeAt(0)) >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t>>>15, t|1); t ^= t + Math.imul(t ^ t>>>7, t|61); return ((t ^ t>>>14) >>> 0) / 4294967296; }; }
 const shuffle = (a, R) => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(R()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const DOUBLE = w => { const cs=clusters(w); return cs.some((c,i)=>i>0 && c.m.includes('\u05BC') && c.b!=='ו' && vowelOf(cs[i-1].m) && vowelOf(cs[i-1].m)!=='sheva'); };
@@ -314,12 +284,12 @@ function lesson(i, S, day){
     out.words = WORDS.filter(w=>p.show.includes(w.show)||m.show.includes(w.show)).slice(0,4);
     out.check=uniq([p, m].concat(shuffle(P.concat(M).filter(w=>w.say), R).slice(0,3))); const FXp = fixed(s.id); if(FXp) useFixed(out, FXp, s, C, R); return out; }
   if(s.check){ out.kind='check'; const unitWords = shuffle(WORDS.filter(w=>can(w.show,K) && !can(w.show, knownBefore(firstOfUnit(s.u)))), R),
-      older = shuffle(WORDS.filter(w=>can(w.show,K)), R), pool = made(K, seed, null);
+      older = shuffle(WORDS.filter(w=>can(w.show,K)), R), pool = [];
     out.ido=[]; out.wedo=[]; out.youdo=uniq(unitWords.slice(0,6).concat(pool.slice(0,8-Math.min(6,unitWords.length)), older.slice(0,2))).slice(0,10);
     out.words=unitWords.slice(0,4); out.check=uniq(unitWords.slice(6,9).concat(pool.slice(8,12))).slice(0,6); if(s.u===8){ out.youdo=PHRASES.concat(MORE); out.check=shuffle(PHRASES.concat(MORE),R).slice(0,4); } const FXc = fixed(s.id); if(FXc) useFixed(out, FXc, s, C, R); return out; }
   const FX = fixed(s.id);
   out.kind='lesson'; out.meet = s.n.map(t=>meet(t, K0)); const t = s.n[s.n.length-1];
-  const real = WORDS.filter(w=>can(w.show,K)), realNew = shuffle(real.filter(w=>s.n.some(x=>uses(w,x))), R), pool = made(K, seed, t);
+  const real = WORDS.filter(w=>can(w.show,K)), realNew = shuffle(real.filter(w=>s.n.some(x=>uses(w,x))), R), pool = [];
   const newPool = pool.filter(it=>s.n.some(x=>uses(it,x))), oldPool = pool.filter(it=>!s.n.some(x=>uses(it,x)));
   const easy = newPool.filter(x=>x.kind==='beat'), hard = newPool.filter(x=>x.kind!=='beat');
   out.ido = models(s.n, K, R, realNew);   // the guide shows how: parts slide together into one beat
@@ -380,7 +350,6 @@ function review(S, K, R, n){
   const seen = Object.keys(H).filter(w=>can(w, K)).map(w=>({w, h:H[w], miss:H[w].slice(-4).filter(x=>!x).length}));
   seen.sort((a,b)=>b.miss-a.miss || a.h.length-b.h.length);
   const xs = seen.slice(0, n).map(x=>wordOf(x.w) || {show:x.w, say:sayOf(x.w), kind:'made'});
-  if(xs.length < n) xs.push(...made(K, 'rev'+n+(S&&S.course&&S.course.at), null).slice(0, n-xs.length));
   return shuffle(xs, R);
 }
 function sayOf(w){ const it = WORDS.find(x=>x.show===w); if(it) return it.say; const cs=clusters(w); let s=''; cs.forEach((c,i)=>{ const v=vowelOf(c.m); let id=c.b; if(c.b==='ש') id=c.m.includes('ׂ')?'שׂ':'שׁ'; else if('בכפת'.includes(c.b)) id=c.m.includes('ּ')?c.b+'ּ':c.b;
@@ -415,6 +384,6 @@ const at = S => S ? Math.min(cs(S).at, SEQ.length-1) : 0;
 const progress = S => { const a = S ? cs(S).at : 0; return {at:a, of:SEQ.length, land:LANDS[(SEQ[Math.min(a,SEQ.length-1)]||{}).u||0], pct:Math.round(100*a/SEQ.length)}; };
 
 buildMap();
-const API = {next, begin, skillsOf, teachOf, sid, skillName, stepOf, nfc, SEQ, LANDS, EARS, EARLAND, WORDS, wordPic, PHRASES, MORE, EAR, RULES, NAME, V, NEK, need, can, knownBefore, knownAfter, lesson, mark, finish, at, progress, made, meet, sayOf, clusters};
+const API = {next, begin, skillsOf, teachOf, sid, skillName, stepOf, nfc, SEQ, LANDS, EARS, EARLAND, WORDS, wordPic, PHRASES, MORE, EAR, RULES, NAME, V, NEK, need, can, knownBefore, knownAfter, lesson, mark, finish, at, progress, meet, sayOf, clusters};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahCourse = API;
 })(typeof self !== 'undefined' ? self : this);
