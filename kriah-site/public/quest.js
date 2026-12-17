@@ -84,9 +84,11 @@ function lamps(F){ const rm = Q && Q.W.room; if(!rm || !Q.lights.length) return;
     b.hidden = out; if(p){ b.style.left = p[0]+'px'; b.style.top = p[1]+'px'; } }); };
   put(); Q.lampT = setInterval(put, 400); }
 function unlamp(F){ if(Q && Q.lampT){ clearInterval(Q.lampT); Q.lampT = 0; } const b = F && F.querySelector('.qlamps'); if(b) b.remove(); }
+/* a new light the end card hides (the painted Fortress hangs half its lanterns behind the card at 1366): the card steps aside for it too */
+function behind(ec){ const r = ec.getBoundingClientRect(); return (Q.newLit||[]).some(i => { const p = Q.W.room.at(i); return p && p[0] > r.left && p[0] < r.right && p[1] > r.top && p[1] < r.bottom; }); }
 /* at the end: every light whose skill turned SOLID today flares up, one after another */
-function glow(all){ if(!Q || !Q.W.room || !Q.lights.length) return 0; const S = Q.o.S, W = Q.W; let n = 0;   // all: the land is done, GLORY
-  Q.lights.forEach((l, i) => { if(l.on || !(all || everSolid(S, l.id) || jewel(S, l.id))) return; l.on = true; litOf(S).push(l.id); const k = n++;
+function glow(all){ if(!Q || !Q.W.room || !Q.lights.length) return 0; const S = Q.o.S, W = Q.W; let n = 0; Q.newLit = [];   // all: the land is done, GLORY
+  Q.lights.forEach((l, i) => { if(l.on || !(all || everSolid(S, l.id) || jewel(S, l.id))) return; l.on = true; litOf(S).push(l.id); Q.newLit.push(i); const k = n++;
     W.after(900 + k*(all ? 350 : 900), () => { if(!Q || !W.room.light(i)) return; snd('jewel', k); const p = W.room.at(i); if(p) W.R.burst(p[0], p[1], 36, ['#ffd34d','#fff6c8','#ffffff'], 260, 1.1); }); });
   if(n) Q.o.save(true); return n; }
 function plan(L){
@@ -277,7 +279,7 @@ function end(s, stage, ad){
     <p class="qmean">${Q.total ? `${Q.score} of ${Q.total} on the first try` : ''}</p>
     ${(()=>{ const n = root.KriahSystem && !String(Q.i).startsWith('ear:') ? root.KriahSystem.jewelsOn(o.S, o.day).length : 0; return n ? `<p class="qnext">${n} new crown ${n===1?'jewel':'jewels'}!</p>` : ''; })()}
     ${r.pass && nextL ? `<p class="qnext">Next: <b>${esc(nextL.t)}</b></p>` : !r.pass ? '<p class="qnext">Tomorrow we practice this again, and it will get easy.</p>' : ''}`, 'end');
-  { const nl = glow(r.pass && r.landDone), ec = [...stage.querySelectorAll('.qcard.end')].pop(); if(nl && ec && innerWidth < innerHeight){ ec.classList.add('peek'); Q.W.after(Math.min(6200, 2200 + (nl-1)*(r.pass && r.landDone ? 350 : 900)), () => ec.classList.remove('peek')); }   /* a phone: the card covers his lights, so it steps aside while they light */ if(nl && ec) ec.insertAdjacentHTML('beforeend', `<p class="qnext">${r.pass && r.landDone ? 'Every light in your room is on!' : nl===1 ? 'A new light in your room!' : nl+' new lights in your room!'}</p>`); }   // THE ROOM: what he made SOLID lights up
+  { const nl = glow(r.pass && r.landDone), ec = [...stage.querySelectorAll('.qcard.end')].pop(); if(nl && ec && (innerWidth < innerHeight || behind(ec))){ ec.classList.add('peek'); Q.W.after(Math.min(6200, 2200 + (nl-1)*(r.pass && r.landDone ? 350 : 900)), () => ec.classList.remove('peek')); }   /* a phone, or a new light behind the card: it steps aside while they light */ if(nl && ec) ec.insertAdjacentHTML('beforeend', `<p class="qnext">${r.pass && r.landDone ? 'Every light in your room is on!' : nl===1 ? 'A new light in your room!' : nl+' new lights in your room!'}</p>`); }   // THE ROOM: what he made SOLID lights up
   snd(r.pass ? 'open' : 'jewel', 3);
   const R = Q.W.R; for(let k=0;k<(r.pass?5:2);k++) setTimeout(() => R.burst(innerWidth*(.2+.6*Math.random()), innerHeight*(.25+.3*Math.random()), 60, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 420, 1.4, 80), k*350);
   say(r.pass ? (r.landDone ? 'The castle is yours!' : `Well done, ${o.name}! A new jewel for your crown.`) : 'I am proud of you. Tomorrow it gets easier!');
