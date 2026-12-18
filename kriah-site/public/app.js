@@ -44,7 +44,8 @@ function summaryOf(K){
   const keep = h => Object.fromEntries(Object.entries({type:h.type, t:h.t, where:h.where||'', a:h.a, b:h.b, nek:h.nek, cue:h.cue, item:h.item, step:h.step}).filter(([,v])=>v!==undefined&&v!==null));
   return { top: H.slice(0,3).map(keep),
     step: cur ? cur.name : 'All steps done', stepId: cur ? cur.id : null,
-    ...(()=>{ const C=window.KriahCourse; if(!C) return {}; const L=C.SEQ[C.at(K.S)]; return {land: C.LANDS[L.u].name, lesson: L.t, at: C.at(K.S), lessons: Object.keys((K.S.course||{}).done||{}).length}; })(),
+    ...(()=>{ const C=window.KriahCourse; if(!C) return {}; if(K.S.fromOld) return {lesson: 'Finding his place (the checkup)', lessons: 0};   /* a boy from the live site not placed yet: no 'at', so his rebbe's group lesson is not cut to Alef (REVIEW) */
+  const L=C.SEQ[C.at(K.S)]; return {land: C.LANDS[L.u].name, lesson: L.t, at: C.at(K.S), lessons: Object.keys((K.S.course||{}).done||{}).length}; })(),
     g: tried.filter(i=>['FAST','KEPT'].includes(st(i.id))).length, y: tried.filter(i=>st(i.id)==='RIGHT').length,
     r: tried.filter(i=>st(i.id)==='LEARNING').length, sessions: K.S.sessions||0, best: K.S.best||0,
     checkup: !!K.S.checkupDone, day: today(), rank: rankOf(K).name, shield: (window.KriahHeart && KriahHeart.shield(K.S) || [null])[0],

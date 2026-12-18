@@ -26,6 +26,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  const h=await p.textContent('#app .panel h2'), gold=await p.$$eval('#app .gold',xs=>xs.map(x=>x.textContent.trim()));
  ok(/find his place/i.test(h) && gold.length===1 && gold[0]==='Find his place', W+': the grown-up page: one gold button, "Find his place" ('+h+')');
  await p.screenshot({path:out+'/fromold-adult-'+W+'.png'});
+ const sm=await p.evaluate(()=>window.__kriah.summaryOf()); ok(sm.at===undefined && /Finding his place/.test(sm.lesson), W+': his summary for his rebbe and parent: "'+sm.lesson+'", and no place in the course yet (the group lesson is not cut to Alef)');
  // placement: he reads the first 8 right, then slips; where it says he starts, he starts
  await p.click('[data-go=check]'); await p.waitForSelector('.place .answers',{timeout:15000});
  for(let k=0;k<400 && !await p.$('.placeend');k++){ await p.click(k<8?'.place [data-a="1"]':'.place .answers [data-a="0"]:last-child'); await p.waitForTimeout(20); }
