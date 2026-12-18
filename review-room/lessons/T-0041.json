@@ -740,7 +740,8 @@
    "Case: the speed key follows the text (a final result is settled; no one needs to look again); 'last year's page' choice replaced by 'What Akiva said a website costs'.",
    "Silly or off-text wrong choices replaced in every twin, check ask 3 ('With food the garden would give') and the case.",
    "Should-fix done: the engine pulls the cars; 'What is Nosson's claim?'; 'A real price' instead of 'A checked fact'.",
-   "Not done: the review page keeps its picture (it does not show the answer, and the HoS wants no empty picture boxes)."
+   "Not done: the review page keeps its picture (it does not show the answer, and the HoS wants no empty picture boxes).",
+   "v2 checker fixes: twins for the 2 new-case questions (shul clock bell, class fish tank)."
   ]
  }
 }

@@ -737,7 +737,8 @@
    "Check: 'Which fact do all three tell?'; Dovid's chuppah line counts as proof.",
    "Report: the Jones Falls and no-deaths lines count as proof; silly 'counted every building' choice replaced by 'a fireman telling what he saw from where he stood'.",
    "'Same fact, two sizes': 'Tell Mama ... Shabbos' counts as proof; silly choice replaced by 'Both mean the whole city'.",
-   "Should-fix also done: right answers no longer the longest; '140 acres' is '70 city blocks'; the Jones Falls explained as a river; dateline says the fire was brought under control on Monday; 'hoarse' is 'sore'; 'outside writer' is 'a writer who gathered facts for the whole city'; a 'which to trust' question added to the new case; silly choices in the trust page, its twin and check Q2 replaced; watch alt text and the Mendel slot icon fixed."
+   "Should-fix also done: right answers no longer the longest; '140 acres' is '70 city blocks'; the Jones Falls explained as a river; dateline says the fire was brought under control on Monday; 'hoarse' is 'sore'; 'outside writer' is 'a writer who gathered facts for the whole city'; a 'which to trust' question added to the new case; silly choices in the trust page, its twin and check Q2 replaced; watch alt text and the Mendel slot icon fixed.",
+   "v2 checker fixes: twins for the 3 new-case questions (flood diary, big snow, shul lights); hook line shortened to 28 words; right answers no longer the longest (review, shared fact, new case)."
   ]
  }
 }

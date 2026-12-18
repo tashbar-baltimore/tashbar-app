@@ -127,7 +127,7 @@
   var BIG = [
     ['The stars', '10⁴ × 10³ = 10ⁿ. n?', '4 + 3', ['4 × 3', '4 − 3'], 7],
     ['The galaxy', '(10²)⁴ = 10ⁿ. n?', '2 × 4', ['2 + 4', '4 − 2'], 8],
-    ['The moon', '384,000 km = 3.84 × 10ⁿ. n?', '6 − 1', ['6 + 1', '6 − 3'], 5],
+    ['The moon', 'The moon is 3.84 × 10⁵ km away. How many thousand km is that?', '3.84 × 100', ['3.84 × 1000', '3.84 × 10'], 384],
     ['The sun', 'The sun is 1.5 × 10⁸ km away. The moon is about 4 × 10⁵ km. How many times as far?', '1.5 ÷ 4 × 1000', ['4 ÷ 1.5 × 1000', '1.5 ÷ 4 × 100'], 375],
     ['A grain of sand', 'A grain is 2 × 10⁻³ m wide. How many in a row make 1 m?', '1 ÷ 0.002', ['1 ÷ 0.02', '2 × 1000 ÷ 10'], 500]
   ], bi = 0, bst = 0;

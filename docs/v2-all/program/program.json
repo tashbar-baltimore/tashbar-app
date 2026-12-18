@@ -2624,7 +2624,7 @@
       "plan": "/g8-math/solve9.html",
       "game": "(game to find)",
       "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
-      "status": "built: Level 8 batch 2 (2L2), review asked (MATH-L8-B)"
+      "status": "passed (MATH-L8-B, 3G)"
      },
      {
       "skill": "Slope-intercept form; write linear equations",
@@ -2644,7 +2644,7 @@
       "plan": "/g8-math/sys9.html",
       "game": "(game to find)",
       "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
-      "status": "built: Level 8 batch 2 (2L2), review asked (MATH-L8-B)"
+      "status": "passed (MATH-L8-B, 3G)"
      },
      {
       "skill": "Exponents, negative exponents, scientific notation",
@@ -2654,7 +2654,7 @@
       "plan": "/g8-math/exp9.html",
       "game": "(game to find)",
       "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
-      "status": "built: Level 8 batch 2 (2L2), review asked (MATH-L8-B)"
+      "status": "passed (MATH-L8-B, 3G)"
      },
      {
       "skill": "Linear and nonlinear functions",
@@ -4534,14 +4534,14 @@
      },
      {
       "skill": "Indefinite and other pronouns",
-      "lesson": "",
+      "lesson": "/grammar/g5-37.html",
       "source": "her Grade 5 grammar book, lesson 47",
       "code": "GRAM.L05.31",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronoun-verb agreement",
-      "lesson": "",
+      "lesson": "/grammar/g5-38.html",
       "source": "her Grade 5 grammar book, lesson 48",
       "code": "GRAM.L05.32",
       "game": "The Switch Yard (level to come)"
