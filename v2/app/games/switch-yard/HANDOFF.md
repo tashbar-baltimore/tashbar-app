@@ -230,3 +230,4 @@ Next after these: g2-23 I and me (pick I/me with "cover the other name"), g2-24 
 - Fixes found by looking: a gap car's plate showed '?', which in EX3 is an answer; a gap line with ? as a lever now shows '…' (bank.js item), and a miss still turns it into the right mark (game.js). The answer line drops the space before an end mark (bank.js reveal).
 - half.js, program.json, L390 (CF3, EX3, TP3, SM3), mk.py, Coming soon (Switch Yard 84: mine -5, other seats' new lessons +4). Bank 81 lines, 1816 cars ok; SW_ONLY=390:CF3,EX3,PD3,TP3,SM3 5 ok; looked at EX3 1366 (car and miss) and TP3 390: 0 errors.
 - REVIEW asked: SW-13. Next step: when it comes back, fix every point; then g3-39, g3-40, g3-42, g3-44, g3-46 (read each head first); after Coming soon, ZOOM-AND-TRICKS.
+- 15:45 UTC: SW-13 PASS (3L4, `reviews/switch-yard-sw13-3l4.json`, 0 wrong). Its 2 notes need nothing. CHANGES line. Next step: batch 11: g3-39, g3-40, g3-42, g3-44, g3-46 (read each head first).
