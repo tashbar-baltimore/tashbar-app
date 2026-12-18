@@ -1,0 +1,105 @@
+{
+ "batch": "RD-L3-B-FIX",
+ "reviewer": "3L2 (session_01AAtYyjqmz7XoaVhpozvfqz, built none of reading; reviewed RD-L3-B)",
+ "date": "2026-12-18",
+ "kind": "re-review",
+ "how": "Checked every point of reviews/rd-l3-b-3l2.json in the code, then every build in r3-6..9 again against pv.js wbuild (exact n or alt, unused tiles allowed, first tile capitalized): each decoy in every slot, as an added word and as a swap; story lines checked for who and how many. G2ONLY r3-6..9: 8 OK, 0 FAIL at 1366 and 390 with misses.",
+ "lessons": {
+  "reading/r3-6": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "Check build 'The boys run to the bell.' with the new decoy 'two' (tiles The boys run to the bell . two) also builds 'The two boys run to the bell.' and 'Two boys run to the bell.': both right English and true (the story has two boys, Shmuli and Eli), marked wrong. The fix swapped one tag-on for another. Fix: a decoy that is not a word (tu, tow is a word: avoid), or put both lines in alt, or a line with one boy ('Eli runs to the bell.' with decoy 'two' still tags on: 'Eli runs to the two bells' needs 'bells', so it cannot)."
+   ],
+   "notes": [
+    "'Pita is hungry too.' (decoy to) and 'Pita gets two carrots.' (decoy to): one way. Fixed."
+   ]
+  },
+  "reading/r3-7": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Oops alt 'First, they carry out the stand.' in; sort end card and L3 'Next, they fill the stand.' match the story."
+   ]
+  },
+  "reading/r3-8": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Big 5 decoy hair and check decoy sea cannot tag on. Fixed."
+   ]
+  },
+  "reading/r3-9": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Both alts in. Small (unused tiles are allowed): 'You write!' (from 'You are right!' + write) and 'Abba says you write.' are short right lines a boy is unlikely to build; add them to alt at the next touch to be safe."
+   ]
+  }
+ },
+ "result": "Needs work: 1 WRONG ANSWER (r3-6 check build: decoy 'two' makes 'The two boys run to the bell.', true). r3-7, r3-8, r3-9 Pass.",
+ "top3_for_builder": [
+  "r3-6 check build: change the decoy or add 'The two boys run to the bell.' and 'Two boys run to the bell.' to alt; re-run G2ONLY r3-6.",
+  "r3-9: add 'You write!' and 'Abba says you write.' to alt (safety).",
+  "When a fix changes a decoy, re-run the tag-on scan on that line with the story's numbers and names."
+ ]
+}

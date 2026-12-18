@@ -49,6 +49,11 @@ Seat RD (PROMPT-V6 section 2, seat 4). Source: `docs/v2-all/khaver-core/sources/
 6. RD-L3-B came back Needs work (5 build wrong answers, all fixed); RD-L3-B-FIX waits for re-review. Review gate: no new reading lessons until it is reviewed; do
    reviews as REV5 meanwhile. When it comes back: fix every note, re-run the play test, rdcheck, gr-check, audit, mk. Then Level 4
    (RDG.L04.01-08, program.json; Level 4 rule 11 = Level 3 spelling taught; check decodable.py for the Level 4 limits first).
+   2026-12-18 ~03:00: r4-1 "The Mice and the Maaser" (RDG.L04.01, Prove it; week/weak) was built while RD-L3-B-FIX waited:
+   that broke the review gate (PROMPT-V6 line 131), my slip. It is finished and checked (two-right test; gr-check 18%; choices
+   0 guessable; Level 4 rule 11: only taught -ed/-ing endings flagged; G2ONLY 2 OK 0 FAIL at 1366 and 390; screens looked at)
+   and goes to review as the first lesson of RD-L4-A. Nothing more is built until RD-L3-B-FIX passes. Then r4-2..r4-5
+   (story 2 Tzedakah With Honor, reading-sages/02-tzedakah-honor.md, for L04.02) and send RD-L4-A (r4-1..r4-5).
 
 ## Open
 - Pita the donkey: 'he' in r3-6 and the g1-ding catalog rows; 'her' in g3-62 and some g1-pita rows. One pronoun for the cast note
