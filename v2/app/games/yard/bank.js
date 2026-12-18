@@ -308,6 +308,43 @@ var GC_GAMES = {};
   Y.show = function (lv, d) { if (lv === 'D5') return d[0] + ' + ? = ' + d[1]; if (lv === 'D6') return d.join(' + '); if (lv === 'W1' || lv === 'W2') return 'Story ' + d.join(','); return shw(lv, d); };
   Y.masters[CU] = ['D5']; Y.masters[A3N] = ['D6']; Y.masters[WP1] = ['W1']; Y.masters[WP2] = ['W2'];
 })(GC_GAMES.yard);
+/* 2.0 (2026-12-18, seat 2G, COMING-SOON step 2): three more Quarry (c2) levels for Level 3 lessons that ended on "Coming soon", after R3.
+   Q4 'jump' Add and take away to 10,000 (g3-math/col3, MATH.OPS.L04.14): the wagon comes in with a (to 9,999, cubes too); he puts on or takes off
+      b's pieces and they trade (carry and borrow by hand); 1.0's jump rule (J1: a + b). One or two carries or trades, as in the lesson.
+   Q5 'sum' Multiply by one digit (mul3, MATH.OPS.L04.15): '124 × 3'; he builds the product; the miss is the lesson's column way (RULES 18).
+   Q6 'sum' Two-step story orders (word3, MATH.OPS.L04.09): d = [kind, x, y, z, who, what]; kinds 0 rows of, then more (x × y + z),
+      1 boxes of, then uses some (x × y − z), 2 has x, gets y more, z wagons share (÷), 3 needs x, has y piles of z (x − y × z).
+   Not yet: rem3 (divide with a remainder): two answers (each and left over) need their own move. */
+(function (Y) {
+  function range(a, b, st) { var o = []; for (var i = a; i <= b; i += (st || 1)) o.push(i); return o; }
+  function carries(a, b) { var c = 0; while (a || b) { if (a % 10 + b % 10 > 9) c++; a = Math.floor(a / 10); b = Math.floor(b / 10); } return c; }
+  function trades(a, b) { var c = 0; while (b) { if (a % 10 < b % 10) c++; a = Math.floor(a / 10); b = Math.floor(b / 10); } return c; }
+  function mcarry(a, b) { var c = 0, k = 0; while (a) { var t = (a % 10) * b + c; if (t >= 10 && a >= 10) k++;   /* a real carry: never the last (leftmost) place */ c = Math.floor(t / 10); a = Math.floor(a / 10); } return k; }
+  var COL = 'MATH.OPS.L04.14', MUL = 'MATH.OPS.L04.15', TWO = 'MATH.OPS.L04.09';
+  var L = [
+    { id: 'Q4', ch: 'c2', op: 'jump', as: 'J1', skill: COL, name: 'Add and take away to 10,000', items: function () {
+      var o = []; range(1013, 6999, 211).forEach(function (a) { range(105, 2999, 173).forEach(function (b) { var c = carries(a, b); if (a + b < 10000 && c >= 1 && c <= 2) o.push([a, b]); }); });
+      range(2104, 9876, 197).forEach(function (a) { range(120, a - 100, 211).forEach(function (b) { var t = trades(a, b); if (t >= 1 && t <= 2) o.push([a, -b]); }); }); return o; } },
+    { id: 'Q5', ch: 'c2', op: 'sum', skill: MUL, name: 'Multiply by one digit: 124 × 3', items: function () {
+      var o = []; range(12, 99, 3).concat(range(103, 499, 17)).forEach(function (a) { if (!(a % 10)) return; range(2, 9).forEach(function (b) { if (mcarry(a, b) >= 1 && !(a === 26 && b === 3)) o.push([a, b]); }); }); return o; } },
+    { id: 'Q6', ch: 'c2', op: 'sum', skill: TWO, name: 'Two-step story orders', items: function () {
+      var o = [], n = 0;
+      range(3, 6).forEach(function (x) { range(4, 9).forEach(function (y) { range(2, 9, 3).forEach(function (z) { n++; o.push([0, x, y, z, n % 6, n % 5]); n++; if (x * y - z >= 5) o.push([1, x, y, z + 1, n % 6, n % 5]); }); }); });
+      range(3, 5).forEach(function (k) { range(4, 9).forEach(function (q) { range(2, 6, 2).forEach(function (b) { n++; o.push([2, k * q - b, b, k, n % 6, n % 5]); }); }); });
+      range(3, 5).forEach(function (y) { range(4, 9).forEach(function (z) { range(3, 12, 4).forEach(function (r) { n++; o.push([3, y * z + r, y, z, n % 6, n % 5]); }); }); });
+      return o; } }
+  ];
+  Array.prototype.push.apply(Y.levels, L);
+  var AS = { Q4: 'J1' }, ans = Y.answer, shw = Y.show;
+  Y.answer = function (lv, d) {
+    if (lv === 'Q4') return ans('J1', d);
+    if (lv === 'Q5') return String(Number(d[0]) * Number(d[1]));
+    if (lv === 'Q6') { var k = d[0], x = Number(d[1]), y = Number(d[2]), z = Number(d[3]), r = k === 0 ? x * y + z : k === 1 ? x * y - z : k === 2 ? (x + y) / z : x - y * z;
+      return r > 0 && r === Math.floor(r) ? String(r) : null; }
+    return ans(lv, d); };
+  Y.show = function (lv, d) { if (lv === 'Q4') return shw('J1', d); if (lv === 'Q5') return d[0] + ' × ' + d[1]; if (lv === 'Q6') return 'Story ' + d.join(','); return shw(lv, d); };
+  Y.masters[COL] = ['Q4']; Y.masters[MUL] = ['Q5']; Y.masters[TWO] = ['Q6'];
+})(GC_GAMES.yard);
 var Y = GC_GAMES.yard, BY = {}, ITEMS = {};
 Y.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
 function items(id) { return ITEMS[id] || (ITEMS[id] = BY[id].items()); }

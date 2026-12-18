@@ -39,6 +39,9 @@
     'g3-math/pv10k': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L04.02', does: 'place value to 10,000' },
     'g3-math/est1': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L04.01', does: 'round to the nearest ten and hundred' },
     'g3-math/est2': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L04.03', does: 'estimate a sum or difference' },
+    'g3-math/col3': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L04.14', does: 'add and take away to 10,000' },
+    'g3-math/mul3': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L04.15', does: 'multiply a big number by one digit' },
+    'g3-math/word3': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L04.09', does: 'two-step story orders' },
     'g1-math/miss': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.06', does: 'missing numbers' },
     'g1-math/ten': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.05', does: 'make a ten' },
     'g1-math/cback': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.03', does: 'count on and back' },
@@ -274,8 +277,22 @@
   var FAMILY = [[/^g\d-words\//, 'snowline'], [/^grammar\//, 'switch-yard']];
   function here() { var m = location.pathname.match(/([a-z0-9-]+\/[a-z0-9-]+)\.html$/); return m ? m[1] : ''; }
   var open = null;
+  /* THE DAY (seat BLEND, PROMPT-V6 3.4, HoS 2026-12-18: "each lesson is threaded together with that game ... part of that day's work").
+     One day = Learn (the lesson, its check passed) then Play (its game at the same skill, or "Coming soon"). Kept on this device:
+     localStorage 'tl2-day' = { 'g3-math/col3': { learn: '2026-12-18', play: '2026-12-18' } }. Money stays the server's (never here).
+     A lesson opened from the day page carries ?day=<the day page's address>; its game half then ends after one round (ROUND). */
+  var DAYKEY = 'tl2-day', ROUND = 7 * 60000;
+  var DAY = {
+    ymd: function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); },
+    all: function () { try { return JSON.parse(localStorage.getItem(DAYKEY) || '{}') || {}; } catch (e) { return {}; } },
+    get: function (k) { return DAY.all()[k || here()] || {}; },
+    mark: function (part, k) { var a = DAY.all(), x = a[k || here()] = a[k || here()] || {}; if (!x[part]) x[part] = DAY.ymd(); try { localStorage.setItem(DAYKEY, JSON.stringify(a)); } catch (e) {} },
+    back: function () { var m = /[?&]day=([^&]+)/.exec(location.search); var u = m ? decodeURIComponent(m[1]) : ''; return /^\/day\//.test(u) ? u : ''; },
+    round: ROUND
+  };
   window.HALF = {
     map: MAP,
+    day: DAY,
     of: function (k) { return window.__noHalf ? null : MAP[k || here()] || null; },   /* __noHalf: only the lesson tests that play to Done */
     games: GAMES,
     /* pick(k, own): the game half of lesson k. own = the lesson's own `game` ('snowline', 'none', or { game, skill }).
@@ -316,8 +333,15 @@
       var showX = function () { x.hidden = false; };
       timer = setTimeout(showX, 20000);
       f.addEventListener('load', function () { clearTimeout(timer); timer = setTimeout(showX, 360000); });
+      /* the day's round (BLEND, PROMPT-V6 3.4): from the day, the game ends after one fixed round and hands back, whatever level he is on */
+      var inDay = !!(DAY.back() || window.HALF_DAY), rt = null;
+      if (inDay) rt = setTimeout(function () {
+        var c = document.createElement('div'); c.className = 'half-round';
+        c.style.cssText = 'position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:rgba(13,26,51,.72);font-family:Andika,system-ui,sans-serif';
+        c.innerHTML = '<div style="background:#fffdf6;border-radius:22px;padding:26px 30px;text-align:center;max-width:340px;box-shadow:0 10px 30px rgba(0,0,0,.35)"><p style="font-size:28px;font-weight:800;margin:0 0 6px;color:#3550a0">Great playing!</p><p style="font-size:20px;margin:0 0 18px">That is today\u2019s round.</p><button type="button" class="half-roundgo" style="font:800 24px Andika,system-ui,sans-serif;border:0;border-radius:18px;padding:14px 34px;background:linear-gradient(#ffd34d,#f4b400);color:#3a2400;box-shadow:0 5px 0 #a67400;cursor:pointer">Day done</button></div>';
+        d.appendChild(c); c.querySelector('button').onclick = close; }, (window.HALF_ROUND_MS || ROUND));
       var close = function () {
-        clearTimeout(timer); window.removeEventListener('message', open); open = null; d.remove();
+        clearTimeout(timer); clearTimeout(rt); window.removeEventListener('message', open); open = null; d.remove();
         try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (y) {}
         if (onClose) onClose();
       };
