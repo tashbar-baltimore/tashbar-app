@@ -70,6 +70,13 @@ Open (HOS QUESTION style, not blocking):
 
 Next (exact): fix what BLEND-6's review finds; then a door to /day/ from the boy's home (One Door rules, `docs/ONE-DOOR.md`), with the server's level placement.
 
+### BLEND-6 fixes (2026-12-18 06:55 UTC, same session)
+REV (RD2/GAME6) found 3 points (`docs/v2-gallery/reviews/blend-6-rd2.json`):
+1. **Way home:** the day page now has a quiet "← Home" link (top left, to `/`, his avenue; never gold, so Start stays the one gold button); on a phone it sits above the title.
+2. **Coming soon is never "Done":** a game with no level keeps "Coming soon" and gets no tick, before and after; when Learn is done and the game has no level, the gold button says "Finish my day" (it marks the day and shows Day done).
+3. **The door in (decided, not built yet):** the boy's home is the avenue; its middle door is "My Learning" (the one gold Start, `data-go="@today"` in `v2/app/index.html`). Behind it, each subject room (Math, English, Reading) opens `/day/?s=<subject>&l=<his level>` as its first tile, and "My Path" shows his trail. It waits on one thing: the boy's level per subject from the server (the home has no level today: `boy.today` only); until then a teacher link `/day/?s=math&l=3` works. Built by whoever owns the home (One Door), with the server's placement.
+`node v2/tests/day.js`: 20 ok, 0 fail; it now also checks the Home link, one tick on a Coming soon day, and "Finish my day". Looked at 1366 and 390.
+
 ## Next (exact)
 0. DONE 2026-12-16 16:00: BLEND-2 notes fixed, in queue row SW-4 (one batch): g4-8 now opens PL4 Spell the Plural (not P1); GR.tap sets `mark` (fix when the ask says wrong/mistake; a lesson may pass its own), ws-unit note mark fix. half.js static 0 fails.
 1. DONE 2026-12-16: Snowline posts half-done; `back: false` removed; g2-words ws1-15 open Snowline.
