@@ -3,9 +3,9 @@
 // and 390x844, and on every screen the yardstick is counted (docs/world-home/ASSESSMENT-FEEL-2026-12-18.md section 3):
 //   gold  : gold things he can tap (by their colour on the screen; two that open the same place count once)   at most 1
 //   dead  : things that look tappable but do nothing when tapped (courtyard: each one is tapped for real)      0
-//   lock  : locked stickers / doors with a lock in the scene                                                    0
+//   lock  : a locked sticker, or a shut door that is still a button (a shut door is part of the painting)      0
 //   off   : words, pictures or buttons cut off by the screen's edge                                             0
-//   cover : a letter, a name or a person covered by something else                                              0
+//   cover : a letter, a name, a person or a button covered by something else                                    0
 //   small : on a learning card, Hebrew smaller than the English on it                                           0
 // Every count over its limit is printed with what it is. Nothing is changed in the app.
 //   node kriah-site/tests/play-clear.js        SIZES=390 LESSONS=3 OUT=/scratch/folder (pictures of each screen, scale 1) JSON=file
@@ -28,18 +28,19 @@ function measure(){
   const scrolled=e=>{ for(let x=e.parentElement;x&&x!==document.body;x=x.parentElement){ const cs=getComputedStyle(x); if(/auto|scroll/.test(cs.overflowY+cs.overflowX)&&(x.scrollHeight>x.clientHeight+2||x.scrollWidth>x.clientWidth+2)) return true; } return false; };
   const shown=[...document.querySelectorAll('body *')].filter(e=>(taps.includes(e)||e.tagName==='IMG'&&e.getAttribute('alt')!==''&&!e.closest('.kkscene,.kkbg,.kkrp,.kkrl')||[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))&&vis(e)&&!e.closest('.kkfx,.kkveil'));
   const off=shown.filter(e=>{ const r=e.getBoundingClientRect(), cs=getComputedStyle(e); if(cs.position==='fixed'&&r.width>=VW-2&&r.height>=VH-2) return false; if(scrolled(e)) return false;
-    const cut=Math.max(0,-r.left)+Math.max(0,r.right-VW)+Math.max(0,-r.top)+Math.max(0,r.bottom-VH); return cut>4 && cut < r.width+r.height; /* wholly outside: not seen at all */ }).map(e=>name(e)+' '+JSON.stringify(R(e)));
+    if(r.right<=0||r.bottom<=0||r.left>=VW||r.top>=VH) return false;   /* wholly outside: not seen at all */
+    return Math.max(0,-r.left)+Math.max(0,r.right-VW)+Math.max(0,-r.top)+Math.max(0,r.bottom-VH) > 4; }).map(e=>name(e)+' '+JSON.stringify(R(e)));
   // a letter, a name or a person covered by something else on top
   const prot=[]; for(const e of document.querySelectorAll('body *')){ if(!vis(e)||e.closest('.kkfx,.kkveil')) continue; const own=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('');
-    if(HEB.test(own)) prot.push([e,'letter']); else if(e.matches('.kkrname,.kkname,.kkpill b,.qname')) prot.push([e,'name']); else if(e.matches('img.kkgen.a,img.kkgen.b,.kkyanky img,img[src*="yanky" i],img[src*="general" i]')&&+getComputedStyle(e).opacity>0.5) prot.push([e,'person']); }
+    if(HEB.test(own)) prot.push([e,'letter']); else if(e.matches('.kkrname,.kkname,.kkpill b,.qname')) prot.push([e,'name']); else if(taps.includes(e)&&(()=>{ const r=e.getBoundingClientRect(); return r.right>0&&r.bottom>0&&r.left<VW&&r.top<VH; })()) prot.push([e,'button']); else if(e.matches('img.kkgen.a,img.kkgen.b,.kkyanky img,img[src*="yanky" i],img[src*="general" i]')&&+getComputedStyle(e).opacity>0.5) prot.push([e,'person']); }
   const cover=[]; for(const [e,k] of prot){ const r=e.getBoundingClientRect(); const pts=[[.5,.5],[.25,.3],[.75,.3],[.25,.7],[.75,.7]].map(([a,b])=>[r.left+a*r.width,r.top+b*r.height]).filter(([x,y])=>x>=0&&y>=0&&x<VW&&y<VH);
     let hit=null, n=0; for(const [x,y] of pts){ const t=document.elementFromPoint(x,y); if(!t) continue; if(t===e||e.contains(t)||t.contains(e)) continue; if(k==='person'&&(t.closest('.kkguide')===e.closest('.kkguide'))) continue;
       let sc=false; for(let a=t;a&&a!==document.body&&a!==document.documentElement;a=a.parentElement){ if(a.contains(e)) break; const ar=a.getBoundingClientRect(); if(ar.width>=VW*0.9&&ar.height>=VH*0.9){ sc=true; break; } } if(sc) continue;   /* a whole-screen scene in front: the thing is behind the scene, not on this screen */
       const bare=s=>(s||'').normalize('NFD').replace(/[\u0591-\u05C7\s]/g,''); if(k==='letter'&&bare(t.innerText)&&bare(t.innerText)===bare(e.innerText)) continue;   /* the same word drawn in layers (its points fade in) */
       n++; hit=t; }
-    if(n>=(k==='person'?3:2)) cover.push(k+' '+name(e)+' under '+name(hit)); }
+    if(n>=(k==='person'||k==='button'?3:2)) cover.push(k+' '+name(e)+' under '+name(hit)); }
   // locked things in the scene
-  const lock=taps.filter(e=>/🔒/.test(e.innerText||'')||e.matches('.kkshut,.kklocked,[aria-disabled=true],:disabled,.locked')).map(name);
+  const lock=taps.filter(e=>{ const r=e.getBoundingClientRect(); return r.right>0&&r.bottom>0&&r.left<VW&&r.top<VH; }).filter(e=>/🔒/.test(e.innerText||'')||e.matches('.kkshut,.kklocked,[aria-disabled=true],:disabled,.locked')).map(name);
   // Hebrew smaller than English on the learning card
   let small=[]; const card=document.querySelector('.qcard.in:not(.out)'); if(card&&vis(card)){ let h=0,en=0,he='',ee='';
     for(const e of card.querySelectorAll('*')){ if(!vis(e)) continue; const own=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(''), fs=parseFloat(getComputedStyle(e).fontSize)*(e.getBoundingClientRect().height/(e.offsetHeight||1)||1);
