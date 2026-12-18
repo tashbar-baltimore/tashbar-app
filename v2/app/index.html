@@ -1309,6 +1309,7 @@ let k1 = null, k1Wait = null;
 async function enterK1(b) {
  boy = b; document.body.classList.remove('locked'); $('#signin-ui').hidden = true; $('#home').hidden = true;
  const K = await import('./royal/k1.js'), packs = await K.k1Packs(b.grade, './', '/pics/'); if (boy !== b) return;
+ if (!b.k1 && !DEMO) { try { TODAY = TODAY || await import('./royal/today.js'); b.k1 = K.k1FromDay(await TODAY.loadDay(call, b.token), packs); } catch (e) { b.k1 = null; } if (boy !== b) return; }   /* Lane 3's day feeds his path */
  const stones = () => K.k1Stones((b.k1 && b.k1.assigned) || [], packs, [...((b.k1 && b.k1.done) || []), ...K.k1Passed(packs)]);
  const show = () => { k1Wait = null; if (boy !== b) return; if (road) road.stop();
   const s0 = stones();

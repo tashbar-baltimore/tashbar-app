@@ -19,6 +19,21 @@ export function isK1(boy) { return !!boy && boy.kind === 'kid' && boy.grade != n
    packs: {name: [{id, name, pic, url}, ...]} in skill order; done: ids he finished. Returns the stones in path order, each with a state:
    'done' (gold star), 'next' (glows; the only one that opens), 'later' (assigned, after the next one), 'locked' (not assigned yet: at most
    `peek` of them, the pieces right after his last assigned one in the same pack, so he sees the path go on). */
+/* Lane 3's day (royal/today.js loadDay: {core, addons}) -> the K-1 path's {assigned, done}. One place says what is assigned.
+   An item names a K piece as "K Numbers/<id>", "nk:<id>" or "kk:<id>", or by its bare id when only one pack has it; anything else is not a K-1 piece. */
+export function k1FromDay(day, packs) {
+  const tag = {nk:'K Numbers', kk:'K Kriyah'}, assigned = [], done = [];
+  [...((day && day.core) || []), ...((day && day.addons) || [])].forEach(it => {
+    const raw = String((it && it.id) || '').replace(/#\d+$/, ''); let pack = null, id = raw, m;
+    if ((m = raw.match(/^(nk|kk):(.+)$/))) { pack = tag[m[1]]; id = m[2]; }
+    else if ((m = raw.match(/^([^/]+)\/(.+)$/)) && packs[m[1]]) { pack = m[1]; id = m[2]; }
+    else { const has = Object.keys(packs).filter(k => packs[k].some(g => g.id === raw)); if (has.length === 1) pack = has[0]; }
+    if (!pack || !packs[pack] || !packs[pack].some(g => g.id === id)) return;
+    assigned.push({pack, id}); if (it.done) done.push(id);
+  });
+  return {assigned, done};
+}
+
 export function k1Stones(assigned, packs, done, peek = 3) {
   const fin = new Set(done || []), out = [], seen = new Set(), packOrder = [];
   (assigned || []).forEach(a => { if (a && packs[a.pack] && !packOrder.includes(a.pack)) packOrder.push(a.pack); });

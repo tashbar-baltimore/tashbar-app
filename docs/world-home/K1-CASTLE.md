@@ -89,5 +89,5 @@ HoS 2026-12-18: "We should get a new castle, a much more kindergarten and grade 
 
 ## 9. What waits on what
 - Wired in 2026-12-18 (after lane 1's split): `enter()` in `index.html` sends a K or Grade 1 boy to `enterK1()`; the gate opens as for every boy, then the road rests and he walks up to his castle (`walkIn`); a stone opens its game (`k1Game`); his passed games come from the games' own saves on that computer.
-- The real assignment list: the path reads `boy.k1 = {assigned:[{pack, id}], done:[id]}`; Lane 3's work-for-today fills it. Until then only the preview boys (3333 K, 4444 Grade 1) have work, and a real K boy sees the start of his path closed.
+- Lane 3's day now feeds the K-1 path (2026-12-18): when a real K boy signs in, `enterK1` calls `loadDay` and `k1FromDay` (royal/k1.js) keeps the items that name a K piece: `nk:<id>`, `kk:<id>`, `K Numbers/<id>`, or a bare id only one pack has; `done` comes from the item. For Lane 3 / the 1.0 `ycMyDay` builder: send K pieces with those ids. Preview boys 3333 (K) and 4444 (Grade 1) still use demo.js.
 - Grade 1: no Grade 1 games in 2.0 yet, so a Grade 1 boy's path stands closed until they come.
