@@ -17,7 +17,7 @@
     rank: function () { var h = R(2, 8) * 100, a = [h + R(10, 49), h + R(50, 99), (h / 100 + P([-1, 1])) * 100 + R(0, 99)]; while (a[1] === a[0]) a[1]++; a.sort(function () { return Math.random() - .5; });
       return { kind: 'rank', nums: a, n: a.slice().sort(function (x, y) { return x - y; }).join(' < '), short: 'Order ' + a.join(', ') }; },
     eq: function () { var n = R(1, 9) * 100 + R(1, 9) * 10 + R(1, 9), a = H(n), m = Math.random() < .5 ? n : (a[1] !== a[2] ? a[0] * 100 + a[2] * 10 + a[1] : n - 10);
-      var b = H(m), st = b[0] * 100 + ' + ' + b[1] * 10 + ' + ' + b[2], it = I.sign(n, m); if (Math.random() < .5) it.lb = st; else { it.a = m; it.b = n; it.n = sgn(m, n); it.la = st; }
+      var b = H(m), st = [b[0] * 100, b[1] * 10, b[2]].filter(function (x) { return x; }).join(' + '), it = I.sign(n, m); if (Math.random() < .5) it.lb = st; else { it.a = m; it.b = n; it.n = sgn(m, n); it.la = st; }
       it.short = (it.la || it.a) + ' ? ' + (it.lb || it.b); it.why = st + ' is <b>' + m + '</b>. ' + PV.whyCmp(it.a, it.b); return it; },
     make: function (big) { var d = [R(1, 9), big ? R(0, 9) : 0, R(1, 9)]; while (d[0] === d[1] || d[1] === d[2] || d[0] === d[2]) d = [R(1, 9), big ? R(0, 9) : 0, R(1, 9)]; d.sort(function () { return Math.random() - .5; });
       var s = d.slice().sort(function (x, y) { return y - x; }), n = big ? +s.join('') : (function () { var u = d.slice().sort(function (x, y) { return x - y; }); if (u[0] === 0) { u[0] = u[1]; u[1] = 0; } return +u.join(''); })();

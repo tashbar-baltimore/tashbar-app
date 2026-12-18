@@ -1,0 +1,152 @@
+{
+ "batch": "J2 fresh review 2: Grade 2 place value pv1-pv4 after every fix",
+ "reviewer": "independent (J2 fresh reviewer, wrote none of these lessons)",
+ "date": "2026-12-18",
+ "how": "Read the diff of commit 7dd25ddde (pv1-pv4 and pv.js) against the first fresh review; worked every changed generator by hand for every value it can draw (pv2 worthPad, level rotation, slip 5, squeeze why; pv3 eq, decide pairs, we3, we6, check; pv4 changed, mixed sign, oops); ran docs/v2-all/program/mistakes.js on the four pages (0 found) and the play test (8 ok, 0 fails at 1366 and 390 with misses); looked at the changed screens (pv1 teach5 at 390, pv2 slip 5 at 390, pv3 we3 at 1366, pv4 oops at 390). Checked MISTAKES.md again.",
+ "supersedes": [
+  "g2-math-j2-fresh.json"
+ ],
+ "lessons": {
+  "pv1": {
+   "reviewer": "independent (J2 fresh reviewer, wrote none of these lessons)",
+   "date": "2026-12-18",
+   "kind": "lesson",
+   "version": "1167120e57a1",
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 4,
+    "words": 5,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (lowest 4). No wrong answer. Every point of the first fresh review is fixed.",
+   "answers": "Re-worked: teach5 four hundred six = 406 (4 / 0 / 6); words() why lists each place for every draw of withZero (h0o, ht0); Done no longer shows 1158 (tot is always 1158, so the In all slip is never shown); teach4 and oops lines shorter. Everything else as in g2-math-j2-fresh.json. mistakes.js 0 found; play test 0 fails at 1366 and 390.",
+   "missing": [
+    "pictures: one scene picture for hook and Done",
+    "appeal: the van does not move"
+   ],
+   "change": [
+    "pictures: order one picture of the van leaving with the boxes for Done (art/CATALOG.md first)",
+    "appeal: let the van drive off with each order when it is right"
+   ],
+   "upgrade": []
+  },
+  "pv2": {
+   "reviewer": "independent (J2 fresh reviewer, wrote none of these lessons)",
+   "date": "2026-12-18",
+   "kind": "lesson",
+   "version": "2bbcc5c53de4",
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 4,
+    "words": 5,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (lowest 4). No wrong answer.",
+   "answers": "Re-worked: worthPad now redraws until the three digits differ and none is 0, any place, answer 1-9 / 10-90 / 100-900 (all typeable); levels rotate kinds by k (L1 stretch, squeeze, worth, stretch; L2 squeeze, missing, stretch, missing; L3 squeeze mixed, worthPad, missing, squeeze 0 mixed); slip 5 400 + 13 = 413 (packed as 4 boxes 1 tray 3 ones, or 13 ones then a trade); squeeze why for every draw. mistakes.js 0 found; play test 0 fails.",
+   "missing": [
+    "pictures: the oven picture is hook and Done; nothing shows a slip",
+    "appeal: the slip is not stamped Sent"
+   ],
+   "change": [
+    "pictures: order Zeidy writing a slip at the table (catalog first)",
+    "appeal: stamp the slip Sent on the van"
+   ],
+   "upgrade": []
+  },
+  "pv3": {
+   "reviewer": "independent (J2 fresh reviewer, wrote none of these lessons)",
+   "date": "2026-12-18",
+   "kind": "lesson",
+   "version": "a87a581263da",
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 4,
+    "words": 5,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (lowest 4). No wrong answer. Every 3 of the first fresh review is fixed.",
+   "answers": "Re-worked: teach1 'Here we do not need the ones.'; we3 389 or 412 (Dovid 412 right; Eli 389, Chaim 'the same', three different answers, the right one is not the longest); we6 smallest of 5, 0, 2 = 205; eq(): n with no 0, m = n (half) or tens and ones swapped (differ when a[1] != a[2]) or n - 10 when they are the same; stretched side on either side; sign answers <, =, > all reached; decide() now draws diffH / sameH / sameHT so the place moves (hundreds, tens, ones); level titles name no answer; check make() biggest or smallest; van miss line gives no card. mistakes.js 0 found; play test 0 fails.",
+   "missing": [
+    "pictures: the hook and Done reuse the packing picture; nothing shows the van",
+    "appeal: the van does not fill or drive"
+   ],
+   "change": [
+    "pictures: order Zeidy loading the van (catalog first)",
+    "appeal: the van fills as he loads and drives off at the end"
+   ],
+   "upgrade": []
+  },
+  "pv4": {
+   "reviewer": "independent (J2 fresh reviewer, wrote none of these lessons)",
+   "date": "2026-12-18",
+   "kind": "lesson",
+   "version": "1b350e67c70c",
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 4,
+    "words": 5,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (lowest 4). No wrong answer. Every 3 of the first fresh review is fixed.",
+   "answers": "Re-worked: changed(): n hundreds 2-7, tens 1-8, ones 1-8; d = +/-1 (1 in 5) or the level's jump; m never crosses a place (ones 0-9, tens 0-9, hundreds 1-8); answer 1, 10 or 100 typed on the pad, the say names only more or less; Level 1 only more, Level 2 only less, check and mixed any. Mixed sign: e > c, the bigger on either side, n matches. Oops: 3 | 10 | 5, the tens is the broken place, fix 405. Hook text now matches the oven picture. mistakes.js 0 found; play test 0 fails.",
+   "missing": [
+    "pictures: the oven picture at hook and Done; no phone picture",
+    "appeal: no phone ring or caller in the big moment"
+   ],
+   "change": [
+    "pictures: order 'Zeidy on the phone at the bakery counter' (catalog first)",
+    "appeal: a short ring and the caller for each call"
+   ],
+   "upgrade": []
+  }
+ },
+ "recheck": "2026-12-18 re-check of the coordinator's working-tree fixes: pv1 teach5 notes now start with capitals and say \"No tens word!\" (words 5); pv2 squeeze why worked for 406 (\"400 is 4 hundreds. 6 is 6 ones. No tens: write 0. It is 406.\"), 460 (\"... 60 is 6 tens. No ones: write 0.\") and 400 (\"400 is 4 hundreds. No tens: write 0. No ones: write 0.\"; squeeze never draws h00, but the why is right for it), right for every draw (check 5, proofCheck yes); pv3 eq() leaves out 0 parts (h11 - 10 -> \"h00 + 1\"), right; pv4 Done \"I can find 10 more or less. And 100!\" names all four jumps, 8 words or fewer a sentence (walkaway 5). Lowest scores now: pictures 4 and appeal 4 in all four lessons, no wrong answer."
+}

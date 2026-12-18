@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7. Strand 7 'Words and language', step 6. He reads most of the library article The Day the Dam Broke (the Johnstown flood of 1889) and the whole library poem After the Water, in their own words, and fills a word-and-sound file: a wall of water, the river took, We again and again, it's you. New for Grade 7: hyperbole, and how word choice and repeated sounds (repeated words, repeated first sounds, a long piled-up list, a short line) shape meaning and tone. Watch me uses 1.0's own camp lines once. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0049",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
@@ -155,11 +155,11 @@
    "ask": {
     "q": "Why does the writer call it a wall of water, and not a lot of water?",
     "choices": [
-     "Huge and unstoppable: it swept everything away.",
+     "It was so huge that nothing could stop it.",
      "The water stood still in the narrow valley, like a wall.",
      "The water was only as high as one floor of a house."
     ],
-    "answer": "Huge and unstoppable: it swept everything away.",
+    "answer": "It was so huge that nothing could stop it.",
     "proof": [
      "On the afternoon of May 31, 1889, a wall of water as tall as a three-story building rushed down a narrow valley in western Pennsylvania.",
      "it had destroyed most of the city of Johnstown."
@@ -172,11 +172,11 @@
      "text": "The snow came down in a white wall. Drivers could not see the car ahead. Every road out of town closed by noon.",
      "q": "Why does the writer say a white wall, and not a lot of snow?",
      "choices": [
-      "Thick and solid: no one could see through it.",
-      "The snow piled up into a real wall of ice.",
-      "Only a few light flakes fell that day."
+      "It fell so thick that no one could see through it.",
+      "The snow piled up by the road into a real wall of ice.",
+      "Only a few light flakes fell on the town that day."
      ],
-     "answer": "Thick and solid: no one could see through it.",
+     "answer": "It fell so thick that no one could see through it.",
      "proof": [
       "Drivers could not see the car ahead.",
       "Every road out of town closed by noon."
@@ -244,11 +244,11 @@
      "text": "The bus pulled away from the stop. Aryeh ran frantically after it, waving his arms. He had to reach the airport by six.",
      "q": "Aryeh ran frantically. What does frantically add?",
      "choices": [
-      "Fast and in a panic: he could not miss it.",
-      "Slowly, as if he had all day.",
-      "For fun, as a game with the driver."
+      "He ran in a panic so he would not miss it.",
+      "He ran slowly, as if he had all day to get there.",
+      "He ran just for fun, as a game with the driver."
      ],
-     "answer": "Fast and in a panic: he could not miss it.",
+     "answer": "He ran in a panic so he would not miss it.",
      "proof": [
       "He had to reach the airport by six."
      ],
@@ -298,11 +298,11 @@
    "ask": {
     "q": "Families who had lost everything chose to stay. Why chose, and not had to?",
     "choices": [
-     "Loyal and brave: they loved their town.",
-     "They stayed only to work in the steel mills.",
-     "They waited for the steel mills to pay them."
+     "They loved their town too much to leave it.",
+     "They stayed only so they could work in the steel mills.",
+     "They waited there for the steel mills to pay them."
     ],
-    "answer": "Loyal and brave: they loved their town.",
+    "answer": "They loved their town too much to leave it.",
     "proof": [
      "saying that Johnstown was their home and they would build it again."
     ],
@@ -312,11 +312,11 @@
      "text": "Pinchas could have stayed home with his cold. He chose to come to the siyum anyway. “I would not miss Zeidy’s siyum for anything,” he said.",
      "q": "Why chose to come, and not had to come?",
      "choices": [
-      "It shows he cared: he wanted to be there.",
+      "It shows he cared and wanted to be there.",
       "It shows his parents made him go.",
       "It shows he did not really have a cold."
      ],
-     "answer": "It shows he cared: he wanted to be there.",
+     "answer": "It shows he cared and wanted to be there.",
      "proof": [
       "I would not miss Zeidy’s siyum for anything,"
      ],
@@ -423,11 +423,11 @@
    "ask": {
     "q": "The hands that reach, the hands that hold, the hands that help. What do the repeated words and h sounds do?",
     "choices": [
-     "A strong beat: the helpers feel stronger than the flood.",
+     "They make a strong beat, as strong as the helpers.",
      "The h sounds copy the roar of the river rising ten feet.",
-     "They show the hands were tired after the long work."
+     "They show that the hands were tired after the long work."
     ],
-    "answer": "A strong beat: the helpers feel stronger than the flood.",
+    "answer": "They make a strong beat, as strong as the helpers.",
     "proof": [
      "the hands that reach, the hands that hold,\nthe hands that help remake."
     ],
@@ -897,7 +897,16 @@
   ],
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 6 (Shimmy strutted), 11 twins with two twins scenes, a build-the-because scene (how the writer wants you to see the repairs), three hints that no longer quote their proofs, wrong choices about things on the page, right choices no longer the longest in most questions.",
-   "15 Dec 2026 Grade 7 must-fix pass: proof keys complete and exact, real wrong choices, tone question added to check, spelling and picture fixed, kodesh touches listed."
+   "15 Dec 2026 Grade 7 must-fix pass: proof keys complete and exact, real wrong choices, tone question added to check, spelling and picture fixed, kodesh touches listed.",
+   "v5: odd-shape fix (MISTAKES 111/114): the right choices in scenes 4, 4 twin, 6 twin, 8, 8 twin and 11 lost their 'Label:' form; all choices are plain sentences of like length."
+  ],
+  "changedQs": [
+   "Why does the writer call it a wall of water, and not a lot of water?",
+   "Why does the writer say a white wall, and not a lot of snow?",
+   "Aryeh ran frantically. What does frantically add?",
+   "Families who had lost everything chose to stay. Why chose, and not had to?",
+   "Why chose to come, and not had to come?",
+   "The hands that reach, the hands that hold, the hands that help. What do the repeated words and h sounds do?"
   ]
  }
 }

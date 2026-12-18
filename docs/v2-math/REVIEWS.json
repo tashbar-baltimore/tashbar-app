@@ -1,6 +1,6 @@
 {
  "pv1": {
-  "version": "cb15e1c34b9d",
+  "version": "1167120e57a1",
   "by": "independent (J2 fresh reviewer, wrote none of these lessons)",
   "wroteIt": false,
   "date": "2026-12-18",
@@ -8,16 +8,16 @@
    "skill": 5,
    "hook": 5,
    "review": 5,
-   "teach": 4,
+   "teach": 5,
    "together": 5,
    "practice": 5,
    "big": 5,
    "mistakes": 5,
    "mixed": 5,
    "check": 5,
-   "walkaway": 4,
+   "walkaway": 5,
    "pictures": 4,
-   "words": 4,
+   "words": 5,
    "fit": 5,
    "appeal": 4
   },
@@ -33,7 +33,7 @@
    },
    {
     "q": "words (four hundred six)",
-    "yes": false
+    "yes": true
    },
    {
     "q": "order (6 ones, 4 hundreds, 0 tens)",
@@ -44,7 +44,7 @@
     "yes": true
    },
    {
-    "q": "who (507: Dovid 57, Avi 507, Eli 570)",
+    "q": "who (507)",
     "yes": true
    },
    {
@@ -62,7 +62,7 @@
   ]
  },
  "pv2": {
-  "version": "a2661a96d49c",
+  "version": "2bbcc5c53de4",
   "by": "independent (J2 fresh reviewer, wrote none of these lessons)",
   "wroteIt": false,
   "date": "2026-12-18",
@@ -72,26 +72,30 @@
    "review": 5,
    "teach": 5,
    "together": 5,
-   "practice": 4,
-   "big": 4,
+   "practice": 5,
+   "big": 5,
    "mistakes": 5,
    "mixed": 5,
-   "check": 4,
+   "check": 5,
    "walkaway": 5,
    "pictures": 4,
-   "words": 4,
+   "words": 5,
    "fit": 5,
    "appeal": 4
   },
   "wrongAnswers": 0,
   "proofCheck": [
    {
-    "q": "stretch (352 -> 300 + 50 + 2)",
+    "q": "stretch (352)",
     "yes": true
    },
    {
     "q": "squeeze (60 + 400 + 3)",
-    "yes": false
+    "yes": true
+   },
+   {
+    "q": "squeeze with an empty place (60 + 400 = 460; 400 + 6 = 406; 400 = 400)",
+    "yes": true
    },
    {
     "q": "digits (tap the digit worth 50)",
@@ -102,11 +106,11 @@
     "yes": true
    },
    {
-    "q": "pad worth (what is the 6 worth in 463)",
+    "q": "pad worth (what is the 6 worth in 463, any place)",
     "yes": true
    },
    {
-    "q": "who (400 + 6: 46, 4,006, 406)",
+    "q": "who (400 + 6)",
     "yes": true
    },
    {
@@ -124,24 +128,24 @@
   ]
  },
  "pv3": {
-  "version": "6838fc944a9f",
+  "version": "a87a581263da",
   "by": "independent (J2 fresh reviewer, wrote none of these lessons)",
   "wroteIt": false,
   "date": "2026-12-18",
   "scores": {
    "skill": 5,
    "hook": 5,
-   "review": 4,
-   "teach": 3,
-   "together": 3,
-   "practice": 3,
-   "big": 4,
+   "review": 5,
+   "teach": 5,
+   "together": 5,
+   "practice": 5,
+   "big": 5,
    "mistakes": 5,
    "mixed": 5,
-   "check": 3,
+   "check": 5,
    "walkaway": 5,
    "pictures": 4,
-   "words": 4,
+   "words": 5,
    "fit": 5,
    "appeal": 4
   },
@@ -152,7 +156,11 @@
     "yes": true
    },
    {
-    "q": "decide (728 and 795: which place decides)",
+    "q": "sign = with one side stretched (300 + 40 + 7 ? 347)",
+    "yes": true
+   },
+   {
+    "q": "decide (which place decides, any place)",
     "yes": true
    },
    {
@@ -160,7 +168,7 @@
     "yes": true
    },
    {
-    "q": "make biggest (4, 8, 1)",
+    "q": "make biggest",
     "yes": true
    },
    {
@@ -172,11 +180,11 @@
     "yes": true
    },
    {
-    "q": "who (298 or 312)",
+    "q": "who (389 or 412)",
     "yes": true
    },
    {
-    "q": "read (pieces -> 406)",
+    "q": "read (pieces)",
     "yes": true
    },
    {
@@ -186,24 +194,24 @@
   ]
  },
  "pv4": {
-  "version": "2d1a72aeafa0",
+  "version": "1b350e67c70c",
   "by": "independent (J2 fresh reviewer, wrote none of these lessons)",
   "wroteIt": false,
   "date": "2026-12-18",
   "scores": {
    "skill": 5,
    "hook": 5,
-   "review": 4,
+   "review": 5,
    "teach": 5,
    "together": 5,
-   "practice": 4,
+   "practice": 5,
    "big": 5,
-   "mistakes": 4,
-   "mixed": 3,
-   "check": 3,
-   "walkaway": 4,
-   "pictures": 3,
-   "words": 4,
+   "mistakes": 5,
+   "mixed": 5,
+   "check": 5,
+   "walkaway": 5,
+   "pictures": 4,
+   "words": 5,
    "fit": 5,
    "appeal": 4
   },
@@ -226,7 +234,7 @@
     "yes": true
    },
    {
-    "q": "changed (280 became 290: what happened)",
+    "q": "changed (280 became 290: how much more? 1/10/100)",
     "yes": true
    },
    {
@@ -234,11 +242,11 @@
     "yes": true
    },
    {
-    "q": "pick oops (395 + 10 = 3105)",
+    "q": "oops tap (3 | 10 | 5)",
     "yes": true
    },
    {
-    "q": "sign (mixed)",
+    "q": "sign mixed (either side bigger)",
     "yes": true
    },
    {
