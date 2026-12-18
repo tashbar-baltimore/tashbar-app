@@ -32,12 +32,13 @@ module.exports = async function (browser) {
   for (const G of [1, 2, 4, 5]) { const wv = {}; ['ws-bank.js', 'bank.js', 'help.js'].forEach(f => new Function('window', 'location', 'localStorage', fs.readFileSync(path.join(D, f), 'utf8'))(wv, { search: '?m=' + G }, { getItem() { return null; }, setItem() {} }));
     let bv = 0, be = 0, ex = '';
     wv.SNOWBANK.levels.forEach(l => l.items.forEach((d, i) => { const it = wv.SNOWBANK.item(l.id, i), a = wv.SNOWBANK.judge(l.id, i, '').right;
-      if (/[\u{1F300}-\u{1FAFF}]/u.test(wv.SNOWHELP.prompt(it).say)) { be++; ex = ex || l.id + '#' + i + ' says ' + wv.SNOWHELP.prompt(it).say; }
+      { const H = wv.SNOWHELP, said = [H.prompt(it).say, H.howTo(it).steps.join(' '), H.missSay(it, a)].map(H.spoken).join(' ');   /* J4 review 3: every spoken line, as game.js says it (SP) */
+        if (/[\u{1F300}-\u{1FAFF}]|\/[a-z]+\//iu.test(said)) { be++; ex = ex || l.id + '#' + i + ' says ' + said; } }
       if (d[0] === 'find' && /^(short|long) [aeiou]$/.test(d[1])) { const hf = JSON.stringify(wv.SNOWHELP.howTo(it)).toLowerCase() + ' ' + String(wv.SNOWHELP.remember(it, a)).toLowerCase();   /* J4 review 3: finds too (G1U2 short a said 'Short i, like igloo') */
         'aeiou'.split('').filter(v => d[1] !== 'short ' + v).forEach(v => { if (new RegExp('short ' + v + '\\b').test(hf)) { bv++; ex = ex || l.id + '#' + i + ' find ' + d[1] + ': How to do it names short ' + v; } }); }
       if (d[0] !== 'sort') return; const h = JSON.stringify(wv.SNOWHELP.howTo(it)).toLowerCase();
       it.gates.filter(g => g !== a && /^(short|long) [aeiou]$/.test(g)).forEach(g => { if (h.indexOf(g + ',') >= 0 || h.indexOf(g + ' ') >= 0 && h.indexOf(g + ':') < 0) { bv++; ex = ex || l.id + '#' + i + ' ' + d[1] + ': How to do it names ' + g; } }); }));
-    if (bv || be) out.fails.push('Snowline mountain ' + G + ': ' + bv + ' How to do it lines name a wrong vowel, ' + be + ' spoken prompts read an emoji, e.g. ' + ex);
+    if (bv || be) out.fails.push('Snowline mountain ' + G + ': ' + bv + ' How to do it lines name a wrong vowel, ' + be + ' spoken lines read an emoji or a /sound/, e.g. ' + ex);
     else out.oks.push('Snowline mountain ' + G + ': no How to do it names a wrong vowel; no spoken emoji'); }
   B.levels.forEach((l, k) => {
     if (l.n !== k) bad.push(l.id + ' out of order');
