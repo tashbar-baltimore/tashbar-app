@@ -1,0 +1,188 @@
+{
+ "batch": "J2 fresh review: Grade 2 place value pv1-pv4",
+ "reviewer": "independent (J2 fresh reviewer, wrote none of these lessons)",
+ "date": "2026-12-18",
+ "how": "Read every line of pv1-pv4 (.js and .html) and the pv.js code their kinds use (build/mat, read, words/order/trade/more10/count10/jump/squeeze on the chart, stretch, digits, pad, who, compare, pick, sign, rank, make, ladder, check, whyOf/whyMat/whyCmp/whyNum, the hint line); worked every fixed answer and every generator range by hand; ran docs/v2-all/program/mistakes.js on the four pages (pv3: 3 found); played all four to Done with G2ONLY=pv1,pv2,pv3,pv4 node docs/v2-all/program/run-test.js v2/tests/g2-math-pv.js (8 ok, 0 fails: 1366 all right 3 stars, 390 with misses 2 stars) and looked at 16 screenshots at both sizes (big moments, Who is right?, practice, check, oops, Done). Checked every MISTAKES.md line that can apply to math.",
+ "supersedes": [
+  "g2-math-rev2-b3.json"
+ ],
+ "lessons": {
+  "pv1": {
+   "reviewer": "independent (J2 fresh reviewer, wrote none of these lessons)",
+   "date": "2026-12-18",
+   "kind": "lesson",
+   "version": "cb15e1c34b9d",
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 5,
+    "teach": 4,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (lowest 4). No wrong answer.",
+   "answers": "Worked by hand: review 34, 52; teach 243, 305, 12 trays + 3 = 123; we1 132, we2 416, we3 507 (Dovid 57, Eli 570 both wrong), we5 13 trays + 4 = 134, we4 260; noZero 111-999 with no 0, withZero h0o or ht0; order() both mixes; trade(): 11-19 tens + 1-9 ones = 111-199, h hundreds + 11-19 ones = 111-819, whys right; words() via PV.words; big 214, 403, 160 (16 trays, fewest pieces), 58, 323 (13 ones), big2 214+403+160 = 777; oops 406 (tap tens or hundreds both right, ones wrong); mixed 10 more (21-89 -> 31-99, 2 places), biggest of ab/ba/mm (unique max, a != b), count by tens s0+30 <= 880 with no hundred crossed, build withZero; check 6 (pass 5) with set B. Every keypad answer has 2-3 digits. mistakes.js: 0 found. Played to Done at 1366 (3 stars) and 390 with misses (2 stars).",
+   "missing": [
+    "teach: reading number words is never taught, but practice Level 2 and the check ask words(): \"four hundred six\" -> 406",
+    "walkaway: the Done slip says \"In all 1158 rugelach packed\", a 4-digit number in a lesson to 999 (big2 says the first three = 777)",
+    "words: oops line \"Yes! He put 4 in the tens, but there are no trays.\" is 10 words; teach4 \"10 of a place trades up.\" is builder talk; at-home line is 9 words after the label",
+    "words: Every Together hint shows the lightbulb emoji (pv.js PV.run: '💡 Hint' and '💡 ' + hint text; MISTAKES 10). Fix once in the engine: '<button ...>Hint</button>' and drop the '💡 ' before hn.text.",
+    "pictures: one scene picture for hook and Done; the rest is pieces and stock photos"
+   ],
+   "change": [
+    "teach: add teach5 (worked) 'Read the words: four hundred six.' notes ['Four hundred: write <b>4</b> in hundreds.', 'No tens word! Write <b>0</b> in tens.', 'Six: write <b>6</b> in ones.', 'The words say <b>406</b>.']; and give words() a why: 'Four hundred: 4. No tens word: 0. Six: 6. <b>406</b>.' built from the digits",
+    "walkaway: in done, sum only the first three orders: var tot = PV.log.product.slice(0, 3).reduce(...) and label it 'Kiddush order 1-3' (777), or drop the 'In all' slip",
+    "words: oops right line -> 'Yes! There are no trays. The 4 boxes are hundreds!'; teach4 last note -> 'That is <b>123</b>. 10 trays make 1 box.'; home -> 'Find a number on a box. Tell Abba its hundreds, tens and ones.'",
+    "pictures: order one picture of the van leaving with the boxes for the Done screen (art/CATALOG.md first)"
+   ],
+   "upgrade": [
+    "Let the van drive off with each order when it is right (appeal 5)"
+   ]
+  },
+  "pv2": {
+   "reviewer": "independent (J2 fresh reviewer, wrote none of these lessons)",
+   "date": "2026-12-18",
+   "kind": "lesson",
+   "version": "a2661a96d49c",
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 4,
+    "walkaway": 5,
+    "pictures": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (lowest 4). No wrong answer.",
+   "answers": "Worked by hand: hook 463 = 400+60+3; review 307, 250; teach 528 = 500+20+8, 50+700+2 = 752, 600+8 = 608; we1 245 = 200+40+5, we2 the 5 in 352 (worth 50, place 1), we3 400+6 = 406 (Chaim 46, Avi 4,006), we4 30+900+1 = 931; stretch tiles d, 10d, 100d for each non-0 digit (repeats removed), sorted check; squeeze mixed always differs from 100s-10s-1s order (2 parts reversed); worth(): repeat or 0 digit redraws 1xx-3xx with tens 4-6, ones 7-9, the tapped place is random; missing(): for ht0 the 0 part is never asked (k moves to 0), answers 1-900 typeable; worthPad(): distinct digits, tens not 0, answer 10-90; big slips 5+300+20 = 325, 900+4 = 904, 30+300 = 330, 2+60+500 = 562; big2 615 = 600+10+5; oops 300+5+2: the 5 is wrong (50), fix 300+50+2; mixed read h0o, trade 111-199, squeeze, 10 more (2 places). mistakes.js: 0 found. Played to Done at both sizes.",
+   "missing": [
+    "practice: worthPad() always asks the tens (i = 1), so Level 3's 'What is the 4 worth?' is always digit x 10 (MISTAKES 3d in spirit); Level 1-3 pick a kind at random, so a level can be 4 of one kind",
+    "big: the four slips never need a trade (MISTAKES 16: no trade, one trade, a cascade); tradeSum() is written but never used",
+    "check: squeeze()'s why 'Each part to its place. It is 463.' does not show how (proofCheck no)",
+    "words: Every Together hint shows the lightbulb emoji (pv.js PV.run: '💡 Hint' and '💡 ' + hint text; MISTAKES 10). Fix once in the engine: '<button ...>Hint</button>' and drop the '💡 ' before hn.text.",
+    "pictures: the oven picture is the hook and Done; nothing shows a slip"
+   ],
+   "change": [
+    "practice: worthPad: var i = R(0, 2), w = a[i] * [100, 10, 1][i]; and say 'What is the ' + a[i] + ' worth?'; make each level rotate its kinds by k: gen: function (k) { var n = noZero(); return [I.stretch, sq, I.worth, I.stretch][k](n); }",
+    "big: add a fifth slip that needs a trade: { who: 'Bikur Cholim', n: 413, slip: '400 + 13' } (and 'Slip ' + (si + 1) + ' of 5', si < 4); the mat already says 'Right amount! Too many pieces. Trade 10 for 1.'",
+    "check: squeeze why -> 'Find each part: ' + parts in place order joined as '400 is 4 hundreds, 60 is 6 tens, 3 is 3 ones' + '. It is <b>' + n + '</b>.'",
+    "pictures: order Zeidy writing a slip at the table for the hook (art/CATALOG.md first)"
+   ],
+   "upgrade": [
+    "Show the slip being stamped Sent on the van (appeal 5)"
+   ]
+  },
+  "pv3": {
+   "reviewer": "independent (J2 fresh reviewer, wrote none of these lessons)",
+   "date": "2026-12-18",
+   "kind": "lesson",
+   "version": "6838fc944a9f",
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 3,
+    "together": 3,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 3,
+    "walkaway": 5,
+    "pictures": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first (lowest 3). No wrong answer key, but a false teach line and three MISTAKES hits.",
+   "answers": "Worked by hand: hook 312 > 298; review 476 = 400+70+6, biggest of 58/85/49 = 85; teach 452 > 437 (tens), 605 < 650; we1 341 > 329, we2 728/795 the tens, we3 312, we4 563 < 568, we5 841; diffH b's hundreds is always more than a's (<= 9), swapped at random; sameH tens t1 < t2; sameHT ones o1 < o2; trap (h-1)77-99 vs h00-22, swapped; rank three numbers, two in hundreds h (10-49, 50-99) and one in h +/- 100, all different, max 999; make biggest: digits sorted down (0 last); make smallest: [u1, 0, u2], engine refuses 0 first; big 390 < 409 < 418 < 481 < 490; big2 960 from 6, 0, 9; oops 506 > 489, look at the hundreds. Every sign answer moves (<, >, and = in Level 2 and the check). mistakes.js: 3 found (M3d decide always hundreds in L1, always tens in L2, always ones in the check). Played to Done at both sizes.",
+   "missing": [
+    "teach: teach1's last note 'We never need the ones.' is false as a rule (MISTAKES 1); we4 (563 vs 568) and Level 3 sameHT need the ones",
+    "together: we3 uses the hook's exact pair 298 / 312, already answered on hook2 ('312 is bigger'); and two of the three people say 298, so it is really a two-choice question (MISTAKES 0b, 63)",
+    "practice: decide() answers are fixed by level (M3d: L1 always hundreds, L2 always tens) and the level titles say so ('Level 1: the hundreds decide'); Level 2 k=2 sign(e, e) shows the same number twice, so '=' is tapped by looks (MISTAKES 32); 'Make the smallest' (Level 3 k=3) is asked before it is taught: only the why says 'Never 0 first' (MISTAKES 6)",
+    "check: decide(I.sameHT()) is always the ones (M3d); 40% of the time b = [b[0], b[0]] is two copies of one number (MISTAKES 32)",
+    "big: a wrong tap says 'Try 390?', which hands him the next card",
+    "review: 'Level 1 warm-up: tap the biggest one.' 'Level 1' on a boy's screen is builder talk, and the ladder uses 'Level 1' for something else",
+    "words: Every Together hint shows the lightbulb emoji (pv.js PV.run: '💡 Hint' and '💡 ' + hint text; MISTAKES 10). Fix once in the engine: '<button ...>Hint</button>' and drop the '💡 ' before hn.text."
+   ],
+   "change": [
+    "teach1 last note -> 'So <b>452 is bigger</b>. Here we do not need the ones.'",
+    "we3 -> new pair, three different answers: show '389 &nbsp;or&nbsp; 412', opts Dovid '389, it has an 8 and a 9', Eli 'They are the same size', Chaim '412'; why 'Start with the hundreds: 4 beats 3. <b>412</b>.'",
+    "practice: Level 1 k=2 and Level 2 k=1 -> I.decide(P([I.diffH, I.sameH, I.sameHT])()); rename levels 'Level 1: big and small', 'Level 2: look closer'; Level 2 k=2 -> var e = ...; return { kind: 'sign', a: e, b: e, la: stretched(e) /* '400 + 50 + 2' */, n: '=' } so '=' needs thinking; add we6 before practice: { kind: 'make', digits: [5, 0, 2], n: 205, say: 'Make the <em>smallest</em>. Never 0 first!', why: 'Smallest digit that is not 0 first: 2. Then 0, then 5. <b>205</b>.' }",
+    "check: I.decide(P([I.diffH, I.sameH, I.sameHT])()); the '=' case uses la/lb (one side stretched, e.g. 300 + 40 + 7 = 347) instead of two copies",
+    "big: miss line -> n + ' is not the smallest left. ' + PV.whyCmp(...) (drop 'Try ' + want + '?')",
+    "review2 say -> 'Warm-up! Tap the <em>biggest</em> one.'"
+   ],
+   "upgrade": [
+    "The van fills from the back as he loads, and drives off when all five are in (appeal 5)",
+    "pictures: order Zeidy loading the van for the hook and Done (catalog first)"
+   ]
+  },
+  "pv4": {
+   "reviewer": "independent (J2 fresh reviewer, wrote none of these lessons)",
+   "date": "2026-12-18",
+   "kind": "lesson",
+   "version": "2d1a72aeafa0",
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first (lowest 3). No wrong answer key.",
+   "answers": "Worked by hand: hook 347 -> 357 -> 457; review 618 < 681, 54 + 10 = 64; teach 236+10 = 246, 512-100 = 412, 395+10 = 405, 403-10 = 393; we1 263 -> 273, we2 195+10 = 205 (Chaim 196, Eli 295), we3 608-100 = 508, we4 430-10 = 420; plain(10) 111-898 -> no crossing, plain(-10) tens 1-8 -> no crossing, plain(+/-100) stays 110-989; cross(true) h90-h99 + 10 = (h+1)00-(h+1)09 for h 2-8; cross(false) h00-h09 - 10 = (h-1)90-(h-1)99; matJump L1 tens 1-8 +10, L2 -100 from 2xx-8xx, L3 h0o - 10 needs a box broken; changed(): hundreds 2-7, tens 1-8, so +/-10 and +/-100 never cross; pattern st = h60-h79 + 0-40, the ? at place 2 or 3 crosses a hundred when tens reach 10; big 285 -> 295 -> 305 (trade) -> 205 -> 195 (break), big2 195; oops 3105: forgot to trade (not the longest choice), fix 405; mixed stretch, sign, cross, changed. Every keypad answer is 3 digits. mistakes.js: 0 found (it misses the two below). Played to Done at both sizes.",
+   "missing": [
+    "mixed: the sign item is always '>' (e = c + 100-400, a: e, b: c), MISTAKES 3d; mistakes.js does not catch it",
+    "check and practice: changed() says 'n became m. What happened? Show it on the mat.' and the build is checked against m, so he copies m onto the mat; 'what happened' (10/100 more/less) is never asked or checked (it shows only in the pay line). The item hands him its answer (MISTAKES 26) and is 1 of the 6 check questions",
+    "mistakes: the What went wrong? is a plain 3-choice pick (pv1-pv3 make him tap the broken place)",
+    "pictures: the hook's oven picture ('Dovid and Zeidy take a tray out of the oven') sits beside the phone story (MISTAKES 12)",
+    "walkaway: Done says 'I can jump by 10 and 100!' while the skill line says 'I can find 10 or 100 more and less.'; at-home 'He says 10 more. You say 100 more!' is unclear",
+    "review: 'Grade 1: what is 10 more than 54?' the 'Grade 1:' label is builder talk",
+    "words: Every Together hint shows the lightbulb emoji (pv.js PV.run: '💡 Hint' and '💡 ' + hint text; MISTAKES 10). Fix once in the engine: '<button ...>Hint</button>' and drop the '💡 ' before hn.text."
+   ],
+   "change": [
+    "mixed: var sw = Math.random() < .5; { kind: 'sign', a: sw ? e : c, b: sw ? c : e, n: sw ? '>' : '<', say: 'Tap the right sign.' }",
+    "changed(): ask the jump, not the number: { kind: 'pick', say: n + ' became ' + m + '. What happened?', show: '<div class=\"num\" style=\"text-align:center\">' + n + ' → ' + m + '</div>', opts: ['10 more', '10 less', '100 more', '100 less'], right: ['10 more', '10 less', '100 more', '100 less'].indexOf(WORD[d]), short: n + ' → ' + m, why: 'Compare place by place. Only the ' + place + ' changed: <b>' + WORD[d] + '</b>.' } (four choices, shuffled by shufPicks); in practice it may stay a build if the say hides m: 'This is ' + n + '. Zeidy says ' + WORD[d] + '. Show it.' is matJump, so use the pick",
+    "oops: show Naftali's 3105 in the place chart as hundreds 3 | tens 10 | ones 5 and ask 'Tap the place that went wrong.' (tens right: 'Yes! 10 trays must trade for a box.'), then the 405 fix, like pv1",
+    "pictures: hook uses the phone story, so order 'Zeidy on the phone at the bakery counter' (catalog first) or use core-math-ops0502-today with the alt 'Zeidy packs orders into boxes'",
+    "done say -> 'I can find 10 or 100 <em>more and less</em>!'; home -> 'Say a number. Abba says 10 more. You say 100 more!'",
+    "review2 say -> 'Warm-up! What is <em>10 more</em> than 54?'"
+   ],
+   "upgrade": [
+    "Ring the phone (a short tone) and show the caller for each call in the big moment (appeal 5)"
+   ]
+  }
+ }
+}

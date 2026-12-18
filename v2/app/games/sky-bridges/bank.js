@@ -322,6 +322,81 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     { id: 'SC', ch: 'c9', op: 'ex', skill: 'MATH.GEO.L08.01', name: 'Scale drawings', items: EX7.SC },
     { id: 'PC', ch: 'c9', op: 'ex', skill: 'MATH.ALG.L08.02', name: 'Percent', items: EX7.PC });
   sky.chapters.push({ id: 'c9', name: 'The High Peaks' });
+  /* Chapter c10, Level 8 (2026-12-18, seat 2G2, session_01T4M7XmBPAWixA958vhZtTx): the six Level 8 lessons of seat 2L2 that passed review
+     (fn9, slope9, line9 in MATH-L8-A; solve9, sys9, exp9 in MATH-L8-B). Each card is said and worked the way its lesson teaches it:
+     fn9 times first, then add; slope9 rise over run; line9 b = y - m x; solve9 share first; sys9 set equal, swap in, add them;
+     exp9 times adds powers, divide takes them away, a power of a power multiplies, count the jumps. Every answer is a whole number
+     above 0, worked from the card's own numbers; the last field is the common slip (the friend's wrong beam). */
+  var SUP = function (n) { return String(n).split('').map(function (c) { return '\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079'[+c]; }).join(''); };
+  var CX = function (k) { return k === 1 ? 'x' : k + 'x'; };
+  var ORD = function (n) { return n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3rd' : n + 'th'; };
+  EX7.FN = function () { var o = [];
+    [[2, 3, 5], [3, 1, 4], [4, 5, 3], [5, 2, 6], [3, 7, 2], [6, 1, 4]].forEach(function (x) { var a = x[0], b = x[1], v = x[2], r = a * v + b;
+      o.push([r, 0, 'y = ' + a + 'x + ' + b + '. When x = ' + v + ', y = {in}', 'y equals ' + a + ' x plus ' + b + '. When x is ' + v + ', what is y?', a + ' \u00d7 ' + v + ' = ' + a * v + '. Then + ' + b + ': y = ' + r + '.', (v + b) * a]); });
+    [[2, 5, 4], [3, 2, 6], [4, 1, 5], [5, 3, 3], [2, 9, 7], [6, 4, 2]].forEach(function (x) { var a = x[0], b = x[1], r = x[2], y = a * r + b;
+      o.push([r, 0, 'y = ' + a + 'x + ' + b + '. y is ' + y + ' when x = {in}', 'y equals ' + a + ' x plus ' + b + '. y is ' + y + '. What is x?', a + 'x + ' + b + ' = ' + y + '. Take ' + b + ': ' + a + 'x = ' + (y - b) + '. Divide by ' + a + ': x = ' + r + '.', y - b]); });
+    [[3, 4], [5, 6], [2, 7], [10, 5], [4, 9], [1, 8]].forEach(function (x) { var a = x[0], d = x[1], r = a + 4 * d, L = [a, a + d, a + 2 * d, a + 3 * d];
+      o.push([r, 0, L.join(', ') + ', {in}', 'What comes next? ' + L.join(', ') + '.', 'It goes up ' + d + ' each time: ' + L[3] + ' + ' + d + ' = ' + r + '.', a + 5 * d]); });
+    [[5, 3, 20], [2, 4, 10], [7, 2, 15], [1, 5, 12], [4, 6, 8], [3, 3, 30]].forEach(function (x) { var a = x[0], d = x[1], n = x[2], r = a + (n - 1) * d;
+      o.push([r, 0, 'Jar 1 has ' + a + ' coins. Each jar has ' + d + ' more. Jar ' + n + ' has {in}', 'Jar 1 has ' + a + ' coins. Each jar has ' + d + ' more than the one before. How many coins in jar ' + n + '?', 'Jar ' + n + ' is ' + (n - 1) + ' steps after jar 1: ' + a + ' + ' + (n - 1) + ' \u00d7 ' + d + ' = ' + r + '.', a + n * d]); });
+    return o; };
+  EX7.SL = function () { var o = [];
+    [[2, 3, 6, 11], [1, 2, 4, 14], [0, 5, 3, 11], [3, 1, 5, 9], [1, 4, 6, 19], [2, 7, 4, 17]].forEach(function (x) { var rise = x[3] - x[1], run = x[2] - x[0], r = rise / run;
+      o.push([r, 0, '(' + x[0] + ', ' + x[1] + ') and (' + x[2] + ', ' + x[3] + '). The slope is {in}', 'The points ' + x[0] + ', ' + x[1] + ' and ' + x[2] + ', ' + x[3] + '. What is the slope?', 'Rise: ' + x[3] + ' ' + M + ' ' + x[1] + ' = ' + rise + '. Run: ' + x[2] + ' ' + M + ' ' + x[0] + ' = ' + run + '. ' + rise + ' \u00f7 ' + run + ' = ' + r + '.', rise]); });
+    [[3, 4], [2, 5], [5, 1], [4, 2], [6, 3], [7, 0]].forEach(function (x) { var m = x[0], b = x[1], ys = [b, b + m, b + 2 * m, b + 3 * m];
+      o.push([m, 0, 'x: 0, 1, 2, 3. y: ' + ys.join(', ') + '. The slope is {in}', 'x is 0, 1, 2, 3. y is ' + ys.join(', ') + '. What is the slope?', 'Each step: ' + ys[1] + ' ' + M + ' ' + ys[0] + ' = ' + m + '. That is the slope.', b]); });
+    [[2, 3, 5, 10], [1, 4, 3, 6], [3, 2, 6, 20], [4, 5, 2, 9], [2, 2, 7, 15], [5, 3, 4, 12]].forEach(function (x) { var t1 = x[0], dt = x[1], r = x[2], v1 = x[3], v2 = v1 + r * dt;
+      o.push([r, 0, 'At ' + t1 + ' min the tank holds ' + v1 + ' L. At ' + (t1 + dt) + ' min: ' + v2 + ' L. Liters a minute: {in}', 'At ' + t1 + ' minutes the tank holds ' + v1 + ' liters. At ' + (t1 + dt) + ' minutes it holds ' + v2 + '. How many liters each minute?', '(' + v2 + ' ' + M + ' ' + v1 + ') \u00f7 (' + (t1 + dt) + ' ' + M + ' ' + t1 + ') = ' + r * dt + ' \u00f7 ' + dt + ' = ' + r + ' liters a minute.', r * dt]); });
+    [[600, 200], [150, 50], [400, 100], [90, 30], [500, 100], [240, 40]].forEach(function (x) { var up = x[0], ac = x[1], r = up / ac;
+      o.push([r, 0, 'A path climbs ' + up + ' m over ' + ac + ' m across. The slope is {in}', 'A mountain path goes up ' + up + ' meters over ' + ac + ' meters across. What is the slope?', 'Up \u00f7 across: ' + up + ' \u00f7 ' + ac + ' = ' + r + '.', up - ac]); });
+    return o; };
+  EX7.LN = function () { var o = [];
+    [[3, 5], [2, 7], [4, 1], [5, 8], [6, 2], [7, 4]].forEach(function (x) { var m = x[0], b = x[1];
+      o.push([m, 0, 'y = ' + m + 'x + ' + b + '. The slope m is {in}', 'y equals ' + m + ' x plus ' + b + '. What is the slope?', 'The number with x is the slope: ' + m + '.', b]); });
+    [[2, 6], [3, 4], [5, 9], [4, 7], [6, 3], [8, 5]].forEach(function (x) { var m = x[0], b = x[1];
+      o.push([b, 0, 'y = ' + m + 'x + ' + b + '. It crosses the y-axis at y = {in}', 'y equals ' + m + ' x plus ' + b + '. Where does it cross the y-axis?', 'b is where it crosses: at x = 0, y = ' + b + '.', m]); });
+    [[2, 3, 5], [3, 2, 4], [4, 2, 6], [5, 2, 3], [2, 5, 1], [3, 4, 7]].forEach(function (x) { var m = x[0], v = x[1], b = x[2], y = m * v + b;
+      o.push([b, 0, 'Slope ' + m + ', through (' + v + ', ' + y + '). y = ' + m + 'x + {in}', 'The slope is ' + m + '. The line goes through ' + v + ', ' + y + '. Find b in y equals ' + m + ' x plus b.', 'b = ' + y + ' ' + M + ' ' + m + ' \u00d7 ' + v + ' = ' + y + ' ' + M + ' ' + m * v + ' = ' + b + '.', y - m]); });
+    [[3, 2, 9], [4, 3, 6], [5, 2, 8], [2, 4, 7], [6, 3, 5], [1, 5, 4]].forEach(function (x) { var b = x[0], m = x[1], n = x[2], r = m * n + b;
+      o.push([r, 0, 'A ride: $' + b + ' to start, $' + m + ' a mile. ' + n + ' miles cost ${in}', 'A ride costs ' + b + ' dollars to start and ' + m + ' dollars a mile. How much for ' + n + ' miles?', m + ' \u00d7 ' + n + ' = ' + m * n + ' for the miles. + $' + b + ' to start = $' + r + '.', m * n]); });
+    return o; };
+  EX7.MS = function () { var o = [];
+    [[3, 2, 4, 5], [4, 3, 1, 6], [2, 5, 6, 3], [5, 1, 3, 4], [6, 2, 8, 2], [3, 4, 5, 7]].forEach(function (x) { var a = x[0], b = x[1], c = x[2], r = x[3], y = (a + b) * r + c;
+      o.push([r, 0, a + 'x + ' + b + 'x + ' + c + ' = ' + y + ', so x = {in}', a + ' x plus ' + b + ' x plus ' + c + ' equals ' + y + '. What is x?', 'Like terms: ' + a + 'x + ' + b + 'x = ' + (a + b) + 'x. Take ' + c + ': ' + (a + b) + 'x = ' + (y - c) + '. Divide by ' + (a + b) + ': x = ' + r + '.', y - c]); });
+    [[4, 2, 7], [3, 5, 4], [5, 1, 6], [2, 6, 8], [6, 3, 2], [3, 4, 9]].forEach(function (x) { var a = x[0], b = x[1], r = x[2], y = a * (r + b);
+      o.push([r, 0, a + '(x + ' + b + ') = ' + y + ', so x = {in}', a + ' times, x plus ' + b + ', equals ' + y + '. What is x?', 'Share first: ' + a + 'x + ' + a * b + ' = ' + y + '. Take ' + a * b + ': ' + a + 'x = ' + (y - a * b) + '. Divide by ' + a + ': x = ' + r + '.', r + b]); });
+    [[3, 2, 7], [2, 5, 9], [4, 3, 8], [5, 1, 4], [6, 4, 6], [2, 7, 10]].forEach(function (x) { var a = x[0], b = x[1], r = x[2], y = a * (r - b);
+      o.push([r, 0, a + '(x ' + M + ' ' + b + ') = ' + y + ', so x = {in}', a + ' times, x minus ' + b + ', equals ' + y + '. What is x?', 'Share first: ' + a + 'x ' + M + ' ' + a * b + ' = ' + y + '. Add ' + a * b + ': ' + a + 'x = ' + (y + a * b) + '. Divide by ' + a + ': x = ' + r + '.', r - b]); });
+    [[2, 3, 5], [3, 1, 4], [4, 2, 3], [2, 5, 6], [5, 1, 2], [3, 4, 7]].forEach(function (x) { var a = x[0], b = x[1], r = x[2], y = a * (r + b) + r;
+      o.push([r, 0, a + '(x + ' + b + ') + x = ' + y + ', so x = {in}', a + ' times, x plus ' + b + ', plus x, equals ' + y + '. What is x?', 'Share first: ' + a + 'x + ' + a * b + ' + x = ' + (a + 1) + 'x + ' + a * b + '. Take ' + a * b + ': ' + (a + 1) + 'x = ' + (y - a * b) + '. Divide by ' + (a + 1) + ': x = ' + r + '.', y - a * b]); });
+    return o; };
+  EX7.SY = function () { var o = [];
+    [[3, 2, 4], [2, 1, 5], [4, 3, 3], [5, 4, 2], [3, 5, 6], [2, 3, 9]].forEach(function (x) { var a = x[0], b = x[1], r = x[2], c = (a - 1) * r - b;
+      o.push([r, 0, 'y = ' + a + 'x ' + M + ' ' + b + ' and y = x + ' + c + '. They meet at x = {in}', 'y equals ' + a + ' x minus ' + b + ', and y equals x plus ' + c + '. At what x do they meet?', 'Set them equal: ' + a + 'x ' + M + ' ' + b + ' = x + ' + c + '. Take x: ' + CX(a - 1) + ' ' + M + ' ' + b + ' = ' + c + '. Add ' + b + ': ' + CX(a - 1) + ' = ' + (c + b) + (a - 1 === 1 ? '' : '. x = ' + r) + '.', r + c]); });
+    [[2, 1, 4], [3, 2, 3], [4, 1, 2], [2, 5, 6], [5, 2, 1], [3, 4, 5]].forEach(function (x) { var a = x[0], b = x[1], v = x[2], c = (a - 1) * v + b, r = v + c;
+      o.push([r, 0, 'y = ' + a + 'x + ' + b + ' and y = x + ' + c + '. Where they meet, y = {in}', 'y equals ' + a + ' x plus ' + b + ', and y equals x plus ' + c + '. Where they meet, what is y?', 'Set them equal: ' + a + 'x + ' + b + ' = x + ' + c + '. Take x and ' + b + ': ' + CX(a - 1) + ' = ' + (c - b) + (a - 1 === 1 ? '' : ', x = ' + v) + '. Then y = ' + v + ' + ' + c + ' = ' + r + '.', v]); });
+    [[2, 5], [3, 4], [4, 3], [2, 7], [5, 2], [3, 6]].forEach(function (x) { var k = x[0], r = x[1], s = (1 + k) * r;
+      o.push([r, 0, 'y = ' + k + 'x and x + y = ' + s + '. x = {in}', 'y equals ' + k + ' x, and x plus y equals ' + s + '. What is x?', 'Swap in ' + k + 'x for y: x + ' + k + 'x = ' + s + '. ' + (1 + k) + 'x = ' + s + '. x = ' + r + '.', k * r]); });
+    [[8, 4], [7, 2], [9, 5], [10, 3], [6, 1], [11, 6]].forEach(function (x) { var r = x[0], y = x[1], s = r + y, d = r - y;
+      o.push([r, 0, 'x + y = ' + s + ' and x ' + M + ' y = ' + d + '. x = {in}', 'x plus y equals ' + s + ', and x minus y equals ' + d + '. What is x?', 'Add them: the y\'s cancel. 2x = ' + (s + d) + '. x = ' + r + '.', s + d]); });
+    return o; };
+  EX7.XP = function () { var o = [];
+    [[2, 3, 4], [5, 2, 4], [10, 4, 3], [3, 5, 2], [7, 1, 6], [10, 2, 6]].forEach(function (x) { var b = x[0], m = x[1], n = x[2], r = m + n;
+      o.push([r, 0, b + SUP(m) + ' \u00d7 ' + b + SUP(n) + ' = ' + b + '\u207f. n = {in}', b + ' to the ' + ORD(m) + ' times ' + b + ' to the ' + ORD(n) + ' is ' + b + ' to the n. What is n?', 'Times adds the powers: ' + m + ' + ' + n + ' = ' + r + '. So ' + b + SUP(r) + '.', m * n]); });
+    [[10, 8, 3], [2, 9, 4], [3, 7, 2], [10, 6, 1], [5, 5, 3], [7, 10, 4]].forEach(function (x) { var b = x[0], m = x[1], n = x[2], r = m - n;
+      o.push([r, 0, b + SUP(m) + ' \u00f7 ' + b + SUP(n) + ' = ' + b + '\u207f. n = {in}', b + ' to the ' + ORD(m) + ' divided by ' + b + ' to the ' + ORD(n) + ' is ' + b + ' to the n. What is n?', 'Divide takes away the powers: ' + m + ' ' + M + ' ' + n + ' = ' + r + '. So ' + b + SUP(r) + '.', m + n]); });
+    [[10, 2, 4], [2, 3, 3], [5, 2, 5], [3, 4, 2], [10, 3, 3], [7, 2, 6]].forEach(function (x) { var b = x[0], m = x[1], n = x[2], r = m * n;
+      o.push([r, 0, '(' + b + SUP(m) + ')' + SUP(n) + ' = ' + b + '\u207f. n = {in}', b + ' to the ' + ORD(m) + ', all to the ' + ORD(n) + ', is ' + b + ' to the n. What is n?', 'A power of a power multiplies: ' + m + ' \u00d7 ' + n + ' = ' + r + '. So ' + b + SUP(r) + '.', m + n]); });
+    [['384,000', '3.84', 5], ['52,000', '5.2', 4], ['7,000,000', '7', 6], ['1,500', '1.5', 3], ['26,000,000', '2.6', 7], ['900,000', '9', 5]].forEach(function (x) { var r = x[2];
+      o.push([r, 0, x[0] + ' = ' + x[1] + ' \u00d7 10\u207f. n = {in}', x[0] + ' is ' + x[1] + ' times 10 to the n. What is n?', 'The point jumps ' + r + ' places to sit after the first digit: ' + x[0] + ' = ' + x[1] + ' \u00d7 10' + SUP(r) + '.', r + 1]); });
+    return o; };
+  L.push({ id: 'FN', ch: 'c10', op: 'ex', skill: 'MATH.FUNC.L09.01', name: 'Function rules', items: EX7.FN },
+    { id: 'SL', ch: 'c10', op: 'ex', skill: 'MATH.ALG.L09.01', name: 'Slope', items: EX7.SL },
+    { id: 'LN', ch: 'c10', op: 'ex', skill: 'MATH.FUNC.L09.02', name: 'y = mx + b', items: EX7.LN },
+    { id: 'MS', ch: 'c10', op: 'ex', skill: 'MATH.ALG.L09.03', name: 'Multi-step equations', items: EX7.MS },
+    { id: 'SY', ch: 'c10', op: 'ex', skill: 'MATH.ALG.L09.04', name: 'Two lines meet', items: EX7.SY },
+    { id: 'XP', ch: 'c10', op: 'ex', skill: 'MATH.ALG.L09.02', name: 'Powers and big numbers', items: EX7.XP });
+  sky.chapters.push({ id: 'c10', name: 'The Star Bridge' });
   var ans3 = sky.answer, duel3 = sky.duel;
   sky.answer = function (lv, d) { return EX7[lv] ? (d && isFinite(d[0]) ? Number(d[0]) : null) : ans3(lv, d); };
   sky.duel = function (lv, d) { if (!EX7[lv]) return duel3(lv, d);

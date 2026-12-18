@@ -1,5 +1,5 @@
 {
- "engine": "d2cccc2758f6",
+ "engine": "ad3ae3fe189c",
  "lessons": {
   "g3-math/frac3e": {
    "version": "4de59995e7ef",
@@ -274,8 +274,8 @@
    "shown": "DRAFT, not reviewed"
   },
   "pv1": {
-   "version": "5b87307db70c",
-   "engine": "d2cccc2758f6",
+   "version": "fbe5cc66d8be",
+   "engine": "ad3ae3fe189c",
    "fails": 0,
    "failList": [],
    "played": {
@@ -284,32 +284,30 @@
     "date": "2026-12-18"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "review is for an older version",
    "picks": 0,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "pv2": {
-   "version": "9999b9fb60f2",
-   "engine": "d2cccc2758f6",
-   "fails": 0,
-   "failList": [],
-   "played": {
-    "by": "v2/tests/g2-math-pv.js",
-    "sizes": "1366x768 all right; 390x844 with misses",
-    "date": "2026-12-18"
-   },
+   "version": "72257dcc4dc7",
+   "engine": "ad3ae3fe189c",
+   "fails": 1,
+   "failList": [
+    "2.0 G2 Math pv2: a failed check (4 of 6) should give set B"
+   ],
+   "played": null,
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "review is for an older version",
    "picks": 0,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "pv3": {
-   "version": "c83c6ab64a89",
-   "engine": "d2cccc2758f6",
+   "version": "6d8600f8c99d",
+   "engine": "ad3ae3fe189c",
    "fails": 0,
    "failList": [],
    "played": {
@@ -318,15 +316,15 @@
     "date": "2026-12-18"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "review is for an older version",
    "picks": 0,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "pv4": {
-   "version": "7982171712a5",
-   "engine": "d2cccc2758f6",
+   "version": "cab48684dece",
+   "engine": "ad3ae3fe189c",
    "fails": 0,
    "failList": [],
    "played": {
@@ -335,10 +333,10 @@
     "date": "2026-12-18"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
-   "picks": 1,
-   "rightIsLongest": 1,
-   "longestOk": false,
+   "reviewNote": "review is for an older version",
+   "picks": 0,
+   "rightIsLongest": 0,
+   "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "add1": {
