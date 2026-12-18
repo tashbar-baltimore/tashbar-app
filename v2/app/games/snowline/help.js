@@ -112,7 +112,7 @@
     if (k === 'oc') return d[1] + ' is ' + a + '.';
     if (k === 'split' && String(d[1]).charAt(0) === '#') return a + ' has ' + d[1].slice(1) + (d[1] === '#1' ? ' beat.' : ' beats.');
     if (k === 'split') return d[1] + ' splits ' + a.replace('-', ', ') + '.';
-    if (k === 'sort') { var TS2 = WSL[it.lv] && WSL[it.lv].tapSay; return d[1] + ': ' + (TS2 && TS2[a] ? TS2[a].replace(/\.$/, '').replace(/^./, function (c) { return c.toLowerCase(); }) : a) + '.'; }   /* J4: the pile in the lesson's words, never a short label read aloud */
+    if (k === 'sort') { var TS2 = WSL[it.lv] && WSL[it.lv].tapSay; return d[1] + ': ' + (TS2 && TS2[a] ? TS2[a].replace(/\.$/, '').replace(/^./, function (c) { return c.toLowerCase(); }) : String(a).replace(/\//g, ' or ')) + '.'; }   /* a slash is never read aloud */   /* J4: the pile in the lesson's words, never a short label read aloud */
     if (k === 'find') return a + ' ' + findTail(it) + '.';
     if (k === 'fit') return fill(d[1], a);
     if (k === 'rhyme') return d[1] + ', ' + a + '.';
@@ -150,7 +150,9 @@
     if (k === 'split') return String(d[1]).charAt(0) === '#' ? { steps: ['Find the vowels.', 'Each beat has one vowel.', 'Clap each word. Count the claps.'], example: 'ba-na-na: 3 claps.' }
       : { steps: ['Find the vowels. Each beat has one vowel.', 'Two consonants between them? Split between the two: rab-bit.', 'Only one? Try after the vowel, so it says its name: ti-ger. Not a word? Split after the consonant: cam-el.'], example: 'rab-bit, ti-ger, cam-el.' };
     var wex = (WSL[it.lv] && WSL[it.lv].example) || '';
-    if (k === 'sort') return { steps: ['Say ' + w + ' slowly.', rule(it), 'Ski the gate with that sound.'], example: wex };
+    if (k === 'sort') { var vg = (it.gates || []).every(function (g) { return /^(short|long) [aeiou]$/.test(g); }), ss0 = (WSL[it.lv] && WSL[it.lv].sortSay) || 'sound';
+      if (vg) return { steps: ['Say ' + w + ' slowly.', 'Listen to the vowel in the middle.', 'Ski the gate with that vowel.'], example: it.gates.slice().sort().map(function (g) { var v = g.slice(-1); return /^short/.test(g) ? g + ': ' + SHORTEX[v] : g + ': says its name'; }).join('. ') + '.' };   /* J4 review 2: never one fixed vowel (cat got 'Short o') */
+      return { steps: ['Say ' + w + ' slowly.', rule(it), /sound|vowel|hear/i.test(ss0) ? 'Ski the gate with that sound.' : 'Ski the gate that fits it.'], example: wex }; }
     if (k === 'find') { var fr = rule(it); return { steps: ['Say each word on the gates.'].concat(/^say each/i.test(fr) ? [] : [fr]).concat(['Ski the word that ' + findTail(it) + '.']), example: wex }; }   /* J4 review 1: 'Say each word' said once */
     if (k === 'fit') return { steps: ['Read the sentence. Say blank for the gap.', 'Try each word in the gap.', 'Pick the one that makes sense.'], example: wex };
     if (k === 'rhyme') return { steps: ['Say ' + w + '.', 'Say each gate.', 'Rhymes end the same: bag, wag.'], example: wex };

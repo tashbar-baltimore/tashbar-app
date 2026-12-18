@@ -335,7 +335,7 @@ export async function createWorld(canvas, opt) {
     const img = skMat.map.image, asp = img && img.width ? img.width / img.height : 0.6, hgt = st.tuck ? 1.45 : 1.75;
     const gy = H(st.x, Tr); skier.scale.set(hgt * asp, hgt, 1); skier.position.set(st.x, gy + hgt / 2 - 0.05 + Math.sin(st.t * 7) * 0.015, 0);
     if (sl.lead == null) sledM.visible = false; else {   /* he leads: the sled is behind him (z > 0, toward the camera, at most 1.6 on a phone, 0.6 on a wide screen, so it stays in the shot); it gains as the clock runs */
-      const im = sledT.image, sa = im && im.width ? im.width / im.height : 2.65, sh = 1.15, ph = camera.aspect < 0.8, side = ph ? 1.7 : 2.7, tz = Math.max(-9, Math.min(ph ? -0.6 : 0.6, sl.lead * 7)), tx = st.x > 0.6 ? st.x - side : st.x + side;   /* SNOW-STORY-1 (3G2): on a phone it was half off the right edge: closer beside him, a little further ahead */
+      const im = sledT.image, sa = im && im.width ? im.width / im.height : 2.65, ph = camera.aspect < 0.8, sh = ph ? 0.95 : 1.15, side = sh * sa / 2 + (ph ? 1.0 : 1.5), tz = Math.max(-9, Math.min(ph ? -0.6 : 0, sl.lead * 7)), tx = st.x > 0.6 ? st.x - side : st.x + side;   /* SNOW-STORY-1 (3G2): on a phone it was half off the right edge: closer beside him, a little further ahead */
       sl.z += (tz - sl.z) * Math.min(1, dt * 1.6); sl.x += (tx - sl.x) * Math.min(1, dt * 1.2);
       sledM.visible = true; sledM.scale.set(sh * sa, sh, 1); sledM.position.set(sl.x, H(sl.x, Tr - sl.z) + sh / 2 - 0.08 + Math.abs(Math.sin(st.t * 9)) * 0.04, sl.z);
     }
@@ -420,7 +420,7 @@ export async function createWorld(canvas, opt) {
     ride(on) { st.ride = !!on; },
     tuck(on) { st.tuck = !!on; },
     pause(on) { st.paused = !!on; }, isPaused() { return st.paused; },
-    speed(v) { st.want = v; },
+    speed(v) { st.want = v; }, want() { return st.want; },
     gold(on) { goldPoles = !!on; },
     crystal(on) { crystalNext = !!on; },
     whiteout(on) { white = !!on; if (white) { scene.fog.near = 18; scene.fog.far = 64; } else { scene.fog.near = M.night ? 25 : 45; scene.fog.far = M.night ? 170 : 300; } },

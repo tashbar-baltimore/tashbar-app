@@ -28,6 +28,15 @@ module.exports = async function (browser) {
   /* J4 review 1: a sort or find gate label he can read at speed: no '//' and at most 12 letters (Level 5 had '/ar//as in car') */
   (win.SNOW_WS || []).forEach((r) => r.items.forEach((d, i) => { if (d[0] === 'sort') d.slice(2).forEach((x) => { if (/\/\//.test(x) || x.length > 12) out.fails.push('Snowline ' + r.id + '#' + i + ': gate label "' + x + '" is broken or too long to read (LABEL in mk-ws.js)'); }); }));
   let n = 0, bad = [];
+  /* J4 review 2: How to do it for a vowel sort never names one vowel (G1U3 cat got 'Short o, like octopus'); and no spoken prompt reads an emoji */
+  for (const G of [1, 2, 4, 5]) { const wv = {}; ['ws-bank.js', 'bank.js', 'help.js'].forEach(f => new Function('window', 'location', 'localStorage', fs.readFileSync(path.join(D, f), 'utf8'))(wv, { search: '?m=' + G }, { getItem() { return null; }, setItem() {} }));
+    let bv = 0, be = 0, ex = '';
+    wv.SNOWBANK.levels.forEach(l => l.items.forEach((d, i) => { const it = wv.SNOWBANK.item(l.id, i), a = wv.SNOWBANK.judge(l.id, i, '').right;
+      if (/[\u{1F300}-\u{1FAFF}]/u.test(wv.SNOWHELP.prompt(it).say)) { be++; ex = ex || l.id + '#' + i + ' says ' + wv.SNOWHELP.prompt(it).say; }
+      if (d[0] !== 'sort') return; const h = JSON.stringify(wv.SNOWHELP.howTo(it)).toLowerCase();
+      it.gates.filter(g => g !== a && /^(short|long) [aeiou]$/.test(g)).forEach(g => { if (h.indexOf(g + ',') >= 0 || h.indexOf(g + ' ') >= 0 && h.indexOf(g + ':') < 0) { bv++; ex = ex || l.id + '#' + i + ' ' + d[1] + ': How to do it names ' + g; } }); }));
+    if (bv || be) out.fails.push('Snowline mountain ' + G + ': ' + bv + ' How to do it lines name a wrong vowel, ' + be + ' spoken prompts read an emoji, e.g. ' + ex);
+    else out.oks.push('Snowline mountain ' + G + ': no How to do it names a wrong vowel; no spoken emoji'); }
   B.levels.forEach((l, k) => {
     if (l.n !== k) bad.push(l.id + ' out of order');
     l.items.forEach((d, i) => { n++; const it = B.item(l.id, i), a = B.judge(l.id, i, '').right;
