@@ -46,6 +46,7 @@ for(const B of BOYS){ const ctx=await b.newContext({viewport:VP, reducedMotion:'
     const day=(()=>{ const d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5); })(), t=KriahSystem.today(S, day);
     return {guide:g?g.innerText.replace(/\s+/g,' ').trim():'', door:d?d.innerText.replace(/\s+/g,' ').trim():'', line:t.line, warm:t.warm.map(x=>x.show), repair:t.repair?t.repair.id:null, at:KriahCourse.at(S)}; });
   Object.assign(D, yard); await shot('yard');
+  D.doorTxt=await p.evaluate(()=>{ const d=document.querySelector('.kkdock [data-door=read], .kkdoor[data-door=read]'); return d?(d.getAttribute('aria-label')||'')+' '+d.textContent:''; });
   if(day===1 && B.start==='place') ok(yard.at===B.expect, `${tag}: the checkup starts him at ${C.SEQ[B.expect].t} (he starts at ${C.SEQ[yard.at].t}; asked ${D.asked}): ${D.placed}`);
   if(day===1 && B.start==='new') ok(yard.at===0, `${tag}: a new boy starts at ${C.SEQ[0].t}`);
   // the golden door: play it to the end the way a parent beside him would tap
@@ -68,6 +69,7 @@ for(const B of BOYS){ const ctx=await b.newContext({viewport:VP, reducedMotion:'
    if(++stuck>60){ await shot('STUCK'); break; }
    await p.waitForTimeout(150); }
   ok(done, `${tag}: "${D.banner}" plays to the end (${n} steps)`);
+  { const want = yard.repair ? 'Fix it: '+C.skillName(yard.repair) : C.SEQ[yard.at].t; ok(D.doorTxt.includes(want) && D.banner.includes(want), `${tag}: the gold door names what he plays (door: "${D.doorTxt.trim()}", plays: "${D.banner}", want "${want}")`); }
   ok(golds<=1, `${tag}: one gold button at a time`);
   ok(!adGone, `${tag}: the grown-up has a line on every card (${adGone} without)`);
   const bad1=[...new Set(D.seen)].filter(x=>!taughtBy(yard.repair ? yard.at-1 : yard.at)(x));
