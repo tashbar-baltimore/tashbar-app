@@ -228,6 +228,8 @@ module.exports = {
   'kk-word-tree',
   'kk-word-wind',
   'kk-word-zaidy',
+  'kk-yanky-salute',   // SHIP 12-18: looked at, no Hebrew
+  'kk-yanky-jump',     // SHIP 12-18: looked at, no Hebrew
   'kk-yanky-step',
   'kk2-arrival',
   'kk2-coin',
