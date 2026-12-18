@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-18T14:06:26.102Z",
+ "checked": "2026-12-18T14:07:01.384Z",
  "checker": "build-kit/check-lesson.js",
- "ready": 29,
- "drafts": 23,
+ "ready": 23,
+ "drafts": 29,
  "lessons": [
   {
    "job": "T-0001",
@@ -140,11 +140,13 @@
    "title": "What Did Binyamin Learn? Theme from the lesson a character learns",
    "room": "theme",
    "version": 5,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0012",
@@ -173,11 +175,13 @@
    "title": "Theme Tracker: follow the theme through The Clock on Lombard Street",
    "room": "theme",
    "version": 5,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0015",
@@ -232,22 +236,26 @@
    "title": "Changed by Each Other: compare two characters and how they change each other",
    "room": "chars",
    "version": 5,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0020",
    "title": "Plot File: The Letter in the Archive",
    "room": "chars",
    "version": 6,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0021",
@@ -420,11 +428,13 @@
    "title": "How the Parts Fit: The Polio Pioneers",
    "room": "struct",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0036",
@@ -479,8 +489,10 @@
    "title": "One Event, Many Accounts: three accounts of the Great Fire",
    "room": "",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -490,19 +502,23 @@
    "title": "Claim Spotter: Keep The Beacon on Paper",
    "room": "",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0042",
    "title": "Side by Side: two authors, one blue crab",
    "room": "",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"

@@ -71,7 +71,7 @@ const qs = [];
 S.forEach(s => { if (s.ask) qs.push({ s, a: s.ask, check: false }); (s.asks || []).forEach(a => qs.push({ s, a, check: s.type === 'check' })); });
 // twins (audit 2026-12-14): a short new text he does alone after two misses; checked like a practice question
 qs.slice().forEach(({ a }) => { if (a.twin) qs.push({ s: { text: a.twin.text }, a: a.twin, check: false, twin: true }); });
-ND.forEach(nd => (nd.asks || []).forEach(a => qs.push({ s: nd, a, check: true, nextDay: true })));
+ND.forEach(nd => [nd.ask, ...(nd.asks || [])].filter(Boolean).forEach(a => qs.push({ s: nd, a, check: true, nextDay: true })));
 let match = 0, counted = 0;
 qs.forEach(({ s, a, check, nextDay }) => {
   const label = `"${a.q}"`;
@@ -184,6 +184,7 @@ if (artDir) {
     const labs = a.choices.map(lab), ans = lab(a.answer || ''), cnt = {};
     labs.forEach(l => { if (l) cnt[l] = (cnt[l] || 0) + 1; });
     const vals = Object.values(cnt);
+    if ([':', ';'].some(p => String(a.answer).includes(p) && a.choices.filter(c => c.includes(p)).length === 1)) return true;
     if (ans === null) return vals.length > 0 && vals.reduce((x, y) => x + y, 0) === a.choices.length - 1 && Math.max(...vals) >= 2;
     if (cnt[ans] === 1 && Object.entries(cnt).some(([k, v]) => k !== ans && v >= 2)) return true;
     // the right choice is the only one with a colon or semicolon (it alone explains itself)
