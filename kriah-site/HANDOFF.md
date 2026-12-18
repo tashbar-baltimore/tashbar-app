@@ -85,12 +85,12 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - REVIEW 738c4e8 (session_01RHWB45): right; every old line is in a new file (only name->hisName changed); no top-level name twice, none a window property.
 
 - 03:38 UTC: the pre-live link runs the split (b0e60d8): every screen's code there, sign-up opens, 0 errors at 390 and 1366.
-### SPINE (course.js, system.js, course parts of app.js and quest.js)
-- Done: the one record, placement, daily order, gates, repair, one ladder, the Chumash Hall (67 lessons, 10 lands).
-- Next: a dotted letter with a said Sheva (דִּבְּרוּ) needs the sheva2 line widened first. (Checked 2026-12-18 by PLACE's session:
-  ONE-LADDER rows for the library shelf by steps, chumash cword/pasuk, tracing and "Read a page" all exist; PLACE done.)
-- FOR SPINE (WEEK W2, done by WEEK, please read): system.js state() SOLID = run since last slip; push() skips a day's 4th right read;
-  warmup() keeps 2 places for solid skills unread 7 days (TUNE.solidBack, solidMax). Spine, sim sweep, play-system pass.
+### SPINE (course.js, system.js, course parts of app.js and quest.js) - session_01AAtYyjqmz7XoaVhpozvfqz since 06:08 UTC 12-18
+- Done: the record, placement, daily order, gates, repair, one ladder, Chumash Hall. 06:11 (3920bfc): a dotted letter with a said
+  Sheva: the reader read דִּבְּרוּ "dee-b'roo", now "dib-b'roo"; dot lesson line names it; check-items reads 10 such words.
+- FOR ITEMS: n:dagesh and later lists may use such real words (דִּבְּרוּ); FOR ROOMS-ART: check-items has 42 FAILs, all room
+  pictures with no row in tests/picture-hebrew.js (kk-room-tower3-*).
+- Next: read WEEK's W2 change in system.js (SOLID, push, warmup; see WEEK) with the sim sweep; then LIB's shelf-number question.
 
 ### ITEMS (course-items.js, tools/item-check.js, tests/check-items.js)
 - Done: a fixed, checked list for all 67 lessons, chumash lists. Next: items for new skills as SPINE names them; KRIAH-WORDS-1
