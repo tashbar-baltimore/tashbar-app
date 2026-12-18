@@ -289,4 +289,8 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-18 3L2: Level 3 grammar has Lessons 1-45 in 2.0; waits on Lessons 46-50 (next: complex sentences, because/when/if, commas in complex sentences, irregular verbs, have and do; plan in grammar-3L2-HANDOFF.md).
 - 2026-12-18 08:34 UTC, 3G: The Switch Yard batch 8: lines PL3, SN3, PS3, PP3, VB3, IR3 for grammar g3-22, 23, 26, 27, 29, 49; review SW-11 asked.
 - 2026-12-18 2G The Builders' Yard: zoom and tricks (a quick first-try right answer makes the crane fly; 5 tricks never twice in a row, Big lift every 4th; streak names). Review row YARD-ZOOM.
+- 2026-12-18 13:25 UTC: Grammar Level 5 (g5-12 to g5-15) and Level 6 (g6-33): every sentence he can build in another right order is now marked right, and two fill-ins with two right answers fixed. All passed review.
+- Level 8 math slope9 passed with full scores; all three Level 8 lessons so far now meet every rule.
+- 2026-12-18 13:38 UTC, 3G: The Switch Yard batch 9: lines PR3, AG3, TF3, WL3 for grammar g3-32, 33, 36, 37; review SW-12 asked.
+- 2026-12-18 3L4 (session_01GJ5WbBg4i9byRvmwJBt8da): GRAM-G6-H passed (3L2, then FIX by 3G): Level 6 grammar Lessons 36-40 (commas; semicolons and colons; quotation marks and italics; apostrophes, hyphens, dashes, parentheses; accept/except, affect/effect, than/then) meet every rule; g6-40 now joins two whole sentences with ', and then' (no comma splices). Level 6 grammar is complete: 40 of 40.
 - 2026-12-18 2G The Builders' Yard: U1 (volume) crate fills layer by layer with his answer; short or too many is seen in the crate. Review row YARD-CRATE.

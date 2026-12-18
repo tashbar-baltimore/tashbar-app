@@ -2618,12 +2618,13 @@
      },
      {
       "skill": "Solve multi-step linear equations",
-      "lesson": "",
+      "lesson": "/g8-math/solve9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L09.03",
       "plan": "/g8-math/solve9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "built: Level 8 batch 2 (2L2), review asked (MATH-L8-B)"
      },
      {
       "skill": "Slope-intercept form; write linear equations",
@@ -2637,21 +2638,23 @@
      },
      {
       "skill": "Systems of equations",
-      "lesson": "",
+      "lesson": "/g8-math/sys9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L09.04",
       "plan": "/g8-math/sys9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "built: Level 8 batch 2 (2L2), review asked (MATH-L8-B)"
      },
      {
       "skill": "Exponents, negative exponents, scientific notation",
-      "lesson": "",
+      "lesson": "/g8-math/exp9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L09.02",
       "plan": "/g8-math/exp9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "built: Level 8 batch 2 (2L2), review asked (MATH-L8-B)"
      },
      {
       "skill": "Linear and nonlinear functions",
@@ -3711,14 +3714,14 @@
       "lesson": "/grammar/g3-32.html",
       "source": "her Grade 3 grammar book, lesson 38",
       "code": "GRAM.L03.24",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line PR3 Every Day"
      },
      {
       "skill": "Subject-verb agreement",
       "lesson": "/grammar/g3-33.html",
       "source": "her Grade 3 grammar book, lesson 39",
       "code": "GRAM.L03.25",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line AG3 Match the Subject"
      },
      {
       "skill": "Past-tense verbs",
@@ -3739,14 +3742,14 @@
       "lesson": "/grammar/g3-36.html",
       "source": "her Grade 3 grammar book, lesson 43",
       "code": "GRAM.L03.27",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line TF3 Then, Now, Later"
      },
      {
       "skill": "Agreement with future-tense verbs",
       "lesson": "/grammar/g3-37.html",
       "source": "her Grade 3 grammar book, lesson 44",
       "code": "GRAM.L03.28",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line WL3 Will and the Plain Verb"
      },
      {
       "skill": "Book titles",

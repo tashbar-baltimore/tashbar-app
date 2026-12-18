@@ -71,7 +71,7 @@ module.exports = async function (browser) {
         await pg.click(sel);
         /* the beam swings from the lamp onto what he tapped (GAME6-1 review) */
         await pg.waitForTimeout(500); if (seen === 0) await shot('aim');
-        const bm = await pg.evaluate(s => { const t = window.__tower.state(), b = document.querySelector(s).getBoundingClientRect(), a = document.querySelector('#aim').getBoundingClientRect();
+        const bm = await pg.evaluate(s => { const t = window.__tower.state(), el = document.querySelector(s), orb = [].filter.call(document.querySelectorAll('#gal [data-v]'), x => x.dataset.v === el.dataset.v)[0], b = (orb || el).getBoundingClientRect(), a = document.querySelector('#aim').getBoundingClientRect();
           const tx = b.left + b.width / 2, ty = b.top + b.height / 2, ex = t.lamp.x + Math.cos(t.aim.ang * Math.PI / 180) * t.aim.len, ey = t.lamp.y + Math.sin(t.aim.ang * Math.PI / 180) * t.aim.len;
           return { off: Math.hypot(ex - tx, ey - ty), on: document.querySelector('#aim').classList.contains('on'), box: a.width > 20 }; }, sel);
         if (!bm.on || !bm.box || bm.off > 25) out.fails.push('Word Tower ' + tag + ': the beam did not land on his pick (' + JSON.stringify(bm) + ')');
