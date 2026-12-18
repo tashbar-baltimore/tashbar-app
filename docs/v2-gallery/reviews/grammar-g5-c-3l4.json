@@ -1,0 +1,151 @@
+{
+ "batch": "GRAM-G5-C",
+ "reviewer": "3L4 (session_011PPoh7UJmFiAtz1c1pvYL2, built none of g5)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read g5-11..15 line by line. Two-right test on every pick (each choice tried in its blank with its meaning tag), every tap and sort list, every Who's right?; every build checked against pv.js wbuild (exact n or alt; unused tiles allowed; with it.low the first tile placed gets its capital): each decoy in every slot, and every move of a time or place phrase to the front or back that still reads true. Teach token indexes checked against PV.WTOK; teach lines tried on everyday words (MISTAKES 102). G2ONLY g5-11..15 at 1366 and 390 with misses.",
+ "lessons": {
+  "grammar/g5-11": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every fix set has one fix only; comma-and builds carry their swaps; period builds cannot swap (capital tile). Clean."
+   ]
+  },
+  "grammar/g5-12": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [
+    "L3 build 'The storm came on Tuesday.': 'On Tuesday the storm came.' (same tiles, true) is marked wrong: add it to alt.",
+    "big step 4 'We got home on Thursday.': 'On Thursday we got home.' is marked wrong: add it to alt."
+   ],
+   "notes": [
+    "Practice/check: every 'Which noun is proper?', sort and bold-word item can be answered by the capital letter alone (the proper noun is the only word with one). Put some items all small, as g5-14 does, so he decides by meaning.",
+    "teach 2: 'Each word of the name gets a capital' is false for everyday names (Statue of Liberty); say 'each main word' (your header already does).",
+    "home: 'Name three proper nouns in your home.' is unclear (things at home are common nouns); e.g. 'Name three people or places by their names.'"
+   ]
+  },
+  "grammar/g5-13": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "L3 build 'The boys showed bravery in the storm.': 'In the storm the boys showed bravery.' is marked wrong: add to alt.",
+    "L3 build and big step 3 'We felt great joy at the dock.': 'At the dock we felt great joy.' is marked wrong: add to alt (one alt key fixes both)."
+   ],
+   "notes": [
+    "Concrete/abstract rules hold against the breakers listed (thunder heard, fog seen); every sort word fits one pile."
+   ]
+  },
+  "grammar/g5-14": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 1,
+    "mistakes": 1,
+    "mixed": 2,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "L3 'The boys left Baltimore on Sunday.': 'On Sunday the boys left Baltimore.' marked wrong: alt.",
+    "L3 'In July we visited the lighthouse.': 'We visited the lighthouse in July.' marked wrong: alt.",
+    "big step 2 'Then Captain Turner steered.': 'Captain Turner then steered.' marked wrong: alt.",
+    "big step 4 'The keeper waved on Monday.': 'On Monday the keeper waved.' marked wrong: alt.",
+    "oops fix 'We saw the lighthouse in Chesapeake Bay.': 'In Chesapeake Bay we saw the lighthouse.' marked wrong: alt.",
+    "check 'We visited Reb Shimon in May.': 'In May we visited Reb Shimon.' marked wrong: alt.",
+    "mixed 'We tied the ropes ___ the storm came. (it came first)': 'it' reads as the storm (then 'after' is right); write '(the tying came first)'."
+   ],
+   "notes": [
+    "Capital rules hold: tap sentences all small except words already right; no build starts with a name; decoy twins never make a right line."
+   ]
+  },
+  "grammar/g5-15": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 1,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [
+    "L3 'We cut the bread with two knives.': 'With two knives we cut the bread.' marked wrong: alt.",
+    "check 'The keeper climbed the stairs with two buckets.': 'With two buckets the keeper climbed the stairs.' marked wrong: alt.",
+    "check 'We put the loaves on the shelves.': 'On the shelves we put the loaves.' marked wrong: alt.",
+    "oops fix 'We saw three mice in the shed.': 'In the shed we saw three mice.' marked wrong: alt."
+   ],
+   "notes": [
+    "Pictures 3: the big step (Chanukah party list) shows the crew charting accounts in the bakery back room.",
+    "Every pick has one right spelling; the f-to-v and y rules hold against the kept-out words."
+   ]
+  }
+ },
+ "also_checked": [
+  "whocheck rotation as the header plans",
+  "gr-check numbers as in the LANES row"
+ ],
+ "result": "Needs work: 17 builds and 1 meaning tag have a second right answer (g5-12: 2, g5-13: 2, g5-14: 7, g5-15: 4). g5-11 passes. Fix the alts, re-test, ask again (a narrow re-review of the changed items is enough).",
+ "top3_for_builder": [
+  "Add an alt for every build whose time or place phrase can move to the front or back and still read true (list in wrong_answers); then check your other g5 builds the same way (MISTAKES 96).",
+  "g5-14 mixed: the tag '(it came first)' can mean the storm; name the thing that came first.",
+  "g5-12: let some proper/common items be all small so he decides by meaning, not by the capital he sees; 'each main word' in teach 2."
+ ]
+}
