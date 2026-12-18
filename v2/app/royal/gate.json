@@ -1,0 +1,95 @@
+{
+ "_about": "The palace front's hand measurements, in pixels of the 4096 x 4096 gate picture (world-r3-gate; measured on world-r2-gate, which has the same layout). If the gate picture is redrawn, measure again on the new picture and change these numbers; gate.js reads them. Royal Road Lane 1, 2026-12-18.",
+ "picture": "world-r3-gate",
+ "size": 4096,
+ "scale": 0.00882,
+ "_doors": "per door: centre x, width, top y; name plate centre y, plate width",
+ "doors": {
+  "map": [815.5,355,3544,3151,443],
+  "library": [1396,319,3544,3151,377],
+  "@today": [2045,507,3539,3151,570],
+  "bank": [2699.5,330,3545,3151,387],
+  "profile": [3277.5,347,3544,3151,437]
+ },
+ "_frieze": "the stone band over each door where its name is cut: from x to x (one span per door), and its top and bottom y",
+ "frieze": {
+  "map": [
+   [595,1038]
+  ],
+  "library": [
+   [1209,1586]
+  ],
+  "@today": [
+   [1761,2331]
+  ],
+  "bank": [
+   [2505,2892]
+  ],
+  "profile": [
+   [3060,3497]
+  ]
+ },
+ "friezeY": [3093,3209],
+ "_plates": "Royal Road Lane 2 (2026-12-18, audit 6): the carved name plates. The painted bands (frieze) are too small for a name a boy can read (8 px on a Chromebook), so each door's plate spans its whole stretch of the frieze, from half-way to the door before to half-way to the door after (a gap of 24 between plates), and runs from the cornice to the arch moulding.",
+ "plates": {
+  "map": [[537,1094]],
+  "library": [[1118,1708]],
+  "@today": [[1733,2360]],
+  "bank": [[2384,2976]],
+  "profile": [[3000,3554]]
+ },
+ "platesY": [3060,3216],
+ "_tashbarBand": "the navy band with the school's name: x, y, width, height",
+ "tashbarBand": [1696,1982,708,76],
+ "_sparkles": "the brightest gold on the palace, where a sparkle twinkles: x, y",
+ "sparkles": [
+  [554,3096],
+  [901,2020],
+  [3225,2038],
+  [244,3191],
+  [1446,2880],
+  [2280,2952],
+  [636,2830],
+  [3539,3035],
+  [2611,1766],
+  [3277,2852],
+  [3556,3250],
+  [3866,3193],
+  [2454,2231],
+  [1578,2229],
+  [1799,2310],
+  [2420,1483],
+  [2454,2523],
+  [1578,2450],
+  [1986,2704],
+  [2818,2899],
+  [343,1005],
+  [2218,1954],
+  [2051,194],
+  [1884,1953],
+  [1813,2953],
+  [1621,2675],
+  [2440,1107],
+  [3011,1952],
+  [2725,2057],
+  [3512,2258],
+  [1547,1768],
+  [696,2055],
+  [441,2420],
+  [1306,2059],
+  [2097,2229],
+  [3658,1537],
+  [2610,2828],
+  [3813,1307],
+  [1338,2357],
+  [2150,595],
+  [421,1538],
+  [915,2356],
+  [1374,2566],
+  [2985,2175],
+  [2109,2460],
+  [1688,1095],
+  [3879,1556],
+  [3737,2007]
+ ]
+}
