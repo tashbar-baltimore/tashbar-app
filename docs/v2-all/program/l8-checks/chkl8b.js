@@ -76,6 +76,7 @@ function checkItem(it) {
     if (/which one finds it|work it out/.test(say) && big) { const st = big[1]; let t;
       if ((m = st.match(/^(.*) = 10ⁿ\. n\?$/))) t = lg(ev(m[1]), 10);
       else if ((m = st.match(/^([\d,]+) km = ([\d.]+) × 10ⁿ\. n\?$/))) t = lg(ev(m[1]) / +m[2], 10);
+      else if ((m = st.match(/^The moon is ([\d.]+ × 10\S+) km away\. How many thousand km is that\?$/))) t = ev(m[1]) / 1000;
       else if ((m = st.match(/is ([\d.]+ × 10\S+) km away\. The moon is about ([\d.]+ × 10\S+) km\. How many times as far\?$/))) t = ev(m[1]) / ev(m[2]);
       else if ((m = st.match(/A grain is ([\d.]+ × 10\S+) m wide\. How many in a row make 1 m\?$/))) t = 1 / ev(m[1]);
       else return fail(it, 'big story with no rule');
@@ -104,9 +105,9 @@ function checkItem(it) {
     if (it.kind === 'who') return one(it, it.opts.map(o => { const m = o.say.match(/^It is \((−?\d+), (−?\d+)\)/); return !!m && near(num(m[1]), s.x) && near(num(m[2]), s.y); }), 'who point');
     if ((m = show.match(/x = (−?\d+)\.$/))) { if (!near(num(m[1]), s.x)) fail(it, 'shown x ' + m[1] + ' is not ' + s.x); if (/What is y\?/.test(say)) return key(s.y); }
     if (/What is x\?/.test(say)) return key(s.x); return fail(it, 'system item with no rule'); }
-  if (/which one finds it|work it out/.test(say) && (m = show.match(/: ([^:]*= [^:]*?)\. x\?/)) && / and /.test(m[1])) { const [a, b] = m[1].split(' and '), s = solve2(a, b);
+  if (/which one finds it|work it out/.test(say) && (m = show.match(/: ([^:]*= [^:]*?)\. ([xy])\?/)) && / and /.test(m[1])) { const [a, b] = m[1].split(' and '), s0 = solve2(a, b), s = { x: s0[m[2]] };
     if (it.kind === 'pick') return one(it, it.opts.map(o => near(calc(o), s.x)), 'big way');
-    const w = show.match(/x\? (.*) = \?$/); if (!w || !near(calc(w[1]), s.x)) fail(it, 'big way does not give x'); return key(s.x); }
+    const w = show.match(/[xy]\? (.*) = \?$/); if (!w || !near(calc(w[1]), s.x)) fail(it, 'big way does not give x'); return key(s.x); }
   /* the bakery story: Shmuli has m boxes and e more, Eli has k boxes and f more */
   if ((m = show.match(/Shmuli has (\d+) boxes and (\d+) more challos\. Eli has (\d+) box(?:es)? and (\d+) more\. They have the same/))) return key(solve(m[1] + 'x + ' + m[2] + ' = ' + m[3] + 'x + ' + m[4]).x);
   /* the big moment: a story with an equation, then the way */
