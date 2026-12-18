@@ -65,9 +65,12 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
   phone room: card and this lesson's lights both visible; diamonds and chest count readable; grown-up's line 16 px+, key words bold.
 - Then: replay all 67 at both sizes, update LESSONS-LOOK.md.
 
-### PICTURES-TRUE (open)
-- Next: table of the Hebrew shown in every memory/word/room picture (by file name) in check-items.js; `abp-nek-kometz` shows Mem
-  (lesson 17): order an Alef version in `kriah-site/orders/`; until it comes, no picture on that card.
+### PICTURES-TRUE (session_01AAtYypGuCBzqqzeDtWsFNy, 2026-12-18 03:45 UTC)
+- Done: all 219 pictures the site uses looked at by eye; only the poster letters and nekudah pictures show Hebrew. Lesson 1's Kometz
+  picture is now `abp-nek-kometz-alef` (Mem changed to Alef, `tools/nek-alef.py`); washed-out letters keep dagesh / Shin-Sin dot.
+- Guard: `tests/picture-hebrew.js` (the Hebrew in every picture, by file name) + check-items: an unlisted picture or a memory
+  picture with untaught Hebrew fails. A NEW PICTURE: look at it, add its row. `tools/site-art.js` exports `used` (ROOMS-ART's file).
+- Waits on: order `orders/KRIAH-NEK-2.md` written, NOT sent (no image-account address here): FOR ROOMS-ART to send. Nothing else left.
 
 ### WEEK (open)
 - Next: `tests/play-week.js`: three made-up boys x 7 days at 390 (warm-ups, lessons, a repair, a land gate, a missed day, welcome
@@ -114,7 +117,8 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 - Done: Letter Fortress, Fortress Bridge, Golden Gate rooms (ROOMS-1: 18 of 73), 3 secret places.
 - Next: look in the Art Inbox (Drive connector, folder listing by parentId); each room: room-intake, check against its order and the
   picture rules, catalog rows, set `size`, `phone`, `secret` x in rooms.json by eye (how: history file, "ROOMS-ART" 21:20 and 01:00).
-- Also: ROOMS-2 door leaves and icons (then `"icons": true` in rooms.json); PICTURES-TRUE's new orders.
+- Also: ROOMS-2 door leaves and icons (then `"icons": true` in rooms.json). FOR ROOMS-ART: send `orders/KRIAH-NEK-2.md` (PICTURES-TRUE;
+  steps in its Status line). `tools/site-art.js` now also exports the list it copies (`used`) for check-items; behaviour unchanged.
 
 ### ROOMS-STAGE (quest.js, room.js, site.css lesson parts)
 - Next: each new room: phone spots, phoneSize, secret glide, play-room, play-lessons for its land at both sizes. For the Siddur Palace
