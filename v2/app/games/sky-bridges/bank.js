@@ -409,6 +409,14 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     [[6, 0], [9, 1], [7, 0], [12, 1], [8, 0], [11, 1]].forEach(function (x) { var d = x[0], f = x[1], r = f ? 4 * d : d * d;
       o.push([r, 0, 'A square floor, side ' + d + '. ' + (f ? 'Fence: 4 \u00d7 side' : 'Tiles: side \u00d7 side') + ' = {in}', 'A square floor has side ' + d + '. ' + (f ? 'How long is the fence, 4 times the side?' : 'How many tiles, side times side?'), (f ? '4 \u00d7 ' + d + ' = ' + r + '. Each side more adds 4: linear.' : d + ' \u00d7 ' + d + ' = ' + r + '. The steps grow: not linear.'), f ? d * d : 4 * d]); });
     return o; };
+  /* NL, SKY-L8-C note (1L3): a card where he decides linear or not himself: the next STEP of the row (the same step: linear; a doubling step: not).
+     The slip is the lesson's own oops: for a linear row the next y in place of the step; for a doubling row the same step again (taken as linear). */
+  var nl0 = EX7.NL; EX7.NL = function () { var o = nl0();
+    [[5, 3], [2, 6], [4, 9]].forEach(function (x) { var y = [0, 1, 2, 3].map(function (j) { return x[0] + j * x[1]; });
+      o.push([x[1], 0, 'y: ' + y.join(', ') + '. Next step = {in}', 'y is ' + y.join(', ') + '. What is the next step?', 'Steps ' + x[1] + ', ' + x[1] + ', ' + x[1] + ': the same each time. Linear: ' + x[1] + '.', y[3] + x[1]]); });
+    [[3, 1], [5, 2], [4, 3]].forEach(function (x) { var k = x[0], y = [1, 2, 4, 8].map(function (m) { return x[1] + m * k; });
+      o.push([8 * k, 0, 'y: ' + y.join(', ') + '. Next step = {in}', 'y is ' + y.join(', ') + '. What is the next step?', 'Steps ' + k + ', ' + 2 * k + ', ' + 4 * k + ': they double. Not linear: ' + 8 * k + '.', 4 * k]); });
+    return o; };
   EX7.RT = function () { var o = [];
     [11, 12, 13, 14, 15, 20].forEach(function (k) { var n = k * k;
       o.push([k, 0, '\u221a' + n + ' = {in}', 'What is the square root of ' + n + '?', 'What times itself makes ' + n + '? ' + k + ' \u00d7 ' + k + ' = ' + n + '. So \u221a' + n + ' = ' + k + '.', n / 2 === Math.round(n / 2) ? n / 2 : 2 * k]); });

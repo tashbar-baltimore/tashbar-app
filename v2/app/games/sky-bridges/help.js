@@ -137,7 +137,7 @@
       [/\(x \+/, 'Example: 2(x + 4) = 14. Share first: 2x + 8 = 14. 2x = 6. x = 3.'], [/x \+ \d+x/, 'Example: 4x + x + 2 = 17. 5x + 2 = 17. 5x = 15. x = 3.']],
     SY: [[/They meet/, 'Example: y = 4x \u2212 1 and y = x + 8. 4x \u2212 1 = x + 8. 3x = 9. x = 3.'], [/Where they meet/, 'Example: y = 3x + 1 and y = x + 7. 2x = 6, x = 3. Then y = 3 + 7 = 10.'],
       [/^y = \d+x and/, 'Example: y = 6x and x + y = 14. x + 6x = 7x = 14. x = 2.'], [/^x \+ y/, 'Example: x + y = 10 and x \u2212 y = 2. Add them: 2x = 12. x = 6.']],
-    NL: [[/^y: \d+, \d+, \d+, \d+/, 'Example: 9, 18, 36, 72 doubles: 72 \u00d7 2 = 144. 11, 14, 19, 26 has steps 3, 5, 7, so next 9: 26 + 9 = 35.'], [/^y = x/, 'Example: y = x\u00b2 + 6. When x = 2: 2 \u00d7 2 = 4, then + 6: y = 10.'],
+    NL: [[/Next step/, 'Example: 9, 18, 36, 72: steps 9, 18, 36 double, so the next step is 72. 11, 13, 15, 17: steps 2, 2, 2, so 2.'], [/^y: \d+, \d+, \d+, \d+/, 'Example: 9, 18, 36, 72 doubles: 72 \u00d7 2 = 144. 11, 14, 19, 26 has steps 3, 5, 7, so next 9: 26 + 9 = 35.'], [/^y = x/, 'Example: y = x\u00b2 + 6. When x = 2: 2 \u00d7 2 = 4, then + 6: y = 10.'],
       [/Tiles/, 'Example: side 5. Tiles: 5 \u00d7 5 = 25.'], [/Fence/, 'Example: side 5. Fence: 4 \u00d7 5 = 20.']],
     RT: [[/^\u221a/, 'Example: \u221a289. 17 \u00d7 17 = 289, so \u221a289 = 17.'], [/^\u221b/, 'Example: \u221b729. 9 \u00d7 9 \u00d7 9 = 729, so \u221b729 = 9.'],
       [/area/, 'Example: area 324. Side \u00d7 side = 324. \u221a324 = 18.'], [/cubes/, 'Example: 729 small cubes. 9 \u00d7 9 \u00d7 9 = 729: 9 on an edge.']],
