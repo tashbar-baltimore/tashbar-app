@@ -1439,6 +1439,116 @@ var SW_NEW = {
     ['The water was cold.', 'was', 'What was the water? It was cold. Was is the verb.', 'water'],
     ['The crab dug a hole.', 'dug', 'What did the crab do? It dug. Crab is who.', 'crab']
   ],
+  PR3: [   /* GRAM.L03.24 present-tense verbs (grammar/g3-32): every car has the every-day cue; one adds -s, more than one adds nothing, s/x/ch/sh add -es. Choices are only the -s form, the plain form, a bare -ing form or a misspelled -s. No pronoun subjects; no go, do, y to ies, have, is. */
+    ["Every day Pita _ in the grass.", "rolls", "Pita is one: add -s. Pita rolls.", "roll"],
+    ["Every day Zeidy _ the cows.", "feeds", "Zeidy is one: add -s. Zeidy feeds.", "feed"],
+    ["Every day the boy _ to school.", "walks", "The boy is one: add -s. The boy walks.", "walk"],
+    ["Every day Eli _ the gate.", "opens", "Eli is one: add -s. Eli opens.", "opening"],
+    ["Every day the dog _ at the cat.", "barks", "The dog is one: add -s. The dog barks.", "bark"],
+    ["Every day Shmuli _ his bike.", "rides", "Shmuli is one: add -s. Shmuli rides.", "riding"],
+    ["Every day the hen _ an egg.", "lays", "The hen is one: add -s. The hen lays.", "lay"],
+    ["Every day the boys _ to school.", "walk", "The boys are more than one: add nothing. The boys walk.", "walks"],
+    ["Every day Eli and Shmuli _ in the snow.", "play", "Eli and Shmuli are more than one: add nothing.", "plays"],
+    ["Every day the cows _ grass.", "eat", "The cows are more than one: add nothing. The cows eat.", "eats"],
+    ["Every day the birds _ in the tree.", "sing", "The birds are more than one: add nothing. The birds sing.", "sings"],
+    ["Every day Dov and Avi _ the sheep.", "count", "Dov and Avi are more than one: add nothing.", "counts"],
+    ["Every day the boys _ in the pool.", "swim", "The boys are more than one: add nothing. The boys swim.", "swimming"],
+    ["Every day the ducks _ on the pond.", "float", "The ducks are more than one: add nothing. The ducks float.", "floats"],
+    ["Every day Zeidy _ the dishes.", "washes", "Wash ends in sh: add -es. Zeidy washes.", "washs"],
+    ["Every day Eli _ the fence.", "fixes", "Fix ends in x: add -es. Eli fixes.", "fixs"],
+    ["Every day Pita _ the gate.", "watches", "Watch ends in ch: add -es. Pita watches.", "watchs"],
+    ["Every day Abba _ the floor.", "brushes", "Brush ends in sh: add -es. Abba brushes.", "brushs"],
+    ["Every day the cat _ the mouse.", "catches", "Catch ends in ch: add -es. The cat catches.", "catchs"],
+    ["Every day Shmuli _ the mezuzah.", "kisses", "Kiss ends in s: add -es. Shmuli kisses.", "kisss"]
+  ],
+  AG3: [   /* GRAM.L03.25 subject-verb agreement (grammar/g3-33): find the subject, then match the verb; joined with and is more than one; the bus stops (the s on the subject does not count). No pronouns, or, group words, sheep, past or future choices. */
+    ["Every day the boy _ fast.", "runs", "Find the subject: the boy. One: the verb gets an s.", "run"],
+    ["Every day two boys _ fast.", "run", "Find the subject: two boys. More than one: no s on the verb.", "runs"],
+    ["Every day Abba and Dov _ at the stars.", "look", "Abba and Dov: two joined with and. No s on the verb.", "looks"],
+    ["Every day Dov _ at the stars.", "looks", "Find the subject: Dov. One: the verb gets an s.", "look"],
+    ["Every day the bus _ here.", "stops", "The bus is one bus: stops. The s on bus does not count.", "stop"],
+    ["Every day the buses _ here.", "stop", "The buses are more than one: no s on the verb.", "stops"],
+    ["Every day Eli and Shmuli _ home.", "walk", "Eli and Shmuli: two joined with and. No s on the verb.", "walks"],
+    ["Every day Eli _ home.", "walks", "Find the subject: Eli. One: the verb gets an s.", "walk"],
+    ["Every day the baby _ a lot.", "smiles", "Find the subject: the baby. One: the verb gets an s.", "smile"],
+    ["Every day Zeidy and Abba _ in shul.", "daven", "Zeidy and Abba: two joined with and. No s on the verb.", "davens"],
+    ["Every day Zeidy _ in shul.", "davens", "Find the subject: Zeidy. One: the verb gets an s.", "daven"],
+    ["Every day the dogs _ in the yard.", "dig", "The dogs are more than one: no s on the verb.", "digs"],
+    ["Every day the dog _ in the yard.", "digs", "The dog is one: the verb gets an s.", "dig"],
+    ["Every day Avi and Chaim _ the bell.", "ring", "Avi and Chaim: two joined with and. No s on the verb.", "rings"],
+    ["Every day the cook _ soup.", "makes", "Find the subject: the cook. One: the verb gets an s.", "make"],
+    ["Every day the frogs _ in the pond.", "jump", "The frogs are more than one: no s on the verb.", "jumps"],
+    ["Every day Pita and the cow _ hay.", "eat", "Pita and the cow: two joined with and. No s on the verb.", "eats"],
+    ["Every day the frog _ in the pond.", "jumps", "The frog is one: the verb gets an s.", "jump"],
+    ["Every day Hop and Pita _ in the barn.", "sleep", "Hop and Pita: two joined with and. No s on the verb.", "sleeps"],
+    ["Every day the bell _ at noon.", "rings", "The bell is one: the verb gets an s.", "ring"]
+  ],
+  TF3: [   /* GRAM.L03.27 future-tense verbs (grammar/g3-36): the lit verb tells when: -ed past, present, will + plain verb future. Regular verbs only (no went, ate); no is going to, no is + -ing. */
+    ["Eli *walked* to the shul.", "Past", "Walked ends in -ed: it already happened."],
+    ["Eli *walks* to the shul.", "Present", "Walks: it happens now or every day."],
+    ["Eli *will walk* to the shul.", "Future", "Will walk: it will happen later."],
+    ["The boys *jumped* in the leaves.", "Past", "Jumped ends in -ed: it already happened."],
+    ["The boys *jump* in the leaves.", "Present", "Jump: it happens now or every day."],
+    ["The boys *will jump* in the leaves.", "Future", "Will jump: it will happen later."],
+    ["Pita *pulled* the cart.", "Past", "Pulled ends in -ed: it already happened."],
+    ["Pita *pulls* the cart.", "Present", "Pulls: it happens now or every day."],
+    ["Pita *will pull* the cart.", "Future", "Will pull: it will happen later."],
+    ["Zeidy *looked* at the map.", "Past", "Looked ends in -ed: it already happened."],
+    ["Zeidy *looks* at the map.", "Present", "Looks: it happens now or every day."],
+    ["Zeidy *will look* at the map.", "Future", "Will look: it will happen later."],
+    ["The dog *barked* at the gate.", "Past", "Barked ends in -ed: it already happened."],
+    ["The dog *barks* at the gate.", "Present", "Barks: it happens now or every day."],
+    ["Tomorrow the dog *will bark* at the gate.", "Future", "Tomorrow, will bark: it will happen later."],
+    ["Shmuli *packed* his bag.", "Past", "Packed ends in -ed: it already happened."],
+    ["Shmuli *packs* his bag.", "Present", "Packs: it happens now or every day."],
+    ["Next week Shmuli *will pack* his bag.", "Future", "Next week, will pack: it will happen later."],
+    ["Avi *helped* Abba.", "Past", "Helped ends in -ed: it already happened."],
+    ["Soon Avi *will help* Abba.", "Future", "Soon, will help: it will happen later."]
+  ],
+  WL3: [   /* GRAM.L03.28 agreement with future-tense verbs (grammar/g3-37): every car has a later cue and will; the right verb is the plain verb; the other lever is the -s or -ed form of the same verb. No pronouns, no shall, no won't, no irregular pasts. */
+    ["Tomorrow Dov will _ his bag.", "pack", "After will, the plain verb: will pack.", "packs"],
+    ["Tomorrow the boys will _ the tent.", "fix", "After will, the plain verb: will fix.", "fixed"],
+    ["Next week Zeidy will _ the barn.", "paint", "After will, the plain verb: will paint.", "paints"],
+    ["Soon the boys will _ the fire.", "light", "After will, the plain verb: will light.", "lights"],
+    ["Tomorrow Eli will _ the map.", "check", "After will, the plain verb: will check.", "checked"],
+    ["Next week Pita will _ the cart.", "pull", "After will, the plain verb: will pull.", "pulls"],
+    ["Soon Shmuli will _ the gate.", "open", "After will, the plain verb: will open.", "opened"],
+    ["Tomorrow Abba and Dov will _ the fish.", "cook", "After will, the plain verb: will cook.", "cooks"],
+    ["Tomorrow Avi will _ a song.", "sing", "After will, the plain verb: will sing.", "sings"],
+    ["Next week the boys will _ the hill.", "climb", "After will, the plain verb: will climb.", "climbed"],
+    ["Soon the dog will _ at the door.", "bark", "After will, the plain verb: will bark.", "barks"],
+    ["Tomorrow Chaim will _ the dishes.", "wash", "After will, the plain verb: will wash.", "washed"],
+    ["Next week Zeidy will _ the boys a story.", "tell", "After will, the plain verb: will tell.", "tells"],
+    ["Tomorrow the boys will _ in the lake.", "swim", "After will, the plain verb: will swim.", "swims"],
+    ["Soon Eli will _ the bell.", "ring", "After will, the plain verb: will ring.", "rings"],
+    ["Tomorrow Dov will _ the plants.", "water", "After will, the plain verb: will water.", "watered"],
+    ["Next week Avi and Eli will _ the fence.", "fix", "After will, the plain verb: will fix.", "fixes"],
+    ["Soon Pita will _ the hay.", "eat", "After will, the plain verb: will eat.", "eats"],
+    ["Tomorrow the boys will _ a snowman.", "build", "After will, the plain verb: will build.", "builds"],
+    ["Next week Shmuli will _ to Zeidy.", "walk", "After will, the plain verb: will walk.", "walked"]
+  ],
+  CB3: [   /* GRAM.L03.19 combining sentences (grammar/g3-25): same action, two doers: join the doers with and; same doer and action, two things: join the things with and; all different: a comma and and. Past tense only, so the verb never changes; no pronouns; no same-verb pairs with two different doers and things. */
+    ["Shmuli made a snowman. Eli made a snowman.", "Two doers", "Join the doers: Shmuli and Eli made a snowman."],
+    ["Abba shoveled the path. Dov shoveled the path.", "Two doers", "Join the doers: Abba and Dov shoveled the path."],
+    ["Eli pushed the sled. Shmuli pushed the sled.", "Two doers", "Join the doers: Eli and Shmuli pushed the sled."],
+    ["Zeidy watched the boys. Abba watched the boys.", "Two doers", "Join the doers: Zeidy and Abba watched the boys."],
+    ["Dov drank cocoa. Eli drank cocoa.", "Two doers", "Join the doers: Dov and Eli drank cocoa."],
+    ["Shmuli carried the shovel. Dov carried the shovel.", "Two doers", "Join the doers: Shmuli and Dov carried the shovel."],
+    ["Eli built the fort. Avi built the fort.", "Two doers", "Join the doers: Eli and Avi built the fort."],
+    ["Eli wore a hat. Eli wore a scarf.", "Two things", "Join the things: Eli wore a hat and a scarf."],
+    ["Shmuli found a stick. Shmuli found a carrot.", "Two things", "Join the things: Shmuli found a stick and a carrot."],
+    ["Abba brought a shovel. Abba brought a sled.", "Two things", "Join the things: Abba brought a shovel and a sled."],
+    ["Dov drank cocoa. Dov drank tea.", "Two things", "Join the things: Dov drank cocoa and tea."],
+    ["The snowman got a hat. The snowman got a nose.", "Two things", "Join the things: The snowman got a hat and a nose."],
+    ["Ima baked rolls. Ima baked cookies.", "Two things", "Join the things: Ima baked rolls and cookies."],
+    ["Avi packed mittens. Avi packed boots.", "Two things", "Join the things: Avi packed mittens and boots."],
+    ["Eli made a fort. Dov drank tea.", "Two ideas", "All different: Eli made a fort, and Dov drank tea."],
+    ["The snow fell. Abba shoveled the path.", "Two ideas", "All different: The snow fell, and Abba shoveled the path."],
+    ["Shmuli slid. Zeidy laughed.", "Two ideas", "All different: Shmuli slid, and Zeidy laughed."],
+    ["The wind blew. Eli shut the window.", "Two ideas", "All different: The wind blew, and Eli shut the window."],
+    ["Dov lost a mitten. Avi found a hat.", "Two ideas", "All different: Dov lost a mitten, and Avi found a hat."],
+    ["The sun came out. The snowman melted.", "Two ideas", "All different: The sun came out, and the snowman melted."]
+  ],
   IR3: [   /* GRAM.L03.35 irregular past verbs (grammar/g3-49): only its ten verbs (went, saw, ate, came, sat, ran, gave, took, made, wrote); every car has a past cue (Yesterday, Last night); the wrong lever is the -ed form or the present, never gone, eaten, seen, taken, given, written. */
     ["Yesterday Eli _ to the park.", "went", "Go changes in the past: went.", "goed"],
     ["Last night the boys _ to Zeidy.", "went", "Last night is the past. Go changes: went.", "go"],
@@ -1797,6 +1907,7 @@ var SW_LEVELS = [
   {id: "AV2", ch: "q1", op: "hww", skill: "GRAM.L02.28", name: "How, When, Where"},
   {id: "PR2", ch: "q1", op: "pick", skill: "GRAM.L02.29", name: "In, On, Under"},
   {id: "JN2", ch: "q1", op: "jn", skill: "GRAM.L02.30", name: "Two Become One"},
+  {id: "CB3", ch: "q1", op: "cmb", skill: "GRAM.L03.19", name: "Snow Crew Junction"},
   {id: "Y3", ch: "q2", op: "pick", skill: "GRAM.L03.15", name: "Bunnies and Trays"},
   {id: "PL3", ch: "q2", op: "plur4", skill: "GRAM.L03.17", name: "Leaves and Shelves"},
   {id: "SN3", ch: "q2", op: "pick", skill: "GRAM.L03.18", name: "Sheep and Scissors"},
@@ -1823,6 +1934,10 @@ var SW_LEVELS = [
   {id: "J3", ch: "p4", op: "pos4", skill: "LANG.GRAM.L04.04", name: "What Job Does It Do? 3"},
   {id: "B1", ch: "p4", op: "abs", skill: "LANG.GRAM.L04.05", name: "Kindness and Courage", also: ["GRAM.L03.13", "GRAM.L05.11"]},
   {id: "ED3", ch: "p5", op: "ed4", skill: "GRAM.L03.26", name: "Yesterday's Train"},
+  {id: "PR3", ch: "p5", op: "pick", skill: "GRAM.L03.24", name: "Every Day"},
+  {id: "AG3", ch: "p5", op: "pick", skill: "GRAM.L03.25", name: "Match the Subject"},
+  {id: "TF3", ch: "p5", op: "time", skill: "GRAM.L03.27", name: "Then, Now, Later"},
+  {id: "WL3", ch: "p5", op: "pick", skill: "GRAM.L03.28", name: "Will and the Plain Verb"},
   {id: "IR3", ch: "p5", op: "pick", skill: "GRAM.L03.35", name: "Went, Saw, Ate"},
   {id: "T3", ch: "p5", op: "time", skill: "LANG.GRAM.L04.06", name: "Walked,  Walk,  Will Walk", also: ["GRAM.L04.12", "GRAM.L05.22"]},
   {id: "T4", ch: "p5", op: "time", skill: "LANG.GRAM.L04.07", name: "Sang,  Brought,  Thought 1"},
@@ -1850,7 +1965,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
 (function () {
   var NEW = SW_NEW;
   /* the tracks of each kind of line (1.0's GSW_TRACKS + the 2.0 Level 2 kinds) */
-  var TR = { ed4: ["Just -ed", "Only -d", "Double it", "y to i"], hww: ["How", "When", "Where"], jn: ["Two joined", "One sentence", "Needs and or but"], ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
+  var TR = { ed4: ["Just -ed", "Only -d", "Double it", "y to i"], hww: ["How", "When", "Where"], jn: ["Two joined", "One sentence", "Needs and or but"], cmb: ["Two doers", "Two things", "Two ideas"], ppt: ['Person', 'Place', 'Thing'], pos2: ['Noun', 'Verb'], num: ['One', 'Many'], pos3: ['Noun', 'Verb', 'Describing'], time: ['Past', 'Present', 'Future'],
     grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'], pos4: ['Noun', 'Verb', 'Describing', 'Adverb'],
     frag: ['Sentence', 'Fragment'], ask: ['Statement', 'Question'], cmd: ['Command', 'Exclamation'], part: ['Naming part', 'Telling part'],
     join: ['Naming parts', 'Telling parts'], ses: ['-s', '-es'], cap: ['Common noun', 'Proper noun'],
@@ -1858,7 +1973,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
   var PAIR = { agr: 1, form: 1, find: 1, pick: 1 };
   /* kid words on the levers (1.0 gate 2 review: "as the lesson says"; the 2.0 lessons say noun and action word) */
   var NAME = { Noun: 'Noun', Verb: 'Action word', Describing: 'Describing word' };
-  var COL = { 'Just -ed': '#2f6fd0', 'Only -d': '#7a5ad0', 'Double it': '#d9891f', 'y to i': '#2f9e57', When: '#7a5ad0', Where: '#2f9e57', 'Two joined': '#2f9e57', 'One sentence': '#2f6fd0', 'Needs and or but': '#b0413e', Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
+  var COL = { 'Just -ed': '#2f6fd0', 'Only -d': '#7a5ad0', 'Double it': '#d9891f', 'y to i': '#2f9e57', When: '#7a5ad0', Where: '#2f9e57', 'Two joined': '#2f9e57', 'One sentence': '#2f6fd0', 'Needs and or but': '#b0413e', 'Two doers': '#2f6fd0', 'Two things': '#d9891f', 'Two ideas': '#7a5ad0', Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
     One: '#2f6fd0', Many: '#7a5ad0', 'One thing': '#2f6fd0', Group: '#2f9e57', 'What kind': '#2f9e57', How: '#d9891f', Idea: '#7a5ad0', Right: '#2f9e57', Mistake: '#b0413e', Adverb: '#d9891f',
     Sentence: '#2f9e57', Fragment: '#b0413e', Statement: '#2f6fd0', Question: '#7a5ad0', Command: '#e0662f', Exclamation: '#d9a21f', 'Naming part': '#2f6fd0', 'Telling part': '#e0662f',
     'Naming parts': '#2f6fd0', 'Telling parts': '#e0662f', '-s': '#2f6fd0', '-es': '#7a5ad0', '-ies': '#2f9e57', '-ves': '#d9891f', Correct: '#2f9e57', 'Run-on': '#d0451b', 'Linking verb': '#2f6fd0', 'Helping verb': '#d9891f', 'Common noun': '#2f9e57', 'Proper noun': '#7a5ad0',
@@ -1902,7 +2017,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?', fix: 'The right past, or a mistake?', agr: 'Which word fits?', form: 'Which word fits?',
     find: 'Which word is the action?', pos4: 'What job does it do here?', frag: 'Is it a whole sentence?', ask: 'Does it tell or ask?', cmd: 'Command or exclamation?',
     part: 'Who or what? Or what they did?', join: 'Which parts do you join with and?', ses: 'More than one: add -s or -es?', cap: 'Common noun or proper noun?', pick: 'Which word fits?',
-    kind4: 'What kind of sentence is it?', ed4: "How do you add -ed?", hww: "How, when or where?", jn: "Which kind of car is it?", cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?', run: 'Correct, or a run-on?', lnk: 'Does the yellow verb link or help?' };
+    kind4: 'What kind of sentence is it?', ed4: "How do you add -ed?", hww: "How, when or where?", jn: "Which kind of car is it?", cmb: "How do the two sentences join?", cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?', run: 'Correct, or a run-on?', lnk: 'Does the yellow verb link or help?' };
   /* How to do it: 1.0's steps for its kinds; the 2.0 kinds in the lessons' words */
   var STEPS = {
     ppt: ['Read the sentence. Find the lit word.', 'Is it someone? Person. Somewhere you can go? Place.', 'Anything else you can see or hold? Thing.'],
@@ -1935,10 +2050,15 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     plur4: ['Look at the end of the lit word.', 'Ends in s, x, z, ch or sh? Add -es. A consonant and y? -ies. f or fe? Often -ves.', 'A vowel and y, and most other nouns: add -s.'],
     ed4: ["Look at the end of the lit verb.", "Ends in e? Add only -d. A consonant and y? Change y to i, add -ed.", "One short vowel and one last letter? Double it. Two consonants or two vowels? Just -ed."],
     hww: ["Read the sentence. Find the lit word.", "Does it tell how it was done, like slowly? How.", "Does it tell when, like soon? When. Where, like outside? Where."],
+    cmb: ["Read both sentences.", "Same action, two doers? Two doers: Shmuli and Eli made it.", "Same doer, two things? Two things. All different? Two ideas: a comma and and."],
     jn: ["Read the whole car.", "Two whole sentences with a comma and and or but? Two joined. Two sentences with only a comma? Needs and or but.", "Two names or two actions, but one sentence? One sentence."],
     cxc: ['Read both parts.', 'Can each part stand alone? Compound.', 'Does one part start with a word like when, because, if or after, and not stand alone? Complex.']
   };
   var STEPS_LV = {
+    PR3: ['Find who does it. One, or more than one?', 'One adds -s: Pita rolls. More than one adds nothing: the boys roll.', 'Ends in s, x, ch or sh? Add -es: washes, fixes.'],
+    AG3: ['Find the subject first.', 'One subject: the verb gets an s. Two joined with and: no s.', 'The bus stops: the s on bus does not count.'],
+    TF3: ['Look at the lit words.', 'Ends in -ed? Past. Will comes first? Future.', 'No -ed and no will? Present: now or every day.'],
+    WL3: ['Find will.', 'After will, use the plain verb: will pack.', 'No -s and no -ed after will.'],
     IR3: ['Find the time word: Yesterday or Last night. It is the past.', 'Some verbs change in the past: go, went; see, saw; eat, ate.', 'They never add -ed: not goed, not eated.'],
     SN3: ['Read the whole car. Find the noun.', 'Pants, pajamas, glasses, scissors: always more than one. These, are, were.', 'Sheep and moose: one or more? Read the words around it.'],
     PS3: ['Read the whole car.', "Does one owner have something? Add 's: Zeidy's barn.", 'More than one, and they own nothing? No mark: two cards.'],
@@ -1970,7 +2090,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     SS4: ['Find the verb first.', 'Ask: who or what did it? That is the complete subject.', 'Its main word is the simple subject, not a describing word.'],
     O12: ['Read the sentence. Does something belong to someone?', 'Yes? Add the owner\'s mark: Eli\'s hat.', 'Just more than one? No mark: two cakes.']
   };
-  var ASK_LV = { IR3: "Which verb fits?", SN3: "Which word fits?", PS3: "Which word fits?", PP3: "Which owner word fits?", VB3: "Which word is the verb?", AN2: "A or an?", CM2: "Which word fits?", PR2: "Which word fits the note?", CT2: "Which short word fits?", PN2: "Which word takes its place?", OW2: "Which owner word fits?", CP2: "Which short word fits?", HV4: 'Which word is the helping verb?', Y3: 'Which word is spelled right?', SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
+  var ASK_LV = { PR3: "Which verb fits?", AG3: "Which verb fits?", WL3: "Which verb fits?", IR3: "Which verb fits?", SN3: "Which word fits?", PS3: "Which word fits?", PP3: "Which owner word fits?", VB3: "Which word is the verb?", AN2: "A or an?", CM2: "Which word fits?", PR2: "Which word fits the note?", CT2: "Which short word fits?", PN2: "Which word takes its place?", OW2: "Which owner word fits?", CP2: "Which short word fits?", HV4: 'Which word is the helping verb?', Y3: 'Which word is spelled right?', SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
 
   var L = SW_LEVELS, C = SW_CHAPTERS, BY = {};
   L.forEach(function (l, n) { l.n = n; l.items = (OLD[l.id] || NEW[l.id]); l.count = l.items.length; l.kind = l.id.charAt(0) === 'J' && l.ch === 'p4' && l.op !== 'pos4' ? 'J' : l.op; BY[l.id] = l; });

@@ -75,3 +75,9 @@ Waits on the user: sharing 7 rooms with the organization (prove-b, theme, chars,
   then move onto the lesson engine (v2/app/stage/README.md).
 - Next lessons: builder on T-0045..48, T-0052, T-0021 (truly original plot); then second-review must-fixes for T-0003, 06, 07, 10, 11,
   12, 29, 51; then first-review must-fixes for T-0004, 05, 13, 14, 15, 17, 18, 19, 20, 22, 31-36, 39.
+
+## State 18 Dec 2026 (J3, session_01WBvMWymsziSWuQW6gMYBVh, branch claude/happy-keller-38a0vn; master folder is the repo's review-room/ now, served with `ln -s ../art/pics review-room/pics` + `python3 -m http.server 8768`, RR=<repo>/review-room for shoot.js)
+- check-all 12-18: 47 of 52 pass; FAILs: T-0040..43 (twins, app words, longest choice, proof check) and T-0002 (Grade 1, outside 2-8).
+- Done: player has all 8 HoS reading notes (guide on every screen, "Stuck? Try this" help, labels -> guide lines).
+- In progress: builder fix of T-0040..43 checker FAILs; then a fresh reviewer (REVIEW-TASK.md) writes gates + proofCheck; then play-record.js; then check-all --fix-labels.
+- Rooms are artifacts owned by account 02: republishing from another account may be refused; the repo copy is the source.
