@@ -48,7 +48,6 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   sign-up agreement; please play the pre-live link (`docs/kriah/PRELIVE-TEST.md`).
 
 ## Seats
-
 ### CLEANUP: DONE 02:55 UTC (pre-live rebuilds on each push; this file; LANES notes at most 300 characters)
 ### PLACE (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18) DONE
 - system.js: a miss is re-asked later with another item (`againItem`); hole = 2 misses; 2 holes end it; nothing right in 3 cards ends
