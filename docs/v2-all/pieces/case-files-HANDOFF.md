@@ -118,6 +118,6 @@
 
 ### 2026-12-18 15:45 UTC: J5 (session_01WBvMWymsziSWuQW6gMYBVh, lock `claude/claim-next-J5`, branch `claude/happy-keller-38a0vn`)
 - J5 = fresh review, fix every note, repeat until every score is 4+, G6 random tapping. 3G2 (session_01T4M7XmBPAWixA958vhZtTx) is still on GDIR's lowest ingredients: J5 fixes only review notes, and says in this file which files it touches before it touches them, so we do not clash.
-- New test `v2/tests/case-monkey.js` (G6: 5-minute random tapping at 1366x768 and 390x844, CPU 4x; `MONKEY_MS=300000 node v2/tests/case-monkey.js`). Running now.
+- New test `v2/tests/case-monkey.js` (G6: 5-minute random tapping at 1366x768 and 390x844, CPU 4x; `MONKEY_MS=300000 node v2/tests/case-monkey.js`). **G6 PASSED 15:55 UTC:** 1366: 203 taps, 30 keys, 12 notes moved on, longest still 22 s, 0 page errors; 390: 339 taps, 65 keys, 14 notes moved on, longest still 33 s, 0 page errors; never left the game.
 - Fresh review REV1 running (writes `docs/v2-all/reviews/case-files-j5-rev1.md`).
 - NEXT (exact): fix REV1's MUST FIX notes, then SHOULD FIX weakest first; then REV2 by another fresh reviewer.
