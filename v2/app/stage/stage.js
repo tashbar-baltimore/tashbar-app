@@ -15,6 +15,10 @@
       o = o || {}; if (o.grower) { S.slots = o.grower.slots || 40; S.label = o.grower.label || S.label; }
       S.key = o.key || location.pathname; S.filled = S.cents = S.streak = S.bestStreak = S.firstTry = S.items = S.bonuses = S.held = 0; S.misses = [];
       document.body.classList.add('st');
+      if (window.TLS && o.lesson !== false && !/\/games\//.test(location.pathname)) {   /* the school server (stage/server.js): only pages that load it; a boy signed in */
+        TLS.onAdjust = function (d) { S.cents = Math.max(0, S.cents + d); S.redraw(); };
+        TLS.lesson(location.pathname.replace(/^\/+|\.html$/g, ''), function () { S.rates.preview = false; S.redraw(); });
+      }
       document.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('button,[data-tap]'); if (b) S.last = b; }, true);
       if (window.speechSynthesis) { try { speechSynthesis.getVoices(); } catch (e) {} }
     },
@@ -54,7 +58,7 @@
       var b = document.querySelector('.st-say'); if (b) b.onclick = function () { S.speak(b.dataset.say || ''); };
     },
     say: function (html) { return '<div class="st-cmd"><h1>' + html + '</h1><button class="st-say" data-say="' + String(html).replace(/<sup>(\d+)<\/sup>/g, ' to the power of $1').replace(/<[^>]+>/g, '').replace(/"/g, '&quot;') + '" aria-label="Hear it again">🔊</button></div>'; },
-    item: function () { S.paid = false; S.miss = false; S.fresh = false; S.items++; },
+    item: function () { S.paid = false; S.miss = false; S.fresh = false; S.items++; S.t0 = Date.now(); },
     quiet: function (on) { S.silent = !!on; },
     burst: function (el) {
       if (!el || !el.getBoundingClientRect) return; var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
@@ -76,6 +80,7 @@
       S.burst(el); S.glow(); S.tone([[660, .12], [880, .12], [1320, .22]]);
       if (S.paid || S.miss) return;
       S.paid = true; S.firstTry++; S.streak++; if (S.streak > S.bestStreak) S.bestStreak = S.streak; S.cents += S.rates.right;
+      if (window.TLS) TLS.answer({ n: S.items, ok: true, first: true, phase: 'practice', ms: Date.now() - (S.t0 || Date.now()) }, S.rates.right + (S.streak % 10 === 0 ? S.rates.streak : 0));   /* the server pays the same rule (src/V2Lessons.js) */
       if (S.filled < S.slots) { S.filled++; S.fresh = true; }
       S.coin(el); setTimeout(function () { S.tone([[1568, .08, .12, 'sine'], [2093, .14, .12, 'sine']]); }, 250);
       if (S.streak % 10 === 0) { var bonus = S.rates.streak; S.cents += bonus; S.bonuses++; S.held = (S.held || 0) + bonus; var n = S.streak;
@@ -85,7 +90,7 @@
       setTimeout(S.redraw, 420);
     },
     wrong: function (el) {
-      el = el || S.last; if (S.silent) return; S.miss = true; S.misses.push(((window.__pv && window.__pv.id) || '') + '#' + S.items + ':' + JSON.stringify(window.__ai || {}).slice(0, 160));
+      el = el || S.last; if (S.silent) return; if (window.TLS && !S.miss && !S.paid) TLS.answer({ n: S.items, ok: false, first: true, phase: 'practice', ms: Date.now() - (S.t0 || Date.now()) }, 0); S.miss = true; S.misses.push(((window.__pv && window.__pv.id) || '') + '#' + S.items + ':' + JSON.stringify(window.__ai || {}).slice(0, 160));
       if (el && el.classList) { el.classList.remove('st-shake'); void el.offsetWidth; el.classList.add('st-shake'); }
       S.tone([[180, .18, .2, 'sawtooth'], [140, .22, .15, 'sawtooth']]);
       if (S.streak) { S.streak = 0; setTimeout(S.redraw, 100); }
