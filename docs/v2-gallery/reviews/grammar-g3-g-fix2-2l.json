@@ -1,0 +1,54 @@
+{
+ "batch": "GRAM-G3-G-FIX2",
+ "reviewer": "REV 2L (session_01AAtYynZaEqMQ8RYGLZUZz5), built none of grammar",
+ "date": "2026-12-18",
+ "kind": "re-review (small)",
+ "how": "Read commit 6ea80487d. Tried the changed builds as pv.js wbuild judges them (the line must equal n or an alt; leftover tiles allowed): each decoy in each slot, words swapped, a reorder with a decoy. G2ONLY g3-30, g3-34: 4 OK, 0 FAIL at 1366 and 390 with misses.",
+ "lessons": {
+  "grammar/g3-34": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "'Abba hugged me.' (decoy 'huged') has one right line: 'Me hugged Abba.' is not English. Every other build was passed in GRAM-G3-G-FIX."
+   ]
+  },
+  "grammar/g3-30": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Decoy 'were' on 'Shmuli hung the chain.' and 'Eli cut the paper.': 'The chain were hung' / 'The paper were cut' are not right English, so no second line."
+   ]
+  }
+ },
+ "result": "Both Pass, no wrong answer. GRAM-G3-G is closed."
+}
