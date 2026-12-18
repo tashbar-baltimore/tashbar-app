@@ -92,8 +92,8 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
 
 ### SPINE (course.js, system.js, course parts of app.js and quest.js)
 - Done: the one record, placement, daily order, gates, repair, one ladder, the Chumash Hall (67 lessons, 10 lands).
-- Next: help PLACE. Open: ONE-LADDER rows for (a) library shelf by brain.js steps, (b) live chumash steps cword/pasuk, (c) tracing,
-  (d) "Read a page" (check they exist; add if not). A dotted letter with a said Sheva (דִּבְּרוּ) needs the sheva2 line widened first.
+- Next: a dotted letter with a said Sheva (דִּבְּרוּ) needs the sheva2 line widened first. (Checked 2026-12-18 by PLACE's session:
+  ONE-LADDER rows for the library shelf by steps, chumash cword/pasuk, tracing and "Read a page" all exist; PLACE done.)
 - FOR SPINE (WEEK W2, done by WEEK, please read): system.js state() SOLID = run since last slip; push() skips a day's 4th right read;
   warmup() keeps 2 places for solid skills unread 7 days (TUNE.solidBack, solidMax). Spine, sim sweep, play-system pass.
 

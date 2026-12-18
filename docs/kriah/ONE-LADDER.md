@@ -5,7 +5,7 @@ Every old door into reading, and where it lives in the one system. A row gets it
 
 | Old door or feature | Built by | New home | State |
 |---|---|---|---|
-| The checkup (K.checkup sections, "Start the checkup") | first build | Placement that walks the course (`placePage()` in app.js, `system.js` place*). Same button, "Start the checkup". | Moved 2026-12-17 |
+| The checkup (K.checkup sections, "Start the checkup") | first build | Placement that walks the course (`placePage()` in app.js, `system.js` place*). Same button, "Start the checkup". A slip is asked again with another card; a skill is "not yet" after 2 misses; one lone hole is repaired first (PLACE 2026-12-18). | Moved 2026-12-17 |
 | "Start him at <land>" after the checkup (`skipTarget`, `LAND_NEEDS`) | FRONT | The end of placement: "Start him at <lesson>", the grown-up confirms. | Moved 2026-12-17 (old code unreachable; delete with the step below) |
 | Ranks by steps (`RANKS[i].steps`, `K.stepDone`) | first build | Ranks = lands of the course passed (`courseRank`, `RANK_LAND`); a rank once earned stays. | Moved 2026-12-17 |
 | "Today's practice" (gold on the grown-up page) | first build, PRACTICE | Gold is now "Today's lesson" (the course: warm-up, then the lesson). The old practice is "Extra practice (does not move him on)" until its parts below are inside the lesson. | Folded 2026-12-17: the Extra practice button is gone; an old link to it opens Today's lesson. |
