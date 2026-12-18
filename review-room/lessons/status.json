@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-18T13:35:13.765Z",
+ "checked": "2026-12-18T14:00:30.900Z",
  "checker": "build-kit/check-lesson.js",
- "ready": 47,
- "drafts": 5,
+ "ready": 34,
+ "drafts": 18,
  "lessons": [
   {
    "job": "T-0001",
@@ -40,44 +40,52 @@
    "title": "The Case of the Tower Clock: prove it from the book",
    "room": "prove-a",
    "version": 5,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0004",
    "title": "Shabbos at the Lighthouse: prove it with the story's words",
    "room": "prove-b",
    "version": 6,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0005",
    "title": "Enough evidence? Prove it from the text",
    "room": "prove-b",
    "version": 5,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0006",
    "title": "Prove it: Lost on the Ridge Trail",
    "room": "prove-a",
    "version": 5,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0007",
@@ -95,22 +103,26 @@
    "title": "The Fact-Checker: evidence that does not belong",
    "room": "prove-b",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0009",
    "title": "Retell It: the whole story and its lesson",
    "room": "theme",
    "version": 5,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0010",
@@ -172,11 +184,13 @@
    "title": "What It Means to Me: prove what Benny's trip teaches",
    "room": "theme",
    "version": 6,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0016",
@@ -205,11 +219,13 @@
    "title": "Trait Detective: describe a character from what he does, says and thinks",
    "room": "chars",
    "version": 6,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0019",
@@ -271,22 +287,26 @@
    "title": "Whose View? Mine, the narrator's, or theirs",
    "room": "pov",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0025",
    "title": "Who's Telling? One rescue, two tellers",
    "room": "pov",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0026",
@@ -414,11 +434,13 @@
    "title": "Two Rain Stories: a story and a poem, side by side",
    "room": "compare",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0038",
@@ -436,69 +458,54 @@
    "title": "Two Accounts, One Flight: firsthand and secondhand",
    "room": "compare",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0040",
-   "title": "",
+   "title": "One Event, Many Accounts: three accounts of the Great Fire",
    "room": "",
-   "version": 1,
-   "fails": 4,
-   "failRules": [
-    "audit-twins",
-    "audit-app-words",
-    "audit-longest",
-    "proof-check"
-   ],
+   "version": 3,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0041",
-   "title": "",
+   "title": "Claim Spotter: Keep The Beacon on Paper",
    "room": "",
-   "version": 1,
-   "fails": 2,
-   "failRules": [
-    "audit-twins",
-    "proof-check"
-   ],
+   "version": 3,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0042",
-   "title": "",
+   "title": "Side by Side: two authors, one blue crab",
    "room": "",
-   "version": 1,
-   "fails": 3,
-   "failRules": [
-    "audit-twins",
-    "audit-longest",
-    "proof-check"
-   ],
+   "version": 3,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0043",
-   "title": "",
+   "title": "Check a Claim: Test First",
    "room": "",
-   "version": 1,
-   "fails": 4,
-   "failRules": [
-    "audit-twins",
-    "audit-app-words",
-    "audit-longest",
-    "proof-check"
-   ],
+   "version": 3,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -519,11 +526,13 @@
    "title": "Literal or Not: words that mean what they say, and words that paint a picture",
    "room": "words",
    "version": 5,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "odd-shape"
+   ],
    "reviewed": "yes",
    "played": "yes",
-   "shown": "PREVIEW READY"
+   "shown": "DRAFT, not reviewed"
   },
   {
    "job": "T-0046",
