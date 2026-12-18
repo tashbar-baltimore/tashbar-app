@@ -23,7 +23,7 @@ export const T = {
   name: 'Read the sign. Run to its name or sound.', build: 'Build it piece by piece. One door at a time.', rule: 'Read the sign. Run to the group it belongs in.',
   mean: 'Read the sign. Run to what it means.', order: 'Run through the pieces in siddur order.',
   blocked: 'Bonk! Not this door.', pickOne: 'Pick a door! Run left or right.', findRight: 'Find the right door to get through!', findGlow: 'Run to the glowing door: {d}', findGlow0: 'Run to the glowing door!', gotThrough: 'That’s it! Now you know it.',
-  storm1: 'A sandstorm is behind you! Right doors push it back!', stormHit: 'The storm caught you! Shake it off!', stormBlew: 'The storm blew away {n} light!',
+  storm1: 'A sandstorm is behind you! Right doors push it back!', closing: 'The storm is closing in! Run for the camp!', stormHit: 'The storm caught you! Shake it off!', stormBlew: 'The storm blew away {n} light!',
   escape: 'The storm is surging! Read fast and RUN!', collapse: 'The bridge is falling! Read fast and RUN!', saved: 'You crossed! The bridge held!', escaped: 'You outran the storm! +3 light', escapeTry: 'Phew! Keep running!',
   chase: 'A boulder! Read fast and reach the cave!', chaseDone: 'Into the cave! The boulder crashed past!',
   slide: 'Dune slide! Read the flag. Pick the right slope!', slideDone: 'What a slide! You reached the bottom!', sandSlow: 'Soft sand! Climb back up.',
@@ -223,7 +223,7 @@ async function runScene(o) {
   const focus = S.focus && !o.place, stormOn = !focus && !o.place && !o.fix;
   RC = { o, src: o.place || o.run, lid, wid, n: 0, total: o.run ? o.run.plan.queue.length : 14, pts: 0, combo: 0, best: 0, phase: '', learned: [], missed: [], seals: 0, okN: 0, esc: null, escDone: false, chestDue: false, ended: false,
     place: !!o.place, fix: !!o.fix, daily: !!o.daily, focus, stormOn, boss: !!(lv && lv.boss), seenKind: {}, cur: null, lastLane: -1, quick: 0 };
-  begin({ focus, reduce: S.reduce, hooks: HOOKS, base: o.fix ? 9 : 13.5 }); R.paused = true; R.storm = stormOn ? 0.12 : 0;
+  begin({ focus, reduce: S.reduce, hooks: HOOKS, base: o.fix ? 9 : 13.5 }); R.paused = true; R.storm = stormOn ? 0.12 : 0; RC.passed = !!(lid && LE.done(S.p, lid)); R.stormLook = R.storm;
   AU.play(wid, focus); AU.gold = false; AU.sfx('game-jingle-start', 0.5);
   const go = () => { R.paused = false; screen(hudHtml(), 'run'); hud(); const m = mission(); if (m) { banner(m); say(m); } nextGate(52); };
   RC.met = o.run && !o.fix ? o.run.plan.meet.slice() : []; RC.wrongAll = [];   /* 2.0: "Today you freed" = only what he read right, with no miss this run */
@@ -492,7 +492,14 @@ function runTick(dt) {
   if (!RC || RC.ended || R.paused || R.mode !== 'run') { if (R.mode !== 'run') AU.windOff(); return; }
   if (R.night > 0.5 && Math.random() < dt * 0.8) AU.cricket();
   if (RC.stormOn && RC.n > 0 && RC.phase !== T.gold && RC.phase !== T.boss && !R.ended && !RC.arriving && !(RC.esc && RC.esc.kind !== 'storm')) { R.storm = Math.min(1, R.storm + dt * (RC.esc ? 0.05 : 0.035)); if (R.storm >= 1) stormHit(); const sk = Math.round(R.storm * 5); if (sk !== RC.sk) { RC.sk = sk; hud(); } }
-  AU.wind(RC.stormOn ? R.storm : 0.1);
+  /* RULES 16 suspense (GDIR 2026-12-17, change 2): the storm closes in over the last gates of every run. Its look and its wind rise to a
+     floor right doors cannot clear, so even a boy who never misses sees it build to the camp; on a level he has passed before it also
+     presses for real (the meter cannot fall below its floor). Never on a level he is still learning: there it is only the look. */
+  const fin = RC.stormOn && !RC.daily && RC.total >= 8 && RC.phase !== T.gold && RC.phase !== T.boss && !RC.arriving && !RC.esc ? Math.max(0, Math.min(1, (RC.n - RC.total * 0.7) / (RC.total * 0.3))) : 0;
+  if (fin > 0 && !RC.closeSaid) { RC.closeSaid = 1; pop(T.closing); say(T.closing); AU.rumble(); }
+  if (fin > 0 && RC.passed) R.storm = Math.max(R.storm, 0.2 + 0.3 * fin);
+  R.stormLook = fin > 0 ? Math.max(R.storm, 0.35 + 0.45 * fin) : R.storm;
+  AU.wind(RC.stormOn ? R.stormLook : 0.1);
   if (COLLAPSE.on) { const want = P.z + (P.fall > 0 ? 6 : 2.6); COLLAPSE.z = want > COLLAPSE.z ? want : Math.max(want, COLLAPSE.z - dt * 18); if (Math.random() < dt * 2.5) { AU.creak(); if (Math.random() < 0.4) AU.thud(); } if (!S.reduce && Math.random() < dt * 3) shake(0.12); }
   const w = curWall(); if (w && w.G && !w.quick && !RC.focus) { const dist = P.z - (w.z + WT / 2), r = w.doors.find((d) => d.right); if (dist > 28 && dist < 34 && r && P.lane === r.lane && w.part === 0 && !w.spec.shuffle) w.quick = 1; }
   if (RC.combo && RC.combo % 5 === 0 && RC.slowAt !== RC.combo && !S.reduce && !RC.focus) { RC.slowAt = RC.combo; R.slowT = 0.9; }
