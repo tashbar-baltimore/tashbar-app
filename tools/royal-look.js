@@ -12,8 +12,8 @@ const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ?
 const ROOT = path.join(__dirname, '..', 'v2', 'dist');
 const OUT = path.resolve(arg('out', path.join(require('os').tmpdir(), 'royal-look')));
 const SCALE = Number(arg('scale', 1));
-/* the preview school's codes (v2/app/index.html signIn); k, g1 and work are added by Lanes 3 and 4 and are skipped until they exist */
-const WHO = { boy: '3333', class: '1111', crew: '2222', staff: '7777', parent: '5555', k: '4401', g1: '4411', work: '4444' };
+/* the preview school's codes (v2/app/demo.js): work = a boy with work today (Lane 3), k and g1 = the K-1 castle (Lane 4) */
+const WHO = { boy: '8888', class: '1111', crew: '2222', staff: '7777', parent: '5555', work: '6666', k: '3333', g1: '4444' };
 (process.env.ROYAL_WHO || '').split(',').filter(Boolean).forEach(p => { const [n, c] = p.split(':'); WHO[n] = c; });
 const who = arg('who', 'boy,class,crew,staff,parent').split(',');
 const SIZES = { cb: { viewport: { width: 1366, height: 768 } }, phone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } };

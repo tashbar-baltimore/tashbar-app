@@ -106,7 +106,7 @@ const ICON_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="t
 function paint(b) { const on = isOn(); b.innerHTML = on ? ICON_ON : ICON_OFF; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Sound is on' : 'Sound is off'); b.title = on ? 'Sound on' : 'Sound off'; }
 function button(el) {
   if (!el) return null; let b = el.querySelector('button[data-sound]'); if (b) { paint(b); return b; }
-  b = document.createElement('button'); b.type = 'button'; b.className = 'quiet'; b.dataset.sound = ''; b.style.lineHeight = '0';
+  b = document.createElement('button'); b.type = 'button'; b.className = 'quiet'; b.dataset.sound = ''; b.style.lineHeight = '0'; b.style.marginLeft = 'auto';   /* beside Sign out, even where the bar spreads its items (look log N2) */
   b.addEventListener('click', () => setOn(!isOn())); paint(b); buttons.add(b);
   const so = el.querySelector('#out'); if (so) el.insertBefore(b, so); else el.appendChild(b); return b;
 }

@@ -34,7 +34,7 @@
 | Every core piece done, the garden glows | A warm chord with bells | `royal-garden-glow` | new, code |
 | K-1 castle: a door | Lighter and brighter: a small wooden door and a bright bell | `royal-k1-door` | new, code |
 | K-1 castle: a stepping stone | A bright marimba note, one step higher along the path | `royal-k1-stone` (pitched) | new, code |
-| K-1 castle: a gold star on a done stone | A sparkle of high bells | `game-sfx-sparkle` | library (reuse) |
+| K-1 castle: every stone done, the garden glows | A sparkle of high bells | `game-sfx-sparkle` | library (reuse) |
 | K-1 castle garden | Brighter birds and a soft music box (loop) | `royal-amb-k1` | new, code |
 | A kit button (Sign out, Back) | Nothing: buttons are quiet | | |
 
@@ -51,7 +51,7 @@ Taken from the library and not used: `game-music-kingdom` (a 50 s, 600 KB Kingdo
 - `RoyalSound.on()`: is sound on now.
 Every call is safe before the first tap and when sound is off (it does nothing).
 
-## The hooks (one line each, in the other lanes' files, after each lane has merged)
+## The hooks (one line each, in the other lanes' files; all in, 2026-12-18)
 | Where | Line | Owner |
 |---|---|---|
 | `royal/signin.js` coin press | `RoyalSound.coin(n)` (replaces `snd('clink')`) | Lane 1 |
@@ -60,10 +60,10 @@ Every call is safe before the first tap and when sound is off (it does nothing).
 | `royal/road.js` the zoom through the gate | `RoyalSound.play('royal-gate-swell')` | Lane 1 |
 | `royal/road.js` the walk, each foot down | `RoyalSound.step(onPath ? 'gravel' : 'marble')` | Lane 1 |
 | `royal/road.js` arriving at the doors | `RoyalSound.ambience('garden')` | Lane 1 |
-| `royal/gate.js` pointing at door i | `RoyalSound.doorPoint(i)` | Lane 2 |
+| `royal/road.js` `focus()`, pointing at door i | `RoyalSound.doorPoint(i)` | Lane 1 |
 | `royal/gate.js` the invitation glow | `RoyalSound.play('royal-doors-invite')` | Lane 2 |
 | `index.html` opening a hall / back out | `RoyalSound.play('royal-door-open'); RoyalSound.ambience('hall')` / `...('royal-door-close'); ...('garden')` | Lane 1/3 |
-| `royal/today.js` the Morning Door lights | `RoyalSound.play('royal-morning-light')` | Lane 3 |
-| `royal/today.js` a done mark / all core done | `RoyalSound.play('royal-done-mark')` / `RoyalSound.play('royal-garden-glow')` | Lane 3 |
+| `index.html` `showDoor()`, the Morning Door starts to glow | `RoyalSound.play('royal-morning-light')` | Lane 3 |
+| `index.html` the garden's `done()` | `royal-done-mark`, or `royal-garden-glow` when every core piece is done | Lane 3 |
 | `royal/k1.js` door, stone, star, garden | `royal-k1-door`, `RoyalSound.k1Stone(i)`, `game-sfx-sparkle`, `ambience('k1')` | Lane 4 |
 | `index.html` sign-in done | `RoyalSound.who(kind)`; `RoyalSound.button(meEl)` | Lane 1 |

@@ -5,7 +5,8 @@
    Art from the shared library (art/, Royal Road picture order 14), named here so v2/build.js copies it:
    /pics/world-k1-castle-1.webp /pics/world-k1-castle-2.webp /pics/world-k1-path-1.webp /pics/world-k1-path-2.webp
    /pics/world-k1-stone-1.webp /pics/world-k1-stone-2.webp /pics/world-k1-stone-3.webp /pics/kk-garden-open.webp
-   /pics/world-r-ari-stand.webp /pics/ycb-ic-lock.webp /pics/ycw-ic-trail.webp /pics/ycw-ic-bank.webp
+   /pics/world-r-ari-stand.webp /pics/world-r-ari-walk-1.webp /pics/world-r-ari-walk-2.webp /pics/ycb-ic-lock.webp /pics/ycw-ic-trail.webp /pics/ycw-ic-bank.webp
+   /pics/ycw-ic-lessons.webp /pics/ycw-ic-trophy.webp /pics/ycw-ic-games.webp
    Plain DOM and CSS (no 3D), so it runs on every Chromebook and phone; kit buttons only (.gold, .quiet from index.html). */
 
 
@@ -18,6 +19,21 @@ export function isK1(boy) { return !!boy && boy.kind === 'kid' && boy.grade != n
    packs: {name: [{id, name, pic, url}, ...]} in skill order; done: ids he finished. Returns the stones in path order, each with a state:
    'done' (gold star), 'next' (glows; the only one that opens), 'later' (assigned, after the next one), 'locked' (not assigned yet: at most
    `peek` of them, the pieces right after his last assigned one in the same pack, so he sees the path go on). */
+/* Lane 3's day (royal/today.js loadDay: {core, addons}) -> the K-1 path's {assigned, done}. One place says what is assigned.
+   An item names a K piece as "K Numbers/<id>", "nk:<id>" or "kk:<id>", or by its bare id when only one pack has it; anything else is not a K-1 piece. */
+export function k1FromDay(day, packs) {
+  const tag = {nk:'K Numbers', kk:'K Kriyah'}, assigned = [], done = [];
+  [...((day && day.core) || []), ...((day && day.addons) || [])].forEach(it => {
+    const raw = String((it && it.id) || '').replace(/#\d+$/, ''); let pack = null, id = raw, m;
+    if ((m = raw.match(/^(nk|kk):(.+)$/))) { pack = tag[m[1]]; id = m[2]; }
+    else if ((m = raw.match(/^([^/]+)\/(.+)$/)) && packs[m[1]]) { pack = m[1]; id = m[2]; }
+    else { const has = Object.keys(packs).filter(k => packs[k].some(g => g.id === raw)); if (has.length === 1) pack = has[0]; }
+    if (!pack || !packs[pack] || !packs[pack].some(g => g.id === id)) return;
+    assigned.push({pack, id}); if (it.done) done.push(id);
+  });
+  return {assigned, done};
+}
+
 export function k1Stones(assigned, packs, done, peek = 3) {
   const fin = new Set(done || []), out = [], seen = new Set(), packOrder = [];
   (assigned || []).forEach(a => { if (a && packs[a.pack] && !packOrder.includes(a.pack)) packOrder.push(a.pack); });
@@ -28,6 +44,10 @@ export function k1Stones(assigned, packs, done, peek = 3) {
     if (last >= 0) list.slice(last + 1, last + 1 + peek).forEach(g => { if (!want.has(g.id)) out.push({...g, pack:p, state:'locked'}); });
   });
   const nx = out.find(s => s.state === 'later'); if (nx) nx.state = 'next';
+  if (!out.length) {   /* nothing assigned yet: the start of his path stands closed with little gold locks (never a "Coming to 2.0" sign) */
+    const first = Object.values(packs)[0] || [];
+    for (let i = 0; i < peek; i++) out.push(first[i] ? {...first[i], pack:Object.keys(packs)[0], state:'locked'} : {id:'soon-' + i, name:'Soon', state:'locked'});
+  }
   return out;
 }
 
@@ -39,6 +59,41 @@ export const FRONT = {pics:['world-k1-castle-1', 'world-k1-castle-2'], w:2200, h
   doors:{jar:[.153, .540, .293, .887], path:[.393, .466, .608, .835]},
   bands:{jar:[.137, .433, .309, .505], path:[.367, .352, .635, .446]},
   steps:[.5, .905]};   /* where the gold Start plaque stands: on the marble steps */
+/* ---------- his grade's packs, each in its own skill order (only K has 2.0 packs today; Grade 1 joins as its games come to 2.0) ----------
+   A stone's picture borrows a library icon by the stop's kind until each game has its own stone picture. */
+const KIND_PIC = k => ({book:'ycw-ic-lessons', trophy:'ycw-ic-trophy'}[k] || 'ycw-ic-games');
+export async function k1Packs(grade, base, pics) {
+  base = base || './'; pics = pics || '/pics/'; const out = {};
+  if (!(grade === 0 || grade === '0' || grade === 'K' || grade === 'k')) return out;
+  try {
+    if (!self.NK_UNITS) await new Promise(res => { const sc = document.createElement('script'); sc.src = base + 'k-numbers/units.js'; sc.onload = sc.onerror = res; document.head.appendChild(sc); });
+    if (self.NK_UNITS) out['K Numbers'] = self.NK_UNITS.flatMap(u => u.stops.map(([id, page, kind, name]) => ({id, name, url: base + 'k-numbers/' + page, pic: pics + KIND_PIC(kind) + '.webp', save:'nk'})));
+  } catch (e) {}
+  try {
+    const {UNITS} = await import('../k-kriyah/units.js');
+    out['K Kriyah'] = UNITS.flatMap(u => u.games.filter(g => !g.bonus).map(g => ({id:g.id, name:g.name, url: base + 'k-kriyah/play.html?g=' + encodeURIComponent(g.id), pic: pics + KIND_PIC(g.icon) + '.webp', save:'kk'})));
+  } catch (e) {}
+  return out;
+}
+/* the games he passed on this computer (2 stars or more), from the games' own saves; the server's list of done work is added to these */
+export function k1Passed(packs) {
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }, nk = (read('tl2.kNumbers').games) || {}, kk = (read('tl2:k-kriyah').games) || {};
+  return Object.values(packs).flat().filter(g => g.save === 'nk' ? nk[g.id] && nk[g.id].best >= 2 : g.save === 'kk' ? kk[g.id] && kk[g.id].stars >= 2 : false).map(g => g.id);
+}
+
+/* ---------- a game from his path, full screen, with one Back to his path ---------- */
+export function k1Game(stone, opts) {
+  opts = opts || {};
+  const p = document.createElement('div'); p.className = 'k1-game'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', stone.name);
+  p.innerHTML = `<iframe title="${String(stone.name).replace(/"/g, '&quot;')}" allow="autoplay; fullscreen" src="${stone.url}"></iframe><button type="button" class="quiet k1-gback">&larr; My Path</button>`;
+  if (!document.getElementById('k1-game-css')) { const s = document.createElement('style'); s.id = 'k1-game-css'; s.textContent = '.k1-game{position:fixed;inset:0;z-index:60;background:#FFF8E8}.k1-game iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.k1-game .k1-gback{position:absolute;left:12px;bottom:12px;z-index:2}'; document.head.appendChild(s); }
+  const onMsg = e => { const d = e.data || {}; if (e.source === p.querySelector('iframe').contentWindow && d.tl2game && opts.onStars) opts.onStars(d.stars); };
+  const close = () => { window.removeEventListener('message', onMsg); p.remove(); if (opts.onClose) opts.onClose(); };
+  window.addEventListener('message', onMsg); p.querySelector('.k1-gback').addEventListener('click', close);
+  document.body.appendChild(p); p.querySelector('.k1-gback').focus({preventScroll:true});
+  return {close};
+}
+
 export const DOORS = [
   {id:'jar', name:'My Jar', ic:'ycw-ic-bank'},
   {id:'path', name:'My Path', ic:'ycw-ic-trail'}];
@@ -49,7 +104,7 @@ export const PATH = {pics:['world-k1-path-1', 'world-k1-path-2'], w:1100, h:1650
   spots:[[.486, .854, .34], [.233, .688, .30], [.759, .691, .30], [.502, .582, .28], [.682, .472, .245], [.242, .448, .24], [.473, .372, .245], [.494, .276, .21], [.673, .212, .17]]};
 
 const CSS = `
-.k1{position:fixed;inset:0;overflow:hidden;background:#9FD4F2;font-family:var(--sans,system-ui,sans-serif);color:#2A1A00;user-select:none;-webkit-tap-highlight-color:transparent}
+.k1{position:fixed;inset:0;z-index:30;overflow:hidden;background:#9FD4F2;font-family:var(--sans,system-ui,sans-serif);color:#2A1A00;user-select:none;-webkit-tap-highlight-color:transparent}
 .k1 .k1-sky{position:absolute;inset:-14px;background:url(PICS/kk-garden-open.webp) center 40%/cover no-repeat;filter:blur(5px) saturate(.95) brightness(1.06)}
 .k1 .k1-plaza{position:absolute;left:0;right:0;bottom:0;background:radial-gradient(ellipse 60% 50% at 50% 0,rgba(255,236,170,.55),rgba(255,236,170,0) 70%),repeating-linear-gradient(90deg,rgba(201,160,74,0) 0 118px,rgba(201,160,74,.45) 118px 121px),linear-gradient(180deg,#FBF4E4,#EFE0BE);box-shadow:inset 0 3px 0 #D9A93A,inset 0 6px 0 #FFF3CF}   /* marble with gold inlay */
 .k1 .k1-stage{position:absolute;top:0;left:0;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
@@ -97,6 +152,8 @@ const CSS = `
 .k1 .k1-ari{position:absolute;width:var(--k1a);height:calc(var(--k1a)*471/256);margin-left:calc(var(--k1a)/-2);pointer-events:none;z-index:1;
  background:url(PICS/world-r-ari-stand.webp) 0 0/400% 100% no-repeat;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
 .k1.allDone .k1-walk>img.bg{filter:brightness(1.1) saturate(1.1);transition:filter 1.2s}
+.k1 .k1-cam{position:absolute;inset:0;transform-origin:50% 78%}
+.k1 .k1-walker{position:absolute;left:50%;z-index:4;pointer-events:none;background:0 0/400% 100% no-repeat;filter:drop-shadow(0 8px 8px rgba(0,0,0,.25))}
 @media (prefers-reduced-motion: reduce){.k1 *{animation:none!important;transition:none!important}}
 `;
 
@@ -116,11 +173,11 @@ export function createK1(root, opts) {
 
   /* ----- the castle front: the castle stands on a marble plaza before the soft garden ----- */
   function front() {
-    view = 'front';
+    view = 'front'; self.RoyalSound?.ambience('k1');
     const W = innerWidth, H = innerHeight, portrait = portraitNow(), A = FRONT.w / FRONT.h;
     const sh = portrait ? Math.min(H * .66, W * 2.6 / A) : Math.min(H * .86, W * .94 / A), sw = sh * A;
     const top = portrait ? H * .9 - sh * .93 : H * .07, plaza = top + sh * .93;
-    let h = `<div class="k1-sky"></div><div class="k1-plaza" style="top:${plaza}px"></div><div class="k1-stage" style="width:${sw}px;height:${sh}px">`
+    let h = `<div class="k1-sky"></div><div class="k1-cam"><div class="k1-plaza" style="top:${plaza}px"></div><div class="k1-stage" style="width:${sw}px;height:${sh}px">`
       + `<div class="k1-castle" role="img" aria-label="The little boys' castle: a big golden door up marble steps, a green door and a red door, gold domes and flowers">`
       + FRONT.pics.map(p => `<img src="${PICS}${p}.webp" alt="">`).join('') + '</div>';
     DOORS.forEach(d => {
@@ -130,7 +187,7 @@ export function createK1(root, opts) {
       h += `<img class="k1-ic" src="${PICS}${d.ic}.webp" alt="" style="left:${(l + r) / 2 * sw}px;top:${(t + (b - t) * .4) * sh}px;width:${icW}px">`;
     });
     if (st.hasWork) h += `<button type="button" class="gold k1-start" data-door="path" style="left:${FRONT.steps[0] * sw}px;top:${FRONT.steps[1] * sh}px">Start</button>`;
-    h += '</div>' + topBar(false);
+    h += '</div></div>' + topBar(false);
     if (portrait) h += '<button type="button" class="quiet k1-arrow l" data-k1="prev" aria-label="Door to the left">&lsaquo;</button><button type="button" class="quiet k1-arrow r" data-k1="next" aria-label="Door to the right">&rsaquo;</button>';
     el.className = 'k1'; el.innerHTML = h;
     const stage = el.querySelector('.k1-stage');
@@ -155,7 +212,7 @@ export function createK1(root, opts) {
 
   /* ----- the garden path: up to nine stones on the painted clearings, a window around the glowing one ----- */
   function path() {
-    view = 'path';
+    view = 'path'; self.RoyalSound?.ambience('k1');
     const W = innerWidth, H = innerHeight, portrait = portraitNow(), A = PATH.w / PATH.h;
     const pw = portrait ? Math.max(W, Math.min(H * A, W * 1.12)) : Math.max(H * A, Math.min(W, 820)), ph = pw / A, n = st.stones.length, N = PATH.spots.length;
     const ni = st.stones.findIndex(s => s.state === 'next');
@@ -174,7 +231,9 @@ export function createK1(root, opts) {
     let ak = -1; if (ni >= 0) ak = ni - from - 1; else shown.forEach((s, k) => { if (s.state !== 'locked') ak = k; });   /* Ari: on the stone before the glowing one, or the last done one */
     if (shown.length) { const [ax, ay, aw] = ak >= 0 ? at[ak] : [PATH.spots[0][0] * pw, Math.min(ph - 10, PATH.spots[0][1] * ph + at[0][2] * .55), 0]; h += `<span class="k1-ari" style="left:${ax}px;top:${ay - pw * .085 * 471 / 256 + aw * .02}px"></span>`; }
     h += '</div></div>' + topBar(true);
-    el.className = 'k1' + (n && st.stones.every(s => s.state !== 'next' && s.state !== 'later') && st.stones.some(s => s.state === 'done') ? ' allDone' : '');
+    const allDone = n && st.stones.every(s => s.state !== 'next' && s.state !== 'later') && st.stones.some(s => s.state === 'done');
+    if (allDone && !el._sparkled) { el._sparkled = true; self.RoyalSound?.play('game-sfx-sparkle'); }   /* the garden glows once when today's path is done */
+    el.className = 'k1' + (allDone ? ' allDone' : '');
     el.innerHTML = h;
     const lb = el.querySelector('.k1-label');   /* the name stays inside the screen */
     if (lb) { const r = lb.getBoundingClientRect(), dx = Math.max(0, 8 - r.left) - Math.max(0, r.right - (W - 8)); if (dx) lb.style.marginLeft = dx + 'px'; }
@@ -190,11 +249,12 @@ export function createK1(root, opts) {
     if (b.dataset.door) {
       const portrait = innerWidth / innerHeight < 1.15;
       if (portrait && b.classList.contains('k1-door') && b.dataset.door !== focus) { focus = b.dataset.door; front(); return; }   /* first touch on a phone closes on the door */
+      self.RoyalSound?.play('royal-k1-door');
       if (opts.onDoor) opts.onDoor(b.dataset.door); else if (b.dataset.door === 'path') path();
       return;
     }
     if (b.dataset.i != null) {
-      const s = st.stones[+b.dataset.i]; say(s.name);
+      const s = st.stones[+b.dataset.i]; say(s.name); self.RoyalSound?.k1Stone(+b.dataset.i);
       if (s.state === 'next' || s.state === 'done') { if (opts.onStone) opts.onStone(s); return; }   /* a done stone may be played again */
       const cls = s.state === 'locked' ? 'shake' : 'bob'; b.classList.remove(cls); void b.offsetWidth; b.classList.add(cls);
     }
@@ -204,6 +264,18 @@ export function createK1(root, opts) {
 
   return {
     el, front, path,
+    /* his walk up to the castle (the boys' walk stays, HoS 2026-12-18): the castle grows closer while Ari walks up the plaza; reduce motion: none */
+    walkIn(cb) {
+      front(); const cam = el.querySelector('.k1-cam'); if (el.animate && !reduce) el.animate([{opacity:0}, {opacity:1}], {duration:600, easing:'ease-out'});   /* a soft dissolve from the gate */
+      if (reduce || !cam || !cam.animate) { if (cb) cb(); return; }
+      const W = innerWidth, H = innerHeight, aw = Math.min(W, H) * .16, w = document.createElement('div'); w.className = 'k1-walker';
+      w.style.cssText = `width:${aw}px;height:${aw * 471 / 256}px;margin-left:${-aw / 2}px;top:${H}px`; el.appendChild(w);
+      let f = 0; const tick = setInterval(() => { f = (f + 1) % 8; w.style.backgroundImage = `url(${PICS}world-r-ari-walk-${f < 4 ? 1 : 2}.webp)`; w.style.backgroundPosition = `${(f % 4) * 100 / 3}% 0`; if (f % 2 === 0) self.RoyalSound?.step('gravel'); }, 130);
+      const T = 3600, ease = 'cubic-bezier(.35,.1,.3,1)';
+      cam.animate([{transform:'translateY(9%) scale(.5)'}, {transform:'none'}], {duration:T, easing:ease});
+      const a = w.animate([{transform:'translateY(0) scale(1.15)'}, {transform:`translateY(${-H * .42}px) scale(.62)`, opacity:1, offset:.88}, {transform:`translateY(${-H * .46}px) scale(.56)`, opacity:0}], {duration:T, easing:ease, fill:'forwards'});
+      a.onfinish = () => { clearInterval(tick); w.remove(); if (cb) cb(); };
+    },
     update(o) { st = {...st, ...(o || {})}; if (view === 'front') front(); else if (view === 'path') path(); },
     destroy() { off.forEach(f => f()); off = []; view = null; el.remove(); }
   };
