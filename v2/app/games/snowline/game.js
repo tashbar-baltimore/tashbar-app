@@ -310,13 +310,12 @@ function jumped(on) {
 const STRETCH = 5;   /* the sled's time is set from his own pace at the start of the stretch (J4) */
 function stretchStart() {
   if (R.twist && !R.twist.done) twistEnd(true);   /* a short run: the twist ends before the stretch, so only one sled is on the slope */
-  /* J4 review 1: the sled runs at HIS pace, so it is a real race: clean he wins by a little over a gate, one miss is close (he still just wins), two lose.
-     C = his average world time for a clean gate this run, M = for a missed gate (the tumble and the card); a miss costs M and the gate that comes back (C). */
-  const avg = (a, d) => a && a.length ? a.reduce((x, y) => x + y, 0) / a.length : d, C = Math.min(14, Math.max(1.2, 0.95 * avg((R.tc || []).slice(-4), 8))), M = Math.min(20, Math.max(1.5 * C, avg(R.tm, 1.6 * C)));   /* J4 review 6 MUST 1: his pace NOW (last 4 clean gates; the stretch is in a tuck), and a miss costs a tumble plus the gate again, never less than 1.5 clean gates */   /* the miss card pauses the world, so a miss costs about one more gate */
-  /* J4 review 2: a real race. He moves one step on every right gate in the stretch (a gate that comes back too), so a miss costs only its time.
-     The sled needs his clean time plus about one missed gate: clean wins clearly, one miss is a close finish, two lose. Crystals from the twist: a head start. */
-  const head = (Math.min(3, R.crystals || 0) + (R.caught ? 1 : 0)) * 0.25 * C * 1000;   /* caught the sled at the twist: one more step of head start */
-  R.stretch = { got: 0, t: -head, last: W.clock(), done: false, ms: Math.round((STRETCH * C + 1.4 * M) * 1000), C: C * 1000 };
+  /* J4 review 7 MUST 1: the race is decided by gates, never by a guess at his speed. He needs 5 right gates; the sled needs the gates he skis plus
+     1.4 more. Clean he wins by about a gate and a half, one miss is close (he still wins), two misses lose, even with the biggest head start.
+     Inside a gate the sled creeps on with the world clock (at his own clean pace), but it never takes a step he has not skied: no clock decides it. */
+  const med = (a) => { a = (a || []).slice().sort((x, y) => x - y); return a.length ? a[a.length >> 1] : 0; }, C = Math.min(14, Math.max(1.2, med((R.tc || []).slice(-8)) || 6));
+  const head = Math.min(4, Math.min(3, R.crystals || 0) + (R.caught ? 1 : 0)) * 0.12;   /* up to about half a gate: it helps a close race, never wins a lost one */
+  R.stretch = { got: 0, faced: 0, tg: 0, t: 0, last: W.clock(), done: false, need: STRETCH + 1.4 + head, C: C * 1000, cs: [], ms: Math.round((STRETCH + 1.4) * C * 1000) };
   if (head) setTimeout(() => S.banner(innerWidth < 600 ? '<b>A head start!</b>' : R.crystals ? '<b>' + R.crystals + (R.crystals === 1 ? ' crystal' : ' crystals') + (R.caught ? ' and the catch' : '') + ':</b> a head start!' : '<b>You caught it before:</b> a head start!'), 1700);
   TELL('Final stretch! Beat the sled to the hollow.'); S.banner(innerWidth < 600 ? '<b>Final stretch!</b> ' + STRETCH + ' right gates.' : '<b>Final stretch!</b> Beat the sled to the hollow: ' + STRETCH + ' right gates.'); SFX.bells(); SFX.music('game-music-boss');   /* a short line on a phone (review 3); the driving loop for the race */
   const el = document.createElement('div'); el.className = 'sl-race'; el.id = 'race';
@@ -324,10 +323,11 @@ function stretchStart() {
   const hud = $('#hud'); if (hud) hud.after(el);
   const run = R; (function tick(now) { if (R !== run || !R.stretch || R.stretch.done) return; const st = R.stretch, wt = W.clock(), dt = (wt - st.last) * 1000; st.last = wt;
     st.t += dt;   /* world time (re-review: on a slow screen the skier slows, so the sled must too; it stops while paused) */ const sl = $('.sl-rsled'), me = $('.sl-rme');
-    W.sled(st.got / STRETCH - st.t / st.ms);   /* the sled in the world, beside him (GDIR change 4) */
-    if (sl) sl.style.left = Math.max(0, Math.min(100, st.t / st.ms * 100)) * 0.88 + '%'; if (me) me.style.left = st.got / STRETCH * 88 + '%'; const lab = $('.sl-rlab'); if (lab) lab.style.opacity = Math.max(st.t / st.ms, st.got / STRETCH) > 0.55 ? 0 : 1;   /* the label fades as they near the flag, so it never lies across the lanes (2L) */
-    if (!st.warned && st.t > st.C && st.t / st.ms > (st.got + 1) / STRETCH) { st.warned = 1; S.banner('The sled is pulling ahead!'); TELL('The sled is pulling ahead!'); SFX.bells(); }   /* only when he is truly behind (review 2: it fired for every boy) */   /* he sees and hears it gaining */
-    if (st.t >= st.ms) return stretchEnd(false); requestAnimationFrame(tick); })(performance.now());
+    st.tg += dt; const c = med(st.cs) || st.C, fr = Math.min(0.95, st.tg / c), sp = st.faced + fr, mine = Math.min(1, (st.got + fr) / STRETCH), its = Math.min(1, sp / st.need);
+    W.sled(mine - its);   /* the sled in the world, beside him (GDIR change 4) */
+    if (sl) sl.style.left = its * 88 + '%'; if (me) me.style.left = mine * 88 + '%'; const lab = $('.sl-rlab'); if (lab) lab.style.opacity = Math.max(its, mine) > 0.55 ? 0 : 1;   /* the label fades as they near the flag, so it never lies across the lanes (2L) */
+    if (!st.warned && its > mine + 0.08) { st.warned = 1; S.banner('The sled is pulling ahead!', true); TELL('The sled is pulling ahead!'); SFX.bells(); }   /* only when it is truly ahead of him */
+    if (sp >= st.need) return stretchEnd(false); requestAnimationFrame(tick); })(performance.now());
 }
 function stretchEnd(win) {
   const st = R && R.stretch; if (!st || st.done) return; st.done = true; R.beatSled = win;
@@ -349,7 +349,8 @@ function passed(ok) {
     if (!it.again && R.twist && !R.twist.done && R.twist.kind === 'crystal') { R.twist.got++; R.crystals = (R.crystals || 0) + 1; }
     if (!it.again) chaseStep(true);
     if (!it.again) { R.streak++; R.best = Math.max(R.best, R.streak); } P.poles++;
-    if (R.stretch && !R.stretch.done && ++R.stretch.got >= STRETCH) stretchEnd(true);   /* J4 review 2: every right gate is a step; a miss costs time, not the race */   /* a gate that comes back is not counted in a row (the chip does not count it either: review 2) */
+    if (R.stretch && !R.stretch.done) { const st = R.stretch; st.cs.push(st.tg); st.faced++; st.tg = 0; }   /* a gate skied: a step for the sled too; his clean time sets its creep */
+    if (R.stretch && !R.stretch.done && ++R.stretch.got >= STRETCH) stretchEnd(R.stretch.faced <= STRETCH + 1);   /* review 7: at most one miss wins; with two the sled is first, however fast his last gate */   /* J4 review 2: every right gate is a step; a miss costs time, not the race */   /* a gate that comes back is not counted in a row (the chip does not count it either: review 2) */
     SFX.pole(); S.right(spot()); setTimeout(hud, 460); SFX.level(R.streak);
     const need = has('wax') ? 4 : 5;
     if (R.streak === need) { W.tuck(true); SFX.wind(true, 0.09); S.banner('<b>Tuck!</b> ' + need + ' clean in a row', true); if (has('lanterns')) SFX.bells(); }
@@ -358,7 +359,7 @@ function passed(ok) {
   } else {
     if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; } R.asked += it.again ? 0 : 1;
     if (!it.again) chaseStep(false);
-    R.streak = 0; W.tuck(false); SFX.wind(true, 0.04); SFX.whump(); S.wrong(spot()); setTimeout(hud, 160); SFX.level(0); if (R.stretch && !R.stretch.done) SFX.bells();   /* the sled's bells close in after a miss in the final stretch */
+    R.streak = 0; W.tuck(false); SFX.wind(true, 0.04); SFX.whump(); S.wrong(spot()); setTimeout(hud, 160); SFX.level(0); if (R.stretch && !R.stretch.done) { R.stretch.faced++; R.stretch.tg = 0; SFX.bells(); }   /* the sled's bells close in after a miss in the final stretch */
     if (!it.again) {   /* at most two more tries: the same gate soon, then a new gate with the same rule */
       const L = B.level(it.lv), inRun = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i).concat(R.again.filter(a => a.it.lv === it.lv).map(a => a.it.i))),   /* review 6: nor one already waiting to come back */ all = L.items.map((x, i) => i).filter(i => i !== it.i), fresh = all.filter(i => !inRun.has(i)), others = fresh.length ? fresh : all, j =   /* J4 review 1: never a gate still waiting in this run (WS1#37 came twice in a row) */ others.length ? others[Math.floor(Math.random() * others.length)] : it.i;
       R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j), more: true });
