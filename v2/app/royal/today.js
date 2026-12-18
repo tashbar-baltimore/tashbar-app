@@ -181,7 +181,7 @@ export function morningDoor(THREE, o) {
   set(v) { on = !!v; },
   /* dt in seconds; open = how far the leaves are open (0..1): the light gives way to the room as he walks in */
   tick(dt, open) { t += dt; k += ((on ? 1 : 0) - k) * Math.min(1, dt * 2.5); const b = reduce ? 1 : .9 + .1 * Math.sin(t * 1.3), f = k * b * Math.max(0, 1 - (open || 0) * 2);
-   halo.material.opacity = .55 * f; floor.material.opacity = .9 * f; pool.material.opacity = .5 * f; return k > .001; },
+   halo.material.opacity = .85 * f; floor.material.opacity = 1 * f; pool.material.opacity = .8 * f; return k > .001; },
   get on() { return on; },
   dispose() { [halo, floor, pool].forEach(m => { o.g.remove(m); m.material.map && m.material.map.dispose(); m.material.dispose(); m.geometry && m.geometry !== halo.geometry && m.geometry.dispose(); }); }};
 }

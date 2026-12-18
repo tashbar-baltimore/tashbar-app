@@ -2,15 +2,24 @@
 
 - **Branch:** `claude/wonderful-gauss-wdxtyo` (made from `claude/royal-road`; claim branch `claude/royal-claim-lane3`).
 - **Look page:** not yet (comes with the first build).
-- **Waits on:** Lane 1's split on `claude/royal-road` ("SPLIT DONE") before I touch `index.html` or `road.js`. Until then: plan, data, art, and `royal/today.js` as a new file nothing loads yet.
+- **Waits on:** nothing for the 2.0 screens. The real data waits on the 1.0 change `ycMyDay` (plan: `patch-1.0-core-addon.md`, its own 1.0 pull request); until then 2.0 reads `sgMyDesk` + `tdlToday`.
 
 ## Done
 1. Read the 1.0 server for "work for today" (below), wrote the smallest 1.0 change as a plan: `docs/world-home/patch-1.0-core-addon.md`.
 2. Chose the art (below); brought `kk-garden-open` into the library with its catalog row.
 3. `v2/app/royal/today.js` (new; nothing loads it yet): `normalizeDay`, `fromDeskAndList` (until `ycMyDay`), `loadDay`, `doorState`, `DEMO_DAY`, `openGarden` (the My Learning garden: core on stone stops with a golden halo and a faint gold arrow, add-ons lit, the rest as a quiet row, gold marks, the garden glow when all core is done), `markDone`, and `morningDoor(THREE, door)` (warm glow, light under the door, a pool on the step; one hook line in the palace file). Looked at the garden alone at 1366x768 and 390x844 (no page errors): readable, nothing overlaps. `v2check` and `art` pass.
 
+4. Merged `claude/royal-road` (SPLIT DONE) and wired it (2026-12-18):
+   - `index.html`: after a boy signs in, `loadToday` reads his day; the gold Start (`#mstep`) stands beside Ari on the Morning Door's step only while core work waits (body class `haswork` hides the old hidden "today" card, so it is the one gold button; the plain look shows it under the door); My Learning opens on the garden (`openToday`), its quiet row opens the room ring at that room, "‹ Today" brings the garden back; a piece that is a 2.0 lesson opens the lesson player, else "<name> is coming to 2.0"; in the preview a piece shows a note and gets its gold mark.
+   - `road.js` (Lane 1's file, three one-line hooks, said in the commit): `morning(f,on)` in the API, `$r.morning.tick` each frame, and the `@step` label placed on the step.
+   - `demo.js` (one line): code **6666** is a boy with work today.
+   - Looked at the whole morning as 6666 at 1366x768 and 390x844, and with no 3D: sign-in, walk, the glowing door with Start, the garden, one piece done, a room and back, all core done (garden glows), Home: the door has no Start. No page errors (the no-3D room ring message is the existing fallback).
+
 ## Exact next step
-Once SPLIT DONE is on `claude/royal-road`: merge it in, then hook `today.js` into `index.html`: (a) the preview boy 3333 with `DEMO_DAY` (one line in `demo.js`); (b) after sign-in, `boy.day = await loadDay(call, token)`; (c) `openPage('@today')` with `boy.day.has` opens the garden on top of the room page, its quiet row opening the ring at that room; a piece that is a 2.0 lesson opens `playLesson`, else the garden says "<name> is coming to 2.0" (preview: a stand-in that marks it done); (d) the Morning Door: `doorState(boy.day)`: one hook line in `royal/gate.js` for the warm glow and the light under the door, and the kit gold Start on its step (the one gold button). Then film a whole morning at both sizes.
+1. Merge into `claude/royal-road` (done when this line is followed by "MERGED").
+2. The teacher's side in Headquarters' Give Work: a "Core: he has to do it" / "Add-on: he can do it" choice per piece (core by default for writing, math, reading), sent as `need` on `libApply` (the 1.0 plan). Coordinate with Lane 1 (staff wing) before touching `TOOLS.give`.
+3. Lane 5: hook `RoyalSound` into `openGarden` (a piece done, all core done) and `morningDoor`.
+4. A look page for Lane 3 (before and after, both sizes).
 
 ## A boy's "work for today": what it is made of and where each part comes from (1.0 server, read 2026-12-18)
 | Part | 1.0 source | Core or add-on | Can a boy read it now? |

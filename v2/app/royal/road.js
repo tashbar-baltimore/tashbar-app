@@ -151,6 +151,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   $s.burst=Math.max(0,$s.burst-dt*2.4); burstS.visible=$s.burst>.01; if(burstS.visible){ jewelPos(Math.max(0,$s.lit-1),burstS.position); const b=(.25+(1-$s.burst)*.7)*($s.coverA>.5?4:1); burstS.scale.set(b,b,1); burstS.material.opacity=$s.burst; }
   { const sv=0; sunS.visible=false; if(sunS.visible){ ENTD.plate.getWorldPosition(sunS.position); const b=(1.2+$s.unlockFx*2.6)*(1+$s.zoomK*4); sunS.scale.set(b*1.6,b,1); sunS.material.opacity=sv; } }
   $r.life.step(dt,t,cam,B);   /* Lane 2: the living palace */
+  if($r.morning&&$r.morning.tick(dt,doors['@today']?doors['@today'].open:0)) dirty();   /* Lane 3: the Morning Door's light (today.js) */
   if(meter){ const r0=performance.now(); R3.render(scene,cam); meter(now,performance.now()-r0); } else R3.render(scene,cam);
   hooks.flash&&hooks.flash(flash);
   /* the names on their doors */
@@ -164,9 +165,11 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   Object.values(doors).forEach(o=>{ const el=hooks.label(o.id); if(!el) return; if(!o.g.visible||tall){ el.style.transform=''; el.style.visibility=tall?'':'hidden'; return; }
    tmp.set(o.x,o.id==='@today'?archTop(o.id)+1.15:o.s.lh*.8,o.id==='@today'?GZ+.3:GZ-.5); tmp.project(cam);
    const x=r.left+(tmp.x+1)/2*r.width, y=r.top+(1-tmp.y)/2*r.height;
-   el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${o.id==='@today'?'-100%':'-50%'})`; el.style.visibility=hide?'hidden':''; el.style.opacity=B.mode==='arrive'?String(Math.min(1,Math.max(0,(B.t-1)/.8))):String(Math.max(0,1-o.open*3)); el.classList.toggle('sw-on',o.id===hot); }); }
+   el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${o.id==='@today'?'-100%':'-50%'})`; el.style.visibility=hide?'hidden':''; el.style.opacity=B.mode==='arrive'?String(Math.min(1,Math.max(0,(B.t-1)/.8))):String(Math.max(0,1-o.open*3)); el.classList.toggle('sw-on',o.id===hot); });
+  { const el=hooks.label('@step'), o=doors['@today']; if(el&&o){ if(tall||!o.g.visible){ el.style.transform=''; } else { tmp.set(o.x+o.s.lw*1.15,.35,GZ+1.6); tmp.project(cam); el.style.transform=`translate(${(r.left+(tmp.x+1)/2*r.width).toFixed(1)}px,${(r.top+(1-tmp.y)/2*r.height).toFixed(1)}px) translate(-50%,-50%)`; } el.style.visibility=hide?'hidden':''; el.style.opacity=String(Math.max(0,1-o.open*3)); } }   /* Lane 3: the gold Start on the Morning Door's step */
+ }
  if(opts.start==='wait') wait(); else arrive();
- return { layout, focus, step, cam, arrive, back, wait, enter, runTo, wing:(r,auto,long)=>{ B.role=WING[r]?r:null; B.auto=B.role&&auto||null; B.long=!!(B.role&&long); delete WPATH.staff; delete WPATH.parent; }, enterWing:cb=>{ if(!B.role){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='wingin'; B.ph='go'; B.t=0; B.cb=cb; B.camIn=true; dirty(); }, plate:setPlate, code:codeIn, quick:on=>{ B.quick=!!on; },   /* staff get in fast (HoS 2026-12-18: "they just want to get their work done as fast as possible"): no unlock show, no walk */
+ return { layout, focus, step, cam, arrive, back, wait, enter, runTo, wing:(r,auto,long)=>{ B.role=WING[r]?r:null; B.auto=B.role&&auto||null; B.long=!!(B.role&&long); delete WPATH.staff; delete WPATH.parent; }, enterWing:cb=>{ if(!B.role){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='wingin'; B.ph='go'; B.t=0; B.cb=cb; B.camIn=true; dirty(); }, plate:setPlate, morning:(f,on)=>{ if(!$r.morning&&f&&doors['@today']) $r.morning=f(THREE,doors['@today']); if($r.morning) $r.morning.set(on); dirty(); },   /* Lane 3: the Morning Door (today.js morningDoor) */ code:codeIn, quick:on=>{ B.quick=!!on; },   /* staff get in fast (HoS 2026-12-18: "they just want to get their work done as fast as possible"): no unlock show, no walk */
   press, get mode(){ return B.mode; },
   start(){ if(running) return; running=true; $s.dirtyN=3; last=0; if(!raf) raf=requestAnimationFrame(frame); },
   stop(){ running=false; if(raf){ cancelAnimationFrame(raf); raf=0; } },
