@@ -274,6 +274,21 @@
     'g7-math/scale8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.GEO.L08.01', does: 'scale drawings' },
     'g7-math/pct8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L08.02', does: 'percents and percent change' },
     'g7-math/story8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L08.05', does: 'stories below zero' },
+    /* Grammar mechanics (seat 3L family) -> The Case Files, one lesson level each (seat 3G2, 2026-12-18): the lesson's rule and words, in Lanternford */
+    'grammar/g2-13': { game: 'case', name: 'The Case Files', skill: 'MECH.L02.01', does: 'fix the commas in lists and dates' },
+    'grammar/g2-32': { game: 'case', name: 'The Case Files', skill: 'MECH.L02.02', does: 'put talking marks on what he says' },
+    'grammar/g2-33': { game: 'case', name: 'The Case Files', skill: 'MECH.L02.03', does: 'capitals in book titles' },
+    'grammar/g3-3': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.01', does: 'capitals and end marks' },
+    'grammar/g3-6': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.02', does: 'a period or ! for commands' },
+    'grammar/g3-14': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.03', does: 'a comma before and, but, or' },
+    'grammar/g3-17': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.04', does: 'capitals on names' },
+    'grammar/g3-20': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.05', does: 'the right end mark for each kind' },
+    'grammar/g3-24': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.06', does: 'commas for places and letters' },
+    'grammar/g3-28': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.07', does: 'whose is it? the apostrophe' },
+    'grammar/g3-31': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.08', does: 'talking marks and times' },
+    'grammar/g3-35': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.09', does: 'short forms: Mr., St., Jan.' },
+    'grammar/g3-38': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.10', does: 'book titles: the last word too' },
+    'grammar/g3-63': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.15', does: 'commas in lists of actions and dates' },
     /* Reading (seats RD, RD2) -> The Word Tower, one floor per lesson (seat GAME6, 2026-12-18) */
     /* Market Street (seat GAME8, 2026-12-18): time, money, measurement, geometry and data, one shop per lesson, lowest level first */
     'g0-math/long': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L01.01', does: 'find the longest and the shortest ribbon' },

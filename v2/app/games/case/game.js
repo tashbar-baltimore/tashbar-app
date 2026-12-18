@@ -17,7 +17,7 @@ let P = load();
 function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); if (p && p.lv) return p; } catch (e) {} return { lv: {}, miss: {}, boss: {}, docs: 0, seen: false }; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
 const passed = id => !!(P.lv[id] && P.lv[id].pass);
-const chLevels = ch => B.levels.filter(l => l.ch === ch);
+const chLevels = ch => B.levels.filter(l => l.ch === ch && !l.lesson);   /* lesson levels (one per 2.0 lesson) open only from their lesson: never on the map or in a chapter test */
 const chReady = ch => chLevels(ch).every(l => passed(l.id));      /* every level passed: the chapter test is open */
 const chDone = ch => !!P.boss[ch];                                 /* the chapter test won: its clue is pinned */
 function nextStep() {   /* the next thing on the case: a level, or a chapter test */
@@ -129,7 +129,7 @@ function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.fl
 function pickRun(lv, boss) {
   const q = [], used = new Set(), pick = id => { const n = B.level(id).count; let i = 0; for (let t = 0; t < 40; t++) { i = Math.floor(Math.random() * n); if (!used.has(id + ':' + i)) break; } used.add(id + ':' + i); return { lv: id, i }; };   /* never the same document twice in a run */
   if (boss) { const ids = chLevels(boss).map(l => l.id); for (let k = 0; k < BOSS; k++) q.push(pick(ids[k % ids.length])); return shuffle(q); }
-  const L = B.level(lv), prev = B.levels.slice(0, L.n).filter(l => passed(l.id)), nRev = prev.length ? REVIEW : 0;
+  const L = B.level(lv), prev = B.levels.slice(0, L.n).filter(l => passed(l.id) && !!l.lesson === !!L.lesson), nRev = prev.length ? REVIEW : 0;
   for (let k = 0; k < RUN - nRev; k++) q.push(pick(lv));
   for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
     for (const x of w) { r -= x.w; if (r <= 0) { pk = x.l; break; } } q.splice(3 + k * 4, 0, Object.assign(pick(pk.id), { review: true })); }

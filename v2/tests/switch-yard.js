@@ -120,7 +120,7 @@ module.exports = async function (browser) {
     else out.oks.push('Switch Yard 1366x768: from the lesson (GRAM.L02.01) ' + r.cars + ' cars with ' + r.missed + ' misses and ' + r.golds + ' golden cars to the end card (' + stars + ' stars), back to the lesson');
     await ctx.close();
   } catch (e) { out.fails.push('Switch Yard 1366: ' + String(e).slice(0, 200)); }
-  const L390 = (ONLY.startsWith('390:') ? ONLY.slice(4).split(',') : ONLY ? [] : ['S5', 'E10', 'J3', 'K4', 'SS4', 'CP4', 'CS4', 'CX4', 'PL4', 'V14', 'RO4', 'PO4', 'W17', 'IS2', 'HH2', 'Y3', 'AG4', 'HV4', 'LV4', 'CM4']);
+  const L390 = (ONLY.startsWith('390:') ? ONLY.slice(4).split(',') : ONLY ? [] : ['S5', 'E10', 'J3', 'K4', 'SS4', 'CP4', 'CS4', 'CX4', 'PL4', 'V14', 'RO4', 'PO4', 'W17', 'IS2', 'HH2', 'Y3', 'AG4', 'HV4', 'LV4', 'CM4', 'CT2', 'OW2', 'CP2']);
   for (let q = 0; q < L390.length; q += 4) await Promise.all(L390.slice(q, q + 4).map(async lv => {   /* four lines at a time: each car is now pulled on its own lever, so one by one takes too long */
     try {
       const { ctx, f, errs } = await open(390, 844, 'http://v2.test/games/switch-yard/index.html?lv=' + lv);
