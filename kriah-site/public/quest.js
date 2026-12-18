@@ -39,9 +39,9 @@ async function play(o){
     const tc = card(F.querySelector('.qstage'), `<div class="qtoday" dir="rtl">${L.meet.map((m, k) => { const pp = pk(m), base = m.kind==='nek' ? (m.glyph||'').replace(/[\u0591-\u05C7]/g, '') : '';
       return `<div class="qtile${base ? ' nek' : ''}" data-k="${k}">${pp && pp.pic ? `<img class="qtpic" src="art/${esc(pp.pic)}.webp" alt="">` : ''}<div class="qbig glyph">${base ? `<span class="qbase">${heb(base)}</span><span class="qfull">${heb(m.glyph)}</span>` : heb(m.glyph)}</div></div>`; }).join('')}</div>`, 'today');
     const tiles = [...tc.querySelectorAll('.qtile')], gap = 800;   // about the General's pace: "Alef, ... Beis, ... Kometz."
-    tiles.forEach((t, k) => W.after(250 + k*gap, () => { if(!t.isConnected) return; t.classList.add('on'); snd('coin', k);
+    tiles.forEach((t, k) => setTimeout(() => {   /* not W.after: with reduced motion too, one at a time as he names it (only the movement goes) */ if(!t.isConnected) return; t.classList.add('on'); snd('coin', k);
       const r = t.getBoundingClientRect(); if(r.width) W.R.burst(r.left+r.width/2, r.top+r.height/3, 16, ['#ffd34d','#fff'], 180, .6);
-      if(t.classList.contains('nek')) W.after(450, () => t.classList.add('landed')); }));
+      if(t.classList.contains('nek')) setTimeout(() => t.classList.add('landed'), 450); }, 250 + k*gap));
     F.querySelector('.qbanner').classList.add('gone');   // the room's English title steps aside: nothing covers the card
     const ad = F.querySelector('.qadult'), ns = L.meet.map(m => esc(m.name));
     const nl = ns.length > 1 ? ns.slice(0,-1).join(', ') + ' and ' + ns[ns.length-1] : ns[0];   // a repair day: he knows it already, it slipped

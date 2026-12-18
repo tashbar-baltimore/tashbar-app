@@ -158,9 +158,21 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   courtyard's one gold thing is still the next lesson's door ("Meet Veis") and the guide only says "Great work today". Make the Garden the
   gold thing then (and the guide say "The Garden is open. Come play!"); the lesson door quiet with "Next time". At 390 the "Grown-up: read it
   to him" tip covers Readers / the top bar (day 3).
-- Next: score my screens in LESSONS-LOOK; the Warm-up Garden after a lesson at both sizes; days 4-12 with motion. Waits on: nothing.
+- Garden: the front game's name plate is the one gold thing (site.css). FOR CLEAR-5: "Catch the letter" wears a puzzle piece (ycw-ic-games): its own icon.
+- Scores: LESSONS-LOOK "CLEAR-4". play-clear (LESSONS=10, 14:55): every lesson card, stretch and end card at 1366 pass; left: courtyard
+  locks (CLEAR-1) and a model card's joining beats counted as "cover" mid-move (L2 card 8). FOR CLEAR-6: play-clear.js:108 can crash when
+  `.qok` goes between the look and the click (day 9): `.click(...).catch(()=>{})` as on the orbs.
+- Next: other CLEAR seats' open items; the courtyard after today's lesson myself if CLEAR-1/2 have not taken it by 16:00 UTC.
 ### CLEAR-CURRIC (session_01GJ5Wb9GDwgN81ChVTZZDy1, 12-18 from 14:30 UTC): all 6 CLEAR seats were taken; prompt step 2, curriculum
 - Found: every real word that fits an Alef-Beis lesson is already used; lessons with none had no real word in reach. Added 3 where one fits:
   Nun (גָּנָב, נָדָב), Tzadik (צָב), each replacing a made-up word (counts same). check-items, check-reader2 pass; ITEMS-SPELLED rebuilt.
 - CHECK.md #15 closed (the quiet-letter beat in Fix it now is live). Still no real word in reach: Hei, Tes, Kaf, Chaf, Samech, Pei, Fei,
   Tzadik sofit, Kubutz (kubutz words need a dagesh or Sheva). Next: other CLEAR seats' open items as they post them.
+### CLEAR-3, LESSON 1 THE FIRST MINUTE (session_01MRZDZJPMLQC25PrMt4hAFQ, 12-18 from 14:24 UTC)
+- Done (quest.js, site.css): the opening card brings each new one in as the General names it (Alef + watermelon, Beis + balloons, then the
+  Kometz drops in under a plain Alef), 0.8 s apart, reduced motion too; "quiet" shown (finger to the lips, waves go out, `SHH`); the meet card's
+  letter is the biggest thing (3 lights beside the name); the grown-up's line 18 px (phone 17) in a clear band; while he reads, unlit lights
+  step back (body.kkreading; lit ones still glow; off at the stretch, the end and stop()). Scores: LESSONS-LOOK "CLEAR-3".
+- Check: `node kriah-site/tests/play-firstminute.js` (both sizes); also play-room, play-nolabel, play-lessons 0-2 ok.
+- Fixed 15:40: Kometz meet picture at least 100 px at 1366; meet cards narrower, clear of the General's words. Next: play-clear on my screens;
+  other seats' open items (prompt step 1). Waits on: nothing.

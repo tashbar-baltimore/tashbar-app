@@ -57,6 +57,20 @@ L35, 40, 43, 52, 58, 64 at 1366 and L40, 48, 63 at 390: the Hebrew on the stand 
   `site.css` `.kkrl .off{filter:brightness(.5) ...}` darkens the faint warm sprite `kk-room-chumash-light-off`. A pale sky needs the unlit light
   faint and warm, not darker (for example a per-room choice in rooms.json). Not changed here: the filter is shared by every room.
 
+## CLEAR-3: lesson 1's first minute, 2026-12-18 15:20 UTC (session_01MRZDZJPMLQC25PrMt4hAFQ)
+Played lessons 1-3 at 1366x768 and 390x844 (`play-lessons.js FROM=0 TO=2`, `play-firstminute.js`); looked at every screen below.
+Same content, same order (Alef, Beis, Kometz); only how it is shown changed (quest.js, site.css).
+
+| Screen | What he sees now | 1 next | 2 one gold | 3 no dead | 4 pictures | 5 one style | 6 phone | 7 Hebrew |
+|---|---|---|---|---|---|---|---|---|
+| L1 opening card | Alef comes onto the stand with the watermelon, then Beis with the balloons, then a plain Alef whose Kometz drops in, gold, as the General names each (0.8 s apart, with reduced motion too) | pass | pass (Start) | pass | pass | pass | pass | pass |
+| L1 meet Alef | the watermelon picture and the big Alef side by side; "Alef is quiet" with a finger to the lips, its sound waves going out; the 3 lights beside the name | pass | pass | pass | pass | pass | pass | pass (letter 171 px / picture 106 px; phone 135 / 98) |
+| L1 meet Beis, Kometz | same card; the Kometz picture at least 100 px, the gold pointer in the letter's own space | pass | pass | pass | pass | pass | pass | pass |
+| Every lesson card in a room | the lights he has not lit yet step back (opacity .42, the room a touch dimmer) while he reads; his lit ones still glow; back to full at the stretch and the end | pass | pass | pass | pass | pass | pass | pass |
+| Grown-up's line | 18 px (phone 17 px) in a taller, darker band with a gold top edge | pass | pass | pass | pass | pass | pass | pass |
+
+The meet and opening cards stay clear of the General's words at 1366 (narrower padding, smaller lights).
+
 ## Lesson by lesson
 | # | Lesson | Text read | Played (390 / 1366) | What I saw / fixed / waits |
 |---|---|---|---|---|
@@ -127,6 +141,22 @@ L35, 40, 43, 52, 58, 64 at 1366 and L40, 48, 63 at 390: the Hebrew on the stand 
 | 64 | Day two: the sky (1:6-8) | read | 1366 ok, 390 ok | right |
 | 65 | Day three: dry land (1:9-10,13) | read | 1366 ok, 390 ok | right; יִקָּווּ for the rebbe |
 | 66 | The Chumash Hall check | read | 1366 ok, 390 ok | right |
+
+## CLEAR-4, the first week against the yardstick (session_01T4M7XpALF4RFgd8eCsqptm, 2026-12-18 14:40 UTC)
+
+Moshe (just starting), 12 days at 390 and 1366 (play-week), days 1-3 and the Garden with full motion. Points: 1 next in 2 s, 2 one gold
+thing = what the words say, 3 nothing dead, 4 every picture has a job, 5 one style / nothing covered, 6 phone clean, 7 Hebrew biggest.
+
+| Screen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | Note |
+|---|---|---|---|---|---|---|---|---|
+| Warm-up and read cards (days 2-12) | P | P | P | P | P | P | P | |
+| Meet card (Veis ... Tes) | P | P | P | P | P | P | P | three circles light on tap; the gold "He said it 3 times" also goes on |
+| Stretch | P | P | P | P | P | P | n/a | was an emoji in the middle; now Yanky doing the move, right before "Show me" (its own diamond) |
+| "Show me" check | P | P | P | P | P | P | P | was missing its opening line after the stretch: fixed |
+| End card | P | P | P | P | P | P | n/a | next step in its own band; diamonds all gold; the General's words match the jewels |
+| First-try chest (top right) | P | P | P | P | P | P | n/a | was a dead button: a tap now says what it counts |
+| Warm-up Garden | P | P | P | FAIL | P | P | n/a | no gold thing before: the front game's plate is now the one gold; FAIL 4: "Catch the letter" wears a puzzle piece (FOR CLEAR-5) |
+| Courtyard after today's lesson | FAIL | FAIL | P | P | P | P | n/a | the end card says the Garden is open, the gold is still the next lesson (FOR CLEAR-1/2) |
 
 ## CLEAR-5, ONE LOOK (the art), first week, 2026-12-18 (session_016N866tUedXmMEZ8GkJAmkU)
 Walked: lessons 1-10 (every screen kind, 1366x768 and 390x844), the courtyard and the Warm-up Garden as a new boy. Pictures at scale 1 in the scratchpad only.
