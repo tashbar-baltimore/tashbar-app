@@ -114,8 +114,8 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   /* the doors swing, glow */
   $s.rattle=Math.max(0,$s.rattle-dt*2.2); layoutCover(t); layoutDoors(); layoutSun(t);
   const walkingIn=B.mode==="run"||B.mode==="gone"; Object.values(doors).forEach(o=>{ const inV=!walkingIn||B.target===o; o.inside.forEach(m=>m.visible=inV);   /* the rooms are wider than their doorways: only his room is there while he walks in */
-  const w=o.want?1:0; o.open+=(w-o.open)*Math.min(1,dt*(w?2.2:3)); const a=ease(Math.min(1,o.open))*1.45; o.L.rotation.y=a; o.R.rotation.y=-a; o.rev.material.opacity=Math.max(0,1-o.open*4);
-   const g=o.id===hot&&B.mode==='ready'?.35+Math.sin(t*3)*.08:0; o.glow.material.opacity+=(g-o.glow.material.opacity)*(1-Math.exp(-dt*8)); });
+  const w=o.want?1:0; o.open+=(w-o.open)*Math.min(1,dt*(w?2.2:3)); $r.aimDoor(o,dt,t,o.id===hot&&B.mode==='ready',B.mode==='ready'?(performance.now()-idleAt)/1000:-1);   /* Lane 2: the name lights, the leaves part, the invitation */
+   const a=ease(Math.min(1,o.open))*1.45+o.part; o.L.rotation.y=a; o.R.rotation.y=-a; o.rev.material.opacity=Math.max(0,1-o.open*4); });
   /* the camera runs behind him */
   const restDist=tall?31:(B.mode==='ready'||B.mode==='run'?18.5:26.5), restH=tall?3.6:2.4, lookY=tall?9:(B.mode==='ready'||B.mode==='run'?8.6:10);   /* low and looking up: the palace soars over the doors */
   let cz=B.z+restDist, cy=restH, cx=0, lz=GZ, ly=lookY, lx=0;

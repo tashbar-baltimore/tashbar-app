@@ -163,7 +163,29 @@ export function gate($r){ const $s=$r.s, {THREE,TAU,lite,scene,dirty,picTex,slic
   const st=new THREE.Mesh(new THREE.BoxGeometry(s.lw*2+1.2,.18,.9),MARBLE); st.position.set(0,.09,.45); st.receiveShadow=true; g.add(st);
   [arc,keyG,st].concat(g.children.filter(c=>c.userData.side)).forEach(m=>{ codeBits.push(m); if(painted) m.visible=false; });
   const plate={userData:{set:tt=>carve(id,tt)}}; carve(id,id==='@today'?'My Learning':(HNAME[id]||id));
-  g.userData.id=id; const o={id,g,L,R:Rr,glow,rev,inside:[tun,room,fl],open:0,want:0,x,s,css,plate,rcy:RH/2,rw:RW,rh:RH}; doors[id]=o; return o; }
+  /* Lane 2 (audit 6): pointing at a door lights its name from within, and its leaves part a finger's width with gold light in the gap */
+  const seg=(FRIEZE[id]||[[GM[id][0]-GM[id][4]/2,GM[id][0]+GM[id][4]/2]])[0], pw=(seg[1]-seg[0])*GS, ph=(FZ[1]-FZ[0])*GS;
+  const nameGlow=new THREE.Mesh(new THREE.PlaneGeometry(pw*512/440,ph*160/100),new THREE.MeshBasicMaterial({map:NAMEGLOW,transparent:true,depthWrite:false,opacity:0,toneMapped:false}));
+  nameGlow.position.set((seg[0]+seg[1])/2*GS-GH/2*GS-x,(GH-(FZ[0]+FZ[1])/2)*GS,.12); nameGlow.renderOrder=3; g.add(nameGlow);
+  const gapLight=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*.9,s.lh*.96),new THREE.MeshBasicMaterial({map:GAPGLOW,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,toneMapped:false}));
+  gapLight.position.set(0,s.lh*.48,-s.lw*.3-.2); gapLight.renderOrder=-1; g.add(gapLight);   /* drawn before the leaves, so it shows only between them */
+  g.userData.id=id; const o={id,g,L,R:Rr,glow,rev,inside:[tun,room,fl],open:0,want:0,x,s,css,plate,rcy:RH/2,rw:RW,rh:RH,nameGlow,gapLight,aim:0,part:0}; doors[id]=o; return o; }
+ /* the light textures for the name and the gap, drawn once */
+ const NAMEGLOW=canvasTex(512,160,(x)=>{   /* a lit gold frame round the plate and a warm light over the stone, as if lamps inside it came on */
+  const R=(i,c,b)=>{ x.save(); x.shadowColor='rgba(255,170,40,1)'; x.shadowBlur=b; x.strokeStyle=c; x.lineWidth=i; x.strokeRect(36,30,440,100); x.restore(); };
+  const g=x.createLinearGradient(0,30,0,130); g.addColorStop(0,'rgba(255,200,90,.42)'); g.addColorStop(.5,'rgba(255,226,150,.22)'); g.addColorStop(1,'rgba(255,190,70,.45)'); x.fillStyle=g; x.fillRect(36,30,440,100);
+  R(14,'rgba(240,170,40,1)',30); R(7,'rgba(255,214,110,1)',10); R(3,'rgba(255,248,215,1)',3); });
+ const GAPGLOW=canvasTex(128,256,(x)=>{ const g=x.createLinearGradient(0,0,128,0); g.addColorStop(0,'rgba(255,200,90,0)'); g.addColorStop(.42,'rgba(255,224,140,.9)'); g.addColorStop(.5,'rgba(255,248,215,1)'); g.addColorStop(.58,'rgba(255,224,140,.9)'); g.addColorStop(1,'rgba(255,200,90,0)'); x.fillStyle=g; x.fillRect(0,0,128,256); });
+ /* each frame, per door: on = he points at it; idle = seconds he has stood at the doors without pointing (-1 when he is not at the doors).
+    After 4 quiet seconds the doors glow once, left to right, as an invitation (no words). Returns nothing; sets o.part (extra leaf angle). */
+ let waved=false, readyT=-1;
+ function aimDoor(o,dt,t,on,idle){ if(idle<0){ waved=false; readyT=-1; } else { if(readyT<0) readyT=t; idle=Math.min(idle,t-readyT); }   /* quiet time counts from when he stands at the doors */ const e=1-Math.exp(-dt*7);
+  o.aim+=((on&&!o.want?1:0)-o.aim)*e; o.part=o.aim*.32;   /* about 18 degrees: a finger's width of light between the leaves, seen from the plaza */
+  let inv=0; if(!waved&&idle>=4){ const d=idle-4-(o.x+16)/32*1.3; inv=d>0&&d<1.1?Math.sin(d/1.1*Math.PI):0; if(idle>7) waved=true; }
+  if($r.reduce) inv=0;
+  o.nameGlow.material.opacity=Math.min(1,o.aim*(.85+Math.sin(t*2.4)*.1)+inv*.8); o.gapLight.material.opacity=Math.min(1,o.aim+inv*.5)*(o.want?0:1);
+  o.glow.material.opacity+=((on?.18:inv*.22)-o.glow.material.opacity)*e; }
+ $r.aimDoor=aimDoor;
  $s.rattle=0;
  function codeLights(n,state){ const pl=$r.ENTD.plate; if(!pl||($s.codeDone&&state!=='done')) return; pl.userData.paint((x,W,H)=>{ x.clearRect(0,0,W,H); const r=H*.24, gap=W*.17, y=H*.52;
   for(let i=0;i<4;i++){ const cx=W/2+(i-1.5)*gap; x.beginPath(); x.arc(cx,y,r,0,TAU);
