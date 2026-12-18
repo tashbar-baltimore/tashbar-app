@@ -110,3 +110,4 @@ ENGINE LIMITS (read before building): PV.WTOK tokens are words (with ' inside) a
 - 17:05 GRAM-G5-L4-B PASS (REV3 found 4 -self build orders and added the alts itself; FIX passed by 1L3). Plan G5C written (rows 45-49). NEXT: build g5-45 poetry.
 - 17:08 g5-45 poetry pushed. NEXT: g5-46 there/their/they're and the other sound-alike pairs mixed.
 - 17:10 g5-46 pushed. NEXT: g5-47 independent and dependent clauses.
+- 17:12 g5-47 pushed. NEXT: g5-48 appositives.
