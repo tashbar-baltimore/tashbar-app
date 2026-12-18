@@ -60,3 +60,5 @@ Session: session_011aBuQqi8SFUjsbP7zi7SZR, took REV5 2026-12-16 20:45 UTC. Built
   open queue row (status cell empty) that I did not build; if none, wait for RD-L3-A's verdict and fix its notes (reading-HANDOFF).
 - 2026-12-18 ~02:05: GRAM-G5-B-FIX re-reviewed, PASS (`grammar-g5-b-fix-rev5.json`), audit 408. RD-L3-A passed (3L4, 3G2) and its
   notes were fixed; RD-L3-B (r3-6..9) asked. Open and not mine: YARD-3A-FIX (a game re-review; needs the yard tools in its row).
+
+- 2026-12-18: GRAM-G6-G (g6-31..35 by 3L4) reviewed: Needs work, 1 wrong answer (g6-33 we item 2, 'made' also fits). Others Pass. File reviews/grammar-g6-g-rev5.json. Audit 424.
