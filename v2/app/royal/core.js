@@ -17,7 +17,7 @@ export function core($r){ const $s=$r.s, {THREE,canvas,opts}=$r; $r.picTex=picTe
    if(opts.draw) opts.draw(x,c); t.dispose(); t.needsUpdate=true; if(opts.onload) opts.onload(c); dirty(); });
   if(opts.later&&!laterGo) LATER.push(go); else if(opts.later===undefined&&names.some(n=>BEHIND.test(n))&&!sceneGo) SCENE.push(go); else go(); return t; }
  /* the palace, lawns and garden sit behind the sign-in painting, so they load after the first screen (speed goal: under 3 MB before he sees it) */
- const BEHIND=/^world-(r3-gate|r2-gate|r2-fountain|r2-column|r-topiary|r-cypress|r-flowerbed|r-hedge|r-balustrade|r-plaza|r-avenue|lawn|r2-skyline|r-door)/;
+ const BEHIND=/^world-(r3-gate|r2-gate|r2-fountain|r2-column|r-topiary|r-cypress|r-flowerbed|r-hedge|r-balustrade|r-plaza|r-avenue|lawn|r-lawn|r2-skyline|r-door)/;
  const slices=(b,n)=>Array.from({length:n},(_,i)=>b+'-'+(i+1)); $r.slices=slices;
  function canvasTex(w,h,draw,rep){ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),c); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; if(rep){ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rep[0],rep[1]); } return t; }
  const glowTex=canvasTex(128,128,(x)=>{ const g=x.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,'rgba(255,250,225,1)'); g.addColorStop(.35,'rgba(255,226,140,.55)'); g.addColorStop(1,'rgba(255,210,120,0)'); x.fillStyle=g; x.fillRect(0,0,128,128); }); $r.glowTex=glowTex;

@@ -1,6 +1,8 @@
 # The Royal Road: picture order 13, the gardens and the doves (Lane 2, 2026-12-18)
 
-Status: **SENT 2026-12-18** by email to the image account (khaver.meir@gmail.com), with `kk-garden-open` and `kk-courtyard` attached as the style reference. Pictures come back to the Tashbar Art Inbox (about every hour).
+Status: **ARRIVED 2026-12-18 06:34 UTC and BROUGHT IN** (all 3 match the order and the picture rules). Item 1 is the palace lawn (`garden.js`, repeat 24); item 3 is the doves (`life.js`, the drawn dove stays only until the picture loads); item 2 is in the library but not used: from the palace camera the ground before the doors is about 35 px tall, so a door floor reads as a 10 px strip (kept for a closer view later).
+
+First SENT 2026-12-18 by email to the image account (khaver.meir@gmail.com), with `kk-garden-open` and `kk-courtyard` attached as the style reference. Pictures come back to the Tashbar Art Inbox (about every hour).
 
 Asked for (HoS 2026-12-18): "the learning should be gardens"; the lawns "look cheap" (audit 8); "a living palace ... 100%" (audit 7: doves cross the sky).
 
