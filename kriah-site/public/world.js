@@ -9,7 +9,7 @@
 /* ---------- ONE renderer and ONE picture cache for the whole visit (HoS 2026-12-17: "glitches and spasm and freezing").
    A new renderer per screen meant every lesson door re-decoded and re-uploaded ~20 big pictures and compiled every shader again
    (a freeze at each door); now the gate, the courtyard and every lesson room share them. Only a land's own painting is let go. ---------- */
-let SH = null; const TEXC = new Map();
+let SH = null, LITE = false; const TEXC = new Map();
 function shared(THREE, lite){
   if(!SH){ const R=new THREE.WebGLRenderer({antialias:!lite, powerPreference:'high-performance'}); R.outputColorSpace=THREE.SRGBColorSpace;
     const base=Math.min(devicePixelRatio||1, lite?1:1.25); SH={R, base, pr:base}; R.setPixelRatio(base); }
@@ -52,7 +52,7 @@ export function createWorld(THREE, canvas, opts){
   opts = opts || {};
   const ART = opts.art || 'art/';
   const small = Math.min(innerWidth, innerHeight) < 600, lite = small || (navigator.hardwareConcurrency||4) <= 4;
-  const R3 = shared(THREE, lite).R, cv = attach(canvas);
+  const R3 = shared(THREE, lite).R, cv = attach(canvas); LITE=lite;
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0x367DD8);   /* the skyline picture's own top colour, so the sky has no seam */ scene.fog = new THREE.Fog(0xCFE6F2, 70, 190);
   const cam = new THREE.PerspectiveCamera(50, 1, .1, 400);
 
@@ -62,7 +62,7 @@ export function createWorld(THREE, canvas, opts){
   function tex(names, o){ o=o||{}; const key = o.onload||!names.length ? null : ART+names.join('|')+JSON.stringify(o);   // the same pictures twice = one texture
     if(key && TEXC.has(key)){ const e=TEXC.get(key); waits.push(e.p); return e.t; }
     const c=document.createElement('canvas'); c.width=c.height=2; const x0=c.getContext('2d'); x0.fillStyle=o.fill||'rgba(0,0,0,0)'; x0.fillRect(0,0,2,2);
-    const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; if(o.rep){ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(o.rep[0],o.rep[1]); }
+    const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=LITE?1:4; if(o.rep){ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(o.rep[0],o.rep[1]); }
     const pr = !names.length ? null : Promise.all(names.map(loadImg)).then(ims => { if(ims.some(i=>!i)){ if(key) TEXC.delete(key); return; } const s=Math.min(1,(o.max||4096)/ims.reduce((a,i)=>a+i.naturalWidth,0)), crop=o.crop||1;
       c.width=Math.round(ims.reduce((a,i)=>a+i.naturalWidth,0)*s); c.height=Math.round(ims[0].naturalHeight*s*crop); const x=c.getContext('2d'); let at=0;
       ims.forEach(i => { const w=i.naturalWidth*s; x.drawImage(i, at, 0, w, i.naturalHeight*s); at+=w; }); t.dispose(); t.needsUpdate=true; t.userData.ready=true; }); if(pr){ waits.push(pr); if(key) TEXC.set(key, {t, p:pr}); }
@@ -75,11 +75,11 @@ export function createWorld(THREE, canvas, opts){
   function shadow(x, z, w){ const m=plane(w, w*.45, shadeM); m.rotation.x=-Math.PI/2; m.position.set(x,.03,z); scene.add(m); return m; }
 
   /* ---------- the land: sky all round, lawn, the marble road, the courtyard floor ---------- */
-  { const t=tex(slices('world-r2-skyline',4), {max:4096, fill:'#7CC4F6'}); t.wrapS=THREE.RepeatWrapping; t.repeat.set(2,1);
+  { const t=tex(slices('world-r2-skyline',4), {max:lite?2048:4096, fill:'#7CC4F6'}); t.wrapS=THREE.RepeatWrapping; t.repeat.set(2,1);
     const m=new THREE.Mesh(new THREE.CylinderGeometry(180,180,150,48,1,true), new THREE.MeshBasicMaterial({map:t, side:THREE.BackSide, fog:false, depthWrite:false, toneMapped:false}));
-    m.position.y=40; scene.add(m); }
+    m.position.y=40; m.renderOrder=2; scene.add(m); }   /* drawn after every nearer surface: the graphics chip skips what is hidden (FEEDBACK HOS-1218-1) */
   const lawn = new THREE.Mesh(new THREE.CircleGeometry(178,48), new THREE.MeshBasicMaterial({map:tex(['world-lawn'],{max:768, fill:'#5BA332', rep:[60,60]}), toneMapped:false}));
-  lawn.rotation.x=-Math.PI/2; scene.add(lawn);
+  lawn.rotation.x=-Math.PI/2; lawn.renderOrder=1; scene.add(lawn);
   const ROAD_W=6.4, ROAD_Z0=.5, ROAD_Z1=70;   // the road runs right up to the gate's threshold: no strip of lawn under the gate (FEEL E8)
   const road = plane(ROAD_W, ROAD_Z1-ROAD_Z0, new THREE.MeshBasicMaterial({map:tex(['world-r-avenue'],{max:768, fill:'#EFE4D0', rep:[1,(ROAD_Z1-ROAD_Z0)/ROAD_W]}), toneMapped:false}));
   road.rotation.x=-Math.PI/2; road.position.set(0,.01,(ROAD_Z0+ROAD_Z1)/2); scene.add(road);
@@ -186,7 +186,7 @@ export function createWorld(THREE, canvas, opts){
       const [l, r, top, , foot]=P, sx=(bx1-bx0)*m.width/(r-l), sy=(by1-by0)*m.height/(foot-top);
       mx.setTransform(sx, 0, 0, sy, bx0*m.width-l*sx, by0*m.height-top*sy); mx.fillStyle='#fff'; archPath(mx, P, 0); mx.fill();   // the doorway's arch, where the leaves sit in their picture
       const am=new THREE.CanvasTexture(m);
-      D.leaves.forEach((g, i) => { const mesh=g.children[0], t=new THREE.Texture(ims[i]); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; t.needsUpdate=true;
+      D.leaves.forEach((g, i) => { const mesh=g.children[0], t=new THREE.Texture(ims[i]); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=LITE?1:4; t.needsUpdate=true;
         const u0=i?mid:bx0, u1=i?bx1:mid, v0=1-by1, v1=1-by0, uv=mesh.geometry.attributes.uv; uv.setXY(0,u0,v1); uv.setXY(1,u1,v1); uv.setXY(2,u0,v0); uv.setXY(3,u1,v0); uv.needsUpdate=true;
         mesh.material.map=t; mesh.material.alphaMap=am; mesh.material.needsUpdate=true; });
       D.art=land; return true; }); }
@@ -352,7 +352,7 @@ export function createLand(THREE, canvas, opts){
   opts = opts || {};
   const ART = opts.art || 'art/', indoor = !!opts.indoor;
   const small = Math.min(innerWidth, innerHeight) < 600, lite = small || (navigator.hardwareConcurrency||4) <= 4;
-  const R3 = shared(THREE, lite).R, cv = attach(canvas);
+  const R3 = shared(THREE, lite).R, cv = attach(canvas); LITE=lite;
   const scene = new THREE.Scene(); scene.background = new THREE.Color(indoor ? 0x2a1a3a : 0x367DD8);
   const cam = new THREE.PerspectiveCamera(50, 1, .1, 300);
   const loadImg = n => new Promise(r => { const i=new Image(); i.decoding='async'; i.onload=()=>r(i); i.onerror=()=>r(null); i.src=ART+n+'.webp'; });
@@ -360,7 +360,7 @@ export function createLand(THREE, canvas, opts){
   function tex(names, o){ o=o||{}; const key = o.onload||!names.length ? null : ART+names.join('|')+JSON.stringify(o);   // the same pictures twice = one texture
     if(key && TEXC.has(key)){ const e=TEXC.get(key); waits.push(e.p); return e.t; }
     const c=document.createElement('canvas'); c.width=c.height=2;
-    const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; if(o.rep){ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(o.rep[0],o.rep[1]); }
+    const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=LITE?1:4; if(o.rep){ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(o.rep[0],o.rep[1]); }
     const pr = Promise.all(names.map(loadImg)).then(ims => { if(ims.some(i=>!i)){ if(key) TEXC.delete(key); return; } const tw=ims.reduce((a,i)=>a+i.naturalWidth,0), s=Math.min(1,(o.max||4096)/tw), crop=o.crop||1;
       c.width=Math.round(tw*s); c.height=Math.round(ims[0].naturalHeight*s*crop); const x=c.getContext('2d'); let at=0;
       ims.forEach(i => { const w=i.naturalWidth*s; x.drawImage(i, at, 0, w, i.naturalHeight*s); at+=w; }); if(o.onload) o.onload(x, c);
@@ -384,11 +384,11 @@ export function createLand(THREE, canvas, opts){
     const m=new THREE.Mesh(geo, new THREE.MeshBasicMaterial({map:back, side:THREE.BackSide, toneMapped:false}));
     m.position.set(0, 0, BZ+R); scene.add(m); }
   // past the painting's edges: the sky picture all round (outside) or the room's dark walls (inside)
-  if(!indoor){ const t=tex(slices('world-r2-skyline',4), {max:4096}); t.wrapS=THREE.RepeatWrapping; t.repeat.set(2,1);
-    const m=new THREE.Mesh(new THREE.CylinderGeometry(150,150,120,48,1,true), new THREE.MeshBasicMaterial({map:t, side:THREE.BackSide, depthWrite:false, toneMapped:false})); m.position.y=30; scene.add(m); }
+  if(!indoor){ const t=tex(slices('world-r2-skyline',4), {max:lite?2048:4096}); t.wrapS=THREE.RepeatWrapping; t.repeat.set(2,1);
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(150,150,120,48,1,true), new THREE.MeshBasicMaterial({map:t, side:THREE.BackSide, depthWrite:false, toneMapped:false})); m.position.y=30; m.renderOrder=2; scene.add(m); }
   // the floor: lawn outside, marble inside (a flat colour looked like a board); the colour taken from the painting tints it to match
   const floorT = tex(indoor?slices('world-r-plaza',2):['world-lawn'], {max:2000, rep:indoor?[18,36]:[70,70]}); floorM.map=floorT;
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(140, 48), floorM); floor.rotation.x=-Math.PI/2; scene.add(floor);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(140, 48), floorM); floor.rotation.x=-Math.PI/2; floor.renderOrder=1; scene.add(floor);
   const PATH0=8, PATH1=BZ+.5, PW=indoor?5:4.6;
   const path = plane(PW, PATH0-PATH1, new THREE.MeshBasicMaterial({map:tex(indoor?slices('world-r-plaza',2):['world-r-avenue'],{max:2000, rep:[1,(PATH0-PATH1)/PW/(indoor?2:1)]}), toneMapped:false, transparent:true, opacity:.92}));
   path.rotation.x=-Math.PI/2; path.position.set(0,.01,(PATH0+PATH1)/2); scene.add(path);

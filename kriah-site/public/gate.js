@@ -57,7 +57,7 @@ async function mount3(K, at, label){
   host.dataset.w3='1';
   host.querySelector('.kksnd').onclick = e => { const m=root.KriahGame.Sound.toggle(); e.currentTarget.innerHTML=m?'&#128263;':'&#128266;'; snd('ambience', !m); };
   W3 = K.M.createWorld(K.T, host.querySelector('.kk3d'), {at, art:'art/', onStep:()=>snd('step'), onDoor:o=>snd('door', o), debug:/[?&]debug\b/.test(location.search)});
-  run = live(host); await Promise.all([W3.ready, load(GEN.map(A).concat([A(TALK)], Object.values(YK).map(A)))]);
+  run = live(host, {w3:true}); await Promise.all([W3.ready, load(GEN.map(A).concat([A(TALK)], Object.values(YK).map(A)))]);
   requestAnimationFrame(() => requestAnimationFrame(() => { const v = host && host.querySelector('.kkveil'); if(v) v.classList.add('gone'); }));
   after(1400, () => { const v=host.querySelector('.kkveil'); if(v) v.remove(); });
   snd('ambience', true);
@@ -100,8 +100,9 @@ async function mount(kind, pic, label, from){
 /* the living scene: the camera (zoom and position, with tweens), the pointer's depth, a slow breath, and the sparkles */
 function live(h, o){
   const indoor = !!(o && o.indoor);   // in a room: still and calm (WORLD-PLAN 1.3): no birds across the ceiling, a little dust in the light
+  const w3 = !!(o && o.w3);   // the 3D walk has its own sky and water: no second layer of motes and birds over it (HoS 2026-12-18 "choppy"; FEEDBACK HOS-1218-1)
   const box=h.querySelector('.kkbox'), sc=h.querySelector('.kkscene'), front=h.querySelector('.kkfront'), cv=h.querySelector('.kkfx'), g=cv.getContext('2d');
-  let walking=0; const cam={z:1,x:0,y:0}, ptr={x:0,y:0,tx:0,ty:0}, parts=[], dpr=Math.min(2,root.devicePixelRatio||1); let tw=null, raf=0, on=true, last=performance.now();
+  let walking=0, dirty=true; const cam={z:1,x:0,y:0}, ptr={x:0,y:0,tx:0,ty:0}, parts=[], dpr=Math.min(2,root.devicePixelRatio||1); let tw=null, raf=0, on=true, last=performance.now();
   const glow={}; const dot = c => glow[c] || (glow[c]=(()=>{ const s=document.createElement('canvas'); s.width=s.height=64; const x=s.getContext('2d'), r=x.createRadialGradient(32,32,0,32,32,32);
     r.addColorStop(0,'#fff'); r.addColorStop(.25,c); x.fillStyle=c; const h=x.fillStyle; r.addColorStop(1, h[0]==='#' ? h+'00' : h.replace(/rgba?\(([^,]+),([^,]+),([^,)]+).*$/,'rgba($1,$2,$3,0)'));   /* fade to the same colour, see-through: fading to black drew grey rings, like dust on the sky */ x.fillStyle=r; x.fillRect(0,0,64,64); return s; })());
   const size=()=>{ cv.width=innerWidth*dpr; cv.height=innerHeight*dpr; sc.style.fontSize=(box.offsetWidth/100)+'px'; }; size(); addEventListener('resize', size);
@@ -110,7 +111,7 @@ function live(h, o){
   const springs=[...sc.querySelectorAll('.kkspring')], birds=[]; let nextBird=performance.now()+2500;
   const calm=still();
   // floating golden motes in the air
-  if(!calm) for(let i=0;i<(indoor?12:46);i++) parts.push({mote:1, x:Math.random()*innerWidth, y:Math.random()*innerHeight, vx:(Math.random()-.5)*(indoor?4:8), vy:indoor?-1.5-Math.random()*3:-4-Math.random()*10, s:indoor?1.2+Math.random()*1.8:2+Math.random()*5, life:1e9, ph:Math.random()*6, c:Math.random()<.7?'#ffe38a':'#ffffff'});
+  if(!calm && !w3) for(let i=0;i<(indoor?12:46);i++) parts.push({mote:1, x:Math.random()*innerWidth, y:Math.random()*innerHeight, vx:(Math.random()-.5)*(indoor?4:8), vy:indoor?-1.5-Math.random()*3:-4-Math.random()*10, s:indoor?1.2+Math.random()*1.8:2+Math.random()*5, life:1e9, ph:Math.random()*6, c:Math.random()<.7?'#ffe38a':'#ffffff'});
   function frame(t){ if(!on) return; const dt=Math.min(.05,(t-last)/1000); last=t;
     if(tw){ const k=Math.min(1,(t-tw.t0)/tw.ms), e=tw.e(k); for(const p of ['z','x','y']) cam[p]=tw.a[p]+(tw.b[p]-tw.a[p])*e; if(k>=1){ const d=tw.done; tw=null; if(d) d(); } }
     const k=1-Math.pow(.025,dt); ptr.x+=(ptr.tx-ptr.x)*k; ptr.y+=(ptr.ty-ptr.y)*k;
@@ -120,8 +121,9 @@ function live(h, o){
     front.style.transform=`translate3d(${ptr.x*-10}px,${ptr.y*-6}px,0)`;
     // true depth: each layer slides with the finger and zooms with the camera by its own amount (near things fast, the sky slow)
     for(const L of layers){ const s=1+(cam.z-1)*L.d*.55+(calm?0:br*L.d*2); L.el.style.transform=`translate3d(${(-ptr.x*1.6+dx*.6)*L.d}%,${(-ptr.y*.9+dy*.5)*L.d+(cam.y*L.d*.12)}%,0) scale(${s})`; }
-    g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,innerWidth,innerHeight);
-    if(!calm){ // birds: a small flock now and then, high in the sky, wings beating
+    const busy = parts.length || birds.length || (!calm && !w3 && (springs.length || !indoor));   // an empty layer is not cleared and redrawn every frame
+    if(busy || dirty){ g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,innerWidth,innerHeight); } dirty = busy;
+    if(!calm && !w3){ // birds: a small flock now and then, high in the sky, wings beating
       if(t>nextBird && !indoor){ nextBird=t+9000+Math.random()*9000; const dir=Math.random()<.5?1:-1, y0=innerHeight*(.06+Math.random()*.16), n=3+Math.floor(Math.random()*3);
         for(let i=0;i<n;i++) birds.push({x:dir>0?-40-i*28:innerWidth+40+i*28, y:y0+(i%2)*14+i*5, v:dir*(48+Math.random()*10), ph:Math.random()*6, s:5+Math.random()*3}); }
       g.globalCompositeOperation='source-over'; g.strokeStyle='rgba(30,40,70,.55)'; g.lineWidth=1.6; g.lineCap='round';
