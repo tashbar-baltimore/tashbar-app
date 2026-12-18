@@ -902,7 +902,7 @@
      },
      {
       "skill": "Adding a suffix: double the last letter or not",
-      "lesson": "",
+      "lesson": "/g6-words/ws16.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G6.U16",
       "game": "Snowline"
@@ -911,28 +911,28 @@
     "7": [
      {
       "skill": "Latin roots spir, flect and fract",
-      "lesson": "",
+      "lesson": "/g7-words/ws1.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G7.U01",
       "game": "Snowline"
      },
      {
       "skill": "Latin roots ced, cede, ceed and cess",
-      "lesson": "",
+      "lesson": "/g7-words/ws2.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G7.U02",
       "game": "Snowline"
      },
      {
       "skill": "Latin roots voc, voke, cap and cept",
-      "lesson": "",
+      "lesson": "/g7-words/ws3.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G7.U03",
       "game": "Snowline"
      },
      {
       "skill": "Greek roots chron, auto, micro, photo",
-      "lesson": "",
+      "lesson": "/g7-words/ws4.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G7.U04",
       "game": "Snowline"
@@ -3521,14 +3521,14 @@
       "lesson": "/grammar/g3-4.html",
       "source": "her Grade 3 grammar book, lesson 5",
       "code": "GRAM.L03.03",
-      "game": "The Switch Yard (Level 3 line to come: command or fragment)"
+      "game": "The Switch Yard, line CF3 Bake It Now"
      },
      {
       "skill": "Exclamations",
       "lesson": "/grammar/g3-5.html",
       "source": "her Grade 3 grammar book, lesson 6",
       "code": "GRAM.L03.04",
-      "game": "The Switch Yard (Level 3 line to come: the four kinds)"
+      "game": "The Switch Yard, line EX3 How Sweet It Is"
      },
      {
       "skill": "Punctuating commands and exclamations",
@@ -3563,21 +3563,21 @@
       "lesson": "/grammar/g3-10.html",
       "source": "her Grade 3 grammar book, lesson 12",
       "code": "GRAM.L03.08",
-      "game": "The Switch Yard (Level 3 line to come: find the predicate)"
+      "game": "The Switch Yard, line PD3 Where the Predicate Starts"
      },
      {
       "skill": "Compound predicates",
       "lesson": "/grammar/g3-11.html",
       "source": "her Grade 3 grammar book, lesson 13-14 (two book lessons: the second, a review, goes to the game)",
       "code": "GRAM.L03.09",
-      "game": "The Switch Yard (Level 3 line to come: two predicates)"
+      "game": "The Switch Yard, line TP3 Two Jobs, One Boy"
      },
      {
       "skill": "Simple sentences",
       "lesson": "/grammar/g3-12.html",
       "source": "her Grade 3 grammar book, lesson 15",
       "code": "GRAM.L03.10",
-      "game": "The Switch Yard (Level 3 line to come: simple or not)"
+      "game": "The Switch Yard, line SM3 Simple or Not?"
      },
      {
       "skill": "Compound sentences",

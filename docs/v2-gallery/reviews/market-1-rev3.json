@@ -1,0 +1,35 @@
+{
+ "batch": "MARKET-1",
+ "reviewer": "REV3 (session_018i8rBvUyK3ggNF77eCW9yY, built none of Market Street)",
+ "date": "2026-12-18",
+ "kind": "review and GDIR score",
+ "how": "Read bank.js line by line and worked every errand kind by hand: len (the trap ribbon starts further in so its end looks longer; the longest is still L), tset/tread (3 different times; at half past the game draws the short hand halfway, ang() in game.js), count (total, coin count, total ±5: always 3 different), pay (any tray that makes the price), put (plus-shaped open cells; beside takes both sides; between always the middle), units, diff (d, d±1, the long ribbon: never equal since b ≥ 2), sides (3 different side counts), sname (never rectangle beside a square), graph (three3 keeps 3 different choices above 0). node v2/tests/market.js: 0 fails (bank 7 shops x 400 errands, 7 full runs at 1366 with 2 misses, 7 starts at 390, the ring map). Looked at (MK_SHOTS) clock set and coins miss and payoff at 1366, graph miss and cubes miss at 390.",
+ "wrong_answers": [],
+ "scores": {
+  "1 story": 3,
+  "2 suspense": 3,
+  "3 movement": 2,
+  "4 graphics": 3,
+  "5 feel": 4,
+  "6 mistakes": 4,
+  "7 new": 3,
+  "8 progress": 3,
+  "9 sound": 3,
+  "10 skill": 4
+ },
+ "score_notes": {
+  "3 movement": "The world does not move: Eli's wagon is a face in a circle sliding along a row of dots above the painting; the street, the shops and the cart never move as he works. Lower than the self-score (3).",
+  "9 sound": "Not heard in a headless run; scored from the code (voice lines, a bell, music), same as the self-score."
+ },
+ "notes": [
+  "Every shop is a card over a painting: the math is right and clear, but nothing in the street reacts to it (the ribbon shop, the clock tower and the stall stay still). A right answer could put the ribbon in Eli's wagon, ring the painted tower bell, fill the stall's basket.",
+  "The tower clock above the tset card mirrors his own hands as he sets them, so it adds nothing; it could stay on the old time and swing to his time when he rings the bell.",
+  "Payoff and title use the cast cut-outs on paintings (stand-ins until order GAME8 arrives): fine for now, listed in the HANDOFF."
+ ],
+ "top3_for_builder": [
+  "3 movement: make Eli's wagon a real cart that rolls down the painted street from shop to shop (and back one shop on a miss), not a face on a dot bar.",
+  "2 suspense: the street clock toward Shabbos that moves with each errand (already on your list): the last 3 errands should feel the clock.",
+  "4 graphics: when the order arrives, the shop fronts around each card, so each errand happens in its shop, not on a card over a painting."
+ ],
+ "result": "Pass (rules and answers): 0 wrong in 7 shops; GDIR: movement 2, story, suspense, graphics, new, progress, sound 3; feel, mistakes, skill 4."
+}
