@@ -66,6 +66,7 @@ body:not(.flat) .brand{display:none}
 #signin.shake{animation:shake .4s}
 @keyframes shake{20%{margin-left:-10px}40%{margin-left:9px}60%{margin-left:-6px}80%{margin-left:4px}}
 .demo{position:fixed;left:50%;top:10px;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(27,20,64,.78);color:#fff;font:600 13px/1.2 var(--sans)}
+@media (max-width:700px){.demo{top:auto;bottom:2px;font-size:10px;padding:2px 8px;white-space:nowrap;z-index:50;pointer-events:none;opacity:.85}}
 /* ---- home ---- */
 .top{position:fixed;left:20px;right:20px;top:14px;display:flex;align-items:center;gap:14px}
 .hello{display:flex;flex-direction:column;line-height:1.05;text-shadow:0 1px 0 rgba(255,255,255,.75)}
@@ -101,12 +102,40 @@ body:not(.flat) .brand{display:none}
  /* HoS 2026-12-13: no today's-lesson card on the screen ("We don't need that"); the middle door is today's lesson. Kept for the keyboard only */
  body:not(.flat) #home .tag[data-door="@today"]{opacity:0!important} body:not(.flat) #home .tag[data-door="@today"]:focus-within{opacity:1!important}
 }
+.darrow{display:none;position:fixed;bottom:26px;z-index:6;width:52px;height:52px;border:0;border-radius:50%;padding:0 0 4px;color:#fff;font:400 38px/1 var(--serif);cursor:pointer;
+ background:rgba(16,28,72,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 2px #E2B65A,0 8px 20px rgba(0,0,0,.3)}
+.darrow.l{left:18px}.darrow.r{right:18px}.darrow:active{background:rgba(40,60,130,.8)}
 .flash{position:fixed;inset:0;z-index:50;pointer-events:none;display:none;background:radial-gradient(circle at 50% 46%,#fff 0,#FFF6D8 35%,#F8DC8E 75%,#E9B95A 100%)}
+/* ---- Lane 3: the gold Start on the Morning Door's step (road.js places it), only while core work waits ---- */
+#home .mstep{z-index:3}
+body.haswork #home .tag[data-door="@today"]{display:none!important}   /* the one gold Start is the one on the step */
+#home .mstep .gold{padding:13px 34px;font-size:21px;animation:mstep 3.2s ease-in-out infinite}
+@keyframes mstep{0%,100%{box-shadow:0 4px 0 #A8740F,0 10px 22px rgba(120,80,0,.35),0 0 0 0 rgba(255,214,110,0),inset 0 1px 0 rgba(255,255,255,.7)}50%{box-shadow:0 4px 0 #A8740F,0 10px 22px rgba(120,80,0,.35),0 0 26px 8px rgba(255,214,110,.6),inset 0 1px 0 rgba(255,255,255,.7)}}
+body:not(.atdoors):not(.flat) #home .mstep{visibility:hidden!important}
+@media (max-aspect-ratio:1/1){ body:not(.flat) #home .mstep{position:fixed;left:50%;top:auto;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%)!important} }
+body.flat #home .mstep{position:fixed;left:50%;bottom:24px;top:auto;transform:translateX(-50%)!important}
+@media (prefers-reduced-motion:reduce){#home .mstep .gold{animation:none}}
+.page.room3d .today-back{position:absolute;z-index:7;left:18px;top:62px}
+.page.room3d .home{z-index:8}
 /* ---- a hall (and today's lesson) ---- */
 .page{position:fixed;inset:0;z-index:40;overflow-y:auto;background:#FBF6EC}
+body.quick .page{animation:qfade .3s ease-out}@keyframes qfade{from{opacity:0}}   /* staff: one short fade into Headquarters */
 .page .home{position:absolute;z-index:2;left:18px;top:16px}
 .adult #home .tag[data-door="@today"]{display:none!important}
-body:not(.flat) #home .halls .tag.wingtag{position:fixed;left:50%;top:auto;bottom:8vh;transform:translateX(-50%);opacity:1!important;z-index:5} #home .wingtag .gold{white-space:nowrap;font-size:1.15em;padding:.85em 2.2em}
+body:not(.flat) #home .halls .tag.wingtag{position:fixed;left:0;top:0;opacity:1!important;z-index:5;transform-origin:0 0}
+/* the doorway (HoS 2026-12-15): warm light from inside the door, and a carved marble step plaque with incised gold letters */
+#home .doorway{all:unset;box-sizing:border-box;display:block;position:relative;width:100%;height:100%;cursor:pointer;border-radius:4px;-webkit-tap-highlight-color:transparent}
+#home .doorway .dglow{position:absolute;inset:0;border-radius:3px;overflow:hidden;box-shadow:inset 0 0 0 1.5px rgba(255,226,140,.9),inset 0 0 28px rgba(255,214,120,.55);pointer-events:none}
+#home .doorway .dglow::after{content:'';position:absolute;top:-10%;bottom:-10%;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,246,210,.0) 20%,rgba(255,240,190,.75) 50%,rgba(255,246,210,0) 80%,transparent);animation:dsheen 3.4s ease-in-out infinite}
+#home .doorway:hover .dglow,#home .doorway:focus-visible .dglow{box-shadow:inset 0 0 0 3px #FFE08A,inset 0 0 44px rgba(255,226,150,.85)}
+@keyframes dsheen{0%,35%{left:-60%}75%,100%{left:115%}}
+#home .doorway .dplaque{position:absolute;left:50%;top:auto;bottom:28%;transform:translateX(-50%);white-space:nowrap;padding:.4em 1.1em .36em;font:700 clamp(11px,1.05vw,16px)/1 Georgia,'Times New Roman',serif;letter-spacing:.34em;text-transform:uppercase;
+ color:#B8862A;background:linear-gradient(180deg,#FBF8F1,#E9E2D3 55%,#DCD3C0);border-radius:3px;
+ box-shadow:inset 0 1px 0 #fff,inset 0 -2px 3px rgba(120,95,50,.25),0 0 0 1.5px #C9A24A,0 0 0 4px #F4EEDF,0 0 0 5.5px #B88E36,0 6px 14px rgba(40,30,10,.35);
+ text-shadow:0 1px 0 rgba(255,255,255,.95),0 -1px 0 rgba(90,60,10,.55);background-clip:padding-box}
+#home .doorway .dname{display:none}
+@media (prefers-reduced-motion:reduce){#home .doorway .dglow::after{animation:none;display:none}}
+body.flat #home .doorway{width:auto;height:auto;display:inline-block} body.flat #home .doorway .dglow{display:none} body.flat #home .doorway .dplaque{position:static;transform:none;display:inline-block;letter-spacing:.18em} body.flat #home .doorway .dname{display:inline}
 body.flat #home .wingtag{position:static}
 .page.room3d{overflow:hidden;background:#EADBC0 center/cover no-repeat;animation:roomin .45s ease-out}
 @keyframes roomin{from{opacity:0}to{opacity:1}}
@@ -117,6 +146,12 @@ body.flat #home .wingtag{position:static}
 .room3d::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(25,14,4,.5),rgba(25,14,4,0) 22%,rgba(25,14,4,0) 66%,rgba(25,14,4,.62))}
 .room3d>*:not(.rcv){z-index:2}
 .room3d .rhead{position:absolute;left:0;right:0;top:12px;text-align:center;pointer-events:none}
+.room3d .rfind{position:absolute;right:14px;top:12px;z-index:6;width:min(300px,46vw)}
+.room3d .rfind input{width:100%;box-sizing:border-box;border:0;border-radius:999px;padding:10px 16px 10px 38px;font:700 15px var(--sans);color:#2A2016;background:#FFFBEF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='6.5' fill='none' stroke='%23946B1E' stroke-width='2.6'/%3E%3Cpath d='M15 15l6 6' stroke='%23946B1E' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") 13px 50%/17px no-repeat;box-shadow:0 0 0 2px #C9A04A,0 6px 18px rgba(0,0,0,.35)}
+.room3d .rfres{display:flex;flex-direction:column;gap:4px;margin-top:6px}.room3d .rfres:empty{display:none}
+.room3d .rfres button{display:flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:8px 12px;background:#FFFBEF;font:700 15px var(--sans);color:#2A2016;text-align:left;cursor:pointer;box-shadow:0 0 0 1.5px rgba(201,160,74,.8),0 4px 12px rgba(0,0,0,.3)}.room3d .rfres button:hover,.room3d .rfres button:focus{background:#FFF0C8}
+.room3d .rfres .tnone{background:#FFFBEF;border-radius:12px;padding:8px 12px}
+@media (max-width:640px){ .room3d .rfind{top:12px;right:10px;width:calc(100% - 110px)} }
 .room3d .rcrumb{display:block;min-height:16px;font:700 13px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#FFE7A8;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .room3d .rback{position:absolute;left:104px;top:16px}
 .room3d .rtitle{position:relative;margin:2px 0 0;text-align:center;pointer-events:none;font:700 40px/1 var(--caps);letter-spacing:.08em;text-transform:uppercase;
@@ -130,18 +165,23 @@ body.flat #home .wingtag{position:static}
  background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 8px 20px rgba(0,0,0,.25)}
 .room3d .rarrow:hover{background:rgba(255,226,150,.32)} .room3d .rarrow.l{left:18px} .room3d .rarrow.r{right:18px}
 .room3d .rlist{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (max-width:640px){ .room3d .rhead{top:60px} .room3d .rtitle{font-size:28px} .room3d .rname b{font-size:26px} .room3d .rarrow{top:auto;bottom:22px;width:46px;height:46px} }
+@media (max-width:640px){ .room3d .rhead{top:60px} .room3d .rhead::before{content:'';position:absolute;left:50%;top:-14px;width:min(94vw,420px);height:calc(100% + 26px);transform:translateX(-50%);border-radius:999px;background:radial-gradient(closest-side,rgba(28,14,2,.55),rgba(28,14,2,0))} .room3d .rtitle{font-size:28px;filter:drop-shadow(0 0 1.5px rgba(40,18,0,.95)) drop-shadow(0 2px 2px rgba(40,20,0,.8)) drop-shadow(0 0 14px rgba(0,0,0,.45))} .room3d .rname b{font-size:26px} .room3d .rarrow{top:auto;bottom:22px;width:46px;height:46px} }
 /* ---- no 3D, and phones ---- */
 body.flat #world{display:none}
 body.flat .tag{position:static;transform:none!important}
 body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;display:flex;flex-wrap:wrap;gap:16px;align-content:flex-start;justify-content:center}
 @media (max-aspect-ratio:1/1){
  body:not(.flat) #home .tag[data-door="@today"]{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ /* phones (HoS 2026-12-17): no buttons under the palace. The doors are the buttons: swipe or the arrows move along the front, a tap goes in.
+    The hall names stay as keyboard targets only, seen while one has focus. */
  #home .doors{position:fixed;left:10px;right:10px;bottom:10px;display:flex;flex-direction:column;gap:8px}
  #home .tag{position:relative;transform:none!important}
  #home .halls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  #home .hall{width:100%}
- body:not(.flat) #home .halls .tag.wingtag{position:static!important;grid-column:1/-1} #home .wingtag .gold{width:100%}
+ body:not(.flat) #home .halls .tag:not(.wingtag){position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ body:not(.flat) #home .halls .tag:not(.wingtag):focus-within{position:fixed!important;left:50%;top:auto!important;bottom:calc(22px + env(safe-area-inset-bottom));translate:-50% 0;width:max-content;max-width:calc(100% - 172px);height:auto;overflow:visible;clip-path:none}   /* look log B5: the name he moved to stands between the arrows, never under one */
+ body.atdoors:not(.flat):not(.adult):not(.locked) #home .darrow{display:block}   /* only while he stands at the doors: never on the coins, the walk or inside a hall */
+ body:not(.flat) #home .halls .tag.wingtag{position:fixed!important;transform-origin:0 0} #home .halls .tag.wingtag .doorway{width:100%;height:100%}
  .sign-today{max-width:none}
 }
 @media (max-width:700px){
@@ -191,6 +231,7 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 .tpick{max-height:230px;overflow-y:auto;padding:4px 2px}
 .trow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 16px;margin:0 0 10px;border-radius:16px;
  background:linear-gradient(180deg,#FFFFFF,#FFFAEE);box-shadow:0 4px 12px rgba(80,50,10,.10),inset 0 0 0 1.5px rgba(201,160,74,.45),inset 4px 0 0 #D9AE52}
+.trow > img{width:40px;height:40px;flex:0 0 40px;object-fit:contain}   /* look log N12: a small picture on each of the teacher's own lessons and worksheets */
 .trow b{flex:1 1 200px}
 .trow small{color:var(--soft);font-weight:700}
 .trow.alert{box-shadow:0 4px 12px rgba(80,50,10,.10),inset 0 0 0 1.5px rgba(201,160,74,.45),inset 4px 0 0 #D9643A}
@@ -295,6 +336,8 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 .cpad button{height:58px;border:0;border-radius:12px;cursor:pointer;font:900 24px/1 var(--sans);color:#222;background:linear-gradient(180deg,#FFFFFF,#DCE0E5);box-shadow:0 4px 0 #8C939C,0 6px 10px rgba(0,0,0,.35)}
 .cpad button:active{transform:translateY(4px);box-shadow:none}.cpad .cok{color:#fff;background:linear-gradient(180deg,#4CCB6E,#23963F);box-shadow:0 4px 0 #17652A}.cpad .cclr{font-size:15px;color:#8A2A00}
 .cpinbox{display:block;margin:0 auto;width:220px;text-align:center;font:900 30px/1 ui-monospace,Menlo,monospace;letter-spacing:.5em;padding:10px;border:0;border-radius:10px;background:#0E1A12;color:#7CFF9A;box-shadow:inset 0 2px 8px rgba(0,0,0,.8)}
+.cwait{margin-left:6px;padding:1px 7px;border-radius:9px;background:#C8341C;color:#fff;font:700 10px/1.6 system-ui,sans-serif;letter-spacing:.02em}
+.cpick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;justify-content:center;margin:0 auto 12px;max-width:520px;padding:10px 14px;border-radius:12px;background:#FFF6DC;border:2px dashed #C8962E;text-align:left}.cpick b{font:700 15px/1.2 Georgia,serif;color:#5A3A10}.cpick span{flex:1 1 180px;font:600 13px/1.3 system-ui,sans-serif;color:#4A3A22}
 .crail{position:relative;display:flex;gap:14px;overflow-x:auto;padding:26px 6px 14px;margin:6px 0}
 .crail::before{content:"";position:absolute;left:0;right:0;top:8px;height:12px;border-radius:6px;background:linear-gradient(180deg,#F2F4F6,#9AA1AB 60%,#6B727C);box-shadow:0 3px 6px rgba(0,0,0,.3)}
 .cslip{position:relative;flex:0 0 190px;padding:16px 12px 12px;background:#FFFEF7;color:#2A2A2A;font:600 14px/1.35 ui-monospace,Menlo,Consolas,monospace;box-shadow:0 8px 14px rgba(0,0,0,.25);transform:rotate(-1deg)}
@@ -303,6 +346,13 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 .csl-num{font:900 26px/1 var(--sans);color:#B3170F}.csl-name{margin:4px 0;font:800 15px/1.2 var(--sans)}.csl-items{padding:6px 0;border-top:1.5px dashed #BBB;border-bottom:1.5px dashed #BBB}
 .csl-st{position:absolute;top:12px;right:10px;padding:2px 8px;border:2.5px solid #2E9A48;border-radius:4px;color:#2E9A48;font:900 13px/1 var(--sans);letter-spacing:.12em;transform:rotate(8deg)}
 .csl-btns{display:flex;flex-direction:column;gap:6px;margin-top:10px}.csl-btns button{width:100%}
+.lplay{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:#0F1430}
+.lbar{display:flex;align-items:center;gap:14px;padding:8px 14px;min-height:56px;background:linear-gradient(180deg,#1B2350,#11173A);box-shadow:0 2px 0 #C9A04A}
+.ltitle{display:flex;flex-direction:column;min-width:0}.ltitle small{font:700 12px/1.2 var(--sans);color:#E9C977;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ltitle b{font:800 18px/1.2 var(--caps);color:#FFF4D6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lframe{flex:1;width:100%;border:0;background:#fff}
+.ldone{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,20,48,.72)}.ldone[hidden]{display:none}
+.ldcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 34px;border-radius:22px;background:linear-gradient(180deg,#FFFDF6,#FBF2DC);box-shadow:inset 0 0 0 2px #C9A04A,0 10px 40px rgba(0,0,0,.4);text-align:center;max-width:min(92vw,440px)}
+.ldcard small{font:800 12px/1 var(--caps);letter-spacing:.12em;text-transform:uppercase;color:#7A5A1C}.ldcard h2{margin:0;font:800 30px/1.15 var(--caps);color:#2A1C05}.ldscore b{font:800 34px/1 var(--caps);color:#2E7A3A}.ldcard p{margin:0;font:600 15px/1.3 var(--sans);color:var(--soft)}
 .bvault{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px;border-radius:18px;background:radial-gradient(120% 140% at 50% 0%,#2B3A78,#141B3F);color:#F7E7B4;box-shadow:inset 0 0 0 2px #C9A04A,0 6px 22px rgba(20,27,63,.35);text-align:center}
 .bvault small{font:800 12px/1 var(--caps);letter-spacing:.14em;text-transform:uppercase;color:#E9C977}.bvault b{font:800 48px/1.05 var(--caps);color:#FFE7A0;text-shadow:0 2px 0 #6A4A10}.bvault span{font:600 14px/1.3 var(--sans);color:#E8DDBE}
 .bweek{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;height:150px;align-items:end;padding:10px 12px 0;border-radius:14px;background:#FFFDF6;box-shadow:inset 0 0 0 1.5px rgba(201,160,74,.45)}
@@ -322,6 +372,10 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 .kboy{width:100%;border:0;cursor:pointer;text-align:left;font:inherit}.kpages{display:flex;flex-direction:column;gap:14px;margin-top:10px}.kpage{width:100%;max-width:760px;height:auto;border-radius:10px;box-shadow:0 2px 14px rgba(0,0,0,.18);background:#fff}
 @media (max-width:700px){.mrow.mh{display:none}.mrow{grid-template-columns:1fr 1fr 1fr}.mname{grid-column:1/-1}.mrow>span[data-l]::before{content:attr(data-l);display:block;font:700 10px/1.2 var(--sans);color:var(--soft);text-transform:uppercase}.mrow>span[data-l="Needs you"]{grid-column:1/-1}}
 .pson-top{display:flex;align-items:center;gap:14px;margin:4px 0 14px}.pbig{width:56px;height:56px;font-size:20px}
+.bdesk{margin-top:16px;padding:14px 16px;border-radius:16px;background:linear-gradient(180deg,#FFFDF6,#F8EDD3);box-shadow:inset 0 0 0 1.5px rgba(201,160,74,.6),0 6px 18px rgba(80,55,10,.08)}
+.bdo{display:flex;gap:10px;flex-wrap:wrap}.bdesk h3 small{display:block;margin-top:2px;letter-spacing:0;text-transform:none}.bcode{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(201,160,74,.6);display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bcode p{margin:0;flex:1 1 220px}
+.bcode.done{flex-direction:column;align-items:flex-start;gap:2px}.bcode.done p{flex:none}.bbig{font:800 44px/1.1 var(--caps);letter-spacing:.18em;color:#5A3A08}
+.tchips button.off{background:#FDECEC!important;box-shadow:inset 0 0 0 1.5px #E7A0A0!important;color:#8A1C1C}
 .pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.pstats div{padding:14px;border-radius:14px;background:linear-gradient(180deg,#FFFDF6,#FBF2DC);box-shadow:inset 0 0 0 1.5px rgba(201,160,74,.55)}
 .pstats b{display:block;font:800 30px/1 var(--caps);color:#5A3A08}.pstats span{font:700 13px/1.25 var(--sans);color:var(--soft)}
 .pdot{width:14px;height:14px;border-radius:50%;flex:0 0 14px;box-shadow:0 0 0 3px rgba(0,0,0,.06)}.pbell{font-size:20px}
@@ -373,6 +427,8 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
   <div class="tag" data-door="@today"><section class="card sign-today" aria-label="My Learning"><small>My Learning · today</small><h2 id="t-name"></h2><p id="t-sub"></p><button type="button" class="gold" data-go="@today">Start</button></section></div>
   <div class="halls"></div>
  </nav>
+ <div class="tag mstep" id="mstep" hidden><button type="button" class="gold" data-go="@today" aria-label="Start: my work for today">Start</button></div>   <!-- Lane 3: the one gold Start, on the Morning Door's step, only while core work waits -->
+ <button type="button" class="darrow l" aria-label="The door to the left" tabindex="-1">&#8249;</button><button type="button" class="darrow r" aria-label="The door to the right" tabindex="-1">&#8250;</button>
 </main>
 
 <div class="flash" id="flash" aria-hidden="true"></div>
@@ -380,6 +436,7 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 
 <script type="module">
 const DEMO = new URLSearchParams(location.search).has('demo');
+import('./royal/sound.js').then(m => m.default.button(document.querySelector('#home .me'))).catch(() => {});   /* Lane 5: the palace's sounds and the speaker button beside Sign out (docs/world-home/SOUND.md) */
 const API = '__V2_API_URL__';
 const HALLS = [
  {id:'map', name:'The Arena', css:'#1E40AF', pic:'world-r-room-arena', ic:'/pics/ycw-ic-arena.webp', head:'/pics/world-r-room-arena.webp',
@@ -390,7 +447,7 @@ const HALLS = [
  {id:'library', name:'My Library', css:'#9F1239', pic:'world-r-room-library', ic:'/pics/ycw-ic-library.webp', head:'/pics/world-r-room-library.webp',
   rooms:[['Read for fun','/pics/ycw-ic-library.webp'],['For me','/pics/ycw-ic-detective.webp'],['Homework','/pics/ycw-ic-work.webp']]},
  {id:'bank', name:'My Money', css:'#047857', pic:'world-r-room-money', ic:'/pics/ycw-ic-bank.webp', head:'/pics/world-r-room-money.webp',
-  rooms:[['The Bank','/pics/ycw-ic-bank.webp',null,null,'bank'],['The Store','/pics/ycb-ic-store.webp',null,null,'store'],['The Canteen','/pics/ycb-ic-canteen.webp',null,null,'canteenKid'],['Locked prizes','/pics/ycb-ic-lock.webp',null,null,'prizes']]},
+  rooms:[['The Canteen','/pics/ycb-ic-canteen.webp',null,null,'canteenKid'],['The Bank','/pics/ycw-ic-bank.webp',null,null,'bank'],['The Store','/pics/ycb-ic-store.webp',null,null,'store'],['Locked prizes','/pics/ycb-ic-lock.webp',null,null,'prizes']]},   /* the Canteen first: a boy's most used place (HoS 2026-12-16) */
  {id:'profile', name:'My Room', css:'#6D28D9', pic:'world-r-room-me', ic:'/pics/ycw-ic-profile.webp', head:'/pics/world-r-room-me.webp',
   rooms:[['Talk to my Rebbe','/pics/ycw-ic-talk.webp',null,null,'talk'],['Music','/pics/ycw-ic-music.webp'],['Olam Haba','/pics/ycw-ic-calm.webp'],['My trophies','/pics/ycw-ic-trophy.webp'],['My Passport','/pics/ycw-ic-passport.webp']]}];
 /* the courses inside Electives (HoS 2026-12-13). A fourth item true = this course still borrows a near icon; its own is in picture order 6 */
@@ -419,52 +476,19 @@ function call(fn, ...args) {
   .then(r => r.json()).then(j => { if (!j || !j.ok) throw new Error((j && j.error) || 'no answer'); return j.result; });
 }
 async function signIn(c) {
- if (DEMO) return c === '7777' ? {kind:'staff', name:'Preview Rebbe'} : c === '5555' ? {kind:'parent', name:'Preview Parent'} : c === '2222' ? {kind:'kid', name:'Preview Crew', money:12.5, today:null, crew:true} : c === '1111' ? {kind:'kid', name:'Preview Boy', money:12.5, today:null, cls:{id:'r1', clsName:'5th grade Math', name:'Factor Hunt', skill:'MATH.L05.03', skills:['MATH.L05.03'], by:'Preview Rebbe', until:Date.now() + 25 * 60000}} : {kind:'kid', name:'Preview Boy', money:12.5, today:{name:'Factor Hunt', sub:'Math · 0 of 3 done'}};   /* preview: 7777 staff, 5555 a parent, 1111 a boy in a locked class, 2222 a Canteen Crew boy, any other code a boy */
+ if (DEMO) return demoSignIn(c);
  const r = await call('msSignInCode', c);
  if (!r || !r.ok) return null;
  if (r.role === 'staff' || r.role === 'parent') return {kind:r.role, name:r.name || '', token:r.token};
  if (r.role !== 'kid') return null;
  let money = null; try { const L = await call('msLoad', r.token); const st = L && L.states && L.states[r.sid]; if (st && typeof st.balance === 'number') money = st.balance; } catch (e) {}
  let cls = null; try { const m = await call('tmMine', r.token); if (m && m.until > Date.now() && (m.skills || m.skill)) cls = m; } catch (e) {}   /* his teacher's class locks him to its lessons */
- return {kind:'kid', token:r.token, sid:r.sid, name:r.name, money, today:null, cls};
+ let grade = null; try { const m = await call('kmMyMap', r.token); if (m && m.grade != null && m.grade !== '') grade = Number(m.grade); } catch (e) {}   /* the lesson player shows only his grade's lessons */
+ return {kind:'kid', token:r.token, sid:r.sid, name:r.name, money, today:null, cls, grade};
 }
 
 /* ---------- staff and parent tools (HoS 2026-12-14 audit: one door per job; docs/world-home/STAFF-PARENT-AUDIT.md) ---------- */
-const DEMO_API = (() => {   /* the preview's made-up school; nothing is saved */
- const boys = ['Dovid S.', 'Moshe L.', 'Yosef R.', 'Ari B.', 'Shmuel K.', 'Eli T.', 'Chaim G.', 'Yehuda M.'].map((n, i) => ({id:'P' + i, name:n}));
- const classes = [{id:'c1', name:'5th grade Math', sids:['P0', 'P1', 'P2', 'P3']}, {id:'c2', name:'5th grade Reading', sids:['P4', 'P5', 'P6', 'P7']}];
- const cat = [['MATH.L05.03', 'Factor Hunt: find all the factors of a number'], ['MATH.L05.04', 'Prime or not: sort numbers by their factors'], ['MATH.L05.07', 'Adding fractions with unlike denominators'],
-  ['READ.L05.02', 'Main idea: what is the passage mostly about'], ['READ.L05.05', 'Cause and effect in a story'], ['WRIT.L05.01', 'A strong opening sentence']];
- let run = [];
- return {
-  crClasses: () => ({classes, boys}), crCatalog: () => cat, crLessons: () => DEMO_API._mine, _mine: [{id:'m1', title:'My review: factors and multiples', intro:'', qs:[{q:'Which is a factor of 12?', right:'4', wrong:['5', '7'], how:'A factor divides 12 with nothing left over.'}]}], _sheets: [{id:'s2', skill:'SHEET.s2', title:'Adding fractions', kind:'text', pages:1, mine:true, by:'Preview Rebbe', lines:['What is a fraction with the same bottom number called? Write it.', 'Add: 3/8 + 2/8', 'How do you add 1/2 + 1/4? Show your steps.', 'Draw a picture of 3/4 of a pizza.']}, {id:'s1', skill:'SHEET.s1', title:'Fractions page 12', kind:'pages', pages:2, mine:true}], crRunning: () => run.filter(r => r.until > Date.now()),
-  crStartClass: (t, cid, skills, min) => { const c = classes.find(x => x.id === cid); run = run.filter(r => r.cls !== cid); run.push({id:'r' + Date.now(), cls:cid, clsName:c.name, skills, name: skills.length === 1 ? (cat.find(x => x[0] === skills[0]) || [0, 'My own lesson'])[1].split(':')[0] : c.name, sids:c.sids, until:Date.now() + min * 60000}); return run; },
-  tmExtend: (t, id, m) => { run.forEach(r => { if (r.id === id) r.until += m * 60000; }); return run; }, crEndClass: (t, id) => { run = run.filter(r => r.id !== id); return run; },
-  libApply: (t, req) => ({ok:true, msg: (req.action === 'unassign' ? 'Took back ' : 'Gave ') + (req.cards.length === 1 ? 'one lesson' : req.cards.length + ' lessons') + (req.action === 'unassign' ? ' from ' : ' to ') + req.boys.length + ' boys' + (req.due && req.action !== 'unassign' ? ', due ' + new Date(req.due + 'T12:00').toLocaleDateString([], {weekday:'long', month:'short', day:'numeric'}) : '') + '.', undo: req.action === 'assign' ? {action:'unassign', boys:req.boys, cards:req.cards} : null}),
-  crSaveLesson: (t, l) => { const L = DEMO_API._mine; const i = L.findIndex(x => x.id === l.id); const x = {...l, id: l.id || 'm' + Date.now()}; if (i >= 0) L[i] = x; else L.push(x); return L; },
-  crDeleteLesson: (t, id) => { DEMO_API._mine.splice(DEMO_API._mine.findIndex(x => x.id === id), 1); return DEMO_API._mine; },
-  ycStudyBoard: (t, sids) => ({boys: sids.map((sid, i) => ({id:sid, name:boys.find(b => b.id === sid).name, grade:5, levels:{MATH:{lv:5}, READ:{lv: i % 2 ? 4 : 5}, LANG:{lv:4}}, yday:[2, 0, 1, 3][i % 4],
-   stuck: i === 1 ? [{k:'MATH', id:'MATH.L05.07', name:'Adding fractions with unlike denominators'}] : [], ready: i === 3 ? ['READ'] : []}))}),
-  sgBoy: (t, sid) => ({id:sid, name:boys.find(b => b.id === sid).name, mm:7, mt:41, cells:{MATH:{level:5, status: sid === 'P1' ? 'red' : 'green', now:'MATH.L05.07'}, READ:{level:5, status:'yellow', now:'READ.L05.05'}, LANG:{level:4, status:'green', now:'WRIT.L05.01'}, SCI:{level:0, status:'gray', now:''}, HEB:{level:3, status:'green', now:''}}}),
-  ycSheetWork: (t, id) => ({sheet:DEMO_API._sheets.find(s => s.id === id), boys: id === 's2' ? [{sid:'P0', name:'Dovid S.', status:'done', at:Date.now() - 36e5}, {sid:'P1', name:'Moshe L.', status:'started', at:Date.now() - 6e5}, {sid:'P2', name:'Yosef R.', status:'done', at:Date.now() - 72e5}] : []}),
-  ycSheetAnswer: (t, id, sid) => ({sheet:DEMO_API._sheets.find(s => s.id === id), status: sid === 'P1' ? 'started' : 'done', at:Date.now() - 36e5,
-   work:{pages:[{t:[{x:900, y:2350, v:'Fractions with the same bottom number'}, {x:900, y:3800, v:'3/8 + 2/8 = 5/8'}, {x:900, y:5250, v:'Make the bottoms the same: 1/2 = 2/4'}],
-    s:[{c:'#C0392B', w:30, p:[8200, 3700, 8500, 4050, 9100, 3300]}, {c:'#1E3A8A', w:22, p:[900, 6800, 1400, 6950, 2000, 6800, 2600, 6950, 3200, 6800]}]}]}}),
-  ycSheetReopen: (t, id, sid) => DEMO_API.ycSheetWork(t, id),
-  ycSheets: () => DEMO_API._sheets, ycSheetNew: (t, x) => { const id = 's' + Date.now(); DEMO_API._sheets.unshift({id, skill:'SHEET.' + id, title:x.title, kind:x.kind, lines:x.lines, pages: x.kind === 'text' ? 1 : 0, mine:true}); return {id}; },
-  ycSheetPage: () => ({ok:true}), ycSheetReady: (t, id, n) => { const s = DEMO_API._sheets.find(x => x.id === id); if (s) s.pages = n; return DEMO_API._sheets; },
-  ycSheetDelete: (t, id) => { DEMO_API._sheets.splice(DEMO_API._sheets.findIndex(x => x.id === id), 1); return DEMO_API._sheets; },
-  crInbox: () => DEMO_API._inbox, _inbox: [
-   {id:'m1', at:new Date(Date.now() - 36e5).toISOString(), from:'Mrs. Stern (parent of Dovid S.)', sid:'P0', parent:true, read:false, text:'Dovid said fractions are hard for him this week. Is there something we can practice at home?', reply:null},
-   {id:'m2', at:new Date(Date.now() - 5e6).toISOString(), from:'Moshe L.', sid:'P1', parent:false, read:false, text:'Can I do the next math lesson? I finished the factors one.', reply:null},
-   {id:'m3', at:new Date(Date.now() - 9e7).toISOString(), from:'Mr. Rosen (parent of Yosef R.)', sid:'P2', parent:true, read:true, text:'Yosef will be picked up early on Thursday for a simcha.', reply:{text:'Thank you for letting me know. Mazel tov!', at:new Date(Date.now() - 8e7).toISOString()}}],
-  crMarkRead: () => true, crReply: (t, id, text) => ({ok:true, reply:{text, at:new Date().toISOString()}}),
-  sgFamily: () => ({week:Date.now() - new Date().getDay() * 864e5, head:false, boys:boys.map((b, i) => ({id:b.id, name:b.name, week: i % 3 === 2 ? [] : cat.slice(i % 3, i % 3 + 1 + (i % 2)).map(c => c[0]), streak:[4, 2, 0, 6, 1, 3, 5, 2][i], parents:['Mr. and Mrs. Stern', 'Mr. and Mrs. Levi', 'Mr. and Mrs. Rosen', '', 'Mr. and Mrs. Katz', '', 'Mr. and Mrs. Gold', ''][i], email: i % 2 ? '' : 'family' + i + '@example.org'}))}),
-  rcCard: (t, sid, from, to) => ({sid, name:boys.find(b => b.id === sid).name, grade:'Grade 5', from, to, subjects:[{name:'Math', level:5, mastered:14, pct:86, mark:'Very good'}, {name:'Reading', level:5, mastered:9, pct:78, mark:'Good'}, {name:'Writing', level:4, mastered:3, pct:null, mark:''}],
-   attendance:{present:62, late:3, absent:2, attendPct:97}, patterns:{activeDays:58, schoolDays:67, minutesPerDay:24, firstTryPct:74, trend:6}, notes:[{text:'Great focus on fractions this week!', by:'Rabbi Katz'}], basis:{rule:'Each subject’s score is the average of his weekly scores, so a few strong or weak days cannot change it much.'}}),
-  sgNow: () => ({at:Date.now(), list:[{sid:'P1', name:'Moshe L.', kind:'stuck', skill:'MATH.L05.03', n:5}, {sid:'P3', name:'Ari B.', kind:'idle', skill:'MATH.L05.04', n:14}, {sid:'P6', name:'Chaim G.', kind:'checkin', skill:'READ.L05.02', n:4}]})
- };
-})();
+const {DEMO_API, DEMO_CN, DEMO_PAR, DEMO_KID, signIn: demoSignIn} = DEMO ? (await import('./demo.js')).makeDemo({get boy() { return boy; }, d$: c => d$(c)}) : {};   /* the preview's made-up school: demo.js, loaded only in a preview */
 function api(fn, ...args) { return DEMO ? Promise.resolve().then(() => DEMO_API[fn](null, ...args)) : call(fn, adult && adult.token, ...args); }
 const TOOLS = {};
 TOOLS.mlesson = r => { location.href = r[6]; };   /* a Math lesson (MATH_ROOMS) */
@@ -496,6 +520,7 @@ TOOLS.today = async () => {
  const names = {}; (cat || []).forEach(x => { names[x[0]] = x[1]; }); (mine || []).forEach(l => { names['TCH.' + l.id] = l.title; });
  const lessons = [...(mine || []).map(l => ({id:'TCH.' + l.id, name:l.title, own:true})), ...(cat || []).map(x => ({id:x[0], name:x[1]}))];
  const pick = {cls:null, skills:[], min:30};
+ { const cs = C.classes || []; let last = null; try { last = JSON.parse(localStorage.getItem('tl2-gcls') || 'null'); } catch (e) {} pick.cls = cs.length === 1 ? cs[0].id : cs.some(c => c.id === last) ? last : null; }   /* his class is already picked */
  const myBoys = new Set((C.classes || []).flatMap(c => c.sids || []));
  const needHtml = () => now ? (now.length ? now.map(x => `<div class="trow${x.kind === 'stuck' || x.kind === 'checkin' ? ' alert' : ''}"><span class="tmed" style="margin:0">${esc(initials(x.name))}</span><b>${esc(x.name)}</b><span class="tag2${x.kind === 'stuck' || x.kind === 'checkin' ? '' : ' calm'}">${{stuck:'Stuck', checkin:'Check', guess:'Guessing', idle:'Waiting'}[x.kind] || ''}</span><small>${esc((NEED[x.kind] || (() => ''))(x.n))}${names[x.skill] ? ' · ' + esc(names[x.skill].split(':')[0]) : ''}</small></div>`).join('') : '<p class="tnone">Nobody needs you right now.</p>') : '<p class="tnone">Checking...</p>';
  function render() {
@@ -516,7 +541,7 @@ TOOLS.today = async () => {
  async function loadNeed() { try { const r = await api('sgNow'); now = (r && r.list || []).filter(x => !myBoys.size || myBoys.has(x.sid)); } catch (e) { now = []; } const n = t.querySelector('.tneed'); if (n) n.innerHTML = needHtml(); }
  body.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, msg = () => t.querySelector('.tmsg');
-  if (d.cls) pick.cls = d.cls; else if (d.min) pick.min = +d.min;
+  if (d.cls) { pick.cls = d.cls; try { localStorage.setItem('tl2-gcls', JSON.stringify(d.cls)); } catch (e) {} } else if (d.min) pick.min = +d.min;
   else if (d.sk) { if (pick.skills.length < 12) pick.skills.push(d.sk); }
   else if (d.un) pick.skills = pick.skills.filter(x => x !== d.un);
   else if (d.more) { try { run = await api('tmExtend', d.more, 10); } catch (er) {} }
@@ -532,20 +557,26 @@ TOOLS.today = async () => {
 /* Give Work: one tool for giving lessons, and the teacher's own lessons and worksheets (HoS 2026-12-14: "nothing should be twice") */
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const shortName = n => String(n || '').split(':')[0];
-TOOLS.give = async () => {
+TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that class, only that boy */
  const t = toolCard('Give Work', 'Give lessons to a class or to some boys. Make your own lessons and worksheets here too.'), body = t.querySelector('.tbody');
  body.innerHTML = '<p class="tnone">Loading...</p>';
  let C, cat, mine, sheets;
  const load = async () => { [C, cat, mine, sheets] = await Promise.all([api('crClasses'), api('crCatalog'), api('crLessons'), api('ycSheets')]); sheets = (sheets || []).filter(s => s.mine); };
  try { await load(); } catch (e) { body.innerHTML = '<p class="tmsg">The school server did not answer. Try again in a minute.</p>'; return; }
  const boyName = {}; (C.boys || []).forEach(b => { boyName[b.id] = b.name; });
- const pick = {cls:null, out:new Set(), items:[], due:ymd(new Date())}; let done = null, view = 'give', edit = null;
+ const pick = {cls:null, out:new Set(), items:[], due:ymd(new Date()), need:{}};
+ /* Lane 3 (HoS 2026-12-18): each piece is "Core: he has to do it" (a golden halo in his My Learning) or "Add-on: he can do it"; core by default for writing, math and reading. Sent as `need` (docs/world-home/patch-1.0-core-addon.md). */
+ const needOf = id => pick.need[id] || (/^(READ|LANG|WRIT|MATH)\./.test(id) ? 'core' : 'addon'); let done = null, view = 'give', edit = null;
+ const LS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
+ { const cs = C.classes || [], last = LS('tl2-gcls'); if (cs.length === 1) pick.cls = cs[0].id; else if (cs.some(c => c.id === last)) pick.cls = last; }   /* his class is already picked: one class, or the one he used last */
+ if (pre && pre.cls) { const c0 = (C.classes || []).find(c => c.id === pre.cls); if (c0) { pick.cls = c0.id; if (pre.only) c0.sids.forEach(x => { if (x !== pre.only) pick.out.add(x); }); } }
  const all = () => [...(mine || []).map(l => ({id:'TCH.' + l.id, name:l.title, mark:'&#9733; '})), ...(sheets || []).map(s => ({id:s.skill, name:s.title, mark:''})), ...(cat || []).map(x => ({id:x[0], name:x[1], mark:''}))];
  const nameOf = id => (all().find(x => x.id === id) || {name:id}).name;
  const dayChip = (label, d) => `<button type="button" data-due="${d}" aria-pressed="${pick.due === d}">${label}</button>`;
  function giveView() {
   const cls = (C.classes || []).find(c => c.id === pick.cls), q = (t.querySelector('#gq')?.value || '').toLowerCase();
-  const found = all().filter(l => !pick.items.includes(l.id) && l.name.toLowerCase().includes(q)).slice(0, 40);
+  const recent = q ? [] : (LS('tl2-grecent') || []).filter(id => !pick.items.includes(id) && all().some(x => x.id === id)).slice(0, 8);
+  const found = all().filter(l => !pick.items.includes(l.id) && !recent.includes(l.id) && l.name.toLowerCase().includes(q)).slice(0, 40);
   const today = new Date(), tom = new Date(Date.now() + 864e5), fri = new Date(); fri.setDate(fri.getDate() + ((5 - fri.getDay() + 7) % 7 || 7));
   const who = cls ? cls.sids.filter(s => !pick.out.has(s)) : [];
   return `<h3>1. Who?</h3><div class="tchips">${(C.classes || []).map(c => `<button type="button" data-cls="${esc(c.id)}" aria-pressed="${pick.cls === c.id}">${esc(c.name)}</button>`).join('') || '<span class="tnone">You have no classes yet. Office will set them up.</span>'}</div>
@@ -553,7 +584,9 @@ TOOLS.give = async () => {
    <h3>2. What?</h3>
    ${pick.items.length ? `<div class="tchips" style="margin-bottom:10px">${pick.items.map(id => `<button type="button" aria-pressed="true" data-un="${esc(id)}">${subjIc(id)}${esc(shortName(nameOf(id)))} &times;</button>`).join('')}</div>` : ''}
    <input type="search" id="gq" placeholder="Find a lesson or worksheet" aria-label="Find a lesson or worksheet" value="${esc(t.querySelector('#gq')?.value || '')}">
+   ${recent.length ? `<p class="tlead" style="margin:8px 0 2px">Given lately</p><div class="tchips">${recent.map(id => `<button type="button" data-it="${esc(id)}">${subjIc(id)}${esc(shortName(nameOf(id)))}</button>`).join('')}</div>` : ''}
    <div class="tpick tchips">${found.map(l => `<button type="button" data-it="${esc(l.id)}">${subjIc(l.id)}${l.mark === '&#9733; ' ? l.mark : ''}${esc(shortName(l.name))}</button>`).join('') || '<span class="tnone">Nothing by that name.</span>'}</div>
+   ${pick.items.length ? `<p class="tlead" style="margin:12px 0 4px">Does he have to do it?</p>${pick.items.map(id => `<div class="tchips" style="margin:4px 0"><span class="tnone" style="min-width:150px">${esc(shortName(nameOf(id)))}</span><button type="button" data-needid="${esc(id)}" data-need="core" aria-pressed="${needOf(id) === 'core'}">Core: he has to do it</button><button type="button" data-needid="${esc(id)}" data-need="addon" aria-pressed="${needOf(id) === 'addon'}">Add-on: he can do it</button></div>`).join('')}` : ''}
    <h3>3. When is it due?</h3><div class="tchips">${dayChip('Today', ymd(today))}${dayChip('Tomorrow', ymd(tom))}${dayChip('Friday', ymd(fri))}<input type="date" id="gdate" aria-label="Another day" value="${pick.due}" min="${ymd(today)}" style="border:0;border-radius:999px;padding:8px 14px;font:700 15px var(--sans);box-shadow:inset 0 0 0 1.5px rgba(201,160,74,.7)"></div>
    <div class="tgo"><button type="button" class="gold" data-give ${who.length && pick.items.length ? '' : 'disabled'}>Give work</button><span class="tmsg" aria-live="polite">${done ? esc(done.msg) : ''}</span>${done && done.undo ? '<button type="button" class="quiet" data-undo>Take it back</button>' : ''}</div>
    <h3>My own lessons and worksheets</h3>
@@ -596,13 +629,16 @@ TOOLS.give = async () => {
  body.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, msg = txt => { const m = t.querySelector('.tmsg'); if (m) m.textContent = txt; };
   try {
-   if (d.cls) { pick.cls = d.cls; pick.out.clear(); done = null; }
+   if (d.cls) { pick.cls = d.cls; pick.out.clear(); done = null; if (!pre) LS('tl2-gcls', d.cls); }
    else if (d.boy) { pick.out.has(d.boy) ? pick.out.delete(d.boy) : pick.out.add(d.boy); }
    else if (d.it) { if (pick.items.length < 12) pick.items.push(d.it); done = null; }
    else if (d.un) pick.items = pick.items.filter(x => x !== d.un);
    else if (d.due) pick.due = d.due;
+   else if (d.needid) pick.need[d.needid] = d.need === 'core' ? 'core' : 'addon';
    else if ('give' in d) { const cls = C.classes.find(c => c.id === pick.cls); b.disabled = true; msg('Giving...');
-    done = await api('libApply', {action:'assign', boys: cls.sids.filter(s => !pick.out.has(s)), cards: pick.items, due: pick.due}); pick.items = []; const q = t.querySelector('#gq'); if (q) q.value = ''; }
+    const boys = cls.sids.filter(s => !pick.out.has(s)), groups = ['core', 'addon'].map(n => [n, pick.items.filter(id => needOf(id) === n)]).filter(x => x[1].length), said = [];
+    for (const [need, cards] of groups) { const r = await api('libApply', {action:'assign', boys, cards, due: pick.due, need}); said.push((need === 'core' ? 'Core: ' : 'Add-on: ') + r.msg); }
+    done = {msg: said.join(' '), undo: {action:'unassign', boys, cards: pick.items.slice()}}; pick.need = {}; LS('tl2-grecent', [...pick.items, ...(LS('tl2-grecent') || []).filter(id => !pick.items.includes(id))].slice(0, 12)); pick.items = []; const q = t.querySelector('#gq'); if (q) q.value = ''; }
    else if ('undo' in d) { await api('libApply', done.undo); done = {msg:'Taken back.'}; }
    else if (d.new === 'lesson') { view = 'lesson'; edit = {id:'', title:'', intro:'', subject:'', qs:[]}; }
    else if (d.new === 'sheet') { view = 'sheet'; edit = {title:'', kind:'pages', files:[], text:''}; }
@@ -635,7 +671,7 @@ const FOOD = [[/pizza/i, 'pizza'], [/pretzel/i, 'pretzel'], [/apple/i, 'apple'],
  [/chip/i, 'chips'], [/sandwich/i, 'sandwich'], [/falafel|pita/i, 'falafel'], [/muffin/i, 'muffin'], [/donut|doughnut/i, 'donut'], [/milk/i, 'milk']];   /* picture order 10: one painted set:
  /pics/cn-food-pizza.webp /pics/cn-food-pretzel.webp /pics/cn-food-apple.webp /pics/cn-food-water.webp /pics/cn-food-icepop.webp /pics/cn-food-granola.webp /pics/cn-food-cookie.webp /pics/cn-food-bagel.webp /pics/cn-food-juice.webp /pics/cn-food-chips.webp /pics/cn-food-sandwich.webp /pics/cn-food-falafel.webp /pics/cn-food-muffin.webp /pics/cn-food-donut.webp /pics/cn-food-milk.webp /pics/cn-food-plate.webp */
 const foodPic = m => { if (m.pic && /^(https:|data:image)/.test(m.pic)) return m.pic; const f = FOOD.find(x => x[0].test(m.name)); return '/pics/cn-food-' + (f ? f[1] : 'plate') + '.webp'; };
-const usd = n => '$' + (Number(n) || 0).toFixed(2);
+const usd = n => (Number(n) < 0 ? '-$' : '$') + Math.abs(Number(n) || 0).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});   /* $1,250.00 */
 const onum = id => { const d = String(id || '').replace(/\D/g, ''); return d ? d.slice(-3).padStart(3, '0') : String(id || '').slice(-3).toUpperCase(); };   /* a short order number, as on a real ticket */
 const stamp = () => new Date().toLocaleString([], {weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
 /* the shop sign over the counter */
@@ -663,16 +699,19 @@ TOOLS.counter = async (mode = 'crew', cashier = '') => {
  const cartList = () => Object.keys(K.cart).filter(id => K.cart[id] > 0).map(id => ({id, qty:K.cart[id]}));
  const itemOf = id => (K.boot.menu || []).find(m => m.id === id) || {name:id, price:0};
  const total = () => cartList().reduce((s, c) => s + itemOf(c.id).price * c.qty, 0);
- const tabs = () => `<div class="tchips" style="margin:6px 0 4px">${(crew ? [['sell', 'Register'], ['orders', 'Order slips']] : [['today', 'Today'], ['menu', 'Menu']]).map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${K.tab === k}">${n}</button>`).join('')}</div>`;
+ const tabs = () => `<div class="tchips" style="margin:6px 0 4px">${(crew ? [['sell', 'Register'], ['orders', 'Order slips' + (K.orders && K.orders.open.length ? ' (' + K.orders.open.length + ')' : '')]] : [['today', 'Today'], ['menu', 'Menu']]).map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${K.tab === k}">${n}</button>`).join('')}</div>`;
+ const waiting = sid => K.orders ? K.orders.open.filter(o => o.sid === sid) : [];
+ const slipText = o => (o.items || []).map(i => (i.name || itemOf(i.id).name) + (i.qty > 1 ? ' x' + i.qty : '')).join(', ') + ' · ' + usd(o.est) + (o.paid ? ' paid' : '');
  function sellView() {
   if (K.done) return `<div class="cpos"><div class="cpos-disp"><span>Paid</span><span class="cdim">${esc(K.done.name)}</span><b>${usd(K.done.total)}</b></div></div>
-   ${cnReceipt({title:'Sale to ' + K.done.name, lines:K.done.lines, total:K.done.total, cash:K.done.total + K.done.after, print:true, foot:'<span class="cstamp">PAID</span><br>Thank you!'})}
-   <div class="tgo" style="justify-content:center"><button type="button" class="gold" data-next>Next customer</button></div>`;
+   <div class="tgo" style="justify-content:center"><button type="button" class="gold" data-next>Next customer</button></div>
+   ${cnReceipt({title:'Sale to ' + K.done.name, lines:K.done.lines, total:K.done.total, cash:K.done.total + K.done.after, print:true, foot:'<span class="cstamp">PAID</span><br>Thank you!'})}`;
   if (!K.boy) { const q = K.q.toLowerCase(), list = (K.boot.boys || []).filter(b => b.name.toLowerCase().includes(q)).slice(0, 30);
-   return `<div class="cpos"><div class="cpos-disp"><span>Next customer, please</span></div><div class="cpos-in"><h3 style="margin-top:0">Who is buying?</h3><input type="search" id="cq" placeholder="Type his name" aria-label="Type his name" value="${esc(K.q)}">
-    <div class="tpick tchips">${list.map(b => `<button type="button" data-boy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}</button>`).join('') || '<span class="tnone">No boy by that name.</span>'}</div></div></div>`; }
+   return `<div class="cpos"><div class="cpos-disp"><span>${K.handed ? esc(K.handed) : 'Next customer, please'}</span></div><div class="cpos-in"><h3 style="margin-top:0">Who is buying?</h3><input type="search" id="cq" placeholder="Type his name" aria-label="Type his name" value="${esc(K.q)}">
+    <div class="tpick tchips">${list.map(b => `<button type="button" data-boy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}${waiting(b.id).length ? '<span class="cwait">order waiting</span>' : ''}</button>`).join('') || '<span class="tnone">No boy by that name.</span>'}</div></div></div>`; }
   if (!K.ticket) return `<div class="cpos"><div class="cpos-disp"><span>${esc(K.boy.name)}</span><span class="cdim">enter your code</span></div><div class="cpos-in" style="text-align:center">
-   <p class="tlead" style="margin:0 0 10px">${esc(K.boy.name)} types his own code on the pad. Look away!</p>
+   ${waiting(K.boy.id).map(o => `<div class="cpick"><b>His order is waiting</b><span>${esc(slipText(o))}</span><button type="button" class="gold" data-give="${esc(o.id)}" data-here>Hand it over</button></div>`).join('')}
+   <p class="tlead" style="margin:0 0 10px">${waiting(K.boy.id).length ? 'Buying more? ' : ''}${esc(K.boy.name)} types his own code on the pad. Look away!</p>
    <input class="cpinbox" id="ccode" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="His code">
    <div class="cpad">${[1,2,3,4,5,6,7,8,9].map(n => `<button type="button" data-pin="${n}">${n}</button>`).join('')}<button type="button" class="cclr" data-pin="clr">Clear</button><button type="button" data-pin="0">0</button><button type="button" class="cok" data-check aria-label="OK">OK</button></div>
    <div class="tgo" style="justify-content:center;margin-top:8px"><button type="button" class="quiet" data-cancel>Back</button><span class="tmsg" aria-live="polite"></span></div></div></div>`;
@@ -706,14 +745,17 @@ TOOLS.counter = async (mode = 'crew', cashier = '') => {
   return `<h3>The menu</h3>${K.menu.map(m => `<div class="trow"><b>${esc(m.emoji || '')} ${esc(m.name)}</b><small>${usd(m.price)}${m.stock !== '' ? ' &middot; ' + m.stock + ' left' : ''}${m.on ? '' : ' &middot; off the menu'}</small><button type="button" class="quiet" data-med="${esc(m.id)}">Change</button></div>`).join('')}
    <div class="tchips"><button type="button" data-mnew>+ New item</button></div>`;
  }
+ let triedStaff = false;
  async function render() {
+  if (!K.tok && !crew && !triedStaff && adult && (adult.token || DEMO)) { triedStaff = true; body.innerHTML = '<p class="tnone">Opening...</p>';   /* staff already signed in: no canteen code (needs cnKioskFromStaff on the server; until then he types the code) */
+   try { const r = await kapi('cnKioskFromStaff', adult.token || ''); if (r && r.ok && r.token) { K.tok = r.token; sessionStorage.setItem('tl2-cn', r.token); } } catch (e) {} }
   if (!K.tok) { body.innerHTML = `<h3>Canteen code</h3><p class="tlead">Type the canteen code once. This computer stays signed in for the day.</p>
    <input class="tin" id="ckey" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="Canteen code" style="max-width:220px;font-size:26px;letter-spacing:.4em">
    <div class="tgo"><button type="button" class="gold" data-key>Open the counter</button><span class="tmsg" aria-live="polite"></span></div>`; t.querySelector('#ckey').focus(); return; }
-  if (!K.boot) { body.innerHTML = '<p class="tnone">Opening the counter...</p>'; try { K.boot = await kapi('cnKioskBoot', K.tok); } catch (e) { sessionStorage.removeItem('tl2-cn'); K.tok = ''; return render(); } }
+  if (!K.boot) { body.innerHTML = '<p class="tnone">Opening the counter...</p>'; try { K.boot = await kapi('cnKioskBoot', K.tok); K.orders = await kapi('cnKioskOrders', K.tok).catch(() => null); } catch (e) { sessionStorage.removeItem('tl2-cn'); K.tok = ''; return render(); } }
   if (!K.rep && K.tab === 'today') { [K.rep, K.last] = await Promise.all([kapi('cnKioskReport', K.tok, ''), kapi('cnKioskLastSale', K.tok)]); }
   body.innerHTML = tabs() + (K.tab === 'sell' ? sellView() : K.tab === 'orders' ? ordersView() : K.tab === 'today' ? todayView() : menuView());
-  const q = t.querySelector('#cq'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); q.addEventListener('input', () => { K.q = q.value; render(); }); }
+  const q = t.querySelector('#cq'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); q.addEventListener('input', () => { K.q = q.value; render(); }); q.addEventListener('keydown', e => { const one = t.querySelectorAll('[data-boy]'); if (e.key === 'Enter' && one.length === 1) one[0].click(); }); }
   const c = t.querySelector('#ccode'); if (c) { c.focus(); c.addEventListener('keydown', e => { if (e.key === 'Enter') t.querySelector('[data-check]').click(); }); }
  }
  body.addEventListener('input', e => { if (K.edit && e.target.dataset.m) K.edit[e.target.dataset.m] = e.target.value; });
@@ -724,10 +766,11 @@ TOOLS.counter = async (mode = 'crew', cashier = '') => {
    if ('key' in d) { const r = await kapi('cnKioskSignIn', t.querySelector('#ckey').value); if (!r || !r.ok) { msg(r && r.wait ? 'Too many tries. Wait 10 minutes.' : 'That is not a canteen code.'); return; } K.tok = r.token; sessionStorage.setItem('tl2-cn', r.token); }
    else if (d.tab) { K.tab = d.tab; K.edit = null;
     if (d.tab === 'orders') { K.orders = null; render(); K.orders = await kapi('cnKioskOrders', K.tok); }
+    if (d.tab === 'sell') K.orders = await kapi('cnKioskOrders', K.tok).catch(() => K.orders);
     if (d.tab === 'today') { K.rep = null; render(); [K.rep, K.last] = await Promise.all([kapi('cnKioskReport', K.tok, ''), kapi('cnKioskLastSale', K.tok)]); }
     if (d.tab === 'menu') { K.menu = null; render(); K.menu = await kapi('cnMenuList', K.tok); } }
    else if (d.pin) { const c = t.querySelector('#ccode'); if (d.pin === 'clr') c.value = ''; else if (c.value.length < 8) c.value += d.pin; return; }
-   else if (d.boy) { K.boy = (K.boot.boys || []).find(x => x.id === d.boy); K.ticket = ''; K.cart = {}; }
+   else if (d.boy) { K.handed = ''; K.boy = (K.boot.boys || []).find(x => x.id === d.boy); K.ticket = ''; K.cart = {}; }
    else if ('check' in d) { const r = await kapi('cnKioskCheckBoy', K.tok, K.boy.id, t.querySelector('#ccode').value); if (!r || !r.ok) { msg(r && r.wait ? 'Too many tries. Wait 10 minutes.' : 'That code is not right. Try again.'); t.querySelector('#ccode').value = ''; return; } K.ticket = r.ticket; K.boy.balance = r.balance; }
    else if ('cancel' in d) { K.boy = null; K.ticket = ''; K.cart = {}; K.q = ''; }
    else if (d.add) K.cart[d.add] = (K.cart[d.add] || 0) + 1;
@@ -735,8 +778,9 @@ TOOLS.counter = async (mode = 'crew', cashier = '') => {
    else if ('buy' in d) { b.disabled = true; msg('Selling...'); const r = await kapi('cnKioskBuy', K.tok, K.ticket, cartList(), cashier, 'v2' + Date.now() + Math.random().toString(36).slice(2, 8));
     if (!r.ok) { render(); msg(r.short ? 'Not enough money: he has ' + usd(r.before) + '.' : 'That did not work. Try again.'); return; }
     K.done = {name:K.boy.name, total:r.total, after:r.after, items:r.items, lines:cartList().map(c => ({id:c.id, qty:c.qty, name:itemOf(c.id).name, price:itemOf(c.id).price}))}; K.boot = await kapi('cnKioskBoot', K.tok); }
-   else if ('next' in d) { K.done = null; K.boy = null; K.ticket = ''; K.cart = {}; K.q = ''; }
-   else if (d.give) { const r = await kapi('cnKioskOrderSet', K.tok, d.give, 'done', '', cashier); K.orders = r.orders || await kapi('cnKioskOrders', K.tok); }
+   else if ('next' in d) { K.handed = ''; K.done = null; K.boy = null; K.ticket = ''; K.cart = {}; K.q = ''; }
+   else if (d.give) { const r = await kapi('cnKioskOrderSet', K.tok, d.give, 'done', '', cashier); K.orders = r.orders || await kapi('cnKioskOrders', K.tok);
+    if ('here' in d) { K.handed = 'Handed over to ' + K.boy.name; K.boy = null; K.ticket = ''; K.cart = {}; K.q = ''; } }
    else if (d.nocan) { const why = prompt("Why can't the canteen make it? (He gets his money back.)", 'Sold out'); if (why === null) return; const r = await kapi('cnKioskOrderSet', K.tok, d.nocan, 'cancelled', why, ''); K.orders = r.orders || await kapi('cnKioskOrders', K.tok); }
    else if (d.void) { const why = prompt('Why undo this sale? (He gets his money back.)', ''); if (!why) return; await kapi('cnKioskVoid', K.tok, d.void, why); [K.rep, K.last] = await Promise.all([kapi('cnKioskReport', K.tok, ''), kapi('cnKioskLastSale', K.tok)]); }
    else if (d.med) K.edit = {...K.menu.find(m => m.id === d.med)};
@@ -750,26 +794,6 @@ TOOLS.counter = async (mode = 'crew', cashier = '') => {
  });
  render();
 };
-const DEMO_CN = (() => {   /* the preview's made-up canteen; nothing is saved */
- const boys = ['Dovid S.', 'Moshe L.', 'Yosef R.', 'Ari B.', 'Shmuel K.', 'Eli T.', 'Chaim G.', 'Yehuda M.'].map((n, i) => ({id:'P' + i, name:n}));
- const bal = {P0:12.5, P1:4.25, P2:8, P3:1.5, P4:20, P5:6.75, P6:3, P7:9.5};
- const menu = [{id:'M001', name:'Pizza slice', price:2.5, emoji:'\u{1F355}', stock:14, on:true}, {id:'M002', name:'Pretzel', price:1.25, emoji:'\u{1F968}', stock:'', on:true}, {id:'M003', name:'Apple', price:.75, emoji:'\u{1F34E}', stock:20, on:true},
-  {id:'M004', name:'Water', price:1, emoji:'\u{1F4A7}', stock:'', on:true}, {id:'M005', name:'Ice pop', price:1.5, emoji:'\u{1F367}', stock:3, on:true}, {id:'M006', name:'Granola bar', price:1, emoji:'\u{1F36A}', stock:0, on:true}, {id:'M007', name:'Bagel with cream cheese', price:2, emoji:'', stock:8, on:true},
-  {id:'M008', name:'Chocolate chip cookie', price:.75, emoji:'', stock:'', on:true}, {id:'M009', name:'Orange juice', price:1.25, emoji:'', stock:'', on:true}, {id:'M010', name:'Chocolate milk', price:1, emoji:'', stock:12, on:true}];
- let orders = [{id:'o1', sid:'P5', name:'Eli T.', items:[{id:'M001', qty:1}, {id:'M004', qty:1}], est:3.5, paid:true}], done = [], last = null, sales = [];
- return {
-  cnKioskSignIn: code => (String(code).length >= 4 ? {ok:true, token:'demo-cn', name:'Preview canteen'} : {ok:false}),
-  cnKioskBoot: () => ({menu: menu.filter(m => m.on), boys}), cnMenuList: () => menu,
-  cnKioskCheckBoy: (tk, sid, code) => (String(code).length >= 4 ? {ok:true, ticket:'t-' + sid, id:sid, name:boys.find(b => b.id === sid).name, balance:bal[sid]} : {ok:false}),
-  cnKioskBuy: (tk, ticket, cart) => { const sid = ticket.slice(2), tot = cart.reduce((s, c) => s + menu.find(m => m.id === c.id).price * c.qty, 0);
-   if (tot > bal[sid]) return {ok:false, short:true, before:bal[sid]}; bal[sid] = Math.round((bal[sid] - tot) * 100) / 100; cart.forEach(c => { const m = menu.find(x => x.id === c.id); if (m.stock !== '') m.stock -= c.qty; });
-   const items = cart.map(c => menu.find(m => m.id === c.id).name + (c.qty > 1 ? ' x' + c.qty : '')).join(', '); last = {saleId:'s' + Date.now(), name:boys.find(b => b.id === sid).name, sid, items, total:tot}; sales.push(last); return {ok:true, total:tot, after:bal[sid], items}; },
-  cnKioskOrders: () => ({open:orders, done}), cnKioskOrderSet: (tk, id) => { const o = orders.find(x => x.id === id); orders = orders.filter(x => x.id !== id); if (o) done.unshift(o); return {ok:true, orders:{open:orders, done}}; },
-  cnKioskLastSale: () => last, cnKioskVoid: () => { if (last) { bal[last.sid] += last.total; sales.pop(); } last = null; return {ok:true}; },
-  cnKioskReport: () => ({sales:sales.length, voids:0, net:sales.reduce((s, x) => s + x.total, 0), voided:0, items:[], low:menu.filter(m => m.on && m.stock !== '' && m.stock <= 5).map(m => ({name:m.name, stock:m.stock}))}),
-  cnMenuSave: (tk, it) => { const i = menu.findIndex(m => m.id === it.id), x = {...it, price:Number(it.price) || 0, stock: it.stock === '' ? '' : Number(it.stock)}; if (i >= 0) menu[i] = x; else menu.push({...x, id:'M' + (menu.length + 1)}); return {ok:true}; }
- };
-})();
 
 /* Families (HoS 2026-12-14: two-way messages with parents; "only one of each thing"): Messages (parents and boys write to me, I answer),
    the Friday letter home (built from his week, one boy or the whole class, print or email), and report cards (rcCard, any period). */
@@ -911,32 +935,23 @@ TOOLS.athome = () => parentTool('At Home', 'A reminder pops up on his screen at 
  if ('padd' in d) { keep(); b.disabled = true; await papi('ppSaveNote', k.id, {text:f.text, kind: f.repeat === 'next' ? 'note' : 'reminder', repeat:f.repeat, time:f.time, date:f.date}); f.text = ''; st.added = true; st.P = await parLoad(true); return; }
  if (d.pdel) { if (!confirm('Remove this reminder?')) return false; await papi('ppDeleteNote', d.pdel); st.P = await parLoad(true); return; }
  return false; });
-const DEMO_PAR = (() => {   /* the preview's made-up family; nothing is saved */
- const kids = [{id:'P0', name:'Dovid Stern', first:'Dovid', streak:4, week:['Factor Hunt: find all the factors of a number', 'Main idea: what is the passage mostly about'], month:9, practice7:{skills:6, tries:84, right:71}, balance:12.5,
-   subjects:[{key:'MATH', name:'Math', level:5, status:'green', now:'Adding fractions with unlike denominators'}, {key:'READ', name:'Reading', level:5, status:'yellow', now:'Cause and effect in a story'}, {key:'LANG', name:'Writing', level:4, status:'red', now:'A strong opening sentence'}, {key:'HEB', name:'Limudei Kodesh · Lashon Hakodesh', level:3, status:'green', now:''}],
-   notes:[{id:'n1', text:'Time to take your medicine', kind:'reminder', repeat:'daily', time:'12:30', ack:Date.now() - 864e5}], teachers:[{id:'T1', name:'Rabbi Katz'}, {id:'T2', name:'Mr. Levine'}]},
-  {id:'P8', name:'Avi Stern', first:'Avi', streak:1, week:[], month:3, practice7:{skills:2, tries:20, right:15}, balance:4, subjects:[{key:'MATH', name:'Math', level:2, status:'yellow', now:'Counting by 5s'}], notes:[], teachers:[{id:'T3', name:'Rabbi Adler'}]}];
- let msgs = [{id:'q1', at:Date.now() - 2 * 864e5, sid:'P0', to:'Rabbi Katz', text:'Dovid said fractions are hard for him this week. Is there something we can practice at home?', read:true, reply:{text:'Thank you for writing. Practice the fraction cards with him for 10 minutes.', by:'Rabbi Katz'}}];
- return {
-  ppLoad: () => ({parent:{id:'PAR-D', name:'Mr. Stern', title:'Mr. Stern'}, kids, today:new Date().toISOString().slice(0, 10), msgs}),
-  ppMessageTeacher: (sid, to, text) => { if (String(text || '').trim().length < 2) throw new Error('Type your message.'); const k = kids.find(x => x.id === sid); msgs = [{id:'q' + Date.now(), at:Date.now(), sid, to:k.teachers.find(x => x.id === to).name, text, read:false, reply:null}, ...msgs]; return {ok:true}; },
-  ppSaveNote: (sid, n) => { if (String(n.text || '').trim().length < 2) throw new Error('Type the reminder.'); kids.find(x => x.id === sid).notes.push({id:'n' + Date.now(), ...n}); return {ok:true}; },
-  ppDeleteNote: (id) => { kids.forEach(k => { k.notes = k.notes.filter(n => n.id !== id); }); return {ok:true}; }
- };
-})();
 
 /* ---------- My Classes and Check Work (HoS 2026-12-14 audit: two empty staff rooms).
    My Classes: one row per boy, his Math / Reading / Writing level, what he mastered yesterday, where he is stuck, ready to move up (1.0 ycStudyBoard),
    and his full card (sgBoy). Check Work: the worksheets the boys handed in, each boy's page with his writing on it (ycSheetWork, ycSheetAnswer, ycSheetImg),
    and "Give it back to fix" (ycSheetReopen). ---------- */
 const BSUBJ = [['MATH', 'Math'], ['READ', 'Reading'], ['LANG', 'Writing']];
+const YC_AUTO = {core:[{t:'subj', k:'MATH', name:'Math'}, {t:'game', k:'sky', name:'Sky Bridges (game)'}, {t:'subj', k:'READ', name:'Reading'}, {t:'subj', k:'LANG', name:'Writing'}, {t:'review', name:'Review of old lessons'}],
+ addons:[{t:'subj', k:'SCI'}, {t:'subj', k:'SOC'}, {t:'subj', k:'COMP'}]};   /* 1.0 YC.AUTO, the standard list */
+const ADDON_K = ['SCI', 'SOC', 'COMP', 'ELEC', 'VOC', 'LIFE'], CORE_K = ['MATH', 'READ', 'LANG', 'SCI', 'SOC'];
 const SGN = {MATH:'Math', READ:'Reading', LANG:'Writing', SCI:'Science', SOC:'Social Studies', COMP:'Computing', ELEC:'Electives', VOC:'Trades', LIFE:'Life & Money'};   /* 1.0 SG_SUBJ, without Limudei Kodesh */
-TOOLS.classes = async () => {
+TOOLS.classes = async (r, pre) => {   /* pre: {sid} from Find a boy: open straight on his card */
  const t = toolCard('My Classes', 'Every boy in your class: his level, what he mastered, where he is stuck.'), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
  const M = {cls:null, board:null, boy:null, card:null}; let C, CAT = {};
  body.innerHTML = '<p class="tnone">Opening...</p>';
  try { let cat; [C, cat] = await Promise.all([api('crClasses'), api('crCatalog')]); (cat || []).forEach(x => { CAT[x[0]] = x[1]; }); } catch (e) { body.innerHTML = '<p class="tmsg">The school did not answer. Try again in a minute.</p>'; return; }
  const nm = id => (C.boys.find(b => b.id === id) || {name:id}).name;
+ const openBoy = async sid => { M.boy = sid; M.card = null; M.desk = null; M.code = null; M.msg = ''; draw(); loadDesk(sid); try { M.card = await api('sgBoy', sid); } catch (er) { M.card = {cells:{}}; } if (M.boy === sid) draw(); };
  const pick = async (cid) => { M.cls = cid; M.boy = null; M.board = null; draw(); const c = C.classes.find(x => x.id === cid); try { M.board = await api('ycStudyBoard', c.sids); } catch (e) { M.board = {err:String(e.message || e)}; } draw(); };
  const draw = () => {
   if (!C.classes.length) { body.innerHTML = '<p class="tnone">You have no classes yet. The office sets up classes in the Office room.</p>'; return; }
@@ -947,6 +962,7 @@ TOOLS.classes = async () => {
    else h += `<div class="pstats"><div><b>${k.mm || 0}</b><span>mastered this month</span></div><div><b>${k.mt || 0}</b><span>mastered in all</span></div><div><b>${b.yday || 0}</b><span>mastered yesterday</span></div></div>
     <h3>Subjects</h3><div class="psubj">${Object.keys(k.cells || {}).filter(x => SGN[x] && (k.cells[x].level || k.cells[x].status !== 'gray')).map(x => { const c = k.cells[x], d = SUBJ_DOT[c.status] || SUBJ_DOT.gray, nw = c.now && (CAT[c.now] || c.now); return `<div class="trow"><span class="pdot" style="background:${d[1]}"></span><b>${SGN[x]}</b><small>${c.level ? 'Level ' + c.level + ' &middot; ' : ''}${d[0]}${nw ? ' &middot; now: ' + esc(nw) : ''}</small></div>`; }).join('') || '<p class="tnone">No lessons yet.</p>'}</div>
     ${(b.stuck || []).length ? `<h3>Stuck on</h3>${b.stuck.map(s => `<div class="trow"><span class="ftag">${esc((BSUBJ.find(y => y[0] === s.k) || [0, s.k])[1])}</span><b>${esc(s.name)}</b><small>missed twice, not mastered yet</small></div>`).join('')}` : ''}`;
+   h += boyDesk(b);
    body.innerHTML = h; return; }
   if (!M.cls) { body.innerHTML = h + '<p class="tnone" style="margin-top:14px">Pick a class.</p>'; return; }
   if (!M.board) { body.innerHTML = h + '<p class="tnone">Opening the class...</p>'; return; }
@@ -961,9 +977,43 @@ TOOLS.classes = async () => {
  body.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.cls) return pick(d.cls);
   if ('back' in d) { M.boy = null; draw(); return; }
-  if (d.boy) { M.boy = d.boy; M.card = null; draw(); try { M.card = await api('sgBoy', d.boy); } catch (er) { M.card = {cells:{}}; } if (M.boy === d.boy) draw(); } });
+  if (d.boy) { await openBoy(d.boy); return; }
+  /* the boy card's quick jobs (HoS 2026-12-16: "very quickly assigning a child in one spot ... add an elective, or take away an elective, or what's available ... giving a kid a new code") */
+  const sid = M.boy, D = M.desk; if (!sid) return;
+  if ('givework' in d) { const c = C.classes.find(x => x.sids.includes(sid)); TOOLS.give(null, {cls: c && c.id, only: sid}); return; }
+  if (d.add && D) { const has = D.addons.some(x => x.k === d.add), core = D.core, adds = D.addAll.filter(x => !(x.t === 'subj' && x.k === d.add)); if (!has) adds.push({t:'subj', k:d.add});
+   D.addAll = adds; D.addons = adds.filter(x => x.t === 'subj'); D.own = true; D.core = core; M.msg = ''; draw();
+   try { await api('ycSaveBucket', [sid], core, adds); M.msg = (has ? SGN[d.add] + ' taken off' : SGN[d.add] + ' added') + '. It opens after his list.'; } catch (er) { M.msg = String(er.message || er); loadDesk(sid); } draw(); return; }
+  if (d.core && D) { const has = D.core.some(x => x.t === 'subj' && x.k === d.core), core = has ? D.core.filter(x => !(x.t === 'subj' && x.k === d.core)) : [...D.core, {t:'subj', k:d.core}];
+   if (!core.length) { M.msg = 'He needs at least one thing on his list.'; draw(); return; }
+   const adds = D.addAll.filter(x => !(x.t === 'subj' && x.k === d.core)); D.core = core; D.addAll = adds; D.addons = adds.filter(x => x.t === 'subj'); D.own = true; M.msg = ''; draw();
+   try { await api('ycSaveBucket', [sid], core, adds); M.msg = SGN[d.core] + (has ? ' taken off his list.' : ' added to his list.'); } catch (er) { M.msg = String(er.message || er); loadDesk(sid); } draw(); return; }
+  if (d.away && D) { const tk = D.taken.find(x => x.doors.includes(d.away));
+   try { if (tk) { if (tk.sids.length > 1) { M.msg = 'That was taken from a few boys together. The teacher who took it can give it back.'; draw(); return; } D.acc = await api('ycGiveBack', tk.id); M.msg = 'Given back.'; }
+    else { const u = new Date(); u.setDate(u.getDate() + 1); u.setHours(8, 0, 0, 0); D.acc = await api('ycTakeAway', {sids:[sid], doors:[d.away], until:u.getTime()}); M.msg = 'Taken away until tomorrow at 8:00.'; }
+   } catch (er) { M.msg = String(er.message || er); } deskTaken(); draw(); return; }
+  if ('newcode' in d) { try { M.code = {ask: (await api('sgFreeCode')).code}; } catch (er) { M.msg = String(er.message || er); } draw(); return; }
+  if ('codeyes' in d && M.code) { try { await api('sgSetCode', sid, M.code.ask); M.code = {done: M.code.ask}; } catch (er) { M.code = null; M.msg = String(er.message || er); } draw(); return; }
+  if ('codeno' in d) { M.code = null; draw(); } });
+ const deskTaken = () => { const D = M.desk; if (D && D.acc) D.taken = (D.acc.takeaways || []).filter(x => (x.sids || []).includes(M.boy)); };
+ async function loadDesk(sid) { try { const [bk, acc] = await Promise.all([api('ycBuckets'), api('ycAccess')]); if (M.boy !== sid) return; const mine = (bk.buckets || {})[sid];
+   const all = mine ? mine.addons : YC_AUTO.addons; M.desk = {own: !!mine, core: mine ? mine.core : YC_AUTO.core, addAll: all, addons: all.filter(x => x.t === 'subj'), by: mine && mine.by, acc}; deskTaken(); } catch (er) { M.desk = {err: String(er.message || er)}; } if (M.boy === sid) draw(); }
+ function boyDesk(b) { const D = M.desk, first = String(b.name || '').split(/\s+/)[0];
+  let h = `<div class="bdesk"><div class="bdo"><button type="button" class="gold" data-givework>Give ${esc(first)} work</button><button type="button" class="quiet" data-newcode>New code</button></div>`;
+  if (M.code && M.code.ask) h += `<div class="bcode"><p>Give ${esc(first)} the new code <b>${esc(M.code.ask)}</b>? His old code stops working.</p><button type="button" class="quiet" data-codeyes>Yes, give it</button><button type="button" class="quiet" data-codeno>No</button></div>`;
+  if (M.code && M.code.done) h += `<div class="bcode done"><p>${esc(first)}'s new code</p><b class="bbig">${esc(M.code.done)}</b><small>Tell him. It works now.</small></div>`;
+  if (!D) return h + '<p class="tnone">Opening his list...</p></div>';
+  if (D.err) return h + `<p class="tmsg">${esc(D.err)}</p></div>`;
+  const other = D.core.filter(x => x.t !== 'subj');
+  h += `<h3>His list every day <small>(he does these first, at his level)</small></h3><div class="tchips">${CORE_K.map(k => `<button type="button" data-core="${k}" aria-pressed="${D.core.some(x => x.t === 'subj' && x.k === k)}">${SGN[k]}</button>`).join('')}${other.map(x => `<span class="ftag">${esc(x.name || '')}</span>`).join('')}</div><small class="tnone">${D.own ? 'His own list' + (D.by ? ', from ' + esc(D.by) : '') : 'The standard list for every boy'}.</small>
+   <h3>Add-ons and electives <small>(open after his list is done)</small></h3><div class="tchips">${ADDON_K.filter(k => !D.core.some(x => x.t === 'subj' && x.k === k)).map(k => `<button type="button" data-add="${k}" aria-pressed="${D.addons.some(x => x.k === k)}">${SGN[k]}</button>`).join('')}</div>
+   <h3>Taken away <small>(tap to take away until tomorrow; tap again to give back)</small></h3><div class="tchips">${(D.acc && D.acc.doors || []).filter(x => x.id !== 'all').map(x => { const off = D.taken.some(t => t.doors.includes(x.id)); return `<button type="button" data-away="${esc(x.id)}" aria-pressed="${off}" class="${off ? 'off' : ''}">${x.icon || ''} ${esc(x.name)}${off ? ' &middot; taken' : ''}</button>`; }).join('')}</div>
+   <p class="tmsg" aria-live="polite">${esc(M.msg || '')}</p></div>`;
+  return h; }
+ if (pre && pre.sid) { const c = C.classes.find(x => x.sids.includes(pre.sid)); if (c) { await pick(c.id); openBoy(pre.sid); return; } }
  if (C.classes.length === 1) pick(C.classes[0].id); else draw();
 };
+/* the preview's made-up school, for the boy card (1.0 ycBuckets, ycSaveBucket, ycAccess, ycTakeAway, ycGiveBack, sgFreeCode, sgSetCode) */
 const SHEET_W = 1000, SHEET_H = 1294, SHEET_U = 10000;
 function sheetTextPage(sh, i) {   /* a typed worksheet's page, drawn the same way the boy saw it (1.0 PortalYC textPage) */
  const c = document.createElement('canvas'); c.width = SHEET_W; c.height = SHEET_H; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, SHEET_W, SHEET_H); let y = 70;
@@ -1025,17 +1075,27 @@ TOOLS.office = () => TOOLS.counter('office');
 /* The Canteen, in the boys' My Money hall (HoS 2026-12-14: "run by the children for the children"):
    every boy orders his food here and picks it up at canteen time; a Canteen Crew boy also works the orders and the counter */
 const kidApi = (fn, ...a) => DEMO ? Promise.resolve().then(() => DEMO_KID[fn](...a)) : fn === 'talkLoad' ? talkLoadLive() : call(fn, boy && boy.token, ...a);
-TOOLS.canteenKid = async () => {
- const t = toolCard('The Canteen', 'Pick your food. Get it at canteen time.', {pic:'/pics/cn-room-counter-1.webp',   /* picture order 11: the canteen from the line */
+/* the Canteen Crew is on the boys' side (HoS 2026-12-16: "I don't want those kids ... having to go into the headquarters"): a crew boy gets
+   his own door, "Canteen Crew", next to The Canteen, one tap to the order slips */
+function kidCrewCheck(r) { call('cnKidInfo', r.token).then(i => { r.crew = !!(i && i.crew && i.crew.isCrew); }).catch(() => {}); }
+const CREW_ROOM = ['Canteen Crew', '/pics/ycb-ic-crew.webp', null, null, 'crewKid'];
+TOOLS.crewKid = () => TOOLS.canteenKid('crew');
+TOOLS.canteenKid = async (open) => {
+ const t = toolCard(open === 'crew' ? 'Canteen Crew' : 'The Canteen', open === 'crew' ? 'Make the orders and hand them over.' : 'Pick your food. Get it at canteen time.', {pic:'/pics/cn-room-counter-1.webp',   /* picture order 11: the canteen from the line */
   scene:'url(/pics/cn-room-counter-1.webp) left top/50.1% 100% no-repeat, url(/pics/cn-room-counter-2.webp) right top/50% 100% no-repeat, #E8B878'});
  t.querySelector('.tcard').classList.add('wide');
- const body = t.querySelector('.tbody'), C = {info:null, menu:null, cart:{}, tab:'order', crew:null, done:null};
+ const body = t.querySelector('.tbody'), C = {info:null, menu:null, cart:{}, tab: open === 'crew' ? 'crew' : 'order', crew:null, done:null};
  body.innerHTML = '<p class="tnone">Opening the canteen...</p>';
  try { [C.info, C.menu] = await Promise.all([kidApi('cnKidInfo'), kidApi('cnOrderMenu')]); } catch (e) { body.innerHTML = '<p class="tmsg">The canteen did not answer. Try again in a minute.</p>'; return; }
  const isCrew = C.info && C.info.crew && C.info.crew.isCrew;
+ if (C.tab === 'crew') { if (isCrew) C.crew = await kidApi('cnCrewOrders').catch(() => ({open:false, text:''})); else C.tab = 'order'; }
+ const ownDoor = open === 'crew' || (boy && boy.crew);   /* the crew has its own door: no tabs to switch */
  const item = id => (C.menu.menu || []).find(m => m.id === id) || {name:id, price:0};
  const cart = () => Object.keys(C.cart).filter(id => C.cart[id] > 0).map(id => ({id, qty:C.cart[id]}));
  const tot = () => cart().reduce((n, c) => n + item(c.id).price * c.qty, 0);
+ /* his last order, when everything in it is still for sale (HoS 2026-12-16: the canteen "very effortlessly ... very few steps") */
+ const last = () => { const o = (C.menu.recent || [])[0], its = o && Array.isArray(o.items) ? o.items : []; if (!its.length) return null;
+  return its.every(i => { const m = (C.menu.menu || []).find(x => x.id === i.id); return m && !m.out && (m.left == null || m.left >= i.qty); }) ? its.map(i => ({id:i.id, qty:i.qty || 1, name:item(i.id).name})) : null; };
  const hours = () => `<div class="trow"><span class="tlive" style="${C.info.openNow ? '' : 'background:#B9A98A;animation:none'}"></span><b>${C.info.openNow ? 'The canteen is open now' : 'The canteen is closed now'}</b><small>${esc(C.info.hours || '')}</small><span class="coin"><i>$</i>${usd(C.menu.cash)}</span></div>`;
  function orderView() {
   const open = (C.menu.open || [])[0], me = boy && boy.name || 'My order';
@@ -1047,7 +1107,8 @@ TOOLS.canteenKid = async () => {
     + (open ? `<div class="tgo" style="justify-content:center"><button type="button" class="quiet" data-cancelord="${esc(open.id)}">Cancel my order</button><span class="tmsg" aria-live="polite"></span></div>` : ''); }
   const t2 = tot(), left = (C.menu.cash || 0) - t2, lines = cart().map(c => ({id:c.id, qty:c.qty, name:item(c.id).name, price:item(c.id).price}));
   return sign + cnCase(C.menu.menu || [], C.cart, m => m.out, m => m.left)
-   + (lines.length ? cnReceipt({title:'My order', lines, total:t2, cash:C.menu.cash || 0, less:true}) : '<p class="tlead" style="text-align:center;margin-top:16px">Tap the food you want. Check the price tag first!</p>')
+   + (lines.length ? cnReceipt({title:'My order', lines, total:t2, cash:C.menu.cash || 0, less:true}) : '<p class="tlead" style="text-align:center;margin-top:16px">Tap the food you want. Check the price tag first!</p>'
+     + (last() ? `<div class="tgo" style="justify-content:center;margin-top:4px"><button type="button" class="quiet" data-again>Same as last time: ${esc(last().map(i => i.name + (i.qty > 1 ? ' x' + i.qty : '')).join(', '))}</button></div>` : ''))
    + `<div class="tgo" style="justify-content:center"><button type="button" class="gold" data-order ${lines.length && left >= 0 ? '' : 'disabled'}>Order ${usd(t2)}</button><span class="tmsg" aria-live="polite">${left < 0 ? 'Not enough money. Take something off.' : ''}</span></div>`;
  }
  function crewView() {
@@ -1058,13 +1119,14 @@ TOOLS.canteenKid = async () => {
    <div class="tgo"><button type="button" class="quiet" data-counter>Open the register</button><span class="tmsg" aria-live="polite"></span></div>`;
  }
  function render() {
-  const tabs = isCrew ? `<div class="tchips" style="margin:6px 0 4px"><button type="button" data-tab="order" aria-pressed="${C.tab === 'order'}">Buy food</button><button type="button" data-tab="crew" aria-pressed="${C.tab === 'crew'}">Canteen Crew</button></div>` : '';
+  const tabs = isCrew && !ownDoor ? `<div class="tchips" style="margin:6px 0 4px"><button type="button" data-tab="order" aria-pressed="${C.tab === 'order'}">Buy food</button><button type="button" data-tab="crew" aria-pressed="${C.tab === 'crew'}">Canteen Crew</button></div>` : '';
   const learn = !isCrew && C.info.crew && C.info.crew.assigned ? `<p class="tlead" style="margin-top:14px">You are on the Canteen Crew list. Finish the Canteen Crew lessons (${(C.info.crew.done || []).length} of ${(C.info.crew.all || []).length} done) to start working.</p>` : '';
   body.innerHTML = tabs + (C.tab === 'crew' ? crewView() : orderView()) + learn;
  }
  body.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, msg = x => { const m = t.querySelector('.tmsg'); if (m) m.textContent = x; };
   try {
+   if ('again' in d) { C.cart = {}; (last() || []).forEach(i => { C.cart[i.id] = i.qty; }); render(); return; }
    if (d.tab) { C.tab = d.tab; if (d.tab === 'crew') { C.crew = null; render(); C.crew = await kidApi('cnCrewOrders'); } }
    else if (d.add) C.cart[d.add] = (C.cart[d.add] || 0) + 1;
    else if (d.less) C.cart[d.less] = Math.max(0, C.cart[d.less] - 1);
@@ -1082,20 +1144,6 @@ TOOLS.canteenKid = async () => {
  });
  render();
 };
-const DEMO_KID = (() => {   /* the preview's made-up canteen for a boy; 2222 is a Canteen Crew boy */
- let cash = 12.5, open = [];
- const menu = () => DEMO_CN.cnKioskBoot().menu.map(m => ({...m, out: m.stock !== '' && m.stock <= 0, left: m.stock === '' ? null : m.stock}));
- let crewOrders = [{id:'o2', sid:'P2', name:'Yosef R.', items:'Pizza slice, Water', status:'pending'}, {id:'o3', sid:'P6', name:'Chaim G.', items:'Pretzel x2', status:'ready'}], crewDone = [];
- return {
-  cnKidInfo: () => ({ok:true, cash, openNow:true, hours:'Sun–Fri 10:00–10:15 · 11:00–11:15 · 12:00–12:15', crew:{assigned: !!(boy && boy.crew), isCrew: !!(boy && boy.crew), done:[], all:[]}}),
-  cnOrderMenu: () => ({ok:true, cash, menu:menu(), open, recent:[]}),
-  cnOrderPlace: (c) => { const items = c.map(x => { const m = menu().find(y => y.id === x.id); return {id:x.id, qty:x.qty, name:m.name, price:m.price}; }), est = items.reduce((n, i) => n + i.price * i.qty, 0);
-   if (est > cash) return {ok:false, short:true, cash}; cash = Math.round((cash - est) * 100) / 100; open = [{id:'o' + Date.now(), items, est, status:'pending'}]; return {ok:true, cash}; },
-  cnOrderCancel: () => { if (open[0]) cash += open[0].est; open = []; return {ok:true}; },
-  cnCrewOrders: () => ({ok:true, open:true, text:'Sun–Fri 10:00–10:15', me:'P9', orders:crewOrders, done:crewDone}),
-  cnCrewOrderSet: (id, st) => { const o = crewOrders.find(x => x.id === id); if (st === 'ready' && o) o.status = 'ready'; if (st === 'done' && o) { crewOrders = crewOrders.filter(x => x !== o); crewDone.unshift(o); } return {ok:true, open:true, text:'', me:'P9', orders:crewOrders, done:crewDone}; }
- };
-})();
 
 /* a locked boy's room: only his class lessons (tmMine) */
 function classRoom(c) {
@@ -1119,7 +1167,8 @@ async function key(k) {
  busy = false; code = '';
  if (!r) { if (road && road.code) { road.code(4, 'bad'); setTimeout(dots, 900); } else dots(); say("That code didn't work. Try again."); $('#signin').classList.remove('shake'); void $('#signin').offsetWidth; $('#signin').classList.add('shake'); return; }
   if (r.kind === 'error') { dots(); say('The school server did not answer. Try again in a minute.'); return; }
- say(''); if (r.kind === 'staff' || r.kind === 'parent') enterWing(r); else enter(r);
+ say(''); if (r.kind === 'kid' && !DEMO && r.crew === undefined) kidCrewCheck(r);   /* in the background: is he on the Canteen Crew? (never slows his sign-in) */
+ self.RoyalSound?.who(r.kind); if (r.kind === 'staff' || r.kind === 'parent') enterWing(r); else enter(r);
 }
 document.querySelectorAll('.keys [data-k]').forEach(b => b.addEventListener('click', () => key(b.dataset.k)));
 document.addEventListener('keydown', e => { if ($('#signin-ui').hidden) return; if (/^\d$/.test(e.key)) key(e.key); else if (e.key === 'Backspace') key('back'); });
@@ -1134,21 +1183,34 @@ let adult = null;
 function enterWing(a) {
  adult = a; boy = null; document.body.classList.add('adult'); $('#signin-ui').hidden = true; $('#home').hidden = false; $('#money').hidden = true;
  $('#hi').textContent = hello(); $('#who').textContent = String(a.name || '').trim().split(/\s+/)[0] || 'Welcome';
- const w = WINGS[a.kind]; $('.halls').innerHTML = `<div class="tag wingtag" data-door="@wing"><button type="button" class="gold" data-wing>Enter ${esc(w.name)}</button></div>`;
- if (road) { road.wing(a.kind); if (road.mode === 'gate') road.enter(); else road.arrive(); }
+ const w = WINGS[a.kind]; $('.halls').innerHTML = `<div class="tag wingtag" data-door="@wing"><button type="button" class="doorway" data-wing aria-label="Enter ${esc(w.name)}"><span class="dglow"></span><span class="dplaque">Enter<span class="dname"> ${esc(w.name)}</span></span></button></div>`;
+ /* the first time today on this computer: the long walk past the palace; later today: a short walk from his own walkway; any tap goes straight in (HoS 2026-12-17) */
+ let long = false; try { const k = 'tl2-walk-' + a.kind, d = ymd(new Date()); long = localStorage.getItem(k) !== d; localStorage.setItem(k, d); } catch (e) {}
+ /* staff get in fast (HoS 2026-12-18: "Staff don't care for the whole show. They just want to get their work done as fast as possible"): one short fade straight into Headquarters;
+    behind it the road jumps to their door, so back Home it waits with its ENTER plaque. Parents keep their walk. */
+ const quick = a.kind === 'staff';
+ if (quick) document.body.classList.add('quick');
+ if (road) { road.wing(a.kind, quick ? null : () => goWing(), long && !quick); if (road.quick) road.quick(quick); if (road.mode === 'gate') road.enter(); else road.arrive(); if (!quick) skipWalk(); }   /* he walks up, the door opens and he goes straight in (HoS 2026-12-16); back Home, the door waits with its ENTER plaque */
+ if (quick) goWing(true);
 }
-function goWing() {
- if (busy || !adult) return; const w = WINGS[adult.kind];
- const open = () => { busy = false; closePage(); const p = document.createElement('section'); p.className = 'page'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', w.name); openRoom(w, p); };
- if (!road || matchMedia('(prefers-reduced-motion: reduce)').matches) { open(); return; }
- busy = true; setTimeout(() => { if (busy) open(); }, 6000); road.enterWing(open);
+let wingNow = null;
+function skipWalk() {   /* a tap or a key during his walk takes him straight into his room */
+ const off = () => { document.removeEventListener('pointerdown', go, true); document.removeEventListener('keydown', go, true); };
+ const go = e => { if (!adult || document.querySelector('.page')) { off(); return; } if (e.target.closest && e.target.closest('#out')) return; off(); e.preventDefault(); if (wingNow) wingNow(); else goWing(true); };
+ setTimeout(() => { if (!adult || document.querySelector('.page')) return; document.addEventListener('pointerdown', go, true); document.addEventListener('keydown', go, true); }, 400);
+}
+function goWing(now) {
+ if (busy || !adult || document.querySelector(".page")) return; const w = WINGS[adult.kind];
+ let done = false; const open = () => { if (done) return; done = true; wingNow = null; busy = false; closePage(); const p = document.createElement('section'); p.className = 'page'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', w.name); openRoom(w, p); };
+ if (now || !road || matchMedia('(prefers-reduced-motion: reduce)').matches) { open(); return; }
+ busy = true; wingNow = open; setTimeout(open, 9000); road.enterWing(open);
 }
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-wing]')) goWing(); });
 
 /* ---------- a boy's money rooms and Talk to my Rebbe (HoS 2026-12-14 audit: empty rooms). Same 1.0 server: stInfo, stBuy (Store.js),
    crStaffList, crSend (Classroom.js), sgMyDesk, sgShoutSeen (StaffNotes.js). The server sets every amount; nothing here pays money. ---------- */
-const d$ = c => '$' + (c / 100).toFixed(2), w$ = c => '$' + Math.round(c / 100).toLocaleString();
-const setMoney = v => { if (typeof v !== 'number') return; boy.money = v; const m = $('#money'); m.hidden = false; m.querySelector('span').textContent = '$' + v.toFixed(2); };
+const d$ = c => usd(c / 100), w$ = c => '$' + Math.round(c / 100).toLocaleString();
+const setMoney = v => { if (typeof v !== 'number') return; boy.money = v; const m = $('#money'); m.hidden = false; m.querySelector('span').textContent = usd(v); };
 const DAYN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 async function kidRoom(title, lead, draw, onClick, o = {}) {
  const t = toolCard(title, lead, o), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
@@ -1207,44 +1269,107 @@ TOOLS.talk = () => kidRoom('Talk to my Rebbe', 'Write a note to your rebbe or te
  if ('tsend' in d) { const to = t.querySelector('#tto').value, tx = t.querySelector('#ttx').value; st.to = to; st.draft = tx; b.disabled = true; const r = await kidApi('crSend', to, tx); st.draft = ''; st.sent = (r && r.to) || 'your rebbe'; return; }
  if (d.thx) { await kidApi('sgShoutSeen', [d.thx], true); await load(); return; }
  return false; }, {load:'talkLoad', pic:'/pics/world-r-room-me.webp'});
-Object.assign(DEMO_KID, (() => {   /* the preview's made-up bank, store and notes for a boy */
- let cents = 1250 * 100, orders = [{id:'o1', at:Date.now() - 3 * 864e5, item:'p-song', label:'Pick the class niggun', emoji:'&#127926;', cents:30000, status:'waiting'}, {id:'o0', at:Date.now() - 9 * 864e5, item:'give-25', label:'Give $25 to Tashbar', emoji:'&#128157;', cents:2500, status:'done'}];
- const owned = ['crown'], thanked = {};
- const items = [['real', 'p-cert', '&#128195;', 'Certificate of Excellence to take home', 25000, 'prize', 'A real certificate with your name, signed by the Head of School.'], ['real', 'p-song', '&#127926;', 'Pick the class niggun', 30000, 'prize', 'You choose the niggun the class sings today.'],
-  ['real', 'p-call', '&#128222;', 'A proud phone call home', 40000, 'prize', 'Your rebbe calls home to tell your parents how proud he is.'], ['real', 'p-helper', '&#128587;', "Rebbe's helper for a day", 50000, 'prize', 'Hand out papers, run errands and help your rebbe all day.'],
-  ['real', 'p-dvar', '&#127908;', 'Say the dvar Torah on the loudspeaker', 100000, 'prize', 'The whole school hears your dvar Torah.'], ['real', 'p-hw', '&#128221;', 'Homework pass (one assignment)', 150000, 'prize', 'Skip one homework assignment, with your rebbe&rsquo;s OK.'],
-  ['real', 'p-lunch', '&#127869;', 'Lunch with your Rebbe', 250000, 'prize', 'Eat your lunch with your rebbe. Just the two of you.'], ['real', 'p-sefer', '&#128218;', 'A sefer or book of your choice', 750000, 'prize', 'Pick a sefer or a book (staff approve it). It is yours to keep.'],
-  ['fun', 'frame-gold', '&#128444;', 'Gold name frame', 15000, 'wear', 'Your name shines in a gold frame on your home page.'], ['fun', 'crown', '&#128081;', 'Royal crown', 30000, 'wear', 'A crown next to your name. Fit for a king of learning.'], ['fun', 'title-wiz', '&#129497;', 'Title: Math Wizard', 40000, 'wear', 'This title shows under your name.'],
-  ['canteen', 'card-1', '&#128179;', 'Canteen Card $1', 20000, 'card', '$1.00 goes into your Canteen Cash. Buy food at the canteen.'], ['canteen', 'card-5', '&#128179;', 'Canteen Card $5', 100000, 'card', '$5.00 goes into your Canteen Cash.'],
-  ['give', 'give-10', '&#128157;', 'Give $10 to Tashbar', 1000, 'donate', 'Tzedakah! Your money goes back to Tashbar.'], ['give', 'brick', '&#129521;', "A brick on the Builders' Wall", 25000, 'donate', 'Give $250 to Tashbar and your name goes on a brick of the Builders&rsquo; Wall.'], ['give', 'gift', '&#127873;', 'Send money to a friend', 0, 'gift', 'Pick a friend and how much to send. Up to $100 a day.']]
-  .map(x => ({cat:x[0], id:x[1], emoji:x[2], name:x[3].replace(/&rsquo;/g, '’'), cents:x[4], kind:x[5], desc:x[6].replace(/&rsquo;/g, '’'), open:true}));
- items.forEach(x => { x.emoji = x.emoji.replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)); }); orders.forEach(o => { o.emoji = o.emoji.replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)); });
- const wk = [3120, 4480, 2250, 5110, 0, 0];
- const shouts = [{id:'n1', by:'Rabbi Katz', kind:'reply', text:'I got your note. Yes, bring your Chumash on Thursday and we will learn it together.', at:Date.now() - 864e5}, {id:'n2', by:'Mr. Levine', kind:'star', text:'Great work on fractions today. You did not give up!', at:Date.now() - 2 * 864e5}];
- return {
-  stInfo: () => ({balance:cents / 100, items, owned, orders, canteen:{cash:12.5, rate:200, weekMax:500, weekUsed:100}, friends:[{id:'P1', name:'Moshe L.'}, {id:'P2', name:'Yosef R.'}], given:{mine:2500},
-   week:{days:wk.map((c, i) => ({d:'', cents:c})), earned:wk.reduce((a, b) => a + b, 0), interest:620, spent:30000}}),
-  stBuy: (id, opt) => { const x = items.find(i => i.id === id), c = x.kind === 'gift' ? opt.amount * 100 : x.cents; if (c > cents) throw new Error('You need ' + d$(c - cents) + ' more.'); if (owned.includes(id)) throw new Error('You already have it!');
-   cents -= c; if (x.kind === 'wear' || x.kind === 'keep') owned.push(id); const o = {id:'o' + Date.now(), at:Date.now(), item:id, label: x.kind === 'gift' ? 'Gift to a friend' : x.name, emoji:x.emoji, cents:c, status: x.kind === 'prize' ? 'waiting' : 'done'}; orders.unshift(o); return {ok:true, order:o}; },
-  talkLoad: () => ({staff:[{id:'T1', name:'Rabbi Katz'}, {id:'T2', name:'Mr. Levine'}, {id:'T3', name:'Rabbi Adler'}], shouts: shouts.map(n => ({...n, thanked:!!thanked[n.id]})), balance:cents / 100}),
-  crSend: (to, text) => { if (String(text || '').trim().length < 1) throw new Error('Write your note first.'); return {ok:true, to:{T1:'Rabbi Katz', T2:'Mr. Levine', T3:'Rabbi Adler'}[to]}; },
-  sgShoutSeen: (ids, thx) => { ids.forEach(i => { thanked[i] = thx; }); return {ok:true}; }
- };
-})());
 const talkLoadLive = async () => { const [staff, desk] = await Promise.all([call('crStaffList', boy && boy.token), call('sgMyDesk', boy && boy.token)]); return {staff: staff || [], shouts: (desk && desk.shouts) || []}; };
+
+/* ---------- the lesson player (HoS 2026-12-15: "go ahead with the lesson player, but don't add any lessons to it yet until we authorize which things
+   are going in" ... "things should be able to come into this 2.0 from anywhere, but just once it's authorized").
+   Only lessons on lessons/LESSONS.json open here; each row names the approver who said yes (docs/world-home/LESSON-PLAYER.md). The list is empty
+   until the first lesson is authorized. A lesson is its own page, shown full screen in a frame; it may ask for his sign-in and say it is done. ---------- */
+let LESSONS = [];
+const doneToday = {};
+async function loadLessons() { try { const r = await fetch('lessons/LESSONS.json', {cache:'no-cache'}); const j = await r.json();
+ LESSONS = (Array.isArray(j.lessons) ? j.lessons : []).filter(l => l && l.id && l.page && l.title && l.subject && l.approvedBy && !/^(\/|[a-z]+:)|\.\./i.test(l.page)); } catch (e) { LESSONS = []; } return LESSONS; }
+const myLessons = () => LESSONS.filter(l => boy && (boy.grade == null || Number(l.grade) === Number(boy.grade)));
+const lessonsFor = subj => myLessons().filter(l => String(l.subject).toLowerCase() === String(subj).toLowerCase());
+function withLessons(rooms) { return rooms.map(r => { const ls = r[2] ? [] : lessonsFor(r[0]); if (!ls.length) return r;
+ return [r[0], r[1], ls.map(l => [l.title, r[1], null, null, 'lesson', doneToday[l.id] ? 'Done today ✓' : (l.skill || 'Tap to open'), l]), null, null, ls.length === 1 ? '1 lesson' : ls.length + ' lessons']; }); }
+function setToday() { if (!boy || boy.cls || boy.kind === 'staff') return; const L = myLessons().find(l => !doneToday[l.id]);
+ boy.today = L ? {name: L.title, sub: L.subject + ' · ' + (L.skill || ''), L} : null;
+ $('#t-name').textContent = boy.today ? boy.today.name : 'Coming to 2.0'; $('#t-sub').textContent = boy.today ? boy.today.sub : 'Your lessons move in as they are approved.'; }
+TOOLS.lesson = r => playLesson(r[6]);
+function playLesson(L) {
+ if (!L) return; document.querySelector('.lplay')?.remove();
+ const p = document.createElement('div'); p.className = 'lplay'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', L.title);
+ p.innerHTML = `<div class="lbar"><button type="button" class="quiet lclose">Close</button><div class="ltitle"><small>${esc(L.subject)}${L.skill ? ' · ' + esc(L.skill) : ''}</small><b>${esc(L.title)}</b></div></div>
+  <iframe class="lframe" title="${esc(L.title)}" allow="autoplay; fullscreen" src="${esc(L.page + (L.page.includes('?') ? '&' : '?') + 'in=2')}"></iframe><div class="ldone" hidden></div>`;
+ const f = p.querySelector('iframe'), to = location.origin === 'null' ? '*' : location.origin;
+ const close = () => { window.removeEventListener('message', onMsg); document.removeEventListener('keydown', onKey, true); p.remove(); const rp = document.querySelector('.room3d'); if (rp) rp.querySelector('.home')?.focus({preventScroll:true}); };
+ const onKey = e => { if (e.key === 'Escape' && p.isConnected) { e.stopPropagation(); close(); } };
+ const onMsg = e => { if (e.source !== f.contentWindow || (to !== '*' && e.origin !== location.origin)) return; const d = e.data || {};
+  if (d.tl2 === 'ready') f.contentWindow.postMessage({tl2:'hello', token: DEMO ? null : (boy && boy.token) || null, sid: (boy && boy.sid) || null, name: (boy && boy.name) || '', grade: boy ? boy.grade : null}, to);
+  else if (d.tl2 === 'close') close();
+  else if (d.tl2 === 'done') { doneToday[L.id] = 1; setToday(); const n = Number(d.of) || 0, k = Math.min(n, Number(d.right) || 0), dn = p.querySelector('.ldone');
+   dn.innerHTML = `<div class="ldcard"><small>${esc(L.subject)}</small><h2>${d.passed === false ? 'Good work. Try it again soon.' : 'You did it!'}</h2>${n ? `<p class="ldscore"><b>${k}</b> of ${n} right</p>` : ''}<p>${esc(L.title)}</p><button type="button" class="gold">Back to ${esc(L.subject)}</button></div>`;
+   dn.hidden = false; dn.querySelector('button').addEventListener('click', close); dn.querySelector('button').focus(); } };
+ window.addEventListener('message', onMsg); document.addEventListener('keydown', onKey, true); p.querySelector('.lclose').addEventListener('click', close);
+ document.body.appendChild(p); p.querySelector('.lclose').focus({preventScroll:true});
+}
 
 /* ---------- home ---------- */
 function hello() { const h = new Date().getHours(); return h < 12 ? 'Good morning,' : h < 17 ? 'Good afternoon,' : 'Good evening,'; }
+/* ---------- the Kindergarten and Grade 1 castle (Royal Road lane 4, docs/world-home/K1-CASTLE.md) ----------
+   HoS 2026-12-18: "a new castle, a much more kindergarten and grade 1 castle". A K or Grade 1 boy (his grade from the server only) signs in with the
+   same coins, goes through the gate, and walks up to his own castle (not the big palace): My Path (his garden path of assigned games, in skill
+   order) and My Jar. What is on the path comes only from the server: boy.k1 = {assigned:[{pack, id}], done:[id]} (Lane 3's work-for-today
+   feeds it; until then only the preview school has it), plus the games he passed on this computer. */
+let k1 = null, k1Wait = null;
+async function enterK1(b) {
+ boy = b; document.body.classList.remove('locked'); $('#signin-ui').hidden = true; $('#home').hidden = true;
+ const K = await import('./royal/k1.js'), packs = await K.k1Packs(b.grade, './', '/pics/'); if (boy !== b) return;
+ if (!b.k1 && !DEMO) { try { TODAY = TODAY || await import('./royal/today.js'); b.k1 = K.k1FromDay(await TODAY.loadDay(call, b.token), packs); } catch (e) { b.k1 = null; } if (boy !== b) return; }   /* Lane 3's day feeds his path */
+ const stones = () => K.k1Stones((b.k1 && b.k1.assigned) || [], packs, [...((b.k1 && b.k1.done) || []), ...K.k1Passed(packs)]);
+ const show = () => { k1Wait = null; if (boy !== b) return; if (road) road.stop();
+  const s0 = stones();
+  k1 = K.createK1(document.body, {pics:'/pics/', stones: s0, hasWork: s0.some(s => s.state === 'next'),
+   onDoor: id => { if (id === 'path') k1.path(); else if (id === 'jar') openPage('bank'); },
+   onStone: s => K.k1Game(s, {onClose: () => { const n = stones(); k1.update({stones: n, hasWork: n.some(x => x.state === 'next')}); }}),
+   onBack: () => k1.front(),
+   onSignOut: () => { k1.destroy(); k1 = null; if (road) road.start(); $('#out').click(); }});
+  k1.walkIn(); };
+ if (road && road.mode === 'gate' && !matchMedia('(prefers-reduced-motion: reduce)').matches) { k1Wait = show; road.enter(); setTimeout(() => { if (k1Wait === show) show(); }, 9000); } else show();
+}
 function enter(b) {
+ if (b.kind === 'kid' && b.grade != null && b.grade !== '' && [0, 1, '0', '1', 'K', 'k'].includes(b.grade)) return enterK1(b);   /* Lane 4: the K-1 castle */
  boy = b; document.body.classList.toggle('locked', !!b.cls); $('#signin-ui').hidden = true; $('#home').hidden = false;
  $('#hi').textContent = hello(); $('#who').textContent = String(b.name || '').trim().split(/\s+/)[0] || 'Welcome';
- const m = $('#money'); if (typeof b.money === 'number') { m.hidden = false; m.querySelector('span').textContent = '$' + b.money.toFixed(2); } else m.hidden = true;
+ const m = $('#money'); if (typeof b.money === 'number') { m.hidden = false; m.querySelector('span').textContent = usd(b.money); } else m.hidden = true;
  $('#t-name').textContent = b.today ? b.today.name : 'Coming to 2.0';
  $('#t-sub').textContent = b.today ? b.today.sub : 'Your lessons move in as they are approved.';
+ loadLessons().then(() => { if (boy === b) setToday(); });
+ $('#mstep').hidden = true; if (b.kind === 'kid' && !b.cls) loadToday(b);   /* Lane 3: his work for today (royal/today.js) */
  $('.halls').innerHTML = HALLS.map(h => `<div class="tag" data-door="${h.id}"><button type="button" class="hall" style="--c:${h.css}" data-go="${h.id}"><img src="${h.ic}" alt=""><b>${esc(h.name)}</b><small>${esc(h.rooms.map(r => r[0]).join(' · '))}</small></button></div>`).join('');
  if (road) { road.layout(HALLS); road.plate('@today', b.cls ? 'My Class' : 'My Learning', b.cls ? 'My Class' : 'My Learning');   /* the middle door is all his learning (HoS 2026-12-14), not one lesson */ if (road.mode === 'gate') road.enter(); else road.arrive(); }
 }
-$('#out').addEventListener('click', () => { boy = null; adult = null; document.body.classList.remove('adult', 'locked'); closePage(); $('#home').hidden = true; $('#signin-ui').hidden = false; code = ''; dots(); say(''); if (road) road.wait(); });
+$('#out').addEventListener('click', () => { $('#mstep').hidden = true; document.body.classList.remove('haswork'); if (road && road.morning) road.morning(null, false); boy = null; adult = null; document.body.classList.remove('adult', 'locked', 'quick'); closePage(); $('#home').hidden = true; $('#signin-ui').hidden = false; code = ''; dots(); say(''); if (road) { if (road.quick) road.quick(false); road.wait(); } });
+
+/* ---------- Lane 3: my work for today (HoS 2026-12-18, docs/world-home/PROMPT-ROYAL-ROAD-NEXT.md, lane 3; code: royal/today.js) ----------
+   Only the server says what is assigned; this shows it. The Morning Door glows and its step holds the one gold Start while core work waits;
+   My Learning opens on a garden: core with a golden halo (any order), add-ons lit, every room of My Learning in a quiet row. */
+let TODAY = null;
+async function loadToday(b) {
+ try { TODAY = TODAY || await import('./royal/today.js');
+  const day = DEMO ? TODAY.normalizeDay(demoDay(b)) : await TODAY.loadDay(call, b.token);
+  if (boy !== b) return; b.day = day; showDoor();
+ } catch (e) { console.error('today', e); }
+}
+function showDoor() { const d = boy && boy.day, st = TODAY && d ? TODAY.doorState(d) : {start: false, glow: false};
+$('#mstep').hidden = !st.start; if (st.glow && !document.body.classList.contains('haswork')) self.RoyalSound?.play('royal-morning-light'); document.body.classList.toggle('haswork', !!st.start); if (road && road.morning && TODAY) road.morning(TODAY.morningDoor, st.glow); }
+/* the preview school: 6666 is a boy with work today (math, reading, writing core; science, an elective, a trade as add-ons); others have none */
+const demoDay = b => b && b.code === '6666' ? TODAY.DEMO_DAY : null;
+function openToday(p, rooms) {
+ const back = document.createElement('button'); back.type = 'button'; back.className = 'quiet today-back'; back.innerHTML = '&#8249; Today'; back.hidden = true; p.appendChild(back);
+ const g = TODAY.openGarden(p, {day: boy.day, rooms,
+  room: i => { g.el.hidden = true; back.hidden = false; if (ring3) ring3.goTo(i); },
+  open: piece => {
+   const L = LESSONS.find(l => l.id === piece.id);
+   if (L) { const onDone = e => { const d = e.data || {}; if (d.tl2 === 'done') { window.removeEventListener('message', onDone); done(piece.id); } }; window.addEventListener('message', onDone); playLesson(L); return; }
+   if (DEMO) { g.note('Preview: ' + piece.name + ' opens here.'); setTimeout(() => done(piece.id), 1400); return; }   /* the preview has no real lessons: it shows the gold mark */
+   g.note(piece.name + ' is coming to 2.0');
+  }});
+ const done = id => { if (!boy || !boy.day) return; boy.day = TODAY.markDone(boy.day, id); self.RoyalSound?.play(boy.day.complete ? 'royal-garden-glow' : 'royal-done-mark'); g.update(boy.day); showDoor(); };
+ back.addEventListener('click', () => { g.el.hidden = false; back.hidden = true; g.focusFirst(); });
+ g.focusFirst();
+}
 
 /* ---------- running through a door ---------- */
 const flash = v => { const f = $('#flash'); f.style.opacity = String(Math.max(0, Math.min(1, v))); f.style.display = v > .01 ? 'block' : 'none'; };
@@ -1258,7 +1383,7 @@ function go(id) {
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
 document.addEventListener('focusin', e => { const t = e.target.closest && e.target.closest('[data-door]'); if (t && road) road.focus(t.dataset.door); });
 document.addEventListener('keydown', e => { if ($('#home').hidden || document.querySelector('.page') || !road || busy) return;
- if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); const id = road.step(e.key === 'ArrowRight' ? 1 : -1); const b = document.querySelector(`[data-door="${id}"] [data-go]`); if (b) b.focus({preventScroll:true}); }
+ if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); const id = road.step(e.key === 'ArrowRight' ? 1 : -1); const b = (id === '@today' && !$('#mstep').hidden) ? ($('#mstep').style.visibility = '', $('#mstep [data-go]')) : document.querySelector(`[data-door="${id}"] [data-go]`); if (b) b.focus({preventScroll:true}); }   /* N6: with work today the Morning Door's Start takes the focus */
  if (e.key === 'ArrowUp' && road.mode === 'ready') { e.preventDefault(); const t = document.activeElement && document.activeElement.closest('[data-door]'); go(t ? t.dataset.door : '@today'); } });
 
 /* ---------- the pages behind the doors ---------- */
@@ -1266,21 +1391,32 @@ function openPage(id) {
  closePage(); const h = HALLS.find(x => x.id === id), p = document.createElement('section'); p.className = 'page'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', h ? h.name : "Today's lesson");
  /* a boy sees only the subjects assigned to him (HoS 2026-12-13); until the server sends his list (boy.subjects), all of them */
  const mine = !h && boy && Array.isArray(boy.subjects) && boy.subjects.length ? {...TODAY_ROOM, rooms: TODAY_ROOM.rooms.filter(r => boy.subjects.includes(r[0]))} : TODAY_ROOM;
- openRoom(boy && boy.cls ? classRoom(boy.cls) : (h || mine), p);   /* every door opens its room: the old list pages are deleted (HoS 2026-12-14: "we don't want to build on top of other stuff") */
+ const hh = h && h.id === 'bank' && boy && boy.crew ? {...h, rooms: [h.rooms[0], CREW_ROOM, ...h.rooms.slice(1)]} : h;
+ openRoom(boy && boy.cls ? classRoom(boy.cls) : (hh || mine), p);
+ if (!h && boy && !boy.cls && boy.day && boy.day.has) openToday(p, mine.rooms);   /* Lane 3: My Learning opens on today's garden */   /* every door opens its room: the old list pages are deleted (HoS 2026-12-14: "we don't want to build on top of other stuff") */
 }
+/* Headquarters: "Find a boy" at the top. Type a few letters, tap his name, and his card opens (give work, his list, electives, take away, a new code) */
+function wireFind(p) { const box = p.querySelector('.rfind'); if (!box) return; const inp = box.querySelector('input'), res = box.querySelector('.rfres'); let boys = null;
+ const show = () => { const q = inp.value.trim().toLowerCase(); if (!q || !boys) { res.innerHTML = ''; return; }
+  const hit = boys.filter(b => b.name.toLowerCase().split(/\s+/).some(w => w.startsWith(q)) || b.name.toLowerCase().startsWith(q)).slice(0, 6);
+  res.innerHTML = hit.map(b => `<button type="button" data-fboy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}</button>`).join('') || '<span class="tnone">No boy by that name in your classes.</span>'; };
+ inp.addEventListener('focus', async () => { if (!boys) { try { const C = await api('crClasses'); boys = (C.boys || []).slice().sort((a, b) => a.name.localeCompare(b.name)); } catch (e) { boys = []; } show(); } });
+ inp.addEventListener('input', show);
+ inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); const f = res.querySelector('[data-fboy]'); if (f) f.click(); } if (e.key === 'Escape') { inp.value = ''; show(); } });
+ res.addEventListener('click', e => { const b = e.target.closest('[data-fboy]'); if (!b) return; inp.value = ''; show(); inp.blur(); TOOLS.classes(null, {sid: b.dataset.fboy}); }); }
 /* the room behind a hall door: its picture fills the screen and its places turn on a gold ring (royal/ring.js) */
 async function openRoom(h, p) {
  p.classList.add('room3d'); p.style.backgroundImage = `url(${h.head})`;   /* his room's picture is there from the first moment, never a black screen */
  p.innerHTML = `<canvas class="rcv" aria-hidden="true"></canvas><button type="button" class="quiet home">Home</button><button type="button" class="quiet rback" hidden>&#8249; Back</button>
-  <div class="rhead"><small class="rcrumb"></small><h1 class="rtitle"></h1></div>
+  <div class="rhead"><small class="rcrumb"></small><h1 class="rtitle"></h1></div>${h.id === '@hq' ? '<div class="rfind"><input type="search" placeholder="Find a boy" aria-label="Find a boy" autocomplete="off"><div class="rfres"></div></div>' : ''}
   <button type="button" class="rarrow l" aria-label="Turn left">&#8249;</button><button type="button" class="rarrow r" aria-label="Turn right">&#8250;</button>
   <div class="rname" aria-live="polite"><b></b><span>Coming to 2.0</span></div><div class="rlist"></div>`;
  document.body.appendChild(p); if (road) road.stop();
  const name = p.querySelector('.rname b'), note = p.querySelector('.rname span'), back = p.querySelector('.rback');
  /* layers: each place may hold more places (r[2]); tapping it opens the next layer, Back goes up one (HoS 2026-12-13: "layers and layers to click on") */
- const stack = [{name: h.name, rooms: h.rooms}], cur = () => stack[stack.length - 1];
- const today = h.id === '@today' && boy && boy.today ? boy.today : null, tIx = today ? Math.max(0, h.rooms.findIndex(r => String(today.sub || '').toLowerCase().startsWith(r[0].toLowerCase()))) : 0;
- const status = i => { const r = cur().rooms[i]; if (!r) return ''; if (stack.length === 1 && today && i === tIx) return 'Today: ' + today.name; if (r[4] && TOOLS[r[4]]) return 'Tap to open'; if (r[5]) return r[5]; if (r[2]) return r[2].length + ' to choose from'; return r[3] ? 'Coming to 2.0 · picture coming' : 'Coming to 2.0'; };
+ const stack = [{name: h.name, rooms: h.id === '@today' && boy && !boy.cls ? withLessons(h.rooms) : h.rooms}], cur = () => stack[stack.length - 1];
+ const today = h.id === '@today' && boy && boy.today ? boy.today : null, tIx = today ? Math.max(0, stack[0].rooms.findIndex(r => String(today.sub || '').toLowerCase().startsWith(r[0].toLowerCase()))) : 0;
+ const status = i => { const r = cur().rooms[i]; if (!r) return ''; if (stack.length === 1 && today && i === tIx) return 'Today: ' + today.name; if (r[6]) return r[5]; if (r[4] && TOOLS[r[4]]) return 'Tap to open'; if (r[5]) return r[5]; if (r[2]) return r[2].length + ' to choose from'; return r[3] ? 'Coming to 2.0 · picture coming' : 'Coming to 2.0'; };
  const pop = t => { note.textContent = t; note.classList.remove('pop'); void note.offsetWidth; note.classList.add('pop'); };
  const items = () => cur().rooms.map(r => ({name: r[0], pic: r[1]}));
  function show() { const L = cur(); p.querySelector('.rtitle').textContent = L.name; p.querySelector('.rcrumb').textContent = stack.length > 1 ? stack.slice(0, -1).map(x => x.name).join(' › ') : '';
@@ -1290,11 +1426,12 @@ async function openRoom(h, p) {
  function open(i) { const r = cur().rooms[i]; if (!r) return;
   if (r[2] && r[2].length) { stack.push({name: r[0], rooms: r[2], from: i}); show(); if (ring3) ring3.setItems(items(), 0); return; }
   if (r[4] && TOOLS[r[4]]) { if (ring3 && ring3.front !== i) ring3.goTo(i); TOOLS[r[4]](r); return; }
-  pop(r[0] + ' is coming to 2.0'); }
+  if (ring3 && ring3.front !== i) ring3.goTo(i); name.textContent = r[0]; setTimeout(() => { if (name.textContent === r[0]) pop(r[0] + ' is coming to 2.0'); }, ring3 ? 650 : 0); }
  function up() { if (stack.length < 2) return; const L = stack.pop(); show(); if (ring3) ring3.setItems(items(), L.from || 0); }
  back.addEventListener('click', up);
- p.querySelector('.home').addEventListener('click', () => { closePage(); if (road) road.arrive(); }); p.querySelector('.home').focus({preventScroll:true});
+ p.querySelector('.home').addEventListener('click', () => { closePage(); if (k1) { if (road) road.stop(); return; } if (road) (road.back || road.arrive)(); });   /* Lane 4: from My Jar back to his castle */ p.querySelector('.home').focus({preventScroll:true}); wireFind(p);
  show();
+ if (!T3) { p.classList.add('noring'); return; }   /* look log N1: no 3D, no ring (and no console error) */
  try { const {createRing} = await import('./royal/ring.js'); if (!p.isConnected) return;
   ring3 = createRing(T3, p.querySelector('.rcv'), {bg: h.head, items: items(), start: tIx, open, lost: () => p.classList.add('noring'),
    front: i => { const r = cur().rooms[i]; name.textContent = r ? r[0] : ''; note.textContent = status(i); note.classList.remove('pop'); }});
@@ -1302,21 +1439,23 @@ async function openRoom(h, p) {
  p.querySelector('.rarrow.l').addEventListener('click', () => ring3 && ring3.turn(-1));
  p.querySelector('.rarrow.r').addEventListener('click', () => ring3 && ring3.turn(1));
  p.addEventListener('keydown', e => { if (!ring3) return; if (e.key === 'ArrowLeft') { e.preventDefault(); ring3.turn(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); ring3.turn(1); }
+  else if (e.key === 'Escape' && stack.length < 2 && !document.querySelector('.tool')) { e.preventDefault(); p.querySelector('.home').click(); }
   else if (e.key === 'Escape' || (e.key === 'Backspace' && stack.length > 1)) { e.preventDefault(); up(); } else if (e.key === 'Enter' && e.target.classList.contains('rcv')) open(ring3.front); });
 }
 function closePage() { if (ring3) { ring3.dispose(); ring3 = null; } const p = document.querySelector('.page'); if (p) p.remove(); if (road) road.start(); }
 
 /* ---------- the 3D world ---------- */
-function flat() { document.body.classList.add('flat'); road = null; }
+function flat() { document.body.classList.add('flat'); road = null; import('./royal/plain.js').then(m => m.plainPalace({pics: '/pics/'})).catch(e => console.error('plain palace', e)); }   /* Lane 2: the painted palace without 3D */
 (async () => {
  let ok = false; try { const c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
  if (!ok) return flat();
  try {
   const THREE = await import('./lib/three.module.min.js'), {createRoad} = await import('./royal/road.js'); T3 = THREE;
   road = createRoad(THREE, $('#world'), {
-   dirty(){}, flash, open: id => go(id), key: k => key(k),
-   label: id => id === '@entry' ? null : (!$('#home').hidden && document.querySelector(`#home [data-door="${id}"]`)) || null }, {start: boy ? 'arrive' : 'wait'});
+   dirty(){}, flash, open: id => go(id), key: k => key(k), mode: m => { document.body.classList.toggle('atdoors', m === 'ready'); if (k1Wait && m === 'enter') setTimeout(() => k1Wait && k1Wait(), 2400); if (m === 'arrive' && k1Wait) k1Wait(); },   /* Lane 4: a K-1 boy goes from the gate to his own castle (in, halfway through the gate's zoom, before the big palace shows) */
+   label: id => id === '@entry' ? null : (!$('#home').hidden && (id === '@step' ? $('#mstep') : document.querySelector(`#home [data-door="${id}"]`))) || null }, {start: boy ? 'arrive' : 'wait', fps: new URLSearchParams(location.search).has('fps')});
   road.layout(HALLS); road.start(); window.ROAD = road;
+  document.querySelectorAll('.darrow').forEach(b => b.addEventListener('click', () => road && road.step(b.classList.contains('l') ? -1 : 1)));
  } catch (e) { console.error('Royal Road 3D', e); flat(); }
 })();
 </script>

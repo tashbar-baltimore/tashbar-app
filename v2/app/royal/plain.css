@@ -1,0 +1,80 @@
+/* The Royal Road without 3D (Royal Road Lane 2, audit 10): the painted palace front, painted doors, carved names, gold coins.
+   Loaded by royal/plain.js only on a computer that cannot draw 3D (body.flat). Boys only: staff and parents keep their own wing. */
+
+/* ---------- the sign-in: the keypad is gold coins on the sign-in painting ---------- */
+body.flat #signin{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;width:min(460px,calc(100% - 20px))}
+body.flat #signin .keys{gap:12px 14px}
+body.flat #signin .keys button{width:62px;height:62px;border-radius:50%;color:#5A3A06;font:800 28px/1 var(--caps);
+ background:radial-gradient(circle at 34% 28%,#FFF6C8 0,#F7D978 18%,#E9B83E 46%,#C8901C 74%,#9A6A10 100%);
+ box-shadow:inset 0 0 0 3px #B88320,inset 0 0 0 6px #F4D47A,inset 0 -5px 8px rgba(110,70,0,.35),0 6px 12px rgba(60,35,0,.45),0 0 0 1px rgba(90,60,0,.5);
+ text-shadow:0 1px 0 rgba(255,244,200,.9),0 -1px 0 rgba(110,70,0,.55)}
+body.flat #signin .keys button:hover{filter:brightness(1.08);background:radial-gradient(circle at 34% 28%,#FFF9DA 0,#F9E08A 18%,#EEC04C 46%,#CD9622 74%,#9A6A10 100%)}
+body.flat #signin .keys button:active{transform:scale(.92) rotate(-6deg)}
+body.flat #signin .keys button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body.flat #signin .dots{gap:12px;margin-bottom:14px}
+body.flat #signin #msg{color:#fff;text-shadow:0 1px 3px rgba(30,20,0,.8);font-weight:700}
+@media (max-width:640px){ body.flat #signin .keys{gap:10px} body.flat #signin .keys button{width:56px;height:56px;font-size:25px} }
+
+/* ---------- the palace front ---------- */
+body.flat.pp-on:not(.adult) #home .doors{position:fixed;inset:var(--pt) 0 0 0;display:block;overflow:hidden;padding:0;scroll-behavior:smooth}
+body.flat.pp-on:not(.adult) .pp{position:absolute;left:var(--pl);top:0;width:var(--pw);height:var(--ph);overflow:hidden;
+ filter:drop-shadow(0 14px 22px rgba(40,30,10,.35))}
+.pp-paint{position:absolute;display:flex;pointer-events:none}
+.pp-paint img{flex:1 1 0;width:0;height:100%;object-fit:fill;display:block}
+body.flat.adult .pp,body:not(.flat) .pp{display:none}
+
+/* the doors: two painted leaves in each doorway, warm light in the gap when he points at it */
+.pp-door{position:absolute;cursor:pointer;background:linear-gradient(180deg,#3A1E0C,#160A04)}
+.pp-leaf{position:absolute;top:0;bottom:0;width:50%;background-size:100% 100%;transition:transform .35s cubic-bezier(.3,.7,.3,1);box-shadow:inset 0 0 10px rgba(0,0,0,.35)}
+.pp-leaf.l{left:0}.pp-leaf.r{right:0}
+.pp-gap{position:absolute;left:50%;top:4%;bottom:0;width:22%;transform:translateX(-50%) scaleX(.1);opacity:0;
+ background:radial-gradient(ellipse at 50% 60%,#FFF6D0,#FFD46A 40%,rgba(255,200,80,0) 72%);transition:transform .35s,opacity .35s;filter:blur(1px)}
+.pp-door.aim .pp-leaf.l{transform:perspective(600px) rotateY(9deg) translateX(-3%)}
+.pp-door.aim .pp-leaf.r{transform:perspective(600px) rotateY(-9deg) translateX(3%)}
+.pp-door.aim .pp-gap{opacity:1;transform:translateX(-50%) scaleX(1)}
+.pp-door.quiet{cursor:default}.pp-door.quiet .pp-leaf{filter:saturate(.8) brightness(.9)}
+
+/* the carved names: marble plates over the band, letters cut in and filled with gold, at least 18 px tall */
+.pp-name{position:absolute;display:grid;place-items:center;cursor:pointer;border-radius:3px;
+ background:linear-gradient(180deg,#FDFBF6,#EFE8DA 55%,#E2D8C4);
+ box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(120,95,50,.25),0 0 0 2px #C9A24A,0 0 0 4px #F6EFDD,0 0 0 5.5px #B88E36,0 4px 10px rgba(40,30,10,.3)}
+.pp-name span{display:block;white-space:nowrap;text-align:center;font:800 26px/1 var(--caps);letter-spacing:.06em;text-transform:uppercase;
+ color:#8A5E12;background:linear-gradient(180deg,#C99A32,#7A4E08 70%,#A87422);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -1px 0 rgba(80,50,0,.35))}
+.pp-name.two span{white-space:normal;line-height:.98;font-size:24px!important}
+.pp-name.aim{box-shadow:inset 0 0 22px rgba(255,214,110,.9),inset 0 1px 0 #fff,0 0 0 2px #E8C060,0 0 0 4px #FFF6DC,0 0 0 5.5px #C99A3A,0 0 18px 4px rgba(255,210,110,.75)}
+.pp-name.aim span{background:linear-gradient(180deg,#E9B94A,#9A6612 70%,#C98E2E);-webkit-background-clip:text;background-clip:text}
+.pp-name.quiet span{filter:saturate(.75) drop-shadow(0 1px 0 rgba(255,255,255,.9))}
+
+/* the floor in front of the doors */
+.pp-floor{position:absolute;left:0;right:0;bottom:0;height:3%;background:linear-gradient(180deg,rgba(255,255,255,.0),rgba(255,250,236,.6))}
+
+/* after 4 quiet seconds: one glow over the doors, left to right */
+.pp.invite .pp-door:not(.quiet)::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:2px;
+ box-shadow:inset 0 0 0 2px rgba(255,226,140,.0),inset 0 0 40px rgba(255,214,120,0);animation:ppInvite 1.4s ease-in-out both;animation-delay:calc(var(--i) * .32s)}
+@keyframes ppInvite{0%,100%{box-shadow:inset 0 0 0 2px rgba(255,226,140,0),inset 0 0 40px rgba(255,214,120,0)}45%{box-shadow:inset 0 0 0 3px rgba(255,226,140,.95),inset 0 0 46px rgba(255,214,120,.85)}}
+
+/* the page's own door buttons sit in the doorways: the door is the button. The hall icons are reused as they are. */
+body.flat.pp-on:not(.adult) #home .halls{display:contents}
+body.flat.pp-on:not(.adult) #home .halls .tag{position:absolute;z-index:2;height:var(--dh)}
+body.flat.pp-on:not(.adult) #home .tag[data-door="map"]{left:calc(var(--pl) + var(--dx-0) - var(--dw-0) / 2);top:var(--dt-0);width:var(--dw-0)}
+body.flat.pp-on:not(.adult) #home .tag[data-door="library"]{left:calc(var(--pl) + var(--dx-1) - var(--dw-1) / 2);top:var(--dt-1);width:var(--dw-1)}
+body.flat.pp-on:not(.adult) #home .tag[data-door="bank"]{left:calc(var(--pl) + var(--dx-3) - var(--dw-3) / 2);top:var(--dt-3);width:var(--dw-3)}
+body.flat.pp-on:not(.adult) #home .tag[data-door="profile"]{left:calc(var(--pl) + var(--dx-4) - var(--dw-4) / 2);top:var(--dt-4);width:var(--dw-4)}
+body.flat.pp-on:not(.adult) #home .halls .hall{all:unset;box-sizing:border-box;position:absolute;inset:0;display:grid;place-items:start center;padding-top:14%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.flat.pp-on:not(.adult) #home .halls .hall:focus-visible{outline:3px solid #FFE08A;outline-offset:2px}
+body.flat.pp-on:not(.adult) #home .halls .hall b,body.flat.pp-on:not(.adult) #home .halls .hall small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.flat.pp-on:not(.adult) #home .halls .hall img{width:min(64%,74px);height:auto;aspect-ratio:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));animation:ppFloat 4.2s ease-in-out infinite}
+@keyframes ppFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* My Learning: the painted middle door is the way in; its old card with a gold Start is not shown (look log B8: the one gold Start is the
+   Morning Door's, #mstep, and only while he has work). The card's button stays for the painted door's tap and for screen readers. */
+body.flat.pp-on:not(.adult) #home .tag[data-door="@today"]{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* a phone: the front is wider than the screen; he swipes along it, one door at a time */
+@media (max-width:699px){
+ body.flat.pp-on:not(.adult) #home .doors{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ body.flat.pp-on:not(.adult) #home .doors::-webkit-scrollbar{display:none}
+ .pp-door{scroll-snap-align:center}
+}
+@media (prefers-reduced-motion:reduce){ .pp-leaf,.pp-gap{transition:none} body.flat.pp-on #home .halls .hall img{animation:none} .pp.invite .pp-door::after{animation:none} }
