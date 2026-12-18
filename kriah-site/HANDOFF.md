@@ -198,6 +198,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   on lesson 2's blend card were layers of one word: fixed in the test).
 - NOW (cb803516, 15:10): lesson 1 all pass both sizes; courtyard still 4 shut doors as buttons (1366) / 2 (390). 15:40 (48f67500+): 390
   first day passes every screen (gold now measured on the thing only: the treasury icon is not gold). 1366: to re-run.
+- Done for CLEAR-2/3/4: gold only on the thing's own pixels; a card is counted once it rests; the tapping test never crashes.
 - Look page (private, for the HoS; before/now of each first-day screen): https://claude.ai/artifact/C4cpoJBzFuhZMQ1jGK8LwT
 - Run: `node kriah-site/tests/play-clear.js` (~60 min both sizes, 7 lessons); quick: `SIZES=390 LESSONS=1 DEAD=0` (~4 min).
 - NEXT: every 2 hours merge, run LESSONS=1 both sizes with OUT=, rebuild the look page (`CLEAR_DIR=... python3 kriah-site/tools/clear-look.py`, b4/ af/ = OUT pictures; same artifact slug

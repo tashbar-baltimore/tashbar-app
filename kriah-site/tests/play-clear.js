@@ -76,13 +76,16 @@ async function deadTaps(p, reopen){
     const after=await p.evaluate(()=>({ch:window.__ch,snd:window.__snd,yard:!!document.querySelector('.kkdoor')})).catch(()=>({ch:99,snd:0,yard:false}));
     const did = after.ch>base.ch+2 || after.snd>base.snd || p.url()!==url || !after.yard;
     if(!did) dead.push(t.n);
-    if(did){ if(/kksnd|sound/.test(t.n+t.key)) await p.mouse.click(t.r.x+t.r.w/2, t.r.y+t.r.h/2); else await reopen(); await p.waitForTimeout(400); } }
+    if(did){ try{ if(/kksnd|sound/.test(t.n+t.key)) await p.mouse.click(t.r.x+t.r.w/2, t.r.y+t.r.h/2); else await reopen(); await p.waitForTimeout(400); }catch(e){ dead.push('(the tapping test stopped: '+String(e.message).split('\n')[0].slice(0,80)+')'); break; } } }
   return dead;
 }
 
 const rows=[]; let bad=0;
 async function screen(p, size, label, opts={}){
-  await p.waitForTimeout(opts.wait||700); const m=await p.evaluate(measure); const g=await golds(p, m.taps); const dead=opts.dead?await opts.dead():[];
+  await p.waitForTimeout(opts.wait||700);
+  // a card still moving (beats joining, a picture dropping in) is counted once it rests: at most 2.5 s more
+  await p.waitForFunction(()=>{ const c=document.querySelector('.qcard.in:not(.out)'); return !c || !c.getAnimations({subtree:true}).some(a=>a.playState==='running' && a.effect && isFinite(a.effect.getComputedTiming().endTime)); }, null, {timeout:2500}).catch(()=>{});
+  const m=await p.evaluate(measure); const g=await golds(p, m.taps); const dead=opts.dead?await opts.dead():[];
   const C={gold:g.length,dead:dead.length,lock:m.lock.length,off:m.off.length,cover:m.cover.length,small:m.small.length};
   const fails=Object.keys(LIM).filter(k=>C[k]>LIM[k]); if(fails.length) bad++;
   rows.push({size,label,C,what:{gold:g,dead,lock:m.lock,off:m.off,cover:m.cover,small:m.small}});
