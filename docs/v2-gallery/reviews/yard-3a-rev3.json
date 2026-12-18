@@ -1,0 +1,16 @@
+{
+ "batch": "YARD-3A (The Builders' Yard: levels A7, A8, A9, D1-D4, Q1-Q3)",
+ "reviewer": "independent (built none of the games): session_018i8rBvUyK3ggNF77eCW9yY, seat REV3",
+ "date": "2026-12-17",
+ "kind": "game levels review (not the frame; no GREAT-GAMES re-score)",
+ "how": "node docs/v2-all/program/yard-screen-check.js: 2,009 items, 0 bad (every key worked from the order on screen). Built 2.0 fresh and played as a boy at scale 1: two orders of A7, A8, A9, D1, D2, D4, Q1, Q2, Q3 at 1366x768 and A7, D4, Q1, Q2 at 390x844, the first one missed on purpose (answer 10 off, or the wrong wagon), the second right. 0 page errors. Counted the trades in D1-D4 in node.",
+ "result": "Needs work (points 1-3); A8, A9, Q3 Pass as they are (D3 checked by the bank and the trade count only, not played)",
+ "points": [
+  "1 (skill, A7 and Q2): the level is called 'Compare two loads: >, < or =' and her Lesson 16 (g1-math/cmp) teaches the signs, but the boy only taps the bigger wagon or 'The same'. He never sees or picks a sign, not even after a right tap (84 and 48 stay with nothing between them). Show the sign between the wagons after each tap ('84 > 48', said aloud), or let him put the sign card in the gap. Then the level practises what its name and the lesson say.",
+  "2 (skill, D1 and D2): the bank's own note says 'most with ten blocks to trade', but only 122 of 264 D1 items and 131 of 277 D2 items need a trade (46% and 47%). The first orders I got were 11 + 44, 22 + 11 and 69 - 41: no trade at all. Lessons add1 and sub1 are about the trade. Make most items trade, with the easy ones only at the start of a run.",
+  "3 (mistakes, D2 and D4): 533 - 234, he sends 309. The miss line says '1 slab too many, 9 beams missing.' That counts pieces, but does not name the step he skipped: break a slab into 10 beams. For a take-away jump that needed a trade, say the step: 'Break a slab into 10 beams first. 533 - 234 = 299.'",
+  "4 (small, Q1 at 390): on the miss card, the labels '3 tens' and '1 one' sit on top of each other under the thin beams. The line under them has 2 sentences (11 words): 'You sent 3341. 3331 is 3 thousands, 3 hundreds, 3 tens and 1 one.'",
+  "5 (small, Q2 at 390): on the far wagons, cubes and slabs are a few pixels wide and look alike; only the number signs tell the loads apart."
+ ],
+ "seen": "1366: A7 is clear: two wagons with 10 and 1 tags and big number signs, 'Tap the bigger load.' and 'The same'; the right tap brings money and the streak. D4's miss shows the extra slab falling off and the 9 missing beams as a glowing +9 ghost. 390: the order card and buttons fit; no sideways scroll."
+}
