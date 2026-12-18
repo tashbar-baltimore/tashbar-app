@@ -5,7 +5,7 @@
    Real art belongs in art/ (art/README.md), never in docs/. */
 const fs = require('fs'), path = require('path');
 const FROM = Date.parse('2026-12-02T12:00:00Z');
-const KEEP = [/^docs\/samples\/2026-12-01/, /^docs\/pics-sample-gemara-rashi-tosafos\.png$/];
+const KEEP = [];   // the last kept samples were deleted on 2026-12-18 (HoS: "keep this whole program as light as possible")
 module.exports = function () {
   const out = { fails: [], oks: [] }, root = path.join(__dirname, '..', '..'), found = [];
   (function walk(d) { let e = []; try { e = fs.readdirSync(path.join(root, d), { withFileTypes: true }); } catch (x) { return; }
