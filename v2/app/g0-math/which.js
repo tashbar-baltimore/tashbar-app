@@ -8,7 +8,7 @@
   var PIC = { scene: '/pics/g1-snack-p4.webp', alt: 'Two sad boys sit on the step in front of their snack stand, while Hop smiles on the counter',
     cover: '/pics/g1-snack-p1.webp', coverAlt: 'Two boys carry a heavy wooden stand with a striped awning through a sunny courtyard, and Hop peeks out of a box',
     end: '/pics/g1-snack-p8.webp', endAlt: 'A crowd of happy boys eat plums and buns at the stand while Hop hugs the one big plum and Abba, Zeidy and Pita laugh',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var NM = ['Avi', 'Dov', 'Chaim', 'Naftali', 'Yosef', 'Moshe'], W = ['plums', 'buns', 'pretzels', 'apples'];
   var nm = function () { return NM[R(0, 5)]; }, w = function () { return W[R(0, 3)]; };
   var join = function (a, b, p, x) { if (!a) { a = R(2, 6); b = R(1, 10 - a); } p = p || nm(); x = x || w();
@@ -55,8 +55,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['"In all": add.', false]; PV.ask(sc, join(5, 3, 'Yosef', 'apples'), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Eating makes them less.', true];
     PV.ask(sc, { kind: 'who', say: 'Moshe has 9 buns. He eats 3. Who\'s right?', show: F(9, 0, { x: 3 }),
-      opts: [{ name: 'Dovid', say: '9 − 3 = 6 left.', pic: PIC.dovid }, { name: 'Eli', say: '9 + 3 = 12 left.', pic: PIC.eli }], right: 0,
-      why: 'He eats them: take away. 9 − 3 = <b>6</b>. Adding makes more, not less.', pay: 'Dovid took them away!' }, 'learn', PV.go);
+      opts: [{ name: 'Eli', say: '9 + 3 = 12 left.', pic: PIC.eli }, { name: 'Dovid', say: '3 left.', pic: PIC.dovid }, { name: 'Avi', say: '9 − 3 = 6 left.', pic: PIC.avi }], right: 2,
+      why: 'He eats them: take away. 9 − 3 = <b>6</b>. Adding makes more, not less. Dovid said the 3 he ate.', pay: 'Avi took them away!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['"Left": take away.', true]; PV.ask(sc, take(7, 4, 'Naftali', 'pretzels'), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['3 and 2 make 5.', true];

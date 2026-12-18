@@ -4,7 +4,7 @@
    Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd, CV = PV.CV;
-  var PIC = { scene: '/pics/math-ops-class-pushka.webp', dimes: '/pics/core-math-frac0504-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/math-ops-class-pushka.webp', dimes: '/pics/core-math-frac0504-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var big = function (s) { return '<div class="num" style="text-align:center;font-size:44px">' + s + '</div>'; };
   var order = ['q', 'd', 'n', 'p'];
   var sortc = function (cs) { return cs.slice().sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); }); };
@@ -69,8 +69,8 @@
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['A dime is 10¢. A nickel is 5¢.', true];
     PV.ask(sc, { kind: 'who', say: '3 dimes or 4 nickels. Which is more?', show: '<div class="coins">' + ['d', 'd', 'd'].map(function (c) { return PV.coin(c, 'tabindex="-1"'); }).join('') + '<b style="font-size:30px;margin:0 14px">or</b>' + ['n', 'n', 'n', 'n'].map(function (c) { return PV.coin(c, 'tabindex="-1"'); }).join('') + '</div>',
-      opts: [{ name: 'Chaim', say: '4 nickels', pic: PIC.chaim }, { name: 'Avi', say: '3 dimes', pic: PIC.avi }], right: 1,
-      why: 'More coins is not more money! 3 dimes = 30¢. 4 nickels = 20¢.', pay: 'Avi counted the cents: 30¢.' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '3 dimes', pic: PIC.avi }, { name: 'Chaim', say: '4 nickels', pic: PIC.chaim }, { name: 'Eli', say: 'The same: 7 coins', pic: PIC.eli }], right: 0,
+      why: 'More coins is not more money! 3 dimes = 30¢. 4 nickels = 20¢. Eli counted the coins, not the cents.', pay: 'Avi counted the cents: 30¢.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start with the quarter. Then dimes.', true]; var it = I.count(['q', 'd', 'd', 'n', 'n', 'p'], true); it.say = 'Mixed up! Find the biggest first.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.make(47); it.say = 'Make <em>47¢</em>. Try a quarter first.'; PV.ask(sc, it, 'learn', PV.go); } });

@@ -3,7 +3,7 @@
    Story: Zeidy's packing slips. Each order is written stretched: 400 + 60 + 3. Same order of parts as Lesson 1 (STANDARD.md). */
 (function () {
   var R = PV.rnd, P = PV.pick, H = PV.hto;
-  var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var noZero = function () { return R(1, 9) * 100 + R(1, 9) * 10 + R(1, 9); };
   var withZero = function () { return P([R(1, 9) * 100 + R(1, 9), R(1, 9) * 100 + R(1, 9) * 10]); };
   var parts = function (n) { var a = H(n); return [a[0] * 100, a[1] * 10, a[2]].filter(function (x) { return x; }); };
@@ -92,8 +92,8 @@
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['400 has no tens. Put a 0 there.', true];
     PV.ask(sc, { kind: 'who', say: 'Squeeze <em>400 + 6</em>. Who\'s right?', show: expr([400, 6]),
-      opts: [{ name: 'Chaim', say: '46', pic: PIC.chaim }, { name: 'Avi', say: '406', pic: PIC.avi }], right: 1,
-      why: '400 is 4 hundreds. 46 has no hundreds! No tens, so write 0: <b>406</b>.', pay: 'Avi kept the 0 in the tens: 406.' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '406', pic: PIC.avi }, { name: 'Chaim', say: '46', pic: PIC.chaim }, { name: 'Eli', say: '4,006', pic: PIC.eli }], right: 0,
+      why: '400 is 4 hundreds. 46 has no hundreds! No tens, so write 0: <b>406</b>. Eli wrote too many zeros.', pay: 'Avi kept the 0 in the tens: 406.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, { kind: 'squeeze', n: 931, say: 'Your turn. Squeeze it.', show: expr([30, 900, 1]), why: '900 is 9 hundreds, 30 is 3 tens, 1 one: <b>931</b>.', pay: '9 hundreds, 3 tens, 1 one.' }, 'learn', PV.go);

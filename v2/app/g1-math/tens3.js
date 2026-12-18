@@ -7,7 +7,7 @@
   var PIC = { scene: '/pics/g1-hop-p6.webp', alt: 'Shmuli lifts the cover of a pan of golden rolls in the bakery',
     cover: '/pics/g1-hop-p5.webp', coverAlt: 'Shmuli and his friend open a box of rugelach while Abba searches his pockets',
     end: '/pics/g1-hop-cover.webp', endAlt: 'Shmuli laughs as he holds up Hop the bunny in the bakery, with trays of challah behind him',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var red = function (d) { return '<span style="color:#e0452b">' + d + '</span>'; }, blue = function (d) { return '<span style="color:#2c6aad">' + d + '</span>'; };
   var tw = function (t, o) { return t + (t === 1 ? ' ten ' : ' tens ') + o + (o === 1 ? ' one' : ' ones'); };
   var why = function (t, o) { var n = t * 10 + o; return n + ' is <b>' + tw(t, o) + '</b>.' + (o === 0 ? ' No loose ones: write 0.' : '') + (t === 0 ? ' No full tray: write 0 tens.' : ''); };
@@ -63,8 +63,8 @@
     var it = tno(5, 2, true); it.pay = '5 tens 2 ones!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Which digit is first?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 30? Who\'s right?', show: TR(3) + BG('30'),
-      opts: [{ name: 'Dovid', say: '3 tens 0 ones', pic: PIC.dovid }, { name: 'Eli', say: '0 tens 3 ones', pic: PIC.eli }], right: 0,
-      why: '30 is 3 full trays and no loose rolls: <b>3 tens 0 ones</b>. Eli switched them.', pay: 'Dovid put the tens first!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '3 tens 0 ones', pic: PIC.dovid }, { name: 'Avi', say: '30 tens 0 ones', pic: PIC.avi }, { name: 'Eli', say: '0 tens 3 ones', pic: PIC.eli }], right: 0,
+      why: '30 is 3 full trays and no loose rolls: <b>3 tens 0 ones</b>. Eli switched them. 30 is 3 tens.', pay: 'Dovid put the tens first!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The first digit is the tens.', true];
     PV.ask(sc, tno(1, 8, false), 'learn', PV.go); } });

@@ -1,0 +1,129 @@
+{
+ "batch": "GRAM-G6-E",
+ "reviewer": "3G2 (session_011aBuQs6CkwubUvM79NbfNW, built none of grammar)",
+ "date": "2026-12-18",
+ "kind": "lesson batch review (13 points of STANDARD.md, two-right test on every item)",
+ "how": "Read every item of g6-21 .. g6-25 and worked each answer; all five pass shufPicks (and g6-17..19 now do too, my GRAM-G6-D note 1). G2ONLY=the five: 10 OK, 0 FAIL at 1366 and 390 with misses. whocheck Level 6: g6-21 Avrumi, g6-22 Yehuda, g6-23 Binyamin, g6-24 Avrumi, g6-25 Yehuda.",
+ "lessons": {
+  "grammar/g6-21": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every item checked: how/when/where pinned by the bold word; comparing adverbs by the clue (as...as, than, of all, of the three), -ly words take more/most, well/better/best, early/earlier; fixes never offer both. Who: Avrumi, Binyamin (check). shufPicks on; right places spread."
+   ]
+  },
+  "grammar/g6-22": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every item checked: after an action verb the adverb, after is/was/looks/tastes/smells the adjective; 'well' (healthy) never makes a second right (latkes, menorah, plan, soup). Who: Yehuda, Avrumi (check).",
+    "Words 3: The cast boys in Who's right? and the oops are Yehuda and Binyamin, and the sentences are about Yehuda and Binyamin, Yosef's brothers: e.g. 'Binyamin wrote: ...' or 'Binyamin: Myself. It sounds more polite.' beside 'Binyamin was young. Yaakov worried about him.' A boy has to work out which Binyamin is meant. (mixed: 'Of all the brothers, Binyamin was the youngest.')"
+   ]
+  },
+  "grammar/g6-23": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every item checked: one no per idea; hardly counts as a no; the alt orders accept dropping either no-word ('I can't wait.', 'We saw nothing.', 'The brothers couldn't speak.', 'There wasn't any food in Canaan.'). Who: Binyamin, Yehuda (check)."
+   ]
+  },
+  "grammar/g6-24": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every item checked: a preposition needs an object (up/down without one are adverbs; 'after' before a clause is not a preposition); phrases run from the preposition to its object; phrase counts right (two, one, three, one); join builds have one order (Akiva alt covered). Pesukim facts right (the cup in Binyamin's sack, Yosef wept in his room, the wagons). Who: Avrumi, Binyamin (check).",
+    "Words 3: The cast boys in Who's right? and the oops are Yehuda and Binyamin, and the sentences are about Yehuda and Binyamin, Yosef's brothers: e.g. 'Binyamin wrote: ...' or 'Binyamin: Myself. It sounds more polite.' beside 'Binyamin was young. Yaakov worried about him.' A boy has to work out which Binyamin is meant."
+   ]
+  },
+  "grammar/g6-25": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every item checked: after a preposition me/him/us/them, subjects I/he/we/they; 'cover the other name'; the alt orders cover 'me and Ezra'. Five sets of clothes to Binyamin is right. Who: Yehuda, Avrumi (check).",
+    "Practice 3: L2 'The brothers came, and ___ bowed.' offers they / them / I: 'The brothers came, and I bowed.' is a grammatical sentence, so 'I' is not wrong by the rule taught; use 'us' or 'him' as the third choice.",
+    "Words 3: The cast boys in Who's right? and the oops are Yehuda and Binyamin, and the sentences are about Yehuda and Binyamin, Yosef's brothers: e.g. 'Binyamin wrote: ...' or 'Binyamin: Myself. It sounds more polite.' beside 'Binyamin was young. Yaakov worried about him.' A boy has to work out which Binyamin is meant. (oops: 'Binyamin wrote: Abba bought sufganiyos for Dov and I.')"
+   ]
+  }
+ },
+ "result": "Pass: 0 wrong answers, no score below 3. Scores of 3: the cast names Yehuda and Binyamin in parsha lessons (g6-22, g6-24, g6-25), g6-25's 'I bowed' choice.",
+ "top3_for_builder": [
+  "In lessons whose sentences are about Yehuda and Binyamin (Vayigash, Mikeitz), use other cast boys (e.g. Tzvi Hirsch, Avi) in Who's right? and the oops, so 'Binyamin wrote:' is never next to Binyamin the brother.",
+  "g6-25 L2 'The brothers came, and ___ bowed.': replace the choice 'I' (grammatical) with 'us' or 'him'.",
+  "g6-24 oops 'Yehuda stood next to.': next to is one preposition of two words; say 'Next to needs an object after it.'"
+ ]
+}

@@ -3,7 +3,7 @@
    Story: setting up shtenders in rows in the beis medrash. Counters are drawn as the math model; scenes come from the library. Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/core-math-ops0406-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/core-math-ops0406-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var rep = function (c, r) { return Array.apply(null, Array(r)).map(function () { return c; }).join(' + '); };
   var A = function (r, c) { return '<div class="partshow">' + PV.toks(0, { r: r, c: c }) + '</div>'; };
   var rc = function (lo, hi) { var r = R(lo, hi), c = R(2, 5); if (r === c) c = c === 5 ? 4 : c + 1; return [r, c]; };
@@ -61,8 +61,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Go down 2 rows. Then across 4.', false]; var it = I.build(2); it.r = 2; it.c = 4; it.ansText = '2 rows of 4'; it.say = 'Make <em>2 rows of 4</em> with me.'; it.why = 'Go down 2 rows. Go across 4. Tap that circle.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Add one number for each row.', true];
     PV.ask(sc, { kind: 'who', say: 'How many in all? Who\'s right?', show: A(2, 5),
-      opts: [{ name: 'Chaim', say: '5 + 5 = 10', pic: PIC.chaim }, { name: 'Avi', say: '2 + 5 = 7', pic: PIC.avi }], right: 0,
-      why: 'Add the rows: 5 + 5. Not 2 + 5.', pay: 'Chaim added the rows!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '2 + 5 = 7', pic: PIC.avi }, { name: 'Eli', say: '5 + 2 = 7', pic: PIC.eli }, { name: 'Chaim', say: '5 + 5 = 10', pic: PIC.chaim }], right: 2,
+      why: 'Add the rows: 5 + 5. Not 2 + 5. Eli added the same 2 numbers.', pay: 'Chaim added the rows!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the rows. Write that many numbers.', true]; PV.ask(sc, I.match(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.total(2, 3), 'learn', PV.go); } });

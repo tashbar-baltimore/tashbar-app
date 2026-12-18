@@ -9,7 +9,7 @@
   var PIC = { scene: '/pics/g1-cake-cover.webp', alt: 'Shmuli proudly holds up a frosted cake in the bakery beside Abba in his apron, while Hop the bunny peeks over the counter',
     cover: '/pics/core-math-frac0403-today.webp', coverAlt: 'Two boys hold up pizza pieces to compare them, with one pizza cut in halves and one cut in quarters',
     end: '/pics/g1-cake-p8.webp', endAlt: 'Zeidy holds up a plate with a piece of cake while he, Shmuli and Abba laugh',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var SH = function () { return R(0, 1) ? 'rect' : 'circle'; };
   var PART = function (sh, n, o) { return '<div class="partbox" style="pointer-events:none">' + PV.part(sh, n, o) + '</div>'; };
   var equal = function (n) { var sh = SH(), r = R(0, 2), opts = [0, 1, 2].map(function (i) { return [sh, n, i !== r]; });
@@ -63,8 +63,8 @@
     var it = shade(4); it.pay = 'One quarter!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Are the parts the same size?', true];
     PV.ask(sc, { kind: 'who', say: 'Is this cake cut in halves?', show: PART('circle', 2, { unequal: true }),
-      opts: [{ name: 'Dovid', say: 'Yes. It has 2 parts.', pic: PIC.dovid }, { name: 'Eli', say: 'No. The parts are not equal.', pic: PIC.eli }], right: 1,
-      why: 'Halves must be the <b>same size</b>. One part is bigger, so these are not halves.', pay: 'Fair parts are equal!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: 'Yes. It has 2 parts.', pic: PIC.dovid }, { name: 'Avi', say: 'Yes. It is a cake.', pic: PIC.avi }, { name: 'Eli', say: 'No. The parts are not equal.', pic: PIC.eli }], right: 2,
+      why: 'Halves must be the <b>same size</b>. One part is bigger, so these are not halves. A cake can be cut in parts that are not equal.', pay: 'Fair parts are equal!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the equal parts.', true]; PV.ask(sc, howMany(4), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['More parts, smaller parts.', true]; PV.ask(sc, size(2), 'learn', PV.go); } });

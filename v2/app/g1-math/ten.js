@@ -7,7 +7,7 @@
   var PIC = { scene: '/pics/g1-cake-p1.webp', alt: 'Shmuli and Abba pour flour and eggs into a big mixing bowl in the bakery, with Hop peeking out of a flour sack',
     cover: '/pics/g1-cake-p7.webp', coverAlt: 'Zeidy opens the bakery door with his arms wide and a big smile as Shmuli and Abba look on',
     end: '/pics/g1-cake-p3.webp', endAlt: 'Shmuli rests his chin on his hands and imagines Zeidy smiling, as he looks at a tall frosted cake',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   /* a + b with a 6-9 and a sum of 11-18: make 10, then the rest */
   var two = function () { var a = R(6, 9), b = R(11 - a, Math.min(9, 18 - a)); return [a, b]; };
   var why = function (a, b) { var g = 10 - a; return a + ' needs ' + g + ' to make 10. ' + b + ' is ' + g + ' and ' + (b - g) + '. 10 + ' + (b - g) + ' = <b>' + (a + b) + '</b>.'; };
@@ -56,8 +56,8 @@
     var it = A(8, 4, 'Put 4 more. Fill the box first.', why(8, 4)); it.pay = '10 and 2: 12!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['9 needs 1. What is left of 6?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 9 + 6? Who\'s right?', show: FR(9, 6) + BG('9 + 6'),
-      opts: [{ name: 'Dovid', say: '10 + 5. It is 15.', pic: PIC.dovid }, { name: 'Eli', say: '10 + 6. It is 16.', pic: PIC.eli }], right: 0,
-      why: '9 takes 1 from the 6 to make 10. 5 is left: <b>15</b>. Eli added all 6 again.', pay: 'Dovid made a ten!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '10 + 5. It is 15.', pic: PIC.dovid }, { name: 'Eli', say: '10 + 6. It is 16.', pic: PIC.eli }, { name: 'Avi', say: '10 + 4. It is 14.', pic: PIC.avi }], right: 0,
+      why: '9 takes 1 from the 6 to make 10. 5 is left: <b>15</b>. Eli added all 6 again. Avi took 2 from the 6.', pay: 'Dovid made a ten!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['7 needs 3.', true]; PV.ask(sc, pad(7, 5, true), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['8 needs 2.', true];

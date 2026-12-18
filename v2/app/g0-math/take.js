@@ -8,7 +8,7 @@
   var PIC = { scene: '/pics/g1-snow-p7.webp', alt: 'Shmuli and Eli in coats stare in shock at the snowman, whose nose is gone; paw prints are all around',
     cover: '/pics/g1-snow-p5.webp', coverAlt: 'Shmuli on tiptoe presses a round purple plum onto the snowman\'s face as a nose while Eli laughs',
     end: '/pics/g1-snow-p8.webp', endAlt: 'Hop the bunny perches on the snowman\'s face like a nose while Shmuli and Eli laugh and point',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var why = function (a, b) { return a + ' take away ' + b + ' leaves <b>' + (a - b) + '</b>.'; };
   var take = function (a, b, say) { if (!a) { a = R(4, 10); b = R(1, a - 1); } return G1M.take(a, b, say || 'Take away ' + b + '. How many are left?', why(a, b)); };
   var minus = function (a, b) { if (!a) { a = R(3, 10); b = R(1, a - 1); } return { kind: 'pad', n: a - b, max: 2, say: 'How many are left?', show: F(a, 0, { x: b }) + BG(a + ' − ' + b), short: a + ' − ' + b, why: why(a, b) }; };
@@ -52,8 +52,8 @@
     var it = take(5, 2); it.pay = '3 left!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Take away makes it less.', true];
     PV.ask(sc, { kind: 'who', say: '7 − 2. How many left? Who\'s right?', show: F(7, 0, { x: 2 }),
-      opts: [{ name: 'Dovid', say: '5 are left.', pic: PIC.dovid }, { name: 'Eli', say: '9 are left.', pic: PIC.eli }], right: 0,
-      why: 'Take away makes it less: 7 − 2 = <b>5</b>. 9 is 7 and 2 more.', pay: 'Dovid took them away!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '4 are left.', pic: PIC.avi }, { name: 'Dovid', say: '5 are left.', pic: PIC.dovid }, { name: 'Eli', say: '9 are left.', pic: PIC.eli }], right: 1,
+      why: 'Take away makes it less: 7 − 2 = <b>5</b>. 9 is 7 and 2 more. Avi took away one too many.', pay: 'Dovid took them away!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the ones not crossed out.', true]; PV.ask(sc, minus(10, 4), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look for the − sign.', true]; PV.ask(sc, sent(8, 3), 'learn', PV.go); } });

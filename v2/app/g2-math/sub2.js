@@ -3,7 +3,7 @@
    Story: the bakery's big store of rugelach; orders go out and Zeidy counts what is left. Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd, H = PV.hto;
-  var PIC = { scene: '/pics/core-math-ops0502-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/core-math-ops0502-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   /* kind 0: no break, 1: break a tray only, 2: break a box only, 3: across a zero (a has 0 tens, ones too few) */
   var pair = function (kind) { for (;;) {
     var a = kind === 3 ? R(2, 9) * 100 + R(1, 8) : R(312, 989), b = R(111, a - 100); if (b < 111 || b % 10 === 0) continue;
@@ -76,8 +76,8 @@
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['0 tens? Break a box first.', true];
     PV.ask(sc, { kind: 'who', say: '<em>302 − 127</em>. Who\'s right?', show: expr(302, 127),
-      opts: [{ name: 'Chaim', say: '225', pic: PIC.chaim }, { name: 'Avi', say: '175', pic: PIC.avi }], right: 1,
-      why: 'Chaim flipped: 7 − 2 and 2 − 0. Break a box, then a tray: 12 − 7 = 5, 9 − 2 = 7, 2 − 1 = 1. <b>175</b>.', pay: 'Avi broke across the zero: 175.' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '175', pic: PIC.avi }, { name: 'Chaim', say: '225', pic: PIC.chaim }, { name: 'Eli', say: '185', pic: PIC.eli }], right: 0,
+      why: 'Chaim flipped: 7 − 2 and 2 − 0. Break a box, then a tray: 12 − 7 = 5, 9 − 2 = 7, 2 − 1 = 1. <b>175</b>. Eli broke a box, but kept 10 tens, not 9.', pay: 'Avi broke across the zero: 175.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Not enough trays? Break a box.', true]; var it = I.chart([645, 281]); it.say = 'Look at the trays. Enough?'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.check([645, 281]); PV.ask(sc, it, 'learn', PV.go); } });

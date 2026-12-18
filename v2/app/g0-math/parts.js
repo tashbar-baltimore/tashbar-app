@@ -9,7 +9,7 @@
   var PIC = { scene: '/pics/g1-pita2-p2.webp', alt: 'Shmuli and Eli stand in a sunny meadow with their hands out, while Pita trots up behind them and Hop hides in the grass',
     cover: '/pics/g1-pita2-p1.webp', coverAlt: 'Zeidy strokes his beard beside an empty pen full of straw, while Pita and Hop watch from the sides',
     end: '/pics/g1-pita2-p5.webp', endAlt: 'Shmuli comforts Eli on a hay bale, with Pita beside them and Hop in a wheelbarrow',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var why = function (n, a) { return n + ' is ' + a + ' and <b>' + (n - a) + '</b>. ' + a + ' and ' + (n - a) + ' make ' + n + '.'; };
   /* he puts the hiding part, then writes how many he put */
   var hide = function (n, a, say) { if (!n) { n = R(4, 10); a = R(1, n - 1); } var it = G1M.add(a, n - a, say || n + ' in all. ' + a + (a === 1 ? ' is' : ' are') + ' out. Put the rest.', why(n, a));
@@ -58,8 +58,8 @@
     var it = hide(6, 4); it.pay = '2 hiding!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['A part is less than the whole.', true];
     PV.ask(sc, { kind: 'who', say: '9 is 6 and what? Who\'s right?', show: F(6) + BG('9 is 6 and ?'),
-      opts: [{ name: 'Dovid', say: 'It is 3.', pic: PIC.dovid }, { name: 'Eli', say: 'It is 15.', pic: PIC.eli }], right: 0,
-      why: 'Count on: 7, 8, 9. That is <b>3</b>. 15 is more than 9: too big for a part.', pay: 'Dovid counted on!' }, 'learn', PV.go);
+      opts: [{ name: 'Eli', say: 'It is 15.', pic: PIC.eli }, { name: 'Dovid', say: 'It is 2.', pic: PIC.dovid }, { name: 'Avi', say: 'It is 3.', pic: PIC.avi }], right: 2,
+      why: 'Count on: 7, 8, 9. That is <b>3</b>. 15 is more than 9: too big for a part. Dovid stopped too soon.', pay: 'Avi counted on!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count on from 7 to 10.', true]; PV.ask(sc, part(10, 7), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Add the two parts of each card.', true]; PV.ask(sc, ways(6), 'learn', PV.go); } });

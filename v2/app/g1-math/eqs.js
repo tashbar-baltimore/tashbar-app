@@ -9,7 +9,7 @@
   var PIC = { scene: '/pics/g1-pita2-p4.webp', alt: 'Shmuli and Eli look over the side of a blue truck at Hop sitting on a sack, with Pita peeking over the roof',
     cover: '/pics/g1-pita2-p3.webp', coverAlt: 'Shmuli and Eli lean in to look into a brick shed full of tools, where Hop peeks out from a flower pot',
     end: '/pics/g1-pita2-p7.webp', endAlt: 'Shmuli and Eli jump back in surprise as Pita runs off past them with a happy face, and Hop bounds after him',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var SG = function (x, y) { return x > y ? '>' : x < y ? '<' : '='; }, ESC = { '<': '&lt;', '>': '&gt;', '=': '=' };
   /* two sums; a third of the time the same */
   var two = function () { var t = R(5, 10), a = R(1, t - 1), u = R(0, 2) ? (R(0, 1) ? t + 1 : t - 1) : t, c = R(1, Math.min(9, u - 1));
@@ -68,8 +68,8 @@
     var it = sgn([6, 2, 4, 4]); it.pay = '8 and 8. The same!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['= means the same as.', true];
     PV.ask(sc, { kind: 'who', say: 'Is 10 = 4 + 6 true? Who\'s right?', show: BG('10 = 4 + 6'),
-      opts: [{ name: 'Dovid', say: 'No. The answer goes last.', pic: PIC.dovid }, { name: 'Eli', say: 'Yes. Both sides are 10.', pic: PIC.eli }], right: 1,
-      why: '4 + 6 is 10. Both sides are 10, so it is <b>true</b>. The answer can be on either side.', pay: 'Eli is right!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: 'No. 4 + 6 is 11.', pic: PIC.avi }, { name: 'Dovid', say: 'No. The answer goes last.', pic: PIC.dovid }, { name: 'Eli', say: 'Yes. Both sides are 10.', pic: PIC.eli }], right: 2,
+      why: '4 + 6 is 10. Both sides are 10, so it is <b>true</b>. The answer can be on either side. Avi added wrong.', pay: 'Eli is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['5 + 3 is 8. 4 and what make 8?', true];
     PV.ask(sc, { kind: 'pad', n: 4, max: 2, say: 'What number makes it true?', show: BG('5 + 3 = 4 + ?'), short: '5 + 3 = 4 + ?', why: '5 + 3 is 8. 4 and <b>4</b> more make 8.' }, 'learn', PV.go); } });

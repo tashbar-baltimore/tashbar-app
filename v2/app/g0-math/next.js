@@ -7,7 +7,7 @@
   var PIC = { scene: '/pics/g1-ding-p3.webp', alt: 'Shmuli and Eli stand puzzled under the bell, while Pita grazes nearby and Hop hides behind the post',
     cover: '/pics/g1-ding-p2.webp', coverAlt: 'Shmuli and Eli race happily toward the swinging bell on its post',
     end: '/pics/g1-ding-p6.webp', endAlt: 'Shmuli stands with his hands on his hips and Eli thinks, while Hop peeks over the fence',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   /* a short path to look at: from..to, n blue, mark gold */
   var PATH = function (from, to, n, mark) { var h = ''; for (var v = from; v <= to; v++) h += '<span class="hcc' + (v === n ? ' shown' : v === mark ? ' on' : '') + '" style="display:grid;place-items:center">' + v + '</span>';
     return '<div class="hchart" style="max-width:440px;grid-template-columns:repeat(' + (to - from + 1) + ',1fr)">' + h + '</div>'; };
@@ -66,8 +66,8 @@
     var it = path(16, 1); it.pay = '17!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Before is one step back.', true];
     PV.ask(sc, { kind: 'who', say: 'What comes right before 13? Who\'s right?', show: PATH(11, 15, 13),
-      opts: [{ name: 'Dovid', say: 'It is 12.', pic: PIC.dovid }, { name: 'Eli', say: 'It is 14.', pic: PIC.eli }], right: 0,
-      why: 'One step back from 13 is <b>12</b>. 14 comes after.', pay: 'Dovid stepped back!' }, 'learn', PV.go);
+      opts: [{ name: 'Eli', say: 'It is 14.', pic: PIC.eli }, { name: 'Dovid', say: 'It is 12.', pic: PIC.dovid }, { name: 'Avi', say: 'It is 13.', pic: PIC.avi }], right: 1,
+      why: 'One step back from 13 is <b>12</b>. 14 comes after. Avi said 13 again.', pay: 'Dovid stepped back!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One step back.', true]; PV.ask(sc, path(18, -1), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count: 10, 11 ...', true]; PV.ask(sc, betw(11), 'learn', PV.go); } });

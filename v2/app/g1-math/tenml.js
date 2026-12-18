@@ -8,7 +8,7 @@
   var PIC = { scene: '/pics/g1-ding-p2.webp', alt: 'Shmuli and Eli race happily toward the swinging bell on its post',
     cover: '/pics/g1-ding-p5.webp', coverAlt: 'Shmuli and Eli run and run toward the swinging bell',
     end: '/pics/g1-ding-p7.webp', endAlt: 'Eli points and laughs as Pita pulls the bell rope with his teeth, making the bell ring',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   /* three rows of the chart around n, to look at: n blue, the mark gold */
   var CH = function (n, mark) { var top = Math.floor((Math.min(n, mark == null ? n : mark) - 1) / 10) * 10, rows = 3, h = '';
     if (top + rows * 10 > 100) top = 70;
@@ -62,8 +62,8 @@
     var it = chart(41, 10); it.pay = '51!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Change the tens. Keep the 8.', true];
     PV.ask(sc, { kind: 'who', say: 'What is 10 more than 38? Who\'s right?', show: BG('38 + 10'),
-      opts: [{ name: 'Dovid', say: 'It is 48.', pic: PIC.dovid }, { name: 'Eli', say: 'It is 39.', pic: PIC.eli }], right: 0,
-      why: '3 tens become 4 tens; the 8 stays: <b>48</b>. 39 is just 1 more.', pay: 'Dovid jumped a whole row!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: 'It is 48.', pic: PIC.dovid }, { name: 'Avi', say: 'It is 28.', pic: PIC.avi }, { name: 'Eli', say: 'It is 39.', pic: PIC.eli }], right: 0,
+      why: '3 tens become 4 tens; the 8 stays: <b>48</b>. 39 is just 1 more. 28 is 10 less.', pay: 'Dovid jumped a whole row!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One row up.', true]; PV.ask(sc, chart(65, -10), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['7 tens become 6 tens.', true]; PV.ask(sc, pad(72, -10), 'learn', PV.go); } });

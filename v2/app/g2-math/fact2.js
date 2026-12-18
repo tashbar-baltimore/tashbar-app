@@ -7,7 +7,7 @@
   var R = PV.rnd, BG = G1M.big;
   var PIC = { scene: '/pics/g4-bridge-c4.webp', alt: 'The craft-stick bridge snaps at one end and sand sprays from the tipped bucket',
     end: '/pics/g4-bridge-cover.webp', endAlt: 'The boys and the grown-ups lean around the long craft-stick bridge, whole again',
-    chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+    chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var HPIC = [['/pics/g4-bridge-c5b.webp', 'Binyamin holds up a broken corner of the bridge'],
     ['/pics/g4-bridge-c6.webp', 'Avrumi reads from his notebook beside the half-built bridge'],
     ['/pics/g4-bridge-c7b.webp', 'Zeidy Yusupov tells a story with his hands'],
@@ -78,8 +78,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which number is the whole?', true]; PV.ask(sc, I.think([15, 9]), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Take away leaves less than 16.', true];
     PV.ask(sc, { kind: 'who', say: '16 − 9. Who\'s right?', show: BG('16 − 9'),
-      opts: [{ name: 'Chaim', say: '7, because 9 + 7 = 16', pic: PIC.chaim }, { name: 'Avi', say: '25, because 16 + 9 = 25', pic: PIC.avi }], right: 0,
-      why: 'Avi added. Take away means less is left. Think 9 + ? = 16: <b>7</b>.', pay: 'Chaim thought addition!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '25, because 16 + 9 = 25', pic: PIC.avi }, { name: 'Eli', say: '6, because 9 + 6 = 16', pic: PIC.eli }, { name: 'Chaim', say: '7, because 9 + 7 = 16', pic: PIC.chaim }], right: 2,
+      why: 'Avi added. Take away means less is left. Think 9 + ? = 16: <b>7</b>. Eli: 9 + 6 is 15, not 16.', pay: 'Chaim thought addition!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Do not count the number you start on.', true]; PV.ask(sc, I.back([17, 3]), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Every fact uses all three numbers.', true]; PV.ask(sc, I.fam([9, 6, 15]), 'learn', PV.go); } });

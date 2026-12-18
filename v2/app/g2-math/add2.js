@@ -3,7 +3,7 @@
    Story: Zeidy needs 80 rugelach for the Kiddush. He has 47. How many more? Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   /* the hops a boy makes: ones up to the next ten, then tens, then the last ones */
   var plan = function (a, b) { var h = [], p = a, up = Math.min(b, Math.ceil(a / 10) * 10); while (p < up) { h.push(1); p++; } while (p + 10 <= b) { h.push(10); p += 10; } while (p < b) { h.push(1); p++; } return h; };
   var why = function (a, b) { var t = Math.ceil(a / 10) * 10, d = b - a;
@@ -66,8 +66,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.hop([56, 90], 'Hop to 60 first. Then hop tens.'), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Hop to the next ten first.', true];
     PV.ask(sc, { kind: 'who', say: 'How far from 46 to 70? Who\'s right?', show: big('46 → 70'),
-      opts: [{ name: 'Chaim', say: '36', pic: PIC.chaim }, { name: 'Avi', say: '24', pic: PIC.avi }], right: 1,
-      why: 'Chaim did 7 − 4 and 6 − 0. Hop it: 46 to 50 is 4. 50 to 70 is 20. <b>24</b>.', pay: 'Avi counted up: 24.' }, 'learn', PV.go);
+      opts: [{ name: 'Chaim', say: '36', pic: PIC.chaim }, { name: 'Eli', say: '34', pic: PIC.eli }, { name: 'Avi', say: '24', pic: PIC.avi }], right: 2,
+      why: 'Chaim did 7 − 4 and 6 − 0. Hop it: 46 to 50 is 4. 50 to 70 is 20. <b>24</b>. Eli hopped 46 to 50 as 4, then 50 to 80.', pay: 'Avi counted up: 24.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Hop to a ten. Then hop the rest.', true]; PV.ask(sc, I.hop([29, 65]), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.miss([38, 70]); it.say = 'Count up in your head.'; PV.ask(sc, it, 'learn', PV.go); } });

@@ -7,7 +7,7 @@
   var PIC = { scene: '/pics/g1-snow-p1.webp', alt: 'Snow falls outside a window while Shmuli and Eli press their hands to the glass',
     cover: '/pics/g1-snow-p2.webp', coverAlt: 'Shmuli and Eli leap into deep fresh snow',
     end: '/pics/g1-snow-cover.webp', endAlt: 'Shmuli and Eli stand proudly beside a snowman',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   /* a + b as a pad item; ta, oa = tens and ones of a; tb, ob = of b. Never a new ten (oa + ob < 10, ta + tb < 10). */
   var add = function (ta, oa, tb, ob, pic, say) { var a = ta * 10 + oa, b = tb * 10 + ob, n = a + b;
     var how = tb && ta ? (oa ? 'Add the tens: ' + ta + ' tens + ' + tb + ' tens = ' + (ta + tb) + ' tens. The ' + oa + ' ones stay. ' : ta + ' tens + ' + tb + ' tens = ' + (ta + tb) + ' tens. ')
@@ -59,8 +59,8 @@
     var it = add(2, 0, 0, 7, true); it.pay = '27!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['They are tens.', true];
     PV.ask(sc, { kind: 'who', say: 'What is 40 + 30? Who\'s right?', show: PL(4, 0, 3, 0) + BG('40 + 30'),
-      opts: [{ name: 'Dovid', say: '70', pic: PIC.dovid }, { name: 'Eli', say: '7', pic: PIC.eli }], right: 0,
-      why: '4 tens + 3 tens = 7 tens: <b>70</b>. Eli forgot they are tens.', pay: 'Dovid added the tens!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '70', pic: PIC.dovid }, { name: 'Avi', say: 'It is 43.', pic: PIC.avi }, { name: 'Eli', say: '7', pic: PIC.eli }], right: 0,
+      why: '4 tens + 3 tens = 7 tens: <b>70</b>. Eli forgot they are tens. Avi read 4 tens, then 3 ones.', pay: 'Dovid added the tens!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Add the tens. The ones stay.', true];
     PV.ask(sc, add(4, 3, 3, 0, true), 'learn', PV.go); } });
