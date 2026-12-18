@@ -2319,21 +2319,23 @@
     "8": [
      {
       "skill": "Functions and sequences",
-      "lesson": "",
+      "lesson": "/g8-math/fn9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.FUNC.L09.01",
       "plan": "/g8-math/fn9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "built: Level 8 batch 1 (2L2), review asked (MATH-L8-A)"
      },
      {
       "skill": "Slope, rate of change, direct variation",
-      "lesson": "",
+      "lesson": "/g8-math/slope9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L09.01",
       "plan": "/g8-math/slope9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "built: Level 8 batch 1 (2L2), review asked (MATH-L8-A)"
      },
      {
       "skill": "Solve multi-step linear equations",
@@ -2346,12 +2348,13 @@
      },
      {
       "skill": "Slope-intercept form; write linear equations",
-      "lesson": "",
+      "lesson": "/g8-math/line9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.FUNC.L09.02",
       "plan": "/g8-math/line9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "built: Level 8 batch 1 (2L2), review asked (MATH-L8-A)"
      },
      {
       "skill": "Systems of equations",
