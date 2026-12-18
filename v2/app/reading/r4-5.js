@@ -24,8 +24,8 @@ var CH = [
   'Mr. Levy holds out ten dollars. “Please take this,” he says. “No, thank you,” Avrumi answers. “Returning it is a mitzvah.”',
   'On the walk home, Moshe is quiet. Then he says, “Next time I find something, I will give it back too.” Avrumi smiles.'
 ];
-var t1 = '“It is not ours,” Avrumi explains. He gives the wallet back.',
-  t2 = 'Then Moshe says, “Next time, I will give it back too.”',
+var t1 = 'It is not ours, Avrumi explains. He gives the wallet back.',
+  t2 = 'At the end, Moshe says he will give things back too.',
   t3 = 'The money is for my rent. Returning it is a mitzvah.';
 GRU({
   id: 'rd-r4-5', code: 'RDG.L04.05', game: { game: 'word-tower', skill: 'RDG.L04.05' }, shufPicks: true,
@@ -46,7 +46,7 @@ GRU({
       steps: [['What does Avrumi do? <b>He gives it back.</b>', ix(t1, 'He gives the wallet back'), 'hA'], ['Why? <b>It is not ours.</b> The message: give back what is not yours.', ix(t1, 'It is not ours'), 'hD']],
       end: 'The message is the lesson the story teaches you.' },
     { label: 'what he learns', title: 'Look at the end', text: t2,
-      steps: [['At the end, Moshe <b>learns</b> something.', ix(t2, 'Then Moshe says'), 'hA'], ['What he learns: <b>I will give it back too.</b>', ix(t2, 'I will give it back too'), 'hD']],
+      steps: [['At the end, Moshe <b>learns</b> something.', ix(t2, 'At the end'), 'hA'], ['What he learns: <b>he will give things back too</b>.', ix(t2, 'he will give things back too'), 'hD']],
       end: 'Often, what a person learns at the end shows the message.' },
     { label: 'back it up', title: 'Back it up', text: t3,
       steps: [['Message: give it back. <b>Why?</b> Mr. Levy needs it.', ix(t3, 'The money is for my rent'), 'hA'], ['Another reason: <b>it is a mitzvah</b>.', ix(t3, 'Returning it is a mitzvah'), 'hD']],

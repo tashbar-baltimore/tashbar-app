@@ -1,0 +1,37 @@
+{
+ "batch": "YARD-CS7",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of the Yard",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read the three makers and the miss code (bank.js N1, V5, V6; help.js missSay/shortSay) and worked them by hand; yard-screen-check.js: 7,287 keys, 0 bad; YARD_ONLY=play:N1,V5,V6 (the game's own miss check, 390, MISTAKES 107; the builder's YARD_ONLY=play plays B1/C2/J1/B4, not these): 3 ok, 0 FAIL; looked at the N1 and V6 miss cards at 390.",
+ "levels": {
+  "N1": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "78 × 36: Row 1 78 × 6 = 468, Row 2 78 × 30 = 2,340, Add 2,808: right. Products all under 1,000,000; the standard two-row method only (RULES 18)."
+  },
+  "V5": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "Every item a = b × q + (7q mod b): q 2-9, left over under the divisor. The guess with tens (157 ÷ 23: 23 is about 20, try 7, 23 × 7 = 161 too big, 6 R 19: worked) goes the right way when the round goes up or down."
+  },
+  "V6": {
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "checked": "7,452 ÷ 36: 74 ÷ 36 = 2, 2 left; 25 ÷ 36 none, write 0; 252 ÷ 36 = 7: 207, check 207 × 36 = 7,452. Every dividend under 10,000; 0s in the answer come up (104, 207, 309)."
+  }
+ },
+ "scores": {
+  "look": 4,
+  "correctness": 5,
+  "excitement": 3,
+  "fun": 4,
+  "feel": 4
+ },
+ "result": "PASS: 0 wrong answers in N1, V5, V6. Small notes below.",
+ "top3_for_builder": [
+  "N1 miss card shows 'Row 1: 468. Row 2: 2,340. Add: 2,808.' without what was multiplied; a boy who got it wrong does not see where. If the 10-word limit allows, 'Row 1: 78 × 6 = 468.' (or the ones digit lit in the problem while row 1 shows).",
+  "V6 miss card ends '... write 0. 207.': the bare number after a period reads like part of the step. Say 'So: 207.' or show it on its own line; and the wagon plate shows 7452 while the card shows 7,452: use one form.",
+  "N1 items with × 30 make Row 1 '× 0 = 0' (a row a teacher would skip): drop 30 from the list or let row 1 say 'Ones digit 0: Row 1 is 0.' Also, as for every Quarry level, the miss leaves the wagon empty: the world shows no cost (RULES 15/20) for GDIR to score."
+ ]
+}

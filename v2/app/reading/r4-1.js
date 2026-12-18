@@ -12,6 +12,13 @@
    Who's right?: Chaim (we), Avrumi (L2), Naftali (check); oops Binyamin. Builds on: Level 3, Lesson 9 (find the clues). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
+/* the teach steps light words by place: ix finds a phrase's places in the text (the stage's own word split; it drops quote marks and colons, so teach texts have none) */
+var ix = function (t, ph) { var w = t.match(/[A-Za-z0-9'\u2019]+|[.?!,]/g), p = ph.match(/[A-Za-z0-9'\u2019]+|[.?!,]/g);
+  for (var i = 0; i <= w.length - p.length; i++) { if (p.every(function (x, k) { return w[i + k] === x; })) return p.map(function (_, k) { return i + k; }); }
+  throw new Error('ix: ' + ph); };
+var t1 = 'Reuven lit a candle. There were hundreds of mice! The mice were the thieves.',
+  t2 = 'The people promised to take maaser. The mice never came back.',
+  t3 = 'Your wheat is not me\'usar. You did not take maaser.';
 var RT = 'Who\'s right?', WF = 'Which word fits?', PR = 'Which sentence proves it?';
 var CH = [
   'Reuven\'s silo was full of wheat. In the morning, half of it was gone! Shimon said, “The same thing happened to me!”',
@@ -38,14 +45,14 @@ GRU({
     P(WF, '<b>Please ___ your name.</b>', ['write', 'right', 'ride'], 0, 'With a pen: <b>write</b>.')
   ],
   teach: [
-    { label: 'find the proof', title: 'The proof shows the answer', text: 'Reuven lit a candle. There were the thieves: hundreds of mice!',
-      steps: [['Ask: who are the <b>thieves</b>?', [7, 8], 'hA'], ['This sentence shows it: <b>hundreds of mice</b>.', [9, 10, 11], 'hD']],
+    { label: 'find the proof', title: 'The proof shows the answer', text: t1,
+      steps: [['Ask: who are the <b>thieves</b>?', ix(t1, 'the thieves'), 'hA'], ['This sentence shows it: <b>hundreds of mice</b>.', ix(t1, 'There were hundreds of mice'), 'hD']],
       end: 'Proof is the sentence that shows the answer.' },
-    { label: 'do not guess', title: 'Point to the words', text: 'The people promised to take maaser. The mice never came back.',
-      steps: [['Did the mice come back? Look for <b>the mice</b>.', [7, 8], 'hA'], ['<b>never came back</b>: that is the proof.', [9, 10, 11], 'hD']],
+    { label: 'do not guess', title: 'Point to the words', text: t2,
+      steps: [['Did the mice come back? Look for <b>the mice</b>.', ix(t2, 'The mice'), 'hA'], ['<b>never came back</b>: that is the proof.', ix(t2, 'never came back'), 'hD']],
       end: 'Do not guess. Point to the words that show it.' },
-    { label: 'the one that answers', title: 'Pick the sentence that answers', text: 'Your wheat is not me\'usar. You did not take maaser.',
-      steps: [['Why did the mice come? Ask about the <b>wheat</b>.', [0, 1], 'hA'], ['<b>You did not take maaser.</b> That tells why.', [6, 7, 8, 9, 10], 'hD']],
+    { label: 'the one that answers', title: 'Pick the sentence that answers', text: t3,
+      steps: [['Why did the mice come? Ask about the <b>wheat</b>.', ix(t3, 'Your wheat'), 'hA'], ['<b>You did not take maaser.</b> That tells why.', ix(t3, 'You did not take maaser .'), 'hD']],
       end: 'Many sentences are true. Pick the one that answers the question.' }
   ],
   we: [
@@ -104,7 +111,7 @@ GRU({
     P('What was gone from the silo?', CH[0], ['half of the wheat', 'all of the bread in the house', 'the candles'], 0, 'It says: <b>half of it was gone</b>.'),
     P('Which sentence proves Shimon lost wheat too?', CH[0], ['Shimon said, “The same thing happened to me!”', 'Reuven\'s silo was full of wheat.', 'In the morning, half of it was gone!'], 0, 'Shimon says: <b>The same thing happened to me!</b>'),
     P(WF, '<b>Rosh Chodesh is next ___.</b>', ['week', 'weak', 'woke'], 0, 'Seven days: <b>week</b>.'),
-    W(RT, CH[5] + ' What did Rabbi Pinchas do?', ['Naftali', 'He called the mice. It says: He summoned all the mice.'], ['Yehuda', 'He set a trap. Mice go in traps.'], 0, 'Naftali points to the words: <b>He summoned all the mice.</b>', { c: ['Avi', 'He ran away. Mice are scary.'] }),
+    W(RT, CH[5] + ' What did Rabbi Pinchas do?', ['Naftali', 'He called the mice. It says: He summoned all the mice.'], ['Yehuda', 'He set a trap. Mice go in traps.'], 0, 'Naftali points to the words: <b>He summoned all the mice.</b>', { c: ['Avrumi', 'He ran away. Mice are scary.'] }),
     P('How do you prove an answer?', '', ['Point to the sentence that shows it.', 'Say it in a loud voice so all can hear.', 'Pick the one you like.'], 0, '<b>Point to the sentence that shows it.</b>'),
     T('The mice never came back.', ['never'], 'Did they leave for good? Tap the proof.', '<b>never</b> came back: they left for good.'),
     P('Why did the wells dry up?', CH[7], ['They were not careful with maaser.', 'It did not rain all winter long.', 'Mice drank the water.'], 0, 'They were not careful with <b>maaser</b>.'),
