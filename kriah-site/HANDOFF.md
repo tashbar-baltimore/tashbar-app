@@ -136,7 +136,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 
 ### ROOMS-WORLD (world.js, gate.js, kksound.js)
 - Done: courtyard, doors, walking in, ceremonies, start question, parent card. FEEDBACK 1218-1/-10 (011PPoh4): doors by transform, side walls; the opening tour (`tour.js`, HOS-1218-3: plays once, `K.S.tourSeen`; courtyard button `data-door=tour`; tests skip it in `KK.passGate`). HOS-1218-4: gold plate under the fountain; people fade behind plates. HOS-1218-14: `ring.js` (floating icons) in the Garden and the palace; next: the phone courtyard dock, the Library shelf.
-- Next: the golden door's leaves when KRIAH-ROOMS-2 comes (look at closed/half/open at 1366 and 390; play-doors); floating icons with ROOMS-STAGE. FIXED (011PPoh3): play-local's garden door click came during the fly-in after openDoors (kk.js waits 2.6 s now).
+- Next: the golden door's leaves when KRIAH-ROOMS-2 comes (look at closed/half/open at 1366 and 390; play-doors); floating icons with ROOMS-STAGE. FIXED (011PPoh3): play-local's garden door click came during the fly-in after openDoors (kk.js waits 2.6 s now). FOR HOS-1218-14 (018i8rBt), seen on the pre-live link 06:35 UTC at 390: the front icon's name tag ('Garden / After your lesson') sits on the gold lesson sign's top edge and handles; lift the ring's tag or the ring a little.
 
 ### VOICE (say.js, VOICE-LINES.md, art/sounds/) (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18)
 - Done: a silent Hebrew line glows the card's Hebrew (gate.js `aloud`, `.kksaid`) and, with no grown-up panel, the scroll says
