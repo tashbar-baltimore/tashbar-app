@@ -15,8 +15,17 @@ Finish line: every check passes, the Yard's open items are done, a fresh reviewe
   - pv1-pv4 now set `shufPicks: true`.
   - No duplicate choices, no negative or untypeable answers, no item twice in a row, today's skill is in each mixed review.
 
+- Fresh review (J2 reviewer, wrote none of it; `docs/v2-gallery/reviews/g2-math-j2-fresh.json`, scores also in `docs/v2-math/REVIEWS.json`): no wrong answers; pv1, pv2 all 4+; pv3, pv4 had 3s. Every point fixed (2026-12-18 15:30 UTC):
+  - engine: no emoji on the Hint button or hint line (MISTAKES 10).
+  - pv1: teach5 'four hundred six' (number words are taught before practice asks them); words() why lists each place; the Done "In all" shows only when 999 or less; teach4 '10 trays make 1 box.'; shorter oops and at-home lines.
+  - pv2: worthPad asks any place; each level rotates its kinds; a 5th slip that needs a trade (Bikur Cholim 400 + 13); the squeeze why says where each part goes.
+  - pv3: teach1 'Here we do not need the ones.'; we3 389 or 412 with three different answers (Dovid right); we6 teaches 'make the smallest, never 0 first' (205); decide() draws pairs where any place decides; level titles no longer name the answer; '=' items show one side stretched and are equal only half the time; the van miss no longer names the next order; 'Warm-up!' not 'Level 1 warm-up'.
+  - pv4: "What happened?" is now typed: n became m, how much more (or less)? He types 1, 10 or 100 (nothing on screen gives it); Level 1 only more, Level 2 only less; the mixed sign item has the bigger number on either side; the oops is a tap on the broken place (3 / 10 / 5); the hook text matches its oven picture (they bake, then the phone rings); Done 'I can find 10 more or 100 less!'; no 'Grade 1:' prefix.
+  - MISTAKES 111-113 added (the reviewer's three new kinds).
+- Checks after the fixes: play test pv1-pv4 0 FAIL at 1366 and 390 (pv2's Done now has 6 slips: test entry product 6); `node docs/v2-all/program/mistakes.js g2-math/pvN`: 0 found on all four.
+
 ## EXACT NEXT STEP
-1. Fresh review of pv1-pv4 (a reviewer that wrote none of it), scores in the REVIEWS.json format math-status.js reads (version, by, wroteIt:false, 9 scores, proofCheck). Fix every point until all 4s and 5s.
+1. Re-review of pv1-pv4 by the fresh reviewer (the lessons changed, so REVIEWS.json versions must be new): every score 4+, then `MATH_ONLY=pv1,pv2,pv3,pv4 node v2/tests/math-status.js` must show PREVIEW READY.
 2. Yard B1-B4, E1-E3, C1-C2, J1-J4 (pv1-pv4's game half): the Yard's owner (seat 2G, pushing today) keeps the code; J2 asks a fresh G0-G8 review of those 13 levels. The look (G0, G5) waits on paintings GAME-E5-4 (not in the Art Inbox at 13:50 UTC).
 
 ## Decided
