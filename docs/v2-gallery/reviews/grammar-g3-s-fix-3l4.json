@@ -1,0 +1,21 @@
+{
+  "batch": "GRAM-G3-S-FIX",
+  "reviewer": "3L4 (session_01GJ5WbBg4i9byRvmwJBt8da), built none of g3-66..72",
+  "date": "2026-12-18 17:20 UTC",
+  "kind": "re-review",
+  "how": "Read every changed line of 225b8eaee and worked each by hand; tworight g3-66, 67, 68, 71: 0 fails; gr-check right-longest g3-66 0.24, g3-68 0.35, g3-71 0.23 (was 0.58); G2ONLY g3-71 1366 (3 stars) and 390 with misses (2 stars) 2 OK 0 FAIL; looked at g3-71 big step 1 at 390.",
+  "verdict": "NEEDS WORK (one must-fix in g3-67, made by this fix)",
+  "wrong_answers": [
+    "g3-67 L2 (line 70) 'Abba lit the candles ___.' and check (line 109) 'Shmuli came back ___.': 'soon' is a wrong choice, but 'Shmuli came back soon.' is natural English (and 'Abba lit the candles soon' can be said in a story), so each blank has two right answers."
+  ],
+  "must_fix": [
+    "g3-67 lines 70 and 109: swap 'soon' for a time word that can never go with a past verb, e.g. 'next week' (already used as a choice in the lesson). Not 'later' either: 'Shmuli came back later.' is also right."
+  ],
+  "lessons": {
+    "grammar/g3-66": { "verdict": "Pass", "notes": ["Oops now 'Hop crawled soft on the towel.': clearly needs softly; alts list both other orders."] },
+    "grammar/g3-67": { "verdict": "Needs work", "notes": ["'The rain will stop soon.' fixed. The two new yesterday-right blanks use 'soon' as a wrong choice: see must_fix."] },
+    "grammar/g3-68": { "verdict": "Pass", "notes": ["'Dov ran faster than Avi.' reads normally."] },
+    "grammar/g3-71": { "verdict": "Pass", "notes": ["MUST FIX done: every whole-phrase pick has wrong lines as long as the right one (an -ly word in the noun's place, or words out of order); each has one right. gr-check 0.58 to 0.23. Part picks no longer longest-right. L2 now 'Eli sat beside the tank' (no repeat of big step 1). 'before bed' reads well."] }
+  },
+  "notes": ["Small, not blocking: the never-right repeats gr-check lists (g3-66 ship 3x, neat 2x; g3-67 Tomorrow 2x, Next week 2x; g3-68 high 3x, fastest 2x; g3-71 sat 2x) were there at the first review too."]
+}

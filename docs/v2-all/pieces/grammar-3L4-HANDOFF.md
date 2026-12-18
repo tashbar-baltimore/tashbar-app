@@ -113,3 +113,5 @@ ENGINE LIMITS (read before building): PV.WTOK tokens are words (with ' inside) a
 - 17:12 g5-47 pushed. NEXT: g5-48 appositives.
 - 17:16 g5-48 appositives built (tworight 0, gr-check clean 0.10, G2 1366+390 OK, audit only review). NEXT: g5-49 clause vs phrase.
 - 17:18 g5-49 clauses/phrases built (tworight 0, gr-check 0.26, G2 OK). Batch 45-49 review asked: GRAM-G5-L4-C. NEXT: while it waits, reviews/fixes only; then g5-50.. per a new plan G5D (rows 50-54).
+- 17:20 reviewed GRAM-G3-S-FIX: NEEDS WORK (g3-67 soon two-right). Own batch GRAM-G5-L4-C still waits. NEXT: another open review, or plan G5D (rows 50-54) text only.
+- 17:23 re-scored MARKET-1-FIX2: PASS (suspense 4, movement 3). Own GRAM-G5-L4-C still waits. NEXT: another open review; build G5D only after C passes.
