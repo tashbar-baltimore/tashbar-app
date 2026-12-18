@@ -30,6 +30,15 @@
   ]
  },
  "friezeY": [3093,3209],
+ "_plates": "Royal Road Lane 2 (2026-12-18, audit 6): the carved name plates. The painted bands (frieze) are too small for a name a boy can read (8 px on a Chromebook), so each door's plate spans its whole stretch of the frieze, from half-way to the door before to half-way to the door after (a gap of 24 between plates), and runs from the cornice to the arch moulding.",
+ "plates": {
+  "map": [[537,1094]],
+  "library": [[1118,1708]],
+  "@today": [[1733,2360]],
+  "bank": [[2384,2976]],
+  "profile": [[3000,3554]]
+ },
+ "platesY": [3060,3216],
  "_tashbarBand": "the navy band with the school's name: x, y, width, height",
  "tashbarBand": [1696,1982,708,76],
  "_sparkles": "the brightest gold on the palace, where a sparkle twinkles: x, y",

@@ -117,7 +117,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   const w=o.want?1:0; o.open+=(w-o.open)*Math.min(1,dt*(w?2.2:3)); const a=ease(Math.min(1,o.open))*1.45; o.L.rotation.y=a; o.R.rotation.y=-a; o.rev.material.opacity=Math.max(0,1-o.open*4);
    const g=o.id===hot&&B.mode==='ready'?.35+Math.sin(t*3)*.08:0; o.glow.material.opacity+=(g-o.glow.material.opacity)*(1-Math.exp(-dt*8)); });
   /* the camera runs behind him */
-  const restDist=tall?31:26.5, restH=tall?3.6:2.4, lookY=tall?9:10;   /* low and looking up: the palace soars over the doors */
+  const restDist=tall?31:(B.mode==='ready'||B.mode==='run'?18.5:26.5), restH=tall?3.6:2.4, lookY=tall?9:(B.mode==='ready'||B.mode==='run'?8.6:10);   /* low and looking up: the palace soars over the doors */
   let cz=B.z+restDist, cy=restH, cx=0, lz=GZ, ly=lookY, lx=0;
   if(B.mode==='gate'||B.mode==='enter'){ const far=FAR; cz=REST+far+restDist+far*.25; ly=lookY+far*.36; cy=restH+far*.06; }   /* where the walk-up begins: the palace he sees through the painted door */
   if(B.mode==='arrive'){ const far=B.z-REST; cz=B.z+restDist+far*.25; ly=lookY+far*.36; cy=restH+far*.06; }   /* first far back, the whole palace towering over the avenue, then up to the doors */

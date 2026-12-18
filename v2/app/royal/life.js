@@ -83,7 +83,7 @@ export function createLife(THREE, o) {
       const t = new THREE.CanvasTexture(cut); t.colorSpace = THREE.SRGBColorSpace; B.mat.uniforms.map.value = t;
       /* behind it: the shadowed back of the recess, so the stone shows where the cloth swings away */
       const gr = x.createLinearGradient(sx, 0, sx + sw, 0);
-      gr.addColorStop(0, '#CDBFA6'); gr.addColorStop(.5, '#E3D8C4'); gr.addColorStop(1, '#CDBFA6');
+      gr.addColorStop(0, '#9C8F78'); gr.addColorStop(.5, '#B8AC94'); gr.addColorStop(1, '#9C8F78');
       x.save(); x.globalCompositeOperation = 'source-over';
       const keep = x.getImageData(sx, sy, sw, sh);
       x.fillStyle = gr; x.fillRect(sx, sy, sw, sh);

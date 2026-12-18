@@ -85,7 +85,7 @@ export function gate($r){ const $s=$r.s, {THREE,TAU,lite,scene,dirty,picTex,slic
  /* ---------- the door names, cut into the marble frieze over each door (HoS 2026-12-13: not "a sign hanging above it"; "carved in the stone").
     The navy key-pattern panel over each door (measured in px of the 4000x2000 world-r-gate) becomes polished marble with the name cut in and
     gilded; the navy tablets in the gold shells become plain gold. Today's door has the keystone in the middle, so its name sits either side. ---------- */
- const FRIEZE=GJ.frieze, FZ=GJ.friezeY;   /* the blank marble bands over the doors, px of the 4096 world-r2-gate */
+ const FRIEZE=GJ.plates||GJ.frieze, FZ=GJ.platesY||GJ.friezeY;   /* Lane 2: the big name plates (gate.json "plates") */   /* the blank marble bands over the doors, px of the 4096 world-r2-gate */
  let gateCv=null; const carved={};
  function marble(x,x0,y0,w,h,seed){ let r=Math.floor(seed*7919)%233280; const rnd=()=>((r=(r*9301+49297)%233280)/233280);
   let g=x.createLinearGradient(0,y0,0,y0+h); g.addColorStop(0,'#FBFAF7'); g.addColorStop(.55,'#F2F0EC'); g.addColorStop(1,'#E6E3DD'); x.fillStyle=g; x.fillRect(x0,y0,w,h);
@@ -96,11 +96,11 @@ export function gate($r){ const $s=$r.s, {THREE,TAU,lite,scene,dirty,picTex,slic
   g=x.createLinearGradient(x0,0,x0+6,0); g.addColorStop(0,'rgba(95,68,40,.3)'); g.addColorStop(1,'rgba(95,68,40,0)'); x.fillStyle=g; x.fillRect(x0,y0,6,h);
   g=x.createLinearGradient(0,y0+h-5,0,y0+h); g.addColorStop(0,'rgba(255,255,250,0)'); g.addColorStop(1,'rgba(255,255,250,.75)'); x.fillStyle=g; x.fillRect(x0,y0+h-5,w,5);
   x.restore(); x.strokeStyle=goldG(x,0,y0,0,y0+h); x.lineWidth=2.6; x.strokeRect(x0+1.3,y0+1.3,w-2.6,h-2.6); }
- function cutText(x,t,cx,cy,f){ x.textAlign='center'; x.textBaseline='middle'; x.font=`700 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(f*.1)+'px';
+ function cutText(x,t,cx,cy,f){ x.textAlign='center'; x.textBaseline='middle'; x.font=`800 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(f*.04)+'px';
   x.fillStyle='rgba(255,253,244,.95)'; x.fillText(t,cx,cy+Math.max(1,f*.05));      /* the lit lower wall of the cut */
   x.fillStyle='rgba(30,16,2,.98)'; x.fillText(t,cx,cy-Math.max(1.6,f*.08));         /* the shaded upper wall */
   const g=x.createLinearGradient(0,cy-f*.5,0,cy+f*.5); g.addColorStop(0,'#2E1A04'); g.addColorStop(.4,'#6E4610'); g.addColorStop(.75,'#9E6C1C'); g.addColorStop(1,'#D09A3A');   /* deep-cut, dark bronze: reads from across the plaza */ x.fillStyle=g; x.fillText(t,cx,cy); x.letterSpacing='0px'; }
- function carveIn(x,t,x0,y0,w,h,F){ if(F){ cutText(x,t,x0+w/2,y0+h*.54,F); return; } const fit=(s,f)=>{ x.font=`700 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(f*.1)+'px'; const m=x.measureText(s).width; x.letterSpacing='0px'; return m; };
+ function carveIn(x,t,x0,y0,w,h,F){ if(F){ cutText(x,t,x0+w/2,y0+h*.54,F); return; } const fit=(s,f)=>{ x.font=`800 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(f*.04)+'px'; const m=x.measureText(s).width; x.letterSpacing='0px'; return m; };
   let f=Math.round(h*.72); while(fit(t,f)>w*.92&&f>8) f--;
   if(f>=h*.4||t.indexOf(' ')<0){ cutText(x,t,x0+w/2,y0+h*.54,f); return; }
   const ws=t.split(' '); let best=1,bd=1e9; for(let i=1;i<ws.length;i++){ const d=Math.abs(ws.slice(0,i).join(' ').length-ws.slice(i).join(' ').length); if(d<bd){ bd=d; best=i; } }
@@ -120,10 +120,10 @@ export function gate($r){ const $s=$r.s, {THREE,TAU,lite,scene,dirty,picTex,slic
  function tashbarGate(){ if(!gateCv) return; const {x,c}=gateCv, k=c.width/4096; tashbarBand(x,GJ.tashbarBand[0]*k,GJ.tashbarBand[1]*k,GJ.tashbarBand[2]*k,GJ.tashbarBand[3]*k,11,true); gateCv.t.needsUpdate=true; }
  let plateF=0;
  /* one letter size for every door name, the largest at which each fits its band on one line (HoS 2026-12-17: the plates looked cheap; "MY LIBRARY" broke onto two lines) */
- function plateSize(x,k){ const h=(FZ[1]-FZ[0])*k; let f=Math.round(h*.68); const fit=(s,ff)=>{ x.font=`700 ${ff}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(ff*.1)+'px'; const m=x.measureText(s).width; x.letterSpacing='0px'; return m; };
+ function plateSize(x,k){ const h=(FZ[1]-FZ[0])*k; let f=Math.round(h*.68); const fit=(s,ff)=>{ x.font=`800 ${ff}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(ff*.04)+'px'; const m=x.measureText(s).width; x.letterSpacing='0px'; return m; };
   Object.keys(carved).forEach(id=>{ const segs=FRIEZE[id]; if(!segs) return; const t=String(carved[id]||'').toUpperCase(); if(!t) return;
    if(segs.length===2){ const ws=t.split(' '); if(ws.length<2) return; let best=1,bd=1e9; for(let i=1;i<ws.length;i++){ const d=Math.abs(ws.slice(0,i).join(' ').length-ws.slice(i).join(' ').length); if(d<bd){ bd=d; best=i; } } [ws.slice(0,best).join(' '),ws.slice(best).join(' ')].forEach((p,i)=>{ const w=(segs[i][1]-segs[i][0])*k; while(fit(p,f)>w*.93&&f>8) f--; }); return; }
-   const w=(segs[0][1]-segs[0][0])*k; while(fit(t,f)>w*.93&&f>8) f--; });
+   const w=(segs[0][1]-segs[0][0])*k; while(fit(t,f)>w*.95&&f>8) f--; });
   return f; }
  function carve(id,title){ carved[id]=title; if(!gateCv) return; const {x,c}=gateCv, k=c.width/4096, segs=FRIEZE[id]; if(!segs) return;
   const t=String(title||'').toUpperCase(); let parts=[t];
