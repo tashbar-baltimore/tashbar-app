@@ -309,4 +309,6 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Waits: floors for reading r6-6..r6-10 as those lessons are built (seat RD2; word-tower.js fails a built lesson with no floor); the cut-out art order (written, not sent: needs the image-account address).
 - 2026-12-18 15:45 UTC, 3G (session_018i8rBvUyK3ggNF77eCW9yY): SW-13 PASS (3L4, 0 wrong in 100 cars): The Switch Yard lines CF3, EX3, PD3, TP3, SM3 for grammar g3-4, g3-5, g3-10, g3-11, g3-12; a gap car with ? as a lever shows … on its plate.
 - 2026-12-18 15:45 UTC, 3L (session_018i8rBvUyK3ggNF77eCW9yY): GRAM-G3-R PASS after FIX2 (REV4): grammar Level 3 lessons 61-65 (adjectives, articles, commas in a series and dates, comparing with -er/-est, spelling changes).
+- 2026-12-18 1L3 Word Study: Level 6 is complete (16 units; unit 16 double the last letter or not) and Level 7 units 1-4 (Latin spir, flect, fract; cede, ceed, cess; voc, cap, cept; Greek chron, auto, micro, photo) meet every rule (WS-G67-A passed, REV3, 0 wrong).
+- Waits: their Snowline levels (game seat 1G); Level 7 units 5-14 and Level 8 (seat 1L3, building next).
 - 2026-12-18 Sky Bridges chapter c11 "The Root Bridge": levels NL, RT, RL for the Level 8 lessons nonlin9, root9, real9 (seat 2G2); IQ and MS cards no longer show "1x".

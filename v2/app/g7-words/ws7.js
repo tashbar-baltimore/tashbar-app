@@ -1,0 +1,50 @@
+/* v2/app/g7-words/ws7.js: Level 7 Word Study, Unit 7 (word families: the vowel changes its sound, not its spelling). Code WS.G7.U07.
+   SOURCE: seat 1L3, in her Words Book 5 unit shape (docs/v2-all/pieces/words-678.md); builds on Unit 6 (silent letters in word families).
+   New rule: in a longer family word, a long vowel often turns short, but the letter stays: nation, national; compete, competition;
+   define, definition. Say the short word to know the letter.
+   The sort hides the vowel that changes; he thinks of the short family word and picks a, e or i. Engine: ../g2-words/ws-unit.js. */
+WSU({ perLevel: 5,
+id: 'g7-ws7', skill: 'I can spell a vowel that changes in a family.', builds: 'Unit 6: silent letters in word families', teams: 'tion|sion|al|ity',
+say: { national: 'national: nation', sanity: 'sanity: sane', natural: 'natural: nature', gratitude: 'gratitude: grateful',
+ competition: 'competition: compete', athletic: 'athletic: athlete', serenity: 'serenity: serene',
+ definition: 'definition: define', decision: 'decision: decide', wisdom: 'wisdom: wise', criminal: 'criminal: crime',
+ thermos: 'therm + os', sympathy: 'sym + path + y', sign: 'sign: silent g (signal)', autumn: 'autumn: silent n (autumnal)' },
+groups: [
+ { blank: '(?<=^(n|s|gr))a', bin: 'a, like nation', tap: 'a (nation, sane)', tapSay: 'Tap the words from a long a word.', words: ['national', 'sanity', 'natural', 'gratitude'] },
+ { blank: '(?<=^(comp|athl|ser))e', bin: 'e, like compete', tap: 'e (compete, athlete)', tapSay: 'Tap the words from a long e word.', words: ['competition', 'athletic', 'serenity'] },
+ { blank: '(?<=^(def|dec|w|cr))i', bin: 'i, like define', tap: 'i (define, wise)', tapSay: 'Tap the words from a long i word.', words: ['definition', 'decision', 'wisdom', 'criminal'] }
+],
+SENT: {
+ national: 'We sang the ___ anthem.', sanity: 'The noise tested his ___.', natural: 'Honey is a ___ food.', gratitude: 'We say Modeh Ani with ___.',
+ competition: 'Our team won the ___.', athletic: 'Moshe is fast and ___.', serenity: 'The calm lake was full of ___.',
+ definition: 'Look up the ___ of the word.', decision: 'It was a hard ___.', wisdom: 'Shlomo HaMelech had great ___.', criminal: 'The police caught the ___.'
+},
+CLUE: { sanity: 'a clear, healthy mind', gratitude: 'being thankful', serenity: 'a calm, quiet feeling', definition: 'what a word means', wisdom: 'being very wise', criminal: 'a person who did a crime' },
+RHY: [ ['nation', ['station', 'creation'], ['nature', 'national']], ['decision', ['vision', 'precision'], ['decide', 'decimal']], ['wise', ['prize', 'size'], ['wisdom', 'wish']] ],
+warm: [ ['thermos', 'Abba keeps hot tea in a thermos.'], ['sympathy', 'We felt sympathy for the boy who lost his dog.'] ],
+review: [ ['sign', 'Stop at the red sign.'], ['autumn', 'Leaves fall in the autumn.'] ],
+heart: [ ['league', 'Our team is in a league.'], ['vehicle', 'A bus is a big vehicle.'] ],
+sortSay: 'Sort by the vowel.', sortHint: 'Say the short family word: nation, compete, define.',
+hook: { label: 'Word families', title: 'The sound changes. The letter stays.', pic: '/pics/baseball-home-plate-chalk-lines.webp', alt: 'Home plate on a ball field, with white chalk lines on the dirt',
+ pair: [ { text: 'The boys <b>compete</b> on this field.', pic: '/pics/baseball-home-plate-chalk-lines.webp', alt: 'Home plate on a ball field, with white chalk lines on the dirt' },
+         { text: 'Today is the big <b>competition</b>.', pic: '/pics/boy-on-bicycle.webp', alt: 'An old black and white photo of a smiling boy in a cap sitting on a bicycle' } ],
+ point: 'Compete has a long e. Competition has a short e. The letter stays e.' },
+hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Look up the ___ of the word.</p>', opts: ['defenition', 'definition'], right: 1, n: 'i',
+ why: 'Think of define: it has an i. <b>definition</b>.', pay: 'definition!' },
+teach: [
+ { label: 'a', title: 'Watch me spell <em>national</em>.', parts: ['n', 'a', 'tional'], notes: ['Say the short word: <b>nation</b>.', 'Nation has a long <b>a</b>.', 'National keeps the <b>a</b>.'], end: 'nation, national: the a stays.' },
+ { label: 'e', title: 'Now <em>competition</em>.', parts: ['comp', 'e', 'tition'], notes: ['Say <b>compete</b>: a long e.', 'Competition keeps the <b>e</b>.', 'Then <b>tition</b>.'], end: 'compete, competition: the e stays.' },
+ { label: 'i', title: 'Now <em>definition</em>.', parts: ['def', 'i', 'nition'], notes: ['Say <b>define</b>: a long i.', 'Definition keeps the <b>i</b>.', 'Then <b>nition</b>.'], end: 'define, definition: the i stays.' }
+],
+who: { kind: 'who', say: 'How do you spell "decision"? Who’s right?', show: '<p class="spsent">It was a hard ___.</p>',
+ opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'decision' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'desision' } ], right: 0, c: 'decishun',
+ why: 'Think of decide: d, e, c, i. <b>decision</b>.', pay: 'Eli thought of decide!', hint: 'Think of decide.' },
+we3: { w: 'athletic', hint: 'Think of athlete. Then add ic.' },
+par: { who: 'Yaakov', pic: '/pics/baseball-home-plate-chalk-lines.webp', alt: 'Home plate on a ball field, with white chalk lines on the dirt',
+ text: 'Our team was in a big compitition. Every boy was athlatic and fast. Dovid has a natral swing. The coach gave a clear defenition of each rule. His desision was fair. We felt real gratatude to him.',
+ fix: [['compitition', 'competition'], ['athlatic', 'athletic'], ['natral', 'natural'], ['defenition', 'definition'], ['desision', 'decision'], ['gratatude', 'gratitude']] },
+oops: { say: 'Chaim spelled criminal as cruminal. Why is it wrong?', pic: '/pics/core-f-cast-chaim.webp', alt: 'Chaim',
+ wrote: 'The police caught the <b>cruminal</b>.', opts: ['Think of crime: it has an i. criminal.', 'Criminal starts with k.', 'Criminal ends in ul.'], right: 0, n: 'i',
+ why: 'crime, criminal: the i stays. <b>criminal</b>.', pay: 'The i stays!', w: 'criminal' },
+done: { say: 'I can spell vowels that change!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Say wise and wisdom. Spell both. Which letter stays?' }
+});
