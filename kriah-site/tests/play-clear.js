@@ -102,8 +102,9 @@ async function screen(p, size, label, opts={}){
  const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}); const errs=[];
  for(const size of SIZES){ const VP=size>1000?{width:1366,height:768}:{width:size,height:844};
   const ctx=await b.newContext({viewport:VP}); const BASE=Date.UTC(2027,0,3,21,0,0);
-  for(let day=1; day<=LESSONS; day++){ await ctx.clock.setFixedTime(new Date(BASE+(day-1)*864e5));
+  for(let day=1; day<=LESSONS; day++){ const T0=BASE+(day-1)*864e5;   // SHIP 12-18: only the date moves to his day (as play-local does); Playwright's clock also faked the page's timers, and on GitHub it fell behind so the walk into the courtyard never ended
    const p=await ctx.newPage(); p.on('pageerror',e=>errs.push(size+' day '+day+': '+e.message));
+   await p.addInitScript(t=>{ const D=Date, off=t-D.now(); window.Date=class extends D{ constructor(...a){ super(...(a.length?a:[D.now()+off])); } static now(){ return D.now()+off; } }; }, T0);
    await p.addInitScript(sp=>{ const st=window.setTimeout; window.setTimeout=(f,d,...a)=>st(f,(d||0)/sp,...a); }, SPEED);
    await p.goto(url);
    if(day===1){ await KK.start(p,'parent'); await p.waitForSelector('#bn'); await p.fill('#bn','Moshe'); await p.click('[data-grade="1"]'); await p.click('#addb'); await KK.mic(p);
