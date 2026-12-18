@@ -50,11 +50,23 @@ export async function createTown(canvas) {
   const rr = rnd(7), houses = new THREE.Group(); scene.add(houses);
   function roof(w, d, m) { const g = new THREE.Group(), h = w * 0.42; const sh = new THREE.Shape(); sh.moveTo(-w / 2 - 0.3, 0); sh.lineTo(0, h); sh.lineTo(w / 2 + 0.3, 0); sh.lineTo(-w / 2 - 0.3, 0);
     const geo = new THREE.ExtrudeGeometry(sh, { depth: d + 0.6, bevelEnabled: false }); geo.translate(0, 0, -(d + 0.6) / 2); const r = new THREE.Mesh(geo, m); r.castShadow = true; g.add(r); return g; }
+  /* the painted house fronts (GAME-E4-3, from J5, REV1 graphics): about half the houses wear one, square so it never stretches;
+     the painting glows a little so its lit windows read at dusk */
+  /* /pics/game-e4-housefront-1.webp /pics/game-e4-housefront-2.webp /pics/game-e4-housefront-3.webp (named in full for the build) */
+  const fronts = [1, 2, 3].map(n => { const t = TL.load('/pics/game-e4-housefront-' + n + '.webp'); t.colorSpace = THREE.SRGBColorSpace;
+    return new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.28, roughness: 0.85, metalness: 0 }); });
+  const signT = TL.load('/pics/game-e4-sign-bakery.webp'); signT.colorSpace = THREE.SRGBColorSpace;
+  const signM = new THREE.MeshStandardMaterial({ map: signT, emissiveMap: signT, emissive: 0xffffff, emissiveIntensity: 0.3, side: THREE.DoubleSide, transparent: true, alphaTest: 0.05 });
   function house(x, z, side, w, h, d) {
+    const painted = rr() < 0.5; if (painted) h = w;
     const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; g.userData = { w, h, d }; houses.add(g);
     const wm = walls[Math.floor(rr() * walls.length)], body = box(w, h, d, wm); body.position.y = h / 2; g.add(body);
     const rf = roof(w, d, roofs[Math.floor(rr() * roofs.length)]); rf.position.y = h; g.add(rf);
     const ch = box(0.5, 1.4, 0.5, walls[1]); ch.position.set(w * 0.25, h + w * 0.3, -d * 0.2); g.add(ch);
+    if (painted) { g.userData.painted = true; const fi = rr() < 0.18 ? 2 : rr() < 0.5 ? 0 : 1, f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), fronts[fi]); f.position.set(0, h / 2, d / 2 + 0.03); f.receiveShadow = true; g.add(f);
+      /* the bakery front gets its hanging loaf sign, out from the wall so it faces down the street (/pics/game-e4-sign-bakery.webp) */
+      if (fi === 2) { const sg = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.3), signM); sg.rotation.y = Math.PI / 2; sg.position.set(w * 0.42, h * 0.72, d / 2 + 0.7); g.add(sg); }
+      return g; }
     const door = box(1.0, 1.9, 0.12, doorM); door.position.set(-w * 0.22, 0.95, d / 2 + 0.05); g.add(door);
     for (let fl = 0; fl < Math.floor(h / 2.6); fl++) for (let k = 0; k < 2; k++) {
       if (fl === 0 && k === 0) continue;
@@ -150,7 +162,7 @@ export async function createTown(canvas) {
      boxes (CASE-1-FIX review), sized to each lot and tinted four ways so the street is not one house over and over; the boxes stay if it fails to load */
   if (house2S) {
     const tints = [0xffffff, 0xf3d6b0, 0xe8c9c0, 0xd9dfe6].map(c => { const m = {}; return { c, m }; });
-    houses.children.forEach((g, i) => { const u = g.userData; if (!u.w) return; const t = tints[i % tints.length];
+    houses.children.forEach((g, i) => { const u = g.userData; if (!u.w || u.painted) return; const t = tints[i % tints.length];
       g.children.forEach(c => { c.visible = false; });
       const o = house2S.clone(true); o.scale.set(u.w / 4, u.h / 4.7, u.d / 4);
       o.traverse(m => { if (!m.isMesh) return; m.castShadow = true; m.receiveShadow = true;
@@ -198,12 +210,14 @@ export async function createTown(canvas) {
   const visitors = [];   /* a witness steps into the street beside the walkers, says his line, and goes (GDIR change 7, New) */
   function visit(name) { if (!guide) return; const g = cut(name, 2.0, 733 / 1100, 5.2, 0, walk.z - AHEAD - 1.6); visitors.push({ g, t: 0 }); }
   /* a case note: Reb Tzvi holds up a paper; it flutters up toward the boy's view and away (CASE-1-FIX2 review: the note happens in the town) */
-  const noteM = new THREE.MeshStandardMaterial({ color: 0xfff3d0, emissive: 0x806a40, emissiveIntensity: 0.5, side: THREE.DoubleSide, transparent: true }), flying = [];
-  function note() { if (!guide) return; const m = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.05), noteM.clone()); m.position.set(guide.position.x + 0.35, 2.0, guide.position.z); scene.add(m); flying.push({ m, a: 0 }); talk = 2.2; cheer = 1.0; }
+  /* the painted pinned note (GAME-E4-3, /pics/game-e4-note.webp) in place of a plain cream square (J5 REV1); a false note is the same paper, red with shame */
+  const noteT = TL.load('/pics/game-e4-note.webp'); noteT.colorSpace = THREE.SRGBColorSpace;
+  const noteM = new THREE.MeshStandardMaterial({ map: noteT, emissiveMap: noteT, emissive: 0xffffff, emissiveIntensity: 0.35, side: THREE.DoubleSide, transparent: true, alphaTest: 0.05 }), flying = [];
+  function note() { if (!guide) return; const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.0), noteM.clone()); m.position.set(guide.position.x + 0.35, 2.0, guide.position.z); scene.add(m); flying.push({ m, a: 0 }); talk = 2.2; cheer = 1.0; }
   /* a miss: the false note is torn from the boy's hand and blows away up the street, tumbling (RULES 15: the mistake is seen in the town) */
-  const falseM = new THREE.MeshStandardMaterial({ color: 0xf2d8c8, emissive: 0x7a2a1a, emissiveIntensity: 0.35, side: THREE.DoubleSide, transparent: true });
+  const falseM = new THREE.MeshStandardMaterial({ map: noteT, color: 0xffc4b4, emissive: 0x7a2a1a, emissiveIntensity: 0.2, side: THREE.DoubleSide, transparent: true, alphaTest: 0.05 });
   /* it starts big, in front of the walkers (between them and the camera), so the eye catches it, then blows away past them (CASE-GDIR-1 review) */
-  function blow() { if (!boy) return; const m = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.4), falseM.clone()); m.position.set(boy.position.x + 0.8, 2.2, boy.position.z + 5); scene.add(m); flying.push({ m, a: 0, blow: true, z0: m.position.z }); }
+  function blow() { if (!boy) return; const m = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), falseM.clone()); m.position.set(boy.position.x + 0.8, 2.2, boy.position.z + 5); scene.add(m); flying.push({ m, a: 0, blow: true, z0: m.position.z }); }
   function loop(now) {
     requestAnimationFrame(loop);
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; t += dt;

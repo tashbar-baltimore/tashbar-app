@@ -69,6 +69,6 @@ Nothing from 2.0 goes live for now. This one spot is the board where the HoS see
 ## E. Jobs J1-J11 (claimed by lock branches `claude/claim-next-J<n>`)
 | Job | Who | State | Next step |
 |---|---|---|---|
-| J2 | session_011PPoh7dQTVdUjpbgqAYbC3 | MOVING (2026-12-18 14:10 UTC): **g2-math pv1-pv4 PREVIEW READY** (math-status: 0 FAIL; fresh review all 4s and 5s, no wrong answers; `reviews/g2-math-j2-fresh-2.json`). Handoff `docs/v2-all/pieces/J2-HANDOFF.md` | Yard's 13 pv levels reviewed (0 wrong; must fix J3 line, C1 guessable; phone 3): sent to 2G as LANES YARD-PV-J2, then re-review; pictures order `docs/art-orders/J2-PV.md` (not sent) |
+| J2 | session_011PPoh7dQTVdUjpbgqAYbC3 | MOVING (17:45 UTC): **g2-math pv1-pv4 PREVIEW READY** (all 4s and 5s). **Yard B1-J4: every score 4+ except graphics 3** (0 wrong of 16,606; `reviews/yard-pv-j2-fix.json`). Handoff `docs/v2-all/pieces/J2-HANDOFF.md` | WAITS on paintings: Yard order GAME-E5-4 and lesson order J2-PV (both drafted, not sent: need the image account's address); then the ready line |
 
 J3 ready for the HoS to look at: https://claude.ai/artifact/QcqcWAQF8gK4uX9H3QYgfT (part 1, T-0001 to T-0026; part 2: https://claude.ai/artifact/2yiQyJdFkHHVnLdtLgppQZ)
