@@ -142,7 +142,7 @@ The meet and opening cards stay clear of the General's words at 1366 (narrower p
 | 65 | Day three: dry land (1:9-10,13) | read | 1366 ok, 390 ok | right; יִקָּווּ for the rebbe |
 | 66 | The Chumash Hall check | read | 1366 ok, 390 ok | right |
 
-## CLEAR-4, the first week against the yardstick (session_01T4M7XpALF4RFgd8eCsqptm, 2026-12-18 15:30 UTC)
+## CLEAR-4, the first week against the yardstick (session_01T4M7XpALF4RFgd8eCsqptm, 2026-12-18 14:40 UTC)
 
 Moshe (just starting), 12 days at 390 and 1366 (play-week), days 1-3 and the Garden with full motion. Points: 1 next in 2 s, 2 one gold
 thing = what the words say, 3 nothing dead, 4 every picture has a job, 5 one style / nothing covered, 6 phone clean, 7 Hebrew biggest.
