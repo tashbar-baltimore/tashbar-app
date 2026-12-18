@@ -87,10 +87,9 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - 03:38 UTC: the pre-live link runs the split (b0e60d8): every screen's code there, sign-up opens, 0 errors at 390 and 1366.
 ### SPINE (course.js, system.js, course parts of app.js and quest.js) - session_01AAtYyjqmz7XoaVhpozvfqz since 06:08 UTC 12-18
 - Done: record, placement, daily order, gates, repair, ladder, Chumash Hall; 06:11 (3920bfc) a dotted letter's Sheva is said (דִּבְּרוּ dib-b'roo).
-- FOR ITEMS: n:dagesh lists may use real words like דִּבְּרוּ. FOR ROOMS-ART: 42 check-items FAILs = room pictures not in picture-hebrew.js.
+- FOR ITEMS: n:dagesh lists may use real words like דִּבְּרוּ.
 - 06:17 (25c762a): WEEK W2 read; fixed push() folding reads into a 'point to' entry (spine has the boy). 06:22 (c2c3b36): shelf in course order.
-- REVIEW 06:45 (01WBvMX1) of 3920bfc: right. Soft (שַׁבְּתוֹ real?) answered: the reader table now uses לִבְּךָ instead.
-
+- REVIEW 06:45 (01WBvMX1) of 3920bfc and 80ac634: right; reader also right on תִּשְׁבְּתוּ, מִשְׁפְּטֵי, אַתְּ, יִתְגַּדַּל. Its soft point (is שַׁבְּתוֹ real?): the table now uses לִבְּךָ.
 ### ITEMS (course-items.js, tools/item-check.js, tests/check-items.js)
 - Done: a fixed, checked list for all 67 lessons, chumash lists. Next: items for new skills as SPINE names them; KRIAH-WORDS-1
   picture words when they come. Waits on: more pesukim only from a printed chumash (CHUMASH).
@@ -99,8 +98,9 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Next: re-run SIM_SWEEP sim, spine, play-system, play-garden, check-onedoor after each SPINE/ITEMS/PLACE change; add PLACE's boys
   with PLACE. 06:02 (018i8rBu): play-secret.js plays a repair in a finished land's room (secret place, General once, phone glide) green.
 
-### LESSONS (tests/play-lessons.js, docs/kriah/LESSONS-LOOK.md)
-- Done: all 67 replayed at 390 and 1366 on the pre-live system. Next: each painted room's lessons (FROM/TO) as ROOMS-ART brings it.
+### LESSONS (tests/play-lessons.js, docs/kriah/LESSONS-LOOK.md) (session_016N866v took over 2026-12-18 06:15 UTC)
+- Done: all 67 replayed (12-17); lessons 35-66 in the 7 newly painted rooms replayed 06:20 UTC 12-18, 64/64 ok, looked at (LESSONS-LOOK).
+- Next: each newly painted room's lessons (FROM/TO) as ROOMS-ART brings it. FOR ROOMS-STAGE: Chumash Hall unlit lights are dark specks on the sky (LESSONS-LOOK 12-18).
 
 ### CHECK (docs/kriah/CHECK.md, tests/check-reader2.js)
 - Next: read each new piece on `claude/kriyah-system` the day it lands (git log), letter by letter; weekly fresh read of ITEMS-SPELLED.md.
