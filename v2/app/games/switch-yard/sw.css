@@ -98,3 +98,5 @@ body canvas{transition:filter 2.5s ease}
 .sw-whistle.won i{background:#7fd88f;width:100%;transition:none}.sw-whistle.blew i{background:#d9c4a0}
 @media (prefers-reduced-motion: reduce){.sw-whistle.go i{transition:none;width:0}}
 body.sw-rain canvas{filter:brightness(.82) saturate(.75) contrast(1.05)}
+.sw-cutn{font-size:16px;font-weight:800;color:#6b4a1a;margin:0 0 4px;letter-spacing:.01em}
+.sw-all{color:#2f9e57}
