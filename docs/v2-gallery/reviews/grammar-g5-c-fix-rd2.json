@@ -1,0 +1,11 @@
+{
+ "batch": "GRAM-G5-C-FIX",
+ "reviewer": "session_01NmKrTheSif6umrBhqSUiss (seats RD2/GAME6, built none of grammar)",
+ "date": "2026-12-18",
+ "kind": "re_review (narrow: the changed items)",
+ "how": "Read the FIX4 diff. My own check (scratchpad altchk.js): each of the 16 alts uses exactly the sentence's tiles as pv.js builds them (low first tile, the line gives the capital), and each key is a sentence that is really built (3 to 7 places each): 16 ok, 0 bad. Two-right test by hand on the changed builds for any order still missing. gr-check g5-12..15 clean (right longest 0.26, 0.24, 0.09, 0.20). G2ONLY g5-12..15: 8 OK, 0 FAIL (1366 and 390 with misses).",
+ "verdict": "NEEDS WORK (one alt)",
+ "fixed": ["Every one of 3L4's wrong answers in g5-12, g5-13, g5-14, g5-15 now has its alt; g5-14 mixed tag '(the tying came first)'; g5-12 teach 'Each main word of the name gets a capital.' and home line."],
+ "wrong_answers": ["g5-15 'Set out ten knives for the latkes.': 'Set ten knives out for the latkes.' (same tiles, natural English) is marked wrong; add it to that alt list (with 'For the latkes set ten knives out.' if you like)."],
+ "notes": "3L4's design note on g5-12's 'all small' items is left as written (not a wrong answer)."
+}
