@@ -4,8 +4,8 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 2 step (new). He reads a little story and a poem that tell about the same thing, rain on the sukkah, and fills a side-by-side card: what is the same, what only the story tells, what only the poem tells. Then two short pairs of stories: one with help, one alone.",
  "meta": {
   "jobId": "T-0037",
-  "version": 5,
-  "status": "DRAFT, not reviewed",
+  "version": 7,
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "2",
   "unit": "Grade 2 · Story Detectives",
@@ -19,9 +19,9 @@
    "seenHow": "1.0 has no lesson for this skill in this grade"
   },
   "whyV2": "Outside audit upgrade: Grade 2 decodable text (at most 20 words a page, 8 a sentence), twins, because scene, review page.",
-  "playedVersion": 4,
+  "playedVersion": 7,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "doneLabel": "Your side-by-side card",
  "skill": {
@@ -561,11 +561,11 @@
     {
      "q": "What is the same in both stories?",
      "choices": [
-      "In both, the boy can't find something.",
-      "In both, his dog finds the mitten for him.",
-      "In both, Abba finds the mitten for him."
+      "In both, Yossi loses his mitten.",
+      "In both, the dog finds it.",
+      "Abba finds it in both stories."
      ],
-     "answer": "In both, the boy can't find something.",
+     "answer": "In both, Yossi loses his mitten.",
      "proof": [
       "Yossi lost his mitten."
      ],
@@ -579,11 +579,11 @@
       "text": "Story 1: Tuvia lost his hat. Zeidy found it.\n\nStory 2: Tuvia lost his hat. His cat found it.",
       "q": "What is the same in both stories?",
       "choices": [
-       "In both, the boy can't find something.",
-       "In both, Zeidy finds the hat for him.",
-       "In both, his cat finds the hat for him."
+       "In both, Tuvia loses his hat.",
+       "In both, Zeidy finds it.",
+       "His cat finds it in both stories."
       ],
-      "answer": "In both, the boy can't find something.",
+      "answer": "In both, Tuvia loses his hat.",
       "proof": [
        "Tuvia lost his hat."
       ],
@@ -653,11 +653,11 @@
     {
      "q": "What is the same in both stories?",
      "choices": [
-      "Abba helps him both times.",
-      "The challah is big at the end.",
-      "The challah is flat at the end."
+      "Both times, Avi bakes with Abba.",
+      "Both times, the challah is big.",
+      "Both times, Abba bakes alone."
      ],
-     "answer": "Abba helps him both times.",
+     "answer": "Both times, Avi bakes with Abba.",
      "proof": [
       "Avi and Abba baked challah."
      ],
@@ -712,12 +712,17 @@
     ],
     "answer": "Gavi plays in snow.",
     "proof": [
-     "Gavi made a snowman.",
-     "Gavi made a fort."
+     [
+      "Gavi made a snowman."
+     ],
+     [
+      "Gavi made a fort."
+     ]
     ],
     "slot": "same",
     "label": "Same",
-    "icon": "glass"
+    "icon": "glass",
+    "proofAll": true
    },
    {
     "q": "What is different in the two stories?",
@@ -774,9 +779,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 7,
+  "date": "2026-12-18",
   "notes": "Good side-by-side of a story and a poem, with same/only/ending asks provable from one page. Last case and tomorrow test same and different.",
   "wrongAnswers": [],
   "proofCheck": [
@@ -834,22 +839,19 @@
    },
    {
     "q": "How are the two endings different?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "How are the two endings different?",
     "ok": "yes"
    },
    {
-    "q": "What is the same in the story and the poem? Say it with proof.",
+    "q": "What is different in the two stories?",
     "ok": "yes"
    },
    {
-    "q": "What is the same in both stories?",
-    "ok": "yes"
-   },
-   {
-    "q": "What is the same in both stories?",
+    "q": "What is different in the two stories?",
     "ok": "yes"
    },
    {
@@ -862,19 +864,8 @@
    },
    {
     "q": "What is the same in both stories?",
-    "ok": "yes"
-   },
-   {
-    "q": "What is different in the two stories?",
-    "ok": "yes"
-   },
-   {
-    "q": "What is the same in both stories?",
-    "ok": "yes"
-   },
-   {
-    "q": "What is different in the two stories?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": "Scenes 18 and 20 (and twin): choices now differ in shape; wrong ones are story-1-only details; proofs alone show the answer; 8 words or fewer."
    }
   ],
   "mustFix": [],
@@ -893,10 +884,11 @@
    "v2: wrong choices now about things on their own page; right choices said as conclusions; the right choice is no longer the longest in most asks; hook cut to 20 words.",
    "v2: the new case (mitten), the check (challah) and tomorrow (snow) cut to 20 words; Rivky and Ima changed to Abba and Zeidy.",
    "15 Dec 2026 must-fix pass: poem lines short; last case single true difference; proof keys fixed; pictures neutral; kodesh touches listed for a rebbe (left as is).",
-   "18 Dec 2026: odd-shape fix (MISTAKES 111/113/114): 4 compare questions rewritten so every choice has the same shape and names each text."
+   "18 Dec 2026: odd-shape fix (MISTAKES 111/113/114): 4 compare questions rewritten so every choice has the same shape and names each text.",
+   "v6: delta-review must-fix: same-in-both choices written one way (no look-alike pair); next-day proof needs both stories (proofAll)",
+   "v7: delta-review must-fix: same-in-both wrong choices no longer a look-alike pair"
   ],
   "changedQs": [
-   "How are the two endings different?",
    "What is the same in both stories?"
   ]
  }

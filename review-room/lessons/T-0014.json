@@ -4,8 +4,8 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 2 'The lesson of the story', RL.7.2. He tracks one theme through a whole library short story in three snapshots (start, test, end), proving each step, then states the theme. A new story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0014",
-  "version": 5,
-  "status": "DRAFT, not reviewed",
+  "version": 6,
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
   "unit": "Grade 7 · Theme",
@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 5,
+  "playedVersion": 6,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can track how a theme grows through a whole story, from its first seed, through its test, to its end, and prove each step.",
@@ -398,12 +398,12 @@
    "ask": {
     "q": "Snapshot 3. Which theme fits the whole story? Then tap the best proof of it on this page.",
     "choices": [
-     "Doing it right takes patience; shortcuts cost more.",
+     "Doing it right takes patience, not shortcuts.",
      "Old clocks are better than new ones.",
      "A shop must close when the world moves too fast for it.",
      "Shuey winds the clock every week, so it stays on Lombard Street."
     ],
-    "answer": "Doing it right takes patience; shortcuts cost more.",
+    "answer": "Doing it right takes patience, not shortcuts.",
     "proof": [
      "He never hurries.",
      "He winds the clock slowly, exactly forty turns."
@@ -411,7 +411,7 @@
     "hint": "Compare Shuey here with the Shuey who took Kenny's box. A theme is a full sentence about life, not one word and not just what happened.",
     "pickHint": "How does Shuey wind the clock now?",
     "slot": "glass",
-    "fill": "right takes patience; shortcuts cost more",
+    "fill": "patience, not shortcuts",
     "proofAll": true,
     "partNote": "Good. Now find how he winds it.",
     "twin": {
@@ -711,13 +711,14 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 6,
+  "date": "2026-12-18",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 6, 10 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page.",
    "15 Dec 2026 upgrade review: both must-fixes and most should-fixes applied.",
-   "last case and tomorrow now cover seed, test and change plus theme; theme proofs tap two lines across the story or ask for the best proof; silly wrong choices replaced"
+   "last case and tomorrow now cover seed, test and change plus theme; theme proofs tap two lines across the story or ask for the best proof; silly wrong choices replaced",
+   "v6 18 Dec 2026: odd-shape choices rewritten (MISTAKES 114): \"Snapshot 3. Which theme fits the whole story? Then tap the best proof of it on this page.\": Doing it right takes patience; shortcuts cost more. / Old clocks are better than new ones. / A shop must close when the world moves too fast for it. / Shuey winds the clock every week, so it stays on Lombard Street. -> Doing it right takes patience, not shortcuts. / Old clocks are better than new ones. / A shop must close when the world moves too fast for it. / Shuey winds the clock every week, so it stays on Lombard Street."
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -782,10 +783,6 @@
     "ok": "yes"
    },
    {
-    "q": "Snapshot 3. Which theme fits the whole story? Then tap the best proof of it on this page.",
-    "ok": "yes"
-   },
-   {
     "q": "Which theme fits the whole story?",
     "ok": "yes"
    },
@@ -828,6 +825,10 @@
    {
     "q": "What theme does the story develop?",
     "ok": "yes"
+   },
+   {
+    "q": "Snapshot 3. Which theme fits the whole story? Then tap the best proof of it on this page.",
+    "ok": "yes"
    }
   ],
   "mustFix": [],
@@ -835,6 +836,9 @@
    "Scene 5 wrong choice 'Leaving the clock stopped so Zeidy never has to know' is odd.",
    "Last case does not ask about the seed or the test."
   ],
-  "notes": "Strong seed-test-end structure with a clear theme. Ready."
+  "notes": "Strong seed-test-end structure with a clear theme. Ready.",
+  "changedQs": [
+   "Snapshot 3. Which theme fits the whole story? Then tap the best proof of it on this page."
+  ]
  }
 }

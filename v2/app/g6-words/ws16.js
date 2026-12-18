@@ -7,17 +7,17 @@
 WSU({ perLevel: 5,
 id: 'g6-ws16', skill: 'I can double the last letter or not.', builds: 'Unit 15: drop the silent e or keep it', teams: 'ing|ed|en',
 say: { hopping: 'hop + p + ing', stopped: 'stop + p + ed', planned: 'plan + n + ed', beginning: 'be + gin + n + ing', admitted: 'ad + mit + t + ed', forgotten: 'for + got + t + en',
- opening: 'o + pen + ing', visited: 'vis + it + ed', happened: 'hap + pen + ed', offering: 'of + fer + ing', limited: 'lim + it + ed', gardening: 'gar + den + ing',
+ opening: 'o + pen + ing', visited: 'vis + it + ed', happened: 'hap + pen + ed', listening: 'lis + ten + ing', limited: 'lim + it + ed', gardening: 'gar + den + ing',
  jumping: 'jump + ing', helping: 'help + ing', rained: 'rain + ed', cleaned: 'clean + ed', painted: 'paint + ed', looking: 'look + ing',
  equipment: 'e + quip + ment', curiosity: 'cur + i + os + i + ty', careful: 'care + ful', noticeable: 'notice + able' },
 groups: [
  { blank: '([^aeiou])\\1(ing|ed|en)$', bin: 'double it', tap: 'double it', tapSay: 'Tap the words that double the letter.', words: ['hopping', 'stopped', 'planned', 'beginning', 'admitted', 'forgotten'] },
- { blank: '[^aeiou](ing|ed)$', bin: 'loud first: add', tap: 'loud first part', tapSay: 'Tap the words loud in the first part.', words: ['opening', 'visited', 'happened', 'offering', 'limited', 'gardening'] },
+ { blank: '[^aeiou](ing|ed)$', bin: 'loud first: add', tap: 'loud first part', tapSay: 'Tap the words loud in the first part.', words: ['opening', 'visited', 'happened', 'listening', 'limited', 'gardening'] },
  { blank: '[^aeiou]+(ing|ed)$', bin: 'like jump, rain: add', tap: 'like jump, rain', tapSay: 'Tap the ones like jump and rain.', words: ['jumping', 'helping', 'rained', 'cleaned', 'painted', 'looking'] }
 ],
 SENT: {
  hopping: 'The bunny is ___ in the yard.', stopped: 'The bus ___ at the corner.', planned: 'We ___ a trip to the zoo.', beginning: 'This is the ___ of the story.', admitted: 'He ___ that he broke the cup.', forgotten: 'I have ___ my lunch at home.',
- opening: 'Abba is ___ the door.', visited: 'We ___ Bubby and Zeidy on Sunday.', happened: 'What ___ at school today?', offering: 'He is ___ to help.', limited: 'There is only a ___ amount of cake.', gardening: 'Zeidy loves ___ in the spring.',
+ opening: 'Abba is ___ the door.', visited: 'We ___ Bubby and Zeidy on Sunday.', happened: 'What ___ at school today?', listening: 'He is ___ to the shiur.', limited: 'There is only a ___ amount of cake.', gardening: 'Zeidy loves ___ in the spring.',
  jumping: 'The boys are ___ rope.', helping: 'Thank you for ___ me.', rained: 'It ___ all day.', cleaned: 'We ___ the house for Shabbos.', painted: 'He ___ the fence white.', looking: 'I am ___ for my shoe.'
 },
 CLUE: { forgotten: 'not remembered', admitted: 'said that it was true', limited: 'only a small amount', beginning: 'the start', gardening: 'growing plants', visited: 'went to see someone' },
@@ -39,7 +39,7 @@ teach: [
 ],
 who: { kind: 'who', say: 'How do you spell "forgotten"? Who’s right?', show: '<p class="spsent">I have ___ my lunch at home.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'forgotten' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'forgoten' } ], right: 0, c: 'fergotten',
- why: 'for-GET is loud at the end: double the t. <b>forgotten</b>.', pay: 'Dovid doubled the t!', hint: 'Say it: for-GOT-ten.' },
+ why: 'for-GOT-ten: the loud part is got. Double the t. <b>forgotten</b>.', pay: 'Dovid doubled the t!', hint: 'Say it: for-GOT-ten.' },
 we3: { w: 'admitted', hint: 'It is ad, then mit, then t, then ed.' },
 par: { who: 'Levi', pic: '/pics/core-f-flu0301-today.webp', alt: 'Two boys in a garden with corn and a big pumpkin',
  text: 'Last week we visitted Zeidy. He was busy gardenning. We were jumpping in the leaves. Then it rainned! We stoped and ran inside. It was a fun begining to the week.',

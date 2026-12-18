@@ -4,8 +4,8 @@
  "NOTE": "Strand 3 'Characters, setting and plot', Grade 5 step. He reads the whole play The New Partners and fills a partner file: how the two boys are different, what each brings when they work together, and how each changes the other. Each ask: pick, then tap the words that prove it. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0019",
-  "version": 5,
-  "status": "DRAFT, not reviewed",
+  "version": 6,
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "5",
   "unit": "5.3 Characters and change",
@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app origin/main @ fe0ac77",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 5,
+  "playedVersion": 6,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can compare two characters, show how they act on each other, and tell how each one changes, with proof from the story for both.",
@@ -652,11 +652,11 @@
    {
     "q": "How were Ezra and Yitzy different at the start?",
     "choices": [
-     "Both boys planned the garden on graph paper",
-     "Ezra planned every plant; Yitzy planted seeds anywhere",
-     "Yitzy drew the plan, and Ezra planted wherever"
+     "Both boys planned the whole garden on graph paper",
+     "Ezra drew a plan, and Yitzy planted anywhere",
+     "Yitzy drew a plan, and Ezra planted anywhere"
     ],
-    "answer": "Ezra planned every plant; Yitzy planted seeds anywhere",
+    "answer": "Ezra drew a plan, and Yitzy planted anywhere",
     "proof": [
      "Before he planted anything, he drew the whole garden on graph paper.",
      "His little brother Yitzy liked to plant seeds wherever his hand landed."
@@ -746,14 +746,15 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 6,
+  "date": "2026-12-18",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 4, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths, Ari's help said as a conclusion.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
    "tomorrow Q1 proof now shows cause and change; last case and tomorrow get a \"before\" question; silly wrong choices replaced; answer positions varied",
-   "15 Dec 2026 (lead): scene 5 picture shows only after he answers; last case has a \"before\" question; \"How did Zeidy change Moshe\" proof is now two taps (Slowly... Breathe + the fourth time)."
+   "15 Dec 2026 (lead): scene 5 picture shows only after he answers; last case has a \"before\" question; \"How did Zeidy change Moshe\" proof is now two taps (Slowly... Breathe + the fourth time).",
+   "v6 18 Dec 2026: odd-shape choices rewritten (MISTAKES 114): \"How were Ezra and Yitzy different at the start?\": Both boys planned the garden on graph paper / Ezra planned every plant; Yitzy planted seeds anywhere / Yitzy drew the plan, and Ezra planted wherever -> Both boys planned the whole garden on graph paper / Ezra drew a plan, and Yitzy planted anywhere / Yitzy drew a plan, and Ezra planted anywhere"
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -846,15 +847,15 @@
     "ok": "yes"
    },
    {
-    "q": "How were Ezra and Yitzy different at the start?",
-    "ok": "yes"
-   },
-   {
     "q": "How did Ezra change Yitzy?",
     "ok": "yes"
    },
    {
     "q": "How did Yitzy change Ezra?",
+    "ok": "yes"
+   },
+   {
+    "q": "How were Ezra and Yitzy different at the start?",
     "ok": "yes"
    }
   ],
@@ -862,6 +863,9 @@
   "shouldFix": [
    "Last case Q2 proof is stored as two nested lists; flatten the data format."
   ],
-  "notes": "Before/after for both characters is proven in the last case and tomorrow."
+  "notes": "Before/after for both characters is proven in the last case and tomorrow.",
+  "changedQs": [
+   "How were Ezra and Yitzy different at the start?"
+  ]
  }
 }

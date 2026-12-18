@@ -87,3 +87,9 @@ Waits on the user: sharing 7 rooms with the organization (prove-b, theme, chars,
 - Batch 1 fixing (T-0049, 33, 15, 25, 48 odd-shape + T-0040/42 must-fixes). Each fixed lesson lists gates.changedQs. DECISION (save credits): a fixed lesson gets a DELTA fresh review: a fresh reviewer reads only changedQs (plus their texts), checks them against REVIEW-TASK's bar and MISTAKES, adds/updates their proofCheck entries, and sets scoredVersion to the new version if there is no new blocker (scores kept unless a changed question lowers one). Then play-record.js, check-all --fix-labels.
 - Batch 2 (next): T-0024, T-0037, T-0039, T-0003, T-0006, T-0050; batch 3: T-0004, 05, 08, 09, 18, 45; batch 4: T-0011, 14, 19, 20, 26, 28, 34, 35, 41.
 - Batch 1 DONE (reviewed + played): T-0040, 42, 43, 49, 33, 15, 25, 48. Batch 2 started.
+- Batches 2+3: 9 reviewed + played; T-0037 v6, T-0004 v8, T-0005 v7 fixed (delta review pending). Batch 4 (T-0011, 14, 19, 20, 26, 28, 34, 35, 41) in fixing. NEXT: one delta review for those 12, play-record, check-all --fix-labels, then J3 ready line.
+
+### J3 finish (18 Dec 2026)
+- Review pages (private to the J3 account; the HoS opens them from it or asks for a share): part 1 https://claude.ai/artifact/QcqcWAQF8gK4uX9H3QYgfT (T-0001..T-0026), part 2 https://claude.ai/artifact/2yiQyJdFkHHVnLdtLgppQZ (T-0027..T-0052). Split because an artifact holds at most 512 files. Files per half: build-kit/published/ (room-A/B.json = room.json, index-A/B.json = lessons/index.json); pictures are only the ones each half's lessons use.
+- To republish: rebuild the halves from lessons/index.json (jobs sorted, first 26 = A), publish_files with base_version from get_artifact.
+- Next step for A8: move the lessons onto the 2.0 engine; key-word game half; the rebbe flags in the card.

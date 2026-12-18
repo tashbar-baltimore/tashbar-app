@@ -61,7 +61,7 @@ GRU({
     W('Which verb fits? Who\'s right?', S('<b>Yesterday Zeidy ___ a note.</b>'), ['Shmuli', 'Writed.'], ['Avi', 'Wrote.'], 1, 'Write changes: <b>wrote</b>.', { c: ['Dovid', 'Writes.'], pay: 'Avi is right!' }),
     P(FIT, S('<b>Last night Shmuli ___ the baby goat.</b>'), ['hugged', 'hug', 'hugs'], 0, 'Hug adds -ed, with a double g: <b>hugged</b>.'),
     P(FIT, S('<b>Yesterday the goat ___ the corn.</b>'), ['ate', 'eats', 'went'], 0, 'Eat changes: <b>ate</b>.'),
-    P(FIT, S('<b>Last night Eli ___ in the hay.</b>'), ['sat', 'sitted', 'sits'], 0, 'Sit changes: <b>sat</b>.')
+    P(FIT, S('<b>Last night Eli ___ Abba a cup of milk.</b>'), ['gave', 'gived', 'gives'], 0, 'Give changes: <b>gave</b>.')
   ],
   L3: [
     B('Eli went to the barn.', BU('go'), 'Go changes: <b>went</b>.', ['goed'], { show: S('Yesterday: Eli (go) to the barn.') }),

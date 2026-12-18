@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0009",
   "version": 6,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "2",
   "unit": "Grade 2 · Unit 1 Story Detectives",
@@ -21,9 +21,9 @@
    "seenHow": "source only; no live playthrough"
   },
   "whyV2": "Outside audit upgrade: Grade 2 decodable text (at most 20 words a page, 8 a sentence), twins, because scene, review page.",
-  "playedVersion": 5,
+  "playedVersion": 6,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can retell a whole story in order, the beginning, the middle and the end, skip the small details, and say the lesson it teaches.",
@@ -803,9 +803,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 6,
+  "date": "2026-12-18",
   "notes": "Good retell flow with real text and a solid last case. The tip says the end fixes the trouble, but this book's first trouble (the ball) is fixed in the middle.",
   "wrongAnswers": [],
   "proofCheck": [
@@ -823,11 +823,13 @@
    },
    {
     "q": "Can Shmuli and Dov fetch the ball themselves?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Can Gavi get his cat down by himself?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Which part of this page is a small part you can skip?",

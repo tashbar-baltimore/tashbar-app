@@ -149,3 +149,5 @@ GRAM-G3-E came back from REV5 (3 wrong answers). FIX4 fixed every point in g3-21
 - g3-48 oops fix asks FIRST ('Put the leaning part first. Build it.') and 'Pickle hid when Hop peeked in.' is in notRight (LAST). g3-49 L2 'Last night Eli ___ in the hay.' now ['sat', 'sitted', 'sits'] ('took in the hay' was right too); warm 'hop' now ['hopped', 'hopd', 'hopt'] (no real word hoped, MISTAKES 69). g3-50 L3 build is 'The boys had a picnic.' with 'Yesterday: the boys ___ a picnic.' shown (no second order). g3-47 'Dov looked sad' (was sheepish).
 - Checks: tworight g3-46..50: 0 to look at; G2ONLY g3-47..50: Done at 1366 and 390 with misses, 0 FAIL.
 - Re-review GRAM-G3-J-FIX asked (CASE-LL-A-FIX passed, so the review gate allowed it).
+
+- 2026-12-18 15:10 UTC (3G): GRAM-G3-J-FIX small note done: g3-49 L2 last pick is now give (gave / gived / gives), so sit (sat / sitted / sits) is used once. gr-check clean, G2 ok at 1366 and 390. Next: nothing open in 3L2.

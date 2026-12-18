@@ -4,8 +4,8 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6 step of the 'How texts are built' ladder. He reads a whole library article from The Beacon (The Ground Is Moving) and explains why the author put each sentence and paragraph where it is: the opening question, a comparison to help you picture, a sentence that plans a section, links back to the opening, and an ending that closes the circle. He picks, then proves it with the sentences.",
  "meta": {
   "jobId": "T-0034",
-  "version": 2,
-  "status": "DRAFT, not reviewed",
+  "version": 3,
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "6",
   "unit": "6.x Read to Learn: how texts are built",
@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app local checkout, 2026-12-14",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 2,
+  "playedVersion": 3,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can explain why an author put a sentence or paragraph where it is, and how it fits the whole text, and prove it with the text.",
@@ -236,11 +236,11 @@
      "text": "There are two kinds of Shabbos candles in our house. Ima's are tall white ones. Mine are short and thick.",
      "q": "What job does the first sentence do?",
      "choices": [
-      "It plans the text: tells you two kinds are coming.",
-      "It describes Ima's candles.",
+      "It tells you two kinds are coming.",
+      "It describes Ima's tall white candles.",
       "It says whose candles are taller."
      ],
-     "answer": "It plans the text: tells you two kinds are coming.",
+     "answer": "It tells you two kinds are coming.",
      "proof": [
       "There are two kinds of Shabbos candles in our house."
      ],
@@ -724,9 +724,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 2,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-18",
   "fixedAfterScoring": [
    "1. Because 'why' no longer cites Japan: California and Eretz Yisroel are two examples of one kind of edge.",
    "2. Right choices reworded as conclusions: last-sentence ask ('It takes you back to the start of the article.') and the because tile ('It opens by asking, and every part after that explains').",
@@ -737,7 +737,8 @@
    "7. Plans-section hint teaches the move (count the paragraphs that start the same way, then look back for the warning) without naming the sentence.",
    "8. Review picture now a snow shovel in a cleared path (no father); picAfter kept.",
    "9. index-T-0034 open: 'Grade 6-8 typed sentence: waits on a player change.'",
-   "v2 15 Dec 2026: fresh-review must-fixes applied (check Q1, Eretz Yisroel link, ending claim softened, picture, middle question)."
+   "v2 15 Dec 2026: fresh-review must-fixes applied (check Q1, Eretz Yisroel link, ending claim softened, picture, middle question).",
+   "v3 18 Dec 2026: odd-shape choices rewritten (MISTAKES 114): \"What job does the first sentence do?\": It plans the text: tells you two kinds are coming. / It describes Ima's candles. / It says whose candles are taller. -> It tells you two kinds are coming. / It describes Ima's tall white candles. / It says whose candles are taller."
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -759,10 +760,6 @@
    },
    {
     "q": "What job does the second sentence of this section do?",
-    "ok": "yes"
-   },
-   {
-    "q": "What job does the first sentence do?",
     "ok": "yes"
    },
    {
@@ -844,6 +841,10 @@
    {
     "q": "What job does the last paragraph do?",
     "ok": "yes"
+   },
+   {
+    "q": "What job does the first sentence do?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],
@@ -854,6 +855,9 @@
   "notes": [
    "Strong 'why is this sentence here' teaching; the Yoni thread ties opening to ending and the last case shows it alone.",
    "Wrong choices are tempting true-but-weaker readings."
+  ],
+  "changedQs": [
+   "What job does the first sentence do?"
   ]
  }
 }

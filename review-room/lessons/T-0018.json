@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0018",
   "version": 7,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "4",
   "unit": "4.3 Story builders (characters, plot, theme)",
@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app origin/main @ fe0ac77",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 6,
+  "playedVersion": 7,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can describe a character in depth: what he does, says and thinks, what kind of person that shows, and I can prove it with the story's words.",
@@ -717,9 +717,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 6,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 7,
+  "date": "2026-12-18",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, balanced answer lengths, wrong choices about things on the page; notebook, empty-box and cup-tower pictures shown after he answers.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
@@ -819,7 +819,8 @@
    },
    {
     "q": "Elchanan's face turns red. What does that show?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "What is Avrumi like, most of the time?",
@@ -827,7 +828,8 @@
    },
    {
     "q": "His stomach fluttered. Is that a trait or a feeling?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    }
   ],
   "mustFix": [],

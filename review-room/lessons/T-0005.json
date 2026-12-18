@@ -4,8 +4,8 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, the 'Prove it with the text' ladder (RL.x.1). He reads a whole library story as a case file. Each question is pick-and-prove: he decides what the text says outright, what he can infer, or whether one quote is enough, then taps the story words that prove it. The last case is a new text, alone, with no hints; its picture shows only after he answers.",
  "meta": {
   "jobId": "T-0005",
-  "version": 6,
-  "status": "DRAFT, not reviewed",
+  "version": 7,
+  "status": "PREVIEW READY",
   "from1": {
    "lessonId": "READ.COMP.L08.14",
    "title": "Enough Evidence?",
@@ -20,9 +20,9 @@
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
   "lastChanged": "2026-12-18",
-  "playedVersion": 5,
+  "playedVersion": 7,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can prove what a story says outright and what I infer from it, and I can tell when one quote is not enough and find a second.",
@@ -466,10 +466,15 @@
      ],
      "answer": "Two facts together: he was scared, and he still did it",
      "proof": [
-      "his legs shook on the diving board",
-      "He held his nose and jumped anyway."
+      [
+       "his legs shook on the diving board"
+      ],
+      [
+       "He held his nose and jumped anyway."
+      ]
      ],
-     "hint": "Is fear alone proof of courage? Find what he did next, too."
+     "hint": "Is fear alone proof of courage? Find what he did next, too.",
+     "proofAll": true
     }
    },
    "pic": "t2c-hallway-door-cap-hook",
@@ -800,14 +805,15 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 7,
+  "date": "2026-12-18",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 6, 12 twins with two twins scenes, a build-the-because scene, shorter hook, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix applied.",
    "scene 7 and its twin now tap the second clue; tomorrow has a third \"is one quote enough\" question; last case Q3 and silly choices (scenes 8, 9, 10, 12) replaced with real misreadings",
-   "18 Dec 2026: odd-shape fix (MISTAKES 111): the lone 'Two facts:' right choice now sits beside a wrong two-fact pair."
+   "18 Dec 2026: odd-shape fix (MISTAKES 111): the lone 'Two facts:' right choice now sits beside a wrong two-fact pair.",
+   "v7: delta-review must-fix: Nachum twin proof needs both facts (proofAll)"
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -881,11 +887,8 @@
    },
    {
     "q": "Shmuel decides Dovi really is a pioneer. What proves Dovi was brave?",
-    "ok": "yes"
-   },
-   {
-    "q": "What proves Nachum was brave?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Which of these does the story state directly?",
@@ -934,6 +937,10 @@
    {
     "q": "Is “sat down hard on the bottom step” enough on its own to prove the pitcher matters to Zeidy?",
     "ok": "yes"
+   },
+   {
+    "q": "What proves Nachum was brave?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],
@@ -942,7 +949,6 @@
   ],
   "notes": "Solid Grade 7 step: said vs inferred vs enough. Last case and tomorrow cover all three moves.",
   "changedQs": [
-   "Shmuel decides Dovi really is a pioneer. What proves Dovi was brave?",
    "What proves Nachum was brave?"
   ]
  }

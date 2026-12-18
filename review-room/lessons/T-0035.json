@@ -4,8 +4,8 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7 step of the 'How texts are built' ladder. He reads a whole library article, The Polio Pioneers (the 1954 vaccine trial), section by section, and explains how each major section adds to the whole and to its ideas: the opening scene and big question, the problems, the plan, the answer, and an ending that returns to the children. He picks, then proves it with the sentences.",
  "meta": {
   "jobId": "T-0035",
-  "version": 3,
-  "status": "DRAFT, not reviewed",
+  "version": 4,
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
   "unit": "7.x Read to Learn: how texts are built",
@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app local checkout, 2026-12-14",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 3,
+  "playedVersion": 4,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can explain how each major section of a text adds to the whole and to its ideas, and prove it with the text.",
@@ -312,11 +312,11 @@
    "ask": {
     "q": "How does the start of section 3 answer section 2?",
     "choices": [
-     "It tells how the bottles were marked.",
+     "It tells how the bottles were marked with code numbers.",
      "It shows half the children got no help, so the trial was unfair.",
-     "It fixes the place problem: both groups lived side by side."
+     "It puts both halves in the same areas, so place can't fool it."
     ],
-    "answer": "It fixes the place problem: both groups lived side by side.",
+    "answer": "It puts both halves in the same areas, so place can't fool it.",
     "proof": [
      "In many areas, half of the children received the real vaccine, and half received a shot that looked exactly the same but contained nothing that could protect them."
     ],
@@ -789,9 +789,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 4,
+  "date": "2026-12-18",
   "fixedAfterScoring": [
    "Section 3 start: right choice now says the groups lived side by side (the text says 'in many areas', not every town).",
    "Section 3 next paragraph and the ending: absurd wrong choices replaced; one is now true but weaker (the name of the test; how young the Pioneers were).",
@@ -801,7 +801,8 @@
    "Because: answer is now 'built to answer one big question, step by step', which the question sentence proves; 'Here was the problem.' replaced by a detail tile.",
    "Hints that pointed at the proof ('starts with But', 'the word Because', 'first word of paragraph 3') rewritten to teach the move.",
    "Tomorrow Q2: right choice reworded as a conclusion (the facts come from careful study).",
-   "v3 15 Dec 2026: fresh-review must-fixes applied (check, case and tomorrow wrong choices, tomorrow ending question, picture, numbers)."
+   "v3 15 Dec 2026: fresh-review must-fixes applied (check, case and tomorrow wrong choices, tomorrow ending question, picture, numbers).",
+   "v4 18 Dec 2026: odd-shape choices rewritten (MISTAKES 114): \"How does the start of section 3 answer section 2?\": It tells how the bottles were marked. / It shows half the children got no help, so the trial was unfair. / It fixes the place problem: both groups lived side by side. -> It tells how the bottles were marked with code numbers. / It shows half the children got no help, so the trial was unfair. / It puts both halves in the same areas, so place can't fool it."
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -835,10 +836,6 @@
    },
    {
     "q": "Why does the text bring in Reb Shmuel?",
-    "ok": "yes"
-   },
-   {
-    "q": "How does the start of section 3 answer section 2?",
     "ok": "yes"
    },
    {
@@ -916,6 +913,10 @@
    {
     "q": "What job does the last paragraph do?",
     "ok": "yes"
+   },
+   {
+    "q": "How does the start of section 3 answer section 2?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],
@@ -926,6 +927,9 @@
   "notes": [
    "The polio article is built section by section with a link question each time; the train tip carries the idea.",
    "The case and last article test section jobs alone."
+  ],
+  "changedQs": [
+   "How does the start of section 3 answer section 2?"
   ]
  }
 }

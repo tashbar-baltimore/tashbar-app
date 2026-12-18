@@ -360,7 +360,7 @@
   "title": "The Case of the Tower Clock: prove it from the book",
   "from1": "READ.COMP.L04.02 “Prove It: Clock Tower”",
   "version": 6,
-  "lessonStatus": "DRAFT, not reviewed",
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "",
   "summary": "Grade 3 step of the “Prove it with the text” ladder (after T-0001). He reads chapters 1 to 3 of the library chapter book The Shabbos Street Club and the Clock Tower Mystery as a detective. For most questions he picks the answer, said in other words than the book, then taps the sentence that proves it. He also sorts what the boys know from what they only think. Then he solves a new case with help and a last case alone, on texts he has never seen.",
@@ -548,8 +548,8 @@
   "kind": "Story Case",
   "title": "Shabbos at the Lighthouse: prove it with the story's words",
   "from1": "READ.COMP.L06.06 “Quote to Prove It”",
-  "version": 7,
-  "lessonStatus": "DRAFT, not reviewed",
+  "version": 9,
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
   "summary": "Grade 5 step of “Prove it with the text” (RL.5.1). He reads the opening of a Grade 5 library chapter book, Shabbos at the Lighthouse, as a case: will the boys be home for Shabbos? For each question he picks the answer, said in other words than the story, then taps the story's exact words that prove it. Some answers the story says outright; most it only shows (an eye-roll, tight hands on the wheel, a falling barometer). Then a new case from The Map in Zeidy's Attic with hints, and a last case alone on a text he has never seen.",
@@ -569,7 +569,9 @@
    "v2: hook line shortened to 30 words; wrong choices lengthened so the right choice is not the longest most of the time; Binyamin answer said as a conclusion.",
    "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
    "v4: spot-check: tower wrong choice now a tempting guess from the text (tall tower, Zeidy leaning in) instead of an unmentioned wish to knock it down",
-   "v6: review must-fix: tomorrow Shloimy question: new wrong choices the proof rules out; proof is \"slid half across the table without a word\"."
+   "v6: review must-fix: tomorrow Shloimy question: new wrong choices the proof rules out; proof is \"slid half across the table without a word\".",
+   "v8: delta-review must-fix: last-opened / last-used choices: no shared \"Just\" prefix",
+   "v9: delta-review must-fix: jar twin proof needs dust + web together (proofAll)"
   ],
   "kept": [
    "Same skill and standard (RL.5.1): the exact words prove the answer, and the words must answer the question.",
@@ -723,8 +725,8 @@
   "kind": "Story Case",
   "title": "Enough evidence? Prove it from the text",
   "from1": "READ.COMP.L08.14 “Enough Evidence?”",
-  "version": "6",
-  "lessonStatus": "DRAFT, not reviewed",
+  "version": "7",
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
   "summary": "Grade 7 step of the “Prove it with the text” ladder. He reads a whole library story, The Button on Dovi's Jacket (spring 1954, the polio vaccine test), as a case file. For each question he decides what the story says outright, what he can only infer, or whether one quote is enough, then taps the words that prove it. Then he works a new case with help (a wallet on a bus) and a last case alone (a new boy's first day).",
@@ -745,7 +747,8 @@
    "v2: a build-the-because scene before Case file closed: was Dovi brave? proof: he cried and still rolled up his sleeve.",
    "v2: hook line cut to 40 words; wrong choices lengthened or right ones shortened so the right choice is longest in 6 of 18.",
    "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
-   "v4: spot-check: old-man wrong choice built from the scene (white face guessed as sick), and the text now says Abba never opened the trunk so \"Abba knew it was in the attic\" is clearly false"
+   "v4: spot-check: old-man wrong choice built from the scene (white face guessed as sick), and the text now says Abba never opened the trunk so \"Abba knew it was in the attic\" is clearly false",
+   "v7: delta-review must-fix: Nachum twin proof needs both facts (proofAll)"
   ],
   "kept": [
    "The 1.0 lesson's main question: is the evidence relevant, and is there enough of it?",
@@ -903,7 +906,7 @@
   "title": "Prove it: Lost on the Ridge Trail",
   "from1": "READ.COMP.L05.06 “Prove It!”",
   "version": 6,
-  "lessonStatus": "DRAFT, not reviewed",
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "",
   "ladder": "Prove it with the text · Grade 4",
@@ -1270,7 +1273,7 @@
   "title": "The Fact-Checker: evidence that does not belong",
   "from1": "READ.COMP.L09.15 “Evidence That Does Not Belong”",
   "version": 5,
-  "lessonStatus": "DRAFT, not reviewed",
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
   "summary": "Grade 8 step of the “Prove it with the text” ladder. He is The Beacon's fact-checker for Yoni Kaplan's real feature, “The Gemach on Linden Street”. For each claim he picks what the text shows, in other words, then taps the exact sentence that proves it. Several times he must reject a fact that is true but proves nothing. Then he checks part of Eli's credit card column, and a new letter on his own.",
@@ -1442,7 +1445,7 @@
   "title": "Retell It: the whole story and its lesson",
   "from1": "READ.LIT.L03.01 “Retell It”",
   "version": 6,
-  "lessonStatus": "DRAFT, not reviewed",
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-15",
   "summary": "Grade 2 step of the “Lesson of the story” ladder. He rereads the whole book Shaul Can Draw (13 short pages, its own pictures) and fills a retell card: First, Then, At the end, Lesson. Each question is pick and prove: choose the answer in other words, then tap the words that prove it. Then he retells a new short story with help, and one he has never seen, alone.",
@@ -1757,8 +1760,8 @@
   "kind": "Story Case",
   "title": "What Did Binyamin Learn? Theme from the lesson a character learns",
   "from1": "READ.LIT.L05.06 “What Did He Learn?”",
-  "version": 5,
-  "lessonStatus": "DRAFT, not reviewed",
+  "version": 6,
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-13",
   "summary": "Grade 4 step of the theme ladder. He reads the whole of “Binyamin's Hardest Game” and fills a case card: how Binyamin starts, how he changes, and the lesson. Each ask: pick the answer, then tap the sentence that proves it. Then a case story (The Sukkah Lantern), an unseen check, and tomorrow's unseen check.",
@@ -1773,7 +1776,8 @@
    "v2: every practice question (9) has a twin, a new short text he does alone after two misses; two twins scenes (after the story, and after the Sukkah Lantern case).",
    "v2: a build-the-because scene before Lesson found: what Binyamin learns from losing, with Zeidy's line as proof.",
    "v2: right answers shortened and wrong choices lengthened (each still ruled out by the story), so the right choice is the longest in only 3 of 14 questions.",
-   "v5: review must-fix: review moral question has near-miss wrong choices (kindness on the bus, thanking again and again)."
+   "v5: review must-fix: review moral question has near-miss wrong choices (kindness on the bus, thanking again and again).",
+   "v6: odd-shape choices rewritten (MISTAKES 114): \"What lesson does this story teach everyone?\" right choice now written like the others (\"Even when you feel sure, you must get ready.\")."
   ],
   "kept": [
    "The same skill and place on the path (after motive, before Signal Words).",
@@ -2188,8 +2192,8 @@
   "kind": "Story Case",
   "title": "Theme Tracker: follow the theme through The Clock on Lombard Street",
   "from1": "READ.LIT.L08.01 “Theme Tracker”",
-  "version": "5",
-  "lessonStatus": "DRAFT, not reviewed",
+  "version": "6",
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-13",
   "summary": "Story Case on how a theme develops over a story (RL.7.2). He reads key pages of The Clock on Lombard Street: Shuey learns why Zeidy stopped the big clock and is making its wheel by hand, is tempted by a ten-minute shortcut, slips, and sees what it cost. He tracks the theme from its seed to its end in three slots, Start, Test and Theme, proving each with the book's words, then tracks a theme in a new case and proves it alone on an unseen story.",
@@ -2209,7 +2213,8 @@
    "v2: wrong choices rewritten to be about things on the same page, so the right choice is the longest in none of 15 questions; right answers said as conclusions, not the proof’s words.",
    "v2: the picture of hands filing in a vise shows only after he answers (it shows Shuey’s choice).",
    "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
-   "v4: theme wrong choices rewritten as full theme sentences built from the story, not topic labels"
+   "v4: theme wrong choices rewritten as full theme sentences built from the story, not topic labels",
+   "v6: odd-shape choices rewritten (MISTAKES 114): \"Snapshot 3. Which theme fits the whole story? Then tap the best proof of it on this page.\" right choice now written like the others (\"Doing it right takes patience, not shortcuts.\")."
   ],
   "kept": [
    "Same skill and place on the path (Grade 7, theme across a story).",
@@ -2803,7 +2808,7 @@
   "title": "Trait Detective: describe a character from what he does, says and thinks",
   "from1": "READ.LIT.L05.04 “Trait Detective”",
   "version": 7,
-  "lessonStatus": "DRAFT, not reviewed",
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
   "summary": "Grade 4 step of the characters ladder. He reads the whole first chapter of The Missing Esrog (Inside the Silver Box) and builds a character file on Yehuda: what he does, his trait, and which clue is only a feeling. Each ask: pick, then tap the words that prove it. Then a case story (The Cup Tower), an unseen check (The Empty Seat) and tomorrow's unseen check (Avrumi's Map).",
@@ -2946,8 +2951,8 @@
   "kind": "Story Case",
   "title": "Changed by Each Other: compare two characters and how they change each other",
   "from1": "READ.LIT.L06.08 “Changed by Each Other”",
-  "version": 5,
-  "lessonStatus": "DRAFT, not reviewed",
+  "version": 6,
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
   "summary": "Grade 5 step of the characters ladder. He reads the whole play The New Partners and fills a partner file: how Tzvi Hirsch and Binyamin are different, what each brings when they work together, and how each changes the other. Each ask: pick, then tap the words that prove it, for both boys. Then a case story (Levi and Ari), an unseen check (The Watch and the Flashlight) and tomorrow's unseen check (The Garden Plan).",
@@ -2962,7 +2967,8 @@
    "v2: a build-the-because scene before Partner file done: what Tzvi Hirsch learned, with “That careful is not slow.” as proof.",
    "v2: wrong choices lengthened so the right choice is not the longest most of the time; Ari's help said as a conclusion.",
    "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
-   "v5: review must-fix: scene 5 picture shows only after he answers; last case has a \"before\" question; \"How did Zeidy change Moshe\" proof is now two taps (Slowly... Breathe + the fourth time)."
+   "v5: review must-fix: scene 5 picture shows only after he answers; last case has a \"before\" question; \"How did Zeidy change Moshe\" proof is now two taps (Slowly... Breathe + the fourth time).",
+   "v6: odd-shape choices rewritten (MISTAKES 114): \"How were Ezra and Yitzy different at the start?\" right choice now written like the others (\"Ezra drew a plan, and Yitzy planted anywhere\")."
   ],
   "kept": [
    "The same skill and place on the path (after Compare Characters, L06.01).",
@@ -3084,8 +3090,8 @@
   "kind": "Story Case",
   "title": "Plot File: The Letter in the Archive",
   "from1": "New for 2.0: fills a gap (1.0 has no lesson for this skill in this grade)",
-  "version": 6,
-  "lessonStatus": "DRAFT, not reviewed",
+  "version": 7,
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
   "summary": "Story Case on how a plot unfolds in episodes and how characters respond and change (RL.6.3). He reads a library short story, The Letter in the Archive: the Beacon boys find a coded letter from 1952, crack it, follow a penciled clue to the old stone steps, and find a key and a photograph of the school's first class. On each page he picks an answer and taps the words that prove it. He fills three slots, Episode, Response and Change, then follows a new story with help and proves it alone on an unseen one.",
@@ -3105,7 +3111,8 @@
    "v2: hook cut to 40 words or fewer; wrong choices lengthened so the right choice is not the longest most of the time.",
    "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
    "v4: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
-   "v6: review must-fix: Shmuel change proof is two taps: told his mother the paper was ruined + called every boy in his class."
+   "v6: review must-fix: Shmuel change proof is two taps: told his mother the paper was ruined + called every boy in his class.",
+   "v7: odd-shape choices rewritten (MISTAKES 114): \"Once the message is decoded, what does it do to the plot?\" right choice now written like the others (\"It solves the code but starts a new hunt for a key.\")."
   ],
   "kept": [
    "Grade 6 place on the reading path.",
@@ -3664,7 +3671,7 @@
   "title": "Whose View? Mine, the narrator's, or theirs",
   "from1": "New for 2.0 (1.0 has no Grade 3 point-of-view lesson)",
   "version": "5",
-  "lessonStatus": "DRAFT, not reviewed",
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
   "summary": "Grade 3 step of the “Point of view” ladder, new for 2.0. He reads the library story Why Chaim Was Late. Dovid thinks Chaim forgot, Avi says he never forgets, and he makes his OWN guess. Then the narrator's clues (muddy shoes, a nest) show what really happened. He fills a “Whose view?” card, proving each one with the story's words, then does a new story with help and one alone.",
@@ -3953,8 +3960,8 @@
   "kind": "Story Case",
   "title": "The Narrator's View: the captain tells the storm",
   "from1": "READ.LIT.L06.12 “The Narrator's View”",
-  "version": "4",
-  "lessonStatus": "DRAFT, not reviewed",
+  "version": "6",
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
   "summary": "Grade 5 step of the point-of-view ladder. In Chapter 9 of Shabbos at the Lighthouse, Captain Turner tells the storm night from his boat. He fills the view file with 1.0's three colors (his spot, his news, his heart) and proves each with the captain's words. The last page asks how the captain's 9:30 and the log's 9:15 can both be honest. A new case, an unseen check and tomorrow's check.",
@@ -3968,7 +3975,9 @@
    "v2: every practice question (8) has a twin, a new short text he does alone after two misses; two twins scenes (after the captain’s story, and after the Binyamin case).",
    "v2: a build-the-because scene with the exact quote before the solved screen: why the captain says 9:30 when the log says 9:15.",
    "v2: two hints rewritten to teach the move without quoting the proof; the hook cut to 30 words; the relief answer said as a conclusion.",
-   "v3: fresh-review must-fixes applied: watch-me now shows spot, news and heart found once with proof; silly and text-free wrong choices replaced (dark, check, tomorrow); right choices no longer repeat the proof; one ask per question; picture swapped for the storm page and the check"
+   "v3: fresh-review must-fixes applied: watch-me now shows spot, news and heart found once with proof; silly and text-free wrong choices replaced (dark, check, tomorrow); right choices no longer repeat the proof; one ask per question; picture swapped for the storm page and the check",
+   "v5: odd-shape choices rewritten (MISTAKES 114): \"How does the captain make the light coming back sound?\" right choice now written like the others (\"A huge relief, like he could see again\").",
+   "v6: delta-review must-fix: light choices all written \"Like ...\""
   ],
   "kept": [
    "The same skill and place on the path (Unit 5.6, after READ.FLU.L06.04).",
@@ -4237,8 +4246,8 @@
   "kind": "Story Case",
   "title": "Whose View? Two brothers and Zeidy's house",
   "from1": "READ.LIT.L08.02 “Whose View?”",
-  "version": "4",
-  "lessonStatus": "DRAFT, not reviewed",
+  "version": "6",
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
   "summary": "Story Case on how an author builds and contrasts characters' points of view (RL.7.6). He reads a whole story told in turns: Nachum feels Zeidy's house sale as a loss, Shuey as good news, and a last part inside Zeidy's head tells the reader a secret neither boy knows. On each page he picks a view and taps the thoughts, words or actions that prove it. Then a new two-view story with help (the late bus) and a last story alone (the cholent on Erev Shabbos).",
@@ -4255,7 +4264,9 @@
    "v2: a build-the-because scene before the solved screen: how Nachum sees the sale, with 'every object up there was a door into another year' as proof.",
    "v2: hook cut to 40 words or fewer; wrong choices rewritten to be about things on the page and lengthened so the right choice is not the longest most of the time.",
    "v2: Zeidy's secret, Nachum's change and Pinchas's look said as conclusions, not in the proof's own words.",
-   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)"
+   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
+   "v5: odd-shape choices rewritten (MISTAKES 114): \"How does Mendy feel about the cholent?\" right choice now written like the others (\"Happy, because he loves the smell.\").",
+   "v6: delta-review must-fix: cholent feeling choices all \"Feeling, because ...\""
   ],
   "kept": [
    "Same skill and place on the path (Grade 7, unit 'Whose View?').",
@@ -5138,8 +5149,8 @@
   "kind": "Story Case",
   "title": "Author's Build: The Ground Is Moving",
   "from1": "READ.COMP.L07.03 “Author's Build”",
-  "version": 2,
-  "lessonStatus": "DRAFT, not reviewed",
+  "version": 3,
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
   "reviewer": "",
@@ -5154,7 +5165,8 @@
    "Every practice ask has a twin (a new short text, same move) for the boy who missed it twice.",
    "Build-the-because before the solved screen: how the whole article is built, with the exact sentence.",
    "New case with help (Buildings That Bend, opening), last case alone with no hints (The Machine That Breathed, two paragraphs, picture after), tomorrow a new short article (why bagels have holes, after 1.0's bagel article).",
-   "v2: fresh-review must-fixes applied: check Q1 wrong choice no longer true of paragraph 1; Eretz Yisroel ask now links to Yoni's uncle (sentence added to the page, tap both); 'since Dovid HaMelech' softened to 'thousands of years'; neutral bridge picture; tomorrow asks about the middle paragraph; two silly wrong choices replaced"
+   "v2: fresh-review must-fixes applied: check Q1 wrong choice no longer true of paragraph 1; Eretz Yisroel ask now links to Yoni's uncle (sentence added to the page, tap both); 'since Dovid HaMelech' softened to 'thousands of years'; neutral bridge picture; tomorrow asks about the middle paragraph; two silly wrong choices replaced",
+   "v3: odd-shape choices rewritten (MISTAKES 114): \"What job does the first sentence do?\" right choice now written like the others (\"It tells you two kinds are coming.\")."
   ],
   "kept": [
    "Same skill and place on the path (RI.6.5).",
@@ -5285,8 +5297,8 @@
   "kind": "Story Case",
   "title": "How the Parts Fit: The Polio Pioneers",
   "from1": "READ.LIT.L08.10 “How the Parts Fit”",
-  "version": 3,
-  "lessonStatus": "DRAFT, not reviewed",
+  "version": 4,
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
   "reviewer": "",
@@ -5302,7 +5314,8 @@
    "Build-the-because before the solved screen: how the whole article is built, with the exact sentence.",
    "New case with help (Three Letters Down, Caesar's cipher), last case alone with no hints (Two Doctors, Two Answers, three paragraphs, picture after), tomorrow a short article on how bees give directions.",
    "v2: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
-   "v3: fresh-review must-fixes applied: check and case wrong choices are now true-but-weaker readings; tomorrow's wrong choices fixed and a last-paragraph question added; section 3 picture is a polio-era school line; silly choices replaced; volunteer numbers corrected (64,000 school staff, 220,000 volunteers)"
+   "v3: fresh-review must-fixes applied: check and case wrong choices are now true-but-weaker readings; tomorrow's wrong choices fixed and a last-paragraph question added; section 3 picture is a polio-era school line; silly choices replaced; volunteer numbers corrected (64,000 school staff, 220,000 volunteers)",
+   "v4: odd-shape choices rewritten (MISTAKES 114): \"How does the start of section 3 answer section 2?\" right choice now written like the others (\"It puts both halves in the same areas, so place can't fool it.\")."
   ],
   "kept": [
    "1.0's place on the path (Grade 7, READ.LIT.L08.10) and its picture of parts that turn each other (1.0: gears; here: train cars hooked together).",
@@ -5582,8 +5595,8 @@
   "kind": "Story Case",
   "title": "Two Rain Stories: a story and a poem, side by side",
   "from1": "New for 2.0 (1.0 has no Grade 2 lesson for this)",
-  "version": "5",
-  "lessonStatus": "DRAFT, not reviewed",
+  "version": "7",
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
   "summary": "Grade 2 step of the comparing ladder (RL.2.9). He reads a little library story and a library poem that both tell about rain on the sukkah, and fills a side-by-side card: what is the same, what only the story tells, what only the poem tells. Then the two endings side by side, a pair of mitten stories with help, a challah pair alone, and tomorrow's snow pair.",
@@ -5602,7 +5615,9 @@
    "v2: the chain and rainbow pictures now show after he answers; new poem asks: how Avi feels, and why Chaim holds up a cloth.",
    "v2: wrong choices are about things on their own page; right choices said as conclusions; the right choice is the longest in only 2 asks; hook cut to 20 words.",
    "v2: the mitten case, the challah check and tomorrow's snow pair cut to 20 words; Rivky and Ima became Abba and Zeidy.",
-   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)"
+   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
+   "v6: delta-review must-fix: same-in-both choices written one way (no look-alike pair); next-day proof needs both stories (proofAll)",
+   "v7: delta-review must-fix: same-in-both wrong choices no longer a look-alike pair"
   ],
   "kept": [
    "The library's own texts and pictures: Rain on the Sukkah (F.G1.08) and the poem Rain on the Sukkah (F.PO.01).",
@@ -5845,7 +5860,7 @@
   "title": "Two Accounts, One Flight: firsthand and secondhand",
   "from1": "READ.COMP.L05.23 “Two Accounts, One Event”",
   "version": 5,
-  "lessonStatus": "DRAFT, not reviewed",
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-15",
   "summary": "Grade 4 step of the comparing ladder (RI.4.6). He reads 1.0's two accounts of December 17, 1903, page by page: the diary told the way Orville Wright might have told it, and a history book. He fills a card: only firsthand, only secondhand, both, and focus, and meets the trap that different means wrong. Then 1.0's glider contest with help, a siyum pair alone, and tomorrow's fire drill pair.",
@@ -6100,8 +6115,8 @@
   "kind": "Story Case",
   "title": "Claim Spotter: Keep The Beacon on Paper",
   "from1": "READ.COMP.L07.04 “Claim Spotter”",
-  "version": 3,
-  "lessonStatus": "DRAFT, not reviewed",
+  "version": 5,
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "",
   "summary": "Grade 6 step of the “Comparing texts and arguments” ladder (after T-0040). He traces a real argument, Akiva Feldman's editorial “Keep The Beacon on Paper”: the claim, each reason, the evidence behind each reason, the point Akiva gives to the other side, how he answers it, and the one claim with nothing behind it. Then Eli's reply with help, and a new letter alone.",
@@ -6113,7 +6128,9 @@
    "Twins on a class-trip argument after a shown answer; a because screen where he proves the money answer is backed, with Akiva's exact words.",
    "The new case is Eli's real reply: his reason on speed, his thinner evidence on cost, and his own wish for a second price. The last case is a new letter about a yeshiva garden, alone; tomorrow's case is a student-council note about a water fountain.",
    "v2: checker fixes: twins for the 2 new-case questions (shul clock bell, class fish tank).",
-   "v3: fresh-review must-fixes applied: review choices name three different sources; Akiva's claim is proofAll (the question + 'I say no.'); twins: a real second reason (open late on Sundays), no 'Dovi is right about one thing.' in the key, 'Rabbi Weiss said' replaces the also-right page count, a checkable $8 line replaces the same-idea choice and only 'Everyone falls asleep there.' proves it; odd-one-out labels evened ('He ...', 'By ...'); half-proofs dropped (speed, Mr. Gross asked, I called); admits-then-shows twin is proofAll; 'Zaidy' is 'Zeidy'."
+   "v3: fresh-review must-fixes applied: review choices name three different sources; Akiva's claim is proofAll (the question + 'I say no.'); twins: a real second reason (open late on Sundays), no 'Dovi is right about one thing.' in the key, 'Rabbi Weiss said' replaces the also-right page count, a checkable $8 line replaces the same-idea choice and only 'Everyone falls asleep there.' proves it; odd-one-out labels evened ('He ...', 'By ...'); half-proofs dropped (speed, Mr. Gross asked, I called); admits-then-shows twin is proofAll; 'Zaidy' is 'Zeidy'.",
+   "v4: odd-shape choices rewritten (MISTAKES 114): \"Why does Eli say scores can go online fast?\" right choice now written like the others (\"A final score needs no second check.\").",
+   "v5: delta-review must-fix: proof key only the nothing-to-check sentence; wrong choice from the text"
   ],
   "kept": [
    "The same skill and path place (READ.COMP.L07.04 Claim Spotter).",
@@ -6636,7 +6653,7 @@
   "title": "Literal or Not: words that mean what they say, and words that paint a picture",
   "from1": "READ.VOC.L04.03 “Literal or Not”",
   "version": 6,
-  "lessonStatus": "DRAFT, not reviewed",
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-15",
   "summary": "Grade 3 step of the “Words and language” ladder. He reads chapters 1 and 2 of The Missing Map and sorts literal words from nonliteral ones: clocks that “say” tick, dust like a cloud, a new “case”, a heart that “jumps”. Each is pick and prove. Then 1.0's idioms in a new story with help, and a last story alone.",
@@ -7409,7 +7426,7 @@
   "title": "Irony, Word Play and Allusion: words that do two jobs",
   "from1": "READ.VOC.L09.04 “Irony and Puns”",
   "version": "5",
-  "lessonStatus": "DRAFT, not reviewed",
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-15",
   "summary": "Grade 8 step, the top of the “Words and language” ladder. He reads Akiva's whole graduation speech The Last Edition and the whole Beacon scene Proved and Guessed, and fills a two-jobs file: one issue at a time, the last edition, Good. Now do it better. New for Grade 8: verbal irony, puns and word play, callbacks and allusion, and what each adds. Then a new story with help, and a last story alone.",
