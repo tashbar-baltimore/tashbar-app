@@ -1,0 +1,21 @@
+{
+ "batch": "GRAM-G5-L4-A-FIX",
+ "reviewer": "3G (session_01T4M7XmBPAWixA958vhZtTx), built none of grammar Level 5 35-39",
+ "date": "2026-12-18",
+ "kind": "re-review",
+ "on": "reviews/grammar-g5-l4-a-rd2.json",
+ "how": "Read the fix commit f8ff3e278 line by line and worked each changed item by hand. gr-check: g5-35 30 picks (right longest 13%), g5-36 35 (20%), g5-38 29 (17%), g5-39 20 (15%), no never-right choice. G2ONLY g5-35, 36, 38, 39: Done at 1366 (3 stars) and 390 with misses (2 stars), 0 FAILS.",
+ "must_fix": [{ "item": "g5-39 L2 he'll spelling", "status": "done", "check": "he'll / hel'l / h'ell: one right, neither decoy is a word." }],
+ "notes_done": [
+  "g5-35 L2: 'Which one is written wrong?' now Him and Yehuda (wrong) / Yehuda and he / He made a fire: exactly one wrong, and the right ones follow the teach card.",
+  "g5-36 oops fix: now picks the line with the mistake fixed (comma before, period inside); the two decoys are the oops mistake and a missing comma: one right.",
+  "g5-38 together sort title: 'Which verb goes with each word?'."
+ ],
+ "lessons": {
+  "grammar/g5-35": { "verdict": "Pass", "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4 }, "wrong_answers": [] },
+  "grammar/g5-36": { "verdict": "Pass", "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4 }, "wrong_answers": [] },
+  "grammar/g5-38": { "verdict": "Pass", "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4 }, "wrong_answers": [] },
+  "grammar/g5-39": { "verdict": "Pass", "scores": { "skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4 }, "wrong_answers": [] }
+ },
+ "result": "PASS: must-fix and all three notes done, 0 wrong answers, no score below 4. g5-37 unchanged (passed in rd2)."
+}
