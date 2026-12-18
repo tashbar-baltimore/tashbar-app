@@ -1152,6 +1152,13 @@
       "game": "K Numbers, Unit 7: More or less"
      },
      {
+      "skill": "Two parts make 3, 4 and 5",
+      "lesson": "/g0-math/parts5.html",
+      "source": "2.0 K Numbers Unit 8 (Parts of 5, MATH.OPS.L01.03); K-1 ladder rung K-M8 (docs/v2-all/K1-MOVE.md)",
+      "code": "MATH.OPS.L01.03",
+      "game": "K Numbers, Unit 8: Shake and Spill"
+     },
+     {
       "skill": "Numbers 11 to 20: 10 and some more",
       "lesson": "/g0-math/teen.html",
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
