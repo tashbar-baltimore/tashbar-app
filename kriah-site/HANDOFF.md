@@ -132,10 +132,10 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Done: painted rooms in lessons (lights fitted, dim/glow, phone lists + `phoneSize`, the secret glide on a phone, fit(): picture then Hebrew with floors, re-fit after the word picture); Fortress, Bridge, Golden Gate looked at as a boy. Garden: nothing to set up (no listening lessons). Scheduled check-ins stopped 05:15 (session_01NmKrTkgs).
 - Next: each new room: phone spots, phoneSize, secret glide, play-room, play-lessons for its land at both sizes. For the Siddur Palace
   and Chumash Hall: make sure fit()'s last-resort zoom never takes the Hebrew under its floor (grow wider or sit lower instead).
-- Waits on: ROOMS-ART's pictures; a real Chromebook (frame time; WEEK's throttled test meanwhile).
+- Waits on: ROOMS-ART's pictures; a real Chromebook (frame time; WEEK's throttled test meanwhile). FEEDBACK 1218-2/-12 (011PPoh3): Start 1 s; each next button 0.3-0.4 s after a tap (keep it so: the HoS wants to go fast); a tap on the stretch goes on.
 
 ### ROOMS-WORLD (world.js, gate.js, kksound.js)
-- Done: courtyard, doors, walking in, ceremonies, start question, parent card. FEEDBACK 1218-1/-10 (011PPoh4): doors by transform, side walls; the opening tour (`tour.js`, HOS-1218-3: plays once, `K.S.tourSeen`; courtyard button `data-door=tour`; tests skip it in `KK.passGate`). HOS-1218-4: gold plate under the fountain (`--drop`); people fade behind any plate (world.js `clear`).
+- Done: courtyard, doors, walking in, ceremonies, start question, parent card. FEEDBACK 1218-1/-10 (011PPoh4): doors by transform, side walls; the opening tour (`tour.js`, HOS-1218-3: plays once, `K.S.tourSeen`; courtyard button `data-door=tour`; tests skip it in `KK.passGate`). HOS-1218-4: gold plate under the fountain (`--drop`); people fade behind any plate (world.js `clear`). 1218-2 (011PPoh3): his name sign on the road below the gate (.kkname top 86%/80%); hoverSay says only words.
 - Next: the golden door's leaves when KRIAH-ROOMS-2 comes (look at closed/half/open at 1366 and 390; play-doors); floating icons with ROOMS-STAGE. FOR ROOMS-WORLD (018i8rBu 05:20): play-local.js:30 fails, "kkdoor garden outside of the viewport" (also with the tour off).
 
 ### VOICE (say.js, VOICE-LINES.md, art/sounds/) (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18)
