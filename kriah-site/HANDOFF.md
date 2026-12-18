@@ -1015,6 +1015,10 @@ What it is for: one course, Alef to chumash, reaching the children: one branch t
   - REVIEW by SHIP (23:30 UTC) of 7032723 (HEART, his shelf as his banner in My palace): only his chosen words (shelfWords: real,
     earned, course.js WORDS), a plain button to the Treasury (no second gold, one door), Hebrew in a bdi rtl; play-heart passes at both
     sizes (banner fits, tap opens the Treasury). Right. Also made `docs/kriah/FEEDBACK.md` (the HoS's changes table; it did not exist).
+  - 01:40 UTC 12-18: #1512 live; the pre-live link https://kriyah-kingdom--prelive-z7g0icw6.web.app played from this session
+    (hosts allowed in this environment): a new parent at 390 and 1366, who / name / microphone / gate / courtyard / into the Letter
+    Fortress room for lesson 1: 0 page errors, 0 failed files (looked at 390). #1513 all tests green (part 2's 1.0 checks failed once,
+    passed on the one re-run); it goes live by itself, then the next pre-live run saves to kriyah-test.
   - NEXT (SHIP): when #1512 and #1513 are in, open the newest kriyah-prelive run, sign up as a new parent on the pre-live link at 390 and
     1366 (goal 1) and walk PRELIVE-TEST.md A-D; anything wrong goes to its seat's notes. Then merge origin/main into
     claude/kriyah-system (it carries the live library/brachos fixes) and re-run the checks.
