@@ -176,4 +176,8 @@ You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS)
 - Lane 2:
 - Lane 3:
 - Lane 4:
-- Lane 5: branch `claude/optimistic-hawking-i9fv37` (claim `claude/royal-claim-lane5`). Done: the sound plan `docs/world-home/SOUND.md`. Next: make the sounds in code (`tools/royal-road/sounds.js`), then `royal/sound.js`. Waits on: Lane 1's split for the hooks.
+- Lane 5: branch `claude/optimistic-hawking-i9fv37` (claim `claude/royal-claim-lane5`).
+  - Done: the sound plan `docs/world-home/SOUND.md`; 20 new sounds made in code (`tools/royal-road/sounds.js`, `node tools/royal-road/sounds.js <tmpdir>` remakes them), in `art/sounds/royal-*` with catalog rows; `v2/app/royal/sound.js` (`self.RoyalSound`: silent until the first tap, speaker button beside Sign out remembered in `localStorage` `tl2.sound`, no sound with reduce motion unless turned on, no ambience for staff and parents); its test `v2/tests/royal-sound.js` (7 checks pass: `node v2/tests/royal-sound.js`).
+  - Not yet wired: nothing loads `royal/sound.js` yet, so the live preview is unchanged.
+  - Next: when Lane 1 writes SPLIT DONE, pull `claude/royal-road`, add the one-line hooks from SOUND.md's table (first the `<script type="module" src="royal/sound.js">` line and `RoyalSound.button(.me)` in `index.html`, then the coins in `signin.js` replacing `snd()`), then film a boy's sign-in and walk.
+  - Waits on: Lane 1's split (hooks in signin/road/gate), Lane 3's `today.js` and Lane 4's `k1.js` (their hooks).
