@@ -100,16 +100,35 @@
   function home() { var n = 0, st = 0; B.levels.forEach(function (l) { if (STARS[l.id]) { n++; st += STARS[l.id]; } });
     return '<b>' + n + '</b> of ' + B.levels.length + ' shops done · <b>' + st + '</b> ★'; }
 
+  /* MARKET-1 note 1 (movement): Zeidy's wagon is a real cart: a wooden box on two spoked wheels with a handle; the wheels turn
+     as it rolls on to the next shop, and turn backward when a miss rolls it back one shop. Drawn in code (no picture file). */
+  var WHEEL = function (x) { return '<g class="mk-wh"><circle cx="' + x + '" cy="34" r="9" fill="#5b3a1e" stroke="#2e1d0e" stroke-width="2"/>' +
+    [0, 45, 90, 135].map(function (d) { return '<line x1="' + x + '" y1="25" x2="' + x + '" y2="43" stroke="#c9a26a" stroke-width="2" transform="rotate(' + d + ' ' + x + ' 34)"/>'; }).join('') +
+    '<circle cx="' + x + '" cy="34" r="2.6" fill="#c9a26a"/></g>'; };
+  var CART = '<svg class="mk-cart" viewBox="0 0 72 46" aria-hidden="true"><path d="M2 12 L16 22" stroke="#4a2f17" stroke-width="3" stroke-linecap="round"/>' +
+    '<rect x="14" y="14" width="50" height="18" rx="3" fill="#b5793a" stroke="#5b3a1e" stroke-width="2"/><path d="M16 20 H62 M16 26 H62" stroke="#8d5a28" stroke-width="1.5"/>' +
+    WHEEL(24) + WHEEL(54) + '</svg>';
+  var lastDone = 0;
+  /* MARKET-1 note 2 (suspense): the Shabbos clock at the end of the street. Its hands move toward candle-lighting with every
+     errand done (2 o'clock to 6 o'clock); in the last 3 errands it glows and swings. It never takes money or time from him. */
+  var SCLOCK = '<span class="mk-sclock" id="sclock" role="img" aria-label="The clock: Shabbos is coming"><svg viewBox="-20 -20 40 40" aria-hidden="true">' +
+    '<circle r="18" fill="#fff8e6" stroke="#5b3a1e" stroke-width="3"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (i) { var a = i * Math.PI / 6;
+      return '<circle cx="' + (13 * Math.sin(a)).toFixed(1) + '" cy="' + (-13 * Math.cos(a)).toFixed(1) + '" r="' + (i % 3 ? 1 : 1.8) + '" fill="#5b3a1e"/>'; }).join('') +
+    '<line id="sc-h" x1="0" y1="0" x2="0" y2="-8" stroke="#2e1d0e" stroke-width="3" stroke-linecap="round"/>' +
+    '<line id="sc-m" x1="0" y1="0" x2="0" y2="-13" stroke="#2e1d0e" stroke-width="2" stroke-linecap="round"/><circle r="2" fill="#b86b00"/></svg></span>';
+  function sclock() { var f = R.done / RUN, hr = 2 + 4 * f, h = document.getElementById('sc-h'), m = document.getElementById('sc-m');
+    if (h) h.setAttribute('transform', 'rotate(' + (hr * 30) + ')'); if (m) m.setAttribute('transform', 'rotate(' + ((hr % 1) * 360 + 360 * Math.floor(4 * f)) + ')'); }
   /* ---------- the run ---------- */
   function start(lv) {
     var l = B.by[lv]; if (!l) return map(); if (ring) { ring.dispose(); ring = null; }
     S.mount({ grower: { label: 'Errands', slots: RUN }, key: 'market' });
+    lastDone = 0;
     R = { lv: lv, l: l, done: 0, firsts: 0, misses: 0, final: false, k: 0, quick: 0, trick: -1, tricks: 0 };
     var sh = SHOP[l.shop];
     $('#ui').innerHTML = '<div class="mk-play mk-s-' + l.shop + '" id="play">' +
       '<div class="mk-scene" id="scene"><img class="mk-paint" id="paint" src="' + sh.bg + '" alt="' + esc(sh.alt) + '"><div class="mk-dusk" id="dusk"></div>' + (l.shop === 'clock' ? '<svg class="mk-tower" id="tower" viewBox="-50 -50 100 100" aria-hidden="true"></svg>' : '') + '</div>' +
       '<div class="mk-top"><div id="hud"></div><div class="mk-road" id="road" aria-label="The street">' + Array.apply(null, Array(RUN)).map(function (x, i) { return '<i class="mk-lamp" data-i="' + i + '"></i>'; }).join('') +
-      '<span class="mk-wagon" id="wagon" style="background-image:url(' + PIC.eli + ')" role="img" aria-label="Eli in the wagon"></span></div></div>' +
+      '<span class="mk-wagon" id="wagon" role="img" aria-label="Eli rides in Zeidy\'s wagon">' + CART + '<i class="mk-face" style="background-image:url(' + PIC.eli + ')"></i></span>' + SCLOCK + '</div></div>' +
       '<div class="mk-guide"><i class="mk-shmuli" id="shmuli" style="background-image:url(' + PIC.shmuli + ')" role="img" aria-label="Shmuli"></i><span class="mk-bub" id="bub"></span></div>' +
       '<div class="mk-card" id="card"></div></div>';
     place(); road(); hud(); if (K) K.music.play('game-music-city');
@@ -124,7 +143,11 @@
   }
   function road() {
     [].forEach.call(document.querySelectorAll('.mk-lamp'), function (m, i) { m.classList.toggle('on', i < R.done); });
-    var w = $('#wagon'); if (w) w.style.setProperty('--p', R.done / RUN);
+    var w = $('#wagon'); if (w) { w.style.setProperty('--p', R.done / RUN);
+      if (R.done !== lastDone) { var dir = R.done > lastDone ? 'go' : 'back'; w.classList.remove('go', 'back'); void w.offsetWidth; w.classList.add(dir);
+        clearTimeout(w._t); w._t = setTimeout(function () { w.classList.remove('go', 'back'); }, dir === 'go' ? 850 : 400); }
+      lastDone = R.done; }
+    sclock();
     var d = $('#dusk'); if (d) d.style.opacity = Math.min(0.45, R.done / RUN * 0.45);   /* the day goes toward Shabbos */
   }
   function hud() { var h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } if (K) K.music.level(S.streak); }
