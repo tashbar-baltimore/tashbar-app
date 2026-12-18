@@ -85,7 +85,7 @@ const BOOKS = [
   ['שָׁם שָׁר רָן','shawm shawr rawn','there, he sings, sings with joy'],
   ['בָּשָׂר מָשָׁל דָּר','baw-sawr maw-shawl dawr','meat, a mashal, lives'],
   ['חָתָן שָׁפָן תָּם','chaw-sawn shaw-fawn tawm','a chosson, a rock badger, whole and simple']]},
- /* MORE-READING (2026-12-18): little books where the shelf was empty: lesson 12 (Kometz, Alef to Yud), Pasach (36) and Chirik (39).
+ /* MORE-READING (2026-12-18): little books where the shelf was empty: lesson 12 (Kometz, Alef to Yud), Kuf (29), Pasach (36) and Chirik (39).
     Only words from the checked lists; each sentence is a noun and a word that fits it (a man's word with a man's word). */
  {id:'moves', name:'A fish moves', cover:'זָז', lines:[
   ['דָּג זָז','dawg zawz','A fish moves.'],
@@ -94,6 +94,15 @@ const BOOKS = [
   ['אָב אָח','awv awch','a father, a brother'],
   ['דָּג גָּג','dawg gawg','a fish, a roof'],
   ['וָו יָד','vawv yawd','a hook, a hand']]},
+ {id:'cloud', name:'A white cloud', cover:'עָנָן', lines:[
+  ['עָנָן לָבָן','aw-nawn law-vawn','A white cloud.'],
+  ['חָלָב לָבָן','chaw-lawv law-vawn','White milk.'],
+  ['דָּג קָטָן','dawg kaw-tawn','A small fish.'],
+  ['אָדָם חָזָק','aw-dawm chaw-zawk','A strong person.'],
+  ['אָח קָטָן','awch kaw-tawn','A little brother.'],
+  ['אָב חָכָם','awv chaw-chawm','A wise father.'],
+  ['דָּבָר חָדָשׁ','daw-vawr chaw-dawsh','A new thing.'],
+  ['נָחָשׁ קָטָן','naw-chawsh kaw-tawn','A small snake.']]},
  {id:'short', name:'Short words', cover:'דָּג', lines:[
   ['גַּן דָּג יָד','gan dawg yawd','garden, fish, hand'],
   ['נֵר עֵץ כַּף','nayr aytz kaf','candle, tree, spoon'],
