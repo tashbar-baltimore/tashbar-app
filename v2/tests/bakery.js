@@ -20,7 +20,7 @@ module.exports = async function (browser) {
     if (!fs.existsSync(path.join(R, 'v2', 'app', l.lesson + '.html'))) bad.push(l.id + ': no lesson page ' + l.lesson);
     if (l.items.length < 8) bad.push(l.id + ': ' + l.items.length + ' orders (want 8)');
     l.items.forEach((d, i) => { const t = l.id + '#' + i, J = x => B.judge(l.id, i, x).ok;
-      if (!d[d.length - 1] || !/[a-z]/.test(String(d[0] === 'box' || d[0] === 'share' ? d[3] : d[2]))) bad.push(t + ': no ask or no why');
+      if (!d[d.length - 1] || !/[a-z]/.test(String(d[0] === 'cut' || d[0] === 'big' ? d[2] : d[3]))) bad.push(t + ': no ask or no why');
       if (d[0] === 'cut') { const k = d[1];
         [0, 17, 90, 133, 271].forEach(turn => { if (!J({ cuts: ring(k, turn) })) bad.push(t + ': fair cuts at ' + turn + ' judged wrong'); if (!J({ cuts: ring(k, turn).reverse() })) bad.push(t + ': fair cuts in another order judged wrong'); });
         if (J({ cuts: ring(k, 0), off: true })) bad.push(t + ': a cut off the middle judged right');
@@ -28,6 +28,8 @@ module.exports = async function (browser) {
         const uneven = ring(k, 0); uneven[1] += 360 / k * 0.3; if (J({ cuts: uneven })) bad.push(t + ': uneven pieces judged right'); }
       else if (d[0] === 'box') { for (let x = 0; x <= d[1]; x++) if (J(x) !== (x === d[2])) bad.push(t + ': box of ' + x + ' judged ' + J(x)); if (d[2] > d[1]) bad.push(t + ': asks for more pieces than the pie has'); }
       else if (d[0] === 'big') { if (d[1][0] === d[1][1]) bad.push(t + ': two pies cut the same'); d[1].forEach(x => { if (J(x) !== (x === Math.min.apply(null, d[1]))) bad.push(t + ': piece from the pie in ' + x + ' judged ' + J(x)); }); }
+      else if (d[0] === 'line') { const a = d[2] / d[1]; if (!J(a) || !J(a + 0.3 / d[1]) || !J(a - 0.3 / d[1])) bad.push(t + ': a cut at ' + d[2] + '/' + d[1] + ' judged wrong');
+        for (let m = 0; m <= d[1]; m++) if (m !== d[2] && J(m / d[1])) bad.push(t + ': the mark ' + m + '/' + d[1] + ' judged right'); if (d[2] > d[1] || d[2] < 1) bad.push(t + ': ' + d[2] + '/' + d[1] + ' is off the babka'); }
       else if (d[0] === 'share') { const N = d[1], P = d[2], fair = Array(P).fill(N / P);
         if (N % P) bad.push(t + ': ' + N + ' rolls cannot be shared fairly on ' + P);
         if (!J(fair)) bad.push(t + ': a fair share judged wrong');
@@ -66,6 +68,10 @@ module.exports = async function (browser) {
       if (d[0] === 'big') { const pies = await pg.$$eval('.bk-two .bk-pie', ss => ss.map(s => s.querySelectorAll('.bk-pc').length));
         const pick = miss ? pies.indexOf(Math.max.apply(null, pies)) : pies.indexOf(Math.min.apply(null, pies));
         return pg.click('#pie' + pick + ' .bk-pc'); }
+      if (d[0] === 'line') { const r = await pg.$eval('#babka', e => { const q = e.getBoundingClientRect(); return { x: q.left, y: q.top + q.height / 2, w: q.width }; });
+        const at = miss ? (d[2] < d[1] ? d[2] + 1 : d[2] - 1) / d[1] : d[2] / d[1];   /* he reads the marks: counts jumps from 0 */
+        await pg.mouse.move(r.x + r.w * 0.5, r.y); await pg.mouse.down(); await pg.mouse.move(r.x + r.w * at, r.y, { steps: 5 }); await pg.mouse.up();
+        return pg.click('#cutnow'); }
       if (d[0] === 'share') { const plates = await pg.$$('.bk-plate'), N = await pg.$$eval('#tray .bk-roll', x => x.length);
         for (let i = 0; i < N; i++) await plates[miss ? 0 : i % plates.length].click(); }
     }
@@ -125,6 +131,8 @@ module.exports = async function (browser) {
   await play(1366, 768, true, 1, B.levels[1]);
   await play(390, 844, false, 1, B.levels[1]);
   await play(390, 844, false, 0, B.levels[0]);
+  await play(1366, 768, true, 2, B.levels[2]);
+  await play(390, 844, false, 1, B.levels[2]);
   return out;
 };
 if (require.main === module) {

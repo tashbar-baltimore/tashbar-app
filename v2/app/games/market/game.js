@@ -7,7 +7,7 @@
    as a new one; about a second, quieter than a right answer. RULES 15: the world shows what was wrong first (the ribbons slide to line up
    and the right one glows; the right hands glow on the clock; the coins count up one by one).
    PICTURES (RULES 17): library paintings g1-market-square-bg, g1-clock-tower-town-bg, g1-shabbos-street-bg, the clock kabc-pic-clock-nohands,
-   the real coins g2m-coin-*, the cast cards core-f-cast-shmuli and core-f-cast-eli. Code draws only light, the clock's hands, the numbers he
+   the real coins g2m-coin-*, Shmuli and Eli cut out of their library cards (mkt-cast-shmuli-cut, mkt-cast-eli-cut). Code draws only light, the clock's hands, the numbers he
    reads, and the ribbons (a stand-in until mkt-ribbon comes: HANDOFF "Stand-ins").
    SOUND: /sounds/game-music-city.mp3, /sounds/game-music-boss.mp3, /sounds/game-sfx-step.mp3, /sounds/sfx-bell-2.mp3, /sounds/sfx-coin-1.mp3,
    /sounds/sfx-coin-3.mp3, /sounds/game-sfx-crystal.mp3, /sounds/sfx-streak-3.mp3, /sounds/game-jingle-summit.mp3.
@@ -16,7 +16,7 @@
 (function () {
   var B = window.MARKETBANK, S = window.STAGE, K = window.GKIT, $ = function (q) { return document.querySelector(q); };
   var PIC = { square: '/pics/g1-market-square-bg.webp', tower: '/pics/g1-clock-tower-town-bg.webp', street: '/pics/g1-shabbos-street-bg.webp',
-    clock: '/pics/kabc-pic-clock-nohands.webp', shmuli: '/pics/core-f-cast-shmuli.webp', eli: '/pics/core-f-cast-eli.webp',
+    clock: '/pics/kabc-pic-clock-nohands.webp', shmuli: '/pics/mkt-cast-shmuli-cut.webp', eli: '/pics/mkt-cast-eli-cut.webp',
     coin: { p: '/pics/g2m-coin-penny.webp', n: '/pics/g2m-coin-nickel.webp', d: '/pics/g2m-coin-dime.webp' } };
   var SHOP = { ribbon: { bg: PIC.street, alt: 'A stone street with a shop window and a shul' }, clock: { bg: PIC.tower, alt: 'A town square with a tall clock tower' },
     stall: { bg: PIC.square, alt: 'A market square with fruit stalls under striped awnings' } };
@@ -70,9 +70,9 @@
   function start(lv) {
     var l = B.by[lv]; if (!l) return map();
     S.mount({ grower: { label: 'Errands', slots: RUN }, key: 'market' });
-    R = { lv: lv, l: l, done: 0, firsts: 0, final: false, k: 0 };
+    R = { lv: lv, l: l, done: 0, firsts: 0, misses: 0, final: false, k: 0 };
     var sh = SHOP[l.shop];
-    $('#ui').innerHTML = '<div class="mk-play mk-' + l.shop + '" id="play">' +
+    $('#ui').innerHTML = '<div class="mk-play mk-s-' + l.shop + '" id="play">' +
       '<div class="mk-scene" id="scene"><img class="mk-paint" id="paint" src="' + sh.bg + '" alt="' + esc(sh.alt) + '"><div class="mk-dusk" id="dusk"></div>' + (l.shop === 'clock' ? '<svg class="mk-tower" id="tower" viewBox="-50 -50 100 100" aria-hidden="true"></svg>' : '') + '</div>' +
       '<div class="mk-top"><div id="hud"></div><div class="mk-road" id="road" aria-label="The street">' + Array.apply(null, Array(RUN)).map(function (x, i) { return '<i class="mk-lamp" data-i="' + i + '"></i>'; }).join('') +
       '<span class="mk-wagon" id="wagon" style="background-image:url(' + PIC.eli + ')" role="img" aria-label="Eli in the wagon"></span></div></div>' +
@@ -94,11 +94,11 @@
     var d = $('#dusk'); if (d) d.style.opacity = Math.min(0.45, R.done / RUN * 0.45);   /* the day goes toward Shabbos */
   }
   function hud() { var h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } if (K) K.music.level(S.streak); }
-  function say(line, mood) { var b = $('#bub'), f = $('#shmuli'); if (!b) return; b.textContent = line; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
+  function say(line, mood) { var b = $('#bub'), f = $('#shmuli'); if (!b) return; b.textContent = line; b.classList.remove('on'); if (line) { void b.offsetWidth; b.classList.add('on'); }
     if (f) { f.className = 'mk-shmuli ' + (mood || ''); } }
 
   function next() {
-    hush(); busy = false;
+    hush(); busy = false; var pl = $('#play'); if (pl) pl.classList.remove('mk-missing');
     if (R.done >= RUN) return end();
     if (!R.final && R.done >= RUN - FINAL) { R.final = true; $('#play').classList.add('mk-final'); if (K) K.music.play('game-music-boss');
       S.banner(innerWidth < 600 ? '<b>Three more!</b>' : '<b>Three more errands</b> before the clock strikes!'); }
@@ -131,7 +131,7 @@
   }
   /* the hand clock: the painted clock (no hands), its 12 numbers to tap, and the two hands (light lines, RULES 17) */
   function clock() {
-    var nums = ''; for (var i = 1; i <= 12; i++) { var a = i * Math.PI / 6; nums += '<button class="mk-num" data-n="' + i + '" style="left:' + (50 + 37 * Math.sin(a)).toFixed(1) + '%;top:' + (50 - 37 * Math.cos(a)).toFixed(1) + '%">' + i + '</button>'; }
+    var nums = ''; for (var i = 1; i <= 12; i++) { var a = i * Math.PI / 6; nums += '<button class="mk-num" data-n="' + i + '" style="left:' + (50 + 29 * Math.sin(a)).toFixed(1) + '%;top:' + (50 - 29 * Math.cos(a)).toFixed(1) + '%">' + i + '</button>'; }
     return '<div class="mk-clock"><img src="' + PIC.clock + '" alt="A round clock">' + nums +
       '<svg viewBox="-50 -50 100 100" class="mk-svg"><g class="mk-ghost" id="ghost"><line id="gh" x1="0" y1="0" x2="0" y2="-20"/><line id="gm" x1="0" y1="0" x2="0" y2="-31"/></g>' +
       '<line class="mk-hh" id="hh" x1="0" y1="4" x2="0" y2="-20"/><line class="mk-mh" id="mh" x1="0" y1="5" x2="0" y2="-31"/><circle r="3.2" class="mk-pin"/></svg></div>';
@@ -181,10 +181,10 @@
       var p = $('#play'); p.classList.remove('mk-roll'); void p.offsetWidth; p.classList.add('mk-roll');
       setTimeout(next, cur.missed ? 1400 : 1100);
     } else {
-      cur.missed = true; S.wrong(el); hud();
+      cur.missed = true; R.misses++; S.wrong(el); hud();
       R.done = Math.max(0, R.done - 1); road();   /* the wagon jolts back one shop; its lamp goes out */
       var w = $('#play'); w.classList.remove('mk-jolt'); void w.offsetWidth; w.classList.add('mk-jolt');
-      say('Oh no! The wagon rolled back.', 'sad');
+      say('', 'sad');   /* one line of words on a miss (RULES 15): the bar's */
       setTimeout(function () { show(v, a); }, 250);
     }
   }
@@ -199,6 +199,7 @@
     if (e.kind === 'pay') { line = 'You paid ' + v.have + '¢. The price is ' + e.n + '¢.'; }
     if (e.kind === 'count') { var run = 0; [].forEach.call(document.querySelectorAll('.mk-hc'), function (s, i) { run += B.CV[e.coins[i]]; var x = run; setTimeout(function () { s.querySelector('em').textContent = x; s.classList.add('on'); }, i * 160); });
       var c = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (c) c.classList.add('mk-glow'); line = 'Count on, biggest first.'; }
+    var pl = $('#play'); if (pl && innerWidth >= 760) pl.classList.add('mk-missing');   /* the card lifts above the bar, so he sees what glows */
     var go = function () { next(); };
     if (K) K.miss({ line: line, at: innerWidth < 760 ? 'top' : undefined, howTo: function (h) { why(h); }, onGo: go });
     else go();
@@ -212,13 +213,13 @@
 
   /* ---------- the end: the street at sunset, stars, back to the lesson ---------- */
   function end() {
-    var stars = R.firsts >= RUN ? 3 : R.firsts >= RUN - 2 ? 2 : 1;
+    var stars = R.misses === 0 ? 3 : R.misses <= 2 ? 2 : 1;   /* stars count misses, so a wrong answer never pays off */
     if ((STARS[R.lv] || 0) < stars) { STARS[R.lv] = stars; try { localStorage.setItem('mk-stars', JSON.stringify(STARS)); } catch (e) {} }
     if (K) { K.sound('sfx-bell-2', 0.6); K.music.play(null); }
     var card = function () {
       var l = R.l, nx = B.levels[l.n + 1];
       $('#ui').innerHTML = '<div class="mk-end" style="background-image:url(' + PIC.street + ')"><div class="mk-end-in"><h1>' + (stars === 3 ? 'Every errand done!' : 'The wagon is home!') + '</h1>' + S.finish(stars) +
-        '<p class="mk-sub">' + R.firsts + ' of ' + RUN + ' errands right the first time.</p>' +
+        '<p class="mk-sub">' + (R.misses ? R.misses + (R.misses === 1 ? ' miss' : ' misses') + ' on the way.' : 'No misses at all!') + '</p>' +
         (FROM ? '<button class="mk-gold" id="back">Back to the lesson</button>' :
           (nx ? '<button class="mk-gold" id="nx">Next shop: ' + esc(nx.name) + '</button>' : '') + '<button class="mk-plain" id="street">The street</button><button class="mk-plain" id="redo">Play this shop again</button>') + '</div></div>';
       if (FROM) $('#back').onclick = backToLesson;
