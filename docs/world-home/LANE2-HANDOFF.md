@@ -1,6 +1,6 @@
 # Royal Road Lane 2: the palace (names, life, gardens, no-3D) — HANDOFF
 
-Look page: (published with the merge into `claude/royal-road`; link here).
+Look page (private to its owner until shared): https://claude.ai/artifact/HW3SeHzRkaWRYa4bZkmu6R
 Claim: `claude/royal-claim-lane2`. Working branch: `claude/kind-mayer-bvpuva` (made from `claude/royal-road`).
 Lane 2's files: `royal/gate.js`, `gate.json`, `royal/garden.js`, `royal/life.js` (new), `royal/plain.js` and `plain.css` (new).
 
@@ -31,9 +31,9 @@ Not done, and why:
 HOS QUESTION: picture order 13 (lawn, door forecourt, doves) is written in `docs/world-home/PICTURE-ORDER-13.md`; may it be emailed to the image account from the 2.0 mailbox, or will you forward it?
 
 ## The exact next step
-1. Look at the boy at both sizes with `tools/royal-look.js` (normal and `--mode reduce`); fix what shows.
-2. Merge this branch into `claude/royal-road`; publish Lane 2's look page (before and after, both sizes) and write its link at the top of this file.
-3. When order 13 arrives: bring it into `art/` and swap the code stand-ins.
+Done: looked at the boy and the boy in class at both sizes (normal, "reduce motion", no 3D): no page errors, first screen about 0.9–1.1 MB. Merged into `claude/royal-road` (060bc385). Look page above.
+1. When order 13 arrives (issue #1489): bring it into `art/` with catalog rows, then swap the code stand-ins (`garden.js` lawn, `life.js` doves).
+2. After each lane merges into `claude/royal-road`: pull it and look at the palace once more (names 19+ px, the door light, no page errors).
 
 ## How to check
 - `node v2/build.js`, then `node tools/royal-look.js --who boy,class --size cb,phone` (add `--mode reduce` or `--mode flat`), or serve `v2/dist` and open `/?demo=1` (add `&doves=1`), code 1111 or 2222.
