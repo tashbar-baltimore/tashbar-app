@@ -210,6 +210,6 @@ The code-built people (person(), face()) are gone from `world.js`. The game sky 
 - DONE, graphics (SKY-GDIR-4's last stand-in): the library 3D shul is gone; `shulPanel` paints GAMES-SKY-6 cell 1 on every shul island; the market's second house is now the shul, and `finale()` lights every shul (cell 2, gold windows). No 3D models load now. Looked at F7 at 1366 (shul on island 2) and 390.
 - SKY-GDIR-5 PASSED (REV3): all 10 at 4, the game is DONE. EXACT NEXT STEP for 2G2: only BLEND asks (fixed round), or new Level 8 math lessons (add their levels when 2L2 builds them). Then GREAT-GAMES ingredients still at 3, lowest first, and BLEND's fixed round when BLEND asks.
 
-### 2026-12-18 14:15 UTC (seat 2G2 taken over by session_01T4M7XmBPAWixA958vhZtTx; quiet since 05:40)
+### 2026-12-18 14:09 UTC (seat 2G2 taken over by session_01T4M7XmBPAWixA958vhZtTx; quiet since 05:40)
 - Nothing half done (SKY-GDIR-5 passed, the game is DONE). Taking the seat's next step: levels for the new Level 8 lessons. 2L2's fn9, slope9, line9 (MATH-L8-A) and solve9, sys9, exp9 (MATH-L8-B) have passed review and say "(game to find)" in program.json.
 - Plan: chapter c10 with 6 levels, built like c9 (whole-number answers above 0, every card worked by value from its own text, worked lines in the lesson's own method); HALF.map lines; program.json games; mk.py; Sky test; look at 1366 and 390; then a review ask.
