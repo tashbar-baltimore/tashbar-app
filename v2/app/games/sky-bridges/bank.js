@@ -397,6 +397,45 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     { id: 'SY', ch: 'c10', op: 'ex', skill: 'MATH.ALG.L09.04', name: 'Two lines meet', items: EX7.SY },
     { id: 'XP', ch: 'c10', op: 'ex', skill: 'MATH.ALG.L09.02', name: 'Powers and 10\u207f', items: EX7.XP });
   sky.chapters.push({ id: 'c10', name: 'The Star Bridge' });
+  /* Chapter c11, Level 8 (2026-12-18, seat 2G2, session_01T4M7XmBPAWixA958vhZtTx): the three Level 8 lessons of MATH-L8-C (passed review):
+     nonlin9 (linear or not), root9 (square and cube roots), real9 (rational or irrational). Whole answers above 0; every slip is the lesson's own mistake. */
+  EX7.NL = function () { var o = [];
+    [2, 3, 4, 5, 6, 7].forEach(function (k) { var y = [k, 2 * k, 4 * k, 8 * k], r = 16 * k;
+      o.push([r, 0, 'y: ' + y.join(', ') + '. Next y = {in}', 'y is ' + y.join(', ') + '. What comes next?', 'The steps change: ' + k + ', ' + 2 * k + ', ' + 4 * k + '. It doubles: ' + 8 * k + ' \u00d7 2 = ' + r + '. Not linear.', 12 * k]); });
+    [0, 1, 2, 3, 4, 5].forEach(function (c) { var y = [1 + c, 4 + c, 9 + c, 16 + c], r = 25 + c;
+      o.push([r, 0, 'y: ' + y.join(', ') + '. Next y = {in}', 'y is ' + y.join(', ') + '. What comes next?', 'The steps grow: 3, 5, 7. The next step is 9: ' + y[3] + ' + 9 = ' + r + '. Not linear.', y[3] + 7]); });
+    [[3, 2], [4, 1], [5, 3], [6, 2], [7, 4], [8, 1]].forEach(function (x) { var v = x[0], b = x[1], r = v * v + b;
+      o.push([r, 0, 'y = x' + SUP(2) + ' + ' + b + '. When x = ' + v + ', y = {in}', 'y equals x squared plus ' + b + '. When x is ' + v + ', what is y?', 'x' + SUP(2) + ' is x \u00d7 x: ' + v + ' \u00d7 ' + v + ' = ' + v * v + '. Then + ' + b + ': y = ' + r + '.', 2 * v + b]); });
+    [[6, 0], [9, 1], [7, 0], [12, 1], [8, 0], [11, 1]].forEach(function (x) { var d = x[0], f = x[1], r = f ? 4 * d : d * d;
+      o.push([r, 0, 'A square floor, side ' + d + '. ' + (f ? 'Fence: 4 \u00d7 side' : 'Tiles: side \u00d7 side') + ' = {in}', 'A square floor has side ' + d + '. ' + (f ? 'How long is the fence, 4 times the side?' : 'How many tiles, side times side?'), (f ? '4 \u00d7 ' + d + ' = ' + r + '. Each side more adds 4: linear.' : d + ' \u00d7 ' + d + ' = ' + r + '. The steps grow: not linear.'), f ? d * d : 4 * d]); });
+    return o; };
+  EX7.RT = function () { var o = [];
+    [11, 12, 13, 14, 15, 20].forEach(function (k) { var n = k * k;
+      o.push([k, 0, '\u221a' + n + ' = {in}', 'What is the square root of ' + n + '?', 'What times itself makes ' + n + '? ' + k + ' \u00d7 ' + k + ' = ' + n + '. So \u221a' + n + ' = ' + k + '.', n / 2 === Math.round(n / 2) ? n / 2 : 2 * k]); });
+    [2, 3, 4, 5, 6, 7].forEach(function (k) { var c = k * k * k;
+      o.push([k, 0, '\u221b' + c + ' = {in}', 'What is the cube root of ' + c + '?', 'What three times makes ' + c + '? ' + k + ' \u00d7 ' + k + ' \u00d7 ' + k + ' = ' + c + '. So \u221b' + c + ' = ' + k + '.', k * k]); });
+    [8, 10, 12, 14, 16, 30].forEach(function (k) { var a = k * k;
+      o.push([k, 0, 'A square board, area ' + a + ' square inches. A side = {in}', 'A square board has area ' + a + ' square inches. How long is a side?', 'Side \u00d7 side = ' + a + '. \u221a' + a + ' = ' + k + ' inches.', a / 4]); });
+    [3, 4, 5, 6, 8, 10].forEach(function (k) { var c = k * k * k;
+      o.push([k, 0, c + ' small cubes make one big cube. Cubes on an edge = {in}', c + ' small cubes make one big cube. How many along one edge?', k + ' \u00d7 ' + k + ' \u00d7 ' + k + ' = ' + c + '. \u221b' + c + ' = ' + k + ' on an edge.', k * k]); });
+    return o; };
+  EX7.RL = function () { var o = [];
+    [['0.75', 4, 3, 75], ['0.4', 5, 2, 4], ['0.6', 5, 3, 6], ['0.8', 5, 4, 8], ['0.375', 8, 3, 375], ['2.5', 2, 5, 25]].forEach(function (x) { var r = x[2];
+      o.push([r, 0, x[0] + ' = {in}/' + x[1], x[0] + ' is what over ' + x[1] + '?', 'Times by ' + x[1] + ': ' + x[0] + ' \u00d7 ' + x[1] + ' = ' + r + '. So ' + x[0] + ' = ' + r + '/' + x[1] + '.', x[3]]); });
+    [['0.5', 2, 5], ['0.2', 5, 2], ['0.25', 4, 25], ['0.125', 8, 125], ['0.1', 10, 1], ['0.05', 20, 5]].forEach(function (x) { var r = x[1];
+      o.push([r, 0, x[0] + ' = 1/{in}', x[0] + ' is 1 over what?', '1 \u00f7 ' + r + ' = ' + x[0] + '. So ' + x[0] + ' = 1/' + r + '.', x[2]]); });
+    [[['\u221a2', '9', '\u03c0', '3/4'], 2, 'root 2, 9, pi, 3 over 4'], [['\u221a16', '\u221a6', '\u221a10', '2\u03c0'], 3, 'root 16, root 6, root 10, 2 pi'], [['\u03c0', '\u221a25', '0.333...', '\u221a7'], 2, 'pi, root 25, 0.333 and so on, root 7'],
+     [['\u221a3', '\u221a49', '\u221a36', '1/2'], 1, 'root 3, root 49, root 36, 1 over 2'], [['\u221a8', '12/4', '0.25', '\u221a81'], 1, 'root 8, 12 over 4, 0.25, root 81'], [['0.666...', '\u03c0', '\u221a11', '\u221a15'], 3, '0.666 and so on, pi, root 11, root 15']].forEach(function (x) { var r = x[1];
+      var irr = x[0].filter(function (t) { return /\u03c0/.test(t) || (/^\u221a/.test(t) && Math.sqrt(+t.slice(1)) % 1 !== 0); });
+      o.push([r, 0, x[0].join(', ') + '. Irrational count = {in}', x[2] + '. How many are irrational?', 'Irrational: ' + irr.join(', ') + (r === 1 ? '. It never ends and never repeats.' : '. They never end and never repeat.') + ' The others can be fractions. That is ' + r + '.', r + 1]); });
+    [[49, 50], [64, 63], [36, 35], [81, 80], [100, 99], [25, 24]].forEach(function (x, i) { var q = x[0], n = x[1], k = Math.sqrt(q), t = [['\u221a' + q, 'root ' + q], ['\u221a' + n, 'root ' + n], ['\u03c0', 'pi']];
+      t = [t.slice(0), [t[1], t[0], t[2]], [t[1], t[2], t[0]]][i % 3];
+      o.push([q, 0, 'Of ' + t.map(function (z) { return z[0]; }).join(', ') + ', the rational one = \u221a{in}', t.map(function (z) { return z[1]; }).join(', ') + '. Which one is rational? Root of what?', q + ' = ' + k + ' \u00d7 ' + k + ', so \u221a' + q + ' = ' + k + ': rational. ' + n + ' is not a perfect square, so \u221a' + n + ' is irrational.', n]); });
+    return o; };
+  L.push({ id: 'NL', ch: 'c11', op: 'ex', skill: 'g8-math/nonlin9', name: 'Linear or not', items: EX7.NL },
+    { id: 'RT', ch: 'c11', op: 'ex', skill: 'MATH.NUM.L09.02', name: 'Square and cube roots', items: EX7.RT },
+    { id: 'RL', ch: 'c11', op: 'ex', skill: 'MATH.NUM.L09.01', name: 'Rational or not', items: EX7.RL });
+  sky.chapters.push({ id: 'c11', name: 'The Root Bridge' });
   var ans3 = sky.answer, duel3 = sky.duel;
   sky.answer = function (lv, d) { return EX7[lv] ? (d && isFinite(d[0]) ? Number(d[0]) : null) : ans3(lv, d); };
   sky.duel = function (lv, d) { if (!EX7[lv]) return duel3(lv, d);
