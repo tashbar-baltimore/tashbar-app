@@ -125,7 +125,7 @@ function home(){
   <li><b>Tap what really happened,</b> even when he fixes it himself a moment later. That is how it finds what he still needs.</li>
   <li><b>Stop on a win.</b> If he is tired, tap "Stop for now"; it is saved.</li>
   <li><b>Once a week,</b> open his gap map and tap "Send to his rebbe."</li></ol>
-  <div class="row"><button data-go="court">The courtyard</button>${doorsShut()?`<button data-go="opendoors">Open every door today</button>`:''}<button data-go="boys">Back to my boys</button><button data-go="grownups">For grown-ups: ${hisName()}'s report</button><button class="plain" data-go="reset">Start over for ${hisName()}</button></div></section>`;
+  <div class="row"><button data-go="court">The courtyard</button><button data-go="tour">The kingdom tour</button>${doorsShut()?`<button data-go="opendoors">Open every door today</button>`:''}<button data-go="boys">Back to my boys</button><button data-go="grownups">For grown-ups: ${hisName()}'s report</button><button class="plain" data-go="reset">Start over for ${hisName()}</button></div></section>`;
 }
 let RUN = null;
 /* before the very first checkup: 30 seconds on how to sit with him */
@@ -318,6 +318,7 @@ function map(justDone){
 }
 app.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(!g) return; const v=g.dataset.go; Voice.cancel(); Stage.off();
  if(RUN&&RUN.stop) RUN.stop(); RUN=null;
+ if(v==='tour'){ tourNext = true; court(); return; }   // CLEAR-1: the tour is behind the grown-up door now (the courtyard's top bar keeps only his rank and sound)
  if(v==='opendoors'){ K.S.openDay = today(); save(true); court(); } else if(v==='home'||v==='court') court(); else if(v==='adult') home(); else if(v==='check') (K.S.introSeen||K.S.checkupDone ? placePage() : firstTime(placePage)); else if(v==='lesson') startCourse(); else if(v==='today') startCourse();   /* THE ONE SYSTEM B7: the old daily practice is folded into the course (docs/kriah/ONE-LADDER.md) */ else if(v==='map') map(); else if(v==='race') race(); else if(v==='catch') catchPage(); else if(v==='build') buildPage(); else if(v==='page') pagePage(); else if(v==='pegs') pegsPage(); else if(v==='trace') tracePage();
  else if(v==='send'){ map(); const t=summary(), box=document.getElementById('sendbox');
   box.innerHTML='<div class="ask" style="background:transparent;border:2px solid var(--line)"><b>Copy this into an email to his rebbe.</b><textarea id="sumtext" readonly style="width:100%;min-height:220px;margin-top:8px;font:15px/1.45 Nunito,system-ui,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></textarea><div class="row"><button id="copysum" class="gold">Copy</button></div></div>';

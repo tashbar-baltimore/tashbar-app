@@ -251,13 +251,26 @@ async function gate3(o, K){
 const DOORPIC = {garden:'kk-warmup-garden', library:'ycw-k-library-1', treasury:'ycw-k-chest', map:'ycw-k-trophies-2'};
 function doorDress(scope, o){
   scope.querySelectorAll('.kkdock .kkplaque, .kkdoor .kkhang').forEach(b => { const k=(b.closest('[data-door]')||b).dataset.door; if(DOORPIC[k] && !b.querySelector('.kkpic')) b.insertAdjacentHTML('afterbegin', `<img class="kkpic" alt="" src="${A(DOORPIC[k])}">`); });
-  if(!o.shut) return;
-  scope.querySelectorAll('.kkdoor, .kkdock .kkplaque').forEach(b => { if(!DOORPIC[b.dataset.door]) return; b.classList.add('kkshut');
+  /* CLEAR-1 (HoS 2026-12-18: "random icons ... I don't know what to do next"): on the wide courtyard a door he cannot use yet is part of
+     the painting, not a button: no plaque, no lock, no tap, no tab stop. It opens up, with its own moment, the day it is earned (doorsOpen). */
+  if(!o.shut){ try{ if(localStorage.getItem('kk:shutday')===new Date().toDateString()){ localStorage.removeItem('kk:shutday'); scope.dataset.justOpened='1'; } }catch(e){} return; }
+  try{ localStorage.setItem('kk:shutday', new Date().toDateString()); }catch(e){}
+  scope.querySelectorAll('.kkdoor').forEach(b => { if(!DOORPIC[b.dataset.door]) return; b.classList.add('kkshut'); b.tabIndex=-1; b.setAttribute('aria-hidden','true'); });
+  scope.querySelectorAll('.kkdock .kkplaque').forEach(b => { if(!DOORPIC[b.dataset.door]) return; b.classList.add('kkshut');
     (b.querySelector('.kkhang') || b).insertAdjacentHTML('beforeend', '<i class="kklock" aria-hidden="true">&#128274;</i>'); b.setAttribute('aria-label', (b.getAttribute('aria-label') || b.textContent.trim())+', after your lesson'); }); }
 function shutTap(d, o, G, scope){ if(!o.shut || !DOORPIC[d]) return false;
   snd('tap'); G.say('First your lesson! Then this door opens.'); G.pose && G.pose(3);
   scope.querySelectorAll('.kkdoor[data-door=read], .kkdock [data-door=read]').forEach(g => { g.classList.remove('kkcall'); void g.offsetWidth; g.classList.add('kkcall'); });
   return true; }
+/* CLEAR-1: the side doors open up, one by one, the first time he sees the courtyard after today's lesson (or after a grown-up opened them):
+   each plaque drops onto its door with a burst of light and a chime, then the General points to the Garden, where the lesson day goes on */
+function doorsOpen(scope, G, burst, still3, rose){ if(!scope.dataset.justOpened) return; delete scope.dataset.justOpened; if(rose) return;   // a new rank has its own ceremony
+  const ks = ['garden','library','treasury','map'], base = still3 ? 3200 : 2200;
+  ks.forEach((k, i) => after(base + i*420, () => { const d = scope.querySelector(`.kkdoor[data-door=${k}]`); if(!d) return;
+    d.classList.add('kkopening'); const r = d.getBoundingClientRect(); if(r.width && r.right > 0 && r.left < innerWidth){ const [x,y] = center(d); burst(x, y, 70, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 420, 1.4, 90); }
+    snd('jewel', i); after(1600, () => d.classList.remove('kkopening')); }));
+  after(base + ks.length*420 + 300, () => { G.say('The Garden is open! Come play.'); G.pose && G.pose(3);
+    scope.querySelectorAll('.kkdoor[data-door=garden], .kkdock [data-door=garden]').forEach(g => { g.classList.remove('kkcall'); void g.offsetWidth; g.classList.add('kkcall'); }); }); }
 /* the courtyard in 3D: the five doors are real buttons laid over the painted doors; he walks to the one he taps */
 async function court3(o, K){
   const {front, reuse} = await mount3(K, 'court', 'The courtyard'); const W=W3;
@@ -286,13 +299,14 @@ async function court3(o, K){
       if(b.classList.contains('kkgold')){ const d=Math.round(fr ? Math.max(0, fr.bottom-(r.top+r.height)) : 0); if(d!==dropW){ dropW=d; b.style.setProperty('--drop', d+'px'); } } }
     requestAnimationFrame(place); };
   place();
-  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass kktourb" data-door="tour" aria-label="See the whole kingdom"><i aria-hidden="true">&#128506;&#65039;</i><span> The kingdom</span></button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
+  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
   doorDress(host, o); ringDock(front);   // HOS-1218-14: the places float on a ring (the ROOMS-STAGE icon plates, iconDock, are folded into it)
   if(o.land && K.Rm && K.Rm.prewarm) after(2500, () => { if(W3===W) K.Rm.prewarm(o.land, 'art/'); });   // today's room is ready before he taps the gold door (WEEK, the Chromebook test)
   if(o.land && W.doorArt) fetch('rooms.json').then(r => r.ok ? r.json() : {}).then(J => { if(J && J[o.land] && J[o.land].door && W3===W) W.doorArt('read', o.land); }).catch(() => {});   // today's door wears its land's leaves (KRIAH-ROOMS-2), when they are in
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court w3');
   const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court w3');
+  doorsOpen(host, G, (...a) => run.burst(...a), !!back, o.rose);
   if(o.rose){ G.pose(4); after(back ? 3000 : 1600, () => { if(W3===W && W.ceremony){ const L=host.querySelector('.kkdoors3'); if(L){ const end = () => L.classList.remove('cheer'); L.classList.add('cheer'); after(10500, end); host.addEventListener('pointerdown', end, {once:true, capture:true}); }   // HOS-1218-4: the plates step aside while the people stand round him
       let v=0; try{ const last=+localStorage.getItem('kk:cere')||0; v=1-(last?1:0); localStorage.setItem('kk:cere', v); }catch(e){} W.ceremony(v); }
       after(1400, () => G.pose(3)); snd('open'); for(let k=0;k<6;k++) after(k*380, () => { run.burst(innerWidth*(.15+.7*Math.random()), innerHeight*(.15+.35*Math.random()), 70, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 440, 1.5, 90); });
@@ -322,11 +336,12 @@ async function courtyard(o){
   sc.insertAdjacentHTML('beforeend', `<i class="kkdoorlight" aria-hidden="true"></i>` + Object.entries(DOORS).map(([k,[l,t,w,h]],i)=>
     `<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;--i:${i}" aria-label="${esc(NAME[k][0])}">
       <span class="kkhang">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<b>${esc(NAME[k][0])}</b>${NAME[k][1]?`<small>${esc(NAME[k][1])}</small>`:''}</span></button>`).join(''));
-  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass kktourb" data-door="tour" aria-label="See the whole kingdom"><i aria-hidden="true">&#128506;&#65039;</i><span> The kingdom</span></button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
+  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k][0])}</span></button>`).join('')}</nav>`);
   doorDress(host, o); ringDock(front);   // HOS-1218-14: the places float on a ring (the ROOMS-STAGE icon plates, iconDock, are folded into it)
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court');
   const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court');
+  doorsOpen(host, G, (...a) => R.burst(...a), false, o.rose);
   if(o.rose){   // a new rank: the whole courtyard celebrates (HoS: the castle ceremony on a new rank)
     after(1600, () => { snd('open'); for(let k=0;k<6;k++) after(k*380, () => { R.burst(innerWidth*(.15+.7*Math.random()), innerHeight*(.15+.35*Math.random()), 70, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 440, 1.5, 90); });
       Y.hop(); after(1000, () => Y.set('crown')); }); }
