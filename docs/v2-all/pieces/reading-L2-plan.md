@@ -58,6 +58,10 @@ New words from the words around them: fawn (a deer that is still small), brush (
 
 The lesson: do not say or hear bad things about others (lashon hara). Gavi learns it: he helps Yossi and tells no one.
 
+## Pictures (library search 2026-12-18)
+- Shmuli's Job: `challah-on-shabbos-tray`. Avi Stays: `core-math-ops0401-today` (boys at a shelf of chumashim). The Fawn:
+  `core-c45-b2-ch4` (a deer runs off) for now. Choni and Dov Says Stop: nothing yet; waits on an order once the lessons are built.
+
 ## Next
 - Questions and choices follow the same unit limit as their story.
 - Pictures: the library first; a fawn, Choni and the tree, a boy carrying sefarim may need an order.
