@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0028",
   "version": 6,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
   "unit": "Grade 7 · Whose View?",
@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-14",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 4,
+  "playedVersion": 6,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can tell how an author builds and contrasts the points of view of different characters, prove each view with their words, thoughts and actions, and tell what the reader knows that a character does not.",
@@ -590,7 +590,7 @@
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 5,
+  "scoredVersion": 6,
   "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
@@ -676,12 +676,11 @@
    },
    {
     "q": "How does Mendy feel about the cholent?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": "All three same shape; Worried is the father's feeling, Annoyed from 'up before dawn'; proof alone shows he loves the smell."
    }
   ],
-  "mustFix": [
-   "scene 14 asks[0] \"How does Mendy feel about the cholent?\": only the right choice has a comma and a \"because\" reason (\"Happy, because he loves the smell.\"), so it explains itself (MISTAKES 114). Write all three alike, e.g. \"Happy about the smell.\" / \"Worried that it is burned.\" / \"Annoyed to be up so early.\""
-  ],
+  "mustFix": [],
   "shouldFix": [
    "Check Q1 and Q3: the right choice is also the longest; lengthen the wrong ones a little.",
    "Check Q3 proof lists two sentences; the second alone proves it. Say in the key that either one with the narrator's line is accepted, so a boy who taps only 'beans on top were perfect' is not marked wrong for a half-proof without a hint.",

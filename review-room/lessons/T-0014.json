@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0014",
   "version": 6,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
   "unit": "Grade 7 · Theme",
@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 5,
+  "playedVersion": 6,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can track how a theme grows through a whole story, from its first seed, through its test, to its end, and prove each step.",

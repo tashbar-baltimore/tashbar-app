@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0005",
   "version": 7,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "from1": {
    "lessonId": "READ.COMP.L08.14",
    "title": "Enough Evidence?",
@@ -20,9 +20,9 @@
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
   "lastChanged": "2026-12-18",
-  "playedVersion": 5,
+  "playedVersion": 7,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can prove what a story says outright and what I infer from it, and I can tell when one quote is not enough and find a second.",

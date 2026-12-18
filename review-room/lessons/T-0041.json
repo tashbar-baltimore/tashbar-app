@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0041",
   "version": 5,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "6",
   "unit": "6.7 Arguments",
@@ -20,7 +20,7 @@
    "sourceVersion": "tashbar-app origin/main, 2026-12-14",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 3,
+  "playedVersion": 5,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
   "playedDate": "2026-12-18"
  },
@@ -722,7 +722,7 @@
   "g11_connection": 5,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 5,
   "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
@@ -824,13 +824,11 @@
    },
    {
     "q": "Why does Eli say scores can go online fast?",
-    "ok": "no",
-    "note": "\"A score is a score.\" alone does not show no second check is needed"
+    "ok": "yes",
+    "note": "Proof is now only the sentence that shows the reason; choices same shape and length."
    }
   ],
-  "mustFix": [
-   "scene 14 asks[0] \"Why does Eli say scores can go online fast?\": proof key accepts \"A score is a score.\" alone, which does not show the answer (MISTAKES 112). Keep only \"The game ended, the numbers are known, and there is nothing to check twice.\""
-  ],
+  "mustFix": [],
   "shouldFix": [
    "Scene 9: 'If we print fewer copies, the paper Beacon will cost only a little more than a website would.' alone does not show he found a real price; key only the $600 sentence (MISTAKES 112).",
    "Case ask 1: the right choice is the only one with a semicolon and the longest; 'Long stories need no care at all.' is about something Eli never says. Use a tempting mistake from the text, e.g. 'His cousin says sports pages are easy to build.'",

@@ -192,6 +192,15 @@ if (artDir) {
   });
   if (odd.length) add('FAIL', 'odd-shape', `${odd.length} question(s) where the right choice is the odd one out by its label, so he can pick it without reading (MISTAKES 111): ${odd.slice(0, 3).map(q => '"' + q.a.q + '"').join(', ')}. Give every choice its own label, or two of each, or drop the labels.`);
 }
+// 4e. every picture is in the art library (art/pics/<name>.webp or .jpg), or the boy sees a broken box
+{
+  const lib = path.join(__dirname, '..', '..', 'art', 'pics');
+  if (fs.existsSync(lib)) {
+    const names = new Set(); JSON.stringify(L).replace(/"(?:pic|picTo|picFrom|cover)":"([^"]+)"/g, (_, n) => names.add(n));
+    const miss = [...names].filter(n => !fs.existsSync(path.join(lib, n + '.webp')) && !fs.existsSync(path.join(lib, n + '.jpg')));
+    if (miss.length) add('FAIL', 'pictures-missing', `${miss.length} picture(s) not in art/pics: ${miss.slice(0, 5).join(', ')}.`);
+  }
+}
 const M_ = L.meta || {}, G_ = L.gates || {}, SC_ = G_.scores || G_;
 const gateKeys = Object.keys(SC_).filter(k => /^g\d+/.test(k));
 const scoredNow = G_.scoredVersion != null && String(G_.scoredVersion) === String(M_.version);

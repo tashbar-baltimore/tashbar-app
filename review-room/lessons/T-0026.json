@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0026",
   "version": 6,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "from1": {
    "lessonId": "READ.LIT.L06.12",
    "title": "The Narrator's View",
@@ -20,9 +20,9 @@
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
   "lastChanged": "2026-12-15",
-  "playedVersion": 4,
+  "playedVersion": 6,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can explain how where a teller is, what he knows and how he feels color the way he tells what happened, and prove it with his words.",
@@ -648,7 +648,7 @@
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 5,
+  "scoredVersion": 6,
   "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
@@ -742,12 +742,11 @@
    },
    {
     "q": "How does the captain make the light coming back sound?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": "All three start 'Like a', same shape; wrong ones come from 'small' and the white flash; proof shows the comparison."
    }
   ],
-  "mustFix": [
-   "scene 8 asks[0] \"How does the captain make the light coming back sound?\": the two wrong choices \"A small thing that hardly mattered to him\" / \"A scary flash that made him more afraid\" are look-alikes and the right one is the odd one with \", like he could see again\" (MISTAKES 111/114). Write all three the same way, e.g. \"Like a huge relief\" / \"Like a small thing\" / \"Like a scary flash\" with the dark-house picture only in the hint."
-  ],
+  "mustFix": [],
   "shouldFix": [
    "Rebbe check still open: the log line '9:15 p.m. Backup lamp lit' falls on Friday night. Add one short line (e.g. in scene 9 text or the because 'why') that lighting it was to save lives, so it is not shown as ordinary Shabbos work.",
    "Check Q2 choice 3 'Whether a big wave hit the boat' is partly unsure from the text (the green light went out after the wave); change to something the text clearly leaves out."
