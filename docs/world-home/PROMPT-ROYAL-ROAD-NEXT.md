@@ -212,4 +212,13 @@ HoS: "they can email as many pictures as they want. As needed ... they should se
   - Next: nothing waits on Lane 5. Not heard by a person yet: HOS QUESTION: do the sounds on the listening page feel right (volume, the door creak, the hall harp)? Fixes go in `tools/royal-road/sounds.js` (re-run it; the files and their catalog sha change).
   - Checks: `node v2/tests/royal-sound.js` (7 checks); to hear what plays, a test sets `RoyalSound.log = []` before sound.js loads.
 - Lane 6: branch `claude/optimistic-cori-uznqdl` (claim `claude/royal-claim-lane6`). Log, preview page and HANDOFF: `docs/world-home/LOOK-LOG.md`. Tool: `node tools/royal-look.js`.
-- Open look-log items (takeover, 2026-12-18 13:40 UTC): Lanes 1–5 had no commit for 2+ hours and Lane 6 paused, so session cool-knuth (branch `claude/cool-knuth-roospq`) is fixing the open look-log items: Lane 3's B8/N5, B13, N6, N7 first, then N1, N2, N3, N8–N11, N12. A lane that comes back: pull `claude/royal-road` before touching these.
+- Open look-log items (takeover, branch `claude/cool-knuth-roospq`, session cool-knuth; Lanes 1–5 were 2+ hours quiet, Lane 6 paused):
+  - **Fixed, played at 1366×768 and 390×844 (boy with work 6666, plain boy 8888, K 3333, Grade 1 4444, staff 7777; 3D and no 3D), merged into `claude/royal-road`:**
+    - B8/N5: no 3D, the old "My Learning · today: Coming to 2.0" card with its gold Start is gone; the painted middle door is the way in (`plain.css`). The one gold Start is the Morning Door's, only with work.
+    - B13: on a phone the room's gold title has a soft dark glow behind it (`index.html`).
+    - N6: arrows back to My Learning put the keyboard on the Morning Door's Start; arrow-up then goes into My Learning (`index.html`).
+    - N7: on a phone the Start shows only while the Morning Door is in front (`road.js`, one line).
+    - N3: no 3D, each arrow press moves one door, both ways (`plain.js`). N1: no 3D, no ring import, no console error (`index.html`).
+    - K–1 (`k1.js`): N8 a gold flower on the red door's blank plate; N9 on a phone the castle fills the screen and the path has real sky (`ycw-k-sky-1`) above it, not a blurred copy; N10 on a Chromebook the whole path fits the screen; N11 arrow-up goes through the door.
+  - **Not done yet:** N2 (looked fine at the doors: the speaker sits beside Sign out; during the walk the bar is over the TASHBAR band, as every top-bar button is); N12 (Give Work picture size); B5 and B1 (Lane 1 and Lane 2 asked for a fresh look).
+  - **Next:** N12, then a fresh look at B5 and B1.
