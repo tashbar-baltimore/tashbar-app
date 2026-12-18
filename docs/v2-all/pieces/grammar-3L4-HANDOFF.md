@@ -89,7 +89,7 @@ Season: Vayechi/Shemos (Teves, winter). shufPicks on every lesson. Who's right: 
 
 ## Batch 8 progress (session_01GJ5WbBg4i9byRvmwJBt8da)
 - 06:40 GRAM-G6-G-FIX4 passed (3G2); CHANGES line added. g6-36 commas pushed. g6-37 semicolons and colons pushed (gr-unit teach cards now keep ; and :). tworight 0 fails, gr-check clean, G2 1366 + 390 with misses ok.
-- NEXT: g6-38 quotation marks and italics (plan below; picks only for marks), then g6-39, g6-40; then audit, whocheck, review ask GRAM-G6-H in LANES.
+- 06:58 g6-38 quotation marks and italics pushed (teach cards keep “ ”). NEXT: g6-39 apostrophes, hyphens, dashes, parentheses (builds only for apostrophes), then g6-40; then audit, whocheck, review ask GRAM-G6-H in LANES.
 
 ## Batch 8 plan (g6-36..g6-40; build only after GRAM-G6-G passes)
 Season: Shemos/Va'eira (Teves into Shvat, winter; Tu B'Shvat at the end). shufPicks on every lesson. Who's right: Together Avrumi, Yehuda, Binyamin, Avrumi, Yehuda; check one before (Binyamin, Avrumi, Yehuda, Binyamin, Avrumi). Keep the parsha's people apart from the cast boys' names. MECH lessons: game 'case' (like g5-8, g6-35).
