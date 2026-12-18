@@ -3,7 +3,7 @@
 const fs=require('fs');const R=require('path').join(__dirname,'../../../v2/app/games/yard/');const win={};
 new Function('window',fs.readFileSync(R+'bank.js','utf8'))(win);
 try{new Function('window','document',fs.readFileSync(R+'help.js','utf8'))(win,{});}catch(e){console.log('help load',e.message)}
-const B=win.YARDBANK,H=win.YARDHELP;const ids=(process.argv[2]||'A7,A8,A9,D1,D2,D3,D4,D5,D6,W1,W2,Q1,Q2,Q3,R1,R2,R3,Q4,Q5,Q6,Q7,Q8,Q9,X1,V1,V2,V3,V4,M1,M2,M3,M4,M5,M6').split(',');
+const B=win.YARDBANK,H=win.YARDHELP;const ids=(process.argv[2]||'A7,A8,A9,D1,D2,D3,D4,D5,D6,W1,W2,Q1,Q2,Q3,R1,R2,R3,Q4,Q5,Q6,Q7,Q8,Q9,X1,V1,V2,V3,V4,M1,M2,M3,M4,M5,M6,N1,V5,V6').split(',');
 
 // The Big Numbers (M1-M6), each worked from the card a second way: words read back, digits by string, column sums by hand
 const W1={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
@@ -27,7 +27,8 @@ for(const id of ids){const L=B.level(id);for(let i=0;i<L.count;i++){const it=B.i
  const right=B.judge(id,i,'').right; n++;
  let mine=null; const rn=(v,u)=>Math.floor(v/u)*u+(v%u>=u/2?u:0);
  const mr=t.match(/^Round (\d+) to the nearest (ten|hundred)/); const me=t.match(/Round each to the nearest (ten|hundred)\s*\. (\d+) ([+−]) (\d+) ≈/);
- if(/^M[1-6]$/.test(id)){mine=mcheck(id,t,s.html,it);}
+ if(id==='N1'){const m=t.match(/^([\d,]+) × (\d+) =/);if(!m)mine='BADREAD';else{let acc='0';for(let k=0;k<+m[2];k++)acc=colAdd(acc,m[1].replace(/,/g,''));mine=acc;}}   /* N1: the product by adding it up, a second way */
+ else if(/^M[1-6]$/.test(id)){mine=mcheck(id,t,s.html,it);}
  else if(mr){const v=num(mr[1]),u=mr[2]==='ten'?10:100,rule=t.match(/(Ones|Tens) digit 5 or more\? Round up\./);   /* YARD-R: the rule is read from the card, and it must name the right digit */
   if(!rule||(rule[1]==='Ones')!==(u===10)){bad++;console.log('BAD no rule on the card',id,i,t)} const dg=u===10?v%10:Math.floor(v/10)%10;mine=String(Math.floor(v/u)*u+(dg>=5?u:0));}
  else if(me){const a=num(me[2]),b=num(me[4]),u=me[1]==='ten'?10:100;mine=String(me[3]==='+'?rn(a,u)+rn(b,u):rn(a,u)-rn(b,u));}   /* the unit comes from the card, never guessed */
@@ -40,7 +41,7 @@ for(const id of ids){const L=B.level(id);for(let i=0;i<L.count;i++){const it=B.i
    if(/needed\?/.test(t))mine=String(q+1);else if(/full boxes\?|can he buy\?/.test(t))mine=String(q);else if(/not in a stack\?|short row\?/.test(t))mine=String(r);else{bad++;console.log('BAD meaning not read',t)}
    if(!r){bad++;console.log('BAD no left over',t)}
    if(t.replace(' {in}','').split(/[.?]/).some(x=>x.trim().split(/\s+/).length>8)){bad++;console.log('BAD line over 8 words',id,i,t)}}
- else if(/^V/.test(id)){const dv=t.match(/(\d+) ÷ (\d+)/);if(!dv){bad++;console.log('BAD div not read',t)}else{const x=num(dv[1]),y=num(dv[2]);let q=0;while((q+1)*y<=x)q++;mine=q+' R '+(x-q*y);   /* counted up by the divisor, never Math.floor */
+ else if(/^V/.test(id)){const dv=t.match(/([\d,]+) ÷ (\d+)/);if(!dv){bad++;console.log('BAD div not read',t)}else{const x=num(dv[1]),y=num(dv[2]);let q=0;while((q+1)*y<=x)q++;mine=q+' R '+(x-q*y);   /* counted up by the divisor, never Math.floor */
    if(id==='V1'){const sh=t.match(/Share (\d+) blocks into (\d+) equal loads/);if(!sh||num(sh[1])!==x||num(sh[2])!==y){bad++;console.log('BAD share words disagree',t)}}}}
  else if(id==='X1'){const e=t.replace(' = {in}','').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');   /* the usual order: ( ), then × ÷, then + − left to right */
    if(!/^[\d\s()+\-*/]+$/.test(e)){bad++;console.log('BAD expr not read',t)} else mine=String(Function('return ('+e+')')());}

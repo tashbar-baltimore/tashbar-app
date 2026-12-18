@@ -2,7 +2,7 @@
 
 Each lesson below is built and passes its check, then shows its game’s picture and "Coming soon", because the game has no line for its skill yet. These are each game seat’s next lines. When a line is added (its `skill` or `also` names the code), `node v2/tests/half.js` fails until the lesson is added to HALF.map in `v2/app/games/half.js`. The test prints the up-to-date counts on every run ("Coming soon, <game>").
 
-## The Builders’ Yard (seat 2G): 20
+## The Builders’ Yard (seat 2G): 17
 
 | Lesson | Skill code |
 |---|---|
@@ -12,13 +12,10 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | g5-math/cgrid6 | MATH.GEO.L06.01 |
 | g5-math/conv6 | MATH.MEAS.L06.02 |
 | g5-math/dfr6 | MATH.FRAC.L06.03 |
-| g5-math/div6a | MATH.OPS.L06.06 |
-| g5-math/div6b | MATH.OPS.L06.02 |
 | g5-math/eq6 | MATH.OPS.L06.08 |
 | g5-math/expr6 | MATH.OPS.L06.07 |
 | g5-math/mdec6 | MATH.FRAC.L06.04 |
 | g5-math/mfr6 | MATH.FRAC.L06.02 |
-| g5-math/mul6 | MATH.OPS.L06.01 |
 | g5-math/ord6 | MATH.OPS.L06.05 |
 | g5-math/pv6a | MATH.PV.L06.01 |
 | g5-math/ufr6 | MATH.FRAC.L06.01 |
@@ -27,15 +24,10 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | g6-math/gcf7 | MATH.NUM.L07.02 |
 | g7-math/dec8 | MATH.NUM.L08.04 |
 
-## The Switch Yard (seat 3G): 103
+## The Switch Yard (seat 3G): 96
 
 | Lesson | Skill code |
 |---|---|
-| grammar/g2-21 | GRAM.L02.20 |
-| grammar/g2-22 | GRAM.L02.21 |
-| grammar/g2-23 | GRAM.L02.22 |
-| grammar/g2-24 | GRAM.L02.23 |
-| grammar/g2-25 | GRAM.L02.24 |
 | grammar/g2-27 | GRAM.L02.26 |
 | grammar/g2-28 | GRAM.L02.27 |
 | grammar/g2-29 | GRAM.L02.28 |
@@ -69,7 +61,6 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g3-58 | GRAM.L03.44 |
 | grammar/g3-59 | GRAM.L03.45 |
 | grammar/g3-60 | GRAM.L03.46 |
-| grammar/g3-61 | GRAM.L03.47 |
 | grammar/g3-62 | GRAM.L03.48 |
 | grammar/g3-64 | GRAM.L03.49 |
 | grammar/g3-65 | GRAM.L03.50 |
@@ -92,7 +83,6 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g5-10 | GRAM.L05.08 |
 | grammar/g5-11 | GRAM.L05.09 |
 | grammar/g5-12 | GRAM.L05.10 |
-| grammar/g5-13 | GRAM.L05.11 |
 | grammar/g5-15 | GRAM.L05.12 |
 | grammar/g5-2 | GRAM.L05.02 |
 | grammar/g5-3 | GRAM.L05.03 |
