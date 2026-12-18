@@ -271,7 +271,7 @@ async function court3(o, K){
   const btns = [...layer.querySelectorAll('.kkdoor')];
   // HOS-1218-4 ("labels covering some of the pictures"): the gold plate hangs below the fountain, never on it; people fade out behind any plate
   // or the General's words (W.clear). The boxes are read first, from the layout already drawn, then the doors are moved.
-  const keep = () => [...btns.map(b => b.querySelector('.kkhang')), ...front.querySelectorAll('.kkdock .kkplaque'), front.querySelector('.kkguide .kkscroll')].filter(Boolean);   // on a phone the plates are the dock
+  const keep = () => [...btns.map(b => b.querySelector('.kkhang')), ...front.querySelectorAll('.kkdock .kkplaque, .kkring .kkri.front .kkrname'), front.querySelector('.kkguide .kkscroll')].filter(Boolean);   // on a phone the plates are the dock
   let dropW = -1;
   // the buttons follow the painted doors: moved by transform (no new layout), resized only when the size really changes (FEEDBACK HOS-1218-1)
   let placed = false;   // placed once, they rest while the opening tour covers the courtyard
@@ -288,7 +288,7 @@ async function court3(o, K){
   place();
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass kktourb" data-door="tour" aria-label="See the whole kingdom"><i aria-hidden="true">&#128506;&#65039;</i><span> The kingdom</span></button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
-  doorDress(host, o); iconDock(front);   // ROOMS-STAGE: the floating objects, when their pictures are in
+  doorDress(host, o); ringDock(front);   // HOS-1218-14: the places float on a ring (the ROOMS-STAGE icon plates, iconDock, are folded into it)
   if(o.land && K.Rm && K.Rm.prewarm) after(2500, () => { if(W3===W) K.Rm.prewarm(o.land, 'art/'); });   // today's room is ready before he taps the gold door (WEEK, the Chromebook test)
   if(o.land && W.doorArt) fetch('rooms.json').then(r => r.ok ? r.json() : {}).then(J => { if(J && J[o.land] && J[o.land].door && W3===W) W.doorArt('read', o.land); }).catch(() => {});   // today's door wears its land's leaves (KRIAH-ROOMS-2), when they are in
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court w3');
@@ -324,7 +324,7 @@ async function courtyard(o){
       <span class="kkhang">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<b>${esc(NAME[k][0])}</b>${NAME[k][1]?`<small>${esc(NAME[k][1])}</small>`:''}</span></button>`).join(''));
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass kktourb" data-door="tour" aria-label="See the whole kingdom"><i aria-hidden="true">&#128506;&#65039;</i><span> The kingdom</span></button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k][0])}</span></button>`).join('')}</nav>`);
-  doorDress(host, o); iconDock(front);   // ROOMS-STAGE: the floating objects, when their pictures are in
+  doorDress(host, o); ringDock(front);   // HOS-1218-14: the places float on a ring (the ROOMS-STAGE icon plates, iconDock, are folded into it)
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court');
   const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court');
   if(o.rose){   // a new rank: the whole courtyard celebrates (HoS: the castle ceremony on a new rank)
@@ -355,8 +355,13 @@ async function garden(o){
     R.cam.z=1.25; R.cam.x=-5; R.fly({z:1,x:0}, 2600, ease.out); snd('enter');
     guide(front, 2, 'Warm up your eyes and ears! These games are just for you.'); }
   buddy(front, 'jump', 'garden');
-  front.insertAdjacentHTML('beforeend', `<nav class="kkdock always" aria-label="Games">${[['catch','Catch the letter'],['build','Build the word'],['pegs','Which picture?'],['trace','Trace it'],['listen','Listening game'],['race','One-minute race'],['court','Back to the courtyard']].map(([g,t],i)=>
-    `<button class="kkplaque ${g==='court'?'quiet':''} ${LK[g]?'kklocked':''}" style="--i:${i}" data-g="${g}"><span>${t}</span>${LK[g]?'<small><i aria-hidden="true">&#128274;</i> Not yet</small>':''}</button>`).join('')}</nav>`);
+  // HOS-1218-14: the games float on a ring of picture icons (like 2.0's Royal Road rooms), the front one's name under it; the way back stays a quiet plaque
+  const GAMES = [['catch','Catch the letter','ycw-ic-games'],['build','Build the word','ycw-ic-blocks'],['pegs','Which picture?','ycw-ic-detective'],['trace','Trace it','ycb-ic-worksheet'],['listen','Listening game','ycw-ic-music'],['race','One-minute race','ycw-ic-trophy']];
+  const firstOpen = Math.max(0, GAMES.findIndex(([g]) => !LK[g]));
+  front.insertAdjacentHTML('beforeend', `<nav class="kkring kkgames" aria-label="Games">${GAMES.map(([g,t,ic])=>
+    `<button class="kkri ${LK[g]?'kklocked':''}" data-g="${g}"><img class="kkrimg" alt="" src="${A(ic)}"><b class="kkrname"><span>${t}</span>${LK[g]?'<small><i aria-hidden="true">&#128274;</i> Not yet</small>':''}</b></button>`).join('')}</nav>
+    <button class="kkplaque quiet kkringback" data-g="court"><span>Back to the courtyard</span></button>`);
+  if(root.KriahRing) KriahRing.make(front.querySelector('.kkgames'), {start: firstOpen});
   armed = ''; front.querySelectorAll('[data-g]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); };
     // a game his lessons have not opened: it stays here, shakes, and the General says "Not yet!" (VOICE-LINES not-yet)
     if(LK[b.dataset.g]) return tap(b, () => { armed = ''; snd('tap'); b.classList.remove('kkshake'); void b.offsetWidth; b.classList.add('kkshake'); if(root.KKSay) KKSay.speak('Not yet! Your lessons open it.'); });
@@ -430,6 +435,15 @@ async function land(o){
 /* the courtyard's places as floating objects (WORLD-PLAN 5, seat ROOMS-STAGE): when the icon pictures are in (order KRIAH-ROOMS-2;
    rooms.json "icons": true, set when they are brought in), the dock's places become a lamp, a scroll, a chest and a crown on carved
    plates; today's door stays the one gold plaque. Until then the painted plaques, as now. */
+/* HOS-1218-14: on a phone the courtyard's four places float on the ring (ring.js) above today's gold plaque: an icon each, the front one's
+   name under it; a shut door (HOS-1218-7) keeps its lock in the line under its name, never on the picture. Wide screens walk to the doors. */
+const PLACEIC = {garden:'ycw-ic-skills', library:'ycw-ic-library', treasury:'ycw-ic-bank', map:'ycw-ic-arena'};
+function ringDock(front){ const d = front.querySelector('.kkdock'); if(!d || !root.KriahRing) return;
+  const nav = document.createElement('nav'); nav.className = 'kkring kkplaces'; nav.setAttribute('aria-label', 'Places');
+  d.querySelectorAll('.kkplaque:not(.main)').forEach(b => { const k = b.dataset.door; if(!PLACEIC[k]) return; const t = (b.querySelector('span')||b).textContent.trim(), shut = b.classList.contains('kkshut');
+    b.className = 'kkri' + (shut ? ' kkshut' : ''); b.removeAttribute('style');
+    b.innerHTML = `<img class="kkrimg" alt="" src="${A(PLACEIC[k])}"><b class="kkrname"><span>${esc(t)}</span>${shut ? '<small><i aria-hidden="true">&#128274;</i> After your lesson</small>' : ''}</b>`; nav.appendChild(b); });
+  if(!nav.children.length) return; d.classList.add('kkringdock'); d.insertBefore(nav, d.firstChild); KriahRing.make(nav, {start: 0}); }
 function iconDock(front){ const d = front.querySelector('.kkdock'); if(!d) return;
   fetch('rooms.json').then(r => r.ok ? r.json() : {}).then(J => { if(!J || !J.icons || !d.isConnected) return; const I = {garden:'lamp', library:'scroll', treasury:'chest', map:'crown'};
     d.classList.add('kkicons'); d.querySelectorAll('.kkplaque:not(.main)').forEach((b, i) => { const k = I[b.dataset.door]; if(k){ b.classList.add('kkobjb'); b.style.setProperty('--b', (i*.45)+'s'); { const q=b.querySelector('.kkpic'); if(q) q.remove(); } b.insertAdjacentHTML('afterbegin', `<img class="kkobj" alt="" src="${A('kk-icon-'+k)}">`); } }); }).catch(() => {}); }

@@ -37,7 +37,7 @@ const home = (app.match(/<button class="gold" data-go="lesson">Today's lesson<\/
 ok(home, "the grown-up page's buttons are found (Today's lesson, gold)");
 const GAMES = ['catch', 'build', 'pegs', 'listen', 'race', 'trace'];
 GAMES.forEach(g => ok(!new RegExp(`data-go="${g}"`).test(home), `the grown-up page has no second door to the Garden's ${g}`));
-const dock = (gate.match(/aria-label="Games">\$\{\[([^\n]*?)\]\.map/) || [, ''])[1];
+const dock = (gate.match(/aria-label="Games">\$\{\[([^\n]*?)\]\.map/) || gate.match(/const GAMES = \[([^\n]*?)\];/) || [, ''])[1];   // the plaques, or (HOS-1218-14) the ring's list
 GAMES.forEach(g => ok(dock.includes(`['${g}',`), `the Warm-up Garden has ${g}`));
 const onGo = (app.match(/Gate\.garden\(\{[^\n]*?onGo:g=>\{([^\n]*)/) || [, ''])[1];
 GAMES.filter(g => g !== 'pegs').forEach(g => ok(onGo.includes(`g==='${g}'`), `the Garden's ${g} has its handler in app.js`));

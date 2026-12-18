@@ -20,12 +20,12 @@ function reward(r){
 }
 /* The palace: each new rank opens a new room (2.0 Kingdom art). His own progress only, never other children. */
 const ROOMS = [
-  {id:'treasury', rank:0, name:'The Treasury',  pic:'ycw-k-vault',     what:'Your crown jewels'},
-  {id:'library',  rank:1, name:'The Library',   pic:'ycw-k-library',   what:'Memory pictures. Trace a letter'},
-  {id:'trophies', rank:2, name:'The Trophy Hall', pic:'ycw-k-trophies', what:'Your best records'},
-  {id:'study',    rank:3, name:'The Study Hall', pic:'ycw-k-hall',     what:'The road to Kriyah master'},
-  {id:'light',    rank:4, name:'The Hall of Light', pic:'ycw-k-gate-hall', one:true, what:'The reading rules you know'},
-  {id:'summit',   rank:5, name:'The Summit',    pic:'ycw-k-summit',    what:'The crown of the Prince'}];
+  {id:'treasury', rank:0, name:'The Treasury',  pic:'ycw-k-vault',     ic:'ycw-ic-bank', what:'Your crown jewels'},
+  {id:'library',  rank:1, name:'The Library',   pic:'ycw-k-library',   ic:'ycw-ic-library', what:'Memory pictures. Trace a letter'},
+  {id:'trophies', rank:2, name:'The Trophy Hall', pic:'ycw-k-trophies', ic:'ycw-ic-trophy', what:'Your best records'},
+  {id:'study',    rank:3, name:'The Study Hall', pic:'ycw-k-hall',     ic:'ycw-ic-tracks', what:'The road to Kriyah master'},
+  {id:'light',    rank:4, name:'The Hall of Light', pic:'ycw-k-gate-hall', one:true, ic:'ycb-ic-electives', what:'The reading rules you know'},
+  {id:'summit',   rank:5, name:'The Summit',    pic:'ycw-k-summit',    ic:'ycw-ic-trail', what:'The crown of the Prince'}];
 /* what the General says on walking into each room (VOICE: the child never has to read English; VOICE-LINES 'room-*') */
 const ROOMSAY = {treasury:'Your treasure! Every letter you learn shines here.', library:'Your library! Tap a picture to see it big.',
   trophies:'Your trophies! Can you beat your best?', study:'Your road! Every land you finish lights up.', light:'The Hall of Light! Every rule you know is a gold seal.',
@@ -36,11 +36,12 @@ let roomBack='palace';   // a room opened from its courtyard door goes back to t
 function palace(){ roomBack='palace';
   const R=rankOf(K); Stage.on(); document.body.classList.add('inpalace'); if(scrollY>0) scrollTo(0,0);
   app.innerHTML=`<section class="palace"><div class="phead"><h2>${hisName()}'s palace</h2><p>${crown(R.name)} Each new rank opens a new room.</p></div>${palShelf()}
-   <div class="rooms">${ROOMS.map(r=>{ const open=R.i>=r.rank || r.id==='library' || r.id==='treasury';   /* a room with its own courtyard door is his already: never shown locked here (REVIEW R1) */
-     return `<button class="room ${open?'open':'locked'}" data-room="${r.id}"><img src="${roomPic(r)}" alt="" loading="lazy"><span class="rname">${open?'':'<i class="lock" aria-hidden="true">&#128274;</i>'}${esc(r.name)}</span>
-       <small>${open?esc(r.what):'Opens for a '+esc(RANKS[r.rank].name)}</small></button>`; }).join('')}</div>
+   <nav class="kkring rooms" aria-label="Rooms">${ROOMS.map(r=>{ const open=R.i>=r.rank || r.id==='library' || r.id==='treasury';   /* a room with its own courtyard door is his already: never shown locked here (REVIEW R1) */
+     /* HOS-1218-14: the rooms float on a ring of icons (ring.js), the front one's name and line under it */
+     return `<button class="kkri room ${open?'open':'locked kklocked'}" data-room="${r.id}"><img class="kkrimg" src="art/${r.ic}.webp" alt=""><b class="kkrname"><span class="rname">${open?'':'<i class="lock" aria-hidden="true">&#128274;</i> '}${esc(r.name)}</span>
+       <small>${open?esc(r.what):'Opens for a '+esc(RANKS[r.rank].name)}</small></b></button>`; }).join('')}</nav>
    <div class="row" style="justify-content:center"><button class="gold" data-go="court">Back to the courtyard</button></div></section>`;
-  roomSay('palace');
+  roomSay('palace'); if(window.KriahRing) KriahRing.make(app.querySelector('.kkring.rooms'), {start: Math.max(0, ROOMS.reduce((k,r,i)=>R.i>=r.rank?i:k, 0))});   // his newest room in front
   app.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{ const r=ROOMS.find(x=>x.id===b.dataset.room);
     if(R.i<r.rank && r.id!=='library' && r.id!=='treasury'){ Game.Sound.play('sfx-pop-1'); roomSay('locked');
       return toast({kind:'run', text:`${r.name} opens when ${who||'he'} is a ${RANKS[r.rank].name}`+(r.rank===R.i+1&&R.left?`: ${R.left} ${R.unit}${R.left===1?'':'s'} to go.`:'.')}); }
