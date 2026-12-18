@@ -4,7 +4,7 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 5 step (RI.5.6). He reads three accounts of the Great Baltimore Fire of 1904: a fireman's, a newspaper-style report and a shopkeeper's letter (1.0's own passage). He finds the facts they share, what each writer cares about most, and how each writer's point of view (who he is, where he stood, why he wrote) shapes what he tells. Then he judges which account to trust for which kind of fact. Then a memory and a history with help, and three new accounts alone.",
  "meta": {
   "jobId": "T-0040",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "5",
@@ -90,7 +90,7 @@
    "pic": "read-flu-great-fire-1904-hoses",
    "alt": "In a painting of an old city street, firemen kneel by a hydrant with a canvas hose while buildings burn behind them.",
    "title": "Three Accounts of the Great Fire",
-   "say": "February 1904. A great fire burns downtown Baltimore. A fireman, a reporter and a shopkeeper each write about it. All three tell the truth. So why do they sound so different?",
+   "say": "February 1904. A great fire burns downtown Baltimore. A fireman, a reporter and a shopkeeper each write about it. All tell the truth. Why do they sound so different?",
    "button": "Read the accounts"
   },
   {
@@ -127,11 +127,11 @@
    "ask": {
     "q": "Which account could only be written by someone who was there?",
     "choices": [
-     "Avi's account, since it tells what he felt inside.",
+     "Avi's account, since it tells how he felt.",
      "The school paper, since it gives an exact number.",
      "Both of them, since both are about the speeches."
     ],
-    "answer": "Avi's account, since it tells what he felt inside.",
+    "answer": "Avi's account, since it tells how he felt.",
     "proof": [
      "My hands shook when I read my speech."
     ],
@@ -310,7 +310,7 @@
     "choices": [
      "Help came from fire companies in other cities.",
      "Mendel saved some of his seforim.",
-     "The fire burned for about thirty hours."
+     "The fire downtown burned for about thirty hours."
     ],
     "answer": "Help came from fire companies in other cities.",
     "proof": [
@@ -497,16 +497,32 @@
      "slot": "memory",
      "label": "Memory cares about:",
      "icon": "who",
-     "kind": "focus from point of view"
+     "kind": "focus from point of view",
+     "twin": {
+      "text": "Account A, a boy's diary: The flood came up to our porch. Abba carried my baby brother out on his shoulders. We slept at Zeidy's house that night.\n\nAccount B, a town report: The river rose six feet in two hours. About 200 homes were flooded. The water went down by Thursday.",
+      "q": "What does the boy's diary care about most?",
+      "choices": [
+       "How fast the river rose that day",
+       "What happened to his own family",
+       "How many homes in town got wet"
+      ],
+      "answer": "What happened to his own family",
+      "proof": [
+       "Abba carried my baby brother out on his shoulders.",
+       "We slept at Zeidy's house that night.",
+       "The flood came up to our porch."
+      ],
+      "hint": "Numbers are in the town report. What does the boy keep telling about?"
+     }
     },
     {
      "q": "Which fact do both accounts share?",
      "choices": [
-      "Both name the same place and day where it ended.",
+      "The place and the day it ended.",
       "Strong winds spread the flames.",
       "Tatty baked challah for the street."
      ],
-     "answer": "Both name the same place and day where it ended.",
+     "answer": "The place and the day it ended.",
      "proof": [
       "On Monday the fire stopped at the Jones Falls, and our bakery was saved.",
       "On Monday, it was finally stopped at the Jones Falls."
@@ -519,16 +535,33 @@
      "slot": "same",
      "label": "Both:",
      "icon": "glass",
-     "kind": "shared fact (proofAll)"
+     "kind": "shared fact (proofAll)",
+     "twin": {
+      "text": "Account A, a man's memory: I was eight when the big snow came. It was so deep that Abba could not open our door. On Tuesday the plows finally reached our street.\n\nAccount B, a history book: Three feet of snow fell in one night. Schools closed for a week. Plows reached the side streets on Tuesday.",
+      "q": "Which fact do both accounts share?",
+      "choices": [
+       "Abba could not get the front door open.",
+       "Schools stayed closed for a whole week.",
+       "Both tell the day the plows came."
+      ],
+      "answer": "Both tell the day the plows came.",
+      "proof": [
+       "On Tuesday the plows finally reached our street.",
+       "Plows reached the side streets on Tuesday."
+      ],
+      "proofAll": true,
+      "partNote": "Yes, one account tells it. Now find it in the other one.",
+      "hint": "Check each fact. Is it in Account A and also in Account B?"
+     }
     },
     {
      "q": "Which account would you trust for why the fire spread so fast?",
      "choices": [
-      "The history book: it explains how the fire moved.",
+      "The history book: it tells the cause.",
       "The memory: he lived right there as a boy.",
       "The memory: it tells the day the fire stopped."
      ],
-     "answer": "The history book: it explains how the fire moved.",
+     "answer": "The history book: it tells the cause.",
      "proof": [
       "Strong winds carried the flames from block to block."
      ],
@@ -538,7 +571,21 @@
      "slot": "trust",
      "label": "Trust for why:",
      "icon": "glass",
-     "kind": "which account to trust (trap: being there)"
+     "kind": "which account to trust (trap: being there)",
+     "twin": {
+      "text": "Account A, a boy's letter: The lights in our shul went out during Maariv. We finished davening by flashlight.\n\nAccount B, the power company: A tree branch fell on a wire on Elm Street. It cut the power to 400 homes for two hours.",
+      "q": "Which account would you trust for why the lights went out?",
+      "choices": [
+       "The boy: he was right there in the shul.",
+       "The power company: it found what broke.",
+       "The boy: he tells when the lights went out."
+      ],
+      "answer": "The power company: it found what broke.",
+      "proof": [
+       "A tree branch fell on a wire on Elm Street."
+      ],
+      "hint": "Being there is not the same as knowing the cause. Which account tells what broke?"
+     }
     }
    ]
   },
