@@ -174,6 +174,6 @@ You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS)
 ## HANDOFF (one block per lane; write your branch, what is done, the exact next step)
 - Lane 1:
 - Lane 2:
-- Lane 3:
+- Lane 3: see `docs/world-home/HANDOFF-LANE3.md` (branch `claude/wonderful-gauss-wdxtyo`).
 - Lane 4:
 - Lane 5:
