@@ -32,7 +32,7 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
    - A response in under 0.1 s.
    - On a landing, a short freeze (hit-stop), a small camera kick, sparks or dust, and layered sound.
    - A right answer feels great; a run of right answers feels better and better (streak sounds that climb, the world reacting).
-6. **A miss costs, and is never more fun than a right answer** (rules 15 and 20, HoS 2026-12-18). He goes back 1-3 steps and answers them again (or loses his streak, or gets another question on the same skill); the miss lasts about a second, quieter than a right answer, with no fall-and-climb show; he sees what was wrong at once. Score 4 only if the wrong-on-purpose test passes: 10 wrong answers in a row are slower, duller and further from the goal than 10 right.
+6. **A miss costs, and is never more fun than a right answer** (rules 15 and 20, HoS 2026-12-18). He goes back 1-3 steps and answers them again (or loses his streak, or gets another question on the same skill); the miss lasts about a second, quieter than a right answer, with no fall-and-climb show; it stops what he enjoys for a moment (Midbar Dash: he bangs into the wrong door, stops, and starts again slowly; Snowline: he wipes out and pushes off slowly again); he sees what was wrong at once. Score 4 only if the wrong-on-purpose test passes: 10 wrong answers in a row are slower, duller and further from the goal than 10 right.
 7. **Something new every few levels.**
    - A new move, place or twist every 3-5 levels.
    - A surprise (a hidden crystal, a secret path, a guest character).
@@ -84,6 +84,7 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
 | The Switch Yard (2026-12-17, d83cb80b) | 2 | 2 | 2 | 2 | 3 | 2 | 3 | 4 | 2 | 3 | no | `reviews/switch-yard-great.md` |
 | The Case Files RE-SCORE (2026-12-17 16:05, 5ec74831d, library sound in) | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 4 | 4 | 4 | no | `reviews/case-files-great.md` |
 | The Case Files (2026-12-17, 0b3d78a9) | 3 | 3 | 3 | 3 | 4 | 2 | 4 | 4 | 2 | 4 | no | `reviews/case-files-great.md` |
+| Snowline RE-SCORE (2026-12-18 05:28, SNOW-GDIR-2: tricks, movement, sound, story, REV3) | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | yes | `reviews/snow-gdir-2-rev3.json` |
 | Snowline RE-SCORE (2026-12-17 15:45, 1042eb5d5, GDIR change 1 in) | 3 | 3 | 3 | 4 | 3 | 3 | 4 | 4 | 2 | 3 | no | `reviews/snowline-great.md` |
 | Snowline (2026-12-17, d8eec0fd; feel not measured) | 3 | 3 | 3 | 4 | 3 | 3 | 4 | 4 | 2 | 3 | no | `reviews/snowline-great.md` |
 | Midbar Dash RE-SCORE (2026-12-17 16:25, d4d649f8f, Order 9 boys in) | 4 | 3 | 4 | 4 | 3 | 4 | 4 | 4 | 3 | 4 | no | `reviews/midbar-dash-great.md` |
