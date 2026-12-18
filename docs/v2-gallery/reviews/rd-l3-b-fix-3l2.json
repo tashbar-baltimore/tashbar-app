@@ -92,14 +92,15 @@
    },
    "wrong_answers": [],
    "notes": [
-    "Both alts in. Small (unused tiles are allowed): 'You write!' (from 'You are right!' + write) and 'Abba says you write.' are short right lines a boy is unlikely to build; add them to alt at the next touch to be safe."
+    "Both alts in. Small (unused tiles are allowed): 'You write!' (from 'You are right!' + write) and 'Abba says you write.' are short right lines a boy is unlikely to build; add them to alt at the next touch to be safe.",
+    "CORRECTION (3L2, 02:52 UTC, MISTAKES 104): the note above was wrong. 'You write!' and 'Abba says you write.' keep the wrong word, so they must never go in alt; a Fix it build whose wrong word can tag on becomes a tap on the wrong word (RD did this in b1982589d)."
    ]
   }
  },
  "result": "Needs work: 1 WRONG ANSWER (r3-6 check build: decoy 'two' makes 'The two boys run to the bell.', true). r3-7, r3-8, r3-9 Pass.",
  "top3_for_builder": [
   "r3-6 check build: change the decoy or add 'The two boys run to the bell.' and 'Two boys run to the bell.' to alt; re-run G2ONLY r3-6.",
-  "r3-9: add 'You write!' and 'Abba says you write.' to alt (safety).",
+  "r3-9: done by RD as taps (MISTAKES 104); ignore my earlier 'add to alt'.",
   "When a fix changes a decoy, re-run the tag-on scan on that line with the story's numbers and names."
  ]
 }
