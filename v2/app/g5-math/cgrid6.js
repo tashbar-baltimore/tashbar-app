@@ -3,7 +3,7 @@
    Builds on g4-math/grid5 (name and plot a point: across first, then up).
    Story: the class pushka; each week the boys put in the same amount, and Rebbe keeps a chart.
    Method (RULES 18): the rule, then a table of x and y, then the pairs (x, y), then the dots. Two rules from 0: compare each pair.
-   Kinds: pad (a missing y in a table; y for a far x), plot (the next point of a rule), pick (which rule made these points; how two rules compare), who.
+   Kinds: pad (a missing y in a table; y for a far x; the parim of Sukkos, a Torah Math word problem: 13, then 1 fewer each day), plot (the next point of a rule), pick (which rule made these points; how two rules compare), who.
    Two-right test: a rule pick's decoys each miss at least one shown point; the three rules are different; in two rules, B is k times A
    for every pair and each decoy fails on a shown pair; every plotted y is 10 or less so it is on the grid.
    Mistake met head-on: "times 2" done as "add 2" (1, 2, 3 -> 3, 4, 5). Big moment: the pushka chart, five steps. */
@@ -68,6 +68,10 @@
       return { kind: 'pick', say: 'Look at each pair. Which is true?', show: two(p, k),
         opts: ['Each B is ' + k + ' times A.', 'Each B is ' + k + ' more than A.', 'Each A is ' + k + ' times B.'], right: 0, n: 'B is ' + k + ' times A', short: 'two add ' + p + ' add ' + k * p,
         why: p + ' × ' + k + ' = ' + k * p + '. ' + 2 * p + ' × ' + k + ' = ' + 2 * k * p + '. <b>Each B is ' + k + ' times A.</b> ' + k + ' more fails at 0.' }; },
+    /* Torah Math (canva.md, 2L): the parim of Sukkos, 13 on the first day and 1 fewer each day (Bamidbar 29) */
+    parim: function () { var d = R(4, 7);
+      return { kind: 'pad', n: 14 - d, max: 2, say: 'How many parim on day ' + d + '?', show: '<div class="tstory">On Sukkos, 13 parim (bulls) were brought on day 1. Each day had 1 fewer.</div>' + B('13, 12, ...'),
+        short: 'parim day ' + d, why: 'Rule: take away 1 each day. Day ' + d + ': 13 − ' + (d - 1) + ' = <b>' + (14 - d) + '</b>.' }; },
     /* the pushka story: the same amount each week, from 0 */
     story: function () { var a = R(2, 3), w = R(4, 9), bx = R(0, 1);
       return { kind: 'pad', n: a * w, max: 2, say: 'How many dollars after week ' + w + '?', show: '<div class="tstory">Each week the class puts $' + a + ' in the pushka. It starts at $0.</div>' + table({ t: 'times', a: a }, [1, 2, 3], -1, 'Week', '$'),
@@ -76,7 +80,7 @@
   var LEVELS = [
     { name: 'Level 1: the table', n: 6, gen: function (k) { return [I.tab, I.next, I.tab, I.which, I.next, I.tab][k](); } },
     { name: 'Level 2: the points', n: 6, gen: function (k) { return [I.which, I.next, I.far, I.which, I.tab, I.next][k](); } },
-    { name: 'Level 3: two rules', n: 6, gen: function (k) { return [I.two, I.far, I.story, I.two, I.which, I.story][k](); } }
+    { name: 'Level 3: two rules', n: 6, gen: function (k) { return [I.two, I.far, I.story, I.two, I.parim, I.story][k](); } }
   ];
   var checkSet = function () { return [I.tab(), I.next(), I.which(), I.far(), I.two(), I.story()]; };
   var S = [], bx = { stars: 1 };

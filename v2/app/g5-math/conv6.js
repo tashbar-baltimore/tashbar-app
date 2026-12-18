@@ -4,7 +4,7 @@
    Story: building the sukkah with Abba: boards in feet and inches, rope in yards, and a line plot of the screws in eighths of an inch.
    Method (RULES 18): big to small, times by how many small in one big; small to big, divide by it; what does not make a whole big unit is left over.
    On the line plot: each X is one screw; add the lengths of all the X's as eighths; longest take away shortest.
-   Kinds: pad (big to small; small to big; a half unit; what is left over; an X count; the total of the X's; longest take away shortest; how many longer than 4/8),
+   Kinds: pad (big to small; small to big; a half unit; what is left over; an X count; the total of the X's; longest take away shortest; how many longer than 4/8; a shaah zmanis, a Torah Math word problem: hours to minutes, then ÷ 12),
    pick (times or divide), who.
    Two-right test: every small-to-big number divides with nothing left; a left-over item names the whole units, so one number fits; the
    times-or-divide pick has one right (the other two give a wrong number); on a line plot the longest and the shortest have X's.
@@ -64,6 +64,10 @@
     total: function (d) { d = d || lp(); var parts = d.c.map(function (k, i) { return k ? k + ' × ' + (i + 1) : ''; }).filter(Boolean);
       return { kind: 'pad', n: d.tot, max: 2, say: 'Put all the screws end to end. How long?', show: plot(d) + B(Q + '/8 inch'), short: 'total ' + d.c.join(''),
         why: 'Add the eighths: ' + parts.join(' + ') + ' = <b>' + d.tot + '/8</b> inch.' }; },
+    /* Torah Math (canva.md, 2L): a shaah zmanis is 1/12 of the daylight; hours to minutes, then share by 12 */
+    zman: function () { var h = R(9, 15);
+      return { kind: 'pad', n: h * 5, max: 2, say: 'How many minutes is one shaah zmanis?', show: '<div class="tstory">Today the daylight is ' + h + ' hours. A shaah zmanis is 1/12 of the daylight.</div>' + B('1 hour = 60 minutes'),
+        short: 'zman ' + h, why: h + ' hours = ' + h + ' × 60 = ' + h * 60 + ' minutes. ' + h * 60 + ' ÷ 12 = <b>' + h * 5 + '</b> minutes.' }; },
     /* how many are longer than 1/2 inch (4/8) */
     more: function () { var d; do { d = lp(); } while (d.c[4] + d.c[5] === 0); var n = d.c[4] + d.c[5];
       return { kind: 'pad', n: n, max: 2, say: 'How many screws are longer than 4/8 inch?', show: plot(d), short: 'more ' + d.c.join(''),
@@ -72,7 +76,7 @@
   var LEVELS = [
     { name: 'Level 1: big and small', n: 6, gen: function (k) { return [I.down, I.op, I.up, I.down, I.count, I.up][k](); } },
     { name: 'Level 2: halves and leftovers', n: 6, gen: function (k) { return [I.half, I.left, I.op, I.diff, I.half, I.left][k](); } },
-    { name: 'Level 3: the line plot', n: 6, gen: function (k) { return [I.total, I.up, I.diff, I.more, I.left, I.total][k](); } }
+    { name: 'Level 3: the line plot', n: 6, gen: function (k) { return [I.total, I.up, I.diff, I.more, I.zman, I.total][k](); } }
   ];
   var checkSet = function () { return [I.down(), I.up(), I.half(), I.left(), I.diff(), I.total()]; };
   var S = [], bx = { stars: 1 };
