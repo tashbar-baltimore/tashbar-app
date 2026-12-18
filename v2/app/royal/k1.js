@@ -4,7 +4,7 @@
    and behind the golden door finds a garden path: one big stone per real game or lesson, in skill order, the next stone glowing.
    Art from the shared library (art/), named here so v2/build.js copies it:
    /pics/kk-courtyard.webp /pics/kk-garden-open.webp /pics/world-r-ari-stand.webp /pics/ycb-ic-lock.webp
-   /pics/ycw-ic-trail.webp /pics/ycw-ic-bank.webp /pics/ycw-ic-talk.webp
+   /pics/ycw-ic-trail.webp /pics/ycw-ic-bank.webp
    Plain DOM and CSS (no 3D), so it runs on every Chromebook and phone; kit buttons only (.gold, .quiet from index.html). */
 
 /* ---------- who gets it: the grade comes from the server, never a guess ---------- */
@@ -30,14 +30,13 @@ export function k1Stones(assigned, packs, done, peek = 3) {
 }
 
 /* ---------- the castle front: kk-courtyard (1100 x 619) until picture order 14's measured castle arrives ----------
-   Door boxes measured on the picture, as [left, top, right, bottom] fractions. Blue and purple stay painted doors: no name, no glow, no tap. */
+   Door boxes measured on the picture, as [left, top, right, bottom] fractions. Blue, purple and red stay painted doors: no name, no glow, no tap (HoS 2026-12-18: no My Rebbe for K-1). */
 export const FRONT = {pic:'kk-courtyard', w:1100, h:619,
-  doors:{path:[.414, .170, .586, .565], jar:[.052, .457, .123, .703], rebbe:[.886, .457, .955, .703]},
+  doors:{path:[.414, .170, .586, .565], jar:[.052, .457, .123, .703]},
   steps:[.5, .64]};   /* where the gold Start plaque stands: the middle of the marble steps */
 export const DOORS = [
   {id:'jar', name:'My Jar', ic:'ycw-ic-bank'},
-  {id:'path', name:'My Path', ic:'ycw-ic-trail'},
-  {id:'rebbe', name:'My Rebbe', ic:'ycw-ic-talk'}];
+  {id:'path', name:'My Path', ic:'ycw-ic-trail'}];
 
 const CSS = `
 .k1{position:fixed;inset:0;overflow:hidden;background:#BFE3F7;font-family:var(--sans,system-ui,sans-serif);color:#2A1A00;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -185,7 +184,7 @@ export function createK1(root, opts) {
       const cls = s.state === 'locked' ? 'shake' : 'bob'; b.classList.remove(cls); void b.offsetWidth; b.classList.add(cls);
     }
   });
-  on(el, 'keydown', e => { if (view === 'front' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const i = DOORS.findIndex(d => d.id === focus), j = Math.max(0, Math.min(2, i + (e.key === 'ArrowRight' ? 1 : -1))); focus = DOORS[j].id; const t = el.querySelector(`.k1-door[data-door=${focus}]`); if (t) t.focus(); } });
+  on(el, 'keydown', e => { if (view === 'front' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const i = DOORS.findIndex(d => d.id === focus), j = Math.max(0, Math.min(DOORS.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1))); focus = DOORS[j].id; const t = el.querySelector(`.k1-door[data-door=${focus}]`); if (t) t.focus(); } });
   let rt = null; on(window, 'resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (view === 'front') front(); else if (view === 'path') path(); }, 150); });
 
   return {

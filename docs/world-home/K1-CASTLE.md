@@ -26,16 +26,14 @@ HoS 2026-12-18: "We should get a new castle, a much more kindergarten and grade 
 
 ## 4. What he sees: his castle front
 - **The picture:** the Kriyah Kingdom courtyard (`kk-courtyard`): a big golden door up a few marble steps, a fountain, and four colored side doors (green, blue, purple, red) under blue and colored banners. It is rounder, brighter and friendlier than the big palace, and every door is big. Until the measured K–1 castle front of picture order 14 arrives, `kk-courtyard` is the front; the app copy already softens the faint carved marks on the arch band.
-- **Fewer, bigger doors (three live, two quiet):**
+- **Fewer, bigger doors (two live, three quiet; HoS 2026-12-18: My Jar yes, no My Rebbe: "They usually don't have a Rebbe"):**
 
 | Door | What it opens | How he knows (pictures first) |
 |---|---|---|
 | The big golden door, middle | **My Garden Path** (his learning) | The floating path icon `ycw-ic-trail` above it (already the "My Path" icon in My Learning; reused, not changed); a short carved name "My Path". When he has work today it is his **Morning Door**: warm light under it and the one gold Start plaque on its step (lane 3's Morning Door, same rule). |
 | Green door, left | **My Jar** (his money jar and prizes: the Bank and the Store rooms that work today) | The floating bank icon `ycw-ic-bank` (reused, as at the big palace's My Money door). Carved name "My Jar". |
-| Red door, right | **My Rebbe** (Talk to my Rebbe, the room that works today; for a K boy it is the recorded-voice or picture way only, never typing) | The floating talk icon `ycw-ic-talk` (reused, as on Talk to my Rebbe). Carved name "My Rebbe". |
-| Blue and purple doors | Nothing yet | They stay painted doors: no glow, no name, no icon, and a tap does nothing. Never "Coming to 2.0" for a five-year-old. |
+| Blue, purple and red doors | Nothing yet | They stay painted doors: no glow, no name, no icon, and a tap does nothing. Never "Coming to 2.0" for a five-year-old. |
 
-  - **HOS QUESTION:** for K–1, the middle door (his path) plus My Jar and My Rebbe; is that right, or a different second and third door (for example a Games door with his free play)?
 - **Names a little boy can read:** at most two short words, the biggest letters on the Royal Road (at least 28 px tall on a Chromebook), each under its floating icon, so the picture carries it and the word follows.
 - **Calm life:** the fountain sprays, the banners move, a dove now and then (lane 2's `life.js`, reused); all of it stops with "reduce motion".
 - **Phones:** the same door-by-door view as the big palace (close on one door, swipe or arrows, tap to go in); the arrows show only at the doors.

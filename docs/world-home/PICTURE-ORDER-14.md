@@ -14,7 +14,8 @@ Searched first (art rule a): the Kriyah Kingdom set (`kk-*`) has a courtyard wit
 | 3 | world-k1-stone.png | 1536 x 512 (3 frames of 512 x 512), transparent | One big round stepping stone seen from slightly above, in three states, same size and place in each frame: (a) smooth cream marble with a thick polished gold rim, plain; (b) the same stone glowing softly from within, warm golden light around its rim; (c) the same stone with a small raised gold star set in its middle. Each stone is empty in the middle (the app puts a picture there) except the star in (c). Transparent background, no shadow, no text. |
 
 ## How it fits the app (`v2/app/royal/k1.js`)
-- 1: the K–1 castle front. The app measures the three doorways (like `GM` for the big palace, kept in a json with the picture), names them on the blank bands, lights the door he points at and swings its leaves open. The floating icons (`ycw-ic-trail`, `ycw-ic-bank`, `ycw-ic-talk`) float above the doors, unchanged.
+- HoS 2026-12-18: no My Rebbe for K–1, so the red door of picture 1 stays a quiet painted door (no name, no glow) until something for little boys goes there.
+- 1: the K–1 castle front. The app measures the three doorways (like `GM` for the big palace, kept in a json with the picture), names them on the blank bands, lights the door he points at and swings its leaves open. The floating icons (`ycw-ic-trail`, `ycw-ic-bank`) float above the doors, unchanged.
 - 2: the garden path behind the stones; each clearing holds one stone, in skill order from the bottom.
 - 3: the stones: (a) assigned, not yet; (b) the next one, glowing; (c) done. A locked stone is (a), dimmed, with the little gold lock icon (`ycb-ic-lock`) on it.
 
