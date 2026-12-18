@@ -6,6 +6,8 @@
    Two-right test: every 'who / where' item in a little mystery has one answer its clue points to and two with no clue; in the story,
    places they look and find no Hop are never right; write/right blanks offer write, right and ride, each blank pinned (a pen or a
    list: write; correct or a turn: right).
+   Fix it: a Fix it build has one answer, the shown line with the one word fixed (reviews rd-l3-b-fix2-2l); where right/write
+   could tag onto the line, the item is a tap on the wrong word instead.
    Who's right?: Avi (we), Tzvi Hirsch (L2), Dovid (check). Builds on: Level 3, Lesson 8 (a mashal). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
@@ -21,7 +23,7 @@ var CH = [
   'Shmuli says, “Abba, look in your hat!” Abba lifts it. There is Hop, snug inside. “You are right!” says Abba. “Good job.”'
 ];
 GRU({
-  id: 'rd-r3-9', code: 'RDG.L03.09', game: { game: 'word-tower', skill: 'RDG.L03.09' }, shufPicks: true, alt: { 'I write a list.': ['I write a list right.'], 'Abba says you are right.': ['Abba says you write right.', 'Abba says you write.'], 'You are right!': ['You write!'] },
+  id: 'rd-r3-9', code: 'RDG.L03.09', game: { game: 'word-tower', skill: 'RDG.L03.09' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can find the clues and solve a mystery.',
   builds: 'Level 3, Lesson 8: a mashal',
@@ -84,7 +86,7 @@ GRU({
       P('What is the next clue?', '', ['Hop hops to the bench.', 'Shmuli has a list for Abba.', 'The flour is white.'], 0, '<b>Hop hops to the bench</b>, by the hat.', { to: 'Clue 2: Hop hops to the bench.' }),
       P('What is the best clue?', '', ['The hat jumps.', 'Eli comes in.', 'Abba checks his coat.'], 0, 'Hats can not jump: <b>the hat jumps</b>.', { to: 'Clue 3: the hat jumps!' }),
       P('So where is Hop?', '', ['in Abba\'s hat', 'in the bag of flour', 'in the pan'], 0, 'Put the clues together: <b>in Abba\'s hat</b>.', { to: 'Hop is in the hat!' }),
-      B('Abba says you are right.', 'Fix it. Build it.', 'Not wrong: <b>right</b>.', ['write'], { show: fixit('Abba says you are write.') }),
+      T('Abba says you are write.', ['write'], 'Tap the wrong word.', 'Not wrong: it should be <b>right</b>. Abba says you are right.'),
       So('Sort them.', ['a clue to where Hop is', 'the mystery', 'not a clue'], [['The hat jumps.', 0], ['Hop hops to the bench.', 0], ['Where is Hop?', 1], ['Hop is not on his mat.', 1], ['Eli has rolls.', 2], ['The pan has a lid.', 2]], 'Clues: <b>the hat jumps; Hop hops to the bench</b>. The mystery: <b>where is Hop?</b>')
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda has an answer. What went wrong?', wrote: 'Yehuda says: <b>Hop is in the flour.</b>',
@@ -107,7 +109,7 @@ GRU({
     P('Why does Hop go in the hat?', CH[0], ['He likes warm, dark spots.', 'He wants a warm roll to eat.', 'He is wet.'], 0, 'It says: Hop likes to nap in <b>warm, dark spots</b>.'),
     P(WF, '<b>Turn ___ at the shop.</b>', ['right', 'write', 'bright'], 0, 'Not left: <b>right</b>.'),
     P('Where was Dov?', 'Dov has sand in his shoes and a pail.', ['at the beach', 'in shul', 'in bed with a cold'], 0, 'Sand and a pail: <b>at the beach</b>.'),
-    B('I write a list.', 'Fix it. Build it.', 'With a pen: <b>write</b>.', ['right'], { show: fixit('I right a list.') }),
+    T('I right a list.', ['right'], 'Tap the wrong word.', 'With a pen: it should be <b>write</b>. I write a list.'),
     P('What does Abba say to Shmuli?', CH[7], ['You are right!', 'Go to bed.', 'Eat a roll with jam.'], 0, 'Abba says: <b>You are right!</b>'),
     P('How do you solve a mystery?', '', ['Put the clues together.', 'Guess fast and do not look.', 'Ask Hop.'], 0, '<b>Put the clues together.</b>')
   ],
