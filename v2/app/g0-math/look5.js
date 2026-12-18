@@ -38,7 +38,7 @@
     return { kind: 'findall', say: 'Tap every card with ' + n + ' dots.', cards: shuffle(cards), find: find, n: n, short: 'every ' + n, why: 'The cards with ' + n + ' dots look different. Each one has <b>' + n + '</b>.' }; };
   var shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = R(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   /* put n counters (ten frame, five boxes) */
-  var put = function (n, say) { var it = G1M.add(0, n, say || 'Put ' + n + '.', 'Put one in each box until you have <b>' + n + '</b>.'); it.cells = 10; it.qsay = 'How many?'; return it; };
+  var put = function (n, say) { var it = G1M.add(0, n, say || 'Put ' + n + '.', 'Put one in each box until you have <b>' + n + '</b>.'); it.cells = 10; it.qsay = 'How many?'; it.cue = ''; return it; };   /* no '0 + n': adding is not taught yet (MISTAKES 6) */
   /* write how many (scattered counters to tap, then the keypad) */
   var cnt = function (n, say) { var o = []; for (var i = 0; i < n; i++) o.push([18 + (i % 3) * 32 + R(-6, 6), 25 + Math.floor(i / 3) * 45 + R(-6, 6)]);
     return { kind: 'scat', n: n, sz: 16, pos: o, say: say || 'How many? Tap the number.', short: 'write ' + n, why: 'There are <b>' + n + '</b>.' }; };

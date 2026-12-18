@@ -1117,6 +1117,13 @@
       "game": "K Numbers, Unit 2: Count and jump"
      },
      {
+      "skill": "Count things to 10: one touch each, the last number is how many",
+      "lesson": "/g0-math/count10.html",
+      "source": "1.0 K Numbers (Count the Stars, MATH.NUM.L01.02) and 2.0 K Numbers Unit 3; K-1 ladder rung K-M3 (docs/v2-all/K1-MOVE.md)",
+      "code": "MATH.NUM.L01.02",
+      "game": "K Numbers, Unit 3: Give me"
+     },
+     {
       "skill": "Numbers 11 to 20: 10 and some more",
       "lesson": "/g0-math/teen.html",
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
