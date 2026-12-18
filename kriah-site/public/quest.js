@@ -135,7 +135,7 @@ function next(){
   const F = Q.W.front, stage = F.querySelector('.qstage'), ad = F.querySelector('.qadult'); ad.hidden = true; ad.innerHTML = ''; delete ad.dataset.done;
   stage.querySelectorAll('.qcard:not(.out)').forEach(old => { old.classList.add('out'); setTimeout(()=>old.remove(), 500); });   // every card still showing (a quick tap can leave two)
   setPhase(s.ph);
-  const first = Q.steps.findIndex(x=>x.ph===s.ph && !x.win===!s.win) === Q.k-1;   // HEART's wins open the warm-up with their own line
+  const first = s.type!=='stretch' && Q.steps.findIndex(x=>x.ph===s.ph && !x.win===!s.win && x.type!=='stretch') === Q.k-1;   // CLEAR-4: after the stretch, the check still opens with its own line   // HEART's wins open the warm-up with their own line
   if(first) say(s.win ? 'You know these. Read them!' : {review:'First, a warm-up. Read me these!', meet:null, ido:'Watch me first. Listen.', wedo:'Now together with me!', youdo:'Now you read!', words:'Real words now!', check:'Show me you have it!'}[s.ph] || Q.L.hook);
   ({read, meet, model, together, stretch, end, breathe})[s.type](s, stage, ad, F); lift(F, null);
 }
