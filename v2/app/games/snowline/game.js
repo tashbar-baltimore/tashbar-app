@@ -13,7 +13,8 @@ const B = window.SNOWBANK, HP = window.SNOWHELP, S = window.STAGE, esc = HP.esc;
 const SP = (x) => S.speak(HP.spoken(x));
 /* J4 review 5 MUST 3: the race story is read aloud too. It waits its turn after the gate's word (no cancel), and the next gate's word may cut it */
 const TELL = (x) => { const t = HP.spoken(String(x || '').replace(/<[^>]+>/g, '')); (S.told = S.told || []).push(t); if (S.mute || !window.speechSynthesis || !t) return;
-  try { const u = new SpeechSynthesisUtterance(t), vs = speechSynthesis.getVoices(), v = vs.find((v) => /en-US/.test(v.lang) && /Google|Natural|Male/.test(v.name)) || vs.find((v) => /^en/.test(v.lang)); u.rate = 0.92; if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {} };   /* every line he hears goes through spoken(): no symbol read aloud (J4 review 3) */
+  try { const vs0 = speechSynthesis.getVoices(); if (!vs0.length) return;   /* no voice (a test browser): queue nothing */
+    const u = new SpeechSynthesisUtterance(t), vs = vs0, v = vs.find((v) => /en-US/.test(v.lang) && /Google|Natural|Male/.test(v.name)) || vs.find((v) => /^en/.test(v.lang)); u.rate = 0.92; if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {} };   /* every line he hears goes through spoken(): no symbol read aloud (J4 review 3) */
 /* J4 review 2: banners never stack: one at a time, the next waits; a small one (Big air, Tuck, Through it) is dropped if another is up */
 { const ban = S.banner.bind(S), bq = []; let draining = false;
   const drain = () => { if (!bq.length) { draining = false; return; } if (document.querySelector('.st-banner')) return setTimeout(drain, 150); ban(bq.shift()); setTimeout(drain, 200); };
@@ -315,7 +316,7 @@ function stretchStart() {
   /* J4 review 2: a real race. He moves one step on every right gate in the stretch (a gate that comes back too), so a miss costs only its time.
      The sled needs his clean time plus about one missed gate: clean wins clearly, one miss is a close finish, two lose. Crystals from the twist: a head start. */
   const head = (Math.min(3, R.crystals || 0) + (R.caught ? 1 : 0)) * 0.25 * C * 1000;   /* caught the sled at the twist: one more step of head start */
-  R.stretch = { got: 0, t: -head, last: W.clock(), done: false, ms: Math.round((STRETCH * C + 1.15 * M) * 1000), C: C * 1000 };
+  R.stretch = { got: 0, t: -head, last: W.clock(), done: false, ms: Math.round((STRETCH * C + 1.4 * M) * 1000), C: C * 1000 };
   if (head) setTimeout(() => S.banner(innerWidth < 600 ? '<b>A head start!</b>' : R.crystals ? '<b>' + R.crystals + (R.crystals === 1 ? ' crystal' : ' crystals') + (R.caught ? ' and the catch' : '') + ':</b> a head start!' : '<b>You caught it before:</b> a head start!'), 1700);
   TELL('Final stretch! Beat the sled to the hollow.'); S.banner(innerWidth < 600 ? '<b>Final stretch!</b> ' + STRETCH + ' right gates.' : '<b>Final stretch!</b> Beat the sled to the hollow: ' + STRETCH + ' right gates.'); SFX.bells(); SFX.music('game-music-boss');   /* a short line on a phone (review 3); the driving loop for the race */
   const el = document.createElement('div'); el.className = 'sl-race'; el.id = 'race';
@@ -359,7 +360,7 @@ function passed(ok) {
     if (!it.again) chaseStep(false);
     R.streak = 0; W.tuck(false); SFX.wind(true, 0.04); SFX.whump(); S.wrong(spot()); setTimeout(hud, 160); SFX.level(0); if (R.stretch && !R.stretch.done) SFX.bells();   /* the sled's bells close in after a miss in the final stretch */
     if (!it.again) {   /* at most two more tries: the same gate soon, then a new gate with the same rule */
-      const L = B.level(it.lv), inRun = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i)), all = L.items.map((x, i) => i).filter(i => i !== it.i), fresh = all.filter(i => !inRun.has(i)), others = fresh.length ? fresh : all, j =   /* J4 review 1: never a gate still waiting in this run (WS1#37 came twice in a row) */ others.length ? others[Math.floor(Math.random() * others.length)] : it.i;
+      const L = B.level(it.lv), inRun = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i).concat(R.again.filter(a => a.it.lv === it.lv).map(a => a.it.i))),   /* review 6: nor one already waiting to come back */ all = L.items.map((x, i) => i).filter(i => i !== it.i), fresh = all.filter(i => !inRun.has(i)), others = fresh.length ? fresh : all, j =   /* J4 review 1: never a gate still waiting in this run (WS1#37 came twice in a row) */ others.length ? others[Math.floor(Math.random() * others.length)] : it.i;
       R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j), more: true });
     }
     const qc = $('#card'); if (qc) qc.style.visibility = 'hidden';   /* J4 review 1: the question card never peeks out under the miss card */
