@@ -1,0 +1,20 @@
+{
+ "id": "SKY-L8-C-FIX",
+ "batch": "SKY-L8-C-FIX (The Sky Bridges NL, 6 new 'Next step' cards for 1L3's note)",
+ "reviewer": "independent (built none of the Sky Bridges levels): session_01RHWB483mkBjRKNyHvbWJFX, REV-3",
+ "date": "2026-12-18",
+ "kind": "game step",
+ "version": "after 81de49b78",
+ "verdict": "Pass",
+ "scores": {
+  "look": 4,
+  "correctness": 5,
+  "excitement": 4,
+  "fun": 4,
+  "feel": 4,
+  "skill": 5
+ },
+ "wrong": [],
+ "checked": "Worked the 6 new cards (NL 24-29) by hand: 5, 8, 11, 14 -> step 3; 2, 8, 14, 20 -> 6; 4, 13, 22, 31 -> 9 (linear, the same step); 4, 7, 13, 25 -> 24; 7, 12, 22, 42 -> 40; 7, 11, 19, 35 -> 32 (the steps double). Every key right, one right answer each; the step is never the last y; slips are nonlin9's own (the next y for a linear row: 17, 26, 40; the same step again for a doubling row: 12, 20, 16). He must see whether the steps stay or double to get the number, and the why line names linear or not: 1L3's note is met. 'Step' is the lesson's word (nonlin9: 'the same step each time', 'The steps grow'). The other 24 NL cards unchanged and still right. Played ?lv=NL at 390x844 and 1366x768: new cards came as type and Check the beam turns (the friend's beam 40 for 'Next step', a real slip), card on two lines at 390, 0 page errors.",
+ "notes": []
+}
