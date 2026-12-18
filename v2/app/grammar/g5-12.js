@@ -26,7 +26,7 @@ GRU({
   skill: 'I can tell a common noun from a proper noun.',
   builds: 'Level 5, Lesson 3: subjects and predicates',
   game: { game: 'switch-yard', skill: 'GRAM.L05.10' },
-  alt: {},
+  alt: { 'The storm came on Tuesday.': ['On Tuesday the storm came.'], 'We got home on Thursday.': ['On Thursday we got home.'] },   /* other right orders (GRAM-G5-C review, 3L4): a time or place phrase moved to the front or back; FIX4 */
   photos: [['/pics/core-c45-b5-ch9.webp', 'Captain Turner shakes hands with the boys; Cody beside him'], ['/pics/core-c45-b5-ch2.webp', 'The workboat in steep waves; Reb Shimon on the radio'], ['/pics/core-c45-b5-cover.webp', 'A screwpile lighthouse in a stormy bay at night']],
   hook: { label: 'Any one, or that one?', title: 'A boat, or the Shoshana?',
     pic: '/pics/core-c45-b5-ch2.webp', alt: 'The workboat in steep waves; Reb Shimon on the radio',
@@ -46,7 +46,7 @@ GRU({
     { label: 'every word', title: 'Every word of the name', text: 'We crossed the bay. We crossed Chesapeake Bay.',
       steps: [['<b>The bay</b> can be any bay.', [3], 'hB'],
         ['<b>Chesapeake Bay</b> is one special bay.', [7, 8], 'hA'],
-        ['Each word of the name gets a capital.', [7, 8], 'hD']],
+        ['Each main word of the name gets a capital.', [7, 8], 'hD']],
       end: 'A name of two words has two capitals.' },
     { label: 'titles', title: 'A title with a name', text: 'The captain waved. Captain Turner waved.',
       steps: [['<b>The captain</b> can be any captain.', [1], 'hB'],
@@ -121,5 +121,5 @@ GRU({
     W('Who is right?', 'Which one is a common noun?', ['Yehuda', 'Shoshana<br>It is only a boat.'], ['Binyamin', 'Bay<br>It can be any bay.'], 1, '<b>Bay</b> alone can be any bay: common.', { c: ['Tzvi Hirsch', 'Chesapeake Bay<br>It has the word bay.'] })
   ],
   done: { say: 'I can tell common from proper!', pic: '/pics/core-c45-b5-cover.webp', alt: 'A screwpile lighthouse in a stormy bay at night',
-    made: 'Nosson\'s exact trip notes', home: 'Name three proper nouns in your home.' }
+    made: 'Nosson\'s exact trip notes', home: 'Name three people or places by their names.' }
 });
