@@ -42,6 +42,12 @@ Take the first row with no name, write your session and time in it, fix it, and 
    - Read: Right / Not yet, moving on by itself (already so).
    Count the grown-up's taps in a whole lesson before and after, and write both numbers in the row.
 
+7. **A miss costs him something, and is never more fun than a right answer (HoS 2026-12-18, for every game: "it can't be funner to mess
+   up ... It almost like incentivizes them to actually put the wrong answer in on purpose").** In the Warm-up Garden games and the race:
+   a miss sends him back 1-3 steps to read those again, or costs his streak; it lasts about a second, quieter than a right answer, never a
+   fun animation. The right answer is the show. Test: 10 wrong in a row must be slower and duller than 10 right. (Inside a lesson,
+   "Not yet" stays gentle: fix it right away, as now.) Rule 20 in `docs/v2-all/RULES.md` on `claude/v2-all` says it in full.
+
 When all six rows show "What he sees now", SHIP refreshes the pre-live link and writes the HoS one short note: what changed and the
 link. Then go on with your seat in section 3.
 
