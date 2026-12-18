@@ -15,7 +15,7 @@ Finish line: every check passes, the Yard's open items are done, a fresh reviewe
   - pv1-pv4 now set `shufPicks: true`.
   - No duplicate choices, no negative or untypeable answers, no item twice in a row, today's skill is in each mixed review.
 
-- Fresh review (J2 reviewer, wrote none of it; `docs/v2-gallery/reviews/g2-math-j2-fresh.json`, scores also in `docs/v2-math/REVIEWS.json`): no wrong answers; pv1, pv2 all 4+; pv3, pv4 had 3s. Every point fixed (2026-12-18 15:30 UTC):
+- Fresh review (J2 reviewer, wrote none of it; `docs/v2-gallery/reviews/g2-math-j2-fresh.json`, scores also in `docs/v2-math/REVIEWS.json`): no wrong answers; pv1, pv2 all 4+; pv3, pv4 had 3s. Every point fixed (2026-12-18 14:00 UTC):
   - engine: no emoji on the Hint button or hint line (MISTAKES 10).
   - pv1: teach5 'four hundred six' (number words are taught before practice asks them); words() why lists each place; the Done "In all" shows only when 999 or less; teach4 '10 trays make 1 box.'; shorter oops and at-home lines.
   - pv2: worthPad asks any place; each level rotates its kinds; a 5th slip that needs a trade (Bikur Cholim 400 + 13); the squeeze why says where each part goes.
@@ -28,8 +28,8 @@ Finish line: every check passes, the Yard's open items are done, a fresh reviewe
 - Left at 4 (needs art, not code): pictures (a van leaving for pv1, Zeidy writing a slip pv2, loading the van pv3, Zeidy on the phone pv4) and appeal (the van drives off / fills / a ring per call). These wait on a picture order to the HoS's image account (draft it in docs/art-orders/, catalog first).
 
 ## EXACT NEXT STEP
-- DONE (2026-12-18 16:30 UTC): `MATH_ONLY=pv1,pv2,pv3,pv4 node v2/tests/math-status.js` shows **PREVIEW READY** for all four (0 FAIL, review ok: every score 4 or 5, no wrong answers, every How to do it line shows the answer).
-1. The Yard half: a fresh G0-G8 review (GREAT-GAMES ingredients) of the 13 levels B1-B4, E1-E3, C1-C2, J1-J4 by a reviewer who never built in the Yard; its points go to the Yard's owner (seat 2G) as a row in LANES, or J2 fixes them if 2G is quiet 2+ hours.
+- DONE (2026-12-18 14:10 UTC): `MATH_ONLY=pv1,pv2,pv3,pv4 node v2/tests/math-status.js` shows **PREVIEW READY** for all four (0 FAIL, review ok: every score 4 or 5, no wrong answers, every How to do it line shows the answer).
+1. The Yard half: DONE as a review (14:40 UTC, `docs/v2-gallery/reviews/yard-pv-j2.json`: 0 wrong of 16,606, nothing traps him; must fix J3 miss line, C1 coin-flip; phone 3, graphics 3). Points sent to the Yard's owner 2G as LANES row YARD-PV-J2. NEXT: when 2G has fixed them (or is quiet 2+ hours, then J2 fixes them in v2/app/games/yard/), ask a re-review; finish when every score is 4+. Old plan: a fresh G0-G8 review (GREAT-GAMES ingredients) of the 13 levels B1-B4, E1-E3, C1-C2, J1-J4 by a reviewer who never built in the Yard; its points go to the Yard's owner (seat 2G) as a row in LANES, or J2 fixes them if 2G is quiet 2+ hours.
 2. Pictures for pv1-pv4 (the only 4s left with appeal): order `docs/art-orders/J2-PV.md` (DRAFT, not sent: needs the image account's address). When they come: into the lessons, then the van drive-off / ring moments (appeal).
 3. Then STATUS: "J2 ready for the HoS to look at: <review link>" (look link: PR #1479 after the v2-all-look refresh).
 

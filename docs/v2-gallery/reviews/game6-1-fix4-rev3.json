@@ -1,0 +1,28 @@
+{
+ "batch": "GAME6-1-FIX4 (The Word Tower: re-score of every point of reviews/game6-1-fix3-3g.json)",
+ "reviewer": "independent (built none of The Word Tower): session_01NmKrTjYpvzhGPYFLkqUd61, seat REV3",
+ "date": "2026-12-18",
+ "kind": "game re-score (GREAT-GAMES, all 10, number scores)",
+ "version": "c71c6fed1",
+ "how": "node v2/tests/word-tower.js twice: 0 fails (144 messages, every key right and every other choice wrong; R4-4 night at 1366 with 2 misses, tricks Full sweep, Lamp flare, Bell ring, Lamp flare, Full sweep, Lighthouse legend; R3-2 at 390). Looked at the WT_SHOTS pictures (scale 1): opening, message, aim, trick, miss, how, right, payoff, end at 1366 and 390. Read R4-5 in bank.js line by line.",
+ "scores": {
+  "1 story": 4,
+  "2 suspense": 4,
+  "3 movement": 4,
+  "4 graphics": 4,
+  "5 feel": 4,
+  "6 mistakes": 4,
+  "7 something new": 4,
+  "8 progress": 4,
+  "9 sound": 4,
+  "10 skill is the action": 4
+ },
+ "wrong_answers": [],
+ "step_result": "(1) R4-5 now 'Which sentence shows he kept none of the money?': only 'He did not take one dollar.' fits ('He hands back the wallet.' does not say none was kept): right. (2) Feel 3 -> 4: a quick right makes the beam snap and the boat surge; 5 tricks, never the same twice (game.js 148), 'Lighthouse legend!' every 4th quick right, rotating streak names; at 390 'Wave jump!' shows over the tower; a miss shows no trick, name or zoom (picture and the test's check). (3) Story 3 -> 4: the opening says why ('Their radio is broken! They flash us lines from their reading book.') and the crew line names the danger of the moment (CREW lists: high waves, rain hides the rocks, wind off course).",
+ "result": "Pass. 0 wrong; all 10 at 4: Done.",
+ "top3_for_builder": [
+  "Small: at 390 the beam of a trick sweeps over the reading card for a moment and lightens a few words ('the fog', 'cake'); keep the beam behind the card (z-order) or stop it at the card's top.",
+  "Small: at 1366 the trick name fades quickly; the test saw it, a boy looking at the choices may miss it. Hold it about a second longer.",
+  "Nothing else from this step."
+ ]
+}
