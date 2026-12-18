@@ -96,3 +96,8 @@
   Super sleuth! Spin!`, 0 repeats, 0 errors. `__case.tricks()` and `__case.zooming()` for tests.
 - **NEXT (exact):** the helper pre-check of the 480 lesson-level documents (fix what it finds), then ask review CASE-LL-A (the 24 levels)
   and GDIR re-score of feel (5) and new (7) with zoom and tricks (CASE-ZOOM).
+- **08:05 UTC:** helper pre-check of the 480 documents: 0 two-right, 0 wrong keys; 8 points fixed (Chanukah called a holiday, not a Yom Tov;
+  no "up" or a repeated "the" in a tapped title; g5-8 compound sentences made long; one level spells Shvat one way). Review asked: CASE-LL-A
+  (the 24 levels) and CASE-ZOOM (GDIR re-score of feel and new).
+- **NEXT (exact):** fix every point CASE-LL-A and CASE-ZOOM send back. While they wait: review a batch in the LANES queue that you did not
+  build (never Case Files). Shticks still to add if GDIR asks: "a pigeon flies off" needs a painted pigeon (order it, RULES 17).
