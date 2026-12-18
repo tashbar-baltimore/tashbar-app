@@ -1,0 +1,131 @@
+{
+ "batch": "GRAM-G6-F",
+ "reviewer": "3L2 (session_01AAtYyjqmz7XoaVhpozvfqz, built none of g6)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read g6-26..30 line by line. Two-right test on every pick (each choice tried in its blank with its meaning tag), every tap/find list, every Who's right?; every build checked against pv.js wbuild (exact n or alt; unused tiles allowed; with it.low the first tile is capitalized wherever it lands): each decoy in every slot, every swap of names, nouns and clauses, checked against the show's Then/So order. Teach token indexes checked against PV.WTOK. Kodesh lines checked (Bereishis 47:29-31, 48:1, 48:13-14, 50:13; 45:14-15 for Yosef weeping). MISTAKES 100 (Shabbos lines: 'The snow that fell on Shabbos melted', 'If you come Shabbos, we will learn': no work). gr-check right-longest 0.08-0.27, no lean. G2ONLY g6-26..30: 10 OK, 0 FAIL (1366 and 390 with misses).",
+ "lessons": {
+  "grammar/g6-26": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Every pair build has its swap in alt; meaning tags pin every and/but/or/so blank."
+   ]
+  },
+  "grammar/g6-27": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Pictures 3: the big moment shows the chesed-sale coat rack (lang-mech7-coat-rack) for a snow-day note; a snowy picture fits better."
+   ]
+  },
+  "grammar/g6-28": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Optional: big step 2 tiles also build 'Although Yaakov blessed Ephraim first, Menashe was older.' (starts with Although, true); it reads oddly, so not counted, but alt would close it.",
+    "Who's right? and taps all right; 'because of the cold' phrase item is a good breaker."
+   ]
+  },
+  "grammar/g6-29": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Pictures 3: hook shows a boy opening a letter and the big moment a chesed sale, neither about wagons or Yaakov's family.",
+    "Every build's clause swap is in alt; that never offered after a comma in a person blank."
+   ]
+  },
+  "grammar/g6-30": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Pictures 3: hook is the letter picture (fine for Zeidy's letter at the end, not for 'Yosef wept').",
+    "Every swap that the show's Then/So does not pin reads false (It was cold because we wore coats), so no second right build."
+   ]
+  }
+ },
+ "also_checked": [
+  "Meaning tags make each of and/but/or/so, because/although/until/if right somewhere (MISTAKES 47)."
+ ],
+ "result": "PASS: 0 wrong answers, no score below 3. Three picture 3s (g6-27 big, g6-29, g6-30 hook) and one optional alt in g6-28.",
+ "top3_for_builder": [
+  "Optional: g6-28 big step 2 alt 'Although Yaakov blessed Ephraim first, Menashe was older.'",
+  "Pictures: a snow picture for the g6-27 note; a parsha or family picture for g6-29/30 hooks when one is in the library.",
+  "Keep the meaning tags; they are what make these blanks one-right."
+ ]
+}
