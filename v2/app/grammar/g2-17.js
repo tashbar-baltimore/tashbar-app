@@ -8,6 +8,8 @@ var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var AN = ['Already happened', 'Not yet'];
 GRU({
+  /* CHECK2 (docs/v2-all/program/tworight.js, 2026-12-18): other right orders the tiles make */
+  alt2: {"Tomorrow Eli will read the book.":["Eli will read the book tomorrow."],"Tomorrow Eli will read to Hop.":["Eli will read to Hop tomorrow."],"Soon Abba will turn off the light.":["Abba will turn off the light soon."],"Tomorrow the boys will help Abba.":["The boys will help Abba tomorrow."],"Tomorrow Eli will read.":["Eli will read tomorrow."],"Tomorrow Hop will sleep on the bed.":["Hop will sleep on the bed tomorrow."],"Soon Shmuli will shut the book.":["Shmuli will shut the book soon."]},
   id: 'gr-g2-17', code: 'GRAM.L02.16',
   skill: 'I can tell what will happen with will.',
   builds: 'Lesson 16: past with -ed',

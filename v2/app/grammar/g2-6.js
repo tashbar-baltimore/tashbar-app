@@ -7,6 +7,10 @@ var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find
 var SP = ['the subject (naming part)', 'the predicate (telling part)', 'Neither. Every word is different.'],   /* a third choice longer than both (MISTAKES 7c) */ JN = ['Joined subjects', 'Joined predicates'];
 var two = function (a, b) { return '<p class="spsent">' + a + '<br>' + b + '</p>'; };
 GRU({
+  /* CHECK2 (docs/v2-all/program/tworight.js, 2026-12-18): other right orders the tiles make */
+  alt2: {},
+  notRight: {"Abba sold them and baked buns.":"them comes before the buns it means"},
+  oneOrder: {"We set up and sold plums.":"time order: they set up first"},
   id: 'gr-g2-6', code: 'GRAM.L02.06',
   alt: { 'Eli and Shmuli wiped the stand.': ['Shmuli and Eli wiped the stand.'], 'The boys and Zeidy cheered.': ['Zeidy and the boys cheered.'], 'Eli counted the coins and smiled.': ['Eli smiled and counted the coins.'],
     'Abba and Zeidy bought buns.': ['Zeidy and Abba bought buns.'], 'The plums and buns sold fast.': ['The buns and plums sold fast.'], 'Shmuli and Eli waved.': ['Eli and Shmuli waved.'], 'Abba and Zeidy laughed.': ['Zeidy and Abba laughed.'],
