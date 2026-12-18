@@ -1,6 +1,6 @@
 /* v2/app/grammar/g6-33.js: Grammar Level 6, Lesson 33: Subject-verb agreement with compound subjects (GRAM.L06.33). Seat 3L4.
    SOURCE: skill and order from her Grade 6 grammar book (Glencoe order). Our own sentences (her rule); her Canva note: the
-   sentences carry the season and the parsha (Yosef and Binyamin, Ephraim and Menashe before Yaakov, Yaakov and his sons in Goshen;
+   sentences carry the season and the parsha (Ephraim and Menashe, Ephraim and Menashe before Yaakov, Yaakov and his sons in Goshen;
    the winter chesed sale). Story: the chesed sale list.
    The rules taught, each checked against words that could break it:
    - Two subjects joined by and are more than one: are, were, have, a verb with no s.
@@ -23,7 +23,7 @@ GRU({
   skill: 'I can match the verb to two subjects.',
   builds: 'Level 6, Lesson 32: simple, compound, complex',
   game: { game: 'switch-yard', skill: 'GRAM.L06.33' },
-  alt: { 'Yosef and Binyamin are brothers.': ['Binyamin and Yosef are brothers.'], 'Neither the boys nor Dov was late.': ['Neither Dov nor the boys were late.'],
+  alt: { 'Ephraim and Menashe are brothers.': ['Menashe and Ephraim are brothers.'], 'Neither the boys nor Dov was late.': ['Neither Dov nor the boys were late.'],
     'Ezra and Dov have a sled.': ['Dov and Ezra have a sled.'], 'Either Abba or the boys are coming.': ['Either the boys or Abba is coming.'],
     'The snow and the ice are melting.': ['The ice and the snow are melting.'], 'Neither Reuven nor Shimon was the ruler.': ['Neither Shimon nor Reuven was the ruler.'],
     'Dov and Ezra are bringing blankets.': ['Ezra and Dov are bringing blankets.'], 'Either the twins or Akiva is bringing soup.': ['Either Akiva or the twins are bringing soup.'],
@@ -36,13 +36,13 @@ GRU({
     pair: [{ text: 'Dov and Ezra <b>is</b> bringing blankets.' }, { text: 'Dov and Ezra <b>are</b> bringing blankets.' }],
     point: 'Dov and Ezra are two boys: <b>are</b>.',
     lines: ['Dov and Ezra is bringing blankets.', 'Dov and Ezra are bringing blankets.'] },
-  hookb: P(FIT, S('Yosef and Binyamin ___ brothers.'), ['are', 'is', 'am'], 0, 'Two of them: <b>are</b>.', { pay: 'Are!' }),
+  hookb: P(FIT, S('Ephraim and Menashe ___ brothers.'), ['are', 'is', 'am'], 0, 'Two of them: <b>are</b>.', { pay: 'Are!' }),
   warm: [
-    P(K, S('Yosef and Binyamin wept.'), KO, 0, 'Two subjects, one clause: <b>simple</b>.'),
+    P(K, S('Ephraim and Menashe wept.'), KO, 0, 'Two subjects, one clause: <b>simple</b>.'),
     P(K, S('When the snow stopped, we went out.'), KO, 2, 'A when clause: <b>complex</b>.')
   ],
   teach: [
-    { label: 'joined by and', title: 'Joined by <em>and</em>', text: 'Yosef and Binyamin are brothers.',
+    { label: 'joined by and', title: 'Joined by <em>and</em>', text: 'Ephraim and Menashe are brothers.',
       steps: [['<b>And</b> joins two subjects.', [0, 1, 2], 'hA'], ['Two of them: <b>are</b>.', [3], 'hB']],
       end: 'Two subjects joined by and: are, were, have.' },
     { label: 'or and nor', title: '<em>Or</em> and <em>nor</em>: look near', text: 'Neither the boys nor Dov was late.',
@@ -78,7 +78,7 @@ GRU({
     P(FIT, S('Neither Reuven nor Shimon ___ the ruler.'), ['was', 'were', 'are'], 0, 'Shimon is nearer, and one: <b>was</b>.')
   ],
   L3: [
-    B('Yosef and Binyamin are brothers.', FIXV, 'Two of them: <b>are</b>.', ['is'], { show: S('Yosef and Binyamin is brothers.') }),
+    B('Ephraim and Menashe are brothers.', FIXV, 'Two of them: <b>are</b>.', ['is'], { show: S('Ephraim and Menashe is brothers.') }),
     B('Neither the boys nor Dov was late.', FIXV, 'Dov is nearer: <b>was</b>.', ['were'], { show: S('Neither the boys nor Dov were late.') }),
     B('Ezra and Dov have a sled.', FIXV, 'Two of them: <b>have</b>.', ['has'], { show: S('Ezra and Dov has a sled.') }),
     B('Either Abba or the boys are coming.', FIXV, 'The boys are nearer: <b>are</b>.', ['is'], { show: S('Either Abba or the boys is coming.') }),

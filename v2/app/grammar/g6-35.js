@@ -22,7 +22,7 @@ GRU({
   id: 'gr-g6-35', code: 'MECH.L06.01', per: 5, shufPicks: true,
   skill: 'I can use capital letters the right way.',
   builds: 'Level 6, Lesson 34: agreement with everyone and there',
-  game: { game: 'switch-yard', skill: 'MECH.L06.01' },
+  game: { game: 'case', skill: 'MECH.L06.01' },
   alt: { 'Gavriel wrote to Zeidy on Sunday.': ['On Sunday Gavriel wrote to Zeidy.', 'Gavriel wrote on Sunday to Zeidy.'],
     'We light the menorah on Chanukah.': ['On Chanukah we light the menorah.'], 'Ezra was born in Shvat.': ['In Shvat Ezra was born.'],
     'The snow fell all winter.': ['All winter the snow fell.'], 'Last Sunday we read about Yosef.': ['We read about Yosef last Sunday.'],
