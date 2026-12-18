@@ -75,7 +75,8 @@
       '<div class="wt-scene" id="scene"><div class="wt-paint" id="paint" style="background-image:url(' + PIC.cover + ')" role="img" aria-label="The lighthouse in the storm"></div>' +
       '<div class="wt-rain"></div><div class="wt-fog"><i></i><i></i></div><div class="wt-beam" id="beam"></div><div class="wt-lamp" id="lamp"></div><div class="wt-flash" id="flash"></div></div>' +
       '<div class="wt-glass" id="glass" role="img" aria-label="The boat in the spyglass"><div class="wt-gl-pic" id="glpic" style="background-image:url(' + PIC.waves + ')"></div><i class="wt-spray"></i><span id="glname">The Shoshana</span></div>' +
-      '<div class="wt-top"><div id="hud"></div><div class="wt-tag" id="tag"></div></div>' +
+      '<div class="wt-gallery" id="gal"></div>' +
+      '<div class="wt-top"><div id="hud"></div><div class="wt-chart" aria-label="Where the boat is"><b>Far out</b><span class="wt-track"><em>the rocks</em><i class="wt-mark" id="mark" style="background-image:url(' + PIC.waves + ')"></i></span><b>The dock</b></div><div class="wt-tag" id="tag"></div></div>' +
       '<div class="wt-card" id="card"></div><div class="wt-aim" id="aim"></div><div class="wt-spot" id="spot"></div></div>';
     place(); hud(); if (K) K.music.play('game-music-play'); ambience(true);
     S.banner('<b>' + esc(l.name) + '.</b> ' + (innerWidth < 600 ? '' : TWIST[R.mode]));
@@ -86,13 +87,16 @@
   function place() {
     var p = $('#paint'); if (!p || !R) return; var r = p.getBoundingClientRect(), k = Math.max(r.width / 825, r.height / 1100), ox = (r.width - 825 * k) / 2;
     R.lx = r.left + ox + 0.483 * 825 * k; R.ly = r.top + 0.157 * 1100 * k;
-    var sc = $('#play'); sc.style.setProperty('--lx', R.lx + 'px'); sc.style.setProperty('--ly', R.ly + 'px'); boat();
+    var sc = $('#play'); sc.style.setProperty('--lx', R.lx + 'px'); sc.style.setProperty('--ly', R.ly + 'px');
+    /* the gallery of the house (y 0.59 of the painting), between x 0.24 and 0.76: where the three lanterns hang */
+    sc.style.setProperty('--gx', (r.left + ox + 0.24 * 825 * k) + 'px'); sc.style.setProperty('--gw', (0.52 * 825 * k) + 'px'); sc.style.setProperty('--gy', (r.top + 0.59 * 1100 * k) + 'px'); boat();
   }
   /* the workboat in the spyglass comes closer (bigger, nearer the tower) with each right answer; on a two-boat night Captain Turner's boat
      comes in on the second half; in fog, each right answer cuts some of the fog away */
   function boat() { var sc = $('#play'); if (!sc || !R) return; var h = RUN / 2, two = R.mode === 'two' && R.done >= h;
     var bp = R.mode === 'two' ? (two ? (R.boat - h) / h : R.boat / h) : R.boat / RUN; sc.style.setProperty('--bp', Math.max(0, Math.min(1, bp)));
     var g = $('#glpic'), n = $('#glname'); if (g && two !== !!R.two) { R.two = two; g.style.backgroundImage = 'url(' + (two ? PIC.capt : PIC.waves) + ')'; g.classList.toggle('capt', two); n.textContent = two ? 'Captain Turner' : 'The Shoshana'; }
+    sc.style.setProperty('--night', Math.min(1, R.done / RUN)); var mk = $('#mark'); if (mk) mk.style.backgroundImage = 'url(' + (two ? PIC.capt : PIC.waves) + ')';
     sc.style.setProperty('--fog', R.mode === 'fog' ? Math.max(0.1, 0.85 - R.boat / RUN * 0.75) : 0); }
   function hud() { var h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } var l = $('#lamp'); if (l) l.style.setProperty('--glow', Math.min(1, 0.35 + S.streak * 0.13)); if (K) K.music.level(S.streak); }
   function boy(line, mood) { var b = $('#bub'), f = $('#boy'); if (!b) return; b.textContent = line; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
@@ -108,13 +112,16 @@
     var card = $('#card'), kind = d[0], capt = R.mode === 'two' && R.done >= RUN / 2;
     var msg = d[1] ? (kind === 'word' ? words(d[1]) : kind === 'line' ? sentences(d[1]) : '<p>' + esc(d[1]) + '</p>') : '';
     card.innerHTML = '<div class="wt-lamprow"><i class="wt-boy" id="boy" style="background-image:url(' + PIC.watch + ')"></i><span class="wt-bub" id="bub">' + (R.done ? 'Next message!' : 'A message! Read it.') + '</span></div>' +
-      (msg ? '<div class="wt-msg' + (kind !== 'pick' ? ' aim' : '') + '"><span class="wt-from">' + (capt ? '<i class="wt-capt" style="background-image:url(' + PIC.capt + ')"></i>Message from Captain Turner' : 'Message from the boat') + '</span>' + msg + '</div>' : '') +
+      (msg ? '<div class="wt-msg' + (kind !== 'pick' ? ' aim' : '') + '"><span class="wt-from">' + (capt ? '<i class="wt-capt" style="background-image:url(' + PIC.capt + ')"></i>Captain Turner to the tower' : 'Shoshana to the tower') + '</span>' + msg + '</div>' : '') +
       '<div class="wt-ask"><h2>' + esc(d[2]) + '</h2><button class="wt-say" aria-label="Hear it again">🔊</button></div>' +
-      (kind === 'pick' ? '<div class="wt-lanterns">' + shuf(d[3]).map(function (o) { return '<button class="wt-lantern" data-v="' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('') + '</div>'
+      (kind === 'pick' ? '<div class="wt-lanterns">' + (cur.opts = shuf(d[3])).map(function (o, j) { return '<button class="wt-lantern c' + j + '" data-v="' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('') + '</div>'
         : '<p class="wt-hint">' + (kind === 'word' ? 'Tap the word to aim the light.' : 'Tap the sentence to aim the light.') + '</p>');
     $('#tag').textContent = R.final ? 'By the rocks: ' + (RUN - R.done) + ' to go' : 'Message ' + (R.done + 1) + ' of ' + RUN;
     cur.say = (d[1] ? d[1] + ' ' : '') + d[2]; S.speak(cur.say);
     card.querySelector('.wt-say').onclick = function () { S.speak(cur.say); };
+    /* pick messages: three lanterns hang on the tower's gallery; he lights one (the lantern or its words) and the beam lands on it */
+    var gal = $('#gal'); gal.innerHTML = kind === 'pick' ? cur.opts.map(function (o, j) { return '<button class="wt-orb c' + j + '" data-v="' + esc(o) + '" style="--j:' + j + '" aria-label="Light the lantern: ' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('') : '';
+    [].forEach.call(gal.querySelectorAll('[data-v]'), function (b) { b.onclick = function () { choose(b); }; });
     [].forEach.call(card.querySelectorAll('[data-v]'), function (b) { b.onclick = function () { choose(b); }; });
     card.classList.remove('wt-in'); void card.offsetWidth; card.classList.add('wt-in');
   }
@@ -124,12 +131,14 @@
   function choose(el) {
     if (busy || el.disabled) return; busy = true;
     var v = B.judge(R.lv, cur.i, el.dataset.v);   /* THE JUDGE decides, never the screen */
-    aim(el, v.ok);
+    var pair = [].filter.call(document.querySelectorAll('#card [data-v], #gal [data-v]'), function (b) { return b.dataset.v === el.dataset.v; });
+    var orb = pair.filter(function (b) { return b.classList.contains('wt-orb'); })[0];
+    aim(orb || el, v.ok);
     if (v.ok) {
-      el.classList.add('wt-ok'); S.right(el); if (K) K.sound('game-sfx-crystal', 0.6);
+      pair.forEach(function (b) { b.classList.add('wt-ok'); }); S.right(el); if (K) K.sound('game-sfx-crystal', 0.6);
       if (!cur.missed) R.firsts++;
       R.done++; R.boat = R.done; boat(); hud();
-      boy(cur.missed ? BOY.again : BOY.right[R.done % BOY.right.length], 'happy');
+      boy(cur.missed ? BOY.again : R.done >= RUN - 1 ? 'Almost at the dock!' : BOY.right[R.done % BOY.right.length], 'happy');
       var wait = 1100;
       if (cur.missed) { S.banner('<b>Yes!</b> ' + v.why); wait = 2300; }   /* the why, once he has found it himself */
       else if (R.mode === 'two' && R.done === RUN / 2) { S.banner(innerWidth < 600 ? '<b>Boat one is in!</b>' : '<b>Boat one is in!</b> Now Captain Turner\'s boat.'); if (K) K.sound('game-sfx-horn', 0.45); }
@@ -137,7 +146,7 @@
       var g = $('#play'); g.classList.remove('wt-hit'); void g.offsetWidth; g.classList.add('wt-hit');
       setTimeout(next, wait);
     } else {
-      cur.missed = true; el.classList.add('wt-no'); el.disabled = true; S.wrong(el); hud();
+      cur.missed = true; pair.forEach(function (b) { b.classList.add('wt-no'); b.disabled = true; }); S.wrong(el); hud();
       boy(BOY.wrong[R.k % BOY.wrong.length], 'sad');
       var f = $('#flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
       if (K) { K.sound('sfx-thunder-1', 0.45); setTimeout(function () { K.sound('sfx-splash-1', 0.5); }, 250); }

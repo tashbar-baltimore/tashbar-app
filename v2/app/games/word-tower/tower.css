@@ -92,7 +92,7 @@ button{font-family:inherit}
 @keyframes wt-pop{from{transform:scale(.6);opacity:0}}
 
 /* the message card */
-.wt-card{position:absolute;z-index:4;top:92px;left:calc(3vw + 75vh + 2vw);right:2vw;max-width:760px;max-height:calc(100% - 250px);overflow:auto;background:rgba(8,18,38,.66);backdrop-filter:blur(4px);border-radius:20px;padding:14px 16px 16px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.wt-card{position:absolute;z-index:4;top:140px;left:calc(3vw + 75vh + 2vw);right:2vw;max-width:760px;max-height:calc(100% - 270px);overflow:auto;background:rgba(8,18,38,.66);backdrop-filter:blur(4px);border-radius:20px;padding:14px 16px 16px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
 .wt-card.wt-in{animation:wt-in .35s ease-out}
 @keyframes wt-in{from{opacity:0;transform:translateY(14px)}}
 .wt-msg{background:#fbf3dc;color:#2a1e08;border-radius:14px;padding:12px 16px 14px;box-shadow:0 6px 0 #c9b582,0 10px 24px rgba(0,0,0,.4);position:relative}
@@ -125,7 +125,7 @@ button{font-family:inherit}
   .wt-paint{left:0;right:0;width:auto;box-shadow:none}
   .wt-top{left:8px;right:8px}
   .wt-card{top:auto;bottom:8px;left:8px;right:8px;max-height:58%;padding:10px 12px 12px}
-  .wt-glass{width:calc(72px + var(--bp) * 34px);height:calc(72px + var(--bp) * 34px);bottom:auto;top:calc(236px - var(--bp) * 20px);left:calc(6px + var(--bp) * (50vw - 60px));border-width:4px}
+  .wt-glass{width:calc(72px + var(--bp) * 34px);height:calc(72px + var(--bp) * 34px);bottom:auto;top:calc(118px + var(--bp) * 10px);left:6px;border-width:4px}
   .wt-glass span{display:none}
   .wt-boy{width:44px;height:44px}.wt-bub{font-size:16px;padding:5px 10px}
   .wt-msg p{font-size:21px}.wt-ask{margin:10px 0 4px}.wt-ask h2{font-size:20px}.wt-lantern{font-size:18px;padding:9px 12px}
@@ -133,3 +133,33 @@ button{font-family:inherit}
 }
 @media (prefers-reduced-motion:reduce){.wt-fog i,.wt-rain,.wt-rain::after,.wt-beam,.wt-glass,.wt-paint,.wt-lamp,.wt-title,.wt-map,.wt-end,.wt-storm{animation:none !important}}
 .gk-still .wt-fog i,.gk-still .wt-rain,.gk-still .wt-rain::after,.gk-still .wt-beam,.gk-still .wt-glass,.gk-still .wt-lamp{animation:none !important}
+
+/* GAME6-1 re-score (REV4): the three lanterns hang on the tower's gallery in the painting; each has the colour of its words in the card */
+.wt-gallery{position:absolute;left:var(--gx,30%);top:var(--gy,55%);width:var(--gw,30%);height:0;z-index:5;display:flex;justify-content:space-between}
+.wt-orb{position:relative;width:46px;height:46px;margin:-6px -23px 0;border:0;padding:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 50% 45%,#fff6cc,var(--oc,#ffbf3a) 38%,rgba(255,190,60,.15) 66%,transparent 70%);box-shadow:0 0 18px 6px color-mix(in srgb,var(--oc,#ffbf3a) 55%,transparent);animation:wt-swing 2.6s ease-in-out infinite;animation-delay:calc(var(--j) * -.8s);transform-origin:50% -30px}
+.wt-orb::before{content:"";position:absolute;left:50%;top:-22px;width:2px;height:22px;background:#2a2416;margin-left:-1px}
+.wt-orb span{position:absolute;top:50px;left:50%;transform:translateX(-50%);width:150px;font-size:15px;font-weight:800;line-height:1.2;color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000;pointer-events:none}
+.wt-orb.c0,.wt-lantern.c0{--oc:#ffbf3a}.wt-orb.c1,.wt-lantern.c1{--oc:#4fe07a}.wt-orb.c2,.wt-lantern.c2{--oc:#ff6b5a}
+.wt-lantern.c0::before,.wt-lantern.c1::before,.wt-lantern.c2::before{background:radial-gradient(#fff3b0,var(--oc) 70%);box-shadow:0 0 12px var(--oc)}
+.wt-orb.wt-ok{background:radial-gradient(circle,#fff,#ffe680 40%,rgba(255,220,100,.2) 70%,transparent 72%) !important;box-shadow:0 0 40px 18px rgba(255,225,120,.8) !important;animation:wt-flare .8s ease-out}
+.wt-orb.wt-no{background:radial-gradient(circle,#556,#223 60%,transparent 70%) !important;box-shadow:none !important;opacity:.6}
+.wt-orb:disabled{cursor:default}
+@keyframes wt-swing{50%{transform:rotate(7deg)}}
+@keyframes wt-flare{30%{transform:scale(1.6)}}
+/* the sea chart: where the boat is tonight, from far out past the rocks to the dock */
+.wt-chart{display:flex;align-items:center;gap:8px;margin:8px 4px 12px;font-size:14px;color:#dce8ff;text-shadow:0 1px 2px #000}
+.wt-chart b{flex:none;font-weight:800}
+.wt-track{position:relative;flex:1;height:10px;border-radius:6px;background:linear-gradient(90deg,#24456e,#2f5f8e 62%,#5b4a3a 62.5%,#6d5638)}
+.wt-track em{position:absolute;left:62.5%;right:0;top:11px;text-align:center;font-style:normal;font-size:12px;color:#ffcf8a}
+.wt-mark{position:absolute;top:50%;left:calc(15px + var(--night,0) * (100% - 30px));width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #e2b13c;background-size:230% auto;background-position:62% 70%;box-shadow:0 0 10px rgba(255,220,120,.6);transition:left 1s cubic-bezier(.3,1.3,.5,1)}
+.wt-push .wt-mark{animation:wt-shove .7s ease-out}
+@media (max-width:760px){
+  /* the phone: the painting sharp at the top, the whole width (REV4: not a blurred zoom) */
+  .wt-blur{display:block}
+  .wt-paint{left:0;right:0;width:auto;bottom:auto;height:133.3vw;box-shadow:0 20px 30px rgba(5,12,28,.6)}
+  .wt-m-fog .wt-fog{backdrop-filter:blur(1px)}
+  .wt-orb{width:38px;height:38px;margin-left:-19px;margin-right:-19px}
+  .wt-orb span{display:none}
+  .wt-tag{display:none}
+  .wt-chart{font-size:12px}
+}
