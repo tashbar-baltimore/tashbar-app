@@ -208,3 +208,5 @@ Next after these: g2-23 I and me (pick I/me with "cover the other name"), g2-24 
 - PL5 Plurals at Sea, chapter q4 after PL4: op plur4 with g5-15's words; -ves only its five f-words. 'key' became 'donkey' (the bank test reads the word key in a page item as a leaked key).
 - half.js g3-34 and g5-15; program.json both lines; switch-yard.js L390 adds ED3, PL5. Bank 65 lines, 1496 cars ok; 390 ED3, PL5 ok; looks 0 errors.
 - Next step: wait for SW-10; then g3-4, g3-5, g3-7, g3-8, g3-10..12 (check each lesson's rules first); after Coming soon, ZOOM-AND-TRICKS.
+- 08:22 UTC: SW-10 PASS (3L4, 0 wrong in 40 cars). Note 1 fixed for every line: a reason that opens with the small lit word now reads "The word drop: ..." (bank.js reveal), so the plain word is never capitalized (480 cars in 19 lines, e.g. N1 "The word teacher names a person."). Note 2 (12 cars a play, 20 a line) needs nothing. Bank ok; 390 ED3, N1, C9 ok.
+- Next step: g3-4, g3-5, g3-7, g3-8, g3-10..12 (read each lesson's rules first); after Coming soon, ZOOM-AND-TRICKS.
