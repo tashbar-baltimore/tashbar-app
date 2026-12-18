@@ -89,6 +89,13 @@ const BLOCK = {
   'G1U15:fit:farm': 'fork also fits',
   'G1U15:fit:cart': 'corn also fits',
   'G1U16:fit:boy': 'toy also fits',
+  /* Unit 16b, oo (1G 2026-12-18, two-right test on every fit): */
+  'G1U16B:fit:room': 'Hop can be in my boot (he hides in a boot in grammar g3-62)',
+  'G1U16B:fit:food': 'The foot is hot. is a fine sentence too',
+  'G1U16B:fit:tooth': 'Shmuli lost a boot. fits too',
+  'G1U16B:fit:boot': 'Eli has a red book. fits too',
+  'G1U16B:fit:good': 'The cake is food. is true too',
+  'G1U16B:fit:foot': 'Hop sat on my boot (or food). fits too',
   'G1U16:fit:toy': 'boy also fits',
   'G4U10:fit:kindly': 'gladly also fits',
   'G5U3:fit:hue': 'plume also fits',
@@ -126,7 +133,7 @@ const NOTWORD = { sox: 'not the usual spelling of socks', joe: 'a name, not a wo
 /* the skill code of each unit is the one the lesson seat wrote in the skill map (docs/v2-all/program/program.json): one code joins both halves */
 const PROG = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', '..', 'docs', 'v2-all', 'program', 'program.json'), 'utf8'));
 const WSG = PROG.subjects.find((x) => /^Word Study/.test(x.name)).grades;
-const codeOf = (g, n) => { const rows = WSG[String(g)] || [], r = rows.find((x) => x.lesson === '/g' + g + '-words/ws' + n + '.html') || rows[n - 1]; if (!r || !r.code) throw new Error('g' + g + ' ws' + n + ': no skill code in program.json'); return r.code; };
+const codeOf = (g, n) => { const rows = WSG[String(g)] || [], at = '/g' + g + '-words/ws' + n + '.html', r = rows.find((x) => x.lesson === at) || Object.keys(WSG).reduce((a, k) => a || (WSG[k] || []).find((x) => x.lesson === at), null) || rows[n - 1]; if (!r || !r.code) throw new Error('g' + g + ' ws' + n + ': no skill code in program.json'); return r.code; };
 /* the mountains: Level 2 (ids WS1...), Level 4 (ids G4U1...), Level 5 (ids G5U1...): one level per unit of that level's Word Study book */
 const GRADES = [2, 4, 5], units = [];   /* Level 1 is made below (its units call L1U) */
 /* only units the skill map lists with a lesson page (a draft unit joins when its lesson is listed; run this again then) */
@@ -191,7 +198,8 @@ units.forEach(({ g, n, U }) => {
   let pileId = '';
   const short = (l) => { const t = String(l).split(/[,:]/)[0].replace(/ first$/, '').trim(); return PILE[pileId + ':' + t] || t; };   /* 'sh, like fish' -> sh; 'blend first: dr, fl' -> blend */
   /* the units in the skill map's order, with her packet units between them: 5, 5b, 6 ... 8, 8b, 8c, 9, 9b ... 16, 16b (1L0's ask; 1G 2026-12-17) */
-  const L1N = (WSG['1'] || []).map((r) => /\/g1-words\/ws(\d+[bc]?)\.html$/.exec(r.lesson || '')).filter(Boolean).map((m) => m[1]);
+  /* a Level 1 unit the skill map lists under another level (Unit 16b sits after Level 2, Unit 1) still gets its slope, after the Level 1 units (1G 2026-12-18) */
+  const L1N = Object.keys(WSG).sort((a, b) => a - b).reduce((a, g) => a.concat(WSG[g] || []), []).map((r) => /\/g1-words\/ws(\d+[bc]?)\.html$/.exec(r.lesson || '')).filter(Boolean).map((m) => m[1]);
   for (const nm of L1N) { const n = parseInt(nm, 10);
     const f = path.join(L1, 'ws' + nm + '.js'); if (!fs.existsSync(f)) continue;
     let U = null; new Function('L1U', fs.readFileSync(f, 'utf8'))((u) => { U = u; });

@@ -6,6 +6,7 @@
    always says "what kind" or "how many"; my, his, its (they tell whose) are never in a tap sentence; a noun before a noun
    (snow boots) is never a choice; number words are found only where the ask says "how many".
    Builds: the brackets give the meaning (What kind? Like a ball.), never the word (MISTAKES 76); the decoy is a word the meaning rules out.
+   Sorts: every adjective card is never also a noun (cold and white can be: a cold, the white; not used).
    Two-right test: every tap sentence's find list holds every what-kind and how-many word in it; every pick blank is pinned by
    its sentence or by the word in brackets.
    Who's right?: Chaim (we), Binyamin (L2), Naftali (check).
@@ -49,7 +50,7 @@ GRU({
   levels: ['Level 1: find it', 'Level 2: pick the word', 'Level 3: build it'],
   L1: [
     T('The white snow was deep.', ['white', 'deep'], TA, 'What kind of snow? <b>White</b> and <b>deep</b>.'),
-    So('Sort the words.', BINS, [['cold', 0], ['soft', 0], ['three', 0], ['hat', 1], ['nose', 1], ['scarf', 1]], 'Adjectives: <b>cold, soft, three</b>. Nouns: <b>hat, nose, scarf</b>.'),
+    So('Sort the words.', BINS, [['tiny', 0], ['soft', 0], ['three', 0], ['hat', 1], ['nose', 1], ['scarf', 1]], 'Adjectives: <b>tiny, soft, three</b>. Nouns: <b>hat, nose, scarf</b>.'),
     T('Eli found five small stones.', ['five', 'small'], TA, 'How many: <b>five</b>. What kind: <b>small</b>.'),
     P(WN, S('Hop has a pink nose.'), ['Hop', 'pink', 'nose'], 2, 'Pink nose: <b>nose</b>.'),
     T('Abba held two warm coats.', ['two', 'warm'], TA, 'How many: <b>two</b>. What kind: <b>warm</b>.'),
@@ -96,7 +97,7 @@ GRU({
     B('Shmuli wore a green hat.', AB, 'What kind of hat? <b>Shmuli wore a green hat.</b>', ['grin'], { show: S('Shmuli wore a hat. (What color? Like grass.)') }),
     P(WN, S('The fat snowman smiled.'), ['snowman', 'fat', 'smiled'], 0, 'Fat snowman: <b>snowman</b>.'),
     W(RT, S('Abba made hot soup.'), ['Naftali', 'Hot. It tells what kind of soup.'], ['Avi', 'Soup. It is a food.'], 0, 'What kind of soup? <b>Hot</b>.', { c: ['Chaim', 'Made. Abba did it.'] }),
-    So('Sort the words.', BINS, [['white', 0], ['six', 0], ['wet', 0], ['snow', 1], ['plum', 1], ['coat', 1]], 'Adjectives: <b>white, six, wet</b>. Nouns: <b>snow, plum, coat</b>.'),
+    So('Sort the words.', BINS, [['fluffy', 0], ['six', 0], ['wet', 0], ['snow', 1], ['plum', 1], ['coat', 1]], 'Adjectives: <b>fluffy, six, wet</b>. Nouns: <b>snow, plum, coat</b>.'),
     P('Which word tells how many?', S('Shmuli saw two brown bunnies.'), ['two', 'brown', 'saw'], 0, 'How many bunnies? <b>Two</b>.'),
     T('The big snowman had a red scarf.', ['big', 'red'], TA, 'What kind of snowman? <b>Big</b>. What kind of scarf? <b>Red</b>.'),
     P('Which adjective fits?', S('The ___ sun melted the snow.'), ['warm', 'cold', 'icy'], 0, 'A sun that melts snow: <b>warm</b>.'),

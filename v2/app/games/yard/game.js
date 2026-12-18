@@ -32,8 +32,8 @@ function ladder() { const small = P.small || B.levels.some(l => l.ch === 'c0' &&
   return B.levels.filter(l => (small || l.ch !== 'c0') && (tiny || l.ch !== 'c00')); }
 function nextLevel() { const L = ladder(); return L.find(l => !passed(l.id)) || L[L.length - 1]; }
 const allDone = () => ladder().every(l => passed(l.id));
-const QUARRY = id => /^Q\d$/.test(id || '');   /* The Quarry (YARD-3): numbers to 9,999, a fourth piece, the cube = 1000 */
-const SMALL = id => /^(A[235689]|K\d)$/.test(id || '');   /* numbers below 100: no slabs on the panel (The Little Yard, The Tiny Yard) */
+const QUARRY = id => /^Q[1-5]$/.test(id || '');   /* Q6 (two-step stories, answers below 100): no cubes */   /* The Quarry (YARD-3): numbers to 9,999, a fourth piece, the cube = 1000 */
+const SMALL = id => /^(A[235689]|K\d|Q6)$/.test(id || '');   /* numbers below 100: no slabs on the panel (The Little Yard, The Tiny Yard) */
 
 /* sounds of the yard: recorded files from art/sounds (GREAT-GAMES 9: never made in code). Named here so v2/build.js copies them:
    /sounds/game-sfx-stone-2.mp3 /sounds/game-sfx-stone-3.mp3 /sounds/sfx-thunk.mp3 /sounds/sfx-bump-1.mp3 /sounds/sfx-place-1.mp3 /sounds/sfx-drop-1.mp3
@@ -162,13 +162,13 @@ function next() {
   it.rush = !again && R.k > 0 && R.k % 5 === 0 && (R.race || R.practice || it.review);   /* GREAT-GAMES 2: never a timer on a skill he is still learning: only review orders, a level he passed, the Gate Raising */ it.t0 = performance.now();
   const sh = H.show(it), op = it.op, d = it.d; if (sh.ear && S.mute) { sh.html = sh.quiet; sh.tag = 'Order'; }
   const tag = again ? 'Again: ' + (sh.tag || '') : it.review ? 'Review: ' + (sh.tag || '') : sh.tag || '';
-  $('#card').innerHTML = (it.rush ? '<div class="yd-rush"><b>Rush order!</b><span><i style="animation-duration:' + RUSH_MS + 'ms"></i></span></div>' : '') + '<div class="yd-q"><div class="yd-qt"><small>' + esc(tag) + '</small><h2>' + sh.html.replace('{in}', it.lv === 'K3' ? '<span class="yd-slot">?</span>' : op === 'part' ? '<span class="yd-slot" id="slot">?</span>' : op === 'place' || op === 'join' || op === 'jump' || op === 'est' || op === 'near' ? '<span class="yd-slot">?</span>' : '') + '</h2></div>' +
+  $('#card').innerHTML = (it.rush ? '<div class="yd-rush"><b>Rush order!</b><span><i style="animation-duration:' + RUSH_MS + 'ms"></i></span></div>' : '') + '<div class="yd-q"><div class="yd-qt"><small>' + esc(tag) + '</small><h2>' + sh.html.replace('{in}', it.lv === 'K3' || it.lv === 'D5' ? '<span class="yd-slot">?</span>' : op === 'part' ? '<span class="yd-slot" id="slot">?</span>' : op === 'place' || op === 'join' || op === 'jump' || op === 'est' || op === 'near' || op === 'sum' ? '<span class="yd-slot">?</span>' : '') + '</h2></div>' +
     '<button class="yd-hear" id="hear" aria-label="Hear it again">🔊</button><button class="yd-how" id="how">How to do it</button></div>';
   $('#card').classList.toggle('yd-muted', !!S.mute);
   $('#hear').onclick = () => S.speak(sh.say); $('#how').onclick = () => howTo(it);
   S.speak((it.rush ? 'Rush order! ' : '') + sh.say); W.talk(); if (it.rush) SFX.creak();
   /* the wagons for this order */
-  if (op === 'build' || op === 'est' || op === 'near') W.wagonsIn([0]);   /* YARD-R: R1/R2 are a build too (he loads the rounded number), never a two-wagon tap */
+  if (op === 'build' || op === 'est' || op === 'near' || op === 'sum') W.wagonsIn([0]);   /* YARD-R: R1/R2 are a build too (he loads the rounded number), never a two-wagon tap */
   else if (op === 'place' || op === 'join') W.wagonsIn([0]);
   else if (op === 'jump') W.wagonsIn([d[0]], [d[0]]);
   else if (op === 'part') W.wagonsIn([d[0]], [d[0]]);
@@ -192,7 +192,7 @@ function panel(it) {
   inp = { op, v: '', m: 0, h: 0, t: 0, o: 0, picks: [] };
   if (op === 'jump' || op === 'hop') { const g = dig(it.d[0]); inp.m = Math.floor(Number(it.d[0]) / 1000); inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = Number(it.d[0]); }
   if (op === 'part') { const g = dig(it.d[0]); g[it.d[1]] = 0; inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = inp.known = g[0] * 100 + g[1] * 10 + g[2]; }
-  if (op === 'build' || op === 'est' || op === 'near' || op === 'place' || op === 'join' || op === 'jump' || op === 'hop' || op === 'part') {
+  if (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump' || op === 'hop' || op === 'part') {
     p.innerHTML = '<div class="yd-pegs' + (QUARRY(it.lv) ? ' yd-four' : '') + '">' + (QUARRY(it.lv) ? [['Cubes', 'thousands', 'm']] : []).concat([['Slabs', 'hundreds', 'h'], ['Beams', 'tens', 't'], ['Blocks', 'ones', 'o']]).filter(r => !(SMALL(it.lv) && r[2] === 'h') && !(it.lv === 'K3' && r[2] === 't'))   /* K3 (YARD-K review): no beam row: the beam comes only from ten blocks */.map(r =>
       '<div class="yd-peg yd-k' + r[2] + '" data-k="' + r[2] + '"><button class="yd-pname" data-k="' + r[2] + '" aria-label="' + r[0] + ': ' + VALSAY[r[2]] + ' each"><i class="yd-ico yd-' + r[2] + '"></i><small>' + r[0].toLowerCase().slice(0, -1) + '</small><b>' + VALN[r[2]] + '</b></button><button class="yd-pm" data-k="' + r[2] + '" data-d="-1" aria-label="One less ' + r[0] + '">−</button><span class="yd-tally" id="tal-' + r[2] + '"></span><button class="yd-pm" data-k="' + r[2] + '" data-d="1" aria-label="One more ' + r[0] + '">+</button></div>').join('') + '</div>' + go('Send the load', 'send', true);
     p.querySelectorAll('.yd-pm').forEach(b => b.onclick = () => { if (armed) change(b.dataset.k, +b.dataset.d); });
@@ -230,6 +230,7 @@ function panel(it) {
 const VALN = { m: '1000', h: '100', t: '10', o: '1' }, VALSAY = { m: 'one thousand', h: 'one hundred', t: 'ten', o: 'one' };
 const UP = { o: 't', t: 'h', h: 'm' }, DOWN = { t: 'o', h: 't', m: 'h' }, NAME = { m: 'cube', h: 'slab', t: 'beam', o: 'block' };   /* h to m only in The Quarry */
 function change(k, d) {
+  if (cur && cur.lv === 'D5' && d < 0 && inp.h * 100 + inp.t * 10 + inp.o - VALN[k] < inp.start) return;   /* count up (D5): the pieces he started with stay; he only puts on */
   if (cur && cur.lv === 'K3' && (k !== 'o' || (d < 0 && inp.t * 10 + inp.o <= inp.start))) return;   /* make ten (YARD-K review, MISTAKES 67): his k blocks stay; he only puts blocks on until ten trade into a beam */
   /* trades chain like real pieces: 99 + 1 (ten blocks make a beam, then ten beams make a slab), 100 - 1 (a slab breaks, then a beam) (YARD-2) */
   if (d > 0 && inp[k] === 9) {
@@ -270,7 +271,7 @@ function orderTap(i) {
 }
 function sendNow() {
   if (!inp) return; const op = inp.op;
-  if (op === 'build' || op === 'est' || op === 'near' || op === 'place' || op === 'join' || op === 'jump') return send(String(inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o), $('#send'));
+  if (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump') return send(String(inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o), $('#send'));
   if (op === 'part') return send(String(inp.h * 100 + inp.t * 10 + inp.o - inp.known), $('#send'));
   if (op === 'hop') { const k = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o - inp.start; inp.made = inp.start + k; return send(k ? (k > 0 ? '+' : '-') + Math.abs(k) : '0', $('#send')); }   /* the jump is read from what he did */
   if (op === 'stretch') return send(inp.parts.map(Number).filter(x => x).join(' + ') || '0', $('#send'));
@@ -315,7 +316,7 @@ function miss(it, el) {
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
   let loadLine = '';
   /* his own load, the wrong places lit */
-  if (op === 'build' || op === 'est' || op === 'near' || op === 'place' || op === 'join' || op === 'jump' || op === 'part' || op === 'hop') {
+  if (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump' || op === 'part' || op === 'hop') {
     const mine = op === 'hop' ? (inp.made || 0) : (Number(it.sent) || 0) + (op === 'part' ? inp.known || 0 : 0), want = op === 'part' || op === 'hop' ? Number(it.d[op === 'hop' ? 1 : 0]) : Number(a), md = dig(mine), rd = dig(want);
     /* RULES 15 (HoS 2026-12-16: "the mistake somehow should be visible"): his load stays; extra pieces tumble off the wagon, missing ones glow where they belong */
     if (it.lv === 'K3' && mine < want) { md[2] = mine; md[1] = 0; rd[1] = 0; rd[2] = want; }   /* make ten (YARD-K): short of the beam is blocks missing, never "1 beam missing, 7 blocks too many" */
@@ -328,7 +329,7 @@ function miss(it, el) {
       if (it.d[1] < 0) { const bo = o1 < o2, bt = t1 - (bo ? 1 : 0) < t2; step = bt && bo ? 'First break a slab into 10 beams, then a beam into 10 blocks.' : bt ? 'Break a slab into 10 beams first.' : bo ? 'Break a beam into 10 blocks first.' : ''; }
       else { const co = o1 + o2 >= 10, ct = t1 + t2 + (co ? 1 : 0) >= 10; step = co && ct ? 'Trade 10 blocks for a beam, then 10 beams for a slab.' : co ? 'Trade 10 blocks for a beam.' : ct ? 'Trade 10 beams for a slab.' : ''; }
       if (step) loadLine = step + ' ' + x + (it.d[1] < 0 ? '\u00a0−\u00a0' : '\u00a0+\u00a0') + y + '\u00a0=\u00a0' + want + '.'; }   /* the equation never breaks */
-    if (op === 'est' || op === 'near') loadLine = H.missSay(it, a);   /* an estimate miss says the rounding: 48 is about 50. 31 is about 30. 50 + 30 = 80. */
+    if (op === 'est' || op === 'near' || op === 'sum' || it.lv === 'D5') loadLine = H.missSay(it, a);   /* an estimate miss says the rounding: 48 is about 50. 31 is about 30. 50 + 30 = 80. */
   }
   /* RULES 15 for the wagon taps and the read-it kinds: the world shows it, the line stays one sentence */
   const d = it.d, place = (n, a, b) => { const x = dig(a), y = dig(b); for (let p = 0; p < 3; p++) if (x[p] !== y[p]) return p; return -1; };
@@ -338,7 +339,7 @@ function miss(it, el) {
   if (op === 'which') { const s0 = String(d[0]); W.markPlace(0, 3 - s0.length + d[1]); loadLine = H.missSay(it, a); }
   if (op === 'stretch') { const g = dig(d[0]), mine = String(it.sent || '').split(' + ').map(Number); W.markPlace(0, [0, 1, 2].filter(p => g[p] * [100, 10, 1][p] && mine.indexOf(g[p] * [100, 10, 1][p]) < 0)); W.rock(0); loadLine = H.missSay(it, a); }
   const h = H.howTo(it), w = $('#why'); w.hidden = false; $('#panel').style.visibility = 'hidden';
-  const said = (op === 'build' || op === 'est' || op === 'near' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : op === 'hop' && inp.made != null ? 'You made ' + inp.made + '. ' : op === 'stretch' && it.sent ? 'You wrote ' + it.sent + '. ' : '';
+  const said = (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : op === 'hop' && inp.made != null ? 'You made ' + inp.made + '. ' : op === 'stretch' && it.sent ? 'You wrote ' + it.sent + '. ' : '';
   if (loadLine) {   /* the wagon shows it: one short line, then on (the steps stay behind How to do it) */
     w.classList.add('yd-short'); w.innerHTML = '<div class="yd-missline"><h3>' + esc(loadLine) + '</h3>' + go('Got it', 'gotit') + '</div>';
     S.speak(loadLine);

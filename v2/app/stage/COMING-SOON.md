@@ -2,18 +2,11 @@
 
 Each lesson below is built and passes its check, then shows its game’s picture and "Coming soon", because the game has no line for its skill yet. These are each game seat’s next lines. When a line is added (its `skill` or `also` names the code), `node v2/tests/half.js` fails until the lesson is added to HALF.map in `v2/app/games/half.js`. The test prints the up-to-date counts on every run ("Coming soon, <game>").
 
-## The Builders’ Yard (seat 2G): 41
+## The Builders’ Yard (seat 2G): 34
 
 | Lesson | Skill code |
 |---|---|
-| g2-math/add2 | MATH.OPS.L03.08 |
-| g2-math/add3 | MATH.OPS.L03.05 |
-| g2-math/word1 | MATH.OPS.L03.06 |
-| g2-math/word2 | MATH.OPS.L03.10 |
-| g3-math/col3 | MATH.OPS.L04.14 |
-| g3-math/mul3 | MATH.OPS.L04.15 |
 | g3-math/rem3 | MATH.OPS.L04.16 |
-| g3-math/word3 | MATH.OPS.L04.09 |
 | g4-math/add5 | MATH.OPS.L05.03 |
 | g4-math/afr5 | MATH.FRAC.L05.02 |
 | g4-math/div5a | MATH.OPS.L05.10 |
@@ -184,17 +177,3 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g6-7 | GRAM.L06.07 |
 | grammar/g6-8 | GRAM.L06.08 |
 | grammar/g6-9 | GRAM.L06.09 |
-
-## word-tower: 9
-
-| Lesson | Skill code |
-|---|---|
-| reading/r3-1 | RDG.L03.01 |
-| reading/r3-2 | RDG.L03.02 |
-| reading/r3-3 | RDG.L03.03 |
-| reading/r3-4 | RDG.L03.04 |
-| reading/r3-5 | RDG.L03.05 |
-| reading/r4-1 | RDG.L04.01 |
-| reading/r6-1 | RDG.L06.01 |
-| reading/r6-2 | RDG.L06.02 |
-| reading/r6-3 | RDG.L06.03 |

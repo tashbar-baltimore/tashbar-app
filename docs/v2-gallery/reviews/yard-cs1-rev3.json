@@ -1,0 +1,12 @@
+{
+ "batch": "YARD-CS1",
+ "reviewer": "REV3 (session_01NmKrTjYpvzhGPYFLkqUd61, built none of the Yard)",
+ "date": "2026-12-18",
+ "kind": "review (game step: four new Stone Yard levels)",
+ "how": "Read bank.js D5, D6, W1, W2 (the item makers and Y.answer) and help.js (D5/D6 lines, story(), missSay, HOWS). Two-right test by hand: D5's key is the jump b - a, always above 0 (b starts at a + 15 or the next ten + 20/30), and any pieces he puts on read back as that one jump; D6 has exactly one pair whose ones make 10 (x and y; x+z and y+z are filtered out), sum at most 99; W1/W2 every take-away kind keeps the bigger number first (W1: a - b at least 10; W2: at least 100), sums at most 99 / 999, two different boys in every compare story, and each story has one number for its answer. node docs/v2-all/program/yard-screen-check.js: 3,428 items, 0 bad. YARD_ONLY=taps:D5,D6,W1,W2 node v2/tests/yard.js: all four OK, no errors. Opened /games/yard/?lv=W1 and ?lv=D5 at 1366 and 390 on a fresh build: no page errors; the story fits in its card at 390; D5's equation and both wagons (54 and 80) are clear.",
+ "result": "Pass: 0 wrong answers. The four lessons (add2, add3, word1, word2) now open a real Yard level instead of Coming soon.",
+ "notes": [
+  "Small, for the next touch: the miss line for kind 2 starts with quote marks ('\"How many more\" compares: take away.'); MISTAKES 74 keeps quote marks off teach lines. 'How many more means compare: take away.' says the same without them.",
+  "Small: W1 'He uses 24 on the wall.' reads well for bricks, stones and tiles; for nails it is a little odd. Not wrong."
+ ]
+}

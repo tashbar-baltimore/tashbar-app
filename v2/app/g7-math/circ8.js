@@ -58,7 +58,7 @@
       return G4.shuf({ kind: 'pick', say: 'Which is the area?', show: CIRC('d', 'd = ' + d) + tell('d = ' + d + ' cm.'), opts: [right].concat(o).map(function (v) { return N(v) + ' square cm'; }), right: 0, n: N(right) + ' square cm', short: 'which area, d ' + d,
         why: 'r = ' + r + '. 3.14 × ' + r + ' × ' + r + ' = <b>' + N(right) + ' square cm</b>.' }); },
     /* the bike: one turn of the wheel goes once around it */
-    word: function () { var w = PV.pick([['Yehuda\'s', 50], ['Avrumi\'s', 60], ['Dovid\'s', 70], ['Binyamin\'s', 40]]);
+    word: function () { var w = PV.pick([['Yehuda\'s', 60], ['Avrumi\'s', 50], ['Dovid\'s', 40], ['Binyamin\'s', 70]]);
       return { kind: 'pad', n: +P(w[1]), max: 4, dec: true, say: 'One turn goes how far?', show: tell(w[0] + ' bike wheel is ' + w[1] + ' cm across. One turn of the wheel rolls the bike once around the wheel.'), short: 'bike ' + w[1],
         why: 'One turn = around the wheel: 3.14 × ' + w[1] + ' = <b>' + P(w[1]) + '</b> cm.' }; }
   };

@@ -16,7 +16,7 @@ const SLOPE = {   /* Reb Nosson's lines per slope (1.0's reviewed lines, only wh
   c1: ['The road to Pinewood Hollow is buried in snow.', 'Mark the safe line, pole by pole. The sleds will follow you.'],
   c2: ['Into the pines! Listen to every sound.', 'Five clean gates in a row and you tuck for speed.'],
   c3: ['Up on the ridge, the wind blows hard.', 'Listen to every sound. Each right gate plants a pole.'],
-  c4: ['The trail goes around a frozen lake.', 'Look for the e at the end. It makes the vowel say its name.'],
+  c4: ['The trail goes around a frozen lake.', 'Look at every letter. The ice is slippery!'],   /* 1G 2026-12-18: the e-at-the-end line showed on every chapter-4 level (oo, ou, ...), a rule most of them do not teach */
   c5: ['The glacier is long and fast.', 'Five in a row and you tuck for speed.'],
   c6: ['The snow fence holds back the drifts.', 'Ski the right gate. The sleds follow your line.'],
   c7: ['Bumps! Up and down, up and down.', 'Read each word all the way to the end.'],
@@ -87,10 +87,11 @@ function go(label, id) { return '<button class="st-go" id="' + (id || 'go') + '"
 function title() {
   W.setMood('c1'); W.ride(false); W.tuck(false); SFX.wind(false); SFX.music('game-music-kingdom');
   const first = !P.seen;
-  ui.innerHTML = '<div class="sl-title"><h1>Snowline</h1><p class="sl-sub">Mark the safe line down the mountain.</p>' +
-    guide(first ? ['Pinewood Hollow is snowed in, a week before Chanukah.', 'Ski the right gates. Every right gate plants a pole, and the sleds follow your line.'] : ['Welcome back, skier!', 'The sleds are waiting for your line.']) +
+  /* SNOW-STORY-1 (3G2): a first title shows only the name and Start; the three painted scenes tell the story */
+  ui.innerHTML = '<div class="sl-title"><h1>Snowline</h1>' + (first ? '' : '<p class="sl-sub">Mark the safe line down the mountain.</p>' +
+    guide(['Welcome back, skier!', 'The sleds are waiting for your line.'])) +
     '<img class="sl-sled" src="/pics/snow-sled.webp" alt="the supply sled">' + go(first ? 'Start' : 'To the mountain') + '</div>';
-  S.speak(first ? 'Pinewood Hollow is snowed in, a week before Chanukah. Ski the right gates. Every right gate plants a pole, and the sleds follow your line.' : 'Welcome back, skier! The sleds are waiting for your line.');
+  if (!first) S.speak('Welcome back, skier! The sleds are waiting for your line.');
   $('#go').onclick = () => { P.seen = true; save(); first ? story(() => start(nextLevel().id)) : map(); };
 }
 /* GDIR change 2 (reviews/snowline-great.md): the story SHOWN in three painted scenes (GKIT.opening), not read off a card */
@@ -103,7 +104,7 @@ function story(then) {
   GKIT.opening({ title: 'Snowline',
     scenes: [
       { bg: '/pics/snow-village-dusk.webp', alt: 'Pinewood Hollow at dusk, deep in snow', line: 'Pinewood Hollow is snowed in, a week before Chanukah.' },
-      { bg: '/pics/snow-map-mountain.webp', alt: 'the mountain road, buried in snow', line: 'The supply sleds cannot find the road down the mountain.', who: [SLED], focus: { x: 50, y: 92, zoom: 1.1 } },
+      { bg: '/pics/snow-pano-dusk.webp', alt: 'the mountains at dusk, the road buried in snow', line: 'The supply sleds cannot find the road down the mountain.', who: [SLED], ground: 10 },
       { bg: '/pics/snow-village-dusk.webp', alt: 'the slope above the village', line: 'Reb Nosson says: ski the right gates. The sleds will follow!', who: [NOSSON, SKIER], focus: { x: 40, y: 78, zoom: 1.5 }, ground: 4 }],
     onDone: then });
 }

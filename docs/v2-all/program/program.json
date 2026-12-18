@@ -145,13 +145,6 @@
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
       "code": "WS.G1.U16",
       "game": "Snowline"
-     },
-     {
-      "skill": "oo (moon, book)",
-      "lesson": "/g1-words/ws16b.html",
-      "source": "Mrs. Khaver Phonics practice 1 packet (her order: first vowel teams ai, oo; words our own, same pattern)",
-      "code": "WS.G1.U16B",
-      "game": "Snowline, level G1U16B"
      }
     ],
     "2": [
@@ -162,6 +155,13 @@
       "code": "WS.G2.U01",
       "ladder": "READ.PA.L02.01",
       "game": "Snowline, level WS1"
+     },
+     {
+      "skill": "oo (moon, book)",
+      "lesson": "/g1-words/ws16b.html",
+      "source": "Mrs. Khaver Phonics practice 1 packet (her order: first vowel teams ai, oo; words our own, same pattern)",
+      "code": "WS.G1.U16B",
+      "game": "Snowline"
      },
      {
       "skill": "short e, o, u",
@@ -1111,7 +1111,7 @@
       "lesson": "/g2-math/add2.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.OPS.L03.08",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Stone Yard: D5 Count up",
       "family": "2. Place value and facts"
      },
      {
@@ -1119,7 +1119,7 @@
       "lesson": "/g2-math/add3.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.OPS.L03.05",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Stone Yard: D6 Three numbers",
       "family": "2. Place value and facts"
      },
      {
@@ -1255,7 +1255,7 @@
       "lesson": "/g2-math/word1.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.OPS.L03.06",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Stone Yard: W1 Story orders",
       "family": "2. Place value and facts"
      },
      {
@@ -1263,7 +1263,7 @@
       "lesson": "/g2-math/word2.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.OPS.L03.10",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Stone Yard: W2 Story orders to 1,000",
       "family": "2. Place value and facts"
      },
      {
@@ -1443,7 +1443,7 @@
       "lesson": "/g3-math/word3.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.OPS.L04.09",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: Q6 Two-step orders",
       "family": "2. Place value and facts"
      },
      {
@@ -1498,7 +1498,7 @@
       "lesson": "/g3-math/col3.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L04.14",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: Q4 Add and take away to 10,000",
       "family": "2. Place value and facts",
       "plan": "/g3-math/col3.html",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
@@ -1517,7 +1517,7 @@
       "lesson": "g3-math/mul3",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L04.15",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: Q5 Multiply",
       "family": "2. Place value and facts",
       "plan": "/g3-math/mul3.html",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
@@ -2303,17 +2303,17 @@
       "plan": "/g7-math/circ8.html",
       "game": "(game to find)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "built: Level 7 batch 3 (2L2), in section 4 (MATH-L7-C)"
+      "status": "built: Level 7 batch 3 (2L2), passed (MATH-L7-C, RD2)"
      },
      {
-      "skill": "Area and perimeter problems; angles, area and volume",
-      "lesson": "",
+      "skill": "Volume of prisms and cylinders",
+      "lesson": "/g7-math/geo8.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.GEO.L08.03",
       "plan": "/g7-math/geo8.html",
       "game": "(game to find)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
-      "status": "planned: Level 7 batch 3 (2L2)"
+      "status": "built: Level 7 batch 3 (2L2), passed (MATH-L7-C, RD2)"
      }
     ],
     "8": [
@@ -2750,20 +2750,20 @@
      },
      {
       "skill": "Show, don't tell: what the words show about him",
-      "lesson": "",
+      "lesson": "/reading/r6-4.html",
       "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection; her Story Map (DAHXzkXT3N8)",
       "code": "RDG.L06.04",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built (waits to go to review: RD2-L6-A)",
       "family": "her reading ladder"
      },
      {
       "skill": "A nonfiction connection to the story",
-      "lesson": "",
+      "lesson": "/reading/r6-5.html",
       "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection",
       "code": "RDG.L06.05",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built (waits to go to review: RD2-L6-A)",
       "family": "her reading ladder"
      },
      {

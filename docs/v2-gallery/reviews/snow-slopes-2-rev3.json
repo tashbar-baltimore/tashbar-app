@@ -1,0 +1,18 @@
+{
+ "id": "SNOW-SLOPES-2",
+ "batch": "SNOW-SLOPES-2 (Snowline: level G1U16B for g1-words/ws16b, SNOW-STORY-1's 3 changes, chapter-4 guide line)",
+ "reviewer": "independent (built none of Snowline): session_01NmKrTjYpvzhGPYFLkqUd61, seat REV3",
+ "date": "2026-12-18",
+ "kind": "game step",
+ "version": "1b8ec67e1",
+ "verdict": "Pass",
+ "scores": {"look": 4, "correctness": 5, "excitement": 4, "fun": 4, "feel": 4},
+ "wrong": [],
+ "checked": "Two-right test on all 25 G1U16B items from ws-bank.js: 12 read (the voice says one word; the other two gates are different words: food/foot/good, boot/boat/book, book/boot/look ...), 7 find (oo vs long o: one gate each), 6 fit (moon, spoon, pool, zoo, book, look): only one gate fits each sentence. The 6 BLOCKed fits in mk-ws.js are right to stay out (a second gate fits). snowline.js: 0 fail. Built 2.0 fresh; ?skill=WS.G1.U16B opens the oo level ('Listen. Which gate says it?', rope/road/room) at 1366; title (Snowline, the sled, Start) and the 3 scenes at 1366 and 390; scene 2 is the dusk mountain with the sled, fully on screen at 390; 0 page errors.",
+ "flaws": [
+  "Small: at 390 scene 2's sled sits right at the edge and on pale haze below the peaks, so it reads as floating more than standing on snow; a little lower and left would put it on the snow.",
+  "Small: at 1366 the far gate signs are tiny when they first rise (rope/road/room); fine once near, but a Grade 1 boy hears the word before he can read them."
+ ],
+ "change": ["Nudge scene 2's sled lower and left at 390.", "Let the gate signs rise a little bigger at 1366.", "Nothing else from this step."],
+ "ship_rule": "0 wrong answers, no score below 3: passes."
+}

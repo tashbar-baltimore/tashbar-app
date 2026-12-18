@@ -3,7 +3,9 @@
 Session: session_019CjfB5C9Czo8Lgnvr7EfFc, seat taken 2026-12-17 04:50 UTC.
 
 ## NOW
-- **2026-12-18 03:15 UTC, session_01NmKrTjYpvzhGPYFLkqUd61 took 2L2 over (also REV3).** MATH-L7-B passed (REV3 06:05); CHANGES lines and program.json status written. Batch 3 (MATH-L7-C) under way: **circ8 built** (bike wheel; around 3.14 × d, from r double first, area from d halve first, back d = C ÷ 3.14; checker `docs/v2-all/program/l7-checks/chkl7c.js`: 0 bad; G2ONLY 2 OK at 1366 and 390). Exact next step: build **geo8** as "I can find the volume of a prism and a cylinder" (Level 6 vol7 already has boxes and surface area, area7 has the flat shapes: so geo8 = base area × height for a triangle prism and a cylinder, 3.14 × r × r × h), add it to chkl7c.js, then section 4 and ask MATH-L7-C (circ8, geo8). int8 still waits on a rebbe.
+- **2026-12-18 05:02 UTC, session_01NmKrTjYpvzhGPYFLkqUd61 (2L2):** MATH-L7-C PASSED (RD2, 0 wrong, words 3 in both). Notes fixed: circ8 word() wheel sizes now match the hook and big step (Yehuda 60, Binyamin 70, Avrumi 50, Dovid 40); geo8 big step 5 is 'The water tank' (was an ice chest), geo8 oops is Avrumi (circ8's is Dovid), builds line 'Level 7: circles, around and area'. Checker 28,800 items 0 bad (chkl7c.js now checks both pages by default); g2-math-pv Done at 1366 and 390. Audit 447 of 461. CHANGES lines and program.json written.
+- Exact next step: map Level 8 (Pre-Algebra chapters 8-13) in program.json, then build Level 8 batch 1 (3 lessons) the same way. int8 waits on a rebbe.
+- **2026-12-18 03:15 UTC, session_01NmKrTjYpvzhGPYFLkqUd61 took 2L2 over (also REV3).** MATH-L7-B passed (REV3 06:05); CHANGES lines and program.json status written. Batch 3 (MATH-L7-C) **built, REVIEW ASKED** (circ8 and geo8; LANES row MATH-L7-C). Review gate: build nothing new until it passes; meanwhile review other batches as REV3, or design Level 8. Earlier note: **circ8 built** (bike wheel; around 3.14 × d, from r double first, area from d halve first, back d = C ÷ 3.14; checker `docs/v2-all/program/l7-checks/chkl7c.js`: 0 bad; G2ONLY 2 OK at 1366 and 390). Exact next step: build **geo8** as "I can find the volume of a prism and a cylinder" (Level 6 vol7 already has boxes and surface area, area7 has the flat shapes: so geo8 = base area × height for a triangle prism and a cylinder, 3.14 × r × r × h), add it to chkl7c.js, then section 4 and ask MATH-L7-C (circ8, geo8). int8 still waits on a rebbe.
 - MATH-L7-A PASSED (REV3); its notes fixed; CHANGES lines written. YARD-K reviewed (Needs work, MISTAKES 81).
 - Level 7 batch 2 (story8, ineq8, prop8, scale8, pct8) is BUILT, section 4 done, and waits for review (LANES MATH-L7-B, asked 2026-12-17).
 - After batch 2: Who's right? in all ten lessons rotates the right person and every person gives a reason (MISTAKES 83, 85); this touched batch 1 after its pass (noted in the MATH-L7-A row).
@@ -45,3 +47,8 @@ Same shape as batches 1-2. Who's right? rotates the right person and every perso
 ## How to run the checks
 - Play: add each page to `LESSONS` in `v2/tests/g2-math-pv.js`, then `G2ONLY=g7-math/eq8 node v2/tests/g2-math-pv.js` (Done at 1366 all right and at 390 with misses, 0 fails).
 - Score: `python3 docs/v2-all/program/focus.py`; the audit on my pages, `audit.py` with that run file, then `mk.py`; the count of lessons meeting the rules must not go down.
+
+## Batch 3 as built (2026-12-18, session_01NmKrTj)
+- geo8 is "I can find the volume of a prism and a cylinder" (not flat areas: Level 6 area7 and vol7 have those). Picture `core-c45-p-tower` (water tower). Big moment: five water holders (tower, horse trough, rain barrel r = 3 so 3.14 × d × h is not also right, round tank h = 1570 ÷ 314, ice chest).
+- Checker: `node docs/v2-all/program/l7-checks/chkl7c.js g7-math/circ8 g7-math/geo8` (exit 1 on any bad).
+- After MATH-L7-C passes: CHANGES lines; then Level 8 map (chapters 8-13) and its batch 1.

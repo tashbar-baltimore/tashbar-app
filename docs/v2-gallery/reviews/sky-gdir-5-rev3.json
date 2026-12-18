@@ -1,0 +1,31 @@
+{
+ "batch": "SKY-GDIR-5 (The Sky Bridges: painted shul GAMES-SKY-6 on every shul island, chapter 9 levels opened from 10 Level 6-7 lessons, lesson-method worked lines)",
+ "reviewer": "independent (built none of The Sky Bridges): session_01NmKrTjYpvzhGPYFLkqUd61, seat REV3",
+ "date": "2026-12-18",
+ "kind": "game re-score (GREAT-GAMES, all 10)",
+ "version": "f47e4692e",
+ "how": "node v2/tests/sky-bridges.js: 10 ok, 0 FAIL (52 levels, 2051 facts, map rows open real levels). Built 2.0 fresh; opened ?lv=F7 and ?lv=RA at 1366x768 and 390x844 (scale 1): 0 page errors. Compared the far-island building with art/pics/game-sky-shul.webp (day cell): the same painted stone shul, matching the painted cottage on the near island. Worked every RA and F7 card family by hand from bank.js: every answer a whole number above 0, every worked line true (e.g. -1.25 + 5.25 = 4; 7/5 - (-3/5) = 10/5 = 2; 2 / 1/5 = 2 x 5 = 10). RA help line 'Different signs: take the smaller size from the bigger. Keep the sign of the bigger.' is the rat8a method.",
+ "scores": {
+  "story": 4,
+  "suspense": 4,
+  "movement": 4,
+  "graphics": 4,
+  "feel": 4,
+  "mistakes": 4,
+  "new": 4,
+  "progress": 4,
+  "sound": 4,
+  "skill": 4
+ },
+ "wrong_answers": [],
+ "step_result": "Pass: the 3D brick shul is gone; the painted shul sits on the far island in the same style as the cottages at 1366 and 390. Graphics 3 -> 4. Every other score kept from SKY-GDIR-4 (4).",
+ "result": "Pass. All 10 at 4: Done.",
+ "top3_for_builder": [
+  "Small: at 390 the RA level name is cut to 'BELOW ZERO: ADD AND ...'; a shorter name ('Below zero: + and -') would fit.",
+  "Small (from SKY-GDIR-5-PART): at night the haze behind the clouds stays pale; tint it with the night like the clouds.",
+  "Nothing else from this step."
+ ],
+ "notes": [
+  "RA and F7 keep only whole, positive answers (bank.js says negative and fraction answers stay in the lesson), so the phone keypad with no minus key and no dot is right."
+ ]
+}
