@@ -36,7 +36,7 @@ PL = played as a made-up boy at 1366x768 and 390x844, every screen looked at · 
 - [ ] S0.4 the check gives no hints and no right/wrong while he answers.
 - [ ] RV fresh review of pv1-pv4 (a reviewer that did not write them), table in `docs/v2-all/reviews/launch1.md`.
 - [ ] PL every screen at 1366x768 and 390x844, looked at.
-- [ ] $ lesson money from the server (see "Money" below).
+- [x] $ lesson money from the server: `stage/server.js` + `src/V2Lessons.js`; `v2/tests/server-pay.js` 0 FAIL (2026-12-18). The server half waits to go live (see "Waits on").
 - [ ] ART every picture the four lessons use is in `art/` with a catalog row.
 
 ### The Builders' Yard (13 pv levels)
@@ -44,13 +44,13 @@ PL = played as a made-up boy at 1366x768 and 390x844, every screen looked at · 
 - [ ] MI every MISTAKES.md line for a game (Yard lines 48, 121 and the rest).
 - [ ] RV fresh review of the 13 levels (every answer right, no score under 3).
 - [ ] PL every screen of the 13 levels at both sizes (title, plan, a run with misses, WHY, How to do it, end card, Gate Raising).
-- [ ] $ game money only from the server (src/GameCore.js): see "Money".
+- [x] $ game money only from the server: each run is a GameCore round (`src/GameYard.js` re-checks every answer); `v2/tests/server-pay.js` 0 FAIL (2026-12-18).
 - [ ] ART: order GAME-E5-2 (and E5-3, E5-4) checked in the Art Inbox and issue #1489; every picture the Yard shows is in `art/` with a row.
-- [ ] Launch list: the live Yard offers only B1-J4.
+- [x] Launch list: with `lessons/LESSONS.json` the Yard's plan, Next and Gate Raising offer only B1-J4 (server-pay.js checks the Gate Raising).
 
 ### Behind the Royal Road
-- [ ] `v2/app/lessons/LESSONS.json`: 4 rows, "HoS 2026-12-18, first launch set".
-- [ ] The Yard as each lesson's game half (`v2/app/games/half.js`): pv1 → B, pv2 → E, pv3 → C, pv4 → J.
+- [x] `v2/app/lessons/LESSONS.json`: 4 rows, "HoS 2026-12-18, first launch set" (each with its Yard `rung`), approvedBy Rabbi Khaver (the HoS chose the set).
+- [x] The Yard as each lesson's game half (`v2/app/games/half.js`): pv1 → B, pv2 → E, pv3 → C, pv4 → J (already in HALF.map).
 - [ ] Morning Door / "Start here" shows the set when it is given as work.
 
 ### The pull request
@@ -66,13 +66,23 @@ PL = played as a made-up boy at 1366x768 and 390x844, every screen looked at · 
 - **Lessons:** the server has no path that pays a 2.0 lesson answer today. Until one exists, a live lesson must not show money it did not pay.
 
 ## Waits on (what waits on what)
+- **The server half going live:** its 1.0 pull request (branch `claude/blissful-ride-7s2nu3`) was not opened from this session (the tool
+  refused to open an extra pull request that goes live by itself). HOS QUESTION: may the builder open the 1.0 pull request for the server half
+  (Yard answers and 2.0 lesson money; it changes nothing a 1.0 boy sees)? The 2.0 set must not go live before it: without it a signed-in boy's
+  jar would show a payment the server refuses (the jar corrects to $0).
 - **Royal Road:** `v2/app/lessons/LESSONS.json`, the Morning Door and "Start here" live on `claude/royal-road`, not yet merged into the one
   spot (Prompt C's step 1). Step 4 of this launch waits on that merge; everything else goes on.
 - **Give Work for 2.0 ids** (`libApply`): a small 1.0 change (Prompt C step 4). The set shows on the Morning Door as given work only after it.
 - **Yard pictures:** GAME-E5-2/3/4 (the people, the mule, the title painting, the kit). Graphics scored 3 in the last re-review.
 
 ## Code for the launch
-(filled in as it is built)
+- **Server half (1.0, branch `claude/blissful-ride-7s2nu3`):** `src/GameYard.js` (from `claude/work-game-G-E5-1`, unchanged), `src/V2Lessons.js`
+  (`v2LessonStart`/`v2LessonSave`: 10c a first-try right in learning and practice, $1 per 10 in a row, $25 a day shared with the games, once per
+  item, at most 40 a lesson, only pv1-pv4), `src/ApiRoute.js` (the 2.0 calls on API_ALLOW: without it no 2.0 game could pay), tests
+  `tests/lib/gameyard.js`, `tests/lib/v2lessons.js` (local: games, gamecheck, gameyard, v2lessons 0 fails).
+- **2.0 half:** `v2/app/stage/server.js` (new), `stage.js` (reports answers), the four lesson pages load server.js, the Yard (`game.js`: server
+  round per run, launch rungs; `index.html` loads server.js), `v2/app/lessons/LESSONS.json`, `v2/APPROVERS.json` (main's, with Rabbi Khaver),
+  test `v2/tests/server-pay.js`. Core change written in `docs/v2-all/CHANGES.md`.
 
 ## Log
 - 2026-12-18: claimed; set written; first checks run (audit, play test, mistakes script: all pass for pv1-pv4).

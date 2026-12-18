@@ -7,7 +7,9 @@
    PART TWO OF EVERY CORE SKILL (G00): one level per step of the four Grade 2 place-value rungs, in ladder order. A run COMPLEMENTS the
    lesson (the same steps: How to do it and the WHY are the lesson's words), REVIEWS (4 of 20 orders from levels he already passed, the most
    missed first), REINFORCES (a miss lights the wrong places on his own load, draws the right load place by place, and the order comes back
-   3 and 8 orders later). Money: the lesson stage shows the server's rates as PREVIEW only. Right or wrong: only YARDBANK.judge says. */
+   3 and 8 orders later). Money: only the school server pays (src/GameCore.js re-checks every answer with the same 1.0 answer rule): with a boy signed in, each run is a
+   server round (stage/server.js gcStart / gcSave) and the jar shows what it paid; with none, the jar is a PREVIEW. Right or wrong: only YARDBANK.judge says.
+   LAUNCH (HoS 2026-12-18): when lessons/LESSONS.json lists lessons with a rung, the yard offers only the levels of those rungs (?all=1: every level). */
 import { createYard } from './world.js';
 
 const B = window.YARDBANK, H = window.YARDHELP, S = window.STAGE, esc = H.esc, dig = H.dig, fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -22,6 +24,14 @@ const GEAR = [   /* things he keeps: a rung mastered upgrades his yard, and they
 ];
 
 let P = load();
+/* LAUNCH (HoS 2026-12-18, first 2.0 launch set): the yard offers only the rungs of the lessons a boy can open (lessons/LESSONS.json, each row's
+   "rung") in the plan, Next and the Gate Raising; an empty or missing list, or ?all=1 (the review page), offers every level. */
+let ONLY = null;
+async function launchRungs() {
+  if (new URLSearchParams(location.search).get('all') === '1') return null;
+  try { const j = await (await fetch('/lessons/LESSONS.json', { cache: 'no-cache' })).json(); const r = (j.lessons || []).map(l => l && l.rung).filter(Boolean);
+    return r.length ? new Set(r) : null; } catch (e) { return null; }
+}
 function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); if (p && p.lv) return p; } catch (e) {} return { lv: {}, miss: {}, race: false, loads: 0, seen: false }; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
 const passed = id => !!(P.lv[id] && P.lv[id].pass);
@@ -29,7 +39,7 @@ function has(g) { const x = GEAR.find(x => x.id === g); return !!(x && (B.master
 function gear() { const u = {}; GEAR.forEach(g => u[g.id] = has(g.id)); return u; }
 /* The Little Yard (chapter c0, Level 1) is on his ladder only once he came for it (a Level 1 lesson's game half) or played it */
 function ladder() { const small = P.small || B.levels.some(l => l.ch === 'c0' && P.lv[l.id]), tiny = P.tiny || B.levels.some(l => l.ch === 'c00' && P.lv[l.id]);   /* The Tiny Yard (c00, Level K) the same way (YARD-K) */
-  return B.levels.filter(l => (small || l.ch !== 'c0') && (tiny || l.ch !== 'c00')); }
+  return B.levels.filter(l => ONLY ? ONLY.has(l.skill) : (small || l.ch !== 'c0') && (tiny || l.ch !== 'c00')); }
 function nextLevel() { const L = ladder(); return L.find(l => !passed(l.id)) || L[L.length - 1]; }
 const allDone = () => ladder().every(l => passed(l.id));
 const QUARRY = id => /^(Q[1-57-9]|U3)$/.test(id || '');   /* Q6 (two-step stories, answers below 100): no cubes */   /* The Quarry (YARD-3): numbers to 9,999, a fourth piece, the cube = 1000 */
@@ -126,7 +136,7 @@ function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.fl
 function pickRun(lv, race) {
   const q = [], used = new Set(), pick = id => { const n = B.level(id).count; let i = 0; for (let t = 0; t < 30; t++) { i = Math.floor(Math.random() * n); if (!used.has(id + ':' + i)) break; } used.add(id + ':' + i); return { lv: id, i }; };   /* never the same order twice in a run */
   if (race) { const ids = ladder().map(l => l.id); for (let k = 0; k < RACE; k++) q.push(pick(ids[(k * 5) % ids.length])); return shuffle(q); }
-  const L = B.level(lv), prev = B.levels.slice(0, L.n).filter(l => passed(l.id)), nRev = prev.length ? REVIEW : 0;
+  const L = B.level(lv), lad = ladder().map(l => l.id), prev = B.levels.slice(0, L.n).filter(l => passed(l.id) && lad.indexOf(l.id) >= 0), nRev = prev.length ? REVIEW : 0;
   for (let k = 0; k < RUN - nRev; k++) q.push(pick(lv));
   for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
     for (const x of w) { r -= x.w; if (r <= 0) { pk = x.l; break; } } q.splice(3 + k * 4, 0, Object.assign(pick(pk.id), { review: true })); }
@@ -134,8 +144,9 @@ function pickRun(lv, race) {
 }
 function start(id, race) {
   MUSIC.play(race ? 'game-music-boss' : 'game-music-city'); if (W) { W.day(race ? 'B' : id.charAt(0)); W.big(id === 'K5' ? 1.5 : /^K/.test(id) ? 2.4 : 0); W.quarry(QUARRY(id));   /* Level K: big pieces he can count; up to 9 beams stack lower */ W.dusk(race ? 0.35 : 0); W.glint(false); }
-  R = { lv: id, race: !!race, practice: !!(id && passed(id)), glintAt: race ? -1 : 6 + Math.floor(Math.random() * 7), q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [] };
-  S.mount({ grower: { label: race ? 'Gate Raising' : 'Gate stones', slots: race ? RACE : RUN }, key: 'yard' });
+  R = { lv: id, race: !!race, practice: !!(id && passed(id)), glintAt: race ? -1 : 6 + Math.floor(Math.random() * 7), q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], answers2: [] };
+  S.mount({ grower: { label: race ? 'Gate Raising' : 'Gate stones', slots: race ? RACE : RUN }, key: 'yard', lesson: false });
+  if (window.TLS) { const run = R; TLS.gameStart('yard').then(h => { if (!h) return; run.srv = h; S.rates.preview = false; if (R === run) hud(); }); }   /* a boy signed in: this run is a server round */
   W.archMode(!!race); if (race) W.gateTo(18); R.base = W.stones();   /* the Gate Raising: the piers stand; each right load sets an arch stone, the 9th the keystone */
   W.quarterTo(0); W.upgrades(gear()); W.shot('wagon'); W.clearWagons();
   ui.innerHTML = '<div class="yd-run"><div id="hud"></div><div class="yd-card" id="card"></div><div class="yd-panel" id="panel"></div><div class="yd-trade" id="trade" hidden></div><div class="yd-why" id="why" hidden></div></div>';
@@ -312,6 +323,7 @@ function send(val, el) {
   if (!armed || !cur) return; armed = false;
   const it = cur, v = B.judge(it.lv, it.i, val), op = it.op;
   it.sent = val; it.right = v.right;
+  if (R && R.answers2 !== undefined && R.answers2.length < 40) R.answers2.push({ lv: it.lv, d: it.d, g: String(val), ms: Math.round(performance.now() - (it.t0 || performance.now())), h: it.helped ? 1 : 0 });   /* for the server's re-check */
   document.querySelectorAll('#panel button').forEach(b => b.disabled = true);
   if (el && el.classList) el.classList.add(v.ok ? 'ok' : 'no');
   if (v.ok) right(it, el); else miss(it, el);
@@ -409,6 +421,11 @@ function spot(i) { const d = document.createElement('div'), sp = W.screenOf(Math
 let FROM = false;   /* true: opened by a lesson (games/half.js); 'on' after the bridge line */
 function backToLesson() { try { S.speak(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
 function finish() {
+  const r0 = R; if (r0 && r0.srv && window.TLS && !r0.settled) {   /* the server pays the run; the card shows what it paid */
+    r0.settled = true; R = null; cur = null; armed = false;
+    let done = false; const go2 = res => { if (done) return; done = true; if (res && typeof res.cents === 'number') { S.cents = res.cents; } else S.rates.preview = true; R = r0; finish(); };
+    TLS.gameSave('yard', r0.srv, { mode: r0.race ? 'boss' : 'play', lv: r0.race ? 'c1' : r0.lv, answers: r0.answers2 }).then(go2); setTimeout(() => go2(null), 6000); return;
+  }
   const r = R; R = null; cur = null; armed = false;
   const n = r.race ? RACE : RUN, ok = r.right; let html, say, win;
   MUSIC.stop();
@@ -469,10 +486,12 @@ addEventListener('keydown', e => {
 });
 
 (async function () {
+  ONLY = await launchRungs();
   W = await createYard($('#world')); W.onFall(() => SFX.fall()); W.onTrick((n, big) => { trickPop(n); if (big) W.talk(); });
   window.__yard = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, d: cur.d }, armed, P, stage: S.state() }), send, start, plan, title, sendNow, key, orderTap, cmpTap, inp: () => inp };
   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
   FROM = q.get('from') === 'lesson' && window.parent !== window;
-  const want = B.level(q.get('lv') || '') || rung.find(l => !(P.lv[l.id] || {}).pass) || rung[0];   /* the first level of his rung he has not built yet */
+  let want = B.level(q.get('lv') || '') || rung.find(l => !(P.lv[l.id] || {}).pass) || rung[0];
+  if (want && ONLY && !ONLY.has(want.skill)) ONLY.add(want.skill);   /* a link that names a level opens it (the review copy's other lessons); the plan, Next and the Gate Raising offer only the authorized rungs */   /* the first level of his rung he has not built yet */
   if (want) { P.seen = true; if (want.ch === 'c0') P.small = true; if (want.ch === 'c00') P.tiny = true; save(); start(want.id); } else title();
 })();
