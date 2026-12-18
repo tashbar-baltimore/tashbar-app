@@ -1,0 +1,126 @@
+{
+ "batch": "WS-G67-A",
+ "reviewer": "REV3 (session_018i8rBvUyK3ggNF77eCW9yY, built none of Word Study)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read g6-words/ws16 and g7-words/ws1-ws4 line by line (maker ws-unit.js). Two-right test on every sort card against every bin (hidden part from each blank regex), every rhyme set, every Who's right?, every oops, every paragraph fix list; rules checked: double only for one short vowel + one consonant + loud last part (opening, visited, limited stay single; beginning, forgotten, admitted double); only three ceed words (exceed, proceed, succeed); root meanings spir breathe, flect/flex bend, fract/frag break, cede/ceed/cess go, voc/voke call, cap/cept take, chron time, auto self, micro small, photo light. tworight.js -w: nothing for these five. G2ONLY ws16, g7 ws1-ws4: 10 ok, FAILS 0 (1366 and 390 with misses).",
+ "lessons": {
+  "g6-words/ws16": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Pile 3 'like jump, rain' mixes two-consonant endings (jump, help) and two-vowel ones (rain, clean, look); both are right (no double), just name both in the label if it is touched again."
+   ]
+  },
+  "g7-words/ws1": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Paragraph about dropped eggs shows one neat boiled egg cut in half; a loose match, not wrong.",
+    "Hidden cards in, re, per, a (spir pile) are settled only by the 🔊; fine since every card has it."
+   ]
+  },
+  "g7-words/ws2": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "As the ask says, hidden cards pro, suc, ex, re are each two words (proceed/process, succeed/success, exceed/excess, recede/recess); the 🔊 settles each, so not two-right."
+   ]
+  },
+  "g7-words/ws3": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Rhyme nap -> cap, map uses the bare root and an off-unit word; still true rhymes."
+   ]
+  },
+  "g7-words/ws4": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Hidden autograph and photograph both show 'graph'; the 🔊 settles it."
+   ]
+  }
+ },
+ "result": "Pass: 0 wrong answers in ws16 and g7 ws1-ws4; 5 small notes.",
+ "top3_for_builder": [
+  "ws2: four hidden sort cards rely on the 🔊 (by design).",
+  "ws1: paragraph picture is a loose match for dropped eggs.",
+  "ws3: nap/cap/map rhyme has little tie to the unit."
+ ]
+}
