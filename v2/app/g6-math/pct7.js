@@ -86,7 +86,7 @@
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: a sale', run: function (sc) {
     G4.worked(sc, 'A sale takes the part <em>off</em>.', steps(['$80, 25% off', '25% of $80 = $20', '$80 − $20 = $60', 'Not $80 − 25!']),
-      ['The price and the sale.', 'Find the part off.', 'Take it away.', 'Take away the dollars, not the 25.'], 'Find the part, then take it off.');
+      ['The price and the sale.', 'Find the part off.', 'Take it away.', 'Take off $20, not 25.'], 'Find the part, then take it off.');
   } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: tax', run: function (sc) {
     G4.worked(sc, 'Tax adds the part <em>on</em>.', steps(['$20, 6% tax', '0.06 × 20 = $1.20', '$20 + $1.20 = $21.20']),
@@ -134,5 +134,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Percent to decimal, then <em>times</em>.', pic: PIC.scene, alt: PIC.alt, title: 'Your arba minim', home: 'Find a sale sign. Work out the new price.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-pct7', skill: 'I can find a percent of a number, a sale price and a total with tax.', builds: 'Fractions, decimals and percents', grower: { label: 'Sets bought', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-pct7', skill: 'I can find a percent of a number, a sale price and a total with tax.', builds: 'Level 6: fractions, decimals and percents', grower: { label: 'Sets bought', slots: 40 }, screens: S }); });
 })();

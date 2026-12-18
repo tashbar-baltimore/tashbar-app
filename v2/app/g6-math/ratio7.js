@@ -28,12 +28,11 @@
   var THINGS = [['cups of flour', 'eggs'], ['cups of sugar', 'trays'], ['bags', 'boys'], ['bottles', 'cups'], ['cups of flour', 'hamantaschen']];
   var I = {
     /* write the ratio in the asked order: F to O, or F to all */
+    /* the three choices are a:b, b:a and a:(a+b); each is right for one of the three asks */
     write: function () { var a, b; do { a = R(2, 7); b = R(2, 7); } while (a === b);
-      var hf = R(0, 1), F = hf ? ['hamantaschen', a] : ['cookies', b], O = hf ? ['cookies', b] : ['hamantaschen', a], all = R(0, 2) === 0;
-      var opts = [F[1] + ':' + O[1], O[1] + ':' + F[1], F[1] + ':' + (a + b)], right = all ? 2 : 0;
-      return G4.shuf({ kind: 'pick', say: all ? 'Ratio of ' + F[0] + ' to all of them?' : 'Ratio of ' + F[0] + ' to ' + O[0] + '?', show: tray(a, b), opts: opts, right: right,
-        n: opts[right], short: F[0] + (all ? ' to all' : ' to ' + O[0]),
-        why: all ? 'All of them: ' + a + ' + ' + b + ' = ' + (a + b) + '. ' + F[0] + ' first: <b>' + opts[2] + '</b>.' : F[0] + ' first, then ' + O[0] + ': <b>' + opts[0] + '</b>.' }); },
+      var w = R(0, 2), opts = [a + ':' + b, b + ':' + a, a + ':' + (a + b)], ask = ['hamantaschen to cookies', 'cookies to hamantaschen', 'hamantaschen to all of them'][w];
+      return G4.shuf({ kind: 'pick', say: 'Ratio of ' + ask + '?', show: tray(a, b), opts: opts, right: w, n: opts[w], short: ask,
+        why: [ 'Hamantaschen first, then cookies: <b>' + opts[0] + '</b>.', 'Cookies first, then hamantaschen: <b>' + opts[1] + '</b>.', 'All of them: ' + a + ' + ' + b + ' = ' + (a + b) + '. Hamantaschen first: <b>' + opts[2] + '</b>.' ][w] }); },
     /* which ratio is equal? */
     eq: function () { var a, b, k = R(2, 5); do { a = R(1, 6); b = R(1, 7); } while (a === b || gcd(a, b) > 1);
       var opts = [k * a + ':' + k * b, (a + k) + ':' + (b + k), k * b + ':' + k * a];
@@ -150,5 +149,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Times <em>both</em> the same. Divide for 1.', pic: PIC.scene, alt: PIC.alt, title: 'Your Purim baking', home: 'Find the price of 1 of something at home.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-ratio7', skill: 'I can write a ratio, find a unit rate and use a scale.', builds: 'Tables from a rule', grower: { label: 'Trays baked', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-ratio7', skill: 'I can write a ratio, find a unit rate and use a scale.', builds: 'Level 5: a table from a rule (Patterns on the grid)', grower: { label: 'Trays baked', slots: 40 }, screens: S }); });
 })();

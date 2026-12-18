@@ -144,5 +144,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Base × <em>height</em>, straight up.', pic: PIC.scene, alt: PIC.alt, title: 'Your shtender', home: 'Find a triangle at home. Measure it. Find its area.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-area7', skill: 'I can find the area of a parallelogram, a triangle, a trapezoid and a circle.', builds: 'Area of a rectangle', grower: { label: 'Pieces cut', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-area7', skill: 'I can find the area of a parallelogram, a triangle, a trapezoid and a circle.', builds: 'Level 4: area of a rectangle', grower: { label: 'Pieces cut', slots: 40 }, screens: S }); });
 })();
