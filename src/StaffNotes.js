@@ -34,7 +34,14 @@ function sgdCatalog_() {
   return out;
 }
 function sgPickCatalog(token) { sgStaff_(token); return { lessons: sgdCatalog_().map(function (x) { return [x[0], plLessonLabel_(x[0], x[1]), x[2], x[3]]; }), tracks: SGP_TRACK_NAMES }; }   /* D7 item 2: the name, then the skill in plain words */
-function sgdLessonName_(id) { var hit = sgdCatalog_().filter(function (x) { return x[0] === id; })[0]; if (hit) return hit[1];
+/* HoS 2026-12-18 ("you can open any pull request you want"; 2.0 Give Work): an approved 2.0 lesson is given as V2.<its id on v2/app/lessons/LESSONS.json>.
+   Its title comes from 2.0's list (hint); the 2.0 player opens only ids on that list, and 1.0 screens leave V2 picks out (ShWork.html). */
+var SGD_V2_ID = /^V2\.[a-z0-9][a-z0-9-]{0,59}$/;
+function sgdV2Name_(id, hint) { if (!SGD_V2_ID.test(String(id || ''))) return '';
+  var t = String(hint == null ? '' : hint).replace(/<[^>]*>/g, ' ').replace(/[\u0000-\u001F<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90);
+  return t || String(id).slice(3).replace(/-/g, ' '); }
+function sgdLessonName_(id, hint) { if (/^V2\./.test(String(id || ''))) return sgdV2Name_(id, hint);
+  var hit = sgdCatalog_().filter(function (x) { return x[0] === id; })[0]; if (hit) return hit[1];
   /* HoS 2026-12-14 (2.0 Give Work): a teacher gives his own lessons (TCH.*) and worksheets (SHEET.*) the same way as the school's lessons */
   id = String(id || '');
   if (/^TCH\./.test(id) && typeof crLessonBody_ === 'function') { var l = crLessonBody_(id); return l ? l.title : ''; }
