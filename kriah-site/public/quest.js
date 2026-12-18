@@ -192,7 +192,7 @@ function read(s, stage, ad){
     else if(tw.length){ fly(c, false); say('Let\'s look together.');   // which look-alike did he say? (so the gap finder sees a mix-up, not only "not yet")
       ad.innerHTML = `<p class="qwhat">What did he say?</p><div class="qbtns">${tw.map(o=>`<button class="qno" data-tw="${esc(o.code)}">${o.label}</button>`).join('')}<button class="qno" data-tw="">Something else</button></div>`;
       ad.querySelectorAll('[data-tw]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.tw) return; ad.dataset.tw = '1'; Q.o.record(it, false, ms, b.dataset.tw || null); C().mark(Q.o.S, it.show, false, Object.assign({}, mo, {code:b.dataset.tw || null})); Q.o.save(); delete ad.dataset.tw;
-        fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); })); }
+        fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }, b.dataset.tw); })); }
     else { fly(c, false); say('Let\'s look together.'); fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); } }));
 }
 const cheer = (n, ms) => n%10===0 ? `${n} in a row of gold! Amazing!` : ms<2500 ? ['Yes!','Fast and right!','Strong!','Like a prince!','Beautiful!'][n%5] : ['Right!','Good!','You got it!','Yes, keep going!'][n%4];
@@ -202,15 +202,18 @@ function fly(c, ok){ const R = Q.W.R, r = c.getBoundingClientRect(), x = r.left+
   else c.classList.add('slip'); }
 
 /* fix it now (Orton-Gillingham): show it, say it together, he says it alone */
-function fix(it, stage, ad, done){
+function fix(it, stage, ad, done, code){   // code: the look-alike he said (TWIN:a|b, NTWIN:a|b), if the grown-up picked one
   const parts = String(it.say||'').split(/[-\s]+/).filter(Boolean), wds = String(it.say||'').split(/\s+/).filter(Boolean),   // a row: separate words, each blended on its own (never glued into one)
-    pg = pegsOf(it), peg = pg.html;   // memory pictures: a beat shows its letter and its nekudah; a word shows the letter he is not solid on yet
+    pg = mixOf(it, code) || pegsOf(it), peg = pg.html;   // a mix-up: both memory pictures side by side, the right one ringed (PRACTICE: as the old practice's Fix it now did)   // memory pictures: a beat shows its letter and its nekudah; a word shows the letter he is not solid on yet
   const rus = it.show ? [...C().skillsOf(it.show, it.kind, it.answer)].filter(id=>id.startsWith('RU:') && C().RULES[id.slice(3)]).sort((a,b)=>C().teachOf(b)-C().teachOf(a)) : [], rule = rus.length ? C().RULES[rus[0].slice(3)] : null;   // the rule first (PRACTICE #1505, now in the course)
   setTimeout(() => { if(!Q) return; stage.querySelectorAll('.qcard').forEach(x=>x.remove());
-    const c = card(stage, `<div class="qbig ${bigOf(it)}">${heb(it.show||'')}</div>${rule ? `<p class="qmean">${esc(rule.hint)}</p>` : ''}${peg ? `<div class="qpeg small">${peg}</div>` : ''}${!peg || pg.weak ? `<p class="qbeats">${wds.map(w=>'<b class="qw">'+w.split('-').map(p=>`<span>${esc(p)}</span>`).join('')+'</b>').join('<i class="qgap"></i>')}</p>` : ''}`, 'fixit');
+    const c = card(stage, `<div class="qbig ${bigOf(it)}">${heb(it.show||'')}</div>${rule ? `<p class="qmean">${esc(rule.hint)}</p>` : ''}${peg ? `<div class="qpeg small${pg.mix ? ' qmix' : ''}">${peg}</div>` : ''}${!peg || pg.weak || (pg.mix && parts.length>1) ? `<p class="qbeats">${wds.map(w=>'<b class="qw">'+w.split('-').map(p=>`<span>${esc(p)}</span>`).join('')+'</b>').join('<i class="qgap"></i>')}</p>` : ''}`, 'fixit');
     say(it.ear ? 'Let\'s do it together. Then you alone!' : parts.length>1 ? 'Slow, beat by beat. Then fast!' : 'Look closely. Say it with me!');
     ad.innerHTML = `${rule ? `<p class="qwhat">The rule: ${esc(rule.line)}</p>` : ''}<ol class="qsteps">${(it.ear ? [`Do it together with him: ${esc(it.say)}.`, 'Now he does it alone.']
       : wds.length>1 ? [`One word at a time: slide your finger under its beats (${esc(wds.join(', '))}), then say that word fast.`, `Together: ${esc(wds.map(w=>'"'+w.replace(/-/g,'')+'"').join(', '))}.`, 'He reads the row alone.']
+      : pg.mix ? [`He said ${esc(pg.said.name)} (${esc(pg.said.sound)}). Here it is ${esc(pg.right.name)} (${esc(pg.right.sound)}).${pg.anc ? ' '+esc(pg.anc) : ''}`,
+          `Point to ${esc(pg.right.name)} in the ${wds.length>1 ? 'row' : 'word'}. ${parts.length>1 ? `Slide your finger under each beat: ${esc(parts.join(' … '))}. Together, fast: "${esc(parts.join(''))}".` : `Say it together: "${esc(it.say)}".`}`,
+          'Cover the pictures. He reads it alone.']
       : pg.quiet ? [`This letter is quiet. Only the nekudah is said: "${esc(it.say)}".`, 'Say it together.', 'He reads it alone.']
       : pg.two ? [`Point to each picture: ${esc(pg.names.join(', then '))}.`, `Slide them together: "${esc(parts.join(''))}".`, 'Cover the pictures. He reads it alone.']
       : pg.weak ? [`Point to ${esc(pg.weak)} in the word. The picture helps him remember it.`, parts.length>1 ? `Slide your finger under each beat: ${esc(parts.join(' … '))}. Together, fast: "${esc(parts.join(''))}".` : `Say it together: "${esc(it.say)}".`, 'He reads it alone.']
@@ -219,6 +222,14 @@ function fix(it, stage, ad, done){
     ad.hidden = false; delete ad.dataset.done;
     go(Q.W.front, 'Got it', () => { c.classList.add('out'); done(); }, 300); }, 400);
 }
+function mixOf(it, code){   // the look-alike he said: its picture beside the right one's, and the tell-apart line
+  const m = /^(N?)TWIN:(.+)\|(.+)$/.exec(code||''); if(!m || !it.show || it.ear) return null;
+  const P = PG(), Co = C(), pegs = m[1] ? P.neks : P.letters, sk = Co.skillsOf(it.show, it.kind, it.answer), has = x => sk.has((m[1] ? 'N:' : 'L:') + x);
+  const [r, w] = has(m[2]) && !has(m[3]) ? [m[2], m[3]] : has(m[3]) && !has(m[2]) ? [m[3], m[2]] : [];
+  const pr = r && pegs[r], pw = w && pegs[w]; if(!pr || !pw) return null;
+  const pic = p => p.pic ? `<img src="art/${esc(p.pic)}.webp" alt="">` : (p.svg||''), B = root.KriahBrain;
+  const anc = P.pairs[r+'|'+w] || P.pairs[w+'|'+r] || (B && (m[1] ? B.ntwinsOf(r) : B.twinsOf(r)).filter(t=>t.o===w).map(t=>t.cue)[0]) || '';
+  return {mix:true, right:pr, said:pw, anc, html:`<figure class="qright">${pic(pr)}<figcaption>${esc(pr.name)}</figcaption></figure><i class="qplus">or</i><figure>${pic(pw)}<figcaption>${esc(pw.name)}</figcaption></figure>`}; }
 function pegsOf(it){ const none = {html:pegOf(it)}; if(!it.show || it.ear) return none; const P = PG(), Co = C(), Sy = root.KriahSystem;
   const sk = [...Co.skillsOf(it.show, it.kind, it.answer)], pic = p => p ? (p.pic ? `<img src="art/${esc(p.pic)}.webp" alt="">` : (p.svg||'')) : '';
   const beats = sk.filter(id=>id.startsWith('B:'));
