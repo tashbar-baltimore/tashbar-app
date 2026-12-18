@@ -226,20 +226,20 @@ const BOOKS = [
   ['זְמִירוֹת',"z'mee-ros",'Zemiros (Shabbos songs).'],
   ['אַבָּא מְבָרֵךְ',"ab-baw m'vaw-raych",'Abba says the bracha.']]},
  {id:'brachos', name:'Brachos on food', cover:'פְּרִי', kodesh:true, needs:['phrase'], lines:[
-  ['בָּרוּךְ אַתָּה ה׳ אֱלֹקֵינוּ מֶלֶךְ הָעוֹלָם','baw-rooch a-taw (Hashem) e-lo-kay-noo me-lech haw-o-lawm','Blessed are You, Hashem our G-d, King of the world,'],
-  ['הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ','ha-mo-tzee le-chem min haw-aw-retz','who brings bread out of the ground. (bread)'],
+  ['בָּרוּךְ אַתָּה ה׳ אֱלֹקֵינוּ מֶלֶךְ הָעוֹלָם','baw-rooch at-taw (Hashem) e-lo-kay-noo me-lech haw-o-lawm','Blessed are You, Hashem our G-d, King of the world,'],
+  ['הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ','ham-mo-tzee le-chem min haw-aw-retz','who brings bread out of the ground. (bread)'],
   ['בּוֹרֵא מִינֵי מְזוֹנוֹת',"bo-ray mee-nay m'zo-nos",'who creates kinds of food. (cake, crackers)'],
-  ['בּוֹרֵא פְּרִי הַגָּפֶן',"bo-ray p'ree ha-gaw-fen",'who creates the fruit of the vine. (wine, grape juice)'],
+  ['בּוֹרֵא פְּרִי הַגָּפֶן',"bo-ray p'ree hag-gaw-fen",'who creates the fruit of the vine. (wine, grape juice)'],
   ['בּוֹרֵא פְּרִי הָעֵץ',"bo-ray p'ree haw-aytz",'who creates the fruit of the tree. (apple, orange)'],
   ['בּוֹרֵא פְּרִי הָאֲדָמָה',"bo-ray p'ree haw-a-daw-maw",'who creates the fruit of the ground. (potato, banana)'],
-  ['שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ','she-ha-kol nih-yaw bid-vaw-ro','that everything came to be by His word. (water, candy)']]},
+  ['שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ','she-hak-kol nih-yaw bid-vaw-ro','that everything came to be by His word. (water, candy)']]},
  {id:'morning', name:'In the morning', cover:'מוֹדֶה', kodesh:true, needs:['line'], lines:[
   ['מוֹדֶה אֲנִי לְפָנֶיךָ',"mo-deh a-nee l'faw-ne-chaw",'I thank You,'],
   ['מֶלֶךְ חַי וְקַיָּם',"me-lech chai v'ka-yawm",'living and lasting King,'],
   ['שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה',"she-he-che-zar-taw bee nish-maw-see b'chem-law",'for giving my soul back to me with kindness;'],
   ['רַבָּה אֱמוּנָתֶךָ','rab-baw e-moo-naw-se-chaw','great is Your faithfulness.'],
   ['אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו',"a-sher kid-d'shaw-noo b'mitz-vo-sawv",'(Washing hands) who made us holy with His mitzvos'],
-  ['וְצִוָּנוּ עַל נְטִילַת יָדָיִם',"v'tzi-vaw-noo al n'tee-las yaw-daw-yim",'and told us to wash our hands.'],
+  ['וְצִוָּנוּ עַל נְטִילַת יָדָיִם',"v'tziv-vaw-noo al n'tee-las yaw-daw-yim",'and told us to wash our hands.'],
   ['שְׁמַע יִשְׂרָאֵל ה׳ אֱלֹקֵינוּ ה׳ אֶחָד',"sh'ma yis-raw-ayl (Hashem) e-lo-kay-noo (Hashem) e-chawd",'Hear, Yisrael: Hashem is our G-d, Hashem is One.'],
   ['בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד',"baw-rooch shaym k'vod mal-choo-so l'o-lawm vaw-ed",'Blessed is the Name of the glory of His kingdom forever and ever.']]},
  {id:'adon', name:'Adon Olam', cover:'אֲדוֹן עוֹלָם', kodesh:true, needs:['line'], lines:[
@@ -269,10 +269,10 @@ const BOOKS = [
  {id:'shema', name:'Shema: Veahavta', cover:'שְׁמַע', kodesh:true, needs:['line'], lines:[
   ['וְאָהַבְתָּ אֵת ה׳ אֱלֹקֶיךָ',"v'aw-hav-taw ays (Hashem) e-lo-ke-chaw",'Love Hashem, your G-d,'],
   ['בְּכָל לְבָבְךָ וּבְכָל נַפְשְׁךָ וּבְכָל מְאֹדֶךָ',"b'chol l'vawv-chaw oo-v'chol naf-sh'chaw oo-v'chol m'o-de-chaw",'with all your heart, all your soul and all you have.'],
-  ['וְהָיוּ הַדְּבָרִים הָאֵלֶּה',"v'haw-yoo ha-d'vaw-reem haw-ay-leh",'These words'],
-  ['אֲשֶׁר אָנֹכִי מְצַוְּךָ הַיּוֹם עַל לְבָבֶךָ',"a-sher aw-no-chee m'tza-v'chaw ha-yom al l'vaw-ve-chaw",'that I command you today shall be on your heart.'],
-  ['וְשִׁנַּנְתָּם לְבָנֶיךָ וְדִבַּרְתָּ בָּם',"v'shi-nan-tawm l'vaw-ne-chaw v'di-bar-taw bawm",'Teach them to your children and speak of them'],
-  ['בְּשִׁבְתְּךָ בְּבֵיתֶךָ וּבְלֶכְתְּךָ בַדֶּרֶךְ',"b'shiv-t'chaw b'vay-se-chaw oo-v'lech-t'chaw va-de-rech",'when you sit at home and when you walk on the way,'],
+  ['וְהָיוּ הַדְּבָרִים הָאֵלֶּה',"v'haw-yoo had-d'vaw-reem haw-ayl-leh",'These words'],
+  ['אֲשֶׁר אָנֹכִי מְצַוְּךָ הַיּוֹם עַל לְבָבֶךָ',"a-sher aw-no-chee m'tzav-v'chaw ha-yom al l'vaw-ve-chaw",'that I command you today shall be on your heart.'],
+  ['וְשִׁנַּנְתָּם לְבָנֶיךָ וְדִבַּרְתָּ בָּם',"v'shin-nan-tawm l'vaw-ne-chaw v'dib-bar-taw bawm",'Teach them to your children and speak of them'],
+  ['בְּשִׁבְתְּךָ בְּבֵיתֶךָ וּבְלֶכְתְּךָ בַדֶּרֶךְ',"b'shiv-t'chaw b'vay-se-chaw oo-v'lech-t'chaw vad-de-rech",'when you sit at home and when you walk on the way,'],
   ['וּבְשָׁכְבְּךָ וּבְקוּמֶךָ',"oo-v'shoch-b'chaw oo-v'koo-me-chaw",'when you lie down and when you get up.'],
   ['וּקְשַׁרְתָּם לְאוֹת עַל יָדֶךָ',"oo-k'shar-tawm l'os al yaw-de-chaw",'Tie them as a sign on your hand,'],
   ['וְהָיוּ לְטֹטָפֹת בֵּין עֵינֶיךָ',"v'haw-yoo l'to-taw-fos bayn ay-ne-chaw",'and they shall be tefillin between your eyes.'],
@@ -307,8 +307,15 @@ function courseLineReads(C, l, G, lines){
 const shelfOf = (reads, S) => BOOKS.map(b=>{ const ok=b.L.filter(reads); return {b, lines:ok, open: ok.length>=Math.min(MIN_LINES,b.L.length) && ok.length*3>=b.L.length*2, done:S[b.id]||null}; });
 // the shelf of a boy on course lesson `at` (lessons before it done)
 function shelfAt(C, at, S){ const G=C.knownAfter(Math.max(0, at-1)), lines=courseLines(C, at); return shelfOf(l=>courseLineReads(C,l,G,lines), S||{}); }
+// on the course the shelf stands in the order the books open, numbered 1, 2, 3 ... that way (SPINE 2026-12-18: at lesson 49 book 4 was
+// locked between open books 3 and 5), worked out once a page (about 0.1 s); ties keep the old order
+let ORDER = null;
+function courseOrder(C){ if (ORDER && ORDER.C===C) return ORDER.at; const at = {};
+  for (let k=1; k<=C.SEQ.length; k++) shelfAt(C, k).forEach(x=>{ if (x.open && at[x.b.id]==null) at[x.b.id]=k; });
+  ORDER = {C, at}; return at; }
 function shelf(K){ const C=root.KriahCourse, S=K.S.books||{};
-  if (C && C.knownAfter && K.S && K.S.course) return shelfAt(C, C.at(K.S), S);
+  if (C && C.knownAfter && K.S && K.S.course){ const at = courseOrder(C), w = id => at[id]==null ? 1e9 : at[id];
+    return shelfAt(C, C.at(K.S), S).sort((x,y)=>w(x.b.id)-w(y.b.id) || x.b.n-y.b.n).map((x,i)=>Object.assign(x, {n:i+1})); }
   const k=known(K); return shelfOf(l=>canRead(l,k), S); }
 // the gold button: the first open book he has not yet read with no slip
 const nextBook = xs => xs.find(x=>x.open && !(x.done && x.done.best===3)) || xs.find(x=>x.open) || null;
@@ -317,7 +324,7 @@ const nextBook = xs => xs.find(x=>x.open && !(x.done && x.done.best===3)) || xs.
 function open(ctx){ // ctx: {app, K, name, esc, save, today, play, mixed, back}
   const {app,K,esc}=ctx, xs=shelf(K), nx=nextBook(xs);
   const cover=x=>`<button class="book ${x.open?'open':'locked'}${nx&&x.b.id===nx.b.id?' next':''}" data-book="${x.b.id}" ${x.open?'':'aria-disabled="true"'}>
-     <span class="bcover" dir="rtl">${esc(x.b.cover)}</span><span class="bname">${x.b.n}. ${esc(x.b.name)}</span>
+     <span class="bcover" dir="rtl">${esc(x.b.cover)}</span><span class="bname">${x.n||x.b.n}. ${esc(x.b.name)}</span>
      <small>${x.open?(x.done?'&#9733;'.repeat(x.done.best)+' read '+x.done.reads+(x.done.reads===1?' time':' times'):'Ready'):'&#128274; Not yet'}</small></button>`;
   app.innerHTML=`<section class="panel library"><h2>The library</h2>
    <p class="muted">Little books ${ctx.name()} can really read. A book opens when his lessons have taught every letter, nekudah and kind of word in it.</p>
