@@ -131,18 +131,19 @@ for (const [ch, b, name, sound, line, how, src, back, front] of L) {
   const P = POSTER[ch];
   if (!P) { out.letters[ch] = {name, sound, line, how, src, svg: svgOf(glyph(b), back, front)}; continue; }
   const [file, word] = P, quiet = sound === 'quiet', end = / sofis$/.test(name), nm = end ? name.replace(' sofis',' at the end') : name;
-  out.letters[ch] = {name, sound, word, pic: file, src: 'the school Aleph-Beis poster (shared art library)',
+  out.letters[ch] = {name, sound, word, pic: file, heb: [ch], src: 'the school Aleph-Beis poster (shared art library)',
     line: `${nm}. ${word}. ${quiet ? 'Quiet!' : sound + '!'}`,
     how: `Point to the picture. "${nm}. ${word}. ${quiet ? 'Quiet.' : sound + '!'}" He says it 3 times.`,
     svg: photoOf(glyph(b, 150, 100, 150), file) };
 }
 const mem = glyph('מ');
 /* The nekudos poster pictures (order KRIAH-NEK-1, shared library abp-nek-*): the poster boy beside a plain Mem (Vov for
-   Shuruk) with the nekudah made of real things. As he learns it, the picture washes out and the plain letter with its
+   Shuruk; Alef for Kometz, which lesson 1 teaches long before Mem: abp-nek-kometz-alef, made by tools/nek-alef.py until
+   order KRIAH-NEK-2 comes) with the nekudah made of real things. `heb` = the Hebrew the picture shows (tests/check-items.js). As he learns it, the picture washes out and the plain letter with its
    plain nekudah shows (the dots below, drawn in ink). */
 const dot = (x,y) => `<circle cx="${x}" cy="${y}" r="6"/>`;
 const NEKPIC = {
-  kometz: ['abp-nek-kometz', `<rect x="80" y="164" width="40" height="7" rx="2"/><rect x="96" y="164" width="8" height="19" rx="2"/>`],
+  kometz: ['abp-nek-kometz-alef', `<rect x="80" y="164" width="40" height="7" rx="2"/><rect x="96" y="164" width="8" height="19" rx="2"/>`],
   pasach: ['abp-nek-pasach', `<rect x="78" y="166" width="44" height="7" rx="2"/>`],
   tzeirei:['abp-nek-tzeirei', dot(86,172)+dot(114,172)],
   segol:  ['abp-nek-segol', dot(86,168)+dot(114,168)+dot(100,186)],
@@ -155,8 +156,9 @@ const photoNek = (base, dots, file) =>
   `<svg viewBox="0 0 200 200" class="pegart photo" role="img"><image href="art/${file}.webp" x="0" y="0" width="200" height="200"/><rect class="veil" width="200" height="200"/><g class="glyph ghost"><path d="${base}"/>${dots}</g></svg>`;
 for (const [k, name, sound, line, how, src, art] of NK) {
   if (NEKPIC[k]) { const [file, dots] = NEKPIC[k];
-    out.neks[k] = {name, sound, line, how, pic: file, src: 'the school Aleph-Beis poster style, order KRIAH-NEK-1 (shared art library)',
-      svg: photoNek(k === 'shuruk' ? glyph('ו') : mem, dots, file)}; continue; }
+    const on = k === 'shuruk' ? 'ו' : k === 'kometz' ? 'א' : 'מ';
+    out.neks[k] = {name, sound, line, how, pic: file, heb: [on, k], src: 'the school Aleph-Beis poster style, order KRIAH-NEK-1 (shared art library)',
+      svg: photoNek(glyph(on), dots, file)}; continue; }
   if (k === 'shuruk') { const v = glyph('ו'); out.neks[k] = {name, sound, line, how, src, svg: svgOf(v, '', ball(78,104,10,'#e74c3c'))}; continue; }
   out.neks[k] = {name, sound, line, how, src, svg: svgOf(mem, '', art, '', '0 0 200 205')};
 }

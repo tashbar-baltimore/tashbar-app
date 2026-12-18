@@ -119,4 +119,18 @@ Object.entries(C.RULES).forEach(([t,R])=>{ const i=C.SEQ.findIndex(L=>(L.n||[]).
 // the rebbe's list (ITEMS-SPELLED.md) spells back every item as it is now (REVIEW 2026-12-17)
 try { require('child_process').execFileSync(process.execPath, [__dirname+'/../tools/spell-items.js','--check'], {stdio:'pipe'}); }
 catch(e){ bad++; console.log(String(e.stdout||'').trim() || 'FAIL ITEMS-SPELLED.md check did not run'); }
+// PICTURES-TRUE (PROMPT seat 3, 2026-12-18): no Hebrew he has not been taught, pictures included. Every picture the site uses has a
+// row in tests/picture-hebrew.js (the Hebrew it shows, looked at by eye); a memory picture is first shown in the lesson that teaches
+// its letter or nekudah, so everything in it must be taught by then (lesson 1's Kometz picture showed a Mem, taught in lesson 17).
+{ const PH = require('./picture-hebrew.js'), dup = PH.none.filter(f=>PH.hebrew[f]);
+  const used = [...new Set(require('../tools/site-art.js').used.filter(f=>f.endsWith('.webp')).map(f=>f.slice(0,-5).replace(/-\d$/,'')))];
+  used.forEach(f=>{ if(!PH.hebrew[f] && !PH.none.includes(f)) fail('picture', f, '', 'not in tests/picture-hebrew.js: look at it and write the Hebrew it shows'); });
+  dup.forEach(f=>fail('picture', f, '', 'both "none" and with Hebrew in tests/picture-hebrew.js'));
+  const PG = require('../public/pegs.js').KriahPegs; let n = 0;
+  [['letters'],['neks']].forEach(([g])=>Object.entries(PG[g]).forEach(([key,p])=>{ if(!p.pic) return; n++; const h = PH.hebrew[p.pic];
+    if(!h){ fail('pegs.js', key, '', p.pic+' has no row in tests/picture-hebrew.js'); return; }
+    if(JSON.stringify(p.heb) !== JSON.stringify(h)) fail('pegs.js', key, '', 'its heb '+JSON.stringify(p.heb)+' is not what the table says '+p.pic+' shows: '+JSON.stringify(h));
+    const at = C.teachOf(C.sid(key)), late = h.filter(t=>!(C.teachOf(C.sid(t)) <= at));
+    if(late.length) fail('pegs.js', key, '', p.pic+' shows '+late.join(' ')+', not taught by lesson '+at+' where the picture is first shown'); }));
+  if(!bad) console.log('ok   pictures: '+used.length+' the site uses, each with its Hebrew written down; '+n+' memory pictures show only what is taught by their lesson'); }
 if(bad){ console.log(bad+' problems'); process.exit(1); } console.log('ok   chumash lists (ahead of the land): '+Object.keys(CH).length+' lessons'); console.log('ok   every item list: '+SEQ.length+' lessons, whole, taught-only, printed-page, sounded, clean; bank: '+Object.keys(BANK).length+' skills, '+Object.values(BANK).flat().length+' items');
