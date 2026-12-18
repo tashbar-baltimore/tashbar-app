@@ -1,0 +1,53 @@
+{
+ "batch": "MATH-L7-C",
+ "reviewer": "independent: session_01NmKrTheSif6umrBhqSUiss (seat RD2, built none of Level 7 math)",
+ "date": "2026-12-18",
+ "kind": "lesson",
+ "how": "Read both files line by line and did the two-right test by hand on every generator and fixed screen (whichC, whichA, whichV, whichT for every slip set t/k; hookb; we2; big steps; oops). Worked every fixed answer: 188.4, 28.26, 90, 31.4, 50.24, 15, 25.12, 350, 25%, 7, 0.6; 60, 50.24, 120, 62.8, 60, 3, 282.6, 942, 40, 113.04, 5, 60, 21.98, 30%, 4, 240. Played both with G2ONLY at 1366 (3 stars) and 390 with misses (2 stars): 4 OK, 0 fails; looked at the geo8 hook (1366), geo8 triangle prism teach and circ8 Who's right? (390).",
+ "lessons": {
+  "g7-math/circ8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right. whichC: 6.28r vs 3.14r, 3.14r x r, 12.56r, 3.14 + 2r never equal for r 3-9 (r=4 with t=1 skipped); whichA: 3.14r x r vs 6.28r, 12.56r x r, 3.14r, 6.28r x r never equal for r 3-9. Big: 188.4, 28.26 sq ft, 1256 sq cm, 3 m, 219.8 all right, slips are the real ones (r for d, area for around). Fix at the next touch (words 3): the bike story does not hold together. The hook and big step 1 say Yehuda's wheel is 60 cm across, but word() can say 'Yehuda's bike wheel is 50 cm across'; big step 5 has Binyamin's wheel r = 35 (70 across) but word() says Binyamin's is 40. Give word() other boys (or Yehuda 60, Binyamin 70). Small: the oops is Dovid in both circ8 and geo8."
+  },
+  "g7-math/geo8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right. whichV: 3.14r x r x h vs 6.28rh (equal only at r = 2; r is 3-6), 12.56r x r x h, 3.14rh, 6.28r x r x h all different; whichT: b x t / 2 x L vs b x t x L, b x t / 2 (L >= 3), 2btL, b x L / 2 (t >= 2, t != L), the Set guard keeps three different numbers. back: h comes out whole. Big: 942, 40, 113.04 (r = 3, so 3.14 x 6 x 4 = 75.36 is a slip), 5, 60 all right. Fix at the next touch (words 3): big step 5 'The ice chest: a box 5 m by 4 m, 3 m tall' is 60 cubic m, far too big for an ice chest, and an ice chest is not a water holder for the town: make it 'The water tank: a box 5 m by 4 m, 3 m tall'. Small: 'Builds on: Circles: around and area' could name the lesson like circ8 does ('Level 7: circles, around and area')."
+  }
+ }
+}
