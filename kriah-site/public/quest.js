@@ -100,6 +100,7 @@ function glow(all){ if(!Q || !Q.W.room || !Q.lights.length) return 0; const S = 
 function plan(L){
   const st = []; const add = (ph, type, xs, extra) => (xs||[]).forEach(it => st.push(Object.assign({ph, type, it}, extra||{})));
   (L.teach||[]).forEach(m => st.push({ph:'review', type:'meet', it:m}));   // a look-alike he mixes up: its card first
+  add('review','read', L.drill, {score:false});   // PRACTICE: then a quick "Which one is ...?" drill on that pair (or a pair children mix up most)
   add('review','read', L.wins, {score:false, win:true});   // HEART: first, what he already reads well
   add('review','read', L.review, {score:false});
   if(L.kind==='lesson'){ (L.meet||[]).forEach(m => st.push({ph:'meet', type:'meet', it:m})); add('ido','model', L.ido); add('wedo','together', L.wedo); }

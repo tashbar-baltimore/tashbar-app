@@ -142,6 +142,15 @@ catch(e){ bad++; console.log(String(e.stdout||'').trim() || 'FAIL ITEMS-SPELLED.
   C.SEQ.forEach((sq,i)=>{ if(!sq.n) return; (C.lesson(i,null,20000).meet||[]).forEach(m=>{ if(!m.twins || !m.twins.length || !C.NEK[m.t]) return;
     m.twins[0].slice(0,2).forEach(x=>{ const on = x==='shuruk' ? 'ו' : 'מ'; if(C.teachOf(C.sid(on)) > i) fail(sq.id, 'twins', '', 'the look-alike card draws '+x+' on '+on+', taught after lesson '+i); }); }); });
   if(!bad) console.log('ok   pictures: '+used.length+' the site uses, each with its Hebrew written down; '+n+' memory pictures show only what is taught by their lesson'); }
+// PRACTICE: the look-alike drill ("Which one is Veis?") made for every lesson and every taught pair: both on the screen, both taught, named and sounded right
+{ let n = 0; const b0 = bad; SEQ.forEach((sq,i)=>{ if(!i) return; const K0 = C.knownBefore(i), S = {course:{at:i, v:2}, sys:{}};
+    const sets = C.TWINS.filter(t=>K0.has(t[0])&&K0.has(t[1])).map(t=>C.drill(S, K0, 0, {t:t[0], twins:[t]})).concat([0,1,2,3,4,5,6,7,8,9].map(d=>C.drill(S, K0, d, null)));
+    sets.forEach(xs=>xs.forEach(x=>{ n++; const two = x.show.split(/\s+/), f = m => { console.log('FAIL '+sq.id+' drill '+x.show+' / '+x.ask+': '+m); bad++; };
+      if(two.length!==2 || !two.includes(x.answer)) f('the answer is not one of the two');
+      two.forEach(w=>{ if(!readable(w,K0) && !K0.has(w)) f(w+' is not taught before this lesson'); });
+      if(/says/.test(x.ask) && !T.same(T.sound(x.answer), x.say)) f('sound is '+T.sound(x.answer));
+      if(/is (.+)\?/.test(x.ask) && !NAMES.has(x.say)) f('name unknown'); })); });
+  if(bad === b0) console.log('ok   look-alike drills: '+n+' cards over every lesson and taught pair, both on the screen, taught, named and sounded right'); }
 // LESSON-POLISH: a rule's lines (its meet card and the grown-up's strip, on the boy's screen) show only Hebrew taught by its lesson
 { let n = 0; const b0 = bad; SEQ.forEach((sq,i)=>{ (sq.n||[]).forEach(t=>{ const r = C.RULES[t]; if(!r) return; n++;
     ([r.line,r.hint,r.name,r.ex].join(' ').match(/[\u05D0-\u05EA\u05B0-\u05C7]+/g)||[]).forEach(w=>{ if(!can(w, knownAfter(i))) { console.log('FAIL '+sq.id+' rule '+t+': '+w+' is not taught by lesson '+i); bad++; } }); }); });
