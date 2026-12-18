@@ -1,6 +1,6 @@
 /* v2/app/grammar/g3-35.js: Grammar Level 3, Lesson 35: Abbreviations and name titles (MECH.L03.09).
    SOURCE: skill and order from her Grade 3 grammar book (lesson 42). Our own sentences.
-   The rules taught (one point a screen): (1) a title before a name is written short, with a capital and a period: Mr. Katz, Dr. Fine;
+   The rules taught (one point a screen): (1) some titles before a name are written short (Rabbi is written out), with a capital and a period: Mr. Katz, Dr. Fine;
    (2) street words have short forms with a capital and a period: St., Ave., Rd.; (3) many days and months have short forms too: Mon.,
    Fri., Jan., Oct. ("many": May, June and July are left out: some calendars write Jun. and Jul.).
    Break-tested: Dr. is Doctor and also Drive (MISTAKES 82): Dr. only right before a name, never in a sort or a "what does it stand for"
@@ -34,7 +34,7 @@ GRU({
   teach: [
     { label: 'a title', title: 'A <em>title</em> before a name.', vs: '<b>Mr.</b> Katz', text: 'Mister Katz buys a plum.',
       steps: [['Mister is a title. It comes before his name.', [0], 'hA'], ['Write it short: Mr. with a capital and a period.', [0], 'hB']],
-      end: 'A title before a name is short: Mr. Katz, Dr. Fine. It has a capital and a period.' },
+      end: 'Some titles before a name are short: Mr. Katz, Dr. Fine. They have a capital and a period.' },
     { label: 'a street', title: 'A <em>street</em> word.', vs: 'Elm <b>St.</b>', text: 'The stand is on Elm Street today.',
       steps: [['Street comes after the street name.', [5], 'hA'], ['Write it short: St. Avenue is Ave. Road is Rd.', [5], 'hB']],
       end: 'Street words have short forms: St., Ave., Rd. Each has a capital and a period.' },
@@ -79,7 +79,7 @@ GRU({
       T('Open Mon to Fri on Elm St. by the shul.', ['Mon', 'Fri'], 'Tap the 2 short forms with no period.', '<b>Mon.</b> and <b>Fri.</b> need periods.', { pay: 'Found them!' }),
       P(WR, sh('Open Mon to Fri on Elm St. by the shul.'), ['Open Mon. to Fri. on Elm St. by the shul.', 'Open mon. to fri. on Elm St. by the shul.', 'Open Mon to Fri on Elm St by the shul.'], 0, '<b>Open Mon. to Fri. on Elm St. by the shul.</b>', { to: 'Open Mon. to Fri. on Elm St. by the shul.' }),
       P(WR, sh('Ask mr. Katz for plums.'), ['Ask Mr Katz for plums.', 'Ask Mr. Katz for plums.', 'Ask mister. Katz for plums.'], 1, '<b>Ask Mr. Katz for plums.</b>', { to: 'Ask Mr. Katz for plums.' }),
-      P(WR, sh('Dr Fine likes the buns.'), ['dr. Fine likes the buns.', 'Dr Fine likes the buns!', 'Dr. Fine likes the buns.'], 2, '<b>Dr. Fine likes the buns.</b>', { to: 'Dr. Fine likes the buns.' }),
+      P(WR, sh('Dr Fine likes the buns.'), ['dr. Fine likes the buns.', 'Dr Fine likes the buns.', 'Dr. Fine likes the buns.'], 2, '<b>Dr. Fine likes the buns.</b>', { to: 'Dr. Fine likes the buns.' }),
       P(WR, sh('The last day is oct 30.'), ['The last day is Oct. 30.', 'The last day is oct. 30.', 'The last day is Octo 30.'], 0, '<b>The last day is Oct. 30.</b>', { to: 'The last day is Oct. 30.' })
     ] },
   oops: { who: 'Dovid', say: 'Dovid wrote this line. What went wrong?', wrote: 'We are on Park <b>ave</b> today.',

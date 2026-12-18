@@ -72,7 +72,7 @@ GRU({
       F('Which words go on a packing list?', ['flashlight', 'quickly', 'quilt', 'sleepy', 'cupcakes', 'packed'], ['flashlight', 'quilt', 'cupcakes'], 'Things you can pack are nouns: <b>flashlight, quilt, cupcakes</b>.', { pay: 'Packed!' }),
       B('I will pack a flashlight.', 'Build it. Use a noun.', 'A noun at the end: <b>I will pack a flashlight.</b>', ['ran'], { from: 'I will pack a ___.', to: 'I will pack a flashlight.', show: sh('I will pack a ___.') }),
       B('Eli will bring his quilt.', 'Build it. Use a noun.', 'A noun at the end: <b>Eli will bring his quilt.</b>', ['slept'], { from: 'Eli will bring his ___.', to: 'Eli will bring his quilt.', show: sh('Eli will bring his ___.') }),
-      B('Abba will give us cupcakes.', 'Build it. Use a noun.', 'A noun at the end: <b>Abba will give us cupcakes.</b>', ['gave'], { from: 'Abba will give us ___.', to: 'Abba will give us cupcakes.', show: sh('Abba will give us ___.') }),
+      B('Abba will give us cupcakes.', 'Build it. Use a noun.', 'A noun at the end: <b>Abba will give us cupcakes.</b>', ['slept'], { from: 'Abba will give us ___.', to: 'Abba will give us cupcakes.', show: sh('Abba will give us ___.') }),
       B('Hop will sleep in the tent.', 'Pick where Hop sleeps. Build it.', 'Any of them works: <b>Hop will sleep in the tent.</b>', ['backyard', 'house'], { to: '*', show: sh('Hop will sleep in the ___.') })
     ] },
   oops: { who: 'Avi', say: 'Avi tapped the nouns. What went wrong?', wrote: '<b>Dov found a smooth stone.</b><br>Avi tapped: <b>stone</b>',

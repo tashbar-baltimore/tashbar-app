@@ -63,12 +63,12 @@ GRU({
     T('Zeidy sang. The boys clapped.', ['sang', 'clapped'], TA, '<b>Sang</b> and <b>clapped</b>.')
   ],
   L3: [
-    B('Shmuli hung the chain.', BU, '<b>Hung</b> tells what Shmuli did.', ['was', 'cups'], { show: sh('Shmuli ___ the chain. (He put it up.)') }),
-    B('Eli cut the paper.', BU, '<b>Cut</b> tells what Eli did.', ['was', 'cups'], { show: sh('Eli ___ the paper. (He used scissors.)') }),
+    B('Shmuli hung the chain.', BU, '<b>Hung</b> tells what Shmuli did.', ['was', 'and'], { show: sh('Shmuli ___ the chain. (He put it up.)') }),
+    B('Eli cut the paper.', BU, '<b>Cut</b> tells what Eli did.', ['was', 'and'], { show: sh('Eli ___ the paper. (He used scissors.)') }),
     P(HAS, '', ['The rain was cold.', 'The boys ran outside.', 'The sukkah is pretty.'], 1, '<b>Ran</b> tells what the boys did.'),
     T('Abba thinks. Eli wishes for sun.', ['thinks', 'wishes'], TA, '<b>Thinks</b> and <b>wishes</b>: actions in their heads.'),
     P(HAS, '', ['Zeidy is happy.', 'The soup was hot.', 'Zeidy ate soup.'], 2, '<b>Ate</b> tells what Zeidy did.'),
-    B('The boys ate in the sukkah.', BU, '<b>Ate</b> tells what the boys did.', ['were', 'cups'], { show: sh('The boys ___ in the sukkah. (They had soup.)') })
+    B('The boys ate in the sukkah.', BU, '<b>Ate</b> tells what the boys did.', ['were', 'and'], { show: sh('The boys ___ in the sukkah. (They had soup.)') })
   ],
   big: { label: 'The sukkah list', pic: '/pics/g1-sukkah-p2.webp', alt: 'Shmuli stands on a step stool and hangs the paper chain across the sukkah while Eli holds the other end',
     lines: ['<b>Eli wrote what everyone did to get ready for Sukkos.</b>', 'Make each line tell an action.'],
