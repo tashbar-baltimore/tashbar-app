@@ -1166,6 +1166,13 @@
       "game": "K Shapes: Clean-up boxes"
      },
      {
+      "skill": "Level K review: count, order, more, parts of 5, teen numbers",
+      "lesson": "/g0-math/kreview.html",
+      "source": "2.0 K Numbers Unit 15 (Graduation); K-1 ladder rung K-M23 (docs/v2-all/K1-MOVE.md)",
+      "code": "MATH.NUM.L01.03",
+      "game": "K Numbers, Unit 15: Graduation"
+     },
+     {
       "skill": "Numbers 11 to 20: 10 and some more",
       "lesson": "/g0-math/teen.html",
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",

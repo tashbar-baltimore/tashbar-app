@@ -321,3 +321,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-18 K1M: new Level K lesson g0-math/more10 (K-M7: more, fewer, the same to 10; game half K Numbers `more7.html`).
 - 2026-12-18 K1M: new Level K lesson g0-math/parts5 (K-M8: two parts make 5; game half K Numbers `shake8.html`).
 - 2026-12-18 K1M: new Level K lesson g0-math/sort (K-M22: sort, then count each group). K Shapes `kit.js`: played as a lesson's game half (?from=lesson in a frame), the end and Play again hand him back to the lesson (half-done). HALF.games gets 'k-shapes'.
+- 2026-12-18 K1M: new Level K lesson g0-math/kreview (K-M23: the Level K review; game half K Numbers Graduation). Every Level K Math rung now has an engine lesson.

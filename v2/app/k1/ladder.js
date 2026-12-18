@@ -30,7 +30,7 @@
         r('K-M20', 'Longer and shorter', 'g0-math/long', 'Market Street: the ribbon shop'),
         r('K-M21', 'Where is it?', 'g0-math/where', 'Market Street: the fruit shelf'),
         r('K-M22', 'Sort and count', 'g0-math/sort', 'K Shapes: Clean-up boxes'),
-        r('K-M23', 'Everything this year', null, 'K Numbers: Graduation')
+        r('K-M23', 'Everything this year', 'g0-math/kreview', 'K Numbers: Graduation')
       ],
       Shapes: [
         r('K-S1', 'Circles', null, 'K Shapes: Find the circles'), r('K-S2', 'Squares', null, 'K Shapes: Find the squares'),

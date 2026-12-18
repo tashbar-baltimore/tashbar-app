@@ -17,7 +17,8 @@ Seat: **K1M** on `docs/v2-all/program/LANES.md` (claim branch `claude/claim-v2-k
 - **Done (later 7):** K-M7 `g0-math/more10` (more, fewer, the same, one more, one less; Abba's bakery; rows spaced at random so long is not more; game half `more7.html`): replayed 1366 and 390 with misses, 0 FAIL; mistakes.js 0.
 - **Done (later 8):** K-M8 `g0-math/parts5` (two parts make 3, 4, 5; Zeidy's red and yellow apples; put the rest, under the cup, tap every basket of 5; game half `shake8.html`): replayed 1366 and 390 with misses, 0 FAIL; mistakes.js 0. Numbers to 10 (K-M1..K-M8) are all built.
 - **Done (later 9):** K-M22 `g0-math/sort` (sort blocks by color or by shape, count each box, the most and the fewest; game half K Shapes Clean-up boxes `/k-shapes/sort-colors.html`; the K Shapes kit now hands back to the lesson with ?from=lesson): replayed 1366 and 390, 0 FAIL; mistakes.js 0.
-- **Exact next step:** K-M23 `g0-math/kreview` (everything this year; game half K Numbers Graduation). Then: when K1M-B (say10) passes in LANES, apply its notes to all K-M lessons and ask review of K-M3..K-M8 as K1M-C (MISTAKES 18: one review at a time). Meanwhile build K-M22 (sort and count) and K-M23 (K review), then the Shapes lessons (K-S1..) on the engine, then K English (K-R) in `v2/app/k-read/`.
+- **Done (later 10):** K-M23 `g0-math/kreview` (the Level K review: count, order, more, parts of 5, teen numbers; new idea: first find the job; game half K Numbers Graduation `grad-mixed.html`): replayed 1366 and 390, 0 FAIL; mistakes.js 0. **Every Level K Math rung K-M1..K-M23 now has an engine lesson.**
+- **Exact next step:** Shapes lessons K-S1.. on the engine (game halves = K Shapes games, which now hand back with ?from=lesson). Then: when K1M-B (say10) passes in LANES, apply its notes to all K-M lessons and ask review of K-M3..K-M8 as K1M-C (MISTAKES 18: one review at a time). Meanwhile build K-M22 (sort and count) and K-M23 (K review), then the Shapes lessons (K-S1..) on the engine, then K English (K-R) in `v2/app/k-read/`.
 - **(older)** **Exact next step:** K-M8 (`parts5`, two parts make 5; `shake8.html`). Then ask review of K-M3..K-M8 as K1M-C (after K1M-B passes). (older:) K-M6 (`num610`, `beads.html`), K-M6 (`order10`, `race6.html`), K-M7 (`more10`, `more7.html`), K-M8 (`parts5`, `shake8.html`); queue K-M3..K-M8 as K1M-C after K1M-B passes. Then the Shapes lessons (K-S), then K English (K-R) in `v2/app/k-read/`.
 - **Exact next step (older 2):** K-M3 (`g0-math/count10`, count things to 10, one touch each; game half K Numbers Unit 3), then K-M4..K-M8; queue them as K1M-B only after K1M-A passes (MISTAKES 18).
 - **Exact next step (older):** build rung **K-M1** (section 2.1): the first Level K Math lesson on the engine, `v2/app/g0-math/look5.js` (how many? see 1-5 at a glance) with K Numbers Unit 1 as its game half, every line spoken; then K-M2 to K-M8 (numbers to 10), one at a time, each reviewed. Then the ladder file `v2/app/k1/ladder.js` that the castle path reads (section 3).
@@ -189,7 +190,7 @@ Decided (2026-12-18, K1M) and why:
 | K-M20 | longer and shorter | g0-math/long | Market ribbon shop | built |
 | K-M21 | where is it? | g0-math/where | Market fruit shelf | built |
 | K-M22 | sort, then count each pile | g0-math/sort | k-shapes sort-colors (Clean-up boxes) | built (review with K1M-C) |
-| K-M23 | everything this year | g0-math/kreview | k-numbers U15 Graduation | to build; U15 rebuild |
+| K-M23 | everything this year | g0-math/kreview | k-numbers U15 Graduation | built (review with K1M-C) |
 
 ### 2.2 Shapes, Kindergarten (K-S)
 Lessons in `g0-math/` (engine); games are the K Shapes games (`k-shapes/`, own kit: moved onto the stage frame when rebuilt).
