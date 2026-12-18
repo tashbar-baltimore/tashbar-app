@@ -25,7 +25,7 @@ Record the words exactly. A line written with `{...}` is recorded in parts (the 
 | gate-back | Welcome back! Tap the gold sign to come in. |
 | gate-in | Come in! |
 | garden | Warm up your eyes and ears! These games are just for you. |
-| court-first | Your first lesson is ready. Today you start reading! |
+| court-first | Today you start reading! Tap the gold door. |
 | not-yet | Not yet! Your lessons open it. |
 | game-best | A new best! Well done! |
 | game-3 | Three stars! Well done! |
