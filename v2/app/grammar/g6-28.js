@@ -26,7 +26,7 @@ GRU({
   skill: 'I can tell independent and dependent clauses apart.',
   builds: 'Level 6, Lesson 27: interjections',
   game: { game: 'switch-yard', skill: 'GRAM.L06.28' },
-  alt: { 'Yosef came when Yaakov was sick.': ['Yaakov was sick when Yosef came.'], 'Yosef came when Yaakov called.': ['Yaakov called when Yosef came.'] },
+  alt: { 'Yosef came when Yaakov was sick.': ['Yaakov was sick when Yosef came.'], 'Yosef came when Yaakov called.': ['Yaakov called when Yosef came.'], 'Although Menashe was older, Yaakov blessed Ephraim first.': ['Although Yaakov blessed Ephraim first, Menashe was older.'] },
   photos: [['/pics/lang-mech-writing-back.webp', 'At night in a shul library a boy with a pen thinks over blank paper'], ['/pics/core-c45-p-snow.webp', 'A quiet snowy street of rowhouses while a father shovels']],
   hook: { label: 'Can it stand alone?', title: 'Can it stand <em>alone</em>?',
     pic: '/pics/lang-mech-writing-back.webp', alt: 'At night in a shul library a boy with a pen thinks over blank paper',

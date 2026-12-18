@@ -47,7 +47,7 @@ GRU({
       end: 'Clause first? Put a comma after it.' },
     { label: 'clause last', title: 'Clause last: <em>no</em> comma', text: 'We walked because the roads were icy.',
       steps: [['Now the clause comes last.', [2, 3, 4, 5, 6], 'hA'], ['No comma before <b>because</b>.', [1, 2], 'hD']],
-      end: 'Clause last? No comma.' }
+      end: 'Clause last? Most of the time, no comma.' }
   ],
   we: [
     P(TELLS, S('We stayed inside <b>because it snowed</b>.'), TO, 1, 'Because tells <b>why</b>.', { hint: 'Which word starts it?' }),
