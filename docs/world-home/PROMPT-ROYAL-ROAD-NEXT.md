@@ -173,7 +173,7 @@ You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS)
 
 ## HANDOFF (one block per lane; write your branch, what is done, the exact next step)
 - Lane 1:
-- Lane 2: claimed 2026-12-18 (claim branch `claude/royal-claim-lane2`). Working branch: `claude/kind-mayer-bvpuva`, made from `claude/royal-road`. Waiting on Lane 1's split for code; doing art, the garden plan and the name measurement first. Next step: see `docs/world-home/LANE2-HANDOFF.md`.
+- Lane 2: claimed 2026-12-18 (claim branch `claude/royal-claim-lane2`). Working branch: `claude/kind-mayer-bvpuva`, made from `claude/royal-road`. Waiting on Lane 1's split for code; doing art, the garden plan and the name measurement first. Done: names measured (8 px now, 18 px goal), `royal/life.js` (banners, doves, fountains, cloud shadows; not hooked in yet), picture order 13 written. Next step and details: `docs/world-home/LANE2-HANDOFF.md`.
 - Lane 3:
 - Lane 4:
 - Lane 5:
