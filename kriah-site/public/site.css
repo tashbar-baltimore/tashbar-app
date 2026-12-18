@@ -927,3 +927,41 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkmiss{color:#8a93a3!important;opacity:.55;transition:opacity .15s,color .15s}
 .btiles.resting,.pchoices.resting{pointer-events:none;opacity:.6;transition:opacity .15s}
 
+/* CLEAR-3, lesson 1's first minute: each new one comes onto the stand as the General names it, its memory picture big above it */
+.qtoday .qtile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 10px 6px;border-radius:22px;background:#fffdf5;box-shadow:inset 0 0 0 3px #e9d7a6;
+ opacity:0;transform:translateY(26px) scale(.8);transition:opacity .45s,transform .6s cubic-bezier(.2,1.5,.4,1),box-shadow .6s}
+.qtoday .qtile.on{opacity:1;transform:none;box-shadow:inset 0 0 0 3px #e9d7a6,0 0 0 5px #ffd34d88,0 0 28px #ffd34d99;animation:qtileglow 1.6s ease-out .6s forwards}
+@keyframes qtileglow{to{box-shadow:inset 0 0 0 3px #e9d7a6,0 0 0 0 #ffd34d00,0 0 0 #ffd34d00}}
+.qtoday .qtpic{display:block;width:clamp(96px,11vw,150px);aspect-ratio:1;object-fit:cover;border-radius:16px;box-shadow:0 6px 16px #0004;border:3px solid #fff}
+.qtoday .qtile .qbig.glyph{background:none;box-shadow:none;padding:0;min-width:0;font-size:clamp(84px,10vw,140px);line-height:1.12}
+.qtoday .qtile.nek .qbig{display:grid}.qtoday .qtile.nek .qbig>span{grid-area:1/1}
+.qtoday .qtile.nek .qfull{opacity:0;transform:translateY(-.35em);transition:opacity .35s,transform .5s cubic-bezier(.2,1.5,.4,1)}
+.qtoday .qtile.nek .qbase{color:#1b1206;transition:opacity .35s}
+.qtoday .qtile.nek.landed .qfull{opacity:1;transform:none}.qtoday .qtile.nek.landed .qbase{opacity:0}
+@media (max-width:760px){.qtoday{gap:8px}.qtoday .qtile{padding:8px 6px 4px;border-radius:18px}.qtoday .qtpic{width:84px;border-radius:12px}.qtoday .qtile .qbig.glyph{font-size:78px}}
+@media (prefers-reduced-motion:reduce){.qtoday .qtile{transform:none;transition:opacity .4s}.qtoday .qtile.on{animation:none;box-shadow:inset 0 0 0 3px #e9d7a6}.qtoday .qtile.nek .qfull{transform:none}}
+/* CLEAR-3: "quiet" shown, not only said: a finger to the lips, and the sound waves go out */
+.qshh{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.38em;margin-left:.2em}
+.qshh .w{animation:qshhw 2.4s ease-in-out infinite}.qshh .w2{animation-delay:.15s}.qshh .w3{animation-delay:.3s}
+.qshh .f{transform-origin:28px 58px;animation:qshhf 2.4s ease-in-out infinite}
+@keyframes qshhw{0%,15%{opacity:1}45%,100%{opacity:0}}
+@keyframes qshhf{0%{transform:translateY(10px) rotate(8deg);opacity:.0}25%,100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.qshh .w{animation:none;opacity:.25}.qshh .f{animation:none}}
+/* CLEAR-3: the card is the brightest thing in the room: while he reads, the lights he has not lit yet step back (his lit ones still glow) */
+.kkreading .kkroompic .kkrl:not(.on){opacity:.42;transition:opacity .6s}
+.kkreading .kkroompic .kkrp.wait>.kkrh{filter:brightness(.86);transition:filter .6s}
+.kkroompic .kkrl{transition:opacity .6s}
+/* CLEAR-3: the grown-up's line in a clear band */
+.kkfront.inroom .qadult{padding:12px max(18px,4vw);min-height:54px;background:linear-gradient(#1a0f06ee,#0e0804fa);border-top:2px solid #ffe08a66}
+.qwhat,.kkfront.inroom .qwhat{font-size:18px}
+@media (max-width:760px){.qwhat,.kkfront.inroom .qwhat{font-size:17px}.kkfront.inroom .qadult{padding:10px 12px}}
+.qcard.meet .qbig.glyph{line-height:1.08}
+.qcard.meet .qbig.glyph{line-height:1.08}
+/* CLEAR-3: the meet card gives its height to the picture and the letter (the letter the biggest): the 3 lights sit beside the name */
+.qcard.meet{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:18px;padding-top:14px;padding-bottom:12px}
+.qcard.meet .qmeet,.qcard.meet .qrule{grid-column:1/-1}.qcard.meet .qrule{order:3}
+.qcard.meet .qposter{width:clamp(110px,10vw,150px)}
+.qcard.meet .qname{margin:4px 0;display:flex;align-items:center;gap:.25em;justify-content:center}.qcard.meet .qorbs{margin:4px 0;gap:12px}.qcard.meet .qorb{width:46px;height:46px}
+.qcard.meet .qshh{width:2.3em;height:2.3em;vertical-align:middle;margin:-.4em 0}
+@media (max-width:760px){.qcard.meet{grid-template-columns:auto}.qcard.meet .qposter{width:110px}}
+.qtoday .qtpic{width:clamp(92px,8vw,116px)}.qcard.today{padding:16px 20px 14px}.qtoday{gap:12px}   /* narrow enough to stay clear of the General's words */

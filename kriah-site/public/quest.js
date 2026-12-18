@@ -33,11 +33,20 @@ async function play(o){
     <div class="qadult" hidden></div>`);
   if(W.room) seat(F);   // indoors: the card rests on the reading stand, the grown-up's strip lies along the bottom edge
   if(L.kind==='lesson' && (L.meet||[]).length){   // HOS-1218-11: the General names today's new ones, and here they are on the stand (never an empty stand), each on its own tile
-    card(F.querySelector('.qstage'), `<div class="qtoday" dir="rtl">${L.meet.map(m=>`<div class="qbig glyph">${heb(m.glyph)}</div>`).join('')}</div>`, 'today');
+    /* CLEAR-3 (the first minute): each new one comes onto the stand as the General names it, its memory picture big over it; a
+       nekudah lands under its letter (the plain letter first, then the mark drops in, gold). Same ones, same order. */
+    const P0 = PG(), pk = m => m.kind==='let' ? P0.letters[m.t] : m.kind==='nek' ? P0.neks[m.t] : null;
+    const tc = card(F.querySelector('.qstage'), `<div class="qtoday" dir="rtl">${L.meet.map((m, k) => { const pp = pk(m), base = m.kind==='nek' ? (m.glyph||'').replace(/[\u0591-\u05C7]/g, '') : '';
+      return `<div class="qtile${base ? ' nek' : ''}" data-k="${k}">${pp && pp.pic ? `<img class="qtpic" src="art/${esc(pp.pic)}.webp" alt="">` : ''}<div class="qbig glyph">${base ? `<span class="qbase">${heb(base)}</span><span class="qfull">${heb(m.glyph)}</span>` : heb(m.glyph)}</div></div>`; }).join('')}</div>`, 'today');
+    const tiles = [...tc.querySelectorAll('.qtile')], gap = 800;   // about the General's pace: "Alef, ... Beis, ... Kometz."
+    tiles.forEach((t, k) => W.after(250 + k*gap, () => { if(!t.isConnected) return; t.classList.add('on'); snd('coin', k);
+      const r = t.getBoundingClientRect(); if(r.width) W.R.burst(r.left+r.width/2, r.top+r.height/3, 16, ['#ffd34d','#fff'], 180, .6);
+      if(t.classList.contains('nek')) W.after(450, () => t.classList.add('landed')); }));
     F.querySelector('.qbanner').classList.add('gone');   // the room's English title steps aside: nothing covers the card
     const ad = F.querySelector('.qadult'), ns = L.meet.map(m => esc(m.name));
     const nl = ns.length > 1 ? ns.slice(0,-1).join(', ') + ' and ' + ns[ns.length-1] : ns[0];   // a repair day: he knows it already, it slipped
     ad.innerHTML = `<p class="qwhat">${L.repair ? `Today he makes <b>${nl}</b> strong again.` : `Today he meets <b>${nl}</b>.`} ${ns.length > 1 ? 'Point to each one.' : 'Point to it.'}</p>`; ad.hidden = false; }
+  document.body.classList.toggle('kkreading', !!W.room);
   if(W.room) lamps(F);   // before he starts: he can tap any light and hear what it is
   if(W.room && W.room.secret && HT && HT.secret){ const sc = HT.secret(o.S, L.u); if(sc && sc.line) W.after(2700, () => { say(sc.line); if(W.room.look && W.room.look(4500)){ F.classList.add('secretpeek'); W.after(4500, () => F.classList.remove('secretpeek')); } }); }   /* a phone: the room glides to the secret place while the guide points to it */   // HEART's secret place: shown, the first time the guide points to it
   W.tap(F.querySelector('[data-q="stop"]'), () => { snd('tap'); stop(); });
@@ -114,7 +123,7 @@ function plan(L){
   return st;
 }
 const MICSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1a7 7 0 0 0 6-6.9z"/></svg>';   // the same microphone as app.js
-function stop(){ if(!Q) return; if(Q.unseat) Q.unseat(); if(Q.lampT) clearInterval(Q.lampT); const o=Q.o; Q=null; try{ root.KriahVoice && root.KriahVoice.cancel(); }catch(e){} o.save(true); GK().close(); o.onStop(); }
+function stop(){ if(!Q) return; document.body.classList.remove('kkreading'); if(Q.unseat) Q.unseat(); if(Q.lampT) clearInterval(Q.lampT); const o=Q.o; Q=null; try{ root.KriahVoice && root.KriahVoice.cancel(); }catch(e){} o.save(true); GK().close(); o.onStop(); }
 
 /* one floating gold button (the one gold thing on the screen) */
 function go(F, label, fn, delay){ const old = F.querySelector('.qgo'); if(old) old.remove();
@@ -133,7 +142,7 @@ function next(){
   if(!Q) return; const s = Q.steps[Q.k++]; if(Q.W.step) Q.W.step((Q.k-1)/Math.max(1,Q.steps.length-1)); if(!s) return;   // in 3D he walks a step closer to the castle
   const F = Q.W.front, stage = F.querySelector('.qstage'), ad = F.querySelector('.qadult'); ad.hidden = true; ad.innerHTML = ''; delete ad.dataset.done;
   stage.querySelectorAll('.qcard:not(.out)').forEach(old => { old.classList.add('out'); setTimeout(()=>old.remove(), 500); });   // every card still showing (a quick tap can leave two)
-  setPhase(s.ph);
+  setPhase(s.ph); document.body.classList.toggle('kkreading', !/^(stretch|end|breathe)$/.test(s.type));   // CLEAR-3: while he reads, the card is the brightest thing in the room
   const first = Q.steps.findIndex(x=>x.ph===s.ph && !x.win===!s.win) === Q.k-1;   // HEART's wins open the warm-up with their own line
   if(first) say(s.win ? 'You know these. Read them!' : {review:'First, a warm-up. Read me these!', meet:null, ido:'Watch me first. Listen.', wedo:'Now together with me!', youdo:'Now you read!', words:'Real words now!', check:'Show me you have it!'}[s.ph] || Q.L.hook);
   ({read, meet, model, together, stretch, end, breathe})[s.type](s, stage, ad, F); lift(F, null);
@@ -248,13 +257,18 @@ function pegOf(it){ const P = PG(); if(!it.show) return ''; const cs = C().clust
   const c = cs[0], id = c.b==='ש' ? (c.m.includes('ׂ')?'שׂ':'שׁ') : ('בכפת'.includes(c.b) && c.m.includes('ּ') ? c.b+'ּ' : c.b), p = P.letters[id];
   return p ? (p.pic ? `<img src="art/${esc(p.pic)}.webp" alt="">` : (p.svg||'')) + `<span>${esc(p.line||'')}</span>` : ''; }
 
+/* CLEAR-3: "quiet" shown as a 5-year-old knows it: a finger to the lips, and the sound waves go out (drawn in the card's own colours) */
+const SHH = `<svg class="qshh" viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="34" r="22" fill="#ffd9a8" stroke="#b07a4a" stroke-width="2"/>
+  <path d="M17 29q4-3 8 0M31 29q4-3 8 0" stroke="#5a3a1c" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M20 44q8 4 16 0" stroke="#a0404f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <g class="f"><rect x="23" y="30" width="10" height="28" rx="5" fill="#f5c08c" stroke="#9a6438" stroke-width="2"/></g>
+  <g fill="none" stroke="#8a7450" stroke-width="3" stroke-linecap="round"><path class="w" d="M53 28a8 8 0 0 1 0 12"/><path class="w w2" d="M57 23a14 14 0 0 1 0 22"/><path class="w w3" d="M61 18a20 20 0 0 1 0 32"/></g></svg>`;
 /* meet: the new letter, nekudah or rule, with its memory picture and a story; "say it 3 times" */
 function meet(s, stage, ad){
   const m = s.it, P = PG(), p = m.kind==='let' ? P.letters[m.t] : m.kind==='nek' ? P.neks[m.t] : null;
   { const C0 = Q.o.S.course = Q.o.S.course || {}; C0.met = C0.met || []; if((m.kind==='let'||m.kind==='nek') && !C0.met.includes(m.t)) C0.met.push(m.t); }   // the Library shelf fills as he meets them
   const pic = p && p.pic ? `<img class="qposter" src="art/${esc(p.pic)}.webp" alt="${esc(p.word||'')}">` : p && p.svg ? `<div class="qsvg">${p.svg}</div>` : '';
   const c = card(stage, `<div class="qmeet">${pic}<div class="qbig glyph${m.kind==='nek' ? ' nekpoint' : ''}">${heb(m.glyph)}</div></div>
-    <p class="qname">${esc(m.name)}${m.sound==='quiet' ? ` <i>is</i> <b>quiet</b>` : m.sound ? ` <i>says</i> <b>${esc(m.sound)}</b>` : ''}</p>${m.hint ? `<p class="qrule">${esc(m.hint)}</p>` : ''}
+    <p class="qname">${esc(m.name)}${m.sound==='quiet' ? ` <i>is</i> <b>quiet</b>${SHH}` : m.sound ? ` <i>says</i> <b>${esc(m.sound)}</b>` : ''}</p>${m.hint ? `<p class="qrule">${esc(m.hint)}</p>` : ''}
     <div class="qorbs" aria-label="Say it 3 times">${[0,1,2].map(n=>`<button class="qorb" data-n="${n}" aria-label="Said it ${n+1}"></button>`).join('')}</div>`, 'meet');
   say(m.line ? m.line + ' Say it 3 times!' : p && p.line ? p.line + ' Say it 3 times!' : m.hint ? m.hint + '. Say it 3 times!' : `This is ${m.name}. Say it 3 times!`, true);
   ad.innerHTML = `<p class="qwhat">${m.rule ? 'Tell him: '+esc(m.rule).replace(/([֐-׿]+)/g, '<bdi dir="rtl">$1</bdi>')+' ' : ''}${m.how ? esc(m.how) : p && p.how ? esc(p.how) : 'Point to it. He says it 3 times. Then tap "He said it 3 times".'}</p>`; ad.hidden = false;
