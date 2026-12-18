@@ -2,7 +2,9 @@
    One level per lesson, lowest first, at that lesson's own skill (docs/v2-all/pieces/bakery.md):
      B1  g1-math/half   MATH.GEO.L02.02  halves and quarters: cut a whole into equal parts
      B2  g2-math/frac1  BAKE.FRAC.L02    fair shares: halves, thirds, fourths (the lesson has no skill code, so the level has the game's own)
+     B3E g3-math/frac3e MATH.FRAC.L04.02 name a fraction: the bottom counts equal parts, the top the parts we mean (taught before frac3a)
      B3  g3-math/frac3a MATH.FRAC.L04.01 fractions on a number line: count equal jumps from 0 (the 1.0 code the lesson names)
+     B3B g3-math/frac3b MATH.FRAC.L04.03 equal fractions: the same amount from a tray cut in more (or fewer) pieces
    The page never decides right or wrong: it sends BAKEBANK.judge(level, order number, what he did) and gets { ok, why, how } back.
    Order kinds (what his hands do):
      ['cut', n, ask, why]             a round pie on the counter: he drags the knife across it until it is n equal pieces.
@@ -12,10 +14,13 @@
                                       number of pieces of the pie he took it from
      ['line', d, a, ask, why]        a long babka over a line from 0 to 1 in d equal jumps: he slides the knife to a/d and cuts.  What he did =
                                       where he cut, 0 to 1 (right within a third of a jump of a/d: his hand is never exact, and the next mark is a whole jump away)
+     ['tray', d, k, ask, why]         a long honey cake: he sets how many equal pieces (− and +), then lifts k.  What he did = { parts, lifted }
+     ['equal', d1, k1, d2, ask, why]  the sold tray shows k1 of d1; his tray is cut in d2: he lifts the same amount.  What he did = pieces lifted
      ['share', rolls, plates, ask, why]  rolls on a tray: he deals them onto the plates until the tray is empty.  What he did = [rolls on each plate]
    Two-right test (PROMPT-V6 section 4), by hand on every order: a cut is right for every way of making n equal pieces (any angle, either
    cut first); a box is right only for k; a big is right only for the pie with fewer pieces (fewer pieces = bigger pieces, the two pies the
-   same size); a share is right only when every plate has the same number; a line cut is right only near a/d (every other mark is a whole jump away). Nothing else on the screen is ever judged right. */
+   same size); a share is right only when every plate has the same number; a line cut is right only near a/d (every other mark is a whole jump away); a tray only for d pieces and k lifted; an equal only for
+   the one count that covers the same (k1/d1 of d2 is always a whole number here). Nothing else on the screen is ever judged right. */
 (function () {
   var NM = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['quarter', 'quarters'] };
   var NM2 = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['fourth', 'fourths'] };
@@ -44,6 +49,18 @@
       ['box', 3, 3, 'The shul wants the whole pie. Box all the thirds.', '<b>3 thirds</b> make one whole.'],
       ['share', 12, 4, 'Twelve rolls for four families. Share them fairly.', 'Fair shares: <b>3 rolls on each plate</b>.']
     ] },
+    { id: 'B3E', skill: 'MATH.FRAC.L04.02', lesson: 'g3-math/frac3e', name: 'Name the part', items: [
+      ['tray', 4, 3, 'The Kahns want 3/4 of the honey cake.', 'The bottom, <b>4</b>: cut 4 equal pieces. The top, <b>3</b>: box 3 of them.'],
+      ['tray', 3, 1, 'Zeidy wants 1/3 of the honey cake.', 'The bottom, <b>3</b>: cut 3 equal pieces. The top, <b>1</b>: box 1.'],
+      ['tray', 5, 2, 'Moshe wants 2/5 of the honey cake.', 'The bottom, <b>5</b>: cut 5 equal pieces. The top, <b>2</b>: box 2.'],
+      ['tray', 6, 5, 'The Levins want 5/6 of the honey cake.', 'The bottom, <b>6</b>: cut 6 equal pieces. The top, <b>5</b>: box 5.'],
+      ['tray', 8, 3, 'Avi wants 3/8 of the honey cake.', 'The bottom, <b>8</b>: cut 8 equal pieces. The top, <b>3</b>: box 3.'],
+      ['tray', 2, 1, 'Rabbi Stern wants 1/2 of the honey cake.', 'The bottom, <b>2</b>: cut 2 equal pieces. The top, <b>1</b>: box 1.'],
+      ['tray', 6, 1, 'Chaim wants 1/6 of the honey cake.', 'The bottom, <b>6</b>: cut 6 equal pieces. The top, <b>1</b>: box 1.'],
+      ['tray', 4, 4, 'The shul wants 4/4 of the honey cake.', 'The bottom, <b>4</b>: cut 4 equal pieces. The top, <b>4</b>: box all 4, the whole cake.'],
+      ['tray', 8, 5, 'The Golds want 5/8 of the honey cake.', 'The bottom, <b>8</b>: cut 8 equal pieces. The top, <b>5</b>: box 5.'],
+      ['tray', 3, 2, 'Yaakov wants 2/3 of the honey cake.', 'The bottom, <b>3</b>: cut 3 equal pieces. The top, <b>2</b>: box 2.']
+    ] },
     { id: 'B3', skill: 'MATH.FRAC.L04.01', lesson: 'g3-math/frac3a', name: 'The babka line', items: [
       ['line', 4, 3, 'The Kahns want 3/4 of the babka. Cut there.', 'The line has 4 equal jumps. Count <b>3 jumps</b> from 0.'],
       ['line', 2, 1, 'Zeidy wants 1/2 of the babka. Cut there.', '2 equal jumps from 0 to 1. <b>1 jump</b> is 1/2.'],
@@ -55,6 +72,18 @@
       ['line', 8, 6, 'The Golds want 6/8 of the babka. Cut there.', '8 equal jumps. Count <b>6 jumps</b> from 0.'],
       ['line', 6, 2, 'Chaim wants 2/6 of the babka. Cut there.', '6 equal jumps. Count <b>2 jumps</b> from 0.'],
       ['line', 4, 1, 'Yaakov wants 1/4 of the babka. Cut there.', '4 equal jumps. <b>1 jump</b> from 0 is 1/4.']
+    ] },
+    { id: 'B3B', skill: 'MATH.FRAC.L04.03', lesson: 'g3-math/frac3b', name: 'The same amount', items: [
+      ['equal', 2, 1, 4, 'Mrs. Kahn got 1/2 of a tray. Box the same amount.', '1/2 = 2/4: <b>2 of the 4</b> pieces cover the same.'],
+      ['equal', 3, 1, 6, 'Zeidy got 1/3 of a tray. Box the same amount.', '1/3 = 2/6: <b>2 of the 6</b> pieces cover the same.'],
+      ['equal', 4, 3, 8, 'The Levins got 3/4 of a tray. Box the same amount.', '3/4 = 6/8: <b>6 of the 8</b> pieces cover the same.'],
+      ['equal', 2, 1, 6, 'Moshe got 1/2 of a tray. Box the same amount.', '1/2 = 3/6: <b>3 of the 6</b> pieces cover the same.'],
+      ['equal', 3, 2, 6, 'Avi got 2/3 of a tray. Box the same amount.', '2/3 = 4/6: <b>4 of the 6</b> pieces cover the same.'],
+      ['equal', 4, 1, 8, 'Chaim got 1/4 of a tray. Box the same amount.', '1/4 = 2/8: <b>2 of the 8</b> pieces cover the same.'],
+      ['equal', 2, 1, 8, 'Rabbi Stern got 1/2 of a tray. Box the same amount.', '1/2 = 4/8: <b>4 of the 8</b> pieces cover the same.'],
+      ['equal', 4, 2, 8, 'The Golds got 2/4 of a tray. Box the same amount.', '2/4 = 4/8: <b>4 of the 8</b> pieces cover the same.'],
+      ['equal', 3, 3, 6, 'The shul got 3/3 of a tray. Box the same amount.', '3/3 is the whole tray = 6/6: <b>all 6</b> pieces.'],
+      ['equal', 4, 2, 2, 'Yaakov got 2/4 of a tray. Box the same amount.', '2/4 = 1/2: <b>1 of the 2</b> big pieces covers the same.']
     ] }
   ];
   /* the cut: n cuts from the middle, the pieces between them all the same size (each within 12% of a fair piece; a cut by hand is never exact) */
@@ -72,6 +101,8 @@
     box: ['Read the order: how many pieces?', 'Tap that many pieces to lift them.', 'Then send the box.'],
     big: ['Look at both pies. They are the same size.', 'The pie with fewer pieces has bigger pieces.', 'Give a piece from that pie.'],
     line: ['Find 0 and 1 at the ends.', 'The bottom number tells how many equal jumps.', 'Count the top number of jumps from 0. Cut there.'],
+    tray: ['The bottom number: how many equal pieces.', 'Cut the cake into that many.', 'The top number: how many to box.'],
+    equal: ['Look at the tray that was sold.', 'Lift pieces from your tray.', 'Stop when you cover the same amount.'],
     share: ['Give one roll to each plate.', 'Go around again and again.', 'Stop when the tray is empty. Every plate has the same.'] };
   var by = {}; L.forEach(function (l, n) { l.n = n; by[l.id] = l; });
   window.BAKEBANK = {
@@ -85,6 +116,8 @@
       else if (d[0] === 'box') ok = +did === d[2];
       else if (d[0] === 'big') ok = +did === Math.min(d[1][0], d[1][1]);
       else if (d[0] === 'line') ok = typeof did === 'number' && Math.abs(did - d[2] / d[1]) <= 1 / (3 * d[1]);
+      else if (d[0] === 'tray') ok = !!did && did.parts === d[1] && did.lifted === d[2];
+      else if (d[0] === 'equal') ok = +did * d[1] === d[2] * d[3];
       else if (d[0] === 'share') ok = Array.isArray(did) && did.length === d[2] && did.reduce(function (a, b) { return a + b; }, 0) === d[1] && did.every(function (x) { return x === d[1] / d[2]; });
       return { ok: ok, why: d[d.length - 1], how: window.BAKEBANK.how(d) };
     }
