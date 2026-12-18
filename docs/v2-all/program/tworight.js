@@ -133,6 +133,20 @@ function candidates(n, it) {
   if (end && !seen && !SUB.test(body[0])) andAt.forEach(a => { const p = body.slice(0, body[a - 1] === ',' ? a - 1 : a); if (p.length >= 2 && !p.includes(',') && p.some(y => form(y))) fix(p, 'W7 a shorter sentence (warning: right only if the ask does not name the whole sentence)'); });
   /* B8 an extra tile in place of a word it is as right as */
   (it.extra || []).forEach(e => { SAME.forEach(g => { if (!g.includes(String(e).toLowerCase())) return; body.forEach((x, i) => { if (x.toLowerCase() !== String(e).toLowerCase() && g.includes(x.toLowerCase())) { const s = body.slice(); s[i] = /^[A-Z]/.test(x) ? e.charAt(0).toUpperCase() + e.slice(1) : e; fix(s, 'B8 "' + e + '" in place of "' + x + '"'); } }); }); });
+  /* B9 (REV3, GRAM-G5-L4-C): an extra owner tile in place of a, an or the, when no shown sentence pins the words:
+     'There is a ship on the map.' + their -> 'There is their ship on the map.' (he may leave a tile unused) */
+  if (!it.show && !it.from) (it.extra || []).forEach(e => { const le = String(e).toLowerCase(); if (!/^(their|his|our|my|your|its)$/.test(le)) return;
+    body.forEach((x, i) => { if (/^(a|an|the)$/i.test(x) && i > 0 && !body.some(y => /^(you're|it's|they're|he's)$/i.test(y) && y.slice(0, 2).toLowerCase() === le.slice(0, 2))) { const s = body.slice(); s[i] = le; fix(s, 'B9 "' + le + '" in place of "' + x + '"'); } }); });
+  /* W10: an extra place tile added at the end ('went up.' + there -> 'went up there.'): right unless the ask or the shown line pins it */
+  if (!it.show && !it.from && end) (it.extra || []).forEach(e => { const le = String(e).toLowerCase(); if (/^(there|here)$/.test(le) && !body.some(y => /^(there|here)$/i.test(y))) fix(body.concat([le]), 'W10 "' + le + '" added at the end (warning: right unless the ask pins the sentence)'); });
+  /* B11 (REV3, GRAM-G5-L4-C): an appositive at the end swapped with the noun it renames:
+     'We met Reb Shimon, a kind man.' -> 'We met a kind man, Reb Shimon.' */
+  if (commas.length === 1 && /^(a|an|our)$/i.test(body[commas[0] + 1] || '') && !body.slice(commas[0] + 1).some(y => /^(and|or)$/i.test(y))) { const c = commas[0];
+    let k = c - 1; while (k > 0 && /^[A-Z]/.test(body[k]) && !/^(I)$/.test(body[k])) k--;
+    if (k === c - 1) { k = c - 1; while (k > 0 && !/^(the|a|an|our|his|their|my)$/i.test(body[k])) k--; }
+    else k = k + 1;
+    if (k > 1 && k < c && !/^[A-Z]/.test(body[k - 1] || 'A') ) { const np1 = body.slice(k, c), np2 = body.slice(c + 1);
+      if (np1.length <= 4 && np2.length <= 5) fix(body.slice(0, k).concat(np2, [','], np1), 'B11 the appositive and its noun swapped'); } }
   return out;
 }
 /* the candidate can be made from the tiles (case of the first word free when the build is low or the word moved) */
