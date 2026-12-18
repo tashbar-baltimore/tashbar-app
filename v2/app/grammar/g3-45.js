@@ -82,7 +82,7 @@ GRU({
       P(WR, '', ['“What does it do?” asked Rabbi Gold.', '“What does it do,” asked Rabbi Gold.', '“What does it do?,” asked Rabbi Gold.'], 0, '<b>“What does it do?” asked Rabbi Gold.</b>', { to: '“What does it do?” asked Rabbi Gold.' }),
       P(WR, '', ['“Press the button,” said Dov.', '“Press the button,” Said Dov.', '“Press the button.” said Dov.'], 0, '<b>“Press the button,” said Dov.</b>', { to: '“Press the button,” said Dov.' }),
       P(WR, '', ['“It is the real Hop!” shouted the boys.', '“It is the real Hop!,” shouted the boys.', '“It is the real Hop”! shouted the boys.'], 0, '<b>“It is the real Hop!” shouted the boys.</b>', { to: '“It is the real Hop!” shouted the boys.' }),
-      T('What a show and tell, said Rabbi Gold.', ['Rabbi', 'Gold'], WHO, '<b>Rabbi Gold</b> is talking: <b>“What a show and tell,” said Rabbi Gold.</b>')
+      T('You did a great job, said Rabbi Gold.', ['Rabbi', 'Gold'], WHO, '<b>Rabbi Gold</b> is talking: <b>“You did a great job,” said Rabbi Gold.</b>')
     ] },
   oops: { who: 'Shmuli', say: 'Shmuli wrote a line. What went wrong?', wrote: 'Shmuli wrote <b>“Hop is in the basket.” said Dov.</b>',
     opts: ['Said comes after, so a comma goes after basket.', 'Hop needs no capital.', 'Said needs a capital.'], right: 0,
@@ -91,7 +91,7 @@ GRU({
   mixed: [
     P(WR, '', ['Dov said, “The ears are brown.”', 'Dov said, “the ears are brown.”', 'Dov said, “The ears are brown”.'], 0, 'Said first: a capital, and the period inside: <b>Dov said, “The ears are brown.”</b>'),
     P('Which word is the helping verb?', S('Hop was hiding in the basket.'), ['was', 'hiding', 'basket'], 0, '<b>Was</b> helps the main verb, hiding.'),
-    P('Which one is spelled right?', S('can not'), ['can\'t', 'cant', 'ca\'nt'], 0, 'The apostrophe goes where letters were left out: <b>can\'t</b>.'),
+    P('Which one is spelled right?', S('cannot'), ['can\'t', 'cant', 'ca\'nt'], 0, 'The apostrophe goes where letters were left out: <b>can\'t</b>.'),
     P(WR, '', ['Shmuli\'s robot has a red button.', 'Shmulis robot has a red button.', 'Shmuli\'s robot has a red button'], 0, 'The robot belongs to Shmuli: <b>Shmuli\'s robot</b>, and a period.')
   ],
   check: [
@@ -101,7 +101,7 @@ GRU({
     CM([['Can it jump', 1], ['It has a button', 0], ['Who has the tape', 1]], 'A question gets a ?: Can it jump? Who has the tape? A told line gets a comma.'),
     W('Which one is written right? Who\'s right?', '', ['Naftali', '“Hooray!” shouted the class.'], ['Avi', '“Hooray!,” shouted the class.'], 0, 'A strong feeling keeps its !, with no comma: <b>“Hooray!” shouted the class.</b>', { c: ['Chaim', '“Hooray!” Shouted the class.'] }),
     P(FX, S('“The tin can is the body.” said Dov.'), ['“The tin can is the body,” said Dov.', '“The tin can is the body”, said Dov.', '“The tin can is the body,” Said Dov.'], 0, 'A comma ends his words: <b>“The tin can is the body,” said Dov.</b>'),
-    T('Can we see it again? asked the boys.', ['the', 'boys'], WHO, '<b>The boys</b> are asking.'),
+    T('Can we see it again? asked Eli.', ['Eli'], WHO, '<b>Eli</b> is asking: <b>“Can we see it again?” asked Eli.</b>'),
     P(FX, S('“Is Hop hungry,” asked Eli.'), ['“Is Hop hungry?” asked Eli.', '“Is Hop hungry?,” asked Eli.', '“Is Hop hungry,” Asked Eli.'], 0, 'He asks: <b>“Is Hop hungry?” asked Eli.</b>'),
     P(WR, '', ['“I like the ears,” said Rabbi Gold.', '“I like the ears.” said Rabbi Gold.', '“I like the ears,” Said Rabbi Gold.'], 0, 'A comma, and said starts small: <b>“I like the ears,” said Rabbi Gold.</b>'),
     P(FX, S('“It jumped”! shouted Eli.'), ['“It jumped!” shouted Eli.', '“It jumped!,” shouted Eli.', '“It jumped,” Shouted Eli.'], 0, 'The ! goes inside, with no comma: <b>“It jumped!” shouted Eli.</b>'),
