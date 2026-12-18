@@ -130,7 +130,7 @@ export function picMesh(pic, box, h, col) { const key = pic + ':' + box.join(','
   const m = billboard(t.t, h, t.a, { color: col || theme.prop }); scene.remove(m); return m; }
 /* the rock he jumps on this world's path: the world's own rock picture */
 export function rockPick() { if (!SD) return null; const key = theme.props, list = (SD.props[PROP_SETS[key] || key] || []).filter((p) => p.rock); return list[0] || SD.props.oasis.find((p) => p.rock); }
-export const PIC = { chest: ['dash-treasure', [43, 74, 438, 382]], lantern: ['dash-treasure', [1161, 29, 231, 455]], jar: ['dash-props-camp', [157, 129, 191, 205]] };
+export const PIC = { chest: ['dash-treasure', [43, 74, 438, 382]], lantern: ['dash-treasure', [1161, 29, 231, 455]], jar: ['dash-props-camp', [157, 129, 191, 205]], post: ['dash-props-bridge', [1500, 40, 304, 330]] };
 /* the ground: the library sand picture tinted to this world's sand colour (code-made sand only while it has not arrived) */
 function groundTex(rgb) { const P = T.sandPic; if (!P || !P.m) return { t: tex(sandCanvas(rgb)), col: null };
   const t = tex(P.c), f = (i) => Math.min(1.6, (rgb[i] || P.m[i]) / Math.max(1, P.m[i])); return { t, col: new THREE.Color(f(0), f(1), f(2)) }; }
@@ -348,11 +348,11 @@ function placeItem(it, z) {
 export function propRocks() { return kinds.filter((k) => k.rock); }
 
 /* ---------------- each world's extras: the bridge, water, lanterns, mist, the canyon's sky glow ---------------- */
-let extra = [], planks = null, posts = null, ropes = [], water = [], lanterns = null, lglow = [], mist = [], pathMesh = null, cliffs = [];
+let extra = [], planks = null, posts = null, ropes = [], water = [], lanterns = null, lposts = [], lglow = [], mist = [], pathMesh = null, cliffs = [];
 const NPL = 96, PLK = 0.72;
 function clearWorld() { COLLAPSE.on = false; COLLAPSE.z = 1e9; FX.slide = null; FX.leaps.length = 0; cliffs.forEach((m) => scene.remove(m)); cliffs = [];
   [...chunks, ...layers, ...extra, ...kinds.map((k) => k.mesh), ...water, ...ropes, ...lglow, ...mist].forEach((m) => { scene.remove(m); if (m.geometry && m.geometry !== T.planeGeo) m.geometry.dispose(); });
-  kinds.forEach((k) => k.tex.dispose()); chunks.length = layers.length = 0; extra = []; kinds = []; items = []; planks = posts = lanterns = null; ropes = []; water = []; lglow = []; mist = []; if (pathMesh) { scene.remove(pathMesh); pathMesh = null; }
+  kinds.forEach((k) => k.tex.dispose()); chunks.length = layers.length = 0; extra = []; kinds = []; items = []; planks = posts = lanterns = null; lposts = []; ropes = []; water = []; lglow = []; mist = []; if (pathMesh) { scene.remove(pathMesh); pathMesh = null; }
 }
 export function setWorld(w, D) { SD = D;
   clearWorld(); wid = w; theme = THEMES[w] || THEMES.W1; seed = 4242 + w.charCodeAt(1) * 31;
@@ -398,9 +398,11 @@ export function setWorld(w, D) { SD = D;
   if (theme.water) { [-1, 1].forEach((s) => { if (theme.water === 'pool' && s > 0) return; const wm = new THREE.Mesh(new THREE.PlaneGeometry(40, 400).rotateX(-Math.PI / 2), T.waterMat); wm.springs = theme.water === 'springs'; wm.position.set(s * 25.4, theme.water === 'pool' ? -0.25 : -0.05, 0); wm.follow = 1; wm.receiveShadow = true; scene.add(wm); water.push(wm); }); }
   /* World 6: lanterns along the path in the dusk */
   if (theme.lanterns) {
-    lanterns = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.045, 0.06, 2.0, 6).translate(0, 1.0, 0), T.woodMat, 24); lanterns.castShadow = true; lanterns.frustumCulled = false; scene.add(lanterns); extra.push(lanterns);
+    /* RULES 17: the painted lantern post from dash-props-bridge (lantern hangs toward the path); the code post and box only while it has not arrived */
+    lposts = []; for (let i = 0; i < 24; i++) { const m = picMesh(PIC.post[0], PIC.post[1], 2.4, 0xffffff); if (!m) break; if (i % 2 === 1) m.scale.x *= -1; scene.add(m); extra.push(m); lposts.push(m); }
+    if (!lposts.length) { lanterns = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.045, 0.06, 2.0, 6).translate(0, 1.0, 0), T.woodMat, 24); lanterns.castShadow = true; lanterns.frustumCulled = false; scene.add(lanterns); extra.push(lanterns); }
     for (let i = 0; i < 24; i++) { const g = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.glow, color: new THREE.Color(2.4, 1.5, 0.6), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); g.scale.set(2.2, 2.2, 1); scene.add(g); lglow.push(g);
-      const box = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.3, 0.22), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.5, 0.7) })); g.box = box; scene.add(box); extra.push(box); }
+      const box = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.3, 0.22), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.5, 0.7) })); g.box = box; box.visible = !lposts.length; scene.add(box); extra.push(box); }
   }
 }
 
@@ -459,8 +461,10 @@ export function envTick(pz, t) {
     const pb = Math.floor(pz / 6) + 2; for (let i = 0; i < 24; i++) { const z = (pb - i) * 6; [-1, 1].forEach((s, k) => { const dz = drop(z); dummy.position.set(s * 5.1, bridgeY(z, t) - dz, z); dummy.rotation.set(0, 0, s * dz * 0.03); dummy.updateMatrix(); posts.setMatrixAt(i * 2 + k, dummy.matrix); }); } posts.instanceMatrix.needsUpdate = true;
     ropes.forEach((r) => r.position.set(r.s * 5.1, bridgeY(pz, t) + r.y0, Math.min(pz + 30, COLLAPSE.z) - 130));
     mist.forEach((m) => { m.position.set(m.ox + Math.sin(t * 0.1 + m.oz) * 4, m.oy, pz + ((m.oz - pz * 0.02) % 160 + 160) % 160 - 150); }); }
-  if (lanterns) { const lb = Math.floor(pz / 11) + 1; for (let i = 0; i < 12; i++) { const z = (lb - i) * 11 - 3; [-1, 1].forEach((s, k) => { const x = s * 4.9; dummy.position.set(x, H(x, z), z); dummy.rotation.set(0, 0, 0); dummy.updateMatrix(); lanterns.setMatrixAt(i * 2 + k, dummy.matrix);
-    const g = lglow[i * 2 + k]; g.position.set(x, H(x, z) + 1.9, z); const f = 1.3 + 0.15 * Math.sin(t * 7 + i * 3 + k); g.scale.set(f, f, 1); g.box.position.copy(g.position); }); } lanterns.instanceMatrix.needsUpdate = true; }
+  if (lanterns || lposts.length) { const lb = Math.floor(pz / 11) + 1; for (let i = 0; i < 12; i++) { const z = (lb - i) * 11 - 3; [-1, 1].forEach((s, k) => { const x = s * 4.9, g = lglow[i * 2 + k];
+    if (lanterns) { dummy.position.set(x, H(x, z), z); dummy.rotation.set(0, 0, 0); dummy.updateMatrix(); lanterns.setMatrixAt(i * 2 + k, dummy.matrix); g.position.set(x, H(x, z) + 1.9, z); }
+    else { const m = lposts[i * 2 + k]; m.position.set(x - s * 0.35, H(x, z) - 0.15, z); g.position.set(x - s * 0.85, H(x, z) + 1.2, z + 0.05); }
+    const f = (lanterns ? 1.3 : 1.0) + 0.15 * Math.sin(t * 7 + i * 3 + k); g.scale.set(f, f, 1); g.box.position.copy(g.position); }); } if (lanterns) lanterns.instanceMatrix.needsUpdate = true; }
 }
 /* THE BRIDGE COLLAPSE (World 3's big moment): behind the line, planks and posts drop away into the gorge */
 export const COLLAPSE = { on: false, z: 1e9 };
