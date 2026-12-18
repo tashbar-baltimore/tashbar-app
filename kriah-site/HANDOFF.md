@@ -158,7 +158,8 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   courtyard's one gold thing is still the next lesson's door ("Meet Veis") and the guide only says "Great work today". Make the Garden the
   gold thing then (and the guide say "The Garden is open. Come play!"); the lesson door quiet with "Next time". At 390 the "Grown-up: read it
   to him" tip covers Readers / the top bar (day 3).
-- Next: score my screens in LESSONS-LOOK; the Warm-up Garden after a lesson at both sizes; days 4-12 with motion. Waits on: nothing.
+- Garden: the front game's name plate is the one gold thing (site.css). FOR CLEAR-5: "Catch the letter" wears a puzzle piece (ycw-ic-games): its own icon.
+- Scores: LESSONS-LOOK "CLEAR-4". Next: days 4-12 with motion; then other CLEAR seats' open items. Waits on: CLEAR-1/2 for the courtyard fail.
 ### CLEAR-CURRIC (session_01GJ5Wb9GDwgN81ChVTZZDy1, 12-18 from 14:30 UTC): all 6 CLEAR seats were taken; prompt step 2, curriculum
 - Found: every real word that fits an Alef-Beis lesson is already used; lessons with none had no real word in reach. Added 3 where one fits:
   Nun (גָּנָב, נָדָב), Tzadik (צָב), each replacing a made-up word (counts same). check-items, check-reader2 pass; ITEMS-SPELLED rebuilt.

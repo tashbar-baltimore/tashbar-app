@@ -986,3 +986,5 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .qthen b{color:#7a4a00}
 .qchest{cursor:pointer}
 @media (max-width:760px){.qthen{font-size:17px}.qcard.stretch .qyanky{height:170px}}
+/* CLEAR-4: in the Warm-up Garden the game in front wears the one gold plate (what to tap); a locked one stays brown */
+.kkgames .kkri.front:not(.kklocked) .kkrname{background:linear-gradient(180deg,#ffe48f,#f5b700 60%,#d89600);border-color:#fff3b0;color:#2a1a00;box-shadow:0 0 18px #ffe58a99,0 6px 14px #0008;font-size:19px;padding:6px 18px}

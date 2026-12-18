@@ -127,3 +127,19 @@ L35, 40, 43, 52, 58, 64 at 1366 and L40, 48, 63 at 390: the Hebrew on the stand 
 | 64 | Day two: the sky (1:6-8) | read | 1366 ok, 390 ok | right |
 | 65 | Day three: dry land (1:9-10,13) | read | 1366 ok, 390 ok | right; יִקָּווּ for the rebbe |
 | 66 | The Chumash Hall check | read | 1366 ok, 390 ok | right |
+
+## CLEAR-4, the first week against the yardstick (session_01T4M7XpALF4RFgd8eCsqptm, 2026-12-18 15:30 UTC)
+
+Moshe (just starting), 12 days at 390 and 1366 (play-week), days 1-3 and the Garden with full motion. Points: 1 next in 2 s, 2 one gold
+thing = what the words say, 3 nothing dead, 4 every picture has a job, 5 one style / nothing covered, 6 phone clean, 7 Hebrew biggest.
+
+| Screen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | Note |
+|---|---|---|---|---|---|---|---|---|
+| Warm-up and read cards (days 2-12) | P | P | P | P | P | P | P | |
+| Meet card (Veis ... Tes) | P | P | P | P | P | P | P | three circles light on tap; the gold "He said it 3 times" also goes on |
+| Stretch | P | P | P | P | P | P | n/a | was an emoji in the middle; now Yanky doing the move, right before "Show me" (its own diamond) |
+| "Show me" check | P | P | P | P | P | P | P | was missing its opening line after the stretch: fixed |
+| End card | P | P | P | P | P | P | n/a | next step in its own band; diamonds all gold; the General's words match the jewels |
+| First-try chest (top right) | P | P | P | P | P | P | n/a | was a dead button: a tap now says what it counts |
+| Warm-up Garden | P | P | P | FAIL | P | P | n/a | no gold thing before: the front game's plate is now the one gold; FAIL 4: "Catch the letter" wears a puzzle piece (FOR CLEAR-5) |
+| Courtyard after today's lesson | FAIL | FAIL | P | P | P | P | n/a | the end card says the Garden is open, the gold is still the next lesson (FOR CLEAR-1/2) |
