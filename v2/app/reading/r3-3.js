@@ -17,7 +17,7 @@ var CH = [
   'They eat corn at a long table. There is jam and challah too. Hop hides in a basket of corn.',
   'Zeidy winks. “Come and see what is in the barn!” The boys look at the dark door. Eli grabs Shmuli\'s arm.',
   'Inside, it is dark. Zeidy lifts a lamp. They hear a soft sound in the hay, maa, maa.',
-  'In the hay, a mother goat lies down. Next to her is a goat. It is tiny and still wet.',
+  'In the hay, a mother goat lies down. Next to her is a baby goat. It is tiny and still wet.',
   'Shmuli pets the little goat. Its fur is so soft. Eli claps his hands.',
   'Now Shmuli and Eli are not afraid at all. They laugh with Zeidy. “Can we give it a name?” asks Eli.'
 ];
@@ -41,7 +41,7 @@ GRU({
       steps: [['The clue: <b>Eli grabs Shmuli\'s arm</b>.', [0, 1, 2, 3], 'hA'], ['You know: we grab on when we are afraid. So <b>Eli is afraid</b>.', [1], 'hD']],
       end: 'The story does not say it. The clues show it.' },
     { label: 'a sound', title: 'A sound can be a clue.', text: 'They hear a soft sound, maa, maa.',
-      steps: [['The clue: <b>maa, maa</b>.', [6, 7, 8], 'hA'], ['You know: a goat says maa. So <b>a goat is in the hay</b>.', [6, 8], 'hD']],
+      steps: [['The clue: <b>maa, maa</b>.', [6, 8], 'hA'], ['You know: a goat says maa. So <b>a goat is in the hay</b>.', [6, 8], 'hD']],
       end: 'Put the clue with what you know.' },
     { label: 'two clues', title: 'Two clues are better.', text: 'The goat is tiny and still wet.',
       steps: [['Clue 1: <b>tiny</b>.', [3], 'hA'], ['Clue 2: <b>still wet</b>. So it is <b>just born</b>.', [5, 6], 'hB']],
@@ -76,7 +76,7 @@ GRU({
     P(WC + ' Zeidy has a surprise?', '', ['Zeidy winks.', 'Zeidy eats corn.', 'Zeidy has a red barn.'], 0, '<b>Zeidy winks.</b>'),
     P(WC + ' the goat is just born?', '', ['It is tiny and still wet.', 'It is in the hay.', 'Its fur is soft.'], 0, '<b>It is tiny and still wet.</b>'),
     P(WC + ' the boys are happy?', '', ['They laugh with Zeidy.', 'The barn is dark.', 'They hear a sound.'], 0, '<b>They laugh with Zeidy.</b>'),
-    P(WC + ' they are hungry?', '', ['They eat corn at a long table.', 'They run down the path.', 'The boys look at the door.'], 0, '<b>They eat corn at a long table.</b>')
+    P(WC + ' it is dark?', '', ['Zeidy lifts a lamp.', 'They run down the path.', 'The boys look at the door.'], 0, 'You need a lamp in the dark: <b>Zeidy lifts a lamp.</b>')
   ],
   big: { label: 'The clue card', pic: '/pics/g1-barn-p6.webp', alt: 'Shmuli and Eli kneel in the hay with wide eyes as Zeidy holds up a lantern, and a mother goat lies with her new baby goat',
     lines: ['<b>Make a clue card for The New Goat.</b>', 'Then hunt for nouns.'],

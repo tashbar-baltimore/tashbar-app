@@ -149,3 +149,5 @@ body.st{background:#f0dcc0;overflow:hidden;height:100vh}
 /* YARD-GDIR-5 note: an equation never breaks in the middle ('594 = ? +' / '90 + 4' at 390); on a phone it is a little smaller so it fits */
 .yd-eq{white-space:nowrap}
 @media (max-width:700px){.yd-qt h2 .yd-eq{font-size:27px}.yd-q:has(.yd-eq){flex-wrap:wrap;row-gap:6px}.yd-q:has(.yd-eq) .yd-qt{flex:1 1 100%}.yd-q:has(.yd-eq) .yd-hear{margin-left:auto;width:48px;height:48px}.yd-q:has(.yd-eq) .yd-how{min-height:48px}}
+.yd-trade.yd-sign{font-size:40px;padding:8px 28px;letter-spacing:2px}
+@media (max-width:700px){.yd-trade.yd-sign{font-size:32px;width:auto}}

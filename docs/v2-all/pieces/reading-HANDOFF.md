@@ -28,7 +28,13 @@ Seat RD (PROMPT-V6 section 2, seat 4). Source: `docs/v2-all/khaver-core/sources/
 - Wiring (small, shared): the play test lists reading/r3-1; audit.py reads the Level from reading/rN-; choices.js reads reading/ with
   the grammar maker.
 
+- 2026-12-18 ~01:50, same session: RD-L3-A notes fixed; **r3-6..r3-9 built** (word meaning, order, mashal, mystery), review ask RD-L3-B.
+
 ## Decided (and why), lessons
+- r3-8's mashal is Rabbi Akiva's fox and fish (Berachos 61b), the canonical mashal with a clear nimshal (we = fish, Torah = water);
+  her card says 'who is the lion like?', the skill is the same (who is like who).
+- Sound-alike blanks always offer 3 choices (rule 12): the two homophones plus a word that does not fit any sense (hair, she, ride);
+  a third choice that makes a real sentence ('bright') is never used.
 - Engine: the grammar maker `../grammar/gr-unit.js`, used as it is (no new engine; RULES: the Math/stage engine is the one engine, and
   GRU already gives the whole teaching order). The story part goes in each question's show; grower 'Story shelf'.
 - Her Reaching Higher shape inside the teaching order: the story's parts are spread over the questions (practice Level 1 who/what,
@@ -40,9 +46,9 @@ Seat RD (PROMPT-V6 section 2, seat 4). Source: `docs/v2-all/khaver-core/sources/
   L03.05 'words that mean look' (the tooth story is a search).
 
 ## Exact next step
-4. RD-L3-A (r3-1..r3-5) waits for review in LANES (review gate: one batch at a time, so no new reading lessons until it is
-   reviewed). Meanwhile do reviews as REV5. When the review comes back: fix every note on the same files, re-run the play test
-   (`G2ONLY=reading/r3-1,...`), gr-check, rule 11, audit; then build r3-6 .. r3-9 (RDG.L03.06-09) the same way.
+6. RD-L3-B (r3-6..r3-9, the rest of Level 3) waits for review. Review gate: no new reading lessons until it is reviewed; do
+   reviews as REV5 meanwhile. When it comes back: fix every note, re-run the play test, rdcheck, gr-check, audit, mk. Then Level 4
+   (RDG.L04.01-08, program.json; Level 4 rule 11 = Level 3 spelling taught; check decodable.py for the Level 4 limits first).
 
 ## Open
 - None yet.
