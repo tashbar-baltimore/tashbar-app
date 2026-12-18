@@ -65,10 +65,10 @@ Pictures for your own look: scale 1, in your scratchpad, never in the repo.
   reads only Alef and Beis. spine, sim (SIM_SWEEP), play-local, play-start, play-fromold, check-pack, check-onedoor pass.
 - Next: a REVIEW eye on the lone-hole rule; play-week (WEEK) should include a placed boy with a fix (FOR WEEK).
 
-### LESSON-POLISH (open)
-- Next: "I do" Hebrew full strength (pale grey today); every card kind WCAG AA; letters before the nekudah (lesson 1 opens with Kometz);
-  phone room: card and this lesson's lights both visible; diamonds and chest count readable; grown-up's line 16 px+, key words bold.
-- Then: replay all 67 at both sizes, update LESSONS-LOOK.md.
+### LESSON-POLISH (session_01RHWB45xwiQX6VXxah2THcd, 2026-12-18)
+- Done (44e7c1b+): I do dark ink, 0.2 s join; lesson 1 meets Alef, Beis, then Kometz; phone 3D rooms: lights in a band above the card
+  (room.js band()), star dots light; diamonds/count bigger; grown-up line 17/16 px; card words AA; play-lessons serves three.js.
+- Next: replay all 67 at both sizes in the 3D rooms, LESSONS-LOOK.md. Waits on: nothing.
 
 ### PICTURES-TRUE (session_01AAtYypGuCBzqqzeDtWsFNy, 2026-12-18 03:45 UTC)
 - Done: all 219 pictures the site uses looked at by eye; only the poster letters and nekudah pictures show Hebrew. Lesson 1's Kometz
