@@ -69,4 +69,4 @@ Nothing from 2.0 goes live for now. This one spot is the board where the HoS see
 ## E. Jobs J1-J11 (claimed by lock branches `claude/claim-next-J<n>`)
 | Job | Who | State | Next step |
 |---|---|---|---|
-| J2 | session_011PPoh7dQTVdUjpbgqAYbC3 | MOVING (2026-12-18 16:30 UTC): **g2-math pv1-pv4 PREVIEW READY** (math-status: 0 FAIL; fresh review all 4s and 5s, no wrong answers; `reviews/g2-math-j2-fresh-2.json`). Handoff `docs/v2-all/pieces/J2-HANDOFF.md` | fresh review of the Yard's 13 pv levels; pictures order `docs/art-orders/J2-PV.md` (not sent) |
+| J2 | session_011PPoh7dQTVdUjpbgqAYbC3 | MOVING (2026-12-18 14:10 UTC): **g2-math pv1-pv4 PREVIEW READY** (math-status: 0 FAIL; fresh review all 4s and 5s, no wrong answers; `reviews/g2-math-j2-fresh-2.json`). Handoff `docs/v2-all/pieces/J2-HANDOFF.md` | Yard's 13 pv levels reviewed (0 wrong; must fix J3 line, C1 guessable; phone 3): sent to 2G as LANES YARD-PV-J2, then re-review; pictures order `docs/art-orders/J2-PV.md` (not sent) |
