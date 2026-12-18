@@ -28,6 +28,6 @@ for f in sorted(sys.argv[1:] or glob.glob('lessons/T-*.json')):
             cnt=collections.Counter(l for l in labs if l)
             if sum(cnt.values())==len(ch)-1 and max(cnt.values())>=2: out[j]+=1; print(j,i,'| ANS', a['answer'][:50]); continue
         if ans is None: continue
-        cnt=collections.Counter(labs)
+        cnt=collections.Counter(l for l in labs if l)
         if cnt[ans]==1 and any(v>=2 for k,v in cnt.items() if k!=ans): out[j]+=1; print(j,i,'| ANS', a['answer'][:50])
 print(dict(out)); print('total',sum(out.values()))

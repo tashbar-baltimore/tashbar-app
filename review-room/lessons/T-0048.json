@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6. Strand 7 'Words and language', step 5. He reads the whole library article When Mountains Breathe Fire (The Beacon's volcano article), in its own words, and fills a word-feelings file: magma that waits, lava that oozes, volcanoes that give. New for Grade 6: a word's feeling (connotation) and how the strong words set the tone, and where the tone turns. Watch me shows 1.0's own lines once (the breeze whispered, the wind howled, the stairs groaned). Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0048",
-  "version": 7,
+  "version": 8,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -213,7 +213,6 @@
      ],
      "answer": "It feels like a quiet danger about to jump.",
      "proof": [
-      "It did not move a whisker.",
       "Its eyes stayed on the little bird by the fence."
      ],
      "hint": "A crouch is a low, ready body. Read how still the cat is, and where it looks."
@@ -722,9 +721,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 6,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 7,
+  "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -741,11 +740,13 @@
    },
    {
     "q": "There it waits, sometimes for hundreds of years. What feeling does waits give?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "The cat crouched. What feeling does crouched give?",
-    "ok": "yes"
+    "ok": "no",
+    "note": "Scene 5 twin: 'It did not move a whisker.' alone fits a cat that is tired or napping too (the two wrong choices). Keep only 'Its eyes stayed on the little bird by the fence.' or make the key proofAll."
    },
    {
     "q": "These volcanoes ooze lava. How does ooze feel different from explode?",
@@ -765,11 +766,13 @@
    },
    {
     "q": "Ash falls like gray snow on towns. What mood does gray snow give?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Smoke hung like a dirty blanket. What mood does that give?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Hot ash and gas raced down and buried the town. What tone do raced and buried set?",
@@ -777,7 +780,8 @@
    },
    {
     "q": "What tone do raced and swallowed set?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Yet volcanoes also give. How does the tone change here?",
@@ -840,7 +844,9 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [],
+  "mustFix": [
+   "Scene 5 twin (cat): take 'It did not move a whisker.' out of the proof key (or make it proofAll with the bird line); alone it fits a tired or napping cat, which are the wrong choices (MISTAKES 112)."
+  ],
   "shouldFix": [
    "Check Q3 (swap for drank): 'stayed dry in' is a weak wrong choice; a tempting real word would be better.",
    "Case Q1 choice 2 is weaker than the others."
@@ -853,14 +859,11 @@
    "15 Dec 2026 must-fix pass (v4): tomorrow covers the turn and matches its picture; silly choices replaced; hope picture shown after the answer.",
    "15 Dec 2026 (lead): last-case tone question is now a word swap for \"drank\" (gulped / fought off / spilled); proof is \"The plants stood tall again.\"",
    "15 Dec 2026 (lead): word swap for \"drank\" now has real, tempting choices (sipped a little of / gulped / stayed dry in); proof is the long hot week and the thirsty garden.",
-   "v7: odd-shape fix (MISTAKES 111/114): scenes 5, 5 twin, 8, 8 twin and 9 twin; right choices lost their 'Label:' form, all choices plain and of like length."
+   "v7: odd-shape fix (MISTAKES 111/114): scenes 5, 5 twin, 8, 8 twin and 9 twin; right choices lost their 'Label:' form, all choices plain and of like length.",
+   "v8: delta-review must-fix: cat twin proof key: only the bird line"
   ],
   "changedQs": [
-   "There it waits, sometimes for hundreds of years. What feeling does waits give?",
-   "The cat crouched. What feeling does crouched give?",
-   "Ash falls like gray snow on towns. What mood does gray snow give?",
-   "Smoke hung like a dirty blanket. What mood does that give?",
-   "What tone do raced and swallowed set?"
+   "The cat crouched. What feeling does crouched give?"
   ]
  }
 }
