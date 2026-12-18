@@ -69,6 +69,7 @@ function synth(id, rate) {
     o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + .4); });
 }
 function play(id, o) {
+  if (RoyalSound.log) RoyalSound.log.push(id);   /* a test may set RoyalSound.log = [] to hear what played */
   if (!AC || !isOn() || !FILES[id]) return; o = o || {};
   if (AC.state === 'suspended') AC.resume();
   const b = bufs[id];
@@ -80,6 +81,7 @@ function play(id, o) {
 }
 /* the ambience: one loop at a time, crossfaded over 1.2 s */
 function setAmbience(name) {
+  if (RoyalSound.log) RoyalSound.log.push('amb:' + (name || 'none'));
   wantAmb = name || null; if (!AC) return;
   const now = AC.currentTime, fade = 1.2;
   if (amb && amb.name === wantAmb && isOn() && who === 'boy') return;
