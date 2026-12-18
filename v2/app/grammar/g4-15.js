@@ -17,6 +17,8 @@ var WHELP = 'Which is the helping verb?';
 var ADDH = 'Build it. Add the helping verb.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
+  /* CHECK2 (docs/v2-all/program/tworight.js, 2026-12-18): other right orders the tiles make */
+  alt2: {"Tomorrow we will visit the shul.":["We will visit the shul tomorrow."],"Yesterday the boys were climbing the stairs.":["The boys were climbing the stairs yesterday."],"We will tell Zeidy soon.":["Soon we will tell Zeidy."]},
   id: 'gr-g4-15', code: 'GRAM.L04.14',
   skill: 'I can find the helping verb and the main verb.',
   builds: 'Level 4, Lessons 12 to 14: action verbs, tenses and agreement',

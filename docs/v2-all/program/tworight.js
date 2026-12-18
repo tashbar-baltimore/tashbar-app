@@ -43,7 +43,7 @@ const form = w => { w = w.toLowerCase(); if (NOTVERB.has(w)) return null;
   return null; };
 /* a time or "how" word that can stand in more than one place */
 const MOVE = new Set('now then today tonight later soon yesterday tomorrow finally suddenly quickly slowly quietly softly loudly carefully happily sadly'.split(' '));
-const PREP = /^(by|until|till|at|on|in|for|from|of|than|the|a|right|just|very|so|too|since|before|after|into|to|till)$/i;
+const PREP = /^(by|until|till|at|on|in|for|from|of|than|the|a|right|just|very|so|too|since|before|after|into|to|more|most|less|least)$/i;
 /* a word the sentence can lose and stay right (only after these words) */
 const DROP = { that: /^(said|says|say|knew|know|knows|thought|think|thinks|shows|showed|show|tells|told|hoped|hope|hopes|felt|feel|feels|saw|see|sees|learned|learns|meant|means|wished|wish|was sure|is sure|glad|sure)$/ };
 const SUB = /^(when|after|before|if|because|since|while|until|as|once|unless)$/i;
@@ -109,14 +109,14 @@ function candidates(n, it) {
   if (!fixed && andAt.length === 1 && !commas.length) {
     const a = andAt[0], R = body.slice(a + 1), f2 = form(R[0] || '');
     /* not when the second action shares the first one's object ('washed and dried the cups') or the 's' word is a noun ('plums and buns sold') */
-    if (f2 && !(f2 === 's' && !/^(he|she|it)$/i.test(body[0]) && !name(body[0]))) { for (let i = 0; i < a; i++) if (form(body[i]) === f2) { if (a - i === 1 && R.length > 1) break; fix(body.slice(0, i).concat(R, [body[a]], body.slice(i, a)), 'B1 two actions swapped'); break; } }
+    if (f2 && !(f2 === 's' && !/^(he|she|it)$/i.test(body[0]) && !name(body[0]))) { for (let i = 0; i < a; i++) if (form(body[i]) === f2) { if ((a - i === 1 && R.length > 1) || /^(is|was|are|were|am)$/i.test(body[i]) || R.some(y => /^(him|her|it|them|one)$/i.test(y))) break; fix(body.slice(0, i).concat(R, [body[a]], body.slice(i, a)), 'B1 two actions swapped'); break; } }
     const L1 = body[a - 1], R1 = body[a + 1];
-    if (L1 && R1 && name(L1) && name(R1) && L1 !== 'I' && R1 !== 'I') {   /* 'Zeidy and I': I goes last (the rule the lessons teach) */ const s = body.slice(); s[a - 1] = R1; s[a + 1] = L1; fix(s, 'B3 two names swapped'); }
+    if (L1 && R1 && name(L1) && name(R1) && L1 !== 'I' && R1 !== 'I' && !(body[a + 2] && /^[A-Z]/.test(body[a + 2])) && !(a >= 2 && /^[A-Z]/.test(body[a - 2]) && a - 2 > 0)) {   /* not a two-word name (Tzvi Hirsch) */   /* 'Zeidy and I': I goes last (the rule the lessons teach) */ const s = body.slice(); s[a - 1] = R1; s[a + 1] = L1; fix(s, 'B3 two names swapped'); }
     else if (body[a - 2] && body[a + 2] && /^(the|a|an|his|my|her|their|our)$/i.test(body[a - 2]) && /^(the|a|an|his|my|her|their|our)$/i.test(body[a + 1])) {
       const s = body.slice(0, a - 2).concat([body[a + 1], body[a + 2], body[a], body[a - 2], body[a - 1]], body.slice(a + 3)); fix(s, 'B3 two things swapped'); }
   }
   /* B4 a time word moved: to the end, to the start (with or without its comma), after is/was/are */
-  body.forEach((x, i) => { const lx = x.toLowerCase(); if (!MOVE.has(lx) || (i && PREP.test(body[i - 1])) || end === '?' || body.includes('and') || body.includes('but')) return;
+  body.forEach((x, i) => { const lx = x.toLowerCase(); if (!MOVE.has(lx) || (i && PREP.test(body[i - 1])) || end === '?' || body.some(y => /^(and|but|or|so)$/.test(y))) return;
     const rest = body.slice(0, i).concat(body.slice(i + 1)).filter((y, k, A) => !(y === ',' && (k === 0 || k === A.length - 1)));
     if (i !== body.length - 1) fix(rest.concat([lx]), 'B4 "' + lx + '" moved to the end');
     if (i !== 0 && i === body.length - 1) { fix([lx].concat(rest), 'B4 "' + lx + '" moved to the start'); fix([lx, ','].concat(rest), 'B4 "' + lx + '," moved to the start'); }

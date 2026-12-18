@@ -18,6 +18,8 @@ var FITM = 'Which helper fits?';
 var MB = 'Build it. Helper first, then the verb.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
+  /* CHECK2 (docs/v2-all/program/tworight.js, 2026-12-18): other right orders the tiles make */
+  alt2: {"It may rain tonight.":["Tonight it may rain."]},
   id: 'gr-g4-19', shufPicks: true, code: 'GRAM.L04.18',
   skill: 'I can use can, may and must.',
   builds: 'Level 4, Lesson 15: main and helping verbs',
