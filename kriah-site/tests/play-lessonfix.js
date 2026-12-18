@@ -40,6 +40,12 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
    if(await p.$('.qgo.in')){ await p.click('.qgo',{force:true}); await p.waitForTimeout(450); continue; } await p.waitForTimeout(250); }
  ok(tw, vp.width+': Veis slipping and mixed with Chaf: the lesson opens with the Veis / Chaf look-alike card, before he reads');
  if(tw){ ok(/Veis/.test(await p.textContent('.qcard.in .qtwins')) && /Chaf/.test(await p.textContent('.qcard.in .qtwins')), vp.width+': it names Veis and Chaf'); await p.waitForTimeout(500); await p.screenshot({path:out+'/lessonfix-twins-'+vp.width+'.png'}); }
+ if(tw){ let q=''; for(let k=0;k<40 && !q;k++){ if(await p.$('.qadult:not([hidden]) .qok')){ q=await p.textContent('.qadult .qwhat'); break; }
+     if(await p.$('.qgo.in')){ await p.click('.qgo',{force:true}); await p.waitForTimeout(450); continue; } await p.waitForTimeout(250); }
+   ok(/Which one is (Veis|Chaf)\?/.test(q), vp.width+': then a look-alike drill on that pair: '+q.slice(0,60));
+   const two=await p.evaluate(()=>{ const c=document.querySelector('.qcard.in:not(.out) .qbig'); return c?c.textContent.trim().split(/\s+/):[]; });
+   ok(two.length===2 && two.every(x=>['ב','כ'].includes(x)), vp.width+': the drill card shows Veis and Chaf: '+two.join(' '));
+   await p.screenshot({path:out+'/lessonfix-drill-'+vp.width+'.png'}); }
  await leave(p);
  // 1. a beat (one letter with its nekudah)
  let g=await play(p, vp, 45, s=>{ const C=KriahCourse, sk=[...C.skillsOf(s,'beat')]; return sk.filter(x=>x.startsWith('B:')).length===1 && sk.includes('B:'+C.nfc(s)) && !'אע'.includes(s[0]); });

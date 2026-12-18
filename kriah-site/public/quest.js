@@ -100,6 +100,7 @@ function glow(all){ if(!Q || !Q.W.room || !Q.lights.length) return 0; const S = 
 function plan(L){
   const st = []; const add = (ph, type, xs, extra) => (xs||[]).forEach(it => st.push(Object.assign({ph, type, it}, extra||{})));
   (L.teach||[]).forEach(m => st.push({ph:'review', type:'meet', it:m}));   // a look-alike he mixes up: its card first
+  add('review','read', L.drill, {score:false});   // PRACTICE: then a quick "Which one is ...?" drill on that pair (or a pair children mix up most)
   add('review','read', L.wins, {score:false, win:true});   // HEART: first, what he already reads well
   add('review','read', L.review, {score:false});
   if(L.kind==='lesson'){ (L.meet||[]).forEach(m => st.push({ph:'meet', type:'meet', it:m})); add('ido','model', L.ido); add('wedo','together', L.wedo); }
@@ -256,7 +257,7 @@ function meet(s, stage, ad){
     <p class="qname">${esc(m.name)}${m.sound==='quiet' ? ` <i>is</i> <b>quiet</b>` : m.sound ? ` <i>says</i> <b>${esc(m.sound)}</b>` : ''}</p>${m.hint ? `<p class="qrule">${esc(m.hint)}</p>` : ''}
     <div class="qorbs" aria-label="Say it 3 times">${[0,1,2].map(n=>`<button class="qorb" data-n="${n}" aria-label="Said it ${n+1}"></button>`).join('')}</div>`, 'meet');
   say(m.line ? m.line + ' Say it 3 times!' : p && p.line ? p.line + ' Say it 3 times!' : m.hint ? m.hint + '. Say it 3 times!' : `This is ${m.name}. Say it 3 times!`, true);
-  ad.innerHTML = `<p class="qwhat">${m.rule ? 'Tell him: '+esc(m.rule).replace(/([֐-׿]+)/g, '<bdi dir="rtl">$1</bdi>')+' ' : ''}${m.how ? esc(m.how) : p && p.how ? esc(p.how) : 'Point to it. He says it 3 times, tapping a light each time.'}</p>`; ad.hidden = false;
+  ad.innerHTML = `<p class="qwhat">${m.rule ? 'Tell him: '+esc(m.rule).replace(/([֐-׿]+)/g, '<bdi dir="rtl">$1</bdi>')+' ' : ''}${m.how ? esc(m.how) : p && p.how ? esc(p.how) : 'Point to it. He says it 3 times. Then tap "He said it 3 times".'}</p>`; ad.hidden = false;
   /* HoS 2026-12-18 (FEEDBACK HOS-1218-6: "3 dots and then click next ... too many"): ONE tap for the grown-up, "He said it 3 times",
      and the card moves on by itself; he may still tap a light each time he says it (the third moves on too), never a Next after it */
   let lit = 0, done = false; const orbs = [...c.querySelectorAll('.qorb')];
