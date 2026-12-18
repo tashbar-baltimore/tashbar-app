@@ -5,6 +5,40 @@ https://kriyah-kingdom.web.app): the Hebrew reading program that takes a boy fro
 smoothly. Read this page once, all of it (10 minutes), then take a seat and work until your credits run out.
 The older prompt is kept in `docs/kriah/history/PROMPT-2026-12-17.md`; everything it decided stays decided (section 6).
 
+## 0. THE HoS PLAYED IT (2026-12-18): HAMMER OUT THE FEEL FIRST. Every session does this before its own seat.
+
+His words: "It's still choppy. Walking around is still choppy. The graphics are still choppy. When you start, you get like a little
+bit stuck ... When you walk in, it's confusing. There's still labels covering some of the pictures. The icons moving in and out,
+bigger and smaller, look weird ... The person who's learning with the kid has to like click first 3 dots and then click next and then
+click 'He got it'. Like there's just too many ... I would love ... a quick demo ... get the kid excited where you can go. Where's the
+steps? Where's he going with all of it?" The six rows are HOS-1218-1..6 in `docs/kriah/FEEDBACK.md` (on `claude/kriyah-system`).
+Take the first row with no name, write your session and time in it, fix it, and look at it on the pre-live link at 390 and 1366.
+
+1. **Smooth (HOS-1218-1).** Measure frames per second while walking, entering a room and in a lesson, with Chromebook-like limits
+   (Playwright CPU throttle 4x, 1366x768). Below 50 is a fail. Cut what drops frames (shadows, pixel ratio over 1.5, extra lights,
+   per-frame DOM work, big textures). No jumps in the camera: one eased move from place to place. Write the numbers in the row.
+2. **Never stuck, never confusing (HOS-1218-2).** From the gate to his first right answer: count every screen and every tap. On
+   every screen the one gold button is the next step and the General says it in 2-4 words. No screen where a new boy does not know
+   what to tap. Remove any step that does not teach or place him.
+3. **The opening tour (HOS-1218-3).** A 20-30 second flyover that plays by itself the first time (and from a button in the
+   courtyard later): the path of the 10 lands from the Alef gate to the Chumash Hall, a light at "You are here", what he wins in
+   each land, and the General: "This is your kingdom. Let's go!" Then straight into his first step. Painted pictures where they
+   exist; no new art needed to start.
+4. **No label on a picture (HOS-1218-4).** Every name tag, tooltip and caption sits beside or under a picture, never on it. Check every
+   room and the courtyard at 390 and 1366.
+5. **Icons stay still (HOS-1218-5).** No looping grow-and-shrink or in-and-out. An icon moves once, when something changes (a new
+   light, a new jewel), then rests.
+6. **The grown-up taps once per step (HOS-1218-6).** Today "Meet" asks for 3 taps on the lights ("say it 3 times"), then Next; a
+   look-alikes card adds a Next; "Watch me" and "Together" each add a Next. The method behind them (he says each new letter 3 times;
+   the grown-up shows, then they read together) stays: it is how a sound is learned. The taps go:
+   - Meet: one tap, "He said it 3 times" (the three lights fill one after another by themselves), and the lesson moves on;
+   - Watch me and Together: they move on by themselves when the General has finished, with a quiet "Again" for the grown-up;
+   - Read: Right / Not yet, moving on by itself (already so).
+   Count the grown-up's taps in a whole lesson before and after, and write both numbers in the row.
+
+When all six rows show "What he sees now", SHIP refreshes the pre-live link and writes the HoS one short note: what changed and the
+link. Then go on with your seat in section 3.
+
 ## 1. Why this matters
 
 Tens of thousands of children may learn to read Hebrew with this. **A wrong nekudah teaches a child to read a word wrong**, and he
