@@ -97,6 +97,7 @@ for(const B of BOYS){ const ctx=await b.newContext({viewport:VP, reducedMotion:'
  const Ds=B.days||[], last=Ds[Ds.length-1];
  if(B.name==='Moshe') ok(last && last.after.at>=4, `Moshe: after a week of lessons with one slip he is ${C.SEQ[last.after.at].t} (lesson ${last.after.at+1})`);
  if(B.name==='Dovid') ok(Ds.some(d=>!d.repair && C.SEQ[d.at].check), 'Dovid: his week reaches a land gate ('+Ds.map(d=>d.banner).join(', ')+')');
+ if(B.name==='Dovid'){ const most=Math.max(0,...Ds.map(d=>+((d.end||'').match(/(\d+) new crown jewels?/)||[0,0])[1])); ok(most<=6, `Dovid: what the checkup found he knew goes in his treasury quietly, never a pile of "new crown jewels" (most in a day: ${most}; WEEK W7)`); }
  if(B.name==='Yosef'){ ok(Ds.some(d=>d.repair), 'Yosef: mixing Beis and Veis brings a repair lesson ('+Ds.map(d=>d.repair||'-').join(', ')+')');
   ok(Ds.some(d=>/Beis|Veis/.test(d.card)), 'Yosef: the grown-up\'s card names Beis or Veis');
   ok(Ds.filter(d=>d.repair).every(d=>/^L:(ב|בּ)$/.test(d.repair)), 'Yosef: every repair he gets is Beis or Veis, never a skill he reads well ('+Ds.map(d=>d.repair||'-').join(', ')+')'); }

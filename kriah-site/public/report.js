@@ -85,7 +85,7 @@ function render(K, o){
    <dt>What the app does</dt><dd>${heb(top.fix)}</dd>
    <dt>Tonight (2 minutes)</dt><dd>${heb(top.tonight)}</dd></dl></div>
    ${H.slice(1,3).map(h=>`<p style="margin-top:10px"><b>Also:</b> ${esc(h.t)}${h.where?' (<span dir="auto">'+heb(h.where)+'</span>)':''}. <span class="muted">${heb(h.ev)}</span></p>`).join('')}`
-   :`<p class="muted">${K.S.checkupDone?'His answers so far show no clear gap. Keep the daily practice going; the report sharpens every day.':'Do the checkup first. It takes about 10 minutes.'}</p>`}
+   :`<p class="muted">${K.S.checkupDone?'His answers so far show no clear gap. Keep the daily practice going; the report sharpens every day.':'Do the checkup first. It takes 10 to 15 minutes.'}</p>`}
 
   ${ms.length?`<h3>His last mistakes</h3><table class="tbl"><tr><th>He saw</th><th>Should say</th><th>What happened</th><th>How often</th><th>Last time</th></tr>
    ${ms.map(m=>`<tr><td class="hx" dir="rtl">${esc(m.show)}</td><td>${esc(m.say)}</td><td>${heb(m.what)}</td><td>${m.n===1?'once':m.n+' times'}</td><td>${esc(dateOf(m.day))}</td></tr>`).join('')}</table>`:''}

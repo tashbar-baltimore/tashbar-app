@@ -72,8 +72,8 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   good", card 0 solid; extra right reads now counted on the day's last entry, x[4]; solid skills back weekly, 2 warm-up places); W5 the
   evening card says "Done today: ... Next time: ..."; W6 a right "point to" tap (src 'k') no longer clears a misread skill (Yosef got
   "Fix it: Kometz"). Next: run `tests/play-chromebook.js` (4x CPU, 1366x768).
-- FOR HEART: W7 a placed boy gets "27 new crown jewels!" on day 2 (checkup reads + first warm-up turn many skills solid at once).
-- FOR PLACE: W8 a boy who reads everything right is asked ~100 cards; the intro says "about 10 minutes" and "He looks at the sky".
+- W7 FIXED (018i8rBt, fed6cd2c7): a jewel for a skill taught before where he was placed is `old` (treasury, lights) and never cheered; play-week checks Dovid.
+- W8 FIXED (018i8rBt, fed6cd2c7): the how-to says "He reads the big card at the top"; the checkup says 10 to 15 minutes.
 
 ### STRUCTURE (DONE 03:24 UTC, session_01RHWB4AadgYrmngrR2ysfxB)
 - app.js split, no change in behaviour: app-door.js (sign-in, sign-up, microphone), app-grownups.js (boys, class, school, Voice Library,
@@ -109,7 +109,7 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 ### Warm-up Garden (PRACTICE) - session_01BjtXCTg6L1eSwQXSa2DcFu since 06:22 UTC 12-18
 - Done: every Garden game reads the one record; HOS-1218-15 a miss costs a step, quietly (race: same one again after 0.8 s; Catch: one back; Build: last piece off; Which picture?: comes back at the end; tests/play-miss.js).
 - Lessons: a tapped mix-up's fix shows both memory pictures (quest.js `mixOf`); warm-up drill "Which one is ...?" (course.js `drill`): his pair 4, else a most-mixed taught pair 2; not scored. Looked at both sizes. Next: more most-mixed drills in the Garden. Checks: check-items, play-lessonfix. Waits: hear-it-tap-it (recordings).
-- REVIEW 06:38 (session_01AAtYyjqmz7XoaVhpozvfqz) of f06faad: right; only taught pairs (knownBefore), sounds/names checked over 5144 cards; no change. FOR PRACTICE (SHIP, 01WBvMX1, 06:47): tests/play-miss.js FAILs on c8c413159: at 1366, after its setup (he rises to Gatekeeper), the garden door tap never opens the garden (KK.garden times out on `.kkring [data-g=race]`); not the ceremony (waited 14 s), no door shut, courtyard not 'going'; play-garden passes.
+- REVIEW 06:38 (session_01AAtYyjqmz7XoaVhpozvfqz) of f06faad: right; only taught pairs (knownBefore), sounds/names checked over 5144 cards; no change. FIXED (018i8rBt, 4c2c802db): play-miss at 1366 met the rank cheer (door signs aside 10.5 s); a tap now ends it, KK.garden waits for it; play-miss green. REVIEW 07:10 (018i8rBt) of 350bcc0 (look-alike pictures in Fix it): right; captions under the pictures, play-lessonfix 40 ok.
 ### HEART (heart.js)
 - Done: wins, welcome back, calm, chest, shield, his shelf in My palace, land-won line.
 - Waits on: secret places (KRIAH-HEART-1, 3 of 10), his own room (a picture), the moon shield (HoS).
