@@ -1138,6 +1138,13 @@
       "game": "K Numbers, Unit 5: Bead push"
      },
      {
+      "skill": "Numbers in order to 10: just before, smallest to biggest",
+      "lesson": "/g0-math/order10.html",
+      "source": "1.0 K Numbers (Start Anywhere, MATH.NUM.L01.06) and 2.0 K Numbers Unit 6; K-1 ladder rung K-M6 (docs/v2-all/K1-MOVE.md)",
+      "code": "MATH.NUM.L01.06",
+      "game": "K Numbers, Unit 6: Path race"
+     },
+     {
       "skill": "Numbers 11 to 20: 10 and some more",
       "lesson": "/g0-math/teen.html",
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
