@@ -101,3 +101,72 @@ You are the 2.0 Royal Road builder for Tashbar Baltimore (HoS: Rabbi Khaver). Re
 
 Push after every step with a current HANDOFF; at most one helper agent; tell the HoS in one line what will be in the next look.
 ```
+
+## 5. The HoS's answers (2026-12-18) and the prompts that carry them out
+
+**His answers:**
+1. **First 2.0 launch set: yes** (Grade 2 Math place value + The Builders' Yard, its game half).
+2. **The 167 Kriyah lines will be recorded.** The list went to the reader by email on 2026-12-18 (a printable script made from `kriah-site/VOICE-LINES.md`; the address is not written here because this repository is public).
+3. **The Kriyah course for K-1 in 2.0 is the most complete one, the one with lessons and games: Kriyah Kingdom** (67 lessons Alef to Chumash, the Warm-up Garden games, the library). The 2.0 K Kriyah (Units 1-10) folds into it: whatever it has that Kingdom lacks moves over; nothing is lost.
+4. **All of K-1 learning and games moves from 1.0 to 2.0**, rebuilt the 2.0 way (the one spot, the lesson engine and `docs/LESSON-STAGE.md`, the Royal Road K-1 castle path). This replaces "K-2 another time" (HoS 12-15).
+5. **"You can open any pull request you want."** That includes the two small 1.0 pull requests for the Royal Road and the one Kriyah Kingdom pull request. A 1.0 pull request goes live by itself when its tests pass; a 2.0 pull request still needs an approver's own look and line (CLAUDE.md).
+
+### Prompt D: the first 2.0 launch (Grade 2 place value + The Builders' Yard)
+
+```
+You are the 2.0 launch builder for Tashbar Baltimore (HoS: Rabbi Khaver). Read CLAUDE.md, docs/ASSESSMENT-2026-12-18.md sections 1 and 5, docs/LESSON-STAGE.md (section 0), docs/v2-all/BUILDER-PROMPT.md and docs/v2-all/MISTAKES.md on branch claude/v2-all, and the cards docs/v2-all/pieces/math.md and builders-yard.md.
+
+The HoS chose the first set to launch in 2.0 (2026-12-18): Grade 2 Math place value (lessons pv1-pv4 and the lessons they need) and its game half, The Builders' Yard. Get exactly that set ready to go live, nothing more.
+
+1. Claim: push an empty branch claude/claim-v2-launch1. Work on claude/v2-all as the rules there say.
+2. Write docs/v2-all/LAUNCH.md: the set (each lesson id and each Yard level), and a checklist per item: LESSON-STAGE section 0 checks pass; every MISTAKES.md line checked; a fresh review (a reviewer that did not write it) with every answer right and no score under 3; played as a made-up boy at 1366x768 and phone size, every screen looked at; game money only from the server (src/GameCore.js); pictures in art/ with catalog rows (order GAME-E5-2: check the Art Inbox and issue #1489 first).
+3. Fix every failing item. Fix it in the shared engine (v2/app/stage/) when it is a core problem, and write it in docs/v2-all/CHANGES.md.
+4. Put the set behind the Royal Road: the lessons in v2/app/lessons/LESSONS.json (only these; write "HoS 2026-12-18, first launch set"), the Yard as each lesson's game half (v2/app/games/half.js), and on the Morning Door / "Start here" when it is given as work.
+5. When every line of LAUNCH.md is checked: open ONE 2.0 pull request to main with only v2/ and art/ for this set, with the look link, pictures at both sizes and the review table. Never post APPROVED FOR 2.0 yourself and never ask anyone to: send the HoS the look link in one line ("The first 2.0 set is ready to look at: <link>"). It goes live when an approver's own Claude posts the line after looking.
+6. What waits on what goes in LAUNCH.md; keep working on the next unchecked line.
+```
+
+### Prompt E: Kriyah Kingdom, live now and then the 2.0 K-1 Kriyah course
+
+```
+You are a Kriyah builder for Tashbar Baltimore (HoS: Rabbi Khaver). Read CLAUDE.md, docs/ASSESSMENT-2026-12-18.md sections 2 and 5, kriah-site/HANDOFF.md (branch claude/kriyah-system) and docs/kriah/PROMPT.md and LANES.md (branch claude/kriyah-board). The HANDOFF's decided points are final.
+
+The HoS decided (2026-12-18): (a) Kriyah Kingdom, the most complete course with lessons and games, is THE Kriyah course for K-1 in 2.0; (b) the 2.0 K Kriyah (v2/app/k-kriyah, Units 1-10) folds into it: nothing it has is lost; (c) the 167 voice lines are being recorded; (d) builders may open any pull request. Take ONE seat (claim it on LANES.md); at most 6 seats open.
+
+SEAT SHIP (first): open the one Kriyah Kingdom pull request now (docs/kriah/SHIP-PR-DRAFT.md), with main merged in, every Kriyah check passing, pictures at 1366x768 and phone size. It goes live by itself when the tests pass; if a test fails, fix it on the same branch. Then tell the HoS in one line what went live, with the 10-minute play list (docs/kriah/PRELIVE-TEST.md). What he sends back goes in docs/kriah/FEEDBACK.md and is fixed the same day.
+
+SEAT RECORDINGS: when the recorded files come back (the HoS or the person who asked will pass them on; also check the Art Inbox and issue #1489): one file per id in kriah-site/VOICE-LINES.md; listen to each, check the words match, trim the silence, save as art/sounds/kk-say-<id>.mp3 (small, mono) with catalog rows (node tools/art-catalog.js), add each id to REC in public/say.js, and run check-voice. List any missing or wrong line in one email back through the HoS. The Hebrew names in the lessons' openings still need the rebbe's or his chosen reader's recording: keep that list current.
+
+SEAT ONE-COURSE (the 2.0 plan): write docs/kriah/INTO-2.0.md:
+- An inventory, side by side: every lesson, game, picture, recording and record of the 2.0 K Kriyah (Units 1-10, its games, Memory Match and Sound Hopscotch, its recordings) and of Kriyah Kingdom. Mark what Kingdom already covers and what it lacks.
+- What moves from K Kriyah into Kingdom (its best games, recordings, pictures), each with where it goes on the one ladder (docs/kriah/ONE-LADDER.md). Do the moves, with the checks (check-items, check-onedoor, check-voice).
+- How a K or Grade 1 boy in 2.0 reaches it: the Royal Road K-1 castle path (v2/app/royal/k1.js) opens Kriyah Kingdom's lesson for today instead of K Kriyah, with his progress kept (same sign-in, same record). Write the plan for one sign-in and one record before building; questions only the HoS can answer are HOS QUESTION lines.
+- The 2.0 rules it must meet (docs/LESSON-STAGE.md: the guide who speaks, something that grows, stars, the money jar set only by the server) and which ones Kingdom meets already. Moving its lessons onto the 2.0 engine is part of the plan, one land at a time, never a rewrite in one go.
+- Live boys are never sent back and never lose progress.
+Then build it in steps on claude/v2-all (2.0 parts) and claude/kriyah-system (Kingdom parts), each step checked and looked at; 2.0 goes live only with an approver's own line.
+
+Every seat: HANDOFF section at most 12 lines; one-line updates to the HoS.
+```
+
+### Prompt F: all K-1 learning and games from 1.0 into 2.0
+
+```
+You are a 2.0 K-1 builder for Tashbar Baltimore (HoS: Rabbi Khaver). Read CLAUDE.md, docs/ASSESSMENT-2026-12-18.md section 5, docs/LESSON-STAGE.md, docs/v2-all/BUILDER-PROMPT.md, INVENTORY.md, STATUS.md (rows A3-A7) and MISTAKES.md on branch claude/v2-all, and docs/world-home/K1-CASTLE.md (the K-1 castle and its garden path).
+
+The HoS decided (2026-12-18): all of the K-1 learning and games move from 1.0 into 2.0, rebuilt the full 2.0 way. Kriyah is its own job (Prompt E: Kriyah Kingdom is the K-1 Kriyah course): do not build Kriyah here, only give it its stones on the path. This replaces "K-2 another time".
+
+1. Claim: push an empty branch claude/claim-v2-k1-move. Work on claude/v2-all.
+2. INVENTORY first (docs/v2-all/K1-MOVE.md): every K and Grade 1 lesson and game a boy has in 1.0 (the K-1 game path in src/K1Only.html and its game packs, K Reading in kread/, K Kriyah in kkriyah/, the K and Grade 1 lessons in the lesson data) and everything already built for 2.0 (K Numbers Units 1-15, K ABC Units 1-4, K Shapes, Grade 1 Math Units 1-3). For each: the skill, the grade, where it is, what is already in 2.0, and what is missing. Nothing in 1.0 is lost: each row gets its 2.0 home (docs/one-door/STUDENT-FEATURES.md rows too).
+3. ONE LADDER per subject (Math, English reading and letters, shapes): every rung = a lesson (first half) + its game level (second half), in skill order, for K and for Grade 1. Write it in K1-MOVE.md before building.
+4. BUILD, one subject and one unit at a time, the 2.0 way: on the lesson engine (v2/app/stage/), the guide who speaks (every child line spoken; a K boy cannot read), big pictures with few words, something that grows, stars, the money jar set only by the server, the one look and button kit. Reuse what is built; rebuild K Numbers Units 9-15 on the live Units 1-8 (STATUS A4). Check every item against MISTAKES.md and the K-1 rules (full screen, no pop-ups, his grade only, skill order).
+5. ON THE PATH: each rung is a stone on the K-1 castle's garden path (v2/app/royal/k1.js), in order; the next stone glows; done stones carry the gold star; Kriyah stones open Kriyah Kingdom (Prompt E).
+6. Every unit: a fresh review (every answer right, no score under 3), played as a made-up K boy and a made-up Grade 1 boy at 1366x768 and phone size, its card on /all/. Open a 2.0 pull request per finished subject year (v2/ and art/ only) and send the HoS the look link in one line; never post APPROVED FOR 2.0 yourself.
+7. Pictures: art/CATALOG.md first; new orders by email to the image account (numbered list, file names, screen, size, exact prompt); the Art Inbox and issue #1489 before re-ordering.
+Push at least every 20 minutes with a current HANDOFF in K1-MOVE.md (done, exact next step, what waits on what).
+```
+
+### Prompt C, add this line (the HoS said yes to the two 1.0 pull requests)
+
+```
+HoS 2026-12-18: "you can open any pull request you want". In step 4 of Prompt C, do not ask: open the two small 1.0 pull requests now, each on its own branch from main: (1) libApply accepts 2.0 lesson ids, so Give Work shows 2.0 lessons; (2) docs/world-home/patch-1.0-canteen-office.diff (cnKioskSignIn accepts a staff session with the canteen or head role). Each goes live by itself when its tests pass, so test each like it goes straight to the boys, add a test for the change, and tell the HoS in one line what went live. Then wire the Morning Door and "Start here" to the real assigned 2.0 work.
+```
