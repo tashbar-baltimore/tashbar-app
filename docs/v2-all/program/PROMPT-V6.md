@@ -1,35 +1,43 @@
-# 2.0 BUILDER PROMPT, VERSION 6 (HoS 2026-12-17; sections 1-2 updated for the night of 2026-12-17 after her Canva account; the newest: it wins over every older prompt)
+# 2.0 BUILDER PROMPT, VERSION 6 (HoS 2026-12-17; sections 1-2 updated 2026-12-18 02:15 UTC; the newest: it wins over every older prompt)
 
 **What the HoS asked, in his words:** "I want work done right the first time." And on 2026-12-16: "I can't be fixing mistakes ... the things that matter most should not be neglected ... Don't make it so tight also that the work can't flow quickly."
 
 You are one of several builders working at the same time. Nobody answers questions until morning. Work until your credits run out.
 
-## 1. Where the work stands (2026-12-17, 22:40 UTC)
-- **Lessons:** 381 of 392 built lessons meet every rule. The other 11 wait only for review: grammar g3-51, g3-56..60, g5-1, g5-2, g6-17..19.
-- **Skills:** 396 of 550 skills have a lesson (this morning: 364).
-- **Grammar moved fast this afternoon:** Level 3 is 40 of 72, Level 5 has started (5 of 68), Level 6 is 20 of 40.
-- **Math:**
-  - Level 4 is done.
-  - Traditional-math fix: g4-math mul5c now teaches the standard method (RULES 18).
-  - Still to build: Level 5 (7 of 14), Level 6 (9 of 17), Level 7 (10 of 13), Level 8 (0 of 12), and 1 skill each in Levels 1 and 2.
-- **Reading comprehension still has no skill list.** It is the biggest strand not yet mapped.
-- **Games:** none is done yet. Most scores are still 3; Midbar Dash is closest.
-- **Mrs. Khaver's Canva account was read today:** `khaver-core/sources/canva.md`, about 165 designs in depth. It gives 2.0:
-  - **her content code** (the direction, not a hard gate; HoS decisions at the top of that file);
-  - **a reading ladder:**
-    - Levels 1-3: *Stories for You and Me* and her decodable readers;
-    - Levels 3-5: *Reaching Higher*, which is her model for a reading unit;
-    - Levels 6-8: *Expressions*;
-  - her grammar order;
-  - math scripts: Ones House and Tens House, long division in 5 steps, Torah Math word problems;
-  - spelling rules (the Rabbit Rule);
-  - **ready game stories:**
-    - 12 engineering stations for the Builders' Yard;
-    - detective stories whose clue is frum knowledge, for the Case Files;
-    - speed rounds for the Sky Bridges;
-  - and the ladders for writing, maps and science (later).
-  - **Every seat reads its own row of "Use it now" in that file and uses it in its next step.**
-- **Canva pictures:** test results in `docs/art-orders/CANVA-TEST.md`. Canva makes a picture in 1-2 minutes inside the session, but it follows the order less closely than the HoS's image account: it changed the drawing style and dropped a kippah in 2 of 3. RULES 17 now lists Canva as source 3: for backgrounds, scenes, textures and props, in sessions that have the Canva connector. It is never used for the main cast or game figures.
+## 1. Where the work stands (2026-12-18, 02:15 UTC)
+- **Lessons:** 424 of 449 built lessons meet every rule. The other 25 wait only for review or re-review:
+  - grammar g3-36..40, g3-57..65, g5-11..15, g6-33;
+  - reading r3-6..9, r4-1.
+- **Skills:** 449 of 602 skills have a lesson (last night: 396 of 550; the reading list added 50 skills).
+- **What is still missing, biggest first:**
+  - **Reading comprehension:** 6 of 50. Level 3 has 5 of 9, Level 4 has 1 of 8; Levels 1-2 and 5-8 have none yet.
+  - **Grammar Level 5:** 15 of 68 (53 missing). Level 3: 55 of 72 (17 missing). Level 6: 35 of 40 (5 missing). Levels 2 and 4 are done.
+  - **Math:**
+    - Level 8: 0 of 12.
+    - Level 6: 9 of 17 (batch 3 is being built now).
+    - Level 7: 10 of 13.
+    - Level 5: 14 of 16.
+    - Levels 1 and 2: 1 each. Levels K, 3 and 4 are done.
+  - **Word Study:** Levels 1, 2, 4 and 5 are done. Levels 3 and 6-8 have only a placeholder row.
+  - **Science, history and financial literacy** have no skill list yet. They are for later, not tonight.
+- **Mistakes found in lessons already live (fix these before new lessons in those seats):**
+  - **MISTAKES 97:** 34 live grammar lessons put the right pick in the same place more than half the time. That is Level 2 (19 lessons) and Level 4 (15 lessons).
+  - **MISTAKES 85:** in Level 2 spelling and Word Study Level 1, the same boy is right in the Together "Who's right?" again and again.
+- **Newest mistakes (MISTAKES 96-103):**
+  - a build or blank with a second right answer (still the most common);
+  - a capitals pick a boy can answer by looks;
+  - a teach line that breaks on an everyday word ("The s goes on one word" is false for *The bus stops*);
+  - work done on Shabbos in a Shabbos story;
+  - a name lowered to small letters on a build tile;
+  - conflict markers committed after a merge that stopped.
+  
+  Read them once; section 4 checks for each.
+- **Games:** none is done yet (done means 4 on all 10). Midbar Dash is closest. The Switch Yard's re-score 3 (02:25) has four 3s. The shared game kit (GSHARED) is built and passed review.
+- **The preview board** (https://tashbar-learning-v2--board-att1d7su.web.app, review page `/all/`, the program `/program/`) updates only when GitHub runs its schedule, which can be hours apart. After a batch passes review, refresh it by hand (it changes only the preview, never the live site):
+  ```
+  gh api -X POST repos/tashbar-baltimore/tashbar-app/actions/workflows/v2-board.yml/dispatches -f ref=main
+  ```
+- **Mrs. Khaver's Canva account** (`khaver-core/sources/canva.md`) gives every seat its next material. Every seat reads its own row of "Use it now" there and uses it in its next step. RULES 17 lists Canva as picture source 3 (backgrounds and scenes only; never the cast). Test results: `docs/art-orders/CANVA-TEST.md`.
 - **Kriyah Kingdom** has its own prompt. Never touch it from here.
 
 ## 2. The next round: every session starts fresh, so take over the work, never restart it
@@ -43,37 +51,49 @@ When you take a seat:
 
 Never redo what is done; never re-decide what was decided. If two of you land on one seat, the later one takes the next seat in the list.
 
+**After any merge that stops on a conflict (MISTAKES 99):** before you commit, run `git diff --check` and `git grep -n '^<<<<<<<'`. Commit only when both are empty.
+
 **Take the first open seat in this order:**
 
-1. **REV3, REV4, REV5: reviews.** The 11 grammar lessons above, then every new batch the day it is asked. Run the two-right test on every question, and for math, RULES 18.
-2. **Grammar: 4 builders.** Keep the split in 3L's HANDOFF; never two seats on one level. Her Grades 3-4 order and her growing homophone review come from `canva.md` section 6.
-   - 3L and 3L2: Level 3 (32 missing);
-   - 3L3: Level 5 (63 missing);
-   - 3L4: Level 6 (20 missing).
-3. **2L: math Levels 5 and 6.**
-   - Use her Ones House and Tens House script and her long-division steps (Divide, Multiply, Subtract, Bring down, Repeat).
-   - Use Torah Math as the word problems.
-   - First fix the line in g5-math mul6 that still says it builds on "the area model".
-4. **RD (new): the reading ladder.**
-   1. Write the reading skill list into `program.json` from `canva.md` section 4. Levels 3-5 in the *Reaching Higher* unit shape:
-      - a story in short chunks;
-      - questions after each chunk that climb from recall to "why" to "what do you think, and why";
-      - one word-study strand per story;
-      - the message at the end.
-   2. Run `mk.py`.
-   3. Build the first 5 Level 3 lessons with the lesson stage.
-
-   Reading screens follow RULES 11 and 14, and their questions are taps, not writing.
-5. **GSHARED, then the game seats** (2G Builders' Yard, 2G2 Sky Bridges, 3G Switch Yard, 3G2 Case Files, 1G Snowline, GAME5 Midbar Dash): lift story, suspense, movement and graphics from 3 to 4.
-   - The Builders' Yard uses her 12 engineering stations as its chapters and final build.
-   - The Case Files uses her detective stories.
-   - Pictures: RULES 17. Use our library, then Pixabay, then Canva for backgrounds and scenes, then an order for the cast.
+1. **REV3, REV4, REV5: reviews.**
+   - First the 25 lessons above, then every new batch the day it is asked.
+   - Run the two-right test on every question. For math, also check RULES 18.
+   - A second right answer in a build or blank is a 1, fixed first.
+2. **Fix what boys already see.** Do these before any new lesson in these seats:
+   - **3L:** in `gr-unit.js`, make shuffled picks the maker's default, so the right pick is never in the same place. Then run `gr-check.js` on every grammar lesson: 0 lessons may fail the place check (MISTAKES 97).
+   - **1L (Level 2 spelling) and 1L0 (Word Study Level 1):** rotate who is right in "Who's right?" (MISTAKES 85).
+     - Keep each picture and every name in *why* and *pay* with its own person.
+     - `node docs/v2-all/program/whocheck.js` must show 0 windows and no NEVER RIGHT for your level.
+3. **Grammar Level 5: 3L3 and 3L4.** 3L4 first finishes Level 6 (5 left), then takes the second half of Level 5. Write the split in 3L's HANDOFF.
+   - **3L and 3L2:** finish Level 3 (17 left).
+   - Her Grades 3-4 order and her growing homophone review are in `canva.md` section 6.
+4. **Reading: RD and RD2 (new).**
+   - **RD** takes Levels 1-5:
+     - finish Levels 3 and 4;
+     - then Levels 1-2 from *Stories for You and Me* and her decodable readers (RULES 11: he reads only what he has been taught);
+     - then Level 5.
+   - **RD2** takes Levels 6-8 from *Expressions*.
+   - Both use the *Reaching Higher* unit shape:
+     - a story in short chunks;
+     - questions after each chunk that climb from recall to "why" to "what do you think, and why";
+     - one word-study strand per story;
+     - the message at the end.
+   - Questions are taps, not writing. Build with the lesson stage. RD's HANDOFF is `docs/v2-all/pieces/reading-HANDOFF.md`. RD2 starts its own HANDOFF beside it.
+5. **Math:**
+   - **2L:** finish Level 6 batch 3, then the 2 left in Level 5. Fix REV4's 3 notes on MATH-L5-A in the same pass.
+   - **2L2:** Level 7 (3 left), then Level 8 (12), from her whole Pre-Algebra book.
+   - **2L0:** the 1 skill each in Levels 1 and 2.
+   - All math is traditional (RULES 18): standard methods, facts memorized, no area model.
+6. **Games:** 2G Builders' Yard, 2G2 Sky Bridges, 3G Switch Yard, 3G2 Case Files, 1G Snowline, GAME5 Midbar Dash.
+   - Take every 3 to a 4, starting with the lowest ingredient on your own row of `GREAT-GAMES.md`. Use the shared kit in `v2/app/stage/` (GSHARED); never build your own copy.
+   - The Builders' Yard uses her 12 engineering stations. The Case Files uses her detective stories.
+   - Pictures follow RULES 17: our library, then Pixabay, then Canva for backgrounds and scenes, then an order for the cast.
    - Score yourself after each step, and never wait.
-6. **GDIR:** re-score in the order asked. A game is "done" at 4 on all 10.
-7. **2L2: math Level 7** (3 missing), then **Level 8** (12), from her whole Pre-Algebra book.
-8. **2L0: Levels K-1 math** from her new books and her Canva time and skip-count designs (`math-her-books.md`, `canva.md` section 8).
-9. **1L: spelling.** Her Rabbit Rule and syllables first (`canva.md` section 5). Then Level 3 spelling.
-10. **ART, 1L0, BLEND, FIX4:** go on from their HANDOFF.
+7. **GDIR:** re-score each game the day it asks. A game is "done" at 4 on all 10.
+8. **1L: spelling.** After step 2, do her Rabbit Rule and syllables (`canva.md` section 5), then fill Word Study Level 3.
+9. **ART, BLEND, FIX4, GSHARED:** go on from their HANDOFF.
+   - BLEND opens the game at the same skill after every newly passed lesson.
+   - ART puts in every picture the day it arrives (Art Inbox, issue #1489).
 
 ## 3. Start (once, 10 minutes)
 1. `git fetch origin claude/v2-all && git checkout -B v2-all origin/claude/v2-all`. All 2.0 work lives on `claude/v2-all`. Never merge it to main. Never merge main into it. Never open a pull request, never force-push, never post or ask for "APPROVED FOR 2.0".
