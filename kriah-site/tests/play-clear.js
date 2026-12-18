@@ -1,7 +1,7 @@
 // CLEAR-6, THE GUARD (HoS 2026-12-18: "choppy ... random icons ... I don't know what to do next"). A made-up boy plays his first
 // week (the gate, the courtyard, every card of lessons 1..LESSONS, the end, back to the courtyard), one lesson a day, at 1366x768
 // and 390x844, and on every screen the yardstick is counted (docs/world-home/ASSESSMENT-FEEL-2026-12-18.md section 3):
-//   gold  : gold things he can tap (by their colour on the screen; two that open the same place count once)   at most 1
+//   gold  : gold things he can tap (2000+ px of their own gold on the screen; two that open the same place count once) at most 1
 //   dead  : things that look tappable but do nothing when tapped (courtyard: each one is tapped for real)      0
 //   lock  : a locked sticker, or a shut door that is still a button (a shut door is part of the painting)      0
 //   off   : words, pictures or buttons cut off by the screen's edge                                             0
@@ -24,6 +24,7 @@ function measure(){
   let taps=[...document.querySelectorAll('body *')].filter(e=>tapLike(e)&&vis(e)&&!e.closest('.kkfx,.kkveil'));
   taps=taps.filter(e=>!taps.some(o=>o!==e&&o.contains(e)));   // the outermost tappable thing only
   const R=e=>{ const r=e.getBoundingClientRect(); return {x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height)}; };
+  const RU=e=>{ let a=e.getBoundingClientRect(), x0=a.left,y0=a.top,x1=a.right,y1=a.bottom; for(const c of e.querySelectorAll('*')){ if(!vis(c)) continue; const r=c.getBoundingClientRect(); x0=Math.min(x0,r.left); y0=Math.min(y0,r.top); x1=Math.max(x1,r.right); y1=Math.max(y1,r.bottom); } return {x:Math.round(x0),y:Math.round(y0),w:Math.round(x1-x0),h:Math.round(y1-y0)}; };   /* a sign that hangs below its door is part of it */
   // cut off by the screen's edge (a scroll list is allowed to run on)
   const scrolled=e=>{ for(let x=e.parentElement;x&&x!==document.body;x=x.parentElement){ const cs=getComputedStyle(x); if(/auto|scroll/.test(cs.overflowY+cs.overflowX)&&(x.scrollHeight>x.clientHeight+2||x.scrollWidth>x.clientWidth+2)) return true; } return false; };
   const shown=[...document.querySelectorAll('body *')].filter(e=>(taps.includes(e)||e.tagName==='IMG'&&e.getAttribute('alt')!==''&&!e.closest('.kkscene,.kkbg,.kkrp,.kkrl')||[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))&&vis(e)&&!e.closest('.kkfx,.kkveil'));
@@ -46,7 +47,7 @@ function measure(){
     for(const e of card.querySelectorAll('*')){ if(!vis(e)) continue; const own=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(''), fs=parseFloat(getComputedStyle(e).fontSize)*(e.getBoundingClientRect().height/(e.offsetHeight||1)||1);
       if(HEB.test(own)&&fs>h){h=fs;he=own.trim();} else if(LAT.test(own)&&fs>en){en=fs;ee=own.trim().slice(0,30);} }
     if(h&&en&&h<en) small.push(`Hebrew "${he}" ${Math.round(h)} px < English "${ee}" ${Math.round(en)} px`); }
-  return {taps:taps.map(e=>({n:name(e),r:R(e),key:e.dataset.door||e.dataset.go||e.dataset.kk||null})), off, cover, lock, small, card:card?card.className:''};
+  return {taps:taps.map(e=>({n:name(e),r:R(e),u:RU(e),key:e.dataset.door||e.dataset.go||e.dataset.kk||null})), off, cover, lock, small, card:card?card.className:''};
 }
 // pictures with no words (alt="") that run past the edge are the painted room itself, never counted as cut off
 // gold by colour: the share of gold pixels inside each tappable thing (painted plaques and gradients alike)
@@ -54,15 +55,19 @@ async function golds(p, taps){
   const png=(await p.screenshot()).toString('base64');
   const fr=await p.evaluate(async ({png,rs})=>{ const im=new Image(); im.src='data:image/png;base64,'+png; await im.decode(); const c=document.createElement('canvas'); c.width=im.width; c.height=im.height; const x=c.getContext('2d'); x.drawImage(im,0,0); const sc=im.width/innerWidth;
     return rs.map(r=>{ const X=Math.max(0,r.x),Y=Math.max(0,r.y),W=Math.min(innerWidth,r.x+r.w)-X,H=Math.min(innerHeight,r.y+r.h)-Y; if(W<4||H<4) return 0; const d=x.getImageData(X*sc,Y*sc,W*sc,H*sc).data; let g=0,n=0;
-      for(let i=0;i<d.length;i+=16){ const R=d[i]/255,G=d[i+1]/255,B=d[i+2]/255,mx=Math.max(R,G,B),mn=Math.min(R,G,B),s=mx?(mx-mn)/mx:0; let h=0; if(mx>mn){ h=mx===R?60*(((G-B)/(mx-mn))%6):mx===G?60*((B-R)/(mx-mn)+2):60*((R-G)/(mx-mn)+4); if(h<0)h+=360; } n++; if(h>=36&&h<=56&&s>0.5&&mx>0.55) g++; } return n?g/n:0; }); }, {png, rs:taps.map(t=>t.r)});
-  // a box that looks gold: measure only the pixels that are the thing itself (hide it, see which pixels change), never the floor behind an icon
-  for(let i=0;i<taps.length;i++){ if(fr[i]<0.4) continue; const r=taps[i].r, clip={x:Math.max(0,r.x),y:Math.max(0,r.y)}; clip.width=Math.min(p.viewportSize().width,r.x+r.w)-clip.x; clip.height=Math.min(p.viewportSize().height,r.y+r.h)-clip.y; if(clip.width<4||clip.height<4) continue;
-    const on=(await p.screenshot({clip})).toString('base64'); const hid=await p.evaluate(({x,y})=>{ const e=document.elementFromPoint(x,y); const t=e&&e.closest('button,a,[role=button],[data-door],[data-go],[data-kk]'); if(!t) return false; t.dataset.clearHid=t.style.visibility||'-'; t.style.visibility='hidden'; return true; }, {x:r.x+r.w/2,y:r.y+r.h/2});
+      for(let i=0;i<d.length;i+=16){ const R=d[i]/255,G=d[i+1]/255,B=d[i+2]/255,mx=Math.max(R,G,B),mn=Math.min(R,G,B),s=mx?(mx-mn)/mx:0; let h=0; if(mx>mn){ h=mx===R?60*(((G-B)/(mx-mn))%6):mx===G?60*((B-R)/(mx-mn)+2):60*((R-G)/(mx-mn)+4); if(h<0)h+=360; } n++; if(h>=36&&h<=56&&s>0.5&&mx>0.55) g++; } return n?g/n:0; }); }, {png, rs:taps.map(t=>t.u||t.r)});
+  // a box with enough gold in it: measure only the pixels that are the thing itself (hide it, see which pixels change; pixels that
+  // change by themselves, sparkles and water, are left out), never the floor behind an icon. Gold = at least 2000 px of its own gold.
+  const AREA=2000;
+  for(let i=0;i<taps.length;i++){ const r=taps[i].u||taps[i].r, rb=taps[i].r; fr[i]=fr[i]*r.w*r.h; if(fr[i]<AREA) { fr[i]=0; continue; } const clip={x:Math.max(0,r.x),y:Math.max(0,r.y)}; clip.width=Math.min(p.viewportSize().width,r.x+r.w)-clip.x; clip.height=Math.min(p.viewportSize().height,r.y+r.h)-clip.y; if(clip.width<4||clip.height<4) continue;
+    const on=(await p.screenshot({clip})).toString('base64'); const hid=await p.evaluate(({x,y})=>{ const e=document.elementFromPoint(x,y); const t=e&&e.closest('button,a,[role=button],[data-door],[data-go],[data-kk]'); if(!t) return false; t.dataset.clearHid=t.style.visibility||'-'; t.style.visibility='hidden'; return true; }, {x:rb.x+rb.w/2,y:rb.y+rb.h/2});
     if(!hid) continue; const offp=(await p.screenshot({clip})).toString('base64'); await p.evaluate(()=>{ const t=document.querySelector('[data-clear-hid]'); if(t){ t.style.visibility=t.dataset.clearHid==='-'?'':t.dataset.clearHid; delete t.dataset.clearHid; } });
-    fr[i]=await p.evaluate(async ({on,offp})=>{ const ld=async s=>{ const im=new Image(); im.src='data:image/png;base64,'+s; await im.decode(); const c=document.createElement('canvas'); c.width=im.width; c.height=im.height; const x=c.getContext('2d'); x.drawImage(im,0,0); return x.getImageData(0,0,im.width,im.height).data; };
-      const A=await ld(on), B=await ld(offp); let mine=0,g=0,n=0; for(let i=0;i<A.length;i+=16){ n++; if(Math.abs(A[i]-B[i])+Math.abs(A[i+1]-B[i+1])+Math.abs(A[i+2]-B[i+2])<60) continue; mine++; const R=A[i]/255,G=A[i+1]/255,Bl=A[i+2]/255,mx=Math.max(R,G,Bl),mn=Math.min(R,G,Bl),s=mx?(mx-mn)/mx:0; let h=0; if(mx>mn){ h=mx===R?60*(((G-Bl)/(mx-mn))%6):mx===G?60*((Bl-R)/(mx-mn)+2):60*((R-G)/(mx-mn)+4); if(h<0)h+=360; } if(h>=36&&h<=56&&s>0.5&&mx>0.55) g++; }
-      return mine>n*0.05 ? g/mine : 0; }, {on,offp}); }
-  const seen=new Set(), list=[]; taps.forEach((t,i)=>{ if(fr[i]<0.4) return;   /* a call to tap painted gold (a little gold trim on an icon is not one) */ const k=t.key||t.n; if(seen.has(k)) return; seen.add(k); list.push(t.n+' '+Math.round(fr[i]*100)+'% gold'); }); return list;
+    const on2=(await p.screenshot({clip})).toString('base64');
+    fr[i]=await p.evaluate(async ({on,offp,on2})=>{ const ld=async s=>{ const im=new Image(); im.src='data:image/png;base64,'+s; await im.decode(); const c=document.createElement('canvas'); c.width=im.width; c.height=im.height; const x=c.getContext('2d'); x.drawImage(im,0,0); return x.getImageData(0,0,im.width,im.height).data; };
+      const A=await ld(on), B=await ld(offp), C=await ld(on2), d=(P,Q,i)=>Math.abs(P[i]-Q[i])+Math.abs(P[i+1]-Q[i+1])+Math.abs(P[i+2]-Q[i+2]); let g=0;
+      for(let i=0;i<A.length;i+=4){ if(d(A,B,i)<60||d(C,B,i)<60||d(A,C,i)>=40) continue; const R=A[i]/255,G=A[i+1]/255,Bl=A[i+2]/255,mx=Math.max(R,G,Bl),mn=Math.min(R,G,Bl),s=mx?(mx-mn)/mx:0; let h=0; if(mx>mn){ h=mx===R?60*(((G-Bl)/(mx-mn))%6):mx===G?60*((Bl-R)/(mx-mn)+2):60*((R-G)/(mx-mn)+4); if(h<0)h+=360; } if(h>=36&&h<=56&&s>0.5&&mx>0.55) g++; }
+      return g; }, {on,offp,on2}); }
+  const seen=new Set(), list=[]; taps.forEach((t,i)=>{ if(fr[i]<AREA) return;   /* a call to tap painted gold (a little gold trim on an icon is not one) */ const k=t.key||t.n; if(seen.has(k)) return; seen.add(k); list.push(t.n+' '+Math.round(fr[i])+' px gold'); }); return list;
 }
 // tap each thing in the courtyard for real: did anything happen (the page changed, a sound, a voice)?
 async function deadTaps(p, reopen){
