@@ -172,7 +172,22 @@ You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS)
   - Save credits: read only the lines you need, use small pictures for your own look.
 
 ## HANDOFF (one block per lane; write your branch, what is done, the exact next step)
-- Lane 1:
+**SPLIT DONE (2026-12-18, Lane 1): the code is split and on `claude/royal-road`. Every lane can build now.**
+- Lane 1 (branch `claude/royal-road`, claim `claude/royal-claim-lane1`):
+  - **Done, the split** (nothing a boy sees changed):
+    - `royal/road.js` keeps the camera, the moments (arrive, walk, run, wings) and the frame; it builds the parts in the old order.
+    - The parts: `core.js` (renderer, picture loading, materials), `garden.js` (sky, lawns, avenue, props, lamps; `gardenLight` = sparkles and sun), `gate.js` (palace front, doors, names), `signin.js` (the sign-in picture, its door and the gold coins), `wings.js` (Headquarters and the Parent Clubhouse), `walkers.js` (Ari, grown-ups, the parents).
+    - How the parts talk: each part is `export function name($r)`. It reads what earlier parts made from `$r` (one line at its top) and puts what later parts need on `$r` (`$r.name=name;`). The 15 values that several parts change (`codeDone`, `lit`, `zoomK`, `dirtyN`, ...) live on `$r.s` (written `$s.codeDone`). A new value a part shares: put it on `$r`; a shared value it changes: on `$s`.
+    - `royal/gate.json`: the hand measurements (doors, name bands, the school's name band, the 48 sparkle points), in px of the 4096 gate picture, with the picture they were measured on. `gate.js` reads it.
+    - `demo.js`: the made-up preview school, out of `index.html`; loaded only with `?demo=1`, so a real boy never downloads it.
+    - How it was checked: the parts put back into one file match the old `road.js` token for token, except the 15 shared values (only their declarations changed). The `gate.json` numbers equal the old ones. Filming old against new is not exact in this test browser (software drawing, picture timing), and the pictures matched within that noise.
+  - **Done, phone arrows:** they show only while he stands at the doors (`road` tells the page its mode; body class `atdoors`). Checked: none on the coins, the walk or inside a hall; there at the doors.
+  - **Done, staff get in fast:** a staff code opens Headquarters with one short fade (0.8–1.0 s here); behind it the road jumps to their door, so back Home they stand at Headquarters' ENTER door. Parents keep their walk; boys keep the full walk.
+  - **Done, speed meter:** add `&fps=1` to the address (`/?demo=1&fps=1`, or on the real site `/?fps=1`). A small meter in the top-left corner shows frames a second, the time to draw one frame and the slowest frame in the last second. On a school Chromebook: sign in, stand at the doors 10 seconds, read the numbers; 50+ fps and a slowest frame under 40 ms is smooth.
+  - **Safety facts (no change, HoS 2026-12-18: no lockout for now):** the 1.0 server (`src/Kiosk.js` `msSignInCode`) takes a 4–8 digit code with no name, has no limit on wrong tries ("no lockout", HoS 2026-11-08) and no rate limit in `functions/index.js` (up to 50 server copies). Boys' codes are stored salted and hashed; a sign-in gives a token that lasts 6 hours. A 4-digit code is one of 10,000.
+  - **Done, back from a hall (look log B6):** Home puts him at the doors again, in front of the door he came out of, and it swings shut; no walk again (`road.back()`). Grown-ups still get their short walk.
+  - **Look log B4 (phone: the greeting over the TASHBAR band): left as it is for now.** Showing the band below the greeting would pull the camera back and shrink the door names, which matter more (Lane 2's 18 px rule). Lane 2 may move the band in `gate.js` if it wants it seen.
+  - **Next:** measure the first screen again after the split (Lane 6's `tools/royal-look.js`; it was 1.76 MB before; the split adds about 5 KB and the preview school no longer loads for a real boy). Then, when the other lanes have merged, the combined look page (a boy, a K boy, staff, a parent) with every HOS QUESTION.
 - Lane 2: claimed 2026-12-18 (claim branch `claude/royal-claim-lane2`). Working branch: `claude/kind-mayer-bvpuva`, made from `claude/royal-road`. Waiting on Lane 1's split for code; doing art, the garden plan and the name measurement first. Done: names measured (8 px now, 18 px goal), `royal/life.js` (banners, doves, fountains, cloud shadows; not hooked in yet), picture order 13 written. Next step and details: `docs/world-home/LANE2-HANDOFF.md`.
 - Lane 3:
 - Lane 4:
