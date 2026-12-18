@@ -408,6 +408,19 @@ var GC_GAMES = {};
   Y.show = function (lv, d) { if (/^V[123]$/.test(lv)) return d[0] + ' ÷ ' + d[1]; return shw(lv, d); };
   Y.masters[REM] = ['V1']; Y.masters[DVA] = ['V2']; Y.masters[DVB] = ['V3'];
 })(GC_GAMES.yard);
+/* 2.0 (2026-12-18, seat 2G): V4 What the left over means (g4-math/word5, MATH.OPS.L05.05): word5's three meanings in the yard, one number
+   answers each: 0-1 one more is needed (wagons, round up: q + 1), 2-3 only full ones count (full boxes, hammers: q), 4-5 the left over is the
+   answer (not in a stack, the short row: r). d = [kind, a, b, who]; b 4-9, q 3-9, r 1 to b-1 (word5's draw). He builds the answer ('sum'). */
+(function (Y) {
+  function range(a, b, st) { var o = []; for (var i = a; i <= b; i += (st || 1)) o.push(i); return o; }
+  var WR = 'MATH.OPS.L05.05', n = 0;
+  Y.levels.push({ id: 'V4', ch: 'c2', op: 'sum', skill: WR, name: 'What the left over means', items: function () {
+    var o = []; range(4, 9).forEach(function (b) { range(3, 9).forEach(function (q) { range(1, b - 1, 2).forEach(function (r) { n++; o.push([n % 6, q * b + r, b, n % 5]); }); }); }); return o; } });
+  var ans = Y.answer, shw = Y.show;
+  Y.answer = function (lv, d) { if (lv === 'V4') { var a = Number(d[1]), b = Number(d[2]), q = Math.floor(a / b), r = a % b, k = Math.floor(d[0] / 2); if (!r) return null; return String(k === 0 ? q + 1 : k === 1 ? q : r); } return ans(lv, d); };
+  Y.show = function (lv, d) { if (lv === 'V4') return 'Left over story ' + d.join(','); return shw(lv, d); };
+  Y.masters[WR] = ['V4'];
+})(GC_GAMES.yard);
 var Y = GC_GAMES.yard, BY = {}, ITEMS = {};
 Y.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
 function items(id) { return ITEMS[id] || (ITEMS[id] = BY[id].items()); }
