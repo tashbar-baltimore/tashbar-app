@@ -56,6 +56,7 @@ module.exports = async function (browser) {
         await pg.evaluate(v => window.__yard.send(v), v);
         if (m) { await pg.waitForSelector('#gotit', { timeout: 30000 });
           const load = /build|est|near|sum|place|join|jump|part|hop/.test(s.cur.op), txt = (await pg.textContent('#why')).replace('Got it', '').trim();
+          if (s.cur.op === 'big') { await pg.waitForTimeout(800); const fx = await pg.evaluate(() => window.__yard.W.missFx()); if (!(fx.ghosts + fx.extras + fx.signs)) out.fails.push('Yard ' + tag + ': a wrong answer (' + s.cur.lv + ') shows nothing in the world (RULES 15, YARD-CS3-FIX2)'); }
           if (load) { await pg.waitForTimeout(3500); const fx = await pg.evaluate(() => window.__yard.W.missFx());
             if (fx.ghosts && !fx.marks) out.fails.push('Yard ' + tag + ': missing pieces (' + s.cur.lv + ') have no bright +n marker over them (YARD-R15)');
             if (!(fx.ghosts + fx.extras)) out.fails.push('Yard ' + tag + ': a wrong load (' + s.cur.lv + ') shows no ghost and no extra piece');

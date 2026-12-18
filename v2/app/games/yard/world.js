@@ -271,8 +271,9 @@ export async function createYard(canvas) {
   }
   /* number boards over wagons (for comparing and lining up) */
   function board(text, hot) { const c = document.createElement('canvas'); c.width = 320; c.height = 140; const x = c.getContext('2d');
-    x.fillStyle = hot ? '#ffe07a' : '#fff3d8'; x.strokeStyle = '#6b4320'; x.lineWidth = 12; x.beginPath(); x.roundRect(8, 8, 304, 124, 26); x.fill(); x.stroke();
-    x.fillStyle = '#2b1d10'; x.font = '900 ' + (String(text).length > 6 ? 70 : 92) + 'px Andika, "Trebuchet MS", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 160, 76, 284);   /* big loads (754,320; '1: 754,320') fit the board */
+    x.fillStyle = hot === 'wrong' ? '#ffd9cf' : hot ? '#ffe07a' : '#fff3d8'; x.strokeStyle = '#6b4320'; x.lineWidth = 12; x.beginPath(); x.roundRect(8, 8, 304, 124, 26); x.fill(); x.stroke();
+    x.fillStyle = '#2b1d10'; x.font = '900 ' + (String(text).length > 6 ? 70 : 92) + 'px Andika, "Trebuchet MS", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 160, 76, 284);
+    if (hot === 'wrong') { const tw = Math.min(284, x.measureText(text).width); x.strokeStyle = '#c0392b'; x.lineWidth = 10; x.lineCap = 'round'; x.beginPath(); x.moveTo(160 - tw / 2 - 6, 80); x.lineTo(160 + tw / 2 + 6, 72); x.stroke(); }   /* YARD-CS3-FIX2: his wrong number, crossed out on the wagon's own sign (RULES 15) */   /* big loads (754,320; '1: 754,320') fit the board */
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false })); s.scale.set(1.5, 0.66, 1); s.renderOrder = 9; return s; }
 
   let wagons = [];   /* { g, n, load, x, tx, board } */
@@ -296,7 +297,7 @@ export async function createYard(canvas) {
     else if (L.userData.w * s > room) L.scale.x = room / L.userData.w;   /* The Quarry: smaller all over, never squeezed (a cube stays a cube) */ cg.add(L); w.load = L;
     L.userData.tags.forEach(t => t.scale.set(t.userData.base[0] / L.scale.x, t.userData.base[1] / L.scale.y, 1));
   }
-  function relabel(i, text, hot) { const w = wagons[i]; if (!w || !w.board) return; const sc = w.board.scale.clone(), at = w.board.position.clone(); w.g.remove(w.board); w.board = board(text, hot); w.board.scale.copy(sc); w.board.position.copy(at);   /* YARD-K review: keep the sign where it hung (it was moved onto the load) */ w.g.add(w.board); }
+  function relabel(i, text, hot) { const w = wagons[i]; if (!w || !w.board) return; const sc = w.board.scale.clone(), at = w.board.position.clone(); w.g.remove(w.board); w.board = board(text, hot); if (hot === 'wrong') w.wrongSeen = true; w.board.scale.copy(sc); w.board.position.copy(at);   /* YARD-K review: keep the sign where it hung (it was moved onto the load) */ w.g.add(w.board); }
 
   /* ---------- particles: dust and gold sparkle ---------- */
   function dotTex(rgb) { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); const g = x.createRadialGradient(16, 16, 0, 16, 16, 15); g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); }
@@ -332,6 +333,15 @@ export async function createYard(canvas) {
 
   /* ---------- the lift: hook down to a wagon, up, slew to the gate, the stone set ---------- */
   let lift = null, t = 0, last = performance.now(), slowT = 0, hoistSpeed = 1;
+  /* ZOOM AND TRICKS (HoS 2026-12-18: "if you know the answer, you can zoom through ... do flips and tricks ... so the repetition isn't so great"):
+     a quick first-try right answer makes the crane fly (zoomK) and its load does a trick on the way to the gate; never the same twice in a row,
+     a bigger one every 4th in a row. Only real pieces move (RULES 17). Model: Snowline world.js. */
+  let zoomK = 1, combo = 0, lastTrick = -1, nextBounce = 0, onTrick = () => {};
+  const TRICKS = [{ n: 'Spin!', spin: 1 }, { n: 'Flip!', flip: 1 }, { n: 'Crane swing!', swing: 1 }, { n: 'Bounce!', bounce: 1 }, { n: 'Twirl!', spin: -1, flip: 1 }];
+  function startTrick() { combo++; let tr;
+    if (combo % 4 === 0) tr = { n: 'Big lift!', spin: 2, swing: 1, bounce: 1 };
+    else { let k; do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k; tr = TRICKS[k]; }
+    if (lift) lift.trick = tr; nextBounce = tr.bounce ? 1 : 0; onTrick(tr.n, combo % 4 === 0); }
   function liftTo(wi, onDone, onLifted) {   /* onLifted: the load is off the wagon (the next order may roll in while the crane swings) */
     if (lift) { const p = lift; lift = null; if (p.ld) sling.remove(p.ld); if (p.onLifted) p.onLifted(); if (p.onDone) p.onDone(); }   /* a quick boy: the last stone is laid at once */
     const w = wagons[wi]; if (!w || !w.load) { if (onLifted) onLifted(); if (onDone) onDone(); return; }
@@ -368,20 +378,23 @@ export async function createYard(canvas) {
     /* the crane */
     if (lift) {
       const L = lift, w = L.w, wp = new THREE.Vector3(); w.g.getWorldPosition(wp);
-      const sp = hoistSpeed;
+      const sp = hoistSpeed * zoomK, TR = L.trick;
       const to = { a: Math.atan2(-(wp.z - crane.position.z), wp.x - crane.position.x), arm: Math.hypot(wp.x - crane.position.x, wp.z - crane.position.z) };
       const gate = { a: Math.atan2(-(gateG.position.z - crane.position.z), gateG.position.x - crane.position.x), arm: Math.hypot(gateG.position.x - crane.position.x, gateG.position.z - crane.position.z) };
       L.k += raw * sp;   /* real time: the next order never waits on a slow machine (MISTAKES 29) */
       const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
       if (L.stage === 0) { const e = ease(L.k / 0.8); crn.slewA += (to.a - crn.slewA) * e; crn.arm += (to.arm - crn.arm) * e; crn.drop = 3 + e * 4.6; if (L.k > 0.9) { L.stage = 1; L.k = 0; const ld = w.load; w.g.userData.cargo.remove(ld); w.load = null; ld.position.set(-0.6 * ld.scale.x * (ld.userData.w || 1) / 1.2, -1.15, 0); sling.add(ld); L.ld = ld; dust(wp.x, 0.9, wp.z, 10); } }
       else if (L.stage === 1) { const e = ease(L.k / 0.7); crn.drop = 7.6 - e * 5.4; if (L.k > 0.75) { L.stage = 2; L.k = 0; L.a0 = crn.slewA; L.r0 = crn.arm; if (L.onLifted) { const f = L.onLifted; L.onLifted = null; f(); } } }
-      else if (L.stage === 2) { const e = ease(L.k / 0.9); crn.slewA = L.a0 + (gate.a - L.a0) * e; crn.arm = L.r0 + (gate.arm - L.r0) * e; if (L.k > 0.95) { L.stage = 3; L.k = 0; } }
+      else if (L.stage === 2) { const e = ease(L.k / 0.9); crn.slewA = L.a0 + (gate.a - L.a0) * e + (TR && TR.swing ? Math.PI * 2 * e : 0); crn.arm = L.r0 + (gate.arm - L.r0) * e;
+        if (TR && L.ld) { if (TR.spin) L.ld.rotation.y = TR.spin * Math.PI * 2 * e; if (TR.flip) L.ld.rotation.x = Math.PI * 2 * e; }   /* the trick, on the way to the gate */
+        if (L.k > 0.95) { L.stage = 3; L.k = 0; if (L.ld) L.ld.rotation.set(0, 0, 0); } }
       else if (L.stage === 3) { const e = ease(L.k / 0.5); crn.drop = 2.2 + e * 1.2; if (L.k > 0.55) { sling.remove(L.ld); const done = L.onDone; lift = null; if (done) done(); } }
       wheel.rotation.z += dt * 3 * sp;
       poseCrane();
     } else { crn.drop += (3 - crn.drop) * Math.min(1, dt * 1.5); poseCrane(); }
     /* stones settle into place */
-    laid.forEach(l => { if (l.k < 1) { l.k = Math.min(1, l.k + dt * 2.2); l.m.position.y = l.y + (1 - l.k) * (1 - l.k) * 1.2; } });
+    laid.forEach(l => { if (l.k < 1) { l.k = Math.min(1, l.k + dt * 2.2); l.m.position.y = l.y + (1 - l.k) * (1 - l.k) * 1.2; }
+      else if (l.b > 0) { l.b = Math.max(0, l.b - dt * 1.6); l.m.position.y = l.y + Math.abs(Math.sin(l.b * Math.PI * 2)) * 0.5 * l.b; } });   /* Bounce! the new stone hops twice and settles */
     /* the boy and the foreman breathe; a cheer lifts the boy's arms */
     if (boyP.armL && boyP.armR) { const c = cheer > 0 ? 1 : 0; boyP.armL.rotation.z = c ? 2.6 : 0.05 + Math.sin(t * 1.6) * 0.03; boyP.armR.rotation.z = c ? -2.6 : -0.05 - Math.sin(t * 1.6) * 0.03; }
     pose(oops > 0 ? 'oops' : cheer > 0 ? (cheerK % 2 ? 'jump' : 'cheer') : walk ? 'wave' : 'idle');
@@ -439,7 +452,8 @@ export async function createYard(canvas) {
     archMode(on) { gateTo(0); ARCHON = !!on; slots = on ? PIER.concat(ARCH) : LINTEL; if (!on) { walk = null; family.position.set(2.6, 0, -11.4); } },
     keyIn() { return slots === LINTEL ? false : laid.length >= slots.length; },
     walkIn() { family.position.set(1.2, 0, -12.6); walk = { t: 0, leg: 1.5, path: [[1.2, -12.6], [0, -10.6], [0, -7.4], [0.9, -5.6]] }; },
-    lay(gold, key) { const i = laid.length; if (i >= slots.length) return; if (slots !== LINTEL && i === slots.length - 1) { if (!key) return; gold = true; }   /* the keystone only on the winning load, always gold */ const m = setStone(i, gold); const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
+    zoom(on) { zoomK = on ? 1.9 : 1; if (!on) combo = 0; }, trick() { startTrick(); }, onTrick(f) { onTrick = f; }, zooming() { return zoomK > 1; },
+    lay(gold, key) { const i = laid.length; if (i >= slots.length) return; if (slots !== LINTEL && i === slots.length - 1) { if (!key) return; gold = true; }   /* the keystone only on the winning load, always gold */ const m = setStone(i, gold); if (nextBounce && laid.length) { laid[laid.length - 1].b = 1; nextBounce = 0; } const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
     unlay() { const l = laid.pop(); if (!l) return; const m = l.m, y0 = m.position.y, r0 = m.rotation.z, t0 = performance.now();   /* RULES 20: a miss takes his last stone away: it slips off and drops, about half a second, no bounce */
       (function f(t) { const k = Math.min(1, (t - t0) / 450); m.position.y = y0 - 1.6 * k * k; m.rotation.z = r0 + 0.35 * k; if (k < 1) requestAnimationFrame(f); else gateG.remove(m); })(t0); },
     cheer() { cheer = 1.4; cheerK++; }, oops() { oops = 1.6; }, talk() { talk = 2.2; }, kick(k) { kick = k || 0.35; },   /* a small camera kick when a stone lands (GREAT-GAMES 5) */
@@ -451,7 +465,7 @@ export async function createYard(canvas) {
     busy() { return !!lift; },
     stats() { return { pr, stones: laid.length, wagons: wagons.map(w => w.n) }; },
     /* RULES 15: what his miss shows (the test reads it): ghosts where pieces are missing, extras that fell off */
-    missFx() { const o = { ghosts: 0, extras: 0, fallen: 0, marks: 0 }; wagons.forEach(w => ((w.load && w.load.userData.fx) || []).forEach(f => { if (f.k === 'mark') { o.marks++; return; } if (f.k === 'ghost') o.ghosts++; else { o.extras++; if (f.done) o.fallen++; } })); return o; },
+    missFx() { const o = { ghosts: 0, extras: 0, fallen: 0, marks: 0, signs: wagons.filter(w => w.wrongSeen).length }; wagons.forEach(w => ((w.load && w.load.userData.fx) || []).forEach(f => { if (f.k === 'mark') { o.marks++; return; } if (f.k === 'ghost') o.ghosts++; else { o.extras++; if (f.done) o.fallen++; } })); return o; },
     onFall(f) { SFX_FALL = f || (() => {}); },
     /* RULES 15 for the wagon taps: the wagon he picked rocks; the deciding place glows on each load; lined-up wagons roll into the right order */
     rock(i) { const w = wagons[i]; if (w) { w.tip = 1.4; SFX_FALL(); } },

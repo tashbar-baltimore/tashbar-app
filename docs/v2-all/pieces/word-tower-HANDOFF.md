@@ -49,4 +49,5 @@ GAME6-1 is asked (GDIR score and review). While it waits: change 3 (progress: ea
 - Two-right notes: 'table' and 'color' accepted; R6-4 asks 'Tap what his body did.'; R3-1 why says winter tells the time of year.
 - Bug found and fixed: a miss scrolled the whole scene away (overflow:clip on the play screen; the test now checks it).
 - Still waits: GAME6-1 cut-outs (order written, not sent: needs the image-account address), which would replace the spyglass crop with a real workboat on the sea.
-- Next: GDIR re-score (row GAME6-1-FIX); then floors for r6-6..r6-10 as they are built.
+- REV4 re-score (05:48): 3 3 3 3 4 4 3 3 3 3, next 3 done at 13:28 UTC: sharp painting at 390; the 3 choices as lanterns on the gallery (beam lands on the lit one); the boat's call sign and a sea chart (rocks to dock). Floors added for r4-2..r4-8 (18 in all).
+- Next: GDIR/REV4 re-score (row GAME6-1-FIX2); then floors for r6-6..r6-10 as they are built (word-tower.js fails when a built lesson with game word-tower has no floor).
