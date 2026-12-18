@@ -4,7 +4,7 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 7 step (RI.7.9). He compares two authors who write about the same topic, the blue crab of the Chesapeake Bay: the article 'The Blue Crab' (C68.BAY.02) and 'A Waterman's Year' (C68.BAY.04). He finds what they share, what each puts in front, what each one's strong words show, how each shapes the same fact (limits on the catch), and what each leaves you with at the end. Then oysters with help, and a lighthouse alone.",
  "meta": {
   "jobId": "T-0042",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
@@ -223,11 +223,11 @@
    "ask": {
     "q": "What does this author follow?",
     "choices": [
-     "The man doing the job, from before dawn",
+     "The man himself and his hard job",
      "How a crab finds its food in the bay",
      "The rules on how much he may catch"
     ],
-    "answer": "The man doing the job, from before dawn",
+    "answer": "The man himself and his hard job",
     "proof": [
      "It is hot, wet, heavy work, done over and over until the boat is full or the day's limit is reached.",
      "He hauls them up one by one, empties them, rebaits them and drops them back.",
@@ -269,11 +269,11 @@
    "ask": {
     "q": "What do the strong words show about each author?",
     "choices": [
-     "One writes with wonder; one shows how hard the job is.",
+     "Wonder in one; a hard job in the other.",
      "Both warn that the bay can be dangerous.",
      "One loves crabs; the other dislikes the bay."
     ],
-    "answer": "One writes with wonder; one shows how hard the job is.",
+    "answer": "Wonder in one; a hard job in the other.",
     "proof": [
      [
       "Yet many people who see its picture every day know very little about the real animal and its remarkable life.",
@@ -323,11 +323,11 @@
    "ask": {
     "q": "Both tell about limits on the catch. How does each author shape that fact?",
     "choices": [
-     "One gives the reason for them; one lists them as one more change, with no reason.",
+     "One explains why they exist; one just lists them.",
      "Both explain that limits keep enough females to lay eggs.",
      "One tells how crabs are counted; one tells how licenses work."
     ],
-    "answer": "One gives the reason for them; one lists them as one more change, with no reason.",
+    "answer": "One explains why they exist; one just lists them.",
     "proof": [
      [
       "The count helps Maryland and Virginia decide how many crabs watermen may take, especially how many females, so enough remain to lay eggs."
@@ -379,11 +379,11 @@
    "ask": {
     "q": "What does each author leave you with at the end?",
     "choices": [
-     "A lesson from the crab; a man's love for his work",
+     "What the crab teaches; a man's love for his work",
      "A warning about crabs; a waterman's wish to quit",
      "More facts on molting; more facts on boats"
     ],
-    "answer": "A lesson from the crab; a man's love for his work",
+    "answer": "What the crab teaches; a man's love for his work",
     "proof": [
      [
       "In its own quiet way, the blue crab is a reminder that every creature in the bay has its place and its purpose.",
@@ -483,11 +483,11 @@
     {
      "q": "What does each author put in front?",
      "choices": [
-      "What the oyster does; what the man does with it",
+      "What the oyster does; the man's work",
       "How oysters eat; how oysters grow",
       "The bay's dirty water; the bay's storms"
      ],
-     "answer": "What the oyster does; what the man does with it",
+     "answer": "What the oyster does; the man's work",
      "proof": [
       [
        "It cleans the water.",
@@ -507,16 +507,41 @@
      "slot": "focus",
      "label": "Focus:",
      "icon": "what",
-     "kind": "focus of each author (proofAll)"
+     "kind": "focus of each author (proofAll)",
+     "twin": {
+      "text": "Text A, from a science page: A honeybee visits up to 100 flowers on one trip. It carries nectar home in a special stomach. Back in the hive, other bees fan the nectar with their wings until it turns into honey.\n\nText B, from a farmer's diary: Before sunrise I pull on my veil and gloves. I lift each frame from the hive slowly, so the bees stay calm. By noon my arms ache, but the jars on my shelf are full.",
+      "q": "What does each author put in front?",
+      "choices": [
+       "The farmer's hard day; how bees make honey",
+       "The bees' wings; the farmer's full jars",
+       "What bees do; the farmer's work with them"
+      ],
+      "answer": "What bees do; the farmer's work with them",
+      "proof": [
+       [
+        "Back in the hive, other bees fan the nectar with their wings until it turns into honey.",
+        "A honeybee visits up to 100 flowers on one trip.",
+        "It carries nectar home in a special stomach."
+       ],
+       [
+        "I lift each frame from the hive slowly, so the bees stay calm.",
+        "Before sunrise I pull on my veil and gloves.",
+        "By noon my arms ache, but the jars on my shelf are full."
+       ]
+      ],
+      "proofAll": true,
+      "partNote": "Yes, that is one text. Now find the other one's focus.",
+      "hint": "Text A comes first. Who is doing things in Text A, and who in Text B?"
+     }
     },
     {
      "q": "How does Text A's author make a plain shell seem important?",
      "choices": [
-      "He starts with how dull it looks, then turns to its big job.",
+      "He makes it sound dull, then shows its big job.",
       "He compares it to a crab to show its speed.",
-      "He shows how hard it is for a waterman to catch."
+      "He shows how hard it is for a waterman to catch one."
      ],
-     "answer": "He starts with how dull it looks, then turns to its big job.",
+     "answer": "He makes it sound dull, then shows its big job.",
      "proof": [
       "Yet this quiet creature does one of the most important jobs in the Chesapeake.",
       "An oyster does not look like much.",
@@ -529,13 +554,29 @@
      "slot": "shape",
      "label": "Shaped by:",
      "icon": "glass",
-     "kind": "how the author shapes the topic (structure)"
+     "kind": "how the author shapes the topic (structure)",
+     "twin": {
+      "text": "Text A, from “The Mighty Earthworm”: An earthworm is not much to look at. It is a thin, pink tube with no eyes and no legs. Yet this small creature keeps whole farms alive. As it tunnels, it lets air and water into the soil. Its droppings feed the plants.\n\nText B, from a gardener's notes: After a rain, I find worms on the path. I carry them back to the beds.",
+      "q": "How does Text A's author make a plain worm seem important?",
+      "choices": [
+       "He tells how a gardener carries worms to safety.",
+       "First it seems dull; then he shows its big job.",
+       "He says it has no eyes, so it must be weak."
+      ],
+      "answer": "First it seems dull; then he shows its big job.",
+      "proof": [
+       "Yet this small creature keeps whole farms alive.",
+       "An earthworm is not much to look at.",
+       "It is a thin, pink tube with no eyes and no legs."
+      ],
+      "hint": "The gardener is Text B. In Text A, look for the word where the picture flips."
+     }
     },
     {
      "q": "Which detail did Text A's author choose to amaze you?",
      "choices": [
       "A single shell can clean a tub's worth each day.",
-      "Small oysters get thrown back into the water.",
+      "Small oysters get thrown back into the water by hand.",
       "The man works standing on a rocking boat."
      ],
      "answer": "A single shell can clean a tub's worth each day.",
@@ -549,7 +590,22 @@
      "slot": "words",
      "label": "Chosen detail:",
      "icon": "who",
-     "kind": "a detail chosen for effect"
+     "kind": "a detail chosen for effect",
+     "twin": {
+      "text": "Text A, from a science page: The ruby-throated hummingbird visits Maryland each summer. It drinks nectar from flowers. Its heart can beat more than 1,000 times a minute. That is about fifteen times faster than yours.\n\nText B, from a boy's notebook: I hung a feeder by the kitchen window. Each morning I fill it with sugar water and wait.",
+      "q": "Which detail did Text A's author choose to amaze you?",
+      "choices": [
+       "It visits Maryland each summer to drink nectar.",
+       "A speed you can compare to your own pulse",
+       "A boy fills a feeder with sugar water."
+      ],
+      "answer": "A speed you can compare to your own pulse",
+      "proof": [
+       "That is about fifteen times faster than yours.",
+       "Its heart can beat more than 1,000 times a minute."
+      ],
+      "hint": "The feeder is Text B. Look for a big number in Text A, and what it is set beside."
+     }
     }
    ]
   },
@@ -595,7 +651,7 @@
      "choices": [
       "He kept turning back to see it as he left.",
       "The cottage shook in storms.",
-      "He stayed three weeks at a time."
+      "He stayed three weeks at a time out on the water."
      ],
      "answer": "He kept turning back to see it as he left.",
      "proof": [
@@ -610,7 +666,7 @@
      "choices": [
       "It was a small home on legs in the bay.",
       "It was built in 1875.",
-      "Ice piled against it in winter."
+      "Ice piled up against its legs in a storm."
      ],
      "answer": "It was a small home on legs in the bay.",
      "proof": [

@@ -133,13 +133,19 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:120px;border:1px soli
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .kq .qq{font-size:28px;font-weight:700;margin:0;line-height:1.2}
 .qh{margin:6px 0 0;color:#5a6478;font-size:17px}
-.kq{background:#fff;border:2px solid #e8dcc0;border-radius:18px;padding:16px 18px;box-shadow:0 2px 0 #e8dcc0}
+.kq{position:relative;background:#fff;border:2px solid #e8dcc0;border-radius:18px;padding:16px 18px;box-shadow:0 2px 0 #e8dcc0}
 .qbub{position:relative;display:flex;gap:10px;align-items:center;margin:14px 0 4px;background:#13294b;color:#fff;border-radius:18px;padding:12px 18px;font-size:22px;font-weight:700;line-height:1.25}
 .qbub:after{content:"";position:absolute;left:34px;bottom:-12px;border:12px solid transparent;border-bottom:0;border-top-color:#13294b}
 .qbub.up:after{bottom:auto;top:-12px;border-top:0;border-bottom:12px solid #13294b}
 .qbub .ic{width:28px;height:28px;flex:none;color:#f5b700}
 .guide{display:flex;gap:10px;align-items:flex-start;background:#fff7d6;border-radius:16px;padding:10px 14px;font-size:20px;color:#13294b;margin:0 0 10px}
 .guide b{color:#127a6e}
+.guide .gface{width:34px;height:34px;flex:none;border-radius:50%;background:#f5b700;color:#13294b;display:grid;place-items:center;font-weight:800;font-size:18px}
+.khelp{position:absolute;right:14px;top:4px;width:40px;height:40px;border-radius:50%;border:2px solid #13294b;background:#fff;color:#13294b;font-size:22px;font-weight:800;cursor:pointer}
+.kq .khelp+.qq{padding-right:48px}
+.helpcard{background:#fff7d6;border:2px solid #f5b700;border-radius:16px;padding:12px 16px;margin-top:10px;font-size:21px;color:#13294b}
+.helpcard b{display:block;margin-bottom:4px}
+.helpcard button{margin-top:8px}
 .reveal{position:absolute;left:12px;top:12px;background:#f5b700;color:#13294b;font-weight:800;border-radius:12px;padding:6px 12px;font-size:18px}
 .art{position:relative}
 .kfb{border-radius:14px;padding:12px 14px;margin-top:10px;font-size:22px;background:#eef2f8}
@@ -354,6 +360,8 @@ function caseBar(L,s){
   return `<div class="case"><span class="ctitle"><span class="ic">${ART.icon('glass')}</span>${esc(title)}</span>
    ${slots.map(sl=>`<span class="slot ${vals[sl.id]?'full':''} ${P.pop===sl.id?'pop':''}"><span class="ic">${ART.icon(sl.icon||sl.id)}</span><b>${esc(sl.label)}</b><span class="val">${esc(vals[sl.id]||'?')}</span></span>`).join('')}</div>`;
 }
+/* HoS reading note 7: a friendly guide talks to him on every screen (what is happening, what to look at, praise with a reason) */
+const guide=t=>t?`<div class="guide"><span class="gface" aria-hidden="true">☺</span><span>${t}</span></div>`:'';
 let demoTimers=[];
 function draw(L){
   demoTimers.forEach(clearTimeout);demoTimers=[];
@@ -374,11 +382,11 @@ function draw(L){
       if(P.state==='wrong'&&P.miss>=0)cls[P.miss]='miss';}
     if(s.type==='watch'&&P.demo>=0){const st=s.demo[Math.min(s.demo.length-1,P.demo)];if(st&&st.mark)spans(s.text,st.mark.split('|')).forEach(i=>cls[i]='show')}
     return `<div class="ktext${toks(s.text).length>22?' long':''}">${wordsHTML(s.text,cls,tappable)}</div>`};
-  if(s.type==='hook'){say=s.say;
-    body=`<div class="kbody">${art}<div class="side"><p class="kick">${L.kind==='sound-it-out'?'A new book':'A new case'}</p><h3 class="ktitle">${esc(s.title)}</h3><p class="ksay">${esc(s.say)}</p></div></div>`;
+  if(s.type==='hook'){say=(L.kind==='sound-it-out'?'A new book! ':'A new case! ')+s.say;
+    body=`<div class="kbody">${art}<div class="side">${guide(L.kind==='sound-it-out'?'A new book! Look at the picture with me.':'A new case! Look at the picture. What do you see?')}<h3 class="ktitle">${esc(s.title)}</h3><p class="ksay">${esc(s.say)}</p></div></div>`;
     foot=`<button class="kgo" data-next>${esc(s.button)}</button>`}
   else if(s.type==='tip'){say=s.say+' '+s.rows.map(r=>r.say).join(' ');
-    body=`<div class="kbody${art?' pictip':' one'}">${art}<div><h3 class="ktitle">${esc(s.say)}</h3><div class="tips">${s.rows.map(r=>`<div class="tip"><span class="bigic">${ART.icon(r.slot)}</span><span>${esc(r.say)}</span></div>`).join('')}</div></div></div>`;
+    body=`<div class="kbody${art?' pictip':' one'}">${art}<div>${guide('Here is the trick. Read each step with me.')}<h3 class="ktitle">${esc(s.say)}</h3><div class="tips">${s.rows.map(r=>`<div class="tip"><span class="bigic">${ART.icon(r.slot)}</span><span>${esc(r.say)}</span></div>`).join('')}</div></div></div>`;
     foot=`<button class="kgo" data-next>${esc(s.button)}</button>`}
   else if(s.type==='watch'){const st=s.demo[Math.min(s.demo.length-1,Math.max(0,P.demo))];say=s.text+' '+(st?st.say:'');
     body=`<div class="kbody">${art}<div class="side"><div class="guide"><span>This one is <b>MY</b> turn. Just watch me! Then it’s <b>your</b> turn.</span></div>${textCard(false)}
@@ -402,8 +410,10 @@ function draw(L){
       if(!pickStage&&!done&&P.pickNote)fb=`<div class="kfb ${P.pickNote==='ok'?'ok':'no'}">${P.pickNote==='ok'?'Yes!':'It is: <b>'+esc(ask.answer)+'</b>.'} ${s.type==='check'?'':''}Now prove it.</div>`+fb;
       if(s.type==='check'&&!pickStage&&!done)fb='';}
     const hint=pickStage?'Read it. Then tap the answer that fits.':(ask&&ask.choices?(ask.proofAll?'Now show me: tap the two sentences that prove it.':'Now show me: tap the sentence that proves it.'):'Tap the answer in the story.');
-    body=`<div class="kbody${toks(s.text).length>70?' lt':''}">${art}<div class="side">${s.title?`<p class="kick">${esc(s.title)}</p>`:''}${textCard(!!ask&&!done&&!pickStage)}
-      ${ask?`${done?'':`<div class="qbub"><span class="ic">${ART.icon('glass')}</span><span>${hint}</span></div>`}<div class="kq"><p class="qq">${esc(ask.q)}</p>${pickHTML}${fb}</div>`:''}
+    const helpOK=ask&&!done&&s.type!=='check'&&!ask.solo&&(pickStage?(ask.pickHint||ask.hint):ask.hint);
+    const helpHTML=helpOK&&P.help?`<div class="helpcard"><b>Stuck? Try this.</b>${esc(pickStage?(ask.pickHint||ask.hint):ask.hint)}<br><button class="kghost" data-helpok>OK, I’ll try</button></div>`:'';
+    body=`<div class="kbody${toks(s.text).length>70?' lt':''}">${art}<div class="side">${s.title?`<p class="kick">${esc(s.title)}</p>`:''}${!ask?guide(s.type==='page'?'Read this page. Look for clues.':''):''}${textCard(!!ask&&!done&&!pickStage)}
+      ${ask?`${done?'':`<div class="qbub"><span class="ic">${ART.icon('glass')}</span><span>${hint}</span></div>`}<div class="kq">${helpOK&&!P.help?'<button class="khelp" data-help aria-label="Stuck? Try this">?</button>':''}<p class="qq">${esc(ask.q)}</p>${pickHTML}${fb}${helpHTML}</div>`:''}
       ${s.sound==='scratch'?`<button class="kghost" data-sound>🔊 Hear the noise</button>`:''}</div></div>`;
     foot=done?`<button class="kgo" data-next>Next ▶</button>`:'';
     if(s.sound==='scratch'&&!P.played){P.played=1;scratchSound()}}
@@ -424,12 +434,12 @@ function draw(L){
     const slot=(v,ph)=>`<span class="bslot${v?' full':''}">${v?esc(v):ph}</span>`;
     const row=(list,key)=>`<div class="tchoices">${mix(list.map(x=>x.t),s.q+key).map(t=>`<button class="tchoice ${(P.bWrong||[]).includes(t)?'wrongp':''}" data-b${key}="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
     const fb=P.bNote?`<div class="kfb ${P.bNote.ok?'ok':'no'}">${esc(P.bNote.t)}</div>`:'';
-    body=`<div class="kbody">${art}<div class="side"><p class="kick">Say it with proof</p><h3 class="ktitle">${esc(s.q)}</h3>
+    body=`<div class="kbody">${art}<div class="side">${guide(stage===0?'Think about the whole text. Pick the answer first.':stage===1?'Good! Now, how do you know? Pick the proof.':'You said it with proof. That is how a reader explains!')}<h3 class="ktitle">${esc(s.q)}</h3>
       <div class="because">${slot(P.bA,'the answer')} because the text says ${slot(P.bP?'“'+P.bP+'”':'','the proof')}</div>
       ${stage<2?`<p class="qh">${stage===0?'Pick the answer.':'Now pick the proof.'}</p>${row(stage===0?s.answers:s.proofs,stage===0?'a':'p')}`:''}${fb}</div></div>`;
     foot=stage===2?`<button class="kgo" data-next>Next ▶</button>`:''}
   else if(s.type==='solved'){say=(s.say||'Case solved!')+' '+['when','where','who'].map(k=>P.slots[k]).filter(Boolean).join(', ');
-    body=`<div class="kbody ${art?'picend':'one'} solved">${art}<div class="bigcase"><div class="stamp">${esc(s.stamp||'Solved!')}</div>${s.say?`<h3 class="ktitle" style="margin:6px 0">${esc(s.say)}</h3>`:''}
+    body=`<div class="kbody ${art?'picend':'one'} solved">${art}<div class="bigcase">${guide('You solved it! You used clues from the story.')}<div class="stamp">${esc(s.stamp||'Solved!')}</div>${s.say?`<h3 class="ktitle" style="margin:6px 0">${esc(s.say)}</h3>`:''}
       ${L.caseCard.slots.map(sl=>`<div class="tip"><span class="bigic">${ART.icon(sl.icon||sl.id)}</span><span><b>${esc(sl.label)}</b> ${esc(P.slots[sl.id]||'')}</span></div>`).join('')}</div>${confetti()}</div>`;
     foot=`<button class="kgo" data-next>${esc(s.button||'A new case ▶')}</button>`;fanfare()}
 
@@ -469,7 +479,7 @@ function draw(L){
     body=`<div class="kbody">${art}<div class="side"><h3 class="ktitle">${esc(s.say)}</h3></div></div>`;
     foot=`<button class="kgo" data-next>Next ▶</button>`}
   else if(s.type==='done'){const n=P.checkRes.filter(Boolean).length,m=P.checkRes.length;say=s.say;
-    body=`<div class="kbody ${art?'picend':'one'} solved">${art}<div class="bigcase"><span class="badge">${ART.icon('glass')}</span><h3 class="ktitle">${esc(s.say)}</h3>
+    body=`<div class="kbody ${art?'picend':'one'} solved">${art}<div class="bigcase">${guide(n===m?'Every one on the first try. You read so carefully!':'You worked hard and kept looking in the text. Well done!')}<span class="badge">${ART.icon('glass')}</span><h3 class="ktitle">${esc(s.say)}</h3>
       <p class="ksay">${L.kind==='sound-it-out'?'On your own':esc(L.doneLabel||'On your own')}: ${n} of ${m} on the first try.</p></div>${confetti()}</div>`;
     foot=`<button class="kghost" data-again>Play again</button>`;fanfare()}
   const pct=Math.round(100*P.i/(P.S.length-1));
@@ -480,10 +490,12 @@ function draw(L){
   window.__P=P;
   scr.querySelector('[data-say]').onclick=()=>speak(say);
   const on=(sel,f)=>{const e=scr.querySelector(sel);if(e)e.onclick=f};
-  on('[data-next]',()=>{P.i++;expandTwins();P.bA='';P.bP='';P.bWrong=[];P.bNote='';P.bTries=0;P.bMiss=0;P.ask=0;P.tries=0;P.state='';P.miss=-1;P.demo=-1;P.played=0;P.step=0;P.pick='';P.wrong=[];resetPick();if(['case','check'].includes((P.S[P.i]||{}).type))P.cslots={};draw(L);scr.scrollIntoView({block:'nearest',behavior:'smooth'})});
+  on('[data-next]',()=>{P.i++;expandTwins();P.bA='';P.bP='';P.bWrong=[];P.bNote='';P.bTries=0;P.bMiss=0;P.ask=0;P.tries=0;P.state='';P.miss=-1;P.demo=-1;P.played=0;P.step=0;P.pick='';P.wrong=[];P.help=0;P.helped=0;resetPick();if(['case','check'].includes((P.S[P.i]||{}).type))P.cslots={};draw(L);scr.scrollIntoView({block:'nearest',behavior:'smooth'})});
   on('[data-replay]',()=>{P.demo=-1;if(s.fill)delete P.slots[s.fill.slot];draw(L)});
   on('[data-again]',()=>{P=newPlay(L.scenes);draw(L)});
   on('[data-sound]',scratchSound);
+  on('[data-help]',()=>{P.help=1;P.helped=1;draw(L)});
+  on('[data-helpok]',()=>{P.help=0;draw(L)});
   scr.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const a=s.ask||(s.asks&&s.asks[P.ask]);if(P.pickDone)return;const ok=b.dataset.pick===a.answer;P.picked=b.dataset.pick;
     if(s.type==='check'){P.pickOk=ok;P.pickDone=1;tones([520])}
     else if(ok){P.pickDone=1;P.pickNote='ok';ding()}
@@ -526,11 +538,11 @@ function tap(L,i){
   else ok=spans(s.text,ansList(ask)).has(i);
   const fill=()=>{if(s.type==='case'||s.type==='check'){P.cslots[ask.slot]=ask.answer;P.pop=ask.slot}else if(ask.slot){P.slots[ask.slot]=ask.fill||ask.answer;P.pop=ask.slot}};
   if(s.type==='check'){P.checkRes.push(ask.choices?(ok&&P.pickOk):ok);P.state='checked';P.cslots[ask.slot]=ask.choices?P.picked:toks(s.text)[i].replace(/[.,!?“”"]/g,'');P.pop=ask.slot;tones([520]);}
-  else if(ok){P.state='right';record(P.tries===0&&!P.pickTries);fill();ding();if(ask.clue){const hit=ansList(ask).find(a=>spans(s.text,a).has(i));if(hit&&!P.clues.includes(hit.toLowerCase()))P.clues.push(hit.toLowerCase())}}
+  else if(ok){P.state='right';record(P.tries===0&&!P.pickTries&&!P.helped);fill();ding();if(ask.clue){const hit=ansList(ask).find(a=>spans(s.text,a).has(i));if(hit&&!P.clues.includes(hit.toLowerCase()))P.clues.push(hit.toLowerCase())}}
   else{P.tries++;P.miss=i;P.state=P.tries>=(ask.solo?3:2)?'show':'wrong';soft();if(P.state==='show'){fill();record(false);if(ask.twin&&!ask.solo)(P.twins=P.twins||[]).push(ask.twin)}if(P.state==='show'&&ask.clue&&!P.clues.includes(ask.answer.toLowerCase()))P.clues.push(ask.answer.toLowerCase())}
   if(s.asks&&(P.state==='right'||P.state==='show'||P.state==='checked')&&P.ask<s.asks.length-1){
     draw(L);const nx=document.querySelector('[data-next]');
-    if(nx)nx.onclick=()=>{P.ask++;P.tries=0;P.state='';P.miss=-1;P.missS=-1;resetPick();draw(L)};return}
+    if(nx)nx.onclick=()=>{P.ask++;P.tries=0;P.help=0;P.helped=0;P.state='';P.miss=-1;P.missS=-1;resetPick();draw(L)};return}
   draw(L);
 }
 
