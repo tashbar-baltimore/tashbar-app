@@ -32,6 +32,7 @@ async function play(o){
     <div class="qstage" aria-live="polite"></div>
     <div class="qadult" hidden></div>`);
   if(W.room) seat(F);   // indoors: the card rests on the reading stand, the grown-up's strip lies along the bottom edge
+  if(L.kind==='lesson' && (L.meet||[]).length) card(F.querySelector('.qstage'), `<div class="qtoday" dir="rtl">${L.meet.map(m=>`<div class="qbig glyph">${heb(m.glyph)}</div>`).join('')}</div>`, 'today') && F.querySelector('.qbanner').classList.add('gone');   // HOS-1218-11: the General names today's new ones, and here they are on the stand (never an empty stand)
   if(W.room) lamps(F);   // before he starts: he can tap any light and hear what it is
   if(W.room && W.room.secret && HT && HT.secret){ const sc = HT.secret(o.S, L.u); if(sc && sc.line) W.after(2700, () => { say(sc.line); if(W.room.look && W.room.look(4500)){ F.classList.add('secretpeek'); W.after(4500, () => F.classList.remove('secretpeek')); } }); }   /* a phone: the room glides to the secret place while the guide points to it */   // HEART's secret place: shown, the first time the guide points to it
   W.tap(F.querySelector('[data-q="stop"]'), () => { snd('tap'); stop(); });
@@ -226,11 +227,8 @@ function meet(s, stage, ad){
   const m = s.it, P = PG(), p = m.kind==='let' ? P.letters[m.t] : m.kind==='nek' ? P.neks[m.t] : null;
   { const C0 = Q.o.S.course = Q.o.S.course || {}; C0.met = C0.met || []; if((m.kind==='let'||m.kind==='nek') && !C0.met.includes(m.t)) C0.met.push(m.t); }   // the Library shelf fills as he meets them
   const pic = p && p.pic ? `<img class="qposter" src="art/${esc(p.pic)}.webp" alt="${esc(p.word||'')}">` : p && p.svg ? `<div class="qsvg">${p.svg}</div>` : '';
-  /* HOS-1218-11 ("Kometz says aw ... then Alef ... a Mem with the Kometz. What does it want with me?"): a new nekudah is shown ALONE,
-     on its own (no letter over it), like the little T in its picture; the letter it sits under comes on the next screen, where they join */
-  const glyph = m.kind==='nek' && /^[אמ][\u05B0-\u05BC\u05C1\u05C2\u05C7]+$/.test(m.glyph) ? '\u00A0'+m.glyph.slice(1) : m.glyph;
-  const c = card(stage, `<div class="qmeet">${pic}<div class="qbig glyph${glyph!==m.glyph?' alone':''}">${heb(glyph)}</div></div>
-    <p class="qname">${esc(m.name)}${m.sound ? ` <i>says</i> <b>${esc(m.sound)}</b>` : ''}</p>${m.hint ? `<p class="qrule">${esc(m.hint)}</p>` : ''}
+  const c = card(stage, `<div class="qmeet">${pic}<div class="qbig glyph${m.kind==='nek' ? ' nekpoint' : ''}">${heb(m.glyph)}</div></div>
+    <p class="qname">${esc(m.name)}${m.sound==='quiet' ? ` <i>is</i> <b>quiet</b>` : m.sound ? ` <i>says</i> <b>${esc(m.sound)}</b>` : ''}</p>${m.hint ? `<p class="qrule">${esc(m.hint)}</p>` : ''}
     <div class="qorbs" aria-label="Say it 3 times">${[0,1,2].map(n=>`<button class="qorb" data-n="${n}" aria-label="Said it ${n+1}"></button>`).join('')}</div>`, 'meet');
   say(m.line ? m.line + ' Say it 3 times!' : p && p.line ? p.line + ' Say it 3 times!' : m.hint ? m.hint + '. Say it 3 times!' : `This is ${m.name}. Say it 3 times!`, true);
   ad.innerHTML = `<p class="qwhat">${m.rule ? 'Tell him: '+esc(m.rule).replace(/([֐-׿]+)/g, '<bdi dir="rtl">$1</bdi>')+' ' : ''}${m.how ? esc(m.how) : p && p.how ? esc(p.how) : 'Point to it. He says it 3 times, tapping a light each time.'}</p>`; ad.hidden = false;
@@ -258,8 +256,9 @@ function model(s, stage, ad){
   if(it.ear || !it.parts || (it.parts.length===1 && !/\s/.test(it.parts[0]))){ /* one beat: nothing to join */ card(stage, face(it)); if(!it.ear) say(`Listen: ${it.say}!`, true); ad.innerHTML = `<p class="qwhat">${it.ear ? esc(it.ear) + ' Show him how: ' : 'Read it to him smoothly: '}<b>${esc(it.say)}</b></p>`; ad.hidden=false; go(Q.W.front, 'He said it', next, 900); return; }
   const parts = it.parts, line = bigOf(it)==='line' || parts.some(x=>/\s/.test(x)), heb1 = !line && /[֐-׿]/.test(parts[0]);
   const ps = line || !it.partsSay || it.partsSay.some(x=>/[֐-׿]/.test(x)) ? (line ? String(it.say).split(/\s+/) : (it.partsSay||parts)) : it.partsSay;   // a siddur line: whole, word by word
+  const q0 = !line && ps[0]==='(quiet)';   // HOS-1218-11: a quiet letter shows one thing, its sound (no "(quiet) + aw" sum to work out)
   const c = card(stage, `<div class="qslide">${heb1 ? parts.map((p,n)=>`<span class="qpart" style="--n:${n};--of:${parts.length}">${heb(p)}</span>`).join('') : ''}</div>
-    <div class="qbig ${bigOf(it)} qwhole">${heb(it.show)}</div><p class="qbeats">${ps.map(p=>`<span>${esc(p)}</span>`).join(line ? ' ' : '<i>+</i>')}${line ? '' : ` <i>&rarr;</i> <b>${esc(it.say)}</b>`}</p>${it.mean?`<p class="qmean">${esc(it.mean)}</p>`:''}`, 'model' + (heb1 ? '' : ' nosplit'));
+    <div class="qbig ${bigOf(it)} qwhole">${heb(it.show)}</div><p class="qbeats">${q0 ? `<b>${esc(it.say)}</b>` : ps.map(p=>`<span>${esc(p)}</span>`).join(line ? ' ' : '<i>+</i>') + (line ? '' : ` <i>&rarr;</i> <b>${esc(it.say)}</b>`)}</p>${it.mean?`<p class="qmean">${esc(it.mean)}</p>`:''}`, 'model' + (heb1 ? '' : ' nosplit'));
   const quiet = !line && ps[0]==='(quiet)';   // Alef or Ayin with its nekudah: nothing to join, only the nekudah talks
   say(line ? `Listen: ${it.say}.` : quiet ? `Quiet letter! Just: ${it.say}!` : `Listen: ${ps.join(' … ')} … ${it.say}!`, true);
   setTimeout(() => { if(c.isConnected){ c.classList.add('joined'); snd('choose'); } }, 1500);

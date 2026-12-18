@@ -34,7 +34,7 @@ node kriah-site/tests/check-voice.js      # every spoken line on VOICE-LINES, no
 node kriah-site/tests/spine.test.js && SIM_SWEEP=1 node kriah-site/tests/sim-system.js   # the one record, placement, made-up boys
 node kriah-site/tests/play-system.js && node kriah-site/tests/play-start.js && node kriah-site/tests/play-local.js
 FROM=0 TO=66 node kriah-site/tests/play-lessons.js   # all 67 lessons at 390 and 1366 (slow; use FROM/TO)
-node kriah-site/tests/play-room.js        # lessons in the rooms, lights, GLORY, secret places
+node kriah-site/tests/play-room.js && node kriah-site/tests/play-nolabel.js   # rooms, lights, GLORY; no label on any picture (390, 1366)
 cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/play-cloud.js"
    (also tests/rules.test.js, tests/storage.test.js; needs Java and www.gstatic.com allowed)
 ```
@@ -135,12 +135,12 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Waits on: ROOMS-ART's pictures; a real Chromebook (frame time; WEEK's throttled test meanwhile).
 
 ### ROOMS-WORLD (world.js, gate.js, kksound.js)
-- Done: courtyard, doors, walking in, ceremonies, start question, parent card. FEEDBACK 1218-1/-10 (011PPoh4): doors by transform, side walls.
+- Done: courtyard, doors, walking in, ceremonies, start question, parent card. FEEDBACK 1218-1/-10 (011PPoh4): doors by transform, side walls; the opening tour (`tour.js`, HOS-1218-3: plays once, `K.S.tourSeen`; courtyard button `data-door=tour`; tests skip it in `KK.passGate`). HOS-1218-4: gold plate under the fountain (`--drop`); people fade behind any plate (world.js `clear`).
 - Next: the golden door's leaves when KRIAH-ROOMS-2 comes (look at closed/half/open at 1366 and 390; play-doors); floating icons with ROOMS-STAGE.
 
 ### VOICE (say.js, VOICE-LINES.md, art/sounds/) (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18)
 - Done: a silent Hebrew line glows the card's Hebrew (gate.js `aloud`, `.kksaid`) and, with no grown-up panel, the scroll says
-  "Grown-up: read it to him" (`KKSay.why`). Waits on: the 167 recordings: mp3, `art/sounds/` + rows, ids in `REC`; play-noread, check-voice.
+  "Grown-up: read it to him" (`KKSay.why`). Waits on: the 167 recordings (+9 tour-* lines added after they were sent): mp3, `art/sounds/` + rows, ids in `REC`; play-noread, check-voice.
 
 - REVIEW 03:38 UTC (session_01RHWB4A) of e9279de (silent Hebrew glows; 'Grown-up: read it to him'): right.
 ### SHIP (the branch, the pre-live link, the one pull request)
