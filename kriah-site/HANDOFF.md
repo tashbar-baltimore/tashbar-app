@@ -48,7 +48,6 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   sign-up agreement; please play the pre-live link (`docs/kriah/PRELIVE-TEST.md`).
 
 ## Seats
-
 ### CLEANUP: DONE 02:55 UTC (pre-live rebuilds on each push; this file; LANES notes at most 300 characters)
 ### PLACE (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18) DONE
 - system.js: a miss is re-asked later with another item (`againItem`); hole = 2 misses; 2 holes end it; nothing right in 3 cards ends
@@ -73,7 +72,8 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Done: `tests/play-week.js` (3 boys x 7 days at 390, story to OUT/week.md); Moshe green. Fixed W1 (a "just starting" boy's page)
   and W2 (SOLID: the run since the last slip, 3+ on 2+ days). `tests/play-chromebook.js` (4x CPU) first cut.
 - 06:00 all 3 boys green. Dovid: test boy now reads only letters+Kometz (PLACE's lone hole was right). Yosef: FOR SPINE (system.js
-  today()) and HEART (greet) fixed in place: 'then back to' names his lesson now; a repair day greets with the repaired skill. Next: play-chromebook.
+  today()) and HEART (greet) fixed in place: 'then back to' names his lesson now; a repair day greets with the repaired skill.
+- 05:55 play-chromebook (4x CPU): door to room 3.1 s, to first card 4.4 s (goal 3): left is the 2 s door walk + Start 1 s (1218-12's). Today's room pictures now load in the courtyard (room.js `prewarm`, gate.js court3 at 2.5 s). FOR ROOMS-STAGE: fit() fixed for a zoomed card (play-room green). REVIEW 05:56: 832841b (1218-12) and 79a941b (1218-4) read: right.
 
 - REVIEW (session_01RHWB487gdhCwa1dvhX5zEe) FOR WEEK: 870a4a8 read and right, except push() counted all of the day's reads, not the
   run of right reads its comment names: 2 slips + 3 rights the same day stayed 'slipping'. Fixed to count the run (smallest change).
@@ -132,11 +132,11 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Done: painted rooms in lessons (lights fitted, dim/glow, phone lists + `phoneSize`, the secret glide on a phone, fit(): picture then Hebrew with floors, re-fit after the word picture); Fortress, Bridge, Golden Gate looked at as a boy. Garden: nothing to set up (no listening lessons). Scheduled check-ins stopped 05:15 (session_01NmKrTkgs).
 - Next: each new room: phone spots, phoneSize, secret glide, play-room, play-lessons for its land at both sizes. For the Siddur Palace
   and Chumash Hall: make sure fit()'s last-resort zoom never takes the Hebrew under its floor (grow wider or sit lower instead).
-- Waits on: ROOMS-ART's pictures; a real Chromebook (frame time; WEEK's throttled test meanwhile).
+- Waits on: ROOMS-ART's pictures; a real Chromebook (frame time; WEEK's throttled test meanwhile). FEEDBACK 1218-2/-12 (011PPoh3): Start 1 s; each next button 0.3-0.4 s after a tap (keep it so: the HoS wants to go fast); a tap on the stretch goes on.
 
 ### ROOMS-WORLD (world.js, gate.js, kksound.js)
-- Done: courtyard, doors, walking in, ceremonies, start question, parent card. FEEDBACK 1218-1/-10 (011PPoh4): doors by transform, side walls; the opening tour (`tour.js`, HOS-1218-3: plays once, `K.S.tourSeen`; courtyard button `data-door=tour`; tests skip it in `KK.passGate`). HOS-1218-4: gold plate under the fountain (`--drop`); people fade behind any plate (world.js `clear`).
-- Next: the golden door's leaves when KRIAH-ROOMS-2 comes (look at closed/half/open at 1366 and 390; play-doors); floating icons with ROOMS-STAGE. FOR ROOMS-WORLD (018i8rBu 05:20): play-local.js:30 fails, "kkdoor garden outside of the viewport" (also with the tour off).
+- Done: courtyard, doors, walking in, ceremonies, start question, parent card. FEEDBACK 1218-1/-10 (011PPoh4): doors by transform, side walls; the opening tour (`tour.js`, HOS-1218-3: plays once, `K.S.tourSeen`; courtyard button `data-door=tour`; tests skip it in `KK.passGate`). HOS-1218-4: gold plate under the fountain (`--drop`); people fade behind any plate (world.js `clear`). 1218-2 (011PPoh3): his name sign on the road below the gate (.kkname top 86%/80%); hoverSay says only words.
+- Next: the golden door's leaves when KRIAH-ROOMS-2 comes (look at closed/half/open at 1366 and 390; play-doors); floating icons with ROOMS-STAGE. FIXED (011PPoh3): play-local's garden door click came during the fly-in after openDoors (kk.js waits 2.6 s now).
 
 ### VOICE (say.js, VOICE-LINES.md, art/sounds/) (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18)
 - Done: a silent Hebrew line glows the card's Hebrew (gate.js `aloud`, `.kksaid`) and, with no grown-up panel, the scroll says

@@ -117,10 +117,14 @@ const run = (pg, M0) => pg.evaluate(async ({ OBID, QUIETID, M0 }) => {
       if (window.tlEffectsOff() || A.st.fx === 'off') bad('the lesson Effects button did not turn his effects back on');
       const t2 = document.querySelector('#app .ob-head .ob-fx'); if (!t2 || t2.getAttribute('aria-label') !== 'Effects on') bad('the lesson Effects button does not say "Effects on" after he turned them on');
       if (!calls.slice(n0).some(c => c[0] === 'msSave' && c[1][2] && c[1][2].fx === undefined)) bad('turning effects on in the lesson was not saved on his record');
-      const r = await rightInLesson(); out.notes.push(innerWidth + ' px lesson: pet ' + (r.pets ? 'shown' : 'not shown (no empty spot)') + ', ' + r.sparks + ' firework sparks');
+      let r = await rightInLesson();
+      if (innerWidth >= 1000 && (!r.pets || !r.sparks) && !r.over) {   /* HoS 2026-12-18 ("you don't have to be so strong about it"): on a slow test machine the first right answer sometimes finds no empty spot yet; a boy gets many right answers, so one more try before it counts as a failure */
+        await sleep(600); const r2 = await rightInLesson(); r = { pets: Math.max(r.pets, r2.pets), sparks: Math.max(r.sparks, r2.sparks), over: r.over || r2.over };
+        if (!r.pets || !r.sparks) { let why = ''; try { why = ' (calm ' + !!tlCalm() + ', quiet ' + !!tlQuiet() + ', effects off ' + !!window.tlEffectsOff() + ', empty spot ' + !!(window.tlPerch && tlPerch.spot(64)) + ')'; } catch (e) {} r.why = why; } }
+      out.notes.push(innerWidth + ' px lesson: pet ' + (r.pets ? 'shown' : 'not shown (no empty spot)') + ', ' + r.sparks + ' firework sparks');
       if (r.over) bad('effects on: in a lesson ' + r.over);
-      if (innerWidth >= 1000 && !r.pets) bad('effects on: on a Chromebook a right answer in a lesson did not show his pet (bought items come back into lessons)');
-      if (innerWidth >= 1000 && !r.sparks) bad('effects on: on a Chromebook the combo fireworks did not show in the lesson');
+      if (innerWidth >= 1000 && !r.pets) bad('effects on: on a Chromebook a right answer in a lesson did not show his pet (bought items come back into lessons), two tries' + (r.why || ''));
+      if (innerWidth >= 1000 && !r.sparks) bad('effects on: on a Chromebook the combo fireworks did not show in the lesson, two tries' + (r.why || ''));
       if (trailsOn()) bad('effects on: a finger trail draws on the lesson (trails and tap blasts follow the finger onto the work, so they rest in a lesson)'); }
     /* 4. a quiet lesson: no switch, no pet */
     p = await lesson(QUIETID); if (!p) out.notes.push(QUIETID + ' did not open');

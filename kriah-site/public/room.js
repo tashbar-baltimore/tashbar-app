@@ -236,10 +236,15 @@ export function paintedRoom(opts){ opts = opts || {}; const lit = (opts.lights||
    measured from the order's -spots picture (rooms.json, % of the 2048x1152 picture), the stand lip picture in front of the card.
    The picture covers the screen (a phone sees its middle); the card rests on the stand box rooms.json gives. ---- */
 let RJ = null; const roomsJson = () => RJ || (RJ = fetch('rooms.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
+// WEEK (the Chromebook test): today's room pictures load while he stands in the courtyard (prewarm), so the door opens onto a room already decoded
+const PICS = new Map();
+const pic = u => { if(!PICS.has(u)) PICS.set(u, new Promise(r => { const i = new Image(); i.decoding = 'async'; i.onload = () => (i.decode ? i.decode().then(() => r(i), () => r(i)) : r(i)); i.onerror = () => { PICS.delete(u); r(null); }; i.src = u; })); return PICS.get(u); };
+export async function prewarm(land, ART){ const key = roomOf(land), J = (await roomsJson())[key]; if(!J || !J.spots) return;
+  ['wait-1','wait-2','light-off','light-on','glory-1','glory-2','stand-1','stand-2'].forEach(n => pic((ART||'art/') + 'kk-room-' + key + '-' + n + '.webp')); }
 async function paint(key, lit, ART, secret){   // secret: a land he finished (HEART's order KRIAH-HEART-1): -secret in place of -glory, when it is in
   const J = (await roomsJson())[key]; if(!J || !J.spots || !J.spots.length) return null;
   const src = n => ART + 'kk-room-' + key + '-' + n + '.webp';
-  const load = n => new Promise(r => { const i = new Image(); i.decoding = 'async'; i.onload = () => r(i); i.onerror = () => r(null); i.src = src(n); });
+  const load = n => pic(src(n));
   const N = lit.length, all = N > 0 && lit.every(Boolean);
   const need = ['wait-1','wait-2','light-off','light-on'], want = ['glory-1','glory-2','stand-1','stand-2'].concat(secret ? ['secret-1','secret-2'] : []);
   const got = await Promise.all(need.concat(want).map(load)); if(got.slice(0, need.length).some(i => !i)) return null;
