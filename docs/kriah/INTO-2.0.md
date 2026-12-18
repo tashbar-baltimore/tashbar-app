@@ -117,7 +117,8 @@ hears its stars by `postMessage`. Kingdom lives on another site with another sig
 - HOS QUESTION 3: In Kriyah, does the money jar pay for a lesson card a grown-up marks right, or only for the Garden games he plays alone?
 
 - HOS QUESTION 4 (picture rule g): the live 2.0 K Kriyah shows Mommy (Unit 3 story) and Bubby, drawn pictures of women
-  (`v2/app/k-kriyah/art/obj/mommy-*.webp`, `bubby-*.webp`). Who made K Kriyah, to ask whether they may stay as a one-time exception?
+  (`v2/app/k-kriyah/art/obj/mommy-*.webp`, `bubby-*.webp`). They are from the HoS's own 44 character pictures (commit 7a85acd54, live since #622). May they stay, as a one-time exception, when
+  the games move into Kingdom?
   Until then they are not moved into Kingdom or `art/`; the live 2.0 copy is left as it is.
 
 ## 7. The 2.0 rules (`docs/LESSON-STAGE.md`) and Kingdom today
@@ -146,6 +147,11 @@ hears its stars by `postMessage`. Kingdom lives on another site with another sig
 6. The lesson engine, one land at a time (section 7).
 
 ## HANDOFF (ONE-COURSE, at most 12 lines)
-- Done: this plan (17:40 UTC 12-18, session_01BjtXCS).
-- Next: step 2, the K Kriyah pictures into `art/` (from `origin/claude/v2-all:v2/app/k-kriyah/art/`), then step 3 starting with the Train.
-- Waits on: the HoS for questions 1-3 (section 6); the rebbe's 25 sounds for Sound Match and Hopscotch.
+- Done: this plan (77f0379); step 2, the K Kriyah pictures into `art/` (PR #1521, art only, no Mommy/Bubby);
+  step 3 first move, the letter train (`trainPage()`, play-gardentrain.js) on branch `claude/kriyah-garden-train`.
+- Why a side branch: `claude/kriyah-system` is SHIP's PR #1518; a push there restarts its tests. Merge the side branch into
+  `claude/kriyah-system` once #1518 and #1521 are live (main merged first, so `kkriyah-toytrain.webp` is in art/).
+- Next: Find the Mistake, then Memory Match (finish `claude/v2-k-kriyah-new-games`), same pattern: a Garden game, its ONE-LADDER row,
+  its VOICE-LINES lines, a play-garden<game>.js test, a look at 1366 and 390.
+- New voice lines (batch 2, after the 167): train-start, demo-car, demo-carwhich, "The letter train".
+- Waits on: HOS QUESTIONS 1-4 (section 6); the rebbe's 25 letter sounds (Sound Match, Hopscotch).
