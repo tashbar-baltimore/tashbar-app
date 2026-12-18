@@ -1,0 +1,16 @@
+{
+"batch": "SW-12",
+"reviewer": "independent: session_01GJ5WbBg4i9byRvmwJBt8da (seat 3L4, built none of the Switch Yard)",
+"date": "2026-12-18",
+"kind": "review",
+"version": "f10849e71",
+"verdict": "PASS",
+"checked": "Read all 100 cars of PR3, AG3, TF3, WL3 and CB3 in v2/app/games/switch-yard/bank.js against their lessons' rules (g3-32, g3-33, g3-36, g3-37, g3-25): one right lever each; reasons true (one adds -s, more than one adds nothing, s/x/ch/sh add -es; the bus stops; -ed past, will + plain verb future; after will the plain verb; two doers / two things / two ideas with a comma and and). Kept-out words checked: no pronoun subjects, no irregular pasts, no or, no is going to. SW_ONLY=390:PR3,AG3,TF3,WL3,CB3 node v2/tests/switch-yard.js: bank 76 lines ok, all 5 lines 4 cars with a miss, 0 fail. Looked at CB3 and WL3 at 1366 with a miss: 0 console errors; the miss card shows the joined sentence and 'It goes to Two things'.",
+"wrong": [],
+"notes": [
+  "CB3: 'Dov drank cocoa.' is in a Two doers car and a Two things car: a good pair, keep it.",
+  "CB3 reasons capitalize the sentence after the colon ('Join the things: The snowman got a hat and a nose.'); the other lines use lower case after a colon. Small, only if you touch the line again.",
+  "Same as SW-10: the bar says 0 of 15 while each line has 20 cars (the run picks 15). Fine."
+],
+"scores": {"PR3": 4, "AG3": 4, "TF3": 4, "WL3": 4, "CB3": 4}
+}
