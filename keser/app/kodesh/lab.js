@@ -466,12 +466,14 @@
   frame('Unit '+(ui+1)+' · Prefixes & Suffixes',done?'Passed ★':'','page',`<div class="clab-card"><h2>${heWrap(u.title)}</h2><div class="clab-teach">${u.teach.map(t=>`<p>${t}</p>`).join('')}</div>${LEGEND}<div>${exRows(u.items)}</div>
     ${how('Read each word from the right. Find the colored letters at the front and the end, and learn what each prefix and suffix means. You only need to know the prefixes and suffixes; the English of the whole word is there to help you.')}</div>
    <div class="clab-steps">${tile('clab-step','data-s="practice"',`<span class="n">Step 2</span><b>Practice</b><small>Spot the prefix or suffix, and add the right one to a word, until each is right twice.</small>${okp('practice')}`)}
+    ${tile('clab-step','data-s="g:garden"',`<span class="n">Step 3 · Game</span><b>Word Garden</b><small>Drag the prefixes and suffixes onto the seed word. Grow each word and watch your garden bloom.</small>${okp('g_garden')}`)}
     ${tile('clab-step','data-s="g:build"',`<span class="n">Step 3 · Game</span><b>Add the Prefix</b><small>Tap the Hebrew prefix or suffix that matches each meaning.</small>${okp('g_build')}`)}
     ${tile('clab-step','data-s="g:pos"',`<span class="n">Step 3 · Game</span><b>Front or Back?</b><small>Is it a prefix or a suffix? Decide fast.</small>${okp('g_pos')}`)}
     ${tile('clab-step','data-s="g:match"',`<span class="n">Step 3 · Game</span><b>Match-Up</b><small>Match each prefix and suffix to what it means.</small>${okp('g_match')}`)}
     ${tile('clab-step','data-s="quiz"',`<span class="n">Step 4</span><b>Quiz</b><small>New words with this unit's prefixes and suffixes, plus review. Pass with 80%.</small>${done?pill('prog','Passed'):''}`)}</div>`);
   bodyEl().querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ snd('tap'); const s=b.dataset.s; const back=()=>psUnit(ui), pool=UN().slice(0,ui+1).flatMap(v=>v.items);
    if(s==='practice') runQs({title:'Practice · Unit '+(ui+1),back,mode:'mastery',items:u.items,make:x=>psQ(ui,x,['spot','affix','spot','affix']),onEnd:()=>markStep(key,'practice'),go:()=>psQuiz(ui)});
+   else if(s==='g:garden') wordGarden(ui);
    else if(s==='g:build') runQs({title:'Add the Prefix · Unit '+(ui+1),back,mode:'set',qs:shuffle(u.items).slice(0,6).map(x=>psQ(ui,x,['affix'])),onEnd:()=>markStep(key,'g_build')});
    else if(s==='g:match') matchGame(affPairs(ui),back,()=>markStep(key,'g_match'),'Match-Up · Unit '+(ui+1));
    else if(s==='g:pos') runQs({title:'Front or Back? · Unit '+(ui+1),back,mode:'set',fast:true,qs:shuffle(pool.filter(x=>x.parts.some(p=>p.k!=='b'))).slice(0,10).map(x=>psQ(UN().findIndex(v=>v.items.indexOf(x)>=0),x,['pos'])),onEnd:()=>markStep(key,'g_pos')});
@@ -482,6 +484,91 @@
   const prevI=shuffle(U.slice(0,ui).flatMap(v=>v.quiz.length?v.quiz:v.items)).slice(0,4);
   const qs=shuffle([...fresh,...seen,...prevI.map(x=>Object.assign(psQ(U.findIndex(v=>v.items.indexOf(x)>=0||v.quiz.indexOf(x)>=0),x,['part','spot']),{tag:'Review'}))]);
   runQs({title:'Quiz · Unit '+(ui+1),back:()=>psUnit(ui),mode:'quiz',qs,pass:Math.ceil(qs.length*.8),onPass:()=>{ markDone('ps',ui); markStep('ps'+ui,'quiz'); }}); }
+
+ /* ================= WORD GARDEN (M. Heinemann 2026-12-10: "create really cool interactive games that the girls can play with each lab" ... "lets start with the word garden") =================
+    The seed in the middle is the base word. She drags (or taps, then taps a spot) the Hebrew prefixes to the front and the suffix to the end, to grow the word the English asks for.
+    Built right, it turns into the real word from the Chumash and a flower blooms in her greenhouse. A word she misses twice is shown, then comes back later; 8 flowers fill the bed.
+    Every check is saved to her records (KGIRL.step), the full bed too (KGIRL.done). Her flowers in all stay on her computer (P.garden). */
+ const FLOWERS=['#8E2A4A','#5D2B88','#2F4FA8','#C98A1E','#C2185B','#7B3FA0','#1F7A5C','#D4699A'];
+ function flowerSVG(i){ const c=FLOWERS[i%FLOWERS.length], kind=i%3;
+  const petals=kind===0?[...Array(8)].map((_,k)=>`<ellipse cx="30" cy="16" rx="6" ry="12" fill="${c}" transform="rotate(${k*45} 30 28)"/>`).join('')
+   :kind===1?[...Array(5)].map((_,k)=>`<circle cx="30" cy="18" r="9.5" fill="${c}" transform="rotate(${k*72} 30 28)"/>`).join('')
+   :`<path d="M17 24 Q15 8 23 7 L30 15 L37 7 Q45 8 43 24 Q42 38 30 40 Q18 38 17 24Z" fill="${c}"/><path d="M30 15 Q26 28 30 40 Q34 28 30 15Z" fill="rgba(255,255,255,.22)"/>`;
+  const mid=kind===2?'':`<circle cx="30" cy="28" r="6" fill="#F5C451" stroke="#C98A1E" stroke-width="1.5"/><circle cx="28" cy="26" r="1.6" fill="#fff" opacity=".8"/>`;
+  return `<svg viewBox="0 0 60 100" aria-hidden="true"><path d="M30 36 V100" stroke="#2E7D4F" stroke-width="3.5" fill="none"/><path d="M30 72 Q16 64 13 53 Q26 55 30 68Z" fill="#3E9B62"/><path d="M30 84 Q44 76 47 65 Q34 67 30 80Z" fill="#3E9B62"/><g class="pt">${petals}${mid}</g></svg>`; }
+ function wordGarden(ui){ psPrep(); const U=UN(), u=U[ui], key='ps'+ui, back=()=>psUnit(ui); BACK=back; QUIT=back; clearTimers();
+  const title='Word Garden · Unit '+(ui+1), has=x=>affOf(x).length>0, letters=h=>String(h).replace(/[֑-ׇ]/g,'');
+  const mine=shuffle(u.items.filter(has)).slice(0,ui?6:8), old=ui?shuffle(U.slice(0,ui).flatMap(v=>v.items.filter(has))).slice(0,8-mine.length):[];
+  const queue=shuffle([...mine,...old]), N=queue.length; let grown=0, first=0, W=null, tries=0, picked=null, placed={}, tiles=[], wantF=[], wantE=null, dragged=false, busy=false; const missed=new Set();
+  frame(title,'<span class="clab-he">גַּן הַמִּלִּים</span>','run',`<div class="clab-card wg">
+   <div class="wg-bed" role="img" aria-label="Your garden"><span class="wg-cnt"></span>${[...Array(N)].map((_,i)=>`<span class="wg-plot" data-p="${i}"><span class="wg-sprout"></span></span>`).join('')}</div>
+   <div class="wg-play"></div>
+   ${how('Read the English. The seed in the middle is the base word. Find the Hebrew for the other parts. A prefix goes in front (the right side, where Hebrew starts). A suffix goes at the end (the left side). Drag each one to its spot, or tap it and then tap the spot. Then tap “Grow it!”')}
+   <div class="fbx" aria-live="polite"></div></div>`);
+  const B=bodyEl(), play=B.querySelector('.wg-play'), fbx=B.querySelector('.fbx'), cnt=B.querySelector('.wg-cnt');
+  const count=()=>{ cnt.innerHTML=pill('prog',grown+' of '+N+' flowers'); };
+  const inSlot=i=>Object.keys(placed).find(s=>placed[s]===i);
+  function newWord(){ W=queue.shift(); tries=0; picked=null; placed={}; busy=false; fbx.innerHTML='';
+   const own=W.parts.filter(p=>p.k!=='b').map(p=>({h:p.h,m:p.m,k:p.k,own:true})), ownL=own.map(p=>letters(p.h)), ownM=own.map(p=>p.m);
+   const pool=U.slice(0,Math.max(ui+1,3)).flatMap(v=>v.items.flatMap(affOf));
+   const dec=shuffle(pool).filter(p=>ownL.indexOf(letters(p.h))<0&&ownM.indexOf(p.m)<0).filter((p,i,a)=>a.findIndex(q=>letters(q.h)===letters(p.h))===i).slice(0,own.length>1?2:3).map(p=>({h:p.h,m:p.m,k:null,own:false}));
+   tiles=shuffle([...own,...dec]); wantF=own.filter(p=>p.k==='p').map(p=>tiles.indexOf(p)); const s=own.find(p=>p.k==='s'); wantE=s?tiles.indexOf(s):null;
+   draw(); }
+  function slotB(s,lab){ const v=placed[s];
+   return `<span class="wg-sl"><button type="button" class="tlk tlk-tile wg-slot ${s==='s0'?'s':'p'} ${v!=null?'full':''}" data-slot="${s}" aria-label="${lab}${v!=null?': '+E(letters(tiles[v].h)):', empty'}">${v!=null?`<span class="clab-he">${tiles[v].h}</span>`:''}</button><small>${s==='s0'?'end':'front'}</small></span>`; }
+  function draw(){ count(); const base=W.parts.find(p=>p.k==='b');
+   play.innerHTML=`<p class="clab-q wg-ask">Grow the word: <b>“${E(W.t)}”</b></p>
+    <div class="wg-pot"><div class="wg-row" dir="rtl">${slotB('p0','Front, first')}${slotB('p1','Front, next to the seed')}<span class="wg-seed"><span class="clab-he">${base.h}</span><small>${E(base.m)}</small></span>${slotB('s0','End')}</div></div>
+    <div class="wg-tray">${tiles.map((t,i)=>inSlot(i)?'<span class="wg-gap"></span>':`<button type="button" class="tlk tlk-tile wg-tile ${picked===i?'picked':''}" data-t="${i}" aria-pressed="${picked===i}" aria-label="${E(letters(t.h))}"><span class="clab-he">${t.h}</span></button>`).join('')}</div>
+    <div class="clab-row clab-center">${T().main('Grow it!','data-a="grow"')}${T().quiet('Clear','data-a="clr"')}</div>`; }
+  function put(i,s){ Object.keys(placed).forEach(k=>{ if(placed[k]===i) delete placed[k]; }); placed[s]=i; picked=null; snd('tap'); draw();
+   const b=play.querySelector('[data-slot="'+s+'"]'); b&&b.classList.add('pop'); }
+  play.onclick=e=>{ if(busy) return; const t=e.target.closest('[data-t]'), sl=e.target.closest('[data-slot]'), a=e.target.closest('[data-a]');
+   if(t){ if(dragged) return; const i=+t.dataset.t; picked=picked===i?null:i; snd('tap'); draw(); return; }
+   if(sl){ const s=sl.dataset.slot; if(picked!=null) put(picked,s); else if(placed[s]!=null){ delete placed[s]; snd('tap'); draw(); } return; }
+   if(a&&a.dataset.a==='clr'){ placed={}; picked=null; fbx.innerHTML=''; snd('tap'); draw(); return; }
+   if(a&&a.dataset.a==='grow') grow(); };
+  /* drag a tile onto a spot (mouse, finger or pen) */
+  play.onpointerdown=e=>{ const t=e.target.closest('[data-t]'); dragged=false; if(!t||busy) return; const i=+t.dataset.t, x0=e.clientX, y0=e.clientY; let ghost=null, over=null;
+   const mv=ev=>{ if(!ghost&&Math.hypot(ev.clientX-x0,ev.clientY-y0)<8) return;
+    if(!ghost){ ghost=document.createElement('div'); ghost.className='wg-ghost clab-he'; ghost.textContent=tiles[i].h; root.appendChild(ghost); t.classList.add('lift'); }
+    ghost.style.left=ev.clientX+'px'; ghost.style.top=ev.clientY+'px';
+    const el=document.elementFromPoint(ev.clientX,ev.clientY), s=el&&el.closest&&el.closest('[data-slot]'); if(over&&over!==s) over.classList.remove('over'); over=s; s&&s.classList.add('over'); };
+   const up=ev=>{ window.removeEventListener('pointermove',mv); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',up);
+    if(!ghost) return; dragged=true; ghost.remove(); t.classList.remove('lift'); const el=document.elementFromPoint(ev.clientX,ev.clientY), s=el&&el.closest&&el.closest('[data-slot]');
+    if(s) put(i,s.dataset.slot); else draw(); };
+   window.addEventListener('pointermove',mv); window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up); };
+  function grow(){ const front=[placed.p0,placed.p1].filter(v=>v!=null), end=placed.s0!=null?placed.s0:null;
+   if(!front.length&&end==null){ fbx.innerHTML='<div class="clab-fb bad">Put a prefix or a suffix on the seed first.</div>'; snd('tap'); return; }
+   const ok=front.length===wantF.length&&front.every((v,j)=>v===wantF[j])&&end===wantE;
+   if(!tries) KG()&&KG().step(title,'Grow the word: “'+W.t+'”',ok);
+   if(ok&&!tries&&!missed.has(W)) first++; if(!ok) missed.add(W);
+   if(ok){ bloom(); return; }
+   tries++; snd('wrong'); const he=t=>`<span class="clab-he" style="font-size:1.3em">${t.h}</span>`, why=[];
+   Object.keys(placed).forEach(s=>{ const t=tiles[placed[s]], side=s==='s0'?'s':'p';
+    if(!t.own){ why.push(`${he(t)} means “${E(t.m)}”. This word does not need it.`); play.querySelector('[data-slot="'+s+'"]').classList.add('bad'); }
+    else if(t.k!==side){ why.push(`${he(t)} is right, but it goes at the <b>${t.k==='p'?'front':'end'}</b>.`); play.querySelector('[data-slot="'+s+'"]').classList.add('bad'); } });
+   if(!why.length&&front.length===wantF.length&&wantF.length>1) why.push('The pieces are right, but not the order. Read from the right: which one comes first?');
+   const missing=tiles.filter((t,i)=>t.own&&inSlot(i)==null); if(missing.length) why.push(`Something is still missing. The word means “${E(W.t)}”.`);
+   if(tries<2){ fbx.innerHTML=`<div class="clab-fb bad">${why.map(w=>`<div>${w}</div>`).join('')}<span style="font-weight:600">Try again!</span></div>`; busy=true;
+    later(()=>{ busy=false; Object.keys(placed).forEach(s=>{ const t=tiles[placed[s]]; if(!t.own||t.k!==(s==='s0'?'s':'p')) delete placed[s]; }); draw(); },900); return; }
+   /* second miss: show how it grows; the word comes back later in the round */
+   placed={}; if(wantF.length===2){ placed.p0=wantF[0]; placed.p1=wantF[1]; } else if(wantF.length===1) placed.p1=wantF[0]; if(wantE!=null) placed.s0=wantE; draw();
+   play.querySelectorAll('[data-slot]').forEach(b=>{ b.disabled=true; if(placed[b.dataset.slot]!=null) b.classList.add('show'); }); play.querySelectorAll('.wg-tile,[data-a]').forEach(b=>b.disabled=true);
+   queue.splice(Math.min(queue.length,2),0,W);
+   fbx.innerHTML=`<div class="clab-fb bad"><div>Here is how it grows: <span class="clab-he wc" style="font-size:30px">${colorWord(W)}</span> “${E(W.t)}”.</div>${partsHTML(W.parts)}<span style="font-weight:600">This word comes back soon. You will grow it then!</span></div><div class="clab-row clab-center">${T().main(T().WORDS.next,'data-a="nx"')}</div>`;
+   fbx.querySelector('[data-a=nx]').onclick=()=>{ snd('tap'); newWord(); }; }
+  function bloom(){ busy=true; const plot=B.querySelector('.wg-plot[data-p="'+grown+'"]'); plot.innerHTML=flowerSVG(grown+ui); plot.classList.add('bloom'); grown++; count(); snd('right');
+   play.innerHTML=`<div class="wg-grew"><p class="clab-mut">${tries?'You grew it!':pick(['Beautiful!','It bloomed!','You grew it!','Lovely!'])} In the Chumash it looks like this:</p>
+    <div class="wg-word clab-he wc" dir="rtl">${colorWord(W)}</div>${partsHTML(W.parts)}<p><b>“${E(W.t)}”</b> <span class="clab-mut clab-he">${W.ref||''}</span></p></div>`;
+   fbx.innerHTML=`<div class="clab-row clab-center">${T().main(grown<N?T().WORDS.next:'See my garden','data-a="nx"')}</div>`;
+   const nx=fbx.querySelector('[data-a=nx]'); try{ nx.focus({preventScroll:true}); }catch(e){}
+   nx.onclick=()=>{ snd('tap'); if(grown<N) newWord(); else finish(); }; }
+  function finish(){ busy=true; snd('win'); KG()&&KG().done(title); markStep(key,'g_garden'); P.garden=(P.garden||0)+N; save(); B.querySelector('.wg-bed').classList.add('full');
+   play.innerHTML=`<div class="wg-end"><h2>Your garden is in bloom!</h2><p>${first} of ${N} words grew on the first try.</p><p class="clab-mut">Your garden has ${P.garden} flowers in all.</p></div>`;
+   fbx.innerHTML=`<div class="clab-row clab-center">${T().main('Play again','data-a="again"')}${T().quiet('Back to the unit','data-a="bk"')}</div>`;
+   fbx.querySelector('[data-a=again]').onclick=()=>{ snd('tap'); wordGarden(ui); }; fbx.querySelector('[data-a=bk]').onclick=()=>{ snd('tap'); back(); }; }
+  newWord(); }
 
  /* ================= STOP SIGNS (trop) ================= */
  const SG=()=>D().SIGNS, TU=()=>D().TUNITS, PES=()=>D().pes;

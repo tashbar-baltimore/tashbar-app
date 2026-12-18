@@ -40,3 +40,53 @@
 /* THE KESER ACADEMY HALL in the lab (M. Heinemann 2026-11-30): the hall stands just behind the lab (lab.js adds #clab-hall while the lab is open) */
 #clab-hall{ z-index:899; }
 #clab-hall .k-banners{ top:56px; }
+/* WORD GARDEN (M. Heinemann 2026-12-10): a glass greenhouse with a gold-rimmed planter; the seed word in a jeweled pot; prefix spots in orange, the suffix spot in purple (the lab's colors) */
+#clab .wg{ gap:12px; }
+#clab .wg-bed{ position:relative; display:flex; justify-content:space-around; align-items:flex-end; height:128px; padding:0 8px 22px; border-radius:18px; overflow:hidden;
+  background:linear-gradient(0deg,rgba(233,196,106,.5) 0 2px,transparent 2px) 0 46%/100% 50% no-repeat, repeating-linear-gradient(90deg,rgba(233,196,106,.55) 0 2px,transparent 2px 12.5%),
+  radial-gradient(120% 90% at 50% 0%,#FFFFFF 0%,#F1E6FA 55%,#E4D3F3 100%); box-shadow:inset 0 0 0 2px #E9C46A, 0 8px 22px rgba(93,43,136,.12); }
+#clab .wg-bed::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:26px; background:linear-gradient(180deg,#5A3322 0 5px,#7A4330 5px,#4E2A1C); border-top:3px solid #E9C46A; }
+#clab .wg-cnt{ position:absolute; top:8px; left:10px; z-index:2; }
+#clab .wg-plot{ position:relative; z-index:1; flex:1 1 0; max-width:58px; height:96px; display:flex; align-items:flex-end; justify-content:center; margin-bottom:-4px; }
+#clab .wg-plot svg{ width:100%; height:100%; overflow:visible; transform-origin:50% 100%; }
+#clab .wg-sprout{ width:16px; height:12px; margin-bottom:6px; border-radius:16px 16px 0 0; background:radial-gradient(circle at 25% 100%,#3E9B62 0 45%,transparent 46%),radial-gradient(circle at 75% 100%,#2E7D4F 0 45%,transparent 46%); }
+#clab .wg-plot.bloom svg{ animation:wgGrow .7s cubic-bezier(.2,1.4,.4,1) both; }
+#clab .wg-plot.bloom .pt{ transform-box:fill-box; transform-origin:50% 50%; animation:wgPetal .6s .35s cubic-bezier(.2,1.6,.4,1) both; }
+#clab .wg-bed.full .wg-plot svg{ animation:wgSway 3.2s ease-in-out infinite; }
+#clab .wg-bed.full .wg-plot:nth-child(odd) svg{ animation-delay:-1.6s; }
+@keyframes wgGrow{ from{ transform:scaleY(0); } to{ transform:scaleY(1); } }
+@keyframes wgPetal{ from{ transform:scale(0) rotate(-40deg); } to{ transform:scale(1) rotate(0); } }
+@keyframes wgSway{ 0%,100%{ transform:rotate(-3deg); } 50%{ transform:rotate(3deg); } }
+#clab .wg-ask{ text-align:center; margin:0; font-size:19px; }
+#clab .wg-pot{ display:grid; justify-items:center; }
+#clab .wg-pot::after{ content:''; width:min(340px,86%); height:18px; margin-top:4px; background:linear-gradient(180deg,#8E2A4A,#5E1A32); border-top:4px solid #E9C46A; clip-path:polygon(0 0,100% 0,93% 100%,7% 100%); }
+#clab .wg-row{ display:flex; align-items:flex-start; justify-content:center; gap:10px; }
+#clab .wg-sl{ display:grid; justify-items:center; gap:3px; }
+#clab .wg-sl small{ font:700 12px system-ui,sans-serif; color:#7A4A6E; letter-spacing:.04em; text-transform:uppercase; }
+#clab .tlk.wg-slot{ width:66px; height:66px; padding:0; display:grid; place-items:center; text-align:center; font-size:32px; border-radius:18px; background:rgba(255,255,255,.7); box-shadow:none; border:2.5px dashed #c2410c; transition:transform .15s, background .15s; }
+#clab .tlk.wg-slot.s{ border-color:#5D2B88; }
+#clab .tlk.wg-slot.full{ border-style:solid; background:#FFF4EC; }
+#clab .tlk.wg-slot.s.full{ background:#F4ECFB; }
+#clab .tlk.wg-slot.over{ background:#FFF6DA; transform:scale(1.08); box-shadow:0 0 0 4px rgba(233,196,106,.6); }
+#clab .tlk.wg-slot.pop{ animation:wgPop .3s ease-out; }
+#clab .tlk.wg-slot.bad{ border-color:#C62828; background:#FDECEC; animation:wgShake .4s; }
+#clab .tlk.wg-slot.show{ border-color:#2E7D4F; background:#EAF7EE; opacity:1; }
+@keyframes wgPop{ 50%{ transform:scale(1.14); } }
+@keyframes wgShake{ 20%,60%{ transform:translateX(-5px); } 40%,80%{ transform:translateX(5px); } }
+#clab .wg-seed{ min-width:108px; height:66px; padding:4px 14px; display:grid; place-items:center; align-content:center; border-radius:20px; border:2.5px solid #0f7a6c;
+  background:linear-gradient(180deg,#F2FBF8,#DDF2EC); box-shadow:0 6px 16px rgba(15,122,108,.18); color:#0f5e54; }
+#clab .wg-seed .clab-he{ font-size:32px; line-height:1.05; }
+#clab .wg-seed small{ font:700 12px system-ui,sans-serif; }
+#clab .wg-tray{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; min-height:62px; }
+#clab .tlk.wg-tile, #clab .wg-gap{ width:60px; height:60px; }
+#clab .tlk.wg-tile{ padding:0; display:grid; place-items:center; text-align:center; font-size:30px; border-radius:16px; touch-action:none; user-select:none; -webkit-user-select:none;
+  background:linear-gradient(160deg,#FFFFFF,#F1E6FA); box-shadow:0 0 0 1.5px #DCCDEE, 0 6px 14px rgba(93,43,136,.16); transition:transform .15s, box-shadow .15s; }
+#clab .tlk.wg-tile.picked{ transform:translateY(-5px); box-shadow:0 0 0 3px #E9C46A, 0 10px 20px rgba(201,138,30,.3); }
+#clab .tlk.wg-tile.lift{ opacity:.35; }
+#clab .wg-gap{ border-radius:16px; border:2px dashed #E7DCF2; }
+.wg-ghost{ position:fixed; z-index:3000; pointer-events:none; transform:translate(-50%,-60%) scale(1.12); width:62px; height:62px; display:grid; place-items:center; font-size:30px; font-weight:700;
+  border-radius:16px; background:linear-gradient(160deg,#FFFFFF,#F1E6FA); box-shadow:0 0 0 3px #E9C46A, 0 16px 30px rgba(60,20,100,.3); color:#3A1240; direction:rtl; }
+#clab .wg-grew, #clab .wg-end{ display:grid; justify-items:center; gap:8px; text-align:center; }
+#clab .wg-word{ font-size:54px; line-height:1.15; }
+@media (max-width:480px){ #clab .tlk.wg-slot{ width:58px; height:58px; } #clab .wg-seed{ min-width:92px; height:58px; } #clab .tlk.wg-tile, #clab .wg-gap{ width:54px; height:54px; } #clab .wg-row{ gap:6px; } }
+@media (prefers-reduced-motion:reduce){ #clab .wg-plot svg, #clab .wg-plot .pt, #clab .wg-slot{ animation:none !important; } }
