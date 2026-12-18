@@ -22,8 +22,8 @@ for(const id of ids){const L=B.level(id);for(let i=0;i<L.count;i++){const it=B.i
  else if(id==='X1'){const e=t.replace(' = {in}','').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');   /* the usual order: ( ), then × ÷, then + − left to right */
    if(!/^[\d\s()+\-*/]+$/.test(e)){bad++;console.log('BAD expr not read',t)} else mine=String(Function('return ('+e+')')());}
  else if(id==='Q6'){const ns=t.match(/\d+/g).map(Number),q=t;   /* worked from the words, two steps */
-   if(/rows of .* adds \d+ more\. How many \w+ in all/.test(q))mine=String(ns[0]*ns[1]+ns[2]);
-   else if(/boxes of .* uses \d+ of them\. How many are left/.test(q))mine=String(ns[0]*ns[1]-ns[2]);
+   if(/rows of \d+ (\w+)\. Then he adds \d+ more \1\. How many \1 in all/.test(q))mine=String(ns[0]*ns[1]+ns[2]);
+   else if(/boxes of \d+ (\w+)\. He uses \d+ \1\. How many are left/.test(q))mine=String(ns[0]*ns[1]-ns[2]);
    else if(/gets \d+ more\. \d+ wagons each get the same\. How many on each wagon/.test(q)){const tot=ns[0]+ns[1];if(tot%ns[2]){bad++;console.log('BAD does not share evenly',id,i,t)}mine=String(tot/ns[2]);}
    else if(/needs \d+ .* has \d+ piles of \d+\. How many more does he need/.test(q))mine=String(ns[0]-ns[1]*ns[2]);
    else {bad++;console.log('BAD story not read',id,i,t)}

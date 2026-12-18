@@ -96,8 +96,8 @@
     return { lines: lines, why: SWHY[k] }; }
   /* Q6 two-step story orders (word3): d = [kind, x, y, z, who, what]; every line 8 words or fewer */
   function story2(d) { var n = SNAMES[d[4] % 6], t = STHINGS[d[5] % 5], k = d[0], x = d[1], y = d[2], z = d[3];
-    if (k === 0) return { lines: [n + ' loads ' + x + ' rows of ' + y + ' ' + t + '.', 'Then he adds ' + z + ' more.', 'How many ' + t + ' in all?'], why: 'Step 1: ' + x + '\u00a0×\u00a0' + y + '\u00a0=\u00a0' + x * y + '. Step 2: ' + x * y + '\u00a0+\u00a0' + z + '\u00a0=' };
-    if (k === 1) return { lines: [n + ' gets ' + x + ' boxes of ' + y + ' ' + t + '.', 'He uses ' + z + ' of them.', 'How many are left?'], why: 'Step 1: ' + x + '\u00a0×\u00a0' + y + '\u00a0=\u00a0' + x * y + '. Step 2: ' + x * y + '\u00a0−\u00a0' + z + '\u00a0=' };
+    if (k === 0) return { lines: [n + ' loads ' + x + ' rows of ' + y + ' ' + t + '.', 'Then he adds ' + z + ' more ' + t + '.', 'How many ' + t + ' in all?'], why: 'Step 1: ' + x + '\u00a0×\u00a0' + y + '\u00a0=\u00a0' + x * y + '. Step 2: ' + x * y + '\u00a0+\u00a0' + z + '\u00a0=' };
+    if (k === 1) return { lines: [n + ' gets ' + x + ' boxes of ' + y + ' ' + t + '.', 'He uses ' + z + ' ' + t + '.', 'How many are left?'], why: 'Step 1: ' + x + '\u00a0×\u00a0' + y + '\u00a0=\u00a0' + x * y + '. Step 2: ' + x * y + '\u00a0−\u00a0' + z + '\u00a0=' };
     if (k === 2) return { lines: [n + ' has ' + x + ' ' + t + '.', 'He gets ' + y + ' more.', z + ' wagons each get the same.', 'How many on each wagon?'], why: 'Step 1: ' + x + '\u00a0+\u00a0' + y + '\u00a0=\u00a0' + (x + y) + '. Step 2: ' + (x + y) + '\u00a0÷\u00a0' + z + '\u00a0=' };
     return { lines: [n + ' needs ' + x + ' ' + t + '.', 'He has ' + y + ' piles of ' + z + '.', 'How many more does he need?'], why: 'Step 1: ' + y + '\u00a0×\u00a0' + z + '\u00a0=\u00a0' + y * z + '. Step 2: ' + x + '\u00a0−\u00a0' + y * z + '\u00a0=' }; }
   /* X1 brackets first (expr5): the expression, its words, and the lesson's own why (walk: the part in ( ) first, then the rest) */
@@ -190,7 +190,7 @@
     m10: [['Take the zeros off.', 'Multiply the fact.', 'Put the zeros back on.'], '50 × 80: 5 × 8 = 40. 4000.'],
     m2: [['Row 1: times the ones digit.', 'Row 2: write a 0, times the tens.', 'Add the two rows.'], '23 × 14: 92 + 230 = 322.'],
     expr: [['Do the ( ) first.', 'No ( )? Times first, then + and −.', 'Then left to right.'], '(9 + 6) × 2: 15 × 2 = 30.'],
-    two: [['Step 1: find the hidden number.', 'Step 2: use it to answer.', 'Load the answer.'], '3 boxes of 5 nails. He uses 4. 15 − 4 = 11.'],
+    two: [['Step 1: find the hidden number.', 'Step 2: use it to answer.', 'Load the answer.'], '3 boxes of 5 nails. He uses 4 nails. 15 − 4 = 11.'],
     story: [['More came, or in all? Add.', 'Left, or how many more? Take away.', 'Load the answer.'], 'Avi has 30 nails. He uses 12. 30 − 12 = 18.']
   };
   var HOWD = {   /* The Stone Yard, adding and subtracting (D1-D4): the pieces trade as real ones do */
