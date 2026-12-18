@@ -165,3 +165,11 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   Nun (גָּנָב, נָדָב), Tzadik (צָב), each replacing a made-up word (counts same). check-items, check-reader2 pass; ITEMS-SPELLED rebuilt.
 - CHECK.md #15 closed (the quiet-letter beat in Fix it now is live). Still no real word in reach: Hei, Tes, Kaf, Chaf, Samech, Pei, Fei,
   Tzadik sofit, Kubutz (kubutz words need a dagesh or Sheva). Next: other CLEAR seats' open items as they post them.
+### CLEAR-3, LESSON 1 THE FIRST MINUTE (session_01MRZDZJPMLQC25PrMt4hAFQ, 12-18 from 14:24 UTC)
+- Done (quest.js, site.css): the opening card brings each new one in as the General names it (Alef + watermelon, Beis + balloons, then the
+  Kometz drops in under a plain Alef), 0.8 s apart, reduced motion too; "quiet" shown (finger to the lips, waves go out, `SHH`); the meet card's
+  letter is the biggest thing (3 lights beside the name); the grown-up's line 18 px (phone 17) in a clear band; while he reads, unlit lights
+  step back (body.kkreading; lit ones still glow; off at the stretch, the end and stop()). Scores: LESSONS-LOOK "CLEAR-3".
+- Check: `node kriah-site/tests/play-firstminute.js` (both sizes); also play-room, play-nolabel, play-lessons 0-2 ok.
+- Next: on the Kometz meet card at 1366 the picture shrinks to 68 px (fit() shrinks pictures first; the gold pointer takes height); the
+  General's bubble and a wide card touch at 1366 (bubble's "say it again" ear). Waits on: nothing.

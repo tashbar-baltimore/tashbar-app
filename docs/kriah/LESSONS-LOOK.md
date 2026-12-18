@@ -57,6 +57,20 @@ L35, 40, 43, 52, 58, 64 at 1366 and L40, 48, 63 at 390: the Hebrew on the stand 
   `site.css` `.kkrl .off{filter:brightness(.5) ...}` darkens the faint warm sprite `kk-room-chumash-light-off`. A pale sky needs the unlit light
   faint and warm, not darker (for example a per-room choice in rooms.json). Not changed here: the filter is shared by every room.
 
+## CLEAR-3: lesson 1's first minute, 2026-12-18 15:20 UTC (session_01MRZDZJPMLQC25PrMt4hAFQ)
+Played lessons 1-3 at 1366x768 and 390x844 (`play-lessons.js FROM=0 TO=2`, `play-firstminute.js`); looked at every screen below.
+Same content, same order (Alef, Beis, Kometz); only how it is shown changed (quest.js, site.css).
+
+| Screen | What he sees now | 1 next | 2 one gold | 3 no dead | 4 pictures | 5 one style | 6 phone | 7 Hebrew |
+|---|---|---|---|---|---|---|---|---|
+| L1 opening card | Alef comes onto the stand with the watermelon, then Beis with the balloons, then a plain Alef whose Kometz drops in, gold, as the General names each (0.8 s apart, with reduced motion too) | pass | pass (Start) | pass | pass | pass | pass | pass |
+| L1 meet Alef | the watermelon picture and the big Alef side by side; "Alef is quiet" with a finger to the lips, its sound waves going out; the 3 lights beside the name | pass | pass | pass | pass | pass | pass | pass (letter 171 px / picture 106 px; phone 135 / 98) |
+| L1 meet Beis, Kometz | same card; on the Kometz card the picture is small at 1366 (68 px: the gold pointer takes the height) | pass | pass | pass | pass | pass | pass | pass |
+| Every lesson card in a room | the lights he has not lit yet step back (opacity .42, the room a touch dimmer) while he reads; his lit ones still glow; back to full at the stretch and the end | pass | pass | pass | pass | pass | pass | pass |
+| Grown-up's line | 18 px (phone 17 px) in a taller, darker band with a gold top edge | pass | pass | pass | pass | pass | pass | pass |
+
+Open: the General's words bubble and a wide card touch at 1366 (the card's edge meets the bubble's "say it again" ear); the opening card is narrowed to stay clear.
+
 ## Lesson by lesson
 | # | Lesson | Text read | Played (390 / 1366) | What I saw / fixed / waits |
 |---|---|---|---|---|
