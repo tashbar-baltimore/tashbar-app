@@ -14,6 +14,8 @@ var FIT = 'Which word fits?';
 var AB = 'Build it. Use the adverb.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
+  /* CHECK2 (docs/v2-all/program/tworight.js, 2026-12-18): other right orders the tiles make */
+  alt2: {"We will go to the archive tomorrow.":["Tomorrow we will go to the archive."],"Nosson spoke quietly in the archive.":["Nosson spoke in the archive quietly."],"Yesterday we found the key.":["We found the key yesterday."],"We read the old newspaper slowly.":["Slowly we read the old newspaper."],"We cheered quietly.":["Quietly we cheered."],"Then Dovid found the ship.":["Dovid found the ship then."],"We walked home slowly.":["Slowly we walked home."],"Tomorrow we will go to the shul.":["We will go to the shul tomorrow."]},
   id: 'gr-g4-30', code: 'GRAM.L04.29',
   skill: 'I can find adverbs: how, when, where.',
   builds: 'Level 4, Lesson 29: good, better, best',

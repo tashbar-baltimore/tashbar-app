@@ -19,6 +19,8 @@ var FITV = 'Which verb fits?';
 var ADD = 'Build it. Show it going on.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
+  /* CHECK2 (docs/v2-all/program/tworight.js, 2026-12-18): other right orders the tiles make */
+  alt2: {"Tomorrow we will be sailing home.":["We will be sailing home tomorrow."],"The gulls were calling loudly.":["Loudly the gulls were calling."]},
   id: 'gr-g4-16', code: 'GRAM.L04.15',
   skill: 'I can use verbs that show an action going on.',
   builds: 'Level 4, Lesson 15: main and helping verbs',
