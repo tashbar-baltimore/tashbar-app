@@ -500,7 +500,9 @@ function toolCard(title, lead, o = {}) {
 }
 const SUBJ_IC = {MATH:'/pics/ycb-ic-math.webp', READ:'/pics/ycb-ic-reading.webp', WRIT:'/pics/ycb-ic-writing.webp', LANG:'/pics/ycb-ic-writing.webp', VOC:'/pics/ycb-ic-writing.webp', SCI:'/pics/ycb-ic-science.webp',
  LK:'/pics/ycb-ic-chumash.webp', HEB:'/pics/ycb-ic-chumash.webp', CHM:'/pics/ycb-ic-chumash.webp', SHEET:'/pics/ycw-ic-work.webp'};
-const subjIc = id => `<img src="${SUBJ_IC[String(id).split('.')[0]] || '/pics/ycw-ic-lessons.webp'}" alt="">`;
+const V2_IC = {math:'MATH', reading:'READ', kriyah:'READ', english:'LANG', writing:'LANG', science:'SCI', kodesh:'LK', 'chumash lab':'CHM', 'torah tracks':'LK'};   /* a 2.0 lesson (V2.<id>) shows its room's icon */
+const subjIc = id => { let k = String(id).split('.')[0]; if (k === 'V2') { const L = (typeof LESSONS !== 'undefined' ? LESSONS : []).find(l => 'V2.' + l.id === id); k = L ? V2_IC[String(L.subject).toLowerCase()] : ''; }
+ return `<img src="${SUBJ_IC[k] || '/pics/ycw-ic-lessons.webp'}" alt="">`; };
 const initials = n => String(n || '').split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
 const minsLeft = until => Math.max(0, Math.round((until - Date.now()) / 60000));
 const NEED = {stuck: n => `stuck: ${n} wrong in a row`, checkin: n => `missed the check ${n} times`, guess: () => 'guessing too fast', idle: n => `not working for ${n} minutes`};
@@ -555,16 +557,17 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
  const t = toolCard('Give Work', 'Give lessons to a class or to some boys. Make your own lessons and worksheets here too.'), body = t.querySelector('.tbody');
  body.innerHTML = '<p class="tnone">Loading...</p>';
  let C, cat, mine, sheets;
- const load = async () => { [C, cat, mine, sheets] = await Promise.all([api('crClasses'), api('crCatalog'), api('crLessons'), api('ycSheets')]); sheets = (sheets || []).filter(s => s.mine); };
+ const load = async () => { [C, cat, mine, sheets] = await Promise.all([api('crClasses'), api('crCatalog'), api('crLessons'), api('ycSheets'), loadLessons()]); sheets = (sheets || []).filter(s => s.mine); };
  try { await load(); } catch (e) { body.innerHTML = '<p class="tmsg">The school server did not answer. Try again in a minute.</p>'; return; }
  const boyName = {}; (C.boys || []).forEach(b => { boyName[b.id] = b.name; });
  const pick = {cls:null, out:new Set(), items:[], due:ymd(new Date()), need:{}};
  /* Lane 3 (HoS 2026-12-18): each piece is "Core: he has to do it" (a golden halo in his My Learning) or "Add-on: he can do it"; core by default for writing, math and reading. Sent as `need` (docs/world-home/patch-1.0-core-addon.md). */
- const needOf = id => pick.need[id] || (/^(READ|LANG|WRIT|MATH)\./.test(id) ? 'core' : 'addon'); let done = null, view = 'give', edit = null;
+ const needOf = id => pick.need[id] || (/^(READ|LANG|WRIT|MATH)\./.test(id) || (/^V2\./.test(id) && /^(math|reading|kriyah|english|writing)$/i.test((LESSONS.find(l => 'V2.' + l.id === id) || {}).subject || '')) ? 'core' : 'addon'); let done = null, view = 'give', edit = null;
  const LS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
  { const cs = C.classes || [], last = LS('tl2-gcls'); if (cs.length === 1) pick.cls = cs[0].id; else if (cs.some(c => c.id === last)) pick.cls = last; }   /* his class is already picked: one class, or the one he used last */
  if (pre && pre.cls) { const c0 = (C.classes || []).find(c => c.id === pre.cls); if (c0) { pick.cls = c0.id; if (pre.only) c0.sids.forEach(x => { if (x !== pre.only) pick.out.add(x); }); } }
- const all = () => [...(mine || []).map(l => ({id:'TCH.' + l.id, name:l.title, mark:'&#9733; '})), ...(sheets || []).map(s => ({id:s.skill, name:s.title, mark:''})), ...(cat || []).map(x => ({id:x[0], name:x[1], mark:''}))];
+ /* approved 2.0 lessons (lessons/LESSONS.json) are given as V2.<id>; 1.0 libApply takes them with their title (names), HoS 2026-12-18 */
+ const all = () => [...LESSONS.map(l => ({id:'V2.' + l.id, name:l.title + (l.grade != null ? ' (' + (Number(l.grade) === 0 ? 'K' : 'Gr ' + l.grade) + ')' : ''), mark:'', subj:l.subject})), ...(mine || []).map(l => ({id:'TCH.' + l.id, name:l.title, mark:'&#9733; '})), ...(sheets || []).map(s => ({id:s.skill, name:s.title, mark:''})), ...(cat || []).map(x => ({id:x[0], name:x[1], mark:''}))];
  const nameOf = id => (all().find(x => x.id === id) || {name:id}).name;
  const dayChip = (label, d) => `<button type="button" data-due="${d}" aria-pressed="${pick.due === d}">${label}</button>`;
  function giveView() {
@@ -631,7 +634,8 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
    else if (d.needid) pick.need[d.needid] = d.need === 'core' ? 'core' : 'addon';
    else if ('give' in d) { const cls = C.classes.find(c => c.id === pick.cls); b.disabled = true; msg('Giving...');
     const boys = cls.sids.filter(s => !pick.out.has(s)), groups = ['core', 'addon'].map(n => [n, pick.items.filter(id => needOf(id) === n)]).filter(x => x[1].length), said = [];
-    for (const [need, cards] of groups) { const r = await api('libApply', {action:'assign', boys, cards, due: pick.due, need}); said.push((need === 'core' ? 'Core: ' : 'Add-on: ') + r.msg); }
+    for (const [need, cards] of groups) { const names = {}; cards.filter(id => /^V2\./.test(id)).forEach(id => { const L = LESSONS.find(l => 'V2.' + l.id === id); if (L) names[id] = L.title; });
+     const r = await api('libApply', {action:'assign', boys, cards, due: pick.due, need, names}); said.push((need === 'core' ? 'Core: ' : 'Add-on: ') + r.msg); }
     done = {msg: said.join(' '), undo: {action:'unassign', boys, cards: pick.items.slice()}}; pick.need = {}; LS('tl2-grecent', [...pick.items, ...(LS('tl2-grecent') || []).filter(id => !pick.items.includes(id))].slice(0, 12)); pick.items = []; const q = t.querySelector('#gq'); if (q) q.value = ''; }
    else if ('undo' in d) { await api('libApply', done.undo); done = {msg:'Taken back.'}; }
    else if (d.new === 'lesson') { view = 'lesson'; edit = {id:'', title:'', intro:'', subject:'', qs:[]}; }
@@ -1342,7 +1346,7 @@ $('#out').addEventListener('click', () => { $('#mstep').hidden = true; document.
 let TODAY = null;
 async function loadToday(b) {
  try { TODAY = TODAY || await import('./royal/today.js');
-  const day = DEMO ? TODAY.normalizeDay(demoDay(b)) : await TODAY.loadDay(call, b.token);
+  const day = DEMO ? TODAY.normalizeDay(demoDay(b)) : await TODAY.loadDay(call, b.token, await loadLessons());   /* V2.<id> picks are approved 2.0 lessons */
   if (boy !== b) return; b.day = day; showDoor();
  } catch (e) { console.error('today', e); }
 }
@@ -1355,7 +1359,7 @@ function openToday(p, rooms) {
  const g = TODAY.openGarden(p, {day: boy.day, rooms,
   room: i => { g.el.hidden = true; back.hidden = false; if (ring3) ring3.goTo(i); },
   open: piece => {
-   const L = LESSONS.find(l => l.id === piece.id);
+   const L = TODAY.v2Lesson(piece.id, LESSONS) || LESSONS.find(l => l.id === piece.id);
    if (L) { const onDone = e => { const d = e.data || {}; if (d.tl2 === 'done') { window.removeEventListener('message', onDone); done(piece.id); } }; window.addEventListener('message', onDone); playLesson(L); return; }
    if (DEMO) { g.note('Preview: ' + piece.name + ' opens here.'); setTimeout(() => done(piece.id), 1400); return; }   /* the preview has no real lessons: it shows the gold mark */
    g.note(piece.name + ' is coming to 2.0');

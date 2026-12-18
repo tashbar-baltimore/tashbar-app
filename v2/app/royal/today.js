@@ -15,7 +15,11 @@ const IC = {MATH:'/pics/ycb-ic-math.webp', READ:'/pics/ycb-ic-reading.webp', LAN
  VOC:'/pics/ycb-ic-trades.webp', KODESH:'/pics/ycb-ic-chumash.webp', SHEET:'/pics/ycb-ic-worksheet.webp', GAME:'/pics/ycw-ic-games.webp', REVIEW:'/pics/ycw-ic-lessons.webp'};
 const SUBJ = {MATH:'Math', READ:'Reading', LANG:'Writing', WRIT:'Writing', SCI:'Science', SOC:'Social Studies', COMP:'Computing', ELEC:'Elective',
  VOC:'Vocational', KODESH:'Kodesh', SHEET:'Worksheet', GAME:'Game', REVIEW:'Review'};
-const CORE_BY_DEFAULT = {READ:1, LANG:1, WRIT:1, MATH:1};   /* the plan's default when a pick carries no mark */
+const CORE_BY_DEFAULT = {READ:1, LANG:1, WRIT:1, MATH:1};
+/* an approved 2.0 lesson his teacher gave him comes as V2.<its id on lessons/LESSONS.json> (1.0 libApply, HoS 2026-12-18); its room name gives its subject */
+const ROOM_SUBJ = {math:'MATH', reading:'READ', kriyah:'READ', english:'LANG', writing:'LANG', science:'SCI', 'social studies':'SOC', computing:'COMP',
+ electives:'ELEC', vocational:'VOC', kodesh:'KODESH', 'chumash lab':'KODESH', 'torah tracks':'KODESH', games:'GAME'};
+export const v2Lesson = (id, lessons) => { const m = /^V2\.(.+)$/.exec(String(id || '')); return m ? (lessons || []).find(l => l && l.id === m[1]) || null : null; };   /* the plan's default when a pick carries no mark */
 export const GARDEN_PIC = '/pics/kk-garden-open.webp', STOP_PIC = '/pics/ycw-k-stop.webp', GLOW_PIC = '/pics/ycw-k-board-glow.webp';
 
 const subjOf = p => { const s = String(p.subj || p.k || String(p.id || '').split('.')[0] || '').toUpperCase();
@@ -35,19 +39,20 @@ export function normalizeDay(raw) {
 
 /* until 1.0 sends ycMyDay: the same shape from what a boy can read today (sgMyDesk picks: Reading, Writing, Math are core, the rest add-ons;
    tdlToday lines: core). Today's-list lines come first, then picks, as the server lists them. */
-export function fromDeskAndList(desk, tdl) {
+export function fromDeskAndList(desk, tdl, lessons) {
  const core = [], addons = [];
  ((tdl && tdl.items) || []).forEach(it => { const g = it.game; for (let i = 0; i < (it.n || 0); i++) core.push({id: (g ? g.skill : 'TDL.' + it.k) + (it.n > 1 ? '#' + i : ''),
   name: g ? g.name : it.name, subj: it.k === 'KNOW' ? 'SCI' : it.k, kind: g ? 'game' : 'lesson', done: i < (it.c || 0)}); });
- ((desk && desk.picks) || []).forEach(p => { const s = subjOf(p), x = {id: p.id, name: p.name, subj: s, done: !!p.done, by: p.by};
+ ((desk && desk.picks) || []).forEach(p => { const L = v2Lesson(p.id, lessons), s = L ? (ROOM_SUBJ[String(L.subject).toLowerCase()] || 'REVIEW') : /^V2\./.test(String(p.id)) ? 'REVIEW' : subjOf(p),
+  x = {id: p.id, name: L ? L.title : p.name, subj: s, done: !!p.done, by: p.by};
   (p.need ? p.need === 'core' : CORE_BY_DEFAULT[s]) ? core.push(x) : addons.push(x); });
  return normalizeDay({core, addons});
 }
 
 /* ask the server for his day: ycMyDay first (the 1.0 plan), else what exists now. Never throws: no answer = nothing assigned. */
-export async function loadDay(call, token) {
+export async function loadDay(call, token, lessons) {
  try { const d = await call('ycMyDay', token); if (d && (d.core || d.addons)) return normalizeDay(d); } catch (e) {}
- try { const [desk, tdl] = await Promise.all([call('sgMyDesk', token).catch(() => null), call('tdlToday', token).catch(() => null)]); return fromDeskAndList(desk, tdl); }
+ try { const [desk, tdl] = await Promise.all([call('sgMyDesk', token).catch(() => null), call('tdlToday', token).catch(() => null)]); return fromDeskAndList(desk, tdl, lessons); }
  catch (e) { return normalizeDay(null); }
 }
 
@@ -123,11 +128,11 @@ function style() { if (css) return; css = true; const s = document.createElement
 @media (prefers-reduced-motion:reduce){.tgp.core .tghalo,.tgp.core .tgarrow,.tgin{animation:none}.tgdn .tgglow{transition:none}}`; document.head.appendChild(s); }
 
 const e = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const piece = (p, i, kind) => `<button type="button" class="tgp ${kind}${p.done ? ' done' : ''} tgin" style="animation-delay:${(kind === 'core' ? 120 : 380) + i * 90}ms" data-tgp="${e(p.id)}"
- aria-label="${e(p.subjName + ': ' + p.name + (p.done ? ', done' : kind === 'core' ? ', for today' : ''))}">
+const piece = (p, i, kind, first) => `<button type="button" class="tgp ${kind}${p.done ? ' done' : ''} tgin" style="animation-delay:${(kind === 'core' ? 120 : 380) + i * 90}ms" data-tgp="${e(p.id)}"
+ aria-label="${e((first ? 'Start here. ' : '') + p.subjName + ': ' + p.name + (p.done ? ', done' : kind === 'core' ? ', for today' : ''))}">
  <span class="tgst">${kind === 'core' ? '<span class="tghalo" aria-hidden="true"></span><span class="tgarrow" aria-hidden="true"></span>' : ''}
  <img class="tgic" src="${IC[p.subj] || IC.REVIEW}" alt=""><span class="tgmark" aria-hidden="true">&#10003;</span>${kind === 'core' ? `<img class="tgstop" src="${STOP_PIC}" alt="">` : ''}</span>
- <span class="tgplate"><small>${e(p.subjName)}</small><b>${e(p.name)}</b></span></button>`;
+ <span class="tgplate"><small>${first ? 'Start here · ' : ''}${e(p.subjName)}</small><b>${e(p.name)}</b></span></button>`;
 
 /* the garden: draws into `host` (the My Learning page). o: {day, rooms:[[name, pic], ...], open(piece), room(i)} */
 export function openGarden(host, o) {
@@ -137,7 +142,7 @@ export function openGarden(host, o) {
   g.innerHTML = `<div class="tgbg" style="background-image:url(${GARDEN_PIC})"></div><div class="tgglow" style="background-image:url(${GLOW_PIC})"></div>
   <div class="tghead"><h1>My Learning</h1>${day.total ? `<div class="tgdots" role="img" aria-label="${day.done} of ${day.total} done">${day.core.map(p => `<i class="${p.done ? 'on' : ''}"></i>`).join('')}</div>` : ''}</div>
   <div class="tgadd">${day.addons.map((p, i) => piece(p, i, 'add')).join('')}</div>
-  <div class="tgcore">${day.core.map((p, i) => piece(p, i, 'core')).join('')}</div>
+  <div class="tgcore">${day.core.map((p, i) => piece(p, i, 'core', p === day.core.find(x => !x.done))).join('')}</div>
   <nav class="tgrest" aria-label="More to learn">${(o.rooms || []).map((r, i) => `<button type="button" data-tgr="${i}"><img src="${e(r[1])}" alt="">${e(r[0])}</button>`).join('')}</nav>
   <div class="tgnote" aria-live="polite"></div>`; };
  draw(); host.appendChild(g);
