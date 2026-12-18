@@ -350,7 +350,7 @@ function miss(it, el) {
   const h = H.howTo(it), w = $('#why'); w.hidden = false; $('#panel').style.visibility = 'hidden';
   const said = (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : op === 'hop' && inp.made != null ? 'You made ' + inp.made + '. ' : (op === 'stretch' || op === 'div') && it.sent ? 'You wrote ' + it.sent + '. ' : '';
   if (loadLine) {   /* the wagon shows it: one short line, then on (the steps stay behind How to do it) */
-    w.classList.add('yd-short'); w.innerHTML = '<div class="yd-missline"><h3>' + esc(loadLine) + '</h3>' + go('Got it', 'gotit') + '</div>';
+    w.classList.add('yd-short'); w.innerHTML = '<div class="yd-missline"><h3>' + (loadLine.indexOf('\n') >= 0 ? loadLine.split('\n').map(l => '<span class="yd-step">' + esc(l) + '</span>').join('') : esc(loadLine)) + '</h3>' + go('Got it', 'gotit') + '</div>';
     S.speak(loadLine);
   } else {
     w.classList.remove('yd-short');
