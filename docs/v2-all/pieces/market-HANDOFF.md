@@ -4,7 +4,7 @@
 Done: the lesson list (program.json: K long, where; L1 clock, coins, meas, shp, graph; L2 time1, money1, money2, len1, len2, geo1, data1;
 L3 time3, meas3a, per3, unit3, geo3; L4 ang5, shp5, unit5, area5, plot5, grid5; L6-8 stat7, area7, circ8, geo8 and the planned ones;
 not mine: half = GAME7, vol6/cgrid6/conv6 = Builders' Yard, scale8 = Sky Bridges); the design `market.md`; the picture order
-`docs/art-orders/GAME8-MARKET.md` (8 lines, to send).
+`docs/art-orders/GAME8-MARKET.md` (8 lines, Gmail draft ready, not sent).
 Next (exact): build street 1 on the shared kit in `v2/app/games/market/` from library pictures: levels K long, L1 clock, L1 coins first
 (then K where, L1 meas, shp, graph), a bank with a judge (MARKETBANK, like TOWERBANK), a test `v2/tests/market.js`, HALF.map lines.
 Waits on: the picture order being sent (the image account's address is not in this repository; HOS QUESTION if no session has it:
@@ -46,5 +46,11 @@ over the picture order; then fix MARKET-1's notes. After it passes: Level 2 shop
 - The ribbons: code-drawn satin bars until `mkt-ribbon` (order 6). The cubes: code-drawn red squares until `mkt-cube` (order 8).
 - The signs (Level 1 shapes): code-drawn wooden polygons (the shape is the math model); the shop fronts (order 5) will frame them.
 - The wagon on the road: Eli's face in a circle until `mkt-wagon` (order 1).
-- The street map: floating picture buttons, not yet the Royal Road ring (RULES 19).
-- The wagon: none yet (order 1); until then the street progress is the row of shop lights (light only, code).
+
+## 2026-12-18 07:40 UTC (session_01T4M7XpjQpivZFWitVuFTd3)
+Done: the street map now floats on the Royal Road ring (RULES 19, `v2/app/royal/ring.js`): each shop is its library icon on the ring,
+the front shop shows its name, level and stars, arrows turn it, a tap on the front shop opens it; plain rows if WebGL fails (`.noring`).
+`v2/tests/market.js` checks the map. Looked at 1366 and 390. The picture order is a Gmail DRAFT in the 2.0h account to the HoS
+(subject "Picture order GAME8 Market Street"), not sent: waits on someone sending it. Order file marked "draft ready".
+Next (exact): fix MARKET-1's notes when they come; after it passes, Level 2 shops (time1, money1, money2, len1, len2, geo1, data1);
+when order pictures arrive (Art Inbox, issue #1489), swap each stand-in above and add catalog rows by hand (not tools/art-catalog.js).

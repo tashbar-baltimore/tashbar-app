@@ -183,3 +183,20 @@ body { font-family: 'Andika', system-ui, sans-serif; background: #2b2118; color:
 .mk-swoop .mk-paint { animation: mk-swoop 1s ease; }
 @keyframes mk-swoop { 40% { transform: scale(1.12) translateX(-3%); } 100% { transform: none; } }
 .gk-still .mk-wagon, .gk-still .mk-trick { animation: none !important; }
+
+/* the street map on the Royal Road ring (RULES 19) */
+.mk-map { display: block; }
+.mk-rcv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mk-maphead { position: absolute; top: 14px; left: 0; right: 0; text-align: center; pointer-events: none; }
+.mk-maphead h1 { margin: 0; font-size: 44px; color: #fff; text-shadow: 0 3px 0 #6b3d0e, 0 0 18px rgba(0,0,0,.45); }
+.mk-maphead .mk-sub { display: inline-block; background: rgba(255,250,238,.9); border-radius: 14px; padding: 4px 14px; }
+.mk-rname { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); text-align: center; background: rgba(255,250,238,.93); border-radius: 16px; padding: 6px 18px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.mk-rname b { display: block; font-size: 26px; color: #3a2410; } .mk-rname span { font-size: 17px; color: #6b5a3a; }
+.mk-rarrow { position: absolute; top: 50%; transform: translateY(-50%); width: 54px; height: 54px; border-radius: 50%; border: 0; background: rgba(255,250,238,.85); font-size: 34px; line-height: 1; cursor: pointer; color: #6b3d0e; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.mk-rarrow.l { left: 14px; } .mk-rarrow.r { right: 14px; }
+.mk-story { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); margin: 0; }
+.mk-map #flat { display: none; }
+.mk-map.noring .mk-rcv, .mk-map.noring .mk-rarrow, .mk-map.noring .mk-rname { display: none; }
+.mk-map.noring #flat { display: flex; position: absolute; top: 120px; left: 50%; transform: translateX(-50%); width: min(92vw, 760px); background: rgba(255,250,238,.93); border-radius: 22px; padding: 16px; }
+.mk-shop i { background-size: contain; background-repeat: no-repeat; background-color: #fff8ea; }
+@media (max-width: 760px) { .mk-maphead h1 { font-size: 34px; } .mk-rname b { font-size: 21px; } .mk-rarrow { width: 44px; height: 44px; font-size: 28px; } }
