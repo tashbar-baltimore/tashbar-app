@@ -187,3 +187,12 @@ PROMPT-V6 section 2 step 3.1, lowest level first: the four Level 2 math lessons 
 - Also fixed: half.js's placeholder test used g2-math/add1, which opens D1 since YARD-3, so it failed; it now takes the first lesson on any game's Coming soon list. The sky-bridges map lines it reported were 2G2's (fixed by them since).
 - Checks: yard-screen-check all 5,239 keys 0 bad (Q6 read from the story words; it fails a share that is not even); `YARD_ONLY=taps:Q4,Q5,Q6` OK; looked at Q5 (1366, 390 miss) and Q6 (1366, 390 miss): no page errors. Coming soon: Yard 37 -> 34.
 - EXACT NEXT STEP: rem3 (plan above), then Level 4: g4-math add5, sub5, pv5a-d, mul5a-c, div5a-b, word5, expr5, efr5, afr5, mix5 (read each lesson first). YARD-CS1 and YARD-CS2 wait for review.
+
+## YARD-CS3: four Level 4 Coming soon lessons (2G, session_01WBvMX3YfcFpjcXnA5rMbgf, 2026-12-18 06:40-07:20 UTC)
+- Q7 Multiply by tens and hundreds (g4-math/mul5a, MATH.OPS.L05.08, 199 orders): 6 × 40, 5 × 400, 70 × 90, 47 × 80; miss is mul5a's way ('7 × 9 = 63. 63 × 100 = 6300.').
+- Q8 Up to 4 digits × 1 digit (mul5b, MATH.OPS.L05.01, products below 10,000, at least one carry): miss is the column way (as Q5).
+- Q9 Two digits × two digits (mul5c, MATH.OPS.L05.09, 216 orders, products below 10,000): miss is mul5c's rows ('Row 1: 13 × 4 = 52. Row 2: 13 × 50 = 650. Add: 702.'), RULES 18.
+- X1 Brackets first (expr5, MATH.OPS.L05.13, 154 orders): expr5's seven kinds (a − (b + c), m × (b + c), (x − s) ÷ d, (a + b) × m, a × b ± c × d, a − b + c left to right); miss is expr5's walk ('First 2 + 2 = 4. Then 6 × 4 = 24.'). No cubes or slabs (answers below 100).
+- Checks: yard-screen-check all 5,879 keys 0 bad (X1 worked by evaluating the expression on the card, an independent way); taps Q7, Q8, Q9, X1; looked at Q9 (1366 miss) and X1 (390, 1366 miss): no page errors. Coming soon: Yard 34 -> 30.
+- half.js: my placeholder fix passes (g3-math/rem3 -> picture, Coming soon, Finish). Its one FAIL now is The Switch Yard's map lines (grammar g5-15, g3-61, ... rungs ready but not in HALF.map): seat 3G's, told in LANES.
+- EXACT NEXT STEP: division with a remainder (g3-math rem3, g4-math div5a, div5b, word5): one new move for all four (deal onto k wagons; what is left goes on the ground: two answers, each and left over). Then add5, sub5, pv5a-d (numbers past 9,999: the place chart planned in YARD-3 step 3), then the fraction lessons (efr5, afr5, mix5) and Level 5 (a different game may fit fractions better: ask GDIR in LANES).
