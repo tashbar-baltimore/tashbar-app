@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app origin/main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 5,
+  "playedVersion": 6,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can prove my answer with details and examples from the text, both when the story says it outright and when I have to figure it out from clues.",
@@ -799,9 +799,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 6,
+  "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -869,14 +869,6 @@
     "ok": "yes"
    },
    {
-    "q": "Does this fit what you already know about Tzvi Hirsch?",
-    "ok": "yes"
-   },
-   {
-    "q": "Does this fit what you know about Yehuda?",
-    "ok": "yes"
-   },
-   {
     "q": "What kind of boy is Tzvi Hirsch? Say it with proof.",
     "ok": "yes"
    },
@@ -902,7 +894,8 @@
    },
    {
     "q": "Was the word an easy one for Yossi?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "How did Yossi's little brother feel when the judge nodded?",
@@ -923,6 +916,16 @@
    {
     "q": "Which one does the story say right out, with no figuring?",
     "ok": "yes"
+   },
+   {
+    "q": "What does this show again about Tzvi Hirsch?",
+    "ok": "yes",
+    "note": ""
+   },
+   {
+    "q": "What does this show again about Yehuda?",
+    "ok": "yes",
+    "note": ""
    }
   ],
   "mustFix": [],

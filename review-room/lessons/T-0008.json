@@ -20,9 +20,9 @@
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
   "lastChanged": "2026-12-18",
-  "playedVersion": 4,
+  "playedVersion": 5,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedDate": "2026-12-18"
  },
  "skill": {
   "iCan": "I can pick the evidence that proves a point best, and leave out facts that are true but prove nothing.",
@@ -647,9 +647,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 5,
+  "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -666,11 +666,13 @@
    },
    {
     "q": "Every borrower must bring a guarantor. Does that mean Mr. Abergel does not trust borrowers? What does he say?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Families must sign a card. Does the gabbai distrust them? What does he say?",
-    "ok": "yes"
+    "ok": "yes",
+    "note": ""
    },
    {
     "q": "Yoni's point: a loan helps a person stand on his own feet again. Which detail proves it best?",

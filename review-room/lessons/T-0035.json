@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7 step of the 'How texts are built' ladder. He reads a whole library article, The Polio Pioneers (the 1954 vaccine trial), section by section, and explains how each major section adds to the whole and to its ideas: the opening scene and big question, the problems, the plan, the answer, and an ending that returns to the children. He picks, then proves it with the sentences.",
  "meta": {
   "jobId": "T-0035",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
@@ -312,11 +312,11 @@
    "ask": {
     "q": "How does the start of section 3 answer section 2?",
     "choices": [
-     "It tells how the bottles were marked.",
+     "It tells how the bottles were marked with code numbers.",
      "It shows half the children got no help, so the trial was unfair.",
-     "It fixes the place problem: both groups lived side by side."
+     "It puts both halves in the same areas, so place can't fool it."
     ],
-    "answer": "It fixes the place problem: both groups lived side by side.",
+    "answer": "It puts both halves in the same areas, so place can't fool it.",
     "proof": [
      "In many areas, half of the children received the real vaccine, and half received a shot that looked exactly the same but contained nothing that could protect them."
     ],
@@ -801,7 +801,8 @@
    "Because: answer is now 'built to answer one big question, step by step', which the question sentence proves; 'Here was the problem.' replaced by a detail tile.",
    "Hints that pointed at the proof ('starts with But', 'the word Because', 'first word of paragraph 3') rewritten to teach the move.",
    "Tomorrow Q2: right choice reworded as a conclusion (the facts come from careful study).",
-   "v3 15 Dec 2026: fresh-review must-fixes applied (check, case and tomorrow wrong choices, tomorrow ending question, picture, numbers)."
+   "v3 15 Dec 2026: fresh-review must-fixes applied (check, case and tomorrow wrong choices, tomorrow ending question, picture, numbers).",
+   "v4 18 Dec 2026: odd-shape choices rewritten (MISTAKES 114): \"How does the start of section 3 answer section 2?\": It tells how the bottles were marked. / It shows half the children got no help, so the trial was unfair. / It fixes the place problem: both groups lived side by side. -> It tells how the bottles were marked with code numbers. / It shows half the children got no help, so the trial was unfair. / It puts both halves in the same areas, so place can't fool it."
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -926,6 +927,9 @@
   "notes": [
    "The polio article is built section by section with a link question each time; the train tip carries the idea.",
    "The case and last article test section jobs alone."
+  ],
+  "changedQs": [
+   "How does the start of section 3 answer section 2?"
   ]
  }
 }
