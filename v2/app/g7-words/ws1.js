@@ -19,7 +19,7 @@ SENT: {
  fraction: 'One half is a ___.', fracture: 'He fell and got a ___ in his arm.', fragile: 'Eggs are ___, so carry them gently.', fragment: 'We found a ___ of the broken plate.'
 },
 CLUE: { respiration: 'breathing', fracture: 'a crack in a bone', fragile: 'easy to break', perspire: 'to sweat', flexible: 'easy to bend', fragment: 'a small broken piece' },
-RHY: [ ['correct', ['reflect', 'deflect'], ['reflex', 'fraction']], ['action', ['fraction', 'traction'], ['fracture', 'active']], ['fire', ['inspire', 'perspire'], ['fear', 'spirit']] ],
+RHY: [ ['correct', ['reflect', 'deflect'], ['crack', 'fraction']], ['action', ['fraction', 'traction'], ['fracture', 'active']], ['fire', ['inspire', 'perspire'], ['fear', 'spirit']] ],
 warm: [ ['manageable', 'The homework was long but manageable.'], ['safety', 'Wear a helmet for safety.'] ],
 review: [ ['beginning', 'This is the beginning of the story.'], ['visited', 'We visited Bubby and Zeidy.'] ],
 heart: [ ['bruise', 'I got a bruise on my knee.'], ['receipt', 'Keep the receipt from the store.'] ],
@@ -40,7 +40,7 @@ who: { kind: 'who', say: 'How do you spell "fragment"? Who’s right?', show: '<
  why: 'frag + ment: frag means break. <b>fragment</b>.', pay: 'Chaim used frag!', hint: 'A broken piece: frag + ment.' },
 we3: { w: 'respiration', hint: 'It is re, then spir, then a, then tion.' },
 par: { who: 'Yaakov', pic: '/pics/boiled-egg-cut-in-half-shell.webp', alt: 'Two whole eggs and one boiled egg cut in half',
- text: 'I dropped the eggs on the way home. They were so fragil! One shell broke into a fragmint. I did not get a frakture, but I had to rest. I sat down to reflekt. Next time I will carry them in a flexable bag. Abba said I kept a good spirrit.',
+ text: 'I dropped the eggs on the way home. They were so fragil! One shell broke into a fragmint. I did not get a frakture, but my hand hurt. I sat down to reflekt. Next time I will carry them in a flexable bag. Abba said I kept a good spirrit.',
  fix: [['fragil', 'fragile'], ['fragmint', 'fragment'], ['frakture', 'fracture'], ['reflekt', 'reflect'], ['flexable', 'flexible'], ['spirrit', 'spirit']] },
 oops: { say: 'Eli spelled fraction as frakshun. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
  wrote: 'One half is a <b>frakshun</b>.', opts: ['The root is fract: fraction.', 'Fraction starts with v.', 'Fraction ends in ice.'], right: 0, n: 'c',

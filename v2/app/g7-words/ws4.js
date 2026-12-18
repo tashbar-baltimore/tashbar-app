@@ -22,7 +22,7 @@ SENT: {
  photograph: 'Zeidy has an old ___ of his father.', photocopy: 'Make a ___ of the page.', photographer: 'The ___ took our class picture.', photosynthesis: 'Plants make food by ___.'
 },
 CLUE: { synchronize: 'to make things happen at the same time', autobiography: 'the story of your own life, written by you', microbe: 'a living thing too small to see', photosynthesis: 'how plants use light to make food', chronic: 'lasting a long time', automatic: 'it works by itself' },
-RHY: [ ['rope', ['microscope', 'telescope'], ['ripe', 'microbe']], ['wave', ['microwave', 'cave'], ['wove', 'automatic']], ['phone', ['microphone', 'telephone'], ['fun', 'photo']] ],
+RHY: [ ['rope', ['microscope', 'telescope'], ['ripe', 'stop']], ['wave', ['microwave', 'cave'], ['wove', 'automatic']], ['phone', ['microphone', 'telephone'], ['fun', 'photo']] ],
 warm: [ ['proceed', 'Please proceed to the next room.'], ['access', 'You need a key to get access.'] ],
 review: [ ['capable', 'He is capable of hard math.'], ['concept', 'Fractions are a hard concept.'] ],
 heart: [ ['schedule', 'Check the class schedule.'], ['soldier', 'The soldier stood guard.'] ],
@@ -36,14 +36,14 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
 teach: [
  { label: 'chron', title: 'Watch me spell <em>chronological</em>.', parts: ['chron', 'o', 'logical'], notes: ['Root: <b>chron</b>, time. Ch says k.', 'Then the letter <b>o</b>.', 'Then <b>logical</b>.'], end: 'chron + o + logical: chronological. In time order.' },
  { label: 'auto', title: 'Now <em>automatic</em>.', parts: ['auto', 'matic'], notes: ['Root: <b>auto</b>, self.', 'Then <b>matic</b>.'], end: 'auto + matic: automatic. It works by itself.' },
- { label: 'micro', title: 'Now <em>microbe</em>.', parts: ['micro', 'be'], notes: ['Root: <b>micro</b>, small.', 'Then <b>be</b>, from bio: life.'], end: 'micro + be: microbe. A small living thing.' }
+ { label: 'micro', title: 'Now <em>microbe</em>.', parts: ['micro', 'be'], notes: ['Root: <b>micro</b>, small.', 'Then <b>be</b>. It comes from bio: life.'], end: 'micro + be: microbe. A small living thing.' }
 ],
 who: { kind: 'who', say: 'How do you spell "photocopy"? Who’s right?', show: '<p class="spsent">Make a ___ of the page.</p>',
  opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'photocopy' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'fotocopy' } ], right: 0, c: 'photocoppy',
  why: 'Photo starts with ph: <b>photocopy</b>.', pay: 'Naftali wrote ph!', hint: 'Photo is spelled with ph.' },
 we3: { w: 'synchronize', hint: 'It is syn, then chron, then ize.' },
 par: { who: 'Dani', pic: '/pics/blood-cells-in-vessel.webp', alt: 'A drawing of the inside of a blood vessel with many tiny cells floating in it',
- text: 'In science we used a microskope. We looked at a tiny mikrobe. Our teacher used a microfone so we could hear. Then we took a fotograph of the cells. We wrote our notes in cronological order. Nothing was automatik: we did it all by hand.',
+ text: 'In science we used a microskope. We looked at a tiny mikrobe. Our teacher used a microfone so we could hear. Then we took a fotograph of the cells. We wrote our notes in cronological order. Nothing was automatik. We did it all by hand.',
  fix: [['microskope', 'microscope'], ['mikrobe', 'microbe'], ['microfone', 'microphone'], ['fotograph', 'photograph'], ['cronological', 'chronological'], ['automatik', 'automatic']] },
 oops: { say: 'Chaim spelled chronic as cronic. Why is it wrong?', pic: '/pics/core-f-cast-chaim.webp', alt: 'Chaim',
  wrote: 'He has a <b>cronic</b> cough.', opts: ['The root chron has an h: chronic.', 'Chronic starts with s.', 'Chronic ends in ick.'], right: 0, n: 'h',

@@ -18,8 +18,8 @@ SENT: {
  capture: 'The bear tried to ___ a fish.', capable: 'He is ___ of doing hard math.', capacity: 'The bus has a ___ of forty seats.', captive: 'The bird was kept ___ in a cage.',
  accept: 'Please ___ this gift.', except: 'Everyone came ___ Moshe.', concept: 'Fractions are a hard ___ to learn.', intercept: 'He jumped up to ___ the pass.', receptive: 'The class was ___ to the new idea.'
 },
-CLUE: { capacity: 'how much something can hold', revoke: 'to take back a right', vocabulary: 'all the words you know', intercept: 'to catch something on its way', captive: 'kept and not free', concept: 'an idea' },
-RHY: [ ['nap', ['cap', 'map'], ['nip', 'cape']], ['joke', ['provoke', 'revoke'], ['jock', 'vocal']], ['slept', ['accept', 'except'], ['sleep', 'capture']] ],
+CLUE: { capacity: 'how much something can hold', revoke: 'to take back a right', vocabulary: 'all the words you know', intercept: 'to stop a pass before it arrives', captive: 'kept and not free', concept: 'an idea' },
+RHY: [ ['nap', ['cap', 'map'], ['nip', 'cape']], ['joke', ['provoke', 'revoke'], ['job', 'vocal']], ['slept', ['accept', 'except'], ['sleep', 'capture']] ],
 warm: [ ['flexible', 'A rubber band is flexible.'], ['fraction', 'One half is a fraction.'] ],
 review: [ ['success', 'The siyum was a big success.'], ['exceed', 'Do not exceed the speed limit.'] ],
 heart: [ ['sword', 'The old sword hung on the wall.'], ['doubt', 'I have no doubt that you can do it.'] ],

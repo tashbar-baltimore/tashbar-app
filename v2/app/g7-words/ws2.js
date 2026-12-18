@@ -34,14 +34,14 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
 teach: [
  { label: 'cede', title: 'Watch me spell <em>precede</em>.', parts: ['pre', 'cede'], notes: ['Prefix: <b>pre</b>, before.', 'Root: <b>cede</b>, go.'], end: 'pre + cede: precede. Go before.' },
  { label: 'ceed', title: 'Now <em>succeed</em>.', parts: ['suc', 'ceed'], notes: ['Only three words end in <b>ceed</b>.', 'Exceed, proceed, succeed.'], end: 'suc + ceed: succeed.' },
- { label: 'cess', title: 'Now <em>success</em>.', parts: ['suc', 'cess'], notes: ['The thing word uses <b>cess</b>.', 'Succeed, success.'], end: 'suc + cess: success.' }
+ { label: 'cess', title: 'Now <em>success</em>.', parts: ['suc', 'cess'], notes: ['The name of the thing uses <b>cess</b>.', 'Succeed, success.'], end: 'suc + cess: success.' }
 ],
 who: { kind: 'who', say: 'How do you spell "recede"? Who’s right?', show: '<p class="spsent">The water will ___ when the tide goes out.</p>',
  opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'recede' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'receed' } ], right: 0, c: 'recead',
  why: 'Only exceed, proceed and succeed use ceed. <b>recede</b>.', pay: 'Eli knew the three!', hint: 'Is it one of the three ceed words?' },
 we3: { w: 'proceed', hint: 'It is pro, then ceed.' },
 par: { who: 'Pinny', pic: '/pics/chick-hatching-egg.webp', alt: 'A baby chick coming out of a brown egg',
- text: 'We watched a chick hatch. The proces was slow. First the shell had a crack. Then the chick tried to succede. Each crack had to preceed the next. At last it got axess to the air. What a sucess! We waited for resess to tell our friends.',
+ text: 'We watched a chick hatch. The proces was slow. First the shell had a crack. Then the chick tried to succede. One crack had to preceed the next. At last it got axess to the air. What a sucess! We waited for resess to tell our friends.',
  fix: [['proces', 'process'], ['succede', 'succeed'], ['preceed', 'precede'], ['axess', 'access'], ['sucess', 'success'], ['resess', 'recess']] },
 oops: { say: 'Avi spelled proceed as procede. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
  wrote: 'Please <b>procede</b> to the next room.', opts: ['Proceed is one of the three ceed words.', 'Proceed starts with b.', 'Proceed ends in ss.'], right: 0, n: 'e',
