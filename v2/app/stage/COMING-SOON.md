@@ -127,6 +127,12 @@ Each lesson below is built and passes its check, then shows its game’s picture
 | grammar/g6-8 | GRAM.L06.08 |
 | grammar/g6-9 | GRAM.L06.09 |
 
+## The Case Files (seat 3G2): 1
+
+| Lesson | Skill code |
+|---|---|
+| grammar/g6-36 | MECH.L06.02 |
+
 ## word-tower: 4
 
 | Lesson | Skill code |

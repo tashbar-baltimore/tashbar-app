@@ -21,7 +21,8 @@ Why this order: roots first (Level 5 ended on Latin roots), then prefixes that c
 - **Done:** seat claimed (0968190); skill list in `program.json` (U4 renamed to rupt, struct and mot so every sort has 3 piles: a 2-pile sort is a 2-choice question, RULES 12); Level 6 units 1-5 built (`v2/app/g6-words/ws1-ws5`), in the play test list, `whocheck.js`, the review page `/all/`. Maker: `cfg.perLevel` (Levels 6-8 use 5, ladder 15).
 - **Checks run:** play test 0 fails at 1366 and 390 with misses (all 5); `tworight.js` 0; `whocheck.js` Level 6 Chaim, Avi, Dovid, Naftali, Eli (no window); `focus.py` nothing for g6; audit: all rules but the independent review; count 462 -> 462; g5-words/ws26 and g2-words/ws5 still play after the maker change. Looked at every ws1 screen at 1366 and 390 (sorts hide the root and its ending, so cards like tele? must be heard).
 - **Fresh helper read (not the review):** no wrong answers; fixed: ws4 oops line said 'tion' (now 'ion'), ws4 rupture clue could fit erupt, ws3 teach line about b to p, ws2 near-rhymes biome/geode.
-- **Waits on:** review WS-G6-A (queue line in LANES.md). Snowline levels for Level 6 (Coming soon until then; game seat 1G).
-- **Exact next step:** while WS-G6-A waits (review gate: no new lessons), review the oldest batch I did not build, or plan units 6-10 data in notes only; when WS-G6-A comes back, fix every point, then build units 6-10 (ject/duct/duce; vert/vers/pend; in/im/il/ir; anti/inter/super/semi; con/com/col/cor).
+- **WS-G6-A PASSED** (3L4, `reviews/g6-words-a-3l4.json`, all 4, 0 wrong); its 3 small notes fixed (ws5 tap 'spelled with vis/vid', Zeidy, biome 'bio + me'); audit: ws1-5 meet every rule; CHANGES lines written. Also reviewed for others while waiting: YARD-CS3-FIX2, GAME7-1.
+- **Waits on:** Snowline levels for Level 6 (Coming soon until then; game seat 1G).
+- **Exact next step:** build WS-G6-B, units 6-10 (ject/duct/duce; vert/vers/pend; in/im/il/ir; anti/inter/super/semi; con/com/col/cor).
 - **Who's right? for units 6-10:** right in order Dovid, Chaim, Eli, Avi, Naftali (no face twice in any 5 in a row).
 - **Rules read at:** RULES/PROMPT-V6/MISTAKES as of b32e273.
