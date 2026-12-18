@@ -746,9 +746,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 6,
+  "date": "2026-12-18",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 4, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths, Ari's help said as a conclusion.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
@@ -847,15 +847,15 @@
     "ok": "yes"
    },
    {
-    "q": "How were Ezra and Yitzy different at the start?",
-    "ok": "yes"
-   },
-   {
     "q": "How did Ezra change Yitzy?",
     "ok": "yes"
    },
    {
     "q": "How did Yitzy change Ezra?",
+    "ok": "yes"
+   },
+   {
+    "q": "How were Ezra and Yitzy different at the start?",
     "ok": "yes"
    }
   ],

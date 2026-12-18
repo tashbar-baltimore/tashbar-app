@@ -4,7 +4,7 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 2 step (new). He reads a little story and a poem that tell about the same thing, rain on the sukkah, and fills a side-by-side card: what is the same, what only the story tells, what only the poem tells. Then two short pairs of stories: one with help, one alone.",
  "meta": {
   "jobId": "T-0037",
-  "version": 6,
+  "version": 7,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
@@ -562,8 +562,8 @@
      "q": "What is the same in both stories?",
      "choices": [
       "In both, Yossi loses his mitten.",
-      "In both, his dog finds it.",
-      "In both, Abba finds it."
+      "In both, the dog finds it.",
+      "Abba finds it in both stories."
      ],
      "answer": "In both, Yossi loses his mitten.",
      "proof": [
@@ -581,7 +581,7 @@
       "choices": [
        "In both, Tuvia loses his hat.",
        "In both, Zeidy finds it.",
-       "In both, his cat finds it."
+       "His cat finds it in both stories."
       ],
       "answer": "In both, Tuvia loses his hat.",
       "proof": [
@@ -655,7 +655,7 @@
      "choices": [
       "Both times, Avi bakes with Abba.",
       "Both times, the challah is big.",
-      "Both times, the challah is flat."
+      "Both times, Abba bakes alone."
      ],
      "answer": "Both times, Avi bakes with Abba.",
      "proof": [
@@ -780,12 +780,10 @@
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 5,
+  "scoredVersion": 6,
   "date": "2026-12-18",
   "notes": "Good side-by-side of a story and a poem, with same/only/ending asks provable from one page. Last case and tomorrow test same and different.",
-  "wrongAnswers": [
-   "What is the same in both stories? (nextDay proof key)"
-  ],
+  "wrongAnswers": [],
   "proofCheck": [
    {
     "q": "How does Shmuli feel?",
@@ -849,47 +847,44 @@
     "ok": "yes"
    },
    {
-    "q": "What is the same in the story and the poem? Say it with proof.",
+    "q": "What is different in the two stories?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is different in the two stories?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is different in the two stories?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is different in the two stories?",
     "ok": "yes"
    },
    {
     "q": "What is the same in both stories?",
     "ok": "no",
-    "note": "nextDay: \"Gavi made a snowman.\" or \"Gavi made a fort.\" alone shows only one story, not what is the same in both. Scenes 18, 18 twin and 20 proofs are fine."
+    "note": "look-alike wrong pair (dog/Abba finds it); right choice is the odd one"
    },
    {
     "q": "What is the same in both stories?",
-    "ok": "yes"
-   },
-   {
-    "q": "What is different in the two stories?",
-    "ok": "yes"
-   },
-   {
-    "q": "What is different in the two stories?",
-    "ok": "yes"
+    "ok": "no",
+    "note": "look-alike wrong pair (Zeidy/cat finds it); right choice is the odd one"
    },
    {
     "q": "What is the same in both stories?",
-    "ok": "yes"
-   },
-   {
-    "q": "What is different in the two stories?",
-    "ok": "yes"
+    "ok": "no",
+    "note": "big/flat wrong pair look alike; right one stands out"
    },
    {
     "q": "What is the same in both stories?",
-    "ok": "yes"
-   },
-   {
-    "q": "What is different in the two stories?",
     "ok": "yes"
    }
   ],
   "mustFix": [
-   "nextDay asks[0] \"What is the same in both stories?\": make the proof proofAll [[\"Gavi made a snowman.\"],[\"Gavi made a fort.\"]] (or accept \"It snowed!\" only together with one of them), so one story alone is not accepted (MISTAKES 112).",
-   "scene 20 asks[0] \"What is the same in both stories?\": the two wrong choices \"The challah is big at the end.\" / \"The challah is flat at the end.\" differ by one word, so the right one stands out by its look (MISTAKES 111). Write all three the same way, e.g. \"Both times, Avi bakes with Abba.\" / \"Both times, the challah is big.\" / \"Both times, it comes out flat.\"",
-   "scene 18 asks[0] and its twin \"What is the same in both stories?\": the wrong choices \"In both, his dog finds the mitten for him.\" / \"In both, Abba finds the mitten for him.\" share one shape and the right one (\"the boy can't find something\") is the odd one out (MISTAKES 111); the first is also 9 words (Grade 2 max 8). E.g. \"In both, Yossi loses his mitten.\" / \"In both, his dog finds it.\" / \"In both, Abba brings it back.\" (twin: \"In both, Tuvia loses his hat.\" / \"In both, Zeidy finds it.\" / \"In both, his cat brings it back.\")."
+   "scene 18 asks[0] and its twin \"What is the same in both stories?\": wrong choices \"In both, his dog finds it.\" / \"In both, Abba finds it.\" (twin: \"Zeidy\"/\"his cat\") are look-alikes, and the right one is the odd one out (MISTAKES 111). Make the three differ in shape, e.g. \"In both, Yossi loses his mitten.\" / \"In both, his dog brings it back.\" / \"In both, Abba looks for it all day.\" (twin likewise: Tuvia loses his hat / his cat brings it back / Zeidy looks all day).",
+   "scene 20 asks[0] \"What is the same in both stories?\": wrong choices \"Both times, the challah is big.\" / \"Both times, the challah is flat.\" differ by one word, so \"Both times, Avi bakes with Abba.\" stands out (MISTAKES 111). E.g. \"Both times, Avi bakes with Abba.\" / \"Both times, the challah is big.\" / \"Both times, Abba makes it alone.\""
   ],
   "shouldFix": [
    "Scene 12 picture (rain on window) shows the answer 'rain'; use the yard picture.",
@@ -907,7 +902,8 @@
    "v2: the new case (mitten), the check (challah) and tomorrow (snow) cut to 20 words; Rivky and Ima changed to Abba and Zeidy.",
    "15 Dec 2026 must-fix pass: poem lines short; last case single true difference; proof keys fixed; pictures neutral; kodesh touches listed for a rebbe (left as is).",
    "18 Dec 2026: odd-shape fix (MISTAKES 111/113/114): 4 compare questions rewritten so every choice has the same shape and names each text.",
-   "v6: delta-review must-fix: same-in-both choices written one way (no look-alike pair); next-day proof needs both stories (proofAll)"
+   "v6: delta-review must-fix: same-in-both choices written one way (no look-alike pair); next-day proof needs both stories (proofAll)",
+   "v7: delta-review must-fix: same-in-both wrong choices no longer a look-alike pair"
   ],
   "changedQs": [
    "What is the same in both stories?"

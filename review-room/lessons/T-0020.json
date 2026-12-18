@@ -739,9 +739,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 6,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 7,
+  "date": "2026-12-18",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 5, 11 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
@@ -769,10 +769,6 @@
    },
    {
     "q": "How does Zalman's answer to Tuvia's worry move the story along?",
-    "ok": "yes"
-   },
-   {
-    "q": "Once the message is decoded, what does it do to the plot?",
     "ok": "yes"
    },
    {
@@ -865,6 +861,10 @@
    },
    {
     "q": "Which episode shows the practice finally working?",
+    "ok": "yes"
+   },
+   {
+    "q": "Once the message is decoded, what does it do to the plot?",
     "ok": "yes"
    }
   ],

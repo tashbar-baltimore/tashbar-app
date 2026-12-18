@@ -548,7 +548,7 @@
   "kind": "Story Case",
   "title": "Shabbos at the Lighthouse: prove it with the story's words",
   "from1": "READ.COMP.L06.06 “Quote to Prove It”",
-  "version": 8,
+  "version": 9,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -570,7 +570,8 @@
    "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
    "v4: spot-check: tower wrong choice now a tempting guess from the text (tall tower, Zeidy leaning in) instead of an unmentioned wish to knock it down",
    "v6: review must-fix: tomorrow Shloimy question: new wrong choices the proof rules out; proof is \"slid half across the table without a word\".",
-   "v8: delta-review must-fix: last-opened / last-used choices: no shared \"Just\" prefix"
+   "v8: delta-review must-fix: last-opened / last-used choices: no shared \"Just\" prefix",
+   "v9: delta-review must-fix: jar twin proof needs dust + web together (proofAll)"
   ],
   "kept": [
    "Same skill and standard (RL.5.1): the exact words prove the answer, and the words must answer the question.",
@@ -3959,7 +3960,7 @@
   "kind": "Story Case",
   "title": "The Narrator's View: the captain tells the storm",
   "from1": "READ.LIT.L06.12 “The Narrator's View”",
-  "version": "5",
+  "version": "6",
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -3975,7 +3976,8 @@
    "v2: a build-the-because scene with the exact quote before the solved screen: why the captain says 9:30 when the log says 9:15.",
    "v2: two hints rewritten to teach the move without quoting the proof; the hook cut to 30 words; the relief answer said as a conclusion.",
    "v3: fresh-review must-fixes applied: watch-me now shows spot, news and heart found once with proof; silly and text-free wrong choices replaced (dark, check, tomorrow); right choices no longer repeat the proof; one ask per question; picture swapped for the storm page and the check",
-   "v5: odd-shape choices rewritten (MISTAKES 114): \"How does the captain make the light coming back sound?\" right choice now written like the others (\"A huge relief, like he could see again\")."
+   "v5: odd-shape choices rewritten (MISTAKES 114): \"How does the captain make the light coming back sound?\" right choice now written like the others (\"A huge relief, like he could see again\").",
+   "v6: delta-review must-fix: light choices all written \"Like ...\""
   ],
   "kept": [
    "The same skill and place on the path (Unit 5.6, after READ.FLU.L06.04).",
@@ -4244,7 +4246,7 @@
   "kind": "Story Case",
   "title": "Whose View? Two brothers and Zeidy's house",
   "from1": "READ.LIT.L08.02 “Whose View?”",
-  "version": "5",
+  "version": "6",
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -4263,7 +4265,8 @@
    "v2: hook cut to 40 words or fewer; wrong choices rewritten to be about things on the page and lengthened so the right choice is not the longest most of the time.",
    "v2: Zeidy's secret, Nachum's change and Pinchas's look said as conclusions, not in the proof's own words.",
    "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
-   "v5: odd-shape choices rewritten (MISTAKES 114): \"How does Mendy feel about the cholent?\" right choice now written like the others (\"Happy, because he loves the smell.\")."
+   "v5: odd-shape choices rewritten (MISTAKES 114): \"How does Mendy feel about the cholent?\" right choice now written like the others (\"Happy, because he loves the smell.\").",
+   "v6: delta-review must-fix: cholent feeling choices all \"Feeling, because ...\""
   ],
   "kept": [
    "Same skill and place on the path (Grade 7, unit 'Whose View?').",
@@ -5592,7 +5595,7 @@
   "kind": "Story Case",
   "title": "Two Rain Stories: a story and a poem, side by side",
   "from1": "New for 2.0 (1.0 has no Grade 2 lesson for this)",
-  "version": "6",
+  "version": "7",
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -5613,7 +5616,8 @@
    "v2: wrong choices are about things on their own page; right choices said as conclusions; the right choice is the longest in only 2 asks; hook cut to 20 words.",
    "v2: the mitten case, the challah check and tomorrow's snow pair cut to 20 words; Rivky and Ima became Abba and Zeidy.",
    "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
-   "v6: delta-review must-fix: same-in-both choices written one way (no look-alike pair); next-day proof needs both stories (proofAll)"
+   "v6: delta-review must-fix: same-in-both choices written one way (no look-alike pair); next-day proof needs both stories (proofAll)",
+   "v7: delta-review must-fix: same-in-both wrong choices no longer a look-alike pair"
   ],
   "kept": [
    "The library's own texts and pictures: Rain on the Sukkah (F.G1.08) and the poem Rain on the Sukkah (F.PO.01).",
@@ -6111,7 +6115,7 @@
   "kind": "Story Case",
   "title": "Claim Spotter: Keep The Beacon on Paper",
   "from1": "READ.COMP.L07.04 “Claim Spotter”",
-  "version": 4,
+  "version": 5,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "",
@@ -6125,7 +6129,8 @@
    "The new case is Eli's real reply: his reason on speed, his thinner evidence on cost, and his own wish for a second price. The last case is a new letter about a yeshiva garden, alone; tomorrow's case is a student-council note about a water fountain.",
    "v2: checker fixes: twins for the 2 new-case questions (shul clock bell, class fish tank).",
    "v3: fresh-review must-fixes applied: review choices name three different sources; Akiva's claim is proofAll (the question + 'I say no.'); twins: a real second reason (open late on Sundays), no 'Dovi is right about one thing.' in the key, 'Rabbi Weiss said' replaces the also-right page count, a checkable $8 line replaces the same-idea choice and only 'Everyone falls asleep there.' proves it; odd-one-out labels evened ('He ...', 'By ...'); half-proofs dropped (speed, Mr. Gross asked, I called); admits-then-shows twin is proofAll; 'Zaidy' is 'Zeidy'.",
-   "v4: odd-shape choices rewritten (MISTAKES 114): \"Why does Eli say scores can go online fast?\" right choice now written like the others (\"A final score needs no second check.\")."
+   "v4: odd-shape choices rewritten (MISTAKES 114): \"Why does Eli say scores can go online fast?\" right choice now written like the others (\"A final score needs no second check.\").",
+   "v5: delta-review must-fix: proof key only the nothing-to-check sentence; wrong choice from the text"
   ],
   "kept": [
    "The same skill and path place (READ.COMP.L07.04 Claim Spotter).",

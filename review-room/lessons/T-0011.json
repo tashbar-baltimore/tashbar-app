@@ -725,9 +725,9 @@
   "g10_interesting": 5,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredVersion": 6,
+  "date": "2026-12-18",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -783,10 +783,6 @@
     "ok": "yes"
    },
    {
-    "q": "What does Binyamin learn from losing? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "What goes wrong for Ezra?",
     "ok": "yes"
    },
@@ -811,11 +807,15 @@
     "ok": "yes"
    },
    {
+    "q": "What does Moshe learn?",
+    "ok": "yes"
+   },
+   {
     "q": "What lesson does this story teach everyone?",
     "ok": "yes"
    },
    {
-    "q": "What does Moshe learn?",
+    "q": "What lesson does this story teach everyone?",
     "ok": "yes"
    }
   ],
