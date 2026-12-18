@@ -12,7 +12,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('LANG.USE.L04.01', {
     band: 'B23', pic: '✉️', style: 'story',
-    today: 'Swap a plain word for a strong word that fits.',
+    today: 'I can swap a plain word for a strong word that fits',
     why: 'Strong words let your reader see, hear and feel it.',
     watch: undefined, oops: undefined, ways: undefined,
     hook: { kind: 'puzzle', pic: '✉️',
@@ -33,18 +33,18 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           find: ['howled', 'hurried', 'freezing'], findSay: 'strong word',
           say: 'Tap every *strong word* in Refoel\'s line.',
           how: ['Read each word.', 'Does it tell how: how it sounded, moved or felt?', 'Then it is a strong word.'] } },
-      { t: '*Hurl* means throw very hard. One *strong word* can take the place of *very*.',
+      { t: '*Hurl* means throw very hard. One *strong word* can replace *very*.',
         act: { type: 'match', pairs: [['very big', 'huge'], ['very cold', 'freezing'], ['very good to eat', 'delicious']],
           say: 'Match each one to a strong word that means the same.',
           how: ['Read the plain words.', 'Which one word means the same, only stronger?'] } }
     ],
     play: [
-      { type: 'organizer', shape: 'compare',
+      { type: 'organizer', shape: 'compare', q: 'Is each strong word quiet or loud?',
         cols: ['🤫 Quiet moment', '📣 Loud moment'],
         rows: ['🚶 How he moves', '🗣️ How he talks', '🚪 The door'],
         cards: ['tiptoed', 'stomped', 'whispered', 'shouted', 'clicked', 'slammed'],
         show: [0], extra: ['went', 'said'],
-        tell: { went: 'Went is plain. Is it quiet or loud? We can\'t tell.', said: 'Said is plain. Is it quiet or loud? We can\'t tell.' },
+        tell: { went: '"Went" is plain. Is it quiet or loud? We can\'t tell.', said: '"Said" is plain. Is it quiet or loud? We can\'t tell.' },
         say: 'Put each strong word in its box: quiet or loud.',
         how: ['Read the row name first.', 'Is the word soft or noisy?', 'A plain word fits no box.'] },
       { type: 'edit', mode: 'weak', q: 'Refoel reads his letter to Zeidy again.',
@@ -62,10 +62,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           { w: ['raced', 'ran', 'rushed', 'hurried', 'dashed', 'zoomed', 'sprinted', 'flew', 'darted', 'bolted', 'scurried', 'hustled', 'scrambled', 'sped', 'zipped', 'charged', 'scampered', 'galloped', 'whizzed', 'scooted', 'run', 'rush', 'race'], tip: 'Refoel is late. Pick a word that shows hurry.' },
           { w: ['shul', 'mincha'], neg: false, tip: 'Keep the rest: to shul.' }],
         traps: [
-          { w: ['went', 'walked', 'moved'], tip: 'Went and walked are plain. Use one strong word for fast.' },
+          { w: ['went', 'walked', 'moved'], tip: '"Went" and "walked" are plain. Use one strong word for fast.' },
           { w: ['tiptoed', 'strolled', 'crept', 'wandered', 'slowly'], tip: 'That word is slow. Mincha starts soon!' },
           { w: ['marched', 'stomped'], tip: 'That is not a hurry word. How does a late boy move?' },
-          { w: ['hurled'], tip: 'Hurl is for a throw. How does a late boy move?' }],
+          { w: ['hurled'], tip: '"Hurl" is for a throw. How does a late boy move?' }],
         caps: true, min: 3, max: 12,
         model: 'I raced to shul.',
         say: 'Write "I went to shul." again with a hurry word.',

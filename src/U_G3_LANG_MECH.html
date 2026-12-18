@@ -7,7 +7,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 (function (B, D) {
   function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
 
-  L('LANG.MECH.L04.03', { style: 'workshop', band: 'B23', pic: '✉️', today: 'Put commas in an address',
+  L('LANG.MECH.L04.03', { style: 'workshop', band: 'B23', pic: '✉️', today: 'I can put commas in an address',
     why: 'Commas keep a street, a city and a state apart.',
     hook: { kind: 'story', pic: '✉️', t: 'Mendel writes his Chanukah card list. One line says Cleveland Ohio.',
       m: { type: 'scene', e: '✉️', t: 'Cleveland Ohio' }, q: 'Abba says one small mark is missing. Where does it go?',
@@ -28,10 +28,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           { at: 'New,', to: 'New', o: ['New.', 'New!'], why: 'New York is one state. No comma inside it.' }],
         say: 'Find and fix the comma mistakes on Mendel\'s list.', how: ['Find each city and each state.', 'One comma between them. None inside a two-word place.'] },
       { type: 'dictation', hear: 'Zeidy lives at 9 Park Lane, Detroit, Michigan.', w: ['Zeidy lives at', '9 Park Lane,', 'Detroit,', 'Michigan.'], extra: ['9 Park, Lane', 'Detroit'],
-        say: 'Listen. Build Zeidy\'s address with its commas.', how: ['Listen for the street, the city, the state.', 'A comma after the street and after the city.'] }],
+        say: 'Listen. Build Zeidy\'s address with its commas.', how: ['Listen for the street, the city and the state.', 'A comma goes after the street and after the city.'] }],
     done: 'Street, *comma*, city, *comma*, state.' });
 
-  L('LANG.MECH.L04.04', { style: 'discover', band: 'B23', pic: '🪧', today: 'Show who owns it: one owner or many',
+  L('LANG.MECH.L04.04', { style: 'discover', band: 'B23', pic: '🪧', today: 'I can show who owns it: one owner or many',
     why: 'A small mark shows who owns it, one or many.',
     hook: { kind: 'notice', pic: '🪧', t: 'Three brothers share a room. They made a sign.',
       m: { type: 'scene', e: '🪧', t: 'THE BROTHERS ROOM' }, q: 'What is missing on the sign?',
@@ -43,7 +43,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           p: ['The boy\'s bike is red.', 'The boys\' bikes are red.', 'The boys bikes are red.'], a: 1, look: 'many owners',
           say: 'Tap the sentence written right for many owners.', how: ['Many boys: the word ends in s first.', 'Then the mark comes after the s.'] } },
       { t: 'No s at the end? Add the mark and *s*.', act: { type: 'cloze', story: 'The people in our shul brought food to share.', t: 'This is the ___ food.', o: ['people\'s', 'peoples\'', 'peoples'], a: 'people\'s',
-          say: 'Pick the right way to write it.', how: ['People means many, but it does not end in s.', 'So add the mark, then s.'] } },
+          say: 'Pick the right way to write it.', how: ['"People" means many, but it does not end in s.', 'So add the mark, then s.'] } },
       { t: 'Show *one* or *many* with your hand.', m: { type: 'move', t: 'Point to one boy and say: boy\'s. Wave at the whole bunk and say: boys\'.' } }],
     play: [
       { type: 'edit', t: 'Bunk 6 has nine boys and two counselors. The boys canoe is by the counselors boat.',
@@ -51,27 +51,27 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           { at: 'counselors', n: 1, to: 'counselors\'', o: ['counselor\'s', 'counselors\'s'], why: 'Two counselors share the boat: counselors\'.' }],
         say: 'Fix the two words that need the mark.', how: ['Count the owners first.', 'Many owners ending in s: the mark goes after the s.'] },
       { type: 'dictation', hear: 'Four uncles\' cars stood by the children\'s swings.', w: ['Four uncles\'', 'cars stood by', 'the children\'s swings.'], extra: ['Four uncle\'s', 'the childrens\' swings.'],
-        say: 'Listen. Build the sentence with its marks.', how: ['Count the owners first.', 'Children does not end in s.'] },
+        say: 'Listen. Build the sentence with its marks.', how: ['Count the owners first.', '"Children" does not end in s.'] },
       { type: 'organizer', shape: 'compare', cols: ['One owner', 'Many owners'], rows: ['bags', 'hats'],
         cards: ['the camper\'s bags', 'the campers\' bags', 'the man\'s hats', 'the men\'s hats'], extra: ['the mens\' hats', 'the campers bags'],
-        tell: { 'the mens\' hats': 'Men does not end in s. Write men\'s.', 'the campers bags': 'Owners need the mark.' },
+        tell: { 'the mens\' hats': '"Men" does not end in s. Write "men\'s."', 'the campers bags': 'Owners need the mark.' },
         say: 'Put each tag in its box: one owner or many.', how: ['Look at the word before the mark: one or many?', 'Then check where the mark sits.'] }],
     done: 'One owner: *\'s*. Many owners with s: *s\'*. People, men, children: *\'s*.' });
 
-  L('LANG.MECH.L04.05', { style: 'levels', band: 'B23', pic: '🍲', today: 'Spell words when an ending changes them',
+  L('LANG.MECH.L04.05', { style: 'levels', band: 'B23', pic: '🍲', today: 'I can spell words when an ending changes them',
     why: 'Some words change a little when you add -ed or -ing.',
     hook: { kind: 'riddle', pic: '🍲', t: 'Netanel helps in the kitchen before Shabbos. He writes what he did.',
-      m: { type: 'tiles', w: ['chop', '+ ed', '= ?'] }, q: 'Is chop + ed choped or chopped?',
+      m: { type: 'tiles', w: ['chop', '+ ed', '= ?'] }, q: 'Is chop + ed "choped" or "chopped"?',
       pay: '*Chop* doubles the p: chopped.' },
     learn: [
       { t: 'Look at the *end* of the *base word* first.', m: { type: 'organizer', shape: 'compare', cols: ['Base word', 'With the ending'], rows: ['Drop the e', 'Double it', 'y to i'],
           cards: ['bake', 'baking', 'shop', 'shopped', 'cry', 'cried'] } },
       { t: 'A *silent e* drops before -ed or -ing.', act: { type: 'cloze', story: 'Dovi rides his bike every day.', t: 'Right now, Dovi is ___ his bike.', o: ['riding', 'rideing', 'ridding'], a: 'riding',
-          say: 'Pick ride with its ending.', how: ['Ride ends in a silent e.', 'Drop the e, then add the ending.'] } },
+          say: 'Pick "ride" with its ending.', how: ['"Ride" ends in a silent e.', 'Drop the e, then add the ending.'] } },
       { t: 'One short vowel, then one consonant, like p? *Double* it.', act: { type: 'tiles', w: ['stop', 'p', 'ed'], extra: ['e', 'pp'],
-          say: 'Build stop with ed.', how: ['Stop: one short vowel, o, then one consonant, p.', 'Jump ends in two consonants, m and p. No double.'] } },
+          say: 'Build "stop" with "ed."', how: ['"Stop" has one short vowel, o, then one consonant, p.', '"Jump" ends in two consonants, m and p. No double.'] } },
       { t: 'A consonant, then *y*? Change y to i. Before -ing, y stays.', act: { type: 'findall', grid: ['cried', 'played', 'dried', 'stayed', 'tried', 'crying'], find: ['cried', 'dried', 'tried'], findSay: 'word where y changed to i',
-          say: 'Tap every word where y changed to i.', how: ['Play and stay have a vowel before y: y stays.', 'Before ing, y stays too.'] } },
+          say: 'Tap every word where y changed to i.', how: ['"Play" and "stay" have a vowel before y, so y stays.', 'Before ing, y stays too.'] } },
       { t: '*Show* the four moves.', m: { type: 'move', t: 'Drop the e: wipe it away. Double: tap twice. y to i: draw an i in the air. Before ing, keep the y: hold up your hand!' } }],
     play: [
       { type: 'organizer', shape: 'compare', cols: ['Drop the e', 'Double it', 'Change y to i'], rows: ['Which rule?'],
@@ -79,8 +79,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         tell: { 'jumped': 'Jump needs no change: it ends in two consonants, m and p.', 'crying': 'Before ing, the y stays: cry, crying.' },
         say: 'Put each word under the rule it used.', how: ['Find each base word first.', 'A word with no change fits no box.'] },
       { type: 'edit', t: 'Before Shabbos we were stiring the soup. I carryed the challah.',
-        fix: [{ at: 'stiring', to: 'stirring', o: ['stireing', 'stirrring'], why: 'Stir: one short vowel, then r. Double it.' },
-          { at: 'carryed', to: 'carried', o: ['carryd', 'caried'], why: 'Carry ends in r, then y. Change y to i.' }],
+        fix: [{ at: 'stiring', to: 'stirring', o: ['stireing', 'stirrring'], why: '"Stir" has one short vowel, then r. Double it.' },
+          { at: 'carryed', to: 'carried', o: ['carryd', 'caried'], why: '"Carry" ends in r, then y. Change y to i.' }],
         say: 'Find Netanel\'s spelling mistakes and fix them.', how: ['Look at the end of each base word.', 'Drop the e, double, or change y to i.'] },
       { type: 'dictation', hear: 'Netanel tried hard and grabbed the pot.', w: ['Netanel tried hard', 'and grabbed', 'the pot.'], extra: ['Netanel tryed hard', 'and grabed'],
         say: 'Listen. Build Netanel\'s sentence with the right spellings.', how: ['Try ends in a consonant, then y.', 'Grab has one short vowel, then one consonant.'] }],
