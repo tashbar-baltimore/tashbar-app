@@ -1,0 +1,14 @@
+{
+ "batch": "LAUNCH1-RV (Yard)",
+ "reviewer": "REV seat claude/claim-v2-review-2 (session_01JPKZXDXZGFUktPfpP6NUxv), built none of the Yard and fixed none of it",
+ "date": "2026-12-18",
+ "kind": "re_review",
+ "levels": ["B1","B2","B3","B4","E1","E2","E3","C1","C2","J1","J2","J3","J4"],
+ "builds_on": "docs/v2-gallery/reviews/yard-pv-j2-fix.json (all 13 levels, 0 wrong, every score 4+ but graphics 3; one must-fix: C1 paid without the place step). That must-fix was then made by the same reviewer (J2), so this is the fresh look at it plus a re-run of the checks.",
+ "how": "Read game.js cmpTap() and the new test lines in v2/tests/yard.js. Bank check: 69 levels, 7,963 items, every key, judge, help and choice right. YARD_ONLY=taps for the 13: 11 OK (C1 includes the new 'second tap must not skip the place' check); B3 and B4 time out in taps mode (the test's taps() has no branch for tap-a-wagon kinds, a test gap already noted in yard-pv-j2-fix.json), so YARD_ONLY=play:B3,B4,C1 at 390 with a miss: 3 OK, 0 errors. Own Playwright run of C1 at 1366 and 390: right wagon, then the same wagon again: the place tiles stay, nothing is paid (R.right 0), no page errors; looked at the place step at both sizes.",
+ "verified": { "C1 two-step": "FIXED. cmpTap() returns at once when cur.decided is set; the wagon tap, the 1-4 keys and The same (replaced by the place tiles) cannot send. Paid only after the right place." },
+ "scores": { "1 story": 4, "2 suspense": 4, "3 movement": 4, "4 graphics": 3, "5 feel": 4, "6 mistakes": 4, "7 new": 4, "8 progress": 4, "9 sound": 4, "10 skill": 4, "correctness": 5, "words": 5, "phone": 4 },
+ "wrongAnswers": 0,
+ "notes": ["At 390 the place-step panel covers the second wagon's number plate in C1 (697 vs 679: only 697 shows); the question line still shows both numbers, so he can answer. Small: shrink the panel or lift the camera for this step.", "Test gap (not the game): YARD_ONLY=taps cannot play B3/B4; add the tap-a-wagon branch so the quick run covers all 13."],
+ "result": "PASS: 0 wrong answers, the C1 must-fix verified, no score below 3. Graphics stays 3 until the GAME-E5-4 paintings (the launch's S0.3 item, not a review point)."
+}
