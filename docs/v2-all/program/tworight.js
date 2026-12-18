@@ -12,6 +12,7 @@
      B7 a shorter sentence from the first tiles: 'He held it up and taped it.' -> 'He held it up.'
      B8 an extra tile in place of a word, when the two are listed as both right (SAME below): 'a' / 'the', 'big' / 'large' ...
    Every candidate must be made from the tiles on the screen (the first word gets its capital when the build is low).
+   BLANKS: a pick with ___ whose choices hold two words from SAME (big / large ...): both fit (a / the are left out: their lessons give the cue).
    PICKS AND SORTS (parts of speech): a sort card or a "tap every <noun/verb/adjective/adverb>" card that the word list
    below also lists for another bin on the screen (cold is an adjective and a noun) fails.
 
@@ -43,7 +44,7 @@ const form = w => { w = w.toLowerCase(); if (NOTVERB.has(w)) return null;
   return null; };
 /* a time or "how" word that can stand in more than one place */
 const MOVE = new Set('now then today tonight later soon yesterday tomorrow finally suddenly quickly slowly quietly softly loudly carefully happily sadly'.split(' '));
-const PREP = /^(by|until|till|at|on|in|for|from|of|than|the|a|right|just|very|so|too|since|before|after|into|to|till)$/i;
+const PREP = /^(by|until|till|at|on|in|for|from|of|than|the|a|right|just|very|so|too|since|before|after|into|to|more|most|less|least)$/i;
 /* a word the sentence can lose and stay right (only after these words) */
 const DROP = { that: /^(said|says|say|knew|know|knows|thought|think|thinks|shows|showed|show|tells|told|hoped|hope|hopes|felt|feel|feels|saw|see|sees|learned|learns|meant|means|wished|wish|was sure|is sure|glad|sure)$/ };
 const SUB = /^(when|after|before|if|because|since|while|until|as|once|unless)$/i;
@@ -97,7 +98,7 @@ function candidates(n, it) {
         const pre = body.slice(0, s0), oxford = body[a - 1] === ',';
         if (items.length >= 3 && items.length <= 4 && items.every(x => x.length && x.length <= 6)) {
           const perm = arr => arr.length <= 1 ? [arr] : arr.flatMap((x, i) => perm(arr.slice(0, i).concat(arr.slice(i + 1))).map(r => [x].concat(r)));
-          perm(items.map((x, i) => i)).forEach(p => { if (p.every((x, i) => x === i)) return;
+          perm(items.map((x, i) => i)).forEach(p => { if (p.every((x, i) => x === i)) return; if (items[items.length - 1].length === 1 && /^(I|me)$/.test(items[items.length - 1][0]) && p[p.length - 1] !== items.length - 1) return;   /* I or me stays last */
             const parts = p.map(i => items[i]); const s = pre.slice();
             parts.forEach((x, k) => { if (k) { if (k < parts.length - 1 || oxford) s.push(','); if (k === parts.length - 1) s.push('and'); } s.push.apply(s, x); });
             fix(s.concat(suf), 'B2 the list in another order'); });
@@ -108,20 +109,21 @@ function candidates(n, it) {
   /* B1 two actions swapped and B3 two names or things swapped (no commas) */
   if (!fixed && andAt.length === 1 && !commas.length) {
     const a = andAt[0], R = body.slice(a + 1), f2 = form(R[0] || '');
-    if (f2) { for (let i = 0; i < a; i++) if (form(body[i]) === f2) { fix(body.slice(0, i).concat(R, [body[a]], body.slice(i, a)), 'B1 two actions swapped'); break; } }
+    /* not when the second action shares the first one's object ('washed and dried the cups') or the 's' word is a noun ('plums and buns sold') */
+    if (f2 && !(f2 === 's' && !/^(he|she|it)$/i.test(body[0]) && !name(body[0]))) { for (let i = 0; i < a; i++) if (form(body[i]) === f2) { if ((a - i === 1 && R.length > 1) || /^(is|was|are|were|am)$/i.test(body[i]) || R.some(y => /^(him|her|it|them|one)$/i.test(y))) break; fix(body.slice(0, i).concat(R, [body[a]], body.slice(i, a)), 'B1 two actions swapped'); break; } }
     const L1 = body[a - 1], R1 = body[a + 1];
-    if (L1 && R1 && name(L1) && name(R1)) { const s = body.slice(); s[a - 1] = R1; s[a + 1] = L1; fix(s, 'B3 two names swapped'); }
+    if (L1 && R1 && name(L1) && name(R1) && L1 !== 'I' && R1 !== 'I' && !(body[a + 2] && /^[A-Z]/.test(body[a + 2])) && !(a >= 2 && /^[A-Z]/.test(body[a - 2]) && (a - 2 > 0 || name(body[a - 2])))) {   /* not a two-word name (Tzvi Hirsch) */   /* 'Zeidy and I': I goes last (the rule the lessons teach) */ const s = body.slice(); s[a - 1] = R1; s[a + 1] = L1; fix(s, 'B3 two names swapped'); }
     else if (body[a - 2] && body[a + 2] && /^(the|a|an|his|my|her|their|our)$/i.test(body[a - 2]) && /^(the|a|an|his|my|her|their|our)$/i.test(body[a + 1])) {
       const s = body.slice(0, a - 2).concat([body[a + 1], body[a + 2], body[a], body[a - 2], body[a - 1]], body.slice(a + 3)); fix(s, 'B3 two things swapped'); }
   }
   /* B4 a time word moved: to the end, to the start (with or without its comma), after is/was/are */
-  body.forEach((x, i) => { const lx = x.toLowerCase(); if (!MOVE.has(lx) || (i && PREP.test(body[i - 1])) || end === '?' || body.includes('and') || body.includes('but')) return;
+  body.forEach((x, i) => { const lx = x.toLowerCase(); if (!MOVE.has(lx) || (i && PREP.test(body[i - 1])) || end === '?' || body.some(y => /^(and|but|or|so)$/.test(y)) || SUB.test(body[0]) || (i === 0 && /^(is|was|will|would|can|has|had|seems|seemed|feels|felt)$/i.test(body[1] || ''))) return;   /* not a time word that is the subject ('Today was colder') */
     const rest = body.slice(0, i).concat(body.slice(i + 1)).filter((y, k, A) => !(y === ',' && (k === 0 || k === A.length - 1)));
     if (i !== body.length - 1) fix(rest.concat([lx]), 'B4 "' + lx + '" moved to the end');
     if (i !== 0 && i === body.length - 1) { fix([lx].concat(rest), 'B4 "' + lx + '" moved to the start'); fix([lx, ','].concat(rest), 'B4 "' + lx + '," moved to the start'); }
     const be = rest.findIndex(y => /^(is|was|are|were|am)$/.test(y)); if (lx === 'now' && be >= 0 && i !== be + 1) fix(rest.slice(0, be + 1).concat([lx], rest.slice(be + 1)), 'B4 "' + lx + '" after ' + rest[be]); });
   /* B5 the time part moved */
-  if (SUB.test(body[0]) && commas.length >= 1) { const c = commas[0]; fix(body.slice(c + 1).concat([low(body[0])], body.slice(1, c)), 'B5 the "' + body[0].toLowerCase() + '" part moved to the end'); }
+  if (SUB.test(body[0]) && commas.length >= 1 && !body.slice(commas[0] + 1).some(y => /^(he|she|it|they|him|her|them|his|its|their)$/i.test(y))) { const c = commas[0]; fix(body.slice(c + 1).concat([low(body[0])], body.slice(1, c)), 'B5 the "' + body[0].toLowerCase() + '" part moved to the end'); }
   const si = body.findIndex((x, i) => i > 1 && SUB.test(x) && body[i - 1] !== ',');
   if (si > 1 && !commas.length) fix(body.slice(si).concat([','], body.slice(0, si).map((x, k) => k === 0 && !name(x) ? low(x) : x)), 'B5 the "' + body[si] + '" part moved to the start');
   /* B6 a word the sentence does not need */
@@ -162,16 +164,16 @@ for (const [pg, f] of files) {
     vm.runInContext(src, ctx, { filename: f }); } catch (e) { md.push(`- **${pg}**: could not read (${String(e).slice(0, 80)})`); continue; }
   if (!C) continue;
   checked++;
-  const bad = [], warns = [], seen = new Set(), NR = C.notRight || {};
+  const bad = [], warns = [], seen = new Set(), NR = C.notRight || {}, NRk = new Set(Object.keys(NR).map(x => J(tok(x))));
   const walk = (o, where) => {
     if (!o || typeof o !== 'object' || seen.has(o)) return; seen.add(o);
     if (Array.isArray(o)) { o.forEach((x, i) => walk(x, where + '[' + i + ']')); return; }
     if (o.kind === 'wbuild' && o.n) { builds++; if (!o.one && C.oneOrder && C.oneOrder[o.n]) o.one = C.oneOrder[o.n]; if (o.one) oneOrder++;
-      const oks = new Set([J(tok(o.n))].concat(((o.alt || []).concat((C.alt || {})[o.n] || [])).map(a => J(tok(a)))));
+      const oks = new Set([J(tok(o.n))].concat(((o.alt || []).concat((C.alt || {})[o.n] || [], (C.alt2 || {})[o.n] || [])).map(a => J(tok(a)))));
       const done = new Set();
       candidates(o.n, o).forEach(c => { const k = J(tok(c.s)); if (oks.has(k) || done.has(k)) return; done.add(k);
         if (!fromTiles(c.s, o)) return;
-        if (NR[c.s] || NR[k]) { notRight++; return; }
+        if (NRk.has(k)) { notRight++; return; }
         (c.why.startsWith('W') ? warns : bad).push(`${where}: build "${o.n}": ${c.why}: "${c.s}" is also right? (add it to alt, or to C.notRight with why it is not)`); });
     }
     if (o.kind === 'sort' && Array.isArray(o.bins || o.cats || o.groups) && Array.isArray(o.cards || o.items)) { sorts++;
@@ -179,6 +181,11 @@ for (const [pg, f] of files) {
       if (bins.filter(Boolean).length >= 2) cards.forEach(c => { const word = strip(Array.isArray(c) ? c[0] : (c.w || c.t || c.text || c)), right = Array.isArray(c) ? c[1] : c.b;
         if (/\s/.test(word)) return;
         const P = posOf(word); bins.forEach((b, j) => { if (b && j !== right && P.has(b) && !(NR[word] && NR[word][b])) bad.push(`${where}: sort card "${word}" can also be ${b === 'adjective' || b === 'adverb' ? 'an' : 'a'} ${b} (bin "${strip((o.bins || o.cats || o.groups)[j])}")`); }); });
+    }
+    /* a blank with two choices that are right in each other's place (SAME, and a / the) */
+    if (o.kind === 'pick' && Array.isArray(o.opts) && typeof o.right === 'number' && o.opts.every(x => typeof x === 'string') && /___/.test(strip(o.show || '') + ' ' + strip(o.say || ''))) {
+      const op = o.opts.map(x => strip(x).toLowerCase()), r = op[o.right];
+      SAME.forEach(g => { if (!g.includes(r)) return; op.forEach((x, j) => { if (j !== o.right && g.includes(x) && !(NR[strip(o.opts[j])])) bad.push(`${where}: blank "${strip(o.show || o.say).slice(0, 60)}": "${strip(o.opts[j])}" fits as well as "${strip(o.opts[o.right])}"`); }); });
     }
     if (o.kind === 'findall' && Array.isArray(o.cards) && Array.isArray(o.find)) {
       const m = !o.inline && strip(o.say).toLowerCase().match(/^tap (?:every|each|all the|the) (nouns?|verbs?|adjectives?|adverbs?|pronouns?)\.?$/);

@@ -10,6 +10,8 @@ var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var NC = ['Needs commas', 'No commas'], NUM = ['three', 'four', 'five'];
 GRU({
+  /* CHECK2 (docs/v2-all/program/tworight.js, 2026-12-18): other right orders the tiles make */
+  alt2: {"Hop ate carrots, apples, and figs.":["Hop ate carrots, figs, and apples.","Hop ate apples, carrots, and figs.","Hop ate apples, figs, and carrots.","Hop ate figs, carrots, and apples.","Hop ate figs, apples, and carrots."],"We packed cups, plates, and forks.":["We packed cups, forks, and plates.","We packed plates, cups, and forks.","We packed plates, forks, and cups.","We packed forks, cups, and plates.","We packed forks, plates, and cups."],"Pita, Hop, and Eli ran.":["Pita, Eli, and Hop ran."],"Hop ate carrots and figs.":["Hop ate figs and carrots."],"Eli ate plums, figs, and nuts.":["Eli ate plums, nuts, and figs.","Eli ate figs, plums, and nuts.","Eli ate figs, nuts, and plums.","Eli ate nuts, plums, and figs.","Eli ate nuts, figs, and plums."],"Hop, Pita, and Eli ran.":["Hop, Eli, and Pita ran."]},
   id: 'gr-g2-13', code: 'MECH.L02.01',
   skill: 'I can put commas in a list and in a date.',
   builds: 'Lesson 9: names of days and months',

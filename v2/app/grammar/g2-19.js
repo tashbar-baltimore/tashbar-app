@@ -9,6 +9,8 @@ var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var HH = ['has', 'have'];
 GRU({
+  /* CHECK2 (docs/v2-all/program/tworight.js, 2026-12-18): other right orders the tiles make */
+  alt2: {"Yesterday Shmuli had a bunny.":["Shmuli had a bunny yesterday."],"Now Abba has a black hat.":["Abba has a black hat now."],"Yesterday Dov had a box.":["Dov had a box yesterday."],"Now the boys have rolls.":["The boys have rolls now."],"Now I have a bag.":["I have a bag now."],"Now I have a bunny.":["I have a bunny now."],"Yesterday Hop had a nap.":["Hop had a nap yesterday."],"Now Hop has a nap.":["Hop has a nap now."],"Yesterday the boys had a box of rugelach.":["The boys had a box of rugelach yesterday."]},
   id: 'gr-g2-19', code: 'GRAM.L02.18',
   skill: 'I can use has, have and had.',
   builds: 'Lesson 18: is, are, was, were',

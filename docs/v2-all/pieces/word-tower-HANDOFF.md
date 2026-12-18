@@ -41,3 +41,12 @@ GAME6-1 is asked (GDIR score and review). While it waits: change 3 (progress: ea
 - The lighthouse of B5 and not a new world: its paintings are in the library already (RULES 17: library first) and they show a storm, a boat in danger and a lamp, which is the suspense the game needs.
 - Three kinds only (lanterns, aim at a word, aim at a sentence): each one is reading the message; nothing is a quiz between bits of game.
 - 8 messages a night, the last 3 harder by the rocks; 3 stars for 8 first-try, 2 for 6-7, 1 otherwise.
+
+## REV4's review (GAME6-1, needs work, 0 wrong) and what was done (session_01NmKrTheSif6umrBhqSUiss)
+- Skill is the action: the beam now swings from the lamp onto the word, sentence or lantern he taps (warm on right, cold on a miss); the test measures that the beam ends on his pick.
+- Mistakes: a miss never shows the answer. Thunder, the wave shoves the spyglass boat back, his pick goes dim, the same message stays and he finds it; How to do it gives the steps (not the answer); the why comes in a banner once he finds it. Paid only first try.
+- Movement and graphics: the lighthouse painting fills the screen (mirrored so its painted beam points at the messages; soft copy fills the sides at 1366), the card sits over the sea; the workboat (painted, ch2) rides in a spyglass that grows and moves to the tower with each right answer; on a two-boat night Captain Turner (ch9) takes the glass; a boy of the crew (ch6) at the lamp jumps or shakes and calls out ("Closer!", "Whoa, a wave!"). Fog nights are a real haze that thins.
+- Two-right notes: 'table' and 'color' accepted; R6-4 asks 'Tap what his body did.'; R3-1 why says winter tells the time of year.
+- Bug found and fixed: a miss scrolled the whole scene away (overflow:clip on the play screen; the test now checks it).
+- Still waits: GAME6-1 cut-outs (order written, not sent: needs the image-account address), which would replace the spyglass crop with a real workboat on the sea.
+- Next: GDIR re-score (row GAME6-1-FIX); then floors for r6-6..r6-10 as they are built.

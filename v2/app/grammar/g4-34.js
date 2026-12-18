@@ -19,6 +19,9 @@ var SO = ['the same doer', 'the same action', 'two different ideas'];
 var JB = 'Join them. Build it.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
+  /* CHECK2 (docs/v2-all/program/tworight.js, 2026-12-18): other right orders the tiles make */
+  alt2: {},
+  oneOrder: {"Yehuda opened the door and looked in.":"time order: he opens the door before he can look in"},
   id: 'gr-g4-34', code: 'GRAM.L04.33',
   skill: 'I can join two short sentences into one.',
   builds: 'Level 4, Lesson 33: prepositions',

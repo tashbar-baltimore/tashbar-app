@@ -33,7 +33,16 @@ Seat RD2 (PROMPT-V6 section 2, step 4). RD keeps Levels 1-5 (`reading-HANDOFF.md
 - The Word Tower (seat GAME6, this session too) now has a floor for every r6 lesson: the lessons end in the game, not "Coming soon".
 - Exact next step: when RD2-L6-A-FIX passes, two lines in docs/v2-all/CHANGES.md and refresh the board; then plan r6-6..r6-10 from canva.md section 4 and add their Word Tower floors in the same batch.
 
-## 2026-12-18 08:05 UTC (session_01NmKrTheSif6umrBhqSUiss)
+## 2026-12-18 05:20 UTC (session_01NmKrTheSif6umrBhqSUiss)
 - RD2-L6-A PASSED (REV4 re-review 05:30, 0 wrong). Program rows r6-1..5 now "reviewed"; CHANGES lines written; board refreshed. REV4's one note done: r6-1 'Tap 4 words in a row: nobody knew.' (play 2 OK).
 - Reviewed for others while waiting: BLEND-6 (NEEDS WORK, `reviews/blend-6-rd2.json`), YARD-CS3 (NEEDS WORK, 0 wrong, `reviews/yard-cs3-rd2.json`).
 - Next: r6-6..r6-10 (RDG.L06.06-10, see the plan above), and add their floors to the Word Tower bank when GAME6-1 is scored (REV4 claimed it).
+
+## Plan for r6-6..r6-10 (batch RD2-L6-B; written 2026-12-18 05:50 UTC while GAME6-1-FIX waits; build only when the gate opens)
+Source: canva.md section 4 (Expressions chapter shape; her Reading routines). program.json has only RDG.L06.06 so far: add L06.07-10 rows with the batch.
+- r6-6 RDG.L06.06 Two unknown words: guess from the words around them (her Context Words booklet). Story: Expressions frum story, next chapter (a boy and a lost siddur in shul, "The Missing Siddur" story map). Big moment: two hard words, tap the clue words around each, pick the meaning, check by putting it back in the sentence. Word Tower floor R6-6 ('word' items: tap the clue).
+- r6-7 RDG.L06.07 Ask two questions from starter words (What, Why, How, Since when, Who): which question does this part answer? which question would help? Word Tower floor: 'pick' items (which question fits).
+- r6-8 RDG.L06.08 Summarize in 5 steps (her routine): tap the key phrases, order them, choose the best summary, "which point is missing?". Floor: 'line' items (the sentence that is the main point).
+- r6-9 RDG.L06.09 The message of a story and the middah in it (her "What is the message?"; middos, not SEL): which line shows the middah; which message fits. Floor: 'pick'.
+- r6-10 RDG.L06.10 A nonfiction connection 2 (niflaos: how a woodpecker's head is built, or why honey is kosher, with the r6-9 story) plus her test-taking step: cross out what is surely wrong, then choose. Floor: 'pick' with 'cross out' in How to do it.
+Every lesson: review, I do, we do, 18-item practice ladder (per 5), mixed review, check with a second set; the two-right test, work answers from the screen; library pictures (search art/CATALOG.md for B5 lighthouse chapters 7-12 and the cast) before ordering any.

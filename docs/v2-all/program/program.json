@@ -2325,7 +2325,7 @@
       "plan": "/g8-math/fn9.html",
       "game": "(game to find)",
       "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
-      "status": "built: Level 8 batch 1 (2L2), review asked (MATH-L8-A)"
+      "status": "passed (MATH-L8-A, REV4; MATH-L8-A-FIX, RD2)"
      },
      {
       "skill": "Slope, rate of change, direct variation",
@@ -2335,7 +2335,7 @@
       "plan": "/g8-math/slope9.html",
       "game": "(game to find)",
       "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
-      "status": "built: Level 8 batch 1 (2L2), review asked (MATH-L8-A)"
+      "status": "passed (MATH-L8-A, REV4; MATH-L8-A-FIX, RD2)"
      },
      {
       "skill": "Solve multi-step linear equations",
@@ -2354,7 +2354,7 @@
       "plan": "/g8-math/line9.html",
       "game": "(game to find)",
       "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
-      "status": "built: Level 8 batch 1 (2L2), review asked (MATH-L8-A)"
+      "status": "passed (MATH-L8-A, REV4; MATH-L8-A-FIX, RD2)"
      },
      {
       "skill": "Systems of equations",

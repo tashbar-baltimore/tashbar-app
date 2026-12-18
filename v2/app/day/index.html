@@ -22,6 +22,9 @@ h1{margin:4px 0 16px;font-size:36px;line-height:1.15;text-align:center}
 .step h2{margin:0;font-size:25px;line-height:1.15}
 .step p{margin:4px 0 0;font-size:18px;color:#4a5878}
 .step .tick{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:#2e9e5b;color:#fff;font-size:28px;font-weight:800;line-height:44px}
+.dhome{position:absolute;top:12px;left:14px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.85);color:#2b3a5c;font-weight:800;text-decoration:none;font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.dhome:focus-visible{outline:3px solid #2b6cd4}
+@media (max-width:600px){.dhome{top:8px;left:8px;padding:6px 13px;font-size:15px}.dlevel{margin-top:40px!important}}
 .step .soon{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:999px;background:#e9edf6;font-weight:800;color:#5b6b90}
 .go{text-align:center}
 .daydone{text-align:center;font-size:30px;font-weight:800;color:#2e7d4f;margin:0 0 8px}
@@ -45,9 +48,11 @@ h1{margin:4px 0 16px;font-size:36px;line-height:1.15;text-align:center}
   var subj = SUBJ && (window.PROGRAM.subjects || []).filter(function (x) { return SUBJ[0].test(x.name); })[0];
   var rows = ((subj && subj.grades && subj.grades[L]) || []).filter(function (r) { return r.lesson && /\.html$/.test(r.lesson); });
   var key = function (r) { return r.lesson.replace(/^\//, '').replace(/\.html$/, ''); };
+  /* the way home (BLEND-6): a quiet link to his avenue, never a second gold button */
+  var HOME = '<a class="dhome" href="/" aria-label="Home">&#8592; Home</a>';
   function draw() {
     var title = 'Level ' + L + ' ' + (SUBJ ? SUBJ[1] : '');
-    if (!rows.length) { $('#day').innerHTML = '<p class="dlevel">' + title + '</p><h1>My day</h1><p class="none">These lessons are coming soon.</p>'; return; }
+    if (!rows.length) { $('#day').innerHTML = HOME + '<p class="dlevel">' + title + '</p><h1>My day</h1><p class="none">These lessons are coming soon.</p>'; return; }
     var st = rows.map(function (r) { return D.get(key(r)); }), today = D.ymd();
     var i = 0; while (i < rows.length && st[i].learn && st[i].play) i++;
     /* the day is done when the last lesson he finished was finished today: the next one waits for tomorrow */
@@ -57,14 +62,15 @@ h1{margin:4px 0 16px;font-size:36px;line-height:1.15;text-align:center}
     var step = function (n, cls, pic, alt, head, sub, extra) {
       return '<section class="step ' + cls + '">' + (cls.indexOf('done') >= 0 ? '<span class="tick" aria-label="done">&#10003;</span>' : '') +
         '<img src="' + pic + '" alt="' + alt + '"><div><p class="num">' + n + '</p><h2>' + head + '</h2><p>' + sub + '</p>' + (extra || '') + '</div></section>'; };
-    var html = '<p class="dlevel">' + title + ' · Day ' + (at + 1) + ' of ' + rows.length + '</p><h1>' + r.skill + '</h1><div class="steps">' +
+    var html = HOME + '<p class="dlevel">' + title + ' · Day ' + (at + 1) + ' of ' + rows.length + '</p><h1>' + r.skill + '</h1><div class="steps">' +
       step('1 · Learn', learnDone ? 'done' : (now === 'learn' ? 'now' : ''), SUBJ[2], SUBJ[1], 'The lesson', learnDone ? 'Done!' : 'Learn it step by step.') +
-      step('2 · Play', playDone ? 'done' : (now === 'play' ? 'now' : ''), h ? h.pic : SUBJ[2], h ? h.alt : '', h ? h.name : 'A game', playDone ? 'Done!' : (ready ? 'Play it at the same skill.' : ''), !ready && !playDone ? '<span class="soon">Coming soon</span>' : '') +
+      /* a game with no level yet is never 'Done': it keeps Coming soon, no tick (BLEND-6) */
+      step('2 · Play', ready && playDone ? 'done' : (now === 'play' ? 'now' : ''), h ? h.pic : SUBJ[2], h ? h.alt : '', h ? h.name : 'A game', !ready ? '' : playDone ? 'Done!' : 'Play it at the same skill.', !ready ? '<span class="soon">Coming soon</span>' : '') +
       '</div>';
     if (!now) {
       var nx = rows[at + 1];
       html += '<p class="daydone">Day done!</p>' + (nx ? '<p class="tomorrow">Tomorrow: ' + nx.skill + '</p>' : '<p class="tomorrow">You finished every lesson of this level!</p>');
-    } else html += '<div class="go"><button type="button" class="st-go" id="start">Start</button></div>';
+    } else html += '<div class="go"><button type="button" class="st-go" id="start">' + (now === 'play' && !ready ? 'Finish my day' : 'Start') + '</button></div>';
     html += '<div class="trail" aria-label="the days of this level">' + rows.map(function (x, j) { var y = st[j]; return '<i class="' + (y.learn && y.play ? 'ok' : y.learn ? 'half' : '') + (j === at ? ' on' : '') + '"></i>'; }).join('') + '</div>';
     $('#day').innerHTML = html;
     var b = $('#start'); if (!b) return;

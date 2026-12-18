@@ -17,6 +17,8 @@ var FITV = 'Which verb fits?';
 var TIMEB = 'Build it. Use the time word.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
+  /* CHECK2 (docs/v2-all/program/tworight.js, 2026-12-18): other right orders the tiles make */
+  alt2: {"Tomorrow we will visit the shul.":["We will visit the shul tomorrow."],"Yesterday we took the bus.":["We took the bus yesterday."],"Tomorrow Zeidy will show us.":["Zeidy will show us tomorrow."],"Now Yehuda writes the date.":["Yehuda writes the date now."],"Tomorrow we will visit the harbor.":["We will visit the harbor tomorrow."],"Tomorrow we will ask Zeidy.":["We will ask Zeidy tomorrow."],"Yesterday we found the old shul.":["We found the old shul yesterday."],"Tomorrow we will open the box.":["We will open the box tomorrow."],"Yesterday Avrumi found the street.":["Avrumi found the street yesterday."]},
   id: 'gr-g4-13', shufPicks: true, code: 'GRAM.L04.12',
   skill: 'I can tell if a verb shows past, present or future.',
   builds: 'Level 4, Lesson 12: action verbs',

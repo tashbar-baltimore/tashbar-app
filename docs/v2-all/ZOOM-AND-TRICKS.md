@@ -25,6 +25,7 @@ Pick at least two that fit the story; change them every few levels so no round f
 - **Big finish:** every round ends with something worth seeing (fireworks over the town, every light on, the train whistling into the station).
 
 ## The rules still hold
+- The show goes to right answers (RULES 20): a miss never gets a trick, a zoom or a funnier show than a right answer.
 - The skill stays the action: no tapping for fun without thinking, and every question still passes the two-right test (PROMPT-V6 section 4).
 - Works at 1366 and 390 wide; never covers the question or the answer buttons; no fast flashing.
 - Look at it as a boy at both sizes before review, and play 7 quick right answers in a row to see the tricks change.
@@ -35,7 +36,7 @@ Snowline (`v2/app/games/snowline/`): `world.js` (`st.zoom`, `TRICKS`, `startTric
 ## Ideas per game (the builder decides)
 | Game | Zoom | Tricks | Shticks |
 |---|---|---|---|
-| Sky Bridges | walkers run across | jump, cartwheel, swing from the rope | birds fly up, a shul's lights come on |
+| Sky Bridges | done: planks and walk 1.7-1.8x, gold trail | Spin, Flip, Cartwheel, Twist, High jump, Double flip | Reb Ezra hops, streak names change |
 | Builders' Yard | crane swings fast | slab spin, bounce, crane flourish | trucks honk, workers wave |
 | Switch Yard | train speeds through | whistle, wheelie bounce, car hop | signals flash green in a row, steam puffs |
 | Case Files | detective dashes | magnifier twirl, hat tip, slide | clues glow, a pigeon flies off |

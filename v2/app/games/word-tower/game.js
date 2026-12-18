@@ -58,48 +58,63 @@
   /* progress he keeps (GREAT-GAMES 8): every floor finished brought a boat home and lights its lantern on the map */
   function home() { var n = 0, st = 0; B.levels.forEach(function (l) { if (STARS[l.id]) { n++; st += STARS[l.id]; } });
     return '<b>' + n + '</b> of ' + B.levels.length + ' boats brought home · <b>' + st + '</b> ★'; }
-  /* ---------- a night: 8 messages, the last 3 by the rocks ---------- */
+  /* ---------- a night: 8 messages, the last 3 by the rocks ----------
+     GAME6-1 review (REV4): the painting fills the screen (mirrored, so its painted beam points at the messages), the message card sits
+     over the sea, the beam swings onto what he taps, the workboat (in the spyglass, painted: ch2) comes closer with each right answer,
+     and a boy of the crew (ch6) at the lamp reacts. A miss never shows the answer: the wave hits, his choice goes dim, and he finds it. */
+  var BOY = { right: ['Good aim!', 'Closer!', 'Bring her in!', 'I see her lights!', 'Keep reading!'], wrong: ['Whoa, a wave!', 'Look again!', 'Hold on!'], again: 'There it is!' };
+  var HOW = {
+    pick: ['Read the message again, slowly.', 'Find the words that answer the question.', 'Light the lantern that says the same.'],
+    word: ['Read the question: what must you find?', 'Read the message word by word.', 'Aim at the word that shows it.'],
+    line: ['Read the question first.', 'Read each sentence of the message.', 'Aim at the sentence that answers it.'] };
   function start(lv) {
     var l = B.by[lv]; if (!l) return map();
     S.mount({ grower: { label: 'Messages', slots: RUN }, key: 'word-tower' });
-    R = { mode: ['storm', 'fog', 'two'][l.n % 3], lv: lv, l: l, queue: shuf(l.items.map(function (d, i) { return i; })).slice(0, RUN), done: 0, firsts: 0, boat: 0, final: false, k: 0 };
-    $('#ui').innerHTML = '<div class="wt-play"><div class="wt-scene" id="scene" style="background-image:url(' + PIC.cover + ')" role="img" aria-label="The lighthouse in the storm">' +
-      '<div class="wt-rain"></div><div class="wt-fog"><i></i><i></i></div><div class="wt-beam" id="beam"></div><div class="wt-lamp" id="lamp"></div><div class="wt-boat" id="boat"><i></i></div><div class="wt-boat wt-red" id="boat2"><i></i></div><div class="wt-flash" id="flash"></div></div>' +
-      '<div class="wt-side"><div id="hud"></div><div class="wt-tag" id="tag"></div><div class="wt-card" id="card"></div></div></div>';
-    $('#scene').classList.add('wt-m-' + R.mode); place(); hud(); if (K) K.music.play('game-music-play'); ambience(true);
+    R = { mode: ['storm', 'fog', 'two'][l.n % 3], lv: lv, l: l, queue: shuf(l.items.map(function (d, i) { return i; })).slice(0, RUN), done: 0, firsts: 0, boat: 0, final: false, k: 0, ang: 25 };
+    $('#ui').innerHTML = '<div class="wt-play wt-m-' + R.mode + '" id="play"><div class="wt-blur" style="background-image:url(' + PIC.cover + ')"></div>' +
+      '<div class="wt-scene" id="scene"><div class="wt-paint" id="paint" style="background-image:url(' + PIC.cover + ')" role="img" aria-label="The lighthouse in the storm"></div>' +
+      '<div class="wt-rain"></div><div class="wt-fog"><i></i><i></i></div><div class="wt-beam" id="beam"></div><div class="wt-lamp" id="lamp"></div><div class="wt-flash" id="flash"></div></div>' +
+      '<div class="wt-glass" id="glass" role="img" aria-label="The boat in the spyglass"><div class="wt-gl-pic" id="glpic" style="background-image:url(' + PIC.waves + ')"></div><i class="wt-spray"></i><span id="glname">The Shoshana</span></div>' +
+      '<div class="wt-top"><div id="hud"></div><div class="wt-tag" id="tag"></div></div>' +
+      '<div class="wt-card" id="card"></div><div class="wt-aim" id="aim"></div><div class="wt-spot" id="spot"></div></div>';
+    place(); hud(); if (K) K.music.play('game-music-play'); ambience(true);
     S.banner('<b>' + esc(l.name) + '.</b> ' + (innerWidth < 600 ? '' : TWIST[R.mode]));
     if (R.mode === 'fog' && K) setTimeout(function () { K.sound('game-sfx-fog', 0.5); }, 300);
     setTimeout(next, 1700);   /* the first message comes when the banner has gone, so nothing covers it */
   }
-  /* the lamp sits at the top of the painting: find it wherever the painting is cropped */
+  /* the lamp: where it is in the painting (the painting is mirrored: x 0.483 of its width, y 0.157 of its height), wherever it is cropped */
   function place() {
-    var sc = $('#scene'); if (!sc) return; var w = sc.clientWidth, h = sc.clientHeight, k = Math.max(w / 825, h / 1100), ox = (w - 825 * k) / 2, oy = (h - 1100 * k) * 0.15;
-    var x = ox + 0.52 * 825 * k, y = oy + 0.115 * 1100 * k; sc.style.setProperty('--lx', x + 'px'); sc.style.setProperty('--ly', y + 'px'); sc.style.setProperty('--sea', Math.min(h - 30, oy + 0.78 * 1100 * k) + 'px'); boat();
+    var p = $('#paint'); if (!p || !R) return; var r = p.getBoundingClientRect(), k = Math.max(r.width / 825, r.height / 1100), ox = (r.width - 825 * k) / 2;
+    R.lx = r.left + ox + 0.483 * 825 * k; R.ly = r.top + 0.157 * 1100 * k;
+    var sc = $('#play'); sc.style.setProperty('--lx', R.lx + 'px'); sc.style.setProperty('--ly', R.ly + 'px'); boat();
   }
-  /* the boat's light comes closer with each right answer; on a two-boat night the first boat comes in on the first half, the second on the rest;
-     in fog, each right answer cuts some of the fog away */
-  function boat() { var sc = $('#scene'); if (!sc || !R) return; var h = RUN / 2;
-    if (R.mode === 'two') { sc.style.setProperty('--bp', Math.min(1, R.boat / h)); sc.style.setProperty('--bp2', Math.max(0, Math.min(1, (R.boat - h) / h))); }
-    else sc.style.setProperty('--bp', Math.min(1, R.boat / RUN));
+  /* the workboat in the spyglass comes closer (bigger, nearer the tower) with each right answer; on a two-boat night Captain Turner's boat
+     comes in on the second half; in fog, each right answer cuts some of the fog away */
+  function boat() { var sc = $('#play'); if (!sc || !R) return; var h = RUN / 2, two = R.mode === 'two' && R.done >= h;
+    var bp = R.mode === 'two' ? (two ? (R.boat - h) / h : R.boat / h) : R.boat / RUN; sc.style.setProperty('--bp', Math.max(0, Math.min(1, bp)));
+    var g = $('#glpic'), n = $('#glname'); if (g && two !== !!R.two) { R.two = two; g.style.backgroundImage = 'url(' + (two ? PIC.capt : PIC.waves) + ')'; g.classList.toggle('capt', two); n.textContent = two ? 'Captain Turner' : 'The Shoshana'; }
     sc.style.setProperty('--fog', R.mode === 'fog' ? Math.max(0.1, 0.85 - R.boat / RUN * 0.75) : 0); }
   function hud() { var h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } var l = $('#lamp'); if (l) l.style.setProperty('--glow', Math.min(1, 0.35 + S.streak * 0.13)); if (K) K.music.level(S.streak); }
+  function boy(line, mood) { var b = $('#bub'), f = $('#boy'); if (!b) return; b.textContent = line; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
+    if (f) { f.className = 'wt-boy ' + mood; void f.offsetWidth; f.classList.add('go'); } }
 
   function next() {
     hush(); busy = false;
     if (!R.queue.length) return end();
     if (!R.final && R.done >= RUN - FINAL) { R.final = true; $('#scene').classList.add('wt-storm'); if (K) K.music.play('game-music-boss'); S.banner(innerWidth < 600 ? '<b>The rocks!</b>' : '<b>The rocks!</b> Three more messages to bring them in.'); }
     var i = R.queue.shift(), d = R.l.items[i];
-    cur = { i: i, d: d, again: !!(R.again && R.again[i]), seq: ++R.k };
-    S.item(); if (cur.again) S.paid = true;   /* a message that comes back does not pay twice */
-    var card = $('#card'), kind = d[0];
+    cur = { i: i, d: d, missed: false, seq: ++R.k };
+    S.item();
+    var card = $('#card'), kind = d[0], capt = R.mode === 'two' && R.done >= RUN / 2;
     var msg = d[1] ? (kind === 'word' ? words(d[1]) : kind === 'line' ? sentences(d[1]) : '<p>' + esc(d[1]) + '</p>') : '';
-    card.innerHTML = (msg ? '<div class="wt-msg' + (kind !== 'pick' ? ' aim' : '') + '"><span class="wt-from">' + (R.mode === 'two' && R.done >= RUN / 2 ? '<i class="wt-capt" style="background-image:url(' + PIC.capt + ')"></i>Message from Captain Turner' : 'Message from the boat') + '</span>' + msg + '</div>' : '') +
+    card.innerHTML = '<div class="wt-lamprow"><i class="wt-boy" id="boy" style="background-image:url(' + PIC.watch + ')"></i><span class="wt-bub" id="bub">' + (R.done ? 'Next message!' : 'A message! Read it.') + '</span></div>' +
+      (msg ? '<div class="wt-msg' + (kind !== 'pick' ? ' aim' : '') + '"><span class="wt-from">' + (capt ? '<i class="wt-capt" style="background-image:url(' + PIC.capt + ')"></i>Message from Captain Turner' : 'Message from the boat') + '</span>' + msg + '</div>' : '') +
       '<div class="wt-ask"><h2>' + esc(d[2]) + '</h2><button class="wt-say" aria-label="Hear it again">🔊</button></div>' +
       (kind === 'pick' ? '<div class="wt-lanterns">' + shuf(d[3]).map(function (o) { return '<button class="wt-lantern" data-v="' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('') + '</div>'
         : '<p class="wt-hint">' + (kind === 'word' ? 'Tap the word to aim the light.' : 'Tap the sentence to aim the light.') + '</p>');
     $('#tag').textContent = R.final ? 'By the rocks: ' + (RUN - R.done) + ' to go' : 'Message ' + (R.done + 1) + ' of ' + RUN;
-    var say = (d[1] ? d[1] + ' ' : '') + d[2]; S.speak(say);
-    card.querySelector('.wt-say').onclick = function () { S.speak(say); };
+    cur.say = (d[1] ? d[1] + ' ' : '') + d[2]; S.speak(cur.say);
+    card.querySelector('.wt-say').onclick = function () { S.speak(cur.say); };
     [].forEach.call(card.querySelectorAll('[data-v]'), function (b) { b.onclick = function () { choose(b); }; });
     card.classList.remove('wt-in'); void card.offsetWidth; card.classList.add('wt-in');
   }
@@ -107,44 +122,54 @@
   function sentences(t) { return '<p>' + B.lines(t).map(function (s) { return '<button class="wt-s" data-v="' + esc(s) + '">' + esc(s) + '</button>'; }).join(' ') + '</p>'; }
 
   function choose(el) {
-    if (busy) return; busy = true;
+    if (busy || el.disabled) return; busy = true;
     var v = B.judge(R.lv, cur.i, el.dataset.v);   /* THE JUDGE decides, never the screen */
-    aim(el);
+    aim(el, v.ok);
     if (v.ok) {
       el.classList.add('wt-ok'); S.right(el); if (K) K.sound('game-sfx-crystal', 0.6);
-      if (!cur.again) R.firsts++;
-      R.done++; R.boat++; boat(); hud();
-      if (R.mode === 'two' && R.done === RUN / 2) { S.banner(innerWidth < 600 ? '<b>Boat one is in!</b>' : '<b>Boat one is in!</b> Now Captain Turner\'s boat.'); if (K) K.sound('game-sfx-horn', 0.45); }
+      if (!cur.missed) R.firsts++;
+      R.done++; R.boat = R.done; boat(); hud();
+      boy(cur.missed ? BOY.again : BOY.right[R.done % BOY.right.length], 'happy');
+      var wait = 1100;
+      if (cur.missed) { S.banner('<b>Yes!</b> ' + v.why); wait = 2300; }   /* the why, once he has found it himself */
+      else if (R.mode === 'two' && R.done === RUN / 2) { S.banner(innerWidth < 600 ? '<b>Boat one is in!</b>' : '<b>Boat one is in!</b> Now Captain Turner\'s boat.'); if (K) K.sound('game-sfx-horn', 0.45); }
       else if (S.streak && S.streak % 3 === 0) { S.banner('<b>' + S.streak + ' in a row!</b> The lamp burns brighter.'); if (K) K.sound('sfx-streak-3', 0.5); }
-      $('#scene').classList.remove('wt-hit'); void $('#scene').offsetWidth; $('#scene').classList.add('wt-hit');
-      setTimeout(next, 900);
+      var g = $('#play'); g.classList.remove('wt-hit'); void g.offsetWidth; g.classList.add('wt-hit');
+      setTimeout(next, wait);
     } else {
-      el.classList.add('wt-no'); S.wrong(el); hud();
+      cur.missed = true; el.classList.add('wt-no'); el.disabled = true; S.wrong(el); hud();
+      boy(BOY.wrong[R.k % BOY.wrong.length], 'sad');
       var f = $('#flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
       if (K) { K.sound('sfx-thunder-1', 0.45); setTimeout(function () { K.sound('sfx-splash-1', 0.5); }, 250); }
-      R.boat = Math.max(0, R.boat - 0.5); boat();
-      $('#scene').classList.remove('wt-push'); void $('#scene').offsetWidth; $('#scene').classList.add('wt-push');
-      (R.again = R.again || {})[cur.i] = true; R.queue.push(cur.i);   /* the message comes back at the end */
+      R.boat = Math.max(0, R.done - 0.5); boat();   /* the wave shoves the boat back a little */
+      var p = $('#play'); p.classList.remove('wt-push'); void p.offsetWidth; p.classList.add('wt-push');
       setTimeout(function () { show(v); }, 650);
     }
   }
-  /* the beam swings to what he tapped */
-  function aim(el) {
-    var sc = $('#scene'), bm = $('#beam'); if (!sc || !bm || !el.getBoundingClientRect) return;
-    bm.classList.remove('wt-flick'); void bm.offsetWidth; bm.classList.add('wt-flick');
+  /* the beam swings from the lamp onto what he tapped: warm on the right one, cold and short on a miss */
+  function aim(el, ok) {
+    var b = $('#aim'), sp = $('#spot'); if (!b || !el.getBoundingClientRect || R.lx == null) return;
+    var r = el.getBoundingClientRect(), tx = r.left + r.width / 2, ty = r.top + r.height / 2, dx = tx - R.lx, dy = ty - R.ly;
+    var ang = Math.atan2(dy, dx) * 180 / Math.PI, len = Math.sqrt(dx * dx + dy * dy);
+    R.aimAt = { x: tx, y: ty, ang: ang, len: len };
+    b.style.transition = 'none'; b.style.transform = 'rotate(' + R.ang + 'deg)'; b.style.width = len + 'px'; void b.offsetWidth;
+    b.style.transition = ''; b.style.transform = 'rotate(' + ang + 'deg)'; R.ang = ang;
+    b.className = 'wt-aim on' + (ok ? '' : ' cold'); $('#play').classList.add('aiming');
+    sp.style.left = tx + 'px'; sp.style.top = ty + 'px'; sp.className = 'wt-spot on' + (ok ? '' : ' cold');
+    clearTimeout(R.aimT); R.aimT = setTimeout(function () { b.classList.remove('on'); sp.classList.remove('on'); $('#play') && $('#play').classList.remove('aiming'); }, ok ? 1000 : 700);
   }
-  /* the miss: the right answer glows on the card, one short line, How to do it holds the why */
+  /* the miss: one short line; his choice stays dim, the same message stays, and he finds the answer himself. How to do it holds the steps. */
   function show(v) {
-    var card = $('#card');
-    [].forEach.call(card.querySelectorAll('[data-v]'), function (b) { var j = B.judge(R.lv, cur.i, b.dataset.v); if (j.ok) b.classList.add('wt-show'); b.disabled = true; });
     var line = cur.d[0] === 'word' ? 'A wave! The light found the wrong word.' : cur.d[0] === 'line' ? 'A wave! Read each sentence again.' : 'A wave! That lantern was not it.';
-    if (K) K.miss({ line: line, howTo: function (h) { why(v, h); }, onGo: next });
-    else why(v, null);
+    var go = function () { busy = false; S.speak(cur.d[2]); };
+    if (K) K.miss({ line: line, at: innerWidth < 760 ? 'top' : undefined, howTo: function (h) { why(h); }, onGo: go });
+    else why(null);
   }
-  function why(v, h) {
-    var d = document.createElement('div'); d.className = 'wt-why'; d.innerHTML = '<div><h3>How to do it</h3><p>' + v.why + '</p><button class="wt-gold">Got it</button></div>';
-    document.body.appendChild(d); S.speak(v.why);
-    d.querySelector('button').onclick = function () { d.remove(); hush(); if (h) h.close(false); else next(); };   /* closing the bar moves him on (once) */
+  function why(h) {
+    var st = HOW[cur.d[0]] || HOW.pick, d = document.createElement('div'); d.className = 'wt-why';
+    d.innerHTML = '<div><h3>How to do it</h3><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><p class="wt-q">' + esc(cur.d[2]) + '</p><button class="wt-gold">Got it</button></div>';
+    document.body.appendChild(d); S.speak(st.join(' '));
+    d.querySelector('button').onclick = function () { d.remove(); hush(); if (h) h.close(false); else { busy = false; } };   /* back to the same message */
   }
 
   /* ---------- the end: the boat at the dock, stars, back to the lesson ---------- */
@@ -168,7 +193,7 @@
   function backToLesson() { hush(); window.parent.postMessage('half-done', location.origin); }
 
   window.addEventListener('resize', place);
-  window.__tower = { B: B, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, cur: cur && { i: cur.i, kind: cur.d[0], again: cur.again }, stage: S.state() }; }, start: start, map: map };
+  window.__tower = { B: B, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, cur: cur && { i: cur.i, kind: cur.d[0], missed: cur.missed, seq: cur.seq }, aim: R && R.aimAt, lamp: R && { x: R.lx, y: R.ly }, stage: S.state() }; }, start: start, map: map };
   /* the handoff: a 2.0 lesson opens its floor by itself (?lv=<id> or ?skill=<code>) */
   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
   var lv = B.by[want] ? want : (B.levels.filter(function (l) { return l.skill === sk; })[0] || {}).id;
