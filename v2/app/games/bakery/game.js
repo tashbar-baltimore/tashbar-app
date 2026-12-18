@@ -103,13 +103,13 @@
     if (!again) {
       if (!R.queue.length) return end();
       if (!R.final && R.done >= RUN - FINAL) { R.final = true; $('#play').classList.add('bk-rush'); if (K) K.music.play('game-music-boss'); snd('sfx-bell-1', 0.6);
-        S.banner(innerWidth < 600 ? '<b>Shabbos orders!</b>' : '<b>The big Shabbos orders!</b> Three more to go.'); }
+        R.news = 'Shabbos orders! 3 to go!'; }   /* said by Tzvi Hirsch in his bubble: a banner here would cover the new order */
       var i = R.queue.shift(); cur = { i: i, d: R.l.items[i], missed: false, seq: ++R.k }; S.item();
     } else cur.seq = ++R.k;
-    cur.t0 = Date.now(); clock();
+    cur.t0 = Date.now(); clock(); var news = R.news; R.news = '';
     var d = cur.d, kind = d[0], c = $('#counter');
     c.innerHTML = '<div class="bk-ticket' + (R.final ? ' big' : '') + '"><div class="bk-who"><i class="bk-tz" id="tz" style="background-image:url(' + PIC.tzvi + ')"></i><span class="bk-bub" id="bub">' +
-      (again ? 'Here is a new one.' : R.done ? 'Next order!' : 'Our first order!') + '</span></div>' +
+      (again ? 'Here is a new one.' : news || (R.done ? 'Next order!' : 'Our first order!')) + '</span></div>' +
       '<div class="bk-ask"><h2>' + esc(ask(d)) + '</h2><button class="bk-say" aria-label="Hear it again">🔊</button></div></div>' +
       '<div class="bk-work bk-k-' + kind + '" id="work"></div>';
     $('#tag').textContent = R.final ? 'Shabbos orders: ' + (RUN - R.done) + ' to go' : 'Order ' + (R.done + 1) + ' of ' + RUN;
@@ -124,6 +124,8 @@
   function pt(a, r) { a = a * Math.PI / 180; return [Math.cos(a) * r, Math.sin(a) * r]; }
   function sector(a0, a1, r) { var p = pt(a0, r), q = pt(a1, r), big = (a1 - a0) % 360 > 180 ? 1 : 0;
     if (a1 - a0 >= 359.9) return 'M' + (-r) + ',0A' + r + ',' + r + ' 0 1 1 ' + r + ',0A' + r + ',' + r + ' 0 1 1 ' + (-r) + ',0Z';
+    if (a1 - a0 >= 179.9) { var m = pt((a0 + a1) / 2 + 13, r);   /* a half or more: two arcs, joined off the middle line (one 180-degree arc, or a join on the middle line, paints but the browser misses taps along that line) */
+      return 'M0,0L' + p[0].toFixed(2) + ',' + p[1].toFixed(2) + 'A' + r + ',' + r + ' 0 0 1 ' + m[0].toFixed(2) + ',' + m[1].toFixed(2) + 'A' + r + ',' + r + ' 0 0 1 ' + q[0].toFixed(2) + ',' + q[1].toFixed(2) + 'Z'; }
     return 'M0,0L' + p[0].toFixed(2) + ',' + p[1].toFixed(2) + 'A' + r + ',' + r + ' 0 ' + big + ' 1 ' + q[0].toFixed(2) + ',' + q[1].toFixed(2) + 'Z'; }
   var DEFS = '<defs><radialGradient id="bkg" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f7dc9a"/><stop offset=".78" stop-color="#eec070"/>' +
     '<stop offset=".9" stop-color="#d79443"/><stop offset="1" stop-color="#b9732c"/></radialGradient></defs>';
