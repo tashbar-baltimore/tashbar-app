@@ -34,8 +34,8 @@ teach: [
  { label: 'ur', title: 'Now <em>turkey</em>.', parts: ['t', 'ur', 'k', 'ey'], notes: ['/t/. Write <b>t</b>.', '/er/. In turkey it is <b>ur</b>.', '/k/. Write <b>k</b>.', 'Long e at the end. Write <b>ey</b>.'], end: 'tur · key: turkey.' }
 ],
 who: { kind: 'who', say: 'How do you spell "nurse"? Who’s right?', show: '<p class="spsent">The ___ checked my arm.</p>',
- opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'nurse' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'nerse' } ], right: 0, c: 'nirse',
- why: '<b>Nurse</b> has ur, like turn and curl.', pay: 'Naftali used ur!', hint: 'Think of purse. Same ending!' },
+ opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'nerse' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'nurse' } ], right: 1, c: 'nirse',
+ why: '<b>Nurse</b> has ur, like turn and curl.', pay: 'Avi used ur!', hint: 'Think of purse. Same ending!' },
 we3: { w: 'dirt', hint: 'Spell it: d, then ir, then t.' },
 par: { who: 'Ari', pic: '/pics/compost-bin-food-scraps.webp', alt: 'A wooden garden bin of scraps',
  text: 'I was ferst in the garden today. I got durt on my shurt. A berd sat on the fence. I cut a fresh hurb for Ima. Then I took a tern with the hose.',

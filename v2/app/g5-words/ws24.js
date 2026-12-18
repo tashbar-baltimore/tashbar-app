@@ -33,8 +33,8 @@ teach: [
  { label: 'keep ll', title: 'Now <em>stillness</em>.', parts: ['still', 'ness'], notes: ['Base word: <b>still</b>. Two l’s.', 'Add <b>ness</b>. Two s’s too!'], end: 'still + ness: stillness.' }
 ],
 who: { kind: 'who', say: 'How do you spell "hopeless"? Who’s right?', show: '<p class="spsent">Don’t give up; it is not ___.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'hopless' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'hopeless' } ], right: 1, c: 'hopeles',
- why: 'hope + less: keep the e. <b>Hopeless</b>.', pay: 'Dovid kept hope!', hint: 'Spell hope first.' },
+ opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'hopless' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'hopeless' } ], right: 1, c: 'hopeles',
+ why: 'hope + less: keep the e. <b>Hopeless</b>.', pay: 'Shmuli kept hope!', hint: 'Spell hope first.' },
 we3: { w: 'fearless', hint: 'Fear, then less.' },
 par: { who: 'Yehuda', pic: '/pics/chanukah-menorah-candles-lit.webp', alt: 'Candles in a dark room',
  text: 'We lit candles in the darknes. The flames were motionles. There was gladness, not sadnes. My little brother was fearles. He asked forgivness for a fight. It was a stilness I will remember.',

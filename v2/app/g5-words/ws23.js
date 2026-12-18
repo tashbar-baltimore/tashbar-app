@@ -39,8 +39,8 @@ teach: [
  { label: 'in', title: 'Now <em>inexpensive</em>.', parts: ['in', 'expensive'], notes: ['Prefix: <b>in</b>. It often means not. Before p it is im: impossible.', 'Whole word: <b>expensive</b>.'], end: 'in + expensive: inexpensive.' }
 ],
 who: { kind: 'who', say: 'How do you spell "incorrect"? Who’s right?', show: '<p class="spsent">Fix the ___ answer.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'incorect' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'incorrect' } ], right: 1, c: 'encorrect',
- why: 'in + correct: keep both r’s. <b>Incorrect</b>.', pay: 'Dovid kept correct!', hint: 'Spell correct first.' },
+ opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'incorrect' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'incorect' } ], right: 0, c: 'encorrect',
+ why: 'in + correct: keep both r’s. <b>Incorrect</b>.', pay: 'Avi kept correct!', hint: 'Spell correct first.' },
 we3: { w: 'dismount', hint: 'It is dis, then mount.' },
 par: { who: 'Yehuda', pic: '/pics/potato-kugel-in-oven.webp', alt: 'Kugel in the oven',
  text: 'I was mistaiken about the time. Abba was upset, but he did not prejuge me. I did not mean to disobay. The rules were easy to misunderstan. My answer was incorect. Now I preveiw the schedule first.',

@@ -35,7 +35,7 @@ teach: [
  { label: 'appear', title: 'Now <em>appearance</em>.', parts: ['appear', 'ance'], notes: ['Action word: <b>appear</b>.', 'Some action words take <b>ance</b>. Learn this one.'], end: 'appear + ance: appearance.' }
 ],
 who: { kind: 'who', say: 'How do you spell "distance"? Who’s right?', show: '<p class="spsent">The ___ to school is two miles.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'distence' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'distance' } ], right: 1, c: 'distanse',
+ opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'distence' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'distance' } ], right: 1, c: 'distanse',
  why: 'Distant ends with ant, so <b>distance</b>.', pay: 'Dovid thought of distant!', hint: 'Think of distant.' },
 we3: { w: 'attendance', hint: 'Attend, then ance.' },
 par: { who: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', alt: 'Yehuda',

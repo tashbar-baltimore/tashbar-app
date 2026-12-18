@@ -38,8 +38,8 @@ teach: [
  { label: 'ible', title: 'Now <em>possible</em>.', parts: ['poss', 'ible'], notes: ['First part: <b>poss</b>. Not a whole word.', 'Not a whole word? Usually <b>ible</b>.'], end: 'poss + ible: possible. Learn these by heart: convertible, collapsible, capable, sensible.' }
 ],
 who: { kind: 'who', say: 'How do you spell "invisible"? Who’s right?', show: '<p class="spsent">The air is ___.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'invisable' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'invisible' } ], right: 1, c: 'envisible',
- why: 'Invis is not a whole word, so use ible: <b>invisible</b>.', pay: 'Dovid thought it through!', hint: 'Is invis a whole word?' },
+ opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'invisable' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'invisible' } ], right: 1, c: 'envisible',
+ why: 'Invis is not a whole word, so use ible: <b>invisible</b>.', pay: 'Naftali thought it through!', hint: 'Is invis a whole word?' },
 we3: { w: 'affordable', hint: 'Afford is a whole word. Then able.' },
 par: { who: 'Yehuda', pic: '/pics/ws-w-fishbowl.webp', alt: 'A round fishbowl with a goldfish',
  text: 'My new chair is comfortible. The fishbowl next to it is breakible. Is it possable to clean it? The clear glass is almost invisable. Feeding the fish is enjoyible. Ima says that is sensable.',
