@@ -37,7 +37,7 @@ const TUNE = {
 const sys = S => { const Y = S.sys = S.sys || {}; Y.r = Y.r || {}; Y.reps = Y.reps || []; return Y; };
 const hist = (S, id) => sys(S).r[id] || [];
 function state(S, id){ const h = hist(S, id); if(!h.length) return 'new';
-  const read = [].concat(...h.filter(x=>x[3]!=='p').map(x=>Array(Math.min(50, x[4]||1)).fill(x))), last = read.slice(-TUNE.slipLast);   // x[4]: right reads counted together
+  const read = [].concat(...h.filter(x=>x[3]!=='p' && x[3]!=='k').map(x=>Array(Math.min(50, x[4]||1)).fill(x))), last = read.slice(-TUNE.slipLast);   // x[4]: right reads counted together; 'k' (pointed to it right) is not reading it: it never makes a skill SOLID (REVIEW of WEEK c2fcf96)
   if(last.filter(x=>!x[1]).length >= TUNE.slipMiss) return 'slipping';
   let k = read.length; while(k>0 && read[k-1][1] && !read[k-1][2]) k--; const run = read.slice(k);   // his run of right reads since the last slip or hint (WEEK W2: not just the last 3, which one lesson fills in a day)
   if(run.length>=TUNE.solidRun && new Set(run.map(x=>x[0])).size >= TUNE.solidDays) return 'solid';
