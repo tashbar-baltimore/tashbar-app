@@ -35,6 +35,9 @@ Kept as they are by the HoS (not problems): the "Coming to 2.0" room tiles, the 
 ## After each merge
 (newest first: date, `claude/royal-road` commit, what changed, new problems with their owner, problems closed)
 
+### 2026-12-18 ~08:00 UTC, `claude/royal-road` at 1759c60 (Lane 5: the last sound hooks)
+- Boy with work and K boy at both sizes: no page errors, no missing files; the pictures look the same as at ed06056. Sound itself not checked (pictures cannot show it).
+
 ### 2026-12-18 ~07:45 UTC, `claude/royal-road` at ed06056 (Lane 3: Morning Door, today's garden, Give Work core/add-on; Lane 4: K-1 castle wired in)
 - The preview codes changed (`v2/app/demo.js`): 6666 a boy with work today, 3333 a Kindergarten boy, 4444 a Grade 1 boy, 8888 (any other) a plain boy. `tools/royal-look.js` updated to match.
 - Played: boy with work, plain boy, K boy, Grade 1 boy at both sizes; into My Path on the K castle (Chromebook) and the Grade 1 castle (phone). No page errors, no missing files. First screen 0.9–1.1 MB.
