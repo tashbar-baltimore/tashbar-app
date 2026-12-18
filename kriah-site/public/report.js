@@ -40,15 +40,15 @@ function misses(K, N, n){
 function signs(K, today){
   const H = K.holes(), has = t => H.find(h=>h.type===t), out = [];
   const ear = has('EAR'); if(ear) out.push({t:'Hearing sounds, even with no page',
-    saw: ear.ev, means:'Trouble hearing and joining sounds is the most common sign behind reading difficulty (often called a phonological weakness).'});
+    saw: ear.ev, means:'Trouble hearing sounds and joining them is the most common sign of a reading difficulty (often called a phonological weakness).'});
   const slow = has('SLOW') || has('ADULT'); if(slow) out.push({t:'Right, but slow, across many steps',
     saw: slow.ev, means:'Some children read correctly but slowly no matter how much they practice. This is a separate weakness (often called naming speed) and needs its own help.'});
   const fg = has('FORGET'); if(fg) out.push({t:'Learns it, then forgets it',
-    saw: fg.ev, means:'Needing far more review than most children to keep what was learned can point to a memory weakness.'});
+    saw: fg.ev, means:'If he needs much more review than most children to remember what he learned, it can point to a memory weakness.'});
   const tw = has('TWIN'); if(tw && (K.S.sessions||0) >= 10) out.push({t:'Look-alikes that stay mixed up',
-    saw: tw.ev, means:'After 10 or more practices, look-alikes still mixed up can mean trouble telling shapes apart or linking each shape to its sound.'});
+    saw: tw.ev, means:'If he still mixes up look-alikes after 10 or more practices, it can mean trouble telling shapes apart or linking each shape to its sound.'});
   const od = has('ORDER'); if(od) out.push({t:'Sounds in the wrong order',
-    saw: od.ev, means:'Reading sounds out of order, or left to right, can point to a tracking or sequencing difficulty.'});
+    saw: od.ev, means:'If he reads sounds out of order, or left to right, it can point to trouble keeping his place or keeping things in order.'});
   // little progress despite steady practice: 4 weeks with 8+ practices, and almost nothing new became solid
   const W = K.S.weeks || {}, ks = Object.keys(W).map(Number).sort((a,b)=>a-b);
   if(ks.length){ const last = ks[ks.length-1], first = ks.find(k=>k >= last-3);

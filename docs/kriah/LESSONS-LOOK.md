@@ -48,6 +48,15 @@ lamps, keys; the Siddur shelf's spots stay empty until lit).
   later): that sentence is gone, and check-items now checks every rule line's Hebrew against its lesson.
 - Note: `play-lessons.js` runs with reduced motion, so it plays on the land picture, not in the rooms; the rooms are `play-room.js`'s.
 
+## The 7 newly painted rooms, 2026-12-18 06:20 UTC (session_016N866v, LESSONS)
+Lessons 35-66 (Nekudos Tower, Tower Garden, Tower Top, Bridge of Beats, Hall of Secrets, Siddur Palace, Chumash Hall; ROOMS-ART a25862ce5)
+replayed with `FROM=35 TO=66 node kriah-site/tests/play-lessons.js` at 1366 and 390: 64 of 64 ok, 3 stars each, 0 page errors. Looked at:
+L35, 40, 43, 52, 58, 64 at 1366 and L40, 48, 63 at 390: the Hebrew on the stand is the biggest, darkest thing; מַ מֶ מֹ מְ אֲנִי עִשֵׁם
+(Shin dot on the right arm) מָפָח נָפָם (soft Pei, plain final Mem) all right letter by letter; the room's lights stay visible above the card on a phone.
+- **waits (FOR ROOMS-STAGE):** in the Chumash Hall the unlit lights show as dark grey specks on the pink sky (they look like dirt, worst at 390):
+  `site.css` `.kkrl .off{filter:brightness(.5) ...}` darkens the faint warm sprite `kk-room-chumash-light-off`. A pale sky needs the unlit light
+  faint and warm, not darker (for example a per-room choice in rooms.json). Not changed here: the filter is shared by every room.
+
 ## Lesson by lesson
 | # | Lesson | Text read | Played (390 / 1366) | What I saw / fixed / waits |
 |---|---|---|---|---|

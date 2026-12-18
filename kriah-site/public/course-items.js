@@ -1036,7 +1036,7 @@ const ITEMS = {
   youdo: [
     {"show":"אָבָק","say":"aw-vawk","kind":"real","mean":"dust"},
     {"show":"בָּצָק","say":"baw-tzawk","kind":"real","mean":"dough"},
-    {"show":"זָקָן","say":"zaw-kawn","kind":"real","mean":"an old man"},
+    {"show":"זָקָן","say":"zaw-kawn","kind":"real","mean":"a beard"},
     {"show":"עָדָק","say":"aw-dawk","kind":"made"},
     {"show":"קָדָן","say":"kaw-dawn","kind":"made"},
     {"show":"ק","say":"Kuf","kind":"name"},

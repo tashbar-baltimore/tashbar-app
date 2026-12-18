@@ -7,7 +7,7 @@ const {SEQ, WORDS, NAME, need, can, knownBefore, knownAfter} = C;
 /* more real words (each checked: letters, nekudos, sound, meaning) */
 const EXTRA = [
  ['אָב','awv','a father'],['אָח','awch','a brother'],['גָּג','gawg','a roof'],['נָהָר','naw-hawr','a river'],['דָּבָר','daw-vawr','a thing'],['יָשָׁר','yaw-shawr','straight'],
- ['חָדָשׁ','chaw-dawsh','new'],['קָטָן','kaw-tawn','small'],['עָנָן','aw-nawn','a cloud'],['חָתָן','chaw-sawn','a chosson'],['זָקָן','zaw-kawn','an old man'],['אָבָק','aw-vawk','dust'],
+ ['חָדָשׁ','chaw-dawsh','new'],['קָטָן','kaw-tawn','small'],['עָנָן','aw-nawn','a cloud'],['חָתָן','chaw-sawn','a chosson'],['זָקָן','zaw-kawn','a beard'],['אָבָק','aw-vawk','dust'],
  ['בָּצָק','baw-tzawk','dough'],['רָעָב','raw-awv','hungry'],['כָּנָף','kaw-nawf','a wing'],['קָהָל','kaw-hawl','a crowd'],['נָחָשׁ','naw-chawsh','a snake'],['עָשָׁן','aw-shawn','smoke'],
  ['גָּמָל','gaw-mawl','a camel'],['בָּקָר','baw-kawr','cattle'],['חָזָק','chaw-zawk','strong'],['רָחָב','raw-chawv','wide'],['שָׁמַיִם','shaw-ma-yim','the sky'],['מַיִם','ma-yim','water'],
  ['מִטָּה','mit-taw','a bed'],['סִדּוּר','sid-door','a siddur'],['כִּפָּה','kip-paw','a yarmulke'],['חַלּוֹן','chal-lon','a window'],['סֻלָּם','sool-lawm','a ladder'],['מַתָּנָה','mat-taw-naw','a present'],

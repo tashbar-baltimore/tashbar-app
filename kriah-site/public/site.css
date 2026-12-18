@@ -584,6 +584,8 @@ body.inkk{overflow:hidden}
 .qpeg{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}.qpeg img,.qpeg svg{width:84px;height:84px;border-radius:14px;object-fit:cover}
 .qpeg span{font:700 17px/1.35 Nunito,sans-serif;color:#3a5a7a;text-align:left;max-width:20em}
 .qpeg .qplus{font:800 30px/1 Nunito,sans-serif;color:#b8860b;font-style:normal}
+.qpeg figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}.qpeg figcaption{font:800 16px/1.2 Nunito,sans-serif;color:#3a5a7a}
+.qpeg.qmix .qplus{font-size:20px}.qpeg figure.qright img,.qpeg figure.qright svg{box-shadow:0 0 0 4px #e3b341}
 .qstars{display:flex;justify-content:center;gap:12px}
 .qstars i{font-style:normal;font-size:clamp(54px,6vw,80px);color:#d8c9a6;animation:qstar .7s cubic-bezier(.2,1.6,.4,1) backwards;animation-delay:calc(.3s + var(--n) * .25s)}
 .qstars i.on{color:#ffc928;text-shadow:0 0 22px #ffd34daa,0 3px 0 #b47b10}

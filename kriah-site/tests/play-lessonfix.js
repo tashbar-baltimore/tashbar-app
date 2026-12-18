@@ -6,7 +6,7 @@ let bad=0; const ok=(c,m)=>{ console.log((c?'ok   ':'FAIL ')+m); if(!c) bad++; }
 const root=path.join(__dirname,'../public'),art=path.join(__dirname,'../../art/sounds'),out=process.env.OUT||require('os').tmpdir();
 const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.startsWith('/sfx/')?path.join(art,path.basename(u)):u.startsWith('/art/')?path.join(art,'../pics',path.basename(u)):path.join(root,u==='/'?'index.html':u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}
  r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.html')?'text/html':f.endsWith('.webp')?'image/webp':f.endsWith('.json')?'application/json':'application/octet-stream'});fs.createReadStream(f).pipe(r);});
-const play = async (p, vp, LI, want) => {   // plays lesson LI; slips once on the first card that want() picks; returns what the fix card showed
+const play = async (p, vp, LI, want, mix) => {   // mix: the grown-up taps the look-alike he said (not "Something else")   // plays lesson LI; slips once on the first card that want() picks; returns what the fix card showed
   await p.evaluate(i=>{ const S=window.__kriah.K.S; S.course={at:0, v:2}; S.sys={}; KriahSystem.placeApply(S, i, 1); }, LI);
   await p.click(vp.width>1000?'.kkdoor[data-door=read]':'.kkdock [data-door=read]',{force:true}); await p.waitForSelector('.qgo.in',{timeout:20000});
   let got=null;
@@ -16,10 +16,10 @@ const play = async (p, vp, LI, want) => {   // plays lesson LI; slips once on th
     if(st.orb){ for(let i=0;i<3;i++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(60);} await p.waitForTimeout(700); continue; }
     if(st.ok){ const slip=await p.evaluate(want, st.show);
       await p.click(slip?'.qno':'.qok',{force:true});
-      if(slip){ const tw=await p.$('[data-tw=""]'); if(tw) await tw.click({force:true});
+      if(slip){ const tw=await p.$(mix?'[data-tw^="TWIN"], [data-tw^="NTWIN"]':'[data-tw=""]'); if(mix && !tw){ await p.waitForTimeout(400); continue; } if(tw) await tw.click({force:true});
         await p.waitForSelector('.qcard.fixit .qsteps, .qadult .qsteps',{timeout:8000}); await p.waitForTimeout(700);
         got=await p.evaluate(()=>{ const c=document.querySelector('.qcard.fixit'), r=c.getBoundingClientRect();
-          return {show:c.querySelector('.qbig').textContent.trim(), pics:c.querySelectorAll('.qpeg img, .qpeg svg').length, plus:!!c.querySelector('.qplus'), beats:!!c.querySelector('.qbeats'),
+          return {show:c.querySelector('.qbig').textContent.trim(), pics:c.querySelectorAll('.qpeg img, .qpeg svg').length, mix:c.querySelectorAll('.qpeg.qmix figure').length, ring:!!c.querySelector('.qmix figure.qright'), caps:[...c.querySelectorAll('.qmix figcaption')].map(x=>x.textContent), plus:!!c.querySelector('.qplus'), beats:!!c.querySelector('.qbeats'),
             steps:(document.querySelector('.qadult .qsteps')||{}).textContent||'', what:(document.querySelector('.qadult .qwhat')||{}).textContent||'', fits:r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight}; }); }
       else await p.waitForTimeout(800); continue; }
     if(st.go){ if(/courtyard/i.test(st.go)) break; await p.click('.qgo',{force:true}); await p.waitForTimeout(450); continue; }
@@ -40,6 +40,12 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
    if(await p.$('.qgo.in')){ await p.click('.qgo',{force:true}); await p.waitForTimeout(450); continue; } await p.waitForTimeout(250); }
  ok(tw, vp.width+': Veis slipping and mixed with Chaf: the lesson opens with the Veis / Chaf look-alike card, before he reads');
  if(tw){ ok(/Veis/.test(await p.textContent('.qcard.in .qtwins')) && /Chaf/.test(await p.textContent('.qcard.in .qtwins')), vp.width+': it names Veis and Chaf'); await p.waitForTimeout(500); await p.screenshot({path:out+'/lessonfix-twins-'+vp.width+'.png'}); }
+ if(tw){ let q=''; for(let k=0;k<40 && !q;k++){ if(await p.$('.qadult:not([hidden]) .qok')){ q=await p.textContent('.qadult .qwhat'); break; }
+     if(await p.$('.qgo.in')){ await p.click('.qgo',{force:true}); await p.waitForTimeout(450); continue; } await p.waitForTimeout(250); }
+   ok(/Which one is (Veis|Chaf)\?/.test(q), vp.width+': then a look-alike drill on that pair: '+q.slice(0,60));
+   const two=await p.evaluate(()=>{ const c=document.querySelector('.qcard.in:not(.out) .qbig'); return c?c.textContent.trim().split(/\s+/):[]; });
+   ok(two.length===2 && two.every(x=>['ב','כ'].includes(x)), vp.width+': the drill card shows Veis and Chaf: '+two.join(' '));
+   await p.screenshot({path:out+'/lessonfix-drill-'+vp.width+'.png'}); }
  await leave(p);
  // 1. a beat (one letter with its nekudah)
  let g=await play(p, vp, 45, s=>{ const C=KriahCourse, sk=[...C.skillsOf(s,'beat')]; return sk.filter(x=>x.startsWith('B:')).length===1 && sk.includes('B:'+C.nfc(s)) && !'אע'.includes(s[0]); });
@@ -60,5 +66,12 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  ok(!!g, vp.width+': slipped on a quiet-Sheva word'+(g?' ('+g.show+')':''));
  if(g){ ok(/^The rule: /.test(g.what), vp.width+': its fix-it shows the rule first: '+g.what.slice(0,70)); ok(g.fits, vp.width+': the fix-it card fits');
    await p.screenshot({path:out+'/lessonfix-rule-'+vp.width+'.png'}); }
+ await leave(p);
+ // 4. a look-alike mix-up (the grown-up taps the one he said): both memory pictures, the right one ringed, the tell-apart line first
+ g=await play(p, vp, 45, s=>KriahCourse.clusters(s).length>=1 && !/\s/.test(s), true);
+ ok(!!g, vp.width+': mixed up a look-alike in a lesson'+(g?' ('+g.show+')':''));
+ if(g){ ok(g.mix===2 && g.ring, vp.width+': its fix-it shows both memory pictures, the right one ringed ('+g.caps.join(' / ')+')');
+   ok(/^He said .+\. Here it is /.test(g.steps), vp.width+': the first step names what he said and what it is: '+g.steps.slice(0,90));
+   ok(g.fits, vp.width+': the fix-it card fits'); await p.screenshot({path:out+'/lessonfix-mix-'+vp.width+'.png'}); }
  await p.close(); }
 ok(!errs.length,'no page errors '+errs.join('|')); await b.close();srv.close(); if(bad){console.log('FAIL');process.exit(1);} console.log('ok   fix it in the lesson shows the memory pictures and the rule');})();
