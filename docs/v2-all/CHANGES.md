@@ -291,3 +291,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-18 2G The Builders' Yard: zoom and tricks (a quick first-try right answer makes the crane fly; 5 tricks never twice in a row, Big lift every 4th; streak names). Review row YARD-ZOOM.
 - 2026-12-18 13:25 UTC: Grammar Level 5 (g5-12 to g5-15) and Level 6 (g6-33): every sentence he can build in another right order is now marked right, and two fill-ins with two right answers fixed. All passed review.
 - Level 8 math slope9 passed with full scores; all three Level 8 lessons so far now meet every rule.
+- 2026-12-18 J2 (stage, every lesson with `shufPicks`): Who's right? people and compare number cards now move each time, like picks (MISTAKES 3c, 85). g2-math pv1-pv4 set shufPicks; pv4 'What happened?' is a move on the mat.
