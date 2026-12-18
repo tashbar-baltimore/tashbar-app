@@ -20,7 +20,7 @@ SENT: {
  president: 'The ___ of the country gave a speech.', resident: 'Every ___ of the street came out.', inspiration: 'Zeidy is my ___.'
 },
 CLUE: { opposite: 'as different as can be', harmony: 'voices that sound good together', similar: 'almost the same', resident: 'a person who lives in a place', inspiration: 'someone who makes you want to do good', composition: 'a piece of music someone wrote' },
-RHY: [ ['pose', ['nose', 'rose'], ['pass', 'post']], ['hide', ['side', 'wide'], ['hid', 'heed']], ['tire', ['fire', 'wire'], ['tear', 'tore']] ],
+RHY: [ ['pose', ['nose', 'rose'], ['pass', 'pine']], ['hide', ['side', 'wide'], ['hid', 'heed']], ['tire', ['fire', 'wire'], ['tear', 'tore']] ],
 warm: [ ['thermos', 'Abba keeps hot tea in a thermos.'], ['crumb', 'A crumb fell off the challah.'] ],
 review: [ ['competition', 'Our team won the competition.'], ['wisdom', 'Shlomo HaMelech had great wisdom.'] ],
 heart: [ ['business', 'Abba runs a small business.'], ['aisle', 'Walk down the aisle.'] ],
