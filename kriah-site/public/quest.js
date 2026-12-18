@@ -135,17 +135,26 @@ function next(){
 /* ---- the card: it floats in from the sky ---- */
 /* in a room a card must fit between the top of the screen and the stand it rests on (a painted stand can sit high: the Letter
    Fortress's is at 52% of a 1366x768 screen); a card too tall is drawn smaller, never pushed off the top (ROOMS-ART, for ROOMS-STAGE) */
-function fit(c){ const F = c.closest('.kkfront.inroom'); if(!F || !c.isConnected) return; c.style.zoom = '';
+function fit(c){ const F = c.closest('.kkfront.inroom'); if(!F || !c.isConnected) return; c.style.zoom = ''; c.style.translate = '';
   c.querySelectorAll('[data-fit]').forEach(e => { e.style.fontSize = e.style.width = ''; delete e.dataset.fit; });
-  const top = parseFloat(getComputedStyle(F).getPropertyValue('--standTop')) || innerHeight*.72, room = top - 70 - 6, h = c.offsetHeight;
-  if(h <= room || room <= 120) return;
+  const top = parseFloat(getComputedStyle(F).getPropertyValue('--standTop')) || innerHeight*.72, h = c.offsetHeight;
+  // HoS 2026-12-18 (FEEDBACK HOS-1218-13): "the Aleph card, it like covers ...". The card never hides one of his lights: the lowest
+  // light above it is its ceiling; if it does not fit between that light and the stand, it gives way first (below), then
+  // comes down in front of the stand (the stand's lip steps back), never over the lights, the grown-up's strip or the gold button.
+  let ceil = 70; const wide = innerWidth >= innerHeight;
+  { const r = c.getBoundingClientRect(); document.querySelectorAll('.kkroompic .kkrl').forEach(l => { const b = l.getBoundingClientRect(), ix = b.width*.2;
+    if(b.width && b.right - ix > r.left && b.left + ix < r.right) ceil = Math.max(ceil, b.bottom - b.height*.1 + 6); }); }
+  const up = top - ceil - 6, low = Math.max(top, Math.min(innerHeight - (wide ? 170 : 280), top + innerHeight*.3)),   /* a phone keeps the General, his gold button and the strip clear */ room = h > up && low > top ? low - ceil : up;
+  const settle = () => { const v = Math.min(c.offsetHeight, room), drop = Math.max(0, Math.round(v - up)); c.style.translate = drop ? `0 ${drop}px` : ''; F.classList.toggle('lowcard', drop > 0); };
+  if(h <= room || room <= 120) return settle();
   // first the picture gives way, then the big Hebrew down to a floor it never goes below (a siddur line or pasuk with its nekudos stays
   // readable: line 36 px, word 56 px, letter 80 px; PROOF a22fa0e): the tap circles and the small lines keep their size (REVIEW dc04216)
   const shrink = sel => { const big = [...c.querySelectorAll(sel)].filter(e => e.offsetHeight > 0), ex = c.offsetHeight - room; if(!big.length || ex <= 0) return;
     const rs = big.map(e => e.getBoundingClientRect()), z = parseFloat(getComputedStyle(c).zoom) || 1, H = (Math.max(...rs.map(r => r.bottom)) - Math.min(...rs.map(r => r.top))) / z, k = Math.max(.5, (H - ex) / H);
     big.forEach(e => { e.dataset.fit = 1; if(e.classList.contains('qbig')){ const f = parseFloat(getComputedStyle(e).fontSize), m = e.classList.contains('line') ? 36 : e.classList.contains('word') ? 56 : 80; e.style.fontSize = Math.max(Math.min(f, m), f * k).toFixed(1) + 'px'; } else e.style.width = (e.offsetWidth * k).toFixed(1) + 'px'; }); };
   shrink('.qposter,.qsvg,.qwpic'); shrink('.qbig');   // the word picture he earned (qwpic) grows the card after a right answer: fitted again then
-  const h2 = c.offsetHeight; if(h2 > room) c.style.zoom = (room / h2).toFixed(3); }   // still too tall: the whole card, a little
+  const h2 = c.offsetHeight; if(h2 > room) c.style.zoom = (room / h2).toFixed(3);   // still too tall: the whole card, a little
+  settle(); }
 function card(stage, inner, cls){ const c = document.createElement('div'); c.className = 'qcard ' + (cls||''); c.innerHTML = inner; stage.appendChild(c);
   fit(c); c.querySelectorAll('img').forEach(i => i.addEventListener('load', () => fit(c), {once: true}));
   requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('in'))); snd('word');

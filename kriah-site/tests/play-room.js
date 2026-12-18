@@ -47,15 +47,18 @@ const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.starts
    const st=await p.evaluate(()=>{ const vis=e=>{ const r=e.getBoundingClientRect(), cs=getComputedStyle(e); return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity>.05; };
     const q=document.querySelector('.qcard.in:not(.out):not(.won):not(.slip)'), F=document.querySelector('.kkfront'), top=parseFloat(getComputedStyle(F).getPropertyValue('--standTop'));
     const ad=document.querySelector('.qadult:not([hidden])'), lip=[...document.querySelectorAll('.qlip, .kkroomlip')].find(e=>getComputedStyle(e).display!=='none');
-    return {cls:q?q.className:'', still:!!q&&!q.getAnimations().length, bottom:q?q.getBoundingClientRect().bottom:0, cardTop:q?q.getBoundingClientRect().top:0, top, lip:lip&&vis(lip),
+    const cr=q?q.getBoundingClientRect():null, hid=cr?[...document.querySelectorAll('.kkroompic .kkrl')].map(l=>l.getBoundingClientRect()).filter(b=>b.width&&b.right-b.width*.2>cr.left&&b.left+b.width*.2<cr.right&&b.bottom-b.height*.1>cr.top+2&&b.top<cr.bottom).length:0;
+    return {hid, low:F.classList.contains('lowcard'), cls:q?q.className:'', still:!!q&&!q.getAnimations().length, bottom:q?q.getBoundingClientRect().bottom:0, cardTop:q?q.getBoundingClientRect().top:0, top, lip:lip&&vis(lip),
      ad:ad?{b:ad.getBoundingClientRect().bottom, t:ad.getBoundingClientRect().top, moving:ad.getAnimations().length>0}:null, H:F.getBoundingClientRect().bottom, sy:scrollY+(document.scrollingElement||{}).scrollTop, golds:[...document.querySelectorAll('.qgo.in:not(.gone)')].filter(vis).length,
      orb:!!document.querySelector('.qorb:not(.on)'), okb:!!document.querySelector('.qadult:not([hidden]) .qok'), go:!!document.querySelector('.qgo.in:not([disabled])'),
      endText:(document.querySelector('.qcard.end')||{}).textContent||'', lit:window.__kkr?window.__kkr.L.filter(l=>l.on).length:-1}; });
    if(st.cls && !/\b(end|stretch)\b/.test(st.cls) && !st.cls.includes('won')){
     if(st.still) settled++;   // a card still rising from behind the lip (0.8 s) is measured again once it rests
-    if(st.still && Math.abs(st.bottom-st.top)>14) probs.add(`a card not on the stand (${st.cls.split(' ')[1]||'read'}: bottom ${Math.round(st.bottom)}, stand ${Math.round(st.top)})`);
+    // FEEDBACK HOS-1218-13: a card rests on the stand, or (when it would hide one of his lights) comes down in front of it with the lip stepped back
+    if(st.still && (st.low ? st.bottom<st.top : Math.abs(st.bottom-st.top)>14)) probs.add(`a card not on the stand (${st.cls.split(' ')[1]||'read'}: bottom ${Math.round(st.bottom)}, stand ${Math.round(st.top)})`);
+    if(st.still && st.hid) probs.add(`a card covers ${st.hid} of his lights (${st.cls.split(' ')[1]||'read'})`);
     if(st.cardTop<0){ probs.add('a card above the screen'); }
-    if(!st.lip) probs.add('no stand lip');
+    if(!st.lip && !st.low) probs.add('no stand lip');
     if(st.ad && !st.ad.moving && (Math.abs(st.ad.b-st.H)>1)) probs.add(`the grown-up strip is not on the bottom edge (${Math.round(st.ad.b)} of ${Math.round(st.H)}, scrolled ${st.sy})`);
     if(st.ad && st.ad.t < st.bottom-2) probs.add('the grown-up strip covers the card');
     if(!shot && out && /\bcheck\b/.test(st.cls)){ shot=true; await p.screenshot({path:`${out}/room-${W}.png`}); } }
@@ -66,7 +69,7 @@ const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.starts
    if(st.go){ await p.click('.qgo',{force:true}); await p.waitForTimeout(1500); continue; }
    await p.waitForTimeout(400); }
   if(settled<5) probs.add('only '+settled+' cards measured at rest'); console.log('info '+W+': '+settled+' measures of a card at rest');
-  ok(!probs.size, W+': every card on the stand, the strip on the bottom edge and never over the card, one gold button'+(probs.size?' ('+[...probs].join('; ')+')':''));
+  ok(!probs.size, W+': every card on the stand (or in front of it, never over a light), the strip on the bottom edge and never over the card, one gold button'+(probs.size?' ('+[...probs].join('; ')+')':''));
   ok(end && end.lit===want.lit+1 && /new light in your room/.test(end.t) && end.kept.length===want.lit+1, `${W}: a skill turned SOLID: one more light (${end&&end.lit}), "A new light in your room!" on the end card, remembered (${end&&end.kept.length})`);
   await p.close(); }
  { // a boy who finished the whole course (the last land's check done) sees the last room in GLORY: every light on (REVIEW by ROOMS-WORLD, 14:33)
