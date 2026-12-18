@@ -5,7 +5,7 @@ export function garden($r){ const $s=$r.s, {THREE,lite,scene,dirty,loadImg,picTe
    const m=new THREE.Mesh(new THREE.CylinderGeometry(300,300,236,64,1,true),new THREE.MeshBasicMaterial({map:t,side:THREE.BackSide,fog:false,depthWrite:false,toneMapped:false})); m.position.y=62; m.renderOrder=-2; scene.add(m);
    const top=new THREE.Mesh(new THREE.CircleGeometry(300,64),new THREE.MeshBasicMaterial({color:0x3F86E6,side:THREE.DoubleSide,fog:false,depthWrite:false,toneMapped:false})); top.rotation.x=Math.PI/2; top.position.y=179.5; top.renderOrder=-2; scene.add(top); }
  /* ground: lawns to the horizon */
- const lawnT=picTex(['world-lawn'],{max:1024,fill:'#4E9A1C'}); lawnT.wrapS=lawnT.wrapT=THREE.RepeatWrapping; lawnT.repeat.set(26,26);   /* Lane 2 (audit 8): wide mown stripes, about 3 m each, not a fine lime weave */
+ const lawnT=picTex(['world-r-lawn-royal'],{max:1024,fill:'#3F8A1E'}); lawnT.wrapS=lawnT.wrapT=THREE.RepeatWrapping; lawnT.repeat.set(24,24);   /* Lane 2 (audit 8; picture order 13, item 1): the royal lawn, mown stripes about 6 m wide */
  const ground=new THREE.Mesh(new THREE.CircleGeometry(296,72),new THREE.MeshStandardMaterial({map:lawnT,roughness:.95,color:0x7FA06E,envMapIntensity:.6}));   /* a deeper, richer green than the picture's lime */
  ground.rotation.x=-Math.PI/2; ground.position.set(0,-.02,0); ground.receiveShadow=true; scene.add(ground);
  /* the avenue: cream marble tiles with gold inlay, then the plaza before the gate */

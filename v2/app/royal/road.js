@@ -3,7 +3,7 @@
    Art from the shared library (art/), named here so v2/build.js copies it:
    /pics/world-r3-gate-1.webp /pics/world-r3-gate-2.webp /pics/world-r3-gate-3.webp /pics/world-r3-gate-4.webp /pics/world-r3-gate-5.webp /pics/world-r3-gate-6.webp /pics/world-r3-gate-s.webp /pics/world-signin-bg-1.webp /pics/world-signin-bg-2.webp /pics/world-r2-skyline-1.webp /pics/world-r2-skyline-2.webp /pics/world-r2-skyline-3.webp /pics/world-r2-skyline-4.webp /pics/world-r2-column.webp /pics/world-r2-fountain.webp
    /pics/world-r-door-l.webp /pics/world-r-door-r.webp /pics/world-r-room-today.webp /pics/world-r-room-arena.webp /pics/world-r-room-library.webp /pics/world-r-room-money.webp /pics/world-r-room-me.webp
-   /pics/world-lawn.webp /pics/world-r-avenue.webp /pics/world-r-plaza-1.webp /pics/world-r-plaza-2.webp
+   /pics/world-lawn.webp /pics/world-r-lawn-royal.webp /pics/world-r-doves.webp /pics/world-r-avenue.webp /pics/world-r-plaza-1.webp /pics/world-r-plaza-2.webp
    /pics/world-r-cypress.webp /pics/world-r-topiary-cone.webp
    /pics/world-r-flowerbed-1.webp /pics/world-r-flowerbed-2.webp /pics/world-r-flowerbed-3.webp /pics/world-r-hedge-1.webp /pics/world-r-hedge-2.webp /pics/world-r-hedge-3.webp /pics/world-r-balustrade-1.webp /pics/world-r-balustrade-2.webp
    /pics/world-r-ari-walk-1.webp /pics/world-r-ari-walk-2.webp /pics/world-r-ari-stand.webp /pics/world-r-adult-walk-1.webp /pics/world-r-adult-walk-2.webp /pics/world-r-adult-stand.webp /pics/world-r-parents-walk-1.webp /pics/world-r-parents-walk-2.webp /pics/world-r-parents-walk-3.webp /pics/world-r-parents-walk-4.webp /pics/world-r-parents-stand-1.webp /pics/world-r-parents-stand-2.webp /pics/world-r-ari-door.webp /pics/dash-run-ari-1.webp /pics/dash-run-ari-2.webp
@@ -23,7 +23,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  /* the parts, built in this order (the order things are added to the scene stays exactly as it was in one file) */
  const $r={THREE,canvas,hooks,opts,s:{}};
  core($r); garden($r); gate($r); cover($r); wings($r); coverLayout($r); gardenLight($r); walkers($r); coins($r);
- $r.life=createLife($r.THREE,{scene:$r.scene,gate:$r.gateG,GS:$r.GS,GH:$r.GH,reduce:$r.reduce,lite:$r.lite,boy:$r.boy,firstDoves:/[?&]doves=1/.test(location.search),fountains:[-1,1].map(k=>({x:k*25,y:0,z:$r.WZ+8.5,h:4.8}))});   /* Lane 2: banners, doves, fountains, cloud shadows, Ari's breath */
+ $r.life=createLife($r.THREE,{loadImg:$r.loadImg,scene:$r.scene,gate:$r.gateG,GS:$r.GS,GH:$r.GH,reduce:$r.reduce,lite:$r.lite,boy:$r.boy,firstDoves:/[?&]doves=1/.test(location.search),fountains:[-1,1].map(k=>({x:k*25,y:0,z:$r.WZ+8.5,h:4.8}))});   /* Lane 2: banners, doves, fountains, cloud shadows, Ari's breath */
  const $s=$r.s, {reduce,lite,R3,scene,cam,dirty,flushLater,GZ,WX,WZ,faces,PROPS,lamps,glints,archTop,doors,HNAME,door,codeLights,setPlate,ENTD,layoutDoors,layoutSun,FAR,doorSet,WING,BW,layoutCover,sparks,WALK,STAND,PUSH,ARI_H,WK,ST,boyMat,boy,blob,pose,coinG,flies,jewelPos,dropSparks,snd,press,codeIn,stepSparks,burstS,sunS,stepCoins,pickCoin}=$r;
  /* ---------- motion: arriving, standing ready, choosing, running through ---------- */
  const REST=-8;                                     /* where he stands: the front of the plaza */

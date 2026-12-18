@@ -95,7 +95,7 @@ export function createLife(THREE, o) {
     });
   }
 
-  /* ---------- 2. doves (drawn here until picture order 13, item 3, arrives) ---------- */
+  /* ---------- 2. doves (picture order 13, item 3: world-r-doves, 4 wing frames; drawn here until it loads) ---------- */
   const DOVE_F = 4;
   const doveTex = canvasTex(128 * DOVE_F, 128, x => {
     for (let f = 0; f < DOVE_F; f++) {
@@ -124,6 +124,9 @@ export function createLife(THREE, o) {
     }
   });
   doveTex.repeat.set(1 / DOVE_F, 1);
+  if (o.loadImg) o.loadImg('world-r-doves').then(im => { if (!im) return;   /* the painted dove replaces the drawn one */
+    const c = doveTex.image; c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); doveTex.needsUpdate = true; doveSize = 2.1; });
+  let doveSize = 1.5;
   const flock = []; let nextFlock = reduce ? 1e9 : (o.firstDoves || rnd(3, 7));
   function newFlock(cam) {
     const n = lite ? 2 : 3 + (Math.random() * 3 | 0), dir = Math.random() < .5 ? 1 : -1;
@@ -131,7 +134,7 @@ export function createLife(THREE, o) {
     for (let i = 0; i < n; i++) {
       const t = doveTex.clone(); t.needsUpdate = true;
       const s = new THREE.Sprite(new THREE.SpriteMaterial({map: t, transparent: true, depthWrite: false, fog: false}));
-      s.scale.set(dir * 1.5, 1.5, 1);   /* a negative x flips the dove to fly the other way */
+      s.scale.set(dir * doveSize, doveSize, 1);   /* a negative x flips the dove to fly the other way */
       s.position.set(-dir * (40 + i * 2.2 + rnd(0, 1.5)), y + rnd(-1.5, 1.5) - i * .6, z + rnd(-3, 3));
       all.add(s);
       flock.push({s, t, dir, speed, ph: rnd(0, 4), bob: rnd(0, TAU)});
