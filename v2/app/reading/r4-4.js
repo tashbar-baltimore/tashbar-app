@@ -53,7 +53,7 @@ GRU({
   ],
   we: [
     P('What is the weather like?', CH[0], ['cold and snowy', 'hot and sunny', 'warm and rainy'], 0, 'A white street and a warm hat: <b>cold and snowy</b>.', { hint: 'Look at the street and his hat.' }),
-    T(CH[1], ['stamp', 'blow'], 'Tap the 2 things they do to keep warm.', 'They <b>stamp</b> their feet and <b>blow</b> on their hands.', { hint: 'What do they do with feet and hands?' }),
+    T(CH[1], ['stamp', 'blow'], 'Tap what they do to keep warm.', 'They <b>stamp</b> their feet and <b>blow</b> on their hands.', { hint: 'What do they do with feet and hands?' }),
     P('How does the small boy feel?', CH[2], ['scared', 'silly', 'proud'], 0, 'Alone, his lip shakes: <b>scared</b>.', { hint: 'Look at his lip.' }),
     W(RT, CH[3] + ' Why does Shaya speak in a tiny voice?', ['Dovid', 'He is shy. He is new and does not know anyone.'], ['Chaim', 'He is angry at Binyamin.'], 0, 'Dovid uses the clues: <b>first day</b>, a new boy.', { c: ['Avrumi', 'He wants to sing a song.'], hint: 'Who uses the clues?', pay: 'Dovid used the clues!' })
   ],

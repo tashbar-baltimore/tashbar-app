@@ -113,7 +113,7 @@ GRU({
     P(WF, '<b>Rosh Chodesh is next ___.</b>', ['week', 'weak', 'woke'], 0, 'Seven days: <b>week</b>.'),
     W(RT, CH[5] + ' What did Rabbi Pinchas do?', ['Naftali', 'He called the mice. It says: He summoned all the mice.'], ['Yehuda', 'He set a trap. Mice go in traps.'], 0, 'Naftali points to the words: <b>He summoned all the mice.</b>', { c: ['Avrumi', 'He ran away. Mice are scary.'] }),
     P('How do you prove an answer?', '', ['Point to the sentence that shows it.', 'Say it in a loud voice so all can hear.', 'Pick the one you like.'], 0, '<b>Point to the sentence that shows it.</b>'),
-    T('The mice never came back.', ['never'], 'Tap the word that shows they left for good.', '<b>never</b> came back: they left for good.'),
+    T('The mice never came back.', ['never'], 'Did they leave for good? Tap the word.', '<b>never</b> came back: they left for good.'),
     P('Why did the wells dry up?', CH[7], ['They were not careful with maaser.', 'It did not rain all winter long.', 'Mice drank the water.'], 0, 'They were not careful with <b>maaser</b>.'),
     P(WF, '<b>The sick man felt ___.</b>', ['weak', 'week', 'wick'], 0, 'Not strong: <b>weak</b>.'),
     P('Which sentence proves Rabbi Pinchas was right?', CH[7], ['The wells filled up again.', 'In another town, the wells dried up.', 'They promised to keep maaser.'], 0, 'They kept maaser, and <b>the wells filled up again</b>.'),
