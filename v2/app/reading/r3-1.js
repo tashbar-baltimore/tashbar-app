@@ -97,7 +97,7 @@ GRU({
     fix: B('The nose is a plum.', 'Fix it. Build it.', 'The words say plum: <b>The nose is a plum.</b>', ['carrot'], { show: fixit('The nose is a carrot.') }) },
   mixed: [
     P('What comes first?', '', ['They make a snowman.', 'Hop sits on its face.', 'The nose is gone.'], 0, 'First they <b>make a snowman</b>. The rest comes after.'),
-    P('Why does Abba call the boys in?', CH[4], ['They are so cold.', 'It is time for bed.', 'The snowman fell.'], 0, 'It says: <b>They are so cold.</b> They need coats.'),
+    P('What does Abba tell them to get?', CH[4], ['their coats', 'their hats', 'a plum'], 0, 'It says: <b>Come in and get your coats!</b>'),
     P('What comes last?', '', ['Hop sits on the snowman.', 'The boys make a snowman.', 'Eli gets a plum.'], 0, 'Last, <b>Hop sits on the snowman</b>.'),
     P('Where is Hop at the end?', CH[6], ['on the snowman', 'in the house', 'by the door'], 0, 'It says: Hop sits <b>on the snowman\'s face</b>.')
   ],

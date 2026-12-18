@@ -40,9 +40,10 @@ Seat RD (PROMPT-V6 section 2, seat 4). Source: `docs/v2-all/khaver-core/sources/
   L03.05 'words that mean look' (the tooth story is a search).
 
 ## Exact next step
-4. RD-L3-A (r3-1..r3-5) waits for review in LANES (review gate: one batch at a time, so no new reading lessons until it is
-   reviewed). Meanwhile do reviews as REV5. When the review comes back: fix every note on the same files, re-run the play test
-   (`G2ONLY=reading/r3-1,...`), gr-check, rule 11, audit; then build r3-6 .. r3-9 (RDG.L03.06-09) the same way.
+5. RD-L3-A passed (3L4 and 3G2) and its notes are fixed. Build r3-6 .. r3-9 (RDG.L03.06-09) the same way as r3-1..5 (read
+   program.json for each skill and its strand note; a library picture set for each story, searched in art/CATALOG.md), add them to
+   LESSONS in `v2/tests/g2-math-pv.js`, then section 4 (rdcheck, gr-check, choices, whocheck, play test at 1366 and 390), program.json
+   rows, audit, mk, and a review row RD-L3-B.
 
 ## Open
 - None yet.
