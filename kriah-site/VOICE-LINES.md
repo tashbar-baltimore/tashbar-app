@@ -42,6 +42,7 @@ Record the words exactly. A line written with `{...}` is recorded in parts (the 
 | room-study | Your road! Every land you finish lights up. |
 | room-light | The Hall of Light! Every rule you know is a gold seal. |
 | room-summit | The Summit! The whole kingdom is proud of you! |
+| court-garden | The Garden is open. Come play! |   (CLEAR-2: the courtyard after today's lesson; also said after "Great work today")
 
 ### In a lesson (`quest.js`)
 | id | Words |

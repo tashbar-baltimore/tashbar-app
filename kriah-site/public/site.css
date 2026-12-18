@@ -998,3 +998,10 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .qcard.meet .qbig.glyph.nekpoint::after{position:absolute;left:50%;bottom:0;margin:0;transform:translateX(-50%);border-left-width:.08em;border-right-width:.08em;border-bottom-width:.11em}
 .qcard.meet{padding-left:22px;padding-right:22px}.qcard.meet .qorb{width:42px;height:42px}.qcard.meet .qorbs{gap:10px}
 @media (min-width:761px){.qcard.meet .qposter{min-width:100px}}   /* the picture never smaller than he can point into (the Kometz's little T) */
+/* CLEAR-2 (with CLEAR-4): after today's lesson the Garden is the one gold thing; the lesson door is quiet, "Next time" */
+.kkplayed .kkdock .kkplaque.main.quiet{min-height:0;padding:6px 16px;font-size:17px}.kkplayed .kkdock .kkplaque.main.quiet .kkheb{color:#fff;font-size:1.2em}
+.kkplaque .kknext,.kkhang .kknext{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.kkplayed .kkring.kkplaces .kkri.front .kkrname{background:linear-gradient(180deg,#ffe48f,#f5b700 60%,#d89600);border-color:#fff3b0;color:#2a1a00;box-shadow:0 0 18px #ffe58a99,0 6px 14px #0008}
+.kkplayed .kkdoors3 .kkgold .kkhang{background:#1c2340dd;color:#fff;border-color:#ffffff77;box-shadow:0 .4em 1em #0008;font-size:1.2em}.kkplayed .kkdoors3 .kkgold .kkhang .kkheb{color:#fff}
+.kkplayed .kkdoor[data-door=garden] .kkhang{background:linear-gradient(180deg,#ffe48f,#f5b700 60%,#d89600);color:#2a1a00;border-color:#fff3b0;box-shadow:0 0 1.2em .3em #ffe58a99,0 .6em 1.4em #0009;font-size:1.3em}
+.kkplayed .kkplaque.quiet .kknext,.kkplayed .kkdoors3 .kkgold .kkhang .kknext{color:#ffe9a8;opacity:1}
