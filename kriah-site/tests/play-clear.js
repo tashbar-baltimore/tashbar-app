@@ -110,7 +110,10 @@ async function screen(p, size, label, opts={}){
     await p.waitForSelector('[data-start], .kkname, .kkdoor',{timeout:20000}); if(await p.$('[data-start]')) await p.click('[data-start=new]'); }
    await p.waitForSelector('[data-boy], .kkname, .kkdoor',{timeout:25000}); if(await p.$('[data-boy]')) await p.click('[data-boy]',{force:true});
    if(day<=2){ await p.waitForSelector('.kkname, .kkdoor',{timeout:20000}); if(await p.$('.kkname:not(.away)')) await screen(p,size,`d${day} gate`,{wait:2600}); }
-   await KK.passGate(p);
+   try{ await KK.passGate(p); }catch(e){   // SHIP 12-18: GitHub timed out here (day 1, 1366) and no other machine does: say what is on the screen, then fail as before
+    console.log('GATE STUCK', size, 'day', day, await p.evaluate(()=>{ const n=document.querySelector('.kkname'), h=document.querySelector('.kkstage'), d=[...document.querySelectorAll('.kkdoor')];
+      return JSON.stringify({name:n&&{cls:n.className, r:[...Object.values(n.getBoundingClientRect().toJSON())].map(Math.round)}, stage:h&&{cls:h.className, data:{...h.dataset}}, doors:d.map(x=>x.className+' '+getComputedStyle(x).visibility), webgl:!!document.createElement('canvas').getContext('webgl'), body:document.body.className, now:Date.now(), perf:Math.round(performance.now()), title:(document.querySelector('.kkbanner,.kktitle')||{}).textContent}); }).catch(x=>'(no page: '+x.message+')'), errs.slice(-3));
+    throw e; }
    const reopen=async()=>{ await p.goto(url); await p.waitForSelector('[data-boy], .kkname, .kkdoor',{timeout:25000}); if(await p.$('[data-boy]')) await p.click('[data-boy]',{force:true}); await KK.passGate(p); await p.waitForTimeout(2500); };
    await screen(p,size,`d${day} courtyard`,{wait:3000, dead: process.env.DEAD!=="0" && (day===1||day===2) ? ()=>deadTaps(p,reopen) : null});
    // the gold door: every card of today's lesson, the way a parent beside him taps
