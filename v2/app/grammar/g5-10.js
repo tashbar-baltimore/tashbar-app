@@ -31,6 +31,7 @@ GRU({
   alt: { 'Zeidy wrapped the map because it was torn.': ['Because it was torn, Zeidy wrapped the map.'],
     'Zeidy taped the key back because he wanted another hunt.': ['Because he wanted another hunt, Zeidy taped the key back.'],
     'Because the archive was closed, we went home.': ['We went home because the archive was closed.'],
+    'When Yehuda lifted the box, he found the key.': ['When he lifted the box, Yehuda found the key.'],
     'Nosson smiled because the key fit.': ['Because the key fit, Nosson smiled.'] },
   photos: [['/pics/core-c45-b4-ch3-microfilm.webp', 'Reading a 1904 newspaper on microfilm'], ['/pics/core-c45-b4-ch4-archive.webp', 'The archivist opens a water-stained minute book'], ['/pics/wpara3-havdalah-wide.webp', 'After Havdalah, Zeidy sets a box on the table']],
   hook: { label: 'Whole or not?', title: 'Because ... what?',
@@ -92,7 +93,7 @@ GRU({
   L3: [
     B('Because the book was wet, we read slowly.', 'Start with Because. Build it.', 'Part first, then a comma: <b>Because the book was wet, we read slowly.</b>', ['and'], { show: sp('We read slowly. The book was wet.') }),
     B('Nosson smiled because the key fit.', CB, '<b>Nosson smiled because the key fit.</b>', ['but'], { show: sp('Nosson smiled. The key fit.') }),
-    B('When the lamp went out, we waited.', 'Start with When. Build it.', 'Part first, then a comma: <b>When the lamp went out, we waited.</b>', ['if'], { show: sp('We waited. The lamp went out.') }),
+    B('When the lamp went out, we waited.', 'Start with When. Build it.', 'Part first, then a comma: <b>When the lamp went out, we waited.</b>', ['if'], { show: sp('The lamp went out. Then we waited.') }),
     B('Binyamin read the clue before he went to sleep.', 'Join them with before.', 'He read first: <b>before he went to sleep</b>.', ['after'], { show: sp('Binyamin read the clue. Then he went to sleep.') })
   ],
   big: { label: 'Finish the last clue', pic: '/pics/wpara3-havdalah-wide.webp', alt: 'After Havdalah, Zeidy sets a box on the table',
@@ -106,13 +107,14 @@ GRU({
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>Because the archive was closed. We went home.</b>',
     opts: ['The because part cannot stand alone.', 'It needs the word and.', 'Nothing. It is right.'], right: 0,
-    why: '<b>Because the archive was closed</b> is a fragment. Join it: <b>Because the archive was closed, we went home.</b>', pay: 'Right!',
+    why: '<b>Because the archive was closed</b> is a fragment. Join it: <b>Because the archive was closed, we went home.</b>', pay: 'Whole now!',
     fix: B('Because the archive was closed, we went home.', 'Fix it. Build it.', 'Part first, then a comma.', ['and']) },
   mixed: [
     P('Which one says it all, with no repeats?', '<b>Zeidy found a box. The box was old.</b>', ['Zeidy found an old box.', 'Zeidy found a box.', 'Zeidy found a box, the box was old.'], 0, '<b>Zeidy found an old box.</b>'),
     P('Does it need a comma?', '<b>The lid was stuck but Yehuda pulled it open.</b>', ['Yes: two whole sentences.', 'No: one subject, two verbs.', 'No: two subjects, one verb.'], 0, 'Both sides are whole: a comma before <b>but</b>.'),
     P(WS, '<b>The trunk was heavy, we pushed it.</b>', WSO, 2, 'Two sentences and only a comma: a <b>run-on</b>.'),
-    P('Which joining word fits the meaning?', '<b>We can read the map, ___ we can read the newspaper.</b> (a choice)', ['or', 'and', 'but'], 0, 'A choice: <b>or</b>.')
+    P('Which joining word fits the meaning?', '<b>We can read the map, ___ we can read the newspaper.</b> (a choice)', ['or', 'and', 'but'], 0, 'A choice: <b>or</b>.'),
+    P('Which joining word fits the meaning?', '<b>The lamp was bright, ___ it was warm.</b> (one more thing)', ['and', 'but', 'or'], 0, 'One more thing: <b>and</b>.')
   ],
   check: [
     P(WS, '<b>Because the page was torn.</b>', WSO, 1, 'Because it was torn, what? A <b>fragment</b>.'),

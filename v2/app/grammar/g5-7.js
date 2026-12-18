@@ -24,6 +24,9 @@ var FX = 'Which one fixes it?', WHY = 'What is wrong with it?', WO = ['It has tw
 var JW = 'Which joining word fits the meaning?', JWO = ['and', 'but', 'or'];
 var sp = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
+  alt: { 'The archive was closed, but the guard let us in.': ['The guard let us in, but the archive was closed.'],
+    'The date was right, and we cheered.': ['We cheered, and the date was right.'],
+    'Zeidy waited, but the bus never came.': ['The bus never came, but Zeidy waited.'] },
   id: 'gr-g5-7', code: 'GRAM.L05.06', shufPicks: true,
   skill: 'I can find a run-on sentence and fix it two ways.',
   builds: 'Level 5, Lesson 6: compound sentences',
@@ -102,10 +105,11 @@ GRU({
     ] },
   oops: { who: 'Tzvi Hirsch', say: 'Tzvi Hirsch wrote this. What went wrong?', wrote: 'Tzvi Hirsch wrote: <b>The guard opened the door, we walked in.</b>',
     opts: ['It is a run-on. A comma alone cannot join them.', 'It needs a question mark.', 'Nothing. It is right.'], right: 0,
-    why: '<b>The guard opened the door</b> and <b>we walked in</b> are whole sentences. A comma alone cannot join them.', pay: 'Right!',
+    why: '<b>The guard opened the door</b> and <b>we walked in</b> are whole sentences. A comma alone cannot join them.', pay: 'Fixed!',
     fix: B('The guard opened the door, and we walked in.', 'Fix it with a comma and and.', 'Keep the comma and add <b>and</b>.', ['but']) },
   mixed: [
     P(JW, '<b>Zeidy can drive us, ___ we can take the train.</b> (a choice)', JWO, 2, 'One or the other: <b>or</b>.'),
+    P(JW, '<b>The film was old, ___ it was very long.</b> (one more thing)', JWO, 0, 'One more thing: <b>and</b>.'),
     P('What is compound here?', '<b>Avrumi and Tzvi Hirsch wound the film.</b>', ['the subject', 'the predicate', 'nothing'], 0, 'Two subjects, one verb: a compound <b>subject</b>.'),
     P(RO, '<b>The screen was dim we leaned closer.</b>', ROO, 0, 'Two whole sentences with no stop: a <b>run-on</b>.'),
     P('Which one is a command?', '', ['You will turn the knob.', 'Turn the knob slowly.', 'Who turned the knob?'], 1, '<b>Turn the knob slowly.</b> It tells you what to do.')
