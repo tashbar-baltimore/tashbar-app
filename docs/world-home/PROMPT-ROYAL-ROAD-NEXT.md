@@ -174,6 +174,7 @@ You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS)
 ## HANDOFF (one block per lane; write your branch, what is done, the exact next step)
 **SPLIT DONE (2026-12-18, Lane 1): the code is split and on `claude/royal-road`. Every lane can build now.**
 - Lane 1 (branch `claude/royal-road`, claim `claude/royal-claim-lane1`):
+  - **Look page (before and after, phone and Chromebook):** https://claude.ai/artifact/2s4C58TYY9SyxkPwjFMBRP (private to the HoS-side account until shared).
   - **Done, the split** (nothing a boy sees changed):
     - `royal/road.js` keeps the camera, the moments (arrive, walk, run, wings) and the frame; it builds the parts in the old order.
     - The parts: `core.js` (renderer, picture loading, materials), `garden.js` (sky, lawns, avenue, props, lamps; `gardenLight` = sparkles and sun), `gate.js` (palace front, doors, names), `signin.js` (the sign-in picture, its door and the gold coins), `wings.js` (Headquarters and the Parent Clubhouse), `walkers.js` (Ari, grown-ups, the parents).
