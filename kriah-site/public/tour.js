@@ -34,13 +34,13 @@ const CSS = `
 .kktour.in{opacity:1}.kktour.out{opacity:0}
 .kkt-view{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;contain:strict}
 .kkt-map{position:absolute;left:0;top:0;width:${MW}px;height:${MH}px;transform-origin:0 0;will-change:transform;transition:transform 1.5s cubic-bezier(.45,0,.2,1)}
-.kkt-map img{position:absolute;width:${MW/3}px;height:${MH/2}px;display:block;user-select:none;-webkit-user-drag:none}
+.kkt-map img{position:absolute;width:${MW/3+2}px;height:${MH/2+2}px;display:block;user-select:none;-webkit-user-drag:none}
 .kkt-l{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:radial-gradient(circle,#fffbe6 0 22%,#ffd34d55 45%,#ffd34d00 70%);opacity:.35;transform:scale(.8);transition:opacity .5s,transform .5s cubic-bezier(.3,1.6,.5,1)}
 .kkt-l.on{opacity:1;transform:scale(1.6)}
 .kkt-l.done{opacity:1;transform:scale(1.3);background:radial-gradient(circle,#ffe58a 0 30%,#ffd34d88 48%,#ffd34d00 70%)}
 .kkt-l.here{opacity:1;transform:scale(1.9);background:radial-gradient(circle,#fff 0 20%,#fff3b0 30%,#ffd34dcc 46%,#ffd34d00 70%);box-shadow:0 0 0 3px #fff8}
-.kkt-me{position:absolute;width:auto;height:190px;transform:translate(-50%,-100%);opacity:0;transition:opacity .6s;filter:drop-shadow(0 6px 10px #0008);pointer-events:none}
-.kkt-me.on{opacity:1}
+.kkt-map img.kkt-me{position:absolute;width:auto;height:190px;transform:translate(-50%,-100%);opacity:0;transition:opacity .6s;filter:drop-shadow(0 6px 10px #0008);pointer-events:none}
+.kkt-map img.kkt-me.on{opacity:1}
 .kkt-bar{flex:none;display:flex;align-items:center;gap:14px;padding:12px max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-bottom));background:#0d1a2bf2;min-height:118px}
 .kkt-gen{flex:none;width:84px;height:96px;object-fit:contain;object-position:bottom}
 .kkt-pic{flex:none;width:84px;height:84px;border-radius:14px;object-fit:cover;border:2px solid #ffd34d;background:#ffffff14}
@@ -52,8 +52,9 @@ const CSS = `
 .kkt-go{flex:none}
 .kkt-go button.gold{min-height:60px;font-size:22px;padding:12px 28px}
 .kkt-go button.gold[hidden]{display:none}
-.kkt-skip{position:absolute;top:max(10px,env(safe-area-inset-top));right:12px;z-index:2;min-height:40px;padding:6px 16px;border-radius:999px;background:#0d1a2bb0;color:#fff;border:1px solid #ffffff55;font-size:15px}
-@media (max-width:640px){.kkt-bar{flex-wrap:wrap;gap:10px;min-height:0}.kkt-gen{width:60px;height:70px}.kkt-pic{width:64px;height:64px}.kkt-txt{flex-basis:calc(100% - 160px)}.kkt-txt b{font-size:19px}.kkt-txt span{font-size:16px}.kkt-go{flex-basis:100%}.kkt-go button.gold{width:100%}}
+.kkt-skip{min-height:44px;padding:6px 18px;border-radius:999px;background:transparent;color:#fff;border:1px solid #ffffff66;font-size:16px}
+.kkt-skip[hidden]{display:none}
+@media (max-width:640px){.kkt-bar{flex-wrap:wrap;gap:10px;min-height:0}.kkt-gen{width:60px;height:70px}.kkt-pic{width:64px;height:64px}.kkt-txt{flex-basis:calc(100% - 160px)}.kkt-txt b{font-size:19px}.kkt-txt span{font-size:16px}.kkt-go{flex-basis:100%}.kkt-go button.gold{width:100%}.kkt-go{display:flex;justify-content:flex-end}}
 @media (prefers-reduced-motion: reduce){.kkt-map,.kkt-l,.kktour{transition:none}}`;
 /* play({here: the land he is in (0-9), lands: KriahCourse.LANDS, onGo(): his first step, onEnd(): the tour is over (seen)}) */
 async function play(o){
@@ -65,11 +66,10 @@ async function play(o){
   const el = document.createElement('div'); el.className = 'kktour'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','Your kingdom');
   el.innerHTML = `<div class="kkt-view"><div class="kkt-map">${TILES.map((n,i)=>`<img src="${A(n)}" alt="" style="left:${(i%3)*MW/3}px;top:${Math.floor(i/3)*MH/2}px">`).join('')}
       ${AT.map(([x,y],u)=>`<i class="kkt-l" data-u="${u}" style="left:${x}%;top:${y}%"></i>`).join('')}<i class="kkt-l" data-u="g" style="left:${GATE[0]}%;top:${GATE[1]}%"></i>
-      <img class="kkt-me" src="${A('kk2-yanky-wave')}" alt="" style="left:${AT[here][0]}%;top:${AT[here][1]-2}%"></div>
-      <button class="kkt-skip" data-t="skip">Skip</button></div>
+      <img class="kkt-me" src="${A('kk2-yanky-wave')}" alt="" style="left:${AT[here][0]}%;top:${AT[here][1]-2}%"></div></div>
     <div class="kkt-bar"><img class="kkt-gen" src="${A('kk2-general-arms')}" alt=""><img class="kkt-pic" alt="" hidden>
       <div class="kkt-txt" aria-live="polite"><b></b><span></span><div class="kkt-steps" aria-hidden="true">${AT.map(()=>'<i></i>').join('')}</div></div>
-      <div class="kkt-go"><button class="gold" data-t="go" hidden>Let's go!</button></div></div>`;
+      <div class="kkt-go"><button class="kkt-skip" data-t="skip">Skip</button><button class="gold" data-t="go" hidden>Let's go!</button></div></div>`;
   document.body.appendChild(el); document.body.classList.add('kkhold');   // world.js: the 3D courtyard behind it rests
   const view = el.querySelector('.kkt-view'), map = el.querySelector('.kkt-map'), name = el.querySelector('.kkt-txt b'), win = el.querySelector('.kkt-txt span'),
     pic = el.querySelector('.kkt-pic'), gen = el.querySelector('.kkt-gen'), go = el.querySelector('[data-t=go]'), steps = [...el.querySelectorAll('.kkt-steps i')],
@@ -78,7 +78,7 @@ async function play(o){
   const after = (ms, f) => timers.push(setTimeout(() => { if(!over) f(); }, still() ? Math.min(ms, 400) : ms));
   // the camera: cover the view at least; zoomed in on a place; never an empty edge
   const fit = () => { const w = view.clientWidth, h = view.clientHeight; return {w, h, cover: Math.max(w/MW, h/MH), contain: Math.min(w/MW, h/MH)}; };
-  const look = (p, zoom) => { at = [p, zoom]; const F = fit(), s = zoom ? Math.max(F.cover, F.contain*2.4) : F.cover, x = p[0]/100*MW*s, y = p[1]/100*MH*s;
+  const look = (p, zoom) => { at = [p, zoom]; const F = fit(), s = zoom ? Math.max(F.cover*1.3, F.contain*2.4) : F.cover, x = p[0]/100*MW*s, y = p[1]/100*MH*s;
     const tx = Math.min(0, Math.max(F.w - MW*s, F.w/2 - x)), ty = Math.min(0, Math.max(F.h - MH*s, F.h/2 - y));
     map.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${s.toFixed(4)})`; };
   const onSize = () => { if(at){ map.style.transition = 'none'; look(at[0], at[1]); void map.offsetWidth; map.style.transition = ''; } };

@@ -111,7 +111,8 @@ function live(h, o){
   const calm=still();
   // floating golden motes in the air
   if(!calm) for(let i=0;i<(indoor?12:46);i++) parts.push({mote:1, x:Math.random()*innerWidth, y:Math.random()*innerHeight, vx:(Math.random()-.5)*(indoor?4:8), vy:indoor?-1.5-Math.random()*3:-4-Math.random()*10, s:indoor?1.2+Math.random()*1.8:2+Math.random()*5, life:1e9, ph:Math.random()*6, c:Math.random()<.7?'#ffe38a':'#ffffff'});
-  function frame(t){ if(!on) return; const dt=Math.min(.05,(t-last)/1000); last=t;
+  function frame(t){ if(!on) return; if(document.body.classList.contains('kkhold')){ last=t; raf=requestAnimationFrame(frame); return; }   // the opening tour covers it (tour.js)
+    const dt=Math.min(.05,(t-last)/1000); last=t;
     if(tw){ const k=Math.min(1,(t-tw.t0)/tw.ms), e=tw.e(k); for(const p of ['z','x','y']) cam[p]=tw.a[p]+(tw.b[p]-tw.a[p])*e; if(k>=1){ const d=tw.done; tw=null; if(d) d(); } }
     const k=1-Math.pow(.025,dt); ptr.x+=(ptr.tx-ptr.x)*k; ptr.y+=(ptr.ty-ptr.y)*k;
     const br = calm?0:Math.sin(t/4200)*.008, dx = calm?0:Math.sin(t/7300)*.4, dy = calm?0:Math.cos(t/9100)*.3;
@@ -252,7 +253,8 @@ async function court3(o, K){
   const layer = host.querySelector('.kkdoors3');
   layer.innerHTML = Object.keys(DOORS).map((k,i)=>`<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="--i:${i}" aria-label="${esc(NAME[k])}"><span class="kkhang">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<b>${esc(NAME[k])}</b></span></button>`).join('');
   const btns = [...layer.querySelectorAll('.kkdoor')];
-  const place = () => { if(!host || W3!==W) return; for(const b of btns){ const r=W.doorRect(b.dataset.door); if(!r){ b.style.display='none'; continue; }
+  let placed = false;   // placed once, they rest while the opening tour covers the courtyard
+  const place = () => { if(!host || W3!==W) return; if(placed && document.body.classList.contains('kkhold')) return requestAnimationFrame(place); placed = true; for(const b of btns){ const r=W.doorRect(b.dataset.door); if(!r){ b.style.display='none'; continue; }
       b.style.display=''; b.style.left=r.left+'px'; b.style.top=r.top+'px'; b.style.width=r.width+'px'; b.style.height=r.height+'px'; b.style.fontSize=Math.max(9,Math.min(18,r.width/7))+'px'; }
     requestAnimationFrame(place); };
   place();
