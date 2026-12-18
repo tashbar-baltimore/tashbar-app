@@ -1,0 +1,136 @@
+{
+ "batch": "RD-L3-B",
+ "reviewer": "3L2 (session_01AAtYyjqmz7XoaVhpozvfqz, built none of reading)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read r3-6..9 line by line against each story part (CH) on screen. Two-right test on every pick, tap, sort and Who's right?; every build checked against pv.js wbuild (exact n or alt; tiles may be left unused; the decoy tile may be used anywhere): each decoy tried in every slot, including as an extra word at the end, and every reorder. Teach token indexes checked against PV.WTOK. Story logic checked (r3-9: Abba puts on the hat in part 4, so the hat jumps on his head in part 6; the clue 'the hat was on the bench' holds). Kodesh r3-8 (Berachos 61b, the fox and the fish) matches in outline; the rebbe looks after it is live. G2ONLY r3-6..9: 8 OK, 0 FAIL (1366 and 390 with misses).",
+ "lessons": {
+  "reading/r3-6": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    {
+     "item": "check build 'The boys run to the bell.' (decoy 'too')",
+     "why": "The tiles also build 'The boys run to the bell too.' (every tile used, to fixed, right English, meets 'Fix it. Build it.'), not in alt."
+    }
+   ],
+   "notes": [
+    "Use a decoy that cannot tag on (e.g. 'two': 'The boys run to the bell two' is not English), or add the line to alt.",
+    "Every meaning pick has one meaning the clue gives; the to/too/two sort and blanks are pinned."
+   ]
+  },
+  "reading/r3-7": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 1,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    {
+     "item": "oops fix 'First, they carry the stand out.'",
+     "why": "The tiles also build 'First, they carry out the stand.' (right, meets the fix), not in alt (MISTAKES 65)."
+    }
+   ],
+   "notes": [
+    "Add alt {'First, they carry the stand out.': ['First, they carry out the stand.']}.",
+    "Soft: the L3 sort puts 'Lots of boys come.' at the end; it is story part 7 of 8, after the turn, so it holds, but 'They all eat a plum.' and 'The stand is empty.' would be plainer end cards.",
+    "L3 build 'Next, they eat a plum.' is a spelling fix whose words are not what happens next in the story (they eat finally); 'Next, they fill the stand.' matches the story."
+   ]
+  },
+  "reading/r3-8": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    {
+     "item": "big step 5 build 'I can hear the sea.' (decoy 'here')",
+     "why": "Also builds 'I can hear the sea here.' (every tile used, both words fixed, right English), not in alt."
+    },
+    {
+     "item": "check build 'Come here and see.' (decoy 'hear')",
+     "why": "Also builds 'Come here and hear.' (here fixed, right English, 'see' left unused), not in alt. Use a decoy that is not a verb that fits after and, e.g. 'sea'."
+    }
+   ],
+   "notes": [
+    "Mashal and nimshal items each have one match on screen; Who's right? reasons right.",
+    "Small: Pita's pronoun is 'he' here and in r3-6, 'her' in g3-62 and in some picture alts; pick one across the library (cast note)."
+   ]
+  },
+  "reading/r3-9": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    {
+     "item": "check build 'I write a list.' (decoy 'right')",
+     "why": "Also builds 'I write a list right.' (every tile used, write fixed, right English), not in alt. Add it to alt, or use a line with no place for 'right' to tag on."
+    }
+   ],
+   "notes": [
+    "Optional: big step 5 'Abba says you are right.' with decoy 'write' also makes 'Abba says you write right.' (odd but English); alt or a shorter line.",
+    "Header says 'plain past was only', but 'went', 'had' appear (L2, L1); rule 11 allows them, so only the header is off."
+   ]
+  }
+ },
+ "also_checked": [
+  "Teach token indexes right in all four.",
+  "Every Who's right? has one right reason; right people rotate (Tzvi Hirsch, Binyamin, Dovid; Avrumi, Naftali, Avi; Binyamin, Chaim, Yehuda; Avi, Tzvi Hirsch, Dovid)."
+ ],
+ "result": "Needs work: 5 wrong answers, all builds (MISTAKES 65): a homophone decoy that tags on as one more right word (r3-6 'too', r3-8 'here', 'hear', r3-9 'right') and one reorder (r3-7). Every pick, tap, sort and Who's right? is right.",
+ "top3_for_builder": [
+  "For every homophone build, try the decoy as an extra word at the end and in place of each word; add what comes out right to alt.",
+  "r3-7 oops fix: alt 'First, they carry out the stand.'",
+  "Small: one pronoun for Pita across the library."
+ ]
+}
