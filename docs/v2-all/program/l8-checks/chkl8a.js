@@ -35,7 +35,7 @@ const one = (it, tr, what) => { if (tr.filter(Boolean).length !== 1 || !tr[it.ri
 
 function checkItem(it) {
   items++;
-  const show = strip(it.show || ''), say = strip(it.say || ''); let m;
+  const show = strip(it.show || ''), say = strip(it.say || ''); let m, q;
   if (it.kind === 'who') { hand['who: ' + say.slice(0, 40)] = 1; return; }
   if (it.kind === 'pick' && new Set(it.opts).size < 3) fail(it, 'pick with fewer than 3 different choices');
   if (it.kind === 'pad' && String(it.n).replace('.', '').replace('-', '').length > it.max) fail(it, 'answer longer than the keypad');
@@ -45,6 +45,18 @@ function checkItem(it) {
   /* a rule written y = ax + b, y = ax, y = x + b (or − b) */
   const rule = s => { const q = String(s).match(/y = (\d*)x(?: ([+−]) (\d+))?$/); if (!q) return null; const a = q[1] === '' ? 1 : +q[1], b = q[2] ? (q[2] === '+' ? +q[3] : -q[3]) : 0; return x => a * x + b; };
   const T = rows(it.show || '');
+  const sn = v => +String(v).replace('−', '-');
+  const P2 = [...show.matchAll(/\((−?\d+), (−?\d+)\)/g)].map(q => [sn(q[1]), sn(q[2])]);
+  const slopeOf = q => (q[1][1] - q[0][1]) / (q[1][0] - q[0][0]);
+  const fr = o => { const q = String(o).replace(/ m$/, '').match(/^(−?)(\d+)\/(\d+)$/); return q ? (q[1] ? -1 : 1) * q[2] / q[3] : sn(String(o).replace(/ m$/, '')); };
+  /* slope9 ---------------------------------------------------------------------------------------- */
+  if (it.kind === 'pad' && T.length === 2 && T[0][0] === 'x' && !T[1].includes('?')) { const xs = T[0].slice(1).map(sn), ys = T[1].slice(1).map(sn), d = ys[1] - ys[0];
+    xs.forEach((x, i) => { if (i && (ys[i] - ys[i - 1]) !== d * (x - xs[i - 1])) fail(it, 'table not a line'); }); return key(d / (xs[1] - xs[0])); }
+  if (P2.length === 2 && /slope/i.test(say) && !/What went wrong/.test(say)) { const m2 = slopeOf(P2); if (it.kind === 'pick') return one(it, it.opts.map(o => near(fr(o), m2)), 'slope pick'); return key(m2); }
+  if ((m = show.match(/At minute (\d+), the tank holds (\d+) liters\. At minute (\d+), it holds (\d+) liters\./))) return key((m[4] - m[2]) / (m[3] - m[1]));
+  if ((m = show.match(/When x = (\d+), y = (\d+)\. Find y when x = (\d+)\./))) return key(m[2] / m[1] * m[3]);
+  if ((m = show.match(/^(y = \d+x \+ \d+)$/)) && (q = say.match(/x = (\d+)\./))) return key(rule(m[1])(+q[1]));
+  if ((m = show.match(/^(\d+) out of (\d+)$/))) return key(m[1] / m[2] * 100);
   /* fn9 ------------------------------------------------------------------------------------------- */
   if (T.length === 2 && T[0][0] === 'x') {
     const xs = T[0].slice(1).map(Number), ys = T[1].slice(1);
@@ -61,12 +73,12 @@ function checkItem(it) {
   if ((m = show.match(/^([\d, ]+), \?$/))) { const q = seq(m[1]); if (!q) return fail(it, 'not a sequence'); return key(q.L[q.L.length - 1] + q.d); }
   if ((m = show.match(/^([\d, ]+), \.\.\. Term 1 is (\d+)\. Find term (\d+)\.$/)) && !/Term 10 = /.test(show)) { const q = seq(m[1]); if (!q || q.a !== +m[2]) return fail(it, 'seq read'); return key(q.a + (m[3] - 1) * q.d); }
   if ((m = show.match(/jar 1 has (\d+) coins\. Each next jar has (\d+) more coins\./)) && (q = say.match(/jar (\d+)\?/))) return key(+m[1] + (q[1] - 1) * m[2]);
-  if ((m = show.match(/^[A-Z][a-z]+'s (?:jars|pushka|chairs)|^The shul's chairs/))) {
+  if (/^Step \d: /.test(say)) {
     const way = (show.match(/\? ([^?]+) = \?$/) || [])[1]; hand['big: ' + show.slice(0, 90)] = 1;
     if (it.kind === 'pick') { hand['big pick: ' + show.slice(0, 40) + ' -> ' + it.opts.map(o => o + ' = ' + calc(o)).join(' | ') + ' marked ' + it.opts[it.right]] = 1; return; }
     if (!way || !near(calc(way), it.n)) fail(it, 'big way ' + way + ' not ' + it.n); return;
   }
-  if ((m = show.match(/(.+) = \?$/))) { const v = calc(m[1].replace(/^.*: /, '').replace(/^d = \d+ cm\. /, '')); if (isNaN(v)) return fail(it, 'sum not read'); return key(v); }
+  if ((m = show.match(/(.+) = \?$/))) { const v = calc(m[1].replace(/^.*: /, '').replace(/^[rd] = \d+ cm\. /, '')); if (isNaN(v)) return fail(it, 'sum not read'); return key(v); }
   if ((m = show.match(/^(\d+)n ([+−]) (\d+) = (\d+)$/))) return key((m[4] - (m[2] === '+' ? +m[3] : -m[3])) / m[1]);
   if ((m = show.match(/^\$(\d+) → \$(\d+)$/))) return key((m[2] - m[1]) / m[1] * 100);
   hand[it.kind + ': ' + say.slice(0, 50) + ' | ' + show.slice(0, 60)] = 1;

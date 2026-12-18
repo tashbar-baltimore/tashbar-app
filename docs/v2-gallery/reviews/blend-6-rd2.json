@@ -1,0 +1,18 @@
+{
+ "batch": "BLEND-6",
+ "reviewer": "independent: session_01NmKrTheSif6umrBhqSUiss (seats RD2/GAME6, built none of the day)",
+ "date": "2026-12-18",
+ "kind": "piece",
+ "how": "Read v2/app/day/index.html, HALF.day and HALF.open (day round) in v2/app/games/half.js, the check marks in v2/app/stage/pv.js and STAGE.dayBack in stage.js. Ran node v2/tests/day.js: 20 ok, 0 fail. Looked at its pictures (DAYSHOTS): math 1366 day 1 (two steps, one gold Start), the 7-minute round card over The Sky Bridges, grammar 390 day 3 (Coming soon game, Day done, Tomorrow).",
+ "verdict": "NEEDS WORK",
+ "works": "Learn then Play reads at once: two big cards, the next one ringed in gold, one gold Start, a trail of the level's days, Day done with tomorrow's skill. A passed check (set A or B) marks Learn and goes on to the game at the same skill; two missed sets end with Finish and Learn stays to do. The round card ('Great playing! That is today's round.' Day done) is clear and lands back on the day. Money stays the server's. Phone layout is clean.",
+ "fix": [
+  "No way out: the day page has no Home / back button, so a boy who opens it (or comes back to it after Day done) has nowhere to go but the browser's back arrow. Add the kit's home door at the top (UiKit / STAGE frame), like every other 2.0 page.",
+  "Coming soon says Done: when the game has no level yet, Start marks Play done at once and the card then shows a green tick and 'Done!' for a game he never played (grammar L3 day 3, The Case Files). Keep 'Coming soon' on that card (no tick), and on the Play step of a Coming-soon day name the button for what it does (e.g. 'Finish my day') instead of a Start that opens nothing.",
+  "No door in: nothing in v2/app links to /day/ yet (grep). Say in BLEND-HANDOFF which screen's gold Start will open it (one door: the boy's one gold Start for today's lesson), so it is not left as a page nobody reaches."
+ ],
+ "small": [
+  "The Learn card always shows the subject icon (Math: compass, ball and ruler, also on a division day). The lesson's own opening picture would show today's skill.",
+  "Word Study Level 2 day 2 is g1-words/ws16b (a Grade 1 file in the Level 2 order): fine if program.json means it, worth a look."
+ ]
+}
