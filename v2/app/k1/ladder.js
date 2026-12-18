@@ -13,7 +13,7 @@
         r('K-M3', 'Count things to 10', 'g0-math/count10', 'K Numbers: Give me'),
         r('K-M4', 'Numbers 0 to 5', 'g0-math/num05', 'K Numbers: Match the number'),
         r('K-M5', 'Numbers 6 to 10', 'g0-math/num610', 'K Numbers: Bead push'),
-        r('K-M6', 'What comes next, to 10', null, 'K Numbers Unit 6'),
+        r('K-M6', 'Numbers in order to 10', 'g0-math/order10', 'K Numbers: Path race'),
         r('K-M7', 'More, less, the same', null, 'K Numbers Unit 7'),
         r('K-M8', 'Two parts make 5', null, 'K Numbers Unit 8'),
         r('K-M9', 'Two parts make the whole', 'g0-math/parts', 'K Numbers Unit 9'),

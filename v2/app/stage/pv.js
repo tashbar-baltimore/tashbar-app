@@ -1058,7 +1058,7 @@
       PV.show(sc, head + STAGE.say(it.say || 'Tap from <em>smallest</em> to <em>biggest</em>.') + '<div class="cards" id="rk">' + it.nums.map(function (n, i) { return '<button class="card" data-r="' + i + '"><b class="num">' + PV.big(n) + '</b><small class="rk"></small></button>'; }).join('') + '</div><div class="slipline" id="rl"></div>');
       $$('[data-r]').forEach(function (b) { b.onclick = function () {
         if (b.classList.contains('pick')) return; got.push(it.nums[+b.dataset.r]); b.classList.add('pick'); $('.rk', b).textContent = '#' + got.length;
-        $('#rl').innerHTML = got.map(function (n) { return '<span class="sl full" style="display:inline-grid;place-items:center">' + PV.big(n) + '</span>'; }).join('<b>&lt;</b>');
+        $('#rl').innerHTML = got.map(function (n) { return '<span class="sl full" style="display:inline-grid;place-items:center">' + PV.big(n) + '</span>'; }).join(it.sep != null ? it.sep : '<b>&lt;</b>');   /* it.sep (Level K, K1M): what stands between the numbers, e.g. a comma before < is taught */
         if (got.length === it.nums.length) { var ok = got.join() === sorted.join(); finish(ok, got, b, ok ? '' : (it.why || 'Compare hundreds first, then tens. In order: <b>' + sorted.map(PV.big).join(' &lt; ') + '</b>.')); }
       }; });
       return;

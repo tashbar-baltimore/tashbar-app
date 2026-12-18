@@ -19,6 +19,7 @@
     'g3-math/frac3d': { game: 'bakery', name: 'The Bakery', skill: 'MATH.FRAC.L04.05', does: 'hand over the bigger share' },
     /* Level K Math (g0-math) -> The Builders' Yard, chapter c00 The Tiny Yard (seat 2G, YARD-K 2026-12-17): K1 count, K2 teens, K3 make ten, K4 put together and take away, K5 tens */
     /* Level K rungs (K1M, docs/v2-all/K1-MOVE.md): the K Numbers games are the game halves; h.page opens a page outside games/ */
+    'g0-math/order10': { game: 'k-numbers', page: '/k-numbers/race6.html', name: 'K Numbers: Path race', skill: 'MATH.NUM.L01.06', does: 'race along the number path' },
     'g0-math/num610': { game: 'k-numbers', page: '/k-numbers/beads.html', name: 'K Numbers: Bead push', skill: 'MATH.NUM.L01.03', does: 'push beads to show 6 to 10' },
     'g0-math/num05': { game: 'k-numbers', page: '/k-numbers/match4.html', name: 'K Numbers: Match the number', skill: 'MATH.NUM.L01.03', does: 'match numbers 0 to 5' },
     'g0-math/count10': { game: 'k-numbers', page: '/k-numbers/giveme.html', name: 'K Numbers: Give me', skill: 'MATH.NUM.L01.02', does: 'give the right number of things' },

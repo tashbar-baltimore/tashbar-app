@@ -13,7 +13,8 @@ Seat: **K1M** on `docs/v2-all/program/LANES.md` (claim branch `claude/claim-v2-k
 - **2026-12-18 later 3:** K1M-A PASSED (3G, `docs/v2-gallery/reviews/k1m-a-3g.json`); its notes done in look5. K-M3 built (`g0-math/count10`, game half K Numbers Give me); the put items no longer show '0 + n' (adding not taught yet). 0 fails at 1366 and 390; mistakes.js 0. K1M-B (say10 + hear buttons) in the queue.
 - **2026-12-18 later 4:** K-M4 built (`g0-math/num05`: hear a number's name and tap it on big number cards (`compare` kind), write how many, which plate, zero; game half K Numbers Match the number). 0 fails at 1366 and 390; mistakes.js 0.
 - **2026-12-18 later 5:** K-M5 built (`g0-math/num610`: 5 and some more on the ten frame, number names to tap, 6 and 9; game half K Numbers Bead push). 0 fails at 1366 and 390; mistakes.js 0.
-- **Exact next step:** (K-M5 done) K-M6 (`num610`, `beads.html`), K-M6 (`order10`, `race6.html`), K-M7 (`more10`, `more7.html`), K-M8 (`parts5`, `shake8.html`); queue K-M3..K-M8 as K1M-C after K1M-B passes. Then the Shapes lessons (K-S), then K English (K-R) in `v2/app/k-read/`.
+- **2026-12-18 later 6:** K-M6 built (`g0-math/order10`: rank with commas (`it.sep`, CHANGES), just before, which comes first, hop back one; game half K Numbers Path race). 0 fails; mistakes.js 0.
+- **Exact next step:** K-M7 (`g0-math/more10`, more, less, the same to 10; game half `more7.html`), K-M8 (`parts5`, two parts make 5; `shake8.html`). Then ask review of K-M3..K-M8 as K1M-C (after K1M-B passes). (older:) K-M6 (`num610`, `beads.html`), K-M6 (`order10`, `race6.html`), K-M7 (`more10`, `more7.html`), K-M8 (`parts5`, `shake8.html`); queue K-M3..K-M8 as K1M-C after K1M-B passes. Then the Shapes lessons (K-S), then K English (K-R) in `v2/app/k-read/`.
 - **Exact next step (older 2):** K-M3 (`g0-math/count10`, count things to 10, one touch each; game half K Numbers Unit 3), then K-M4..K-M8; queue them as K1M-B only after K1M-A passes (MISTAKES 18).
 - **Exact next step (older):** build rung **K-M1** (section 2.1): the first Level K Math lesson on the engine, `v2/app/g0-math/look5.js` (how many? see 1-5 at a glance) with K Numbers Unit 1 as its game half, every line spoken; then K-M2 to K-M8 (numbers to 10), one at a time, each reviewed. Then the ladder file `v2/app/k1/ladder.js` that the castle path reads (section 3).
 - **What waits on what:**
@@ -167,7 +168,7 @@ Decided (2026-12-18, K1M) and why:
 | K-M3 | count things, one touch each, to 10 | g0-math/count10 | k-numbers U3: Give me (`giveme.html`) | built (review with K1M-C) |
 | K-M4 | read and write 0 to 5 | g0-math/num05 | k-numbers U4: Match the number (`match4.html`) | built (review with K1M-C) |
 | K-M5 | read and write 6 to 10 | g0-math/num610 | k-numbers U5: Bead push (`beads.html`) | built (review with K1M-C) |
-| K-M6 | what comes next, to 10 | g0-math/order10 | k-numbers U6 The path game | to build; game live |
+| K-M6 | numbers in order to 10: just before, smallest to biggest | g0-math/order10 | k-numbers U6: Path race (`race6.html`) | built (review with K1M-C) |
 | K-M7 | more, less, the same, to 10 | g0-math/more10 | k-numbers U7 More, less, the same | to build; game live |
 | K-M8 | two parts make 5 | g0-math/parts5 | k-numbers U8 Parts of 5 | to build; game live |
 | K-M9 | two parts make the whole, to 10 | g0-math/parts | k-numbers U9 Parts of 10 | lesson built; game rebuild |
