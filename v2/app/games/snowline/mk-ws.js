@@ -157,7 +157,7 @@ const ALSO_RHYME = { see: ['me', 'he', 'we', 'be', 'she', 'key', 'tea', 'sea', '
 const NOFIT = { G5U28: 'every word of the unit describes, so the other gates fit the sentence too' };
 /* J4 review 1: a sort ask that must match its gates */
 const SORTSAY = { G5U9: 'Which short ending does it have?' };
-const RULEX = { WS22: 'In the middle, it is oi. At the end, it is oy.', G5U9: 'n\u2019t is not. \u2019ve is have. \u2019ll is will. \u2019re is are.' };
+const RULEX = { WS22: 'In the middle, it is oi. At the end, it is oy.', G4U21: 'Look in the middle. Two of the same letter side by side is a double.', G5U20: 'Look at the last four letters: ance or ence.', G5U9: 'n\u2019t is not. \u2019ve is have. \u2019ll is will. \u2019re is are.' };
 const NOSORT = { G5U22: 'meaning piles of sound-alike words: waste, poll, presents and counsel are each a thing and an action',  G5U18: 'first or last part loud: contest, present, desert ... are each said both ways' };
 const SAME = {}; HOMO.forEach((g) => g.forEach((w) => { SAME[w] = (SAME[w] || []).concat(g.filter((x) => x !== w)); }));
 const clean = (w) => { const t = String(w).trim().replace(/'/g, '\u2019');   /* plain words, and contractions with their apostrophe (Level 5 Unit 9: doesn’t, I’ve) */
@@ -183,7 +183,7 @@ const LABEL = {   /* J4 review 1: a gate label he can read at speed (12 letters 
   'pre at the start': 'pre-', 'dis at the start': 'dis-', 'mis at the start': 'mis-', 'in at the start': 'in-',
   'tion at the end': '-tion', 'ssion at the end': '-ssion', 'sion that says /zhun/': '-sion (zh)',
   'spect (look)': 'spect', 'tract (pull)': 'tract', 'port (carry)': 'port', 'miss or mit (send)': 'miss/mit', 'cent (a hundred)': 'cent (100)',
-  'a whole word + able': 'word + able', 'drop the e, add able': 'drop e+able', 'not a whole word + ible': 'part + ible' };
+  'a whole word + able': 'word + able', 'drop the e, add able': 'drop e+able', 'not a whole word + ible': 'ible' };
 const SAYTAP = {};   /* label -> the lesson's own words for that pile (the Remember line and the miss line) */
 const gate = (t) => { const raw = String(t).trim(), L = LABEL[raw], g = L || raw.replace(/^a prefix that means /, '').replace(/, | or /g, '/');
   if (L) SAYTAP[g] = raw.replace(/\/([a-z]+)\//g, '$1').replace(/^./, (c) => c.toUpperCase()) + '.'; return g; };   /* a short board: 'a prefix that means again' -> again */   /* a sound group on a ski gate: sh, ch or tch -> sh/ch/tch */
@@ -229,13 +229,13 @@ units.forEach(({ g, n, U }) => {
   /* rhyme: her rhymes (a word, the rhymes, the words that do not) */
   (U.RHY || []).forEach((r) => { const rt = clean(r[1][0]), wr = (r[2] || []).map(clean).filter(Boolean).slice(0, 2); if (!rt || !clean(r[0]) || wr.length < 2 || skip('rhyme', rt)) return; items.push(['rhyme', clean(r[0]), rt].concat(nearMiss(clean(r[0]), rt, wr, pool, (r[1] || []).map(clean)))); });
   const EX = g !== 2 ? {} : { 1: 'Short a: cat. Short i: sit.', 3: 'gr is an r-blend: grab. st is an s-blend: stop. fl is an l-blend: flag.' };   /* review 2: the lesson's first example did not help him sort */
-  const ex = EX[n] || (U.teach && U.teach[0] ? String(U.teach[0].end).replace(/<[^>]+>/g, '') : '');
+  const ex = EX[n] || (U.teach && U.teach[0] ? String(U.teach[0].end).replace(/<[^>]+>/g, '') : '').replace(/says \/([a-z]+)\//g, 'says the $1 sound').replace(/\/([a-z]+)\//g, '$1');
   /* a contraction's two long words, from her sentence's hint: doesn’t → does not (help shows doesn’t = does + not) */
   const long = {}; Object.keys(U.SENT || {}).forEach((w0) => { const w = clean(w0), m = /\(([a-z]+ [a-z]+)\)\s*$/i.exec(String(U.SENT[w0])); if (w && w.indexOf('\u2019') > 0 && m) long[w] = m[1]; });
   const LONGX = { 'won\u2019t': 'will not', 'aren\u2019t': 'are not', 'can\u2019t': 'can not', 'I\u2019m': 'I am', 'it\u2019s': 'it is' };   /* review words with no sentence */
   words.concat(extra).forEach((w) => { if (!long[w] && LONGX[w]) long[w] = LONGX[w]; });
   rows.push({ id, g, n, ch: CH(n), skill: codeOf(g, n), lesson: 'g' + g + '-words/ws' + n, name: String(U.skill).replace(/^I can spell /, '').replace(/^words with /, '').replace(/\.$/, ''),
-    rule: RULEX[id] || String(U.sortHint || '').replace(/<[^>]+>/g, ''), ...(Object.keys(long).length ? { long } : {}), ...(taps.some((t) => SAYTAP[t]) ? { tapSay: taps.reduce((o, t) => (SAYTAP[t] && (o[t] = SAYTAP[t]), o), {}) } : {}), sortSay: SORTSAY[id] || String(U.sortSay || 'Which sound?').replace(/Tap \u{1F50A}( to hear it)?\.\s*/gu, '').replace(/\s*\u{1F50A}\s*/gu, ' ').trim(),   /* J4 review 2: the game has its own hear button; the voice never reads an emoji */ example: ex, items });
+    rule: RULEX[id] || String(U.sortHint || '').replace(/<[^>]+>/g, '').replace(/\/([a-z]+)\//g, '$1'), ...(Object.keys(long).length ? { long } : {}), ...(taps.some((t) => SAYTAP[t]) ? { tapSay: taps.reduce((o, t) => (SAYTAP[t] && (o[t] = SAYTAP[t]), o), {}) } : {}), sortSay: SORTSAY[id] || String(U.sortSay || 'Which sound?').replace(/Tap \u{1F50A}( to hear it)?\.\s*/gu, '').replace(/\s*\u{1F50A}\s*/gu, ' ').replace(/\/([a-z]+)\//g, '$1').trim(),   /* J4 review 2: the game has its own hear button; the voice never reads an emoji */ example: ex, items });
 });
 /* Level 1 (ids G1U1...): the units call L1U (v2/app/g1-words/l1-unit.js), a different shape (words, SENT, pat.sort, v, known).
    read: each word, the closest Level 1 words as the other gates; sort: Units 2-5 short vowels (with words of the earlier units, so the answer
@@ -296,6 +296,7 @@ rows.forEach((r) => {
   r.items = r.items.filter((it) => it[0] !== 'find' || !named(it));
   const asks = {}; r.items.forEach((it) => { if (it[0] === 'find') asks[it[1]] = askOf(r.id, it[1]); }); if (Object.keys(asks).length) r.findAsk = asks;
 });
+rows.forEach((r) => { r.name = String(r.name).replace(/\/([a-z]+)\//g, '$1'); });   /* J4 review 4 SMALL 13: no slashes on screen */
 const out = '/* made by mk-ws.js from v2/app/g2-words/wsN.js and g4-words/wsN.js (do not edit by hand): Snowline\'s Word Study levels, one per unit, in unit order */\nwindow.SNOW_WS = ' + JSON.stringify(rows) + ';\n';
 fs.writeFileSync(OUT, out);
 console.log('ws-bank.js: ' + rows.length + ' levels, ' + rows.reduce((a, r) => a + r.items.length, 0) + ' items (' + rows.map((r) => r.id + ' ' + r.items.length).join(', ') + ')');
