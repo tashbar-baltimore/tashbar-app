@@ -27,3 +27,8 @@ Seat RD2 (PROMPT-V6 section 2, step 4). RD keeps Levels 1-5 (`reading-HANDOFF.md
 - Exact next step: while RD2-L6-A waits (review gate), review others' batches or fix notes; when it passes, fix its notes, two lines in `docs/v2-all/CHANGES.md`, refresh the board, then plan r6-6..r6-10 from canva.md section 4 (her next Expressions chapters).
 - Open: no Who's right? check for reading in whocheck.js (rotated by hand: Yehuda, Avrumi, Binyamin, Chaim, Naftali).
 - How to check one lesson: `cp v2/app/reading/r6-N.js <dir with gr-unit.js> && node docs/v2-all/program/gr-check.js <dir> r6-N`; `G2ONLY=reading/r6-N STDAUDIT=a.json node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`; `python3 docs/v2-all/program/audit.py a.json`; `python3 docs/v2-all/program/mk.py`.
+
+## 2026-12-18 07:00 UTC update (session_01NmKrTheSif6umrBhqSUiss)
+- RD2-L6-A came back NEEDS WORK from REV4 (8 narrow wrong answers: taps with a second answer, a letters ask, a build with a shorter right line, a false sort why). All fixed; RD2-L6-A-FIX re-review asked in LANES.md.
+- The Word Tower (seat GAME6, this session too) now has a floor for every r6 lesson: the lessons end in the game, not "Coming soon".
+- Exact next step: when RD2-L6-A-FIX passes, two lines in docs/v2-all/CHANGES.md and refresh the board; then plan r6-6..r6-10 from canva.md section 4 and add their Word Tower floors in the same batch.
