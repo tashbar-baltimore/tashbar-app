@@ -881,3 +881,7 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkcall{animation:kkcall .5s ease-in-out 3}
 @keyframes kkcall{50%{transform:scale(1.14);box-shadow:0 0 0 5px #fff6c8,0 0 56px 20px #ffe58a}}
 @media (prefers-reduced-motion:reduce){.kkcall{animation:none;box-shadow:0 0 0 5px #fff6c8,0 0 56px 20px #ffe58a}}
+
+/* HOS-1218-3: the opening tour's button (tour.js); on a phone a round map under the sound button, so the top row still fits */
+.kktourb i{font-style:normal}
+@media (max-width:640px){.kktop .kktourb{position:absolute;right:8px;top:54px;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;font-size:20px;display:grid;place-items:center}.kktop .kktourb span{display:none}}

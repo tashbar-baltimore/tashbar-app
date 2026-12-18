@@ -278,7 +278,7 @@ async function court3(o, K){
       else b._r={...r, width:o.width, height:o.height}; }
     requestAnimationFrame(place); };
   place();
-  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="tour" aria-label="See the whole kingdom">&#128506;&#65039; The kingdom</button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
+  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass kktourb" data-door="tour" aria-label="See the whole kingdom"><i aria-hidden="true">&#128506;&#65039;</i><span> The kingdom</span></button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
   doorDress(host, o); iconDock(front);   // ROOMS-STAGE: the floating objects, when their pictures are in
   if(o.land && W.doorArt) fetch('rooms.json').then(r => r.ok ? r.json() : {}).then(J => { if(J && J[o.land] && J[o.land].door && W3===W) W.doorArt('read', o.land); }).catch(() => {});   // today's door wears its land's leaves (KRIAH-ROOMS-2), when they are in
@@ -312,7 +312,7 @@ async function courtyard(o){
   sc.insertAdjacentHTML('beforeend', `<i class="kkdoorlight" aria-hidden="true"></i>` + Object.entries(DOORS).map(([k,[l,t,w,h]],i)=>
     `<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;--i:${i}" aria-label="${esc(NAME[k][0])}">
       <span class="kkhang">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<b>${esc(NAME[k][0])}</b>${NAME[k][1]?`<small>${esc(NAME[k][1])}</small>`:''}</span></button>`).join(''));
-  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="tour" aria-label="See the whole kingdom">&#128506;&#65039; The kingdom</button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
+  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass kktourb" data-door="tour" aria-label="See the whole kingdom"><i aria-hidden="true">&#128506;&#65039;</i><span> The kingdom</span></button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k][0])}</span></button>`).join('')}</nav>`);
   doorDress(host, o); iconDock(front);   // ROOMS-STAGE: the floating objects, when their pictures are in
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court');
