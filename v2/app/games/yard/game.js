@@ -334,7 +334,7 @@ function miss(it, el) {
     const mine = op === 'hop' ? (inp.made || 0) : (Number(it.sent) || 0) + (op === 'part' ? inp.known || 0 : 0), want = op === 'part' || op === 'hop' ? Number(it.d[op === 'hop' ? 1 : 0]) : Number(a), md = dig(mine), rd = dig(want);
     /* RULES 15 (HoS 2026-12-16: "the mistake somehow should be visible"): his load stays; extra pieces tumble off the wagon, missing ones glow where they belong */
     if (it.lv === 'K3' && mine < want) { md[2] = mine; md[1] = 0; rd[1] = 0; rd[2] = want; }   /* make ten (YARD-K): short of the beam is blocks missing, never "1 beam missing, 7 blocks too many" */
-    if (mine < 1000 && want < 1000) { W.setLoad(0, mine, null, undefined, it.lv === 'K3' && mine < want ? rd : want); W.shot('miss');
+    if (mine < 10000 && want < 10000) { W.setLoad(0, mine, null, undefined, it.lv === 'K3' && mine < want ? rd : want); W.shot('miss');
       md[3] = Math.floor(mine / 1000); rd[3] = Math.floor(want / 1000);   /* The Quarry: the cubes first */
       const nm = ['slab', 'beam', 'block', 'cube'], bits = [3, 0, 1, 2].filter(p => md[p] !== rd[p]).map(p => { const k = Math.abs(md[p] - rd[p]); return k + ' ' + nm[p] + (k > 1 ? 's' : '') + (md[p] > rd[p] ? ' too many' : ' missing'); });
       if (bits.length) loadLine = bits.join(', ') + '.'; loadLine = loadLine && loadLine.charAt(0).toUpperCase() + loadLine.slice(1); }
