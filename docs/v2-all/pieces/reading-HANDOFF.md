@@ -46,11 +46,13 @@ Seat RD (PROMPT-V6 section 2, seat 4). Source: `docs/v2-all/khaver-core/sources/
   L03.05 'words that mean look' (the tooth story is a search).
 
 ## Exact next step
-6. RD-L3-B (r3-6..r3-9, the rest of Level 3) waits for review. Review gate: no new reading lessons until it is reviewed; do
+6. RD-L3-B came back Needs work (5 build wrong answers, all fixed); RD-L3-B-FIX waits for re-review. Review gate: no new reading lessons until it is reviewed; do
    reviews as REV5 meanwhile. When it comes back: fix every note, re-run the play test, rdcheck, gr-check, audit, mk. Then Level 4
    (RDG.L04.01-08, program.json; Level 4 rule 11 = Level 3 spelling taught; check decodable.py for the Level 4 limits first).
 
 ## Open
+- Pita the donkey: 'he' in r3-6 and the g1-ding catalog rows; 'her' in g3-62 and some g1-pita rows. One pronoun for the cast note
+  (docs/CORE-GROWTH-LANES.md) is a small cast decision; until then each lesson matches its own picture rows.
 - None yet.
 
 ## How to check

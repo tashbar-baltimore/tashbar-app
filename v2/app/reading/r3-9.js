@@ -1,7 +1,7 @@
 /* v2/app/reading/r3-9.js: Reading Level 3, Lesson 9: Find the clue: a frum mystery (RDG.L03.09). Seat RD.
    SOURCE: her Reaching Higher (canva.md section 4): a mystery with clues; her homophone review (this lesson: write, right).
    Our own story, Where Is Hop?, on the library's g1-hop pictures (Hop naps in Abba's hat; the hat jumps). Engine:
-   ../grammar/gr-unit.js as it is. Rule 11: present tense (plain past 'was' only); no -ed/-ing/-est word over 4 letters.
+   ../grammar/gr-unit.js as it is. Rule 11: present tense, with a few plain past words he can read (was, went, had); no -ed/-ing/-est word over 4 letters.
    Rules taught: a clue is a small fact that helps solve a mystery; put clues together; a strange thing is a big clue.
    Two-right test: every 'who / where' item in a little mystery has one answer its clue points to and two with no clue; in the story,
    places they look and find no Hop are never right; write/right blanks offer write, right and ride, each blank pinned (a pen or a
@@ -21,7 +21,7 @@ var CH = [
   'Shmuli says, “Abba, look in your hat!” Abba lifts it. There is Hop, snug inside. “You are right!” says Abba. “Good job.”'
 ];
 GRU({
-  id: 'rd-r3-9', code: 'RDG.L03.09', game: { game: 'word-tower', skill: 'RDG.L03.09' }, shufPicks: true,
+  id: 'rd-r3-9', code: 'RDG.L03.09', game: { game: 'word-tower', skill: 'RDG.L03.09' }, shufPicks: true, alt: { 'I write a list.': ['I write a list right.'], 'Abba says you are right.': ['Abba says you write right.'] },
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can find the clues and solve a mystery.',
   builds: 'Level 3, Lesson 8: a mashal',
