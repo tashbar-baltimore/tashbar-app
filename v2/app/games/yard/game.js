@@ -32,8 +32,8 @@ function ladder() { const small = P.small || B.levels.some(l => l.ch === 'c0' &&
   return B.levels.filter(l => (small || l.ch !== 'c0') && (tiny || l.ch !== 'c00')); }
 function nextLevel() { const L = ladder(); return L.find(l => !passed(l.id)) || L[L.length - 1]; }
 const allDone = () => ladder().every(l => passed(l.id));
-const QUARRY = id => /^Q[1-57-9]$/.test(id || '');   /* Q6 (two-step stories, answers below 100): no cubes */   /* The Quarry (YARD-3): numbers to 9,999, a fourth piece, the cube = 1000 */
-const SMALL = id => /^(A[235689]|K\d|Q6|X1|V4)$/.test(id || '');   /* numbers below 100: no slabs on the panel (The Little Yard, The Tiny Yard) */
+const QUARRY = id => /^(Q[1-57-9]|U3)$/.test(id || '');   /* Q6 (two-step stories, answers below 100): no cubes */   /* The Quarry (YARD-3): numbers to 9,999, a fourth piece, the cube = 1000 */
+const SMALL = id => /^(A[235689]|K\d|Q6|X1|V4|U2)$/.test(id || '');   /* numbers below 100: no slabs on the panel (The Little Yard, The Tiny Yard) */
 
 /* sounds of the yard: recorded files from art/sounds (GREAT-GAMES 9: never made in code). Named here so v2/build.js copies them:
    /sounds/game-sfx-stone-2.mp3 /sounds/game-sfx-stone-3.mp3 /sounds/sfx-thunk.mp3 /sounds/sfx-bump-1.mp3 /sounds/sfx-place-1.mp3 /sounds/sfx-drop-1.mp3

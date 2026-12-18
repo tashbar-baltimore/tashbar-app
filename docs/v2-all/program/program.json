@@ -832,35 +832,35 @@
      },
      {
       "skill": "Latin roots ject, duct and duce",
-      "lesson": "",
+      "lesson": "/g6-words/ws6.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G6.U06",
       "game": "Snowline"
      },
      {
       "skill": "Latin roots vert, vers and pend",
-      "lesson": "",
+      "lesson": "/g6-words/ws7.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G6.U07",
       "game": "Snowline"
      },
      {
       "skill": "Prefixes in, im, il, ir: not",
-      "lesson": "",
+      "lesson": "/g6-words/ws8.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G6.U08",
       "game": "Snowline"
      },
      {
       "skill": "Prefixes anti, inter, super, semi",
-      "lesson": "",
+      "lesson": "/g6-words/ws9.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G6.U09",
       "game": "Snowline"
      },
      {
       "skill": "Prefixes con, com, col, cor: with",
-      "lesson": "",
+      "lesson": "/g6-words/ws10.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G6.U10",
       "game": "Snowline"
@@ -2046,7 +2046,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.FRAC.L05.01",
       "plan": "/g4-math/efr5.html",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-a-rev3.json); HoS look on the panel next (MATH-L4-A)"
      },
      {
@@ -2056,7 +2056,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.FRAC.L05.03",
       "plan": "/g4-math/mix5.html",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-a-rev3.json); HoS look on the panel next (MATH-L4-A)"
      },
      {
@@ -2066,7 +2066,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.FRAC.L05.02",
       "plan": "/g4-math/afr5.html",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-a-rev3.json); HoS look on the panel next (MATH-L4-A)"
      },
      {
@@ -2215,7 +2215,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/ufr6.html",
       "code": "MATH.FRAC.L06.01",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -2225,7 +2225,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/mfr6.html",
       "code": "MATH.FRAC.L06.02",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -2235,7 +2235,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/dfr6.html",
       "code": "MATH.FRAC.L06.03",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -2245,7 +2245,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/mdec6.html",
       "code": "MATH.FRAC.L06.04",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -2255,7 +2255,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/vol6.html",
       "code": "MATH.MEAS.L06.01",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: U1 Cubes that fill a crate",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -2265,7 +2265,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/cgrid6.html",
       "code": "MATH.GEO.L06.01",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: U2 A rule makes the points",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -2275,7 +2275,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/conv6.html",
       "code": "MATH.MEAS.L06.02",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: U3 Change the units",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -2318,7 +2318,7 @@
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L07.02",
       "plan": "/g6-math/dec7.html",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L6-B)"
      },
@@ -2490,7 +2490,7 @@
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.NUM.L08.04",
       "plan": "/g7-math/dec8.html",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
       "family": "7. Level 7 math (seat 2L2, HoS 2026-12-17)",
       "status": "passed review (MATH-L7-A, REV3): meets every rule"
      },
@@ -3440,35 +3440,35 @@
       "lesson": "/grammar/g2-27.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.26",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line AN2 A or An?"
      },
      {
       "skill": "Adjectives that compare (-er, -est)",
       "lesson": "/grammar/g2-28.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.27",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line CM2 Taller, Tallest"
      },
      {
       "skill": "Adverbs: how, when, where",
       "lesson": "/grammar/g2-29.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.28",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line AV2 How, When, Where"
      },
      {
       "skill": "Prepositions (in, on, under)",
       "lesson": "/grammar/g2-30.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.29",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line PR2 In, On, Under"
      },
      {
       "skill": "Compound sentences with and, but",
       "lesson": "/grammar/g2-31.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.30",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line JN2 Two Become One"
      },
      {
       "skill": "Quotation marks for what someone says",
@@ -4999,7 +4999,7 @@
      },
      {
       "skill": "Commas: series, introductory words, clauses, direct address",
-      "lesson": "",
+      "lesson": "/grammar/g6-36.html",
       "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
       "code": "MECH.L06.02",
       "game": "The Case Files (level to come)"
