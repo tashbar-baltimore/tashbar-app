@@ -16,3 +16,8 @@ Waits on: picture order (as above); review.
 ## 06:25 UTC: Level 3 B3 built (g3-math/frac3a, MATH.FRAC.L04.01): the babka line
 He slides the knife along a babka over a line from 0 to 1 in equal jumps and taps Cut here; where he cut is judged (within a third of a jump), never snapped. A miss says too short or too long and the same order comes back. `node v2/tests/bakery.js` 0 fails (B1, B2, B3 full mornings at 1366, first 3 orders at 390). Looked at 1366 and 390.
 Next (exact): B4 for frac3e (what a fraction means) and frac3b (equal fractions: 1/2 = 2/4, he lifts that part of a tray), then frac3c (wholes), frac3d (compare: slide the bigger part to the front), dec3 (the till). Each: bank lines, game kind if new, test, HALF.map, program.json game text, mk.py.
+
+## 06:27 UTC: Level 3 B3E (frac3e, MATH.FRAC.L04.02) and B3B (frac3b, MATH.FRAC.L04.03) built
+B3E Name the part: a long honey cake; he sets how many equal pieces with − and + (the bottom number), then lifts the parts the order means (the top) and sends the box. B3B The same amount: the sold tray shows its part (shaded); his tray is cut in more (or fewer) pieces; he lifts until it covers the same. Level order in the bank follows the lessons: B1, B2, B3E, B3, B3B.
+Checks: `node v2/tests/bakery.js` 0 fails (5 levels, 50 orders; every level played at 1366 with misses and at 390). Looked at both new screens at 1366 and 390.
+Next (exact): frac3c (wholes: 8/4 = 2, trays of challah) and frac3d (compare: same top or same bottom), then dec3 (the till). Then ZOOM and TRICKS (`docs/v2-all/ZOOM-AND-TRICKS.md`).

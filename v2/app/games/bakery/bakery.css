@@ -103,3 +103,16 @@ button{font-family:inherit}
 .bk-knf i{position:absolute;left:-4px;top:0;bottom:-2px;width:8px;border-radius:4px;background:linear-gradient(90deg,#c9d6e2,#8ea2b6);box-shadow:0 0 0 2px rgba(255,255,255,.7),0 3px 8px rgba(0,0,0,.35)}
 .bk-knf i::before{content:"";position:absolute;left:-9px;top:-16px;width:26px;height:22px;border-radius:7px;background:#3b2412}
 .bk-k-line .bk-gold{margin:0}
+/* the long cake in equal pieces (B3E, B3B) */
+.bk-bar{display:flex;width:92%;height:78px;gap:0;border-radius:16px;overflow:visible;flex:none}
+.bk-tp{flex:1;border:0;margin:0;padding:0;background:linear-gradient(#e9b768,#c98a3e 70%,#a96a2a);border-right:3px solid #6b3a12;transition:transform .3s,box-shadow .3s}
+.bk-tp:first-child{border-radius:16px 0 0 16px}.bk-tp:last-child{border-right:0;border-radius:0 16px 16px 0}.bk-tp:only-child{border-radius:16px}
+.bk-bar.mine .bk-tp{cursor:pointer}
+.bk-tp.up{transform:translateY(-14px);box-shadow:0 0 0 3px #ffd23f,0 0 14px #ffcf4a}
+.bk-tp.sold{background:repeating-linear-gradient(45deg,#7a4512 0 8px,#8f5520 8px 16px)}
+#soldbar{height:56px;opacity:.95}
+.bk-lbl{margin:0;font-size:18px;font-weight:800;color:#7a4a18}
+.bk-cutrow{display:flex;align-items:center;gap:14px;flex:none}
+.bk-plain.bk-pm{margin:0;width:54px;height:54px;padding:0;font-size:30px;line-height:1;color:#5a2e0c;border-color:#b8874f;background:#f6e6c6}
+.bk-np{font-size:21px;font-weight:700;color:#4a2208}.bk-np b{font-size:30px}
+#trayhold{width:100%;display:flex;justify-content:center;padding-top:16px}
