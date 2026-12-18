@@ -14,12 +14,12 @@ groups: [
  { blank: 'duce', bin: 'duce: lead', tap: 'duce (lead)', tapSay: 'Tap the words spelled with duce.', words: ['produce', 'reduce', 'introduce'] }
 ],
 SENT: {
- project: 'Our science ___ is about magnets.', reject: 'The machine will ___ a bent coin.', inject: 'The nurse will ___ the medicine.', eject: 'In danger, the pilot can ___ from the plane.', object: 'A strange ___ was on the floor.', projector: 'Rebbi turned on the ___ to show the map.',
+ project: 'Our science ___ is about magnets.', reject: 'The teacher will ___ an answer that is wrong.', inject: 'The nurse will ___ the medicine.', eject: 'In danger, the pilot can ___ from the plane.', object: 'A strange ___ was on the floor.', projector: 'Rebbi turned on the ___ to show the map.',
  conductor: 'The train ___ took our tickets.', product: 'The ___ of 3 and 4 is 12.', deduct: 'The store will ___ two dollars from the price.', aqueduct: 'Long ago, people built an ___ to carry water.', production: 'The factory raised its ___ of bikes.',
  produce: 'Our garden will ___ many tomatoes.', reduce: 'Turn off the lights to ___ the bill.', introduce: 'Let me ___ my cousin to you.'
 },
 CLUE: { aqueduct: 'a bridge that carries water', deduct: 'to subtract an amount from a total', eject: 'to throw out with force', conductor: 'the person in charge of a train', introduce: 'to tell two people each other’s names', projector: 'a machine that shows a picture on a wall' },
-RHY: [ ['checked', ['reject', 'inject'], ['check', 'product']], ['loose', ['produce', 'reduce'], ['lose', 'deduct']], ['plucked', ['conduct', 'deduct'], ['pluck', 'reject']] ],
+RHY: [ ['checked', ['reject', 'inject'], ['check', 'product']], ['loose', ['reduce', 'introduce'], ['lose', 'deduct']], ['plucked', ['deduct', 'tucked'], ['pluck', 'reject']] ],
 warm: [ ['audience', 'The audience clapped at the end.'], ['evidence', 'His muddy shoes were evidence.'] ],
 review: [ ['structure', 'A bridge is a strong structure.'], ['describe', 'Can you describe the new shul?'] ],
 heart: [ ['answer', 'Write the answer here.'], ['scissors', 'Cut the paper with scissors.'] ],

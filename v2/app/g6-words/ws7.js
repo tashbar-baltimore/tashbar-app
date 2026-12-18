@@ -27,7 +27,7 @@ sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Do you hear vert, vers or pen
 hook: { label: 'Turn and hang', title: 'Roots that move.', pic: '/pics/core-w13-define-today.webp', alt: 'A boy swings his arm like the pendulum of a tall clock',
  pair: [ { text: 'A <b>pendulum</b> hangs and swings.', pic: '/pics/core-w13-define-today.webp', alt: 'A boy swings his arm like the pendulum of a tall clock' },
          { text: 'The stars turn in the <b>universe</b>.', pic: '/pics/milky-way-night-sky.webp', alt: 'A night sky full of stars' } ],
- point: 'Vert and vers mean turn. Pend means hang. Each root keeps its spelling.' },
+ point: 'Vert and vers mean turn. Pend means hang. At the end of a word, vers is spelled verse.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Abba put the car in ___ to back out.</p>', opts: ['reverce', 'reverse'], right: 1, n: 'reverse',
  why: 're + verse: <b>reverse</b>.', pay: 'reverse!' },
 teach: [
@@ -40,10 +40,10 @@ who: { kind: 'who', say: 'How do you spell "anniversary"? Who’s right?', show:
  why: 'anni + vers + ary: two n’s, then the root vers. <b>Anniversary</b>.', pay: 'Chaim found the root!', hint: 'Anni has two n’s.' },
 we3: { w: 'pendulum', hint: 'It is pend, then u, then lum.' },
 par: { who: 'Shloime', pic: '/pics/round-wall-clock-white.webp', alt: 'A round wall clock',
- text: 'For Bubby and Zeidy’s aniversary, we made a clock. Its pendelum swings back and forth. Zeidy hung it on a vertikal wall. We had a long conversashun at dinner. Zeidy said, “I depened on you boys.” It was the best verzion of a party!',
+ text: 'For Bubby and Zeidy’s aniversary, we made a clock. Its pendelum swings back and forth. Zeidy hung it so it stands vertikal. We had a long conversashun at dinner. Zeidy said, “I depened on you boys.” We sang a new verzion of an old song.',
  fix: [['aniversary', 'anniversary'], ['pendelum', 'pendulum'], ['vertikal', 'vertical'], ['conversashun', 'conversation'], ['depened', 'depend'], ['verzion', 'version']] },
 oops: { say: 'Avi spelled universe as univers. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Hashem created the whole <b>univers</b>.', opts: ['The root vers needs its silent e here: verse.', 'Universe starts with you.', 'Universe has two s’s.'], right: 0, n: 'e',
+ wrote: 'Hashem created the whole <b>univers</b>.', opts: ['At the end of a word, vers is spelled verse.', 'Universe starts with you.', 'Universe has two s’s.'], right: 0, n: 'e',
  why: 'uni + verse: <b>universe</b>.', pay: 'Keep the root whole!', w: 'universe' },
 done: { say: 'I can spell vert, vers and pend words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find something vertical and something that hangs. Spell vertical and suspend.' }
 });

@@ -22,7 +22,7 @@ SENT: {
  semicircle: 'We sat in a ___ around Rebbi.', semifinal: 'Our team won the ___ game.', semicolon: 'A ___ can join two sentences.', semisweet: 'We baked with ___ chocolate chips.'
 },
 CLUE: { antidote: 'a medicine that stops a poison', semicircle: 'half of a circle', intersection: 'where two roads cross', supersonic: 'faster than sound', antifreeze: 'a liquid that keeps a car’s water from freezing', semicolon: 'a dot over a comma' },
-RHY: [ ['few', ['interview', 'review'], ['fur', 'semifinal']], ['state', ['interstate', 'late'], ['stay', 'semicircle']], ['tact', ['interact', 'fact'], ['tack', 'antidote']] ],
+RHY: [ ['tact', ['interact', 'fact'], ['tack', 'antidote']], ['beat', ['semisweet', 'sweet'], ['bet', 'supermarket']] ],
 warm: [ ['impossible', 'It is impossible to see in the dark.'], ['irregular', 'The rock had an irregular shape.'] ],
 review: [ ['triangle', 'A triangle has three sides.'], ['unicycle', 'He rode a unicycle in the park.'] ],
 heart: [ ['height', 'We measured the height of the tree.'], ['chocolate', 'We ate chocolate cake.'] ],
@@ -30,7 +30,7 @@ sortSay: 'Sort by the first part.', sortHint: 'What does the word mean? Against,
 hook: { label: 'Four prefixes', title: 'Prefixes that tell where.', pic: '/pics/orange-traffic-cone.webp', alt: 'An orange traffic cone on the road',
  pair: [ { text: 'Cones block the <b>intersection</b>.', pic: '/pics/orange-traffic-cone.webp', alt: 'An orange traffic cone on the road' },
          { text: 'We shop at the <b>supermarket</b>.', pic: '/pics/core-math-alg0702-today.webp', alt: 'Two boys in a grocery aisle look at cereal boxes' } ],
- point: 'Anti means against. Inter means between. Super means above. Semi means half. Just add the prefix: the word stays the same.' },
+ point: 'Anti means against. Inter means between. Super means above. Semi means half. Each prefix keeps its spelling.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We sat in a ___ around Rebbi.</p>', opts: ['semmicircle', 'semicircle'], right: 1, n: 'semicircle',
  why: 'semi + circle: <b>semicircle</b>.', pay: 'semicircle!' },
 teach: [
