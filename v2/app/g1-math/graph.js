@@ -9,7 +9,7 @@
   var PIC = { scene: '/pics/g1-snack-cover.webp', alt: 'Two smiling boys stand behind a striped snack stand with a bowl of plums, a basket of challah rolls and Hop the bunny',
     cover: '/pics/g1-snack-p3.webp', coverAlt: 'Three boys run past the snack stand with a ball while two surprised boys behind the stand reach out to them',
     end: '/pics/g1-snack-p5.webp', endAlt: 'Three boys look up at the snack stand where Abba, Zeidy, Pita and Hop smile over baskets of plums and challah',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var SETS = [['Plums', 'Rolls', 'Apples'], ['Buns', 'Pears', 'Figs'], ['Dates', 'Grapes', 'Rolls']];
   /* three different counts 1-9 */
   var vals = function () { var v = []; while (v.length < 3) { var x = R(1, 9); if (v.indexOf(x) < 0) v.push(x); } return v; };
@@ -65,8 +65,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the marks.', false]; PV.ask(sc, read(), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['How many more is the gap.', true];
     PV.ask(sc, { kind: 'who', say: 'How many more plums than rolls?', show: G(D1),
-      opts: [{ name: 'Dovid', say: '6. Plums has the tallest column.', pic: PIC.dovid }, { name: 'Eli', say: '3. 6 − 3 = 3.', pic: PIC.eli }], right: 1,
-      why: 'Plums 6, rolls 3. The gap is 6 − 3 = <b>3</b>. 6 is how many plums, not how many more.', pay: 'Find the gap!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '9. 6 + 3 = 9.', pic: PIC.avi }, { name: 'Dovid', say: '6. Plums has the tallest column.', pic: PIC.dovid }, { name: 'Eli', say: '3. 6 − 3 = 3.', pic: PIC.eli }], right: 2,
+      why: 'Plums 6, rolls 3. The gap is 6 − 3 = <b>3</b>. 6 is how many plums, not how many more. Avi added. How many more is a take away.', pay: 'Find the gap!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the shortest column.', true]; PV.ask(sc, most(true), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Add all three columns.', true]; PV.ask(sc, total(), 'learn', PV.go); } });

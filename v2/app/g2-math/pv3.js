@@ -3,7 +3,7 @@
    Story: Zeidy loads the van, smallest order first. Which order is bigger? Same order of parts as Lesson 1 (STANDARD.md). */
 (function () {
   var R = PV.rnd, P = PV.pick, H = PV.hto;
-  var PIC = { scene: '/pics/core-math-ops0502-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', dovid: '/pics/core-f-cast-dovid.webp', chaim: '/pics/core-f-cast-chaim.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/core-math-ops0502-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', dovid: '/pics/core-f-cast-dovid.webp', chaim: '/pics/core-f-cast-chaim.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var sgn = function (a, b) { return a > b ? '>' : a < b ? '<' : '='; };
   var I = {
     sign: function (a, b, pics) { return { kind: 'sign', a: a, b: b, n: sgn(a, b), pics: pics, short: a + ' ? ' + b }; },
@@ -75,8 +75,8 @@
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Compare the hundreds. Then the tens.', true];
     PV.ask(sc, { kind: 'who', say: 'Which is bigger? <em>Who\'s right?</em>', show: '<div class="num" style="text-align:center">298 &nbsp;or&nbsp; 312</div>',
-      opts: [{ name: 'Dovid', say: '298', pic: PIC.dovid }, { name: 'Chaim', say: '312', pic: PIC.chaim }], right: 1,
-      why: 'Start with the hundreds: 3 beats 2. Big digits later do not matter. <b>312</b>.', pay: 'Chaim looked at the hundreds first.' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '298', pic: PIC.dovid }, { name: 'Eli', say: '298, it has a 9', pic: PIC.eli }, { name: 'Chaim', say: '312', pic: PIC.chaim }], right: 2,
+      why: 'Start with the hundreds: 3 beats 2. Big digits later do not matter. <b>312</b>. Eli looked at the 9s first.', pay: 'Chaim looked at the hundreds first.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, I.sign(563, 568), 'learn', PV.go);

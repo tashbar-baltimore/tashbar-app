@@ -3,7 +3,7 @@
    Story: the big Chanukah orders go out in trucks. Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd, H = PV.hto;
-  var PIC = { scene: '/pics/core-math-ops0502-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', dovid: '/pics/core-f-cast-dovid.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/core-math-ops0502-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', dovid: '/pics/core-f-cast-dovid.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   /* kind 0: no trade, 1: trade ones only, 2: trade ones and trays */
   var pair = function (kind) { for (;;) { var a = R(112, 689), b = R(111, 899 - a); if (b < 111 || a % 10 === 0 || b % 10 === 0) continue;
     var o = (a % 10) + (b % 10) >= 10, t = Math.floor(a / 10) % 10 + Math.floor(b / 10) % 10 + (o ? 1 : 0) >= 10;
@@ -72,8 +72,8 @@
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['14 ones make 1 ten and 4 ones.', true];
     PV.ask(sc, { kind: 'who', say: '<em>456 + 278</em>. Who\'s right?', show: expr(456, 278),
-      opts: [{ name: 'Dovid', say: '61214', pic: PIC.dovid }, { name: 'Avi', say: '734', pic: PIC.avi }], right: 1,
-      why: 'Dovid wrote 6, 12, 14 side by side. Trade 14 ones, then 13 trays: <b>734</b>.', pay: 'Avi traded twice: 734.' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '61214', pic: PIC.dovid }, { name: 'Eli', say: '634', pic: PIC.eli }, { name: 'Avi', say: '734', pic: PIC.avi }], right: 2,
+      why: 'Dovid wrote 6, 12, 14 side by side. Trade 14 ones, then 13 trays: <b>734</b>. Eli traded the ones, not the tens.', pay: 'Avi traded twice: 734.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Add the ones first.', true]; var it = I.chart([158, 236], true); it.say = 'Ones first. Then trays. Then boxes.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.chart([489, 237]), 'learn', PV.go); } });

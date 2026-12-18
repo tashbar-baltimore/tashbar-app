@@ -8,7 +8,7 @@
   var PIC = { scene: '/pics/g1-ship-p6.webp', alt: 'Hop jumps onto the tipping ship in the tub while Shmuli and Eli shout with their hands up',
     cover: '/pics/g1-ship-p5.webp', coverAlt: 'Shmuli puts a toy fish and Eli puts a yellow duck on a little red ship in the tub',
     end: '/pics/g1-ship-p8.webp', endAlt: 'Hop sleeps on a towel in the sun while Shmuli and Eli tiptoe away with the ship',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   /* a row of number cards; gap = index that shows ?, fill = put the number in gold */
   var ROW = function (a, step, len, gap, fill) { var h = '';
     for (var i = 0; i < len; i++) { var v = a + i * step, q = i === gap && !fill;
@@ -60,8 +60,8 @@
     var it = gapPad(10, 1, 2); it.pay = '12!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Does the row go up or down?', true];
     PV.ask(sc, { kind: 'who', say: 'What is missing? Who\'s right?', show: ROW(20, -1, 5, 2),
-      opts: [{ name: 'Dovid', say: 'It is 18.', pic: PIC.dovid }, { name: 'Eli', say: 'It is 20.', pic: PIC.eli }], right: 0,
-      why: 'The row counts back: 19, <b>18</b>, 17. 20 is already there.', pay: 'Dovid saw it go back!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: 'It is 18.', pic: PIC.dovid }, { name: 'Avi', say: 'It is 21.', pic: PIC.avi }, { name: 'Eli', say: 'It is 20.', pic: PIC.eli }], right: 0,
+      why: 'The row counts back: 19, <b>18</b>, 17. 20 is already there. Avi counted up, not back.', pay: 'Dovid saw it go back!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count back one.', true]; PV.ask(sc, gapPick(18, -1, 1), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['What comes right after 14?', true]; PV.ask(sc, gapPad(14, 1, 1), 'learn', PV.go); } });

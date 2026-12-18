@@ -3,7 +3,7 @@
    Story: the phone keeps ringing: "10 more, please!" Zeidy changes the order by a tray or a box. Same order of parts as Lesson 1. */
 (function () {
   var R = PV.rnd, P = PV.pick, H = PV.hto;
-  var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', avi: '/pics/core-f-cast-avi.webp', chaim: '/pics/core-f-cast-chaim.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', avi: '/pics/core-f-cast-avi.webp', chaim: '/pics/core-f-cast-chaim.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var WORD = { '10': '10 more', '100': '100 more', '-10': '10 less', '-100': '100 less' };
   var jumpWhy = function (n, d) {
     var m = n + d, a = H(n), b = H(m), pl = Math.abs(d) === 100 ? 0 : 1;
@@ -81,8 +81,8 @@
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['10 more changes the tens.', true];
     PV.ask(sc, { kind: 'who', say: '10 more than 195? <em>Who\'s right?</em>', show: '<div class="num" style="text-align:center">195 + 10</div>',
-      opts: [{ name: 'Chaim', say: '196', pic: PIC.chaim }, { name: 'Avi', say: '205', pic: PIC.avi }], right: 1,
-      why: '196 is only 1 more. 10 trays make a new box: <b>205</b>.', pay: 'Avi traded 10 trays for a box: 205.' }, 'learn', PV.go);
+      opts: [{ name: 'Chaim', say: '196', pic: PIC.chaim }, { name: 'Avi', say: '205', pic: PIC.avi }, { name: 'Eli', say: '295', pic: PIC.eli }], right: 1,
+      why: '196 is only 1 more. 10 trays make a new box: <b>205</b>. Eli added 100.', pay: 'Avi traded 10 trays for a box: 205.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Only the hundreds digit changes.', true];
     PV.ask(sc, { kind: 'jump', n: 508, say: '<em>100 less</em> than 608? Only the hundreds change.', show: '<div class="num" style="text-align:center">608 − 100</div>', why: 'One box less: 6 hundreds become 5. <b>508</b>.', pay: '6 hundreds became 5: 508.' }, 'learn', PV.go);

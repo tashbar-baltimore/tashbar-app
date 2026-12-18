@@ -3,7 +3,7 @@
    Story: the boys run the class store for a chesed fund. Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd, CV = PV.CV;
-  var PIC = { scene: '/pics/core-math-frac0504-today.webp', pushka: '/pics/math-ops-class-pushka.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', dovid: '/pics/core-f-cast-dovid.webp' };
+  var PIC = { scene: '/pics/core-math-frac0504-today.webp', pushka: '/pics/math-ops-class-pushka.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var big = function (s) { return '<div class="num" style="text-align:center;font-size:44px">' + s + '</div>'; };
   /* the store's goods: real photos from the shared library (Pixabay), so he sees what he sells */
   var ITEMS = [{ n: 'a pretzel', pic: '/pics/soft-pretzels-basket.webp' }, { n: 'a cup of juice', pic: '/pics/t2c-glass-apple-juice.webp' }, { n: 'a pencil', pic: '/pics/pencil-tip-green.webp' },
@@ -69,8 +69,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.hop(48); it.say = 'It costs 48¢. Hop to 50 first.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count up from 35 to 100.', true];
     PV.ask(sc, { kind: 'who', say: 'It costs 35¢. Paid $1. Who\'s right?', show: big('35¢ from $1'),
-      opts: [{ name: 'Chaim', say: '60¢', pic: PIC.chaim }, { name: 'Avi', say: '65¢', pic: PIC.avi }], right: 1,
-      why: 'Count up: 35 to 40 is 5. 40 to 100 is 60. <b>65¢</b>. Chaim forgot the 5 small steps.', pay: 'Avi counted up: 65¢.' }, 'learn', PV.go);
+      opts: [{ name: 'Chaim', say: '60¢', pic: PIC.chaim }, { name: 'Eli', say: '75¢', pic: PIC.eli }, { name: 'Avi', say: '65¢', pic: PIC.avi }], right: 2,
+      why: 'Count up: 35 to 40 is 5. 40 to 100 is 60. <b>65¢</b>. Chaim forgot the 5 small steps. Eli counted 35 to 40 as 15.', pay: 'Avi counted up: 65¢.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count up from 80 to 100.', true]; var it = I.give(80, IT('a cup of juice')); it.say = 'Juice is 80¢. Give change from $1.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.story(56, IT('a pencil')), 'learn', PV.go); } });

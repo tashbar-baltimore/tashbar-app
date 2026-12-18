@@ -7,7 +7,7 @@
   var PIC = { scene: '/pics/g1-ship-p5.webp', alt: 'Shmuli puts a toy fish and Eli puts a yellow duck on a little red ship in the tub',
     cover: '/pics/g1-ship-p2.webp', coverAlt: 'Shmuli proudly holds up a little red toy sailboat',
     end: '/pics/g1-ship-p8.webp', endAlt: 'Hop sleeps on a towel in the sun while Shmuli and Eli tiptoe away with the ship',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var dWhy = function (a) { return a + ' + ' + a + ' is a double: <b>' + 2 * a + '</b>.'; };
   var nWhy = function (a) { return a + ' + ' + a + ' = ' + 2 * a + '. One more is <b>' + (2 * a + 1) + '</b>.'; };
   var pad = function (a, b, pic, say) { return { kind: 'pad', n: a + b, max: 2, say: say || (a === b ? 'Add the double.' : 'Use the double. Then add 1.'), show: (pic ? FR(a, b) : '') + BG(a + ' + ' + b + ' = ?'), short: a + ' + ' + b, why: a === b ? dWhy(a) : nWhy(a) }; };
@@ -57,8 +57,8 @@
     var it = A(4, 4, 'Put 4 more. How many?', dWhy(4)); it.pay = '4 + 4 = 8!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['5 + 5, then 1 more.', true];
     PV.ask(sc, { kind: 'who', say: 'What is 5 + 6? Who\'s right?', show: FR(5, 6) + BG('5 + 6'),
-      opts: [{ name: 'Dovid', say: '11', pic: PIC.dovid }, { name: 'Eli', say: '12', pic: PIC.eli }], right: 0,
-      why: '5 + 5 = 10, and 1 more: <b>11</b>. 12 is 6 + 6.', pay: 'Dovid used the double!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '11', pic: PIC.dovid }, { name: 'Eli', say: '12', pic: PIC.eli }, { name: 'Avi', say: '10', pic: PIC.avi }], right: 0,
+      why: '5 + 5 = 10, and 1 more: <b>11</b>. 12 is 6 + 6. 10 is 5 + 5.', pay: 'Dovid used the double!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A big double.', true]; PV.ask(sc, pad(7, 7, true), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['3 + 3, then 1 more.', true]; PV.ask(sc, pad(3, 4, false), 'learn', PV.go); } });

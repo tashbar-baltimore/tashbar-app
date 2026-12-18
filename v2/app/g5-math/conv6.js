@@ -34,11 +34,11 @@
   var I = {
     /* big to small: times */
     down: function (x) { x = x || u(); var k = R(2, 9);
-      return { kind: 'pad', n: k * x[2], max: 4, say: 'Big to small: times. Fill it in.', show: B(k + ' ' + x[0] + ' = ' + Q + ' ' + x[1]) + '<p style="text-align:center;margin:4px 0 0">' + fact(x) + '</p>', short: k + ' ' + x[0],
+      return { kind: 'pad', n: k * x[2], max: 4, say: 'Change the units. Fill it in.', show: B(k + ' ' + x[0] + ' = ' + Q + ' ' + x[1]) + '<p style="text-align:center;margin:4px 0 0">' + fact(x) + '</p>', short: k + ' ' + x[0],
         why: fact(x) + '. ' + k + ' × ' + cm(x[2]) + ' = <b>' + cm(k * x[2]) + '</b> ' + x[1] + '.' }; },
     /* small to big: divide */
     up: function (x) { x = x || u(); var k = R(2, 9), n = k * x[2];
-      return { kind: 'pad', n: k, max: 1, say: 'Small to big: divide. Fill it in.', show: B(cm(n) + ' ' + x[1] + ' = ' + Q + ' ' + x[0]) + '<p style="text-align:center;margin:4px 0 0">' + fact(x) + '</p>', short: n + ' ' + x[1],
+      return { kind: 'pad', n: k, max: 1, say: 'Change the units. Fill it in.', show: B(cm(n) + ' ' + x[1] + ' = ' + Q + ' ' + x[0]) + '<p style="text-align:center;margin:4px 0 0">' + fact(x) + '</p>', short: n + ' ' + x[1],
         why: fact(x) + '. ' + cm(n) + ' ÷ ' + cm(x[2]) + ' = <b>' + k + '</b> ' + x[0] + '.' }; },
     /* a half: w 1/2 big = ? small */
     half: function () { var x = u({ even: true }), w = R(1, 5), n = w * x[2] + x[2] / 2;

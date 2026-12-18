@@ -7,7 +7,7 @@
   var PIC = { scene: '/pics/g1-snack-p7.webp', alt: 'A crowd of laughing boys pet Hop and share plums and challah at the stand while Abba, Zeidy and Pita laugh along',
     cover: '/pics/g1-snack-p2.webp', coverAlt: 'One boy holds up a big plum and the other holds a warm bun at their snack stand',
     end: '/pics/g1-snack-p6.webp', endAlt: 'Three running boys turn back to the snack stand, where Abba and Zeidy are smiling and Hop sits on the counter',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var PATH = function (from, to, mark) { var h = ''; for (var v = from; v <= to; v++) h += '<span class="hcc' + (mark.indexOf(v) >= 0 ? ' on' : '') + '" style="display:grid;place-items:center">' + v + '</span>';
     return '<div class="hchart" style="max-width:520px;grid-template-columns:repeat(' + (to - from + 1) + ',1fr)">' + h + '</div>'; };
   /* three different numbers from lo..hi */
@@ -60,8 +60,8 @@
     var it = big3([15, 18, 12]); it.pay = '18!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Does it have a full ten?', true];
     PV.ask(sc, { kind: 'who', say: '8 or 11: which is more? Who\'s right?', show: '<div class="g1-sum"><div class="g1-hand"><i>8</i>' + F(8) + '</div><b>or</b><div class="g1-hand"><i>11</i>' + F(11) + '</div></div>',
-      opts: [{ name: 'Dovid', say: '11 is more.', pic: PIC.dovid }, { name: 'Eli', say: '8 is more.', pic: PIC.eli }], right: 0,
-      why: '11 is a full ten and 1 more. 8 is not even a full ten. <b>11</b> is more.', pay: 'Dovid saw the full ten!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '11 is more.', pic: PIC.avi }, { name: 'Eli', say: '8 is more.', pic: PIC.eli }, { name: 'Dovid', say: 'They are the same.', pic: PIC.dovid }], right: 0,
+      why: '11 is a full ten and 1 more. 8 is not even a full ten. <b>11</b> is more. Dovid did not count.', pay: 'Avi saw the full ten!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which comes first on the path?', true]; PV.ask(sc, small3([17, 14, 20]), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which one has a full ten?', true]; PV.ask(sc, big3([9, 14, 6]), 'learn', PV.go); } });

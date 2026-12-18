@@ -3,7 +3,7 @@
    Story: getting the shul ready for a Kiddush. Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd, P = PV.pick;
-  var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', dovid: '/pics/core-f-cast-dovid.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', dovid: '/pics/core-f-cast-dovid.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var NAMES = ['Dovid', 'Avi', 'Chaim', 'Naftali', 'Shmuli', 'Yossi', 'Moshe', 'Eli'];
   var THINGS = ['rugelach', 'cups', 'chairs', 'napkins', 'plates', 'pretzels'];
   var big = function (s) { return '<div class="num" style="text-align:center;font-size:44px">' + s + '</div>'; };
@@ -76,8 +76,8 @@
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Gave away means take away.', true];
     PV.ask(sc, { kind: 'who', say: 'Chaim had 52 plates. He gave 20 away. Who\'s right?', show: '<div class="story"><div><p>Chaim had 52 plates.</p><p>He gave 20 away.</p><p>How many are <b>left</b>?</p></div></div>',
-      opts: [{ name: 'Dovid', say: '72', pic: PIC.dovid }, { name: 'Avi', say: '32', pic: PIC.avi }], right: 1,
-      why: 'Dovid added. But plates went away! 52 − 20 = <b>32</b>.', pay: 'Avi took away: 32.' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '72', pic: PIC.dovid }, { name: 'Eli', say: '30', pic: PIC.eli }, { name: 'Avi', say: '32', pic: PIC.avi }], right: 2,
+      why: 'Dovid added. But plates went away! 52 − 20 = <b>32</b>. Eli took away 22.', pay: 'Avi took away: 32.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the action word.', true]; var it = story('join', true, true); it.say = 'Read it. Then tap add or take away.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = story('cmp', false, true); it.say = '"How many more"? Think!'; PV.ask(sc, it, 'learn', PV.go); } });

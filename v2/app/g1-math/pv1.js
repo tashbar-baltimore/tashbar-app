@@ -7,7 +7,7 @@
   var PIC = { scene: '/pics/g1-reads-p3.webp', alt: 'Shmuli in pajamas pulls a small well-loved book off a shelf',
     cover: '/pics/g1-reads-p4.webp', coverAlt: 'Shmuli reads aloud in bed while Eli snuggles beside him',
     end: '/pics/g1-reads-p7.webp', endAlt: 'Shmuli and Eli hug each other, laughing, with Abba hugging them both',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var u = function (n, tens) { var s = String(n); return tens ? '<u>' + s[0] + '</u>' + s[1] : s[0] + '<u>' + s[1] + '</u>'; };
   var two = function () { var t = R(1, 9), o = R(1, 9); if (o === t) o = o === 9 ? 1 : o + 1; return [t, o]; };
   var wWhy = function (t, o, tens) { var n = t * 10 + o; return tens ? 'In ' + n + ', the ' + t + ' is in the tens place: ' + t + (t === 1 ? ' ten' : ' tens') + ' = <b>' + t * 10 + '</b>.' : 'In ' + n + ', the ' + o + ' is in the ones place: <b>' + o + '</b>.'; };
@@ -65,8 +65,8 @@
     var it = worth(6, 3, true, true); it.pay = '60!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Where is the 8?', true];
     PV.ask(sc, { kind: 'who', say: 'What is the 8 worth in 85? Who\'s right?', show: BG(u(85, true)),
-      opts: [{ name: 'Dovid', say: '8', pic: PIC.dovid }, { name: 'Eli', say: '80', pic: PIC.eli }], right: 1,
-      why: 'The 8 is in the tens place: 8 tens = <b>80</b>.', pay: 'Eli looked at the place!' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '5', pic: PIC.avi }, { name: 'Dovid', say: '8', pic: PIC.dovid }, { name: 'Eli', say: '80', pic: PIC.eli }], right: 2,
+      why: 'The 8 is in the tens place: 8 tens = <b>80</b>. Avi read the ones.', pay: 'Eli looked at the place!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The last digit is the ones.', true];
     PV.ask(sc, worth(2, 9, false, false), 'learn', PV.go); } });

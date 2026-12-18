@@ -4,7 +4,7 @@
    Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/core-math-ops0502-today.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', zaidy: '/pics/core-f-cast-zaidy.webp' };
+  var PIC = { scene: '/pics/core-math-ops0502-today.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', zaidy: '/pics/core-f-cast-zaidy.webp', eli: '/pics/core-f-cast-eli.webp' };
   var big = function (s) { return '<div class="num" style="text-align:center;font-size:44px">' + s + '</div>'; };
   var I = {
     zero: function (n) { return { kind: 'rmeas', start: 0, n: n, short: '0-' + n, why: 'It starts at 0 and ends at ' + n + '. <b>' + n + ' inches</b>.' }; },
@@ -60,8 +60,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.zero(9); it.say = 'Start at 0. Tap where it ends.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Where does it start?', true];
     PV.ask(sc, { kind: 'who', say: 'How long is it? Who\'s right?', show: PV.ruler(1, 5, {}),
-      opts: [{ name: 'Chaim', say: '6 inches', pic: PIC.chaim }, { name: 'Avi', say: '5 inches', pic: PIC.avi }], right: 1,
-      why: 'It ends at 6, but starts at 1. 6 − 1 = <b>5 inches</b>.', pay: 'Avi counted from the start: 5.' }, 'learn', PV.go);
+      opts: [{ name: 'Avi', say: '5 inches', pic: PIC.avi }, { name: 'Chaim', say: '6 inches', pic: PIC.chaim }, { name: 'Eli', say: '4 inches', pic: PIC.eli }], right: 0,
+      why: 'It ends at 6, but starts at 1. 6 − 1 = <b>5 inches</b>. Chaim read the end. Eli took 1 away twice.', pay: 'Avi counted from the start: 5.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Subtract the start from the end.', true]; var it = I.off(); it.say = 'Where does it start? Where does it end?'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.cut(8), 'learn', PV.go); } });

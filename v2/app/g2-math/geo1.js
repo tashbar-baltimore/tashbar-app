@@ -3,7 +3,7 @@
    Story: paper decorations for the sukkah. Shapes are drawn as the math model; scenes come from the library. Same order of parts as every lesson (STANDARD.md). */
 (function () {
   var R = PV.rnd, SHP = PV.SHP, SN = PV.SN;
-  var PIC = { scene: '/pics/core-math-geo0501-today.webp', make: '/pics/g1-sukkah-p1.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
+  var PIC = { scene: '/pics/core-math-geo0501-today.webp', make: '/pics/g1-sukkah-p1.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
   var BY = { 3: ['tri', 'tri2', 'tri3'], 4: ['sq', 'rect', 'trap', 'kite'], 5: ['pent', 'pent2'], 6: ['hex', 'hex2'] };
   var ANS = { 3: [[0, 0], [3, 0], [1, 2]], 4: [[0, 0], [3, 0], [3, 2], [0, 2]], 5: [[1, 0], [4, 0], [5, 2], [2, 3], [0, 2]], 6: [[1, 0], [3, 0], [4, 1], [3, 3], [1, 3], [0, 1]] };
   var key = function (n) { return PV.pick(BY[n]); }, NAMES = ['triangle', 'quadrilateral', 'pentagon', 'hexagon'];
@@ -65,8 +65,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at the top. Tap each side once.', false]; var it = I.sides(4); it.say = 'Count with me. Tap each <em>side</em>.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count the sides first.', true];
     PV.ask(sc, { kind: 'who', say: 'Is this a hexagon? Who\'s right?', show: '<div class="partshow">' + PV.poly(SHP.hex2) + '</div>',
-      opts: [{ name: 'Chaim', say: 'No, it has a dent', pic: PIC.chaim }, { name: 'Avi', say: 'Yes, it has 6 sides', pic: PIC.avi }], right: 1,
-      why: 'Count: 6 sides. Any 6-sided shape is a hexagon.', pay: 'Avi counted the sides!' }, 'learn', PV.go);
+      opts: [{ name: 'Chaim', say: 'No, it has a dent', pic: PIC.chaim }, { name: 'Eli', say: 'No, it has 5 sides', pic: PIC.eli }, { name: 'Avi', say: 'Yes, it has 6 sides', pic: PIC.avi }], right: 2,
+      why: 'Count: 6 sides. Any 6-sided shape is a hexagon. Eli missed a side.', pay: 'Avi counted the sides!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A corner is where two sides meet.', true]; var it = I.corners(5); it.say = 'Now tap each <em>corner</em>.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.dots(3); it.say = 'Tap 3 dots. Make a triangle!'; PV.ask(sc, it, 'learn', PV.go); } });

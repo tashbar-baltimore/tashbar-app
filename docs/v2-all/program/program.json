@@ -1980,6 +1980,26 @@
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
+      "skill": "Patterns from rules on the coordinate grid",
+      "lesson": "",
+      "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g5-math/cgrid6.html",
+      "code": "MATH.GEO.L06.01",
+      "game": "The Builders' Yard (level to come)",
+      "status": "built: Level 5 batch B (2L), waits for review (MATH-L5-B)"
+     },
+     {
+      "skill": "Convert units; line plots with fractions",
+      "lesson": "",
+      "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
+      "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
+      "plan": "/g5-math/conv6.html",
+      "code": "MATH.MEAS.L06.02",
+      "game": "The Builders' Yard (level to come)",
+      "status": "built: Level 5 batch B (2L), waits for review (MATH-L5-B)"
+     },
+     {
       "skill": "Coordinate plane: plot points and patterns",
       "lesson": "",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",

@@ -98,7 +98,7 @@
   } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: a rule makes a table', run: function (sc) {
     var r = { t: 'add', a: 2 };
-    G4.worked(sc, 'A <em>rule</em> makes a table.', [table(r, [1, 2, 3], 'all'), table(r, [1, 2, 3], 9), B('(1,\u00a03) &nbsp; (2,\u00a04) &nbsp; (3,\u00a05)')],
+    G4.worked(sc, 'A <em>rule</em> makes a table.', [table(r, [1, 2, 3], 'all'), table(r, [1, 2, 3], 9), table(r, [1, 2, 3], 9) + '<p style="text-align:center;font-size:24px;font-weight:800;margin:8px 0 0">(1,\u00a03) &nbsp; (2,\u00a04) &nbsp; (3,\u00a05)</p>'],
       ['Rule: add 2. x is 1, 2, 3.', '1 + 2 = 3. 2 + 2 = 4. 3 + 2 = 5.', 'Each x and its y make a pair.'], 'x goes across. y goes up: <b>(x, y)</b>.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: the points', run: function (sc) {
@@ -107,7 +107,7 @@
       ['Across 1, up 3: the first dot.', 'Then (2, 4) and (3, 5).', 'Add 2 again: (4, 6) is next.'], 'The dots go up in a <b>straight line</b>.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: two rules', run: function (sc) {
-    G4.worked(sc, 'Compare <em>two rules</em>.', [two(2, 2).replace(/<tr><th[^>]*>B[\s\S]*?<\/tr>/, ''), two(2, 2), B('2 × 2 = 4. &nbsp;4 × 2 = 8.')],
+    G4.worked(sc, 'Compare <em>two rules</em>.', [two(2, 2).replace(/<tr><th[^>]*>B[\s\S]*?<\/tr>/, ''), two(2, 2), two(2, 2) + '<p style="text-align:center;font-size:22px;font-weight:800;margin:8px 0 0">2 × 2 = 4. &nbsp;4 × 2 = 8.</p>'],
       ['A: add 2 from 0. 0, 2, 4, 6.', 'B: add 4 from 0. 0, 4, 8, 12.', 'Look at each pair.'], 'Each B is <b>2 times</b> A.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put the x into the rule.', true]; PV.ask(sc, I.tab({ t: 'add', a: 3 }), 'learn', PV.go); } });
