@@ -39,7 +39,7 @@ async function film(browser, base, name, size) {
   page.on('pageerror', e => log.push('PAGE ERROR ' + e.message));
   page.on('console', m => { if (m.type() === 'error') log.push('console ' + m.text()); });
   page.on('response', r => { if (r.status() >= 400) log.push(`missing ${r.status()} ${r.url().replace(base, '')}`); });
-  let bytes = 0; page.on('response', async r => { try { bytes += Number(r.headers()['content-length'] || 0); } catch (e) {} });
+  let bytes = 0; page.on('response', async r => { try { bytes += (await r.body()).length; } catch (e) {} });   /* real bytes received */
   const shot = async label => { const f = path.join(dir, String(shots.length).padStart(2, '0') + '.png'); await page.screenshot({ path: f }); shots.push({ f, label }); };
   const film2 = async (label, secs) => { for (let t = 0; t < secs; t += 2) { await shot(`${label} ${t}s`); await page.waitForTimeout(2000); } };
 

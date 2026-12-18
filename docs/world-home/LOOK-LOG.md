@@ -27,7 +27,7 @@ No page errors and no missing files for any user, size or mode.
 | B9 | No 3D, sign-in | A small white keypad card with plain numbers, not the gold coins (audit 10). | Lane 2 | open (planned) |
 | B10 | No 3D, boy | The halls are small plain cards with 7 px grey lines under each name. Arrow-up does not open My Learning (it does in 3D). | Lane 2 | open |
 | B11 | No 3D, staff on phone | Only a small "ENTER HEADQUARTERS" plate on the painting; easy to miss. | Lane 1 (staff) | open |
-| B12 | Speed | Loaded by 1.5 s after opening the page, with "reduce motion": 4.6 MB at Chromebook size, 1.8 MB at phone size. The goal is under 2 MB for the first screen. Lane 1 to check which files count as "first screen". | Lane 1 | to check |
+| B12 | Speed | Measured again with real bytes: 1.76 MB by 3 s after opening, at both sizes (three.js 655 KB, the page 198 KB, the two gate paintings 376 KB, road.js 89 KB). Under the 2 MB goal; keep it there after the split. | Lane 1 | ok, watch |
 | B13 | Phone, My Learning | The gold title "MY LEARNING" on the bright window is hard to read. | Lane 3 | open |
 
 Kept as they are by the HoS (not problems): the "Coming to 2.0" room tiles, the boy's full walk, the gate and the palace as two places, the floating icons, no wrong-code lockout.
