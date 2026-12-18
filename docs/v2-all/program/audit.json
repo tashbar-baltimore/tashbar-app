@@ -6867,9 +6867,7 @@
  },
  "grammar/g3-36": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -6885,15 +6883,14 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "grammar/g3-37": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -6909,15 +6906,14 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "grammar/g3-38": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -6933,9 +6929,10 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "grammar/g3-39": {
   "exceptions": [],
@@ -9865,7 +9862,7 @@
  "reading/r3-6": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd-l3-b-3l2.json: lowest score 1"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd-l3-b-fix-3l2.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -9936,9 +9933,7 @@
  },
  "reading/r3-9": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd-l3-b-3l2.json: lowest score 1"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -9954,9 +9949,10 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "reading/r4-1": {
   "exceptions": [],

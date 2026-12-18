@@ -1,0 +1,75 @@
+{
+ "batch": "GRAM-G3-H-FIX",
+ "reviewer": "REV5 (session_01NmKrTiFS9VaB1h7DrdHx4t); built none of grammar",
+ "date": "2026-12-18",
+ "kind": "narrow re-review of every point of reviews/grammar-g3-h-3l4.json, checked in the code; gr-check 0.03-0.24; choices.js 0 guessable; G2ONLY g3-36..38 6 OK 0 FAIL at 1366 and 390 with misses; looked at the title tap at 390.",
+ "lessons": {
+  "grammar/g3-36": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "Both moved-phrase lines are in alt ('By the shed the boys will wait.', 'In the shed we will look.')."
+   ]
+  },
+  "grammar/g3-37": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "L2 'Tomorrow Shmuli ___ at sunrise.': Eli is right about Shmuli now."
+   ]
+  },
+  "grammar/g3-38": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "The four capital picks show the title all small and offer same-case words: one right each by the list (for; the; is; that). Title taps: every target checked (A Tent in the Yard; The Hat Hop Hid In; Eli and the Frog; A Gift for Abba; The Crab in My Boat). Ask is 8 words and the title sits in its own box."
+   ]
+  }
+ },
+ "summary": "PASS: every point fixed, 0 wrong answers."
+}

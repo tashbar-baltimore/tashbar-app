@@ -21,7 +21,7 @@ var CH = [
   'Shmuli says, “Abba, look in your hat!” Abba lifts it. There is Hop, snug inside. “You are right!” says Abba. “Good job.”'
 ];
 GRU({
-  id: 'rd-r3-9', code: 'RDG.L03.09', game: { game: 'word-tower', skill: 'RDG.L03.09' }, shufPicks: true, alt: { 'I write a list.': ['I write a list right.'], 'Abba says you are right.': ['Abba says you write right.'] },
+  id: 'rd-r3-9', code: 'RDG.L03.09', game: { game: 'word-tower', skill: 'RDG.L03.09' }, shufPicks: true, alt: { 'I write a list.': ['I write a list right.'], 'Abba says you are right.': ['Abba says you write right.', 'Abba says you write.'], 'You are right!': ['You write!'] },
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can find the clues and solve a mystery.',
   builds: 'Level 3, Lesson 8: a mashal',
