@@ -81,3 +81,5 @@ Waits on the user: sharing 7 rooms with the organization (prove-b, theme, chars,
 - Done: player has all 8 HoS reading notes (guide on every screen, "Stuck? Try this" help, labels -> guide lines).
 - In progress: builder fix of T-0040..43 checker FAILs; then a fresh reviewer (REVIEW-TASK.md) writes gates + proofCheck; then play-record.js; then check-all --fix-labels.
 - Rooms are artifacts owned by account 02: republishing from another account may be refused; the repo copy is the source.
+- 18 Dec: fresh review of T-0040..43 v2 found "odd one out by shape" + proof keys that do not prove (MISTAKES 111-112); must-fix builder running (to v3).
+- build-kit/oddshape.py (MISTAKES 111) finds 78 such questions in 26 "ready" lessons (worst: T-0049 6, T-0015/T-0033/T-0048/T-0040 5). NEXT: make it a FAIL in check-lesson.js, then fix in batches of 4 (MUSTFIX-TASK + list from oddshape.py), fresh review, play-record, check-all --fix-labels.
