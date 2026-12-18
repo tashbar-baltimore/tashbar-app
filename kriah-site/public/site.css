@@ -910,7 +910,7 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkri.kklocked .kkrimg{filter:grayscale(.7) brightness(.75) drop-shadow(0 10px 12px #0009)}
 .kkrarrow{all:unset;position:absolute;top:calc(58% + var(--sz) * .62);width:44px;height:44px;margin-top:-22px;border-radius:50%;display:grid;place-items:center;background:#ffffff22;border:1px solid #ffffff66;color:#fff;font:700 30px/1 Nunito,sans-serif;cursor:pointer;z-index:40;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .kkrarrow.l{left:max(8px,calc(50% - var(--sz) * 1.55))}.kkrarrow.r{right:max(8px,calc(50% - var(--sz) * 1.55))}   /* beside the front one's name, never on an icon */.kkrarrow span{margin-top:-4px}
-.kkringback{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;z-index:7;min-height:52px;white-space:nowrap}
+.kkringback{position:absolute;left:50%;translate:-50% 0;bottom:16px;z-index:7;min-height:52px;white-space:nowrap}   /* SHIP 12-18: centred with translate, so the plaque hover (transform) no longer jumps it half off the screen from under his mouse */
 @media (prefers-reduced-motion:reduce){.kkrimg{animation:none}}
 .kkri.kkshake .kkrimg{animation:kkrno .35s}   /* a locked game: the picture shakes "no" (the ring's own transform stays) */
 @keyframes kkrno{25%{translate:-6px 0}75%{translate:6px 0}}
