@@ -4,7 +4,7 @@ This table, on branch `claude/kriyah-board`, is the ONLY claim for Kriyah Kingdo
 
 | Seat | Job | Taken by | Where it works | Notes (done / exact next step / waits on) |
 |---|---|---|---|---|
-| CLEANUP | **PROMPT seat 0:** pre-live builds on every push (small PR to main, kriyah-prelive.yml); HANDOFF.md to at most 150 lines (old one to docs/kriah/history/); LANES notes at most 300 characters. | OPEN | main (one small PR) + `claude/kriyah-system` | |
+| CLEANUP | **PROMPT seat 0:** pre-live refreshes reliably (until then SHIP starts kriyah-prelive by hand); HANDOFF.md to at most 150 lines (old one to docs/kriah/history/); LANES notes at most 300 characters. | OPEN | main (one small PR) + `claude/kriyah-system` | |
 | PLACE | **PROMPT seat 1:** the checkup places him exactly: a miss re-asked once with another item, "not yet" only after 2 misses, keeps probing past one slip; new made-up boys in sim-system. | OPEN | `claude/kriyah-system`: system.js placement, its screens in app.js | |
 | LESSON-POLISH | **PROMPT seat 2:** the Hebrew he reads the biggest, darkest thing (I do is pale grey); letters before the nekudah; on a phone he sees his lights; the grown-up's line readable; replay all 67. | OPEN | `claude/kriyah-system`: quest.js, room.js, stage.js, site.css lesson parts | |
 | PICTURES-TRUE | **PROMPT seat 3:** no untaught Hebrew in any picture (lesson 1's Kometz picture shows Mem); a table of each picture's Hebrew checked in check-items; new orders. | OPEN | `claude/kriyah-system`: pegs.js, kriah-site/orders/, tests/check-items.js | |

@@ -33,10 +33,12 @@ small commits, push after every step. Each seat owns the files named in its row;
 change and write it in that seat's notes.
 
 **0. CLEANUP (one session, first, about 2 hours; nothing else waits on it except the HANDOFF rule).**
-   - **The pre-live link refreshes on every push** (GitHub has run no schedule since 2026-12-17 23:40): a small pull request to `main`
-     adding `push: branches: [claude/kriyah-system]` to `.github/workflows/kriyah-prelive.yml` (keep the schedule and the manual run;
-     on a push the job checks out that branch's sha the same way). Check its first run's log says "Saves to the test database
-     kriyah-test" and that sign-up works on the link (a made-up email).
+   - **The pre-live link refreshes reliably** (GitHub ran no schedule from 2026-12-17 23:40; a push trigger in main's workflow would
+     not fire, because a push runs the workflow file of the branch pushed). Until a sure trigger exists, SHIP starts it by hand after
+     each big step: `gh api -X POST repos/tashbar-baltimore/tashbar-app/actions/workflows/kriyah-prelive.yml/dispatches -f ref=main`
+     (it only builds the prelive channel; the live site is never touched). CLEANUP may add a sure trigger in a small PR to `main`
+     (for example a step in `kriyah-system`'s own push that calls that dispatch with the workflow token, if the repo allows it).
+     Check a run's log says "Saves to the test database kriyah-test" and that sign-up works on the link (a made-up email).
    - **HANDOFF.md becomes a handoff, not a diary:** move today's `kriah-site/HANDOFF.md` whole to `docs/kriah/history/HANDOFF-2026-12-17.md`
      and write a new one of **at most 150 lines**: the links (pre-live, test list, FEEDBACK), the decided list, the checks and how to
      run them, then **one section per seat of at most 12 lines**: done (one line), the exact next step, waits on. Copy every open
