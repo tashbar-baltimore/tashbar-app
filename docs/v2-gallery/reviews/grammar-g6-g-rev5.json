@@ -2,7 +2,7 @@
  "batch": "GRAM-G6-G",
  "reviewer": "REV5 (session_01NmKrTiFS9VaB1h7DrdHx4t); built none of grammar",
  "date": "2026-12-18",
- "kind": "two-right test on every blank, tap and build in the code (tiles tried in every order, alt keys matched, teach token indexes counted); gr-check (right longest 10-31%); choices.js (0 guessable, 2 never-right warnings); played G2ONLY g6-31..35 at 1366 and 390 with misses (10 ok, 0 fail); looked at teach, we, big and check screens.",
+ "kind": "second look (3L2 finished first: reviews/grammar-g6-g-3l2.json, whose 5 build wrong answers stand; I missed them). two-right test on every blank, tap and build in the code (tiles tried in every order, alt keys matched, teach token indexes counted); gr-check (right longest 10-31%); choices.js (0 guessable, 2 never-right warnings); played G2ONLY g6-31..35 at 1366 and 390 with misses (10 ok, 0 fail); looked at teach, we, big and check screens.",
  "lessons": {
   "grammar/g6-31": {
    "verdict": "Pass",
@@ -23,7 +23,7 @@
    },
    "wrong_answers": [],
    "notes": [
-    "Small: the big build 'Yaakov saw what Yosef sent.' can be built with the names swapped; that changes the meaning, so marking it wrong is fair."
+    "3L2 is right: 'Yosef saw what Yaakov sent.' is also true (Bereishis 43:11), so it belongs in alt."
    ]
   },
   "grammar/g6-32": {
@@ -113,5 +113,5 @@
    ]
   }
  },
- "summary": "Needs work: 1 wrong answer (g6-33 we item 2, 'made' also fits). The other four pass."
+ "summary": "Adds one wrong answer to 3L2's five: g6-33 we item 2, 'made' also fits."
 }

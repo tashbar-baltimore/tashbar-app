@@ -7,7 +7,7 @@ const APP = path.join(__dirname, '../../../../v2/app');
 let PG = '';
 const N = +process.env.N || 300;
 let items = 0, bad = [], hand = {};
-const strip = h => String(h).replace(/<br\s*\/?>/g, ' ').replace(/<[^>]*>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ').replace(/\s+/g, ' ').trim().replace(/\? ([%/])/g, '?$1').replace(/\/ \?/g, '/?');
+const strip = h => String(h).replace(/<br\s*\/?>/g, ' ').replace(/<[^>]*>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ').replace(/\s+/g, ' ').trim().replace(/\? ([%/])/g, '?$1').replace(/\/ \?/g, '/?').replace(/: \?/g, ':?');
 const fail = (it, msg) => { if (bad.length < 60) bad.push(PG + ': ' + msg + ' | ' + strip(it.say) + ' | ' + strip(it.show || '').slice(0, 140)); };
 const near = (a, b) => Math.abs(a - b) < 1e-6;
 function load() {
@@ -104,6 +104,44 @@ function checkItem(it) {
   if ((m = show.match(/^(?:Maaser is (1)\/(10) of the money you earn|Chazal say: give at most (1)\/(5) of your money to tzedakah)\.$/))) { const t = +(m[1] || m[3]), b = +(m[2] || m[4]);
     return key(/percent/.test(say) ? 100 * t / b : t / b); }
   if ((m = show.match(/^(\d+)n = (\d+)$/))) return key(m[2] / m[1]);
+  /* pct7 ------------------------------------------------------------------------------------ */
+  if ((m = say.match(/^Find (\d+)% of (\d+)\.$/))) { const p = +m[1], N = +m[2];
+    if (/<svg/.test(it.show || '')) { const k = (it.show.match(/fill="#e8a33a"/g) || []).length, lab = [...it.show.matchAll(/>([\d.]+)<\/text>/g)].map(x => +x[1]);
+      if (k * 10 !== p) fail(it, 'bar shades ' + k + ' blocks for ' + p + '%'); if (lab.length !== 10 || lab.some(v => !near(v, N / 10))) fail(it, 'bar block labels'); if (!new RegExp('100% = ' + N + '<').test(it.show)) fail(it, 'bar end label'); }
+    return key(N * p / 100); }
+  if ((m = show.match(/\$([\d.]+)(?:\. Today:|\. It is|,) (\d+)% off\.?$/))) { const want = m[1] * (100 - m[2]) / 100;
+    if (it.kind === 'pick') return one(it, it.opts.map(o => near(num(o), want)), 'sale'); return key(want); }
+  if ((m = show.match(/cost \$([\d.]+)\. The tax is (\d+)%\.$/))) return key(m[1] * (100 + +m[2]) / 100);
+  if (/^(Step 5: w|W)hich esrog costs the least\?$/.test(say)) { const L = [...show.matchAll(/Esrog ([ABC]): \$([\d.]+), (?:(\d+)% off|no sale)/g)].map(x => [x[1], x[2] * (100 - (+x[3] || 0)) / 100]);
+    if (L.length !== 3) return fail(it, 'esrogim not read'); const lo = Math.min(...L.map(x => x[1]));
+    return one(it, it.opts.map(o => L.some(x => 'Esrog ' + x[0] === o && near(x[1], lo))), 'least'); }
+  if ((m = show.match(/^Dovi earned \$(\d+) shoveling snow\. He gives 10% as maaser\.$/))) return key(/keep/.test(say) ? m[1] * 0.9 : m[1] / 10);
+  if ((m = show.match(/^(\d+):(\d+) = (\d+):\?$/))) return key(m[2] * m[3] / m[1]);
+  if ((m = show.match(/^n − (\d+) = (\d+)$/))) return key(+m[1] + +m[2]);
+  /* stat7 ------------------------------------------------------------------------------------ */
+  const srt = a => a.slice().sort((x, y) => x - y), md = a => { const s2 = srt(a), n = s2.length; return n % 2 ? s2[(n - 1) / 2] : (s2[n / 2 - 1] + s2[n / 2]) / 2; }, sm = a => a.reduce((x, y) => x + y, 0);
+  if ((m = show.match(/Mishnayos learned: ([\d, ]+)\.$/)) || (/^Even them out/.test(say) && (m = [0, show.split(' ').join(', ')]))) { const a = m[1].split(', ').map(Number);
+    if (/mean|Even them out/.test(say)) { const want = sm(a) / a.length; if (it.kind === 'pick') return one(it, it.opts.map(o => near(+o, want)), 'mean'); return key(want); }
+    if (/median/i.test(say)) return key(md(a));
+    if (/range/.test(say)) return key(Math.max(...a) - Math.min(...a));
+    if (/mode/.test(say)) { const c = {}; a.forEach(v => c[v] = (c[v] || 0) + 1); const top = Math.max(...Object.values(c)), ms = Object.keys(c).filter(k => c[k] === top);
+      if (top < 2 || ms.length !== 1) fail(it, 'no single mode'); return key(+ms[0]); }
+    if (/outlier/.test(say)) { const isOut = o => { const i = a.indexOf(o); if (i < 0) return false; const rest = a.filter((v, j) => j !== i), sp = Math.max(...rest) - Math.min(...rest), d = Math.min(...rest.map(v => Math.abs(v - o))); return d > 2 * sp; };
+      it.opts.forEach(o => { if (!a.includes(+o)) fail(it, 'choice not in the list ' + o); }); return one(it, it.opts.map(o => isOut(+o)), 'outlier'); }
+    return fail(it, 'list ask not read');
+  }
+  if ((m = show.match(/^4 boys have a mean of (\d+)\. Three learned ([\d, ]+)\.$/))) return key(4 * m[1] - sm(m[2].split(', ').map(Number)));
+  if (/<svg[^>]*box plot/.test(it.show || '')) { const X = t => (t - 10) / 15, h = it.show;
+    const rc = h.match(/<rect x="([\d.]+)" y="14" width="([\d.]+)"/), red = h.match(/<line x1="([\d.]+)" y1="14" x2="[\d.]+" y2="50" stroke="#e0452b"/), ends = [...h.matchAll(/<line x1="([\d.]+)" y1="22" x2="[\d.]+" y2="42"/g)].map(x => X(+x[1]));
+    const labs = [...h.matchAll(/<text x="([\d.]+)"[^>]*>(\d+)<\/text>/g)]; labs.forEach(l => { if (!near(X(+l[1]), +l[2])) fail(it, 'tick label off'); }); if (labs.length !== 11) fail(it, 'tick labels ' + labs.length);
+    if (!rc || !red || ends.length !== 2) return fail(it, 'box plot not read');
+    const q1 = X(+rc[1]), q3 = X(+rc[1] + +rc[2]), mdn = X(+red[1]); if (!(ends[0] < q1 && q1 < mdn && mdn < q3 && q3 < ends[1])) fail(it, 'box plot out of order');
+    if (/median/.test(say)) return key(mdn); if (/range/.test(say)) return key(ends[1] - ends[0]); if (/long is the box/.test(say)) return key(q3 - q1); return fail(it, 'box ask not read'); }
+  if ((m = show.match(/^Pesukim in each parsha: (.+)\.$/))) { const F = { Bereishis: 146, Noach: 153, 'Lech Lecha': 126, Vayeira: 147, 'Chayei Sarah': 105, Toldos: 106, Vayeitzei: 148, Vayishlach: 153, Vayeishev: 112, Mikeitz: 146, Vayigash: 106, Vayechi: 85 };
+    if (sm(Object.values(F)) !== 1533) fail(it, 'fact table');
+    const a = m[1].split(', ').map(t => { const q = t.match(/^(.+) (\d+)$/); if (F[q[1]] !== +q[2]) fail(it, 'pesukim count ' + t); return +q[2]; });
+    return key(/range/.test(say) ? Math.max(...a) - Math.min(...a) : md(a)); }
+  if ((m = show.match(/^Halfway from (\d+) to (\d+) = \?$/))) return key((+m[1] + +m[2]) / 2);
   /* shared: arithmetic, equations, GCF, a rule ------------------------------------------------ */
   if ((m = show.match(/^Rule: times (\d+)\. x = (\d+), y = \?$/)) || ((m = show.match(/^x = (\d+), y = \?$/)) && (m.r = say.match(/times (\d+)/)))) { if (m.r) return key(m.r[1] * m[1]); return key(m[1] * m[2]); }
   if ((m = show.match(/^n \+ (\d+) = (\d+)$/))) return key(m[2] - m[1]);
