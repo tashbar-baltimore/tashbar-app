@@ -81,3 +81,6 @@ Seat RD (PROMPT-V6 section 2, seat 4). Source: `docs/v2-all/khaver-core/sources/
 
 ## How to check
 - `python3 docs/v2-all/program/mk.py` (data.js count), then the audit count (must not go down).
+
+## 2026-12-18 14:31 UTC (session_01T4M7XmBPAWixA958vhZtTx took RD over; quiet since 07:35)
+- Doing RD-L4-B's notes (reviews/rd-l4-b-rev.json) only. Levels 1-2 (the next step above) stay open.
