@@ -28,7 +28,7 @@ The research behind this is in `docs/games/GOOD-GAMES.md`; read its sections 1-2
    - Every picture is a real picture (RULES 17): from our library first, then Pixabay, then an order from the HoS's image account (the main cast and story pictures). Code draws only movement, light and effects.
    - A game with a code-drawn person, building or prop scores at most 2 here.
    - Every piece shows at a glance what it is (rule 15).
-5. **Feel: every tap answers at once** (GOOD-GAMES section 2).
+5. **Feel: every tap answers at once** (HoS 2026-12-18: zoom when he knows it, a trick that changes every time, and a world that reacts: `ZOOM-AND-TRICKS.md`; a game without them scores at most 3 here and on 7) (GOOD-GAMES section 2).
    - A response in under 0.1 s.
    - On a landing, a short freeze (hit-stop), a small camera kick, sparks or dust, and layered sound.
    - A right answer feels great; a run of right answers feels better and better (streak sounds that climb, the world reacting).
