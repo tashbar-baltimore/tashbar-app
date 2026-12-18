@@ -931,7 +931,7 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 /* CLEAR-2 (phone courtyard): the gold sign hangs under the fountain (gate.js hangDock); before his lesson it is alone, its line says where
    the lesson ends; a shut door is part of the painting, not a button; the places rise onto the ring the day they open */
 @media (max-aspect-ratio:1599/1000){
- .kkdoors3 .kkdoor.kkshut{pointer-events:none;filter:none}
+ .kkdoors3 .kkdoor:not(.kkgold){visibility:hidden;pointer-events:none}   /* the side doors are the painting: on a narrow screen the places are the ring under the gold sign */
  .kkdock.kkalone .kkplaque:not(.main){display:none}
  .kkdock.kknear{will-change:transform}
  .kkdock.kknear .main{order:0}.kkdock.kknear .kkring.kkplaces{order:1;height:min(210px,25vh)}.kkdock.kknear .kkring.kkplaces .kkri{top:60%}
@@ -989,3 +989,5 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .qthen b{color:#7a4a00}
 .qchest{cursor:pointer}
 @media (max-width:760px){.qthen{font-size:17px}.qcard.stretch .qyanky{height:170px}}
+@media (max-width:760px){.kkguide.court .kkscroll.aloud::after{top:auto;bottom:-34px;left:auto;right:10px}}   /* CLEAR-2: on a phone the grown-up's tag hangs under the General's words (above them it covered the top buttons) */
+.kkdock.kknear .kkri:not(.front) .kkrimg{filter:saturate(.5) brightness(.92) drop-shadow(0 10px 12px #0009);transition:filter .5s}   /* CLEAR-2: the places behind are softer (depth): the gold sign stays the one gold thing */
