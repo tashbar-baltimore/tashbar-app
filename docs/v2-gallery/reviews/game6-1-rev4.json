@@ -12,7 +12,18 @@
   "R6-4 msg 4 'The steps were clear at last.' / 'He worked hard.': 'clear' shows the work done; accept it or ask 'Tap a word that shows how he moved.'",
   "R3-1 msg 0: 'first' (the first snow) can read as when; fine to keep, but the why could say 'winter tells the time of year'."
  ],
- "scores": {"1 story": 3, "2 suspense": 3, "3 movement": 2, "4 graphics": 3, "5 feel": 3, "6 mistakes": 2, "7 something new": 3, "8 progress": 3, "9 sound": 3, "10 skill is the action": 2},
+ "scores": {
+  "1 story": 3,
+  "2 suspense": 3,
+  "3 movement": 2,
+  "4 graphics": 3,
+  "5 feel": 3,
+  "6 mistakes": 2,
+  "7 something new": 3,
+  "8 progress": 3,
+  "9 sound": 3,
+  "10 skill is the action": 2
+ },
  "why_scores": {
   "3 movement": "The play screen is a still painting with CSS rain, a sweeping beam and a small green dot (the boat). Nobody moves; the waves do not move.",
   "6 mistakes": "On a miss the right lantern lights up at once (show() adds wt-show to the right choice) and the message comes back later: he is shown the answer instead of finding it (RULES 15: show the mistake, let him fix it). The wave shoves a dot.",
@@ -24,5 +35,34 @@
   "Make the answer the action: the beam really turns and lands on what he picked (words lit in the message, lanterns on the tower gallery in the painting), and the boat (a painted boat, not a dot) moves on the sea toward the tower with each right answer.",
   "Misses: do not light the right answer; the wave hits, the boat slides back, the same message comes back at once with his wrong choice dimmed, and he finds it himself (How to do it still holds the why).",
   "Fill the scene: the play screen is the painting full size with the message on a card over the sea (as the Snowline and Sky Bridges screens), at 1366 and 390; a cast boy at the lamp who reacts."
- ]
+ ],
+ "re_score": {
+  "row": "GAME6-1-FIX",
+  "by": "REV4 (session_01WBvMX3XMUyay7ycvD1dbVJ)",
+  "date": "2026-12-18 05:55 UTC",
+  "how": "word-tower.js with WT_SHOTS (0 fails; the test now checks the beam lands on every pick and a miss never shows the answer); looked at message, aim, miss, How to do it at 1366 and 390.",
+  "scores": {
+   "1 story": 3,
+   "2 suspense": 3,
+   "3 movement": 3,
+   "4 graphics": 3,
+   "5 feel": 4,
+   "6 mistakes": 4,
+   "7 something new": 3,
+   "8 progress": 3,
+   "9 sound": 3,
+   "10 skill is the action": 3
+  },
+  "fixed": [
+   "The beam swings from the lamp and lands on the word, sentence or lantern he taps (seen at 1366 and 390).",
+   "A miss never shows the answer: his pick dims, the same message stays, he finds it; the crew boy calls out (Closer! / Hold on!).",
+   "The painted workboat (The Shoshana) in a spyglass moves toward the tower."
+  ],
+  "result": "Needs work: 0 wrong answers; feel and mistakes now 4; 8 still at 3",
+  "three_changes": [
+   "At 390 the scene is a blurred, zoomed copy of the tower: show the painting sharp (the tower and the sea, cropped, not blurred) above the card, so the phone game looks painted, not foggy.",
+   "Pick messages are still three dark bars: put the three choices on three lanterns hung on the tower gallery (in the painting area) and let the beam land on the lantern he lights; the bars can stay as their labels.",
+   "Story in every message: the boat calls each message (\"Shoshana to the tower: ...\") and a sea chart or a distance line shows the boat between the rocks and the dock, so suspense and progress build through the night, not only in the spyglass."
+  ]
+ }
 }
