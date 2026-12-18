@@ -51,8 +51,8 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   await P.waitForTimeout(3000);
   const res = await (await fetch('http://127.0.0.1:8085/v1/projects/demo-kriah/databases/kriyah/documents/clips?pageSize=50', {headers:{Authorization:'Bearer owner'}})).json();
   const docs = res.documents || []; ok(docs.length >= 2, docs.length+' recordings saved on the server');
-  const keys = [...new Set(docs.flatMap(d=>Object.keys(d.fields)))].sort().join(',');
-  ok(keys === 'at,item,mark,ms,path,say,step,type', 'recordings carry no name, account or class ('+keys+')');
+  const keys = [...new Set(docs.flatMap(d=>Object.keys(d.fields)))].sort().join(',');   // 'talk' (when someone spoke, in ms; voice.js talkWatch) may be there too: no name in it
+  ok(keys.replace(',talk,', ',') === 'at,item,mark,ms,path,say,step,type', 'recordings carry no name, account or class ('+keys+')');
   ok(docs.some(d=>d.fields.mark.stringValue==='WRONG') && docs.some(d=>d.fields.mark.stringValue==='RIGHT'), 'the adult\'s tap is saved with the recording (Right / Not yet)');   // the course's two taps (the old practice had STUCK)
   const X = await open(); await account(X, 'other@example.com'); ok(!/Moshe/.test(await X.textContent('#app')), 'another parent does not see him');
   // a tutor or the other parent joins with a code the parent makes
