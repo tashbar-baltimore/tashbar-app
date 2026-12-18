@@ -213,3 +213,12 @@ The code-built people (person(), face()) are gone from `world.js`. The game sky 
 ### 2026-12-18 14:09 UTC (seat 2G2 taken over by session_01T4M7XmBPAWixA958vhZtTx; quiet since 05:40)
 - Nothing half done (SKY-GDIR-5 passed, the game is DONE). Taking the seat's next step: levels for the new Level 8 lessons. 2L2's fn9, slope9, line9 (MATH-L8-A) and solve9, sys9, exp9 (MATH-L8-B) have passed review and say "(game to find)" in program.json.
 - Plan: chapter c10 with 6 levels, built like c9 (whole-number answers above 0, every card worked by value from its own text, worked lines in the lesson's own method); HALF.map lines; program.json games; mk.py; Sky test; look at 1366 and 390; then a review ask.
+- DONE (pushed): chapter c10 "The Star Bridge", 6 levels, 24 cards each (4 kinds x 6), op 'ex' like c9:
+  FN fn9 MATH.FUNC.L09.01 (y = ax + b forward and back, next term, jar n = a + (n - 1) x d); SL slope9 MATH.ALG.L09.01 (two points rise/run, table step, tank rate, path up/across);
+  LN line9 MATH.FUNC.L09.02 (m, b, b = y - m x, ride cost); MS solve9 MATH.ALG.L09.03 (like terms, share first +/-, brackets plus x);
+  SY sys9 MATH.ALG.L09.04 (set equal for x, then y; swap in; add them); XP exp9 MATH.ALG.L09.02 (times adds, divide takes away, power of a power, 10^n jumps; "= 2ⁿ. n = ?").
+  Slips (the friend's wrong beam) are each lesson's own oops: added first, forgot to divide, multiplied the powers, the y instead of the x, n steps not n - 1.
+- Checks: independent solver from each card's text (scratchpad chk10.js): 144 of 144 right, 3 different choices each, one right. `node v2/tests/sky-bridges.js` bank: 58 levels, 2195 facts ok; all 46 map rows open real levels. half.js 0 fails. New test play: XP at 390.
+- Also: game.js names chapters 7-10 from bank.js (the map's "next road" chapter label was blank there).
+- Looked: SY at 1366, XP at 390 (raised numbers read well, nothing cut off), the map at 1366. 0 errors.
+- DONE: the map's chapter names now sit on two rows when there are more than 6 chapters (at 9-10 they ran into each other). Looked at 1366 and 390: readable. OPEN: on a phone the 58 islands are small and close (already so before c10); a later step could open the map at his own chapter.
