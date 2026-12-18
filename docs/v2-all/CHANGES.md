@@ -291,3 +291,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-18 2G The Builders' Yard: zoom and tricks (a quick first-try right answer makes the crane fly; 5 tricks never twice in a row, Big lift every 4th; streak names). Review row YARD-ZOOM.
 - 2026-12-18 13:25 UTC: Grammar Level 5 (g5-12 to g5-15) and Level 6 (g6-33): every sentence he can build in another right order is now marked right, and two fill-ins with two right answers fixed. All passed review.
 - Level 8 math slope9 passed with full scores; all three Level 8 lessons so far now meet every rule.
+- 2026-12-18 1L3 Word Study Level 6: units 6-10 (Latin ject, duct, duce; vert, vers, pend; prefixes in/im/il/ir; anti, inter, super, semi; con/com/col/cor) meet every rule (WS-G6-B passed, REV3, 0 wrong); its 4 small notes fixed (ws7 sort cards keep their ending, ws9 hook title and teach line, ws10 hook card matches its picture).
+- Waits: their Snowline levels (game seat 1G); Level 6 units 11-16 and Levels 7-8 (seat 1L3, next WS-G6-C units 11-15).
