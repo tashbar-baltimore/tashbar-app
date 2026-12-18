@@ -238,6 +238,37 @@ var GC_GAMES = {};
   Y.show = function (lv, d) { return shw(AS[lv] || lv, d); };
   Y.masters[PV4] = ['Q1', 'Q2', 'Q3'];
 })(GC_GAMES.yard);
+/* 2.0 (2026-12-18, seat 2G): The Quarry's last two levels, for g3-math/est1 (MATH.PV.L04.01) and est2 (MATH.OPS.L04.03).
+   R1, R2 'near': round v to the nearest ten (R1) or hundred (R2); the two wagons are the ten (hundred) below and above; he taps the nearer one.
+   Halfway rounds up (est1's own rule). R3 'est': round each number (tens for 2 digits, hundreds for 3), then add or take away; he builds the
+   estimate on an empty wagon. Halfway numbers are left out of R3, as in est2's slips. The answer rule is written here, not taken from 1.0. */
+(function (Y) {
+  function range(a, b, st) { var o = []; for (var i = a; i <= b; i += (st || 1)) o.push(i); return o; }
+  var RND = 'MATH.PV.L04.01', EST = 'MATH.OPS.L04.03';
+  function rd(v, u) { return Math.floor(v / u) * u + (v % u >= u / 2 ? u : 0); }
+  var R = [
+    { id: 'R1', ch: 'c2', op: 'near', skill: RND, name: 'Round to the nearest ten', items: function () {   /* 2 and 3 digits; halfway (a 5) goes up */
+      var o = []; range(11, 99).forEach(function (v) { if (v % 10) o.push([v, v - v % 10, v - v % 10 + 10]); });
+      range(103, 989, 7).forEach(function (v) { if (v % 10) o.push([v, v - v % 10, v - v % 10 + 10]); }); return o; } },
+    { id: 'R2', ch: 'c2', op: 'near', skill: RND, name: 'Round to the nearest hundred', items: function () {   /* the tens digit decides; 150 goes up; below 900, so no wagon holds a cube */
+      var o = []; range(104, 899, 11).forEach(function (v) { if (v % 100) o.push([v, v - v % 100, v - v % 100 + 100]); }); [150, 250, 449, 451, 262, 349, 650, 709].forEach(function (v) { o.push([v, v - v % 100, v - v % 100 + 100]); }); return o; } },
+    { id: 'R3', ch: 'c2', op: 'est', skill: EST, name: 'Estimate: round, then add or take away', items: function () {
+      var o = [];
+      range(21, 89, 3).forEach(function (a) { range(12, 79, 5).forEach(function (b) { if (a % 10 === 5 || b % 10 === 5) return;
+        if ((a + b) % 2) { if (rd(a, 10) + rd(b, 10) <= 900) o.push([a, b, 10]); } else if (a > b && rd(a, 10) - rd(b, 10) > 0) o.push([a, -b, 10]); }); });
+      range(120, 680, 23).forEach(function (a) { range(110, 480, 31).forEach(function (b) { if (a % 100 === 50 || b % 100 === 50) return;
+        if ((a + b) % 2) { if (rd(a, 100) + rd(b, 100) <= 900) o.push([a, b, 100]); } else if (a > b && rd(a, 100) - rd(b, 100) > 0) o.push([a, -b, 100]); }); });
+      o.push([312, 489, 100], [538, -207, 100], [48, 31, 10]); return o; } }
+  ];
+  Array.prototype.push.apply(Y.levels, R);
+  var ans = Y.answer, shw = Y.show;
+  Y.answer = function (lv, d) { if (lv === 'R1' || lv === 'R2') { var v = Number(d[0]), lo = Number(d[1]), hi = Number(d[2]); return isNaN(v + lo + hi) || v < lo || v > hi ? null : String(v - lo < hi - v ? lo : hi); }
+    if (lv === 'R3') { var u = Number(d[2]), a = Number(d[0]), b = Number(d[1]); if (!(u === 10 || u === 100) || isNaN(a + b)) return null; var e = rd(a, u) + (b < 0 ? -rd(-b, u) : rd(b, u)); return e > 0 ? String(e) : null; }
+    return ans(lv, d); };
+  Y.show = function (lv, d) { if (lv === 'R1' || lv === 'R2') return 'Round ' + d[0] + ' to the nearest ' + (lv === 'R1' ? 'ten' : 'hundred');
+    if (lv === 'R3') return 'Estimate ' + d[0] + (d[1] < 0 ? ' − ' : ' + ') + Math.abs(d[1]); return shw(lv, d); };
+  Y.masters[RND] = ['R1', 'R2']; Y.masters[EST] = ['R3'];
+})(GC_GAMES.yard);
 var Y = GC_GAMES.yard, BY = {}, ITEMS = {};
 Y.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
 function items(id) { return ITEMS[id] || (ITEMS[id] = BY[id].items()); }

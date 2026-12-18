@@ -33,6 +33,8 @@
     'g2-math/add4': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.02', does: 'add within 1,000' },
     'g2-math/sub2': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.09', does: 'subtract within 1,000' },
     'g3-math/pv10k': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L04.02', does: 'place value to 10,000' },
+    'g3-math/est1': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L04.01', does: 'round to the nearest ten and hundred' },
+    'g3-math/est2': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L04.03', does: 'estimate a sum or difference' },
     'g1-math/miss': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.06', does: 'missing numbers' },
     'g1-math/ten': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.05', does: 'make a ten' },
     'g1-math/cback': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.03', does: 'count on and back' },

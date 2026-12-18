@@ -109,7 +109,7 @@
     { kind: 'pad', n: 25, max: 2, say: 'Step 1: Shimi gave 1/4. What percent?', show: B('1/4 = ' + Q + '%'), short: 'Shimi', why: '1/4 = 25/100 = <b>25%</b>.', pay: '25%!' },
     { kind: 'pad', n: 30, max: 2, say: 'Step 2: Avi gave 0.3. What percent?', show: B('0.3 = ' + Q + '%'), short: 'Avi', why: '0.3 = 0.30 = <b>30%</b>.', pay: '30%!' },
     { kind: 'pad', n: 0.28, max: 3, dec: true, say: 'Step 3: Moshe gave 28%. As a decimal?', show: B('28% = ' + Q), short: 'Moshe', why: '2 places left: <b>0.28</b>.', pay: '0.28!' },
-    { kind: 'pad', n: 2, max: 2, say: 'Step 4: Yossi gave 40%. Fill in the top.', show: B('40% = ' + Q + '/5'), short: 'Yossi', why: '40/100: divide by 20. <b>2/5</b>.', pay: '2/5!' },
+    { kind: 'pad', n: 2, max: 2, say: 'Step 4: Yossi gave 40%. Find the top.', show: B('40% = ' + Q + '/5'), short: 'Yossi', why: '40/100: divide by 20. <b>2/5</b>.', pay: '2/5!' },
     { kind: 'pick', say: 'Step 5: who gave the biggest part?', show: B('1/4 &nbsp; 0.3 &nbsp; 28% &nbsp; 2/5'), opts: ['Avi: 0.3', 'Yossi: 2/5', 'Moshe: 28%'], right: 1, n: 'Yossi', short: 'biggest',
       why: '25%, 30%, 28% and 40%. <b>Yossi</b>: 2/5 = 40%.', pay: 'Yossi!' }
   ], mi = 0;
@@ -136,5 +136,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Bottom 100. Point <em>two</em> places.', pic: PIC.scene, alt: PIC.alt, title: 'Your matanos', home: 'Find a percent on a label at home.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-fdp7', skill: 'I can change a fraction to a decimal and a percent.', builds: 'Ratios and rates', grower: { label: 'Coins given', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-fdp7', skill: 'I can change a fraction to a decimal and a percent.', builds: 'Level 6: ratios and rates', grower: { label: 'Coins given', slots: 40 }, screens: S }); });
 })();

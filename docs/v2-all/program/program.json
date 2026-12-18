@@ -1344,7 +1344,7 @@
       "lesson": "/g3-math/est1.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.PV.L04.01",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: R1 and R2 Round it",
       "family": "2. Place value and facts"
      },
      {
@@ -1352,7 +1352,7 @@
       "lesson": "/g3-math/est2.html",
       "source": "2.0 math ladder (her research paper decisions)",
       "code": "MATH.OPS.L04.03",
-      "game": "The Builders' Yard (level to come)",
+      "game": "The Builders' Yard, The Quarry: R3 Estimate",
       "family": "2. Place value and facts"
      },
      {
@@ -2055,13 +2055,13 @@
      },
      {
       "skill": "Fractions, decimals and percents",
-      "lesson": "",
+      "lesson": "/g6-math/fdp7.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.ALG.L07.07",
       "plan": "/g6-math/fdp7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "planned: Level 6 batch 3 (docs/v2-all/pieces/math.md)"
+      "status": "built: review asked (MATH-L6-C)"
      },
      {
       "skill": "Multiply and divide fractions and mixed numbers",
@@ -2115,43 +2115,43 @@
      },
      {
       "skill": "Ratios and rates; scale drawings and maps",
-      "lesson": "",
+      "lesson": "/g6-math/ratio7.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.ALG.L07.02",
       "plan": "/g6-math/ratio7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "planned: Level 6 batch 3 (docs/v2-all/pieces/math.md)"
+      "status": "built: review asked (MATH-L6-C)"
      },
      {
       "skill": "Percent of a number; discount and tax",
-      "lesson": "",
+      "lesson": "/g6-math/pct7.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.ALG.L07.03",
       "plan": "/g6-math/pct7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "planned: Level 6 batch 3 (docs/v2-all/pieces/math.md)"
+      "status": "built: review asked (MATH-L6-C)"
      },
      {
       "skill": "Mean, median, mode, outliers; box-and-whisker",
-      "lesson": "",
+      "lesson": "/g6-math/stat7.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.STAT.L07.01",
       "plan": "/g6-math/stat7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "planned: Level 6 batch 3 (docs/v2-all/pieces/math.md)"
+      "status": "built: review asked (MATH-L6-C)"
      },
      {
       "skill": "Area of parallelograms, trapezoids, circles",
-      "lesson": "",
+      "lesson": "/g6-math/area7.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.GEO.L07.01",
       "plan": "/g6-math/area7.html",
       "game": "(game to find)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "planned: Level 6 batch 3 (docs/v2-all/pieces/math.md)"
+      "status": "built: review asked (MATH-L6-C)"
      },
      {
       "skill": "Surface area and volume",
