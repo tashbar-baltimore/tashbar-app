@@ -269,13 +269,21 @@ async function court3(o, K){
   const layer = host.querySelector('.kkdoors3');
   layer.innerHTML = Object.keys(DOORS).map((k,i)=>`<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="--i:${i}" aria-label="${esc(NAME[k])}"><span class="kkhang">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<b>${esc(NAME[k])}</b></span></button>`).join('');
   const btns = [...layer.querySelectorAll('.kkdoor')];
+  // HOS-1218-4 ("labels covering some of the pictures"): the gold plate hangs below the fountain, never on it; people fade out behind any plate
+  // or the General's words (W.clear). The boxes are read first, from the layout already drawn, then the doors are moved.
+  const keep = () => [...btns.map(b => b.querySelector('.kkhang')), ...front.querySelectorAll('.kkdock .kkplaque'), front.querySelector('.kkguide .kkscroll')].filter(Boolean);   // on a phone the plates are the dock
+  let dropW = -1;
   // the buttons follow the painted doors: moved by transform (no new layout), resized only when the size really changes (FEEDBACK HOS-1218-1)
   let placed = false;   // placed once, they rest while the opening tour covers the courtyard
-  const place = () => { if(!host || W3!==W) return; if(placed && document.body.classList.contains('kkhold')) return requestAnimationFrame(place); placed = true; for(const b of btns){ const r=W.doorRect(b.dataset.door); if(!r){ if(b.style.display!=='none') b.style.display='none'; b._r=null; continue; }
+  const place = () => { if(!host || W3!==W) return; if(placed && document.body.classList.contains('kkhold')) return requestAnimationFrame(place); placed = true;
+    if(W.clear){ W.clear.length=0; for(const e of keep()){ const q=e.getBoundingClientRect(); if(q.width>0) W.clear.push({left:q.left-6, top:q.top-6, right:q.right+6, bottom:q.bottom+6}); } }
+    const fr=W.fountainRect && W.fountainRect();
+    for(const b of btns){ const r=W.doorRect(b.dataset.door); if(!r){ if(b.style.display!=='none') b.style.display='none'; b._r=null; continue; }
       const o=b._r; if(!o){ b.style.display=''; b.style.left='0px'; b.style.top='0px'; }
       if(!o || Math.abs(o.left-r.left)>.4 || Math.abs(o.top-r.top)>.4) b.style.transform=`translate3d(${r.left.toFixed(1)}px,${r.top.toFixed(1)}px,0)`;
       if(!o || Math.abs(o.width-r.width)>1 || Math.abs(o.height-r.height)>1){ b.style.width=r.width.toFixed(0)+'px'; b.style.height=r.height.toFixed(0)+'px'; b.style.fontSize=Math.max(9,Math.min(18,r.width/7)).toFixed(0)+'px'; b._r={...r}; }
-      else b._r={...r, width:o.width, height:o.height}; }
+      else b._r={...r, width:o.width, height:o.height};
+      if(b.classList.contains('kkgold')){ const d=Math.round(fr ? Math.max(0, fr.bottom-(r.top+r.height)) : 0); if(d!==dropW){ dropW=d; b.style.setProperty('--drop', d+'px'); } } }
     requestAnimationFrame(place); };
   place();
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass kktourb" data-door="tour" aria-label="See the whole kingdom"><i aria-hidden="true">&#128506;&#65039;</i><span> The kingdom</span></button><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
@@ -284,7 +292,8 @@ async function court3(o, K){
   if(o.land && W.doorArt) fetch('rooms.json').then(r => r.ok ? r.json() : {}).then(J => { if(J && J[o.land] && J[o.land].door && W3===W) W.doorArt('read', o.land); }).catch(() => {});   // today's door wears its land's leaves (KRIAH-ROOMS-2), when they are in
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court w3');
   const Y = buddy(front, o.rose ? 'crown' : 'wave', 'court w3');
-  if(o.rose){ G.pose(4); after(back ? 3000 : 1600, () => { if(W3===W && W.ceremony){ let v=0; try{ const last=+localStorage.getItem('kk:cere')||0; v=1-(last?1:0); localStorage.setItem('kk:cere', v); }catch(e){} W.ceremony(v); }
+  if(o.rose){ G.pose(4); after(back ? 3000 : 1600, () => { if(W3===W && W.ceremony){ const L=host.querySelector('.kkdoors3'); if(L){ L.classList.add('cheer'); after(10500, () => L.classList.remove('cheer')); }   // HOS-1218-4: the plates step aside while the people stand round him
+      let v=0; try{ const last=+localStorage.getItem('kk:cere')||0; v=1-(last?1:0); localStorage.setItem('kk:cere', v); }catch(e){} W.ceremony(v); }
       after(1400, () => G.pose(3)); snd('open'); for(let k=0;k<6;k++) after(k*380, () => { run.burst(innerWidth*(.15+.7*Math.random()), innerHeight*(.15+.35*Math.random()), 70, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 440, 1.5, 90); });
       Y.hop(); after(1000, () => Y.set('crown')); }); }
   else if(o.won){   // out of the door with a lesson done: the people near him turn to him, the General cheers, a little gold in the air (WORLD-PLAN 1.5)
