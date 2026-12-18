@@ -65,11 +65,11 @@ Same content, same order (Alef, Beis, Kometz); only how it is shown changed (que
 |---|---|---|---|---|---|---|---|---|
 | L1 opening card | Alef comes onto the stand with the watermelon, then Beis with the balloons, then a plain Alef whose Kometz drops in, gold, as the General names each (0.8 s apart, with reduced motion too) | pass | pass (Start) | pass | pass | pass | pass | pass |
 | L1 meet Alef | the watermelon picture and the big Alef side by side; "Alef is quiet" with a finger to the lips, its sound waves going out; the 3 lights beside the name | pass | pass | pass | pass | pass | pass | pass (letter 171 px / picture 106 px; phone 135 / 98) |
-| L1 meet Beis, Kometz | same card; on the Kometz card the picture is small at 1366 (68 px: the gold pointer takes the height) | pass | pass | pass | pass | pass | pass | pass |
+| L1 meet Beis, Kometz | same card; the Kometz picture at least 100 px, the gold pointer in the letter's own space | pass | pass | pass | pass | pass | pass | pass |
 | Every lesson card in a room | the lights he has not lit yet step back (opacity .42, the room a touch dimmer) while he reads; his lit ones still glow; back to full at the stretch and the end | pass | pass | pass | pass | pass | pass | pass |
 | Grown-up's line | 18 px (phone 17 px) in a taller, darker band with a gold top edge | pass | pass | pass | pass | pass | pass | pass |
 
-Open: the General's words bubble and a wide card touch at 1366 (the card's edge meets the bubble's "say it again" ear); the opening card is narrowed to stay clear.
+The meet and opening cards stay clear of the General's words at 1366 (narrower padding, smaller lights).
 
 ## Lesson by lesson
 | # | Lesson | Text read | Played (390 / 1366) | What I saw / fixed / waits |

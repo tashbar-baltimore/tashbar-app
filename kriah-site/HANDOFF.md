@@ -171,5 +171,5 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   letter is the biggest thing (3 lights beside the name); the grown-up's line 18 px (phone 17) in a clear band; while he reads, unlit lights
   step back (body.kkreading; lit ones still glow; off at the stretch, the end and stop()). Scores: LESSONS-LOOK "CLEAR-3".
 - Check: `node kriah-site/tests/play-firstminute.js` (both sizes); also play-room, play-nolabel, play-lessons 0-2 ok.
-- Next: on the Kometz meet card at 1366 the picture shrinks to 68 px (fit() shrinks pictures first; the gold pointer takes height); the
-  General's bubble and a wide card touch at 1366 (bubble's "say it again" ear). Waits on: nothing.
+- Fixed 15:40: Kometz meet picture at least 100 px at 1366; meet cards narrower, clear of the General's words. Next: play-clear on my screens;
+  other seats' open items (prompt step 1). Waits on: nothing.
