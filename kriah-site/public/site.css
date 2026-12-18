@@ -845,3 +845,5 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 @media (max-width:760px){.qpath{gap:8px}.qpath i{width:19px;height:19px}
  /* the lesson's name on the first screen sits on a dark plate under his row of lights, never ghosting through them */
  .kkfront.inroom .qbanner{top:282px;padding:8px 16px;border-radius:16px;background:#120a04cc;width:auto;max-width:92vw}}
+/* every word on a card at least WCAG AA on the cream (was 2.2-3.7 : 1): "says", "or", the + and the arrow */
+.qname i,.qvs{color:#6b5530}.qbeats i{color:#7d6538}.qpeg .qplus{color:#86600a}
