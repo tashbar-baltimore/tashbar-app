@@ -763,25 +763,125 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 5,
-  "g7_realTeaching": 5,
-  "g8_fairContent": 3,
-  "g9_graphics": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
+  "g9_graphics": 3,
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (re-check)",
-  "scoredVersion": 1,
-  "date": "2026-12-14",
-  "firstScoring": {
-   "scoredBy": "fresh reviewer",
-   "scores": "4,4,3,3,3,4,4,1,3,4,4,3",
-   "why": "Two proof lists held a line that did not prove the answer (Fort McHenry: 'shells screamed'; lighthouse: 'polished the lens'), the limits quote was spliced, the ending page cut the article's real last line, and several wrong choices were about things the text never says."
-  },
-  "notes": {
-   "g8_fairContent": "Re-check: every key right and every proof line proves its answer. One wrong choice (oyster: 'compares it to a bathtub') could be defended and some quotes were not word for word; both fixed after the re-check."
-  },
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-18",
   "wrongAnswers": [],
-  "mustFix": [],
+  "proofCheck": [
+   {
+    "q": "Which claim has nothing behind it?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does this author want you to see the blue crab?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does this writer want you to see the squirrel?",
+    "ok": "no",
+    "note": "'It buries nuts and forgets many of them.' is accepted alone but supports the wrong choice 'poor memory', not 'forest helper'."
+   },
+   {
+    "q": "What does this author follow?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does this writer follow?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do the strong words show about each author?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do the words show about each writer?",
+    "ok": "yes"
+   },
+   {
+    "q": "Both tell about limits on the catch. How does each author shape that fact?",
+    "ok": "no",
+    "note": "The waterman group accepts 'Wooden sailboats gave way to diesel engines.' and 'Radios, depth finders and GPS...', which do not mention limits at all."
+   },
+   {
+    "q": "Both tell about the five-fish limit. How does each writer shape it?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does each author leave you with at the end?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does each writer leave you with?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does each author put in front?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does each author put in front?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Text A's author make a plain shell seem important?",
+    "ok": "no",
+    "note": "The answer has two parts (dull, then a big job); 'An oyster does not look like much.' or 'It cleans the water.' alone proves only one, and the ask is not proofAll."
+   },
+   {
+    "q": "How does Text A's author make a plain worm seem important?",
+    "ok": "no",
+    "note": "Same: 'An earthworm is not much to look at.' alone proves only the 'dull' half."
+   },
+   {
+    "q": "Which detail did Text A's author choose to amaze you?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which detail did Text A's author choose to amaze you?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does each author follow?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which line shows the second writer's love for the place?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which fact do both writers give?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does each author follow?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which words show the second writer's feeling?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 4 twin (squirrel): remove 'It buries nuts and forgets many of them.' from the key; alone it backs the wrong choice 'poor memory'.",
+   "Scene 6 twin (snow): two wrong choices both start 'Both ...', so the one 'One ...; one ...' choice is the answer by its form. Make one wrong choice a contrast too, e.g. 'One shows worry; one gives the school closings.'",
+   "Scene 7: in the waterman group key only 'Maryland sets limits on how many crabs and oysters may be taken and requires each waterman to hold a license.'",
+   "Scene 7 twin: 'One tells about fish; one tells about the weather.' names something the text never mentions (weather). Use a tempting mistake, e.g. 'One shows it as a bother; one says it keeps the lake full.' (reversed).",
+   "Scene 8 twin: both wrong choices are text-free ('A list of winners', 'The hospital's name; the runner's shoes'; none is in the text). Use tempting ones, e.g. 'One runner's will to finish; the money raised' (reversed) and 'The money raised; a runner who quit at mile 25'.",
+   "Scene 12, ask 2 and its twin: key only the 'Yet ...' sentence (it shows both halves), or make it proofAll: one 'dull' sentence + the 'Yet' sentence."
+  ],
+  "shouldFix": [
+   "Scene 5 twin: 'How cows make milk' / 'Why hay is heavy' are weak for Grade 7; use true-but-not-focus details.",
+   "Scene 8: 'To grow, it must leave behind a shell...' is a fact, not the lesson; drop it from the key.",
+   "Check ask 1: 'The paint on the cottage; the color of the water' is text-free; check ask 3 accepts 'Thomas Point Shoal Light stands in the bay near Annapolis.', which shows no legs.",
+   "Scene 8 picture (Baltimore skyline) does not fit the endings page. Grade 7 own-words sentence (master prompt 5) not present."
+  ],
+  "notes": "Rich real texts and a clear step up from Grade 6; the 'Both ...' choice is never right, and several keys accept a sentence that proves only half.",
   "fixedAfterScoring": [
    "Proof lines that did not prove the answer removed (Fort McHenry tomorrow; lighthouse check).",
    "Limits page quotes the waterman paragraph as written (engines, radios and GPS, then limits); the answer now says he lists limits as one more change, with no reason.",
