@@ -10,6 +10,8 @@
     'g1-math/add1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.01', does: 'add facts to 20' },
     'g1-math/addsub': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.02', does: 'take-away facts' },
     'g1-math/dbl': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.04', does: 'doubles' },
+    'g1-math/half': { game: 'bakery', name: 'The Bakery', skill: 'MATH.GEO.L02.02', does: 'cut pies in halves and quarters' },
+    'g2-math/frac1': { game: 'bakery', name: 'The Bakery', skill: 'BAKE.FRAC.L02', does: 'fair shares: halves, thirds, fourths' },
     /* Level K Math (g0-math) -> The Builders' Yard, chapter c00 The Tiny Yard (seat 2G, YARD-K 2026-12-17): K1 count, K2 teens, K3 make ten, K4 put together and take away, K5 tens */
     'g0-math/count': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L01.02', does: 'count blocks to 10' },
     'g0-math/teen': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L01.03', does: 'build 11 to 20' },
@@ -56,6 +58,9 @@
     'g4-math/pv5d': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L05.02', does: 'rounding big numbers' },
     'g4-math/add5': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L05.03', does: 'adding in columns past 9,999' },
     'g4-math/sub5': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L05.06', does: 'taking away in columns past 9,999' },
+    'g5-math/mul6': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L06.01', does: 'multiplying in two rows' },
+    'g5-math/div6a': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L06.06', does: 'dividing by a 2-digit number' },
+    'g5-math/div6b': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L06.02', does: 'long division by a 2-digit number' },
     'g1-math/miss': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.06', does: 'missing numbers' },
     'g1-math/ten': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.05', does: 'make a ten' },
     'g1-math/cback': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.03', does: 'count on and back' },
@@ -201,6 +206,11 @@
     'grammar/g2-15': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.14', does: 'verbs for now: runs or run' },
     'grammar/g2-16': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.15', does: 'past, now or later: walked, walk, will walk' },
     'grammar/g2-20': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.19', does: 'verbs that change for the past: went, saw' },
+    'grammar/g2-21': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.20', does: 'join two words with not: isn\'t, don\'t' },
+    'grammar/g2-22': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.21', does: 'pick he, it or they for a noun' },
+    'grammar/g2-23': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.22', does: 'pick I or me' },
+    'grammar/g2-24': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.23', does: 'pick my, his, our or their' },
+    'grammar/g2-25': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.24', does: 'join I am, he is, we are: I\'m, he\'s, we\'re' },
     'grammar/g2-26': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.25', does: 'describing words: what kind' },
     /* Level 4 grammar (seat 3L3) -> The Switch Yard's Night Express (seat 3G, 2026-12-16); g4-8 -> PL4 Spell the Plural */
     'grammar/g4-1': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.01', does: 'the four kinds of sentences' },
@@ -214,6 +224,8 @@
     'grammar/g2-18': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.17', does: 'is, are, was or were' },
     'grammar/g2-19': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.18', does: 'has, have or had' },
     'grammar/g3-30': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.23', does: 'find the action word' },
+    'grammar/g3-61': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.47', does: 'tell a describing word from a noun or a verb' },
+    'grammar/g5-13': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.11', does: 'sort nouns: a thing you can touch or an idea' },
     'grammar/g3-21': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.16', does: 'plurals that change: men, feet, geese' },
     'grammar/g3-19': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.15', does: 'plurals of y words: bunnies or trays' },
     'grammar/g4-14': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.13', does: 'the verb agrees: sings or sing' },
@@ -262,6 +274,21 @@
     'g7-math/scale8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.GEO.L08.01', does: 'scale drawings' },
     'g7-math/pct8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L08.02', does: 'percents and percent change' },
     'g7-math/story8': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L08.05', does: 'stories below zero' },
+    /* Grammar mechanics (seat 3L family) -> The Case Files, one lesson level each (seat 3G2, 2026-12-18): the lesson's rule and words, in Lanternford */
+    'grammar/g2-13': { game: 'case', name: 'The Case Files', skill: 'MECH.L02.01', does: 'fix the commas in lists and dates' },
+    'grammar/g2-32': { game: 'case', name: 'The Case Files', skill: 'MECH.L02.02', does: 'put talking marks on what he says' },
+    'grammar/g2-33': { game: 'case', name: 'The Case Files', skill: 'MECH.L02.03', does: 'capitals in book titles' },
+    'grammar/g3-3': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.01', does: 'capitals and end marks' },
+    'grammar/g3-6': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.02', does: 'a period or ! for commands' },
+    'grammar/g3-14': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.03', does: 'a comma before and, but, or' },
+    'grammar/g3-17': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.04', does: 'capitals on names' },
+    'grammar/g3-20': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.05', does: 'the right end mark for each kind' },
+    'grammar/g3-24': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.06', does: 'commas for places and letters' },
+    'grammar/g3-28': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.07', does: 'whose is it? the apostrophe' },
+    'grammar/g3-31': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.08', does: 'talking marks and times' },
+    'grammar/g3-35': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.09', does: 'short forms: Mr., St., Jan.' },
+    'grammar/g3-38': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.10', does: 'book titles: the last word too' },
+    'grammar/g3-63': { game: 'case', name: 'The Case Files', skill: 'MECH.L03.15', does: 'commas in lists of actions and dates' },
     /* Reading (seats RD, RD2) -> The Word Tower, one floor per lesson (seat GAME6, 2026-12-18) */
     /* Market Street (seat GAME8, 2026-12-18): time, money, measurement, geometry and data, one shop per lesson, lowest level first */
     'g0-math/long': { game: 'market', name: 'Market Street', skill: 'MATH.MEAS.L01.01', does: 'find the longest and the shortest ribbon' },
@@ -290,7 +317,8 @@
     'case': { name: 'The Case Files', pic: '/pics/core-c45-u41-opener.webp', alt: 'Boys work as detectives' },
     'word-tower': { name: 'The Word Tower', pic: '/pics/core-c45-b5-cover.webp', alt: 'A lighthouse on iron legs in a stormy bay at night' },
     'market': { name: 'Market Street', pic: '/pics/g1-market-square-bg.webp', alt: 'A market square with fruit stalls under striped awnings' },
-    'harbour': { name: 'The Harbour Pilot', pic: '/pics/g1-harbor-bg.webp', alt: 'A harbor with a dock, boats and a lighthouse' }
+    'harbour': { name: 'The Harbour Pilot', pic: '/pics/g1-harbor-bg.webp', alt: 'A harbor with a dock, boats and a lighthouse' },
+    'bakery': { name: 'The Bakery', pic: '/pics/core-c45-p-bakery.webp', alt: 'Tzvi Hirsch and the boys help Abba in the busy bakery' }
   };
   /* the family's game when nothing names one (a lesson builder fills `game` in its data; this is only the safety net) */
   var FAMILY = [[/^g\d-words\//, 'snowline'], [/^grammar\//, 'switch-yard']];
