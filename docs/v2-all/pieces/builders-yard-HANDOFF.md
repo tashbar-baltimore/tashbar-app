@@ -253,3 +253,11 @@ Next: re-score ingredients 5 and 7 (ask GDIR), then graphics (3, waits on order 
 - X3 brackets-then-minus kind: the last step too ('Brackets first: 48÷6 = 8. 8−3 = 5.'); G1 LCM '12: the first number 4 and 6 both reach.'; M7 words 'Groups of three: 4·006·000·000. 4,006,000,000.'; U1 'One layer has 12 cubes' kind: '12 cubes × 2 layers = 24.' (only numbers on the screen).
 - Checked: screen check 7,690 / 0 bad; play:N1,M7,X3,G1,U1,Q8,M1,Z1 ok; looked at the N1 miss at 1366 and 390.
 - Open (CS9 note 2, a bigger change): U1 builds rods and ones; filling the crate layer by layer would make the skill the action.
+
+## YARD-CRATE (U1 crate fills layer by layer; HoS 2026-12-18: "do whatever you think is better")
+Decided: worth it. Volume is a picture-it skill (VISUAL-SUPPORT), and the crate makes "layer × layers" the thing he sees.
+- U1: an empty crate stands by the wagon (1366: to its right; phone: on a trestle behind it). For "how high?" its walls are hidden until he answers.
+- It never fills while he builds (no counting game). When he sends, it fills with HIS number one layer at a time, a sign at each layer with the running count (12, 24, 36).
+- Right: full, then the crane takes the load as before (the lift waits for the fill). Miss: short leaves the empty places glowing gold; too many stack in red on top and tumble off (RULES 15). Camera shot 'crate' frames wagon and crate.
+- Code: world.js crateShow/crateFill/crateStep (real time), missFx counts the crate; game.js W.crate on each order, fill delay in right(), crate miss in miss().
+- Checked: play:U1,U2,Q6,A2 ok; taps:U1 ok; 9 quick rights on U1 at 1366 and 390 (tricks still change, no errors); looked at the U1 miss at 1366 and 390 (short and "how high" kinds).

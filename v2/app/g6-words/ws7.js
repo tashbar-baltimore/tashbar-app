@@ -9,9 +9,9 @@ say: { convert: 'con + vert', invert: 'in + vert', vertical: 'vert + i + cal', d
  depend: 'de + pend', pendulum: 'pend + u + lum', suspend: 'sus + pend', independent: 'in + de + pend + ent',
  project: 'pro + ject', produce: 'pro + duce', visible: 'vis + ible', geography: 'geo + graph + y' },
 groups: [
- { blank: 'vert[a-z]*', bin: 'vert: turn', tap: 'vert (turn)', tapSay: 'Tap the words spelled with vert.', words: ['convert', 'invert', 'vertical', 'divert', 'advertise'] },
- { blank: 'vers[a-z]*', bin: 'vers: turn', tap: 'vers (turn)', tapSay: 'Tap the words spelled with vers.', words: ['reverse', 'universe', 'version', 'anniversary', 'conversation'] },
- { blank: 'pend[a-z]*', bin: 'pend: hang', tap: 'pend (hang)', tapSay: 'Tap the words with pend: hang.', words: ['depend', 'pendulum', 'suspend', 'independent'] }
+ { blank: 'vert(?!ical)[a-z]*|vert', bin: 'vert: turn', tap: 'vert (turn)', tapSay: 'Tap the words spelled with vert.', words: ['convert', 'invert', 'vertical', 'divert', 'advertise'] },
+ { blank: 'vers(?!ion)[a-z]*|vers', bin: 'vers: turn', tap: 'vers (turn)', tapSay: 'Tap the words spelled with vers.', words: ['reverse', 'universe', 'version', 'anniversary', 'conversation'] },
+ { blank: 'pend(?!ulum)[a-z]*|pend', bin: 'pend: hang', tap: 'pend (hang)', tapSay: 'Tap the words with pend: hang.', words: ['depend', 'pendulum', 'suspend', 'independent'] }
 ],
 SENT: {
  convert: 'We can ___ inches to feet.', invert: 'Please ___ the cup on the rack so it can dry.', vertical: 'A tall pole stands in a ___ line.', divert: 'The police had to ___ the cars around the crash.', advertise: 'The store will ___ its sale in the paper.',

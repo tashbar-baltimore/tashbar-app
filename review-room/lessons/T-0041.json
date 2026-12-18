@@ -4,7 +4,7 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 6 step (RI.6.8). He traces a real argument, Akiva Feldman's editorial 'Keep The Beacon on Paper' (library text C68.ARG.01): the claim, each reason, the evidence behind each reason, how the writer answers the other side, and the one claim that has nothing behind it. Then Eli's reply with help, and a new letter alone.",
  "meta": {
   "jobId": "T-0041",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -520,7 +520,21 @@
      "slot": "speed",
      "label": "Eli on speed:",
      "icon": "what",
-     "kind": "reason behind a counterclaim"
+     "kind": "reason behind a counterclaim",
+     "twin": {
+      "text": "Some say the shul's new clock should not ring on the hour, because a bell will bother people who are learning. I disagree. The bell rings only once, softly, at the start of each hour. Most learners stop then anyway to check the time, so it breaks nothing.",
+      "q": "Why does the writer say the bell will not bother learners?",
+      "choices": [
+       "It rings softly, so no one can hear it.",
+       "He says the clock will not ring at all.",
+       "It rings just when they take a break."
+      ],
+      "answer": "It rings just when they take a break.",
+      "proof": [
+       "Most learners stop then anyway to check the time, so it breaks nothing."
+      ],
+      "hint": "Soft is not silent. What do learners already do when the hour begins?"
+     }
     },
     {
      "q": "What evidence does Eli give that a website costs less?",
@@ -540,7 +554,21 @@
      "slot": "cost",
      "label": "Eli on cost:",
      "icon": "glass",
-     "kind": "find the evidence (trap: the other writer's evidence)"
+     "kind": "find the evidence (trap: the other writer's evidence)",
+     "twin": {
+      "text": "Our class wants a fish tank. Ari says a tank costs too much. Dovi answers: “My uncle keeps fish. He thinks a small tank might cost about forty dollars. I asked our rebbe to call the pet store for a real price.”",
+      "q": "What evidence does Dovi give that a tank costs less?",
+      "choices": [
+       "A guess from a relative who keeps fish",
+       "A real price the pet store gave the rebbe",
+       "What Ari said a fish tank would cost"
+      ],
+      "answer": "A guess from a relative who keeps fish",
+      "proof": [
+       "He thinks a small tank might cost about forty dollars."
+      ],
+      "hint": "Has the pet store answered yet? Who did Dovi's number come from?"
+     }
     },
     {
      "q": "Is Eli sure his cousin's number is enough proof?",
@@ -712,7 +740,8 @@
    "Case: the speed key follows the text (a final result is settled; no one needs to look again); 'last year's page' choice replaced by 'What Akiva said a website costs'.",
    "Silly or off-text wrong choices replaced in every twin, check ask 3 ('With food the garden would give') and the case.",
    "Should-fix done: the engine pulls the cars; 'What is Nosson's claim?'; 'A real price' instead of 'A checked fact'.",
-   "Not done: the review page keeps its picture (it does not show the answer, and the HoS wants no empty picture boxes)."
+   "Not done: the review page keeps its picture (it does not show the answer, and the HoS wants no empty picture boxes).",
+   "v2 checker fixes: twins for the 2 new-case questions (shul clock bell, class fish tank)."
   ]
  }
 }

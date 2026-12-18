@@ -867,35 +867,35 @@
      },
      {
       "skill": "Suffixes ous, ious, eous",
-      "lesson": "",
+      "lesson": "/g6-words/ws11.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G6.U11",
       "game": "Snowline"
      },
      {
-      "skill": "Suffixes ant and ent",
-      "lesson": "",
+      "skill": "Suffixes ant, ent and ient",
+      "lesson": "/g6-words/ws12.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G6.U12",
       "game": "Snowline"
      },
      {
-      "skill": "Suffixes ive and ative",
-      "lesson": "",
+      "skill": "Suffixes ive, ative and itive",
+      "lesson": "/g6-words/ws13.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G6.U13",
       "game": "Snowline"
      },
      {
-      "skill": "Suffixes ment and ity",
-      "lesson": "",
+      "skill": "Suffixes ment, ity and ship",
+      "lesson": "/g6-words/ws14.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G6.U14",
       "game": "Snowline"
      },
      {
       "skill": "Adding a suffix: drop the e or keep it",
-      "lesson": "",
+      "lesson": "/g6-words/ws15.html",
       "source": "to build in her style: the Level 5 Words Book unit shape (seat 1L3)",
       "code": "WS.G6.U15",
       "game": "Snowline"
@@ -2618,12 +2618,13 @@
      },
      {
       "skill": "Solve multi-step linear equations",
-      "lesson": "",
+      "lesson": "/g8-math/solve9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L09.03",
       "plan": "/g8-math/solve9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "passed (MATH-L8-B, 3G)"
      },
      {
       "skill": "Slope-intercept form; write linear equations",
@@ -2637,21 +2638,23 @@
      },
      {
       "skill": "Systems of equations",
-      "lesson": "",
+      "lesson": "/g8-math/sys9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L09.04",
       "plan": "/g8-math/sys9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "passed (MATH-L8-B, 3G)"
      },
      {
       "skill": "Exponents, negative exponents, scientific notation",
-      "lesson": "",
+      "lesson": "/g8-math/exp9.html",
       "source": "Pre-Algebra order (sources/math-workbooks.md), East Asian pace",
       "code": "MATH.ALG.L09.02",
       "plan": "/g8-math/exp9.html",
       "game": "(game to find)",
-      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)"
+      "family": "8. Level 8 math (seat 2L2, mapped 2026-12-18)",
+      "status": "passed (MATH-L8-B, 3G)"
      },
      {
       "skill": "Linear and nonlinear functions",
@@ -3662,7 +3665,7 @@
       "lesson": "/grammar/g3-25.html",
       "source": "her Grade 3 grammar book, lesson 30",
       "code": "GRAM.L03.19",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line CB3 Snow Crew Junction"
      },
      {
       "skill": "Singular possessive nouns",
@@ -3711,14 +3714,14 @@
       "lesson": "/grammar/g3-32.html",
       "source": "her Grade 3 grammar book, lesson 38",
       "code": "GRAM.L03.24",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line PR3 Every Day"
      },
      {
       "skill": "Subject-verb agreement",
       "lesson": "/grammar/g3-33.html",
       "source": "her Grade 3 grammar book, lesson 39",
       "code": "GRAM.L03.25",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line AG3 Match the Subject"
      },
      {
       "skill": "Past-tense verbs",
@@ -3739,14 +3742,14 @@
       "lesson": "/grammar/g3-36.html",
       "source": "her Grade 3 grammar book, lesson 43",
       "code": "GRAM.L03.27",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line TF3 Then, Now, Later"
      },
      {
       "skill": "Agreement with future-tense verbs",
       "lesson": "/grammar/g3-37.html",
       "source": "her Grade 3 grammar book, lesson 44",
       "code": "GRAM.L03.28",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line WL3 Will and the Plain Verb"
      },
      {
       "skill": "Book titles",
@@ -4517,28 +4520,28 @@
      },
      {
       "skill": "Subject and object pronouns",
-      "lesson": "",
+      "lesson": "/grammar/g5-35.html",
       "source": "her Grade 5 grammar book, lesson 45",
       "code": "GRAM.L05.30",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Quotation marks in dialogue",
-      "lesson": "",
+      "lesson": "/grammar/g5-36.html",
       "source": "her Grade 5 grammar book, lesson 46",
       "code": "MECH.L05.06",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Indefinite and other pronouns",
-      "lesson": "",
+      "lesson": "/grammar/g5-37.html",
       "source": "her Grade 5 grammar book, lesson 47",
       "code": "GRAM.L05.31",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronoun-verb agreement",
-      "lesson": "",
+      "lesson": "/grammar/g5-38.html",
       "source": "her Grade 5 grammar book, lesson 48",
       "code": "GRAM.L05.32",
       "game": "The Switch Yard (level to come)"

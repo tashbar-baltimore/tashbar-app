@@ -5949,6 +5949,503 @@
   }
  },
  {
+  "job": "T-0040",
+  "file": "lessons/T-0040.json",
+  "subject": "Reading",
+  "grade": "5",
+  "unit": "Grade 5 · Reading to learn",
+  "kind": "Story Case",
+  "title": "One Event, Many Accounts: three accounts of the Great Fire",
+  "from1": "READ.COMP.L06.14 “One Event, Many Accounts”",
+  "version": 2,
+  "lessonStatus": "DRAFT, not reviewed",
+  "gameStatus": "Proposed only (skill pack), not built",
+  "ready": "",
+  "summary": "Grade 5 step of the “Comparing texts and arguments” ladder (after T-0039). He reads three accounts of the Great Baltimore Fire of 1904, a fireman's, a newspaper-style report and a shopkeeper's letter, in 1.0's own words. He finds the facts they share, what each writer cares about most, and how each writer's point of view shapes what he tells, then judges which account to trust for which fact. Then a memory and a history with help, and three new accounts alone.",
+  "changes": [
+   "He reads the three accounts whole, one a page, with a picture on every page. In 1.0 they sat in one long passage and he sorted labels about them.",
+   "Every question is pick and prove: he picks the answer, said in other words, then taps the sentence that proves it.",
+   "New for Grade 5: point of view. He explains why each writer tells what he tells (his job, where he stood, who he writes to), not only what each one focuses on.",
+   "Wrong choices are tempting on purpose: a true detail that is not the focus (the fireman's frozen gloves), numbers that seem to mean he was there, and the idea that a firsthand writer saw everything.",
+   "Two pages compare lines side by side: a shared fact (help came by train) and the same good news at two sizes (no deaths in the city; our family is safe).",
+   "He judges which account to trust for which fact: for how much burned, the report, not the fireman.",
+   "Twins: after a shown answer he gets a short new text with the same move. A because screen: he builds why the fireman tells about hoses, with the fireman's exact words.",
+   "The new case is 1.0's own check passage (a memory and a history), shortened. The last case is three new accounts of a hachnasas Sefer Torah, no hints, scored on the first try; tomorrow's case is three accounts of a bus that broke down.",
+   "v2: checker fixes: twins for the 3 new-case questions; hook line shortened; lengths balanced (right answer no longer the longest so often)."
+  ],
+  "kept": [
+   "The same skill and path place (READ.COMP.L06.14, after Two Sources, before Why Accounts Differ).",
+   "1.0's passages: Three Accounts of the Great Fire and A Memory and a History, in its words.",
+   "1.0's big idea: accounts of one event share some facts and tell them from different points of view; different is not wrong."
+  ],
+  "open": [
+   "1.0 also has him put the fire's events in order from all three accounts; this version leaves that out to keep one skill.",
+   "The Sefer Torah and bus accounts were written for this lesson and need a fairness check. The Sefer Torah, chuppah and Mincha lines are routine kodesh, for a rebbe's normal review.",
+   "The check picture and tomorrow's picture show only after he answers. The HoS wants no empty picture boxes (a scene picture first, the answer picture as a reveal); that waits on a player and checker change by the Review Room owner.",
+   "Fresh reviewer scored it (two 3s: no confusion, fair content); all must-fix items fixed and listed in the lesson's gates. Waits on a person playing it in the Review Room."
+  ],
+  "before": {
+   "teach": {
+    "text": "Three multiple-choice items about the fire passage (what kind of account is Account 1; what Account 2 focuses on; where the train fact appears), a worked example on the fireman and the report, and a Who's right? (the accounts differ, so one is wrong?).",
+    "note": "From the 1.0 source (src/CoreDataC4512.html). No screenshot."
+   },
+   "practice": {
+    "text": "Sort accounts into firsthand or secondhand; match each account to its focus; sort facts into one account or more; a Mistake Detective sort; tap every firefighting detail; put the events in order. He sorts labels about the accounts more than he reads them.",
+    "note": "From the 1.0 source (src/CoreDataC4512.html). No screenshot."
+   },
+   "miss": {
+    "text": "A fixed hint and a How to do it line for each item (for example: Was the writer there himself?).",
+    "note": "From the 1.0 source (src/CoreDataC4512.html). No screenshot."
+   },
+   "check": {
+    "text": "Three two- or three-choice questions on the memory and history passage: firsthand or secondhand, what Account B focuses on, and where the Jones Falls fact appears.",
+    "note": "From the 1.0 source (src/CoreDataC4512.html). No screenshot."
+   }
+  },
+  "after": {
+   "teach": {
+    "img": "shots/T-0040-after-teach.png",
+    "note": "Watch me, once, on three accounts of one power cut: a shared fact, then each writer's point of view, then which account to trust for what."
+   },
+   "practice": {
+    "img": "shots/T-0040-after-practice.png",
+    "note": "What does the fireman care about most? He picks, then taps a sentence about the hose and the water. The tempting wrong pick is his frozen gloves: true, but not his focus."
+   },
+   "miss": {
+    "img": "shots/T-0040-after-miss.png",
+    "note": "A miss teaches the move: point of view comes from his job; tap a sentence about his job that day."
+   },
+   "check": {
+    "img": "shots/T-0040-after-check.png",
+    "note": "Three new accounts of a hachnasas Sefer Torah, alone: no hints, no timer, scored on the first try."
+   }
+  },
+  "audit": {
+   "verdict": "Builder's notes: 1.0 had the right passages and the right big idea, but he sorted labels about the accounts and the check used two-choice questions. v1 has him read the three accounts whole, prove every answer, explain point of view, and judge which account to trust, then do it alone on three new accounts. Not yet reviewed.",
+   "table": {
+    "head": [
+     "",
+     "1.0 (now)",
+     "2.0 draft v1",
+     "What Grade 5 needs"
+    ],
+    "rows": [
+     [
+      "Is the skill real?",
+      "Yes: several accounts, shared facts, focus",
+      "Yes, plus how point of view shapes each account",
+      "Analyze multiple accounts of the same event, noting similarities and differences in point of view (RI.5.6)"
+     ],
+     [
+      "Reading",
+      "One long passage",
+      "About 600 words: three accounts, a memory and a history, three new accounts",
+      "A whole Grade 5 text"
+     ],
+     [
+      "Questions",
+      "Sorts, matches and two-choice picks",
+      "Ten pick-and-prove questions, five more alone",
+      "Each answer proved from the text"
+     ],
+     [
+      "Proof he can do it alone",
+      "Three two-choice questions",
+      "Three pick-and-prove questions on new accounts, then tomorrow",
+      "An unseen text, and again the next day"
+     ]
+    ]
+   },
+   "sections": [
+    {
+     "h": "Where it sits on the ladder",
+     "items": [
+      "Grade 4 (T-0039): two accounts, firsthand and secondhand, and the focus of each. Grade 5 (this): three accounts and each writer's point of view. Grade 6 (T-0041): arguments, and which claims are backed."
+     ]
+    },
+    {
+     "h": "Credits",
+     "items": [
+      "Three Accounts of the Great Fire and A Memory and a History: Tashbar originals from the 1.0 lesson file; every writer made up, the fire real.",
+      "Pictures: Tashbar art library."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "job": "T-0041",
+  "file": "lessons/T-0041.json",
+  "subject": "Reading",
+  "grade": "6",
+  "unit": "Grade 6 · Arguments",
+  "kind": "Story Case",
+  "title": "Claim Spotter: Keep The Beacon on Paper",
+  "from1": "READ.COMP.L07.04 “Claim Spotter”",
+  "version": 2,
+  "lessonStatus": "DRAFT, not reviewed",
+  "gameStatus": "Proposed only (skill pack), not built",
+  "ready": "",
+  "summary": "Grade 6 step of the “Comparing texts and arguments” ladder (after T-0040). He traces a real argument, Akiva Feldman's editorial “Keep The Beacon on Paper”: the claim, each reason, the evidence behind each reason, the point Akiva gives to the other side, how he answers it, and the one claim with nothing behind it. Then Eli's reply with help, and a new letter alone.",
+  "changes": [
+   "He traces one whole real argument, one part a page, instead of 1.0's single short article with labels to sort.",
+   "Every question is pick and prove: he picks the answer, said in other words, then taps the sentence that proves it.",
+   "Each step of an argument gets its own page: the claim, evidence for a reason, the point the writer gives up, the kind of evidence, a claim with nothing behind it, a backed answer to the other side, and an answer to a charge against the writer.",
+   "Wrong choices are tempting on purpose: the other side's claim, evidence that backs a different reason, a number that is not there, and 'paper costs less' when Akiva says it costs a little more.",
+   "Twins on a class-trip argument after a shown answer; a because screen where he proves the money answer is backed, with Akiva's exact words.",
+   "The new case is Eli's real reply: his reason on speed, his thinner evidence on cost, and his own wish for a second price. The last case is a new letter about a yeshiva garden, alone; tomorrow's case is a student-council note about a water fountain.",
+   "v2: checker fixes: twins for the 2 new-case questions (shul clock bell, class fish tank)."
+  ],
+  "kept": [
+   "The same skill and path place (READ.COMP.L07.04 Claim Spotter).",
+   "1.0's big idea: the claim is the engine; reasons and evidence are the cars; a claim with nothing behind it is not backed.",
+   "1.0's moves: find the claim, match evidence to reasons, answer the other side, spot the unsupported claim. 1.0's fish tank returns as the Watch me."
+  ],
+  "open": [
+   "The fish tank, the review, the twins, the garden letter and the fountain note were written for this lesson and need a fairness check.",
+   "The check picture and tomorrow's picture show only after he answers. The HoS wants no empty picture boxes (a scene picture first, the answer picture as a reveal); that waits on a player and checker change by the Review Room owner.",
+   "Grade 6-8 typed sentence: waits on a player change.",
+   "Fresh reviewer scored it (three 3s: no confusion, fair content, graphics); every must-fix done, listed in the lesson's gates. Waits on a person playing it in the Review Room."
+  ],
+  "before": {
+   "teach": {
+    "text": "Avrohom's article “Our Yeshiva Needs a Lending Library” with a train model: the claim is the engine, reasons and evidence are the cars; he labels each part.",
+    "note": "From the 1.0 source (packs/ReadMore.html). No screenshot."
+   },
+   "practice": {
+    "text": "Label the parts of a fish tank argument; find the counterargument and its answer; tap the claim with no support.",
+    "note": "From the 1.0 source. No screenshot."
+   },
+   "miss": {
+    "text": "A miss shows the right label and moves on.",
+    "note": "From the 1.0 source. No screenshot."
+   },
+   "check": {
+    "text": "A short bike-helmet argument with tap questions.",
+    "note": "From the 1.0 source. No screenshot."
+   }
+  },
+  "after": {
+   "teach": {
+    "img": "shots/T-0041-after-teach.png",
+    "note": "Watch me, once, on Moshe's fish tank note: the claim, two backed reasons, and one reason with nothing behind it."
+   },
+   "practice": {
+    "img": "shots/T-0041-after-practice.png",
+    "note": "Which claim here has nothing behind it? He picks, then taps Akiva's guess that fast posting means careless checking. The traps are facts Akiva can know."
+   },
+   "miss": {
+    "img": "shots/T-0041-after-miss.png",
+    "note": "A miss teaches the move: is it a fact you could check, or only a guess about what will happen?"
+   },
+   "check": {
+    "img": "shots/T-0041-after-check.png",
+    "note": "A new letter about a yeshiva garden, alone: the claim, the reason with nothing behind it, and the answer to the other side. No hints, scored on the first try."
+   }
+  },
+  "audit": {
+   "verdict": "Builder's notes: 1.0 had the right big idea (the claim is the engine) but he labeled parts of one short article. v1 has him trace a whole real editorial, prove every answer, tell backed from not backed, and see how a fair writer answers the other side, then do it alone on a new letter. Not yet reviewed.",
+   "table": {
+    "head": [
+     "",
+     "1.0 (now)",
+     "2.0 draft v1",
+     "What Grade 6 needs"
+    ],
+    "rows": [
+     [
+      "Is the skill real?",
+      "Yes: claim, reasons, evidence, the other side",
+      "Yes, plus which claims are backed and how the other side is answered",
+      "Trace an argument and its claims; tell claims backed by reasons and evidence from those that are not (RI.6.8)"
+     ],
+     [
+      "Reading",
+      "One short article",
+      "About 800 words: an editorial, its reply, a new letter",
+      "A whole Grade 6 argument"
+     ],
+     [
+      "Questions",
+      "Labels and taps",
+      "Twelve pick-and-prove questions, three more alone",
+      "Each answer proved from the text"
+     ],
+     [
+      "Proof he can do it alone",
+      "A short tap check",
+      "Three pick-and-prove questions on a new letter, then tomorrow",
+      "An unseen text, and again the next day"
+     ]
+    ]
+   },
+   "sections": [
+    {
+     "h": "Where it sits on the ladder",
+     "items": [
+      "Grade 5 (T-0040): several accounts and which to trust for which fact. Grade 6 (this): trace one argument; backed or not. Grade 7 (T-0042): how two authors shape one topic."
+     ]
+    },
+    {
+     "h": "Credits",
+     "items": [
+      "Keep The Beacon on Paper and Eli Answers: Tashbar library text C68.ARG.01.",
+      "Pictures: Tashbar art library."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "job": "T-0042",
+  "file": "lessons/T-0042.json",
+  "subject": "Reading",
+  "grade": "7",
+  "unit": "Grade 7 · Comparing texts",
+  "kind": "Story Case",
+  "title": "Side by Side: two authors, one blue crab",
+  "from1": "READ.COMP.L08.01 “Side by Side”",
+  "version": 2,
+  "lessonStatus": "DRAFT, not reviewed",
+  "gameStatus": "Proposed only (skill pack), not built",
+  "ready": "",
+  "summary": "Grade 7 step of the “Comparing texts and arguments” ladder (after T-0041). He puts two real articles about the Chesapeake blue crab side by side, “The Blue Crab” and “A Waterman's Year”: what each author puts in front, what each one's strong words show, how each shapes the same fact (limits on the catch), and what each leaves you with at the end. Then oysters with help, and a lighthouse alone.",
+  "changes": [
+   "He reads both articles in their own words, a part a page, instead of 1.0's short quotes and a two-column sort.",
+   "Every question is pick and prove; when the answer is about both authors he proves it from both texts.",
+   "Four moves, one a page: focus, strong words, one fact shaped two ways, and how each one ends (new: endings show what each author cares about most).",
+   "Wrong choices are tempting on purpose: the article's mascot opening, true details that are not the focus, 'both warn about danger', and a waterman who wants to quit.",
+   "1.0's Mistake Detective ('same topic, same message') becomes the because screen, proved with the exact words.",
+   "The new case pairs the oyster article with the waterman's oyster season. The last case is a lighthouse, told by a history book and a keeper, alone; tomorrow's case is Fort McHenry, told by a history book and a soldier.",
+   "v2: checker fixes: twins for the 3 new-case questions (honeybees, earthworm, hummingbird); lengths balanced; a check decoy now matches the text."
+  ],
+  "kept": [
+   "The same skill and path place (READ.COMP.L08.01).",
+   "1.0's texts: The Blue Crab and A Waterman's Year (C68.BAY.02, C68.BAY.04).",
+   "1.0's four steps: shared facts, focus, words, and one fact shaped two ways (limits)."
+  ],
+  "open": [
+   "The review, bees, twins, lighthouse and Fort McHenry texts were written for this lesson and need a fairness check; the keeper and the soldier are made up and say so.",
+   "Pictures: the library has no photo of a blue crab or of a waterman hauling crab pots, and this session had no Pixabay key. The crab and waterman pages use a satellite photo of the bay and a coiled rope. Order or find: a blue crab swimming; a waterman hauling a crab pot.",
+   "The check picture and tomorrow's picture show only after he answers. The HoS wants no empty picture boxes (a scene picture first, the answer picture as a reveal); that waits on a player and checker change by the Review Room owner.",
+   "Grade 6-8 typed sentence: waits on a player change.",
+   "Fresh reviewer scored it, then a second fresh reviewer re-checked the fixes (no wrong answers; one 3, fair content); every must-fix done, listed in the lesson's gates. Waits on a person playing it in the Review Room."
+  ],
+  "before": {
+   "teach": {
+    "text": "A four-step worked example on the crab article and the waterman piece (shared facts, focus, words, one fact shaped two ways), then teach it back.",
+    "note": "From the 1.0 source (src/CoreDataC68H1.html). No screenshot."
+   },
+   "practice": {
+    "text": "A two-column story map with cards to place, and a find-the-proof on the crab-pot page.",
+    "note": "From the 1.0 source. No screenshot."
+   },
+   "miss": {
+    "text": "A miss shows the right card.",
+    "note": "From the 1.0 source. No screenshot."
+   },
+   "check": {
+    "text": "Short tap questions on the same two texts.",
+    "note": "From the 1.0 source. No screenshot."
+   }
+  },
+  "after": {
+   "teach": {
+    "img": "shots/T-0042-after-teach.png",
+    "note": "Watch me, once, on a science book and a beekeeper's diary: shared facts, focus, words, one fact shaped two ways."
+   },
+   "practice": {
+    "img": "shots/T-0042-after-practice.png",
+    "note": "What does the waterman author follow? The traps are true details: bait, and the day's limit."
+   },
+   "miss": {
+    "img": "shots/T-0042-after-miss.png",
+    "note": "A miss teaches the move: who is doing things in most sentences?"
+   },
+   "check": {
+    "img": "shots/T-0042-after-check.png",
+    "note": "A lighthouse told by a history book and a keeper, alone: focus, feeling and a shared fact, each proved from the text. No hints, scored on the first try."
+   }
+  },
+  "audit": {
+   "verdict": "Builder's notes: 1.0 had the right texts and steps, but he placed cards in columns. v1 has him read both authors, prove every answer from both texts, and see how focus, words, a shared fact and endings shape two pictures of one topic, then do it alone on two new texts. Not yet reviewed.",
+   "table": {
+    "head": [
+     "",
+     "1.0 (now)",
+     "2.0 draft v1",
+     "What Grade 7 needs"
+    ],
+    "rows": [
+     [
+      "Is the skill real?",
+      "Yes: two authors, one topic",
+      "Yes, plus endings and proof from both texts",
+      "Analyze how two authors writing about the same topic shape their presentations (RI.7.9)"
+     ],
+     [
+      "Reading",
+      "Short quotes",
+      "About 820 words: two articles, a pair on oysters, two new pairs",
+      "Whole Grade 7 texts"
+     ],
+     [
+      "Questions",
+      "Card sorts and a find-the-proof",
+      "Eight pick-and-prove questions, five more alone",
+      "Each answer proved from both texts"
+     ],
+     [
+      "Proof he can do it alone",
+      "Taps on the same texts",
+      "Three questions on two unseen texts, then tomorrow",
+      "An unseen pair, and again the next day"
+     ]
+    ]
+   },
+   "sections": [
+    {
+     "h": "Where it sits on the ladder",
+     "items": [
+      "Grade 6 (T-0041): trace one argument. Grade 7 (this): two authors side by side. Grade 8 (T-0043): judge whether a claim's reasoning and evidence hold up."
+     ]
+    },
+    {
+     "h": "Credits",
+     "items": [
+      "The Blue Crab, A Waterman's Year and Oyster Reefs: Tashbar library texts C68.BAY.02, C68.BAY.04, C68.BAY.03.",
+      "Pictures: Tashbar art library."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "job": "T-0043",
+  "file": "lessons/T-0043.json",
+  "subject": "Reading",
+  "grade": "8",
+  "unit": "Grade 8 · Judging arguments",
+  "kind": "Story Case",
+  "title": "Check a Claim: Test First",
+  "from1": "READ.COMP.L09.19 “Check a Claim”",
+  "version": 2,
+  "lessonStatus": "DRAFT, not reviewed",
+  "gameStatus": "Proposed only (skill pack), not built",
+  "ready": "",
+  "summary": "Grade 8 step, the top of the “Comparing texts and arguments” ladder (after T-0042). He judges a real editorial, Akiva Feldman's “Test First: Why a Cure Must Wait for Proof”: the exact claim, whether the reasoning is sound, which evidence is real, relevant and strong, what is only a guess, how the other side is treated, which lines add no evidence, and a fair verdict. Then he checks three claims against a polio article with help, and a new claim with three sources alone.",
+  "changes": [
+   "He judges one whole real argument, a part a page, instead of 1.0's short teach items and a sort.",
+   "Every question is pick and prove; for 'evidence or guess' he proves both parts.",
+   "Grade 8 moves, one a page: sound reasoning vs. a real case, relevant evidence vs. a guess, the strongest evidence, fair treatment of the other side, and lines that add no evidence.",
+   "Wrong choices are tempting on purpose: the question instead of the claim, an overstated 'it proves exactly', 'nothing to do with it', a friend agreeing, a big word like 'always'.",
+   "The because screen is his verdict: mostly backed, with one guess, proved with the strongest line.",
+   "The new case checks three claims against a polio article (one false because of 'always', one the source contradicts, one backed). The last case is a new claim with three sources, alone (numbers, the weakest evidence, another cause); tomorrow's case is a sports-drink claim.",
+   "v2: checker fixes: twins for the 3 claim checks (lightning, tornado, 1972 flood); a long why line cut; lengths balanced."
+  ],
+  "kept": [
+   "The same skill and path place (READ.COMP.L09.19).",
+   "1.0's big idea: check a claim against more than one careful source and give a fair verdict: backed, partly backed or not backed.",
+   "1.0's moves: look for another cause; many careful cases beat one story."
+  ],
+  "open": [
+   "1.0's 1918 flu texts are claimed by other lessons, so this lesson uses the polio editorial C68.POL.05 and article C68.POL.01.",
+   "The heater, review, twins, reading-program and ZoomUp texts were written for this lesson and need a fairness check; ZoomUp and Avi Klein are made up.",
+   "One source sentence on the factory page has 29 words; it is quoted as written.",
+   "The check picture and tomorrow's picture show only after he answers. The HoS wants no empty picture boxes (a scene picture first, the answer picture as a reveal); that waits on a player and checker change by the Review Room owner.",
+   "Grade 6-8 typed sentence: waits on a player change.",
+   "Fresh reviewer scored it, then a second fresh reviewer re-checked the fixes (no wrong answers, no score below 4); every must-fix done, listed in the lesson's gates. Waits on a person playing it in the Review Room."
+  ],
+  "before": {
+   "teach": {
+    "text": "Three multiple-choice teach items on the 1918 flu claim ('the parade caused the disaster'), and a worked example.",
+    "note": "From the 1.0 source (src/CoreDataC68H2.html). No screenshot."
+   },
+   "practice": {
+    "text": "Sort what the article says into 'supports the claim' or 'adds doubt'; cloze items.",
+    "note": "From the 1.0 source. No screenshot."
+   },
+   "miss": {
+    "text": "A miss shows the right bin.",
+    "note": "From the 1.0 source. No screenshot."
+   },
+   "check": {
+    "text": "Short cloze items on new claims.",
+    "note": "From the 1.0 source. No screenshot."
+   }
+  },
+  "after": {
+   "teach": {
+    "img": "shots/T-0043-after-teach.png",
+    "note": "Watch me, once, on a shul heater: the exact claim, real numbers, another cause (a warm January), and a verdict of partly backed."
+   },
+   "practice": {
+    "img": "shots/T-0043-after-practice.png",
+    "note": "Does the factory mistake prove rushing would have been worse? He proves the real event, then the part that is only imagined."
+   },
+   "miss": {
+    "img": "shots/T-0043-after-miss.png",
+    "note": "A miss teaches the move: one part happened; one part asks you to imagine."
+   },
+   "check": {
+    "img": "shots/T-0043-after-check.png",
+    "note": "A new claim with three sources, alone: do the numbers back 'every boy', which evidence is weakest, and what else could explain it. No hints, scored on the first try."
+   }
+  },
+  "audit": {
+   "verdict": "Builder's notes: 1.0 had the right big idea (check a claim against sources, fair verdict) but taught it with multiple choice and sorts. v1 has him judge a whole real editorial, prove every judgment, tell reasoning from evidence and evidence from a guess, set aside what adds no evidence, and give a verdict, then do it alone on a new claim. Not yet reviewed.",
+   "table": {
+    "head": [
+     "",
+     "1.0 (now)",
+     "2.0 draft v1",
+     "What Grade 8 needs"
+    ],
+    "rows": [
+     [
+      "Is the skill real?",
+      "Yes: check a claim, fair verdict",
+      "Yes, plus sound reasoning, relevance, a guess, no-evidence lines",
+      "Judge whether reasoning is sound and evidence relevant and sufficient; spot irrelevant evidence (RI.8.8)"
+     ],
+     [
+      "Reading",
+      "Short passages",
+      "About 860 words: an editorial, an article, two new claims",
+      "A whole Grade 8 argument"
+     ],
+     [
+      "Questions",
+      "Multiple choice, sorts, cloze",
+      "Ten pick-and-prove questions, five more alone",
+      "Each judgment proved from the text"
+     ],
+     [
+      "Proof he can do it alone",
+      "Cloze items",
+      "Three questions on a new claim with three sources, then tomorrow",
+      "An unseen text, and again the next day"
+     ]
+    ]
+   },
+   "sections": [
+    {
+     "h": "Where it sits on the ladder",
+     "items": [
+      "Grade 6 (T-0041): is a claim backed at all. Grade 7 (T-0042): how two authors shape one topic. Grade 8 (this): is the reasoning sound and the evidence enough."
+     ]
+    },
+    {
+     "h": "Credits",
+     "items": [
+      "Test First and The Summer Fear: Tashbar library texts C68.POL.05 and C68.POL.01.",
+      "Pictures: Tashbar art library."
+     ]
+    }
+   ]
+  }
+ },
+ {
   "job": "T-0044",
   "file": "lessons/T-0044.json",
   "subject": "Reading",

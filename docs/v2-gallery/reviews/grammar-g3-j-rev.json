@@ -1,0 +1,122 @@
+{
+ "batch": "GRAM-G3-J",
+ "reviewer": "session_01T4M7XmBPAWixA958vhZtTx (was 3G; built none of g3-46..50)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read every item of g3-46..g3-50 against its key and each file's head rules; tworight.js on the five: 2 to look at (g3-48 oops fix, g3-50 L3[2]), checked by hand; G2ONLY=grammar/g3-46..50 (g2-math-pv.js): 10 ok, 0 FAIL (Done at 1366, and at 390 with misses).",
+ "lessons": {
+  "grammar/g3-46": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": []
+  },
+  "grammar/g3-47": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "notes": [
+    "we 'Dov looked sheepish': sheepish is a hard word for the weakest Grade 3 reader; 'Dov looked sad' keeps the point."
+   ]
+  },
+  "grammar/g3-48": {
+   "verdict": "Needs work (small)",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "oops fix: build 'When Hop peeked in, Pickle hid.' asks only 'Fix it. Build it.', so 'Pickle hid when Hop peeked in.' is also right (tworight flags it). Use the FIRST ask ('Put the leaning part first. Build it.') and add 'Pickle hid when Hop peeked in.': LAST to notRight, like the other builds."
+   ],
+   "notes": []
+  },
+  "grammar/g3-49": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "L2 'Last night Eli ___ in the hay.' ['sat','took','gave']: 'Eli took in the hay' (brought the hay inside) is right English, so two answers are right. Use a wrong choice that cannot fit, such as 'sits' (present beside Last night) or 'sitted'."
+   ],
+   "notes": [
+    "warm 'Yesterday Eli (hop) on one foot.' offers 'hoped' beside 'hopped'. MISTAKES 69 (and g3-34's own head) keeps a real word like hoped out of a spelling pick; use 'hopt' and 'hopd'."
+   ]
+  },
+  "grammar/g3-50": {
+   "verdict": "Needs work (small)",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "L3 build 'Yesterday the boys had a picnic.' (Fill the blank): 'The boys had a picnic yesterday.' is also right (tworight flags it). Add it to alt, or keep Yesterday out of the tiles as g3-49 does (show 'Yesterday: the boys ___ a picnic.')."
+   ],
+   "notes": []
+  }
+ },
+ "verdict": "NEEDS WORK: 1 wrong answer (g3-49 L2 'took in the hay'), 2 builds with a second right order (g3-48 oops fix, g3-50 L3), 2 small notes. g3-46 and g3-47 pass."
+}
