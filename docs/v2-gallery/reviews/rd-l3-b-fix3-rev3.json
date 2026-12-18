@@ -1,0 +1,19 @@
+{
+ "batch": "RD-L3-B-FIX3",
+ "reviewer": "REV3 (session_01NmKrTjYpvzhGPYFLkqUd61, built none of reading)",
+ "date": "2026-12-18",
+ "kind": "re-review",
+ "how": "Read r3-9.js line by line. The point of reviews/rd-l3-b-fix2-2l.json: no alt list is left (no C.alt, no o.alt); big step 5 ('Abba says you are write.') and the check item ('I right a list.') are now 'Tap the wrong word.' taps with one wrong word each; the one Fix it build left ('You are right!', decoy 'write') pays only the shown line with the one word fixed. Two-right test on every question in the data (each wrong choice put in): no second right answer. Also scanned the Fix it builds of r3-6, r3-7, r3-8 and r4-1 for an alt or decoy that keeps the wrong word or builds a second true fix: none (r3-8's 'help' decoy could build 'The fox wants to help pull them out.', which the story makes false, so marking it wrong is right). G2ONLY reading/r3-9: 2 OK, 0 FAIL (Done at 1366, 3 stars; at 390 with misses, 2 stars). Looked at the tap screen of big step 5 and the practice write/right picks at 1366.",
+ "lessons": {
+  "reading/r3-9": {
+   "verdict": "Pass",
+   "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4},
+   "wrong_answers": [],
+   "notes": [
+    "Fixed: every Fix it has one answer; the two builds where right/write could tag on are now taps on the one wrong word.",
+    "Small, for the next touch (not a wrong answer): L1 'What is it like out?' (red nose, scarf, rubs his hands) offers 'very windy'; nothing in the text says wind, but a red nose can come from wind too. 'very sunny' or 'very rainy' would leave no doubt."
+   ]
+  }
+ },
+ "result": "Pass: r3-9 meets the point; RD-L3-B (r3-6..9) now all Pass."
+}

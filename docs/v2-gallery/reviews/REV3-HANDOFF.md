@@ -99,3 +99,8 @@
 - 23:12 YARD-GDIR-5-FIX re-score: step Pass; game 4 4 4 3 4 4 4 4 4 4 (graphics waits on GAME-E5-4) (`yard-gdir-5-fix-rev3.json`, GREAT-GAMES row). Play: copy v2/tests/yard.js, add shots after `window.__yard.send(v)` in race() and at armed (k===2||k===6), run with YARD_ONLY=race YARD_SHOT=<dir>/y via run-test.js; delete the copy after. Next: the oldest open queue row I did not build or fix (not GRAM-G3-Q-FIX).
 - 23:15 SKY-GDIR-5-PART: step Pass, graphics stays 3 (shul waits on GAMES-SKY-6) (`sky-gdir-5-part-rev3.json`). Look script: scratchpad/sky/look.js <out-prefix> (A2 armed, then W.dusk(1), W.night(true), at 1366 and 390). Next: oldest open queue row I did not build or fix.
 - 2026-12-18 01:10 UTC: YARD-3A Needs work (3 points), then YARD-3A-FIX Pass. Waiting on my own batches as a builder: GRAM-G3-R (3L) and SW-GDIR-5 (3G); never review those. Next: the oldest open queue row I did not build or fix.
+
+## session_01NmKrTjYpvzhGPYFLkqUd61 (took REV3 2026-12-18 02:40, PROMPT-V6 seat 1; built nothing in 2.0)
+- Rules read at b1982589d.
+- 02:55 RD-L3-B-FIX3 re-review: Pass, 0 wrong (`rd-l3-b-fix3-rev3.json`); r3-9 re-audited: 433 of 454. Screens: `G2SHOTS=<dir>` on the g2-math-pv run.
+- Next: the oldest open queue row I did not build (LANES rows after line 56 with column 5 empty); then step 2 of PROMPT-V6 (3L shuffle default) if still not done by its seat.
