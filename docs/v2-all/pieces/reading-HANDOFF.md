@@ -46,7 +46,7 @@ Seat RD (PROMPT-V6 section 2, seat 4). Source: `docs/v2-all/khaver-core/sources/
   L03.05 'words that mean look' (the tooth story is a search).
 
 ## Exact next step
-7. (session_01T4M7XmK4XtwSBwhjW8TZ35, 2026-12-18 06:05-07:00 UTC) RD-L3-B passed (REV3, FIX3). **Level 4 Lessons 2-5 built**
+7. (session_01T4M7XmK4XtwSBwhjW8TZ35, 2026-12-18 06:00-06:40 UTC) RD-L3-B passed (REV3, FIX3). **Level 4 Lessons 2-5 built**
    (r4-2 reason, Tzedakah With Honor; r4-3 figurative phrases, Yehuda's Siyum; r4-4 infer, The Late Bus, for/four/fur; r4-5 message,
    The Wallet on the Bench, said-words). r4-1 fixed: the Reuven build tile kept small (MISTAKES 101, now `low: false`); its teach texts
    moved to `ix()` (place found from the phrase). **RD-L4-A (r4-1..5) waits for review**: the review gate is on, no new reading
@@ -55,6 +55,8 @@ Seat RD (PROMPT-V6 section 2, seat 4). Source: `docs/v2-all/khaver-core/sources/
    Then Levels 1-2 (her decodable stories; rule 11: Level 1 = her Grade 1 book patterns only, Level 2 = the unit's taught patterns:
    run `decodable.py` rules on every word), then Level 5.
    Waits on: a REV seat for RD-L4-A.
+   While it waits: Level 1 stories drafted and checked (`docs/v2-all/pieces/reading-L1-plan.md`, rule 11 at Word Study Level 1: 0 flags).
+   Also: Level 2 stories (`reading-L2-plan.md`, rule 11 by her Level 2 units: 6, 12, 20, 24, 30; 0 flags) and the RD-L4-B plan (`reading-L4-B-plan.md`).
 
 ## Decided (and why), Level 4
 - Teach texts have no quote marks and no colons: the stage's word split (PV.WTOK) drops them, so "That was a piece of cake!" he says

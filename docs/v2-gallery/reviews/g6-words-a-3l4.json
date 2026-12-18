@@ -1,0 +1,121 @@
+{
+ "batch": "WS-G6-A",
+ "reviewer": "3L4 (session_01GJ5WbBg4i9byRvmwJBt8da, built none of Word Study)",
+ "date": "2026-12-18",
+ "kind": "review",
+ "how": "Read ws1-ws5 line by line. Two-right test on every sort word against every bin (each word holds exactly one of its unit's three roots: telephone only phon, telegraph only graph, prescription only script, provide only vid), every tap list, every rhyme set (laugh/graph/half, kicked/predict/licked, clipped/script/dipped, tucked/construct/plucked, cupped/erupt/interrupt, size/revise/supervise, decision/vision/division: all true rhymes; every wrong card a near miss that does not rhyme), every Who's right? (one right spelling, faces Chaim, Avi, Dovid, Naftali, Eli; right in place 1,1,2,1,2), every oops (3 choices, one true reason), every paragraph fix list (6 each, every misspelling a real slip, every fix a real word). Root meanings checked (tele far, phon sound, graph write, scope look at, bio life, geo earth, meter measure, dict say, scribe/script write, rupt break, struct build, mot move, vis/vid see, aud hear). hookb's 2-choice pick becomes a 'tap every' of 3 from 6 in the maker (rule 12). Maker change cfg.perLevel read: default 4 unchanged for every older unit; with 5 the Level 1 gen has 5 entries (k 0-4), so no undefined item. tworight 0 fails; G2ONLY ws1-5: 10 OK 0 FAIL (1366 and 390 with misses). Looked at ws5 at 1366 (hook tap) and 390 (the sort, three bins, hidden roots).",
+ "lessons": {
+  "g6-words/ws1": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "par text spells Zaidy; every other 2.0 lesson writes Zeidy (one spelling for the cast word)."
+   ]
+  },
+  "g6-words/ws2": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "say 'biome': 'bi + ome' while the root taught is bio; 'bio + me' would match the bin."
+   ]
+  },
+  "g6-words/ws3": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": []
+  },
+  "g6-words/ws4": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": []
+  },
+  "g6-words/ws5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "notes": [
+    "vis and vid both mean see: the tap 'Tap the words with vis: see.' could read as 'words that mean see' (video, evident too). Say 'Tap the words spelled with vis.' (the sort bins are fine: the boy hears vis, vid or aud)."
+   ]
+  }
+ },
+ "result": "Pass: 0 wrong answers in ws1-ws5; 3 small notes.",
+ "top3_for_builder": [
+  "ws5: 'Tap the words spelled with vis.' (vis and vid both mean see).",
+  "ws1: Zeidy, as in every other lesson.",
+  "ws2: biome said 'bio + me'."
+ ]
+}

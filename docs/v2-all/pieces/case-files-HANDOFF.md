@@ -101,3 +101,6 @@
   (the 24 levels) and CASE-ZOOM (GDIR re-score of feel and new).
 - **NEXT (exact):** fix every point CASE-LL-A and CASE-ZOOM send back. While they wait: review a batch in the LANES queue that you did not
   build (never Case Files). Shticks still to add if GDIR asks: "a pigeon flies off" needs a painted pigeon (order it, RULES 17).
+- **06:35 UTC:** played G232 G233 G331 G440 (letter sealing) G505 to the end card at 1366 and 390 (G635 still running), 0 errors. The phone look
+  found a real problem: a lead-in like "Reb Tzvi says to Dovid:" put the name twice, so he could tap the wrong Dovid. Lead-ins now name the
+  listener by role ("to his helper"); 4 more notes changed so no tapped word is on the note twice; `v2/tests/case.js` now fails on that.
