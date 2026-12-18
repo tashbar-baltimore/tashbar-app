@@ -225,7 +225,7 @@ export async function createWorld(canvas, opt) {
     const c = document.createElement('canvas'); c.width = 768; c.height = 288; const x = c.getContext('2d');
     if (boardImg.complete && boardImg.naturalWidth) {   /* the painted board (SNOW3 item 2): snow on top, the word on its pale face */
       x.drawImage(boardImg, 0, 0, 768, 288);
-      if (state) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = state === 'right' ? 'rgba(255,196,40,.5)' : 'rgba(95,95,105,.5)'; x.fillRect(0, 0, 768, 288); x.globalCompositeOperation = 'source-over'; }
+      if (state) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = state === 'right' ? 'rgba(255,196,40,.5)' : state === 'crystal' ? 'rgba(70,175,255,.62)' : 'rgba(95,95,105,.5)'; x.fillRect(0, 0, 768, 288); x.globalCompositeOperation = 'source-over'; }
       let fs = 150; x.font = '800 ' + fs + 'px Andika, "Trebuchet MS", system-ui, sans-serif'; while (x.measureText(word).width > 600 && fs > 56) { fs -= 6; x.font = '800 ' + fs + 'px Andika, "Trebuchet MS", system-ui, sans-serif'; }
       x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = state === 'dim' ? '#4a443c' : '#2b1d10'; x.fillText(word, 384, 166);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
@@ -249,13 +249,14 @@ export async function createWorld(canvas, opt) {
   const flagGeo = new THREE.PlaneGeometry(0.75, 0.75); flagGeo.translate(0.3, 0, 0);   /* a square cell: the pennant blows to the right */
   let goldPoles = false, lanternsOn = false;
   function lanesFor(n) { return n === 2 ? [-2.6, 2.6] : n === 3 ? [-4.1, 0, 4.1] : [-5.4, -1.8, 1.8, 5.4]; }
+  let crystalNext = false, white = false;   /* J4 review 1, the mid-run twists: crystal boards; a whiteout where the boards come out of the snow late */
   function spawnGates(words) {
     clearGates();
     const xs = lanesFor(words.length), s = Tr + (st.zoom ? 40 : 48), grp = new THREE.Group(); scene.add(grp);
     const gates = words.map((w, i) => {
       const gg = new THREE.Group(); gg.position.x = xs[i];
       const l = new THREE.Mesh(poleGeo, poleMats[i % 2]), r = new THREE.Mesh(poleGeo, poleMats[i % 2]); l.position.x = -BW / 2 + 0.05; r.position.x = BW / 2 - 0.05;
-      const bm = new THREE.MeshBasicMaterial({ map: boardTex(w), transparent: true, fog: false, toneMapped: false });
+      const bm = new THREE.MeshBasicMaterial({ map: boardTex(w, crystalNext ? 'crystal' : undefined), transparent: true, fog: white, toneMapped: false });
       const board = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH), bm); board.position.y = 2.95;
       gg.add(l, r, board); grp.add(gg);
       return { w, x: xs[i], g: gg, board, bm };
@@ -421,6 +422,8 @@ export async function createWorld(canvas, opt) {
     pause(on) { st.paused = !!on; }, isPaused() { return st.paused; },
     speed(v) { st.want = v; },
     gold(on) { goldPoles = !!on; },
+    crystal(on) { crystalNext = !!on; },
+    whiteout(on) { white = !!on; if (white) { scene.fog.near = 18; scene.fog.far = 64; } else { scene.fog.near = M.night ? 25 : 45; scene.fog.far = M.night ? 170 : 300; } },
     lanterns(on) { lanternsOn = !!on; props.forEach(p => { if (p.kind === 'lan') p.on = !!M.lan || lanternsOn; }); },
     onPass(f) { onPass = f; }, onNear(f) { onNear = f; }, onTrick(f) { onTrick = f; }, zooming() { return !!st.zoom; },
     gatesUp() { return !!(G && G.chosen < 0); },

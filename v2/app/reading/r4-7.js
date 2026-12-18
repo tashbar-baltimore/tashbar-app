@@ -38,7 +38,7 @@ GRU({
   photos: [['/pics/chofetz-chaim-1923-photo.webp', 'The Chofetz Chaim walking with other men in 1923']],
   hook: { label: 'The Chofetz Chaim', title: 'A biography card',
     pic: '/pics/chofetz-chaim-1923-photo.webp', alt: 'The Chofetz Chaim walking with other men in 1923',
-    lines: ['<b>A great tzaddik who ran a little store.</b>', 'Who was he?', 'Today: read a biography card.'] },
+    lines: ['<b>A great tzaddik whose family had a little store.</b>', 'Who was he?', 'Today: read a biography card.'] },
   hookb: P('Where was he born?', CH[0], ['in Zhetel', 'in Radin', 'in a big city'], 0, 'He was born <b>in a town called Zhetel</b>.', { pay: 'Zhetel!' }),
   warm: [
     P('What happens first?', 'Last, Eli ate the cake. First, he made a bracha. Then he took a bite.', ['He made a bracha.', 'He ate the cake.', 'He took one small bite.'], 0, 'The step word <b>First</b>: he made a bracha.'),
@@ -95,7 +95,7 @@ GRU({
       P('Died?', '', ['1933, in Radin', '1838, in Zhetel', '1923, in a city'], 0, '<b>1933, in Radin.</b>', { to: 'Died: 1933, in Radin' }),
       P('Known for?', '', ['guarding his tongue', 'running a big farm', 'a store in a city'], 0, '<b>Guarding his tongue.</b>', { to: 'Known for: guarding his tongue' }),
       B('He wrote the Mishnah Berurah.', 'Build his other sefer.', 'He also wrote <b>the Mishnah Berurah</b>.', ['mishnah']),
-      So('Sort them.', ['on his card', 'not true about him'], [['He was born in Zhetel.', 0], ['He led a yeshiva.', 0], ['He kept every measure full.', 0], ['He was born in Radin.', 1], ['He wrote no sefarim.', 1], ['He closed the store late.', 1]], 'True facts go <b>on his card</b>.')
+      So('Sort them.', ['true', 'not true'], [['He was born in Zhetel.', 0], ['He led a yeshiva.', 0], ['He kept every measure full.', 0], ['He was born in Radin.', 1], ['He wrote no sefarim.', 1], ['He closed the store late.', 1]], 'Only <b>true</b> facts go on a biography card.')
     ] },
   oops: { who: 'Tzvi Hirsch', say: 'Tzvi Hirsch has an answer. What went wrong?', wrote: 'When did he die? Tzvi Hirsch says: <b>1838.</b>',
     opts: ['That is when he was born.', 'It needs a capital.', 'It is too short.'], right: 0,
@@ -109,17 +109,17 @@ GRU({
   ],
   check: [
     P('Where was he born?', CARD, ['Zhetel', 'Radin', 'a big city'], 0, 'Born: 1838, in <b>Zhetel</b>.'),
-    P('When did he die?', CARD, ['1933', '1838', '1923'], 0, 'Died: <b>1933</b>.'),
+    P('Which line tells where he died?', CARD, ['Died: 1933, in Radin', 'Born: 1838, in Zhetel', 'Called: the Chofetz Chaim'], 0, '<b>Died: 1933, in Radin.</b>'),
     W(RT, CH[5] + ' Why do people call him the Chofetz Chaim?', ['Binyamin', 'That was the name of his sefer.'], ['Naftali', 'That was the name of his town.'], 0, 'Binyamin uses the text: <b>The sefer was called Chofetz Chaim.</b>', { c: ['Dovid', 'That was his father\'s name.'] }),
     P(CAP, '', ['Zhetel', 'town', 'grocery'], 0, '<b>Zhetel</b> is the name of a town.'),
-    P('What is a biography?', '', ['the true story of a real person', 'a funny made-up tale', 'a map'], 0, '<b>The true story of a real person.</b>'),
+    P('Which one is a biography?', '', ['the true story of Rabbi Akiva', 'a made-up story about a fox', 'a list of words to spell'], 0, 'A true story of a real person: <b>a biography</b>.'),
     P('Enough for the day. What did he do?', CH[3], ['He closed the store.', 'He bought a new store.', 'He kept it open all night.'], 0, '<b>He closed the store.</b>'),
     P('What is he known for?', CARD, ['guarding his tongue', 'his big store', 'a long trip'], 0, 'Known for: <b>guarding his tongue</b>.'),
     P('Which sentence is right?', '', ['He wrote the Mishnah Berurah.', 'He wrote the mishnah berurah.', 'He wrote The mishnah Berurah.'], 0, 'A sefer name gets capitals: <b>Mishnah Berurah</b>.'),
     B('He lived in Radin.', 'Fix it. Build it.', 'A town name: <b>Radin</b>.', ['radin'], { show: fixit('He lived in radin.') }),
     P('Why did he write about lashon hara?', CH[4], ['It hurt people.', 'He had a store.', 'He lived in Radin.'], 0, '<b>It hurt people.</b>'),
     P('Which word tells when his life ended?', '', ['died', 'born', 'called'], 0, '<b>Died</b>: when his life ended.'),
-    P('What did he lead in Radin?', CH[7], ['a yeshiva', 'a store for shoes', 'a farm'], 0, 'He led <b>a yeshiva</b>.')
+    P('Who came to his yeshiva?', CH[7], ['many boys', 'a few shopkeepers', 'his wife'], 0, '<b>Many boys came to learn.</b>')
   ],
   done: { say: 'I can read a biography card!', pic: '/pics/chofetz-chaim-1923-photo.webp', alt: 'The Chofetz Chaim walking with other men in 1923',
     made: 'The biography card', home: 'At home, ask about a Zeidy. When was he born? What is he known for?' }
