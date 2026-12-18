@@ -289,3 +289,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-18 3L2: Level 3 grammar has Lessons 1-45 in 2.0; waits on Lessons 46-50 (next: complex sentences, because/when/if, commas in complex sentences, irregular verbs, have and do; plan in grammar-3L2-HANDOFF.md).
 - 2026-12-18 08:34 UTC, 3G: The Switch Yard batch 8: lines PL3, SN3, PS3, PP3, VB3, IR3 for grammar g3-22, 23, 26, 27, 29, 49; review SW-11 asked.
 - 2026-12-18 2G The Builders' Yard: zoom and tricks (a quick first-try right answer makes the crane fly; 5 tricks never twice in a row, Big lift every 4th; streak names). Review row YARD-ZOOM.
+- 2026-12-18 13:25 UTC: Grammar Level 5 (g5-12 to g5-15) and Level 6 (g6-33): every sentence he can build in another right order is now marked right, and two fill-ins with two right answers fixed. All passed review.
+- Level 8 math slope9 passed with full scores; all three Level 8 lessons so far now meet every rule.
