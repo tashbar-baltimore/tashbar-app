@@ -82,3 +82,8 @@
 - **6–14:** fix all of them. The learning places should be gardens, borrowing from the Kriyah Kingdom art.
 - **Locks on doors:** not now; decide later if boys take advantage.
 - The work is split into five lanes for several builders: `PROMPT-ROYAL-ROAD-NEXT.md`.
+- **2026-12-18, the HoS's answers:**
+  - **My Learning:** three kinds of work. Core (he has to do it today: writing, math, reading and what the teacher marks core) carries a soft golden halo or a faint arrow, never a gold Start, and he does the core pieces in any order. Add-ons the teacher chose: he can do them. The rest (electives and other things): his to pick. The teacher marks each piece core or add-on.
+  - **Sign-in:** a 5-year-old signs in with the same number coins ("learn their numbers as the most basic entry").
+  - **Wrong codes:** do not block repeated wrong codes for now.
+

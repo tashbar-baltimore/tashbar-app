@@ -12,6 +12,8 @@ You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS)
 - **The empty rooms.** "We're working on the curriculum, and only once the curriculum is finished are we going to put it in slowly ... Each one of the room tiles represent a whole nother item that needs its own thought ... We're doing the core curriculum first ... No one's using this yet." Do not fill, hide or move any room tile.
 - **The boy's full walk, every time.** "It's very rewarding that a kid feels like he's walking into his own decision to go to school, to learn, to make the right choice ... he signs in, and it's a whole experience to shoot his gold coins ... and then he clicks my learning, and then he clicks what he's doing. He's making choices." Never shorten or skip a boy's walk.
 - **The sign-in gate and the palace are two places on purpose.** "One's the front gate, and then he walks into the real palace and he chooses where to go."
+- **No limit on wrong codes** for now: "Let's not block repeated wrong codes for now." Build no lockout.
+- **Every boy signs in with the number coins, Kindergarten too:** "anyone who's using this app is going to have to learn their numbers as the most basic entry into here."
 - **Locks on doors** (for example The Arena before core learning): not now. "We can decide if we want to lock some things up if we see the kids are taking advantage of them."
 
 **Build:**
@@ -68,9 +70,7 @@ You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS)
    - A staff code goes straight to Headquarters: one short fade, no walk, the room open within 1.5 seconds.
    - Parents keep the walk they have.
    - Boys keep the full walk, always.
-4. **Safety** (audit 14):
-   - Read the 1.0 server's code sign-in (`src/`). Does it slow down or block repeated wrong codes, for boys, staff and parents?
-   - If not, write the fix as a 1.0 plan in `docs/world-home/patch-1.0-signin-limit.md` (its own 1.0 pull request later), and a HOS QUESTION.
+4. **Safety** (audit 14): the HoS decided (2026-12-18) not to block repeated wrong codes for now. Build no lockout and change nothing in 1.0. Only write in HANDOFF what the 1.0 server does today with wrong codes, so the facts are ready if he asks later.
 5. **Speed** (audit 13):
    - `?fps=1` on the preview shows a small frame-time meter in the corner, for reading the real speed on a school Chromebook. Write how in HANDOFF.
    - Keep the first screen under 2 MB.
@@ -104,12 +104,20 @@ You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS)
    - When he has work today, the middle door glows warm, light spills from under it, and a gold Start plaque from the kit stands on its step. This is the one gold button on the screen.
    - The carved name stays "My Learning". One tap on the door or on Start, and he walks in.
    - With nothing assigned, there is no Start, and the door is as it is now.
-3. **"Start here" inside My Learning:**
+3. **Inside My Learning: three kinds of work** (HoS 2026-12-18: "differentiate between the core skills that he has to learn, the subjects that were chosen for him, and then the electives and the other stuff").
    - The hall opens on a quiet, soft learning garden (borrow the Kriyah Kingdom and Kingdom learning places: nook, study, terrace, spring, garden).
-   - His assigned work for today stands lit up, each piece in its own lit spot. Core learning (math, reading, science and the rest) comes first; electives and vocational items come after.
-   - He chooses which to do first: a tap, and he is in it. Done pieces show a gold mark. When all are done, the garden glows and the door outside loses its Start.
-   - Unassigned rooms stay exactly as they are (the HoS: not now).
-   - One gold Start only: on the piece the teacher marked "first", or on none, so he chooses. "HOS QUESTION: should one piece carry the gold Start, or does he always choose?"
+   - **Core, he has to do it today** (his writing, math, reading and the rest the teacher marks core):
+     - Each piece stands in its own spot with a soft golden halo, and perhaps a faint gold arrow resting toward it.
+     - It is a sign anyone understands means "this is for today", without words like "you must" and without a gold Start button.
+     - He may do the core pieces in any order he chooses.
+   - **Add-ons the teacher chose for him:** lit, but with no halo. He can do them.
+   - **The rest he can learn** (electives and other things open to him): there, quieter still, his to pick.
+   - Done pieces show a gold mark and lose their halo. When every core piece is done, the garden glows, and the door outside loses its Start.
+   - There is no gold Start inside My Learning (the HoS: "we don't necessarily have to have a gold start"). The one gold Start stays on the Morning Door outside.
+   - Unassigned rooms stay exactly as they are.
+   - **The teacher's side:**
+     - When a teacher gives work in 2.0 (Give Work in Headquarters), she chooses for each piece: "Core: he has to do it" or "Add-on: he can do it". Core is the default for writing, math and reading.
+     - Find whether the 1.0 server's assignments can carry that choice. If not, write the smallest 1.0 server change as a plan in `docs/world-home/patch-1.0-core-addon.md` (its own 1.0 pull request later). Build the 2.0 screens against it, with the preview school showing both kinds.
 4. Film a whole morning at both sizes: sign-in, the walk, the Morning Door, Start here, a piece, back to the garden, the next piece.
 
 ## Lane 4: The Kindergarten and Grade 1 castle
@@ -117,7 +125,7 @@ You are a 2.0 Royal Road builder for Tashbar Baltimore. The Head of School (HoS)
    - Who gets it: K and Grade 1 boys. The grade comes from the server, never from a guess.
    - What he sees: a smaller, friendlier castle with its own face for little boys. Rounder towers, brighter colours, bigger and fewer doors, pictures in place of words wherever possible. Royal and warm, never babyish or silly.
    - Its garden path: big round stepping stones, one real game or lesson each, in skill order. The next stone glows; done ones show a gold star.
-   - How a boy at age 5 signs in. The coins may need pictures or colours; "HOS QUESTION" if unsure.
+   - How he signs in: the same gold number coins as every boy (HoS 2026-12-18: learning his numbers is the most basic entry). Make the coins big and the numbers very clear; no pictures in place of numbers.
    - Which Kriyah Kingdom pictures it uses (`kk-*`: gate, garden, courtyard, tower, guards, the kingdom map), and what must be ordered.
 2. **Build it:**
    - Its own castle front (not the big palace) with its own short avenue and gardens.
