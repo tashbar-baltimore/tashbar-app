@@ -64,3 +64,10 @@ Session: session_011aBuQqi8SFUjsbP7zi7SZR, took REV5 2026-12-16 20:45 UTC. Built
 - 2026-12-18: GRAM-G6-G (g6-31..35 by 3L4) reviewed: Needs work, 1 wrong answer (g6-33 we item 2, 'made' also fits). Others Pass. File reviews/grammar-g6-g-rev5.json. Audit 424.
 - 2026-12-18: GRAM-G3-H-FIX (g3-36..38 by 3L2) PASS. File reviews/grammar-g3-h-fix-rev5.json.
 - 2026-12-18: MATH-L6-C (ratio7, fdp7, pct7, stat7, area7 by 2L) PASS, 0 wrong. File reviews/math-l6-c-rev5.json.
+
+## 2026-12-18 04:22 (session_01WBvMyoopY5KBiNseCTfyr took REV5; built nothing in 2.0 before; also holds 2G2 Sky Bridges, so NEVER reviews Sky Bridges; rules hash read: 63e948402)
+- Nothing half done (MATH-L6-C was the last, PASS).
+- Done 04:35: g5-11 re-audited after GRAM-G5-C (3L4 Pass): meets every rule, audit 443.
+- Done 05:10: YARD-R-FIX PASS, 0 wrong (`yard-r-fix-rev5.json`). My own checker for R1/R2: scratch `chkyard.js` (loads bank.js and help.js with new Function, reads H.show(it).html as the boy sees it, rounds by the card's rule, compares B.judge, missSay and say).
+- Look tool (scratch, re-make if lost): build v2 with `V2_OUT=<dir> node v2/build.js`, serve <dir> through page.route on http://v2.test, open /games/<game>/index.html?lv=<id>, drive `window.__yard` / `window.__sky` (state, B.judge(lv,i,'').right, send/answer), screenshot at 1366 and 390.
+- EXACT NEXT STEP: fetch; the oldest LANES queue row with an empty reviewer column (never Sky Bridges); else back to 2G2 (Sky HANDOFF).
