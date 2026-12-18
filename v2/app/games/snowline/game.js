@@ -10,6 +10,7 @@
 import { createWorld } from './world.js';
 
 const B = window.SNOWBANK, HP = window.SNOWHELP, S = window.STAGE, esc = HP.esc;
+const SP = (x) => S.speak(HP.spoken(x));   /* every line he hears goes through spoken(): no symbol read aloud (J4 review 3) */
 /* J4 review 2: banners never stack: one at a time, the next waits; a small one (Big air, Tuck, Through it) is dropped if another is up */
 { const ban = S.banner.bind(S), bq = []; let draining = false;
   const drain = () => { if (!bq.length) { draining = false; return; } if (document.querySelector('.st-banner')) return setTimeout(drain, 150); ban(bq.shift()); setTimeout(drain, 200); };
@@ -95,7 +96,7 @@ function title() {
   ui.innerHTML = '<div class="sl-title"><h1>Snowline</h1>' + (first ? '' : '<p class="sl-sub">Mark the safe line down the mountain.</p>' +
     guide(['Welcome back, skier!', 'The sleds are waiting for your line.'])) +
     '<img class="sl-sled" src="/pics/snow-sled.webp" alt="the supply sled">' + go(first ? 'Start' : 'To the mountain') + '</div>';
-  if (!first) S.speak('Welcome back, skier! The sleds are waiting for your line.');
+  if (!first) SP('Welcome back, skier! The sleds are waiting for your line.');
   $('#go').onclick = () => { P.seen = true; save(); first ? story(() => start(nextLevel().id)) : map(); };
 }
 /* GDIR change 2 (reviews/snowline-great.md): the story SHOWN in three painted scenes (GKIT.opening), not read off a card */
@@ -104,7 +105,7 @@ const SLED = { pic: '/pics/snow-sled.webp', alt: 'the supply sled and its horses
 const SKIER = { pic: '/pics/snow-skier-back.webp', alt: 'you, the skier', side: 'right', h: 46 };
 function story(then) {
   if (!window.GKIT || !GKIT.opening) return then();
-  S.speak(''); ui.innerHTML = '';
+  SP(''); ui.innerHTML = '';
   GKIT.opening({ title: 'Snowline',
     scenes: [
       { bg: '/pics/snow-village-dusk.webp', alt: 'Pinewood Hollow at dusk, deep in snow', line: 'Pinewood Hollow is snowed in, a week before Chanukah.' },
@@ -133,7 +134,7 @@ function payoff(stars, line, then, scene) {
 
 /* ---------- 2. the mountain (the trail map) ---------- */
 function map() {
-  W.ride(false); W.tuck(false); SFX.wind(false); S.speak(''); SFX.music('game-music-kingdom');
+  W.ride(false); W.tuck(false); SFX.wind(false); SP(''); SFX.music('game-music-kingdom');
   const nx = nextLevel(), cur = chOf(nx.ch);
   const done = B.levels.filter(l => P.lv[l.id] && P.lv[l.id].pass).length;
   W.setMood(cur.id);
@@ -168,7 +169,7 @@ function map() {
     '<div class="sl-next"><small>' + (B.mountain !== 2 ? 'Level ' + B.mountain + ' mountain · ' : '') + 'Slope ' + cur.id.slice(1) + ': ' + esc(cur.name) + '</small><b>' + esc(race ? 'Race run' : nx.name) + '</b><span>' + P.poles + ' poles planted on the mountain</span></div>' +
     go(race ? 'Race run!' : 'Ski it') +
     '<h3>Your patrol gear</h3><ul class="sl-gear">' + gear + '</ul></div></div>';
-  S.speak(SLOPE[cur.id][0]);
+  SP(SLOPE[cur.id][0]);
   $('#go').onclick = () => race ? start(cur.id, true) : start(nx.id);
   ui.querySelectorAll('.sl-stop:not(.shut)').forEach(g => { g.onclick = g.onkeydown = e => { if (e.type === 'keydown' && e.key !== 'Enter') return; slopePick(g.dataset.ch); }; });
 }
@@ -207,7 +208,7 @@ function start(id, race) {
   const again = !race && P.seenCh && P.seenCh[ch]; P.seenCh = P.seenCh || {}; P.seenCh[ch] = 1;   /* J4 review 1: on a replay, one short line, not the 3-line intro */
   const lines = race ? ['Race run! Every sound of this slope, fast.', 'Get ' + RACE_PASS + ' of ' + RACE + ' right to win the race.'] : again ? [CHALLENGE[ch] ? 'Slope challenge: ' + CHALLENGE[ch][0] : SLOPE[ch][0]] : SLOPE[ch].concat(CHALLENGE[ch] ? ['Slope challenge: ' + CHALLENGE[ch][0]] : []);
   card('<div class="sl-intro">' + guide(lines, 'small') + '</div>');
-  S.speak(lines.join(' '));
+  SP(lines.join(' '));
   const run = R; setTimeout(() => { if (R === run) next(); }, race ? 3800 : again ? 2600 : 4800);
 }
 function hud() { $('#hud').innerHTML = S.hud() + '<div class="sl-tag" id="tag"></div>'; S.wire(); }
@@ -232,9 +233,9 @@ function next() {
   const p = HP.prompt(it), lvName = (B.level(it.lv) || {}).name || '';
   card('<div class="sl-q"><img class="sl-face" src="/pics/snow-nosson.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.review ? (('Review: ' + lvName).length > 24 ? 'Review: ' + p.tag : 'Review: ' + lvName) : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
     '<button class="sl-hear" id="hear" aria-label="Hear it again"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#5a3d0a"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#5a3d0a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="sl-how" id="how">How to do it</button></div>');
-  $('#hear').onclick = () => S.speak(p.say);
+  $('#hear').onclick = () => SP(p.say);
   $('#how').onclick = () => howTo(it);
-  S.speak(p.say);
+  SP(p.say);
   const rise = () => { if (cur !== it) return; if (W.moundAhead() || document.querySelector('.st-banner')) return setTimeout(rise, 120); const hn = $('#hint'); if (hn && /Snow ahead/.test(hn.textContent)) hn.hidden = true; W.spawnGates(it.gates); };   /* J4 review 2: the steer hint is gone before the gates arm */   /* never while a snow mound is still ahead, nor under a banner (review 3: Big air, Final stretch sat over live gate words) */
   setTimeout(rise, R && R.twist && !R.twist.done && R.twist.kind === 'rush' ? 150 : 700);   /* the voice leads, then the gates rise; he may choose once he can read them (onNear) */
 }
@@ -249,7 +250,7 @@ function howTo(it, after) {   /* after: what Got it does next (from the miss car
   const lm = lastMiss && document.querySelector('#skion') ? lastMiss : null; if (lm) it = lm.it;   /* opened over the miss card: the gate he just missed, its sounds and the rule first */
   const h = HP.howTo(it);
   w.innerHTML = '<h3>How to do it</h3>' + (lm ? HP.why(lm.it, lm.it.right) + '<p class="sl-rem"><b>Remember:</b> ' + esc(lm.rem) + '</p>' : '') + '<ol>' + h.steps.filter(s => !lm || lm.rem.indexOf(s.replace(/\.$/, '')) < 0).map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (lm && lm.it.kind === 'fit' && HP.safe(lm.it.right, lm.it.lv) ? '<p class="sl-ex">' + esc(lm.it.right) + ': ' + esc(HP.sounds(lm.it.right).join(' · ')) + '.</p>' : '') + (h.example && !lm ? '<p class="sl-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
-  S.speak(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; W.pause(false); if (after) after(); };
+  SP(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; W.pause(false); if (after) after(); };
 }
 function choose(lane) {
   if (!armed || !cur || !W.gatesUp()) return;
@@ -356,7 +357,7 @@ function passed(ok) {
     w.innerHTML = '<div class="sl-whyrow">' + guide([], 'tiny') + '<div><h3>' + HP.missSay(it, it.right).replace(/^./, c => c.toUpperCase()) + '</h3>'   /* a fit card says its sentence once, under the gates (re-review) */ +
       '<div class="sl-pair"><span class="sl-mine"><small>You skied</small><s>' + esc(it.chosen) + '</s></span><span class="sl-good"><small>The right gate</small><b>' + esc(it.right) + '</b></span></div></div></div>' + '<div class="sl-missgo"><button class="sl-how" id="mhow">How to do it</button>' + go('Ski on', 'skion') + '</div>';
     lastMiss = { it, rem };   /* GDIR 1: the sounds and the rule wait behind How to do it; the card is one line and the two gates */
-    S.speak(HP.missSay(it, it.right));
+    SP(HP.missSay(it, it.right));
     const run = R; let gone = false; const on = () => { if (gone || R !== run) return; gone = true; next(); };
     $('#skion').onclick = on; const auto = setTimeout(on, 5200);
     $('#mhow').onclick = () => { clearTimeout(auto); howTo(it, on); };   /* on the card itself, so a phone can reach it (the question's button is under the card); he reads at his pace, Got it skis on */
@@ -418,21 +419,21 @@ function endCard(r, html, say, win) {
   if (FROM && !r.race) {   /* opened by a lesson (games/half.js): the gold button takes him back to the lesson's Done and stars */
     ui.innerHTML = '<div class="sl-end"><div class="sl-endcard">' + html + (win ? '<div class="sl-sledrun"><img src="/pics/snow-sled.webp" alt="the supply sled climbing your line"></div>' : '') +
       '<div class="sl-endbtns">' + go('Back to the lesson') + '<button class="sl-plain" id="again">' + (win ? 'Ski on' : 'Ski it again') + '</button></div></div></div>';
-    if (!win) S.speak(say);   /* a win already said its line in the payoff */
+    if (!win) SP(say);   /* a win already said its line in the payoff */
     $('#go').onclick = backToLesson;
     $('#again').onclick = () => win ? start((nextLevel() || B.level(r.lv)).id) : start(r.lv);
     return;
   }
   ui.innerHTML = '<div class="sl-end"><div class="sl-endcard">' + html + (win ? '<div class="sl-sledrun"><img src="/pics/snow-sled.webp" alt="the supply sled climbing your line"></div>' : '') +
     '<div class="sl-endbtns">' + go(win ? 'Next' : 'Ski it again') + '<button class="sl-plain" id="tomap">The mountain</button></div></div></div>';
-  if (!win) S.speak(say);   /* a win already said its line in the payoff */
+  if (!win) SP(say);   /* a win already said its line in the payoff */
   $('#go').onclick = () => { if (!win) return r.race ? start(r.ch, true) : start(r.lv); const c = chOf((nextLevel() || {}).ch); return passedIn(c.id) && !P.races[c.id] ? map() : start(nextLevel().id); };
   $('#tomap').onclick = map;
 }
 
 /* THE HANDOFF (games/half.js): ?skill=<code>&from=lesson opens his rung's level; the end card's gold button is "Back to the lesson" */
 const FROM = new URLSearchParams(location.search).get('from') === 'lesson';
-function backToLesson() { try { S.speak(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
+function backToLesson() { try { SP(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
 
 /* ---------- input: tap the gate, arrow keys, 1-3 ---------- */
 function laneFromKey(k) { const n = W.lanes(); if (!n) return -1; if (k === 'ArrowLeft') return 0; if (k === 'ArrowRight') return n - 1; if ((k === 'ArrowUp' || k === 'ArrowDown') && n === 3) return 1; const d = parseInt(k, 10); return d >= 1 && d <= n ? d - 1 : -1; }
@@ -447,7 +448,7 @@ $('#world').addEventListener('pointerdown', e => { if (!armed) { if (R) { const 
   W.onPass(ok => passed(ok)); W.onBump(bumped); W.onJump(jumped);
   W.onTrick(trickPop);
   W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (!P.lv.__taught) hint();
-    const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { S.speak(HP.prompt(it).say); hint(); } setTimeout(nudge, 12000); };   /* he waits: the word again, and where to tap */
+    const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(HP.prompt(it).say); hint(); } setTimeout(nudge, 12000); };   /* he waits: the word again, and where to tap */
     setTimeout(nudge, 12000); });
   window.__snow = { W, B, bumped, jumped, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, gates: cur.gates, kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
   document.body.classList.add('sl-ready');

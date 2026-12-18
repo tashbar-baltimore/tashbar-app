@@ -50,6 +50,11 @@
     a: 'a, as in apple', e: 'e, as in egg', i: 'i, as in itch', o: 'o, as in octopus', u: 'u, as in up', sh: 'shh', ch: 'ch, as in chin', th: 'th, as in thin', id: 'id' };
   function said(x) { return SAYS[String(x).toLowerCase()] || x; }
   function vowelOf(w) { var m = /[aeiouy]/.exec(String(w).toLowerCase()); return m ? m[0] : ''; }
+  /* J4 review 3 MUST 4 (MISTAKES 7c): when every pile is named by letters (dge / ge, sh / ch / tch), the word's part that names a pile is
+     blanked (always three blanks, so the length tells nothing); he hears the word and chooses the spelling. Else '' (the word as it is). */
+  function blankOf(w, gates) { w = String(w); var pats = [], ok = (gates || []).length >= 2 && gates.every(function (g) { return String(g).split('/').every(function (x) { if (!/^[a-z]+$/.test(x)) return false; pats.push(x); return true; }); });
+    if (!ok) return ''; var hit = pats.filter(function (x) { return w.toLowerCase().indexOf(x) >= 0; }).sort(function (x, y) { return y.length - x.length; })[0];
+    if (!hit) return ''; var i = w.toLowerCase().indexOf(hit); return esc(w.slice(0, i)) + '<span class="sl-blank">___</span>' + esc(w.slice(i + hit.length)); }
   function D(it) { return [it.kind, it.word].concat(it.extra || []); }
   var HEAR = 'Listen. Which gate says it?';
   /* the prompt: html for the card, say for the voice, tag = the kind in two words */
@@ -71,7 +76,8 @@
     if (k === 'find') { var FT = WSL[it.lv] && WSL[it.lv].tapSay, fs2 = FT && FT[d[1]] ? FT[d[1]].replace(/\.$/, '').replace(/^./, function (c) { return c.toLowerCase(); }) : d[1];   /* RULES 12: the two-pile sort turned around */
       var FA = WSL[it.lv] && WSL[it.lv].findAsk && WSL[it.lv].findAsk[d[1]]; if (FA) { var pe = esc(d[1]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return { html: esc(FA).replace(new RegExp('(^| )' + pe + '(?=[ ,?])'), '$1<b>' + esc(d[1]) + '</b>'), tag: 'Find it', say: FA }; }
       return { html: 'Which word has <b>' + esc(d[1]) + '</b>?', tag: 'Find it', say: 'Which word has ' + fs2 + '?' }; }
-    if (k === 'sort') { var ss = (WSL[it.lv] && WSL[it.lv].sortSay) || 'Which sound?'; return { html: '<b>' + esc(d[1]) + '</b>: ' + esc(ss), tag: 'Sort it', say: d[1] + '. ' + ss }; }
+    if (k === 'sort') { var ss = (WSL[it.lv] && WSL[it.lv].sortSay) || 'Which sound?', bw = /mean/i.test(ss) ? '' : blankOf(d[1], it.gates || [d[2]].concat(d.slice(3)));   /* a meaning sort keeps the word whole */
+      return { html: (bw ? '<b>' + bw + '</b>' : '<b>' + esc(d[1]) + '</b>') + ': ' + esc(ss), tag: 'Sort it', say: d[1] + '. ' + ss }; }
     if (k === 'fit') { var fs = d[1].split('_'); return { html: esc(fs[0]) + '<span class="sl-blank">?</span>' + esc(fs[1] || ''), tag: 'Which word fits?', say: d[1].replace('_', 'blank') + ' Which word fits?' }; }
     if (k === 'rhyme') return { html: 'Which word rhymes with <b>' + esc(d[1]) + '</b>?', tag: 'Rhyme it', say: 'Which word rhymes with ' + d[1] + '?' };
     return { html: esc(d[1]), say: String(d[1]) };
@@ -142,7 +148,11 @@
   function howTo(it) {
     var d = D(it), k = it.kind, w = String(d[1]), a = it.gates.indexOf('zat') >= 0 ? 'zat' : '';
     if (k === 'read') { var gs = (it.gates || []).map(function (c) { return String(c).toLowerCase(); }), ex = ['ship', 'frog', 'cake', 'rain', 'stamp', 'moon'].filter(function (e) { return gs.indexOf(e) < 0; })[0];   /* never a word on his gates */
-      return { steps: ['Say the word slowly.', 'Touch each sound as you say it.', rule(it)], example: ex + ': ' + sounds(ex).filter(function (x) { return x !== '(e)'; }).join(', ') + '.' }; }
+      /* J4 review 3 MUST 3: the level's rule only for a word of the unit's own sound groups, and never a gap or meaning rule ('Un and in mean not' on back) */
+      var rr = rule(it), L0 = WSL[it.lv], pl = '', own = !L0 || (L0.items || []).some(function (q) { var hit = (q[0] === 'sort' && q[1] === w) || (q[0] === 'find' && q[2] === w); if (hit) pl = q[0] === 'sort' ? q[2] : q[1]; return hit; });
+      if (L0 && (!own || /gap|hide|sentence|mean|\?|_/i.test(rr))) rr = '';
+      if (L0 && /^([a-z]{1,4}|(short|long) [aeiou])$/.test(pl)) rr = w + ' has ' + pl + '.';   /* his own pile, always true of the word: 'sound has ou.' */
+      return { steps: ['Say the word slowly.', 'Touch each sound as you say it.'].concat(rr ? [rr] : ['Ski the gate with those sounds.']), example: ex + ': ' + sounds(ex).filter(function (x) { return x !== '(e)'; }).join(', ') + '.' }; }
     if (k === 'non') return { steps: ['It is a made-up word. It is not in a book.', 'Say each sound.', 'Find the letters for each sound.'], example: a === 'zat' ? 'mip: m, i, p.' : 'zat: z, a, t.' };
     if (k === 'spell') { var ex = (SPELLEX[it.lv] || ['Say each sound. Check there are letters for every sound.']).filter(function (e) { return e.toLowerCase().indexOf(w.toLowerCase()) < 0; })[0] || 'Say each sound. Check there are letters for every sound.';   /* never the word he is spelling now */
       return { steps: ['Say the word slowly.', 'Look at each gate.', rule(it)], example: ex }; }
@@ -184,5 +194,7 @@
     K7: ['phone: ph says f.', 'graph: ph says f.'], L1: ['make + ing: drop the e. making.', 'ride + ing: drop the e. riding.'], L2: ['run + ing: short u, so double the n. running.', 'stop + ed: short o, so double the p. stopped.'],
     L3: ['cry + es: the y turns to i. cries.', 'play + ed: a vowel before y. Keep the y. played.'], L6: ['night: igh says i. Picture the word you know.', 'cloud: ou says ow. Picture the word you know.']
   };
-  window.SNOWHELP = { prompt: prompt, why: why, missSay: missSay, remember: remember, howTo: howTo, sounds: sounds, safe: safe, rule: rule, said: said, BEATS: BEATS, esc: esc };
+  /* J4 review 3 MUST 5: what the guide says aloud never reads a symbol: the speaker emoji is 'the speaker', a sound in slashes is just the sound */
+  function spoken(t) { return String(t || '').replace(/\u{1F50A}/gu, 'the speaker').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?/gu, '').replace(/\/([a-z]+)\//gi, '$1').replace(/\s{2,}/g, ' ').trim(); }
+  window.SNOWHELP = { spoken: spoken, prompt: prompt, why: why, missSay: missSay, remember: remember, howTo: howTo, sounds: sounds, safe: safe, rule: rule, said: said, BEATS: BEATS, esc: esc };
 })();
